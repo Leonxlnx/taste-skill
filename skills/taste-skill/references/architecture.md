@@ -1,0 +1,113 @@
+# Architecture
+
+How the page is built along the scroll. The story (`story.md`) says what the sections say and in
+which order; the architecture says what the screen does while the visitor moves through them.
+Most pages stay a hero and a stack of sections. A page whose content carries it gets one built
+scroll experience: a picture that stays while the steps change it, a chapter that runs sideways,
+a hero the page walks into.
+
+`start.mjs plan` deals one and prints it under `architecture`: what is pinned, what moves, what
+the visitor sees change, what it needs. The same deal alone:
+
+    node scripts/architecture.mjs deal --page <kind> --story <id> --sections <n> --brief "<words>" --seed <n>
+    node scripts/architecture.mjs list
+
+The deal is random among the ones that fit the kind, the story shape, the number of sections and
+words in the brief, and fixed by the seed: two briefs that read alike can get different builds.
+Under six sections, or with nothing in the brief that speaks for one, the page stays the classic
+stack. `--architecture calm` keeps the dealt big moment as the one held stage; `--architecture <id>`
+takes one by name. Take another of the `also fit` line when the content suits it better, and say
+why on plan line 3.
+
+## What the studied pages do
+
+Of the well-made pages studied, about four in ten keep one object or scene pinned for half the
+page, three in ten have one part that travels sideways, and four in ten ease the wheel. They are
+short: about 7.5 screens and under 300 words. Their entrances are small (a fade, or a rise of 10
+to 50px; a third have none): the movement that counts is tied to the scroll. And they change
+scale hard from section to section: a picture over the whole screen, then a small spread of text,
+then one figure as wide as the page.
+
+So: put the motion budget into the one scroll-linked experience, keep entrances small, and count
+the held experience as two to four of the page's screens, not as extra length on top.
+
+## The ten
+
+| id | what the visitor sees | needs |
+|---|---|---|
+| `classic-stack` | each section answer the one before; the dealt big moment is the one held stage | nothing |
+| `pinned-chapter` | one full picture holds the screen; three or four captions pass over it and it changes state | one thing in three or four states |
+| `sticky-spine` | one object stays beside the sections and goes through the client's process | three to five steps, one object that looks different at each |
+| `built-in-steps` | the product put together part by part, finished at the price | a product of three to five drawn parts |
+| `sideways-chapter` | the work, the range or the rooms pass across at full size | three to six items, a wide picture each |
+| `zoom-through` | the hero's picture opens to the whole screen and the next section starts inside it | one strong wide photograph, calm lower third |
+| `snap-chapters` | one quality of the object per screen, each with its figure | four to six qualities, a picture each |
+| `index-first` | the whole range as a large list, then each item opened | three to eight named items |
+| `long-read` | the makers' argument in one column, facts in the margin | someone who signs, 250 to 450 words |
+| `day-journey` | the day in its order; a bar keeps the hour, the ground moves from morning to evening | hours or seasons in the brief |
+
+Each has a skeleton in `assets/architecture/<id>.html`; `architecture.css` and `architecture.js`
+beside it are the one runtime. `assets/architecture/index.json` holds the fits the deal reads.
+
+## A skeleton shows the architecture only
+
+Copy the part that is the architecture: the section with `data-own` and `data-ar-track`, and the
+runtime. Everything marked `data-ar-filler` (the stand-in hero, the sections after the
+experience) is a placeholder that says what belongs there. Replace each with the dealt hero and
+the kit sections the plan deals for those beats (`assets/sections`), built at their own scale.
+A page that ships a filler section is a template: a heading, a line and bare ground. Nothing
+with `data-ar-filler` ships.
+
+Around the held experience, change scale. After a pinned stage, the next section is small and
+quiet, or one figure across the page; never a second row of the same weight. Pick the dealt
+sections so that no two neighbours are built from the same module.
+
+## The stage must change, not blink
+
+A pinned picture earns its screens only when it is a different picture at each step. A dot that
+moves or a row that lights up is a highlight; the visitor has seen the whole thing after the
+first step. Use at least two of these on a `sticky-spine` or `built-in-steps` stage:
+
+- **The camera.** The drawing sits in `.ar-cam`; each step carries `data-ar-view="<x> <y> <zoom>"`
+  (the point of the drawing, in percent, that comes to the middle; 1 shows it whole). The steps
+  go wide, closer, close. Draw the detail the close view needs: what is a mark from far is a
+  label, a reading, a face up close.
+- **A second state.** `<figure data-ar-state="<step>">` on top of the drawing takes its place at
+  that step: the result, the report, the same thing from another side.
+- **Parts.** `class="ar-part" style="--i:<step>"` comes in at its step and stays;
+  `class="ar-only" data-at="<step>"` shows at that step only.
+
+On `pinned-chapter` each caption has its own full state. On `zoom-through` the change is the
+opening itself.
+
+## Limits
+
+- One built scroll experience per page; every other section is a plain stack. When the picked
+  architecture holds the screen it takes the place of the dealt big moment (the plan line says so)
+  and shows the story's turn. `index-first` and `long-read` hold nothing: the dealt moment stays.
+- The dealt scene still applies where the architecture leaves room: as the stage's drawing, as
+  the zoom's picture, or in one filler section. Never two pinned things.
+- The page scrolls natively. The runtime reads the position and never takes the keys, the
+  history or the browser's find; every word is in the flow. The sideways row is a real scroller,
+  so Tab, find and a swipe move it.
+- Below 768px and with `prefers-reduced-motion` every architecture is a readable stack in the
+  same order: states move into their steps, every part of a drawing is in, the camera is off.
+- Text beside or over the stage is never under the body size; a step's sentence is set at the
+  lead size.
+- Photographs or drawings, never both on one page: a drawn stage means drawn pictures in the
+  filler sections too.
+
+## Smooth wheel
+
+`<html data-ar-smooth>` spreads each wheel step over a few frames, so a scroll-linked scene moves
+evenly under a notched mouse wheel. Use it on pages with `pinned-chapter`, `sticky-spine`,
+`built-in-steps`, `sideways-chapter` or `zoom-through` (their skeletons carry it); leave it off a
+stack. It is off with reduced motion, on touch and coarse pointers, with snap chapters, inside
+any scroller of its own and with Ctrl held. Keys, the scrollbar, anchors and find stay the
+browser's and end a running ease. Never add a smooth-scroll library beside it.
+
+## Check
+
+`node tests/architecture.mjs` opens every skeleton: no console error, the keyboard scrolls the
+page, reduced motion and 390px give the stack with no sideways overflow, the deal is seeded and
+keeps small pages on the stack.

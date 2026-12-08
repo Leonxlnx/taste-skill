@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- architecture: day-journey (references/architecture.md). The middle of the page is a day (or a season, a stay, a shift): each section is an hour of it, a bar keeps the time, and the ground changes from morning to evening.
+     Every [bracket] is replaced before the page ships. Without scripts, on a narrow screen and with reduced motion this
+     page is a plain stack in the same order; architecture.js adds html.ar-on and only then does anything pin or travel. -->
+<html lang="[en]" data-type="[software | product | place | service]" data-radius="soft" data-buttons="solid" data-architecture="day-journey">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<meta name="description" content="[One sentence: what it is, for whom or where, the main benefit.]">
+<!-- the block start.mjs css prints goes here (fonts, system.css, the :root palette); then the architecture's sheet -->
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../layout/layout.css">
+<link rel="stylesheet" href="architecture.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">[Name]</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#close">[Main action]</a></div>
+  </div>
+</header>
+<main id="top">
+  <!-- FILLER, not part of the architecture: the dealt hero (assets/layout/hero-<id>.html) replaces this stand-in -->
+  <section class="hero hero--split" data-ar-filler aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-7">
+          <h1 id="hero-h">[The hero line]</h1>
+          <p class="t-lead">[What is sold and for whom, plainly; then one hard fact.]</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#close">[Main action]</a></div>
+        </div>
+        <figure class="hero-visual ar-plate span-5 start-8">[picture: the thread, as the visitor first meets it]</figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE DAY: three to six sections in the order of the clock, each heading saying what happens then; the practical
+       part falls where it falls in the day. data-ar-from and data-ar-to are the first and last hour (the opening
+       hours, check-in to check-out, a shift). Set --ar-day-a, --ar-day-b and --ar-day-c on .ar-day to three grounds
+       of the page's palette that all hold the ink (morning, midday, evening); the ticks in the bar are real hours. -->
+  <div class="ar-day" id="day" data-ar-track data-ar-steps data-ar-from="[8]" data-ar-to="[17]">
+    <div class="ar-day__bar" aria-hidden="true"><div><span>[8:00]</span><span>[11:00]</span><span>[14:00]</span><span>[17:00]</span><span class="ar-day__hand" data-ar-clock></span></div></div>
+    <section class="ar-hour" data-ar-step="0" aria-labelledby="hour-0-h"><div class="wrap"><div class="ar-hour__text"><h2 id="hour-0-h"><span class="ar-hour__time">[8:00]</span> [What happens first]</h2><p>[One or two sentences with a fact.]</p></div><figure class="ar-plate">[picture: that hour]</figure></div></section>
+    <section class="ar-hour" data-ar-step="1" aria-labelledby="hour-1-h"><div class="wrap"><div class="ar-hour__text"><h2 id="hour-1-h"><span class="ar-hour__time">[10:30]</span> [What happens next]</h2><p>[One or two sentences with a fact.]</p></div><figure class="ar-plate">[picture: that hour]</figure></div></section>
+    <section class="ar-hour" data-ar-step="2" aria-labelledby="hour-2-h"><div class="wrap"><div class="ar-hour__text"><h2 id="hour-2-h"><span class="ar-hour__time">[12:00]</span> [The middle of the day]</h2><p>[One or two sentences with a fact.]</p></div><figure class="ar-plate">[picture: that hour]</figure></div></section>
+    <section class="ar-hour" data-ar-step="3" data-wide aria-labelledby="hour-3-h"><div class="wrap"><div class="ar-hour__text"><h2 id="hour-3-h"><span class="ar-hour__time">[17:00]</span> [How the day ends]</h2><p>[One or two sentences with a fact.]</p></div><figure class="ar-plate">[picture: that hour]</figure></div></section>
+  </div>
+  <!-- FILLER, not part of the architecture: The way there and the hours. Replace this whole section with the kit section the PLAN
+       deals for this beat (assets/sections/sec-*.html), at the kit's own scale. Nothing with data-ar-filler ships. -->
+  <section class="section" id="visit" data-ar-filler aria-labelledby="visit-h">
+    <div class="wrap"><div class="section-head"><h2 id="visit-h">[The way there and the hours]</h2><p>[The dealt kit section stands here.]</p></div></div>
+  </section>
+</main>
+<!-- the close brings the hero's thread back, changed (references/story.md, step 5) -->
+<footer class="closing" id="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta">
+      <div class="section-head"><h2 id="close-h">[The close: the hero's thread, with the fact the page earned]</h2></div>
+      <a class="btn btn--primary" href="[the action's destination]">[Main action]</a>
+    </div>
+    <p class="muted">&copy; 2026 [Company]</p>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="architecture.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- architecture: sticky-spine (references/architecture.md). The middle of the page is one spine: the thread stays in view on one side and takes a new state with every section that scrolls past beside it.
+     Every [bracket] is replaced before the page ships. Without scripts, on a narrow screen and with reduced motion this
+     page is a plain stack in the same order; architecture.js adds html.ar-on and only then does anything pin or travel. -->
+<html lang="[en]" data-type="[software | product | place | service]" data-radius="soft" data-buttons="solid" data-architecture="sticky-spine" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<meta name="description" content="[One sentence: what it is, for whom or where, the main benefit.]">
+<!-- the block start.mjs css prints goes here (fonts, system.css, the :root palette); then the architecture's sheet -->
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../layout/layout.css">
+<link rel="stylesheet" href="architecture.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">[Name]</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#close">[Main action]</a></div>
+  </div>
+</header>
+<main id="top">
+  <!-- FILLER, not part of the architecture: the dealt hero (assets/layout/hero-<id>.html) replaces this stand-in -->
+  <section class="hero hero--split" data-ar-filler aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-7">
+          <h1 id="hero-h">[The hero line]</h1>
+          <p class="t-lead">[What is sold and for whom, plainly; then one hard fact.]</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#close">[Main action]</a></div>
+        </div>
+        <figure class="hero-visual ar-plate span-5 start-8">[picture: the thread, as the visitor first meets it]</figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE SPINE: three to five sections of the story, each a step. The stage holds the thread once, and it must
+       change more than a highlight from step to step. Three means, use at least two of them:
+       1 the camera: the drawing sits in .ar-cam and each step's data-ar-view="<x> <y> <zoom>" takes the visitor into
+         the part it speaks of (the point, in percent of the drawing, that comes to the middle; 1 is the whole);
+       2 a second state: <figure data-ar-state="<step>"> on top swaps the drawing for another picture at that step
+         (the result, the same thing from another side);
+       3 parts: class="ar-part" style="--i:<step>" comes in at its step and stays; class="ar-only" data-at="<step>"
+         shows at that step only. Draw the detail the close view needs: what is a dot from far is a label up close.
+       data-side="left" puts the stage on the left. -->
+  <section class="ar-spine" id="story" data-own="sticky-spine" data-ar-track data-ar-steps>
+    <div class="wrap">
+      <div class="ar-stage">
+        <div class="ar-stage__frame">
+          <div class="ar-cam ar-plate">[drawing: the thread whole, with the detail each close view needs]</div>
+          <figure class="ar-plate" data-ar-state="3">[picture: the result, a second picture that takes the drawing's place]</figure>
+        </div>
+      </div>
+      <div class="ar-spine__steps">
+        <article class="ar-step" data-ar-step="0" data-ar-view="50 50 1" id="[beat id]"><h2>[Beat one, a heading that says what happens]</h2><p>[One or two sentences with a fact.]</p></article>
+        <article class="ar-step" data-ar-step="1" data-ar-view="35 40 1.8" id="[beat id]"><h2>[Beat two, joined to the one before by so, but or then]</h2><p>[One or two sentences with a fact.]</p></article>
+        <article class="ar-step" data-ar-step="2" data-ar-view="70 55 3" id="[beat id]"><h2>[Beat three]</h2><p>[One or two sentences with a fact.]</p></article>
+        <article class="ar-step" data-ar-step="3" id="[beat id]"><h2>[Beat four, the outcome]</h2><p>[One or two sentences with a fact.]</p><p><a class="btn btn--secondary" href="#close">[A next step]</a></p></article>
+      </div>
+    </div>
+  </section>
+  <!-- FILLER, not part of the architecture: The price and what it includes. Replace this whole section with the kit section the PLAN
+       deals for this beat (assets/sections/sec-*.html), at the kit's own scale. Nothing with data-ar-filler ships. -->
+  <section class="section" id="price" data-ar-filler aria-labelledby="price-h">
+    <div class="wrap"><div class="section-head"><h2 id="price-h">[The price and what it includes]</h2><p>[The dealt kit section stands here.]</p></div></div>
+  </section>
+</main>
+<!-- the close brings the hero's thread back, changed (references/story.md, step 5) -->
+<footer class="closing" id="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta">
+      <div class="section-head"><h2 id="close-h">[The close: the hero's thread, with the fact the page earned]</h2></div>
+      <a class="btn btn--primary" href="[the action's destination]">[Main action]</a>
+    </div>
+    <p class="muted">&copy; 2026 [Company]</p>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="architecture.js"></script>
+</body>
+</html>

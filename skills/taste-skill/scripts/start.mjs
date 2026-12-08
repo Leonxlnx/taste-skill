@@ -1493,7 +1493,11 @@ if (cmd === 'deal') {
   // the signature move as copy.md holds it at this deal: recorded, so a later plan in this folder can name it (item 7)
   const signatureLine = (() => { try { return (fs.readFileSync(path.join(dir, 'copy.md'), 'utf8').match(/^Signature:[ \t]*(#[^|\r\n]+\|[^\r\n]{10,})$/m) || [])[1] || ''; } catch { return ''; } })();
   const signatureOwn = signatureLine && !/<[^>]+>/.test(signatureLine) ? signatureLine.trim() : '';
+  // the page's architecture (references/architecture.md): dealt among the ones the kind, story, sections and brief carry
+  const { dealArchitecture, architectureLines } = await import('./architecture.mjs');
+  const architecture = dealArchitecture({ page, story: story.id, sections, brief: briefWords, seed, turn: turn.kinds, big: big?.kind, calm: opt('architecture') === 'calm', force: typeof opt('architecture') === 'string' ? opt('architecture') : null });
   const plan = {
+    architecture: architecture.pick.id,
     rhythm, ...(signatureOwn ? { signature: signatureOwn } : {}),
     actionColour, footerWordmark, headline, ...(requestedMascot ? {mascot: placements} : {}), ...(shows ? {shows} : {}),
     version: '2.5.4', kind: page, pageType, trade: trade || null, temper, temperWhy, sections, palette: artPalette ? "art" : palette.id, type: type.id,
@@ -1536,6 +1540,7 @@ if (cmd === 'deal') {
   // the turn and the motion that shows it (references/story.md, The turn): every motion line below says what it shows
   line('turn', (turn.beat || 'none') + (turn.row ? ' on ' + turn.row : ' (no row of the section plan holds this beat: map it, or write Turn: #<id> | <kind> | <what changes> in copy.md)') + ', shows a ' + (turn.kinds[0] || 'change') + (turn.what ? ': ' + turn.what : '') + ' (' + (turn.from === 'copy.md' ? 'from the Turn line of .taste-skill/copy.md' : 'the shape\'s turn; write Turn: #<id> | <kind> | <what changes> in copy.md to name your own') + '). The big moment shows it with the client\'s own content, and it is the signature.');
   const pad = ' '.repeat(15);
+  architectureLines(architecture, { turnRow: turn.row || '', big: big?.kind || '' }).forEach((l, i) => i ? console.log(pad + l.replace('<skill>', ref)) : line('architecture', l));
   console.log(pad + 'minimum ' + minimum + ' sections; map every required beat to its section id.');
   story.beats.forEach((b, i) => console.log(pad + 'beat ' + (i + 1) + ' ' + (b.required ? 'required' : 'optional') + ' | beat: ' + b.id + ' | ' + b.show));
   console.log(pad + 'thread: ' + story.thread);

@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- architecture: built-in-steps (references/architecture.md). The product is made before the visitor: one drawing stays in view and each section adds the part it speaks of, moving with the scroll.
+     Every [bracket] is replaced before the page ships. Without scripts, on a narrow screen and with reduced motion this
+     page is a plain stack in the same order; architecture.js adds html.ar-on and only then does anything pin or travel. -->
+<html lang="[en]" data-type="[software | product | place | service]" data-radius="soft" data-buttons="solid" data-architecture="built-in-steps" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<meta name="description" content="[One sentence: what it is, for whom or where, the main benefit.]">
+<!-- the block start.mjs css prints goes here (fonts, system.css, the :root palette); then the architecture's sheet -->
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../layout/layout.css">
+<link rel="stylesheet" href="architecture.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">[Name]</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#close">[Main action]</a></div>
+  </div>
+</header>
+<main id="top">
+  <!-- FILLER, not part of the architecture: the dealt hero (assets/layout/hero-<id>.html) replaces this stand-in -->
+  <section class="hero hero--split" data-ar-filler aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-7">
+          <h1 id="hero-h">[The hero line]</h1>
+          <p class="t-lead">[What is sold and for whom, plainly; then one hard fact.]</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#close">[Main action]</a></div>
+        </div>
+        <figure class="hero-visual ar-plate span-5 start-8">[picture: the thread, as the visitor first meets it]</figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE BUILD: the stage is ONE drawing of the product. Each part carries class="ar-part" style="--i:<step>": it
+       moves into place while the page scrolls from the step before to its own, and stays. data-from="left|right|place"
+       sets where it comes from (default: from above). class="ar-only" data-at="<step>" marks what shows at one step
+       only. The blocks below stand in for the client's product: redraw it, keep the mechanism. -->
+  <section class="ar-build" id="made" data-own="built-in-steps" data-ar-track data-ar-steps>
+    <div class="wrap">
+      <div class="ar-stage">
+        <!-- slot:drawing -->
+        <svg viewBox="0 0 640 480" role="img" aria-label="[What the finished drawing shows]">
+          <rect class="ar-part" style="--i:0" data-from="place" x="80" y="340" width="480" height="60" rx="10" fill="var(--surface)"/>
+          <rect class="ar-part" style="--i:1" x="110" y="250" width="420" height="90" rx="10" fill="color-mix(in oklab, var(--ink) 30%, var(--bg))"/>
+          <rect class="ar-part" style="--i:2" x="150" y="170" width="340" height="80" rx="10" fill="color-mix(in oklab, var(--ink) 60%, var(--bg))"/>
+          <rect class="ar-part" style="--i:3" data-from="right" x="250" y="100" width="140" height="70" rx="10" fill="var(--accent)"/>
+        </svg>
+        <!-- /slot:drawing -->
+      </div>
+      <div class="ar-spine__steps">
+        <article class="ar-step" data-ar-step="0"><h2>[What it starts from]</h2><p>[The material or the base, with a fact.]</p></article>
+        <article class="ar-step" data-ar-step="1"><h2>[The first part added]</h2><p>[What it does, with a fact.]</p></article>
+        <article class="ar-step" data-ar-step="2"><h2>[The second part added]</h2><p>[What it does, with a fact.]</p></article>
+        <article class="ar-step" data-ar-step="3"><h2>[The finished thing]</h2><p>[What the visitor gets, with the price or the result.]</p><p><a class="btn btn--secondary" href="#close">[A next step]</a></p></article>
+      </div>
+    </div>
+  </section>
+  <!-- FILLER, not part of the architecture: The terms: delivery, trial, guarantee. Replace this whole section with the kit section the PLAN
+       deals for this beat (assets/sections/sec-*.html), at the kit's own scale. Nothing with data-ar-filler ships. -->
+  <section class="section" id="terms" data-ar-filler aria-labelledby="terms-h">
+    <div class="wrap"><div class="section-head"><h2 id="terms-h">[The terms: delivery, trial, guarantee]</h2><p>[The dealt kit section stands here.]</p></div></div>
+  </section>
+</main>
+<!-- the close brings the hero's thread back, changed (references/story.md, step 5) -->
+<footer class="closing" id="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta">
+      <div class="section-head"><h2 id="close-h">[The close: the hero's thread, with the fact the page earned]</h2></div>
+      <a class="btn btn--primary" href="[the action's destination]">[Main action]</a>
+    </div>
+    <p class="muted">&copy; 2026 [Company]</p>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="architecture.js"></script>
+</body>
+</html>

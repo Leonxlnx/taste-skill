@@ -1,0 +1,274 @@
+/* taste-skill architecture.css - how a page is built along the scroll (references/architecture.md).
+
+   Every architecture is a plain readable stack first. architecture.js adds html.ar-on at 768px and wider when the
+   visitor has not asked for reduced motion, and only then do the rules under .ar-on pin, travel or snap. Nothing takes
+   the wheel or the keys: the page scrolls natively, every word stays in the flow for the browser's find, and no rule
+   touches the history.
+
+   Progress is one number per track: --ar-p runs 0 to 1 while a [data-ar-track] crosses the screen. Where the browser
+   has scroll-driven animations it is a registered property animated on a view timeline; elsewhere (and with
+   html[data-ar-js]) architecture.js writes the same number. Tracks with steps get --ar-x, the step the screen's middle
+   is at as a fraction (1.5 is halfway from step 1 to step 2), and data-ar-at, the nearest step. */
+
+@property --ar-p { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --ar-x { syntax: '<number>'; inherits: true; initial-value: 99; }
+@keyframes ar-p { from { --ar-p: 0; } to { --ar-p: 1; } }
+
+:root { --ar-vh: var(--vh100, 100vh); --ar-top: var(--nav, 72px); --ar-ease: cubic-bezier(.3, 0, .1, 1); }
+
+@supports (animation-timeline: view()) {
+  html.ar-on:not([data-ar-js]) [data-ar-track=""] { animation: ar-p linear both; animation-timeline: view(); animation-range: contain 0% contain 100%; }
+  html.ar-on:not([data-ar-js]) [data-ar-track=""][data-ar-range="cover"] { animation-range: cover 0% cover 100%; }
+}
+
+/* ---- shared pieces ---- */
+.ar-plate { position: relative; overflow: clip; border-radius: var(--r-lg); background: var(--surface); aspect-ratio: 4 / 3; margin: 0; display: grid; place-items: center; color: var(--muted); font-size: var(--t-body); text-align: center; }
+.ar-plate > :is(img, video, svg, picture) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ar-plate > picture > img { width: 100%; height: 100%; object-fit: cover; }
+/* a stand-in hero takes the hero's own height, not the plate's ratio */
+.hero-split > .ar-plate { aspect-ratio: auto; min-width: 0; }
+.ar-step { display: grid; gap: var(--s-4); align-content: start; }
+.ar-step :is(h2, h3) { max-width: 18ch; }
+.ar-step h3 { font-size: var(--t-h2); line-height: 1.08; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); }
+.ar-step p { max-width: 44ch; font-size: var(--t-body); }
+/* a step stands alone on its screen: its sentence is set at the lead size, never under the body size */
+.ar-on .ar-step p, .ar-on .ar-zoom__next p, .ar-on .ar-hour__text p, .ar-on .ar-chapter__text p { font-size: var(--t-lead); line-height: 1.5; }
+.ar-fact { font-size: var(--t-stat); font-family: var(--font-display); line-height: 1.1; font-variant-numeric: tabular-nums; }
+/* the stack: every state shown, in order. architecture.js moves a state that is its own picture into its step */
+.ar-stage { display: grid; gap: var(--s-5); }
+
+/* =====================================================================================================
+   1  pinned-chapter: one chapter of a classic stack holds a full picture while its captions pass over it
+   ===================================================================================================== */
+.ar-pinned { padding-block: var(--s-9); }
+.ar-pinned__steps { display: grid; gap: var(--s-9); width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
+.ar-pinned .ar-stage { width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
+.ar-pinned .ar-step > .ar-plate { margin-top: var(--s-3); }
+.ar-on .ar-pinned { padding-block: 0; position: relative; }
+.ar-on .ar-pinned .ar-stage { position: sticky; top: 0; height: var(--ar-vh); width: auto; display: block; overflow: clip; }
+.ar-on .ar-pinned .ar-stage > [data-ar-state] { position: absolute; inset: 0; border-radius: 0; aspect-ratio: auto; opacity: 0; transition: opacity 500ms var(--ar-ease); }
+.ar-on .ar-pinned .ar-stage > [data-ar-state].is-on { opacity: 1; }
+.ar-on .ar-pinned__steps { position: relative; z-index: 1; margin-top: calc(-1 * var(--ar-vh)); gap: 0; pointer-events: none; }
+.ar-on .ar-pinned .ar-step { min-height: var(--ar-vh); align-content: center; justify-items: start; }
+.ar-on .ar-pinned .ar-step:last-child { min-height: calc(var(--ar-vh) * 1.1); }
+.ar-on .ar-pinned .ar-step__card { pointer-events: auto; background: var(--bg); color: var(--ink); border-radius: var(--r-lg); padding: var(--s-6); max-width: 400px; display: grid; gap: var(--s-3); }
+.ar-pinned[data-side="right"] .ar-step { justify-items: end; }
+.ar-step__card { display: grid; gap: var(--s-4); }
+
+/* =====================================================================================================
+   2  sticky-spine: one picture stays beside the page's middle and changes with each section
+   3  built-in-steps: the same spine, the picture assembled part by part
+   ===================================================================================================== */
+.ar-spine, .ar-build { padding-block: var(--s-9); }
+.ar-spine > .wrap, .ar-build > .wrap { display: grid; gap: var(--s-8); }
+.ar-spine__steps { display: grid; gap: var(--s-9); }
+.ar-on :is(.ar-spine, .ar-build) { padding-block: 0; }
+.ar-on :is(.ar-spine, .ar-build) > .wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 0; align-items: start; }
+.ar-on :is(.ar-spine, .ar-build) .ar-stage { grid-column: 7 / -1; grid-row: 1; position: sticky; top: var(--ar-top); height: calc(var(--ar-vh) - var(--ar-top)); display: grid; align-content: center; }
+.ar-on :is(.ar-spine, .ar-build) .ar-spine__steps { grid-column: 1 / 6; grid-row: 1; gap: 0; }
+.ar-on :is(.ar-spine, .ar-build)[data-side="left"] .ar-stage { grid-column: 1 / 7; }
+.ar-on :is(.ar-spine, .ar-build)[data-side="left"] .ar-spine__steps { grid-column: 8 / -1; }
+.ar-on .ar-build .ar-stage { grid-column: 6 / -1; }
+.ar-on .ar-build .ar-spine__steps { grid-column: 1 / 5; }
+.ar-on :is(.ar-spine, .ar-build) .ar-step { min-height: calc(var(--ar-vh) * .82); align-content: center; }
+.ar-on :is(.ar-spine, .ar-build) .ar-step:first-child { min-height: calc(var(--ar-vh) - var(--ar-top)); }
+.ar-on :is(.ar-spine, .ar-build) .ar-step:last-child { min-height: calc(var(--ar-vh) - var(--ar-top)); }
+/* states that are separate pictures cross over in one frame */
+.ar-on .ar-spine .ar-stage__frame { position: relative; aspect-ratio: 4 / 3; max-height: calc(var(--ar-vh) - var(--ar-top) - 96px); width: 100%; }
+.ar-on .ar-spine .ar-stage__frame > [data-ar-state] { position: absolute; inset: 0; aspect-ratio: auto; opacity: 0; transition: opacity 400ms var(--ar-ease); }
+.ar-on .ar-spine .ar-stage__frame > [data-ar-state].is-on { opacity: 1; }
+.ar-stage__frame { display: grid; gap: var(--s-5); }
+/* the camera: the stage's one drawing or picture sits in .ar-cam and each step names where the camera stands,
+   data-ar-view="<x> <y> <zoom>" (the point of the drawing, in percent, that comes to the middle, and how close).
+   The visitor is taken into the part the step speaks of; a state on top (data-ar-state) swaps the picture for a
+   second one. In the stack the camera is off and the drawing shows whole. */
+.ar-cam { display: block; }
+.ar-cam > svg, .ar-cam > img { display: block; width: 100%; height: auto; }
+.ar-on :is(.ar-spine, .ar-build) .ar-stage__frame:has(> .ar-cam) { overflow: clip; border-radius: var(--r-lg); }
+.ar-on :is(.ar-spine, .ar-build) .ar-stage__frame > .ar-cam { position: absolute; inset: 0; transform-origin: 0 0; --z: var(--ar-cz, 1);
+  transform: translate(clamp((1 - var(--z)) * 100%, 50% - var(--z) * var(--ar-cx, 50) * 1%, 0%), clamp((1 - var(--z)) * 100%, 50% - var(--z) * var(--ar-cy, 50) * 1%, 0%)) scale(var(--z));
+  transition: transform 900ms var(--ar-ease); }
+.ar-on .ar-stage__frame > .ar-cam > :is(svg, img) { width: 100%; height: 100%; object-fit: cover; }
+.ar-on .ar-stage__frame > [data-ar-state]:not(.is-on) { pointer-events: none; }
+/* a step the screen is not at steps back a little, so the eye stays with the one that matches the picture */
+.ar-on :is(.ar-spine, .ar-build) .ar-step { transition: opacity 300ms var(--ar-ease); }
+.ar-on :is(.ar-spine, .ar-build) .ar-step:not(.is-on) { opacity: .38; }
+/* parts of one drawing: style="--i:<step>" on each. A part comes in while the screen moves from the step before to
+   its own; --ar-q is its own 0 to 1. In the stack every part is in (--ar-x starts at 99). */
+.ar-part { --ar-q: clamp(0, var(--ar-x) - var(--i, 0) + 1, 1); opacity: clamp(0, var(--ar-q) * 2.5, 1); translate: 0 calc((1 - var(--ar-q)) * var(--ar-from, -56px)); }
+.ar-part[data-from="left"] { translate: calc((1 - var(--ar-q)) * -72px) 0; }
+.ar-part[data-from="right"] { translate: calc((1 - var(--ar-q)) * 72px) 0; }
+.ar-part[data-from="place"] { translate: none; }
+svg .ar-part { transform-box: fill-box; }
+/* a part that shows only at its own step (a marker, a highlight) */
+.ar-only { opacity: 0; transition: opacity 300ms var(--ar-ease); }
+[data-ar-at="0"] .ar-only[data-at~="0"], [data-ar-at="1"] .ar-only[data-at~="1"], [data-ar-at="2"] .ar-only[data-at~="2"], [data-ar-at="3"] .ar-only[data-at~="3"],
+[data-ar-at="4"] .ar-only[data-at~="4"], [data-ar-at="5"] .ar-only[data-at~="5"], [data-ar-at="all"] .ar-only[data-at~="last"] { opacity: 1; }
+
+/* =====================================================================================================
+   4  sideways-chapter: one chapter runs across while the page keeps scrolling down
+   ===================================================================================================== */
+.ar-sideways { padding-block: var(--s-9); }
+.ar-sideways__head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-5); margin-bottom: var(--head-gap); }
+.ar-sideways__head h2 { max-width: 18ch; }
+.ar-sideways__count { display: none; font-variant-numeric: tabular-nums; color: var(--muted); }
+.ar-sideways__row { display: grid; gap: var(--s-8); width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
+.ar-panel { display: grid; gap: var(--s-4); align-content: start; }
+.ar-panel h3 { font-size: var(--t-h3); }
+.ar-panel p { max-width: 44ch; }
+.ar-on .ar-sideways { padding-block: 0; height: calc(var(--ar-vh) + var(--ar-len, 0px)); }
+.ar-on .ar-sideways__pin { position: sticky; top: 0; height: var(--ar-vh); display: flex; flex-direction: column; justify-content: center; padding-top: var(--ar-top); overflow: clip; }
+.ar-on .ar-sideways__head { margin-bottom: var(--s-6); }
+.ar-on .ar-sideways__count { display: block; }
+.ar-on .ar-sideways__row { display: flex; gap: var(--s-6); width: auto; margin: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding-inline: max(var(--gut), (100vw - var(--container)) / 2); overscroll-behavior-x: none; }
+.ar-on .ar-sideways__row::-webkit-scrollbar { display: none; }
+.ar-on .ar-panel { flex: 0 0 min(64vw, 880px); grid-template-rows: auto auto; }
+.ar-on .ar-panel > .ar-plate { aspect-ratio: auto; height: min(56vh, 560px); }
+.ar-on .ar-panel__text { display: flex; justify-content: space-between; gap: var(--s-6); align-items: start; }
+
+/* =====================================================================================================
+   5  zoom-through: the hero's picture grows to the whole screen and the next section starts inside it
+   ===================================================================================================== */
+.ar-zoom { padding-top: calc(var(--ar-top) + var(--s-8)); }
+.ar-zoom__pin { display: grid; gap: var(--s-7); }
+.ar-zoom__copy { display: grid; gap: var(--s-5); }
+.ar-zoom__copy h1 { max-width: 14ch; }
+.ar-zoom__copy .t-lead { max-width: 40ch; }
+.ar-zoom__pic { width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
+.ar-zoom__next { display: grid; gap: var(--s-4); padding-block: var(--s-8); }
+.ar-zoom__next h2 { max-width: 16ch; }
+.ar-zoom__next p { max-width: 44ch; }
+.ar-on .ar-zoom { padding-block: 0; height: calc(var(--ar-vh) * 2.4); }
+.ar-on .ar-zoom__pin { position: sticky; top: 0; height: var(--ar-vh); display: block; overflow: clip; --e: clamp(0, var(--ar-p) / .62, 1); --k: calc(1 - var(--e)); }
+.ar-on .ar-zoom__pic { position: absolute; inset: 0; width: auto; margin: 0; border-radius: 0; aspect-ratio: auto;
+  clip-path: inset(calc(var(--k) * (var(--ar-top) + 6vh)) calc(var(--k) * max(var(--gut), (100vw - var(--container)) / 2)) calc(var(--k) * 8vh) calc(var(--k) * 52vw) round calc(var(--k) * var(--r-lg))); }
+.ar-on .ar-zoom__pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / .62), rgb(0 0 0 / 0) 60%); opacity: clamp(0, (var(--ar-p) - .55) / .2, 1); }
+/* the picture is laid out for the whole screen; its subject sits where the window opens (object-position) */
+.ar-on .ar-zoom__pic > :is(img, video) { object-position: var(--ar-focus, 72% 50%); }
+.ar-on .ar-zoom__copy { position: absolute; left: max(var(--gut), (100vw - var(--container)) / 2); width: min(42vw, 560px); margin: 0; top: 50%; translate: 0 calc(-50% + var(--ar-top) / 2 - var(--ar-p) * 120px); opacity: clamp(0, 1 - var(--ar-p) * 7, 1); }
+.ar-on .ar-zoom[data-ar-at="1"] .ar-zoom__copy { visibility: hidden; }
+.ar-on .ar-zoom__next { position: absolute; left: max(var(--gut), (100vw - var(--container)) / 2); bottom: 9vh; width: min(100% - 2 * var(--gut), 640px); margin: 0; padding: 0; color: #fff; --heading-ink: #fff; opacity: clamp(0, (var(--ar-p) - .62) / .2, 1); translate: 0 calc(clamp(0, 1 - (var(--ar-p) - .62) / .2, 1) * 32px); }
+
+/* the words stand on the darkened picture: the kit reads its secondary ink from --bg */
+.ar-on .ar-zoom__next { --bg: #141414; --muted: #ececec; }
+.ar-on .ar-zoom__next p { color: #fff; }
+
+/* =====================================================================================================
+   6  snap-chapters: each chapter is one full screen; the page settles on a chapter when the scroll stops near it
+   ===================================================================================================== */
+.ar-chapter { padding-block: var(--s-9); }
+.ar-chapter > .wrap { display: grid; gap: var(--s-6); }
+.ar-chapter__text { display: grid; gap: var(--s-4); }
+.ar-chapter__text :is(h1, h2) { max-width: 14ch; }
+.ar-chapter__text p { max-width: 40ch; }
+.ar-snap__rail { display: none; }
+html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
+.ar-on .ar-chapter { min-height: var(--ar-vh); padding-block: calc(var(--ar-top) + var(--s-6)) var(--s-7); display: grid; align-items: center; scroll-snap-align: start; }
+.ar-on .ar-chapter > .wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+.ar-on .ar-chapter__text { grid-column: 1 / 6; grid-row: 1; }
+.ar-on .ar-chapter > .wrap > .ar-plate { grid-column: 7 / -1; grid-row: 1; aspect-ratio: auto; height: min(68vh, 640px); }
+.ar-on .ar-chapter[data-side="left"] .ar-chapter__text { grid-column: 8 / -1; }
+.ar-on .ar-chapter[data-side="left"] > .wrap > .ar-plate { grid-column: 1 / 7; }
+.ar-on .ar-chapter[data-side="full"] > .wrap > .ar-plate { grid-column: 1 / -1; grid-row: 2; height: min(52vh, 520px); }
+.ar-on .ar-chapter[data-side="full"] .ar-chapter__text { grid-column: 1 / 9; }
+.ar-on .ar-snap__rail { display: grid; gap: var(--s-3); position: fixed; right: 20px; top: 50%; translate: 0 -50%; z-index: 5; opacity: 0; visibility: hidden; transition: opacity 200ms, visibility 200ms; }
+.ar-on .ar-snap[data-ar-in] .ar-snap__rail { opacity: 1; visibility: visible; }
+.ar-snap__rail a { display: block; width: 10px; height: 10px; border-radius: 50%; background: currentColor; opacity: .3; color: var(--p-ink); mix-blend-mode: difference; color: #fff; }
+.ar-snap__rail a[aria-current="true"] { opacity: 1; }
+.ar-snap__rail a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* =====================================================================================================
+   7  index-first: the page opens on the list itself; each row leads to its detail further down
+   ===================================================================================================== */
+.ar-index { padding-top: calc(var(--ar-top) + var(--s-8)); padding-bottom: var(--s-9); }
+.ar-index > .wrap { display: grid; gap: var(--s-7); }
+.ar-index__intro { display: grid; gap: var(--s-4); }
+.ar-index__intro h1 { font-size: var(--t-h2); max-width: 24ch; }
+.ar-index__list { list-style: none; margin: 0; padding: 0; display: grid; }
+.ar-index__list a { display: grid; grid-template-columns: 1fr; gap: var(--s-1); padding-block: var(--s-4); color: inherit; text-decoration: none; }
+.ar-index__name { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(30px, 5.2vw, 76px); line-height: 1.02; transition: translate 250ms var(--ar-ease); }
+.ar-index__fact { color: var(--muted); }
+.ar-index__preview { display: none; }
+@media (min-width: 1024px) {
+  .ar-index > .wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .ar-index__intro { grid-column: 1 / 8; }
+  .ar-index__list { grid-column: 1 / 8; }
+  .ar-index__list a { grid-template-columns: 1fr auto; align-items: baseline; column-gap: var(--s-5); }
+  .ar-index__preview { display: block; grid-column: 9 / -1; grid-row: 1 / span 2; position: sticky; top: calc(var(--ar-top) + var(--s-6)); aspect-ratio: 4 / 5; }
+  .ar-index__preview > [data-ar-state] { position: absolute; inset: 0; aspect-ratio: auto; opacity: 0; }
+  .ar-index__preview > [data-ar-state].is-on { opacity: 1; }
+  .ar-on .ar-index__preview > [data-ar-state] { transition: opacity 250ms var(--ar-ease); }
+  .ar-index__list:is(:hover, :focus-within) a:not(:hover, :focus-visible) .ar-index__name { color: var(--muted); }
+  .ar-on .ar-index__list a:is(:hover, :focus-visible) .ar-index__name { translate: 12px 0; }
+}
+.ar-detail { padding-block: var(--s-9); scroll-margin-top: var(--ar-top); }
+.ar-detail > .wrap { display: grid; gap: var(--s-6); }
+.ar-detail__head { display: grid; gap: var(--s-4); }
+.ar-detail__head h2 { max-width: 18ch; }
+.ar-detail__facts { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-7); list-style: none; padding: 0; margin: 0; color: var(--muted); }
+.ar-detail__pics { display: grid; gap: var(--card-gap); }
+.ar-detail__next { justify-self: start; }
+@media (min-width: 768px) {
+  .ar-detail__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+  .ar-detail__head > h2 { grid-column: 1 / 7; }
+  .ar-detail__head > div { grid-column: 8 / -1; display: grid; gap: var(--s-4); }
+  .ar-detail__pics { grid-template-columns: 7fr 5fr; }
+  .ar-detail__pics > .ar-plate { aspect-ratio: auto; height: min(64vh, 600px); }
+  .ar-detail:nth-of-type(even) .ar-detail__pics { grid-template-columns: 5fr 7fr; }
+}
+
+/* =====================================================================================================
+   8  long-read: one column of text, notes in the margin beside the line they belong to, a line that shows how far
+   ===================================================================================================== */
+.ar-read { padding-block: calc(var(--ar-top) + var(--s-8)) var(--s-9); }
+.ar-read__line { display: none; }
+.ar-read__body { width: min(100% - 2 * var(--gut), 660px); margin-inline: auto; display: grid; gap: var(--s-5); font-size: clamp(18px, 1.4vw, 21px); line-height: 1.6; }
+.ar-read__body > * { min-width: 0; }
+.ar-read__body h1 { max-width: 14ch; margin-bottom: var(--s-4); }
+.ar-read__body h2 { margin-top: var(--s-8); max-width: 18ch; scroll-margin-top: calc(var(--ar-top) + 24px); }
+.ar-read__body > .ar-plate { margin-block: var(--s-5); }
+.ar-note { font-size: var(--t-body); line-height: 1.5; color: var(--muted); padding-left: var(--s-4); border-left: 3px solid var(--accent); }
+.ar-note strong { color: var(--ink); font-weight: 600; display: block; }
+.ar-read__sign { display: grid; gap: var(--s-1); margin-top: var(--s-5); }
+@media (min-width: 1100px) {
+  .ar-read__body { width: min(100% - 2 * var(--gut), var(--container)); grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .ar-read__body > * { grid-column: 3 / 9; }
+  .ar-read__body > .ar-note { grid-column: 9 / 12; align-self: start; margin-left: var(--s-5); height: 0; overflow: visible; }
+  .ar-read__body > .ar-note > * { position: relative; }
+  .ar-read__body > .ar-plate[data-wide] { grid-column: 2 / 12; aspect-ratio: 21 / 9; }
+}
+.ar-on .ar-read__line { display: block; position: fixed; left: 0; right: 0; top: var(--ar-top); height: 3px; z-index: 40; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--ar-p)); opacity: 0; transition: opacity 200ms; pointer-events: none; }
+.ar-on .ar-read[data-ar-in] .ar-read__line { opacity: 1; }
+
+/* =====================================================================================================
+   9  day-journey: the page is a day (or a season, a route in time); a bar keeps the hour and the ground moves with it
+   ===================================================================================================== */
+.ar-day { --ar-day-a: color-mix(in oklab, var(--p-bg) 90%, var(--p-accent)); --ar-day-b: var(--p-bg); --ar-day-c: var(--p-surface); }
+.ar-day__bar { display: none; }
+.ar-hour { padding-block: var(--s-8); }
+.ar-hour > .wrap { display: grid; gap: var(--s-5); }
+.ar-hour__text { display: grid; gap: var(--s-4); }
+.ar-hour__text h2 { max-width: 16ch; }
+.ar-hour__text p { max-width: 42ch; }
+.ar-hour__time { color: var(--accent); font-variant-numeric: tabular-nums; }
+.ar-on .ar-day { --a: clamp(0, var(--ar-p) * 2, 1); --b: clamp(0, var(--ar-p) * 2 - 1, 1);
+  --ar-day-now: color-mix(in oklab, color-mix(in oklab, var(--ar-day-a), var(--ar-day-b) calc(var(--a) * 100%)), var(--ar-day-c) calc(var(--b) * 100%));
+  background: var(--ar-day-now); }
+.ar-on .ar-day__bar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 44px; background: var(--ar-day-now); }
+.ar-on .ar-day__bar { display: block; position: sticky; top: var(--ar-top); z-index: 4; height: 0; }
+.ar-on .ar-day__bar > div { position: relative; width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; height: 44px; display: flex; justify-content: space-between; align-items: center; font-size: var(--t-body); font-variant-numeric: tabular-nums; color: var(--muted); }
+.ar-on .ar-day__hand { position: absolute; left: calc(var(--ar-p) * 100%); bottom: 0; translate: -50% 0; background: var(--ink); color: var(--bg); padding: 4px 10px; border-radius: 99px; font-weight: 600; white-space: nowrap; top: 50%; bottom: auto; translate: -50% -50%; }
+.ar-on .ar-hour { padding-block: calc(var(--ar-vh) * .14); }
+.ar-on .ar-hour:first-of-type { padding-top: calc(var(--ar-vh) * .2); }
+.ar-on .ar-hour > .wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+.ar-on .ar-hour__text { grid-column: 1 / 6; grid-row: 1; }
+.ar-on .ar-hour > .wrap > .ar-plate { grid-column: 7 / -1; grid-row: 1; }
+.ar-on .ar-hour:nth-of-type(even) .ar-hour__text { grid-column: 8 / -1; }
+.ar-on .ar-hour:nth-of-type(even) > .wrap > .ar-plate { grid-column: 1 / 7; }
+.ar-on .ar-hour[data-wide] > .wrap > .ar-plate { grid-column: 1 / -1; grid-row: 2; aspect-ratio: 21 / 9; }
+.ar-on .ar-hour[data-wide] .ar-hour__text { grid-column: 1 / 8; }
+
+/* a phone keeps the kit's side margin */
+@media (max-width: 767px) {
+  .ar-step :is(h2, h3), .ar-hour__text h2, .ar-chapter__text :is(h1, h2) { max-width: none; }
+}
