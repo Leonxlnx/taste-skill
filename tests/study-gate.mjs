@@ -58,6 +58,9 @@ const dir = fs.mkdtempSync(path.join(tmpBase, 'study-gate-'));
 fs.writeFileSync(path.join(dir, 'flat.html'), flat);
 fs.writeFileSync(path.join(dir, 'full.html'), full);
 fs.writeFileSync(path.join(dir, 'privacy.html'), flat.replace('Glazed in clay', 'Privacy'));
+// a full-bleed first screen over a page of text: the fold passes, the page-wide share WARNs
+fs.writeFileSync(path.join(dir, 'foldonly.html'), page(`<section class="hero bleed" style="position:relative">${pic(1440, 900, 'width:100%;height:100vh;object-fit:cover')}<h1 style="position:absolute;left:80px;bottom:120px;color:#fff">Glazed in clay</h1></section>`
+  + [1, 2, 3, 4, 5].map((i) => `<section class="short"><h2>Part ${i}</h2><p>${words(12)}</p></section>`).join('') + `<section><h2>Order</h2><p>${words(20)}</p></section>`));
 fs.mkdirSync(path.join(dir, 'planned', '.taste-skill'), { recursive: true });
 fs.writeFileSync(path.join(dir, 'planned', 'index.html'), full);
 fs.writeFileSync(path.join(dir, 'planned', '.taste-skill', 'plan.json'), JSON.stringify({ words: { screens: 4, target: 60, lo: 50, hi: 80, warn: 75 } }));
@@ -86,8 +89,11 @@ try {
 
   const F1 = await run('flat.html');
   assert.deepEqual(errors, [], 'the module ran without a thrown check: ' + errors.join(' | '));
-  assert.deepEqual(checks(F1), ['picture-cover', 'scale-flat', 'word-budget'], 'the flat page WARNs all three: ' + JSON.stringify(F1.map((f) => f.msg)));
-  assert(F1.every((f) => f.sev === 'WARN' && /say[s]? why in the report/.test(f.fix)), 'each is a WARN that asks for the reason in the report');
+  assert.deepEqual(checks(F1), ['picture-cover', 'scale-flat', 'word-budget'], 'the flat page is told all three: ' + JSON.stringify(F1.map((f) => f.msg)));
+  const pc = F1.find((f) => f.check === 'picture-cover');
+  assert(pc.sev === 'FAIL' && pc.sel === '(the first screen)' && /first screen wants 35%/.test(pc.msg) && /waives the FAIL with its reason/.test(pc.fix), 'a boxed photo on a pale first screen FAILs picture-cover, waivable with a reason: ' + JSON.stringify(pc));
+  assert(F1.filter((f) => f.check !== 'picture-cover').every((f) => f.sev === 'WARN' && /say[s]? why in the report/.test(f.fix)), 'word-budget and scale-flat are WARNs that ask for the reason in the report');
+  assert.notEqual(studyMod.quick, false, 'the block runs under --quick: the gate calls the checker with --quick');
   const cover = F1.find((f) => f.check === 'picture-cover').msg;
   ok('the flat boxed page: ' + F1.map((f) => f.check + ' (' + f.msg.slice(0, 90) + ')').join('; '));
 
@@ -95,8 +101,14 @@ try {
   assert.deepEqual(checks(F2), [], 'the picture-led page WARNs nothing: ' + JSON.stringify(F2.map((f) => f.msg)));
   ok('the picture-led page (full-bleed hero, a full-bleed band, a page-wide word, few words) WARNs nothing');
 
+  const F6 = await run('foldonly.html');
+  const pw = F6.find((f) => f.check === 'picture-cover');
+  assert(pw && pw.sev === 'WARN' && pw.sel === '(the page)' && /the page wants 35%/.test(pw.msg), 'a full-bleed fold over a page of text WARNs the page-wide share only: ' + JSON.stringify(F6));
+  const F7 = await run('flat.html', 'portfolio');
+  assert(F7.some((f) => f.check === 'picture-cover' && f.sev === 'FAIL'), 'a portfolio page is read too');
+  ok('picture-cover: the first screen under 35% FAILs (place, product, service, portfolio); a full fold over a text page WARNs the page share');
   const F3 = await run('flat.html', 'software');
-  assert(!checks(F3).includes('picture-cover'), 'picture-cover reads place, product and service pages only');
+  assert(!checks(F3).includes('picture-cover'), 'picture-cover reads place, product, service and portfolio pages only');
   const F4 = await run('privacy.html');
   assert.deepEqual(checks(F4), [], 'a utility page is not read');
   const F5 = await run('planned/index.html');

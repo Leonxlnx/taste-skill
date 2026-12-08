@@ -77,15 +77,16 @@ The client's name drawn with `type.mjs wordmark --move auto`, in the header at n
 the close. Software, tech and serious clients take a quiet move (tracking, a pair, a join, a stack). A display face on
 the type kit's overused list is replaced for the wordmark by one of its listed alternatives.
 
-## What the gate WARNs
+## What the gate tells
 
 | Check | When | Where |
 |---|---|---|
-| picture-cover | a place, product or service page under a picture for less than 50% of the first screen or 35% of all screens (utility and docs pages are not read) | `scripts/study-checks.mjs` |
+| picture-cover | FAIL: a place, product, service or portfolio page under a picture for less than 35% of the first screen at 1440. WARN: the same share over all screens under 35%. Utility and docs pages are not read | `scripts/study-checks.mjs` |
 | word-budget | the words over the plan's budget by more than 25% (plan.json `words`; without a plan, the page's sections) | `scripts/study-checks.mjs` |
 | scale-flat | the largest text of every section after the hero within 1.5x of the others, and no full-bleed picture among them | `scripts/study-checks.mjs` |
 | scroll-many | an architecture that holds the screen or a pinned 3D track beside another held stage | `scripts/lib/study-measure.mjs` |
 
 A picture is an img, picture, video, canvas, iframe, an svg of 200 x 200 or more, anything with a background image,
 a grounds-kit ground of role picture, a 3D host and a product window. Text boxes, cards and flat colour are not.
-Each WARN asks for the reason in the report when the page keeps it.
+Each WARN asks for the reason in the report when the page keeps it. A first screen that stays type-led on purpose (a
+type idea the plan dealt) waives the picture-cover FAIL in `.taste-skill/waivers.json` with that reason.

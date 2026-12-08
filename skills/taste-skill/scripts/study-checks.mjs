@@ -2,8 +2,9 @@
 // in a real browser. No browser of its own and no packages: consistency.mjs registers the block below in its MODULES
 // list and runs it in a tab it opens itself (phase 'pass', at the first width), at 1440 x 900.
 //
-//   study   picture-cover (WARN, place, product and service pages; utility and docs pages not read): the share of the
-//           screen under a picture at the fold under 50%, or over all screens under 35%. A picture is an img, picture,
+//   study   picture-cover (place, product, service and portfolio pages; utility and docs pages not read): the share
+//           of the first screen at 1440 under a picture under 35% FAILs (a waiver with its reason, like the others);
+//           the share over all screens under 35% WARNs. A picture is an img, picture,
 //           video, canvas, iframe, an svg of 200 x 200 or more (not in the nav, footer or a button), anything with a
 //           background-image url, a grounds-kit ground of role picture (.ground[data-ground]), a Three.js host
 //           ([data-three]) and a product window; text boxes, cards and flat colour are not. The study's strongest
@@ -12,7 +13,8 @@
 //           plan's budget by more than 25% (plan.json "words"; without a plan, 40 a screen over the page's sections).
 //           scale-flat (WARN): the largest text of every section after the hero within 1.5x of each other, and no
 //           section after the hero that is a full-bleed picture: the page never changes scale hard.
-// Each WARN asks for the reason in the report when the page keeps it. --no-study skips the block.
+// Each WARN asks for the reason in the report when the page keeps it. --no-study skips the block. The block runs under
+// --quick too (the gate always calls the checker with --quick, so until 8 Dec it never ran in a gate round).
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -121,20 +123,20 @@ export function studyLib(grounds) {
 const UTILITY = /^(privacy( policy| notice)?|datenschutz(erkl(ä|ae)rung)?|terms( of (use|service|sale)| and conditions)?|agb|imprint|impressum|legal( notice)?|credits|cookies?( policy)?|docs?|documentation|changelog|api( reference)?|status|404|not found)$/i;
 
 export const studyMod = {
-  id: 'study', phase: 'pass', quick: false,
+  id: 'study', phase: 'pass',
   checks: [
-    { id: 'picture-cover', sev: 'WARN', what: 'a place, product or service page under a picture for less than 50% of the first screen or 35% of all screens (the studied pages: 100% and 81%)' },
+    { id: 'picture-cover', sev: 'FAIL', what: 'a place, product, service or portfolio page under a picture for less than 35% of the first screen at 1440 (FAIL) or of all screens (WARN); the studied pages: 100% and 81%' },
     { id: 'word-budget', sev: 'WARN', what: 'more words outside the nav and footer than the plan\'s budget plus 25% (about 40 a screen)' },
     { id: 'scale-flat', sev: 'WARN', what: 'every section after the hero at one scale: the largest text of each within 1.5x of the others, and no full-bleed picture among them' },
   ],
   fixes: {
-    'picture-cover': 'let the plan\'s picture idea fill the hero and come back full bleed once or twice (references/picture-idea.md); a framed photo on a pale ground is not a picture moment. A page that keeps it says why in the report',
+    'picture-cover': 'let the plan\'s picture idea fill the hero and come back full bleed once or twice (references/picture-idea.md); a framed photo on a pale ground is not a picture moment. A first screen that stays type-led waives the FAIL with its reason (a type idea the plan dealt); a page that keeps the page-wide WARN says why in the report',
     'word-budget': 'cut sentences before sections until the page sits near the plan\'s words line; a picture says what a paragraph would. A page that keeps it says why in the report',
     'scale-flat': 'build the plan\'s scale line: one page-wide word or full-bleed picture straight after a small text spread. A page that keeps one scale says why in the report',
   },
   summary: [
-    '  study      picture-cover (a place, product or service page under a picture for less than 50% of the fold or 35% of',
-    '             all screens), word-budget (words over the plan\'s budget by more than 25%), scale-flat (every section',
+    '  study      picture-cover (a place, product, service or portfolio page under a picture for less than 35% of the',
+    '             fold: FAIL; of all screens: WARN), word-budget (words over the plan\'s budget by more than 25%), scale-flat (every section',
     '             after the hero at one scale), each WARN',
   ].join('\n'),
   flags: [],
@@ -150,10 +152,12 @@ export const studyMod = {
       await tab.eval('(' + studyLib.toString() + ')(' + JSON.stringify(pictureGrounds()) + ')');
       const h1 = String((await ctx.safe('study h1', () => tab.eval('(document.querySelector("h1") || {}).textContent || ""'))) || '').trim();
       if (UTILITY.test(h1)) return F;
-      if (['place', 'product', 'service'].includes(ctx.type)) {
+      if (['place', 'product', 'service', 'portfolio'].includes(ctx.type)) {
         const C = await ctx.safe('picture-cover', () => tab.eval('window.__st.cover()', 90000));
-        if (C && (C.fold < 0.5 || C.mean < 0.35)) F.push({ check: 'picture-cover', sev: 'WARN', id: 0, sel: '(the page)', text: '',
-          msg: `pictures cover ${Math.round(C.fold * 100)}% of the first screen and ${Math.round(C.mean * 100)}% over ${C.per.length} screens (${C.pictures} pictures; ${C.fold < 0.5 ? 'the fold wants 50% or more' : 'the page wants 35% or more'}; the studied pages: 100% at the fold, 81% over the page)`,
+        // the first screen carries the page: under 35% there FAILs; the share over the page stays a WARN
+        const fold = C && C.fold < 0.35;
+        if (C && (fold || C.mean < 0.35)) F.push({ check: 'picture-cover', sev: fold ? 'FAIL' : 'WARN', id: 0, sel: fold ? '(the first screen)' : '(the page)', text: '',
+          msg: `pictures cover ${Math.round(C.fold * 100)}% of the first screen and ${Math.round(C.mean * 100)}% over ${C.per.length} screens (${C.pictures} pictures; ${fold ? 'the first screen wants 35% or more' : 'the page wants 35% or more'}; the studied pages: 100% at the fold, 81% over the page)`,
           fix: studyMod.fixes['picture-cover'] });
       }
       const Wd = await ctx.safe('word-budget', () => tab.eval('window.__st.words()'));
