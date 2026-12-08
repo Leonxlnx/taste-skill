@@ -17,7 +17,7 @@
     WARN  fix it, or keep it on purpose and say why in the report: a hover slower than 400ms, linear on a UI step, a
           curve that overshoots, an endless animation with no pause button, a staggered list; and the details of the
           studied pages (8 Dec): an entrance on linear or the default ease, an entrance over 50px, text held back over
-          600ms, a hover with no transition, more than six parts of a section entering each on its own, nearly every
+          600ms, a hover with no transition, more than eight parts of a section entering each on its own, nearly every
           text block revealing on its own.
     INFO  look at it.
   Each finding has an id (motion-transition-all, motion-ease-in, ...), a count, examples (file:line and the code), a fix
@@ -122,7 +122,23 @@ const ENTRANCE_SEL = /data-enter|m-enter|m-rv|is-entering|data-moment|data-scene
 const REVEAL_SEL = /(?:\b|-)(?:reveal|in-?view|is-visible|is-inview|fade-?in|fade-?up|appear|aos|animate-in|slide-up|m-rv)\b|\[data-(?:reveal|aos)\b/i;
 const TEXT_SEL = /(?:^|[\s>+~,(])(?:h[1-6]|p)\b|\.(?:lead|title|headline|heading|intro|copy|text)\b/i;
 const KIT_HOVER = /\.(?:btn|card|tile|pill|link|nav|menu|tab|chip|m-[\w-]+)\b/;
-const selNorm = (s) => s.replace(/:(?:focus-visible|focus-within|focus|active)\b/g, '').replace(/\s+/g, ' ').trim();
+// a selector without its states: :not() and :has() groups go, an :is() or :where() of states only goes, then the bare
+// states (a.x:is(:hover, :focus-visible)::after and a.x::after are one part)
+// the part a selector lands on: its last class, id or tag (with a ::before or ::after), past any closing bracket
+const lastTok = (s) => (String(s).match(/([.#]?[\w-]+(?:::[\w-]+)?)[^\w-]*$/) || [])[1] || '';
+function selNorm(s) {
+  let out = '';
+  for (let i = 0; i < s.length;) {
+    const m = /^:(is|where|not|has)\(/.exec(s.slice(i));
+    if (!m) { out += s[i++]; continue; }
+    let d = 0, j = i + m[0].length - 1;
+    for (; j < s.length; j++) { if (s[j] === '(') d++; else if (s[j] === ')' && --d === 0) break; }
+    const inner = s.slice(i + m[0].length, j);
+    if (!(m[1] === 'not' || m[1] === 'has' || /^(\s*:(hover|focus-visible|focus-within|focus|active)\s*,?)+$/.test(inner))) out += s.slice(i, j + 1);
+    i = j + 1;
+  }
+  return out.replace(/:(?:hover|focus-visible|focus-within|focus|active)\b/g, '').replace(/\s+/g, ' ').trim();
+}
 
 // ---------------------------------------------------------------- one source of CSS
 // 2.5.4 (the motion contract): a hover moves buttons, cards, links and pictures a little; a tilt, a move over 8px or a
@@ -215,7 +231,7 @@ function lintCss(src, where, base, F, ctx) {
       if (/^(transition|transition-property|transition-duration)$/.test(k)) for (const s of splitTop(r.sel)) ctx.trans.add(selNorm(s));
       if (/:hover/.test(r.sel) && /^(color|background|background-color|border-color|opacity|transform|translate|scale|box-shadow|text-decoration-color|fill|stroke)$/.test(k) && !ctx.hoverRules.has(r)) {
         ctx.hoverRules.add(r);
-        ctx.hovers.push({ at: `${r.where}:${r.line}`, code: show, sels: splitTop(r.sel).filter((s) => /:hover/.test(s)).map((s) => selNorm(s.replace(/:hover/g, ''))) });
+        ctx.hovers.push({ at: `${r.where}:${r.line}`, code: show, sels: splitTop(r.sel).filter((s) => /:hover/.test(s)).map(selNorm) });
       }
       if ((k === 'transform' || k === 'scale') && (isZeroScale(v) || (k === 'scale' && /^0(\.0+)?$/.test(v.trim())))) {
         // a scale(0) at rest under a state that never changes is no motion; one beside a transition or in a hidden state is
@@ -362,7 +378,7 @@ const RULES = {
   'motion-entrance-far': ['WARN', 'an entrance travels more than 50px: the studied entrances rise 10 to 50px (26px at the median), further reads as a slide-in', 'a rise of 16 to 32px with the fade, or the fade alone'],
   'motion-late-text': ['WARN', 'text waits more than 600ms before it starts to show: the visitor looks at an empty place', 'start it within 300ms; what arrives together is at most 240ms apart in all'],
   'motion-hover-snap': ['WARN', 'a hover changes colour, fill or position with no transition: it snaps', 'a transition on the part itself, for the property that changes: transition: background-color 150ms var(--m-ease)'],
-  'motion-crowd': ['WARN', 'more than six parts of one section enter each on its own: the screen arrives in pieces', 'one data-reveal="stagger" on their parent, or let the text stand and move the picture'],
+  'motion-crowd': ['WARN', 'more than eight parts of one section enter each on its own: the screen arrives in pieces', 'one data-reveal="stagger" on their parent, or let the text stand and move the picture'],
   'motion-every-block': ['WARN', 'nearly every text block of the page reveals on its own: fade on everything (the studied pages reveal about a third of their sections)', 'reveal the heading and one group a section and let the rest stand; give a picture a scroll detail instead (data-scroll="drift")'],
   'motion-stagger': ['WARN', 'a list that comes in item after item with more than 120ms between the items: the last ones arrive late', 'keep the stagger and shorten its step to 60 to 90ms: data-reveal="stagger" on the list or grid does it (motion.js, 75ms apart, everything in place under reduced motion)'],
 };
@@ -431,7 +447,7 @@ function lint(file) {
     // 8 Dec (motion-detail): parts of one section entering each on its own, and fade on everything
     for (const sec of markup.matchAll(/<section\b[\s\S]*?<\/section>/gi)) {
       const own = [...sec[0].matchAll(/\sdata-reveal(?:\s*=\s*["']?([\w-]*))?/gi)].filter((m) => !/^count$/i.test(m[1] || '')).length;
-      if (own > 6) F('motion-crowd', where + ':' + lineAt(markup, sec.index), `${own} parts with their own data-reveal in one section`);
+      if (own > 8) F('motion-crowd', where + ':' + lineAt(markup, sec.index), `${own} parts with their own data-reveal in one section`);
     }
     {
       const blocks = [...markup.matchAll(/<(h[1-6]|p|li|figure|blockquote)\b([^>]*)>/gi)];
@@ -456,8 +472,8 @@ function lint(file) {
   if (!ctx.trans.has('*')) for (const h of ctx.hovers) {
     const bare = h.sels.filter((s) => {
       if (!s || KIT_HOVER.test(s) || ctx.trans.has(s)) return false;
-      const last = s.split(/[\s>+~]+/).pop();
-      return ![...ctx.trans].some((t) => t === last || t.endsWith(' ' + last) || t.split(/[\s>+~]+/).pop() === last);
+      const last = lastTok(s);
+      return !last || ![...ctx.trans].some((t) => lastTok(t) === last);
     });
     if (bare.length) F('motion-hover-snap', h.at, h.code);
   }

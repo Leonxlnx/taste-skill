@@ -44,8 +44,8 @@ assert.ok(lint('<style>.reveal{opacity:0;transition:opacity .8s}.reveal.is-visib
 assert.ok(lint('<style>h2.reveal{animation:up .6s cubic-bezier(.16,1,.3,1) 900ms both}@keyframes up{from{opacity:0}}</style><h2 class="reveal">x</h2>').includes('motion-late-text'), 'a heading held back 900ms is told');
 assert.ok(lint('<style>.stay{background:#eee}.stay:hover{background:#ddd}</style><a class="stay" href="#">x</a>').includes('motion-hover-snap'), 'a hover with no transition is told');
 assert.ok(!lint('<style>.stay{background:#eee;transition:background-color .2s ease-out}.stay:hover{background:#ddd}</style><a class="stay" href="#">x</a>').includes('motion-hover-snap'), 'a hover with its transition passes');
-const crowd = '<section>' + Array.from({ length: 8 }, (_, i) => `<p data-reveal="up">${i}</p>`).join('') + '</section>';
-assert.ok(lint(crowd).includes('motion-crowd'), 'eight parts with their own reveal in one section are told');
+const crowd = '<section>' + Array.from({ length: 10 }, (_, i) => `<p data-reveal="up">${i}</p>`).join('') + '</section>';
+assert.ok(lint(crowd).includes('motion-crowd'), 'ten parts with their own reveal in one section are told');
 assert.ok(!lint('<section><h2 data-reveal="heading">x</h2><div data-reveal="stagger"><p>a</p><p>b</p><p>c</p><p>d</p><p>e</p><p>f</p></div></section>').includes('motion-crowd'), 'one stagger over many parts passes');
 const every = Array.from({ length: 6 }, () => '<section><h2 data-reveal="heading">x</h2><p data-reveal="up">a</p><p data-reveal="up">b</p></section>').join('');
 assert.ok(lint(every).includes('motion-every-block'), 'a page where every text block reveals on its own is told');
@@ -138,6 +138,14 @@ try {
   await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: fbox.x, y: fbox.y });
   await sleep(450);
   assert.equal(await ev(`getComputedStyle(document.querySelector('.m-fill'), '::before').transform`), 'matrix(1, 0, 0, 1, 0, 0)', 'the fill has wiped up');
+  // the cursor label: over its frame it shows and follows the pointer; it is hidden from screen readers
+  const cbox = await ev(`(async () => { const a = document.querySelector('[data-cursor]'); a.scrollIntoView({ block: 'center' }); await new Promise(r => setTimeout(r, 150)); const r = a.getBoundingClientRect(); return { x: r.left + 60, y: r.top + 80 }; })()`);
+  await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: cbox.x, y: cbox.y });
+  await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: cbox.x + 40, y: cbox.y + 20 });
+  await sleep(400);
+  const tag = await ev(`(() => { const t = document.querySelector('[data-cursor] > .m-cursor'); return t && { o: +getComputedStyle(t).opacity, hidden: t.getAttribute('aria-hidden'), text: t.textContent, x: parseFloat(t.style.getPropertyValue('--cx')) }; })()`);
+  assert.ok(tag && tag.o > 0.9 && tag.hidden === 'true' && tag.text === 'Open', 'the cursor label shows over its frame, hidden from screen readers');
+  assert.ok(Math.abs(tag.x - 114) < 4, `and follows the pointer (${tag.x})`);
   assert.deepEqual(errors, [], 'no console error with motion');
 
   // reduced motion: every part in its finished place

@@ -480,6 +480,12 @@ html.m-live [data-scroll="turn"].m-turn-on:not(.is-turned) {
   html:not([data-motion="off"]) .m-rows > * { transition: opacity 250ms var(--m-ease); }
   html:not([data-motion="off"]) .m-rows:has(> :hover) > :not(:hover), html:not([data-motion="off"]) .m-rows:has(> :focus-within) > :not(:focus-within) { opacity: .45; }
 }
+/* data-cursor="<word>": on a playful page only, a small label naming the action ("View", "Play", "Drag") follows the
+   pointer over a picture or film frame (the studied pages: 16% have one). The pointer itself stays; touch, reduced
+   motion and the keyboard see no label (motion.js adds it only for a fine pointer with motion on) */
+:where([data-cursor].m-cursor-on) { position: relative; }
+.m-cursor { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; padding: 6px 12px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: var(--t-small); line-height: 1.2; white-space: nowrap; opacity: 0; scale: .9; transform: translate(var(--cx, 0px), var(--cy, 0px)); transition: opacity 200ms var(--m-ease), scale 200ms var(--m-ease); }
+[data-cursor].is-pointing > .m-cursor { opacity: 1; scale: 1; }
 /* focus: the ring settles in from 6px out to its 2px in 160ms; with no motion it simply shows. Zero specificity, so
    any part with a transition of its own keeps it */
 @media (prefers-reduced-motion: no-preference) {

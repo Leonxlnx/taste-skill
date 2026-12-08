@@ -1021,6 +1021,30 @@ function rollLabels() {
   });
 }
 
+// data-cursor: the label follows the pointer inside its frame, easing a fifth of the way each frame (a fine pointer, motion on)
+function cursorLabels() {
+  if (!live() || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll('[data-cursor]:not(.m-cursor-on)').forEach(frame => {
+    frame.classList.add('m-cursor-on');
+    const tag = document.createElement('span');
+    tag.className = 'm-cursor'; tag.setAttribute('aria-hidden', 'true'); tag.textContent = frame.dataset.cursor || 'View';
+    frame.append(tag);
+    let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+    const step = () => {
+      x += (tx - x) * .2; y += (ty - y) * .2;
+      tag.style.setProperty('--cx', x.toFixed(1) + 'px'); tag.style.setProperty('--cy', y.toFixed(1) + 'px');
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > .5 ? requestAnimationFrame(step) : 0;
+    };
+    frame.addEventListener('pointermove', e => {
+      const r = frame.getBoundingClientRect();
+      tx = e.clientX - r.left + 14; ty = e.clientY - r.top + 14;
+      if (!frame.classList.contains('is-pointing')) { x = tx; y = ty; frame.classList.add('is-pointing'); }
+      if (!raf) raf = requestAnimationFrame(step);
+    });
+    frame.addEventListener('pointerleave', () => frame.classList.remove('is-pointing'));
+  });
+}
+
 function scrollParts() {
   document.querySelectorAll('[data-hover="index"]').forEach(p => { try { indexList(p); } catch (e) { console.warn('motion.js: index list', e); } });
   const parts = [...document.querySelectorAll('[data-scroll]')].filter(el => !el.__mSc);
@@ -1057,6 +1081,7 @@ function pageMotion() {
   reveals2();
   scrollParts();
   rollLabels();
+  cursorLabels();
 }
 reducedQ.addEventListener('change', () => { if (reduced()) { html.classList.remove('m-live', 'm-sdt'); revealAll(); document.querySelectorAll('[data-scroll="pan"]').forEach(panSize); document.querySelectorAll('.m-steps-on').forEach(p => p.classList.remove('m-steps-on')); document.querySelectorAll('.m-seq-on').forEach(p => p.classList.remove('m-seq-on')); } });
 addEventListener('beforeprint', revealAll);
