@@ -1,0 +1,55 @@
+/* taste-skill grounds.css - the grounds of assets/grounds (references/grounds.md). Link after system.css; load
+   grounds.js with defer. One ground on a section: <section class="ground" data-ground="limewash" data-quiet="left">.
+   The colours are the section's own tokens; --gr-a is the base, --gr-b the second tone, --gr-c a third, --gr-ink the
+   detail and shadow tone. Without script the section keeps its flat --gr-a. */
+
+.ground { position: relative; isolation: isolate; background-color: var(--gr-a, var(--bg)); }
+.ground > .gr-canvas, .ground > .gr-layer {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; display: block; pointer-events: none;
+  background-size: 100% 100%; background-repeat: no-repeat;
+}
+
+/* the tones each ground mixes from (all from the page's palette) */
+.ground { --gr-a: var(--bg); --gr-b: var(--surface); --gr-c: var(--accent); --gr-ink: var(--ink); }
+[data-ground="limewash"], [data-ground="stone"] { --gr-b: color-mix(in oklab, var(--surface), var(--ink) 7%); }
+[data-ground="linen"] { --gr-b: color-mix(in oklab, var(--surface) 80%, var(--accent)); }
+[data-ground="glaze"] { --gr-b: color-mix(in oklab, var(--bg) 78%, var(--accent)); }
+[data-ground="metal"] { --gr-a: color-mix(in oklab, var(--surface) 85%, var(--muted)); }
+[data-ground="perforated"] { --gr-a: var(--surface); }
+[data-ground="sky"] { --gr-b: color-mix(in oklab, var(--accent) 55%, var(--bg)); }
+[data-ground="field"] { --gr-b: color-mix(in oklab, var(--accent) 60%, var(--bg)); }
+[data-ground="sweep"] { --gr-a: var(--surface); }
+[data-ground="mark"] { --gr-b: color-mix(in oklab, var(--bg) 93%, var(--ink)); }
+[data-ground="duotone"] { --gr-b: color-mix(in oklab, var(--bg) 60%, var(--accent)); }
+[data-ground="photo"] { --gr-ink: var(--p-inv-bg, #111); }
+[data-ground="flow"], [data-ground="bars"], [data-ground="dots"] { --gr-b: color-mix(in oklab, var(--accent) 55%, var(--bg)); --gr-c: var(--ink); }
+
+/* leaf shadows: two layers, the near one sways a little when motion is welcome */
+[data-ground="leaves"] > .gr-layer { mix-blend-mode: multiply; transform-origin: 70% 0; }
+[data-ground="leaves"] > .gr-layer[data-layer="far"] { opacity: 0.55; }
+[data-ground="leaves"] { background-color: var(--gr-a); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-ground="leaves"][data-motion="sway"] > .gr-layer[data-layer="near"] { animation: gr-sway 9s ease-in-out infinite alternate; }
+  [data-ground="leaves"][data-motion="sway"] > .gr-layer[data-layer="far"] { animation: gr-sway 13s ease-in-out -4s infinite alternate-reverse; }
+}
+@keyframes gr-sway { from { transform: translate3d(0, 0, 0) rotate(0deg); } to { transform: translate3d(-4px, 2px, 0) rotate(0.5deg); } }
+
+/* a shaped lower edge: the next section's ground (--gr-next) cut into this one */
+.gr-edge { position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(20px, 4vw, 56px); z-index: 0; pointer-events: none; color: var(--gr-next, var(--bg)); }
+.gr-edge svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.gr-edge[data-kind="torn"] { filter: drop-shadow(0 -1px 1px rgb(0 0 0 / 0.1)); height: clamp(14px, 2.4vw, 32px); }
+.gr-edge[data-kind="arch"] { height: clamp(32px, 6vw, 88px); }
+
+/* a wipe that follows the story: the previous ground (--gr-prev) lifts off this one as it enters; still without
+   scroll-driven animation or under reduced motion */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ground[data-change="wipe"]::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; background: var(--gr-prev, transparent); transform-origin: 50% 0;
+      animation: gr-wipe linear both; animation-timeline: view(); animation-range: entry 0% entry 70%;
+    }
+  }
+}
+@keyframes gr-wipe { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+
+@media print { .ground { background-image: none !important; } .ground > .gr-canvas, .ground > .gr-layer { display: none; } }
