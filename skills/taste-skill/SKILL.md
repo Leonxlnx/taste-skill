@@ -281,7 +281,7 @@ world within the limits of `expressive.md`, each naming its source.
    section's form the one its content asks for; does every picture show what its heading says;
    where is the page empty or cramped? Fix that first; then the gate (`gate.md`). A gate run takes 2 to 4 minutes (9.5 at most): run it in the
    foreground with your shell's longest timeout (Claude Code's Bash tool: `timeout: 600000`) and wait
-   for its `GATE:` line; a run moved to the background is read to that line, never started twice. Fix what it lists and run it again until its last line is `GATE: PASS`
+   for its `GATE:` line; a run moved to the background is read to that line, never started twice. Each `WARN` line it prints is one thing to fix or to name in the report (a few a page; notes for the report come on one line). Fix what it lists and run it again until its last line is `GATE: PASS`
    or `GATE: OPEN`, three gate rounds at most (in Claude Code it also runs when you finish). Between
    gate rounds use `consistency.mjs index.html --quick --widths 1440,390` for the part you changed, not the full
    run. Before the last gate round take the close look (below), run `node <skill>/scripts/perf.mjs index.html --profile <dir>` and
@@ -322,7 +322,7 @@ Before the first page, in full: `compose.md`, `sections.md`, `layout-v4.md`, `sy
 | The rhythm of your kind (study it, never copy it) | [layouts.md](references/layouts.md) | [Developer tool](assets/pages/software.html), [consumer app](assets/pages/app.html), [hardware](assets/pages/product.html), [place](assets/pages/place.html) |
 | Composing a section from its content, the idea seeds, the worked examples | `compose.md` | `assets/own`, `library/ideas.json` |
 | The page as a story: shapes, spine, handover devices | `story.md` | `library/stories.json` |
-| The page's one picture idea (the plan's `picture` line: photograph, ground, 3D piece, drawing, type poster or screen), its word budget, its one hard scale change and the wordmark; the gate's study WARNs | `picture-idea.md` | `scripts/picture-idea.mjs`, `scripts/study-checks.mjs` |
+| The page's one picture idea (the plan's `picture` line: photograph, ground, 3D piece, drawing, type poster or screen), its word budget, its one hard scale change and the wordmark; the gate's study checks (picture-cover FAILs a place, product, service or portfolio first screen under a picture for less than 35%) | `picture-idea.md` | `scripts/picture-idea.mjs`, `scripts/study-checks.mjs` |
 | How the page is built along the scroll (the plan's `architecture` line): pinned, sideways, zoom, index, long read. A skeleton shows the architecture only; its `data-ar-filler` parts are replaced by the dealt kit sections | `architecture.md` | `assets/architecture`, `scripts/architecture.mjs` |
 | The plan by kind, the deal, compositions and recipes | `sections.md`, `sections-library.md` | `assets/starter.html` |
 | A lively or loud page: its moves, limits and type | `expressive.md` | `assets/expressive` |
