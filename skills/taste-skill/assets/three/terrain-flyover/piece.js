@@ -7,8 +7,10 @@
   The ground is a heightfield from seeded noise (ridged mountains, a rolling valley floor carved along the route, so
   the route follows real low ground). The sun's light and the shadows the ridges throw are worked out once on the CPU
   and kept in the vertex colours, so a frame costs one unlit draw. The shader adds the contour lines (every
-  `contour` units, every fifth one stronger, antialiased with fwidth and thinned where they would crowd) and the
-  route, read from a mask drawn once from above (flat on the ground at any height, drawn up to the head). Fog in the
+  `contour` units, every fifth one stronger, antialiased with fwidth and thinned where they would crowd), read from
+  the heights with Catmull-Rom weights per pixel so they run smooth through the grid's triangles, and the route, cut
+  from a distance field drawn once from above (flat on the ground at any height, a crisp antialiased edge at any
+  size, its width tapering toward the camera, drawn up to the head). Fog in the
   page's ground colour takes the far edges, so the model never shows an edge and the sky is the page itself: the
   headline sits there.
 
@@ -21,8 +23,8 @@
   sun (degrees round, 0-360), color (the lit ground, default the page's surface), line (the route, default --accent).
 
   Laptop frame budget, measured (renderer.info, 1440x900 host at DPR 1.5): 2 draw calls, 81k triangles (a 200 x 200
-  grid and the marker), 1 texture (the 512 x 2048 route mask, about 5 MB with mipmaps); no shadow map, no
-  post pass. Building the model takes about 150 ms on a laptop CPU, once.
+  grid and the marker), 2 textures (the 512 x 2048 route field, about 5 MB with mipmaps; the 201 x 201 float
+  heights, 160 KB); no shadow map, no post pass. Building the model takes about 200 ms on a laptop CPU, once.
 */
 
 export default {
@@ -61,8 +63,10 @@ export default {
     const relief = 1.6 * opts.relief;
     const heightAt = (x, z) => {
       const u = x / 12, v = z / 12;
-      const ridge = noise.ridged(u * 2.1 + 11, v * 2.1 - 7, 6);
-      const hills = noise.fbm(u * 1.6 - 3, v * 1.6 + 5, 5) * 0.5 + 0.5;
+      // four octaves each: the finest keeps about seven grid points a wave; finer ones fell between the points and
+      // came out as steps in the contour lines
+      const ridge = noise.ridged(u * 2.1 + 11, v * 2.1 - 7, 4);
+      const hills = noise.fbm(u * 1.6 - 3, v * 1.6 + 5, 4) * 0.5 + 0.5;
       const valley = kit.smooth(0.15, 2.4, distToRoute(x, z));   // 0 on the route, 1 away from it
       return relief * (0.04 + 0.32 * hills * (0.4 + 0.6 * valley) + 0.95 * ridge * ridge * valley * valley);
     };
@@ -106,51 +110,92 @@ export default {
     }
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
 
-    // the route mask, drawn from above over the route's own box (denser than the whole model): red = the line,
-    // green = how far along the route times red (premultiplied, so the shader reads green / red and the soft edge
-    // never passes for an early part of the route); blurred a little so the threshold gives a smooth edge
+    // the route as a distance field, drawn once from above over the route's own box (the same scale both ways): red
+    // is 1 on the line and falls to 0 at FIELD world units from it (40 strokes, widest and darkest first), green is
+    // how far along the route. The shader cuts the line from it at any width with an antialiased edge, so the line
+    // stays crisp right under the camera and its width can taper with the distance to the eye.
+    const FIELD = 0.09;
     let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
     for (const v of planPts) { x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); z0 = Math.min(z0, v.y); z1 = Math.max(z1, v.y); }
-    x0 -= 0.4; x1 += 0.4; z0 -= 0.4; z1 += 0.4;
-    const TW = 512, TH = 2048, rc = document.createElement('canvas');
-    rc.width = TW; rc.height = TH;
-    const g2 = rc.getContext('2d');
-    g2.fillStyle = '#000'; g2.fillRect(0, 0, TW, TH);
-    g2.lineCap = 'round'; g2.lineWidth = (0.05 / (x1 - x0)) * TW; g2.filter = 'blur(1.5px)';
-    const toT = (v) => [((v.x - x0) / (x1 - x0)) * TW, ((v.y - z0) / (z1 - z0)) * TH];
-    for (let i = 1; i < planPts.length; i++) {
-      g2.strokeStyle = `rgb(255, ${Math.round((i / (planPts.length - 1)) * 255)}, 0)`;
-      g2.beginPath(); g2.moveTo(...toT(planPts[i - 1])); g2.lineTo(...toT(planPts[i])); g2.stroke();
+    const TW = 512, TH = 2048;
+    const upp = Math.max((x1 - x0 + 0.8) / TW, (z1 - z0 + 0.8) / TH);   // world units a texel
+    { const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2; x0 = cx - (TW * upp) / 2; x1 = cx + (TW * upp) / 2; z0 = cz - (TH * upp) / 2; z1 = cz + (TH * upp) / 2; }
+    const toT = (v) => [(v.x - x0) / upp, (v.y - z0) / upp];
+    const layer = () => { const c = document.createElement('canvas'); c.width = TW; c.height = TH; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, TW, TH); g.lineCap = g.lineJoin = 'round'; return [c, g]; };
+    const [rc, g2] = layer(), [ac, g3] = layer();
+    const passes = 40;
+    for (let k = 0; k < passes; k++) {
+      g2.lineWidth = (2 * FIELD * (1 - k / passes)) / upp;
+      const v = Math.round((255 * (k + 1)) / passes);
+      g2.strokeStyle = `rgb(${v},${v},${v})`;
+      g2.beginPath(); g2.moveTo(...toT(planPts[0])); for (let i = 1; i < planPts.length; i++) g2.lineTo(...toT(planPts[i])); g2.stroke();
     }
+    g3.lineWidth = (2.4 * FIELD) / upp;
+    for (let i = 1; i < planPts.length; i++) {
+      const v = Math.round(((i - 0.5) / (planPts.length - 1)) * 255);
+      g3.strokeStyle = `rgb(0,${v},0)`;
+      g3.beginPath(); g3.moveTo(...toT(planPts[i - 1])); g3.lineTo(...toT(planPts[i])); g3.stroke();
+    }
+    const dR = g2.getImageData(0, 0, TW, TH), dA = g3.getImageData(0, 0, TW, TH).data;
+    for (let i = 0; i < dA.length; i += 4) dR.data[i + 1] = dA[i + 1];
+    g2.putImageData(dR, 0, 0);
     const routeTex = new THREE.CanvasTexture(rc);
     routeTex.anisotropy = 8;
     routeTex.flipY = false;
     routeTex.wrapS = routeTex.wrapT = THREE.ClampToEdgeWrapping;
+    // the heights as a float texture: the shader reads them with Catmull-Rom weights, so contour lines run smooth
+    // through the grid's triangles instead of kinking at every edge
+    const hTex = new THREE.DataTexture(H, row, row, THREE.RedFormat, THREE.FloatType);
+    hTex.minFilter = hTex.magFilter = THREE.NearestFilter;
+    hTex.needsUpdate = true;
     const showRoute = opts.route !== false && opts.route !== 'false';
 
     const lineCol = new THREE.Color(opts.line || palette.accent);
     const contourCol = new THREE.Color(kit.mixHex(palette.bg, palette.ink, dark ? 0.6 : 0.5));
-    const uniforms = { uContour: { value: opts.contour }, uContourCol: { value: contourCol }, uRoute: { value: routeTex }, uRouteCol: { value: lineCol }, uAhead: { value: new THREE.Color(kit.mixHex(kit.mixHex(palette.surface, palette.bg, 0.5), palette.accent, 0.38)) }, uHead: { value: 0 }, uBox: { value: new THREE.Vector4(x0, z0, 1 / (x1 - x0), 1 / (z1 - z0)) }, uShow: { value: showRoute ? 1 : 0 } };
+    const uniforms = { uContour: { value: opts.contour }, uContourCol: { value: contourCol }, uRoute: { value: routeTex }, uRouteCol: { value: lineCol }, uAhead: { value: new THREE.Color(kit.mixHex(kit.mixHex(palette.surface, palette.bg, 0.5), palette.accent, 0.38)) }, uHead: { value: 0 }, uBox: { value: new THREE.Vector4(x0, z0, 1 / (x1 - x0), 1 / (z1 - z0)) }, uShow: { value: showRoute ? 1 : 0 },
+      uField: { value: FIELD }, uWidth: { value: 0.021 }, uRef: { value: 3.5 }, uHeadP: { value: new THREE.Vector2() }, uHeadDir: { value: new THREE.Vector2(0, -1) }, uH: { value: hTex }, uN: { value: N }, uS: { value: S } };
     const mat = new THREE.MeshBasicMaterial({ vertexColors: true });
     mat.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, uniforms);
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP = position;');
       sh.fragmentShader = sh.fragmentShader
-        .replace('#include <common>', '#include <common>\nvarying vec3 vP;\nuniform float uContour, uHead, uShow;\nuniform vec4 uBox;\nuniform vec3 uContourCol, uRouteCol, uAhead;\nuniform sampler2D uRoute;')
+        .replace('#include <common>', `#include <common>
+          varying vec3 vP;
+          uniform float uContour, uHead, uShow, uField, uWidth, uRef, uN, uS;
+          uniform vec4 uBox;
+          uniform vec2 uHeadP, uHeadDir;
+          uniform vec3 uContourCol, uRouteCol, uAhead;
+          uniform sampler2D uRoute, uH;
+          float hT(ivec2 c) { c = clamp(c, ivec2(0), ivec2(int(uN))); return texelFetch(uH, c, 0).r; }
+          vec4 crw(float t) { float t2 = t * t, t3 = t2 * t; return vec4(-0.5 * t3 + t2 - 0.5 * t, 1.5 * t3 - 2.5 * t2 + 1.0, -1.5 * t3 + 2.0 * t2 + 0.5 * t, 0.5 * t3 - 0.5 * t2); }
+          float hCubic(vec2 p) {
+            vec2 g = (p + 0.5 * uS) / uS * uN, i = floor(g), f = g - i;
+            vec4 wx = crw(f.x), wz = crw(f.y);
+            ivec2 b = ivec2(i) - 1;
+            float s = 0.0;
+            for (int j = 0; j < 4; j++) s += wz[j] * (wx.x * hT(b + ivec2(0, j)) + wx.y * hT(b + ivec2(1, j)) + wx.z * hT(b + ivec2(2, j)) + wx.w * hT(b + ivec2(3, j)));
+            return s;
+          }`)
         .replace('#include <color_fragment>', `#include <color_fragment>
           if (uContour > 0.0) {
-            float k = vP.y / uContour;
+            float k = hCubic(vP.xz) / uContour;
             float w = fwidth(k);
             float l = 1.0 - smoothstep(0.0, w * 1.1, abs(fract(k - 0.5) - 0.5));
-            float major = 1.0 - step(0.08, abs(fract(k / 5.0 + 0.5) - 0.5) * 5.0);
+            float major = 1.0 - smoothstep(0.06, 0.1, abs(fract(k / 5.0 + 0.5) - 0.5) * 5.0);
             float fade = 1.0 - smoothstep(0.2, 0.7, w);
             diffuseColor.rgb = mix(diffuseColor.rgb, uContourCol, l * fade * mix(0.32, 0.7, major));
           }
           vec2 ruv = (vP.xz - uBox.xy) * uBox.zw;
           vec4 rm = texture2D(uRoute, ruv);
           float inBox = step(0.0, ruv.x) * step(ruv.x, 1.0) * step(0.0, ruv.y) * step(ruv.y, 1.0);
-          float on = smoothstep(0.4, 0.6, rm.r) * uShow * inBox;
-          float done = 1.0 - smoothstep(uHead - 0.004, uHead + 0.004, rm.g / max(rm.r, 0.05));
+          // the line: its half width grows slower than the distance to the eye, so it narrows toward the camera
+          float d = (1.0 - rm.r) * uField;
+          float hw = clamp(uWidth * pow(length(vP - cameraPosition) / uRef, 0.55), uWidth * 0.3, uWidth * 2.2);
+          float aa = fwidth(d) * 0.8 + 1e-5;
+          float on = (1.0 - smoothstep(hw - aa, hw + aa, d)) * step(0.01, rm.r) * uShow * inBox;
+          // drawn up to the head: far from it by how far along (green), near it by which side of the head it lies
+          float ahead = dot(vP.xz - uHeadP, uHeadDir), aa2 = fwidth(ahead) + 1e-5;
+          float done = mix(step(rm.g, uHead), 1.0 - smoothstep(-aa2, aa2, ahead), 1.0 - smoothstep(0.02, 0.04, abs(rm.g - uHead)));
           diffuseColor.rgb = mix(diffuseColor.rgb, mix(uAhead, uRouteCol, done), on);`);
     };
     const ground = new THREE.Mesh(geo, mat);
@@ -168,7 +213,7 @@ export default {
     ctx.camera = camera;
     const labels = [...ctx.el.querySelectorAll('[data-three-at]')].map((el) => ({ el, at: kit.clamp(parseFloat(el.dataset.threeAt) || 0), pos: new THREE.Vector3(), show: 0 }));
     labels.forEach((l) => { l.el.classList.add('three-label'); route3.getPointAt(l.at, l.pos); l.pos.y += 0.03; });
-    const disposables = [geo, mat, routeTex, marker.geometry, marker.material];
+    const disposables = [geo, mat, routeTex, hTex, marker.geometry, marker.material];
 
     const look = new THREE.Vector3(), at = new THREE.Vector3(), tmp = new THREE.Vector3();
     return {
@@ -188,7 +233,11 @@ export default {
         look.y = at.y + 0.06 * opts.height;
         camera.lookAt(look);
         uniforms.uHead.value = head;
-        marker.position.copy(at); marker.position.y += 0.04;
+        route3.getTangentAt(head, tmp); uniforms.uHeadDir.value.set(tmp.x, tmp.z).normalize();
+        uniforms.uHeadP.value.set(at.x, at.z).addScaledVector(uniforms.uHeadDir.value, 0.012);   // the line runs in under the marker
+        uniforms.uRef.value = camera.position.distanceTo(at);
+        // the marker stands on the ground at the head (the route curve's own height runs a little off the mesh)
+        marker.position.set(at.x, heightAt(at.x, at.z) + 0.026, at.z);
         for (const l of labels) l.show = kit.smooth(l.at - 0.22, l.at - 0.14, head);   // a place is named as it comes into view
         kit.placeLabels(ctx, labels);
       },
