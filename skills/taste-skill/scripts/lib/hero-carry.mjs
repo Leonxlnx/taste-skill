@@ -15,9 +15,9 @@ export const PHOTO_LARGE = ['photo', 'place', 'film', 'bleed-foot-left', 'bleed-
   'side-spine', 'slider-stage', 'diptych', 'split-halves', 'cell-grid', 'index-first', 'picture-wall',
   'headline-photo-strip', 'masthead', 'short-rise', 'object-stage', 'object-flank'];
 // the photograph off the edge beside a felt surface on the text side (grounds composition photo-beside)
-// (the surface makes the text side a picture too: a photograph of half the width or a full-height panel the type runs
-// over, beside a text side of its own)
-export const PHOTO_BESIDE = ['split-halves', 'cell-grid', 'type-over-panel', 'wordmark-top'];
+// (grounds.md photo-beside: the photograph bleeds off the top, the free side and the bottom, about half the width; a
+// template whose photograph takes a third beside its words does not carry it: fix-32a sample plans, Halde)
+export const PHOTO_BESIDE = ['split-halves', 'cell-grid'];
 // type over a made picture: the ground, drawing or 3D field fills the hero and the headline sits on its calm part
 export const OVER_GROUND = ['statement', 'word', 'giant-left-type', 'number-led'];
 // the name is the picture: on one flat colour of the palette, nothing beside it

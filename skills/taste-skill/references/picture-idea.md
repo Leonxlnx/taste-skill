@@ -40,7 +40,7 @@ lines agree:
   | Idea | Templates |
   |---|---|
   | photo, plain or treated | the full-bleed and large-photo heroes (photo, the place hero but its split form, the bleed heroes, film, diptych, split-halves, slider-stage, side-spine, masthead and others) |
-  | photo beside paper or limewash | split-halves, cell-grid, type-over-panel, wordmark-top |
+  | photo beside paper or limewash | split-halves, cell-grid (the photograph about half the width, to the edges) |
   | ground, drawn scene | type over the ground: statement, word, giant-left-type, number-led (a drawn map also map-ground) |
   | three product-turn, exploded-assembly | the product stage: object-stage, object-flank, giant-word-behind |
   | three terrain-flyover | type over it, or a bleed hero |
