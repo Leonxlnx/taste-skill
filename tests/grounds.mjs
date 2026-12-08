@@ -21,7 +21,7 @@ try {
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets', 'grounds', 'index.json'), 'utf8'));
   const comps = new Set(index.compositions.map((c) => c.id));
   assert.ok(index.grounds.length >= 16 && index.grounds.length <= 24, `${index.grounds.length} grounds`);
-  for (const cut of ['linen', 'stone', 'sweep', 'field']) assert.ok(!index.grounds.some((g) => g.id === cut), `${cut} was cut`);
+  for (const cut of ['linen', 'stone', 'sweep', 'field', 'glaze']) assert.ok(!index.grounds.some((g) => g.id === cut), `${cut} was cut`);
   const js = fs.readFileSync(path.join(root, 'assets', 'grounds', 'grounds.js'), 'utf8');
   for (const g of index.grounds) {
     assert.ok(['picture', 'surface'].includes(g.role), `${g.id} role`);
@@ -43,7 +43,7 @@ try {
     for (const r of res) assert.ok(r.compositions?.length && r.why, `${page}: ${r.id} says why and how`);
   }
   const first = (page, brief, ...more) => JSON.parse(ok('deal', '--page', page, '--brief', brief, '--json', ...more))[0].id;
-  assert.equal(first('product', 'wheel-thrown stoneware and porcelain from a pottery with a kiln'), 'glaze');
+  assert.equal(first('product', 'wheel-thrown stoneware and porcelain from a pottery with a kiln'), 'duotone');   // its own pots, pressed into two tones
   assert.equal(first('place', 'a guesthouse with rooms full of morning sun'), 'window');
   assert.equal(first('place', 'mountain huts on one hiking trail'), 'topo');
   assert.equal(first('software', 'realtime voice ai models streaming audio'), 'flow');
@@ -63,7 +63,7 @@ try {
   // 4. check: demos pass on a warm, a saturated and a dark palette; text on the busy side and a plain gradient fail
   const pages = [];
   const demo = (id, pal, ...more) => { const out = path.join(dir, `${pal}${more.includes('--busy') ? '-busy' : ''}`); ok('demo', id, '--palette', pal, '--out', out, ...more); return path.join(out, `${id}.html`); };
-  const pass = [demo('window', 'flour-terracotta'), demo('terrazzo', 'white-link-blue'), demo('mark', 'white-link-blue'), demo('glaze', 'flour-terracotta'), demo('topo', 'graphite-safety-orange'), demo('photo', 'graphite-safety-orange'), demo('paper', 'flour-terracotta')];
+  const pass = [demo('window', 'flour-terracotta'), demo('terrazzo', 'white-link-blue'), demo('mark', 'white-link-blue'), demo('sky', 'flour-terracotta'), demo('topo', 'graphite-safety-orange'), demo('photo', 'graphite-safety-orange'), demo('paper', 'flour-terracotta')];
   pages.push(...pass);
   const busy = demo('terrazzo', 'flour-terracotta', '--busy', '--comp', 'full-bleed');
   pages.push(busy);

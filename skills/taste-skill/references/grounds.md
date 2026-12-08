@@ -20,17 +20,17 @@ Every ground in `assets/grounds/index.json` names its `role` and the `compositio
 - `photo-beside`: the client's photograph bleeds off the free side and the bottom, about half the width, full height under the nav; the surface carries the text side.
 - `crop`: the brand mark larger than the screen in the accent, bleeding off the free side and the bottom.
 
-## The kit (18 grounds)
+## The kit (17 grounds)
 
 | Family | Grounds | Says |
 | --- | --- | --- |
-| material | paper (surface), limewash (surface), terrazzo, glaze, metal, perforated | what the client makes or builds with |
+| material | paper (surface), limewash (surface), terrazzo, metal, perforated | what the client makes or builds with |
 | light | window, leaves, sky | a room with sun, a garden, open air over the sea at a time of day |
 | place, brand | topo, mark | the land the client works in, the client's own mark |
 | photo | photo, duotone, halftone, dither | the client's real photograph, treated for the text |
 | shader (tech only, WebGL) | flow, bars, dots | a product on a screen: data in motion, speed, counting |
 
-Cut after a look at full size: linen (a grid at small scale), stone (read as cloth), studio sweep (an empty backdrop without its object), a two-tone colour field (a plain diagonal gradient), the mark as a repeated pattern (wallpaper). A photograph of the cloth or the stone does those better.
+Cut after a look at full size: linen (a grid at small scale), stone (read as cloth), studio sweep (an empty backdrop without its object), a two-tone colour field (a plain diagonal gradient), the mark as a repeated pattern (wallpaper), a stoneware glaze (its runs read as a curtain, the drip line as a cartoon). A photograph of the cloth, the stone or the pot does those better: a pottery gets `duotone` or `photo` of its own pots.
 
 ## Use
 

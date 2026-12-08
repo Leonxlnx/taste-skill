@@ -12,7 +12,6 @@
 /* the tones each ground mixes from (all from the page's palette) */
 .ground { --gr-a: var(--bg); --gr-b: var(--surface); --gr-c: var(--accent); --gr-ink: var(--ink); }
 [data-ground="limewash"] { --gr-b: color-mix(in oklab, var(--surface), var(--ink) 9%); }
-[data-ground="glaze"] { --gr-b: color-mix(in oklab, var(--bg) 42%, var(--accent)); }
 [data-ground="terrazzo"] { --gr-b: color-mix(in oklab, var(--surface) 88%, var(--muted)); }
 [data-ground="metal"] { --gr-a: color-mix(in oklab, var(--surface) 85%, var(--muted)); }
 [data-ground="perforated"] { --gr-a: var(--surface); }

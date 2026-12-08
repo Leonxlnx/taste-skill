@@ -182,50 +182,6 @@
 
   /* ------------------------------------------------------------ full-box grounds */
   const F = {};
-  // stoneware glaze, close up: the glaze (--gr-b) runs down the pot in long drips, pools dark in the runs and breaks
-  // thin and light over the ridges; it stops in a dripping line above the raw clay foot (the client's material at full
-  // size); iron speckles bleed a halo; where the text sits the glaze is thin and even
-  F.glaze = (k) => {
-    const { W, H } = k, n = noise2(k.seed), r = rng(k.seed + 31), q = k.quiet;
-    const dark = lum(k.a) < 0.2;
-    const G = k.b, P = mix(k.b, dark ? [0, 0, 0] : k.ink, 0.32), Bk = mix(k.b, k.a, 0.62), thin = mix(k.b, k.a, 0.7);
-    const clay = mix(k.a, mix(k.muted, k.accent, 0.4), dark ? 0.35 : 0.42), dC = slope(clay);
-    // the glaze line: where it ends, with drips of different length
-    const drips = new Float32Array(W);
-    for (let x = 0; x < W; x++) drips[x] = 0.84 + n(x / W * 5, 3.1, 256) * 0.03 + n(x / W * 31, 7.3, 256) * 0.006;
-    for (let d = 0; d < Math.round(W / (110 * k.dpr)); d++) {
-      const cx = r() * W, w = (8 + r() * 22) * k.dpr, len = 0.01 + r() ** 2 * 0.045;
-      for (let x = Math.max(0, Math.floor(cx - w)); x < Math.min(W, cx + w); x++) { const f = 1 - ((x - cx) / w) ** 2; drips[x] = Math.max(drips[x], drips[x] + len * Math.sqrt(Math.max(0, f))); }
-    }
-    const cv = pixels(canvas(W, H), (x, y, o) => {
-      const u = x / W, v = y / H, calm = q(u, v);
-      const wv = n(u * 2 + 5, v * 0.8, 256) * 0.9 + n(u * 0.7, v * 2.2 + 3, 256) * 0.6;
-      // runs: noise stretched downward, so the glaze reads as poured
-      let p = 0.5 + n(u * 2.6 + wv, v * 1.5, 256) * 0.55 + n(u * 11, v * 4, 256) * 0.1 + n(u * 1.2 + 4, v * 2.4 + 9, 256) * 0.35;
-      p = Math.min(1, Math.max(0, p));
-      const pool = Math.max(0, p - 0.5) * 1.3 * (0.25 + 0.75 * calm), brk = Math.max(0, 0.42 - p) * 1.8 * (0.25 + 0.75 * calm);
-      const edge = drips[x], inGlaze = v < edge;
-      if (inGlaze) {
-        const lip = Math.max(0, 1 - (edge - v) / 0.012) * 0.6 * (0.3 + 0.7 * calm);     // the glaze gathers at its edge
-        for (let c = 0; c < 3; c++) {
-          const base = thin[c] + (G[c] - thin[c]) * (0.3 + 0.7 * calm);
-          o[c] = base + (P[c] - base) * Math.min(1, pool + lip) + (Bk[c] - base) * brk;
-        }
-      } else put(o, clay, dC, n(u * 40, v * 40, 256) * 0.02 + (r() - 0.5) * 0.03);
-      const gloss = Math.exp(-((((u - 0.72) * 2.4) + (v - 0.3) * 0.4) ** 2) * 6) * 0.06 * calm * (inGlaze ? 1 : 0);
-      for (let c = 0; c < 3; c++) o[c] = o[c] + (1 - o[c]) * gloss;
-    });
-    const ctx = cv.getContext('2d'), iron = mix(mix(dark ? [0, 0, 0] : k.ink, k.accent, 0.25), k.b, 0.15), halo = mix(k.b, iron, 0.35);
-    const count = Math.round((W * H) / (4200 * k.dpr * k.dpr));
-    for (let i = 0; i < count; i++) {
-      const x = r() * W, y = r() * H, calm = q(x / W, y / H);
-      if (r() > 0.08 + 0.92 * calm) continue;
-      const s = (0.5 + r() ** 4 * 3.6) * k.dpr;
-      if (s > 1.2 * k.dpr) { const g = ctx.createRadialGradient(x, y, 0, x, y, s * 3.4); g.addColorStop(0, css(halo, 0.55)); g.addColorStop(1, css(halo, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, s * 3.4, 0, Math.PI * 2); ctx.fill(); }
-      ctx.fillStyle = css(iron, 0.55 + r() * 0.4); ctx.beginPath(); ctx.ellipse(x, y, s, s * (0.7 + r() * 0.3), r() * 3, 0, Math.PI * 2); ctx.fill();
-    }
-    return cv;
-  };
   // brushed metal: streaks along the grain and one broad sheen across it
   F.metal = (k) => {
     const { W, H } = k, n = noise2(k.seed), r = rng(k.seed + 41);

@@ -131,7 +131,6 @@ const COPY = {
   paper: ['Books bound by hand in Leipzig', 'A bindery and small press: cloth spines, gilt titles, short runs for authors and archives.', 'See the work'],
   limewash: ['Rooms with lime on the walls', 'We plaster and limewash old houses with the materials they were built with.', 'Book a visit'],
   terrazzo: ['Coffee on a terrazzo floor', 'An espresso bar in a 1962 pharmacy, open from seven every morning.', 'Find us'],
-  glaze: ['Glazed in clay and ash', 'Wheel-thrown stoneware plates, bowls and cups from our Lisbon studio.', 'Order stoneware'],
   metal: ['Espresso machines in brushed steel', 'One group, a lever and a boiler you can service yourself, made in Turin.', 'See the machines'],
   perforated: ['New routes on every wall each week', 'A bouldering hall with 1,200 m² of walls, open daily from ten to eleven.', 'Book a first visit'],
   window: ['Sleep on the dyke', 'A guesthouse near Husum with eleven rooms facing the North Sea or the salt meadows.', 'Book a room'],
@@ -150,7 +149,7 @@ const COPY = {
 const DARK = new Set(['photo', 'flow', 'bars', 'dots']);
 const PHOTO = { photo: 'm61895696-1200.webp', duotone: 'm62084632-1200.webp', halftone: 'm62084632-1200.webp', dither: 'm61895696-1200.webp' };
 // the photograph beside the text in the photo-beside composition (the client's work, room or product)
-const SIDE = { paper: 'm162973523-1200.webp', limewash: 'm61754292-1200.webp', glaze: 'm61716055-1200.webp', metal: 'm99398570-1200.webp', terrazzo: 'm61713347-1200.webp' };
+const SIDE = { paper: 'm162973523-1200.webp', limewash: 'm61754292-1200.webp', metal: 'm99398570-1200.webp', terrazzo: 'm61713347-1200.webp' };
 const COMPS = (INDEX.compositions || []).map((c) => c.id);
 const compOf = (id, o) => { const g = GROUNDS.find((x) => x.id === id); const c = o.comp && o.comp !== true ? o.comp : (g.compositions || ['full-bleed'])[0]; if (!COMPS.includes(c)) die(`no composition ${c} (${COMPS.join(', ')})`); return c; };
 function snippet(id, o) {
