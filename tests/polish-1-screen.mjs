@@ -3,7 +3,8 @@
 // with a product screen like round 14's interview-notes app (sessions, a transcript with a tagged moment, the study's
 // tags), serves it with the kit's grounds and motion files, and checks at 1440x900 and 390x844: the screen is placed
 // (gr-live, a scale between 0.42 and 1.25), its focus region is on screen below the text at a readable size, the box
-// crops the screen at its right or bottom edge, nothing of it rises over the text, no console error; with motion live
+// crops the screen at its right or bottom edge, nothing of it rises over the text, no console error; no word of the
+// app on screen is under 12 px at 1440, 768 and 390 (on narrow screens the ground crops to the in-focus row); with motion live
 // the push grows the scale by a few percent as the hero leaves, and under reduced motion it stays still.
 //   node tests/polish-1-screen.mjs            (TASTE_SKILL_TMP sets the temp folder)
 //   POLISH_SHOTS=<dir> node tests/polish-1-screen.mjs   also writes the hero at both sizes as JPEG
@@ -126,7 +127,7 @@ const page = `<!doctype html>
       </div>
       <div class="a-main" data-screen-focus>
         <header><b>Session 7</b><span>P7, 48 min, 3 tags</span></header>
-        <ol class="a-lines">${lines.map(([t, who, p, tag, you, hot]) => `<li${you ? ' data-you' : ''}${hot ? ' data-hot' : ''}><time>${t}</time><b>${who}</b><p>${p}</p>${tag ? `<span class="tag">${tag}</span>` : '<span></span>'}</li>`).join('')}</ol>
+        <ol class="a-lines">${lines.map(([t, who, p, tag, you, hot]) => `<li${you ? ' data-you' : ''}${hot ? ' data-hot data-screen-focus-narrow' : ''}><time>${t}</time><b>${who}</b><p>${p}</p>${tag ? `<span class="tag">${tag}</span>` : '<span></span>'}</li>`).join('')}</ol>
         <div class="a-wave">${wave.map((h, i) => `<i${i === 30 ? ' data-hot' : ''} style="--h:${h}"></i>`).join('')}</div>
       </div>
       <div class="a-tags"><h4><span>Tags</span><span>Sessions</span></h4>${tags.map(([n, c, on]) => `<div class="a-trow"${on ? ' data-on' : ''} style="--v:${(c / 12) * 100}"><b>${n}</b><em>${c}</em><i></i></div>`).join('')}</div>
@@ -159,11 +160,18 @@ try {
     if (m.method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(m.params.type)) errors.push(m.params.args.map((a) => a.value ?? a.description).join(' '));
   });
   await S('Page.enable'); await S('Runtime.enable');
-  const GEOM = `(() => { const sec = document.querySelector('[data-ground="screen"]'), sc = sec.querySelector('.gr-screen'), f = sc.querySelector('[data-screen-focus]');
+  const GEOM = `(() => { const sec = document.querySelector('[data-ground="screen"]'), sc = sec.querySelector('.gr-screen'), f = sc.querySelector(sec.dataset.screenFocus === 'narrow' ? '[data-screen-focus-narrow]' : '[data-screen-focus]');
+    const k = parseFloat(getComputedStyle(sc).scale) || 1, sb = sec.getBoundingClientRect(); let small = Infinity, smallText = '';
+    // the visible top: the screen's top edge, or lower where the ground cuts it (cropped to the in-focus row)
+    const vt = sc.getBoundingClientRect().top + (parseFloat(sc.style.getPropertyValue('--gr-ty1')) || 0) * k;
+    const w = document.createTreeWalker(sc, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) { if (!n.textContent.trim()) continue; const r = document.createRange(); r.selectNodeContents(n);
+      const on = [...r.getClientRects()].some((b) => b.width > 2 && b.right > Math.max(0, sb.left) && b.left < Math.min(innerWidth, sb.right) && b.bottom > Math.max(0, sb.top, vt) && b.top < Math.min(innerHeight, sb.bottom));
+      if (!on) continue; const px = parseFloat(getComputedStyle(n.parentElement).fontSize) * k; if (px < small) { small = px; smallText = n.textContent.trim().slice(0, 30); } }
     const R = (e) => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; };
     let tb = 0; for (const e of sec.querySelectorAll('.copy h1, .copy p, .copy .btn')) tb = Math.max(tb, e.getBoundingClientRect().bottom);
-    return { live: sec.classList.contains('gr-live'), scale: +sec.dataset.screenScale, sec: R(sec), sc: R(sc), f: R(f), tb, vw: innerWidth, vh: innerHeight, cssScale: getComputedStyle(sc).scale, mlive: document.documentElement.classList.contains('m-live') }; })()`;
-  for (const [w, h, name] of [[1440, 900, 'laptop'], [390, 844, 'phone']]) {
+    return { vt, small, smallText, used: sec.dataset.screenFocus, live: sec.classList.contains('gr-live'), scale: +sec.dataset.screenScale, sec: R(sec), sc: R(sc), f: R(f), tb, vw: innerWidth, vh: innerHeight, cssScale: getComputedStyle(sc).scale, mlive: document.documentElement.classList.contains('m-live') }; })()`;
+  for (const [w, h, name] of [[1440, 900, 'laptop'], [768, 1024, 'tablet'], [390, 844, 'phone']]) {
     errors = [];
     await S('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 600 });
     await S('Page.navigate', { url: `http://127.0.0.1:${port}/index.html` });
@@ -176,13 +184,18 @@ try {
       fs.writeFileSync(path.join(shots, `item2-screen-${w}.jpg`), Buffer.from(data, 'base64'));
     }
     assert(G.live, `${name}: the screen was not placed`);
-    assert(G.scale >= 0.42 && G.scale <= 1.25, `${name}: scale ${G.scale}`);
-    assert(G.sc.t >= G.tb + 8, `${name}: the screen rises over the text (screen top ${G.sc.t.toFixed(0)}, text bottom ${G.tb.toFixed(0)})`);
+    assert(G.scale >= 0.5 && G.scale <= 1.25, `${name}: scale ${G.scale}`);
+    assert(G.small >= 11.9, `${name}: the smallest app text on screen is ${G.small.toFixed(1)} px ("${G.smallText}"), under 12 px`);
+    assert(G.vt >= G.tb + 8, `${name}: the screen rises over the text (visible top ${G.vt.toFixed(0)}, text bottom ${G.tb.toFixed(0)})`);
     assert(G.sc.r > G.sec.r + 1 || G.sc.b > G.sec.b + 1, `${name}: the box does not crop the screen (it sits inside like a card)`);
     assert(G.f.l >= -1 && G.f.t < G.vh - 120, `${name}: the focus region is off screen (${JSON.stringify(G.f)})`);
     const fVisible = (Math.min(G.f.r, G.vw) - Math.max(G.f.l, 0)) / G.f.w;
-    assert(fVisible >= (w < 600 ? 0.8 : 0.85), `${name}: only ${(fVisible * 100).toFixed(0)}% of the focus region's width is on screen`);
+    // the in-focus row may run past the right edge on a phone (cut there), but it starts on screen and fills the width
+    const seen = Math.min(G.f.r, G.vw) - Math.max(G.f.l, 0);
+    if (G.used === 'narrow') assert(G.f.l >= 0 && seen >= Math.min(G.f.w, G.vw - 32) * 0.9, `${name}: the in-focus row is not on screen (${JSON.stringify(G.f)})`);
+    else assert(fVisible >= 0.85, `${name}: only ${(fVisible * 100).toFixed(0)}% of the focus region's width is on screen`);
     assert(G.f.w >= Math.min(560, G.vw * 0.8), `${name}: the focus region is small (${G.f.w.toFixed(0)} px wide)`);
+    if (w < 900) assert(G.used === 'narrow', `${name}: the focus did not give way to the in-focus row`);
     // the push: scrolled 40% of the hero, the scale grows by a few percent (motion live), never more than 5%
     let push = '';
     if (G.mlive) {
@@ -194,7 +207,7 @@ try {
       await ev(`window.scrollTo(0, 0); 1`);
     }
     assert(!errors.length, `${name}: console errors or warnings: ${errors.join(' | ')}`);
-    console.log(`ok - ${name} ${w}x${h}: screen at ${G.scale}x, focus ${G.f.w.toFixed(0)} px wide at y ${G.f.t.toFixed(0)}, cropped at ${G.sc.r > G.sec.r + 1 ? 'right' : ''}${G.sc.b > G.sec.b + 1 ? ' bottom' : ''}${push}`);
+    console.log(`ok - ${name} ${w}x${h}: screen at ${G.scale}x, smallest app text ${G.small.toFixed(1)} px, ${G.used} ${G.f.w.toFixed(0)} px wide at y ${G.f.t.toFixed(0)}, cropped at ${G.sc.r > G.sec.r + 1 ? 'right' : ''}${G.sc.b > G.sec.b + 1 ? ' bottom' : ''}${push}`);
   }
   // reduced motion: placed, no push
   await S('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });

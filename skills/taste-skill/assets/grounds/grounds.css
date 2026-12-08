@@ -59,8 +59,8 @@
   transform-origin: var(--gr-ox, 50%) var(--gr-oy, 0); translate: var(--gr-sx, 0) var(--gr-sy, 0); scale: var(--gr-ss, 1);
   /* fall-off from the focus: right and bottom fade into the ground before the box crops them (and the left, when the
      screen runs past the box's left edge) */
-  -webkit-mask-image: linear-gradient(to right, transparent var(--gr-lx0, 0), #000 var(--gr-lx1, 0), #000 var(--gr-mx0, 100%), transparent var(--gr-mx1, 100%)), linear-gradient(to bottom, #000 var(--gr-my0, 100%), transparent var(--gr-my1, 100%));
-  mask-image: linear-gradient(to right, transparent var(--gr-lx0, 0), #000 var(--gr-lx1, 0), #000 var(--gr-mx0, 100%), transparent var(--gr-mx1, 100%)), linear-gradient(to bottom, #000 var(--gr-my0, 100%), transparent var(--gr-my1, 100%));
+  -webkit-mask-image: linear-gradient(to right, transparent var(--gr-lx0, 0), #000 var(--gr-lx1, 0), #000 var(--gr-mx0, 100%), transparent var(--gr-mx1, 100%)), linear-gradient(to bottom, transparent var(--gr-ty0, 0), #000 var(--gr-ty1, 0), #000 var(--gr-my0, 100%), transparent var(--gr-my1, 100%));
+  mask-image: linear-gradient(to right, transparent var(--gr-lx0, 0), #000 var(--gr-lx1, 0), #000 var(--gr-mx0, 100%), transparent var(--gr-mx1, 100%)), linear-gradient(to bottom, transparent var(--gr-ty0, 0), #000 var(--gr-ty1, 0), #000 var(--gr-my0, 100%), transparent var(--gr-my1, 100%));
   -webkit-mask-composite: source-in; mask-composite: intersect;
 }
 /* before the script places it (and without script): the screen under the text at its own size, cropped by the box */
