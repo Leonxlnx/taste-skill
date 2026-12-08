@@ -25,7 +25,7 @@
       win over --bg (or --ground), --surface, --ink, --muted, --accent, --accent-ink;
     - scroll progress: ctx.p, 0..1 over the nearest [data-three-track] ancestor (a tall section with a sticky
       stage: 0 when its top meets the top of the screen, 1 when its bottom meets the bottom), or else over the
-      host's own pass through the screen; eased, so a jump of the scroll glides.
+      host's own pass through the screen (a hero starts at 0); eased, so a jump of the scroll glides.
 
   A piece is <id>/piece.js:
     export default {
@@ -269,8 +269,11 @@ function progressOf(el) {
     const run = Math.max(1, r.height - vh);
     return clamp(-r.top / run);
   }
-  const r = el.getBoundingClientRect();
-  return clamp((vh - r.top) / (vh + r.height));
+  // the host's own pass: 0 when its top comes in at the bottom of the screen (or at scroll 0 for a host already in
+  // the first screen, a hero), 1 when its bottom leaves at the top
+  const r = el.getBoundingClientRect(), y = window.scrollY || 0, top = r.top + y;
+  const from = Math.max(0, top - vh), to = top + r.height;
+  return clamp((y - from) / Math.max(1, to - from));
 }
 
 function reducedMotion() { return HAS_DOM && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
@@ -347,7 +350,7 @@ export function mount(el, piece, options = {}) {
         pause, resume, ctx, rec,
         snapshot(type = 'image/png', quality = 0.9, at) {
           const p = at ?? (piece.posterAt ?? 0.35);
-          ctx.raw = ctx.p = p; ctx.t = piece.posterTime ?? 2;
+          ctx.raw = ctx.p = p; ctx.t = piece.posterTime ?? 0;
           api.frame(ctx.t, 0, true); renderer.render(ctx.scene, ctx.camera);
           return canvas.toDataURL(type, quality);
         },

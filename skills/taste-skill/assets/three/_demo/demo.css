@@ -9,7 +9,7 @@ a { color: inherit; }
 .bar a { text-decoration: none; }
 .btn { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
 .hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; min-height: calc(100svh - 72px); padding: 0 var(--pad) 48px; align-items: center; }
-.hero h1 { margin: 0; font: var(--display-weight) clamp(48px, 6.4vw, 104px)/0.95 var(--font-display); letter-spacing: -0.03em; max-width: 9ch; }
+.hero h1 { margin: 0; font: var(--display-weight) clamp(48px, 6.4vw, 104px)/0.95 var(--font-display); letter-spacing: -0.03em; max-width: 12ch; }
 .hero p { margin: 28px 0 32px; max-width: 30ch; font-size: clamp(18px, 1.4vw, 21px); color: var(--muted); }
 .after { padding: 120px var(--pad) 160px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
 .after h2 { grid-column: 1 / span 6; margin: 0; font: var(--display-weight) clamp(32px, 3.6vw, 56px)/1.05 var(--font-display); letter-spacing: -0.02em; }
