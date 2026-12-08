@@ -3,10 +3,10 @@
 //   node tools/draw.mjs list
 //   node tools/draw.mjs make <kind> --preset <name> (--from index.html | --palette <id> | --colours "#bg,#ink,#accent") [--seed n] [--ratio wide|tall] --out assets/<name>.svg
 // A .css --out for a mark pattern writes one tile as a background class.
-import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {readPalette} from './cli.mjs';
+import {writeFile} from '../scripts/lib/files.mjs';
 import * as scene from './lib/draw/scene.js';
 import * as map from './lib/draw/map.js';
 import * as mark from './lib/draw/mark.js';
@@ -30,7 +30,7 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
         const [,w,h]=r.tile.match(/width="([\d.]+)" height="([\d.]+)"/);
         out=`.draw-mark-${o.preset??'field'}{background:url("data:image/svg+xml,${encodeURIComponent(r.tile).replace(/'/g,'%27')}") 0 0/${w}px ${h}px repeat}\n`;
       }
-      if(o.out){fs.mkdirSync(path.dirname(path.resolve(o.out)),{recursive:true});fs.writeFileSync(o.out,out);console.log('Wrote '+o.out+' ('+out.length+' bytes)');}
+      if(o.out){writeFile(o.out,out);console.log('Wrote '+o.out+' ('+out.length+' bytes)');}
       else process.stdout.write(out);
     }else throw Error('Use list or make <kind>.');
   }catch(e){console.error(e.message);process.exit(1);}
