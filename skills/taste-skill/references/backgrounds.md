@@ -15,13 +15,16 @@ The PLAN names the page ground and any band or chapters. Quiet pages use at most
 
 Use the `grounds` line from `start.mjs plan`. Repeated grounds and changes take their spacing from `layout-v4.md`.
 
-## Other kinds stay flat
+## Other kinds: one ground idea from the client
 
-Product, service and place (site-kind other): every ground and panel is a flat CSS colour and
-photographs are shown as they are. No gradient (a hard-stop two-tone included), grain, paper,
-halo, texture, pattern, glass, contour, canvas, `backdrop-filter`, gradient mask, or shadow or tint
-on the interface. Never run `pick.mjs` for them: its `index.json` still lists grounds for product,
-service and place, and those are not used. A product page with site-kind tech is dealt as tech. A hardware object may take the quiet mist named on its plan behind the object alone. This rule is about grounds and panels. A picture inside a section (a drawn object, a device, a product window, a stand-in for a photograph) is not a ground: it keeps one light, three tones and its contact shadow (`craft.md`).
+Product, service and place (site-kind other) get one ground idea a page, made from the client's own
+material, place or product: a treated photograph, the material close up, light on a real surface,
+the place as a map, the brand mark as one big crop (`assets/grounds`, `references/grounds.md`,
+`scripts/ground.mjs deal`). It fills the hero as its picture and may return in one band or the
+close; the sections between are flat CSS colour, and photographs elsewhere are shown as they are.
+Never a texture for its own sake, a decorative gradient (a hard-stop two-tone included), glass,
+`backdrop-filter`, gradient mask, halo, or shadow or tint on the interface. Never run `pick.mjs`
+for them: its `index.json` still lists grounds for product, service and place, and those are not used. A product page with site-kind tech is dealt as tech. A hardware object may take the quiet mist named on its plan behind the object alone. This rule is about grounds and panels. A picture inside a section (a drawn object, a device, a product window, a stand-in for a photograph) is not a ground: it keeps one light, three tones and its contact shadow (`craft.md`).
 
 ## Tech: the CSS grounds
 

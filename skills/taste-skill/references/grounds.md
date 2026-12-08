@@ -1,0 +1,63 @@
+# Grounds from the client
+
+A page that keeps its hero on a pale flat ground with a boxed photo reads as a template. Studied sites keep most of the first screen under a made picture that names the client: the place photographed, the material close up, light falling on a real surface, the land as a map, the mark set large. `assets/grounds` makes those pictures from code with the page's own colour tokens; `scripts/ground.mjs` lists, deals, makes and checks them.
+
+## The rule
+
+- **One ground idea a page.** It comes from the client's material, place, product or mark, never from a wish for texture. It fills the hero as its picture, may come back in one band or in the close, and the sections between stay flat in the palette's tones.
+- **The picture side reads from across the room.** A visitor sees the idea at a glance: real light and shadow, a real tonal range, a clear shape or edge. A ground that looks like a blank page at 1440 wide is not a ground.
+- **The text side is calm.** `data-quiet` (left, right, center, top, bottom) tells the ground where the words sit; the ground is thin, fine or plain there and full elsewhere. The nav strip stays calm too.
+- **No empty half.** A texture does not fill half a hero. Use a composition (below): the ground is the picture over the whole screen, or a centred statement sits in it, or a photograph of the client stands beside a surface.
+- **Changes are cuts** at the section edge (`changes` in `index.json`: a cut, one shaped edge a page, one scroll-driven wipe a page). Never a fade between two grounds.
+
+## Roles and compositions
+
+Every ground in `assets/grounds/index.json` names its `role` and the `compositions` it supports.
+
+- `picture`: the ground is the hero picture. `surface`: felt on the text side only (paper, limewash), always beside a photograph of the client, never the hero alone.
+- `full-bleed`: the ground covers the hero; the headline sits on its calm part.
+- `statement`: a centred headline (one or two lines, large) with the ground calm in the middle and full around it.
+- `photo-beside`: a split hero. The client's photograph bleeds off the top, the free side and the bottom, about half the width, with no margin and no box; the nav sits in the text column; the surface carries the text side.
+- `crop`: the brand mark larger than the screen in the accent, bleeding off the free side and the bottom.
+
+## The kit (16 grounds)
+
+| Family | Grounds | Says |
+| --- | --- | --- |
+| material | paper (surface), limewash (surface), terrazzo, metal | what the client makes or builds with |
+| light | window, leaves, sky | a room with sun, a garden, open air over the sea at a time of day |
+| place, brand | topo, mark | the land the client works in, the client's own mark |
+| photo | photo, duotone, halftone, dither | the client's real photograph, treated for the text |
+| shader (tech only, WebGL) | flow (cool or neutral accents only), bars, dots | a product on a screen: data in motion, speed, counting |
+
+Cut after a look at full size: linen (a grid at small scale), stone (read as cloth), studio sweep (an empty backdrop without its object), a two-tone colour field (a plain diagonal gradient), the mark as a repeated pattern (wallpaper), a stoneware glaze (its runs read as a curtain, the drip line as a cartoon), a perforated sheet (a dot grid or a halftone fade at 1440). A photograph of the cloth, the stone, the pot or the wall does those better: a pottery gets `duotone` or `photo` of its own pots, a climbing hall its own wall.
+
+## Use
+
+```
+node scripts/ground.mjs deal --page place --brief "guesthouse on the dyke, rooms with morning sun" --palette flour-terracotta
+node scripts/ground.mjs make window --palette flour-terracotta --out site/
+node scripts/ground.mjs check site/index.html
+```
+
+`deal` gives three grounds from different families with the brief's words that call each and its compositions. `make` writes `grounds.css`, `grounds.js`, `tokens.css` and a snippet:
+
+```html
+<link rel="stylesheet" href="grounds.css">          <!-- after system.css -->
+<script src="grounds.js" defer></script>
+<section class="ground" data-ground="window" data-quiet="left" data-seed="3"> ... </section>
+```
+
+Attributes: `data-src` and `data-focus` (photo grounds), `data-time` and `data-horizon` (sky), `data-mark` (a path in a 100 x 100 box) or `data-initials` (mark), `data-motion="sway"` (leaves), `data-plant="none"` (window without the pot plant), `data-edge` with `--gr-next` and `data-change="wipe"` with `--gr-prev` (changes). Tones: `--gr-a` base, `--gr-b` second tone, `--gr-c` third, `--gr-ink` detail; each ground sets its own defaults from `--bg`, `--surface`, `--ink`, `--muted`, `--accent` in `grounds.css`. Light grounds (`palette: light`) go on a light band of a dark page.
+
+## How they are made
+
+- Textures are seamless tiles (periodic noise, strokes drawn wrapped); light, sky and fields are drawn once at the box's size with a triangular dither of one level (no bands).
+- Light is built from a drawn shape (a window with its bars, branches with leaves), skewed by the sun, blurred twice and blended sharp near the occluder and soft far from it; warm in the light, cool in the shade.
+- Photographs: graded toward the palette, a scrim measured so the text reaches 7:1 on the brightest part under it.
+- Shaders: start when in view, stop off screen, pixel ratio capped (1.5, 0.75 for the soft ones), a still before they start and when WebGL fails, the still under `prefers-reduced-motion`.
+- No image files, no third-party code. Paint cost 20 to 450 ms on a headless CPU at 1440 x 900.
+
+## Check
+
+`ground.mjs check <page.html>` hides the text, shoots the page and measures, under every text line: contrast at the darkest 5% of the ground (4.5:1, large text 3:1) and how busy it is (lightness spread above 24 fails); tile seams at the tile period; banding (long flat runs stepping one to three levels); console errors; paint time. Pictures standing on the ground (img, video, canvas) are left out of the seam and banding scans. Exit 1 on a FAIL.
