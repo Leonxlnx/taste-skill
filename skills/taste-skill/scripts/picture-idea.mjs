@@ -4,7 +4,7 @@
   (references/picture-idea.md). start.mjs plan runs the same deal and prints the same lines.
 
     node scripts/picture-idea.mjs deal --page <kind> --brief "<words>" [--has photo,ui,art,logo] [--sections <n>]
-                                       [--seed <n>] [--dark] [--accent "#hex"] [--held] [--photo-page] [--type-hero]
+                                       [--seed <n>] [--dark] [--accent "#hex"] [--photo-page] [--type-hero] [--hero-field] [--close-field]
                                        [--picture <id|family>] [--name "<client>"] [--face "<display family>"]
                                        [--weight <w>] [--json]
 
@@ -108,7 +108,9 @@ export function pictureCandidates(o = {}) {
     }
   }
   // ground: a made picture from the grounds kit (role picture only; surfaces never carry a hero alone)
-  for (const x of grounds) {
+  // (a gradient field, an effect or a scene the plan already put on the hero is its ground: no second one, no 3D, no drawing)
+  const fieldHero = !!o.heroField;
+  if (!fieldHero) for (const x of grounds) {
     if (x.role !== 'picture' || PHOTO_TREAT.includes(x.id)) continue;
     const kindOk = (x.kinds || []).includes(page) || (page === 'gaming' && (x.kinds || []).includes('tech'));
     if (!kindOk) continue;
@@ -119,13 +121,14 @@ export function pictureCandidates(o = {}) {
     if (x.id === 'dots' && !/\b(?:count|counts|counting|monitor|monitors|monitoring|metrics|uptime|events|signals|sensors?|telemetry|requests)\b/i.test(brief)) continue;
     if (x.id === 'mark' && !hits.length && !assets.has('logo') && !/\b(?:brand|label|studio|house|press|edition)\b/i.test(brief)) continue;
     if (!hits.length && !(x.family === 'shader' && TECHISH.has(page)) && x.id !== 'mark') continue;   // a ground needs the brief to speak for it
-    if (photoPage && x.family !== 'shader' && x.id !== 'mark') { if (hits.length < 2) continue; }   // photographs win unless the brief names the material twice
+    if (photoPage && x.id === 'mark') continue;                    // its shape is a drawn svg: never beside photographs (picture-mix)
+    if (photoPage && x.family !== 'shader') { if (hits.length < 2) continue; }   // photographs win unless the brief names the material twice
     const weight = (x.family === 'shader' ? 1.4 : 1) + Math.min(3, hits.length) * 0.9 + (x.weight === 3 ? 0.4 : 0);
     const comps = x.compositions || ['full-bleed'];
     out.push({ id: 'ground ' + x.id, family: 'ground', weight, why: hits.length ? 'the brief names ' + hits.slice(0, 3).join(', ') + ': ' + String(x.says || '').split(':')[0] : String(x.says || '').split(':')[0], ground: x.id, comp: o.typeHero && comps.includes('statement') ? 'statement' : comps.includes('full-bleed') ? 'full-bleed' : comps[0] });
   }
   // three: one piece a page, only where its index.json names the subject, never beside photographs of the same subject
-  for (const p of pieces) {
+  if (!fieldHero) for (const p of pieces) {
     const fit = THREE_FIT[p.id]; if (!fit || !fit.kinds.includes(page)) continue;
     const hits = w.hits(fit.words); if (!hits.length) continue;
     if (photoPage && p.id !== 'terrain-flyover') continue;
@@ -134,7 +137,7 @@ export function pictureCandidates(o = {}) {
     out.push({ id: 'three ' + p.id, family: 'three', weight: (photoPage ? 0.8 : 1.6) + Math.min(3, hits.length) * 0.7, why: 'the brief names ' + hits.slice(0, 3).join(', ') + ': ' + String(p.shows || '').split(':')[0], piece: p.id, shape });
   }
   // drawn: one hand a page, never with photographs or supplied art
-  if (!photoPage && !art) for (const d of DRAWN_FIT) {
+  if (!photoPage && !art && !fieldHero) for (const d of DRAWN_FIT) {
     if (!d.kinds.includes(page)) continue;
     const hits = w.hits(d.words); if (!hits.length) continue;
     out.push({ id: 'drawn ' + d.id, family: 'drawn', weight: 1 + Math.min(3, hits.length) * 0.7, why: 'the brief names ' + hits.slice(0, 3).join(', ') + ': a ' + d.kind + ' of ' + (d.kind === 'map' ? 'the ' + d.preset : 'the ' + d.preset) + ' in one hand', draw: d });
@@ -193,13 +196,20 @@ export function dealPicture(o = {}) {
   const r2 = rng((o.seed ?? 1) + ':picture-returns')();
   const returns = n && n <= 5 ? ['the close'] : n >= 8 ? (r2 < 0.5 ? ['a full-bleed band in the middle third', 'the close'] : ['a full-bleed band after the turn', 'the close'])
     : [r2 < 0.5 ? 'a full-bleed band in the middle third' : 'the close'];
-  return { pick, why: forced ? 'chosen with --picture' : 'dealt among ' + cands.length + ' that fit (' + famW.map((x) => x.f).join(', ') + ')', pool: cands.map((c) => ({ id: c.id, family: c.family, weight: +c.weight.toFixed(2) })), returns, small: !!(n && n <= 5) };
+  // a gradient field dealt for the close keeps the close: the idea comes back in the middle of the page instead
+  // (a type idea comes back once: the name or the word three times reads as a logo wall)
+  const once = pick.family === 'type' ? [returns[returns.length - 1]] : returns;
+  const back = o.closeField ? [...new Set(once.map((x) => (x === 'the close' ? 'a full-bleed band in the middle third' : x)))] : once;
+  return { pick, why: forced ? 'chosen with --picture' : 'dealt among ' + cands.length + ' that fit (' + famW.map((x) => x.f).join(', ') + ')', pool: cands.map((c) => ({ id: c.id, family: c.family, weight: +c.weight.toFixed(2) })), returns: back, small: !!(n && n <= 5) };
 }
+
+// the brief as a command argument: no quotes, cut at a word within 80 characters
+const shortBrief = (b) => { const t = String(b || '').replace(/["`$\\]/g, '').replace(/\s+/g, ' ').trim(); return t.length <= 80 ? t : t.slice(0, 80).replace(/\s+\S*$/, '').replace(/[,;:.\s]+$/, ''); };
 
 // the kit command that makes the idea, and what comes back later
 function make(p, o = {}) {
   const name = o.name || '<client name>', face = o.face || '<display face>', wt = o.weight || 600, page = o.page || '<kind>';
-  const brief = String(o.brief || '').replace(/"/g, '').slice(0, 80);
+  const brief = shortBrief(o.brief);
   switch (p.family) {
     case 'photo':
       if (p.id === 'art') return { make: 'the supplied artwork edge to edge (subskills/illustrate for what is missing)', back: 'another crop of the same artwork' };
@@ -207,7 +217,7 @@ function make(p, o = {}) {
       return { make: 'the client\'s own photograph full bleed, graded darker where the words sit (references/photos.md); node <skill>/scripts/ground.mjs make photo --src <photograph> --out assets/ground when it needs the scrim', back: 'another photograph of the client full bleed (another subject or crop, never the same picture twice)' };
     case 'ground':
       if (p.ground === 'mark') return { make: 'node <skill>/tools/draw.mjs make mark --preset crop --from index.html --out assets/mark-crop.svg (the shape; --mark-path for the client\'s own mark), placed by the grounds kit: node <skill>/scripts/ground.mjs make mark --out assets/ground (one big crop, never the repeated field)', back: 'the same mark crop on the close' };
-      return { make: 'node <skill>/scripts/ground.mjs make ' + p.ground + ' --out assets/ground, on the hero as <section class="ground" data-ground="' + p.ground + '"> (composition ' + p.comp + '; references/grounds.md)', back: 'the same ground on one band or the close (data-ground on that section); the sections between stay flat' };
+      return { make: 'node <skill>/scripts/ground.mjs make ' + p.ground + ' --out assets/ground, on the hero as <section class="ground" data-ground="' + p.ground + '"> (composition ' + p.comp + '; references/grounds.md)', back: 'the same ground on one band or the close (data-ground on that section)' };
     case 'three':
       return { make: '<div data-three="' + p.piece + '"' + (p.shape ? ' data-three-opts=\'{"shape":"' + p.shape + '"}\'' : '') + '> with assets/three/kit.js and kit.css, its poster from node <skill>/scripts/three-poster.mjs (references/three.md; about 690 KB more script, lazy, paused off screen, the poster under reduced motion)', back: 'the piece\'s poster or a second view at full width (one live piece a page)' };
     case 'drawn':
@@ -272,7 +282,7 @@ export function dealWordmark(o = {}) {
 }
 
 export function studyLines({ budget, scale, wordmark, name = '<client name>', page = '<kind>', brief = '' } = {}) {
-  const b = String(brief).replace(/"/g, '').slice(0, 80);
+  const b = shortBrief(brief);
   return {
     words: 'about ' + budget.target + ' words in main over about ' + budget.screens + ' screens (' + budget.lo + ' to ' + budget.hi + '; 40 a screen, nav and footer not counted; the gate WARNs over ' + budget.warn + '). Cut sentences before sections: pictures carry what words would say.',
     scale: scale.line + '. Everywhere else the headings keep one size; this is the one place the page jumps.',
@@ -284,7 +294,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const argv = process.argv.slice(2), cmd = argv[0];
   const opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : (argv[i + 1] !== undefined && !argv[i + 1].startsWith('--') ? argv[i + 1] : true); };
   if (cmd !== 'deal') { console.error('usage: node scripts/picture-idea.mjs deal --page <kind> --brief "<words>" [--has photo,ui] [--sections n] [--seed n] [--dark] [--accent #hex] [--json]'); process.exit(2); }
-  const o = { page: opt('page', 'product'), brief: opt('brief', ''), has: opt('has', ''), sections: opt('sections', 7), seed: opt('seed', 1), dark: !!opt('dark'), accent: opt('accent') === true ? undefined : opt('accent'), force: typeof opt('picture') === 'string' ? opt('picture') : null, photoPage: !!opt('photo-page'), typeHero: !!opt('type-hero'), name: opt('name'), face: opt('face'), weight: opt('weight') };
+  const o = { page: opt('page', 'product'), brief: opt('brief', ''), has: opt('has', ''), sections: opt('sections', 7), seed: opt('seed', 1), dark: !!opt('dark'), accent: opt('accent') === true ? undefined : opt('accent'), force: typeof opt('picture') === 'string' ? opt('picture') : null, photoPage: !!opt('photo-page'), typeHero: !!opt('type-hero'), heroField: !!opt('hero-field'), closeField: !!opt('close-field'), name: opt('name'), face: opt('face'), weight: opt('weight') };
   const deal = dealPicture(o);
   const budget = wordBudget(o.sections, { held: !!opt('held') });
   const scale = dealScale({ ...o, picture: deal });

@@ -1560,9 +1560,9 @@ if (cmd === 'deal') {
   const pi = await import('./picture-idea.mjs');
   const clientName = typeof opt('name') === 'string' ? opt('name') : (() => { try { return ((fs.readFileSync(path.join(dir, 'copy.md'), 'utf8').match(/^(?:Name|Client|Brand):[ \t]*([^\r\n|]{2,40})$/mi) || [])[1] || '').trim(); } catch { return ''; } })();
   const photoHero = ['place', 'photo', 'collage', 'triptych', 'film'].includes(hero.id) || hero.id === 'split' && page === 'place';
-  const pictureDeal = pi.dealPicture({ page, brief: briefWords, has: [...assets], sections, seed, dark, accent: palette.accent, photoPage: photoHero || !!big?.fetch, typeHero: ['statement', 'word', 'centred', 'editorial'].includes(hero.id) || /word|giant|masthead|title|spine/.test(hero.id), force: typeof opt('picture') === 'string' ? opt('picture') : null, recent: keep ? [] : recentIds('pictures') });
+  const pictureDeal = pi.dealPicture({ page, brief: briefWords, has: [...assets], sections, seed, dark, accent: palette.accent, photoPage: photoHero || !!big?.fetch, typeHero: ['statement', 'word', 'centred', 'editorial'].includes(hero.id) || /word|giant|masthead|title|spine/.test(hero.id), heroField: !!(gradient && gradient.slot !== 'close') || !!(effect && page !== 'gaming') || !!sceneHero, closeField: gradient?.slot === 'close', force: typeof opt('picture') === 'string' ? opt('picture') : null, recent: keep ? [] : recentIds('pictures') });
   if (!keep && !opt('no-record')) recordIds({ pictures: pictureDeal.pick.id, architectures: architecture.pick.id });
-  const wordsDeal = pi.wordBudget(sections, { held: architecture.held });
+  const wordsDeal = pi.wordBudget(sections);
   const scaleDeal = pi.dealScale({ page, brief: briefWords, seed, picture: pictureDeal });
   const wordmarkDeal = pi.dealWordmark({ page, brief: briefWords, seed, face: type?.display?.family || '', weight: type?.display?.[page] || (type?.display?.w || [])[1] || 600, picture: pictureDeal });
   const plan = {

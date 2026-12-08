@@ -44,7 +44,7 @@ Rules that hold for every idea:
 ## The word budget
 
 About 40 words a screen in the page outside the nav, the footer and the site header. The plan aims at one screen a
-section (4 to 9, one more for a held architecture): seven sections, about 280 words (260 to 340). Cut sentences
+section (4 to 8; a held stage adds scroll, not words): seven sections, about 280 words (260 to 340). Cut sentences
 before sections; a picture says what a paragraph would. Lists, menus, prices and tables are words too: keep them
 short.
 

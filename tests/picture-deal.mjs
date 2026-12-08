@@ -25,6 +25,8 @@ const ids = (o) => pi.pictureCandidates(o).map((c) => c.id);
   assert(!ids({ ...shore, has: 'photo' }).some((id) => id.startsWith('drawn ')), 'never a drawing on a page with photographs');
   assert(!ids({ ...shore, photoPage: true }).some((id) => id.startsWith('drawn ')), 'never a drawing beside stand-in photographs');
   assert(!ids({ ...shore, has: 'art' }).some((id) => id.startsWith('drawn ')), 'one hand: supplied art keeps the drawing out');
+  assert(!ids({ page: 'service', brief: 'brand design studio', has: 'photo' }).includes('ground mark'), 'the mark crop (a drawn svg) never beside photographs');
+  assert(ids({ page: 'service', brief: 'brand design studio' }).includes('ground mark'), 'the mark crop on a page without photographs');
   const bottle = { page: 'product', brief: 'olive oil from one grove in a glass bottle' };
   assert(ids(bottle).includes('three product-turn'), 'a bottle can turn in 3D');
   assert(!ids({ ...bottle, has: 'photo' }).includes('three product-turn'), 'never a 3D product beside photographs of it');
@@ -39,6 +41,9 @@ const ids = (o) => pi.pictureCandidates(o).map((c) => c.id);
   assert(ids({ page: 'software', brief: 'monitoring that counts failed jobs' }).includes('ground dots'), 'dots when the brief monitors');
   assert(!ids({ page: 'place', brief: 'night bar' }).some((id) => /ground (flow|bars|dots)/.test(id)), 'WebGL grounds only on tech pages');
   assert(!ids({ page: 'place', brief: 'garden terrace cafe', dark: true }).includes('ground leaves'), 'a light-only ground never on a dark hero');
+  const field = ids({ page: 'software', brief: 'cli that deploys preview builds', has: 'ui', heroField: true });
+  assert(!field.some((id) => /^(ground|three|drawn) /.test(id)) && field.includes('screen'), 'a gradient, effect or scene on the hero keeps grounds, 3D and drawings out: ' + field);
+  assert(!pi.dealPicture({ page: 'place', brief: 'bakery', sections: 9, seed: 'c', closeField: true }).returns.includes('the close'), 'a gradient on the close keeps the return off the close');
   ok('rules: no drawing beside photographs or art, 3D only where its index names the subject and no photographs of it, surfaces beside a photograph only, cut grounds never, flow on cool accents, dots when counting, WebGL on tech, light grounds on light pages');
 }
 {
@@ -49,7 +54,8 @@ const ids = (o) => pi.pictureCandidates(o).map((c) => c.id);
   assert.equal(pi.dealPicture({ page: 'place', brief: 'bakery', sections: 7, seed: 'x' }).pick.id, pi.dealPicture({ page: 'place', brief: 'bakery', sections: 7, seed: 'x' }).pick.id, 'the same seed, the same idea');
   const b = pi.wordBudget(7);
   assert.equal(b.screens, 7); assert.equal(b.target, 280); assert.equal(b.lo, 260); assert.equal(b.hi, 340); assert.equal(b.warn, 350);
-  assert.equal(pi.wordBudget(7, { held: true }).screens, 8, 'a held architecture adds a screen');
+  assert.equal(pi.wordBudget(10).screens, 8, 'eight screens at most (the studied pages: 7.5)');
+  assert.equal(pi.wordBudget(4).target, 160, 'four sections, 160 words');
   const wm = pi.dealWordmark({ page: 'place', brief: 'osteria', face: 'Fraunces', seed: 1 });
   assert(wm.over && wm.face !== 'Fraunces', 'an overused display face is swapped for the wordmark');
   assert.equal(pi.dealWordmark({ page: 'place', brief: 'set in Fraunces', face: 'Fraunces', seed: 1 }).face, 'Fraunces', 'a face the brief names stays');

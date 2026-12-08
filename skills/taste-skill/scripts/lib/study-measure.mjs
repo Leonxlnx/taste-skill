@@ -10,10 +10,11 @@ const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '
 const readJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return null; } };
 
 /* words: about 40 a screen in main (nav and footer not counted); the screens a page of n sections aims at.
-   The studied pages say about 290 words over 7.5 screens; round 14 said 447 over 9.4. */
-export function wordBudget(sections, { held = false } = {}) {
+   The studied pages say about 290 words over 7.5 screens; round 14 said 447 over 9.4. A screen a section, 4 to 8: a
+   held stage adds scroll, not words. */
+export function wordBudget(sections) {
   const n = Math.max(3, Number(sections) || 7);
-  const screens = Math.max(4, Math.min(9, n + (held ? 1 : 0)));
+  const screens = Math.max(4, Math.min(8, n));
   const target = Math.round(screens * 40 / 10) * 10;
   return { screens, target, lo: Math.round(screens * 37 / 10) * 10, hi: Math.round(screens * 48.5 / 10) * 10, warn: Math.round(target * 1.25) };
 }
