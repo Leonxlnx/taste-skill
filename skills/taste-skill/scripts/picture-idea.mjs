@@ -151,6 +151,8 @@ export function pictureCandidates(o = {}) {
   if (page === 'gaming') out.push({ id: art ? 'art' : 'drawn world', family: art ? 'photo' : 'drawn', weight: 3, why: art ? 'the supplied game art carries the page' : 'the game\'s own world, drawn (subskills/illustrate)' });
   // a scene dealt as the hero is the hero's picture: nothing else is dealt there
   if (o.sceneHero) return [{ id: 'scene', family: 'scene', weight: 1, why: 'the dealt scene is the hero' }];
+  // an effect the brief or --effect asked for is the hero's picture
+  if (o.effectHero) return [{ id: 'effect ' + o.effectHero, family: 'effect', weight: 1, why: 'the effect asked for is the hero' }];
   // nothing in hand and nothing in the brief: the hero's slot takes stand-in photographs (the screen on a software page)
   if (!out.length) out.push(['software', 'tech'].includes(page) ? { id: 'screen', family: 'screen', weight: 1, why: 'nothing else fits: the product\'s own screen at full bleed is the page\'s picture' }
     : { id: 'photo', family: 'photo', weight: 1, why: 'nothing else fits: stand-in photographs of the subject until the client sends theirs (references/photos.md)', ground: null, comp: 'full-bleed' });
@@ -202,7 +204,7 @@ export function dealPicture(o = {}) {
     : [r2 < 0.5 ? 'a full-bleed band in the middle third' : 'the close'];
   // a gradient field dealt for the close keeps the close: the idea comes back in the middle of the page instead
   // (a type idea comes back once: the name or the word three times reads as a logo wall)
-  const once = pick.id === 'type wordmark' ? ['the close'] : pick.family === 'type' ? ['a full-bleed band in the middle third'] : pick.family === 'scene' ? [] : returns;
+  const once = pick.id === 'type wordmark' ? ['the close'] : pick.family === 'type' ? ['a full-bleed band in the middle third'] : ['scene', 'effect'].includes(pick.family) ? [] : returns;
   const back = o.closeField ? [...new Set(once.map((x) => (x === 'the close' ? 'a full-bleed band in the middle third' : x)))] : once;
   return { pick, why: forced ? 'chosen with --picture' : 'dealt among ' + cands.length + ' that fit (' + famW.map((x) => x.f).join(', ') + ')', pool: cands.map((c) => ({ id: c.id, family: c.family, weight: +c.weight.toFixed(2) })), returns: back, small: !!(n && n <= 5) };
 }
@@ -240,6 +242,7 @@ function make(p, o = {}) {
 
 export function pictureLines(deal, o = {}) {
   const p = deal.pick, m = make(p, o), out = [];
+  if (p.family === 'effect') return [p.id + ': the effect asked for is the hero’s picture (the effect line below); no other picture, gradient or window there'];
   if (p.family === 'scene') return ['scene: the dealt scene is the hero’s picture; no other picture, gradient or window there'];
   out.push(p.id + ': ' + p.why + '. ' + (p.family === 'type' ? 'It is the hero: ' + (p.id === 'type page-word' ? 'the word' : 'the name') + ' at the full column width on a plain ground of the palette, no window, picture or gradient beside it'
     : p.family === 'screen' ? 'The hero’s picture is the product screen at full width under a short headline, on a plain band: no gradient or effect behind it'

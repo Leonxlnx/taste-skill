@@ -1443,12 +1443,14 @@ if (cmd === 'deal') {
   const photoHero = ['place', 'photo', 'collage', 'triptych', 'film'].includes(hero.id) || hero.id === 'split' && page === 'place';
   // a hero that shows the product's own window (a window template or a dealt peek, the UI in hand): the window is its picture
   const uiWindow = assets.has('ui') && ['software', 'tech'].includes(page) && (!!hero.window || !!peek) && !sceneHero;
-  const pictureDeal = pi.dealPicture({ page, brief: briefWords, has: [...assets], sections, seed, dark: !!(palette.bg && color.isDark(palette.bg)), accent: palette.accent, photoPage: photoHero || !!big?.fetch, typeHero: !heroSlot, slotHero: heroSlot, sceneHero: !!sceneHero, closeField: gradient?.slot === 'close', force: typeof opt('picture') === 'string' ? opt('picture') : uiWindow ? 'screen' : null, recent: keep ? [] : recentIds('pictures') });
+  // an effect the brief or --effect asked for, and dealt, is the hero's picture itself
+  const effectAsked = !keep && effectRequest && (!!effect || !!gradient?.moving) && !sceneHero ? (effect || gradient?.effect || 'moving field') : null;
+  const pictureDeal = pi.dealPicture({ page, brief: briefWords, has: [...assets], sections, seed, dark: !!(palette.bg && color.isDark(palette.bg)), accent: palette.accent, photoPage: photoHero || !!big?.fetch, typeHero: !heroSlot, slotHero: heroSlot, sceneHero: !!sceneHero, effectHero: effectAsked, closeField: gradient?.slot === 'close', force: typeof opt('picture') === 'string' ? opt('picture') : uiWindow && !effectAsked ? 'screen' : null, recent: keep ? [] : recentIds('pictures') });
   const pictureFamily = pictureDeal.pick.family;
   if (!keep && !opt('no-record')) recordIds({ pictures: pictureDeal.pick.id });
   let gaveWay = '';
-  if (!keep && pictureFamily !== 'scene' && gradient && gradient.slot !== 'close') { gaveWay = (gradient.moving ? 'the moving field ' : 'the gradient ') + (gradient.preset || gradient.tier); if (gradient.moving) effect = null; gradient = null; }
-  if (!keep && pictureFamily !== 'scene' && effect && page !== 'gaming') { gaveWay = gaveWay || 'the effect ' + effect; effect = null; }
+  if (!keep && !['scene', 'effect'].includes(pictureFamily) && gradient && gradient.slot !== 'close') { gaveWay = (gradient.moving ? 'the moving field ' : 'the gradient ') + (gradient.preset || gradient.tier); if (gradient.moving) effect = null; gradient = null; }
+  if (!keep && !['scene', 'effect'].includes(pictureFamily) && effect && page !== 'gaming') { gaveWay = gaveWay || 'the effect ' + effect; effect = null; }
   const wordsDeal = pi.wordBudget(sections);
   const scaleDeal = pi.dealScale({ page, brief: briefWords, seed, picture: pictureDeal });
   const wordmarkDeal = pi.dealWordmark({ page, brief: briefWords, seed, face: type?.display?.family || '', weight: type?.display?.[page] || (type?.display?.w || [])[1] || 600, picture: pictureDeal, heroWordmark: /wordmark|masthead|title-page/.test(hero.id), footer: footerWordmark });
@@ -1512,7 +1514,7 @@ if (cmd === 'deal') {
   const pairOk = id => !id ? id : UI_PAIRS.includes(id) && !uiPage ? null : drawnPage || !DRAWN_PAIRS.has(id) ? id : PHOTO_TWIN[id] || null;
   const pairList = list => [...new Set(list.map(pairOk).filter(Boolean))];
   // the hero's pair follows the picture idea: none for a ground, a 3D piece or a scene; the type hero's for a type idea
-  const heroPair = ['ground', 'three', 'scene'].includes(pictureFamily) ? null : pictureFamily === 'type' ? 'type-hero' : pairOk(heroPairRaw);
+  const heroPair = ['ground', 'three', 'scene', 'effect'].includes(pictureFamily) ? null : pictureFamily === 'type' ? 'type-hero' : pairOk(heroPairRaw);
   const viewPairs = pairList(viewPairsRaw);
   const sectionPairs = sectionPairsRaw ? sectionPairsRaw.map(pairList) : null;
   const CLOSE_RECIPE = {

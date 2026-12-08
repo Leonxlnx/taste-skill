@@ -147,8 +147,8 @@ ok('spread over 8 kinds x 40 seeded deals (with the machine\'s recent deals): no
       fam[f] = (fam[f] || 0) + 1;
       if (f !== 'screen' && (/product-window|dark-hero|data-work-window|hero--peek/.test(heroLine) || ['product-window', 'dark-hero'].includes(p.pairs?.hero))) why('a window on a hero whose picture is not the screen');
       if (f === 'type' && p.pairs?.hero && p.pairs.hero !== 'type-hero') why('nothing boxed beside the name, yet the hero pairs ' + p.pairs.hero);
-      if (p.gradient && p.gradient.slot !== 'close') why('a gradient on the hero beside the picture idea');
-      if (p.effect && page !== 'gaming') why('an effect on the hero beside the picture idea');
+      if (p.gradient && p.gradient.slot !== 'close' && f !== 'effect') why('a gradient on the hero beside the picture idea');
+      if (p.effect && page !== 'gaming' && f !== 'effect') why('an effect on the hero beside the picture idea');
       if (/^  (gradient|moving field) /m.test(out) && !(p.gradient && p.gradient.slot === 'close')) why('a printed hero gradient');
       if (p.footerWordmark !== (p.wordmark.big === 'footer')) why('two large wordmarks (footer ' + p.footerWordmark + ', wordmark ' + p.wordmark.big + ')');
       if (p.picture.id === 'type wordmark' && p.wordmark.big !== 'hero') why('the name is the hero picture but large on the ' + p.wordmark.big);

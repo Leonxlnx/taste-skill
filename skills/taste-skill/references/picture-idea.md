@@ -44,6 +44,7 @@ lines agree:
   footer's large wordmark was dealt, on the close when a page-wide word holds the hero. A type wordmark idea comes back
   as one word of the offer, never the name a second time.
 - A scene dealt as the hero is the hero's picture; nothing else is dealt there.
+- An effect the brief or `--effect` asked for, once dealt, is the hero's picture in the same way.
 
 Rules that hold for every idea:
 
