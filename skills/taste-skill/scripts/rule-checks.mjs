@@ -13,7 +13,8 @@
 //               a page with photographs shows no drawn illustration: an svg over 120x120 that is no icon, logo, chart,
 //               map, diagram or product window, or anything marked data-drawn)
 //   motion      motion-missing (FAIL, measured with motion allowed: 3 hero parts or more that change opacity or transform
-//               in the first 1.5 s; a reveal in 80% of the content sections as the page is scrolled down in steps; two
+//               in the first 1.5 s; two content sections or more that reveal or move as the page is scrolled down in steps (WARN
+//               motion-same: one entrance on more than 70% of them); two
 //               scroll-driven moments or more: a part whose transform follows the scroll position there and back, or a
 //               held (sticky or pinned) stage whose content changes while it is held; a hover transition on every button
 //               and card (transition-duration over 0 on transform, background, box-shadow or color); and, under
@@ -482,7 +483,27 @@ let range = 0, visible = false; for (const [i, a] of vals.entries()) for (const 
         if (states.size >= 3 && P.held.length < 2 && !P.held.some((x) => x.contains(e) || e.contains(x))) P.held.push(e);
       }
     });
-    const rows = secs.filter((s) => s !== hero).map((s) => { const P = per.get(s); return { sel: nameOf(s), reveal: P.reveal.length > 0 || P.linked.length > 0, parts: P.reveal.slice(0, 3).map(sel), linked: P.linked.slice(0, 3).map(sel), held: P.held.slice(0, 2).map(sel), faint: P.faint.filter((e) => !P.linked.includes(e)).slice(0, 2).map(sel) }; });
+    // the kind of a section's entrance, read from its first revealing part: the state furthest from where it settled,
+    // against the settled one (fade: opacity; rise or slide: a move; scale; clip), so the gate can tell one entrance
+    // used on every section (motion-same)
+    const at = new Map(track.map((t, j) => [t.e, j]));
+    const kindOf = (e) => {
+      const j = at.get(e); if (j == null) return '';
+      const ks = []; for (const st of S.steps) { if (inView(st.a[j])) ks.push(st.a[j].k); if (inView(st.b[j])) ks.push(st.b[j].k); }
+      if (ks.length < 2) return '';
+      const end = ks[ks.length - 1], ne = nums(end), op = (k) => parseFloat(k.split('|')[0]), clip = (k) => k.split('|')[5];
+      let far = null, fd = 0;
+      for (const k of ks) { const n = nums(k); const d = Math.abs(op(k) - op(end)) * 100 + n.reduce((a, v, i) => a + Math.abs(v - ne[i]), 0) + (clip(k) !== clip(end) ? 50 : 0); if (d > fd) { fd = d; far = k; } }
+      if (!far || fd < 2) return '';
+      const n = nums(far), out = [];
+      if (Math.abs(op(far) - op(end)) > 0.05) out.push('fade');
+      if (Math.abs(n[5] - ne[5]) + Math.abs(n[7] - ne[7]) > 4) out.push('rise');
+      if (Math.abs(n[4] - ne[4]) + Math.abs(n[6] - ne[6]) > 4) out.push('slide');
+      if (Math.abs(n[0] - ne[0]) > 2 || Math.abs(n[8] - ne[8]) > 2) out.push('scale');
+      if (clip(far) !== clip(end)) out.push('clip');
+      return out.join('+');
+    };
+    const rows = secs.filter((s) => s !== hero).map((s) => { const P = per.get(s); return { sel: nameOf(s), reveal: P.reveal.length > 0 || P.linked.length > 0, kind: P.reveal.length && !P.linked.includes(P.reveal[0]) ? kindOf(P.reveal[0]) : '', parts: P.reveal.slice(0, 3).map(sel), linked: P.linked.slice(0, 3).map(sel), held: P.held.slice(0, 2).map(sel), faint: P.faint.filter((e) => !P.linked.includes(e)).slice(0, 2).map(sel) }; });
     const heroRow = per.get(hero) ? { sel: nameOf(hero), linked: per.get(hero).linked.slice(0, 3).map(sel), held: per.get(hero).held.slice(0, 2).map(sel), faint: [] } : null;
     // a CSS scroll-driven animation (a scroll() or view() timeline) follows the scroll wherever it sits
     const timelines = [];
@@ -647,16 +668,18 @@ export const rulesMod = {
 
 export const motionRuleMod = {
   id: 'motion', phase: 'pass', quick: true,
-  checks: [{ id: 'motion-missing', sev: 'FAIL', what: 'a hero that does not enter as dealt (3 parts in 1.5 s, a headline set word by word or line by line being one; the picture for settle and aperture; nothing for still), reveals in under 80% of the content sections, no scroll-driven moment with a range a visitor sees (about 80px or .15 of scale), a button or card with no hover transition, or content left hidden under reduced motion' },
+  checks: [{ id: 'motion-missing', sev: 'FAIL', what: 'a hero that does not enter as dealt (3 parts in 1.5 s, a headline set word by word or line by line being one; the picture for settle and aperture; nothing for still), fewer than two content sections that reveal or move (an entrance, a scroll detail or the big moment), no scroll-driven moment with a range a visitor sees (about 80px or .15 of scale), a button or card with no hover transition, or content left hidden under reduced motion' },
+    { id: 'motion-same', sev: 'WARN', what: 'one entrance (the same fade, rise, slide, scale or clip) on more than 70% of the content sections, four or more' },
     { id: 'motion-big', sev: 'FAIL', what: 'no big moment: no stage held on screen for a screen of scroll or more while at least 40% of the viewport changes inside it, measured on the pixels with motion on at a desktop width' },
     { id: 'motion-hold', sev: 'WARN', what: 'a stage held for more than three screens of scroll (the one scene holds 1 to 3; a route or a walk through rooms takes what its stops need)' }],
-  fixes: { 'motion-big': 'build the big moment the plan dealt, as dealt: a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll (references/motion.md, The peak)', 'motion-missing': 'build the motion the contract asks for (references/motion.md; the sections in assets/sections/ carry it): the dealt hero entrance, a reveal in every content section, two scroll-driven moments, hover transitions, and a reduced-motion rule that shows everything' },
+  fixes: { 'motion-big': 'build the big moment the plan dealt, as dealt: a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll (references/motion.md, The peak)', 'motion-missing': 'build the motion the contract asks for (references/motion.md; the sections in assets/sections/ carry it): the dealt hero entrance, two sections or more that reveal or move, one scroll-driven moment, hover transitions, and a reduced-motion rule that shows everything' },
   summary: [
-    '  motion     motion-missing (measured with motion allowed: the dealt hero entrance in the first 1.5 s, a reveal in 80% of',
-    '             the content sections, one scroll-driven moment at a visible range (a transform that follows the scroll there and back, or a held',
+    '  motion     motion-missing (measured with motion allowed: the dealt hero entrance in the first 1.5 s, two content sections',
+    '             that reveal or move, one scroll-driven moment at a visible range (a transform that follows the scroll there and back, or a held',
     '             stage whose content changes), a hover transition on every button and card, everything visible under reduced motion),',
     '             motion-big (one stage held for a screen of scroll or more while 40% of the viewport changes inside it), each FAIL;',
-    '             motion-hold WARNs a stage held over three screens (a route or a walk through rooms excepted)',
+    '             motion-hold WARNs a stage held over three screens (a route or a walk through rooms excepted), motion-same one',
+    '             entrance on more than 70% of the content sections',
   ].join('\n'),
   flags: [],
   when: (ctx) => ctx.first,
@@ -689,7 +712,16 @@ export const motionRuleMod = {
       const A = await ctx.safe('motion analyse', () => tab.eval(`window.__rm.analyse(${wait})`, 300000));
       if (A) {
         const rows = A.rows, none = rows.filter((r) => !r.reveal);
-        if (rows.length && (rows.length - none.length) / rows.length < 0.8) miss('the section reveals', `${rows.length - none.length} of ${rows.length} content sections reveal as they are scrolled to (80% at least); still: ${none.slice(0, 4).map((r) => r.sel).join(', ')}${none.length > 4 ? ', ...' : ''}`, 'reveal every content section as it enters: the heading the way the plan dealt (data-reveal="heading"), the content and its pictures by up or stagger (a picture takes the dealt data-picture-reveal)');
+        // the floor (8 Dec): the hero's load and two sections that move as they are scrolled to, by an entrance, a scroll
+        // detail or the held big moment. The studied pages reveal about a third of their sections; ours revealed all, and
+        // an entrance on every block reads as a template (motion-same below)
+        const movers = rows.filter((r) => r.reveal || r.linked.length || r.held.length), floor = Math.min(2, rows.length);
+        const still = rows.filter((r) => !movers.includes(r));
+        if (rows.length && movers.length < floor) miss('the section reveals', `${movers.length} of ${rows.length} content sections reveal or move as they are scrolled to (two at least: an entrance, a scroll detail or the big moment); still: ${still.slice(0, 4).map((r) => r.sel).join(', ')}${still.length > 4 ? ', ...' : ''}`, 'give two sections or more that carry a beat an entrance (the heading the way the plan dealt, data-reveal="heading", the content by up or stagger), a scroll detail or the dealt big moment; the others may sit still');
+        // motion-same: one entrance on more than 70% of the content sections (four or more)
+        const kinds = {}; for (const r of rows) if (r.kind) kinds[r.kind] = (kinds[r.kind] || 0) + 1;
+        const [sameKind, sameN] = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0] || ['', 0];
+        if (rows.length >= 4 && sameN / rows.length > 0.7) F.push({ check: 'motion-same', sev: 'WARN', id: 0, sel: 'the section entrances', text: '', msg: `${sameN} of ${rows.length} content sections enter the same way (${sameKind}); the studied pages reveal about a third of their sections, and one entrance on every block reads as a template`, fix: `keep entrances for the sections that carry a beat (about a third to a half), let the others sit, and give one a scroll detail instead; if every section keeps its entrance, say why in the report (${REF})` });
         // a moment is a part that follows the scroll over a range a visitor sees (read from its transforms on the walk, or
         // a scroll timeline whose part covers such a range), or a held stage whose content changes
         const moments = new Set([...[...rows, ...(A.hero ? [A.hero] : [])].filter((r) => r.linked.length || r.held.length).map((r) => r.sel), ...A.timelines.filter((t) => t.seen).map((t) => t.s)]);

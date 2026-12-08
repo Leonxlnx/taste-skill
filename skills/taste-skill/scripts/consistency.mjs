@@ -284,7 +284,7 @@
 //              picture's or window's edge), picture-mix (photographs and drawn illustrations on one page), each FAIL;
 //              --rules-widths, --no-rules
 //   motion     motion-missing (FAIL, measured with motion allowed: 3 hero parts moving in the first 1.5 s, a reveal in
-//              80% of the content sections on a stepped scroll, two scroll-driven moments (a transform that follows the
+//              two content sections or more on a stepped scroll (motion-same WARNs one entrance on over 70%), two scroll-driven moments (a transform that follows the
 //              scroll there and back, or a held stage whose content changes), a hover transition on every button and
 //              card, and every part visible at the end under reduced motion); --no-motion
 //   added in 2.5.4 (the owner's 6 Dec rules, in a tab of their own at a first width of 1200 or more: scripts/finish-checks.mjs)

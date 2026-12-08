@@ -232,4 +232,4 @@ Every page's `<head>` holds, as `starter.html` has it:
 
 ## Motion
 
-Every page moves (house rule 5): the PLAN’s entrance, a reveal in every section and one big moment. Buttons, cards, links and pictures answer hover with motion; .98 on press and a visible focus ring. Timing and frame helpers are in `motion.md`.
+Every page moves (house rule 5): the PLAN’s entrance, reveals on the sections that carry a beat (two at least, never one entrance on every block) and one big moment. Buttons, cards, links and pictures answer hover with motion; .98 on press and a visible focus ring. Timing and frame helpers are in `motion.md`.

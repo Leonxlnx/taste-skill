@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 // study-gate: the gate's study measures both ways (references/picture-idea.md): picture-cover, word-budget and scale-flat
 // (scripts/study-checks.mjs, run here with a small stand-in for consistency.mjs's tab context in one headless Chrome),
-// and scroll-many (scripts/lib/study-measure.mjs, static).
-//   TASTE_SKILL_TMP=<dir> node tests/study-gate.mjs
+// and scroll-many (scripts/lib/study-measure.mjs, static); and the reveal floor (scripts/rule-checks.mjs, run through
+// consistency.mjs with the motion block only): the hero's load and two sections that move pass, one FAILs, and the same
+// entrance on more than 70% of the sections WARNs motion-same.
+//   TASTE_SKILL_TMP=<dir> node tests/study-gate.mjs [--no-motion]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { runCheck } from './run-check.mjs';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { createStaticServer, listenLocal } from '../skills/taste-skill/scripts/lib/serve.mjs';
 
@@ -105,5 +108,53 @@ try {
 } finally {
   await chrome.close(); server.close();
   fs.rmSync(dir, { recursive: true, force: true });
+}
+// ---------------------------------------------------------------- the reveal floor and motion-same (rule-checks.mjs)
+if (!process.argv.includes('--no-motion')) {
+  const mdir = fs.mkdtempSync(path.join(tmpBase, 'study-gate-motion-'));
+  const OTHERS = ['--no-visuals', '--no-address', '--no-rhythm', '--no-motion-hooks', '--no-area', '--no-basics', '--no-story', '--no-choices', '--no-rules', '--no-study', '--no-pictures2', '--no-phone2'];
+  // a page of six content sections; `moves` maps a section's number to how it moves: rise (an entrance from 40px below,
+  // fading in), fade (opacity only) or drift (a picture that follows the scroll by 160px there and back)
+  const mpage = (moves) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Halde: stoneware</title><style>
+  body{margin:0;font:18px/1.5 system-ui;color:#222;background:#f6f3ee} section{min-height:80vh;padding:128px 80px;box-sizing:border-box} h1{font-size:64px;margin:0} h2{font-size:40px;margin:0 0 24px}
+  .hero *{animation:in .9s ease-out both} .hero p{animation-delay:.1s} .hero a{animation-delay:.2s;display:inline-block} @keyframes in{from{opacity:0;transform:translateY(24px)}}
+  .rise{opacity:0;transform:translateY(40px);transition:opacity .9s ease-out,transform .9s ease-out} .fade{opacity:0;transition:opacity .9s ease-out} .in{opacity:1;transform:none}
+  .drift{width:420px;height:260px;background:#8a7a66}
+  a,button{transition:transform .2s} a:hover{transform:translateY(-2px)}
+  @media (prefers-reduced-motion: reduce){.rise,.fade{opacity:1;transform:none;transition:none}.hero *{animation:none}}
+</style></head><body><main><section class="hero"><h1>Glazed in clay</h1><p>Bowls and plates from Lisbon.</p><a href="#shop">Shop the bowls</a></section>
+${[1, 2, 3, 4, 5, 6].map((i) => `<section id="s${i}"><div class="${moves[i] === 'rise' || moves[i] === 'fade' ? moves[i] : ''}"><h2>Glaze ${i}</h2><p>Ash and clay, fired twice.</p></div>${moves[i] === 'drift' ? '<div class="drift" data-drift></div>' : ''}</section>`).join('\n')}
+</main><script>
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -25% 0px' });
+document.querySelectorAll('.rise, .fade').forEach((e) => io.observe(e));
+const d = document.querySelectorAll('[data-drift]');
+const drift = () => d.forEach((e) => { const r = e.parentElement.getBoundingClientRect(); const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight)); e.style.transform = 'translateY(' + (p * 160).toFixed(1) + 'px)'; });
+addEventListener('scroll', drift, { passive: true }); drift();
+</script></body></html>`;
+  const motionOf = async (name, moves) => {
+    const file = path.join(mdir, name + '.html');
+    fs.writeFileSync(file, mpage(moves));
+    const r = await runCheck([path.join(SKILL, 'scripts', 'consistency.mjs'), file, '--quick', '--type', 'place', '--widths', '1440', '--json', '--no-sweep', '--no-narrow', '--profile', path.join(mdir, 'profile'), '--out', path.join(mdir, name), ...OTHERS], mdir, 480000);
+    if (r.timedOut || ![0, 1].includes(r.status)) throw new Error(name + ': ' + (r.error || r.stderr));
+    const rep = JSON.parse(r.stdout.slice(r.stdout.indexOf('{')));
+    return rep.widths.flatMap((w) => w.findings).filter((x) => ['motion-missing', 'motion-same'].includes(x.check));
+  };
+  const show = (f) => JSON.stringify(f.map((x) => x.check + ': ' + x.msg));
+  const reveals = (f) => f.filter((x) => x.check === 'motion-missing' && /content sections (reveal|move)/.test(x.msg));
+  const same = (f) => f.filter((x) => x.check === 'motion-same');
+  try {
+    const all = await motionOf('all-same', { 1: 'rise', 2: 'rise', 3: 'rise', 4: 'rise', 5: 'rise', 6: 'rise' });
+    assert.equal(reveals(all).length, 0, 'every section moving passes the floor: ' + show(all));
+    assert.equal(same(all).length, 1, 'the same entrance on six of six sections WARNs motion-same: ' + show(all));
+    assert.equal(same(all)[0].sev, 'WARN');
+    assert(/say why in the report/.test(same(all)[0].fix) && /rise/.test(same(all)[0].msg), 'it names the entrance and asks for the reason: ' + show(all));
+    const one = await motionOf('one-moves', { 3: 'rise' });
+    assert.equal(reveals(one).length, 1, 'one section that moves FAILs the floor: ' + show(one));
+    assert.match(reveals(one)[0].msg, /1 of 6 content sections reveal or move/);
+    const two = await motionOf('two-move', { 2: 'rise', 4: 'drift', 5: 'fade' });
+    assert.equal(reveals(two).length, 0, 'the hero and two sections that move (an entrance, a scroll detail) pass: ' + show(two));
+    assert.equal(same(two).length, 0, 'mixed entrances on half the sections do not WARN: ' + show(two));
+    ok('the reveal floor: every section rising passes it but WARNs motion-same (6 of 6 the same); one moving section FAILs; an entrance, a scroll detail and a fade on three of six pass with no WARN');
+  } finally { fs.rmSync(mdir, { recursive: true, force: true }); }
 }
 console.log('study-gate: all checks passed');
