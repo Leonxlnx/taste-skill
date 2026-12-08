@@ -539,10 +539,11 @@
     'float qz(vec2 u){float n=smoothstep(.975,.86,u.y);if(Q<.5)return n*smoothstep(.36,.64,u.x);if(Q<1.5)return n*smoothstep(.64,.36,u.x);return n*smoothstep(.2,.46,length((u-.5)*vec2(1.,1.5)));}' +
     'vec3 dz(vec3 c){return c+(h(gl_FragCoord.xy+fract(t))-.5)/255.;}';
   const FS = {
-    // slow ink in water: a twice-warped field between the ground and the second tone, a thin lit edge
+    // slow ink in water: a twice-warped field between the ground and the second tone, a thin, faint lit edge (cool or
+    // neutral accents only: ground.mjs deals it to no warm palette)
     flow: HEAD + 'void main(){vec2 u=gl_FragCoord.xy/R;vec2 p=u*vec2(R.x/R.y,1.)*1.6+S;float tt=t*.035;' +
       'vec2 q=vec2(fb(p+tt),fb(p+vec2(5.2,1.3)-tt));vec2 r=vec2(fb(p+2.4*q+vec2(1.7,9.2)+tt*.7),fb(p+2.4*q+vec2(8.3,2.8)));float f=fb(p+2.2*r);' +
-      'float m=smoothstep(.3,.7,f)*(.2+.8*qz(u));vec3 c=mix(A,B,m);c=mix(c,C,smoothstep(.025,0.,abs(f-.6))*.4*qz(u));gl_FragColor=vec4(dz(c),1.);}',
+      'float m=smoothstep(.3,.7,f)*(.2+.8*qz(u));vec3 c=mix(A,B,m);c=mix(c,C,smoothstep(.025,0.,abs(f-.6))*.24*qz(u));gl_FragColor=vec4(dz(c),1.);}',
     // light through slats: soft vertical bars of the second tone drifting at three depths, lit from the top
     bars: HEAD + 'float bar(float x,float w){return smoothstep(w,0.,abs(fract(x)-.5));}void main(){vec2 u=gl_FragCoord.xy/R;float tt=t*.02;' +
       'float b=bar(u.x*3.+tt+S,.22)*.85+bar(u.x*5.3-tt*1.3+S*2.,.16)*.5+bar(u.x*8.1+tt*1.9,.1)*.3;' +

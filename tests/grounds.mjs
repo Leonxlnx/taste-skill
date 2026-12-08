@@ -47,6 +47,8 @@ try {
   assert.equal(first('place', 'a guesthouse with rooms full of morning sun'), 'window');
   assert.equal(first('place', 'mountain huts on one hiking trail'), 'topo');
   assert.equal(first('software', 'realtime voice ai models streaming audio'), 'flow');
+  assert.equal(first('software', 'realtime voice ai models streaming audio', '--palette', 'white-link-blue'), 'flow');
+  for (const warm of ['flour-terracotta', 'graphite-safety-orange']) assert.ok(!JSON.parse(ok('deal', '--page', 'software', '--brief', 'realtime voice ai models streaming audio', '--palette', warm, '--json')).some((r) => r.id === 'flow'), `flow is not dealt on ${warm} (a warm accent: it reads as smoke)`);
   assert.equal(first('service', 'a café on a terrazzo floor in an old pharmacy'), 'terrazzo');
   const paper = JSON.parse(ok('deal', '--page', 'product', '--brief', 'a bindery and letterpress publisher of books', '--json')).find((r) => r.id === 'paper');
   assert.ok(paper && paper.notes.some((n) => /surface/.test(n)), 'paper is dealt as a surface beside a photograph');

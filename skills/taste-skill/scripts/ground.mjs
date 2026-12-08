@@ -50,13 +50,21 @@ const hex = (h) => { h = h.replace('#', ''); if (h.length === 3) h = [...h].map(
 const toHex = (c) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, '0')).join('');
 const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 const relLum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+// an accent is cool or neutral when its OKLCH hue lies from green-teal to violet (140 to 300 degrees) or its chroma is low
+function coolAccent(h) {
+  const [r, g, b] = hex(h).map(lin);
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+  const C = Math.hypot(A, B), hue = (Math.atan2(B, A) * 180 / Math.PI + 360) % 360;
+  return C < 0.05 || (hue >= 140 && hue <= 300);
+}
 const mixHex = (a, b, t) => toHex(hex(a).map((v, i) => v + (hex(b)[i] - v) * t));
 function palette(id) {
   const p = PALETTES.find((x) => x.id === id);
   if (!p) die(`no palette ${id} (library/palettes.json)`);
   const f = (p.fields && p.fields[0]) || { bg: p.ink, ink: p.bg };
   return {
-    id: p.id, dark: relLum(hex(p.bg)) < 0.2,
+    id: p.id, dark: relLum(hex(p.bg)) < 0.2, cool: coolAccent(p.accent),
     tokens: {
       bg: p.bg, surface: p.surface, ink: p.ink, muted: p.muted, accent: p.accent, 'accent-ink': p.accentInk || '#ffffff',
       'inv-bg': f.bg, 'inv-surface': mixHex(f.bg, f.ink, 0.08), 'inv-ink': f.ink, 'inv-muted': mixHex(f.ink, f.bg, 0.3), 'inv-accent': p.accent, 'inv-accent-ink': p.accentInk || '#ffffff',
@@ -93,6 +101,8 @@ function deal({ page, brief, paletteId, photo, mark }) {
     if (g.needs === 'mark' && !mark) { s -= 1; notes.push('needs the mark as a path, or the initials'); }
     if (pal && g.palette === 'light' && pal.dark) { s -= 2; notes.push('a light ground: on this dark palette it goes on a light band'); }
     if (pal && g.palette === 'dark' && !pal.dark) { s -= 0.5; notes.push('a dark ground: use it with ground-inverse on this light palette'); }
+    if (g.accent === 'cool' && pal && !pal.cool) continue;   // in warm tones it reads as smoke or lava
+    if (g.accent === 'cool' && !pal) notes.push('only on a palette with a cool or neutral accent (blue, teal, green, grey); in warm tones it reads as smoke');
     if (!hits.length && TECH.has(page) && g.family === 'shader') s += 0.6;
     if (g.role === 'surface') { s -= 0.5; notes.push('a surface: felt on the text side beside a photograph of the client, never the hero picture alone'); }
     scored.push({ g, s, hits, notes });
@@ -229,6 +239,7 @@ if (cmd === 'make' || cmd === 'demo') {
     if (cmd === 'make') {
       writeFile(path.join(out, 'snippet.html'), `<!-- ${g}: link tokens.css (or the page's own tokens), grounds.css after system.css; grounds.js with defer -->\n${snippet(g, { ...o, src: o.src ? path.basename(o.src) : PHOTO[g] })}\n  ...\n</section>\n`);
       console.log(`made ${g} for ${pal.id} in ${path.resolve(out)}: grounds.css, grounds.js, tokens.css, snippet.html`);
+      if (GROUNDS.find((x) => x.id === g).accent === 'cool' && !pal.cool) console.error(`ground: note: ${g} is for palettes with a cool or neutral accent; ${pal.id}'s accent is warm and the ground reads as smoke there (deal gives another)`);
     } else {
       writeFile(path.join(out, `${g}.html`), demoHtml(g, pal, o));
       console.log(path.join(path.resolve(out), `${g}.html`));
