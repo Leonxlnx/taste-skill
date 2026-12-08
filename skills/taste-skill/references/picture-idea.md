@@ -89,12 +89,17 @@ short.
 
 One place where the page jumps: a full-bleed picture, a page-wide word (type kit `edge-word`), one true figure at
 page scale (`figure-unit`) or a statement across the width (`statement-text`), always straight after a small text
-spread. Everywhere else the headings keep one size.
+spread. Everywhere else the headings keep one size. The element that carries the jump takes `data-scale-jump`
+(and the type kit's class: `tt-edge`, `tt-figure`, `tt-statement`): it is the one size jump the plan deals, so the
+gate's heading-scale leaves that one element alone.
 
 ## The wordmark
 
-The client's name drawn with `type.mjs wordmark --move auto`, in the header at nav size and once large on the hero or
-the close. Software, tech and serious clients take a quiet move (tracking, a pair, a join, a stack). A display face on
+The client's name drawn with `type.mjs wordmark --move auto`, in the header at nav size and once large on the hero, the
+close or the footer: never two of them. A hero whose h1 is the name takes the name large there, and its header carries
+the mark, links and action without the name (never a nav part that is the name itself: the corner name, the corner
+stack); a footer part that draws the name large is the large one, and close-word then leaves out its name line. The
+command asks only for a weight the face has (library/type.json; a one-weight face such as Instrument Serif: 400). Software, tech and serious clients take a quiet move (tracking, a pair, a join, a stack). A display face on
 the type kit's overused list is replaced for the wordmark by one of its listed alternatives.
 
 ## What the gate WARNs

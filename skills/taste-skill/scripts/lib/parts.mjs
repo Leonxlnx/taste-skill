@@ -47,7 +47,9 @@ export function closeHasPicture(id, deck) {
   const n = deck.find(e => e.id === id)?.needs || {};
   return Number(n.pictures ?? n.photos) > 0;
 }
-// page: { kind, temper, pictures (how many of the client's photographs), carry (a Set or undefined), action, logo, street }
+// page: { kind, temper, pictures (how many of the client's photographs), carry (a Set or undefined), action, logo, street,
+//   command (the brief writes an install command out: briefCommand) }
+export const briefCommand = words => /`[^`\n]{3,}`|\b(?:npm|npx|pnpm|yarn|bun|pip3?|pipx|uv|brew|cargo|go|gem|apt(?:-get)?|curl|wget|docker|helm|kubectl|composer|dotnet|winget)\s+(?:i|install|add|get|run|tool|-[a-zA-Z]+)\b/.test(String(words || ''));
 export function partFits(e, page) {
   if (!e.kinds.includes(kindOf(page.kind))) return false;
   if (Array.isArray(e.tempers) && e.tempers.length && !e.tempers.includes(page.temper || 'quiet')) return false;
@@ -57,6 +59,8 @@ export function partFits(e, page) {
   if (n.form && !(['order', 'booking', 'contact'].includes(page.action) || !page.action)) return false;
   if (n.logo && !page.logo) return false;
   if (n.address && !page.street) return false;
+  // (a close built around an install command needs the command itself in the brief: r15 Tracewell invented one)
+  if (n.command && !page.command) return false;
   return true;
 }
 // one entry of the list, weighted, away from the recent ids (the last half of the list's length, three at most) while

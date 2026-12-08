@@ -151,7 +151,7 @@ ok('spread over 8 kinds x 40 seeded deals (with the machine\'s recent deals): no
       if (p.effect && page !== 'gaming' && f !== 'effect') why('an effect on the hero beside the picture idea');
       if (/^  (gradient|moving field) /m.test(out) && !(p.gradient && p.gradient.slot === 'close')) why('a printed hero gradient');
       // (close-word's name line is the large one with the footer's data-wordmark="large" on a quiet page: fix-32a item 3)
-      if (p.footerWordmark !== (p.wordmark.big === 'footer' || p.close === 'close-word' && p.wordmark.big === 'close')) why('two large wordmarks (footer ' + p.footerWordmark + ', wordmark ' + p.wordmark.big + ')');
+      if (p.footerWordmark && !(p.wordmark.big === 'footer' || p.close === 'close-word' && p.wordmark.big === 'close')) why('two large wordmarks (footer ' + p.footerWordmark + ', wordmark ' + p.wordmark.big + ')');
       if (p.picture.id === 'type wordmark' && p.wordmark.big !== 'hero') why('the name is the hero picture but large on the ' + p.wordmark.big);
       if (/wordmark|masthead|title-page/.test(p.hero) && p.wordmark.big !== 'hero') why('a wordmark hero and the name large again on the ' + p.wordmark.big);
       if ((out.match(/^  picture /mg) || []).length !== 1 || (out.match(/^  wordmark /mg) || []).length !== 1) why('the hero block prints picture and wordmark once each');

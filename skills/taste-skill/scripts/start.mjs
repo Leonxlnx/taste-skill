@@ -74,7 +74,7 @@
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import { dealRhythm } from './page-rhythm.mjs';
-import { partsDeck, partFits, dealPart, closeHasPicture } from './lib/parts.mjs';
+import { briefCommand, partsDeck, partFits, dealPart, closeHasPicture } from './lib/parts.mjs';
 import { mascotRequest } from './heading-copy.mjs';
 import { suppliedStreet } from './place-address.mjs';
 import path from 'node:path';
@@ -811,7 +811,7 @@ function dealLayout(h) {
   const namedStreet = opt('street');
   const hasStreet = !!suppliedStreet(briefWords) || typeof namedStreet === 'string' && briefWords.toLowerCase().includes(namedStreet.toLowerCase()) &&
     (/\p{L}/u.test(namedStreet) && /\d/.test(namedStreet) || /^(?:rue|via|calle|rua|avenida|quai|chemin|piazza)\s+\S/i.test(namedStreet));
-  const partPage = { kind: k, temper, pictures, carry: carry === undefined ? undefined : new Set(String(carry).split(',').map(x => x.trim())), action, logo: materials.includes('logo'), street: hasStreet };
+  const partPage = { kind: k, temper, pictures, carry: carry === undefined ? undefined : new Set(String(carry).split(',').map(x => x.trim())), action, logo: materials.includes('logo'), street: hasStreet, command: briefCommand(briefWords) };
   // one booking place a page: a dated booking takes its bar where deal.mjs deals it (foot, words, section, nav, ride),
   // so a nav that carries its own booking form is not dealt beside it (r13 Osteria Lume: the nav's fields and a riding bar)
   const dealtBar = action === 'booking' && k === 'place' && ['stay', 'table', 'class'].includes(String(opt('booking')));
@@ -1579,6 +1579,17 @@ if (cmd === 'deal') {
   // the name drawn large once a page (r15 Halde: close-word and the outline-name footer both drew it). A footer part
   // whose design is the name large (its summary says so) is the page's large name; beside a hero that is the name it is
   // dealt again among the footers on the same ground that keep the name small
+  // a hero whose h1 is the name: the header carries the mark, the links and the action, never the name again (the
+  // templates' rule). No nav part that is the name itself (the corner name, the corner stack: r15 Osteria, masthead under
+  // nav-corners), and the mark is a mark, not the name alone (r15 Atelier Ronne: three nav-name instructions disagreed)
+  const NAME_NAVS = ['nav-corners', 'nav-corner-stack'];
+  if (!keep && NAME_H1.includes(hero.id)) {
+    if (NAME_NAVS.includes(layout.nav)) {
+      const alt = dealPart(PART_DECK.filter(e => e.part === 'nav' && e.kinds.includes(page) && (!e.tempers || e.tempers.includes(temper)) && !NAME_NAVS.includes(e.id) && !Object.keys(e.needs || {}).length), { rand: rng(seed + ':nav-name'), recent: frameHistory.layout?.[page + ':nav'] || [] });
+      if (alt) { layout.nav = alt.id; const nl = h.layout?.[page + ':nav']; if (Array.isArray(nl) && nl.length) nl[nl.length - 1] = alt.id; }
+    }
+    if (layout.mark === 'wordmark') layout.mark = 'initial';
+  }
   const nameFooter = id => /\bname\b[^.]*\b(?:large|across the whole)/i.test(PART_DECK.find(e => e.id === id)?.summary || '');
   const footerGroundOf = id => { if (FOOTER_GROUND[id]) return FOOTER_GROUND[id]; const e = PART_DECK.find(x => x.id === id); if (!e?.file) return null; try { const tag = (fs.readFileSync(path.join(skill, e.file), 'utf8').match(new RegExp('<[a-z]+[^>]*data-part="' + id + '"[^>]*>')) || [''])[0]; return (tag.match(/\bground-(?:inverse|brand|surface|lit)\b/) || [])[0] || null; } catch { return null; } };
   const heroIsName = pictureDeal.pick.id === 'type wordmark' || NAME_H1.includes(hero.id) || wordmarkDeal.big === 'hero';
@@ -1590,7 +1601,7 @@ if (cmd === 'deal') {
     const alt = dealPart(same.length ? same : PART_DECK.filter(e => fits(e) && !footerGroundOf(e.id)), { rand: rng(seed + ':footer-name'), recent: frameHistory.layout?.[page + ':footer'] || [] });
     if (alt) { layout.footer = alt.id; const fl = h.layout?.[page + ':footer']; if (Array.isArray(fl) && fl.length) fl[fl.length - 1] = alt.id; }
   }
-  if (techPage && layout.grounds) layout.grounds.lit = layout.grounds.lit || ['sand', 'sky', 'sage'][Math.floor(rng(seed + ':lit')() * 3)];
+  if (techPage && layout.grounds) layout.grounds.lit = layout.grounds.lit || ['sand', 'sage'][Math.floor(rng(seed + ':lit')() * 2)];   // (never sky: grounds.js paints the kit's sky ground on any [data-ground], <html> too; r15 Fieldnote)
   // a quiet page shows one dark block at most: a close on its own band of colour above a dark footer is two (r13
   // Driftwatch: the three-cell close on the brand ground over footer-dark); the close is dealt again among those that
   // keep the page's ground (read after the footer is final: a scene may deal it again)
@@ -1785,7 +1796,7 @@ if (cmd === 'deal') {
   // footer-statement is the lit ground of the close, never a second statement in the footer: the closing section carries
   // footer--statement, the <footer> stays plain (r11 Tempo: the statement was built on both)
   line('footer', plan.footer + partDemo(plan.footer) + (plan.footer === 'footer-statement' ? ' (the closing section, the last of main, carries class="footer--statement": the lit slab with the close\'s line and button; the <footer class="footer"> after it holds the links on its own ground, with no statement of its own)' : plan.footer === 'footer-columns' ? ' (<footer class="footer">)' : PART_DECK.find(e => e.id === plan.footer)?.starter ? ' (<footer class="footer ' + plan.footer.replace('footer-', 'footer--') + '">)' : '') + (footerWordmark ? ' with data-wordmark="large"' : '') + ': group supplied product parts, page sections, company routes and legal links by task. Set the name, links and supplied legal line in a row for sparse destinations. A column heading needs at least three links.' + (plan.footer === 'footer-statement' ? ' One statement a page: the close.' : ' Put a statement or gradient ground on the closing section, leaving the links on their own ground.'));
-  line('buttons', 'data-buttons="' + plan.buttons + '" on <html>' + (expressive ? ' (an expressive family, expressive.css; name its source, else take solid)' : '') + (plan.buttons === 'arrow' ? ' (keep the main button text-only)' : '') + ' · mark data-mark="' + plan.mark + '" (or the client\'s logo)' + (plan.mark === 'wordmark' ? ': the name alone, no mark' : ': ' + (plan.mark === 'initial' ? '<span class="mark mark--initial" aria-hidden="true">(the name\'s first letter)</span>' : '<span class="mark" data-mark="' + plan.mark + '" aria-hidden="true"></span>') + ' before the name in the nav\'s .nav__logo, or in a nav part\'s name link'));
+  line('buttons', 'data-buttons="' + plan.buttons + '" on <html>' + (expressive ? ' (an expressive family, expressive.css; name its source, else take solid)' : '') + (plan.buttons === 'arrow' ? ' (keep the main button text-only)' : '') + ' · mark data-mark="' + plan.mark + '" (or the client\'s logo)' + (plan.mark === 'wordmark' ? ': the name alone, no mark' : ': ' + (plan.mark === 'initial' ? '<span class="mark mark--initial" aria-hidden="true">(the name\'s first letter)</span>' : '<span class="mark" data-mark="' + plan.mark + '" aria-hidden="true"></span>') + (NAME_H1.includes(hero.id) ? ' alone in the nav\'s .nav__logo or a nav part\'s name link, the link\'s aria-label the name, no name text: the hero\'s h1 is the name' : ' before the name in the nav\'s .nav__logo, or in a nav part\'s name link')));
   line('grounds', groundLine(plan.grounds, plan.footer) + (plan.grounds?.lit ? ' Use data-ground="' + plan.grounds.lit + '" on <html>.' : ''));
   line('density', 'data-density="' + plan.density + '" on <html>');
   line('align', plan.align + (plan.align === 'left' ? '' : gradient?.slot === 'close' ? ': use .section-head--center on proof only' : ': use .section-head--center on those headings') + '. Keep headings left on bands with a left text zone. A dealt pattern\'s own heading alignment wins inside its section (its pattern line says so).');

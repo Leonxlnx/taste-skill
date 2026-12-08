@@ -231,7 +231,7 @@ const BOOK_PLACES = [
   { id: 'words', how: "the day, time and party fields in the hero's words column, in place of its button row: form.hero-book inside .hero__text, under the lead (the words comment in hero-place.html)", fits: form => !['bleed', 'foot'].includes(form) },
   { id: 'section', often: true, how: 'a short booking band right after the hero: main > section.book-after with an h2 of a few words and the one-row form.hero-book, before the first content section (the section comment in hero-place.html)' },
   { id: 'nav', how: "the nav's main button opens the booking panel: details.nav-book in .nav__actions, its summary the button (the booking words), the form.hero-book its panel; the hero keeps one plain button to the full form (the nav comment in hero-place.html)" },
-  { id: 'ride', how: 'a compact bar that rides under the nav once the visitor scrolls past the hero: div.book-ride right after the hero holding the form.hero-book; on phones it shows its link instead (the ride comment in hero-place.html)' },
+  { id: 'ride', how: 'a compact bar that rides under the nav once the visitor scrolls past the hero: div.book-ride right after the hero holding the form.hero-book; on phones leave it out (display: none under 640px): the hero button already leads to the booking, and a second one under the nav repeats it (the ride comment in hero-place.html)' },
 ];
 // foot and words stand inside the place hero's own words block (.hero__text); any other template on a booking page takes
 // the bar outside its hero: the band after it, the nav's panel or the bar that rides under the nav

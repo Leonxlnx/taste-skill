@@ -19,6 +19,9 @@ const hc = await import(pathToFileURL(path.join(skill, 'scripts', 'lib', 'hero-c
 const sig = await import(pathToFileURL(path.join(skill, 'scripts', 'lib', 'hero-sig.mjs')).href);
 const { heroes } = sig.loadHeroes(path.join(skill, 'assets', 'layout'));
 const ok = (m) => console.log('ok - ' + m);
+const parts = await import(pathToFileURL(path.join(skill, 'scripts', 'lib', 'parts.mjs')).href);
+const DECK = parts.partsDeck();
+const partSummary = (id) => DECK.find((e) => e.id === id)?.summary || '';
 const hx = (x) => createHash('sha1').update(String(x)).digest('hex').slice(0, 16);
 const tmp = process.env.TASTE_SKILL_TMP || os.tmpdir();
 fs.mkdirSync(tmp, { recursive: true });
@@ -70,7 +73,21 @@ try {
       const heroLine = (out.match(/^  hero  .*$/m) || [''])[0], f = p.picture.family;
       if (f !== 'screen' && (/product-window|dark-hero|data-work-window|hero--peek/.test(heroLine) || ['product-window', 'dark-hero'].includes(p.pairs?.hero))) why('a window on a hero whose picture is not the screen');
       if (p.gradient && p.gradient.slot !== 'close' && f !== 'effect') why('a gradient on the hero beside the picture idea');
-      if (p.footerWordmark !== (p.wordmark.big === 'footer')) why('two large wordmarks');
+      // (the footer's data-wordmark="large" only where the name is large in the footer or on close-word's line; a footer part
+      // that draws the name large is the large one without it: fix-32a item 3)
+      if (p.footerWordmark && !(p.wordmark.big === 'footer' || p.close === 'close-word' && p.wordmark.big === 'close')) why('two large wordmarks');
+      // (item 3) the name large once: a footer part that draws it large is the large one; a name hero keeps it
+      const nameFooter = /\bname\b[^.]*\b(?:large|across the whole)/i.test(partSummary(p.footer));
+      if (nameFooter && p.wordmark.big !== 'footer') why('the footer ' + p.footer + ' draws the name large and the wordmark is large on the ' + p.wordmark.big);
+      if (hc.NAME_H1.includes(p.hero) && p.wordmark.big !== 'hero') why('a name hero and the name large on the ' + p.wordmark.big);
+      if (p.close === 'close-word' && p.wordmark.big !== 'close' && /then the name across the \.wrap/.test(out)) why('close-word draws the name while it is large on the ' + p.wordmark.big);
+      const wm = (out.match(/type\.mjs wordmark --name "[^"]*" --family "([^"]+)" --weight (\d+)/) || []);
+      if (wm[1] && wm[1] === 'Instrument Serif' && wm[2] !== '400') why('the wordmark asks Instrument Serif for weight ' + wm[2]);
+      // (item 5) a name hero has no nav that is the name, no mark that is the name alone
+      if (hc.NAME_H1.includes(p.hero) && (['nav-corners', 'nav-corner-stack'].includes(p.nav) || p.mark === 'wordmark')) why('a name hero with the nav ' + p.nav + ' and mark ' + p.mark);
+      if (/^  scale /m.test(out) && !/data-scale-jump/.test(out)) why('the scale line names no data-scale-jump');
+      // (item 2) stand-ins on a product page count as photographs: no 3D product or drawing beside them
+      if (c.k === 'ceramics' && /^(three|drawn) /.test(p.picture.id)) why('a 3D or drawn idea beside stand-in photographs');
       if ((out.match(/^  picture /mg) || []).length !== 1) why('the picture line is printed ' + (out.match(/^  picture /mg) || []).length + ' times');
       // one held stage a page: a held architecture is the big moment, no scene beside it
       const held = !/^  architecture (classic-stack|index-first|long-read):/m.test(out);
