@@ -334,6 +334,7 @@ Before the first page, in full: `compose.md`, `sections.md`, `layout-v4.md`, `sy
 | Motion floor, helpers, entrances | `motion.md` | `assets/motion` |
 | The dealt moment or scene | `moments.md`, `scenes.md` | `assets/moments`, `assets/scenes` |
 | Feature cards, UI fragments, diagram cards, real icons | `cards.md`, `diagrams.md`, `icons.md` | `assets/ui`, `assets/diagrams`, `scripts/icons.mjs` |
+| A 3D piece (a product turning, a place flown over, a device apart), one per page | `three.md` | `assets/three`, `scripts/three-poster.mjs` |
 | Grounds and effects (tech only) | `backgrounds.md`, `effects-usage.md`, `effects-creative.md`, `effects-objects.md` | `assets/backgrounds`, `assets/effects`, `assets/objects` |
 | A framework build | `frameworks.md` | |
 | The gate, waivers, speed | `gate.md`, `perf.md` | `scripts/gate.mjs`, `scripts/perf.mjs` |
