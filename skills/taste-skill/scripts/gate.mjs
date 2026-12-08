@@ -61,6 +61,9 @@
   held stage. picture-cover, word-budget, scale-flat (WARN, study-checks.mjs in the checker's tab: the study's measures).
   big-beat, big-many (WARN, lib/story-motion.mjs): the plan's big moment names no beat of the story; the page holds more
   than one big moment (two scenes, a scene and a big kit section).
+  WARNs print one line per check (its other places counted). assumed, price-to-fill and ask-outcome are notes for
+  the report (found.report, one "for the report" line); cta, thread-lost, stranded-action, copy-actions and a
+  container-edges WARN fired on most round-15 pages and never led to a change: kept in gate.json (found.quiet), not printed.
   One check that throws (a fault in the gate, as a Products line with a bracket once broke a regular expression and
   with it the whole run) never ends the run: it is a WARN, gate-check, naming the check, and the run goes on to a
   verdict. The static, browser, copy and motion checks carry the verdict, so a throw there is also "not checked".
@@ -1087,6 +1090,37 @@ async function browserChecks(target, proj, opts, gateDir) {
   return res;
 }
 
+// The WARNs a builder reads. Round 15 left 5 to 37 on a PASS page and none was read. A note that only feeds the
+// report (assumed facts, prices to fill, an ask's preview: the asks lines say that one) leaves the WARN list for
+// found.report, printed once under "for the report"; the checks that fired on most round-15 pages and never led to a
+// change (cta beside a held stage, thread-lost, stranded-action, copy-actions, a container-edges WARN) go to
+// found.quiet, kept in gate.json and not printed; the checker's other WARNs show one line per check, its other places
+// counted (wheres). The gate's own WARNs (deal-drift, photo-product, perf, gate-check) keep a line each.
+const REPORT_ONLY = new Set(['assumed', 'price-to-fill', 'ask-outcome']);
+const QUIET = new Set(['cta', 'thread-lost', 'stranded-action', 'copy-actions', 'container-edges']);
+function sortWarns(list) {
+  const warns = [], report = [], quiet = [], by = new Map();
+  for (const w of list) {
+    if (REPORT_ONLY.has(w.check)) { report.push(w); continue; }
+    if (QUIET.has(w.check)) { quiet.push(w); continue; }
+    const one = !['deal-drift', 'gate-check', 'perf'].includes(w.check), g = one && by.get(w.check);
+    if (g) { for (const x of w.wheres || [w.where]) if (!g.wheres.includes(x)) g.wheres.push(x); for (const x of w.widths || []) if (!g.widths.includes(x)) g.widths.push(x); continue; }
+    const n = { ...w, wheres: [...(w.wheres || [w.where])], widths: [...(w.widths || [])] };
+    warns.push(n); if (one) by.set(w.check, n);
+  }
+  return { warns, report, quiet };
+}
+// the printed lines: one a check, and one for each family of checks about the same thing (the photographs, a drawing,
+// the copy), so a page shows what to look at, not every measure of it
+const WARN_FAMILY = (id) => /^photo-/.test(id) ? 'photos' : /^(flat-drawing|small-in-frame|visual-caption|svg-)/.test(id) ? 'drawing' : /^copy-/.test(id) ? 'copy' : id;
+function warnLines(warns) {
+  const out = new Map();
+  for (const w of warns) { const k = WARN_FAMILY(w.check); if (!out.has(k)) out.set(k, []); out.get(k).push(w); }
+  return [...out.entries()].map(([k, ws]) => ws.length === 1
+    ? `${ws[0].check.padEnd(16)} ${ws[0].where.slice(0, 70)}${ws[0].wheres && ws[0].wheres.length > 1 ? ` (+${ws[0].wheres.length - 1} more)` : ''}: ${(ws[0].fix || ws[0].msg).slice(0, 150)}`
+    : `${k.padEnd(16)} ${ws.map(w => `${w.check} (${(w.msg || '').slice(0, 70)}${w.wheres && w.wheres.length > 1 ? `; +${w.wheres.length - 1} more` : ''})`).join('; ')}`);
+}
+
 // one finding per check and place, with every width it showed at
 function merge(list) {
   const m = new Map();
@@ -1438,6 +1472,8 @@ clearTimeout(guard);
 {
   const pf = P.file ? perfFindings(dot, P.file, files) : { fails: [], warns: [] };
   found = { ...found, fails: [...found.fails.filter(f => f.from !== 'perf'), ...pf.fails], warns: [...found.warns.filter(f => f.from !== 'perf'), ...pf.warns] };
+  const sw = sortWarns(found.warns);
+  found = { ...found, warns: sw.warns, report: [...(found.report || []), ...sw.report], quiet: [...(found.quiet || []), ...sw.quiet] };
 }
 
 const W = applyWaivers(found.fails, waiverFile);
@@ -1467,7 +1503,12 @@ function printAll(head) {
   for (const f of open) print(`  FAIL ${idsOf(f).padEnd(16)} ${f.where.slice(0, 90)}${f.widths && f.widths.length ? `  [${f.widths.join(', ')}]` : ''}\n       ${directAdvice(f) ? f.msg : f.msg.slice(0, 220) + '\n       fix: ' + (f.fix || '').slice(0, 220)}`);
   for (const w of W.waived) print(`  WAIVED ${w.check} ${w.where.slice(0, 80)}: ${w.reason}`);
   for (const w of W.waivers.filter(x => x.invalid)) print(ignoredWaiver(w));
-  if (found.warns.length) print(`  ${found.warns.length} WARN (not blocking), first: ${found.warns.slice(0, 5).map(x => `${x.check} ${x.where.slice(0, 40)}`).join('; ')}`);
+  const wl = warnLines(found.warns);
+  if (wl.length) print(`  ${wl.length} WARN (not blocking; fix each, or name in the report why the page keeps it):`);
+  for (const l of wl.slice(0, 12)) print(`  WARN ${l}`);
+  if (wl.length > 12) print(`  ... ${wl.length - 12} more WARN in gate.json`);
+  const rep = (found.report || []).filter(r => r.check !== 'ask-outcome');
+  if (rep.length) print(`  for the report: ${rep.map(r => r.msg.replace(/, for the report('s Client must supply)?/, '').slice(0, 110)).join('; ')}`);
   if (crashed) print(`  not checked: ${found.crashed.join('; ')}`);
   for (const ask of found.asks || []) print('  '+ask.line+(ask.hint ? ' '+ask.hint : ''));
 }
@@ -1489,7 +1530,7 @@ function archiveRun(status, tag = '') {
 // spends none, so the run after it on a changed page is round k + 1 (r10 Haus Alma: FAIL, polish, PASS all read "round 1")
 const record = (status, extra = {}) => {
   state.latestRun = archiveRun(status, extra.polish ? '-polish' : '');
-  Object.assign(state, { status, fp: FP, page: relPage, found, open: open.map(({ hard, ...f }) => f), waived: W.waived, ignoredWaivers: W.waivers.filter(w => w.invalid).map(ignoredWaiver), warnCount: found.warns.length, ...extra });
+  Object.assign(state, { status, fp: FP, page: relPage, found, open: open.map(({ hard, ...f }) => f), waived: W.waived, ignoredWaivers: W.waivers.filter(w => w.invalid).map(ignoredWaiver), warnCount: warnLines(found.warns).length, ...extra });
   if (!extra.polish) delete state.polish;
   const entry = { at: new Date().toISOString(), mode: HOOK ? 'hook' : QUICK ? 'quick' : 'manual', ...(HOOK ? { host: HOOK } : {}), status, fails: n, round: state.round, ...(extra.polish ? { polish: extra.polish } : {}), reused, stopHookActive: !!input.stop_hook_active };
   state.history = [...(state.history || []), entry].slice(-20);
