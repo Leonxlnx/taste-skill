@@ -1496,7 +1496,12 @@ if (cmd === 'deal') {
   const sectionPairs = sectionPairsRaw ? sectionPairsRaw.map(pairList) : null;
   const CLOSE_RECIPE = {
     'close-type': 'the h2 large, one line and the button at its own width, the terms in .terms beside it; no picture (starter.html: the default closing__cta close--type)',
-    'close-word': 'the h2 and the button on one row, then the name across the .wrap; no picture (starter.html: template close-word)',
+    // the name across the wrap is a large wordmark: a quiet page shows it only with the dealt large wordmark (sections.md,
+    // sections-library.md close-word; system.css hides it otherwise), and then the footer's name stays small (fix-31 8c,
+    // r14 Fieldnote: the plan said the name shows, system.css hid it)
+    'close-word': expressive ? 'the h2 and the button on one row, then the name across the .wrap; no picture (starter.html: template close-word)'
+      : footerWordmark ? 'the h2 and the button on one row, then the name across the .wrap: it is the page\'s large wordmark (the footer carries data-wordmark="large" and keeps its own name small); no picture (starter.html: template close-word)'
+      : 'the h2 and the button on one row, without the name line: a quiet page sets the name large only with a dealt large wordmark, so leave out .close__word (system.css hides it); no picture (starter.html: template close-word)',
     'close-split': 'a tinted panel with the h2, one line, up to three supplied facts and the button, beside one picture (starter.html: template close-split)',
     'close-photo': 'the head row (h2, one line, the button), then the client’s photograph down to the links (starter.html: template close-photo)',
   };

@@ -1251,7 +1251,8 @@ html[data-tone="dark"] .footer--statement {
                     .wrap down to the links (never the hero's photograph)
      .close--type   the h2 set large, a line, the big button under them
                     (never across the whole .wrap)
-     .close--word   the name set across the .wrap in the display face under the h2 and the button
+     .close--word   the name set across the .wrap in the display face under the h2 and the button (a
+                    quiet page: only with a dealt large wordmark; otherwise the h2 and the button alone)
      .close--split  a panel on the tinted ground (h2, one line, the button, at most three short facts:
                     the hours today, the price from, the reply time) beside a photograph, one height
      .close--form   the booking or order form is the close: the heading on five columns beside the
@@ -1709,10 +1710,13 @@ main > section.own > .wrap > h2 + .t-lead { margin-top: var(--s-4); }
 p.terms, .card > p:is(.terms, .price, .t-stat) { color: var(--ink); }
 html[data-buttons] .btn:not([download], [data-external])::after { content: none; }
 .footer__mark { font-size: var(--t-card); }
-footer[data-wordmark="large"]:not(:has(.close__word)) .footer__mark {
+/* the name set large once a page: the close's name line (.close__word, in the last section of main or in a closing
+   footer) or the footer's large wordmark; a quiet page shows the close's name only with the dealt large wordmark
+   (sections.md, close-word), lively and loud pages always (fix-31 8c: the rule read only a close inside a footer) */
+:root:not(:has(.close__word)) footer[data-wordmark="large"] .footer__mark {
   font: var(--display-weight) clamp(48px, 6vw, 88px)/1 var(--font-display); overflow-wrap: anywhere;
 }
-:root:not([data-temper="lively"], [data-temper="loud"]) footer:not([data-wordmark="large"]) .close__word { display: none; }
+:root:not([data-temper="lively"], [data-temper="loud"], :has(footer[data-wordmark="large"])) .close__word { display: none; }
 @media (min-width: 1024px) {
   .hero-split > .hero-copy { grid-column: 1 / 8; }
   .hero-split > .hero-visual { grid-column: 8 / -1; }
