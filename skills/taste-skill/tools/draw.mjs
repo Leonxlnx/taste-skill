@@ -2,6 +2,7 @@
 // mark, objects in a technical style. Rules: references/drawing.md.
 //   node tools/draw.mjs list
 //   node tools/draw.mjs make <kind> --preset <name> (--from index.html | --palette <id> | --colours "#bg,#ink,#accent") [--seed n] [--ratio wide|tall] --out assets/<name>.svg
+//        [--sun deg (where the light comes from, 300 upper left) --sun-height deg (5-80)]
 // A .css --out for a mark pattern writes one tile as a background class.
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';

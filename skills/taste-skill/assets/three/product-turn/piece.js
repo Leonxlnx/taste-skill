@@ -13,7 +13,10 @@
 
   Options (data-three-opts): shape, material (auto | glass | ceramic | metal | matte), color (the body; default
   --accent), label and sub (the name and a small line printed on the label, '' for none), turn (turns over the whole
-  progress, 0-1.5), idle (peak degrees a second of a slow rock around the front while the scroll rests; the label never turns away), fill (share of the frame height the object fills),
+  progress, 0-1.5), idle (peak degrees a second of a slow eased rock around the front while the scroll rests: at most
+  4 times that many degrees either way, never past 12, about 25 s a swing at the default 2; the label never turns
+  away and the pose at 60 s is the pose at 0 give or take the rock), drag (true: a horizontal drag on the host turns
+  it, a full width is a full turn; on release it eases back to the front, so the label comes home), fill (share of the frame height the object fills),
   shift (moves it across the frame, -0.4..0.4 of the width, so a headline can have the other side), tilt (degrees the
   camera looks down), start (degrees turned at progress 0; the label faces the viewer at 0), clear (clear glass).
 
@@ -35,7 +38,8 @@ export default {
     label: { default: '' },
     sub: { default: '' },
     turn: { default: 0.5, min: 0, max: 1.5 },
-    idle: { default: 4, min: 0, max: 20 },
+    idle: { default: 2, min: 0, max: 6 },
+    drag: { default: true },
     fill: { default: 0.84, min: 0.3, max: 0.94 },
     shift: { default: 0, min: -0.4, max: 0.4 },
     tilt: { default: 9, min: 0, max: 25 },
@@ -214,17 +218,41 @@ export default {
     };
 
     const start = (opts.start * Math.PI) / 180;
+    // drag: the visitor may turn it all the way; let go, it eases back to the nearest front (whole turns kept)
+    let dragTurn = 0, dragging = false, lastX = 0;
+    const host = ctx.el;
+    const down = (e) => { if (e.button > 0) return; dragging = true; lastX = e.clientX; host.setPointerCapture?.(e.pointerId); };
+    const move = (e) => { if (!dragging) return; dragTurn += ((e.clientX - lastX) / Math.max(1, ctx.w)) * Math.PI * 2; lastX = e.clientX; };
+    const up = () => { dragging = false; };
+    if (opts.drag && !ctx.still) {
+      host.style.touchAction = 'pan-y';
+      host.style.cursor = 'grab';
+      host.addEventListener('pointerdown', down);
+      host.addEventListener('pointermove', move);
+      host.addEventListener('pointerup', up);
+      host.addEventListener('pointercancel', up);
+    }
     return {
       resize() { fit(); },
-      frame(t) {
-        // idle: a slow rock around the front while the scroll rests (peak speed opts.idle degrees a second, at most 18
-        // degrees either way), so the label's 110 degree front never turns away; 0 at t = 0, as the poster
-        const speed = (opts.idle * Math.PI) / 180, amp = (Math.min(18, opts.idle * 3.5) * Math.PI) / 180;
+      frame(t, dt = 0) {
+        // idle: a slow sine rock around the front while the scroll rests, eased at both ends by the sine itself
+        // (peak speed opts.idle degrees a second, amplitude 4 s of that, at most 12 degrees either way), so the
+        // label's 110 degree front never turns away; 0 at t = 0, as the poster. Bounded: no drift over minutes.
+        const speed = (opts.idle * Math.PI) / 180, amp = (Math.min(12, opts.idle * 4) * Math.PI) / 180;
         const idle = speed > 0 ? amp * Math.sin((t * speed) / amp) : 0;
-        group.rotation.y = start + ctx.p * opts.turn * Math.PI * 2 + idle;
+        if (!dragging && dragTurn) {
+          const home = Math.round(dragTurn / (Math.PI * 2)) * Math.PI * 2;
+          dragTurn += (home - dragTurn) * (1 - Math.exp(-(dt || 0.016) * 2.5));
+          if (Math.abs(home - dragTurn) < 1e-3) dragTurn = 0;
+        }
+        group.rotation.y = start + ctx.p * opts.turn * Math.PI * 2 + idle + dragTurn;
         if (!camera.userData.fit) { fit(); camera.userData.fit = true; }
       },
-      destroy() { disposables.forEach((d) => d.dispose?.()); },
+      destroy() {
+        host.removeEventListener('pointerdown', down); host.removeEventListener('pointermove', move);
+        host.removeEventListener('pointerup', up); host.removeEventListener('pointercancel', up);
+        disposables.forEach((d) => d.dispose?.());
+      },
     };
   },
 };

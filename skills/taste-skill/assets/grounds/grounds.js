@@ -21,6 +21,8 @@
     data-edge     a shaped lower edge: torn, horizon, arch (paints --gr-next, the next section's ground)
     data-motion   leaves: sway (a slow sway of the shadows; still under reduced motion)
     data-plant    window: none leaves the pot plant on the sill out
+    data-push     screen: in (a slow push toward the focus as the hero leaves, 4%), tilt (it tips back into depth,
+                  6 degrees), none; --m-p comes from assets/motion (data-scroll="scrub" data-range="exit" on the box)
 
   window.tasteGrounds.paint(el) repaints one box; tasteGrounds.ready is a promise for the first paint.
 */
@@ -593,6 +595,92 @@
     return true;
   }
 
+  /* ------------------------------------------------------------ the product's own screen at full bleed */
+  // screen: not painted. The page builds its product screen in HTML (.gr-screen > the app at its own width); this
+  // sets it large on the ground: the focus region ([data-screen-focus], else the whole screen) is placed in the free
+  // part of the box at a readable scale, the rest runs on past the box's right and bottom edges, where the box crops
+  // it, and falls off into the ground (a mask from the focus outward). Below the text when data-quiet is top, beside
+  // it when left. The push on scroll is CSS (grounds.css) from --m-p of assets/motion (data-scroll="scrub").
+  F.screen = (k) => {
+    const el = k.el, sc = el.querySelector(':scope .gr-screen');
+    if (!sc) { console.warn('grounds: screen needs a .gr-screen with the product screen inside'); return; }
+    const app = sc.firstElementChild || sc;
+    const layout = () => {
+      sc.style.removeProperty('--gr-ss');
+      const box = el.getBoundingClientRect(), W = box.width, H = box.height;
+      if (!W || !H) return;
+      const W0 = app.offsetWidth || sc.offsetWidth, H0 = app.offsetHeight || sc.offsetHeight;
+      // a region's rect in the screen's own pixels (offset walk: transforms on the screen do not count)
+      const rectIn = (e) => { let x = 0, y = 0; for (let n = e; n && n !== sc; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; if (n.offsetParent && !sc.contains(n.offsetParent)) break; } return [x, y, e.offsetWidth, e.offsetHeight]; };
+      // the smallest text in a region, in CSS px at the screen's own size
+      const smallest = (e) => { let m = Infinity, n; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+        while ((n = w.nextNode())) { if (!n.textContent.trim() || !n.parentElement.getClientRects().length) continue; m = Math.min(m, parseFloat(getComputedStyle(n.parentElement).fontSize) || m); }
+        return Number.isFinite(m) ? m : 14; };
+      const f = sc.querySelector('[data-screen-focus]'), fn = sc.querySelector('[data-screen-focus-narrow]');
+      let [fx, fy, fw, fh] = f ? rectIn(f) : [0, 0, W0, H0];
+      // the text: every heading, paragraph, link and button on the ground outside the screen and the nav
+      let tb = 0, tr = 0;
+      for (const t of el.querySelectorAll('h1, h2, h3, p, a, button, ul, ol, form')) {
+        if (sc.contains(t) || t.closest('nav, header, [data-part^="nav"]') || !t.getClientRects().length) continue;
+        const r = t.getBoundingClientRect(); tb = Math.max(tb, r.bottom - box.top); tr = Math.max(tr, r.right - box.left);
+      }
+      const nav = el.querySelector('nav, header, [data-part^="nav"]');
+      const top0 = nav ? Math.max(0, nav.getBoundingClientRect().bottom - box.top) : 0;
+      const narrow = W < 720, side = !narrow && (el.dataset.quiet || 'top') === 'left';
+      const gap = Math.max(24, Math.min(64, W * 0.04)), pad = Math.max(20, Math.min(64, W * 0.045));
+      // the free area for the focus
+      const ax = side ? tr + gap : pad, ay = side ? top0 + gap : Math.max(top0, tb) + gap;
+      const aw = W - ax, ah = H - ay;
+      // the focus at a readable size: about 0.66 of the free width, never above 1.25x; and no word of the app under
+      // data-screen-text px (12): the scale never drops below that over the smallest text in the focus. A picture of
+      // an app with 8 px words is grey noise; a crop of it at a readable size is the app.
+      const minText = +el.dataset.screenText || 12;
+      let s = Math.max(Math.min((aw * (narrow ? 0.9 : side ? 0.72 : 0.66)) / fw, 1.25), minText / smallest(f || app), 0.5);
+      // a focus that no longer fits the free width at that size gives way to its narrow region (the in-focus row or
+      // panel: data-screen-focus-narrow), set at the text's left edge with a little of the screen above it for
+      // context; the rest is cut by the box
+      const crop = !!fn && fw * s > aw * 0.98;
+      if (crop) { [fx, fy, fw, fh] = rectIn(fn); s = Math.max(s, minText / smallest(fn)); }
+      el.dataset.screenFocus = crop ? 'narrow' : 'focus';
+      // where the focus sits: its left edge at the free area's start plus a share, its top a little below the area's
+      const ctx0 = Math.min(ah * 0.2, 120);
+      const fxT = ax + (narrow || crop ? 0 : aw * (side ? 0.04 : 0.32)), fyT = ay + (crop ? ctx0 : Math.min(ah * 0.08, 48));
+      let x = fxT - fx * s, y = fyT - fy * s;
+      // the screen's top edge never rises over the text, and its left edge stays on the page when the focus allows
+      if (!side && !crop) y = Math.max(y, ay);
+      // and its lower edge runs past the box's bottom (cropped there), unless that would open a gap under the text
+      if (y + H0 * s < H + 8 && H - H0 * s + 12 < ay + 96) y = Math.max(y, H - H0 * s + 12);
+      if (x > pad && fx * s < aw) x = Math.min(x, ax);
+      // cropped: the rows just above the focus show (ctx0 px), anything higher is cut at the free area's top edge
+      const ty1 = crop && y < ay ? (ay - y) / s : 0, ty0 = Math.max(0, ty1 - 12 / s);
+      // the fall-off: opaque over the focus and a margin, then a fade that reaches the ground before the box edge
+      const m = 0.18 * Math.max(fw, fh);
+      const mx0 = fx + fw + m, mx1 = Math.max(mx0 + 160 / s, (W - x) / s - 8 / s);
+      // (cropped: the rows run on to the box's bottom and fade only in its last 160 px)
+      const my0 = crop ? Math.max(fy + fh, (H - y - 160) / s) : fy + fh + m * 0.6, my1 = Math.max(my0 + 140 / s, (H - y) / s - 4 / s);
+      // a screen that runs past the box's left edge fades in from that edge to the focus (no sliver of a cut side bar)
+      // (cropped to the narrow region: everything left of it is cut, the row starts clean)
+      const lx0 = crop ? Math.max(0, fx - 14) : x < 0 ? -x / s : 0, lx = Math.max(lx0 + 1, crop ? fx + 4 : fx);
+      const st = sc.style;
+      // scaled about the focus's centre (so the push grows toward it): move the top-left corner back to x, y
+      const ox = fx + fw / 2, oy = fy + Math.min(fh / 2, 160);
+      st.setProperty('--gr-sx', (x - ox * (1 - s)).toFixed(1) + 'px'); st.setProperty('--gr-sy', (y - oy * (1 - s)).toFixed(1) + 'px'); st.setProperty('--gr-ss', s.toFixed(4));
+      st.setProperty('--gr-ox', ox.toFixed(0) + 'px'); st.setProperty('--gr-oy', oy.toFixed(0) + 'px');
+      st.setProperty('--gr-mx0', mx0.toFixed(0) + 'px'); st.setProperty('--gr-mx1', mx1.toFixed(0) + 'px');
+      st.setProperty('--gr-ty0', ty0.toFixed(0) + 'px'); st.setProperty('--gr-ty1', ty1.toFixed(0) + 'px');
+      st.setProperty('--gr-my0', my0.toFixed(0) + 'px'); st.setProperty('--gr-my1', my1.toFixed(0) + 'px');
+      st.setProperty('--gr-lx0', (x < 0 || crop ? lx0 : 0).toFixed(0) + 'px'); st.setProperty('--gr-lx1', (x < 0 || crop ? lx : 0).toFixed(0) + 'px');
+      el.classList.add('gr-live');
+      el.dataset.screenScale = s.toFixed(2);
+    };
+    layout();
+    if (!el.__grScreen) {
+      el.__grScreen = new ResizeObserver(() => requestAnimationFrame(layout));
+      el.__grScreen.observe(el); el.__grScreen.observe(app);
+      document.fonts?.ready.then(layout);
+    }
+  };
+
   /* ------------------------------------------------------------ edges between sections */
   function edge(el, kind, seed) {
     const r = rng(seed + 91), W = 1440, H = 64;
@@ -649,6 +737,8 @@
           if (!c) { c = document.createElement('i'); c.className = 'gr-layer'; c.dataset.layer = layer; c.setAttribute('aria-hidden', 'true'); el.prepend(c); }
           c.style.backgroundImage = `url(${await toUrl(F.leaves(k, layer))})`;
         }
+      } else if (id === 'screen') {
+        F.screen(k);
       } else if (F[id]) {
         const cv = await F[id](k);
         el.style.backgroundImage = `url(${await toUrl(cv)})`; el.style.backgroundSize = '100% 100%'; el.style.backgroundRepeat = 'no-repeat';
