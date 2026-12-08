@@ -1495,9 +1495,19 @@ if (cmd === 'deal') {
   const signatureOwn = signatureLine && !/<[^>]+>/.test(signatureLine) ? signatureLine.trim() : '';
   // the page's architecture (references/architecture.md): dealt among the ones the kind, story, sections and brief carry
   const { dealArchitecture, architectureLines } = await import('./architecture.mjs');
-  const architecture = dealArchitecture({ page, story: story.id, sections, brief: briefWords, seed, turn: turn.kinds, big: big?.kind, calm: opt('architecture') === 'calm', force: typeof opt('architecture') === 'string' ? opt('architecture') : null });
+  const architecture = dealArchitecture({ page, story: story.id, sections, brief: briefWords, seed, turn: turn.kinds, big: big?.kind, calm: opt('architecture') === 'calm', force: typeof opt('architecture') === 'string' ? opt('architecture') : null, recent: keep ? [] : recentIds('architectures') });
+  // the page's one picture idea, its word budget, its one hard scale change and its wordmark (references/picture-idea.md)
+  const pi = await import('./picture-idea.mjs');
+  const clientName = typeof opt('name') === 'string' ? opt('name') : (() => { try { return ((fs.readFileSync(path.join(dir, 'copy.md'), 'utf8').match(/^(?:Name|Client|Brand):[ \t]*([^\r\n|]{2,40})$/mi) || [])[1] || '').trim(); } catch { return ''; } })();
+  const photoHero = ['place', 'photo', 'collage', 'triptych', 'film'].includes(hero.id) || hero.id === 'split' && page === 'place';
+  const pictureDeal = pi.dealPicture({ page, brief: briefWords, has: [...assets], sections, seed, dark, accent: palette.accent, photoPage: photoHero || !!big?.fetch, typeHero: ['statement', 'word', 'centred', 'editorial'].includes(hero.id) || /word|giant|masthead|title|spine/.test(hero.id), force: typeof opt('picture') === 'string' ? opt('picture') : null, recent: keep ? [] : recentIds('pictures') });
+  if (!keep && !opt('no-record')) recordIds({ pictures: pictureDeal.pick.id, architectures: architecture.pick.id });
+  const wordsDeal = pi.wordBudget(sections, { held: architecture.held });
+  const scaleDeal = pi.dealScale({ page, brief: briefWords, seed, picture: pictureDeal });
+  const wordmarkDeal = pi.dealWordmark({ page, brief: briefWords, seed, face: type?.display?.family || '', weight: type?.display?.[page] || (type?.display?.w || [])[1] || 600, picture: pictureDeal });
   const plan = {
     architecture: architecture.pick.id,
+    picture: { id: pictureDeal.pick.id, family: pictureDeal.pick.family, returns: pictureDeal.returns }, words: wordsDeal, scale: scaleDeal.id, wordmark: { face: wordmarkDeal.face, big: wordmarkDeal.big },
     rhythm, ...(signatureOwn ? { signature: signatureOwn } : {}),
     actionColour, footerWordmark, headline, ...(requestedMascot ? {mascot: placements} : {}), ...(shows ? {shows} : {}),
     version: '2.5.4', kind: page, pageType, trade: trade || null, temper, temperWhy, sections, palette: artPalette ? "art" : palette.id, type: type.id,
@@ -1541,6 +1551,11 @@ if (cmd === 'deal') {
   line('turn', (turn.beat || 'none') + (turn.row ? ' on ' + turn.row : ' (no row of the section plan holds this beat: map it, or write Turn: #<id> | <kind> | <what changes> in copy.md)') + ', shows a ' + (turn.kinds[0] || 'change') + (turn.what ? ': ' + turn.what : '') + ' (' + (turn.from === 'copy.md' ? 'from the Turn line of .taste-skill/copy.md' : 'the shape\'s turn; write Turn: #<id> | <kind> | <what changes> in copy.md to name your own') + '). The big moment shows it with the client\'s own content, and it is the signature.');
   const pad = ' '.repeat(15);
   architectureLines(architecture, { turnRow: turn.row || '', big: big?.kind || '' }).forEach((l, i) => i ? console.log(pad + l.replace('<skill>', ref)) : line('architecture', l));
+  // the picture idea and the study's numbers (references/picture-idea.md): one picture that carries the hero and comes back
+  const piOpts = { name: clientName || '<client name>', face: wordmarkDeal.face, weight: wordmarkDeal.weight, page, brief: briefWords };
+  pi.pictureLines(pictureDeal, piOpts).forEach((l, i) => i ? console.log(pad + l.split('<skill>').join(ref)) : line('picture', l.split('<skill>').join(ref)));
+  const studyL = pi.studyLines({ budget: wordsDeal, scale: scaleDeal, wordmark: wordmarkDeal, name: piOpts.name, page, brief: briefWords });
+  for (const k of ['words', 'scale', 'wordmark']) line(k, studyL[k].split('<skill>').join(ref));
   console.log(pad + 'minimum ' + minimum + ' sections; map every required beat to its section id.');
   story.beats.forEach((b, i) => console.log(pad + 'beat ' + (i + 1) + ' ' + (b.required ? 'required' : 'optional') + ' | beat: ' + b.id + ' | ' + b.show));
   console.log(pad + 'thread: ' + story.thread);
@@ -1686,7 +1701,7 @@ if (cmd === 'deal') {
 
   line('hover layer', hover ? hoverLine(hover) : 'Hover motion on every button, linked card, link and picture: a button lifts 2px, a card 4px, a picture grows to 1.045 in its frame, a link draws its line; press .98 (references/motion.md, Hover)');
   if (motion.picks.length) line('re-deal', 'to replace one moment, write "<id> (re-dealt for <the old id>)" on the plan comment\'s moments line.');
-  line('then', 'record this plan in the comment at the top of <body>, build in index.html from starter.html, then run node ' + ref + '/scripts/gate.mjs index.html');
+  line('then', 'record this plan in the comment at the top of <body>, build in index.html from starter.html, then run node ' + ref + '/scripts/type.mjs check index.html (the type: treatments, two-line headlines, faces as loaded)' + (pictureDeal.pick.family === 'drawn' ? ', node ' + ref + '/scripts/svg-quality.mjs index.html (the drawing)' : '') + ' and node ' + ref + '/scripts/gate.mjs index.html');
 } else if (cmd === 'types') {
   for (const t of allTypes.filter(t => suits(t, page))) console.log(describe(t, true));
 } else if (cmd === 'css' || cmd === 'brand') {

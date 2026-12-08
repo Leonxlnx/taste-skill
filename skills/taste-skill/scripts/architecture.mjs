@@ -26,6 +26,7 @@ import './lib/help.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { capShares, recentBehind } from './picture-idea.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const readArchitectures = () => JSON.parse(fs.readFileSync(path.join(here, '..', 'assets', 'architecture', 'index.json'), 'utf8'));
@@ -44,7 +45,7 @@ export function cuesFound(a, brief) {
   return found;
 }
 
-/* the deal. opts: page, story, sections, brief, seed, turn (kinds), big ('scene' | 'kit' | 'own' | undefined)
+/* the deal. opts: page, story, sections, brief, seed, turn (kinds), big ('scene' | 'kit' | 'own' | undefined), recent (ids)
    returns { pick, why, found, pool: [{ id, weight }], held } */
 export function dealArchitecture(opts = {}) {
   const all = opts.all || readArchitectures();
@@ -71,6 +72,10 @@ export function dealArchitecture(opts = {}) {
   const others = pool.reduce((s, p) => s + p.weight, 0);
   // (as much as the others together when the plan already deals a held stage: then the stack keeps that stage)
   pool.push({ a: classic, found: [], weight: others ? Math.max(classic.weight, others * (dealtStage ? 1 : .3)) : 1 });
+  // no architecture takes more than 30% of a pool of four or more (38% of three) (picture-idea.mjs capShares): the best fit stays the
+  // most likely, and similar briefs still get different builds
+  const capped = capShares(recentBehind(pool.map((p) => p.weight), pool.map((p) => p.a.id), opts.recent));
+  pool.forEach((p, i) => { p.weight = capped[i]; });
   const total = pool.reduce((s, p) => s + p.weight, 0);
   let ticket = rng((opts.seed ?? 1) + ':architecture')() * total;
   const forced = opts.force && opts.force !== 'calm' ? all.find(a => a.id === opts.force) : null;

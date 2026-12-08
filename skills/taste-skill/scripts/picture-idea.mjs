@@ -1,0 +1,301 @@
+#!/usr/bin/env node
+/*
+  picture-idea.mjs - the page's one picture idea, its word budget, its hard scale change and its wordmark
+  (references/picture-idea.md). start.mjs plan runs the same deal and prints the same lines.
+
+    node scripts/picture-idea.mjs deal --page <kind> --brief "<words>" [--has photo,ui,art,logo] [--sections <n>]
+                                       [--seed <n>] [--dark] [--accent "#hex"] [--held] [--photo-page] [--type-hero]
+                                       [--picture <id|family>] [--name "<client>"] [--face "<display family>"]
+                                       [--weight <w>] [--json]
+
+  deal  One picture idea carries the hero and comes back in one or two full-bleed moments later on the page:
+          photo   the client's own photograph, plain or treated by the grounds kit (photo, duotone, halftone, dither),
+                  or beside a felt surface (paper, limewash); needs photographs in hand (or stand-ins, --photo-page)
+          ground  a ground of role picture from the grounds kit (window, leaves, sky, topo, mark, terrazzo, metal, and
+                  the tech shaders flow, bars, dots) in a composition its index.json allows
+          three   a Three.js piece from the three kit, only for the kinds and briefs its index.json names, one a page
+          drawn   a drawn scene or map from tools/draw.mjs; never on a page with photographs or supplied art
+          type    a type-led poster: the drawn wordmark at page width, or a page-wide word
+          screen  the product's own screen at full bleed (software and tech with a product UI)
+        Every idea is scored by what the brief names and what is in hand, and the pick is random among the fitting ones
+        by their weights, fixed by --seed: briefs that read alike can get different ideas, and the same seed gives
+        the same one again. The machine's last one or two ideas stand behind the others (recent deals), and no idea
+        takes more than about a third of the weight when three or more fit. A page of five sections or fewer keeps one moment (the hero, and the close at most).
+        Also prints the word budget (about 40 words a screen, nav and footer not counted), the one place where the
+        scale changes hard, and the wordmark treatment for the client's name.
+*/
+import './lib/help.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { wordBudget } from './lib/study-measure.mjs';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const SKILL = path.resolve(here, '..');
+const readJson = (rel, fallback) => { try { return JSON.parse(fs.readFileSync(path.join(SKILL, rel), 'utf8')); } catch { return fallback; } };
+
+function rng(seed) {
+  let h = 2166136261;
+  for (const c of String(seed)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+
+// words of the brief, whole words, a plural or a trailing s either way
+function wordsOf(brief) {
+  const text = ' ' + String(brief || '').toLowerCase().replace(/[^a-z0-9äöüß -]+/g, ' ') + ' ';
+  const set = new Set(text.trim().split(/\s+/).filter(Boolean));
+  const has = (w) => (w.includes(' ') ? text.includes(' ' + w + ' ') : set.has(w) || set.has(w + 's') || set.has(w + 'es') || (w.endsWith('s') && set.has(w.slice(0, -1))));
+  return { text, has, hits: (list) => [...new Set((list || []).filter(has))] };
+}
+
+// an accent is cool or neutral when its OKLCH hue lies from green-teal to violet (140 to 300 degrees) or its chroma is low
+export function coolAccent(hexIn) {
+  const m = String(hexIn || '').match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (!m) return true;
+  let h = m[1]; if (h.length === 3) h = [...h].map((c) => c + c).join('');
+  const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  const [r, g, b] = [0, 2, 4].map((i) => lin(parseInt(h.slice(i, i + 2), 16) / 255));
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), mm = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  const A = 1.9779984951 * l - 2.428592205 * mm + 0.4505937099 * s, B = 0.0259040371 * l + 0.7827717662 * mm - 0.808675766 * s;
+  const C = Math.hypot(A, B), hue = (Math.atan2(B, A) * 180 / Math.PI + 360) % 360;
+  return C < 0.05 || (hue >= 140 && hue <= 300);
+}
+
+const TECHISH = new Set(['tech', 'software', 'gaming']);
+const PHOTO_TREAT = ['photo', 'duotone', 'halftone', 'dither'];
+// three pieces: the page kinds and the brief words each is dealt for (assets/three/index.json names the subjects)
+const THREE_FIT = {
+  'product-turn': { kinds: ['product'], words: ['bottle', 'oil', 'olive oil', 'wine', 'gin', 'spirits', 'vinegar', 'can', 'soda', 'beer', 'lemonade', 'drink', 'drinks', 'jar', 'cream', 'balm', 'honey', 'jam', 'skincare', 'vase', 'vases', 'ceramic', 'ceramics', 'stoneware', 'pottery', 'glaze', 'glazed'], shape: (w) => (w.has('vase') || w.has('ceramic') || w.has('ceramics') || w.has('stoneware') || w.has('pottery') || w.has('glaze') || w.has('glazed') ? 'vase' : w.has('can') || w.has('soda') || w.has('beer') || w.has('lemonade') ? 'can' : w.has('jar') || w.has('cream') || w.has('balm') || w.has('honey') || w.has('jam') || w.has('skincare') ? 'jar' : 'bottle') },
+  'terrain-flyover': { kinds: ['place', 'service'], words: ['route', 'trail', 'trails', 'hike', 'hiking', 'valley', 'ridge', 'pass', 'tour', 'tours', 'trek', 'ride', 'cycling', 'ferry', 'island', 'islands', 'mountain', 'mountains', 'alps', 'fjord', 'river', 'canal', 'expedition', 'walks', 'pilgrimage', 'stage', 'stages'], shape: () => '' },
+  'exploded-assembly': { kinds: ['product', 'tech'], words: ['speaker', 'device', 'hardware', 'repairable', 'repair', 'modular', 'parts', 'inside', 'sensor', 'battery', 'headphones', 'amplifier', 'radio', 'lamp', 'router', 'gadget', 'driver'], shape: () => '' },
+};
+// drawn scenes and maps (tools/draw.mjs): the words that name each subject
+const DRAWN_FIT = [
+  { id: 'scene shore', kind: 'scene', preset: 'shore', kinds: ['place', 'service', 'product'], words: ['sea', 'coast', 'coastal', 'beach', 'harbour', 'harbor', 'dyke', 'dike', 'island', 'lake', 'bay', 'fjord', 'tide', 'tidal', 'shore', 'surf', 'sail', 'sailing', 'seaside', 'pier', 'lighthouse', 'boat', 'fish', 'oyster', 'oysters'] },
+  { id: 'scene street', kind: 'scene', preset: 'street', kinds: ['place', 'service', 'product'], words: ['street', 'shop', 'town', 'corner', 'bakery', 'cafe', 'café', 'quarter', 'market', 'bar', 'bistro', 'restaurant', 'deli', 'bookshop', 'florist', 'butcher', 'barber', 'grocer', 'trattoria', 'osteria', 'tavern', 'pub', 'wine bar'] },
+  { id: 'scene valley', kind: 'scene', preset: 'valley', kinds: ['place', 'service', 'product'], words: ['valley', 'route', 'hike', 'trail', 'farm', 'vineyard', 'ride', 'mountain', 'cycling', 'alps', 'walk', 'orchard', 'meadow', 'hills', 'winery', 'estate'] },
+  { id: 'map town', kind: 'map', preset: 'town', kinds: ['place', 'service', 'product'], words: ['map', 'walk', 'walks', 'tour', 'tours', 'stops', 'old town', 'square', 'delivery', 'deliver', 'route', 'venues', 'locations', 'branches', 'stores'] },
+  { id: 'map district', kind: 'map', preset: 'district', kinds: ['place', 'service'], words: ['district', 'neighbourhood', 'neighborhood', 'quarter', 'harbour', 'harbor', 'canal', 'river', 'quay', 'docks', 'port'] },
+];
+const SERIOUS = /\b(?:law|lawyer|legal|tax|accountant|accounting|clinic|medical|dentist|insurance|bank|audit|compliance)\b/i;
+
+/* the candidates: [{ id, family, weight, why, ... }] */
+export function pictureCandidates(o = {}) {
+  const page = String(o.page || ''), brief = String(o.brief || ''), w = wordsOf(brief);
+  const assets = new Set(Array.isArray(o.has) ? o.has : String(o.has || '').split(',').map((s) => s.trim()).filter(Boolean));
+  const photo = assets.has('photo') || assets.has('film'), art = assets.has('art'), ui = assets.has('ui');
+  // photographs will be on the page anyway: stand-ins for a photographic hero, or a scene that fetches photographs
+  const photoPage = photo || !!o.photoPage;
+  const dark = !!o.dark, cool = o.accent ? coolAccent(o.accent) : true;
+  const grounds = (o.grounds || readJson('assets/grounds/index.json', { grounds: [] })).grounds || [];
+  const pieces = (o.three || readJson('assets/three/index.json', { pieces: [] })).pieces || [];
+  const out = [];
+  const g = (id) => grounds.find((x) => x.id === id);
+  // photo: the client's photograph carries the page
+  if (photoPage) {
+    out.push({ id: 'photo', family: 'photo', weight: (page === 'place' ? 4 : 3) * (photo ? 1 : 0.6), why: photo ? 'the client\'s photographs are in hand' : 'the page carries photographs (stand-ins until the client sends theirs)', ground: null, comp: 'full-bleed' });
+    for (const id of ['duotone', 'halftone', 'dither']) {
+      const x = g(id); if (!x || !(x.kinds || []).includes(page) && !(page === 'gaming' && (x.kinds || []).includes('tech'))) continue;
+      const hits = w.hits(x.words);
+      if (!hits.length && id !== 'duotone') continue;
+      out.push({ id: 'photo ' + id, family: 'photo', weight: 1 + Math.min(3, hits.length) * 0.8, why: 'the client\'s photograph in ' + id + (hits.length ? '; the brief names ' + hits.slice(0, 3).join(', ') : ''), ground: id, comp: (x.compositions || ['full-bleed'])[0] });
+    }
+    for (const id of ['paper', 'limewash']) {
+      const x = g(id); if (!x || !(x.kinds || []).includes(page)) continue;
+      const hits = w.hits(x.words);
+      if (!hits.length) continue;
+      out.push({ id: 'photo beside ' + id, family: 'photo', weight: 1 + Math.min(2, hits.length) * 0.6, why: 'the client\'s photograph off the edge beside ' + id + ' felt on the text side; the brief names ' + hits.slice(0, 3).join(', '), ground: id, comp: 'photo-beside' });
+    }
+  }
+  // ground: a made picture from the grounds kit (role picture only; surfaces never carry a hero alone)
+  for (const x of grounds) {
+    if (x.role !== 'picture' || PHOTO_TREAT.includes(x.id)) continue;
+    const kindOk = (x.kinds || []).includes(page) || (page === 'gaming' && (x.kinds || []).includes('tech'));
+    if (!kindOk) continue;
+    if (x.webgl && !TECHISH.has(page)) continue;
+    if (x.palette === 'light' && dark) continue;                 // a light ground on a dark page would sit on a band: not a hero
+    if (x.accent === 'cool' && !cool) continue;                  // flow in warm tones reads as smoke
+    const hits = w.hits(x.words);
+    if (x.id === 'dots' && !/\b(?:count|counts|counting|monitor|monitors|monitoring|metrics|uptime|events|signals|sensors?|telemetry|requests)\b/i.test(brief)) continue;
+    if (x.id === 'mark' && !hits.length && !assets.has('logo') && !/\b(?:brand|label|studio|house|press|edition)\b/i.test(brief)) continue;
+    if (!hits.length && !(x.family === 'shader' && TECHISH.has(page)) && x.id !== 'mark') continue;   // a ground needs the brief to speak for it
+    if (photoPage && x.family !== 'shader' && x.id !== 'mark') { if (hits.length < 2) continue; }   // photographs win unless the brief names the material twice
+    const weight = (x.family === 'shader' ? 1.4 : 1) + Math.min(3, hits.length) * 0.9 + (x.weight === 3 ? 0.4 : 0);
+    const comps = x.compositions || ['full-bleed'];
+    out.push({ id: 'ground ' + x.id, family: 'ground', weight, why: hits.length ? 'the brief names ' + hits.slice(0, 3).join(', ') + ': ' + String(x.says || '').split(':')[0] : String(x.says || '').split(':')[0], ground: x.id, comp: o.typeHero && comps.includes('statement') ? 'statement' : comps.includes('full-bleed') ? 'full-bleed' : comps[0] });
+  }
+  // three: one piece a page, only where its index.json names the subject, never beside photographs of the same subject
+  for (const p of pieces) {
+    const fit = THREE_FIT[p.id]; if (!fit || !fit.kinds.includes(page)) continue;
+    const hits = w.hits(fit.words); if (!hits.length) continue;
+    if (photoPage && p.id !== 'terrain-flyover') continue;
+    if (p.id === 'exploded-assembly' && hits.length < 2 && !/\b(?:inside|parts|repair\w*|modular)\b/i.test(brief)) continue;
+    const shape = fit.shape(w);
+    out.push({ id: 'three ' + p.id, family: 'three', weight: (photoPage ? 0.8 : 1.6) + Math.min(3, hits.length) * 0.7, why: 'the brief names ' + hits.slice(0, 3).join(', ') + ': ' + String(p.shows || '').split(':')[0], piece: p.id, shape });
+  }
+  // drawn: one hand a page, never with photographs or supplied art
+  if (!photoPage && !art) for (const d of DRAWN_FIT) {
+    if (!d.kinds.includes(page)) continue;
+    const hits = w.hits(d.words); if (!hits.length) continue;
+    out.push({ id: 'drawn ' + d.id, family: 'drawn', weight: 1 + Math.min(3, hits.length) * 0.7, why: 'the brief names ' + hits.slice(0, 3).join(', ') + ': a ' + d.kind + ' of ' + (d.kind === 'map' ? 'the ' + d.preset : 'the ' + d.preset) + ' in one hand', draw: d });
+  }
+  // type: the drawn wordmark or a page-wide word, for every kind
+  const serious = SERIOUS.test(brief);
+  out.push({ id: 'type wordmark', family: 'type', weight: ['service', 'place', 'product'].includes(page) ? 1.6 : page === 'gaming' ? 1 : 1.2, why: 'the client\'s name, drawn, at page width: one graphic thing no font gives' });
+  if (!serious && ['place', 'product', 'service'].includes(page)) out.push({ id: 'type page-word', family: 'type', weight: 1, why: 'one word of the offer across the whole width, the picture of a type-led page' });
+  // screen: the product's own UI at full bleed
+  if (['software', 'tech'].includes(page) && (ui || page === 'software')) out.push({ id: 'screen', family: 'screen', weight: ui ? 2.4 : 1.6, why: 'the product\'s own screen, full bleed on one band of the palette, is the software page\'s picture' });
+  // gaming: the game's own drawn world stays the illustrate subskill's (supplied art first)
+  if (page === 'gaming') out.push({ id: art ? 'art' : 'drawn world', family: art ? 'photo' : 'drawn', weight: 3, why: art ? 'the supplied game art carries the page' : 'the game\'s own world, drawn (subskills/illustrate)' });
+  return out;
+}
+
+/* no entry of a pool of three or more takes more than `cap` of its weight (at least a fair share and 5%) (water-filling: the capped ones share the cap,
+   the rest keep their proportions), so the best fit stays the most likely without taking every page */
+export function capShares(ws, cap = 0.3) {
+  const out = ws.slice();
+  if (out.length < 3) return out;
+  cap = Math.max(cap, 1 / out.length + 0.05);
+  const fixed = new Set();
+  for (let k = 0; k < out.length; k++) {
+    const free = out.reduce((s, w, i) => s + (fixed.has(i) ? 0 : w), 0);
+    const c = (cap * free) / (1 - cap * fixed.size || 1e-9);
+    const over = out.map((w, i) => i).filter((i) => !fixed.has(i) && out[i] > c);
+    if (!over.length) { for (const i of fixed) out[i] = c; break; }
+    over.forEach((i) => fixed.add(i));
+    if (cap * fixed.size >= 1) break;
+  }
+  return out;
+}
+
+/* the last one or two dealt (the machine's recent deals, recent.mjs) stand behind the others while three or more fit */
+export function recentBehind(ws, ids, recent = []) {
+  if (ws.length < 3 || !Array.isArray(recent) || !recent.length) return ws;
+  const last = recent.slice(ws.length >= 4 ? -2 : -1);
+  return ws.map((w, i) => (last.includes(ids[i]) ? w * 0.2 : w));
+}
+
+/* the deal: { pick, why, pool, returns, small } */
+export function dealPicture(o = {}) {
+  const cands = pictureCandidates(o);
+  const n = Number(o.sections) || 0;
+  const forced = o.force ? cands.find((c) => c.id === o.force || c.family === o.force) : null;
+  if (o.force && !forced) throw new Error('--picture needs one of ' + cands.map((c) => c.id).join(', '));
+  const ws = capShares(recentBehind(cands.map((c) => c.weight), cands.map((c) => c.id), o.recent));
+  let pick = forced;
+  if (!pick) {
+    const total = ws.reduce((s, w) => s + w, 0);
+    let t = rng((o.seed ?? 1) + ':picture')() * total;
+    pick = cands.find((c, i) => (t -= ws[i]) < 0) || cands[cands.length - 1];
+  }
+  const famW = [...new Set(cands.map((c) => c.family))].map((f) => ({ f }));
+  // where it comes back: small pages keep one moment (the hero, and the close), larger ones one or two full-bleed returns
+  const r2 = rng((o.seed ?? 1) + ':picture-returns')();
+  const returns = n && n <= 5 ? ['the close'] : n >= 8 ? (r2 < 0.5 ? ['a full-bleed band in the middle third', 'the close'] : ['a full-bleed band after the turn', 'the close'])
+    : [r2 < 0.5 ? 'a full-bleed band in the middle third' : 'the close'];
+  return { pick, why: forced ? 'chosen with --picture' : 'dealt among ' + cands.length + ' that fit (' + famW.map((x) => x.f).join(', ') + ')', pool: cands.map((c) => ({ id: c.id, family: c.family, weight: +c.weight.toFixed(2) })), returns, small: !!(n && n <= 5) };
+}
+
+// the kit command that makes the idea, and what comes back later
+function make(p, o = {}) {
+  const name = o.name || '<client name>', face = o.face || '<display face>', wt = o.weight || 600, page = o.page || '<kind>';
+  const brief = String(o.brief || '').replace(/"/g, '').slice(0, 80);
+  switch (p.family) {
+    case 'photo':
+      if (p.id === 'art') return { make: 'the supplied artwork edge to edge (subskills/illustrate for what is missing)', back: 'another crop of the same artwork' };
+      if (p.ground) return { make: 'node <skill>/scripts/ground.mjs make ' + p.ground + ' --src <the client\'s photograph> --out assets/ground (composition ' + p.comp + '; references/grounds.md)', back: p.comp === 'photo-beside' ? 'a second photograph of the client full bleed, without the surface' : 'the same treatment on another photograph of the client, full bleed' };
+      return { make: 'the client\'s own photograph full bleed, graded darker where the words sit (references/photos.md); node <skill>/scripts/ground.mjs make photo --src <photograph> --out assets/ground when it needs the scrim', back: 'another photograph of the client full bleed (another subject or crop, never the same picture twice)' };
+    case 'ground':
+      if (p.ground === 'mark') return { make: 'node <skill>/tools/draw.mjs make mark --preset crop --from index.html --out assets/mark-crop.svg (the shape; --mark-path for the client\'s own mark), placed by the grounds kit: node <skill>/scripts/ground.mjs make mark --out assets/ground (one big crop, never the repeated field)', back: 'the same mark crop on the close' };
+      return { make: 'node <skill>/scripts/ground.mjs make ' + p.ground + ' --out assets/ground, on the hero as <section class="ground" data-ground="' + p.ground + '"> (composition ' + p.comp + '; references/grounds.md)', back: 'the same ground on one band or the close (data-ground on that section); the sections between stay flat' };
+    case 'three':
+      return { make: '<div data-three="' + p.piece + '"' + (p.shape ? ' data-three-opts=\'{"shape":"' + p.shape + '"}\'' : '') + '> with assets/three/kit.js and kit.css, its poster from node <skill>/scripts/three-poster.mjs (references/three.md; about 690 KB more script, lazy, paused off screen, the poster under reduced motion)', back: 'the piece\'s poster or a second view at full width (one live piece a page)' };
+    case 'drawn':
+      if (p.id === 'drawn world') return { make: 'the game\'s own world, drawn edge to edge (subskills/illustrate)', back: 'another place of the same world full bleed' };
+      return { make: 'node <skill>/tools/draw.mjs make ' + p.draw.kind + ' --preset ' + p.draw.preset + ' --from index.html --ratio wide --out assets/' + p.draw.preset + '.svg (references/drawing.md; the headline over its calm sky)', back: 'a second crop of the same drawing (--ratio tall on a phone), or the ' + (p.draw.kind === 'map' ? 'scene of the place' : 'map of the place') + ' in the same hand' };
+    case 'type':
+      if (p.id === 'type page-word') return { make: 'node <skill>/scripts/type.mjs make edge-word --out assets/edge-word.css: one word of the offer across the full width (references/type-elements.md)', back: 'the word or the drawn wordmark at page width on the close' };
+      return { make: 'node <skill>/scripts/type.mjs wordmark --name "' + name + '" --family "' + face + '" --weight ' + wt + ' --move auto --page ' + page + ' --brief "' + brief + '" --out assets/wordmark.svg, set at the full column width', back: 'the wordmark at page width on the close' };
+    case 'screen':
+      return { make: 'the product window across the full width on one band of the palette (assets/ui, tools/device.mjs; no bezel, no glow, no floating cards)', back: 'a second state of the same screen full bleed (the result after the turn)' };
+  }
+  return { make: '', back: '' };
+}
+
+export function pictureLines(deal, o = {}) {
+  const p = deal.pick, m = make(p, o), out = [];
+  out.push(p.id + ': ' + p.why + ' (' + deal.why + ')');
+  out.push('hero: ' + (p.family === 'type' ? 'it is the hero\'s picture: ' + (p.id === 'type page-word' ? 'the word' : 'the name') + ' at the full column width on one ground of the palette, nothing boxed beside it'
+    : p.family === 'screen' ? 'the window runs the full width under a short headline, on one band of the palette (the dealt hero keeps its words)'
+    : 'it fills the dealt hero\'s picture slot, or its whole ground for a type-led hero (100% of the first screen under the picture); the words sit where it is quiet (sky, shade, the plain side), never over its subject'));
+  out.push('returns: ' + (deal.small ? 'once, ' : '') + deal.returns.join(' and ') + ': ' + m.back + '. ' + (deal.small ? 'A page of five sections or fewer keeps this one moment.' : 'The sections between stay flat and small.'));
+  out.push('make: ' + m.make);
+  out.push('never: a second picture idea, the same picture boxed again on the screen where it is the ground' + (p.family === 'drawn' ? ', a photograph on this page' : p.family === 'three' ? ', a second WebGL piece' : ''));
+  const rest = deal.pool.filter((x) => x.id !== p.id).map((x) => x.id);
+  if (rest.length) out.push('also fit: ' + rest.slice(0, 6).join(', ') + ' (take one when the client\'s material says it better; say why on plan line 3)');
+  return out;
+}
+
+// words: the formula is shared with the gate (lib/study-measure.mjs)
+export { wordBudget };
+
+/* the one hard scale change: a page-wide word or a full-bleed picture after a small text spread */
+export function dealScale(o = {}) {
+  const page = String(o.page || ''), w = wordsOf(o.brief);
+  const r = rng((o.seed ?? 1) + ':scale')();
+  const ideaBack = o.picture && !o.picture.small && o.picture.returns.some((x) => /band/.test(x));
+  const opts = [];
+  if (ideaBack) opts.push({ id: 'picture', weight: 2, line: 'the picture idea\'s full-bleed band, straight after a small text spread (one short paragraph at body size in a narrow column, lots of air): small to full screen in one cut' });
+  const typeIdx = readJson('assets/type/index.json', { treatments: [] }).treatments || [];
+  const t = (id) => typeIdx.find((x) => x.id === id);
+  const fits = (id) => ((t(id)?.fits || {})[page] || 0);
+  if (fits('edge-word') >= 1) opts.push({ id: 'edge-word', weight: fits('edge-word') + w.hits(t('edge-word')?.cues || []).length, line: 'a page-wide word (type kit edge-word: node <skill>/scripts/type.mjs make edge-word) right after a small text spread, the word as tall as a third of the screen' });
+  if (fits('figure-unit') >= 2 && /\d/.test(String(o.brief || ''))) opts.push({ id: 'figure-unit', weight: fits('figure-unit'), line: 'one true figure of the brief set at page scale (type kit figure-unit) after a small text spread, its unit small beside it' });
+  if (fits('statement-text') >= 2) opts.push({ id: 'statement-text', weight: fits('statement-text') - 0.5, line: 'one statement set large across the width (type kit statement-text) after a section of small text and lists' });
+  if (!opts.length) opts.push({ id: 'statement-text', weight: 1, line: 'one statement set large across the width after a section of small text' });
+  const total = opts.reduce((s, x) => s + x.weight, 0);
+  let u = r * total;
+  return opts.find((x) => (u -= x.weight) < 0) || opts[opts.length - 1];
+}
+
+/* the wordmark: one treatment for the client's name, in the header and large once */
+export function dealWordmark(o = {}) {
+  const page = String(o.page || ''), brief = String(o.brief || '');
+  const idx = readJson('assets/type/index.json', { overused: { faces: [], instead: [] } });
+  const face = String(o.face || '');
+  const over = (idx.overused?.faces || []).some((f) => f.toLowerCase() === face.toLowerCase()) && !brief.toLowerCase().includes(face.toLowerCase());
+  const insteadList = idx.overused?.instead || [];
+  const wmFace = over && insteadList.length ? insteadList[Math.floor(rng((o.seed ?? 1) + ":wm-face")() * insteadList.length)] : face || "<display face>";
+  const quiet = ['software', 'tech'].includes(page) || SERIOUS.test(brief);
+  const big = o.picture?.pick?.id === 'type wordmark' ? 'hero' : rng((o.seed ?? 1) + ':wordmark')() < 0.5 ? 'hero' : 'close';
+  return { face: wmFace, over, quiet, big, weight: o.weight || 600 };
+}
+
+export function studyLines({ budget, scale, wordmark, name = '<client name>', page = '<kind>', brief = '' } = {}) {
+  const b = String(brief).replace(/"/g, '').slice(0, 80);
+  return {
+    words: 'about ' + budget.target + ' words in main over about ' + budget.screens + ' screens (' + budget.lo + ' to ' + budget.hi + '; 40 a screen, nav and footer not counted; the gate WARNs over ' + budget.warn + '). Cut sentences before sections: pictures carry what words would say.',
+    scale: scale.line + '. Everywhere else the headings keep one size; this is the one place the page jumps.',
+    wordmark: (wordmark.quiet ? 'a quiet move (tracking, a pair, a join or a stack)' : 'one move the letters allow (a join, a stack, a dip, a drawn form or dot when the brief names it)') + ': node <skill>/scripts/type.mjs wordmark --name "' + name + '" --family "' + wordmark.face + '" --weight ' + wordmark.weight + ' --move auto --page ' + page + ' --brief "' + b + '" --out assets/wordmark.svg. In the header at nav size, and once large on the ' + wordmark.big + ' (the full column width).' + (wordmark.over ? ' (The dealt display face is on the type kit\'s overused list, so the name is drawn in ' + wordmark.face + '.)' : ''),
+  };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const argv = process.argv.slice(2), cmd = argv[0];
+  const opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : (argv[i + 1] !== undefined && !argv[i + 1].startsWith('--') ? argv[i + 1] : true); };
+  if (cmd !== 'deal') { console.error('usage: node scripts/picture-idea.mjs deal --page <kind> --brief "<words>" [--has photo,ui] [--sections n] [--seed n] [--dark] [--accent #hex] [--json]'); process.exit(2); }
+  const o = { page: opt('page', 'product'), brief: opt('brief', ''), has: opt('has', ''), sections: opt('sections', 7), seed: opt('seed', 1), dark: !!opt('dark'), accent: opt('accent') === true ? undefined : opt('accent'), force: typeof opt('picture') === 'string' ? opt('picture') : null, photoPage: !!opt('photo-page'), typeHero: !!opt('type-hero'), name: opt('name'), face: opt('face'), weight: opt('weight') };
+  const deal = dealPicture(o);
+  const budget = wordBudget(o.sections, { held: !!opt('held') });
+  const scale = dealScale({ ...o, picture: deal });
+  const wm = dealWordmark({ ...o, picture: deal });
+  const lines = pictureLines(deal, o), more = studyLines({ budget, scale, wordmark: wm, name: o.name, page: o.page, brief: o.brief });
+  if (opt('json')) console.log(JSON.stringify({ id: deal.pick.id, family: deal.pick.family, returns: deal.returns, pool: deal.pool, budget, scale: scale.id, wordmark: wm, lines, ...more }, null, 1));
+  else {
+    const pad = ' '.repeat(15);
+    lines.forEach((l, i) => console.log(i ? pad + l : '  picture      ' + l));
+    console.log('  words        ' + more.words);
+    console.log('  scale        ' + more.scale);
+    console.log('  wordmark     ' + more.wordmark);
+  }
+}

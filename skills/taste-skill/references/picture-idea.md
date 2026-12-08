@@ -1,0 +1,74 @@
+# The picture idea, the word budget, the scale change, the wordmark
+
+`start.mjs plan` prints four lines after the architecture: `picture`, `words`, `scale`, `wordmark`. They come from
+`scripts/picture-idea.mjs` (run it alone with `deal --page <kind> --brief "<words>"`). The gate holds the page to them
+with four WARNs. This file says why, and how to build them.
+
+## What the studied pages do
+
+Measured with one crawler on the strongest studied pages and on our own test pages:
+
+- A picture, scene or canvas covers a median 81% of the screen over the whole page and 100% at the fold. Our pages:
+  24%, with most screens on a light ground and photographs in boxes.
+- About 290 words over 7.5 screens. Ours: 447 over 9.4, built from one module at one scale.
+- The scale changes hard between sections: a full-bleed picture, then a small text spread, then a page-wide word.
+- Almost every page owns one graphic thing no font gives: a drawn wordmark, lettering, an illustration hand, a pattern.
+
+## The picture idea
+
+One idea a page. It fills the hero and comes back full bleed once or twice later (a page of five sections or fewer:
+once, at the close). The sections between stay flat and small. The idea is dealt among the ones that fit, by kind,
+brief and what is in hand, and seeded: two similar briefs can get different ideas.
+
+| Family | What it is | Dealt when | Made with |
+|---|---|---|---|
+| photo | the client's photograph full bleed, plain or treated (duotone, halftone, dither), or beside a felt surface (paper, limewash) | photographs are in hand, or the page carries stand-ins anyway | the photograph; `scripts/ground.mjs make <treatment> --src` |
+| ground | a ground of role picture: window, leaves, sky, topo, mark, terrazzo, metal; flow, bars, dots on tech pages | the brief names its material; never a surface alone, never a cut ground | `scripts/ground.mjs make <id>` (references/grounds.md) |
+| three | a Three.js piece: product-turn, terrain-flyover, exploded-assembly | only the subjects its index names; one a page; never beside photographs of the same subject | `assets/three/kit.js`, `scripts/three-poster.mjs` (references/three.md) |
+| drawn | a drawn scene (shore, street, valley) or map (town, district) | the brief names the place; never on a page with photographs or supplied art | `tools/draw.mjs make scene|map` (references/drawing.md) |
+| type | the drawn wordmark at page width, or one page-wide word | every kind | `scripts/type.mjs wordmark`, `type.mjs make edge-word` (references/type-elements.md) |
+| screen | the product's own screen full bleed on one band of the palette | software, and tech with a product UI | `assets/ui`, `tools/device.mjs` |
+
+Rules that hold for every idea:
+
+- The words sit where the picture is quiet (the sky, the shade, the plain side), never over its subject.
+- A picture used as a ground is never repeated as a boxed picture on the same screen.
+- One picture language: a drawing never beside photographs; one drawing hand a page; one live 3D piece a page.
+- The mark is made once: `draw.mjs make mark --preset crop` makes the shape, the grounds kit places it. The repeated
+  initials pattern is never a hero ground.
+- The deal keeps the machine's last one or two ideas behind the others (recent deals), and no idea takes more than
+  about a third of the weight when three or more fit.
+
+`--picture <id or family>` takes another one; say why on plan line 3.
+
+## The word budget
+
+About 40 words a screen in the page outside the nav, the footer and the site header. The plan aims at one screen a
+section (4 to 9, one more for a held architecture): seven sections, about 280 words (260 to 340). Cut sentences
+before sections; a picture says what a paragraph would. Lists, menus, prices and tables are words too: keep them
+short.
+
+## The scale change
+
+One place where the page jumps: a full-bleed picture, a page-wide word (type kit `edge-word`), one true figure at
+page scale (`figure-unit`) or a statement across the width (`statement-text`), always straight after a small text
+spread. Everywhere else the headings keep one size.
+
+## The wordmark
+
+The client's name drawn with `type.mjs wordmark --move auto`, in the header at nav size and once large on the hero or
+the close. Software, tech and serious clients take a quiet move (tracking, a pair, a join, a stack). A display face on
+the type kit's overused list is replaced for the wordmark by one of its listed alternatives.
+
+## What the gate WARNs
+
+| Check | When | Where |
+|---|---|---|
+| picture-cover | a place, product or service page under a picture for less than 50% of the first screen or 35% of all screens (utility and docs pages are not read) | `scripts/study-checks.mjs` |
+| word-budget | the words over the plan's budget by more than 25% (plan.json `words`; without a plan, the page's sections) | `scripts/study-checks.mjs` |
+| scale-flat | the largest text of every section after the hero within 1.5x of the others, and no full-bleed picture among them | `scripts/study-checks.mjs` |
+| scroll-many | an architecture that holds the screen or a pinned 3D track beside another held stage | `scripts/lib/study-measure.mjs` |
+
+A picture is an img, picture, video, canvas, iframe, an svg of 200 x 200 or more, anything with a background image,
+a grounds-kit ground of role picture, a 3D host and a product window. Text boxes, cards and flat colour are not.
+Each WARN asks for the reason in the report when the page keeps it.

@@ -30,7 +30,7 @@ const current = () => recentPath();
 if (argv.includes('--no-recent')) process.env.TASTE_SKILL_RECENT = 'off';
 // how many of each the deal keeps behind fresh ones: a page deals one palette, pairing, hero, big moment and booking
 // place, and up to six section patterns
-const limits = { palettes: 12, types: 6, heroes: 6, bookPlaces: 2, bigs: 6, patterns: 18, navs: 6, footers: 6, closes: 6 };
+const limits = { palettes: 12, types: 6, heroes: 6, bookPlaces: 2, bigs: 6, patterns: 18, navs: 6, footers: 6, closes: 6, pictures: 3, architectures: 3 };
 
 function read(file = current()) {
   if (file) try { return JSON.parse(fs.readFileSync(file, 'utf8')) || {}; } catch { /* first deal */ }
