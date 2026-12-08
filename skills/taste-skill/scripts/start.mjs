@@ -1190,14 +1190,15 @@ if (cmd === 'deal') {
   let pictureDeal = null, dealtHero = null;
   if (keep || typeof opt('hero') === 'string') {
     dealtHero = run(dealPath, heroArgs);
-    pictureDeal = pi.dealPicture({ ...pictureBase, carriedBy: dealtHero.hero.id, force: ideaForce, softForce: !!keep });
+    pictureDeal = pi.dealPicture({ ...pictureBase, carriedBy: dealtHero.hero.id, force: ideaForce, softForce: !!keep, quietForce: !!keep && typeof opt('picture') !== 'string' });
   } else {
     const tried = [];
     for (let i = 0; i < 16 && !dealtHero; i++) {
       const d = pi.dealPicture({ ...pictureBase, exclude: tried, force: i === 0 ? ideaForce : null, allowNone: true });
       if (!d.pick) break;
       const r = run(dealPath, [...heroArgs, '--picture', d.pick.id]);
-      if (!r.noHero) { pictureDeal = d; dealtHero = r; break; }
+      // (the idea as the hero carries it: its also-fit line names the ideas this hero carries, as a kept plan prints it)
+      if (!r.noHero) { dealtHero = r; pictureDeal = pi.dealPicture({ ...pictureBase, carriedBy: r.hero.id, force: d.pick.id, quietForce: !ideaForce }); break; }
       // (an idea asked for with --picture that no template carries: the hero is dealt as before and the idea kept)
       if (i === 0 && ideaForce) { pictureDeal = d; dealtHero = run(dealPath, heroArgs); break; }
       tried.push(d.pick.id);
@@ -1507,8 +1508,6 @@ if (cmd === 'deal') {
   const effectAsked = !keep && effectRequest && (!!effect || !!gradient?.moving) && !sceneHero ? (effect || gradient?.effect || 'moving field') : null;
   const keptEffect = keep?.picture?.family === 'effect' ? String(keep.picture.id).replace(/^effect /, '') : null;
   if (effectAsked || keptEffect || sceneHero) pictureDeal = pi.dealPicture({ ...pictureBase, sceneHero: !!sceneHero, effectHero: effectAsked || keptEffect });
-  // a gradient dealt for the close keeps the close: the idea comes back in the middle of the page instead
-  if (gradient?.slot === 'close' && pictureDeal.returns.includes('the close')) pictureDeal.returns = [...new Set(pictureDeal.returns.map(x => x === 'the close' ? 'a full-bleed band in the middle third' : x))];
   const pictureFamily = pictureDeal.pick.family;
   if (!keep && !opt('no-record')) recordIds({ pictures: pictureDeal.pick.id });
   let gaveWay = '';
@@ -1517,8 +1516,10 @@ if (cmd === 'deal') {
   const wordsDeal = pi.wordBudget(sections);
   const scaleDeal = pi.dealScale({ page, brief: briefWords, seed, picture: pictureDeal });
   const wordmarkDeal = pi.dealWordmark({ page, brief: briefWords, seed, face: type?.display?.family || '', weight: type?.display?.[page] || (type?.display?.w || [])[1] || 600, picture: pictureDeal, heroWordmark: /wordmark|masthead|title-page/.test(hero.id) || NAME_H1.includes(hero.id), footer: footerWordmark });
+  // (a kept plan keeps where its name stands large: the rules below ran when it was dealt)
+  if (keep?.wordmark?.big) wordmarkDeal.big = keep.wordmark.big;
   // the name large once: a footer wordmark only when the deal put the large one there
-  if (wordmarkDeal.big !== 'footer') footerWordmark = false;
+  if (!keep && wordmarkDeal.big !== 'footer') footerWordmark = false;
   const split = ['split','collage','triptych'].includes(hero.id);
   const acrossRoll = rng(seed + ':across')();
   // Keep the suited hero and its recency history. A split can also stage its subject below the offer.
@@ -1609,7 +1610,9 @@ if (cmd === 'deal') {
   }
   const nameFooter = id => /\bname\b[^.]*\b(?:large|across the whole)/i.test(PART_DECK.find(e => e.id === id)?.summary || '');
   const footerGroundOf = id => { if (FOOTER_GROUND[id]) return FOOTER_GROUND[id]; const e = PART_DECK.find(x => x.id === id); if (!e?.file) return null; try { const tag = (fs.readFileSync(path.join(skill, e.file), 'utf8').match(new RegExp('<[a-z]+[^>]*data-part="' + id + '"[^>]*>')) || [''])[0]; return (tag.match(/\bground-(?:inverse|brand|surface|lit)\b/) || [])[0] || null; } catch { return null; } };
-  const heroIsName = pictureDeal.pick.id === 'type wordmark' || NAME_H1.includes(hero.id) || wordmarkDeal.big === 'hero';
+  // (the hero is the name when its h1 or its picture idea is the name; a wordmark dealt large on the hero by the seed gives
+  // way to a footer part that draws the name, below)
+  const heroIsName = pictureDeal.pick.id === 'type wordmark' || NAME_H1.includes(hero.id);
   if (!keep && heroIsName && nameFooter(layout.footer)) {
     const g = footerGroundOf(layout.footer);
     // (the same ground first; else one on the page's own ground, which adds no ground and no dark block)
@@ -1669,7 +1672,10 @@ if (cmd === 'deal') {
   // zoom-through opens the hero's picture to the whole screen: only with the client's own wide photograph or film in hand
   // and a photograph idea on the hero (stand-ins are no strong wide photograph; r15 Osteria)
   const widePhoto = pictureDeal.pick.family === 'photo' && (assets.has('film') || assets.has('photo') && photosSupplied(briefWords));
-  const architecture = dealArchitecture({ page, story: story.id, sections, brief: briefWords, seed, turn: turn.kinds, big: big?.kind, calm: opt('architecture') === 'calm', force: typeof opt('architecture') === 'string' ? opt('architecture') : keep?.architecture || null, recent: keep ? [] : recentIds('architectures'), exclude: widePhoto ? [] : ['zoom-through'] });
+  const archOpts = { page, story: story.id, sections, brief: briefWords, seed, turn: turn.kinds, big: big?.kind === 'architecture' ? 'scene' : big?.kind, calm: opt('architecture') === 'calm', recent: keep ? [] : recentIds('architectures'), exclude: widePhoto ? [] : ['zoom-through'] };
+  let architecture = dealArchitecture({ ...archOpts, force: typeof opt('architecture') === 'string' ? opt('architecture') : null });
+  // (a kept plan prints its own architecture: the seed deals it again, and it is taken by name only where that differs)
+  if (keep?.architecture && typeof opt('architecture') !== 'string' && architecture.pick.id !== keep.architecture) architecture = dealArchitecture({ ...archOpts, force: keep.architecture });
   if (!keep && !opt('no-record')) recordIds({ architectures: architecture.pick.id });
   // an architecture that holds the screen is the page's one big moment (r15 Osteria zoom-through, Tracewell sticky-spine:
   // each printed beside a scene as "the one big moment"): the dealt scene or kit section goes (its row becomes a plain
@@ -1696,6 +1702,9 @@ if (cmd === 'deal') {
   // close-type is the h2, a line and the button on the page's own ground: no gradient there (r15 Fieldnote; read after
   // every close swap above)
   if (!keep && gradient?.slot === 'close' && close === 'close-type') { if (gradient.moving) effect = null; gradient = null; }
+  // a gradient dealt for the close keeps the close: the idea comes back in the middle of the page instead (read
+  // after every change to the gradient above, so a kept plan prints the same returns)
+  if (gradient?.slot === 'close' && pictureDeal.returns.includes('the close')) pictureDeal.returns = [...new Set(pictureDeal.returns.map(x => x === 'the close' ? 'a full-bleed band in the middle third' : x))];
   const plan = {
     architecture: architecture.pick.id,
     picture: { id: pictureDeal.pick.id, family: pictureDeal.pick.family, returns: pictureDeal.returns }, words: wordsDeal, scale: scaleDeal.id, wordmark: { face: wordmarkDeal.face, big: wordmarkDeal.big },

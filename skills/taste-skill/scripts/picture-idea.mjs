@@ -236,7 +236,8 @@ export function dealPicture(o = {}) {
   // (a type idea comes back once: the name or the word three times reads as a logo wall)
   const once = pick.id === 'type wordmark' ? ['the close'] : pick.family === 'type' ? ['a full-bleed band in the middle third'] : ['scene', 'effect'].includes(pick.family) ? [] : returns;
   const back = o.closeField ? [...new Set(once.map((x) => (x === 'the close' ? 'a full-bleed band in the middle third' : x)))] : once;
-  return { pick, why: forced ? 'chosen with --picture' : 'dealt among ' + cands.length + ' that fit (' + famW.map((x) => x.f).join(', ') + ')', pool: cands.map((c) => ({ id: c.id, family: c.family, weight: +c.weight.toFixed(2) })), returns: back, small: !!(n && n <= 5) };
+  // (quietForce: a kept plan's own idea, printed as it was dealt)
+  return { pick, why: forced && !o.quietForce ? 'chosen with --picture' : 'dealt among ' + cands.length + ' that fit (' + famW.map((x) => x.f).join(', ') + ')', pool: cands.map((c) => ({ id: c.id, family: c.family, weight: +c.weight.toFixed(2) })), returns: back, small: !!(n && n <= 5) };
 }
 
 // the brief as a command argument: no quotes, cut at a word within 80 characters

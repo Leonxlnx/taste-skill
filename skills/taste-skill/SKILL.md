@@ -323,7 +323,7 @@ Before the first page, in full: `compose.md`, `sections.md`, `layout-v4.md`, `sy
 | The rhythm of your kind (study it, never copy it) | [layouts.md](references/layouts.md) | [Developer tool](assets/pages/software.html), [consumer app](assets/pages/app.html), [hardware](assets/pages/product.html), [place](assets/pages/place.html) |
 | Composing a section from its content, the idea seeds, the worked examples | `compose.md` | `assets/own`, `library/ideas.json` |
 | The page as a story: shapes, spine, handover devices | `story.md` | `library/stories.json` |
-| The page's one picture idea (the plan's `picture` line: photograph, ground, 3D piece, drawing, type poster or screen), its word budget, its one hard scale change and the wordmark; the gate's study WARNs | `picture-idea.md` | `scripts/picture-idea.mjs`, `scripts/study-checks.mjs` |
+| The page's one picture idea (the plan's `picture` line, dealt first; the hero is a template that carries it large: photograph, ground, 3D piece, drawing, type poster or screen), its word budget, its one hard scale change and the wordmark; the gate's study WARNs | `picture-idea.md` | `scripts/picture-idea.mjs`, `scripts/study-checks.mjs` |
 | How the page is built along the scroll (the plan's `architecture` line): pinned, sideways, zoom, index, long read. A skeleton shows the architecture only; its `data-ar-filler` parts are replaced by the dealt kit sections | `architecture.md` | `assets/architecture`, `scripts/architecture.mjs` |
 | The plan by kind, the deal, compositions and recipes | `sections.md`, `sections-library.md` | `assets/starter.html` |
 | A lively or loud page: its moves, limits and type | `expressive.md` | `assets/expressive` |
