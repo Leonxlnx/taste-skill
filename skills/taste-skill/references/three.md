@@ -20,7 +20,8 @@ the page stays flat.
 - A second 3D piece on the page, or a 3D piece next to a big CSS or canvas scene. One per page.
 - Text inside WebGL. Headlines and labels stay HTML over the canvas.
 - A product the client does not make in that shape. The piece shows the real object or nothing.
-- Photographs of the same product on the same page next to the render: choose one.
+- Photographs of the same product on the same page next to the render: choose one. Marked stand-ins count: a plan
+  given `--has photo` never deals the product turn, and a plan that deals it takes no photograph of the same goods.
 
 ## Markup
 

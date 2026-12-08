@@ -1060,8 +1060,11 @@ if (cmd === 'deal') {
     carry.delete('photos');
     if (dropped.length) has = [...assets].join(',');
     if (page === 'product') heroStandIns = dropped.filter(a => a !== 'archive');
-    if (dropped.length || carried) photoNote = 'left out: ' + [...dropped.map(a => '--has ' + a), ...(carried ? ['--carry photos'] : [])].join(', ') + '. A ' + page + ' page shows its own ' + (page === 'software' ? 'product' : 'goods') + ', which no stand-in photograph can, and the brief names no photographs of the client\'s own' + (briefWords ? '' : ' (no --brief)') + ': this deal gives scenes and sections that need none. Show the thing as you can make it (its UI or a built view, type; stand-in photographs of the same kind of goods may carry sections: references/photos.md); to plan on photographs, say in --brief that the client supplies them.'
-      + (heroStandIns.length ? ' The hero still shows the product (product-shown): it was dealt with the stand-ins, one marked stand-in photograph of the same kind of goods (data-source="stand-in", listed under Client must supply).' : '');
+    // (house rule 6, one rule since fix-32a: on a product page marked stand-ins of the same kind of goods count as the
+    // page's photographs: the hero shows one, no 3D render or drawing of the goods beside them; scenes and the other
+    // sections are dealt as if none were in hand. r15 Halde: the note said "left out" while the hero needed them)
+    if (heroStandIns.length) photoNote = 'left out: ' + [...dropped.map(a => '--has ' + a), ...(carried ? ['--carry photos'] : [])].join(', ') + ' from the scene and section deal only. The brief names no photographs of the client\'s own' + (briefWords ? '' : ' (no --brief)') + ', so these are marked stand-ins of the same kind of goods, and they count as the page\'s photographs (house rule 6, references/photos.md): the hero shows one (product-shown; data-source="stand-in", 60% of its frame or more, listed under Client must supply), no 3D render or drawing of the goods goes beside them, and the scenes and other sections are dealt as if none were in hand. When the client sends their own, say so in --brief and plan again.';
+    else if (dropped.length || carried) photoNote = 'left out: ' + [...dropped.map(a => '--has ' + a), ...(carried ? ['--carry photos'] : [])].join(', ') + '. A ' + page + ' page shows its own ' + (page === 'software' ? 'product' : 'goods') + ', which no stand-in photograph can, and the brief names no photographs of the client\'s own' + (briefWords ? '' : ' (no --brief)') + ': this deal gives scenes and sections that need none. Show the thing as you can make it (its UI or a built view, type; stand-in photographs of the same kind of goods may carry sections: references/photos.md); to plan on photographs, say in --brief that the client supplies them.';
   }
   const run = (file, args) => {
     const result = runNode(file, [...args, '--json'], { encoding: 'utf8' });
@@ -1129,7 +1132,8 @@ if (cmd === 'deal') {
     const { leadsFor } = await import('./photos.mjs');
     if (leadsFor(typeof opt('trade') === 'string' ? opt('trade') : '') === 0) {
       heroHas = [...assets].filter(a => a !== 'photo').join(',') || 'ground';
-      leadNote = 'the photo library holds no frame that may open a ' + opt('trade') + ' page, and the brief names no photographs of the client\'s own: the hero was dealt from those that need no photograph. Once a hero photograph is in hand (the client\'s, or a stand-in found with photos.mjs search and fetched), plan again with --redeal --has photo,pictures:<n> to deal the photograph heroes.';
+      // (it names --has photo, which was given: the photographs stay for the sections; r15 smoke plan, G)
+      leadNote = '--has photo came without a count (pictures:<n>), the brief names no photographs of the client\'s own, and the photo library holds no frame that may open a ' + opt('trade') + ' page: the photographs stay for the sections, and the hero and its picture idea were dealt from those that need no photograph. Once a hero photograph is in hand (the client\'s, or a stand-in found with photos.mjs search and fetched), plan again with --redeal --has photo,pictures:<n> to deal the photograph heroes.';
     }
   }
   // the page's one picture idea is dealt first and decides the hero (references/picture-idea.md, fix-32a): the hero is

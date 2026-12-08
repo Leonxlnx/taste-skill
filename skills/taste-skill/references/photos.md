@@ -34,7 +34,10 @@ swatches, not products. Do one of these:
 page they carry sections, never the hero. On a shop's or a physical product's page the hero shows the product (the
 gate's `product-shown`): pass them as `--has photo,pictures:<n>` and the plan deals the hero with them, one marked
 stand-in of the same kind of goods at 60% of its frame or more; the other sections and scenes still plan as if none
-were in hand.
+were in hand. They count as the page's photographs: the plan deals a photograph idea for the hero and never the 3D
+product turn or a drawing of the same goods beside them (house rule 6, `three.md`). Without them (no `--has photo`)
+the plan may deal the 3D product turn as the hero's picture when the brief names a shape the kit renders; then no
+photograph of the same goods goes anywhere on the page.
 2. **The product's real shape drawn**, only on a page whose picture language is drawings (`craft.md`, Drawn objects),
    never on a page of photographs.
 3. **No picture**: the goods as type (name, size, price, glaze in words) in a list, beside one photograph of the
