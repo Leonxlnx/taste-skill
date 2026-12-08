@@ -31,6 +31,17 @@ export function style(palette){
   };
 }
 
+// one sun for a drawing: o.sun, the direction the light comes from on the page in degrees (0 from the top, 90 from
+// the right, 270 from the left; default 300, the upper left), o['sun-height'] its height above the horizon (5 to 80,
+// default 32). Every lit face, shade face and cast shadow reads it. One shade step: a face turned from the sun and a
+// shadow on the ground are the same tone moved toward the shade by `step` (no second shade, no gradient).
+export function sun(o={}){
+  const az=((Number(o.sun??300)%360)+360)%360*Math.PI/180, el=Math.max(5,Math.min(80,Number(o['sun-height']??o.sunHeight??32)))*Math.PI/180;
+  const dx=Math.sin(az), dy=-Math.cos(az);                     // where the sun is, on the page (y down)
+  return {dx,dy,el,from:dx<=0?'left':'right',len:Math.max(.35,Math.min(3,1/Math.tan(el))),low:el<22*Math.PI/180,step:.2};
+}
+export const shadeStep=(st,c,k=.2)=>mix(c,st.shade,k);
+
 // the wrapper every drawing leaves in: a name for what it shows, the kind and the one style
 export function wrap({kind,preset,title,w,h,body,st,desc,attrs=''}){
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}" data-draw="${kind}" data-draw-preset="${preset}" data-draw-weights="${Object.values(st.w).join(' ')}" fill="none"${attrs} stroke-linecap="round" stroke-linejoin="round"><title>${esc(title)}</title>${desc?`<desc>${esc(desc)}</desc>`:''}${body}</svg>`;

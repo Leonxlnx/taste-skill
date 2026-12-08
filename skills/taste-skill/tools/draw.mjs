@@ -2,6 +2,7 @@
 // mark, objects in a technical style. Rules: references/drawing.md.
 //   node tools/draw.mjs list
 //   node tools/draw.mjs make <kind> --preset <name> (--from index.html | --palette <id> | --colours "#bg,#ink,#accent") [--seed n] [--ratio wide|tall] --out assets/<name>.svg
+//        [--sun deg (where the light comes from, 300 upper left) --sun-height deg (5-80)] [--surface paper]
 // A .css --out for a mark pattern writes one tile as a background class.
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -24,6 +25,9 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
       if(o.preset&&!m.presets.includes(o.preset))throw Error('Unknown '+kind+' preset '+o.preset+'. Presets: '+m.presets.join(', '));
       if(o.ratio&&!['wide','tall'].includes(o.ratio))throw Error('Choose --ratio wide or tall.');
       const r=m.generate({...o,seed:Number(o.seed??1),size:o.size?Number(o.size):undefined,palette:readPalette(o)});
+      // --surface paper: the drawing is printed on the grounds kit's paper (assets/grounds, the one grain of the kit):
+      // marked here, multiplied over the paper ground by grounds.css; the drawing itself stays flat tones
+      if(o.surface&&o.surface!=='true'){if(o.surface!=='paper')throw Error('Choose --surface paper.'); r.svg=r.svg.replace('<svg ','<svg data-draw-surface="paper" ');}
       let out=r.svg;
       if(o.out?.toLowerCase().endsWith('.css')){
         if(!r.tile)throw Error('Only the mark patterns field and mirror export a CSS tile.');
