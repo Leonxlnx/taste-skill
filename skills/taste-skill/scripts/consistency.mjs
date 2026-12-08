@@ -7502,7 +7502,7 @@ function lib(itemContext) {
     };
     // the plan's one scale change (the type kit's statement-text and edge-word: .tt-statement, .tt-edge) is the page's
     // one dealt jump in size: never ranked against the headings
-    const SCALE_CHANGE = '.tt-statement, .tt-edge';
+    const SCALE_CHANGE = '.tt-statement, .tt-edge, .tt-figure, [data-scale-jump]';
     const heads = [];
     const closingSection = document.querySelector('main > section:last-of-type');
     for (const h of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {

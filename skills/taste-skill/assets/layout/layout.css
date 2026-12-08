@@ -743,6 +743,7 @@ main > .book-ride > .hero-book { width: min(100% - 2 * var(--gut), var(--contain
 .book-ride .field { display: flex; align-items: center; gap: var(--s-2); white-space: nowrap; }
 .book-ride .field :is(input, select) { height: 44px; }
 main > .book-ride > .hero-book-link { display: none; }
+@media (max-width: 639px) { main > .book-ride { display: none; } } /* the ride repeats the hero button on phones (8 Dec, r15 kalkwand) */
 /* it steps aside while the visitor reads on (layout.js ride: data-ride="away" scrolling down, gone when back up), so
    it never rides over running text (the gate's bar-covers) */
 main > .book-ride { transition: translate 200ms var(--m-ease, ease), opacity 200ms var(--m-ease, ease), visibility 0s linear 0s; }
