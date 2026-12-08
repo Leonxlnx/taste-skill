@@ -20,6 +20,7 @@
     data-layout   mark: grid or crop
     data-edge     a shaped lower edge: torn, horizon, arch (paints --gr-next, the next section's ground)
     data-motion   leaves: sway (a slow sway of the shadows; still under reduced motion)
+    data-plant    window: none leaves the pot plant on the sill out
 
   window.tasteGrounds.paint(el) repaints one box; tasteGrounds.ready is a promise for the first paint.
 */
@@ -216,69 +217,73 @@
     }
     return base;
   };
-  // light falling through a window onto a wall: a tall window of two by three panes thrown down and sideways by a
-  // low sun, crisp at the sill and softer at the top (the penumbra grows with distance), the wall in shade around it
-  // built like the leaves: the shadow of a real window (frame, two casements, glazing bars, a sash rail) thrown across
-  // a plastered wall by a low sun through parallel rays (an affine skew), sharp at the sill end and softer the further
-  // the light travels; warm in the light, cool in the shade, the plaster's clouds show more where the light rakes it
+  // light falling through a window onto a wall: the shadow of a real window (frame, two casements, glazing bars, a
+  // sash rail, a deeper sill) thrown across a plastered wall by a low sun through parallel rays (an affine skew), sharp
+  // at the sill and softer the further the light travels; a pot plant on the sill thrown into the light by the same
+  // sun (data-plant="none" leaves it out); a small bright warm patch against a cooler shade, the plaster's clouds
+  // showing more where the light rakes it
   F.window = (k) => {
     const s = 0.5, W = Math.round(k.W * s), H = Math.round(k.H * s), n = noise2(k.seed), r = rng(k.seed + 51), sc = W / 720;
     const fromRight = k.quietSide !== 'right', dark = lum(k.a) < 0.2;
     const shape = canvas(W, H), m = shape.getContext('2d');
     // the opening in window units (0..1 across, 0..1 down), drawn through the sun's skew onto the wall
-    const pw = 0.3 * W, ph = 0.8 * H, lean = (fromRight ? -0.3 : 0.3), x0 = fromRight ? 0.52 * W + ph * 0.3 : 0.18 * W, y0 = 0.13 * H;
+    const pw = 0.25 * W, ph = 0.66 * H, lean = (fromRight ? -0.3 : 0.3), y0 = 0.17 * H;
+    const x0 = fromRight ? 0.57 * W + ph * 0.3 : 0.43 * W - ph * 0.3 - pw;
     m.fillStyle = '#000'; m.fillRect(0, 0, W, H);
     m.setTransform(pw, 0, lean * ph, ph, x0, y0);
     m.fillStyle = '#fff';
-    const fr = 0.035, mull = 0.05, bar = 0.016, rail = 0.62, cols = 2, rowsTop = 1, rowsBot = 2;
+    const fr = 0.035, frB = 0.075, mull = 0.05, bar = 0.016, rail = 0.6, cols = 2, rowsTop = 1, rowsBot = 2;
     const paneW = (1 - 2 * fr - mull) / 2;
     for (let c = 0; c < 2; c++) {
       const cx = fr + c * (paneW + mull);
-      // the upper light (above the rail) and the lower sash, each split by glazing bars
-      const parts = [[fr, rail - bar * 1.6, rowsTop], [rail + bar * 1.6, 1 - fr, rowsBot]];
+      // the upper light (above the rail) and the lower sash, each split by glazing bars; the sill is deeper
+      const parts = [[fr, rail - bar * 1.6, rowsTop], [rail + bar * 1.6, 1 - frB, rowsBot]];
       for (const [ya, yb, rows] of parts) {
         const rh = (yb - ya - bar * (rows - 1)) / rows, cw = (paneW - bar * (cols - 1)) / cols;
         for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) m.fillRect(cx + i * (cw + bar), ya + j * (rh + bar), cw, rh);
       }
     }
-    // a plant on the sill: stems and pointed leaves, thrown by the same sun (the same skew) into the light
+    const sill = y0 + ph * (1 - frB);
+    // a pot plant on the sill: a tapered pot with a rim, stems and pointed leaves, skewed by the same sun
     if (k.el.dataset.plant !== 'none') {
       m.setTransform(1, 0, lean, 1, -lean * y0, 0);
       m.fillStyle = '#000'; m.strokeStyle = '#000'; m.lineCap = 'round';
-      const sill = y0 + ph * (1 - fr), bx = x0 + pw * (fromRight ? 0.26 : 0.74), u = sc;
-      m.fillRect(bx - 22 * u, sill - 30 * u, 44 * u, 30 * u);                       // the pot
+      const bx = x0 + pw * (fromRight ? 0.3 : 0.7), u = sc * 0.8;
+      m.beginPath(); m.moveTo(bx - 15 * u, sill); m.lineTo(bx + 15 * u, sill); m.lineTo(bx + 19 * u, sill - 24 * u); m.lineTo(bx - 19 * u, sill - 24 * u); m.closePath(); m.fill();
+      m.fillRect(bx - 21 * u, sill - 30 * u, 42 * u, 7 * u);                        // the rim
       for (let st = 0; st < 5; st++) {
-        let x = bx + (r() - 0.5) * 16 * u, y = sill - 28 * u, ang = -Math.PI / 2 + (st - 2) * 0.32 + (r() - 0.5) * 0.2;
-        const len = (16 + r() * 12) | 0;
-        m.lineWidth = 1.6 * u; m.beginPath(); m.moveTo(x, y);
+        let x = bx + (r() - 0.5) * 14 * u, y = sill - 29 * u, ang = -Math.PI / 2 + (st - 2) * 0.34 + (r() - 0.5) * 0.2;
+        const len = (13 + r() * 13) | 0;
+        m.lineWidth = 1.5 * u; m.beginPath(); m.moveTo(x, y);
         const pts = [];
-        for (let i = 0; i < len; i++) { ang += (r() - 0.5) * 0.12; x += Math.cos(ang) * 6 * u; y += Math.sin(ang) * 6 * u; m.lineTo(x, y); if (i > 3 && i % 3 === 0) pts.push([x, y, ang]); }
+        for (let i = 0; i < len; i++) { ang += (r() - 0.5) * 0.14; x += Math.cos(ang) * 6 * u; y += Math.sin(ang) * 6 * u; m.lineTo(x, y); if (i > 2 && i % 3 === 0) pts.push([x, y, ang]); }
         m.stroke();
+        pts.push([x, y, ang]);
         for (const [px, py, a] of pts) for (const side of [-1, 1]) {
           if (r() < 0.25) continue;
-          const la = a + side * (0.7 + r() * 0.4), L = (12 + r() * 10) * u, w = L * 0.32;
+          const la = a + side * (0.7 + r() * 0.4), L = (13 + r() * 10) * u, w = L * 0.34;
           m.save(); m.translate(px, py); m.rotate(la); m.beginPath(); m.moveTo(0, 0); m.bezierCurveTo(L * 0.3, -w, L * 0.7, -w * 0.8, L, 0); m.bezierCurveTo(L * 0.7, w * 0.8, L * 0.3, w, 0, 0); m.fill(); m.restore();
         }
       }
     }
     m.setTransform(1, 0, 0, 1, 0, 0);
     const blurred = (px) => { const c = canvas(W, H), x = c.getContext('2d'); x.filter = `blur(${px * sc}px)`; x.drawImage(shape, 0, 0); return x.getImageData(0, 0, W, H).data; };
-    const sharp = blurred(1.1), soft = blurred(9), wide = blurred(40);
-    const warm = mix([1, 0.9, 0.74], k.accent, 0.08), cool = [0.62, 0.68, 0.8];
-    const shade = dark ? mix(k.a, cool, 0.05) : mix(mix(k.a, k.ink, 0.17), mix(k.accent, cool, 0.5), 0.05);
-    const lit = dark ? mix(k.a, warm, 0.42) : mix(mix(k.a, [1, 1, 1], 0.55), warm, 0.32);
-    const bloom = mix(shade, lit, 0.22), dS = slope(shade), litTop = mix(lit, mix(lit, shade, 0.25), 1);
+    const sharp = blurred(1), soft = blurred(7), wide = blurred(46);
+    const warm = mix([1, 0.88, 0.7], k.accent, 0.08), cool = [0.6, 0.67, 0.8];
+    const shade = dark ? mix(k.a, cool, 0.06) : mix(mix(k.a, k.ink, 0.19), cool, 0.09);
+    const lit = dark ? mix(k.a, warm, 0.5) : mix(mix(k.a, [1, 1, 1], 0.8), warm, 0.42);
+    const bloom = mix(shade, lit, 0.2), dS = slope(shade), litTop = mix(lit, shade, 0.22);
+    const sillV = sill / H, span = ph / H;
     return pixels(canvas(W, H), (x, y, o) => {
       const u = x / W, v = y / H, i = (y * W + x) * 4;
       // distance from the sill: the light at the bottom of the patch travelled least
-      const far = Math.min(1, Math.max(0, (0.93 - v) / 0.8));
+      const far = Math.min(1, Math.max(0, (sillV - v) / span));
       const L = (sharp[i] * (1 - far) + soft[i] * far) / 255, t = L * L * (3 - 2 * L), B = wide[i] / 255;
-      const fall = 1 - far * 0.15;
       const wall = tileFbm(n, u, v, 5, 3, 4, 0.55) * 0.028 * (0.35 + 0.9 * t) + (r() - 0.5) * 0.01;
       for (let c = 0; c < 3; c++) {
         const b = shade[c] + (bloom[c] - shade[c]) * B;           // the room lit a little around the patch
-        const l = lit[c] + (litTop[c] - lit[c]) * far;             // warm and full at the sill, cooler and dimmer far away
-        o[c] = b + (l - b) * t * fall + dS[c] * wall;
+        const l = lit[c] + (litTop[c] - lit[c]) * far;             // warm and full at the sill, dimmer far away
+        o[c] = b + (l - b) * t + dS[c] * wall;
       }
     });
   };

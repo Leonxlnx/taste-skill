@@ -48,7 +48,7 @@ node scripts/ground.mjs check site/index.html
 <section class="ground" data-ground="window" data-quiet="left" data-seed="3"> ... </section>
 ```
 
-Attributes: `data-src` and `data-focus` (photo grounds), `data-time` and `data-horizon` (sky), `data-mark` (a path in a 100 x 100 box) or `data-initials` (mark), `data-motion="sway"` (leaves), `data-edge` with `--gr-next` and `data-change="wipe"` with `--gr-prev` (changes). Tones: `--gr-a` base, `--gr-b` second tone, `--gr-c` third, `--gr-ink` detail; each ground sets its own defaults from `--bg`, `--surface`, `--ink`, `--muted`, `--accent` in `grounds.css`. Light grounds (`palette: light`) go on a light band of a dark page.
+Attributes: `data-src` and `data-focus` (photo grounds), `data-time` and `data-horizon` (sky), `data-mark` (a path in a 100 x 100 box) or `data-initials` (mark), `data-motion="sway"` (leaves), `data-plant="none"` (window without the pot plant), `data-edge` with `--gr-next` and `data-change="wipe"` with `--gr-prev` (changes). Tones: `--gr-a` base, `--gr-b` second tone, `--gr-c` third, `--gr-ink` detail; each ground sets its own defaults from `--bg`, `--surface`, `--ink`, `--muted`, `--accent` in `grounds.css`. Light grounds (`palette: light`) go on a light band of a dark page.
 
 ## How they are made
 
