@@ -324,6 +324,7 @@ Before the first page, in full: `compose.md`, `sections.md`, `layout-v4.md`, `sy
 | How the page is built along the scroll (the plan's `architecture` line): pinned, sideways, zoom, index, long read. A skeleton shows the architecture only; its `data-ar-filler` parts are replaced by the dealt kit sections | `architecture.md` | `assets/architecture`, `scripts/architecture.mjs` |
 | The plan by kind, the deal, compositions and recipes | `sections.md`, `sections-library.md` | `assets/starter.html` |
 | A lively or loud page: its moves, limits and type | `expressive.md` | `assets/expressive` |
+| The drawn wordmark (the name as outlines, one move of its own) and the few text treatments | `type-elements.md` | `assets/type`, `scripts/type.mjs` |
 | Air, grounds, heroes, edges, type | `layout-v4.md` | `assets/system.css`, `assets/layout` |
 | Tokens, nav, footer, forms, head tags | `system.md` | `assets/system.css`, `assets/system.js` |
 | Copy, voice, registers, hero forms, tells | `copy.md`, `copy-voice.md`, `copy-registers.md`, `copy-moves.md`, `copy-tells.md` | `scripts/copy-lint.mjs` |

@@ -14,6 +14,8 @@ export const HOSTS = {
   'cdn.jsdelivr.net': 'icons.mjs fetch and scan: brand and file icons from npm and GitHub packages at pinned versions',
   'overpass-api.de': 'assets/components/fx-map/bake.mjs: the streets around one place, from OpenStreetMap (a build step for a map)',
   'overpass.kumi.systems': 'the same, the other Overpass server bake.mjs can be pointed at (--endpoint)',
+  'fonts.googleapis.com': 'type.mjs wordmark and features: the Google Fonts stylesheet of one face (family, weight, axes)',
+  'fonts.gstatic.com': 'the same: the TrueType file that stylesheet names, read for its outlines',
 };
 const UA = 'taste-skill (+https://github.com/Leonxlnx/taste-skill)';
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$|\.(localhost|test)$/i;

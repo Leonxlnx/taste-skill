@@ -88,3 +88,7 @@ price and the order form.
 
 **A cosy mascot app, lively.** Fredoka, Nunito Sans below; the mascot does each section's action; push buttons, a
 scallop or wave edge, a dialogue box for its line. No texture, no capitals.
+
+## Type that is the picture
+
+A lively page still gets one drawn wordmark and at most one more text treatment: `type-elements.md`, `scripts/type.mjs wordmark`.

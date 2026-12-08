@@ -57,6 +57,8 @@ Only on an explicit command; never from the Stop hook.
 | `cdn.jsdelivr.net` | `icons.mjs fetch`, `scan`, `check`: brand and file icons from npm and GitHub packages at pinned versions |
 | `overpass-api.de` | `assets/components/fx-map/bake.mjs`: the streets around one place from OpenStreetMap, for a map (the coordinates are sent) |
 | `overpass.kumi.systems` | the same, the other Overpass server `bake.mjs --endpoint` may name |
+| `fonts.googleapis.com` | `type.mjs wordmark`, `features`: the Google Fonts stylesheet of one face (the family name, weight and axes are sent) |
+| `fonts.gstatic.com` | the same: the TrueType file that stylesheet names, read for its glyph outlines |
 
 `consistency.mjs` also reads the page it checks over http (the files it loads, the pages it links to), from that page's own origin only: the local server above, a local dev server, or a URL you give it.
 
