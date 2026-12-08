@@ -11745,6 +11745,41 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
   return { width, height, frame, previewEvidence, restingProbe, screens: stops, held: held.length, errors, findings: out.map(clean), glAsked };
 }
 
+// a drawn window on the first screen whose own lines run out of their column and under another pane of it (a column
+// fallen to a sliver between two breakpoints): [{ sel, text, by, colW, coverSel, n, line, cover }]
+function mockRunsUnder() {
+  const MOCK = '[data-ui], [data-window], [data-app], .app-frame, .hero__window, .ui-win, .d-win, .device, .ts-device';
+  const vw = innerWidth, vh = innerHeight, out = [], byHost = new Map();
+  const name = (el) => { const p = []; for (let e = el; e && e !== document.body && p.length < 3; e = e.parentElement) p.unshift(e.tagName.toLowerCase() + (e.id ? '#' + e.id : [...e.classList].slice(0, 2).map((c) => '.' + c).join(''))); return p.join(' > '); };
+  const R = (r) => ({ left: Math.round(r.left), top: Math.round(r.top), width: Math.round(r.width), height: Math.round(r.height) });
+  for (const host of document.querySelectorAll(MOCK)) {
+    if (host.parentElement && host.parentElement.closest(MOCK)) continue;
+    const hr = host.getBoundingClientRect(); if (hr.bottom <= 0 || hr.top >= vh || hr.width < 200) continue;
+    const w = document.createTreeWalker(host, NodeFilter.SHOW_TEXT); let t;
+    while ((t = w.nextNode())) {
+      const el = t.parentElement; if (!el || !String(t.nodeValue).trim()) continue;
+      const cs = getComputedStyle(el); if (cs.visibility !== 'visible' || parseFloat(cs.opacity) < 0.5) continue;
+      // its column: the nearest box of its own with a width (a list item in a fallen column is that column)
+      let col = el; while (col && col !== host && getComputedStyle(col).display === 'inline') col = col.parentElement;
+      const cr = col.getBoundingClientRect();
+      const rg = document.createRange(); rg.selectNodeContents(t);
+      for (const L of rg.getClientRects()) {
+        if (L.width < 24 || L.height < 6 || L.top < 0 || L.bottom > vh || L.right < 0 || L.left > vw) continue;
+        const by = Math.round(Math.max(L.right - cr.right, cr.left - L.left)); if (by < 24) continue;
+        // under another pane of the window: what is on top past the column's edge is a box that does not hold the line
+        const x = Math.min(vw - 2, Math.max(cr.right + 12, L.left + (L.right - L.left) * 0.75)), y = (L.top + L.bottom) / 2;
+        const top = document.elementFromPoint(x, y);
+        if (!top || top === el || el.contains(top) || top.contains(el) || !host.contains(top)) continue;
+        let pane = top; while (pane.parentElement && pane.parentElement !== host && !pane.parentElement.contains(el)) pane = pane.parentElement;
+        const g = byHost.get(host);
+        if (g) { g.n++; break; }
+        const it = { sel: name(el), text: String(t.nodeValue).trim().replace(/\s+/g, ' ').slice(0, 40), by, colW: Math.round(cr.width), coverSel: name(pane), n: 1, line: R(L), cover: R(pane.getBoundingClientRect()) };
+        byHost.set(host, it); out.push(it); break;
+      }
+    }
+  }
+  return out;
+}
 // ---------------------------------------------------------------- the first screen between the main widths
 async function sweepWidth(cdp, w) {
   const height = HEIGHTS[w] || 800;
@@ -11769,6 +11804,14 @@ async function sweepWidth(cdp, w) {
     const m2 = await tab.eval('window.__cc.measure(0)', 120000).catch(() => null);
     const still = (f) => !m2 || m2.findings.some((g) => g.check === f.check && g.sel === f.sel && (!f.rects || !f.rects[0] || !g.rects || !g.rects[0] || (Math.abs(f.rects[0].left - g.rects[0].left) <= 4 && Math.abs(f.rects[0].top - g.rects[0].top) <= 4)));
     for (const f of m.findings) if (/^(spill|off-viewport|cut-text)$/.test(f.check) && still(f)) F.push(f);
+    // the hero's drawn window at this width (round 15 Tracewell: between 1024 and 1279 the trace list fell into a 0px
+    // column and ran under the detail pane, unseen at 1440 and 390): a box of the mock laid over its own text, and a line
+    // of the mock that runs out of its own column under another pane, on the first screen
+    { const cov = (mm) => { const c = new Map(); for (const x of (mm && mm.fades) || []) if (x.cover && !c.has(x.cover.id)) c.set(x.cover.id, x); return c; };
+      const now = cov(m), later = m2 ? cov(m2) : now;
+      for (const [id, x] of [...now].filter(([id]) => later.has(id)).slice(0, 2)) F.push({ check: 'overlap-text', sev: 'WARN', id, sel: x.cover.sel, text: x.cover.text, rects: [...x.rects, Object.assign({}, x.hostRect, { ref: true })], msg: `inside ${x.hostSel.split(' > ').pop()}, a box sits on the mock's own text and hides it mid-line ("${x.text.slice(0, 30)}")` });
+      const runs = (await tab.eval(`(${mockRunsUnder.toString()})()`, 30000).catch(() => null)) || [];
+      for (const x of runs.slice(0, 2)) F.push({ check: 'overlap-text', sev: 'FAIL', id: 0, sel: x.sel, text: x.text, rects: [x.line, Object.assign({}, x.cover, { ref: true })], msg: `at ${w}px the drawn window breaks: "${x.text}" runs ${x.by}px out of its own column (${x.colW}px wide) and under ${x.coverSel} (${x.n} line${x.n > 1 ? 's' : ''} like it)` }); }
     await dropScreenCrop(tab, F, async (n, fn) => { try { return await fn(); } catch (e) { errors.push(`${n}: ${e.message}`); return null; } });
     mergeCut(F); groupLike(F);
     if (m.nav) {

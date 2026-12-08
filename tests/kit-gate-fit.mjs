@@ -48,6 +48,14 @@ const fit = page(`<section class="hero ground" data-ground="flow" id="hero"><div
 <section id="visit"><div class="wrap"><h2>Book a table</h2><p>Tuesday to Saturday from six. Call or write and we keep the table for twenty minutes.</p><p><a href="#visit">Book a table</a></p></div></section>`, ' data-ground="sky"');
 // the control: the same large line as a plain h2 (no statement-text): heading-scale ranks it
 const plain = fit.replace('<h2 class="tt-statement">', '<h2 class="big">');
+// the hero window that breaks between 1024 and 1279 (round 15 Tracewell, T): the list column falls to 0px and its rows run
+// under the detail pane; fine at 1440 and on a phone. The sweep's first screen at 1280..768 tells it
+const rowsOf = (n) => Array.from({ length: n }, (_, i) => `<li>POST /checkout span ${i + 1} orders.reserve ${120 + i * 37} ms</li>`).join('');
+const win = page(`<section class="hero" id="hero"><div class="wrap" style="display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center"><div><h1 style="font-size:56px;line-height:1.05;margin:0 0 24px">Find the one slow span</h1><p>Every request as one line of spans on one clock.</p><p><a href="#visit">Install the agent</a></p></div>
+<div class="tw" data-ui style="display:grid;grid-template-columns:260px 1fr;background:#15171b;color:#e8e8ea;font:14px/1.6 system-ui;border-radius:10px;overflow:hidden;min-height:420px"><ul class="tw-list" style="margin:0;padding:16px;list-style:none;white-space:nowrap">${rowsOf(8)}</ul><div class="tw-detail" style="position:relative;background:#1f232a;padding:16px"><b>orders.reserve</b><p style="color:#c8cad0">Queue wait 1,410 ms before the worker picked it up.</p></div></div></div></section>
+<style>@media (max-width:1279px) and (min-width:700px){ .tw{grid-template-columns:0 1fr !important} }</style>
+<section id="visit"><div class="wrap"><h2>Install the agent</h2><p>One line on your server and the first trace shows in a minute.</p></div></section>`).replace('content="place"', 'content="software"').replace('Osteria Lume: fresh pasta restaurant in Leipzig', 'Tracewell: traces for one slow request');
+fs.writeFileSync(path.join(dir, 'win.html'), win);
 fs.writeFileSync(path.join(dir, 'fit.html'), fit);
 fs.writeFileSync(path.join(dir, 'plain.html'), plain);
 
@@ -76,15 +84,32 @@ try {
   assert(P.some((f) => f.check === 'heading-scale' && /Pasta is best/.test(`${f.text} ${f.msg}`)), 'the same line as a plain h2 is ranked: ' + show(P, ['heading-scale']));
   ok('the same large line as a plain h2: heading-scale tells it');
 
+  // T: the hero window at 1024 (the sweep's first screen), told; at 1440 the window is whole
+  {
+    const r = await runCheck([path.join(SKILL, 'scripts', 'consistency.mjs'), path.join(dir, 'win.html'), '--quick', '--type', 'software', '--widths', '1440', '--json', '--no-narrow', '--profile', path.join(dir, 'profile'), '--out', path.join(dir, 'win'), ...OTHERS], dir, 480000);
+    if (r.timedOut || ![0, 1].includes(r.status)) throw new Error('win: ' + String(r.error || r.stderr).slice(0, 600));
+    const rep = JSON.parse(r.stdout.slice(r.stdout.indexOf('{')));
+    const main = rep.widths.flatMap((w) => w.findings), sweep = (rep.sweep && rep.sweep.findings) || [];
+    const inWin = (f) => /tw|orders|POST/.test(`${f.sel} ${f.text} ${f.msg}`);
+    assert(!main.some((f) => ['overlap-text', 'cut-text'].includes(f.check) && inWin(f)), 'at 1440 the window is whole: ' + show(main, ['overlap-text', 'cut-text']));
+    const got = sweep.filter((f) => ['overlap-text', 'cut-text', 'spill'].includes(f.check) && inWin(f));
+    assert(got.some((f) => f.width >= 1024 && f.width < 1280 || /1024/.test(f.msg)), 'the sweep tells the broken window between 1024 and 1279: ' + show(sweep, ['overlap-text', 'cut-text', 'spill']));
+    ok('the hero window broken between 1024 and 1279: the sweep tells it (' + [...new Set(got.map((f) => f.check + ' at ' + f.width))].join(', ') + ')');
+  }
+
   // grounds.js: the page tone on <html> is never painted, the section's ground is
   const server = createStaticServer(dir, { page: path.join(dir, 'fit.html') });
   const port = await listenLocal(server, 5801, 5809);
   const chrome = startChrome({ base: path.join(tmpBase, 'kit-gate-fit-chrome'), args: ['--hide-scrollbars', ...CPU_GL, '--window-size=1440,900'] });
   try {
     await chrome.ready;
-    const { targetId } = await chrome.call('Target.createTarget', { url: `http://127.0.0.1:${port}/fit.html` });
+    const { targetId } = await chrome.call('Target.createTarget', { url: 'about:blank' });
     const { sessionId } = await chrome.call('Target.attachToTarget', { targetId, flatten: true });
-    const ev = async (expression) => (await chrome.call('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, sessionId, 60000)).result.value;
+    await chrome.call('Page.enable', {}, sessionId);
+    await chrome.call('Page.navigate', { url: `http://127.0.0.1:${port}/fit.html` }, sessionId);
+    // (a context the navigation replaces mid-call: asked again)
+    const ev = async (expression) => { for (let i = 0; ; i++) { try { return (await chrome.call('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, sessionId, 60000)).result.value; } catch (e) { if (i >= 5 || !/context|navigat/i.test(e.message)) throw e; await new Promise((r) => setTimeout(r, 500)); } } };
+    await ev(`new Promise((r) => { const t = performance.now(); (function w() { if (location.href.endsWith('fit.html') && document.readyState === 'complete' || performance.now() - t > 15000) r(1); else setTimeout(w, 100); })(); })`);
     const got = await ev(`new Promise((r) => { const t = performance.now(); (function w() { const g = window.tasteGrounds; if ((g && document.documentElement.dataset.grounds === 'ready') || performance.now() - t > 15000) r({ root: document.documentElement.style.backgroundImage || '', painted: document.documentElement.hasAttribute('data-painted'), hero: !!(document.querySelector('#hero').dataset.painted || document.querySelector('#hero > .gr-canvas')) }); else setTimeout(w, 100); })(); })`);
     assert(got && !got.root && !got.painted, 'grounds.js leaves <html data-ground> alone: ' + JSON.stringify(got));
     assert(got.hero, 'and paints the section\'s ground: ' + JSON.stringify(got));
