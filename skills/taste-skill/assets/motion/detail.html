@@ -1,0 +1,134 @@
+<!doctype html>
+<!-- taste-skill motion details: the small motion of a page on one place page (references/motion.md, Small details).
+     Open it served from the skill folder (http://localhost:<port>/assets/motion/detail.html).
+     ?live enables motion in a headless capture. What is shown: the dealt entrance (rise) kept small, the picture
+     reveal, drift on pictures, a heading that settles, a route drawn with the scroll, a figure that counts once,
+     the hovers (m-roll, m-fill, m-nudge, m-rows, m-zoom, m-line), the marquee speed by screen width, the focus ring. -->
+<html lang="en" data-type="place" data-action="ink" data-buttons="solid" data-radius="soft" data-curve="out" data-heading-reveal="fade" data-picture-reveal="clip" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hütte Felsgrat: a hut above the cloud</title>
+<meta name="description" content="The taste-skill motion details on one place page.">
+<script>
+  (() => { const q = new URLSearchParams(location.search); if (q.has('live')) document.documentElement.dataset.motion = 'live'; })();
+</script>
+<script>(d=>{d.classList.add('m-enter');const done=()=>d.classList.add('m-enter-done'),t=setTimeout(done,1200);addEventListener('DOMContentLoaded',()=>{clearTimeout(t);setTimeout(done,100)},{once:true})})(document.documentElement)</script>
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="motion.css">
+<style>
+  :root {
+    --p-bg: #f3f1ec; --p-surface: #e8e5de; --p-ink: #161a1d; --p-muted: #5b6064; --p-accent: #2f4a3a; --p-accent-ink: #ffffff;
+    --p-action: #161a1d; --p-action-ink: #f3f1ec;
+    --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-display: Georgia, "Times New Roman", serif;
+  }
+  body { font-family: var(--font-sans); }
+  h1, h2, .display { font-family: var(--font-display); font-weight: 400; letter-spacing: -.01em; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--gut, 48px); }
+  .bar { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 var(--gut, 48px); color: #fff; }
+  .bar a { color: inherit; text-decoration: none; }
+  .bar nav { display: flex; gap: 28px; }
+  .hero { position: relative; min-height: 100vh; display: grid; align-items: end; color: #fff; overflow: clip; }
+  .hero__bg { position: absolute; inset: 0; margin: 0; }
+  .hero__bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(10 12 14 / .55), rgb(10 12 14 / 0) 55%); }
+  .hero .wrap { position: relative; z-index: 1; width: 100%; padding-bottom: 72px; }
+  .hero h1 { font-size: clamp(48px, 7vw, 112px); line-height: .98; margin: 0 0 20px; max-width: 11ch; }
+  .hero .lead { font-size: var(--t-lead); max-width: 34ch; margin: 0 0 32px; color: rgb(255 255 255 / .86); }
+  .hero .btn--secondary { color: #fff; border-color: rgb(255 255 255 / .6); background: transparent; --fill: #fff; --fill-ink: #161a1d; }
+  section.block { padding: 160px 0; }
+  .settle { font-size: clamp(56px, 9vw, 152px); line-height: .95; margin: 0 0 64px; }
+  .frame { aspect-ratio: 16 / 8; margin: 0; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .split { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
+  .split h2 { font-size: var(--t-h2); margin: 0 0 16px; }
+  .split p { color: var(--muted); max-width: 36ch; margin: 0 0 24px; }
+  .figure { font-family: var(--font-display); font-size: clamp(56px, 6vw, 96px); line-height: 1; margin: 0; }
+  .figure small { display: block; font-family: var(--font-sans); font-size: var(--t-body); color: var(--muted); margin-top: 8px; }
+  .route { width: 100%; height: auto; display: block; }
+  .route path.ridge { fill: #dcd8cf; }
+  .route path.way { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+  .route circle { fill: var(--ink); }
+  .stages { list-style: none; margin: 0; padding: 0; }
+  .stages li a { display: grid; grid-template-columns: 1fr auto auto; gap: 32px; align-items: center; padding: 28px 0; color: var(--ink); text-decoration: none; font-size: clamp(22px, 2.2vw, 32px); font-family: var(--font-display); }
+  .stages li + li a { box-shadow: 0 -1px 0 var(--line); }
+  .stages .t { font-family: var(--font-sans); font-size: var(--t-body); color: var(--muted); }
+  .rooms { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .rooms a { color: var(--ink); text-decoration: none; }
+  .rooms .m-zoom { aspect-ratio: 4 / 3; margin: 0 0 16px; }
+  .rooms img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .band { padding: 96px 0; overflow: clip; }
+  .band [data-marquee-track] { display: flex; gap: 64px; width: max-content; font-family: var(--font-display); font-size: clamp(56px, 8vw, 128px); white-space: nowrap; }
+  footer { padding: 64px 0 96px; display: flex; gap: 32px; }
+  @media (max-width: 800px) { .split, .rooms { grid-template-columns: 1fr; } .bar nav { display: none; } }
+</style>
+</head>
+<body>
+<header class="bar"><a href="#top">Felsgrat</a><nav><a class="m-line" href="#route">Route</a><a class="m-line" href="#rooms">Rooms</a><a class="m-line" href="#stages">Stages</a></nav></header>
+<main id="top">
+  <section class="hero" data-enter="rise">
+    <figure class="hero__bg" data-enter-media><img src="../layout/img/photo-465.jpg" alt="Dark rocky peak emerging from thick white cloud"></figure>
+    <div class="wrap">
+      <div data-enter-copy>
+        <h1>A hut above the cloud</h1>
+        <p class="lead">Twelve beds at 2,340 metres, open June to October.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary m-roll" href="#rooms">Book a bed</a>
+          <a class="btn btn--secondary m-fill" href="#route">See the route</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="settle display" data-scroll="settle">Dinner at the window</h2>
+    </div>
+    <figure class="frame" data-scroll="drift"><img src="../layout/img/photo-m61638395-1800.webp" alt="Lodge dining room with tall windows facing snowy mountains" loading="lazy"></figure>
+  </section>
+
+  <section class="block" id="route">
+    <div class="wrap split">
+      <div>
+        <h2 data-reveal="heading">Four hours from the valley</h2>
+        <p data-reveal="up">The path leaves the last farm at the bridge and climbs the ridge in long turns.</p>
+        <p class="figure" data-reveal="count">1140<small>metres of climb</small></p>
+      </div>
+      <svg class="route" viewBox="0 0 640 400" role="img" aria-label="The path from the valley bridge up the ridge to the hut" data-scroll="draw">
+        <path class="ridge" d="M0 400 L0 300 C80 290 140 250 210 230 C300 200 330 120 420 90 C480 70 540 60 640 40 L640 400 Z"/>
+        <path class="way" pathLength="1" d="M40 360 C120 350 150 320 200 310 C260 298 240 262 300 246 C360 230 330 190 390 170 C450 150 430 118 500 100 C540 90 560 80 590 70"/>
+        <circle cx="40" cy="360" r="6"/><circle cx="590" cy="70" r="7"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="block" id="rooms">
+    <div class="wrap">
+      <h2 data-reveal="heading" style="font-size:var(--t-h2);margin:0 0 48px">Two rooms, one stove</h2>
+      <div class="rooms" data-reveal="stagger">
+        <a href="#rooms"><figure class="m-zoom"><img src="../layout/img/photo-m61879398-1800.webp" alt="White pillows on a bed against a dark blue wall with a brass bedside lamp" loading="lazy"></figure>The quiet room</a>
+        <a href="#rooms"><figure class="m-zoom"><img src="../layout/img/photo-559.jpg" alt="Snow-covered lane lined with bare frosted trees" loading="lazy"></figure>The way down in winter</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="stages">
+    <div class="wrap">
+      <ul class="stages m-rows">
+        <li><a class="m-nudge" href="#stages">Bridge to the alp<span class="t">1 h 20</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8"/><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></li>
+        <li><a class="m-nudge" href="#stages">Alp to the saddle<span class="t">1 h 50</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8"/><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></li>
+        <li><a class="m-nudge" href="#stages">Saddle to the hut<span class="t">0 h 50</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8"/><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="band" data-scroll="marquee" aria-label="Valleys around the hut">
+    <div data-marquee-track><span>Val Bregaglia</span><span>Fornogletscher</span><span>Maloja</span><span>Albigna</span></div>
+  </div>
+</main>
+<footer class="wrap"><a class="m-line" href="#top">Back to the top</a><a class="m-line" href="#route">Getting here</a></footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="motion.js"></script>
+</body>
+</html>

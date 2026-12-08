@@ -6,6 +6,9 @@
   --m-press: 100ms;
   --m-state: 180ms;
   --m-sheet: 280ms;
+  /* exits are quicker than arrivals (the studied menus: open 148ms, close 122ms at the median) */
+  --m-close: 120ms;
+  --m-sheet-out: 200ms;
   --m-fade: 300ms;
   --m-rise: 350ms;
   --m-reveal: 400ms;
@@ -29,11 +32,11 @@ html:not([data-motion="off"]) .btn--secondary:hover { background: color-mix(in o
    takes it away to the right; the page you are on keeps its still bar (system.css draws it, at the same inset) */
 @media (min-width: 1024px) {
   /* the full-width panel: fades and settles 6px in 180ms with its columns together (one surface, read
-     as one); it closes in 180ms. While one menu is open, the next word swaps the panel at once
+     as one); it closes in 120ms. While one menu is open, the next word swaps the panel at once
      (motion.js .m-menu-open) */
   html:not([data-motion="off"]) .nav__menu {
     transform: translateY(-6px);
-    transition: opacity var(--m-state) var(--m-ease), transform var(--m-state) var(--m-ease), visibility 0s linear var(--m-state);
+    transition: opacity var(--m-close) var(--m-ease), transform var(--m-close) var(--m-ease), visibility 0s linear var(--m-close);
   }
   html:not([data-motion="off"]) .nav__item:is(:hover, :focus-within) > .nav__menu {
     transform: none;
@@ -54,7 +57,7 @@ html:not([data-motion="off"]) .btn--secondary:hover { background: color-mix(in o
     display: flex; flex-direction: column; position: fixed; inset: var(--nav) 0 0;
     padding: var(--s-4) var(--gut) calc(var(--btn-h) * 2 + 56px); background: var(--bg); overflow-y: auto; gap: 0;
     opacity: 0; visibility: hidden; pointer-events: none;
-    transition: opacity var(--m-sheet) var(--m-ease), visibility 0s linear var(--m-sheet);
+    transition: opacity var(--m-sheet-out) var(--m-ease), visibility 0s linear var(--m-sheet-out);
   }
   html:not([data-motion="off"]) .nav[data-m-nav].is-open .nav__links {
     opacity: 1; visibility: visible; pointer-events: auto; transition: opacity var(--m-sheet) var(--m-ease);
@@ -301,11 +304,12 @@ html.m-live [data-reveal="clip"].m-rv:not(.is-in)::after { transform: scaleY(1);
    data-range: cover (default, entering to leaving), enter (entering to the middle), exit, contain (a pinned part) */
 @keyframes m-p { from { --m-p: 0; } to { --m-p: 1; } }
 html.m-live.m-sdt :is([data-scroll="scrub"], [data-scroll="parallax"], [data-scroll="grow"], [data-scroll="words"], [data-scroll="pan"].m-pan-on,
-  [data-scroll="line"], [data-scroll="gap"], [data-scroll="open"], [data-scroll="wipe"], [data-scroll="sequence"].m-seq-on) {
+  [data-scroll="line"], [data-scroll="gap"], [data-scroll="open"], [data-scroll="wipe"], [data-scroll="sequence"].m-seq-on,
+  [data-scroll="drift"], [data-scroll="settle"], [data-scroll="draw"]) {
   animation: m-p linear both; animation-timeline: view();
 }
 /* gap, open and wipe are done by the middle of the screen; a sequence runs while it is pinned */
-html.m-live.m-sdt :is([data-scroll="gap"], [data-scroll="open"], [data-scroll="wipe"]):not([data-range]) { animation-range: cover 0% cover 50%; }
+html.m-live.m-sdt :is([data-scroll="gap"], [data-scroll="open"], [data-scroll="wipe"], [data-scroll="settle"], [data-scroll="draw"]):not([data-range]) { animation-range: cover 0% cover 50%; }
 html.m-live.m-sdt [data-scroll="sequence"].m-seq-on { animation-range: contain; }
 html.m-live.m-sdt [data-scroll][data-range="enter"] { animation-range: cover 0% cover 50%; }
 html.m-live.m-sdt [data-scroll][data-range="exit"] { animation-range: cover 50% cover 100%; }
@@ -324,6 +328,18 @@ html.m-live [data-scroll="grow"] { scale: calc(var(--from, .76) + (1 - var(--fro
 html.m-live [data-scroll="grow"] > :is(img, video) { scale: calc(1.16 - .16 * var(--m-p)); }
 
 html.m-live [data-scroll="grow"][data-from="deep"] { --from: .4; }
+
+/* small scroll details (the studied pages: entrances stay small, the movement is tied to the scroll). Each moves a few
+   percent at most and rests in its finished place without script, under reduced motion and in a still.
+   drift: the picture moves 5% of its own height inside its frame while the frame crosses the screen (scaled 1.06, so
+   no edge shows). On the frame (a height or aspect-ratio of its own) that holds one img, video or picture. */
+[data-scroll="drift"] { overflow: clip; }
+html.m-live [data-scroll="drift"] > :is(img, video, picture) { scale: 1.06; translate: 0 calc((.5 - var(--m-p)) * 5%); will-change: translate; }
+/* settle: a display heading comes up its last 32px into place while it enters the lower half (no fade: it is read) */
+html.m-live [data-scroll="settle"] { translate: 0 calc((1 - var(--m-p)) * 32px); will-change: translate; }
+/* draw: the strokes of an inline svg drawn with the scroll, done at the middle of the screen: a route on a map, a
+   signature, a chart line. Each stroke to draw carries pathLength="1"; fills and the rest of the drawing stand */
+html.m-live [data-scroll="draw"] [pathLength="1"] { stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--m-p)); }
 
 /* The moves below are the library's most used ones as code, each at a range a visitor sees (references/motion.md,
    Moves as code). All rest in their finished state: without script, under reduced motion and in a still nothing is
@@ -438,6 +454,37 @@ html.m-live [data-scroll="turn"].m-turn-on:not(.is-turned) {
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   html:not([data-motion="off"]) .m-line::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 100% 50%; transition: transform 500ms var(--m-out-ease); }
   html:not([data-motion="off"]) :is(.m-line:hover, a:hover .m-line, .m-line:focus-visible)::after { transform: scaleX(1); transform-origin: 0 50%; }
+}
+
+/* hover details (the studied pages: a label that rolls up, a fill that wipes in from one edge, an arrow that moves 4px,
+   rows that dim around the one pointed at; 0.25 to 0.4s, colour and transform only, no glow, no lift shadow). A class
+   on the part; touch, reduced motion and data-motion="off" keep the plain colour change.
+   m-fill: an outlined button or pill fills with ink from its lower edge (300ms) and empties upward; its words turn to
+   the ground colour. --fill and --fill-ink set other colours. */
+.m-fill { position: relative; isolation: isolate; overflow: clip; }
+/* m-roll: the label slides up and its copy comes in from below (motion.js wraps the words; the copy is hidden from
+   screen readers) */
+.m-roll__box { display: inline-block; overflow: clip; vertical-align: top; padding-block: .1em; margin-block: -.1em; }
+.m-roll__in { display: inline-block; position: relative; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .m-fill::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--fill, var(--ink)); transform: scaleY(0); transform-origin: 50% 0; transition: transform 300ms var(--m-out-ease); }
+  html:not([data-motion="off"]) .m-fill:is(:hover, :focus-visible) { color: var(--fill-ink, var(--bg)); border-color: var(--fill, var(--ink)); }
+  html:not([data-motion="off"]) .m-fill:is(:hover, :focus-visible)::before { transform: scaleY(1); transform-origin: 50% 100%; }
+  html:not([data-motion="off"]) .m-roll__in::after { content: attr(data-text) / ""; position: absolute; left: 0; top: calc(100% + .1em); white-space: nowrap; }
+  html:not([data-motion="off"]) .m-roll__in { transition: translate 400ms var(--m-out-ease); }
+  html:not([data-motion="off"]) :is(.m-roll:hover, .m-roll:focus-visible, a:hover > .m-roll, button:hover > .m-roll) .m-roll__in { translate: 0 calc(-100% - .1em); }
+  /* m-nudge: on a text link or a card link (not a button: its arrow stands, system.css), the arrow moves 4px its way */
+  html:not([data-motion="off"]) .m-nudge .m-arrow { transition: translate 300ms var(--m-out-ease); }
+  html:not([data-motion="off"]) .m-nudge:is(:hover, :focus-visible) .m-arrow { translate: 4px 0; }
+  /* m-rows: on a list, table body or index, the row pointed at keeps its ink and the others drop to 45% */
+  html:not([data-motion="off"]) .m-rows > * { transition: opacity 250ms var(--m-ease); }
+  html:not([data-motion="off"]) .m-rows:has(> :hover) > :not(:hover), html:not([data-motion="off"]) .m-rows:has(> :focus-within) > :not(:focus-within) { opacity: .45; }
+}
+/* focus: the ring settles in from 6px out to its 2px in 160ms; with no motion it simply shows. Zero specificity, so
+   any part with a transition of its own keeps it */
+@media (prefers-reduced-motion: no-preference) {
+  :where(html:not([data-motion="off"])) :where(a, button, input, select, textarea, summary, [tabindex]) { outline-offset: 6px; transition: outline-offset 160ms var(--m-ease); }
+  :where(html:not([data-motion="off"])) :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline-offset: 2px; }
 }
 
 /* index list: data-hover="index" (motion.js). The rows keep their small pictures until a mouse points on a desktop with
