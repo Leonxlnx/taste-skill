@@ -2341,8 +2341,9 @@ function measure(opt) {
   for (const el of allEls) {
     const tag = TU(el);
     if (el instanceof SVGElement && tag !== 'SVG') continue;
-    // an expressive page's art over an edge (a crossing, a sticker) is no box of its section (references/expressive.md)
-    if (el.closest('[data-crossing], [data-sticker]')) continue;
+    // an expressive page's art over an edge (a crossing, a sticker) is no box of its section (references/expressive.md);
+    // the parts of a screen ground's app (.gr-screen: the product screen cut by the box on purpose) are one picture
+    if (el.closest('[data-crossing], [data-sticker]') || (el.parentElement && el.parentElement.closest('.gr-screen'))) continue;
     const z = zoneOf(el); if (z === null) continue;
     if (typeof z === 'number' && (el === S[z].el || inFixed(el, S[z].el))) continue;
     if (!visible(el) || srOnly(el)) continue;
@@ -2828,7 +2829,7 @@ function measure(opt) {
     }
     for (const s of S) {
       // (an expressive page's crossing art is no layer of the section: references/expressive.md)
-      const kids = [...s.el.children].filter((k) => !SKIPTAG.test(TU(k)) && visible(k) && !srOnly(k) && !k.matches('[data-crossing], [data-sticker]'));
+      const kids = [...s.el.children].filter((k) => !SKIPTAG.test(TU(k)) && visible(k) && !srOnly(k) && !k.matches('[data-crossing], [data-sticker], .gr-screen'));
       // (2.5.2: the place hero's photograph is in the flow in its band, split and name forms: layout.css 0b)
       const inflow = kids.filter((k) => !/absolute|fixed/.test(cs(k).position) && !picImg(k) && !window.lyRules.edgePicture(k) && !(k.matches('.hero__bg') && s.el.matches('.hero--place')));
       const wraps = inflow.filter((k) => k.classList.contains('wrap'));
@@ -2855,7 +2856,7 @@ function measure(opt) {
     // header and the action bar boxes exempt
     const cOff = [];
     const t2 = (el, z, r, kind) => {
-      if (el.closest(KIT_ROW)) return;
+      if (el.closest(KIT_ROW) || el.closest('.gr-screen')) return;
       if (typeof z === 'number' && layerOf(el)) return;
       if (el === header || el === actionbar || el === window.lyRules.picks(S[0].el) || bleedPic(el, r) || window.lyRules.edgePicture(el)) return;
       const c = C(z);
@@ -7431,6 +7432,19 @@ function lib(itemContext) {
     const secHost = (el) => { const m = momentSec(el); return m ? (m.matches('[data-moment][data-moment-mounted]') ? m : m.querySelector('[data-moment][data-moment-mounted]')) : null; };
     return list.map((id) => { const el = els.get(id); if (!el) return null; const h = el.closest('[data-big-scene], [data-moment][data-moment-mounted], [data-scroll-moment]') || hosts.find((x) => el.contains(x)) || secHost(el); return h ? { kind: h.matches('[data-moment][data-moment-mounted], [data-scroll-moment]') ? 'moment' : 'scene', key: hosts.indexOf(h), id: String(h.getAttribute('data-moment') || h.getAttribute('data-big-scene') || '').trim() } : null; });
   }
+  // inside the grounds kit's product screen (a screen ground's .gr-screen: the app set large and cut by the box on
+  // purpose, a picture of the product, role img, its words aria-hidden): [{ id, sel }] to true when the part, or every
+  // element its selector names, sits in one. A finding with no element (id 0) and no selector is never in one
+  const SCREEN_GROUND = '[data-ground="screen"] .gr-screen, .gr-screen';
+  function inScreenGround(list) {
+    return list.map(({ id, sel: q }) => {
+      const el = id ? els.get(id) : null;
+      if (el) return !!(el.closest && el.closest(SCREEN_GROUND));
+      if (!q || /^\(/.test(q)) return false;
+      let all; try { all = [...document.querySelectorAll(q)]; } catch (e) { return false; }
+      return all.length > 0 && all.every((e) => !!e.closest(SCREEN_GROUND));
+    });
+  }
   // (--quick) inside a held section or a scroll scene, whose motion was not checked
   function insideScene(list) {
     return list.map((id) => { const el = els.get(id); if (!el) return false; return !!(el.closest('[data-big-scene], [data-scroll-moment], [data-moment][data-moment-mounted]') || holdOf(el) || inStage(el)); });
@@ -9451,7 +9465,7 @@ function lib(itemContext) {
     return { sig: parts.join('#'), r: R(r) };
   }
 
-  window.__cc = { measure, phoneLook, arrive, probe, findHeld, holdPass, revealList, scrollTimelines, noVisual, seam, sectionsList, insideMoving, insideScene, momentOf, placeOf, rectOf, scrollTo: scrollToY, prescroll, hideText, navCollapse, closedAnchors, fontLoad,
+  window.__cc = { measure, phoneLook, arrive, probe, findHeld, holdPass, revealList, scrollTimelines, noVisual, seam, sectionsList, insideMoving, insideScene, inScreenGround, momentOf, placeOf, rectOf, scrollTo: scrollToY, prescroll, hideText, navCollapse, closedAnchors, fontLoad,
     pageInfo, hiddenCands, isShownNow, hoverCands, hoverBox, hoverSig, hoverXf, loopCands, pauseFor, viewRect, formsList, trySubmit, audit, ioReveals, moreChecks, hoverKinds, lookSig,
     picsReady, heroFill, seams, extras, glInfo, glHosts, hideVis, stripHost, canvasArea, ghostPics, moverAt, motionNow, imgDone: (list) => list.map((id) => { const e = els.get(id); return !!(e && e.complete && e.naturalWidth); }) };
   return true;
@@ -10574,6 +10588,14 @@ function region(rects, vw, vh) {
 const median = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
 // a card running off its panel leaves its text floating past the panel: that text is told with the spill, once
+// the cut and edge checks that pass over the screen ground's own app (the crop is the design)
+const SCREEN_CROP = new Set(['cut-text', 'container-edges', 'spill', 'off-viewport', 'row-lines', 'col-edge', 'right-edge', 'off-grid', 'centre-axis', 'stagger', 'top-stagger', 'overlap-text']);
+async function dropScreenCrop(tab, F, safe) {
+  const cropped = F.map((f, i) => (SCREEN_CROP.has(f.check) ? i : -1)).filter((i) => i >= 0);
+  if (!cropped.length) return;
+  const inside = (await safe('screen ground', () => tab.eval(`window.__cc.inScreenGround(${JSON.stringify(cropped.map((i) => ({ id: F[i].id || 0, sel: F[i].sel || '' })))})`))) || [];
+  for (let k = cropped.length - 1; k >= 0; k--) if (inside[k]) F.splice(cropped[k], 1);
+}
 function mergeCut(F) {
   for (const f of [...F]) {
     if (f.check !== 'cut-text' || !f.merge) continue;
@@ -11674,6 +11696,10 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     // (only when that check tells it as gravely: a figcaption caption WARNs as a credit stays a visual-caption FAIL)
     for (const f of [...F]) if (sameFault(f, F)) F.splice(F.indexOf(f), 1);
     TM('hover+loops+forms');
+    // the grounds kit's screen ground (references/grounds.md, The product screen) is the app cut by the box's edge by
+    // design: its text and boxes are a picture's, not page copy, so the cut and edge checks pass over them; every other
+    // check reads them, and everything outside the screen is checked as before
+    await dropScreenCrop(tab, F, safe);
     mergeCut(F);
     groupLike(F);
     // a fault inside a scroll-linked animation is caught mid-way: a WARN (the animation is the FAIL, told on its own);
@@ -11733,6 +11759,7 @@ async function sweepWidth(cdp, w) {
     const m2 = await tab.eval('window.__cc.measure(0)', 120000).catch(() => null);
     const still = (f) => !m2 || m2.findings.some((g) => g.check === f.check && g.sel === f.sel && (!f.rects || !f.rects[0] || !g.rects || !g.rects[0] || (Math.abs(f.rects[0].left - g.rects[0].left) <= 4 && Math.abs(f.rects[0].top - g.rects[0].top) <= 4)));
     for (const f of m.findings) if (/^(spill|off-viewport|cut-text)$/.test(f.check) && still(f)) F.push(f);
+    await dropScreenCrop(tab, F, async (n, fn) => { try { return await fn(); } catch (e) { errors.push(`${n}: ${e.message}`); return null; } });
     mergeCut(F); groupLike(F);
     if (m.nav) {
       for (const o of m.nav.outside) F.push({ check: 'nav', sev: 'FAIL', id: o.id, sel: o.sel, text: o.text, rects: [o.rect, Object.assign({}, m.nav.bar.rect, { ref: true })], msg: `"${o.text}" sits outside the nav bar ${m.nav.bar.sel}` });
