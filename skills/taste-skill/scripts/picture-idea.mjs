@@ -44,7 +44,10 @@ function rng(seed) {
 // words of the brief, whole words, a plural or a trailing s either way
 function wordsOf(brief) {
   // (the verb is no material: "book a table" names no book, fix-32a)
-  const text = ' ' + String(brief || '').toLowerCase().replace(/[^a-z0-9äöüß -]+/g, ' ').replace(/\b(?:to )?book(?:s|ed|ing)? (?:a|an|the|your|our|online|now|ahead|direct\w*|in|it|them)\b/g, ' ') + ' ';
+  const text = ' ' + String(brief || '').toLowerCase().replace(/[^a-z0-9äöüß -]+/g, ' ').replace(/\b(?:to )?book(?:s|ed|ing)? (?:a|an|the|your|our|online|now|ahead|direct\w*|in|it|them)\b/g, ' ')
+    // (a ticket is no mountain pass, a climbing route no trail: r15 Kalkwand, a bouldering hall dealt a terrain flyover)
+    .replace(/\b(?:day|season|annual|monthly|weekly|week|month|year|ski|bus|boarding|guest|visitor|family|kids?|student|access|free|entry|gym|climbing|\d+[- ]visit)[- ]pass(?:es)?\b/g, ' ')
+    .replace(/\b(?:new|fresh|set|climbing|bouldering|boulder|indoor|wall)\s+routes?\b|\broute[- ]?set\w*|\broutes?\s+(?:every|each)\s+\w+/g, ' ') + ' ';
   const set = new Set(text.trim().split(/\s+/).filter(Boolean));
   const has = (w) => (w.includes(' ') ? text.includes(' ' + w + ' ') : set.has(w) || set.has(w + 's') || set.has(w + 'es') || (w.endsWith('s') && set.has(w.slice(0, -1))));
   return { text, has, hits: (list) => [...new Set((list || []).filter(has))] };
@@ -79,6 +82,10 @@ const DRAWN_FIT = [
   { id: 'map district', kind: 'map', preset: 'district', kinds: ['place', 'service'], words: ['district', 'neighbourhood', 'neighborhood', 'quarter', 'harbour', 'harbor', 'canal', 'river', 'quay', 'docks', 'port'] },
 ];
 const SERIOUS = /\b(?:law|lawyer|legal|tax|accountant|accounting|clinic|medical|dentist|insurance|bank|audit|compliance)\b/i;
+// a business under a roof: the land around it is no picture of it unless the brief walks it (a trail, a tour, a ride).
+// The terrain flyover and the drawn valley stay out for these (r15 Kalkwand: a bouldering hall)
+const INDOOR = /\b(?:boulder\w*|climbing (?:hall|gym|wall|centre|center)|gym|fitness|yoga|pilates|sauna|spa|bath ?house|swimming pool|caf[eé]|coffee|bakery|restaurant|bistro|osteria|trattoria|bar|pub|salon|barber|clinic|dentist|physio|cinema|theatre|museum|shop|store|boutique|practice|office)\b/i;
+const WALKED = /\b(?:trail|trails|hike|hiking|trek|trekking|expedition|pilgrimage|cycling|ferry|tours?|walks|guided)\b/i;
 
 /* the candidates: [{ id, family, weight, why, ... }] */
 export function pictureCandidates(o = {}) {
@@ -133,6 +140,7 @@ export function pictureCandidates(o = {}) {
     const fit = THREE_FIT[p.id]; if (!fit || !fit.kinds.includes(page)) continue;
     const hits = w.hits(fit.words); if (!hits.length) continue;
     if (photoPage && p.id !== 'terrain-flyover') continue;
+    if (p.id === 'terrain-flyover' && INDOOR.test(brief) && !WALKED.test(w.text)) continue;
     if (p.id === 'exploded-assembly' && hits.length < 2 && !/\b(?:inside|parts|repair\w*|modular)\b/i.test(brief)) continue;
     const shape = fit.shape(w);
     out.push({ id: 'three ' + p.id, family: 'three', weight: (photoPage ? 0.8 : 1.6) + Math.min(3, hits.length) * 0.7, why: 'the brief names ' + hits.slice(0, 3).join(', ') + ': ' + String(p.shows || '').split(':')[0], piece: p.id, shape });
@@ -141,6 +149,7 @@ export function pictureCandidates(o = {}) {
   if (!photoPage && !art && !fieldHero) for (const d of DRAWN_FIT) {
     if (!d.kinds.includes(page)) continue;
     const hits = w.hits(d.words); if (!hits.length) continue;
+    if (d.preset === 'valley' && INDOOR.test(brief) && !w.hits(['valley', 'vineyard', 'farm', 'orchard', 'meadow', 'estate', 'winery', 'hills']).length && !WALKED.test(w.text)) continue;
     out.push({ id: 'drawn ' + d.id, family: 'drawn', weight: 1 + Math.min(3, hits.length) * 0.7, why: 'the brief names ' + hits.slice(0, 3).join(', ') + ': a ' + d.kind + ' of ' + (d.kind === 'map' ? 'the ' + d.preset : 'the ' + d.preset) + ' in one hand', draw: d });
   }
   // type: the drawn wordmark or a page-wide word, for a type-led hero (a hero with a picture slot keeps a picture)
