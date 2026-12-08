@@ -49,3 +49,23 @@
 @keyframes gr-wipe { from { transform: scaleY(1); } to { transform: scaleY(0); } }
 
 @media print { .ground { background-image: none !important; } .ground > .gr-canvas, .ground > .gr-layer { display: none; } }
+
+/* screen: the page's own product screen (HTML it builds: few words, one-colour icons, no bezel, no glow) set large on
+   the ground by grounds.js: the focus region in the free part, the rest cropped by the box and falling off into the
+   ground. <div class="gr-screen" role="img" aria-label="..."><div class="app" inert aria-hidden="true">...</div></div> */
+[data-ground="screen"] { overflow: clip; }
+[data-ground="screen"] .gr-screen {
+  position: absolute; left: 0; top: 0; z-index: -1; width: max-content; margin: 0;
+  transform-origin: var(--gr-ox, 50%) var(--gr-oy, 0); translate: var(--gr-sx, 0) var(--gr-sy, 0); scale: var(--gr-ss, 1);
+  /* fall-off from the focus: right and bottom fade into the ground before the box crops them (and the left, when the
+     screen runs past the box's left edge) */
+  -webkit-mask-image: linear-gradient(to right, transparent var(--gr-lx0, 0), #000 var(--gr-lx1, 0), #000 var(--gr-mx0, 100%), transparent var(--gr-mx1, 100%)), linear-gradient(to bottom, #000 var(--gr-my0, 100%), transparent var(--gr-my1, 100%));
+  mask-image: linear-gradient(to right, transparent var(--gr-lx0, 0), #000 var(--gr-lx1, 0), #000 var(--gr-mx0, 100%), transparent var(--gr-mx1, 100%)), linear-gradient(to bottom, #000 var(--gr-my0, 100%), transparent var(--gr-my1, 100%));
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+/* before the script places it (and without script): the screen under the text at its own size, cropped by the box */
+[data-ground="screen"]:not(.gr-live) .gr-screen { position: relative; translate: none; scale: none; margin: 0 0 0 clamp(20px, 4.5vw, 64px); }
+/* the push on scroll, within a few percent, from assets/motion's --m-p (0 at the top of the page, 1 as the box leaves) */
+html.m-live [data-ground="screen"][data-scroll][data-push="in"].gr-live .gr-screen { scale: calc(var(--gr-ss, 1) * (1 + 0.04 * var(--m-p, 0))); translate: var(--gr-sx, 0) calc(var(--gr-sy, 0) - 2% * var(--m-p, 0)); will-change: scale, translate; }
+html.m-live [data-ground="screen"][data-scroll][data-push="tilt"].gr-live { perspective: 1800px; }
+html.m-live [data-ground="screen"][data-scroll][data-push="tilt"].gr-live .gr-screen { rotate: x calc(6deg * var(--m-p, 0)); will-change: rotate; }

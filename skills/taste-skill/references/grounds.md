@@ -19,8 +19,9 @@ Every ground in `assets/grounds/index.json` names its `role` and the `compositio
 - `statement`: a centred headline (one or two lines, large) with the ground calm in the middle and full around it.
 - `photo-beside`: a split hero. The client's photograph bleeds off the top, the free side and the bottom, about half the width, with no margin and no box; the nav sits in the text column; the surface carries the text side.
 - `crop`: the brand mark larger than the screen in the accent, bleeding off the free side and the bottom.
+- `screen-bleed`: software only. The page's own product screen, large, runs past the box's right and bottom edges; one region of it in focus under or beside the headline, the rest falling off. See "The product screen" below.
 
-## The kit (16 grounds)
+## The kit (17 grounds)
 
 | Family | Grounds | Says |
 | --- | --- | --- |
@@ -29,6 +30,7 @@ Every ground in `assets/grounds/index.json` names its `role` and the `compositio
 | place, brand | topo, mark | the land the client works in, the client's own mark |
 | photo | photo, duotone, halftone, dither | the client's real photograph, treated for the text |
 | shader (tech only, WebGL) | flow (cool or neutral accents only), bars, dots | a product on a screen: data in motion, speed, counting |
+| product (software, devtool, app) | screen | the software itself: the page's own product screen at full bleed |
 
 Cut after a look at full size: linen (a grid at small scale), stone (read as cloth), studio sweep (an empty backdrop without its object), a two-tone colour field (a plain diagonal gradient), the mark as a repeated pattern (wallpaper), a stoneware glaze (its runs read as a curtain, the drip line as a cartoon), a perforated sheet (a dot grid or a halftone fade at 1440). A photograph of the cloth, the stone, the pot or the wall does those better: a pottery gets `duotone` or `photo` of its own pots, a climbing hall its own wall.
 
@@ -49,6 +51,24 @@ node scripts/ground.mjs check site/index.html
 ```
 
 Attributes: `data-src` and `data-focus` (photo grounds), `data-time` and `data-horizon` (sky), `data-mark` (a path in a 100 x 100 box) or `data-initials` (mark), `data-motion="sway"` (leaves), `data-plant="none"` (window without the pot plant), `data-edge` with `--gr-next` and `data-change="wipe"` with `--gr-prev` (changes). Tones: `--gr-a` base, `--gr-b` second tone, `--gr-c` third, `--gr-ink` detail; each ground sets its own defaults from `--bg`, `--surface`, `--ink`, `--muted`, `--accent` in `grounds.css`. Light grounds (`palette: light`) go on a light band of a dark page.
+
+## The product screen (`screen`)
+
+The software pages that read as finished carry the product itself at full bleed: the real app, large, cut by the edge of the screen. `screen` sets the page's own product screen that way; it paints nothing.
+
+```html
+<section class="ground hero" data-ground="screen" data-quiet="top" data-scroll="scrub" data-range="exit" data-push="in">
+  <div class="copy"><h1>...</h1><p>...</p><a class="btn" href="#">...</a></div>
+  <div class="gr-screen" role="img" aria-label="What the screen shows, in one sentence">
+    <div class="app" inert aria-hidden="true"> ... the app at its own width, 1200 to 1440 px ... <div data-screen-focus> ... </div> ... </div>
+  </div>
+</section>
+```
+
+- The screen is HTML the page builds, under the same rules as every mockup: few words, real data, one-colour icons, no bezel, no window dots, no glow, no floating chips or toasts over it, one 1 px edge at most. Build it at a desktop width; it is a picture, so it does not reflow.
+- `data-screen-focus` marks the one region the story is about (the transcript with the tagged line, the diff, the board). `grounds.js` scales the screen so that region takes about two thirds of the free width (0.5x to 1.25x; on a phone about the full width and the height under the text, 0.42x to 0.6x), puts it under the text (`data-quiet="top"`) or beside it (`left`), and lets the rest run past the right and bottom edges, where the box crops it. A screen that runs past the left edge fades in toward the focus, so no sliver of a cut side bar shows.
+- The push: with `assets/motion` on the page, `data-scroll="scrub" data-range="exit"` gives `--m-p` from 0 at the top to 1 as the hero leaves; `data-push="in"` grows the screen 4% toward the focus and lifts it 2%, `tilt` tips it back 6 degrees into depth, `none` holds it. Still under reduced motion and without motion.js. No third scroll runtime.
+- One screen a hero. The sections after it stay flat and show other parts of the product at their own size.
 
 ## How they are made
 

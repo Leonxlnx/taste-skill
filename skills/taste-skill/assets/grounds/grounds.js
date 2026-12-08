@@ -21,6 +21,8 @@
     data-edge     a shaped lower edge: torn, horizon, arch (paints --gr-next, the next section's ground)
     data-motion   leaves: sway (a slow sway of the shadows; still under reduced motion)
     data-plant    window: none leaves the pot plant on the sill out
+    data-push     screen: in (a slow push toward the focus as the hero leaves, 4%), tilt (it tips back into depth,
+                  6 degrees), none; --m-p comes from assets/motion (data-scroll="scrub" data-range="exit" on the box)
 
   window.tasteGrounds.paint(el) repaints one box; tasteGrounds.ready is a promise for the first paint.
 */
@@ -593,6 +595,77 @@
     return true;
   }
 
+  /* ------------------------------------------------------------ the product's own screen at full bleed */
+  // screen: not painted. The page builds its product screen in HTML (.gr-screen > the app at its own width); this
+  // sets it large on the ground: the focus region ([data-screen-focus], else the whole screen) is placed in the free
+  // part of the box at a readable scale, the rest runs on past the box's right and bottom edges, where the box crops
+  // it, and falls off into the ground (a mask from the focus outward). Below the text when data-quiet is top, beside
+  // it when left. The push on scroll is CSS (grounds.css) from --m-p of assets/motion (data-scroll="scrub").
+  F.screen = (k) => {
+    const el = k.el, sc = el.querySelector(':scope .gr-screen');
+    if (!sc) { console.warn('grounds: screen needs a .gr-screen with the product screen inside'); return; }
+    const app = sc.firstElementChild || sc;
+    const layout = () => {
+      sc.style.removeProperty('--gr-ss');
+      const box = el.getBoundingClientRect(), W = box.width, H = box.height;
+      if (!W || !H) return;
+      const W0 = app.offsetWidth || sc.offsetWidth, H0 = app.offsetHeight || sc.offsetHeight;
+      const f = sc.querySelector('[data-screen-focus]');
+      // the focus rect in the screen's own pixels (offset walk: transforms on the screen do not count)
+      let fx = 0, fy = 0, fw = W0, fh = H0;
+      if (f) { fw = f.offsetWidth; fh = f.offsetHeight; for (let n = f; n && n !== sc; n = n.offsetParent) { fx += n.offsetLeft; fy += n.offsetTop; if (n.offsetParent && !sc.contains(n.offsetParent)) break; } }
+      // the text: every heading, paragraph, link and button on the ground outside the screen and the nav
+      let tb = 0, tr = 0;
+      for (const t of el.querySelectorAll('h1, h2, h3, p, a, button, ul, ol, form')) {
+        if (sc.contains(t) || t.closest('nav, header, [data-part^="nav"]') || !t.getClientRects().length) continue;
+        const r = t.getBoundingClientRect(); tb = Math.max(tb, r.bottom - box.top); tr = Math.max(tr, r.right - box.left);
+      }
+      const nav = el.querySelector('nav, header, [data-part^="nav"]');
+      const top0 = nav ? Math.max(0, nav.getBoundingClientRect().bottom - box.top) : 0;
+      const narrow = W < 720, side = !narrow && (el.dataset.quiet || 'top') === 'left';
+      const gap = Math.max(24, Math.min(64, W * 0.04)), pad = Math.max(20, Math.min(64, W * 0.045));
+      // the free area for the focus
+      const ax = side ? tr + gap : pad, ay = side ? top0 + gap : Math.max(top0, tb) + gap;
+      const aw = W - ax, ah = H - ay;
+      // the focus at a readable size: about 0.66 of the free width (0.9 on a phone), never above 1.25x or below 0.5x;
+      // its height may run past the box (the crop is the point), only its top part has to show
+      let s = Math.min((aw * (narrow ? 0.9 : side ? 0.72 : 0.66)) / fw, 1.25);
+      // on a phone the screen also fills the height under the text (a crop, not a thumbnail), up to 0.6x
+      if (narrow) s = Math.min(Math.max(s, (ah * 0.9) / H0), 0.6);
+      s = Math.max(s, narrow ? 0.42 : 0.5);
+      // where the focus sits: its left edge at the free area's start plus a share, its top a little below the area's
+      const fxT = ax + (narrow ? 0 : aw * (side ? 0.04 : 0.32)), fyT = ay + Math.min(ah * 0.08, 48);
+      let x = fxT - fx * s, y = fyT - fy * s;
+      // the screen's top edge never rises over the text, and its left edge stays on the page when the focus allows
+      if (!side) y = Math.max(y, ay);
+      // and its lower edge runs past the box's bottom (cropped there), unless that would open a gap under the text
+      if (y + H0 * s < H + 8 && H - H0 * s + 12 < ay + 96) y = Math.max(y, H - H0 * s + 12);
+      if (x > pad && fx * s < aw) x = Math.min(x, ax);
+      // the fall-off: opaque over the focus and a margin, then a fade that reaches the ground before the box edge
+      const m = 0.18 * Math.max(fw, fh);
+      const mx0 = fx + fw + m, mx1 = Math.max(mx0 + 160 / s, (W - x) / s - 8 / s);
+      const my0 = fy + fh + m * 0.6, my1 = Math.max(my0 + 140 / s, (H - y) / s - 4 / s);
+      // a screen that runs past the box's left edge fades in from that edge to the focus (no sliver of a cut side bar)
+      const lx0 = x < 0 ? -x / s : 0, lx = Math.max(lx0 + 1, fx);
+      const st = sc.style;
+      // scaled about the focus's centre (so the push grows toward it): move the top-left corner back to x, y
+      const ox = fx + fw / 2, oy = fy + Math.min(fh / 2, 160);
+      st.setProperty('--gr-sx', (x - ox * (1 - s)).toFixed(1) + 'px'); st.setProperty('--gr-sy', (y - oy * (1 - s)).toFixed(1) + 'px'); st.setProperty('--gr-ss', s.toFixed(4));
+      st.setProperty('--gr-ox', ox.toFixed(0) + 'px'); st.setProperty('--gr-oy', oy.toFixed(0) + 'px');
+      st.setProperty('--gr-mx0', mx0.toFixed(0) + 'px'); st.setProperty('--gr-mx1', mx1.toFixed(0) + 'px');
+      st.setProperty('--gr-my0', my0.toFixed(0) + 'px'); st.setProperty('--gr-my1', my1.toFixed(0) + 'px');
+      st.setProperty('--gr-lx0', (x < 0 ? lx0 : 0).toFixed(0) + 'px'); st.setProperty('--gr-lx1', (x < 0 ? lx : 0).toFixed(0) + 'px');
+      el.classList.add('gr-live');
+      el.dataset.screenScale = s.toFixed(2);
+    };
+    layout();
+    if (!el.__grScreen) {
+      el.__grScreen = new ResizeObserver(() => requestAnimationFrame(layout));
+      el.__grScreen.observe(el); el.__grScreen.observe(app);
+      document.fonts?.ready.then(layout);
+    }
+  };
+
   /* ------------------------------------------------------------ edges between sections */
   function edge(el, kind, seed) {
     const r = rng(seed + 91), W = 1440, H = 64;
@@ -649,6 +722,8 @@
           if (!c) { c = document.createElement('i'); c.className = 'gr-layer'; c.dataset.layer = layer; c.setAttribute('aria-hidden', 'true'); el.prepend(c); }
           c.style.backgroundImage = `url(${await toUrl(F.leaves(k, layer))})`;
         }
+      } else if (id === 'screen') {
+        F.screen(k);
       } else if (F[id]) {
         const cv = await F[id](k);
         el.style.backgroundImage = `url(${await toUrl(cv)})`; el.style.backgroundSize = '100% 100%'; el.style.backgroundRepeat = 'no-repeat';
