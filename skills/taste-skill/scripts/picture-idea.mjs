@@ -153,8 +153,9 @@ export function pictureCandidates(o = {}) {
     out.push({ id: 'drawn ' + d.id, family: 'drawn', weight: 1 + Math.min(3, hits.length) * 0.7, why: 'the brief names ' + hits.slice(0, 3).join(', ') + ': a ' + d.kind + ' of ' + (d.kind === 'map' ? 'the ' + d.preset : 'the ' + d.preset) + ' in one hand', draw: d });
   }
   // type: the drawn wordmark or a page-wide word, for a type-led hero (a hero with a picture slot keeps a picture)
-  // (with photographs in hand a type hero stands back: the studied pages keep a picture over the fold; fix-32a)
-  const serious = SERIOUS.test(brief), typeW = photo ? 0.35 : 1;
+  // (typeW: a lower weight with photographs in hand was tried and dropped: the share cap, capShares, spreads the weight
+  // back over a pool of four, and the restaurant pool then gave the photograph 15 of 40; fix-32a)
+  const serious = SERIOUS.test(brief), typeW = 1;
   if (!o.slotHero) out.push({ id: 'type wordmark', family: 'type', weight: typeW * (['service', 'place', 'product'].includes(page) ? 1.6 : page === 'gaming' ? 1 : 1.2), why: 'the client\'s name, drawn, at page width: one graphic thing no font gives' });
   if (!o.slotHero && !serious && ['place', 'product', 'service'].includes(page)) out.push({ id: 'type page-word', family: 'type', weight: typeW, why: 'one word of the offer across the whole width, the picture of a type-led page' });
   // screen: the product's own UI at full bleed
