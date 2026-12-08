@@ -1,0 +1,45 @@
+/* kit.css - the host of a Three.js piece (assets/three/kit.js). The host needs a size from the page: a hero's
+   frame, a sticky stage (height: 100svh), an aspect-ratio box. The poster and the canvas fill it; HTML inside the
+   host sits over both. */
+.three {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* without a poster image, the ground the canvas fades in over: the page's own colours, flat */
+  background: var(--three-bg, transparent);
+}
+.three > .three-poster,
+.three > .three-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  display: block;
+}
+.three > .three-poster { object-fit: cover; pointer-events: none; transition: opacity 500ms ease; }
+.three > .three-canvas { opacity: 0; transition: opacity 600ms ease; }
+.three.three-live > .three-canvas { opacity: 1; }
+.three.three-live > .three-poster { opacity: 0; transition-delay: 300ms; }
+/* fallback and reduced motion keep the poster; the canvas never shows */
+.three[data-three-state="fallback"] > .three-poster,
+.three[data-three-state="still"]:not(.three-live) > .three-poster { opacity: 1; }
+
+/* a label pinned to a point of the model (kit.placeLabels moves it with transform) */
+.three-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms ease;
+  will-change: transform, opacity;
+}
+
+/* a tall track with a sticky stage: the piece's progress runs over the track's scroll */
+[data-three-track] { position: relative; }
+[data-three-track] > .three-stage { position: sticky; top: 0; height: 100svh; }
+
+@media (prefers-reduced-motion: reduce) {
+  .three > .three-poster, .three > .three-canvas, .three-label { transition: none; }
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oto room speaker</title>
+<meta name="description" content="A room speaker built to be opened: seven parts, four screws, every one sold on its own.">
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../_demo/demo.css">
+<style>
+  :root {
+    --bg: #e8eaea; --surface: #f5f6f6; --ink: #151819; --muted: #555c5f; --accent: #2a4bd0; --accent-ink: #ffffff;
+    --font-display: 'Helvetica Neue', Arial, sans-serif; --font-text: 'Helvetica Neue', Arial, sans-serif;
+    --display-weight: 600; --pad: clamp(20px, 4vw, 64px);
+  }
+  .bar { position: absolute; inset: 0 0 auto 0; }
+  .track { height: 300svh; }
+  .three-stage { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding: 0 var(--pad); align-items: center; }
+  .stage__text { grid-column: 1 / span 5; }
+  .stage__text h1 { margin: 0; font: var(--display-weight) clamp(44px, 5.2vw, 84px)/0.98 var(--font-display); letter-spacing: -0.035em; max-width: 9em; }
+  .stage__text p { margin: 24px 0 32px; max-width: 30ch; font-size: clamp(18px, 1.4vw, 21px); color: var(--muted); }
+  .three-stage .three { grid-column: 6 / span 7; height: 100svh; }
+  .part { font-size: 15px; line-height: 1.3; translate: 0 -50%; white-space: nowrap; }
+  .part b { display: block; font-weight: 600; }
+  .part span { color: var(--muted); }
+  .part[data-three-side="left"] { translate: -100% -50%; text-align: right; }
+</style>
+</head>
+<body>
+<header class="bar"><b>Oto</b><a href="#inside">Inside</a><a href="#repair">Repair</a><a class="btn" href="#buy">Buy Oto</a></header>
+<main>
+  <section class="track" data-three-track>
+    <div class="three-stage">
+      <div class="stage__text">
+        <h1>Seven parts and four screws</h1>
+        <p>Every part of Oto comes apart by hand and is sold on its own.</p>
+        <a class="btn" href="#buy">Buy Oto</a>
+      </div>
+      <div class="three" data-three="exploded-assembly" data-three-poster="poster.webp">
+        <div class="part" data-three-part="top"><b>Aluminium top</b><span>Touch ring for volume</span></div>
+        <div class="part" data-three-part="driver" data-three-side="left"><b>80 mm driver</b><span>Paper cone, neodymium</span></div>
+        <div class="part" data-three-part="board"><b>Board</b><span>Swap it for the next one</span></div>
+        <div class="part" data-three-part="battery" data-three-side="left"><b>Battery</b><span>14 hours, two cells</span></div>
+        <div class="part" data-three-part="shell"><b>Wool knit shell</b><span>Washable</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="after" id="inside">
+    <h2>Opened with a coin, closed in a minute</h2>
+    <p>The battery and the board are the parts that age. Both lift out once the top is off.</p>
+  </section>
+</main>
+<script type="module">import { mountAll } from '../kit.js'; mountAll();</script>
+</body>
+</html>
