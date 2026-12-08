@@ -201,7 +201,7 @@
       const u = x / W, v = y / H, calm = q(u, v);
       const wv = n(u * 2 + 5, v * 0.8, 256) * 0.9 + n(u * 0.7, v * 2.2 + 3, 256) * 0.6;
       // runs: noise stretched downward, so the glaze reads as poured
-      let p = 0.5 + n(u * 4.5 + wv, v * 1.6, 256) * 0.62 + n(u * 18, v * 3, 256) * 0.14 + n(u * 1.5, v * 1.5 + 9, 256) * 0.25;
+      let p = 0.5 + n(u * 2.6 + wv, v * 1.5, 256) * 0.55 + n(u * 11, v * 4, 256) * 0.1 + n(u * 1.2 + 4, v * 2.4 + 9, 256) * 0.35;
       p = Math.min(1, Math.max(0, p));
       const pool = Math.max(0, p - 0.5) * 1.3 * (0.25 + 0.75 * calm), brk = Math.max(0, 0.42 - p) * 1.8 * (0.25 + 0.75 * calm);
       const edge = drips[x], inGlaze = v < edge;
@@ -243,16 +243,20 @@
   // perforated sheet (a speaker grille, a pegboard, the bolt grid of a climbing wall): round holes on a pitch,
   // the inner wall lit from above; the text side has no holes, cut on whole cells
   F.perforated = (k) => {
-    const { W, H, dpr } = k, P = 30 * dpr, R = 6.4 * dpr, q = k.quiet;
-    const base = canvas(W, H), ctx = base.getContext('2d');
-    ctx.fillStyle = css(k.a); ctx.fillRect(0, 0, W, H);
-    const hole = css(mix(k.a, k.ink, 0.62)), wall = css(mix(k.a, k.ink, 0.25)), lip = css(mix(k.a, [1, 1, 1], 0.45), 0.6);
-    const ox = (W % P) / 2 + P / 2, oy = (H % P) / 2 + P / 2;
-    for (let y = oy; y < H; y += P) for (let x = ox; x < W; x += P) {
-      if (q(x / W, y / H) < 0.55 || x < P * 1.5 || x > W - P * 1.5 || y < P * 1.5 || y > H - P * 1.5) continue;
+    // a perforated sheet (a speaker grille, a pegboard, the bolt grid of a climbing wall): round holes on a staggered
+    // pitch, the dark behind them, the upper inner wall in shadow and the lower one lit from above, a lit lip; the
+    // sheet itself takes one light from the free side (a soft falloff); the text side has no holes, cut on whole holes
+    const { W, H, dpr } = k, P = 30 * dpr, R = 6.6 * dpr, q = k.quiet, dark = lum(k.a) < 0.2, dA = slope(k.a);
+    const fromRight = k.quietSide !== 'right';
+    const base = pixels(canvas(W, H), (x, y, o) => { const u = x / W, v = y / H; put(o, k.a, dA, ((fromRight ? u : 1 - u) - 0.5) * 0.05 - (v - 0.4) * 0.025); });
+    const ctx = base.getContext('2d');
+    const deep = css(mix(k.a, dark ? [0, 0, 0] : k.ink, dark ? 0.7 : 0.78)), wall = css(mix(k.a, dark ? [0, 0, 0] : k.ink, 0.3)), lip = css(mix(k.a, [1, 1, 1], dark ? 0.25 : 0.6), 0.75);
+    const rowH = P * 0.866, oy = (H % rowH) / 2 + rowH / 2;
+    for (let row = 0, y = oy; y < H; y += rowH, row++) for (let x = (row % 2 ? P / 2 : 0) + P / 2; x < W; x += P) {
+      if (q(x / W, y / H) < 0.55 || x < P * 1.2 || x > W - P * 0.6 || y < P * 1.2 || y > H - P * 0.6) continue;
       ctx.fillStyle = wall; ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = hole; ctx.beginPath(); ctx.arc(x, y - R * 0.18, R * 0.82, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = lip; ctx.lineWidth = 0.8 * dpr; ctx.beginPath(); ctx.arc(x, y, R + 0.4 * dpr, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke();
+      ctx.fillStyle = deep; ctx.beginPath(); ctx.arc(x, y - R * 0.24, R * 0.8, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = lip; ctx.lineWidth = 0.9 * dpr; ctx.beginPath(); ctx.arc(x, y, R + 0.5 * dpr, Math.PI * 0.12, Math.PI * 0.88); ctx.stroke();
     }
     return base;
   };
@@ -267,6 +271,7 @@
     const shape = canvas(W, H), m = shape.getContext('2d');
     // the opening in window units (0..1 across, 0..1 down), drawn through the sun's skew onto the wall
     const pw = 0.3 * W, ph = 0.8 * H, lean = (fromRight ? -0.3 : 0.3), x0 = fromRight ? 0.52 * W + ph * 0.3 : 0.18 * W, y0 = 0.13 * H;
+    m.fillStyle = '#000'; m.fillRect(0, 0, W, H);
     m.setTransform(pw, 0, lean * ph, ph, x0, y0);
     m.fillStyle = '#fff';
     const fr = 0.035, mull = 0.05, bar = 0.016, rail = 0.62, cols = 2, rowsTop = 1, rowsBot = 2;
@@ -280,11 +285,31 @@
         for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) m.fillRect(cx + i * (cw + bar), ya + j * (rh + bar), cw, rh);
       }
     }
+    // a plant on the sill: stems and pointed leaves, thrown by the same sun (the same skew) into the light
+    if (k.el.dataset.plant !== 'none') {
+      m.setTransform(1, 0, lean, 1, -lean * y0, 0);
+      m.fillStyle = '#000'; m.strokeStyle = '#000'; m.lineCap = 'round';
+      const sill = y0 + ph * (1 - fr), bx = x0 + pw * (fromRight ? 0.26 : 0.74), u = sc;
+      m.fillRect(bx - 22 * u, sill - 30 * u, 44 * u, 30 * u);                       // the pot
+      for (let st = 0; st < 5; st++) {
+        let x = bx + (r() - 0.5) * 16 * u, y = sill - 28 * u, ang = -Math.PI / 2 + (st - 2) * 0.32 + (r() - 0.5) * 0.2;
+        const len = (16 + r() * 12) | 0;
+        m.lineWidth = 1.6 * u; m.beginPath(); m.moveTo(x, y);
+        const pts = [];
+        for (let i = 0; i < len; i++) { ang += (r() - 0.5) * 0.12; x += Math.cos(ang) * 6 * u; y += Math.sin(ang) * 6 * u; m.lineTo(x, y); if (i > 3 && i % 3 === 0) pts.push([x, y, ang]); }
+        m.stroke();
+        for (const [px, py, a] of pts) for (const side of [-1, 1]) {
+          if (r() < 0.25) continue;
+          const la = a + side * (0.7 + r() * 0.4), L = (12 + r() * 10) * u, w = L * 0.32;
+          m.save(); m.translate(px, py); m.rotate(la); m.beginPath(); m.moveTo(0, 0); m.bezierCurveTo(L * 0.3, -w, L * 0.7, -w * 0.8, L, 0); m.bezierCurveTo(L * 0.7, w * 0.8, L * 0.3, w, 0, 0); m.fill(); m.restore();
+        }
+      }
+    }
     m.setTransform(1, 0, 0, 1, 0, 0);
     const blurred = (px) => { const c = canvas(W, H), x = c.getContext('2d'); x.filter = `blur(${px * sc}px)`; x.drawImage(shape, 0, 0); return x.getImageData(0, 0, W, H).data; };
     const sharp = blurred(1.1), soft = blurred(9), wide = blurred(40);
     const warm = mix([1, 0.9, 0.74], k.accent, 0.08), cool = [0.62, 0.68, 0.8];
-    const shade = dark ? mix(k.a, cool, 0.05) : mix(mix(k.a, k.ink, 0.17), cool, 0.04);
+    const shade = dark ? mix(k.a, cool, 0.05) : mix(mix(k.a, k.ink, 0.17), mix(k.accent, cool, 0.5), 0.05);
     const lit = dark ? mix(k.a, warm, 0.42) : mix(mix(k.a, [1, 1, 1], 0.55), warm, 0.32);
     const bloom = mix(shade, lit, 0.22), dS = slope(shade), litTop = mix(lit, mix(lit, shade, 0.25), 1);
     return pixels(canvas(W, H), (x, y, o) => {
