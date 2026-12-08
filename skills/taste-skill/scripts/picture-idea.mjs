@@ -166,6 +166,9 @@ export function pictureCandidates(o = {}) {
   if (o.sceneHero) return [{ id: 'scene', family: 'scene', weight: 1, why: 'the dealt scene is the hero' }];
   // an effect the brief or --effect asked for is the hero's picture
   if (o.effectHero) return [{ id: 'effect ' + o.effectHero, family: 'effect', weight: 1, why: 'the effect asked for is the hero' }];
+  // a game that opens on its own art (in hand, or its world drawn on a lively or loud page: deal.mjs's art-led pool,
+  // fix-27, tests/expressive.mjs) takes that art as its one idea (o.artLed from start.mjs)
+  if (page === 'gaming' && (art || o.artLed)) return out.filter((c) => c.id === 'art' || c.id === 'drawn world');
   // nothing in hand and nothing in the brief: the hero's slot takes stand-in photographs (the screen on a software page)
   if (!out.length) out.push(['software', 'tech'].includes(page) ? { id: 'screen', family: 'screen', weight: 1, why: 'nothing else fits: the product\'s own screen at full bleed is the page\'s picture' }
     : { id: 'photo', family: 'photo', weight: 1, why: 'nothing else fits: stand-in photographs of the subject until the client sends theirs (references/photos.md)', ground: null, comp: 'full-bleed' });

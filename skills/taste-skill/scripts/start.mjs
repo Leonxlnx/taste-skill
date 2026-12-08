@@ -123,7 +123,7 @@ function readHistory(file) {
 }
 // fresh ones first in a random order, then the recent ones, the oldest first: n of them
 function drawFresh(list, n, recent) {
-  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(frameRand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const fresh = shuffle(list.filter(x => !recent.includes(x.id)));
   const stale = list.filter(x => recent.includes(x.id)).sort((a, b) => recent.lastIndexOf(a.id) - recent.lastIndexOf(b.id));
   return [...fresh, ...stale].slice(0, n);
@@ -514,7 +514,7 @@ ${lines.join('\n')}
 // ---------------------------------------------------------------- dealing
 function wpick(items, wf) {
   const tot = items.reduce((n, x) => n + wf(x), 0);
-  let r = Math.random() * tot;
+  let r = frameRand() * tot;
   for (const x of items) { r -= wf(x); if (r <= 0) return x; }
   return items[items.length - 1];
 }
@@ -611,6 +611,9 @@ function describe(t, withLink) {
 // lib/parts.mjs): every entry that fits the page, evenly, so a new part is dealt the moment its entry lands.
 // A plan draws them from its seed (layoutRand), so 400 seeded plans give the same 400 frames again.
 let layoutRand = Math.random;
+// the palette and type draws (drawFresh, wpick, the dark roll): seeded by the plan like the parts, so the same seed and
+// history deal the same palette (fix-32a; it was Math.random, so one seed gave other palettes and grounds)
+let frameRand = Math.random;
 const PART_DECK = partsDeck();
 const LISTS = {
   buttons: { software: 'solid|pill|tonal|arrow', gaming: 'solid|pill|block', tech: 'arrow|solid|block|pill', product: 'arrow|solid|block|pill',
@@ -953,7 +956,7 @@ function dealFrame(h, artPalette = false, heroFace = null) {
     const fresh = pals.filter(p => !shared.includes(p.id));
     if (fresh.length >= 3) pals = fresh;
     if (!expressive && techPage && !opt('dark') && !opt('light')) {
-      const dark = Math.random() < .25;
+      const dark = frameRand() < .25;
       const group = pals.filter(p => color.isDark(p.bg) === dark);
       if (group.length >= 3 && (!shared.length || fresh.length >= 3)) pals = group;
     }
@@ -1125,7 +1128,7 @@ if (cmd === 'deal') {
   if (rhythm.families.includes(null)) throw new Error('Each section row needs | family <layout-family>.');
   if (rhythm.families.some((f,i,a) => f === 'split' && a[i-1] === f && a[i-2] === f)) throw new Error('Three consecutive splits. Choose another family for one subject.');
   const artPalette = expressive && (assets.has('art') || page === 'gaming');
-  if (!keep) layoutRand = rng(seed + ':layout');
+  if (!keep) { layoutRand = rng(seed + ':layout'); frameRand = rng(seed + ':frame'); }
   // the earlier plan's hero (and a place's form) sit out of this deal: written into the folder's layout history when it
   // no longer holds them among the ones deal.mjs keeps off (the last 6 heroes, the last 2 place forms)
   if (earlier?.hero && typeof opt('hero') !== 'string' && !opt('no-record')) {
@@ -1168,7 +1171,7 @@ if (cmd === 'deal') {
   // photographs, so no 3D render or drawing of those goods is dealt beside them; r15 Halde)
   const photoOnPage = ['photo', 'film'].some(a => assets.has(a)) || heroStandIns.length > 0 || [...assets].some(a => /^(?:pictures|photos):[1-9]\d*$/.test(a));
   // (no photograph can open this page, the hero photo line below: no photograph idea for the hero)
-  const pictureBase = { page, brief: briefWords, has: [...assets], sections, seed, photoPage: photoOnPage, noPhotoHero: !!leadNote, recent: keep ? [] : recentIds('pictures') };
+  const pictureBase = { page, brief: briefWords, has: [...assets], sections, seed, photoPage: photoOnPage, noPhotoHero: !!leadNote, artLed: page === 'gaming' && (assets.has('art') || ['lively', 'loud'].includes(temper)), recent: keep ? [] : recentIds('pictures') };
   const ideaForce = (typeof opt('picture') === 'string' ? opt('picture') : null) || keep?.picture?.id || null;
   const heroArgs = [
     '--type', pageType, '--kind', page, '--has', heroHas, '--carry', [...carry].join(','), '--temper', temper,
