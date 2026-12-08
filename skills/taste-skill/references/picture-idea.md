@@ -24,9 +24,9 @@ brief and what is in hand, and seeded: two similar briefs can get different idea
 |---|---|---|---|
 | photo | the client's photograph full bleed, plain or treated (duotone, halftone, dither), or beside a felt surface (paper, limewash) | photographs are in hand, or the page carries stand-ins anyway | the photograph; `scripts/ground.mjs make <treatment> --src` |
 | ground | a ground of role picture: window, leaves, sky, topo, mark, terrazzo, metal; flow, bars, dots on tech pages | the brief names its material; never a surface alone, never a cut ground | `scripts/ground.mjs make <id>` (references/grounds.md) |
-| three | a Three.js piece: product-turn, terrain-flyover, exploded-assembly | only the subjects its index names; one a page; never beside photographs of the same subject | `assets/three/kit.js`, `scripts/three-poster.mjs` (references/three.md) |
+| three | a Three.js piece: product-turn, terrain-flyover, exploded-assembly | only the subjects its index names; one a page; never beside photographs of the same subject (stand-ins count) | `assets/three/kit.js`, `scripts/three-poster.mjs` (references/three.md) |
 | drawn | a drawn valley scene or a map (town, district); shore and street are not dealt as a hero (at full size they still read as stock) | the brief names the place; never on a page with photographs or supplied art | `tools/draw.mjs make scene|map` (references/drawing.md) |
-| type | the drawn wordmark at page width, or one page-wide word | a type-led hero (no picture slot) | `scripts/type.mjs wordmark`, `type.mjs make edge-word` (references/type-elements.md) |
+| type | the drawn wordmark at page width, or one page-wide word | the hero is type-led (one of the templates below); never on a physical product page (its hero shows the product) | `scripts/type.mjs wordmark`, `type.mjs make edge-word` (references/type-elements.md) |
 | screen | the product's own screen at full bleed (the grounds kit's `screen`) | software, and tech with a product UI; always when the dealt hero shows the product window | `scripts/ground.mjs make screen` (references/grounds.md) |
 
 ## One hero, one story
@@ -34,8 +34,24 @@ brief and what is in hand, and seeded: two similar briefs can get different idea
 The picture idea decides the hero, and the plan prints one hero block (hero, size, alignment, picture, wordmark) whose
 lines agree:
 
-- The dealt hero's picture slot takes the idea, or its whole ground when the hero is type-led. A type idea goes only to
-  a type-led hero; a hero with a picture slot keeps a picture.
+- The idea is dealt first; the hero template is dealt only from those that carry it large (`scripts/lib/hero-carry.mjs`:
+  the picture over about 40% of the 1440x900 first screen or more, or the type over a made ground):
+
+  | Idea | Templates |
+  |---|---|
+  | photo, plain or treated | the full-bleed and large-photo heroes (photo, the place hero but its split form, the bleed heroes, film, diptych, split-halves, slider-stage, side-spine, masthead and others) |
+  | photo beside paper or limewash | split-halves, cell-grid (the photograph about half the width, to the edges) |
+  | ground, drawn scene | type over the ground: statement, word, giant-left-type, number-led (a drawn map also map-ground) |
+  | three product-turn, exploded-assembly | the product stage: object-stage, object-flank, giant-word-behind |
+  | three terrain-flyover | type over it, or a bleed hero |
+  | type wordmark | wordmark-poster, title-page |
+  | type page-word | word, giant-left-type, statement, centred-statement |
+  | screen | the window heroes: centred, collage, split, live-demo, short-rise, triptych |
+
+  A template whose picture is a small box (a row of doors, a stepped headline over a short slot) carries no idea and is
+  built only when the brief names it (`--hero`). An idea no template carries with the material in hand is dealt again
+  without it (a physical product's hero shows the product, so its idea is a photograph or the 3D piece). A hero whose h1
+  is the client's name is dealt only when the name fits its character limit.
 - A hero that shows the product's own window (the UI in hand) takes the screen idea; any other idea takes no window,
   no peek and no product-window pair. The hero's pair follows the idea: none for a ground, a 3D piece or a scene.
 - A gradient, moving field or effect dealt for the hero gives way to the picture idea (the plan says so). A gradient
@@ -43,8 +59,12 @@ lines agree:
 - The name is large once: on the hero when the hero template or the picture idea is the name, in the footer when the
   footer's large wordmark was dealt, on the close when a page-wide word holds the hero. A type wordmark idea comes back
   as one word of the offer, never the name a second time.
-- A scene dealt as the hero is the hero's picture; nothing else is dealt there.
-- An effect the brief or `--effect` asked for, once dealt, is the hero's picture in the same way.
+- A scene is never dealt as the hero (the idea carries it); a plan kept from before with a scene hero keeps it as the
+  hero's picture.
+- An effect the brief or `--effect` asked for, once dealt, is the hero's picture.
+- An architecture that holds the screen (all but classic-stack, index-first and long-read) is the page's one big moment:
+  no scene or pinned kit section is dealt beside it, and the signature is that experience or stays small. Zoom-through
+  is dealt only with a photograph idea and the client's own wide photograph or film (never stand-ins).
 
 Rules that hold for every idea:
 
@@ -56,7 +76,7 @@ Rules that hold for every idea:
 - The deal keeps the machine's last one or two ideas behind the others (recent deals), and no idea takes more than
   about a third of the weight when three or more fit.
 
-`--picture <id or family>` takes another one; say why on plan line 3.
+`--picture <id or family>` takes another one (the rest of a kept plan stays as dealt); say why on plan line 3.
 
 ## The word budget
 
@@ -69,12 +89,17 @@ short.
 
 One place where the page jumps: a full-bleed picture, a page-wide word (type kit `edge-word`), one true figure at
 page scale (`figure-unit`) or a statement across the width (`statement-text`), always straight after a small text
-spread. Everywhere else the headings keep one size.
+spread. Everywhere else the headings keep one size. The element that carries the jump takes `data-scale-jump`
+(and the type kit's class: `tt-edge`, `tt-figure`, `tt-statement`): it is the one size jump the plan deals, so the
+gate's heading-scale leaves that one element alone.
 
 ## The wordmark
 
-The client's name drawn with `type.mjs wordmark --move auto`, in the header at nav size and once large on the hero or
-the close. Software, tech and serious clients take a quiet move (tracking, a pair, a join, a stack). A display face on
+The client's name drawn with `type.mjs wordmark --move auto`, in the header at nav size and once large on the hero, the
+close or the footer: never two of them. A hero whose h1 is the name takes the name large there, and its header carries
+the mark, links and action without the name (never a nav part that is the name itself: the corner name, the corner
+stack); a footer part that draws the name large is the large one, and close-word then leaves out its name line. The
+command asks only for a weight the face has (library/type.json; a one-weight face such as Instrument Serif: 400). Software, tech and serious clients take a quiet move (tracking, a pair, a join, a stack). A display face on
 the type kit's overused list is replaced for the wordmark by one of its listed alternatives.
 
 ## What the gate tells

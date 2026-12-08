@@ -56,6 +56,7 @@ export function dealArchitecture(opts = {}) {
   const pool = [];
   for (const a of all) {
     if (a === classic) continue;
+    if ((opts.exclude || []).includes(a.id)) continue;                        // its need is not in hand (start.mjs: zoom-through without a wide photograph)
     if (page && !a.kinds.includes(page)) continue;
     if (story && !a.stories.includes(story)) continue;
     if (n && (n < a.sections[0] || n > a.sections[1])) continue;
@@ -99,7 +100,8 @@ export function architectureLines(deal, { turnRow = '', big = '' } = {}) {
     out.push('sees: ' + a.sees);
     out.push('needs: ' + a.needs + '. Without it, build the classic stack.');
     out.push(a.holds
-      ? (deal.replaces ? 'This takes the place of the dealt big moment: leave the scene or pinned kit section of the big moment line out (its row becomes a plain section) and build this as the one big scroll experience of the page, showing the turn. Every other section is a plain stack.'
+      ? (big === 'architecture' ? 'This is the page\'s one big moment and its one held stage, showing the turn: no scene, pinned kit section or held signature on another row is dealt or built beside it (the big moment line points here). Every other section is a plain stack.'
+        : deal.replaces ? 'This takes the place of the dealt big moment: leave the scene or pinned kit section of the big moment line out (its row becomes a plain section) and build this as the one big scroll experience of the page, showing the turn. Every other section is a plain stack.'
         : big === 'own' ? 'This is the page\'s big moment (your own, on the turn): nothing else on the page pins or holds the screen.' : 'This is the page\'s one big scroll experience: every other section is a plain stack, and no scene or pinned section is built beside it.')
       : 'It holds nothing: the dealt big moment stays the page\'s one held stage.');
     out.push('build: <skill>/assets/architecture/' + a.file + ' (the skeleton), architecture.css and architecture.js beside it; rules in <skill>/references/architecture.md. The skeleton shows the architecture only: replace everything marked data-ar-filler with the dealt hero and kit sections' + (a.holds ? ', and make the pinned picture a different picture at each step (camera, second state, parts), never one picture with a moving highlight' : '') + '.');

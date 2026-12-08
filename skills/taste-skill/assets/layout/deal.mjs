@@ -32,6 +32,14 @@
          [--last-section form]                 the page ends on its own form (or a dealt close-form): no hero that
                                                holds a form beside it (one form a page)
          [--hero <id>]                         print that one instead of dealing it
+         [--picture <idea id>]                 the picture idea start.mjs dealt first (picture-idea.mjs): only the
+                                               templates that carry it large are dealt (scripts/lib/hero-carry.mjs);
+                                               none fits: with --json it prints {"noHero": true} and start.mjs deals
+                                               the idea again without it
+         [--name-chars <n>]                    the client's name in characters: a template whose h1 is the name is
+                                               dealt only when the name fits its character limit
+         [--seed <s>]                          the draws (hero, form, scale, align, peek, booking place) follow the
+                                               seed: the same seed and history give the same hero
          [--history .taste-skill/layout-history.json] [--json]
          [--stats 1000]                        the shares over that many pages: each in a new folder (no history,
                                                as every test page is) and in a row in one folder (away from the last 6)
@@ -80,6 +88,24 @@ const histFile = opt('history');
 let hist = { heroes: [] };
 if (histFile) try { hist = { heroes: [], ...JSON.parse(fs.readFileSync(histFile, 'utf8')) }; } catch { /* a new history */ }
 
+// the draws follow --seed when it is given (start.mjs passes the plan's seed): the same seed, the same hero (wire-1)
+function seeded(seed) {
+  let h = 2166136261;
+  for (const c of String(seed)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const random = typeof opt('seed') === 'string' && !opt('stats') ? seeded(opt('seed') + ':hero') : Math.random;
+// the picture idea the plan dealt first: only the templates that carry it large (fix-32a), with the material it brings
+import { heroesFor, NAME_H1, PLACE_FORMS_LARGE } from '../../scripts/lib/hero-carry.mjs';
+const pictureIdea = typeof opt('picture') === 'string' ? opt('picture') : null;
+const ideaHeroes = pictureIdea ? heroesFor(pictureIdea) : null;
+for (const m of ideaHeroes?.drop || []) { has.delete(m); if (m === 'photo') for (const k of [...has]) if (/^(?:pictures|photos):/.test(k)) has.delete(k); }
+for (const m of ideaHeroes?.add || []) has.add(m);
+const nameChars = Number(opt('name-chars')) || 0;
+// a template whose h1 is the client's name takes it only when the name fits its limit at one of its scales (r15 Atelier
+// Ronne: a nine-character hero dealt to a thirteen-character name)
+const nameFits = h => !nameChars || !NAME_H1.includes(h.id) || scalesOf(h).some(sc => (maxCharsAt(h, sc) || 99) >= nameChars);
+
 // an even draw, away from the recent ones while others are left (the least recent of them when none is)
 function draw(list, weight, recent) {
   const eligible = list.filter(x => weight(x) > 0);
@@ -87,7 +113,7 @@ function draw(list, weight, recent) {
   const oldest = Math.min(...eligible.map(x => recent.lastIndexOf(x.id)));
   const pool = fresh.length ? fresh : eligible.filter(x => recent.lastIndexOf(x.id) === oldest);
   const total = pool.reduce((a, x) => a + weight(x), 0);
-  let r = Math.random() * total;
+  let r = random() * total;
   for (const x of pool) { r -= weight(x); if (r <= 0) return x; }
   return pool[pool.length - 1];
 }
@@ -146,7 +172,7 @@ const enoughPictures = h => !(PICTURES[h.id] > 1) || inHand >= PICTURES[h.id]
 function fitting() {
   // (a template its entry marks held, with the reason, stays out of the deal until it passes the gate on a page)
   const all = heroes.filter(h => !h.held && (h.types[weightKey] || 0) > 0 && needsMet(h) && (h.id !== 'triptych' || separateSubjects)
-    && (!productShown || showsPicture(h)) && enoughPictures(h));
+    && (!productShown || showsPicture(h)) && enoughPictures(h) && nameFits(h) && (!ideaHeroes || ideaHeroes.ids.includes(h.id)));
   const led = gaming && (has.has('art') || drawnWorld) ? all.filter(artLed) : [];
   return led.length ? led : all;
 }
@@ -172,6 +198,8 @@ function dealOnce(recentHeroes, projectHeroes = []) {
   if (!hero && opt('hero') && opt('hero') !== true) { console.error(`deal: unknown --hero ${opt('hero')} (one of ${heroes.map(h => h.id).join(', ')})`); process.exit(2); }
   if (!hero) {
     const ok = fitting();
+    // no template carries the dealt picture idea with this material: start.mjs deals the idea again without it
+    if (!ok.length && ideaHeroes && opt('json')) { console.log(JSON.stringify({ noHero: true, picture: pictureIdea })); process.exit(0); }
     if (!ok.length) { console.error(`deal: no hero for ${gaming ? 'a game' : type} with ${[...has].join(', ')}`); process.exit(1); }
     // the shared recent ones (recent.mjs) sit out first, then this folder's: the folder's history never takes the last
     // hero the shared file leaves fresh
@@ -190,7 +218,8 @@ const PLACE_FORMS = [
   { id: 'split', how: 'the words on seven columns (title, lead and action together at the top), the photograph on five down to the fold. data-form="split"' },
   { id: 'name', how: 'band, with the name or the street set large across the .wrap first in .hero__text: <p class="hero__name">Henderson Street</p>. It is the page\'s one type moment (the address|name moment is then this). data-form="name"' },
 ];
-const dealForm = recent => draw(PLACE_FORMS, weighed, recent);
+// (a photograph idea keeps the photograph over most of the first screen: the split form, five columns, is not dealt then)
+const dealForm = recent => draw(ideaHeroes ? PLACE_FORMS.filter(f => PLACE_FORMS_LARGE.includes(f.id)) : PLACE_FORMS, weighed, recent);
 // Where a dated booking's bar stands. audit-1 found it on the hero's foot on 6 of 6 place booking pages, because the
 // skill always put it there. Real booking sites use several places (lab study of 250 sites: heroes and booking
 // sections), so the place is dealt evenly per page, away from the last page's, like the hero. Each is the same
@@ -202,7 +231,7 @@ const BOOK_PLACES = [
   { id: 'words', how: "the day, time and party fields in the hero's words column, in place of its button row: form.hero-book inside .hero__text, under the lead (the words comment in hero-place.html)", fits: form => !['bleed', 'foot'].includes(form) },
   { id: 'section', often: true, how: 'a short booking band right after the hero: main > section.book-after with an h2 of a few words and the one-row form.hero-book, before the first content section (the section comment in hero-place.html)' },
   { id: 'nav', how: "the nav's main button opens the booking panel: details.nav-book in .nav__actions, its summary the button (the booking words), the form.hero-book its panel; the hero keeps one plain button to the full form (the nav comment in hero-place.html)" },
-  { id: 'ride', how: 'a compact bar that rides under the nav once the visitor scrolls past the hero: div.book-ride right after the hero holding the form.hero-book; on phones it shows its link instead (the ride comment in hero-place.html)' },
+  { id: 'ride', how: 'a compact bar that rides under the nav once the visitor scrolls past the hero: div.book-ride right after the hero holding the form.hero-book; on phones leave it out (display: none under 640px): the hero button already leads to the booking, and a second one under the nav repeats it (the ride comment in hero-place.html)' },
 ];
 // foot and words stand inside the place hero's own words block (.hero__text); any other template on a booking page takes
 // the bar outside its hero: the band after it, the nav's panel or the bar that rides under the nav
@@ -263,13 +292,13 @@ const maxChars = maxCharsAt(hero, scale);
 // the line names that size, not the kit's
 const KIT_PX = { quiet: [64, 36], large: [96, 44], display: [140, 52] };
 const ownSize = hero.file !== 'heroes.json' && scalesOf(hero).length === 1 && Array.isArray(hero.h1?.size) && Math.abs(hero.h1.size[0] - KIT_PX[scale][0]) > 8;
-const scaleLine = scale + ' (data-hero-scale="' + scale + '" on the hero)' + ': ' + (ownSize ? "the template's own size, about " + hero.h1.size[0] + 'px at 1440 and ' + hero.h1.size[1] + 'px at 390' + (/^fitted/.test(String(hero.h1.token)) ? ', fitted to the headline by its script' : '') + ', set by its stylesheet' : SCALES[scale]) + '; at most ' + maxChars + ' characters, so it stays on two lines';
+const scaleLine = scale + ' (data-hero-scale="' + scale + '" on the hero)' + ': ' + (ownSize ? "the template's own size, about " + hero.h1.size[0] + 'px at 1440 and ' + hero.h1.size[1] + 'px at 390' + (/^fitted/.test(String(hero.h1.token)) ? ', fitted to the headline by its script' : '') + ', set by its stylesheet' : SCALES[scale]) + '; at most ' + maxChars + ' characters, so it stays on ' + ((hero.h1?.lines || [2])[0] === 1 ? 'one line' : 'two lines');
 const alignLine = !align ? null : align + (alignsOf(hero).length > 1 ? ' (data-hero-align="' + ALIGN_ATTR[align] + '" on the hero; the template takes ' + alignsOf(hero).join(' or ') + ')' : " (the template's only alignment)");
 
 const window = !!hero.window && has.has('ui') && tech;
 const recentPeeks = (hist.heroPeek || []).slice(-2);
 const stackedWindow = window && hero.id === 'centred';
-const peek = stackedWindow || (window && (recentPeeks.length === 2 && recentPeeks[0] === recentPeeks[1] ? !recentPeeks[0] : Math.random() < 0.5));
+const peek = stackedWindow || (window && (recentPeeks.length === 2 && recentPeeks[0] === recentPeeks[1] ? !recentPeeks[0] : random() < 0.5));
 const peekLine = 'class hero--peek: the window may run past the first screen (its top inside it, at least 420 px showing at 1440x900), up to 760 px tall';
 const book = bookDealt;
 // the booking bar's place: the given one (a kept deal), else dealt evenly away from the last page's (this folder's

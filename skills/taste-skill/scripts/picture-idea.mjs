@@ -29,6 +29,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { wordBudget } from './lib/study-measure.mjs';
+import { carries } from './lib/hero-carry.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SKILL = path.resolve(here, '..');
@@ -42,7 +43,11 @@ function rng(seed) {
 
 // words of the brief, whole words, a plural or a trailing s either way
 function wordsOf(brief) {
-  const text = ' ' + String(brief || '').toLowerCase().replace(/[^a-z0-9äöüß -]+/g, ' ') + ' ';
+  // (the verb is no material: "book a table" names no book, fix-32a)
+  const text = ' ' + String(brief || '').toLowerCase().replace(/[^a-z0-9äöüß -]+/g, ' ').replace(/\b(?:to )?book(?:s|ed|ing)? (?:a|an|the|your|our|online|now|ahead|direct\w*|in|it|them)\b/g, ' ')
+    // (a ticket is no mountain pass, a climbing route no trail: r15 Kalkwand, a bouldering hall dealt a terrain flyover)
+    .replace(/\b(?:day|season|annual|monthly|weekly|week|month|year|ski|bus|boarding|guest|visitor|family|kids?|student|access|free|entry|gym|climbing|\d+[- ]visit)[- ]pass(?:es)?\b/g, ' ')
+    .replace(/\b(?:new|fresh|set|climbing|bouldering|boulder|indoor|wall)\s+routes?\b|\broute[- ]?set\w*|\broutes?\s+(?:every|each)\s+\w+/g, ' ') + ' ';
   const set = new Set(text.trim().split(/\s+/).filter(Boolean));
   const has = (w) => (w.includes(' ') ? text.includes(' ' + w + ' ') : set.has(w) || set.has(w + 's') || set.has(w + 'es') || (w.endsWith('s') && set.has(w.slice(0, -1))));
   return { text, has, hits: (list) => [...new Set((list || []).filter(has))] };
@@ -77,6 +82,10 @@ const DRAWN_FIT = [
   { id: 'map district', kind: 'map', preset: 'district', kinds: ['place', 'service'], words: ['district', 'neighbourhood', 'neighborhood', 'quarter', 'harbour', 'harbor', 'canal', 'river', 'quay', 'docks', 'port'] },
 ];
 const SERIOUS = /\b(?:law|lawyer|legal|tax|accountant|accounting|clinic|medical|dentist|insurance|bank|audit|compliance)\b/i;
+// a business under a roof: the land around it is no picture of it unless the brief walks it (a trail, a tour, a ride).
+// The terrain flyover and the drawn valley stay out for these (r15 Kalkwand: a bouldering hall)
+const INDOOR = /\b(?:boulder\w*|climbing (?:hall|gym|wall|centre|center)|gym|fitness|yoga|pilates|sauna|spa|bath ?house|swimming pool|caf[eé]|coffee|bakery|restaurant|bistro|osteria|trattoria|bar|pub|salon|barber|clinic|dentist|physio|cinema|theatre|museum|shop|store|boutique|practice|office)\b/i;
+const WALKED = /\b(?:trail|trails|hike|hiking|trek|trekking|expedition|pilgrimage|cycling|ferry|tours?|walks|guided)\b/i;
 
 /* the candidates: [{ id, family, weight, why, ... }] */
 export function pictureCandidates(o = {}) {
@@ -131,6 +140,7 @@ export function pictureCandidates(o = {}) {
     const fit = THREE_FIT[p.id]; if (!fit || !fit.kinds.includes(page)) continue;
     const hits = w.hits(fit.words); if (!hits.length) continue;
     if (photoPage && p.id !== 'terrain-flyover') continue;
+    if (p.id === 'terrain-flyover' && INDOOR.test(brief) && !WALKED.test(w.text)) continue;
     if (p.id === 'exploded-assembly' && hits.length < 2 && !/\b(?:inside|parts|repair\w*|modular)\b/i.test(brief)) continue;
     const shape = fit.shape(w);
     out.push({ id: 'three ' + p.id, family: 'three', weight: (photoPage ? 0.8 : 1.6) + Math.min(3, hits.length) * 0.7, why: 'the brief names ' + hits.slice(0, 3).join(', ') + ': ' + String(p.shows || '').split(':')[0], piece: p.id, shape });
@@ -139,12 +149,15 @@ export function pictureCandidates(o = {}) {
   if (!photoPage && !art && !fieldHero) for (const d of DRAWN_FIT) {
     if (!d.kinds.includes(page)) continue;
     const hits = w.hits(d.words); if (!hits.length) continue;
+    if (d.preset === 'valley' && INDOOR.test(brief) && !w.hits(['valley', 'vineyard', 'farm', 'orchard', 'meadow', 'estate', 'winery', 'hills']).length && !WALKED.test(w.text)) continue;
     out.push({ id: 'drawn ' + d.id, family: 'drawn', weight: 1 + Math.min(3, hits.length) * 0.7, why: 'the brief names ' + hits.slice(0, 3).join(', ') + ': a ' + d.kind + ' of ' + (d.kind === 'map' ? 'the ' + d.preset : 'the ' + d.preset) + ' in one hand', draw: d });
   }
   // type: the drawn wordmark or a page-wide word, for a type-led hero (a hero with a picture slot keeps a picture)
-  const serious = SERIOUS.test(brief);
-  if (!o.slotHero) out.push({ id: 'type wordmark', family: 'type', weight: ['service', 'place', 'product'].includes(page) ? 1.6 : page === 'gaming' ? 1 : 1.2, why: 'the client\'s name, drawn, at page width: one graphic thing no font gives' });
-  if (!o.slotHero && !serious && ['place', 'product', 'service'].includes(page)) out.push({ id: 'type page-word', family: 'type', weight: 1, why: 'one word of the offer across the whole width, the picture of a type-led page' });
+  // (typeW: a lower weight with photographs in hand was tried and dropped: the share cap, capShares, spreads the weight
+  // back over a pool of four, and the restaurant pool then gave the photograph 15 of 40; fix-32a)
+  const serious = SERIOUS.test(brief), typeW = 1;
+  if (!o.slotHero) out.push({ id: 'type wordmark', family: 'type', weight: typeW * (['service', 'place', 'product'].includes(page) ? 1.6 : page === 'gaming' ? 1 : 1.2), why: 'the client\'s name, drawn, at page width: one graphic thing no font gives' });
+  if (!o.slotHero && !serious && ['place', 'product', 'service'].includes(page)) out.push({ id: 'type page-word', family: 'type', weight: typeW, why: 'one word of the offer across the whole width, the picture of a type-led page' });
   // screen: the product's own UI at full bleed
   if (['software', 'tech'].includes(page) && (ui || page === 'software')) out.push({ id: 'screen', family: 'screen', weight: ui ? 2.4 : 1.6, why: 'the product\'s own screen at full bleed (the grounds kit\'s screen) is the software page\'s picture' });
   // gaming: the game's own drawn world stays the illustrate subskill's (supplied art first)
@@ -153,6 +166,9 @@ export function pictureCandidates(o = {}) {
   if (o.sceneHero) return [{ id: 'scene', family: 'scene', weight: 1, why: 'the dealt scene is the hero' }];
   // an effect the brief or --effect asked for is the hero's picture
   if (o.effectHero) return [{ id: 'effect ' + o.effectHero, family: 'effect', weight: 1, why: 'the effect asked for is the hero' }];
+  // a game that opens on its own art (in hand, or its world drawn on a lively or loud page: deal.mjs's art-led pool,
+  // fix-27, tests/expressive.mjs) takes that art as its one idea (o.artLed from start.mjs)
+  if (page === 'gaming' && (art || o.artLed)) return out.filter((c) => c.id === 'art' || c.id === 'drawn world');
   // nothing in hand and nothing in the brief: the hero's slot takes stand-in photographs (the screen on a software page)
   if (!out.length) out.push(['software', 'tech'].includes(page) ? { id: 'screen', family: 'screen', weight: 1, why: 'nothing else fits: the product\'s own screen at full bleed is the page\'s picture' }
     : { id: 'photo', family: 'photo', weight: 1, why: 'nothing else fits: stand-in photographs of the subject until the client sends theirs (references/photos.md)', ground: null, comp: 'full-bleed' });
@@ -186,9 +202,26 @@ export function recentBehind(ws, ids, recent = []) {
 
 /* the deal: { pick, why, pool, returns, small } */
 export function dealPicture(o = {}) {
-  const cands = pictureCandidates(o);
+  // (start.mjs deals the idea first and the hero from the templates that carry it: an idea no template carries with this
+  // material is dealt again without it (exclude); a hero given by name or kept takes an idea it carries (carriedBy))
+  const all = pictureCandidates(o);
+  // (noPhotoHero: no photograph can open this page, start.mjs leadNote: no photograph idea)
+  const kept = all.filter((c) => !(o.exclude || []).includes(c.id) && !(o.noPhotoHero && c.family === 'photo'));
+  let carried = o.carriedBy ? kept.filter((c) => carries(o.carriedBy, c.id)) : kept;
+  // (every idea the brief speaks for was tried: the plain one, stand-in photographs of the subject or the product's
+  // screen, before the hero is dealt without an idea; r15 run: a shop without photographs fell back to a type hero)
+  const plain = ['software', 'tech'].includes(String(o.page)) ? { id: 'screen', family: 'screen', weight: 1, why: 'nothing else fits: the product\'s own screen at full bleed is the page\'s picture' }
+    : !o.noPhotoHero && String(o.page) !== 'gaming' ? { id: 'photo', family: 'photo', weight: 1, why: 'nothing else fits: stand-in photographs of the subject until the client sends theirs (references/photos.md)', ground: null, comp: 'full-bleed' } : null;
+  if (!carried.length && !o.carriedBy && plain && !(o.exclude || []).includes(plain.id)) carried = [plain];
+  // (a hero that carries none of the brief's ideas but the plain one: that one, as it was dealt)
+  if (!carried.length && o.carriedBy && plain && carries(o.carriedBy, plain.id)) carried = [plain];
+  if (!carried.length && o.allowNone) return { pick: null, why: 'no idea left', pool: [], returns: [], small: false };
+  const cands = carried.length ? carried : kept.length ? kept : all;
   const n = Number(o.sections) || 0;
-  const forced = o.force ? cands.find((c) => c.id === o.force || c.family === o.force) : null;
+  // (the plain idea, dealt when every other was tried, is found by name too: start.mjs deals it again as its hero carries it)
+  const forced = o.force ? (cands.find((c) => c.id === o.force || c.family === o.force) || all.find((c) => c.id === o.force || c.family === o.force) || (plain && plain.id === o.force ? plain : null)) : null;
+  // (a kept plan's idea that no longer fits is dealt again quietly: softForce)
+  if (o.force && !forced && o.softForce) return dealPicture({ ...o, force: null, softForce: false });
   if (o.force && !forced) throw new Error('--picture needs one of ' + cands.map((c) => c.id).join(', '));
   const ws = capShares(recentBehind(cands.map((c) => c.weight), cands.map((c) => c.id), o.recent));
   let pick = forced;
@@ -206,7 +239,8 @@ export function dealPicture(o = {}) {
   // (a type idea comes back once: the name or the word three times reads as a logo wall)
   const once = pick.id === 'type wordmark' ? ['the close'] : pick.family === 'type' ? ['a full-bleed band in the middle third'] : ['scene', 'effect'].includes(pick.family) ? [] : returns;
   const back = o.closeField ? [...new Set(once.map((x) => (x === 'the close' ? 'a full-bleed band in the middle third' : x)))] : once;
-  return { pick, why: forced ? 'chosen with --picture' : 'dealt among ' + cands.length + ' that fit (' + famW.map((x) => x.f).join(', ') + ')', pool: cands.map((c) => ({ id: c.id, family: c.family, weight: +c.weight.toFixed(2) })), returns: back, small: !!(n && n <= 5) };
+  // (quietForce: a kept plan's own idea, printed as it was dealt)
+  return { pick, why: forced && !o.quietForce ? 'chosen with --picture' : 'dealt among ' + cands.length + ' that fit (' + famW.map((x) => x.f).join(', ') + ')', pool: cands.map((c) => ({ id: c.id, family: c.family, weight: +c.weight.toFixed(2) })), returns: back, small: !!(n && n <= 5) };
 }
 
 // the brief as a command argument: no quotes, cut at a word within 80 characters
@@ -276,6 +310,29 @@ export function dealScale(o = {}) {
   return opts.find((x) => (u -= x.weight) < 0) || opts[opts.length - 1];
 }
 
+/* the weights a face has: library/type.json (w: a wght range, s: the static weights; neither: one weight), and the faces
+   the type kit offers that the library lacks, as Google Fonts serves them. Unknown: null */
+const KIT_FACES = { 'gloock': { list: [400] }, 'young serif': { list: [400] }, 'libre caslon display': { list: [400] }, 'bodoni moda': { range: [400, 900] } };
+export function faceWeights(family) {
+  const f = String(family || '').trim().toLowerCase();
+  if (!f) return null;
+  for (const e of readJson('library/type.json', [])) for (const part of [e.display, e.text]) {
+    if (!part || String(part.family || '').toLowerCase() !== f) continue;
+    if (Array.isArray(part.w) && part.w.length === 2) return { range: part.w };
+    if (Array.isArray(part.s) && part.s.length) return { list: part.s };
+    return { list: [part.tech || 400] };
+  }
+  return KIT_FACES[f] || null;
+}
+/* the weight the wordmark command asks for: the wanted one where the face has it, else its nearest (the heavier on a
+   tie); an unknown face gets 400, which every face has (r15 Halde: 600 asked of Instrument Serif, which has 400 only) */
+export function wordmarkWeight(family, want = 600) {
+  const fw = faceWeights(family);
+  if (!fw) return 400;
+  if (fw.range) return Math.min(fw.range[1], Math.max(fw.range[0], want));
+  return [...fw.list].sort((a, b) => Math.abs(a - want) - Math.abs(b - want) || b - a)[0];
+}
+
 /* the wordmark: one treatment for the client's name, in the header and large once */
 export function dealWordmark(o = {}) {
   const page = String(o.page || ''), brief = String(o.brief || '');
@@ -289,15 +346,15 @@ export function dealWordmark(o = {}) {
   // dealt, the close when a page-wide word holds the hero, else the hero or the close by the seed
   const id = o.picture?.pick?.id || '';
   const big = id === 'type wordmark' || o.heroWordmark ? 'hero' : o.footer ? 'footer' : id === 'type page-word' ? 'close' : rng((o.seed ?? 1) + ':wordmark')() < 0.5 ? 'hero' : 'close';
-  return { face: wmFace, over, quiet, big, weight: o.weight || 600 };
+  return { face: wmFace, over, quiet, big, weight: wordmarkWeight(wmFace, Number(o.weight) || 600) };
 }
 
-export function studyLines({ budget, scale, wordmark, name = '<client name>', page = '<kind>', brief = '' } = {}) {
+export function studyLines({ budget, scale, wordmark, name = '<client name>', page = '<kind>', brief = '', heroName = false } = {}) {
   const b = shortBrief(brief);
   return {
     words: 'about ' + budget.target + ' words in main over about ' + budget.screens + ' screens (' + budget.lo + ' to ' + budget.hi + '; 40 a screen, nav and footer not counted; the gate WARNs over ' + budget.warn + '). Cut sentences before sections: pictures carry what words would say.',
-    scale: scale.line + '. Everywhere else the headings keep one size; this is the one place the page jumps.',
-    wordmark: (wordmark.quiet ? 'a quiet move (tracking, a pair, a join or a stack)' : 'one move the letters allow (a join, a stack, a dip, a drawn form or dot when the brief names it)') + ': node <skill>/scripts/type.mjs wordmark --name "' + name + '" --family "' + wordmark.face + '" --weight ' + wordmark.weight + ' --move auto --page ' + page + ' --brief "' + b + '" --out assets/wordmark.svg. In the header at nav size, and once large ' + (wordmark.big === 'footer' ? 'in the footer (data-wordmark="large", as the footer line says)' : 'on the ' + wordmark.big + ' (the full column width)') + '; nowhere else large.' + (wordmark.over ? ' (The dealt display face is on the type kit\'s overused list, so the name is drawn in ' + wordmark.face + '.)' : ''),
+    scale: scale.line + '. Everywhere else the headings keep one size; this is the one place the page jumps: put data-scale-jump on the element that makes it' + ({ 'edge-word': ' (with the type kit class tt-edge)', 'figure-unit': ' (with tt-figure)', 'statement-text': ' (with tt-statement)' }[scale.id] || '') + ', and the gate\'s heading-scale leaves that one element alone.',
+    wordmark: (wordmark.quiet ? 'a quiet move (tracking, a pair, a join or a stack)' : 'one move the letters allow (a join, a stack, a dip, a drawn form or dot when the brief names it)') + ': node <skill>/scripts/type.mjs wordmark --name "' + name + '" --family "' + wordmark.face + '" --weight ' + wordmark.weight + ' --move auto --page ' + page + ' --brief "' + b + '" --out assets/wordmark.svg. ' + (heroName ? 'The hero\'s h1 is the name: drawn large there, once; the header carries the mark, the links and the action, never the name again (the template\'s rule); nowhere else large.' : 'In the header at nav size, and once large ' + (wordmark.big === 'footer' ? 'in the footer (as the footer line says)' : wordmark.big === 'close' ? 'on the close (as the close line says)' : 'on the ' + wordmark.big + ' (the full column width)') + '; nowhere else large.') + (wordmark.over ? ' (The dealt display face is on the type kit\'s overused list, so the name is drawn in ' + wordmark.face + '.)' : ''),
   };
 }
 
