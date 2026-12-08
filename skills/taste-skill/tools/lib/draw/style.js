@@ -32,8 +32,8 @@ export function style(palette){
 }
 
 // the wrapper every drawing leaves in: a name for what it shows, the kind and the one style
-export function wrap({kind,preset,title,w,h,body,st,desc}){
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}" data-draw="${kind}" data-draw-preset="${preset}" data-draw-weights="${Object.values(st.w).join(' ')}" fill="none" stroke-linecap="round" stroke-linejoin="round"><title>${esc(title)}</title>${desc?`<desc>${esc(desc)}</desc>`:''}${body}</svg>`;
+export function wrap({kind,preset,title,w,h,body,st,desc,attrs=''}){
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}" data-draw="${kind}" data-draw-preset="${preset}" data-draw-weights="${Object.values(st.w).join(' ')}" fill="none"${attrs} stroke-linecap="round" stroke-linejoin="round"><title>${esc(title)}</title>${desc?`<desc>${esc(desc)}</desc>`:''}${body}</svg>`;
 }
 
 // a closed polygon with every corner rounded by up to `radius` (per point: [x,y,radius?])

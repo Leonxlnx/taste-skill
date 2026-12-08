@@ -173,66 +173,18 @@ const side={
     {mat:st.hue,round:2,profile:[[32.5,0],[32.5,17]],rings:[[5.5],[11]]}]})},
   can:{title:'A 330 ml drinks can, side view',spec:st=>({height:115,label:[30,88,33],parts:[
     {mat:st.body,round:2,profile:[[26,0,1],[27,3,1],[33,13,3],[33,106,3],[28,115,2]],rings:[[13],[106]]}]})},
-  cup:{title:'A ceramic cup, 90 mm high, side view',spec:st=>({height:90,parts:[
-    {mat:st.pale,round:3,profile:[[42,0,1],[38,62,10],[27,84,6],[29,90,1]],rings:[[84]]},
-    {mat:st.hue,round:1,profile:[[42.6,0,1],[42.2,7,1]]}]})},
   dropper:{title:'A 30 ml dropper bottle, side view',spec:st=>({height:104,label:[52,90,16.5],parts:[
     {mat:st.glass,round:3,profile:[[9,34,0],[9,40,2],[16.5,46,5],[16.5,104,3]]},
     {mat:st.body,round:2,profile:[[10,22],[10,36]],rings:[[26],[29],[32]]},
     {mat:st.hue,round:4,profile:[[5,0,4],[7.5,6,3],[7.5,18,2],[5,22,1]]}]})},
 };
-// a claw hammer and a low trainer: side views drawn from their own outlines, shaded top to bottom (the light is above left)
-function hammer(st,o){
-  const sx=n=>70+n*1.42, sy=n=>150+n*1.42; let out='';
-  const P2=pts=>pts.map(([x,y,c])=>[sx(x),sy(y),c]);
-  out+=`<path d="M${sx(8)} ${sy(196)}Q${sx(180)} ${sy(206)} ${sx(352)} ${sy(196)}Z" fill="${st.cast}" transform="translate(10 0)"/>`;
-  // handle: 300 mm, waisted, a rounded butt
-  const handle=rounded(P2([[30,66,2],[46,66,2],[52,150,20],[54,188,9],[22,188,9],[24,150,20]]));
-  out+=`<clipPath id="hm-h"><path d="${handle}"/></clipPath><path d="${handle}" fill="${st.hue.base}"/><g clip-path="url(#hm-h)"><path d="M${sx(20)} ${sy(60)}H${sx(29)}V${sy(190)}H${sx(20)}Z" fill="${st.hue.light}"/><path d="M${sx(44)} ${sy(60)}H${sx(58)}V${sy(190)}H${sx(44)}Z" fill="${st.hue.dark}"/></g><path d="${handle}" stroke="${st.line}" stroke-width="${st.w.outline}"/>`;
-  for(const y of [140,150,160,170])out+=`<path d="M${sx(26)} ${sy(y)}H${sx(50)}" stroke="${st.hue.deep}" stroke-width="${st.w.hatch}"/>`;
-  // head: the face to the right, the claw sweeping down to the left
-  const m=st.body, head=`M${sx(24)} ${sy(40)}H${sx(62)}L${sx(66)} ${sy(43)}H${sx(76)}V${sy(38)}H${sx(88)}Q${sx(90)} ${sy(38)} ${sx(90)} ${sy(40)}V${sy(66)}Q${sx(90)} ${sy(68)} ${sx(88)} ${sy(68)}H${sx(76)}V${sy(63)}H${sx(66)}L${sx(60)} ${sy(68)}H${sx(22)}Q${sx(4)} ${sy(70)} ${sx(-16)} ${sy(92)}Q${sx(-10)} ${sy(58)} ${sx(24)} ${sy(40)}Z`;
-  out+=`<clipPath id="hm-m"><path d="${head}"/></clipPath><path d="${head}" fill="${m.base}"/><g clip-path="url(#hm-m)"><path d="M${sx(-20)} ${sy(36)}H${sx(92)}V${sy(46)}H${sx(-20)}Z" fill="${m.light}"/><path d="M${sx(-20)} ${sy(59)}H${sx(92)}V${sy(96)}H${sx(-20)}Z" fill="${m.dark}"/><path d="M${sx(84)} ${sy(30)}H${sx(92)}V${sy(70)}H${sx(84)}Z" fill="${m.deep}"/></g><path d="${head}" stroke="${st.line}" stroke-width="${st.w.outline}"/>`;
-  out+=`<path d="M${sx(24)} ${sy(40)}V${sy(68)}M${sx(46)} ${sy(40)}V${sy(68)}M${sx(76)} ${sy(43)}V${sy(63)}" stroke="${st.line}" stroke-width="${st.w.hatch}"/>`;
-  if(o.dims!=='off')out+=dim(st,sx(-16),sy(214),sx(90),sy(214),'106 mm','h')+dim(st,sx(108),sy(38),sx(108),sy(188),'150 mm','v').replace('text-anchor="end"','text-anchor="start"').replace(/x="[\d.]+" y="([\d.]+)" font-family/,`x="${r1(sx(108)+12)}" y="$1" font-family`);
-  return `<g transform="rotate(-90 ${W/2} ${H/2}) translate(${W/2-sx(37)-20} ${H/2-sy(113)})">`+out.replace(/<text[^>]*>[^<]*<\/text>/g,'')+'</g>'+(o.dims!=='off'?dimTextRot(st):'');
-}
-const dimTextRot=st=>text(W/2,H-58,'330 mm overall, head 106 mm',{size:12,fill:st.quiet,anchor:'middle',st});
-function shoe(st,o){
-  const sx=n=>95+n*1.55, sy=n=>120+n*1.55; let out='';
-  const q=(pts)=>pts.map(p=>p.map((v,i)=>i%2?r1(sy(v)):r1(sx(v))));
-  out+=`<path d="M${sx(6)} ${sy(110)}Q${sx(170)} ${sy(122)} ${sx(330)} ${sy(110)}Z" fill="${st.cast}"/><path d="M${sx(-30)} ${sy(110)}H${sx(340)}" stroke="${st.line}" stroke-width="${st.w.part}"/>`;
-  // upper: heel, collar, tongue, vamp, toe
-  const upper=`M${sx(10)} ${sy(88)}C${sx(2)} ${sy(64)} ${sx(4)} ${sy(36)} ${sx(16)} ${sy(18)}C${sx(26)} ${sy(14)} ${sx(34)} ${sy(18)} ${sx(42)} ${sy(28)}C${sx(58)} ${sy(42)} ${sx(78)} ${sy(40)} ${sx(92)} ${sy(22)}L${sx(100)} ${sy(6)}C${sx(108)} ${sy(2)} ${sx(118)} ${sy(6)} ${sx(124)} ${sy(14)}C${sx(160)} ${sy(40)} ${sx(206)} ${sy(56)} ${sx(246)} ${sy(62)}C${sx(272)} ${sy(66)} ${sx(288)} ${sy(76)} ${sx(290)} ${sy(90)}Z`;
-  out+=`<clipPath id="sh-u"><path d="${upper}"/></clipPath><path d="${upper}" fill="${st.pale.base}"/><g clip-path="url(#sh-u)">`;
-  out+=`<path d="M${sx(92)} ${sy(0)}L${sx(128)} ${sy(0)}C${sx(160)} ${sy(30)} ${sx(210)} ${sy(50)} ${sx(250)} ${sy(56)}L${sx(240)} ${sy(66)}C${sx(190)} ${sy(60)} ${sx(140)} ${sy(44)} ${sx(104)} ${sy(24)}Z" fill="${st.pale.light}"/>`;
-  out+=`<path d="M${sx(0)} ${sy(74)}H${sx(300)}V${sy(92)}H${sx(0)}Z" fill="${st.pale.dark}"/>`;
-  // heel counter in the page's colour, toe cap, the stripe
-  out+=`<path d="M${sx(0)} ${sy(92)}V${sy(10)}H${sx(30)}C${sx(40)} ${sy(40)} ${sx(48)} ${sy(64)} ${sx(62)} ${sy(92)}Z" fill="${st.hue.base}"/><path d="M${sx(0)} ${sy(92)}V${sy(60)}H${sx(46)}L${sx(62)} ${sy(92)}Z" fill="${st.hue.dark}"/>`;
-  out+=`<path d="M${sx(236)} ${sy(92)}C${sx(232)} ${sy(78)} ${sx(238)} ${sy(66)} ${sx(250)} ${sy(58)}L${sx(300)} ${sy(58)}V${sy(92)}Z" fill="${st.body.base}"/>`;
-  out+=`<path d="M${sx(96)} ${sy(92)}L${sx(138)} ${sy(42)}L${sx(152)} ${sy(49)}L${sx(122)} ${sy(92)}Z" fill="${st.hue.base}"/>`;
-  out+=`</g><path d="${upper}" stroke="${st.line}" stroke-width="${st.w.outline}"/>`;
-  out+=`<path d="M${sx(30)} ${sy(18)}C${sx(40)} ${sy(44)} ${sx(48)} ${sy(66)} ${sx(62)} ${sy(89)}M${sx(236)} ${sy(89)}C${sx(232)} ${sy(78)} ${sx(238)} ${sy(66)} ${sx(250)} ${sy(62.5)}M${sx(104)} ${sy(24)}C${sx(140)} ${sy(44)} ${sx(190)} ${sy(60)} ${sx(240)} ${sy(66)}M${sx(96)} ${sy(89)}L${sx(138)} ${sy(42)}M${sx(122)} ${sy(89)}L${sx(152)} ${sy(49)}" stroke="${st.line}" stroke-width="${st.w.part}"/>`;
-  // six eyelets and laces across the throat
-  for(let i=0;i<6;i++){const t=i/5, x=112+t*92, y=22+t*36; out+=`<path d="M${r1(sx(x))} ${r1(sy(y))}L${r1(sx(x+15))} ${r1(sy(y-13))}" stroke="${st.line}" stroke-width="${st.w.outline}"/>`;}
-  // sole: midsole with a toe spring, outsole under it
-  const mid=`M${sx(4)} ${sy(88)}H${sx(288)}C${sx(296)} ${sy(88)} ${sx(298)} ${sy(94)} ${sx(294)} ${sy(100)}L${sx(286)} ${sy(104)}H${sx(12)}C${sx(2)} ${sy(104)} ${sx(0)} ${sy(94)} ${sx(4)} ${sy(88)}Z`;
-  out+=`<path d="${mid}" fill="${st.paper}" stroke="${st.line}" stroke-width="${st.w.outline}"/><path d="M${sx(8)} ${sy(104)}H${sx(288)}L${sx(282)} ${sy(110)}H${sx(14)}Z" fill="${st.body.deep}" stroke="${st.line}" stroke-width="${st.w.part}"/>`;
-  out+=`<path d="M${sx(8)} ${sy(96)}H${sx(292)}" stroke="${st.quiet}" stroke-width="${st.w.hatch}"/>`;
-  for(let x=30;x<280;x+=18)out+=`<path d="M${sx(x)} ${sy(104)}V${sy(110)}" stroke="${st.bg}" stroke-width="${st.w.hatch}"/>`;
-  if(o.dims!=='off')out+=dim(st,sx(0),sy(132),sx(296),sy(132),'296 mm, size 44','h');
-  return out;
-}
-
-export const presets=[...Object.keys(iso),...Object.keys(side),'hammer','shoe'];
-export const about='objects in a technical style from real dimensions: axonometric (carton, phone, laptop, chair, table, shelf, house, block, room) or a true side view (bottle, beer, jar, can, cup, dropper, hammer, shoe)';
+export const presets=[...Object.keys(iso),...Object.keys(side)];
+export const about='objects in a technical style from real dimensions: axonometric (carton, phone, laptop, chair, table, shelf, house, block, room) or a true side view (bottle, beer, jar, can, dropper)';
 export function generate(o){
   const st=style(o.palette); st.seed=o.seed??1;
   const preset=o.preset??'bottle'; let body,title;
   if(iso[preset]){const s=stage(st); iso[preset].draw(s,st); body=s.render(W,H,34); title=iso[preset].title;}
   else if(side[preset]){body=turned(st,side[preset].spec(st),{...o,name:o.name??'No. 4'}); title=side[preset].title;}
-  else if(preset==='hammer'){body=hammer(st,o); title='A claw hammer, 330 mm, side view';}
-  else if(preset==='shoe'){body=shoe(st,o); title='A low trainer, side view';}
   else throw Error('Unknown object '+preset);
   return {svg:wrap({kind:'object',preset,title:o.title??title,w:W,h:H,body,st})};
 }
