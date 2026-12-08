@@ -507,7 +507,10 @@ function wpick(items, wf) {
   return items[items.length - 1];
 }
 // a face whose cues (pixel, arcade, cosy ...) are in the brief's words comes up first on an expressive page
-const cueWeight = t => (t.cues || []).some(c => new RegExp('\\b' + c, 'i').test(briefWords)) ? 30 : 1;
+// (both spellings: cosy and cozy, colour and color, grey and gray; r14 Saltmarsh: "cozy" missed the cosy cue, fix-31.
+// The cosy stem takes cosy, cozy, cosier, coziness, never cosmic, cost or costume)
+const spelled = c => String(c).replace(/^co[sz]y?$/i, 'co[sz](?:y|i)').replace(/colou?r/i, 'colou?r').replace(/gr[ae]y/i, 'gr[ae]y').replace(/harbou?r/i, 'harbou?r');
+const cueWeight = t => (t.cues || []).some(c => new RegExp('\\b' + spelled(c), 'i').test(briefWords)) ? 30 : 1;
 const temperWeight = t => !t.tempers || t.tempers.includes(temper) ? 1 : 0.2;
 // a face with character for a hero whose name or headline is the picture (its entry's "face": "character": the
 // wordmarks, the masthead, the giant type, the title page): a serif or a slab, a wide or a condensed face. Never a plain
@@ -900,7 +903,8 @@ function keptFrame(kept) {
   const layout = { nav: kept.nav, footer: kept.footer, close: kept.close, buttons: kept.buttons, mark: kept.mark, grounds: kept.grounds,
     density: kept.density, align: kept.align, pictures: kept.pictures, compositions: kept.compositions || {} };
   console.log(`KEPT from plan.json: palette ${palette.id}, type ${type.id}, hero ${kept.hero}${kept.heroForm ? ' (' + kept.heroForm + ')' : ''}, nav ${kept.nav}, footer ${kept.footer}, close ${kept.close || 'none'}, buttons ${kept.buttons}, mark ${kept.mark}, density ${kept.density}`);
-  return { palette, type, layout };
+  // (the plan's next dealt faces stay the gate's allowed next ones, the faces the library still has)
+  return { palette, type, typeNext: (kept.typeNext || []).filter(id => allTypes.some(t => t.id === id)), layout };
 }
 // the kept moments and scene, as moments.mjs pick would print them (assets/moments/index.json, the scene's meta.json)
 function keptMotion(kept) {
@@ -962,8 +966,8 @@ function dealFrame(h, artPalette = false, heroFace = null) {
     }
   }
   console.log(expressive && !placePage
-    ? `TYPE for ${page}, ${temper} (take the first; all Google Fonts; two expressive faces and one plain pairing as the exit; the display face at its own weight, capitals only in a face drawn for them, on h1 and h2; reading text stays in the text face at 400; references/expressive.md):`
-    : `TYPE for ${page}${placePage && character ? ` (the ${character} hero: a serif)` : placePage && PLACE_GROUP[trade] ? ` (${TRADE_NAME[trade]}: ${GROUPS[PLACE_GROUP[trade]]} first)` : ''} (take the first; all Google Fonts; headlines ${techPage ? '400 or 500' : '400'}, text 400, 500 for buttons and labels; sentence case, sizes come from system.css):`);
+    ? `TYPE for ${page}, ${temper} (take the first, the next only when the first does not fit the hero's size or the words: name why in the report; all Google Fonts; two expressive faces and one plain pairing as the exit; the display face at its own weight, capitals only in a face drawn for them, on h1 and h2; reading text stays in the text face at 400; references/expressive.md):`
+    : `TYPE for ${page}${placePage && character ? ` (the ${character} hero: a serif)` : placePage && PLACE_GROUP[trade] ? ` (${TRADE_NAME[trade]}: ${GROUPS[PLACE_GROUP[trade]]} first)` : ''} (take the first, the next only when the first does not fit the hero's size or the words: name why in the report; all Google Fonts; headlines ${techPage ? '400 or 500' : '400'}, text 400, 500 for buttons and labels; sentence case, sizes come from system.css):`);
   if (character) console.log(`  (the ${character} hero sets the name or the headline as its picture: faces with character only, a serif, a slab, a wide or a condensed face; never a plain grotesque, a neutral sans or a playful face)`);
   for (const t of tys) console.log(describe(t, false));
   if (!tys.length) console.log('  (no pairing matches; drop --axis)');
@@ -973,7 +977,8 @@ function dealFrame(h, artPalette = false, heroFace = null) {
   const self = fileURLToPath(import.meta.url).split(path.sep).join('/');
   if (cmd === 'deal') console.log(`\nthen: node ${/\s/.test(self) ? `"${self}"` : self} css --page ${page} --palette <id> --type <id> --radius soft${expressive ? ' --temper ' + temper : ''} --history ${histFile}${placePage ? '\n  (the client\'s own colours, a painted shopfront or a logo the brief gives, in place of the palette: start.mjs brand)' : ''}`);
   recordIds({ palettes: palette?.id, types: tys[0]?.id });
-  return { palette, type: tys[0], layout };
+  // (the other dealt faces are the rule's next ones: the gate's deal-drift takes one of them, with a WARN, fix-31)
+  return { palette, type: tys[0], typeNext: tys.slice(1).map(t => t.id), layout };
 }
 if (cmd === 'deal') {
   const h = readHistory(histFile);
@@ -1141,7 +1146,7 @@ if (cmd === 'deal') {
   ]);
   // the headline scale and alignment deal.mjs dealt within the template's (deal-1 item 3): printed, recorded, measured
   const { hero, form, book, bookPlace, peekLine, bookLine, scale: heroScale, align: heroAlign, scaleLine, alignLine, files: heroFiles = {} } = dealtHero;
-  const { palette, type, layout } = keep ? keptFrame(keep) : dealFrame(frameHistory, artPalette, hero.face === 'character' ? hero.id : null);
+  const { palette, type, layout, typeNext = [] } = keep ? keptFrame(keep) : dealFrame(frameHistory, artPalette, hero.face === 'character' ? hero.id : null);
   // a kept deal over a section file of another length: the kept grounds, the close's ground kept last
   if (keep && layout.grounds?.bySection?.length !== sections) {
     const was = layout.grounds?.bySection || ['page'];
@@ -1546,7 +1551,7 @@ if (cmd === 'deal') {
   const plan = {
     rhythm, ...(signatureOwn ? { signature: signatureOwn } : {}),
     actionColour, footerWordmark, headline, ...(requestedMascot ? {mascot: placements} : {}), ...(shows ? {shows} : {}),
-    version: '2.5.4', kind: page, pageType, trade: trade || null, temper, temperWhy, sections, palette: artPalette ? "art" : palette.id, type: type.id,
+    version: '2.5.4', kind: page, pageType, trade: trade || null, temper, temperWhy, sections, palette: artPalette ? "art" : palette.id, type: type.id, ...(typeNext.length ? { typeNext } : {}),
     hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroScale, ...(heroAlign ? { heroAlign } : {}), heroPeek: peek, heroBook: book, ...(book && bookPlace ? { bookPlace } : {}), entrance: entrance.id, motionDeal: keep ? keep.motionDeal : MOTION_DEAL, ...(headingReveal ? { headingReveal } : {}), ...(curve ? { curve } : {}), ...(hover ? { hover } : {}), reveals, nav: layout.nav, footer: layout.footer,
     close, buttons: layout.buttons, mark: layout.mark, grounds: layout.grounds, density: layout.density,
     align: gradient?.slot === 'close' && layout.align !== 'left' ? 'centred heads on proof, left on the closing band' : layout.align, pictures: layout.pictures, compositions: comps, own: sections < 6 ? 1 : 2,

@@ -88,6 +88,18 @@ for (let i = 0; i < 8; i++) {
   assert.match(out, /no source, no move/);
 }
 ok('a game with "pixel" in its brief is loud and dealt two expressive faces and a plain exit');
+// r14 Saltmarsh (fix-31 item 7): "cozy" reaches the cosy cue (both spellings are read), and the faces after the first
+// go to plan.json as typeNext, the gate's allowed next face
+{
+  const cos = new Set(types.filter((t) => (t.cues || []).includes('cos')).map((t) => t.id));
+  const firsts = (brief) => Array.from({ length: 8 }, (_, i) => plan(['--page', 'gaming', '--sections', '5', '--brief', brief], 'cue-' + i).p);
+  const cozy = firsts('a cozy tea game'), tidy = firsts('a cosmic tea game');
+  const n = (ps) => ps.filter((p) => cos.has(p.type)).length;
+  assert.ok(n(cozy) >= 7, '"cozy" deals a face with the cosy cue first: ' + cozy.map((p) => p.type));
+  assert.ok(n(tidy) <= 5, 'without the word ("cosmic" is not cosy) the cosy faces do not lead every deal: ' + tidy.map((p) => p.type));
+  for (const p of cozy) assert.ok(Array.isArray(p.typeNext) && p.typeNext.length >= 1 && !p.typeNext.includes(p.type), 'plan.json carries the next dealt faces: ' + JSON.stringify(p.typeNext));
+}
+ok('"cozy" reaches the cosy cue; plan.json names the next dealt faces');
 for (const [brief, expected] of [
   ['Daily habits on iPhone','lively'], ['A running log for Android','lively'], ['Fitness sessions at home','lively'],
   ['A family food diary','lively'], ['A music collection','lively'], ['Travel notes','lively'],

@@ -465,6 +465,20 @@ for (const whole of [false, true]) {
   fs.writeFileSync(path.join(dir,'stub.json'),JSON.stringify({frame:{...frame,buttons:'outline'}}));
   touch(dir,6); gate(dir,[]);
   check(state(dir).found.fails.some(f=>f.check==='deal-drift' && f.where.startsWith('buttons ')),'ribbon dealt, outline built: still a deal-drift',JSON.stringify(state(dir).found.fails));
+  // r14 Saltmarsh (fix-31 item 7): the TYPE line says "take the first, the next only when the first does not fit"; a
+  // page set in the plan's next dealt face (typeNext) is a WARN asking for the reason, any other face still a FAIL
+  const types=JSON.parse(fs.readFileSync(path.join(SKILL,'library/type.json'),'utf8')), sora=types.find(t=>t.id==='sora');
+  fs.writeFileSync(path.join(dot,'plan.json'),JSON.stringify({...plan,typeNext:['press-start','sora']}));
+  fs.writeFileSync(path.join(dir,'stub.json'),JSON.stringify({frame:{...frame,display:sora.display.family,text:sora.text.family}}));
+  touch(dir,7); gate(dir,[]);
+  const nx=state(dir).found;
+  check(!nx.fails.some(f=>f.check==='deal-drift' && f.where.startsWith('type ')) && nx.warns.some(w=>w.check==='deal-drift' && w.where==='type geist' && /sora/.test(w.msg) && /report/.test(w.fix)),'the plan\'s next dealt face (sora for geist) is a WARN that asks for the reason, no FAIL',JSON.stringify(nx));
+  fs.writeFileSync(path.join(dir,'stub.json'),JSON.stringify({frame:{...frame,display:'Archivo',text:'Archivo'}}));
+  touch(dir,8); gate(dir,[]);
+  check(state(dir).found.fails.some(f=>f.check==='deal-drift' && f.where.startsWith('type ')),'a face the plan did not deal (Archivo) is still a deal-drift FAIL with typeNext set',JSON.stringify(state(dir).found.fails));
+  fs.writeFileSync(path.join(dir,'stub.json'),JSON.stringify({frame:{...frame,display:sora.display.family,text:'Archivo'}}));
+  touch(dir,9); gate(dir,[]);
+  check(state(dir).found.fails.some(f=>f.check==='deal-drift' && f.where.startsWith('type ')),'the next face\'s display over another text face is still a FAIL',JSON.stringify(state(dir).found.fails));
 }
 // Use the real copy checker with the stand-in browser. The gate must print
 // all four states, preserve them between runs and check a newly supplied file.
