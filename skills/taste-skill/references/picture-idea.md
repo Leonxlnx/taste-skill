@@ -87,6 +87,8 @@ the type kit's overused list is replaced for the wordmark by one of its listed a
 | scroll-many | an architecture that holds the screen or a pinned 3D track beside another held stage | `scripts/lib/study-measure.mjs` |
 
 A picture is an img, picture, video, canvas, iframe, an svg of 200 x 200 or more, anything with a background image,
-a grounds-kit ground of role picture, a 3D host and a product window. Text boxes, cards and flat colour are not.
+a grounds-kit ground of role picture that paints across its box, a 3D host and a product window. Text boxes, cards,
+flat colour and surfaces (paper, limewash, any repeating texture tile) are not: a photograph beside a paper ground counts
+its own box only.
 Each WARN asks for the reason in the report when the page keeps it. A first screen that stays type-led on purpose (a
 type idea the plan dealt) waives the picture-cover FAIL in `.taste-skill/waivers.json` with that reason.

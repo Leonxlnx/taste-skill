@@ -58,6 +58,14 @@ const dir = fs.mkdtempSync(path.join(tmpBase, 'study-gate-'));
 fs.writeFileSync(path.join(dir, 'flat.html'), flat);
 fs.writeFileSync(path.join(dir, 'full.html'), full);
 fs.writeFileSync(path.join(dir, 'privacy.html'), flat.replace('Glazed in clay', 'Privacy'));
+// a photo beside a paper ground (the grounds kit's surface, painted as a repeating tile): only the photograph's box counts;
+// a full-bleed duotone ground (role picture, painted across its box): the whole box counts
+const tile = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%23efe9df'/%3E%3Ccircle cx='9' cy='13' r='1' fill='%23d9d0c2'/%3E%3C/svg%3E")`;
+const field = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='900'%3E%3Crect width='100%25' height='100%25' fill='%2335506a'/%3E%3Ccircle cx='900' cy='420' r='300' fill='%23c9a86a'/%3E%3C/svg%3E")`;
+fs.writeFileSync(path.join(dir, 'beside.html'), page(`<section class="hero ground" data-ground="paper" style="background-image:${tile};background-size:64px 64px;background-repeat:repeat;display:flex;gap:64px;align-items:center"><div><h1>Glazed in clay</h1><p>${words(14)}</p></div>${pic(620, 560)}</section>`
+  + `<section class="short"><h2>Order</h2><p>${words(20)}</p></section>`));
+fs.writeFileSync(path.join(dir, 'duotone.html'), page(`<section class="hero ground" data-ground="duotone" style="background-image:${field};background-size:100% 100%;background-repeat:no-repeat;color:#fff"><h1>Glazed in clay</h1><p>${words(14)}</p></section>`
+  + `<section class="short"><h2>Order</h2><p>${words(20)}</p></section>`));
 // a full-bleed first screen over a page of text: the fold passes, the page-wide share WARNs
 fs.writeFileSync(path.join(dir, 'foldonly.html'), page(`<section class="hero bleed" style="position:relative">${pic(1440, 900, 'width:100%;height:100vh;object-fit:cover')}<h1 style="position:absolute;left:80px;bottom:120px;color:#fff">Glazed in clay</h1></section>`
   + [1, 2, 3, 4, 5].map((i) => `<section class="short"><h2>Part ${i}</h2><p>${words(12)}</p></section>`).join('') + `<section><h2>Order</h2><p>${words(20)}</p></section>`));
@@ -104,6 +112,11 @@ try {
   const F6 = await run('foldonly.html');
   const pw = F6.find((f) => f.check === 'picture-cover');
   assert(pw && pw.sev === 'WARN' && pw.sel === '(the page)' && /the page wants 35%/.test(pw.msg), 'a full-bleed fold over a page of text WARNs the page-wide share only: ' + JSON.stringify(F6));
+  const foldOf = (F) => { const f = F.find((x) => x.check === 'picture-cover'); return f ? +f.msg.match(/cover (\d+)% of the first screen/)[1] : 100; };
+  const FB = await run('beside.html'), FD = await run('duotone.html');
+  assert(foldOf(FB) >= 20 && foldOf(FB) < 35 && FB.some((f) => f.check === 'picture-cover' && f.sev === 'FAIL'), 'a photo beside a paper ground: only the photograph\'s box counts, so the fold FAILs: ' + JSON.stringify(FB.map((f) => f.msg)));
+  assert(!FD.some((f) => f.check === 'picture-cover' && f.sev === 'FAIL'), 'a full-bleed duotone ground counts whole: ' + JSON.stringify(FD.map((f) => f.msg)));
+  ok(`picture-cover: a photo beside paper counts the photograph alone (${foldOf(FB)}% of the fold, FAIL); a painted duotone ground counts whole (pass)`);
   const F7 = await run('flat.html', 'portfolio');
   assert(F7.some((f) => f.check === 'picture-cover' && f.sev === 'FAIL'), 'a portfolio page is read too');
   ok('picture-cover: the first screen under 35% FAILs (place, product, service, portfolio); a full fold over a text page WARNs the page share');

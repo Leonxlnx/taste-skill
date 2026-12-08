@@ -6,7 +6,8 @@
 //           of the first screen at 1440 under a picture under 35% FAILs (a waiver with its reason, like the others);
 //           the share over all screens under 35% WARNs. A picture is an img, picture,
 //           video, canvas, iframe, an svg of 200 x 200 or more (not in the nav, footer or a button), anything with a
-//           background-image url, a grounds-kit ground of role picture (.ground[data-ground]), a Three.js host
+//           background-image url that is no repeating tile, a grounds-kit ground of role picture that paints across its box (a
+//           surface such as paper or limewash never counts: in a photo-beside hero only the photograph's box does), a Three.js host
 //           ([data-three]) and a product window; text boxes, cards and flat colour are not. The study's strongest
 //           pages keep a median 81% of the screen under a picture and 100% at the fold; round 14 kept 24%.
 //           word-budget (WARN): the words in the page outside the nav, the footer and the site header over the
@@ -38,6 +39,11 @@ export function studyLib(grounds) {
     return r.width > 2 && r.height > 2;
   };
   const sel = (el) => (el.id ? '#' + el.id : el.localName + ([...el.classList].slice(0, 2).map((c) => '.' + c).join('')));
+  // a background picture: a url that is no repeating tile (a texture laid in squares of a few hundred px, the paper and
+  // limewash grain, is flat colour with a tooth, never a picture)
+  const tiled = (c) => { if (!/repeat|round|space/.test(c.backgroundRepeat.replace(/no-repeat/g, ''))) return false; const px = (c.backgroundSize.match(/[\d.]+px/g) || []).map(parseFloat); return px.length > 0 && px.every((v) => v < 600); };
+  const bgPicture = (el) => { const c = getComputedStyle(el); return !!c.backgroundImage && /url\(/.test(c.backgroundImage) && !tiled(c); };
+  const paints = (el) => bgPicture(el) || !!el.querySelector(':scope > canvas, :scope > .gr-canvas, :scope > .gr-layer, .gr-screen');
   // every picture element of the page (outer ones only: a picture inside another picture is not counted twice)
   const pictures = () => {
     const found = new Set();
@@ -45,13 +51,16 @@ export function studyLib(grounds) {
     for (const el of document.querySelectorAll('img, video, canvas, iframe')) add(el);
     // (an svg in a heading is lettering, the drawn wordmark: type, not a picture)
     for (const el of document.querySelectorAll('svg')) if ((!el.parentElement || !el.parentElement.closest('svg')) && !el.closest('h1, h2, h3, .tt-wordmark, [data-wordmark]')) add(el, 40000);
-    for (const el of document.querySelectorAll('.ground[data-ground]')) if (grounds.includes(el.getAttribute('data-ground'))) add(el);
+    // a grounds-kit ground counts whole only when its role is picture and it paints across its box (an image, a shader
+    // canvas, its layers, the product screen); a surface (paper, limewash: role surface) never does, and in a photo-beside
+    // hero on paper only the photograph's own box counts. (data-ground on <html> is system.css's page tone)
+    for (const el of document.querySelectorAll('[data-ground]')) if (el !== document.documentElement && el !== document.body && grounds.includes(el.getAttribute('data-ground')) && paints(el)) add(el);
     for (const el of document.querySelectorAll('[data-three], ' + WINDOW)) add(el);
     let n = 0;
     for (const el of document.body.querySelectorAll('div, section, figure, a, span, header, li, article, main')) {
       if (++n > 8000) break;
-      const bi = getComputedStyle(el).backgroundImage;
-      if (bi && bi !== 'none' && /url\(/.test(bi)) add(el);
+      if (el.hasAttribute('data-ground')) continue;   // read above, by its role
+      if (bgPicture(el)) add(el);
     }
     return [...found].filter((el) => ![...found].some((o) => o !== el && o.contains(el)));
   };
