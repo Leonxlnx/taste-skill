@@ -70,8 +70,8 @@ if (cmd === 'list') {
   const kind = opt('kind');
   const rows = GROUNDS.filter((g) => !kind || g.kinds.includes(kind));
   if (opt('json')) { console.log(JSON.stringify({ grounds: rows, changes: INDEX.changes }, null, 1)); process.exit(0); }
-  for (const g of rows) console.log(`${g.id.padEnd(11)} ${g.family.padEnd(9)} w${g.weight} ${g.webgl ? 'webgl ' : ''}${g.kinds.join(',')}\n            ${g.says}`);
-  console.log('\nchanges between sections: ' + INDEX.changes.map((c) => c.id).join(', '));
+  for (const g of rows) console.log(`${g.id.padEnd(11)} ${g.family.padEnd(9)} ${(g.role || '').padEnd(8)} w${g.weight} ${g.webgl ? 'webgl ' : ''}${g.kinds.join(',')} | ${(g.compositions || []).join(', ')}\n            ${g.says}`);
+  console.log('\ncompositions: ' + (INDEX.compositions || []).map((c) => c.id).join(', ') + '\nchanges between sections: ' + INDEX.changes.map((c) => c.id).join(', '));
   process.exit(0);
 }
 
@@ -94,6 +94,7 @@ function deal({ page, brief, paletteId, photo, mark }) {
     if (pal && g.palette === 'light' && pal.dark) { s -= 2; notes.push('a light ground: on this dark palette it goes on a light band'); }
     if (pal && g.palette === 'dark' && !pal.dark) { s -= 0.5; notes.push('a dark ground: use it with ground-inverse on this light palette'); }
     if (!hits.length && TECH.has(page) && g.family === 'shader') s += 0.6;
+    if (g.role === 'surface') { s -= 0.5; notes.push('a surface: felt on the text side beside a photograph of the client, never the hero picture alone'); }
     scored.push({ g, s, hits, notes });
   }
   // a stable order for equal scores: the brief's own hash
@@ -108,17 +109,17 @@ function deal({ page, brief, paletteId, photo, mark }) {
     out.push(x); fams.add(x.g.family);
   }
   return out.slice(0, 3).map((x) => ({
-    id: x.g.id, name: x.g.name, family: x.g.family, score: +x.s.toFixed(1), webgl: x.g.webgl, where: x.g.where, weight: x.g.weight,
+    id: x.g.id, name: x.g.name, family: x.g.family, role: x.g.role, compositions: x.g.compositions, score: +x.s.toFixed(1), webgl: x.g.webgl, where: x.g.where, weight: x.g.weight,
     why: x.hits.length ? `the brief names ${x.hits.slice(0, 4).map((w) => `"${w}"`).join(', ')}: ${x.g.says}` : `fits a ${page} page: ${x.g.says}`,
     notes: x.notes,
-    use: `<section class="ground" data-ground="${x.g.id}" data-quiet="left">${x.g.needs === 'photo' ? ' (data-src)' : x.g.needs === 'mark' ? ' (data-mark or data-initials)' : ''}`,
+    use: `<section class="ground" data-ground="${x.g.id}" data-quiet="${((INDEX.compositions || []).find((c) => c.id === (x.g.compositions || [])[0]) || {}).quiet || 'left'}">${x.g.needs === 'photo' ? ' (data-src)' : x.g.needs === 'mark' ? ' (data-mark or data-initials)' : ''}`,
   }));
 }
 if (cmd === 'deal') {
   const res = deal({ page: opt('page', 'product'), brief: opt('brief', ''), paletteId: opt('palette') === true ? null : opt('palette'), photo: !!opt('photo'), mark: !!opt('mark') });
   if (opt('json')) { console.log(JSON.stringify(res, null, 1)); process.exit(0); }
   res.forEach((r, i) => {
-    console.log(`${i + 1}. ${r.id} (${r.name}; ${r.family}, weight ${r.weight}${r.webgl ? ', WebGL' : ''})\n   ${r.why}\n   where: ${r.where.join(', ')}; ${r.use}`);
+    console.log(`${i + 1}. ${r.id} (${r.name}; ${r.family}, ${r.role}, weight ${r.weight}${r.webgl ? ', WebGL' : ''})\n   ${r.why}\n   compositions: ${(r.compositions || []).join(', ')}; where: ${r.where.join(', ')}; ${r.use}`);
     for (const n of r.notes) console.log('   note: ' + n);
   });
   console.log('\nOne ground idea a page: pick one, put it where the story needs it (hero, one band or the close); the sections between stay flat.');
@@ -127,19 +128,15 @@ if (cmd === 'deal') {
 
 /* ---------------------------------------------------------------- make and demo */
 const COPY = {
-  paper: ['Letters set by hand, printed on cotton', 'A small press in Leipzig printing cards, invitations and short runs of books.', 'See the papers'],
+  paper: ['Books bound by hand in Leipzig', 'A bindery and small press: cloth spines, gilt titles, short runs for authors and archives.', 'See the work'],
   limewash: ['Rooms with lime on the walls', 'We plaster and limewash old houses with the materials they were built with.', 'Book a visit'],
-  linen: ['Sheets washed soft before they reach you', 'Stonewashed linen bedding, woven in Lithuania, sewn in our workshop.', 'Shop bedding'],
-  stone: ['Worktops cut from one block', 'Travertine and limestone from three quarries, cut and honed in Verona.', 'See the stones'],
   terrazzo: ['Coffee on a terrazzo floor', 'An espresso bar in a 1962 pharmacy, open from seven every morning.', 'Find us'],
   glaze: ['Glazed in clay and ash', 'Wheel-thrown stoneware plates, bowls and cups from our Lisbon studio.', 'Order stoneware'],
-  metal: ['An amplifier milled from one block', 'Forty watts a side, class A, a case of brushed aluminium.', 'Hear it'],
+  metal: ['Espresso machines in brushed steel', 'One group, a lever and a boiler you can service yourself, made in Turin.', 'See the machines'],
   perforated: ['New routes on every wall each week', 'A bouldering hall with 1,200 m² of walls, open daily from ten to eleven.', 'Book a first visit'],
   window: ['Sleep on the dyke', 'A guesthouse near Husum with eleven rooms facing the North Sea or the salt meadows.', 'Book a room'],
   leaves: ['Lunch under the plane trees', 'A garden kitchen in the courtyard of an old printworks, open May to October.', 'Reserve a table'],
-  sky: ['Sleep on the dyke', 'A guesthouse near Husum with eleven rooms facing the North Sea or the salt meadows.', 'Book a room'],
-  sweep: ['Headphones that fold flat', 'Forty hours of battery, a steel band and ear cushions you can replace.', 'Pre-order'],
-  field: ['Payroll for teams in twelve countries', 'Contracts, payslips and taxes in one place, checked by local experts.', 'Start free'],
+  sky: ['The last ferry leaves at nine', 'Crossings to the islands four times a day, and once more on summer evenings.', 'See the timetable'],
   topo: ['Huts above the tree line', 'Seven mountain huts on one trail, booked with one pass.', 'Plan the route'],
   mark: ['Chocolate made in Ghent', 'Bars from five farms, roasted and wrapped in our shop on the Veldstraat.', 'Visit the shop'],
   photo: ['Above the grey sea', 'A walking guide to the steep coast, with huts and ferries on one map.', 'Plan a walk'],
@@ -152,9 +149,13 @@ const COPY = {
 };
 const DARK = new Set(['photo', 'flow', 'bars', 'dots']);
 const PHOTO = { photo: 'm61895696-1200.webp', duotone: 'm62084632-1200.webp', halftone: 'm62084632-1200.webp', dither: 'm61895696-1200.webp' };
+// the photograph beside the text in the photo-beside composition (the client's work, room or product)
+const SIDE = { paper: 'm162973523-1200.webp', limewash: 'm61754292-1200.webp', glaze: 'm61716055-1200.webp', metal: 'm99398570-1200.webp', terrazzo: 'm61713347-1200.webp' };
+const COMPS = (INDEX.compositions || []).map((c) => c.id);
+const compOf = (id, o) => { const g = GROUNDS.find((x) => x.id === id); const c = o.comp && o.comp !== true ? o.comp : (g.compositions || ['full-bleed'])[0]; if (!COMPS.includes(c)) die(`no composition ${c} (${COMPS.join(', ')})`); return c; };
 function snippet(id, o) {
   const g = GROUNDS.find((x) => x.id === id);
-  const attrs = [`class="ground${DARK.has(id) ? ' ground-inverse' : ''}"`, `data-ground="${id}"`, `data-quiet="${o.quiet}"`, `data-seed="${o.seed}"`];
+  const attrs = [`class="ground${DARK.has(id) && !o.darkPalette ? ' ground-inverse' : ''}"`, `data-ground="${id}"`, `data-quiet="${o.quiet}"`, `data-seed="${o.seed}"`];
   if (g.needs === 'photo') attrs.push(`data-src="${o.src || 'photo.webp'}"`);
   if (g.needs === 'mark') attrs.push(o.mark ? `data-mark="${o.mark}"` : 'data-initials="Ve"');
   if (id === 'sky') attrs.push(`data-time="${o.time || 'day'}"`);
@@ -162,9 +163,12 @@ function snippet(id, o) {
 }
 function demoHtml(id, pal, o) {
   const [h1, p, cta] = COPY[id] || ['A ground', 'A short line.', 'Go'];
-  const q = o.quiet;
+  const comp = compOf(id, o);
+  const q = o.quietSet ? o.quiet : (INDEX.compositions.find((c) => c.id === comp) || {}).quiet || 'left';
+  o = { ...o, quiet: q };
   const copySide = o.busy ? (q === 'right' ? 'left' : 'right') : q;
   const align = copySide === 'right' ? 'end' : copySide === 'center' ? 'center' : 'start';
+  const side = comp === 'photo-beside' ? `\n  <figure class="side"><img src="${path.basename(o.side || SIDE[id] || 'm61754292-1200.webp')}" alt=""></figure>` : '';
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ground: ${id}</title>
@@ -176,7 +180,11 @@ function demoHtml(id, pal, o) {
   nav { display: flex; align-items: center; gap: 32px; height: 88px; font-size: 15px; }
   nav b { font-size: 19px; margin-right: auto; letter-spacing: -0.01em; }
   .copy { align-self: center; justify-self: ${align}; max-width: 620px; text-align: ${align === 'center' ? 'center' : 'left'}; padding-bottom: 60px; }
-  h1 { font-size: 76px; line-height: 1.02; letter-spacing: -0.025em; font-weight: 500; margin: 0 0 24px; }
+  h1 { font-size: ${comp === 'statement' ? 92 : 76}px; line-height: 1.02; letter-spacing: -0.025em; font-weight: 500; margin: 0 0 24px; }
+  .copy { max-width: ${comp === 'statement' ? 860 : comp === 'photo-beside' ? 560 : 620}px; position: relative; z-index: 1; }
+  .side { position: absolute; right: 0; top: 88px; bottom: 0; width: 46%; margin: 0; z-index: 0; }
+  .side img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero { --font-display: Georgia, "Times New Roman", serif; }
   .copy p { font-size: 19px; line-height: 1.5; color: var(--muted); margin: 0 0 32px; max-width: 30em; ${align === 'center' ? 'margin-inline: auto;' : ''} }
   .btn { display: inline-block; background: var(--ink); color: var(--bg); padding: 15px 24px; border-radius: 6px; font-size: 16px; text-decoration: none; }
   .calm { padding: 120px 80px; min-height: 420px; }
@@ -186,9 +194,9 @@ function demoHtml(id, pal, o) {
 <link rel="stylesheet" href="grounds.css">
 <script src="grounds.js" defer></script>
 </head><body>
-${snippet(id, { ...o, src: o.src ? path.basename(o.src) : PHOTO[id] }).replace('class="ground', 'class="hero ground')}
+${snippet(id, { ...o, darkPalette: pal.dark, src: o.src ? path.basename(o.src) : PHOTO[id] }).replace('class="ground', 'class="hero ground')}
   <nav><b>Verde</b><span>Work</span><span>About</span><span>Visit</span></nav>
-  <div class="copy"><h1>${h1}</h1><p>${p}</p><a class="btn" href="#">${cta}</a></div>
+  <div class="copy"><h1>${h1}</h1><p>${p}</p><a class="btn" href="#">${cta}</a></div>${side}
 </section>
 <section class="calm"><h2>The sections between stay calm</h2><p>One ground idea a page, where the story needs it. This section is the page's flat ground.</p></section>
 </body></html>
@@ -202,12 +210,13 @@ function writeKit(dir, pal) {
 }
 function photoFor(id, o, dir) {
   const g = GROUNDS.find((x) => x.id === id);
+  if (compOf(id, o) === 'photo-beside') { const f = path.join(SKILL, 'assets', 'photos', 'img', path.basename(o.side || SIDE[id] || 'm61754292-1200.webp')); if (fs.existsSync(f)) copyFile(f, path.join(dir, path.basename(f))); }
   if (g.needs !== 'photo') return;
   const src = o.src && o.src !== true ? path.resolve(o.src) : path.join(SKILL, 'assets', 'photos', 'img', PHOTO[id]);
   if (!fs.existsSync(src)) die(`no photograph at ${src}`);
   copyFile(src, path.join(dir, path.basename(src)));
 }
-const commonOpts = () => ({ quiet: String(opt('quiet', 'left')), seed: +opt('seed', 3), src: opt('src'), mark: opt('mark') === true ? null : opt('mark'), time: opt('time'), busy: !!opt('busy') });
+const commonOpts = () => ({ quiet: String(opt('quiet', 'left')), quietSet: opt('quiet') !== undefined, comp: opt('comp'), side: opt('side') === true ? null : opt('side'), seed: +opt('seed', 3), src: opt('src'), mark: opt('mark') === true ? null : opt('mark'), time: opt('time'), busy: !!opt('busy') });
 if (cmd === 'make' || cmd === 'demo') {
   const id = pos(1), out = opt('out');
   if (!id) die(`${cmd} needs a ground id (list shows them)`);
@@ -344,13 +353,17 @@ function analyse(img, info, opts = {}) {
     else if (spread > 14) add('WARN', 'busy', `${name} sits on a lively part of the ground (lightness spread ${spread.toFixed(0)})`);
     t.low = +low.toFixed(2); t.spread = +spread.toFixed(1);
   }
-  // 2. seams and 3. banding, per ground box
+  // 2. seams and 3. banding, per ground box; pictures that sit on the ground (img, video, a canvas of its own) are
+  // left out of both scans
+  const mask = new Uint8Array(img.w * img.h);
+  for (const m of info.media || []) for (let y = Math.max(0, Math.floor(m.y)); y < Math.min(img.h, Math.ceil(m.y + m.h)); y++) mask.fill(1, y * img.w + Math.max(0, Math.floor(m.x)), y * img.w + Math.min(img.w, Math.ceil(m.x + m.w)));
+  const free = (x, y) => !mask[y * img.w + x];
   for (const g of info.grounds) {
     const x0 = Math.max(0, Math.round(g.x)), x1 = Math.min(img.w, Math.round(g.x + g.w)), y0 = Math.max(0, Math.round(g.y)), y1 = Math.min(img.h, Math.round(g.y + g.h));
     if (x1 - x0 < 64 || y1 - y0 < 64) continue;
     if (g.tile) {
-      const colDiff = (x) => { let s = 0, n = 0; for (let y = y0; y < y1; y += 2) { const a = px(x, y), b = px(x - 1, y); s += Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]); n++; } return s / n; };
-      const rowDiff = (y) => { let s = 0, n = 0; for (let x = x0; x < x1; x += 2) { const a = px(x, y), b = px(x, y - 1); s += Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]); n++; } return s / n; };
+      const colDiff = (x) => { let s = 0, n = 0; for (let y = y0; y < y1; y += 2) { if (!free(x, y) || !free(x - 1, y)) continue; const a = px(x, y), b = px(x - 1, y); s += Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]); n++; } return n ? s / n : 0; };
+      const rowDiff = (y) => { let s = 0, n = 0; for (let x = x0; x < x1; x += 2) { if (!free(x, y) || !free(x, y - 1)) continue; const a = px(x, y), b = px(x, y - 1); s += Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]); n++; } return n ? s / n : 0; };
       const all = [], seams = [];
       for (let x = x0 + 2; x < x1; x += 3) all.push(colDiff(x));
       all.sort((a, b) => a - b);
@@ -366,6 +379,7 @@ function analyse(img, info, opts = {}) {
       let run = 1, prevRun = 0, prevVal = get(0), last = prevVal;
       for (let i = 1; i < n; i++) {
         const v = get(i);
+        if (v < 0) { run = 1; prevRun = 0; last = -1; continue; }   // a picture on the ground: the run breaks
         if (v === last) { run++; continue; }
         const d = Math.abs(v - last);
         if (prevRun >= 24 && run >= 24 && d >= 1 && d <= 3) steps++;
@@ -374,8 +388,8 @@ function analyse(img, info, opts = {}) {
       }
       void prevVal;
     };
-    for (let y = y0 + 4; y < y1; y += 16) { lines++; scan((i) => px(x0 + i, y)[1], x1 - x0); }
-    for (let x = x0 + 4; x < x1; x += 16) { lines++; scan((i) => px(x, y0 + i)[1], y1 - y0); }
+    for (let y = y0 + 4; y < y1; y += 16) { lines++; scan((i) => (free(x0 + i, y) ? px(x0 + i, y)[1] : -1), x1 - x0); }
+    for (let x = x0 + 4; x < x1; x += 16) { lines++; scan((i) => (free(x, y0 + i) ? px(x, y0 + i)[1] : -1), y1 - y0); }
     if (steps >= 8 && steps / lines > 0.15) add('FAIL', 'banding', `${g.id}: ${steps} flat steps of one to three levels (a gradient without a dither)`);
   }
   for (const l of info.logs || []) add('FAIL', 'console', l);
@@ -408,7 +422,8 @@ const COLLECT = `(() => {
     const tile = m && /repeat/.test(cs.backgroundRepeat) && !/no-repeat/.test(cs.backgroundRepeat) ? +m[1] : 0;
     grounds.push({ id: el.dataset.ground, x: b.left + scrollX, y: b.top + scrollY, w: b.width, h: b.height, tile, painted: +el.dataset.painted || 0 });
   }
-  return { texts, grounds, height: Math.min(6000, document.documentElement.scrollHeight) };
+  const media = [...document.querySelectorAll('img, video, picture, canvas:not(.gr-canvas), iframe')].map((el) => { const b = el.getBoundingClientRect(); return { x: b.left + scrollX, y: b.top + scrollY, w: b.width, h: b.height }; }).filter((m) => m.w > 8 && m.h > 8);
+  return { texts, grounds, media, height: Math.min(6000, document.documentElement.scrollHeight) };
 })()`;
 const HIDE = `(() => { const s = document.createElement('style'); s.id = 'gr-hide'; s.textContent = '*, *::before, *::after { color: transparent !important; text-shadow: none !important; -webkit-text-stroke: 0 !important; caret-color: transparent !important; } ::placeholder { color: transparent !important; }'; document.head.append(s); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); })()`;
 function ownBytes(page) {

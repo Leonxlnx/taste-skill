@@ -11,18 +11,16 @@
 
 /* the tones each ground mixes from (all from the page's palette) */
 .ground { --gr-a: var(--bg); --gr-b: var(--surface); --gr-c: var(--accent); --gr-ink: var(--ink); }
-[data-ground="limewash"], [data-ground="stone"] { --gr-b: color-mix(in oklab, var(--surface), var(--ink) 7%); }
-[data-ground="linen"] { --gr-b: color-mix(in oklab, var(--surface) 80%, var(--accent)); }
-[data-ground="glaze"] { --gr-b: color-mix(in oklab, var(--bg) 78%, var(--accent)); }
+[data-ground="limewash"] { --gr-b: color-mix(in oklab, var(--surface), var(--ink) 9%); }
+[data-ground="glaze"] { --gr-b: color-mix(in oklab, var(--bg) 42%, var(--accent)); }
+[data-ground="terrazzo"] { --gr-b: color-mix(in oklab, var(--surface) 70%, var(--muted)); }
 [data-ground="metal"] { --gr-a: color-mix(in oklab, var(--surface) 85%, var(--muted)); }
 [data-ground="perforated"] { --gr-a: var(--surface); }
 [data-ground="sky"] { --gr-b: color-mix(in oklab, var(--accent) 55%, var(--bg)); }
-[data-ground="field"] { --gr-b: color-mix(in oklab, var(--accent) 60%, var(--bg)); }
-[data-ground="sweep"] { --gr-a: var(--surface); }
-[data-ground="mark"] { --gr-b: color-mix(in oklab, var(--bg) 93%, var(--ink)); }
+[data-ground="mark"] { --gr-b: var(--accent); }
 [data-ground="duotone"] { --gr-b: color-mix(in oklab, var(--bg) 60%, var(--accent)); }
 [data-ground="photo"] { --gr-ink: var(--p-inv-bg, #111); }
-[data-ground="flow"], [data-ground="bars"], [data-ground="dots"] { --gr-b: color-mix(in oklab, var(--accent) 55%, var(--bg)); --gr-c: var(--ink); }
+[data-ground="flow"], [data-ground="bars"], [data-ground="dots"] { --gr-b: color-mix(in oklab, var(--accent) 85%, var(--bg)); --gr-c: var(--ink); }
 
 /* leaf shadows: two layers, the near one sways a little when motion is welcome */
 [data-ground="leaves"] > .gr-layer { mix-blend-mode: multiply; transform-origin: 70% 0; }

@@ -160,87 +160,69 @@
     }
     return { cv, size: 512 };
   };
-  // limewash or plaster: brushed clouds between two near tones, mottling and grain
+  // limewash or plaster: brushed clouds between the base and a darker wash, laid on in broad strokes, mottling and
+  // grain; the wash reads from across the room (a real tonal range), the strokes stay soft so text can sit on it
   T.limewash = (k) => {
-    const S = Math.round(640 * Math.min(k.dpr, 1.25)), n = noise2(k.seed), n2 = noise2(k.seed + 5), r = rng(k.seed + 3);
-    const ra = ramp([[0, k.a], [0.55, mix(k.a, k.b, 0.55)], [1, k.b]], 256);
+    const S = Math.round(720 * Math.min(k.dpr, 1.25)), n = noise2(k.seed), n2 = noise2(k.seed + 5), r = rng(k.seed + 3);
+    const ra = ramp([[0, mix(k.a, [1, 1, 1], 0.18)], [0.5, k.a], [0.8, mix(k.a, k.b, 0.5)], [1, mix(k.a, k.b, 0.8)]], 256);
     return {
       cv: pixels(canvas(S, S), (x, y, o) => {
         const u = x / S, v = y / S;
         const wx = tileFbm(n2, u, v, 2, 2, 2), wy = tileFbm(n2, u + 0.37, v + 0.71, 2, 2, 2);
-        let t = tileFbm(n, u + wx * 0.1, v + wy * 0.1, 2, 2, 4, 0.5) + n2(u * 12, v * 12, 12) * 0.1;
-        t = Math.min(1, Math.max(0, 0.5 + t * 1.1));
-        t = t * t * (3 - 2 * t) * 0.55;
-        const i = Math.min(255, Math.max(0, Math.round(t * 255))) * 3, g = (r() - 0.5) * 0.01;
+        // the brush: clouds pulled along a diagonal stroke direction
+        let t = tileFbm(n, u + wx * 0.16 + v * 0, v + wy * 0.16, 3, 3, 4, 0.52) * 1.25 + n2(u * 16, v * 16, 16) * 0.08;
+        t = Math.min(1, Math.max(0, 0.5 + t * 0.95));
+        t = t * t * (3 - 2 * t);
+        const i = Math.min(255, Math.max(0, Math.round(t * 255))) * 3, g = (r() - 0.5) * 0.012;
         o[0] = ra[i] + g; o[1] = ra[i + 1] + g; o[2] = ra[i + 2] + g;
       }),
-      size: 640,
+      size: 720,
     };
-  };
-  // linen: a plain weave, threads 3 px apart, slubs along each thread, unevenness across the cloth
-  T.linen = (k) => {
-    const P = 3, N = 128, S = P * N, n = noise2(k.seed), r = rng(k.seed + 17);
-    const warp = Array.from({ length: N }, () => (r() - 0.5) * 0.05), weft = Array.from({ length: N }, () => (r() - 0.5) * 0.05);
-    const dA = slope(k.a), ca = k.a, cb = k.b;
-    return {
-      cv: pixels(canvas(S, S), (x, y, o) => {
-        const cx = Math.floor(x / P), cy = Math.floor(y / P), fx = (x % P + 0.5) / P, fy = (y % P + 0.5) / P;
-        const top = (cx + cy) & 1;              // which thread is on top at this crossing
-        const prof = top ? Math.sin(fx * Math.PI) : Math.sin(fy * Math.PI);
-        const slub = top ? warp[cx] + n(cx * 0.5, y / S * 8, 64, 8) * 0.035 : weft[cy] + n(x / S * 8, cy * 0.5 + 40, 8, 64) * 0.035;
-        const m = Math.min(1, Math.max(0, 0.5 + tileFbm(n, x / S, y / S, 2, 2, 2) * 0.6)) * 0.35;
-        const dl = (prof - 0.62) * 0.05 + slub * 0.6 + (top ? 0.004 : -0.004);
-        o[0] = ca[0] + (cb[0] - ca[0]) * m + dA[0] * dl; o[1] = ca[1] + (cb[1] - ca[1]) * m + dA[1] * dl; o[2] = ca[2] + (cb[2] - ca[2]) * m + dA[2] * dl;
-      }),
-      size: S,
-    };
-  };
-  // honed stone (travertine): bedding bands, small elongated pores with a lit lower lip, grain
-  T.stone = (k) => {
-    const S = Math.round(768 * Math.min(k.dpr, 1.25)), n = noise2(k.seed), r = rng(k.seed + 23);
-    const ra = ramp([[0, mix(k.a, k.b, 0.0)], [0.5, mix(k.a, k.b, 0.45)], [1, k.b]], 256);
-    const cv = pixels(canvas(S, S), (x, y, o) => {
-      const u = x / S, v = y / S;
-      const bed = tileFbm(n, u, v, 1, 16, 4, 0.6) * 0.8 + tileFbm(n, u, v, 2, 2, 3) * 0.3;
-      let t = Math.min(1, Math.max(0, 0.5 + bed * 0.9)) * 0.6;
-      const i = Math.round(t * 255) * 3, g = (r() - 0.5) * 0.014;
-      o[0] = ra[i] + g; o[1] = ra[i + 1] + g; o[2] = ra[i + 2] + g;
-    });
-    const ctx = cv.getContext('2d'), pore = css(mix(k.b, k.ink, 0.22), 0.4), lip = css(mix(k.a, [1, 1, 1], 0.5), 0.3);
-    for (let i = 0; i < 70; i++) {
-      const x = r() * S, y = r() * S, w = (1.2 + r() ** 2.5 * 7) * k.dpr, h = (0.5 + r() * 1.1) * k.dpr;
-      wrapDraw(ctx, S, (c) => {
-        c.fillStyle = pore; c.beginPath(); c.ellipse(x, y, w, h, (r() - 0.5) * 0.08, 0, Math.PI * 2); c.fill();
-        c.fillStyle = lip; c.beginPath(); c.ellipse(x, y + h * 0.9, w * 0.8, h * 0.35, 0, 0, Math.PI * 2); c.fill();
-      });
-    }
-    return { cv, size: S / Math.min(k.dpr, 1.25) };
   };
 
   /* ------------------------------------------------------------ full-box grounds */
   const F = {};
-  // speckled stoneware glaze: the glaze pools deeper in broad soft runs and breaks thin over ridges, iron speckles of
-  // many sizes bleed a halo into it, one soft gloss; fewer speckles where the text sits
+  // stoneware glaze, close up: the glaze (--gr-b) runs down the pot in long drips, pools dark in the runs and breaks
+  // thin and light over the ridges; it stops in a dripping line above the raw clay foot (the client's material at full
+  // size); iron speckles bleed a halo; where the text sits the glaze is thin and even
   F.glaze = (k) => {
     const { W, H } = k, n = noise2(k.seed), r = rng(k.seed + 31), q = k.quiet;
-    const A = k.a, D = mix(k.a, k.b, 1), Tn = mix(k.a, [1, 1, 1], 0.35), dA = slope(k.a);
+    const dark = lum(k.a) < 0.2;
+    const G = k.b, P = mix(k.b, dark ? [0, 0, 0] : k.ink, 0.32), Bk = mix(k.b, k.a, 0.62), thin = mix(k.b, k.a, 0.7);
+    const clay = mix(k.a, mix(k.muted, k.accent, 0.4), dark ? 0.35 : 0.42), dC = slope(clay);
+    // the glaze line: where it ends, with drips of different length
+    const drips = new Float32Array(W);
+    for (let x = 0; x < W; x++) drips[x] = 0.84 + n(x / W * 5, 3.1, 256) * 0.03 + n(x / W * 31, 7.3, 256) * 0.006;
+    for (let d = 0; d < Math.round(W / (110 * k.dpr)); d++) {
+      const cx = r() * W, w = (8 + r() * 22) * k.dpr, len = 0.01 + r() ** 2 * 0.045;
+      for (let x = Math.max(0, Math.floor(cx - w)); x < Math.min(W, cx + w); x++) { const f = 1 - ((x - cx) / w) ** 2; drips[x] = Math.max(drips[x], drips[x] + len * Math.sqrt(Math.max(0, f))); }
+    }
     const cv = pixels(canvas(W, H), (x, y, o) => {
-      const u = x / W, v = y / H;
-      const wv = n(u * 1.4 + 5, v * 1.4, 256) * 0.35;
-      let p = 0.5 + n(u * 1.8 + wv, v * 2.6 - wv, 256) * 0.7 + n(u * 6, v * 9, 256) * 0.12;
+      const u = x / W, v = y / H, calm = q(u, v);
+      const wv = n(u * 2 + 5, v * 0.8, 256) * 0.9 + n(u * 0.7, v * 2.2 + 3, 256) * 0.6;
+      // runs: noise stretched downward, so the glaze reads as poured
+      let p = 0.5 + n(u * 4.5 + wv, v * 1.6, 256) * 0.62 + n(u * 18, v * 3, 256) * 0.14 + n(u * 1.5, v * 1.5 + 9, 256) * 0.25;
       p = Math.min(1, Math.max(0, p));
-      const pool = Math.max(0, p - 0.45) * 1.3, brk = Math.max(0, 0.3 - p) * 1.2;
-      const gloss = Math.exp(-((((u - 0.7) * 1.6) - (v - 0.25) * 0.8) ** 2) * 9) * 0.016;
-      for (let c = 0; c < 3; c++) o[c] = A[c] + (D[c] - A[c]) * pool + (Tn[c] - A[c]) * brk + dA[c] * gloss;
+      const pool = Math.max(0, p - 0.5) * 1.3 * (0.25 + 0.75 * calm), brk = Math.max(0, 0.42 - p) * 1.8 * (0.25 + 0.75 * calm);
+      const edge = drips[x], inGlaze = v < edge;
+      if (inGlaze) {
+        const lip = Math.max(0, 1 - (edge - v) / 0.012) * 0.6 * (0.3 + 0.7 * calm);     // the glaze gathers at its edge
+        for (let c = 0; c < 3; c++) {
+          const base = thin[c] + (G[c] - thin[c]) * (0.3 + 0.7 * calm);
+          o[c] = base + (P[c] - base) * Math.min(1, pool + lip) + (Bk[c] - base) * brk;
+        }
+      } else put(o, clay, dC, n(u * 40, v * 40, 256) * 0.02 + (r() - 0.5) * 0.03);
+      const gloss = Math.exp(-((((u - 0.72) * 2.4) + (v - 0.3) * 0.4) ** 2) * 6) * 0.06 * calm * (inGlaze ? 1 : 0);
+      for (let c = 0; c < 3; c++) o[c] = o[c] + (1 - o[c]) * gloss;
     });
-    const ctx = cv.getContext('2d'), iron = mix(mix(k.ink, k.accent, 0.3), k.a, 0.12), halo = mix(k.a, mix(k.ink, k.accent, 0.5), 0.18);
-    const count = Math.round((W * H) / (1500 * k.dpr * k.dpr));
+    const ctx = cv.getContext('2d'), iron = mix(mix(dark ? [0, 0, 0] : k.ink, k.accent, 0.25), k.b, 0.15), halo = mix(k.b, iron, 0.35);
+    const count = Math.round((W * H) / (4200 * k.dpr * k.dpr));
     for (let i = 0; i < count; i++) {
       const x = r() * W, y = r() * H, calm = q(x / W, y / H);
-      if (r() > 0.3 + 0.7 * calm) continue;
-      const s = (0.4 + r() ** 4 * 3.2) * k.dpr;
-      if (s > 1.1 * k.dpr) { const g = ctx.createRadialGradient(x, y, 0, x, y, s * 3.2); g.addColorStop(0, css(halo, 0.5)); g.addColorStop(1, css(halo, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, s * 3.2, 0, Math.PI * 2); ctx.fill(); }
-      ctx.fillStyle = css(iron, 0.5 + r() * 0.4); ctx.beginPath(); ctx.ellipse(x, y, s, s * (0.7 + r() * 0.3), r() * 3, 0, Math.PI * 2); ctx.fill();
+      if (r() > 0.08 + 0.92 * calm) continue;
+      const s = (0.5 + r() ** 4 * 3.6) * k.dpr;
+      if (s > 1.2 * k.dpr) { const g = ctx.createRadialGradient(x, y, 0, x, y, s * 3.4); g.addColorStop(0, css(halo, 0.55)); g.addColorStop(1, css(halo, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, s * 3.4, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillStyle = css(iron, 0.55 + r() * 0.4); ctx.beginPath(); ctx.ellipse(x, y, s, s * (0.7 + r() * 0.3), r() * 3, 0, Math.PI * 2); ctx.fill();
     }
     return cv;
   };
@@ -261,7 +243,7 @@
   // perforated sheet (a speaker grille, a pegboard, the bolt grid of a climbing wall): round holes on a pitch,
   // the inner wall lit from above; the text side has no holes, cut on whole cells
   F.perforated = (k) => {
-    const { W, H, dpr } = k, P = 26 * dpr, R = 4.6 * dpr, q = k.quiet;
+    const { W, H, dpr } = k, P = 30 * dpr, R = 6.4 * dpr, q = k.quiet;
     const base = canvas(W, H), ctx = base.getContext('2d');
     ctx.fillStyle = css(k.a); ctx.fillRect(0, 0, W, H);
     const hole = css(mix(k.a, k.ink, 0.62)), wall = css(mix(k.a, k.ink, 0.25)), lip = css(mix(k.a, [1, 1, 1], 0.45), 0.6);
@@ -276,35 +258,47 @@
   };
   // light falling through a window onto a wall: a tall window of two by three panes thrown down and sideways by a
   // low sun, crisp at the sill and softer at the top (the penumbra grows with distance), the wall in shade around it
+  // built like the leaves: the shadow of a real window (frame, two casements, glazing bars, a sash rail) thrown across
+  // a plastered wall by a low sun through parallel rays (an affine skew), sharp at the sill end and softer the further
+  // the light travels; warm in the light, cool in the shade, the plaster's clouds show more where the light rakes it
   F.window = (k) => {
-    const W = Math.round(k.W), H = Math.round(k.H), n = noise2(k.seed), r = rng(k.seed + 51), sc = W / 1440;
-    const right = k.quietSide !== 'right';
-    const sharpPanes = canvas(W, H);
-    const mk = (blur) => {
-      const c = canvas(W, H), m = c.getContext('2d');
-      m.filter = `blur(${blur * sc}px)`; m.drawImage(sharpPanes, 0, 0);
-      return m.getImageData(0, 0, W, H).data;
-    };
-    {
-      const m = sharpPanes.getContext('2d'); m.fillStyle = '#fff';
-      const x0 = (right ? 0.6 : 0.12) * W, y0 = 0.2 * H, pw = 0.105 * W, ph = 0.2 * H, bar = 0.011 * W, lean = (right ? 1 : -1) * 0.34;
-      for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) {
-        const x = x0 + i * (pw + bar), y = y0 + j * (ph + bar);
-        const sk = (yy) => (yy - y0) * lean;
-        m.beginPath(); m.moveTo(x + sk(y), y); m.lineTo(x + pw + sk(y), y); m.lineTo(x + pw + sk(y + ph), y + ph); m.lineTo(x + sk(y + ph), y + ph); m.closePath(); m.fill();
+    const s = 0.5, W = Math.round(k.W * s), H = Math.round(k.H * s), n = noise2(k.seed), r = rng(k.seed + 51), sc = W / 720;
+    const fromRight = k.quietSide !== 'right', dark = lum(k.a) < 0.2;
+    const shape = canvas(W, H), m = shape.getContext('2d');
+    // the opening in window units (0..1 across, 0..1 down), drawn through the sun's skew onto the wall
+    const pw = 0.3 * W, ph = 0.8 * H, lean = (fromRight ? -0.3 : 0.3), x0 = fromRight ? 0.52 * W + ph * 0.3 : 0.18 * W, y0 = 0.13 * H;
+    m.setTransform(pw, 0, lean * ph, ph, x0, y0);
+    m.fillStyle = '#fff';
+    const fr = 0.035, mull = 0.05, bar = 0.016, rail = 0.62, cols = 2, rowsTop = 1, rowsBot = 2;
+    const paneW = (1 - 2 * fr - mull) / 2;
+    for (let c = 0; c < 2; c++) {
+      const cx = fr + c * (paneW + mull);
+      // the upper light (above the rail) and the lower sash, each split by glazing bars
+      const parts = [[fr, rail - bar * 1.6, rowsTop], [rail + bar * 1.6, 1 - fr, rowsBot]];
+      for (const [ya, yb, rows] of parts) {
+        const rh = (yb - ya - bar * (rows - 1)) / rows, cw = (paneW - bar * (cols - 1)) / cols;
+        for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) m.fillRect(cx + i * (cw + bar), ya + j * (rh + bar), cw, rh);
       }
     }
-    const sharp = mk(2.5), soft = mk(14);
-    const shade = mix(k.a, k.ink, 0.075), lit = mix(mix(k.a, [1, 1, 1], 0.6), mix(k.accent, [1, 0.85, 0.6], 0.5), 0.05);
-    const dS = slope(shade);
+    m.setTransform(1, 0, 0, 1, 0, 0);
+    const blurred = (px) => { const c = canvas(W, H), x = c.getContext('2d'); x.filter = `blur(${px * sc}px)`; x.drawImage(shape, 0, 0); return x.getImageData(0, 0, W, H).data; };
+    const sharp = blurred(1.1), soft = blurred(9), wide = blurred(40);
+    const warm = mix([1, 0.9, 0.74], k.accent, 0.08), cool = [0.62, 0.68, 0.8];
+    const shade = dark ? mix(k.a, cool, 0.05) : mix(mix(k.a, k.ink, 0.17), cool, 0.04);
+    const lit = dark ? mix(k.a, warm, 0.42) : mix(mix(k.a, [1, 1, 1], 0.55), warm, 0.32);
+    const bloom = mix(shade, lit, 0.22), dS = slope(shade), litTop = mix(lit, mix(lit, shade, 0.25), 1);
     return pixels(canvas(W, H), (x, y, o) => {
-      const v = y / H, mixT = Math.min(1, Math.max(0, (0.85 - v) / 0.6));
-      const i = (y * W + x) * 4, L = (sharp[i] * (1 - mixT) + soft[i] * mixT) / 255, t = L * L * (3 - 2 * L);
-      const wall = n(x / W * 4, y / H * 3, 256) * 0.006 + (r() - 0.5) * 0.004;
-      const bounce = Math.exp(-(((x / W) - (right ? 0.72 : 0.28)) ** 2) * 2.2 - ((v - 0.6) ** 2) * 2) * 0.018;
-      const inPatch = 0.75 + 0.25 * Math.min(1, Math.max(0, (v - 0.2) / 0.7));   // brighter toward the sill
-      const f = t * 0.6 * inPatch;
-      for (let c = 0; c < 3; c++) o[c] = shade[c] + (lit[c] - shade[c]) * f + dS[c] * (wall + bounce);
+      const u = x / W, v = y / H, i = (y * W + x) * 4;
+      // distance from the sill: the light at the bottom of the patch travelled least
+      const far = Math.min(1, Math.max(0, (0.93 - v) / 0.8));
+      const L = (sharp[i] * (1 - far) + soft[i] * far) / 255, t = L * L * (3 - 2 * L), B = wide[i] / 255;
+      const fall = 1 - far * 0.15;
+      const wall = tileFbm(n, u, v, 5, 3, 4, 0.55) * 0.028 * (0.35 + 0.9 * t) + (r() - 0.5) * 0.01;
+      for (let c = 0; c < 3; c++) {
+        const b = shade[c] + (bloom[c] - shade[c]) * B;           // the room lit a little around the patch
+        const l = lit[c] + (litTop[c] - lit[c]) * far;             // warm and full at the sill, cooler and dimmer far away
+        o[c] = b + (l - b) * t * fall + dS[c] * wall;
+      }
     });
   };
   // leaf shadows on a sunlit wall: branches reach in from the free side; the far layer is large and soft, the near one
@@ -337,80 +331,108 @@
     const oc = out.getContext('2d'); oc.filter = `blur(${blur}px)`; oc.drawImage(cv, 0, 0);
     return out;
   };
-  // sky by time of day: zenith to horizon in the page's tones, the colour drains near the horizon
+  // sky by time of day over the sea: zenith to horizon in the page's tones (the colour drains toward the horizon), a
+  // low horizon with the sea under it (darker with depth, a bright band where it reflects the sky near the horizon,
+  // long flat swell lines), a far headland in haze on the free side; data-horizon moves the horizon (default 0.76)
   F.sky = (k) => {
-    const s = 1, W = Math.round(k.W * s), H = Math.round(k.H * s), t = k.el.dataset.time || 'day';
-    const { a, b, ink, accent } = k;
+    const s = 1, W = Math.round(k.W * s), H = Math.round(k.H * s), t = k.el.dataset.time || 'day', n = noise2(k.seed);
+    const { a, b, ink, accent } = k, hz = +(k.el.dataset.horizon || 0.76);
     const stops = t === 'night' ? [[0, mix(ink, accent, 0.12)], [0.7, mix(ink, accent, 0.28)], [1, mix(mix(ink, accent, 0.4), a, 0.18)]]
-      : t === 'dusk' ? [[0, mix(ink, accent, 0.45)], [0.55, mix(accent, a, 0.35)], [0.88, mix(accent, a, 0.62)], [1, mix(a, accent, 0.18)]]
-        : t === 'dawn' ? [[0, mix(b, a, 0.25)], [0.6, mix(a, accent, 0.12)], [1, mix(a, accent, 0.3)]]
-          : [[0, b], [0.62, mix(b, a, 0.55)], [1, a]];
-    const ra = ramp(stops, 1024);
+      : t === 'dusk' ? [[0, mix(ink, accent, 0.5)], [0.5, mix(accent, a, 0.3)], [0.86, mix(accent, a, 0.6)], [1, mix(a, [1, 0.92, 0.8], 0.4)]]
+        : t === 'dawn' ? [[0, mix(b, a, 0.15)], [0.6, mix(a, accent, 0.16)], [1, mix(a, accent, 0.34)]]
+          : [[0, mix(b, ink, 0.12)], [0.55, b], [0.92, mix(b, a, 0.7)], [1, mix(a, [1, 1, 1], 0.4)]];
+    const ra = ramp(stops, 1024), atHz = [ra[1023 * 3], ra[1023 * 3 + 1], ra[1023 * 3 + 2]];
+    const sea = mix(mix(stops[0][1], ink, 0.35), accent, 0.1), seaFar = mix(atHz, sea, 0.55), land = mix(mix(atHz, ink, 0.3), sea, 0.4);
+    const fromRight = k.quietSide !== 'right', ridge = new Float32Array(W);
+    for (let x = 0; x < W; x++) { const u = x / W, f = fromRight ? (u - 0.55) / 0.45 : (0.45 - u) / 0.45; ridge[x] = f <= 0 ? 0 : Math.min(1, f * 3) * (0.035 + n(u * 6, 1.7, 256) * 0.012 + n(u * 22, 4.2, 256) * 0.004) * (1 - f * 0.4); }
     return pixels(canvas(W, H), (x, y, o) => {
       const v = y / H, u = x / W;
-      let tt = 1 - Math.exp(-3.2 * v); tt /= 1 - Math.exp(-3.2);
-      tt = Math.min(1, Math.max(0, tt + (u - 0.5) * 0.04));
-      const i = Math.round(tt * 1023) * 3; o[0] = ra[i]; o[1] = ra[i + 1]; o[2] = ra[i + 2];
+      if (v < hz - ridge[x]) {
+        let tt = 1 - Math.exp(-3 * v / hz); tt /= 1 - Math.exp(-3);
+        tt = Math.min(1, Math.max(0, tt + (u - 0.5) * 0.04));
+        const i = Math.round(tt * 1023) * 3; o[0] = ra[i]; o[1] = ra[i + 1]; o[2] = ra[i + 2];
+      } else if (v < hz) { for (let c = 0; c < 3; c++) o[c] = land[c]; }
+      else {
+        const d = (v - hz) / (1 - hz), glint = Math.exp(-d * 9) * 0.55;
+        const swell = n(u * 3, d * d * 90 + d * 30, 256) * 0.5 + n(u * 14, d * 160, 256) * 0.5;
+        const line = Math.max(0, swell) * 0.18 * (1 - d * 0.5);
+        for (let c = 0; c < 3; c++) { const base = seaFar[c] + (sea[c] - seaFar[c]) * Math.min(1, d * 1.6); o[c] = base + (atHz[c] - base) * Math.min(1, glint + line); }
+      }
     });
   };
-  // a colour field in two brand tones: one long soft transition along a gently bent line, no blobs
-  F.field = (k) => {
-    const s = 1, W = Math.round(k.W * s), H = Math.round(k.H * s), r = rng(k.seed + 71), ph = r() * 6.28;
+  // the still of the shader grounds (before they start and when WebGL fails): one long soft transition between the
+  // two tones along a gently bent line
+  function still(k) {
+    const W = Math.round(k.W * 0.5), H = Math.round(k.H * 0.5), r = rng(k.seed + 71), ph = r() * 6.28;
     const ra = ramp([[0, k.a], [0.5, mix(k.a, k.b, 0.5)], [1, k.b]], 1024);
     const toB = k.quietSide === 'right' ? -1 : 1;
     return pixels(canvas(W, H), (x, y, o) => {
       const u = x / W, v = y / H;
-      let d = (toB > 0 ? u : 1 - u) * 0.8 + v * 0.35 + Math.sin(v * 2.4 + ph) * 0.06;
+      const d = (toB > 0 ? u : 1 - u) * 0.8 + (1 - v) * 0.35 + Math.sin(v * 2.4 + ph) * 0.06;
       let t = Math.min(1, Math.max(0, (d - 0.38) / 0.62)); t = t * t * (3 - 2 * t);
       const i = Math.round(t * 1023) * 3; o[0] = ra[i]; o[1] = ra[i + 1]; o[2] = ra[i + 2];
     });
-  };
-  // a studio sweep (the paper backdrop that curves into the floor): one key light high on one side, the cove
-  // darker, the floor lit in front of the object
-  F.sweep = (k) => {
-    const s = 1, W = Math.round(k.W * s), H = Math.round(k.H * s);
-    const dA = slope(k.a), hx = k.quietSide === 'right' ? 0.35 : 0.62;
-    return pixels(canvas(W, H), (x, y, o) => {
-      const u = x / W, v = y / H;
-      const key = Math.exp(-(((u - hx) / 0.42) ** 2 + ((v - 0.18) / 0.7) ** 2)) * 0.07;
-      const cove = -Math.exp(-(((v - 0.7) / 0.09) ** 2)) * 0.022;
-      const pool = v > 0.7 ? Math.exp(-(((u - hx) / 0.3) ** 2 + ((v - 0.84) / 0.12) ** 2)) * 0.035 : 0;
-      const vig = -((u - 0.5) ** 2) * 0.06 - Math.max(0, v - 0.9) * 0.08;
-      put(o, k.a, dA, -0.035 + key + cove + pool + vig);
-    });
-  };
-  // terrazzo: a dense pour of chips in three palette tones set in a tinted matrix; where the text sits the chips are
-  // small and close to the matrix tone, so the floor stays one surface and the words stay quiet
+  }
+  // terrazzo: marble chips of three sizes, angular, densely packed in a binder (--gr-b), in four or five tones of the
+  // palette (dark, the accent, a mid, a light), large ones first; a polished floor, so one faint sheen. Where the text
+  // sits the chips stay but their tones close in on the binder (a tone-on-tone pour), so the floor stays one surface
   F.terrazzo = (k) => {
     const { W, H, dpr } = k, r = rng(k.seed + 81), q = k.quiet, n = noise2(k.seed);
-    const dA = slope(k.a);
-    const cv = pixels(canvas(W, H), (x, y, o) => put(o, k.a, dA, n(x / W * 5, y / H * 4, 256) * 0.006 + (r() - 0.5) * 0.02));
+    const dark = lum(k.a) < 0.2, binder = k.b, dB = slope(binder);
+    const cv = pixels(canvas(W, H), (x, y, o) => put(o, binder, dB, n(x / W * 6, y / H * 4, 256) * 0.012 + (r() - 0.5) * 0.035));
     const ctx = cv.getContext('2d');
-    const tones = [mix(k.a, k.ink, 0.3), mix(k.a, k.accent, 0.55), mix(k.a, k.muted, 0.28), mix(k.a, [1, 1, 1], 0.55), mix(k.a, k.b, 0.8)];
-    const count = Math.round((W * H) / (150 * dpr * dpr));
-    for (let i = 0; i < count; i++) {
+    const tones = [
+      [mix(binder, dark ? [0, 0, 0] : k.ink, 0.72), 0.24],
+      [k.accent, 0.22],
+      [mix(binder, k.accent, 0.45), 0.18],
+      [mix(binder, k.muted, 0.55), 0.14],
+      [mix(binder, [1, 1, 1], dark ? 0.35 : 0.7), 0.22],
+    ];
+    const pick = () => { let x = r(); for (const [c, p] of tones) { if ((x -= p) <= 0) return c; } return tones[0][0]; };
+    const A = (W * H) / (dpr * dpr);
+    const chip = (R, elong) => {
       const x = r() * W, y = r() * H, calm = q(x / W, y / H);
-      const big = r() < 0.04, R = (big ? 7 + r() * 9 : 1.4 + r() ** 1.8 * 5) * dpr, sides = 5 + Math.floor(r() * 3), rot = r() * 6.28;
-      const c = mix(tones[Math.floor(r() ** 1.2 * tones.length)], k.a, (1 - calm) * 0.72);
+      if (R > 4 * dpr && r() > calm * 1.4) R *= 0.35;             // under the text the pour is finer
+      const c = mix(pick(), binder, (1 - calm) * 0.93), sides = 4 + Math.floor(r() * 4), rot = r() * 6.28;
       ctx.fillStyle = css(c); ctx.beginPath();
-      for (let j = 0; j < sides; j++) { const a = rot + (j / sides) * 6.28 + (r() - 0.5) * 0.7, rr = R * (0.5 + r() * 0.55); ctx[j ? 'lineTo' : 'moveTo'](x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+      for (let j = 0; j < sides; j++) {
+        const a = (j / sides) * 6.28 + (r() - 0.5) * (5 / sides), rr = R * (0.6 + r() * 0.45);
+        const px = Math.cos(a) * rr, py = Math.sin(a) * rr * elong;
+        ctx[j ? 'lineTo' : 'moveTo'](x + px * Math.cos(rot) - py * Math.sin(rot), y + px * Math.sin(rot) + py * Math.cos(rot));
+      }
       ctx.closePath(); ctx.fill();
-    }
+      // a faint facet: chips are broken stone, one side catches the polish
+      if (R > 5 * dpr) { ctx.fillStyle = css(mix(c, [1, 1, 1], 0.5), 0.12); ctx.beginPath(); ctx.ellipse(x - R * 0.15, y - R * 0.15, R * 0.4, R * 0.25 * elong, rot, 0, 6.28); ctx.fill(); }
+    };
+    // large, medium and small chips: coverage of about 20%, 26% and 16% of the floor
+    for (let i = 0, N = Math.round(A * 0.2 / (Math.PI * 21 * 21)); i < N; i++) chip((14 + r() * 16) * dpr, 0.55 + r() * 0.45);
+    for (let i = 0, N = Math.round(A * 0.26 / (Math.PI * 8 * 8)); i < N; i++) chip((5 + r() * 6) * dpr, 0.6 + r() * 0.4);
+    for (let i = 0, N = Math.round(A * 0.16 / (Math.PI * 2.6 * 2.6)); i < N; i++) chip((1.4 + r() * 2.4) * dpr, 0.6 + r() * 0.4);
+    // the polish: one broad soft sheen from the free side
+    const fromRight = k.quietSide !== 'right', g = ctx.createLinearGradient(fromRight ? W : 0, 0, fromRight ? W * 0.3 : W * 0.7, H);
+    g.addColorStop(0, 'rgba(255,255,255,0.10)'); g.addColorStop(0.5, 'rgba(255,255,255,0.03)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     return cv;
   };
-  // a topographic map: contour lines from a seeded height field, every fifth line heavier, calm under text
+  // a topographic map of the place: contour lines from a seeded height field (every fifth an index line in the
+  // accent), a faint layer tint between them (the higher, the lighter) so the terrain reads from across the room;
+  // calm under the text
   F.topo = (k) => {
-    const { W, H, dpr } = k, n = noise2(k.seed), q = k.quiet, G = 5 * dpr;
+    const { W, H, dpr } = k, n = noise2(k.seed), q = k.quiet, G = 6 * dpr, dark = lum(k.a) < 0.2;
     const cv = canvas(W, H), ctx = cv.getContext('2d');
-    ctx.fillStyle = css(k.a); ctx.fillRect(0, 0, W, H);
     const cols = Math.ceil(W / G) + 1, rows = Math.ceil(H / G) + 1, h = new Float32Array(cols * rows);
-    const sc = 1 / (520 * dpr);
+    const sc = 1 / (560 * dpr);
     for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
       const x = i * G * sc, y = j * G * sc;
       const wx = n(x * 0.7 + 9, y * 0.7, 256) * 0.6;
       h[j * cols + i] = n(x + wx, y, 256) + 0.5 * n(x * 2.1, y * 2.1 + 4, 256) + 0.22 * n(x * 4.3 + 7, y * 4.3, 256);
     }
-    const step = 0.075, line = mix(k.a, k.ink, 1);
+    // layer tint between the lines, the higher the lighter, drawn at the grid's size and scaled up
+    const tint = canvas(cols, rows), tc = tint.getContext('2d'), td = tc.createImageData(cols, rows), step = 0.075;
+    const lo = mix(k.a, dark ? [0, 0, 0] : k.ink, 0.1), hi = mix(k.a, dark ? k.ink : [1, 1, 1], dark ? 0.06 : 0.35);
+    for (let i = 0; i < cols * rows; i++) { const band = Math.floor((h[i] + 1.6) / step) * step - 1.6, t = Math.min(1, Math.max(0, (band + 0.9) / 1.8)); const c = mix(lo, hi, t); td.data[i * 4] = c[0] * 255; td.data[i * 4 + 1] = c[1] * 255; td.data[i * 4 + 2] = c[2] * 255; td.data[i * 4 + 3] = 255; }
+    tc.putImageData(td, 0, 0); ctx.drawImage(tint, 0, 0, cols * G, rows * G);
+    const line = k.ink, idxLine = mix(k.accent, line, 0.2);
     ctx.lineJoin = ctx.lineCap = 'round';
     for (let lv = -1.6, idx = 0; lv < 1.6; lv += step, idx++) {
       const index = idx % 5 === 0;
@@ -424,36 +446,32 @@
         const segs = { 1: [[3, 0]], 2: [[0, 1]], 3: [[3, 1]], 4: [[1, 2]], 5: [[3, 0], [1, 2]], 6: [[0, 2]], 7: [[3, 2]], 8: [[2, 3]], 9: [[0, 2]], 10: [[0, 1], [2, 3]], 11: [[1, 2]], 12: [[1, 3]], 13: [[0, 1]], 14: [[0, 3]] }[cs];
         for (const [p1, p2] of segs) { ctx.moveTo(e[p1][0], e[p1][1]); ctx.lineTo(e[p2][0], e[p2][1]); }
       }
-      ctx.strokeStyle = css(line, index ? 0.2 : 0.11); ctx.lineWidth = (index ? 1.25 : 0.75) * dpr; ctx.stroke();
+      ctx.strokeStyle = index ? css(idxLine, 0.62) : css(line, 0.3); ctx.lineWidth = (index ? 1.6 : 0.9) * dpr; ctx.stroke();
     }
     // calm the text side: paint the ground back over it with a soft mask
     const m = canvas(W, H), mc = m.getContext('2d'), md = mc.createImageData(W, H);
-    for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) { const t = 1 - q(x / W, y / H); md.data[i] = k.a[0] * 255; md.data[i + 1] = k.a[1] * 255; md.data[i + 2] = k.a[2] * 255; md.data[i + 3] = t * 0.82 * 255; }
+    for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) { const t = 1 - q(x / W, y / H); md.data[i] = k.a[0] * 255; md.data[i + 1] = k.a[1] * 255; md.data[i + 2] = k.a[2] * 255; md.data[i + 3] = t * 0.9 * 255; }
     mc.putImageData(md, 0, 0); ctx.drawImage(m, 0, 0);
     return cv;
   };
-  // a pattern made from the brand mark: tone on tone, whole marks only, none where the text sits; or one big crop
+  // the brand mark as one big crop: the mark (data-mark, a path in a 100 x 100 box) or the initials (data-initials)
+  // set larger than the screen in the second tone (--gr-b, the accent by default), bleeding off the free side and the
+  // bottom; the text side stays the plain ground. A pattern of repeated marks reads as wallpaper: the kit has none.
   F.mark = (k) => {
-    const { W, H, dpr, el } = k, q = k.quiet;
+    const { W, H, el } = k;
     const cv = canvas(W, H), ctx = cv.getContext('2d');
     ctx.fillStyle = css(k.a); ctx.fillRect(0, 0, W, H);
-    const tone2 = mix(k.a, k.b, 1), d = el.dataset.mark, initials = (el.dataset.initials || '').slice(0, 3);
-    const draw = (x, y, size, rot = 0) => {
-      ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
-      if (d) { const p = new Path2D(d); ctx.scale(size / 100, size / 100); ctx.translate(-50, -50); ctx.fill(p); }
-      else { ctx.font = `600 ${size}px ${getComputedStyle(el).getPropertyValue('--font-display') || 'serif'}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(initials || '·', 0, 0); }
-      ctx.restore();
-    };
-    ctx.fillStyle = css(tone2);
-    if ((el.dataset.layout || 'grid') === 'crop') {
-      const size = H * 1.35, right = k.quietSide !== 'right';
-      draw(right ? W - size * 0.28 : size * 0.28, H * 0.55, size);
+    const d = el.dataset.mark, initials = (el.dataset.initials || '').slice(0, 3) || '·', right = k.quietSide !== 'right';
+    ctx.fillStyle = css(k.b);
+    if (d) {
+      const size = H * 1.35, x = right ? W * 0.56 : W * 0.44 - size, y = H * 0.16;
+      ctx.save(); ctx.translate(x, y); ctx.scale(size / 100, size / 100); ctx.fill(new Path2D(d)); ctx.restore();
     } else {
-      const S = 64 * dpr, gap = S * 2.1;
-      for (let row = 0, y = gap / 2; y < H + gap; y += gap * 0.5, row++) for (let x = (row % 2 ? gap / 2 : 0) + gap / 4; x < W + gap; x += gap) {
-        if (q(x / W, y / H) < 0.7) continue;
-        draw(x, y, S);
-      }
+      const fam = (getComputedStyle(el).getPropertyValue('--font-display') || '').trim() || 'Georgia, serif';
+      const size = H * 1.3; ctx.font = `700 ${size}px ${fam}`;
+      const w = ctx.measureText(initials).width;
+      ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+      ctx.fillText(initials, right ? W * 0.56 : W * 0.44 - w, H * 1.12);
     }
     return cv;
   };
@@ -472,7 +490,8 @@
   F.photo = async (k) => {
     const s = 1, W = Math.round(k.W * s), H = Math.round(k.H * s), img = await loadImage(k.el.dataset.src);
     const cv = cover(img, W, H, k.el), ctx = cv.getContext('2d'), id = ctx.getImageData(0, 0, W, H), d = id.data;
-    const sh = k.ink, q = k.quiet;
+    // the scrim is the palette's dark when the text is light (and its light when the text is dark)
+    const q = k.quiet, sh = [k.ink, k.a].sort((x, y) => (lum(k.textInk) > 0.4 ? lum(x) - lum(y) : lum(y) - lum(x)))[0];
     for (let i = 0; i < d.length; i += 4) {
       const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255, l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
       const t = (1 - l) ** 2 * 0.28, sat = 0.86;
@@ -548,21 +567,21 @@
     'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}' +
     'float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}' +
     // quiet: 0 where text sits (Q: 0 left, 1 right, 2 center), smooth
-    'float qz(vec2 u){if(Q<.5)return smoothstep(.36,.64,u.x);if(Q<1.5)return smoothstep(.64,.36,u.x);return smoothstep(.12,.34,length((u-.5)*vec2(1.,1.4)));}' +
+    'float qz(vec2 u){float n=smoothstep(.975,.86,u.y);if(Q<.5)return n*smoothstep(.36,.64,u.x);if(Q<1.5)return n*smoothstep(.64,.36,u.x);return n*smoothstep(.2,.46,length((u-.5)*vec2(1.,1.5)));}' +
     'vec3 dz(vec3 c){return c+(h(gl_FragCoord.xy+fract(t))-.5)/255.;}';
   const FS = {
     // slow ink in water: a twice-warped field between the ground and the second tone, a thin lit edge
     flow: HEAD + 'void main(){vec2 u=gl_FragCoord.xy/R;vec2 p=u*vec2(R.x/R.y,1.)*1.6+S;float tt=t*.035;' +
       'vec2 q=vec2(fb(p+tt),fb(p+vec2(5.2,1.3)-tt));vec2 r=vec2(fb(p+2.4*q+vec2(1.7,9.2)+tt*.7),fb(p+2.4*q+vec2(8.3,2.8)));float f=fb(p+2.2*r);' +
-      'float m=smoothstep(.35,.85,f)*(.25+.75*qz(u));vec3 c=mix(A,B,m*.9);c=mix(c,C,smoothstep(.02,0.,abs(f-.62))*.18*qz(u));gl_FragColor=vec4(dz(c),1.);}',
+      'float m=smoothstep(.3,.7,f)*(.2+.8*qz(u));vec3 c=mix(A,B,m);c=mix(c,C,smoothstep(.025,0.,abs(f-.6))*.4*qz(u));gl_FragColor=vec4(dz(c),1.);}',
     // light through slats: soft vertical bars of the second tone drifting at three depths, lit from the top
     bars: HEAD + 'float bar(float x,float w){return smoothstep(w,0.,abs(fract(x)-.5));}void main(){vec2 u=gl_FragCoord.xy/R;float tt=t*.02;' +
-      'float b=bar(u.x*3.+tt+S,.22)*.55+bar(u.x*5.3-tt*1.3+S*2.,.16)*.35+bar(u.x*8.1+tt*1.9,.1)*.2;' +
-      'float fall=pow(u.y,1.4);float m=b*fall*(.3+.7*qz(u));vec3 c=mix(A,B,m);c=mix(c,C,b*fall*fall*.12*qz(u));gl_FragColor=vec4(dz(c),1.);}',
+      'float b=bar(u.x*3.+tt+S,.22)*.85+bar(u.x*5.3-tt*1.3+S*2.,.16)*.5+bar(u.x*8.1+tt*1.9,.1)*.3;' +
+      'float fall=pow(u.y,.85);float m=min(1.,b*fall*(.15+.85*qz(u)));vec3 c=mix(A,B,m);c=mix(c,C,min(1.,b*fall*fall)*.3*qz(u));gl_FragColor=vec4(dz(c),1.);}',
     // a dot matrix whose dots swell with a slow wave field (data moving through a grid)
     dots: HEAD + 'void main(){vec2 u=gl_FragCoord.xy/R;float cell=14.*min(1.5,R.x/1440.+.5);vec2 g=gl_FragCoord.xy/cell;vec2 id=floor(g),f=fract(g)-.5;' +
-      'vec2 cu=(id+.5)*cell/R;float w=fb(cu*vec2(R.x/R.y,1.)*2.2+vec2(t*.04,-t*.025)+S);float rad=.06+.36*smoothstep(.4,.8,w)*qz(cu);' +
-      'float px=1./cell;float d=smoothstep(rad+px,rad-px,length(f));vec3 c=mix(A,mix(B,C,smoothstep(.7,.9,w)*.4),d*(.35+.65*qz(cu)));gl_FragColor=vec4(dz(c),1.);}',
+      'vec2 cu=(id+.5)*cell/R;float w=fb(cu*vec2(R.x/R.y,1.)*2.2+vec2(t*.04,-t*.025)+S);float rad=.07+.38*smoothstep(.35,.75,w)*qz(cu);' +
+      'float px=1./cell;float d=smoothstep(rad+px,rad-px,length(f));vec3 c=mix(A,mix(B,C,smoothstep(.7,.9,w)*.4),d*(.45+.55*qz(cu)));gl_FragColor=vec4(dz(c),1.);}',
   };
   function shader(k) {
     const el = k.el, cv = document.createElement('canvas');
@@ -625,7 +644,7 @@
   }
 
   /* ------------------------------------------------------------ paint */
-  const TILE = new Set(['paper', 'limewash', 'linen', 'stone']);
+  const TILE = new Set(['paper', 'limewash']);
   const SHADER = new Set(['flow', 'bars', 'dots']);
   async function paint(el) {
     const id = el.dataset.ground;
@@ -647,8 +666,8 @@
     try {
       if (SHADER.has(id)) {
         // the still first (also the fallback), then the shader over it
-        const still = F.field({ ...k, a: k.a, b: mix(k.a, k.b, 0.6) });
-        el.style.backgroundImage = `url(${await toUrl(still)})`; el.style.backgroundSize = '100% 100%';
+        const cvStill = still({ ...k, a: k.a, b: mix(k.a, k.b, 0.6) });
+        el.style.backgroundImage = `url(${await toUrl(cvStill)})`; el.style.backgroundSize = '100% 100%';
         if (!el.querySelector(':scope > .gr-canvas')) shader(k);
       } else if (TILE.has(id)) {
         const { cv, size } = T[id](k);
