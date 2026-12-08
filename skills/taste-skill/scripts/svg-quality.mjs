@@ -6,6 +6,7 @@
 //   page-hands         WARN  the page's drawings use more than four stroke widths between them
 //   blob               FAIL  a drawing of at most five shapes that is closed curves only: an outline of nothing
 //   jitter             WARN  a path of many tiny straight steps (a wobbly line instead of a drawn curve)
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 
