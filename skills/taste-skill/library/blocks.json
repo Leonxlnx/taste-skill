@@ -1,13 +1,13 @@
 {
  "note": "The small building blocks the skill ships, one line each, for an own idea (idea-check.mjs, library.mjs blocks). Written by scripts/blocks-index.mjs from the files themselves; never edit by hand, run it again after a section, attribute, part or example is added.",
- "count": 562,
+ "count": 570,
  "types": {
   "section": 337,
   "recipe": 42,
   "scene": 40,
   "moment": 18,
   "part": 16,
-  "attribute": 39,
+  "attribute": 47,
   "own": 54,
   "tool": 16
  },
@@ -13072,7 +13072,7 @@
   {
    "id": "attr:data-enter=rise",
    "type": "attribute",
-   "does": "The picture settles from 1.07 as it fades in (a product window slides up 72px into place).",
+   "does": "The picture settles from 1.05 as it fades in (a product window slides up 40px into place).",
    "keywords": [
     "reveal",
     "photo",
@@ -13129,7 +13129,7 @@
   {
    "id": "attr:data-enter=settle",
    "type": "attribute",
-   "does": "The picture ([data-enter-media]) settles from 1.08 as it fades in over 1200ms, the largest move.",
+   "does": "The picture ([data-enter-media]) settles from 1.06 as it fades in over 1000ms, the largest move.",
    "keywords": [
     "reveal",
     "photo",
@@ -13157,7 +13157,7 @@
   {
    "id": "attr:data-enter=aperture",
    "type": "attribute",
-   "does": "The picture opens from a rounded window in its middle out past its edges while it settles from 1.08.",
+   "does": "The picture opens from a rounded window in its middle out past its edges while it settles from 1.05.",
    "keywords": [
     "photo",
     "ui",
@@ -13185,7 +13185,7 @@
   {
    "id": "attr:data-enter=unveil",
    "type": "attribute",
-   "does": "The picture is uncovered from its lower edge up while it settles from 1.08.",
+   "does": "The picture is uncovered from its lower edge up while it settles from 1.05.",
    "keywords": [
     "mask",
     "lines",
@@ -13214,7 +13214,7 @@
   {
    "id": "attr:data-enter=product-at-work",
    "type": "attribute",
-   "does": "The window slides up 72px into place as the headline rises, and two to four parts marked data-enter-step inside the window land one after another once it stands.",
+   "does": "The window slides up 40px into place as the headline rises, and two to four parts marked data-enter-step inside the window land one after another once it stands.",
    "keywords": [
     "ui",
     "product",
@@ -13918,23 +13918,232 @@
   {
    "id": "attr:data-scroll=marquee",
    "type": "attribute",
-   "does": "The row drifts sideways (data-speed, 48px a second) and stops under the pointer.",
+   "does": "The row drifts sideways, one screen in 25s (display type over 4vw: 40s.",
    "keywords": [
     "horizontal",
     "marquee",
     "hover",
+    "ui",
     "block",
     "holding",
     "data",
     "track",
     "drift",
     "sideway",
+    "screen",
+    "display",
     "speed",
-    "second",
-    "stop",
-    "pointer"
+    "second"
    ],
    "where": "data-scroll=\"marquee\" on a block holding [data-marquee-track]",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-scroll=drift",
+   "type": "attribute",
+   "does": "The picture moves 5% of its height inside its frame as the frame crosses the screen (scaled 1.06, no edge shows).",
+   "keywords": [
+    "scale",
+    "photo",
+    "ui",
+    "drift",
+    "picture",
+    "frame",
+    "height",
+    "aspect",
+    "ratio",
+    "holding",
+    "move",
+    "inside",
+    "cross"
+   ],
+   "where": "data-scroll=\"drift\" on a picture frame with its own height or aspect-ratio, holding one picture",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-scroll=settle",
+   "type": "attribute",
+   "does": "It comes up its last 32px into place while it enters the lower half.",
+   "keywords": [
+    "settle",
+    "display",
+    "heading",
+    "come",
+    "place",
+    "enter",
+    "lower",
+    "half",
+    "fade"
+   ],
+   "where": "data-scroll=\"settle\" on a display heading",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-scroll=draw",
+   "type": "attribute",
+   "does": "The strokes draw as it enters, done at the middle of the screen: a route, a signature, a chart line.",
+   "keywords": [
+    "map",
+    "chart",
+    "ui",
+    "inline",
+    "whose",
+    "stroke",
+    "carry",
+    "pathlength",
+    "enter",
+    "middle",
+    "screen",
+    "route",
+    "signature"
+   ],
+   "where": "data-scroll=\"draw\" on an inline svg whose strokes to draw carry pathLength=\"1\"",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:class-m-roll",
+   "type": "attribute",
+   "does": "Its label rolls up and a copy comes in from below, 400ms (the copy is hidden from screen readers).",
+   "keywords": [
+    "ui",
+    "roll",
+    "button",
+    "word",
+    "label",
+    "copy",
+    "come",
+    "hidden",
+    "screen",
+    "reader"
+   ],
+   "where": ".m-roll on a button or nav word",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:class-m-fill",
+   "type": "attribute",
+   "does": "It fills with ink from its lower edge, 300ms, and empties upward.",
+   "keywords": [
+    "fill",
+    "outlined",
+    "button",
+    "pill",
+    "lower",
+    "edge",
+    "empty",
+    "upward"
+   ],
+   "where": ".m-fill on an outlined button or pill",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:class-m-nudge",
+   "type": "attribute",
+   "does": "The arrow moves 4px its way.",
+   "keywords": [
+    "nudge",
+    "text",
+    "link",
+    "arrow",
+    "move",
+    "button",
+    "stand"
+   ],
+   "where": ".m-nudge on a text link or card link with an .m-arrow",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:class-m-rows",
+   "type": "attribute",
+   "does": "The row pointed at keeps its ink, the others drop to 45%, 250ms.",
+   "keywords": [
+    "row",
+    "list",
+    "table",
+    "body",
+    "index",
+    "pointed",
+    "other",
+    "drop"
+   ],
+   "where": ".m-rows on a list, table body or index",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-cursor=View",
+   "type": "attribute",
+   "does": "A small label naming the action follows the pointer over the frame.",
+   "keywords": [
+    "hover",
+    "photo",
+    "data",
+    "cursor",
+    "view",
+    "picture",
+    "film",
+    "frame",
+    "playful",
+    "label",
+    "naming",
+    "action"
+   ],
+   "where": "data-cursor=\"View\" on a picture or film frame, on a playful page only",
    "fits": [
     "software",
     "gaming",
