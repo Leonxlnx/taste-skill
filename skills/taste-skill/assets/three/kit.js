@@ -351,8 +351,13 @@ export function mount(el, piece, options = {}) {
         snapshot(type = 'image/png', quality = 0.9, at) {
           const p = at ?? (piece.posterAt ?? 0.35);
           ctx.raw = ctx.p = p; ctx.t = piece.posterTime ?? 0;
+          // a JPEG has no alpha: paint the page's ground behind a transparent piece
+          const opaque = type === 'image/jpeg' && !ctx.scene.background;
+          if (opaque) renderer.setClearColor(ctx.palette.bg, 1);
           api.frame(ctx.t, 0, true); renderer.render(ctx.scene, ctx.camera);
-          return canvas.toDataURL(type, quality);
+          const url = canvas.toDataURL(type, quality);
+          if (opaque) renderer.setClearColor(0x000000, 0);
+          return url;
         },
         destroy() { pause(); io.disconnect(); io2.disconnect(); ro.disconnect(); api.destroy?.(); renderer.dispose(); renderer.forceContextLoss(); canvas.remove(); set('poster'); },
       };

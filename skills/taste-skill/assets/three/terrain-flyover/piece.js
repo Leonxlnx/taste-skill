@@ -163,6 +163,7 @@ export default {
     scene.add(marker);
 
     scene.fog = new THREE.Fog(new THREE.Color(palette.bg), S * 0.2, S * 0.6);
+    scene.background = new THREE.Color(palette.bg);   // the sky is the fog's colour: no alpha edge on the far ridges
     const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 60);
     ctx.camera = camera;
     const labels = [...ctx.el.querySelectorAll('[data-three-at]')].map((el) => ({ el, at: kit.clamp(parseFloat(el.dataset.threeAt) || 0), pos: new THREE.Vector3(), show: 0 }));
