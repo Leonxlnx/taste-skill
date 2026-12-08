@@ -26,6 +26,9 @@ for (const id of Object.keys(ix.cut || {})) {
   ok(!ix.treatments.some((t) => t.id === id), `${id} cut from index.json`);
 }
 ok(!/tt-swap|tt-marquee|data-tt-count/.test(js + css), 'no swap, marquee or counter left in the kit');
+ok(!/tt-hl|tt-smcp|tt-inletters/.test(js + css) && ix.cut['small-caps'] && ix.cut['picture-in-letters'], 'the treatments cut after rendering are gone (highlighter band, small caps, picture in letters)');
+ok(!/<\/script/i.test(js), 'type.js can be inlined: no closing script tag in it');
+ok(/\.tt-pull > p \{[^}]*max-width/.test(css) && !/nth-child\(odd\)/.test(css), 'the quote measure sits on the quote itself; tables without zebra fills');
 ok(!/—/.test(css + js + JSON.stringify(ix)), 'no em dashes');
 
 // 2. pick: at most two show treatments, the wordmark first where it fits, never two of one group or moment

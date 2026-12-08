@@ -88,7 +88,7 @@
    ],
    "says": "The name as the client's own drawing: set from the page's face, then made its own by one move that comes from the client (the glaze line of a potter, the lamp of an osteria, the postmark of a post office).",
    "when": "Every page that has a name of 3 to 16 letters: once, page-wide, as the hero's name or at the close after a small text spread. type.mjs wordmark --move auto makes it; one move only (a join, a lockup, an alternate, a dip, a drawn form, a dot form or a cut), chosen from the brief and spread so the dot of an i stays rare.",
-   "never": "Two moves on one name; a form that does not come from the client; a cut that leaves a letter hard to read (the tool refuses it); a drawn form in a colour other than the ink or the accent; a face from the overused list unless the brief names it; the name as plain text in the default face at 400 (reads as a placeholder); with picture-in-letters on the same name.",
+   "never": "Two moves on one name; a form that does not come from the client; a cut that leaves a letter hard to read (the tool refuses it); a drawn form in a colour other than the ink or the accent; a face from the overused list unless the brief names it; the name as plain text in the default face at 400 (reads as a placeholder).",
    "make": "node scripts/type.mjs wordmark --name \"<name>\" --family \"<display face>\" --weight <w> --move auto --brief \"<words>\" --page <kind> --out assets/wordmark.svg"
   },
   {
@@ -216,8 +216,8 @@
     "letter"
    ],
    "says": "Shows the thing the line names, so the headline is also the first picture.",
-   "when": "A real photograph of the product, dish or place is in the page's pictures. Placed after the word it shows.",
-   "never": "A stock picture; a picture that carries meaning the words do not (alt stays empty); more than one in a heading; on a page of drawn illustrations.",
+   "when": "A real photograph of the product, dish or place is in the page's pictures, and at 40px tall it still shows one thing: one object on a plain ground, cropped tight. Placed after the word it shows.",
+   "never": "A stock picture; a texture or a busy room (at cap height it reads as a smudge); a picture that carries meaning the words do not (alt stays empty); more than one in a heading; on a page of drawn illustrations.",
    "needs": "a real photograph of the named thing"
   },
   {
@@ -259,48 +259,6 @@
    "says": "The product's own object (a tag, a letter, a key) standing in the sentence.",
    "when": "The page uses one icon set; the mark is from it, one colour, in the heading ink.",
    "never": "Emoji; a coloured or gradient mark; a mark that repeats a word right beside it; more than one in a heading."
-  },
-  {
-   "id": "picture-in-letters",
-   "name": "Picture inside the letters",
-   "group": "headline",
-   "counts": true,
-   "max": 1,
-   "js": false,
-   "sel": ".tt-inletters",
-   "where": [
-    "hero",
-    "close"
-   ],
-   "fits": {
-    "place": 2,
-    "product": 2,
-    "gaming": 2,
-    "service": 1,
-    "tech": 1,
-    "software": 0
-   },
-   "cues": [
-    "sea",
-    "coast",
-    "mountain",
-    "wall",
-    "stone",
-    "forest",
-    "field",
-    "climb",
-    "surf",
-    "ski",
-    "garden",
-    "lake"
-   ],
-   "stories": [
-    "day-with-it",
-    "chapters"
-   ],
-   "says": "The place or the material is what the name is made of.",
-   "when": "A short name or word (4 to 10 letters) at 120px and up in a weight of 700 or more the face has, with a photograph whose texture reads at that size.",
-   "never": "Long headings; thin weights; a picture of people or faces cut by letters; a second picture of the same photo right beside it. Never with a drawn wordmark on the same page."
   },
   {
    "id": "figure-unit",
@@ -532,12 +490,12 @@
   },
   {
    "id": "draw-mark",
-   "name": "Highlight or strike, drawn",
+   "name": "Strike, drawn",
    "group": "motion",
    "counts": true,
    "max": 1,
    "js": true,
-   "sel": ".tt-hl, .tt-strike",
+   "sel": ".tt-strike",
    "where": [
     "hero",
     "section"
@@ -560,9 +518,6 @@
     "old",
     "manual",
     "spreadsheet",
-    "highlight",
-    "mark",
-    "tag",
     "notes"
    ],
    "stories": [
@@ -570,9 +525,9 @@
     "sequel",
     "claim-proofs"
    ],
-   "says": "The old way struck through, or the word the product marks, marked.",
-   "when": "A strike pairs with its replacement in the same line; a highlight covers two words at most. Once a page.",
-   "never": "Several highlighted phrases; a strike with nothing after it; together with word-highlight."
+   "says": "The old way struck through, followed by the new one in the same line.",
+   "when": "A strike pairs with its replacement in the same line, three or four words at most. Once a page.",
+   "never": "A strike with nothing after it; more than one on a page; a highlighter band behind words (rendered: it reads as a text selection or a template marker, so it was taken out); together with word-highlight."
   },
   {
    "id": "statement-text",
@@ -673,32 +628,6 @@
    "never": "Captions on every picture; a caption that repeats the heading; more than two lines."
   },
   {
-   "id": "small-caps",
-   "name": "Small caps from the face",
-   "group": "craft",
-   "counts": false,
-   "max": 6,
-   "js": false,
-   "sel": ".tt-smcp",
-   "where": [
-    "reading",
-    "caption"
-   ],
-   "fits": {
-    "place": 2,
-    "service": 2,
-    "product": 1,
-    "software": 0,
-    "tech": 0,
-    "gaming": 0
-   },
-   "cues": [],
-   "stories": [],
-   "says": "Abbreviations, a name or a credit that sit level with the reading text.",
-   "when": "Only a face with real small caps (type.json smcp: true). Short runs: a credit, an abbreviation.",
-   "never": "Faked small caps (shrunken capitals); labels above headings; whole lines."
-  },
-  {
    "id": "tabular-figures",
    "name": "Tabular figures",
    "group": "craft",
@@ -782,6 +711,8 @@
   "marquee-words": "a moving row of words on a calm page; the moment marquee-row covers the loud pages",
   "hollow-word": "an outlined word reads as a 2018 trend; one wordmark with one move says more",
   "count-once": "a counting figure duplicates the moment counter-rolls; a figure set big and still (figure-unit) carries the point",
-  "fit-wordmark": "folded into wordmark as its live-text fallback (.tt-fit)"
+  "fit-wordmark": "folded into wordmark as its live-text fallback (.tt-fit)",
+  "picture-in-letters": "rendered at 1440 and 390 (Glaze over a bowl, Pasta over pasta): the photograph cannot be read through letter shapes, it reads as a grey or brown texture, and at a phone width the word no longer fills; show the photograph whole and the word set plainly beside it",
+  "small-caps": "measured in headless Chrome: the faces Google serves (EB Garamond, Alegreya Sans, Cormorant Garamond, Spectral, Source Serif 4) carry no smcp, so all-small-caps with synthesis off renders plain text, and with synthesis on it fakes shrunken capitals; set a credit or an abbreviation in the text face instead"
  }
 }

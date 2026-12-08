@@ -1,8 +1,8 @@
 // taste-skill assets/type/type.js - the few text treatments that need script (references/type-elements.md):
-// line-mask .tt-lines, draw-mark .tt-hl/.tt-strike, the wordmark's live-text fallback .tt-fit,
+// line-mask .tt-lines, draw-mark .tt-strike, the wordmark's live-text fallback .tt-fit,
 // index-list .tt-index[data-follow]. The drawn wordmark (an SVG from type.mjs) needs no script.
 // Every one starts from the finished text in the markup and returns to it; under prefers-reduced-motion nothing moves.
-// Load it once, deferred: <script src="assets/type/type.js" defer></script>
+// Load it once, deferred, from its own file (assets/type/type.js with the defer attribute).
 (() => {
   const doc = document.documentElement;
   doc.classList.add('tt-js');
@@ -72,7 +72,7 @@
   }
 
   // draw-mark: the stroke is drawn once in view
-  const marks = all('.tt-hl, .tt-strike');
+  const marks = all('.tt-strike');
   if (still()) marks.forEach((el) => el.classList.add('is-drawn'));
   else once(marks, (el) => el.classList.add('is-drawn'), 0.8);
 

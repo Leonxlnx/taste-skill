@@ -1,5 +1,5 @@
 /* taste-skill assets/type/type.css - text treatments (references/type-elements.md).
-   One or two "show" treatments a page, the drawn wordmark first (index.json "counts": true); the craft ones (captions, small caps, tabular
+   One or two "show" treatments a page, the drawn wordmark first (index.json "counts": true); the craft ones (captions, tabular
    figures, hanging punctuation, optical sizes) go wherever they fit. Every block reads the page's own tokens
    (--font-display, --font-text, --p-ink, --p-muted, --p-accent, --p-surface) and keeps a still, readable state
    without script and under prefers-reduced-motion. `scripts/type.mjs make <id>` copies one block with its markup.
@@ -40,12 +40,13 @@
 /* @tt-end */
 
 /* @tt inline-picture */
-/* a small picture of the thing the headline names, set in the line like a word: as tall as the capitals,
-   rounded like the page's buttons. The words around it are complete without it (alt=""). */
+/* a small picture of the thing the headline names, set in the line like a word: as tall as the capitals, slightly
+   rounded; one object on a plain ground, cropped tight (a texture or a room reads as a smudge at this size). The
+   words around it are complete without it (alt=""). */
 .tt-inpic {
   display: inline-block; vertical-align: var(--tt-inpic-align, -0.06em);
   height: var(--tt-inpic-h, 0.74em); aspect-ratio: var(--tt-inpic-ratio, 1.6);
-  margin: 0 var(--tt-inpic-gap, 0.1em); border-radius: var(--tt-inpic-radius, 999px);
+  margin: 0 var(--tt-inpic-gap, 0.1em); border-radius: var(--tt-inpic-radius, 0.16em);
   overflow: hidden; background: var(--p-surface, #ddd);
 }
 .tt-inpic > img, .tt-inpic > video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -54,26 +55,11 @@
 
 /* @tt inline-mark */
 /* a one-colour mark from the page's icon set inside a headline, in the heading ink, as tall as the x-height to the
-   capitals; never a coloured emoji */
+   capitals, its stroke as heavy as the headline's stems (--tt-inmark-stroke: about 2 for a 400 face, 3 for a 700, on
+   a 24-unit icon); never a coloured emoji */
 .tt-inmark { display: inline-block; width: var(--tt-inmark-size, 0.7em); height: var(--tt-inmark-size, 0.7em);
   vertical-align: var(--tt-inmark-align, -0.02em); margin: 0 0.08em; color: var(--tt-inmark-ink, currentColor); }
-.tt-inmark > svg { display: block; width: 100%; height: 100%; }
-/* @tt-end */
-
-/* @tt picture-in-letters */
-/* a photograph seen through the letters of a big word (120px and up, a weight of 700 or more the face has);
-   the word stays real text, the ink is the fallback */
-.tt-inletters {
-  color: var(--tt-inletters-ink, var(--heading-ink, var(--p-ink, #111)));
-}
-@supports ((background-clip: text) or (-webkit-background-clip: text)) {
-  .tt-inletters {
-    background: var(--tt-inletters-img, none) var(--tt-inletters-pos, center) / cover no-repeat,
-      var(--tt-inletters-ink, var(--heading-ink, var(--p-ink, #111)));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-}
-@media (forced-colors: active) { .tt-inletters { background: none; color: CanvasText; } }
+.tt-inmark > svg { display: block; width: 100%; height: 100%; stroke-width: var(--tt-inmark-stroke, 2.6); }
 /* @tt-end */
 
 /* @tt figure-unit */
@@ -114,8 +100,9 @@
 /* @tt pull-quote */
 /* a sentence from a customer, a maker or a review set large in the display face; the opening mark hangs outside the
    text edge so the words line up with the column */
-.tt-pull { margin: 0; max-width: var(--tt-pull-measure, 24ch); }
+.tt-pull { margin: 0; }
 .tt-pull > p {
+  max-width: var(--tt-pull-measure, 22ch); margin: 0;
   font-family: var(--font-display); font-weight: var(--display-weight, 400);
   font-size: var(--tt-pull-size, clamp(28px, 3.4vw, 52px)); line-height: 1.14; letter-spacing: -0.012em;
   text-wrap: balance; text-indent: var(--tt-pull-hang, -0.42em);
@@ -130,10 +117,10 @@
 .tt-dropcap::first-letter {
   -webkit-initial-letter: var(--tt-drop-lines, 3); initial-letter: var(--tt-drop-lines, 3);
   font-family: var(--font-display); font-weight: var(--display-weight, 400);
-  color: var(--tt-drop-ink, var(--heading-ink, inherit)); margin-right: 0.1em;
+  color: var(--tt-drop-ink, var(--heading-ink, inherit)); margin-inline-end: var(--tt-drop-gap, 0.6rem); /* rem: Chrome resolves em here against the paragraph, the float fallback against the letter */
 }
 @supports not ((initial-letter: 3) or (-webkit-initial-letter: 3)) {
-  .tt-dropcap::first-letter { float: left; font-size: 3.6em; line-height: 0.82; margin: 0.08em 0.1em 0 0; }
+  .tt-dropcap::first-letter { float: left; font-size: 3.6em; line-height: 0.82; margin: 0.08em var(--tt-drop-gap, 0.6rem) 0 0; }
 }
 /* @tt-end */
 
@@ -178,18 +165,15 @@
 /* @tt-end */
 
 /* @tt draw-mark */
-/* a highlighter stroke under the words that matter, or a line struck through the old way, drawn once as it enters
-   (type.js adds .is-drawn). Without script it is drawn already */
-.tt-hl, .tt-strike { background-repeat: no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+/* a phrase struck through (the old way), drawn once as it enters (type.js adds .is-drawn), with the new way after it
+   in the same line. Without script it is drawn already */
+.tt-strike { background-repeat: no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background-image: linear-gradient(var(--tt-strike-ink, currentColor) 0 0);
+  background-position: 0 56%; background-size: 100% var(--tt-strike-weight, max(2px, 0.06em)); color: var(--tt-struck-ink, var(--p-muted));
   transition: background-size 0.9s cubic-bezier(0.3, 0.6, 0.2, 1) 0.15s; }
-.tt-hl { background-image: linear-gradient(var(--tt-hl-ink, color-mix(in oklab, var(--p-accent, #e8c547) 42%, transparent)) 0 0);
-  background-position: 0 88%; background-size: 100% var(--tt-hl-height, 0.36em); }
-.tt-strike { background-image: linear-gradient(var(--tt-strike-ink, currentColor) 0 0);
-  background-position: 0 56%; background-size: 100% var(--tt-strike-weight, max(2px, 0.06em)); color: var(--tt-struck-ink, var(--p-muted)); }
-.tt-js .tt-hl:not(.is-drawn) { background-size: 0% var(--tt-hl-height, 0.36em); }
 .tt-js .tt-strike:not(.is-drawn) { background-size: 0% var(--tt-strike-weight, max(2px, 0.06em)); }
-@media (prefers-reduced-motion: reduce) { .tt-hl, .tt-strike { transition: none; } }
-@media (forced-colors: active) { .tt-hl { background: none; text-decoration: underline; } .tt-strike { background: none; text-decoration: line-through; } }
+@media (prefers-reduced-motion: reduce) { .tt-strike { transition: none; } }
+@media (forced-colors: active) { .tt-strike { background: none; text-decoration: line-through; } }
 /* @tt-end */
 
 /* @tt statement-text */
@@ -220,21 +204,13 @@
 }
 /* @tt-end */
 
-/* @tt small-caps */
-/* small capitals from the face's own smcp/c2sc glyphs; synthesis is off, so a face without them shows plain lowercase
-   (type.mjs check reports it) instead of shrunken capitals */
-.tt-smcp { font-variant-caps: all-small-caps; font-synthesis-small-caps: none; font-synthesis: none; letter-spacing: 0.04em;
-  font-variant-numeric: lining-nums; }
-/* @tt-end */
-
 /* @tt tabular-figures */
 /* figures that line up in columns: prices, times, sizes, scores */
 .tt-tnum { font-variant-numeric: tabular-nums lining-nums; }
 .tt-table { width: 100%; border-collapse: collapse; font-family: var(--font-text); font-variant-numeric: tabular-nums lining-nums; }
-.tt-table th, .tt-table td { padding: 0.55em 1em 0.55em 0; text-align: left; vertical-align: baseline; }
+.tt-table th, .tt-table td { padding: 0.7em 1em 0.7em 0; text-align: left; vertical-align: baseline; }
 .tt-table th { font-weight: 500; color: var(--p-muted); }
 .tt-table .num { text-align: right; padding-right: 0; }
-.tt-table tbody tr:nth-child(odd) { background: color-mix(in oklab, var(--p-surface, #f4f4f4) 60%, transparent); }
 /* @tt-end */
 
 /* @tt hanging-punctuation */

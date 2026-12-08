@@ -48,16 +48,22 @@ Where the name must stay selectable text, `.tt-fit` (type.js) fits live text to 
 
 `node scripts/type.mjs treatments --page <kind> --brief "<words>"` picks; `make <id>` prints the block.
 Show treatments (count toward the budget of two, the wordmark included): accent-word (a serif italic word in a grotesk
-headline), two-tone, inline-picture, inline-mark, picture-in-letters, figure-unit, pull-quote, index-list, line-mask
-(below the fold, never the hero on load), draw-mark, statement-text, edge-word. Craft (free, wherever they fit):
-side-notes, drop-cap, magazine-caption, small-caps, tabular-figures, hanging-punctuation, optical-display.
-Cut as gimmicks (index.json `cut`): a word that swaps, a marquee of words, an outlined word, a counting figure.
+headline), two-tone, inline-picture (one object on a plain ground, cropped tight), inline-mark (its stroke as heavy as
+the stems), figure-unit, pull-quote, index-list, line-mask (below the fold, never the hero on load), draw-mark (a
+strike with the new way after it), statement-text, edge-word. Craft (free, wherever they fit): side-notes, drop-cap,
+magazine-caption, tabular-figures, hanging-punctuation, optical-display.
+Cut (index.json `cut` says why): a word that swaps, a marquee of words, an outlined word, a counting figure; after
+rendering every block in two faces at 1440 and 390: a photograph inside letters (reads as a texture), a highlighter
+band (reads as a text selection), small caps (Google's served faces carry no `smcp`).
 
 ## Craft a type designer checks
 
-- Small caps from the face only (`font-variant-caps: all-small-caps` with synthesis off); a face without `smcp` shows
-  lowercase, never shrunken capitals. Figures: `tabular-nums lining-nums` in every column of prices or times.
+- No small caps from Google Fonts: the served files carry no `smcp`, and synthesis shrinks capitals (a fault a type
+  designer sees at once). Figures: `tabular-nums lining-nums` in every column of prices or times; tables without
+  zebra fills.
 - No faked bold or italic: load the weight and the italic the CSS asks for (`font-synthesis: none` on headings).
-- Optical size: a face with an `opsz` axis at its display size (Fraunces 144, Bricolage 96, Newsreader 72).
-- Tracking per size: 0 for text, -0.01 to -0.02 em at 32 to 64px, -0.02 to -0.04 em above; small caps +0.04 em.
+- Optical size: a face with an `opsz` axis at its display size (Bricolage 96, Newsreader 72, Literata 72).
+- Tracking per size: 0 for text, -0.01 to -0.02 em at 32 to 64px, -0.02 to -0.04 em above.
+- A measure set in `ch` belongs on the element that carries the size (a 24ch quote box in the 17px text face broke a
+  52px quote word by word).
 - Two-line headlines break on sense, never a lone word on the second line (`text-wrap: balance`).
