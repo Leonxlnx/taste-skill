@@ -358,6 +358,26 @@ function writeHistory(file, hist, deal) {
 // more and never one marked soft; no subject more than SUBJECT_MAX times on a page (the frames already fetched into the
 // page's folder count); and the frames of one page keep within GRADE_SPAN of the first one's warmth where the library allows
 const LEAD_MIN = 8, SUBJECT_MAX = 2, GRADE_SPAN = 0.08;
+// a frame's own words: its alt, motif, subject, craft and tags (photos.json "tags": the state a picture shows that its
+// alt does not say, as antique, dried, fresh, modern, handmade)
+export const frameWords = (p) => norm([p.alt, p.motif, p.subject, p.craft, ...(p.tags || [])].filter(Boolean).join(' ')).replace(/-/g, ' ');
+// pairs a brief and a frame cannot both hold: the brief names one side (and not the other), the frame the other side
+export const CONTRARY = [
+  ['fresh', /\bfresh(?:ly)?\b|\bhand ?(?:rolled|cut|made pasta)\b/, 'dried', /\bdried\b|\bdry (?:pasta|goods)\b|\btinned\b|\bcanned\b|\bpackaged\b/],
+  ['modern', /\bmodern\b|\bcontemporary\b|\bminimal(?:ist)?\b|\bnew\b/, 'antique', /\bantique\b|\bvintage\b|\bancient\b|\bhistoric(?:al)?\b|\bmuseum\b|\bmedieval\b|\bcentury\b|\bretro\b|\bdynasty\b/],
+  ['handmade', /\bhand ?(?:made|thrown|crafted|built|formed)\b|\bthrown on the wheel\b|\bsmall batch(?:es)?\b/, 'factory', /\bfactory\b|\bmass produced\b|\bmachine made\b|\bproduction line\b|\bindustrial(?:ly)? made\b/],
+];
+export function contradicts(brief, words) {
+  const b = norm(brief).replace(/-/g, ' ');
+  for (const [, one, , other] of CONTRARY) {
+    if (one.test(b) && !other.test(b) && other.test(words)) return true;
+    if (other.test(b) && !one.test(b) && one.test(words)) return true;
+  }
+  return false;
+}
+// the brief's nouns and adjectives a frame may share (four letters or more, no function words, a plural's s off)
+const STOP = new Set('about after also and are because been before being both but can could each every from have here into its just like made make more most much must need only other our over same should some such than that their them then there these they this those through under very want were what when where which while will with without would your page site website should customers people client brief'.split(' '));
+export const subjectWords = (text) => [...new Set(norm(text).replace(/-/g, ' ').split(/[^a-z]+/).filter((w) => w.length >= 4 && !STOP.has(w)).map((w) => w.replace(/(?<=[^s])s$/, '')))];
 export const closeOK = (p) => !!p && p.quality >= LEAD_MIN && !p.soft && !p.weak;
 // the page's frames so far: the library ids in credits.json in its picture folder (photos.mjs fetch writes it there)
 function pageFrames(root, dir) {
@@ -397,6 +417,12 @@ function pick() {
   let briefText = '';
   if (briefArg && briefArg !== true) { try { if (fs.existsSync(briefArg)) briefText = fs.readFileSync(briefArg, 'utf8'); } catch { /* it is text */ } if (!briefText) briefText = String(briefArg); }
   const regionWords = norm([briefText, typeof opt('trade') === 'string' ? opt('trade') : ''].join(' \n '));
+  // the brief's own subject (fix-31): a frame that takes the other side of a word the brief uses (fresh pasta, dried in a
+  // jar; modern stoneware, antique museum pieces) is never dealt, and the rest rank by the brief's nouns and adjectives
+  // they share
+  const briefSubject = subjectWords(regionWords);
+  const against = (p) => contradicts(regionWords, frameWords(p));
+  const fit = (p) => { const w = frameWords(p); return briefSubject.filter((x) => w.includes(x)).length; };
   const briefHeads = (() => {
     if (!regionWords.trim()) return [];
     const found = new Set(), within = new Map();
@@ -462,7 +488,7 @@ function pick() {
     && (!T.only || T.only.includes(p.subject) || (p.craft && craftNames.includes(p.craft))) && (mono || !p.mono) && !(T.day && p.night)
     && !(p.warm && north) && (shop || !p.shows) && !(p.moodOnly && SLOTTED.has(trade))
     && !(p.house && trade === 'hotel') && (p.files || p.url) && (!commonsOnly || p.source === 'commons')
-    && craftFits(p, trade, craftNames);
+    && craftFits(p, trade, craftNames) && !against(p);
   const eligibleAll = lib.photos.filter(eligible);
   const base = eligibleAll.filter((p) => (!p.where || named(p) >= 1) && fits(p) && (slotOK(p) || leadOK(p)));
   // a photograph that reads as one kind of place (needsSetting) is dealt only when --setting names all its terrain (land: its named place decides)
@@ -493,7 +519,7 @@ function pick() {
   // the seed ranks: a frame rated 8 or more gets a head start of 0.3 in a 0-1 draw, not a place at the top, so one seed's deal differs from the next
   // (a small or soft frame goes behind the others of its subject; a frame dealt in an earlier build behind the fresh ones)
   const score = (p) => jitter.get(p.id) - (p.quality >= 8 ? 0.3 : 0);
-  const order = (a, b) => (named(b) - named(a)) || (((a.small || a.soft) ? 1 : 0) - ((b.small || b.soft) ? 1 : 0)) || (elsewhere(a) - elsewhere(b)) || ((last.has(a.id) ? 1 : 0) - (last.has(b.id) ? 1 : 0)) || (uses(a) - uses(b)) || (score(a) - score(b));
+  const order = (a, b) => (named(b) - named(a)) || (fit(b) - fit(a)) || (((a.small || a.soft) ? 1 : 0) - ((b.small || b.soft) ? 1 : 0)) || (elsewhere(a) - elsewhere(b)) || ((last.has(a.id) ? 1 : 0) - (last.has(b.id) ? 1 : 0)) || (uses(a) - uses(b)) || (score(a) - score(b));
 
   // the lead: strong, wide, of a subject that may open this trade's page, not one of its last leads
   // none when these options leave no photograph made to lead: the hero is then the client's own, type or UI, never a row picture blown up
@@ -511,7 +537,7 @@ function pick() {
       else notes.push(T.lead.length ? `no photograph can lead ${trade} with these options (a hero is a frame rated ${LEAD_MIN} or more, never one marked soft): the hero is the client's own photograph, else type, its UI or its object; never a row picture blown up` : `the ${trade} trade deals no hero: the hero is the client's own photograph`);
       return null;
     }
-    leads.sort((a, b) => (named(b) - named(a)) || ((b.lead ? 1 : 0) - (a.lead ? 1 : 0)) || (uses(a) - uses(b)));
+    leads.sort((a, b) => (named(b) - named(a)) || (fit(b) - fit(a)) || ((b.lead ? 1 : 0) - (a.lead ? 1 : 0)) || (uses(a) - uses(b)));
     const top = leads.filter((p) => named(p) === named(leads[0]) && !!p.lead === !!leads[0].lead && uses(p) === uses(leads[0]));
     const weight = (p) => Math.max(1, p.quality - 3);
     let r = rnd() * top.reduce((s, p) => s + weight(p), 0), lead = top[0];
@@ -555,12 +581,13 @@ function pick() {
       if (rule[1] === 'lead') { const lead = chooseLead(); if (lead && left.includes(lead)) take(lead, 'lead', s); else chosen.push({ p: null, slot: '', section: s }); continue; }
       const [, subj, hint, mood] = rule;
       // a row (the same word again: rooms,rooms,rooms) keeps the orientation of its first picture, so no tile outgrows the others
+      // (within a subject, the frames that share more of the brief's words go first: fix-31)
       const row = chosen.find((c) => c.p && norm(c.section) === w)?.p.orientation;
       const repeated = sections.filter((x) => norm(x) === w).length > 1;
       // a repeated word opens the row in the orientation most of its frames have (landscape on a tie), so a row is as long as the library allows
       const nOf = (o) => avail.filter((p) => subj.includes(p.subject) && p.orientation === o && (!p.moodOnly || mood)).length;
       const rowPref = nOf('landscape') >= nOf('portrait') ? 'landscape' : 'portrait';
-      const rank = (p) => [subj.indexOf(p.subject), repeated && p.orientation !== rowPref ? 1 : 0, elsewhere(p) * 2 + (hint && hint.test(p.alt) ? 0 : 1), motifs.has(p.motif) ? 1 : 0, clash(p), gradeOff(p), last.has(p.id) ? 1 : 0, uses(p), p.soft ? 1 : 0, score(p)];
+      const rank = (p) => [subj.indexOf(p.subject), (repeated && p.orientation !== rowPref ? 100 : 0) - fit(p), elsewhere(p) * 2 + (hint && hint.test(p.alt) ? 0 : 1), motifs.has(p.motif) ? 1 : 0, clash(p), gradeOff(p), last.has(p.id) ? 1 : 0, uses(p), p.soft ? 1 : 0, score(p)];
       const fits = avail.filter((p) => subj.includes(p.subject) && (!row || p.orientation === row) && (!p.moodOnly || mood));
       if (fits.length && fits.every((p) => full(p.subject))) capped2.add(s);
       const cands = fits.filter((p) => !full(p.subject)).map((p) => [rank(p), p])
@@ -585,7 +612,7 @@ function pick() {
             if (!rule) continue;
             const [, subj, hint, mood] = rule;
             const row = chosen.find((c) => c.p && norm(c.section) === w)?.p.orientation;
-            const rank = (p) => [subj.indexOf(p.subject), clash(p), gradeOff(p), elsewhere(p) * 2 + (hint && hint.test(p.alt) ? 0 : 1), last.has(p.id) ? 1 : 0, uses(p), p.soft ? 1 : 0, score(p)];
+            const rank = (p) => [subj.indexOf(p.subject), -fit(p), clash(p), gradeOff(p), elsewhere(p) * 2 + (hint && hint.test(p.alt) ? 0 : 1), last.has(p.id) ? 1 : 0, uses(p), p.soft ? 1 : 0, score(p)];
             const cands = avail.filter((p) => subj.includes(p.subject) && !full(p.subject) && !motifs.has(p.motif) && (!p.moodOnly || mood) && (!strictRow || !row || p.orientation === row))
               .map((p) => [rank(p), p]).sort((a, b) => { for (let i = 0; i < a[0].length; i++) if (a[0][i] !== b[0][i]) return a[0][i] - b[0][i]; return 0; });
             if (!cands.length) continue;
@@ -784,6 +811,8 @@ async function searchCmd() {
   // the run's trade word for every design practice is "studio": the plan's brief says when it is an interior studio
   const brief = (() => { try { return String(JSON.parse(fs.readFileSync(path.join(out, '.taste-skill', 'plan.json'), 'utf8')).brief || ''); } catch { return ''; } })();
   const trade = /^studios?$/i.test(tradeWord) && INTERIOR.test(brief) ? 'interior design studio' : tradeWord;
+  const briefSays = [brief, typeof opt('brief') === 'string' ? opt('brief') : ''].join(' ').trim();
+  let against = 0;
   const queries = words ? [words] : termsFor(trade);
   if (!queries.length) die(tradeWord ? `no search words for "${tradeWord}": name the subject, e.g. photos.mjs search "${tradeWord} interior" (a game: its setting in plain words, "flooded coastal town at dusk")` : 'usage: photos.mjs search "<what the photograph shows>" [--trade <trade>] [--count 12] [--min 1600] [--orientation landscape|portrait] [--out .]');
   const count = Math.max(1, Math.min(60, parseInt(opt('count', 12), 10) || 12));
@@ -821,6 +850,9 @@ async function searchCmd() {
       if (seen.has(id) || ii.mime !== 'image/jpeg' || ii.width < min || !LICENCE_OK.test(licence) || /\b(nc|nd)\b/i.test(licence)) continue;
       if (/personality|trademark|insignia/i.test(val('Restrictions')) || NOT_A_PHOTO.test(title)) continue;
       if (homeRoom(q, trade) && offRoom(title + ' | ' + val('ObjectName'), val('Categories'))) { offRooms++; continue; }
+      // a file whose title or categories take the other side of the brief's words (a modern stoneware shop, a museum's
+      // antique bowl; fresh pasta, a jar of dried) is never a candidate (fix-31, r14 Halde and Osteria)
+      if (briefSays && contradicts(briefSays, norm(title + ' ' + val('ObjectName') + ' ' + val('Categories')).replace(/-/g, ' '))) { against++; continue; }
       const ratio = Math.round((ii.width / ii.height) * 100) / 100;
       const orientation = ratio >= 1.05 ? 'landscape' : ratio <= 0.95 ? 'portrait' : 'square';
       if (orient && orient !== true && orientation !== orient) continue;
@@ -857,6 +889,8 @@ async function searchCmd() {
     console.log(`            ${p.page}`);
   }
   if (failed.length) console.log('\nnot searched: ' + failed.join('; '));
+  if (against) console.log(`
+${against} left out: the title or categories contradict the brief's words (antique or museum pieces for modern goods, dried for fresh)`);
   if (offRooms) console.log(`\n${offRooms} left out: the title or categories name a restaurant, cafe, bar, hotel, shop, brand or a person, not a room of a home`);
   if (!keep.length) { console.log(`nothing fits: other words (the subject plainly, "bicycle workshop", "hotel room"), --min 1200, or leave the slot to the client's own photograph or type`); if (rooms) console.log(DRAWN); return; }
   console.log(`\n- candidates only: open each page and look at the file full size. Keep a frame only when it shows the subject sharp, in plain colour, with no readable name, logo or sign of another business, no face shown as the client's staff or guests, no landmark passed off as the client's place; one light and grade across the set (references/photos.md, Live search)
@@ -870,6 +904,17 @@ async function searchCmd() {
 const dealable = (p, T) => !p.cliche && !p.weak && p.quality >= 7 && p.people !== 'figure' && (!T.only || T.only.includes(p.subject));
 // what --draft-lead may open a page with (a landscape frame of the trade's lead subjects, not another business's room)
 const leadable = (p, T) => dealable(p, T) && p.lead && T.lead.includes(p.subject) && p.orientation === 'landscape' && !p.moodOnly;
+// how many library frames may lead a draft of this trade (pick's lead: rated 8 or more, never soft, wide, of the trade's
+// lead subjects): 0 for a word the library holds no trade for (a restaurant, a potter), null for no word. start.mjs deals
+// a photograph hero to a page without the client's own photographs only when one is there (fix-31; r14 Osteria: a photo
+// hero dealt, and the library had no hero photograph to give it)
+export function leadsFor(word) {
+  if (!word || typeof word !== 'string') return null;
+  const trade = lib.trades[word] ? word : PIZZA.test(word) ? 'pizza' : NONE.test(word) ? null : (ALIAS.find(([re]) => re.test(word)) || [])[1];
+  const T = trade && lib.trades[trade];
+  if (!T) return 0;
+  return lib.photos.filter((p) => p.trades.includes(trade) && leadable(p, T) && !p.soft && p.quality >= LEAD_MIN).length;
+}
 const LAND_SUBJECTS = new Set(['landscape', 'road', 'street', 'sky']);
 function listPlaces() {
   const n = new Map();

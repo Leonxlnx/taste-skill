@@ -120,6 +120,24 @@ const has = (dir, f) => fs.existsSync(path.join(dir, '.taste-skill', f));
   check(result.last === 'GATE: PASS', 'a still page passes the gate without an entrance, reveal or moment',result.out);
 }
 
+// fix-31 (r14 Fieldnote, Kalkwand: GATE: ERROR when the TASTE_SKILL_TMP folder did not exist): every script that reads
+// it imports lib/files.mjs, which makes the folder; the gate run with a missing one reaches its verdict and leaves it made
+{
+  const readers = [];
+  const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) { if (e.name !== 'node_modules') walk(f); } else if (/\.mjs$/.test(e.name) && /process\.env\.TASTE_SKILL_TMP/.test(fs.readFileSync(f, 'utf8'))) readers.push(f); } };
+  walk(path.join(SCRIPTS, '..'));
+  const without = readers.filter(f => !/files\.mjs/.test(fs.readFileSync(f, 'utf8')));
+  check(readers.length >= 5 && !without.length, readers.length + ' skill scripts read TASTE_SKILL_TMP and each imports lib/files.mjs, which makes the folder', without.join(', '));
+  const dir = project('none','Frame sizes','Frame');
+  fs.writeFileSync(path.join(dir,'.taste-skill','plan.json'),JSON.stringify({entrance:'still',reveals:'none',moments:[],scene:null}));
+  fs.writeFileSync(path.join(dir,'stub.json'),JSON.stringify({frame:{entrance:null}}));
+  const missing = path.join(TMP, 'not-made-yet', 'scratch');
+  gate(dir,['--start','index.html'],{ env: { TASTE_SKILL_TMP: missing } });
+  fs.rmSync(path.join(TMP, 'not-made-yet'), { recursive: true, force: true });
+  const result = gate(dir,[],{ env: { TASTE_SKILL_TMP: missing } });
+  check(result.last === 'GATE: PASS' && fs.existsSync(missing), 'a gate run whose TASTE_SKILL_TMP folder does not exist makes it and reaches its verdict (' + result.last + ')', result.out);
+}
+
 // ---------------------------------------------------------------- 1. Products lines that crashed the gate
 const LINES = [
   ['the keyboard (one model, three colours)', 'The keyboard in three colours', 'a desk lamp', 'keyboard'],
@@ -447,6 +465,20 @@ for (const whole of [false, true]) {
   fs.writeFileSync(path.join(dir,'stub.json'),JSON.stringify({frame:{...frame,buttons:'outline'}}));
   touch(dir,6); gate(dir,[]);
   check(state(dir).found.fails.some(f=>f.check==='deal-drift' && f.where.startsWith('buttons ')),'ribbon dealt, outline built: still a deal-drift',JSON.stringify(state(dir).found.fails));
+  // r14 Saltmarsh (fix-31 item 7): the TYPE line says "take the first, the next only when the first does not fit"; a
+  // page set in the plan's next dealt face (typeNext) is a WARN asking for the reason, any other face still a FAIL
+  const types=JSON.parse(fs.readFileSync(path.join(SKILL,'library/type.json'),'utf8')), sora=types.find(t=>t.id==='sora');
+  fs.writeFileSync(path.join(dot,'plan.json'),JSON.stringify({...plan,typeNext:['press-start','sora']}));
+  fs.writeFileSync(path.join(dir,'stub.json'),JSON.stringify({frame:{...frame,display:sora.display.family,text:sora.text.family}}));
+  touch(dir,7); gate(dir,[]);
+  const nx=state(dir).found;
+  check(!nx.fails.some(f=>f.check==='deal-drift' && f.where.startsWith('type ')) && nx.warns.some(w=>w.check==='deal-drift' && w.where==='type geist' && /sora/.test(w.msg) && /report/.test(w.fix)),'the plan\'s next dealt face (sora for geist) is a WARN that asks for the reason, no FAIL',JSON.stringify(nx));
+  fs.writeFileSync(path.join(dir,'stub.json'),JSON.stringify({frame:{...frame,display:'Archivo',text:'Archivo'}}));
+  touch(dir,8); gate(dir,[]);
+  check(state(dir).found.fails.some(f=>f.check==='deal-drift' && f.where.startsWith('type ')),'a face the plan did not deal (Archivo) is still a deal-drift FAIL with typeNext set',JSON.stringify(state(dir).found.fails));
+  fs.writeFileSync(path.join(dir,'stub.json'),JSON.stringify({frame:{...frame,display:sora.display.family,text:'Archivo'}}));
+  touch(dir,9); gate(dir,[]);
+  check(state(dir).found.fails.some(f=>f.check==='deal-drift' && f.where.startsWith('type ')),'the next face\'s display over another text face is still a FAIL',JSON.stringify(state(dir).found.fails));
 }
 // Use the real copy checker with the stand-in browser. The gate must print
 // all four states, preserve them between runs and check a newly supplied file.

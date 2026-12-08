@@ -507,7 +507,10 @@ function wpick(items, wf) {
   return items[items.length - 1];
 }
 // a face whose cues (pixel, arcade, cosy ...) are in the brief's words comes up first on an expressive page
-const cueWeight = t => (t.cues || []).some(c => new RegExp('\\b' + c, 'i').test(briefWords)) ? 30 : 1;
+// (both spellings: cosy and cozy, colour and color, grey and gray; r14 Saltmarsh: "cozy" missed the cosy cue, fix-31.
+// The cosy stem takes cosy, cozy, cosier, coziness, never cosmic, cost or costume)
+const spelled = c => String(c).replace(/^co[sz]y?$/i, 'co[sz](?:y|i)').replace(/colou?r/i, 'colou?r').replace(/gr[ae]y/i, 'gr[ae]y').replace(/harbou?r/i, 'harbou?r');
+const cueWeight = t => (t.cues || []).some(c => new RegExp('\\b' + spelled(c), 'i').test(briefWords)) ? 30 : 1;
 const temperWeight = t => !t.tempers || t.tempers.includes(temper) ? 1 : 0.2;
 // a face with character for a hero whose name or headline is the picture (its entry's "face": "character": the
 // wordmarks, the masthead, the giant type, the title page): a serif or a slab, a wide or a condensed face. Never a plain
@@ -900,7 +903,8 @@ function keptFrame(kept) {
   const layout = { nav: kept.nav, footer: kept.footer, close: kept.close, buttons: kept.buttons, mark: kept.mark, grounds: kept.grounds,
     density: kept.density, align: kept.align, pictures: kept.pictures, compositions: kept.compositions || {} };
   console.log(`KEPT from plan.json: palette ${palette.id}, type ${type.id}, hero ${kept.hero}${kept.heroForm ? ' (' + kept.heroForm + ')' : ''}, nav ${kept.nav}, footer ${kept.footer}, close ${kept.close || 'none'}, buttons ${kept.buttons}, mark ${kept.mark}, density ${kept.density}`);
-  return { palette, type, layout };
+  // (the plan's next dealt faces stay the gate's allowed next ones, the faces the library still has)
+  return { palette, type, typeNext: (kept.typeNext || []).filter(id => allTypes.some(t => t.id === id)), layout };
 }
 // the kept moments and scene, as moments.mjs pick would print them (assets/moments/index.json, the scene's meta.json)
 function keptMotion(kept) {
@@ -962,8 +966,8 @@ function dealFrame(h, artPalette = false, heroFace = null) {
     }
   }
   console.log(expressive && !placePage
-    ? `TYPE for ${page}, ${temper} (take the first; all Google Fonts; two expressive faces and one plain pairing as the exit; the display face at its own weight, capitals only in a face drawn for them, on h1 and h2; reading text stays in the text face at 400; references/expressive.md):`
-    : `TYPE for ${page}${placePage && character ? ` (the ${character} hero: a serif)` : placePage && PLACE_GROUP[trade] ? ` (${TRADE_NAME[trade]}: ${GROUPS[PLACE_GROUP[trade]]} first)` : ''} (take the first; all Google Fonts; headlines ${techPage ? '400 or 500' : '400'}, text 400, 500 for buttons and labels; sentence case, sizes come from system.css):`);
+    ? `TYPE for ${page}, ${temper} (take the first, the next only when the first does not fit the hero's size or the words: name why in the report; all Google Fonts; two expressive faces and one plain pairing as the exit; the display face at its own weight, capitals only in a face drawn for them, on h1 and h2; reading text stays in the text face at 400; references/expressive.md):`
+    : `TYPE for ${page}${placePage && character ? ` (the ${character} hero: a serif)` : placePage && PLACE_GROUP[trade] ? ` (${TRADE_NAME[trade]}: ${GROUPS[PLACE_GROUP[trade]]} first)` : ''} (take the first, the next only when the first does not fit the hero's size or the words: name why in the report; all Google Fonts; headlines ${techPage ? '400 or 500' : '400'}, text 400, 500 for buttons and labels; sentence case, sizes come from system.css):`);
   if (character) console.log(`  (the ${character} hero sets the name or the headline as its picture: faces with character only, a serif, a slab, a wide or a condensed face; never a plain grotesque, a neutral sans or a playful face)`);
   for (const t of tys) console.log(describe(t, false));
   if (!tys.length) console.log('  (no pairing matches; drop --axis)');
@@ -973,7 +977,8 @@ function dealFrame(h, artPalette = false, heroFace = null) {
   const self = fileURLToPath(import.meta.url).split(path.sep).join('/');
   if (cmd === 'deal') console.log(`\nthen: node ${/\s/.test(self) ? `"${self}"` : self} css --page ${page} --palette <id> --type <id> --radius soft${expressive ? ' --temper ' + temper : ''} --history ${histFile}${placePage ? '\n  (the client\'s own colours, a painted shopfront or a logo the brief gives, in place of the palette: start.mjs brand)' : ''}`);
   recordIds({ palettes: palette?.id, types: tys[0]?.id });
-  return { palette, type: tys[0], layout };
+  // (the other dealt faces are the rule's next ones: the gate's deal-drift takes one of them, with a WARN, fix-31)
+  return { palette, type: tys[0], typeNext: tys.slice(1).map(t => t.id), layout };
 }
 if (cmd === 'deal') {
   const h = readHistory(histFile);
@@ -1045,13 +1050,18 @@ if (cmd === 'deal') {
   // photographs, so no hero or scene that needs one is dealt without them (r13 Halde: every hero asked for the client's
   // own photos, re-dealt twice; r13 Seamline: a scene asked for a 3200px photograph the build did not have)
   let photoNote = '';
+  // (a physical product's hero shows the product, the gate's product-shown: its marked stand-ins of the same kind of
+  // goods stay in the hero deal only, so a shop is never dealt a hero of type alone; fix-31, r14 Halde)
+  let heroStandIns = [];
   if (['product', 'tech', 'software'].includes(page) && !photosSupplied(briefWords)) {
     const dropped = [...assets].filter(a => a === 'photo' || a === 'archive' || /^(?:pictures|photos):[1-9]\d*$/.test(a));
     const carried = carry.has('photos') && typeof opt('carry') === 'string';
     for (const a of dropped) assets.delete(a);
     carry.delete('photos');
     if (dropped.length) has = [...assets].join(',');
-    if (dropped.length || carried) photoNote = 'left out: ' + [...dropped.map(a => '--has ' + a), ...(carried ? ['--carry photos'] : [])].join(', ') + '. A ' + page + ' page shows its own ' + (page === 'software' ? 'product' : 'goods') + ', which no stand-in photograph can, and the brief names no photographs of the client\'s own' + (briefWords ? '' : ' (no --brief)') + ': this deal gives heroes, scenes and sections that need none. Show the thing as you can make it (its UI or a built view, type; stand-in photographs of the same kind of goods may carry sections, never the hero: references/photos.md); to plan on photographs, say in --brief that the client supplies them.';
+    if (page === 'product') heroStandIns = dropped.filter(a => a !== 'archive');
+    if (dropped.length || carried) photoNote = 'left out: ' + [...dropped.map(a => '--has ' + a), ...(carried ? ['--carry photos'] : [])].join(', ') + '. A ' + page + ' page shows its own ' + (page === 'software' ? 'product' : 'goods') + ', which no stand-in photograph can, and the brief names no photographs of the client\'s own' + (briefWords ? '' : ' (no --brief)') + ': this deal gives scenes and sections that need none. Show the thing as you can make it (its UI or a built view, type; stand-in photographs of the same kind of goods may carry sections: references/photos.md); to plan on photographs, say in --brief that the client supplies them.'
+      + (heroStandIns.length ? ' The hero still shows the product (product-shown): it was dealt with the stand-ins, one marked stand-in photograph of the same kind of goods (data-source="stand-in", listed under Client must supply).' : '');
   }
   const run = (file, args) => {
     const result = runNode(file, [...args, '--json'], { encoding: 'utf8' });
@@ -1110,8 +1120,20 @@ if (cmd === 'deal') {
   }
   // the hero is dealt before the type: a hero whose name or headline is the picture asks for a face with character
   // (its entry's "face": "character"), which the type deal then keeps to
+  // a photograph hero needs a photograph to open on: on a place or service page whose brief names none of the client's
+  // own and that counts none in hand (--has pictures:N), the library must hold a lead for the trade (photos.mjs pick
+  // --draft-lead); without one the hero is dealt from the heroes that need no photograph (fix-31; r14 Osteria: a photo
+  // hero dealt, no hero photograph from the library). Fetched stand-ins count once passed as --has pictures:N
+  let heroHas = heroStandIns.length ? [has, ...heroStandIns].filter(Boolean).join(',') : has, leadNote = '';
+  if (['place', 'service'].includes(page) && assets.has('photo') && !photosSupplied(briefWords) && ![...assets].some(a => /^(?:pictures|photos):[1-9]\d*$/.test(a)) && typeof opt('hero') !== 'string' && !keep) {
+    const { leadsFor } = await import('./photos.mjs');
+    if (leadsFor(typeof opt('trade') === 'string' ? opt('trade') : '') === 0) {
+      heroHas = [...assets].filter(a => a !== 'photo').join(',') || 'ground';
+      leadNote = 'the photo library holds no frame that may open a ' + opt('trade') + ' page, and the brief names no photographs of the client\'s own: the hero was dealt from those that need no photograph. Once a hero photograph is in hand (the client\'s, or a stand-in found with photos.mjs search and fetched), plan again with --redeal --has photo,pictures:<n> to deal the photograph heroes.';
+    }
+  }
   const dealtHero = run(path.join(skill, 'assets/layout/deal.mjs'), [
-    '--type', pageType, '--kind', page, '--has', has, '--carry', [...carry].join(','), '--temper', temper,
+    '--type', pageType, '--kind', page, '--has', heroHas, '--carry', [...carry].join(','), '--temper', temper,
     '--subjects', String(opt('subjects', 1)), ...(opt('no-recent') ? ['--no-recent'] : []),
     // a hero the brief prescribes is planned as given, so deal-drift holds the page to it (#223)
     // a kept deal names its hero and form: printed again, never dealt or recorded again
@@ -1124,7 +1146,7 @@ if (cmd === 'deal') {
   ]);
   // the headline scale and alignment deal.mjs dealt within the template's (deal-1 item 3): printed, recorded, measured
   const { hero, form, book, bookPlace, peekLine, bookLine, scale: heroScale, align: heroAlign, scaleLine, alignLine, files: heroFiles = {} } = dealtHero;
-  const { palette, type, layout } = keep ? keptFrame(keep) : dealFrame(frameHistory, artPalette, hero.face === 'character' ? hero.id : null);
+  const { palette, type, layout, typeNext = [] } = keep ? keptFrame(keep) : dealFrame(frameHistory, artPalette, hero.face === 'character' ? hero.id : null);
   // a kept deal over a section file of another length: the kept grounds, the close's ground kept last
   if (keep && layout.grounds?.bySection?.length !== sections) {
     const was = layout.grounds?.bySection || ['page'];
@@ -1346,7 +1368,12 @@ if (cmd === 'deal') {
       sceneAfter = { row: nextRow, ground: 'ground-inverse' };
     }
   }
-  const library = keep?.patterns || dealLibrary({ kind: page, rows: sceneAt ? contentRows.filter(r => r.id !== sceneAt) : contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), last: [...(Array.isArray(h.patternsLast) ? h.patternsLast : []), ...(earlier?.big && earlier.bigKind !== 'scene' ? [earlier.big] : []), ...recentIds('patterns')], manifest: kitSections, secondGround, scene: !!motion.scene, order: contentRows.map(r => r.id), sceneRow: sceneAt });
+  // no library pattern on the row the plan names for the turn (story-motion's big moment, built by the builder there when
+  // no scene holds it) nor on the builder's signature row: those rows are the builder's own (fix-31; r14 Haus am Deich: a
+  // pattern dealt onto the signature row). The scene's row was already kept off
+  const ownRows = new Set([sceneAt, turn.row].filter(Boolean));
+  const patternRows = contentRows.filter(r => !ownRows.has(r.id) && !(signatureRow && r.id.split(/\s/)[0] === signatureRow));
+  const library = keep?.patterns || dealLibrary({ kind: page, rows: patternRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), last: [...(Array.isArray(h.patternsLast) ? h.patternsLast : []), ...(earlier?.big && earlier.bigKind !== 'scene' ? [earlier.big] : []), ...recentIds('patterns')], manifest: kitSections, secondGround, scene: !!motion.scene, order: contentRows.map(r => r.id), sceneRow: sceneAt });
   // the page's one big moment (SKILL.md rule 5, the peak): the dealt scene, else a kit section that holds its stage
   // (manifest "big"), on the row that suits it. Every page gets one, whatever its temper (r10: 0 scenes on 10 pages)
   let big = keep ? keep.big || null : null;
@@ -1469,7 +1496,12 @@ if (cmd === 'deal') {
   const sectionPairs = sectionPairsRaw ? sectionPairsRaw.map(pairList) : null;
   const CLOSE_RECIPE = {
     'close-type': 'the h2 large, one line and the button at its own width, the terms in .terms beside it; no picture (starter.html: the default closing__cta close--type)',
-    'close-word': 'the h2 and the button on one row, then the name across the .wrap; no picture (starter.html: template close-word)',
+    // the name across the wrap is a large wordmark: a quiet page shows it only with the dealt large wordmark (sections.md,
+    // sections-library.md close-word; system.css hides it otherwise), and then the footer's name stays small (fix-31 8c,
+    // r14 Fieldnote: the plan said the name shows, system.css hid it)
+    'close-word': expressive ? 'the h2 and the button on one row, then the name across the .wrap; no picture (starter.html: template close-word)'
+      : footerWordmark ? 'the h2 and the button on one row, then the name across the .wrap: it is the page\'s large wordmark (the footer carries data-wordmark="large" and keeps its own name small); no picture (starter.html: template close-word)'
+      : 'the h2 and the button on one row, without the name line: a quiet page sets the name large only with a dealt large wordmark, so leave out .close__word (system.css hides it); no picture (starter.html: template close-word)',
     'close-split': 'a tinted panel with the h2, one line, up to three supplied facts and the button, beside one picture (starter.html: template close-split)',
     'close-photo': 'the head row (h2, one line, the button), then the client’s photograph down to the links (starter.html: template close-photo)',
   };
@@ -1486,6 +1518,34 @@ if (cmd === 'deal') {
     const was = close, want = pictured(close);
     const alt = dealPart(PART_DECK.filter(e => e.part === 'close' && !e.composition && e.kinds.includes(page) && (!e.tempers || e.tempers.includes(temper)) && !darkClose(e.id) && pictured(e.id) === want && (want || !Object.keys(e.needs || {}).length)), { rand: rng(seed + ':close-dark'), recent: frameHistory.layout?.[page + ':close'] || [] });
     if (alt) { close = alt.id; closeWhy = `${was} stands on its own band of colour above the dark footer of a quiet page: one dark block a page`; const cl = h.layout?.[page + ':close']; if (Array.isArray(cl) && cl.length) cl[cl.length - 1] = close; }
+  }
+  // a quiet page keeps to three flat grounds (the gate's grounds check: the page, one tint, one dark): a dealt close or kit
+  // section that brings a ground of its own the page does not already use is the fourth. The close is dealt again among
+  // those that keep to the page's grounds; a kit section dealt as a pattern is built on the page ground (fix-31; r14
+  // Halde: the colour-turning close and the steps section each brought another ground)
+  const ownGround = id => {
+    const e = PART_DECK.find(x => x.id === id) || kitSections.find(m => m && m.id === id);
+    if (!e?.file) return null;
+    try {
+      const tag = (fs.readFileSync(path.join(skill, e.file), 'utf8').match(new RegExp('<[a-z]+[^>]*data-(?:part|pattern)="' + id + '"[^>]*>')) || [''])[0];
+      if (/data-scroll=["']?turn\b|\bground-brand\b/.test(tag)) return 'ground-brand';
+      const m = tag.match(/\bground-(inverse|surface|lit)\b/);
+      return m ? 'ground-' + m[1] : null;
+    } catch { return null; }
+  };
+  if (!keep && temper === 'quiet' && !expressive) {
+    const used = new Set(['page', ...(layout.grounds?.bySection || []).filter(g => g && g !== 'page'), ...(FOOTER_GROUND[layout.footer] ? [FOOTER_GROUND[layout.footer]] : [])]);
+    const fourth = g => g && !used.has(g) && used.size >= 3;
+    if (close && fourth(ownGround(close))) {
+      const was = close, want = pictured(close);
+      const alt = dealPart(PART_DECK.filter(e => e.part === 'close' && !e.composition && e.kinds.includes(page) && (!e.tempers || e.tempers.includes(temper)) && !fourth(ownGround(e.id)) && pictured(e.id) === want && (want || !Object.keys(e.needs || {}).length) && !(darkFooter && darkClose(e.id))), { rand: rng(seed + ':close-grounds'), recent: frameHistory.layout?.[page + ':close'] || [] });
+      if (alt) { close = alt.id; closeWhy = `${was} brings a ground of its own, a fourth on a quiet page that already shows ${[...used].join(', ')}`; const cl = h.layout?.[page + ':close']; if (Array.isArray(cl) && cl.length) cl[cl.length - 1] = close; }
+    }
+    if (close && ownGround(close)) used.add(ownGround(close));
+    for (const s of library.sections) {
+      const g = s.kit ? ownGround(s.id) : null;
+      if (fourth(g)) s.onPage = g; else if (g) used.add(g);
+    }
   }
   // the nav, footer and close as finally dealt go into the machine's recent deals (recent.mjs): the next build in another
   // folder is dealt others while others fit (look-r13: one close, one footer on two pages of a round)
@@ -1510,7 +1570,7 @@ if (cmd === 'deal') {
     picture: { id: pictureDeal.pick.id, family: pictureDeal.pick.family, returns: pictureDeal.returns }, words: wordsDeal, scale: scaleDeal.id, wordmark: { face: wordmarkDeal.face, big: wordmarkDeal.big },
     rhythm, ...(signatureOwn ? { signature: signatureOwn } : {}),
     actionColour, footerWordmark, headline, ...(requestedMascot ? {mascot: placements} : {}), ...(shows ? {shows} : {}),
-    version: '2.5.4', kind: page, pageType, trade: trade || null, temper, temperWhy, sections, palette: artPalette ? "art" : palette.id, type: type.id,
+    version: '2.5.4', kind: page, pageType, trade: trade || null, temper, temperWhy, sections, palette: artPalette ? "art" : palette.id, type: type.id, ...(typeNext.length ? { typeNext } : {}),
     hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroScale, ...(heroAlign ? { heroAlign } : {}), heroPeek: peek, heroBook: book, ...(book && bookPlace ? { bookPlace } : {}), entrance: entrance.id, motionDeal: keep ? keep.motionDeal : MOTION_DEAL, ...(headingReveal ? { headingReveal } : {}), ...(curve ? { curve } : {}), ...(hover ? { hover } : {}), reveals, nav: layout.nav, footer: layout.footer,
     close, buttons: layout.buttons, mark: layout.mark, grounds: layout.grounds, density: layout.density,
     align: gradient?.slot === 'close' && layout.align !== 'left' ? 'centred heads on proof, left on the closing band' : layout.align, pictures: layout.pictures, compositions: comps, own: sections < 6 ? 1 : 2,
@@ -1634,6 +1694,7 @@ if (cmd === 'deal') {
   for (const s of ideas) line('ideas', s.id + ': ' + s.line);
   for (const [name, why] of Object.entries(sub)) line('sub', name + ': ' + why + '. ' + ref + '/subskills/' + name + '/SKILL.md');
   if (photoNote) line('photos', photoNote);
+  if (leadNote) line('hero photo', leadNote);
   else if (!techPage || assets.has('photo')) line('photos', "show the subject itself with client pictures, a built view or a matching photograph (references/photos.md)");
   line('reveals', reveals === 'rise' ? 'rise · every content section reveals as it enters: ' + (headingReveal ? 'data-reveal="heading" on its h2 (it arrives as the headings line says)' : 'data-reveal="lines" on its h2 (the lines rise from a mask)') + ', "stagger" on a list or grid and "up" on a block (the content follows 60 to 90ms apart), "up" or "stagger" on a picture or product window too (it takes the reveal size line); 600 to 900ms on the page\'s curve (a picture\'s larger reveal 1000ms), travel 16px for text, what arrives together at most 240ms apart, never a bounce; no reveal inside a block that itself reveals, none on an element that carries a data-scroll. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
     : reveals === 'fade' ? 'fade · mark one section content block data-reveal="fade".' : 'none');
@@ -1652,7 +1713,9 @@ if (cmd === 'deal') {
   const alignNote = s => (s.align || patternAlign(s.id)) === 'centre'
     ? 'heading centred: this pattern\'s own alignment wins inside its section. Set data-align="centre" on its <section> beside data-pattern and .section-head--center on its heading block; the align line holds everywhere else.'
     : plan.align !== 'left' ? 'heading on the left: this pattern\'s own alignment wins inside its section, whatever the align line says.' : '';
-  library.sections.forEach((s, i) => { line('pattern ' + (i + 1), s.id + ' on ' + s.row + ': ' + s.why); if (alignNote(s)) console.log(pad + alignNote(s)); blue(s.id, s.kit); });
+  library.sections.forEach((s, i) => { line('pattern ' + (i + 1), s.id + ' on ' + s.row + ': ' + s.why); if (alignNote(s)) console.log(pad + alignNote(s));
+    if (s.onPage) console.log(pad + 'ground: build it on the page ground, without its own ' + s.onPage + ' class: that would be a fourth flat ground on this quiet page (the page, one tint and one dark at most).');
+    blue(s.id, s.kit); });
   // one hero to build, the dealt one: no alternative hero is printed beside it (deal-1 item 2: the builder took its
   // favourite whenever one was offered). A kept plan from before keeps its options in plan.json, unprinted.
   const groundName = g => ({ 'ground-surface': 'tint', 'ground-inverse': 'dark', 'ground-brand': 'brand' })[g] || g;

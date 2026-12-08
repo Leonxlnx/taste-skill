@@ -138,20 +138,21 @@ const AUDIT = `(async () => {
     const r = im.getBoundingClientRect();
     out.imgs.push({ kind: 'img', src: (im.currentSrc || im.src || '').slice(-80), top: Math.round(r.top + sy), w: Math.round(r.width), h: Math.round(r.height), nw: im.naturalWidth, nh: im.naturalHeight,
       hasWH: im.hasAttribute('width') && im.hasAttribute('height'), lazy: im.loading === 'lazy' || srcLazy.get(im) === true, lazySwapped: im.loading !== 'lazy' && srcLazy.get(im) === true, visible: r.width > 0 && r.height > 0,
-      sized: getComputedStyle(im).aspectRatio !== 'auto', scene: !!im.closest('[data-big-scene]') });
+      sized: getComputedStyle(im).aspectRatio !== 'auto', scene: !!im.closest('[data-big-scene]'), cover: getComputedStyle(im).objectFit === 'cover' });
   });
   // CSS background photos and SVG <image>: counted in the bytes already, checked here for slot size and place on the page
   const extra = [];
   document.querySelectorAll('*').forEach(el => {
     const r = el.getBoundingClientRect(); if (r.width < 40 || r.height < 40) return;
-    if (el instanceof SVGImageElement) { const u = el.href && el.href.baseVal; if (u && !/^data:/.test(u)) extra.push({ kind: 'svg', u: new URL(u, location.href).href, el, r }); return; }
+    if (el instanceof SVGImageElement) { const u = el.href && el.href.baseVal; if (u && !/^data:/.test(u)) extra.push({ kind: 'svg', u: new URL(u, location.href).href, el, r, cover: /slice/.test(el.getAttribute('preserveAspectRatio') || '') }); return; }
     const bg = getComputedStyle(el).backgroundImage; if (!bg || bg === 'none') return;
-    for (const m of bg.matchAll(/url\\(["']?([^"')]+)["']?\\)/g)) if (!/^data:/.test(m[1])) extra.push({ kind: 'bg', u: new URL(m[1], location.href).href, el, r });
+    const cover = /cover/.test(getComputedStyle(el).backgroundSize);
+    for (const m of bg.matchAll(/url\\(["']?([^"')]+)["']?\\)/g)) if (!/^data:/.test(m[1])) extra.push({ kind: 'bg', u: new URL(m[1], location.href).href, el, r, cover });
   });
   for (const x of extra.slice(0, 40)) {
     const nat = await size(x.u);
     out.imgs.push({ kind: x.kind, src: x.u.slice(-80), top: Math.round(x.r.top + sy), w: Math.round(x.r.width), h: Math.round(x.r.height), nw: nat ? nat[0] : 0, nh: nat ? nat[1] : 0,
-      hasWH: true, lazy: false, visible: true, sized: true });
+      hasWH: true, lazy: false, visible: true, sized: true, cover: x.cover });
   }
   document.fonts.forEach(f => { if (f.status === 'loaded') out.fonts.push(f.family.replace(/["']/g, '') + '|' + f.weight + '|' + f.style); });
   const P = window.__perf, ever = P.ever;
@@ -278,10 +279,16 @@ function analyse(m, W, timed, glRun, load) {
   const bgFar = imgs.filter(i => i.kind !== 'img' && i.top > m.vh * 1.1 && reqBytes(i.src) > 40 * 1024);
   if (bgFar.length) add('below-fold photos as CSS/SVG background', bgFar.length, count(bgFar.length), 'cannot be lazy: use <img loading="lazy">; ' + nm(bgFar));
   // (a picture inside a held scene is grown by the scene, up to the full screen: its file is sized for that, never counted)
-  const over = imgs.filter(i => i.w > 40 && !i.scene && i.nw > Math.max(300, i.w * 2.2));
-  add('oversized images (natural > 2.2x shown)', over.length, count(over.length), over.slice(0, 3).map(i => `${nm([i])} ${i.nw}px for ${i.w}`).join('; '));
-  const soft = imgs.filter(i => i.w > 120 && i.nw && i.nw < i.w * 0.75);
-  if (soft.length) add('upscaled images (natural < 0.75x shown)', soft.length, 'WARN', soft.slice(0, 3).map(i => `${nm([i])} ${i.nw}px for ${i.w}`).join('; '));
+  // a cover-cropped picture (object-fit: cover, background-size: cover, an SVG image that slices) is drawn wider than its
+  // box when the box is taller than the file's shape: the file needs pixels for the axis it fills, the width it is drawn
+  // at, and the oversized and upscaled counts read that width, as consistency.mjs's photo-upscale does (r14 Halde,
+  // Osteria Lume: a file sized for a tall cover box passed photo-upscale and failed this count; fix-31)
+  const drawn = i => i.cover && i.nw && i.nh && i.h ? Math.max(i.w, Math.round(i.nw * i.h / i.nh)) : i.w;
+  const shown = i => drawn(i) > i.w ? `${i.w} (cover-cropped, drawn ${drawn(i)} wide)` : `${i.w}`;
+  const over = imgs.filter(i => i.w > 40 && !i.scene && i.nw > Math.max(300, drawn(i) * 2.2));
+  add('oversized images (natural > 2.2x shown)', over.length, count(over.length), over.slice(0, 3).map(i => `${nm([i])} ${i.nw}px for ${shown(i)}`).join('; '));
+  const soft = imgs.filter(i => i.w > 120 && i.nw && i.nw < drawn(i) * 0.75);
+  if (soft.length) add('upscaled images (natural < 0.75x shown)', soft.length, 'WARN', soft.slice(0, 3).map(i => `${nm([i])} ${i.nw}px for ${shown(i)}`).join('; '));
   // WebGL (counted on the load that had WebGL on)
   add('WebGL live at load', glRun.atLoad.glLive, rate(glRun.atLoad.glLive, B.glPeak));
   add('WebGL live at bottom', glRun.atEnd.glLive, rate(glRun.atEnd.glLive, B.glPeak));

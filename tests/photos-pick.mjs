@@ -108,4 +108,32 @@ const site = (name, ids, viaHistory) => {
   ok(`one grade: every frame on disk measured; a page that starts warm (${warm.warmth}) is dealt warmer frames (${mean(W).toFixed(2)}) than one that starts cold (${cold.warmth}: ${mean(C).toFixed(2)})`);
 }
 
+// ---------------------------------------------------------------- 4. the brief's own subject (fix-31, round 14)
+// a fresh-pasta kitchen got dried pasta from a jar, a modern stoneware shop antique museum pieces: a frame that takes the
+// other side of the brief's words is never dealt, the rest rank by the brief's words they share
+{
+  assert.equal(P.contradicts('Modern stoneware, thrown on the wheel in Lisbon', 'stoneware bowl ming dynasty metropolitan museum of art'), true);
+  assert.equal(P.contradicts('Fresh pasta rolled by hand every afternoon', 'dried pasta spilling from a glass jar'), true);
+  assert.equal(P.contradicts('A cafe with freshly roasted beans', 'hot water poured from a kettle, jars and cups'), false, 'a jar alone is no contradiction');
+  assert.equal(P.contradicts('A modern hotel full of antique furniture', 'antique chair'), false, 'a brief that names both sides keeps both');
+  assert.equal(P.contradicts('A tailor in the old town', 'antique sewing machine'), false, 'a brief that names neither side keeps both');
+  // the library's own tags carry what the alt does not say: the antique sewing machine never goes to a modern studio
+  const sewing = 'm58901462';
+  assert.ok(byId.get(sewing).tags.includes('antique'), 'the hand-cranked machine is tagged antique');
+  let antique = 0, plain = 0;
+  for (const seed of ['s1', 's2', 's3', 's4', 's5', 's6']) {
+    const args = ['--trade', 'sewing workshop', '--draft-lead', '--pictures', '12', '--sections', 'detail,detail,detail,tools', '--seed', seed];
+    if (dealt(pick([...args, '--brief', 'A modern sewing studio for alterations and new garments'])).some((p) => p.id === sewing)) antique++;
+    if (dealt(pick([...args, '--brief', 'A sewing studio for alterations'])).some((p) => p.id === sewing)) plain++;
+  }
+  assert.equal(antique, 0, 'a modern studio was dealt the antique machine');
+  assert.ok(plain >= 2, 'the antique machine stays in a plain sewing studio deal: ' + plain + ' of 6');
+  // the pasta frame, tagged fresh, leads a bar's food rows when the brief is about fresh pasta
+  const pasta = 'm62125591';
+  const first = (brief) => { const d = dealt(pick(['--trade', 'bar', '--draft-lead', '--pictures', '12', '--sections', 'food,food,food', '--seed', 'p1', ...(brief ? ['--brief', brief] : [])])); return d.findIndex((p) => p.id === pasta); };
+  const ranked = first('Fresh pasta, rolled and cut by hand: tagliatelle every evening');
+  assert.ok(ranked === 0, 'the fresh tagliatelle frame is not the first food frame for a fresh pasta brief: ' + ranked);
+  ok(`the brief's subject: contradicting frames never dealt (the antique machine 0 of 6 modern-studio deals, ${plain} of 6 plain ones), the fresh tagliatelle first for a fresh pasta brief`);
+}
+
 fs.rmSync(TMP, { recursive: true, force: true });

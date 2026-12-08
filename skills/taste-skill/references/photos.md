@@ -30,9 +30,11 @@ swatches, not products. Do one of these:
 1. **Photographs of the same kind of goods as marked stand-ins**: plain stoneware plates for a potter, from the library
    where it holds them or a live search (`photos.mjs search "stoneware plate" --out .`), unbranded, each
    looked at full size, `data-source="stand-in"` on the image, credited in the one footer line, and each listed under
-   "Client must supply" with the photograph of the client's own piece to shoot in its place. On a product, tech or software
-page they carry sections, never the hero, and never go into `--has photo` (the plan deals that page a hero that needs
-no photograph).
+   "Client must supply" with the photograph of the client's own piece to shoot in its place. On a tech or software
+page they carry sections, never the hero. On a shop's or a physical product's page the hero shows the product (the
+gate's `product-shown`): pass them as `--has photo,pictures:<n>` and the plan deals the hero with them, one marked
+stand-in of the same kind of goods at 60% of its frame or more; the other sections and scenes still plan as if none
+were in hand.
 2. **The product's real shape drawn**, only on a page whose picture language is drawings (`craft.md`, Drawn objects),
    never on a page of photographs.
 3. **No picture**: the goods as type (name, size, price, glaze in words) in a list, beside one photograph of the

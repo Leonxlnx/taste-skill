@@ -336,9 +336,12 @@ function sendResult(row,page,scope,active,preview) {
     return fails(title+' claims a send before delivery to '+(endpoint || 'any endpoint'));
   }
   if (draft) {
+    // the button says what happens ("Email the booking", "Write to the studio"): that is the handoff,
+    // with no helper line under it (fix-27; consistency.mjs preview-handoff reads the same words)
+    if (/\b(?:e-?mail|mail|write)\b/i.test(label(page,submit))) return preview();
     const publicNote = words(fields.filter(n => n.start > submit.start && !n.inLabel));
     if (/\bopens? (?:your |an? )?(?:email|mail)(?: app| client)?\b/i.test(publicNote)) return preview();
-    return fails(title+' needs an explanation under the button that the visitor’s email opens');
+    return fails(title+' opens an email draft without saying so: name it in the button (“Email the booking”, “Write to the studio”)');
   }
   const route = /^(?:\/(?!\/)|\.{0,2}\/)?[\w-][\w./-]*(?:\?[^#]*)?$/.test(endpoint);
   if (attr(form,'method').toLowerCase()!=='dialog' && (url || route) && !/\.html?(?:[?#]|$)/i.test(endpoint)) return works();

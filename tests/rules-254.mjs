@@ -123,6 +123,10 @@ if (!variant || variant==='outcomes') {
     ['Download a brochure','file','pretends','<a href="page-without-extension" download>Download</a>'],
     ['Join our mailing list','send','pretends',form('','<button>Join</button><output>Signed up!</output>','onsubmit="return false"')],
     ['Join the preview','send','pretends',form('mailto:list@list.example','<button>Join now</button>'),'form address'],
+    // fix-31: a mailto button that says what opens needs no line under it; one that does not still fails
+    ['Write to the studio','send','preview',form('mailto:studio@list.example','<textarea name="message"></textarea><button>Write to the studio</button>'),'studio endpoint'],
+    ['Join the letter','send','preview',form('mailto:list@list.example','<button>Email the request</button>'),'sign-up endpoint'],
+    ['Join the letter list','send','pretends',form('mailto:list@list.example','<button>Join the list</button>'),'sign-up endpoint'],
     ['Join the mailing list','send','pretends',form('','<button>Join</button>','data-endpoint="/api/signup"')],
     ['Send the enquiry','send','works',form('','<textarea name="message"></textarea><button>Send enquiry</button>','onsubmit="event.preventDefault();fetch(\'/api/send\', {method:\'POST\',body:new FormData(this)})"')],
     ['Join from the kit form','send','works',form('','<button>Join</button>','class="form" data-endpoint="/api/signup"')],

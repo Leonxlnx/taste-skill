@@ -300,9 +300,14 @@ export function rulesLib() {
 // running animations)
 export const LOAD_WATCH = `(() => {
   if (window.__rmLoad) return;
-  const W = window.__rmLoad = { changed: new Set(), t0: 0, first: 0, done: false, frames: 0, hero: null };
+  const W = window.__rmLoad = { changed: new Set(), up: new Map(), t0: 0, first: 0, done: false, frames: 0, hero: null };
   const key = (e) => { const c = getComputedStyle(e); return c.opacity + '|' + c.transform + '|' + c.translate + '|' + c.scale + '|' + c.rotate + '|' + c.clipPath; };
-  let els = null, last = null;
+  // a moved part and the boxes it sat in when it moved: the kit's word-by-word headline wraps each word in a span for
+  // the entrance and puts the text back after it (motion.js splitLines), so the words are gone when the hero is counted
+  // and count as the box they moved in (fix-31 8b, r14 Halde: the words counted nothing, the builder split the foot)
+  const add = (e) => { W.changed.add(e); if (!W.up.has(e)) { const a = []; for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) a.push(p); W.up.set(e, a); } };
+  let els = null, last = null, listed = null;
+  const inListed = (e) => { for (let p = e.parentElement; p; p = p.parentElement) if (listed.has(p)) return true; return false; };
   const ready = () => document.readyState !== 'loading' && [...document.querySelectorAll('link[rel~="stylesheet"]')].every((l) => l.sheet || l.disabled || l.media === 'print');
   const pick = () => {
     const main = document.querySelector('main'); if (!main) return null;
@@ -312,15 +317,18 @@ export const LOAD_WATCH = `(() => {
     return [...main.querySelectorAll('*')].filter((e) => (!e.closest('svg') || e.localName === 'svg') && !/^(script|style|template|source|br|option)$/.test(e.localName) && e.getBoundingClientRect().top < lim).slice(0, 2500);
   };
   const tick = () => {
-    if (!els) { if (ready()) { els = pick(); if (els) { last = els.map(key); W.t0 = performance.now(); } } }
+    if (!els) { if (ready()) { els = pick(); if (els) { last = els.map(key); listed = new Set(els); W.t0 = performance.now(); } } }
     else {
       W.frames++;
-      els.forEach((e, i) => { const k = key(e); if (k !== last[i]) { W.changed.add(e); last[i] = k; if (!W.first) W.first = performance.now(); } });
+      els.forEach((e, i) => { const k = key(e); if (k !== last[i]) { add(e); last[i] = k; if (!W.first) W.first = performance.now(); } });
       for (const a of document.getAnimations()) {
-        const tg = a.effect && a.effect.target; if (!(tg instanceof Element) || !els.includes(tg)) continue;
+        const tg = a.effect && a.effect.target; if (!(tg instanceof Element)) continue;
+        // a part made after the watch began (a word span of a split headline) is read when it sits in a listed box;
+        // the inside of a drawing is still not read
+        if (!listed.has(tg) && (tg.closest('svg') && tg.localName !== 'svg' || !inListed(tg))) continue;
         const tm = a.effect.getComputedTiming(); if (tm.iterations === Infinity) continue;
         const kf = a.effect.getKeyframes ? a.effect.getKeyframes() : [];
-        if (a.transitionProperty ? /opacity|transform|translate|scale|rotate|clip/.test(a.transitionProperty) : kf.some((f) => f.opacity != null || f.transform != null || f.translate != null || f.scale != null || f.clipPath != null)) { W.changed.add(tg); if (!W.first) W.first = performance.now(); }
+        if (a.transitionProperty ? /opacity|transform|translate|scale|rotate|clip/.test(a.transitionProperty) : kf.some((f) => f.opacity != null || f.transform != null || f.translate != null || f.scale != null || f.clipPath != null)) { add(tg); if (!W.first) W.first = performance.now(); }
       }
     }
     // the 1.6 s run from the first part that moves, not from the stylesheets: on a busy machine the page's script
@@ -331,7 +339,12 @@ export const LOAD_WATCH = `(() => {
   };
   setTimeout(tick, 0);
   window.__rmHero = () => {
-    const list = [...W.changed].filter((e) => e.isConnected && W.hero && W.hero.contains(e));
+    if (!W.hero) return { n: 0, parts: [], frames: W.frames, done: W.done };
+    // a part taken out since it moved counts as the nearest box inside the hero that still holds it, and whatever moved
+    // inside the headline is the headline: a headline set word by word is one part, as one that rises whole
+    const h1 = W.hero.querySelector('h1');
+    const live = (e) => { if (e.isConnected) return e; for (const p of W.up.get(e) || []) { if (p === W.hero) return null; if (p.isConnected) return p; } return null; };
+    const list = [...new Set([...W.changed].map(live).filter((e) => e && W.hero.contains(e)).map((e) => (h1 && e !== h1 && h1.contains(e) ? h1 : e)))];
     // a part counts once: the moving parts inside a moving part are its own
     const outer = list.filter((e) => !list.some((o) => o !== e && o.contains(e)));
     const leaf = list.filter((e) => !list.some((o) => o !== e && e.contains(o)));
@@ -634,7 +647,7 @@ export const rulesMod = {
 
 export const motionRuleMod = {
   id: 'motion', phase: 'pass', quick: true,
-  checks: [{ id: 'motion-missing', sev: 'FAIL', what: 'a hero that does not enter as dealt (3 parts in 1.5 s; the picture for settle and aperture; nothing for still), reveals in under 80% of the content sections, no scroll-driven moment with a range a visitor sees (about 80px or .15 of scale), a button or card with no hover transition, or content left hidden under reduced motion' },
+  checks: [{ id: 'motion-missing', sev: 'FAIL', what: 'a hero that does not enter as dealt (3 parts in 1.5 s, a headline set word by word or line by line being one; the picture for settle and aperture; nothing for still), reveals in under 80% of the content sections, no scroll-driven moment with a range a visitor sees (about 80px or .15 of scale), a button or card with no hover transition, or content left hidden under reduced motion' },
     { id: 'motion-big', sev: 'FAIL', what: 'no big moment: no stage held on screen for a screen of scroll or more while at least 40% of the viewport changes inside it, measured on the pixels with motion on at a desktop width' },
     { id: 'motion-hold', sev: 'WARN', what: 'a stage held for more than three screens of scroll (the one scene holds 1 to 3; a route or a walk through rooms takes what its stops need)' }],
   fixes: { 'motion-big': 'build the big moment the plan dealt, as dealt: a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll (references/motion.md, The peak)', 'motion-missing': 'build the motion the contract asks for (references/motion.md; the sections in assets/sections/ carry it): the dealt hero entrance, a reveal in every content section, two scroll-driven moments, hover transitions, and a reduced-motion rule that shows everything' },

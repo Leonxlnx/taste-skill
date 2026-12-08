@@ -825,7 +825,13 @@ async function dealDrift(html, dot, kind, page, frame, source) {
       const colour = c => String(c).trim().toLowerCase().replace(/^#([\da-f])([\da-f])([\da-f])$/, '#$1$1$2$2$3$3');
       if (palette && ['bg','ink','accent'].some(k => colour(frame[k]) !== colour(palette[k]))) record('palette',machine.palette,[frame.bg,frame.ink,frame.accent].join(', '));
       const type = machine.type && library('type').find(t => t.id === machine.type);
-      if (type && (frame.display !== type.display.family || frame.text !== type.text.family)) record('type',machine.type,[frame.display,frame.text].join(', '));
+      // the type line says "take the first", and the next dealt face when the first does not fit (a pixel face at a
+      // fixed 140px headline that leaves the screen): one of the plan's other dealt faces (typeNext) is a WARN that
+      // asks for the reason in the report, any other face a FAIL (fix-31; r14 Saltmarsh: Press Start 2P waived)
+      const builds = t => t && frame.display === t.display.family && frame.text === t.text.family;
+      const next = (Array.isArray(machine.typeNext) ? machine.typeNext : []).map(id => library('type').find(t => t.id === id)).find(builds);
+      if (type && !builds(type) && next) warns.push({check:'deal-drift',where:'type ' + machine.type,msg:'The page sets ' + next.id + ', the next face the plan dealt, in place of ' + machine.type + ': fine when the first did not fit (its headline left the screen, it could not set the words); name why in the report.',fix:'keep ' + next.id + ' and say in the report why ' + machine.type + ' did not fit'});
+      else if (type && !builds(type)) record('type',machine.type,[frame.display,frame.text].join(', '));
     }
     return { fails, warns };
   }
