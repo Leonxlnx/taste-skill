@@ -26,17 +26,16 @@
   body { font-family: var(--font-sans); }
   h1, h2, .display { font-family: var(--font-display); font-weight: 400; letter-spacing: -.01em; }
   .wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--gut, 48px); }
-  .bar { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 var(--gut, 48px); color: #fff; }
+  .bar { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 var(--gut, 48px); color: var(--ink); }
   .bar a { color: inherit; text-decoration: none; }
   .bar nav { display: flex; gap: 28px; }
-  .hero { position: relative; min-height: 100vh; display: grid; align-items: end; color: #fff; overflow: clip; }
+  .hero { position: relative; min-height: 100vh; display: grid; align-items: start; color: var(--ink); overflow: clip; }
   .hero__bg { position: absolute; inset: 0; margin: 0; }
   .hero__bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .hero__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(10 12 14 / .55), rgb(10 12 14 / 0) 55%); }
-  .hero .wrap { position: relative; z-index: 1; width: 100%; padding-bottom: 72px; }
+  .hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: 168px; }
   .hero h1 { font-size: clamp(48px, 7vw, 112px); line-height: .98; margin: 0 0 20px; max-width: 11ch; }
-  .hero .lead { font-size: var(--t-lead); max-width: 34ch; margin: 0 0 32px; color: rgb(255 255 255 / .86); }
-  .hero .btn--secondary { color: #fff; border-color: rgb(255 255 255 / .6); background: transparent; --fill: #fff; --fill-ink: #161a1d; }
+  .hero .lead { font-size: var(--t-lead); max-width: 34ch; margin: 0 0 32px; color: var(--muted); }
+  .hero .btn--secondary { border-color: var(--ink); background: transparent; }
   section.block { padding: 160px 0; }
   .settle { font-size: clamp(56px, 9vw, 152px); line-height: .95; margin: 0 0 64px; }
   .frame { aspect-ratio: 16 / 8; margin: 0; }
