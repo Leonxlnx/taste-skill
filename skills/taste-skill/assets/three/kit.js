@@ -183,16 +183,20 @@ export function studioEnv(ctx, { ground = ctx.palette.bg, warmth = 0.15, key = 1
 }
 
 // A contact shadow: a soft radial falloff on a plane under the object, drawn once on a 2D canvas. On a transparent
-// canvas it darkens the page's own ground. size in world units, squash < 1 for a long object lying down.
-export function contactShadow(ctx, { size = 2, opacity = 0.42, squash = 1, color } = {}) {
+// canvas it darkens the page's own ground. size in world units, squash < 1 for a long object lying down. core: the
+// share of the size the object's foot covers (a round base 7 cm across on a 21 cm shadow: 0.33): the shadow stays
+// dark right to the foot's edge and then falls off fast, so the object sits on the ground instead of floating.
+export function contactShadow(ctx, { size = 2, opacity = 0.42, squash = 1, color, core = 0 } = {}) {
   const { THREE } = ctx;
-  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const R = core ? 512 : 256, c = document.createElement('canvas'); c.width = c.height = R;
   const g = c.getContext('2d');
-  const grd = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  const grd = g.createRadialGradient(R / 2, R / 2, 0, R / 2, R / 2, R / 2);
   // a tight dark core where the object touches, then a long soft tail
-  grd.addColorStop(0, 'rgba(0,0,0,1)'); grd.addColorStop(0.18, 'rgba(0,0,0,0.78)');
-  grd.addColorStop(0.42, 'rgba(0,0,0,0.3)'); grd.addColorStop(0.7, 'rgba(0,0,0,0.08)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
-  g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
+  const stops = core
+    ? [[0, 1], [core * 0.94, 1], [core, 0.86], [core + (1 - core) * 0.05, 0.5], [core + (1 - core) * 0.14, 0.24], [core + (1 - core) * 0.38, 0.08], [core + (1 - core) * 0.7, 0.02], [1, 0]]
+    : [[0, 1], [0.18, 0.78], [0.42, 0.3], [0.7, 0.08], [1, 0]];
+  for (const [at, a] of stops) grd.addColorStop(at, `rgba(0,0,0,${a})`);
+  g.fillStyle = grd; g.fillRect(0, 0, R, R);
   const tex = new THREE.CanvasTexture(c);
   const tint = new THREE.Color(color || mixHex(ctx.palette.bg, '#000000', isDark(ctx.palette.bg) ? 0.8 : 0.72));
   const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size * squash), new THREE.MeshBasicMaterial({ map: tex, color: tint, transparent: true, opacity, depthWrite: false, toneMapped: false }));

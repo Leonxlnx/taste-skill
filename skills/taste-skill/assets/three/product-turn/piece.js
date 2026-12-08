@@ -2,13 +2,13 @@
   product-turn - the one product, made from its real profile, turning as the page scrolls. For a hero (the object
   fills most of the frame's height) or a pinned turn ([data-three-track]: the object turns once over the track).
 
-  Shapes (sizes in cm, the way the thing is made): bottle (500 ml, 29.9 tall, tinted glass with the liquid inside, a
-  cap, a paper label), can (330 ml, 12.25 tall, aluminium with the print round the wall), jar (50 ml cosmetic jar:
+  Shapes (sizes in cm, the way the thing is made): bottle (500 ml, 29.9 tall, lightly tinted glass with the oil inside
+  up to just below the shoulder, a cap, a warm paper label wrapped round 200 degrees and centred on the front), can (330 ml, 12.25 tall, aluminium with the print round the wall), jar (50 ml cosmetic jar:
   thick frosted glass, the cream inside, a lid in the brand colour), vase (22 tall, glazed, open at the top).
   Centripetal Catmull-Rom profiles turned on a lathe (straight walls stay straight); no model files, no image
   textures: the label and the print are drawn on a canvas in the page's display font.
   Light: one studio (a key box upper left, a rim strip, a floor bounce) as a prefiltered environment, plus one key
-  light; a soft contact shadow on the page's ground. Neutral tone mapping, so the palette colours stay true. Glass
+  light; a contact shadow on the page's ground, dark to the edge of the foot and then a short soft tail. Neutral tone mapping, so the palette colours stay true. Glass
   pieces paint the page's ground into the canvas (transmission needs something behind it).
 
   Options (data-three-opts): shape, material (auto | glass | ceramic | metal | matte), color (the body; default
@@ -17,7 +17,7 @@
   shift (moves it across the frame, -0.4..0.4 of the width, so a headline can have the other side), tilt (degrees the
   camera looks down), start (degrees turned at progress 0; the label faces the viewer at 0), clear (clear glass).
 
-  Laptop frame budget, measured (renderer.info, 1440x900 page, host 760x820 at DPR 1.5): bottle 7 calls, 70k
+  Laptop frame budget, measured (renderer.info, 1440x900 page, host 760x820 at DPR 1.5): bottle 9 calls, 87k
   triangles (glass adds the transmission pass: the opaque scene drawn once more at half size); can 4 calls, 39k;
   jar 6 calls, 92k (transmission); vase 2 calls, 67k. Textures: environment cube 256 px, one label 1024 or 2048
   wide, the shadow 256 px: under 6 MB.
@@ -84,35 +84,75 @@ export default {
     });
     const lum = (h) => { const c = new THREE.Color(h); return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b; };   // linear
     const add = (geo, mat, y = 0) => { const m = new THREE.Mesh(geo, mat); m.position.y = y; group.add(m); disposables.push(geo, mat); return m; };
+    // depth: the light that comes through (the glass's transmission, a liquid's colour) is darker where the surface
+    // turns away from the eye, as a longer path through glass or oil would make it
+    const edgeDark = (mat, low) => {
+      mat.onBeforeCompile = (sh) => {
+        sh.fragmentShader = sh.fragmentShader.replace('#include <transmission_fragment>', `#include <transmission_fragment>
+          totalDiffuse *= mix(${low.toFixed(2)}, 1.0, pow(saturate(dot(normal, normalize(vViewPosition))), 0.6));`);
+      };
+      mat.customProgramCacheKey = () => 'edge' + low;
+      return mat;
+    };
+    // the label faces the viewer at progress 0: its middle sits at -start, so the group's start turn brings it round
+    const front = -(opts.start * Math.PI) / 180;
 
     // glass refracts what is behind it: the canvas takes the page's ground (opaque), or the glass would show blank
     if (material(opts.shape) === 'glass') scene.background = new THREE.Color(palette.bg);
-    let height = 0, radius = 0;
+    let height = 0, radius = 0, foot = 0;   // foot: the radius it stands on (cm), for the contact shadow
     const shape = opts.shape;
     const kind = material(shape);
 
     if (shape === 'bottle') {
       // 500 ml: body 7.3 across, heel rounded, long shoulder, neck 2.6 across, a rolled lip under a cap
       const outer = [[0, 0], [2.9, 0.02], [3.5, 0.3], [3.66, 1.1], [3.68, 9], [3.66, 16.5], [3.4, 19.3], [2.6, 21.8], [1.6, 23.7], [1.32, 25], [1.3, 27.4], [0.9, 27.6], [0, 27.6]];
-      const glass = add(lathe(outer, 220), kind === 'glass' ? mats.glass() : mats[kind]());
+      // the glass: lightly tinted, so the oil inside reads darker than the empty shoulder above it
+      const glassMat = kind === 'glass' ? mats.glass() : mats[kind]();
+      if (kind === 'glass' && !opts.clear) { glassMat.attenuationColor = body.clone().lerp(new THREE.Color('#ffffff'), 0.4); glassMat.attenuationDistance = 0.42; glassMat.thickness = 0.35; }
+      add(lathe(outer, 220), kind === 'glass' ? edgeDark(glassMat, 0.62) : glassMat);
       if (kind === 'glass') {
-        // the liquid: the inside of the glass up to 80% of the body, flat on top
+        // the oil: the inside of the glass up to just below the shoulder, flat on top. Opaque, so the glass's
+        // transmission pass sees it and refracts it (a transmissive liquid inside transmissive glass draws nothing)
         const fillTo = 15.2;
         const liquid = [[0, 0.45], [3.1, 0.5], [3.36, 1.4], [3.38, 9], [3.36, fillTo - 0.05], [3.2, fillTo], [0, fillTo]];
-        add(lathe(liquid, 90), new THREE.MeshPhysicalMaterial({ color: body, roughness: 0.15, transmission: 0.55, thickness: 0.6, ior: 1.36, attenuationColor: body, attenuationDistance: 0.4, envMapIntensity: 0.6 }));
-        glass.renderOrder = 2;
+        const oil = new THREE.Color(kit.mixHex('#' + body.getHexString(), '#c8b04a', 0.22)).lerp(new THREE.Color(palette.ink), 0.28);
+        add(lathe(liquid, 90), edgeDark(new THREE.MeshPhysicalMaterial({ color: oil, roughness: 0.32, envMapIntensity: 0.35 }), 0.38));
       }
       // the cap: a short cylinder with a soft top edge, in the ink or the accent
       const capPts = [[0, 0], [1.6, 0], [1.66, 0.3], [1.66, 3.3], [1.5, 3.62], [0, 3.66]];
       add(lathe(capPts, 40, 64), mats.metal(kit.mixHex(palette.ink, '#808080', darkGround ? 0.55 : 0.1)), 26.2 * cm).material.roughness = 0.38;
       if (opts.label) {
-        // a paper label round the front of the body
-        const tex = band(1024, 560, kit.mixHex(palette.bg, '#ffffff', 0.82), palette.ink, opts.sub);
+        // a paper label wrapped round 200 degrees of the body, centred on the front, so both its ends sit past the
+        // silhouette at progress 0. Three panels: the front 110 degrees carries the type, two plain wings carry the
+        // paper round the sides (a single texture would average its type into the paper at the silhouette, where the
+        // deep mip levels are read, and show dark dashes there). Each texture keeps the paper's own proportions (arc
+        // length x height), so the type is not stretched. Warm paper, a faint edge where the paper ends.
         const rl = widest(outer, 4.8, 12.4) + 0.02;   // just outside the glass, or the glass draws over the paper
-        const g = new THREE.CylinderGeometry(rl * cm, rl * cm, 7.2 * cm, 64, 1, true, -1.15, 2.3);
-        add(g, mats.paper(tex), 8.6 * cm);
+        const deg = Math.PI / 180, arc = 200 * deg, arcC = 110 * deg, wing = (arc - arcC) / 2, lh = 7.2;
+        const paper = kit.mixHex(kit.mixHex(palette.bg, '#ffffff', 0.7), '#f1e6cf', 0.38);
+        const edge = 'rgba(60,45,20,0.2)';
+        const panel = (a0, len, tex) => {
+          // transparent (at full opacity): left out of the glass's transmission pass, so the glass beside the label
+          // never shows a refracted second copy of it
+          const m = mats.paper(tex); m.side = THREE.FrontSide; m.transparent = true; m.roughness = 0.82; m.envMapIntensity = 0.55; m.specularIntensity = 0.35;
+          add(new THREE.CylinderGeometry(rl * cm, rl * cm, lh * cm, Math.max(8, Math.round(len / deg)), 1, true, a0, len), m, 9.2 * cm);
+          disposables.push(tex);
+        };
+        const W = 2048, Hh = Math.round((W * lh) / (rl * arcC)), pxcm = W / (rl * arcC), e = Math.max(2, Math.round(pxcm * 0.035));
+        panel(front - arcC / 2, arcC, kit.labelTexture(ctx, {
+          w: W, h: Hh, ground: paper, ink: palette.ink,
+          lines: [{ text: opts.label, font: `${font.weight} ${Math.round(pxcm * 1.25)}px ${font.family}`, x: W / 2, y: opts.sub ? Hh * 0.43 : Hh * 0.5 }]
+            .concat(opts.sub ? [{ text: opts.sub, font: `500 ${Math.round(pxcm * 0.36)}px ${font.family}`, x: W / 2, y: Hh * 0.43 + pxcm * 1.25, alpha: 0.7 }] : []),
+          draw(g, w, h) { g.fillStyle = edge; g.fillRect(0, 0, w, e); g.fillRect(0, h - e, w, e); },
+        }));
+        // the wings: paper, the same edge top and bottom, and the cut end of the paper on the outer side
+        const ww = 256, wh = Math.round((ww * lh) / (rl * wing)), we = Math.max(1, Math.round((e * wh) / Hh));
+        const wingTex = (endAt) => kit.labelTexture(ctx, { w: ww, h: wh, ground: paper, ink: palette.ink,
+          draw(g, w, h) { g.fillStyle = edge; g.fillRect(0, 0, w, we); g.fillRect(0, h - we, w, we); g.fillRect(endAt ? w - 2 : 0, 0, 2, h); } });
+        panel(front - arc / 2, wing, wingTex(0));
+        panel(front + arcC / 2, wing, wingTex(1));
       }
-      height = 29.9; radius = 3.7;
+      height = 29.9; radius = 3.7; foot = 3.6;
     } else if (shape === 'can') {
       const outer = [[0, 0.55], [1.9, 0.25], [2.55, 0.02], [2.95, 0.18], [3.28, 0.9], [3.3, 1.4], [3.3, 6], [3.3, 10.6], [3.15, 11.35], [2.8, 11.85], [2.74, 12.05], [2.82, 12.22], [2.62, 12.25], [2.5, 12.0], [0, 12.0]];
       add(lathe(outer, 200), mats.metal('#e4e6e9'));
@@ -121,11 +161,11 @@ export default {
       const tex = kit.labelTexture(ctx, { w: 2048, h: 1024, ground: hex, ink: lum(hex) < 0.3 ? '#ffffff' : palette.ink,
         lines: opts.label ? [{ text: opts.label, font: `${font.weight} 300px ${font.family}`, x: 1024, y: 470 }].concat(opts.sub ? [{ text: opts.sub, font: `500 64px ${font.family}`, x: 1024, y: 760, alpha: 0.8 }] : []) : [] });
       const rb = widest(outer, 1.3, 10.7) + 0.012;
-      add(new THREE.CylinderGeometry(rb * cm, rb * cm, 9.3 * cm, 128, 1, true, Math.PI, Math.PI * 2), mats.printed(tex), 6.0 * cm);
+      add(new THREE.CylinderGeometry(rb * cm, rb * cm, 9.3 * cm, 128, 1, true, front + Math.PI, Math.PI * 2), mats.printed(tex), 6.0 * cm);
       // the tab, a small flat ring on the lid
       const tab = add(new THREE.TorusGeometry(0.55 * cm, 0.12 * cm, 8, 24), mats.metal('#c8cbd0'), 12.08 * cm);
       tab.rotation.x = Math.PI / 2; tab.scale.set(1.6, 1, 0.3); tab.position.z = 0.9 * cm;
-      height = 12.25; radius = 3.3;
+      height = 12.25; radius = 3.3; foot = 2.9;
     } else if (shape === 'jar') {
       // a 50 ml cosmetic jar: thick frosted glass with a heavy base, the cream inside, a lid in the brand colour
       const outer = [[0, 0], [3.0, 0], [3.4, 0.12], [3.55, 0.5], [3.58, 1.2], [3.58, 3.6], [3.5, 4.05], [3.25, 4.2], [3.2, 4.75], [0, 4.75]];
@@ -135,7 +175,7 @@ export default {
       add(lathe([[0, 1.1], [2.9, 1.1], [3.08, 1.3], [3.1, 3.55], [2.7, 3.7], [0, 3.72]], 80), new THREE.MeshPhysicalMaterial({ color: kit.mixHex(palette.bg, '#ffffff', 0.75), roughness: 0.6, sheen: 0.4, sheenColor: new THREE.Color('#ffffff') }));
       const lid = [[0, 0], [3.5, 0], [3.66, 0.12], [3.7, 0.5], [3.7, 1.45], [3.6, 1.66], [3.3, 1.72], [0, 1.74]];
       add(lathe(lid, 80), opts.material === 'metal' ? mats.metal() : mats.matte(body), 4.3 * cm);
-      height = 6.04; radius = 3.7;
+      height = 6.04; radius = 3.7; foot = 3.5;
     } else if (shape === 'vase') {
       const outer = [[0, 0.5], [2.6, 0.45], [2.9, 0], [3.4, 0.05], [4.9, 3], [5.6, 7.5], [5.4, 11.5], [4.3, 15], [2.6, 18.3], [2.2, 19.6], [2.35, 21], [2.75, 21.9], [2.85, 22.05]];
       const inner = [[2.45, 22.05], [2.3, 21.2], [1.85, 19.6], [2.2, 18.2], [3.95, 15], [5.0, 11.5], [5.15, 7.5], [4.5, 3.2], [2.8, 1.1], [0, 1.05]];
@@ -143,13 +183,14 @@ export default {
       pts[0].x = 0;
       const g = new THREE.LatheGeometry(pts, 128); g.computeVertexNormals();
       add(g, kind === 'glass' ? mats.glass() : mats[kind]());
-      height = 22.05; radius = 5.6;
+      height = 22.05; radius = 5.6; foot = 3.3;
     }
 
     // centre the object on its height
     group.position.y = -height * cm / 2;
+    // the contact shadow: dark right to the edge of the foot, then a short soft tail on the ground
     const shadowSize = radius * cm * 3.4;
-    const shadow = kit.contactShadow(ctx, { size: shadowSize, opacity: darkGround ? 0.7 : 0.48 });
+    const shadow = kit.contactShadow(ctx, { size: foot * cm * 5.2, core: 1 / 2.6, opacity: darkGround ? 0.78 : 0.58 });
     shadow.position.y = -height * cm / 2 + 0.001;
     scene.add(shadow);
     disposables.push(shadow.geometry, shadow.material, shadow.material.map);
