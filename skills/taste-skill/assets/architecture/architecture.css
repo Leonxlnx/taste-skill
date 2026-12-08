@@ -129,36 +129,12 @@ svg .ar-part { transform-box: fill-box; }
 .ar-on .ar-zoom__pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / .62), rgb(0 0 0 / 0) 60%); opacity: clamp(0, (var(--ar-p) - .55) / .2, 1); }
 /* the picture is laid out for the whole screen; its subject sits where the window opens (object-position) */
 .ar-on .ar-zoom__pic > :is(img, video) { object-position: var(--ar-focus, 72% 50%); }
-.ar-on .ar-zoom__copy { position: absolute; left: max(var(--gut), (100vw - var(--container)) / 2); width: min(42vw, 560px); margin: 0; top: 50%; translate: 0 calc(-50% + var(--ar-top) / 2 - var(--ar-p) * 120px); opacity: clamp(0, 1 - var(--ar-p) * 3.4, 1); }
+.ar-on .ar-zoom__copy { position: absolute; left: max(var(--gut), (100vw - var(--container)) / 2); width: min(42vw, 560px); margin: 0; top: 50%; translate: 0 calc(-50% + var(--ar-top) / 2 - var(--ar-p) * 120px); opacity: clamp(0, 1 - var(--ar-p) * 7, 1); }
 .ar-on .ar-zoom[data-ar-at="1"] .ar-zoom__copy { visibility: hidden; }
 .ar-on .ar-zoom__next { position: absolute; left: max(var(--gut), (100vw - var(--container)) / 2); bottom: 9vh; width: min(100% - 2 * var(--gut), 640px); margin: 0; padding: 0; color: #fff; --heading-ink: #fff; opacity: clamp(0, (var(--ar-p) - .62) / .2, 1); translate: 0 calc(clamp(0, 1 - (var(--ar-p) - .62) / .2, 1) * 32px); }
 
 /* =====================================================================================================
-   6  travelled-path: one drawn route runs down the page and the page moves along it, stop by stop
-   ===================================================================================================== */
-.ar-path { position: relative; }
-.ar-path__line, .ar-path__mark { display: none; }
-.ar-stop { padding-block: var(--s-8); }
-.ar-stop > .wrap { display: grid; gap: var(--s-5); }
-.ar-stop__text { display: grid; gap: var(--s-4); }
-.ar-stop__text h2 { max-width: 16ch; }
-.ar-stop__text p { max-width: 42ch; }
-.ar-on .ar-path__line { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
-.ar-on .ar-path__trail { fill: none; stroke: color-mix(in oklab, var(--ink) 22%, transparent); stroke-width: 3; stroke-dasharray: 2 12; stroke-linecap: round; }
-.ar-on .ar-path__done { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
-.ar-on .ar-path__mark { display: block; position: absolute; left: 0; top: 0; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: var(--accent); z-index: 2; pointer-events: none; }
-.ar-on .ar-stop { padding-block: calc(var(--ar-vh) * .16); position: relative; }
-.ar-on .ar-stop > .wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
-.ar-on .ar-stop__text { grid-column: 1 / 6; grid-row: 1; }
-.ar-on .ar-stop > .wrap > .ar-plate { grid-column: 8 / 12; grid-row: 1; z-index: 1; aspect-ratio: 1; }
-.ar-on .ar-stop:nth-of-type(even) .ar-stop__text { grid-column: 8 / -1; }
-.ar-on .ar-stop:nth-of-type(even) > .wrap > .ar-plate { grid-column: 2 / 6; }
-/* a stop the route has not reached yet waits in a quieter state; .is-on and .was-on are the reached ones */
-.ar-on .ar-stop > .wrap > .ar-plate { transition: filter 500ms var(--ar-ease), scale 500ms var(--ar-ease); filter: saturate(.15) brightness(.92); scale: .94; }
-.ar-on .ar-stop:is(.is-on, .was-on) > .wrap > .ar-plate { filter: none; scale: 1; }
-
-/* =====================================================================================================
-   7  snap-chapters: each chapter is one full screen; the page settles on a chapter when the scroll stops near it
+   6  snap-chapters: each chapter is one full screen; the page settles on a chapter when the scroll stops near it
    ===================================================================================================== */
 .ar-chapter { padding-block: var(--s-9); }
 .ar-chapter > .wrap { display: grid; gap: var(--s-6); }
@@ -182,7 +158,7 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 .ar-snap__rail a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 /* =====================================================================================================
-   8  index-first: the page opens on the list itself; each row leads to its detail further down
+   7  index-first: the page opens on the list itself; each row leads to its detail further down
    ===================================================================================================== */
 .ar-index { padding-top: calc(var(--ar-top) + var(--s-8)); padding-bottom: var(--s-9); }
 .ar-index > .wrap { display: grid; gap: var(--s-7); }
@@ -222,16 +198,16 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 }
 
 /* =====================================================================================================
-   9  long-read: one column of text, notes in the margin beside the line they belong to, a line that shows how far
+   8  long-read: one column of text, notes in the margin beside the line they belong to, a line that shows how far
    ===================================================================================================== */
 .ar-read { padding-block: calc(var(--ar-top) + var(--s-8)) var(--s-9); }
 .ar-read__line { display: none; }
-.ar-read__body { width: min(100% - 2 * var(--gut), 660px); margin-inline: auto; display: grid; gap: var(--s-5); font-size: var(--t-lead); line-height: 1.6; }
+.ar-read__body { width: min(100% - 2 * var(--gut), 660px); margin-inline: auto; display: grid; gap: var(--s-5); font-size: clamp(18px, 1.4vw, 21px); line-height: 1.6; }
 .ar-read__body > * { min-width: 0; }
 .ar-read__body h1 { max-width: 14ch; margin-bottom: var(--s-4); }
 .ar-read__body h2 { margin-top: var(--s-8); max-width: 18ch; scroll-margin-top: calc(var(--ar-top) + 24px); }
 .ar-read__body > .ar-plate { margin-block: var(--s-5); }
-.ar-note { font-size: var(--t-small); line-height: 1.5; color: var(--muted); padding-left: var(--s-4); border-left: 3px solid var(--accent); }
+.ar-note { font-size: 15px; line-height: 1.5; color: var(--muted); padding-left: var(--s-4); border-left: 3px solid var(--accent); }
 .ar-note strong { color: var(--ink); font-weight: 600; display: block; }
 .ar-read__sign { display: grid; gap: var(--s-1); margin-top: var(--s-5); }
 @media (min-width: 1100px) {
@@ -245,7 +221,7 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 .ar-on .ar-read[data-ar-in] .ar-read__line { opacity: 1; }
 
 /* =====================================================================================================
-   10  day-journey: the page is a day (or a season, a route in time); a bar keeps the hour and the ground moves with it
+   9  day-journey: the page is a day (or a season, a route in time); a bar keeps the hour and the ground moves with it
    ===================================================================================================== */
 .ar-day { --ar-day-a: color-mix(in oklab, var(--p-bg) 90%, var(--p-accent)); --ar-day-b: var(--p-bg); --ar-day-c: var(--p-surface); }
 .ar-day__bar { display: none; }
@@ -256,7 +232,9 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 .ar-hour__text p { max-width: 42ch; }
 .ar-hour__time { color: var(--accent); font-variant-numeric: tabular-nums; }
 .ar-on .ar-day { --a: clamp(0, var(--ar-p) * 2, 1); --b: clamp(0, var(--ar-p) * 2 - 1, 1);
-  background: color-mix(in oklab, color-mix(in oklab, var(--ar-day-a), var(--ar-day-b) calc(var(--a) * 100%)), var(--ar-day-c) calc(var(--b) * 100%)); }
+  --ar-day-now: color-mix(in oklab, color-mix(in oklab, var(--ar-day-a), var(--ar-day-b) calc(var(--a) * 100%)), var(--ar-day-c) calc(var(--b) * 100%));
+  background: var(--ar-day-now); }
+.ar-on .ar-day__bar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 44px; background: var(--ar-day-now); }
 .ar-on .ar-day__bar { display: block; position: sticky; top: var(--ar-top); z-index: 4; height: 0; }
 .ar-on .ar-day__bar > div { position: relative; width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; height: 44px; display: flex; justify-content: space-between; align-items: center; font-size: var(--t-small); font-variant-numeric: tabular-nums; color: var(--muted); }
 .ar-on .ar-day__hand { position: absolute; left: calc(var(--ar-p) * 100%); bottom: 0; translate: -50% 0; background: var(--ink); color: var(--bg); padding: 4px 10px; border-radius: 99px; font-weight: 600; white-space: nowrap; top: 50%; bottom: auto; translate: -50% -50%; }
@@ -272,5 +250,5 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 
 /* a phone keeps the kit's side margin */
 @media (max-width: 767px) {
-  .ar-step :is(h2, h3), .ar-stop__text h2, .ar-hour__text h2, .ar-chapter__text :is(h1, h2) { max-width: none; }
+  .ar-step :is(h2, h3), .ar-hour__text h2, .ar-chapter__text :is(h1, h2) { max-width: none; }
 }

@@ -73,21 +73,8 @@
         t.len = Math.max(0, t.row.scrollWidth - t.row.clientWidth);
         t.el.style.setProperty('--ar-len', t.len + 'px');
       }
-      if (t.kind === 'path') buildPath(t);
     }
     frame();
-  }
-
-  // the route: a smooth line through the middle of every stop's picture, down the page
-  function buildPath(t) {
-    const box = t.el.getBoundingClientRect();
-    const pts = t.steps.map((s) => { const r = (s.querySelector('[data-ar-stop]') || s).getBoundingClientRect(); return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top]; });
-    if (!pts.length) return;
-    let dd = `M${pts[0][0].toFixed(1)} 0 L${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
-    for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], m = (y1 - y0) * .5; dd += ` C${x0.toFixed(1)} ${(y0 + m).toFixed(1)} ${x1.toFixed(1)} ${(y1 - m).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`; }
-    t.trail = t.el.querySelector('.ar-path__trail'); t.done = t.el.querySelector('.ar-path__done'); t.mark = t.el.querySelector('.ar-path__mark');
-    t.trail.setAttribute('d', dd); t.done.setAttribute('d', dd);
-    t.total = t.trail.getTotalLength(); t.pts = pts;
   }
 
   /* ---- one read of the scroll position ---- */
@@ -111,16 +98,6 @@
         let best = 0, bd = Infinity;
         t.panels.forEach((el, i) => { const dist = Math.abs(el.offsetLeft + el.offsetWidth / 2 - c); if (dist < bd) { bd = dist; best = i; } });
         setAt(t, best);
-      } else if (t.kind === 'path') {
-        if (!t.total) continue;
-        const y = clamp(mid - r.top, 0, r.height);
-        let a = 0, b = t.total;
-        for (let i = 0; i < 14; i++) { const m = (a + b) / 2; if (t.trail.getPointAtLength(m).y < y) a = m; else b = m; }
-        const pt = t.trail.getPointAtLength(a);
-        t.done.style.strokeDasharray = a.toFixed(1) + ' ' + (t.total + 10).toFixed(1);
-        t.mark.style.transform = `translate(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px)`;
-        let at = -1; for (let i = 0; i < t.pts.length; i++) if (t.pts[i][1] <= y + 2) at = i;
-        setAt(t, at);
       } else if (t.kind === 'index') {
         /* rows set the state (below) */
       } else if (t.steps.length) {
