@@ -33,12 +33,12 @@ export function style(palette){
 
 // one sun for a drawing: o.sun, the direction the light comes from on the page in degrees (0 from the top, 90 from
 // the right, 270 from the left; default 300, the upper left), o['sun-height'] its height above the horizon (5 to 80,
-// default 32). Every lit face, shade face and cast shadow reads it. One shade step: a face turned from the sun and a
+// default 32). Every lit face, shade face and cast shadow reads it. One clear shade step (0.34 toward the shade): a face turned from the sun and a
 // shadow on the ground are the same tone moved toward the shade by `step` (no second shade, no gradient).
 export function sun(o={}){
   const az=((Number(o.sun??300)%360)+360)%360*Math.PI/180, el=Math.max(5,Math.min(80,Number(o['sun-height']??o.sunHeight??32)))*Math.PI/180;
   const dx=Math.sin(az), dy=-Math.cos(az);                     // where the sun is, on the page (y down)
-  return {dx,dy,el,from:dx<=0?'left':'right',len:Math.max(.35,Math.min(3,1/Math.tan(el))),low:el<22*Math.PI/180,step:.2};
+  return {dx,dy,el,from:dx<=0?'left':'right',len:Math.max(.35,Math.min(3,1/Math.tan(el))),low:el<22*Math.PI/180,step:.34};
 }
 export const shadeStep=(st,c,k=.2)=>mix(c,st.shade,k);
 

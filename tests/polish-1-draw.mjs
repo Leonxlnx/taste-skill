@@ -4,11 +4,10 @@
 //    opacity, or the ground moved one step), and stays flat (no gradient, filter or image) and under 120 KB;
 // 2. a lower sun makes longer shadows; a sun on the right mirrors a scene and turns every word back about its x;
 // 3. hills and mountains get shade flanks (valley), houses a shade face one step from their wall;
-// 4. --surface paper marks the SVG for the grounds kit's paper, and grounds.css multiplies it over the paper;
+// 4. no surface option (a grain inside a drawing did not read on the light scenes);
 // 5. svg-quality passes on every drawing made here.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -23,10 +22,10 @@ const light = palettes.find((p) => p.id === 'linen-harbour'), dark = palettes.fi
 const s0 = sun({}), sLow = sun({ 'sun-height': 12 }), sRight = sun({ sun: 60 });
 assert.equal(s0.from, 'left'); assert.equal(sRight.from, 'right');
 assert.ok(sLow.len > s0.len * 1.5, 'a low sun casts longer shadows');
-assert.ok(s0.step > 0.1 && s0.step < 0.3, 'one shade step');
+assert.ok(s0.step >= 0.3 && s0.step <= 0.4, 'one clear shade step');
 
 const make = (kind, preset, o = {}) => kinds[kind].generate({ preset, palette: light, seed: 4, places: 'Depot,Mill bridge,Arden', ...o }).svg;
-const shadows = (svg) => (svg.match(/opacity="0\.2"/g) || []).length;
+const shadows = (svg) => (svg.match(/opacity="0\.34"/g) || []).length;
 let n = 0;
 for (const [kind, presets] of [['scene', ['shore', 'street', 'valley']], ['map', ['town', 'district']]]) {
   for (const preset of presets) for (const palette of [light, dark]) for (const ratio of ['wide', 'tall']) {
@@ -43,7 +42,7 @@ for (const [kind, presets] of [['scene', ['shore', 'street', 'valley']], ['map',
 console.log(`ok - ${n} scenes and maps name their sun, cast shadows, stay flat and pass svg-quality`);
 
 // a lower sun: longer shadows (the rowing boat's shadow on the shore is an ellipse whose rx grows with the length)
-const rx = (svg) => Math.max(...[...svg.matchAll(/<ellipse [^>]*rx="([\d.]+)"[^>]*opacity="0\.2"/g)].map((m) => +m[1]));
+const rx = (svg) => Math.max(...[...svg.matchAll(/<ellipse [^>]*rx="([\d.]+)"[^>]*opacity="0\.34"/g)].map((m) => +m[1]));
 assert.ok(rx(make('scene', 'shore', { 'sun-height': 12 })) > rx(make('scene', 'shore')) * 1.1, 'a low sun did not lengthen the shadows');
 // a sun on the right mirrors the scene and turns the words back
 const right = make('scene', 'valley', { sun: 60 });
@@ -60,11 +59,6 @@ assert.ok(/function flanks\(/.test(scene) && (scene.match(/flanks\(c,/g) || []).
 assert.ok(/rect\(x\+w-sw,base-h,sw,h,c\.sh\(wl\)\)/.test(scene), 'scene.js: the house has no shade face one step from its wall');
 console.log('ok - shade flanks on ranges and hills, shade faces on houses');
 
-// surface
-const surf = make('scene', 'shore', { surface: 'paper' });
-const cli = execFileSync(process.execPath, [join(skill, 'tools', 'draw.mjs'), 'make', 'scene', '--preset', 'shore', '--palette', 'linen-harbour', '--surface', 'paper'], { encoding: 'utf8' });
-assert.match(cli, /^<svg data-draw-surface="paper" /, 'draw.mjs --surface paper does not mark the SVG');
-assert.ok(!/data-draw-surface/.test(surf), 'generate() itself stays unmarked (the CLI marks it)');
-const css = readFileSync(join(skill, 'assets', 'grounds', 'grounds.css'), 'utf8');
-assert.match(css, /\[data-ground="paper"\] > :is\(svg, img\)\[data-draw-surface\][^}]*mix-blend-mode: multiply/, 'grounds.css does not print a drawing on the paper');
-console.log('ok - --surface paper prints the drawing on the grounds kit\'s paper (one grain)');
+// no surface: a grain inside a drawing was invisible on the light scenes at 100% (cut on 8 Dec)
+assert.ok(!/surface/.test(readFileSync(join(skill, 'tools', 'draw.mjs'), 'utf8')), 'draw.mjs still offers a surface');
+console.log('ok - no grain inside drawings');

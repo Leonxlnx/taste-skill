@@ -29,7 +29,7 @@ function ctx(o){
 // the shadow a volume of height h standing on [x0, x1] at `base` casts on the ground, away from the sun (to the right:
 // the drawing is made with the sun on the left); the same shade step as a shade face, as a flat tone over the ground
 function cast(c,x0,x1,base,h,k=1){
-  const d=h*c.sun.len*.55*k, drop=Math.min(d*.08,16*c.u);
+  const d=h*c.sun.len*.8*k, drop=Math.min(d*.07,22*c.u);
   return fill(P([[x0,base],[x1,base],[x1+d,base+drop],[x0+d*.82,base+drop]]),c.st.shade,` opacity="${c.sun.step}"`);
 }
 // the flanks of a range turned from the sun: from every top down to the next low point the ridge is in shade, closed
@@ -79,7 +79,7 @@ function crown(c,x,y,rx,ry,tone){
 }
 function tree(c,x,base,h,{kind='round',t=1}={}){
   const tone=c.depth(t), lit=mix(tone,c.up,.2), w=kind==='round'?h*.62:h*.26; let s='';
-  s+=(()=>{const ox=h*c.sun.len*.3; return oval(x+ox,base+Math.min(h*.02,6*c.u),ox+w*.3,h*.045,c.st.shade,` opacity="${c.sun.step}"`);})();
+  s+=(()=>{const ox=h*c.sun.len*.42; return oval(x+ox,base+Math.min(h*.025,8*c.u),ox+w*.3,h*.05,c.st.shade,` opacity="${c.sun.step}"`);})();
   s+=rect(x-h*.025,base-h*.42,h*.05,h*.42,tone);
   if(kind==='round'){
     s+=crown(c,x,base-h*.66,w/2,h*.36,tone);
@@ -94,7 +94,8 @@ function tree(c,x,base,h,{kind='round',t=1}={}){
 // ---------- shore: a headland with a lighthouse, the sea, a boat drawn up on the near beach ----------
 function shore(c){
   const {st,W,H,u,rnd}=c, hz=H*(c.tall?.5:.55); let s='';
-  s+=rect(0,0,W,H,c.sky)+rect(0,hz-48*u,W,48*u,c.haze);
+  const hh=(c.sun.low?110:48)*u;
+  s+=rect(0,0,W,H,c.sky)+rect(0,hz-hh,W,hh,c.haze);
   // the sun low on the left: a flat disc, and its light lying on the water under it
   const sx=W*.27, sy=hz-Math.min(hz*.8,(26+(c.sun.el*180/Math.PI)*4.2)*u), sr=44*u, sun=st.night?mix(st.ink,st.bg,.1):st.paper;
   s+=`<circle cx="${r1(sx)}" cy="${r1(sy)}" r="${r1(sr)}" fill="${sun}"/>`;
@@ -102,7 +103,8 @@ function shore(c){
   const far=ridge(c,-40,W*.5,hz-46*u,26*u,2.4); far[far.length-1][1]=hz; far[far.length-2][1]=hz-10*u;
   s+=fill(smooth(far)+`L${r1(far[0][0])} ${r1(hz)}Z`,c.depth(.08))+flanks(c,far,c.depth(.08),40*u,6*u,.08);
   // the sea in three bands, darker toward the viewer
-  s+=rect(0,hz,W,H-hz,c.water)+rect(0,hz+(H-hz)*.3,W,H,mix(c.water,st.accent,.1))+rect(0,hz+(H-hz)*.62,W,H,mix(c.water,st.accent,.2));
+  // the sea picks up the sky: the far band is the haze over the water, then the water, darker toward the viewer
+  s+=rect(0,hz,W,H-hz,mix(c.haze,c.water,.45))+rect(0,hz+(H-hz)*.12,W,H,c.water)+rect(0,hz+(H-hz)*.36,W,H,mix(c.water,st.accent,.12))+rect(0,hz+(H-hz)*.64,W,H,mix(c.water,st.accent,.24));
   for(let i=0;i<26;i++){const t=Math.pow((i+rnd())/26,1.5), y=hz+6*u+t*(H-hz)*.7, w=(18+t*130)*u*(.5+rnd()*.7), x=sx+(rnd()-.5)*(60+t*260)*u;
     s+=rect(x-w/2,y,w,(1.6+t*5)*u,sun,` opacity="${r1(.85-t*.35)}"`);}
   // a sailing boat on the middle water
@@ -215,10 +217,13 @@ function street(c){
   for(let k=0;k<W/(210*u)+1;k++)s+=rect(k*210*u+40*u,g+ph+(H-g-ph)*.52,96*u,5*u,pv,' opacity=".7"');
   // trees and lamps stand in front, each with its shadow lying to the right on the pavement
   const n=c.tall?2:4;
+  s+=`<clipPath id="${c.id}-wall"><path d="M0 0H${W}V${r1(g)}H0Z"/></clipPath>`;
   for(let k=0;k<n;k++){const tx=W*((k+.5)/n)+(rnd()-.5)*90*u, th=(250+rnd()*70)*u, by=g+ph*.62;
     front+=(()=>{const ox=th*c.sun.len*.32; return oval(tx+ox,by+6*u,ox+th*.12,9*u,st.shade,` opacity="${c.sun.step}"`);})();
     front+=fill(P([[tx-6*u,by],[tx+6*u,by],[tx+3.4*u,by-th*.55],[tx-3.4*u,by-th*.55]]),dark);
     const cy=by-th*.7, rx=th*.27, ry=th*.32;
+    { const ox=th*Math.min(1.6,c.sun.len)*.3, oy=th*.07, lobes=[[0,0,1,1],[-.55,.22,.62,.62],[.56,.2,.6,.6],[-.3,-.5,.6,.56],[.34,-.46,.56,.52]];
+      s+=`<g clip-path="url(#${c.id}-wall)" opacity="${r1(c.sun.step*.6)}" fill="${st.shade}">`+lobes.map(([dx,dy,a,b])=>`<ellipse cx="${r1(tx+ox+dx*rx*1.15)}" cy="${r1(cy+oy+dy*ry)}" rx="${r1(rx*1.15*a*.8)}" ry="${r1(ry*b*.8)}"/>`).join('')+`</g>`; }
     front+=crown(c,tx,cy,rx*1.15,ry,c.depth(.78));
     front+=rect(tx-17*u,by-3*u,34*u,5*u,mix(pv,c.land,.35));
     const lx2=tx+W/n*.46; if(lx2<W){front+=rect(lx2-2.2*u,by-190*u,4.4*u,190*u,dark)+rect(lx2-5*u,by-12*u,10*u,12*u,dark)+rect(lx2-2*u,by-192*u,30*u,3.6*u,dark)+fill(P([[lx2+18*u,by-188*u],[lx2+34*u,by-188*u],[lx2+31*u,by-178*u],[lx2+21*u,by-178*u]]),st.night?lit:dark);}

@@ -70,7 +70,3 @@ html.m-live [data-ground="screen"][data-scroll][data-push="in"].gr-live .gr-scre
 html.m-live [data-ground="screen"][data-scroll][data-push="tilt"].gr-live { perspective: 1800px; }
 html.m-live [data-ground="screen"][data-scroll][data-push="tilt"].gr-live .gr-screen { rotate: x calc(6deg * var(--m-p, 0)); will-change: rotate; }
 
-/* a drawing printed on the paper ground (tools/draw.mjs --surface paper): the paper's fibre shows through the
-   drawing's flat tones, the kit's one grain. <figure class="ground gr-print" data-ground="paper"><svg data-draw-surface ...></figure> */
-.ground.gr-print[data-ground="paper"] { --gr-a: #ffffff; margin: 0; }
-.ground[data-ground="paper"] > :is(svg, img)[data-draw-surface] { display: block; width: 100%; height: 100%; mix-blend-mode: multiply; }

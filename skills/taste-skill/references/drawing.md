@@ -29,8 +29,6 @@ On earlier test pages the drawn pictures were small and sat in boxes on a white 
 
 Light: `--sun <degrees>` is where the light comes from on the page (300 the upper left, 60 the upper right; a scene with the sun on the right is drawn mirrored, its words stay readable), `--sun-height <5-80>` how high (32 by default; 10 to 18 for a morning or an evening page: long shadows, the sun disc near the ridge). Maps take the same flags: blocks cast their shadow on the streets, courtyards hold the shadow of their sun-side walls.
 
-Surface: `--surface paper` marks the drawing to be printed on the grounds kit's paper (the kit's one grain, `references/grounds.md`): wrap the inline SVG in `<figure class="ground gr-print" data-ground="paper">` with `grounds.css` and `grounds.js`; the fibre shows through the flat tones, felt rather than seen. Never a second grain or a filter in the SVG.
-
 Placement: inline the SVG, give the wrapper the section's full width and a height (`100svh` for a hero, `70svh` for a moment) and set `svg{width:100%;height:100%}`; the drawing crops itself to the box (`preserveAspectRatio="xMidYMid slice"`). Serve the wide composition from 700 px up and the tall one below it. Put text over the calm part only, and check its contrast there.
 
 A scene that does not exist as a preset is drawn by hand in the same way: the planes first (sky, far land, middle, near), then the built things with a lit and a shaded side, then the one thing in the accent. If it cannot be drawn to this level, use a map, a pattern from the mark, or photographs.
