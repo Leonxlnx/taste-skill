@@ -161,23 +161,25 @@
     }
     return { cv, size: 512 };
   };
-  // limewash or plaster: brushed clouds between the base and a darker wash, laid on in broad strokes, mottling and
-  // grain; the wash reads from across the room (a real tonal range), the strokes stay soft so text can sit on it
+  // limewash or plaster: large soft clouds (about half a tile across) of a slightly darker wash over the base, laid
+  // on in crossing diagonal strokes, with a fine grain; low contrast (a few lightness steps), so it is felt beside a
+  // photograph of the room and never reads as smoke
   T.limewash = (k) => {
-    const S = Math.round(720 * Math.min(k.dpr, 1.25)), n = noise2(k.seed), n2 = noise2(k.seed + 5), r = rng(k.seed + 3);
-    const ra = ramp([[0, mix(k.a, [1, 1, 1], 0.18)], [0.5, k.a], [0.8, mix(k.a, k.b, 0.5)], [1, mix(k.a, k.b, 0.8)]], 256);
+    const S = Math.round(900 * Math.min(k.dpr, 1.25)), n = noise2(k.seed), n2 = noise2(k.seed + 5), r = rng(k.seed + 3);
+    const ra = ramp([[0, mix(k.a, [1, 1, 1], 0.1)], [0.5, k.a], [1, mix(k.a, k.b, 0.6)]], 256);
     return {
       cv: pixels(canvas(S, S), (x, y, o) => {
         const u = x / S, v = y / S;
-        const wx = tileFbm(n2, u, v, 2, 2, 2), wy = tileFbm(n2, u + 0.37, v + 0.71, 2, 2, 2);
-        // the brush: clouds pulled along a diagonal stroke direction
-        let t = tileFbm(n, u + wx * 0.16 + v * 0, v + wy * 0.16, 3, 3, 4, 0.52) * 1.25 + n2(u * 16, v * 16, 16) * 0.08;
-        t = Math.min(1, Math.max(0, 0.5 + t * 0.95));
-        t = t * t * (3 - 2 * t);
-        const i = Math.min(255, Math.max(0, Math.round(t * 255))) * 3, g = (r() - 0.5) * 0.012;
+        const wx = tileFbm(n2, u, v, 2, 2, 2) * 0.12, wy = tileFbm(n2, u + 0.37, v + 0.71, 2, 2, 2) * 0.12;
+        // clouds two cells a tile, and the brush: strokes stretched along both diagonals (periodic on the tile)
+        const cloud = tileFbm(n, u + wx, v + wy, 2, 2, 4, 0.48);
+        const brush = n2((u + v) * 3, (u - v) * 16, 3, 16) * 0.5 + n2((u - v) * 3 + 7, (u + v) * 16 + 3, 3, 16) * 0.5;
+        let t = 0.5 + cloud * 0.54 + brush * 0.08 + n(u * 24, v * 24, 24) * 0.03;
+        t = Math.min(1, Math.max(0, t));
+        const i = Math.round(t * 255) * 3, g = (r() - 0.5) * 0.01;
         o[0] = ra[i] + g; o[1] = ra[i + 1] + g; o[2] = ra[i + 2] + g;
       }),
-      size: 720,
+      size: 900,
     };
   };
 
