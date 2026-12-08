@@ -43,7 +43,8 @@ export function studyLib(grounds) {
     const found = new Set();
     const add = (el, min = 6000) => { if (!shown(el) || el.closest(OUT)) return; const r = el.getBoundingClientRect(); if (r.width * r.height >= min) found.add(el); };
     for (const el of document.querySelectorAll('img, video, canvas, iframe')) add(el);
-    for (const el of document.querySelectorAll('svg')) if (!el.parentElement || !el.parentElement.closest('svg')) add(el, 40000);
+    // (an svg in a heading is lettering, the drawn wordmark: type, not a picture)
+    for (const el of document.querySelectorAll('svg')) if ((!el.parentElement || !el.parentElement.closest('svg')) && !el.closest('h1, h2, h3, .tt-wordmark, [data-wordmark]')) add(el, 40000);
     for (const el of document.querySelectorAll('.ground[data-ground]')) if (grounds.includes(el.getAttribute('data-ground'))) add(el);
     for (const el of document.querySelectorAll('[data-three], ' + WINDOW)) add(el);
     let n = 0;

@@ -813,6 +813,8 @@ function visualProbe(o) {
     if (el instanceof SVGElement && tag !== 'svg') continue;
     if (tag !== 'svg' && el.closest('svg')) continue;
     if (tag === 'svg' && el.parentElement && el.parentElement.closest('svg')) continue;
+    // lettering in a heading (the type kit's drawn wordmark) is type, not a visual a caption could sit under
+    if (tag === 'svg' && el.closest('h1, h2, .tt-wordmark, [data-wordmark]')) continue;
     const media = /^(img|canvas|video|svg)$/.test(tag), mount = el.matches('[data-fx],[data-print],[data-product],[data-scene],[data-webgl],[data-diagram]');
     // a background picture is a url that is no data: texture (a grain or noise tile under a card is its ground)
     const bg = !media && !mount && picUrls(cs(el).backgroundImage).length > 0 && !/^(body|html|main|section|header|footer|article|nav|aside)$/.test(tag);
@@ -1030,7 +1032,7 @@ function kindProbe() {
     // refusal is counted once more by the guard); big: a large live canvas that is no data-fx ground and no part of a
     // scene (bigGlNonFx)
     gl: G ? { asked: (G.asked || 0) - (G.prodAsked || 0), created: Math.max(0, ((G.asked || 0) - (G.prodAsked || 0)) - ((G.refused || 0) - (G.prodRefused || 0))), prodAsked: G.prodAsked || 0, peak: G.peak, at: (G.peakAt || []).slice(0, 8), refused: G.refused,
-      big: live.filter((c) => { const r = c.getBoundingClientRect(); return r.width >= 0.5 * W && r.height >= 0.4 * H && !prodEls.has(c) && !c.closest('[data-fx], [data-fx-mounted], [data-scene], [data-big-scene], [data-product]'); }).length,
+      big: live.filter((c) => { const r = c.getBoundingClientRect(); return r.width >= 0.5 * W && r.height >= 0.4 * H && !prodEls.has(c) && !c.closest('[data-fx], [data-fx-mounted], [data-scene], [data-big-scene], [data-product]') && !c.matches('.ground > .gr-canvas'); }).length,   // (a grounds-kit shader ground's canvas is the section's ground, no scene)
       outsidePrint: (() => { try { return ((G && G.list) || []).map((x) => x.c && x.c.deref && x.c.deref()).filter((c) => c && !prodEls.has(c) && !c.closest('[data-print], [data-product]')).length; } catch (e) { return G.asked; } })() } : null,
     canvas: (() => { try { const c = live[0] || ((G && G.list) || []).map((x) => x.c && x.c.deref && x.c.deref()).find((e) => e && e.isConnected); if (c) { c.setAttribute('data-vx-gl', ''); const f = first('[data-vx-gl]'); c.removeAttribute('data-vx-gl'); return f; } } catch (e) { /* guard changed */ } return first('canvas'); })(),
     fetched: fetched.slice(0, 300),
@@ -2315,7 +2317,8 @@ function measure(opt) {
     if (cs(k).position !== 'absolute') probs.push('uses ' + cs(k).position + ' positioning where absolute is required');
     if (!inPlacePicture(k0) && (Math.abs(r.l - SX) > 1 || Math.abs(r.r - SX - W) > 1)) probs.push('covers x ' + px(r.l - SX) + ' to ' + px(r.r - SX) + 'px instead of 0 to ' + W + 'px (1px tolerance)');
     if (r.t < s.top - 1 || r.b > s.bottom + 1) probs.push('extends ' + px(Math.max(s.top - r.t, r.b - s.bottom)) + 'px outside the section against a 1px limit');
-    if (cs(k).zIndex !== '0') probs.push('has z-index ' + cs(k).zIndex + ' where 0 is required');
+    // (the grounds kit's own layer, .gr-canvas or .gr-layer at z-index -2 under its isolated .ground, sits under the words as shipped)
+    if (cs(k).zIndex !== '0' && !(k0.matches('.ground > .gr-canvas, .ground > .gr-layer') && cs(s.el).isolation === 'isolate')) probs.push('has z-index ' + cs(k).zIndex + ' where 0 is required');
     const ah = k.getAttribute('aria-hidden') === 'true';
     if (!s.isHero && !(toolLayer(k0) && k0.matches('.ts-divider')) && ht(r) < 0.9 * s.h) probs.push('covers ' + Math.round((ht(r) / s.h) * 100) + '% of the section height, needs 90%');
     const picture = TU(k) === 'IMG' ? k : k.querySelector('img');
@@ -7492,17 +7495,21 @@ function lib(itemContext) {
       }
       return false;
     };
+    // the plan's one scale change (the type kit's statement-text and edge-word: .tt-statement, .tt-edge) is the page's
+    // one dealt jump in size: never ranked against the headings
+    const SCALE_CHANGE = '.tt-statement, .tt-edge';
     const heads = [];
     const closingSection = document.querySelector('main > section:last-of-type');
     for (const h of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
       if (inDrawn(h) || inFixed(h) || h.closest('dialog, .nav__menu, [role="menu"], header nav') || !visible(h)) continue;
       let mx = ownText(h) ? parseFloat(CS(h).fontSize) || 16 : 0;
       for (const e of h.querySelectorAll('*')) if (ownText(e) && shown(e)) mx = Math.max(mx, parseFloat(CS(e).fontSize) || 0);
-      if (!mx) mx = parseFloat(CS(h).fontSize) || 16;
+      // (a heading that is a drawing, the type kit's wordmark: its size is the drawing's height, as a font size reads)
+      if (!mx) { const d = h.querySelector('svg, img'); const dh = d && shown(d) ? d.getBoundingClientRect().height : 0; mx = dh >= 16 ? Math.round(dh) : parseFloat(CS(h).fontSize) || 16; }
       // its lines on screen and its words (a paragraph set as a heading: copy-length)
       const hl = deepLines(h), tops = []; for (const l of hl) if (!tops.some((t) => Math.abs(t - l.top) < Math.max(4, l.height * 0.5))) tops.push(l.top);
       const item = isItem(h);
-      heads.push({ id: idOf(h), sel: sel(h), text: label(h), full: full(h), item, step: h.tagName === 'H3' && !!h.closest('[class*="steps"], [class*="chapters"], [data-moment="pinned-chapters"], [data-moment="photo-chapters"]'), alignmentExempt: !!h.closest('footer,.hero,.closing__cta,[class*="close--"]') || h.closest('section') === closingSection || (/center/.test(CS(h).textAlign) && !!h.closest('section[data-pattern]:is([data-align="centre" i], [data-align="center" i])')), level: +h.tagName[1], fs: Math.round(mx * 10) / 10, foot: !!h.closest('footer'), closeMoment: h.matches('h2[data-moment]') && !!h.closest('main > section:last-of-type'), card: inCard(h) || (item && !!h.closest('article,[role=option]')), doc: doc(h), centred: /center/.test(CS(h).textAlign), lines: tops.length, words: full(h).split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length, moment: (inMoment(h) && !h.matches('h2[data-moment]')) || inKitScene(h) || !!h.closest('main > section:last-of-type .close--type') || !!h.closest('section[data-pattern][data-heading="giant"]') });
+      heads.push({ id: idOf(h), sel: sel(h), text: label(h), full: full(h), item, step: h.tagName === 'H3' && !!h.closest('[class*="steps"], [class*="chapters"], [data-moment="pinned-chapters"], [data-moment="photo-chapters"]'), alignmentExempt: !!h.closest('footer,.hero,.closing__cta,[class*="close--"]') || h.closest('section') === closingSection || (/center/.test(CS(h).textAlign) && !!h.closest('section[data-pattern]:is([data-align="centre" i], [data-align="center" i])')), level: +h.tagName[1], fs: Math.round(mx * 10) / 10, foot: !!h.closest('footer'), closeMoment: h.matches('h2[data-moment]') && !!h.closest('main > section:last-of-type'), card: inCard(h) || (item && !!h.closest('article,[role=option]')), doc: doc(h), centred: /center/.test(CS(h).textAlign), lines: tops.length, words: full(h).split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length, moment: (inMoment(h) && !h.matches('h2[data-moment]')) || inKitScene(h) || !!h.closest('main > section:last-of-type .close--type') || !!h.closest('section[data-pattern][data-heading="giant"]') || !!h.closest(SCALE_CHANGE) });
     }
     // text that is not a heading but is set as large as one (a figure or a price excepted)
     const big = [];
@@ -7511,7 +7518,7 @@ function lib(itemContext) {
       const fs = parseFloat(CS(e).fontSize) || 16; if (fs < 26) continue;
       const t = full(e); if (!/\p{L}{3}/u.test(t) || PRICE.test(t) || !visible(e) || inMarquee(e)) continue;
       let run = false; for (let a = e; a && a !== document.body && !run; a = a.parentElement) run = endless(a); if (run) continue; // a running line
-      if (inMoment(e) || inKitScene(e)) continue; // a dealt moment's or the kit scene's display type is its own size
+      if (inMoment(e) || inKitScene(e) || e.closest(SCALE_CHANGE)) continue; // a dealt moment's or the kit scene's display type is its own size; so is the plan's one scale change
       big.push({ id: idOf(e), sel: sel(e), text: t.slice(0, 48), fs: Math.round(fs * 10) / 10, doc: doc(e) });
     }
     // the hero, the headline, the line after it
@@ -7846,12 +7853,15 @@ function lib(itemContext) {
         flagOffer('service-notice',el,'Use one still, dismissible service fact from the brief above navigation.');
       }
     }
+    // an h1 that is the drawn wordmark (the type kit's svg, or an img) reads as its accessible name: the h1's own
+    // aria-label, else the drawing's aria-label, title or alt
+    const drawnName = (h) => { const d = h.querySelector('svg[aria-label], svg title, img[alt]'); return String(h.getAttribute('aria-label') || (d && (d.getAttribute('aria-label') || d.getAttribute('alt') || d.textContent)) || '').trim().replace(/\s+/g, ' '); };
     const brandEl = document.querySelector('header a[href="/"], header a[href="./"], header a[href="#top"], header a[href="#"], .nav__logo, [class*="logo"] a, a[class*="logo"], a[class*="brand"]');
     const meta = document.querySelector('meta[name="description"]');
     const credits = LIBRARY.test(document.body.innerText || '') ? (document.body.innerText.match(new RegExp(LIBRARY.source, 'ig')) || []).slice(0, 6) : [];
     return {
       vw, vh, heads, big, title: document.title || '', description: meta ? meta.getAttribute('content') || '' : '', brand: brandEl ? full(brandEl).slice(0, 40) : '',
-      h1: h1 ? { id: idOf(h1), sel: sel(h1), text: full(h1), doc: doc(h1) } : null, after, heroText: heroText.replace(/\s+/g, ' ').trim().slice(0, 3000),
+      h1: h1 ? { id: idOf(h1), sel: sel(h1), text: full(h1) || drawnName(h1), doc: doc(h1) } : null, after, heroText: heroText.replace(/\s+/g, ' ').trim().slice(0, 3000),
       hero: hero ? { sel: sel(hero), doc: doc(hero) } : null, last: last && last !== hero ? { sel: sel(last), doc: doc(last), text: label(last.querySelector('h1, h2, h3') || last) } : null,
       previewEvidence, offerFindings, ctas, closeLinks, priced: priced.filter((p) => !p.act).map(({ el, act, ...p }) => p), longBare, links, pages, navLinks, credits,
       cardFam, outranked, twoLooks, linkLooks: [...linkLooks].map(([look, items]) => ({ look, n: items.length, first: items[0] })),

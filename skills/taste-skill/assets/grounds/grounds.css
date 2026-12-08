@@ -14,7 +14,8 @@
 [data-ground="limewash"] { --gr-b: color-mix(in oklab, var(--surface), var(--ink) 9%); }
 [data-ground="terrazzo"] { --gr-b: color-mix(in oklab, var(--surface) 88%, var(--muted)); }
 [data-ground="metal"] { --gr-a: color-mix(in oklab, var(--surface) 85%, var(--muted)); }
-[data-ground="sky"] { --gr-b: color-mix(in oklab, var(--accent) 55%, var(--bg)); }
+/* (html[data-ground] is system.css's page tone, never a ground: the sky's tone stays off the root) */
+:not(html)[data-ground="sky"] { --gr-b: color-mix(in oklab, var(--accent) 55%, var(--bg)); }
 [data-ground="mark"] { --gr-b: var(--accent); }
 [data-ground="duotone"] { --gr-b: color-mix(in oklab, var(--bg) 60%, var(--accent)); }
 [data-ground="photo"] { --gr-ink: var(--p-inv-bg, #111); }

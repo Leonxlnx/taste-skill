@@ -50,6 +50,9 @@ node scripts/ground.mjs check site/index.html
 <section class="ground" data-ground="window" data-quiet="left" data-seed="3"> ... </section>
 ```
 
+A ground goes on a section or a block inside the body. `data-ground` on `<html>` is the page tone of `system.css` (sky,
+sage, painting), not a ground: `grounds.js` never paints the root or the body.
+
 Attributes: `data-src` and `data-focus` (photo grounds), `data-time` and `data-horizon` (sky), `data-mark` (a path in a 100 x 100 box) or `data-initials` (mark), `data-motion="sway"` (leaves), `data-plant="none"` (window without the pot plant), `data-edge` with `--gr-next` and `data-change="wipe"` with `--gr-prev` (changes). Tones: `--gr-a` base, `--gr-b` second tone, `--gr-c` third, `--gr-ink` detail; each ground sets its own defaults from `--bg`, `--surface`, `--ink`, `--muted`, `--accent` in `grounds.css`. Light grounds (`palette: light`) go on a light band of a dark page.
 
 ## The product screen (`screen`)

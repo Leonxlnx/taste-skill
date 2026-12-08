@@ -14,7 +14,7 @@
 //                    in black (or without its stroke), since the selector does not reach into the copy
 //
 // Left alone: icons and drawings under 200x200, logos and marks (in a nav, header, footer, button or link, or marked
-// .logo, .brand, [data-mark], [data-logo]), the kit's own diagram cards, charts and maps ([data-diagram], .dg,
+// .logo, .brand, [data-mark], [data-logo]), lettering (an svg in an h1 or h2, the type kit's .tt-wordmark), the kit's own diagram cards, charts and maps ([data-diagram], .dg,
 // [data-chart], [data-map]), the kit's UI fragments for the drawing checks, and a deliberate line drawing that says
 // so: data-style="line" on the svg or around it (flat-drawing and no-shadow; one weight is still a miss there).
 //
@@ -59,7 +59,7 @@ export function measureCraft(o = {}) {
     }
     return parts.join(' > ');
   };
-  const MARKS = 'nav, header, footer, button, a, .logo, .brand, [data-mark], [data-logo], [class*="logo" i]';
+  const MARKS = 'nav, header, footer, button, a, .logo, .brand, [data-mark], [data-logo], [class*="logo" i], h1, h2, .tt-wordmark, [data-wordmark]';
   const CHARTS = '[data-diagram], .dg, [data-chart], [data-map]';
   const VIEWS = '[data-ui], [data-ui-still], [data-example], .app-frame, .hero__window, .ui-win, .ui-panel, .device, .ts-device, .d-win, .dw';
   const LINE = '[data-style="line"]';

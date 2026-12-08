@@ -708,6 +708,9 @@
     const id = el.dataset.ground;
     if (el.dataset.edge) edge(el, el.dataset.edge, +el.dataset.seed || 1);
     if (!id || id === 'cut') return;
+    // the box the layers sit in (grounds.css .ground: relative, isolated): without it a shader's canvas would sit in the
+    // flow at its own pixel size, an opaque block over the content (round 15's dark strip under a WebGL hero)
+    el.classList.add('ground');
     const rect = el.getBoundingClientRect(), dpr = Math.min(DPR, 2);
     const k = {
       el, id, dpr, seed: (+el.dataset.seed || 1) * 7 + 1,
@@ -746,7 +749,8 @@
       el.dataset.painted = String(Math.round(performance.now() - t0));
     } catch (e) { console.warn('grounds:', id, e && e.message); }
   }
-  const all = () => [...document.querySelectorAll('[data-ground], [data-edge]')];
+  // (data-ground on <html> is system.css's page tone, sky, sage or painting: never a ground to paint; grounds sit in the body)
+  const all = () => [...document.querySelectorAll('[data-ground], [data-edge]')].filter((el) => el !== document.documentElement && el !== document.body);
   let ready;
   function start() {
     ready = Promise.all(all().map(paint)).then(() => { document.documentElement.dataset.grounds = 'ready'; });
