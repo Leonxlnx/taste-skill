@@ -5,7 +5,8 @@
   back together.
 
   The object: a round room speaker, 10 cm across and 12 tall, made from its real parts (lathe profiles, sizes in cm):
-  a rubber foot, a knit fabric shell (a woven rib drawn on a small canvas as a bump map), the battery pack, the
+  a rubber foot, a knit fabric shell (a heathered yarn drawn on a small canvas, colour and a faint bump), the battery
+  pack (two dark cells in a round tray), the
   circuit board with its chips (one instanced draw), the driver (basket, surround, cone, dust cap, magnet), a
   frosted diffuser ring in the accent, the aluminium top with a touch ring cut into it. Assembled it is the product;
   apart it shows the order they go in.
@@ -21,8 +22,8 @@
   progress), hold ([from, to] progress it stays apart), shift (-0.4..0.4 of the width), tilt (degrees the camera
   looks down).
 
-  Laptop frame budget, measured (renderer.info, host 760x820 at DPR 1.5): 27 draw calls (the diffuser's transmission draws the opaque parts once more), 59k triangles, 4 textures
-  (environment cube, the knit bump 256 px, the shadow 256 px), under 4 MB.
+  Laptop frame budget, measured (renderer.info, host 760x820 at DPR 1.5): 27 draw calls (the diffuser's transmission draws the opaque parts once more), 71k triangles, 4 textures
+  (environment cube, the knit 256 px as colour and bump, the shadow 256 px), under 4 MB.
 */
 
 const PARTS = ['top', 'ring', 'driver', 'board', 'battery', 'shell', 'foot'];
@@ -66,28 +67,36 @@ export default {
 
     // materials
     const fabricCol = new THREE.Color(opts.color || kit.mixHex(palette.bg, palette.ink, dark ? 0.25 : 0.68));   // a light knit reads as plastic; a darker one as cloth
+    // the knit: a heathered yarn (short strokes of lighter and darker fibre at random, no rows), as a colour map and a
+    // faint bump. A regular row pattern read as rings turned on a lathe; at this scale a knit shows as heather.
     const knit = (() => {
       const c = document.createElement('canvas'); c.width = c.height = 256;
       const g = c.getContext('2d');
-      g.fillStyle = '#808080'; g.fillRect(0, 0, 256, 256);
-      for (let y = 0; y < 256; y += 8) for (let x = 0; x < 256; x += 8) {
-        const gr = g.createLinearGradient(x, y, x + 8, y);
-        gr.addColorStop(0, '#5a5a5a'); gr.addColorStop(0.5, '#c8c8c8'); gr.addColorStop(1, '#5a5a5a');
-        g.fillStyle = gr; g.fillRect(x + ((y / 8) % 2 ? 4 : 0), y + 1, 8, 6);
+      g.fillStyle = '#e6e6e6'; g.fillRect(0, 0, 256, 256);
+      const R = kit.rng(3);
+      for (let i = 0; i < 5200; i++) {
+        const v = Math.round(196 + R() * 59);
+        g.fillStyle = `rgb(${v},${v},${v})`;
+        const x = R() * 256, y = R() * 256, w = 2 + R() * 4, h = 1 + R() * 1.5;
+        g.fillRect(x, y, w, h); if (x + w > 256) g.fillRect(x - 256, y, w, h);
       }
       const t = new THREE.CanvasTexture(c);
-      t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(72, 32); t.anisotropy = 8;
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(12, 52); t.anisotropy = 8;   // about 2.6 cm a tile both ways on the wall (the lathe gives the wall 1/14 of v)
       return keep(t);
     })();
     const M = {
-      fabric: keep(new THREE.MeshPhysicalMaterial({ color: fabricCol, roughness: 0.92, sheen: 1, sheenRoughness: 0.55, sheenColor: new THREE.Color(fabricCol).lerp(new THREE.Color('#ffffff'), 0.5), bumpMap: knit, bumpScale: 0.8, envMapIntensity: 0.7, side: THREE.DoubleSide })),
+      fabric: keep(new THREE.MeshPhysicalMaterial({ color: fabricCol, map: knit, roughness: 0.94, sheen: 1, sheenRoughness: 0.5, sheenColor: new THREE.Color(fabricCol).lerp(new THREE.Color('#ffffff'), 0.45), bumpMap: knit, bumpScale: 0.25, envMapIntensity: 0.6, side: THREE.DoubleSide })),
       alu: keep(new THREE.MeshPhysicalMaterial({ color: opts.metal || '#d4d6d8', metalness: 1, roughness: 0.34, envMapIntensity: 1.1, side: THREE.DoubleSide })),
       aluDark: keep(new THREE.MeshPhysicalMaterial({ color: '#9a9ea3', metalness: 1, roughness: 0.42, side: THREE.DoubleSide })),
       rubber: keep(new THREE.MeshPhysicalMaterial({ color: kit.mixHex(palette.ink, '#222222', 0.6), roughness: 0.85, side: THREE.DoubleSide })),
       cone: keep(new THREE.MeshPhysicalMaterial({ color: '#2b2c2e', roughness: 0.7, sheen: 0.4, sheenColor: new THREE.Color('#888888'), side: THREE.DoubleSide })),
       board: keep(new THREE.MeshPhysicalMaterial({ color: '#1f2a24', roughness: 0.45, clearcoat: 0.6, clearcoatRoughness: 0.3 })),
       chip: keep(new THREE.MeshPhysicalMaterial({ color: '#17181a', roughness: 0.5 })),
-      cell: keep(new THREE.MeshPhysicalMaterial({ color: kit.mixHex(palette.surface, '#ffffff', 0.4), roughness: 0.4, clearcoat: 0.5 })),
+      // the cells: a dark shrink wrap, matte with a soft sheen; their ends bare steel; the tray a dark moulded plastic
+      cell: keep(new THREE.MeshPhysicalMaterial({ color: kit.mixHex(palette.ink, '#2d3239', 0.6), roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.5, envMapIntensity: 0.7 })),
+      steel: keep(new THREE.MeshPhysicalMaterial({ color: '#c4c7cb', metalness: 1, roughness: 0.3, envMapIntensity: 1 })),
+      tray: keep(new THREE.MeshPhysicalMaterial({ color: kit.mixHex(palette.ink, '#4a4d52', 0.75), roughness: 0.75, envMapIntensity: 0.6, side: THREE.DoubleSide })),
       diffuser: keep(new THREE.MeshPhysicalMaterial({ color: new THREE.Color(palette.accent), roughness: 0.35, transmission: 0.35, thickness: 0.3, envMapIntensity: 0.9, side: THREE.DoubleSide })),
     };
 
@@ -101,10 +110,21 @@ export default {
     mesh(part('foot', 0), lathe(soft([[0, 0], [3.9, 0, 0.15], [4.1, 0.35, 0.1], [0, 0.35]])), M.rubber);
     // shell: a knit tube, open at the top, soft lower edge
     mesh(part('shell', 0.35), lathe(soft([[4.75, 9.6], [4.75, 0.6, 0], [4.85, 0.1, 0.3], [5.0, 0, 0.3], [5.0, 9.6]]), 128), M.fabric);
-    // battery: two cells in a sleeve
+    // battery: two cells lying in a round moulded tray (the pack is as round as the product), steel ends and the
+    // positive nub showing
     const bat = part('battery', 1.4);
-    for (const x of [-1.15, 1.15]) { const m = mesh(bat, keep(new THREE.CylinderGeometry(1.05 * cm, 1.05 * cm, 6.5 * cm, 40)), M.cell, 1.1); m.rotation.z = Math.PI / 2; m.position.x = 0; m.position.z = x * cm; }
-    mesh(bat, lathe(soft([[0, -0.05], [3.4, -0.05, 0.1], [3.4, 0.15], [0, 0.15]]), 64), M.aluDark);
+    mesh(bat, lathe(soft([[0, 0], [3.55, 0, 0.25], [3.75, 0.2, 0.15], [3.75, 1.45, 0.08], [3.55, 1.45, 0.08], [3.55, 0.24], [0, 0.24]]), 96), M.tray);
+    // the cells and their steel ends (the cap with the nub), one instanced draw each, so the pack costs three calls
+    const cells = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.9 * cm, 0.9 * cm, 5.4 * cm, 48)), M.cell, 2);
+    const ends = new THREE.InstancedMesh(lathe([[0, -0.04], [0.78, -0.04], [0.78, 0.04], [0.37, 0.04], [0.34, 0.16], [0, 0.16]], 40), M.steel, 4);
+    {
+      const m4 = new THREE.Matrix4(), qq = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), at = new THREE.Vector3(), e = new THREE.Euler();
+      [-0.98, 0.98].forEach((z, i) => {
+        cells.setMatrixAt(i, m4.compose(at.set(0, 1.14 * cm, z * cm), qq.setFromEuler(e.set(0, 0, Math.PI / 2)), one));
+        [-1, 1].forEach((sgn, j) => ends.setMatrixAt(i * 2 + j, m4.compose(at.set(sgn * 2.72 * cm, 1.14 * cm, z * cm), qq.setFromEuler(e.set(0, 0, -sgn * Math.PI / 2)), one)));
+      });
+    }
+    bat.add(cells, ends);
     // board: a disc with its chips (one instanced draw) and a connector
     const brd = part('board', 4.1);
     mesh(brd, keep(new THREE.CylinderGeometry(4.5 * cm, 4.5 * cm, 0.16 * cm, 96)), M.board, 0.08);

@@ -41,7 +41,7 @@
         "clear"
       ],
       "weight": {
-        "calls": "2-7",
+        "calls": "2-9",
         "triangles": "39k-92k",
         "textureMB": 6
       },
@@ -111,7 +111,7 @@
       ],
       "weight": {
         "calls": 27,
-        "triangles": "59k",
+        "triangles": "71k",
         "textureMB": 4
       },
       "cost": "medium (the diffuser's transmission)"
