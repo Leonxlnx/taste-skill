@@ -26,6 +26,7 @@ const ids = (o) => pi.pictureCandidates(o).map((c) => c.id);
   assert(!ids({ page: 'software', brief: 'api client', has: 'ui' }).includes('ground screen'), 'the screen ground is the screen idea, not a second ground');
   assert.deepEqual(ids({ page: 'place', brief: 'bakery', sceneHero: true }), ['scene'], 'a scene hero is its own picture');
   assert(!ids({ page: 'place', brief: 'bakery', slotHero: true }).some((id) => id.startsWith('type ')), 'a hero with a picture slot takes no type idea');
+  assert.deepEqual(ids({ page: 'place', brief: '', slotHero: true }), ['photo'], 'nothing in hand or in the brief: stand-in photographs, never an empty deal');
   assert(!ids({ ...shore, has: 'photo' }).some((id) => id.startsWith('drawn ')), 'never a drawing on a page with photographs');
   assert(!ids({ ...shore, photoPage: true }).some((id) => id.startsWith('drawn ')), 'never a drawing beside stand-in photographs');
   assert(!ids({ ...shore, has: 'art' }).some((id) => id.startsWith('drawn ')), 'one hand: supplied art keeps the drawing out');

@@ -151,6 +151,9 @@ export function pictureCandidates(o = {}) {
   if (page === 'gaming') out.push({ id: art ? 'art' : 'drawn world', family: art ? 'photo' : 'drawn', weight: 3, why: art ? 'the supplied game art carries the page' : 'the game\'s own world, drawn (subskills/illustrate)' });
   // a scene dealt as the hero is the hero's picture: nothing else is dealt there
   if (o.sceneHero) return [{ id: 'scene', family: 'scene', weight: 1, why: 'the dealt scene is the hero' }];
+  // nothing in hand and nothing in the brief: the hero's slot takes stand-in photographs (the screen on a software page)
+  if (!out.length) out.push(['software', 'tech'].includes(page) ? { id: 'screen', family: 'screen', weight: 1, why: 'nothing else fits: the product\'s own screen at full bleed is the page\'s picture' }
+    : { id: 'photo', family: 'photo', weight: 1, why: 'nothing else fits: stand-in photographs of the subject until the client sends theirs (references/photos.md)', ground: null, comp: 'full-bleed' });
   return out;
 }
 
