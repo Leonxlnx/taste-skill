@@ -106,7 +106,7 @@ function destinationProblem(url) {
 }
 const remedies = {
   go:'Use a destination link. For a missing address use a .example URL with data-needs and list that address under Client must supply.',
-  send:'Supply the fields and receiving endpoint, or open an email draft, explain it under the submit button and list the endpoint under Client must supply.',
+  send:'Supply the fields and receiving endpoint, or open an email draft (the form\'s action a mailto:) whose button says the action and that an email opens ("Book a table by email"), with no line under it, and list the endpoint under Client must supply.',
   play:'Supply the playable file or embed, or show a still without a play control and list the film under Client must supply.',
   file:'Link to the download. For a missing file URL, use a .example link with data-needs and list the download address under Client must supply.',
   show:'Show the requested content. List anything still needed under Client must supply.'

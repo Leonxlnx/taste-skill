@@ -27,6 +27,16 @@ fs.copyFileSync(path.join(SKILL, 'assets', 'type', 'type.css'), path.join(dir, '
 fs.copyFileSync(path.join(SKILL, 'assets', 'system.css'), path.join(dir, 'system.css'));
 const ok = (m) => console.log('ok - ' + m);
 
+// item 5: the email-draft line, one rule in the checker's fix and the forms rules: the button names the email, no line under it
+{
+  const { remedy } = await import(new URL('../skills/taste-skill/scripts/ask-outcome.mjs', import.meta.url).href);
+  const send = remedy('send'), gateMd = fs.readFileSync(path.join(SKILL, 'references', 'gate.md'), 'utf8'), copyMd = fs.readFileSync(path.join(SKILL, 'references', 'copy.md'), 'utf8');
+  assert(/no line under it/.test(send) && !/under the submit button/.test(send), 'ask-outcome\'s fix for a send: the button says the email opens, no line under it: ' + send);
+  assert(!/handoff sentence below it/.test(gateMd) && /no line under it/.test(gateMd), 'gate.md says the same');
+  assert(/No line under it\./.test(copyMd), 'copy.md keeps its rule');
+  ok('the email-draft line: one rule in ask-outcome\'s fix, gate.md and copy.md');
+}
+
 // a wordmark drawn as outlines: three blocky letters per word, two words, in one path (as type.mjs wordmark prints)
 const letters = (x0) => [0, 1, 2].map((i) => { const x = x0 + i * 130; return `M${x} 10h100v20h-80v30h70v20h-70v30h80v20h-100z`; }).join('');
 const wordmark = `<h1 class="tt-wordmark" id="hero-h" aria-label="Osteria Lume"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 140" width="100%" role="img" aria-label="Osteria Lume" class="tt-wordmark-svg"><path fill="currentColor" d="${letters(0)}${letters(520)}"/></svg></h1>`;
