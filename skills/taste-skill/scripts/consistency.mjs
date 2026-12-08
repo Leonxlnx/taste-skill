@@ -331,6 +331,7 @@ import { storyProbe, storyFindings, findBeside } from './story-check.mjs';
 import { rulesMod, motionRuleMod } from './rule-checks.mjs';
 import { finishMod } from './finish-checks.mjs';
 import { pictureLangMod, phoneFitMod } from './picture-phone-checks.mjs';
+import { studyMod } from './study-checks.mjs';
 import { frameMatches } from './lib/parts.mjs';
 
 const motionAudit = readFileSync(new URL('../assets/layout/motion-audit.js', import.meta.url), 'utf8');
@@ -4519,6 +4520,7 @@ async function run(ctx) {
 // its own tab (phase 'pass'); --no-<id> skips one
 const MODULES = [visualMod, addressMod, rhythmMod, motionMod, areaMod, basicsMod, storyMod, choiceMod, rulesMod, motionRuleMod, finishMod];
 MODULES.push(pictureLangMod, phoneFitMod);   // round 13's pictures and phone (picture-phone-checks.mjs)
+MODULES.push(studyMod);   // the study's measures: picture cover, words, scale (study-checks.mjs), each WARN
 
 const OUT = opt('out', null);
 // the page's own file when a local page is checked (the story block reads the plan and the copy notes beside it)
