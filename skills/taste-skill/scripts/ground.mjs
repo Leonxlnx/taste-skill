@@ -190,8 +190,11 @@ function demoHtml(id, pal, o) {
   .copy { align-self: center; justify-self: ${align}; max-width: 620px; text-align: ${align === 'center' ? 'center' : 'left'}; padding-bottom: 60px; }
   h1 { font-size: ${comp === 'statement' ? 92 : 76}px; line-height: 1.02; letter-spacing: -0.025em; font-weight: 500; margin: 0 0 24px; }
   .copy { max-width: ${comp === 'statement' ? 860 : comp === 'photo-beside' ? 560 : 620}px; position: relative; z-index: 1; }
-  .side { position: absolute; right: 0; top: 88px; bottom: 0; width: 46%; margin: 0; z-index: 0; }
+  /* photo-beside: the photograph bleeds off the top, the free side and the bottom (no margin, no box); the nav sits
+     in the text column */
+  .side { position: absolute; ${q === 'right' ? 'left' : 'right'}: 0; top: 0; bottom: 0; width: 46%; margin: 0; z-index: 0; }
   .side img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  ${comp === 'photo-beside' ? `nav { margin-${q === 'right' ? 'left' : 'right'}: calc(46vw - 16px); position: relative; z-index: 1; }` : ''}
   .hero { --font-display: Georgia, "Times New Roman", serif; }
   .copy p { font-size: 19px; line-height: 1.5; color: var(--muted); margin: 0 0 32px; max-width: 30em; ${align === 'center' ? 'margin-inline: auto;' : ''} }
   .btn { display: inline-block; background: var(--ink); color: var(--bg); padding: 15px 24px; border-radius: 6px; font-size: 16px; text-decoration: none; }

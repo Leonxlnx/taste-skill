@@ -17,7 +17,7 @@ Every ground in `assets/grounds/index.json` names its `role` and the `compositio
 - `picture`: the ground is the hero picture. `surface`: felt on the text side only (paper, limewash), always beside a photograph of the client, never the hero alone.
 - `full-bleed`: the ground covers the hero; the headline sits on its calm part.
 - `statement`: a centred headline (one or two lines, large) with the ground calm in the middle and full around it.
-- `photo-beside`: the client's photograph bleeds off the free side and the bottom, about half the width, full height under the nav; the surface carries the text side.
+- `photo-beside`: a split hero. The client's photograph bleeds off the top, the free side and the bottom, about half the width, with no margin and no box; the nav sits in the text column; the surface carries the text side.
 - `crop`: the brand mark larger than the screen in the accent, bleeding off the free side and the bottom.
 
 ## The kit (16 grounds)
