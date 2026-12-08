@@ -24,6 +24,7 @@ const tmpBase = process.env.TASTE_SKILL_TMP || os.tmpdir();
 const dir = fs.mkdtempSync(path.join(tmpBase, 'kit-gate-fit-'));
 for (const f of ['grounds.css', 'grounds.js']) fs.copyFileSync(path.join(SKILL, 'assets', 'grounds', f), path.join(dir, f));
 fs.copyFileSync(path.join(SKILL, 'assets', 'type', 'type.css'), path.join(dir, 'type.css'));
+fs.copyFileSync(path.join(SKILL, 'assets', 'system.css'), path.join(dir, 'system.css'));
 const ok = (m) => console.log('ok - ' + m);
 
 // a wordmark drawn as outlines: three blocky letters per word, two words, in one path (as type.mjs wordmark prints)
@@ -56,6 +57,26 @@ const win = page(`<section class="hero" id="hero"><div class="wrap" style="displ
 <style>@media (max-width:1279px) and (min-width:700px){ .tw{grid-template-columns:0 1fr !important} }</style>
 <section id="visit"><div class="wrap"><h2>Install the agent</h2><p>One line on your server and the first trace shows in a minute.</p></div></section>`).replace('content="place"', 'content="software"').replace('Osteria Lume: fresh pasta restaurant in Leipzig', 'Tracewell: traces for one slow request');
 fs.writeFileSync(path.join(dir, 'win.html'), win);
+// item 4: kit parts as they ship, on a dark page with pill buttons (system.css): the copyright on the footer's right line,
+// fee rows inset on their own fill, a price list's dotted leaders, the booking band under the hero (.book-after), two
+// plan prices over the h1, a pill secondary button on the dark ground. The control: a paragraph 37px off the line
+const parts = `<!doctype html><html lang="en" data-buttons="pill"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="service"><title>Atelier Ronne: architects for farmhouses in Friesland</title><link rel="stylesheet" href="system.css"><style>
+  :root{--bg:#14161b;--surface:#1d2027;--ink:#eceae4;--muted:#a9a69e;--accent:#c9a86a;--line-strong:#4a4d55}
+  body{background:var(--bg);color:var(--ink)} h1{font-size:64px} .price b{font-size:92px;line-height:.8;font-weight:800}
+  .fees details{background:var(--surface);padding:20px 32px;margin-bottom:8px} .fees summary{list-style:none;display:flex;justify-content:space-between}
+  .menu .cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px 24px} .menu .col:nth-child(1){grid-column:1 / span 5} .menu .col:nth-child(2){grid-column:7 / -1} .menu ul{list-style:none;padding:0;margin:0;display:grid;gap:20px} .menu li{display:grid;grid-template-columns:auto minmax(24px,1fr) auto;align-items:baseline;gap:2px 12px} .menu li i{height:0;border-bottom:2px dotted color-mix(in oklab, var(--ink) 35%, transparent);align-self:end;margin-bottom:.35em}
+  .book-after{padding-block:64px;background:var(--surface)} .ed{background:var(--surface);padding:32px} .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:baseline;padding-block:48px} .odd{padding-left:37px}
+</style></head><body><header class="nav"><div class="wrap"><a href="#">Atelier Ronne</a></div></header><main>
+<section class="section hero" id="hero"><div class="wrap"><h1>Farmhouses rebuilt to live in</h1><p>Architects in Leeuwarden for old Frisian farms.</p><p><a class="btn btn--primary" href="#book">Book a first visit</a> <a class="btn btn--secondary" href="#fees">See the fees</a></p></div></section>
+<section class="section book-after" id="book"><div class="wrap"><h2>Book a first visit</h2><form class="hero-book"><label>Day <input name="day" type="date"></label> <button class="btn btn--primary" type="submit">Book the visit</button></form></div></section>
+<section class="section fees" id="fees"><div class="wrap"><h2>What the work costs</h2><div class="rows">${['Sketch', 'Drawings', 'Building', 'Keys'].map((n, i) => `<details><summary><span class="nm">${n}</span><span>${[4, 12, 8, 2][i]}% of the build</span></summary><p>What this phase holds.</p></details>`).join('')}</div></div></section>
+<section class="section menu" id="menu"><div class="wrap"><h2>Single services</h2><div class="cols">${[['Survey', 'Moisture check', 'Roof plan', 'Permit drawings'], ['Site visit', 'Window plan', 'Stair plan', 'Hand-over']].map((g, k) => `<div class="col"><ul>${g.map((n, i) => `<li><span>${n}</span><i></i><span>€ ${200 + (k * 4 + i) * 50}</span></li>`).join('')}</ul></div>`).join('')}</div></div></section>
+<section class="section" id="plans"><div class="wrap"><h2>Two ways to start</h2><div class="pair"><div class="ed"><h3>Sketch</h3><p class="price"><b>€12</b> a m²</p></div><div class="ed"><h3>Full</h3><p class="price"><b>€10</b> a m²</p></div></div></div></section>
+<section class="section" id="note"><div class="wrap"><h2>One farm a year</h2><p class="odd">We take on one farmhouse a year, from the first sketch to the keys.</p></div></section>
+</main><footer><div class="wrap"><nav aria-label="Footer"><a href="#fees">Fees</a> <a href="#book">Visit</a></nav><p>© 2026 Atelier Ronne</p></div></footer></body></html>`;
+fs.writeFileSync(path.join(dir, 'parts.html'), parts);
 fs.writeFileSync(path.join(dir, 'fit.html'), fit);
 fs.writeFileSync(path.join(dir, 'plain.html'), plain);
 
@@ -95,6 +116,19 @@ try {
     const got = sweep.filter((f) => ['overlap-text', 'cut-text', 'spill'].includes(f.check) && inWin(f));
     assert(got.some((f) => f.width >= 1024 && f.width < 1280 || /1024/.test(f.msg)), 'the sweep tells the broken window between 1024 and 1279: ' + show(sweep, ['overlap-text', 'cut-text', 'spill']));
     ok('the hero window broken between 1024 and 1279: the sweep tells it (' + [...new Set(got.map((f) => f.check + ' at ' + f.width))].join(', ') + ')');
+  }
+
+  // item 4: the kit parts as they ship
+  {
+    const K = await findings('parts');
+    const on = (re) => (f) => re.test(`${f.sel} "${f.text}" ${f.msg}`);
+    assert(!K.some((f) => f.check === 'container-edges' && on(/©|\.nm|Sketch|Drawings/)(f)), 'the copyright on the footer\'s right line and the fee rows on their own fill stand on lines: ' + show(K, ['container-edges']));
+    assert(K.some((f) => f.check === 'container-edges' && on(/odd|One farmhouse a year|We take on/)(f)), 'a paragraph 37px off the line is still told: ' + show(K, ['container-edges']));
+    assert(!K.some((f) => f.check === 'hairline-heavy'), 'dotted leaders are no hairlines: ' + show(K, ['hairline-heavy']));
+    assert(!K.some((f) => f.check === 'cramped' && on(/book/)(f) && /padded/.test(f.msg)), 'the booking band is a strip: ' + show(K, ['cramped']));
+    assert(!K.some((f) => f.check === 'heading-scale' && f.sev === 'FAIL' && on(/€/)(f)), 'two plan prices of one section over the h1 are its display figure: ' + show(K, ['heading-scale']));
+    assert(!K.some((f) => f.check === 'button-contrast' && on(/See the fees|secondary/)(f)), 'the pill secondary button stands off the dark ground: ' + show(K, ['button-contrast']));
+    ok('kit parts: footer copyright, fee rows, dotted leaders, booking band, plan prices, pill secondary on dark pass; a stray left edge is still told');
   }
 
   // grounds.js: the page tone on <html> is never painted, the section's ground is

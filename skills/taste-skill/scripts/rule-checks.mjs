@@ -182,7 +182,7 @@ export function rulesLib() {
       // on the ground of the section above, the air between their contents is read whole: two paddings' worth
       const shared = prev && prev.ground === ground && ground !== 'image' ? prev.bottom + top : null;
       const was = prev; prev = { bottom, ground, entry: null };
-      if (s === hero || s.matches('.section--compact, .hero')) continue;
+      if (s === hero || s.matches('.section--compact, .hero, .book-after')) continue;   // (.book-after: the booking band under the hero, a strip by design)
       const entry = { sel: nameOf(s), top, bottom, shared, sharedNext: null };
       if (shared != null && was && was.entry) was.entry.sharedNext = shared;
       out.pads.push(entry); prev.entry = entry;

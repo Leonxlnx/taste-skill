@@ -37,7 +37,7 @@ body:has([data-part="nav-dock-bottom"]) { padding-bottom: 88px; }
   & .dock__links a:hover { background: color-mix(in oklab, var(--ink) 12%, transparent); transition-duration: var(--m-in); }
   & .dock__links a::after { content: ""; position: absolute; left: var(--s-4); right: var(--s-4); bottom: 8px; height: 2px; border-radius: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--m-state) var(--m-ease); }
   & .dock__links a[aria-current]::after { transform: scaleX(1); }
-  & .dock__act { height: 44px; margin-left: var(--s-3); padding-inline: 20px; border-radius: 999px; font-size: 15px; }
+  & .dock__act { height: 44px; margin-left: var(--s-3); padding-inline: 20px; border-radius: var(--r-btn, 999px); font-size: 15px; }
   & .dock__menu { display: none; height: 44px; padding: 0 var(--s-4); border: 0; border-radius: 999px; background: color-mix(in oklab, var(--ink) 12%, transparent); color: inherit; font: 500 15px/1 var(--font-text); cursor: pointer; }
   & .dock__panel { display: none; }
 }

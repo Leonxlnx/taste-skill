@@ -615,8 +615,9 @@ main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.h
 .btn--sm { height: var(--btn-h-sm); padding: 0 var(--s-4); font-size: var(--t-small); }
 html[data-buttons="pill"] { --r-btn: 999px; }
 html[data-buttons="block"] { --r-btn: 2px; --btn-h: 48px; }
-html:is([data-buttons="pill"], [data-buttons="tonal"]) .btn--secondary { background: color-mix(in oklab, var(--ink) 8%, var(--bg)); border-color: transparent; }
-html:is([data-buttons="pill"], [data-buttons="tonal"]) .btn--secondary:hover { background: color-mix(in oklab, var(--ink) 14%, var(--bg)); border-color: transparent; }
+/* (the edge keeps the tonal fill readable as a button on a dark palette, where ink at 8% stood 1.1:1 off the ground) */
+html:is([data-buttons="pill"], [data-buttons="tonal"]) .btn--secondary { background: color-mix(in oklab, var(--ink) 8%, var(--bg)); border-color: color-mix(in oklab, var(--ink) 28%, transparent); }
+html:is([data-buttons="pill"], [data-buttons="tonal"]) .btn--secondary:hover { background: color-mix(in oklab, var(--ink) 14%, var(--bg)); border-color: color-mix(in oklab, var(--ink) 40%, transparent); }
 /* arrow and block: the secondary is a text link at the button's height (no box: one button look) */
 html:is([data-buttons="arrow"], [data-buttons="block"]) .btn--secondary {
   background: none; border-color: transparent; padding-inline: var(--s-2);

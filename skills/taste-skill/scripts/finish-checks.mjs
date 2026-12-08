@@ -124,7 +124,8 @@ export function finishLib(N) {
       const g = groundOf(e.parentElement || e);
       const sides = ['Top', 'Right', 'Bottom', 'Left'].map((k) => {
         const w = parseFloat(cs['border' + k + 'Width']) || 0, st = cs['border' + k + 'Style'], c = col(cs['border' + k + 'Color']);
-        return w > 0 && w <= N.lineMax && st !== 'none' && st !== 'hidden' && visibleOn(c, g) ? w : 0;
+        // (a dotted border is a leader drawn as dots, the price list's name-to-price line: no hairline)
+        return w > 0 && w <= N.lineMax && st !== 'none' && st !== 'hidden' && st !== 'dotted' && visibleOn(c, g) ? w : 0;
       });
       const n = sides.filter(Boolean).length;
       const push = (o) => L.push({ ...o, el: e, sel: sel(e), fixed, inMock, sec: e.closest(SECTION) });

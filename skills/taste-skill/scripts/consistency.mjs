@@ -2987,6 +2987,11 @@ function measure(opt) {
       }
       if (!ex && splitCard(el, z)) ex = 'card (split column)';
       if (!ex && inFooterLinks(el, z)) ex = 'footer links';
+      // a footer line set to the container's right line (the copyright beside the links) stands on that line
+      if (!ex && el.closest('footer') && Math.abs(it.r.r - C(z).r) <= 2) ex = 'footer line on the right edge';
+      // a row with its own fill or border that starts on the container's line (a fee row, an expandable phase): its
+      // words start on the row's padding, 8 to 48px in
+      if (!ex) for (let e = el.parentElement; e && e !== S[z].el; e = e.parentElement) { if (!boxed(e)) continue; const br = rectOf(e), dx = it.r.l - br.l; if (Math.abs(br.l - C(z).l) <= 2 && wd(br) > 0.5 * cw && dx >= 8 && dx <= 48) ex = 'filled row padding'; break; }
       if (!ex) for (let e = el; e && e !== S[z].el; e = e.parentElement) { if (e !== el && boxed(e) && wd(rectOf(e)) <= 0.5 * cw) { ex = 'small boxed element'; break; } }
       // a drawn mock's words and a card laid over a picture (a map's address card) set their own lines; a list item
       // whose words follow its icon starts at the icon (seen on a test page)
@@ -9970,7 +9975,10 @@ function extrasFindings(X, PG, AU, first, later, vw) {
   const top = h1s.length ? Math.max(...h1s) : null;
   const overTitle = figs.filter(x => top && x.fs > top + 0.5);
   const displayPrice = overTitle.length === 1 && /[€$£¥]|\b(EUR|USD|GBP)\b/i.test(overTitle[0].text) ? overTitle[0] : null;
-  for (const f of overTitle.filter(x => x !== displayPrice).slice(0, 2)) push('heading-scale', 'FAIL', f, `the figure "${f.text}" is set at ${f.fs}px, larger than the h1 (${top}px)`, { fix: 'set figures below the h1: a stat reads as data, not as the headline' });
+  // the prices of one pricing section (two or three plans side by side, the kit's two editions at 88px) are that
+  // section's one display figure, as a single display price is
+  const planPrices = overTitle.length >= 2 && overTitle.length <= 3 && overTitle.every((x) => /[€$£¥]|\b(EUR|USD|GBP|CHF)\b/i.test(x.text)) && new Set(overTitle.map((x) => x.sec)).size === 1;
+  for (const f of overTitle.filter(x => x !== displayPrice && !planPrices).slice(0, 2)) push('heading-scale', 'FAIL', f, `the figure "${f.text}" is set at ${f.fs}px, larger than the h1 (${top}px)`, { fix: 'set figures below the h1: a stat reads as data, not as the headline' });
   // a figure over the section headings (the readers counted every one: "6 hours" at 64px over 48px h2s), told once
   { const h2s = PG ? PG.heads.filter((h) => h.level === 2 && !h.foot && !h.card && !h.moment).map((h) => h.fs).sort((a, b) => a - b) : [];
     const m2 = h2s.length ? h2s[Math.floor(h2s.length / 2)] : null;
