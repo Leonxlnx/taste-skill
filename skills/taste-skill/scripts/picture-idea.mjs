@@ -213,10 +213,13 @@ export function dealPicture(o = {}) {
   const plain = ['software', 'tech'].includes(String(o.page)) ? { id: 'screen', family: 'screen', weight: 1, why: 'nothing else fits: the product\'s own screen at full bleed is the page\'s picture' }
     : !o.noPhotoHero && String(o.page) !== 'gaming' ? { id: 'photo', family: 'photo', weight: 1, why: 'nothing else fits: stand-in photographs of the subject until the client sends theirs (references/photos.md)', ground: null, comp: 'full-bleed' } : null;
   if (!carried.length && !o.carriedBy && plain && !(o.exclude || []).includes(plain.id)) carried = [plain];
+  // (a hero that carries none of the brief's ideas but the plain one: that one, as it was dealt)
+  if (!carried.length && o.carriedBy && plain && carries(o.carriedBy, plain.id)) carried = [plain];
   if (!carried.length && o.allowNone) return { pick: null, why: 'no idea left', pool: [], returns: [], small: false };
   const cands = carried.length ? carried : kept.length ? kept : all;
   const n = Number(o.sections) || 0;
-  const forced = o.force ? (cands.find((c) => c.id === o.force || c.family === o.force) || all.find((c) => c.id === o.force || c.family === o.force)) : null;
+  // (the plain idea, dealt when every other was tried, is found by name too: start.mjs deals it again as its hero carries it)
+  const forced = o.force ? (cands.find((c) => c.id === o.force || c.family === o.force) || all.find((c) => c.id === o.force || c.family === o.force) || (plain && plain.id === o.force ? plain : null)) : null;
   // (a kept plan's idea that no longer fits is dealt again quietly: softForce)
   if (o.force && !forced && o.softForce) return dealPicture({ ...o, force: null, softForce: false });
   if (o.force && !forced) throw new Error('--picture needs one of ' + cands.map((c) => c.id).join(', '));
