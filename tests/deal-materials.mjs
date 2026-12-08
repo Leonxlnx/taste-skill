@@ -13,6 +13,7 @@ import { dealScene, readScenes } from '../skills/taste-skill/scripts/moments.mjs
 
 import { dealContent } from '../skills/taste-skill/scripts/content-deal.mjs';
 import { loadHeroes } from '../skills/taste-skill/scripts/lib/hero-sig.mjs';
+import { heroesFor } from '../skills/taste-skill/scripts/lib/hero-carry.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../skills/taste-skill');
 const temp = process.env.TASTE_SKILL_TMP || os.tmpdir();
@@ -379,8 +380,14 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
       assert.equal(after[key].at(-1),id);
       assert.equal(after[key].length,Math.min(max,i+1));
       const previous = before[key] || [];
-      if (key === 'heroes' && eligible.every(h => previous.includes(h.id))) {
-        assert.equal(previous.lastIndexOf(id), Math.min(...eligible.map(h => previous.lastIndexOf(h.id))));
+      // (fix-32a: the picture idea is dealt first and the hero only from the templates that carry it, with the material
+      // the idea brings or leaves to the sections: recency holds within that pool)
+      const idea = heroesFor(plan.picture.id);
+      const held = idea ? new Set([...materials].filter(k => !(idea.drop || []).includes(k)).concat(idea.add || [])) : materials;
+      const pool = !idea ? eligible : weights.filter(h => !h.held && h.id !== 'place' && h.id !== 'triptych' && h.types.software > 0 && idea.ids.includes(h.id)
+        && h.needs.every(n => n.split('|').some(k => held.has(k))) && !(h.avoid || []).some(k => held.has(k)) && (h.carry || []).every(c => c === 'list'));
+      if (key === 'heroes' && pool.every(h => previous.includes(h.id))) {
+        assert.equal(previous.lastIndexOf(id), Math.min(...pool.map(h => previous.lastIndexOf(h.id))));
       } else assert(!previous.includes(id), key+' repeated an avoidable recent ID');
     }
     // (a page whose close is its scene, page-lifts-off-closing-picture, or its own form has no close part to record: the

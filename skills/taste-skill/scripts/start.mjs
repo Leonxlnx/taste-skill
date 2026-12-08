@@ -1132,7 +1132,24 @@ if (cmd === 'deal') {
       leadNote = 'the photo library holds no frame that may open a ' + opt('trade') + ' page, and the brief names no photographs of the client\'s own: the hero was dealt from those that need no photograph. Once a hero photograph is in hand (the client\'s, or a stand-in found with photos.mjs search and fetched), plan again with --redeal --has photo,pictures:<n> to deal the photograph heroes.';
     }
   }
-  const dealtHero = run(path.join(skill, 'assets/layout/deal.mjs'), [
+  // the page's one picture idea is dealt first and decides the hero (references/picture-idea.md, fix-32a): the hero is
+  // dealt only from the templates that carry that idea large (scripts/lib/hero-carry.mjs). An idea no template carries
+  // with this material is dealt again without it. A hero given by name or kept takes an idea it carries.
+  const pi = await import('./picture-idea.mjs');
+  // the client's name: --name, a Name line or the heading of the copy notes, else the brief's "Website for <Name>"
+  const clientName = typeof opt('name') === 'string' ? opt('name') : (() => {
+    let notes = ''; try { notes = fs.readFileSync(path.join(dir, 'copy.md'), 'utf8'); } catch { /* no notes yet */ }
+    const said = (notes.match(/^(?:Name|Client|Brand):[ \t]*([^\r\n|]{2,40})$/mi) || notes.match(/^#\s*Copy notes:\s*([^\r\n|]{2,40})$/mi) || [])[1];
+    if (said) return said.trim();
+    return ((/\b(?:[Ww]ebsite|[Ss]ite|[Pp]age|[Ll]anding page)\s+for\s+((?:[\p{Lu}\d][\p{L}\d&'’.-]*)(?:\s+(?:[\p{Lu}\d&][\p{L}\d&'’.-]*|de|di|du|la|le|von|van|am|an|im|of|the))*)/u.exec(briefWords || '') || [])[1] || '').replace(/\s+(?:de|di|du|la|le|von|van|am|an|im|of|the)$/, '').trim();
+  })();
+  // photographs on the page, stand-ins included (house rule 6: a product page's stand-ins of the same kind of goods count as
+  // photographs, so no 3D render or drawing of those goods is dealt beside them; r15 Halde)
+  const photoOnPage = ['photo', 'film'].some(a => assets.has(a)) || heroStandIns.length > 0 || [...assets].some(a => /^(?:pictures|photos):[1-9]\d*$/.test(a));
+  // (no photograph can open this page, the hero photo line below: no photograph idea for the hero)
+  const pictureBase = { page, brief: briefWords, has: [...assets], sections, seed, photoPage: photoOnPage, noPhotoHero: !!leadNote, recent: keep ? [] : recentIds('pictures') };
+  const ideaForce = keep?.picture?.id || (typeof opt('picture') === 'string' ? opt('picture') : null);
+  const heroArgs = [
     '--type', pageType, '--kind', page, '--has', heroHas, '--carry', [...carry].join(','), '--temper', temper,
     '--subjects', String(opt('subjects', 1)), ...(opt('no-recent') ? ['--no-recent'] : []),
     // a hero the brief prescribes is planned as given, so deal-drift holds the page to it (#223)
@@ -1143,7 +1160,26 @@ if (cmd === 'deal') {
     // the page's one form: a last section of its own takes it, never also a form hero (r13 Kessler); a close-form dealt
     // after a form hero gives way below
     ...(!keep && opt('last-section') === 'form' ? ['--last-section', 'form'] : []), ...(opt('no-record') && !keep ? ['--no-record'] : []),
-  ]);
+    '--seed', String(seed), ...(clientName ? ['--name-chars', String([...clientName].length)] : []),
+  ];
+  const dealPath = path.join(skill, 'assets/layout/deal.mjs');
+  let pictureDeal = null, dealtHero = null;
+  if (keep || typeof opt('hero') === 'string') {
+    dealtHero = run(dealPath, heroArgs);
+    pictureDeal = pi.dealPicture({ ...pictureBase, carriedBy: dealtHero.hero.id, force: ideaForce, softForce: !!keep });
+  } else {
+    const tried = [];
+    for (let i = 0; i < 16 && !dealtHero; i++) {
+      const d = pi.dealPicture({ ...pictureBase, exclude: tried, force: i === 0 ? ideaForce : null, allowNone: true });
+      if (!d.pick) break;
+      const r = run(dealPath, [...heroArgs, '--picture', d.pick.id]);
+      if (!r.noHero) { pictureDeal = d; dealtHero = r; break; }
+      // (an idea asked for with --picture that no template carries: the hero is dealt as before and the idea kept)
+      if (i === 0 && ideaForce) { pictureDeal = d; dealtHero = run(dealPath, heroArgs); break; }
+      tried.push(d.pick.id);
+    }
+    if (!dealtHero) { dealtHero = run(dealPath, heroArgs); pictureDeal = pi.dealPicture({ ...pictureBase, carriedBy: dealtHero.hero.id }); }
+  }
   // the headline scale and alignment deal.mjs dealt within the template's (deal-1 item 3): printed, recorded, measured
   const { hero, form, book, bookPlace, peekLine, bookLine, scale: heroScale, align: heroAlign, scaleLine, alignLine, files: heroFiles = {} } = dealtHero;
   const { palette, type, layout, typeNext = [] } = keep ? keptFrame(keep) : dealFrame(frameHistory, artPalette, hero.face === 'character' ? hero.id : null);
@@ -1209,7 +1245,8 @@ if (cmd === 'deal') {
   const sceneMetaOf = id => { try { return JSON.parse(fs.readFileSync(path.join(skill, 'assets/scenes', id, 'meta.json'), 'utf8')); } catch { return {}; } };
   const dealMotion = exclude => run(path.join(here, 'moments.mjs'), ['pick', ...common, '--temper', temper, ...(opt('motion') === 'ask' ? ['--motion','ask'] : []), '--scene', 'deal', '--has', has,
     '--carry', [...carry].join(','), '--sections', String(sections), ...(opt('long') ? ['--long'] : []), ...(exclude.length ? ['--exclude', exclude.join(',')] : []), ...(turn.kinds.length ? ['--turn', turn.kinds.join(',')] : []),
-    ...(peek || book || variant ? ['--keep-hero'] : []), ...(reserveClose ? ['--keep-close'] : []), ...(action ? ['--action', action] : [])]);
+    // (the picture idea dealt first carries the hero: a scene stands on a content row, never as the hero; fix-32a)
+    '--keep-hero', ...(reserveClose ? ['--keep-close'] : []), ...(action ? ['--action', action] : [])]);
   // the dealt scene's own row (library.mjs sceneRow): in the middle of the page, never the first row after the hero of a
   // longer page nor the close, never a row its own notes keep it off (meta avoidRows: "not on the work"). A scene that
   // finds no row on this page is dealt again without it (r11 Kanto: the relay, whose notes say not on the work, was dealt
@@ -1434,18 +1471,20 @@ if (cmd === 'deal') {
   }
   const actionColour = keep ? keep.actionColour : !expressive && rng(seed + ':action-colour')() < 1/3 ? 'ink' : 'accent';
   let footerWordmark = keep ? !!keep.footerWordmark : !expressive && rng(seed + ':footer-wordmark')() < 1/8;
-  // the page's one picture idea decides the hero (references/picture-idea.md): the dealt hero's picture slot, or its ground
-  // for a type-led hero, takes it; a hero gradient or effect, the product window and a second large wordmark give way
-  const pi = await import('./picture-idea.mjs');
-  const clientName = typeof opt('name') === 'string' ? opt('name') : (() => { try { return ((fs.readFileSync(path.join(dir, 'copy.md'), 'utf8').match(/^(?:Name|Client|Brand):[ \t]*([^\r\n|]{2,40})$/mi) || [])[1] || '').trim(); } catch { return ''; } })();
-  const HERO_PIC = ['photo', 'ui', 'film', 'object', 'art', 'setting'];
-  const heroSlot = (hero.needs || []).some(n => String(n).split('|').some(k => HERO_PIC.includes(k)));
-  const photoHero = ['place', 'photo', 'collage', 'triptych', 'film'].includes(hero.id) || hero.id === 'split' && page === 'place';
-  // a hero that shows the product's own window (a window template or a dealt peek, the UI in hand): the window is its picture
-  const uiWindow = assets.has('ui') && ['software', 'tech'].includes(page) && (!!hero.window || !!peek) && !sceneHero;
-  // an effect the brief or --effect asked for, and dealt, is the hero's picture itself
+  // the picture idea was dealt before the hero (above). What the frame dealt since may still ask for another one: the
+  // palette (a light ground on a dark page, a cool-only ground on a warm accent), a scene that fetches photographs (one
+  // picture language: no drawing or 3D object beside them), or an effect the brief asked for (it is the hero's picture)
+  const darkPage = !!(palette.bg && color.isDark(palette.bg));
+  if (!keep && !ideaForce && pictureDeal.pick.family === 'ground' && !pi.pictureCandidates({ ...pictureBase, dark: darkPage, accent: palette.accent }).some(c => c.id === pictureDeal.pick.id))
+    pictureDeal = pi.dealPicture({ ...pictureBase, dark: darkPage, accent: palette.accent, carriedBy: hero.id });
+  if (!keep && !ideaForce && big?.fetch && (['drawn'].includes(pictureDeal.pick.family) || pictureDeal.pick.family === 'three' && pictureDeal.pick.id !== 'three terrain-flyover' || pictureDeal.pick.id === 'ground mark'))
+    pictureDeal = pi.dealPicture({ ...pictureBase, dark: darkPage, accent: palette.accent, photoPage: true, carriedBy: hero.id });
+  // an effect the brief or --effect asked for, and dealt, is the hero's picture itself; a kept scene hero is its own
   const effectAsked = !keep && effectRequest && (!!effect || !!gradient?.moving) && !sceneHero ? (effect || gradient?.effect || 'moving field') : null;
-  const pictureDeal = pi.dealPicture({ page, brief: briefWords, has: [...assets], sections, seed, dark: !!(palette.bg && color.isDark(palette.bg)), accent: palette.accent, photoPage: photoHero || !!big?.fetch, typeHero: !heroSlot, slotHero: heroSlot, sceneHero: !!sceneHero, effectHero: effectAsked, closeField: gradient?.slot === 'close', force: typeof opt('picture') === 'string' ? opt('picture') : uiWindow && !effectAsked ? 'screen' : null, recent: keep ? [] : recentIds('pictures') });
+  const keptEffect = keep?.picture?.family === 'effect' ? String(keep.picture.id).replace(/^effect /, '') : null;
+  if (effectAsked || keptEffect || sceneHero) pictureDeal = pi.dealPicture({ ...pictureBase, sceneHero: !!sceneHero, effectHero: effectAsked || keptEffect });
+  // a gradient dealt for the close keeps the close: the idea comes back in the middle of the page instead
+  if (gradient?.slot === 'close' && pictureDeal.returns.includes('the close')) pictureDeal.returns = [...new Set(pictureDeal.returns.map(x => x === 'the close' ? 'a full-bleed band in the middle third' : x))];
   const pictureFamily = pictureDeal.pick.family;
   if (!keep && !opt('no-record')) recordIds({ pictures: pictureDeal.pick.id });
   let gaveWay = '';
@@ -1578,8 +1617,22 @@ if (cmd === 'deal') {
   const signatureOwn = signatureLine && !/<[^>]+>/.test(signatureLine) ? signatureLine.trim() : '';
   // the page's architecture (references/architecture.md): dealt among the ones the kind, story, sections and brief carry
   const { dealArchitecture, architectureLines } = await import('./architecture.mjs');
-  const architecture = dealArchitecture({ page, story: story.id, sections, brief: briefWords, seed, turn: turn.kinds, big: big?.kind, calm: opt('architecture') === 'calm', force: typeof opt('architecture') === 'string' ? opt('architecture') : null, recent: keep ? [] : recentIds('architectures') });
+  // zoom-through opens the hero's picture to the whole screen: only with the client's own wide photograph or film in hand
+  // and a photograph idea on the hero (stand-ins are no strong wide photograph; r15 Osteria)
+  const widePhoto = pictureDeal.pick.family === 'photo' && (assets.has('film') || assets.has('photo') && photosSupplied(briefWords));
+  const architecture = dealArchitecture({ page, story: story.id, sections, brief: briefWords, seed, turn: turn.kinds, big: big?.kind, calm: opt('architecture') === 'calm', force: typeof opt('architecture') === 'string' ? opt('architecture') : null, recent: keep ? [] : recentIds('architectures'), exclude: widePhoto ? [] : ['zoom-through'] });
   if (!keep && !opt('no-record')) recordIds({ architectures: architecture.pick.id });
+  // an architecture that holds the screen is the page's one big moment (r15 Osteria zoom-through, Tracewell sticky-spine:
+  // each printed beside a scene as "the one big moment"): the dealt scene or kit section goes (its row becomes a plain
+  // section), the scene line prints none and the big moment line points to the architecture, on the turn
+  if (!keep && architecture.held) {
+    if (big?.kind === 'kit') library.sections = library.sections.filter(s => s.id !== big.id);
+    big = { kind: 'architecture', id: architecture.pick.id, row: turn.row || null, hold: 2, beat: turn.beat, shows: turn.kinds[0] || '' };
+    motion.scene = null;
+  }
+  // close-type is the h2, a line and the button on the page's own ground: no gradient there (r15 Fieldnote; read after
+  // every close swap above)
+  if (!keep && gradient?.slot === 'close' && close === 'close-type') { if (gradient.moving) effect = null; gradient = null; }
   const plan = {
     architecture: architecture.pick.id,
     picture: { id: pictureDeal.pick.id, family: pictureDeal.pick.family, returns: pictureDeal.returns }, words: wordsDeal, scale: scaleDeal.id, wordmark: { face: wordmarkDeal.face, big: wordmarkDeal.big },
@@ -1641,7 +1694,7 @@ if (cmd === 'deal') {
   // (r8: the order of steps let a builder write it after the deal, while the plan said "before the build")
   // copy.md still holding an earlier page's signature asks for a new one (item 7); the build's own re-deal never does
   if (earlier?.otherPage && earlier.signature && signatureOwn && signatureOwn === earlier.signature) line('signature', 'copy.md still holds the earlier plan\'s signature ("' + signatureOwn.slice(0, 100) + '"): write a new Signature line for this page, on another section and another move, before the build.');
-  else line('signature', (signatureLine && !/<[^>]+>/.test(signatureLine) ? 'from .taste-skill/copy.md: ' + signatureLine.trim().slice(0, 140) + '. Build that section first.' + (turn.row && signatureRow && signatureRow !== turn.row ? ' It stands off the turn (' + turn.row + '): the page\'s one big moment is the turn, so move the Signature line to ' + turn.row + ' and make it that moment, or keep this one small (what moves stays under a third of the screen) and say why in the report.' : '') : 'not written yet: SKILL.md step 3 asks for it before the deal. Write it now, before any section is built, as one line in .taste-skill/copy.md: Signature: #<section id> | <the one thing a visitor will remember, from the brief and your own idea, not from a list> | <how: the craft moves and tools it takes>.') + ' Mark that section data-signature. It may bend this frame (its own layout, ground, scale, or motion within references/motion.md) and is finished to the bar of its pair before anything else is polished.');
+  else line('signature', (signatureLine && !/<[^>]+>/.test(signatureLine) ? 'from .taste-skill/copy.md: ' + signatureLine.trim().slice(0, 140) + '. Build that section first.' + (big?.kind === 'architecture' ? ' The architecture ' + big.id + ' is the page\'s one held stage: make this signature that experience (what its pinned part shows' + (big.row ? ', on ' + big.row : '') + '), or keep the signature small (what moves stays under a third of the screen, nothing pinned) and say why in the report.' : '') + (big?.kind !== 'architecture' && turn.row && signatureRow && signatureRow !== turn.row ? ' It stands off the turn (' + turn.row + '): the page\'s one big moment is the turn, so move the Signature line to ' + turn.row + ' and make it that moment, or keep this one small (what moves stays under a third of the screen) and say why in the report.' : '') : 'not written yet: SKILL.md step 3 asks for it before the deal. Write it now, before any section is built, as one line in .taste-skill/copy.md: Signature: #<section id> | <the one thing a visitor will remember, from the brief and your own idea, not from a list> | <how: the craft moves and tools it takes>.') + ' Mark that section data-signature. It may bend this frame (its own layout, ground, scale, or motion within references/motion.md) and is finished to the bar of its pair before anything else is polished.');
   line('copy first', '.taste-skill/copy.md from references/copy.md. Lint it with node ' + ref + '/scripts/copy-lint.mjs .taste-skill/copy.md');
   // a face of another kind's list (a type-led hero on a kind with no face of character) is given to css with --force
   const typeForce = suits(type, page) ? '' : ' --force';
@@ -1755,10 +1808,11 @@ if (cmd === 'deal') {
   line('scene', motion.scene ? motion.scene + ' ' + (sceneHero ? 'as the hero' : sceneClose ? 'at the close' : sceneOn ? 'on ' + sceneOn + rowShows(sceneOn) + ', that section itself (no pattern or move is dealt there)' : 'in the matching content section') + ': ' + ref + '/assets/scenes/' + motion.scene + '/demo.html. Link scenes.css and ' + motion.scene + '/scene.css and load scenes.js.'
     + (big?.fetch ? ' Fetch ' + big.fetch + ' photographs for this scene (photos.mjs): the page\'s --has photo was counted as stand-ins.' : '')
     + (big?.words ? ' Nothing in --has or --carry fits a picture or list scene, so this type scene carries the page\'s own main claim: its words are that claim, 3 to 6 words, never filler.' : '')
-    + (big?.after ? ' The section after it, ' + big.after.row + ', stands on the inverse ground (' + (palette.bg && color.isDark(palette.bg) ? 'light on this dark page' : 'dark on this light page') + ', --p-inv-bg): the scene\'s column becomes that ground, so keep it there whatever the grounds line suggests.' : '') : 'none fits this page\'s material');
+    + (big?.after ? ' The section after it, ' + big.after.row + ', stands on the inverse ground (' + (palette.bg && color.isDark(palette.bg) ? 'light on this dark page' : 'dark on this light page') + ', --p-inv-bg): the scene\'s column becomes that ground, so keep it there whatever the grounds line suggests.' : '') : big?.kind === 'architecture' ? 'none: the architecture ' + big.id + ' is the page\'s one held stage (the big moment line)' : 'none fits this page\'s material');
   // the peak of rule 5: one big moment a page, named here so nobody has to find it among the lines above
   const bigShows = big?.beat ? ' · shows: ' + big.beat + (big.shows ? ' (a ' + big.shows + ')' : '') + (turn.row && big.row && big.row !== turn.row ? '; the turn is ' + turn.row + ', where this stage may not stand: show the turn\'s object here, one step on' : '') : '';
   line('big moment', (!big ? 'none dealt: build one yourself, a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll (references/motion.md, The peak); the gate\'s motion-big measures it'
+    : big.kind === 'architecture' ? 'the architecture ' + big.id + ' (the architecture line above)' + (big.row ? ', showing the turn on ' + big.row : '') + ': the page\'s one held stage and its peak; no scene or pinned kit section is built beside it. Build it first, after the hero, from its skeleton with the client\'s own content at each step; the gate\'s motion-big measures it with motion on (references/architecture.md)'
     : big.kind === 'own' ? 'your own, on ' + (big.row || 'the section of the ' + big.beat + ' beat') + ': no scene or kit section shows a ' + (turn.kinds.join(' or ') || 'change') + ' with this material, so build the turn yourself as a held or scrubbed stage of about 2 screens that changes at least half the screen, the client\'s own object in its states (references/motion.md, The peak); it is the signature. The gate\'s motion-big measures it'
     : big.kind === 'scene' ? 'the scene ' + big.id + (big.row ? ' on ' + big.row : '') + ', in the ' + big.third + ' third of the page, held for ' + big.hold + ' screen' + (big.hold === 1 ? '' : 's') + ' of scroll (the one scene of a page may hold up to 3: its hold option, where its meta.json lists one). It is the page\'s peak: it changes at least half the screen while it is held. It stands where this line says; build it first, before the other sections after the hero, and finish it to the bar of the studied sites; the gate\'s motion-big measures it with motion on (references/motion.md, The peak; references/scenes.md)'
     : 'the kit section ' + big.id + ' on ' + big.row + ': it holds its stage for about ' + big.hold + ' screens of scroll while at least half the screen changes. It stands on that row; build it first, before the other sections after the hero. Keep its pin, its sizes and its range as the file has them (never cut down to a reveal); the gate\'s motion-big measures it with motion on (references/motion.md, The peak)') + bigShows);

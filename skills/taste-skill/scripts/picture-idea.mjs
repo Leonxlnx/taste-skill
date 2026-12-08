@@ -29,6 +29,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { wordBudget } from './lib/study-measure.mjs';
+import { carries } from './lib/hero-carry.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SKILL = path.resolve(here, '..');
@@ -42,7 +43,8 @@ function rng(seed) {
 
 // words of the brief, whole words, a plural or a trailing s either way
 function wordsOf(brief) {
-  const text = ' ' + String(brief || '').toLowerCase().replace(/[^a-z0-9äöüß -]+/g, ' ') + ' ';
+  // (the verb is no material: "book a table" names no book, fix-32a)
+  const text = ' ' + String(brief || '').toLowerCase().replace(/[^a-z0-9äöüß -]+/g, ' ').replace(/\b(?:to )?book(?:s|ed|ing)? (?:a|an|the|your|our|online|now|ahead|direct\w*|in|it|them)\b/g, ' ') + ' ';
   const set = new Set(text.trim().split(/\s+/).filter(Boolean));
   const has = (w) => (w.includes(' ') ? text.includes(' ' + w + ' ') : set.has(w) || set.has(w + 's') || set.has(w + 'es') || (w.endsWith('s') && set.has(w.slice(0, -1))));
   return { text, has, hits: (list) => [...new Set((list || []).filter(has))] };
@@ -142,9 +144,10 @@ export function pictureCandidates(o = {}) {
     out.push({ id: 'drawn ' + d.id, family: 'drawn', weight: 1 + Math.min(3, hits.length) * 0.7, why: 'the brief names ' + hits.slice(0, 3).join(', ') + ': a ' + d.kind + ' of ' + (d.kind === 'map' ? 'the ' + d.preset : 'the ' + d.preset) + ' in one hand', draw: d });
   }
   // type: the drawn wordmark or a page-wide word, for a type-led hero (a hero with a picture slot keeps a picture)
-  const serious = SERIOUS.test(brief);
-  if (!o.slotHero) out.push({ id: 'type wordmark', family: 'type', weight: ['service', 'place', 'product'].includes(page) ? 1.6 : page === 'gaming' ? 1 : 1.2, why: 'the client\'s name, drawn, at page width: one graphic thing no font gives' });
-  if (!o.slotHero && !serious && ['place', 'product', 'service'].includes(page)) out.push({ id: 'type page-word', family: 'type', weight: 1, why: 'one word of the offer across the whole width, the picture of a type-led page' });
+  // (with photographs in hand a type hero stands back: the studied pages keep a picture over the fold; fix-32a)
+  const serious = SERIOUS.test(brief), typeW = photo ? 0.35 : 1;
+  if (!o.slotHero) out.push({ id: 'type wordmark', family: 'type', weight: typeW * (['service', 'place', 'product'].includes(page) ? 1.6 : page === 'gaming' ? 1 : 1.2), why: 'the client\'s name, drawn, at page width: one graphic thing no font gives' });
+  if (!o.slotHero && !serious && ['place', 'product', 'service'].includes(page)) out.push({ id: 'type page-word', family: 'type', weight: typeW, why: 'one word of the offer across the whole width, the picture of a type-led page' });
   // screen: the product's own UI at full bleed
   if (['software', 'tech'].includes(page) && (ui || page === 'software')) out.push({ id: 'screen', family: 'screen', weight: ui ? 2.4 : 1.6, why: 'the product\'s own screen at full bleed (the grounds kit\'s screen) is the software page\'s picture' });
   // gaming: the game's own drawn world stays the illustrate subskill's (supplied art first)
@@ -186,9 +189,23 @@ export function recentBehind(ws, ids, recent = []) {
 
 /* the deal: { pick, why, pool, returns, small } */
 export function dealPicture(o = {}) {
-  const cands = pictureCandidates(o);
+  // (start.mjs deals the idea first and the hero from the templates that carry it: an idea no template carries with this
+  // material is dealt again without it (exclude); a hero given by name or kept takes an idea it carries (carriedBy))
+  const all = pictureCandidates(o);
+  // (noPhotoHero: no photograph can open this page, start.mjs leadNote: no photograph idea)
+  const kept = all.filter((c) => !(o.exclude || []).includes(c.id) && !(o.noPhotoHero && c.family === 'photo'));
+  let carried = o.carriedBy ? kept.filter((c) => carries(o.carriedBy, c.id)) : kept;
+  // (every idea the brief speaks for was tried: the plain one, stand-in photographs of the subject or the product's
+  // screen, before the hero is dealt without an idea; r15 run: a shop without photographs fell back to a type hero)
+  const plain = ['software', 'tech'].includes(String(o.page)) ? { id: 'screen', family: 'screen', weight: 1, why: 'nothing else fits: the product\'s own screen at full bleed is the page\'s picture' }
+    : !o.noPhotoHero && String(o.page) !== 'gaming' ? { id: 'photo', family: 'photo', weight: 1, why: 'nothing else fits: stand-in photographs of the subject until the client sends theirs (references/photos.md)', ground: null, comp: 'full-bleed' } : null;
+  if (!carried.length && !o.carriedBy && plain && !(o.exclude || []).includes(plain.id)) carried = [plain];
+  if (!carried.length && o.allowNone) return { pick: null, why: 'no idea left', pool: [], returns: [], small: false };
+  const cands = carried.length ? carried : kept.length ? kept : all;
   const n = Number(o.sections) || 0;
-  const forced = o.force ? cands.find((c) => c.id === o.force || c.family === o.force) : null;
+  const forced = o.force ? (cands.find((c) => c.id === o.force || c.family === o.force) || all.find((c) => c.id === o.force || c.family === o.force)) : null;
+  // (a kept plan's idea that no longer fits is dealt again quietly: softForce)
+  if (o.force && !forced && o.softForce) return dealPicture({ ...o, force: null, softForce: false });
   if (o.force && !forced) throw new Error('--picture needs one of ' + cands.map((c) => c.id).join(', '));
   const ws = capShares(recentBehind(cands.map((c) => c.weight), cands.map((c) => c.id), o.recent));
   let pick = forced;
