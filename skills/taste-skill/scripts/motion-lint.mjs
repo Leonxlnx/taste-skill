@@ -15,7 +15,10 @@
           an animated page with no reduced-motion rule, a data-enter variant the kit does not have, a data-reveal and a
           data-scroll on one element, a data-reveal inside a block that reveals. The gate blocks on these.
     WARN  fix it, or keep it on purpose and say why in the report: a hover slower than 400ms, linear on a UI step, a
-          curve that overshoots, an endless animation with no pause button, a staggered list.
+          curve that overshoots, an endless animation with no pause button, a staggered list; and the details of the
+          studied pages (8 Dec): an entrance on linear or the default ease, an entrance over 50px, text held back over
+          600ms, a hover with no transition, more than six parts of a section entering each on its own, nearly every
+          text block revealing on its own.
     INFO  look at it.
   Each finding has an id (motion-transition-all, motion-ease-in, ...), a count, examples (file:line and the code), a fix
   and, in --json, every hit. --json prints {files: [...]} and nothing else.
@@ -115,6 +118,11 @@ const UI_SEL = /:(hover|focus|focus-visible|focus-within|active)\b|\b(btn|button
 const MEDIA_SEL = /\b(img|video|picture|frame__img|tile__media|m-zoom)\b/i;
 const LOOP_SEL = /data-m-loop|data-ui|data-moment|data-fx|data-big-scene|\.loop|spinner|caret|marquee|ticker/i;
 const ENTRANCE_SEL = /data-enter|m-enter|m-rv|is-entering|data-moment|data-scene|data-big-scene/i;
+// 8 Dec (motion-detail): a page's own scroll entrance, by its usual names; text, by tag or class
+const REVEAL_SEL = /(?:\b|-)(?:reveal|in-?view|is-visible|is-inview|fade-?in|fade-?up|appear|aos|animate-in|slide-up|m-rv)\b|\[data-(?:reveal|aos)\b/i;
+const TEXT_SEL = /(?:^|[\s>+~,(])(?:h[1-6]|p)\b|\.(?:lead|title|headline|heading|intro|copy|text)\b/i;
+const KIT_HOVER = /\.(?:btn|card|tile|pill|link|nav|menu|tab|chip|m-[\w-]+)\b/;
+const selNorm = (s) => s.replace(/:(?:focus-visible|focus-within|focus|active)\b/g, '').replace(/\s+/g, ' ').trim();
 
 // ---------------------------------------------------------------- one source of CSS
 // 2.5.4 (the motion contract): a hover moves buttons, cards, links and pictures a little; a tilt, a move over 8px or a
@@ -186,6 +194,29 @@ function lintCss(src, where, base, F, ctx) {
         if (stepMs(v) / Math.max(1, nth - 1) > 120) hit('motion-stagger', r, show);
       }
       if (k === 'animation-delay' || k === 'transition-delay') { if (/var\(--(i|index|n|idx|delay-i)\)|calc\([^)]*var\(--(i|index|n|idx)\)/.test(v) && stepMs((v.match(/\*\s*([\d.]+\s*m?s?)/) || v.match(/([\d.]+\s*m?s)\s*\*/) || [0, '999ms'])[1]) > 120) hit('motion-stagger', r, show); }
+      // 8 Dec (motion-detail; the studied entrances: a plain fade or a rise of 10 to 50px, 26px at the median, on an
+      // ease-out): a page's own entrance on linear or the default ease, or travelling further
+      const reveal = REVEAL_SEL.test(r.sel) && !/:hover|:focus|:active/.test(r.sel);
+      if (reveal && (k === 'transition' || k === 'animation') && !/(transition|animation)-timing-function/.test(r.decls)) {
+        for (const raw of splitTop(v)) {
+          if (/var\(/.test(raw)) continue;
+          const it = shorthand(raw), p = (it.first || '').toLowerCase();
+          if (k === 'transition' && p && !/^(opacity|transform|translate|scale|clip-path|filter|all)$/.test(p)) continue;
+          if (it.dur && (!it.ease || /^(ease|linear)$/i.test(it.ease))) { hit('motion-entrance-curve', r, show); break; }
+        }
+      }
+      if (reveal && /^(transform|translate)$/.test(k) && pxOf(v).some((n) => n > 50)) hit('motion-entrance-far', r, show);
+      if (TEXT_SEL.test(r.sel) && !LOOP_SEL.test(r.sel) && !/:hover|:focus|:active/.test(r.sel)) {
+        const late = k === 'animation-delay' || k === 'transition-delay' ? Math.max(0, ...splitTop(v).map((x) => ms(x) || 0))
+          : k === 'animation' ? Math.max(0, ...splitTop(v).map((x) => shorthand(x).delay || 0)) : 0;
+        if (late > 600) hit('motion-late-text', r, show);
+      }
+      // a hover with no transition snaps: judged on the whole page (the transition may sit in another block)
+      if (/^(transition|transition-property|transition-duration)$/.test(k)) for (const s of splitTop(r.sel)) ctx.trans.add(selNorm(s));
+      if (/:hover/.test(r.sel) && /^(color|background|background-color|border-color|opacity|transform|translate|scale|box-shadow|text-decoration-color|fill|stroke)$/.test(k) && !ctx.hoverRules.has(r)) {
+        ctx.hoverRules.add(r);
+        ctx.hovers.push({ at: `${r.where}:${r.line}`, code: show, sels: splitTop(r.sel).filter((s) => /:hover/.test(s)).map((s) => selNorm(s.replace(/:hover/g, ''))) });
+      }
       if ((k === 'transform' || k === 'scale') && (isZeroScale(v) || (k === 'scale' && /^0(\.0+)?$/.test(v.trim())))) {
         // a scale(0) at rest under a state that never changes is no motion; one beside a transition or in a hidden state is
         if (/transition|animation/.test(r.decls) || /:not\(|is-|\[data-|:hover|:checked|aria-/.test(r.sel)) hit('motion-scale-zero', r, show);
@@ -327,6 +358,12 @@ const RULES = {
   'motion-endless-info': ['INFO', 'an animation that never ends (judged on the page that links this file: a pause button, or a card loop)', ''],
   'motion-no-reduced-info': ['INFO', 'no prefers-reduced-motion rule in this file (judged on the page that links it)', ''],
   'motion-background': ['WARN', 'an animation steps or slides a background position: only a sprite strip ([data-sprite], assets/expressive) moves its background, frame by frame', 'move it with transform and opacity; a sprite sheet goes on a [data-sprite] element with steps(n)'],
+  'motion-entrance-curve': ['WARN', 'an entrance runs on linear or the default ease: it starts and stops like a machine, or crawls in late', 'an ease-out: cubic-bezier(.16, 1, .3, 1) (var(--m-out-ease)), or let data-reveal do it (motion.js)'],
+  'motion-entrance-far': ['WARN', 'an entrance travels more than 50px: the studied entrances rise 10 to 50px (26px at the median), further reads as a slide-in', 'a rise of 16 to 32px with the fade, or the fade alone'],
+  'motion-late-text': ['WARN', 'text waits more than 600ms before it starts to show: the visitor looks at an empty place', 'start it within 300ms; what arrives together is at most 240ms apart in all'],
+  'motion-hover-snap': ['WARN', 'a hover changes colour, fill or position with no transition: it snaps', 'a transition on the part itself, for the property that changes: transition: background-color 150ms var(--m-ease)'],
+  'motion-crowd': ['WARN', 'more than six parts of one section enter each on its own: the screen arrives in pieces', 'one data-reveal="stagger" on their parent, or let the text stand and move the picture'],
+  'motion-every-block': ['WARN', 'nearly every text block of the page reveals on its own: fade on everything (the studied pages reveal about a third of their sections)', 'reveal the heading and one group a section and let the rest stand; give a picture a scroll detail instead (data-scroll="drift")'],
   'motion-stagger': ['WARN', 'a list that comes in item after item with more than 120ms between the items: the last ones arrive late', 'keep the stagger and shorten its step to 60 to 90ms: data-reveal="stagger" on the list or grid does it (motion.js, 75ms apart, everything in place under reduced motion)'],
 };
 function lint(file) {
@@ -334,7 +371,7 @@ function lint(file) {
   const ext = path.extname(file).toLowerCase(), dir = path.dirname(file);
   const found = new Map();
   const F = (id, where, code) => { if (!found.has(id)) found.set(id, []); found.get(id).push({ where, code }); };
-  const ctx = { animates: false, reduced: false, endless: [], timed: [], paused: false, kind: KIND };
+  const ctx = { animates: false, reduced: false, endless: [], timed: [], paused: false, kind: KIND, trans: new Set(), hovers: [], hoverRules: new Set() };
   const rel = (p) => path.relative(process.cwd(), p).split(path.sep).join('/') || p;
   if (ext === '.css') lintCss(raw, rel(file), 1, F, ctx);
   else if (ext === '.js' || ext === '.mjs') lintJs(raw, rel(file), 1, F, ctx);
@@ -391,6 +428,16 @@ function lint(file) {
         if (!VOID.test(name) && !/\/\s*$/.test(attrs)) stack.push({ name, rv, rvv });
       }
     }
+    // 8 Dec (motion-detail): parts of one section entering each on its own, and fade on everything
+    for (const sec of markup.matchAll(/<section\b[\s\S]*?<\/section>/gi)) {
+      const own = [...sec[0].matchAll(/\sdata-reveal(?:\s*=\s*["']?([\w-]*))?/gi)].filter((m) => !/^count$/i.test(m[1] || '')).length;
+      if (own > 6) F('motion-crowd', where + ':' + lineAt(markup, sec.index), `${own} parts with their own data-reveal in one section`);
+    }
+    {
+      const blocks = [...markup.matchAll(/<(h[1-6]|p|li|figure|blockquote)\b([^>]*)>/gi)];
+      const own = blocks.filter((m) => /\sdata-reveal\b/i.test(m[2])).length;
+      if (blocks.length >= 12 && own / blocks.length >= 0.7) F('motion-every-block', where, `${own} of ${blocks.length} text blocks reveal each on its own`);
+    }
     if (/<button\b[^>]*(?:data-[\w-]*pause|aria-label=["']Pause\b)|<button\b[^>]*>\s*Pause\b/i.test(markup)) ctx.paused = true;
     // Retired names are supported as still fallbacks. Unknown values remain a typo check.
     const hero = html.match(/<section\b[^>]*\bclass=["'][^"']*\bhero\b[^"']*["'][^>]*>/i);
@@ -404,6 +451,16 @@ function lint(file) {
   }
   // a page is judged whole; a lone .css or .js file has no page round it, so these two are only told (INFO)
   const page = !['.css', '.js', '.mjs'].includes(ext);
+  // a hover snaps when neither its part nor the last part of its selector has a transition anywhere on the page (a kit
+  // class has its own in the kit's CSS)
+  if (!ctx.trans.has('*')) for (const h of ctx.hovers) {
+    const bare = h.sels.filter((s) => {
+      if (!s || KIT_HOVER.test(s) || ctx.trans.has(s)) return false;
+      const last = s.split(/[\s>+~]+/).pop();
+      return ![...ctx.trans].some((t) => t === last || t.endsWith(' ' + last) || t.split(/[\s>+~]+/).pop() === last);
+    });
+    if (bare.length) F('motion-hover-snap', h.at, h.code);
+  }
   if (page && !ctx.paused) for (const item of ctx.timed) F('motion-timed-text', item.at, item.code);
   if (ctx.endless.length && !ctx.paused) for (const e of ctx.endless) F(page ? 'motion-endless' : 'motion-endless-info', e.at, e.code);
   if (ctx.animates && !ctx.reduced) F(page ? 'motion-no-reduced' : 'motion-no-reduced-info', rel(file), 'animations, and no prefers-reduced-motion anywhere in its CSS or scripts');
