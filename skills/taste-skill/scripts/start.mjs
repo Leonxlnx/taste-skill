@@ -1433,7 +1433,27 @@ if (cmd === 'deal') {
     sub.mascot = placements.map(p => p.place + ': ' + p.pose).join('. ') + '. Use three distinct poses from subskills/mascot, each marked data-mascot and at least 96px tall at 1440px';
   }
   const actionColour = keep ? keep.actionColour : !expressive && rng(seed + ':action-colour')() < 1/3 ? 'ink' : 'accent';
-  const footerWordmark = keep ? !!keep.footerWordmark : !expressive && rng(seed + ':footer-wordmark')() < 1/8;
+  let footerWordmark = keep ? !!keep.footerWordmark : !expressive && rng(seed + ':footer-wordmark')() < 1/8;
+  // the page's one picture idea decides the hero (references/picture-idea.md): the dealt hero's picture slot, or its ground
+  // for a type-led hero, takes it; a hero gradient or effect, the product window and a second large wordmark give way
+  const pi = await import('./picture-idea.mjs');
+  const clientName = typeof opt('name') === 'string' ? opt('name') : (() => { try { return ((fs.readFileSync(path.join(dir, 'copy.md'), 'utf8').match(/^(?:Name|Client|Brand):[ \t]*([^\r\n|]{2,40})$/mi) || [])[1] || '').trim(); } catch { return ''; } })();
+  const HERO_PIC = ['photo', 'ui', 'film', 'object', 'art', 'setting'];
+  const heroSlot = (hero.needs || []).some(n => String(n).split('|').some(k => HERO_PIC.includes(k)));
+  const photoHero = ['place', 'photo', 'collage', 'triptych', 'film'].includes(hero.id) || hero.id === 'split' && page === 'place';
+  // a hero that shows the product's own window (a window template or a dealt peek, the UI in hand): the window is its picture
+  const uiWindow = assets.has('ui') && ['software', 'tech'].includes(page) && (!!hero.window || !!peek) && !sceneHero;
+  const pictureDeal = pi.dealPicture({ page, brief: briefWords, has: [...assets], sections, seed, dark: !!(palette.bg && color.isDark(palette.bg)), accent: palette.accent, photoPage: photoHero || !!big?.fetch, typeHero: !heroSlot, slotHero: heroSlot, sceneHero: !!sceneHero, closeField: gradient?.slot === 'close', force: typeof opt('picture') === 'string' ? opt('picture') : uiWindow ? 'screen' : null, recent: keep ? [] : recentIds('pictures') });
+  const pictureFamily = pictureDeal.pick.family;
+  if (!keep && !opt('no-record')) recordIds({ pictures: pictureDeal.pick.id });
+  let gaveWay = '';
+  if (!keep && pictureFamily !== 'scene' && gradient && gradient.slot !== 'close') { gaveWay = (gradient.moving ? 'the moving field ' : 'the gradient ') + (gradient.preset || gradient.tier); if (gradient.moving) effect = null; gradient = null; }
+  if (!keep && pictureFamily !== 'scene' && effect && page !== 'gaming') { gaveWay = gaveWay || 'the effect ' + effect; effect = null; }
+  const wordsDeal = pi.wordBudget(sections);
+  const scaleDeal = pi.dealScale({ page, brief: briefWords, seed, picture: pictureDeal });
+  const wordmarkDeal = pi.dealWordmark({ page, brief: briefWords, seed, face: type?.display?.family || '', weight: type?.display?.[page] || (type?.display?.w || [])[1] || 600, picture: pictureDeal, heroWordmark: /wordmark|masthead|title-page/.test(hero.id), footer: footerWordmark });
+  // the name large once: a footer wordmark only when the deal put the large one there
+  if (wordmarkDeal.big !== 'footer') footerWordmark = false;
   const split = ['split','collage','triptych'].includes(hero.id);
   const acrossRoll = rng(seed + ':across')();
   // Keep the suited hero and its recency history. A split can also stage its subject below the offer.
@@ -1469,7 +1489,7 @@ if (cmd === 'deal') {
   // (a template from a group fragment is its own finished pair: its demo)
   const heroPairRaw = heroFiles.css ? null : page === 'gaming' ? (assets.has('art') ? null : 'game-hero')
     : physical ? (assets.has('photo') ? 'callout' : 'camera')
-    : hero.window || variant === 'wide' || (['software', 'tech'].includes(page) && assets.has('ui')) ? (dark ? 'dark-hero' : 'product-window')
+    : (pictureFamily === 'screen' || variant === 'wide') && (hero.window || variant === 'wide' || (['software', 'tech'].includes(page) && assets.has('ui'))) ? (dark ? 'dark-hero' : 'product-window')
     : ['statement', 'word', 'centred', 'editorial'].includes(hero.id) && !picture ? 'type-hero'
     : ['photo', 'film', 'place', 'collage', 'triptych', 'split', 'product'].includes(hero.id) && !assets.has('photo') && !assets.has('film') ? (page === 'place' ? 'shop-front' : 'photo-stand-in')
     : null;
@@ -1491,7 +1511,8 @@ if (cmd === 'deal') {
   const uiPage = assets.has('ui') || ['software', 'tech'].includes(page);
   const pairOk = id => !id ? id : UI_PAIRS.includes(id) && !uiPage ? null : drawnPage || !DRAWN_PAIRS.has(id) ? id : PHOTO_TWIN[id] || null;
   const pairList = list => [...new Set(list.map(pairOk).filter(Boolean))];
-  const heroPair = pairOk(heroPairRaw);
+  // the hero's pair follows the picture idea: none for a ground, a 3D piece or a scene; the type hero's for a type idea
+  const heroPair = ['ground', 'three', 'scene'].includes(pictureFamily) ? null : pictureFamily === 'type' ? 'type-hero' : pairOk(heroPairRaw);
   const viewPairs = pairList(viewPairsRaw);
   const sectionPairs = sectionPairsRaw ? sectionPairsRaw.map(pairList) : null;
   const CLOSE_RECIPE = {
@@ -1556,15 +1577,7 @@ if (cmd === 'deal') {
   // the page's architecture (references/architecture.md): dealt among the ones the kind, story, sections and brief carry
   const { dealArchitecture, architectureLines } = await import('./architecture.mjs');
   const architecture = dealArchitecture({ page, story: story.id, sections, brief: briefWords, seed, turn: turn.kinds, big: big?.kind, calm: opt('architecture') === 'calm', force: typeof opt('architecture') === 'string' ? opt('architecture') : null, recent: keep ? [] : recentIds('architectures') });
-  // the page's one picture idea, its word budget, its one hard scale change and its wordmark (references/picture-idea.md)
-  const pi = await import('./picture-idea.mjs');
-  const clientName = typeof opt('name') === 'string' ? opt('name') : (() => { try { return ((fs.readFileSync(path.join(dir, 'copy.md'), 'utf8').match(/^(?:Name|Client|Brand):[ \t]*([^\r\n|]{2,40})$/mi) || [])[1] || '').trim(); } catch { return ''; } })();
-  const photoHero = ['place', 'photo', 'collage', 'triptych', 'film'].includes(hero.id) || hero.id === 'split' && page === 'place';
-  const pictureDeal = pi.dealPicture({ page, brief: briefWords, has: [...assets], sections, seed, dark, accent: palette.accent, photoPage: photoHero || !!big?.fetch, typeHero: ['statement', 'word', 'centred', 'editorial'].includes(hero.id) || /word|giant|masthead|title|spine/.test(hero.id), heroField: !!(gradient && gradient.slot !== 'close') || !!(effect && page !== 'gaming') || !!sceneHero, closeField: gradient?.slot === 'close', force: typeof opt('picture') === 'string' ? opt('picture') : null, recent: keep ? [] : recentIds('pictures') });
-  if (!keep && !opt('no-record')) recordIds({ pictures: pictureDeal.pick.id, architectures: architecture.pick.id });
-  const wordsDeal = pi.wordBudget(sections);
-  const scaleDeal = pi.dealScale({ page, brief: briefWords, seed, picture: pictureDeal });
-  const wordmarkDeal = pi.dealWordmark({ page, brief: briefWords, seed, face: type?.display?.family || '', weight: type?.display?.[page] || (type?.display?.w || [])[1] || 600, picture: pictureDeal });
+  if (!keep && !opt('no-record')) recordIds({ architectures: architecture.pick.id });
   const plan = {
     architecture: architecture.pick.id,
     picture: { id: pictureDeal.pick.id, family: pictureDeal.pick.family, returns: pictureDeal.returns }, words: wordsDeal, scale: scaleDeal.id, wordmark: { face: wordmarkDeal.face, big: wordmarkDeal.big },
@@ -1613,9 +1626,8 @@ if (cmd === 'deal') {
   architectureLines(architecture, { turnRow: turn.row || '', big: big?.kind || '' }).forEach((l, i) => i ? console.log(pad + l.replace('<skill>', ref)) : line('architecture', l));
   // the picture idea and the study's numbers (references/picture-idea.md): one picture that carries the hero and comes back
   const piOpts = { name: clientName || '<client name>', face: wordmarkDeal.face, weight: wordmarkDeal.weight, page, brief: briefWords };
-  pi.pictureLines(pictureDeal, piOpts).forEach((l, i) => i ? console.log(pad + l.split('<skill>').join(ref)) : line('picture', l.split('<skill>').join(ref)));
   const studyL = pi.studyLines({ budget: wordsDeal, scale: scaleDeal, wordmark: wordmarkDeal, name: piOpts.name, page, brief: briefWords });
-  for (const k of ['words', 'scale', 'wordmark']) line(k, studyL[k].split('<skill>').join(ref));
+  for (const k of ['words', 'scale']) line(k, studyL[k].split('<skill>').join(ref));
   console.log(pad + 'minimum ' + minimum + ' sections; map every required beat to its section id.');
   story.beats.forEach((b, i) => console.log(pad + 'beat ' + (i + 1) + ' ' + (b.required ? 'required' : 'optional') + ' | beat: ' + b.id + ' | ' + b.show));
   console.log(pad + 'thread: ' + story.thread);
@@ -1642,9 +1654,13 @@ if (cmd === 'deal') {
   const heroFileLine = heroFiles.css || heroFiles.js ? ' · Its own files: ' + [heroFiles.css ? heroFiles.css + ' (the palette command links it after layout.css)' : '', heroFiles.js ? '<script type="module" src="' + heroFiles.js + '"></script> after layout.js' : ''].filter(Boolean).join(', ') + '.' : '';
   if (variant==='wide') line('hero',hero.id+' with data-view="wide" and class hero--peek: copy the frame from '+ref+'/assets/layout/wide-view.html and show the project’s working view. Keep labels beside their values on phones.' + heroPairLine);
   else if (variant==='world') line('hero',hero.id+' with data-view="world": copy the hero from '+ref+'/assets/expressive/demo.html. Use the supplied or illustrated world edge to edge with the game name as lettering on a plate. Under 1024px the drawing stands as a band above the words (layout.css), so a tablet and a phone show a slice of it: name the subject\'s place with data-focus="x y" on the svg (fractions of the drawing; layout.js keeps that point in view at every width) and look at the 390 shot, or draw a phone composition of its own.' + heroPairLine);
-  else line('hero', hero.id + (form ? ' data-form="' + form + '"' : '') + ' (dealt: build this one): copy the hero section of ' + ref + '/assets/layout/' + hero.demo + heroAttrs + heroFileLine + heroCarry + (form === 'foot' ? ' · Use a photograph with a calm lower left at both crops. Fall back to bleed when it has none.' : '') + (['split','collage'].includes(hero.id) && page === 'software' && headline === 'across' ? ' · For a work-led window add data-work-window.' : '') + (peek ? ' · ' + peekLine : '') + (sceneHero ? '. Use the dealt scene for the hero visual and entrance.' : '') + heroPairLine);
+  else line('hero', hero.id + (form ? ' data-form="' + form + '"' : '') + ' (dealt: build this one): copy the hero section of ' + ref + '/assets/layout/' + hero.demo + heroAttrs + heroFileLine + heroCarry + (form === 'foot' ? ' · Use a photograph with a calm lower left at both crops. Fall back to bleed when it has none.' : '') + (pictureFamily === 'screen' && ['split','collage'].includes(hero.id) && page === 'software' && headline === 'across' ? ' · For a work-led window add data-work-window.' : '') + (peek ? ' · ' + peekLine : '') + (sceneHero ? '. Use the dealt scene for the hero visual and entrance.' : '') + heroPairLine);
   line('hero size', scaleLine);
   if (alignLine) line('hero align', alignLine);
+  // the hero block goes on: its picture idea and the name, which every hero line above agrees with
+  pi.pictureLines(pictureDeal, piOpts).forEach((l, i) => i ? console.log(pad + l.split('<skill>').join(ref)) : line('picture', l.split('<skill>').join(ref)));
+  if (gaveWay) console.log(pad + gaveWay + ' dealt for the hero gave way to the picture idea (one picture a hero)');
+  line('wordmark', studyL.wordmark.split('<skill>').join(ref));
   // where the booking bar stands, dealt per page (deal.mjs BOOK_PLACES); the gate's book-match holds the page to it
   if (book) line('booking', comps.form === 'close-form' ? bookLine : String(bookLine).replace('the full form at the close', 'the full form in its ' + comps.form + ' section (the dealt form composition)'));
   if (action === 'trial') line('destination','Use a link button to the app. With no address use https://app.brand.example/signup and data-needs="sign-up address". List it first under Client must supply.');

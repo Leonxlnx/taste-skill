@@ -70,9 +70,8 @@ const THREE_FIT = {
   'exploded-assembly': { kinds: ['product', 'tech'], words: ['speaker', 'device', 'hardware', 'repairable', 'repair', 'modular', 'parts', 'inside', 'sensor', 'battery', 'headphones', 'amplifier', 'radio', 'lamp', 'router', 'gadget', 'driver'], shape: () => '' },
 };
 // drawn scenes and maps (tools/draw.mjs): the words that name each subject
+// (shore and street are left out as hero ideas: at full size they still read as stock; draw.mjs keeps them)
 const DRAWN_FIT = [
-  { id: 'scene shore', kind: 'scene', preset: 'shore', kinds: ['place', 'service', 'product'], words: ['sea', 'coast', 'coastal', 'beach', 'harbour', 'harbor', 'dyke', 'dike', 'island', 'lake', 'bay', 'fjord', 'tide', 'tidal', 'shore', 'surf', 'sail', 'sailing', 'seaside', 'pier', 'lighthouse', 'boat', 'fish', 'oyster', 'oysters'] },
-  { id: 'scene street', kind: 'scene', preset: 'street', kinds: ['place', 'service', 'product'], words: ['street', 'shop', 'town', 'corner', 'bakery', 'cafe', 'café', 'quarter', 'market', 'bar', 'bistro', 'restaurant', 'deli', 'bookshop', 'florist', 'butcher', 'barber', 'grocer', 'trattoria', 'osteria', 'tavern', 'pub', 'wine bar'] },
   { id: 'scene valley', kind: 'scene', preset: 'valley', kinds: ['place', 'service', 'product'], words: ['valley', 'route', 'hike', 'trail', 'farm', 'vineyard', 'ride', 'mountain', 'cycling', 'alps', 'walk', 'orchard', 'meadow', 'hills', 'winery', 'estate'] },
   { id: 'map town', kind: 'map', preset: 'town', kinds: ['place', 'service', 'product'], words: ['map', 'walk', 'walks', 'tour', 'tours', 'stops', 'old town', 'square', 'delivery', 'deliver', 'route', 'venues', 'locations', 'branches', 'stores'] },
   { id: 'map district', kind: 'map', preset: 'district', kinds: ['place', 'service'], words: ['district', 'neighbourhood', 'neighborhood', 'quarter', 'harbour', 'harbor', 'canal', 'river', 'quay', 'docks', 'port'] },
@@ -111,7 +110,7 @@ export function pictureCandidates(o = {}) {
   // (a gradient field, an effect or a scene the plan already put on the hero is its ground: no second one, no 3D, no drawing)
   const fieldHero = !!o.heroField;
   if (!fieldHero) for (const x of grounds) {
-    if (x.role !== 'picture' || PHOTO_TREAT.includes(x.id)) continue;
+    if (x.role !== 'picture' || PHOTO_TREAT.includes(x.id) || x.id === 'screen') continue;   // screen: the screen idea below
     const kindOk = (x.kinds || []).includes(page) || (page === 'gaming' && (x.kinds || []).includes('tech'));
     if (!kindOk) continue;
     if (x.webgl && !TECHISH.has(page)) continue;
@@ -142,14 +141,16 @@ export function pictureCandidates(o = {}) {
     const hits = w.hits(d.words); if (!hits.length) continue;
     out.push({ id: 'drawn ' + d.id, family: 'drawn', weight: 1 + Math.min(3, hits.length) * 0.7, why: 'the brief names ' + hits.slice(0, 3).join(', ') + ': a ' + d.kind + ' of ' + (d.kind === 'map' ? 'the ' + d.preset : 'the ' + d.preset) + ' in one hand', draw: d });
   }
-  // type: the drawn wordmark or a page-wide word, for every kind
+  // type: the drawn wordmark or a page-wide word, for a type-led hero (a hero with a picture slot keeps a picture)
   const serious = SERIOUS.test(brief);
-  out.push({ id: 'type wordmark', family: 'type', weight: ['service', 'place', 'product'].includes(page) ? 1.6 : page === 'gaming' ? 1 : 1.2, why: 'the client\'s name, drawn, at page width: one graphic thing no font gives' });
-  if (!serious && ['place', 'product', 'service'].includes(page)) out.push({ id: 'type page-word', family: 'type', weight: 1, why: 'one word of the offer across the whole width, the picture of a type-led page' });
+  if (!o.slotHero) out.push({ id: 'type wordmark', family: 'type', weight: ['service', 'place', 'product'].includes(page) ? 1.6 : page === 'gaming' ? 1 : 1.2, why: 'the client\'s name, drawn, at page width: one graphic thing no font gives' });
+  if (!o.slotHero && !serious && ['place', 'product', 'service'].includes(page)) out.push({ id: 'type page-word', family: 'type', weight: 1, why: 'one word of the offer across the whole width, the picture of a type-led page' });
   // screen: the product's own UI at full bleed
-  if (['software', 'tech'].includes(page) && (ui || page === 'software')) out.push({ id: 'screen', family: 'screen', weight: ui ? 2.4 : 1.6, why: 'the product\'s own screen, full bleed on one band of the palette, is the software page\'s picture' });
+  if (['software', 'tech'].includes(page) && (ui || page === 'software')) out.push({ id: 'screen', family: 'screen', weight: ui ? 2.4 : 1.6, why: 'the product\'s own screen at full bleed (the grounds kit\'s screen) is the software page\'s picture' });
   // gaming: the game's own drawn world stays the illustrate subskill's (supplied art first)
   if (page === 'gaming') out.push({ id: art ? 'art' : 'drawn world', family: art ? 'photo' : 'drawn', weight: 3, why: art ? 'the supplied game art carries the page' : 'the game\'s own world, drawn (subskills/illustrate)' });
+  // a scene dealt as the hero is the hero's picture: nothing else is dealt there
+  if (o.sceneHero) return [{ id: 'scene', family: 'scene', weight: 1, why: 'the dealt scene is the hero' }];
   return out;
 }
 
@@ -198,7 +199,7 @@ export function dealPicture(o = {}) {
     : [r2 < 0.5 ? 'a full-bleed band in the middle third' : 'the close'];
   // a gradient field dealt for the close keeps the close: the idea comes back in the middle of the page instead
   // (a type idea comes back once: the name or the word three times reads as a logo wall)
-  const once = pick.family === 'type' ? [returns[returns.length - 1]] : returns;
+  const once = pick.id === 'type wordmark' ? ['the close'] : pick.family === 'type' ? ['a full-bleed band in the middle third'] : pick.family === 'scene' ? [] : returns;
   const back = o.closeField ? [...new Set(once.map((x) => (x === 'the close' ? 'a full-bleed band in the middle third' : x)))] : once;
   return { pick, why: forced ? 'chosen with --picture' : 'dealt among ' + cands.length + ' that fit (' + famW.map((x) => x.f).join(', ') + ')', pool: cands.map((c) => ({ id: c.id, family: c.family, weight: +c.weight.toFixed(2) })), returns: back, small: !!(n && n <= 5) };
 }
@@ -224,25 +225,26 @@ function make(p, o = {}) {
       if (p.id === 'drawn world') return { make: 'the game\'s own world, drawn edge to edge (subskills/illustrate)', back: 'another place of the same world full bleed' };
       return { make: 'node <skill>/tools/draw.mjs make ' + p.draw.kind + ' --preset ' + p.draw.preset + ' --from index.html --ratio wide --out assets/' + p.draw.preset + '.svg (references/drawing.md; the headline over its calm sky)', back: 'a second crop of the same drawing (--ratio tall on a phone), or the ' + (p.draw.kind === 'map' ? 'scene of the place' : 'map of the place') + ' in the same hand' };
     case 'type':
-      if (p.id === 'type page-word') return { make: 'node <skill>/scripts/type.mjs make edge-word --out assets/edge-word.css: one word of the offer across the full width (references/type-elements.md)', back: 'the word or the drawn wordmark at page width on the close' };
-      return { make: 'node <skill>/scripts/type.mjs wordmark --name "' + name + '" --family "' + face + '" --weight ' + wt + ' --move auto --page ' + page + ' --brief "' + brief + '" --out assets/wordmark.svg, set at the full column width', back: 'the wordmark at page width on the close' };
+      if (p.id === 'type page-word') return { make: 'node <skill>/scripts/type.mjs make edge-word --out assets/edge-word.css: one word of the offer across the full width (references/type-elements.md)', back: 'the word again across the width, on its own band' };
+      return { make: 'node <skill>/scripts/type.mjs wordmark --name "' + name + '" --family "' + face + '" --weight ' + wt + ' --move auto --page ' + page + ' --brief "' + brief + '" --out assets/wordmark.svg, set at the full column width', back: 'one word of the offer across the width (type kit edge-word), never the name a second time' };
     case 'screen':
-      return { make: 'the product window across the full width on one band of the palette (assets/ui, tools/device.mjs; no bezel, no glow, no floating cards)', back: 'a second state of the same screen full bleed (the result after the turn)' };
+      return { make: 'node <skill>/scripts/ground.mjs make screen --out assets/ground: the page’s own product screen in HTML past the right and bottom edges, one region in focus (references/grounds.md; no bezel, no glow, no floating cards, no gradient behind it)', back: 'a second state of the same screen full bleed (the result after the turn)' };
+    case 'scene':
+      return { make: 'the dealt scene (the scene line below)', back: '' };
   }
   return { make: '', back: '' };
 }
 
 export function pictureLines(deal, o = {}) {
   const p = deal.pick, m = make(p, o), out = [];
-  out.push(p.id + ': ' + p.why + ' (' + deal.why + ')');
-  out.push('hero: ' + (p.family === 'type' ? 'it is the hero\'s picture: ' + (p.id === 'type page-word' ? 'the word' : 'the name') + ' at the full column width on one ground of the palette, nothing boxed beside it'
-    : p.family === 'screen' ? 'the window runs the full width under a short headline, on one band of the palette (the dealt hero keeps its words)'
-    : 'it fills the dealt hero\'s picture slot, or its whole ground for a type-led hero (100% of the first screen under the picture); the words sit where it is quiet (sky, shade, the plain side), never over its subject'));
-  out.push('returns: ' + (deal.small ? 'once, ' : '') + deal.returns.join(' and ') + ': ' + m.back + '. ' + (deal.small ? 'A page of five sections or fewer keeps this one moment.' : 'The sections between stay flat and small.'));
+  if (p.family === 'scene') return ['scene: the dealt scene is the hero’s picture; no other picture, gradient or window there'];
+  out.push(p.id + ': ' + p.why + '. ' + (p.family === 'type' ? 'It is the hero: ' + (p.id === 'type page-word' ? 'the word' : 'the name') + ' at the full column width on a plain ground of the palette, no window, picture or gradient beside it'
+    : p.family === 'screen' ? 'The hero’s picture is the product screen at full width under a short headline, on a plain band: no gradient or effect behind it'
+    : 'It fills the hero’s picture slot, or its whole ground behind a type-led hero; no gradient, effect or window beside it; the words sit where it is quiet'));
+  if (deal.returns.length && m.back) out.push('returns: ' + deal.returns.join(' and ') + ': ' + m.back + (deal.small ? ' (a page of five sections or fewer keeps this one moment)' : '; the sections between stay flat and small'));
   out.push('make: ' + m.make);
-  out.push('never: a second picture idea, the same picture boxed again on the screen where it is the ground' + (p.family === 'drawn' ? ', a photograph on this page' : p.family === 'three' ? ', a second WebGL piece' : ''));
   const rest = deal.pool.filter((x) => x.id !== p.id).map((x) => x.id);
-  if (rest.length) out.push('also fit: ' + rest.slice(0, 6).join(', ') + ' (take one when the client\'s material says it better; say why on plan line 3)');
+  if (rest.length) out.push('also fit: ' + rest.slice(0, 4).join(', ') + ' (another one only with a reason on plan line 3)');
   return out;
 }
 
@@ -277,7 +279,10 @@ export function dealWordmark(o = {}) {
   const insteadList = idx.overused?.instead || [];
   const wmFace = over && insteadList.length ? insteadList[Math.floor(rng((o.seed ?? 1) + ":wm-face")() * insteadList.length)] : face || "<display face>";
   const quiet = ['software', 'tech'].includes(page) || SERIOUS.test(brief);
-  const big = o.picture?.pick?.id === 'type wordmark' ? 'hero' : rng((o.seed ?? 1) + ':wordmark')() < 0.5 ? 'hero' : 'close';
+  // large once: the hero when the hero or the picture idea is the name, the footer when the footer's large wordmark was
+  // dealt, the close when a page-wide word holds the hero, else the hero or the close by the seed
+  const id = o.picture?.pick?.id || '';
+  const big = id === 'type wordmark' || o.heroWordmark ? 'hero' : o.footer ? 'footer' : id === 'type page-word' ? 'close' : rng((o.seed ?? 1) + ':wordmark')() < 0.5 ? 'hero' : 'close';
   return { face: wmFace, over, quiet, big, weight: o.weight || 600 };
 }
 
@@ -286,7 +291,7 @@ export function studyLines({ budget, scale, wordmark, name = '<client name>', pa
   return {
     words: 'about ' + budget.target + ' words in main over about ' + budget.screens + ' screens (' + budget.lo + ' to ' + budget.hi + '; 40 a screen, nav and footer not counted; the gate WARNs over ' + budget.warn + '). Cut sentences before sections: pictures carry what words would say.',
     scale: scale.line + '. Everywhere else the headings keep one size; this is the one place the page jumps.',
-    wordmark: (wordmark.quiet ? 'a quiet move (tracking, a pair, a join or a stack)' : 'one move the letters allow (a join, a stack, a dip, a drawn form or dot when the brief names it)') + ': node <skill>/scripts/type.mjs wordmark --name "' + name + '" --family "' + wordmark.face + '" --weight ' + wordmark.weight + ' --move auto --page ' + page + ' --brief "' + b + '" --out assets/wordmark.svg. In the header at nav size, and once large on the ' + wordmark.big + ' (the full column width).' + (wordmark.over ? ' (The dealt display face is on the type kit\'s overused list, so the name is drawn in ' + wordmark.face + '.)' : ''),
+    wordmark: (wordmark.quiet ? 'a quiet move (tracking, a pair, a join or a stack)' : 'one move the letters allow (a join, a stack, a dip, a drawn form or dot when the brief names it)') + ': node <skill>/scripts/type.mjs wordmark --name "' + name + '" --family "' + wordmark.face + '" --weight ' + wordmark.weight + ' --move auto --page ' + page + ' --brief "' + b + '" --out assets/wordmark.svg. In the header at nav size, and once large ' + (wordmark.big === 'footer' ? 'in the footer (data-wordmark="large", as the footer line says)' : 'on the ' + wordmark.big + ' (the full column width)') + '; nowhere else large.' + (wordmark.over ? ' (The dealt display face is on the type kit\'s overused list, so the name is drawn in ' + wordmark.face + '.)' : ''),
   };
 }
 

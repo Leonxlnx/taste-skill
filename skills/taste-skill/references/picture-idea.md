@@ -25,9 +25,25 @@ brief and what is in hand, and seeded: two similar briefs can get different idea
 | photo | the client's photograph full bleed, plain or treated (duotone, halftone, dither), or beside a felt surface (paper, limewash) | photographs are in hand, or the page carries stand-ins anyway | the photograph; `scripts/ground.mjs make <treatment> --src` |
 | ground | a ground of role picture: window, leaves, sky, topo, mark, terrazzo, metal; flow, bars, dots on tech pages | the brief names its material; never a surface alone, never a cut ground | `scripts/ground.mjs make <id>` (references/grounds.md) |
 | three | a Three.js piece: product-turn, terrain-flyover, exploded-assembly | only the subjects its index names; one a page; never beside photographs of the same subject | `assets/three/kit.js`, `scripts/three-poster.mjs` (references/three.md) |
-| drawn | a drawn scene (shore, street, valley) or map (town, district) | the brief names the place; never on a page with photographs or supplied art | `tools/draw.mjs make scene|map` (references/drawing.md) |
-| type | the drawn wordmark at page width, or one page-wide word | every kind | `scripts/type.mjs wordmark`, `type.mjs make edge-word` (references/type-elements.md) |
-| screen | the product's own screen full bleed on one band of the palette | software, and tech with a product UI | `assets/ui`, `tools/device.mjs` |
+| drawn | a drawn valley scene or a map (town, district); shore and street are not dealt as a hero (at full size they still read as stock) | the brief names the place; never on a page with photographs or supplied art | `tools/draw.mjs make scene|map` (references/drawing.md) |
+| type | the drawn wordmark at page width, or one page-wide word | a type-led hero (no picture slot) | `scripts/type.mjs wordmark`, `type.mjs make edge-word` (references/type-elements.md) |
+| screen | the product's own screen at full bleed (the grounds kit's `screen`) | software, and tech with a product UI; always when the dealt hero shows the product window | `scripts/ground.mjs make screen` (references/grounds.md) |
+
+## One hero, one story
+
+The picture idea decides the hero, and the plan prints one hero block (hero, size, alignment, picture, wordmark) whose
+lines agree:
+
+- The dealt hero's picture slot takes the idea, or its whole ground when the hero is type-led. A type idea goes only to
+  a type-led hero; a hero with a picture slot keeps a picture.
+- A hero that shows the product's own window (the UI in hand) takes the screen idea; any other idea takes no window,
+  no peek and no product-window pair. The hero's pair follows the idea: none for a ground, a 3D piece or a scene.
+- A gradient, moving field or effect dealt for the hero gives way to the picture idea (the plan says so). A gradient
+  dealt for the close stays, and the idea comes back in the middle instead.
+- The name is large once: on the hero when the hero template or the picture idea is the name, in the footer when the
+  footer's large wordmark was dealt, on the close when a page-wide word holds the hero. A type wordmark idea comes back
+  as one word of the offer, never the name a second time.
+- A scene dealt as the hero is the hero's picture; nothing else is dealt there.
 
 Rules that hold for every idea:
 

@@ -20,8 +20,12 @@ const ids = (o) => pi.pictureCandidates(o).map((c) => c.id);
 
 // ---------------------------------------------------------------- the rules of the deal
 {
-  const shore = { page: 'place', brief: 'guesthouse on the dyke by the tidal flats', sections: 7 };
-  assert(ids(shore).some((id) => id.startsWith('drawn ')), 'a shore brief without photographs can be drawn');
+  const shore = { page: 'place', brief: 'mountain hut on the trail above the valley', sections: 7 };
+  assert(ids(shore).some((id) => id.startsWith('drawn ')), 'a valley brief without photographs can be drawn');
+  assert(!ids({ page: 'place', brief: 'guesthouse on the dyke by the tidal flats, a bakery on the street corner' }).some((id) => /drawn scene (shore|street)/.test(id)), 'shore and street are never a hero idea (they read as stock)');
+  assert(!ids({ page: 'software', brief: 'api client', has: 'ui' }).includes('ground screen'), 'the screen ground is the screen idea, not a second ground');
+  assert.deepEqual(ids({ page: 'place', brief: 'bakery', sceneHero: true }), ['scene'], 'a scene hero is its own picture');
+  assert(!ids({ page: 'place', brief: 'bakery', slotHero: true }).some((id) => id.startsWith('type ')), 'a hero with a picture slot takes no type idea');
   assert(!ids({ ...shore, has: 'photo' }).some((id) => id.startsWith('drawn ')), 'never a drawing on a page with photographs');
   assert(!ids({ ...shore, photoPage: true }).some((id) => id.startsWith('drawn ')), 'never a drawing beside stand-in photographs');
   assert(!ids({ ...shore, has: 'art' }).some((id) => id.startsWith('drawn ')), 'one hand: supplied art keeps the drawing out');
@@ -49,7 +53,8 @@ const ids = (o) => pi.pictureCandidates(o).map((c) => c.id);
 {
   const small = pi.dealPicture({ page: 'place', brief: 'bakery on the corner', sections: 5, seed: 'a' });
   assert.deepEqual(small.returns, ['the close'], 'a page of five sections keeps one moment');
-  const big = pi.dealPicture({ page: 'place', brief: 'bakery on the corner', sections: 9, seed: 'a' });
+  const big = pi.dealPicture({ page: 'place', brief: 'bakery on the corner', has: 'photo', sections: 9, seed: 'a', force: 'photo' });
+  assert.equal(pi.dealPicture({ page: 'place', brief: 'bakery', has: 'photo', sections: 9, seed: 'a', force: 'type wordmark' }).returns.length, 1, 'a type idea comes back once');
   assert.equal(big.returns.length, 2, 'a page of nine comes back twice');
   assert.equal(pi.dealPicture({ page: 'place', brief: 'bakery', sections: 7, seed: 'x' }).pick.id, pi.dealPicture({ page: 'place', brief: 'bakery', sections: 7, seed: 'x' }).pick.id, 'the same seed, the same idea');
   const b = pi.wordBudget(7);
@@ -102,7 +107,7 @@ for (const c of CASES) {
   assert(Object.keys(pic).length >= 4, `${c.k}: only ${Object.keys(pic).length} picture ideas over ${N} deals`);
   report.push(`${c.k} ${pTop} ${pN}/${N}, ground ${gTop} ${gN}, architecture ${top(arch).map(([k, v]) => k + ' ' + v).join(' ')}`);
 }
-for (const must of ['photo', 'ground', 'three', 'drawn', 'type', 'screen', 'photo duotone', 'three product-turn', 'three terrain-flyover', 'three exploded-assembly', 'type wordmark', 'type page-word'])
+for (const must of ['photo', 'ground', 'three', 'drawn', 'type', 'screen', 'drawn scene valley', 'photo duotone', 'three product-turn', 'three terrain-flyover', 'three exploded-assembly', 'type wordmark', 'type page-word'])
   assert(seen.has(must), 'never dealt over the eight kinds: ' + must);
 assert([...seen].some((x) => x.startsWith('architecture ')), 'no architecture other than the classic stack was dealt');
 ok('spread over 8 kinds x 40 seeded deals (with the machine\'s recent deals): no picture idea or ground above 35% in a kind, at least four ideas in each, every kit dealt where it fits\n    ' + report.join('\n    '));
@@ -121,5 +126,38 @@ ok('spread over 8 kinds x 40 seeded deals (with the machine\'s recent deals): no
     assert(plan.picture?.id && plan.words?.warn && plan.scale && plan.wordmark?.face, 'plan.json keeps picture, words, scale and wordmark');
     ok('start.mjs plan prints picture, words, scale and wordmark (' + plan.picture.id + ', ' + plan.words.target + ' words, ' + plan.scale + ', ' + plan.wordmark.face + ') and keeps them in plan.json');
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+}
+
+// ---------------------------------------------------------------- one hero, one story: 40 plans whose hero lines agree
+{
+  const tmp = process.env.TASTE_SKILL_TMP || os.tmpdir();
+  const root2 = fs.mkdtempSync(path.join(tmp, 'picture-hero-'));
+  const CONF = [['software', 'ui', 'a code review tool that shows what changed between builds'], ['software', '', 'scheduling for physiotherapy practices'], ['tech', 'ui', 'monitoring that counts failed background jobs'], ['tech', '', 'a repairable speaker with modular parts inside'],
+    ['product', '', 'stoneware bowls and vases in four ash glazes'], ['product', 'photo', 'olive oil from one grove in a glass bottle'], ['place', 'photo', 'an osteria with fresh pasta on a harbour street'], ['place', '', 'a mountain hut on the trail above the valley'],
+    ['service', 'photo', 'an architecture studio for houses and interiors'], ['service', '', 'a brand design studio for identities']];
+  const bad = [], fam = {};
+  try {
+    for (let i = 0; i < 40; i++) {
+      const [page, has, brief] = CONF[i % CONF.length];
+      const dir = fs.mkdtempSync(path.join(root2, 'p-'));
+      const out = execFileSync(process.execPath, [path.join(skill, 'scripts', 'start.mjs'), 'plan', '--page', page, ...(has ? ['--has', has] : []), '--sections', String(6 + (i % 4)), '--brief', brief, '--seed', hx('hero' + i), '--no-record', '--no-recent', '--name', 'Halde'], { cwd: dir, encoding: 'utf8', timeout: 240000, env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+      const p = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill', 'plan.json'), 'utf8'));
+      const heroLine = (out.match(/^  hero  .*$/m) || [''])[0], f = p.picture.family, why = (m) => bad.push(page + '/' + (has || '-') + ' seed ' + i + ' (' + p.hero + ', ' + p.picture.id + '): ' + m);
+      fam[f] = (fam[f] || 0) + 1;
+      if (f !== 'screen' && (/product-window|dark-hero|data-work-window|hero--peek/.test(heroLine) || ['product-window', 'dark-hero'].includes(p.pairs?.hero))) why('a window on a hero whose picture is not the screen');
+      if (f === 'type' && p.pairs?.hero && p.pairs.hero !== 'type-hero') why('nothing boxed beside the name, yet the hero pairs ' + p.pairs.hero);
+      if (p.gradient && p.gradient.slot !== 'close') why('a gradient on the hero beside the picture idea');
+      if (p.effect && page !== 'gaming') why('an effect on the hero beside the picture idea');
+      if (/^  (gradient|moving field) /m.test(out) && !(p.gradient && p.gradient.slot === 'close')) why('a printed hero gradient');
+      if (p.footerWordmark !== (p.wordmark.big === 'footer')) why('two large wordmarks (footer ' + p.footerWordmark + ', wordmark ' + p.wordmark.big + ')');
+      if (p.picture.id === 'type wordmark' && p.wordmark.big !== 'hero') why('the name is the hero picture but large on the ' + p.wordmark.big);
+      if (/wordmark|masthead|title-page/.test(p.hero) && p.wordmark.big !== 'hero') why('a wordmark hero and the name large again on the ' + p.wordmark.big);
+      if ((out.match(/^  picture /mg) || []).length !== 1 || (out.match(/^  wordmark /mg) || []).length !== 1) why('the hero block prints picture and wordmark once each');
+      const block = out.slice(out.indexOf('\n  hero  '), out.indexOf('\n  wordmark '));
+      if (!(block.includes('\n  picture ')) ) why('picture is not in the hero block');
+    }
+  } finally { fs.rmSync(root2, { recursive: true, force: true }); }
+  assert.deepEqual(bad, [], 'hero lines that disagree:\n' + bad.join('\n'));
+  ok('one hero, one story: 40 plans over ten kinds and materials, no window beside a non-screen picture, no hero gradient or effect beside the picture idea, the name large once, picture and wordmark in the hero block (' + JSON.stringify(fam) + ')');
 }
 console.log('picture-deal: all checks passed');
