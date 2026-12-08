@@ -13,7 +13,7 @@
 
   Options (data-three-opts): shape, material (auto | glass | ceramic | metal | matte), color (the body; default
   --accent), label and sub (the name and a small line printed on the label, '' for none), turn (turns over the whole
-  progress, 0-1.5), idle (degrees a second while the scroll rests), fill (share of the frame height the object fills),
+  progress, 0-1.5), idle (peak degrees a second of a slow rock around the front while the scroll rests; the label never turns away), fill (share of the frame height the object fills),
   shift (moves it across the frame, -0.4..0.4 of the width, so a headline can have the other side), tilt (degrees the
   camera looks down), start (degrees turned at progress 0; the label faces the viewer at 0), clear (clear glass).
 
@@ -217,7 +217,10 @@ export default {
     return {
       resize() { fit(); },
       frame(t) {
-        const idle = (opts.idle * Math.PI / 180) * t;
+        // idle: a slow rock around the front while the scroll rests (peak speed opts.idle degrees a second, at most 18
+        // degrees either way), so the label's 110 degree front never turns away; 0 at t = 0, as the poster
+        const speed = (opts.idle * Math.PI) / 180, amp = (Math.min(18, opts.idle * 3.5) * Math.PI) / 180;
+        const idle = speed > 0 ? amp * Math.sin((t * speed) / amp) : 0;
         group.rotation.y = start + ctx.p * opts.turn * Math.PI * 2 + idle;
         if (!camera.userData.fit) { fit(); camera.userData.fit = true; }
       },
