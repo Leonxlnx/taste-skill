@@ -133,7 +133,7 @@
     const s = (a, b, t) => { const k = Math.min(1, Math.max(0, (t - a) / (b - a))); return k * k * (3 - 2 * k); };
     switch (where) {
       case 'right': return (x) => s(0.62, 0.38, x);
-      case 'center': return (x, y) => Math.max(s(0.18, 0.34, Math.abs(x - 0.5)), s(0.22, 0.36, Math.abs(y - 0.5)));
+      case 'center': return (x, y) => Math.max(s(0.26, 0.42, Math.abs(x - 0.5)), s(0.2, 0.38, Math.abs(y - 0.5)));
       case 'top': return (x, y) => s(0.42, 0.66, y);
       case 'bottom': return (x, y) => s(0.58, 0.34, y);
       case 'none': return () => 1;
@@ -393,7 +393,7 @@
     const chip = (R, elong) => {
       const x = r() * W, y = r() * H, calm = q(x / W, y / H);
       if (R > 4 * dpr && r() > calm * 1.4) R *= 0.35;             // under the text the pour is finer
-      const c = mix(pick(), binder, (1 - calm) * 0.93), sides = 4 + Math.floor(r() * 4), rot = r() * 6.28;
+      const c = mix(pick(), binder, (1 - calm) * 0.96), sides = 4 + Math.floor(r() * 4), rot = r() * 6.28;
       ctx.fillStyle = css(c); ctx.beginPath();
       for (let j = 0; j < sides; j++) {
         const a = (j / sides) * 6.28 + (r() - 0.5) * (5 / sides), rr = R * (0.6 + r() * 0.45);
@@ -432,6 +432,7 @@
     const lo = mix(k.a, dark ? [0, 0, 0] : k.ink, 0.1), hi = mix(k.a, dark ? k.ink : [1, 1, 1], dark ? 0.06 : 0.35);
     for (let i = 0; i < cols * rows; i++) { const band = Math.floor((h[i] + 1.6) / step) * step - 1.6, t = Math.min(1, Math.max(0, (band + 0.9) / 1.8)); const c = mix(lo, hi, t); td.data[i * 4] = c[0] * 255; td.data[i * 4 + 1] = c[1] * 255; td.data[i * 4 + 2] = c[2] * 255; td.data[i * 4 + 3] = 255; }
     tc.putImageData(td, 0, 0); ctx.drawImage(tint, 0, 0, cols * G, rows * G);
+    { const id = ctx.getImageData(0, 0, W, H), d = id.data, r = rng(k.seed + 5); for (let i = 0; i < d.length; i += 4) { const z = r() + r() - 1; d[i] += z; d[i + 1] += z; d[i + 2] += z; } ctx.putImageData(id, 0, 0); }   // a dither: no bands in the tint
     const line = k.ink, idxLine = mix(k.accent, line, 0.2);
     ctx.lineJoin = ctx.lineCap = 'round';
     for (let lv = -1.6, idx = 0; lv < 1.6; lv += step, idx++) {
