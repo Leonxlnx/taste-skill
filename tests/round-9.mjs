@@ -230,7 +230,7 @@ if (want('story-only')) {
   fs.mkdirSync(path.join(dir, '.taste-skill'));
   const first = planIn(dir, [...FIKA, '--story', 'letter']);
   assert.equal(first.p.story, 'letter');
-  const frame = (p) => { const { story, deal, pairs, rhythm, sections, own, ...rest } = p; return rest; };
+  const frame = (p) => { const { story, turn, architecture, deal, pairs, rhythm, sections, own, ...rest } = p; return rest; };   // (the turn and the architecture are dealt for the story's shape)
   const again = planIn(dir, [...FIKA, '--story', 'day-with-it']);
   assert.equal(again.p.story, 'day-with-it', 'the story is dealt again');
   assert.deepEqual(frame(again.p), frame(first.p), 'every other dealt part is kept: ' + JSON.stringify(Object.keys(frame(first.p)).filter((k) => JSON.stringify(first.p[k]) !== JSON.stringify(again.p[k]))));

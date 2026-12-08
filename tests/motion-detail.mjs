@@ -4,7 +4,7 @@
 // motion-lint's detail rules. The browser half films assets/motion/detail.html served over http.
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync, statSync } from 'node:fs';
-import { createServer } from 'node:http';
+import { createStaticServer, listenLocal } from '../skills/taste-skill/scripts/lib/serve.mjs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, extname } from 'node:path';
@@ -52,15 +52,10 @@ assert.ok(lint(every).includes('motion-every-block'), 'a page where every text b
 
 // ---------------------------------------------------------------- the demo, filmed
 assert(findBrowser(), 'Set CHROME_PATH to a Chromium executable');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json', '.woff2': 'font/woff2' };
-const server = createServer((req, res) => {
-  const p = join(SKILL, decodeURIComponent(new URL(req.url, 'http://x').pathname));
-  if (!p.startsWith(SKILL) || !existsSync(p) || statSync(p).isDirectory()) { res.writeHead(404); res.end(); return; }
-  res.writeHead(200, { 'content-type': TYPES[extname(p).toLowerCase()] || 'application/octet-stream' });
-  res.end(readFileSync(p));
-});
-await new Promise((r) => server.listen(0, '127.0.0.1', r));
-const base = `http://127.0.0.1:${server.address().port}/assets/motion/detail.html`;
+// the skill's own local server (scripts/lib/serve.mjs, 127.0.0.1 only; security-static)
+const server = createStaticServer(SKILL, { page: join(SKILL, 'assets', 'motion', 'detail.html') });
+const port = await listenLocal(server, 5800, 5809);
+const base = `http://127.0.0.1:${port}/assets/motion/detail.html`;
 const browser = startChrome({ base: process.env.TASTE_SKILL_TMP || tmpdir(), args: [...CPU_GL, '--disable-background-networking', '--hide-scrollbars'] });
 try {
   await browser.ready;
