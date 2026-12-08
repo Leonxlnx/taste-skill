@@ -132,7 +132,6 @@ const COPY = {
   limewash: ['Rooms with lime on the walls', 'We plaster and limewash old houses with the materials they were built with.', 'Book a visit'],
   terrazzo: ['Coffee on a terrazzo floor', 'An espresso bar in a 1962 pharmacy, open from seven every morning.', 'Find us'],
   metal: ['Espresso machines in brushed steel', 'One group, a lever and a boiler you can service yourself, made in Turin.', 'See the machines'],
-  perforated: ['New routes on every wall each week', 'A bouldering hall with 1,200 m² of walls, open daily from ten to eleven.', 'Book a first visit'],
   window: ['Sleep on the dyke', 'A guesthouse near Husum with eleven rooms facing the North Sea or the salt meadows.', 'Book a room'],
   leaves: ['Lunch under the plane trees', 'A garden kitchen in the courtyard of an old printworks, open May to October.', 'Reserve a table'],
   sky: ['The last ferry leaves at nine', 'Crossings to the islands four times a day, and once more on summer evenings.', 'See the timetable'],

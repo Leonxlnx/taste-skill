@@ -197,26 +197,6 @@
       put(o, k.a, dA, streak + sheen);
     });
   };
-  // perforated sheet (a speaker grille, a pegboard, the bolt grid of a climbing wall): round holes on a pitch,
-  // the inner wall lit from above; the text side has no holes, cut on whole cells
-  F.perforated = (k) => {
-    // a perforated sheet (a speaker grille, a pegboard, the bolt grid of a climbing wall): round holes on a staggered
-    // pitch, the dark behind them, the upper inner wall in shadow and the lower one lit from above, a lit lip; the
-    // sheet itself takes one light from the free side (a soft falloff); the text side has no holes, cut on whole holes
-    const { W, H, dpr } = k, P = 30 * dpr, R = 6.6 * dpr, q = k.quiet, dark = lum(k.a) < 0.2, dA = slope(k.a);
-    const fromRight = k.quietSide !== 'right';
-    const base = pixels(canvas(W, H), (x, y, o) => { const u = x / W, v = y / H; put(o, k.a, dA, ((fromRight ? u : 1 - u) - 0.5) * 0.05 - (v - 0.4) * 0.025); });
-    const ctx = base.getContext('2d');
-    const deep = css(mix(k.a, dark ? [0, 0, 0] : k.ink, dark ? 0.7 : 0.78)), wall = css(mix(k.a, dark ? [0, 0, 0] : k.ink, 0.3)), lip = css(mix(k.a, [1, 1, 1], dark ? 0.25 : 0.6), 0.75);
-    const rowH = P * 0.866, oy = (H % rowH) / 2 + rowH / 2;
-    for (let row = 0, y = oy; y < H; y += rowH, row++) for (let x = (row % 2 ? P / 2 : 0) + P / 2; x < W; x += P) {
-      if (q(x / W, y / H) < 0.55 || x < P * 1.2 || x > W - P * 0.6 || y < P * 1.2 || y > H - P * 0.6) continue;
-      ctx.fillStyle = wall; ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = deep; ctx.beginPath(); ctx.arc(x, y - R * 0.24, R * 0.8, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = lip; ctx.lineWidth = 0.9 * dpr; ctx.beginPath(); ctx.arc(x, y, R + 0.5 * dpr, Math.PI * 0.12, Math.PI * 0.88); ctx.stroke();
-    }
-    return base;
-  };
   // light falling through a window onto a wall: the shadow of a real window (frame, two casements, glazing bars, a
   // sash rail, a deeper sill) thrown across a plastered wall by a low sun through parallel rays (an affine skew), sharp
   // at the sill and softer the further the light travels; a pot plant on the sill thrown into the light by the same

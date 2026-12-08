@@ -21,7 +21,7 @@ try {
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets', 'grounds', 'index.json'), 'utf8'));
   const comps = new Set(index.compositions.map((c) => c.id));
   assert.ok(index.grounds.length >= 16 && index.grounds.length <= 24, `${index.grounds.length} grounds`);
-  for (const cut of ['linen', 'stone', 'sweep', 'field', 'glaze']) assert.ok(!index.grounds.some((g) => g.id === cut), `${cut} was cut`);
+  for (const cut of ['linen', 'stone', 'sweep', 'field', 'glaze', 'perforated']) assert.ok(!index.grounds.some((g) => g.id === cut), `${cut} was cut`);
   const js = fs.readFileSync(path.join(root, 'assets', 'grounds', 'grounds.js'), 'utf8');
   for (const g of index.grounds) {
     assert.ok(['picture', 'surface'].includes(g.role), `${g.id} role`);
