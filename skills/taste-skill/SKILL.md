@@ -244,8 +244,11 @@ world within the limits of `expressive.md`, each naming its source.
      module and takes its own scale; only `practical` scenes use boxed panels and `.wrap`. Motion after the hero is
      scrubbed: `data-scrub="pin|cover|leave"` gives the scene an eased `--p`; move with the helpers (`sc-open`,
      `sc-travel`, `sc-depth`, `sc-fill`, `sc-over`) or your own `calc()` on `--p` under `html.scn-on`, the finished
-     state first. A `data-ground` where the story turns, three or four a page (`scene.md`, `assets/scene/demo.html`)
-     [scene-flat, boxed-flood].
+     state first. Paint each scene's `data-ground` as the plan's `colour idea` deals it (colour blocks, a dark stage,
+     the day passing, one field, ink and paper): two scenes after the hero at least on a ground that is not white,
+     cream or pale grey. The display face sets display (8 to 14vw) and statement (4.5 to 7vw) headings; at most half
+     the scenes take a quiet one. Practical scenes sit on the dealt ground at the scene's scale, never a white panel
+     dropped into the page (`scene.md`, `assets/scene/demo.html`) [scene-flat, boxed-flood, slab, ground-flat].
    - **Story:** the dealt shape and its beats; keep it, or deal again with `--story <id>` for the
      one your `## Story` names (it changes the story only; the rest of the deal is kept), and say why on plan line 3.
      The signed `letter` is dealt only when `--brief` names someone to sign it (a founder, owner or
