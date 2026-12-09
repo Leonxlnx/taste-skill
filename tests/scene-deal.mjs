@@ -28,7 +28,10 @@ const STAT = { n: 0, quiet: 0, st: 0, half: 0 };
 const holds = (scenes, big, what) => {
   const f = sd.sceneFacts(scenes, big);
   for (const s of scenes) { assert(ROLES.includes(s.role), what + ': role ' + s.role); assert(HEADS.includes(s.heading), what + ': heading ' + s.heading); assert(s.id, what + ': a scene without id'); }
-  if (scenes.length >= 5) assert(f.subjects >= 3, what + ': ' + f.subjects + ' bleed, object or screen scenes after the hero (three at least): ' + scenes.map((s) => s.role).join(' '));
+  // (clean-1 item 2: data-bleed on the hero and one more, so two subject scenes after the hero at least, was three; the
+  // gate's three owning scenes below still hold)
+  if (scenes.length >= 5) assert(f.subjects >= 2, what + ': ' + f.subjects + ' bleed, object or screen scenes after the hero (two at least): ' + scenes.map((s) => s.role).join(' '));
+  assert(scenes.slice(1).filter((s) => s.role === 'bleed').length <= 1 && scenes.filter((s) => s.bleed).length <= 2, what + ': data-bleed on the hero and one more at most: ' + scenes.map((s) => s.role + (s.bleed ? '+' : '')).join(' '));
   // fix-38 item 8: the gate's scene-flat count, the hero's big piece not counted
   if (scenes.length >= 5) assert(f.owning >= 3, what + ': ' + f.owning + ' owning scenes after the hero (the gate wants three): ' + scenes.map((s) => s.role).join(' '));
   if (scenes.length >= 4) assert(f.loud >= 2, what + ': ' + f.loud + ' display or statement headings after the hero: ' + scenes.map((s) => s.heading).join(' '));

@@ -5,6 +5,8 @@
 //   item 1  no big.also piece; beside the held stage at most one studied move and none when the held stage carries the
 //           turn, never the studied heading move; no type events (no display moments); 5 to 7 sections and the close by
 //           default (plan.sections 6 to 8 counting the hero and the close)
+//   item 2  data-bleed on the hero and at most one other section, no other bleed scene; no picture returns; the quiet
+//           picture fade (pictureReveal "fade")
 //   TASTE_SKILL_TMP=<dir> node tests/clean-deal.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -59,7 +61,7 @@ const plan = (c) => {
   return { out: out.replace(/\r\n/g, '\n'), p: JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8')) };
 };
 
-const tally = { moves: 0, none: 0, sections: {} };
+const tally = { moves: 0, none: 0, sections: {}, bleeds: {}, demoted: 0 };
 try {
   for (const c of CASES) {
     const { out, p } = plan(c);
@@ -76,9 +78,20 @@ try {
     assert.equal((p.typeEvents?.moments || []).length, 0, tag + ': no display moments');
     assert.ok(!/display moment on/.test(out), tag + ': no printed display moment');
     if (!c.rows) assert.ok(p.sections >= 6 && p.sections <= 8, tag + ': 5 to 7 sections and the close (' + p.sections + ')');
+    // item 2: pictures at a sensible size, quiet reveals
+    const bleeds = p.scenes.filter((s) => s.bleed), after = p.scenes.slice(1).filter((s) => s.role === 'bleed');
+    assert.ok(bleeds.length <= 2 && bleeds.every((s, i) => s.role === 'bleed') && bleeds.filter((s) => s.id !== p.scenes[0].id).length <= 1, tag + ': data-bleed on the hero and one more at most (' + bleeds.map((s) => s.id).join(', ') + ')');
+    assert.ok(after.length <= 1 && after.every((s) => s.bleed), tag + ': a bleed scene after the hero without data-bleed: ' + p.scenes.map((s) => s.id + ':' + s.role).join(' '));
+    if (p.scenes[0].role === 'bleed') assert.ok(p.scenes[0].bleed, tag + ': the hero bleeds');
+    assert.ok(out.includes('\n               pictures: data-bleed on ' + (bleeds.map((s) => s.id).join(' and ') || 'no section') + ' only'), tag + ': the plan names the sections with data-bleed');
+    assert.deepEqual(p.picture.returns, [], tag + ': no picture returns');
+    assert.ok(!/comes back full bleed|^ +returns: /m.test(out), tag + ': no printed return');
+    assert.equal(p.pictureReveal, 'fade', tag + ': the quiet picture fade');
+    tally.bleeds[bleeds.length] = (tally.bleeds[bleeds.length] || 0) + 1;
     tally.moves += moves.length; if (!moves.length) tally.none++;
     tally.sections[p.sections] = (tally.sections[p.sections] || 0) + 1;
   }
+  ok('item 2: data-bleed sections a plan ' + JSON.stringify(tally.bleeds) + ', no returns, the quiet fade on every plan');
   ok('item 1: 30 plans, no also piece, ' + tally.moves + ' moves in all (' + tally.none + ' plans with none), no heading move, no display moments, sections ' + JSON.stringify(tally.sections));
 } finally {
   fs.rmSync(work, { recursive: true, force: true });

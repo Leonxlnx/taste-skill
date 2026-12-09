@@ -8,7 +8,7 @@
     a product, a device                 product-turn       the object modelled in code with the three kit, turning
                                         exploded-assembly  when the brief names its parts
                                         photo-bleed        with the client's own photographs of the goods
-    a place, a service, a portfolio     photo-bleed        the hero picture full bleed and one or two full-bleed returns
+    a place, a service, a portfolio     photo-bleed        the hero picture full bleed (no full-bleed returns since clean-1)
       without photographs               scene-map          a drawn map or scene (tools/draw.mjs), never beside photographs
     a pure type brand                   wordmark           the name drawn at page width
     a game                              photo-bleed with its art in hand, scene-map for its drawn world
@@ -88,7 +88,8 @@ export function dealBig(o = {}) {
     'product-turn': 'turns with the scroll while its qualities pass beside it' + (ar.id === 'snap-chapters' ? ', a new side at each chapter' : ar.holds && !inHero ? ', as the pinned part of ' + ar.id : ''),
     'exploded-assembly': 'comes apart along its axis and back together with the scroll while its parts are named',
     screen: 'steps through its states as the steps are named' + (ar.holds && !inHero ? ', as the pinned part of ' + ar.id : inHero ? '; the same screen returns in another state on the turn' : ''),
-    'photo-bleed': (ar.id === 'zoom-through' ? 'opens from a window to the whole screen' : 'settles on load (scale 1.08 to 1) and drifts slower than the scroll') + back,
+    // (clean-1 item 2: no full-bleed returns, no drift; the photograph stands still and the page scrolls past it)
+    'photo-bleed': ar.id === 'zoom-through' ? 'opens from a window to the whole screen' : 'the photograph edge to edge, still, the page scrolling past it',
     'scene-map': 'the route draws with the scroll and the places on it appear in order',
     'terrain-flyover': 'the camera rides the route while the places on it are named',
     wordmark: 'the letters rise out of a mask on load; one word of the offer returns at page width later',
@@ -120,7 +121,7 @@ const MAKE = {
   'exploded-assembly': 'the three kit\'s exploded-assembly piece (<skill>/references/three.md) pinned in a track of about 300svh, three to six parts named in HTML',
   'thrown-piece': 'the three kit\'s thrown-piece section: copy <skill>/assets/three/thrown-piece/ (vessel() in assets/three/kit.js; <skill>/references/three.md, Thrown piece), a pinned stage whose beats are the plan\'s big.beats (throw, dip, one a glaze), the glazes from big.glazes, procedural stoneware and glaze (no image files), one warm light, the palette-toned ground with its light pool and floor shadow, captions by data-three-caption, its poster from scripts/three-poster.mjs',
   screen: 'the product\'s own screen in HTML, edge to edge (scripts/ground.mjs make screen; references/grounds.md): no bezel, no glow, no floating cards; each state a real view of the app',
-  'photo-bleed': 'the hero photograph edge to edge and the returns as full-bleed sections (references/picture-idea.md, Full-bleed returns: comp-bleed, photo-band, edge-split, colour-half), every photograph graded to one look; its words a type-only sc-caption over the picture’s dark area or a scrim, never a panel',
+  'photo-bleed': 'the hero photograph edge to edge (data-bleed); every other photograph in the grid at a steady ratio, never a full-bleed return of the hero picture; every photograph graded to one look; its words a type-only sc-caption over the picture’s dark area or a scrim, never a panel',
   'scene-map': 'node <skill>/tools/draw.mjs make map|scene --from index.html --ratio wide (references/drawing.md): one hand for the whole page, never beside photographs',
   'terrain-flyover': 'the three kit\'s terrain-flyover piece pinned in a track of about 260svh (references/three.md)',
   wordmark: 'node <skill>/scripts/type.mjs wordmark, set at the full page width (references/type-elements.md)',
@@ -245,6 +246,19 @@ export function dealScenes(rows = [], big = {}, o = {}) {
     const pool = (SUBJECT.has(role[j]) ? [...subjectRoles, 'split'] : ['split', 'quiet', 'display', ...subjectRoles]).filter((x) => !around.includes(x));
     if (pool.length) role[j] = pool[0];
   }
+  // data-bleed (clean-1 item 2; owner on r20: pictures too large): the hero and at most one other section show a picture
+  // edge to edge, the big piece's row first, else the first bleed after the hero; every other bleed scene is a picture in
+  // the grid at a steady ratio (an object scene, else a split, else a quiet spread, never its neighbour's role)
+  const bleedAt = role.map((x, i) => (i > 0 && x === 'bleed' ? i : -1)).filter((i) => i > 0);
+  const bleedKeep = bleedAt.includes(bigAt) ? bigAt : bleedAt[0] ?? -1;
+  for (const i of bleedAt) if (i !== bleedKeep) role[i] = ['object', 'split', 'quiet'].find((x) => x !== role[i - 1] && x !== role[i + 1]) || 'object';
+  // (the gate's three owning scenes still hold: a split or a spare quiet scene takes an object or a display line)
+  if (n >= 5) for (let g = 0; g < 6 && owning() < 3; g++) {
+    const quietN = role.filter((x, i) => i > 0 && x === 'quiet').length;
+    const i = rows.map((r, j) => j).find((j) => j > 0 && !locked[j] && (role[j] === 'split' || (role[j] === 'quiet' && quietN > 1)) && ['object', 'display'].some((x) => x !== role[j - 1] && x !== role[j + 1]));
+    if (i === undefined) break;
+    role[i] = ['object', 'display'].find((x) => x !== role[i - 1] && x !== role[i + 1]);
+  }
   // headings: display where the line is the visual; statements where a chapter turns (three to six a page: the big
   // piece, the splits, every other subject scene); on the other scenes, about half, the heading is caption size (quiet)
   // because the picture is the big thing
@@ -263,7 +277,7 @@ export function dealScenes(rows = [], big = {}, o = {}) {
   // scenes that kept a caption-size heading take a statement, from the top of the page down
   const quietH = () => heading.filter((h) => h === 'quiet').length;
   for (let i = 1; i < n && quietH() > Math.floor(n / 2) && st() < 7; i++) if (heading[i] === 'quiet' && (SUBJECT.has(role[i]) || role[i] === 'split')) heading[i] = 'statement';
-  return rows.map((r, i) => ({ id: r.id, role: role[i], heading: heading[i] }));
+  return rows.map((r, i) => ({ id: r.id, role: role[i], heading: heading[i], ...(role[i] === 'bleed' && (i === 0 || i === bleedKeep) ? { bleed: true } : {}) }));
 }
 
 /* the back half keeps the story (fix-38 item 7; r18: "stages end by about frame 9 of 14; menus, pricing, FAQ and forms
@@ -292,7 +306,7 @@ export function backHalf(scenes = [], rows = [], big = {}, o = {}) {
   for (const i of back) { const how = scenes[i].role === 'practical' ? change(i) : ''; if (how) { second = { row: scenes[i].id, how }; break; } }
   if (!second) for (const i of back) { const how = change(i); if (how) { second = { row: scenes[i].id, how }; break; } }
   if (!second) { const i = back.find((j) => ['object', 'screen', 'bleed', 'split'].includes(scenes[j].role)) ?? back[0];
-    if (i !== undefined) second = { row: scenes[i].id, how: 'a smaller held beat (one to two screens): ' + ({ 'thrown-piece': 'the piece turns in its last glaze while the range is named', screen: 'the screen returns in a second state, the result after the turn', 'product-turn': 'the object comes back turned to another side, one quality named', 'exploded-assembly': 'one part comes out alone and is named', 'photo-bleed': 'one picture opens from a crop to the whole frame as the line is read', 'scene-map': 'the drawn route draws its last leg', wordmark: 'one word of the offer rises across the width' }[big.id] || 'one thing of the page changes state as the line is read') }; }
+    if (i !== undefined) second = { row: scenes[i].id, how: 'a smaller held beat (one to two screens): ' + ({ 'thrown-piece': 'the piece turns in its last glaze while the range is named', screen: 'the screen returns in a second state, the result after the turn', 'product-turn': 'the object comes back turned to another side, one quality named', 'exploded-assembly': 'one part comes out alone and is named', 'photo-bleed': 'one picture in the grid opens from a crop to its whole frame as the line is read', 'scene-map': 'the drawn route draws its last leg', wordmark: 'one word of the offer rises across the width' }[big.id] || 'one thing of the page changes state as the line is read') }; }
   const last = scenes[n - 1];
   const callback = { row: last.id, how: 'calls back to ' + big.id + ': ' + ({
     'thrown-piece': 'the piece in its last glaze' + (glaze ? ' (' + glaze + ')' : '') + ' or its poster beside the last line, on that glaze’s colour',
@@ -621,7 +635,8 @@ export function sceneLines(scenes, o = {}) {
   const prac = scenes.filter((s) => s.role === 'practical');
   const out = [
     scenes.map((s) => s.id + ' ' + s.role + '/' + H[s.heading]).join(' · '),
-    'data-scene="<role>" on each section. bleed: a picture, film, 3D or screen edge to edge · display: one page-wide line of type is the visual · object: the product or one thing large, alone · screen: the app’s own view at full size · split: picture and words share the screen, the picture to the edge · quiet: a small text spread, the pause · practical: a form, prices, FAQ, hours (the only place boxed panels belong)',
+    'data-scene="<role>" on each section. bleed: a picture, film, 3D or screen edge to edge (with data-bleed) · display: one line of type is the visual · object: the product or one picture large, alone, in the grid · screen: the app’s own view large, in the grid · split: picture and words share the screen · quiet: a small text spread, the pause · practical: a form, prices, FAQ, hours (the only place boxed panels belong)',
+    'pictures: data-bleed on ' + (scenes.filter((s) => s.bleed).map((s) => s.id).join(' and ') || 'no section') + ' only: ' + (scenes.some((s) => s.bleed) ? 'those show their picture edge to edge; ' : '') + 'every other picture sits in the grid at a steady ratio (4:5, 3:2 or 16:9), never wider than the content width',
     'headings: D display (.h-display) 5 to 7vw on one line' + face + ' · S statement (.h-statement) 3.5 to 5vw' + face + ', two lines at most · q quiet (.h-quiet) caption size, under 2.5vw' + small + ': the picture is the big thing there. ' + quiet + ' of ' + scenes.length + ' headings are quiet (half at most). One dominant thing a scene, a quiet scene under 25 words.',
   ];
   out.push('captions: words on a photograph (a bleed or split scene, the photo-bleed hero and its returns, each hour of day-journey, each step of pinned-chapter or sideways-chapter): a type-only caption, class sc-caption, over the picture\'s own dark area or a soft scrim from its edge, or beside the picture on the page ground; never a filled panel, card or box over a photograph (no background, border or radius on the words).');

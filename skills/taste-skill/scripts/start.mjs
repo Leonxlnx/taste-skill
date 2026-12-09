@@ -1405,7 +1405,8 @@ if (cmd === 'deal') {
   if (!keep) h.headingReveals = [...(h.headingReveals || []), headingReveal].slice(-8);
   // reveals in two sizes: the page's picture reveal, dealt (lib/motion-deal.mjs, 2.5.4 fix-25); a kept plan from before keeps none
   const { dealPictureReveal, pictureLine } = await import('./lib/motion-deal.mjs');
-  const pictureReveal = keep ? keep.pictureReveal ?? null : dealPictureReveal({ rand: rng(seed + ':picture-reveal'), recent: h.pictureReveals || [] });
+  // (clean-1 item 2: the quiet fade only, every page; the older reveals stay in the kit by name)
+  const pictureReveal = 'fade';
   if (!keep) h.pictureReveals = [...(h.pictureReveals || []), pictureReveal].slice(-8);
   const curve = keep ? keep.curve : dealCurve({ rand: rng(seed + ':curve'), recent: h.curves || [] });
   if (!keep) h.curves = [...(h.curves || []), curve].slice(-8);
@@ -1789,6 +1790,9 @@ if (cmd === 'deal') {
     const rest = pictureDeal.returns.filter(x => x !== 'the close');
     pictureDeal.returns = rest.length ? rest : sections > 5 ? ['a full-bleed band in the middle third'] : [];
   }
+  // no picture returns (clean-1 item 2; owner on r20: pictures too large): the hero picture is not brought back edge to
+  // edge again and again; the hero and at most one other section carry data-bleed (scene-deal.mjs dealScenes)
+  pictureDeal.returns = [];
   // the page's one big piece and the scene role of every section (scripts/scene-deal.mjs, deal-35): plan.json keeps
   // them as big: { id, row, how } and scenes: [{ id, role, heading }]; the held stage dealt above is plan.json's moment
   const sd = await import('./scene-deal.mjs');
@@ -2136,7 +2140,7 @@ if (cmd === 'deal') {
     if (build) console.log(pad + 'build: ' + build);
     if (m.kind !== 'text-split-reveal') console.log(pad + 'mark: data-move="' + m.id + '" on the element that carries it in ' + String(m.on).split(/\s/)[0] + '; left out only with the reason in .taste-skill/report (the gate WARNs a dealt move with no marked element)');
     for (const l of patternLines(m.id, { held: heldStage, own })) console.log(pad + l); });
-  if (library.motion.length || library.sections.length) line('timing', 'reveals take the kit timing whatever a studied site ran: 600 to 900ms on the dealt curve (a picture\'s larger reveal 1000ms), 60 to 90ms apart, 16px of travel for text and the reveal size line for pictures, never a bounce; headings arrive as the headings line says. A dealt move keeps its own range: build it with the attribute on its build line at that attribute\'s range (a grow from .4, a 96px parallax, a pin of a screen a step), never cut down to a reveal (references/motion.md)');
+  if (library.motion.length || library.sections.length) line('timing', 'reveals take the kit timing whatever a studied site ran: 600 to 900ms on the dealt curve, 60 to 90ms apart, 16px of travel for text and the quiet fade for pictures, never a bounce; headings arrive as the headings line says.' + (library.motion.length ? ' A dealt move keeps its own range: build it with the attribute on its build line at that attribute\'s range (a grow from .4, a 96px parallax, a pin of a screen a step), never cut down to a reveal (references/motion.md)' : ''));
   motion.picks.forEach((m, i) => {
     const place = motion.rides[m.id] ? rideLine(motion.rides[m.id]) : m.fits.includes('closing') ? 'at the close' : 'in a content section';
     const third = motion.scene && motion.thirds?.[m.id] ? ', in the ' + motion.thirds[m.id] + ' third of the page (the scene holds the ' + (motion.sceneThird || 'middle') + ' third; one plain section between them)' : '';

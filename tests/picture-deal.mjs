@@ -140,7 +140,8 @@ ok('spread over 8 kinds x 40 seeded deals (with the machine\'s recent deals): no
   try {
     const out = execFileSync(process.execPath, [path.join(skill, 'scripts', 'start.mjs'), 'plan', '--page', 'product', '--sections', '7', '--brief', 'stoneware ceramics studio, glazed bowls and vases', '--seed', 'pd1', '--no-record', '--no-recent', '--name', 'Halde'], { cwd: dir, encoding: 'utf8', timeout: 240000, env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
     for (const k of ['picture', 'words', 'scale', 'wordmark']) assert(new RegExp('^  ' + k + ' +\\S', 'm').test(out), 'the plan prints its ' + k + ' line');
-    assert(/^ +make: /m.test(out) && /^ +returns: /m.test(out), 'the picture line says how it is made and where it returns');
+    // (clean-1 item 2: the plan deals no picture returns, so no returns line; picture-idea.mjs still names where one would go)
+    assert(/^ +make: /m.test(out) && !/^ +returns: /m.test(out), 'the picture line says how it is made, and no return');
     assert(/type\.mjs wordmark --name "Halde"/.test(out), 'the wordmark command carries the name');
     assert(/type\.mjs check index\.html/.test(out), 'the then line names the type check');
     const plan = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill', 'plan.json'), 'utf8'));
