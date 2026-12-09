@@ -18,7 +18,7 @@ import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.m
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const skill = path.join(root, 'skills', 'taste-skill');
 const ok = (m) => console.log('ok - ' + m);
-const cc = fs.readFileSync(path.join(skill, 'scripts', 'consistency.mjs'), 'utf8');
+const cc = fs.readFileSync(path.join(skill, 'scripts', 'consistency.mjs'), 'utf8').replace(/\r\n/g, '\n');
 const start = cc.indexOf('  function heroSubject() {');
 assert.ok(start > 0, 'consistency.mjs has no heroSubject');
 const end = cc.indexOf('\n  }\n', start);
