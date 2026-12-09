@@ -8,6 +8,9 @@
 //   - tasteScene.handovers() names each hand-over with its worst point at 3:1 or more, and drops under 3:1 when the
 //     two inks are close (the gate's ground-mix FAIL);
 //   - a scene with a fixed data-tone paints its own ground (a cut), so its fixed ink never sits on a mixing ground.
+//   fix-42 item 2: the six grounds here are each over 30 apart in L* from their neighbours, so every hand-over is a cut
+//   (no data-ground-mix, every scene paints its own ground with its own ink); the close inks page adds a close pair
+//   (stone to slate, which still mixes) for the ground-mix FAIL. tests/ground-cut.mjs samples the screen itself.
 //   node tests/ground-handover.mjs     (TASTE_SKILL_TMP sets the scratch folder, CHROME_PATH the browser)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -24,14 +27,14 @@ const TMP = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(),
 
 const para = 'The trace keeps every call of the request on one clock, so the slow one stands out at a glance and the team can act on it.';
 const sec = (id, ground, extra = '') => `<section id="${id}" data-scene="quiet" data-ground="${ground}"${extra} style="min-height:130vh;padding:30vh 10vw"><div class="sc-words"><h2>${id}</h2><p class="t">${para}</p><p class="t" style="margin-top:40vh">${para}</p></div></section>`;
-const page = (inks = '') => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>hand-over</title>
+const page = (inks = '', more = '') => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>hand-over</title>
 <link rel="stylesheet" href="${pathToFileURL(path.join(scene, 'scene.css')).href}">
 <style>:root{--bg:#f4f1ea;--p-ink:#151412;${inks}} body{margin:0;font:18px/1.5 system-ui,sans-serif} h2{font-size:48px;margin:0 0 24px}</style></head>
-<body><main>${sec('paper', '#f4f1ea')}${sec('night', '#121212')}${sec('linen', '#f2efe8')}${sec('cobalt', '#1b34b0')}${sec('fixed', '#f4f1ea', ' data-tone="light"')}${sec('end', '#121212')}</main>
+<body><main>${sec('paper', '#f4f1ea')}${sec('night', '#121212')}${sec('linen', '#f2efe8')}${sec('cobalt', '#1b34b0')}${sec('fixed', '#f4f1ea', ' data-tone="light"')}${sec('end', '#121212')}${more}</main>
 <script src="${pathToFileURL(path.join(scene, 'scene.js')).href}"></script></body></html>`;
 const fileA = path.join(TMP, 'a.html'), fileB = path.join(TMP, 'b.html');
 fs.writeFileSync(fileA, page());
-fs.writeFileSync(fileB, page('--sc-on-light:#6a6a6a;--sc-on-dark:#9a9a9a;'));
+fs.writeFileSync(fileB, page('--sc-on-light:#6a6a6a;--sc-on-dark:#9a9a9a;', sec('stone', '#9c9c9c') + sec('slate', '#7a7a7a')));
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const b = startChrome({ base: path.join(TMP, 'chrome'), args: ['--hide-scrollbars', '--mute-audio', '--allow-file-access-from-files', ...CPU_GL, '--window-size=1440,900'] });
@@ -82,8 +85,8 @@ try {
   }
   assert.ok(worst >= 3, `the words read at ${worst.toFixed(2)}:1 mid hand-over (${JSON.stringify(worstAt)})`);
   assert.ok(settledWorst >= 7, `the words read at ${settledWorst.toFixed(2)}:1 on a settled ground`);
-  assert.ok(mixSeen >= 5 && settledSeen >= 20, `data-ground-mix seen at ${mixSeen} steps, settled at ${settledSeen}`);
-  ok(`light-dark-light-cobalt hand-overs: the words read at ${worst.toFixed(2)}:1 at the worst step of a mix, ${settledWorst.toFixed(2)}:1 or more on settled grounds; data-ground-mix at ${mixSeen} steps`);
+  assert.ok(mixSeen === 0 && settledSeen >= 20, `far grounds cut: data-ground-mix seen at ${mixSeen} steps (none), settled at ${settledSeen}`);
+  ok(`light-dark-light-cobalt hand-overs, all cuts: the words read at ${worst.toFixed(2)}:1 at the worst step, ${settledWorst.toFixed(2)}:1 or more on settled grounds; no data-ground-mix`);
 
   const hs = await ev('window.tasteScene.handovers()');
   const pairs = hs.map((h) => h.from + '>' + h.to);
@@ -109,8 +112,8 @@ try {
   const own = await ev(`getComputedStyle(document.getElementById('fixed')).backgroundColor`);
   assert.match(own, /rgb\(244, 241, 234\)/, 'the fixed-tone scene does not paint its own ground: ' + own);
   const free = await ev(`getComputedStyle(document.getElementById('night')).backgroundColor`);
-  assert.match(free, /rgba\(0, 0, 0, 0\)|transparent/, 'a scene without data-tone paints its own ground: ' + free);
-  ok('a fixed data-tone keeps its own ground; a free scene stands on the live ground');
+  assert.match(free, /rgb\(18, 18, 18\)/, 'a scene between far grounds paints its own ground (a cut): ' + free);
+  ok('a fixed data-tone keeps its own ground; a free scene between far grounds paints its own (a cut)');
 
   // close inks: the hand-over drops under 3:1 (the gate's ground-mix FAIL)
   await open(fileB);

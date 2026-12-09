@@ -33,7 +33,16 @@ const ok = (m) => console.log('ok - ' + m);
   assert.equal(studyStaticChecks('<main>' + scene + '<section data-big-scene="through-the-openings"></section></main>').length, 0, 'two scenes are big-many\'s, not scroll-many\'s');
   assert.equal(studyStaticChecks('<main><!-- <section data-architecture="pinned-chapter"></section> -->' + scene + '</main>').length, 0, 'a comment is not a stage');
   assert.equal(scrollExperiences('<section data-three-track><div data-three="terrain-flyover"></div></section>')[0].id, 'terrain-flyover');
-  ok('scroll-many: a scene beside a held architecture or a pinned three piece WARNs; a calm architecture, one stage alone, two scenes (big-many) and comments do not');
+  // fix-42 item 5 (r20 Halde): the page's architecture on <html> holds #glazes, and the pinned three piece is #glazes too:
+  // one section, one scroll experience
+  const halde = '<html data-architecture="pinned-chapter"><body><main><section id="shop"></section><section id="glazes" data-ar-track data-three-track data-big="thrown-piece"><div class="ar-stage"><div data-three="thrown-piece"></div></div></section><section id="sets"></section></main></body></html>';
+  assert.deepEqual(studyStaticChecks(halde), [], 'a held stage and a pinned piece on one section count once: ' + JSON.stringify(studyStaticChecks(halde)));
+  assert.deepEqual(scrollExperiences(halde).map((x) => `${x.kind} ${x.id} ${x.section}`), ['architecture + pinned three pinned-chapter + thrown-piece #glazes']);
+  const two = halde.replace('<section id="sets"></section>', '<section id="sets" data-three-track><div data-three="product-turn"></div></section>');
+  const T = studyStaticChecks(two);
+  assert(T.length === 1 && /2 big scroll experiences/.test(T[0].msg) && /on #glazes/.test(T[0].msg) && /pinned three product-turn/.test(T[0].msg), 'a second pinned piece on another section still WARNs: ' + JSON.stringify(T));
+  assert.equal(studyStaticChecks('<main>' + scene + '<section data-architecture="pinned-chapter"></section></main>').length, 1, 'a scene and an architecture on two sections still WARN');
+  ok('scroll-many: a scene beside a held architecture or a pinned three piece WARNs; a calm architecture, one stage alone, two scenes (big-many), comments, and a held stage with its pinned piece on one section (Halde) do not');
 }
 
 // ---------------------------------------------------------------- the browser measures

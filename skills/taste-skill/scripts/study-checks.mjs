@@ -223,11 +223,17 @@ export function studyLib(grounds, typeIdea = false) {
         const big = texts.filter((t) => s.contains(t.el) && t.el.closest('h1, h2, h3, .h-display, .h-statement, [class*="display"], [class*="statement"], strong, b, span, p, div, figure') ).reduce((m, t) => Math.max(m, t.size), 0);
         return { sel: sel(s), vw: vw(big) };
       });
-      // forms and booking widgets outside the nav; the practical scenes and where they start
-      const forms = [...document.querySelectorAll('form, .hero-book, [data-book]')].filter((f) => visible(f) && !f.closest('nav, [role="navigation"], body > header, .nav') && !f.parentElement.closest('form, .hero-book, [data-book]') && f.getBoundingClientRect().height > 30)
+      // forms and booking widgets outside the nav; the practical scenes and where they start. A shop's order pad is no
+      // form scene (fix-42 item 6, r20 Halde: piece, glaze, how many): a form whose fields are only choice controls
+      // (radio, checkbox, select, a count (a number field, or a text field with inputmode numeric), a range, an add or buy
+      // button) and no field to type words into (text, email,
+      // phone, a date, a textarea) is the shop's buying control; a booking widget (.hero-book, [data-book]) always counts
+      const CHOICE = /^(radio|checkbox|number|range|hidden|submit|button|reset|image)$/i;
+      const orderPad = (f) => f.matches('form') && !f.matches('.hero-book, [data-book]') && !f.querySelector('textarea, [contenteditable="true"], .hero-book, [data-book]') && [...f.querySelectorAll('input')].every((i) => CHOICE.test(i.getAttribute('type') || 'text') || /^(numeric|decimal)$/i.test(i.getAttribute('inputmode') || '')) && !!f.querySelector('input, select, button');
+      const forms = [...document.querySelectorAll('form, .hero-book, [data-book]')].filter((f) => visible(f) && !orderPad(f) && !f.closest('nav, [role="navigation"], body > header, .nav') && !f.parentElement.closest('form, .hero-book, [data-book]') && f.getBoundingClientRect().height > 30)
         .map((f) => ({ sel: sel(f), y: +((f.getBoundingClientRect().top + scrollY) / H).toFixed(1) }));
       const heroEnd = heroSec ? heroSec.getBoundingClientRect().bottom + scrollY : H;
-      const practical = after.filter((s) => s.matches('[data-scene="practical"]') || s.querySelector('form, .hero-book, [data-book], [data-pattern*="pricing"], .pricing, [class*="pricing"]'))
+      const practical = after.filter((s) => s.matches('[data-scene="practical"]') || [...s.querySelectorAll('form')].some((f) => !orderPad(f)) || s.querySelector('.hero-book, [data-book], [data-pattern*="pricing"], .pricing, [class*="pricing"]'))
         .map((s) => ({ sel: sel(s), at: +(((s.getBoundingClientRect().top + scrollY) - heroEnd) / H).toFixed(1) }));
       // the walk: half a screen a step
       const cuts = new Map(), voids = [];
@@ -549,7 +555,7 @@ export const studyMod = {
     { id: 'type-event', sev: 'FAIL', what: 'no visible text on the page reaches 9vw at 1440 (FAIL); fewer than half the composed scenes after the hero carry a heading or display line at 4.5vw (WARN)' },
     { id: 'stage-cut', sev: 'FAIL', what: 'a heading or display line inside a held stage cut by the top edge or the nav at a scroll step at 1440' },
     { id: 'void-screen', sev: 'WARN', what: 'a scroll step at 1440 where pictures, canvases and text cover under 15% of the screen and no text reaches 4.5vw' },
-    { id: 'forms-twice', sev: 'WARN', what: 'more than one form or booking widget outside the nav, or a practical scene within the first three screens after the hero (not on a tool)' },
+    { id: 'forms-twice', sev: 'WARN', what: 'more than one form or booking widget outside the nav, or a practical scene within the first three screens after the hero (not on a tool); the order pad of a shop (choice controls only: radio, select, a count, an add button; no text, email or phone field) is no form scene' },
     { id: 'photo-grade', sev: 'WARN', what: 'three photographs or more whose mean warmth (Lab b*) spans 10 or more, or whose mean chroma spans 14 or more' },
     { id: 'caption-box', sev: 'WARN', what: 'captions in a filled panel (a fill over 0.6 alpha) over the photographs or films of composed scenes, on two pictures or more or on the picture of the first screen' },
     { id: 'big-missing', sev: 'FAIL', what: 'the plan deals a big piece (plan.json big: { id, row, how }) and no [data-big="<id>"] covers half the 1440 x 900 screen at its largest moment' },

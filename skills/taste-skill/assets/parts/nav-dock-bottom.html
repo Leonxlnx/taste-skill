@@ -16,7 +16,11 @@
    name at the top is its .nav__logo, where the gate reads the mark: a dealt mark goes there (the dock's round badge
    repeats it). The dock stands on a frosted strip across the screen's foot (one band the width of the screen, so no
    line of text half shows beside the pill as the page scrolls under it), and a kit hero pads its foot for it (--bar),
-   so its last line is never under the dock on the first screen. */
+   so its last line is never under the dock on the first screen. While the visitor reads down the page the dock steps
+   down out of the way (data-hide-on-scroll on the header: data-hidden while scrolling down past the first screen's
+   top); it comes back on the way up, at the top, at the page's end (over the room the body keeps for it), while the
+   menu is open and while a link in it has the focus, so it never stands over running text (bar-covers, r20 Halde:
+   the builder had to add this). The phone's top bar stays. */
 :root:has([data-part="nav-dock-bottom"]) { --nav: 0px; }
 :root:has([data-part="nav-dock-bottom"]) body main > :is(.hero, .section--hero)[class] { --bar: 88px; }
 body:has([data-part="nav-dock-bottom"]) { padding-bottom: 88px; }
@@ -44,6 +48,15 @@ body:has([data-part="nav-dock-bottom"]) { padding-bottom: 88px; }
 @media (prefers-reduced-motion: no-preference) {
   [data-part="nav-dock-bottom"] .dock { animation: dock-in 400ms var(--m-ease) 300ms both; }
   @keyframes dock-in { from { opacity: 0; transform: translateY(16px); } }
+}
+/* away while reading down, back on the way up (the script sets data-hidden; reduced motion: no slide, it just goes) */
+@media (min-width: 640px) {
+  [data-part="nav-dock-bottom"][data-hide-on-scroll] .dock__fix { transition: transform 320ms var(--m-ease), opacity 320ms var(--m-ease); }
+  /* (it stays in the tab order: a keyboard visitor tabbing into it brings it back, :focus-within) */
+  [data-part="nav-dock-bottom"][data-hidden]:not(:focus-within, [data-menu-open]) .dock__fix { transform: translateY(calc(100% + 24px)); opacity: 0; }
+}
+@media (min-width: 640px) and (prefers-reduced-motion: reduce) {
+  [data-part="nav-dock-bottom"] .dock__fix, [data-part="nav-dock-bottom"][data-hidden] .dock__fix { transition: none; }
 }
 @media (max-width: 1023px) {
   [data-part="nav-dock-bottom"] {
@@ -101,7 +114,7 @@ body:has([data-part="nav-dock-bottom"]) { padding-bottom: 88px; }
 </style>
 </head>
 <body class="brand-product ground-base">
-<header class="nav" data-part="nav-dock-bottom" data-menu-from="below" data-menu-until="1024">
+<header class="nav" data-part="nav-dock-bottom" data-menu-from="below" data-menu-until="1024" data-hide-on-scroll>
   <div class="wrap dock__top" data-nav>
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="dock__word nav__logo" href="#top">Halde</a>
@@ -141,7 +154,8 @@ body:has([data-part="nav-dock-bottom"]) { padding-bottom: 88px; }
 /* the part's behaviour. The menu button opens its panel: aria-expanded, the focus kept inside, Escape and a tap on a
    link close it, the page behind does not scroll. The scroll states are attributes on the header: data-scrolled once
    the page has moved (or, with data-solid-after="#id", once that section has passed under the bar), data-hidden while
-   scrolling down on a header that carries data-hide-on-scroll. */
+   scrolling down on a header that carries data-hide-on-scroll (the dock comes back on the way up, near the top, at
+   the page's end, with the menu open or the focus in it). */
 (() => {
   const root = document.querySelector('[data-part="nav-dock-bottom"]');
   if (!root) return;
@@ -189,7 +203,8 @@ body:has([data-part="nav-dock-bottom"]) { padding-bottom: 88px; }
     const y = scrollY;
     root.toggleAttribute('data-scrolled', after ? after.getBoundingClientRect().bottom <= root.offsetHeight : y > (Number(root.dataset.scrolledAt) || 8));
     if (root.hasAttribute('data-hide-on-scroll')) {
-      if (y < 160 || y < last - 4 || open || root.contains(document.activeElement)) root.removeAttribute('data-hidden');
+      const end = y + innerHeight >= document.documentElement.scrollHeight - 8;
+      if (y < 160 || y < last - 4 || end || open || root.contains(document.activeElement)) root.removeAttribute('data-hidden');
       else if (y > last + 4) root.setAttribute('data-hidden', '');
     }
     last = y;

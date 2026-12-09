@@ -418,7 +418,7 @@ const fixes = {
   'visual-empty': 'make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame',
 
 
-  'effect-kind': 'take the effect off or deal one that fits: a place, shop or service page takes no shader effect (effects.mjs pick deals none there) and a scene dealt by fit (moments.mjs pick --page <kind> --scene deal), never a tech-looking shader ground; the plan\'s big piece marked data-big (a product turned in code, a drawn scene) is the page\'s picture on any kind, never an effect',
+  'effect-kind': 'take the effect off or deal one that fits: a place, shop or service page takes no shader effect (effects.mjs pick deals none there) and a scene dealt by fit (moments.mjs pick --page <kind> --scene deal), never a tech-looking shader ground; the plan\'s big piece marked data-big (a product turned in code, a drawn scene), and its second piece marked data-also="<id>" as plan.json big.also names it, are the page\'s pictures on any kind, never an effect',
 };
 const summary = [
   '  visuals    visual-caption (a caption, description or caption-like line under, over or on an image, render or visual',
@@ -993,7 +993,7 @@ function momentTextProbe(rules) {
   return out;
 }
 
-function kindProbe() {
+function kindProbe(arg) {
   const meta = (n) => { const m = document.querySelector(`meta[name="${n}"]`); return m ? String(m.getAttribute('content') || '').trim().toLowerCase() : ''; };
   const q = (s) => document.querySelectorAll(s).length;
   const G = window.__ccgl, W = document.documentElement.clientWidth || innerWidth, H = innerHeight;
@@ -1023,7 +1023,7 @@ function kindProbe() {
   let bigLate = 0;
   // (and a context asked on a canvas that never stood on the page, a library's support test, draws nothing anyone sees)
   try { for (const x of (G && G.list) || []) { if (x.prod || x.ever || x.seen || !x.c || !x.c.deref) continue; const c = x.c.deref(); if (!c || !c.isConnected) bigLate++; } } catch (e) { /* guard changed */ }
-  const prodEls = new Set(); try { for (const x of (G && G.list) || []) { const c = x.c && x.c.deref && x.c.deref(); if (!c) continue; if (x.prod) { prodEls.add(c); continue; } if (c.isConnected && c.closest('[data-big]') && !c.closest('[data-fx],[data-fx-mounted]')) { prodEls.add(c); bigLate++; } } } catch (e) { /* guard changed */ }
+  const prodEls = new Set(); try { for (const x of (G && G.list) || []) { const c = x.c && x.c.deref && x.c.deref(); if (!c) continue; if (x.prod) { prodEls.add(c); continue; } if (c.isConnected && c.closest((arg && arg.big) || '[data-big]') && !c.closest('[data-fx],[data-fx-mounted]')) { prodEls.add(c); bigLate++; } } } catch (e) { /* guard changed */ }
   const origin = location.origin;
   const fetched = [...new Set([...performance.getEntriesByType('resource').map((e) => e.name), ...[...document.scripts].map((s) => s.src).filter(Boolean)])].filter((u) => { try { return new URL(u).origin === origin; } catch (e) { return false; } });
   return {
@@ -1388,7 +1388,7 @@ async function run(ctx) {
       F.push(...((await ctx.safe('visual-empty', () => emptyFindings(ctx, P, broken))) || []));
     }
     // the effects: the files, the particle rate and the drift walk once a page, the WebGL and mount counts at every width
-    const K = await ctx.safe('effect-kind', () => tab.eval(call(kindProbe), 30000));
+    const K = await ctx.safe('effect-kind', () => tab.eval(call(kindProbe, { big: bigHosts() }), 30000));
     if (K && ctx.first) {
       const scan = await ctx.safe('effect-kind', () => staticScan(ctx.url, K.fetched));
       if (scan) {
@@ -4574,6 +4574,13 @@ function readPageNotes() {
   try { const f = findBeside(PAGE_FILE, 'plan.json'); if (f) plan = JSON.parse(readFileSync(f, 'utf8')); } catch { /* no plan */ }
   try { const f = findBeside(PAGE_FILE, 'copy.md'); if (f) notes = readFileSync(f, 'utf8'); } catch { /* no notes */ }
   return {plan,notes};
+}
+// the plan's second piece (plan.json big.also.id, start.mjs: "Mark it data-also=<id>"): the host selector that counts as
+// the page's picture beside [data-big] (fix-42 item 4); only an id the plan names, so a stray data-also exempts nothing
+function bigHosts() {
+  let id = '';
+  try { const p = readPageNotes().plan; const b = p && (p.big || p.bigPiece || p.piece); if (b && b.also && typeof b.also.id === 'string') id = b.also.id.trim(); } catch { /* no plan */ }
+  return '[data-big]' + (/^[\w-]+$/.test(id) ? ', [data-also="' + id + '"]' : '');
 }
 // --root: a built site's folder, served instead of the page's own so its root-relative links (/style.css) resolve
 const ROOT = opt('root', null);
@@ -9973,7 +9980,7 @@ const FIX = {
   flush: 'give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)',
   'credit-wall': 'one short credit line in the footer (or the credits on an imprint page): never a block of names',
   'unit-break': 'keep a number with its unit: a no-break space (&nbsp;) between them',
-  'effects-fit': 'take the WebGL effects off this page: a place, shop, service or plain product page takes none (effects.mjs pick deals none there, the quiet treatments are WebGL too); its motion is the entrance, the reveals, the dealt moments and a scene dealt by fit; shader grounds are for tech, software, AI and gaming pages; the plan\'s big piece marked data-big (a product turned in code, a drawn scene) is the page\'s picture on any kind, never an effect',
+  'effects-fit': 'take the WebGL effects off this page: a place, shop, service or plain product page takes none (effects.mjs pick deals none there, the quiet treatments are WebGL too); its motion is the entrance, the reveals, the dealt moments and a scene dealt by fit; shader grounds are for tech, software, AI and gaming pages; the plan\'s big piece marked data-big (a product turned in code, a drawn scene), and its second piece marked data-also="<id>" as plan.json big.also names it, are the page\'s pictures on any kind, never an effect',
   'tab-wrap': 'fit the tabs on one line at this width (shorter labels, a scrolling row), or let them stack evenly',
   'fade-cut': 'fit the mock\'s rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased',
   'photo-weight': 'give each photograph srcset and sizes (an 800px and a 1600px file), or a smaller file',
@@ -11888,7 +11895,10 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       // a product for an effect ground, a scene or a print over its photographs (a render of the product itself is fine)
       // a product with a technical subject is tech (TECH, the one verdict effect-kind's kindFrom gives too): no effects-fit
       // (a context whose canvas now stands in the plan's big piece is the page's picture, wherever it was made)
-      const bigNow = first && G ? ((await tab.eval("(() => { const S = window.__ccgl; if (!S) return 0; let n = 0; for (const x of S.list) { const c = x.c && x.c.deref && x.c.deref(); if (c && !x.prod && c.isConnected && c.closest('[data-big]') && !c.closest('[data-fx],[data-fx-mounted]')) n++; } return n; })()").catch(() => 0)) || 0) : 0;
+      // (fix-42 item 4, r20 Chasa: the plan's second piece, plan.json big.also, marked data-also="<id>" as start.mjs asks, is
+      // the page's picture too: a canvas in a [data-also] host whose id the plan names counts as [data-big] does)
+      const bigHost = bigHosts();
+      const bigNow = first && G ? ((await tab.eval("(() => { const S = window.__ccgl; if (!S) return 0; let n = 0; for (const x of S.list) { const c = x.c && x.c.deref && x.c.deref(); if (c && !x.prod && c.isConnected && c.closest(" + JSON.stringify(bigHost) + ") && !c.closest('[data-fx],[data-fx-mounted]')) n++; } return n; })()").catch(() => 0)) || 0) : 0;
       if (first && (G ? G.asked - (G.prodAsked || 0) - bigNow : 0) > 0 && /^(place|service|product)$/.test(TYPE) && !TECH) {
         const fx = [...new Set([...glMax.items.map((i) => i.name), ...((G && G.at) || [])])].slice(0, 5);
         const grounds = (await tab.eval(`[...document.querySelectorAll('[data-fx], [data-fx-mounted], [data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]), [data-big-scene]')].map((e) => e.getAttribute('data-fx') || e.getAttribute('data-scene') || e.getAttribute('data-big-scene') || 'an effect').slice(0, 4)`).catch(() => [])) || [];
