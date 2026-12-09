@@ -37,7 +37,7 @@ const TURN = {
 try {
   const plans = [];
   for (const name of Object.keys(R20)) {
-    [OWN[name], 'p1', 'p2', 'p3', 'p4', 'p5'].forEach((seed, k) => plans.push({ name, seed, turn: k < 3, ...planR20(name, seed, { copy: k < 3 ? '## Story\n' + TURN[name] : null }) }));
+    [OWN[name], 'p1', 'p2', 'p3', 'p4', 'p5'].forEach((seed, k) => plans.push({ name, seed, turn: k < 3, ...planR20(name, seed, { copy: k < 3 ? '## Story\n' + TURN[name] : null, ...(name === 'chasa' ? { rows: R20.chasa.rows.map((r) => r.replace('#visit | beat practical |', '#visit | beat practical | how do we get there and when can we arrive |')) } : {}) }) }));
     plans.push({ name, seed: 'free', free: true, ...planR20(name, 'free', { rows: null, copy: null }) });
   }
 
@@ -137,6 +137,29 @@ try {
     // a page whose practical scene is a price list names no form row
     assert.match(block(own('tracewell').out, 'forms'), /One form on the page at most, in its last practical scene/);
     ok('practical blocks after the story: every plan prints the rule, no practical scene before the turn; Osteria one form (#book), Halde the collection early as posters and the contact fields in #quote');
+  }
+
+  // ---------------------------------------------------------------- item 3: no pinned second piece beside the held stage
+  {
+    let also = 0, inPlace = 0, pinned = 0;
+    for (const { name, seed, out, p } of plans) {
+      const a = p.big?.also; if (!a) continue;
+      also++;
+      const at = name + ' ' + seed, text = block(out, 'also'), held = p.moment?.row && (p.moment.kind === 'architecture' || p.moment.hold) ? p.moment.row : '';
+      const holds = held || /This is the page's one (?:big moment|big scroll experience)|takes the place of the dealt big moment/.test(block(out, 'architecture'));
+      if (holds && held !== a.row) {
+        inPlace++;
+        assert.equal(a.inPlace, true, at + ': plan.json big.also.inPlace beside the held stage');
+        assert.match(text, /played in place over its own pass through the screen/, at + ': the also piece plays in place');
+        assert.match(text, /never pinned: .* is the page's one held stage/, at + ': and says why');
+        assert(!/pinned at most 200svh/.test(text), at + ': no pin printed for the also piece beside the held stage');
+      } else { pinned++; assert.match(text, /pinned at most 200svh/, at + ': with no other held stage the also piece keeps its pin'); }
+    }
+    const chasa = plans.find((x) => x.name === 'chasa' && x.seed === OWN.chasa);
+    assert.equal(chasa.p.big.also?.row, '#visit', 'Chasa: the terrain flyover is the also piece on #visit');
+    assert.match(block(chasa.out, 'also'), /never pinned: the architecture sideways-chapter on #sauna is the page's one held stage/, 'Chasa: the flyover plays in place beside the sideways chapter on #sauna');
+    assert(also >= 3 && inPlace >= 3, 'the also piece was dealt beside a held stage (' + also + ', ' + inPlace + ')');
+    ok('no pinned second piece beside the held stage: ' + also + ' plans with an also piece, ' + inPlace + ' in place beside the held stage, ' + pinned + ' pinned alone; Chasa\'s flyover on #visit plays in place');
   }
 } finally { fs.rmSync(work, { recursive: true, force: true }); }
 console.log('deal-posters: all passed');

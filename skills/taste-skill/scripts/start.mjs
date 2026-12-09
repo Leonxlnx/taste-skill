@@ -1800,7 +1800,7 @@ if (cmd === 'deal') {
   // half's second change; plan.json big.also { id, row, how, role }
   const routeOk = pi.placeBrief(page, briefWords) && pi.terrainFits({ page, brief: briefWords }) && bigPiece.id !== 'terrain-flyover' && !assets.has('art');
   const ROUTE_ROW = /\b(?:arriv\w*|route|routes|getting here|get there|get here|how to (?:get|reach|find)|directions|journey|the way (?:up|here|there)|by (?:train|car|road|bus|ferry)|train|valley road|trail|trails|stages?|itinerary|map)\b/i;
-  const routeAt = routeOk ? sdRows.findIndex((r, i) => i > 0 && i < sdRows.length - 1 && r.id !== bigPiece.row && ROUTE_ROW.test(r.id + ' ' + (r.family || '') + ' ' + (r.shows || '') + ' ' + (rows[i] || ''))) : -1;
+  const routeAt = routeOk ? sdRows.findIndex((r, i) => i > 0 && i < sdRows.length - 1 && r.id !== bigPiece.row && ROUTE_ROW.test(r.id + ' ' + (r.family || '') + ' ' + (r.shows || '') + ' ' + String(rows[i] || '').replace(/\|\s*beat\s+[\w-]+/i, ''))) : -1;   // (not the row's beat name: 'beat stage' is no trail stage, fix-42)
   const scenes = sd.dealScenes(sdRows, bigPiece, { page, physical, picture: pictureDeal.pick, routeRow: routeAt > 0 ? sdRows[routeAt].id : '', heroSplit: /split|halves|diptych|beside|flank/.test(hero.id), heroQuiet: /quiet|small|compact/.test(String(heroScale || '')), returns: pictureDeal.returns, turnRow: turn.row || '', seed,
     // (the section plan's last row is the close: a dealt close layout without a picture slot makes it a quiet scene)
     closePlain: rows.length > 0 && !!close && close !== 'close-form' && !closeTaken && !closeHasPicture(close, PART_DECK) });
@@ -1825,6 +1825,12 @@ if (cmd === 'deal') {
       storyBack.second = { row: storyBack.second.row, how: 'the relief of the place (the also line): the camera rides the route to the house as the line is read' };
     }
   }
+  // no pinned second piece beside the held stage (fix-42 deal item 3; r20 Chasa: the flyover on #visit printed "pinned at
+  // most 200svh" while the sideways chapter on #sauna was the page's one held stage): the also piece then plays in place
+  // over its own pass through the screen (plan.json big.also.inPlace); it pins only where it stands on the held row itself
+  // or the page holds nothing else
+  const alsoHeld = big?.row && (big.kind === 'architecture' || big.hold) ? { row: big.row, what: big.kind === 'architecture' ? 'the architecture ' + big.id : 'the big moment' } : architecture.held ? { row: '', what: 'the architecture ' + architecture.pick.id } : null;
+  if (bigPiece.also && alsoHeld && alsoHeld.row !== bigPiece.also.row) bigPiece.also.inPlace = true;
   // library patterns stand only where a module belongs (fix-36 item 1; r17 Fieldnote, Kalkwand, Osteria: a pattern on a
   // bleed, display or split row brought the small h2 in .wrap over boxed content back into the scene): on the practical
   // rows, and on a quiet row when the pattern is a small spread (scene-deal.mjs patternFits). Every other row is built
@@ -2028,7 +2034,7 @@ if (cmd === 'deal') {
   if (scenes.some(s => s.ground)) sd.groundLines(scenes, { dark: !!(palette.bg && color.isDark(palette.bg)), hex: sceneHex }).forEach(l => console.log(pad + l));
   if (bigPiece.also) {
     line('also', bigPiece.also.id + ' on ' + bigPiece.also.row + ' (' + bigPiece.also.role + ' scene): ' + bigPiece.also.how + '. Mark it data-also="' + bigPiece.also.id + '" (plan.json big.also); data-big stays on the hero\'s photograph.');
-    console.log(pad + 'make: the three kit\'s terrain-flyover piece (' + ref + '/references/three.md), pinned at most 200svh, its words in HTML; WebGL: starts in view, pauses off screen, pixel ratio 1.5 at most, a still poster before the start, on failure and under reduced motion; three.module.min.js and kit.js load only when the scene nears the view');
+    console.log(pad + 'make: the three kit\'s terrain-flyover piece (' + ref + '/references/three.md), ' + (bigPiece.also.inPlace ? 'played in place over its own pass through the screen (the camera rides the route from the moment the scene enters the screen until it leaves, the section no taller than 120svh), never pinned: ' + alsoHeld.what + (alsoHeld.row ? ' on ' + alsoHeld.row : '') + ' is the page\'s one held stage' : 'pinned at most 200svh') + ', its words in HTML; WebGL: starts in view, pauses off screen, pixel ratio 1.5 at most, a still poster before the start, on failure and under reduced motion; three.module.min.js and kit.js load only when the scene nears the view');
   }
   if (storyBack.second) line('second', storyBack.second.row + ': ' + storyBack.second.how + '. The back half changes once more after the big piece, at the scene\'s full scale and on its dealt ground (plan.json big.second); small type on a flat panel there is the page dropping off.');
   if (storyBack.callback) line('close back', storyBack.callback.row + ' ' + storyBack.callback.how + ' (plan.json big.callback).');
