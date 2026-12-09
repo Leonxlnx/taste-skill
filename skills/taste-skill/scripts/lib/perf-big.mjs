@@ -17,12 +17,13 @@ export function threeKits(dir = THREE_DIR) {
   try { return fs.readdirSync(dir).filter((d) => !d.startsWith('_') && fs.existsSync(path.join(dir, d, 'piece.js'))); } catch { return []; }
 }
 
-// the dealt big piece's id from the page's plan, when it is one of the kit's three pieces
+// the dealt big piece's id from the page's plan, when it is one of the kit's three pieces: big.id, else the second
+// piece a place is dealt for its route scene (big.also.id, deal-39: the hero stays a photograph)
 export function planBigThree(pageFile, kits = threeKits()) {
   try {
     const plan = JSON.parse(fs.readFileSync(path.join(path.dirname(pageFile), '.taste-skill', 'plan.json'), 'utf8'));
-    const id = plan && plan.big && plan.big.id;
-    return id && kits.includes(id) ? id : null;
+    const big = (plan && plan.big) || {};
+    return [big.id, big.also && big.also.id].find((id) => id && kits.includes(id)) || null;
   } catch { return null; }
 }
 

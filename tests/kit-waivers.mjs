@@ -48,6 +48,8 @@ const dir = fs.mkdtempSync(path.join(tmpBase, 'kit-waivers-'));
   assert.equal(planBigThree(path.join(site, 'index.html')), 'terrain-flyover', 'the plan\'s three big piece is read');
   fs.writeFileSync(path.join(site, '.taste-skill', 'plan.json'), JSON.stringify({ big: { id: 'photo-bleed' } }));
   assert.equal(planBigThree(path.join(site, 'index.html')), null, 'a photograph big piece is no three kit');
+  fs.writeFileSync(path.join(site, '.taste-skill', 'plan.json'), JSON.stringify({ big: { id: 'photo-bleed', also: { id: 'terrain-flyover', row: '#arrive' } } }));
+  assert.equal(planBigThree(path.join(site, 'index.html')), 'terrain-flyover', 'a place's route piece (big.also) is a three kit too');
   const KB = 1024, js = [
     { url: 'http://127.0.0.1:5531/assets/system.js', bytes: 70 * KB }, { url: 'http://127.0.0.1:5531/assets/motion/motion.js', bytes: 60 * KB },
     { url: 'http://127.0.0.1:5531/assets/three/kit.js', bytes: 79 * KB }, { url: 'http://127.0.0.1:5531/assets/three/vendor/three.module.min.js', bytes: 675 * KB },
