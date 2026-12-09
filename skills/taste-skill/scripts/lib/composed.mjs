@@ -40,7 +40,7 @@ export const LICENSED = new Set([
   'thin-section', 'split-run', 'boxed-run', 'stagger', 'top-stagger', 'off-grid', 'col-edge', 'right-edge', 'centre-axis',
   'row-gap', 'section-gaps', 'hole', 'proximity', 'heading-scale', 'heading-align', 'split-align', 'tilt', 'no-visual',
   'text-only', 'card-visual', 'card-layout', 'half-empty', 'view-thin', 'picture-sparse', 'small-in-frame',
-  'headline-narrow', 'no-scale-contrast', 'photo-tall', 'hero-empty-column', 'cramped',
+  'headline-narrow', 'no-scale-contrast', 'photo-tall', 'hero-empty-column', 'cramped', 'flush',
 ]);
 // cramped's text-against-an-edge part (key "edge") is a reading fault, kept everywhere
 const licensedCheck = (f) => LICENSED.has(f.check) && !(f.check === 'cramped' && /^edge/.test(String(f.key || '')));
@@ -72,7 +72,8 @@ export function composedProbe(COMPOSED) {
   }
   const hero = document.querySelector('main > .hero, main > section:first-of-type, .hero');
   const scenes = roots.map((e) => ({ id: e.id || (e.closest('[id]') || {}).id || '', tag: e.localName, scene: e.getAttribute('data-scene'), big: e.getAttribute('data-big'), ar: e.hasAttribute('data-ar-track'), signature: e.hasAttribute('data-signature') }));
-  return { ids: [...ids], names: [...new Set(names)], scenes, unnamed, hero: !!(hero && top.some((s) => s.contains(hero) || hero.contains(s))) };
+  const sections = document.querySelectorAll('main > section, main > article, main > .section, main > [data-ar-track] > section').length;
+  return { ids: [...ids], names: [...new Set(names)], scopes: top.length, sections, scenes, unnamed, hero: !!(hero && top.some((s) => s.contains(hero) || hero.contains(s))) };
 }
 
 // the part of a where that names elements: up to the quoted text a checker adds ("... "the words"")
@@ -92,7 +93,17 @@ export function licence(findings, map) {
   const kept = [], licensed = [];
   for (const f of findings || []) {
     const check = f.check || f.rule;
-    if (licensedCheck({ ...f, check }) && inComposed(f.sel || f.where, map)) licensed.push(f); else kept.push(f);
+    if (licensedCheck({ ...f, check }) && inComposed(f.sel || f.where, map)) licensed.push(f);
+    else if (OFFSCREEN.has(check) && skipLink(f)) licensed.push(f);
+    // a page built of scenes (half its sections or more composed) may draw its own lines with no .wrap: the layout
+    // check's page-wide "no .wrap" is then no fault (the 9 Dec exemplars); the scenes' breakage is still read
+    else if (check === 'container' && /^page$/.test(String(f.where || f.sel || '')) && map && map.sections && map.scopes * 2 >= map.sections) licensed.push(f);
+    else kept.push(f);
   }
   return { kept, licensed };
 }
+// a skip link parked off the screen until the first Tab (left: -999px, or clipped to 1px) is no block of the layout: the
+// edge and overflow checks do not read it (the 9 Dec exemplars: container-edges at 1440, off-viewport at 320); its focus
+// state is the focus checks' business
+const OFFSCREEN = new Set(['container-edges', 'off-viewport', 'spill', 'edge-left', 'edge-right', 'bleed-one-side', 'collide']);
+const skipLink = (f) => /(^|[\s>])a\.skip(-link|-to)?(?![\w-])|\.skip-link\b/i.test(namesOf(f.sel || f.where)) || /^Skip to /i.test(String(f.text || '')) || /"Skip to /i.test(String(f.where || ''));
