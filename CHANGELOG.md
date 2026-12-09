@@ -4,6 +4,42 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 ---
 
+## 2.5.5 - unreleased
+
+Pages built on 2.5.4 shared one module: a small heading top left, a lead, boxed content on a flat light ground, and scale only in the hero. Sixteen peak pages (products, places, software, studios) showed what differs: about 20 screens for 6 to 10 scenes, held stages of 2 to 8 screens with one change a screen, a subject that transforms, and scenes that overlap and hand over their ground. This release builds pages that way.
+
+### The page in five moves
+
+- `SKILL.md` leads with five moves: the subject and how it changes, one big piece, an experience, scenes, and motion tied to the scroll. A `Bend:` line lets the builder leave the deal when it says why. House rules 3, 4, 5 and 10 loosen: the hero may hold 2 to 3 screens, equal edges are for text only, the experience holds 4 to 8 screens with a beat a screen.
+- `references/studio.md`: what the sixteen pages do, in numbers.
+- `assets/exemplars/`: four finished pages (aster, a product in 3D; contour, software; valsbu, a place; okan, a studio) with a README on what to study and the rule never to copy.
+
+### Experience, scenes, big piece
+
+- `assets/architecture/`: ten page skeletons on one runtime (classic stack, pinned chapter, snap chapters, sideways chapter, day journey, sticky spine, index first, zoom through, long read, built-in steps). Every page of five sections or more is dealt a built one; the classic stack stays for shorter or calm briefs.
+- `assets/scene/` with `references/scene.md`: seven scene roles (bleed, display, quiet, split, object, screen, practical), heading roles, one eased `--p` scrub for pin, cover and leave, and grounds that blend between scenes. Off on phones, touch, reduced motion and without script.
+- Every plan deals one big piece (`plan.json big`): product turn, exploded assembly, screen, photo bleed, scene map, wordmark, terrain flyover or thrown piece. The held stage moved to `plan.moment`.
+- The 3D kit hands eased progress to the page (`--three-p`, `onProgress`), scrubs captions, pins only under a runtime class, adds a metal studio, lathe and sweep helpers, stills at any progress, and on a pale page a palette-toned stage with a pool of light and a floor.
+- The thrown piece (`assets/three/thrown-piece`, `vessel()` in `kit.js`): a stoneware vessel in procedural clay with four dip glazes. It opens on the finished piece as a product shot, throws it on the wheel as a flashback and closes on the first glaze. Dealt to thrown and turned goods without the client's photographs, because no free library holds a living potter's work.
+- A product without client photographs opens on the object in 3D; handmade and organic goods with stand-in photographs keep the photograph.
+
+### Colour, type, photographs, story
+
+- Every plan carries a colour idea (colour blocks, dark stage, day passes, one field, ink and paper) with its grounds as palette tokens, chosen by trade.
+- Palette accents match their names (eleven fixed; sky-sand was magenta) and palettes are dealt from the trade's family. `start.mjs swap-palette [id]` swaps one the gate accepts.
+- Type at scale: display faces with character on most pairings and always on software (sofia-condensed new), statement headings at 4.5 to 7vw, minimum sizes printed in the plan.
+- Practical rows (prices, forms, hours) are scenes on the page ground, never a white slab; library patterns go only on practical rows.
+- Photographs carry the brief's subject words in every search, five or six at most without the client's own, no museum catalogue pieces for a living maker, 1600px for bleeds. Place, food and goods heroes open on a photograph; software screens on a dark or brand ground.
+- The back half keeps the story: a second change past the middle and a close that calls back to the opening.
+
+### Gate
+
+- FAILs no waiver takes: experience-missing, big-missing, scene-flat (fewer than three scenes own the screen), ground-flat (no colour idea after the hero), hero-subject (a place or goods page whose first screen shows no picture, film or 3D piece of its subject).
+- New WARNs: boxed-flood, slab, readable-size, photo-off-subject, museum-photo, and text a pinned stage cuts under the nav.
+- The composed licence: inside a scene, the big piece, the signature or an experience track, checks that read composition step aside.
+- Ground hand-overs keep about 4:1 contrast at their worst moment. WebGL is allowed on any kind as the big piece, and the checker allows 480 s on WebGL pages. `motion-hold` lets an experience hold up to 8 screens with a beat every 1.5.
+- 42 new tests.
+
 ## 2.5.4 - unreleased
 
 - The close owns its ground in the last section of main. Consumer briefs can draw lively plans under the SaaS trade. Hardware plans name physical views. The finish check measures occupied window area and checks each plan for its offer and action.
