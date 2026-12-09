@@ -1018,6 +1018,8 @@ function kindProbe() {
   // (a canvas the three kit made off the page and put in the plan's big piece later is the big piece's: read where it
   // stands now, [data-big] and no [data-fx] ground; v2.5.5, the Aster exemplar's kettle)
   let bigLate = 0;
+  // (and a context asked on a canvas that never stood on the page, a library's support test, draws nothing anyone sees)
+  try { for (const x of (G && G.list) || []) { if (x.prod || x.ever || x.seen || !x.c || !x.c.deref) continue; const c = x.c.deref(); if (!c || !c.isConnected) bigLate++; } } catch (e) { /* guard changed */ }
   const prodEls = new Set(); try { for (const x of (G && G.list) || []) { const c = x.c && x.c.deref && x.c.deref(); if (!c) continue; if (x.prod) { prodEls.add(c); continue; } if (c.isConnected && c.closest('[data-big]') && !c.closest('[data-fx],[data-fx-mounted]')) { prodEls.add(c); bigLate++; } } } catch (e) { /* guard changed */ }
   const origin = location.origin;
   const fetched = [...new Set([...performance.getEntriesByType('resource').map((e) => e.name), ...[...document.scripts].map((s) => s.src).filter(Boolean)])].filter((u) => { try { return new URL(u).origin === origin; } catch (e) { return false; } });
@@ -4735,6 +4737,9 @@ const GL_GUARD = `(() => {
       return g;
     };
   };
+  // a canvas made off the page and put in the plan's big piece later ([data-big], no [data-fx] ground: the three kit's
+  // renderer) is the page's picture from the moment it stands there, also when the kit frees and remakes it off screen
+  setInterval(() => { try { for (const x of S.list) { if (x.prod || !x.c || !x.c.deref) continue; const c = x.c.deref(); if (c && c.isConnected) x.seen = true; if (c && c.isConnected && c.closest && c.closest('[data-big]') && !c.closest('[data-fx],[data-fx-mounted]')) { x.prod = true; S.prodAsked++; } } } catch (e) {} }, 150);
   wrap(window.HTMLCanvasElement && HTMLCanvasElement.prototype);
   wrap(window.OffscreenCanvas && OffscreenCanvas.prototype);
   // every shader source the page compiles (for the reserved-word lint) and every compile or link that fails; with
