@@ -42,6 +42,8 @@ const notes = (t) => fs.writeFileSync(path.join(dot, 'copy.md'), t);
   notes('Swap: pinned-chapter | the rooms read better held than sideways\n');
   assert.equal(experienceChecks(pinned, dot, SKILL).length, 0, 'a Swap line naming the built one, on the page, passes');
   assert.equal(experienceChecks(stack, dot, SKILL).length, 1, 'a Swap line naming one that is not on the page FAILs');
+  notes('Swap: sideways-chapter to pinned-chapter | the rooms read better held\n');
+  assert.equal(experienceChecks(pinned, dot, SKILL).length, 0, 'deal-35\'s form, Swap: <dealt> to <built> | <why>');
   notes('Swap: classic-stack | calmer\n');
   assert(/classic-stack is no swap/.test(experienceChecks(stack, dot, SKILL)[0].msg), 'a swap to classic-stack is no way out');
   plan({ architecture: 'classic-stack' }); assert.equal(experienceChecks(stack, dot, SKILL).length, 0, 'a classic-stack plan is not read');
