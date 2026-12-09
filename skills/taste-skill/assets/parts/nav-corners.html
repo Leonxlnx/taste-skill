@@ -12,7 +12,9 @@
 /* nav-corners: two corners of text on the page's left and right lines, fixed, in the ink of
    whatever section lies under them: the script reads the section at the bar's height and sets data-over="dark" over
    an inverse ground or a photograph (a section with .ground-inverse or data-tone="dark"), where a soft shade keeps the
-   words readable; without script they keep the first screen's tone and scroll away. The overlay is a fixed sheet on the inverse ground under the corners. */
+   words readable; without script they keep the first screen's tone and scroll away. Once the page has moved
+   (data-scrolled) the corners stand on a solid band of the ground under them; data-band="none" keeps them bare. The
+   overlay is a fixed sheet on the inverse ground under the corners. */
 :root:has([data-part="nav-corners"]) { --nav: 0px; }
 [data-part="nav-corners"] {
   position: static; height: auto; background: none;
@@ -20,6 +22,14 @@
   & .cn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, color-mix(in oklab, var(--p-inv-bg) 50%, transparent), transparent); opacity: 0; transition: opacity var(--m-state) var(--m-ease); }
   &[data-over="dark"] .cn, &[data-menu-open] .cn { color: var(--p-inv-ink); }
   &[data-over="dark"]:not([data-menu-open]) .cn::before { opacity: 1; }
+  /* once the page has moved, a solid band in the ground under it (the page's, the inverse, or the scene layer's live
+     ground), so no line of the page shows half under the corners (the gate's nav-covers; r18 Halde). data-band="none"
+     keeps the bare corners, for a page whose sections leave the top 72px empty */
+  &[data-scrolled]:not([data-menu-open], [data-band="none"]) .cn { background: var(--p-bg); }
+  &[data-scrolled][data-over="dark"]:not([data-menu-open], [data-band="none"]) .cn { background: var(--p-inv-bg); }
+  html.scn-ground &[data-scrolled]:not([data-menu-open], [data-band="none"]) .cn { background: var(--ground); color: var(--sc-on-light, var(--p-ink)); }
+  html.scn-ground[data-ground-tone="dark"] &[data-scrolled]:not([data-menu-open], [data-band="none"]) .cn { color: var(--sc-on-dark, var(--p-inv-ink)); }
+  &[data-scrolled]:not([data-band="none"]) .cn::before { opacity: 0; }
   & .cn__in { position: relative; height: 100%; display: flex; align-items: center; justify-content: space-between; }
   & .cn__in > * { pointer-events: auto; }
   & .cn__name { display: inline-flex; align-items: center; min-height: 44px; font: 500 22px/1 var(--font-display); letter-spacing: -.02em; }
