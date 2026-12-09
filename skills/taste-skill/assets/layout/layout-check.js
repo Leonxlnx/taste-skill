@@ -321,7 +321,10 @@ window.lyRules = (() => {
       const sticky = [sec,...sec.querySelectorAll('*')].filter(e => getComputedStyle(e).position === 'sticky' && e.getClientRects().length);
       // 2.5.4 (the motion contract: a pin with steps, a sticky stack or a horizontal pan is a scroll moment): only a hold
       // over 5 screens is told, as a WARN
-      if (sticky.length && sec.getBoundingClientRect().height > innerHeight * 5) add('pinned',at,sticky.length + ' sticky elements in a section ' + (sec.offsetHeight / innerHeight).toFixed(2) + ' screens tall: over 5 screens is a long hold','WARN');
+      // (the dealt architecture's track or the big piece may hold up to 8 screens: motion-hold reads its beats; 9 with the
+      // screen it enters and leaves on)
+      const long = sec.closest('[data-ar-track], [data-big]') || sec.querySelector('[data-ar-track], [data-big]') ? 9 : 5;
+      if (sticky.length && sec.getBoundingClientRect().height > innerHeight * long) add('pinned',at,sticky.length + ' sticky elements in a section ' + (sec.offsetHeight / innerHeight).toFixed(2) + ' screens tall: over ' + long + ' screens is a long hold','WARN');
       const auto = '[data-autoplay]:not([data-autoplay="false"]),[data-auto-advance]:not([data-auto-advance="false"]),[aria-roledescription="carousel"][data-interval],swiper-container[autoplay]';
       const timer = sec.matches(auto) || !!sec.querySelector(auto) || [...document.scripts].some(s => {
         const code=s.textContent;
