@@ -161,5 +161,23 @@ try {
     assert(also >= 3 && inPlace >= 3, 'the also piece was dealt beside a held stage (' + also + ', ' + inPlace + ')');
     ok('no pinned second piece beside the held stage: ' + also + ' plans with an also piece, ' + inPlace + ' in place beside the held stage, ' + pinned + ' pinned alone; Chasa\'s flyover on #visit plays in place');
   }
+
+  // ---------------------------------------------------------------- item 4: captions beside, never under
+  {
+    let lines = 0;
+    for (const { name, seed, out } of plans) {
+      const at = name + ' ' + seed;
+      // every plan line that places a caption (the scenes' captions line, the architecture's words line)
+      const placing = out.split('\n').filter((l) => /class sc-caption/.test(l));
+      assert(placing.length >= 1, at + ': the plan places its captions');
+      for (const l of placing) {
+        lines++;
+        assert.match(l, /to the left or right of the picture on the (?:page|stage) ground; never under it/, at + ': a caption stands to the left or right of the picture or on it, never under it');
+        assert(!/or beside the picture on the/.test(l), at + ': no line leaves "beside" open');
+      }
+      assert(!/\bcaptions? (?:under|below|beneath) (?:the|each|its) (?:picture|photograph|image)/i.test(out.replace(/never under it[^,;.]*/g, '').replace(/a caption under a picture/g, '')), at + ': no plan line puts a caption under a picture');
+    }
+    ok('captions beside, never under: ' + lines + ' caption lines over ' + plans.length + ' plans say "to the left or right of the picture, or on it; never under it"');
+  }
 } finally { fs.rmSync(work, { recursive: true, force: true }); }
 console.log('deal-posters: all passed');
