@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halde stoneware</title>
+<meta name="description" content="Stoneware bowls thrown, dipped and fired in one studio.">
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../_demo/demo.css">
+<style>
+  :root {
+    --bg: #eeeae3; --surface: #f6f3ee; --ink: #221d18; --muted: #5a5249; --accent: #5e7c68; --accent-ink: #ffffff;
+    --font-display: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; --font-text: 'Helvetica Neue', Arial, sans-serif;
+    --display-weight: 500; --pad: clamp(20px, 4vw, 64px);
+  }
+  /* The spine: one bowl pinned for five screens of travel and a sixth for the next section to slide over it. Six
+     beats; each caption's window is the rest of its view (the piece's default views), on the side the bowl leaves
+     free (the piece's shift moves the bowl right, so the words stand left). */
+  .spine { --three-track: 600svh; --three-caption-width: min(26rem, 34vw); }
+  .spine .bar { position: absolute; inset: 0 0 auto 0; }
+  .spine .three { position: absolute; inset: 0; }
+  .beat h1, .beat h2 { margin: 0; font: var(--display-weight) clamp(40px, 5.2vw, 88px)/0.98 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
+  .beat h2 { font-size: clamp(34px, 4vw, 64px); }
+  .beat p { margin: 22px 0 0; max-width: 30ch; font-size: clamp(18px, 1.35vw, 21px); color: var(--muted); }
+  .beat .btn { margin-top: 30px; }
+  .spine:not(.three-pin) .three-stage { padding-top: 72px; }
+  .spine:not(.three-pin) .beat { padding: 0 var(--pad) 72px; }
+  .spine:not(.three-pin) .beat picture { display: block; margin: 0 calc(-1 * var(--pad)) 28px; }
+  .after { background: var(--surface); min-height: 100svh; align-content: center; }
+  .after--plain { background: var(--bg); min-height: 130svh; }
+</style>
+</head>
+<body>
+<main>
+  <section class="spine" data-three-track data-scene="object" data-big="thrown-piece">
+    <div class="three-stage">
+      <header class="bar"><b>Halde</b><a href="#studio">The studio</a><a class="btn" href="#order">Order</a></header>
+      <div class="three" data-three="thrown-piece" data-three-poster="poster.webp" data-three-opts='{"shape":"bowl","glazes":["white","celadon","tenmoku"],"shift":0.17}'></div>
+      <div class="beat" data-three-caption="0 0.1">
+        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-1.webp"><img class="three-still" src="stills/beat-1.webp" width="1440" height="900" alt="A lump of wet clay centred on the wheel"></picture>
+        <h1>Bowls from one wheel</h1>
+        <p>Thrown, dipped and fired in a small studio by the river.</p>
+        <a class="btn" href="#order">See this week's bowls</a>
+      </div>
+      <div class="beat" data-three-caption="0.13 0.2">
+        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-2.webp"><img class="three-still" src="stills/beat-2.webp" width="1440" height="900" loading="lazy" alt="The bowl thrown, still wet on the wheel"></picture>
+        <h2>Pulled in three passes</h2>
+        <p>The rings inside are the fingers' last pull. We leave them.</p>
+      </div>
+      <div class="beat" data-three-caption="0.27 0.34">
+        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-3.webp"><img class="three-still" src="stills/beat-3.webp" width="1440" height="900" loading="lazy" alt="The fired bowl in raw speckled stoneware"></picture>
+        <h2>Speckled stoneware</h2>
+        <p>The iron in the clay comes up through every glaze.</p>
+      </div>
+      <div class="beat" data-three-caption="0.41 0.48">
+        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-4.webp"><img class="three-still" src="stills/beat-4.webp" width="1440" height="900" loading="lazy" alt="The bowl dipped in a white glaze, the foot left raw"></picture>
+        <h2>Dipped once, by hand</h2>
+        <p>The foot stays bare, so you can feel the clay.</p>
+      </div>
+      <div class="beat" data-three-caption="0.55 0.62">
+        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-5.webp"><img class="three-still" src="stills/beat-5.webp" width="1440" height="900" loading="lazy" alt="The bowl in celadon green"></picture>
+        <h2>Celadon</h2>
+        <p>Green where it pools, pale where it breaks over the rim.</p>
+      </div>
+      <div class="beat" id="order" data-three-caption="0.69 0.8">
+        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-6.webp"><img class="three-still" src="stills/beat-6.webp" width="1440" height="900" loading="lazy" alt="The bowl in tenmoku, black and rust brown"></picture>
+        <h2>Tenmoku</h2>
+        <p>Black in the well, rust on the rim. 16 cm, 48 euros.</p>
+        <a class="btn" href="#order">Order a bowl</a>
+      </div>
+    </div>
+  </section>
+  <section class="after" id="studio" data-three-cover>
+    <h2>Fired twice a month</h2>
+    <p>The kiln takes forty bowls. Each one is a little different.</p>
+  </section>
+  <section class="after after--plain" id="visit">
+    <h2>Open on Saturdays</h2>
+    <p>Come by the studio and pick your own from the shelf.</p>
+  </section>
+</main>
+<script type="module">import { mountAll } from '../kit.js'; mountAll();</script>
+</body>
+</html>

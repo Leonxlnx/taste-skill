@@ -32,7 +32,8 @@ the page stays flat.
 - Handmade and organic goods (ceramics, glazes, food, bread, textiles, leather, carved wood, plants, soap): modelled in
   code they read as CG. With photographs on the page they keep the photograph as hero and `photo-bleed`. The 3D opening
   is for made, engineered objects (metal, plastic, glass, a device, an appliance, a tool, a bottle); a brief that names
-  both counts as engineered only when it names a mechanism (a motor, a battery, a sensor, a chip).
+  both counts as engineered only when it names a mechanism (a motor, a battery, a sensor, a chip). One exception:
+  wheel-thrown or turned goods with no photographs of the maker's own work take `thrown-piece` (below).
 
 ## Markup
 
@@ -93,4 +94,22 @@ numbers in each header). No shadow maps, no post passes.
 - Steel, aluminium, chrome: `kit.studioEnv(ctx, { preset: 'metal' })`, `kit.brushed(ctx, ...)`, geometry from `kit.lathe` / `kit.sweep` (they write the tangents anisotropy needs and wind faces outwards), `kit.footOcclusion` plus `kit.contactShadow`. A metal object lit by the page-ground studio is black on a dark page.
 - A 3D object reads as computer graphics when it has a plastic sheen, nothing in its reflections and thin effects; on
   unbroken white it reads as a demo. One light, a ground tone, a floor and the contact shadow make it a photograph. Judge every still beside a photograph of the real material before you call it finished.
-- Handmade and organic goods (ceramics, food, textiles, plants) keep photographs; the 3D opening is for made, engineered objects.
+- Handmade and organic goods (ceramics, food, textiles, plants) keep photographs; the 3D opening is for made, engineered objects, and for thrown pieces without photographs (below).
+
+## Thrown piece
+
+Without the maker's photographs a pottery brief has no right photograph: free archives hold museum antiques. A thrown vessel is a lathe profile, and its story (thrown, dipped, glazed) is a held stage, so
+the vessel in code is the page's main picture: `data-big="thrown-piece"`, `data-scene="object"`.
+
+- Markup as in `assets/three/thrown-piece/demo.html`: a track of about 600svh, one caption per beat, stills and a poster
+  from `three-poster.mjs --beats 0,0.16,0.3,0.44,0.58,0.72 --portrait 390x440 --opts '{"centre":true}'`.
+- Options: `shape` (bowl, plate, cup, vase, or `points` as a profile in cm), `glazes` (two to four: white, celadon,
+  amber, tenmoku, black, or palette colours), `clay` (buff, white, red), `shift`, `views`. The default beats: the lump
+  rises into the form on a turning wheel, the wheel goes, the raw speckled clay, the glaze climbs from the wax line to
+  the rim, then each next glaze climbs over the last. Leave the last fifth for the slide-over.
+- Ground: a pale ground takes the runtime's stage; the colour idea's glaze-coloured grounds (`data-ground`) work too,
+  the canvas stays clear over them. Keep a glazed piece off a ground of its own glaze.
+- A custom piece builds on `kit.vessel(ctx, opts)` (`set({ throw, wet, dip, glaze, next, mix, sun })`) and
+  `kit.studioEnv(ctx, { preset: 'ceramic' })`; surfaces stay procedural (no texture images).
+- Judge each still at 1440 beside a photograph of the real glaze: speckle through the glaze, pooling in the well, a
+  lighter rim, the raw foot, one soft shadow. Photographs only for in-use scenes of the right subject.
