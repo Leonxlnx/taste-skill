@@ -33,6 +33,11 @@ export const SCENE_ROLES = ['bleed', 'display', 'object', 'screen', 'split', 'qu
 // the objects kit's mounts alone, as a selector: [data-scene] whose value is no role
 export const SCENE_MOUNT = '[data-scene]:not(' + SCENE_ROLES.map((r) => '[data-scene=' + r + ']').join(',') + ')';
 export const COMPOSED = '[data-scene]:not([data-scene="practical"]), [data-big], [data-ar-track], [data-signature], [data-big-scene]';
+// an architecture's wrapper (9 Dec, gate-36 with deal-36): a track that is no section of its own (the day-journey's div of
+// hour sections) stands straight in <main> and is transparent: its child sections are the page's sections (one h2 each),
+// the wrapper holds no heading and needs no data-scene. A section[data-ar-track] stays one section with its steps inside.
+export const AR_WRAPPER = 'main > [data-ar-track]:not(section):not(article)';
+export const AR_SECTIONS = AR_WRAPPER + ' > section';
 
 export const LICENSED = new Set([
   'container-edges', 'row-lines', 'section-height', 'section-air', 'empty-area', 'empty-band', 'one-section', 'split-pair',
@@ -80,7 +85,7 @@ export function composedProbe(COMPOSED) {
   }
   const hero = document.querySelector('main > .hero, main > section:first-of-type, .hero');
   const scenes = roots.map((e) => ({ id: e.id || (e.closest('[id]') || {}).id || '', tag: e.localName, scene: e.getAttribute('data-scene'), big: e.getAttribute('data-big'), ar: e.hasAttribute('data-ar-track'), signature: e.hasAttribute('data-signature') }));
-  const sections = document.querySelectorAll('main > section, main > article, main > .section, main > [data-ar-track] > section').length;
+  const sections = document.querySelectorAll('main > section, main > article, main > .section, main > [data-ar-track]:not(section):not(article) > section').length;
   return { ids: [...ids], names: [...new Set(names)], scopes: top.length, sections, scenes, unnamed, hero: !!(hero && top.some((s) => s.contains(hero) || hero.contains(s))) };
 }
 

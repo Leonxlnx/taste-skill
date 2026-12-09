@@ -33,7 +33,7 @@ export function rulesLib() {
   const MOCK = '[data-ui], .ui, [class^="ui-"], [class*=" ui-"], .app-frame, [data-app], [data-window], .window, [data-diagram], [data-fx], [data-fx-mounted], [data-product], [data-m-loop], [data-ui-loop], .device, [data-big="screen"], [role="img"]';
   const LIST = '[data-list], dl, table, form, menu, select, details, nav, footer, [class*="legal"], .rows, .menu-card, .menu-col, .hours, .stats, .checks, .logos, .visit__rows, .tile__facts, .hero-facts, .close__facts, .facts--compact, .end-notes, .credits, .price, .terms';
   const NOTEXT = 'h1, h2, h3, h4, h5, h6, button, .btn, [role="button"], label, input, textarea, option, svg, canvas, script, style, noscript, template, [aria-hidden="true"], [hidden], .sr-only, .visually-hidden, .skip-link, .t-label, .badge, .pill, .chip, .step-num, .t-stat, kbd, code';
-  const SECTION = 'main > section, main > [role="region"], main > article, main > .section';
+  const SECTION = 'main > section, main > [role="region"], main > article, main > .section, main > [data-ar-track]:not(section):not(article) > section';
   const DRAWN_NOT = MOCK.replace(', [role="img"]', '');
   const words = (s) => String(s || '').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
   const sel = (el) => {
@@ -367,7 +367,7 @@ import { bigMoments, CHANGE_MIN } from './lib/motion-stage.mjs';
 
 export function motionLib() {
   if (window.__rm) return 1;
-  const SECTION = 'main > section, main > [role="region"], main > article, main > .section';
+  const SECTION = 'main > section, main > [role="region"], main > article, main > .section, main > [data-ar-track]:not(section):not(article) > section';
   const sel = (el) => el.id ? '#' + el.id : el.localName + (el.classList[0] ? '.' + el.classList[0] : '');
   let secs = [...document.querySelectorAll(SECTION)];
   if (!secs.length) secs = [...document.querySelectorAll('main section')].filter((x) => !x.parentElement.closest('main section'));
@@ -742,7 +742,7 @@ export const motionRuleMod = {
         // motion-big: the one big moment, on the pixels (lib/motion-stage.mjs): a stage held for a screen of scroll or
         // more while at least 40% of the viewport changes inside it. Read on a desktop width of a whole page (a hero and
         // three sections or more); a page that asks for no motion (data-motion="off") is not read.
-        const whole = await tab.eval('document.querySelectorAll("main > section, main > [role=region], main > article").length >= 4 && document.documentElement.dataset.motion !== "off"').catch(() => false);
+        const whole = await tab.eval('document.querySelectorAll("main > section, main > [role=region], main > article, main > [data-ar-track]:not(section):not(article) > section").length >= 4 && document.documentElement.dataset.motion !== "off"').catch(() => false);
         if (w >= 1000 && whole) {
           const B = await ctx.safe('motion big', () => bigMoments({ eval: (x, ms) => tab.eval(x, ms), send: (m, p, ms) => tab.send(m, p, ms) }, { max: 4, keep: 6, enough: Math.max(CHANGE_MIN, 0.5) }));
           if (B) {

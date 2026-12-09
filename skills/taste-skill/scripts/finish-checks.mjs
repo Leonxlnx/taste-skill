@@ -50,7 +50,7 @@ export const splitFamily = (id) => SPLIT_ID.test(String(id || '').toLowerCase())
 export function finishLib(N) {
   if (window.__fl) return 1;
   const MOCK = '[data-ui], .ui, [class^="ui-"], [class*=" ui-"], .app-frame, [data-app], [data-window], .window, [data-product], [data-m-loop], [data-ui-loop], .device, [data-device], .d-win, .d-card, .phone, [class*="phone-"], [class*="-phone"]';
-  const SECTION = 'main > section, main > [role="region"], main > article, main > .section';
+  const SECTION = 'main > section, main > [role="region"], main > article, main > .section, main > [data-ar-track]:not(section):not(article) > section';
   const LOGO = '[data-logo], .logo, [class*="logo"], .brand, [class*="brand"], [data-mark], .mark, .nav__logo, .footer__mark, img, picture';
   const sel = (el) => {
     if (!el || !el.tagName) return '';

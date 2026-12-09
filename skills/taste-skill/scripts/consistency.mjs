@@ -2209,7 +2209,10 @@ function measure(opt) {
     const kids = [...list[0].children].filter((e) => okChild(e) && notChrome(e) && e.getBoundingClientRect().height > 40);
     if (kids.length >= 2) { notes.push('a single wrapper <' + list[0].tagName.toLowerCase() + '> was unwrapped to find sections'); list = kids; } else break;
   }
-  list = list.flatMap(el => liftWrapper(el) ? [...el.children] : [el]);
+  // an architecture's wrapper (lib/composed.mjs AR_WRAPPER: main > div[data-ar-track]) is transparent: its sections
+  // are the page's sections (one h2 each); its other children (the day's bar, a held ground) are the track's own
+  const arWrapper = (el) => el.matches('main > [data-ar-track]:not(section):not(article)') && [...el.children].some((k) => TU(k) === 'SECTION' && okChild(k));
+  list = list.flatMap(el => liftWrapper(el) ? [...el.children] : arWrapper(el) ? [...el.children].filter((k) => TU(k) === 'SECTION' && okChild(k)) : [el]);
   for (const f of document.querySelectorAll('footer')) {
     if (!visible(f) || f.parentElement.closest('footer') || (header && header.contains(f))) continue;
     if (list.some((s) => s === f || s.contains(f) || f.contains(s))) continue;
@@ -3138,6 +3141,7 @@ function measure(opt) {
     const oOff = [];
     for (const el of allEls) {
       if (!visible(el) || el.closest('[data-moment="marquee-row"]') || el.matches('[data-part="logo-row"] .stock-mask') || el.closest(KIT_PAN)) continue;   // the kit's running row clips its track on purpose
+      if (el.closest('[data-ar-track]')) continue;   // the dealt architecture's own row (sideways-chapter): carried by the page scroll, a stack under 768px and reduced motion
       const s = cs(el), extra = el.scrollWidth - el.clientWidth;
       if (extra <= 2) continue;
       if (/auto|scroll/.test(s.overflowX)) {

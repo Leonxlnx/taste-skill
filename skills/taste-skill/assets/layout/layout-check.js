@@ -154,6 +154,8 @@ window.lyRules = (() => {
     if (section.matches('.mo-cl__under') && section.parentElement?.matches('[data-moment="closing-lift"].is-live') &&
         section.previousElementSibling?.matches('.mo-cl__sheet') && getComputedStyle(section).position === 'sticky') return true;
     if (section.matches('[data-big-scene],[data-scene]:not([data-scene=practical]),.sc') || section.querySelector('[data-big-scene],[data-scene]:not([data-scene=practical])')) return true;
+    // the dealt architecture's track (or a section of its wrapper) holds its screens by itself, no data-scene needed
+    if (section.closest('[data-ar-track]') || section.querySelector('[data-ar-track]')) return true;
     return [section,...section.querySelectorAll('[data-moment]')].filter(m=>m.matches('[data-moment]')).some(m=>
       [m,...m.querySelectorAll('*')].some(e=>getComputedStyle(e).position==='sticky' && e.getBoundingClientRect().height>0));
   }
@@ -269,7 +271,7 @@ window.lyRules = (() => {
     }
   }
   function page(kindOverride='') {
-    const secs = [...document.querySelectorAll('main > section,main > .section')].filter(e => e.getBoundingClientRect().height);
+    const secs = [...document.querySelectorAll('main > section,main > .section,main > [data-ar-track]:not(section):not(article) > section')].filter(e => e.getBoundingClientRect().height);
     const out = [], ownSections = secs.filter(s => s.matches(own));
     const add = (rule, where, detail, sev = 'FAIL') => out.push({rule, where, detail, sev});
     if (secs.length && ownSections.length < (secs.length >= 6 ? 2 : 1)) add('own-count','page',secs.length + ' sections include ' + ownSections.length + ' own sections','WARN');
@@ -648,7 +650,7 @@ window.lyCheck = function lyCheck(opts = {}) {
   const navH = navEl && (navPos === 'sticky' || navPos === 'fixed') ? navEl.getBoundingClientRect().height : 0;
   // one screen is the whole viewport: the header is fixed over the top of every section (system.css)
   const screen = navPos === 'fixed' ? vh : Math.min(vh - navH, 1200);
-  const secs = [...document.querySelectorAll('main > section, main > div.section')].filter(shown);
+  const secs = [...document.querySelectorAll('main > section, main > div.section, main > [data-ar-track]:not(section):not(article) > section')].filter(shown);
   // a picture's own frame (role=img, a figure) is content too, so a framed visual counts at its full size
   const INK = 'h1, h2, h3, h4, p, li, dt, dd, blockquote, img, video, canvas, svg, .btn, .card, .frame, .panel, .tile, .hero__media, .hero__art, .hero__stage, .hero__window, .ly-piece, hr, .ly-rule, table, figure, [role="img"]';
   const doc = r => ({ top: r.top + sy, bottom: r.bottom + sy, left: r.left, right: r.right });
@@ -797,14 +799,14 @@ window.lyFinish = async function lyFinish(opts = {}) {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const go = async (y, ms) => { scrollTo(0, Math.max(0, y)); await wait(ms); };
   const pct = x => Math.round(100 * x) + '%';
-  const secs = [...document.querySelectorAll('main > section, main > div.section')].filter(s => { const c = getComputedStyle(s); return c.display !== 'none' && s.getBoundingClientRect().height > 40; });
+  const secs = [...document.querySelectorAll('main > section, main > div.section, main > [data-ar-track]:not(section):not(article) > section')].filter(s => { const c = getComputedStyle(s); return c.display !== 'none' && s.getBoundingClientRect().height > 40; });
   const secName = s => {
     if (!s) return 'page';
     if (s.id) return 'section#' + s.id;
     const cls = typeof s.className === 'string' && s.className.trim() ? '.' + s.className.trim().split(/\s+/).slice(0, 2).join('.') : '';
     return `section${cls} (section ${secs.indexOf(s) + 1})`;
   };
-  const secOf = el => el.closest('main > section, main > div.section');
+  const secOf = el => el.closest('main > section, main > div.section, main > [data-ar-track]:not(section):not(article) > section');
   const opaque = el => { for (let e = el; e && e !== document.documentElement; e = e.parentElement) if (parseFloat(getComputedStyle(e).opacity) < 0.05) return false; return true; };
   const ownText = e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
   const INK = 'h1, h2, h3, h4, h5, h6, p, li, dt, dd, blockquote, figcaption, img, video, canvas, svg, iframe, button, input, select, textarea, .btn, .card, .frame, .panel, .tile, table, hr, [role="img"]';

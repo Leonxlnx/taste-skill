@@ -198,7 +198,7 @@ export function storyProbe() {
   const lead = hero ? hero.querySelector('h1 ~ p, .hero__lead, .t-lead, p') : null;
   const bg = (el) => { const c = getComputedStyle(el).backgroundColor; return /rgba\(.*,\s*0\)$|transparent/.test(c) ? 'page' : c; };
   const ground = (el) => { const m = (el.className || '').toString().match(/\bground-(surface|inverse|brand)\b/); return m ? m[0] : bg(el); };
-  const sections = [...main.querySelectorAll(':scope > section, :scope > .section')].map((s) => {
+  const sections = [...main.querySelectorAll(':scope > section, :scope > .section, :scope > [data-ar-track]:not(section):not(article) > section')].map((s) => {
     const h2 = s.querySelector('h2');
     return { id: s.id || '', sel: sel(s), hero: s === hero, action: txt(s.querySelector('.btn--primary, [type="submit"], a.btn')), h2: h2 ? txt(h2) : '', text: txt(s).slice(0, 6000), ground: ground(s), chapter: s.getAttribute('data-chapter') || '' };
   });
