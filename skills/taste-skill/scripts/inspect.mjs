@@ -863,7 +863,7 @@ async function filmMoments(B, url, tmp) {
   for (const [i, st] of found.stages.slice(0, 5).entries()) {
     const f = await filmStage(tab, st, { vw: found.vw, vh: found.vh, full: 1 / 3 });
     const files = f.frames.map((fr, k) => { if (!fr.jpeg) return null; const p = path.join(tmp, `f${i + 1}-${k}.jpg`); writeFile(p, Buffer.from(fr.jpeg, 'base64')); return p; }).filter(Boolean);
-    stages.push({ id: 'F' + (i + 1), sel: st.sel, y0: st.y0, y1: st.y1, screens: st.screens, area: st.area, share: f.share, files });
+    stages.push({ id: 'F' + (i + 1), sel: st.sel, y0: st.y0, y1: st.y1, screens: st.screens, area: st.area, share: f.share, files, cut: await stageCut(ev, st) });
   }
   // the other scroll parts: each as it crosses the screen, from its top at the lower edge to its bottom at the upper
   await ev('(' + stageLib.toString() + ')()');
@@ -879,6 +879,34 @@ async function filmMoments(B, url, tmp) {
     parts.push({ id: 'P' + (parts.length + 1), sel: p.sel, y0: p.y0, y1: p.y1, files });
   }
   return { stages, parts };
+}
+// text a pinned stage holds under the top edge of the screen or under the fixed nav (r18 Osteria: the clock heading and
+// "Doors open at 18:00" half under the nav in the pinned strip): six points across the hold, each text line of the stage
+// whose top sits above the nav's lower edge (or the screen's top) while its bottom is below it
+async function stageCut(ev, st) {
+  const cut = new Map();
+  await ev('(' + stageLib.toString() + ')()');
+  for (let k = 0; k < FRAMES; k++) {
+    await ev(`window.__stage.jump(${Math.round(st.y0 + ((st.y1 - st.y0) * k) / (FRAMES - 1))}, 380)`);
+    const got = await ev(`(() => {
+      const stage = document.querySelector(${JSON.stringify(st.sel)}); if (!stage) return [];
+      let top = 0;
+      for (const n of document.querySelectorAll('body > header, header.nav, [role=banner], body > nav, .nav')) {
+        const c = getComputedStyle(n), r = n.getBoundingClientRect();
+        if ((c.position === 'fixed' || c.position === 'sticky') && r.top <= 1 && r.bottom > 0 && r.bottom < innerHeight * 0.3 && c.visibility !== 'hidden' && parseFloat(c.opacity) > 0.1 && !stage.contains(n)) top = Math.max(top, r.bottom);
+      }
+      const out = [];
+      for (const el of stage.querySelectorAll('h1, h2, h3, h4, p, li, figcaption, time, .h-display, .h-statement, [class*="clock"], [class*="time"]')) {
+        if (!(el.innerText || '').trim() || el.closest('[aria-hidden="true"]')) continue;
+        const c = getComputedStyle(el); if (c.visibility === 'hidden' || parseFloat(c.opacity) < 0.3) continue;
+        const r = el.getBoundingClientRect(); if (r.width < 8 || r.height < 8 || r.right < 0 || r.left > innerWidth) continue;
+        if (r.top < top - 2 && r.bottom > top + 4) out.push({ text: el.innerText.trim().replace(/\\s+/g, ' ').slice(0, 50), tag: el.tagName.toLowerCase(), by: Math.round(top - r.top), under: top ? 'the nav' : 'the top edge' });
+      }
+      return out;
+    })()`);
+    for (const x of got || []) if (!cut.has(x.text) || cut.get(x.text).by < x.by) cut.set(x.text, Object.assign(x, { at: k }));
+  }
+  return [...cut.values()].slice(0, 6);
 }
 async function drawFilm(B, film, out, tmp, page) {
   if (!film.stages.length && !film.parts.length) return;
@@ -1021,6 +1049,7 @@ function writeNotes(views, o) {
     else {
       L.push('Open ' + q + 'moments-1440.jpg' + q + ': six frames in scroll order across each part. Look at the move, not at one still: does half the screen change, do the frames differ from each other, is every frame a finished composition with whole words?', '');
       for (const s of f.stages) L.push('- ' + s.id + ': ' + q + s.sel + q + ' is held for ' + s.screens + ' screen' + (s.screens === 1 ? '' : 's') + ' of scroll (from ' + s.y0 + ' to ' + s.y1 + 'px); ' + pc(s.share) + ' of the screen changes inside it' + (s.share >= CHANGE_MIN ? '.' : ' (' + pc(CHANGE_MIN) + ' at least for a big moment' + (s.area < CHANGE_MIN ? '; the stage covers ' + pc(s.area) + ' of the screen' : '') + ').'));
+      for (const s of f.stages) for (const c of s.cut || []) L.push('- ' + s.id + ' cut: the ' + c.tag + ' "' + c.text + '" sits ' + c.by + 'px under ' + c.under + ' at frame ' + (c.at + 1) + ' of the hold: give the stage the nav\'s height on top (' + q + '--ar-top' + q + ' / ' + q + '--nav' + q + ') or start the words lower.');
       for (const p of f.parts) L.push('- ' + p.id + ': ' + q + p.sel + q + ', as it crosses the screen (from ' + p.y0 + ' to ' + p.y1 + 'px).');
       if (!f.stages.some((s) => s.share >= CHANGE_MIN)) L.push('', 'No big moment: no stage is held for a screen of scroll or more while ' + pc(CHANGE_MIN) + ' of the screen changes inside it. Build the big moment the plan dealt, as dealt; the motion-big check of the gate FAILs the page without one.');
       L.push('');

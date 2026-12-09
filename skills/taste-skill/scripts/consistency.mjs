@@ -5028,12 +5028,17 @@ function lib(itemContext) {
   }
 
   // what the element looks like: a box (fill, border, shadow, picture, effect) or media
+  // what an element sits on: the first ancestor that paints. A scene on the live ground (assets/scene/scene.js: html.
+  // scn-ground, the section transparent) sits on its own settled ground, --sc-g, not on the body's colour of the moment
+  // (gate-38: a white button on an olive scene read as part of the white page ground at the top, and cta missed it)
+  const liveGround = () => document.documentElement.classList.contains('scn-ground');
   function backdrop(el) {
     for (let a = el.parentElement; a; a = a.parentElement) {
       const c = CS(a);
       if (c.backgroundImage && c.backgroundImage !== 'none') return null;
       const bg = rgba(c.backgroundColor);
       if (bg.a >= 0.5) return bg;
+      if (a.tagName === 'SECTION' && a.hasAttribute('data-scene') && liveGround()) { const g = (a.style.getPropertyValue('--sc-g') || '').trim(); if (g) { const v = rgba(g); if (v.a >= 0.5) return v; } }
     }
     return { r: 255, g: 255, b: 255, a: 1 };
   }
@@ -6833,7 +6838,7 @@ function lib(itemContext) {
     const vw = vwNow(), vh = innerHeight;
     // the title-page hero holds the page's navigation in the first screen (heroes-c.css; the masthead stands under the page's bar)
     const heroNavEl = stop === 0 ? document.querySelector('main > .hero.hero--title-page :is(nav, .hero__nav, .hero__contents)') : null;
-    const out = { heroNav: !!(heroNavEl && heroNavEl.querySelectorAll('a[href]').length >= 3), stop, scrollY: Math.round(scrollY), vw, vh, maxScroll: Math.max(0, Math.round(document.scrollingElement.scrollHeight - vh)), docWidth: document.documentElement.scrollWidth, findings: [], grid: [], buttons: [], contrast: [], sections: [], pairs: [], nav: null, navSig: null, grounds: [], photos: [], credits: [], fakes: [], centred: [], ink: [], body: [], visuals: [], errors: [] };
+    const out = { heroNav: !!(heroNavEl && heroNavEl.querySelectorAll('a[href]').length >= 3), stop, scrollY: Math.round(scrollY), vw, vh, maxScroll: Math.max(0, Math.round(document.scrollingElement.scrollHeight - vh)), docWidth: document.documentElement.scrollWidth, findings: [], grid: [], buttons: [], contrast: [], sections: [], pairs: [], nav: null, navSig: null, grounds: [], photos: [], credits: [], fakes: [], centred: [], ink: [], body: [], small: [], visuals: [], errors: [] };
     let view = [];
     for (const el of document.body.querySelectorAll('*')) {
       if (SKIP.has(el.tagName) || isSvgPart(el)) continue;
@@ -6876,6 +6881,10 @@ function lib(itemContext) {
     run('fakes', () => collectFakes(view, out, vw, vh));
     run('centre', () => checkCentre(view, first, out, vw));
     run('ink', () => inkCands(full, out, vw, vh));
+    run('readable-size', () => sizeCands(full, out, vw, vh));
+    // ground-mix: a hand-over between two scene grounds (assets/scene/scene.js) whose live ink drops under 3:1 on the
+    // way (the ink changes where both inks read equally; with a weak ink pair the middle reads at neither)
+    run('ground-mix', () => { if (stop === 0 && window.tasteScene && typeof window.tasteScene.handovers === 'function') for (const h of window.tasteScene.handovers()) if (h.worst < 3) add(out, 'ground-mix', 'FAIL', document.getElementById(h.to) || document.querySelector('[data-ground]'), `the ground hand-over from ${h.from} to ${h.to} passes a ground where the live ink reads ${h.worst}:1 at ${Math.round(h.at * 100)}% of the mix (needs 3:1): the two inks (--sc-on-light, --sc-on-dark) are too close to each other`, []); });
     run('visuals', () => { out.visuals = visualCands(view, vw, vh); });
     run('fades', () => { out.fades = fadeCands(view, vw, vh); });
     return out;
@@ -8344,6 +8353,9 @@ function lib(itemContext) {
       if (!ls.length) continue;
       // words of the kit's big scene caught mid-fade (the scene's own scroll motion) are read at a later stop, at rest
       if (inKitScene(el) && effOpacity(el) < 0.98) continue;
+      // words on the live ground while two scene grounds mix (html[data-ground-mix], scene.js): read at a later stop, on
+      // a settled ground; the hand-over itself is ground-mix's (the worst point of the mix at 3:1)
+      if (document.documentElement.hasAttribute('data-ground-mix') && el.closest('section[data-scene]:not([data-tone], [data-own-ground], .ground-inverse, .ground-brand, .sc-over)')) continue;
       ink.seen.add(el);
       let bg = null;
       for (const L of ls) { const u = under((L.left + L.right) / 2, (L.top + L.bottom) / 2, el); if (u.kind !== 'solid') { bg = null; break; } if (!bg) bg = u.col; }
@@ -8361,6 +8373,26 @@ function lib(itemContext) {
       if (body && !large) out.body.push({ fs: Math.round(fs * 10) / 10, id: idOf(el), sel: sel(el), text: label(el), rect: R(ls[0]), words });
       if (k + 0.005 >= need) continue;
       out.ink.push({ id: idOf(el), sel: sel(el), text: label(el), k: Math.round(k * 100) / 100, need, body, drawn, fs: Math.round(fs), col: hex(fg), bg: hex(bg), rects: ls.map(R) });
+    }
+  }
+
+  // readable-size (gate-38, at 1440): visible text set too small to read. Running text (a paragraph, an item or an
+  // answer of 12 words or more) under 16px; a label, caption, table cell, nav link or note under 12px. The footer, legal
+  // lines, drawn mocks (their own rules: diagram-dense, mockup-words) and hidden or faded text are left out
+  const sizeSeen = new WeakSet();
+  function sizeCands(view, out, vw, vh) {
+    if (vw < 1400) return;
+    for (const [el, r] of view) {
+      if (!ownText(el) || sizeSeen.has(el) || r.top < 0 || r.bottom > vh || r.width < 4 || r.height < 4) continue;
+      if (el.closest('footer, [aria-hidden="true"], input, textarea, select, option, noscript, .sr-only, .visually-hidden, [hidden], dialog:not([open])') || inMarquee(el)) continue;
+      const c = CS(el); if (c.visibility === 'hidden' || effOpacity(el) < 0.5) continue;
+      sizeSeen.add(el);
+      if (inDrawn(el) || el.closest(FRAG)) continue;
+      const fs = parseFloat(c.fontSize) || 16, txt = full(el);
+      if (/©|\(c\)\s*\d{4}|all rights reserved|privacy|imprint|impressum|cookie|terms of|photo(graph)?s? (by|from)|credits?/i.test(txt)) continue;
+      const blk = el.closest('p, li, dd, blockquote, td') || blockOf(el);
+      const body = !el.closest(HEADS + ', figcaption, small, label, nav, header, dt, th, button, ' + INTER) && full(blk).split(' ').length >= 12 && txt.split(' ').length >= 4;
+      if (body ? fs < 15.75 : fs < 11.75) out.small.push({ kind: body ? 'body' : 'label', fs: Math.round(fs * 10) / 10, id: idOf(el), sel: sel(el), text: label(el), rect: R(r) });
     }
   }
 
@@ -9522,7 +9554,32 @@ function lib(itemContext) {
     return { sig: parts.join('#'), r: R(r) };
   }
 
-  window.__cc = { measure, phoneLook, arrive, probe, findHeld, holdPass, revealList, scrollTimelines, noVisual, seam, sectionsList, insideMoving, insideScene, inScreenGround, momentOf, placeOf, rectOf, scrollTo: scrollToY, prescroll, hideText, navCollapse, closedAnchors, fontLoad,
+  // hero-subject (gate-38): what of the subject the first screen shows, a picture, a film or a 3D piece. Counted: a loaded
+  // <img>, a <video>, a <canvas> outside an effect ground ([data-fx], .ground), an element painted with a raster
+  // url() background (no-repeat or cover/contain), and a drawing marked as one (svg role="img" or with a <title>), at
+  // 5% of the screen or more and 120px a side (80px on a phone), seen at 30% opacity or more. Not counted: logos, icons,
+  // the nav, the grounds kit's light and shadow (a window patch is no subject), type
+  function heroSubject() {
+    const vw = innerWidth, vh = innerHeight, min = vw < 600 ? 80 : 120, found = [];
+    const vis = (r) => { const w = Math.min(vw, r.right) - Math.max(0, r.left), h = Math.min(vh, r.bottom) - Math.max(0, r.top); return w > 0 && h > 0 ? { w, h, a: w * h } : null; };
+    for (const el of document.body.querySelectorAll('img, video, canvas, svg, div, figure, section, span, a, picture, li')) {
+      const r = el.getBoundingClientRect(); if (r.width < min || r.height < min || r.top >= vh || r.bottom <= 0) continue;
+      const v = vis(r); if (!v || v.w < min || v.h < min || v.a < vw * vh * 0.05) continue;
+      if (el.closest('nav, header .logo, [class*="logo"], footer, [aria-hidden="true"]:not(img, video, canvas, picture)') && !el.closest('[data-big]')) { if (!/^(IMG|VIDEO|CANVAS)$/.test(el.tagName) || el.closest('nav, footer, [class*="logo"]')) continue; }
+      const t = el.tagName; let kind = '';
+      if (t === 'IMG') { if (el.complete && el.naturalWidth > 0) kind = 'picture'; }
+      else if (t === 'VIDEO') kind = 'film';
+      else if (t === 'CANVAS') { if (!el.closest('[data-fx], .ground') || el.closest('[data-big]')) kind = '3D or drawn canvas'; }
+      else if (t === 'svg' || t === 'SVG') { if ((el.getAttribute('role') === 'img' || el.querySelector(':scope > title')) && !el.closest('.ground, [data-fx]')) kind = 'drawing'; }
+      else { const c = CS(el), bi = c.backgroundImage || ''; if (/url\(/.test(bi) && !/\.svg/i.test(bi) && (/no-repeat/.test(c.backgroundRepeat) || /cover|contain/.test(c.backgroundSize))) kind = 'picture'; }
+      if (!kind || effOpacity(el) < 0.3 || CS(el).visibility === 'hidden') continue;
+      found.push({ kind, sel: sel(el), share: Math.round(v.a / (vw * vh) * 100) });
+    }
+    found.sort((a, b) => b.share - a.share);
+    const h1 = document.querySelector('main h1, h1');
+    return { vw, vh, found: found.slice(0, 3), h1: h1 ? { id: idOf(h1), sel: sel(h1), text: label(h1) } : null };
+  }
+  window.__cc = { heroSubject, measure, phoneLook, arrive, probe, findHeld, holdPass, revealList, scrollTimelines, noVisual, seam, sectionsList, insideMoving, insideScene, inScreenGround, momentOf, placeOf, rectOf, scrollTo: scrollToY, prescroll, hideText, navCollapse, closedAnchors, fontLoad,
     pageInfo, hiddenCands, isShownNow, hoverCands, hoverBox, hoverSig, hoverXf, loopCands, pauseFor, viewRect, formsList, trySubmit, audit, ioReveals, moreChecks, hoverKinds, lookSig,
     picsReady, heroFill, seams, extras, glInfo, glHosts, hideVis, stripHost, canvasArea, ghostPics, moverAt, motionNow, imgDone: (list) => list.map((id) => { const e = els.get(id); return !!(e && e.complete && e.naturalWidth); }) };
   return true;
@@ -9755,6 +9812,9 @@ const FIX = {
   'empty-band': 'close the strip where it starts: the section above ends on its content (a split column that ends short: stretch it or move content into it) and both keep the kit padding (no padding, height or min-height of their own); never take a picture out to shorten it, which no-visual and half-empty then FAIL',
   nav: 'make the nav one bar from the content\'s left edge to its right edge, with every link and action inside it',
   'nav-covers': 'make the fixed nav one opaque band across the whole screen, or let it scroll away with the page',
+  'readable-size': 'set running text at 17px or more and labels, captions and table text at 13px or more at 1440',
+  'hero-subject': 'show the subject in the first screen: a photograph of the dish, the room or the piece, a film, or the 3D piece',
+  'ground-mix': 'set --sc-on-light near black and --sc-on-dark near white (the two inks of the scene layer), or give one of the two scenes a fixed data-tone (it then keeps its own ground, a cut)',
   'nav-family': 'keep one nav on every screen: the same bar, fill, links and type',
   'nav-labels': 'give each link a destination its label predicts',
   'link-styles': 'give text links one look wherever they sit: one underline, one weight',
@@ -10696,7 +10756,7 @@ function groupSame(F) {
   }
   for (const g of firsts.values()) if (g.more.length) g.f.msg += ` (and ${g.more.length} more like it: ${g.more.slice(0, 4).map((x) => (x.text ? `"${x.text.slice(0, 24)}"` : x.sel.split(' > ').pop())).join(', ')}${g.more.length > 4 ? ', ...' : ''})`;
 }
-const ORDER = ['assets', 'builder-words', 'footer-thin', 'heading-pair', 'shader-lint', 'gl-fallback', 'empty-visual', 'hero-fill', 'flush', 'placeholder', 'sample-label', 'caption', 'credit-wall', 'nav', 'nav-covers', 'spill', 'off-viewport', 'fold-card', 'hover-spill', 'overlap-text', 'row-gap', 'cut-text', 'fold-cut', 'marquee', 'scroll-linked', 'scroll-reveal', 'pinned', 'loop-pause', 'reduced-motion', 'webgl', 'no-visual', 'text-only', 'card-visual', 'hidden-visual', 'card-family', 'card-layout', 'nesting', 'effect-repeat', 'ui-fit', 'ui-centre', 'dark-ground', 'button-styles', 'button-shape', 'same-action', 'button-picture', 'cta', 'pricing-tiers', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'heading-scale', 'stagger', 'top-stagger', 'off-grid', 'col-edge', 'right-edge', 'centre-axis', 'tilt', 'contrast', 'text-contrast', 'body-size', 'busy-ground', 'section-gaps', 'proximity', 'hole', 'links', 'forms', 'photo-upscale', 'photo-stretch', 'photo-tall', 'photo-crop', 'photo-sharp', 'photo-set', 'photo-credit', 'nav-family', 'nav-labels', 'link-styles', 'heading-align', 'label-centre', 'fake-button', 'stranded-action', 'orphan', 'unit-break', 'tab-wrap', 'effects-fit', 'fade-cut', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'button-contrast', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object', 'font-load'];
+const ORDER = ['assets', 'builder-words', 'footer-thin', 'heading-pair', 'shader-lint', 'gl-fallback', 'empty-visual', 'hero-fill', 'hero-subject', 'flush', 'placeholder', 'sample-label', 'caption', 'credit-wall', 'nav', 'nav-covers', 'spill', 'off-viewport', 'fold-card', 'hover-spill', 'overlap-text', 'row-gap', 'cut-text', 'fold-cut', 'marquee', 'scroll-linked', 'scroll-reveal', 'pinned', 'loop-pause', 'reduced-motion', 'webgl', 'no-visual', 'text-only', 'card-visual', 'hidden-visual', 'card-family', 'card-layout', 'nesting', 'effect-repeat', 'ui-fit', 'ui-centre', 'dark-ground', 'button-styles', 'button-shape', 'same-action', 'button-picture', 'cta', 'pricing-tiers', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'heading-scale', 'stagger', 'top-stagger', 'off-grid', 'col-edge', 'right-edge', 'centre-axis', 'tilt', 'contrast', 'text-contrast', 'ground-mix', 'body-size', 'readable-size', 'busy-ground', 'section-gaps', 'proximity', 'hole', 'links', 'forms', 'photo-upscale', 'photo-stretch', 'photo-tall', 'photo-crop', 'photo-sharp', 'photo-set', 'photo-credit', 'nav-family', 'nav-labels', 'link-styles', 'heading-align', 'label-centre', 'fake-button', 'stranded-action', 'orphan', 'unit-break', 'tab-wrap', 'effects-fit', 'fade-cut', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'button-contrast', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object', 'font-load'];
 ORDER.push('half-empty','view-thin','picture-sparse','headline-narrow','accent-wide','arrow-links','rule-heavy');
 ORDER.push('flat-drawing','no-shadow','one-weight','small-in-frame','opaque-borders','no-scale-contrast','use-unstyled');
 ORDER.splice(ORDER.indexOf('reduced-motion') + 1, 0, 'hidden-content');
@@ -10731,7 +10791,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
   const tab = await Tab.open(cdp, { width, height, mobile, net: first });
   await tab.send('Page.bringToFront').catch(() => {});
   const F = [], shots = [], stopY = [], grid = [], buttons = new Map(), screenLooks = [], pairs = new Map(), navs = [], errors = [], linked = [];
-  const navSigs = [], grades = [], fakes = [], credits = new Map(), later = [], centred = [], inks = [], bodies = [];
+  const navSigs = [], grades = [], fakes = [], credits = new Map(), later = [], centred = [], inks = [], bodies = [], smalls = [];
   let glMax = { n: 0, stop: null, items: [] }, glAsked = 0; // the screen with the most live WebGL contexts
   const fxObs = []; // every effect ground seen, with how flat it read
   const btnSeen = new Set(); // buttons already read against their ground (button-contrast)
@@ -10937,12 +10997,21 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       vw = m.vw; vh = m.vh; docWidth = Math.max(docWidth, m.docWidth); stopY[k] = m.scrollY; stops = k + 1;
       if (k === 0) secCount = m.sections.length;
       if (k === 0) heroNav = !!m.heroNav;
+      // hero-subject: a place's or goods' first screen shows the subject (a picture, a film, a 3D piece), not only a
+      // ground with a light patch or type (r18 Osteria: a grey field with a window shadow sold nothing)
+      if (k === 0 && /^(place|product)$/.test(TYPE)) {
+        const hs = await safe('hero-subject', () => tab.eval('window.__cc.heroSubject()'));
+        if (hs && !hs.found.length) F.push({ check: 'hero-subject', sev: 'FAIL', id: hs.h1 ? hs.h1.id : 0, sel: hs.h1 ? hs.h1.sel : '(the first screen)', text: hs.h1 ? hs.h1.text : '', stop: 0, rects: [],
+          msg: `the first screen at ${width}px shows no picture, film or 3D piece of the subject (a ${TYPE} page): only type and the ground${hs.vw < 600 ? ' (on a phone the hero picture has to stay in the first screen)' : ''}`,
+          fix: 'show the subject in the first screen: a photograph of the dish, the room or the piece, a film, or the 3D piece; a light-and-shadow or type-only hero only with a picture of the subject beside it' });
+      }
       shots[k] = await tab.shot();
       if (keepStops) writeFile(join(outDir, `${width}-stop-${String(k).padStart(2, '0')}.jpg`), Buffer.from(shots[k], 'base64'));
       takePage(errors, m.errors, `stop ${k}: `);
       for (const f of m.findings) F.push(Object.assign(f, { stop: k }));
       for (const x of m.ink) inks.push(Object.assign(x, { stop: k }));
       for (const x of m.body) bodies.push(Object.assign(x, { stop: k }));
+      for (const x of m.small || []) smalls.push(Object.assign(x, { stop: k }));
       { const gl = (await tab.eval('window.__ccgl ? window.__ccgl.now() : []').catch(() => [])) || []; if (gl.length > glMax.n) glMax = { n: gl.length, stop: k, items: gl }; }
       for (const g of m.grid) grid.push(Object.assign(g, { stop: k }));
       for (const c of m.centred) if (!centred.some((x) => x.id === c.id)) centred.push(Object.assign(c, { stop: k }));
@@ -11207,6 +11276,13 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
         F.push({ check: 'text-contrast', sev: x.drawn ? 'WARN' : 'FAIL', id: x.id, sel: x.sel, text: x.text, stop: x.stop, rects: list.filter((y) => y.stop === x.stop).slice(0, 6).flatMap((y) => y.rects.slice(0, 1)),
           msg: `${what} in ${x.col} on ${x.bg} reads ${x.k}:1 (needs ${x.need}:1)${list.length > 1 ? `; ${list.length} like it, like ${list.slice(1, 4).map((y) => `"${y.text.slice(0, 22)}"`).join(', ')}` : ''}` });
       }
+      // readable-size (at 1440): running text under 16px, labels, captions and table text under 12px, a few named
+      { const sb = smalls.filter((x) => x.kind === 'body'), sl = smalls.filter((x) => x.kind === 'label');
+        if (smalls.length) {
+          const x = [...smalls].sort((a, b) => a.fs - b.fs)[0], sizes = (l) => [...new Set(l.map((y) => y.fs))].sort((a, b) => a - b).join(', ');
+          const parts = [sb.length ? `${sb.length} line${sb.length > 1 ? 's' : ''} of running text under 16px (${sizes(sb)}px)` : '', sl.length ? `${sl.length} label${sl.length > 1 ? 's' : ''}, caption${sl.length > 1 ? 's' : ''} or table text under 12px (${sizes(sl)}px)` : ''].filter(Boolean);
+          F.push({ check: 'readable-size', sev: 'WARN', id: x.id, sel: x.sel, text: x.text, stop: x.stop, rects: [x.rect], msg: `${parts.join('; ')} at ${vw}px, like ${[...new Set(smalls.sort((a, b) => a.fs - b.fs).map((y) => y.sel.split(' > ').slice(-2).join(' > ')))].slice(0, 4).join(', ')}` });
+        } }
       // body-size: running text people read at 16px or more
       const small = bodies.filter((x) => x.fs < 15.5);
       if (bodies.length >= 3 && small.length >= Math.max(3, bodies.length / 2)) {
@@ -11790,7 +11866,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     // a fault inside a scroll-linked animation is caught mid-way: a WARN (the animation is the FAIL, told on its own);
     // with --quick, the same for anything in a held section or a scroll scene, whose motion was not checked
     // (what does not depend on where a moving part was caught keeps its severity: sizes, words, links, pictures, loops)
-    const told = new Set(['placeholder', 'sample-label', 'caption', 'effect-repeat', 'card-layout', 'nesting', 'pricing-tiers', 'col-edge', 'text-contrast', 'body-size', 'text-only', 'scroll-linked', 'scroll-reveal', 'pinned', 'no-visual', 'assets', 'heading-scale', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'nav-labels', 'links', 'forms', 'font-load', 'cta', 'photo-upscale', 'photo-stretch', 'photo-tall', 'photo-crop', 'photo-sharp', 'photo-set', 'photo-credit', 'button-picture', 'loop-pause', 'webgl', 'marquee', 'hole', 'card-visual', 'hidden-visual', 'card-family', 'link-styles', 'heading-align', 'hero-fill', 'shader-lint', 'gl-fallback', 'credit-wall', 'unit-break', 'tab-wrap', 'flush', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object']);
+    const told = new Set(['placeholder', 'sample-label', 'caption', 'hero-subject', 'ground-mix', 'readable-size', 'effect-repeat', 'card-layout', 'nesting', 'pricing-tiers', 'col-edge', 'text-contrast', 'body-size', 'text-only', 'scroll-linked', 'scroll-reveal', 'pinned', 'no-visual', 'assets', 'heading-scale', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'nav-labels', 'links', 'forms', 'font-load', 'cta', 'photo-upscale', 'photo-stretch', 'photo-tall', 'photo-crop', 'photo-sharp', 'photo-set', 'photo-credit', 'button-picture', 'loop-pause', 'webgl', 'marquee', 'hole', 'card-visual', 'hidden-visual', 'card-family', 'link-styles', 'heading-align', 'hero-fill', 'shader-lint', 'gl-fallback', 'credit-wall', 'unit-break', 'tab-wrap', 'flush', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object']);
     for (const M of MODULES) for (const c of M.checks) told.add(c.id);
     const ids = F.map((f) => (told.has(f.check) ? 0 : f.id || 0));
     const inside = (await safe('inside', () => tab.eval(`window.__cc.insideMoving(${JSON.stringify(ids)})`))) || [];

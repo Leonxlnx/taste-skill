@@ -1732,11 +1732,20 @@ html[data-action="ink"] :is(a, button, input, select, textarea, [role="button"])
   --accent: var(--ink); --accent-ink: var(--bg); --action: var(--ink); --action-ink: var(--bg);
 }
 
-/* A quiet brand band uses the palette's second field. The action hue stays on controls. */
+/* A quiet brand band is the brand hue deepened and calmed (oklch lightness at most .38, chroma at most .1), with the
+   inverse ink: a glaze green stays green, never the palette's near-black inverse (r18 Halde: every brand band on a
+   quiet page turned black). Without relative colours it falls back to the inverse field. The action hue stays on
+   controls. */
 html[data-action]:not([data-temper="lively"], [data-temper="loud"]) .ground-brand {
   --bg: var(--p-inv-bg); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted);
   --surface: var(--p-inv-surface); --card: var(--surface);
   --action: var(--ink); --action-ink: var(--bg);
+}
+@supports (color: oklch(from red l c h)) {
+  html[data-action]:not([data-temper="lively"], [data-temper="loud"]) .ground-brand {
+    --bg: oklch(from var(--p-accent) min(l, .38) min(c, .1) h);
+    --surface: oklch(from var(--p-accent) calc(min(l, .38) + .05) min(c, .1) h);
+  }
 }
 :root:not([data-temper="lively"], [data-temper="loud"]) .checks li::before { background: var(--ink); }
 :root:not([data-temper="lively"], [data-temper="loud"]) .chapter-nav a[aria-current="true"] { border-bottom-color: var(--ink); }

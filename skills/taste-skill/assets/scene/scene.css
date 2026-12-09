@@ -48,6 +48,10 @@ html:not(.scn-js) section[data-scene][data-tone="dark"][data-ground] { backgroun
 html.scn-ground section[data-scene] { --bg: var(--ground); }
 html.scn-ground section[data-scene]:is(.sc-over, [data-own-ground]), html.scn-on section[data-scene][data-scrub="leave"] + section[data-scene] { --bg: var(--sc-g, var(--ground)); }
 html.scn-ground section[data-scene][data-own-ground] { background-color: var(--sc-g); }
+/* a fixed data-tone pins the ink, so the scene keeps its own ground (a cut at its edges): a mixing page ground would
+   pass under ink that cannot change. Leave data-tone off for a cross-fade: scene.js then changes the ink where the
+   ground's contrast with both inks is equal (r18 Tracewell: fixed-tone scenes on a mixing ground failed contrast) */
+html.scn-ground section[data-scene][data-tone][data-ground] { --bg: var(--sc-g, var(--ground)); background-color: var(--sc-g); }
 
 /* ------------------------------------------------------------ practical: the kit's module on the scene's ground
    A form, prices, questions or hours keep the section module (its padding, .wrap, panels and fields) but stand on the
