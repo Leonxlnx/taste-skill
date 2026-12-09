@@ -39,7 +39,9 @@
         "shift",
         "tilt",
         "start",
-        "clear"
+        "clear",
+        "views",
+        "centre"
       ],
       "weight": {
         "calls": "2-9",

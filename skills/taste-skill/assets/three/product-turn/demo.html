@@ -13,24 +13,67 @@
     --font-display: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; --font-text: 'Helvetica Neue', Arial, sans-serif;
     --display-weight: 500; --pad: clamp(20px, 4vw, 64px);
   }
-  .hero__text { grid-column: 1 / span 5; }
-  .hero .three { grid-column: 6 / span 7; height: min(86svh, 820px); }
+  /* The spine: one bottle pinned for four screens of travel and a fifth for the next section to slide over it.
+     Four beats; each caption's window (data-three-caption) is the rest of its view (views[].at in the options),
+     and each caption stands on the side the bottle leaves free (views[].shift). */
+  .spine { --three-track: 500svh; --three-caption-width: min(27rem, 36vw); }
+  .spine .bar { position: absolute; inset: 0 0 auto 0; }
+  .spine .three { position: absolute; inset: 0; }
+  .beat h1, .beat h2 { margin: 0; font: var(--display-weight) clamp(40px, 5.6vw, 92px)/0.96 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
+  .beat h2 { font-size: clamp(34px, 4.2vw, 68px); }
+  .beat p { margin: 24px 0 0; max-width: 30ch; font-size: clamp(18px, 1.4vw, 21px); color: var(--muted); }
+  .beat .btn { margin-top: 32px; }
+  /* the stack (touch, reduced motion, a narrow window, no script): each beat is its still and its words */
+  .spine:not(.three-pin) .three-stage { padding-top: 72px; }
+  .spine:not(.three-pin) .beat { padding: 0 var(--pad) 72px; }
+  .spine:not(.three-pin) .beat picture { display: block; margin: 0 calc(-1 * var(--pad)) 28px; }
+  .after { background: var(--surface); min-height: 100svh; align-content: center; }
+  .after--plain { background: var(--bg); min-height: 130svh; }
 </style>
 </head>
 <body>
-<header class="bar"><b>Oro Verde</b><a href="#grove">The grove</a><a href="#press">Pressing</a><a class="btn" href="#order">Order</a></header>
 <main>
-  <section class="hero">
-    <div class="hero__text">
-      <h1>One grove, one pressing</h1>
-      <p>Cold pressed in Puglia and bottled the week the olives come in.</p>
-      <a class="btn" href="#order">Order the new oil</a>
+  <section class="spine" data-three-track data-scene="object" data-big="product-turn">
+    <div class="three-stage">
+      <header class="bar"><b>Oro Verde</b><a href="#grove">The grove</a><a class="btn" href="#order">Order</a></header>
+      <div class="three" data-three="product-turn" data-three-poster="poster.webp"
+        data-three-opts='{"shape":"bottle","label":"Oro Verde","sub":"Extra virgin olive oil  500 ml","start":0,"idle":1,"drag":false,"views":[
+          {"at":0,"yaw":-24,"zoom":1,"look":0.5,"tilt":9,"shift":0.2},
+          {"at":0.3,"yaw":0,"zoom":2.3,"look":0.31,"tilt":4,"shift":-0.2},
+          {"at":0.52,"yaw":150,"zoom":2.1,"look":0.86,"tilt":20,"shift":0.2},
+          {"at":0.74,"yaw":336,"zoom":1,"look":0.5,"tilt":9,"shift":-0.22},
+          {"at":1,"yaw":350,"zoom":1,"look":0.5,"tilt":9,"shift":-0.22}]}'></div>
+      <div class="beat" data-three-caption="0 0.16">
+        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-1.webp"><img class="three-still" src="stills/beat-1.webp" width="1440" height="900" alt="A bottle of Oro Verde olive oil"></picture>
+        <h1>One grove, one pressing</h1>
+        <p>Cold pressed in Puglia and bottled the week the olives come in.</p>
+        <a class="btn" href="#order">Order the new oil</a>
+      </div>
+      <div class="beat" data-three-caption="0.24 0.4" data-three-side="right">
+        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-2.webp"><img class="three-still" src="stills/beat-2.webp" width="1440" height="900" loading="lazy" alt="The paper label, close"></picture>
+        <h2>Four hundred trees</h2>
+        <p>Every bottle comes from the same slope above the sea, and the label says which year.</p>
+      </div>
+      <div class="beat" data-three-caption="0.46 0.62">
+        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-3.webp"><img class="three-still" src="stills/beat-3.webp" width="1440" height="900" loading="lazy" alt="The shoulder and the cap from above"></picture>
+        <h2>Green glass, closed tight</h2>
+        <p>Light and air turn an oil flat. The glass keeps out the first, the cap the second.</p>
+      </div>
+      <div class="beat" id="order" data-three-caption="0.68 0.84" data-three-side="right">
+        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-4.webp"><img class="three-still" src="stills/beat-4.webp" width="1440" height="900" loading="lazy" alt="The whole bottle"></picture>
+        <h2>Half a litre, 24 euros</h2>
+        <p>Pressed in November, sent from the first week of December.</p>
+        <a class="btn" href="#order">Order a bottle</a>
+      </div>
     </div>
-    <div class="three" data-three="product-turn" data-three-opts='{"shape":"bottle","label":"Oro Verde","sub":"Extra virgin olive oil  500 ml","turn":0.45}' data-three-poster="poster.webp"></div>
   </section>
-  <section class="after" id="grove">
-    <h2>Four hundred trees on a slope above the sea</h2>
-    <p>The harvest starts in late October and ends when the last row is picked, about three weeks later.</p>
+  <section class="after" id="grove" data-three-cover>
+    <h2>The harvest takes three weeks</h2>
+    <p>It starts in late October and ends when the last row is picked.</p>
+  </section>
+  <section class="after after--plain" id="press">
+    <h2>Pressed within six hours</h2>
+    <p>The mill is at the foot of the slope, so the olives never wait overnight.</p>
   </section>
 </main>
 <script type="module">import { mountAll } from '../kit.js'; mountAll();</script>

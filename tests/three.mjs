@@ -32,6 +32,52 @@ assert(/maxDpr: 1\.5/.test(kit), 'kit.js: the pixel ratio cap is not 1.5');
 assert(/prefers-reduced-motion/.test(kit) && /IntersectionObserver/.test(kit), 'kit.js: reduced motion or the lazy start is missing');
 console.log(`ok - ${ids.length} pieces with piece.js, demo.html, poster.webp and a frame budget`);
 
+// the stage's CSS: pinned only under the class the runtime sets; the slide-over cover is never fully opaque
+const css = fs.readFileSync(path.join(KIT, 'kit.css'), 'utf8');
+assert(/\.three-pin > \.three-stage \{[^}]*position: sticky/.test(css), 'kit.css: the stage does not pin under .three-pin');
+assert(!/\[data-three-track\] > \.three-stage \{[^}]*sticky/.test(css), 'kit.css: the stage pins without .three-pin');
+assert(/\[data-three-cover\] \{[^}]*opacity: \.999/.test(css), 'kit.css: the slide-over cover is fully opaque (software GL blanks the canvas under it)');
+assert(/--three-p/.test(kit) && /onProgress/.test(kit) && /data-three-caption/.test(kit), 'kit.js: progress for the page or the captions are missing');
+
+// geometry helpers, in node: faces wound outwards, normals outwards, a tangent at right angles to the normal and
+// the same on both sides of the uv seam; keyed() rests at its keys
+{
+  const u = (f) => 'file:///' + path.join(KIT, f).replace(/\\/g, '/');
+  const THREE = await import(u('vendor/three.module.min.js'));
+  const K = await import(u('kit.js'));
+  const ctx = { THREE };
+  const check = (g, name, axisOf) => {
+    const P = g.attributes.position, N = g.attributes.normal, T = g.attributes.tangent, I = g.index;
+    assert(T && T.itemSize === 4, `${name}: no tangent attribute`);
+    const v = (A, i) => new THREE.Vector3().fromBufferAttribute(A, i);
+    let tris = 0;
+    for (let i = 0; i < I.count; i += 3) {
+      const [a, b, c] = [0, 1, 2].map((k) => I.getX(i + k));
+      const f = v(P, b).sub(v(P, a)).cross(v(P, c).sub(v(P, a)));
+      if (f.length() < 1e-12) continue;
+      tris++;
+      const n = v(N, a).add(v(N, b)).add(v(N, c));
+      assert(f.dot(n) > 0, `${name}: a face is wound against its normals (triangle ${i / 3})`);
+      const cen = v(P, a).add(v(P, b)).add(v(P, c)).divideScalar(3), out = cen.clone().sub(axisOf(cen));
+      if (out.length() > 1e-6) assert(n.dot(out) > -1e-6, `${name}: a normal points inwards (triangle ${i / 3})`);
+    }
+    for (let i = 0; i < P.count; i++) assert(Math.abs(v(N, i).dot(new THREE.Vector3(T.getX(i), T.getY(i), T.getZ(i)))) < 0.02, `${name}: tangent not at right angles to the normal (vertex ${i})`);
+    return tris;
+  };
+  const prof = [[0, 0], [3, 0], [3.5, 0.5], [3.5, 8], [2, 10], [0, 10]].map(([x, y]) => new THREE.Vector2(x, y));
+  const lg = K.lathe(ctx, prof, 48);
+  check(lg, 'lathe', (c) => new THREE.Vector3(0, c.y, 0));
+  const T = lg.attributes.tangent, last = 48 * prof.length;
+  for (let j = 0; j < prof.length; j++) for (const k of ['getX', 'getY', 'getZ']) assert(Math.abs(T[k](j) - T[k](last + j)) < 1e-6, 'lathe: the tangent differs across the uv seam');
+  const curve = new THREE.CatmullRomCurve3([[0, 0, 0], [1, 2, 0], [3, 2.5, 1], [4, 1, 2]].map((q) => new THREE.Vector3(...q)));
+  const near = (c) => { let best = null, bd = 1e9; for (let i = 0; i <= 300; i++) { const q = curve.getPointAt(i / 300), d = q.distanceTo(c); if (d < bd) { bd = d; best = q; } } return best; };
+  check(K.sweep(ctx, curve, { radius: (t) => 0.2 - 0.1 * t, caps: false }), 'sweep', near);
+  check(K.sweep(ctx, curve, { radius: () => [0.05, 0.3] }), 'sweep (strap, caps)', (c) => c);
+  const keys = [{ at: 0, yaw: 0, zoom: 1 }, { at: 0.5, yaw: 90, zoom: 2 }, { at: 1, yaw: 180 }];
+  assert(K.keyed(keys, 0.52).yaw === 90 && K.keyed(keys, 0.48).yaw === 90 && Math.abs(K.keyed(keys, 0.25).yaw - 45) < 1e-6 && K.keyed(keys, 1).zoom === 2, 'keyed: a view does not rest at its key');
+  console.log('ok - lathe and sweep: faces and normals outwards, tangents at right angles and whole across the seam; keyed rests at its keys');
+}
+
 const tmpBase = process.env.TASTE_SKILL_TMP || undefined;
 const server = createStaticServer(SKILL, { page: path.join(KIT, ids[0], 'demo.html') });
 const port = await listenLocal(server, 5770, 5779);
@@ -70,6 +116,8 @@ try {
     // off screen: scroll far past the host, frames stop
     await ev(`window.scrollTo(0, document.documentElement.scrollHeight); 1`);
     await sleep(600);
+    // a full-screen piece on the CPU draws a few frames a second: give the observer up to 5 s to report
+    for (let i = 0; i < 22 && (await ev(`window.__threeKit[0].state`)) === 'live'; i++) await sleep(200);
     const f1 = await ev(`window.__threeKit[0].frames`);
     await sleep(800);
     const off = await ev(`({ frames: window.__threeKit[0].frames, state: window.__threeKit[0].state, inView: (() => { const r = window.__threeKit[0].el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; })() })`);
@@ -82,6 +130,35 @@ try {
     const rm = await open(id, '', true);
     assert(rm.state === 'still' && !requests.some((u) => u.includes('three.module')), `${id}: reduced motion loaded Three.js or did not keep the still (${rm.state})`);
     console.log(`ok - ${id}: live with no console error, paused off screen, poster on fallback and reduced motion`);
+  }
+  // the pinned turn: progress for the page, captions in step, and the stack where it must not pin
+  {
+    const state = () => ev(`(() => { const t = document.querySelector('[data-three-track]'), caps = [...t.querySelectorAll('[data-three-caption]')], h = t.querySelector('[data-three]'), st = t.querySelector('.three-stage');
+      return { pin: t.classList.contains('three-pin'), p: parseFloat(t.style.getPropertyValue('--three-p')), on: caps.map((c) => c.hasAttribute('data-three-on')), sticky: getComputedStyle(st).position,
+        host: getComputedStyle(h).display, kitP: window.__threeKit[0].stage.p, trackH: t.offsetHeight / innerHeight,
+        stills: [...t.querySelectorAll('img.three-still')].filter((i) => i.offsetWidth > 0).length, capPos: getComputedStyle(caps[0]).position }; })()`);
+    const live = await open('product-turn');
+    assert(live.state === 'live', 'product-turn: not live for the pin test');
+    let s0 = await state();
+    assert(s0.pin && s0.sticky === 'sticky' && s0.trackH > 3, `pin: a desktop page is not pinned (${JSON.stringify(s0)})`);
+    assert(s0.on[0] && !s0.on[1] && s0.p === 0, `captions: the first is not on at progress 0 (${JSON.stringify(s0)})`);
+    await ev(`(() => { const t = document.querySelector('[data-three-track]'); window.scrollTo(0, (t.offsetHeight - innerHeight) * 0.3); })()`);
+    for (let i = 0; i < 60 && Math.abs((s0 = await state()).p - 0.3) > 0.005; i++) await sleep(300);   // the easing takes its time on the CPU
+    assert(Math.abs(s0.p - 0.3) < 0.02 && Math.abs(s0.p - s0.kitP) < 1e-3, `progress: --three-p is not the model's progress (${JSON.stringify(s0)})`);
+    assert(!s0.on[0] && s0.on[1] && !s0.on[2], `captions: the second is not the one on at 0.3 (${JSON.stringify(s0)})`);
+    // a narrow window: the stack of stills, no Three.js
+    await S('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+    const nar = await open('product-turn');
+    await sleep(300);
+    s0 = await state();
+    assert(!s0.pin && s0.sticky !== 'sticky' && s0.host === 'none' && s0.stills >= 4 && s0.capPos === 'static', `stack: a phone is pinned or shows no stills (${JSON.stringify(s0)})`);
+    assert(nar.state === 'still' && !requests.some((u) => u.includes('three.module')), 'stack: Three.js loaded on a phone');
+    await S('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+    // reduced motion: the stack too
+    await open('product-turn', '', true);
+    s0 = await state();
+    assert(!s0.pin && s0.host === 'none' && s0.stills >= 4, `stack: reduced motion is pinned (${JSON.stringify(s0)})`);
+    console.log('ok - product-turn: pinned on a desktop with --three-p and captions in step; a stack of stills on a phone and under reduced motion');
   }
 } catch (e) { failed = true; console.error('not ok - ' + e.message); }
 finally { await chrome.close(); server.close(); }

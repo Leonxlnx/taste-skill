@@ -19,6 +19,11 @@
   it, a full width is a full turn; on release it eases back to the front, so the label comes home), fill (share of the frame height the object fills),
   shift (moves it across the frame, -0.4..0.4 of the width, so a headline can have the other side), tilt (degrees the
   camera looks down), start (degrees turned at progress 0; the label faces the viewer at 0), clear (clear glass).
+  views: beats for a pinned track, instead of the even turn: [{ at, yaw, zoom, look, tilt, shift }], at = progress of
+  the key, yaw = degrees turned from the start, zoom = times closer than the whole object (1 = whole), look = the
+  height on the object the camera centres (0 foot, 0.5 middle, 1 top), tilt and shift as above. Each view rests
+  0.03 of the progress either side of its key and eases to the next (kit.keyed); captions take the same windows
+  (data-three-caption). centre: true drops every shift (stills for the stack).
 
   Laptop frame budget, measured (renderer.info, 1440x900 page, host 760x820 at DPR 1.5): bottle 9 calls, 87k
   triangles (glass adds the transmission pass: the opaque scene drawn once more at half size); can 4 calls, 39k;
@@ -45,6 +50,8 @@ export default {
     tilt: { default: 9, min: 0, max: 25 },
     start: { default: -24, min: -180, max: 180 },
     clear: { default: false },
+    views: { default: null },
+    centre: { default: false },
   },
 
   async mount(ctx) {
@@ -79,7 +86,8 @@ export default {
       glass: () => new THREE.MeshPhysicalMaterial({ color: '#ffffff', metalness: 0, roughness: 0.05, transmission: 1, thickness: 0.6, ior: 1.5, envMapIntensity: 1.25, specularIntensity: 1, attenuationColor: opts.clear ? new THREE.Color(kit.mixHex('#ffffff', palette.accent, 0.1)) : body.clone(), attenuationDistance: opts.clear ? 3 : 0.55 }),
       ceramic: (c = body) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.42, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 0.9 }),
       // brushed round the axis: streaked roughness and anisotropy (kit.brushed), darker towards the foot
-      metal: (c = '#d9dbde') => { const m = kit.brushed(ctx, { color: c, roughness: 0.3, grain: 0.45, repeat: [3, 4] }); disposables.push(m.roughnessMap); return isMetal ? kit.footOcclusion(m, { floorY: -height * cm / 2, height: 0.12, strength: 0.3 }) : m; },
+      metal: (c = '#d9dbde') => { if (!isMetal) return new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.26, metalness: 1, envMapIntensity: 1.1 });   // a small cap on glass: plain
+        const m = kit.brushed(ctx, { color: c, roughness: 0.3, grain: 0.45, repeat: [3, 4] }); disposables.push(m.roughnessMap); return kit.footOcclusion(m, { floorY: -height * cm / 2, height: 0.12, strength: 0.3 }); },
       matte: (c = body) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.78, metalness: 0, sheen: 0.3, sheenRoughness: 0.8, sheenColor: new THREE.Color('#ffffff'), envMapIntensity: 0.8 }),
       printed: (map) => new THREE.MeshPhysicalMaterial({ map, roughness: 0.3, metalness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.2, envMapIntensity: 1 }),
       paper: (map) => new THREE.MeshPhysicalMaterial({ map, roughness: 0.72, metalness: 0, envMapIntensity: 0.7, side: THREE.DoubleSide }),
@@ -212,15 +220,28 @@ export default {
     const camera = new THREE.PerspectiveCamera(20, 1, 0.05, 50);
     ctx.camera = camera;
     const tilt = (opts.tilt * Math.PI) / 180;
+    const views = Array.isArray(opts.views) && opts.views.length > 1
+      ? opts.views.map((v, i, all) => ({ at: v.at ?? i / (all.length - 1), yaw: v.yaw ?? 0, zoom: v.zoom ?? 1, look: v.look ?? 0.5, tilt: v.tilt ?? opts.tilt, shift: v.shift ?? opts.shift })) : null;
+    let view = null;
     const fit = () => {
       // distance so the object's height (and its width on a narrow frame) fills opts.fill
       const vfov = (camera.fov * Math.PI) / 180;
       const hNeed = (height * cm) / opts.fill, wNeed = Math.max((radius * 2.4 * cm) / opts.fill, shadowSize * 1.08) / Math.max(0.2, camera.aspect);
       const dist = Math.max(hNeed, wNeed) / 2 / Math.tan(vfov / 2) + radius * cm;
+      const w = ctx.w, h = ctx.h;
+      if (view) {
+        // a view: closer by its zoom, centred on a height of the object, from its own tilt
+        const d = dist / view.zoom, a = (view.tilt * Math.PI) / 180, y = (view.look - 0.5) * height * cm;
+        camera.position.set(0, y + Math.sin(a) * d, Math.cos(a) * d);
+        camera.lookAt(0, y, 0);
+        const sh = opts.centre ? 0 : view.shift;
+        if (sh) camera.setViewOffset(w, h, -sh * w, 0, w, h); else camera.clearViewOffset();
+        return;
+      }
       camera.position.set(0, Math.sin(tilt) * dist, Math.cos(tilt) * dist);
       camera.lookAt(0, 0, 0);
-      const w = ctx.w, h = ctx.h;
-      if (opts.shift) camera.setViewOffset(w, h, -opts.shift * w, 0, w, h); else camera.clearViewOffset();
+      const shift = opts.centre ? 0 : opts.shift;
+      if (shift) camera.setViewOffset(w, h, -shift * w, 0, w, h); else camera.clearViewOffset();
     };
 
     const start = (opts.start * Math.PI) / 180;
@@ -250,6 +271,12 @@ export default {
           const home = Math.round(dragTurn / (Math.PI * 2)) * Math.PI * 2;
           dragTurn += (home - dragTurn) * (1 - Math.exp(-(dt || 0.016) * 2.5));
           if (Math.abs(home - dragTurn) < 1e-3) dragTurn = 0;
+        }
+        if (views) {
+          view = kit.keyed(views, ctx.p);
+          group.rotation.y = start + (view.yaw * Math.PI) / 180 + idle + dragTurn;
+          fit();
+          return;
         }
         group.rotation.y = start + ctx.p * opts.turn * Math.PI * 2 + idle + dragTurn;
         if (!camera.userData.fit) { fit(); camera.userData.fit = true; }
