@@ -314,6 +314,9 @@ html.m-live.m-sdt [data-scroll="sequence"].m-seq-on { animation-range: contain; 
 html.m-live.m-sdt [data-scroll][data-range="enter"] { animation-range: cover 0% cover 50%; }
 html.m-live.m-sdt [data-scroll][data-range="exit"] { animation-range: cover 50% cover 100%; }
 html.m-live.m-sdt :is([data-scroll][data-range="contain"], [data-scroll="pan"].m-pan-on) { animation-range: contain; }
+/* a move inside a pinned stage reads the pass of the track that holds it, from motion.js (its own view timeline stands
+   still while the stage is held) */
+html.m-live.m-sdt [data-scroll].m-pin-p.m-pin-p { animation: none; }
 
 /* parallax: the picture travels --depth (96px) more slowly than its frame; at rest it sits centred. The frame
    keeps its own size (a height or an aspect-ratio); the picture is laid over it, --depth taller */

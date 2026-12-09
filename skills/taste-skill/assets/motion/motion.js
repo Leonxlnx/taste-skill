@@ -839,8 +839,34 @@ function reveals2() {
 const nativeScroll = typeof CSS !== 'undefined' && CSS.supports?.('animation-timeline: view()');
 const progressParts = new Set();
 let scrollFrame = 0;
+/* a move inside a pinned stage (gate-41 item 4, r20 Saal 4: a media-scale move on a pinned chapter's stage never
+   moved). While a stage is held its own pass through the screen stands still, so a part inside a [data-ar-track] or
+   under a sticky box (the part itself sticky included) reads the pass of the track that holds it: the sticky box's
+   parent. Ranges on a track of height h: cover the whole pass (h + one screen), contain the hold, enter the arrival
+   and the first held screen (two screens), exit the last held screen and the leaving. These parts run on the rAF loop
+   (m-pin-p: motion.css takes them off the view timeline); where nothing holds them (a phone, reduced motion, the
+   architecture's stack) they read their own pass as before. */
+const PIN_KINDS = new Set(['scrub', 'parallax', 'grow', 'words', 'line', 'gap', 'open', 'wipe', 'drift', 'settle', 'draw']);
+const pinCache = new Map();
+function pinTrack(el) {
+  if (pinCache.has(el)) return pinCache.get(el);
+  let track = null;
+  for (let a = el; a && a !== document.body && a !== html; a = a.parentElement) if (getComputedStyle(a).position === 'sticky') { track = a.parentElement; break; }
+  pinCache.set(el, track);
+  return track;
+}
+const mayPin = el => PIN_KINDS.has(el.dataset.scroll) && (!!el.closest('[data-ar-track]') || !!pinTrack(el));
 function rangeOf(el) {
-  const r = el.getBoundingClientRect(), vh = innerHeight, range = el.dataset.range || ({ pan: 'contain', sequence: 'contain', gap: 'enter', open: 'enter', wipe: 'enter', settle: 'enter', draw: 'enter' })[el.dataset.scroll] || 'cover';
+  const range = el.dataset.range || ({ pan: 'contain', sequence: 'contain', gap: 'enter', open: 'enter', wipe: 'enter', settle: 'enter', draw: 'enter' })[el.dataset.scroll] || 'cover';
+  const vh = innerHeight, track = el.classList.contains('m-pin-p') ? pinTrack(el) : null;
+  if (track) {
+    const t = track.getBoundingClientRect();
+    if (range === 'contain') return -t.top / Math.max(1, t.height - vh);
+    if (range === 'enter') return (vh - t.top) / (2 * vh);
+    if (range === 'exit') return (2 * vh - t.bottom) / (2 * vh);
+    return (vh - t.top) / Math.max(1, vh + t.height);
+  }
+  const r = el.getBoundingClientRect();
   if (range === 'contain') return (0 - r.top) / Math.max(1, r.height - vh);
   if (range === 'enter') return (vh - r.top) / Math.max(1, (vh + r.height) / 2);
   if (range === 'exit') return ((vh - r.top) - (vh + r.height) / 2) / Math.max(1, (vh + r.height) / 2);
@@ -1057,6 +1083,8 @@ function scrollParts() {
     part.__mSc = 1;
     const kind = part.dataset.scroll;
     try {
+      // inside a pinned stage: the rAF loop reads the track's pass (pinTrack, above)
+      if (live() && mayPin(part)) { part.classList.add('m-pin-p'); if (kind === 'words') words(part); progressParts.add(part); continue; }
       if (kind === 'steps') steps(part);
       else if (kind === 'words') { if (live()) { words(part); if (!nativeScroll) progressParts.add(part); } }
       else if (kind === 'marquee') marquee(part);
@@ -1067,7 +1095,13 @@ function scrollParts() {
       else if (!nativeScroll && live()) progressParts.add(part);
     } catch (e) { console.warn('motion.js: scroll part ' + kind, e); }
   }
-  if (progressParts.size) { addEventListener('scroll', queueScroll, { passive: true }); addEventListener('resize', queueScroll); queueScroll(); }
+  if (progressParts.size) { addEventListener('scroll', queueScroll, { passive: true }); addEventListener('resize', () => { pinCache.clear(); queueScroll(); }); queueScroll(); }
+  // a stage pins only once its runtime says so (architecture.js sets html.ar-on after this script ran): read again then
+  if (document.querySelector('.m-pin-p') && !html.__mPinWatch) {
+    html.__mPinWatch = 1;
+    new MutationObserver(() => { pinCache.clear(); queueScroll(); }).observe(html, { attributes: true, attributeFilter: ['class'] });
+    addEventListener('load', () => { pinCache.clear(); queueScroll(); });
+  }
 }
 
 function pageMotion() {
