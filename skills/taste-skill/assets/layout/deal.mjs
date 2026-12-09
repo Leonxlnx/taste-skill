@@ -107,9 +107,14 @@ for (const m of ideaHeroes?.add || []) has.add(m);
 // of the screen); the object stands on a stage behind or under the words; the screen runs behind or under them at full
 // width (never in a half column). Templates outside stay for pages whose big piece stands later.
 const bigPiece = typeof opt('big') === 'string' ? opt('big') : null;
+const SCREEN_ABOVE = ['short-rise'];
 const bigFills = (h, big) => { const s = h.sig || {};
   if (big === 'photo-bleed') return !!s.bleed && ['behind', 'above'].includes(s.media);
   if (big === 'product-turn' || big === 'exploded-assembly' || big === 'thrown-piece') return !!s.bleed || (['behind', 'below'].includes(s.media) && (h.needs || []).some(n => n.split('|').includes('object')));
+  // (the screen as the big piece in the hero opens edge to edge, tilted or under the product's object as display type:
+  // never a headline above a boxed window, short-rise; centred stays only with the screen tilted into depth on the dark
+  // ground, scene-deal.mjs dealBig; fix-39 deal item 5, r19 Tracewell: centred took the pool while collage and live-demo
+  // were recent, and the plan printed the brand-ground edge-to-edge screen over it)
   if (big === 'screen') return ['behind', 'below'].includes(s.media);
   return true; };
 const BIG_FORMS = ['bleed', 'foot'];
@@ -189,7 +194,10 @@ function fitting() {
   const pool = led.length ? led : all;
   // (no template fills the screen with this picture idea, a photograph beside a surface for one: none fits, and
   // start.mjs deals the next idea)
-  return bigPiece ? pool.filter(h => bigFills(h, bigPiece)) : pool;
+  const filled = bigPiece ? pool.filter(h => bigFills(h, bigPiece)) : pool;
+  // (short-rise only where nothing else holds the screen: a tech page's one window template)
+  const open = bigPiece === 'screen' ? filled.filter(h => !SCREEN_ABOVE.includes(h.id)) : filled;
+  return open.length ? open : filled;
 }
 const even = () => 1;
 // The four forms the owner found on nearly every page (RULES.md of the 7 Dec run, the round 13 review): a small left
@@ -229,7 +237,7 @@ function dealOnce(recentHeroes, projectHeroes = []) {
 const PLACE_FORMS = [
   { id: 'foot', how: 'the photograph needs a calm lower left for the heading, one line and action. Fall back to bleed when the crop has none. data-form="foot"' },
   { id: 'band', how: 'the photograph under the header down to the words; the words end on the fold. data-form="band"' },
-  { id: 'bleed', often: true, how: 'the photograph over the whole first screen; the h1, the line and the button on a solid panel of the page ground in its lower left corner (data-corner="end" when the calm side is right). data-form="bleed"' },
+  { id: 'bleed', often: true, how: 'the photograph over the whole first screen; the h1, the line and the button set straight on the photograph’s calm lower left area over a soft scrim from that edge, class sc-caption, type only, no panel, box or radius (data-corner="end" when the calm side is right). data-form="bleed"' },
   { id: 'split', how: 'the words on seven columns (title, lead and action together at the top), the photograph on five down to the fold. data-form="split"' },
   { id: 'name', how: 'band, with the name or the street set large across the .wrap first in .hero__text: <p class="hero__name">Henderson Street</p>. It is the page\'s one type moment (the address|name moment is then this). data-form="name"' },
 ];
@@ -325,7 +333,10 @@ let bookPlace = null;
 if (book) {
   const given = typeof opt('book-place') === 'string' ? BOOK_PLACES.find(p => p.id === opt('book-place')) : null;
   if (opt('book-place') && opt('book-place') !== true && !given) { console.error(`deal: unknown --book-place ${opt('book-place')} (one of ${BOOK_PLACES.map(p => p.id).join(', ')})`); process.exit(2); }
-  bookPlace = given || dealBookPlace(placeForm?.id || null, [...recentIds('bookPlaces').slice(-1), ...(hist.bookPlaces || []).slice(-1)], hero.id);
+  // (a page that ends on its own booking form carries one form: the bar is the nav's panel, never a bar on the hero or a
+  // band after it in the first screens; fix-40 deal item 8, r19 Chasa's bar at screens 2 and 10)
+  const late = opt('last-section') === 'form' ? BOOK_PLACES.find(p => p.id === 'nav') : null;
+  bookPlace = given || late || dealBookPlace(placeForm?.id || null, [...recentIds('bookPlaces').slice(-1), ...(hist.bookPlaces || []).slice(-1)], hero.id);
   if (!given && !opt('no-record')) recordIds({ bookPlaces: bookPlace.id });
 }
 const bookLine = !bookPlace ? null : bookPlace.id + ' (dealt per page; the gate measures where the bar stands): ' + bookPlace.how + '. Same fields everywhere: day or dates, guests, time or room, the "from" price and the main button; its link on phones; the full form at the close';

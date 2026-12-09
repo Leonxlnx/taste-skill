@@ -386,7 +386,7 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
       const held = idea ? new Set([...materials].filter(k => !(idea.drop || []).includes(k)).concat(idea.add || [])) : materials;
       // (fix-36 item 2: the screen as the big piece in the hero takes only the templates where it runs behind or under the words)
       const bigInHero = plan.big?.id === 'screen' && plan.big.row === plan.scenes?.[0]?.id;
-      const pool = !idea ? eligible : weights.filter(h => !h.held && h.id !== 'place' && h.id !== 'triptych' && h.types.software > 0 && idea.ids.includes(h.id) && (!bigInHero || ['behind', 'below'].includes(h.sig?.media))
+      const pool = !idea ? eligible : weights.filter(h => !h.held && h.id !== 'place' && h.id !== 'triptych' && h.types.software > 0 && idea.ids.includes(h.id) && (!bigInHero || (['behind', 'below'].includes(h.sig?.media) && h.id !== 'short-rise'))
         && h.needs.every(n => n.split('|').some(k => held.has(k))) && !(h.avoid || []).some(k => held.has(k)) && (h.carry || []).every(c => c === 'list'));
       if (key === 'heroes' && pool.every(h => previous.includes(h.id))) {
         assert.equal(previous.lastIndexOf(id), Math.min(...pool.map(h => previous.lastIndexOf(h.id))));

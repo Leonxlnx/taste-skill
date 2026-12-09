@@ -114,8 +114,9 @@ the vessel in code is the page's main picture: `data-big="thrown-piece"`, `data-
   throw as a flashback (wet clay half pulled on the bat), the raw speckled clay, the dip (the glaze climbs from the wax
   line to the rim), each other glaze, and the first glaze again, so the close calls back. `'throw-first'` starts on
   the wet clay. The keys land on the host as `data-three-keys`; use them for caption windows and `--beats`.
-- Ground: a pale ground takes the runtime's stage; the colour idea's glaze-coloured grounds (`data-ground`) work too,
-  the canvas stays clear over them. Keep a glazed piece off a ground of its own glaze.
+- Ground: a pale ground takes the runtime's stage; the colour idea's glaze grounds (`data-ground`) work too, the canvas
+  stays clear over them. Each glaze's ground is a deeper or lighter tone of that glaze (the same hue, lightness about 0.2
+  away, the plan prints the hex), so the glazed piece stays visible on it; never the glaze's exact colour behind it.
 - A custom piece builds on `kit.vessel(ctx, opts)` (`set({ throw, wet, dip, glaze, next, mix, sun })`) and
   `kit.studioEnv(ctx, { preset: 'ceramic' })`; surfaces stay procedural (no texture images).
 - Judge each still at 1440 beside a photograph of the real glaze: speckle through the glaze, pooling in the well, a

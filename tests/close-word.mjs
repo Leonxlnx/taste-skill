@@ -34,7 +34,7 @@ function closeLine(args, seed, set) {
   fs.writeFileSync(file, JSON.stringify({ ...p, ...set }));
   const out = run(), kept = JSON.parse(fs.readFileSync(file, 'utf8'));
   assert.equal(kept.close, 'close-word', 'the second run keeps the close: ' + kept.close);
-  return { line: (out.match(/^ {2}close +.*$/m) || [''])[0], temper: kept.temper };
+  return { line: (out.match(/^ {2}close {2,}.*$/m) || [''])[0], temper: kept.temper };
 }
 const bare = closeLine(['--page', 'service', '--sections', '5'], 'cw-quiet', { close: 'close-word', footerWordmark: false });
 assert.equal(bare.temper, 'quiet');

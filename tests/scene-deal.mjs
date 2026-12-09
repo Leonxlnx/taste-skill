@@ -195,8 +195,8 @@ try {
         const m = /photographs at most on this page[^:]*: (.*?)\. Fewer/.exec(out); if (m && m[1] !== 'the hero') for (const id of m[1].split(', ')) assert(p.scenes.some((s) => s.id === id), name + ': the photos line names ' + id + ', which is no scene'); }
       else assert(!['kalkwand', 'halde', 'osteria'].includes(name), name + ': a page with photographs without the photos lines');
       // fix-37 item 2: the pairing with how each face is used, and the heading roles name the display face and their sizes
-      assert(/^  type use +\S.*every display heading \(8 to 14vw.*every statement heading \(4\.5 to 7vw/m.test(out) && p.typeUse, name + ': the plan prints the type use line');
-      assert(/headings: D display \(\.h-display\) 8 to 14vw on one line in \S.* S statement \(\.h-statement\) 4\.5 to 7vw in \S/.test(out), name + ': the heading roles name the display face and their sizes');
+      assert(/^  type use +\S.*every display heading \(8 to 14vw.*every statement heading \(5\.5 to 7vw/m.test(out) && p.typeUse, name + ': the plan prints the type use line');
+      assert(/headings: D display \(\.h-display\) 8 to 14vw on one line in \S.* S statement \(\.h-statement\) 5\.5 to 7vw in \S/.test(out), name + ': the heading roles name the display face and their sizes');
       assert(!/ mono | Mono /.test(p.typeUse) || /code only/.test(p.typeUse), name + ': a mono outside code: ' + p.typeUse);
       assert(/Built as dealt: its data-ar-track/.test(out), name + ': the architecture line says built as dealt');
       rows.push(name + ' ' + seed.slice(-1) + ': ' + p.hero + ' / ' + p.picture.id + ' / ' + p.architecture + ' / big ' + p.big.id + ' on ' + p.big.row + ' / ' + p.scenes.map((s) => s.role + ':' + s.heading[0]).join(' '));
@@ -216,3 +216,14 @@ try {
   }
 } finally { fs.rmSync(work, { recursive: true, force: true }); }
 console.log('scene-deal: all checks passed');
+// fix-40 deal item 7: type as an event: statements at 5.5 to 7vw, one or two display moments at 12 to 22vw on the peak
+{
+  const scenes = [['#top', 'bleed'], ['#visit', 'display'], ['#pasta', 'bleed'], ['#menu', 'quiet'], ['#wine', 'split'], ['#room', 'bleed'], ['#book', 'practical']].map(([id, role]) => ({ id, role }));
+  const ev = sd.typeEvents(scenes, { id: 'photo-bleed', row: '#top' }, { brief: 'Website for Osteria Lume, our wine bar in Leipzig-Plagwitz. About 120 natural wines, 40 seats.', name: 'Osteria Lume', page: 'place', turnRow: '#pasta' });
+  if (JSON.stringify(ev.statement) !== '[5.5,7]' || ev.moments[0]?.row !== '#pasta' || ev.moments[0]?.word !== '120' || ev.moments[1]?.word !== 'Leipzig-Plagwitz' || ev.moments.some((m) => m.row === '#book')) throw new Error('type events: ' + JSON.stringify(ev));
+  const lines = sd.typeEventLines(ev).join('\n');
+  if (!/173 to 317px at 1440/.test(lines) || !/79 to 101px at 1440/.test(lines)) throw new Error('type event lines: ' + lines);
+  const hal = sd.typeEvents([{ id: '#top', role: 'object' }, { id: '#making', role: 'object' }, { id: '#close', role: 'quiet' }], { id: 'thrown-piece', row: '#top', glazes: [{ name: 'celadon', hex: '#9fb39a' }] }, { brief: 'stoneware', page: 'product', turnRow: '#making' });
+  if (hal.moments[0]?.word !== 'celadon') throw new Error('a thrown piece names its first glaze: ' + JSON.stringify(hal));
+  console.log('ok - type events: the count and the place the brief names at 12 to 22vw on the peak and a display scene, never a practical one; a thrown piece names its glaze');
+}

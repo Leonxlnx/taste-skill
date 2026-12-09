@@ -129,6 +129,19 @@ const SERIOUS = /\b(?:law|lawyer|legal|tax|accountant|accounting|clinic|medical|
 // The terrain flyover and the drawn valley stay out for these (r15 Kalkwand: a bouldering hall)
 const INDOOR = /\b(?:boulder\w*|climbing (?:hall|gym|wall|centre|center)|gym|fitness|yoga|pilates|sauna|spa|bath ?house|swimming pool|caf[eé]|coffee|bakery|restaurant|bistro|osteria|trattoria|bar|pub|salon|barber|clinic|dentist|physio|cinema|theatre|museum|shop|store|boutique|practice|office)\b/i;
 const WALKED = /\b(?:trail|trails|hike|hiking|trek|trekking|expedition|pilgrimage|cycling|ferry|tours?|walks|guided)\b/i;
+// a place people come to (a hotel, a restaurant, a venue) or a trip (a travel or tour brief): its first screen is a
+// photograph of the place, never a relief or a map (fix-39 deal item 1; r19 Chasa, a hotel in the Albula valley, opened on
+// a grey CG relief with contour lines and a route: a map, not the valley or the house). The terrain flyover stays for the
+// arrival or route scene and the back half's second change (start.mjs, plan.json big.also)
+const TRAVEL = /\b(?:travel|trips?|holidays?|tour operator|tours?|trekking|expeditions?|safaris?|voyages?|cruises?)\b/i;
+export const placeBrief = (page, brief) => String(page || '') === 'place' || (String(page || '') === 'service' && TRAVEL.test(String(brief || '')));
+/* the relief of the place with its route fits the brief (the words the terrain flyover is dealt on, not indoor-only):
+   start.mjs deals it on a place brief as the arrival or route scene, never the hero */
+export function terrainFits(o = {}) {
+  const page = String(o.page || ''), brief = String(o.brief || ''), w = wordsOf(brief), fit = THREE_FIT['terrain-flyover'];
+  if (!fit.kinds.includes(page) || !w.hits(fit.words).length) return false;
+  return !(INDOOR.test(brief) && !WALKED.test(w.text));
+}
 
 /* the candidates: [{ id, family, weight, why, ... }] */
 export function pictureCandidates(o = {}) {
@@ -166,6 +179,9 @@ export function pictureCandidates(o = {}) {
   // ground: a made picture from the grounds kit (role picture only; surfaces never carry a hero alone)
   // (a gradient field, an effect or a scene the plan already put on the hero is its ground: no second one, no 3D, no drawing)
   const fieldHero = !!o.heroField;
+  // (a place or a trip without photographs in hand still opens on a photograph of the place: stand-ins from the photo
+  // library until the client sends theirs; where the library holds none, start.mjs deals noPhotoHero and the type ideas)
+  if (!photoPage && placeBrief(page, brief) && !o.noPhotoHero && !art && !fieldHero) out.push({ id: 'photo', family: 'photo', weight: 3, why: 'a place opens on a photograph of the place: stand-ins of the subject until the client sends theirs (references/photos.md)', ground: null, comp: 'full-bleed' });
   if (!fieldHero) for (const x of grounds) {
     if (x.role !== 'picture' || PHOTO_TREAT.includes(x.id) || x.id === 'screen') continue;   // screen: the screen idea below
     const kindOk = (x.kinds || []).includes(page) || (page === 'gaming' && (x.kinds || []).includes('tech'));
@@ -196,6 +212,7 @@ export function pictureCandidates(o = {}) {
   if (!fieldHero) for (const p of pieces) {
     const fit = THREE_FIT[p.id]; if (!fit || !fit.kinds.includes(page)) continue;
     if (o.thrownPiece && p.id !== 'terrain-flyover') continue;
+    if (p.id === 'terrain-flyover' && placeBrief(page, brief)) continue;
     const hits = w.hits(fit.words);
     // (a physical product without photographs of the client's own opens on the object itself, modelled in code: the
     // 3D piece is hero and spine, and stand-in photographs show only use and setting, never the same kind of goods,
@@ -209,12 +226,13 @@ export function pictureCandidates(o = {}) {
     if (!hits.length) continue;
     if (photoPage && p.id !== 'terrain-flyover') continue;
     if (p.id === 'terrain-flyover' && INDOOR.test(brief) && !WALKED.test(w.text)) continue;
+    if (p.id === 'terrain-flyover' && placeBrief(page, brief)) continue;   // the route scene, never the hero (start.mjs)
     if (p.id === 'exploded-assembly' && hits.length < 2 && !/\b(?:inside|parts|repair\w*|modular)\b/i.test(brief)) continue;
     const shape = fit.shape(w);
     out.push({ id: 'three ' + p.id, family: 'three', weight: (photoPage ? 0.8 : 1.6) + Math.min(3, hits.length) * 0.7, why: 'the brief names ' + hits.slice(0, 3).join(', ') + ': ' + String(p.shows || '').split(':')[0], piece: p.id, shape });
   }
   // drawn: one hand a page, never with photographs or supplied art
-  if (!photoPage && !art && !fieldHero) for (const d of DRAWN_FIT) {
+  if (!photoPage && !art && !fieldHero && !placeBrief(page, brief)) for (const d of DRAWN_FIT) {
     if (!d.kinds.includes(page)) continue;
     const hits = w.hits(d.words); if (!hits.length) continue;
     if (d.preset === 'valley' && INDOOR.test(brief) && !w.hits(['valley', 'vineyard', 'farm', 'orchard', 'meadow', 'estate', 'winery', 'hills']).length && !WALKED.test(w.text)) continue;

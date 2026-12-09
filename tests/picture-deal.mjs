@@ -21,7 +21,10 @@ const ids = (o) => pi.pictureCandidates(o).map((c) => c.id);
 // ---------------------------------------------------------------- the rules of the deal
 {
   const shore = { page: 'place', brief: 'mountain hut on the trail above the valley', sections: 7 };
-  assert(ids(shore).some((id) => id.startsWith('drawn ')), 'a valley brief without photographs can be drawn');
+  // (fix-39 deal item 1: a place opens on a photograph of the place, never a drawn valley or a map; the drawn ideas stay
+  // for service and product pages without photographs)
+  assert(!ids(shore).some((id) => id.startsWith('drawn ')) && ids(shore).includes('photo'), 'a place without photographs opens on stand-in photographs of the place, never a drawing: ' + ids(shore));
+  assert(ids({ page: 'service', brief: 'a farm that delivers vegetables from the valley', sections: 7 }).some((id) => id.startsWith('drawn ')), 'a service brief without photographs can still be drawn');
   assert(!ids({ page: 'place', brief: 'guesthouse on the dyke by the tidal flats, a bakery on the street corner' }).some((id) => /drawn scene (shore|street)/.test(id)), 'shore and street are never a hero idea (they read as stock)');
   assert(!ids({ page: 'software', brief: 'api client', has: 'ui' }).includes('ground screen'), 'the screen ground is the screen idea, not a second ground');
   assert.deepEqual(ids({ page: 'place', brief: 'bakery', sceneHero: true }), ['scene'], 'a scene hero is its own picture');
