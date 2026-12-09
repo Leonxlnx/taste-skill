@@ -2256,6 +2256,10 @@ function measure(opt) {
   // the kit's own big scene (scenes.js mounted it: data-big-scene-mounted): a full-screen stage of its own, no .wrap, its
   // words centred on the stage by its module; its section is not held to the container (SR-6 T1)
   const KIT_SCENE = '[data-big-scene][data-big-scene-mounted]';
+  // the grounds kit's product screen cut by its box on purpose (.gr-screen in [data-ground="screen"]) is one picture, when
+  // that screen ground is the dealt big piece ([data-big] on it, round it or in it); a .gr-screen class alone on a page's
+  // own app is judged like any part (r17 Tracewell: the hero's live view marked .gr-screen escaped the edge checks)
+  const grScreen = (el) => { const g = el && el.closest && el.closest('[data-ground="screen"] .gr-screen'); if (!g) return null; const host = g.closest('[data-ground="screen"]'); return host.closest('[data-big]') || host.querySelector('[data-big]') ? g : null; };
   const kitSceneSec = (s) => s.el.matches(KIT_SCENE) || !!s.el.querySelector(KIT_SCENE);
   const movingOf = (el) => {
     if (!el || el.nodeType !== 1 || el === body || el === de) return null;
@@ -2357,7 +2361,7 @@ function measure(opt) {
     if (el instanceof SVGElement && tag !== 'SVG') continue;
     // an expressive page's art over an edge (a crossing, a sticker) is no box of its section (references/expressive.md);
     // the parts of a screen ground's app (.gr-screen: the product screen cut by the box on purpose) are one picture
-    if (el.closest('[data-crossing], [data-sticker]') || (el.parentElement && el.parentElement.closest('.gr-screen'))) continue;
+    if (el.closest('[data-crossing], [data-sticker]') || (el.parentElement && grScreen(el.parentElement))) continue;
     const z = zoneOf(el); if (z === null) continue;
     if (typeof z === 'number' && (el === S[z].el || inFixed(el, S[z].el))) continue;
     if (!visible(el) || srOnly(el)) continue;
@@ -2849,7 +2853,7 @@ function measure(opt) {
     }
     for (const s of S) {
       // (an expressive page's crossing art is no layer of the section: references/expressive.md)
-      const kids = [...s.el.children].filter((k) => !SKIPTAG.test(TU(k)) && visible(k) && !srOnly(k) && !k.matches('[data-crossing], [data-sticker], .gr-screen'));
+      const kids = [...s.el.children].filter((k) => !SKIPTAG.test(TU(k)) && visible(k) && !srOnly(k) && !k.matches('[data-crossing], [data-sticker]') && !(k.matches('.gr-screen') && grScreen(k)));
       // (2.5.2: the place hero's photograph is in the flow in its band, split and name forms: layout.css 0b)
       const inflow = kids.filter((k) => !/absolute|fixed/.test(cs(k).position) && !picImg(k) && !window.lyRules.edgePicture(k) && !(k.matches('.hero__bg') && s.el.matches('.hero--place')));
       const wraps = inflow.filter((k) => k.classList.contains('wrap'));
@@ -2876,7 +2880,7 @@ function measure(opt) {
     // header and the action bar boxes exempt
     const cOff = [];
     const t2 = (el, z, r, kind) => {
-      if (el.closest(KIT_ROW) || el.closest('.gr-screen')) return;
+      if (el.closest(KIT_ROW) || grScreen(el)) return;
       if (typeof z === 'number' && layerOf(el)) return;
       if (el === header || el === actionbar || el === window.lyRules.picks(S[0].el) || bleedPic(el, r) || window.lyRules.edgePicture(el)) return;
       const c = C(z);
@@ -4111,6 +4115,9 @@ function pageProbe() {
     const labs = [...(el.labels || [])];
     const by = (el.getAttribute('aria-labelledby') || '').split(/\s+/).filter(Boolean).map((i) => document.getElementById(i)).filter(Boolean);
     if (labs.some(vis) || by.some(vis)) continue;
+    // the nav's booking panel (the kit's details.nav-book: the nav's button opens it; the gate opened it to read it): its
+    // fields carry <label>s with words, shown when a visitor opens the panel (r17 Osteria)
+    if (labs.some((l) => squash(l.textContent)) && el.closest('header details, nav details, [data-part^="nav-"] details')) continue;
     const why = labs.length ? 'its <label> is hidden' : el.getAttribute('placeholder') ? 'only a placeholder ("' + squash(el.getAttribute('placeholder')).slice(0, 30) + '") names it' : el.getAttribute('aria-label') ? 'only an aria-label names it' : 'nothing names it';
     out.labels.push({ sel: sel(el), what: el.tagName.toLowerCase() + (el.type ? '[type=' + el.type + ']' : ''), why, doc: doc(el) });
   }
@@ -7477,7 +7484,8 @@ function lib(itemContext) {
   // inside the grounds kit's product screen (a screen ground's .gr-screen: the app set large and cut by the box on
   // purpose, a picture of the product, role img, its words aria-hidden): [{ id, sel }] to true when the part, or every
   // element its selector names, sits in one. A finding with no element (id 0) and no selector is never in one
-  const SCREEN_GROUND = '[data-ground="screen"] .gr-screen, .gr-screen';
+  // (the grounds kit's screen ground, and only when it is the dealt big piece: see grScreen in the rhythm rules)
+  const SCREEN_GROUND = '[data-big][data-ground="screen"] .gr-screen, [data-big] [data-ground="screen"] .gr-screen, [data-ground="screen"]:has([data-big]) .gr-screen';
   function inScreenGround(list) {
     return list.map(({ id, sel: q }) => {
       const el = id ? els.get(id) : null;
@@ -10838,7 +10846,10 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       if (ll.length >= 3) { const l0 = [...ll].sort((a, b) => a.n - b.n)[0].first; later.push({ check: 'link-styles', sev: 'WARN', id: l0.id, sel: l0.sel, text: l0.text, msg: `text links in ${ll.length} looks: ${ll.map((x) => `${x.look} (${x.n}, like "${x.first.text.slice(0, 20)}")`).join('; ')}`, doc: l0.doc }); }
       // cta: the hero, every priced card, the closing section
       if (PG.hero && !PG.ctas.some((c) => c.where === 'hero')) later.push({ check: 'cta', sev: 'FAIL', id: 0, sel: PG.hero.sel, text: '', msg: 'the hero has no button (the nav\'s does not count)', doc: PG.hero.doc });
-      const bySec = new Map(); for (const p of PG.priced) { if (!bySec.has(p.sec)) bySec.set(p.sec, []); bySec.get(p.sec).push(p); }
+      // a place's prices (html data-type="place" or page-kind place: a day pass, a menu, a room) are paid at the desk: they
+      // need no button of their own; the hero's and the close's actions carry the page (r17 Kalkwand waived it)
+      const atDesk = PG.priced.length ? await safe('cta place', () => tab.eval(`document.documentElement.getAttribute('data-type') === 'place' || ((document.querySelector('meta[name="page-kind"]') || {}).content || '').trim().toLowerCase() === 'place'`)) : false;
+      const bySec = new Map(); for (const p of atDesk ? [] : PG.priced) { if (!bySec.has(p.sec)) bySec.set(p.sec, []); bySec.get(p.sec).push(p); }
       for (const list of bySec.values()) later.push({ check: 'cta', sev: 'FAIL', id: list[0].id, sel: list[0].sel, text: list[0].text, msg: list[0].whole ? 'the pricing section shows prices but has no button or link to choose or buy one' : `${list.length} priced card${list.length > 1 ? 's' : ''} with no action in or under ${list.length > 1 ? 'them' : 'it'}${list.length > 1 ? ': ' + list.slice(0, 4).map((p) => `"${p.text.slice(0, 20)}"`).join(', ') : ''}`, doc: list[0].doc, more: list.slice(1).map((p) => p.doc) });
       if (PG.last && !PG.ctas.some((c) => c.where === 'last' || (c.beforeLast && PG.ctas.some(h => h.where === 'hero' && ((h.href && (h.href === c.href || c.submitTargets.includes(h.href))) || h.label === c.label))))) later.push({ check: 'cta', sev: 'FAIL', id: 0, sel: PG.last.sel, text: PG.last.text, msg: 'the last section before the footer ends with no button', doc: PG.last.doc });
       for (const s2 of PG.longBare) later.push({ check: 'cta', sev: 'WARN', id: s2.id, sel: s2.sel, text: s2.text, msg: 'a section over 1.5 screens long with no link or button in it', doc: s2.doc });
