@@ -1183,9 +1183,45 @@ export function mount(el, piece, options = {}) {
     rec.frames++;
     rec.info = { calls: ctx.renderer.info.render.calls, triangles: ctx.renderer.info.render.triangles, textures: ctx.renderer.info.memory.textures, geometries: ctx.renderer.info.memory.geometries };
   }
-  function loop(now) { if (!running) return; draw(now); raf = requestAnimationFrame(loop); }
-  function resume() { if (running || !api || stillOnly || !onScreen || document.hidden) return; running = true; last = 0; set('live'); raf = requestAnimationFrame(loop); }
-  function pause() { if (!running) { if (api && !stillOnly && rec.state === 'live') set('paused'); return; } running = false; cancelAnimationFrame(raf); set('paused'); }
+  // the frame-time governor (fix-39 item 7, r19 Halde: the thrown piece on a CPU renderer held the main thread until
+  // the gate's checker timed out). Over the last 6 frames, a median frame time over 40 ms lowers the pixel ratio
+  // (x0.7, down to 0.5), then draws every other frame, then every third; one frame over 250 ms or a draw over 120 ms
+  // goes to the floor and every other frame at once; after a draw the next one waits at least as long as that draw
+  // took, so the page's own work (and a checker's) always gets half the main thread. rec.governor = { dpr, every, median } for tests and tools.
+  const gov = { dpr: Math.min(window.devicePixelRatio || 1, config.maxDpr), every: 1, n: 0, times: [], prev: 0, wait: 0, waited: 0 };
+  rec.governor = { dpr: gov.dpr, every: 1, median: 0 };
+  function govern(now, cost) {
+    // (the time a frame takes: the gap since the last draw less the governor's own wait, per frame drawn or skipped)
+    const gap = gov.prev ? Math.max(0, now - gov.prev - gov.waited) / gov.every : 0;
+    if (gov.prev) gov.times.push(gap);
+    gov.prev = now; gov.waited = 0;
+    const floor = 0.5;
+    // (one frame over 250 ms, or a draw over 120 ms: a CPU renderer; the floor and every other frame at once)
+    let worse = cost > 120 || gap > 250 ? 2 : 0;
+    if (!worse && gov.times.length >= 6) {
+      const m = gov.times.slice(-6).sort((a, b) => a - b)[3];
+      rec.governor.median = Math.round(m);
+      if (m > 40) worse = 1;
+    }
+    if (worse) {
+      gov.times = [];
+      if (gov.dpr > floor + 0.01) gov.dpr = worse === 2 ? floor : Math.max(floor, Math.round(gov.dpr * 0.7 * 100) / 100);
+      else gov.every = Math.min(3, gov.every + 1);
+      if (worse === 2) gov.every = Math.max(gov.every, 2);
+      ctx.renderer.setPixelRatio(gov.dpr); ctx.renderer.setSize(ctx.w, ctx.h, false);
+      rec.governor.dpr = gov.dpr; rec.governor.every = gov.every;
+    }
+    gov.wait = cost > 16 ? cost : 0;
+  }
+  function loop(now) {
+    if (!running) return;
+    if (++gov.n % gov.every === 0) { const t = performance.now(); draw(now); govern(now, performance.now() - t); }
+    if (gov.wait) { const w = gov.wait; gov.wait = 0; gov.waited = w; raf = 0; timer = setTimeout(() => { timer = 0; if (running) raf = requestAnimationFrame(loop); }, w); }
+    else raf = requestAnimationFrame(loop);
+  }
+  let timer = 0;
+  function resume() { if (running || !api || stillOnly || !onScreen || document.hidden) return; running = true; last = 0; gov.prev = 0; gov.waited = 0; gov.times = []; set('live'); raf = requestAnimationFrame(loop); }
+  function pause() { if (!running) { if (api && !stillOnly && rec.state === 'live') set('paused'); return; } running = false; cancelAnimationFrame(raf); clearTimeout(timer); timer = 0; set('paused'); }
   }
 }
 
