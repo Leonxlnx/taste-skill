@@ -1888,9 +1888,10 @@ if (cmd === 'deal') {
       : ['software', 'tech', 'finance'].includes(fit) || TECH.has(page) || (hue !== null && hue > 180 && hue < 290) ? 'cool' : 'neutral';
     return { id, ...G[id] };
   })();
+  const typeEv = sd.typeEvents(scenes, { ...bigPiece, ...storyBack }, { brief: briefWords, name: clientName, page, turnRow: turn.row || '', signature: signatureRow });
   const plan = {
     architecture: architecture.pick.id,
-    ...(photoGrade ? { grade: photoGrade } : {}),
+    ...(photoGrade ? { grade: photoGrade } : {}), typeEvents: typeEv,
     scenes, moment: big,
     picture: { id: pictureDeal.pick.id, family: pictureDeal.pick.family, returns: pictureDeal.returns }, words: wordsDeal, scale: scaleDeal.id, wordmark: { face: wordmarkDeal.face, big: wordmarkDeal.big },
     rhythm, ...(signatureOwn ? { signature: signatureOwn } : {}),
@@ -1995,6 +1996,7 @@ if (cmd === 'deal') {
     const earlyRows = toolForm || sdRows.length < 6 ? [] : sdRows.slice(1, 4).filter(r => EARLY_PRACTICAL.test(r.family || '') || r.form).map(r => r.id.split(/\s/)[0]);
     const formRow = scenes.find(s => s.role === 'practical')?.id;
     line('forms', (earlyRows.length ? earlyRows.join(', ') + ' stand' + (earlyRows.length === 1 ? 's' : '') + ' in the first three screens after the hero: build ' + (earlyRows.length === 1 ? 'it' : 'them') + ' as part of the story, no fields and no price cards there (the hours or the prices as one line in the scene, the times on the picture); ' : '') + 'one form scene a page' + (formRow ? ', ' + formRow.split(/\s/)[0] : ', the last') + ', plus the nav action and the close\'s button; no booking bar on the hero or right after it when the page ends on its form.');
+    sd.typeEventLines(typeEv).forEach((l, i) => i ? console.log(pad + l) : line('type scale', l));
     if (photoGrade) line('grade', photoGrade.id + (photoGrade.id === 'mono' ? ' (no colour)' : ' (b* ' + (photoGrade.temp > 0 ? '+' : '') + photoGrade.temp + ', saturation ' + photoGrade.sat + ')') + ': every photograph on the page in one grade. Put data-grade="' + photoGrade.id + '" on <html> (system.css applies it to photographs only, never to 3D, screens or drawn work; plan.json grade) and pick the stand-ins near that look: never three grades on one page (the gate WARNs photo-grade).');
     if (priceRows.length) line('prices', 'the brief names no prices for ' + priceRows.join(', ') + ': they stay the client\'s to fill (references/copy.md: <span data-price="to-fill">€ –</span>, each listed under Client must supply), and the scene still looks finished: the dish, piece or room names large in the display or statement face, each to-fill price small after its name in the text tone; never a price column, a table of dashes or a grid of cards with a dash in each.');
   }

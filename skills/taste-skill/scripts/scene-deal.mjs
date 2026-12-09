@@ -16,7 +16,7 @@
   marks it data-big="<id>".
 
   The scene roles (data-scene on each section): bleed, display, object, screen, split, quiet, practical. Heading roles:
-  display (8 to 14vw, one line), statement (4.5 to 7vw), quiet (caption size); half the headings at most are quiet. Dealt so that at least three scenes after the hero are bleed, object or
+  display (8 to 14vw, one line), statement (5.5 to 7vw), quiet (caption size); half the headings at most are quiet. Dealt so that at least three scenes after the hero are bleed, object or
   screen (the big piece counts), at least two headings after the hero are display or statement (three to six
   statements a page), one or two scenes are quiet, at most two are practical and those near the end, a display line
   stands one to three times on a place, a studio or a game, and no two neighbours share a role.
@@ -325,6 +325,41 @@ export function sceneFacts(scenes, big = {}) {
   };
 }
 
+/* type as an event (fix-40 deal item 7; the r19 critic: "no big type: one modest heading size on every screen"; the
+   round's sheets: Halde never above 4.5vw, the peak study's statements 5.2 to 6.7vw and a frame-filling word or figure
+   once or twice a page). Statements of composed scenes at 5.5 to 7vw, two lines at most; one or two display moments where
+   the story peaks: one word, name or figure at 12 to 22vw set into the scene's picture or ground, the figure the story
+   turns on. Returns { statement: [5.5, 7], moments: [{ row, word, why }] } (plan.json typeEvents) */
+const NOT_PLACE = /^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|The|Our|We|OpenTelemetry)$/;
+export function typeEvents(scenes = [], big = {}, o = {}) {
+  const brief = String(o.brief || ''), name = String(o.name || '').trim(), n = scenes.length;
+  if (n < 3) return { statement: [5.5, 7], moments: [] };
+  // the words: a glaze, a count the brief gives (never a price), a place it names, else the client's name
+  const words = [];
+  if (big.glazes?.length) words.push({ word: big.glazes[0].name, why: 'the first glaze' });
+  const count = /(?:^|[\s(])(\d[\d,.']*)(?:-|\s)(?!(?:francs?|euros?|dollars?|pounds?|chf|eur|usd|gbp|kr)\b)([a-z][a-z-]+)/i.exec(brief);
+  if (count && !/^(?:am|pm|a|to|and|or)$/i.test(count[2])) words.push({ word: count[1], why: 'the count the brief gives (' + count[1] + ' ' + count[2] + ')' });
+  const places = [...brief.matchAll(/\b(?:in|at|of|below|near|above|under|from)\s+(?:the\s+)?(\p{Lu}[\p{L}'’-]+(?:[\s-]\p{Lu}[\p{L}'’-]+)*)/gu)].map((m) => m[1]).filter((p) => !NOT_PLACE.test(p) && !name.includes(p) && !p.includes(name || '\u0000'));
+  if (places.length) words.push({ word: places[0], why: 'the place the brief names' });
+  if (name) words.push({ word: name, why: 'the client’s name' });
+  if (!words.length || (words.length === 1 && words[0].word === name && ['software', 'tech'].includes(String(o.page)))) words.unshift({ word: '<the product’s one number>', why: 'the figure the product shows (a duration, a count, a result) at the turn' });
+  // the scenes: the peak (the big piece's row after the hero, the turn, the signature, the second change), then a display line
+  const ids = scenes.map((s) => s.id), at = (r) => { const i = ids.indexOf(String(r || '')); return i > 0 && scenes[i].role !== 'practical' ? scenes[i].id : ''; };
+  const big1 = (r) => { const id = at(r); return id && ['bleed', 'object', 'screen', 'split', 'display'].includes(scenes[ids.indexOf(id)].role) ? id : ''; };
+  const peak = at(big.row) || big1(o.turnRow) || big1(o.signature) || big1(big.second?.row) || (scenes.find((s, i) => i > 0 && ['bleed', 'object', 'screen'].includes(s.role)) || {}).id || '';
+  const rows = [peak];
+  const disp = scenes.find((s, i) => i > 0 && s.role === 'display' && s.id !== peak);
+  if (n >= 7 && disp) rows.push(disp.id);
+  const moments = rows.filter(Boolean).map((row, i) => ({ row, word: (words[i] || words[0]).word, why: (words[i] || words[0]).why }));
+  return { statement: [5.5, 7], moments };
+}
+export function typeEventLines(ev = {}, o = {}) {
+  const px = (vw) => Math.round(vw * 14.4);
+  const out = ['statements of the composed scenes at 5.5 to 7vw (' + px(5.5) + ' to ' + px(7) + 'px at 1440), two lines at most; the hero headline at its template\'s largest size the hero size line allows, or the name or one noun alone at display size when the lead carries the offer; quiet and practical scenes keep small headings'];
+  for (const m of ev.moments || []) out.push('display moment on ' + m.row + ': "' + m.word + '" (' + m.why + ') at 12 to 22vw (' + px(12) + ' to ' + px(22) + 'px at 1440), one line, set into the scene\'s picture or ground (over its calm part, in the ground colour\'s ink), the largest type on its screen; one word or figure, never a sentence');
+  return out;
+}
+
 /* the colour idea (fix-37 item 1; r17: "grey on white ... no colour idea", "small type on cream"). One a plan, dealt
    by the palette, the kind and the brief; the scenes take their grounds from it, so at least two scenes after the
    hero stand on a ground that is not white, cream or pale grey:
@@ -524,7 +559,7 @@ export function typeUse(o = {}) {
   const d = o.display || 'the display face', t = o.text || d, one = d === t;
   const short = (one ? d + ' for everything, large and tight in the display and statement roles' : d + ' display / ' + t + ' text') + (o.mono ? ' / ' + o.mono + ' code only' : '');
   return { short, lines: [
-    d + (o.cls ? ' (' + o.cls + (o.weight ? ', ' + o.weight : '') + ')' : '') + ': every display heading (8 to 14vw, one line, leading 0.9 to 1), every statement heading (4.5 to 7vw, two lines at most, leading 1 to 1.08), the wordmark and the large figures. It is on the page at scale at least three times after the hero, never once in the hero only.',
+    d + (o.cls ? ' (' + o.cls + (o.weight ? ', ' + o.weight : '') + ')' : '') + ': every display heading (8 to 14vw, one line, leading 0.9 to 1), every statement heading (5.5 to 7vw, two lines at most, leading 1 to 1.08), the wordmark and the large figures. It is on the page at scale at least three times after the hero, never once in the hero only.',
     (one ? t + ' again, at reading sizes' : t) + ': leads, body, quiet headings, captions, fields, buttons, the nav.' + (o.mono ? ' ' + o.mono + ': code, commands and data in a product view, never a label or a heading.' : ' No mono on this page.')
       + (one ? ' One family carries both: the character comes from the jump in size, so nothing sits between 2.5vw and 4.5vw; when the name set at 12vw reads as a default face, take the next pairing.' : ''),
     // (fix-38 item 6; r18: labels and body "too small to read" on every page; the gate's readable-size WARN measures it)
@@ -539,7 +574,7 @@ export function sceneLines(scenes, o = {}) {
   const out = [
     scenes.map((s) => s.id + ' ' + s.role + '/' + H[s.heading]).join(' · '),
     'data-scene="<role>" on each section. bleed: a picture, film, 3D or screen edge to edge · display: one page-wide line of type is the visual · object: the product or one thing large, alone · screen: the app’s own view at full size · split: picture and words share the screen, the picture to the edge · quiet: a small text spread, the pause · practical: a form, prices, FAQ, hours (the only place boxed panels belong)',
-    'headings: D display (.h-display) 8 to 14vw on one line' + face + ' · S statement (.h-statement) 4.5 to 7vw' + face + ', two lines at most, where a chapter turns · q quiet (.h-quiet) caption size, under 2.5vw' + small + ': the picture is the big thing there. ' + quiet + ' of ' + scenes.length + ' headings are quiet (half at most); a heading dealt D or S is never set back to a section-heading size (40 to 56px at 1440 is neither role). One dominant thing a scene, a quiet scene under 25 words; the scale changes hard from scene to scene.',
+    'headings: D display (.h-display) 8 to 14vw on one line' + face + ' · S statement (.h-statement) 5.5 to 7vw' + face + ', two lines at most, where a chapter turns · q quiet (.h-quiet) caption size, under 2.5vw' + small + ': the picture is the big thing there. ' + quiet + ' of ' + scenes.length + ' headings are quiet (half at most); a heading dealt D or S is never set back to a section-heading size (40 to 56px at 1440 is neither role). One dominant thing a scene, a quiet scene under 25 words; the scale changes hard from scene to scene.',
   ];
   out.push('captions: words on a photograph (a bleed or split scene, the photo-bleed hero and its returns, each hour of day-journey, each step of pinned-chapter or sideways-chapter): a type-only caption, class sc-caption, over the picture\'s own dark area or a soft scrim from its edge, or beside the picture on the page ground; never a filled panel, card or box over a photograph (no background, border or radius on the words).');
   if (prac.length) out.push('practical (' + prac.map((s) => s.id + (s.ground ? ' on ' + s.ground : '')).join(', ') + '): a scene like the others, on its dealt ground (the page’s or the colour idea’s), never a white or pale panel laid on a cream, coloured or dark page. The heading in the statement role' + face + '; the form or the prices at the scene’s scale: fields set straight on the ground in the page’s type (a rule under each or a tint of the ground, the label in the text face, inputs 18px or more), prices as large figures in a row or a plain list, one button. ' + (prac.length > 1 ? 'The two practical rows stand near the end of the page; ' : 'It stands near the end of the page; ') + 'prices, hours or a short form earlier on the page are set as plain lines inside a split or a quiet scene, never a third panel.');
