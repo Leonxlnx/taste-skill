@@ -156,7 +156,8 @@ export function studyLib(grounds, typeIdea = false) {
           const steps = Math.min(16, Math.max(1, Math.ceil((to - from) / (H * 0.5))));
           for (let k = 0; k <= steps; k++) {
             scrollTo(0, from + (to - from) * k / steps);
-            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+            // (a scrubbed stage eases toward the scroll position: a few frames for it to arrive)
+            await new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 140));
             for (const e of els) {
               const r = e.getBoundingClientRect();
               const a = Math.max(0, Math.min(r.right, W) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0));
@@ -202,7 +203,7 @@ export function studyLib(grounds, typeIdea = false) {
       let best = 0;
       for (let k = 0; k <= steps; k++) {
         scrollTo(0, from + (to - from) * k / steps);
-        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        await new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 140));
         best = Math.max(best, await coverAt(scrollY, parts));
       }
       scrollTo(0, 0);
@@ -285,6 +286,18 @@ export const studyMod = {
           msg: `the page says ${Wd.words} words over ${Wd.screens} screens outside the nav, the footer${Wd.ui ? ` and its product windows (${Wd.ui} more there, the product's own, not counted)` : ''}; ${plan ? 'the plan\'s budget is' : 'a page of ' + Wd.sections + ' sections has a budget of'} about ${b.target} over ${b.screens} screens (warned past ${b.warn}; the studied pages say about 290 over 7.5)`,
           fix: studyMod.fixes['word-budget'] });
       }
+    } finally { await tab.close(); }
+    // the scenes are measured as a visitor sees them, with the page's motion running: the kit's motion.js keeps still
+    // for a headless browser, so this tab is told it is Chrome (as rule-checks.mjs does for motion-big); a held stage
+    // that grows a picture to the full screen shows it there, never its still grid
+    const live = await ctx.openTab({ width: 1440, height: 900, mobile: false });
+    try {
+      const ua = String((await ctx.cdp.send('Browser.getVersion', {}).catch(() => null))?.userAgent || '').replace(/HeadlessChrome/g, 'Chrome');
+      if (ua) await live.send('Emulation.setUserAgentOverride', { userAgent: ua }).catch(() => {});
+      await live.goto(ctx.url);
+      await ctx.safe('scene settle', async () => { if (ctx.waitReady) await ctx.waitReady(live); await live.eval('(async () => { try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]); } catch {} document.documentElement.style.scrollBehavior = "auto"; await new Promise((r) => setTimeout(r, 1200)); return 1; })()', 30000); });
+      await live.eval('(' + studyLib.toString() + ')(' + JSON.stringify(pictureGrounds()) + ', ' + JSON.stringify(planPicture(ctx.pageFile).family === 'type') + ')');
+      const tab = live;
       // scene-flat (v2.5.5): on a page of five sections or more, fewer than three sections after the hero where one thing
       // owns the screen (60% of 1440 x 900 at some scroll position, or a page-wide line of type) FAILs; boxed-flood WARNs
       // when more than half the sections after the hero are boxed panels or cards on a flat ground
@@ -310,7 +323,7 @@ export const studyMod = {
             : `the plan deals the big piece ${big.id}${big.row ? ' on ' + big.row : ''} (${big.how}) and no element carries data-big="${big.id}"${B.marked && B.marked.length ? ` (the page marks ${B.marked.map((x) => `data-big="${x}"`).join(', ')})` : ''}`,
           fix: studyMod.fixes['big-missing'] });
       }
-    } finally { await tab.close(); }
+    } finally { await live.close(); }
     return F;
   },
 };
