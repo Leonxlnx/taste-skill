@@ -56,8 +56,9 @@ function spanEnd(html, i, tag) {
 // A brief about a museum, antiques or an archive is left alone.
 const LIVING = /\bhand[- ]?(made|thrown|built|crafted)\b|\bthrown\b|\bstudio\b|\bworkshop\b|\batelier\b|\bmakers?\b|\bpotters?\b|\bceramicists?\b|\bcraft(s|ed|speople|sman|swoman)?\b|\bsmall[- ]batch\b|\bbespoke\b/i;
 const OLD_BRIEF = /museum|\bantiques?\b|\bauction|\barchive|\bantiquarian|\bheritage\b|\bvintage dealer/i;
-const MUSEUM = /museum|\bdynast(y|ies)\b|\baccession\b|\bantiques?\b|\bancient\b|\bmedieval\b|\bcentury\b|\bcenturies\b|\bBCE?\b|\bB\.C\.|\bcollection of\b|\b(song|tang|ming|qing|yuan|han|jin|edo|joseon|goryeo|heian|muromachi|momoyama|kamakura|nara|jomon|meiji|safavid|ottoman|byzantine|roman|etruscan|mycenaean|minoan|islamic|mamluk|timurid)\b[ ,_-]+(dynasty|period|era|empire|ware)\b|\bc\. ?\d{3,4}\b|\bNGA\b|\bLACMA\b|\bthe met\b|\brijks|\bsmithsonian\b|\bfreer\b/i;
-export const museumWords = (p) => { const t = [p.alt, decodeURIComponent(String(p.page || '').split('/').pop() || '').replace(/_/g, ' '), p.source, p.title].filter(Boolean).join(' | '); const m = t.match(MUSEUM); return m ? m[0] : ''; };
+// the one museum word list (photos.mjs's maker search adds a bare 'period' and years before 1970 on top of it)
+export const MUSEUM_WORDS = /museum|musée|museo|\bantiquit|\bcollections of\b|\bdynast(y|ies)\b|\baccession\b|\bantiques?\b|\bancient\b|\bmedieval\b|\bcentury\b|\bcenturies\b|\bBCE?\b|\bB\.C\.|\bcollection of\b|\b(song|tang|ming|qing|yuan|han|jin|edo|joseon|goryeo|heian|muromachi|momoyama|kamakura|nara|jomon|meiji|safavid|ottoman|byzantine|roman|etruscan|mycenaean|minoan|islamic|mamluk|timurid)\b[ ,_-]+(dynasty|period|era|empire|ware)\b|\bc\. ?\d{3,4}\b|\bNGA\b|\bLACMA\b|\bthe met\b|\brijks|\bsmithsonian\b|\bfreer\b/i;
+export const museumWords = (p) => { const t = [p.alt, decodeURIComponent(String(p.page || '').split('/').pop() || '').replace(/_/g, ' '), p.source, p.title].filter(Boolean).join(' | '); const m = t.match(MUSEUM_WORDS); return m ? m[0] : ''; };
 
 export function photoSubjectChecks(html, pageDir, { category = '', notes = '', brief = '' } = {}) {
   const out = [];

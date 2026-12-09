@@ -83,6 +83,7 @@ import { imageSize } from './image-size.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { request } from './lib/net.mjs';
+import { MUSEUM_WORDS as SHARED_MUSEUM } from './lib/photo-subject.mjs';
 import { ffmpeg, hasFfmpeg } from './lib/proc.mjs';
 import { writeFile, writeJson, copyFile, moveFile, ensureDir, makeTempDir } from './lib/files.mjs';
 import { recentPath } from '../assets/layout/recent.mjs';
@@ -807,7 +808,9 @@ export const offRoom = (title, categories = '') => NOT_A_ROOM.test(String(title)
 // check reads too (gate-38 item 6)
 export const MAKER_BRIEF = /hand-?made|hand ?thrown|thrown on the wheel|stoneware|earthenware|porcelain|ceramic|potter|\bkiln|glaze|\bstudio\b|workshop|atelier|\bmakers?\b|weav(?:e|er|ing)|woodwork|joiner|leather ?work|blacksmith|letterpress|bookbind/i;
 export const MUSEUM_BRIEF = /\bmuseums?\b|\bantiques?\b|\bantiquarian|\bauction|\bheritage\b|archaeolog|\bcollectors?\b|\bart gallery|\bgallery of\b/i;
-export const MUSEUM_WORDS = /museum|musée|museo|smithsonian|\bdynast(?:y|ies)\b|\bperiod\b|\baccession\b|\bcollections? of\b|\bantiques?\b|\bantiquit|\bcentur(?:y|ies)\b|\bB\.?C\.?E?\b|\b(?:1[0-8]\d\d|19[0-6]\d)s?\b/i;
+// one list: lib/photo-subject.mjs holds it for the gate's museum-photo check; the search adds a bare 'period' and a
+// year before 1970 (a file title like 'Bowl, 1650'), which the gate leaves out (an 'IMG 1234' file name is no museum)
+export const MUSEUM_WORDS = new RegExp(SHARED_MUSEUM.source + '|\\bperiod\\b|\\b(?:1[0-8]\\d\\d|19[0-6]\\d)s?\\b', 'i');
 // a potter's stand-in names its craft in the title or categories (a "stoneware bowl" search also finds the Super Bowl)
 const POTTERY_BRIEF = /stoneware|earthenware|porcelain|ceramic|potter|\bkiln|glaze/i;
 const POTTERY_FILE = /stoneware|earthenware|porcelain|ceramic|potter|pottery|\bkiln|glaze|\bclay\b|tableware|crockery/i;
