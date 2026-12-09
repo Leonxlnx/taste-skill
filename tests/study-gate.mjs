@@ -105,8 +105,8 @@ try {
   };
   const errors = [];
   const run = (file, type = 'place') => studyMod.run({ url: `http://127.0.0.1:${port}/${file}`, pageFile: path.join(dir, file), type, first: true, openTab, waitReady: async () => {}, safe: async (n, fn) => { try { return await fn(); } catch (e) { errors.push(n + ': ' + e.message); return null; } } });
-  // (fix-40's walk: type-event, stage-cut, void-screen, forms-twice are tests/forty-pass.mjs's; poster-screen tests/poster-screen.mjs's)
-  const checks = (F) => F.filter((f) => !['type-event', 'stage-cut', 'void-screen', 'forms-twice', 'poster-screen'].includes(f.check)).map((f) => f.check).sort();
+  // (fix-40's walk: type-event, stage-cut, void-screen, forms-twice are tests/forty-pass.mjs's)
+  const checks = (F) => F.filter((f) => !['type-event', 'stage-cut', 'void-screen', 'forms-twice'].includes(f.check)).map((f) => f.check).sort();
 
   const F1 = await run('flat.html');
   assert.deepEqual(errors, [], 'the module ran without a thrown check: ' + errors.join(' | '));

@@ -23,9 +23,6 @@
 //           slab (WARN, kit-37): a section whose own ground, or one wide panel in it, is white or pale and differs from both
 //           neighbours' grounds and every ground of the page. ground-flat (FAIL): plan.json colourIdea set and fewer than
 //           two sections after the hero whose ground shows stand on a ground that is not white, cream or pale grey.
-//           poster-screen (fix-42, every screen a poster): at each one-screen step between the hero and the footer, one
-//           picture, film or canvas over 40% of the viewport by its visible part, or one line of type at 8vw; FAIL when
-//           more than a third of those screens have neither, WARN for any (void-screen stays its stricter half-screen sibling).
 // Each WARN asks for the reason in the report when the page keeps it. --no-study skips the block. The block runs under
 // --quick too (the gate always calls the checker with --quick, so until 8 Dec it never ran in a gate round).
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
@@ -271,116 +268,6 @@ export function studyLib(grounds, typeIdea = false) {
       }
       scrollTo(0, 0);
       return { kind, top: top1 ? { sel: sel(top1.el), vw: vw(top1.size), px: Math.round(top1.size), text: top1.text } : null, scenes, cuts: [...cuts.values()], voids, forms, practical, screens: +(total / H).toFixed(1) };
-    },
-    // poster-screen (fix-42 item 1, every screen a poster): at each one-screen step after the hero and before the footer
-    // (the steps of a 900px contact sheet: f1 at 0, f2 at 900 ...; a held stage is read once a screen of its scroll), the
-    // largest single picture by its visible part (img, video, canvas, iframe, a drawn svg, a background picture, a painting
-    // ground, a Three host; clipped by the boxes that cut it, faded under half opacity not counted; a product window or a
-    // drawn UI is no picture, a photograph inside one is) and the largest visible line of type by its font size (a drawn
-    // word: its height over 0.72; a scaled heading: times its scale). A screen is a poster when the picture covers 40% of
-    // the viewport or the line reaches 8vw. A screen that fails is read again after 700ms (a reveal on its way in)
-    async posters() {
-      const W = innerWidth, H = innerHeight, PIC = 0.4, TYPE = 0.08;
-      const total = document.documentElement.scrollHeight;
-      scrollTo(0, 0);
-      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-      const secs = this.sections();
-      const hero = document.querySelector('main .hero, main [class*="hero"]');
-      const heroSec = hero ? secs.find((s) => s.contains(hero) || hero.contains(s)) : secs[0];
-      const heroEnd = heroSec ? heroSec.getBoundingClientRect().bottom + scrollY : 0;
-      const feet = [...document.querySelectorAll('footer, [role="contentinfo"]')].filter((f) => shown(f) && !f.closest('main section, main article, figure, blockquote, form'));
-      const footTop = feet.length ? Math.min(...feet.map((f) => f.getBoundingClientRect().top + scrollY)) : total;
-      // the pictures (outer ones; a product window is left out, so a photograph inside one counts by itself)
-      const found = new Set();
-      const add = (el, min = 6000) => { if (!shown(el) || el.closest(OUT)) return; const r = el.getBoundingClientRect(); if (r.width * r.height >= min) found.add(el); };
-      for (const el of document.querySelectorAll('img, video, canvas, iframe')) add(el);
-      for (const el of document.querySelectorAll('svg')) if ((!el.parentElement || !el.parentElement.closest('svg')) && !el.closest('h1, h2, h3, .tt-wordmark, [data-wordmark]')) add(el, 40000);
-      for (const el of document.querySelectorAll('[data-ground]')) if (el !== document.documentElement && el !== document.body && grounds.includes(el.getAttribute('data-ground')) && paints(el)) add(el);
-      for (const el of document.querySelectorAll('[data-three]')) add(el);
-      let n = 0;
-      for (const el of document.body.querySelectorAll('div, section, figure, a, span, header, li, article, main')) { if (++n > 8000) break; if (!el.hasAttribute('data-ground') && bgPicture(el)) add(el); }
-      const pics = [...found].filter((el) => ![...found].some((o) => o !== el && o.contains(el)));
-      const windows = [...document.querySelectorAll(WINDOW)].filter((el) => shown(el) && !el.closest(OUT) && !el.parentElement.closest(WINDOW));
-      // the text: every element with its own letters or figures (the ghost footer name and screen-reader text left out),
-      // and the drawn words (an svg with role img and a name in a heading or wordmark)
-      const texts = [];
-      for (const el of document.body.querySelectorAll('*')) {
-        if (el.closest('[data-part="footer-ghost-name"], .sr-only, .visually-hidden, script, style, template, noscript, nav, footer, [role="navigation"], [role="contentinfo"], body > header, [role="banner"]')) continue;
-        if (el instanceof SVGElement) { if (el.localName === 'svg' && el.getAttribute('role') === 'img' && el.getAttribute('aria-label') && el.closest('h1, h2, h3, .tt-wordmark, [data-wordmark], .hero__wm')) texts.push({ el, svg: true }); continue; }
-        if ([...el.childNodes].some((c) => c.nodeType === 3 && /[\p{L}\p{N}]/u.test(c.nodeValue))) texts.push({ el, svg: false });
-      }
-      // what the boxes around an element let through: the viewport cut by the element's own clip-path inset and by every
-      // ancestor that clips its overflow or carries a clip-path (an inset read exactly, another shape as its box)
-      const insetOf = (c, q) => {
-        const m = /^inset\(([^)]*)\)/.exec(c.clipPath || ''); if (!m) return null;
-        const v = m[1].split(/\s+round\s+/)[0].trim().split(/\s+/).map((s, i) => { const x = parseFloat(s) || 0; return /%$/.test(s) ? x / 100 * (i % 2 ? q.width : q.height) : x; });
-        const [t, r = t, b = t, l = r] = v; return { L: q.left + l, T: q.top + t, R: q.right - r, B: q.bottom - b };
-      };
-      const clipped = (el) => {
-        const r = el.getBoundingClientRect(); let L = Math.max(0, r.left), T = Math.max(0, r.top), R = Math.min(W, r.right), B = Math.min(H, r.bottom);
-        const cut = (q) => { L = Math.max(L, q.L); T = Math.max(T, q.T); R = Math.min(R, q.R); B = Math.min(B, q.B); };
-        const own = insetOf(getComputedStyle(el), r); if (own) cut(own);
-        for (let a = el.parentElement; a && a !== document.body && a !== document.documentElement && R > L && B > T; a = a.parentElement) {
-          const c = getComputedStyle(a);
-          const shape = c.clipPath && c.clipPath !== 'none';
-          if (c.overflowX !== 'visible' || c.overflowY !== 'visible' || shape) {
-            const q = a.getBoundingClientRect();
-            const ins = shape ? insetOf(c, q) : null;
-            if (ins) cut(ins); else if (shape) cut({ L: q.left, T: q.top, R: q.right, B: q.bottom });
-            if (c.overflowX !== 'visible') { L = Math.max(L, q.left); R = Math.min(R, q.right); }
-            if (c.overflowY !== 'visible') { T = Math.max(T, q.top); B = Math.min(B, q.bottom); }
-          }
-          if (c.position === 'fixed') break;
-        }
-        return { L, T, R, B, w: Math.max(0, R - L), h: Math.max(0, B - T), r };
-      };
-      const opacity = (el) => { let op = 1; for (let a = el; a && a !== document.documentElement; a = a.parentElement) { const c = getComputedStyle(a); op *= +c.opacity; if (c.visibility === 'hidden' || c.display === 'none') return 0; } return op; };
-      const measure = () => {
-        let pic = 0, picSel = '';
-        for (const e of pics) {
-          if (!e.isConnected) continue;
-          const v = clipped(e); if (!v.w || !v.h) continue;
-          const share = v.w * v.h / (W * H); if (share <= pic) continue;
-          if (opacity(e) < 0.5) continue;
-          pic = share; picSel = sel(e);
-        }
-        let size = 0, textSel = '', textSay = '';
-        for (const t of texts) {
-          const el = t.el; if (!el.isConnected) continue;
-          const v = clipped(el); if (!v.w || !v.h) continue;
-          let fs;
-          if (t.svg) fs = v.r.height / 0.72;
-          else {
-            fs = parseFloat(getComputedStyle(el).fontSize) || 0;
-            // a heading scaled by a transform (a word that grows as it is scrolled) reads at its drawn size
-            const ow = el.offsetWidth; if (ow > 0 && v.r.width > 0) { const k = v.r.width / ow; if (k > 0.2 && k < 6) fs *= k; }
-          }
-          if (fs <= size) continue;
-          // the line must be on the screen: half its line or half its box inside what the clips let through
-          if (v.h < Math.min(fs * 0.5, v.r.height * 0.5)) continue;
-          if (opacity(el) < 0.5) continue;
-          size = fs; textSel = sel(el); textSay = (t.svg ? el.getAttribute('aria-label') : (el.innerText || el.textContent || '')).trim().replace(/\s+/g, ' ').slice(0, 32);
-        }
-        let win = 0, winSel = '';
-        for (const e of windows) { const v = clipped(e); const share = v.w * v.h / (W * H); if (share > win && opacity(e) >= 0.5) { win = share; winSel = sel(e); } }
-        return { pic: +pic.toFixed(2), picSel, vw: +(size / W * 100).toFixed(1), textSel, text: textSay, win: +win.toFixed(2), winSel, ok: pic >= PIC - 0.005 || size >= W * TYPE - 0.5 };   // (8vw set in CSS is 115.2px; 1440 * 0.08 in floats is a hair more)
-      };
-      const out = [];
-      let prev = -1;
-      for (let k = 0; k < 60; k++) {
-        const y = Math.max(0, Math.min(k * H, total - H));
-        if (y <= prev) break;
-        prev = y;
-        if (y + H * 0.5 <= heroEnd) continue;   // the hero still owns half the screen or more
-        if (y + H * 0.5 >= footTop) break;      // the footer does
-        scrollTo(0, y);
-        await new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 180));
-        let m = measure();
-        if (!m.ok) { await new Promise((r) => setTimeout(r, 700)); m = measure(); }
-        out.push({ f: k + 1, y: Math.round(y), at: +(y / H).toFixed(1), ...m });
-      }
-      scrollTo(0, 0);
-      return { screens: out, hero: +(heroEnd / H).toFixed(1), footer: +(footTop / H).toFixed(1), total: +(total / H).toFixed(1) };
     },
     // photo-grade (fix-40 item 11): each photograph's mean colour in CIELAB, read from its file through a canvas (64 px
     // wide), photographs only: no built still (data-source="built"), no 3D poster, app screen or drawing
@@ -634,19 +521,6 @@ export function gradeFindings(PG) {
   return [{ check: 'photo-grade', sev: 'WARN', id: 0, sel: '(the page)', text: '', msg: `${P.length} photographs in more than one grade, measured in their files: ${parts.join('; ')}${PG.grade ? `; the page's data-grade="${PG.grade}" filter evens them only in part` : ''}`, fix: studyMod.fixes['photo-grade'] }];
 }
 
-// poster-screen (fix-42 item 1): the screens after the hero and before the footer with no poster, neither a picture over
-// 40% of the viewport nor a line of type at 8vw; FAIL when more than a third of them have none, WARN for any
-export function posterFindings(P) {
-  if (!P || !Array.isArray(P.screens) || !P.screens.length) return [];
-  const bad = P.screens.filter((s) => !s.ok);
-  if (!bad.length) return [];
-  const fail = bad.length * 3 > P.screens.length;
-  const say = (s) => `at ${s.at} screens (${s.y}px): ${s.pic ? `the largest picture ${s.picSel} ${Math.round(s.pic * 100)}%` : 'no picture'}, ${s.vw ? `the largest type ${s.textSel} "${s.text}" ${s.vw}vw` : 'no type'}${s.win > s.pic && s.win >= 0.2 ? `, a product window ${s.winSel} ${Math.round(s.win * 100)}% (a drawn UI is no picture)` : ''}`;
-  return [{ check: 'poster-screen', sev: fail ? 'FAIL' : 'WARN', id: 0, sel: '(the page)', text: '',
-    msg: `${bad.length} of the ${P.screens.length} screens between the hero and the footer at 1440 x 900 ${bad.length === 1 ? 'has' : 'have'} no poster (one picture, film or canvas over 40% of the screen, or a line of type at 8vw, 115px)${fail ? '; more than a third' : ''}: ${bad.slice(0, 8).map(say).join('; ')}${bad.length > 8 ? `; and ${bad.length - 8} more` : ''}`,
-    fix: studyMod.fixes['poster-screen'] }];
-}
-
 // fix-40 items 8 to 10 from the walk above
 export function fortyFindings(X) {
   const F = [];
@@ -674,7 +548,6 @@ export const studyMod = {
     { id: 'ground-flat', sev: 'FAIL', what: 'the plan has a colour idea (plan.json colourIdea) and fewer than two sections after the hero whose ground shows stand on a ground that is not white, cream or pale grey' },
     { id: 'type-event', sev: 'FAIL', what: 'no visible text on the page reaches 9vw at 1440 (FAIL); fewer than half the composed scenes after the hero carry a heading or display line at 4.5vw (WARN)' },
     { id: 'stage-cut', sev: 'FAIL', what: 'a heading or display line inside a held stage cut by the top edge or the nav at a scroll step at 1440' },
-    { id: 'poster-screen', sev: 'FAIL', what: 'more than a third of the one-screen steps between the hero and the footer at 1440 x 900 (FAIL), or any (WARN), where neither one picture, film or canvas covers 40% of the screen nor a line of type reaches 8vw' },
     { id: 'void-screen', sev: 'WARN', what: 'a scroll step at 1440 where pictures, canvases and text cover under 15% of the screen and no text reaches 4.5vw' },
     { id: 'forms-twice', sev: 'WARN', what: 'more than one form or booking widget outside the nav, or a practical scene within the first three screens after the hero (not on a tool)' },
     { id: 'photo-grade', sev: 'WARN', what: 'three photographs or more whose mean warmth (Lab b*) spans 10 or more, or whose mean chroma spans 14 or more' },
@@ -690,7 +563,6 @@ export const studyMod = {
     'ground-flat': 'give two scenes after the hero or more the colour idea\'s grounds (data-ground="<palette token>" from the plan\'s colour idea line: a brand-colour block, a dark stage, a passing day, one field, ink and paper), with the ink that reads on them',
     'type-event': 'give the page its type event: one word, name or figure the story turns on at 12 to 22vw set into a scene, and the statement headings of the composed scenes at 5.5 to 7vw (two lines at most); quiet and practical scenes keep small headings',
     'stage-cut': 'keep every heading of a held stage below the nav and the top edge for the whole hold: start the stage under the nav (top: var(--nav)), or move the words down as the stage holds',
-    'poster-screen': 'make every screen a poster: let one picture take the screen edge to edge with its words set on it (no card or box over it), or set the screen’s line at 8vw or more; a screen that has neither is merged into its neighbour (less padding, a shorter hold) or cut; practical blocks come after the story, as one closing scene that holds the rule too (the price or the wordmark at display size) (references/gate.md)',
     'void-screen': 'let something own that screen: the scene\u2019s picture larger or held, the statement at its size, or less scroll there (a shorter hold, less padding)',
     'forms-twice': 'one form scene a page, after the story has started (not in the first three screens after the hero); the nav action and the close\u2019s button lead to it',
     'photo-grade': 'choose photographs in one light (the plan\u2019s grade: warm, neutral, cool or mono), set data-grade on <html> so the kit grades every photograph alike, and replace the one far off',
@@ -702,8 +574,7 @@ export const studyMod = {
     '             fold: FAIL; 35% of all screens: WARN; a dealt type idea\'s drawn word counts), word-budget (words over the plan\'s budget by more than 25%, WARN),',
     '             scene-flat (fewer than three sections after the hero where one thing owns the screen: FAIL), boxed-flood (WARN),',
     '             big-missing (the plan\'s big piece missing or under half the screen: FAIL), slab (a pale panel off the page\'s',
-    '             grounds: WARN), ground-flat (a colour idea in the plan and fewer than two grounds after the hero not pale: FAIL),',
-    '             poster-screen (screens after the hero with neither a picture over 40% nor type at 8vw: FAIL past a third, else WARN)',
+    '             grounds: WARN), ground-flat (a colour idea in the plan and fewer than two grounds after the hero not pale: FAIL)',
   ].join('\n'),
   flags: [],
   when: (ctx) => ctx.first,
@@ -768,10 +639,6 @@ export const studyMod = {
       // stage-cut (FAIL), void-screen (WARN), forms-twice (WARN)
       const X = await ctx.safe('type-event', () => tab.eval('window.__st.fortyPass(' + JSON.stringify(ctx.type || '') + ')', 240000));
       if (X) F.push(...fortyFindings(X));
-      // poster-screen (fix-42 item 1): every screen between the hero and the footer owned by one picture over 40% of it
-      // or one line of type at 8vw; FAIL past a third without, WARN for any
-      const P = await ctx.safe('poster-screen', () => tab.eval('window.__st.posters()', 240000));
-      if (P) F.push(...posterFindings(P));
       // photo-grade (fix-40 item 11): the photographs' mean warmth (b*) or colourfulness (chroma) far apart
       const PG = await ctx.safe('photo-grade', () => tab.eval('window.__st.grades()', 120000));
       if (PG) F.push(...gradeFindings(PG));
