@@ -7,7 +7,8 @@
 
   Options (data-three-opts): shape (bowl | plate | cup | vase), points ({ body, inner } in cm, instead of a shape),
   glazes (a list: preset names white, celadon, amber, tenmoku, black, palette tokens accent, ink, or CSS colours;
-  default ["white", "celadon", "tenmoku"]), clay (buff | white | red), fill (share of the frame height), shift (-0.4..0.4
+  default ["white", "celadon", "tenmoku"]), clay (buff | white | red), fill (share of the frame's width the piece
+  takes, 0.47; a tall piece is held to 78% of the height), shift (-0.4..0.4
   of the width, so words have the other side), tilt (degrees the camera looks down), seed (the speckle and the
   drips), centre (true drops every shift: stills for the stack), views (the beats, below).
   views: [{ at, throw, wet, wheel, dip, glaze, yaw, zoom, look, tilt, shift }] held at their keys (kit.keyed, 0.03
@@ -32,13 +33,13 @@
 // throw-first: the throw, the raw clay, the dip, each other glaze. Keys evenly spaced over 0..0.78 (finished-first) or
 // 0..0.72 (throw-first), so the last fifth is free for the section that slides over the stage.
 export function beatsFor(n = 3, order = 'finished-first') {
-  const wet = { throw: 0.72, wet: 1, wheel: 1, dip: 0, glaze: 0, zoom: 1.12, look: 0.42, tilt: 16 };
+  const wet = { throw: 0.72, wet: 1, wheel: 1, dip: 0, glaze: 0, zoom: 0.92, look: 0.42, tilt: 16 };
   const seq = [];
-  if (order !== 'throw-first') seq.push({ throw: 1, wet: 0, wheel: 0, dip: 1, glaze: 0, tilt: 17 });
-  seq.push(wet, { throw: 1, wet: 1, wheel: 1, dip: 0, glaze: 0, zoom: 1.04, look: 0.45, tilt: 18 }, { throw: 1, wet: 0, wheel: 0, dip: 0, glaze: 0, tilt: 18 },
-    { throw: 1, wet: 0, wheel: 0, dip: 1, glaze: 0, tilt: 19 });
-  for (let i = 1; i < n; i++) seq.push({ throw: 1, wet: 0, wheel: 0, dip: 1, glaze: i, tilt: i % 2 ? 22 : 17 });
-  if (order !== 'throw-first' && n > 1) seq.push({ throw: 1, wet: 0, wheel: 0, dip: 1, glaze: n, tilt: 17 });
+  if (order !== 'throw-first') seq.push({ throw: 1, wet: 0, wheel: 0, dip: 1, glaze: 0, tilt: 15 });
+  seq.push(wet, { throw: 1, wet: 1, wheel: 1, dip: 0, glaze: 0, zoom: 0.9, look: 0.45, tilt: 18 }, { throw: 1, wet: 0, wheel: 0, dip: 0, glaze: 0, tilt: 15 },
+    { throw: 1, wet: 0, wheel: 0, dip: 1, glaze: 0, tilt: 16 });
+  for (let i = 1; i < n; i++) seq.push({ throw: 1, wet: 0, wheel: 0, dip: 1, glaze: i, tilt: i % 2 ? 18 : 15 });
+  if (order !== 'throw-first' && n > 1) seq.push({ throw: 1, wet: 0, wheel: 0, dip: 1, glaze: n, tilt: 15 });
   const end = order === 'throw-first' ? 0.72 : 0.78;
   const out = seq.map((v, i) => ({ zoom: 1, look: 0.5, ...v, at: +((i * end) / Math.max(1, seq.length - 1)).toFixed(3), yaw: i * 32 }));
   out.push({ ...out.at(-1), at: 1, yaw: out.at(-1).yaw + 10 });
@@ -54,7 +55,7 @@ export default {
     points: { default: null },
     glazes: { default: null },
     clay: { default: 'buff', options: ['buff', 'white', 'red'] },
-    fill: { default: 0.68, min: 0.3, max: 0.9 },
+    fill: { default: 0.47, min: 0.2, max: 0.9 },
     shift: { default: 0, min: -0.4, max: 0.4 },
     tilt: { default: 16, min: 0, max: 60 },
     seed: { default: 7 },
@@ -139,9 +140,14 @@ export default {
     ctx.el.dataset.threeKeys = views.filter((q, i) => i < views.length - 1 || q.at < 1).map((q) => q.at).join(',');
     const fit = (view, lift) => {
       const vfov = (camera.fov * Math.PI) / 180;
-      const hNeed = Math.max(H, R * 0.9) / opts.fill, wNeed = (R * 3) / opts.fill / Math.max(0.2, camera.aspect);
-      const dist = Math.max(hNeed, wNeed) / 2 / Math.tan(vfov / 2) / view.zoom + R;
-      const a = (view.tilt * Math.PI) / 180, y = lift + (view.look - 0.5) * H + H * 0.5;
+      // fill: the share of the frame's width the piece takes (on a portrait frame most of it); a tall piece is held to
+      // 78% of the height as it is seen from the tilt
+      const a = (view.tilt * Math.PI) / 180, asp = Math.max(0.2, camera.aspect);
+      const share = asp < 1 ? Math.min(0.86, opts.fill * 1.75) : opts.fill;
+      const seenH = H * Math.cos(a) + 2 * R * Math.sin(a);
+      const vis = Math.max((2 * R) / share / asp, seenH / 0.78);
+      const dist = vis / 2 / Math.tan(vfov / 2) / view.zoom + R * 0.35;
+      const y = lift + (view.look - 0.5) * H + H * 0.5;
       camera.position.set(0, y + Math.sin(a) * dist, Math.cos(a) * dist);
       camera.lookAt(0, y, 0);
       const sh = opts.centre ? 0 : view.shift;
