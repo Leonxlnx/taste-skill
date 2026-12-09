@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Aster stills</title>
+<link rel="stylesheet" href="../../three/kit.css">
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format('woff2');font-weight:200 600;font-display:block}
+@font-face{font-family:'Hanken Grotesk';src:url(fonts/hanken.woff2) format('woff2');font-weight:300 700;font-display:block}
+html,body{margin:0;background:#15130f}
+:root{--bg:#15130f;--ink:#ede8df;--accent:#c8532a;--font-display:Fraunces, serif;--font-text:'Hanken Grotesk', sans-serif;--display-weight:400}
+#host{width:1440px;height:900px}
+</style></head><body>
+<div id="host" class="three" data-three="aster-kettle"></div>
+<script type="module">
+import { mount, config } from '../../three/kit.js';
+import piece from './kettle/piece.js';
+const q = new URLSearchParams(location.search);
+const host = document.getElementById('host');
+if (q.get('w')) { host.style.width = q.get('w') + 'px'; host.style.height = q.get('h') + 'px'; }
+if (q.get('bg')) { document.documentElement.style.setProperty('--bg', '#' + q.get('bg')); document.body.style.background = '#' + q.get('bg'); }
+host.setAttribute('data-three-opts', JSON.stringify({ finish: q.get('finish') || 'steel', frame: q.get('frame') || 'auto', ...(q.get('shift') ? { shift: parseFloat(q.get('shift')) } : {}) }));
+config.still = true;
+document.fonts.load('400 40px Fraunces'); document.fonts.load('500 40px "Hanken Grotesk"');
+await document.fonts.ready;
+mount(host, { ...piece, posterAt: parseFloat(q.get('at') || '0') });
+</script></body></html>

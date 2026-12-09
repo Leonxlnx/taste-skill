@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" class="no-js" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contour, a route planner for road cyclists</title>
+<meta name="description" content="Draw a route by tapping the map, see the climbs as an elevation profile, get the wind for the time you ride and send it to your bike computer. Free; Pro is EUR 6 a month. Made in Grenoble.">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#f1f3ee">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="own.css">
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+<a class="skip" href="#plans">Skip to the plans</a>
+
+<!-- the app's drawing, once: every view of the screen on this page is made of these parts (build.mjs draws the map) -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+  <g id="arrow"><path class="arw" d="M-15 0H13M6 -6L13 0L6 6"/></g>
+  <radialGradient id="g-rock" cx="1080" cy="360" r="330" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f6f7f3"/><stop offset=".55" stop-color="#eef1ea" stop-opacity=".7"/><stop offset="1" stop-color="#e6ebe1" stop-opacity="0"/></radialGradient>
+  <radialGradient id="g-sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5d7468" stop-opacity=".26"/><stop offset="1" stop-color="#5d7468" stop-opacity="0"/></radialGradient>
+  <radialGradient id="g-li" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="g-wood" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#cbdcc6"/><stop offset="1" stop-color="#cbdcc6" stop-opacity="0"/></radialGradient>
+  <g id="b-map">
+    <rect class="m-ground" width="1600" height="1000"/>
+    <ellipse fill="url(#g-wood)" cx="640" cy="560" rx="360" ry="260"/><ellipse fill="url(#g-wood)" cx="1380" cy="560" rx="300" ry="300"/><ellipse fill="url(#g-wood)" cx="820" cy="140" rx="330" ry="200"/><ellipse fill="url(#g-wood)" cx="150" cy="420" rx="260" ry="240"/>
+    <rect fill="url(#g-rock)" width="1600" height="1000"/>
+    <ellipse class="m-shade" cx="1190" cy="470" rx="250" ry="170" transform="rotate(38 1190 470)"/><ellipse class="m-shade" cx="500" cy="210" rx="190" ry="120" transform="rotate(38 500 210)"/><ellipse class="m-lit" cx="970" cy="270" rx="230" ry="130" transform="rotate(38 970 270)"/>
+    <g class="m-contours">{{CONTOURS}}</g>
+    <path class="m-river" d="{{RIVER}}"/>
+    <path class="m-road-case" d="{{ROADS}}"/><path class="m-road" d="{{ROADS}}"/>
+    <g class="m-town">{{TOWN}}</g>
+    <g class="m-peaks">{{PEAKS}}</g>
+  </g>
+  <path id="b-route" class="rt" d="{{ROUTE}}" pathLength="1"/>
+  <path id="b-tail" class="rt-tail" d="{{TAIL}}"/>
+  <g id="b-way">{{WAY}}</g>
+  <g id="b-top">
+    <rect class="p-bar" width="1600" height="62"/>
+    <path class="logo" d="M28 40c6-16 12-16 18-6s12 10 18-6"/>
+    <text class="t-name" x="76" y="39">Contour</text>
+    <text class="t-muted" x="190" y="39">Sunday loop over the pass</text>
+    <text class="t-muted" x="1340" y="39" text-anchor="end">Undo</text>
+    <g class="send"><rect class="btn-ink" x="1376" y="12" width="200" height="38" rx="19"/><text class="t-btn t-send" x="1476" y="37" text-anchor="middle">Send to device</text><text class="t-btn t-sent" x="1476" y="37" text-anchor="middle">Sent</text></g>
+  </g>
+  <g id="b-stats">
+    <rect class="p-card" width="292" height="232" rx="14"/>
+    <text class="t-lab" x="24" y="40">Distance</text><text class="t-val" x="24" y="78"><tspan id="t-km">{{KM}}</tspan> km</text>
+    <text class="t-lab" x="24" y="112">Climbing</text><text class="t-val" x="24" y="150">{{CLIMB}} m</text>
+    <text class="t-lab" x="24" y="184">Highest point</text><text class="t-val t-val--s" x="24" y="214">{{TOPM}} m</text>
+  </g>
+  <g id="b-profile">
+    <rect class="p-card" width="1228" height="208" rx="14"/>
+    <text class="t-lab" x="34" y="36">Elevation</text><text class="t-lab" x="1194" y="36" text-anchor="end">{{CLIMB}} m up over {{KM}} km</text>
+    <g transform="translate(34 52)">{{PROFILE_WIDE}}</g>
+  </g>
+  <g id="b-profile-n">
+    <rect class="p-card" width="592" height="208" rx="14"/>
+    <text class="t-lab" x="26" y="36">Elevation</text><text class="t-lab" x="566" y="36" text-anchor="end">{{CLIMB}} m up</text>
+    <g transform="translate(26 52)">{{PROFILE_NARROW}}</g>
+  </g>
+  <g id="b-wind">
+    <rect class="p-card" width="292" height="296" rx="14"/>
+    <text class="t-lab" x="24" y="40">Wind at <tspan id="t-time">09:00</tspan></text>
+    <circle class="w-ring" cx="70" cy="110" r="42"/><g transform="translate(70 110) scale(1.7)"><path class="arw arw--big" d="M-15 0H13M6 -6L13 0L6 6"/></g>
+    <text class="t-val" x="136" y="106"><tspan id="t-dir">NW</tspan></text><text class="t-lab" x="136" y="134"><tspan id="t-kmh">14</tspan> km/h</text>
+    <path class="w-track" d="M28 196H264"/><circle class="w-thumb" cx="28" cy="196" r="10"/>
+    <text class="t-tick" x="28" y="228" text-anchor="middle">07</text><text class="t-tick" x="146" y="228" text-anchor="middle">09</text><text class="t-tick" x="264" y="228" text-anchor="middle">11</text>
+    <path class="w-key" d="M24 262H52"/><text class="t-lab" x="62" y="268">Tailwind</text>
+  </g>
+  <g id="b-arrows">{{ARROWS}}</g>
+  <g id="b-device">
+    <rect class="d-body" width="236" height="396" rx="34"/>
+    <rect class="d-screen" x="12" y="12" width="212" height="372" rx="24"/>
+    <text class="d-lab" x="32" y="52">Sunday loop</text>
+    <g transform="translate(-26 28) scale(.178)"><use href="#b-route" class="d-route"/></g>
+    <path class="d-rule" d="M32 214H204"/>
+    <text class="d-lab" x="32" y="248">Distance</text><text class="d-val" x="32" y="284">{{KM}} km</text>
+    <text class="d-lab" x="32" y="318">Climbing</text><text class="d-val" x="32" y="354">{{CLIMB}} m</text>
+  </g>
+</defs></svg>
+
+<header class="nav">
+  <a class="nav__name" href="#top" aria-label="Contour, to the top"><svg viewBox="24 22 44 24" width="30" height="16" aria-hidden="true"><path class="logo" d="M28 40c6-16 12-16 18-6s12 10 18-6"/></svg>Contour</a>
+  <nav class="nav__links" aria-label="Page">
+    <a class="lk" href="#steps">How it works</a>
+    <a class="lk" href="#plans">Free and Pro</a>
+    <a class="nav__cta" href="#plans">Plan a route</a>
+  </nav>
+</header>
+
+<main>
+  <!-- scene 1: the app's screen is the stage. Stack first; html.spine-on pins one live screen and scrubs its states -->
+  <section class="spine" id="top" data-scene="screen" data-big="screen">
+    <div class="spine__stage">
+      <div class="win" aria-hidden="true">
+        <svg class="board" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+          <g id="u-cam">
+          <use href="#b-map"/>
+          <use href="#b-arrows" id="u-arrows"/>
+          <use href="#b-route" id="u-route"/>
+          <use href="#b-tail" id="u-tail"/>
+          <use href="#b-way" id="u-way"/>
+          <circle id="u-marker" class="marker" r="13"/>
+          </g>
+          <use href="#b-top" id="u-top"/>
+          <g transform="translate(24 86)"><use href="#b-stats" id="u-stats"/></g>
+          <g transform="translate(348 768)"><g id="u-profile"><clipPath id="pf-clip"><rect id="pf-rect" x="0" y="0" width="1228" height="208"/></clipPath><rect class="p-card" width="1228" height="208" rx="14"/><g clip-path="url(#pf-clip)"><use href="#b-profile"/></g><path id="pf-cursor" class="pf-cursor" d="M0 46V170"/></g></g>
+          <g transform="translate(1284 86)"><use href="#b-wind" id="u-wind"/></g>
+          <g transform="translate(1300 240)"><use href="#b-device" id="u-device"/></g>
+        </svg>
+      </div>
+
+      <div class="cap cap--hero" data-cap="0">
+        <div class="cap__text">
+          <h1 class="rv"><span class="ln"><span>Know the road</span></span> <span class="ln"><span>before you ride it.</span></span></h1>
+          <p class="lead rv-f">Contour plans routes for road cyclists, on the phone and the web.</p>
+          <p class="hero__act rv-f"><a class="btn" href="#plans"><span data-label="Plan a route">Plan a route</span></a><span class="note">Free</span></p>
+        </div>
+        <figure class="shot">
+          <svg class="shot--wide" viewBox="0 0 1600 1000" role="img" aria-label="Contour's map with a route drawn over a mountain pass"><use href="#b-map"/><use href="#b-route"/><use href="#b-way"/><use href="#b-top"/><g transform="translate(24 86)"><use href="#b-stats"/></g></svg>
+          <svg class="shot--tall" viewBox="560 130 640 800" role="img" aria-label="Contour's map with a route drawn over a mountain pass"><use href="#b-map"/><use href="#b-route"/><use href="#b-way"/></svg>
+        </figure>
+      </div>
+
+      <article class="cap" data-cap="1" id="steps">
+        <div class="cap__text">
+          <h2 class="statement">Tap the map. The route follows.</h2>
+          <p class="lead">Each tap adds a point and the line finds its way between them.</p>
+        </div>
+        <figure class="shot">
+          <svg class="shot--wide" viewBox="0 0 1600 1000" role="img" aria-label="A route drawn by eight taps, with its distance and climbing"><use href="#b-map"/><use href="#b-route"/><use href="#b-way"/><use href="#b-top"/><g transform="translate(24 86)"><use href="#b-stats"/></g></svg>
+          <svg class="shot--tall" viewBox="560 150 640 800" role="img" aria-label="A route drawn by eight taps, with its distance and climbing"><use href="#b-map"/><use href="#b-route"/><use href="#b-way"/><g transform="translate(584 174)"><use href="#b-stats"/></g></svg>
+        </figure>
+      </article>
+
+      <article class="cap" data-cap="2">
+        <div class="cap__text">
+          <h2 class="statement">See every climb before it hurts.</h2>
+          <p class="lead">The elevation profile shows where it goes up, how long and how steep.</p>
+        </div>
+        <figure class="shot">
+          <svg class="shot--wide" viewBox="0 0 1600 1000" role="img" aria-label="The route's elevation profile under the map, the climbs shaded"><use href="#b-map"/><use href="#b-route"/><use href="#b-top"/><g transform="translate(24 86)"><use href="#b-stats"/></g><g transform="translate(348 768)"><use href="#b-profile"/></g></svg>
+          <svg class="shot--tall" viewBox="640 200 640 800" role="img" aria-label="The route's elevation profile under the map, the climbs shaded"><use href="#b-map"/><use href="#b-route"/><g transform="translate(664 768)"><use href="#b-profile-n"/></g></svg>
+        </figure>
+      </article>
+
+      <article class="cap" data-cap="3">
+        <div class="cap__text">
+          <h2 class="statement">Wind for the hour you ride.</h2>
+          <p class="lead">Move the time and see where it helps and where it is in your face.</p>
+        </div>
+        <figure class="shot">
+          <svg class="shot--wide" viewBox="0 0 1600 1000" role="img" aria-label="Wind arrows over the map and the stretches of the route with a tailwind"><use href="#b-map"/><use href="#b-arrows"/><use href="#b-route"/><use href="#b-tail"/><use href="#b-top"/><g transform="translate(24 86)"><use href="#b-stats"/></g><g transform="translate(1284 86)"><use href="#b-wind"/></g></svg>
+          <svg class="shot--tall" viewBox="940 60 640 800" role="img" aria-label="Wind arrows over the map and the stretches of the route with a tailwind"><use href="#b-map"/><use href="#b-arrows"/><use href="#b-route"/><use href="#b-tail"/><g transform="translate(1264 84)"><use href="#b-wind"/></g></svg>
+        </figure>
+      </article>
+
+      <article class="cap" data-cap="4">
+        <div class="cap__text">
+          <h2 class="statement">Send it to your bike computer.</h2>
+          <p class="lead">Garmin, Wahoo and Hammerhead take the route as you drew it.</p>
+        </div>
+        <figure class="shot">
+          <svg class="shot--wide" viewBox="0 0 1600 1000" role="img" aria-label="The route sent to a bike computer, shown beside the map" style="--sent:1"><use href="#b-map"/><use href="#b-route"/><use href="#b-top"/><g transform="translate(24 86)"><use href="#b-stats"/></g><g transform="translate(1300 240)"><use href="#b-device"/></g></svg>
+          <svg class="shot--tall" viewBox="860 150 640 800" role="img" aria-label="The route sent to a bike computer, shown beside the map"><use href="#b-map"/><use href="#b-route"/><g transform="translate(1062 352)"><use href="#b-device"/></g></svg>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- scene 2: the ride; slides over the pinned screen -->
+  <section class="bleed bleed--over" data-scene="bleed">
+    <picture>
+      <source media="(max-width: 639px)" srcset="img/photo-m58807683-780x975.webp" width="780" height="975">
+      <img data-depth="0.86" src="img/photo-m58807683.webp" srcset="img/photo-m58807683-960.webp 960w, img/photo-m58807683-1280.webp 1280w, img/photo-m58807683.webp 1920w" sizes="100vw" width="1920" height="1272" alt="A cyclist seen from behind on a narrow road over open hills, the sun low ahead" loading="lazy" decoding="async" data-source="m58807683" data-subject="road cycling">
+    </picture>
+    <div class="bleed__text">
+      <h2 class="display rv"><span class="ln"><span>Then go and ride it.</span></span></h2>
+    </div>
+  </section>
+
+  <!-- scene 3: where it is made; picture to the edge, few words -->
+  <section class="made" data-scene="split">
+    <div class="made__text">
+      <h2 class="statement rv"><span class="ln"><span>Made in Grenoble,</span></span> <span class="ln"><span>where the roads go up.</span></span></h2>
+    </div>
+    <figure class="made__pic"><img data-depth="0.92" src="img/photo-191.webp" srcset="img/photo-191-500.webp 500w, img/photo-191-960.webp 960w, img/photo-191.webp 1280w" sizes="(max-width: 899px) 100vw, 90vw" width="1280" height="853" alt="An empty mountain road curving along a rock face above a green valley" loading="lazy" decoding="async" data-source="191" data-subject="mountain road"></figure>
+  </section>
+
+  <!-- scene 4: the plans, as type -->
+  <section class="plans" id="plans" data-scene="practical">
+    <h2 class="display plans__free rv"><span class="ln"><span>Free.</span></span></h2>
+    <div class="plans__cols">
+      <div class="plan">
+        <h3>Contour</h3>
+        <p class="plan__price">EUR 0</p>
+        <ul><li>Draw routes by tapping the map</li><li>Elevation profile with the climbs</li><li>Send to your bike computer</li></ul>
+        <a class="btn" href="#top"><span data-label="Plan a route">Plan a route</span></a>
+      </div>
+      <div class="plan">
+        <h3>Contour Pro</h3>
+        <p class="plan__price">EUR 6 a month</p>
+        <ul><li>Everything in Contour</li><li>Offline maps</li><li>The wind for the time you ride</li></ul>
+        <a class="btn btn--line" href="#top"><span data-label="Go Pro">Go Pro</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- the close: the route line comes back and draws with the scroll -->
+<footer class="foot" data-scene="display">
+  <svg class="foot__route" viewBox="250 190 1220 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><use href="#b-route" data-draw/></svg>
+  <p class="foot__mark" aria-hidden="true">Contour</p>
+  <div class="foot__row">
+    <p>Contour, Grenoble, France</p>
+    <p><a class="lk" href="#plans">Plan a route</a></p>
+    <p class="foot__credits">Photographs: David Marcu (Wikimedia Commons, CC0), Alex Talmon (Unsplash).</p>
+  </div>
+</footer>
+
+<script src="../../architecture/architecture.js" defer></script>
+<script type="module" id="own-motion" src="own.js"></script>
+</body>
+</html>
