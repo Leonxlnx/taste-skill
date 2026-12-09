@@ -26,7 +26,7 @@ const FAMILIES = [
   'bike bicycle cycle',
   'flower bouquet rose tulip bloom',
   'chair stool seat',
-  'pasta tagliatelle tagliatelles spaghetti ravioli tortellini gnocchi pappardelle linguine',
+  'pasta tagliatelle tagliatelles spaghetti ravioli raviolo tortellini tortelli tortelloni cappelletti agnolotti gnocchi pappardelle linguine fettuccine fettuccini penne rigatoni fusilli orecchiette cavatelli bucatini maccheroni macaroni lasagne lasagna paccheri trofie pici strozzapreti farfalle conchiglie mezzelune noodle noodles',
   'climbing climb climber bouldering boulder crag chalk harness',
   'table desk',
   'lamp light',
@@ -36,7 +36,7 @@ const FOOD_PLACE = new Set('cafe bar restaurant kitchen bakery bistro deli oster
 const STOP = new Set('the and for with from our your their this that these those into onto over under beside near page website site studio shop store online europe customers customer should see buy sell sells sold make makes made handmade hand small large local custom sets set pieces piece collection quote restaurants restaurant ask able also each every one two three four five colours colors colour color up close across thrown glazed photo photograph picture image unsplash commons file jpg jpeg png webp wikimedia stand-in'.split(' '));
 
 const stem = (w) => w.toLowerCase().replace(/ies$/, 'y').replace(/(s|x|sh|ch)es$/, '$1').replace(/([^s])s$/, '$1');
-const words = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[_%]/g, ' ').match(/\p{L}[\p{L}'-]*/gu) || [];
+const words = (t) => (String(t || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[_%]/g, ' ').match(/\p{L}[\p{L}'-]*/gu) || []).map((w) => w.replace(/['-]+$/, '')).filter(Boolean);
 const family = (w) => { const s = stem(w); const f = FAMILIES.find((x) => x.split(' ').some((y) => stem(y) === s)); return f ? 'fam:' + f.split(' ')[0] : s; };
 const keys = (t) => new Set(words(t).filter((w) => w.length > 2 && !STOP.has(w)).map(family));
 
@@ -48,6 +48,16 @@ function spanEnd(html, i, tag) {
   while ((m = re.exec(html))) { if (m[1]) { depth--; if (depth <= 0) return m.index; } else if (!/\/>$/.test(m[0])) depth++; }
   return html.length;
 }
+
+// museum-photo (gate-38 item 6): a living maker's page (handmade, studio, workshop, potter ...) whose photographs come
+// from museum catalogues: two or more page photographs whose source words (alt, title, link, source) carry museum
+// words. The words agree with photos.mjs's antique side (deal-38): museum, dynasty, accession, antique, ancient,
+// medieval, century, BCE, "collection of", a period or dynasty name, a circa date (c. 1941), a museum's initials (NGA).
+// A brief about a museum, antiques or an archive is left alone.
+const LIVING = /\bhand[- ]?(made|thrown|built|crafted)\b|\bthrown\b|\bstudio\b|\bworkshop\b|\batelier\b|\bmakers?\b|\bpotters?\b|\bceramicists?\b|\bcraft(s|ed|speople|sman|swoman)?\b|\bsmall[- ]batch\b|\bbespoke\b/i;
+const OLD_BRIEF = /museum|\bantiques?\b|\bauction|\barchive|\bantiquarian|\bheritage\b|\bvintage dealer/i;
+const MUSEUM = /museum|\bdynast(y|ies)\b|\baccession\b|\bantiques?\b|\bancient\b|\bmedieval\b|\bcentury\b|\bcenturies\b|\bBCE?\b|\bB\.C\.|\bcollection of\b|\b(song|tang|ming|qing|yuan|han|jin|edo|joseon|goryeo|heian|muromachi|momoyama|kamakura|nara|jomon|meiji|safavid|ottoman|byzantine|roman|etruscan|mycenaean|minoan|islamic|mamluk|timurid)\b[ ,_-]+(dynasty|period|era|empire|ware)\b|\bc\. ?\d{3,4}\b|\bNGA\b|\bLACMA\b|\bthe met\b|\brijks|\bsmithsonian\b|\bfreer\b/i;
+export const museumWords = (p) => { const t = [p.alt, decodeURIComponent(String(p.page || '').split('/').pop() || '').replace(/_/g, ' '), p.source, p.title].filter(Boolean).join(' | '); const m = t.match(MUSEUM); return m ? m[0] : ''; };
 
 export function photoSubjectChecks(html, pageDir, { category = '', notes = '', brief = '' } = {}) {
   const out = [];
@@ -75,11 +85,14 @@ export function photoSubjectChecks(html, pageDir, { category = '', notes = '', b
   const spans = [];
   if (heroOpen) spans.push({ what: 'the hero', a: heroOpen.at, b: spanEnd(live, heroOpen.at, heroOpen.tag) });
   for (const m of live.matchAll(/<([a-z][\w-]*)\b[^>]*\sdata-big\s*=\s*["']([^"']*)["'][^>]*>/gi)) spans.push({ what: `the big piece (${m[2]})`, a: m.index, b: spanEnd(live, m.index, m[1]) });
-  const seen = new Set();
+  const seen = new Set(), museum = [];
+  const briefText = [category, line('Products'), line('What it is'), line('Category'), brief].join(' ');
+  const living = LIVING.test(briefText) && !OLD_BRIEF.test(briefText);
   for (const im of imgs) {
     const p = credits.get(path.posix.normalize(im.src.replace(/\\/g, '/')));
     if (!p || seen.has(p.id || p.file)) continue;
     seen.add(p.id || p.file);
+    if (living) { const w = museumWords(p); if (w) museum.push({ file: im.src.split('/').pop(), w, said: String(p.alt || '').slice(0, 60) }); }
     const title = decodeURIComponent(String(p.page || '').split('/').pop() || '').replace(/^File:/i, '').replace(/\.(jpe?g|png|webp|tiff?)$/i, '');
     const said0 = [p.alt, /^[A-Za-z0-9_-]{8,14}$/.test(title) ? '' : title].join(' ');
     const own = keys(said0);
@@ -93,5 +106,8 @@ export function photoSubjectChecks(html, pageDir, { category = '', notes = '', b
       msg: food.length ? `its source calls it "${said}": a picture of ${food.join(', ')}, on a page that sells ${category || 'no food'}` : `its source calls it "${said}": nothing of what the page is about (${(named.length ? named : [...subject].map((k) => k.replace(/^fam:/, ''))).slice(0, 5).join(', ')})`,
       fix: 'show the client\'s own subject: their photograph, a library frame of that subject (photos.mjs search with the product\'s noun), or a drawing or 3D of it; never a stand-in of another subject under an alt written for this one (house rule 6)' });
   }
+  if (museum.length >= 2) out.push({ check: 'museum-photo', sev: 'WARN', where: `img ${museum.slice(0, 4).map((m) => m.file).join(', ')}${museum.length > 4 ? ` (+${museum.length - 4})` : ''}`,
+    msg: `${museum.length} photographs come from museum catalogues (${museum.slice(0, 3).map((m) => `"${m.said}": ${m.w}`).join('; ')}) on the page of a living maker: old pieces on grey seamless read as antiques, not this studio's work`,
+    fix: 'show the studio\'s own pieces: the client\'s photographs, or library frames of contemporary work in use and in the studio (on a table, in hands, on the wheel, a shelf of the range); photos.mjs search drops museum results for a maker' });
   return out;
 }
