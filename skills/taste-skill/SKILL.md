@@ -85,7 +85,9 @@ These ten win over everything else in this skill.
    On a product page marked stand-ins of the same kind of goods go in as `--has photo,pictures:<n>`: they count as
    the page's photographs (the hero shows one; no 3D render or drawing of those goods beside them; `photos.md`).
    A hero or close photograph is rated 8 or more, one grade a page, no subject more than twice (`photos.md`,
-   Pick and fetch); no line diagram beside photographs [product-texture, line-diagram].
+   Pick and fetch); no line diagram beside photographs [product-texture, line-diagram]. Thrown and turned goods
+   (pottery, stoneware, turned wood, glass) without the client's photographs: the plan deals the thrown piece;
+   photographs there show use and setting only, and none where no right one exists [museum-photo].
 7. **Logos in their own colours, every other icon in one.** A known product's real logo keeps its
    colours (integrations, platforms: `icons.mjs`, never a drawn look-alike; `data-logo` on it). Feature,
    list and product-view icons are one colour, from one set, at one stroke width; never a tile per
@@ -232,7 +234,9 @@ world within the limits of `expressive.md`, each naming its source.
 
    - **The big piece** (the `big` line: id, row, how): build it first, on its row, at full size, marked
      `data-big="<id>"`, finished to its exemplar before anything else is polished [big-missing].
-     `product-turn`: the product modelled in code on the three kit (`three.md`); `screen`: the app's own
+     `product-turn`: the product modelled in code on the three kit (`three.md`); `thrown-piece`: a thrown or
+     turned piece in code that rises on the wheel, is dipped and changes glaze, opening on the finished piece
+     (`assets/three/thrown-piece`, the plan's mount line); `screen`: the app's own
      view full bleed, stepping through its states (`grounds.md`, screen); `photo-bleed`: the hero photograph
      full bleed and one or two full-bleed returns (`photo-band`, `comp-bleed`); `scene-map`: a drawn map or
      scene (`drawing.md`), never beside photographs; `wordmark`: a type brand's drawn name.
@@ -256,7 +260,8 @@ world within the limits of `expressive.md`, each naming its source.
    - **Temper:** pass the brief's words with `--brief "<words>"`; a lively or loud PLAN names
      `expressive.md`.
    - **Built as dealt:** palette and type (the `start.mjs css` line it prints; the client's own
-     colours go through `start.mjs brand`), hero and its entrance, nav, footer, close, buttons,
+     colours go through `start.mjs brand`; when the dealt palette clashes with the client's logo or
+     photographs, `start.mjs swap-palette` and the css command it prints), hero and its entrance, nav, footer, close, buttons,
      mark, action colour, headline width, wordmark, `data-density`, heading alignment, picture
      corners. A dealt pattern's own heading alignment wins inside its section: when its pattern line
      says "heading centred", set `data-align="centre"` on that `<section>` beside `data-pattern`; the
