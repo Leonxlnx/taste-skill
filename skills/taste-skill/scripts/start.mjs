@@ -1804,7 +1804,7 @@ if (cmd === 'deal') {
   // half's second change; plan.json big.also { id, row, how, role }
   const routeOk = pi.placeBrief(page, briefWords) && pi.terrainFits({ page, brief: briefWords }) && bigPiece.id !== 'terrain-flyover' && !assets.has('art');
   const ROUTE_ROW = /\b(?:arriv\w*|route|routes|getting here|get there|get here|how to (?:get|reach|find)|directions|journey|the way (?:up|here|there)|by (?:train|car|road|bus|ferry)|train|valley road|trail|trails|stages?|itinerary|map)\b/i;
-  const routeAt = routeOk ? sdRows.findIndex((r, i) => i > 0 && i < sdRows.length - 1 && r.id !== bigPiece.row && ROUTE_ROW.test(r.id + ' ' + (r.family || '') + ' ' + (r.shows || '') + ' ' + (rows[i] || ''))) : -1;
+  const routeAt = routeOk ? sdRows.findIndex((r, i) => i > 0 && i < sdRows.length - 1 && r.id !== bigPiece.row && ROUTE_ROW.test(r.id + ' ' + (r.family || '') + ' ' + (r.shows || '') + ' ' + String(rows[i] || '').replace(/\|\s*beat\s+[\w-]+/i, ''))) : -1;   // (not the row's beat name: 'beat stage' is no trail stage, fix-42)
   const scenes = sd.dealScenes(sdRows, bigPiece, { page, physical, picture: pictureDeal.pick, routeRow: routeAt > 0 ? sdRows[routeAt].id : '', heroSplit: /split|halves|diptych|beside|flank/.test(hero.id), heroQuiet: /quiet|small|compact/.test(String(heroScale || '')), returns: pictureDeal.returns, turnRow: turn.row || '', seed,
     // (the section plan's last row is the close: a dealt close layout without a picture slot makes it a quiet scene)
     closePlain: rows.length > 0 && !!close && close !== 'close-form' && !closeTaken && !closeHasPicture(close, PART_DECK) });
@@ -1829,6 +1829,12 @@ if (cmd === 'deal') {
       storyBack.second = { row: storyBack.second.row, how: 'the relief of the place (the also line): the camera rides the route to the house as the line is read' };
     }
   }
+  // no pinned second piece beside the held stage (fix-42 deal item 3; r20 Chasa: the flyover on #visit printed "pinned at
+  // most 200svh" while the sideways chapter on #sauna was the page's one held stage): the also piece then plays in place
+  // over its own pass through the screen (plan.json big.also.inPlace); it pins only where it stands on the held row itself
+  // or the page holds nothing else
+  const alsoHeld = big?.row && (big.kind === 'architecture' || big.hold) ? { row: big.row, what: big.kind === 'architecture' ? 'the architecture ' + big.id : 'the big moment' } : architecture.held ? { row: '', what: 'the architecture ' + architecture.pick.id } : null;
+  if (bigPiece.also && alsoHeld && alsoHeld.row !== bigPiece.also.row) bigPiece.also.inPlace = true;
   // library patterns stand only where a module belongs (fix-36 item 1; r17 Fieldnote, Kalkwand, Osteria: a pattern on a
   // bleed, display or split row brought the small h2 in .wrap over boxed content back into the scene): on the practical
   // rows, and on a quiet row when the pattern is a small spread (scene-deal.mjs patternFits). Every other row is built
@@ -2014,9 +2020,14 @@ if (cmd === 'deal') {
     // timetable in the first three after the hero is set as part of the story; a tool whose offer is the form keeps it)
     const toolForm = /\b(?:calculator|quote tool|estimator|configurator|converter|checker|generator|form builder)\b/i.test(briefWords);
     const EARLY_PRACTICAL = /^(?:form|booking|contact|closing-form|pricing|plans?|hours|timetable|visit-hours|visit|comparison|compare-table)$/;
-    const earlyRows = toolForm || sdRows.length < 6 ? [] : sdRows.slice(1, 4).filter(r => EARLY_PRACTICAL.test(r.family || '') || r.form).map(r => r.id.split(/\s/)[0]);
-    const formRow = scenes.find(s => s.role === 'practical')?.id;
-    line('forms', (earlyRows.length ? earlyRows.join(', ') + ' stand' + (earlyRows.length === 1 ? 's' : '') + ' in the first three screens after the hero: build ' + (earlyRows.length === 1 ? 'it' : 'them') + ' as part of the story, no fields and no price cards there (the hours or the prices as one line in the scene, the times on the picture); ' : '') + 'one form scene a page' + (formRow ? ', ' + formRow.split(/\s/)[0] : ', the last') + ', plus the nav action and the close\'s button; no booking bar on the hero or right after it when the page ends on its form.');
+    // (fix-42 deal item 2, practical blocks after the story: r20 Osteria had three forms, Chasa a booking form in its
+    // second screen; a practical row before the turn or in the first three after the hero is set as part of the story)
+    const turnAt = turn.row ? sdRows.findIndex(r => r.id === turn.row) : -1;
+    const earlyRows = toolForm || sdRows.length < 6 ? [] : sdRows.filter((r, i) => i > 0 && (i < 4 || (turnAt > 0 && i < turnAt)) && i < sdRows.length - 1 && (EARLY_PRACTICAL.test(r.family || '') || r.form)).map(r => r.id.split(/\s/)[0]);
+    const formRow = scenes.find(s => s.role === 'practical' && (sdRows.find(r => r.id === s.id)?.form || /form|booking|contact|order|quote|tickets?/.test((sdRows.find(r => r.id === s.id)?.family || '') + ' ' + s.id)))?.id;
+    line('forms', 'the story runs first: forms, menus, prices and FAQ come after its turn' + (turn.row ? ' (' + turn.row + ')' : '') + ', one practical scene each at most, in the page\'s own look (its type, its ground, its spacing; never a template block or a pale panel). '
+      + (earlyRows.length ? earlyRows.join(', ') + ' stand' + (earlyRows.length === 1 ? 's' : '') + ' before the story has turned: build ' + (earlyRows.length === 1 ? 'it' : 'them') + ' as part of the story, no fields and no price cards there (the hours or the prices as one line in the scene, the times on the picture). ' : '')
+      + (formRow ? 'One form on the page, ' + formRow.split(/\s/)[0] + ', at the close:' : 'One form on the page at most, in its last practical scene:') + ' every other ask (the nav action, the close\'s button, an enquiry for a private room, a group or a quote) is a button or a link to it, never a second form' + (book ? '; the bar of the booking line is that form\'s short entry, closed in the nav or one thin row, never a block of fields in the story' : '') + '. No booking bar on the hero or right after it when the page ends on its form.');
     sd.typeEventLines(typeEv).forEach((l, i) => i ? console.log(pad + l) : line('type scale', l));
     if (photoGrade) line('grade', photoGrade.id + (photoGrade.id === 'mono' ? ' (no colour)' : ' (b* ' + (photoGrade.temp > 0 ? '+' : '') + photoGrade.temp + ', saturation ' + photoGrade.sat + ')') + ': every photograph on the page in one grade. Put data-grade="' + photoGrade.id + '" on <html> (system.css applies it to photographs only, never to 3D, screens or drawn work; plan.json grade) and pick the stand-ins near that look: never three grades on one page (the gate WARNs photo-grade).');
     if (priceRows.length) line('prices', 'the brief names no prices for ' + priceRows.join(', ') + ': they stay the client\'s to fill (references/copy.md: <span data-price="to-fill">€ –</span>, each listed under Client must supply), and the scene still looks finished: the dish, piece or room names large in the display or statement face, each to-fill price small after its name in the text tone; never a price column, a table of dashes or a grid of cards with a dash in each.');
@@ -2024,7 +2035,7 @@ if (cmd === 'deal') {
   if (scenes.some(s => s.ground)) sd.groundLines(scenes, { dark: !!(palette.bg && color.isDark(palette.bg)), hex: sceneHex }).forEach(l => console.log(pad + l));
   if (bigPiece.also) {
     line('also', bigPiece.also.id + ' on ' + bigPiece.also.row + ' (' + bigPiece.also.role + ' scene): ' + bigPiece.also.how + '. Mark it data-also="' + bigPiece.also.id + '" (plan.json big.also); data-big stays on the hero\'s photograph.');
-    console.log(pad + 'make: the three kit\'s terrain-flyover piece (' + ref + '/references/three.md), pinned at most 200svh, its words in HTML; WebGL: starts in view, pauses off screen, pixel ratio 1.5 at most, a still poster before the start, on failure and under reduced motion; three.module.min.js and kit.js load only when the scene nears the view');
+    console.log(pad + 'make: the three kit\'s terrain-flyover piece (' + ref + '/references/three.md), ' + (bigPiece.also.inPlace ? 'played in place over its own pass through the screen (the camera rides the route from the moment the scene enters the screen until it leaves, the section no taller than 120svh), never pinned: ' + alsoHeld.what + (alsoHeld.row ? ' on ' + alsoHeld.row : '') + ' is the page\'s one held stage' : 'pinned at most 200svh') + ', its words in HTML; WebGL: starts in view, pauses off screen, pixel ratio 1.5 at most, a still poster before the start, on failure and under reduced motion; three.module.min.js and kit.js load only when the scene nears the view');
   }
   if (storyBack.second) line('second', storyBack.second.row + ': ' + storyBack.second.how + '. The back half changes once more after the big piece, at the scene\'s full scale and on its dealt ground (plan.json big.second); small type on a flat panel there is the page dropping off.');
   if (storyBack.callback) line('close back', storyBack.callback.row + ' ' + storyBack.callback.how + ' (plan.json big.callback).');
@@ -2033,7 +2044,15 @@ if (cmd === 'deal') {
   if (action === 'trial') line('destination','Use a link button to the app. With no address use https://app.brand.example/signup and data-needs="sign-up address". List it first under Client must supply.');
   if (action === 'link') line('destination','Use a link button to the store, download or app page. With no address use a reserved URL such as https://store.brand.example/ and data-needs="store address". List it first under Client must supply. No form.');
   if (page === 'service') line('work', 'Use supplied project titles or caption the kinds of work. List every stand-in with its section first under Client must supply. Give process steps their deliverables and only durations from the brief.');
-  if (order) line('order', 'put the configurator or order pad within the first three sections; give supplied delivery and return terms at the close' + (close === 'close-split' ? ' as its facts' : close ? ' in its .terms line' : ''));
+  // (fix-42 deal item 2, the shop's order without a form: r20 Halde's plan said both "put the configurator or order pad
+  // within the first three sections" and "one form scene a page"; its shop ran f2 to f7 as price panels before the story)
+  if (order) {
+    const shopRow = sdRows.slice(1).find(r => /product-shelf|shop|collection|range/.test((r.family || '') + ' ' + r.id))?.id.split(/\s/)[0] || '';
+    const lastForm = scenes.find(s => s.role === 'practical')?.id.split(/\s/)[0] || '';
+    const tool = /\b(?:calculator|quote tool|estimator|configurator|converter|checker|generator|form builder)\b/i.test(briefWords);
+    line('order', (tool ? 'the configurator is the offer and may stand in the first three sections, its choices as plain controls on the scene\'s ground; ' : '')
+      + 'the collection' + (shopRow ? ' (' + shopRow + ')' : '') + ' may stand early, before the turn: each piece shown at a sensible size with its price and its choices beside it as plain controls (the glaze or the size, the count, an add button), no text fields, no price panels and no form there. The order\'s contact fields (name, address, email) stand in the one form scene at the close' + (lastForm ? ', ' + lastForm : '') + ', with the supplied delivery and return terms' + (close === 'close-split' ? ' as its facts' : close ? ' in its .terms line' : '') + '.');
+  }
   const heroBeat = rows.length ? rowBeat(rows[0].split('|')[0].trim()) : (story.beats[0]?.id || '');
   line('entrance', (keep && !keep.motionDeal && ['fade','rise'].includes(entrance.id) ? 'data-enter="stagger" on the hero, as this plan first printed it (references/motion.md)' : entranceLine(entrance)) + ' · shows: ' + (heroBeat || 'the hero') + ' (the offer arriving, quiet, on the page\'s one curve)');
   if (headingReveal) line('headings', headingLine(headingReveal));
