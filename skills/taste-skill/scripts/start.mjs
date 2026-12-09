@@ -1954,6 +1954,7 @@ if (cmd === 'deal') {
     ? 'heading centred: this pattern\'s own alignment wins inside its section. Set data-align="centre" on its <section> beside data-pattern and .section-head--center on its heading block; the align line holds everywhere else.'
     : plan.align !== 'left' ? 'heading on the left: this pattern\'s own alignment wins inside its section, whatever the align line says.' : '';
   library.sections.forEach((s, i) => { line('pattern ' + (i + 1), s.id + ' on ' + s.row + ': ' + s.why); if (alignNote(s)) console.log(pad + alignNote(s));
+    { const sc = scenes.find(x => x.id === s.row); if (sc?.role === 'practical') console.log(pad + 'scene: a practical scene on ' + sc.ground + ' (the practical line under the scenes): take the pattern’s structure and numbers without its own panel ground, band class or white cards; its heading in the statement role, its fields and figures in the page’s type on that ground.'); }
     if (s.onPage) console.log(pad + 'ground: build it on the page ground, without its own ' + s.onPage + ' class: that would be a fourth flat ground on this quiet page (the page, one tint and one dark at most).');
     if (sceneRole[s.row] === 'quiet') console.log(pad + 'on a quiet scene: set it as a small spread of plain lines (names and prices or questions in rows, one sentence with its figures), no boxed panels and no cards; under 25 words of running text.');
     blue(s.id, s.kit); });

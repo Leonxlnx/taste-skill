@@ -180,6 +180,9 @@ export function dealScenes(rows = [], big = {}, o = {}) {
   for (let i = 1; i < n && (st() < 3 || loud() < 2); i++) if (heading[i] === 'quiet' && (SUBJECT.has(role[i]) || role[i] === 'split')) heading[i] = 'statement';
   for (let i = n - 1; i > 0 && st() > 6; i--) if (heading[i] === 'statement' && i !== bigAt && SUBJECT.has(role[i])) heading[i] = 'quiet';
   for (let i = n - 1; i > 0 && loud() < 2; i--) if (role[i] === 'quiet' && !locked[i]) { role[i] = role[i - 1] === 'split' || role[i + 1] === 'split' ? 'display' : 'split'; heading[i] = role[i] === 'display' ? 'display' : 'statement'; }
+  // a practical scene is a scene (fix-37 item 3; r17: "two forms in the middle of the page", "a pale pricing panel breaks
+  // the palette"): its heading takes the statement role, the form or the prices stand at the scene's scale
+  for (let i = 1; i < n; i++) if (role[i] === 'practical') heading[i] = 'statement';
   // at most half the headings are quiet (fix-37 item 2; r17: the display face stood once, in the hero): the subject
   // scenes that kept a caption-size heading take a statement, from the top of the page down
   const quietH = () => heading.filter((h) => h === 'quiet').length;
@@ -365,9 +368,12 @@ export function typeUse(o = {}) {
 export function sceneLines(scenes, o = {}) {
   const H = { display: 'D', statement: 'S', quiet: 'q' }, face = o.display ? ' in ' + o.display : ' in the display face', small = o.text && o.text !== o.display ? ' in ' + o.text : '';
   const quiet = scenes.filter((s) => s.heading === 'quiet').length;
-  return [
+  const prac = scenes.filter((s) => s.role === 'practical');
+  const out = [
     scenes.map((s) => s.id + ' ' + s.role + '/' + H[s.heading]).join(' · '),
     'data-scene="<role>" on each section. bleed: a picture, film, 3D or screen edge to edge · display: one page-wide line of type is the visual · object: the product or one thing large, alone · screen: the app’s own view at full size · split: picture and words share the screen, the picture to the edge · quiet: a small text spread, the pause · practical: a form, prices, FAQ, hours (the only place boxed panels belong)',
     'headings: D display (.h-display) 8 to 14vw on one line' + face + ' · S statement (.h-statement) 4.5 to 7vw' + face + ', two lines at most, where a chapter turns · q quiet (.h-quiet) caption size, under 2.5vw' + small + ': the picture is the big thing there. ' + quiet + ' of ' + scenes.length + ' headings are quiet (half at most); a heading dealt D or S is never set back to a section-heading size (40 to 56px at 1440 is neither role). One dominant thing a scene, a quiet scene under 25 words; the scale changes hard from scene to scene.',
   ];
+  if (prac.length) out.push('practical (' + prac.map((s) => s.id + (s.ground ? ' on ' + s.ground : '')).join(', ') + '): a scene like the others, on its dealt ground (the page’s or the colour idea’s), never a white or pale panel laid on a cream, coloured or dark page. The heading in the statement role' + face + '; the form or the prices at the scene’s scale: fields set straight on the ground in the page’s type (a rule under each or a tint of the ground, the label in the text face, inputs 18px or more), prices as large figures in a row or a plain list, one button. ' + (prac.length > 1 ? 'The two practical rows stand near the end of the page; ' : 'It stands near the end of the page; ') + 'prices, hours or a short form earlier on the page are set as plain lines inside a split or a quiet scene, never a third panel.');
+  return out;
 }

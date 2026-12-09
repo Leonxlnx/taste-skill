@@ -35,6 +35,8 @@ const holds = (scenes, big, what) => {
   assert(f.quiet <= 2, what + ': ' + f.quiet + ' quiet scenes (two at most): ' + scenes.map((s) => s.role).join(' '));
   assert(f.display <= 3, what + ': ' + f.display + ' display scenes');
   assert(f.statements <= 7, what + ': ' + f.statements + ' statements');
+  // fix-37 item 3: a practical scene takes a large heading role
+  for (const s of scenes) if (s.role === 'practical') assert.equal(s.heading, 'statement', what + ': a practical scene with a ' + s.heading + ' heading');
   // fix-37 item 2: at most half the headings are quiet
   { const q = scenes.filter((s) => s.heading === 'quiet').length; STAT.half += q <= Math.floor(scenes.length / 2) ? 1 : 0; assert(q <= Math.ceil(scenes.length / 2), what + ': ' + q + ' quiet headings of ' + scenes.length + ': ' + scenes.map((s) => s.role + '/' + s.heading[0]).join(' ')); }
   STAT.n++; if (f.quiet >= 1) STAT.quiet++; if (f.statements >= 3) STAT.st++;
@@ -180,6 +182,10 @@ try {
       if (p.scenes.slice(1).some((s) => !['practical'].includes(s.role) && !(p.patterns?.sections || []).some((x) => x.row === s.id))) assert(/^  no pattern +\S+.*no library pattern/m.test(out), name + ': the plan names the rows built from the scene layer');
       assert(new RegExp('^  big +' + p.big.id + ' on ', 'm').test(out) && /data-big="/.test(out), name + ': the plan prints the big line');
       assert(/^  scenes +\S+/m.test(out) && /data-scene="<role>"/.test(out), name + ': the plan prints the scenes line');
+      // fix-37 item 3: the practical rows are told as scenes, on their dealt ground
+      if (p.scenes.some((s) => s.role === 'practical')) { const m = /^ +practical \((.*?)\): a scene like the others.*never a white or pale panel.*statement role.*fields set straight on the ground/m.exec(out); assert(m, name + ': the plan prints the practical line');
+        for (const s of p.scenes) if (s.role === 'practical') assert(m[1].includes(s.id + ' on ' + s.ground), name + ': the practical line names ' + s.id + ' and its ground'); }
+      assert(!/keeps the page ground with data-own-ground/.test(out), name + ': the practical scene is still told to keep the page ground');
       // fix-37 item 2: the pairing with how each face is used, and the heading roles name the display face and their sizes
       assert(/^  type use +\S.*every display heading \(8 to 14vw.*every statement heading \(4\.5 to 7vw/m.test(out) && p.typeUse, name + ': the plan prints the type use line');
       assert(/headings: D display \(\.h-display\) 8 to 14vw on one line in \S.* S statement \(\.h-statement\) 4\.5 to 7vw in \S/.test(out), name + ': the heading roles name the display face and their sizes');
