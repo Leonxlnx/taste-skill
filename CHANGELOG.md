@@ -46,7 +46,7 @@ Pages built on 2.5.4 shared one module: a small heading top left, a lead, boxed 
 - Ground hand-overs keep about 4:1 contrast at their worst moment. WebGL is allowed on any kind as the big piece, and the checker allows 480 s on WebGL pages. `motion-hold` lets an experience hold up to 8 screens with a beat every 1.5.
 - Round 19 fixes: a white primary on a brand or dark field counts as the same button; a brand field under body text deepens itself to the body ratio; the day stage's pictures count for its sections; three.js chunk includes pass the shader lint; a lazy 3D big piece has its own JS budget; the 3D kit lowers its pixel ratio and frame rate when frames run slow.
 - New: type-event FAIL (no visible text reaches 9vw), placeholder FAIL (unmarked dashes for figures, TBD, lorem), stage-cut FAIL (a heading cut from above in a pinned stage); WARNs caption-box, motion-dealt, void-screen, forms-twice, photo-grade.
-- 60 new tests.
+- 55 new tests.
 
 ## 2.5.4 - unreleased
 
