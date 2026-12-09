@@ -1179,7 +1179,9 @@ if (cmd === 'deal') {
   // mapped hero "the transcript window with tagged moments" was dealt a word over bars)
   const mappedView = ['software', 'tech'].includes(page) && !!shows?.[0] && /\b(?:window|screens?|views?|dashboard|app|editor|inbox|interface|ui|workspace|transcript|trace|timeline|terminal|console|side ?bar|diff|board)\b/i.test(shows[0]);
   // (a physical product without photographs of the client's own opens on the object in 3D: deal-35 a)
-  const objectFirst = physical && ['product', 'tech'].includes(page) && !photosSupplied(briefWords) && !assets.has('film') && !assets.has('art');
+  // (handmade and organic goods with stand-in photographs keep the photograph: a bowl modelled in code reads as CG)
+  const handmadePhotos = photoOnPage && pi.handmadeGoods(briefWords);
+  const objectFirst = physical && ['product', 'tech'].includes(page) && !photosSupplied(briefWords) && !assets.has('film') && !assets.has('art') && !handmadePhotos;
   const pictureBase = { objectFirst, page, brief: briefWords, has: [...assets], sections, seed, photoPage: photoOnPage, noPhotoHero: !!leadNote, physical, mappedView, artLed: page === 'gaming' && (assets.has('art') || ['lively', 'loud'].includes(temper)), recent: keep ? [] : recentIds('pictures') };
   const ideaForce = (typeof opt('picture') === 'string' ? opt('picture') : null) || keep?.picture?.id || null;
   const heroArgs = [
@@ -1724,7 +1726,7 @@ if (cmd === 'deal') {
     : rhythm.sequence.map((f, i, all) => ({ id: i === 0 ? 'hero' : 'section ' + (i + 1) + ' (' + f + ')', family: f, shows: '', form: i === all.length - 1 && (ownFormClose || close === 'close-form') }));
   // (as the brief gave them: the product deal above leaves stand-in photographs out of the section deal)
   const pictureCount = Math.max(0, ...String(opt('has', '') || '').split(',').map(a => a.trim()).map(a => +(/^(?:pictures|photos):(\d+)$/.exec(a) || [])[1] || 0));
-  const bigPiece = sd.dealBig({ page, brief: briefWords, physical, photoPage: photoOnPage, photoRich: photoOnPage && photosSupplied(briefWords), typeBrand: pi.typeBrand(briefWords), art: assets.has('art'),
+  const bigPiece = sd.dealBig({ page, brief: briefWords, physical, photoPage: photoOnPage, photoRich: photoOnPage && (photosSupplied(briefWords) || handmadePhotos), typeBrand: pi.typeBrand(briefWords), art: assets.has('art'),
     picture: pictureDeal.pick, heroRow: sdRows[0]?.id || 'hero', turnRow: turn.row && turn.row !== sdRows[0]?.id ? turn.row : '', afterHero: sdRows[1]?.id || '', architecture: { id: architecture.pick.id, holds: !!architecture.held }, returns: pictureDeal.returns });
   const scenes = sd.dealScenes(sdRows, bigPiece, { page, physical, picture: pictureDeal.pick, heroSplit: /split|halves|diptych|beside|flank/.test(hero.id), heroQuiet: /quiet|small|compact/.test(String(heroScale || '')), returns: pictureDeal.returns, turnRow: turn.row || '', seed });
   const plan = {

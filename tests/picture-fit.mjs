@@ -117,6 +117,21 @@ try {
     }
     ok('r16 briefs, two seeds each: Fieldnote and Tracewell deal the screen in a window hero (also from the hero row alone), Brisa opens on the object in 3D (the photograph with its own)\n    ' + rows.join('\n    '));
   }
+  // ---------------------------------------------------------------- handmade goods keep the photograph, engineered objects open in 3D
+  {
+    assert(pi.handmadeGoods(BRIEF.halde), 'stoneware thrown on the wheel is handmade');
+    assert(!pi.handmadeGoods(BRIEF.brisa), 'a desk fan is engineered');
+    assert(!pi.handmadeGoods('A ceramic speaker with a brushless motor and a battery, in a glazed body.'), 'both lists and a mechanism: engineered');
+    assert(pi.handmadeGoods('Handmade leather bags with a steel buckle.'), 'both lists, no mechanism: handmade');
+    const rows = [];
+    for (const seed of ['56ff1a0be0a4f7c1', 'fit-halde-3']) {
+      const { p } = plan('halde-photo', ['--page', 'product', '--trade', 'ceramics', '--has', 'photo,pictures:13,form', '--carry', 'list,photos', '--action', 'order', '--sections', '7', '--brief', BRIEF.halde, '--seed', seed]);
+      assert.equal(p.picture.family, 'photo', 'Halde (seed ' + seed + '): handmade goods with stand-in photographs keep the photograph, not ' + p.picture.id);
+      assert.equal(p.big.id, 'photo-bleed', 'Halde (seed ' + seed + '): big ' + p.big.id);
+      rows.push('halde ' + seed.slice(0, 6) + ' ' + p.hero + ' / ' + p.picture.id + ' / big ' + p.big.id);
+    }
+    ok('handmade and organic goods with stand-in photographs keep the photograph and photo-bleed; a mechanism in the brief makes it engineered\n    ' + rows.join('\n    '));
+  }
   // ---------------------------------------------------------------- a place, product, service or portfolio never opens on type alone
   {
     const noType = (o, what) => assert(!ids(o).some((id) => id.startsWith('type ')), what + ': no type idea, got ' + ids(o).join(', '));

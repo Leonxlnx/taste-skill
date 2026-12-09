@@ -29,6 +29,10 @@ the page stays flat.
   show use and setting only (a desk, a hand, a room, the workshop, the material close up), never the same kind of
   goods: that would be a second, different product. With the client's own product photographs the page is dealt
   `photo-bleed` and no render.
+- Handmade and organic goods (ceramics, glazes, food, bread, textiles, leather, carved wood, plants, soap): modelled in
+  code they read as CG. With photographs on the page they keep the photograph as hero and `photo-bleed`. The 3D opening
+  is for made, engineered objects (metal, plastic, glass, a device, an appliance, a tool, a bottle); a brief that names
+  both counts as engineered only when it names a mechanism (a motor, a battery, a sensor, a chip).
 
 ## Markup
 
