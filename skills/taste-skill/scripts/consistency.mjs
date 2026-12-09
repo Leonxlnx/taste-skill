@@ -8094,7 +8094,7 @@ function lib(itemContext) {
   const PH_CAPS = /\bTODO\b|\bTBD\b|\bX{2,}\b|\{\{[^}\n]{1,40}\}\}/;
   // (fix-39 item 5, r19 Osteria's menu: "€ –" for every price) a currency sign with a dash and no figure, or alone in
   // its cell; lorem; a {name} in single braces; a number of zeros (000-000)
-  const PH_MONEY = /[€$£¥₹]\s*[–—-]+(?!\s*\d)|^\s*[€$£¥₹]\s*$/u;
+  const PH_MONEY = /(?:[€$£¥₹]|\b(?:CHF|EUR|USD|GBP|SEK|NOK|DKK|Fr\.))\s*[–—-]+(?!\s*\d)|^\s*(?:[€$£¥₹]|CHF|EUR|USD|GBP)\s*$/u;
   const PH_MORE = /\blorem\b|\{[a-z][a-z_ ]{1,30}\}|(?<![\d-])0{3}[-.\s]0{3,4}(?![\d-])/i;
   function placeholderIn(t) {
     for (const m of t.matchAll(/\[([^\]\n]{2,48})\]/g)) { const x = m[1].trim(); if (/\p{L}/u.test(x) && PH_WORD.test(x)) return m[0]; }

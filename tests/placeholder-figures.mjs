@@ -15,8 +15,8 @@ const src = fs.readFileSync(path.join(ROOT, 'skills', 'taste-skill', 'scripts', 
 const from = src.indexOf('  const PH_WORD = '), to = src.indexOf('  // "sample" as a builder\'s tag');
 assert(from > 0 && to > from, 'placeholderIn is where it was in consistency.mjs');
 const placeholderIn = new Function(src.slice(from, to) + '\nreturn placeholderIn;')();
-const bad = ['€ –', 'Tagliatelle al ragù  € –', '$ —', '£-', '€', 'Price: TBD', 'TODO: menu', 'Lorem ipsum dolor sit amet', 'lorem dolor', 'Room XX', '[price]', 'Dear {name}, welcome', 'Call 000-000', '000 0000'];
-const good = ['€ 14', '€14–18', 'Tagliatelle al ragù € 16', '$ tracewell install', 'Prices in € per person', '$20 a month', '£ 8.50', 'Open 12–15 and 18–23', 'XXL', 'Two rooms, 120 m²', 'The pass at 2,312 m', 'Ring 044 123 45 67'];
+const bad = ['€ –', 'Tagliatelle al ragù  € –', '$ —', '£-', '€', 'Price: TBD', 'TODO: menu', 'Lorem ipsum dolor sit amet', 'lorem dolor', 'Room XX', '[price]', 'Dear {name}, welcome', 'Call 000-000', '000 0000', 'CHF –', 'Half board CHF – a person a night'];
+const good = ['€ 14', '€14–18', 'Tagliatelle al ragù € 16', '$ tracewell install', 'Prices in € per person', '$20 a month', '£ 8.50', 'Open 12–15 and 18–23', 'XXL', 'Two rooms, 120 m²', 'The pass at 2,312 m', 'Ring 044 123 45 67', 'Half board CHF 145 a person a night'];
 for (const t of bad) assert.ok(placeholderIn(t), `"${t}" is a placeholder`);
 for (const t of good) assert.equal(placeholderIn(t), null, `"${t}" is no placeholder (found ${JSON.stringify(placeholderIn(t))})`);
 console.log(`ok - ${bad.length} placeholders found (${bad.map((t) => JSON.stringify(placeholderIn(t))).join(', ')}); ${good.length} real figures pass`);
