@@ -88,8 +88,9 @@ section[data-scene="practical"] :is(input, textarea)::placeholder { color: var(-
   color: var(--heading-ink, currentColor); text-wrap: balance; hyphens: manual;
 }
 :root:root .h-display   { font-size: var(--h-size, clamp(64px, 11vw, 240px)); line-height: .9; letter-spacing: calc(-.045em * var(--h-track, 1)); white-space: nowrap; }
-/* a statement is 4.5 to 7vw on a wide screen: an --h-size under 4.5vw is lifted to it (--h-floor moves the floor) */
-:root:root .h-statement { font-size: max(var(--h-size, clamp(44px, 5.6vw, 128px)), var(--h-floor, 4.5vw)); line-height: 1; letter-spacing: calc(-.03em * var(--h-track, 1)); }
+/* a statement is a calm 3.5 to 5vw on a wide screen (clean-1 item 4): an --h-size under 3.5vw is lifted to it (--h-floor
+   moves the floor), one over 5vw (or 40px on a small screen) is held to it */
+:root:root .h-statement { font-size: min(max(var(--h-size, clamp(40px, 4.6vw, 88px)), var(--h-floor, 3.5vw)), max(5vw, 40px)); line-height: 1; letter-spacing: calc(-.03em * var(--h-track, 1)); }
 :root:root .h-quiet     { font-size: var(--h-size, clamp(24px, 2.6vw, 46px)); line-height: 1.14; letter-spacing: calc(-.015em * var(--h-track, 1)); max-width: 26em; }
 .h-display > span, .h-statement > span { display: block; }
 /* a scene's own heading with no role (a kit section's h2 dropped into a bleed, display, object, screen, split or
@@ -98,7 +99,7 @@ section[data-scene="practical"] :is(input, textarea)::placeholder { color: var(-
    forms, notes and product windows are left alone, as is the type kit's own class (tt-*). */
 :root:root section[data-scene]:not([data-scene="quiet"]) h2:not(.h-display, .h-statement, .h-quiet, [class*="tt-"]):not(:is(.sc-note, .card, article, li, figure, form, aside, [data-ui], .app-frame, .ui) h2) {
   font-family: var(--font-display); font-weight: var(--display-weight, 500); color: var(--heading-ink, currentColor); text-wrap: balance;
-  font-size: max(var(--h-size, clamp(44px, 5.6vw, 128px)), var(--h-floor, 4.5vw)); line-height: 1; letter-spacing: calc(-.03em * var(--h-track, 1));
+  font-size: min(max(var(--h-size, clamp(40px, 4.6vw, 88px)), var(--h-floor, 3.5vw)), max(5vw, 40px)); line-height: 1; letter-spacing: calc(-.03em * var(--h-track, 1));
 }
 .sc-caption  { font-size: clamp(16px, 1.25vw, 22px); line-height: 1.45; max-width: 30em; margin: 0; }
 /* a caption is type: on a photograph it stands over the picture's dark area or the scene's scrim, beside one on the

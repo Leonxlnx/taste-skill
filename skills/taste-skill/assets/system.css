@@ -343,7 +343,7 @@ main > section.statement > .wrap:not(:has(> :is(.statement__text, .mo-wh__text, 
 }
 main > section.statement.statement--short > .wrap > :is(.statement__text, .mo-wh__text, .mo-la__text),
 main > section.statement.statement--short > .wrap:not(:has(> :is(.statement__text, .mo-wh__text, .mo-la__text, h2))) > p:last-child:not(.t-label) {
-  font-size: clamp(var(--t-h1), min(8vw, calc(var(--vh100, 100svh) * .115)), 168px); line-height: 1; max-width: 16ch;
+  font-size: clamp(var(--t-h2), min(5vw, calc(var(--vh100, 100svh) * .08)), 96px); line-height: 1.02; max-width: 18ch;   /* a calm 5vw at most (clean-1 item 4) */
 }
 @media (max-width: 639px) {
   main > section.statement > .wrap > :is(.statement__text, .mo-wh__text, .mo-la__text),
@@ -1293,7 +1293,7 @@ footer.closing > .wrap { display: grid; grid-auto-rows: auto; row-gap: var(--s-1
 /* the close's photograph: across the .wrap at 16:7 (beside the panel in close--split: as tall as the panel, 320px at least) */
 .closing__cta > .close__media { flex: none; aspect-ratio: 16 / 7; min-height: 240px; position: relative; overflow: clip; border-radius: var(--r-lg); background: var(--surface); }
 .close__media > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--pos, 50% 50%); }
-.closing__cta.close--type h2 { font-size: clamp(var(--t-h2), min(5.6vw, calc(var(--vh100, 100svh) * .08)), 120px); line-height: 1.02; max-width: 20ch; }
+.closing__cta.close--type h2 { font-size: clamp(var(--t-h2), min(5vw, calc(var(--vh100, 100svh) * .08)), 96px); line-height: 1.02; max-width: 20ch; }
 /* close--split: <div class="closing__cta close--split"><div class="close__panel"> h2, line, [dl.close__facts], button </div>
    <div class="close__media"><img ..></div></div> */
 .closing__cta.close--split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }

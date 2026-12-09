@@ -43,18 +43,18 @@ These air values are at regular density. The PLAN sets `data-density` on `html`.
 
 ## Type
 
-Use the dealt pairing. At 1440/390 the headline is 84/40px (dealt 72 to 104 at 1440), the section heading 56/32px, the small heading and item title 20/18px at 500, and the lead 20/18px, never the body size. Body text is 16px. Keep supporting paragraphs in secondary ink at 7–10:1 against their ground. Headings, prices and other decision terms take full ink. Every text role needs at least 4.5:1.
+Use the dealt pairing. **One calm scale, no giant words** (clean-1): the hero headline is the largest line on the page, up to about 7vw (100px at 1440); section and scene headings and statements sit at 3.5 to 5vw (50 to 72px at 1440), two lines at most; quiet and practical sections smaller still. A display word of 9vw or more is no longer asked for: at most one a page, where the story turns on it. The gate WARNs `type-scale` when no line reaches 3.5vw or when two composed scenes or more set a heading over 7vw. At 1440/390 the headline is 84/40px (dealt 72 to 100 at 1440), the section heading 56/32px, the small heading and item title 20/18px at 500, and the lead 20/18px, never the body size. Body text is 16px. Keep supporting paragraphs in secondary ink at 7–10:1 against their ground. Headings, prices and other decision terms take full ink. Every text role needs at least 4.5:1.
 
 - The hero has one quieter level of small text at most (one supplied offer term by its action, or an optional dated service notice).
 - Highlight by contrast, never by colour: no marker highlights or coloured bars behind words; colour
   inside a word once a page at most, never on a place.
 - Sentence case everywhere; labels 13px at 500, never tracked capitals or small caps; italic only
   for quotes, attributions and contact lines. Curly quotes; a number never breaks from its unit
-  (never "250 / W"); lines at most 62 characters (`.measure`). Nothing under 13px: notes, the legal
+  (never "250 / W"); lines at most 64 characters (`.measure`, `--measure`). Nothing under 13px: notes, the legal
   line, dropdown heads, image text.
 - Use one type size per role. An own section may use the page's one off-scale display word or numeral (`compose.md`; a numeral marked as a figure or in the signature section, never a heading). Keep text live and legible at 390.
 - A lively or loud page (`expressive.md`) sets its dealt expressive face at that face's own weight, capitals on h1 and h2
-  only in a face drawn for them, an h1 up to 160px and two off-scale words; reading text keeps every rule above.
+  only in a face drawn for them, an h1 up to 7vw (100px at 1440) and one off-scale word; reading text keeps every rule above.
 
 The centred proof and close deal uses `.section-head--center` on the heading or heading group. A close with a button may combine it with `.section-head--split`.
 
