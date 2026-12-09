@@ -1837,6 +1837,34 @@ if (cmd === 'deal') {
       h.patternsLast = library.sections.map(s => s.id);
     }
   }
+  // the moves land where their object changes (fix-39 deal item 3; r19: Tracewell's scrub on #install and colour turn on
+  // #pricing, Osteria's parallax on #visit were never built, the line let them go): a scrub, a pin, a scale, a parallax or
+  // a counter on the scene that changes (the signature, the big piece's or the architecture's held row, the back half's
+  // second change), a colour turn where the dealt grounds change; at most two besides the heading move, one a row; a move
+  // with no such scene is dealt none. The builder marks the element that carries it data-move="<id>" (gate-39 motion-dealt)
+  if (!keep && Array.isArray(library?.motion)) {
+    const ids = scenes.map(s => s.id), heroId = ids[0];
+    // (a row id may hold spaces, "section 3 (steps)" on a page without a section plan: the longest id the text starts with)
+    const rowOf = (r) => { const t = String(r || ''); const id = ids.filter(x => t === x || t.startsWith(x + ' ')).sort((a, b) => b.length - a.length)[0] || ''; return id && id !== heroId ? id : ''; };
+    const changing = [...new Set([rowOf(signatureRow), rowOf(bigPiece.row), rowOf(bigPiece.also?.row), rowOf(turn.row), rowOf(storyBack.second?.row)].filter(Boolean))];
+    const turns = scenes.map((s, i) => (i > 0 && s.ground && s.ground !== scenes[i - 1].ground ? s.id : '')).filter(Boolean);
+    // (then the scenes where one thing owns the screen and can change with the scroll: a bleed, an object, a screen)
+    const owning = scenes.filter((s, i) => i > 0 && ['bleed', 'object', 'screen'].includes(s.role)).map(s => s.id).filter(id => !changing.includes(id));
+    const what = (id) => { const r = sdRows.find(x => x.id === id); const t = String(r?.shows || '').trim(); return t && !/^nothing\.?$/i.test(t) ? ' (' + t.split(/\s+/).slice(0, 8).join(' ') + ')' : ''; };
+    const used = new Set(), kept = [];
+    for (const m of library.motion) {
+      if (m.kind === 'text-split-reveal') { kept.push(m); continue; }
+      if (kept.filter(x => x.kind !== 'text-split-reveal').length >= 2) continue;
+      // (a kit scene's row takes no move, it carries its own; a pin never stands on a held row: no two pinned stages)
+      const held = big?.row ? rowOf(big.row) : '';
+      const pool = (m.kind === 'colour-turn' ? turns : [...changing, ...owning]).filter(r => !(r === held && (big?.kind === 'scene' || /pin/.test(m.kind))));
+      const was = rowOf(m.on);
+      const row = (pool.includes(was) && !used.has(was) ? was : pool.find(r => !used.has(r))) || '';
+      if (!row) continue;
+      used.add(row); kept.push({ ...m, on: row === was ? m.on : row + what(row) });
+    }
+    library.motion = kept;
+  }
   const plan = {
     architecture: architecture.pick.id,
     scenes, moment: big,
@@ -2019,11 +2047,12 @@ if (cmd === 'deal') {
   // favourite whenever one was offered). A kept plan from before keeps its options in plan.json, unprinted.
   const groundName = g => ({ 'ground-surface': 'tint', 'ground-inverse': 'dark', 'ground-brand': 'brand' })[g] || g;
   const turnTo = [...new Set(plan.grounds?.bySection || [])].filter(g => g !== 'page').map(groundName);
-  const beatOn = on => { const b = rowBeat(String(on).split(/\s/)[0]); return b ? ' · shows: ' + b + ' (build it only where it shows that beat\'s object changing; else leave it out)'
+  const beatOn = on => { const b = rowBeat(String(on).split(/\s/)[0]); return b ? ' · shows: ' + b + ' (dealt where that scene\'s object changes: build it there)'
     : /^every\b/.test(String(on)) ? ' · shows: every heading, in the page\'s one heading grammar (no beat of its own)' : ' · shows: the beat of the row you build it on; on none, leave it out'; };
   library.motion.forEach((m, i) => { line('move ' + (i + 1), m.id + ' (' + m.kind + ') on ' + m.on + beatOn(m.on) + (m.kind === 'colour-turn' ? ': it turns that section to the dealt ' + (turnTo.join(' or ') || 'second') + ' ground (put that ground there), never a colour of its own' : ''));
     // the kit attribute that builds this kind of move at a visible range (references/motion.md, Moves as code)
     if (MOVE_ATTRS[m.kind]) console.log(pad + 'build: ' + MOVE_ATTRS[m.kind]);
+    if (m.kind !== 'text-split-reveal') console.log(pad + 'mark: data-move="' + m.id + '" on the element that carries it in ' + String(m.on).split(/\s/)[0] + '; left out only with the reason in .taste-skill/report (the gate WARNs a dealt move with no marked element)');
     blue(m.id); });
   if (library.motion.length || library.sections.length) line('timing', 'reveals take the kit timing whatever a studied site ran: 600 to 900ms on the dealt curve (a picture\'s larger reveal 1000ms), 60 to 90ms apart, 16px of travel for text and the reveal size line for pictures, never a bounce; headings arrive as the headings line says. A dealt move keeps its own range: build it with the attribute on its build line at that attribute\'s range (a grow from .4, a 96px parallax, a pin of a screen a step), never cut down to a reveal (references/motion.md)');
   motion.picks.forEach((m, i) => {
