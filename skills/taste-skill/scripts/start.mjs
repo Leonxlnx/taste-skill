@@ -1215,9 +1215,12 @@ if (cmd === 'deal') {
   const mappedView = ['software', 'tech'].includes(page) && !!shows?.[0] && /\b(?:window|screens?|views?|dashboard|app|editor|inbox|interface|ui|workspace|transcript|trace|timeline|terminal|console|side ?bar|diff|board)\b/i.test(shows[0]);
   // (a physical product without photographs of the client's own opens on the object in 3D: deal-35 a)
   // (handmade and organic goods with stand-in photographs keep the photograph: a bowl modelled in code reads as CG)
-  const handmadePhotos = photoOnPage && pi.handmadeGoods(briefWords);
-  const objectFirst = physical && ['product', 'tech'].includes(page) && !photosSupplied(briefWords) && !assets.has('film') && !assets.has('art') && !handmadePhotos;
-  const pictureBase = { objectFirst, page, brief: briefWords, has: [...assets], sections, seed, photoPage: photoOnPage, noPhotoHero: !!leadNote, physical, mappedView, artLed: page === 'gaming' && (assets.has('art') || ['lively', 'loud'].includes(temper)), recent: keep ? [] : recentIds('pictures') };
+  // (but lathe-shaped goods, a potter's or a wood turner's, without the client's photographs take the thrown piece: no
+  // right stand-in exists, a museum piece or another maker's bowl is not this studio; fix-38b, r18 Halde)
+  const thrownPiece = page === 'product' && !photosSupplied(briefWords) && !assets.has('film') && !assets.has('art') && pi.latheGoods(briefWords);
+  const handmadePhotos = photoOnPage && pi.handmadeGoods(briefWords) && !thrownPiece;
+  const objectFirst = (physical || thrownPiece) && ['product', 'tech'].includes(page) && !photosSupplied(briefWords) && !assets.has('film') && !assets.has('art') && !handmadePhotos;
+  const pictureBase = { objectFirst, thrownPiece, page, brief: briefWords, has: [...assets], sections, seed, photoPage: photoOnPage, noPhotoHero: !!leadNote, physical, mappedView, artLed: page === 'gaming' && (assets.has('art') || ['lively', 'loud'].includes(temper)), recent: keep ? [] : recentIds('pictures') };
   const ideaForce = (typeof opt('picture') === 'string' ? opt('picture') : null) || keep?.picture?.id || null;
   const heroArgs = [
     '--type', pageType, '--kind', page, '--has', heroHas, '--carry', [...carry].join(','), '--temper', temper,
@@ -1248,7 +1251,7 @@ if (cmd === 'deal') {
       // the big piece this picture idea brings into the hero (scene-deal.mjs dealBig, dealt again below with the
       // architecture): the hero deal then draws only templates where it fills the first screen (fix-36 item 2)
       const bigHere = sdEarly.dealBig({ page, brief: briefWords, physical, photoPage: photoOnPage, photoRich: photoOnPage && (photosSupplied(briefWords) || handmadePhotos), typeBrand: pi.typeBrand(briefWords), art: assets.has('art'), picture: d.pick });
-      const fill = bigHere.inHero && ['photo-bleed', 'product-turn', 'exploded-assembly', 'screen'].includes(bigHere.id) ? ['--big', bigHere.id] : [];
+      const fill = bigHere.inHero && ['photo-bleed', 'product-turn', 'exploded-assembly', 'thrown-piece', 'screen'].includes(bigHere.id) ? ['--big', bigHere.id] : [];
       const r = run(dealPath, [...heroArgs, '--picture', d.pick.id, ...fill]);
       // (the idea as the hero carries it: its also-fit line names the ideas this hero carries, as a kept plan prints it)
       if (!r.noHero) { dealtHero = r; pictureDeal = pi.dealPicture({ ...pictureBase, carriedBy: r.hero.id, force: d.pick.id, quietForce: !ideaForce }); break; }
@@ -1821,7 +1824,7 @@ if (cmd === 'deal') {
     hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroScale, ...(heroAlign ? { heroAlign } : {}), heroPeek: peek, heroBook: book, ...(book && bookPlace ? { bookPlace } : {}), entrance: entrance.id, motionDeal: keep ? keep.motionDeal : MOTION_DEAL, ...(headingReveal ? { headingReveal } : {}), ...(curve ? { curve } : {}), ...(hover ? { hover } : {}), reveals, nav: layout.nav, footer: layout.footer,
     close, buttons: layout.buttons, mark: layout.mark, grounds: layout.grounds, density: layout.density,
     align: gradient?.slot === 'close' && layout.align !== 'left' ? 'centred heads on proof, left on the closing band' : layout.align, pictures: layout.pictures, compositions: comps, own: sections < 6 ? 1 : 2,
-    ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides, thirds: motion.thirds || {}, big: { id: bigPiece.id, row: bigPiece.row, how: bigPiece.how, role: bigPiece.role, beat: bigPiece.row === turn.row ? turn.beat : big?.beat || turn.beat || null },
+    ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides, thirds: motion.thirds || {}, big: { id: bigPiece.id, row: bigPiece.row, how: bigPiece.how, role: bigPiece.role, beat: bigPiece.row === turn.row ? turn.beat : big?.beat || turn.beat || null, ...(bigPiece.glazes ? { form: bigPiece.form, glazes: bigPiece.glazes, beats: bigPiece.beats } : {}) },
     parts, gradient, demo, tools, seed, scene: motion.scene, effect, story: story.id, turn, ...(briefWords ? { brief: briefWords } : {}),
     pairs: { hero: heroPair, views: viewPairs, ...(sectionPairs ? { sections: sectionPairs } : {}) },
     patterns: library,

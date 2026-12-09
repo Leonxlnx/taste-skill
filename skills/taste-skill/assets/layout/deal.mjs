@@ -109,7 +109,7 @@ for (const m of ideaHeroes?.add || []) has.add(m);
 const bigPiece = typeof opt('big') === 'string' ? opt('big') : null;
 const bigFills = (h, big) => { const s = h.sig || {};
   if (big === 'photo-bleed') return !!s.bleed && ['behind', 'above'].includes(s.media);
-  if (big === 'product-turn' || big === 'exploded-assembly') return !!s.bleed || (['behind', 'below'].includes(s.media) && (h.needs || []).some(n => n.split('|').includes('object')));
+  if (big === 'product-turn' || big === 'exploded-assembly' || big === 'thrown-piece') return !!s.bleed || (['behind', 'below'].includes(s.media) && (h.needs || []).some(n => n.split('|').includes('object')));
   if (big === 'screen') return ['behind', 'below'].includes(s.media);
   return true; };
 const BIG_FORMS = ['bleed', 'foot'];

@@ -90,6 +90,16 @@ const HANDMADE = /\b(?:handmade|hand-made|hand ?thrown|thrown on the wheel|ceram
 const ENGINEERED = /\b(?:metal|steel|alumin(?:i)?um|plastic|glass|device|appliance|tool|fan|kettle|lamp|speaker|bottle|headphones|keyboard|camera|drone|radio|watch|machine|gadget|hardware)\b/i;
 const MECHANISM = /\b(?:motor|battery|sensor|chip|usb(?:-c)?|bluetooth|firmware|circuit|brushless|charg(?:es|ing|er))\b/i;
 export const handmadeGoods = (brief) => { const b = String(brief || ''); return HANDMADE.test(b) && !(ENGINEERED.test(b) && MECHANISM.test(b)); };
+// lathe-shaped handmade goods (pottery, ceramics, stoneware, porcelain, turned wood, blown glass): a vessel is a lathe
+// profile, and its story (thrown on the wheel, dipped, glazed) is a held 3D stage. Without the client's own photographs
+// they take the three kit's thrown piece (fix-38b; r18 Halde: the only CC0 stoneware at size was museum antiques); other
+// handmade goods keep the photograph rule above
+const LATHE = /\b(?:pottery|potters?|ceramics?|ceramicists?|stoneware|porcelain|earthenware|hand ?thrown|wheel-thrown|thrown on the wheel|wood ?turn(?:ing|ers?|ed)|turned (?:wood|bowls?|vessels?)|lathe-turned|hand-?blown|blown glass|glassblow\w*|studio glass)\b/i;
+const VESSEL = /\b(?:bowls?|plates?|cups?|mugs?|beakers?|tumblers?|vases?|vessels?|jugs?|pitchers?|teapots?|jars?|pots?|tableware|dinnerware|crockery|carafes?|goblets?|thrown|turned|wheel)\b/i;
+export const latheGoods = (brief) => { const b = String(brief || ''); return LATHE.test(b) && VESSEL.test(b); };
+// the form the thrown piece takes, of the kit's presets the brief names (bowl, then vase, cup, plate: a bowl holds the
+// glaze's pooling best at hero size; a plate alone reads flat)
+export const latheShape = (brief) => { const b = String(brief || ''); return /\bbowls?\b/i.test(b) ? 'bowl' : /\b(?:vases?|jugs?|pitchers?|jars?|vessels?|carafes?)\b/i.test(b) ? 'vase' : /\b(?:cups?|mugs?|beakers?|tumblers?|goblets?)\b/i.test(b) ? 'cup' : /\bplates?\b/i.test(b) ? 'plate' : 'bowl'; };
 
 /* the product's own screen is the picture (references/picture-idea.md, fix-33a): software, and tech that is no physical
    device, with the product UI in hand (--has ui, a software page's default) or a hero row that shows a product view
@@ -173,8 +183,12 @@ export function pictureCandidates(o = {}) {
     out.push({ id: 'ground ' + x.id, family: 'ground', weight, why: hits.length ? 'the brief names ' + hits.slice(0, 3).join(', ') + ': ' + String(x.says || '').split(':')[0] : String(x.says || '').split(':')[0], ground: x.id, comp: o.typeHero && comps.includes('statement') ? 'statement' : comps.includes('full-bleed') ? 'full-bleed' : comps[0] });
   }
   // three: one piece a page, only where its index.json names the subject, never beside photographs of the same subject
+  // (lathe-shaped handmade goods without the client's photographs: the thrown piece, the kit's vessel thrown, dipped and
+  // glazed in turn; o.thrownPiece from start.mjs. It takes the object's place, so product-turn's vase is not dealt too)
+  if (!fieldHero && o.thrownPiece) out.push({ id: 'three thrown-piece', family: 'three', weight: 3, why: 'thrown goods without photographs of the client\'s own: the piece itself, modelled in code, thrown on the wheel, dipped and glazed', piece: 'thrown-piece', shape: latheShape(brief) });
   if (!fieldHero) for (const p of pieces) {
     const fit = THREE_FIT[p.id]; if (!fit || !fit.kinds.includes(page)) continue;
+    if (o.thrownPiece && p.id !== 'terrain-flyover') continue;
     const hits = w.hits(fit.words);
     // (a physical product without photographs of the client's own opens on the object itself, modelled in code: the
     // 3D piece is hero and spine, and stand-in photographs show only use and setting, never the same kind of goods,
@@ -317,6 +331,7 @@ function make(p, o = {}) {
       if (p.ground === 'mark') return { make: 'node <skill>/tools/draw.mjs make mark --preset crop --from index.html --out assets/mark-crop.svg (the shape; --mark-path for the client\'s own mark), placed by the grounds kit: node <skill>/scripts/ground.mjs make mark --out assets/ground (one big crop, never the repeated field)', back: 'the same mark crop on the close' };
       return { make: 'node <skill>/scripts/ground.mjs make ' + p.ground + ' --out assets/ground, on the hero as <section class="ground" data-ground="' + p.ground + '"> (composition ' + p.comp + '; references/grounds.md)', back: 'the same ground on one band or the close (data-ground on that section)' };
     case 'three':
+      if (p.piece === 'thrown-piece') return { make: 'the three kit\'s thrown-piece section: copy <skill>/assets/three/thrown-piece/ (vessel() in assets/three/kit.js; references/three.md, Thrown piece) with data-three="thrown-piece"' + (p.shape ? ' and its form "' + p.shape + '"' : '') + ', the brief\'s glazes as its beats (the big line), its poster from node <skill>/scripts/three-poster.mjs (about 690 KB more script, lazy, paused off screen, the poster under reduced motion)', back: 'the piece in its last glaze, or its poster, at full width (one live piece a page)' };
       return { make: (p.own ? 'model the client\'s object in code on this piece (its own lathe, tube and extrude profile, the piece\'s light and materials; references/three.md): ' : '') + '<div data-three="' + p.piece + '"' + (p.shape ? ' data-three-opts=\'{"shape":"' + p.shape + '"}\'' : '') + '> with assets/three/kit.js and kit.css, its poster from node <skill>/scripts/three-poster.mjs (references/three.md; about 690 KB more script, lazy, paused off screen, the poster under reduced motion)', back: 'the piece\'s poster or a second view at full width (one live piece a page)' };
     case 'drawn':
       if (p.id === 'drawn world') return { make: 'the game\'s own world, drawn edge to edge (subskills/illustrate)', back: 'another place of the same world full bleed' };
