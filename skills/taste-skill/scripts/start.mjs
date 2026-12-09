@@ -94,6 +94,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const lib = f => JSON.parse(fs.readFileSync(path.join(here, '..', 'library', f), 'utf8'));
 const args = process.argv.slice(2);
 const cmd = args[0];
+// a row's printed name: '#menu' from a section plan row, 'section 4' from a page without one (the first word alone
+// printed 'section' for every row)
+const rowName = id => /^section \d+/i.test(String(id)) ? String(id).replace(/\s*\(.*$/, '') : String(id).split(/\s/)[0];
 // a brief whose name is the product or the story: a type foundry, lettering, a writer or a press (picture-idea.mjs TYPE_BRAND)
 const NAME_STORY = /\b(?:type ?foundry|foundry|typefaces?|fonts?|lettering|letterpress|calligraph\w+|writer|author|poet|novelist|essayist|publisher|publishing house|small press|literary|zine)\b/i;
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : (args[i + 1] !== undefined && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
@@ -1854,7 +1857,7 @@ if (cmd === 'deal') {
   }
   // the page's one held stage (its big moment: a held architecture, the scene, a kit section that holds, the builder's own
   // held turn), named for the move lines: beside it no move pins (deal-41 item 1)
-  const heldStage = big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) ? ({ architecture: 'the architecture ' + big.id, scene: 'the scene ' + big.id, kit: 'the kit section ' + big.id }[big.kind] || 'your own held stage') + (big.row ? ' on ' + String(big.row).split(/\s/)[0] : '') : '';
+  const heldStage = big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) ? ({ architecture: 'the architecture ' + big.id, scene: 'the scene ' + big.id, kit: 'the kit section ' + big.id }[big.kind] || 'your own held stage') + (big.row ? ' on ' + rowName(big.row) : '') : '';
   // the moves land where their object changes (fix-39 deal item 3; r19: Tracewell's scrub on #install and colour turn on
   // #pricing, Osteria's parallax on #visit were never built, the line let them go): a scrub, a pin, a scale, a parallax or
   // a counter on the scene that changes (the signature, the big piece's or the architecture's held row, the back half's
@@ -2018,7 +2021,7 @@ if (cmd === 'deal') {
     // (rooms are sold only by a house that lets them: a restaurant's room is its dining room)
     const lets = /\b(?:hotel|guest ?house|inn|b&b|hostel|lodge|holiday (?:home|flat|rooms?))\b/i.test(briefWords);
     const PRICE_ROW = new RegExp(String.raw`\b(?:menu|menus|dishes|prices?|pricing|plans?|shop|store|products?|pieces|range|rates?|tariffs?|order|wines?|courses${lets ? '|rooms?' : ''})\b`, 'i');
-    const priceRows = priced ? [] : sdRows.slice(1).filter(r => PRICE_ROW.test(r.id + ' ' + (r.family || '') + ' ' + (r.shows || ''))).map(r => r.id.split(/\s/)[0]);
+    const priceRows = priced ? [] : sdRows.slice(1).filter(r => PRICE_ROW.test(r.id + ' ' + (r.family || '') + ' ' + (r.shows || ''))).map(r => rowName(r.id));
     // (no forms before the story, fix-40 deal item 8: a row of the section plan that is a form, a booking bar, prices or a
     // timetable in the first three after the hero is set as part of the story; a tool whose offer is the form keeps it)
     const toolForm = /\b(?:calculator|quote tool|estimator|configurator|converter|checker|generator|form builder)\b/i.test(briefWords);
@@ -2026,11 +2029,11 @@ if (cmd === 'deal') {
     // (fix-42 deal item 2, practical blocks after the story: r20 Osteria had three forms, Chasa a booking form in its
     // second screen; a practical row before the turn or in the first three after the hero is set as part of the story)
     const turnAt = turn.row ? sdRows.findIndex(r => r.id === turn.row) : -1;
-    const earlyRows = toolForm || sdRows.length < 6 ? [] : sdRows.filter((r, i) => i > 0 && (i < 4 || (turnAt > 0 && i < turnAt)) && i < sdRows.length - 1 && (EARLY_PRACTICAL.test(r.family || '') || r.form)).map(r => r.id.split(/\s/)[0]);
+    const earlyRows = toolForm || sdRows.length < 6 ? [] : sdRows.filter((r, i) => i > 0 && (i < 4 || (turnAt > 0 && i < turnAt)) && i < sdRows.length - 1 && (EARLY_PRACTICAL.test(r.family || '') || r.form)).map(r => rowName(r.id));
     const formRow = scenes.find(s => s.role === 'practical' && (sdRows.find(r => r.id === s.id)?.form || /form|booking|contact|order|quote|tickets?/.test((sdRows.find(r => r.id === s.id)?.family || '') + ' ' + s.id)))?.id;
     line('forms', 'the story runs first: forms, menus, prices and FAQ come after its turn' + (turn.row ? ' (' + turn.row + ')' : '') + ', one practical scene each at most, in the page\'s own look (its type, its ground, its spacing; never a template block or a pale panel). '
       + (earlyRows.length ? earlyRows.join(', ') + ' stand' + (earlyRows.length === 1 ? 's' : '') + ' before the story has turned: build ' + (earlyRows.length === 1 ? 'it' : 'them') + ' as part of the story, no fields and no price cards there (the hours or the prices as one line in the scene, the times on the picture). ' : '')
-      + (formRow ? 'One form on the page, ' + formRow.split(/\s/)[0] + ', at the close:' : 'One form on the page at most, in its last practical scene:') + ' every other ask (the nav action, the close\'s button, an enquiry for a private room, a group or a quote) is a button or a link to it, never a second form' + (book ? '; the bar of the booking line is that form\'s short entry, closed in the nav or one thin row, never a block of fields in the story' : '') + '. No booking bar on the hero or right after it when the page ends on its form.');
+      + (formRow ? 'One form on the page, ' + rowName(formRow) + ', at the close:' : 'One form on the page at most, in its last practical scene:') + ' every other ask (the nav action, the close\'s button, an enquiry for a private room, a group or a quote) is a button or a link to it, never a second form' + (book ? '; the bar of the booking line is that form\'s short entry, closed in the nav or one thin row, never a block of fields in the story' : '') + '. No booking bar on the hero or right after it when the page ends on its form.');
     sd.typeEventLines(typeEv).forEach((l, i) => i ? console.log(pad + l) : line('type scale', l));
     if (photoGrade) line('grade', photoGrade.id + (photoGrade.id === 'mono' ? ' (no colour)' : ' (b* ' + (photoGrade.temp > 0 ? '+' : '') + photoGrade.temp + ', saturation ' + photoGrade.sat + ')') + ': every photograph on the page in one grade. Put data-grade="' + photoGrade.id + '" on <html> (system.css applies it to photographs only, never to 3D, screens or drawn work; plan.json grade) and pick the stand-ins near that look: never three grades on one page (the gate WARNs photo-grade).');
     if (priceRows.length) line('prices', 'the brief names no prices for ' + priceRows.join(', ') + ': they stay the client\'s to fill (references/copy.md: <span data-price="to-fill">€ –</span>, each listed under Client must supply), and the scene still looks finished: the dish, piece or room names large in the display or statement face, each to-fill price small after its name in the text tone; never a price column, a table of dashes or a grid of cards with a dash in each.');
@@ -2269,7 +2272,10 @@ if (cmd === 'deal') {
     put('attributes', attrs.join(' ') + (attrs.length ? ' (on <html>; data-enter on the hero)' : ''));
     put('nav', cut((get('nav')?.first || '').split(' · ')[0], 80) + ' · close ' + cut(get('close')?.first, 120) + ' · footer ' + cut((get('footer')?.first || '').split(' · ')[0], 60));
     if (get('booking')) put('booking', cut(get('booking').first, 200));
-    put('forms', cut(get('forms')?.first, 200));
+    // (the forms line keeps its decisions whole: the one form and where it stands, the rows built as part of the story;
+    // cutting it at 200 characters dropped "never a second form")
+    { const f = String(get('forms')?.first || ''), one = (/One form on the page[^.]*\./.exec(f) || [''])[0], early = (/\S+(?:, \S+)* stands? before the story has turned[^.]*\./.exec(f) || [''])[0];
+      put('forms', [one, early, 'Forms, menus, prices and FAQ come after the turn, in the page\'s own look.'].filter(Boolean).join(' ')); }
     const ph = blocks.filter(b => b.label === 'photos');
     if (ph.length) put('photos', ph.slice(1, 3).map(b => cut(b.first, 240)).join(' '));
     if (plan.parts?.length) put('parts', plan.parts.map(p => p.id).join(', ') + ' (' + ref + '/assets/motion/parts/<id>/demo.html)');

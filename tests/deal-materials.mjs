@@ -447,7 +447,7 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
 }
 // fix-22: a hero whose name or headline is the picture (its entry's "face": "character": the wordmarks, the masthead,
 // the giant type, the title page, the spine) is dealt a display face with character (a serif, a slab, a wide or a
-// condensed face), never a plain grotesque or a neutral sans and never a playful face; a place takes one of its serifs
+// condensed face), never a plain grotesque or a neutral sans and never a playful face; a place takes a sans (no serif unless --serif, owner on r20)
 // whatever its trade's group (a cafe's is the soft sans, a shop's the plain one); a face from another kind's list
 // (software has none of character) reaches css with --force
 {
@@ -471,7 +471,7 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
     assert.equal(plan.hero, id);
     assert(!PLAIN.includes(t.class), at + ' is a plain grotesque or a neutral sans');
     assert(!(t.moods || []).includes('playful'), at + ' is a playful face');
-    if (kind === 'place') assert.equal(t.place, 'serif', at + ': a place takes one of its serifs');
+    if (kind === 'place') assert(!/serif|slab/.test(t.class) && t.place !== 'serif', at + ': a place is dealt sans unless --serif (owner on r20)');
     assert(out.includes('(the ' + id + ' hero sets the name or the headline as its picture: faces with character only'), at + ': the TYPE line says why');
     const css = out.match(/^  palette .*$/m)[0];
     assert.equal(/ --force /.test(css), !(kind === 'place' ? t.place : (t.kinds || {})[kind] > 0), at + ': ' + css);

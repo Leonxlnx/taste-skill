@@ -13,6 +13,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { R20, makePlanR20 } from './r20-briefs.mjs';
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const skill = path.join(ROOT, 'skills', 'taste-skill');
