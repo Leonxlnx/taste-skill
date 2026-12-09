@@ -264,7 +264,7 @@ const dealBookPlace = (form, recent, heroId = 'place') => draw(BOOK_PLACES.filte
 // The headline scale and the alignment, dealt per page within what the template takes (heroes.json scales and aligns;
 // lib/hero-sig.mjs), evenly and away from the last page's, independently of the hero: the builder never picks its
 // favourite size. The hero carries them as data-hero-scale and data-hero-align (layout.css); --scale and --align print the given one (a kept deal).
-const SCALES = { quiet: 'the quiet size the template sets (64px at 1440, 36px at 390)', large: 'about 1.5x the quiet size: 96px at 1440, 44px at 390', display: "about 2.2x the quiet size: 140px at 1440, 52px at 390; the headline is the hero's picture" };
+const SCALES = { quiet: 'the quiet size the template sets (64px at 1440, 36px at 390)', large: '84px at 1440, 42px at 390', display: '100px at 1440 (7vw, the largest a headline goes), 48px at 390' };
 // (a template with no aligns keeps its own fixed alignment: nothing is dealt or printed for it)
 const ALIGN_ATTR = { left: 'left', centre: 'centre', right: 'right' };
 const dealAxis = (list, given, recent) => typeof given === 'string' && list.includes(given) ? given : draw(list.map(id => ({ id })), even, recent).id;

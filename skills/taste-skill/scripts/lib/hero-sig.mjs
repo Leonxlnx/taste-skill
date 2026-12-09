@@ -33,8 +33,8 @@ export const heroIdOf = className => (String(className || '').match(/\bhero--[a-
 // The axes deal.mjs deals per page within what the template takes. scales: a subset of quiet, large, display (missing:
 // the template's own fixed size, quiet); aligns: a subset of left, centre, right (missing: the template's own fixed
 // alignment, never dealt). The longest headline on two lines at a scale: h1.maxCharsAt[scale], else the quiet
-// maxChars times the size step (large about 1.5x, display about 2.2x).
-export const SCALE_STEP = { quiet: 1, large: 1.5, display: 2.2 };
+// maxChars times the size step (large 84px, display 100px over the quiet 64px).
+export const SCALE_STEP = { quiet: 1, large: 1.3, display: 1.56 };
 export const scalesOf = h => (Array.isArray(h.scales) && h.scales.length ? h.scales : ['quiet']).filter(s => s in SCALE_STEP);
 export const alignsOf = h => Array.isArray(h.aligns) && h.aligns.length ? h.aligns : null;
 export const maxCharsAt = (h, scale) => h.h1?.maxCharsAt?.[scale] ?? Math.round((h.h1?.maxChars || 45) / (SCALE_STEP[scale] || 1));

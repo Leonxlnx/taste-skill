@@ -501,7 +501,7 @@ window.lyRules = (() => {
     const ratio = (hr.b - hr.t) / vh;
     return {
       text, align, media: place, bleed: !!media && media.full.r - media.full.l >= vw * .97,
-      h1: size < 80 ? 'quiet' : size < 119 ? 'large' : 'display',
+      h1: size < 80 ? 'quiet' : size < 95 ? 'large' : 'display',
       height: ratio < .9 ? 'short' : ratio <= 1.06 ? 'screen' : 'tall',
       ...(hero.matches('[data-big-scene]') || hero.querySelector('[data-big-scene]') ? { scene: true } : {}),
       // where the booking bar stands (bookPlace), for the gate's book-match; absent with no bar

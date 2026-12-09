@@ -895,14 +895,14 @@ main > .hero[data-view="world"] { --photo: 0px; position: relative; isolation: i
 /* ---------------------------------------------------------------- the dealt headline scale and alignment
    deal.mjs deals both per page, within what the template takes (heroes.json h1.scales and h1.aligns), and the PLAN's
    hero size and hero align lines name them; the gate's hero-match measures them at 1440.
-   data-hero-scale on the hero: quiet is 64px at 1440 and 36px at 390; large is about 1.5x of it (96px at 1440, 44px at
-   390), display about 2.2x (140px, 52px). The studied heroes run from 55px (a quarter) to 76 (the median) and 130 (three
+   data-hero-scale on the hero: quiet is 64px at 1440 and 36px at 390; large is 84px at 1440 and 42px at 390, display
+   100px and 48px: the hero headline stays within 7vw (system.md), never a poster. The studied heroes run from 55px (a quarter) to 76 (the median) and 130 (three
    quarters) at 1440. The template's maxChars for that scale keeps the headline on two
    lines; at display the headline is the hero's picture, so its lines sit closer. (.hero.hero: above every template's own
    h1 size, the place hero's too.) */
 html:root .hero.hero[data-hero-scale="quiet"] h1 { font-size: clamp(36px, calc(36px + (100vw - 390px) * 28 / 1050), 64px); }
-html:root .hero.hero[data-hero-scale="large"] h1 { font-size: clamp(44px, calc(44px + (100vw - 390px) * 52 / 1050), 96px); line-height: 1; max-width: none; }
-html:root .hero.hero[data-hero-scale="display"] h1 { font-size: clamp(52px, calc(52px + (100vw - 390px) * 88 / 1050), 140px); line-height: .96; max-width: none; letter-spacing: max(-.03em, var(--display-tracking-xl, -.02em)); }
+html:root .hero.hero[data-hero-scale="large"] h1 { font-size: clamp(42px, calc(42px + (100vw - 390px) * 42 / 1050), 84px); line-height: 1; max-width: none; }
+html:root .hero.hero[data-hero-scale="display"] h1 { font-size: clamp(48px, calc(48px + (100vw - 390px) * 52 / 1050), 100px); line-height: .96; max-width: none; letter-spacing: max(-.03em, var(--display-tracking-xl, -.02em)); }
 /* data-hero-align="centre" where the template takes a centred form beside its left one: the words on the page's axis,
    the lead and the actions under the headline's middle, the facts in one centred row under them */
 .hero[data-hero-align="centre"] :is(h1, .hero__lead) { text-align: center; margin-inline: auto; }
