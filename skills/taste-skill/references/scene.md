@@ -63,7 +63,10 @@ and clip-path. Keep a page's own rules to the same.
 
 ## The ground
 
-`data-ground="<hex, colour or --token>"` on a scene names its ground. The script mixes the page's
+`data-ground="<hex, colour or --token>"` on a scene names its ground. A plain name works too: a
+palette role (`surface`, `inverse`, `brand`), a tone the palette defines as `--<name>`, or a grounds-kit
+surface (`limewash` paints its flat base). A name the page does not define keeps the page's own
+ground, so check the colour on screen. The script mixes the page's
 `--ground` between neighbours, from 30% of a screen before a border to 15% after it, so the
 colour turns where the story turns. Three or four grounds a page. A scene with
 `data-tone="dark|light"` keeps that ink; a scene without one follows the live ground, so words
