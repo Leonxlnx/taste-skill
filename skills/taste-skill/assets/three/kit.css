@@ -40,6 +40,25 @@
 [data-three-track] { position: relative; }
 [data-three-track] > .three-stage { position: sticky; top: 0; height: 100svh; }
 
+/* captions scrubbed by the track's progress (kit.js stage(): --cap 0..1, --cap-y 1 below .. 0 .. -0.5 above).
+   They scrub only on a pinned track; in the stack they are plain blocks in the page's flow. The side is the page's:
+   data-three-side="left" (default), "right" or "bottom"; --three-caption-inset and --three-caption-width size it. */
+.three-pin [data-three-caption] {
+  position: absolute;
+  z-index: 1;
+  left: var(--three-caption-inset, var(--pad, 5vw));
+  top: 50%;
+  translate: 0 -50%;
+  width: var(--three-caption-width, min(30rem, 34vw));
+  margin: 0;
+  opacity: var(--cap, 0);
+  transform: translate3d(0, calc(var(--cap-y, 1) * var(--three-caption-travel, 48px)), 0);
+  will-change: transform, opacity;
+}
+.three-pin [data-three-caption]:not([data-three-on]) { visibility: hidden; }
+.three-pin [data-three-caption][data-three-side="right"] { left: auto; right: var(--three-caption-inset, var(--pad, 5vw)); }
+.three-pin [data-three-caption][data-three-side="bottom"] { top: auto; bottom: clamp(36px, 8svh, 92px); translate: none; }
+
 @media (prefers-reduced-motion: reduce) {
   .three > .three-poster, .three > .three-canvas, .three-label { transition: none; }
 }

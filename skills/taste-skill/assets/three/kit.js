@@ -481,7 +481,33 @@ export function stage(el, options = {}) {
     if (v === written) return;
     written = v;
     el.style.setProperty('--three-p', v);
+    scrub();
     for (const fn of listeners) fn(st.p, st.raw);
+  }
+  // captions: <div data-three-caption="0.2 0.38" data-three-side="right">...</div> anywhere inside the track is
+  // shown while the progress is inside its window: in over 0.05 of the progress from 48px below, out over 0.04 to
+  // 24px above (data-three-in / data-three-out change the two spans; --three-caption-travel the distance). A window
+  // that starts at 0 is there from the first frame; one that ends at 1 stays. The runtime writes --cap (0..1) and
+  // --cap-y (1 below .. 0 in place .. -0.5 above) and sets data-three-on while it shows; kit.css turns them into
+  // opacity and travel, only while the track is pinned. The side is the page's choice per caption: put it where
+  // the picture is calm (left, right, bottom), never over the object.
+  const caps = [...el.querySelectorAll('[data-three-caption]')].map((c) => {
+    const [from, to] = (c.getAttribute('data-three-caption') || '').trim().split(/[\s,]+/).map(Number);
+    const num = (a, d) => { const v = parseFloat(c.getAttribute(a)); return v > 0 ? v : d; };
+    return { c, from: from || 0, to: to > 0 ? to : 1, tin: num('data-three-in', 0.05), tout: num('data-three-out', 0.04), key: '' };
+  });
+  st.captions = caps.length;
+  function scrub() {
+    for (const k of caps) {
+      const a = k.from <= 0 ? 1 : ease.out(clamp((st.p - k.from) / k.tin)), b = k.to >= 1 ? 1 : ease.out(clamp((k.to - st.p) / k.tout));
+      const show = Math.min(a, b), y = a < 1 ? 1 - a : -(1 - b) * 0.5;
+      const key = show.toFixed(3) + y.toFixed(3);
+      if (key === k.key) continue;
+      k.key = key;
+      k.c.style.setProperty('--cap', show.toFixed(3));
+      k.c.style.setProperty('--cap-y', y.toFixed(3));
+      k.c.toggleAttribute('data-three-on', show > 0.01);
+    }
   }
   // its own loop runs only while the value is still moving and the element is on screen
   function loop(now) { raf = 0; st.tick(now); if (visible && !held && st.p !== st.raw) raf = requestAnimationFrame(loop); }
