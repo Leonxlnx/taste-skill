@@ -151,7 +151,7 @@ try {
       game: [['scene-map', 'photo-bleed'], ['--page', 'gaming', '--has', 'trailer', '--action', 'link', '--sections', '7', '--brief', 'Website for Tidewrack, a cozy co-op game about rebuilding a lighthouse island. Four seasons, a map that grows, fishing and trading. Out on PC in spring, wishlist now. Players should see the world and wishlist the game.']],
       foundry: [['wordmark'], ['--page', 'service', '--trade', 'studio', '--action', 'link', '--sections', '7', '--brief', 'Website for Letterwerk, an independent type foundry in Leipzig. Six typefaces for editorial design, each with a specimen, trial fonts and licences for desktop, web and app. Designers should see the letters large, test a typeface with their own words and buy a licence.']],
     };
-    const rows = [];
+    const rows = []; let photoPlans = 0;
     for (const [name, [want, args]] of Object.entries(B)) for (const seed of ['sd-' + name + '-1', 'sd-' + name + '-2']) {
       let r; try { r = plan(name, [...args, '--seed', seed]); } catch (e) { throw new Error(name + ' ' + seed + ': ' + String(e.stderr || e.message).slice(0, 600)); }
       const { out, p } = r;
@@ -186,6 +186,12 @@ try {
       if (p.scenes.some((s) => s.role === 'practical')) { const m = /^ +practical \((.*?)\): a scene like the others.*never a white or pale panel.*statement role.*fields set straight on the ground/m.exec(out); assert(m, name + ': the plan prints the practical line');
         for (const s of p.scenes) if (s.role === 'practical') assert(m[1].includes(s.id + ' on ' + s.ground), name + ': the practical line names ' + s.id + ' and its ground'); }
       assert(!/keeps the page ground with data-own-ground/.test(out), name + ': the practical scene is still told to keep the page ground');
+      // fix-37 item 4: a page with photographs is told its subject words, a count and the scenes they stand in
+      if (/^  photos +subject words/m.test(out)) { photoPlans++;
+        assert(/^  photos +subject words for every search: [a-z-]+(?:, [a-z-]+)*[. (]/m.test(out), name + ': subject words');
+        assert(/^  photos +(?:[56] photographs at most on this page|the client’s own photographs stand in)/m.test(out) && /A wrong-subject stand-in is worse than no photograph/.test(out), name + ': the count and the stand-in rule');
+        const m = /photographs at most on this page[^:]*: (.*?)\. Fewer/.exec(out); if (m && m[1] !== 'the hero') for (const id of m[1].split(', ')) assert(p.scenes.some((s) => s.id === id), name + ': the photos line names ' + id + ', which is no scene'); }
+      else assert(!['kalkwand', 'halde', 'osteria'].includes(name), name + ': a page with photographs without the photos lines');
       // fix-37 item 2: the pairing with how each face is used, and the heading roles name the display face and their sizes
       assert(/^  type use +\S.*every display heading \(8 to 14vw.*every statement heading \(4\.5 to 7vw/m.test(out) && p.typeUse, name + ': the plan prints the type use line');
       assert(/headings: D display \(\.h-display\) 8 to 14vw on one line in \S.* S statement \(\.h-statement\) 4\.5 to 7vw in \S/.test(out), name + ': the heading roles name the display face and their sizes');
@@ -193,6 +199,11 @@ try {
       assert(/Built as dealt: its data-ar-track/.test(out), name + ': the architecture line says built as dealt');
       rows.push(name + ' ' + seed.slice(-1) + ': ' + p.hero + ' / ' + p.picture.id + ' / ' + p.architecture + ' / big ' + p.big.id + ' on ' + p.big.row + ' / ' + p.scenes.map((s) => s.role + ':' + s.heading[0]).join(' '));
     }
+    assert(photoPlans >= 6, photoPlans + ' plans with the photos lines');
+    assert.deepEqual(sd.photoSubject('Website for Halde, handmade stoneware from our studio in Lisbon. Plates, bowls and cups.', 'ceramics'), ['stoneware', 'ceramics']);
+    assert.deepEqual(sd.photoSubject('Website for Kalkwand, a bouldering hall in Bremen-Neustadt.', 'bouldering hall'), ['bouldering', 'hall']);
+    { const l = sd.photoLines([{ id: '#a', role: 'bleed' }, { id: '#b', role: 'quiet' }, { id: '#c', role: 'split' }, { id: '#d', role: 'object' }], { brief: 'Website for Brisa, a quiet desk fan.', big: { id: 'product-turn' } });
+      assert(/quiet, desk/.test(l[0]) && /use and setting only/.test(l[0]) && /5 photographs at most.*: #a, #c\./.test(l[1]), l.join(' | ')); }
     // fix-37: 40 deals in all (the 16 above and three more seeds a brief): no plan leaves every scene on white, cream or pale grey
     let deals = rows.length;
     for (const [name, [, args]] of Object.entries(B)) for (const seed of ['c37-' + name + '-a', 'c37-' + name + '-b', 'c37-' + name + '-c']) { const { out, p } = plan(name, [...args, '--seed', seed]); colourHolds(p, out, name + ' ' + seed); deals++; }

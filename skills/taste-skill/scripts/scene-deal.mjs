@@ -354,6 +354,28 @@ export function groundLines(scenes, o = {}) {
   ];
 }
 
+/* photographs: fewer and right (fix-37 item 4; r17 Halde: glazes shown by a honey pot, eggs and a mug on gingham).
+   The subject words of the brief go into every search, a page without the client's own photographs holds five or six
+   at most, each in a named scene, and a scene whose photograph would be a stand-in of another subject is built
+   without one. o: brief, trade, client (the client's own photographs are in hand), big (dealBig's) */
+const PHOTO_STOP = new Set('website with from that this their your our have should and the for see into about them they will what when where which who are can each every also only just very more most some small large little independent handmade studio open daily people customers guests players designers developers researchers'.split(' '));
+export function photoSubject(brief = '', trade = '') {
+  const first = String(brief).replace(/^\s*(?:website|site|page|landing page)\s+for\s+[^,.]+,?\s*/i, '').split(/[.!?]/)[0] || '';
+  // (lower-case words only: a town or a name finds the wrong pictures)
+  const words = (first.match(/(?<![\p{L}-])[a-z][a-z-]{3,}/gu) || []).filter((w) => !PHOTO_STOP.has(w));
+  return [...new Set([...words, ...String(trade || '').toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 3)])].slice(0, 5);
+}
+export function photoLines(scenes = [], o = {}) {
+  const subj = photoSubject(o.brief, o.trade), n = scenes.length, max = n >= 8 ? 6 : 5;
+  const three = ['product-turn', 'exploded-assembly'].includes(o.big?.id);
+  const where = scenes.filter((s) => ['bleed', 'split'].includes(s.role) || (s.role === 'object' && !three)).map((s) => s.id).slice(0, max);
+  const out = ['subject words for every search: ' + (subj.join(', ') || 'the goods and the place the brief names') + (three ? ' (beside the 3D piece: its use and setting only, the desk, the hand, the room, never the goods)' : '') + '. Each query holds at least one of them; a frame whose own title or tags name another subject is not taken, however good it looks.'];
+  out.push(o.client ? 'the client’s own photographs stand in: ' + (where.join(', ') || 'the hero') + '; a library frame only where they leave a gap, of the same subject and graded to them.'
+    : max + ' photographs at most on this page (the brief gives none of the client’s own), one a scene: ' + (where.join(', ') || 'the hero') + '. Fewer is fine.');
+  out.push('A wrong-subject stand-in is worse than no photograph: a scene whose photograph cannot be found for its own subject is built as a display line or a colour scene on its dealt ground (data-scene="display", the line at 8 to 14vw), and the missing photograph is listed under Client must supply.');
+  return out;
+}
+
 /* the pairing with how each face is used (fix-37 item 2). o: display, text, mono (family names), cls, weight */
 export function typeUse(o = {}) {
   const d = o.display || 'the display face', t = o.text || d, one = d === t;
