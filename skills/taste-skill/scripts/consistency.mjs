@@ -5265,8 +5265,35 @@ function lib(itemContext) {
     for (const d of el.querySelectorAll('*')) if (ownText(d) && shown(d)) fs = Math.max(fs, parseFloat(CS(d).fontSize) || 0);
     // the ground it sits on (a button on a brand band is the page's button inverted: same-action reads the pair as one action)
     let bdHex = null; if (fill && !fill.gradient) { try { const b0 = backdrop(el); if (b0 && b0.a >= 0.5) bdHex = hex(b0); } catch {} }
-    return { shape, slant, fill: fill ? (fill.gradient ? 'gradient' : hex(fill)) : null, stroke: stroke ? hex(stroke) : null, ink: hex(rgba(c.color)), bd: bdHex, text: txt.slice(0, 40), h: Math.round(h), fs: fs || parseFloat(c.fontSize) || 16, real: !!real };
+    // the brand field it stands on (fix-39 item 1, r19 Tracewell): on the kit's .ground-brand the primary fills with the
+    // field's ink and the secondary outlines in it; the end of the run reads that pair as the page's pair inverted
+    const fl = brandField(el);
+    const inv = fl && !disc ? (fill && !fill.gradient && fieldInk(fill, fl.ink) ? 'fill' : !fill && stroke && fieldInk(stroke, fl.ink) ? 'outline' : null) : null;
+    return { shape, slant, fill: fill ? (fill.gradient ? 'gradient' : hex(fill)) : null, stroke: stroke ? hex(stroke) : null, ink: hex(rgba(c.color)), bd: bdHex, text: txt.slice(0, 40), h: Math.round(h), fs: fs || parseFloat(c.fontSize) || 16, real: !!real, ...(inv ? { inv } : {}) };
   }
+  // a brand or accent field: the nearest declared ground is .ground-brand / .ground-accent or a data-ground naming the
+  // brand or the accent (--p-accent, brand, accent, --p-field), or the nearest filled box behind is in the accent's hue
+  // (saturated, mid lightness, hue within 24 degrees). Its ink: the field's own text colour.
+  let accHue;
+  const hsl = (c) => { const r = c.r / 255, g = c.g / 255, b = c.b / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+    if (!d) return { h: 0, s: 0, l }; const s = d / (1 - Math.abs(2 * l - 1)); const h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return { h: (h * 60 + 360) % 360, s, l }; };
+  function brandField(el) {
+    for (let a = el.parentElement; a && a !== document.documentElement && a !== document.body; a = a.parentElement) {
+      const g = a.getAttribute('data-ground');
+      if (a.classList.contains('ground-brand') || a.classList.contains('ground-accent') || (g && /accent|brand|--p-field/i.test(g))) return { el: a, ink: rgba(CS(a).color) };
+      if ((g && g !== 'screen') || /\bground-(base|surface|inverse)\b/.test(a.className && a.className.baseVal === undefined ? a.className : '')) return null;
+    }
+    if (accHue === undefined) { const v = getComputedStyle(document.documentElement).getPropertyValue('--p-accent').trim() || getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(); const q = v ? hsl(rgba(v)) : null; accHue = q && q.s >= 0.35 && q.l > 0.15 && q.l < 0.85 ? q.h : null; }
+    if (accHue == null) return null;
+    let b0 = null; try { b0 = backdrop(el); } catch {}
+    if (!b0 || b0.a < 0.5) return null;
+    const q = hsl(b0), dh = Math.abs(((q.h - accHue) + 540) % 360 - 180);
+    if (q.s < 0.35 || q.l <= 0.15 || q.l >= 0.85 || dh > 24) return null;
+    for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) if (rgba(CS(a).backgroundColor).a >= 0.5) return { el: a, ink: rgba(CS(a).color) };
+    return null;
+  }
+  // the field's ink, or near white (the kit's inverted primary on a saturated field)
+  const fieldInk = (c, ink) => cdist(c, ink) <= 28 || (c.r >= 225 && c.g >= 225 && c.b >= 225);
 
   function sectionsList() {
     if (secEls) return secEls;
@@ -11193,8 +11220,8 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       for (const b of m.buttons) if (!buttons.has(b.id)) buttons.set(b.id, Object.assign({}, b, { stop: k }));
       // (a screen whose button-like parts all sit in drawn mocks shows the mocks' own chips and pills, not the page's
       // buttons beside them)
-      const onScreen = clusterLooks(m.buttons);
-      if (onScreen.length > 2 && m.buttons.some((b) => !b.mock)) screenLooks.push({ k, looks: onScreen });
+      // (clustered at the end, once the brand field's inverted pair is read as the page's pair)
+      if (m.buttons.some((b) => !b.mock)) screenLooks.push({ k, btns: m.buttons });
       // gaps between sections, measured where both edges are on screen
       for (const p of m.pairs) {
         const had = pairs.get(p.i);
@@ -11555,6 +11582,23 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       if (p.gap < 0) { F.push({ check: 'section-gaps', sev: 'WARN', id: 0, sel: `${p.a} / ${p.b}`, text: '', stop: p.stop, rects: p.stop == null ? [] : [{ left: 0, top: p.bottom, width: vw, height: p.top - p.bottom }], msg: `the sections overlap by ${-p.gap}px${heldSecs.has(p.i) || heldSecs.has(p.i + 1) ? ' (one is held on screen while the other slides over it)' : ''}` }); continue; }
       const a = backgrounds[p.i], b = backgrounds[p.i+1];
       if ((a && b ? a.ground === b.ground : !p.band) && p.blank > airLimit+.5) F.push({check:'empty-band',sev:'FAIL',id:0,sel:p.a+' / '+p.b,text:'',rects:[],msg:Math.round(p.blank)+'px of continuous empty ground, limit '+Math.round(airLimit)+'px'});
+    }
+    // the primary and the secondary inverted on a brand field (fix-39 item 1, r19 Tracewell's "Install Tracewell" in
+    // the accent in the nav and in white on the magenta hero): a fill in the field's ink takes the look of the page's
+    // primary off the fields (its most used fill of that shape), an outline in the field's ink the page's outline;
+    // a third look on that screen (a dark fill beside them) still counts as a third
+    {
+      const off = clusterLooks([...buttons.values()].filter((b) => b.real && !b.mock && !b.inv)).sort((a, b) => b.items.length - a.items.length);
+      const asPage = (b) => {
+        if (!b.inv || b.invOf) return;
+        const to = b.inv === 'fill' ? off.find((s) => s.shape === b.shape && s.fill && s.fill !== 'gradient') : off.find((s) => s.shape === b.shape && !s.fill && s.stroke);
+        if (!to) return;
+        b.invOf = lookName(b); b.fill = to.fill; b.stroke = to.stroke;
+      };
+      for (const b of buttons.values()) asPage(b);
+      for (const sc of screenLooks) for (const b of sc.btns) asPage(b);
+      for (const sc of screenLooks) sc.looks = clusterLooks(sc.btns);
+      for (let i = screenLooks.length - 1; i >= 0; i--) if (screenLooks[i].looks.length <= 2) screenLooks.splice(i, 1);
     }
     // buttons: more than two looks on one screen, told once per look that breaks the pair (the page's own pair first)
     const all = [...buttons.values()];
