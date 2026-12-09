@@ -5928,6 +5928,9 @@ function lib(itemContext) {
       const c = CS(el); const fs = parseFloat(c.fontSize) || 16; if (fs < 9) continue;
       const col = rgba(c.color); if (col.a < 0.05) continue;
       if (c.webkitTextFillColor && rgba(c.webkitTextFillColor).a < 0.05) continue; // gradient-filled type
+      // type set with mix-blend-mode difference or exclusion (on itself or a wrapper, a nav over the pictures) inverts
+      // what is under it, so it reads on every ground; the plate test cannot model the blend (the 9 Dec exemplars)
+      { let blend = false; for (let a = el; a && a !== document.body; a = a.parentElement) if (/difference|exclusion/.test(CS(a).mixBlendMode)) { blend = true; break; } if (blend) continue; }
       const ls = clear.slice(0, 4);
       if (!ls.length) continue;
       let kind = null;

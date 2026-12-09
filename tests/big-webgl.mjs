@@ -18,7 +18,7 @@ const tmp = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(),
 const page = (host, heroBg = '') => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="page-type" content="place"><title>Halde: a pottery studio in Leipzig</title><style>
   body{margin:0;font:18px/1.5 system-ui;color:#1d1b18;background:#f3f1ec} .wrap{max-width:1280px;margin:0 auto;padding:0 80px;box-sizing:border-box}
-  main>section{padding:128px 0} h1{font-size:72px;margin:0 0 24px} h2{font-size:56px;margin:0 0 24px} .stage{height:80vh;position:relative} .stage canvas{width:100%;height:100%;display:block}
+  main>section{padding:128px 0} h1{font-size:56px;margin:0 0 24px} h2{font-size:56px;margin:0 0 24px} .stage{height:80vh;position:relative} .stage canvas{width:100%;height:100%;display:block}
 </style></head><body><main>
 <section class="hero" id="hero"${heroBg ? ` style="min-height:100vh;background:url(photo.webp) center/cover no-repeat;color:#fff"` : ''}><div class="wrap"><h1>Bowls thrown in Leipzig</h1><p>A pottery studio in Plagwitz, open Saturdays from ten.</p><p><a href="#visit">Visit the studio</a></p></div></section>
 <section id="bowl"><div class="wrap"><h2>One bowl, turned</h2><div class="stage" ${host}></div></div></section>

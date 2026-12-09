@@ -28,7 +28,9 @@ import './lib/help.mjs';   // first: --help prints the comment at the top and ex
 // ---------------------------------------------------------------- the in-page library (serialised: nothing from module scope)
 export function rulesLib() {
   if (window.__rl) return 1;
-  const MOCK = '[data-ui], .ui, [class^="ui-"], [class*=" ui-"], .app-frame, [data-app], [data-window], .window, [data-diagram], [data-fx], [data-fx-mounted], [data-product], [data-m-loop], [data-ui-loop], .device, [role="img"]';
+  // (the plan's big piece "screen" is the app's own view at full size: its drawing is the product's UI, never an
+  // illustration, and its words are the product's: the Contour exemplar)
+  const MOCK = '[data-ui], .ui, [class^="ui-"], [class*=" ui-"], .app-frame, [data-app], [data-window], .window, [data-diagram], [data-fx], [data-fx-mounted], [data-product], [data-m-loop], [data-ui-loop], .device, [data-big="screen"], [role="img"]';
   const LIST = '[data-list], dl, table, form, menu, select, details, nav, footer, [class*="legal"], .rows, .menu-card, .menu-col, .hours, .stats, .checks, .logos, .visit__rows, .tile__facts, .hero-facts, .close__facts, .facts--compact, .end-notes, .credits, .price, .terms';
   const NOTEXT = 'h1, h2, h3, h4, h5, h6, button, .btn, [role="button"], label, input, textarea, option, svg, canvas, script, style, noscript, template, [aria-hidden="true"], [hidden], .sr-only, .visually-hidden, .skip-link, .t-label, .badge, .pill, .chip, .step-num, .t-stat, kbd, code';
   const SECTION = 'main > section, main > [role="region"], main > article, main > .section';
@@ -66,6 +68,12 @@ export function rulesLib() {
       const p = n.parentElement; if (!p || !/[\p{L}\p{N}]/u.test(n.data)) continue;
       if (p.closest(skip)) continue;
       if (hero && p.closest('a, button, .btn, [role="button"]') && !p.closest('.terms, p')) continue;
+      // the captions a pinned big piece shows one at a time (the plan's [data-big] inside the hero, not the hero itself and
+      // not around its headline) are the piece's, read with the page's words, not the hero's (the Aster exemplar)
+      if (hero) { const big = p.closest('[data-big]'); if (big && big !== root && !big.querySelector('h1')) continue; }
+      // and in a hero that is itself the held track (data-big, a scene, a three or architecture track), the later steps
+      // (a caption article, [data-cap], [data-step] that does not hold the h1) are the track's, not the first screen's
+      if (hero && root.matches('[data-big], [data-scene], [data-three-track], [data-ar-track]')) { const step = p.closest('article, [data-cap], [data-step], figcaption'); if (step && step !== root && root.contains(step) && !step.querySelector('h1') && !step.closest('h1')) continue; }
       if (!shown(p)) continue;
       const cs = getComputedStyle(p);
       if (cs.position === 'absolute' && parseFloat(cs.width) <= 2) continue;

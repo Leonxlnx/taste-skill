@@ -56,6 +56,14 @@ export function composedProbe(COMPOSED) {
     while (s && s.parentElement && s.parentElement.closest('section')) s = s.parentElement.closest('section');
     scopes.add(s || e.closest('header, footer, main > *') || e);
   }
+  // a wrapper in main (an article, a div) whose every section is composed is one scene with them (the Okan exemplar's
+  // project chapters: an article of a bleed and a sideways run); a wrapper with one plain section stays as it is
+  for (const s of [...scopes]) {
+    const w = s.closest('main > *');
+    if (!w || w === s || scopes.has(w)) continue;
+    const parts = [...w.querySelectorAll(':scope > section, :scope > article, :scope > div')].filter((x) => x.offsetHeight > 0);
+    if (parts.length && parts.every((x) => [...scopes].some((o) => o === x || o.contains(x) || x.contains(o)))) scopes.add(w);
+  }
   // an architecture's track holds its sections: one scope, not each again
   const top = [...scopes].filter((s) => ![...scopes].some((o) => o !== s && o.contains(s)));
   const ids = new Set(), names = [];
