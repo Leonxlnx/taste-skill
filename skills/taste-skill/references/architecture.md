@@ -39,7 +39,9 @@ scale hard from section to section: a picture over the whole screen, then a smal
 then one figure as wide as the page.
 
 So: put the motion budget into the one scroll-linked experience, keep entrances small, and count
-the held experience as two to four of the page's screens, not as extra length on top.
+the held experience inside the page's length, not as extra length on top: its stage holds 4 to 8
+screens of scroll with a new beat at least every 1.5 screens, while a single pinned move or scene
+holds 1 to 3 (`motion.md`, How long a stage holds).
 
 ## The ten
 
