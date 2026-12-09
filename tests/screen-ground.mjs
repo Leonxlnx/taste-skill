@@ -35,7 +35,11 @@ const page = (body) => `<!doctype html><html lang="en"><head><meta charset="utf-
 </main><footer><div class="wrap"><a href="#">Privacy</a></div></footer><script src="grounds.js"></script></body></html>`;
 const hero = `<section class="hero"><div class="wrap"><h1>Find the one slow span</h1><p>Every request as one line of spans on one clock.</p><a class="btn" href="#">Install the agent</a></div></section>`;
 // the kit's markup: the screen behind the copy, cut by the box
-fs.writeFileSync(path.join(dir, 'screen.html'), page(`<section class="ground hero" data-ground="screen" data-quiet="top"><div class="copy"><h1>Find the one slow span</h1><p>Every request as one line of spans on one clock.</p><a class="btn" href="#">Install the agent</a></div>
+// (gate-36 item 6: the cut is read as one picture only when the screen ground is the dealt big piece, data-big)
+fs.writeFileSync(path.join(dir, 'screen.html'), page(`<section class="ground hero" data-ground="screen" data-big="screen" data-quiet="top"><div class="copy"><h1>Find the one slow span</h1><p>Every request as one line of spans on one clock.</p><a class="btn" href="#">Install the agent</a></div>
+<div class="gr-screen" role="img" aria-label="A trace of one checkout request with its spans on one clock">${app}</div></section>`));
+// a .gr-screen class alone on a page's own app, with no screen ground and no big piece (r17 Tracewell): judged
+fs.writeFileSync(path.join(dir, 'classonly.html'), page(`<section class="hero"><div class="copy"><h1>Find the one slow span</h1><p>Every request as one line of spans on one clock.</p><a class="btn" href="#">Install the agent</a></div>
 <div class="gr-screen" role="img" aria-label="A trace of one checkout request with its spans on one clock">${app}</div></section>`));
 // the same app as a plain block in a section of its own: it runs off the screen's right edge, and that is still told
 fs.writeFileSync(path.join(dir, 'plain.html'), page(hero + `<section id="trace"><div class="wrap"><h2>One request, every span</h2></div><div class="shot">${app.replace(' inert aria-hidden="true"', '')}</div></section>`));
@@ -54,6 +58,9 @@ try {
   const S = await findings('screen');
   assert.deepEqual(S.filter(ofApp), [], 'the screen ground\'s app, cut by the box on purpose, is no cut text and no edge fault: ' + show(S));
   ok('the screen ground: no cut-text or edge finding on the app inside .gr-screen');
+  const C = await findings('classonly');
+  assert(C.some((f) => ofApp(f)), 'a .gr-screen class alone is judged like any part: ' + show(C));
+  ok('a .gr-screen class on a page own app, outside a screen ground that is the big piece: judged (' + [...new Set(C.filter(ofApp).map((f) => f.check))].join(', ') + ')');
   const P = await findings('plain');
   assert(P.some((f) => ofApp(f) && f.sev === 'FAIL'), 'the same app run off the screen in a plain section is still told: ' + show(P));
   ok('the same app in a plain section, run off the screen: still FAILs (' + [...new Set(P.filter(ofApp).map((f) => f.check))].join(', ') + ')');
