@@ -59,7 +59,11 @@
   section's photographs (alt, data-subject) show none of it.
   scroll-many (WARN, lib/study-measure.mjs): an architecture that holds the screen or a pinned three piece beside another
   held stage. picture-cover (FAIL under 45% of the first screen on place, product, service and portfolio pages, WARN
-  over the page), word-budget, scale-flat (WARN) (study-checks.mjs in the checker's tab: the study's measures).
+  over the page), word-budget (WARN, a product window's words counted apart), scene-flat (FAIL), boxed-flood (WARN), big-missing
+  (FAIL, no waiver) (study-checks.mjs in the checker's tab: the study's measures). experience-missing (FAIL, no waiver,
+  lib/scene-checks.mjs): the dealt architecture's track is not on the page and no Swap line names a built one that is.
+  The composed licence (lib/composed.mjs): inside a [data-scene] (not practical), the section of [data-big] or [data-signature],
+  a [data-ar-track] or a [data-big-scene], the checks that read composition are not judged (found.licensed).
   big-beat, big-many (WARN, lib/story-motion.mjs): the plan's big moment names no beat of the story; the page holds more
   than one big moment (two scenes, a scene and a big kit section).
   WARNs print one line per check (its other places counted). assumed, price-to-fill and ask-outcome are notes for
@@ -150,6 +154,7 @@ import crypto from 'node:crypto';
 import { runNode, startNode, killTree as killPid } from './lib/proc.mjs';
 import { writeJson as writeJsonSafe, writeNew, moveFile, copyFile, keepTimes, ensureDir, trustRoot } from './lib/files.mjs';
 import { fileURLToPath } from 'node:url';
+import { licence } from './lib/composed.mjs';
 
 const SELF = fileURLToPath(import.meta.url);
 const here = path.dirname(SELF);
@@ -732,7 +737,7 @@ function perfFindings(dot, file, files) {
 // hero-match: the built hero's signature (check.mjs at 1440x900) against the dealt hero's (plan.json, heroes.json and its
 // fragments); a plan from before 2.5.4, a plan with no hero or a hero with no signature is not held
 // (part 'book': book-match, the booking bar's place against the dealt one, plan.json bookPlace)
-async function heroMatchChecks(dot, built, part = 'hero') {
+async function heroMatchChecks(dot, built, part = 'hero', opts = {}) {
   if (!built) return [];
   let plan = null;
   try { plan = JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8')); } catch { return []; }
@@ -741,7 +746,7 @@ async function heroMatchChecks(dot, built, part = 'hero') {
   if (part === 'book') return bookMatch(plan, built).map(f => ({ ...f, widths: [1440], from: 'layout' }));
   let heroes;
   try { heroes = loadHeroes(path.join(SKILL, 'assets', 'layout')).heroes; } catch { return []; }
-  return heroMatch(plan, built, heroes).map(f => ({ ...f, widths: [1440], from: 'layout' }));
+  return heroMatch(plan, built, heroes, opts).map(f => ({ ...f, widths: [1440], from: 'layout' }));
 }
 async function dealDrift(html, dot, kind, page, frame, source) {
   const fails = [], warns = [];
@@ -1038,6 +1043,9 @@ const LAYOUT_FIX = {
 
 // Keep the gate promotion for a repeated photograph.
 const HELD = new Set(['photo-repeat']);
+// FAILs no waiver takes: what the page must hold (picture-cover on a place, product, service or portfolio page, the only
+// kinds it FAILs on: r16 Kalkwand waived 24% with "the plan dealt a type hero"; big-missing, the plan's big piece)
+const UNWAIVABLE = new Set(['picture-cover', 'big-missing']);
 async function browserChecks(target, proj, opts, gateDir) {
   const res = { fails: [], warns: [], crashed: [], seconds: {} };
   // 390 always, the quick look too (the phone is where sections run into each other); the 320 pass (overflow, collide, tap-size) comes with it
@@ -1057,7 +1065,11 @@ async function browserChecks(target, proj, opts, gateDir) {
     } catch { /* copy lint reports missing notes */ }
     const argv = [target, ...(askIds.length ? ['--ask-ids',askIds.join(',')] : []), ...(products ? ['--products', products] : []), '--quick', '--widths', widths, '--json', '--profile', prof, '--out', out, ...root,
       ...(opts.kind ? ['--page', opts.kind] : []), ...(opts.category ? ['--category', opts.category] : []), ...(opts.primary ? ['--primary', opts.primary] : [])];
-    const r = await step(`consistency.mjs at ${widths} and the 320 pass`, 'about 1-3 minutes', () => run(path.join(here, 'consistency.mjs'), argv, proj, 420000, exactProfile ? [] : [prof]));
+    // a page with WebGL (the three kit, a canvas asked for webgl) draws every frame on the CPU: the checker gets up to 8
+    // minutes there, never more than leaves the layout check its minute (v2.5.5: the Aster exemplar's kettle)
+    let heavy = false; try { heavy = !isUrl(target) && /data-three\b|three\.module|getContext\(\s*['"]webgl/.test(fs.readFileSync(path.resolve(proj, target), 'utf8')); } catch { /* a dev server: the plain limit */ }
+    const cLimit = heavy ? Math.max(420000, Math.min(480000, left() - 75000)) : 420000;
+    const r = await step(`consistency.mjs at ${widths} and the 320 pass`, heavy ? 'about 3-8 minutes with WebGL' : 'about 1-3 minutes', () => run(path.join(here, 'consistency.mjs'), argv, proj, cLimit, exactProfile ? [] : [prof]));
     rmProfile(prof); res.seconds.consistency = Math.round((Date.now() - t) / 1000);
     const rep = parseJson(r.out) || readJson(path.join(out, 'report.json'), null);
     if (r.timedOut) res.crashed.push('consistency.mjs timed out');
@@ -1066,9 +1078,13 @@ async function browserChecks(target, proj, opts, gateDir) {
       if (r.code === 2 || (rep.notCheckedAt || []).length) res.crashed.push(`consistency.mjs could not walk ${(rep.notCheckedAt || []).join(', ') || 'every width'}`);
       res.previews = rep.widths.map(w => ({width:w.width, scopes:w.previewEvidence || {}}));
       res.frame = rep.widths.find(w => w.frame)?.frame;
+      // the composed scenes the checker found (lib/composed.mjs) and what the licence left unjudged there
+      res.composed = rep.composed || null;
+      res.licensed = (rep.licensed || []).map(f => ({ check: f.check, where: f.sel || '(the page)', widths: [f.width].filter(Boolean), from: 'consistency' }));
+      if (res.composed && res.composed.unnamed) res.warns.push({ check: 'composed-unnamed', where: '(the page)', msg: `${res.composed.unnamed} composed scene${res.composed.unnamed > 1 ? 's carry' : ' carries'} no id, so the composed licence cannot point at ${res.composed.unnamed > 1 ? 'them' : 'it'}: its composition is judged like any section's`, fix: 'give every section marked data-scene, data-big, data-ar-track or data-signature (or the section that holds one) an id, or a first class no other section shares', widths: [1440], from: 'consistency' });
       const lists = [...rep.widths.map(w => w.findings.map(f => ({ ...f, width: w.width }))), ...(rep.sweep ? [rep.sweep.findings] : []), ...(rep.narrow ? [rep.narrow.findings] : [])];
       for (const f of lists.flat()) {
-        const item = { check: f.check, where: (f.sel || '(the page)') + (f.text ? ` "${String(f.text).slice(0, 40)}"` : ''), msg: f.msg || '', fix: f.fix || '', widths: [f.width].filter(Boolean), from: 'consistency' };
+        const item = { check: f.check, where: (f.sel || '(the page)') + (f.text ? ` "${String(f.text).slice(0, 40)}"` : ''), msg: f.msg || '', fix: f.fix || '', widths: [f.width].filter(Boolean), from: 'consistency', ...(UNWAIVABLE.has(f.check) && f.sev === 'FAIL' ? { hard: true } : {}) };
         (f.sev === 'FAIL' || HELD.has(f.check) ? res.fails : res.warns).push(item);
       }
     }
@@ -1085,7 +1101,12 @@ async function browserChecks(target, proj, opts, gateDir) {
     else {
       // the hero's composition at 1440 (layout-check.js heroSig), for hero-match
       res.heroSig = rep.find(s => /^1440x/.test(String(s.size)))?.hero?.sig || null;
-      for (const s of rep) for (const f of s.findings || []) (f.sev === 'WARN' ? res.warns : res.fails).push({ check: f.rule, where: f.where, msg: f.detail || '', fix: f.fix || LAYOUT_FIX[f.rule] || 'layout-v4.md', widths: [Number(String(s.size).split('x')[0])], from: 'layout' });
+      for (const s of rep) for (const f of s.findings || []) {
+        const item = { check: f.rule, where: f.where, msg: f.detail || '', fix: f.fix || LAYOUT_FIX[f.rule] || 'layout-v4.md', widths: [Number(String(s.size).split('x')[0])], from: 'layout' };
+        // the composed licence: a composition rule inside a scene is not judged (kept in found.licensed)
+        if (licence([item], res.composed).licensed.length) { (res.licensed ||= []).push({ check: item.check, where: item.where, widths: item.widths, from: 'layout' }); continue; }
+        (f.sev === 'WARN' ? res.warns : res.fails).push(item);
+      }
     }
   } else res.crashed.push('no time left for check.mjs');
   return res;
@@ -1446,12 +1467,15 @@ else if (state.fp === FP && state.found && Array.isArray(state.found.crashed) &&
     // one big scroll experience a page (lib/study-measure.mjs): scroll-many, an architecture or a pinned three piece beside another held stage
     dd.warns.push(...await safely('study', async () => (await import('./lib/study-measure.mjs')).studyStaticChecks(html || renderedHtml), []));
     // the hero as dealt: its composition at 1440 against the dealt hero's signature (lib/hero-sig.mjs)
-    const hm = await safely('hero-match', () => heroMatchChecks(dot, b.heroSig), []);
+    // (a composed hero, lib/composed.mjs, is the builder's scene: only a dealt picture built as none FAILs there)
+    const hm = await safely('hero-match', () => heroMatchChecks(dot, b.heroSig, 'hero', { composed: !!(b.composed && b.composed.hero) }), []);
     // the booking bar where the deal put it (lib/hero-sig.mjs bookMatch)
     hm.push(...await safely('book-match', () => heroMatchChecks(dot, b.heroSig, 'book'), []));
     const pp = await safely('photo-product', () => productChecks(html || renderedHtml, dot), []);
     const sig = await safely('signature', () => signatureChecks(html || renderedHtml, dot), []);
-    sig.push(...await safely('pattern', async () => (await import('./lib/pattern-check.mjs')).patternChecks(html || renderedHtml, dot), []));   // lib/pattern-check.mjs: pattern-missing
+    sig.push(...await safely('pattern', async () => (await import('./lib/pattern-check.mjs')).patternChecks(html || renderedHtml, dot), []));
+    // the dealt page architecture built (lib/scene-checks.mjs): experience-missing, no waiver
+    sig.push(...await safely('experience', async () => (await import('./lib/scene-checks.mjs')).experienceChecks((html || '') + ' ' + (renderedHtml || ''), dot, SKILL), []));   // lib/pattern-check.mjs: pattern-missing
     sig.push(...await safely('idea', async () => (await import('./lib/idea.mjs')).ideaGateChecks(dot, SKILL, html || renderedHtml), []));   // lib/idea.mjs: idea-missing, idea-generic (the words and what is built)
     const headingMessages = new Set(b.fails.filter(f => f.check === 'copy-headings').map(f => f.msg));
     const sourceFails = c.fails.filter(f => f.check !== 'copy-headings' || !headingMessages.has(f.msg));
@@ -1462,7 +1486,9 @@ else if (state.fp === FP && state.found && Array.isArray(state.found.crashed) &&
       if (widths.length) handoffs.push({check:'preview-handoff',where:'#'+ask.id,widths,msg:'The preview needs a visible body-size handoff beside its action.',fix:'Name what opens and explain it beside the button.'});
     }
     const staticFails = stat.filter(f=>f.check!=='play-dead' || !covered.has(f.at));
-    found = { asks: c.asks || [], fails: mergeFamilies(merge([...staticFails, ...b.fails, ...sourceFails, ...mo.fails, ...dd.fails, ...hm, ...sig])), warns: merge([...b.warns, ...c.warns, ...mo.warns, ...dd.warns, ...handoffs, ...pp, ...thrown]), crashed: [...c.crashed, ...mo.crashed, ...b.crashed, ...skipped], seconds: b.seconds || {} };
+    found = { asks: c.asks || [], fails: mergeFamilies(merge([...staticFails, ...b.fails, ...sourceFails, ...mo.fails, ...dd.fails, ...hm, ...sig])), warns: merge([...b.warns, ...c.warns, ...mo.warns, ...dd.warns, ...handoffs, ...pp, ...thrown]), crashed: [...c.crashed, ...mo.crashed, ...b.crashed, ...skipped], seconds: b.seconds || {},
+      // the composed licence (lib/composed.mjs): the scenes found and what was not judged inside them
+      composed: b.composed ? { ids: b.composed.ids, names: b.composed.names || [], scenes: b.composed.scenes, hero: b.composed.hero, unnamed: b.composed.unnamed } : null, licensed: b.licensed || [] };
   } catch (e) {
     for (const c of children) killTree(c);
     found = { fails: [], warns: [], crashed: ['the gate itself failed: ' + e.message], seconds: {} };

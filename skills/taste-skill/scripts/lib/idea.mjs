@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { SCENE_ROLES } from './composed.mjs';
 
 export const KINDS = ['software', 'gaming', 'tech', 'product', 'service', 'place'];
 // a kind the library writes in other words
@@ -417,6 +418,9 @@ export function htmlTree(html) {
   return root;
 }
 const attr = (el, name) => { const m = new RegExp('\\s' + name + '\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\'|([^\\s>]+))', 'i').exec(' ' + (el.attrs || '')); return m ? (m[1] ?? m[2] ?? m[3]) : null; };
+// a scene's stage: a kit scene (data-big-scene) or an objects-kit mount (data-scene="product-turntable"...); a section's
+// v2.5.5 scene role (data-scene="bleed", "split", ...: lib/composed.mjs SCENE_ROLES) is no mount, its form is read
+const sceneMount = (el) => /\sdata-big-scene\b/i.test(' ' + (el.attrs || '')) || (/\sdata-scene\b/i.test(' ' + (el.attrs || '')) && !SCENE_ROLES.includes(String(attr(el, 'data-scene') || '').trim()));
 const els = el => (el.kids || []).filter(k => k.tag !== '#text');
 const textOf = el => el.tag === '#text' ? el.text : (el.kids || []).map(textOf).join(' ');
 const wordsOf = el => textOf(el).replace(/&[a-z#0-9]+;/gi, ' ').split(/\s+/).filter(w => /\p{L}|\d/u.test(w)).length;
@@ -435,7 +439,7 @@ export function builtForm(section) {
   }
   // the page's own parts are not read for the common forms: a product view, a device, a drawing, a form, a nav, a held
   // scene, and a sequence of steps (an ordered list, [data-step], [data-seq]) whose items are its steps, never cards
-  const OWN = x => ['svg', 'canvas', 'form', 'nav', 'figure', 'ol', 'table', 'pre', 'code'].includes(x.tag) || /\sdata-(?:ui|work-window|big-scene|scene|step|seq|stage|drawn|own-view)\b/i.test(' ' + (x.attrs || ''))
+  const OWN = x => ['svg', 'canvas', 'form', 'nav', 'figure', 'ol', 'table', 'pre', 'code'].includes(x.tag) || /\sdata-(?:ui|work-window|big-scene|step|seq|stage|drawn|own-view)\b/i.test(' ' + (x.attrs || '')) || sceneMount(x)
     || /\b(?:hero__window|app-frame|app-window|device|panel__screen|ui|view|window|board|screen)\b/.test(attr(x, 'class') || '');
   const open = (el, fn) => { for (const k of els(el)) { if (OWN(k)) continue; fn(k); open(k, fn); } };
   // (a row of tabs or buttons that carry logos is a switcher, never a logo wall)
@@ -476,7 +480,7 @@ export function builtForms(html) {
   const out = new Map();
   const root = htmlTree(html);
   let main = null; walk(root, k => { if (!main && k.tag === 'main') main = k; });
-  walk(main || root, k => { if (k.tag === 'section' && attr(k, 'id') && !attr(k, 'data-pattern') && !/\sdata-(?:big-scene|scene)\b/i.test(' ' + (k.attrs || ''))) { const f = builtForm(k); if (f) out.set(attr(k, 'id'), f); } });
+  walk(main || root, k => { if (k.tag === 'section' && attr(k, 'id') && !attr(k, 'data-pattern') && !sceneMount(k)) { const f = builtForm(k); if (f) out.set(attr(k, 'id'), f); } });
   return out;
 }
 

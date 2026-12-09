@@ -199,7 +199,23 @@ export function measureCraft(o = {}) {
     const hero = scope.matches('.hero, [data-hero], main > section:first-of-type') || !!scope.querySelector('h1');
     const pics = [...scope.querySelectorAll('img, svg, canvas, video, ' + VIEWS)].filter((p) => shown(p) && !p.closest(MARKS) && (() => { const q = p.getBoundingClientRect(); return q.width >= 160 && q.height >= 120; })());
     const typeLed = scope.matches('.statement, [data-family="statement"], [data-type-led], .close--type') || !!scope.querySelector('.close--type, [data-type-led]');
-    if (o.typeAll ? !pics.length : (hero && !pics.length) || typeLed) {
+    // a hero whose picture covers 45% of the first screen or more (a photograph, a ground or a canvas behind the words, a
+    // CSS background picture too) is a picture hero, and a hero built as a scene (data-scene, data-big) is the builder's
+    // composition: neither is a type-only hero (v2.5.5; a quiet headline over a full picture is the dealt look)
+    const heroCover = () => {
+      // (measured from the hero's top, wherever the page is scrolled: the hero is the first screen)
+      const C = 20, cols = Math.ceil(innerWidth / C), rows = Math.ceil(innerHeight / C), grid = new Uint8Array(cols * rows), y0 = scope.getBoundingClientRect().top;
+      for (const e of [scope, ...scope.querySelectorAll('*')]) {
+        if (!shown(e) || e.closest(MARKS)) continue;
+        const bi = getComputedStyle(e).backgroundImage;
+        if (!e.matches('img, video, canvas, picture, ' + VIEWS) && !(bi && bi.includes('url('))) continue;
+        const q = e.getBoundingClientRect();
+        for (let y = Math.max(0, Math.floor((q.top - y0) / C)); y < Math.min(rows, Math.ceil((q.bottom - y0) / C)); y++) for (let x = Math.max(0, Math.floor(q.left / C)); x < Math.min(cols, Math.ceil(q.right / C)); x++) grid[y * cols + x] = 1;
+      }
+      let on = 0; for (const v of grid) on += v; return on / grid.length;
+    };
+    const pictureHero = hero && !o.typeAll && (scope.matches('[data-scene], [data-big]') || heroCover() >= 0.45);
+    if (!pictureHero && (o.typeAll ? !pics.length : (hero && !pics.length) || typeLed)) {
       const sizes = [];
       const w = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
       for (let n = w.nextNode(); n; n = w.nextNode()) {

@@ -454,6 +454,9 @@ main > :is(.hero, .section--hero) {
 }
 main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.hero__bg,.hero__art,.hero__window,.hero__stage,.ly-collage,.hero-visual,.frame--hero) { height: var(--vh100, 100svh); }
 main > :is(.hero--peek, .hero:has(.hero-picks)) { max-height: none; }
+/* under 360px a hero grows with its content: a full first screen there is too short for a headline, its lines and an
+   action (r16: the title page ran past its 100svh cap at 320) */
+@media (max-width: 359px) { main > :is(.hero, .section--hero) { max-height: none; } :root main > .hero.hero:where(:not(.hero--peek)) { height: auto; min-height: var(--vh100, 100svh); } :root main > .hero.hero > .wrap { height: auto; } }
 :is(.hero,.section--hero) > .wrap { height: auto; }
 main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.hero__bg,.hero__art,.hero__window,.hero__stage,.ly-collage,.hero-visual,.frame--hero) > .wrap { height: 100%; }
 :is(.hero,.section--hero) > .wrap > .hero-text { min-height: 0; }

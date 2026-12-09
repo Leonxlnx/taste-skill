@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// study-gate: the gate's study measures both ways (references/picture-idea.md): picture-cover, word-budget and scale-flat
+// study-gate: the gate's study measures both ways (references/picture-idea.md): picture-cover, word-budget and scene-flat
 // (scripts/study-checks.mjs, run here with a small stand-in for consistency.mjs's tab context in one headless Chrome),
 // and scroll-many (scripts/lib/study-measure.mjs, static); and the reveal floor (scripts/rule-checks.mjs, run through
 // consistency.mjs with the motion block only): the hero's load and two sections that move pass, one FAILs, and the same
@@ -41,7 +41,7 @@ const words = (n) => Array.from({ length: n }, (_, i) => ['clay', 'kiln', 'glaze
 const pic = (w, h, style = '') => `<img alt="" width="${w}" height="${h}" style="display:block;${style}" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'%3E%3Crect width='100%25' height='100%25' fill='%23887766'/%3E%3C/svg%3E">`;
 const page = (body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Halde: stoneware</title><style>
   body{margin:0;font:18px/1.5 system-ui;color:#222;background:#f6f3ee} section{min-height:100vh;padding:120px 80px;box-sizing:border-box} h1{font-size:64px;margin:0} h2{font-size:40px;margin:0 0 24px} p{max-width:60ch}
-  .bleed{padding:0} .bleed img{width:100%;height:100vh;object-fit:cover} .short{min-height:0} .ground{background:#53614f;color:#fff} .word{font-size:20vw;line-height:1;margin:0} nav,footer{padding:24px 80px}
+  .bleed{padding:0} .bleed img{width:100%;height:100vh;object-fit:cover} .short{min-height:0} .ground{background:#53614f;color:#fff} .word{font-size:14vw;line-height:1;margin:0;white-space:nowrap} nav,footer{padding:24px 80px}
 </style></head><body><nav><a href="#">Halde</a> <a href="#">Shop</a></nav><main>${body}</main><footer><p>${words(40)}</p></footer></body></html>`;
 // flat: a boxed photo on a pale ground, four sections of one scale, too many words
 const flat = page(`<section class="hero"><h1>Glazed in clay</h1><p>${words(30)}</p>${pic(320, 220)}</section>`
@@ -51,7 +51,8 @@ const full = page(`<section class="hero bleed" style="position:relative">${pic(1
   + `<section class="short"><h2>Four glazes</h2><p>${words(30)}</p></section>`
   + `<section class="bleed">${pic(1440, 900)}</section>`
   + `<section class="ground" data-ground="topo"><h2>Made in Lisbon</h2><p>${words(25)}</p></section>`
-  + `<section class="short"><p class="word">Ash</p></section>`
+  + `<section class="bleed">${pic(1440, 900)}</section>`
+  + `<section class="short"><p class="word">Stoneware</p></section>`
   + `<section class="short"><h2>Order a set</h2><p>${words(20)}</p></section>`);
 const tmpBase = process.env.TASTE_SKILL_TMP || os.tmpdir();
 const dir = fs.mkdtempSync(path.join(tmpBase, 'study-gate-'));
@@ -108,17 +109,18 @@ try {
 
   const F1 = await run('flat.html');
   assert.deepEqual(errors, [], 'the module ran without a thrown check: ' + errors.join(' | '));
-  assert.deepEqual(checks(F1), ['picture-cover', 'scale-flat', 'word-budget'], 'the flat page is told all three: ' + JSON.stringify(F1.map((f) => f.msg)));
+  assert.deepEqual(checks(F1), ['picture-cover', 'scene-flat', 'word-budget'], 'the flat page is told all three: ' + JSON.stringify(F1.map((f) => f.msg)));
   const pc = F1.find((f) => f.check === 'picture-cover');
   assert(pc.sev === 'FAIL' && pc.sel === '(the first screen)' && /first screen wants 45%/.test(pc.msg) && /waives the FAIL with its reason/.test(pc.fix), 'a boxed photo on a pale first screen FAILs picture-cover, waivable with a reason: ' + JSON.stringify(pc));
-  assert(F1.filter((f) => f.check !== 'picture-cover').every((f) => f.sev === 'WARN' && /say[s]? why in the report/.test(f.fix)), 'word-budget and scale-flat are WARNs that ask for the reason in the report');
+  assert(F1.filter((f) => f.check === 'word-budget').every((f) => f.sev === 'WARN' && /say[s]? why in the report/.test(f.fix)), 'word-budget is a WARN that asks for the reason in the report');
+  assert(F1.find((f) => f.check === 'scene-flat').sev === 'FAIL' && /0 of the 5 sections after the hero/.test(F1.find((f) => f.check === 'scene-flat').msg), 'scene-flat FAILs a page of five sections where nothing owns the screen: ' + JSON.stringify(F1.find((f) => f.check === 'scene-flat')));
   assert.notEqual(studyMod.quick, false, 'the block runs under --quick: the gate calls the checker with --quick');
   const cover = F1.find((f) => f.check === 'picture-cover').msg;
   ok('the flat boxed page: ' + F1.map((f) => f.check + ' (' + f.msg.slice(0, 90) + ')').join('; '));
 
   const F2 = await run('full.html');
   assert.deepEqual(checks(F2), [], 'the picture-led page WARNs nothing: ' + JSON.stringify(F2.map((f) => f.msg)));
-  ok('the picture-led page (full-bleed hero, a full-bleed band, a page-wide word, few words) WARNs nothing');
+  ok('the picture-led page (full-bleed hero, two full-bleed bands, a page-wide word, few words) WARNs nothing');
 
   const F6 = await run('foldonly.html');
   const pw = F6.find((f) => f.check === 'picture-cover');

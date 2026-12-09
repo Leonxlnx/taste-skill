@@ -148,10 +148,12 @@ window.lyRules = (() => {
     }
     return places;
   }
+  // a held stage: a kit scene, an objects-kit mount or a composed scene role (data-scene other than practical: a pinned
+  // bleed or display scene holds its screen on purpose); a practical section is judged like any other
   function holdsStage(section) {
     if (section.matches('.mo-cl__under') && section.parentElement?.matches('[data-moment="closing-lift"].is-live') &&
         section.previousElementSibling?.matches('.mo-cl__sheet') && getComputedStyle(section).position === 'sticky') return true;
-    if (section.matches('[data-big-scene],[data-scene],.sc') || section.querySelector('[data-big-scene],[data-scene]')) return true;
+    if (section.matches('[data-big-scene],[data-scene]:not([data-scene=practical]),.sc') || section.querySelector('[data-big-scene],[data-scene]:not([data-scene=practical])')) return true;
     return [section,...section.querySelectorAll('[data-moment]')].filter(m=>m.matches('[data-moment]')).some(m=>
       [m,...m.querySelectorAll('*')].some(e=>getComputedStyle(e).position==='sticky' && e.getBoundingClientRect().height>0));
   }
@@ -202,7 +204,7 @@ window.lyRules = (() => {
           if (b > top && a < bottom && b > a) painted.push([Math.max(top,a),Math.min(bottom,b)]);
         }
       }
-      const layers=[...section.querySelectorAll('img,video,canvas,svg,.app-frame,[role=img],.layer,[data-scene],[data-big-scene],[data-moment]:not(section)')];
+      const layers=[...section.querySelectorAll('img,video,canvas,svg,.app-frame,[role=img],.layer,[data-scene]:not([data-scene=practical]),[data-big-scene],[data-moment]:not(section)')];
       if (/url\(|image-set\(/.test(getComputedStyle(section).backgroundImage)) layers.push(section);
       for (const el of layers) {
         const r=el.getBoundingClientRect();
@@ -585,7 +587,7 @@ window.lyCheck = function lyCheck(opts = {}) {
     if (full || window.lyRules.edgePicture(el)) continue;
     // a dealt scene's stage places and moves its own parts (a sheet tipping in from one edge): its parts are the scene's
     // geometry, never a block left running out to one side (r12 Ostra, sheets-tip-in-and-away)
-    if ((bleedR || bleedL) && el.closest('[data-big-scene], [data-scene]')) continue;
+    if ((bleedR || bleedL) && el.closest('[data-big-scene], [data-scene]:not([data-scene=practical])')) continue;
     if (bleedR) { add('bleed-one-side', name(el), `runs from x ${R1(r.left)} out to the right viewport edge; the left side stays at ${R1(L)}`); continue; }
     if (bleedL) { add('bleed-one-side', name(el), `runs from the left viewport edge to x ${R1(r.right)}; the right side stays at ${R1(vw - R)} from the edge`); continue; }
     if (r.left < L - tol || r.right > R + tol) {
@@ -606,10 +608,12 @@ window.lyCheck = function lyCheck(opts = {}) {
     const aL = Math.min(...all.map(b => b.r.left));
     const sym = Math.abs((uL - L) - (R - uR)) <= tol + 1;
     const mirror=vis.every(b=>window.lyRules.mirrored(b.el)) && Math.abs(uL-L)<=tol;
-    // A working booking form can fill the right-hand column opposite a photograph.
-    const rightForm = [...sec.querySelectorAll('form')].some(form => {
-      const field = form.querySelector('input:not([type=hidden]), select, textarea');
-      return field && shown(field) && Math.abs(form.getBoundingClientRect().right - R) <= tol;
+    // A working booking form can fill the right-hand column opposite a photograph, and so can a working set of tabs (a
+    // fieldset of radio tabs, a tablist) whose column holds the right line (the kit's folder-tab prices: r16 Kalkwand)
+    const rightForm = [...sec.querySelectorAll('form, fieldset, [role="tablist"]')].some(form => {
+      const field = form.querySelector('input:not([type=hidden]), select, textarea, [role="tab"]');
+      const right = Math.max(form.getBoundingClientRect().right, form.matches('form') ? 0 : form.parentElement.getBoundingClientRect().right);
+      return field && shown(field) && Math.abs(right - R) <= tol;
     });
     if (!mirror && !rightForm && !sym && uR < R - tol && !vis.some(b => b.bleedR) && aL <= L + tol) add('one-sided', name(sec), `its visuals end at x ${R1(uR)}, short of the right line ${R1(R)}`);
   }

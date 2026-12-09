@@ -325,13 +325,14 @@ import { join, resolve, dirname, basename, extname, relative, sep, isAbsolute } 
 import { fileURLToPath } from 'node:url';
 import {partFixture,inspectParts} from './part-fixtures.mjs';
 import { inflateSync } from 'node:zlib';
-import { STOP, norm, words, stem, holds, holdsAny, headingSubjects, copyTerms, headingFindings, itemContext, closingActionMatches } from './heading-copy.mjs';
+import { STOP, norm, words, stem, holds, holdsAny, headingSubjects, copyTerms, headingFindings, itemContext, closingActionMatches, draftless } from './heading-copy.mjs';
 import { areaInSource, suppliedStreet } from './place-address.mjs';
 import { storyProbe, storyFindings, findBeside } from './story-check.mjs';
 import { rulesMod, motionRuleMod } from './rule-checks.mjs';
 import { finishMod } from './finish-checks.mjs';
 import { pictureLangMod, phoneFitMod } from './picture-phone-checks.mjs';
 import { studyMod } from './study-checks.mjs';
+import { COMPOSED, composedProbe, licence } from './lib/composed.mjs';
 import { frameMatches } from './lib/parts.mjs';
 
 const motionAudit = readFileSync(new URL('../assets/layout/motion-audit.js', import.meta.url), 'utf8');
@@ -417,7 +418,7 @@ const fixes = {
   'visual-empty': 'make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame',
 
 
-  'effect-kind': 'take the effect off or deal one that fits: a place, shop or service page takes no shader effect (effects.mjs pick deals none there) and a scene dealt by fit (moments.mjs pick --page <kind> --scene deal), never a tech-looking shader ground',
+  'effect-kind': 'take the effect off or deal one that fits: a place, shop or service page takes no shader effect (effects.mjs pick deals none there) and a scene dealt by fit (moments.mjs pick --page <kind> --scene deal), never a tech-looking shader ground; the plan\'s big piece marked data-big (a product turned in code, a drawn scene) is the page\'s picture on any kind, never an effect',
 };
 const summary = [
   '  visuals    visual-caption (a caption, description or caption-like line under, over or on an image, render or visual',
@@ -696,8 +697,10 @@ function effectSignals(scan) {
   const page = (scan.files.find((f) => f.isPage) || { text: '' }).text;
   const css = scan.files.filter((f) => f.kind === 'css').map((f) => f.text).join('\n') + '\n' + page;
   const attr = (a) => (page.match(new RegExp('<[^>]+\\sdata-' + a + '(?=[\\s=>/])', 'g')) || []).length;
+  // (data-scene with a scene role, v2.5.5's section contract, is no objects-kit mount: lib/composed.mjs SCENE_ROLES)
+  const roles = (page.match(/<[^>]+\sdata-scene\s*=\s*["']?(?:bleed|display|object|screen|split|quiet|practical)["'\s>]/g) || []).length;
   return {
-    dataFx: attr('fx'), dataScene: attr('scene') + attr('big-scene'), dataBigScene: attr('big-scene'), dataPrint: attr('print'), dataMoment: attr('moment'),
+    dataFx: attr('fx'), dataScene: attr('scene') - roles + attr('big-scene'), dataBigScene: attr('big-scene'), dataPrint: attr('print'), dataMoment: attr('moment'),
     photoObjects: [...new Set([...all.matchAll(/objects\/(photo-halftone|photo-dither|photo-engraving|dot-object|dither-sequence|exploded-layers|split-reveal)\b/g)].map((m) => m[1]))],
     shaderStrings: scan.files.reduce((n, f) => n + shadersOf(f).length, 0),
     // (a dealt moment's own files follow the scroll inside its section: effect-kind judges the moment. Only the kit's own
@@ -815,7 +818,7 @@ function visualProbe(o) {
     if (tag === 'svg' && el.parentElement && el.parentElement.closest('svg')) continue;
     // lettering in a heading (the type kit's drawn wordmark) is type, not a visual a caption could sit under
     if (tag === 'svg' && el.closest('h1, h2, .tt-wordmark, [data-wordmark]')) continue;
-    const media = /^(img|canvas|video|svg)$/.test(tag), mount = el.matches('[data-fx],[data-print],[data-product],[data-scene],[data-webgl],[data-diagram]');
+    const media = /^(img|canvas|video|svg)$/.test(tag), mount = el.matches('[data-fx],[data-print],[data-product],[data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]),[data-webgl],[data-diagram]');
     // a background picture is a url that is no data: texture (a grain or noise tile under a card is its ground)
     const bg = !media && !mount && picUrls(cs(el).backgroundImage).length > 0 && !/^(body|html|main|section|header|footer|article|nav|aside)$/.test(tag);
     if (!(media || mount || bg) || !vis(el)) continue;
@@ -1007,12 +1010,15 @@ function kindProbe() {
   const first = (s) => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return r.width >= 1 && r.height >= 1 ? { sel: sel(e), doc: { left: Math.round(Math.max(0, r.left)), top: Math.round(r.top + scrollY), width: Math.round(Math.min(W, r.right) - Math.max(0, r.left)), height: Math.round(r.height) } } : { sel: sel(e), doc: null }; };
   // the page's own prints: a [data-print] inside a scene is that scene's part (2.5.3: hinged-sheets marks its nine
   // lines of fine print data-print, and a gaming page was told of "10 big scenes")
-  const ownPrints = () => [...document.querySelectorAll('[data-print]')].filter((e) => !(e.parentElement && e.parentElement.closest('[data-scene], [data-big-scene]')));
+  const ownPrints = () => [...document.querySelectorAll('[data-print]')].filter((e) => !(e.parentElement && e.parentElement.closest('[data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]), [data-big-scene]')));
   // the canvases holding a live context now (the guard's list, lost and dropped ones left out)
   const live = [];
   try { for (const x of (G && G.list) || []) { const c = x.c && x.c.deref && x.c.deref(), g = x.g && x.g.deref && x.g.deref(); if (!c || !g || !c.isConnected) continue; try { if (g.isContextLost()) continue; } catch (e) { continue; } live.push(c); } } catch (e) { /* guard changed */ }
   // the canvases a product's own render asked a context for (some are off the page by now, freed after a still)
-  const prodEls = new Set(); try { for (const x of (G && G.list) || []) { if (!x.prod) continue; const c = x.c && x.c.deref && x.c.deref(); if (c) prodEls.add(c); } } catch (e) { /* guard changed */ }
+  // (a canvas the three kit made off the page and put in the plan's big piece later is the big piece's: read where it
+  // stands now, [data-big] and no [data-fx] ground; v2.5.5, the Aster exemplar's kettle)
+  let bigLate = 0;
+  const prodEls = new Set(); try { for (const x of (G && G.list) || []) { const c = x.c && x.c.deref && x.c.deref(); if (!c) continue; if (x.prod) { prodEls.add(c); continue; } if (c.isConnected && c.closest('[data-big]') && !c.closest('[data-fx],[data-fx-mounted]')) { prodEls.add(c); bigLate++; } } } catch (e) { /* guard changed */ }
   const origin = location.origin;
   const fetched = [...new Set([...performance.getEntriesByType('resource').map((e) => e.name), ...[...document.scripts].map((s) => s.src).filter(Boolean)])].filter((u) => { try { return new URL(u).origin === origin; } catch (e) { return false; } });
   return {
@@ -1020,9 +1026,9 @@ function kindProbe() {
     fxIds: [...document.querySelectorAll('[data-fx]')].map((e) => String(e.getAttribute('data-fx') || '').trim().split(/[\s:]/)[0]),
     bigIds: [...document.querySelectorAll('[data-big-scene]')].map((e) => String(e.getAttribute('data-big-scene') || '').trim()),
     retiredMoments: q('[data-moment][data-moment-still="retired"]'),
-    ownSections: q('section[data-own]'), dataFx: q('[data-fx]'), dataScene: q('[data-scene], [data-big-scene]'), dataPrint: ownPrints().length, dataMoment: q('[data-scroll-moment], [data-moment]'),
+    ownSections: q('section[data-own]'), dataFx: q('[data-fx]'), dataScene: q('[data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]), [data-big-scene]'), dataPrint: ownPrints().length, dataMoment: q('[data-scroll-moment], [data-moment]'),
     bigScene: q('[data-big-scene]'), fxBeside: [...document.querySelectorAll('[data-fx]')].filter((e) => !e.closest('[data-big-scene], [data-scroll-moment], [data-moment][data-moment-mounted]')).length,
-    mount: first('[data-fx], [data-scene], [data-big-scene], [data-print]'), moment: first('[data-scroll-moment], [data-moment]'),
+    mount: first('[data-fx], [data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]), [data-big-scene], [data-print]'), moment: first('[data-scroll-moment], [data-moment]'),
     // the hero's entrance (motion.md): data-enter on the hero section and the head line that sets html.m-enter; a hero
     // that holds a big scene with its own load motion writes data-enter="off" (motion.md), and the scene is its entrance
     enter: { hero: first('main > section.hero, section.hero, .hero'), data: !!document.querySelector('.hero[data-enter]:not([data-enter="off"])'), head: document.documentElement.classList.contains('m-enter'), scene: !!document.querySelector('.hero[data-enter="off"][data-big-scene], .hero[data-enter="off"] [data-big-scene]') },
@@ -1031,8 +1037,8 @@ function kindProbe() {
     // created: the contexts the page got (an ask the guard refused is no context, and a canvas asked again after a
     // refusal is counted once more by the guard); big: a large live canvas that is no data-fx ground and no part of a
     // scene (bigGlNonFx)
-    gl: G ? { asked: (G.asked || 0) - (G.prodAsked || 0), created: Math.max(0, ((G.asked || 0) - (G.prodAsked || 0)) - ((G.refused || 0) - (G.prodRefused || 0))), prodAsked: G.prodAsked || 0, peak: G.peak, at: (G.peakAt || []).slice(0, 8), refused: G.refused,
-      big: live.filter((c) => { const r = c.getBoundingClientRect(); return r.width >= 0.5 * W && r.height >= 0.4 * H && !prodEls.has(c) && !c.closest('[data-fx], [data-fx-mounted], [data-scene], [data-big-scene], [data-product]') && !c.matches('.ground > .gr-canvas'); }).length,   // (a grounds-kit shader ground's canvas is the section's ground, no scene)
+    gl: G ? { asked: Math.max(0, (G.asked || 0) - (G.prodAsked || 0) - bigLate), created: Math.max(0, ((G.asked || 0) - (G.prodAsked || 0) - bigLate) - ((G.refused || 0) - (G.prodRefused || 0))), prodAsked: G.prodAsked || 0, peak: G.peak, at: (G.peakAt || []).slice(0, 8), refused: G.refused,
+      big: live.filter((c) => { const r = c.getBoundingClientRect(); return r.width >= 0.5 * W && r.height >= 0.4 * H && !prodEls.has(c) && !c.closest('[data-fx], [data-fx-mounted], [data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]), [data-big-scene], [data-product]') && !c.matches('.ground > .gr-canvas'); }).length,   // (a grounds-kit shader ground's canvas is the section's ground, no scene)
       outsidePrint: (() => { try { return ((G && G.list) || []).map((x) => x.c && x.c.deref && x.c.deref()).filter((c) => c && !prodEls.has(c) && !c.closest('[data-print], [data-product]')).length; } catch (e) { return G.asked; } })() } : null,
     canvas: (() => { try { const c = live[0] || ((G && G.list) || []).map((x) => x.c && x.c.deref && x.c.deref()).find((e) => e && e.isConnected); if (c) { c.setAttribute('data-vx-gl', ''); const f = first('[data-vx-gl]'); c.removeAttribute('data-vx-gl'); return f; } } catch (e) { /* guard changed */ } return first('canvas'); })(),
     fetched: fetched.slice(0, 300),
@@ -2562,6 +2568,12 @@ function measure(opt) {
     const runs = bx.map((x) => [x.r.t, x.r.b]);
     const edge = s.el.querySelector(':scope > .edge-photo');
     if (edge && window.lyRules.edgePicture(edge)) { const r = rectOf(edge); runs.push([r.t, r.b]); }
+    // a picture in the flow from screen edge to screen edge, outside the wrap (a photo band: the hero's photograph back
+    // full bleed mid-page, sec-photo-band) is the section's content, never an empty band (r16 Osteria)
+    for (const k of s.el.children) {
+      if (k === s.wrap || !/^(IMG|PICTURE|VIDEO|CANVAS|FIGURE)$/.test(TU(k)) || !visible(k) || /absolute|fixed/.test(cs(k).position)) continue;
+      const r = rectOf(k); if (r.r - r.l >= W * 0.95 && r.b - r.t >= 120) runs.push([r.t, r.b]);
+    }
     for (const d of decoBySec[s.i]) {
       if (d.el === s.el || d.el === s.wrap || (s.wrap && !s.wrap.contains(d.el))) continue;
       const ds = cs(d.el);
@@ -4661,7 +4673,10 @@ const GL_GUARD = `(() => {
   // a context asked for by a product's own render (a [data-product] frame, its canvas often off the page by the time the
   // checker looks: freed after a still) is the picture of the product, never an effect: known by its host at the time of
   // the ask, or by the render kit's own files in the call stack
-  const subject = c => c && c.closest && !c.closest('[data-fx],[data-scene],[data-big-scene],[data-print]') && c.closest('[data-product],[data-ui],[data-diagram],.app-frame,canvas[aria-label]');
+  const subject = c => c && c.closest && !c.closest('[data-fx],[data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]),[data-big-scene],[data-print]') && c.closest('[data-product],[data-ui],[data-diagram],.app-frame,canvas[aria-label]')
+    // v2.5.5: the plan's big piece ([data-big]: the three kit's product turn, a drawn scene) is the page's picture on any
+    // kind, never an effect; a shader ground ([data-fx]) stays an effect wherever it sits
+    || (c && c.closest && c.closest('[data-big]') && !c.closest('[data-fx],[data-fx-mounted]'));
   const isProd = (c) => {
     try { if (subject(c)) return true; } catch (e) {}
     try { return /\\/objects\\/product-render\\//.test(String(new Error().stack || '')); } catch (e) { return false; }
@@ -5591,6 +5606,9 @@ function lib(itemContext) {
         }
       }
       if (!visible) continue; // hidden on purpose (a rolling label's spare copy, a closed panel)
+      // a strip of digits or words rolling inside a slot hidden from reading (aria-hidden) that shows one of them at a
+      // time: the slot cuts it on purpose (the scenes' digit wheel, product-plays-its-story; r16 Fieldnote)
+      if (worst && worst.by_ && worst.by_ !== el && worst.by_.contains(el) && worst.by_.closest('[aria-hidden="true"]')) continue;
       if (worst) {
         const where = worst.how.startsWith('screen') ? `cut ${worst.by}px by the ${worst.how === 'screen-left' ? 'left' : 'right'} edge of the screen` : `cut ${worst.by}px at the ${worst.how} by the overflow of ${sel(worst.by_)}`;
         // a drawn fragment run out through its panel's edge (a bleed) is cut there on purpose: a WARN, so the cut
@@ -5913,6 +5931,9 @@ function lib(itemContext) {
       const c = CS(el); const fs = parseFloat(c.fontSize) || 16; if (fs < 9) continue;
       const col = rgba(c.color); if (col.a < 0.05) continue;
       if (c.webkitTextFillColor && rgba(c.webkitTextFillColor).a < 0.05) continue; // gradient-filled type
+      // type set with mix-blend-mode difference or exclusion (on itself or a wrapper, a nav over the pictures) inverts
+      // what is under it, so it reads on every ground; the plate test cannot model the blend (the 9 Dec exemplars)
+      { let blend = false; for (let a = el; a && a !== document.body; a = a.parentElement) if (/difference|exclusion/.test(CS(a).mixBlendMode)) { blend = true; break; } if (blend) continue; }
       const ls = clear.slice(0, 4);
       if (!ls.length) continue;
       let kind = null;
@@ -6615,7 +6636,11 @@ function lib(itemContext) {
       const nw = el.tagName === 'IMG' ? el.naturalWidth : el.videoWidth, nh = el.tagName === 'IMG' ? el.naturalHeight : el.videoHeight;
       if (!nw || !nh || r.width < 120 || r.height < 80) continue;
       const style = CS(el), fit = style.objectFit;
-      const k = fit === 'contain' || fit === 'scale-down' ? Math.min(r.width / nw, r.height / nh) : Math.max(r.width / nw, r.height / nh);
+      // (read from the file's own pixels: a srcset picture reports its size over the density the browser picked, so a
+      // 1200x800 file chosen for sizes="100vw" on a 390 phone says 390x260, and its cover crop 488px tall read as blown
+      // up 1.88x: r16 Brisa, the photo band)
+      const [uw, uh] = fileSize(el, nw, nh);
+      const k = fit === 'contain' || fit === 'scale-down' ? Math.min(r.width / uw, r.height / uh) : Math.max(r.width / uw, r.height / uh);
       const name = decodeURIComponent(src.split(/[?#]/)[0].split('/').pop() || '').slice(0, 60);
       const crisp = ['pixelated','crisp-edges'].includes(style.imageRendering);
       // photo-stretch (#223): a picture drawn with object-fit: fill (the default) into a box of another shape is pulled out
@@ -6632,7 +6657,7 @@ function lib(itemContext) {
       // photo-tall: a picture more than one and a half screens tall is read in pieces and pushes the page apart
       if (el.tagName === 'IMG' && r.height > 1.5 * vh) add(out, 'photo-tall', 'WARN', el, `${name}: ${Math.round(r.height)}px tall, ${(r.height / vh).toFixed(1)} screens at ${vw}x${vh}`, [r]);
       const upscaled = !crisp && !stretched && k * (devicePixelRatio || 1) > 1 / 0.75;
-      if (upscaled) add(out, 'photo-upscale', 'FAIL', el, `${name}: ${nw}x${nh} shown at ${Math.round(r.width)}x${Math.round(r.height)}, blown up ${k.toFixed(2)}x`, [r]);
+      if (upscaled) add(out, 'photo-upscale', 'FAIL', el, `${name}: ${uw}x${uh} shown at ${Math.round(r.width)}x${Math.round(r.height)}, blown up ${k.toFixed(2)}x`, [r]);
       // photo-sharp (#215): the checks render at deviceScaleFactor 1, where a file as wide as its frame looks sharp, but a
       // phone shows 2 or 3 device pixels per CSS pixel. At phone widths a picture whose largest file on offer (its srcset,
       // or the srcset of the <picture> source the phone gets) gives under 2 file pixels per CSS pixel WARNs
@@ -9088,7 +9113,7 @@ function lib(itemContext) {
     const GG = window.__ccgl, glCv = new Set();
     try { for (const x of (GG && GG.list) || []) { const c = x.c && x.c.deref && x.c.deref(); if (c) glCv.add(c); } } catch (e) { /* guard changed */ }
     const isGl = (cv) => !GG || !Array.isArray(GG.list) || glCv.has(cv) || !!(GG.refusedEls && GG.refusedEls.has(cv));
-    for (const cv of document.querySelectorAll('canvas')) { if (!isGl(cv)) continue; const h = cv.closest('[data-fx], [data-fx-mounted], [data-object], [data-scene]') || cv.parentElement; if (h) hosts.add(h); }
+    for (const cv of document.querySelectorAll('canvas')) { if (!isGl(cv)) continue; const h = cv.closest('[data-fx], [data-fx-mounted], [data-object], [data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical])') || cv.parentElement; if (h) hosts.add(h); }
     for (const h of document.querySelectorAll('[data-fx], [data-fx-mounted]')) hosts.add(h);
     for (const h of hosts) {
       if (inFixed(h) || h.closest('dialog, [role="menu"], .nav__menu, [hidden]')) continue;
@@ -9189,7 +9214,7 @@ function lib(itemContext) {
       const q = cv.getBoundingClientRect(); if (q.width < 120 || q.height < 80) continue;
       const kit0 = /\bpk-canvas\b/.test(cv.className || '');
       // an effect ground, a scene or a printed object keeps its own still picture as its fallback: not a photograph
-      if (!kit0 && cv.closest('[data-fx], [data-fx-mounted], [data-scene], [data-big-scene], [data-print], [data-product], [data-object], [data-moment][data-moment-mounted], [data-scroll-moment]')) continue;
+      if (!kit0 && cv.closest('[data-fx], [data-fx-mounted], [data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]), [data-big-scene], [data-print], [data-product], [data-object], [data-moment][data-moment-mounted], [data-scroll-moment]')) continue;
       const host = cv.closest('.frame, .panel, figure, [data-photo]') || cv.parentElement; if (!host) continue;
       let photo = null;
       for (const im of host.querySelectorAll('img')) {
@@ -9794,7 +9819,7 @@ const FIX = {
   flush: 'give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)',
   'credit-wall': 'one short credit line in the footer (or the credits on an imprint page): never a block of names',
   'unit-break': 'keep a number with its unit: a no-break space (&nbsp;) between them',
-  'effects-fit': 'take the WebGL effects off this page: a place, shop, service or plain product page takes none (effects.mjs pick deals none there, the quiet treatments are WebGL too); its motion is the entrance, the reveals, the dealt moments and a scene dealt by fit; shader grounds are for tech, software, AI and gaming pages',
+  'effects-fit': 'take the WebGL effects off this page: a place, shop, service or plain product page takes none (effects.mjs pick deals none there, the quiet treatments are WebGL too); its motion is the entrance, the reveals, the dealt moments and a scene dealt by fit; shader grounds are for tech, software, AI and gaming pages; the plan\'s big piece marked data-big (a product turned in code, a drawn scene) is the page\'s picture on any kind, never an effect',
   'tab-wrap': 'fit the tabs on one line at this width (shorter labels, a scrolling row), or let them stack evenly',
   'fade-cut': 'fit the mock\'s rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased',
   'photo-weight': 'give each photograph srcset and sizes (an 800px and a 1600px file), or a smaller file',
@@ -9875,7 +9900,8 @@ function copyChecks(P) {
   const labels = new Map();
   for (const c of P.ctas) { const k = norm(c.label); if (!k) continue; if (!labels.has(k)) labels.set(k, []); labels.get(k).push(c); }
   for (const [k, list] of labels) {
-    const c = list[0], first = k.split(' ')[0], n = k.split(' ').length;
+    // (the email-draft tail, "by email", is the forms rule's own wording: not counted in the label's words)
+    const c = list[0], first = k.split(' ')[0], n = draftless(k).split(' ').length;
     if (BANNED.has(k)) { f('copy-buttons', 'FAIL', c, `"${c.label}" says nothing about what comes next${list.length > 1 ? ` (${list.length} buttons)` : ''}`); continue; }
     const named = holdsAny(k, [...T.products, ...T.category, ...(T.brand ? [T.brand] : [])]);
     if (!VERBS.has(first) && !named) f('copy-buttons', 'WARN', c, `"${c.label}" does not start with a verb (book, buy, try, start, get, see...)`);
@@ -10181,6 +10207,8 @@ async function shaderLint(GI, base) {
   for (const u of GI.files) {
     try {
       const x = new URL(u); if (x.origin !== origin) continue; // a library from a CDN is its own maker's
+      // (and so is the kit's vendored three.js: its chunks name #include <common> and gl_DrawID by design)
+      if (/\/three\/vendor\/|three(\.module)?(\.min)?\.js$/i.test(x.pathname)) continue;
       let text = null;
       if (server && serveRoot) { const f = fileFor(serveRoot, x.pathname, { page: PAGE_FILE }); if (f && statSync(f).size < 3e6) text = readFileSync(f, 'utf8'); }
       else { const r = await getPage(u, origin); if (r.ok) text = (await r.text()).slice(0, 3e6); }
@@ -10690,7 +10718,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
   let glMax = { n: 0, stop: null, items: [] }, glAsked = 0; // the screen with the most live WebGL contexts
   const fxObs = []; // every effect ground seen, with how flat it read
   const btnSeen = new Set(); // buttons already read against their ground (button-contrast)
-  let frame = null, restingProbe = null, previewEvidence = {};
+  let frame = null, restingProbe = null, previewEvidence = {}, composed = null;
   let vw = width, vh = height, docWidth = width, stops = 0, held = [], PG = null, copy = null, secCount = 0, heroNav = false;
   let tm0 = Date.now(); const TM = (n) => { if (process.env.CC_TIMING) { console.error(`  [${width}] ${n}: ${((Date.now() - tm0) / 1000).toFixed(1)} s`); } tm0 = Date.now(); };
   const safe = async (name, fn) => { try { return await fn(); } catch (e) { lose(errors, name, e); return null; } };
@@ -10751,6 +10779,8 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     // the page as the browser built it, for copy-lint (gate.mjs): a dev server or a built app writes its words with
     // a script, so its file or served shell holds none of them
     if (first) await safe('rendered page', async () => writeFile(join(outDir, 'rendered.html'), '<!doctype html>\n' + await tab.eval('document.documentElement.outerHTML')));
+    // the composed scenes (lib/composed.mjs): the ids the composed licence covers, read once on the built page
+    if (first) composed = await safe('composed', () => tab.eval('(' + composedProbe.toString() + ')(' + JSON.stringify(COMPOSED) + ')'));
     await sleep(quick ? 1200 : 400);
     held = (await safe('held', () => tab.eval('window.__cc.findHeld()'))) || [];
     if (PROBE) console.log(`probe @${width}:`, JSON.stringify(await tab.eval(PROBE).catch((e) => e.message), null, 1));
@@ -10865,6 +10895,19 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     if (first) for (const x of (await safe('font-load', () => tab.eval('window.__cc.fontLoad()', 30000))) || []) later.push({ check: 'font-load', sev: 'WARN', id: x.id, sel: x.sel, text: x.family, msg: `"${x.family}" is asked for by ${x.where} but never loaded (${x.why}): it shows in its fallback`, doc: x.doc });
     TM('hero+extras');
     const late = new Map(); // pictures still loading 3 s after they came on screen
+    // the walk's budget (v2.5.5: r17 builds pinned 3D pieces; the Aster exemplar's 600svh kettle track timed the checker out
+    // at 421 s on a CPU Chrome): a held track over 2.5 screens is read at its start, its middle and its end, not screen by
+    // screen; on a page with WebGL, past WALK_GL ms of walking every other screen is read; a canvas that drew once is not
+    // hidden and shot again at later stops (the empty-visual test)
+    const tWalk = Date.now(), WALK_GL = 90000, drewOnce = new Set();
+    const glOn = ((await safe('gl count', () => tab.eval('window.__ccgl ? window.__ccgl.asked : 0'))) || 0) > 0;
+    const heldMarks = (y, vhh) => {
+      for (const h of held) {
+        if (h.y1 - h.y0 < 2.5 * vhh || !(y > h.y0 + 0.2 * vhh && y < h.y1 - 0.2 * vhh)) continue;
+        return [Math.round((h.y0 + h.y1) / 2), h.y1].find((p) => p >= y - 1) ?? y;
+      }
+      return y;
+    };
     let s = 0;
     for (let k = 0; k < 80; k++) {
       await tab.eval(`window.__cc.scrollTo(${Math.round(s)})`);
@@ -10916,7 +10959,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
         // does not change when it is hidden shows only its ground, a gradient as much as one flat colour (an image left
         // at opacity 0 by a reveal that never fires, a shader that failed over a radial ground). Confirmed once more
         // 1.2 s later (a canvas still fading in is not told)
-        const hv = m.visuals.map((v, i) => ({ v, i })).filter(({ v, i }) => v.hide && !v.broken && !(fl[i] && fl[i].n >= 150 && fl[i].share >= 0.985) && v.rect.width >= 64 && v.rect.height >= 48);
+        const hv = m.visuals.map((v, i) => ({ v, i })).filter(({ v, i }) => v.hide && !v.broken && !(v.kind === 'canvas' && drewOnce.has(v.id)) && !(fl[i] && fl[i].n >= 150 && fl[i].share >= 0.985) && v.rect.width >= 64 && v.rect.height >= 48);
         if (hv.length) {
           const still = async (list, A) => {
             await tab.eval(`window.__cc.hideVis(${JSON.stringify(list.map((x) => x.v.id))}, true)`);
@@ -10943,7 +10986,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
           if (v.kind === 'fx' && f && f.n >= 150) fxObs.push({ v, f, k, covered });
           if (!v.broken && !(f && f.hid) && (v.kind === 'fx' || v.kind === 'bg') && covered >= 0.3) return;
           const empty = v.broken || (f && f.n >= 150 && f.share >= (v.kind === 'fx' ? 0.99 : 0.985));
-          if (!empty) return;
+          if (!empty) { if (v.kind === 'canvas' && f && !f.hid) drewOnce.add(v.id); return; }
           const what = { img: 'picture', canvas: 'canvas', fx: `effect ground${v.fx ? ` (${v.fx})` : ''}`, bg: 'background picture', frame: 'frame' }[v.kind] || 'visual';
           const why = v.broken ? `its image ${v.src} did not load` : v.why || (v.refused ? 'the checker held the page to 4 live WebGL contexts and refused this one, and its fallback is empty too' : '');
           F.push({ check: 'empty-visual', sev: 'FAIL', id: v.id, sel: v.sel, text: v.fx || v.src || '', stop: k, rects: [v.rect], msg: f && f.hid ? `the ${what} shows nothing here: with it hidden the screen looks the same (${v.kind === 'img' ? 'the picture is there but invisible: faded out, clipped or covered' : 'it draws nothing over its ground'}), so the visitor sees only the ground behind it${why ? `; ${why}` : ''}` : `the ${what} shows nothing here: ${f && f.n ? `${Math.round(f.share * 100)}% of it is one colour (${f.mode})` : 'no picture'}${why ? `; ${why}` : ''}` });
@@ -11069,8 +11112,10 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
         for (const x of (await safe(`stop ${k} scroll-linked`, () => tab.eval('window.__cc.probe()', 240000))) || []) linked.push({ check: 'scroll-linked', sev: x.sev, id: x.id, sel: x.sel, text: x.text, msg: x.msg, doc: x.doc });
       }
       if (m.scrollY >= m.maxScroll - 2) break;
-      s = Math.min(m.scrollY + 0.85 * m.vh, m.maxScroll);
+      const stride = glOn && Date.now() - tWalk > WALK_GL ? 1.7 : 0.85;
+      s = Math.min(heldMarks(m.scrollY + stride * m.vh, m.vh), m.maxScroll);
     }
+    if (glOn && Date.now() - tWalk > WALK_GL) errors.push(`budget: the walk at ${width}px read every other screen after ${Math.round(WALK_GL / 1000)} s (a page with WebGL on a CPU Chrome)`);
     for (const { doc, ...x } of linked) F.push(Object.assign(x, place(doc)));
     // an effect ground behind a UI card that shows one flat colour around the card, while another host of the same
     // effect draws (the readers' blank silk card among three drawn ones): the effect did not draw there
@@ -11647,13 +11692,15 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       // a FAIL on a place or a service (the type read from the title counts: the readers counted all three), and on
       // a product for an effect ground, a scene or a print over its photographs (a render of the product itself is fine)
       // a product with a technical subject is tech (TECH, the one verdict effect-kind's kindFrom gives too): no effects-fit
-      if (first && (G ? G.asked - (G.prodAsked || 0) : 0) > 0 && /^(place|service|product)$/.test(TYPE) && !TECH) {
+      // (a context whose canvas now stands in the plan's big piece is the page's picture, wherever it was made)
+      const bigNow = first && G ? ((await tab.eval("(() => { const S = window.__ccgl; if (!S) return 0; let n = 0; for (const x of S.list) { const c = x.c && x.c.deref && x.c.deref(); if (c && !x.prod && c.isConnected && c.closest('[data-big]') && !c.closest('[data-fx],[data-fx-mounted]')) n++; } return n; })()").catch(() => 0)) || 0) : 0;
+      if (first && (G ? G.asked - (G.prodAsked || 0) - bigNow : 0) > 0 && /^(place|service|product)$/.test(TYPE) && !TECH) {
         const fx = [...new Set([...glMax.items.map((i) => i.name), ...((G && G.at) || [])])].slice(0, 5);
-        const grounds = (await tab.eval(`[...document.querySelectorAll('[data-fx], [data-fx-mounted], [data-scene], [data-big-scene]')].map((e) => e.getAttribute('data-fx') || e.getAttribute('data-scene') || e.getAttribute('data-big-scene') || 'an effect').slice(0, 4)`).catch(() => [])) || [];
+        const grounds = (await tab.eval(`[...document.querySelectorAll('[data-fx], [data-fx-mounted], [data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]), [data-big-scene]')].map((e) => e.getAttribute('data-fx') || e.getAttribute('data-scene') || e.getAttribute('data-big-scene') || 'an effect').slice(0, 4)`).catch(() => [])) || [];
         const pr = (await tab.eval('window.__cc.moreChecks().prints.length').catch(() => 0)) || 0;
         // 2.5.2: one quiet treatment (meta "treatment": true) in one context, beside a scene that fits, is allowed
         // (the helpers live in the visuals module: visualMod.kit; named bare here they were never defined)
-        const asked1 = G.asked - (G.prodAsked || 0), notScene = grounds.filter((g) => !visualMod.kit.sceneFitsKind(g, TYPE));
+        const asked1 = G.asked - (G.prodAsked || 0) - bigNow, notScene = grounds.filter((g) => !visualMod.kit.sceneFitsKind(g, TYPE));
         const treatOnly = !pr && asked1 <= 1 && notScene.length === 1 && visualMod.kit.isTreatment(notScene[0]);
         if (!treatOnly && (TYPE !== 'product' || grounds.length || pr)) F.push({ check: 'effects-fit', sev: 'FAIL', id: 0, sel: '(the page)', text: '', stop: null, rects: [], msg: `a ${KIND || TYPE} page${KIND_FROM && KIND_FROM !== '--type' ? ` (${KIND_FROM})` : ''} asks for ${G.asked - (G.prodAsked || 0)} WebGL context${G.asked - (G.prodAsked || 0) > 1 ? 's' : ''}${fx.length ? ` (${fx.join(', ')})` : ''}${TYPE === 'product' ? `: ${grounds.length ? `effect grounds (${[...new Set(grounds)].join(', ')})` : ''}${grounds.length && pr ? ' and ' : ''}${pr ? 'a print over its photographs' : ''}` : ''}: shader effects are for tech, software, AI and gaming pages${TYPE === 'product' ? ' (a product may show a render of itself)' : ''}` });
       }
@@ -11750,7 +11797,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
   let n = 0;
   const crops = out.filter((f) => f.stop != null && shots[f.stop] && f.rects && f.rects.length).sort((a, b) => a.stop - b.stop).slice(0, 80);
   for (const f of crops) await cropTo(helper, shots[f.stop], f, vw, vh, `${width}-${String(++n).padStart(2, '0')}-${f.check}.jpg`);
-  return { width, height, frame, previewEvidence, restingProbe, screens: stops, held: held.length, errors, findings: out.map(clean), glAsked };
+  return { width, height, frame, previewEvidence, restingProbe, composed, screens: stops, held: held.length, errors, findings: out.map(clean), glAsked };
 }
 
 // a drawn window on the first screen whose own lines run out of their column and under another pane of it (a column
@@ -11974,7 +12021,7 @@ try {
     report.widths.push(r);
     // gl-fallback: once, at the first width, on a page that asks for WebGL
     if (i === 0 && report.widths[0].glAsked && !noGlFail) {
-      const g = await glFallbackPass(cdp, helper, w);
+      const t9 = Date.now(); const g = await glFallbackPass(cdp, helper, w); if (process.env.CC_TIMING) console.error(`  [${w.w}] gl-fallback pass: ${((Date.now() - t9) / 1000).toFixed(1)} s`);
       report.widths[0].findings.push(...g.F.map(clean)); takeErrors(report.widths[0].errors, g.errors);
       report.glFallback = { hosts: g.hosts, asked: g.asked, empty: g.F.length };
     }
@@ -11998,7 +12045,7 @@ try {
     // --quick (the gate's mode) still reads what stays hidden: once, at the first width, with scripts switched off and
     // under reduced motion (motion.md: without script and under reduced motion nothing stays hidden); about one page load each
     if (i === 0 && quick && !noHidden && r.screens > 0) {
-      const a = await hiddenWalk(cdp, helper, w, 'nojs', new Set(), r.restingProbe);
+      const t9 = Date.now(); const a = await hiddenWalk(cdp, helper, w, 'nojs', new Set(), r.restingProbe); if (process.env.CC_TIMING) console.error(`  [${w.w}] hidden walk (no script): ${((Date.now() - t9) / 1000).toFixed(1)} s`);
       const b = noReduced ? { F: [], errors: [], read: 0 } : await hiddenWalk(cdp, helper, w, 'reduced', new Set(a.F.map((f) => f.sel)));
       r.findings.push(...a.F.map(clean), ...b.F.map(clean)); takeErrors(r.errors, a.errors); takeErrors(r.errors, b.errors);
       report.hidden = { screens: a.read + b.read, quick: true };
@@ -12016,7 +12063,7 @@ try {
         notChecked: (ids, why) => { report.notChecked = [...(report.notChecked || []), ...ids.map((c) => `${c} (${why})`)]; },
         openTab: (o = {}) => Tab.open(cdp, { width: w.w, height: ph, mobile: mob, ...o }), loadLib: (tab) => tab.eval(browserLib), crop: (shot, f, name) => cropTo(helper, shot, f, w.w, ph, name), log: (...a) => { if (process.env.CC_TIMING) console.error(`  [${w.w}] ${M.id}:`, ...a); } };
       if (M.when ? !M.when(pctx) : i !== 0) continue;
-      let got = (await pctx.safe(M.id, () => M.run(pctx))) || [];
+      const t9 = Date.now(); let got = (await pctx.safe(M.id, () => M.run(pctx))) || []; if (process.env.CC_TIMING) console.error(`  [${w.w}] ${M.id} block: ${((Date.now() - t9) / 1000).toFixed(1)} s`);
       // a hero taller or shorter than the screen (SR-1 T1) is the fault: its rows past the content line (T4) follow from it
       if (got.some((f) => f.check === 'hero-screen' && f.rule === 'SR-1 T1')) got = got.filter((f) => !(f.check === 'hero-screen' && f.rule === 'SR-1 T4'));
       r.findings.push(...got.map(clean));
@@ -12032,7 +12079,7 @@ try {
   for (const M of MODULES) if (!modOff(M) && M.when && !WIDTHS.some((w, i) => M.when({ width: w.w, height: w.h || HEIGHTS[w.w] || (w.w < 700 ? 844 : 900), mobile: w.w < 700, first: i === 0, quick, flags: MOD_FLAGS.get(M.id) }))) report.notChecked = [...(report.notChecked || []), ...M.checks.map((c) => `${c.id} (${M.id}: no width of this run is one it runs at)`)];
   // a probe that timed out or threw at a width: the checks it feeds read WARN there ("partly measured"), never PASS
   for (const r of report.widths) if (r.screens > 0) r.findings.push(...lostFindings(r.errors.lost, r.findings));
-  if (!specimen && !noSweep) report.sweep = await runSweep(cdp, helper, report.widths);
+  { const t9 = Date.now(); if (!specimen && !noSweep) report.sweep = await runSweep(cdp, helper, report.widths); if (process.env.CC_TIMING) console.error(`  sweep: ${((Date.now() - t9) / 1000).toFixed(1)} s`); }
   if (!specimen && NARROW) report.narrow = await narrowPass(cdp, helper, NARROW);
   else if (!has('no-narrow')) report.notChecked = [...(report.notChecked || []), 'off-viewport at 320 (no phone width in --widths)'];
   if (!WIDTHS.some((w) => w.w <= 600)) report.notChecked = [...(report.notChecked || []), 'collide (a phone width: --widths with 390)', 'tap-size (a phone width: --widths with 390)'];
@@ -12048,6 +12095,17 @@ const missed = [...report.widths.filter((w) => w.failed).map((w) => w.width), ..
 if (missed.length) { report.notCheckedAt = missed; if (!code) code = 2; }
 // the dealt kit scene's held stage: its picture, height and air checks are a WARN there (lib/scene-stage.mjs)
 try { const { sceneStage } = await import('./lib/scene-stage.mjs'); const src = PAGE_FILE ? readFileSync(PAGE_FILE, 'utf8') : ''; for (const w of report.widths) w.findings = sceneStage(w.findings, src); if (report.narrow) report.narrow.findings = sceneStage(report.narrow.findings, src); if (report.sweep) report.sweep.findings = sceneStage(report.sweep.findings, src); } catch (e) { console.error('consistency: scene stage: ' + e.message); }
+// the composed licence (lib/composed.mjs): inside a scene, an architecture's track, or the section of the big piece or
+// the signature, the checks that read composition do not judge; what they found is kept in report.licensed, never counted
+report.composed = report.widths.find((w) => w.composed)?.composed || null;
+for (const w of report.widths) delete w.composed;
+if (report.composed) {
+  report.licensed = [];
+  const lic = (list, width) => { const L = licence(list, report.composed); report.licensed.push(...L.licensed.map((f) => ({ ...f, width: f.width || width }))); return L.kept; };
+  for (const w of report.widths) w.findings = lic(w.findings, w.width);
+  if (report.sweep) report.sweep.findings = lic(report.sweep.findings);
+  if (report.narrow) report.narrow.findings = lic(report.narrow.findings, report.narrow.width);
+}
 // what caption or empty-visual told at one width is not told again by the visuals block at another (caption reads once)
 { const all = report.widths.flatMap((w) => w.findings); for (const w of report.widths) w.findings = w.findings.filter((f) => !sameFault(f, all)); }
 const lists = [...report.widths.map((w) => w.findings), report.sweep ? report.sweep.findings : [], report.narrow ? report.narrow.findings : []];

@@ -28,7 +28,9 @@ import './lib/help.mjs';   // first: --help prints the comment at the top and ex
 // ---------------------------------------------------------------- the in-page library (serialised: nothing from module scope)
 export function rulesLib() {
   if (window.__rl) return 1;
-  const MOCK = '[data-ui], .ui, [class^="ui-"], [class*=" ui-"], .app-frame, [data-app], [data-window], .window, [data-diagram], [data-fx], [data-fx-mounted], [data-product], [data-m-loop], [data-ui-loop], .device, [role="img"]';
+  // (the plan's big piece "screen" is the app's own view at full size: its drawing is the product's UI, never an
+  // illustration, and its words are the product's: the Contour exemplar)
+  const MOCK = '[data-ui], .ui, [class^="ui-"], [class*=" ui-"], .app-frame, [data-app], [data-window], .window, [data-diagram], [data-fx], [data-fx-mounted], [data-product], [data-m-loop], [data-ui-loop], .device, [data-big="screen"], [role="img"]';
   const LIST = '[data-list], dl, table, form, menu, select, details, nav, footer, [class*="legal"], .rows, .menu-card, .menu-col, .hours, .stats, .checks, .logos, .visit__rows, .tile__facts, .hero-facts, .close__facts, .facts--compact, .end-notes, .credits, .price, .terms';
   const NOTEXT = 'h1, h2, h3, h4, h5, h6, button, .btn, [role="button"], label, input, textarea, option, svg, canvas, script, style, noscript, template, [aria-hidden="true"], [hidden], .sr-only, .visually-hidden, .skip-link, .t-label, .badge, .pill, .chip, .step-num, .t-stat, kbd, code';
   const SECTION = 'main > section, main > [role="region"], main > article, main > .section';
@@ -66,6 +68,12 @@ export function rulesLib() {
       const p = n.parentElement; if (!p || !/[\p{L}\p{N}]/u.test(n.data)) continue;
       if (p.closest(skip)) continue;
       if (hero && p.closest('a, button, .btn, [role="button"]') && !p.closest('.terms, p')) continue;
+      // the captions a pinned big piece shows one at a time (the plan's [data-big] inside the hero, not the hero itself and
+      // not around its headline) are the piece's, read with the page's words, not the hero's (the Aster exemplar)
+      if (hero) { const big = p.closest('[data-big]'); if (big && big !== root && !big.querySelector('h1')) continue; }
+      // and in a hero that is itself the held track (data-big, a scene, a three or architecture track), the later steps
+      // (a caption article, [data-cap], [data-step] that does not hold the h1) are the track's, not the first screen's
+      if (hero && root.matches('[data-big], [data-scene], [data-three-track], [data-ar-track]')) { const step = p.closest('article, [data-cap], [data-step], figcaption'); if (step && step !== root && root.contains(step) && !step.querySelector('h1') && !step.closest('h1')) continue; }
       if (!shown(p)) continue;
       const cs = getComputedStyle(p);
       if (cs.position === 'absolute' && parseFloat(cs.width) <= 2) continue;
@@ -707,7 +715,10 @@ export const motionRuleMod = {
       if (H && H.n < need) miss('the hero entrance', `the hero moves ${H.n === 0 ? 'nothing' : plural(H.n, 'part') + ` (${H.parts.join(', ')})`} in its first 1.5 s (${need === 2 ? 'its picture and its headline at least: data-enter="' + enter + '"' : '3 parts at least'})`, 'build the entrance the plan dealt: write its data-enter on the hero and keep the starter\'s early m-enter mark; the kit moves the parts');
       await ctx.waitReady(tab);
       await tab.eval('(' + motionLib.toString() + ')()');
-      const wait = 380, stepPx = Math.round(HEIGHT(w) * 0.34);
+      // (a third of a screen a step; half a screen on a page over eight screens: a long pinned WebGL track on a CPU Chrome
+      // takes seconds a frame, and a reveal or a drift still shows across half a screen)
+      const long = ((await tab.eval('document.documentElement.scrollHeight / innerHeight').catch(() => 0)) || 0) > 8;
+      const wait = 380, stepPx = Math.round(HEIGHT(w) * (long ? 0.5 : 0.34));
       await ctx.safe('motion walk', () => tab.eval(`window.__rm.walk(${stepPx}, ${wait})`, 300000));
       const A = await ctx.safe('motion analyse', () => tab.eval(`window.__rm.analyse(${wait})`, 300000));
       if (A) {
@@ -733,7 +744,7 @@ export const motionRuleMod = {
         // three sections or more); a page that asks for no motion (data-motion="off") is not read.
         const whole = await tab.eval('document.querySelectorAll("main > section, main > [role=region], main > article").length >= 4 && document.documentElement.dataset.motion !== "off"').catch(() => false);
         if (w >= 1000 && whole) {
-          const B = await ctx.safe('motion big', () => bigMoments({ eval: (x, ms) => tab.eval(x, ms), send: (m, p, ms) => tab.send(m, p, ms) }, { max: 5 }));
+          const B = await ctx.safe('motion big', () => bigMoments({ eval: (x, ms) => tab.eval(x, ms), send: (m, p, ms) => tab.send(m, p, ms) }, { max: 4, keep: 6, enough: Math.max(CHANGE_MIN, 0.5) }));
           if (B) {
             // motion-hold: a held stage over three screens reads as a stuck page once it stops changing (references/scenes.md;
             // motion-audit-2: four scenes held 3.25 to 8.6); a route or a walk through rooms takes what its stops need

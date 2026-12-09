@@ -30,7 +30,9 @@ export function bigMoments(html, kits = bigKits()) {
 export function storyMotionFindings({ plan, html, stories = readJson(path.join(SKILL, 'library', 'stories.json')) || [] }) {
   const warns = [];
   const story = plan?.story ? stories.find(s => s.id === plan.story) : null;
-  const big = plan?.big;
+  // the held stage: plan.moment (v2.5.5; plan.big is now the big piece, { id, row, how }), or an older plan's big when it
+  // is the held stage (it carries kind or hold)
+  const big = plan?.moment || (plan?.big && (plan.big.kind || plan.big.hold) && typeof plan.big.how !== 'string' ? plan.big : null);
   if (plan && big) {
     const beats = new Set((story?.beats || []).map(b => b.id));
     if (!big.beat || (beats.size && !beats.has(big.beat))) {
