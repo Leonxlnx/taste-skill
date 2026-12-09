@@ -1198,6 +1198,9 @@ if (cmd === 'deal') {
     '--seed', String(seed), ...(clientName ? ['--name-chars', String([...clientName].length)] : []),
   ];
   const dealPath = path.join(skill, 'assets/layout/deal.mjs');
+  // the heroes that are a list or a page of type: the ones the index-first architecture can open on
+  const LIST_HEROES = ['index-first', 'list-hero', 'title-page', 'door-row', 'plain-document', 'news-front', 'chooser'];
+  const sdEarly = await import('./scene-deal.mjs');
   let pictureDeal = null, dealtHero = null;
   if (keep || typeof opt('hero') === 'string') {
     dealtHero = run(dealPath, heroArgs);
@@ -1207,7 +1210,11 @@ if (cmd === 'deal') {
     for (let i = 0; i < 16 && !dealtHero; i++) {
       const d = pi.dealPicture({ ...pictureBase, exclude: tried, force: i === 0 ? ideaForce : null, allowNone: true });
       if (!d.pick) break;
-      const r = run(dealPath, [...heroArgs, '--picture', d.pick.id]);
+      // the big piece this picture idea brings into the hero (scene-deal.mjs dealBig, dealt again below with the
+      // architecture): the hero deal then draws only templates where it fills the first screen (fix-36 item 2)
+      const bigHere = sdEarly.dealBig({ page, brief: briefWords, physical, photoPage: photoOnPage, photoRich: photoOnPage && (photosSupplied(briefWords) || handmadePhotos), typeBrand: pi.typeBrand(briefWords), art: assets.has('art'), picture: d.pick });
+      const fill = bigHere.inHero && ['photo-bleed', 'product-turn', 'exploded-assembly', 'screen'].includes(bigHere.id) ? ['--big', bigHere.id] : [];
+      const r = run(dealPath, [...heroArgs, '--picture', d.pick.id, ...fill]);
       // (the idea as the hero carries it: its also-fit line names the ideas this hero carries, as a kept plan prints it)
       if (!r.noHero) { dealtHero = r; pictureDeal = pi.dealPicture({ ...pictureBase, carriedBy: r.hero.id, force: d.pick.id, quietForce: !ideaForce }); break; }
       // (an idea asked for with --picture that no template carries: the hero is dealt as before and the idea kept)
@@ -1634,7 +1641,8 @@ if (cmd === 'deal') {
     const alt = dealPart(same.length ? same : PART_DECK.filter(e => fits(e) && !footerGroundOf(e.id)), { rand: rng(seed + ':footer-name'), recent: frameHistory.layout?.[page + ':footer'] || [] });
     if (alt) { layout.footer = alt.id; const fl = h.layout?.[page + ':footer']; if (Array.isArray(fl) && fl.length) fl[fl.length - 1] = alt.id; }
   }
-  if (techPage && layout.grounds) layout.grounds.lit = layout.grounds.lit || ['sand', 'sage'][Math.floor(rng(seed + ':lit')() * 2)];   // (never sky: grounds.js paints the kit's sky ground on any [data-ground], <html> too; r15 Fieldnote)
+  // (a lit ground is a pale field: never on a dark palette; r17 Fieldnote was dealt sage on blue-black)
+  if (techPage && layout.grounds && !(palette.bg && color.isDark(palette.bg))) layout.grounds.lit = layout.grounds.lit || ['sand', 'sage'][Math.floor(rng(seed + ':lit')() * 2)];   // (never sky: grounds.js paints the kit's sky ground on any [data-ground], <html> too; r15 Fieldnote)
   // a quiet page shows one dark block at most: a close on its own band of colour above a dark footer is two (r13
   // Driftwatch: the three-cell close on the brand ground over footer-dark); the close is dealt again among those that
   // keep the page's ground (read after the footer is final: a scene may deal it again)
@@ -1685,7 +1693,9 @@ if (cmd === 'deal') {
   // zoom-through opens the hero's picture to the whole screen: only with the client's own wide photograph or film in hand
   // and a photograph idea on the hero (stand-ins are no strong wide photograph; r15 Osteria)
   const widePhoto = pictureDeal.pick.family === 'photo' && (assets.has('film') || assets.has('photo') && photosSupplied(briefWords));
-  const archOpts = { page, story: story.id, sections, brief: briefWords, has: [...assets, ...carry, ...(photoOnPage ? ['photo'] : []), ...(pictureDeal.pick.family === 'three' && pictureDeal.pick.id !== 'three terrain-flyover' ? ['object'] : [])], seed, turn: turn.kinds, big: big?.kind === 'architecture' ? 'scene' : big?.kind, calm: opt('architecture') === 'calm', recent: keep ? [] : recentIds('architectures'), exclude: widePhoto ? [] : ['zoom-through'] };
+  const archOpts = { page, story: story.id, sections, brief: briefWords, has: [...assets, ...carry, ...(photoOnPage ? ['photo'] : []), ...(pictureDeal.pick.family === 'three' && pictureDeal.pick.id !== 'three terrain-flyover' ? ['object'] : []),
+    // (index-first opens on the list itself: never dealt behind a hero that opens on a picture, an object or a screen; fix-36 item 8)
+    ...(LIST_HEROES.includes(hero.id) ? [] : ['picture-hero'])], seed, turn: turn.kinds, big: big?.kind === 'architecture' ? 'scene' : big?.kind, calm: opt('architecture') === 'calm', recent: keep ? [] : recentIds('architectures'), exclude: widePhoto ? [] : ['zoom-through'] };
   let architecture = dealArchitecture({ ...archOpts, force: typeof opt('architecture') === 'string' ? opt('architecture') : null });
   // (a kept plan prints its own architecture: the seed deals it again, and it is taken by name only where that differs)
   if (keep?.architecture && typeof opt('architecture') !== 'string' && architecture.pick.id !== keep.architecture) architecture = dealArchitecture({ ...archOpts, force: keep.architecture });
@@ -1718,6 +1728,13 @@ if (cmd === 'deal') {
   // a gradient dealt for the close keeps the close: the idea comes back in the middle of the page instead (read
   // after every change to the gradient above, so a kept plan prints the same returns)
   if (gradient?.slot === 'close' && pictureDeal.returns.includes('the close')) pictureDeal.returns = [...new Set(pictureDeal.returns.map(x => x === 'the close' ? 'a full-bleed band in the middle third' : x))];
+  // the picture returns on the close only when the dealt close carries a picture (fix-36 item 7; r17 Halde: "returns
+  // on the close" beside a close template without a picture slot; Osteria, Kalkwand: beside a booking form that is the
+  // close): otherwise the return moves into the page, or goes when a band already stands there
+  if (pictureDeal.returns.includes('the close') && (closeTaken || !close || close === 'close-form' || !closeHasPicture(close, PART_DECK))) {
+    const rest = pictureDeal.returns.filter(x => x !== 'the close');
+    pictureDeal.returns = rest.length ? rest : sections > 5 ? ['a full-bleed band in the middle third'] : [];
+  }
   // the page's one big piece and the scene role of every section (scripts/scene-deal.mjs, deal-35): plan.json keeps
   // them as big: { id, row, how } and scenes: [{ id, role, heading }]; the held stage dealt above is plan.json's moment
   const sd = await import('./scene-deal.mjs');
@@ -1728,7 +1745,33 @@ if (cmd === 'deal') {
   const pictureCount = Math.max(0, ...String(opt('has', '') || '').split(',').map(a => a.trim()).map(a => +(/^(?:pictures|photos):(\d+)$/.exec(a) || [])[1] || 0));
   const bigPiece = sd.dealBig({ page, brief: briefWords, physical, photoPage: photoOnPage, photoRich: photoOnPage && (photosSupplied(briefWords) || handmadePhotos), typeBrand: pi.typeBrand(briefWords), art: assets.has('art'),
     picture: pictureDeal.pick, heroRow: sdRows[0]?.id || 'hero', turnRow: turn.row && turn.row !== sdRows[0]?.id ? turn.row : '', afterHero: sdRows[1]?.id || '', architecture: { id: architecture.pick.id, holds: !!architecture.held }, returns: pictureDeal.returns });
-  const scenes = sd.dealScenes(sdRows, bigPiece, { page, physical, picture: pictureDeal.pick, heroSplit: /split|halves|diptych|beside|flank/.test(hero.id), heroQuiet: /quiet|small|compact/.test(String(heroScale || '')), returns: pictureDeal.returns, turnRow: turn.row || '', seed });
+  const scenes = sd.dealScenes(sdRows, bigPiece, { page, physical, picture: pictureDeal.pick, heroSplit: /split|halves|diptych|beside|flank/.test(hero.id), heroQuiet: /quiet|small|compact/.test(String(heroScale || '')), returns: pictureDeal.returns, turnRow: turn.row || '', seed,
+    // (the section plan's last row is the close: a dealt close layout without a picture slot makes it a quiet scene)
+    closePlain: rows.length > 0 && !!close && close !== 'close-form' && !closeTaken && !closeHasPicture(close, PART_DECK) });
+  // the ground of each scene as a palette token the page can paint (fix-36 item 3)
+  { const sg = sd.sceneGrounds(scenes, bigPiece, { turnRow: turn.row || '', brand: expressive && (layout.grounds?.bySection || []).includes('ground-brand') }); scenes.forEach((s, i) => { s.ground = sg[i]; }); }
+  // library patterns stand only where a module belongs (fix-36 item 1; r17 Fieldnote, Kalkwand, Osteria: a pattern on a
+  // bleed, display or split row brought the small h2 in .wrap over boxed content back into the scene): on the practical
+  // rows, and on a quiet row when the pattern is a small spread (scene-deal.mjs patternFits). Every other row is built
+  // from the scene layer and the exemplars; the kit section that is the page's big moment keeps its row. A practical
+  // row left without a pattern is dealt one now.
+  const sceneRole = Object.fromEntries(scenes.map(s => [s.id, s.role]));
+  const sceneBuilt = [];
+  if (library?.sections) {
+    library.sections = library.sections.filter(s => {
+      const role = sceneRole[s.row];
+      if (!role || sd.patternFits(role, s.form) || (big?.kind === 'kit' && big.row === s.row)) return true;
+      sceneBuilt.push({ row: s.row, role, id: s.id }); return false;
+    });
+    const bare = contentRows.filter(r => sceneRole[r.id] === 'practical' && !library.sections.some(s => s.row === r.id) && !(signatureRow && r.id.split(/\s/)[0] === signatureRow) && r.id !== big?.row);
+    if (!keep && bare.length) {
+      const more = dealLibrary({ kind: page, rows: bare, content: libContent, temper, rand: rng(seed + ':library-practical'), recent: (h.patterns || []).slice(-24), last: recentIds('patterns'), manifest: kitSections, secondGround: false, scene: true, order: contentRows.map(r => r.id), sceneRow: null, exclude: [...library.sections.map(s => s.id), ...sceneBuilt.map(s => s.id)] });
+      for (const s of more.sections || []) if (sceneRole[s.row] === 'practical' && !library.sections.some(x => x.row === s.row) && library.sections.length < 6) library.sections.push(s);
+      const order = contentRows.map(r => r.id);
+      library.sections.sort((a, b) => order.indexOf(a.row) - order.indexOf(b.row));
+      h.patternsLast = library.sections.map(s => s.id);
+    }
+  }
   const plan = {
     architecture: architecture.pick.id,
     scenes, moment: big,
@@ -1815,6 +1858,7 @@ if (cmd === 'deal') {
   line('wordmark', studyL.wordmark.split('<skill>').join(ref));
   sd.bigLines(bigPiece, { turnRow: turn.row || '', photoPage: photoOnPage, architecture: { id: architecture.pick.id, holds: !!architecture.held } }).forEach((l, i) => i ? console.log(pad + l.split('<skill>').join(ref)) : line('big', l.split('<skill>').join(ref)));
   sd.sceneLines(scenes).forEach((l, i) => i ? console.log(pad + l) : line('scenes', l));
+  if (scenes.some(s => s.ground)) sd.groundLines(scenes, { dark: !!(palette.bg && color.isDark(palette.bg)), hex: { '--p-bg': palette.bg, '--p-surface': palette.surface, '--p-accent': palette.accent } }).forEach(l => console.log(pad + l));
   // where the booking bar stands, dealt per page (deal.mjs BOOK_PLACES); the gate's book-match holds the page to it
   if (book) line('booking', comps.form === 'close-form' ? bookLine : String(bookLine).replace('the full form at the close', 'the full form in its ' + comps.form + ' section (the dealt form composition)'));
   if (action === 'trial') line('destination','Use a link button to the app. With no address use https://app.brand.example/signup and data-needs="sign-up address". List it first under Client must supply.');
@@ -1844,6 +1888,10 @@ if (cmd === 'deal') {
     (setupStep ? ' Without them, link the setup section as Quickstart in both.'
       : consumerApp ? ' Without them, the route is the download or store link (a reserved address with data-needs while it is missing), never a Quickstart.'
       : ' Without them, link the sections the page has; a Quickstart only for a setup step.') : ''));
+  // an install the brief names in one line without writing the line (r17 Tracewell: "one line to install" beside
+  // "show an install command only when supplied"; the builder assumed a docker line)
+  const installNamed = /\b(?:one|a single|1)[- ](?:line|liner|command)\b[^.]{0,40}\b(?:install|set ?up|start|run)|\b(?:install\w*|set ?up|starts?|runs?)\b[^.]{0,40}\b(?:one|a single|1)[- ](?:line|liner|command)\b/i.test(briefWords) && !briefCommand(briefWords);
+  if (installNamed) line('install', 'the brief names an install in one line and does not write the line: show one placeholder command in the copyable box, marked data-assumed on its element (the product name and a plain verb, such as "<name> install"; no registry, image or flag the brief does not give), and list "the install command" first under Client must supply. Everywhere else an install command is shown only when the brief supplies it.');
   line('close', closeTaken ? 'none: ' + closeTaken + ' is the close. Keep only the footer links row.' : close + (close === 'close-form' ? ' (the full form in the last section of main, starter.html close-form template)' : ': ' + (CLOSE_RECIPE[close] || (PART_DECK.find(e => e.id === close)?.summary || '').replace(/\.$/, '')) + partDemo(close) + ', in the last section of main (use only if the final section has no form or booking panel)' + (closeRow >= 0 ? '; section ' + (closeRow + 1) + ' is this close' : '') + (closeWhy ? ' (dealt for the close row: ' + closeWhy + ')' : '')));
   // the class the checks read (footer--visit, --dark, --statement; footer-columns is the plain footer) (r8: not said)
   // footer-statement is the lit ground of the close, never a second statement in the footer: the closing section carries
@@ -1869,7 +1917,7 @@ if (cmd === 'deal') {
   line('reveals', reveals === 'rise' ? 'rise · the sections that carry a beat reveal as they enter, about a third to a half and two at least (the gate WARNs one entrance on more than 70% of the sections); the others sit still or carry a scroll detail: ' + (headingReveal ? 'data-reveal="heading" on its h2 (it arrives as the headings line says)' : 'data-reveal="lines" on its h2 (the lines rise from a mask)') + ', "stagger" on a list or grid and "up" on a block (the content follows 60 to 90ms apart), "up" or "stagger" on a picture or product window too (it takes the reveal size line); 600 to 900ms on the page\'s curve (a picture\'s larger reveal 1000ms), travel 16px for text, what arrives together at most 240ms apart, never a bounce; no reveal inside a block that itself reveals, none on an element that carries a data-scroll. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
     : reveals === 'fade' ? 'fade · mark one section content block data-reveal="fade".' : 'none');
   // the library deal: section patterns on their rows and motion moves, each with its blueprint
-  line('library', 'dealt from the studied sites (references/library.md). Build each pattern on its row with data-pattern="<id>" on the <section>: take its structure and numbers, never a site\'s words. To swap one, write "Pattern: <dealt id> -> <other id> | <why>" in .taste-skill/copy.md and build that one: another library pattern (node ' + ref + '/scripts/library.mjs search finds one) or a finished kit section of a form the row takes (' + ref + '/assets/sections/manifest.json); a dealt pattern neither built nor swapped FAILs pattern-missing at the gate.');
+  line('library', 'dealt from the studied sites (references/library.md). Patterns stand only on the practical rows of the scenes line (and on a quiet row when the pattern is a small spread); every other row is a scene built from the scene layer, with no pattern. Build each pattern on its row with data-pattern="<id>" on the <section>: take its structure and numbers, never a site\'s words. To swap one, write "Pattern: <dealt id> -> <other id> | <why>" in .taste-skill/copy.md and build that one: another library pattern (node ' + ref + '/scripts/library.mjs search finds one) or a finished kit section of a form the row takes (' + ref + '/assets/sections/manifest.json); a dealt pattern neither built nor swapped FAILs pattern-missing at the gate.');
   const formName = f => String(f || '').replace(/-/g, ' ');
   const kitEntry = id => kitSections.find(m => m && m.id === id);
   const blue = (id, kit) => { if (kit) { const m = kitEntry(id) || {}; console.log(pad + 'kit: ' + ref + '/' + kit + ': the finished section; copy it and put your content in' + (m.summary ? ' (' + m.summary + ')' : '') + (m.motion?.length ? '; it moves: ' + m.motion.join(', ') : '')); }
@@ -1885,7 +1933,10 @@ if (cmd === 'deal') {
     : plan.align !== 'left' ? 'heading on the left: this pattern\'s own alignment wins inside its section, whatever the align line says.' : '';
   library.sections.forEach((s, i) => { line('pattern ' + (i + 1), s.id + ' on ' + s.row + ': ' + s.why); if (alignNote(s)) console.log(pad + alignNote(s));
     if (s.onPage) console.log(pad + 'ground: build it on the page ground, without its own ' + s.onPage + ' class: that would be a fourth flat ground on this quiet page (the page, one tint and one dark at most).');
+    if (sceneRole[s.row] === 'quiet') console.log(pad + 'on a quiet scene: set it as a small spread of plain lines (names and prices or questions in rows, one sentence with its figures), no boxed panels and no cards; under 25 words of running text.');
     blue(s.id, s.kit); });
+  const noPattern = scenes.slice(1).filter(s => s.role && !library.sections.some(x => x.row === s.id) && !['practical'].includes(s.role));
+  if (noPattern.length) line('no pattern', noPattern.map(s => s.id + ' (' + s.role + ')').join(', ') + ': no library pattern. Build each as its scene role says, from the scene layer (' + ref + '/assets/scene/scene.css and scene.js, ' + ref + '/references/scene.md) and the exemplars (' + ref + '/assets/exemplars): one dominant thing a screen, the heading at its dealt size, never a small h2 in .wrap over a block of boxed content. A kit section there only as a swap you can defend ("Pattern:" line), rebuilt to the role of the scene.');
   // one hero to build, the dealt one: no alternative hero is printed beside it (deal-1 item 2: the builder took its
   // favourite whenever one was offered). A kept plan from before keeps its options in plan.json, unprinted.
   const groundName = g => ({ 'ground-surface': 'tint', 'ground-inverse': 'dark', 'ground-brand': 'brand' })[g] || g;

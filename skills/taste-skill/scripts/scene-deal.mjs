@@ -106,9 +106,13 @@ export function dealScenes(rows = [], big = {}, o = {}) {
   locked[0] = true;
   const bigAt = rows.findIndex((r) => r.id === big.row);
   if (bigAt > 0) { role[bigAt] = big.role; locked[bigAt] = true; }
+  // the close's layout and its scene role agree (fix-36 item 4; r17 Tracewell: the close dealt split with a close
+  // layout that has no picture): a close without a picture slot is a quiet scene, its large line and the button
+  const closeAt = o.closePlain && n > 2 && bigAt !== n - 1 && !rows[n - 1].form ? n - 1 : -1;
+  if (closeAt > 0) { role[closeAt] = 'quiet'; locked[closeAt] = true; }
   // practical: two at most and near the end (the last three rows), the form and the prices first; prices or hours earlier
   // on the page are set as plain lines beside a picture (a split) or in a quiet spread
-  const prac = rows.map((r, i) => ({ r, i })).filter(({ r, i }) => i > 0 && !locked[i] && i >= Math.max(1, n - 3) && (PRACTICAL.test(r.family || '') || r.form)).sort((a, b) => PRACTICAL_RANK(b.r, b.i, n) - PRACTICAL_RANK(a.r, a.i, n));
+  const prac = rows.map((r, i) => ({ r, i })).filter(({ r, i }) => i > 0 && !locked[i] && i >= Math.max(1, n - 3 - (closeAt > 0 ? 1 : 0)) && (PRACTICAL.test(r.family || '') || r.form)).sort((a, b) => PRACTICAL_RANK(b.r, b.i, n) - PRACTICAL_RANK(a.r, a.i, n));
   const kept = [];
   for (const p of prac) { if (kept.length >= 2) break; if (kept.some((k) => Math.abs(k - p.i) === 1)) continue; kept.push(p.i); role[p.i] = 'practical'; locked[p.i] = true; }
   // the subject scenes: three after the hero (the big piece counts, wherever it stands)
@@ -177,6 +181,11 @@ export function dealScenes(rows = [], big = {}, o = {}) {
   return rows.map((r, i) => ({ id: r.id, role: role[i], heading: heading[i] }));
 }
 
+// a library pattern stands only where a module belongs: on a practical row, and on a quiet row when its form is a
+// small spread (a statement, a quote, figures in a sentence, a list of prices or questions set as plain lines)
+export const QUIET_FORMS = /^(?:statement|editorial-statement|quote|testimonial|figures|faq|menu-offer|pricing|hours|logos|logo-row)$/;
+export const patternFits = (role, form) => role === 'practical' || (role === 'quiet' && QUIET_FORMS.test(String(form || '')));
+
 // what the deal holds, for the tests and the plan's own check
 export function sceneFacts(scenes, big = {}) {
   const after = scenes.slice(1), SUBJECT = new Set(['bleed', 'object', 'screen']);
@@ -189,6 +198,41 @@ export function sceneFacts(scenes, big = {}) {
     statements: scenes.filter((s) => s.heading === 'statement').length,
     practicalEarly: scenes.filter((s, i) => s.role === 'practical' && i < scenes.length - 3).length,
   };
+}
+
+/* the ground of every scene, as values the page can paint (fix-36 item 3; r17 Fieldnote: data-ground="sage", a light
+   lit ground, on a dark palette; Osteria: a grounds-kit surface name on a scene). Only the page's own palette tokens:
+   --p-bg (the page), --p-surface (its tint), --p-inv-bg (the palette's opposite: dark on a light page, light on a
+   dark one) and, on a page dealt a brand ground, --p-accent. Three a page, four with the brand ground: the opposite
+   ground stands once, under the turn or the big piece (else under the first subject scene past the first third),
+   the tint under the display lines and every other split, the page everywhere else.
+   o: turnRow, brand (the grounds line dealt a brand ground) */
+export function sceneGrounds(scenes = [], big = {}, o = {}) {
+  const n = scenes.length, SUBJECT = new Set(['bleed', 'object', 'screen']);
+  const g = new Array(n).fill('--p-bg');
+  const subject = scenes.map((s, i) => i).filter((i) => i > 0 && SUBJECT.has(scenes[i].role));
+  const at = (id) => scenes.findIndex((s, i) => i > 0 && s.id === id && SUBJECT.has(s.role));
+  let turn = at(o.turnRow); if (turn < 0) turn = at(big.row); if (turn < 0) turn = subject.find((i) => i >= n / 3 && i < n - 1) ?? subject.find((i) => i < n - 1) ?? subject[0] ?? -1;
+  if (turn > 0) g[turn] = '--p-inv-bg';
+  let tint = false;
+  for (let i = 1; i < n; i++) {
+    if (i === turn) continue;
+    const r = scenes[i].role;
+    if (r === 'display') g[i] = '--p-surface';
+    else if (r === 'split') { g[i] = tint ? '--p-bg' : '--p-surface'; tint = !tint; }
+    if (g[i] === '--p-surface' && g[i - 1] === '--p-surface') g[i] = '--p-bg';
+  }
+  if (o.brand) { const d = scenes.findIndex((s, i) => i > 0 && i !== turn && s.role === 'display'); if (d > 0) g[d] = '--p-accent'; }
+  if (turn < 0 && !g.includes('--p-surface') && n > 2) g[Math.floor(n / 2)] = '--p-surface';
+  return g;
+}
+export function groundLines(scenes, o = {}) {
+  const hex = o.hex || {}, used = [...new Set(scenes.map((s) => s.ground).filter(Boolean))];
+  const NAME = { '--p-bg': 'the page', '--p-surface': 'its tint', '--p-inv-bg': 'the palette’s opposite ground, ' + (o.dark ? 'light on this dark page' : 'dark on this light page'), '--p-accent': 'the brand colour' };
+  return [
+    'grounds: ' + scenes.map((s) => s.id + ' ' + s.ground).join(' · '),
+    'data-ground="<token>" on each scene, as dealt (assets/scene/scene.js mixes the page ground between neighbours): ' + used.map((t) => t + (hex[t] ? ' ' + hex[t] : '') + ' (' + NAME[t] + ')').join(', ') + '. ' + used.length + ' grounds, all of this ' + (o.dark ? 'dark' : 'light') + ' palette; a hex only when it is a mix of these tokens. Never a ground name from another system on a scene: not the lit grounds of <html> (sand, sage, sky), not a grounds-kit surface (limewash, window, leaves: that name belongs on the .ground element ground.mjs makes, inside the scene). Leave data-tone off so the ink follows; a practical scene keeps the page ground with data-own-ground. These are the grounds line’s kinds written for scenes; where the two differ, the scenes win.',
+  ];
 }
 
 export function sceneLines(scenes) {

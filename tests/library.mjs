@@ -202,11 +202,16 @@ fs.writeFileSync(path.join(dir, '.taste-skill/sections.txt'), ['Hero | family sp
 const plan = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'place', '--trade', 'bakery', '--carry', 'photos,list', '--seed', 'lib-plan', '--no-recent'], { cwd: dir, encoding: 'utf8', windowsHide: true, timeout: 60000 });
 assert.equal(plan.status, 0, plan.stderr);
 const p = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill/plan.json'), 'utf8'));
-assert.ok(p.patterns && p.patterns.sections.length >= 3 && p.patterns.heroes.length === 0 && p.patterns.motion.length >= 3, 'plan.json patterns: ' + JSON.stringify(p.patterns));
+// (fix-36: patterns stand only on practical rows and on quiet rows as a small spread; the other rows are scenes)
+{ const roleOf = Object.fromEntries((p.scenes || []).map((s) => [s.id, s.role])), fits = (r, f) => r === 'practical' || (r === 'quiet' && /^(?:statement|editorial-statement|quote|testimonial|figures|faq|menu-offer|pricing|hours|logos|logo-row)$/.test(f));
+  for (const s of p.patterns.sections) assert.ok((p.moment?.kind === 'kit' && p.moment.row === s.row) || fits(roleOf[s.row], s.form), 'pattern ' + s.id + ' on the ' + roleOf[s.row] + ' row ' + s.row);
+  assert.ok(/^  no pattern +.*no library pattern/m.test(plan.stdout), 'the PLAN names the rows built from the scene layer'); }
+assert.ok(p.patterns && p.patterns.sections.length <= 6 && p.patterns.heroes.length === 0 && p.patterns.motion.length >= 3, 'plan.json patterns: ' + JSON.stringify(p.patterns));
 assert.ok(p.patterns.sections.every(s => ['Bakes', 'Room', 'Baker', 'Week', 'Visit'].includes(s.row)), 'a pattern off the content rows: ' + JSON.stringify(p.patterns.sections));
 const out = plan.stdout.slice(plan.stdout.indexOf('==== PLAN'));
 for (const s of p.patterns.sections) assert.ok(out.includes(s.id + ' on ' + s.row + ': '), 'the PLAN does not print ' + s.id);
-assert.ok(/^ {15}recipe: .*two lines at most/m.test(out), 'the PLAN prints no recipe lines');
+if (p.patterns.sections.some(s => !s.kit)) assert.ok(/^ {15}recipe: .*two lines at most/m.test(out), 'the PLAN prints no recipe lines');
+assert.ok(p.patterns.sections.length >= 1, 'no pattern on the practical rows of the bakery page');
 assert.ok(!/^  hero option /m.test(out), 'the PLAN prints a hero alternative beside the dealt hero');
 assert.equal(p.reveals, 'rise'); assert.notEqual(p.entrance, 'still');
 assert.ok(!/^  moment +none/m.test(out) && !/^  reveals +none/m.test(out), 'a quiet page still deals moment none or reveals none');
@@ -941,7 +946,8 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
     assert.equal(m.after, 'inverse', id);
     assert.ok(!/a light section after it/.test(m.never) && /inverse ground/.test(m.needs.words), id + ': its notes and its needs disagree');
   }
-  assert.ok(after >= 2 && other >= 2, `deals with and without an inverse-after scene: ${after}, ${other}`);
+  // (fix-36: the screen in the hero narrows the hero pool, which moves the scene draw: one such deal in 30 is enough)
+  assert.ok(after >= 1 && other >= 2, `deals with and without an inverse-after scene: ${after}, ${other}`);
   fs.rmSync(hb, { recursive: true, force: true });
   ok(`a scene whose column becomes the next ground gets the inverse ground dealt after its row (${after} of 30 Harborline deals, light on the dark page, two grounds with the footer's); other scenes keep the dealt grounds (${other})`);
 }

@@ -2,7 +2,7 @@
 
 Write `shows  <subject> | <source>` on each section line, or `shows  nothing` for a text-only section. Show what a heading describes beside or below it. Use `illustrate` for a drawing or `data-picture` for supplied numbers, and finish both to `craft.md`. Keep text-only sections to one quarter of a quiet plan and picture-free desktop screens to one in four.
 
-Print the answer first. Add a control when changing an input gives a materially different result supported by the brief. If a selector changes only a word, print the options in one line, with their marks when available. Show an install command only when the brief supplies it. One price or one threshold reads as text. Name the billing unit in the heading and print the rate once beside it. Carry a real selection into its form with `data-choice`.
+Print the answer first. Add a control when changing an input gives a materially different result supported by the brief. If a selector changes only a word, print the options in one line, with their marks when available. Show an install command only when the brief supplies it; when the brief names an install in one line without writing the line (the plan's `install` line), show one placeholder command marked `data-assumed` and list it under Client must supply. One price or one threshold reads as text. Name the billing unit in the heading and print the rate once beside it. Carry a real selection into its form with `data-choice`.
 
 ## Product views
 
