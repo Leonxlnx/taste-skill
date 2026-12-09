@@ -13,10 +13,10 @@
     --font-display: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; --font-text: 'Helvetica Neue', Arial, sans-serif;
     --display-weight: 500; --pad: clamp(20px, 4vw, 64px);
   }
-  /* The spine: one bowl pinned for five screens of travel and a sixth for the next section to slide over it. Six
-     beats; each caption's window is the rest of its view (the piece's default views), on the side the bowl leaves
-     free (the piece's shift moves the bowl right, so the words stand left). */
-  .spine { --three-track: 600svh; --three-caption-width: min(26rem, 34vw); }
+  /* The spine: one bowl pinned for six screens of travel and a seventh for the next section to slide over it. Eight
+     beats (the piece's default order, finished-first, with three glazes: the keys are on the host as data-three-keys);
+     each caption's window is the rest of its view, on the side the bowl leaves free (shift moves the bowl right). */
+  .spine { --three-track: 700svh; --three-caption-width: min(26rem, 34vw); }
   .spine .bar { position: absolute; inset: 0 0 auto 0; }
   .spine .three { position: absolute; inset: 0; }
   .beat h1, .beat h2 { margin: 0; font: var(--display-weight) clamp(40px, 5.2vw, 88px)/0.98 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
@@ -36,36 +36,46 @@
     <div class="three-stage">
       <header class="bar"><b>Halde</b><a href="#studio">The studio</a><a class="btn" href="#order">Order</a></header>
       <div class="three" data-three="thrown-piece" data-three-poster="poster.webp" data-three-opts='{"shape":"bowl","glazes":["white","celadon","tenmoku"],"shift":0.17}'></div>
-      <div class="beat" data-three-caption="0 0.1">
-        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-1.webp"><img class="three-still" src="stills/beat-1.webp" width="1440" height="900" alt="A lump of wet clay centred on the wheel"></picture>
+      <div class="beat" data-three-caption="0 0.07">
+        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-1.webp"><img class="three-still" src="stills/beat-1.webp" width="1440" height="900" alt="A bowl in speckled white glaze"></picture>
         <h1>Bowls from one wheel</h1>
         <p>Thrown, dipped and fired in a small studio by the river.</p>
         <a class="btn" href="#order">See this week's bowls</a>
       </div>
-      <div class="beat" data-three-caption="0.13 0.2">
-        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-2.webp"><img class="three-still" src="stills/beat-2.webp" width="1440" height="900" loading="lazy" alt="The bowl thrown, still wet on the wheel"></picture>
+      <div class="beat" data-three-caption="0.08 0.15">
+        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-2.webp"><img class="three-still" src="stills/beat-2.webp" width="1440" height="900" loading="lazy" alt="The bowl half pulled, wet on the wheel"></picture>
+        <h2>Made on the wheel</h2>
+        <p>Each bowl starts as a kilo of clay, centred by hand.</p>
+      </div>
+      <div class="beat" data-three-caption="0.19 0.26">
+        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-3.webp"><img class="three-still" src="stills/beat-3.webp" width="1440" height="900" loading="lazy" alt="The bowl thrown, still wet on the bat"></picture>
         <h2>Pulled in three passes</h2>
         <p>The rings inside are the fingers' last pull. We leave them.</p>
       </div>
-      <div class="beat" data-three-caption="0.27 0.34">
-        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-3.webp"><img class="three-still" src="stills/beat-3.webp" width="1440" height="900" loading="lazy" alt="The fired bowl in raw speckled stoneware"></picture>
+      <div class="beat" data-three-caption="0.3 0.37">
+        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-4.webp"><img class="three-still" src="stills/beat-4.webp" width="1440" height="900" loading="lazy" alt="The fired bowl in raw speckled stoneware"></picture>
         <h2>Speckled stoneware</h2>
         <p>The iron in the clay comes up through every glaze.</p>
       </div>
       <div class="beat" data-three-caption="0.41 0.48">
-        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-4.webp"><img class="three-still" src="stills/beat-4.webp" width="1440" height="900" loading="lazy" alt="The bowl dipped in a white glaze, the foot left raw"></picture>
+        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-5.webp"><img class="three-still" src="stills/beat-5.webp" width="1440" height="900" loading="lazy" alt="The bowl dipped in a white glaze, the foot left raw"></picture>
         <h2>Dipped once, by hand</h2>
         <p>The foot stays bare, so you can feel the clay.</p>
       </div>
-      <div class="beat" data-three-caption="0.55 0.62">
-        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-5.webp"><img class="three-still" src="stills/beat-5.webp" width="1440" height="900" loading="lazy" alt="The bowl in celadon green"></picture>
+      <div class="beat" data-three-caption="0.52 0.59">
+        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-6.webp"><img class="three-still" src="stills/beat-6.webp" width="1440" height="900" loading="lazy" alt="The bowl in celadon green"></picture>
         <h2>Celadon</h2>
         <p>Green where it pools, pale where it breaks over the rim.</p>
       </div>
-      <div class="beat" id="order" data-three-caption="0.69 0.8">
-        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-6.webp"><img class="three-still" src="stills/beat-6.webp" width="1440" height="900" loading="lazy" alt="The bowl in tenmoku, black and rust brown"></picture>
+      <div class="beat" data-three-caption="0.63 0.7">
+        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-7.webp"><img class="three-still" src="stills/beat-7.webp" width="1440" height="900" loading="lazy" alt="The bowl in tenmoku, black and rust brown"></picture>
         <h2>Tenmoku</h2>
-        <p>Black in the well, rust on the rim. 16 cm, 48 euros.</p>
+        <p>Black in the well, rust where it runs thin.</p>
+      </div>
+      <div class="beat" id="order" data-three-caption="0.74 0.8">
+        <picture><source media="(max-width: 700px)" srcset="stills/beat-portrait-8.webp"><img class="three-still" src="stills/beat-8.webp" width="1440" height="900" loading="lazy" alt="The bowl in speckled white again"></picture>
+        <h2>Three glazes, one bowl</h2>
+        <p>16 cm across, 48 euros, sent in a week.</p>
         <a class="btn" href="#order">Order a bowl</a>
       </div>
     </div>

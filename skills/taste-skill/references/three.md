@@ -101,12 +101,16 @@ numbers in each header). No shadow maps, no post passes.
 Without the maker's photographs a pottery brief has no right photograph: free archives hold museum antiques. A thrown vessel is a lathe profile, and its story (thrown, dipped, glazed) is a held stage, so
 the vessel in code is the page's main picture: `data-big="thrown-piece"`, `data-scene="object"`.
 
-- Markup as in `assets/three/thrown-piece/demo.html`: a track of about 600svh, one caption per beat, stills and a poster
-  from `three-poster.mjs --beats 0,0.16,0.3,0.44,0.58,0.72 --portrait 390x440 --opts '{"centre":true}'`.
+- Markup as in `assets/three/thrown-piece/demo.html`: a track of about 700svh, one caption per beat, stills and a poster
+  from `three-poster.mjs --beats <data-three-keys> --portrait 390x440 --opts '{"centre":true}'`.
 - Options: `shape` (bowl, plate, cup, vase, or `points` as a profile in cm), `glazes` (two to four: white, celadon,
-  amber, tenmoku, black, or palette colours), `clay` (buff, white, red), `shift`, `views`. The default beats: the lump
-  rises into the form on a turning wheel, the wheel goes, the raw speckled clay, the glaze climbs from the wax line to
-  the rim, then each next glaze climbs over the last. Leave the last fifth for the slide-over.
+  green, blue, amber, tenmoku, rust, black, palette colours, or the plan's `{ name, hex }` entries, each keeping its
+  preset's pooling and gloss in the plan's colour), `clay` (buff, white, red), `shift`, `views`, `order`. From the
+  plan, paste `{"shape": big.form, "glazes": big.glazes}` into `data-three-opts` as it is.
+- `order: 'finished-first'` (default): the hero is the finished piece in the first glaze, a product shot; then the
+  throw as a flashback (wet clay half pulled on the bat), the raw speckled clay, the dip (the glaze climbs from the wax
+  line to the rim), each other glaze, and the first glaze again, so the close calls back. `'throw-first'` starts on
+  the wet clay. The keys land on the host as `data-three-keys`; use them for caption windows and `--beats`.
 - Ground: a pale ground takes the runtime's stage; the colour idea's glaze-coloured grounds (`data-ground`) work too,
   the canvas stays clear over them. Keep a glazed piece off a ground of its own glaze.
 - A custom piece builds on `kit.vessel(ctx, opts)` (`set({ throw, wet, dip, glaze, next, mix, sun })`) and
