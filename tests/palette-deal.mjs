@@ -39,6 +39,8 @@ const TRADES = [
   ['service', 'agency', 'Website for Loud Hands, a brand design agency.', false],
   ['product', 'consumer-product', 'Website for Halde, stoneware plates and bowls.', false],
 ];
+// the family each brief's palettes must fit (fix-38 item 2; Halde's stoneware is handmade goods)
+const FAMILY = { restaurant: 'food', hotel: 'places', bakery: 'food', architecture: 'creative', law: 'professional', clinic: 'care', agency: 'creative', 'consumer-product': 'handmade' };
 const tmp = process.env.TASTE_SKILL_TMP || os.tmpdir();
 fs.mkdirSync(tmp, { recursive: true });
 const dir = fs.mkdtempSync(path.join(tmp, 'palette-deal-'));
@@ -51,10 +53,21 @@ try {
     const p = palettes.find((x) => x.id === id);
     assert(p, 'no palette printed for ' + trade + ':\n' + out.slice(0, 400));
     seen[trade] = [...(seen[trade] || []), id];
+    const fam = FAMILY[trade] || '';
+    if (fam && !(p.fits || []).includes(fam)) bad.push(trade + ': ' + id + ' does not fit ' + fam + ' (fits ' + (p.fits || []).join(', ') + ')');
     if (beige(p)) bad.push(trade + ': ' + id + ' reads beige');
     if (calm && loud(p.accent)) bad.push(trade + ': ' + id + ' has a loud accent ' + p.accent + ' on a calm trade');
   }
 } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 assert.deepEqual(bad, [], 'palettes the deal must not hand:\n' + bad.join('\n'));
 ok('40 deals over eight trades: no beige ground, no loud accent on a calm trade\n    ' + Object.entries(seen).map(([k, v]) => k + ': ' + [...new Set(v)].join(', ')).join('\n    '));
+// the colour idea by trade: no whole screen in a colour the trade does not wear (fix-38 item 2)
+const sd = await import(pathToFileURL(path.join(skill, 'scripts', 'scene-deal.mjs')).href);
+assert(!sd.blockSuits('handmade', '#cf0a9f') && !sd.blockSuits('food', '#08809f') && !sd.blockSuits('handmade', '#0a42d1'), 'magenta, teal and electric blue are no blocks for handmade goods or food');
+assert(sd.blockSuits('handmade', '#a3472b') && sd.blockSuits('food', '#4f6238') && sd.blockSuits('food', '#cd2a0a') && sd.blockSuits('software', '#0a18d1'), 'terracotta, moss and tomato are; software may go electric');
+for (let i = 0; i < 40; i++) for (const [fit, accent] of [['handmade', '#cf0a9f'], ['food', '#08809f'], ['food', '#0a42d1']]) {
+  const c = sd.dealColour({ page: i % 2 ? 'place' : 'product', brief: 'x', seed: 'c' + i, fit, palette: { bg: '#fdfdfd', accent, tags: ['two-tone'] } });
+  assert.notEqual(c.id, 'colour-blocks', fit + ' with ' + accent + ' was dealt colour blocks (seed c' + i + ')');
+}
+ok('colour blocks only in a colour the trade wears: never magenta, teal or electric blue for handmade goods or food (120 deals)');
 console.log('palette-deal: all checks passed');

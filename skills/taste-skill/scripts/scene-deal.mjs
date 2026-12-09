@@ -217,11 +217,23 @@ export function sceneFacts(scenes, big = {}) {
      day-passes      the grounds move from light to dark with the story
      one-field       the whole page on one strong colour (a palette whose own ground is one)
      ink-and-paper   near-black and paper in whole screens, the one bright accent used large
-   o: page, brief, seed, big (dealBig's), palette { bg, accent, tags } (hex values; none for an art palette) */
+   o: page, brief, seed, big (dealBig's), fit (the trade family, start.mjs tradeFit), palette { bg, accent, tags } (hex values; none for an art palette) */
 export const COLOUR_IDEAS = ['colour-blocks', 'dark-stage', 'day-passes', 'one-field', 'ink-and-paper'];
 // white, cream, pale grey: light and nearly without colour (OKLCH lightness over 0.8, chroma under 0.045)
 export const isPale = (hex) => { try { return color.lab(hex)[0] > 0.8 && color.chroma(hex) < 0.045; } catch { return true; } };
 const DAY = /\b(?:mornings?|afternoons?|evenings?|nights?|dusk|dawn|sunset|sunrise|all day|working day|day pass|open (?:daily|late)|until late|from \d{1,2}(?::\d\d)?|\d{1,2} to \d{1,2})\b/i;
+// a colour that may fill whole screens for a trade family (o.fit, as library/palettes.json "fits" names it): handmade
+// goods and food wear earths (clay, ochre, terracotta, walnut, oxblood, olive; the reds for food), deep greens and deep
+// blues, never a cool grey, a neon or a magenta; software, games and the rest may go electric
+export function blockSuits(fit, hex) {
+  if (!['food', 'handmade'].includes(fit)) return true;
+  let L, C, h; try { [L, C, h] = color.lch(hex); } catch { return true; }
+  if (C < 0.04) return false;                                             // a grey block is no colour idea for a warm trade
+  if (h >= 20 && h <= 110) return C <= 0.15 || (fit === 'food' && h <= 45 && L <= 0.62);   // earths (no bright yellow); tomato and red for food
+  if (h > 110 && h <= 185) return L <= 0.55 && C <= 0.15;                 // olive, moss, pine, bottle green
+  if (h >= 215 && h <= 275) return L <= 0.42 && C <= 0.18;                // deep blue, never electric
+  return false;
+}
 export function dealColour(o = {}) {
   const page = String(o.page || ''), pal = o.palette || {}, tags = pal.tags || [], rand = rng((o.seed ?? 1) + ':colour');
   const has = !!pal.bg, dark = has && color.isDark(pal.bg), day = DAY.test(String(o.brief || ''));
@@ -240,6 +252,9 @@ export function dealColour(o = {}) {
   if (has) {
     const ac = chroma(pal.accent);
     if (w['colour-blocks']) w['colour-blocks'] *= ac < 0.06 || isPale(pal.accent) ? 0 : tags.some((t) => ['two-tone', 'flat-loud', 'pastel-fields'].includes(t)) ? 1.5 : 1;
+    // a whole screen in a colour the trade does not wear: none (fix-38 item 2; r18 Halde's magenta, r17 Osteria's teal)
+    if (!blockSuits(o.fit, pal.accent)) delete w['colour-blocks'];
+    if (w['one-field'] && !blockSuits(o.fit, pal.bg)) { delete w['one-field']; if (!Object.keys(w).length) w = { 'ink-and-paper': 1 }; }
     if (w['ink-and-paper']) w['ink-and-paper'] *= ac < 0.1 ? 0.3 : tags.includes('mono-accent') ? 1.5 : 1;
   }
   const list = Object.entries(w).filter(([, n]) => n > 0), tot = list.reduce((n, [, x]) => n + x, 0);

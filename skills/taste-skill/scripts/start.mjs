@@ -163,6 +163,15 @@ const TRADE_NAME = { cafe: 'a cafe', bakery: 'a bakery', restaurant: 'a restaura
   studio: 'a studio', workshop: 'a workshop', wedding: 'a wedding business', retail: 'a shop', law: 'a law firm', clinic: 'a clinic', agency: 'an agency',
   saas: 'a software product', devtool: 'a developer tool', fintech: 'a fintech product', ai: 'an AI product', game: 'a game', hardware: 'hardware',
   'consumer-product': 'a consumer product' };
+// the trade's family, as library/palettes.json "fits" names it (fix-38 item 2): the palette deal draws only from the
+// palettes that fit it. A studio, workshop, shop or product brief that names handmade work (stoneware, the wheel, a
+// kiln, weaving) is handmade goods, whose palettes are earths, clay, olive, stone and deep greens (r18 Halde: sky-sand's
+// magenta took whole screens next to earth glazes)
+const TRADE_FIT = { cafe: 'food', bakery: 'food', restaurant: 'food', hotel: 'places', wellness: 'care', clinic: 'care', gym: 'sport',
+  studio: 'creative', workshop: 'handmade', wedding: 'culture', retail: 'retail', law: 'professional', agency: 'creative', saas: 'software',
+  devtool: 'software', ai: 'software', fintech: 'finance', game: 'games', hardware: 'tech', 'consumer-product': 'retail' };
+const HANDMADE_WORDS = /hand-?made|hand ?thrown|thrown on the wheel|\bwheel-thrown|stoneware|earthenware|porcelain|ceramic|potter|\bkiln|glaze|weav(?:e|er|ing)|woodwork|joiner|furniture maker|leather ?work|blacksmith|letterpress|bookbind|hand-?knit|quilt|hand-?dyed|hand-?poured/i;
+export const tradeFit = (t, brief) => (!t || ['studio', 'workshop', 'consumer-product', 'retail'].includes(t)) && HANDMADE_WORDS.test(String(brief || '')) ? 'handmade' : TRADE_FIT[t] || '';
 const tradeArg = opt('trade');
 let trade = '';
 if (typeof tradeArg === 'string') {
@@ -964,7 +973,11 @@ function dealFrame(h, artPalette = false, heroFace = null) {
     if (!expressive && calmTrade()) { const nl = pals.filter(p => !loudAccent(p.accent)); if (nl.length) pals = nl; }
     // the palettes made for the trade first, away from this folder's last ones and (with TASTE_SKILL_RECENT) the trade's
     // last six in the shared file; topped up from the rest of the kind only when fewer than three are made for it
-    if (!expressive && !placePage) pals = pals.filter(p => !['moss-sand','green-mat-chocolate','warm-paper-walnut','flour-terracotta','limewash-ochre','clay-pine'].includes(p.id));
+    // (the earth palettes stay for food and handmade goods on any kind: a ceramics studio is a product page)
+    const fam = tradeFit(trade, opt('brief'));
+    if (!expressive && !placePage && !['food', 'handmade'].includes(fam)) pals = pals.filter(p => !['moss-sand','green-mat-chocolate','warm-paper-walnut','flour-terracotta','limewash-ochre','clay-pine'].includes(p.id));
+    // only the palettes that fit the trade's family (fits), while any are left (fix-38 item 2)
+    if (fam) { const f = pals.filter(p => (p.fits || []).includes(fam)); if (f.length) pals = f; }
     const shared = recentIds('palettes');
     const avoid = [...shared, ...h.palettes.slice(-12)];
     const fresh = pals.filter(p => !shared.includes(p.id));
@@ -974,7 +987,10 @@ function dealFrame(h, artPalette = false, heroFace = null) {
       const group = pals.filter(p => color.isDark(p.bg) === dark);
       if (group.length >= 3 && (!shared.length || fresh.length >= 3)) pals = group;
     }
-    const fit = trade ? pals.filter(p => (p.trades || []).includes(trade)) : [];
+    // (made for the trade first; fewer than three of those: every palette that fits the trade's family, so one made
+    // palette is not dealt first every time)
+    let fit = trade ? pals.filter(p => (p.trades || []).includes(trade)) : [];
+    if (fam && fit.length < 3) fit = pals.filter(p => (p.trades || []).includes(trade) || (p.fits || []).includes(fam));
     const consumerFields = page === 'software' && temper === 'lively' ? fit.filter(p => p.tags.some(t => ['pastel-fields','flat-loud'].includes(t))) : [];
     const dealt = drawFresh(consumerFields.length ? consumerFields : fit, 3, avoid);
     if (dealt.length < 3) dealt.push(...drawFresh(pals.filter(p => !dealt.includes(p)), 3 - dealt.length, avoid));
@@ -988,7 +1004,7 @@ function dealFrame(h, artPalette = false, heroFace = null) {
       : `PALETTES (take the first; --trade <trade> deals the palettes made for the trade; ignore a "note" about layout):`);
     for (const p of dealt) {
       const tk = tokens(p);
-      const made = !trade ? `made for ${(p.trades || []).join(', ') || 'any trade'}` : (p.trades || []).includes(trade) ? `made for ${trade}` : `from the rest of the ${page} palettes: fewer than three are made for ${trade}`;
+      const made = !trade ? `made for ${(p.trades || []).join(', ') || 'any trade'}` : (p.trades || []).includes(trade) ? `made for ${trade}` : fam && (p.fits || []).includes(fam) ? `fits ${fam === 'handmade' ? 'handmade goods' : fam}` : `from the rest of the ${page} palettes: fewer than three are made for ${trade}`;
       console.log(`  ${p.id.padEnd(26)} ${p.name}  bg ${tk.bg} surface ${tk.surface} ink ${tk.ink} accent ${tk.accent}  [${p.tags.join(', ')}]`);
       console.log(`      ${groundWord(tk.bg)} ground, ${hueWord(tk.accent)} accent; ${made}`);
     }
@@ -1766,7 +1782,7 @@ if (cmd === 'deal') {
   // the colour idea (fix-37 item 1): one a plan, by palette, kind and brief; the scenes take their grounds from it
   const sceneTk = palette.bg ? tokens(palette) : null;
   const sceneHex = sceneTk ? { '--p-bg': sceneTk.bg, '--p-surface': sceneTk.surface, '--p-accent': sceneTk.accent, '--p-inv-bg': sceneTk.invBg, '--p-inv-surface': sceneTk.invSurface } : {};
-  const colourIdea = sd.dealColour({ page, brief: briefWords, seed, big: bigPiece, palette: sceneTk ? { bg: sceneTk.bg, accent: sceneTk.accent, tags: palette.tags || [] } : null });
+  const colourIdea = sd.dealColour({ page, brief: briefWords, seed, big: bigPiece, fit: tradeFit(trade, briefWords), palette: sceneTk ? { bg: sceneTk.bg, accent: sceneTk.accent, tags: palette.tags || [] } : null });
   { const sg = sd.sceneGrounds(scenes, bigPiece, { turnRow: turn.row || '', idea: colourIdea.id, dark: colourIdea.dark }); scenes.forEach((s, i) => { s.ground = sg[i]; }); }
   // library patterns stand only where a module belongs (fix-36 item 1; r17 Fieldnote, Kalkwand, Osteria: a pattern on a
   // bleed, display or split row brought the small h2 in .wrap over boxed content back into the scene): on the practical

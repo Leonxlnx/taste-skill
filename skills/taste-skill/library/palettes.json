@@ -91,8 +91,7 @@
    "food",
    "care",
    "culture",
-   "retail",
-   "handmade"
+   "retail"
   ],
   "bg": "#fdfdfd",
   "surface": "#d7d1cf",
@@ -235,7 +234,7 @@
    "handmade"
   ],
   "bg": "#ffffff",
-  "surface": "#dad8d6",
+  "surface": "#d9d4cc",
   "ink": "#333231",
   "muted": "#4c4c4c",
   "accent": "#6f655a",
@@ -713,7 +712,6 @@
    "hardware"
   ],
   "fits": [
-   "food",
    "retail",
    "creative",
    "tech",
@@ -827,7 +825,6 @@
    "consumer-product"
   ],
   "fits": [
-   "food",
    "retail"
   ],
   "bg": "#fdfdfd",
@@ -992,12 +989,10 @@
    "studio"
   ],
   "fits": [
-   "food",
    "professional",
    "creative",
    "retail",
-   "culture",
-   "handmade"
+   "culture"
   ],
   "bg": "#fcfcfc",
   "surface": "#cecece",
@@ -1895,8 +1890,7 @@
   "fits": [
    "culture",
    "creative",
-   "retail",
-   "handmade"
+   "retail"
   ],
   "bg": "#ffffff",
   "surface": "#b9c6cf",

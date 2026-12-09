@@ -74,6 +74,11 @@ const cool = (hex) => { const [L, C, h] = color.lch(hex); return h >= 180 && h <
 const warmBad = palettes.filter((p) => (p.fits.includes('food') || p.fits.includes('handmade')) && (cool(p.accent) || (color.lch(p.accent)[1] >= 0.2 && !inHue(color.lch(p.accent)[2], [15, 45])))).map((p) => p.id + ' ' + p.accent);
 assert.deepEqual(warmBad, [], 'food or handmade palettes with a cool or loud accent: ' + warmBad.join(', '));
 ok('food and handmade fit no cool or loud accent (a red is the one strong accent food takes)');
+// a restaurant never stands on cool or neutral grey: a food palette's ground or surface carries warmth (r18 Osteria)
+const warmGround = (hex) => { const [L, C, h] = color.lch(hex); return (C >= 0.005 && h >= 30 && h <= 110) || (L < 0.45 && C >= 0.03); };
+const greyFood = palettes.filter((p) => p.fits.includes('food') && !warmGround(p.bg) && !warmGround(p.surface)).map((p) => p.id + ' ' + p.bg + '/' + p.surface);
+assert.deepEqual(greyFood, [], 'food palettes on a grey ground: ' + greyFood.join(', '));
+ok('food palettes stand on a warm ground or surface (or a deep coloured one), never neutral or cool grey');
 
 // the copies: tools/lab-bundle.js is generated (build-lab.mjs), assets/effects/lab.html by effects.mjs gallery
 const bundle = fs.readFileSync(path.join(skill, 'tools', 'lab-bundle.js'), 'utf8');
