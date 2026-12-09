@@ -1,0 +1,77 @@
+#!/usr/bin/env node
+// forty-pass (fix-40 gate items 8 to 10): study-checks.mjs's walk at 1440, with a stand-in for consistency.mjs's tab
+// context in one headless Chrome (server on 5531-5532).
+//   bad:  the largest text 64px (4.4vw), composed scenes with 40px headings (type-event FAIL and WARN); a held stage
+//         whose heading sits half under the fixed nav (stage-cut FAIL); a tall section with one small line (void-screen
+//         WARN); a booking form right after the hero and another at the end (forms-twice WARN twice).
+//   good: a 16vw word in a scene, statements at 6vw, the stage's heading below the nav, one form late: none of them.
+//   TASTE_SKILL_TMP=<dir> node tests/forty-pass.mjs
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
+import { createStaticServer, listenLocal } from '../skills/taste-skill/scripts/lib/serve.mjs';
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SKILL = path.join(ROOT, 'skills', 'taste-skill');
+const { studyMod } = await import(pathToFileURL(path.join(SKILL, 'scripts', 'study-checks.mjs')).href);
+const ok = (m) => console.log('ok - ' + m);
+const tmpBase = process.env.TASTE_SKILL_TMP || os.tmpdir();
+fs.mkdirSync(tmpBase, { recursive: true });
+const dir = fs.mkdtempSync(path.join(tmpBase, 'forty-pass-'));
+const pic = `<img alt="" width="1440" height="900" style="display:block;width:100%;height:100vh;object-fit:cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='900'%3E%3Crect width='100%25' height='100%25' fill='%23506070'/%3E%3C/svg%3E">`;
+const css = `body{margin:0;font:18px/1.5 system-ui;color:#222;background:#f4f1ec} header{position:fixed;top:0;left:0;right:0;height:72px;background:#f4f1ec;z-index:9;display:flex;align-items:center;padding:0 64px}
+  section{position:relative;min-height:100vh;box-sizing:border-box} .pad{padding:140px 80px} h1{margin:0} h2{margin:0 0 16px} .cap{position:absolute;left:80px;bottom:80px;color:#fff;z-index:1}
+  .track{height:300vh;position:relative} .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#222;color:#fff} .stage h2{position:absolute;left:80px}
+  form{display:flex;gap:12px;padding:24px 0} input,button{font:inherit;padding:10px}`;
+const form = (id) => `<form id="${id}" action="#"><label>Date <input name="d"></label><button>Book a table</button></form>`;
+const page = (good) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lume</title><style>${css}</style></head><body><header><a href="#">Lume</a></header><main>
+  <section class="hero pad"><h1 style="font-size:${good ? 120 : 64}px">Pasta made this afternoon</h1><p>Wine bar and pasta kitchen, Tuesday to Saturday from 18:00.</p></section>
+  ${good ? '' : `<section class="pad" data-scene="practical" id="book1"><h2 style="font-size:40px">Book a table</h2>${form('f1')}</section>`}
+  <section data-scene="bleed" id="pasta">${pic}<div class="cap"><h2 style="font-size:${good ? '6vw' : '40px'}">Rolled at four</h2></div></section>
+  <section data-scene="display" id="word" class="pad"><p style="font-size:${good ? '16vw' : '40px'};margin:0;line-height:1">${good ? '18:00' : 'From six'}</p></section>
+  <div class="track" data-ar-track id="room"><div class="stage"><h2 style="top:${good ? 120 : 40}px;font-size:${good ? '6vw' : '48px'}">The room at night</h2></div></div>
+  <section data-scene="quiet" id="quiet" style="min-height:${good ? 100 : 220}vh" class="pad"><p style="margin-top:${good ? 0 : 60}vh">${good ? '<span style="font-size:7vw;display:block;line-height:1">Fourteen seats</span>' : ''}A small line.</p>${good ? pic : ''}</section>
+  <section class="pad" data-scene="practical" id="book"><h2>Book</h2>${form('f2')}</section>
+</main></body></html>`;
+fs.writeFileSync(path.join(dir, 'bad.html'), page(false));
+fs.writeFileSync(path.join(dir, 'good.html'), page(true));
+const server = createStaticServer(dir, { page: path.join(dir, 'bad.html') });
+const port = await listenLocal(server, 5531, 5532);
+const chrome = startChrome({ base: path.join(dir, 'chrome'), args: ['--hide-scrollbars', ...CPU_GL, '--window-size=1440,900'] });
+let failed = null;
+try {
+  await chrome.ready;
+  const openTab = async ({ width = 1440, height = 900, mobile = false } = {}) => {
+    const { targetId } = await chrome.call('Target.createTarget', { url: 'about:blank' });
+    const { sessionId } = await chrome.call('Target.attachToTarget', { targetId, flatten: true });
+    const S = (m, p, t = 90000) => chrome.call(m, p, sessionId, t);
+    await S('Page.enable'); await S('Runtime.enable');
+    await S('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+    return {
+      async goto(url) { await S('Page.navigate', { url }); for (let i = 0; i < 100; i++) { const r = await S('Runtime.evaluate', { expression: 'document.readyState', returnByValue: true }); if (r.result.value === 'complete') break; await new Promise((x) => setTimeout(x, 100)); } },
+      async eval(expression, t = 90000) { const r = await S('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, t); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; },
+      async close() { await chrome.call('Target.closeTarget', { targetId }); },
+    };
+  };
+  const errors = [];
+  const FORTY = ['type-event', 'stage-cut', 'void-screen', 'forms-twice'];
+  const run = async (file) => (await studyMod.run({ url: `http://127.0.0.1:${port}/${file}`, pageFile: path.join(dir, file), type: 'place', first: true, openTab, waitReady: async () => {}, safe: async (n, fn) => { try { return await fn(); } catch (e) { errors.push(n + ': ' + e.message); return null; } } })).filter((f) => FORTY.includes(f.check));
+  const B = await run('bad.html');
+  assert.deepEqual(errors, [], 'the study block ran: ' + errors.join(' | '));
+  const has = (c, sev, re) => B.some((f) => f.check === c && f.sev === sev && (!re || re.test(f.msg)));
+  assert(has('type-event', 'FAIL', /reaches 9vw.*64px/), 'no text at 9vw FAILs, naming the largest: ' + JSON.stringify(B));
+  assert(has('type-event', 'WARN'), 'small headings in the composed scenes WARN: ' + JSON.stringify(B));
+  assert(has('stage-cut', 'FAIL', /The room at night.*under the nav/), 'the held stage heading under the nav FAILs: ' + JSON.stringify(B));
+  assert(has('void-screen', 'WARN'), 'the tall section with one small line WARNs void-screen: ' + JSON.stringify(B));
+  assert(has('forms-twice', 'WARN', /2 forms/) && has('forms-twice', 'WARN', /practical scene starts/), 'two forms, one right after the hero, WARN twice: ' + JSON.stringify(B));
+  ok('bad: ' + B.map((f) => `${f.sev} ${f.check}`).join(', '));
+  const G = await run('good.html');
+  assert.deepEqual(G.map((f) => `${f.sev} ${f.check}: ${f.msg}`), [], 'the good page passes the walk');
+  ok('good: a 16vw figure, statements at 6vw, the stage heading below the nav, one form late: nothing told');
+} catch (e) { failed = e; }
+finally { try { await chrome.close(); } catch {} server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
+if (failed) { console.error('not ok - ' + (failed.stack || failed.message)); process.exit(1); }
+console.log('forty-pass: all passed');

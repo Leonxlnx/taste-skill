@@ -191,6 +191,84 @@ export function studyLib(grounds, typeIdea = false) {
       scrollTo(0, 0);
       return { sections: secs.length, rows };
     },
+    // fix-40 items 8 to 10, one walk at 1440: the largest text of the page (type-event), the composed scenes' largest
+    // heading, headings cut by the top edge or the nav inside a held stage at every half screen, void screens (pictures,
+    // canvases and text under 15% of the screen and no text at 4.5vw), and the forms and practical scenes
+    async fortyPass(kind) {
+      const W = innerWidth, H = innerHeight, vw = (px) => +(px / W * 100).toFixed(1);
+      const COMPOSED = '[data-scene]:not([data-scene="practical"]), [data-big], [data-ar-track], [data-signature]';
+      const GHOST = '[aria-hidden="true"], [data-part="footer-ghost-name"], .sr-only, .visually-hidden';
+      const own = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && /[\p{L}\p{N}]/u.test(n.nodeValue));
+      const visible = (el) => !el.checkVisibility || el.checkVisibility({ visibilityProperty: true });
+      // the size of each text: its font size, or a drawn word's (an svg with role="img" and a name in a heading or a
+      // wordmark: its height over 0.72)
+      const texts = [];
+      for (const el of document.body.querySelectorAll('*')) {
+        if (el.closest(GHOST + ', script, style, template, noscript')) continue;
+        if (el instanceof SVGElement) {
+          if (el.localName !== 'svg' || el.getAttribute('role') !== 'img' || !el.getAttribute('aria-label') || !el.closest('h1, h2, h3, .tt-wordmark, [data-wordmark], .hero__wm')) continue;
+          const r = el.getBoundingClientRect(); if (r.width < 8 || !visible(el)) continue;
+          texts.push({ el, size: r.height / 0.72, text: el.getAttribute('aria-label').slice(0, 40) }); continue;
+        }
+        if (!own(el) || !visible(el)) continue;
+        const r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4) continue;
+        texts.push({ el, size: parseFloat(getComputedStyle(el).fontSize) || 0, text: (el.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 40) });
+      }
+      const top1 = texts.reduce((a, t) => (t.size > (a ? a.size : 0) ? t : a), null);
+      const secs = this.sections();
+      const hero = document.querySelector('main .hero, main [class*="hero"]');
+      const heroSec = hero ? secs.find((s) => s.contains(hero) || hero.contains(s)) : secs[0];
+      const after = secs.slice(secs.indexOf(heroSec) + 1);
+      const scenes = after.filter((s) => s.matches(COMPOSED) || s.closest(COMPOSED) || s.querySelector('[data-big], [data-signature]')).map((s) => {
+        const big = texts.filter((t) => s.contains(t.el) && t.el.closest('h1, h2, h3, .h-display, .h-statement, [class*="display"], [class*="statement"], strong, b, span, p, div, figure') ).reduce((m, t) => Math.max(m, t.size), 0);
+        return { sel: sel(s), vw: vw(big) };
+      });
+      // forms and booking widgets outside the nav; the practical scenes and where they start
+      const forms = [...document.querySelectorAll('form, .hero-book, [data-book]')].filter((f) => visible(f) && !f.closest('nav, [role="navigation"], body > header, .nav') && !f.parentElement.closest('form, .hero-book, [data-book]') && f.getBoundingClientRect().height > 30)
+        .map((f) => ({ sel: sel(f), y: +((f.getBoundingClientRect().top + scrollY) / H).toFixed(1) }));
+      const heroEnd = heroSec ? heroSec.getBoundingClientRect().bottom + scrollY : H;
+      const practical = after.filter((s) => s.matches('[data-scene="practical"]') || s.querySelector('form, .hero-book, [data-book], [data-pattern*="pricing"], .pricing, [class*="pricing"]'))
+        .map((s) => ({ sel: sel(s), at: +(((s.getBoundingClientRect().top + scrollY) - heroEnd) / H).toFixed(1) }));
+      // the walk: half a screen a step
+      const cuts = new Map(), voids = [];
+      const total = document.documentElement.scrollHeight;
+      const heads = [...document.querySelectorAll('h1, h2, h3, .h-display, .h-statement')].filter((h) => !h.closest(GHOST));
+      const pics = pictures();
+      for (let y = 0, n = 0; y <= total - H && n < 60; y += H * 0.5, n++) {
+        scrollTo(0, y);
+        await new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 140));
+        let top = 0;
+        for (const b of document.querySelectorAll('body > header, header.nav, [role="banner"], body > nav, .nav')) {
+          const c = getComputedStyle(b), r = b.getBoundingClientRect();
+          if ((c.position === 'fixed' || c.position === 'sticky') && r.top <= 1 && r.bottom > 0 && r.bottom < H * 0.3 && c.visibility !== 'hidden' && parseFloat(c.opacity) > 0.1) top = Math.max(top, r.bottom);
+        }
+        // (a) a heading inside a held stage (a sticky or fixed holder stuck at the top) cut by the top edge or the nav
+        for (const h of heads) {
+          if (!visible(h)) continue;
+          let holder = null, stuckAt = 0, fixed = false; for (let a = h.parentElement; a && a !== document.body; a = a.parentElement) { const c = getComputedStyle(a); if ((c.position === 'sticky' || c.position === 'fixed') && !a.matches('body > header, header.nav, [role="banner"], body > nav, .nav')) { holder = a; fixed = c.position === 'fixed'; stuckAt = parseFloat(c.top) || 0; break; } }
+          if (!holder) continue;
+          // held: a sticky stage stuck at its own top (not one scrolling in or away at the ends of its track)
+          const hr = holder.getBoundingClientRect(); if ((!fixed && Math.abs(hr.top - stuckAt) > 2) || hr.bottom < H * 0.5) continue;
+          let op = 1; for (let a = h; a && a !== document.documentElement; a = a.parentElement) op *= +getComputedStyle(a).opacity; if (op < 0.3) continue;
+          const r = h.getBoundingClientRect(); if (r.width < 8 || r.right < 0 || r.left > W) continue;
+          const edge = Math.max(top, hr.top);
+          if (r.top < edge - 2 && r.bottom > edge + 4) { const k = (h.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 50); const by = Math.round(edge - r.top); if (!cuts.has(k) || cuts.get(k).by < by) cuts.set(k, { text: k, sel: sel(h), by, under: top && edge === top ? 'the nav' : 'the top edge', at: +(y / H).toFixed(1) }); }
+        }
+        // (b) a void screen: a 48 x 30 grid of what pictures, canvases and text boxes cover
+        const G = 48, R = 30, grid = new Uint8Array(G * R); let bigText = false;
+        const mark = (r) => { const x0 = Math.max(0, Math.floor(r.left / W * G)), x1 = Math.min(G, Math.ceil(r.right / W * G)), y0 = Math.max(0, Math.floor(r.top / H * R)), y1 = Math.min(R, Math.ceil(r.bottom / H * R)); for (let yy = y0; yy < y1; yy++) for (let xx = x0; xx < x1; xx++) grid[yy * G + xx] = 1; };
+        for (const e of pics) { const r = e.getBoundingClientRect(); if (r.bottom > 0 && r.top < H && r.width * r.height > 0) mark(r); }
+        for (const t of texts) {
+          const r = t.el.getBoundingClientRect(); if (r.bottom <= 0 || r.top >= H || r.right <= 0 || r.left >= W) continue;
+          if (t.el instanceof SVGElement) mark(r); else { const rg = document.createRange(); rg.selectNodeContents(t.el); for (const q of rg.getClientRects()) mark(q); }
+          if (t.size >= W * 0.045) bigText = true;
+        }
+        const cover = grid.reduce((a, v) => a + v, 0) / (G * R);
+        if (cover < 0.15 && !bigText) voids.push({ at: +(y / H).toFixed(1), cover: +cover.toFixed(2) });
+      }
+      scrollTo(0, 0);
+      return { kind, top: top1 ? { sel: sel(top1.el), vw: vw(top1.size), px: Math.round(top1.size), text: top1.text } : null, scenes, cuts: [...cuts.values()], voids, forms, practical, screens: +(total / H).toFixed(1) };
+    },
     // caption-box (fix-39 item 4): a text block whose own background is a solid or near-solid fill (alpha over 0.6)
     // and whose box lies inside a photograph or a film of a composed scene ([data-scene] not practical, [data-big],
     // [data-ar-track], [data-signature]), read at every half screen (a held stage changes its picture). Mocks, forms,
@@ -408,6 +486,22 @@ export function groundFindings(G, colour) {
 }
 const UTILITY = /^(privacy( policy| notice)?|datenschutz(erkl(ä|ae)rung)?|terms( of (use|service|sale)| and conditions)?|agb|imprint|impressum|legal( notice)?|credits|cookies?( policy)?|docs?|documentation|changelog|api( reference)?|status|404|not found)$/i;
 
+// fix-40 items 8 to 10 from the walk above
+export function fortyFindings(X) {
+  const F = [];
+  const top = X.top ? `the largest is ${X.top.sel} "${X.top.text}" at ${X.top.vw}vw (${X.top.px}px at 1440)` : 'no text found';
+  if (!X.top || X.top.vw < 9) F.push({ check: 'type-event', sev: 'FAIL', id: 0, sel: X.top ? X.top.sel : '(the page)', text: '', msg: `no visible text on the page reaches 9vw at 1440 (aria-hidden words and the ghost footer not counted): ${top}`, fix: studyMod.fixes['type-event'] });
+  const big = X.scenes.filter((s) => s.vw >= 4.5);
+  if (X.scenes.length >= 2 && big.length * 2 < X.scenes.length) F.push({ check: 'type-event', sev: 'WARN', id: 0, sel: X.scenes.filter((s) => s.vw < 4.5).slice(0, 4).map((s) => s.sel).join(', '), text: '', msg: `${big.length} of the ${X.scenes.length} composed scenes after the hero carry a heading or display line at 4.5vw or more (${X.scenes.slice(0, 6).map((s) => `${s.sel} ${s.vw}vw`).join(', ')}); ${top}`, fix: studyMod.fixes['type-event'] });
+  for (const c of X.cuts.slice(0, 4)) F.push({ check: 'stage-cut', sev: 'FAIL', id: 0, sel: c.sel, text: c.text, msg: `"${c.text}" is cut ${c.by}px under ${c.under} inside a held stage at ${c.at} screens of scroll`, fix: studyMod.fixes['stage-cut'] });
+  if (X.voids.length) F.push({ check: 'void-screen', sev: 'WARN', id: 0, sel: '(the page)', text: '', msg: `${X.voids.length} scroll step${X.voids.length > 1 ? 's' : ''} at 1440 where pictures, canvases and text cover under 15% of the screen and no text reaches 4.5vw: at ${X.voids.slice(0, 6).map((v) => `${v.at} screens (${Math.round(v.cover * 100)}%)`).join(', ')}`, fix: studyMod.fixes['void-screen'] });
+  const tool = /\btool\b/i.test(X.kind || '');
+  if (X.forms.length > 1) F.push({ check: 'forms-twice', sev: 'WARN', id: 0, sel: X.forms.slice(0, 4).map((f) => f.sel).join(', '), text: '', msg: `${X.forms.length} forms or booking widgets outside the nav: ${X.forms.slice(0, 5).map((f) => `${f.sel} at ${f.y} screens`).join(', ')}; one form scene a page (with the nav action and the close's button)`, fix: studyMod.fixes['forms-twice'] });
+  const early = X.practical.filter((p) => p.at < 3);
+  if (!tool && early.length) F.push({ check: 'forms-twice', sev: 'WARN', id: 0, sel: early[0].sel, text: '', msg: `a practical scene starts ${early[0].at} screens after the hero (${early.map((p) => p.sel).join(', ')}): forms, booking bars, timetables and prices come after the first three screens of the story`, fix: studyMod.fixes['forms-twice'] });
+  return F;
+}
+
 export const studyMod = {
   id: 'study', phase: 'pass',
   checks: [
@@ -417,6 +511,10 @@ export const studyMod = {
     { id: 'boxed-flood', sev: 'WARN', what: 'more than half the sections after the hero are boxed panels or cards on a flat ground' },
     { id: 'slab', sev: 'WARN', what: 'a section whose own ground, or a wide panel in it, is white or pale and differs from both neighbours\' grounds and every ground of the page (a pale panel dropped into a coloured or cream page)' },
     { id: 'ground-flat', sev: 'FAIL', what: 'the plan has a colour idea (plan.json colourIdea) and fewer than two sections after the hero whose ground shows stand on a ground that is not white, cream or pale grey' },
+    { id: 'type-event', sev: 'FAIL', what: 'no visible text on the page reaches 9vw at 1440 (FAIL); fewer than half the composed scenes after the hero carry a heading or display line at 4.5vw (WARN)' },
+    { id: 'stage-cut', sev: 'FAIL', what: 'a heading or display line inside a held stage cut by the top edge or the nav at a scroll step at 1440' },
+    { id: 'void-screen', sev: 'WARN', what: 'a scroll step at 1440 where pictures, canvases and text cover under 15% of the screen and no text reaches 4.5vw' },
+    { id: 'forms-twice', sev: 'WARN', what: 'more than one form or booking widget outside the nav, or a practical scene within the first three screens after the hero (not on a tool)' },
     { id: 'caption-box', sev: 'WARN', what: 'captions in a filled panel (a fill over 0.6 alpha) over the photographs or films of composed scenes, on two pictures or more or on the picture of the first screen' },
     { id: 'big-missing', sev: 'FAIL', what: 'the plan deals a big piece (plan.json big: { id, row, how }) and no [data-big="<id>"] covers half the 1440 x 900 screen at its largest moment' },
   ],
@@ -427,6 +525,10 @@ export const studyMod = {
     'boxed-flood': 'keep panels and cards to the practical scenes (a form, prices, questions, hours): build the other sections as scenes, one picture or line of type owning each',
     slab: 'let the section stand on the page\'s ground or a ground of the colour idea (data-ground with a palette token): a practical scene takes it by itself (scene.css); a panel is a small step off its ground (var(--surface), var(--card)), never white on cream, dark or brand colour. A page that keeps it says why in the report',
     'ground-flat': 'give two scenes after the hero or more the colour idea\'s grounds (data-ground="<palette token>" from the plan\'s colour idea line: a brand-colour block, a dark stage, a passing day, one field, ink and paper), with the ink that reads on them',
+    'type-event': 'give the page its type event: one word, name or figure the story turns on at 12 to 22vw set into a scene, and the statement headings of the composed scenes at 5.5 to 7vw (two lines at most); quiet and practical scenes keep small headings',
+    'stage-cut': 'keep every heading of a held stage below the nav and the top edge for the whole hold: start the stage under the nav (top: var(--nav)), or move the words down as the stage holds',
+    'void-screen': 'let something own that screen: the scene\u2019s picture larger or held, the statement at its size, or less scroll there (a shorter hold, less padding)',
+    'forms-twice': 'one form scene a page, after the story has started (not in the first three screens after the hero); the nav action and the close\u2019s button lead to it',
     'caption-box': 'set the caption as type on the picture: over its own dark area or a scrim from its edge (.sc-caption, the scrim of a bleed scene), or beside the picture on the page ground; no filled box, border or radius behind words on a photograph (references/scene.md)',
     'big-missing': 'build the plan\'s big piece as its big line says, mark it data-big="<id>" and let it fill half the screen or more at its largest moment (in the hero, or pinned on its row); a page that leaves it out does not pass',
   },
@@ -496,6 +598,10 @@ export const studyMod = {
       // slab and ground-flat (kit-37): the grounds the sections stand on, with the page's scene.js mixing them
       const G = await ctx.safe('grounds', () => tab.eval('window.__st.grounds()', 180000));
       if (G) F.push(...groundFindings(G, planColour(ctx.pageFile)));
+      // fix-40: type-event (FAIL under 9vw anywhere; WARN when under half the composed scenes after the hero reach 4.5vw),
+      // stage-cut (FAIL), void-screen (WARN), forms-twice (WARN)
+      const X = await ctx.safe('type-event', () => tab.eval('window.__st.fortyPass(' + JSON.stringify(ctx.type || '') + ')', 240000));
+      if (X) F.push(...fortyFindings(X));
       // caption-box (fix-39 item 4): filled caption panels over the photographs of composed scenes, on two pictures or more
       const CB = await ctx.safe('caption-box', () => tab.eval('window.__st.captionBoxes()', 180000));
       if (CB && CB.boxes.length && (CB.pictures >= 2 || CB.boxes.some((b) => b.hero))) F.push({ check: 'caption-box', sev: 'WARN', id: 0, sel: CB.boxes.slice(0, 3).map((b) => b.sel).join(', '), text: '',
