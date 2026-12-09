@@ -38,6 +38,8 @@
   const scrubs = $$('[data-scrub]').filter((el) => el.closest(ROLES)).map((el) => {
     const kind = ['pin', 'cover', 'leave'].includes(el.getAttribute('data-scrub')) ? el.getAttribute('data-scrub') : 'cover';
     const s = { el, kind, cur: -1, want: 0, live: true, snap: false, next: kind === 'leave' ? el.nextElementSibling : null, outs: $$('.sc-out', el) };
+    const held = kind === 'cover' ? el.closest('[data-scrub="leave"]') : null;   // a part of a held scene: measured where it would be unheld
+    if (held && held !== el) s.held = held;
     if (kind === 'pin') { const n = parseFloat(el.getAttribute('data-pin')); if (n > 0) el.style.setProperty('--pin', String(n)); }
     return s;
   });
@@ -107,7 +109,11 @@
         if (!s.live && !s.snap && s.cur >= 0) continue;
         const r = s.el.getBoundingClientRect();
         if (s.kind === 'pin') s.want = clamp(-r.top / Math.max(1, r.height - vh));
-        else if (s.kind === 'cover') s.want = clamp((vh - r.top) / vh);
+        else if (s.kind === 'cover') {
+          let top = r.top;
+          if (s.held && s.held.nextElementSibling) { const h = s.held.getBoundingClientRect(); top -= h.top - (s.held.nextElementSibling.getBoundingClientRect().top - h.height); }
+          s.want = clamp((vh - top) / vh);
+        }
         else { const n = s.next ? s.next.getBoundingClientRect().top : vh; s.want = clamp((vh - n) / vh); s.past = n <= 0; }
       }
       for (const t of depths) {

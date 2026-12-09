@@ -113,10 +113,10 @@ section[data-scene="object"] .sc-words { position: absolute; left: var(--sc-gut)
 html.scn-on section[data-scene="object"][data-scrub="pin"] { padding: 0; }
 html.scn-on section[data-scene="object"][data-scrub="pin"] > .sc-stage { padding: clamp(72px, 12vh, 140px) var(--sc-gut); }
 @media (max-width: 767px) {
-  section[data-scene="object"], section[data-scene="object"] > .sc-stage { min-height: 0; place-items: start; gap: 20px; }
+  section[data-scene="object"], section[data-scene="object"] > .sc-stage { min-height: 0; place-items: start; gap: 20px; grid-template-columns: minmax(0, 1fr); }
   section[data-scene="object"] { padding-block: 72px; }
   section[data-scene="object"] .sc-media { width: var(--obj-s, 100%); order: -1; }
-  section[data-scene="object"] .sc-words { position: relative; left: auto; top: auto; max-width: none; }
+  section[data-scene="object"] .sc-words { position: relative; left: auto; top: auto; max-width: none; width: 100%; }
 }
 
 /* ------------------------------------------------------------ screen: the app's own view at 70 to 100% of the width */
