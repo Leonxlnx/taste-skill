@@ -14,27 +14,41 @@
   either side) and eased between: throw 0..1 the form, wet 0..1 wet clay, wheel 0..1 the wheel head under it (it sinks
   into the floor as it goes), dip 0..1 the first glaze rising from the wax line, glaze an index into glazes (1.5: the
   second glaze half way up over the first), yaw degrees turned, zoom, look (0 foot .. 1 rim), tilt, shift as above.
-  Default beats: 0 the lump on the wheel, 0.16 thrown, 0.3 fired raw clay, 0.44 dipped in the first glaze, 0.58 the
-  second, 0.72 the third; the last fifth is left for the section that slides over the stage. While the wheel shows, the piece turns with time as well (not in stills).
+  order: finished-first (default) | throw-first, the default beats (beatsFor below; the keys are written to the host as
+  data-three-keys). finished-first with three glazes: 0 the finished piece in the first glaze, 0.111 back on the bat as
+  wet clay half pulled, 0.223 thrown, 0.334 fired raw clay, 0.446 dipped in the first glaze, 0.557 the second, 0.669
+  the third, 0.78 the first again. throw-first: 0 wet clay half pulled, 0.144 thrown, 0.288 raw, 0.432 dipped, 0.576,
+  0.72 the other glazes. The last fifth is left for the section that slides over the stage. A view with throw 0 shows
+  the centred lump. While the wheel shows, the piece turns with time as well (not in stills).
 
   Laptop frame budget, measured (renderer.info, 1440x900 page, DPR 1.5): 7 draw calls with the wheel, 5 without,
   73k triangles (the vessel 72k, the wheel head 1k, two shadows, the floor); textures: the environment cube 256 px and two 512 px shadows,
   under 4 MB. No shadow maps: the rim's shadow inside the well is worked out in the vessel's shader.
 */
 
-const DEFAULT_VIEWS = [
-  { at: 0, throw: 0.72, wet: 1, wheel: 1, dip: 0, glaze: 0, yaw: 0, zoom: 1.15, look: 0.4, tilt: 16 },
-  { at: 0.16, throw: 1, wet: 1, wheel: 1, dip: 0, glaze: 0, yaw: 40, zoom: 1.05, look: 0.45, tilt: 20 },
-  { at: 0.3, throw: 1, wet: 0, wheel: 0, dip: 0, glaze: 0, yaw: 70, zoom: 1, look: 0.5, tilt: 18 },
-  { at: 0.44, throw: 1, wet: 0, wheel: 0, dip: 1, glaze: 0, yaw: 110, zoom: 1, look: 0.5, tilt: 22 },
-  { at: 0.58, throw: 1, wet: 0, wheel: 0, dip: 1, glaze: 1, yaw: 150, zoom: 1.1, look: 0.5, tilt: 30 },
-  { at: 0.72, throw: 1, wet: 0, wheel: 0, dip: 1, glaze: 2, yaw: 190, zoom: 1, look: 0.5, tilt: 20 },
-  { at: 1, throw: 1, wet: 0, wheel: 0, dip: 1, glaze: 2, yaw: 200, zoom: 1, look: 0.5, tilt: 16 },
-];
+// The default beats for n glazes. finished-first (the default): the finished piece in the first glaze (the hero is a
+// product shot), then the throw as a flashback (the piece goes back to wet clay on the bat and is pulled again), the
+// fired raw clay, the dip in the first glaze, each other glaze, and the first glaze once more (the close calls back).
+// throw-first: the throw, the raw clay, the dip, each other glaze. Keys evenly spaced over 0..0.78 (finished-first) or
+// 0..0.72 (throw-first), so the last fifth is free for the section that slides over the stage.
+export function beatsFor(n = 3, order = 'finished-first') {
+  const wet = { throw: 0.72, wet: 1, wheel: 1, dip: 0, glaze: 0, zoom: 1.12, look: 0.42, tilt: 16 };
+  const seq = [];
+  if (order !== 'throw-first') seq.push({ throw: 1, wet: 0, wheel: 0, dip: 1, glaze: 0, tilt: 17 });
+  seq.push(wet, { throw: 1, wet: 1, wheel: 1, dip: 0, glaze: 0, zoom: 1.04, look: 0.45, tilt: 18 }, { throw: 1, wet: 0, wheel: 0, dip: 0, glaze: 0, tilt: 18 },
+    { throw: 1, wet: 0, wheel: 0, dip: 1, glaze: 0, tilt: 19 });
+  for (let i = 1; i < n; i++) seq.push({ throw: 1, wet: 0, wheel: 0, dip: 1, glaze: i, tilt: i % 2 ? 22 : 17 });
+  if (order !== 'throw-first' && n > 1) seq.push({ throw: 1, wet: 0, wheel: 0, dip: 1, glaze: n, tilt: 17 });
+  const end = order === 'throw-first' ? 0.72 : 0.78;
+  const out = seq.map((v, i) => ({ zoom: 1, look: 0.5, ...v, at: +((i * end) / Math.max(1, seq.length - 1)).toFixed(3), yaw: i * 32 }));
+  out.push({ ...out.at(-1), at: 1, yaw: out.at(-1).yaw + 10 });
+  return out;
+}
 
 export default {
   id: 'thrown-piece',
-  posterAt: 0.44,
+  posterAt: 0,
+  beatsFor,
   params: {
     shape: { default: 'bowl', options: ['bowl', 'plate', 'cup', 'vase', 'tall'] },
     points: { default: null },
@@ -46,6 +60,7 @@ export default {
     seed: { default: 7 },
     centre: { default: false },
     views: { default: null },
+    order: { default: 'finished-first', options: ['finished-first', 'throw-first'] },
   },
 
   async mount(ctx) {
@@ -118,9 +133,10 @@ export default {
 
     const camera = new THREE.PerspectiveCamera(20, 1, 0.05, 60);
     ctx.camera = camera;
-    const views = (Array.isArray(opts.views) && opts.views.length > 1 ? opts.views : DEFAULT_VIEWS)
+    const views = (Array.isArray(opts.views) && opts.views.length > 1 ? opts.views : beatsFor(glazes.length, opts.order))
       .map((q, i, all) => ({ at: q.at ?? i / (all.length - 1), throw: q.throw ?? 1, wet: q.wet ?? 0, wheel: q.wheel ?? 0, dip: q.dip ?? 1, glaze: q.glaze ?? 0,
         yaw: q.yaw ?? 0, zoom: q.zoom ?? 1, look: q.look ?? 0.5, tilt: (q.tilt ?? opts.tilt) + (flat && !opts.views ? 20 : 0), shift: q.shift ?? opts.shift }));
+    ctx.el.dataset.threeKeys = views.filter((q, i) => i < views.length - 1 || q.at < 1).map((q) => q.at).join(',');
     const fit = (view, lift) => {
       const vfov = (camera.fov * Math.PI) / 180;
       const hNeed = Math.max(H, R * 0.9) / opts.fill, wNeed = (R * 3) / opts.fill / Math.max(0.2, camera.aspect);
@@ -145,8 +161,9 @@ export default {
       cast.position.x = -sun.x * R * 0.55; cast.position.z = -sun.z * R * 0.55;
       group.rotation.y = (view.yaw * Math.PI) / 180 + spin;
       wheel.rotation.y = group.rotation.y;
-      const g = Math.max(0, Math.min(glazes.length - 1, view.glaze)), gi = Math.min(glazes.length - 1, Math.floor(g)), gn = Math.min(glazes.length - 1, gi + 1);
-      v.set({ throw: view.throw, wet: view.wet, dip: view.dip, glaze: glazes[gi], next: glazes[gn], mix: gn === gi ? 0 : g - gi });
+      // the glaze index wraps (glaze n is the first again, rising over the last: the close calls back to the hero)
+      const ng = glazes.length, g = Math.max(0, Math.min(ng, view.glaze)), f = Math.floor(g), gi = f % ng, gn = (f + 1) % ng;
+      v.set({ throw: view.throw, wet: view.wet, dip: view.dip, glaze: glazes[gi], next: glazes[gn], mix: gn === gi ? 0 : g - f });
       fit(view, lift);
     };
     return {
