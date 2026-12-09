@@ -48,6 +48,7 @@ export function inHand(has = [], brief = '') {
   const out = new Set();
   if (any(/^(?:photos?|film|pictures:[1-9]\d*|photos:[1-9]\d*|archive|setting|art)$/)) out.add('photo');
   if (any(/^(?:ui|views:[1-9]\d*)$/)) out.add('ui');
+  if (any(/^picture-hero$/)) out.add('picture-hero');                       // start.mjs: the dealt hero opens on a picture, an object or a screen, not on a list
   if (any(/^object$/)) out.add('object');                                   // start.mjs: the big piece is the object in 3D, pinned on the turn
   if (any(/^steps$/) || /\b(?:first|then|step by step|in (?:three|four|five) steps|how it works)\b/i.test(w)) out.add('steps');
   if (any(/^(?:list|names:[1-9]\d*|products:[1-9]\d*|projects:[1-9]\d*)$/) || /\b(?:collection|range|projects|case studies|portfolio|menu|rooms|releases|typefaces|(?:three|four|five|six|eight|\d+) (?:colou?rs|glazes|wines|rooms|products|typefaces|projects))\b/i.test(w)) out.add('range');
@@ -128,7 +129,9 @@ export function architectureLines(deal, { turnRow = '', big = '' } = {}) {
         : deal.replaces ? 'This takes the place of the dealt big moment: leave the scene or pinned kit section of the big moment line out (its row becomes a plain section) and build this as the one big scroll experience of the page, showing the turn. The other sections hold nothing: each is its own scene (the scenes line), none pinned.'
         : big === 'own' ? 'This is the page\'s big moment (your own, on the turn): nothing else on the page pins or holds the screen.' : 'This is the page\'s one big scroll experience: no second pinned section or held scene beside it; the other sections are scenes of their own (the scenes line).')
       : 'It holds nothing: the dealt big moment stays the page\'s one held stage.');
-    out.push('build: <skill>/assets/architecture/' + a.file + ' (the skeleton), architecture.css and architecture.js beside it; rules in <skill>/references/architecture.md. The skeleton shows the architecture only: replace everything marked data-ar-filler with the dealt hero and kit sections' + (a.holds ? ', and make the pinned picture a different picture at each step (camera, second state, parts), never one picture with a moving highlight' : '') + '.');
+    out.push('build: <skill>/assets/architecture/' + a.file + ' (the skeleton), architecture.css and architecture.js beside it; rules in <skill>/references/architecture.md. The skeleton shows the architecture only: replace everything marked data-ar-filler with the dealt hero and kit sections' + (a.holds ? ', and make the pinned picture a different picture at each step (camera, second state, parts), never one picture with a moving highlight' : '') + '.'
+      + (a.id === 'day-journey' ? ' The day is one held stage: the track is the <section data-ar-track> itself (a direct child of <main>, no wrapper div around it), pinned a screen an hour; the ground of the whole screen and the picture of the hour (a data-ar-state each, from the bar to the foot and out to the edge) change while it is held, so the gate check motion-big measures the stage, not the bar.' : '')
+      + ' The track element stands in <main> as the skeleton has it: a <section> or <article> with data-ar-track is the section itself; only snap-chapters keeps a <div data-ar-track> around its chapter sections.');
   }
   if (a.id !== 'classic-stack') out.push('Built as dealt: its data-ar-track on ' + (a.holds && turnRow ? turnRow : 'its row') + ' (the gate looks for it). Another one only at plan time, with --architecture <id>, and a line in .taste-skill/copy.md: Swap: <dealt id> to <built id> | <the reason in the content>.');
   const rest = deal.pool.filter(p => p.id !== a.id).sort((x, y) => y.weight - x.weight).map(p => p.id);

@@ -243,32 +243,37 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 /* =====================================================================================================
    9  day-journey: the page is a day (or a season, a route in time); a bar keeps the hour and the ground moves with it
    ===================================================================================================== */
-.ar-day { --ar-day-a: color-mix(in oklab, var(--p-bg) 90%, var(--p-accent)); --ar-day-b: var(--p-bg); --ar-day-c: var(--p-surface); }
+.ar-day { --ar-day-a: color-mix(in oklab, var(--p-bg) 90%, var(--p-accent)); --ar-day-b: var(--p-bg); --ar-day-c: var(--p-surface); padding-block: var(--s-9); }
 .ar-day__bar { display: none; }
-.ar-hour { padding-block: var(--s-8); }
-.ar-hour > .wrap { display: grid; gap: var(--s-5); }
+.ar-day .ar-stage, .ar-day__hours { width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
+.ar-day__hours { display: grid; gap: var(--s-9); }
+.ar-hour { display: grid; gap: var(--s-5); }
+.ar-hour > .ar-plate { margin-top: var(--s-3); }
 .ar-hour__text { display: grid; gap: var(--s-4); }
-.ar-hour__text h2 { max-width: 16ch; }
+.ar-hour__text :is(h2, h3) { max-width: 16ch; }
 .ar-hour__text p { max-width: 42ch; }
 .ar-hour__time { color: var(--accent); font-variant-numeric: tabular-nums; }
+/* the held stage: the section is pinned one screen an hour; the ground of the whole screen is the hour's, the
+   hour's picture stands from the bar to the foot and out to the edge, the caption passes on the other side */
 .ar-on .ar-day { --a: clamp(0, var(--ar-p) * 2, 1); --b: clamp(0, var(--ar-p) * 2 - 1, 1);
   --ar-day-now: color-mix(in oklab, color-mix(in oklab, var(--ar-day-a), var(--ar-day-b) calc(var(--a) * 100%)), var(--ar-day-c) calc(var(--b) * 100%));
-  background: var(--ar-day-now); }
-.ar-on .ar-day__bar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 44px; background: var(--ar-day-now); }
-.ar-on .ar-day__bar { display: block; position: sticky; top: var(--ar-top); z-index: 4; height: 0; }
+  background: var(--ar-day-now); padding-block: 0; position: relative; }
+.ar-on .ar-day .ar-stage { position: sticky; top: 0; height: var(--ar-vh); width: auto; display: block; overflow: clip; background: var(--ar-day-now); }
+.ar-on .ar-day .ar-stage > [data-ar-state] { position: absolute; inset: calc(var(--ar-top) + 44px) 0 0 42%; border-radius: 0; aspect-ratio: auto; opacity: 0; scale: 1.04; transition: opacity 600ms var(--ar-ease), scale 900ms var(--ar-ease); }
+.ar-on .ar-day .ar-stage > [data-ar-state].is-on { opacity: 1; scale: 1; }
+.ar-on .ar-day[data-side="left"] .ar-stage > [data-ar-state] { inset: calc(var(--ar-top) + 44px) 42% 0 0; }
+.ar-on .ar-day[data-bleed] .ar-stage > [data-ar-state] { inset: 0; }
+.ar-on .ar-day__bar { display: block; position: absolute; left: 0; right: 0; top: var(--ar-top); z-index: 4; height: 44px; background: var(--ar-day-now); }
 .ar-on .ar-day__bar > div { position: relative; width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; height: 44px; display: flex; justify-content: space-between; align-items: center; font-size: var(--t-body); font-variant-numeric: tabular-nums; color: var(--muted); }
-.ar-on .ar-day__hand { position: absolute; left: calc(var(--ar-p) * 100%); bottom: 0; translate: -50% 0; background: var(--ink); color: var(--bg); padding: 4px 10px; border-radius: 99px; font-weight: 600; white-space: nowrap; top: 50%; bottom: auto; translate: -50% -50%; }
-.ar-on .ar-hour { padding-block: calc(var(--ar-vh) * .14); }
-.ar-on .ar-hour:first-of-type { padding-top: calc(var(--ar-vh) * .2); }
-.ar-on .ar-hour > .wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
-.ar-on .ar-hour__text { grid-column: 1 / 6; grid-row: 1; }
-.ar-on .ar-hour > .wrap > .ar-plate { grid-column: 7 / -1; grid-row: 1; }
-.ar-on .ar-hour:nth-of-type(even) .ar-hour__text { grid-column: 8 / -1; }
-.ar-on .ar-hour:nth-of-type(even) > .wrap > .ar-plate { grid-column: 1 / 7; }
-.ar-on .ar-hour[data-wide] > .wrap > .ar-plate { grid-column: 1 / -1; grid-row: 2; aspect-ratio: 21 / 9; }
-.ar-on .ar-hour[data-wide] .ar-hour__text { grid-column: 1 / 8; }
+.ar-on .ar-day__hand { position: absolute; left: calc(var(--ar-p) * 100%); top: 50%; translate: -50% -50%; background: var(--ink); color: var(--bg); padding: 4px 10px; border-radius: 99px; font-weight: 600; white-space: nowrap; }
+.ar-on .ar-day__hours { position: relative; z-index: 1; margin-top: calc(-1 * var(--ar-vh)); gap: 0; pointer-events: none; }
+.ar-on .ar-day .ar-hour { min-height: var(--ar-vh); align-content: center; justify-items: start; }
+.ar-on .ar-day .ar-hour:last-child { min-height: calc(var(--ar-vh) * 1.1); }
+.ar-on .ar-day .ar-hour__text { pointer-events: auto; max-width: min(36%, 420px); }
+.ar-on .ar-day[data-side="left"] .ar-hour { justify-items: end; }
+.ar-on .ar-day[data-bleed] .ar-hour__text { background: var(--ar-day-now); border-radius: var(--r-lg); padding: var(--s-6); max-width: 400px; }
 
 /* a phone keeps the kit's side margin */
 @media (max-width: 767px) {
-  .ar-step :is(h2, h3), .ar-hour__text h2, .ar-chapter__text :is(h1, h2) { max-width: none; }
+  .ar-step :is(h2, h3), .ar-hour__text :is(h2, h3), .ar-chapter__text :is(h1, h2) { max-width: none; }
 }
