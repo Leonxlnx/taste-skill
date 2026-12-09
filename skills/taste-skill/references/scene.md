@@ -29,11 +29,18 @@ scene holds), `.sc-media` (the picture, film, canvas or app view), `.sc-words` (
 
 ## Heading roles
 
-`.h-display` (8 to 14vw, one line, line-height .9), `.h-statement` (4 to 6vw, two lines),
-`.h-quiet` (2 to 3vw). All use the page's display face; the negative tracking grows with the
-size and `--h-track` scales it for the face. `--h-size` sets a size for wide screens,
-`--h-size-s` for phones (defaults: display 17vw and free to take two lines, statement 8.6vw).
-Put each line of a statement in its own `<span>`. `.sc-caption` is the small text of a scene.
+`.h-display` (8 to 14vw, one line, line-height .9), `.h-statement` (4.5 to 7vw, default 5.6vw,
+two lines, line-height 1), `.h-quiet` (2 to 3vw). All use the page's display face; the negative
+tracking grows with the size and `--h-track` scales it for the face. `--h-size` sets a size for
+wide screens (a statement under 4.5vw is lifted to it; `--h-floor` moves that floor), `--h-size-s`
+for phones (defaults: display 17vw and free to take two lines, statement 8.6vw). Put each line of
+a statement in its own `<span>`. `.sc-caption` is the small text of a scene.
+
+`.h-quiet` is the only small heading. A plain `h2` in a `bleed`, `display`, `object`, `screen`,
+`split` or `practical` scene, a kit section's heading included, reads as a statement (the display
+face, statement size, tight leading), whatever the section's own sheet says; headings in cards,
+lists, forms, notes and product windows keep theirs, and a quiet scene's plain `h2` keeps the
+module size. At most half the scenes take `.h-quiet`: type at scale carries the rest.
 
 ## The scrub contract
 

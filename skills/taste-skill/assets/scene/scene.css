@@ -83,13 +83,22 @@ section[data-scene="practical"] :is(input, textarea)::placeholder { color: var(-
   color: var(--heading-ink, currentColor); text-wrap: balance; hyphens: manual;
 }
 :root:root .h-display   { font-size: var(--h-size, clamp(64px, 11vw, 240px)); line-height: .9; letter-spacing: calc(-.045em * var(--h-track, 1)); white-space: nowrap; }
-:root:root .h-statement { font-size: var(--h-size, clamp(40px, 5vw, 104px)); line-height: 1; letter-spacing: calc(-.03em * var(--h-track, 1)); }
+/* a statement is 4.5 to 7vw on a wide screen: an --h-size under 4.5vw is lifted to it (--h-floor moves the floor) */
+:root:root .h-statement { font-size: max(var(--h-size, clamp(44px, 5.6vw, 128px)), var(--h-floor, 4.5vw)); line-height: 1; letter-spacing: calc(-.03em * var(--h-track, 1)); }
 :root:root .h-quiet     { font-size: var(--h-size, clamp(24px, 2.6vw, 46px)); line-height: 1.14; letter-spacing: calc(-.015em * var(--h-track, 1)); max-width: 26em; }
 .h-display > span, .h-statement > span { display: block; }
+/* a scene's own heading with no role (a kit section's h2 dropped into a bleed, display, object, screen, split or
+   practical scene) reads as a statement: the display face at the statement size, tight leading, never the module's
+   56px. .h-quiet is the only small heading; a quiet scene's plain h2 keeps the module size. Headings in cards, lists,
+   forms, notes and product windows are left alone, as is the type kit's own class (tt-*). */
+:root:root section[data-scene]:not([data-scene="quiet"]) h2:not(.h-display, .h-statement, .h-quiet, [class*="tt-"]):not(:is(.sc-note, .card, article, li, figure, form, aside, [data-ui], .app-frame, .ui) h2) {
+  font-family: var(--font-display); font-weight: var(--display-weight, 500); color: var(--heading-ink, currentColor); text-wrap: balance;
+  font-size: max(var(--h-size, clamp(44px, 5.6vw, 128px)), var(--h-floor, 4.5vw)); line-height: 1; letter-spacing: calc(-.03em * var(--h-track, 1));
+}
 .sc-caption  { font-size: clamp(16px, 1.25vw, 22px); line-height: 1.45; max-width: 30em; margin: 0; }
 @media (max-width: 767px) {
   :root:root .h-display   { font-size: var(--h-size-s, 17vw); white-space: normal; line-height: .92; }
-  :root:root .h-statement { font-size: var(--h-size-s, clamp(30px, 8.6vw, 44px)); line-height: 1.02; }
+  :root:root .h-statement, :root:root section[data-scene]:not([data-scene="quiet"]) h2:not(.h-display, .h-statement, .h-quiet, [class*="tt-"]):not(:is(.sc-note, .card, article, li, figure, form, aside, [data-ui], .app-frame, .ui) h2) { font-size: var(--h-size-s, clamp(30px, 8.6vw, 44px)); line-height: 1.02; }
   :root:root .h-quiet     { font-size: var(--h-size-s, clamp(21px, 5.8vw, 26px)); }
   .sc-caption  { font-size: 16px; }
 }
