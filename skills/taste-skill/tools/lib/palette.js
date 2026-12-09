@@ -64,7 +64,7 @@ export function generate(options={}) {
   const inverse=scheme(brand,second,preset!=='dark',temperature,paper,strength);
   const {bg,surface,ink,muted,accent,accentInk}=p;
   const json={id:'brand-'+brand.slice(1)+'-'+preset,name:'Brand '+brand+' · '+preset,
-    tags:[preset+'-neutral','mono-accent'],trades:[],bg,surface,ink,muted,accent,accentInk,
+    tags:[preset+'-neutral','mono-accent'],trades:[],fits:[],bg,surface,ink,muted,accent,accentInk,
     fields:[{bg:inverse.bg,ink:inverse.ink}],note:'Use the accent for actions and focus.',seenIn:[]};
   const css=':root {\n'+declarations(p,'')+'\n'+declarations(inverse,'inv-')+
     '\n  --line: '+p.line+';\n  --p-tint: '+p.tint+';\n}';

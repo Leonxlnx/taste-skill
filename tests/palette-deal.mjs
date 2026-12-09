@@ -24,9 +24,10 @@ const loud = (c) => { const [L, C, h] = lch(c); return C >= 0.2 && (h >= 320 || 
 // the rule names the palettes the r15 looks named
 assert(beige(palettes.find((p) => p.id === 'limewash-ochre')), 'limewash-ochre (cream and ochre, r15 Osteria) reads beige');
 assert(!beige(palettes.find((p) => p.id === 'chalk-tomato')), 'chalk-tomato (white and tomato) is no beige');
-assert(loud(palettes.find((p) => p.id === 'sky-sand').accent), 'sky-sand\'s magenta (r15 Atelier Ronne) is loud');
+assert(loud('#cf0a9f'), 'sky-sand\'s old magenta (r15 Atelier Ronne; a sky blue since fix-38) is loud');
+assert(loud(palettes.find((p) => p.id === 'card-pastels').accent), 'card-pastels\' magenta is loud');
 assert(!loud(palettes.find((p) => p.id === 'oxblood-grey').accent), 'oxblood is no loud accent');
-ok('the rule: limewash-ochre reads beige, sky-sand\'s magenta is loud; chalk-tomato and oxblood pass');
+ok('the rule: limewash-ochre reads beige, a magenta accent is loud; chalk-tomato and oxblood pass');
 
 const TRADES = [
   ['place', 'restaurant', 'Website for Osteria Lume, a wine bar and pasta kitchen.', false],
