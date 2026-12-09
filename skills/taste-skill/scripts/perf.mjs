@@ -134,12 +134,30 @@ const AUDIT = `(async () => {
     if (same) srcImgs.forEach((x, i) => srcLazy.set(liveImgs[i], x.getAttribute('loading') === 'lazy'));
     else liveImgs.forEach(im => { const k = im.getAttribute('src'); if (k != null && srcImgs.some(x => x.getAttribute('src') === k && x.getAttribute('loading') === 'lazy')) srcLazy.set(im, true); });
   } catch (e) { /* no source to read: the live attribute counts */ }
+  // the slot the page's own sizes declares (the width the browser picked the file for), read where the picture is
+  // grown by a stage the scroll drives (a held scene, the big piece, a signature, an architecture's track, a sticky
+  // stage): there the still shot shows it small and it fills the screen later, so the declared slot is its width
+  // (r16 Halde: a correct sizes="100vw" on a tile that grows to the full screen counted as oversized)
+  const probe = document.createElement('div'); probe.style.cssText = 'position:absolute;visibility:hidden;height:0;left:0;top:0'; document.body.appendChild(probe);
+  const slotOf = im => {
+    const s = im.getAttribute('sizes'); if (!s || !im.getAttribute('srcset')) return 0;
+    for (const part of s.split(',')) {
+      const t = part.trim(), c = t.endsWith(')') ? t.lastIndexOf('calc(') : -1, k = c >= 0 ? c : t.lastIndexOf(' ') + 1;
+      const media = t.slice(0, k).trim(), len = t.slice(k).trim();
+      if (media && !matchMedia(media).matches) continue;
+      probe.style.width = len; const w = probe.getBoundingClientRect().width; probe.style.width = '';
+      return Math.min(w, innerWidth);
+    }
+    return 0;
+  };
+  const grown = im => !!im.closest('[data-scroll], [data-big], [data-scene]:not([data-scene="practical"]), [data-signature], [data-ar-track], [data-moment], [data-scroll-moment]') || (() => { for (let e = im.parentElement; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).position === 'sticky') return true; return false; })();
   liveImgs.forEach(im => {
     const r = im.getBoundingClientRect();
     out.imgs.push({ kind: 'img', src: (im.currentSrc || im.src || '').slice(-80), top: Math.round(r.top + sy), w: Math.round(r.width), h: Math.round(r.height), nw: im.naturalWidth, nh: im.naturalHeight,
       hasWH: im.hasAttribute('width') && im.hasAttribute('height'), lazy: im.loading === 'lazy' || srcLazy.get(im) === true, lazySwapped: im.loading !== 'lazy' && srcLazy.get(im) === true, visible: r.width > 0 && r.height > 0,
-      sized: getComputedStyle(im).aspectRatio !== 'auto', scene: !!im.closest('[data-big-scene]'), cover: getComputedStyle(im).objectFit === 'cover' });
+      sized: getComputedStyle(im).aspectRatio !== 'auto', scene: !!im.closest('[data-big-scene]'), cover: getComputedStyle(im).objectFit === 'cover', slot: grown(im) ? Math.round(slotOf(im)) : 0 });
   });
+  probe.remove();
   // CSS background photos and SVG <image>: counted in the bytes already, checked here for slot size and place on the page
   const extra = [];
   document.querySelectorAll('*').forEach(el => {
@@ -283,8 +301,8 @@ function analyse(m, W, timed, glRun, load) {
   // box when the box is taller than the file's shape: the file needs pixels for the axis it fills, the width it is drawn
   // at, and the oversized and upscaled counts read that width, as consistency.mjs's photo-upscale does (r14 Halde,
   // Osteria Lume: a file sized for a tall cover box passed photo-upscale and failed this count; fix-31)
-  const drawn = i => i.cover && i.nw && i.nh && i.h ? Math.max(i.w, Math.round(i.nw * i.h / i.nh)) : i.w;
-  const shown = i => drawn(i) > i.w ? `${i.w} (cover-cropped, drawn ${drawn(i)} wide)` : `${i.w}`;
+  const drawn = i => Math.max(i.slot || 0, i.cover && i.nw && i.nh && i.h ? Math.max(i.w, Math.round(i.nw * i.h / i.nh)) : i.w);
+  const shown = i => drawn(i) > i.w ? `${i.w} (${i.slot && i.slot >= drawn(i) ? `grown by its stage to the ${i.slot}px its sizes declares` : `cover-cropped, drawn ${drawn(i)} wide`})` : `${i.w}`;
   const over = imgs.filter(i => i.w > 40 && !i.scene && i.nw > Math.max(300, drawn(i) * 2.2));
   add('oversized images (natural > 2.2x shown)', over.length, count(over.length), over.slice(0, 3).map(i => `${nm([i])} ${i.nw}px for ${shown(i)}`).join('; '));
   const soft = imgs.filter(i => i.w > 120 && i.nw && i.nw < drawn(i) * 0.75);

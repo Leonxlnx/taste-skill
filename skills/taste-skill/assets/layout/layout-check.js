@@ -606,10 +606,12 @@ window.lyCheck = function lyCheck(opts = {}) {
     const aL = Math.min(...all.map(b => b.r.left));
     const sym = Math.abs((uL - L) - (R - uR)) <= tol + 1;
     const mirror=vis.every(b=>window.lyRules.mirrored(b.el)) && Math.abs(uL-L)<=tol;
-    // A working booking form can fill the right-hand column opposite a photograph.
-    const rightForm = [...sec.querySelectorAll('form')].some(form => {
-      const field = form.querySelector('input:not([type=hidden]), select, textarea');
-      return field && shown(field) && Math.abs(form.getBoundingClientRect().right - R) <= tol;
+    // A working booking form can fill the right-hand column opposite a photograph, and so can a working set of tabs (a
+    // fieldset of radio tabs, a tablist) whose column holds the right line (the kit's folder-tab prices: r16 Kalkwand)
+    const rightForm = [...sec.querySelectorAll('form, fieldset, [role="tablist"]')].some(form => {
+      const field = form.querySelector('input:not([type=hidden]), select, textarea, [role="tab"]');
+      const right = Math.max(form.getBoundingClientRect().right, form.matches('form') ? 0 : form.parentElement.getBoundingClientRect().right);
+      return field && shown(field) && Math.abs(right - R) <= tol;
     });
     if (!mirror && !rightForm && !sym && uR < R - tol && !vis.some(b => b.bleedR) && aL <= L + tol) add('one-sided', name(sec), `its visuals end at x ${R1(uR)}, short of the right line ${R1(R)}`);
   }

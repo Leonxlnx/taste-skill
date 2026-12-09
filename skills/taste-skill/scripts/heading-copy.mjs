@@ -113,6 +113,9 @@ export function headingFindings(headings, T) {
 }
 export { STOP, norm, words, stem, holds, holdsAny, copyTerms };
 
+// the email-draft wording the forms rule prescribes ("Book a table by email": the button says an email opens) is the
+// main action plus that tail: the same action, never a second wording or a longer label
+export const draftless = (label) => norm(label).replace(/\s+(?:by|per|via) e ?-?mail$/, '');
 export function closingActionMatches(primary, close) {
   const destination = c => norm(c.label) + ' ' + (c.needs || '') + ' ' + (c.href || '');
   const stores = close.some(apple => /app store|iphone|apps\.apple\.com/i.test(destination(apple)) &&
@@ -124,7 +127,7 @@ export function closingActionMatches(primary, close) {
     return /(^|\.)(calendly\.com|cal\.com|opentable\.[a-z.]+|resy\.com)$/.test(url.hostname) ||
       (provider.length > 2 && norm(c.label).includes(provider) && /\b(book|reserve|schedule)\b/i.test(c.label + ' ' + c.needs + ' ' + url.pathname));
   });
-  return close.some(c => norm(c.label) === norm(primary)) ||
+  return close.some(c => draftless(c.label) === draftless(primary)) ||
     (stores && /\b(download|get|install)\b/i.test(primary)) || (booking && /\b(book|reserve|schedule)\b/i.test(primary));
 }
 

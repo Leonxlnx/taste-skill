@@ -2563,6 +2563,12 @@ function measure(opt) {
     const runs = bx.map((x) => [x.r.t, x.r.b]);
     const edge = s.el.querySelector(':scope > .edge-photo');
     if (edge && window.lyRules.edgePicture(edge)) { const r = rectOf(edge); runs.push([r.t, r.b]); }
+    // a picture in the flow from screen edge to screen edge, outside the wrap (a photo band: the hero's photograph back
+    // full bleed mid-page, sec-photo-band) is the section's content, never an empty band (r16 Osteria)
+    for (const k of s.el.children) {
+      if (k === s.wrap || !/^(IMG|PICTURE|VIDEO|CANVAS|FIGURE)$/.test(TU(k)) || !visible(k) || /absolute|fixed/.test(cs(k).position)) continue;
+      const r = rectOf(k); if (r.r - r.l >= W * 0.95 && r.b - r.t >= 120) runs.push([r.t, r.b]);
+    }
     for (const d of decoBySec[s.i]) {
       if (d.el === s.el || d.el === s.wrap || (s.wrap && !s.wrap.contains(d.el))) continue;
       const ds = cs(d.el);
@@ -5592,6 +5598,9 @@ function lib(itemContext) {
         }
       }
       if (!visible) continue; // hidden on purpose (a rolling label's spare copy, a closed panel)
+      // a strip of digits or words rolling inside a slot hidden from reading (aria-hidden) that shows one of them at a
+      // time: the slot cuts it on purpose (the scenes' digit wheel, product-plays-its-story; r16 Fieldnote)
+      if (worst && worst.by_ && worst.by_ !== el && worst.by_.contains(el) && worst.by_.closest('[aria-hidden="true"]')) continue;
       if (worst) {
         const where = worst.how.startsWith('screen') ? `cut ${worst.by}px by the ${worst.how === 'screen-left' ? 'left' : 'right'} edge of the screen` : `cut ${worst.by}px at the ${worst.how} by the overflow of ${sel(worst.by_)}`;
         // a drawn fragment run out through its panel's edge (a bleed) is cut there on purpose: a WARN, so the cut
@@ -6616,7 +6625,11 @@ function lib(itemContext) {
       const nw = el.tagName === 'IMG' ? el.naturalWidth : el.videoWidth, nh = el.tagName === 'IMG' ? el.naturalHeight : el.videoHeight;
       if (!nw || !nh || r.width < 120 || r.height < 80) continue;
       const style = CS(el), fit = style.objectFit;
-      const k = fit === 'contain' || fit === 'scale-down' ? Math.min(r.width / nw, r.height / nh) : Math.max(r.width / nw, r.height / nh);
+      // (read from the file's own pixels: a srcset picture reports its size over the density the browser picked, so a
+      // 1200x800 file chosen for sizes="100vw" on a 390 phone says 390x260, and its cover crop 488px tall read as blown
+      // up 1.88x: r16 Brisa, the photo band)
+      const [uw, uh] = fileSize(el, nw, nh);
+      const k = fit === 'contain' || fit === 'scale-down' ? Math.min(r.width / uw, r.height / uh) : Math.max(r.width / uw, r.height / uh);
       const name = decodeURIComponent(src.split(/[?#]/)[0].split('/').pop() || '').slice(0, 60);
       const crisp = ['pixelated','crisp-edges'].includes(style.imageRendering);
       // photo-stretch (#223): a picture drawn with object-fit: fill (the default) into a box of another shape is pulled out
@@ -6633,7 +6646,7 @@ function lib(itemContext) {
       // photo-tall: a picture more than one and a half screens tall is read in pieces and pushes the page apart
       if (el.tagName === 'IMG' && r.height > 1.5 * vh) add(out, 'photo-tall', 'WARN', el, `${name}: ${Math.round(r.height)}px tall, ${(r.height / vh).toFixed(1)} screens at ${vw}x${vh}`, [r]);
       const upscaled = !crisp && !stretched && k * (devicePixelRatio || 1) > 1 / 0.75;
-      if (upscaled) add(out, 'photo-upscale', 'FAIL', el, `${name}: ${nw}x${nh} shown at ${Math.round(r.width)}x${Math.round(r.height)}, blown up ${k.toFixed(2)}x`, [r]);
+      if (upscaled) add(out, 'photo-upscale', 'FAIL', el, `${name}: ${uw}x${uh} shown at ${Math.round(r.width)}x${Math.round(r.height)}, blown up ${k.toFixed(2)}x`, [r]);
       // photo-sharp (#215): the checks render at deviceScaleFactor 1, where a file as wide as its frame looks sharp, but a
       // phone shows 2 or 3 device pixels per CSS pixel. At phone widths a picture whose largest file on offer (its srcset,
       // or the srcset of the <picture> source the phone gets) gives under 2 file pixels per CSS pixel WARNs
@@ -9876,7 +9889,8 @@ function copyChecks(P) {
   const labels = new Map();
   for (const c of P.ctas) { const k = norm(c.label); if (!k) continue; if (!labels.has(k)) labels.set(k, []); labels.get(k).push(c); }
   for (const [k, list] of labels) {
-    const c = list[0], first = k.split(' ')[0], n = k.split(' ').length;
+    // (the email-draft tail, "by email", is the forms rule's own wording: not counted in the label's words)
+    const c = list[0], first = k.split(' ')[0], n = draftless(k).split(' ').length;
     if (BANNED.has(k)) { f('copy-buttons', 'FAIL', c, `"${c.label}" says nothing about what comes next${list.length > 1 ? ` (${list.length} buttons)` : ''}`); continue; }
     const named = holdsAny(k, [...T.products, ...T.category, ...(T.brand ? [T.brand] : [])]);
     if (!VERBS.has(first) && !named) f('copy-buttons', 'WARN', c, `"${c.label}" does not start with a verb (book, buy, try, start, get, see...)`);
