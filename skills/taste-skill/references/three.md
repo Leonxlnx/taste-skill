@@ -53,6 +53,19 @@ the page stays flat.
 Colours come from `--bg`, `--surface`, `--ink`, `--muted`, `--accent` (or `--three-*` to override); type on a
 label comes from `--font-display`. Options per piece: the header of its `piece.js` and `assets/three/index.json`.
 
+## The stage
+
+A 3D object on unbroken white reads as a demo. On a pale page ground (white, cream, light grey) the runtime draws a
+stage behind every piece: a ground tone of the palette (the page ground with a little of the accent and a step toward
+the ink), a soft pool of light behind where the object first stands, and a floor that deepens toward the foot of the
+frame, with the piece's contact shadow on it (`kit.stageTexture`, the scene's background, so glass sees it through
+its transmission). On a dark or coloured ground the page's own ground is the stage and the canvas stays clear: give
+the scene that ground (`data-ground`, the colour idea's dark stage) rather than leaving the object on white.
+`data-three-stage="on"` or `"off"` on the host decides it; `--three-stage-tone` sets the ground tone and
+`--three-stage-light` the pool's centre (`50% 40%`). Remake the poster and the stills after changing the stage:
+they are read from the canvas. Metal objects (`material` metal, steel, aluminium, chrome) take the metal studio by
+default (`kit.studioEnv`), so they never mirror a white room.
+
 ## What the runtime does
 
 Nothing loads until the host is within 300px of the screen; frames are drawn only while some of the host is on
@@ -78,5 +91,6 @@ numbers in each header). No shadow maps, no post passes.
 ## Metal, and objects modelled for the page
 
 - Steel, aluminium, chrome: `kit.studioEnv(ctx, { preset: 'metal' })`, `kit.brushed(ctx, ...)`, geometry from `kit.lathe` / `kit.sweep` (they write the tangents anisotropy needs and wind faces outwards), `kit.footOcclusion` plus `kit.contactShadow`. A metal object lit by the page-ground studio is black on a dark page.
-- A 3D object reads as computer graphics when it has a plastic sheen, nothing in its reflections and thin effects. Judge every still beside a photograph of the real material before you call it finished.
+- A 3D object reads as computer graphics when it has a plastic sheen, nothing in its reflections and thin effects; on
+  unbroken white it reads as a demo. One light, a ground tone, a floor and the contact shadow make it a photograph. Judge every still beside a photograph of the real material before you call it finished.
 - Handmade and organic goods (ceramics, food, textiles, plants) keep photographs; the 3D opening is for made, engineered objects.

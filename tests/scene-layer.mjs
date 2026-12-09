@@ -212,6 +212,12 @@ try {
     fs.writeFileSync(path.join(TMP, 'type.html'), `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${href('layout/heroes-d.css')}"><link rel="stylesheet" href="${href('scene/scene.css')}"><style>:root{--t-h2:56px;--hd-h1-demo:40px} h2{font-size:var(--t-h2)}</style></head><body><main>`
       + `<section class="hero hero--live-demo"><h1>A</h1></section><section id="plain"><h2>Plain</h2></section><section id="scene" data-scene="quiet"><h2>Scene</h2></section><section id="role"><h2 class="h-statement" style="--h-size:90px">Role</h2></section>`
       + `<section id="words" data-scene="quiet"><div class="sc-words" style="width:900px"><h2>W</h2><div class="grid" style="display:grid;grid-template-columns:1fr 1fr"><p>a</p><p>b</p></div></div></section>`
+      // kit-37 item 4: the plain h2 of a kit section in a split or practical scene reads as a statement (its own 56px rule
+      // loses), a statement under 4.5vw is lifted, .h-quiet stays small, a card's h2 is left alone
+      + `<style>:root{--font-display:Georgia,serif} .kit-sec .kit-head h2{font-size:var(--t-h2);font-family:Arial}</style>`
+      + `<section id="kit" class="kit-sec" data-scene="split"><div class="kit-head"><h2>Kit</h2></div><div class="card"><h2>Card</h2></div></section>`
+      + `<section id="prac" class="kit-sec" data-scene="practical"><div class="kit-head"><h2>Book</h2></div></section>`
+      + `<section id="low" data-scene="split"><h2 class="h-statement" style="--h-size:clamp(40px, 4.2vw, 68px)">Low</h2><h2 class="h-quiet">Q</h2></section>`
       + `</main></body></html>`);
     await S('Page.navigate', { url: pathToFileURL(path.join(TMP, 'type.html')).href });
     for (let i = 0; i < 40; i++) { await sleep(100); if (await ev('document.readyState === "complete"').catch(() => false)) break; }
@@ -220,7 +226,14 @@ try {
     assert.equal(t.scene, 56, 'a scene heading shrunk by the hero archetype: ' + JSON.stringify(t));
     assert.equal(t.role, 90, 'a heading role shrunk by the hero archetype: ' + JSON.stringify(t));
     assert.equal(t.grid, 900, '.sc-words shrink-wraps its grid: ' + JSON.stringify(t));
-    ok('type: a scene\'s headings and the heading roles keep their size under a hero archetype\'s sheet; a grid in .sc-words takes the whole width');
+    const k = await ev(`(() => { const g = (s) => { const c = getComputedStyle(document.querySelector(s)); return [Math.round(parseFloat(c.fontSize) * 10) / 10, c.fontFamily.split(',')[0], Math.round(parseFloat(c.lineHeight) / parseFloat(c.fontSize) * 100) / 100]; };
+      return { kit: g('#kit .kit-head h2'), card: g('#kit .card h2'), prac: g('#prac h2'), low: g('#low .h-statement'), quiet: g('#low .h-quiet') }; })()`);
+    assert.deepEqual(k.kit, [80.6, 'Georgia', 1], "a kit section's plain h2 in a split scene: " + JSON.stringify(k));
+    assert.deepEqual(k.prac, [80.6, 'Georgia', 1], "a kit section's plain h2 in a practical scene: " + JSON.stringify(k));
+    assert.equal(k.card[0], 56, "a card's h2 is left alone: " + JSON.stringify(k));
+    assert.equal(k.low[0], 64.8, 'a statement under 4.5vw is lifted to it: ' + JSON.stringify(k));
+    assert.ok(k.quiet[0] < 40, '.h-quiet stays small: ' + JSON.stringify(k));
+    ok('type: a scene\'s headings and the heading roles keep their size under a hero archetype\'s sheet; a grid in .sc-words takes the whole width; the plain h2 of a kit section in a split or practical scene reads as a statement (80.6px, the display face, leading 1), a statement under 4.5vw is lifted, the h2 of a card and .h-quiet stay small');
   }
 } catch (e) { failed = e; }
 finally { await b.close(); fs.rmSync(TMP, { recursive: true, force: true }); }

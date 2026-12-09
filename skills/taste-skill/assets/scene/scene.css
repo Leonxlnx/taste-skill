@@ -1,7 +1,8 @@
 /* taste-skill scene.css - the scene layer (references/scene.md). Load it after system.css and the kit's sheets.
 
    A section that carries data-scene="<role>" is a composed screen and leaves the section module: no section padding,
-   no .wrap, no 56px h2. Roles: bleed, display, object, screen, split, quiet, practical (practical keeps the module).
+   no .wrap, no 56px h2. Roles: bleed, display, object, screen, split, quiet, practical (practical keeps the module on
+   the scene's ground and ink: no white panel on a cream or coloured page).
    Parts inside a scene: .sc-stage (the one screen a pinned scene holds), .sc-media (the picture, film, canvas or app
    view), .sc-words (the few words), .sc-note (a small caption placed by --x and --y).
    Heading roles: .h-display, .h-statement, .h-quiet.
@@ -29,11 +30,11 @@ section:is([data-scene="bleed"], [data-scene="display"], [data-scene="object"], 
   color: var(--ink);
 }
 /* the tone: data-tone on the scene fixes it; a scene without one follows the live ground (html[data-ground-tone]) */
-section[data-scene][data-tone="dark"], html[data-ground-tone="dark"] section[data-scene]:not([data-tone], [data-scene="practical"]) {
+section[data-scene][data-tone="dark"], html[data-ground-tone="dark"] section[data-scene]:not([data-tone], .ground-inverse, .ground-brand) {
   --ink: var(--sc-on-dark); --muted: color-mix(in oklab, var(--sc-on-dark) 72%, transparent); --heading-ink: var(--sc-on-dark);
   --line: color-mix(in oklab, var(--sc-on-dark) 18%, transparent); color: var(--ink);
 }
-section[data-scene][data-tone="light"], html[data-ground-tone="light"] section[data-scene]:not([data-tone], [data-scene="practical"]) {
+section[data-scene][data-tone="light"], html[data-ground-tone="light"] section[data-scene]:not([data-tone], .ground-inverse, .ground-brand) {
   --ink: var(--sc-on-light); --muted: color-mix(in oklab, var(--sc-on-light) 68%, transparent); --heading-ink: var(--sc-on-light);
   --line: color-mix(in oklab, var(--sc-on-light) 14%, transparent); color: var(--ink);
 }
@@ -48,6 +49,31 @@ html.scn-ground section[data-scene] { --bg: var(--ground); }
 html.scn-ground section[data-scene]:is(.sc-over, [data-own-ground]), html.scn-on section[data-scene][data-scrub="leave"] + section[data-scene] { --bg: var(--sc-g, var(--ground)); }
 html.scn-ground section[data-scene][data-own-ground] { background-color: var(--sc-g); }
 
+/* ------------------------------------------------------------ practical: the kit's module on the scene's ground
+   A form, prices, questions or hours keep the section module (its padding, .wrap, panels and fields) but stand on the
+   page's ground: the scene's own data-ground, else the live ground scene.js mixes, else the page's. The ink follows
+   that ground (the tone rules above); the panels, cards and fields are a step off it (--surface, --card: the ground's
+   own colour a little deeper on a light ground; on a dark one its lightness pulled toward 0.375, so a near-black
+   ground gives a slightly lighter card and a brand colour a slightly deeper one, and the text keeps its contrast),
+   never a white slab on a cream, dark or brand-colour page. A practical scene that carries .ground-inverse or
+   .ground-brand keeps that ground and its own ink. */
+section[data-scene="practical"]:not(.ground-inverse, .ground-brand) {
+  --bg: var(--sc-g, var(--ground));
+  background-color: var(--bg); color: var(--ink);
+}
+html.scn-ground section[data-scene="practical"]:not(.ground-inverse, .ground-brand, .sc-over, [data-own-ground]) { background-color: transparent; }
+section[data-scene="practical"]:not(.ground-brand) {
+  --surface: oklch(from var(--bg) calc(l - .035) c h); --card: var(--surface);
+  --line: color-mix(in oklab, var(--ink) 14%, transparent); --line-strong: color-mix(in oklab, var(--ink) 26%, transparent);
+  --ui-matte: color-mix(in oklab, var(--bg) 90%, var(--ink));
+  --fx-bg: var(--bg); --fx-surface: var(--surface); --fx-ink: var(--ink); --fx-muted: var(--muted);
+}
+section[data-scene="practical"][data-tone="dark"]:not(.ground-brand), html[data-ground-tone="dark"] section[data-scene="practical"]:not([data-tone], .ground-brand) {
+  --surface: oklch(from var(--bg) calc(l * .88 + .045) c h);
+}
+section[data-scene="practical"] :is(input:not([type=checkbox], [type=radio], [type=range], [type=submit], [type=button]), select, textarea) { font-family: var(--font-text, inherit); color: var(--ink); }
+section[data-scene="practical"] :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
+
 /* ------------------------------------------------------------ heading roles
    One face (the page's display face), three sizes. --h-track scales the negative tracking for a face that is already
    tight (0.6) or loose (1.3). A display line is one line on a wide screen; on a phone it may take two.
@@ -57,13 +83,22 @@ html.scn-ground section[data-scene][data-own-ground] { background-color: var(--s
   color: var(--heading-ink, currentColor); text-wrap: balance; hyphens: manual;
 }
 :root:root .h-display   { font-size: var(--h-size, clamp(64px, 11vw, 240px)); line-height: .9; letter-spacing: calc(-.045em * var(--h-track, 1)); white-space: nowrap; }
-:root:root .h-statement { font-size: var(--h-size, clamp(40px, 5vw, 104px)); line-height: 1; letter-spacing: calc(-.03em * var(--h-track, 1)); }
+/* a statement is 4.5 to 7vw on a wide screen: an --h-size under 4.5vw is lifted to it (--h-floor moves the floor) */
+:root:root .h-statement { font-size: max(var(--h-size, clamp(44px, 5.6vw, 128px)), var(--h-floor, 4.5vw)); line-height: 1; letter-spacing: calc(-.03em * var(--h-track, 1)); }
 :root:root .h-quiet     { font-size: var(--h-size, clamp(24px, 2.6vw, 46px)); line-height: 1.14; letter-spacing: calc(-.015em * var(--h-track, 1)); max-width: 26em; }
 .h-display > span, .h-statement > span { display: block; }
+/* a scene's own heading with no role (a kit section's h2 dropped into a bleed, display, object, screen, split or
+   practical scene) reads as a statement: the display face at the statement size, tight leading, never the module's
+   56px. .h-quiet is the only small heading; a quiet scene's plain h2 keeps the module size. Headings in cards, lists,
+   forms, notes and product windows are left alone, as is the type kit's own class (tt-*). */
+:root:root section[data-scene]:not([data-scene="quiet"]) h2:not(.h-display, .h-statement, .h-quiet, [class*="tt-"]):not(:is(.sc-note, .card, article, li, figure, form, aside, [data-ui], .app-frame, .ui) h2) {
+  font-family: var(--font-display); font-weight: var(--display-weight, 500); color: var(--heading-ink, currentColor); text-wrap: balance;
+  font-size: max(var(--h-size, clamp(44px, 5.6vw, 128px)), var(--h-floor, 4.5vw)); line-height: 1; letter-spacing: calc(-.03em * var(--h-track, 1));
+}
 .sc-caption  { font-size: clamp(16px, 1.25vw, 22px); line-height: 1.45; max-width: 30em; margin: 0; }
 @media (max-width: 767px) {
   :root:root .h-display   { font-size: var(--h-size-s, 17vw); white-space: normal; line-height: .92; }
-  :root:root .h-statement { font-size: var(--h-size-s, clamp(30px, 8.6vw, 44px)); line-height: 1.02; }
+  :root:root .h-statement, :root:root section[data-scene]:not([data-scene="quiet"]) h2:not(.h-display, .h-statement, .h-quiet, [class*="tt-"]):not(:is(.sc-note, .card, article, li, figure, form, aside, [data-ui], .app-frame, .ui) h2) { font-size: var(--h-size-s, clamp(30px, 8.6vw, 44px)); line-height: 1.02; }
   :root:root .h-quiet     { font-size: var(--h-size-s, clamp(21px, 5.8vw, 26px)); }
   .sc-caption  { font-size: 16px; }
 }

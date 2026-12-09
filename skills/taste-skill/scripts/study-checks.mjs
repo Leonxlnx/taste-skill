@@ -20,6 +20,9 @@
 //           60% of the width). boxed-flood (WARN): more than half the sections after the hero are two or more panels or
 //           cards (own fill, border or shadow) holding 30% of the section on a ground with no picture.
 //           big-missing (FAIL): plan.json big { id, row, how } and no [data-big="<id>"] covers half the screen at its largest.
+//           slab (WARN, kit-37): a section whose own ground, or one wide panel in it, is white or pale and differs from both
+//           neighbours' grounds and every ground of the page. ground-flat (FAIL): plan.json colourIdea set and fewer than
+//           two sections after the hero whose ground shows stand on a ground that is not white, cream or pale grey.
 // Each WARN asks for the reason in the report when the page keeps it. --no-study skips the block. The block runs under
 // --quick too (the gate always calls the checker with --quick, so until 8 Dec it never ran in a gate round).
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
@@ -184,6 +187,84 @@ export function studyLib(grounds, typeIdea = false) {
       scrollTo(0, 0);
       return { sections: secs.length, rows };
     },
+    // slab and ground-flat (v2.5.5, kit-37): the ground each section stands on, measured as a visitor sees it (scene.js
+    // mixes the page's ground as it scrolls): the section's own paint, else a box in it that paints most of it, else the
+    // ground behind it; whether pictures hide that ground (70% of its visible part); and the pale panels in it (one box
+    // with its own pale fill, 45% of the screen's width or more and 200px tall, outside pictures and product windows).
+    // Colours as OKLab through a canvas, so every notation compares
+    async grounds() {
+      const secs = this.sections();
+      const hero = document.querySelector('main .hero, main [class*="hero"]');
+      const heroSec = hero ? secs.find((s) => s.contains(hero) || hero.contains(s)) : secs[0];
+      const W = innerWidth, H = innerHeight, all = pictures();
+      const cx = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+      const rgba = (c) => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = '#000'; cx.fillStyle = String(c); cx.fillRect(0, 0, 1, 1); const d = cx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+      const lab = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; };
+        const [R, G, B] = [f(r), f(g), f(b)];
+        const l = Math.cbrt(.4122214708 * R + .5363325363 * G + .0514459929 * B), m = Math.cbrt(.2119034982 * R + .6806995451 * G + .1073969566 * B), q = Math.cbrt(.0883024619 * R + .2817188376 * G + .6299787005 * B);
+        return [.2104542553 * l + .793617785 * m - .0040720468 * q, 1.9779984951 * l - 2.428592205 * m + .4505937099 * q, .0259040371 * l + .7827717662 * m - .808675766 * q].map((v) => +v.toFixed(4)); };
+      // a box's own fill: an opaque background colour, else the mean of a gradient's colours (a url is a picture, not a ground)
+      const own = (el) => {
+        const c = getComputedStyle(el), bg = rgba(c.backgroundColor);
+        if (bg[3] > .9) return bg;
+        const im = c.backgroundImage || '';
+        if (/gradient\(/.test(im) && !/url\(/.test(im)) {
+          const stops = (im.match(/(?:rgba?|oklab|oklch|lab|lch|hsla?|color)\([^()]*\)|#[0-9a-f]{3,8}\b/gi) || []).map(rgba).filter((v) => v[3] > .5);
+          if (stops.length) return [0, 1, 2].map((i) => Math.round(stops.reduce((t, v) => t + v[i], 0) / stops.length)).concat(1);
+        }
+        return null;
+      };
+      const behind = (el) => { for (let e = el; e; e = e.parentElement) { const o = own(e); if (o) return o; } return [255, 255, 255, 1]; };
+      const hex = (v) => '#' + v.slice(0, 3).map((n) => n.toString(16).padStart(2, '0')).join('');
+      const OUTSIDE = 'img, picture, video, canvas, svg, iframe, button, input, select, textarea, nav, footer, [data-three], ' + WINDOW + ', .ui, [data-ui-loop]';
+      const rows = [];
+      for (const s of secs) {
+        const sr0 = s.getBoundingClientRect(), top = sr0.top + scrollY, h = sr0.height;
+        scrollTo(0, Math.max(0, h > H ? top - H * 0.15 : top + h / 2 - H / 2));
+        await new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 120));
+        const sr = s.getBoundingClientRect();
+        const vis = Math.max(0, Math.min(sr.bottom, H) - Math.max(sr.top, 0)) * Math.max(0, Math.min(sr.right, W) - Math.max(sr.left, 0));
+        // the ground: its own paint, a box that paints 70% of its visible part, else what is behind it
+        let g = own(s), from = g ? 'own' : '';
+        if (!g) for (const b of s.querySelectorAll(':scope > *, :scope > * > *')) {
+          const r = b.getBoundingClientRect(), a = Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0)) * Math.max(0, Math.min(r.right, W) - Math.max(r.left, 0));
+          if (vis && a >= vis * .7 && !b.matches(OUTSIDE)) { const o = own(b); if (o) { g = o; from = 'box'; break; } }
+        }
+        if (!g) { g = behind(s.parentElement); from = 'page'; }
+        // the share of its visible part under pictures (a 20 px grid)
+        let covered = 0;
+        if (vis) {
+          const cols = Math.ceil(W / CELL), rws = Math.ceil(H / CELL), grid = new Uint8Array(cols * rws);
+          for (const e of all) {
+            if (!(s.contains(e) || e.contains(s))) continue;
+            const r = e.getBoundingClientRect();
+            const x0 = Math.max(0, Math.floor(Math.max(r.left, sr.left) / CELL)), x1 = Math.min(cols, Math.ceil(Math.min(r.right, sr.right) / CELL)), y0 = Math.max(0, Math.floor(Math.max(r.top, sr.top) / CELL)), y1 = Math.min(rws, Math.ceil(Math.min(r.bottom, sr.bottom) / CELL));
+            for (let j = y0; j < y1; j++) for (let i = x0; i < x1; i++) grid[j * cols + i] = 1;
+          }
+          let on = 0; for (const v of grid) on += v;
+          covered = Math.min(1, on * CELL * CELL / vis);
+        }
+        // pale panels: one box with its own pale fill, wide and tall enough to read as a slab
+        const panels = [];
+        for (const b of s.querySelectorAll('div, form, article, aside, section, figure, ul, ol, dl, table')) {
+          if (b.closest(OUTSIDE) || !shown(b)) continue;
+          const r = b.getBoundingClientRect(); if (r.width < W * .45 || r.height < 200 || r.width > W * .98) continue;
+          const o = own(b); if (!o) continue;
+          const L = lab(o); if (L[0] < .86 || Math.hypot(L[1], L[2]) >= .05) continue;
+          if (!panels.some((p) => p.el.contains(b))) panels.push({ el: b, c: o });
+        }
+        rows.push({ el: s, sel: sel(s), scene: s.getAttribute('data-scene') || '', hero: s === heroSec, ground: hex(g), lab: lab(g), from, covered: +covered.toFixed(2),
+          panels: panels.slice(0, 3).map((p) => ({ sel: sel(p.el), c: hex(p.c), lab: lab(p.c) })) });
+      }
+      // the page's grounds: the page's own (--p-bg, the body at the top) and every data-ground scene.js resolved (--sc-g)
+      scrollTo(0, 0);
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const page = [];
+      const pb = getComputedStyle(document.documentElement).getPropertyValue('--p-bg').trim(); if (pb) { const v = rgba(pb); if (v[3] > .9) page.push(v); }
+      { const v = behind(document.body); page.push(v); }
+      for (const el of document.querySelectorAll('[data-ground]')) { if (el === document.documentElement) continue; const v = getComputedStyle(el).getPropertyValue('--sc-g').trim(); if (v) { const c = rgba(v); if (c[3] > .9) page.push(c); } }
+      return { rows: rows.map(({ el, ...r }) => r), page: [...new Set(page.map(hex))].map((h) => ({ c: h, lab: lab([1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))) })) };
+    },
     // big-missing: the largest share of the 1440 x 900 screen the plan's big piece ([data-big="<id>"]) covers at any
     // scroll position, in flow or pinned: its pictures, canvas, video or product view, or, for a wordmark, its drawn word
     async bigCover(id) {
@@ -234,6 +315,57 @@ export const planBig = (pageFile) => {
   }
   return null;
 };
+// the plan's colour idea (kit-37 with colour-37: plan.json colourIdea, a name or { id|name, grounds }; colorIdea and
+// palette.colourIdea read too); 'none' or an empty value is no idea, and a plan without the line is not held
+export const planColour = (pageFile) => {
+  if (!pageFile) return '';
+  for (const dir of [path.dirname(pageFile), path.dirname(path.dirname(pageFile))]) {
+    let p = null; try { p = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill', 'plan.json'), 'utf8')); } catch { continue; }
+    const v = p && (p.colourIdea ?? p.colorIdea ?? p['colour idea'] ?? (p.palette && typeof p.palette === 'object' ? p.palette.colourIdea : undefined));
+    const name = typeof v === 'string' ? v : v && typeof v === 'object' ? String(v.id || v.name || v.idea || '') : '';
+    return /^\s*(none|no|off)?\s*$/i.test(name) ? '' : name.trim();
+  }
+  return '';
+};
+// OKLab: pale is a ground of lightness 0.86 or more and chroma under 0.05 (white, cream, paper, pale grey, a pale tint)
+const pale = (lab) => lab[0] >= 0.86 && Math.hypot(lab[1], lab[2]) < 0.05;
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const GROUNDS_MIN = 2;   // the colour idea's deal puts two scenes after the hero or more on a ground that is not pale
+const SLAB_D = 0.045;   // white on cream is about 0.056; a step a card takes off its ground (item 1) about 0.035
+// slab (WARN): a section whose own ground, or a wide pale panel in it, is pale and differs by more than SLAB_D from both
+// neighbours' grounds, its own section's ground and every ground of the page. ground-flat (FAIL): the plan has a colour
+// idea and fewer than two sections after the hero whose ground shows (pictures hide under 70% of it) stand on a ground
+// that is not pale (the colour idea's deal gives two or more; one dark close is no colour idea)
+export function groundFindings(G, colour) {
+  const F = [];
+  if (!G || !Array.isArray(G.rows)) return F;
+  const rows = G.rows, page = (G.page || []).map((p) => p.lab);
+  const far = (lab, list) => list.every((o) => dist(lab, o) > SLAB_D);
+  rows.forEach((r, i) => {
+    const near = [rows[i - 1], rows[i + 1]].filter(Boolean).map((n) => n.lab);
+    // (a ground another section of the page also takes is one of the page's grounds: a band it repeats is no slab)
+    const others = rows.filter((o, j) => Math.abs(j - i) > 1).map((o) => o.lab);
+    if (pale(r.lab) && (r.from === 'own' || r.from === 'box') && near.length && far(r.lab, near) && far(r.lab, page) && far(r.lab, others)) {
+      F.push({ check: 'slab', sev: 'WARN', id: 0, sel: r.sel, text: '',
+        msg: `${r.sel} paints its own pale ground ${r.ground} between ${near.length > 1 ? 'grounds' : 'the ground'} ${[rows[i - 1], rows[i + 1]].filter(Boolean).map((n) => n.ground).join(' and ')}, a colour none of the page's grounds (${(G.page || []).map((p) => p.c).join(', ')}) has: a pale panel dropped into the page`,
+        fix: studyMod.fixes.slab });
+      return;
+    }
+    const p = r.panels.find((x) => far(x.lab, [r.lab, ...near]) && far(x.lab, page));
+    if (p) F.push({ check: 'slab', sev: 'WARN', id: 0, sel: r.sel, text: '',
+      msg: `${r.sel} holds a pale panel ${p.sel} (${p.c}) on its ground ${r.ground}, a colour none of the page's grounds (${(G.page || []).map((x) => x.c).join(', ')}) has: a white or pale slab in a ${pale(r.lab) ? 'pale' : 'coloured or dark'} page`,
+      fix: studyMod.fixes.slab });
+  });
+  if (colour) {
+    const after = rows.filter((r, i) => !r.hero && i > rows.findIndex((x) => x.hero));
+    const shown = after.filter((r) => r.covered < 0.7);
+    const strong = shown.filter((r) => !pale(r.lab));
+    if (shown.length >= 2 && strong.length < GROUNDS_MIN) F.push({ check: 'ground-flat', sev: 'FAIL', id: 0, sel: '(the page)', text: '',
+      msg: `the plan's colour idea is ${colour} and ${strong.length ? `only ${strong.length} of the ${shown.length} sections after the hero whose ground shows (${strong.map((r) => r.sel + ' ' + r.ground).join(', ')}) stands` : `all ${shown.length} sections after the hero whose ground shows stand on white, cream or pale grey`}${strong.length ? ' on a ground that is not white, cream or pale grey' : ''} (${[...new Set(shown.filter((r) => pale(r.lab)).map((r) => r.ground))].slice(0, 5).join(', ')}${strong.length ? ' on the rest' : ''}): the page holds no colour idea; ${GROUNDS_MIN} at least, as the deal gives them`,
+      fix: studyMod.fixes['ground-flat'] });
+  }
+  return F;
+}
 const UTILITY = /^(privacy( policy| notice)?|datenschutz(erkl(ä|ae)rung)?|terms( of (use|service|sale)| and conditions)?|agb|imprint|impressum|legal( notice)?|credits|cookies?( policy)?|docs?|documentation|changelog|api( reference)?|status|404|not found)$/i;
 
 export const studyMod = {
@@ -243,6 +375,8 @@ export const studyMod = {
     { id: 'word-budget', sev: 'WARN', what: 'more words outside the nav and footer than the plan\'s budget plus 25% (about 40 a screen)' },
     { id: 'scene-flat', sev: 'FAIL', what: 'a page of five sections or more where fewer than three sections after the hero have one thing that owns the screen (a picture, film, canvas or product view over 60% of 1440 x 900 at some scroll position, or a page-wide line of type)' },
     { id: 'boxed-flood', sev: 'WARN', what: 'more than half the sections after the hero are boxed panels or cards on a flat ground' },
+    { id: 'slab', sev: 'WARN', what: 'a section whose own ground, or a wide panel in it, is white or pale and differs from both neighbours\' grounds and every ground of the page (a pale panel dropped into a coloured or cream page)' },
+    { id: 'ground-flat', sev: 'FAIL', what: 'the plan has a colour idea (plan.json colourIdea) and fewer than two sections after the hero whose ground shows stand on a ground that is not white, cream or pale grey' },
     { id: 'big-missing', sev: 'FAIL', what: 'the plan deals a big piece (plan.json big: { id, row, how }) and no [data-big="<id>"] covers half the 1440 x 900 screen at its largest moment' },
   ],
   fixes: {
@@ -250,13 +384,16 @@ export const studyMod = {
     'word-budget': 'cut sentences before sections until the page sits near the plan\'s words line; a picture says what a paragraph would. A page that keeps it says why in the report',
     'scene-flat': 'build the plan\'s scenes: let one thing own the screen in three sections after the hero or more (a full-bleed photograph or film, the product or object large, the app\'s screen at full size, one page-wide line of type), with the words few beside it; boxed panels only where the page is practical (a form, prices, questions, hours)',
     'boxed-flood': 'keep panels and cards to the practical scenes (a form, prices, questions, hours): build the other sections as scenes, one picture or line of type owning each',
+    slab: 'let the section stand on the page\'s ground or a ground of the colour idea (data-ground with a palette token): a practical scene takes it by itself (scene.css); a panel is a small step off its ground (var(--surface), var(--card)), never white on cream, dark or brand colour. A page that keeps it says why in the report',
+    'ground-flat': 'give two scenes after the hero or more the colour idea\'s grounds (data-ground="<palette token>" from the plan\'s colour idea line: a brand-colour block, a dark stage, a passing day, one field, ink and paper), with the ink that reads on them',
     'big-missing': 'build the plan\'s big piece as its big line says, mark it data-big="<id>" and let it fill half the screen or more at its largest moment (in the hero, or pinned on its row); a page that leaves it out does not pass',
   },
   summary: [
     '  study      picture-cover (a place, product, service or portfolio page under a picture for less than 45% of the',
     '             fold: FAIL; 35% of all screens: WARN; a dealt type idea\'s drawn word counts), word-budget (words over the plan\'s budget by more than 25%, WARN),',
     '             scene-flat (fewer than three sections after the hero where one thing owns the screen: FAIL), boxed-flood (WARN),',
-    '             big-missing (the plan\'s big piece missing or under half the screen: FAIL)',
+    '             big-missing (the plan\'s big piece missing or under half the screen: FAIL), slab (a pale panel off the page\'s',
+    '             grounds: WARN), ground-flat (a colour idea in the plan and fewer than two grounds after the hero not pale: FAIL)',
   ].join('\n'),
   flags: [],
   when: (ctx) => ctx.first,
@@ -314,6 +451,9 @@ export const studyMod = {
           msg: `${boxed.length} of the ${S.rows.length} sections after the hero are panels or cards on a flat ground (${boxed.slice(0, 5).map((r) => `${r.sel}: ${r.boxes} boxes`).join(', ')}); boxes belong to the practical scenes (a form, prices, questions, hours)`,
           fix: studyMod.fixes['boxed-flood'] });
       }
+      // slab and ground-flat (kit-37): the grounds the sections stand on, with the page's scene.js mixing them
+      const G = await ctx.safe('grounds', () => tab.eval('window.__st.grounds()', 180000));
+      if (G) F.push(...groundFindings(G, planColour(ctx.pageFile)));
       // big-missing (v2.5.5): the plan's big piece (plan.json big: { id, row, how }) is on the page, marked
       // data-big="<id>", and covers half the 1440 x 900 screen or more at its largest moment (in flow or pinned)
       const big = planBig(ctx.pageFile);

@@ -192,7 +192,9 @@ export const isDark = (h) => luminance(h) < 0.18;
 // (a reflection with a bright middle and a soft end reads as a lamp; an even rectangle reads as CG), a tall cool
 // strip for the rim, a broad top light for lids and shoulders, a low front fill, a kicker, and a dark warm floor,
 // so the underside of the object goes dark towards its foot. Use it with brushed() and lathe()/sweep() below.
-export function studioEnv(ctx, { preset = 'page', ground = ctx.palette.bg, warmth = 0.15, key = 1, contrast = 1 } = {}) {
+// The default preset follows the piece's material option: metal, steel, aluminium or chrome take the metal room.
+const METALS = ['metal', 'steel', 'aluminium', 'aluminum', 'chrome', 'brushed'];
+export function studioEnv(ctx, { preset = METALS.includes(String((ctx.opts && ctx.opts.material) || '').toLowerCase()) ? 'metal' : 'page', ground = ctx.palette.bg, warmth = 0.15, key = 1, contrast = 1 } = {}) {
   const { THREE, renderer } = ctx;
   if (preset === 'metal') return metalStudio(ctx, { dark: isDark(ground), warmth, key, contrast });
   const room = new THREE.Scene();
@@ -250,6 +252,50 @@ function metalStudio(ctx, { dark, warmth, key, contrast }) {
   room.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
   made.forEach((t) => t.dispose());
   return tex;
+}
+
+// The stage (v2.5.5). A 3D object on unbroken white reads as a demo. On a pale page ground (white, cream, light grey)
+// the canvas draws its own stage behind the object: a ground tone of the palette (the page ground with a little of
+// the accent and a step toward the ink), a soft pool of light behind the object, and a floor that deepens toward the
+// foot of the frame; the contact shadow sits on it. On a dark or coloured ground the page's own ground is the stage
+// and the canvas stays clear. The host's data-three-stage="on" or "off" decides it; --three-stage-tone sets the
+// ground tone, --three-stage-light the pool's centre ("50% 40%" of the host). Glass reads the stage through
+// transmission, so it is the scene's background (a screen-space texture, not tone mapped: the colours stay exact).
+export function stageColours(palette, tone) {
+  const dark = isDark(palette.bg);
+  const ground = tone || mixHex(mixHex(palette.bg, palette.accent, 0.12), palette.ink, dark ? 0.05 : 0.11);
+  return { ground, lit: mixHex(ground, dark ? palette.ink : '#ffffff', dark ? 0.08 : 0.42), floor: mixHex(ground, '#000000', dark ? 0.3 : 0.15) };
+}
+export function stageTexture(ctx, { light = [0.5, 0.4], tone } = {}) {
+  const { THREE } = ctx;
+  const { ground, lit, floor } = stageColours(ctx.palette, tone);
+  const w = Math.max(1, ctx.el.clientWidth || ctx.w || 1), h = Math.max(1, ctx.el.clientHeight || ctx.h || 1);
+  const W = 1024, H = Math.round(clamp(1024 * h / w, 256, 2048));
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.fillStyle = ground; g.fillRect(0, 0, W, H);
+  // the pool: wide and soft, the lit tone in the middle falling off to the ground over most of the frame
+  g.save(); g.translate(light[0] * W, light[1] * H); g.scale(1, 0.82);
+  const R = Math.max(W, H) * 0.62, pool = g.createRadialGradient(0, 0, 0, 0, 0, R);
+  pool.addColorStop(0, lit); pool.addColorStop(0.45, mixHex(lit, ground, 0.55)); pool.addColorStop(1, ground);
+  g.fillStyle = pool; g.fillRect(-W * 2, -H * 2, W * 4, H * 4); g.restore();
+  // the floor: from about 62% of the height the ground deepens toward the bottom edge
+  const fl = g.createLinearGradient(0, H * 0.62, 0, H);
+  const [r, gg, b] = hexRgb(floor).map((v) => Math.round(v * 255));
+  fl.addColorStop(0, `rgba(${r},${gg},${b},0)`); fl.addColorStop(1, `rgba(${r},${gg},${b},0.9)`);
+  g.fillStyle = fl; g.fillRect(0, H * 0.62, W, H * 0.38);
+  // a little grain so the falloff never bands on an 8-bit screen
+  const img = g.getImageData(0, 0, W, H), d = img.data, rnd = rng(11);
+  for (let i = 0; i < d.length; i += 4) { const n = (rnd() - 0.5) * 3; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  g.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+function stageWanted(el, palette) {
+  const a = (el.getAttribute('data-three-stage') || '').trim();
+  if (a === 'on') return true;
+  if (a === 'off' || a === 'none') return false;
+  return luminance(palette.bg) > 0.5;
 }
 
 // Brushed metal (steel, aluminium): a MeshPhysicalMaterial whose roughness changes along and across the brushing.
@@ -647,12 +693,19 @@ export function mount(el, piece, options = {}) {
         THREE, el, canvas, renderer, scene: new THREE.Scene(), camera: null,
         opts: readOpts(el, piece.params), palette: readPalette(el), seed, rand: rng(seed),
         p: 0, raw: 0, t: 0, still: stillOnly, w: 1, h: 1,
-        kit: { keyed, studioEnv, brushed, footOcclusion, lathe, sweep, contactShadow, labelTexture, placeLabels, pageFont, noise2, rng, mixHex, isDark, clamp, lerp, smooth, ease },
+        kit: { keyed, studioEnv, stageTexture, stageColours, brushed, footOcclusion, lathe, sweep, contactShadow, labelTexture, placeLabels, pageFont, noise2, rng, mixHex, isDark, clamp, lerp, smooth, ease },
       };
       if (stillOnly) st.hold(piece.posterAt ?? 0.35); else st.tick();
       ctx.raw = st.raw; ctx.p = st.p;
       api = await piece.mount(ctx);
       if (!ctx.camera) throw new Error('piece made no camera');
+      // the stage on a pale ground (stageTexture): replaces no background but a flat colour (glass sets the page's)
+      if (stageWanted(el, ctx.palette) && (!ctx.scene.background || ctx.scene.background.isColor)) {
+        const cs = getComputedStyle(el), at = (cs.getPropertyValue('--three-stage-light').trim().match(/-?[\d.]+/g) || []).map(Number);
+        const v0 = Array.isArray(ctx.opts.views) && ctx.opts.views[0], shift = Number(v0 && v0.shift != null ? v0.shift : ctx.opts.shift) || 0;   // the pool behind where the object first stands
+        ctx.stage = stageTexture(ctx, { tone: cssToHex(cs.getPropertyValue('--three-stage-tone').trim(), '') || undefined, light: at.length === 2 ? [at[0] / 100, at[1] / 100] : [clamp(0.5 + shift, 0.15, 0.85), 0.4] });
+        ctx.scene.background = ctx.stage;
+      }
       const ro = new ResizeObserver(() => resize());
       ro.observe(el);
       rec.ro = ro;
@@ -670,7 +723,7 @@ export function mount(el, piece, options = {}) {
           if (opaque) renderer.setClearColor(0x000000, 0);
           return url;
         },
-        destroy() { pause(); io.disconnect(); io2.disconnect(); ro.disconnect(); api.destroy?.(); renderer.dispose(); renderer.forceContextLoss(); canvas.remove(); set('poster'); },
+        destroy() { pause(); io.disconnect(); io2.disconnect(); ro.disconnect(); api.destroy?.(); ctx.stage?.dispose(); renderer.dispose(); renderer.forceContextLoss(); canvas.remove(); set('poster'); },
       };
       canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); pause(); fail(); });
       t0 = performance.now();
