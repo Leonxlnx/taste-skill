@@ -51,6 +51,46 @@
       "cost": "low; glass adds one transmission pass"
     },
     {
+      "id": "thrown-piece",
+      "kinds": [
+        "pottery",
+        "ceramics",
+        "stoneware",
+        "porcelain",
+        "handmade goods",
+        "turned wood",
+        "glass"
+      ],
+      "shows": "a wheel-thrown bowl, plate, cup or vase made in code, pinned over a track: the lump of clay rises into the form on a turning wheel, the wheel goes, the glaze climbs from the wax line to the rim, the glazes change; speckled stoneware and procedural glazes (white, celadon, amber, tenmoku, black or palette colours)",
+      "beats": [
+        "pinned track",
+        "how it is made",
+        "hero"
+      ],
+      "needs": [
+        "the maker's shapes (bowl, plate, cup, vase, or a profile in cm)",
+        "the glazes they use, two to four"
+      ],
+      "options": [
+        "shape",
+        "points",
+        "glazes",
+        "clay",
+        "fill",
+        "shift",
+        "tilt",
+        "seed",
+        "centre",
+        "views"
+      ],
+      "weight": {
+        "calls": 5,
+        "triangles": "75k",
+        "textureMB": 4
+      },
+      "cost": "low per frame on a GPU; the glaze shader is per pixel, so a full-screen still on the CPU takes about a second"
+    },
+    {
       "id": "terrain-flyover",
       "kinds": [
         "place",
