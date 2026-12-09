@@ -394,7 +394,7 @@ export function typeEvents(scenes = [], big = {}, o = {}) {
 }
 export function typeEventLines(ev = {}, o = {}) {
   const px = (vw) => Math.round(vw * 14.4);
-  const out = ['statements of the composed scenes at 5.5 to 7vw (' + px(5.5) + ' to ' + px(7) + 'px at 1440), two lines at most; the hero headline at its template\'s largest size the hero size line allows, or the name or one noun alone at display size when the lead carries the offer; quiet and practical scenes keep small headings, but for the one the posters line sets as type'];
+  const out = ['statements of the composed scenes at 5.5 to 7vw (' + px(5.5) + ' to ' + px(7) + 'px at 1440), two lines at most; the hero headline at its template\'s largest size the hero size line allows, or the name or one noun alone at display size when the lead carries the offer; quiet and practical scenes keep small headings'];
   for (const m of ev.moments || []) out.push('display moment on ' + m.row + ': "' + m.word + '" (' + m.why + ') at 12 to 22vw (' + px(12) + ' to ' + px(22) + 'px at 1440), one line, set into the scene\'s picture or ground (over its calm part, in the ground colour\'s ink), the largest type on its screen; one word or figure, never a sentence');
   return out;
 }
@@ -625,89 +625,6 @@ export function sceneLines(scenes, o = {}) {
     'headings: D display (.h-display) 8 to 14vw on one line' + face + ' · S statement (.h-statement) 5.5 to 7vw' + face + ', two lines at most, where a chapter turns · q quiet (.h-quiet) caption size, under 2.5vw' + small + ': the picture is the big thing there. ' + quiet + ' of ' + scenes.length + ' headings are quiet (half at most); a heading dealt D or S is never set back to a section-heading size (40 to 56px at 1440 is neither role). One dominant thing a scene, a quiet scene under 25 words; the scale changes hard from scene to scene.',
   ];
   out.push('captions: words on a photograph (a bleed or split scene, the photo-bleed hero and its returns, each hour of day-journey, each step of pinned-chapter or sideways-chapter): a type-only caption, class sc-caption, over the picture\'s own dark area or a soft scrim from its edge, or to the left or right of the picture on the page ground; never under it (the gate FAILs a caption under a picture, visual-caption), never a filled panel, card or box over a photograph (no background, border or radius on the words).');
-  if (prac.length) out.push('practical (' + prac.map((s) => s.id + (s.ground ? ' on ' + s.ground : '')).join(', ') + '): a scene like the others, on its dealt ground (the page’s or the colour idea’s), never a white or pale panel laid on a cream, coloured or dark page. The heading in the statement role' + face + ' (at display size where the posters line makes it the poster of its screen); the form or the prices at the scene’s scale: fields set straight on the ground in the page’s type (a rule under each or a tint of the ground, the label in the text face, inputs 18px or more), prices as large figures in a row or a plain list, one button. ' + (prac.length > 1 ? 'The two practical rows stand near the end of the page; ' : 'It stands near the end of the page; ') + 'prices, hours or a short form earlier on the page are set as plain lines inside a split or a quiet scene, never a third panel.');
-  return out;
-}
-
-/* every screen a poster (fix-42 deal item 1; r20's critic: "the stories are there, they lack the scale to land"). On
-   each 900px screen one element owns it: a picture edge to edge (40% of the screen or more, no card or box on it, type
-   set on it) or a line of type at 8vw or more. The deal names, per scene row, how many screens it takes and the poster
-   of each; a row never takes more screens than it has posters. A row that can give none (a list, a few lines of text)
-   is set as type at display size or folded into its neighbour, and the plan says which. The held stage's beats each
-   name their own picture and word: no two beats on one picture, no heading held unchanged over two beats (r20 Saal 4's
-   f7=f8 and f9=f10, Osteria's heading over f4 to f6).
-   o: rows ({ id, family, shows }), moments (typeEvents().moments), heldRow, beats, big (dealBig's, with also and glazes),
-      patterns ([{ row, form }]), keep (row ids that keep a screen of their own: the second change, the callback)
-   returns [{ row, role, screens, how: 'picture' | 'type' | 'stage' | 'fold', into?, posters: [{ kind: 'picture' | 'type', what, word? }] }]
-   (plan.json posters) */
-const LIST_ROW = /^(?:menu|menu-offer|pricing|plans?|faq|questions|hours|visit-hours|event-list|timetable|figures|product-shelf|index|specs?|spec-table|comparison|compare-table|steps|logos?|logo-row)$/;
-const beatParts = (shows) => {
-  const parts = String(shows || '').split(/\s*,\s*then\s+|\s*;\s*|\s+then\s+|\s*,\s*and\s+|\s+and\s+|\s*,\s*/).map((t) => t.trim()).filter(Boolean);
-  return parts.length > 1 && parts.every((t) => t.split(/\s+/).length >= 2) ? parts : [];
-};
-export function dealPosters(scenes = [], o = {}) {
-  const rowOf = new Map((o.rows || []).map((r) => [String(r.id), r])), big = o.big || {};
-  const moment = new Map((o.moments || []).map((m) => [String(m.row), m]));
-  const form = new Map((o.patterns || []).map((p) => [String(p.row), String(p.form || '')]));
-  const held = String(o.heldRow || ''), keep = new Set((o.keep || []).map(String));
-  const subject = (s) => { const t = String(rowOf.get(String(s.id))?.shows || '').trim().replace(/\.$/, ''); return t && !nothing(t) ? t : ''; };
-  const piece = (s) => (s.id === big.row && THREE_OBJECTS.includes(big.id) ? 'the ' + big.id.replace(/-/g, ' ') + ' in 3D' : s.id === big.also?.row ? 'the ' + big.also.id.replace(/-/g, ' ') + ' in 3D' : '');
-  const PICTURE = new Set(['bleed', 'split', 'object', 'screen']);
-  const out = scenes.map((s, i) => {
-    const id = String(s.id), what = piece(s) || subject(s), m = moment.get(id), r = rowOf.get(id) || {};
-    const base = { row: id, role: s.role, screens: 1 };
-    // the held stage: a beat a screen, each beat its own picture and its own word
-    if (i > 0 && id === held) {
-      const n = Math.max(2, Math.min(6, Number(o.beats) || big.glazes?.length || 3));
-      const glazes = big.glazes || [], parts = glazes.length ? [] : beatParts(subject(s));
-      const thing = what || 'the stage\'s subject';
-      const posters = Array.from({ length: n }, (x, k) => glazes[k]
-        ? { kind: 'picture', what: 'the piece in ' + glazes[k].name, word: glazes[k].name }
-        : { kind: 'picture', what: parts[k] || (parts.length ? 'a further picture of its own (the next state, crop or moment of the stage, none of the ' + k + ' before it)' : thing + ', picture ' + (k + 1) + ' of ' + n + ' (its own state, crop or moment)'), word: k === 0 && m ? m.word : '' });
-      return { ...base, screens: n, how: 'stage', posters };
-    }
-    if (PICTURE.has(s.role) && i > 0 || (i === 0 && s.role !== 'display')) return { ...base, how: 'picture', posters: [{ kind: 'picture', what: what || (s.role === 'screen' ? 'the app\'s own view' : s.role === 'object' ? 'the product or the one thing of this scene' : 'the scene\'s picture'), ...(m ? { word: m.word } : {}) }] };
-    if (s.role === 'display') return { ...base, how: 'type', posters: [{ kind: 'type', what: m ? '"' + m.word + '"' : 'the scene\'s one line (a word, a name or a figure of its own)', ...(m ? { word: m.word } : {}) }] };
-    if (s.role === 'practical') {
-      const f = form.get(id) || r.family || '', priced = /pricing|plans?|menu|rates?|tickets?/.test(f + ' ' + id);
-      return { ...base, how: 'type', posters: [{ kind: 'type', what: priced ? 'its first price or figure' : 'its heading (four words at most)' }] };
-    }
-    // quiet: its display moment, a list or a statement set as type, else folded into a neighbour that has a picture
-    if (m) return { ...base, how: 'type', posters: [{ kind: 'type', what: '"' + m.word + '"', word: m.word }] };
-    const f = form.get(id) || '';
-    if (LIST_ROW.test(f) || LIST_ROW.test(r.family || '')) return { ...base, how: 'type', list: true, posters: [{ kind: 'type', what: 'the first name, price or figure of its list' }] };
-    if (WORDY.test(r.family || '') || /statement|quote/.test(f) || keep.has(id) || i === scenes.length - 1) return { ...base, how: 'type', posters: [{ kind: 'type', what: 'its one line (the statement itself, two to five words)' }] };
-    return { ...base, how: 'fold', screens: 0, posters: [] };
-  });
-  // a fold needs a neighbour with a picture that is not the hero, not the held stage and not taken by another fold
-  const taken = new Set();
-  out.forEach((p, i) => {
-    if (p.how !== 'fold') return;
-    const fits = (j) => j > 0 && out[j] && out[j].how === 'picture' && !taken.has(j);
-    const j = fits(i + 1) ? i + 1 : fits(i - 1) ? i - 1 : -1;
-    if (j > 0) { p.into = out[j].row; taken.add(j); }
-    else { p.how = 'type'; p.screens = 1; p.posters = [{ kind: 'type', what: 'its one line (a name, a figure or the statement itself)' }]; }
-  });
-  return out;
-}
-export function posterLines(posters = [], scenes = [], o = {}) {
-  const role = new Map(scenes.map((s) => [String(s.id), s.role]));
-  const total = posters.slice(1).reduce((n, p) => n + p.screens, 0);
-  const picture = (p, r) => 'poster: ' + p.what + ',' + (r === 'bleed' ? ' edge to edge, its words on it'
-    : r === 'split' ? ' to the screen\'s edge over 40% of the screen or more, its words beside it on the ground'
-    : r === 'object' ? ' large and alone over 40% of the screen or more (no card or box around it), its words on its ground'
-    : r === 'screen' ? ' at full size edge to edge (no card or box around it), its words on it or in a narrow band beside it'
-    : ' edge to edge, its words on it') + (p.word ? ' ("' + p.word + '" at display size on it)' : '');
-  const out = ['every 900px screen has one owner: a picture edge to edge (one picture, film, 3D piece or screen over 40% of the screen or more, no card or box on it, type set on it) or a line of type at 8vw or more (115px at 1440). ' + total + ' screens after the hero, a poster each (plan.json posters); a row takes as many screens as it has posters, never more, and a screen with neither is merged into its neighbour or cut. The gate measures it at every one-screen step (poster-screen).'];
-  for (const p of posters) {
-    const r = role.get(p.row) || p.role, sc = p.screens + (p.screens === 1 ? ' screen' : ' screens');
-    if (p.how === 'stage') out.push(p.row + ' · ' + sc + ', the held stage, a beat a screen · ' + p.posters.map((b, k) => 'beat ' + (k + 1) + ' poster: ' + b.what + ', edge to edge, ' + (b.word ? 'its word "' + b.word + '"' : 'its own word or line') + ' on it').join(' · ') + '. No picture stands for two beats, and no heading stays unchanged over two beats: the words change with the picture (the row\'s heading stands on beat 1 only, or each beat\'s line takes its place).');
-    else if (p.how === 'picture') out.push(p.row + ' · ' + sc + ' · ' + picture(p.posters[0], r));
-    else if (p.how === 'fold') out.push(p.row + ' · no screen of its own · no poster (a few lines of text): folded into ' + p.into + ', as a band of a third of a screen at most set against that poster with no gap, or as lines on that picture; never a screen of small text alone.');
-    else out.push(p.row + ' · ' + sc + ' · poster: ' + p.posters[0].what + ' at 8vw or more' + (r === 'display' ? ', one line' : r === 'practical' ? ' (set as type at display size, over the statement size), ' + (/price|figure/.test(p.posters[0].what) ? 'the other prices as plain rows' : 'the fields') + ' under it in the same screen'
-      : p.list ? ' (no picture: the list is set as type at display size), the other items as plain rows under it in the same screen' : ' (no picture: set as type at display size), the rest one lead under it'));
-  }
-  // (a held stage whose row the plan does not know yet: no Turn line in the copy notes)
-  if (o.stage && !posters.some((p) => p.how === 'stage')) out.push('the held stage (' + o.stage.id + ', on the row of the turn) · ' + o.stage.beats + ' screens, a beat a screen, each beat its own picture edge to edge and its own word or line on it. No picture stands for two beats, and no heading stays unchanged over two beats. Write the Turn line in .taste-skill/copy.md and plan again: the beats of that row are named then.');
+  if (prac.length) out.push('practical (' + prac.map((s) => s.id + (s.ground ? ' on ' + s.ground : '')).join(', ') + '): a scene like the others, on its dealt ground (the page’s or the colour idea’s), never a white or pale panel laid on a cream, coloured or dark page. The heading in the statement role' + face + '; the form or the prices at the scene’s scale: fields set straight on the ground in the page’s type (a rule under each or a tint of the ground, the label in the text face, inputs 18px or more), prices as large figures in a row or a plain list, one button. ' + (prac.length > 1 ? 'The two practical rows stand near the end of the page; ' : 'It stands near the end of the page; ') + 'prices, hours or a short form earlier on the page are set as plain lines inside a split or a quiet scene, never a third panel.');
   return out;
 }

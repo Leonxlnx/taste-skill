@@ -1912,11 +1912,9 @@ if (cmd === 'deal') {
     return { id, ...G[id] };
   })();
   const typeEv = sd.typeEvents(scenes, { ...bigPiece, ...storyBack }, { brief: briefWords, name: clientName, page, turnRow: turn.row || '', signature: signatureRow, rows: sdRows });
-  // every screen a poster (fix-42 deal item 1): per scene row its screens and the poster of each (plan.json posters)
-  const posters = sd.dealPosters(scenes, { rows: sdRows, moments: typeEv.moments, heldRow: big?.row && (big.kind === 'architecture' || big.hold) ? big.row : '', beats: stageBeats || big?.hold || 0, big: bigPiece, patterns: library.sections, keep: [storyBack.second?.row, storyBack.callback?.row].filter(Boolean) });
   const plan = {
     architecture: architecture.pick.id,
-    ...(photoGrade ? { grade: photoGrade } : {}), typeEvents: typeEv, posters,
+    ...(photoGrade ? { grade: photoGrade } : {}), typeEvents: typeEv,
     scenes, moment: big,
     picture: { id: pictureDeal.pick.id, family: pictureDeal.pick.family, returns: pictureDeal.returns }, words: wordsDeal, scale: scaleDeal.id, wordmark: { face: wordmarkDeal.face, big: wordmarkDeal.big },
     rhythm, ...(signatureOwn ? { signature: signatureOwn } : {}),
@@ -2005,7 +2003,6 @@ if (cmd === 'deal') {
   line('wordmark', studyL.wordmark.split('<skill>').join(ref));
   sd.bigLines(bigPiece, { turnRow: turn.row || '', photoPage: photoOnPage, architecture: { id: architecture.pick.id, holds: !!architecture.held } }).forEach((l, i) => i ? console.log(pad + l.split('<skill>').join(ref)) : line('big', l.split('<skill>').join(ref)));
   sd.sceneLines(scenes, { display: type.display?.family, text: type.text?.family }).forEach((l, i) => i ? console.log(pad + l) : line('scenes', l));
-  sd.posterLines(posters, scenes, { stage: architecture.held && !big?.row ? { id: architecture.pick.id, beats: Math.max(2, Math.min(6, stageBeats || 4)) } : null }).forEach((l, i) => i ? console.log(pad + l) : line('posters', l));
   // a menu, shop or price list whose brief names no price (fix-39 deal item 4, as the orchestrator turned it: prices come
   // only from the brief, references/copy.md; r19 Osteria's menu was a pale grid of "€ –" cells): the price stays the
   // client's to fill and the scene is still finished, its names large and the to-fill price small after each name
@@ -2024,7 +2021,7 @@ if (cmd === 'deal') {
     const turnAt = turn.row ? sdRows.findIndex(r => r.id === turn.row) : -1;
     const earlyRows = toolForm || sdRows.length < 6 ? [] : sdRows.filter((r, i) => i > 0 && (i < 4 || (turnAt > 0 && i < turnAt)) && i < sdRows.length - 1 && (EARLY_PRACTICAL.test(r.family || '') || r.form)).map(r => r.id.split(/\s/)[0]);
     const formRow = scenes.find(s => s.role === 'practical' && (sdRows.find(r => r.id === s.id)?.form || /form|booking|contact|order|quote|tickets?/.test((sdRows.find(r => r.id === s.id)?.family || '') + ' ' + s.id)))?.id;
-    line('forms', 'the story runs first: forms, menus, prices and FAQ come after its turn' + (turn.row ? ' (' + turn.row + ')' : '') + ', one practical scene each at most, in the page\'s own look (a menu or a price list as names and prices at display size, as the posters line sets them; never a template block or a pale panel). '
+    line('forms', 'the story runs first: forms, menus, prices and FAQ come after its turn' + (turn.row ? ' (' + turn.row + ')' : '') + ', one practical scene each at most, in the page\'s own look (its type, its ground, its spacing; never a template block or a pale panel). '
       + (earlyRows.length ? earlyRows.join(', ') + ' stand' + (earlyRows.length === 1 ? 's' : '') + ' before the story has turned: build ' + (earlyRows.length === 1 ? 'it' : 'them') + ' as part of the story, no fields and no price cards there (the hours or the prices as one line in the scene, the times on the picture). ' : '')
       + (formRow ? 'One form on the page, ' + formRow.split(/\s/)[0] + ', at the close:' : 'One form on the page at most, in its last practical scene:') + ' every other ask (the nav action, the close\'s button, an enquiry for a private room, a group or a quote) is a button or a link to it, never a second form' + (book ? '; the bar of the booking line is that form\'s short entry, closed in the nav or one thin row, never a block of fields in the story' : '') + '. No booking bar on the hero or right after it when the page ends on its form.');
     sd.typeEventLines(typeEv).forEach((l, i) => i ? console.log(pad + l) : line('type scale', l));
@@ -2050,7 +2047,7 @@ if (cmd === 'deal') {
     const lastForm = scenes.find(s => s.role === 'practical')?.id.split(/\s/)[0] || '';
     const tool = /\b(?:calculator|quote tool|estimator|configurator|converter|checker|generator|form builder)\b/i.test(briefWords);
     line('order', (tool ? 'the configurator is the offer and may stand in the first three sections, its choices as plain controls on the scene\'s ground; ' : '')
-      + 'the collection' + (shopRow ? ' (' + shopRow + ')' : '') + ' may stand early, before the turn: each piece a poster (the piece large, its price at display size) with its choices beside it as plain controls (the glaze or the size, the count, an add button), no text fields, no price panels and no form there. The order\'s contact fields (name, address, email) stand in the one form scene at the close' + (lastForm ? ', ' + lastForm : '') + ', with the supplied delivery and return terms' + (close === 'close-split' ? ' as its facts' : close ? ' in its .terms line' : '') + '.');
+      + 'the collection' + (shopRow ? ' (' + shopRow + ')' : '') + ' may stand early, before the turn: each piece shown at a sensible size with its price and its choices beside it as plain controls (the glaze or the size, the count, an add button), no text fields, no price panels and no form there. The order\'s contact fields (name, address, email) stand in the one form scene at the close' + (lastForm ? ', ' + lastForm : '') + ', with the supplied delivery and return terms' + (close === 'close-split' ? ' as its facts' : close ? ' in its .terms line' : '') + '.');
   }
   const heroBeat = rows.length ? rowBeat(rows[0].split('|')[0].trim()) : (story.beats[0]?.id || '');
   line('entrance', (keep && !keep.motionDeal && ['fade','rise'].includes(entrance.id) ? 'data-enter="stagger" on the hero, as this plan first printed it (references/motion.md)' : entranceLine(entrance)) + ' · shows: ' + (heroBeat || 'the hero') + ' (the offer arriving, quiet, on the page\'s one curve)');
