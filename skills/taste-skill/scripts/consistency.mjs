@@ -5266,8 +5266,8 @@ function lib(itemContext) {
     for (const d of el.querySelectorAll('*')) if (ownText(d) && shown(d)) fs = Math.max(fs, parseFloat(CS(d).fontSize) || 0);
     // the ground it sits on (a button on a brand band is the page's button inverted: same-action reads the pair as one action)
     let bdHex = null; if (fill && !fill.gradient) { try { const b0 = backdrop(el); if (b0 && b0.a >= 0.5) bdHex = hex(b0); } catch {} }
-    // the brand field it stands on (fix-39 item 1, r19 Tracewell): on the kit's .ground-brand the primary fills with the
-    // field's ink and the secondary outlines in it; the end of the run reads that pair as the page's pair inverted
+    // the brand field or dark ground it stands on (fix-39 item 1, r19 Tracewell and Halde): there the primary fills with
+    // the ground's ink and the secondary outlines in it; the end of the run reads that pair as the page's pair inverted
     const fl = brandField(el);
     const inv = fl && !disc ? (fill && !fill.gradient && fieldInk(fill, fl.ink) ? 'fill' : !fill && stroke && fieldInk(stroke, fl.ink) ? 'outline' : null) : null;
     return { shape, slant, fill: fill ? (fill.gradient ? 'gradient' : hex(fill)) : null, stroke: stroke ? hex(stroke) : null, ink: hex(rgba(c.color)), bd: bdHex, text: txt.slice(0, 40), h: Math.round(h), fs: fs || parseFloat(c.fontSize) || 16, real: !!real, ...(inv ? { inv } : {}) };
@@ -5282,8 +5282,15 @@ function lib(itemContext) {
     for (let a = el.parentElement; a && a !== document.documentElement && a !== document.body; a = a.parentElement) {
       const g = a.getAttribute('data-ground');
       if (a.classList.contains('ground-brand') || a.classList.contains('ground-accent') || (g && /accent|brand|--p-field/i.test(g))) return { el: a, ink: rgba(CS(a).color) };
-      if ((g && g !== 'screen') || /\bground-(base|surface|inverse)\b/.test(a.className && a.className.baseVal === undefined ? a.className : '')) return null;
+      // a dark ground (the inverse, a data-tone="dark" scene, a dark hero: r19 Halde) inverts the primary the same way
+      if (a.classList.contains('ground-inverse') || a.getAttribute('data-tone') === 'dark' || (g && /inv|dark|night|black/i.test(g))) return { el: a, ink: rgba(CS(a).color), dark: true };
+      if ((g && g !== 'screen') || /\bground-(base|surface)\b/.test(a.className && a.className.baseVal === undefined ? a.className : '')) return null;
     }
+    // a ground that reads dark behind it (relative luminance under 0.18) with light ink
+    { let d0 = null; try { d0 = backdrop(el); } catch {}
+      if (d0 && d0.a >= 0.5 && 0.2126 * lin255(d0.r) + 0.7152 * lin255(d0.g) + 0.0722 * lin255(d0.b) < 0.18) {
+        for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) if (rgba(CS(a).backgroundColor).a >= 0.5) { const ink = rgba(CS(a).color); if (ink.r + ink.g + ink.b > 540) return { el: a, ink, dark: true }; break; }
+      } }
     if (accHue === undefined) { const v = getComputedStyle(document.documentElement).getPropertyValue('--p-accent').trim() || getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(); const q = v ? hsl(rgba(v)) : null; accHue = q && q.s >= 0.35 && q.l > 0.15 && q.l < 0.85 ? q.h : null; }
     if (accHue == null) return null;
     let b0 = null; try { b0 = backdrop(el); } catch {}
@@ -5293,6 +5300,7 @@ function lib(itemContext) {
     for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) if (rgba(CS(a).backgroundColor).a >= 0.5) return { el: a, ink: rgba(CS(a).color) };
     return null;
   }
+  const lin255 = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
   // the field's ink, or near white (the kit's inverted primary on a saturated field)
   const fieldInk = (c, ink) => cdist(c, ink) <= 28 || (c.r >= 225 && c.g >= 225 && c.b >= 225);
 

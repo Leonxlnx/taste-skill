@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// brand-buttons (fix-39 gate item 1): on the kit's brand field (.ground-brand, a data-ground naming the accent, or a
+// brand-buttons (fix-39 gate item 1, widened to dark grounds after r19 Halde): on the kit's brand field (.ground-brand, a data-ground naming the accent, or a
 // ground in the accent's hue) the primary inverts to a fill in the field's ink and the secondary to an outline in it.
 // consistency.mjs reads that pair as the page's pair: the nav's accent "Install Tracewell" and the hero's white one are
 // one action (no same-action), and the screen holds two looks (no button-styles). A real third look on that screen (a
@@ -29,6 +29,7 @@ const page = (field, extra) => `<!doctype html><html lang="en"><head><meta chars
   .btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:24px;font:600 16px/1 system-ui;text-decoration:none;box-sizing:border-box;border:1.5px solid transparent}
   .btn--primary{background:var(--p-accent);color:#fff} .btn--secondary{background:transparent;color:#000;border-color:#000}
   .field .btn--primary{background:var(--p-accent-ink);color:var(--p-accent)} .field .btn--secondary{color:#fff;border-color:#fff}
+  .night{background:#0f1012;color:#f4f2ee} .night .btn--primary{background:#f4f2ee;color:#0f1012} .night .btn--secondary{color:#f4f2ee;border-color:#f4f2ee}
   .btn--dark{background:#111;color:#fff} .cta{display:flex;gap:16px;margin-top:32px}
   header .btn{height:40px;font-size:15px}
 </style></head><body>
@@ -44,6 +45,9 @@ const page = (field, extra) => `<!doctype html><html lang="en"><head><meta chars
 fs.writeFileSync(path.join(dir, 'class.html'), page('class="field ground-brand"', ''));
 fs.writeFileSync(path.join(dir, 'ground.html'), page('class="field" data-ground="--p-accent"', ''));
 fs.writeFileSync(path.join(dir, 'hue.html'), page('class="field"', ''));
+// a dark hero (r19 Halde): the primary in the ground's ink, the outline in it, by the kit's class and by its colour alone
+fs.writeFileSync(path.join(dir, 'inverse.html'), page('class="night ground-inverse"', ''));
+fs.writeFileSync(path.join(dir, 'dark.html'), page('class="night"', ''));
 fs.writeFileSync(path.join(dir, 'third.html'), page('class="field ground-brand"', '<a class="btn btn--dark" href="#call">Book a call</a>'));
 
 const OTHERS = ['--no-address', '--no-motion-hooks', '--no-area', '--no-story', '--no-choices', '--no-rules', '--no-study', '--no-phone2'];
@@ -55,10 +59,10 @@ const findings = async (name) => {
 };
 let failed = null;
 try {
-  for (const name of ['class', 'ground', 'hue']) {
+  for (const name of ['class', 'ground', 'hue', 'inverse', 'dark']) {
     const f = await findings(name);
     assert.deepEqual(f.map((x) => `${x.check}: ${x.msg}`), [], `${name}: the inverted pair on the brand field is the page's pair`);
-    ok(`${name}: the white primary and white outline on the magenta field read as the page's pair (no button-styles, no same-action)`);
+    ok(`${name}: the primary and outline in the ground's ink on the ${/inverse|dark/.test(name) ? 'dark hero' : 'magenta field'} read as the page's pair (no button-styles, no same-action)`);
   }
   const t = await findings('third');
   assert.ok(t.some((x) => x.check === 'button-styles' && /Book a call/.test(x.msg)), 'a dark fill beside the inverted pair is a third look: ' + JSON.stringify(t.map((x) => x.msg)));
