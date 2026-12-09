@@ -46,9 +46,11 @@
        in the day. data-ar-from and data-ar-to are the first and last hour (the opening hours, check-in to
        check-out, a shift). Set --ar-day-a, --ar-day-b and --ar-day-c on .ar-day to three grounds of the page's
        palette that all hold the ink (morning, midday, evening); the ticks in the bar are real hours.
-       The track is this <section> itself, a direct child of <main>: no wrapper element around it or around the
-       hours. Without scripts, on a phone and with reduced motion each hour is a plain block with its picture. -->
-  <section class="ar-day" id="day" data-ar-track data-ar-steps data-ar-from="[8]" data-ar-to="[17]" aria-labelledby="hour-0-h">
+       The track is a <div data-ar-track> directly in <main>, a transparent wrapper: the stage and then each hour as
+       a real <section> with its own h2, direct children of the track (the gate reads each as a page section; neither
+       the track nor an hour needs data-scene). Give each hour the id of its row in the section plan. Without
+       scripts, on a phone and with reduced motion each hour is a plain section with its picture. -->
+  <div class="ar-day" id="day" data-ar-track data-ar-steps data-ar-from="[8]" data-ar-to="[17]">
     <div class="ar-stage ar-day__stage">
       <figure class="ar-plate" data-ar-state="0">[picture: the first hour, the whole frame]</figure>
       <figure class="ar-plate" data-ar-state="1">[picture: the next hour: another place, crop or light]</figure>
@@ -56,13 +58,11 @@
       <figure class="ar-plate" data-ar-state="3">[picture: how the day ends]</figure>
       <div class="ar-day__bar" aria-hidden="true"><div><span>[8:00]</span><span>[11:00]</span><span>[14:00]</span><span>[17:00]</span><span class="ar-day__hand" data-ar-clock></span></div></div>
     </div>
-    <div class="ar-day__hours">
-      <article class="ar-hour ar-step" data-ar-step="0"><div class="ar-hour__text"><h2 id="hour-0-h"><span class="ar-hour__time">[8:00]</span> [What happens first]</h2><p>[One or two sentences with a fact.]</p></div></article>
-      <article class="ar-hour ar-step" data-ar-step="1"><div class="ar-hour__text"><h3><span class="ar-hour__time">[10:30]</span> [What happens next]</h3><p>[One or two sentences with a fact.]</p></div></article>
-      <article class="ar-hour ar-step" data-ar-step="2"><div class="ar-hour__text"><h3><span class="ar-hour__time">[12:00]</span> [The middle of the day]</h3><p>[One or two sentences with a fact.]</p></div></article>
-      <article class="ar-hour ar-step" data-ar-step="3"><div class="ar-hour__text"><h3><span class="ar-hour__time">[17:00]</span> [How the day ends]</h3><p>[One or two sentences with a fact.]</p></div></article>
-    </div>
-  </section>
+    <section class="ar-hour ar-step" id="hour-0" data-ar-step="0" aria-labelledby="hour-0-h"><div class="ar-hour__text"><h2 id="hour-0-h"><span class="ar-hour__time">[8:00]</span> [What happens first]</h2><p>[One or two sentences with a fact.]</p></div></section>
+    <section class="ar-hour ar-step" id="hour-1" data-ar-step="1" aria-labelledby="hour-1-h"><div class="ar-hour__text"><h2 id="hour-1-h"><span class="ar-hour__time">[10:30]</span> [What happens next]</h2><p>[One or two sentences with a fact.]</p></div></section>
+    <section class="ar-hour ar-step" id="hour-2" data-ar-step="2" aria-labelledby="hour-2-h"><div class="ar-hour__text"><h2 id="hour-2-h"><span class="ar-hour__time">[12:00]</span> [The middle of the day]</h2><p>[One or two sentences with a fact.]</p></div></section>
+    <section class="ar-hour ar-step" id="hour-3" data-ar-step="3" aria-labelledby="hour-3-h"><div class="ar-hour__text"><h2 id="hour-3-h"><span class="ar-hour__time">[17:00]</span> [How the day ends]</h2><p>[One or two sentences with a fact.]</p></div></section>
+  </div>
   <!-- FILLER, not part of the architecture: The way there and the hours. Replace this whole section with the kit section the PLAN
        deals for this beat (assets/sections/sec-*.html), at the kit's own scale. Nothing with data-ar-filler ships. -->
   <section class="section" id="visit" data-ar-filler aria-labelledby="visit-h">

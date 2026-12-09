@@ -65,9 +65,11 @@ beside it are the one runtime. `assets/architecture/index.json` holds the fits t
 type; a page whose hero is a picture, an object or a screen is dealt another architecture.
 
 The track element stands directly in `<main>`. A `<section>` or `<article>` with `data-ar-track` is
-the section itself: one heading, its steps as `<article data-ar-step>` inside. Only `snap-chapters`
-keeps a `<div data-ar-track>` around its chapter sections; no other wrapper element goes around a
-track or around the sections of the page. `day-journey` is one held stage: the section is pinned a
+the section itself: one heading, its steps as `<article data-ar-step>` inside. A track that is not a
+section (`<div data-ar-track>`: `snap-chapters`, `day-journey`) is a transparent wrapper: its child
+`<section>`s are the page's sections, one `h2` each, direct children of the track. Neither the track
+nor the wrapper needs `data-scene`; no other wrapper element goes around the sections of the page.
+`day-journey` is one held stage: the track is pinned a
 screen an hour, the ground of the whole screen and the hour's picture (`data-ar-state`) change while
 it is held, and the bar keeps the time.
 

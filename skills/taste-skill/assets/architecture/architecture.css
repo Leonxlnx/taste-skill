@@ -245,9 +245,8 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
    ===================================================================================================== */
 .ar-day { --ar-day-a: color-mix(in oklab, var(--p-bg) 90%, var(--p-accent)); --ar-day-b: var(--p-bg); --ar-day-c: var(--p-surface); padding-block: var(--s-9); }
 .ar-day__bar { display: none; }
-.ar-day .ar-stage, .ar-day__hours { width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
-.ar-day__hours { display: grid; gap: var(--s-9); }
-.ar-hour { display: grid; gap: var(--s-5); }
+.ar-day .ar-stage, .ar-day > .ar-hour { width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
+.ar-hour { display: grid; gap: var(--s-5); padding-block: var(--s-7); }
 .ar-hour > .ar-plate { margin-top: var(--s-3); }
 .ar-hour__text { display: grid; gap: var(--s-4); }
 .ar-hour__text :is(h2, h3) { max-width: 16ch; }
@@ -266,8 +265,8 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 .ar-on .ar-day__bar { display: block; position: absolute; left: 0; right: 0; top: var(--ar-top); z-index: 4; height: 44px; background: var(--ar-day-now); }
 .ar-on .ar-day__bar > div { position: relative; width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; height: 44px; display: flex; justify-content: space-between; align-items: center; font-size: var(--t-body); font-variant-numeric: tabular-nums; color: var(--muted); }
 .ar-on .ar-day__hand { position: absolute; left: calc(var(--ar-p) * 100%); top: 50%; translate: -50% -50%; background: var(--ink); color: var(--bg); padding: 4px 10px; border-radius: 99px; font-weight: 600; white-space: nowrap; }
-.ar-on .ar-day__hours { position: relative; z-index: 1; margin-top: calc(-1 * var(--ar-vh)); gap: 0; pointer-events: none; }
-.ar-on .ar-day .ar-hour { min-height: var(--ar-vh); align-content: center; justify-items: start; }
+.ar-on .ar-day .ar-hour { position: relative; z-index: 1; min-height: var(--ar-vh); padding-block: 0; align-content: center; justify-items: start; pointer-events: none; background: none; }
+.ar-on .ar-day .ar-stage + .ar-hour { margin-top: calc(-1 * var(--ar-vh)); }
 .ar-on .ar-day .ar-hour:last-child { min-height: calc(var(--ar-vh) * 1.1); }
 .ar-on .ar-day .ar-hour__text { pointer-events: auto; max-width: min(36%, 420px); }
 .ar-on .ar-day[data-side="left"] .ar-hour { justify-items: end; }
