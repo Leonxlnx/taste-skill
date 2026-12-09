@@ -8809,7 +8809,18 @@ function lib(itemContext) {
       }
       const groups = [];
       for (const it of items) { const g = groups.filter((q) => q.some((o) => same(o, it))); if (!g.length) groups.push([it]); else { g[0].push(it); for (const h of g.slice(1)) { g[0].push(...h); groups.splice(groups.indexOf(h), 1); } } }
-      for (const list of groups) {
+      // the plan's callback close (big.callback, photo-bleed: the hero's picture again in its last light) may show a hero
+      // picture once more: inside a [data-callback] element in the page's last screens, in another crop (aspect, object
+      // position or size); one such return a page, the same frame twice is still a repeat (r19 Osteria: the deal asked, the gate failed it)
+      let callbackUsed = false;
+      const cropOf = (o) => { const r = o.i.getBoundingClientRect(); return { ar: r.width / Math.max(1, r.height), pos: getComputedStyle(o.i).objectPosition, w: r.width }; };
+      const endTop = document.documentElement.scrollHeight - innerHeight * 2.5;
+      for (let list of groups) {
+        if (!callbackUsed && list.length >= 2) {
+          const first = [...list].sort((p, q) => p.top - q.top)[0], cb = list.find((o) => o !== first && o.i.closest('[data-callback]') && o.top >= endTop);
+          if (cb && first.top < innerHeight) { const A = cropOf(first), B = cropOf(cb);
+            if (Math.abs(A.ar / B.ar - 1) > 0.1 || A.pos !== B.pos || Math.abs(A.w / Math.max(1, B.w) - 1) > 0.25) { callbackUsed = true; list = list.filter((o) => o !== cb); } }
+        }
         // apart on the page (a crossfade's two copies, a loop's duplicate, sit at one place)
         const tops = list.map((o) => o.top);
         if (list.length >= 2 && Math.max(...tops) - Math.min(...tops) > innerHeight * 0.5 && !list.some((o) => o.i.closest('[class*="marquee"], [class*="ticker"], [aria-hidden="true"]'))) {
