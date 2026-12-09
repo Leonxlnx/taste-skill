@@ -288,7 +288,7 @@ world within the limits of `expressive.md`, each naming its source.
      radius; no new font or colour); worked examples in `assets/own/`. Interaction is
      click, tap and keyboard: tabs, a toggle, a slider, a stepper, an accordion, a chart readout.
      Show the result of the visitor’s action with `data-m-progress`, `data-m-draw` or `data-m-count` (`motion.md`).
-   - **Photo sections:** the kit's compositions and recipes (`sections-library.md`), directed
+   - **Photo sections:** the kit's compositions and recipes (`sections-library.md`; `sec-photo-band` brings the hero's photograph back full bleed mid-page as a `bleed` scene), directed
      with `subskills/image-direction` when the page has six photographs or more.
    - **Kit parts** (UI fragments, diagram cards, effects, moments, scenes) are mounted exactly as
      their reference says, with every name, number and logo rewritten to the client's; run
@@ -326,7 +326,9 @@ world within the limits of `expressive.md`, each naming its source.
    again (one gate round; report its verdict; at `GATE: OPEN` stop fixing); never re-arm a closed build with `--start`. When the user tells you to stop or ship as
    it is, `gate.mjs --done "<what they said>"`. Never edit the kit's files or hide anything from
    the checker. A FAIL you judge false is waived in `.taste-skill/waivers.json` with its reason
-   (`gate.md`), never fixed by gaming the check.
+   (`gate.md`), never fixed by gaming the check. Inside a scene, the big piece and the experience the gate judges breakage, not
+   composition (`gate.md`, The composed licence): bleed, overlap and scale freely there; overflow, contrast, cut text
+   and the house rules still hold. `experience-missing`, `big-missing` and picture-cover's first-screen FAIL take no waiver.
 
    **The close look.** When every check passes, the gate stops at `GATE: FAIL 1 (polish-missing:
    the polish step, not a round)`. Run `inspect.mjs index.html --round --profile <dir>`. Open
