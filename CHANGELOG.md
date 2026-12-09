@@ -31,6 +31,12 @@ Pages built on 2.5.4 shared one module: a small heading top left, a lead, boxed 
 - Practical rows (prices, forms, hours) are scenes on the page ground, never a white slab; library patterns go only on practical rows.
 - Photographs carry the brief's subject words in every search, five or six at most without the client's own, no museum catalogue pieces for a living maker, 1600px for bleeds. Place, food and goods heroes open on a photograph; software screens on a dark or brand ground.
 - The back half keeps the story: a second change past the middle and a close that calls back to the opening.
+- Type as an event: statement headings at 5.5 to 7vw and one or two display moments a page (the word or figure the story turns on, 12 to 22vw), named in the plan.
+- Captions on a photograph are type over a scrim or beside the picture, never a filled panel.
+- A place's hero is a photograph of the place; a terrain or map piece becomes the arrival scene. Software heroes with the screen leave the centred template.
+- No forms in the first three screens after the hero, one form scene a page. The faded giant footer name is no longer a default close.
+- One grade for a page's photographs (`data-grade`, applied by the kit to photographs only). Prices still come only from the brief; a page without them gets a finished layout, not a column of dashes.
+- Dealt motion moves land where their object changes and carry `data-move`.
 
 ### Gate
 
@@ -38,7 +44,9 @@ Pages built on 2.5.4 shared one module: a small heading top left, a lead, boxed 
 - New WARNs: boxed-flood, slab, readable-size, photo-off-subject, museum-photo, and text a pinned stage cuts under the nav.
 - The composed licence: inside a scene, the big piece, the signature or an experience track, checks that read composition step aside.
 - Ground hand-overs keep about 4:1 contrast at their worst moment. WebGL is allowed on any kind as the big piece, and the checker allows 480 s on WebGL pages. `motion-hold` lets an experience hold up to 8 screens with a beat every 1.5.
-- 42 new tests.
+- Round 19 fixes: a white primary on a brand or dark field counts as the same button; a brand field under body text deepens itself to the body ratio; the day stage's pictures count for its sections; three.js chunk includes pass the shader lint; a lazy 3D big piece has its own JS budget; the 3D kit lowers its pixel ratio and frame rate when frames run slow.
+- New: type-event FAIL (no visible text reaches 9vw), placeholder FAIL (unmarked dashes for figures, TBD, lorem), stage-cut FAIL (a heading cut from above in a pinned stage); WARNs caption-box, motion-dealt, void-screen, forms-twice, photo-grade.
+- 60 new tests.
 
 ## 2.5.4 - unreleased
 
