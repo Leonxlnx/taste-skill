@@ -91,6 +91,20 @@ try {
   for (const h of hs) assert.ok(h.worst >= 3, `handovers(): ${h.from} to ${h.to} worst ${h.worst}`);
   ok('handovers(): ' + hs.map((h) => `${h.from}>${h.to} ${h.worst}`).join(', '));
 
+  // the gate's backdrop() (consistency.mjs, lifted): a part of a live-ground scene sits on the scene's settled ground,
+  // not on the body's colour of the moment (item 5b: a white button on an olive scene was missed by cta)
+  {
+    const cc = fs.readFileSync(path.join(root, 'skills', 'taste-skill', 'scripts', 'consistency.mjs'), 'utf8').replace(/\r\n/g, '\n');
+    const a = cc.indexOf('  const liveGround = '), z = cc.indexOf('\n  }\n', cc.indexOf('  function backdrop(el) {', a));
+    assert.ok(a > 0 && z > a, 'consistency.mjs has no liveGround/backdrop');
+    await ev('scrollTo(0, 0)'); await frames(3);
+    const bd = await ev(`(() => { const CS = (e) => getComputedStyle(e); const rgba = (s) => { const m = String(s).match(/^rgba?\\(\\s*([\\d.]+)[,\\s]+([\\d.]+)[,\\s]+([\\d.]+)(?:\\s*[,/]\\s*([\\d.]+))?\\s*\\)$/); return m ? { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] } : { r: 0, g: 0, b: 0, a: 0 }; };
+      ${cc.slice(a, z + 4)}
+      const t = document.querySelector('#cobalt p.t'); return { bd: backdrop(t), body: getComputedStyle(document.body).backgroundColor }; })()`);
+    assert.deepEqual([bd.bd.r, bd.bd.g, bd.bd.b], [27, 52, 176], 'backdrop() of a part of the cobalt scene at the top of the page: ' + JSON.stringify(bd));
+    ok(`backdrop(): a part of the cobalt scene sits on rgb(27 52 176) while the body shows ${bd.body}`);
+  }
+
   // the fixed-tone scene paints its own ground
   const own = await ev(`getComputedStyle(document.getElementById('fixed')).backgroundColor`);
   assert.match(own, /rgb\(244, 241, 234\)/, 'the fixed-tone scene does not paint its own ground: ' + own);

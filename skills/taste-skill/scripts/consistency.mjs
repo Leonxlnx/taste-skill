@@ -5028,12 +5028,17 @@ function lib(itemContext) {
   }
 
   // what the element looks like: a box (fill, border, shadow, picture, effect) or media
+  // what an element sits on: the first ancestor that paints. A scene on the live ground (assets/scene/scene.js: html.
+  // scn-ground, the section transparent) sits on its own settled ground, --sc-g, not on the body's colour of the moment
+  // (gate-38: a white button on an olive scene read as part of the white page ground at the top, and cta missed it)
+  const liveGround = () => document.documentElement.classList.contains('scn-ground');
   function backdrop(el) {
     for (let a = el.parentElement; a; a = a.parentElement) {
       const c = CS(a);
       if (c.backgroundImage && c.backgroundImage !== 'none') return null;
       const bg = rgba(c.backgroundColor);
       if (bg.a >= 0.5) return bg;
+      if (a.tagName === 'SECTION' && a.hasAttribute('data-scene') && liveGround()) { const g = (a.style.getPropertyValue('--sc-g') || '').trim(); if (g) { const v = rgba(g); if (v.a >= 0.5) return v; } }
     }
     return { r: 255, g: 255, b: 255, a: 1 };
   }
