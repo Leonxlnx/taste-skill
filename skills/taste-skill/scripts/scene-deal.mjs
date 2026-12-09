@@ -151,6 +151,10 @@ export function dealScenes(rows = [], big = {}, o = {}) {
   locked[0] = true;
   const bigAt = rows.findIndex((r) => r.id === big.row);
   if (bigAt > 0) { role[bigAt] = big.role; locked[bigAt] = true; }
+  // the route scene of a place (start.mjs, plan.json big.also: the terrain flyover after a photograph hero): full bleed,
+  // or a split beside a bleed hero (no two neighbours share a role), its heading a statement
+  const routeAt = o.routeRow ? rows.findIndex((r) => r.id === o.routeRow) : -1;
+  if (routeAt > 0 && routeAt !== bigAt) { role[routeAt] = role[routeAt - 1] === 'bleed' ? 'split' : 'bleed'; locked[routeAt] = true; }
   // the close's layout and its scene role agree (fix-36 item 4; r17 Tracewell: the close dealt split with a close
   // layout that has no picture): a close without a picture slot is a quiet scene, its large line and the button
   const closeAt = o.closePlain && n > 2 && bigAt !== n - 1 && !rows[n - 1].form ? n - 1 : -1;
@@ -239,6 +243,7 @@ export function dealScenes(rows = [], big = {}, o = {}) {
   // a practical scene is a scene (fix-37 item 3; r17: "two forms in the middle of the page", "a pale pricing panel breaks
   // the palette"): its heading takes the statement role, the form or the prices stand at the scene's scale
   for (let i = 1; i < n; i++) if (role[i] === 'practical') heading[i] = 'statement';
+  if (routeAt > 0 && routeAt !== bigAt) heading[routeAt] = 'statement';
   // at most half the headings are quiet (fix-37 item 2; r17: the display face stood once, in the hero): the subject
   // scenes that kept a caption-size heading take a statement, from the top of the page down
   const quietH = () => heading.filter((h) => h === 'quiet').length;

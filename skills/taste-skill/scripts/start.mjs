@@ -1785,7 +1785,13 @@ if (cmd === 'deal') {
   const pictureCount = Math.max(0, ...String(opt('has', '') || '').split(',').map(a => a.trim()).map(a => +(/^(?:pictures|photos):(\d+)$/.exec(a) || [])[1] || 0));
   const bigPiece = sd.dealBig({ page, seed, brandOk: (() => { try { return !!palette.accent && color.chroma(palette.accent) >= 0.1 && color.lab(palette.accent)[0] < 0.75; } catch { return false; } })(), brief: briefWords, physical, photoPage: photoOnPage, photoRich: photoOnPage && (photosSupplied(briefWords) || handmadePhotos), typeBrand: pi.typeBrand(briefWords), art: assets.has('art'),
     picture: pictureDeal.pick, heroRow: sdRows[0]?.id || 'hero', turnRow: turn.row && turn.row !== sdRows[0]?.id ? turn.row : '', afterHero: sdRows[1]?.id || '', architecture: { id: architecture.pick.id, holds: !!architecture.held }, returns: pictureDeal.returns });
-  const scenes = sd.dealScenes(sdRows, bigPiece, { page, physical, picture: pictureDeal.pick, heroSplit: /split|halves|diptych|beside|flank/.test(hero.id), heroQuiet: /quiet|small|compact/.test(String(heroScale || '')), returns: pictureDeal.returns, turnRow: turn.row || '', seed,
+  // the relief of the place with its route on a place brief (fix-39 deal item 1): never the hero (picture-idea.mjs
+  // placeBrief), dealt as the arrival or route scene (a row after the hero that says how to get there), else as the back
+  // half's second change; plan.json big.also { id, row, how, role }
+  const routeOk = pi.placeBrief(page, briefWords) && pi.terrainFits({ page, brief: briefWords }) && bigPiece.id !== 'terrain-flyover' && !assets.has('art');
+  const ROUTE_ROW = /\b(?:arriv\w*|route|routes|getting here|get there|get here|how to (?:get|reach|find)|directions|journey|the way (?:up|here|there)|by (?:train|car|road|bus|ferry)|train|valley road|trail|trails|stages?|itinerary|map)\b/i;
+  const routeAt = routeOk ? sdRows.findIndex((r, i) => i > 0 && i < sdRows.length - 1 && r.id !== bigPiece.row && ROUTE_ROW.test(r.id + ' ' + (r.family || '') + ' ' + (r.shows || '') + ' ' + (rows[i] || ''))) : -1;
+  const scenes = sd.dealScenes(sdRows, bigPiece, { page, physical, picture: pictureDeal.pick, routeRow: routeAt > 0 ? sdRows[routeAt].id : '', heroSplit: /split|halves|diptych|beside|flank/.test(hero.id), heroQuiet: /quiet|small|compact/.test(String(heroScale || '')), returns: pictureDeal.returns, turnRow: turn.row || '', seed,
     // (the section plan's last row is the close: a dealt close layout without a picture slot makes it a quiet scene)
     closePlain: rows.length > 0 && !!close && close !== 'close-form' && !closeTaken && !closeHasPicture(close, PART_DECK) });
   // the ground of each scene as a palette token the page can paint (fix-36 item 3)
@@ -1799,6 +1805,16 @@ if (cmd === 'deal') {
   // ("four glazes", "three rooms"), else a held architecture's three or four states
   const stageBeats = bigPiece.glazes?.length || (() => { const m = /\b(two|three|four|five|six|[2-6])\s+(?:glazes|colou?rs|rooms|courses|steps|dishes|seasons|chapters|routes|walls|models|parts|stages)\b/i.exec(briefWords); return m ? ({ two: 2, three: 3, four: 4, five: 5, six: 6 }[m[1].toLowerCase()] || +m[1]) : 0; })() || (architecture.held ? 4 : 0);
   const storyBack = sd.backHalf(scenes, sdRows, bigPiece, { page, brief: briefWords });
+  if (routeOk) {
+    const ROUTE_HOW = 'the three kit\'s terrain-flyover piece: the relief of the valley and the way in, the camera riding the route (the road, the rail, the pass, the trail the brief names) to the house while the stops on it are named in HTML beside it; a scene after the hero, never the first screen (the hero is the photograph of the place)';
+    if (routeAt > 0) bigPiece.also = { id: 'terrain-flyover', row: sdRows[routeAt].id, how: ROUTE_HOW, role: scenes[routeAt].role };
+    // (no row says how to get there: the back half's second change, where it is only a smaller held beat of the picture)
+    else if (storyBack.second && /^a smaller held beat/.test(storyBack.second.how)) {
+      const at = scenes.findIndex(s => s.id === storyBack.second.row);
+      bigPiece.also = { id: 'terrain-flyover', row: storyBack.second.row, how: ROUTE_HOW.replace('a scene after the hero', 'the back half\'s second change'), role: scenes[at]?.role || 'bleed' };
+      storyBack.second = { row: storyBack.second.row, how: 'the relief of the place (the also line): the camera rides the route to the house as the line is read' };
+    }
+  }
   // library patterns stand only where a module belongs (fix-36 item 1; r17 Fieldnote, Kalkwand, Osteria: a pattern on a
   // bleed, display or split row brought the small h2 in .wrap over boxed content back into the scene): on the practical
   // rows, and on a quiet row when the pattern is a small spread (scene-deal.mjs patternFits). Every other row is built
@@ -1831,7 +1847,7 @@ if (cmd === 'deal') {
     hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroScale, ...(heroAlign ? { heroAlign } : {}), heroPeek: peek, heroBook: book, ...(book && bookPlace ? { bookPlace } : {}), entrance: entrance.id, motionDeal: keep ? keep.motionDeal : MOTION_DEAL, ...(headingReveal ? { headingReveal } : {}), ...(curve ? { curve } : {}), ...(hover ? { hover } : {}), reveals, nav: layout.nav, footer: layout.footer,
     close, buttons: layout.buttons, mark: layout.mark, grounds: layout.grounds, density: layout.density,
     align: gradient?.slot === 'close' && layout.align !== 'left' ? 'centred heads on proof, left on the closing band' : layout.align, pictures: layout.pictures, compositions: comps, own: sections < 6 ? 1 : 2,
-    ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides, thirds: motion.thirds || {}, big: { id: bigPiece.id, row: bigPiece.row, how: bigPiece.how, role: bigPiece.role, beat: bigPiece.row === turn.row ? turn.beat : big?.beat || turn.beat || null, ...(bigPiece.glazes ? { form: bigPiece.form, glazes: bigPiece.glazes, beats: bigPiece.beats } : {}), ...storyBack },
+    ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides, thirds: motion.thirds || {}, big: { id: bigPiece.id, row: bigPiece.row, how: bigPiece.how, role: bigPiece.role, beat: bigPiece.row === turn.row ? turn.beat : big?.beat || turn.beat || null, ...(bigPiece.glazes ? { form: bigPiece.form, glazes: bigPiece.glazes, beats: bigPiece.beats } : {}), ...(bigPiece.also ? { also: bigPiece.also } : {}), ...storyBack },
     parts, gradient, demo, tools, seed, scene: motion.scene, effect, story: story.id, turn, ...(briefWords ? { brief: briefWords } : {}),
     pairs: { hero: heroPair, views: viewPairs, ...(sectionPairs ? { sections: sectionPairs } : {}) },
     patterns: library,
@@ -1912,6 +1928,10 @@ if (cmd === 'deal') {
   sd.bigLines(bigPiece, { turnRow: turn.row || '', photoPage: photoOnPage, architecture: { id: architecture.pick.id, holds: !!architecture.held } }).forEach((l, i) => i ? console.log(pad + l.split('<skill>').join(ref)) : line('big', l.split('<skill>').join(ref)));
   sd.sceneLines(scenes, { display: type.display?.family, text: type.text?.family }).forEach((l, i) => i ? console.log(pad + l) : line('scenes', l));
   if (scenes.some(s => s.ground)) sd.groundLines(scenes, { dark: !!(palette.bg && color.isDark(palette.bg)), hex: sceneHex }).forEach(l => console.log(pad + l));
+  if (bigPiece.also) {
+    line('also', bigPiece.also.id + ' on ' + bigPiece.also.row + ' (' + bigPiece.also.role + ' scene): ' + bigPiece.also.how + '. Mark it data-also="' + bigPiece.also.id + '" (plan.json big.also); data-big stays on the hero\'s photograph.');
+    console.log(pad + 'make: the three kit\'s terrain-flyover piece (' + ref + '/references/three.md), pinned at most 200svh, its words in HTML; WebGL: starts in view, pauses off screen, pixel ratio 1.5 at most, a still poster before the start, on failure and under reduced motion; three.module.min.js and kit.js load only when the scene nears the view');
+  }
   if (storyBack.second) line('second', storyBack.second.row + ': ' + storyBack.second.how + '. The back half changes once more after the big piece, at the scene\'s full scale and on its dealt ground (plan.json big.second); small type on a flat panel there is the page dropping off.');
   if (storyBack.callback) line('close back', storyBack.callback.row + ' ' + storyBack.callback.how + ' (plan.json big.callback).');
   // where the booking bar stands, dealt per page (deal.mjs BOOK_PLACES); the gate's book-match holds the page to it

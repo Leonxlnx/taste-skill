@@ -24,8 +24,12 @@ for (const has of ['photo', '']) {
   const got = ids({ page: 'place', brief: kalkwand, has });
   assert(!got.includes('three terrain-flyover') && !got.includes('drawn scene valley'), 'a bouldering hall gets no terrain flyover or drawn valley (has ' + (has || 'nothing') + '): ' + got);
 }
-assert(ids({ page: 'place', brief: 'a mountain hut on the trail above the valley, rooms and breakfast' }).includes('three terrain-flyover'), 'a hut on a trail keeps the flyover');
-assert(ids({ page: 'service', brief: 'guided hiking tours across the alps, six stages from hut to hut' }).includes('three terrain-flyover'), 'a hiking tour keeps the flyover');
+// (fix-39 deal item 1: the flyover is never the hero of a place or a trip; it fits as the arrival or route scene)
+for (const [page, brief] of [['place', 'a mountain hut on the trail above the valley, rooms and breakfast'], ['service', 'guided hiking tours across the alps, six stages from hut to hut']]) {
+  assert(!ids({ page, brief }).includes('three terrain-flyover') && ids({ page, brief }).includes('photo'), 'a place or a trip opens on a photograph, the flyover never the hero: ' + brief + ': ' + ids({ page, brief }));
+  assert(pi.terrainFits({ page, brief }), 'the flyover still fits as the route scene: ' + brief);
+}
+assert(!pi.terrainFits({ page: 'place', brief: kalkwand }), 'a bouldering hall\'s routes fit no flyover');
 assert(!ids({ page: 'place', brief: 'a ski rental shop, season pass and day pass sold here' }).includes('three terrain-flyover'), 'a pass sold over the counter is no mountain pass');
 ok('cues by sense: a bouldering hall\'s routes and day pass deal no terrain or valley; a trail or a hiking tour still does');
 
