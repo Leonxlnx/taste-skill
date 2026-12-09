@@ -62,3 +62,17 @@ first frame at the host's size, DPR 1.5, 10 to 50 KB).
 Three.js adds about 690 KB of JS (171 KB gzipped) on a page that shows a piece: over perf's JS warning line on its
 own, so keep the page's other JS small. Per frame the pieces stay under 30 draw calls and 100k triangles (measured
 numbers in each header). No shadow maps, no post passes.
+
+## A pinned piece of several beats (the big piece)
+
+- Markup: `<section data-three-track style="--three-track: 500svh">`, the host filling `.three-stage`, and one block per beat, `<div data-three-caption="0.24 0.4" data-three-side="right">` holding `<img class="three-still">` and the words. The window is the rest of that beat's view; put each caption on the side the object leaves free, never over it. Hold 4 to 8 screens with one view a beat (the exemplar `assets/exemplars/aster` holds 600svh).
+- The stage pins only where the runtime sets `.three-pin` (fine pointer, 700px and wider, no reduced motion, WebGL). Everywhere else, and with no script, the same markup is a sequence: each beat its still and its words. Make the stills with `node scripts/three-poster.mjs page.html --out stills/beat.webp --beats 0,0.3,0.52,0.74 --portrait 390x440 --opts '{"centre":true}'` and give phones the portrait set through `<picture>`.
+- HTML that moves with the model reads `--three-p` on the track, or `mount(el, piece, { onProgress })`. An HTML stage with no 3D uses the same track and captions: `import { stage } from 'assets/three/kit.js'; stage(track, { onProgress })`.
+- The next section slides over the stage with `data-three-cover`; leave the last fifth of the progress empty for it. Any other layer over part of a live canvas takes `.three-cover` (headless software GL blanks the canvas under a fully opaque layer).
+- Beats of a custom piece: `kit.keyed(views, ctx.p)`; each view rests 0.03 either side of its key.
+
+## Metal, and objects modelled for the page
+
+- Steel, aluminium, chrome: `kit.studioEnv(ctx, { preset: 'metal' })`, `kit.brushed(ctx, ...)`, geometry from `kit.lathe` / `kit.sweep` (they write the tangents anisotropy needs and wind faces outwards), `kit.footOcclusion` plus `kit.contactShadow`. A metal object lit by the page-ground studio is black on a dark page.
+- A 3D object reads as computer graphics when it has a plastic sheen, nothing in its reflections and thin effects. Judge every still beside a photograph of the real material before you call it finished.
+- Handmade and organic goods (ceramics, food, textiles, plants) keep photographs; the 3D opening is for made, engineered objects.
