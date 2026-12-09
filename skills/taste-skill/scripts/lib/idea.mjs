@@ -480,7 +480,11 @@ export function builtForms(html) {
   const out = new Map();
   const root = htmlTree(html);
   let main = null; walk(root, k => { if (!main && k.tag === 'main') main = k; });
-  walk(main || root, k => { if (k.tag === 'section' && attr(k, 'id') && !attr(k, 'data-pattern') && !sceneMount(k)) { const f = builtForm(k); if (f) out.set(attr(k, 'id'), f); } });
+  // the dealt architecture's track (data-ar-track) and what it holds are the architecture's form, not a common one (r17
+  // Osteria: the pinned chapter's three step articles read as a three-card row)
+  const track = new Set();
+  walk(main || root, k => { if (/\sdata-ar-track(?![\w-])/i.test(' ' + (k.attrs || ''))) { track.add(k); walk(k, x => track.add(x)); } });
+  walk(main || root, k => { if (k.tag === 'section' && !track.has(k) && attr(k, 'id') && !attr(k, 'data-pattern') && !sceneMount(k)) { const f = builtForm(k); if (f) out.set(attr(k, 'id'), f); } });
   return out;
 }
 

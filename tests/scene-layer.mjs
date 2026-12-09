@@ -188,6 +188,40 @@ try {
     assert.deepEqual(logs, [], 'errors at ' + w + 'px');
   }
   ok('no sideways overflow or cut text at 1024, 768, 390 and 320; a phone pins nothing');
+
+  // the grounds a page can paint (gate-36 item 4, r17 Osteria and Fieldnote): a hex, a --token, a palette role or tone
+  // by name, a grounds-kit surface name (its flat base) and an unknown name (the page's own ground), never black
+  {
+    const css = pathToFileURL(path.join(dir, 'scene.css')).href, js = pathToFileURL(path.join(dir, 'scene.js')).href;
+    const sec = (id, g) => `<section id="${id}" data-scene="quiet" data-ground="${g}" style="min-height:100vh"><h2>${id}</h2></section>`;
+    fs.writeFileSync(path.join(TMP, 'grounds.html'), `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${css}"><style>:root{--p-bg:#f4f1ea;--p-surface:#e2dccf;--p-inv-bg:#1d2321;--sage:#9caf88;--bg:var(--p-bg)}</style></head><body><main>`
+      + sec('hex', '#123456') + sec('token', '--p-inv-bg') + sec('role', 'surface') + sec('tone', 'sage') + sec('kit', 'limewash') + sec('unknown', 'moss-velvet') + sec('broken', 'rgb(nope)')
+      + `</main><script src="${js}"></script></body></html>`);
+    await S('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    await S('Page.navigate', { url: pathToFileURL(path.join(TMP, 'grounds.html')).href });
+    for (let i = 0; i < 60; i++) { await sleep(100); if (await ev('document.readyState === "complete" && !!window.tasteScene').catch(() => false)) break; }
+    const g = await ev(`Object.fromEntries([...document.querySelectorAll('section')].map((s) => [s.id, s.style.getPropertyValue('--sc-g')]))`);
+    assert.deepEqual(g, { hex: 'rgb(18 52 86)', token: 'rgb(29 35 33)', role: 'rgb(226 220 207)', tone: 'rgb(156 175 136)', kit: 'rgb(244 241 234)', unknown: 'rgb(244 241 234)', broken: 'rgb(244 241 234)' }, 'grounds: ' + JSON.stringify(g));
+    ok('grounds: a hex, a --token, a role (surface), a tone by name (sage) paint; a kit surface name and an unknown name take the page ground, never black');
+  }
+
+  // scene type wins (gate-36 item 5, r17 Tracewell and Osteria): a hero archetype's sheet keeps plain section h2s under
+  // its h1, never a scene's headings or the heading roles; a block inside .sc-words takes the whole width
+  {
+    const href = (f) => pathToFileURL(path.join(skill, 'assets', ...f.split('/'))).href;
+    fs.writeFileSync(path.join(TMP, 'type.html'), `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${href('layout/heroes-d.css')}"><link rel="stylesheet" href="${href('scene/scene.css')}"><style>:root{--t-h2:56px;--hd-h1-demo:40px} h2{font-size:var(--t-h2)}</style></head><body><main>`
+      + `<section class="hero hero--live-demo"><h1>A</h1></section><section id="plain"><h2>Plain</h2></section><section id="scene" data-scene="quiet"><h2>Scene</h2></section><section id="role"><h2 class="h-statement" style="--h-size:90px">Role</h2></section>`
+      + `<section id="words" data-scene="quiet"><div class="sc-words" style="width:900px"><h2>W</h2><div class="grid" style="display:grid;grid-template-columns:1fr 1fr"><p>a</p><p>b</p></div></div></section>`
+      + `</main></body></html>`);
+    await S('Page.navigate', { url: pathToFileURL(path.join(TMP, 'type.html')).href });
+    for (let i = 0; i < 40; i++) { await sleep(100); if (await ev('document.readyState === "complete"').catch(() => false)) break; }
+    const t = await ev(`(() => { const f = (s) => parseFloat(getComputedStyle(document.querySelector(s)).fontSize); return { plain: f('#plain h2'), scene: f('#scene h2'), role: f('#role h2'), grid: Math.round(document.querySelector('#words .grid').getBoundingClientRect().width) }; })()`);
+    assert.equal(t.plain, 34.4, 'the archetype still keeps a plain section h2 under its h1: ' + JSON.stringify(t));
+    assert.equal(t.scene, 56, 'a scene heading shrunk by the hero archetype: ' + JSON.stringify(t));
+    assert.equal(t.role, 90, 'a heading role shrunk by the hero archetype: ' + JSON.stringify(t));
+    assert.equal(t.grid, 900, '.sc-words shrink-wraps its grid: ' + JSON.stringify(t));
+    ok('type: a scene\'s headings and the heading roles keep their size under a hero archetype\'s sheet; a grid in .sc-words takes the whole width');
+  }
 } catch (e) { failed = e; }
 finally { await b.close(); fs.rmSync(TMP, { recursive: true, force: true }); }
 if (failed) { console.error(failed); process.exit(1); }

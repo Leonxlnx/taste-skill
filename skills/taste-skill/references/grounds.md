@@ -60,7 +60,7 @@ Attributes: `data-src` and `data-focus` (photo grounds), `data-time` and `data-h
 The software pages that read as finished carry the product itself at full bleed: the real app, large, cut by the edge of the screen. `screen` sets the page's own product screen that way; it paints nothing.
 
 ```html
-<section class="ground hero" data-ground="screen" data-quiet="top" data-scroll="scrub" data-range="exit" data-push="in">
+<section class="ground hero" data-ground="screen" data-big="screen" data-quiet="top" data-scroll="scrub" data-range="exit" data-push="in">
   <div class="copy"><h1>...</h1><p>...</p><a class="btn" href="#">...</a></div>
   <div class="gr-screen" role="img" aria-label="What the screen shows, in one sentence">
     <div class="app" inert aria-hidden="true"> ... the app at its own width, 1200 to 1440 px ... <div data-screen-focus> ... </div> ... </div>
@@ -68,6 +68,7 @@ The software pages that read as finished carry the product itself at full bleed:
 </section>
 ```
 
+- The gate reads the cut screen as one picture (no edge or containment finding inside it) only when it is the dealt big piece: `data-big="screen"` on the ground's section or in it. A `.gr-screen` class on a page's own app, outside a screen ground, is judged like any part.
 - The screen is HTML the page builds, under the same rules as every mockup: few words, real data, one-colour icons, no bezel, no window dots, no glow, no floating chips or toasts over it, one 1 px edge at most. Build it at a desktop width; it is a picture, so it does not reflow.
 - `data-screen-focus` marks the one region the story is about (the transcript with the tagged line, the diff, the board); `data-screen-focus-narrow` the in-focus row or panel inside it (the tagged line with its tag). `grounds.js` scales the screen so the focus takes about two thirds of the free width (up to 1.25x), puts it under the text (`data-quiet="top"`) or beside it (`left`), and lets the rest run past the right and bottom edges, where the box crops it. No word of the app is drawn under 12 px (`data-screen-text`): a picture of an app at 8 px is grey noise. Where the focus no longer fits at that size (tablets, phones), the ground crops to the narrow region at the text's left edge with a few rows above it for context; everything else is cut by the box. A screen that runs past the left edge fades in toward the focus, so no sliver of a cut side bar shows.
 - The push: with `assets/motion` on the page, `data-scroll="scrub" data-range="exit"` gives `--m-p` from 0 at the top to 1 as the hero leaves; `data-push="in"` grows the screen 4% toward the focus and lifts it 2%, `tilt` tips it back 6 degrees into depth, `none` holds it. Still under reduced motion and without motion.js. No third scroll runtime.

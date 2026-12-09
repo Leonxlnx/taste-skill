@@ -51,6 +51,22 @@ const ok = (m) => console.log('ok - ' + m);
   ok('licence(): composition checks inside a composed section are licensed (by id, the text part ignored), breakage and other sections kept');
 }
 
+// ---- unit (gate-36 item 3): by the marks alone. A finding deep in a scene names no id of its scope (selOf stops after four
+// steps); the probe lists the paths of every element inside a composed scope that find nothing outside it
+{
+  const map = { ids: ['tagging'], names: [], paths: ['div.ar-sideways__pin > div.ar-sideways__row > article.ar-panel:nth-of-type(2) > figure.ar-plate', 'div.ar-sideways__row > article.ar-panel:nth-of-type(2)'] };
+  const F = [
+    { check: 'row-lines', sev: 'FAIL', sel: 'div.ar-sideways__pin > div.ar-sideways__row > article.ar-panel:nth-of-type(2) > figure.ar-plate', text: 'x' },
+    { rule: 'one-sided', where: 'div.ar-sideways__row > article.ar-panel:nth-of-type(2) "Panel two"' },
+    { check: 'cut-text', sev: 'FAIL', sel: 'div.ar-sideways__row > article.ar-panel:nth-of-type(2)' },
+    { check: 'row-lines', sev: 'FAIL', sel: 'div.grid > article.card:nth-of-type(2)' },
+  ];
+  const L = licence(F, map);
+  assert.deepEqual(L.licensed.map((f) => f.check || f.rule), ['row-lines', 'one-sided'], 'by path: ' + JSON.stringify(L.licensed));
+  assert.deepEqual(L.kept.map((f) => f.check), ['cut-text', 'row-lines'], 'by path, kept: ' + JSON.stringify(L.kept));
+  ok('licence(): an element named by its four-step path inside a scene is licensed with no id on it; breakage and paths outside kept');
+}
+
 // ---- unit: hero-match on a composed hero, and the dealt type-led hero over its dealt ground (fix-33b item 2)
 {
   const heroes = [{ id: 'word', demo: 'hero-word.html', sig: { text: 'centre', align: 'centre', media: 'none', h1: 'display' } }, { id: 'side-spine', demo: 'hero-side-spine.html', sig: { text: 'over', align: 'left', media: 'behind', h1: 'display' } }];

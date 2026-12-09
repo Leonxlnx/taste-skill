@@ -33,7 +33,7 @@ export function rulesLib() {
   const MOCK = '[data-ui], .ui, [class^="ui-"], [class*=" ui-"], .app-frame, [data-app], [data-window], .window, [data-diagram], [data-fx], [data-fx-mounted], [data-product], [data-m-loop], [data-ui-loop], .device, [data-big="screen"], [role="img"]';
   const LIST = '[data-list], dl, table, form, menu, select, details, nav, footer, [class*="legal"], .rows, .menu-card, .menu-col, .hours, .stats, .checks, .logos, .visit__rows, .tile__facts, .hero-facts, .close__facts, .facts--compact, .end-notes, .credits, .price, .terms';
   const NOTEXT = 'h1, h2, h3, h4, h5, h6, button, .btn, [role="button"], label, input, textarea, option, svg, canvas, script, style, noscript, template, [aria-hidden="true"], [hidden], .sr-only, .visually-hidden, .skip-link, .t-label, .badge, .pill, .chip, .step-num, .t-stat, kbd, code';
-  const SECTION = 'main > section, main > [role="region"], main > article, main > .section';
+  const SECTION = 'main > section, main > [role="region"], main > article, main > .section, main > [data-ar-track]:not(section):not(article) > section';
   const DRAWN_NOT = MOCK.replace(', [role="img"]', '');
   const words = (s) => String(s || '').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
   const sel = (el) => {
@@ -363,11 +363,11 @@ export const LOAD_WATCH = `(() => {
   };
 })();`;
 
-import { bigMoments, CHANGE_MIN } from './lib/motion-stage.mjs';
+import { bigMoments, holdBeats, CHANGE_MIN } from './lib/motion-stage.mjs';
 
 export function motionLib() {
   if (window.__rm) return 1;
-  const SECTION = 'main > section, main > [role="region"], main > article, main > .section';
+  const SECTION = 'main > section, main > [role="region"], main > article, main > .section, main > [data-ar-track]:not(section):not(article) > section';
   const sel = (el) => el.id ? '#' + el.id : el.localName + (el.classList[0] ? '.' + el.classList[0] : '');
   let secs = [...document.querySelectorAll(SECTION)];
   if (!secs.length) secs = [...document.querySelectorAll('main section')].filter((x) => !x.parentElement.closest('main section'));
@@ -742,16 +742,25 @@ export const motionRuleMod = {
         // motion-big: the one big moment, on the pixels (lib/motion-stage.mjs): a stage held for a screen of scroll or
         // more while at least 40% of the viewport changes inside it. Read on a desktop width of a whole page (a hero and
         // three sections or more); a page that asks for no motion (data-motion="off") is not read.
-        const whole = await tab.eval('document.querySelectorAll("main > section, main > [role=region], main > article").length >= 4 && document.documentElement.dataset.motion !== "off"').catch(() => false);
+        const whole = await tab.eval('document.querySelectorAll("main > section, main > [role=region], main > article, main > [data-ar-track]:not(section):not(article) > section").length >= 4 && document.documentElement.dataset.motion !== "off"').catch(() => false);
         if (w >= 1000 && whole) {
           const B = await ctx.safe('motion big', () => bigMoments({ eval: (x, ms) => tab.eval(x, ms), send: (m, p, ms) => tab.send(m, p, ms) }, { max: 4, keep: 6, enough: Math.max(CHANGE_MIN, 0.5) }));
           if (B) {
             // motion-hold: a held stage over three screens reads as a stuck page once it stops changing (references/scenes.md;
             // motion-audit-2: four scenes held 3.25 to 8.6); a route or a walk through rooms takes what its stops need
+            // Inside the dealt architecture's track or the big piece (the experience) a hold of up to 8 screens is the
+            // form when a new beat comes at least every 1.5 screens (lib/motion-stage.mjs holdBeats: the stage changes
+            // by the motion-big measure); the WARN stays for a longer hold, a hold without beats, and everywhere else
             for (const s of B.stages.filter((x) => x.screens > 3.25)) {
-              const id = await tab.eval(`(() => { const e = document.querySelector(${JSON.stringify(s.sel)}); const sc = e && e.closest('[data-big-scene]'); return sc ? sc.dataset.bigScene : ''; })()`).catch(() => '');
-              if (['route-journey', 'room-walk-track'].includes(id)) continue;
-              F.push({ check: 'motion-hold', sev: 'WARN', id: 0, sel: s.sel, text: '', msg: `${s.sel} is held for ${s.screens} screens of scroll; the page's one scene holds 1 to 3`, fix: 'set the hold of the scene within its meta range, 3 at most, or give it fewer chapters (references/scenes.md)' });
+              const at = await tab.eval(`(() => { const e = document.querySelector(${JSON.stringify(s.sel)}); const sc = e && e.closest('[data-big-scene]'); const own = e && (e.closest('[data-ar-track], [data-big]') || e.querySelector('[data-ar-track], [data-big]')); return { id: sc ? sc.dataset.bigScene : '', own: own ? (own.matches('[data-ar-track]') ? 'the architecture track' : 'the big piece') : '' }; })()`).catch(() => ({ id: '', own: '' })) || { id: '', own: '' };
+              if (['route-journey', 'room-walk-track'].includes(at.id)) continue;
+              if (at.own && s.screens <= 8.25) {
+                const beat = await ctx.safe('motion beats', () => holdBeats({ eval: (x, ms) => tab.eval(x, ms), send: (m, p, ms) => tab.send(m, p, ms) }, s, { vw: B.vw, vh: B.vh }));
+                if (!beat || beat.longest <= 1.5 + beat.step) continue;
+                F.push({ check: 'motion-hold', sev: 'WARN', id: 0, sel: s.sel, text: '', msg: `${s.sel}, ${at.own}'s stage, is held for ${s.screens} screens of scroll and goes ${beat.longest} screens without a new beat (${beat.beats.length ? 'beats at ' + beat.beats.join(', ') + ' screens' : 'no beat'}: 40% of the screen changing); a long hold needs one every 1.5 screens`, fix: 'give the hold a new state at least every 1.5 screens (the next picture, the ground, the step), or shorten it to what its beats need (references/scene.md)' });
+                break;
+              }
+              F.push({ check: 'motion-hold', sev: 'WARN', id: 0, sel: s.sel, text: '', msg: at.own ? `${s.sel}, ${at.own}'s stage, is held for ${s.screens} screens of scroll; the experience holds 4 to 8` : `${s.sel} is held for ${s.screens} screens of scroll; the page's one scene holds 1 to 3`, fix: at.own ? 'shorten the hold to 8 screens at most, a new beat every 1.5 screens (references/scene.md)' : 'set the hold of the scene within its meta range, 3 at most, or give it fewer chapters; a longer hold belongs to the dealt architecture track or the big piece (references/scenes.md)' });
               break;
             }
             const best = [...B.stages].sort((a, b) => b.share - a.share)[0];

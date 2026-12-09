@@ -57,7 +57,8 @@ main > section.hero.hero--menu-board { height: var(--vh100, 100svh); }
 .hero--menu-board .mb-act > span { font-size: var(--t-body); color: var(--muted); }
 .hero--menu-board .mb-act > span a { color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
 /* the page's other headings stay a step under this small h1 (heading-scale) */
-main:has(> .hero--menu-board) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-board) * .82)); }
+/* (each archetype's section h2s below keep under its h1; a scene's headings and the heading roles keep their own sizes) */
+main:has(> .hero--menu-board) > :not(.hero) h2:not(:where(.h-display, .h-statement, .h-quiet, [data-scene] *)) { font-size: min(var(--t-h2), calc(var(--hd-h1-board) * .82)); }
 @media (max-width: 1023px) {
   main > section.hero.hero--menu-board { display: flex; flex-direction: column; height: auto; min-height: var(--vh100, 100svh); max-height: none; }
   .hero--menu-board > .wrap { flex: 1 1 auto; height: auto; display: flex; flex-direction: column; }
@@ -120,7 +121,7 @@ main > section.hero.hero--chooser { height: var(--vh100, 100svh); display: flex;
   .hero--chooser .ch-trust { margin-top: var(--s-4); }
   .hero--chooser .hero__media { min-height: 96px; margin-top: var(--s-5); }
 }
-main:has(> .hero--chooser) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-ask) * .84)); }
+main:has(> .hero--chooser) > :not(.hero) h2:not(:where(.h-display, .h-statement, .h-quiet, [data-scene] *)) { font-size: min(var(--t-h2), calc(var(--hd-h1-ask) * .84)); }
 
 /* ---------------------------------------------------------------- map-ground
    A drawn map of the home region is the ground: a dot field (the land) runs out to the right edge and fades to the
@@ -179,7 +180,7 @@ main > section.hero.hero--map-ground { height: var(--vh100, 100svh); overflow: h
   .mg-place--phone-left { transform: translate(-100%, -50%); padding: 0 10px 0 0; }
   .mg-place--phone-below { transform: translate(-50%, 0); padding: 10px 0 0; }
 }
-main:has(> .hero--map-ground) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-map) * .86)); }
+main:has(> .hero--map-ground) > :not(.hero) h2:not(:where(.h-display, .h-statement, .h-quiet, [data-scene] *)) { font-size: min(var(--t-h2), calc(var(--hd-h1-map) * .86)); }
 
 /* ---------------------------------------------------------------- cell-grid
    The hero is a tight grid of four cells of different kinds, from 8px under the header to 24px above the fold, 8px
@@ -259,7 +260,7 @@ main > section.hero.hero--cell-grid > .wrap { height: 100%; display: flex; flex-
   .cg-note .cg-buy { margin-top: 0; flex-direction: column; align-items: flex-end; gap: 0; font-size: var(--t-body); }
   .cg-note .cg-buy a { margin-block: -12px -10px; }
 }
-main:has(> .hero--cell-grid) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-cell) * .86)); }
+main:has(> .hero--cell-grid) > :not(.hero) h2:not(:where(.h-display, .h-statement, .h-quiet, [data-scene] *)) { font-size: min(var(--t-h2), calc(var(--hd-h1-cell) * .86)); }
 
 /* ---------------------------------------------------------------- list-hero
    The hero is a list: one line that says what the business is (the h1, two lines at most) and one short note with a
@@ -329,7 +330,7 @@ main > section.hero.hero--list-hero { display: flex; flex-direction: column; hei
   .lh-meta > :first-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .lh-pic, .lh-pic img, .lh-name { transition: none; } }
-main:has(> .hero--list-hero) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-list) * .86)); }
+main:has(> .hero--list-hero) > :not(.hero) h2:not(:where(.h-display, .h-statement, .h-quiet, [data-scene] *)) { font-size: min(var(--t-h2), calc(var(--hd-h1-list) * .86)); }
 
 /* ---------------------------------------------------------------- badge-on-field
    A drawn badge alone in the middle of one flat field: the hero (and the header with it) on the accent ground
@@ -379,7 +380,7 @@ main > section.hero.hero--badge-on-field { height: var(--vh100, 100svh); --hd-to
   .hero--badge-on-field .hero__lead { font-size: var(--t-small); max-width: 30ch; }
   .hero--badge-on-field .bf-act .btn { min-width: 200px; }
 }
-main:has(> .hero--badge-on-field) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-badge) * .86)); }
+main:has(> .hero--badge-on-field) > :not(.hero) h2:not(:where(.h-display, .h-statement, .h-quiet, [data-scene] *)) { font-size: min(var(--t-h2), calc(var(--hd-h1-badge) * .86)); }
 
 /* ---------------------------------------------------------------- slider-stage
    A stage of two to five slides, edge to edge from 8px under the header to the switcher: each slide one photograph
@@ -441,7 +442,7 @@ main > section.hero.hero--slider-stage > img.sl-pic { position: absolute; z-inde
   .sl-pick img, .sl-pick small { display: none; }
   .sl-pick b { font-size: var(--t-small); }
 }
-main:has(> .hero--slider-stage) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-slide) * .86)); }
+main:has(> .hero--slider-stage) > :not(.hero) h2:not(:where(.h-display, .h-statement, .h-quiet, [data-scene] *)) { font-size: min(var(--t-h2), calc(var(--hd-h1-slide) * .86)); }
 
 /* ---------------------------------------------------------------- picture-wall
    Thirty to forty small square pictures tile the first screen in the container (10 columns at 1440, 8 at 1024, 6 on
@@ -495,7 +496,7 @@ main > section.hero.hero--picture-wall { min-height: var(--vh100, 100svh); heigh
   .pw-tile:nth-of-type(n + 10) { display: none; }
   .hero--picture-wall .pw-line { font-size: var(--t-body); margin-top: var(--s-2); }
 }
-main:has(> .hero--picture-wall) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-wall) * .86)); }
+main:has(> .hero--picture-wall) > :not(.hero) h2:not(:where(.h-display, .h-statement, .h-quiet, [data-scene] *)) { font-size: min(var(--t-h2), calc(var(--hd-h1-wall) * .86)); }
 
 /* ---------------------------------------------------------------- plain-document
    The page opens as a plain document: no picture. One column on columns 1-6 (628px at 1440) from 64px under the
@@ -550,7 +551,7 @@ main > section.hero.hero--plain-document { min-height: var(--vh100, 100svh); hei
   .pd-toc a { display: flex; align-items: center; min-height: 44px; padding-block: 0; font-size: var(--t-small); }
   .pd-toc a[aria-current="true"]::before { top: 12px; bottom: 12px; left: -10px; }
 }
-main:has(> .hero--plain-document) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-doc) * .86)); }
+main:has(> .hero--plain-document) > :not(.hero) h2:not(:where(.h-display, .h-statement, .h-quiet, [data-scene] *)) { font-size: min(var(--t-h2), calc(var(--hd-h1-doc) * .86)); }
 
 /* ---------------------------------------------------------------- index-first
    Under the header the work begins at once: one line that says what the studio makes (the h1, 26px, the only
@@ -594,7 +595,7 @@ main > section.hero.hero--index-first { display: flex; flex-direction: column; m
 #more .ix-grid { margin-top: var(--head-gap, var(--s-8)); }
 #more .ix-all { margin-top: var(--s-8); }
 @media (max-width: 639px) { #more .ix-grid { grid-template-columns: minmax(0, 1fr); } }
-main:has(> .hero--index-first) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-index) * .86)); }
+main:has(> .hero--index-first) > :not(.hero) h2:not(:where(.h-display, .h-statement, .h-quiet, [data-scene] *)) { font-size: min(var(--t-h2), calc(var(--hd-h1-index) * .86)); }
 
 /* ---------------------------------------------------------------- news-front
    The first screen is the newest news set like a front page. The lead story on columns 1-6: its picture (4:3, held
@@ -677,7 +678,7 @@ main > section.hero.hero--news-front { min-height: var(--vh100, 100svh); height:
 .nf-row .nf-st { font-size: 20px; }
 #news .nf-all { margin-top: var(--s-8); }
 @media (max-width: 639px) { .nf-row { grid-template-columns: minmax(0, 1fr); } }
-main:has(> .hero--news-front) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-news) * .86)); }
+main:has(> .hero--news-front) > :not(.hero) h2:not(:where(.h-display, .h-statement, .h-quiet, [data-scene] *)) { font-size: min(var(--t-h2), calc(var(--hd-h1-news) * .86)); }
 
 /* ---------------------------------------------------------------- live-demo
    The product itself is the first screen: a working whiteboard fills the screen under the header, edge to edge (an
@@ -741,7 +742,7 @@ main > section.hero.hero--live-demo > .ld-board { position: absolute; inset: var
 .ld-facts span { color: var(--muted); }
 #team .ld-more { margin-top: var(--s-8); }
 @media (max-width: 639px) { .ld-facts { grid-template-columns: minmax(0, 1fr); } }
-main:has(> .hero--live-demo) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-demo) * .86)); }
+main:has(> .hero--live-demo) > :not(.hero) h2:not(:where(.h-display, .h-statement, .h-quiet, [data-scene] *)) { font-size: min(var(--t-h2), calc(var(--hd-h1-demo) * .86)); }
 
 /* ---------------------------------------------------------------- horizontal-reel
    A reel that moves sideways. The words stay on columns 1-6: the h1 (72px, two lines), one line and one button, centred
@@ -816,4 +817,4 @@ main > section.hero.hero--horizontal-reel > .rl-wrap { grid-area: 1 / 1 / 3 / 2;
 .rl-studio__pic { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-md); }
 .rl-studio__pic img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 1023px) { .rl-studio__pic { margin-top: var(--s-7); } }
-main:has(> .hero--horizontal-reel) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-reel) * .7)); }
+main:has(> .hero--horizontal-reel) > :not(.hero) h2:not(:where(.h-display, .h-statement, .h-quiet, [data-scene] *)) { font-size: min(var(--t-h2), calc(var(--hd-h1-reel) * .7)); }

@@ -14,8 +14,10 @@
      --f on .sc-fill            0 to 1 as the sentence crosses the screen (inside a pinned scene: over data-fill="a b"
                                 of the pin, default ".1 .8"); the words are split into .sc-word spans
      --dy on .sc-depth/.sc-fore the offset in px that makes the picture move at --depth of the scroll speed
-     --ground on <html>         the ground colour, mixed between the scenes' data-ground (a hex, a colour or a
-                                --token) from 30% of a screen before a border to 15% after it;
+     --ground on <html>         the ground colour, mixed between the scenes' data-ground (a hex, a colour, a
+                                --token, a palette role or tone by name: surface, inverse, brand, sage for --sage;
+                                a grounds-kit surface name takes its flat base; an unknown name the page's own
+                                ground) from 30% of a screen before a border to 15% after it;
                                 html[data-ground-tone="dark|light"] says which ink reads on it
      --pin, --sc-h, --sc-g      sizes and colours read from the markup for scene.css
 
@@ -71,18 +73,43 @@
     f.el.style.setProperty('--n', String(i));
   }
 
-  // the grounds: any CSS colour or a --token, read once through a canvas so every notation ends as r g b
+  // the grounds: any CSS colour, a --token, a palette tone by name or a grounds-kit surface name, read once through a
+  // canvas so every notation ends as r g b. A name the page cannot paint never turns the page black (r17 Osteria:
+  // data-ground="limewash" read as #000): it takes the page's own ground
+  const tok = (el, name) => (getComputedStyle(el).getPropertyValue(name) || '').trim() || (getComputedStyle(d).getPropertyValue(name) || '').trim();
+  const isColour = (v) => !!v && (typeof CSS === 'undefined' || !CSS.supports || CSS.supports('color', v));
+  // the palette's roles by plain name (the tokens of system.css's palette block)
+  const ROLE = { ground: ['--p-bg', '--bg'], page: ['--p-bg', '--bg'], bg: ['--p-bg', '--bg'], surface: ['--p-surface', '--surface'], card: ['--p-surface', '--card'],
+    inverse: ['--p-inv-bg'], dark: ['--p-inv-bg'], ink: ['--p-ink', '--ink'], brand: ['--p-accent', '--accent'], accent: ['--p-accent', '--accent'], muted: ['--p-muted', '--muted'] };
+  const pageGround = tok(d, '--p-bg') || tok(d, '--bg') || (document.body && getComputedStyle(document.body).backgroundColor) || '#fff';
+  const resolve = (value, el) => {
+    const v = (value || '').trim();
+    if (!v) return '';
+    if (/^--[\w-]+$/.test(v)) return tok(el, v);
+    if (/^[a-z][\w-]*$/i.test(v) && !isColour(v)) {
+      const w = v.toLowerCase();
+      for (const t of ROLE[w] || []) { const x = tok(d, t); if (isColour(x)) return x; }
+      // a tone of the palette by its own name (--sage, --p-sage, --ground-sage, --tone-sage)
+      for (const t of ['--' + w, '--p-' + w, '--ground-' + w, '--tone-' + w]) { const x = tok(el, t); if (isColour(x)) return x; }
+      // a grounds-kit surface (limewash, terrazzo, metal ...): its flat base, --gr-a on a .ground, else the page's ground
+      const a = (getComputedStyle(el).getPropertyValue('--gr-a') || '').trim();
+      return isColour(a) ? a : pageGround;
+    }
+    return isColour(v) ? v : pageGround;
+  };
   const toRgb = (() => {
     let ctx = null;
     return (value, el) => {
-      let v = (value || '').trim();
+      const v = resolve(value, el);
       if (!v) return null;
-      if (/^--[\w-]+$/.test(v)) v = getComputedStyle(el).getPropertyValue(v).trim() || getComputedStyle(d).getPropertyValue(v).trim();
       const hex = /^#([0-9a-f]{6})$/i.exec(v);
       if (hex) return [0, 2, 4].map((n) => parseInt(hex[1].slice(n, n + 2), 16));
       try {
         ctx = ctx || Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
-        ctx.fillStyle = '#000'; ctx.fillStyle = v; ctx.fillRect(0, 0, 1, 1);
+        // a value the canvas refuses leaves the sentinel: then the page's ground, never the black of a fresh canvas
+        ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = '#010203'; ctx.fillStyle = v;
+        if (ctx.fillStyle === '#010203' && !/^#010203$/i.test(v)) { if (v === pageGround) return null; ctx.fillStyle = pageGround; if (ctx.fillStyle === '#010203') return null; }
+        ctx.fillRect(0, 0, 1, 1);
         return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)];
       } catch { return null; }
     };

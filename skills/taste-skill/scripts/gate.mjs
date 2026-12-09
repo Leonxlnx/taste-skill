@@ -1472,6 +1472,9 @@ else if (state.fp === FP && state.found && Array.isArray(state.found.crashed) &&
     // the booking bar where the deal put it (lib/hero-sig.mjs bookMatch)
     hm.push(...await safely('book-match', () => heroMatchChecks(dot, b.heroSig, 'book'), []));
     const pp = await safely('photo-product', () => productChecks(html || renderedHtml, dot), []);
+    // a photograph whose source words show another subject (lib/photo-subject.mjs: credits.json against the category,
+    // the copy notes and the brief): photo-off-subject, a FAIL in the hero or the big piece, else a WARN
+    const ps = P.file ? await safely('photo-subject', async () => { const rd = (f) => { try { return fs.readFileSync(path.join(dot, f), 'utf8'); } catch { return ''; } }; let brief = ''; try { brief = String(JSON.parse(rd('plan.json') || '{}').brief || ''); } catch { /* none */ } return (await import('./lib/photo-subject.mjs')).photoSubjectChecks(html || renderedHtml, path.dirname(P.file), { category: opts.category || '', notes: rd('copy.md'), brief }); }, []) : [];
     const sig = await safely('signature', () => signatureChecks(html || renderedHtml, dot), []);
     sig.push(...await safely('pattern', async () => (await import('./lib/pattern-check.mjs')).patternChecks(html || renderedHtml, dot), []));
     // the dealt page architecture built (lib/scene-checks.mjs): experience-missing, no waiver
@@ -1486,7 +1489,7 @@ else if (state.fp === FP && state.found && Array.isArray(state.found.crashed) &&
       if (widths.length) handoffs.push({check:'preview-handoff',where:'#'+ask.id,widths,msg:'The preview needs a visible body-size handoff beside its action.',fix:'Name what opens and explain it beside the button.'});
     }
     const staticFails = stat.filter(f=>f.check!=='play-dead' || !covered.has(f.at));
-    found = { asks: c.asks || [], fails: mergeFamilies(merge([...staticFails, ...b.fails, ...sourceFails, ...mo.fails, ...dd.fails, ...hm, ...sig])), warns: merge([...b.warns, ...c.warns, ...mo.warns, ...dd.warns, ...handoffs, ...pp, ...thrown]), crashed: [...c.crashed, ...mo.crashed, ...b.crashed, ...skipped], seconds: b.seconds || {},
+    found = { asks: c.asks || [], fails: mergeFamilies(merge([...staticFails, ...b.fails, ...sourceFails, ...mo.fails, ...dd.fails, ...hm, ...sig, ...ps.filter((f) => f.sev === 'FAIL')])), warns: merge([...b.warns, ...c.warns, ...mo.warns, ...dd.warns, ...handoffs, ...pp, ...ps.filter((f) => f.sev !== 'FAIL'), ...thrown]), crashed: [...c.crashed, ...mo.crashed, ...b.crashed, ...skipped], seconds: b.seconds || {},
       // the composed licence (lib/composed.mjs): the scenes found and what was not judged inside them
       composed: b.composed ? { ids: b.composed.ids, names: b.composed.names || [], scenes: b.composed.scenes, hero: b.composed.hero, unnamed: b.composed.unnamed } : null, licensed: b.licensed || [] };
   } catch (e) {

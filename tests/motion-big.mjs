@@ -123,13 +123,15 @@ async function gate(name, html) {
   const r = await runCheck([path.join(SKILL, 'scripts/consistency.mjs'), file, '--quick', '--widths', '1440', '--json', '--no-sweep', '--no-narrow', '--profile', profile, '--out', path.join(TMP, name), ...OTHERS], TMP, 480000);
   if (r.timedOut || ![0, 1].includes(r.status)) throw new Error(name + ': ' + (r.error || r.stderr));
   const rep = JSON.parse(r.stdout.slice(r.stdout.indexOf('{')));
-  return rep.widths.flatMap((w) => w.findings).filter((x) => /^motion-(big|missing)$/.test(x.check) || /^partly measured/.test(x.msg || ''));
+  return rep.widths.flatMap((w) => w.findings).filter((x) => /^motion-(big|missing|hold)$/.test(x.check) || /^partly measured/.test(x.msg || ''));
 }
 const of = (f, check) => f.filter((x) => x.check === check);
 const show = (f) => JSON.stringify(f.map((x) => `${x.check} ${x.sel}: ${x.msg}`), null, 1);
 // a page of five sections with the floor: an entrance, reveals, a parallax picture, hovers. o.stage adds a held stage.
 function page(o = {}) {
+  const panels = (n) => Array.from({ length: n }, (_, k) => `<div class="panel p${(k % 3) + 1}"><h2>${['Measure', 'Draw', 'Cut', 'Join', 'Oil', 'Fit'][k]}</h2></div>`).join('');
   const stage = o.stage === 'full' ? `<section id="story" class="pin"><div class="stage"><div class="panel p1"><h2>Measure</h2></div><div class="panel p2"><h2>Draw</h2></div><div class="panel p3"><h2>Build</h2></div></div></section>`
+    : o.stage === 'long' ? `<section id="story" class="pin long"${o.track ? ' data-ar-track' : ''}><div class="stage">${panels(o.panels || 6)}</div></section>`
     : o.stage === 'corner' ? `<section id="story" class="pin"><div class="stage"><div class="wrap"><h2>How it goes</h2><div class="dot"></div></div></div></section>`
     : o.stage === 'side' ? `<section id="story"><div class="wrap cols"><div class="side"><div class="swap"></div></div><div><p style="height:260vh">Steps scroll past a small sticky picture.</p></div></div></section>` : '';
   return `<!doctype html><html lang="en"${o.off ? ' data-motion="off"' : ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Oak and Iron</title><style>
@@ -139,7 +141,7 @@ h1{font:400 84px/1.02 Georgia,serif;margin:0}h2{font:400 56px/1.06 Georgia,serif
 @keyframes drift{from{transform:translateY(${o.faint ? -8 : -60}px)}to{transform:translateY(${o.faint ? 8 : 60}px)}}
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}.hero .e{animation:up .8s cubic-bezier(.16,1,.3,1) both}.hero .e:nth-child(2){animation-delay:.08s}.hero .e:nth-child(3){animation-delay:.16s}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
-.pin{height:320vh;padding:0 !important}.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.pin{height:320vh;padding:0 !important}.pin.long{height:${(o.hold || 6) * 100 + 100}vh}.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
 .panel{position:absolute;inset:0;display:grid;place-items:center;clip-path:inset(100% 0 0 0);transition:clip-path .5s}.panel h2{font-size:220px;margin:0}.panel.on{clip-path:inset(0)}.p1{background:#fbfaf7}.p2{background:#222;color:#fbfaf7}.p3{background:#7a5c3a;color:#fff}
 .dot{width:160px;height:160px;border-radius:50%;background:#7a5c3a;transition:background .3s}.dot.s1{background:#222}.dot.s2{background:#c9b79c}
 .cols{display:grid;grid-template-columns:260px 1fr;gap:64px;align-items:start}.side{position:sticky;top:120px;height:300px}.swap{height:300px;border-radius:12px;background:#7a5c3a}.swap.s1{background:#222}
@@ -153,7 +155,7 @@ ${stage}
 </main><script>
 new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('in')), { rootMargin: '0px 0px -10% 0px' }).observe ? document.querySelectorAll('.rv').forEach((el) => new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { el.classList.add('in'); io.disconnect(); } }), { rootMargin: '0px 0px -10% 0px' }).observe(el)) : 0;
 const pin = document.querySelector('.pin, .cols');
-if (pin) addEventListener('scroll', () => { const r = pin.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))), i = Math.min(2, Math.floor(p * 3));
+if (pin) addEventListener('scroll', () => { const r = pin.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))), n = document.querySelectorAll('.panel').length || 3, i = Math.min(n - 1, Math.floor(p * n));
   document.querySelectorAll('.panel').forEach((x, k) => x.classList.toggle('on', k <= i));
   const d = document.querySelector('.dot, .swap'); if (d) { d.classList.toggle('s1', i === 1); d.classList.toggle('s2', i === 2); } }, { passive: true });
 document.querySelector('.panel')?.classList.add('on');
@@ -181,6 +183,17 @@ document.querySelector('.panel')?.classList.add('on');
   const faint = await gate('faint', page({ faint: true }));
   assert.ok(of(faint, 'motion-missing').some((x) => /no scroll-driven moment with a range a visitor sees: one at least/.test(x.msg) && /too small to count: /.test(x.msg)), 'a 16px parallax still counts: ' + show(faint));
   ok('motion-missing: a 16px drift on a scroll timeline is told as too small to count; 120px counts');
+  // motion-hold (gate-36 item 1): an architecture's track may hold 4 to 8 screens with a new beat every 1.5 screens; the
+  // same hold outside a track or the big piece WARNs, and so does a track whose beats are too far apart
+  const beats = await gate('track-beats', page({ stage: 'long', track: true, hold: 6, panels: 6 }));
+  assert.deepEqual(of(beats, 'motion-hold'), [], 'a 6-screen track with a beat every screen: ' + show(beats));
+  const sparse = await gate('track-sparse', page({ stage: 'long', track: true, hold: 6, panels: 2 }));
+  assert.equal(of(sparse, 'motion-hold').length, 1, 'a 6-screen track with one change in the middle: ' + show(sparse));
+  assert.match(of(sparse, 'motion-hold')[0].msg, /the architecture track's stage, is held for \d.* screens without a new beat/);
+  const plain = await gate('plain-long', page({ stage: 'long', hold: 6, panels: 6 }));
+  assert.equal(of(plain, 'motion-hold').length, 1, 'a 6-screen hold outside a track: ' + show(plain));
+  assert.match(of(plain, 'motion-hold')[0].msg, /the page's one scene holds 1 to 3/);
+  ok('motion-hold: a 6-screen track with a beat every screen passes, the same track with one change WARNs with its beats, the same hold outside a track WARNs');
 }
 
 // ---------------------------------------------------------------- the kit, measured as a visitor sees it

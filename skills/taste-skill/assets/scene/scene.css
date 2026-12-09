@@ -74,6 +74,8 @@ html.scn-ground section[data-scene][data-own-ground] { background-color: var(--s
 .sc-media > :is(img, video, canvas), .sc-media > picture > img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--focus, 50% 50%); }
 .sc-media > picture { display: block; width: 100%; height: 100%; }
 .sc-words { position: relative; z-index: 2; display: grid; gap: clamp(14px, 1.6vw, 26px); justify-items: start; align-content: start; min-width: 0; }
+/* the words keep their own width; a block of content in them (a grid, a list, a table, a form, a row) takes the whole width */
+.sc-words > :is(div, ul, ol, dl, table, form, section, article, nav, .grid, .wrap) { justify-self: stretch; min-width: 0; }
 .sc-note { position: absolute; z-index: 2; left: var(--x, auto); top: var(--y, auto); right: var(--x-end, auto); bottom: var(--y-end, auto); max-width: 15em; font-size: clamp(15px, 1.15vw, 20px); line-height: 1.4; margin: 0; }
 @media (max-width: 767px) {
   .sc-media > :is(img, video, canvas), .sc-media > picture > img { object-position: var(--focus-s, var(--focus, 50% 50%)); }
