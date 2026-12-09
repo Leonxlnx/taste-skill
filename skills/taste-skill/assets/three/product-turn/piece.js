@@ -50,7 +50,9 @@ export default {
   async mount(ctx) {
     const { THREE, scene, opts, palette, kit } = ctx;
     const cm = 0.1;   // world unit = 10 cm
-    const env = kit.studioEnv(ctx, { warmth: 0.2 });
+    // a metal object (the can, or material: metal) gets the metal studio: a room that is not the page ground
+    const isMetal = opts.material === 'metal' || (opts.material === 'auto' && opts.shape === 'can');
+    const env = kit.studioEnv(ctx, { warmth: 0.2, preset: isMetal ? 'metal' : 'page' });
     scene.environment = env;
     const body = new THREE.Color(opts.color || palette.accent);
     const darkGround = kit.isDark(palette.bg);
@@ -69,13 +71,15 @@ export default {
     };
     // the widest radius of a profile between two heights (cm), for a printed band that sits just outside it
     const widest = (pts, y0, y1) => profile(pts, 400).filter((v) => v.y >= y0 * cm && v.y <= y1 * cm).reduce((m, v) => Math.max(m, v.x), 0) / cm;
-    const lathe = (pts, n, seg = 96) => { const g = new THREE.LatheGeometry(profile(pts, n), seg); g.computeVertexNormals(); return g; };
+    // kit.lathe writes tangents round the axis (the brushed metal's anisotropy needs them)
+    const lathe = (pts, n, seg = 96) => kit.lathe(ctx, profile(pts, n), seg);
 
     const mats = {
       // tinted glass (the body colour lives in the glass, as in an oil or a spirits bottle); opts.clear for clear glass
       glass: () => new THREE.MeshPhysicalMaterial({ color: '#ffffff', metalness: 0, roughness: 0.05, transmission: 1, thickness: 0.6, ior: 1.5, envMapIntensity: 1.25, specularIntensity: 1, attenuationColor: opts.clear ? new THREE.Color(kit.mixHex('#ffffff', palette.accent, 0.1)) : body.clone(), attenuationDistance: opts.clear ? 3 : 0.55 }),
       ceramic: (c = body) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.42, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 0.9 }),
-      metal: (c = '#d9dbde') => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.26, metalness: 1, envMapIntensity: 1.1 }),
+      // brushed round the axis: streaked roughness and anisotropy (kit.brushed), darker towards the foot
+      metal: (c = '#d9dbde') => { const m = kit.brushed(ctx, { color: c, roughness: 0.3, grain: 0.45, repeat: [3, 4] }); disposables.push(m.roughnessMap); return isMetal ? kit.footOcclusion(m, { floorY: -height * cm / 2, height: 0.12, strength: 0.3 }) : m; },
       matte: (c = body) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.78, metalness: 0, sheen: 0.3, sheenRoughness: 0.8, sheenColor: new THREE.Color('#ffffff'), envMapIntensity: 0.8 }),
       printed: (map) => new THREE.MeshPhysicalMaterial({ map, roughness: 0.3, metalness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.2, envMapIntensity: 1 }),
       paper: (map) => new THREE.MeshPhysicalMaterial({ map, roughness: 0.72, metalness: 0, envMapIntensity: 0.7, side: THREE.DoubleSide }),
@@ -159,6 +163,7 @@ export default {
       height = 29.9; radius = 3.7; foot = 3.6;
     } else if (shape === 'can') {
       const outer = [[0, 0.55], [1.9, 0.25], [2.55, 0.02], [2.95, 0.18], [3.28, 0.9], [3.3, 1.4], [3.3, 6], [3.3, 10.6], [3.15, 11.35], [2.8, 11.85], [2.74, 12.05], [2.82, 12.22], [2.62, 12.25], [2.5, 12.0], [0, 12.0]];
+      height = 12.25;
       add(lathe(outer, 200), mats.metal('#e4e6e9'));
       // the print covers the straight wall; drawn round the whole can, the word on the front
       const hex = '#' + body.getHexString();
@@ -185,7 +190,8 @@ export default {
       const inner = [[2.45, 22.05], [2.3, 21.2], [1.85, 19.6], [2.2, 18.2], [3.95, 15], [5.0, 11.5], [5.15, 7.5], [4.5, 3.2], [2.8, 1.1], [0, 1.05]];
       const pts = profile(outer.concat(inner), 260);
       pts[0].x = 0;
-      const g = new THREE.LatheGeometry(pts, 128); g.computeVertexNormals();
+      height = 22.05;
+      const g = kit.lathe(ctx, pts, 128);
       add(g, kind === 'glass' ? mats.glass() : mats[kind]());
       height = 22.05; radius = 5.6; foot = 3.3;
     }
