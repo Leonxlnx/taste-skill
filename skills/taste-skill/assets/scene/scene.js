@@ -17,7 +17,13 @@
      --ground on <html>         the ground colour, mixed between the scenes' data-ground (a hex, a colour, a
                                 --token, a palette role or tone by name: surface, inverse, brand, sage for --sage;
                                 a grounds-kit surface name takes its flat base; an unknown name the page's own
-                                ground) from 30% of a screen before a border to 15% after it;
+                                ground) from 30% of a screen before a border to 15% after it, when the two
+                                grounds are close (30 or less apart in CIELAB L*); two far grounds never mix
+                                (a crossfade from a dark brown to white passes a flat mid-grey): the change cuts
+                                at the section edge, which travels with the scroll (the new ground wipes in from
+                                the bottom edge). The scenes on both sides of such a border paint their own ground
+                                (data-sc-cut, --sc-g) with the ink that reads on it (data-sc-tone), and --ground
+                                switches when the edge passes the middle of the screen;
                                 html[data-ground-tone="dark|light"] says which ink reads on it: it changes where
                                 the ground's contrast with both inks is equal; html[data-ground-mix] is set while two
                                 grounds mix. A scene with a fixed data-tone and a data-ground keeps its own ground
@@ -193,12 +199,32 @@
     if (to !== s.rgb) { s.rgb = to; s.el.style.setProperty('--sc-g', 'rgb(' + to.join(' ') + ')'); s.el.setAttribute('data-field-deep', ''); if (!s.el.matches(ROLES)) s.el.style.setProperty('--bg', 'rgb(' + to.join(' ') + ')'); }
   }
   const mixAt = (a, b, e) => a.map((c, i) => c + (b[i] - c) * e);
+  // far grounds cut, close grounds blend (fix-42 item 2, r20 Osteria: its dark brown and white mixed into a flat
+  // mid-grey over two screens): a border between grounds more than CUT_L apart in CIELAB L* is a cut. Every scene of
+  // the two grounds it parts (the scenes from one data-ground up to the next) paints its own ground and takes its ink
+  // from it, so the edge between them is the hand-over and travels with the scroll
+  const CUT_L = 30;
+  const lStar = (rgb) => { const Y = relLum(rgb); return Y > .008856 ? 116 * Math.cbrt(Y) - 16 : 903.3 * Y; };
+  const far = stops.map((s, j) => j > 0 && Math.abs(lStar(s.rgb) - lStar(stops[j - 1].rgb)) > CUT_L);
+  if (far.some(Boolean)) {
+    const cutSeg = new Set(); far.forEach((f, j) => { if (f) { cutSeg.add(j - 1); cutSeg.add(j); } });
+    let si = -1;
+    for (const el of $$(ROLES + ', footer[data-ground]')) {
+      if (si + 1 < stops.length && stops[si + 1].el === el) si++;
+      const k = Math.max(0, si); if (!cutSeg.has(k)) continue;
+      const rgb = stops[k].rgb;
+      el.setAttribute('data-sc-cut', ''); el.setAttribute('data-sc-tone', toneOf(rgb));
+      if (stops[k].el !== el) el.style.setProperty('--sc-g', 'rgb(' + rgb.join(' ') + ')');
+    }
+  }
   // every hand-over between two neighbouring grounds, with the worst contrast its live ink reaches on the way
-  // (the gate reads this: ground-mix)
+  // (the gate reads this: ground-mix); a cut is read on its two grounds, each with its own ink
   const handovers = () => stops.slice(1).map((s, j) => {
     const a = stops[j].rgb, b = s.rgb; let worst = 99, at = 0;
-    for (let i = 0; i <= 100; i++) { const g = mixAt(a, b, i / 100), l = relLum(g), k = ratio(l, toneOf(g) === 'dark' ? lLight : lDark); if (k < worst) { worst = k; at = i / 100; } }
-    return { from: stops[j].el.id || stops[j].el.getAttribute('data-scene') || stops[j].el.tagName.toLowerCase(), to: s.el.id || s.el.getAttribute('data-scene') || s.el.tagName.toLowerCase(), worst: Math.round(worst * 100) / 100, at };
+    const read = (g) => ratio(relLum(g), toneOf(g) === 'dark' ? lLight : lDark);
+    if (far[j + 1]) { const ka = read(a), kb = read(b); worst = Math.min(ka, kb); at = ka <= kb ? 0 : 1; }
+    else for (let i = 0; i <= 100; i++) { const g = mixAt(a, b, i / 100), k = read(g); if (k < worst) { worst = k; at = i / 100; } }
+    return { from: stops[j].el.id || stops[j].el.getAttribute('data-scene') || stops[j].el.tagName.toLowerCase(), to: s.el.id || s.el.getAttribute('data-scene') || s.el.tagName.toLowerCase(), worst: Math.round(worst * 100) / 100, at, cut: !!far[j + 1] };
   });
 
   /* ---- the frame: reads, then writes ---- */
@@ -273,6 +299,8 @@
     if (stops.length) {
       const mid = vh / 2; let rgb = stops[0].rgb, mixing = false;
       for (let j = 1; j < stops.length; j++) {
+        // (a cut: the page's ground switches as the edge passes the middle; the scenes on both sides paint their own)
+        if (far[j]) { if (edges[j] <= mid) rgb = stops[j].rgb.slice(); continue; }
         const t = clamp((mid - (edges[j] - vh * MIX_BEFORE)) / (vh * (MIX_BEFORE + MIX_AFTER)));
         if (t <= 0) continue;
         const e = t * t * (3 - 2 * t), n = stops[j].rgb;

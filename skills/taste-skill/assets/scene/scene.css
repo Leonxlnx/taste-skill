@@ -52,6 +52,20 @@ html.scn-ground section[data-scene][data-own-ground] { background-color: var(--s
    pass under ink that cannot change. Leave data-tone off for a cross-fade: scene.js then changes the ink where the
    ground's contrast with both inks is equal (r18 Tracewell: fixed-tone scenes on a mixing ground failed contrast) */
 html.scn-ground section[data-scene][data-tone][data-ground] { --bg: var(--sc-g, var(--ground)); background-color: var(--sc-g); }
+/* far grounds cut (scene.js, data-sc-cut): two neighbouring grounds more than 30 apart in L* never cross-fade through
+   a mid-grey; the scenes on both sides of the border paint their own ground, so the change travels with the section
+   edge (the new ground wipes in from the bottom), and each takes the ink its own ground reads with (data-sc-tone) */
+html.scn-ground.scn-js :is(section[data-scene], footer)[data-sc-cut]:not(.ground-inverse, .ground-brand) { --bg: var(--sc-g, var(--ground)); background-color: var(--sc-g, var(--ground)); }
+html.scn-ground section[data-scene][data-sc-cut][data-sc-tone="dark"]:not([data-tone], .ground-inverse, .ground-brand) {
+  --ink: var(--sc-on-dark); --muted: color-mix(in oklab, var(--sc-on-dark) 72%, transparent); --heading-ink: var(--sc-on-dark);
+  --line: color-mix(in oklab, var(--sc-on-dark) 18%, transparent); color: var(--ink);
+}
+html.scn-ground section[data-scene][data-sc-cut][data-sc-tone="light"]:not([data-tone], .ground-inverse, .ground-brand) {
+  --ink: var(--sc-on-light); --muted: color-mix(in oklab, var(--sc-on-light) 68%, transparent); --heading-ink: var(--sc-on-light);
+  --line: color-mix(in oklab, var(--sc-on-light) 14%, transparent); color: var(--ink);
+}
+html.scn-ground section[data-scene="practical"][data-sc-cut][data-sc-tone="dark"]:not([data-tone], .ground-brand) { --surface: oklch(from var(--bg) calc(l * .88 + .045) c h); }
+html.scn-ground section[data-scene="practical"][data-sc-cut][data-sc-tone="light"]:not([data-tone], .ground-brand) { --surface: oklch(from var(--bg) calc(l - .035) c h); }
 
 /* ------------------------------------------------------------ practical: the kit's module on the scene's ground
    A form, prices, questions or hours keep the section module (its padding, .wrap, panels and fields) but stand on the
