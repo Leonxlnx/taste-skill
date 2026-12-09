@@ -419,7 +419,33 @@ function fingerprint(dir, m, P, html) {
       h.update(file + '\0' + (st?.isFile() ? `${st.size}:${st.mtimeMs}` : 'absent'));
     } catch { /* malformed href */ }
   }
-  for (const name of ['copy.md','plan.json','sections.txt','history.json','layout-history.json','idea.md','idea.json']) {
+  // the assets the checks read that the page loads by no tag the walk follows (gate-38: a refreshed share.jpg kept the
+  // old verdict until the page itself changed): the share picture and tile icons named in <meta>, the touch icon and
+  // the manifest, and the credits.json beside every picture (photo-subject and museum-photo read it)
+  if (P.file) {
+    const pageDir = path.dirname(P.file), assets = new Set();
+    for (const m of html.matchAll(/<meta\b[^>]*>/gi)) {
+      const a = attrs(m[0]), key = String(a.property || a.name || a.itemprop || '').toLowerCase();
+      if (/^(og:image(:url|:secure_url)?|twitter:image(:src)?|msapplication-tileimage|image)$/.test(key) && a.content) assets.add(a.content);
+    }
+    for (const m of html.matchAll(/<link\b[^>]*>/gi)) { const a = attrs(m[0]); if (/icon|manifest|mask-icon/i.test(a.rel || '') && a.href) assets.add(a.href); }
+    for (const ref of assets) {
+      try {
+        let name = String(ref).trim();
+        if (/^https?:/i.test(name)) { try { name = new URL(name).pathname; } catch { continue; } }   // the live address of share.jpg: its local twin by path
+        if (!local(name) && !name.startsWith('/')) continue;
+        name = stripRef(name); if (!name || /\\|^\/\/|:/.test(name)) continue;
+        const file = name.startsWith('/') ? path.join(root || pageDir, name) : path.resolve(pageDir, name);
+        const st = fs.statSync(file, { throwIfNoEntry: false });
+        h.update('asset\0' + file + '\0' + (st?.isFile() ? `${st.size}:${st.mtimeMs}` : 'absent'));
+      } catch { /* malformed */ }
+    }
+    for (const d of new Set(walked.filter((f) => /\.(jpe?g|png|webp|avif|gif)$/i.test(f)).map((f) => path.dirname(f)))) {
+      const st = fs.statSync(path.join(d, 'credits.json'), { throwIfNoEntry: false });
+      if (st?.isFile()) h.update('credits\0' + d + '\0' + `${st.size}:${st.mtimeMs}`);
+    }
+  }
+  for (const name of ['copy.md','plan.json','sections.txt','history.json','layout-history.json','idea.md','idea.json','found.json']) {
     try { h.update(name).update(fs.readFileSync(path.join(dir,'.taste-skill',name))); } catch { /* optional building input */ }
   }
   for (const f of files) {
