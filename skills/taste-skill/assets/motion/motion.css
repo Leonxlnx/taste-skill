@@ -314,6 +314,9 @@ html.m-live.m-sdt [data-scroll="sequence"].m-seq-on { animation-range: contain; 
 html.m-live.m-sdt [data-scroll][data-range="enter"] { animation-range: cover 0% cover 50%; }
 html.m-live.m-sdt [data-scroll][data-range="exit"] { animation-range: cover 50% cover 100%; }
 html.m-live.m-sdt :is([data-scroll][data-range="contain"], [data-scroll="pan"].m-pan-on) { animation-range: contain; }
+/* a move inside a pinned stage reads the pass of the track that holds it, from motion.js (its own view timeline stands
+   still while the stage is held) */
+html.m-live.m-sdt [data-scroll].m-pin-p.m-pin-p { animation: none; }
 
 /* parallax: the picture travels --depth (96px) more slowly than its frame; at rest it sits centred. The frame
    keeps its own size (a height or an aspect-ratio); the picture is laid over it, --depth taller */
@@ -321,6 +324,10 @@ html.m-live.m-sdt :is([data-scroll][data-range="contain"], [data-scroll="pan"].m
 [data-scroll="parallax"] > :is(img, video, picture) {
   display: block; position: absolute; left: 0; top: calc(var(--depth, 96px) / -2); width: 100%; height: calc(100% + var(--depth, 96px)); object-fit: cover;
 }
+/* the oversize wins inside a kit frame too (gate-41 item 7, r20 Osteria: .frame__img's inset: 0 and height: 100%, a
+   stronger selector, held the photograph at the frame's size, so the travel showed the frame's edge) */
+:root [data-scroll="parallax"] > :is(img, video, picture, .frame__img) { inset: calc(var(--depth, 96px) / -2) auto auto 0; width: 100%; height: calc(100% + var(--depth, 96px)); max-width: none; }
+[data-scroll="parallax"] > picture > img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 html.m-live [data-scroll="parallax"] > :is(img, video, picture) { translate: 0 calc((var(--m-p) - .5) * var(--depth, 96px)); will-change: translate; }
 
 /* grow: a picture rises from an inset frame (--from, .76) to the full bleed as it comes to the middle */
@@ -428,11 +435,14 @@ html.m-live [data-scroll="stack"] > [data-stack-card] { scale: calc(1 - var(--m-
 @keyframes m-marquee { to { translate: -50% 0; } }
 
 /* colour turn: the section arrives on the page's ground and turns to its own as it reaches the upper half; the
-   colours ease only from its first state on (m-turn-ready, set by motion.js), never while it is armed at load */
-:where(html.m-live [data-scroll="turn"].m-turn-ready, html.m-live [data-scroll="turn"].m-turn-ready *) {
+   colours ease only from its first state on (m-turn-ready, set by motion.js), never while it is armed at load.
+   A scene with its own ground ([data-scene][data-ground]) is the scene layer's: the turn steps aside there (motion.js
+   does not arm it; these selectors leave it alone when it was armed before scene.js came), so one owner changes the
+   section's ground and ink, with the scroll */
+:where(html.m-live [data-scroll="turn"].m-turn-ready:not([data-scene][data-ground]), html.m-live [data-scroll="turn"].m-turn-ready:not([data-scene][data-ground]) *) {
   transition: background-color 900ms var(--m-soft-ease), color 900ms var(--m-soft-ease), border-color 900ms var(--m-soft-ease);
 }
-html.m-live [data-scroll="turn"].m-turn-on:not(.is-turned) {
+html.m-live [data-scroll="turn"].m-turn-on:not(.is-turned, [data-scene][data-ground]) {
   --bg: var(--turn-bg, var(--p-bg)); --ink: var(--turn-ink, var(--p-ink)); --muted: var(--turn-muted, var(--p-muted));
   --heading-ink: var(--turn-ink, var(--p-ink)); --surface: var(--turn-surface, var(--p-surface));
   --line: color-mix(in oklab, var(--turn-ink, var(--p-ink)) 11%, transparent);

@@ -1782,6 +1782,30 @@ html[data-action]:not([data-temper="lively"], [data-temper="loud"]) .ground-bran
 :root :is(.ground-inverse, .ts-gradient) .btn.btn--secondary { background: var(--p-bg); color: var(--p-ink); border-color: transparent; }
 :root .ground-brand .btn.btn--primary { background: var(--ink); color: var(--bg); border-color: transparent; }
 :root .ground-brand .btn.btn--secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
+/* A primary button on a dark hero or a dark ground (gate-41 item 2, r20 Saal 4: the ink action on a dark photograph
+   hero filled with the photograph's white ink and took the page's white ground for its label: white on white). Where
+   the words are light on a dark photograph or ground, the primary keeps its hue and rises to OKLab lightness .87 at
+   least, and its label is a near-black of that hue: the label reads 9:1 or more on the fill, and the fill 3:1 or more
+   on any ground where white words reach 4.5:1. The ink action is that light ink already; a deep accent takes its
+   light tint there. A ground of its own inside (inverse, brand, gradient, light tone) keeps its own pair. */
+@supports (color: oklch(from red l c h)) {
+  :root :is(.hero--place[data-form="foot"] .hero__text, section[data-scene][data-tone="dark"], html[data-ground-tone="dark"] section[data-scene]:not([data-tone], .ground-inverse, .ground-brand)) .btn.btn--primary:not(:is(.ground-inverse, .ground-brand, .ts-gradient, [data-tone="light"]) .btn) {
+    background: oklab(from var(--action) max(l, .87) a b); color: oklab(from var(--action) .2 clamp(-.03, a, .03) clamp(-.03, b, .03)); border-color: transparent;
+  }
+  :root :is(.hero--place[data-form="foot"] .hero__text, section[data-scene][data-tone="dark"], html[data-ground-tone="dark"] section[data-scene]:not([data-tone], .ground-inverse, .ground-brand)) .btn.btn--primary:not(:is(.ground-inverse, .ground-brand, .ts-gradient, [data-tone="light"]) .btn):hover {
+    background: oklab(from var(--action) min(.97, max(l, .87) + .05) a b);
+  }
+  @media (min-width: 640px) {
+    :root .hero--place[data-form="bleed"]:not([data-box="panel"], [data-tone="light"]) .hero__text .btn.btn--primary {
+      background: oklab(from var(--action) max(l, .87) a b); color: oklab(from var(--action) .2 clamp(-.03, a, .03) clamp(-.03, b, .03)); border-color: transparent;
+    }
+  }
+  @media (min-width: 1024px) {
+    :root:not([data-type="place"]) .hero--photo[data-box="none"][data-tone="dark"] .btn.btn--primary {
+      background: oklab(from var(--action) max(l, .87) a b); color: oklab(from var(--action) .2 clamp(-.03, a, .03) clamp(-.03, b, .03)); border-color: transparent;
+    }
+  }
+}
 /* A gradient band is no inverse ground: its button is the pair the gradient tool chose against the band's own pixels
    (--gradient-action: the page's action, else its inverse, else the band's ink, the first at 3:1). Without it, on a
    dark page the page's own action: the show field is dark on every page (r8: a near-black button on a near-black band). */

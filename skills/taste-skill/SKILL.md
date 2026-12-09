@@ -62,9 +62,9 @@ These ten win over everything else in this skill.
 3. **Keep the hero's headline, lead, action and terms in one stack.** Size a content-led opening to its words between 72 and 100svh. A large picture, the big piece or the product window can fill the screen, and a hero that starts the experience may hold for two or three screens while its picture opens or its object turns. A complete heading from the next section may show.
 4. **Equal left and right edges for text.** Pictures, the big piece and scenes may run to the screen's edge or past it.
 5. **Every page moves, and the movement tells the story** (`studio.md`, `scene.md`, `motion.md`).
-   - **The experience, once:** the dealt architecture holds its stage for 4 to 8 screens with one new beat a
-     screen, every change scrubbed by the scroll (eased, never on a timer), and starts in the hero where it can.
-     It carries the plan's `big moment` inside it: the story's turn, a scene that changes at least half the screen over 1 to 3 screens of scroll. Build it right after the big piece and keep
+   - **The experience, once:** the dealt architecture holds its stage for 4 to 8 screens with a new beat at least
+     every 1.5 screens (about one a screen), every change scrubbed by the scroll (eased, never on a timer), and starts
+     in the hero where it can. It carries the plan's `big moment` inside it: the story's turn, a scene that changes at least half the screen over 1 to 3 screens of scroll, a stretch of those 4 to 8, not extra. A pinned move or scene outside a held stage holds 1 to 3 screens (`motion.md`, How long a stage holds). Build it right after the big piece and keep
      its pin, sizes and range; the gate measures it with motion on [motion-big, experience-missing].
    - **Hand-overs:** scenes overlap: a panel slides over the held one, the ground changes colour where the story
      turns, a picture opens from a shape to the full screen, the subject of one scene is carried into the next.

@@ -679,14 +679,15 @@ export const motionRuleMod = {
   checks: [{ id: 'motion-missing', sev: 'FAIL', what: 'a hero that does not enter as dealt (3 parts in 1.5 s, a headline set word by word or line by line being one; the picture for settle and aperture; nothing for still), fewer than two content sections that reveal or move (an entrance, a scroll detail or the big moment), no scroll-driven moment with a range a visitor sees (about 80px or .15 of scale), a button or card with no hover transition, or content left hidden under reduced motion' },
     { id: 'motion-same', sev: 'WARN', what: 'one entrance (the same fade, rise, slide, scale or clip) on more than 70% of the content sections, four or more' },
     { id: 'motion-big', sev: 'FAIL', what: 'no big moment: no stage held on screen for a screen of scroll or more while at least 40% of the viewport changes inside it, measured on the pixels with motion on at a desktop width' },
-    { id: 'motion-hold', sev: 'WARN', what: 'a stage held for more than three screens of scroll (the one scene holds 1 to 3; a route or a walk through rooms takes what its stops need)' }],
+    { id: 'motion-hold', sev: 'WARN', what: 'a stage held for more than three screens of scroll (a pinned move or the one scene holds 1 to 3; the dealt architecture track or the big piece 4 to 8 with a new beat at least every 1.5 screens; a route or a walk through rooms takes what its stops need)' }],
   fixes: { 'motion-big': 'build the big moment the plan dealt, as dealt: a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll (references/motion.md, The peak)', 'motion-missing': 'build the motion the contract asks for (references/motion.md; the sections in assets/sections/ carry it): the dealt hero entrance, two sections or more that reveal or move, one scroll-driven moment, hover transitions, and a reduced-motion rule that shows everything' },
   summary: [
     '  motion     motion-missing (measured with motion allowed: the dealt hero entrance in the first 1.5 s, two content sections',
     '             that reveal or move, one scroll-driven moment at a visible range (a transform that follows the scroll there and back, or a held',
     '             stage whose content changes), a hover transition on every button and card, everything visible under reduced motion),',
     '             motion-big (one stage held for a screen of scroll or more while 40% of the viewport changes inside it), each FAIL;',
-    '             motion-hold WARNs a stage held over three screens (a route or a walk through rooms excepted), motion-same one',
+    '             motion-hold WARNs a stage held over three screens (the architecture track or the big piece: over 8, or 1.5',
+    '             screens without a new beat; a route or a walk through rooms excepted), motion-same one',
     '             entrance on more than 70% of the content sections',
   ].join('\n'),
   flags: [],
@@ -757,10 +758,10 @@ export const motionRuleMod = {
               if (at.own && s.screens <= 8.25) {
                 const beat = await ctx.safe('motion beats', () => holdBeats({ eval: (x, ms) => tab.eval(x, ms), send: (m, p, ms) => tab.send(m, p, ms) }, s, { vw: B.vw, vh: B.vh }));
                 if (!beat || beat.longest <= 1.5 + beat.step) continue;
-                F.push({ check: 'motion-hold', sev: 'WARN', id: 0, sel: s.sel, text: '', msg: `${s.sel}, ${at.own}'s stage, is held for ${s.screens} screens of scroll and goes ${beat.longest} screens without a new beat (${beat.beats.length ? 'beats at ' + beat.beats.join(', ') + ' screens' : 'no beat'}: 40% of the screen changing); a long hold needs one every 1.5 screens`, fix: 'give the hold a new state at least every 1.5 screens (the next picture, the ground, the step), or shorten it to what its beats need (references/scene.md)' });
+                F.push({ check: 'motion-hold', sev: 'WARN', id: 0, sel: s.sel, text: '', msg: `${s.sel}, ${at.own}'s stage, is held for ${s.screens} screens of scroll and goes ${beat.longest} screens without a new beat (${beat.beats.length ? 'beats at ' + beat.beats.join(', ') + ' screens' : 'no beat'}: 40% of the screen changing); a long hold needs one every 1.5 screens`, fix: 'give the hold a new state at least every 1.5 screens (the next picture, the ground, the step), or shorten it to what its beats need (references/motion.md, How long a stage holds)' });
                 break;
               }
-              F.push({ check: 'motion-hold', sev: 'WARN', id: 0, sel: s.sel, text: '', msg: at.own ? `${s.sel}, ${at.own}'s stage, is held for ${s.screens} screens of scroll; the experience holds 4 to 8` : `${s.sel} is held for ${s.screens} screens of scroll; the page's one scene holds 1 to 3`, fix: at.own ? 'shorten the hold to 8 screens at most, a new beat every 1.5 screens (references/scene.md)' : 'set the hold of the scene within its meta range, 3 at most, or give it fewer chapters; a longer hold belongs to the dealt architecture track or the big piece (references/scenes.md)' });
+              F.push({ check: 'motion-hold', sev: 'WARN', id: 0, sel: s.sel, text: '', msg: at.own ? `${s.sel}, ${at.own}'s stage, is held for ${s.screens} screens of scroll; the experience holds 4 to 8` : `${s.sel} is held for ${s.screens} screens of scroll; a pinned move or the page's one scene holds 1 to 3`, fix: at.own ? 'shorten the hold to 8 screens at most, a new beat every 1.5 screens (references/motion.md, How long a stage holds)' : 'set the hold of the scene or move within its meta range, 3 at most, or give it fewer chapters; a longer hold belongs to the dealt architecture track or the big piece (references/motion.md, How long a stage holds)' });
               break;
             }
             const best = [...B.stages].sort((a, b) => b.share - a.share)[0];

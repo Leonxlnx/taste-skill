@@ -44,8 +44,12 @@
 .ar-pinned__steps { display: grid; gap: var(--s-9); width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
 .ar-pinned .ar-stage { width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
 .ar-pinned .ar-step > .ar-plate { margin-top: var(--s-3); }
-.ar-on .ar-pinned { padding-block: 0; position: relative; }
-.ar-on .ar-pinned .ar-stage { position: sticky; top: 0; height: var(--ar-vh); width: auto; display: block; overflow: clip; }
+/* the held track is a block and its stage takes the whole width, also where the track is a grid or flex box of another
+   layer (gate-41 item 5, r20 Tracewell: the track was also a screen scene, a grid that centres its items, so the stage
+   shrank to its content; a view with size containment (container-type: size) or only absolute children has none, and
+   the pinned view was 0px wide). The same holds for the day journey's and the zoom's held stages. */
+.ar-on .ar-pinned { padding-block: 0; position: relative; display: block; }
+.ar-on .ar-pinned .ar-stage { position: sticky; top: 0; height: var(--ar-vh); width: 100%; min-width: 0; justify-self: stretch; align-self: stretch; display: block; overflow: clip; }
 .ar-on .ar-pinned .ar-stage > [data-ar-state] { position: absolute; inset: 0; border-radius: 0; aspect-ratio: auto; opacity: 0; transition: opacity 500ms var(--ar-ease); }
 .ar-on .ar-pinned .ar-stage > [data-ar-state].is-on { opacity: 1; }
 .ar-on .ar-pinned__steps { position: relative; z-index: 1; margin-top: calc(-1 * var(--ar-vh)); gap: 0; pointer-events: none; }
@@ -146,8 +150,8 @@ svg .ar-part { transform-box: fill-box; }
 .ar-zoom__next { display: grid; gap: var(--s-4); padding-block: var(--s-8); }
 .ar-zoom__next h2 { max-width: 16ch; }
 .ar-zoom__next p { max-width: 44ch; }
-.ar-on .ar-zoom { padding-block: 0; height: calc(var(--ar-vh) * 2.4); }
-.ar-on .ar-zoom__pin { position: sticky; top: 0; height: var(--ar-vh); display: block; overflow: clip; --e: clamp(0, var(--ar-p) / .62, 1); --k: calc(1 - var(--e)); }
+.ar-on .ar-zoom { padding-block: 0; height: calc(var(--ar-vh) * 2.4); display: block; }
+.ar-on .ar-zoom__pin { position: sticky; top: 0; height: var(--ar-vh); width: 100%; min-width: 0; justify-self: stretch; align-self: stretch; display: block; overflow: clip; --e: clamp(0, var(--ar-p) / .62, 1); --k: calc(1 - var(--e)); }
 .ar-on .ar-zoom__pic { position: absolute; inset: 0; width: auto; margin: 0; border-radius: 0; aspect-ratio: auto;
   clip-path: inset(calc(var(--k) * (var(--ar-top) + 6vh)) calc(var(--k) * max(var(--gut), (100vw - var(--container)) / 2)) calc(var(--k) * 8vh) calc(var(--k) * 52vw) round calc(var(--k) * var(--r-lg))); }
 .ar-on .ar-zoom__pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / .62), rgb(0 0 0 / 0) 60%); opacity: clamp(0, (var(--ar-p) - .55) / .2, 1); }
@@ -264,8 +268,8 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
    hour's picture stands from the bar to the foot and out to the edge, the caption passes on the other side */
 .ar-on .ar-day { --a: clamp(0, var(--ar-p) * 2, 1); --b: clamp(0, var(--ar-p) * 2 - 1, 1);
   --ar-day-now: color-mix(in oklab, color-mix(in oklab, var(--ar-day-a), var(--ar-day-b) calc(var(--a) * 100%)), var(--ar-day-c) calc(var(--b) * 100%));
-  background: var(--ar-day-now); padding-block: 0; position: relative; }
-.ar-on .ar-day .ar-stage { position: sticky; top: 0; height: var(--ar-vh); width: auto; display: block; overflow: clip; background: var(--ar-day-now); }
+  background: var(--ar-day-now); padding-block: 0; position: relative; display: block; }
+.ar-on .ar-day .ar-stage { position: sticky; top: 0; height: var(--ar-vh); width: 100%; min-width: 0; justify-self: stretch; align-self: stretch; display: block; overflow: clip; background: var(--ar-day-now); }
 .ar-on .ar-day .ar-stage > [data-ar-state] { position: absolute; inset: calc(var(--ar-top) + 44px) 0 0 42%; border-radius: 0; aspect-ratio: auto; opacity: 0; scale: 1.04; transition: opacity 600ms var(--ar-ease), scale 900ms var(--ar-ease); }
 .ar-on .ar-day .ar-stage > [data-ar-state].is-on { opacity: 1; scale: 1; }
 .ar-on .ar-day[data-side="left"] .ar-stage > [data-ar-state] { inset: calc(var(--ar-top) + 44px) 42% 0 0; }

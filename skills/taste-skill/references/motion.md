@@ -27,6 +27,15 @@ Reveals show how a page is built; nobody remembers them. Every page, a quiet one
 - **Measured.** The gate's `motion-big` walks the page with motion on and FAILs a page with no stage held for a screen of scroll or more while at least 40% of the viewport changes inside it (on the pixels: a sticky picture a fifth of the screen wide does not count). The close look films it: `inspect.mjs` puts six frames across every held stage on `moments-1440.jpg`. Look at the strip before you call the page done.
 - **Still correct at rest.** Reduced motion, no script and a still show its finished composition, complete and in reading order.
 
+### How long a stage holds
+
+Two holds, one rule: a held screen always has something new, and the length follows what it holds.
+
+- **A pinned move or scene** (one gesture, one set of steps: the big moment, a dealt pin-sequence or colour-turn move, a kit section that pins) holds 1 to 3 screens of scroll: one screen for one gesture, a screen a step at most.
+- **The dealt architecture's held stage** (its `data-ar-track`) and the big piece's track hold 4 to 8 screens, with a new beat (a step, a state, a view: 40% of the screen changing) at least every 1.5 screens, about one a screen. The big moment inside it is a stretch of those screens, never extra on top.
+- Nothing holds past 8 screens, and no held screen passes without a new beat. One held stage a page: with an architecture that holds, no other move pins.
+- The gate's `motion-hold` reads the same (`gate.md`).
+
 ## The attributes
 
 Load `assets/motion/motion.css` after the component styles and `motion.js` as a module after `system.js`. Keep the starter's early `m-enter` mark for the hero. The finished sections in `assets/sections/` use all of these; start from one of them.
@@ -75,7 +84,7 @@ Load `assets/motion/motion.css` after the component styles and `motion.js` as a 
 | `.m-nudge` | a text link or card link with an `.m-arrow` | The arrow moves 4px its way. A button's arrow stands. |
 | `.m-rows` | a list, table body or index | The row pointed at keeps its ink, the others drop to 45%, 250ms. |
 | `data-cursor="View"` | a picture or film frame, on a playful page only | A small label naming the action follows the pointer over the frame; the pointer stays. Touch, keyboard and reduced motion see none. |
-| `data-scroll="turn"` | a section on its own ground | It arrives on the page ground (`--turn-bg`, `--turn-ink`) and turns to its own as it reaches the upper half. |
+| `data-scroll="turn"` | a section on its own ground | It arrives on the page ground (`--turn-bg`, `--turn-ink`) and turns to its own as it reaches the upper half. On a scene with its own ground (`data-scene` with `data-ground`) the scene layer owns the colour: its ground mixes with the scroll and the ink follows it, and the turn steps aside (one owner a section). |
 | `.m-zoom` | a picture frame | The picture grows to 1.045 inside its frame on hover of its link (the frame is an `a`, sits in one, or under a `[data-hover]` parent). A picture that links nowhere stays still. |
 | `.m-line` | a text link | A line draws under it on hover. |
 | `data-hover="lift"` | a card that is no link | It lifts 4px on hover. Linked cards lift only on a page dealt `<html data-hovers="lift">`; buttons never lift. |
@@ -85,6 +94,7 @@ How it holds:
 - Hidden and moved states exist only under `html.m-live`, which `motion.js` sets when motion runs. Without script, under reduced motion, in print and in the skill's headless shots (`shoot.mjs`, `inspect.mjs`, `consistency.mjs` run Chrome headless, which the runtime reads as a still) every part is in its finished place.
 - **Filming motion.** Headless Chrome reads as a still: `motion.js` turns the entrance, the reveals and the counts off when the user agent says HeadlessChrome, so the skill's stills and any plain headless capture show the finished hero, which is right for a still. To see or film the motion (a check, a frame strip, a video), set `<html data-motion="live">` on the copy you film, or give the tab a normal Chrome user agent (CDP `Emulation.setUserAgentOverride` with HeadlessChrome replaced by Chrome) and emulate `prefers-reduced-motion: no-preference`. The gate's `motion-missing` and `motion-big` do the second, so they read the dealt entrance, the reveals and the scene as a visitor sees them; the scenes run either way.
 - Scroll progress runs on a CSS view timeline where the browser has one, else on one light rAF loop. Reveals use one IntersectionObserver.
+- **A move inside a pinned stage** (a part inside a `[data-ar-track]` or under a sticky box, the part itself sticky included) reads the pass of the track that holds it, not its own, which stands still while the stage is held: `cover` the whole pass, `contain` the hold, `enter` the arrival and the first held screen, `exit` the last held screen and the leaving. Put `data-scroll` on the stage's picture as anywhere else; write no scroll code of your own for it. Where nothing holds the stage (a phone, reduced motion, the stack) the part reads its own pass.
 - A block already on the first screen when the script runs stays as it was painted. Never fade content in from 0 with a scroll-driven animation: `words` stops at 20%.
 
 ## Moves as code
@@ -101,7 +111,7 @@ The library's most used moves, each as one attribute at a range a visitor sees. 
 | media scale | `data-scroll="grow" data-from="deep"` | scale .4 to 1 | the same | full size |
 | inset to full bleed (media scale) | `data-scroll="open"` | inset 18% and 22%, radius 32px, to 0; picture 1.2 to 1 | the same | the full bleed |
 | colour wipe (colour turn) | `data-scroll="wipe"` on the section | a circle from 0 to past the section's corners | the same | the section on its ground |
-| colour turn | `data-scroll="turn"` | the ground and ink cross-fade once | the same | the section on its ground |
+| colour turn | `data-scroll="turn"` (on a scene: its `data-ground`, the scene layer turns it) | the ground and ink cross-fade once | the same | the section on its ground |
 | pinned picture sequence (pin sequence) | `data-scroll="sequence"` | one screen of scroll a frame, each wiping up 100% | the frames one under the other | the frames one under the other |
 | pinned steps (pin sequence) | `data-scroll="steps"` | a sticky stage, a step a screen at most | each step with its picture | each step with its picture |
 | horizontal pan | `data-scroll="pan"` | pinned for the width of the track | touch scroll with snap | a row that scrolls by hand |
@@ -126,4 +136,4 @@ A loop belongs inside the product window or media frame it explains. A loop over
 
 ## Never
 
-A bounce or an overshoot, a loop on a background, heading or whole card, a motion that shows no beat of the story (the plan's `shows:`), scroll hijacking, a pin longer than one screen per step (the page's one big moment: 3 screens in all at most), motion that hides words a visitor stopped on, a page with no big moment. Choose each motion part by its content in `interactions.md`.
+A bounce or an overshoot, a loop on a background, heading or whole card, a motion that shows no beat of the story (the plan's `shows:`), scroll hijacking, a pin longer than one screen per step, a pinned move or scene over 3 screens or a held architecture stage over 8 (How long a stage holds), motion that hides words a visitor stopped on, a page with no big moment. Choose each motion part by its content in `interactions.md`.
