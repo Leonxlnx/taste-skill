@@ -191,7 +191,7 @@ try {
       // fix-37 item 4: a page with photographs is told its subject words, a count and the scenes they stand in
       if (/^  photos +subject words/m.test(out)) { photoPlans++;
         assert(/^  photos +subject words for every search: [a-z-]+(?:, [a-z-]+)*[. (]/m.test(out), name + ': subject words');
-        assert(/^  photos +(?:[56] photographs at most on this page|the client’s own photographs stand in)/m.test(out) && /A wrong-subject stand-in is worse than no photograph/.test(out), name + ': the count and the stand-in rule');
+        assert(/^  photos +(?:\d+ photographs at most on this page|the client’s own photographs stand in)/m.test(out) && /A wrong-subject stand-in is worse than no photograph/.test(out), name + ': the count and the stand-in rule');
         const m = /photographs at most on this page[^:]*: (.*?)\. Fewer/.exec(out); if (m && m[1] !== 'the hero') for (const id of m[1].split(', ')) assert(p.scenes.some((s) => s.id === id), name + ': the photos line names ' + id + ', which is no scene'); }
       else assert(!['kalkwand', 'halde', 'osteria'].includes(name), name + ': a page with photographs without the photos lines');
       // fix-37 item 2: the pairing with how each face is used, and the heading roles name the display face and their sizes
@@ -219,8 +219,18 @@ console.log('scene-deal: all checks passed');
 // fix-40 deal item 7: type as an event: statements at 5.5 to 7vw, one or two display moments at 12 to 22vw on the peak
 {
   const scenes = [['#top', 'bleed'], ['#visit', 'display'], ['#pasta', 'bleed'], ['#menu', 'quiet'], ['#wine', 'split'], ['#room', 'bleed'], ['#book', 'practical']].map(([id, role]) => ({ id, role }));
-  const ev = sd.typeEvents(scenes, { id: 'photo-bleed', row: '#top' }, { brief: 'Website for Osteria Lume, our wine bar in Leipzig-Plagwitz. About 120 natural wines, 40 seats.', name: 'Osteria Lume', page: 'place', turnRow: '#pasta' });
-  if (JSON.stringify(ev.statement) !== '[5.5,7]' || ev.moments[0]?.row !== '#pasta' || ev.moments[0]?.word !== '120' || ev.moments[1]?.word !== 'Leipzig-Plagwitz' || ev.moments.some((m) => m.row === '#book')) throw new Error('type events: ' + JSON.stringify(ev));
+  // (deal-41 item 6: the word belongs to its scene, a whole token: r20 Osteria's #room was dealt "15," from "ravioli ... 15,")
+  const OSTERIA = 'Website for Osteria Lume, our wine bar in Leipzig-Plagwitz. This week: ravioli with ricotta and lemon 15, pappardelle with mushrooms 17, tiramisu 8. About 120 natural wines, 40 seats.';
+  const ev = sd.typeEvents(scenes, { id: 'photo-bleed', row: '#top' }, { brief: OSTERIA, name: 'Osteria Lume', page: 'place', turnRow: '#room' });
+  if (JSON.stringify(ev.statement) !== '[5.5,7]' || ev.moments[0]?.row !== '#room' || ev.moments[0]?.word !== '40' || ev.moments[1]?.word !== 'Leipzig-Plagwitz' || ev.moments.some((m) => m.row === '#book')) throw new Error('type events: ' + JSON.stringify(ev));
+  const wine = sd.typeEvents(scenes, { id: 'photo-bleed', row: '#top' }, { brief: OSTERIA, name: 'Osteria Lume', page: 'place', turnRow: '#wine' });
+  if (wine.moments[0]?.word !== '120') throw new Error('the wines go on the wine scene: ' + JSON.stringify(wine));
+  const pasta = sd.typeEvents(scenes, { id: 'photo-bleed', row: '#top' }, { brief: OSTERIA, name: 'Osteria Lume', page: 'place', turnRow: '#pasta' });
+  if (!/^<one word or figure of this scene>$/.test(pasta.moments[0]?.word || '')) throw new Error('no count or place of the brief belongs to #pasta: ' + JSON.stringify(pasta));
+  if ([ev, wine, pasta].some((e) => e.moments.some((m) => /[,.;:)]$/.test(m.word) || ['15', '17', '8'].includes(m.word)))) throw new Error('a price or a broken token as a display word');
+  const roomRows = [{ id: '#pasta', family: 'tabs-and-frame', shows: 'ricotta piped onto the pasta sheet' }, { id: '#hall', family: 'showcase', shows: 'a cello being played' }];
+  const hall = sd.typeEvents([{ id: '#top', role: 'bleed' }, { id: '#pasta', role: 'quiet' }, { id: '#hall', role: 'bleed' }], { id: 'photo-bleed', row: '#top' }, { brief: 'Website for Saal 4, a 300-seat concert hall in Basel.', name: 'Saal 4', page: 'place', turnRow: '#hall', rows: roomRows });
+  if (hall.moments[0]?.word !== '300') throw new Error('the seats go on the hall: ' + JSON.stringify(hall));
   const lines = sd.typeEventLines(ev).join('\n');
   if (!/173 to 317px at 1440/.test(lines) || !/79 to 101px at 1440/.test(lines)) throw new Error('type event lines: ' + lines);
   const hal = sd.typeEvents([{ id: '#top', role: 'object' }, { id: '#making', role: 'object' }, { id: '#close', role: 'quiet' }], { id: 'thrown-piece', row: '#top', glazes: [{ name: 'celadon', hex: '#9fb39a' }] }, { brief: 'stoneware', page: 'product', turnRow: '#making' });

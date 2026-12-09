@@ -110,5 +110,56 @@ try {
     assert(threeThumbs >= 1, 'a group of three houses is dealt its row of houses on none of 16 seeds');
     ok('several places only for several: Saal 4 and Chasa (one house each) were dealt no part of several places on ' + one + ' plans (' + several.join(', ') + '; kit sections ' + kitSeveral.join(', ') + '); a three-house group took footer-place-thumbs on ' + threeThumbs + ' of ' + three);
   }
+  // ---------------------------------------------------------------- item 6: the display word belongs to its scene
+  {
+    const printed = [];
+    for (const name of Object.keys(R20)) for (let i = 0; i < 3; i++) {
+      const { p } = planR20(name, 'words-' + name + '-' + i, { rows: R20[name].rows });
+      const brief = R20[name].brief;
+      // the prices and broken tokens of the brief: a number with a currency after it, or a comma, bracket or full stop
+      const prices = new Set([...brief.matchAll(/(\d+)(?=\s*(?:francs?|euros?|dollars?|chf|eur)\b|[,.)])/gi)].map((m) => m[1]));
+      for (const m of p.typeEvents?.moments || []) {
+        assert(!/[,.;:)]$/.test(m.word), name + ' seed ' + i + ': a broken token on ' + m.row + ': "' + m.word + '"');
+        assert(!prices.has(m.word), name + ' seed ' + i + ': a price as the display word on ' + m.row + ': "' + m.word + '"');
+        if (name === 'osteria' && m.row === '#room') assert.equal(m.word, '40', 'Osteria\'s room takes its 40 seats');
+        if (name === 'osteria' && m.row === '#wine') assert.equal(m.word, '120', 'Osteria\'s wine takes its 120 wines');
+        if (name === 'saal' && m.row === '#hall') assert.equal(m.word, '300', 'Saal 4\'s hall takes its 300 seats');
+        if (name === 'chasa' && /^\d/.test(m.word)) assert.match(m.row, /#(?:rooms|house)/, 'Chasa\'s 16 rooms only on the rooms or the house');
+        if (i === 0) printed.push(name + ' ' + m.row + ' "' + m.word + '"');
+      }
+    }
+    ok('display words belong to their scenes, whole tokens, never a price: ' + printed.join(' · '));
+  }
+  // ---------------------------------------------------------------- item 7: a list section by its items; the photo cap
+  {
+    const sd = await import(pathToFileURL(path.join(skill, 'scripts', 'scene-deal.mjs')).href);
+    const two = KIT.get('sec-menu-offer-one-row-two-prices');
+    assert.deepEqual(lib.listRange(two), [2, 2], 'the two-price row holds exactly two');
+    assert.deepEqual(lib.listRange(KIT.get('sec-menu-offer-category-blocks-condensed-list')), [12, 30], 'the condensed menu holds 12 to 30');
+    assert.equal(lib.rowItems({ id: '#menu', family: 'menu', shows: 'the week\'s menu' }, { names: 4 }, ['menu-offer']), 4, 'a menu row takes the brief\'s named list');
+    assert.equal(lib.rowItems({ id: '#table', family: 'menu', shows: 'half board of three courses' }, {}, ['menu-offer']), 3, 'the row\'s own words first');
+    assert.equal(lib.rowItems({ id: '#logs', family: 'split', shows: 'four log panes' }, { names: 4 }, ['product-view']), null, 'a row that is no list takes no count');
+    let menus = 0;
+    const kept = new Set();
+    for (let i = 0; i < 8; i++) {
+      const { p } = planR20('osteria', 'items-' + i);
+      for (const s of (p.patterns?.sections || []).filter((x) => x.row === '#menu' && KIT.get(x.id)?.needs?.list)) {
+        menus++; kept.add(s.id);
+        const r = lib.listRange(KIT.get(s.id));
+        assert(!r || (4 >= r[0] - 1 && 4 <= Math.ceil(r[1] * 1.5)), 'Osteria seed ' + i + ': ' + s.id + ' holds ' + r.join(' to ') + ' items; the menu has four dishes');
+      }
+    }
+    // the photo cap counts what the dealt parts take: a slider hero of three pictures, a held stage of four steps and three
+    // other photograph scenes take ten (r20 Osteria's plan said six)
+    const scenes = ['#top:bleed', '#afternoon:quiet', '#visit:display', '#room:bleed', '#menu:quiet', '#wine:split', '#private:bleed', '#book:practical'].map((x) => ({ id: x.split(':')[0], role: x.split(':')[1] }));
+    const capLine = sd.photoLines(scenes, { brief: R20.osteria.brief, trade: 'restaurant', beats: 4, hero: 3, heldRow: '#afternoon', inHand: 9 }).join('\n');
+    assert.match(capLine, /\b10 photographs at most\b/, 'the cap counts the hero, the stage and the scenes: ' + capLine);
+    assert.match(capLine, /9 are in hand/, 'the photographs in hand are named when fewer than the cap');
+    assert.match(sd.photoLines(scenes, { brief: R20.osteria.brief, trade: 'restaurant' }).join('\n'), /\b6 photographs at most\b/, 'without the dealt parts the cap stays six');
+    const { out } = planR20('osteria', '6b17f59d44d0d109');
+    const cap = Number((/(\d+) photographs at most/.exec(out) || [])[1]);
+    assert(cap >= 10, 'Osteria\'s own seed (slider hero, sideways chapter): the cap is ' + cap);
+    ok('list sections by their items: ' + menus + ' menu kit sections on Osteria\'s four dishes over 8 seeds, each built for about four (' + [...kept].join(', ') + '); the photo cap counts the dealt hero, stage and scenes (Osteria\'s own seed: ' + cap + ')');
+  }
 } finally { fs.rmSync(work, { recursive: true, force: true }); }
 console.log('deal-fill: all passed');

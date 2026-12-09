@@ -229,6 +229,25 @@ export function plansOf(x) {
 // a price row with a known count takes only the sections of its class; a pricing section that names no count is dealt
 // only where the count is unknown
 const plansOk = (x, form, plans) => { if (!plans) return true; const own = plansOf(x); if (own === null) return form !== 'pricing'; return planClass(own) === planClass(plans); };
+// the items a list row holds (deal-41 item 7; r20 Osteria: sec-menu-offer-one-row-two-prices, "exactly 2 prices", was
+// dealt to a menu of four dishes): the row's own words ("four dishes", "6 wines"), else the brief's named list (--has
+// names:<n>) on a row of a menu, an index or a dated list; null when neither says
+const ITEM_WORDS = /\b(\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:\w+\s+)?(?:dishes|courses|items|wines|beers|drinks|products|goods|services|treatments|pieces|classes|events|concerts|nights|dates|shows|menus|cakes|breads|flavours|plates)\b/i;
+const LIST_FORMS = new Set(['menu-offer', 'index-list', 'events']);
+export function rowItems(row, content = {}, forms = []) {
+  const m = ITEM_WORDS.exec(String(row.shows || '') + ' ' + String(row.text || ''));
+  if (m) return Number(m[1]) || COUNT_WORDS[m[1].toLowerCase()] || null;
+  return forms.some(f => LIST_FORMS.has(f)) && Number(content.names) > 0 ? Number(content.names) : null;
+}
+// a kit section built for a number of items (needs.list "exactly 2 prices", "4 to 6 items", "a menu of 12 to 30 items")
+// fits a row of about that many: one fewer than its least, half again its most
+export function listRange(m) {
+  const s = String(m?.needs?.list || '');
+  const exact = /\bexactly\s+(\d+)/i.exec(s); if (exact) return [Number(exact[1]), Number(exact[1])];
+  const span = /\b(\d+)\s*(?:to|or|-)\s*(\d+)\b/.exec(s); if (span) return [Number(span[1]), Number(span[2])];
+  const one = /\b(\d+)\b/.exec(s); return one ? [Number(one[1]), Number(one[1])] : null;
+}
+const itemsOk = (m, items) => { const r = items && listRange(m); return !r || (items >= r[0] - 1 && items <= Math.ceil(r[1] * 1.5)); };
 const PHOTOISH = /photo|video|film|footage|portrait|picture|image/i;
 // (a name that says "without images" or "no images" asks for none)
 const materialOk = (p, content) => !PHOTOISH.test((p.id + ' ' + p.name).replace(/\b(?:without|no)[ -]images?\b/gi, '')) || content.pictures;
@@ -281,6 +300,7 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
     if (!forms.length) continue;
     const about = (String(row.family || '') + ' ' + String(row.shows || '') + ' ' + String(row.text || '')).toLowerCase().replace(/-/g, ' ');
     const plans = forms.includes('pricing') ? rowPlans(row, content) : null;
+    const items = rowItems(row, content, forms);
     let dealt = null;
     // the kit's finished sections and the library's curated patterns compete at one weight within a form (2.5.4 deal-2: the
     // kit came first, so a form with one kit section got it on every page: 77% of the dealt patterns were kit sections,
@@ -295,7 +315,7 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
       const before = pool.length;
       // a kit section that holds its stage (manifest big) is the page's peak: never the first row after the hero of a
       // longer page (bigPlace below), never beside a scene or a second one
-      const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id) && subjectOk(m.id, about) && plansOk(m, f, plans) && (!pinnedSteps(m, f) || stepsRow(row, content)) && !(m.big && (scene || ri === 0 && rows.length >= 3 || sections.some(s => kits.find(k => k.id === s.id)?.big))) && !(kitPinsAll(m) && besidePin(row.id)));
+      const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id) && subjectOk(m.id, about) && plansOk(m, f, plans) && itemsOk(m, items) && (!pinnedSteps(m, f) || stepsRow(row, content)) && !(m.big && (scene || ri === 0 && rows.length >= 3 || sections.some(s => kits.find(k => k.id === s.id)?.big))) && !(kitPinsAll(m) && besidePin(row.id)));
       for (const m of fit) pool.push([{ m, f }, away(m.id, found ? 0.5 : 1)]);
       // (a library pattern that is a kit section which holds its stage comes only as that kit section, with its rules)
       for (const p of L.patterns.sections) {

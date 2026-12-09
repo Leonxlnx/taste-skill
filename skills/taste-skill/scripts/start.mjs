@@ -1314,7 +1314,10 @@ if (cmd === 'deal') {
     // the pictures the page can fill (deal-41 item 3): the photographs in hand (--has pictures:<n>; none counted, as many as
     // can be found) and the product's views (--has views:<n>); a pattern that needs more is not dealt (library.mjs picturesFor)
     photoCount: Math.max(0, ...[...assets].map(a => /^(?:pictures|photos):(\d+)$/.exec(a)?.[1] || 0).map(Number)) || null,
-    views: Math.max(0, ...[...assets].map(a => /^views:(\d+)$/.exec(a)?.[1] || 0).map(Number)) || null };
+    views: Math.max(0, ...[...assets].map(a => /^views:(\d+)$/.exec(a)?.[1] || 0).map(Number)) || null,
+    // the named list the copy holds (--has names:<n>: dishes, dates, towns): a list row takes a kit section built for about
+    // that many items (deal-41 item 7, library.mjs rowItems)
+    names: Math.max(0, ...[...assets].map(a => /^names:(\d+)$/.exec(a)?.[1] || 0).map(Number)) || null };
   const { dealLibrary, dealBig, sceneRow, patternLines, MOVE_ATTRS, PIN_MOVES, MOVE_IN_PLACE, unpinnedMove } = await import('./library.mjs');
   // the story's turn (references/story.md, The turn; library/stories.json turn): the row where the client's offer changes
   // something and the kinds of change it shows, its own first. The notes' Turn line wins ("Turn: #waitlist | change |
@@ -1902,7 +1905,7 @@ if (cmd === 'deal') {
       : ['software', 'tech', 'finance'].includes(fit) || TECH.has(page) || (hue !== null && hue > 180 && hue < 290) ? 'cool' : 'neutral';
     return { id, ...G[id] };
   })();
-  const typeEv = sd.typeEvents(scenes, { ...bigPiece, ...storyBack }, { brief: briefWords, name: clientName, page, turnRow: turn.row || '', signature: signatureRow });
+  const typeEv = sd.typeEvents(scenes, { ...bigPiece, ...storyBack }, { brief: briefWords, name: clientName, page, turnRow: turn.row || '', signature: signatureRow, rows: sdRows });
   const plan = {
     architecture: architecture.pick.id,
     ...(photoGrade ? { grade: photoGrade } : {}), typeEvents: typeEv,
@@ -2080,7 +2083,14 @@ if (cmd === 'deal') {
   if (leadNote) line('hero photo', leadNote);
   else if (!techPage || assets.has('photo')) line('photos', "show the subject itself with client pictures, a built view or a matching photograph (references/photos.md)");
   // fewer and right (fix-37 item 4): the brief's subject words in every search, five or six at most without the client's own, each in a named scene
-  if (photoOnPage || assets.has('photo') || pictureDeal.pick.family === 'photo') sd.photoLines(scenes, { brief: briefWords, trade, client: photosSupplied(briefWords), big: bigPiece, beats: stageBeats }).forEach(l => line('photos', l));
+  // (the photo cap counts what the dealt parts take, deal-41 item 7: the hero template's own photographs, the distinct
+  // pictures in the hero section of its demo, one when it shows none)
+  const heroPictures = (() => { try {
+    const html = fs.readFileSync(path.join(skill, 'assets', 'layout', 'hero-' + hero.id + '.html'), 'utf8');
+    const sec = (html.match(/<(section|header)\b[^>]*class="[^"]*\bhero\b[\s\S]*?<\/\1>/i) || [''])[0];
+    return new Set([...sec.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)].map(m => m[1].replace(/^.*\//, '').replace(/-\d+\.\w+$/, ''))).size || 1;
+  } catch { return 1; } })();
+  if (photoOnPage || assets.has('photo') || pictureDeal.pick.family === 'photo') sd.photoLines(scenes, { brief: briefWords, trade, client: photosSupplied(briefWords), big: bigPiece, beats: stageBeats, hero: heroPictures, heldRow: big?.row || '', inHand: pictureCount }).forEach(l => line('photos', l));
   line('reveals', reveals === 'rise' ? 'rise · the sections that carry a beat reveal as they enter, about a third to a half and two at least (the gate WARNs one entrance on more than 70% of the sections); the others sit still or carry a scroll detail: ' + (headingReveal ? 'data-reveal="heading" on its h2 (it arrives as the headings line says)' : 'data-reveal="lines" on its h2 (the lines rise from a mask)') + ', "stagger" on a list or grid and "up" on a block (the content follows 60 to 90ms apart), "up" or "stagger" on a picture or product window too (it takes the reveal size line); 600 to 900ms on the page\'s curve (a picture\'s larger reveal 1000ms), travel 16px for text, what arrives together at most 240ms apart, never a bounce; no reveal inside a block that itself reveals, none on an element that carries a data-scroll. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
     : reveals === 'fade' ? 'fade · mark one section content block data-reveal="fade".' : 'none');
   // the library deal: section patterns on their rows and motion moves, each with its blueprint
