@@ -581,6 +581,20 @@ function dealTypes(h, { axis = false, character = false } = {}) {
   let src = pool.slice();
   const cls = new Set();
   const want = expressive ? [true, true, false] : [null, null, null];
+  // the first pairing has a display face with character more often than not (fix-37 item 2; r17: "small neutral sans
+  // headlines ... no type character"): a serif with optical sizes, a slab, a wide or a condensed face, from the kind's
+  // own list, else (software has none) from the other kinds'. The next two stay the kind's plain pairings, the exit.
+  const CHARACTER_SHARE = { software: 0.45, tech: 0.45, gaming: 0.5 };
+  if (!expressive && !character && !axis && frameRand() < (CHARACTER_SHARE[page] ?? 0.7)) {
+    const own = src.filter(hasCharacter);
+    const wide = own.length >= 2 ? own : allTypes.filter(t => hasCharacter(t) && !isExpressiveType(t) && fits(t) && Object.values(t.kinds || {}).some(n => n > 0));
+    const rested = wide.filter(t => !recent.includes(t.id));
+    const from = rested.length >= 2 ? rested : wide;
+    if (from.length) {
+      const pick = wpick(from, t => (own.includes(t) ? kindWeight(t, page) ** 2 : Math.max(...Object.values(t.kinds || { x: 1 }))) * recency(t));
+      out.push(pick); cls.add(pick.class); src = src.filter(t => t.id !== pick.id); want.pop();
+    }
+  }
   for (const wantExp of want) {
     const from = src.filter(t => wantExp === null || isExpressiveType(t) === wantExp);
     if (!from.length) continue;
@@ -1782,7 +1796,7 @@ if (cmd === 'deal') {
     picture: { id: pictureDeal.pick.id, family: pictureDeal.pick.family, returns: pictureDeal.returns }, words: wordsDeal, scale: scaleDeal.id, wordmark: { face: wordmarkDeal.face, big: wordmarkDeal.big },
     rhythm, ...(signatureOwn ? { signature: signatureOwn } : {}),
     actionColour, footerWordmark, headline, ...(requestedMascot ? {mascot: placements} : {}), ...(shows ? {shows} : {}),
-    version: '2.5.4', kind: page, pageType, trade: trade || null, temper, temperWhy, sections, palette: artPalette ? "art" : palette.id, type: type.id, colour: { id: colourIdea.id, why: colourIdea.why, grounds: scenes.map(s => s.ground), hex: sceneHex }, ...(typeNext.length ? { typeNext } : {}),
+    version: '2.5.4', kind: page, pageType, trade: trade || null, temper, temperWhy, sections, palette: artPalette ? "art" : palette.id, type: type.id, typeUse: sd.typeUse({ display: type.display?.family, text: type.text?.family, mono: monoOf(type)?.family }).short, colour: { id: colourIdea.id, why: colourIdea.why, grounds: scenes.map(s => s.ground), hex: sceneHex }, ...(typeNext.length ? { typeNext } : {}),
     hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroScale, ...(heroAlign ? { heroAlign } : {}), heroPeek: peek, heroBook: book, ...(book && bookPlace ? { bookPlace } : {}), entrance: entrance.id, motionDeal: keep ? keep.motionDeal : MOTION_DEAL, ...(headingReveal ? { headingReveal } : {}), ...(curve ? { curve } : {}), ...(hover ? { hover } : {}), reveals, nav: layout.nav, footer: layout.footer,
     close, buttons: layout.buttons, mark: layout.mark, grounds: layout.grounds, density: layout.density,
     align: gradient?.slot === 'close' && layout.align !== 'left' ? 'centred heads on proof, left on the closing band' : layout.align, pictures: layout.pictures, compositions: comps, own: sections < 6 ? 1 : 2,
@@ -1844,6 +1858,9 @@ if (cmd === 'deal') {
   const typeForce = suits(type, page) ? '' : ' --force';
   if (artPalette) line('palette','art, type ' + type.id + ': take the grounds, ink and action colour from the artwork (the game world you draw, or the client’s). Run node '+ref+'/scripts/start.mjs brand --page '+page+' --type '+type.id+typeForce+' --temper '+temper+' --bg "<art ground>" --surface "<second ground>" --ink "<reading ink>" --accent "<action colour>"');
   else line('palette', palette.id + ', type ' + type.id + ': node ' + ref + '/scripts/start.mjs css --page ' + page + ' --palette ' + palette.id + ' --type ' + type.id + typeForce + ' --radius ' + (placePage ? 'sharp' : 'soft') + (expressive ? ' --temper ' + temper : '') + ' --action-colour ' + actionColour + ' --history ' + histFile.split(path.sep).join('/'));
+  // how each face of the pairing is used (fix-37 item 2)
+  const typeUse = sd.typeUse({ display: type.display?.family, text: type.text?.family, mono: monoOf(type)?.family, cls: placePage ? GROUPS[type.place] : type.class, weight: weightOf(type) || 400 });
+  typeUse.lines.forEach((l, i) => i ? console.log(pad + l) : line('type use', l));
   sd.colourLines(colourIdea, scenes).forEach((l, i) => i ? console.log(pad + l) : line('colour idea', l));
   const heroPairLine = heroPair ? ' · pair ' + heroPair + ' for its visual' : '';
   // the template's own stylesheet comes with the palette command's links; its script, the dealt scale and alignment and
@@ -1862,7 +1879,7 @@ if (cmd === 'deal') {
   if (gaveWay) console.log(pad + gaveWay + ' dealt for the hero gave way to the picture idea (one picture a hero)');
   line('wordmark', studyL.wordmark.split('<skill>').join(ref));
   sd.bigLines(bigPiece, { turnRow: turn.row || '', photoPage: photoOnPage, architecture: { id: architecture.pick.id, holds: !!architecture.held } }).forEach((l, i) => i ? console.log(pad + l.split('<skill>').join(ref)) : line('big', l.split('<skill>').join(ref)));
-  sd.sceneLines(scenes).forEach((l, i) => i ? console.log(pad + l) : line('scenes', l));
+  sd.sceneLines(scenes, { display: type.display?.family, text: type.text?.family }).forEach((l, i) => i ? console.log(pad + l) : line('scenes', l));
   if (scenes.some(s => s.ground)) sd.groundLines(scenes, { dark: !!(palette.bg && color.isDark(palette.bg)), hex: sceneHex }).forEach(l => console.log(pad + l));
   // where the booking bar stands, dealt per page (deal.mjs BOOK_PLACES); the gate's book-match holds the page to it
   if (book) line('booking', comps.form === 'close-form' ? bookLine : String(bookLine).replace('the full form at the close', 'the full form in its ' + comps.form + ' section (the dealt form composition)'));

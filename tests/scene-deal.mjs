@@ -24,7 +24,7 @@ const plan = (name, args) => {
   return { out, p: JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill', 'plan.json'), 'utf8')) };
 };
 const ROLES = ['bleed', 'display', 'object', 'screen', 'split', 'quiet', 'practical'], HEADS = ['display', 'statement', 'quiet'];
-const STAT = { n: 0, quiet: 0, st: 0 };
+const STAT = { n: 0, quiet: 0, st: 0, half: 0 };
 const holds = (scenes, big, what) => {
   const f = sd.sceneFacts(scenes, big);
   for (const s of scenes) { assert(ROLES.includes(s.role), what + ': role ' + s.role); assert(HEADS.includes(s.heading), what + ': heading ' + s.heading); assert(s.id, what + ': a scene without id'); }
@@ -34,7 +34,9 @@ const holds = (scenes, big, what) => {
   assert.equal(f.practicalEarly, 0, what + ': a practical scene before the last three rows');
   assert(f.quiet <= 2, what + ': ' + f.quiet + ' quiet scenes (two at most): ' + scenes.map((s) => s.role).join(' '));
   assert(f.display <= 3, what + ': ' + f.display + ' display scenes');
-  assert(f.statements <= 6, what + ': ' + f.statements + ' statements');
+  assert(f.statements <= 7, what + ': ' + f.statements + ' statements');
+  // fix-37 item 2: at most half the headings are quiet
+  { const q = scenes.filter((s) => s.heading === 'quiet').length; STAT.half += q <= Math.floor(scenes.length / 2) ? 1 : 0; assert(q <= Math.ceil(scenes.length / 2), what + ': ' + q + ' quiet headings of ' + scenes.length + ': ' + scenes.map((s) => s.role + '/' + s.heading[0]).join(' ')); }
   STAT.n++; if (f.quiet >= 1) STAT.quiet++; if (f.statements >= 3) STAT.st++;
   assert.equal(f.twins, 0, what + ': neighbours share a role: ' + scenes.map((s) => s.role).join(' '));
 };
@@ -178,6 +180,10 @@ try {
       if (p.scenes.slice(1).some((s) => !['practical'].includes(s.role) && !(p.patterns?.sections || []).some((x) => x.row === s.id))) assert(/^  no pattern +\S+.*no library pattern/m.test(out), name + ': the plan names the rows built from the scene layer');
       assert(new RegExp('^  big +' + p.big.id + ' on ', 'm').test(out) && /data-big="/.test(out), name + ': the plan prints the big line');
       assert(/^  scenes +\S+/m.test(out) && /data-scene="<role>"/.test(out), name + ': the plan prints the scenes line');
+      // fix-37 item 2: the pairing with how each face is used, and the heading roles name the display face and their sizes
+      assert(/^  type use +\S.*every display heading \(8 to 14vw.*every statement heading \(4\.5 to 7vw/m.test(out) && p.typeUse, name + ': the plan prints the type use line');
+      assert(/headings: D display \(\.h-display\) 8 to 14vw on one line in \S.* S statement \(\.h-statement\) 4\.5 to 7vw in \S/.test(out), name + ': the heading roles name the display face and their sizes');
+      assert(!/ mono | Mono /.test(p.typeUse) || /code only/.test(p.typeUse), name + ': a mono outside code: ' + p.typeUse);
       assert(/Built as dealt: its data-ar-track/.test(out), name + ': the architecture line says built as dealt');
       rows.push(name + ' ' + seed.slice(-1) + ': ' + p.hero + ' / ' + p.picture.id + ' / ' + p.architecture + ' / big ' + p.big.id + ' on ' + p.big.row + ' / ' + p.scenes.map((s) => s.role + ':' + s.heading[0]).join(' '));
     }
@@ -185,6 +191,7 @@ try {
     let deals = rows.length;
     for (const [name, [, args]] of Object.entries(B)) for (const seed of ['c37-' + name + '-a', 'c37-' + name + '-b', 'c37-' + name + '-c']) { const { out, p } = plan(name, [...args, '--seed', seed]); colourHolds(p, out, name + ' ' + seed); deals++; }
     assert(deals >= 40 && Object.keys(IDEAS).length >= 4, deals + ' deals, ideas ' + JSON.stringify(IDEAS));
+    assert(STAT.half / STAT.n >= 0.9, 'half the headings or fewer quiet on ' + STAT.half + ' of ' + STAT.n);
     ok('fix-37: ' + deals + ' deals, each with a colour idea and two scenes or more after the hero off white, cream and pale grey: ' + JSON.stringify(IDEAS));
     ok('eight briefs, two seeds each: a built architecture, the big piece by brief, scene and heading roles that hold the rules\n    ' + rows.join('\n    '));
   }

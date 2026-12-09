@@ -16,7 +16,7 @@
   marks it data-big="<id>".
 
   The scene roles (data-scene on each section): bleed, display, object, screen, split, quiet, practical. Heading roles:
-  display (8 to 14vw, one line), statement (4 to 6vw), quiet (caption size). Dealt so that at least three scenes after the hero are bleed, object or
+  display (8 to 14vw, one line), statement (4.5 to 7vw), quiet (caption size); half the headings at most are quiet. Dealt so that at least three scenes after the hero are bleed, object or
   screen (the big piece counts), at least two headings after the hero are display or statement (three to six
   statements a page), one or two scenes are quiet, at most two are practical and those near the end, a display line
   stands one to three times on a place, a studio or a game, and no two neighbours share a role.
@@ -180,6 +180,10 @@ export function dealScenes(rows = [], big = {}, o = {}) {
   for (let i = 1; i < n && (st() < 3 || loud() < 2); i++) if (heading[i] === 'quiet' && (SUBJECT.has(role[i]) || role[i] === 'split')) heading[i] = 'statement';
   for (let i = n - 1; i > 0 && st() > 6; i--) if (heading[i] === 'statement' && i !== bigAt && SUBJECT.has(role[i])) heading[i] = 'quiet';
   for (let i = n - 1; i > 0 && loud() < 2; i--) if (role[i] === 'quiet' && !locked[i]) { role[i] = role[i - 1] === 'split' || role[i + 1] === 'split' ? 'display' : 'split'; heading[i] = role[i] === 'display' ? 'display' : 'statement'; }
+  // at most half the headings are quiet (fix-37 item 2; r17: the display face stood once, in the hero): the subject
+  // scenes that kept a caption-size heading take a statement, from the top of the page down
+  const quietH = () => heading.filter((h) => h === 'quiet').length;
+  for (let i = 1; i < n && quietH() > Math.floor(n / 2) && st() < 7; i++) if (heading[i] === 'quiet' && (SUBJECT.has(role[i]) || role[i] === 'split')) heading[i] = 'statement';
   return rows.map((r, i) => ({ id: r.id, role: role[i], heading: heading[i] }));
 }
 
@@ -347,11 +351,23 @@ export function groundLines(scenes, o = {}) {
   ];
 }
 
-export function sceneLines(scenes) {
-  const H = { display: 'D', statement: 'S', quiet: 'q' };
+/* the pairing with how each face is used (fix-37 item 2). o: display, text, mono (family names), cls, weight */
+export function typeUse(o = {}) {
+  const d = o.display || 'the display face', t = o.text || d, one = d === t;
+  const short = (one ? d + ' for everything, large and tight in the display and statement roles' : d + ' display / ' + t + ' text') + (o.mono ? ' / ' + o.mono + ' code only' : '');
+  return { short, lines: [
+    d + (o.cls ? ' (' + o.cls + (o.weight ? ', ' + o.weight : '') + ')' : '') + ': every display heading (8 to 14vw, one line, leading 0.9 to 1), every statement heading (4.5 to 7vw, two lines at most, leading 1 to 1.08), the wordmark and the large figures. It is on the page at scale at least three times after the hero, never once in the hero only.',
+    (one ? t + ' again, at reading sizes' : t) + ': leads, body, quiet headings, captions, fields, buttons, the nav.' + (o.mono ? ' ' + o.mono + ': code, commands and data in a product view, never a label or a heading.' : ' No mono on this page.')
+      + (one ? ' One family carries both: the character comes from the jump in size, so nothing sits between 2.5vw and 4.5vw; when the name set at 12vw reads as a default face, take the next pairing.' : ''),
+  ] };
+}
+
+export function sceneLines(scenes, o = {}) {
+  const H = { display: 'D', statement: 'S', quiet: 'q' }, face = o.display ? ' in ' + o.display : ' in the display face', small = o.text && o.text !== o.display ? ' in ' + o.text : '';
+  const quiet = scenes.filter((s) => s.heading === 'quiet').length;
   return [
     scenes.map((s) => s.id + ' ' + s.role + '/' + H[s.heading]).join(' · '),
-    'data-scene="<role>" on each section. bleed: a picture, film, 3D or screen edge to edge · display: one page-wide line of type is the visual · object: the product or one thing large, alone · screen: the app\'s own view at full size · split: picture and words share the screen, the picture to the edge · quiet: a small text spread, the pause · practical: a form, prices, FAQ, hours (the only place boxed panels belong)',
-    'headings: D display 8 to 14vw on one line · S statement 4 to 6vw, two lines at most, where a chapter turns · q caption size (under 2.5vw): the picture is the big thing there. One dominant thing a scene, a quiet scene under 25 words; the scale changes hard from scene to scene.',
+    'data-scene="<role>" on each section. bleed: a picture, film, 3D or screen edge to edge · display: one page-wide line of type is the visual · object: the product or one thing large, alone · screen: the app’s own view at full size · split: picture and words share the screen, the picture to the edge · quiet: a small text spread, the pause · practical: a form, prices, FAQ, hours (the only place boxed panels belong)',
+    'headings: D display (.h-display) 8 to 14vw on one line' + face + ' · S statement (.h-statement) 4.5 to 7vw' + face + ', two lines at most, where a chapter turns · q quiet (.h-quiet) caption size, under 2.5vw' + small + ': the picture is the big thing there. ' + quiet + ' of ' + scenes.length + ' headings are quiet (half at most); a heading dealt D or S is never set back to a section-heading size (40 to 56px at 1440 is neither role). One dominant thing a scene, a quiet scene under 25 words; the scale changes hard from scene to scene.',
   ];
 }
