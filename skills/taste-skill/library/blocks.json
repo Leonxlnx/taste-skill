@@ -14189,13 +14189,18 @@
    "type": "attribute",
    "does": "It arrives on the page ground (--turn-bg, --turn-ink) and turns to its own as it reaches the upper half.",
    "keywords": [
+    "scrub",
     "colour",
     "turn",
     "ground",
     "arrive",
     "reach",
     "upper",
-    "half"
+    "half",
+    "scene",
+    "data",
+    "layer",
+    "own"
    ],
    "where": "data-scroll=\"turn\" on a section on its own ground",
    "fits": [
