@@ -143,7 +143,7 @@ the type kit's overused list is replaced for the wordmark by one of its listed a
 | picture-cover | FAIL: a place, product, service or portfolio page under a picture for less than 45% of the first screen at 1440 (a dealt type idea's drawn word, the wordmark or the page-wide word, counts as picture). WARN: the share over all screens under 35%. Utility and docs pages are not read | `scripts/study-checks.mjs` |
 | word-budget | the words over the plan's budget by more than 25% (plan.json `words`; without a plan, the page's sections) | `scripts/study-checks.mjs` |
 | scale-flat | the largest text of every section after the hero within 1.5x of the others, and no full-bleed picture among them | `scripts/study-checks.mjs` |
-| scroll-many | an architecture that holds the screen or a pinned 3D track beside another held stage | `scripts/lib/study-measure.mjs` |
+| scroll-many | an architecture that holds the screen or a pinned 3D track beside another held stage (on one section they are one experience: a held stage with its pinned piece counts once) | `scripts/lib/study-measure.mjs` |
 
 A picture is an img, picture, video, canvas, iframe, an svg of 200 x 200 or more, anything with a background image,
 a grounds-kit ground of role picture that paints across its box, a 3D host and a product window. Text boxes, cards,
