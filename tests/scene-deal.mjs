@@ -29,6 +29,8 @@ const holds = (scenes, big, what) => {
   const f = sd.sceneFacts(scenes, big);
   for (const s of scenes) { assert(ROLES.includes(s.role), what + ': role ' + s.role); assert(HEADS.includes(s.heading), what + ': heading ' + s.heading); assert(s.id, what + ': a scene without id'); }
   if (scenes.length >= 5) assert(f.subjects >= 3, what + ': ' + f.subjects + ' bleed, object or screen scenes after the hero (three at least): ' + scenes.map((s) => s.role).join(' '));
+  // fix-38 item 8: the gate's scene-flat count, the hero's big piece not counted
+  if (scenes.length >= 5) assert(f.owning >= 3, what + ': ' + f.owning + ' owning scenes after the hero (the gate wants three): ' + scenes.map((s) => s.role).join(' '));
   if (scenes.length >= 4) assert(f.loud >= 2, what + ': ' + f.loud + ' display or statement headings after the hero: ' + scenes.map((s) => s.heading).join(' '));
   assert(f.practical <= 2, what + ': ' + f.practical + ' practical scenes');
   assert.equal(f.practicalEarly, 0, what + ': a practical scene before the last three rows');

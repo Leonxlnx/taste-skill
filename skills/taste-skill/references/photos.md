@@ -211,7 +211,7 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
 - A photograph in a menu, a tab panel or a sideways row keeps `loading="lazy"` like every picture below the fold (it loads as its panel opens or the row comes near; `width` and `height` hold its place). Only a kit scene's own stage pictures load eagerly (the scene's script needs them), and perf counts a copy of one file once. Set `object-position` to keep the subject in the phone crop.
 - **Show the complete photograph.** Keep individual photos free of blur and of masks or zooms of your own: the kit's dealt entrance and picture reveal (a clip, a settle from 1.06 to 1.08, a 40px rise; `motion.md`) and a dealt scroll move or scene that holds it are the only moves a photograph takes. Shoot 1440,
   1024, 768 and 390 and look for any empty frame (a grey, blank or half-loaded frame counts): an empty ground is a fault.
-- Keep decorative halftone, dither, duotone, grain, glitch and canvas effects on non-photo grounds. Use a corrective grade only to bring a mismatched photo set to a common light and warmth.
+- Keep decorative halftone, dither, duotone, grain, glitch and canvas effects on non-photo grounds. The one exception is a treatment the plan deals as the picture idea (photo duotone, halftone or dither, on its cue words: a festival, a press, a developer tool), applied to every photograph alike; the deal never gives one to handmade goods or food, whose colours are what is sold. Use a corrective grade only to bring a mismatched photo set to a common light and warmth.
 - Keep the linked picture still and change its border or title underline (`motion.md`). Apply the corners from the PLAN.
 
 ## Credits and words (PH-38, CO-22)

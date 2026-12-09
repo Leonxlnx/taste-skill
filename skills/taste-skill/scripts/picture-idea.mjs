@@ -151,6 +151,9 @@ export function pictureCandidates(o = {}) {
       // (every treatment only on its cue, duotone too: two tones hide the colours a fan is sold in and make food grey;
       // r16 Brisa, a desk fan in three colours, was dealt a duotone hero with no word of the brief for it; fix-33a)
       if (!hits.length) continue;
+      // (never on goods whose colours are what is sold, handmade goods and food: photos.md keeps treatments off those
+      // photographs; fix-38 item 8, r18 Halde: "studio" dealt a duotone on four glazes)
+      if (handmadeGoods(brief)) continue;
       out.push({ id: 'photo ' + id, family: 'photo', weight: 1 + Math.min(3, hits.length) * 0.8, why: 'the client\'s photograph in ' + id + (hits.length ? '; the brief names ' + hits.slice(0, 3).join(', ') : ''), ground: id, comp: (x.compositions || ['full-bleed'])[0] });
     }
     for (const id of ['paper', 'limewash']) {

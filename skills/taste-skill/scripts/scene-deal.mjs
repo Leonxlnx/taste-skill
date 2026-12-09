@@ -205,6 +205,19 @@ export function dealScenes(rows = [], big = {}, o = {}) {
   for (let g = 0; g < 8 && count('display') > (placeish ? 3 : 1); g++) if (!swap('display', 'split') && !(count('quiet') < 2 && swap('display', 'quiet')) && !subjectRoles.some((x) => swap('display', x))) break;
   if (!count('quiet')) swap('split', 'quiet', true) || swap('display', 'quiet', true);
   if (placeish && n >= 6 && !count('display')) (count('quiet') > 1 && swap('quiet', 'display', true)) || swap('split', 'display', true);
+  // the gate's count (fix-38 item 8; r18 builders: the deal gave two owning scenes after the hero, the gate's scene-flat
+  // wants three): on a page of five sections or more, three sections after the hero where one thing owns the screen (a
+  // bleed, an object, a screen or a page-wide display line); the big piece in the hero does not count there. A split or
+  // a spare quiet scene (on a page of five, the only one: the gate wins) takes the owning role its neighbours leave
+  const owning = () => role.filter((x, i) => i > 0 && (SUBJECT.has(x) || x === 'display')).length;
+  if (n >= 5) for (let g = 0; g < 6 && owning() < 3; g++) {
+    const quietN = role.filter((x, i) => i > 0 && x === 'quiet').length;
+    const cand = rows.map((r, i) => i).filter((i) => i > 0 && !locked[i] && (role[i] === 'split' || (role[i] === 'quiet' && (quietN > 1 || n === 5))))
+      .sort((a, b) => (role[a] === 'split' ? 0 : 1) - (role[b] === 'split' ? 0 : 1) || want(b) - want(a));
+    let done = false;
+    for (const i of cand) { const to = [...subjectRoles, 'display'].find((x) => x !== role[i - 1] && x !== role[i + 1]); if (to) { role[i] = to; done = true; break; } }
+    if (!done) break;
+  }
   // neighbours never share a role
   for (let i = 1; i < n; i++) if (role[i] === role[i - 1]) {
     const j = locked[i] && !locked[i - 1] ? i - 1 : i;
@@ -280,6 +293,8 @@ export function sceneFacts(scenes, big = {}) {
   const after = scenes.slice(1), SUBJECT = new Set(['bleed', 'object', 'screen']);
   return {
     subjects: after.filter((s) => SUBJECT.has(s.role)).length + (big.id && scenes[0]?.id === big.row && SUBJECT.has(big.role || BIG_ROLE[big.id]) ? 1 : 0),
+    // the gate's scene-flat count: sections after the hero where one thing owns the screen (the hero's big piece not counted)
+    owning: after.filter((s) => SUBJECT.has(s.role) || s.role === 'display').length,
     loud: after.filter((s) => s.heading === 'display' || s.heading === 'statement').length,
     practical: scenes.filter((s) => s.role === 'practical').length,
     twins: scenes.filter((s, i) => i > 0 && s.role === scenes[i - 1].role).length,
@@ -471,7 +486,9 @@ export function photoSubject(brief = '', trade = '') {
   return [...new Set([...words, ...String(trade || '').toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 3)])].slice(0, 5);
 }
 export function photoLines(scenes = [], o = {}) {
-  const subj = photoSubject(o.brief, o.trade), n = scenes.length, max = n >= 8 ? 6 : 5;
+  // (the cap grows with the held stage's beats: beats + 2; fix-38 item 8, r18 Halde: five photographs could not cover
+  // four glazes and the hero without a repeat)
+  const subj = photoSubject(o.brief, o.trade), n = scenes.length, max = Math.max(n >= 8 ? 6 : 5, (Number(o.beats) || 0) + 2);
   const three = THREE_OBJECTS.includes(o.big?.id);
   const where = scenes.filter((s) => ['bleed', 'split'].includes(s.role) || (s.role === 'object' && !three)).map((s) => s.id).slice(0, max);
   const out = ['subject words for every search: ' + (subj.join(', ') || 'the goods and the place the brief names') + (three ? ' (beside the 3D piece: its use and setting only, the desk, the hand, the room, never the goods)' : '') + '. Each query holds at least one of them; a frame whose own title or tags name another subject is not taken, however good it looks.'];
