@@ -38,7 +38,7 @@ export function stageLib() {
   }
   // every stage held on screen while the page scrolls: a part at least half the viewport high and two fifths wide whose
   // top stays where it is over a screen of scroll or more, but not over the whole page (a fixed layer)
-  async function find(wait) {
+  async function find(wait, keep = 14) {
     const vh = innerHeight, vw = innerWidth;
     const max = () => Math.max(0, document.documentElement.scrollHeight - vh);
     // once down the page and back first, so every script that pins a stage has met its section
@@ -46,7 +46,7 @@ export function stageLib() {
     await jump(0, wait + 200);
     const big = (r) => r.height >= vh * 0.5 && r.width >= vw * 0.4;
     const seen = (r) => Math.max(0, Math.min(vh, r.bottom) - Math.max(0, r.top)) * Math.max(0, Math.min(vw, r.right) - Math.max(0, r.left));
-    const step = Math.round(vh * 0.25);
+    const step = Math.round(vh * (max() > vh * 8 ? 0.5 : 0.25));   // half a screen on a page over eight screens
     const ys = [], tops = new Map();
     for (let y = 0; ys.length < 400; y += step) {
       const at = await jump(Math.min(y, max()), wait);
@@ -78,7 +78,7 @@ export function stageLib() {
     // the largest first; a part inside a held part that is held over the same steps is the same hold
     runs.sort((a, b) => b.rect.w * b.rect.h - a.rect.w * a.rect.h || (ys[b.b] - ys[b.a]) - (ys[a.b] - ys[a.a]));
     const kept = [];
-    for (const r of runs) if (!kept.some((k) => k.a === r.a && k.b === r.b && (k.e.contains(r.e) || r.e.contains(k.e))) && kept.length < 14) kept.push(r);
+    for (const r of runs) if (!kept.some((k) => k.a === r.a && k.b === r.b && (k.e.contains(r.e) || r.e.contains(k.e))) && kept.length < keep) kept.push(r);
     // the two ends of each hold, to a sixteenth of a walk step: the first and the last scroll position where the stage
     // stands at its held place
     const out = [];
@@ -150,9 +150,9 @@ async function frame(tab, y, vw, vh, scale) {
   return r && r.data ? Buffer.from(r.data, 'base64') : null;
 }
 
-export async function findStages(tab, { wait = 110 } = {}) {
+export async function findStages(tab, { wait = 110, keep = 14 } = {}) {
   await tab.eval('(' + stageLib.toString() + ')()');
-  const r = await tab.eval(`window.__stage.find(${wait})`, 300000);
+  const r = await tab.eval(`window.__stage.find(${wait}, ${keep})`, 300000);
   return r || { vw: 0, vh: 0, stages: [] };
 }
 
@@ -180,13 +180,18 @@ export async function filmStage(tab, st, { vw, vh, frames = FRAMES, wait = 420, 
   return { ys, frames: big, cells: COLS * ROWS, changed: changed.size, share: Math.round((changed.size / (COLS * ROWS)) * 100) / 100 };
 }
 
-// the page's biggest moment: every stage held a screen or more, filmed; the best share first
+// the page's biggest moment: every stage held a screen or more, filmed; the best share first. opts.enough (a share):
+// filming stops at the first stage that changes that much (motion-big needs one; a pinned WebGL track on a CPU Chrome
+// takes seconds a frame); the stages not filmed keep their hold (screens) for motion-hold, with no share
 export async function bigMoments(tab, opts = {}) {
   const found = await findStages(tab, opts);
   const out = [];
+  let done = false;
   for (const st of found.stages.slice(0, opts.max || 5)) {
+    if (done) { out.push({ ...st, share: 0, frames: [], notFilmed: true }); continue; }
     const film = await filmStage(tab, st, { vw: found.vw, vh: found.vh, full: opts.full || 0 });
     out.push({ ...st, share: film.share, frames: film.frames });
+    if (opts.enough && film.share >= opts.enough) done = true;
   }
   return { vw: found.vw, vh: found.vh, stages: out };
 }

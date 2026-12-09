@@ -394,7 +394,10 @@ export const phoneFitMod = {
         await ctx.safe('phone2 settle', () => settle(ctx, tab));
         await tab.eval('(' + ppPhoneLib.toString() + ')()');
         const H = (await tab.eval('document.documentElement.scrollHeight')) || 0, vh = HEIGHT(w);
-        for (let y = 0, k = 0; k < 60; y += Math.round(vh / 2), k++) {
+        // (half screens; a whole screen a step on a long page, over eight screens: a pinned WebGL track on a CPU Chrome
+        // makes every step slow, and a bar that covers text covers it for more than half a screen)
+        const stepY = Math.round(H > vh * 8 ? vh : vh / 2);
+        for (let y = 0, k = 0; k < 60; y += stepY, k++) {
           const at = Math.min(y, Math.max(0, H - vh));
           await tab.eval(`scrollTo(0, ${at})`); await ctx.sleep(260);
           for (const c of (await ctx.safe('bar-covers', () => tab.eval('window.__pq.coverAt()'))) || []) {

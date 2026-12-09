@@ -1065,7 +1065,11 @@ async function browserChecks(target, proj, opts, gateDir) {
     } catch { /* copy lint reports missing notes */ }
     const argv = [target, ...(askIds.length ? ['--ask-ids',askIds.join(',')] : []), ...(products ? ['--products', products] : []), '--quick', '--widths', widths, '--json', '--profile', prof, '--out', out, ...root,
       ...(opts.kind ? ['--page', opts.kind] : []), ...(opts.category ? ['--category', opts.category] : []), ...(opts.primary ? ['--primary', opts.primary] : [])];
-    const r = await step(`consistency.mjs at ${widths} and the 320 pass`, 'about 1-3 minutes', () => run(path.join(here, 'consistency.mjs'), argv, proj, 420000, exactProfile ? [] : [prof]));
+    // a page with WebGL (the three kit, a canvas asked for webgl) draws every frame on the CPU: the checker gets up to 8
+    // minutes there, never more than leaves the layout check its minute (v2.5.5: the Aster exemplar's kettle)
+    let heavy = false; try { heavy = !isUrl(target) && /data-three\b|three\.module|getContext\(\s*['"]webgl/.test(fs.readFileSync(path.resolve(proj, target), 'utf8')); } catch { /* a dev server: the plain limit */ }
+    const cLimit = heavy ? Math.max(420000, Math.min(480000, left() - 75000)) : 420000;
+    const r = await step(`consistency.mjs at ${widths} and the 320 pass`, heavy ? 'about 3-8 minutes with WebGL' : 'about 1-3 minutes', () => run(path.join(here, 'consistency.mjs'), argv, proj, cLimit, exactProfile ? [] : [prof]));
     rmProfile(prof); res.seconds.consistency = Math.round((Date.now() - t) / 1000);
     const rep = parseJson(r.out) || readJson(path.join(out, 'report.json'), null);
     if (r.timedOut) res.crashed.push('consistency.mjs timed out');

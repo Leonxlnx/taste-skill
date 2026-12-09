@@ -1015,7 +1015,10 @@ function kindProbe() {
   const live = [];
   try { for (const x of (G && G.list) || []) { const c = x.c && x.c.deref && x.c.deref(), g = x.g && x.g.deref && x.g.deref(); if (!c || !g || !c.isConnected) continue; try { if (g.isContextLost()) continue; } catch (e) { continue; } live.push(c); } } catch (e) { /* guard changed */ }
   // the canvases a product's own render asked a context for (some are off the page by now, freed after a still)
-  const prodEls = new Set(); try { for (const x of (G && G.list) || []) { if (!x.prod) continue; const c = x.c && x.c.deref && x.c.deref(); if (c) prodEls.add(c); } } catch (e) { /* guard changed */ }
+  // (a canvas the three kit made off the page and put in the plan's big piece later is the big piece's: read where it
+  // stands now, [data-big] and no [data-fx] ground; v2.5.5, the Aster exemplar's kettle)
+  let bigLate = 0;
+  const prodEls = new Set(); try { for (const x of (G && G.list) || []) { const c = x.c && x.c.deref && x.c.deref(); if (!c) continue; if (x.prod) { prodEls.add(c); continue; } if (c.isConnected && c.closest('[data-big]') && !c.closest('[data-fx],[data-fx-mounted]')) { prodEls.add(c); bigLate++; } } } catch (e) { /* guard changed */ }
   const origin = location.origin;
   const fetched = [...new Set([...performance.getEntriesByType('resource').map((e) => e.name), ...[...document.scripts].map((s) => s.src).filter(Boolean)])].filter((u) => { try { return new URL(u).origin === origin; } catch (e) { return false; } });
   return {
@@ -1034,7 +1037,7 @@ function kindProbe() {
     // created: the contexts the page got (an ask the guard refused is no context, and a canvas asked again after a
     // refusal is counted once more by the guard); big: a large live canvas that is no data-fx ground and no part of a
     // scene (bigGlNonFx)
-    gl: G ? { asked: (G.asked || 0) - (G.prodAsked || 0), created: Math.max(0, ((G.asked || 0) - (G.prodAsked || 0)) - ((G.refused || 0) - (G.prodRefused || 0))), prodAsked: G.prodAsked || 0, peak: G.peak, at: (G.peakAt || []).slice(0, 8), refused: G.refused,
+    gl: G ? { asked: Math.max(0, (G.asked || 0) - (G.prodAsked || 0) - bigLate), created: Math.max(0, ((G.asked || 0) - (G.prodAsked || 0) - bigLate) - ((G.refused || 0) - (G.prodRefused || 0))), prodAsked: G.prodAsked || 0, peak: G.peak, at: (G.peakAt || []).slice(0, 8), refused: G.refused,
       big: live.filter((c) => { const r = c.getBoundingClientRect(); return r.width >= 0.5 * W && r.height >= 0.4 * H && !prodEls.has(c) && !c.closest('[data-fx], [data-fx-mounted], [data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]), [data-big-scene], [data-product]') && !c.matches('.ground > .gr-canvas'); }).length,   // (a grounds-kit shader ground's canvas is the section's ground, no scene)
       outsidePrint: (() => { try { return ((G && G.list) || []).map((x) => x.c && x.c.deref && x.c.deref()).filter((c) => c && !prodEls.has(c) && !c.closest('[data-print], [data-product]')).length; } catch (e) { return G.asked; } })() } : null,
     canvas: (() => { try { const c = live[0] || ((G && G.list) || []).map((x) => x.c && x.c.deref && x.c.deref()).find((e) => e && e.isConnected); if (c) { c.setAttribute('data-vx-gl', ''); const f = first('[data-vx-gl]'); c.removeAttribute('data-vx-gl'); return f; } } catch (e) { /* guard changed */ } return first('canvas'); })(),
@@ -10204,6 +10207,8 @@ async function shaderLint(GI, base) {
   for (const u of GI.files) {
     try {
       const x = new URL(u); if (x.origin !== origin) continue; // a library from a CDN is its own maker's
+      // (and so is the kit's vendored three.js: its chunks name #include <common> and gl_DrawID by design)
+      if (/\/three\/vendor\/|three(\.module)?(\.min)?\.js$/i.test(x.pathname)) continue;
       let text = null;
       if (server && serveRoot) { const f = fileFor(serveRoot, x.pathname, { page: PAGE_FILE }); if (f && statSync(f).size < 3e6) text = readFileSync(f, 'utf8'); }
       else { const r = await getPage(u, origin); if (r.ok) text = (await r.text()).slice(0, 3e6); }
@@ -10890,6 +10895,19 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     if (first) for (const x of (await safe('font-load', () => tab.eval('window.__cc.fontLoad()', 30000))) || []) later.push({ check: 'font-load', sev: 'WARN', id: x.id, sel: x.sel, text: x.family, msg: `"${x.family}" is asked for by ${x.where} but never loaded (${x.why}): it shows in its fallback`, doc: x.doc });
     TM('hero+extras');
     const late = new Map(); // pictures still loading 3 s after they came on screen
+    // the walk's budget (v2.5.5: r17 builds pinned 3D pieces; the Aster exemplar's 600svh kettle track timed the checker out
+    // at 421 s on a CPU Chrome): a held track over 2.5 screens is read at its start, its middle and its end, not screen by
+    // screen; on a page with WebGL, past WALK_GL ms of walking every other screen is read; a canvas that drew once is not
+    // hidden and shot again at later stops (the empty-visual test)
+    const tWalk = Date.now(), WALK_GL = 90000, drewOnce = new Set();
+    const glOn = ((await safe('gl count', () => tab.eval('window.__ccgl ? window.__ccgl.asked : 0'))) || 0) > 0;
+    const heldMarks = (y, vhh) => {
+      for (const h of held) {
+        if (h.y1 - h.y0 < 2.5 * vhh || !(y > h.y0 + 0.2 * vhh && y < h.y1 - 0.2 * vhh)) continue;
+        return [Math.round((h.y0 + h.y1) / 2), h.y1].find((p) => p >= y - 1) ?? y;
+      }
+      return y;
+    };
     let s = 0;
     for (let k = 0; k < 80; k++) {
       await tab.eval(`window.__cc.scrollTo(${Math.round(s)})`);
@@ -10941,7 +10959,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
         // does not change when it is hidden shows only its ground, a gradient as much as one flat colour (an image left
         // at opacity 0 by a reveal that never fires, a shader that failed over a radial ground). Confirmed once more
         // 1.2 s later (a canvas still fading in is not told)
-        const hv = m.visuals.map((v, i) => ({ v, i })).filter(({ v, i }) => v.hide && !v.broken && !(fl[i] && fl[i].n >= 150 && fl[i].share >= 0.985) && v.rect.width >= 64 && v.rect.height >= 48);
+        const hv = m.visuals.map((v, i) => ({ v, i })).filter(({ v, i }) => v.hide && !v.broken && !(v.kind === 'canvas' && drewOnce.has(v.id)) && !(fl[i] && fl[i].n >= 150 && fl[i].share >= 0.985) && v.rect.width >= 64 && v.rect.height >= 48);
         if (hv.length) {
           const still = async (list, A) => {
             await tab.eval(`window.__cc.hideVis(${JSON.stringify(list.map((x) => x.v.id))}, true)`);
@@ -10968,7 +10986,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
           if (v.kind === 'fx' && f && f.n >= 150) fxObs.push({ v, f, k, covered });
           if (!v.broken && !(f && f.hid) && (v.kind === 'fx' || v.kind === 'bg') && covered >= 0.3) return;
           const empty = v.broken || (f && f.n >= 150 && f.share >= (v.kind === 'fx' ? 0.99 : 0.985));
-          if (!empty) return;
+          if (!empty) { if (v.kind === 'canvas' && f && !f.hid) drewOnce.add(v.id); return; }
           const what = { img: 'picture', canvas: 'canvas', fx: `effect ground${v.fx ? ` (${v.fx})` : ''}`, bg: 'background picture', frame: 'frame' }[v.kind] || 'visual';
           const why = v.broken ? `its image ${v.src} did not load` : v.why || (v.refused ? 'the checker held the page to 4 live WebGL contexts and refused this one, and its fallback is empty too' : '');
           F.push({ check: 'empty-visual', sev: 'FAIL', id: v.id, sel: v.sel, text: v.fx || v.src || '', stop: k, rects: [v.rect], msg: f && f.hid ? `the ${what} shows nothing here: with it hidden the screen looks the same (${v.kind === 'img' ? 'the picture is there but invisible: faded out, clipped or covered' : 'it draws nothing over its ground'}), so the visitor sees only the ground behind it${why ? `; ${why}` : ''}` : `the ${what} shows nothing here: ${f && f.n ? `${Math.round(f.share * 100)}% of it is one colour (${f.mode})` : 'no picture'}${why ? `; ${why}` : ''}` });
@@ -11094,8 +11112,10 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
         for (const x of (await safe(`stop ${k} scroll-linked`, () => tab.eval('window.__cc.probe()', 240000))) || []) linked.push({ check: 'scroll-linked', sev: x.sev, id: x.id, sel: x.sel, text: x.text, msg: x.msg, doc: x.doc });
       }
       if (m.scrollY >= m.maxScroll - 2) break;
-      s = Math.min(m.scrollY + 0.85 * m.vh, m.maxScroll);
+      const stride = glOn && Date.now() - tWalk > WALK_GL ? 1.7 : 0.85;
+      s = Math.min(heldMarks(m.scrollY + stride * m.vh, m.vh), m.maxScroll);
     }
+    if (glOn && Date.now() - tWalk > WALK_GL) errors.push(`budget: the walk at ${width}px read every other screen after ${Math.round(WALK_GL / 1000)} s (a page with WebGL on a CPU Chrome)`);
     for (const { doc, ...x } of linked) F.push(Object.assign(x, place(doc)));
     // an effect ground behind a UI card that shows one flat colour around the card, while another host of the same
     // effect draws (the readers' blank silk card among three drawn ones): the effect did not draw there
@@ -11672,13 +11692,15 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       // a FAIL on a place or a service (the type read from the title counts: the readers counted all three), and on
       // a product for an effect ground, a scene or a print over its photographs (a render of the product itself is fine)
       // a product with a technical subject is tech (TECH, the one verdict effect-kind's kindFrom gives too): no effects-fit
-      if (first && (G ? G.asked - (G.prodAsked || 0) : 0) > 0 && /^(place|service|product)$/.test(TYPE) && !TECH) {
+      // (a context whose canvas now stands in the plan's big piece is the page's picture, wherever it was made)
+      const bigNow = first && G ? ((await tab.eval("(() => { const S = window.__ccgl; if (!S) return 0; let n = 0; for (const x of S.list) { const c = x.c && x.c.deref && x.c.deref(); if (c && !x.prod && c.isConnected && c.closest('[data-big]') && !c.closest('[data-fx],[data-fx-mounted]')) n++; } return n; })()").catch(() => 0)) || 0) : 0;
+      if (first && (G ? G.asked - (G.prodAsked || 0) - bigNow : 0) > 0 && /^(place|service|product)$/.test(TYPE) && !TECH) {
         const fx = [...new Set([...glMax.items.map((i) => i.name), ...((G && G.at) || [])])].slice(0, 5);
         const grounds = (await tab.eval(`[...document.querySelectorAll('[data-fx], [data-fx-mounted], [data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]), [data-big-scene]')].map((e) => e.getAttribute('data-fx') || e.getAttribute('data-scene') || e.getAttribute('data-big-scene') || 'an effect').slice(0, 4)`).catch(() => [])) || [];
         const pr = (await tab.eval('window.__cc.moreChecks().prints.length').catch(() => 0)) || 0;
         // 2.5.2: one quiet treatment (meta "treatment": true) in one context, beside a scene that fits, is allowed
         // (the helpers live in the visuals module: visualMod.kit; named bare here they were never defined)
-        const asked1 = G.asked - (G.prodAsked || 0), notScene = grounds.filter((g) => !visualMod.kit.sceneFitsKind(g, TYPE));
+        const asked1 = G.asked - (G.prodAsked || 0) - bigNow, notScene = grounds.filter((g) => !visualMod.kit.sceneFitsKind(g, TYPE));
         const treatOnly = !pr && asked1 <= 1 && notScene.length === 1 && visualMod.kit.isTreatment(notScene[0]);
         if (!treatOnly && (TYPE !== 'product' || grounds.length || pr)) F.push({ check: 'effects-fit', sev: 'FAIL', id: 0, sel: '(the page)', text: '', stop: null, rects: [], msg: `a ${KIND || TYPE} page${KIND_FROM && KIND_FROM !== '--type' ? ` (${KIND_FROM})` : ''} asks for ${G.asked - (G.prodAsked || 0)} WebGL context${G.asked - (G.prodAsked || 0) > 1 ? 's' : ''}${fx.length ? ` (${fx.join(', ')})` : ''}${TYPE === 'product' ? `: ${grounds.length ? `effect grounds (${[...new Set(grounds)].join(', ')})` : ''}${grounds.length && pr ? ' and ' : ''}${pr ? 'a print over its photographs' : ''}` : ''}: shader effects are for tech, software, AI and gaming pages${TYPE === 'product' ? ' (a product may show a render of itself)' : ''}` });
       }
@@ -11999,7 +12021,7 @@ try {
     report.widths.push(r);
     // gl-fallback: once, at the first width, on a page that asks for WebGL
     if (i === 0 && report.widths[0].glAsked && !noGlFail) {
-      const g = await glFallbackPass(cdp, helper, w);
+      const t9 = Date.now(); const g = await glFallbackPass(cdp, helper, w); if (process.env.CC_TIMING) console.error(`  [${w.w}] gl-fallback pass: ${((Date.now() - t9) / 1000).toFixed(1)} s`);
       report.widths[0].findings.push(...g.F.map(clean)); takeErrors(report.widths[0].errors, g.errors);
       report.glFallback = { hosts: g.hosts, asked: g.asked, empty: g.F.length };
     }
@@ -12023,7 +12045,7 @@ try {
     // --quick (the gate's mode) still reads what stays hidden: once, at the first width, with scripts switched off and
     // under reduced motion (motion.md: without script and under reduced motion nothing stays hidden); about one page load each
     if (i === 0 && quick && !noHidden && r.screens > 0) {
-      const a = await hiddenWalk(cdp, helper, w, 'nojs', new Set(), r.restingProbe);
+      const t9 = Date.now(); const a = await hiddenWalk(cdp, helper, w, 'nojs', new Set(), r.restingProbe); if (process.env.CC_TIMING) console.error(`  [${w.w}] hidden walk (no script): ${((Date.now() - t9) / 1000).toFixed(1)} s`);
       const b = noReduced ? { F: [], errors: [], read: 0 } : await hiddenWalk(cdp, helper, w, 'reduced', new Set(a.F.map((f) => f.sel)));
       r.findings.push(...a.F.map(clean), ...b.F.map(clean)); takeErrors(r.errors, a.errors); takeErrors(r.errors, b.errors);
       report.hidden = { screens: a.read + b.read, quick: true };
@@ -12041,7 +12063,7 @@ try {
         notChecked: (ids, why) => { report.notChecked = [...(report.notChecked || []), ...ids.map((c) => `${c} (${why})`)]; },
         openTab: (o = {}) => Tab.open(cdp, { width: w.w, height: ph, mobile: mob, ...o }), loadLib: (tab) => tab.eval(browserLib), crop: (shot, f, name) => cropTo(helper, shot, f, w.w, ph, name), log: (...a) => { if (process.env.CC_TIMING) console.error(`  [${w.w}] ${M.id}:`, ...a); } };
       if (M.when ? !M.when(pctx) : i !== 0) continue;
-      let got = (await pctx.safe(M.id, () => M.run(pctx))) || [];
+      const t9 = Date.now(); let got = (await pctx.safe(M.id, () => M.run(pctx))) || []; if (process.env.CC_TIMING) console.error(`  [${w.w}] ${M.id} block: ${((Date.now() - t9) / 1000).toFixed(1)} s`);
       // a hero taller or shorter than the screen (SR-1 T1) is the fault: its rows past the content line (T4) follow from it
       if (got.some((f) => f.check === 'hero-screen' && f.rule === 'SR-1 T1')) got = got.filter((f) => !(f.check === 'hero-screen' && f.rule === 'SR-1 T4'));
       r.findings.push(...got.map(clean));
@@ -12057,7 +12079,7 @@ try {
   for (const M of MODULES) if (!modOff(M) && M.when && !WIDTHS.some((w, i) => M.when({ width: w.w, height: w.h || HEIGHTS[w.w] || (w.w < 700 ? 844 : 900), mobile: w.w < 700, first: i === 0, quick, flags: MOD_FLAGS.get(M.id) }))) report.notChecked = [...(report.notChecked || []), ...M.checks.map((c) => `${c.id} (${M.id}: no width of this run is one it runs at)`)];
   // a probe that timed out or threw at a width: the checks it feeds read WARN there ("partly measured"), never PASS
   for (const r of report.widths) if (r.screens > 0) r.findings.push(...lostFindings(r.errors.lost, r.findings));
-  if (!specimen && !noSweep) report.sweep = await runSweep(cdp, helper, report.widths);
+  { const t9 = Date.now(); if (!specimen && !noSweep) report.sweep = await runSweep(cdp, helper, report.widths); if (process.env.CC_TIMING) console.error(`  sweep: ${((Date.now() - t9) / 1000).toFixed(1)} s`); }
   if (!specimen && NARROW) report.narrow = await narrowPass(cdp, helper, NARROW);
   else if (!has('no-narrow')) report.notChecked = [...(report.notChecked || []), 'off-viewport at 320 (no phone width in --widths)'];
   if (!WIDTHS.some((w) => w.w <= 600)) report.notChecked = [...(report.notChecked || []), 'collide (a phone width: --widths with 390)', 'tap-size (a phone width: --widths with 390)'];

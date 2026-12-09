@@ -715,7 +715,10 @@ export const motionRuleMod = {
       if (H && H.n < need) miss('the hero entrance', `the hero moves ${H.n === 0 ? 'nothing' : plural(H.n, 'part') + ` (${H.parts.join(', ')})`} in its first 1.5 s (${need === 2 ? 'its picture and its headline at least: data-enter="' + enter + '"' : '3 parts at least'})`, 'build the entrance the plan dealt: write its data-enter on the hero and keep the starter\'s early m-enter mark; the kit moves the parts');
       await ctx.waitReady(tab);
       await tab.eval('(' + motionLib.toString() + ')()');
-      const wait = 380, stepPx = Math.round(HEIGHT(w) * 0.34);
+      // (a third of a screen a step; half a screen on a page over eight screens: a long pinned WebGL track on a CPU Chrome
+      // takes seconds a frame, and a reveal or a drift still shows across half a screen)
+      const long = ((await tab.eval('document.documentElement.scrollHeight / innerHeight').catch(() => 0)) || 0) > 8;
+      const wait = 380, stepPx = Math.round(HEIGHT(w) * (long ? 0.5 : 0.34));
       await ctx.safe('motion walk', () => tab.eval(`window.__rm.walk(${stepPx}, ${wait})`, 300000));
       const A = await ctx.safe('motion analyse', () => tab.eval(`window.__rm.analyse(${wait})`, 300000));
       if (A) {
@@ -741,7 +744,7 @@ export const motionRuleMod = {
         // three sections or more); a page that asks for no motion (data-motion="off") is not read.
         const whole = await tab.eval('document.querySelectorAll("main > section, main > [role=region], main > article").length >= 4 && document.documentElement.dataset.motion !== "off"').catch(() => false);
         if (w >= 1000 && whole) {
-          const B = await ctx.safe('motion big', () => bigMoments({ eval: (x, ms) => tab.eval(x, ms), send: (m, p, ms) => tab.send(m, p, ms) }, { max: 5 }));
+          const B = await ctx.safe('motion big', () => bigMoments({ eval: (x, ms) => tab.eval(x, ms), send: (m, p, ms) => tab.send(m, p, ms) }, { max: 4, keep: 6, enough: Math.max(CHANGE_MIN, 0.5) }));
           if (B) {
             // motion-hold: a held stage over three screens reads as a stuck page once it stops changing (references/scenes.md;
             // motion-audit-2: four scenes held 3.25 to 8.6); a route or a walk through rooms takes what its stops need

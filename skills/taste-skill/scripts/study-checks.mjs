@@ -153,8 +153,10 @@ export function studyLib(grounds, typeIdea = false) {
         let best = 0, bestSel = '';
         if (els.length) {
           const from = Math.max(0, top - H * 0.5), to = Math.max(from, Math.min(document.documentElement.scrollHeight - H, bottom - H * 0.5));
-          const steps = Math.min(16, Math.max(1, Math.ceil((to - from) / (H * 0.5))));
-          for (let k = 0; k <= steps; k++) {
+          // (eight steps at most a section, and none once one thing owns the screen: a pinned WebGL track on a CPU
+          // Chrome draws slowly)
+          const steps = Math.min(8, Math.max(1, Math.ceil((to - from) / (H * 0.5))));
+          for (let k = 0; k <= steps && best < 0.6; k++) {
             scrollTo(0, from + (to - from) * k / steps);
             // (a scrubbed stage eases toward the scroll position: a few frames for it to arrive)
             await new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 140));
@@ -199,9 +201,9 @@ export function studyLib(grounds, typeIdea = false) {
       const rs = roots.map((e) => e.getBoundingClientRect());
       const top = Math.min(...rs.map((r) => r.top)) + scrollY, bottom = Math.max(...rs.map((r) => r.bottom)) + scrollY;
       const from = Math.max(0, top - H), to = Math.max(from, Math.min(document.documentElement.scrollHeight - H, bottom));
-      const steps = Math.min(40, Math.max(1, Math.ceil((to - from) / (H * 0.25))));
+      const steps = Math.min(20, Math.max(1, Math.ceil((to - from) / (H * 0.25))));
       let best = 0;
-      for (let k = 0; k <= steps; k++) {
+      for (let k = 0; k <= steps && best < 0.95; k++) {
         scrollTo(0, from + (to - from) * k / steps);
         await new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 140));
         best = Math.max(best, await coverAt(scrollY, parts));
