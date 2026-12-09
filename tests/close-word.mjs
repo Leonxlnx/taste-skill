@@ -36,16 +36,23 @@ function closeLine(args, seed, set) {
   assert.equal(kept.close, 'close-word', 'the second run keeps the close: ' + kept.close);
   return { line: (out.match(/^ {2}close {2,}.*$/m) || [''])[0], temper: kept.temper };
 }
-const bare = closeLine(['--page', 'service', '--sections', '5'], 'cw-quiet', { close: 'close-word', footerWordmark: false });
+// plan.json's wordmark.big says where the name stands large, once a page (fix-40: a name hero takes it, and then close-word
+// leaves its name line out whatever the temper); each case pins it, since a fresh deal on a service page often makes the
+// hero the name
+const bare = closeLine(['--page', 'service', '--sections', '5'], 'cw-quiet', { close: 'close-word', footerWordmark: false, wordmark: { big: 'footer' } });
 assert.equal(bare.temper, 'quiet');
-assert.match(bare.line, /close-word: the h2 and the button on one row, without the name line: a quiet page sets the name large only with a dealt large wordmark, so leave out \.close__word/, bare.line);
+assert.match(bare.line, /close-word: the h2 and the button on one row, without the name line: the name is large once a page, and here that is the footer, so leave out \.close__word/, bare.line);
 assert.doesNotMatch(bare.line, /then the name across/, bare.line);
-const large = closeLine(['--page', 'service', '--sections', '5'], 'cw-quiet', { close: 'close-word', footerWordmark: true });
+const named = closeLine(['--page', 'service', '--sections', '5'], 'cw-quiet', { close: 'close-word', footerWordmark: false, wordmark: { big: 'hero' } });
+assert.match(named.line, /without the name line: the name is large once a page, and here that is the hero, so leave out \.close__word/, named.line);
+const large = closeLine(['--page', 'service', '--sections', '5'], 'cw-quiet', { close: 'close-word', footerWordmark: true, wordmark: { big: 'close' } });
 assert.match(large.line, /then the name across the \.wrap: it is the page's large wordmark \(the footer carries data-wordmark="large" and keeps its own name small\)/, large.line);
-const loud = closeLine(['--page', 'gaming', '--sections', '5', '--temper', 'lively'], 'cw-lively', { close: 'close-word' });
+const loud = closeLine(['--page', 'gaming', '--sections', '5', '--temper', 'lively'], 'cw-lively', { close: 'close-word', wordmark: { big: 'close' } });
 assert.notEqual(loud.temper, 'quiet');
 assert.match(loud.line, /close-word: the h2 and the button on one row, then the name across the \.wrap; no picture/, loud.line);
-ok('the plan: a quiet close-word leaves out the name line, shows it with the dealt large wordmark; a lively one shows it');
+const loudNamed = closeLine(['--page', 'gaming', '--sections', '5', '--temper', 'lively'], 'cw-lively', { close: 'close-word', wordmark: { big: 'hero' } });
+assert.match(loudNamed.line, /without the name line: the name is large once a page, and here that is the hero/, loudNamed.line);
+ok('the plan: close-word shows its name line only where the name stands large on the close (a quiet page with the large wordmark, a lively page), and leaves it out where the hero or the footer carries the name');
 
 // ---------------------------------------------------------------- the css
 if (browser) {
