@@ -1,8 +1,8 @@
 {
  "note": "The small building blocks the skill ships, one line each, for an own idea (idea-check.mjs, library.mjs blocks). Written by scripts/blocks-index.mjs from the files themselves; never edit by hand, run it again after a section, attribute, part or example is added.",
- "count": 570,
+ "count": 571,
  "types": {
-  "section": 337,
+  "section": 338,
   "recipe": 42,
   "scene": 40,
   "moment": 18,
@@ -3529,6 +3529,37 @@
     "place"
    ],
    "form": "photo-story",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-photo-band",
+   "type": "section",
+   "does": "The hero's photograph comes back once mid-page, edge to edge and 60 to 100% of the screen tall, with an optional short caption on the wrap's left line under it.",
+   "keywords": [
+    "scrub",
+    "parallax",
+    "photo",
+    "ui",
+    "band",
+    "hero",
+    "photograph",
+    "come",
+    "edge",
+    "screen",
+    "tall",
+    "optional",
+    "short",
+    "caption"
+   ],
+   "where": "assets/sections/sec-photo-band.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": null,
    "needs": [
     "photos"
    ]

@@ -2,18 +2,15 @@
 name: design-taste-frontend
 description: >-
   tasteskill 2.5.5, a frontend design skill. Builds websites the way a top studio builds a
-  launch: a short film in scroll about the client's own thing. One big piece carries the page (the
-  product modelled in 3D, the app's own screen at full size, the place or the work in full-bleed
-  photographs, a drawn map), one built scroll experience changes it as the visitor moves (a pinned
-  stage, a sideways chapter, a picture the page walks into, a day that passes), and 6 to 10 scenes
-  change scale hard, each with one dominant thing and few words. Short, plain copy written from a
-  fact sheet first; the frame is dealt so pages differ; motion is tied to the scroll. Small
-  sub-skills handle single jobs (a mascot, an illustration, a logo mark, a chart, photos), and a
-  checker, a close look and a finish gate hold the floor in a real browser without judging the
-  composition of the bold parts. Use this whenever you build or design a landing page, company,
-  product, shop, cafe, hotel, studio, SaaS, AI, developer-tool or game site, as static HTML/CSS or
-  inside an existing React, Next.js, Vue, Svelte, Astro or Tailwind project, or when the user says
-  a page looks generic, templated or "AI-made".
+  launch: a short film in scroll about the client's own thing. One big piece carries the page
+  (the product in 3D, the app's screen at full size, full-bleed photographs, a drawn map), one
+  built scroll experience changes it as the visitor moves, and 6 to 10 scenes change scale hard,
+  each with one dominant thing and few words. Plain copy from a fact sheet; the frame is dealt
+  so pages differ; motion follows the scroll. Sub-skills for single jobs (mascot, illustration,
+  logo mark, chart, photos); a checker, a close look and a finish gate hold the floor in a real
+  browser. Use it whenever you build or design a landing page, company, product, shop, cafe,
+  hotel, studio, SaaS, AI, developer-tool or game site, as static HTML/CSS or in React, Next.js,
+  Vue, Svelte, Astro or Tailwind, or when a page looks generic, templated or "AI-made".
 hooks:
   Stop:
     - hooks:
@@ -67,7 +64,7 @@ These ten win over everything else in this skill.
 5. **Every page moves, and the movement tells the story** (`studio.md`, `scene.md`, `motion.md`).
    - **The experience, once:** the dealt architecture holds its stage for 4 to 8 screens with one new beat a
      screen, every change scrubbed by the scroll (eased, never on a timer), and starts in the hero where it can.
-     It carries the plan's `big moment` (the story's turn) inside it. Build it right after the big piece and keep
+     It carries the plan's `big moment` inside it: the story's turn, a scene that changes at least half the screen over 1 to 3 screens of scroll. Build it right after the big piece and keep
      its pin, sizes and range; the gate measures it with motion on [motion-big, experience-missing].
    - **Hand-overs:** scenes overlap: a panel slides over the held one, the ground changes colour where the story
      turns, a picture opens from a shape to the full screen, the subject of one scene is carried into the next.

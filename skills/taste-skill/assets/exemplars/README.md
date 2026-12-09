@@ -31,7 +31,7 @@ Scenes: screen (pinned), bleed, split, practical, display.
   0.42, wind 0.445 to 0.635, send after; the photograph covers the stage from 0.81.
 - Only the map moves, under a camera (1 to 1.3). The app's panels stay put.
 - Progress eased with `1 - exp(-dt * 8)`; captions in over 0.035, out over 0.03. 192 words.
-- Every view of the screen reuses one set of drawn parts (`build.mjs` writes `index.html`).
+- Every view of the screen reuses one set of drawn parts (a build script drew the map once in code; the page ships its output).
 
 ## valsbu: place
 
