@@ -581,6 +581,20 @@ function dealTypes(h, { axis = false, character = false } = {}) {
   let src = pool.slice();
   const cls = new Set();
   const want = expressive ? [true, true, false] : [null, null, null];
+  // the first pairing has a display face with character more often than not (fix-37 item 2; r17: "small neutral sans
+  // headlines ... no type character"): a serif with optical sizes, a slab, a wide or a condensed face, from the kind's
+  // own list, else (software has none) from the other kinds'. The next two stay the kind's plain pairings, the exit.
+  const CHARACTER_SHARE = { software: 0.45, tech: 0.45, gaming: 0.5 };
+  if (!expressive && !character && !axis && frameRand() < (CHARACTER_SHARE[page] ?? 0.7)) {
+    const own = src.filter(hasCharacter);
+    const wide = own.length >= 2 ? own : allTypes.filter(t => hasCharacter(t) && !isExpressiveType(t) && fits(t) && Object.values(t.kinds || {}).some(n => n > 0));
+    const rested = wide.filter(t => !recent.includes(t.id));
+    const from = rested.length >= 2 ? rested : wide;
+    if (from.length) {
+      const pick = wpick(from, t => (own.includes(t) ? kindWeight(t, page) ** 2 : Math.max(...Object.values(t.kinds || { x: 1 }))) * recency(t));
+      out.push(pick); cls.add(pick.class); src = src.filter(t => t.id !== pick.id); want.pop();
+    }
+  }
   for (const wantExp of want) {
     const from = src.filter(t => wantExp === null || isExpressiveType(t) === wantExp);
     if (!from.length) continue;
@@ -1749,7 +1763,11 @@ if (cmd === 'deal') {
     // (the section plan's last row is the close: a dealt close layout without a picture slot makes it a quiet scene)
     closePlain: rows.length > 0 && !!close && close !== 'close-form' && !closeTaken && !closeHasPicture(close, PART_DECK) });
   // the ground of each scene as a palette token the page can paint (fix-36 item 3)
-  { const sg = sd.sceneGrounds(scenes, bigPiece, { turnRow: turn.row || '', brand: expressive && (layout.grounds?.bySection || []).includes('ground-brand') }); scenes.forEach((s, i) => { s.ground = sg[i]; }); }
+  // the colour idea (fix-37 item 1): one a plan, by palette, kind and brief; the scenes take their grounds from it
+  const sceneTk = palette.bg ? tokens(palette) : null;
+  const sceneHex = sceneTk ? { '--p-bg': sceneTk.bg, '--p-surface': sceneTk.surface, '--p-accent': sceneTk.accent, '--p-inv-bg': sceneTk.invBg, '--p-inv-surface': sceneTk.invSurface } : {};
+  const colourIdea = sd.dealColour({ page, brief: briefWords, seed, big: bigPiece, palette: sceneTk ? { bg: sceneTk.bg, accent: sceneTk.accent, tags: palette.tags || [] } : null });
+  { const sg = sd.sceneGrounds(scenes, bigPiece, { turnRow: turn.row || '', idea: colourIdea.id, dark: colourIdea.dark }); scenes.forEach((s, i) => { s.ground = sg[i]; }); }
   // library patterns stand only where a module belongs (fix-36 item 1; r17 Fieldnote, Kalkwand, Osteria: a pattern on a
   // bleed, display or split row brought the small h2 in .wrap over boxed content back into the scene): on the practical
   // rows, and on a quiet row when the pattern is a small spread (scene-deal.mjs patternFits). Every other row is built
@@ -1778,7 +1796,7 @@ if (cmd === 'deal') {
     picture: { id: pictureDeal.pick.id, family: pictureDeal.pick.family, returns: pictureDeal.returns }, words: wordsDeal, scale: scaleDeal.id, wordmark: { face: wordmarkDeal.face, big: wordmarkDeal.big },
     rhythm, ...(signatureOwn ? { signature: signatureOwn } : {}),
     actionColour, footerWordmark, headline, ...(requestedMascot ? {mascot: placements} : {}), ...(shows ? {shows} : {}),
-    version: '2.5.4', kind: page, pageType, trade: trade || null, temper, temperWhy, sections, palette: artPalette ? "art" : palette.id, type: type.id, ...(typeNext.length ? { typeNext } : {}),
+    version: '2.5.4', kind: page, pageType, trade: trade || null, temper, temperWhy, sections, palette: artPalette ? "art" : palette.id, type: type.id, typeUse: sd.typeUse({ display: type.display?.family, text: type.text?.family, mono: monoOf(type)?.family }).short, colour: { id: colourIdea.id, why: colourIdea.why, grounds: scenes.map(s => s.ground), hex: sceneHex }, ...(typeNext.length ? { typeNext } : {}),
     hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroScale, ...(heroAlign ? { heroAlign } : {}), heroPeek: peek, heroBook: book, ...(book && bookPlace ? { bookPlace } : {}), entrance: entrance.id, motionDeal: keep ? keep.motionDeal : MOTION_DEAL, ...(headingReveal ? { headingReveal } : {}), ...(curve ? { curve } : {}), ...(hover ? { hover } : {}), reveals, nav: layout.nav, footer: layout.footer,
     close, buttons: layout.buttons, mark: layout.mark, grounds: layout.grounds, density: layout.density,
     align: gradient?.slot === 'close' && layout.align !== 'left' ? 'centred heads on proof, left on the closing band' : layout.align, pictures: layout.pictures, compositions: comps, own: sections < 6 ? 1 : 2,
@@ -1840,6 +1858,10 @@ if (cmd === 'deal') {
   const typeForce = suits(type, page) ? '' : ' --force';
   if (artPalette) line('palette','art, type ' + type.id + ': take the grounds, ink and action colour from the artwork (the game world you draw, or the client’s). Run node '+ref+'/scripts/start.mjs brand --page '+page+' --type '+type.id+typeForce+' --temper '+temper+' --bg "<art ground>" --surface "<second ground>" --ink "<reading ink>" --accent "<action colour>"');
   else line('palette', palette.id + ', type ' + type.id + ': node ' + ref + '/scripts/start.mjs css --page ' + page + ' --palette ' + palette.id + ' --type ' + type.id + typeForce + ' --radius ' + (placePage ? 'sharp' : 'soft') + (expressive ? ' --temper ' + temper : '') + ' --action-colour ' + actionColour + ' --history ' + histFile.split(path.sep).join('/'));
+  // how each face of the pairing is used (fix-37 item 2)
+  const typeUse = sd.typeUse({ display: type.display?.family, text: type.text?.family, mono: monoOf(type)?.family, cls: placePage ? GROUPS[type.place] : type.class, weight: weightOf(type) || 400 });
+  typeUse.lines.forEach((l, i) => i ? console.log(pad + l) : line('type use', l));
+  sd.colourLines(colourIdea, scenes).forEach((l, i) => i ? console.log(pad + l) : line('colour idea', l));
   const heroPairLine = heroPair ? ' · pair ' + heroPair + ' for its visual' : '';
   // the template's own stylesheet comes with the palette command's links; its script, the dealt scale and alignment and
   // what the copy must carry for it are named here (a template from a group fragment: heroes-<g>.css and .js)
@@ -1857,8 +1879,8 @@ if (cmd === 'deal') {
   if (gaveWay) console.log(pad + gaveWay + ' dealt for the hero gave way to the picture idea (one picture a hero)');
   line('wordmark', studyL.wordmark.split('<skill>').join(ref));
   sd.bigLines(bigPiece, { turnRow: turn.row || '', photoPage: photoOnPage, architecture: { id: architecture.pick.id, holds: !!architecture.held } }).forEach((l, i) => i ? console.log(pad + l.split('<skill>').join(ref)) : line('big', l.split('<skill>').join(ref)));
-  sd.sceneLines(scenes).forEach((l, i) => i ? console.log(pad + l) : line('scenes', l));
-  if (scenes.some(s => s.ground)) sd.groundLines(scenes, { dark: !!(palette.bg && color.isDark(palette.bg)), hex: { '--p-bg': palette.bg, '--p-surface': palette.surface, '--p-accent': palette.accent } }).forEach(l => console.log(pad + l));
+  sd.sceneLines(scenes, { display: type.display?.family, text: type.text?.family }).forEach((l, i) => i ? console.log(pad + l) : line('scenes', l));
+  if (scenes.some(s => s.ground)) sd.groundLines(scenes, { dark: !!(palette.bg && color.isDark(palette.bg)), hex: sceneHex }).forEach(l => console.log(pad + l));
   // where the booking bar stands, dealt per page (deal.mjs BOOK_PLACES); the gate's book-match holds the page to it
   if (book) line('booking', comps.form === 'close-form' ? bookLine : String(bookLine).replace('the full form at the close', 'the full form in its ' + comps.form + ' section (the dealt form composition)'));
   if (action === 'trial') line('destination','Use a link button to the app. With no address use https://app.brand.example/signup and data-needs="sign-up address". List it first under Client must supply.');
@@ -1914,6 +1936,8 @@ if (cmd === 'deal') {
   if (photoNote) line('photos', photoNote);
   if (leadNote) line('hero photo', leadNote);
   else if (!techPage || assets.has('photo')) line('photos', "show the subject itself with client pictures, a built view or a matching photograph (references/photos.md)");
+  // fewer and right (fix-37 item 4): the brief's subject words in every search, five or six at most without the client's own, each in a named scene
+  if (photoOnPage || assets.has('photo') || pictureDeal.pick.family === 'photo') sd.photoLines(scenes, { brief: briefWords, trade, client: photosSupplied(briefWords), big: bigPiece }).forEach(l => line('photos', l));
   line('reveals', reveals === 'rise' ? 'rise · the sections that carry a beat reveal as they enter, about a third to a half and two at least (the gate WARNs one entrance on more than 70% of the sections); the others sit still or carry a scroll detail: ' + (headingReveal ? 'data-reveal="heading" on its h2 (it arrives as the headings line says)' : 'data-reveal="lines" on its h2 (the lines rise from a mask)') + ', "stagger" on a list or grid and "up" on a block (the content follows 60 to 90ms apart), "up" or "stagger" on a picture or product window too (it takes the reveal size line); 600 to 900ms on the page\'s curve (a picture\'s larger reveal 1000ms), travel 16px for text, what arrives together at most 240ms apart, never a bounce; no reveal inside a block that itself reveals, none on an element that carries a data-scroll. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
     : reveals === 'fade' ? 'fade · mark one section content block data-reveal="fade".' : 'none');
   // the library deal: section patterns on their rows and motion moves, each with its blueprint
@@ -1932,6 +1956,7 @@ if (cmd === 'deal') {
     ? 'heading centred: this pattern\'s own alignment wins inside its section. Set data-align="centre" on its <section> beside data-pattern and .section-head--center on its heading block; the align line holds everywhere else.'
     : plan.align !== 'left' ? 'heading on the left: this pattern\'s own alignment wins inside its section, whatever the align line says.' : '';
   library.sections.forEach((s, i) => { line('pattern ' + (i + 1), s.id + ' on ' + s.row + ': ' + s.why); if (alignNote(s)) console.log(pad + alignNote(s));
+    { const sc = scenes.find(x => x.id === s.row); if (sc?.role === 'practical') console.log(pad + 'scene: a practical scene on ' + sc.ground + ' (the practical line under the scenes): take the pattern’s structure and numbers without its own panel ground, band class or white cards; its heading in the statement role, its fields and figures in the page’s type on that ground.'); }
     if (s.onPage) console.log(pad + 'ground: build it on the page ground, without its own ' + s.onPage + ' class: that would be a fourth flat ground on this quiet page (the page, one tint and one dark at most).');
     if (sceneRole[s.row] === 'quiet') console.log(pad + 'on a quiet scene: set it as a small spread of plain lines (names and prices or questions in rows, one sentence with its figures), no boxed panels and no cards; under 25 words of running text.');
     blue(s.id, s.kit); });

@@ -24,7 +24,7 @@ const plan = (name, args) => {
   return { out, p: JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill', 'plan.json'), 'utf8')) };
 };
 const ROLES = ['bleed', 'display', 'object', 'screen', 'split', 'quiet', 'practical'], HEADS = ['display', 'statement', 'quiet'];
-const STAT = { n: 0, quiet: 0, st: 0 };
+const STAT = { n: 0, quiet: 0, st: 0, half: 0 };
 const holds = (scenes, big, what) => {
   const f = sd.sceneFacts(scenes, big);
   for (const s of scenes) { assert(ROLES.includes(s.role), what + ': role ' + s.role); assert(HEADS.includes(s.heading), what + ': heading ' + s.heading); assert(s.id, what + ': a scene without id'); }
@@ -34,9 +34,29 @@ const holds = (scenes, big, what) => {
   assert.equal(f.practicalEarly, 0, what + ': a practical scene before the last three rows');
   assert(f.quiet <= 2, what + ': ' + f.quiet + ' quiet scenes (two at most): ' + scenes.map((s) => s.role).join(' '));
   assert(f.display <= 3, what + ': ' + f.display + ' display scenes');
-  assert(f.statements <= 6, what + ': ' + f.statements + ' statements');
+  assert(f.statements <= 7, what + ': ' + f.statements + ' statements');
+  // fix-37 item 3: a practical scene takes a large heading role
+  for (const s of scenes) if (s.role === 'practical') assert.equal(s.heading, 'statement', what + ': a practical scene with a ' + s.heading + ' heading');
+  // fix-37 item 2: at most half the headings are quiet
+  { const q = scenes.filter((s) => s.heading === 'quiet').length; STAT.half += q <= Math.floor(scenes.length / 2) ? 1 : 0; assert(q <= Math.ceil(scenes.length / 2), what + ': ' + q + ' quiet headings of ' + scenes.length + ': ' + scenes.map((s) => s.role + '/' + s.heading[0]).join(' ')); }
   STAT.n++; if (f.quiet >= 1) STAT.quiet++; if (f.statements >= 3) STAT.st++;
   assert.equal(f.twins, 0, what + ': neighbours share a role: ' + scenes.map((s) => s.role).join(' '));
+};
+
+// fix-37 item 1: every plan holds a colour idea, and its scenes take their grounds from it: at least two scenes after
+// the hero on a ground that is not white, cream or pale grey
+const IDEAS = {};
+const colourHolds = (p, out, what) => {
+  assert(p.colour && sd.COLOUR_IDEAS.includes(p.colour.id) && p.colour.why, what + ': plan.json colour { id, why }: ' + JSON.stringify(p.colour));
+  assert(/^  colour idea +(?:colour blocks|dark stage|day passes|one field|ink and paper) \(/m.test(out), what + ': the plan prints the colour idea line');
+  assert.deepEqual(p.colour.grounds, p.scenes.map((s) => s.ground), what + ': the colour idea and the scenes name the same grounds');
+  const hex = p.colour.hex || {};
+  if (Object.keys(hex).length) {
+    const strong = p.scenes.slice(1).filter((s) => { assert(hex[s.ground], what + ': no value for ' + s.ground); return !sd.isPale(hex[s.ground]); }).length;
+    assert(strong >= Math.min(2, p.scenes.length - 1), what + ' (' + p.palette + ', ' + p.colour.id + '): ' + strong + ' scenes after the hero on a ground that is not white, cream or pale grey: ' + p.scenes.map((s) => s.ground + ' ' + hex[s.ground]).join(' · '));
+    if (/all of this dark palette/.test(out)) for (const s of p.scenes) if (s.role === 'practical') assert(sd.isPale(hex[s.ground]) === false, what + ': a pale practical slab on a dark palette');
+  }
+  IDEAS[p.colour.id] = (IDEAS[p.colour.id] || 0) + 1;
 };
 
 try {
@@ -87,6 +107,38 @@ try {
     }
     ok('fix-36: patterns fit practical rows and small quiet spreads only; a close without a picture is a quiet scene; scene grounds are palette tokens, the opposite one under the turn');
   }
+  // ---------------------------------------------------------------- fix-37: the colour idea's grounds over many row sets
+  {
+    const LIGHT = { '--p-bg': '#fcfcfc', '--p-surface': '#e8e8e8', '--p-accent': '#0a42d1', '--p-inv-bg': '#26251e', '--p-inv-surface': '#33322a' };
+    const DARK = { '--p-bg': '#0f0f0f', '--p-surface': '#1a1a1a', '--p-accent': '#dafa9c', '--p-inv-bg': '#ffffff', '--p-inv-surface': '#ebebeb' };
+    const FAM = ['feature', 'pricing', 'photo-gallery', 'editorial-statement', 'split', 'faq', 'testimonial', 'steps', 'story'];
+    let k = 0;
+    for (const idea of sd.COLOUR_IDEAS) for (const dark of [false, true]) for (let n = 4; n <= 10; n++) for (let s = 0; s < 6; s++) {
+      if (idea === 'one-field' && !dark) continue;                       // (dealt only on a palette whose ground is a strong colour)
+      const rows = Array.from({ length: n }, (_, i) => ({ id: '#r' + i, family: i === 0 ? 'hero' : i === n - 1 ? 'closing-action' : FAM[(i * 5 + s * 3 + n) % FAM.length], shows: (i + s) % 4 === 0 ? 'nothing' : 'the subject', form: i === n - 1 && s % 2 === 0 }));
+      const picture = s % 2 ? { id: 'photo', family: 'photo' } : { id: 'screen', family: 'screen' }, page = s % 2 ? 'place' : 'software';
+      const big = sd.dealBig({ page, picture, photoPage: !!(s % 2), heroRow: '#r0', turnRow: s % 3 ? '#r' + (2 + s % 2) : '', afterHero: '#r1' });
+      const scenes = sd.dealScenes(rows, big, { page, picture, seed: idea + n + s });
+      const g = sd.sceneGrounds(scenes, big, { idea, dark, turnRow: s % 3 ? '#r' + (2 + s % 2) : '' }), hex = dark ? DARK : LIGHT;
+      assert(g.length === n && g.every((t) => hex[t]), idea + ': grounds ' + g.join(' '));
+      const strong = g.slice(1).filter((t) => !sd.isPale(hex[t])).length;
+      assert(strong >= 2, idea + (dark ? ' dark' : ' light') + ' ' + n + ' rows seed ' + s + ': ' + strong + ' strong grounds: ' + scenes.map((x, i) => x.role + ' ' + g[i]).join(' · '));
+      if (dark) scenes.forEach((x, i) => { if (x.role === 'practical') assert.notEqual(g[i], '--p-inv-bg', idea + ': a light practical slab on a dark page'); });
+      if (idea === 'day-passes' && !dark) { const R = ['--p-bg', '--p-surface', '--p-inv-surface', '--p-inv-bg']; for (let i = 2; i < n; i++) assert(R.indexOf(g[i]) >= R.indexOf(g[i - 1]), 'day passes goes back: ' + g.join(' ')); }
+      if (idea === 'ink-and-paper') assert(!g.includes('--p-surface') && !g.includes('--p-accent'), 'ink and paper holds two grounds: ' + g.join(' '));
+      if (idea === 'colour-blocks') assert(g.filter((t) => t === '--p-accent').length >= 2 && g.filter((t) => t === '--p-accent').length <= 3, 'colour blocks: ' + g.join(' '));
+      k++;
+    }
+    assert(sd.isPale('#ffffff') && sd.isPale('#f7f2e9') && sd.isPale('#e3e5e6') && !sd.isPale('#26251e') && !sd.isPale('#0a42d1') && !sd.isPale('#ffd249') && !sd.isPale('#c3edce'));
+    const idea = (o) => sd.dealColour({ seed: 'x', ...o }).id;
+    assert.equal(idea({ page: 'place', palette: { bg: '#ffd249', accent: '#f53fd6', tags: [] } }), 'one-field');
+    assert.equal(idea({ page: 'tech', palette: { bg: '#133621', accent: '#f8db68', tags: [] } }), 'one-field');
+    for (let i = 0; i < 30; i++) { const d = sd.dealColour({ seed: 'd' + i, page: 'software', palette: { bg: '#0f0f0f', accent: '#dafa9c', tags: [] } }); assert(d.dark && !['one-field', 'day-passes'].includes(d.id), 'a dark neutral palette dealt ' + d.id); }
+    for (let i = 0; i < 30; i++) assert.notEqual(idea({ seed: 'g' + i, page: 'service', palette: { bg: '#ffffff', accent: '#111111', tags: [] } }), 'colour-blocks', 'colour blocks in a black accent');
+    let days = 0; for (let i = 0; i < 40; i++) if (idea({ seed: 'p' + i, page: 'place', brief: 'Open Tuesday to Saturday from 18:00', palette: { bg: '#fcfcfc', accent: '#08809f', tags: [] } }) === 'day-passes') days++;
+    assert(days >= 10 && days < 40, 'day passes on ' + days + ' of 40 places with hours');
+    ok('fix-37: ' + k + ' row sets under the five colour ideas, light and dark: two strong grounds or more after the hero, no light practical slab on a dark page; the idea by palette, kind and brief');
+  }
   // ---------------------------------------------------------------- the r16 briefs, a game and a type foundry through start.mjs plan
   {
     const B = {
@@ -99,7 +151,7 @@ try {
       game: [['scene-map', 'photo-bleed'], ['--page', 'gaming', '--has', 'trailer', '--action', 'link', '--sections', '7', '--brief', 'Website for Tidewrack, a cozy co-op game about rebuilding a lighthouse island. Four seasons, a map that grows, fishing and trading. Out on PC in spring, wishlist now. Players should see the world and wishlist the game.']],
       foundry: [['wordmark'], ['--page', 'service', '--trade', 'studio', '--action', 'link', '--sections', '7', '--brief', 'Website for Letterwerk, an independent type foundry in Leipzig. Six typefaces for editorial design, each with a specimen, trial fonts and licences for desktop, web and app. Designers should see the letters large, test a typeface with their own words and buy a licence.']],
     };
-    const rows = [];
+    const rows = []; let photoPlans = 0;
     for (const [name, [want, args]] of Object.entries(B)) for (const seed of ['sd-' + name + '-1', 'sd-' + name + '-2']) {
       let r; try { r = plan(name, [...args, '--seed', seed]); } catch (e) { throw new Error(name + ' ' + seed + ': ' + String(e.stderr || e.message).slice(0, 600)); }
       const { out, p } = r;
@@ -111,10 +163,10 @@ try {
       holds(p.scenes, p.big, name + ' ' + seed);
       // fix-36 item 3: every scene has a ground the page can paint: a palette token, three or four a page, the hero on the page ground
       { const gs = p.scenes.map((s) => s.ground), set = new Set(gs);
-        assert(gs.every((g) => ['--p-bg', '--p-surface', '--p-inv-bg', '--p-accent'].includes(g)), name + ' ' + seed + ': scene grounds ' + gs.join(' '));
-        assert(set.size >= 2 && set.size <= 4 && gs[0] === '--p-bg', name + ' ' + seed + ': ' + set.size + ' scene grounds: ' + gs.join(' '));
-        assert(gs.filter((g) => g === '--p-inv-bg').length <= 1, name + ': the opposite ground more than once');
-        assert(/^ +grounds: [^ ]+ --p-bg/m.test(out) && /Never a ground name from another system/.test(out), name + ': the scenes line prints the grounds');
+        assert(gs.every((g) => ['--p-bg', '--p-surface', '--p-inv-bg', '--p-inv-surface', '--p-accent'].includes(g)), name + ' ' + seed + ': scene grounds ' + gs.join(' '));
+        assert(set.size >= 1 && set.size <= 4, name + ' ' + seed + ': ' + set.size + ' scene grounds: ' + gs.join(' '));
+        colourHolds(p, out, name + ' ' + seed);
+        assert(/^ +grounds: [^ ]+ --p-/m.test(out) && /Never a ground name from another system/.test(out), name + ': the scenes line prints the grounds');
         if (/all of this dark palette/.test(out)) assert(!/Use data-ground="(?:sand|sage|sky)" on <html>/.test(out) && !p.grounds?.lit, name + ' ' + seed + ': a lit ground dealt on a dark palette'); }
       // fix-36 item 2: the big piece in the hero takes a template where it fills the first screen
       if (p.big.row === p.scenes[0].id && ['photo-bleed', 'product-turn', 'exploded-assembly', 'screen'].includes(p.big.id)) {
@@ -130,10 +182,34 @@ try {
       if (p.scenes.slice(1).some((s) => !['practical'].includes(s.role) && !(p.patterns?.sections || []).some((x) => x.row === s.id))) assert(/^  no pattern +\S+.*no library pattern/m.test(out), name + ': the plan names the rows built from the scene layer');
       assert(new RegExp('^  big +' + p.big.id + ' on ', 'm').test(out) && /data-big="/.test(out), name + ': the plan prints the big line');
       assert(/^  scenes +\S+/m.test(out) && /data-scene="<role>"/.test(out), name + ': the plan prints the scenes line');
+      // fix-37 item 3: the practical rows are told as scenes, on their dealt ground
+      if (p.scenes.some((s) => s.role === 'practical')) { const m = /^ +practical \((.*?)\): a scene like the others.*never a white or pale panel.*statement role.*fields set straight on the ground/m.exec(out); assert(m, name + ': the plan prints the practical line');
+        for (const s of p.scenes) if (s.role === 'practical') assert(m[1].includes(s.id + ' on ' + s.ground), name + ': the practical line names ' + s.id + ' and its ground'); }
+      assert(!/keeps the page ground with data-own-ground/.test(out), name + ': the practical scene is still told to keep the page ground');
+      // fix-37 item 4: a page with photographs is told its subject words, a count and the scenes they stand in
+      if (/^  photos +subject words/m.test(out)) { photoPlans++;
+        assert(/^  photos +subject words for every search: [a-z-]+(?:, [a-z-]+)*[. (]/m.test(out), name + ': subject words');
+        assert(/^  photos +(?:[56] photographs at most on this page|the client’s own photographs stand in)/m.test(out) && /A wrong-subject stand-in is worse than no photograph/.test(out), name + ': the count and the stand-in rule');
+        const m = /photographs at most on this page[^:]*: (.*?)\. Fewer/.exec(out); if (m && m[1] !== 'the hero') for (const id of m[1].split(', ')) assert(p.scenes.some((s) => s.id === id), name + ': the photos line names ' + id + ', which is no scene'); }
+      else assert(!['kalkwand', 'halde', 'osteria'].includes(name), name + ': a page with photographs without the photos lines');
+      // fix-37 item 2: the pairing with how each face is used, and the heading roles name the display face and their sizes
+      assert(/^  type use +\S.*every display heading \(8 to 14vw.*every statement heading \(4\.5 to 7vw/m.test(out) && p.typeUse, name + ': the plan prints the type use line');
+      assert(/headings: D display \(\.h-display\) 8 to 14vw on one line in \S.* S statement \(\.h-statement\) 4\.5 to 7vw in \S/.test(out), name + ': the heading roles name the display face and their sizes');
+      assert(!/ mono | Mono /.test(p.typeUse) || /code only/.test(p.typeUse), name + ': a mono outside code: ' + p.typeUse);
       assert(/Built as dealt: its data-ar-track/.test(out), name + ': the architecture line says built as dealt');
       rows.push(name + ' ' + seed.slice(-1) + ': ' + p.hero + ' / ' + p.picture.id + ' / ' + p.architecture + ' / big ' + p.big.id + ' on ' + p.big.row + ' / ' + p.scenes.map((s) => s.role + ':' + s.heading[0]).join(' '));
     }
-    // a second run keeps the deal: the same big piece and scenes
+    assert(photoPlans >= 6, photoPlans + ' plans with the photos lines');
+    assert.deepEqual(sd.photoSubject('Website for Halde, handmade stoneware from our studio in Lisbon. Plates, bowls and cups.', 'ceramics'), ['stoneware', 'ceramics']);
+    assert.deepEqual(sd.photoSubject('Website for Kalkwand, a bouldering hall in Bremen-Neustadt.', 'bouldering hall'), ['bouldering', 'hall']);
+    { const l = sd.photoLines([{ id: '#a', role: 'bleed' }, { id: '#b', role: 'quiet' }, { id: '#c', role: 'split' }, { id: '#d', role: 'object' }], { brief: 'Website for Brisa, a quiet desk fan.', big: { id: 'product-turn' } });
+      assert(/quiet, desk/.test(l[0]) && /use and setting only/.test(l[0]) && /5 photographs at most.*: #a, #c\./.test(l[1]), l.join(' | ')); }
+    // fix-37: 40 deals in all (the 16 above and three more seeds a brief): no plan leaves every scene on white, cream or pale grey
+    let deals = rows.length;
+    for (const [name, [, args]] of Object.entries(B)) for (const seed of ['c37-' + name + '-a', 'c37-' + name + '-b', 'c37-' + name + '-c']) { const { out, p } = plan(name, [...args, '--seed', seed]); colourHolds(p, out, name + ' ' + seed); deals++; }
+    assert(deals >= 40 && Object.keys(IDEAS).length >= 4, deals + ' deals, ideas ' + JSON.stringify(IDEAS));
+    assert(STAT.half / STAT.n >= 0.9, 'half the headings or fewer quiet on ' + STAT.half + ' of ' + STAT.n);
+    ok('fix-37: ' + deals + ' deals, each with a colour idea and two scenes or more after the hero off white, cream and pale grey: ' + JSON.stringify(IDEAS));
     ok('eight briefs, two seeds each: a built architecture, the big piece by brief, scene and heading roles that hold the rules\n    ' + rows.join('\n    '));
   }
 } finally { fs.rmSync(work, { recursive: true, force: true }); }

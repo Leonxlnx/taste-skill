@@ -16,11 +16,13 @@
   marks it data-big="<id>".
 
   The scene roles (data-scene on each section): bleed, display, object, screen, split, quiet, practical. Heading roles:
-  display (8 to 14vw, one line), statement (4 to 6vw), quiet (caption size). Dealt so that at least three scenes after the hero are bleed, object or
+  display (8 to 14vw, one line), statement (4.5 to 7vw), quiet (caption size); half the headings at most are quiet. Dealt so that at least three scenes after the hero are bleed, object or
   screen (the big piece counts), at least two headings after the hero are display or statement (three to six
   statements a page), one or two scenes are quiet, at most two are practical and those near the end, a display line
   stands one to three times on a place, a studio or a game, and no two neighbours share a role.
 */
+import { color } from '../assets/effects/fx.js';
+
 const PARTS = /\b(?:parts?|inside|modular|repairable|repair|assembl\w+|comes apart|exploded|layers?)\b/i;
 
 export const BIG_IDS = ['product-turn', 'exploded-assembly', 'screen', 'photo-bleed', 'scene-map', 'wordmark', 'terrain-flyover'];
@@ -178,6 +180,13 @@ export function dealScenes(rows = [], big = {}, o = {}) {
   for (let i = 1; i < n && (st() < 3 || loud() < 2); i++) if (heading[i] === 'quiet' && (SUBJECT.has(role[i]) || role[i] === 'split')) heading[i] = 'statement';
   for (let i = n - 1; i > 0 && st() > 6; i--) if (heading[i] === 'statement' && i !== bigAt && SUBJECT.has(role[i])) heading[i] = 'quiet';
   for (let i = n - 1; i > 0 && loud() < 2; i--) if (role[i] === 'quiet' && !locked[i]) { role[i] = role[i - 1] === 'split' || role[i + 1] === 'split' ? 'display' : 'split'; heading[i] = role[i] === 'display' ? 'display' : 'statement'; }
+  // a practical scene is a scene (fix-37 item 3; r17: "two forms in the middle of the page", "a pale pricing panel breaks
+  // the palette"): its heading takes the statement role, the form or the prices stand at the scene's scale
+  for (let i = 1; i < n; i++) if (role[i] === 'practical') heading[i] = 'statement';
+  // at most half the headings are quiet (fix-37 item 2; r17: the display face stood once, in the hero): the subject
+  // scenes that kept a caption-size heading take a statement, from the top of the page down
+  const quietH = () => heading.filter((h) => h === 'quiet').length;
+  for (let i = 1; i < n && quietH() > Math.floor(n / 2) && st() < 7; i++) if (heading[i] === 'quiet' && (SUBJECT.has(role[i]) || role[i] === 'split')) heading[i] = 'statement';
   return rows.map((r, i) => ({ id: r.id, role: role[i], heading: heading[i] }));
 }
 
@@ -200,6 +209,115 @@ export function sceneFacts(scenes, big = {}) {
   };
 }
 
+/* the colour idea (fix-37 item 1; r17: "grey on white ... no colour idea", "small type on cream"). One a plan, dealt
+   by the palette, the kind and the brief; the scenes take their grounds from it, so at least two scenes after the
+   hero stand on a ground that is not white, cream or pale grey:
+     colour-blocks   two or three scenes in the full brand colour (--p-accent), their text in --p-accent-ink
+     dark-stage      the experience and the big piece on the dark ground, the rest light (a dark palette: the whole page)
+     day-passes      the grounds move from light to dark with the story
+     one-field       the whole page on one strong colour (a palette whose own ground is one)
+     ink-and-paper   near-black and paper in whole screens, the one bright accent used large
+   o: page, brief, seed, big (dealBig's), palette { bg, accent, tags } (hex values; none for an art palette) */
+export const COLOUR_IDEAS = ['colour-blocks', 'dark-stage', 'day-passes', 'one-field', 'ink-and-paper'];
+// white, cream, pale grey: light and nearly without colour (OKLCH lightness over 0.8, chroma under 0.045)
+export const isPale = (hex) => { try { return color.lab(hex)[0] > 0.8 && color.chroma(hex) < 0.045; } catch { return true; } };
+const DAY = /\b(?:mornings?|afternoons?|evenings?|nights?|dusk|dawn|sunset|sunrise|all day|working day|day pass|open (?:daily|late)|until late|from \d{1,2}(?::\d\d)?|\d{1,2} to \d{1,2})\b/i;
+export function dealColour(o = {}) {
+  const page = String(o.page || ''), pal = o.palette || {}, tags = pal.tags || [], rand = rng((o.seed ?? 1) + ':colour');
+  const has = !!pal.bg, dark = has && color.isDark(pal.bg), day = DAY.test(String(o.brief || ''));
+  const chroma = (c) => { try { return color.chroma(c); } catch { return 0.1; } };
+  let w;
+  if (has && (dark ? chroma(pal.bg) > 0.05 : !isPale(pal.bg))) w = { 'one-field': 1 };
+  else if (dark) w = { 'dark-stage': 3, 'colour-blocks': 2, 'ink-and-paper': 1 };
+  else {
+    w = { software: { 'dark-stage': 3, 'colour-blocks': 2, 'ink-and-paper': 2 }, tech: { 'dark-stage': 3, 'ink-and-paper': 2, 'colour-blocks': 1 },
+      product: { 'colour-blocks': 2, 'dark-stage': 2, 'ink-and-paper': 1 }, place: { 'colour-blocks': 3, 'ink-and-paper': 1, 'dark-stage': 1 },
+      service: { 'ink-and-paper': 3, 'colour-blocks': 2, 'dark-stage': 1 }, gaming: { 'dark-stage': 3, 'colour-blocks': 3 } }[page] || { 'colour-blocks': 2, 'dark-stage': 2, 'ink-and-paper': 2 };
+    w = { ...w };
+    if (day && ['place', 'product', 'service'].includes(page)) w['day-passes'] = 4;
+    if (['product-turn', 'exploded-assembly', 'terrain-flyover'].includes(o.big?.id)) w['dark-stage'] += 2;   // an object in 3D wants a stage, never unbroken white
+  }
+  if (has) {
+    const ac = chroma(pal.accent);
+    if (w['colour-blocks']) w['colour-blocks'] *= ac < 0.06 || isPale(pal.accent) ? 0 : tags.some((t) => ['two-tone', 'flat-loud', 'pastel-fields'].includes(t)) ? 1.5 : 1;
+    if (w['ink-and-paper']) w['ink-and-paper'] *= ac < 0.1 ? 0.3 : tags.includes('mono-accent') ? 1.5 : 1;
+  }
+  const list = Object.entries(w).filter(([, n]) => n > 0), tot = list.reduce((n, [, x]) => n + x, 0);
+  let r = rand() * tot, id = list[0][0];
+  for (const [k, n] of list) { r -= n; if (r <= 0) { id = k; break; } }
+  const why = id === 'one-field' ? 'the palette’s own ground is a strong colour' : id === 'day-passes' ? 'the brief tells a day: its hours pass across the page'
+    : id === 'dark-stage' ? (dark ? 'a dark palette: the page is the stage' : ['product-turn', 'exploded-assembly', 'terrain-flyover', 'screen'].includes(o.big?.id) ? 'the ' + o.big.id + ' is lit on a dark ground' : 'the page’s one experience takes a dark ground')
+    : id === 'colour-blocks' ? 'the brand colour carries whole screens' : 'two grounds only, so the one accent reads large';
+  return { id, why, dark };
+}
+/* the scenes' grounds under a colour idea. Tokens only: --p-bg, --p-surface, --p-accent, --p-inv-bg, --p-inv-surface.
+   Coloured grounds go to scenes that show their ground first (display, quiet, split, practical, object, screen: a
+   bleed scene's picture covers it). o: idea (the id), dark (the palette is dark), turnRow */
+function ideaGrounds(scenes, big, o) {
+  const n = scenes.length, g = new Array(n).fill('--p-bg'), SUBJECT = new Set(['bleed', 'object', 'screen']);
+  if (n < 2) return g;
+  const at = (id) => scenes.findIndex((s, i) => i > 0 && s.id === id);
+  const subject = scenes.map((s, i) => i).filter((i) => i > 0 && SUBJECT.has(scenes[i].role));
+  let turn = at(o.turnRow); if (turn < 0) turn = at(big.row); if (turn < 0) turn = subject.find((i) => i >= n / 3 && i < n - 1) ?? subject.find((i) => i < n - 1) ?? subject[0] ?? Math.min(n - 1, Math.max(1, Math.floor(n / 2)));
+  const shows = (i) => scenes[i].role !== 'bleed';
+  // k scenes after the hero for a coloured ground, by role order, apart from one another and from `taken`
+  const pick = (k, order, taken = []) => {
+    const out = [];
+    const free = (i, gap) => !taken.includes(i) && !out.includes(i) && (!gap || ![...taken, ...out].some((j) => Math.abs(j - i) === 1));
+    for (const gap of [true, false]) for (const role of order) for (let i = n - 1; i > 0 && out.length < (gap ? k : Math.min(k, 2)); i--) if (scenes[i].role === role && free(i, gap)) out.push(i);
+    return out;
+  };
+  const tints = (skip) => { let tint = false; for (let i = 1; i < n; i++) { if (skip.includes(i) || g[i] !== '--p-bg') continue; const r = scenes[i].role;
+    if (r === 'display' || r === 'split') { if (!tint && g[i - 1] !== '--p-surface') g[i] = '--p-surface'; tint = !tint; } } };
+  const idea = o.idea;
+  if (idea === 'one-field') { tints([]); return g; }                       // the field everywhere, its own shade under the display lines
+  if (idea === 'day-passes' && !o.dark) {
+    for (let i = 1; i < n; i++) { const f = i / (n - 1); g[i] = f < 0.3 ? '--p-bg' : f < 0.55 ? '--p-surface' : f < 0.8 ? '--p-inv-surface' : '--p-inv-bg'; }
+    if (n > 2) { g[n - 1] = '--p-inv-bg'; if (!['--p-inv-surface', '--p-inv-bg'].includes(g[n - 2])) g[n - 2] = '--p-inv-surface'; }
+    return g;
+  }
+  if (idea === 'dark-stage' || idea === 'day-passes') {
+    if (o.dark) { tints([]); return g; }                                   // the page is the stage: no light slab on it
+    const heroBig = big.row && scenes[0].id === big.row && big.role !== 'bleed';
+    if (heroBig) g[0] = '--p-inv-bg';
+    g[turn] = '--p-inv-bg';
+    // the stage is the experience: the scene after the turn stays on it (the one before, at the end of the page)
+    const next = turn + 1 < n && scenes[turn + 1].role !== 'practical' ? turn + 1 : turn - 1 > 0 ? turn - 1 : turn + 1 < n ? turn + 1 : -1;
+    if (next > 0) g[next] = '--p-inv-bg';
+    const stage = [turn, next].filter((i) => i > 0);
+    if (stage.filter(shows).length < 2 && !heroBig) for (const i of pick(1, ['quiet', 'display', 'split', 'practical', 'object', 'screen'], stage)) g[i] = '--p-inv-bg';   // (the close, most often: the stage returns)
+    tints(stage);
+    return g;
+  }
+  if (idea === 'colour-blocks') {
+    if (!o.dark) g[turn] = '--p-inv-bg';
+    const blocks = pick(n >= 7 ? 3 : 2, ['display', 'quiet', 'practical', 'split', 'object', 'screen', 'bleed'], [turn]);
+    for (const i of blocks) g[i] = '--p-accent';
+    tints([turn, ...blocks]);
+    return g;
+  }
+  // ink-and-paper: two grounds, no tint
+  if (o.dark) { for (const i of pick(1, ['display', 'quiet', 'split'], [])) g[i] = '--p-inv-bg'; return g; }   // one paper screen on the ink page, never the practical one
+  g[turn] = '--p-inv-bg';
+  for (const i of pick(n >= 8 ? 2 : 1, ['display', 'quiet', 'practical', 'split', 'object', 'screen', 'bleed'], [turn])) g[i] = '--p-inv-bg';
+  return g;
+}
+const IDEA_NAME = { 'colour-blocks': 'colour blocks', 'dark-stage': 'dark stage', 'day-passes': 'day passes', 'one-field': 'one field', 'ink-and-paper': 'ink and paper' };
+export function colourLines(idea, scenes = [], o = {}) {
+  const on = (t) => scenes.filter((s) => s.ground === t).map((s) => s.id);
+  const acc = on('--p-accent'), inv = scenes.filter((s) => ['--p-inv-bg', '--p-inv-surface'].includes(s.ground)).map((s) => s.id);
+  const what = {
+    'colour-blocks': 'whole screens in the brand colour: ' + (acc.join(', ') || 'the dealt scenes') + ' on --p-accent edge to edge with every word in --p-accent-ink (buttons there in the ink, never accent on accent)' + (inv.length ? '; ' + inv.join(', ') + ' on the palette’s opposite ground' : ''),
+    'dark-stage': idea.dark ? 'the page is the stage: every scene on the dark ground or its shade, the pictures and the screen lit on it; no white or pale panel anywhere, prices and forms included'
+      : 'the experience and the big piece stand on the dark ground (' + (inv.join(', ') || 'the dealt scenes') + ': --p-inv-bg, ink --p-inv-ink), lit from one side; the rest of the page stays light, so the page goes dark once and comes back',
+    'day-passes': 'the grounds move from light to dark with the story, one step a scene and never back: ' + scenes.map((s) => s.ground.replace('--p-', '')).filter((x, i, a) => x !== a[i - 1]).join(' to ') + '; a mix of two neighbouring tokens between steps is fine, pictures graded to their hour',
+    'one-field': 'the whole page on the palette’s one strong colour (--p-bg), nav and footer included: no white or cream section, its shade (--p-surface) under the display lines only',
+    'ink-and-paper': 'two grounds only, near-black and paper, each a whole screen (' + (idea.dark ? 'paper once: ' : 'ink: ') + (inv.join(', ') || 'the dealt scenes') + '), no grey tint between; the one accent used large once or twice (a display line, a figure, the key part of the big piece in --p-accent), never only as a small label',
+  }[idea.id];
+  return [IDEA_NAME[idea.id] + ' (' + idea.why + '): ' + what + '.',
+    'Every scene paints its dealt ground from the grounds line under the scenes; at least two scenes after the hero stand on a ground that is not white, cream or pale grey. A page that ends with every scene on the page ground has lost its colour idea.'];
+}
+
 /* the ground of every scene, as values the page can paint (fix-36 item 3; r17 Fieldnote: data-ground="sage", a light
    lit ground, on a dark palette; Osteria: a grounds-kit surface name on a scene). Only the page's own palette tokens:
    --p-bg (the page), --p-surface (its tint), --p-inv-bg (the palette's opposite: dark on a light page, light on a
@@ -208,6 +326,7 @@ export function sceneFacts(scenes, big = {}) {
    the tint under the display lines and every other split, the page everywhere else.
    o: turnRow, brand (the grounds line dealt a brand ground) */
 export function sceneGrounds(scenes = [], big = {}, o = {}) {
+  if (o.idea) return ideaGrounds(scenes, big, o);
   const n = scenes.length, SUBJECT = new Set(['bleed', 'object', 'screen']);
   const g = new Array(n).fill('--p-bg');
   const subject = scenes.map((s, i) => i).filter((i) => i > 0 && SUBJECT.has(scenes[i].role));
@@ -228,18 +347,55 @@ export function sceneGrounds(scenes = [], big = {}, o = {}) {
 }
 export function groundLines(scenes, o = {}) {
   const hex = o.hex || {}, used = [...new Set(scenes.map((s) => s.ground).filter(Boolean))];
-  const NAME = { '--p-bg': 'the page', '--p-surface': 'its tint', '--p-inv-bg': 'the palette’s opposite ground, ' + (o.dark ? 'light on this dark page' : 'dark on this light page'), '--p-accent': 'the brand colour' };
+  const NAME = { '--p-bg': 'the page', '--p-surface': 'its tint', '--p-inv-bg': 'the palette’s opposite ground, ' + (o.dark ? 'light on this dark page' : 'dark on this light page') + ', ink --p-inv-ink', '--p-inv-surface': 'the opposite ground’s shade, ink --p-inv-ink', '--p-accent': 'the brand colour, ink --p-accent-ink' };
   return [
     'grounds: ' + scenes.map((s) => s.id + ' ' + s.ground).join(' · '),
-    'data-ground="<token>" on each scene, as dealt (assets/scene/scene.js mixes the page ground between neighbours): ' + used.map((t) => t + (hex[t] ? ' ' + hex[t] : '') + ' (' + NAME[t] + ')').join(', ') + '. ' + used.length + ' grounds, all of this ' + (o.dark ? 'dark' : 'light') + ' palette; a hex only when it is a mix of these tokens. Never a ground name from another system on a scene: not the lit grounds of <html> (sand, sage, sky), not a grounds-kit surface (limewash, window, leaves: that name belongs on the .ground element ground.mjs makes, inside the scene). Leave data-tone off so the ink follows; a practical scene keeps the page ground with data-own-ground. These are the grounds line’s kinds written for scenes; where the two differ, the scenes win.',
+    'data-ground="<token>" on each scene, as dealt (assets/scene/scene.js mixes the page ground between neighbours): ' + used.map((t) => t + (hex[t] ? ' ' + hex[t] : '') + ' (' + NAME[t] + ')').join(', ') + '. ' + used.length + ' grounds, all of this ' + (o.dark ? 'dark' : 'light') + ' palette; a hex only when it is a mix of these tokens. Never a ground name from another system on a scene: not the lit grounds of <html> (sand, sage, sky), not a grounds-kit surface (limewash, window, leaves: that name belongs on the .ground element ground.mjs makes, inside the scene). Leave data-tone off so the ink follows; a practical scene stands on its dealt ground like every other scene, its form or prices set straight on it. These are the grounds line’s kinds written for scenes; where the two differ, the scenes win.',
   ];
 }
 
-export function sceneLines(scenes) {
-  const H = { display: 'D', statement: 'S', quiet: 'q' };
-  return [
+/* photographs: fewer and right (fix-37 item 4; r17 Halde: glazes shown by a honey pot, eggs and a mug on gingham).
+   The subject words of the brief go into every search, a page without the client's own photographs holds five or six
+   at most, each in a named scene, and a scene whose photograph would be a stand-in of another subject is built
+   without one. o: brief, trade, client (the client's own photographs are in hand), big (dealBig's) */
+const PHOTO_STOP = new Set('website with from that this their your our have should and the for see into about them they will what when where which who are can each every also only just very more most some small large little independent handmade studio open daily people customers guests players designers developers researchers'.split(' '));
+export function photoSubject(brief = '', trade = '') {
+  const first = String(brief).replace(/^\s*(?:website|site|page|landing page)\s+for\s+[^,.]+,?\s*/i, '').split(/[.!?]/)[0] || '';
+  // (lower-case words only: a town or a name finds the wrong pictures)
+  const words = (first.match(/(?<![\p{L}-])[a-z][a-z-]{3,}/gu) || []).filter((w) => !PHOTO_STOP.has(w));
+  return [...new Set([...words, ...String(trade || '').toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 3)])].slice(0, 5);
+}
+export function photoLines(scenes = [], o = {}) {
+  const subj = photoSubject(o.brief, o.trade), n = scenes.length, max = n >= 8 ? 6 : 5;
+  const three = ['product-turn', 'exploded-assembly'].includes(o.big?.id);
+  const where = scenes.filter((s) => ['bleed', 'split'].includes(s.role) || (s.role === 'object' && !three)).map((s) => s.id).slice(0, max);
+  const out = ['subject words for every search: ' + (subj.join(', ') || 'the goods and the place the brief names') + (three ? ' (beside the 3D piece: its use and setting only, the desk, the hand, the room, never the goods)' : '') + '. Each query holds at least one of them; a frame whose own title or tags name another subject is not taken, however good it looks.'];
+  out.push(o.client ? 'the client’s own photographs stand in: ' + (where.join(', ') || 'the hero') + '; a library frame only where they leave a gap, of the same subject and graded to them.'
+    : max + ' photographs at most on this page (the brief gives none of the client’s own), one a scene: ' + (where.join(', ') || 'the hero') + '. Fewer is fine.');
+  out.push('A wrong-subject stand-in is worse than no photograph: a scene whose photograph cannot be found for its own subject is built as a display line or a colour scene on its dealt ground (data-scene="display", the line at 8 to 14vw), and the missing photograph is listed under Client must supply.');
+  return out;
+}
+
+/* the pairing with how each face is used (fix-37 item 2). o: display, text, mono (family names), cls, weight */
+export function typeUse(o = {}) {
+  const d = o.display || 'the display face', t = o.text || d, one = d === t;
+  const short = (one ? d + ' for everything, large and tight in the display and statement roles' : d + ' display / ' + t + ' text') + (o.mono ? ' / ' + o.mono + ' code only' : '');
+  return { short, lines: [
+    d + (o.cls ? ' (' + o.cls + (o.weight ? ', ' + o.weight : '') + ')' : '') + ': every display heading (8 to 14vw, one line, leading 0.9 to 1), every statement heading (4.5 to 7vw, two lines at most, leading 1 to 1.08), the wordmark and the large figures. It is on the page at scale at least three times after the hero, never once in the hero only.',
+    (one ? t + ' again, at reading sizes' : t) + ': leads, body, quiet headings, captions, fields, buttons, the nav.' + (o.mono ? ' ' + o.mono + ': code, commands and data in a product view, never a label or a heading.' : ' No mono on this page.')
+      + (one ? ' One family carries both: the character comes from the jump in size, so nothing sits between 2.5vw and 4.5vw; when the name set at 12vw reads as a default face, take the next pairing.' : ''),
+  ] };
+}
+
+export function sceneLines(scenes, o = {}) {
+  const H = { display: 'D', statement: 'S', quiet: 'q' }, face = o.display ? ' in ' + o.display : ' in the display face', small = o.text && o.text !== o.display ? ' in ' + o.text : '';
+  const quiet = scenes.filter((s) => s.heading === 'quiet').length;
+  const prac = scenes.filter((s) => s.role === 'practical');
+  const out = [
     scenes.map((s) => s.id + ' ' + s.role + '/' + H[s.heading]).join(' · '),
-    'data-scene="<role>" on each section. bleed: a picture, film, 3D or screen edge to edge · display: one page-wide line of type is the visual · object: the product or one thing large, alone · screen: the app\'s own view at full size · split: picture and words share the screen, the picture to the edge · quiet: a small text spread, the pause · practical: a form, prices, FAQ, hours (the only place boxed panels belong)',
-    'headings: D display 8 to 14vw on one line · S statement 4 to 6vw, two lines at most, where a chapter turns · q caption size (under 2.5vw): the picture is the big thing there. One dominant thing a scene, a quiet scene under 25 words; the scale changes hard from scene to scene.',
+    'data-scene="<role>" on each section. bleed: a picture, film, 3D or screen edge to edge · display: one page-wide line of type is the visual · object: the product or one thing large, alone · screen: the app’s own view at full size · split: picture and words share the screen, the picture to the edge · quiet: a small text spread, the pause · practical: a form, prices, FAQ, hours (the only place boxed panels belong)',
+    'headings: D display (.h-display) 8 to 14vw on one line' + face + ' · S statement (.h-statement) 4.5 to 7vw' + face + ', two lines at most, where a chapter turns · q quiet (.h-quiet) caption size, under 2.5vw' + small + ': the picture is the big thing there. ' + quiet + ' of ' + scenes.length + ' headings are quiet (half at most); a heading dealt D or S is never set back to a section-heading size (40 to 56px at 1440 is neither role). One dominant thing a scene, a quiet scene under 25 words; the scale changes hard from scene to scene.',
   ];
+  if (prac.length) out.push('practical (' + prac.map((s) => s.id + (s.ground ? ' on ' + s.ground : '')).join(', ') + '): a scene like the others, on its dealt ground (the page’s or the colour idea’s), never a white or pale panel laid on a cream, coloured or dark page. The heading in the statement role' + face + '; the form or the prices at the scene’s scale: fields set straight on the ground in the page’s type (a rule under each or a tint of the ground, the label in the text face, inputs 18px or more), prices as large figures in a row or a plain list, one button. ' + (prac.length > 1 ? 'The two practical rows stand near the end of the page; ' : 'It stands near the end of the page; ') + 'prices, hours or a short form earlier on the page are set as plain lines inside a split or a quiet scene, never a third panel.');
+  return out;
 }
