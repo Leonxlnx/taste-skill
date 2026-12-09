@@ -83,17 +83,50 @@ export function composedProbe(COMPOSED) {
     }
     for (const e of s.querySelectorAll('[id]')) if (e.id) ids.add(e.id);
   }
+  // by the marks alone (9 Dec, r17 Fieldnote): a finding names its element by a path of at most four steps (the checkers'
+  // selOf), so an element deep in a scene names no id of its scope. Every element inside a scope is listed by that same
+  // path, when the path finds nothing outside the licence
+  const pathOf = (el) => {
+    const parts = [];
+    for (let e = el; e && e.nodeType === 1 && e !== document.body && e !== document.documentElement && parts.length < 4; e = e.parentElement) {
+      const tag = e.tagName.toLowerCase();
+      if (e.id && /^[A-Za-z][\w-]*$/.test(e.id)) { parts.unshift(tag + '#' + e.id); break; }
+      const cls = [...e.classList].filter((c) => /^[A-Za-z_][\w-]*$/.test(c) && !/^(is|js|has)-/.test(c)).slice(0, 2);
+      let x = tag + cls.map((c) => '.' + c).join('');
+      const p = e.parentElement;
+      if (p) { const same = [...p.children].filter((y) => y.tagName === e.tagName); if (same.length > 1 && (!cls.length || same.filter((y) => cls.every((c) => y.classList.contains(c))).length > 1)) x += ':nth-of-type(' + (same.indexOf(e) + 1) + ')'; }
+      parts.unshift(x);
+    }
+    return parts.join(' > ');
+  };
+  const inside = (e) => top.some((t) => t === e || t.contains(e));
+  const paths = new Set();
+  let listed = 0;
+  for (const s of top) for (const e of [s, ...s.querySelectorAll('*')]) {
+    if (listed > 6000) break;
+    if (/^(script|style|template|path|g|use|defs|stop|lineargradient|radialgradient|tspan|source|br)$/i.test(e.localName)) continue;
+    const p = pathOf(e);
+    if (!p || paths.has(p)) continue;
+    listed++;
+    try { if ([...document.querySelectorAll(p)].every(inside)) paths.add(p); } catch { /* a class the selector cannot hold */ }
+  }
   const hero = document.querySelector('main > .hero, main > section:first-of-type, .hero');
   const scenes = roots.map((e) => ({ id: e.id || (e.closest('[id]') || {}).id || '', tag: e.localName, scene: e.getAttribute('data-scene'), big: e.getAttribute('data-big'), ar: e.hasAttribute('data-ar-track'), signature: e.hasAttribute('data-signature') }));
   const sections = document.querySelectorAll('main > section, main > article, main > .section, main > [data-ar-track]:not(section):not(article) > section').length;
-  return { ids: [...ids], names: [...new Set(names)], scopes: top.length, sections, scenes, unnamed, hero: !!(hero && top.some((s) => s.contains(hero) || hero.contains(s))) };
+  return { ids: [...ids], names: [...new Set(names)], paths: [...paths], scopes: top.length, sections, scenes, unnamed, hero: !!(hero && top.some((s) => s.contains(hero) || hero.contains(s))) };
 }
 
 // the part of a where that names elements: up to the quoted text a checker adds ("... "the words"")
 const namesOf = (w) => String(w || '').split('"')[0];
 export function inComposed(where, map) {
-  if (!map || !((map.ids && map.ids.length) || (map.names && map.names.length))) return false;
+  if (!map || !((map.ids && map.ids.length) || (map.names && map.names.length) || (map.paths && map.paths.length))) return false;
   const w = namesOf(where);
+  // an element named by its path (composedProbe's paths: the checkers' four-step selOf), the whole where or its first part
+  if (map.paths && map.paths.length) {
+    const P = map._paths || (Object.defineProperty(map, '_paths', { value: new Set(map.paths), enumerable: false }), map._paths);
+    const t = w.trim(), head = t.split(/\s+\/\s+|\s+\(/)[0].trim();
+    if (P.has(t) || P.has(head)) return true;
+  }
   const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   // a scope with no id, by its tag and first class: section.height, section.height.band, section.height:nth-of-type(3)
   if ((map.names || []).some((n) => new RegExp('(^|[\\s>(/])' + esc(n) + '(?![\\w-])').test(w))) return true;
