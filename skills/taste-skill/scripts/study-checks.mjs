@@ -315,13 +315,13 @@ export const planBig = (pageFile) => {
   }
   return null;
 };
-// the plan's colour idea (kit-37 with colour-37: plan.json colourIdea, a name or { id|name, grounds }; colorIdea and
+// the plan's colour idea (start.mjs writes plan.json colour { id, why, grounds, hex }; colourIdea, a name or { id|name, grounds }, colorIdea and
 // palette.colourIdea read too); 'none' or an empty value is no idea, and a plan without the line is not held
 export const planColour = (pageFile) => {
   if (!pageFile) return '';
   for (const dir of [path.dirname(pageFile), path.dirname(path.dirname(pageFile))]) {
     let p = null; try { p = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill', 'plan.json'), 'utf8')); } catch { continue; }
-    const v = p && (p.colourIdea ?? p.colorIdea ?? p['colour idea'] ?? (p.palette && typeof p.palette === 'object' ? p.palette.colourIdea : undefined));
+    const v = p && (p.colourIdea ?? p.colorIdea ?? p['colour idea'] ?? (p.colour && typeof p.colour === 'object' ? p.colour : undefined) ?? (p.palette && typeof p.palette === 'object' ? p.palette.colourIdea : undefined));
     const name = typeof v === 'string' ? v : v && typeof v === 'object' ? String(v.id || v.name || v.idea || '') : '';
     return /^\s*(none|no|off)?\s*$/i.test(name) ? '' : name.trim();
   }
