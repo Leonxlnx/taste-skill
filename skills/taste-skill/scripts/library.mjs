@@ -299,10 +299,7 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
   // lively or loud one; no WebGL or cursor move off tech and gaming pages
   const moves = [];
   const quiet = temper === 'quiet';
-  const WILD = /rotat|tilt|skew|blur|scale 0\.[0-6]|bounce|elastic|back\.out|scramble|glitch|\d+ degrees/i;
-  const DECOR = /cut-?outs?|icons?|decor|stickers?|doodles?|3d|particles?|blobs?|characters?|mascot|cursor|pointer/i;
-  // (the id, name and what count too: a scramble decode or a 3D card turn says so only there)
-  const plain = p => !quiet || (!WILD.test((p.blueprint?.at1440 || '') + ' ' + p.id + ' ' + (p.name || '') + ' ' + (p.what || '')) && !DECOR.test(p.id + ' ' + (p.what || '')));
+  const plain = plainMove(temper);
   const pickMove = filter => {
     const pool = [];
     for (const p of L.patterns.motion) {
@@ -438,6 +435,45 @@ export function dealBig({ kind, rows, content, sections = [], manifest = [], ran
     why: 'the big moment of the page, a finished kit section that holds its stage' + (m.summary ? ': ' + short(m.summary, 14) : '') };
 }
 
+// a move a quiet page takes: nothing turns, tilts, blurs or scrambles, and no decoration moves (the id, name and what count
+// too: a scramble decode or a 3D card turn says so only there)
+const WILD = /rotat|tilt|skew|blur|scale 0\.[0-6]|bounce|elastic|back\.out|scramble|glitch|\d+ degrees/i;
+const DECOR = /cut-?outs?|icons?|decor|stickers?|doodles?|3d|particles?|blobs?|characters?|mascot|cursor|pointer/i;
+const plainMove = temper => p => temper !== 'quiet' || (!WILD.test((p.blueprint?.at1440 || '') + ' ' + p.id + ' ' + (p.name || '') + ' ' + (p.what || '')) && !DECOR.test(p.id + ' ' + (p.what || '')));
+
+// One pin a page (deal-41 item 1; r20 Tracewell: the pinned-chapter architecture, whose line says "the other sections hold
+// nothing ... none pinned", was dealt beside a pin sequence on #install, "pinned, over 900px of scroll", and a colour turn
+// "pinned, scrubbed" on #pricing; the builder dropped the pin, whose heading went under the nav). On a page with a held
+// stage (a held architecture, the scene, a kit section that holds, the builder's own held turn) no dealt move pins
+// elsewhere: a move that pins by its kind (a pin sequence, a sideways pan) is dealt again as a move that does not pin
+// (unpinnedMove), else built in place (MOVE_IN_PLACE); a move whose studied numbers only say "pinned" prints them without
+// the pin (patternLines, held)
+export const movePins = m => PIN_MOVES.includes(m?.kind) || /\bpinned\b/.test(loadLibrary().byId.get(m?.id)?.blueprint?.at1440 || '');
+export const MOVE_IN_PLACE = {
+  'pin-sequence': 'in place, unpinned: the frames or steps stand one under the other and each is uncovered as it enters (data-reveal="up" on each frame, which takes the page\'s picture reveal), or one view changes its state as it crosses the screen (data-scroll="scrub" on it: --m-p runs from 0 to 1, write the change of state in your CSS); never data-scroll="sequence", "steps", "pan" or "stack" here',
+  'horizontal-pan': 'in place, unpinned: the row scrolls sideways under the hand with snap (overflow-x with scroll-snap) and its cards arrive with data-reveal="stagger"; never data-scroll="pan" here',
+};
+// the move that takes a pinning move's row on a page with a held stage: a scroll move of a kind that never pins, whose own
+// numbers hold no pin, one the page does not have yet first; null when none fits (the move is then built in place)
+const UNPINNED_FOR = { 'pin-sequence': ['scroll-scrub', 'media-scale', 'parallax'], 'horizontal-pan': ['parallax', 'media-scale', 'scroll-scrub'] };
+export function unpinnedMove(m, { kind, content = {}, temper = 'quiet', rand = Math.random, recent = [], taken = [] } = {}) {
+  const L = loadLibrary();
+  const plain = plainMove(temper);
+  const kinds = UNPINNED_FOR[m?.kind] || ['scroll-scrub'];
+  const have = new Set(taken.map(id => L.byId.get(id)?.kind).filter(Boolean));
+  const pool = [];
+  for (const p of L.patterns.motion) {
+    if (!kinds.includes(p.kind) || !p.scroll || taken.includes(p.id) || !kindOk(p, kind) || neverMove(p) || !plain(p) || /\bpinned\b/.test(p.blueprint?.at1440 || '')) continue;
+    if (['parallax', 'media-scale'].includes(p.kind) && !content.pictures && !content.ui) continue;
+    pool.push([p, (affinity(p, kind) || 0.3) * (1 + Math.log2(1 + (p.sites || 1)) / 2) * (recent.includes(p.id) ? 0.3 : 1) * (have.has(p.kind) ? 0.25 : 1) * (kinds.length - kinds.indexOf(p.kind))]);
+  }
+  const top = pool.sort((a, b) => b[1] - a[1]).slice(0, 6);
+  if (!top.length) return null;
+  let t = rand() * top.reduce((n, x) => n + x[1], 0);
+  const pick = top.find(x => (t -= x[1]) <= 0)?.[0] || top[top.length - 1][0];
+  return { id: pick.id, kind: pick.kind, on: m.on, was: m.id };
+}
+
 // the kit attribute that builds each kind of dealt move at a range a visitor sees (references/motion.md, Moves as code;
 // assets/motion/motion.js and motion.css). The PLAN prints the line under the move.
 export const MOVE_ATTRS = {
@@ -453,22 +489,29 @@ export const MOVE_ATTRS = {
 };
 
 // the lines the PLAN prints for one pattern: the recipe of a dealt pattern (the kit's tokens), else its blueprint
-export function patternLines(id, { recipe = true } = {}) {
+// held: the page's one held stage ("the architecture pinned-chapter on #trace"): a move's studied pin is printed without
+// the pin, with its kind's in-place build when it pins by its kind (deal-41 item 1)
+export function patternLines(id, { recipe = true, held = '' } = {}) {
   const p = loadLibrary().byId.get(id);
   if (!p) return [];
   const b = p.blueprint || {};
   const nums = Object.entries(b.numbers || {}).map(([k, v]) => k + ' ' + v).join(', ');
   const seen = 'seen on ' + p.sites + ' site' + (p.sites > 1 ? 's' : '') + (p.seen?.length ? ': ' + p.seen.join(', ') : '');
   if (recipe && p.recipe) return ['recipe: ' + p.recipe, ...(p.motion && p.motion !== 'none measured' && p.family !== 'motion' ? ['motion seen: ' + p.motion] : []), seen + ' (the raw blueprint: library.mjs show ' + p.id + ')'];
+  const pinned = p.family === 'motion' && /\bpinned\b/.test(b.at1440 || '');
+  const unpin = t => String(t).replace(/,\s*pinned\b|\bpinned,\s*|\bpinned\b\s*/g, '').trim();
+  const inPlace = !!held && p.family === 'motion' && (pinned || PIN_MOVES.includes(p.kind));
   return [
     'what: ' + p.what,
-    '1440: ' + (b.at1440 || ''),
+    '1440: ' + (inPlace ? unpin(b.at1440 || '') + '; here in place, never pinned: ' + held + ' is the page\'s one held stage' : (b.at1440 || '')),
     ...(nums ? ['numbers: ' + nums] : []),
-    '390: ' + (b.at390 || p.phone || ''),
+    '390: ' + (inPlace && /\bpin/i.test(b.at390 || p.phone || '') ? 'the same in place, each step with its picture, nothing pinned' : (b.at390 || p.phone || '')),
     ...(p.motion && p.family !== 'motion' ? ['motion: ' + p.motion] : []),
     ...(p.leaveOut ? ['leave out (house rules): ' + p.leaveOut.join(', ')] : []),
-    // the studied site's scroll length is not the house's: a pin holds one screen a step at most (references/motion.md)
-    ...(p.family === 'motion' && /\bpinned\b/.test(b.at1440 || '') ? ['house rule: hold the pin one screen of scroll a step at most, whatever the studied site ran'] : []),
+    // the studied site's scroll length is not the house's: a pin holds one screen a step at most (references/motion.md);
+    // on a page with a held stage that stage is the one pin
+    ...(inPlace ? ['house rule: one pin a page, its held stage; this move pins nothing (build it as its build line says)']
+      : pinned ? ['house rule: hold the pin one screen of scroll a step at most, whatever the studied site ran'] : []),
     seen,
   ];
 }

@@ -165,7 +165,8 @@ for (const kind of kindsToRun) {
       const ids = content.map(r => r.id), pins = new Set();
       if (p.moment.kind === 'scene' && p.moment.row) pins.add(p.moment.row);
       for (const s of p.patterns.sections) if (kitPins(kitSections.find(m => m.id === s.id)) || patternPins(libPatterns.get(s.id))) pins.add(s.row);
-      for (const m of p.patterns.motion) if (PIN_MOVES.includes(m.kind)) { const r = ids.find(id => String(m.on) === id || String(m.on).startsWith(id + ' (')); if (r) pins.add(r); }
+      // (a pin move built in place beside the held stage pins nothing: deal-41 item 1)
+      for (const m of p.patterns.motion) if (PIN_MOVES.includes(m.kind) && !m.inPlace) { const r = ids.find(id => String(m.on) === id || String(m.on).startsWith(id + ' (')); if (r) pins.add(r); }
       const beside = ids.filter((id, j) => pins.has(id) && pins.has(ids[j + 1]));
       assert.deepEqual(beside, [], kind + '/' + i + ': two pinned stages side by side at ' + beside.join(', ') + ' (pinned ' + [...pins].join(', ') + ')');
       if (pins.size >= 2) pinPairs++;

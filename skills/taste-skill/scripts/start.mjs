@@ -1318,7 +1318,7 @@ if (cmd === 'deal') {
     steps: carry.has('steps'), list: carry.has('list'), figures: carry.has('figures'), words: carry.has('words'), locations: locationCount(briefWords, assets),
     // the plans the brief sells (--has plans:<n>): a price row takes the pricing sections of that count (library.mjs rowPlans)
     plans: Math.max(0, ...[...assets].map(a => /^plans:(\d+)$/.exec(a)?.[1] || 0).map(Number)) || null };
-  const { dealLibrary, dealBig, sceneRow, patternLines, MOVE_ATTRS, PIN_MOVES } = await import('./library.mjs');
+  const { dealLibrary, dealBig, sceneRow, patternLines, MOVE_ATTRS, PIN_MOVES, MOVE_IN_PLACE, unpinnedMove } = await import('./library.mjs');
   // the story's turn (references/story.md, The turn; library/stories.json turn): the row where the client's offer changes
   // something and the kinds of change it shows, its own first. The notes' Turn line wins ("Turn: #waitlist | change |
   // ..."), else the shape's turn beat on the section plan. The big moment is dealt by these kinds and stands on that row.
@@ -1846,6 +1846,9 @@ if (cmd === 'deal') {
       h.patternsLast = library.sections.map(s => s.id);
     }
   }
+  // the page's one held stage (its big moment: a held architecture, the scene, a kit section that holds, the builder's own
+  // held turn), named for the move lines: beside it no move pins (deal-41 item 1)
+  const heldStage = big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) ? ({ architecture: 'the architecture ' + big.id, scene: 'the scene ' + big.id, kit: 'the kit section ' + big.id }[big.kind] || 'your own held stage') + (big.row ? ' on ' + String(big.row).split(/\s/)[0] : '') : '';
   // the moves land where their object changes (fix-39 deal item 3; r19: Tracewell's scrub on #install and colour turn on
   // #pricing, Osteria's parallax on #visit were never built, the line let them go): a scrub, a pin, a scale, a parallax or
   // a counter on the scene that changes (the signature, the big piece's or the architecture's held row, the back half's
@@ -1873,6 +1876,19 @@ if (cmd === 'deal') {
       used.add(row); kept.push({ ...m, on: row === was ? m.on : row + what(row) });
     }
     library.motion = kept;
+    // one pin a page (deal-41 item 1; r20 Tracewell: a pin sequence on #install beside the pinned-chapter architecture,
+    // whose line says none pinned): beside the page's held stage a move that pins by its kind is dealt again as one that
+    // does not (library.mjs unpinnedMove: a scrub, a scale or a parallax on the same row), else built in place; a move whose
+    // studied numbers say pinned prints them without the pin (patternLines, held)
+    if (heldStage) {
+      const freed = new Set();
+      library.motion = library.motion.map(m => {
+        if (!PIN_MOVES.includes(m.kind)) return m;
+        freed.add(rowOf(m.on));
+        return unpinnedMove(m, { kind: page, content: libContent, temper, rand: rng(seed + ':unpin:' + m.id), recent: recentIds('patterns'), taken: library.motion.map(x => x.id) }) || { ...m, inPlace: true };
+      });
+      if (Array.isArray(library.pinned)) library.pinned = library.pinned.filter(r => !freed.has(rowOf(r)));
+    }
   }
   // one grade for the page's photographs (fix-40 deal item 10; the r19 critic: stock in three colour grades): warm for food,
   // handmade goods, places and care or a warm accent, cool for software, tech and finance or a cool accent, mono when the
@@ -2098,10 +2114,13 @@ if (cmd === 'deal') {
   const beatOn = on => { const b = rowBeat(String(on).split(/\s/)[0]); return b ? ' · shows: ' + b + ' (dealt where that scene\'s object changes: build it there)'
     : /^every\b/.test(String(on)) ? ' · shows: every heading, in the page\'s one heading grammar (no beat of its own)' : ' · shows: the beat of the row you build it on; on none, leave it out'; };
   library.motion.forEach((m, i) => { line('move ' + (i + 1), m.id + ' (' + m.kind + ') on ' + m.on + beatOn(m.on) + (m.kind === 'colour-turn' ? ': it turns that section to the dealt ' + (turnTo.join(' or ') || 'second') + ' ground (put that ground there), never a colour of its own' : ''));
+    // (dealt in place of a pin, or built in place: the page's held stage is its one pin, deal-41 item 1)
+    if (m.was) console.log(pad + 'dealt in place of ' + m.was + ', which pins: ' + (heldStage || 'the page\'s held stage') + ' is the page\'s one held stage, and no other section pins');
     // the kit attribute that builds this kind of move at a visible range (references/motion.md, Moves as code)
-    if (MOVE_ATTRS[m.kind]) console.log(pad + 'build: ' + MOVE_ATTRS[m.kind]);
+    const build = (m.inPlace && MOVE_IN_PLACE[m.kind]) || MOVE_ATTRS[m.kind];
+    if (build) console.log(pad + 'build: ' + build);
     if (m.kind !== 'text-split-reveal') console.log(pad + 'mark: data-move="' + m.id + '" on the element that carries it in ' + String(m.on).split(/\s/)[0] + '; left out only with the reason in .taste-skill/report (the gate WARNs a dealt move with no marked element)');
-    blue(m.id); });
+    for (const l of patternLines(m.id, { held: heldStage })) console.log(pad + l); });
   if (library.motion.length || library.sections.length) line('timing', 'reveals take the kit timing whatever a studied site ran: 600 to 900ms on the dealt curve (a picture\'s larger reveal 1000ms), 60 to 90ms apart, 16px of travel for text and the reveal size line for pictures, never a bounce; headings arrive as the headings line says. A dealt move keeps its own range: build it with the attribute on its build line at that attribute\'s range (a grow from .4, a 96px parallax, a pin of a screen a step), never cut down to a reveal (references/motion.md)');
   motion.picks.forEach((m, i) => {
     const place = motion.rides[m.id] ? rideLine(motion.rides[m.id]) : m.fits.includes('closing') ? 'at the close' : 'in a content section';
