@@ -43,7 +43,8 @@ try {
     for (const r of res) assert.ok(r.compositions?.length && r.why, `${page}: ${r.id} says why and how`);
   }
   const first = (page, brief, ...more) => JSON.parse(ok('deal', '--page', page, '--brief', brief, '--json', ...more))[0].id;
-  assert.equal(first('product', 'wheel-thrown stoneware and porcelain from a pottery with a kiln'), 'duotone');   // its own pots, pressed into two tones
+  assert.notEqual(first('product', 'wheel-thrown stoneware and porcelain from a pottery with a kiln, glazed in four colours'), 'duotone');   // (9 Dec: two tones hide the glazes a pottery sells: its own pots stay in colour)
+  assert.equal(first('service', 'a theatre festival with a printed programme and a museum night'), 'duotone');   // culture keeps the two tones
   assert.equal(first('place', 'a guesthouse with rooms full of morning sun'), 'window');
   assert.equal(first('place', 'mountain huts on one hiking trail'), 'topo');
   assert.equal(first('software', 'realtime voice ai models streaming audio'), 'flow');
