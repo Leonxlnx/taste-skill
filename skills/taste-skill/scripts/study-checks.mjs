@@ -297,6 +297,42 @@ export function studyLib(grounds, typeIdea = false) {
     // and whose box lies inside a photograph or a film of a composed scene ([data-scene] not practical, [data-big],
     // [data-ar-track], [data-signature]), read at every half screen (a held stage changes its picture). Mocks, forms,
     // buttons and the nav are left out. Returns each such box with the picture it sits on
+    // picture-bleed (clean-1 item 3): the sections after the hero that show a picture edge to edge at some scroll position
+    // (an img, video or canvas whose visible box, clipped by its frames, covers over 90% of the screen's width and 70% of
+    // its height); data-bleed marks the ones the plan granted
+    async bleeds() {
+      const secs = this.sections();
+      const hero = document.querySelector('main .hero, main [class*="hero"]');
+      const heroSec = hero ? secs.find((s) => s.contains(hero) || hero.contains(s)) : secs[0];
+      const after = secs.filter((s) => s !== heroSec && (!heroSec || !!(heroSec.compareDocumentPosition(s) & Node.DOCUMENT_POSITION_FOLLOWING)));
+      const W = innerWidth, H = innerHeight, found = new Map();
+      const seen = (e, stop) => {
+        let b = e.getBoundingClientRect(), l = Math.max(b.left, 0), t = Math.max(b.top, 0), r = Math.min(b.right, W), d = Math.min(b.bottom, H);
+        for (let a = e.parentElement; a && a !== stop.parentElement; a = a.parentElement) {
+          const c = getComputedStyle(a);
+          if (c.overflowX === 'visible' && c.overflowY === 'visible' && c.clipPath === 'none') continue;
+          const k = a.getBoundingClientRect(); l = Math.max(l, k.left); t = Math.max(t, k.top); r = Math.min(r, k.right); d = Math.min(d, k.bottom);
+        }
+        return { w: Math.max(0, r - l), h: Math.max(0, d - t) };
+      };
+      const total = document.documentElement.scrollHeight;
+      for (let y = 0, n = 0; y < total && n < 60; y += H * 0.5, n++) {
+        scrollTo(0, y);
+        await new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 80));
+        for (const s of after) {
+          if (found.has(s)) continue;
+          const sr = s.getBoundingClientRect();
+          if (sr.bottom <= 0 || sr.top >= H) continue;
+          for (const e of s.querySelectorAll('img, video, canvas')) {
+            if (!shown(e) || e.closest(OUT)) continue;
+            const v = seen(e, s);
+            if (v.w > W * 0.9 && v.h > H * 0.7) { found.set(s, { sel: sel(s), marked: s.hasAttribute('data-bleed'), w: Math.round(v.w), h: Math.round(v.h) }); break; }
+          }
+        }
+      }
+      scrollTo(0, 0);
+      return { sections: after.length, bleeds: [...found.values()] };
+    },
     async captionBoxes() {
       const W = innerWidth, H = innerHeight, COMPOSED = '[data-scene]:not([data-scene="practical"]), [data-big], [data-ar-track], [data-signature]';
       const alpha = (c) => { const m = String(c).match(/[\d.]+/g); if (!m || /transparent/.test(c)) return 0; return m.length >= 4 ? +m[3] : 1; };
@@ -556,6 +592,7 @@ export const studyMod = {
     { id: 'forms-twice', sev: 'WARN', what: 'more than one form or booking widget outside the nav, or a practical scene within the first three screens after the hero (not on a tool)' },
     { id: 'photo-grade', sev: 'WARN', what: 'three photographs or more whose mean warmth (Lab b*) spans 10 or more, or whose mean chroma spans 14 or more' },
     { id: 'caption-box', sev: 'WARN', what: 'captions in a filled panel (a fill over 0.6 alpha) over the photographs or films of composed scenes, on two pictures or more or on the picture of the first screen' },
+    { id: 'picture-bleed', sev: 'WARN', what: 'more than two sections after the hero show a picture edge to edge (over 90% of the width and 70% of the height of the 1440 x 900 screen)' },
     { id: 'big-missing', sev: 'FAIL', what: 'the plan deals a big piece (plan.json big: { id, row, how }) and no [data-big="<id>"] covers half the 1440 x 900 screen at its largest moment' },
   ],
   fixes: {
@@ -571,6 +608,7 @@ export const studyMod = {
     'forms-twice': 'one form scene a page, after the story has started (not in the first three screens after the hero); the nav action and the close\u2019s button lead to it',
     'photo-grade': 'choose photographs in one light (the plan\u2019s grade: warm, neutral, cool or mono), set data-grade on <html> so the kit grades every photograph alike, and replace the one far off',
     'caption-box': 'set the caption as type on the picture: over its own dark area or a scrim from its edge (.sc-caption, the scrim of a bleed scene), or beside the picture on the page ground; no filled box, border or radius behind words on a photograph (references/scene.md)',
+    'picture-bleed': 'keep pictures at a sensible size: edge to edge only where the plan grants data-bleed (the hero and at most one more section); every other picture sits in the grid in a frame at a steady ratio (4:5, 3:2 or 16:9, references/photos.md)',
     'big-missing': 'build the plan\'s big piece as its big line says, mark it data-big="<id>" and let it fill half the screen or more at its largest moment (in the hero, or pinned on its row); a page that leaves it out does not pass',
   },
   summary: [
@@ -651,6 +689,11 @@ export const studyMod = {
       if (CB && CB.boxes.length && (CB.pictures >= 2 || CB.boxes.some((b) => b.hero))) F.push({ check: 'caption-box', sev: 'WARN', id: 0, sel: CB.boxes.slice(0, 3).map((b) => b.sel).join(', '), text: '',
         msg: `${CB.boxes.length} caption${CB.boxes.length > 1 ? 's' : ''} in a filled panel over ${CB.pictures} photograph${CB.pictures > 1 ? 's' : ''} of composed scenes${CB.boxes.some((b) => b.hero) ? ', the picture of the first screen among them' : ''}: ${CB.boxes.slice(0, 4).map((b) => `${b.sel} (${b.fill}) on ${b.pic}`).join('; ')}`,
         fix: studyMod.fixes['caption-box'] });
+      // picture-bleed (clean-1 item 3): more than two sections after the hero with a picture edge to edge
+      const PB = await ctx.safe('picture-bleed', () => tab.eval('window.__st.bleeds()', 180000));
+      if (PB && PB.bleeds.length > 2) F.push({ check: 'picture-bleed', sev: 'WARN', id: 0, sel: PB.bleeds.slice(0, 4).map((b) => b.sel).join(', '), text: '',
+        msg: `${PB.bleeds.length} of the ${PB.sections} sections after the hero show a picture edge to edge (${PB.bleeds.slice(0, 6).map((b) => `${b.sel} ${b.w} x ${b.h}${b.marked ? ', data-bleed' : ''}`).join('; ')}); two at most, the plan's data-bleed sections`,
+        fix: studyMod.fixes['picture-bleed'] });
       // big-missing (v2.5.5): the plan's big piece (plan.json big: { id, row, how }) is on the page, marked
       // data-big="<id>", and covers half the 1440 x 900 screen or more at its largest moment (in flow or pinned)
       const big = planBig(ctx.pageFile);

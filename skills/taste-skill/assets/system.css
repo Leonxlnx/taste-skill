@@ -715,6 +715,15 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
    The grounds' colours: system.js lights every ground that holds UI (see there). */
 :not(.card) > .panel { border-radius: var(--p-r, var(--r-md)); }   /* a panel on its own: four round corners */
 .menu-card .panel { --p-h: 160px; }
+/* pictures at a sensible size (clean-1 item 3): a picture in the grid sits in a frame at one of three steady ratios,
+   <figure data-ratio="4:5 | 3:2 | 16:9">, the picture covering it; edge to edge only in a section the plan marks
+   data-bleed (the hero and at most one more; the gate WARNs picture-bleed past two after the hero) */
+:root { --ratio-tall: 4 / 5; --ratio-photo: 3 / 2; --ratio-wide: 16 / 9; }
+:where([data-ratio="4:5"]) { aspect-ratio: var(--ratio-tall); }
+:where([data-ratio="3:2"]) { aspect-ratio: var(--ratio-photo); }
+:where([data-ratio="16:9"]) { aspect-ratio: var(--ratio-wide); }
+:where([data-ratio]) { position: relative; overflow: clip; margin: 0; max-width: 100%; }
+:where([data-ratio]) > :is(img, video), :where([data-ratio]) > picture, :where([data-ratio]) > picture > img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--pos, 50% 50%); }
 .frame {
   position: relative; isolation: isolate; overflow: clip; display: flex; align-items: center; justify-content: center;
   background: var(--surface); border-radius: var(--r-lg); border: 1px solid var(--line);
