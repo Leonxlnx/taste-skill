@@ -20,7 +20,12 @@ scene holds), `.sc-media` (the picture, film, canvas or app view), `.sc-words` (
   running off the section's lower edge (`data-crop` cuts it at 78% of a screen).
 - `split`: picture to the edge on one side (`.sc-flip` swaps), words centred on the other.
 - `quiet`: a small spread with generous air; `--quiet` is its measure, `--quiet-at` its place.
-- `practical`: forms, prices, FAQ, hours. It keeps the module (`.wrap`, panels) as before.
+- `practical`: forms, prices, FAQ, hours. It keeps the module (`.wrap`, panels, fields) and stands
+  on the scene's ground: its own `data-ground`, else the ground the page has there. The ink follows
+  the ground; panels, cards and fields are one small step off it (`--surface`, `--card`), set in the
+  page's type. No white panel on a cream, dark or brand-colour page: put the form on the colour
+  idea's ground at the scene's scale (a `.h-statement` heading). `.ground-inverse` or `.ground-brand`
+  on the section keeps that ground.
 
 ## Heading roles
 

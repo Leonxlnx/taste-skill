@@ -1,7 +1,8 @@
 /* taste-skill scene.css - the scene layer (references/scene.md). Load it after system.css and the kit's sheets.
 
    A section that carries data-scene="<role>" is a composed screen and leaves the section module: no section padding,
-   no .wrap, no 56px h2. Roles: bleed, display, object, screen, split, quiet, practical (practical keeps the module).
+   no .wrap, no 56px h2. Roles: bleed, display, object, screen, split, quiet, practical (practical keeps the module on
+   the scene's ground and ink: no white panel on a cream or coloured page).
    Parts inside a scene: .sc-stage (the one screen a pinned scene holds), .sc-media (the picture, film, canvas or app
    view), .sc-words (the few words), .sc-note (a small caption placed by --x and --y).
    Heading roles: .h-display, .h-statement, .h-quiet.
@@ -29,11 +30,11 @@ section:is([data-scene="bleed"], [data-scene="display"], [data-scene="object"], 
   color: var(--ink);
 }
 /* the tone: data-tone on the scene fixes it; a scene without one follows the live ground (html[data-ground-tone]) */
-section[data-scene][data-tone="dark"], html[data-ground-tone="dark"] section[data-scene]:not([data-tone], [data-scene="practical"]) {
+section[data-scene][data-tone="dark"], html[data-ground-tone="dark"] section[data-scene]:not([data-tone], .ground-inverse, .ground-brand) {
   --ink: var(--sc-on-dark); --muted: color-mix(in oklab, var(--sc-on-dark) 72%, transparent); --heading-ink: var(--sc-on-dark);
   --line: color-mix(in oklab, var(--sc-on-dark) 18%, transparent); color: var(--ink);
 }
-section[data-scene][data-tone="light"], html[data-ground-tone="light"] section[data-scene]:not([data-tone], [data-scene="practical"]) {
+section[data-scene][data-tone="light"], html[data-ground-tone="light"] section[data-scene]:not([data-tone], .ground-inverse, .ground-brand) {
   --ink: var(--sc-on-light); --muted: color-mix(in oklab, var(--sc-on-light) 68%, transparent); --heading-ink: var(--sc-on-light);
   --line: color-mix(in oklab, var(--sc-on-light) 14%, transparent); color: var(--ink);
 }
@@ -47,6 +48,31 @@ html:not(.scn-js) section[data-scene][data-tone="dark"][data-ground] { backgroun
 html.scn-ground section[data-scene] { --bg: var(--ground); }
 html.scn-ground section[data-scene]:is(.sc-over, [data-own-ground]), html.scn-on section[data-scene][data-scrub="leave"] + section[data-scene] { --bg: var(--sc-g, var(--ground)); }
 html.scn-ground section[data-scene][data-own-ground] { background-color: var(--sc-g); }
+
+/* ------------------------------------------------------------ practical: the kit's module on the scene's ground
+   A form, prices, questions or hours keep the section module (its padding, .wrap, panels and fields) but stand on the
+   page's ground: the scene's own data-ground, else the live ground scene.js mixes, else the page's. The ink follows
+   that ground (the tone rules above); the panels, cards and fields are a step off it (--surface, --card: the ground's
+   own colour a little deeper on a light ground; on a dark one its lightness pulled toward 0.375, so a near-black
+   ground gives a slightly lighter card and a brand colour a slightly deeper one, and the text keeps its contrast),
+   never a white slab on a cream, dark or brand-colour page. A practical scene that carries .ground-inverse or
+   .ground-brand keeps that ground and its own ink. */
+section[data-scene="practical"]:not(.ground-inverse, .ground-brand) {
+  --bg: var(--sc-g, var(--ground));
+  background-color: var(--bg); color: var(--ink);
+}
+html.scn-ground section[data-scene="practical"]:not(.ground-inverse, .ground-brand, .sc-over, [data-own-ground]) { background-color: transparent; }
+section[data-scene="practical"]:not(.ground-brand) {
+  --surface: oklch(from var(--bg) calc(l - .035) c h); --card: var(--surface);
+  --line: color-mix(in oklab, var(--ink) 14%, transparent); --line-strong: color-mix(in oklab, var(--ink) 26%, transparent);
+  --ui-matte: color-mix(in oklab, var(--bg) 90%, var(--ink));
+  --fx-bg: var(--bg); --fx-surface: var(--surface); --fx-ink: var(--ink); --fx-muted: var(--muted);
+}
+section[data-scene="practical"][data-tone="dark"]:not(.ground-brand), html[data-ground-tone="dark"] section[data-scene="practical"]:not([data-tone], .ground-brand) {
+  --surface: oklch(from var(--bg) calc(l * .88 + .045) c h);
+}
+section[data-scene="practical"] :is(input:not([type=checkbox], [type=radio], [type=range], [type=submit], [type=button]), select, textarea) { font-family: var(--font-text, inherit); color: var(--ink); }
+section[data-scene="practical"] :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
 
 /* ------------------------------------------------------------ heading roles
    One face (the page's display face), three sizes. --h-track scales the negative tracking for a face that is already
