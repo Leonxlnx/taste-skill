@@ -428,11 +428,14 @@ html.m-live [data-scroll="stack"] > [data-stack-card] { scale: calc(1 - var(--m-
 @keyframes m-marquee { to { translate: -50% 0; } }
 
 /* colour turn: the section arrives on the page's ground and turns to its own as it reaches the upper half; the
-   colours ease only from its first state on (m-turn-ready, set by motion.js), never while it is armed at load */
-:where(html.m-live [data-scroll="turn"].m-turn-ready, html.m-live [data-scroll="turn"].m-turn-ready *) {
+   colours ease only from its first state on (m-turn-ready, set by motion.js), never while it is armed at load.
+   A scene with its own ground ([data-scene][data-ground]) is the scene layer's: the turn steps aside there (motion.js
+   does not arm it; these selectors leave it alone when it was armed before scene.js came), so one owner changes the
+   section's ground and ink, with the scroll */
+:where(html.m-live [data-scroll="turn"].m-turn-ready:not([data-scene][data-ground]), html.m-live [data-scroll="turn"].m-turn-ready:not([data-scene][data-ground]) *) {
   transition: background-color 900ms var(--m-soft-ease), color 900ms var(--m-soft-ease), border-color 900ms var(--m-soft-ease);
 }
-html.m-live [data-scroll="turn"].m-turn-on:not(.is-turned) {
+html.m-live [data-scroll="turn"].m-turn-on:not(.is-turned, [data-scene][data-ground]) {
   --bg: var(--turn-bg, var(--p-bg)); --ink: var(--turn-ink, var(--p-ink)); --muted: var(--turn-muted, var(--p-muted));
   --heading-ink: var(--turn-ink, var(--p-ink)); --surface: var(--turn-surface, var(--p-surface));
   --line: color-mix(in oklab, var(--turn-ink, var(--p-ink)) 11%, transparent);

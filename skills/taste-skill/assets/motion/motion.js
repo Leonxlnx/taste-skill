@@ -945,6 +945,11 @@ function marquee(part) {
 
 function turn(part) {
   if (!live()) return;
+  // one owner a section: a scene with its own ground (data-scene + data-ground) changes colour through the scene layer,
+  // whose ground mixes with the scroll and whose ink follows that ground's tone. The turn steps aside there: its ink
+  // eased 900ms on the clock while the ground mixed with the scroll, so a heading still white stood on a lime ground
+  // (r20 Tracewell's close). motion.css holds the same line for a scene.js loaded later.
+  if (part.matches('[data-scene][data-ground]')) { part.dataset.turnOwner = 'scene'; return; }
   part.classList.add('m-turn-on');
   // the colours take their 900ms only once the section has its first state (m-turn-ready): arming it to the page's
   // ground at load started a transition on every element inside it (motion-audit-2: 45 to 113 at load)

@@ -75,7 +75,7 @@ Load `assets/motion/motion.css` after the component styles and `motion.js` as a 
 | `.m-nudge` | a text link or card link with an `.m-arrow` | The arrow moves 4px its way. A button's arrow stands. |
 | `.m-rows` | a list, table body or index | The row pointed at keeps its ink, the others drop to 45%, 250ms. |
 | `data-cursor="View"` | a picture or film frame, on a playful page only | A small label naming the action follows the pointer over the frame; the pointer stays. Touch, keyboard and reduced motion see none. |
-| `data-scroll="turn"` | a section on its own ground | It arrives on the page ground (`--turn-bg`, `--turn-ink`) and turns to its own as it reaches the upper half. |
+| `data-scroll="turn"` | a section on its own ground | It arrives on the page ground (`--turn-bg`, `--turn-ink`) and turns to its own as it reaches the upper half. On a scene with its own ground (`data-scene` with `data-ground`) the scene layer owns the colour: its ground mixes with the scroll and the ink follows it, and the turn steps aside (one owner a section). |
 | `.m-zoom` | a picture frame | The picture grows to 1.045 inside its frame on hover of its link (the frame is an `a`, sits in one, or under a `[data-hover]` parent). A picture that links nowhere stays still. |
 | `.m-line` | a text link | A line draws under it on hover. |
 | `data-hover="lift"` | a card that is no link | It lifts 4px on hover. Linked cards lift only on a page dealt `<html data-hovers="lift">`; buttons never lift. |
@@ -101,7 +101,7 @@ The library's most used moves, each as one attribute at a range a visitor sees. 
 | media scale | `data-scroll="grow" data-from="deep"` | scale .4 to 1 | the same | full size |
 | inset to full bleed (media scale) | `data-scroll="open"` | inset 18% and 22%, radius 32px, to 0; picture 1.2 to 1 | the same | the full bleed |
 | colour wipe (colour turn) | `data-scroll="wipe"` on the section | a circle from 0 to past the section's corners | the same | the section on its ground |
-| colour turn | `data-scroll="turn"` | the ground and ink cross-fade once | the same | the section on its ground |
+| colour turn | `data-scroll="turn"` (on a scene: its `data-ground`, the scene layer turns it) | the ground and ink cross-fade once | the same | the section on its ground |
 | pinned picture sequence (pin sequence) | `data-scroll="sequence"` | one screen of scroll a frame, each wiping up 100% | the frames one under the other | the frames one under the other |
 | pinned steps (pin sequence) | `data-scroll="steps"` | a sticky stage, a step a screen at most | each step with its picture | each step with its picture |
 | horizontal pan | `data-scroll="pan"` | pinned for the width of the track | touch scroll with snap | a row that scrolls by hand |
