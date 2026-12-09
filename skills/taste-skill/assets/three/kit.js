@@ -694,15 +694,33 @@ export const GLAZES = {
   tenmoku: { color: '#2a1810', pool: '#0f0805', break: '#7c4524', rough: 0.17, coat: 1, coatR: 0.03, speck: 0.1 },
   black: { color: '#1f1e1c', pool: '#0e0e0d', break: '#4f453b', rough: 0.45, coat: 0.45, coatR: 0.22, speck: 0.2 },
 };
+GLAZES.blue = { color: '#2e4c80', pool: '#15233f', break: '#93a8c6', rough: 0.2, coat: 1, coatR: 0.035, speck: 0.35 };   // a cobalt gloss
+GLAZES.rust = { color: '#8a3a1b', pool: '#47190a', break: '#c47c48', rough: 0.22, coat: 1, coatR: 0.04, speck: 0.2 };    // an iron red gloss
 GLAZES.green = GLAZES.celadon; GLAZES.tenmoku_amber = GLAZES.amber;
 export const CLAYS = {
   buff: { color: '#c6b49d', speck: '#3e291b', toast: '#b07f58', wet: '#5e5349' },
   white: { color: '#ddd4c6', speck: '#5a4636', toast: '#c49270', wet: '#8f8578' },
   red: { color: '#9c5c3e', speck: '#2e1a12', toast: '#7e3f22', wet: '#5e3a2a' },
 };
-// a glaze from a preset name, a palette token (accent, ink, bg), any CSS colour, or an object laid over a preset
+// a glaze from a preset name, a palette token (accent, ink, bg), any CSS colour, an object laid over a preset
+// ({ base: 'celadon', color: ... }), or a plan entry { name, hex } (plan.json big.glazes): a name that is a preset
+// (white, celadon, green, blue, amber, tenmoku, rust, black) keeps that glaze's character (pooling, break, gloss,
+// speckle) tinted to the hex; another name takes the character of the preset nearest the hex
+const hexDist = (a, b) => { const A = hexRgb(a), B = hexRgb(b); return Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]); };
+function tinted(z, hex) {
+  if (!/^#[0-9a-f]{6}$/i.test(hex || '') || hexDist(z.color, hex) < 0.06) return z;
+  // carry the preset's own steps (colour to pool, colour to break) over to the new colour
+  const step = (from, to) => { const A = hexRgb(from), B = hexRgb(to), H = hexRgb(hex); return rgbHex(H.map((v, i) => v * (A[i] > 0.02 ? B[i] / A[i] : 1))); };
+  return { ...z, color: hex.toLowerCase(), pool: mixHex(step(z.color, z.pool), z.pool, 0.25), break: mixHex(step(z.color, z.break), z.break, 0.45) };
+}
 export function glazeOf(g, palette = {}) {
-  if (g && typeof g === 'object') return { ...GLAZES.white, ...(g.base ? GLAZES[g.base] : null), ...g };
+  if (g && typeof g === 'object') {
+    if (g.color || g.base) return { ...GLAZES.white, ...(g.base ? GLAZES[g.base] : null), ...g };
+    const name = String(g.name || '').trim().toLowerCase(), hex = String(g.hex || '').trim().toLowerCase();
+    let z = GLAZES[name];
+    if (!z && /^#[0-9a-f]{6}$/i.test(hex)) z = ['white', 'celadon', 'blue', 'amber', 'tenmoku', 'rust', 'black'].map((k) => GLAZES[k]).sort((x, y) => hexDist(x.color, hex) - hexDist(y.color, hex))[0];
+    return tinted(z || GLAZES.white, hex);
+  }
   const k = String(g || 'white').trim().toLowerCase();
   if (GLAZES[k]) return GLAZES[k];
   const hex = palette[k] || (typeof document !== 'undefined' ? cssToHex(g, '') : /^#[0-9a-f]{6}$/i.test(k) ? k : '');

@@ -34,6 +34,10 @@ assert(/export function vessel\(ctx, opts/.test(kitSrc), 'kit.js has no vessel(c
   for (const k of ['vessel', 'vesselProfile', 'glazeOf', 'GLAZES', 'VESSEL_SHAPES']) assert(K[k], `kit.js does not export ${k}`);
   for (const g of ['white', 'celadon', 'amber', 'tenmoku', 'black']) assert(K.GLAZES[g] && K.GLAZES[g].pool && K.GLAZES[g].break, `glaze preset ${g}`);
   assert(K.glazeOf('#3d5a80').color === '#3d5a80' && K.glazeOf('#3d5a80').pool !== '#3d5a80', 'glazeOf: a colour gives no glaze of its own');
+  // the plan's entries (plan.json big.glazes): { name, hex } keeps the preset's character in the plan's colour
+  const pg = K.glazeOf({ name: 'green', hex: '#5f7f52' }), pr = K.glazeOf({ name: 'rust', hex: '#9a4020' }), pa = K.glazeOf({ name: 'ash', hex: '#c9c4b5' });
+  assert(pg.color === '#5f7f52' && pg.crackle > 0 && pg.coat === 1 && K.luminance(pg.pool) < K.luminance(pg.color) && K.luminance(pg.break) > K.luminance(pg.color), 'glazeOf({ name: green, hex }): ' + JSON.stringify(pg));
+  assert(pr.color === '#9a4020' && pr.coat === 1 && pa.color === '#c9c4b5', 'glazeOf: rust or an unknown name lost its hex');
   const ctx = { THREE, palette: { bg: '#eeeae3', ink: '#221d18', accent: '#5e7c68' } };
   const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3(), m = new THREE.Vector3();
   for (const shape of ['bowl', 'plate', 'cup', 'vase']) {
@@ -118,6 +122,20 @@ try {
   for (const s of shots) assert(s.bytes > 20000 && s.sd > 6, `the still at ${s.at} is blank or flat (${JSON.stringify(s)})`);
   assert(!errors.length, `console errors while rendering stills: ${errors.join(' | ')}`);
   console.log('ok - stills at 0, 0.3, 0.44, 0.72: ' + shots.map((s) => `${s.at} sd ${s.sd.toFixed(0)}`).join(', '));
+
+  // a plan's glaze entry pasted as it is: { name: 'green', hex } on the hero (progress 0, the first glaze)
+  const inj = (await S('Page.addScriptToEvaluateOnNewDocument', { source: `window.TASTE_THREE = { opts: { glazes: [{ name: 'green', hex: '#5f7f52' }, { name: 'white', hex: '#ece7dc' }] } };` })).identifier;
+  const gs = await open('?three=still');
+  await S('Page.removeScriptToEvaluateOnNewDocument', { identifier: inj });
+  assert(gs && gs.state === 'still', `plan glazes: no still (${JSON.stringify(gs)})`);
+  const tint = await ev(`(async () => { const h = document.querySelector('[data-three]'), url = h.__three.snapshot('image/jpeg', 0.85, 0), img = new Image(); img.src = url; await img.decode();
+    const c = document.createElement('canvas'); c.width = 160; c.height = 100; const g = c.getContext('2d'); g.drawImage(img, 0, 0, 160, 100);
+    let r = 0, gg = 0, b = 0, k = 0; const d = g.getImageData(0, 0, 160, 100).data, bg = [d[0], d[1], d[2]];
+    for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 60) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; k++; }
+    return { r: r / k, g: gg / k, b: b / k, k }; })()`);
+  assert(tint.k > 200 && tint.g > tint.r + 6 && tint.g > tint.b + 6, `plan glazes: the green glaze is not green on the hero (${JSON.stringify(tint)})`);
+  assert(!errors.length, `console errors with plan glazes: ${errors.join(' | ')}`);
+  console.log(`ok - a plan entry { name: 'green', hex } pasted into the options: a green piece on the hero (rgb ${[tint.r, tint.g, tint.b].map(Math.round).join(', ')})`);
 
   // a phone: the stack of stills, no Three.js
   const ph = await open('', 390, 844);

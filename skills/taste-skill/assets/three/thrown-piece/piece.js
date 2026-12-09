@@ -6,8 +6,9 @@
   procedural clay and glaze), kit.studioEnv('ceramic'), kit.contactShadow and the runtime's stage on pale grounds.
 
   Options (data-three-opts): shape (bowl | plate | cup | vase), points ({ body, inner } in cm, instead of a shape),
-  glazes (a list: preset names white, celadon, amber, tenmoku, black, palette tokens accent, ink, or CSS colours;
-  default ["white", "celadon", "tenmoku"]), clay (buff | white | red), fill (share of the frame's width the piece
+  glazes (a list: preset names white, celadon, green, blue, amber, tenmoku, rust, black, palette tokens accent, ink,
+  CSS colours, or the plan's entries { name, hex } as they are: a builder pastes {"shape": big.form, "glazes":
+  big.glazes}; default ["white", "celadon", "tenmoku"]), clay (buff | white | red), fill (share of the frame's width the piece
   takes, 0.47; a tall piece is held to 78% of the height), shift (-0.4..0.4
   of the width, so words have the other side), tilt (degrees the camera looks down), seed (the speckle and the
   drips), centre (true drops every shift: stills for the stack), views (the beats, below).

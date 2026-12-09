@@ -104,7 +104,9 @@ the vessel in code is the page's main picture: `data-big="thrown-piece"`, `data-
 - Markup as in `assets/three/thrown-piece/demo.html`: a track of about 700svh, one caption per beat, stills and a poster
   from `three-poster.mjs --beats <data-three-keys> --portrait 390x440 --opts '{"centre":true}'`.
 - Options: `shape` (bowl, plate, cup, vase, or `points` as a profile in cm), `glazes` (two to four: white, celadon,
-  amber, tenmoku, black, or palette colours), `clay` (buff, white, red), `shift`, `views`, `order`.
+  green, blue, amber, tenmoku, rust, black, palette colours, or the plan's `{ name, hex }` entries, each keeping its
+  preset's pooling and gloss in the plan's colour), `clay` (buff, white, red), `shift`, `views`, `order`. From the
+  plan, paste `{"shape": big.form, "glazes": big.glazes}` into `data-three-opts` as it is.
 - `order: 'finished-first'` (default): the hero is the finished piece in the first glaze, a product shot; then the
   throw as a flashback (wet clay half pulled on the bat), the raw speckled clay, the dip (the glaze climbs from the wax
   line to the rim), each other glaze, and the first glaze again, so the close calls back. `'throw-first'` starts on
