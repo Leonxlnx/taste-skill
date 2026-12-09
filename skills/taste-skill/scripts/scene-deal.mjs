@@ -43,6 +43,13 @@ const GLAZE = [
 ];
 const PRESET_GLAZES = ['white', 'celadon', 'amber', 'black'];
 const COUNT = { two: 2, three: 3, four: 4, five: 5, six: 6, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6 };
+/* the ground a glaze's beat stands on (fix-39 deal item 6; r19 Halde's builder: one line kept the piece off a ground of
+   its own glaze while glaze grounds asked for the stage in each glaze's colour, so he used a deeper tone): the same hue,
+   a deeper tone for a light glaze and a lighter one for a dark glaze (OKLCH lightness 0.2 away, chroma kept), so the glazed
+   piece stays visible on it */
+export function glazeGround(hex) {
+  try { const [L, C, h] = color.lch(hex); return color.hex(color.fromLch([L >= 0.55 ? L - 0.2 : Math.min(0.62, L + 0.22), Math.min(C, 0.12), h])); } catch { return hex; }
+}
 export function glazesOf(brief = '') {
   const b = String(brief);
   // only colour words near glaze words count (a "white van" is no glaze)
@@ -121,7 +128,7 @@ const MAKE = {
 export function bigLines(big, o = {}) {
   const out = [big.id + ' on ' + big.row + ' (' + big.why + '): ' + big.how + (big.inHero && !['product-turn', 'thrown-piece', 'screen'].includes(big.id) ? '' : '; where it is held, 4 to 8 screens with one new beat a screen, never a full screen with nothing new') + '. Mark it data-big="' + big.id + '"; it covers at least half of the 1440x900 screen where it stands and is the largest thing on the page.'];
   out.push('make: ' + MAKE[big.id]);
-  if (big.glazes) out.push('beats: ' + big.beats.join(' · ') + '; glazes ' + big.glazes.map((g) => g.name + ' ' + g.hex).join(', ') + ' (the brief\'s, else the kit\'s presets): at each glaze beat the stage\'s ground takes that glaze\'s colour edge to edge and the ink switches at the luminance midpoint; the section\'s data-ground stays the dealt token');
+  if (big.glazes) out.push('beats: ' + big.beats.join(' · ') + '; glazes ' + big.glazes.map((g) => g.name + ' ' + g.hex).join(', ') + ' (the brief\'s, else the kit\'s presets): at each glaze beat the stage\'s ground takes a deeper or lighter tone of that glaze edge to edge (' + big.glazes.map((g) => g.name + ' on ' + glazeGround(g.hex)).join(', ') + ': the same hue, so the piece stays visible on it, never the glaze\'s own colour behind the piece) and the ink switches at the luminance midpoint; the section\'s data-ground stays the dealt token');
   if (big.glazes) out.push('mount: <div class="three" data-three="thrown-piece" data-three-poster="poster.webp" data-three-opts=\'' + JSON.stringify({ shape: big.form || 'bowl', glazes: big.glazes }) + '\'></div> (the plan\'s form and glazes as they are: piece.js reads { name, hex })');
   if (THREE_OBJECTS.includes(big.id)) out.push('photographs on this page show use and setting only (a desk, a hand, a room, the workshop, the material close up): never the same kind of goods from a photo library, which would show a second, different product beside the render (references/three.md)' + (big.id === 'thrown-piece' ? '; none at all where no right one exists (a museum piece or another maker\'s bowl is not this studio)' : ''));
   if ([...THREE_OBJECTS, 'terrain-flyover'].includes(big.id)) out.push('WebGL: starts in view, pauses off screen, pixel ratio 1.5 at most, a still poster before the start, on failure and under reduced motion');
@@ -346,7 +353,7 @@ export function dealColour(o = {}) {
   const page = String(o.page || ''), pal = o.palette || {}, tags = pal.tags || [], rand = rng((o.seed ?? 1) + ':colour');
   const has = !!pal.bg, dark = has && color.isDark(pal.bg), day = DAY.test(String(o.brief || ''));
   const chroma = (c) => { try { return color.chroma(c); } catch { return 0.1; } };
-  if (o.big?.id === 'thrown-piece' && o.big.glazes?.length) return { id: 'glaze-grounds', why: 'the glazes are the colour: the thrown piece’s stage takes ' + o.big.glazes.map((g) => g.name).join(', ') + ' as its ground in turn', dark, glazes: o.big.glazes };
+  if (o.big?.id === 'thrown-piece' && o.big.glazes?.length) return { id: 'glaze-grounds', why: 'the glazes are the colour: the thrown piece’s stage takes a tone of ' + o.big.glazes.map((g) => g.name).join(', ') + ' as its ground in turn', dark, glazes: o.big.glazes };
   let w;
   if (has && (dark ? chroma(pal.bg) > 0.05 : !isPale(pal.bg))) w = { 'one-field': 1 };
   else if (dark) w = { 'dark-stage': 3, 'colour-blocks': 2, 'ink-and-paper': 1 };
@@ -438,7 +445,7 @@ export function colourLines(idea, scenes = [], o = {}) {
     'day-passes': 'the grounds move from light to dark with the story, one step a scene and never back: ' + scenes.map((s) => s.ground.replace('--p-', '')).filter((x, i, a) => x !== a[i - 1]).join(' to ') + '; a mix of two neighbouring tokens between steps is fine, pictures graded to their hour',
     'one-field': 'the whole page on the palette’s one strong colour (--p-bg), nav and footer included: no white or cream section, its shade (--p-surface) under the display lines only',
     'ink-and-paper': 'two grounds only, near-black and paper, each a whole screen (' + (idea.dark ? 'paper once: ' : 'ink: ') + (inv.join(', ') || 'the dealt scenes') + '), no grey tint between; the one accent used large once or twice (a display line, a figure, the key part of the big piece in --p-accent), never only as a small label',
-    'glaze-grounds': 'the thrown piece’s stage (' + (inv.join(', ') || 'the dealt scenes') + ', dealt --p-inv-bg) turns its whole screen to each glaze in turn: ' + (idea.glazes || []).map((g) => g.name + ' ' + g.hex).join(', ') + ', the ink switching at the luminance midpoint; the rest of the page stays on the palette’s grounds, so the glazes are the only strong colours and they belong to the goods',
+    'glaze-grounds': 'the thrown piece’s stage (' + (inv.join(', ') || 'the dealt scenes') + ', dealt --p-inv-bg) turns its whole screen to a deeper or lighter tone of each glaze in turn (the same hue, so the piece stays visible on it): ' + (idea.glazes || []).map((g) => g.name + ' ' + g.hex + ' on ' + glazeGround(g.hex)).join(', ') + ', the ink switching at the luminance midpoint; the rest of the page stays on the palette’s grounds, so the glazes are the only strong colours and they belong to the goods',
   }[idea.id];
   return [IDEA_NAME[idea.id] + ' (' + idea.why + '): ' + what + '.',
     'Every scene paints its dealt ground from the grounds line under the scenes; at least two scenes after the hero stand on a ground that is not white, cream or pale grey. A page that ends with every scene on the page ground has lost its colour idea.'];
