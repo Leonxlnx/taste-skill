@@ -1955,6 +1955,17 @@ if (cmd === 'deal') {
   line('wordmark', studyL.wordmark.split('<skill>').join(ref));
   sd.bigLines(bigPiece, { turnRow: turn.row || '', photoPage: photoOnPage, architecture: { id: architecture.pick.id, holds: !!architecture.held } }).forEach((l, i) => i ? console.log(pad + l.split('<skill>').join(ref)) : line('big', l.split('<skill>').join(ref)));
   sd.sceneLines(scenes, { display: type.display?.family, text: type.text?.family }).forEach((l, i) => i ? console.log(pad + l) : line('scenes', l));
+  // a menu, shop or price list whose brief names no price (fix-39 deal item 4, as the orchestrator turned it: prices come
+  // only from the brief, references/copy.md; r19 Osteria's menu was a pale grid of "€ –" cells): the price stays the
+  // client's to fill and the scene is still finished, its names large and the to-fill price small after each name
+  {
+    const priced = /[€$£¥]\s?\d|\d[\d.,]*\s?(?:€|euros?|eur|dollars?|usd|francs?|chf|pounds?|gbp|kr|sek|nok|dkk)\b|\b(?:chf|eur|usd|gbp)\s?\d/i.test(briefWords);
+    // (rooms are sold only by a house that lets them: a restaurant's room is its dining room)
+    const lets = /\b(?:hotel|guest ?house|inn|b&b|hostel|lodge|holiday (?:home|flat|rooms?))\b/i.test(briefWords);
+    const PRICE_ROW = new RegExp(String.raw`\b(?:menu|menus|dishes|prices?|pricing|plans?|shop|store|products?|pieces|range|rates?|tariffs?|order|wines?|courses${lets ? '|rooms?' : ''})\b`, 'i');
+    const priceRows = priced ? [] : sdRows.slice(1).filter(r => PRICE_ROW.test(r.id + ' ' + (r.family || '') + ' ' + (r.shows || ''))).map(r => r.id.split(/\s/)[0]);
+    if (priceRows.length) line('prices', 'the brief names no prices for ' + priceRows.join(', ') + ': they stay the client\'s to fill (references/copy.md: <span data-price="to-fill">€ –</span>, each listed under Client must supply), and the scene still looks finished: the dish, piece or room names large in the display or statement face, each to-fill price small after its name in the text tone; never a price column, a table of dashes or a grid of cards with a dash in each.');
+  }
   if (scenes.some(s => s.ground)) sd.groundLines(scenes, { dark: !!(palette.bg && color.isDark(palette.bg)), hex: sceneHex }).forEach(l => console.log(pad + l));
   if (bigPiece.also) {
     line('also', bigPiece.also.id + ' on ' + bigPiece.also.row + ' (' + bigPiece.also.role + ' scene): ' + bigPiece.also.how + '. Mark it data-also="' + bigPiece.also.id + '" (plan.json big.also); data-big stays on the hero\'s photograph.');
