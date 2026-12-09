@@ -571,7 +571,7 @@ export function vesselProfile(shape = 'bowl', th = 1, { points, trim = 1 } = {})
   const H = Math.max(...fin.pts.map((p) => p[1])), floor = S.inner.at(-1)[1];
   const Rl = Math.cbrt(V / ((2 / 3) * Math.PI * 0.7)), Hl = Rl * 0.7;
   const dome = [0.06, 0.25, 0.45, 0.63, 0.76, 0.86].map((f) => [Rl * Math.pow(1 - Math.pow(f, 1.8), 0.6), Hl * f]);
-  const lump = assemble([[0, 0], [Rl * 0.45, 0], [Rl * 0.9, 0], ...dome, [Rl * 0.3, Hl * 0.965]], [[Rl * 0.25, Hl * 0.962], [Rl * 0.12, Hl * 0.955], [0, Hl * 0.952]]);
+  const lump = assemble([[0, 0], [Rl * 0.45, 0], [Rl * 0.9, 0], ...dome, [Rl * 0.2, Hl * 0.975]], [[Rl * 0.17, Hl * 0.975], [Rl * 0.08, Hl * 0.972], [0, Hl * 0.97]]);
   const Ro = Rl * 0.86, Ho = Math.min(Hl * 1.15, Math.max(H * 0.5, Hl * 0.6)), w = Ro * 0.3, f = floor + 0.35, ri = Ro * 0.93 - w;
   const opened = assemble([[0, 0], [Ro * 0.5, 0], [Ro * 0.97, 0], [Ro, Ho * 0.15], [Ro * 0.99, Ho * 0.5], [Ro * 0.95, Ho * 0.85], [Ro * 0.93, Ho]],
     [[ri, Ho], [ri * 1.01, Ho * 0.6], [ri * 0.95, f + Ho * 0.22], [ri * 0.6, f + 0.04], [0, f]]);
@@ -590,6 +590,8 @@ export function vesselProfile(shape = 'bowl', th = 1, { points, trim = 1 } = {})
     const sd = fin.side[k], y = pts[k][1];
     if (sd > 0 && sd < 1) continue;
     pts[k][0] += (sd ? 1.7 : 1) * ring * throwLines(y, top, floor, sd ? 0 : trim * b);
+    // the centred lump and the opened ring carry the hands' rings, wider apart, gone once the walls are pulled
+    if (!sd) pts[k][0] += 0.03 * (1 - b) * (1 - 0.65 * a) * smooth(0.25, 1.2, y) * smooth(0, 0.6, top - y) * Math.sin((y / 0.85) * Math.PI * 2 + 1.1 * Math.sin(y * 0.8));
   }
   const cum = [0];
   for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
@@ -636,7 +638,7 @@ export function vessel(ctx, opts = {}) {
       const [sn, cs, w, h] = ring[i];
       for (let j = 0; j < n; j++) {
         const [x, y] = pts[j], up = clamp(y / Math.max(1e-3, top));
-        const rr = x * (1 + w * up * up), yy = y + h * 0.05 * smooth(0.82, 1, up);   // out of round toward the rim, rim out of level
+        const rr = x * (1 + w * up * up), yy = y + h * 0.05 * smooth(0.82, 1, up) * smooth(0.5, 1, th);   // out of round toward the rim, rim out of level
         const k = i * n + j;
         P.setXYZ(k, rr * sn * scale, yy * scale, rr * cs * scale);
         N.setXYZ(k, nrm[j * 2] * sn, nrm[j * 2 + 1], nrm[j * 2] * cs);
