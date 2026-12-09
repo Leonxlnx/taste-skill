@@ -47,7 +47,7 @@ proportions. An own idea keeps its own shape; the blocks are how it is built, no
 
 A section's form comes from its content; its place comes from the story (`story.md`). Read the h2s
 alone, in order: they should make sense as a paragraph, with no sentence added for the story (a
-section keeps 60 running words at most). A picture that comes back shows its subject
+section keeps 40 running words at most). A picture that comes back shows its subject
 in a new state; the same picture twice says nothing new. One thing travels through the page (a named
 record, a sum, a booking, a character), with the same identity and a legible change each time.
 

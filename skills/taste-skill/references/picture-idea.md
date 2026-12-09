@@ -16,8 +16,8 @@ Measured with one crawler on the strongest studied pages and on our own test pag
 
 ## The picture idea
 
-One idea a page. It fills the hero and comes back full bleed once or twice later (a page of five sections or fewer:
-once, at the close). The sections between stay flat and small. The idea is dealt among the ones that fit, by kind,
+One idea a page. It fills the hero; at most one more section shows a picture edge to edge (`data-bleed`, on the
+section the plan's scenes line names). Every other picture sits in the grid at a steady ratio (4:5, 3:2 or 16:9). The idea is dealt among the ones that fit, by kind,
 brief and what is in hand, and seeded: two similar briefs can get different ideas.
 
 | Family | What it is | Dealt when | Made with |
@@ -88,7 +88,7 @@ short.
 
 ## The scale change
 
-One place where the page jumps: a full-bleed picture, a page-wide word (type kit `edge-word`), one true figure at
+One place where the page jumps: the one picture to the edge (`data-bleed`), a page-wide word (type kit `edge-word`), one true figure at
 page scale (`figure-unit`) or a statement across the width (`statement-text`), always straight after a small text
 spread. Everywhere else the headings keep one size. The element that carries the jump takes `data-scale-jump`
 (and the type kit's class: `tt-edge`, `tt-figure`, `tt-statement`): it is the one size jump the plan deals, so the
@@ -112,13 +112,13 @@ and `scenes: [{ id, role, heading }]`).
   `practical`. The deal holds: three scenes or more after the hero are bleed, object or screen (the big piece counts),
   two practical scenes at most (forms, prices, FAQ, hours: the only place for boxed panels), no two neighbours with
   the same role.
-- **Headings have roles too:** display (8 to 14vw, one line, the line is the visual), statement (4 to 6vw, two lines
-  at most), quiet (2 to 3vw). Two display or statement headings or more after the hero.
+- **Headings have roles too:** the hero headline up to 7vw, display (5 to 7vw, one line, the line is the visual),
+  statement (3.5 to 5vw, two lines at most), quiet (2 to 3vw). Two display or statement headings or more after the hero.
 
-## Full-bleed returns
+## The one more picture to the edge
 
-The idea comes back edge to edge once or twice (the plan's `returns:`). Build each return as one of these, which the
-gate reads as a picture at the edge, never as a boxed picture in a container:
+The idea does not come back full bleed: besides the hero, at most one section carries `data-bleed` (the plan's scenes
+line names it). Build that one as one of these, which the gate reads as a picture at the edge:
 
 - a section whose direct child is the picture (`img`, `picture`, `video` or `canvas`) with class `layer`, absolute and
   edge to edge (`comp-bleed` in sections-library.md), `data-scene="bleed"` on the section;
