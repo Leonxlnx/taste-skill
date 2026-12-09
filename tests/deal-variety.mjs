@@ -201,8 +201,9 @@ for (const kind of kindsToRun) {
     // took its favourite whenever one was offered)
     assert.equal(p.patterns.heroes.length, 0, kind + '/' + i + ': hero alternatives dealt ' + JSON.stringify(p.patterns.heroes));
     assert(!/^  hero option /m.test(printed) && (printed.match(/^  hero  +/gm) || []).length === 1, kind + '/' + i + ': the PLAN prints more than one hero to build');
-    assert(p.patterns.motion.length >= 3 && p.patterns.motion.length <= 4, kind + "/" + i + " moves " + JSON.stringify(p.patterns.motion) + " big " + JSON.stringify(p.moment) + " rows " + p.rhythm.sequence);
-    assert.equal(p.patterns.motion[0].kind, 'text-split-reveal');
+    // (clean-1 item 1: beside the held stage at most one move, never the studied heading move; was three or four)
+    assert(p.patterns.motion.length <= 1, kind + "/" + i + " moves " + JSON.stringify(p.patterns.motion) + " big " + JSON.stringify(p.moment) + " rows " + p.rhythm.sequence);
+    assert(!p.patterns.motion.some(m => m.kind === 'text-split-reveal'), kind + '/' + i + ': the studied heading move is no longer dealt');
     for (const s of p.patterns.sections) assert(printed.includes(s.id + ' on ' + s.row + ': '), 'the PLAN does not print ' + s.id);
     for (const m of p.patterns.motion) assert(printed.includes(m.id + ' (' + m.kind + ') on '));
     assert(p.moments.every(id => eligible.some(m => m.id === id)));

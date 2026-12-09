@@ -195,8 +195,9 @@ try {
         const m = /photographs at most on this page[^:]*: (.*?)\. Fewer/.exec(out); if (m && m[1] !== 'the hero') for (const id of m[1].split(', ')) assert(p.scenes.some((s) => s.id === id), name + ': the photos line names ' + id + ', which is no scene'); }
       else assert(!['kalkwand', 'halde', 'osteria'].includes(name), name + ': a page with photographs without the photos lines');
       // fix-37 item 2: the pairing with how each face is used, and the heading roles name the display face and their sizes
-      assert(/^  type use +\S.*every display heading \(8 to 14vw.*every statement heading \(5\.5 to 7vw/m.test(out) && p.typeUse, name + ': the plan prints the type use line');
-      assert(/headings: D display \(\.h-display\) 8 to 14vw on one line in \S.* S statement \(\.h-statement\) 5\.5 to 7vw in \S/.test(out), name + ': the heading roles name the display face and their sizes');
+      // (clean-1 item 1: calm sizes, the statement 3.5 to 5vw, the hero up to 7vw, no giant display words)
+      assert(/^  type use +\S.*the hero headline \(up to 7vw\), every statement heading \(3\.5 to 5vw/m.test(out) && p.typeUse, name + ': the plan prints the type use line');
+      assert(/headings: D display \(\.h-display\) 5 to 7vw on one line in \S.* S statement \(\.h-statement\) 3\.5 to 5vw in \S/.test(out), name + ': the heading roles name the display face and their sizes');
       assert(!/ mono | Mono /.test(p.typeUse) || /code only/.test(p.typeUse), name + ': a mono outside code: ' + p.typeUse);
       assert(/Built as dealt: its data-ar-track/.test(out), name + ': the architecture line says built as dealt');
       rows.push(name + ' ' + seed.slice(-1) + ': ' + p.hero + ' / ' + p.picture.id + ' / ' + p.architecture + ' / big ' + p.big.id + ' on ' + p.big.row + ' / ' + p.scenes.map((s) => s.role + ':' + s.heading[0]).join(' '));
@@ -232,7 +233,8 @@ console.log('scene-deal: all checks passed');
   const hall = sd.typeEvents([{ id: '#top', role: 'bleed' }, { id: '#pasta', role: 'quiet' }, { id: '#hall', role: 'bleed' }], { id: 'photo-bleed', row: '#top' }, { brief: 'Website for Saal 4, a 300-seat concert hall in Basel.', name: 'Saal 4', page: 'place', turnRow: '#hall', rows: roomRows });
   if (hall.moments[0]?.word !== '300') throw new Error('the seats go on the hall: ' + JSON.stringify(hall));
   const lines = sd.typeEventLines(ev).join('\n');
-  if (!/173 to 317px at 1440/.test(lines) || !/79 to 101px at 1440/.test(lines)) throw new Error('type event lines: ' + lines);
+  // (clean-1 item 1: the calm range and no display moment line, whatever typeEvents finds)
+  if (/173 to 317px at 1440/.test(lines) || !/50 to 72px at 1440/.test(lines)) throw new Error('type event lines: ' + lines);
   const hal = sd.typeEvents([{ id: '#top', role: 'object' }, { id: '#making', role: 'object' }, { id: '#close', role: 'quiet' }], { id: 'thrown-piece', row: '#top', glazes: [{ name: 'celadon', hex: '#9fb39a' }] }, { brief: 'stoneware', page: 'product', turnRow: '#making' });
   if (hal.moments[0]?.word !== 'celadon') throw new Error('a thrown piece names its first glaze: ' + JSON.stringify(hal));
   console.log('ok - type events: the count and the place the brief names at 12 to 22vw on the peak and a display scene, never a practical one; a thrown piece names its glaze');

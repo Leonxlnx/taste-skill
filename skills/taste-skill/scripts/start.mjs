@@ -1799,12 +1799,9 @@ if (cmd === 'deal') {
   const pictureCount = Math.max(0, ...String(opt('has', '') || '').split(',').map(a => a.trim()).map(a => +(/^(?:pictures|photos):(\d+)$/.exec(a) || [])[1] || 0));
   const bigPiece = sd.dealBig({ page, seed, heroId: hero.id, brandOk: (() => { try { return !!palette.accent && color.chroma(palette.accent) >= 0.1 && color.lab(palette.accent)[0] < 0.75; } catch { return false; } })(), brief: briefWords, physical, photoPage: photoOnPage, photoRich: photoOnPage && (photosSupplied(briefWords) || handmadePhotos), typeBrand: pi.typeBrand(briefWords), art: assets.has('art'),
     picture: pictureDeal.pick, heroRow: sdRows[0]?.id || 'hero', turnRow: turn.row && turn.row !== sdRows[0]?.id ? turn.row : '', afterHero: sdRows[1]?.id || '', architecture: { id: architecture.pick.id, holds: !!architecture.held }, returns: pictureDeal.returns });
-  // the relief of the place with its route on a place brief (fix-39 deal item 1): never the hero (picture-idea.mjs
-  // placeBrief), dealt as the arrival or route scene (a row after the hero that says how to get there), else as the back
-  // half's second change; plan.json big.also { id, row, how, role }
-  const routeOk = pi.placeBrief(page, briefWords) && pi.terrainFits({ page, brief: briefWords }) && bigPiece.id !== 'terrain-flyover' && !assets.has('art');
-  const ROUTE_ROW = /\b(?:arriv\w*|route|routes|getting here|get there|get here|how to (?:get|reach|find)|directions|journey|the way (?:up|here|there)|by (?:train|car|road|bus|ferry)|train|valley road|trail|trails|stages?|itinerary|map)\b/i;
-  const routeAt = routeOk ? sdRows.findIndex((r, i) => i > 0 && i < sdRows.length - 1 && r.id !== bigPiece.row && ROUTE_ROW.test(r.id + ' ' + (r.family || '') + ' ' + (r.shows || '') + ' ' + (rows[i] || ''))) : -1;
+  // (clean-1 item 1: no second "also" 3D piece beside the big piece; the terrain relief on a place brief is gone, so no
+  // route scene is dealt for it)
+  const routeAt = -1;
   const scenes = sd.dealScenes(sdRows, bigPiece, { page, physical, picture: pictureDeal.pick, routeRow: routeAt > 0 ? sdRows[routeAt].id : '', heroSplit: /split|halves|diptych|beside|flank/.test(hero.id), heroQuiet: /quiet|small|compact/.test(String(heroScale || '')), returns: pictureDeal.returns, turnRow: turn.row || '', seed,
     // (the section plan's last row is the close: a dealt close layout without a picture slot makes it a quiet scene)
     closePlain: rows.length > 0 && !!close && close !== 'close-form' && !closeTaken && !closeHasPicture(close, PART_DECK) });
@@ -1819,16 +1816,6 @@ if (cmd === 'deal') {
   // ("four glazes", "three rooms"), else a held architecture's three or four states
   const stageBeats = bigPiece.glazes?.length || (() => { const m = /\b(two|three|four|five|six|[2-6])\s+(?:glazes|colou?rs|rooms|courses|steps|dishes|seasons|chapters|routes|walls|models|parts|stages)\b/i.exec(briefWords); return m ? ({ two: 2, three: 3, four: 4, five: 5, six: 6 }[m[1].toLowerCase()] || +m[1]) : 0; })() || (architecture.held ? 4 : 0);
   const storyBack = sd.backHalf(scenes, sdRows, bigPiece, { page, brief: briefWords });
-  if (routeOk) {
-    const ROUTE_HOW = 'the three kit\'s terrain-flyover piece: the relief of the valley and the way in, the camera riding the route (the road, the rail, the pass, the trail the brief names) to the house while the stops on it are named in HTML beside it; a scene after the hero, never the first screen (the hero is the photograph of the place)';
-    if (routeAt > 0) bigPiece.also = { id: 'terrain-flyover', row: sdRows[routeAt].id, how: ROUTE_HOW, role: scenes[routeAt].role };
-    // (no row says how to get there: the back half's second change, where it is only a smaller held beat of the picture)
-    else if (storyBack.second && /^a smaller held beat/.test(storyBack.second.how)) {
-      const at = scenes.findIndex(s => s.id === storyBack.second.row);
-      bigPiece.also = { id: 'terrain-flyover', row: storyBack.second.row, how: ROUTE_HOW.replace('a scene after the hero', 'the back half\'s second change'), role: scenes[at]?.role || 'bleed' };
-      storyBack.second = { row: storyBack.second.row, how: 'the relief of the place (the also line): the camera rides the route to the house as the line is read' };
-    }
-  }
   // library patterns stand only where a module belongs (fix-36 item 1; r17 Fieldnote, Kalkwand, Osteria: a pattern on a
   // bleed, display or split row brought the small h2 in .wrap over boxed content back into the scene): on the practical
   // rows, and on a quiet row when the pattern is a small spread (scene-deal.mjs patternFits). Every other row is built
@@ -1868,13 +1855,19 @@ if (cmd === 'deal') {
     // (then the scenes where one thing owns the screen and can change with the scroll: a bleed, an object, a screen)
     const owning = scenes.filter((s, i) => i > 0 && ['bleed', 'object', 'screen'].includes(s.role)).map(s => s.id).filter(id => !changing.includes(id));
     const what = (id) => { const r = sdRows.find(x => x.id === id); const t = String(r?.shows || '').trim(); return t && !/^nothing\.?$/i.test(t) ? ' (' + t.split(/\s+/).slice(0, 8).join(' ') + ')' : ''; };
+    // fewer dealt pieces (clean-1 item 1; owner on r20: busy pages, motion only where it tells the story): beside the held
+    // stage at most one move, on the row where the story turns when the held stage stands elsewhere, and none when the held
+    // stage carries the turn itself; the studied heading move is no longer dealt (the headings line keeps the page's one
+    // heading reveal)
+    const held = big?.row ? rowOf(big.row) : '';
+    const storyRow = rowOf(turn.row) || rowOf(signatureRow);
+    const storyHeld = !storyRow || storyRow === held;
     const used = new Set(), kept = [];
     for (const m of library.motion) {
-      if (m.kind === 'text-split-reveal') { kept.push(m); continue; }
-      if (kept.filter(x => x.kind !== 'text-split-reveal').length >= 2) continue;
+      if (m.kind === 'text-split-reveal') continue;
+      if (kept.length >= 1 || storyHeld) continue;
       // (a kit scene's row takes no move, it carries its own; a pin never stands on a held row: no two pinned stages)
-      const held = big?.row ? rowOf(big.row) : '';
-      const pool = (m.kind === 'colour-turn' ? turns : [...changing, ...owning]).filter(r => !(r === held && (big?.kind === 'scene' || /pin/.test(m.kind))));
+      const pool = (m.kind === 'colour-turn' ? turns : [...changing, ...owning]).filter(r => r === storyRow && !(r === held && (big?.kind === 'scene' || /pin/.test(m.kind))));
       const was = rowOf(m.on);
       const row = (pool.includes(was) && !used.has(was) ? was : pool.find(r => !used.has(r))) || '';
       if (!row) continue;
@@ -1909,7 +1902,9 @@ if (cmd === 'deal') {
       : ['software', 'tech', 'finance'].includes(fit) || TECH.has(page) || (hue !== null && hue > 180 && hue < 290) ? 'cool' : 'neutral';
     return { id, ...G[id] };
   })();
-  const typeEv = sd.typeEvents(scenes, { ...bigPiece, ...storyBack }, { brief: briefWords, name: clientName, page, turnRow: turn.row || '', signature: signatureRow, rows: sdRows });
+  // no type events (clean-1 item 1, the gate's type-event FAIL goes too): headings in a calm range, no display moments
+  // at 12 to 22vw; plan.json keeps the key with no moments (scene-deal.mjs typeEvents stays for a later opt-in)
+  const typeEv = { statement: [3.5, 5], hero: 7, moments: [] };
   const plan = {
     architecture: architecture.pick.id,
     ...(photoGrade ? { grade: photoGrade } : {}), typeEvents: typeEv,
@@ -1940,7 +1935,7 @@ if (cmd === 'deal') {
   const awayLine = earlier ? (hero.id === earlier.hero && (form || null) === earlier.heroForm ? 'the hero is the same (the only one this material takes)' : 'hero ' + hero.id + (form ? ' (' + form + ')' : '')) + ', big moment ' + (big?.id || 'none') + (big?.id && big.id === earlier.big ? ' (the only one that fits)' : '') : '';
   if (earlier?.otherPage) line('earlier', 'this folder held the plan of ' + earlier.at.slice(0, 16).replace('T', ' ') + ' (seed ' + earlier.seed + ')' + (earlier.built ? ', built (the gate ran on it)' : '') + ': hero ' + earlier.hero + (earlier.heroForm ? ' (' + earlier.heroForm + ')' : '') + ', signature ' + (earlier.signature ? '"' + earlier.signature.slice(0, 100) + '"' : 'not recorded') + ', big moment ' + (earlier.big || 'none') + '. This deal stays away from them: ' + awayLine + '; write a signature of its own.');
   else if (earlier) line('redeal', 'this replaces this build\'s own plan of ' + earlier.at.slice(0, 16).replace('T', ' ') + ' (seed ' + earlier.seed + '): hero ' + earlier.hero + (earlier.heroForm ? ' (' + earlier.heroForm + ')' : '') + ' and big moment ' + (earlier.big || 'none') + ' sit out, now ' + awayLine + '. The signature is your idea and stays: keep the Signature line in copy.md, on its section, and fit this deal around it.');
-  line('rhythm', rhythm.id + ' (one of the kind\'s ' + rhythm.of + ' orders, dealt): ' + rhythm.usualSections + ' ± 2 sections when supported: ' + rhythm.sequence.map((family,i) => family + ' (' + rhythm.widths[i] + ')').join(' → '));
+  line('rhythm', rhythm.id + ' (one of the kind\'s ' + rhythm.of + ' orders, dealt): ' + rhythm.usualSections + ' sections (five to seven and the close; fewer when the content is thin' + (sections > 8 ? '; this plan has ' + sections + ': merge or cut rows to eight at most' : '') + '): ' + rhythm.sequence.map((family,i) => family + ' (' + rhythm.widths[i] + ')').join(' → '));
   line('widths', rhythm.rules + (physical ? ' Set data-physical on html. Draw the object with illustrate or use the picture ladder. Give it five of twelve columns or more and 420px height. At 1440px start copy within 200px below navigation when the hero is shorter than the viewport.' : ''));
   if (rows.length) line('mapped', rhythm.mapped.map(({subject,family,width}) => subject + ' (' + family + ', ' + width + ')').join(' → '));
 
@@ -2022,10 +2017,6 @@ if (cmd === 'deal') {
     if (priceRows.length) line('prices', 'the brief names no prices for ' + priceRows.join(', ') + ': they stay the client\'s to fill (references/copy.md: <span data-price="to-fill">€ –</span>, each listed under Client must supply), and the scene still looks finished: the dish, piece or room names large in the display or statement face, each to-fill price small after its name in the text tone; never a price column, a table of dashes or a grid of cards with a dash in each.');
   }
   if (scenes.some(s => s.ground)) sd.groundLines(scenes, { dark: !!(palette.bg && color.isDark(palette.bg)), hex: sceneHex }).forEach(l => console.log(pad + l));
-  if (bigPiece.also) {
-    line('also', bigPiece.also.id + ' on ' + bigPiece.also.row + ' (' + bigPiece.also.role + ' scene): ' + bigPiece.also.how + '. Mark it data-also="' + bigPiece.also.id + '" (plan.json big.also); data-big stays on the hero\'s photograph.');
-    console.log(pad + 'make: the three kit\'s terrain-flyover piece (' + ref + '/references/three.md), pinned at most 200svh, its words in HTML; WebGL: starts in view, pauses off screen, pixel ratio 1.5 at most, a still poster before the start, on failure and under reduced motion; three.module.min.js and kit.js load only when the scene nears the view');
-  }
   if (storyBack.second) line('second', storyBack.second.row + ': ' + storyBack.second.how + '. The back half changes once more after the big piece, at the scene\'s full scale and on its dealt ground (plan.json big.second); small type on a flat panel there is the page dropping off.');
   if (storyBack.callback) line('close back', storyBack.callback.row + ' ' + storyBack.callback.how + ' (plan.json big.callback).');
   // where the booking bar stands, dealt per page (deal.mjs BOOK_PLACES); the gate's book-match holds the page to it

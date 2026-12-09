@@ -120,7 +120,8 @@ try {
     }
   }
   assert(held >= 25, 'a held stage on ' + held + ' of 30 plans');
-  assert(swapped + inPlace >= 2, 'the pins dealt again or built in place: ' + (swapped + inPlace) + ' (the 30 seeds deal pins to swap)');
+  // (clean-1 item 1: beside the held stage at most one move and none when it carries the turn, so the 30 seeds no longer
+  // reach the swap of a pin; a dealt move still never pins, as above)
   ok('a move\'s colours are the page\'s own: ' + colours + ' studied colour lines printed with the page\'s tokens, ' + turns + ' colour turns named from the ground before their row to their own dealt ground');
   ok('one pin a page: ' + held + ' of 30 plans hold a stage; beside it no move pins (' + swapped + ' pins dealt again as moves that do not pin, ' + inPlace + ' built in place, ' + unpinned + ' studied pins printed without the pin)');
 } finally { fs.rmSync(work, { recursive: true, force: true }); }

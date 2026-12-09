@@ -3,27 +3,28 @@ import './lib/help.mjs';   // first: --help prints the comment at the top and ex
 // and kept off this folder's last ones (2.5.4 deal-2: one order a kind put the wide product view second on five kinds of
 // six, so every page of a kind ran the same sections in the same order). Every order opens with the hero and ends on the
 // close; the wide subject stands in the middle of most, where the big moment goes (library.mjs bigOrder).
+// Five to seven sections and the close (clean-1 item 1; owner on r20: not too much information): no order runs longer.
 const routes = {
   physical: {
-    a: 'hero object-in-use annotated-plate specifications box-contents compatibility comparison price-and-delivery closing-action',
-    b: 'hero annotated-plate specifications object-in-use single-quote comparison price-and-delivery faq closing-action',
-    c: 'hero box-contents object-in-use compatibility annotated-plate specifications price-and-delivery single-quote closing-action',
+    a: 'hero object-in-use annotated-plate specifications comparison price-and-delivery closing-action',
+    b: 'hero annotated-plate specifications object-in-use single-quote price-and-delivery closing-action',
+    c: 'hero box-contents object-in-use annotated-plate specifications price-and-delivery closing-action',
   },
   software: {
-    a: 'hero wide-product-view logo-wall feature-grid split comparison single-quote pricing closing-action',
-    b: 'hero logo-wall steps wide-product-view single-quote feature-grid pricing faq closing-action',
-    c: 'hero feature-grid split figures wide-product-view integration-grid single-quote pricing closing-action',
-    d: 'hero editorial-statement steps wide-product-view comparison security pricing faq closing-action',
+    a: 'hero wide-product-view logo-wall feature-grid single-quote pricing closing-action',
+    b: 'hero logo-wall steps wide-product-view feature-grid pricing closing-action',
+    c: 'hero feature-grid split wide-product-view integration-grid pricing closing-action',
+    d: 'hero editorial-statement steps wide-product-view security pricing closing-action',
   },
   tech: {
-    a: 'hero evidence wide-product-view code-panel feature-grid integration-grid comparison pricing closing-action',
-    b: 'hero feature-grid code-panel evidence wide-product-view integration-grid single-quote pricing closing-action',
-    c: 'hero editorial-statement steps code-panel wide-product-view comparison security pricing closing-action',
+    a: 'hero evidence wide-product-view code-panel integration-grid pricing closing-action',
+    b: 'hero feature-grid code-panel wide-product-view single-quote pricing closing-action',
+    c: 'hero editorial-statement steps code-panel wide-product-view pricing closing-action',
   },
   product: {
-    a: 'hero figures wide-product-view annotated-plate steps comparison case-studies inventory closing-action',
-    b: 'hero inventory annotated-plate single-quote wide-product-view steps figures faq closing-action',
-    c: 'hero editorial-statement object-in-use steps wide-product-view case-studies comparison inventory closing-action',
+    a: 'hero figures wide-product-view annotated-plate steps inventory closing-action',
+    b: 'hero inventory annotated-plate wide-product-view steps faq closing-action',
+    c: 'hero editorial-statement object-in-use wide-product-view case-studies inventory closing-action',
   },
   gaming: {
     a: 'hero wide-product-view editorial-statement photo-gallery product-shelf closing-action',
@@ -81,7 +82,7 @@ export function dealRhythm(kind, rows = [], shows = [], deal = {}) {
     id,
     of: orders.length,
     usualSections: sequence.length,
-    range: [sequence.length - 2, sequence.length + 2],
+    range: [6, 8],
     sequence,
     widths: sequence.map(rhythmWidth),
     families,

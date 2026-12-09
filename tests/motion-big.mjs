@@ -90,7 +90,8 @@ const { dealBig, MOVE_ATTRS } = await lib('library.mjs');
     const lines = out.split('\n');
     for (const [i, l] of lines.entries()) if (/^  move \d/.test(l)) { const kind = (l.match(/\(([\w-]+)\) on /) || [])[1]; assert.ok(!MOVE_ATTRS[kind] || /^\s+build: .*data-(scroll|reveal)=/.test(lines[i + 1]), 'no build line under: ' + l); }
     assert.ok(!/build every reveal and move/.test(out), 'the timing line still overrides dealt moves');
-    assert.match(out, /^  timing       reveals take the kit timing .* A dealt move keeps its own range/m);
+    // (clean-1 item 1: a page may deal no move; the move half of the timing line stands only beside a dealt move)
+    if (/^  move \d/m.test(out)) assert.match(out, /^  timing       reveals take the kit timing .* A dealt move keeps its own range/m);
   }
   ok('the deal: every kind gets a type scene on its own claim, or a kit section that holds its stage, when no scene fits its material, a scene marked big: false is never dealt, the plan names the big moment and the attribute of every move');
 }

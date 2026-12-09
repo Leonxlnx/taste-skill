@@ -16,7 +16,7 @@
   marks it data-big="<id>".
 
   The scene roles (data-scene on each section): bleed, display, object, screen, split, quiet, practical. Heading roles:
-  display (8 to 14vw, one line), statement (5.5 to 7vw), quiet (caption size); half the headings at most are quiet. Dealt so that at least three scenes after the hero are bleed, object or
+  display (5 to 7vw, one line), statement (3.5 to 5vw), quiet (caption size); half the headings at most are quiet. Dealt so that at least three scenes after the hero are bleed, object or
   screen (the big piece counts), at least two headings after the hero are display or statement (three to six
   statements a page), one or two scenes are quiet, at most two are practical and those near the end, a display line
   stands one to three times on a place, a studio or a game, and no two neighbours share a role.
@@ -327,7 +327,7 @@ export function sceneFacts(scenes, big = {}) {
 
 /* type as an event (fix-40 deal item 7; the r19 critic: "no big type: one modest heading size on every screen"; the
    round's sheets: Halde never above 4.5vw, the peak study's statements 5.2 to 6.7vw and a frame-filling word or figure
-   once or twice a page). Statements of composed scenes at 5.5 to 7vw, two lines at most; one or two display moments where
+   once or twice a page). (Not dealt since clean-1: plan.json typeEvents has no moments.) Statements were 5.5 to 7vw; one or two display moments where
    the story peaks: one word, name or figure at 12 to 22vw set into the scene's picture or ground, the figure the story
    turns on. Returns { statement: [5.5, 7], moments: [{ row, word, why }] } (plan.json typeEvents) */
 const NOT_PLACE = /^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|The|Our|We|OpenTelemetry)$/;
@@ -394,8 +394,8 @@ export function typeEvents(scenes = [], big = {}, o = {}) {
 }
 export function typeEventLines(ev = {}, o = {}) {
   const px = (vw) => Math.round(vw * 14.4);
-  const out = ['statements of the composed scenes at 5.5 to 7vw (' + px(5.5) + ' to ' + px(7) + 'px at 1440), two lines at most; the hero headline at its template\'s largest size the hero size line allows, or the name or one noun alone at display size when the lead carries the offer; quiet and practical scenes keep small headings'];
-  for (const m of ev.moments || []) out.push('display moment on ' + m.row + ': "' + m.word + '" (' + m.why + ') at 12 to 22vw (' + px(12) + ' to ' + px(22) + 'px at 1440), one line, set into the scene\'s picture or ground (over its calm part, in the ground colour\'s ink), the largest type on its screen; one word or figure, never a sentence');
+  // (clean-1 item 1: calm type, no giant display words; the owner on r20 wants clean pages, the pictures carry the scale)
+  const out = ['section headings in the statement role at 3.5 to 5vw (' + px(3.5) + ' to ' + px(5) + 'px at 1440), two lines at most; the hero headline up to 7vw (' + px(7) + 'px) at the size its hero size line allows; quiet and practical scenes keep small headings. No display moments: no word or figure set at page width'];
   return out;
 }
 
@@ -598,7 +598,7 @@ export function photoLines(scenes = [], o = {}) {
   const out = ['subject words for every search: ' + (subj.join(', ') || 'the goods and the place the brief names') + (three ? ' (beside the 3D piece: its use and setting only, the desk, the hand, the room, never the goods)' : '') + '. Each query holds at least one of them; a frame whose own title or tags name another subject is not taken, however good it looks.'];
   out.push(o.client ? 'the client’s own photographs stand in: ' + (where.join(', ') || 'the hero') + '; a library frame only where they leave a gap, of the same subject and graded to them.'
     : max + ' photographs at most on this page (the brief gives none of the client’s own)' + takes + ', one a scene: ' + (where.join(', ') || 'the hero') + '. Fewer is fine.' + inHand);
-  out.push('A wrong-subject stand-in is worse than no photograph: a scene whose photograph cannot be found for its own subject is built as a display line or a colour scene on its dealt ground (data-scene="display", the line at 8 to 14vw), and the missing photograph is listed under Client must supply.');
+  out.push('A wrong-subject stand-in is worse than no photograph: a scene whose photograph cannot be found for its own subject is built as a display line or a colour scene on its dealt ground (data-scene="display", the line at 5 to 7vw), and the missing photograph is listed under Client must supply.');
   return out;
 }
 
@@ -607,9 +607,9 @@ export function typeUse(o = {}) {
   const d = o.display || 'the display face', t = o.text || d, one = d === t;
   const short = (one ? d + ' for everything, large and tight in the display and statement roles' : d + ' display / ' + t + ' text') + (o.mono ? ' / ' + o.mono + ' code only' : '');
   return { short, lines: [
-    d + (o.cls ? ' (' + o.cls + (o.weight ? ', ' + o.weight : '') + ')' : '') + ': every display heading (8 to 14vw, one line, leading 0.9 to 1), every statement heading (5.5 to 7vw, two lines at most, leading 1 to 1.08), the wordmark and the large figures. It is on the page at scale at least three times after the hero, never once in the hero only.',
+    d + (o.cls ? ' (' + o.cls + (o.weight ? ', ' + o.weight : '') + ')' : '') + ': the hero headline (up to 7vw), every statement heading (3.5 to 5vw, two lines at most, leading 1.05 to 1.15), a display line (5 to 7vw, one line), the wordmark and the large figures.',
     (one ? t + ' again, at reading sizes' : t) + ': leads, body, quiet headings, captions, fields, buttons, the nav.' + (o.mono ? ' ' + o.mono + ': code, commands and data in a product view, never a label or a heading.' : ' No mono on this page.')
-      + (one ? ' One family carries both: the character comes from the jump in size, so nothing sits between 2.5vw and 4.5vw; when the name set at 12vw reads as a default face, take the next pairing.' : ''),
+      + (one ? ' One family carries both: the headings take the display weight and tracking, the text its regular weight.' : ''),
     // (fix-38 item 6; r18: labels and body "too small to read" on every page; the gate's readable-size WARN measures it)
     'sizes at 1440: body and leads 17px or more (a lead 19 to 22px), labels, captions, table text, fields and the nav 13px or more; on a phone body 16px or more. Small text is set in the text face at its regular weight, never light grey on a tint.',
   ] };
@@ -622,7 +622,7 @@ export function sceneLines(scenes, o = {}) {
   const out = [
     scenes.map((s) => s.id + ' ' + s.role + '/' + H[s.heading]).join(' · '),
     'data-scene="<role>" on each section. bleed: a picture, film, 3D or screen edge to edge · display: one page-wide line of type is the visual · object: the product or one thing large, alone · screen: the app’s own view at full size · split: picture and words share the screen, the picture to the edge · quiet: a small text spread, the pause · practical: a form, prices, FAQ, hours (the only place boxed panels belong)',
-    'headings: D display (.h-display) 8 to 14vw on one line' + face + ' · S statement (.h-statement) 5.5 to 7vw' + face + ', two lines at most, where a chapter turns · q quiet (.h-quiet) caption size, under 2.5vw' + small + ': the picture is the big thing there. ' + quiet + ' of ' + scenes.length + ' headings are quiet (half at most); a heading dealt D or S is never set back to a section-heading size (40 to 56px at 1440 is neither role). One dominant thing a scene, a quiet scene under 25 words; the scale changes hard from scene to scene.',
+    'headings: D display (.h-display) 5 to 7vw on one line' + face + ' · S statement (.h-statement) 3.5 to 5vw' + face + ', two lines at most · q quiet (.h-quiet) caption size, under 2.5vw' + small + ': the picture is the big thing there. ' + quiet + ' of ' + scenes.length + ' headings are quiet (half at most). One dominant thing a scene, a quiet scene under 25 words.',
   ];
   out.push('captions: words on a photograph (a bleed or split scene, the photo-bleed hero and its returns, each hour of day-journey, each step of pinned-chapter or sideways-chapter): a type-only caption, class sc-caption, over the picture\'s own dark area or a soft scrim from its edge, or beside the picture on the page ground; never a filled panel, card or box over a photograph (no background, border or radius on the words).');
   if (prac.length) out.push('practical (' + prac.map((s) => s.id + (s.ground ? ' on ' + s.ground : '')).join(', ') + '): a scene like the others, on its dealt ground (the page’s or the colour idea’s), never a white or pale panel laid on a cream, coloured or dark page. The heading in the statement role' + face + '; the form or the prices at the scene’s scale: fields set straight on the ground in the page’s type (a rule under each or a tint of the ground, the label in the text face, inputs 18px or more), prices as large figures in a row or a plain list, one button. ' + (prac.length > 1 ? 'The two practical rows stand near the end of the page; ' : 'It stands near the end of the page; ') + 'prices, hours or a short form earlier on the page are set as plain lines inside a split or a quiet scene, never a third panel.');

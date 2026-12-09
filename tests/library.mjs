@@ -206,7 +206,7 @@ const p = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill/plan.json'), '
 { const roleOf = Object.fromEntries((p.scenes || []).map((s) => [s.id, s.role])), fits = (r, f) => r === 'practical' || (r === 'quiet' && /^(?:statement|editorial-statement|quote|testimonial|figures|faq|menu-offer|pricing|hours|logos|logo-row)$/.test(f));
   for (const s of p.patterns.sections) assert.ok((p.moment?.kind === 'kit' && p.moment.row === s.row) || fits(roleOf[s.row], s.form), 'pattern ' + s.id + ' on the ' + roleOf[s.row] + ' row ' + s.row);
   assert.ok(/^  no pattern +.*no library pattern/m.test(plan.stdout), 'the PLAN names the rows built from the scene layer'); }
-assert.ok(p.patterns && p.patterns.sections.length <= 6 && p.patterns.heroes.length === 0 && p.patterns.motion.length >= 3, 'plan.json patterns: ' + JSON.stringify(p.patterns));
+assert.ok(p.patterns && p.patterns.sections.length <= 6 && p.patterns.heroes.length === 0 && p.patterns.motion.length <= 1, 'plan.json patterns (clean-1: one move at most): ' + JSON.stringify(p.patterns));
 assert.ok(p.patterns.sections.every(s => ['Bakes', 'Room', 'Baker', 'Week', 'Visit'].includes(s.row)), 'a pattern off the content rows: ' + JSON.stringify(p.patterns.sections));
 const out = plan.stdout.slice(plan.stdout.indexOf('==== PLAN'));
 for (const s of p.patterns.sections) assert.ok(out.includes(s.id + ' on ' + s.row + ': '), 'the PLAN does not print ' + s.id);
