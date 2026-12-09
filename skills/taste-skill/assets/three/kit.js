@@ -197,6 +197,7 @@ const METALS = ['metal', 'steel', 'aluminium', 'aluminum', 'chrome', 'brushed'];
 export function studioEnv(ctx, { preset = METALS.includes(String((ctx.opts && ctx.opts.material) || '').toLowerCase()) ? 'metal' : 'page', ground = ctx.palette.bg, warmth = 0.15, key = 1, contrast = 1 } = {}) {
   const { THREE, renderer } = ctx;
   if (preset === 'metal') return metalStudio(ctx, { dark: isDark(ground), warmth, key, contrast });
+  if (preset === 'ceramic') return metalStudio(ctx, { dark: isDark(ground), warmth, key, contrast, ground });
   const room = new THREE.Scene();
   const wall = new THREE.Color(ground).multiplyScalar(isDark(ground) ? 0.9 : 0.42);
   const box = new THREE.Mesh(new THREE.BoxGeometry(20, 12, 20), new THREE.MeshBasicMaterial({ color: wall, side: THREE.BackSide }));
@@ -217,7 +218,10 @@ export function studioEnv(ctx, { preset = METALS.includes(String((ctx.opts && ct
   return tex;
 }
 
-function metalStudio(ctx, { dark, warmth, key, contrast }) {
+// preset 'ceramic' (kit-38): the same softboxes with falloff (a glaze is a mirror under a coat: an even rectangle in
+// it reads as CG), but walls and floor of the page's ground at studio level, so a white glaze stays white and a dark
+// one shows the room's colour at its edges; one black flag on the right for a dark edge on a pale glaze.
+function metalStudio(ctx, { dark, warmth, key, contrast, ground = null }) {
   const { THREE, renderer } = ctx;
   const room = new THREE.Scene();
   const made = [];
@@ -236,7 +240,8 @@ function metalStudio(ctx, { dark, warmth, key, contrast }) {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(...rgb), map, side: THREE.DoubleSide }));
     m.position.set(...pos); m.lookAt(0, 0.6, 0); room.add(m);
   };
-  const wall = dark ? [0.035, 0.034, 0.032] : [0.3, 0.3, 0.31];
+  const gc = ground ? new THREE.Color(mixHex(ground, '#9a958d', 0.5)) : null;
+  const wall = gc ? [gc.r * 0.55, gc.g * 0.55, gc.b * 0.55] : dark ? [0.035, 0.034, 0.032] : [0.3, 0.3, 0.31];
   room.add(new THREE.Mesh(new THREE.BoxGeometry(24, 14, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color(...wall), side: THREE.BackSide })));
   const k = 5.4 * key * contrast, w = warmth;
   mk(8, 7, [k, k * (1 - 0.1 * w), k * (1 - 0.26 * w)], [-7.5, 4.5, 5], soft);      // key box, upper left front, warm
@@ -244,8 +249,9 @@ function metalStudio(ctx, { dark, warmth, key, contrast }) {
   mk(12, 5, dark ? [0.5, 0.5, 0.52] : [0.95, 0.95, 0.97], [2, 1.2, 11], soft);     // low front fill
   mk(1.5, 10, [6.4 * contrast, 6.6 * contrast, 7 * contrast], [9.5, 2, -3.5], strip); // rim strip, right back, cool
   mk(3, 8, [1.5, 1.5, 1.6], [-9, 1, -6], strip);                                   // kicker, back left
-  mk(18, 18, dark ? [0.1, 0.075, 0.055] : [0.13, 0.11, 0.095], [0, -6.5, 0]);      // dark warm floor
-  if (!dark) { mk(2.4, 10, [0.012, 0.012, 0.012], [-4.2, 1, 9.5]); mk(2.4, 10, [0.012, 0.012, 0.012], [6.5, 1, 7.5]); }   // black flags
+  mk(18, 18, gc ? [gc.r * 0.3, gc.g * 0.27, gc.b * 0.24] : dark ? [0.1, 0.075, 0.055] : [0.13, 0.11, 0.095], [0, -6.5, 0]);      // dark warm floor
+  if (gc) mk(3, 10, [0.015, 0.015, 0.015], [7, 1.5, 6.5]);
+  else if (!dark) { mk(2.4, 10, [0.012, 0.012, 0.012], [-4.2, 1, 9.5]); mk(2.4, 10, [0.012, 0.012, 0.012], [6.5, 1, 7.5]); }   // black flags
   const pm = new THREE.PMREMGenerator(renderer);
   const tex = pm.fromScene(room, 0.02).texture;
   pm.dispose();
@@ -634,24 +640,199 @@ export function vessel(ctx, opts = {}) {
     state.throw = th;
   }
   fill(clamp(opts.throw ?? 1));
-  const material = opts.material || new THREE.MeshPhysicalMaterial({ color: '#b9a58c', roughness: 0.85, metalness: 0 });
+  const fin = vesselProfile(shape, 1, opts);
+  const S = opts.points && opts.points.body ? opts.points : VESSEL_SHAPES[shape] || VESSEL_SHAPES.bowl;
+  const dims = { scale, rim: fin.height, floor: fin.floor, rimR: S.inner[0][0], dip: opts.dipAt ?? fin.dip };
+  const glazed = vesselMaterial(ctx, { ...opts, dims });
+  const material = opts.material || glazed.material;
   const mesh = new THREE.Mesh(geometry, material);
+  mesh.onBeforeRender = () => glazed.update(mesh);
   const group = new THREE.Group();
   group.add(mesh);
-  const fin = vesselProfile(shape, 1, opts);
   const api = {
-    group, mesh, geometry, material, scale, shape,
+    group, mesh, geometry, material, scale, shape, uniforms: glazed.uniforms,
     height: fin.height * scale, radius: Math.max(...fin.pts.map((p) => p[0])) * scale,
-    foot: Math.max(...fin.pts.filter((p) => p[1] < 0.15).map((p) => p[0]), 0) * scale, rimY: fin.height * scale, floorY: fin.floor * scale, dipY: fin.dip * scale,
+    foot: Math.max(...fin.pts.filter((p) => p[1] < 0.15).map((p) => p[0]), 0) * scale, rimY: fin.height * scale, floorY: fin.floor * scale, dipY: dims.dip * scale,
     profile: () => prof,
+    // state: throw 0..1 (the form), dip 0..1 (the glaze rises from the wax line to the rim, then floods the inside),
+    // glaze (a preset name, a colour, or { color, pool, break, ... }), next and mix 0..1 (a second glaze rising over
+    // the first, the same way: a change of glaze between beats), wet 0..1 (wet clay on the wheel), sun (world
+    // direction to the key light, for the shadow the rim casts inside)
     set(s = {}) {
       if (s.throw != null && Math.abs(s.throw - state.throw) > 1e-4) fill(clamp(s.throw));
-      api.onSet?.(s, state);
+      glazed.set(s);
       return api;
     },
     dispose() { geometry.dispose(); material.dispose?.(); },
   };
+  api.set({ dip: opts.dip ?? 1, glaze: opts.glaze || 'white', wet: opts.wet ?? 0 });
   return api;
+}
+
+// Glazes, as sRGB colours: color (an even coat), pool (where it lies thick: the well, the foot of a run, the edge of
+// the dip), break (where it thins: the rim, the ridges of the throwing lines), rough (the glass's own roughness under
+// the coat), coat (clearcoat amount: 1 gloss, 0.4 satin), coatR (its roughness), speck (how much of the clay's iron
+// speckle shows through, 0..1).
+export const GLAZES = {
+  white: { color: '#ece6da', pool: '#dfdad0', break: '#c39b72', rough: 0.34, coat: 1, coatR: 0.07, speck: 0.95 },
+  celadon: { color: '#a9c2a3', pool: '#5d8d77', break: '#d5dbc6', rough: 0.2, coat: 1, coatR: 0.035, speck: 0.45 },
+  amber: { color: '#a5621d', pool: '#55290b', break: '#dcab5e', rough: 0.2, coat: 1, coatR: 0.04, speck: 0.3 },
+  tenmoku: { color: '#2a1911', pool: '#100906', break: '#8a4a20', rough: 0.17, coat: 1, coatR: 0.03, speck: 0.1 },
+  black: { color: '#1f1e1c', pool: '#0e0e0d', break: '#4f453b', rough: 0.45, coat: 0.45, coatR: 0.22, speck: 0.2 },
+};
+GLAZES.green = GLAZES.celadon; GLAZES.tenmoku_amber = GLAZES.amber;
+export const CLAYS = {
+  buff: { color: '#cbb193', speck: '#3e291b', toast: '#b5774a', wet: '#7a6756' },
+  white: { color: '#ddd4c6', speck: '#5a4636', toast: '#c49270', wet: '#8f8578' },
+  red: { color: '#9c5c3e', speck: '#2e1a12', toast: '#7e3f22', wet: '#5e3a2a' },
+};
+// a glaze from a preset name, a palette token (accent, ink, bg), any CSS colour, or an object laid over a preset
+export function glazeOf(g, palette = {}) {
+  if (g && typeof g === 'object') return { ...GLAZES.white, ...(g.base ? GLAZES[g.base] : null), ...g };
+  const k = String(g || 'white').trim().toLowerCase();
+  if (GLAZES[k]) return GLAZES[k];
+  const hex = palette[k] || (typeof document !== 'undefined' ? cssToHex(g, '') : /^#[0-9a-f]{6}$/i.test(k) ? k : '');
+  if (!hex) return GLAZES.white;
+  const light = luminance(hex) > 0.3;
+  return { color: hex, pool: mixHex(hex, '#000000', light ? 0.3 : 0.5), break: light ? mixHex(hex, '#b98a5e', 0.5) : mixHex(hex, '#ffffff', 0.3), rough: 0.24, coat: 1, coatR: 0.05, speck: light ? 0.8 : 0.3 };
+}
+
+// The vessel's surface, all procedural (no image files): MeshPhysicalMaterial with its colour, roughness, clearcoat
+// and a small bump written per pixel. Raw stoneware: matte, warm, iron speckle, toasted where the glaze stops. Glaze:
+// thickness from the form (pools in the well and at the dip edge, runs thicker down the wall, breaks thin on the
+// rim and the throwing lines), the colour moving between break, color and pool with it, speckle showing through,
+// gloss over it (clearcoat) with a faint orange peel. The well is darker the deeper it is (ambient occlusion from
+// the opening's size) and the rim shadows the inside from the key light (sun), worked out from the form, so no
+// shadow maps are needed.
+function vesselMaterial(ctx, { dims, clay = 'buff', seed = 7 }) {
+  const { THREE } = ctx;
+  const C = (h) => new THREE.Color(h);
+  const cl = CLAYS[clay] || CLAYS.buff;
+  const u = {
+    uInv: { value: 1 / dims.scale }, uRim: { value: dims.rim }, uFloor: { value: dims.floor }, uRimR: { value: dims.rimR }, uDipY: { value: dims.dip },
+    uOut: { value: 99 }, uIn: { value: 99 }, uOutB: { value: -9 }, uInB: { value: -9 }, uWet: { value: 0 }, uSeed: { value: (seed % 97) * 1.37 },
+    uSun: { value: new THREE.Vector3(-0.5, 0.75, 0.45).normalize() }, uSunObj: { value: new THREE.Vector3(0, 1, 0) },
+    uClay: { value: C(cl.color) }, uClaySpeck: { value: C(cl.speck) }, uToast: { value: C(cl.toast) }, uWetClay: { value: C(cl.wet) },
+  };
+  for (const s of ['A', 'B']) {
+    u['uC' + s] = { value: C('#ffffff') }; u['uP' + s] = { value: C('#ffffff') }; u['uK' + s] = { value: C('#ffffff') };
+    u['uG' + s] = { value: new THREE.Vector4(0.3, 1, 0.05, 1) };   // rough, coat, coatR, speck
+  }
+  const m = new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.5, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1, specularIntensity: 1, ior: 1.5 });
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, u);
+    sh.vertexShader = 'attribute vec3 vprof;\nvarying vec3 vProf;\nvarying vec3 vObj;\nuniform float uInv;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vProf = vprof; vObj = position * uInv;');
+    const U = Object.keys(u).map((k) => `uniform ${u[k].value.isColor ? 'vec3' : u[k].value.isVector3 ? 'vec3' : u[k].value.isVector4 ? 'vec4' : 'float'} ${k};`).join('\n');
+    sh.fragmentShader = `varying vec3 vProf;\nvarying vec3 vObj;\n${U}
+float vh13(vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+vec3 vh33(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.xxy + p.yxx) * p.zyx); }
+float vn3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(vh13(i), vh13(i + vec3(1,0,0)), f.x), mix(vh13(i + vec3(0,1,0)), vh13(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(vh13(i + vec3(0,0,1)), vh13(i + vec3(1,0,1)), f.x), mix(vh13(i + vec3(0,1,1)), vh13(i + vec3(1,1,1)), f.x), f.y), f.z); }
+float vfbm(vec3 p) { return 0.5 * vn3(p) + 0.3 * vn3(p * 2.03 + 7.1) + 0.2 * vn3(p * 4.1 + 3.3); }
+// iron speckle: one jittered spot per cell, some cells empty; x the spot, y its halo in a glaze
+vec2 vspeck(vec3 p, float dens, float size) {
+  vec3 c = floor(p), h = vh33(c + uSeed);
+  if (vh13(c + 17.0 + uSeed) > dens) return vec2(0.0);
+  float d = length(fract(p) - (0.3 + 0.4 * h)), r = size * (0.35 + 0.65 * h.z * h.z);
+  return vec2(1.0 - smoothstep(r * 0.55, r, d), 1.0 - smoothstep(r, r * 2.6, d));
+}
+vec3 vPerturb(vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float faceDirection) {
+  vec3 vSigmaX = normalize(dFdx(surf_pos.xyz)); vec3 vSigmaY = normalize(dFdy(surf_pos.xyz)); vec3 vN = surf_norm;
+  vec3 R1 = cross(vSigmaY, vN); vec3 R2 = cross(vN, vSigmaX); float fDet = dot(vSigmaX, R1) * faceDirection;
+  vec3 vGrad = sign(fDet) * (dHdxy.x * R1 + dHdxy.y * R2); return normalize(abs(fDet) * surf_norm - vGrad);
+}
+` + sh.fragmentShader
+      .replace('#include <color_fragment>', `#include <color_fragment>
+  float side = vProf.x, sRim = vProf.y, yP = vProf.z;
+  bool inner = side > 0.5;
+  float ang = atan(vObj.x, vObj.z);
+  // the wax line, a little uneven, and drips of glaze hanging below it
+  float line = uDipY + 0.09 * (vn3(vec3(ang * 3.0, 0.0, uSeed)) - 0.5);
+  float drip = 0.0;
+  for (int i = 0; i < 7; i++) { float fi = float(i) + uSeed; float a = vh13(vec3(fi, 3.1, 7.7)) * 6.2832 - 3.1416;
+    float dd = atan(sin(ang - a), cos(ang - a)); float w = 0.025 + 0.035 * vh13(vec3(fi, 9.0, 1.0));
+    drip = max(drip, (0.25 + 0.7 * vh13(vec3(fi, 5.0, 2.0))) * exp(-dd * dd / (w * w))); }
+  float edgeNoise = 0.07 * (vn3(vec3(ang * 9.0, yP * 0.3, 2.0)) - 0.5);
+  // coverage by the first glaze (A) and the next (B): outside between the wax line and the rising level, inside up
+  // from the floor of the well once the level has gone over the rim
+  float lowA = line - drip * step(uRim + 1.0, uOut);
+  float covA = inner ? 1.0 - smoothstep(uIn - 0.04, uIn + 0.04, yP + edgeNoise)
+                     : smoothstep(lowA - 0.03, lowA + 0.03, yP) * (1.0 - smoothstep(uOut - 0.04, uOut + 0.04, yP + edgeNoise));
+  float covB = inner ? 1.0 - smoothstep(uInB - 0.04, uInB + 0.04, yP + edgeNoise) : 1.0 - smoothstep(uOutB - 0.04, uOutB + 0.04, yP + edgeNoise);
+  covB *= covA;
+  // thickness: 1 an even coat; pools in the well and at the lower edge, runs thicker down the wall, thin on the rim
+  // crest and on the ridges of the throwing lines
+  float ridge = sin((yP / 1.25) * 6.2832 + 0.7 * sin(yP * 0.6)) * (inner ? -1.0 : 1.0);
+  float ridgeFade = smoothstep(uFloor * 0.9 + 0.3, uFloor + 1.4, yP) * smoothstep(0.0, 0.9, uRim - yP);
+  float t = 1.0 + 0.22 * (vfbm(vObj * 0.9 + uSeed) - 0.5);
+  t += inner ? 0.95 * (1.0 - smoothstep(uFloor, uFloor + 0.42 * (uRim - uFloor), yP)) : 0.0;
+  t += inner ? 0.0 : 0.75 * exp(-max(0.0, yP - lowA) / 0.22) + 0.28 * (1.0 - clamp((yP - uDipY) / max(0.5, uRim - uDipY), 0.0, 1.0));
+  t -= 0.45 * ridge * ridgeFade;
+  t *= mix(0.18, 1.0, smoothstep(0.02, 0.5, sRim));
+  // the glaze colour of each layer
+  vec3 gA = mix(uKA, uCA, smoothstep(0.18, 0.85, t)); gA = mix(gA, uPA, smoothstep(1.05, 1.75, t));
+  vec3 gB = mix(uKB, uCB, smoothstep(0.18, 0.85, t)); gB = mix(gB, uPB, smoothstep(1.05, 1.75, t));
+  vec3 glz = mix(gA, gB, covB);
+  vec4 gp = mix(uGA, uGB, covB);
+  // the clay: warm, a little uneven, the iron speckle, toasted near the glaze edge and on the foot (flashing)
+  vec3 q = vObj;
+  vec2 sp1 = vspeck(q * 5.2, 0.42, 0.2), sp2 = vspeck(q.zxy * 1.9 + 11.0, 0.3, 0.2), sp3 = vspeck(q.yzx * 11.0 + 4.0, 0.35, 0.22);
+  float spk = max(max(sp1.x, sp2.x), sp3.x * 0.7), halo = max(sp1.y, sp2.y);
+  vec3 clay = uClay * (0.93 + 0.14 * vfbm(q * 2.3 + 5.0));
+  float toast = inner ? 0.0 : (exp(-max(0.0, lowA - yP) / 0.5) * 0.55 + (1.0 - smoothstep(0.0, 0.9, yP)) * 0.35) * step(yP, lowA + 0.05);
+  clay = mix(clay, uToast, toast * (0.6 + 0.4 * vfbm(q * 1.7)));
+  clay = mix(clay, uClaySpeck, spk * 0.85);
+  clay = mix(clay, uWetClay * (0.9 + 0.2 * vfbm(q * vec3(1.0, 6.0, 1.0))), uWet);
+  // speckle through the glaze: the spot, and a soft halo where the iron bled into it; less where the glaze is thick
+  float sv = gp.w * (1.0 - 0.6 * smoothstep(1.0, 1.7, t)) * (1.0 - uWet);
+  glz = mix(glz, glz * mix(vec3(1.0), uToast / max(uClay, vec3(0.01)), 0.55), halo * sv * 0.35);
+  glz = mix(glz, mix(uClaySpeck, uToast, 0.25), spk * sv * 0.9);
+  float cov = covA * (1.0 - uWet);
+  diffuseColor.rgb = mix(clay, glz, cov);
+  float gRough = mix(mix(0.86 + 0.08 * vfbm(q * 4.0), 0.36, uWet), gp.x, cov);
+  float gCoat = max(gp.y * cov, 0.5 * uWet);
+  float gCoatR = mix(0.3, gp.z * (0.85 + 0.4 * vfbm(q * 3.0 + 2.0)), cov);
+  // bump: the clay's grit, the glaze's faint orange peel, the speckle sitting a hair proud of the raw clay
+  float gH = mix(0.0045 * vn3(q * 26.0) + 0.0025 * vn3(q * 60.0) + 0.002 * spk, 0.0012 * vn3(q * 3.5 + 1.0), cov) * (1.0 - 0.8 * uWet);
+  // light: the opening's size against the depth below the rim darkens the well; the foot and the underside see the floor
+  float depth = max(0.0, uRim - yP);
+  float gAO = inner ? mix(0.42, 1.0, uRimR * uRimR / (uRimR * uRimR + 1.4 * depth * depth)) : mix(0.55, 1.0, smoothstep(0.0, 1.6, yP));
+  float gSun = 1.0;
+  if (inner) { float tt = depth / max(uSunObj.y, 0.02); vec2 qq = vObj.xz + uSunObj.xz * tt; gSun = (1.0 - smoothstep(uRimR * 0.95, uRimR * 1.02, length(qq))) * step(0.0, uSunObj.y); }`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n  roughnessFactor = gRough;')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n  normal = vPerturb(-vViewPosition, normal, vec2(dFdx(gH), dFdy(gH)) * 60.0, faceDirection);')
+      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  material.clearcoat = gCoat; material.clearcoatRoughness = clamp(gCoatR, 0.0525, 1.0);')
+      .replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace('getDirectionalLightInfo( directionalLight, directLight );', 'getDirectionalLightInfo( directionalLight, directLight );\n\t\tdirectLight.color *= gSun;'))
+      .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n  reflectedLight.indirectDiffuse *= gAO; reflectedLight.indirectSpecular *= mix(1.0, gAO, 0.75); clearcoatSpecularIndirect *= mix(1.0, gAO, 0.75);');
+  };
+  m.customProgramCacheKey = () => 'vessel-38';
+  const setGlaze = (s, g) => {
+    const z = glazeOf(g, ctx.palette);
+    u['uC' + s].value.set(z.color); u['uP' + s].value.set(z.pool); u['uK' + s].value.set(z.break);
+    u['uG' + s].value.set(z.rough, z.coat, z.coatR, z.speck);
+  };
+  const lv = { dip: 1, mix: 0 };
+  // a level 0..1 runs up the outside from the wax line to over the rim, then floods the inside from its floor
+  const level = (v) => {
+    const a = dims.rim - dims.dip + 0.4, b = dims.rim - dims.floor + 0.4, L = clamp(v) * (a + b);
+    return v >= 1 ? [99, 99] : [dims.dip + Math.min(L, a), dims.floor + Math.max(0, L - a) - 0.05];
+  };
+  const w = new THREE.Vector3(), mi = new THREE.Matrix4();
+  return {
+    material: m, uniforms: u,
+    set(s) {
+      if (s.glaze != null) setGlaze('A', s.glaze);
+      if (s.next != null) setGlaze('B', s.next);
+      else if (s.glaze != null && lv.mix === 0) setGlaze('B', s.glaze);
+      if (s.dip != null) { lv.dip = s.dip; const [o, i] = level(s.dip); u.uOut.value = o; u.uIn.value = i; }
+      if (s.mix != null) { lv.mix = s.mix; const [o, i] = s.mix <= 0 ? [-9, -9] : level(s.mix); u.uOutB.value = o; u.uInB.value = i; }
+      if (s.wet != null) u.uWet.value = clamp(s.wet);
+      if (s.sun) u.uSun.value.copy(s.sun).normalize();
+    },
+    // the key light's direction in the vessel's own space, each frame (the vessel turns under the light)
+    update(mesh) { mi.copy(mesh.matrixWorld).invert(); w.copy(u.uSun.value).transformDirection(mi); u.uSunObj.value.copy(w); },
+  };
 }
 
 /* ------------------------------------------------------------------ mounting */
@@ -872,7 +1053,7 @@ export function mount(el, piece, options = {}) {
         THREE, el, canvas, renderer, scene: new THREE.Scene(), camera: null,
         opts: readOpts(el, piece.params), palette: readPalette(el), seed, rand: rng(seed),
         p: 0, raw: 0, t: 0, still: stillOnly, w: 1, h: 1,
-        kit: { keyed, studioEnv, stageTexture, stageColours, brushed, footOcclusion, lathe, sweep, contactShadow, labelTexture, placeLabels, pageFont, noise2, rng, mixHex, isDark, clamp, lerp, smooth, ease },
+        kit: { keyed, studioEnv, stageTexture, stageColours, brushed, footOcclusion, lathe, sweep, vessel, vesselProfile, glazeOf, GLAZES, contactShadow, labelTexture, placeLabels, pageFont, noise2, rng, mixHex, isDark, clamp, lerp, smooth, ease },
       };
       if (stillOnly) st.hold(piece.posterAt ?? 0.35); else st.tick();
       ctx.raw = st.raw; ctx.p = st.p;
