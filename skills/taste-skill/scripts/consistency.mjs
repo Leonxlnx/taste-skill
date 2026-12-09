@@ -8091,9 +8091,14 @@ function lib(itemContext) {
   // a bracket holding a stand-in noun ("[Editor name]", "[Company]"); a bracket set round real words is a design device
   const PH_WORD = /\b(name|names|company|client|customer|brand|date|price|city|town|address|e-?mail|phone|logo|photo|image|picture|title|link|url|number|amount|quote|author|role|product|location|headline|copy|tagline|insert|placeholder|tbd|tbc|here)\b/i;
   const PH_TEXT = /\blorem ipsum\b|\bto be (replaced|confirmed|added|written|announced)\b|\b(your|client'?s?) (name|company|logo|photo|text|quote) here\b|\bplaceholder\b|\bBeispiel\p{L}*|\bMuster(stra(ss|ß)e|name|stadt)\b/iu;
-  const PH_CAPS = /\bTODO\b|\bTBD\b|\bX{3,}\b|\{\{[^}\n]{1,40}\}\}/;
+  const PH_CAPS = /\bTODO\b|\bTBD\b|\bX{2,}\b|\{\{[^}\n]{1,40}\}\}/;
+  // (fix-39 item 5, r19 Osteria's menu: "€ –" for every price) a currency sign with a dash and no figure, or alone in
+  // its cell; lorem; a {name} in single braces; a number of zeros (000-000)
+  const PH_MONEY = /[€$£¥₹]\s*[–—-]+(?!\s*\d)|^\s*[€$£¥₹]\s*$/u;
+  const PH_MORE = /\blorem\b|\{[a-z][a-z_ ]{1,30}\}|(?<![\d-])0{3}[-.\s]0{3,4}(?![\d-])/i;
   function placeholderIn(t) {
     for (const m of t.matchAll(/\[([^\]\n]{2,48})\]/g)) { const x = m[1].trim(); if (/\p{L}/u.test(x) && PH_WORD.test(x)) return m[0]; }
+    { const a = t.match(PH_MONEY) || t.match(PH_MORE); if (a) return a[0].trim(); }
     const prose = /\b(preview|draft|demo|sample form|not sent)\b/i.test(t) ? t.replace(/\bplaceholder\b/gi,'') : t;
     const a = prose.match(PH_TEXT) || t.match(PH_CAPS); return a ? a[0] : null;
   }
@@ -9929,7 +9934,7 @@ const FIX = {
   'copy-headings': 'give this heading a distinct opening that names its subject',
   'copy-buttons': 'label buttons with a verb and what the visitor gets ("Book a room", "Start free trial")',
   'copy-actions': 'few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close',
-  placeholder: 'write the real words: take the name or figure from the brief, or remove the claim; no bracketed placeholder ships',
+  placeholder: 'write the real words: take the name or figure from the brief (a price the brief does not give: a plausible one for its price level and trade), or remove the claim; no bracketed placeholder, dash for a price, TBD or lorem ships',
   'sample-label': 'label example data once a page, one small "Example" in the first working window, and use the brief for public claims',
   caption: 'no line under a picture: never how it was made, what it shows, what is missing or what will follow (credits: one footer line)',
   'effect-repeat': 'one effect id in two sections at most: deal another effect for the rest',
