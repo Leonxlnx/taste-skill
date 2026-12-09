@@ -1,0 +1,251 @@
+<!doctype html>
+<!-- The scene layer's pattern sheet (references/scene.md): one short page for a fictional wood-oven bakery, seven
+     scenes, one per role, every helper once. The kit's sheets and runtimes first, then scene.css and scene.js.
+     Only the <style> block below is the page's own: its palette, its faces and the few numbers of its scenes.
+     Photographs: assets/photos (CC0), stand-ins for the client's own. System faces only, so the file opens offline;
+     a real page sets --font-display to its dealt face. -->
+<html lang="en" data-type="place" data-radius="soft" data-buttons="pill" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Askild: bread from a wood fire in Bergen</title>
+<meta name="description" content="A demo of the scene layer: seven composed scenes for a wood-oven bakery.">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="scene.css">
+<style>
+:root {
+  --night: #16110d; --ember: #a63d1b; --flour: #efe9df; --crust: #e2d8c8;
+  --p-bg: var(--flour); --p-surface: #e6dece; --p-ink: #1d1611; --p-muted: #5b4f45;
+  --p-accent: #b8431d; --p-accent-ink: #fff; --p-action: #b8431d; --p-action-ink: #fff;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-text: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --display-weight: 400; --h-track: .55;
+  --ground: var(--night);
+  --grade: saturate(.86) contrast(1.05) sepia(.08);          /* one grade for every photograph */
+}
+.sc-media img, .order img { filter: var(--grade); }
+.top { position: absolute; inset: 0 0 auto 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 26px var(--sc-gut) 60px; color: var(--sc-on-dark); background: linear-gradient(rgb(12 10 9 / .6), rgb(12 10 9 / 0)); }
+.top__name { font: 400 28px/1 var(--font-display); letter-spacing: -.01em; }
+.top nav { display: flex; gap: 30px; font-size: 16px; }
+.top nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+/* 1 bleed: the oven's mouth opens to the whole screen */
+section.oven .sc-media { --o-l: 55vw; --o-r: 7vw; --o-t: 17vh; --o-b: 0vh; --o-round-top: 40vw; --o-origin: 76% 70%; --o-end: .62; }
+section.oven .sc-words { max-width: 46vw; }
+section.oven .h-statement { --h-size: clamp(44px, 6.2vw, 120px); }
+.oven__in { position: relative; z-index: 2; margin: 0; padding: 0 var(--sc-gut) 56px; color: var(--sc-on-dark); }
+html:not(.scn-on) section.oven .sc-stage { grid-template-rows: 1fr auto; }
+html:not(.scn-on) section.oven .sc-words { padding-bottom: 20px; max-width: none; }
+html.scn-on section.oven .sc-media { --scrim: clamp(0, (var(--p) - .6) / .2, 1); }
+html.scn-on section.oven .sc-words { align-self: center; padding-block: 0; }
+html.scn-on .oven__in { position: absolute; left: 0; bottom: 5vh; --at: .64; }
+
+/* 2 quiet: the sentence fills in */
+section.night { --quiet: 64rem; }
+section.night .h-quiet { --h-size: clamp(28px, 3.3vw, 58px); max-width: none; }
+
+/* 3 display: the line crosses the screen */
+section.grain .h-display { --h-size: 21vw; --h-size-s: 13.4vw; }
+section.grain .h-quiet { padding-inline: var(--sc-gut); margin-top: 3vw; }   /* clear of the line's descenders */
+@media (max-width: 767px) { section.grain .h-display { padding-inline: var(--sc-gut); } }
+
+/* 4 object: the loaf, larger than the screen, turning a little as it arrives */
+section.loaf { overflow: clip; }
+section.loaf .sc-media { --obj: min(100vh, 62vw); position: absolute; right: -6vw; top: 9vh; aspect-ratio: 1; border-radius: 50%; overflow: clip; --focus: 58% 46%; }
+section.loaf .sc-media > img { height: 100%; object-fit: cover; transform-origin: 57% 47%; transform: scale(1.36) rotate(calc((1 - var(--p)) * -16deg)); }
+@media (min-width: 768px) { section.loaf .sc-words { top: 50%; translate: 0 -50%; max-width: 30vw; } }
+section.loaf .sc-note { --x: var(--sc-gut); }
+.loaf__facts { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: clamp(16px, 1.25vw, 21px); }
+@media (max-width: 767px) {
+  section.loaf .sc-media { --obj-s: 128vw; position: relative; right: auto; top: auto; margin: -72px 0 0 12vw; }
+}
+
+/* 5 split: slides over the loaf */
+section.shelf { --split: 1.25fr; --sc-g: var(--crust); }
+section.shelf .sc-media { --focus: 30% 50%; }
+
+/* 6 screen: the order view, a working one */
+section.order-scene .sc-media { background: #fffdf9; color: #1d1611; --ink: #1d1611; --muted: #6a5d52; --line: #e9e1d4; }
+.order { display: grid; grid-template-columns: 220px minmax(0, 1fr) 320px; min-height: 620px; font-size: 16px; }
+.order > * { padding: 28px; }
+.order__days { display: grid; align-content: start; gap: 4px; background: #f7f2ea; }
+.order__days b { font: 400 24px/1 var(--font-display); margin-bottom: 22px; }
+.order__days button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; padding: 12px 14px; border-radius: 10px; color: var(--muted); }
+.order__days button[aria-pressed="true"] { background: #fffdf9; color: var(--ink); box-shadow: 0 1px 2px rgb(60 40 20 / .12); }
+.order__days button:focus-visible, .order__row button:focus-visible { outline: 2px solid var(--p-action); outline-offset: 2px; }
+.order__list { display: grid; align-content: start; }
+.order__row { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto auto; gap: 20px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.order__row:last-child { border-bottom: 0; }
+.order__row img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; }
+.order__row h3 { font: 400 22px/1.15 var(--font-display); margin: 0 0 3px; }
+.order__row p { margin: 0; color: var(--muted); font-size: 15px; }
+.order__price { font-variant-numeric: tabular-nums; }
+.order__step { display: grid; grid-template-columns: 36px 28px 36px; align-items: center; text-align: center; font-variant-numeric: tabular-nums; }
+.order__step button { all: unset; box-sizing: border-box; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; background: #f3ede3; font-size: 20px; line-height: 36px; }
+.order__step button:hover { background: #e9e0d2; }
+.order__sum { display: grid; align-content: start; gap: 18px; border-left: 1px solid var(--line); }
+.order__sum h3 { font: 400 24px/1 var(--font-display); margin: 0; }
+.order__sum ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; min-height: 96px; color: var(--muted); }
+.order__sum li { display: flex; justify-content: space-between; gap: 12px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.order__total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 16px; border-top: 1px solid var(--line); }
+.order__total b { font: 400 30px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.order__sum .btn { width: 100%; justify-content: center; }
+.order__sum small { color: var(--muted); font-size: 14px; }
+@media (max-width: 1023px) { .order { grid-template-columns: 180px minmax(0, 1fr); } .order__sum { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); } }
+@media (max-width: 767px) {
+  .order { grid-template-columns: minmax(0, 1fr); min-height: 0; } .order > * { padding: 20px 16px; }
+  .order__days { grid-template-columns: repeat(3, 1fr); } .order__days b { grid-column: 1 / -1; margin-bottom: 10px; }
+  .order__days button { flex-direction: column; gap: 2px; padding: 10px; }
+  .order__row { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; } .order__row img { width: 56px; height: 56px; }
+  .order__price { grid-column: 2; grid-row: 2; } .order__step { grid-row: 1 / span 2; grid-column: 3; }
+  .order__row h3 { font-size: 19px; }
+}
+
+/* 7 practical: the module as the kit has it */
+.find__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-gap); }
+.find__grid > div { background: #f7f2ea; border-radius: var(--r-lg); padding: 28px; display: grid; gap: 14px; align-content: start; }
+.find__grid h3 { margin: 0; }
+@media (max-width: 767px) { .find__grid { grid-template-columns: minmax(0, 1fr); } }
+
+.foot { background: var(--night); color: var(--sc-on-dark); padding: 12vh var(--sc-gut) 28px; overflow: clip; display: grid; gap: 4vh; }
+.foot__name { font: 400 27vw/.8 var(--font-display); letter-spacing: -.04em; margin: 0 0 0 -.04em; color: #2c221b; }
+.foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 14px; color: color-mix(in oklab, var(--sc-on-dark) 70%, transparent); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#bread">Skip to content</a>
+<header class="top">
+  <a class="top__name" href="#top">Askild</a>
+  <nav aria-label="Main"><a href="#bread">Bread</a><a href="#order">Order</a><a href="#find">Find us</a></nav>
+</header>
+<main id="top">
+
+  <!-- 1 bleed, pinned: .sc-open (an arch that opens), .sc-rise, .sc-out, .sc-at -->
+  <section class="oven" data-scene="bleed" data-big="photo-bleed" data-scrub="pin" data-pin="1.6" data-ground="--night" data-tone="dark" aria-labelledby="hero-h">
+    <div class="sc-stage">
+      <figure class="sc-media sc-open"><img src="../photos/img/m62096179-1800.webp" width="1800" height="1200" alt="Flames and glowing embers across the floor of a brick oven" fetchpriority="high"></figure>
+      <div class="sc-words sc-out">
+        <h1 class="h-statement sc-rise" id="hero-h"><span>Bread from</span><span>a wood fire</span></h1>
+        <p class="sc-caption">Six kinds of sourdough, baked every night in a brick oven on Strandgaten.</p>
+        <a class="btn btn--primary" href="#order">Order for tomorrow</a>
+      </div>
+      <p class="oven__in h-quiet sc-at">The fire is lit at two. By four the bricks hold 280 degrees.</p>
+    </div>
+  </section>
+
+  <!-- 2 quiet: .sc-fill -->
+  <section class="night" data-scene="quiet" data-ground="--night" aria-label="The night's work">
+    <div class="sc-words">
+      <p class="h-quiet sc-fill">We burn birch from the valley until the oven is white inside, sweep it out, and let the loaves bake on the falling heat. Nothing else warms them.</p>
+    </div>
+  </section>
+
+  <!-- 3 display, pinned: .sc-travel; the ground turns to ember -->
+  <section class="grain" id="bread" data-scene="display" data-scrub="pin" data-pin="1.4" data-ground="--ember" aria-labelledby="grain-h">
+    <div class="sc-stage">
+      <h2 class="h-display sc-travel" id="grain-h">Rye, spelt, wheat, salt.</h2>
+      <p class="h-quiet">Four things go into every loaf. The fifth is the fire.</p>
+    </div>
+  </section>
+
+  <!-- 4 object, held while the next scene slides over it (leave); the picture has its own cover range -->
+  <section class="loaf" data-scene="object" data-scrub="leave" data-ground="--flour" data-tone="light" aria-labelledby="loaf-h">
+    <figure class="sc-media" data-scrub="cover"><img src="../photos/img/m61664165-1800.webp" width="1800" height="1200" alt="A scored sourdough loaf on a wooden board, seen from above" loading="lazy"></figure>
+    <div class="sc-words">
+      <h2 class="h-statement sc-rise" id="loaf-h"><span>One loaf,</span><span>three days</span></h2>
+      <ul class="loaf__facts">
+        <li>A day for the starter, a day to rise, a night to bake.</li>
+        <li>900 g, scored by hand, good for five days in linen.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5 split, a slide-over panel: .sc-over, .sc-depth -->
+  <section class="shelf sc-over" data-scene="split" data-ground="--crust" data-tone="light" aria-labelledby="shelf-h">
+    <figure class="sc-media sc-depth"><img src="../photos/img/m62280658-1800.webp" width="1800" height="1200" alt="Loaves resting on the wooden shelves of a bakery rack" loading="lazy"></figure>
+    <div class="sc-words">
+      <h2 class="h-statement sc-rise" id="shelf-h"><span>On the shelf</span><span>by six</span></h2>
+      <p class="sc-caption">The shop opens when the first rack is full and closes when it is empty, most days around one.</p>
+      <a class="link" href="#order">Keep a loaf back for me</a>
+    </div>
+  </section>
+
+  <!-- 6 screen: the app's own view at full size -->
+  <section class="order-scene" id="order" data-scene="screen" data-big="screen" data-ground="--crust" data-tone="light" aria-labelledby="order-h">
+    <div class="sc-words">
+      <h2 class="h-statement" id="order-h"><span>Order by nine,</span><span>collect from six</span></h2>
+    </div>
+    <div class="sc-media">
+      <form class="order" data-order onsubmit="return false">
+        <div class="order__days" role="group" aria-label="Day to collect">
+          <b>Askild</b>
+          <button type="button" aria-pressed="true" data-day="Thursday"><span>Thursday</span><span>10 Dec</span></button>
+          <button type="button" aria-pressed="false" data-day="Friday"><span>Friday</span><span>11 Dec</span></button>
+          <button type="button" aria-pressed="false" data-day="Saturday"><span>Saturday</span><span>12 Dec</span></button>
+        </div>
+        <div class="order__list">
+          <div class="order__row" data-price="68"><img src="../photos/img/m61664165-1200.webp" width="72" height="72" alt="" loading="lazy"><div><h3>Country sourdough</h3><p>Wheat and spelt, 900 g</p></div><span class="order__price">68 kr</span><span class="order__step"><button type="button" aria-label="One less Country sourdough">&minus;</button><output>1</output><button type="button" aria-label="One more Country sourdough">+</button></span></div>
+          <div class="order__row" data-price="74"><img src="../photos/img/m61664789-1200.webp" width="72" height="72" alt="" loading="lazy"><div><h3>Dark rye</h3><p>Whole rye, 1 kg</p></div><span class="order__price">74 kr</span><span class="order__step"><button type="button" aria-label="One less Dark rye">&minus;</button><output>2</output><button type="button" aria-label="One more Dark rye">+</button></span></div>
+          <div class="order__row" data-price="72"><img src="../photos/img/m61660299-1200.webp" width="72" height="72" alt="" loading="lazy"><div><h3>Seeded loaf</h3><p>Rye, linseed and sunflower, 800 g</p></div><span class="order__price">72 kr</span><span class="order__step"><button type="button" aria-label="One less Seeded loaf">&minus;</button><output>0</output><button type="button" aria-label="One more Seeded loaf">+</button></span></div>
+          <div class="order__row" data-price="58"><img src="../photos/img/m61660584-1200.webp" width="72" height="72" alt="" loading="lazy"><div><h3>White tin loaf</h3><p>Wheat, 700 g</p></div><span class="order__price">58 kr</span><span class="order__step"><button type="button" aria-label="One less White tin loaf">&minus;</button><output>0</output><button type="button" aria-label="One more White tin loaf">+</button></span></div>
+          <div class="order__row" data-price="34"><img src="../photos/img/m64480682-1200.webp" width="72" height="72" alt="" loading="lazy"><div><h3>Cinnamon bun</h3><p>Saturdays and Sundays</p></div><span class="order__price">34 kr</span><span class="order__step"><button type="button" aria-label="One less Cinnamon bun">&minus;</button><output>0</output><button type="button" aria-label="One more Cinnamon bun">+</button></span></div>
+        </div>
+        <div class="order__sum" aria-live="polite">
+          <h3 data-order-day>Thursday</h3>
+          <ul data-order-lines></ul>
+          <p class="order__total"><span>To pay in the shop</span><b data-order-total>0 kr</b></p>
+          <button class="btn btn--primary" type="submit">Keep it for me</button>
+          <small>Held until noon under your name.</small>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 7 practical: the kit's section module, boxed panels allowed -->
+  <section class="find" id="find" data-scene="practical" data-ground="--flour" aria-labelledby="find-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="find-h">Find the oven</h2></div>
+      <div class="find__grid">
+        <div><h3>Hours</h3>
+          <dl class="hours"><dt>Tuesday to Friday</dt><dd>06:00 to 13:00</dd><dt>Saturday</dt><dd>07:00 to 14:00</dd><dt>Sunday and Monday</dt><dd>Closed</dd></dl></div>
+        <div><h3>Address</h3>
+          <address style="font-style:normal">Strandgaten 41, 5013 Bergen</address>
+          <p>The door is in the yard, under the chimney.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <p class="foot__name" aria-hidden="true">Askild</p>
+  <div class="foot__row"><span>Askild Bakery, Strandgaten 41, Bergen</span><span>Photographs (CC0): raquel raclette, Ben Garratt, Clark Young, Toa Heftiba, Kim Cruickshanks, Brooke Cagle, Lum3n</span></div>
+</footer>
+
+<script defer src="../architecture/architecture.js"></script>
+<script src="scene.js"></script>
+<script>
+/* the page's own small script: the order view counts */
+(() => {
+  const f = document.querySelector('[data-order]'); if (!f) return;
+  const rows = [...f.querySelectorAll('.order__row')], lines = f.querySelector('[data-order-lines]'), total = f.querySelector('[data-order-total]');
+  const draw = () => {
+    let sum = 0; lines.textContent = '';
+    for (const r of rows) {
+      const n = +r.querySelector('output').textContent; if (!n) continue;
+      const cost = n * +r.dataset.price; sum += cost;
+      const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span');
+      a.textContent = n + ' x ' + r.querySelector('h3').textContent; b.textContent = cost + ' kr'; li.append(a, b); lines.append(li);
+    }
+    if (!sum) lines.textContent = 'Nothing yet.';
+    total.textContent = sum + ' kr';
+  };
+  f.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.day) { for (const x of f.querySelectorAll('[data-day]')) x.setAttribute('aria-pressed', String(x === b)); f.querySelector('[data-order-day]').textContent = b.dataset.day; return; }
+    const out = b.parentNode.querySelector('output'); if (!out || b.type === 'submit') return;
+    out.textContent = Math.max(0, Math.min(9, +out.textContent + (b.textContent.trim() === '+' ? 1 : -1))); draw();
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
