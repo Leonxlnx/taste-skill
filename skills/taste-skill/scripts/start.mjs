@@ -2113,14 +2113,26 @@ if (cmd === 'deal') {
   const turnTo = [...new Set(plan.grounds?.bySection || [])].filter(g => g !== 'page').map(groundName);
   const beatOn = on => { const b = rowBeat(String(on).split(/\s/)[0]); return b ? ' · shows: ' + b + ' (dealt where that scene\'s object changes: build it there)'
     : /^every\b/.test(String(on)) ? ' · shows: every heading, in the page\'s one heading grammar (no beat of its own)' : ' · shows: the beat of the row you build it on; on none, leave it out'; };
-  library.motion.forEach((m, i) => { line('move ' + (i + 1), m.id + ' (' + m.kind + ') on ' + m.on + beatOn(m.on) + (m.kind === 'colour-turn' ? ': it turns that section to the dealt ' + (turnTo.join(' or ') || 'second') + ' ground (put that ground there), never a colour of its own' : ''));
+  // the page's own grounds and ink for a move's colours (deal-41 item 2; r20 Tracewell: a colour turn printed "from fill
+  // #000000, to fill #d60001", a studied site's red): a colour turn turns from the ground of the scene before its row to its
+  // row's dealt ground, each printed with its token and hex; a studied colour in the numbers becomes one of these
+  const GROUND_NAME = { '--p-bg': 'the page ground', '--p-surface': 'the tint ground', '--p-accent': 'the brand ground', '--p-inv-bg': 'the opposite ground', '--p-inv-surface': 'the opposite ground\'s shade' };
+  const groundOf = t => t + (sceneHex[t] ? ' ' + sceneHex[t] : '') + ' (' + (GROUND_NAME[t] || 'a dealt ground') + ')';
+  const moveOwn = m => {
+    const on = String(m.on || ''), at = scenes.map((s, j) => [s, j]).filter(([s]) => on === s.id || on.startsWith(s.id + ' ')).sort((a, b) => b[0].id.length - a[0].id.length)[0];
+    const to = at?.[0].ground || '--p-bg', before = at && at[1] > 0 ? scenes[at[1] - 1].ground : '--p-bg';
+    const from = before && before !== to ? before : to !== '--p-bg' ? '--p-bg' : '';
+    return { from: from ? groundOf(from) : '', to: groundOf(to), ink: '--p-ink' + (sceneTk?.ink ? ' ' + sceneTk.ink : '') + ' (the page\'s ink)', turns: !!from };
+  };
+  library.motion.forEach((m, i) => { const own = moveOwn(m);
+    line('move ' + (i + 1), m.id + ' (' + m.kind + ') on ' + m.on + beatOn(m.on) + (m.kind === 'colour-turn' ? (own.turns ? ': it turns that section from ' + own.from + ' to its own dealt ground ' + own.to + ' (the grounds line), never a colour of its own' : ': it turns that section to the dealt ' + (turnTo.join(' or ') || 'second') + ' ground (put that ground there), never a colour of its own') : ''));
     // (dealt in place of a pin, or built in place: the page's held stage is its one pin, deal-41 item 1)
     if (m.was) console.log(pad + 'dealt in place of ' + m.was + ', which pins: ' + (heldStage || 'the page\'s held stage') + ' is the page\'s one held stage, and no other section pins');
     // the kit attribute that builds this kind of move at a visible range (references/motion.md, Moves as code)
     const build = (m.inPlace && MOVE_IN_PLACE[m.kind]) || MOVE_ATTRS[m.kind];
     if (build) console.log(pad + 'build: ' + build);
     if (m.kind !== 'text-split-reveal') console.log(pad + 'mark: data-move="' + m.id + '" on the element that carries it in ' + String(m.on).split(/\s/)[0] + '; left out only with the reason in .taste-skill/report (the gate WARNs a dealt move with no marked element)');
-    for (const l of patternLines(m.id, { held: heldStage })) console.log(pad + l); });
+    for (const l of patternLines(m.id, { held: heldStage, own })) console.log(pad + l); });
   if (library.motion.length || library.sections.length) line('timing', 'reveals take the kit timing whatever a studied site ran: 600 to 900ms on the dealt curve (a picture\'s larger reveal 1000ms), 60 to 90ms apart, 16px of travel for text and the reveal size line for pictures, never a bounce; headings arrive as the headings line says. A dealt move keeps its own range: build it with the attribute on its build line at that attribute\'s range (a grow from .4, a 96px parallax, a pin of a screen a step), never cut down to a reveal (references/motion.md)');
   motion.picks.forEach((m, i) => {
     const place = motion.rides[m.id] ? rideLine(motion.rides[m.id]) : m.fits.includes('closing') ? 'at the close' : 'in a content section';

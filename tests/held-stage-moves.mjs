@@ -6,6 +6,9 @@
 // section that holds, the builder's own held turn) is dealt no move that pins elsewhere: a pin sequence or a sideways pan
 // is dealt again as a move that does not pin (its was names the pin), else built in place (inPlace, the build line
 // without data-scroll="sequence", "steps" or "pan"), and no move's 1440 line keeps a studied pin.
+// Item 2, the page's own colours: the same plan's colour turn printed "from fill #000000, to fill #d60001" (a studied
+// site's red) beside "the dealt tint ground, never a colour of its own". A move's studied colours print as the page's
+// tokens (library.mjs ownColours): a colour turn from the ground of the scene before its row to its row's dealt ground.
 // 30 seeds through start.mjs plan: the Tracewell brief with its section plan, a software page with steps and a product
 // window, and a place, a product and a service page.
 //   TASTE_SKILL_TMP=<dir> node tests/held-stage-moves.mjs
@@ -18,7 +21,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const skill = path.join(ROOT, 'skills', 'taste-skill');
-const { PIN_MOVES } = await import(pathToFileURL(path.join(skill, 'scripts', 'library.mjs')).href);
+const { PIN_MOVES, RAW_COLOUR, ownColours, loadLibrary } = await import(pathToFileURL(path.join(skill, 'scripts', 'library.mjs')).href);
+const byId = loadLibrary().byId;
 const tmpBase = process.env.TASTE_SKILL_TMP || os.tmpdir();
 fs.mkdirSync(tmpBase, { recursive: true });
 const work = fs.mkdtempSync(path.join(tmpBase, 'held-stage-moves-'));
@@ -70,14 +74,36 @@ const moveBlocks = (out) => {
   return blocks;
 };
 const HELD = ['architecture', 'scene', 'kit', 'own'];
-let held = 0, swapped = 0, inPlace = 0, unpinned = 0;
+let held = 0, swapped = 0, inPlace = 0, unpinned = 0, colours = 0, turns = 0;
 try {
+  // item 2, the words: a studied colour becomes the page's own
+  const own = { from: '--p-bg #0f1f10 (the page ground)', to: '--p-accent #c6fa94 (the brand ground)', ink: '--p-ink #ffffff (the page\'s ink)' };
+  assert.equal(ownColours('colour-turn on scroll-scrub, from fill #000000, to fill #d60001, scrubbed to the scroll', { ...own, turn: true }), 'colour-turn on scroll-scrub, from fill ' + own.from + ', to fill ' + own.to + ', scrubbed to the scroll');
+  assert.equal(ownColours('text-split-reveal on scroll, from color #abff02, to color #052424, 400ms', own), 'text-split-reveal on scroll, from color ' + own.ink + ' at 20%, to color ' + own.ink + ', 400ms');
+  assert.equal(ownColours('hover on hover, from borderColor rgba(220,80,0,0), to borderColor #dc5000, 150ms', own), 'hover on hover, from borderColor ' + own.ink + ' at 15%, to borderColor ' + own.ink + ' at 15%, 150ms');
+  assert.equal(ownColours('colour-turn on scroll, from backgroundColor #252423, to backgroundColor #dad5d0, 390ms', { ...own, turn: true }), 'colour-turn on scroll, from backgroundColor ' + own.from + ', to backgroundColor ' + own.to + ', 390ms');
   for (const c of CASES) {
     const { out, p } = plan(c);
     const what = c.name + ' (seed ' + c.seed + ')';
     const moves = p.patterns?.motion || [];
     const blocks = moveBlocks(out);
     assert.equal(blocks.length, moves.length, what + ': one printed block a dealt move');
+    // item 2: no studied colour in a move's numbers; every colour printed is one of the page's tokens, and a colour turn
+    // names the ground of the scene before its row and its row's own dealt ground
+    for (const [i, m] of moves.entries()) {
+      for (const l of blocks[i].filter((x) => /^\s+(?:1440|390): /.test(x))) {
+        const bare = l.replace(/--p-[\w-]+ #[0-9a-f]{3,8}\b/gi, '');
+        assert(!RAW_COLOUR.test(bare), what + ': a studied colour printed for ' + m.id + ': ' + l.trim());
+        if (RAW_COLOUR.test(byId.get(m.id)?.blueprint?.at1440 || '') && /^\s+1440: /.test(l)) colours++;
+      }
+      if (m.kind !== 'colour-turn') continue;
+      const on = String(m.on), at = p.scenes.findIndex((s) => on === s.id || on.startsWith(s.id + ' '));
+      if (at > 0 && p.scenes[at - 1].ground !== p.scenes[at].ground) {
+        turns++;
+        assert(blocks[i][0].includes('from ' + p.scenes[at - 1].ground + ' ') && blocks[i][0].includes('to its own dealt ground ' + p.scenes[at].ground + ' '), what + ': the colour turn on ' + p.scenes[at].id + ' does not name its grounds (' + p.scenes[at - 1].ground + ' to ' + p.scenes[at].ground + '): ' + blocks[i][0]);
+        assert(!/the dealt (?:tint|dark|brand) ground \(put that ground there\)/.test(blocks[i][0]), what + ': the old ground line beside the scene grounds');
+      }
+    }
     if (!HELD.includes(p.moment?.kind)) continue;
     held++;
     for (const [i, m] of moves.entries()) {
@@ -95,6 +121,7 @@ try {
   }
   assert(held >= 25, 'a held stage on ' + held + ' of 30 plans');
   assert(swapped + inPlace >= 2, 'the pins dealt again or built in place: ' + (swapped + inPlace) + ' (the 30 seeds deal pins to swap)');
+  ok('a move\'s colours are the page\'s own: ' + colours + ' studied colour lines printed with the page\'s tokens, ' + turns + ' colour turns named from the ground before their row to their own dealt ground');
   ok('one pin a page: ' + held + ' of 30 plans hold a stage; beside it no move pins (' + swapped + ' pins dealt again as moves that do not pin, ' + inPlace + ' built in place, ' + unpinned + ' studied pins printed without the pin)');
 } finally { fs.rmSync(work, { recursive: true, force: true }); }
 console.log('held-stage-moves: all passed');

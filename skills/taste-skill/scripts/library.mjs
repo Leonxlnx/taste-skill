@@ -488,10 +488,31 @@ export const MOVE_ATTRS = {
   'colour-turn': 'data-scroll="wipe" on the section (the second ground opens over it as a growing circle, data-wipe="up" as a rising edge), or data-scroll="turn" for a plain fade to that ground',
 };
 
+// the studied site's own colours in a move's numbers become the page's (deal-41 item 2; r20 Tracewell: "from fill #000000,
+// to fill #d60001", a studied site's raw red, printed beside "the dealt tint ground, never a colour of its own"). own:
+// { from, to, ink, turn } as the PLAN prints them: a ground or fill takes the grounds the move turns between (from: the
+// ground before its row, to: its own dealt ground, each with its token), a text colour the page's ink (from a fifth of
+// it), a border a line of the ink; on a colour turn (turn) every colour but a border is a ground
+export const RAW_COLOUR = /#[0-9a-f]{3,8}\b|rgba?\([^)]*\)/i;
+export function ownColours(text, own = {}) {
+  let side = 'from';
+  return String(text).split(', ').map(part => {
+    const lead = /^(from|to)\b/.exec(part);
+    if (lead) side = lead[1];
+    return part.replace(/\b([a-zA-Z]+) (#[0-9a-f]{3,8}\b|rgba?\([^)]*\))/gi, (all, prop) => {
+      const p = prop.toLowerCase();
+      if (/border|stroke|outline|ring/.test(p)) return prop + ' ' + (own.ink ? own.ink + ' at 15%' : 'a line of the page\'s ink');
+      if (!own.turn && /^(?:color|colour|ink|text)$/.test(p)) return prop + ' ' + (own.ink ? (side === 'from' ? own.ink + ' at 20%' : own.ink) : 'the page\'s ink');
+      return prop + ' ' + ((side === 'from' ? own.from : own.to) || (side === 'from' ? 'the ground before it' : 'its own dealt ground'));
+    });
+  }).join(', ');
+}
+
 // the lines the PLAN prints for one pattern: the recipe of a dealt pattern (the kit's tokens), else its blueprint
 // held: the page's one held stage ("the architecture pinned-chapter on #trace"): a move's studied pin is printed without
 // the pin, with its kind's in-place build when it pins by its kind (deal-41 item 1)
-export function patternLines(id, { recipe = true, held = '' } = {}) {
+// own: the page's grounds and ink for a move's studied colours (ownColours; deal-41 item 2)
+export function patternLines(id, { recipe = true, held = '', own = null } = {}) {
   const p = loadLibrary().byId.get(id);
   if (!p) return [];
   const b = p.blueprint || {};
@@ -501,11 +522,13 @@ export function patternLines(id, { recipe = true, held = '' } = {}) {
   const pinned = p.family === 'motion' && /\bpinned\b/.test(b.at1440 || '');
   const unpin = t => String(t).replace(/,\s*pinned\b|\bpinned,\s*|\bpinned\b\s*/g, '').trim();
   const inPlace = !!held && p.family === 'motion' && (pinned || PIN_MOVES.includes(p.kind));
+  const tint = t => own && p.family === 'motion' ? ownColours(t, { ...own, turn: p.kind === 'colour-turn' }) : t;
+  const at1440 = tint(b.at1440 || ''), at390 = tint(b.at390 || p.phone || '');
   return [
     'what: ' + p.what,
-    '1440: ' + (inPlace ? unpin(b.at1440 || '') + '; here in place, never pinned: ' + held + ' is the page\'s one held stage' : (b.at1440 || '')),
+    '1440: ' + (inPlace ? unpin(at1440) + '; here in place, never pinned: ' + held + ' is the page\'s one held stage' : at1440) + (own && RAW_COLOUR.test(b.at1440 || '') ? ' (the studied site\'s colours given as this page\'s own)' : ''),
     ...(nums ? ['numbers: ' + nums] : []),
-    '390: ' + (inPlace && /\bpin/i.test(b.at390 || p.phone || '') ? 'the same in place, each step with its picture, nothing pinned' : (b.at390 || p.phone || '')),
+    '390: ' + (inPlace && /\bpin/i.test(at390) ? 'the same in place, each step with its picture, nothing pinned' : at390),
     ...(p.motion && p.family !== 'motion' ? ['motion: ' + p.motion] : []),
     ...(p.leaveOut ? ['leave out (house rules): ' + p.leaveOut.join(', ')] : []),
     // the studied site's scroll length is not the house's: a pin holds one screen a step at most (references/motion.md);
