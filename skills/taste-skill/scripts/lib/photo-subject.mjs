@@ -26,14 +26,17 @@ const FAMILIES = [
   'bike bicycle cycle',
   'flower bouquet rose tulip bloom',
   'chair stool seat',
+  'pasta tagliatelle tagliatelles spaghetti ravioli tortellini gnocchi pappardelle linguine',
+  'climbing climb climber bouldering boulder crag chalk harness',
   'table desk',
   'lamp light',
 ];
 const FOOD = new Set('honey egg eggs coffee cappuccino espresso latte tea soup salad vegetable vegetables veggies fish meat steak chicken wine beer cocktail cake bread fruit fruits berries berry strawberries lemon lemons orange oranges meal breakfast lunch dinner pasta rice noodles cereal granola yogurt yoghurt cream chocolate cookies cookie pancake pancakes pizza burger sandwich cheese olives oil butter jam milk juice smoothie dessert'.split(' '));
+const FOOD_PLACE = new Set('cafe bar restaurant kitchen bakery bistro deli osteria trattoria brasserie pub canteen menu food eat eating drink drinks catering'.split(' '));
 const STOP = new Set('the and for with from our your their this that these those into onto over under beside near page website site studio shop store online europe customers customer should see buy sell sells sold make makes made handmade hand small large local custom sets set pieces piece collection quote restaurants restaurant ask able also each every one two three four five colours colors colour color up close across thrown glazed photo photograph picture image unsplash commons file jpg jpeg png webp wikimedia stand-in'.split(' '));
 
 const stem = (w) => w.toLowerCase().replace(/ies$/, 'y').replace(/(s|x|sh|ch)es$/, '$1').replace(/([^s])s$/, '$1');
-const words = (t) => String(t || '').toLowerCase().replace(/[_%]/g, ' ').match(/\p{L}[\p{L}'-]*/gu) || [];
+const words = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[_%]/g, ' ').match(/\p{L}[\p{L}'-]*/gu) || [];
 const family = (w) => { const s = stem(w); const f = FAMILIES.find((x) => x.split(' ').some((y) => stem(y) === s)); return f ? 'fam:' + f.split(' ')[0] : s; };
 const keys = (t) => new Set(words(t).filter((w) => w.length > 2 && !STOP.has(w)).map(family));
 
@@ -54,7 +57,9 @@ export function photoSubjectChecks(html, pageDir, { category = '', notes = '', b
   const subject = keys([category, line('Products'), line('What it is'), line('Category'), brief].join(' '));
   const named = [...keys([category, line('Products')].join(' '))].map((k) => k.replace(/^fam:/, ''));
   if (!subject.size) return out;
-  const sellsFood = [...subject].some((k) => FOOD.has(k) || /^fam:(coffee|bread|cake)/.test(k));
+  // a page that serves food or drink anywhere (a cafe beside the bouldering walls) may show it
+  const sellsFood = [...subject].some((k) => FOOD.has(k) || /^fam:(coffee|bread|cake|pasta)/.test(k))
+    || words([category, line('Products'), line('What it is'), line('Category')].join(' ')).some((w) => FOOD_PLACE.has(w) || FOOD_PLACE.has(stem(w)) || FOOD.has(stem(w)));
   // the pictures' sources: every credits.json in a folder an <img> loads from
   const imgs = [...live.matchAll(/<img\b[^>]*>/gi)].map((m) => ({ at: m.index, src: ((m[0].match(/\ssrc\s*=\s*["']([^"']+)["']/i) || [])[1] || '') })).filter((x) => x.src && !/^(data:|https?:)/i.test(x.src));
   const credits = new Map();
