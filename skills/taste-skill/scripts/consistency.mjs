@@ -9528,7 +9528,32 @@ function lib(itemContext) {
     return { sig: parts.join('#'), r: R(r) };
   }
 
-  window.__cc = { measure, phoneLook, arrive, probe, findHeld, holdPass, revealList, scrollTimelines, noVisual, seam, sectionsList, insideMoving, insideScene, inScreenGround, momentOf, placeOf, rectOf, scrollTo: scrollToY, prescroll, hideText, navCollapse, closedAnchors, fontLoad,
+  // hero-subject (gate-38): what of the subject the first screen shows, a picture, a film or a 3D piece. Counted: a loaded
+  // <img>, a <video>, a <canvas> outside an effect ground ([data-fx], .ground), an element painted with a raster
+  // url() background (no-repeat or cover/contain), and a drawing marked as one (svg role="img" or with a <title>), at
+  // 5% of the screen or more and 120px a side (80px on a phone), seen at 30% opacity or more. Not counted: logos, icons,
+  // the nav, the grounds kit's light and shadow (a window patch is no subject), type
+  function heroSubject() {
+    const vw = innerWidth, vh = innerHeight, min = vw < 600 ? 80 : 120, found = [];
+    const vis = (r) => { const w = Math.min(vw, r.right) - Math.max(0, r.left), h = Math.min(vh, r.bottom) - Math.max(0, r.top); return w > 0 && h > 0 ? { w, h, a: w * h } : null; };
+    for (const el of document.body.querySelectorAll('img, video, canvas, svg, div, figure, section, span, a, picture, li')) {
+      const r = el.getBoundingClientRect(); if (r.width < min || r.height < min || r.top >= vh || r.bottom <= 0) continue;
+      const v = vis(r); if (!v || v.w < min || v.h < min || v.a < vw * vh * 0.05) continue;
+      if (el.closest('nav, header .logo, [class*="logo"], footer, [aria-hidden="true"]:not(img, video, canvas, picture)') && !el.closest('[data-big]')) { if (!/^(IMG|VIDEO|CANVAS)$/.test(el.tagName) || el.closest('nav, footer, [class*="logo"]')) continue; }
+      const t = el.tagName; let kind = '';
+      if (t === 'IMG') { if (el.complete && el.naturalWidth > 0) kind = 'picture'; }
+      else if (t === 'VIDEO') kind = 'film';
+      else if (t === 'CANVAS') { if (!el.closest('[data-fx], .ground') || el.closest('[data-big]')) kind = '3D or drawn canvas'; }
+      else if (t === 'svg' || t === 'SVG') { if ((el.getAttribute('role') === 'img' || el.querySelector(':scope > title')) && !el.closest('.ground, [data-fx]')) kind = 'drawing'; }
+      else { const c = CS(el), bi = c.backgroundImage || ''; if (/url\(/.test(bi) && !/\.svg/i.test(bi) && (/no-repeat/.test(c.backgroundRepeat) || /cover|contain/.test(c.backgroundSize))) kind = 'picture'; }
+      if (!kind || effOpacity(el) < 0.3 || CS(el).visibility === 'hidden') continue;
+      found.push({ kind, sel: sel(el), share: Math.round(v.a / (vw * vh) * 100) });
+    }
+    found.sort((a, b) => b.share - a.share);
+    const h1 = document.querySelector('main h1, h1');
+    return { vw, vh, found: found.slice(0, 3), h1: h1 ? { id: idOf(h1), sel: sel(h1), text: label(h1) } : null };
+  }
+  window.__cc = { heroSubject, measure, phoneLook, arrive, probe, findHeld, holdPass, revealList, scrollTimelines, noVisual, seam, sectionsList, insideMoving, insideScene, inScreenGround, momentOf, placeOf, rectOf, scrollTo: scrollToY, prescroll, hideText, navCollapse, closedAnchors, fontLoad,
     pageInfo, hiddenCands, isShownNow, hoverCands, hoverBox, hoverSig, hoverXf, loopCands, pauseFor, viewRect, formsList, trySubmit, audit, ioReveals, moreChecks, hoverKinds, lookSig,
     picsReady, heroFill, seams, extras, glInfo, glHosts, hideVis, stripHost, canvasArea, ghostPics, moverAt, motionNow, imgDone: (list) => list.map((id) => { const e = els.get(id); return !!(e && e.complete && e.naturalWidth); }) };
   return true;
@@ -9761,7 +9786,8 @@ const FIX = {
   'empty-band': 'close the strip where it starts: the section above ends on its content (a split column that ends short: stretch it or move content into it) and both keep the kit padding (no padding, height or min-height of their own); never take a picture out to shorten it, which no-visual and half-empty then FAIL',
   nav: 'make the nav one bar from the content\'s left edge to its right edge, with every link and action inside it',
   'nav-covers': 'make the fixed nav one opaque band across the whole screen, or let it scroll away with the page',
-  'ground-mix': 'set --sc-on-light near black and --sc-on-dark near white (the scene layer's two inks), or give one of the two scenes a fixed data-tone (it then keeps its own ground, a cut)',
+  'hero-subject': 'show the subject in the first screen: a photograph of the dish, the room or the piece, a film, or the 3D piece',
+  'ground-mix': 'set --sc-on-light near black and --sc-on-dark near white (the two inks of the scene layer), or give one of the two scenes a fixed data-tone (it then keeps its own ground, a cut)',
   'nav-family': 'keep one nav on every screen: the same bar, fill, links and type',
   'nav-labels': 'give each link a destination its label predicts',
   'link-styles': 'give text links one look wherever they sit: one underline, one weight',
@@ -10703,7 +10729,7 @@ function groupSame(F) {
   }
   for (const g of firsts.values()) if (g.more.length) g.f.msg += ` (and ${g.more.length} more like it: ${g.more.slice(0, 4).map((x) => (x.text ? `"${x.text.slice(0, 24)}"` : x.sel.split(' > ').pop())).join(', ')}${g.more.length > 4 ? ', ...' : ''})`;
 }
-const ORDER = ['assets', 'builder-words', 'footer-thin', 'heading-pair', 'shader-lint', 'gl-fallback', 'empty-visual', 'hero-fill', 'flush', 'placeholder', 'sample-label', 'caption', 'credit-wall', 'nav', 'nav-covers', 'spill', 'off-viewport', 'fold-card', 'hover-spill', 'overlap-text', 'row-gap', 'cut-text', 'fold-cut', 'marquee', 'scroll-linked', 'scroll-reveal', 'pinned', 'loop-pause', 'reduced-motion', 'webgl', 'no-visual', 'text-only', 'card-visual', 'hidden-visual', 'card-family', 'card-layout', 'nesting', 'effect-repeat', 'ui-fit', 'ui-centre', 'dark-ground', 'button-styles', 'button-shape', 'same-action', 'button-picture', 'cta', 'pricing-tiers', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'heading-scale', 'stagger', 'top-stagger', 'off-grid', 'col-edge', 'right-edge', 'centre-axis', 'tilt', 'contrast', 'text-contrast', 'ground-mix', 'body-size', 'busy-ground', 'section-gaps', 'proximity', 'hole', 'links', 'forms', 'photo-upscale', 'photo-stretch', 'photo-tall', 'photo-crop', 'photo-sharp', 'photo-set', 'photo-credit', 'nav-family', 'nav-labels', 'link-styles', 'heading-align', 'label-centre', 'fake-button', 'stranded-action', 'orphan', 'unit-break', 'tab-wrap', 'effects-fit', 'fade-cut', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'button-contrast', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object', 'font-load'];
+const ORDER = ['assets', 'builder-words', 'footer-thin', 'heading-pair', 'shader-lint', 'gl-fallback', 'empty-visual', 'hero-fill', 'hero-subject', 'flush', 'placeholder', 'sample-label', 'caption', 'credit-wall', 'nav', 'nav-covers', 'spill', 'off-viewport', 'fold-card', 'hover-spill', 'overlap-text', 'row-gap', 'cut-text', 'fold-cut', 'marquee', 'scroll-linked', 'scroll-reveal', 'pinned', 'loop-pause', 'reduced-motion', 'webgl', 'no-visual', 'text-only', 'card-visual', 'hidden-visual', 'card-family', 'card-layout', 'nesting', 'effect-repeat', 'ui-fit', 'ui-centre', 'dark-ground', 'button-styles', 'button-shape', 'same-action', 'button-picture', 'cta', 'pricing-tiers', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'heading-scale', 'stagger', 'top-stagger', 'off-grid', 'col-edge', 'right-edge', 'centre-axis', 'tilt', 'contrast', 'text-contrast', 'ground-mix', 'body-size', 'busy-ground', 'section-gaps', 'proximity', 'hole', 'links', 'forms', 'photo-upscale', 'photo-stretch', 'photo-tall', 'photo-crop', 'photo-sharp', 'photo-set', 'photo-credit', 'nav-family', 'nav-labels', 'link-styles', 'heading-align', 'label-centre', 'fake-button', 'stranded-action', 'orphan', 'unit-break', 'tab-wrap', 'effects-fit', 'fade-cut', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'button-contrast', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object', 'font-load'];
 ORDER.push('half-empty','view-thin','picture-sparse','headline-narrow','accent-wide','arrow-links','rule-heavy');
 ORDER.push('flat-drawing','no-shadow','one-weight','small-in-frame','opaque-borders','no-scale-contrast','use-unstyled');
 ORDER.splice(ORDER.indexOf('reduced-motion') + 1, 0, 'hidden-content');
@@ -10944,6 +10970,14 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       vw = m.vw; vh = m.vh; docWidth = Math.max(docWidth, m.docWidth); stopY[k] = m.scrollY; stops = k + 1;
       if (k === 0) secCount = m.sections.length;
       if (k === 0) heroNav = !!m.heroNav;
+      // hero-subject: a place's or goods' first screen shows the subject (a picture, a film, a 3D piece), not only a
+      // ground with a light patch or type (r18 Osteria: a grey field with a window shadow sold nothing)
+      if (k === 0 && /^(place|product)$/.test(TYPE)) {
+        const hs = await safe('hero-subject', () => tab.eval('window.__cc.heroSubject()'));
+        if (hs && !hs.found.length) F.push({ check: 'hero-subject', sev: 'FAIL', id: hs.h1 ? hs.h1.id : 0, sel: hs.h1 ? hs.h1.sel : '(the first screen)', text: hs.h1 ? hs.h1.text : '', stop: 0, rects: [],
+          msg: `the first screen at ${hs.vw}px shows no picture, film or 3D piece of the subject (a ${TYPE} page): only type and the ground${hs.vw < 600 ? ' (on a phone the hero picture has to stay in the first screen)' : ''}`,
+          fix: 'show the subject in the first screen: a photograph of the dish, the room or the piece, a film, or the 3D piece; a light-and-shadow or type-only hero only with a picture of the subject beside it' });
+      }
       shots[k] = await tab.shot();
       if (keepStops) writeFile(join(outDir, `${width}-stop-${String(k).padStart(2, '0')}.jpg`), Buffer.from(shots[k], 'base64'));
       takePage(errors, m.errors, `stop ${k}: `);
@@ -11797,7 +11831,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     // a fault inside a scroll-linked animation is caught mid-way: a WARN (the animation is the FAIL, told on its own);
     // with --quick, the same for anything in a held section or a scroll scene, whose motion was not checked
     // (what does not depend on where a moving part was caught keeps its severity: sizes, words, links, pictures, loops)
-    const told = new Set(['placeholder', 'sample-label', 'caption', 'effect-repeat', 'card-layout', 'nesting', 'pricing-tiers', 'col-edge', 'text-contrast', 'body-size', 'text-only', 'scroll-linked', 'scroll-reveal', 'pinned', 'no-visual', 'assets', 'heading-scale', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'nav-labels', 'links', 'forms', 'font-load', 'cta', 'photo-upscale', 'photo-stretch', 'photo-tall', 'photo-crop', 'photo-sharp', 'photo-set', 'photo-credit', 'button-picture', 'loop-pause', 'webgl', 'marquee', 'hole', 'card-visual', 'hidden-visual', 'card-family', 'link-styles', 'heading-align', 'hero-fill', 'shader-lint', 'gl-fallback', 'credit-wall', 'unit-break', 'tab-wrap', 'flush', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object']);
+    const told = new Set(['placeholder', 'sample-label', 'caption', 'hero-subject', 'ground-mix', 'effect-repeat', 'card-layout', 'nesting', 'pricing-tiers', 'col-edge', 'text-contrast', 'body-size', 'text-only', 'scroll-linked', 'scroll-reveal', 'pinned', 'no-visual', 'assets', 'heading-scale', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'nav-labels', 'links', 'forms', 'font-load', 'cta', 'photo-upscale', 'photo-stretch', 'photo-tall', 'photo-crop', 'photo-sharp', 'photo-set', 'photo-credit', 'button-picture', 'loop-pause', 'webgl', 'marquee', 'hole', 'card-visual', 'hidden-visual', 'card-family', 'link-styles', 'heading-align', 'hero-fill', 'shader-lint', 'gl-fallback', 'credit-wall', 'unit-break', 'tab-wrap', 'flush', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object']);
     for (const M of MODULES) for (const c of M.checks) told.add(c.id);
     const ids = F.map((f) => (told.has(f.check) ? 0 : f.id || 0));
     const inside = (await safe('inside', () => tab.eval(`window.__cc.insideMoving(${JSON.stringify(ids)})`))) || [];
