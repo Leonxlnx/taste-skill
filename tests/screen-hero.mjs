@@ -22,14 +22,18 @@ for (const recent of [[], ['collage'], ['collage', 'live-demo'], ['live-demo', '
     const out = execFileSync(process.execPath, [deal, '--type', 'software', '--kind', 'software', '--has', 'ui', '--temper', 'quiet', '--picture', 'screen', '--big', 'screen', '--history', hist, '--no-record', '--json', '--seed', 'sh' + i + recent.join('')], { encoding: 'utf8', env, cwd: tmp });
     const r = JSON.parse(out);
     assert(!r.noHero, 'a screen hero is dealt');
-    assert(!['centred', 'short-rise'].includes(r.hero.id), 'the screen in the hero is never under a centred headline: ' + r.hero.id + ' (recent ' + recent.join(',') + ')');
+    assert(r.hero.id !== 'short-rise', 'the screen in the hero is never a boxed window under a short headline: ' + r.hero.id + ' (recent ' + recent.join(',') + ')');
     seen.add(r.hero.id);
   }
 }
-ok('screen in the hero: dealt ' + [...seen].join(', ') + ', never centred or short-rise, with collage and live-demo recent too');
+ok('screen in the hero: dealt ' + [...seen].join(', ') + ', never short-rise, with collage and live-demo recent too');
 const sd = await import(pathToFileURL(path.join(skill, 'scripts', 'scene-deal.mjs')).href);
 for (let i = 0; i < 12; i++) {
   const b = sd.dealBig({ page: 'software', seed: 'tr' + i, brandOk: true, heroId: 'live-demo', picture: { id: 'screen', family: 'screen' }, heroRow: '#top' });
   assert(/edge to edge/.test(b.how) && ['--p-inv-bg', '--p-accent'].includes(b.heroGround), 'live-demo takes the edge-to-edge treatment on the dark or brand ground: ' + b.how);
 }
-ok('live-demo prints the edge-to-edge screen on the dark or the brand ground; collage keeps all four treatments');
+for (let i = 0; i < 12; i++) {
+  const b = sd.dealBig({ page: 'software', seed: 'tc' + i, brandOk: true, heroId: 'centred', picture: { id: 'screen', family: 'screen' }, heroRow: '#top' });
+  assert(/tilted back into depth/.test(b.how) && b.heroGround === '--p-inv-bg', 'centred takes only the tilted screen on the dark ground: ' + b.how);
+}
+ok('live-demo prints the edge-to-edge screen on the dark or the brand ground; centred only the tilted screen on the dark ground (r19 Tracewell: a flat screen on the brand ground under a centred headline); collage keeps all four');

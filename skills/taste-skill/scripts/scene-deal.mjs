@@ -97,8 +97,10 @@ export function dealBig(o = {}) {
       ...(o.brandOk ? [['the screen edge to edge on the brand ground (--p-accent, ink --p-accent-ink), the headline over its quiet part', '--p-accent']] : []),
     ];
     // (the treatment the dealt hero template can hold: live-demo's app fills the screen flat, so edge to edge on the dark
-    // or the brand ground; collage holds every one of them; fix-39 deal item 5)
-    const TT = o.heroId === 'live-demo' ? T.filter((t) => /edge to edge/.test(t[0])) : T;
+    // or the brand ground; centred's window under the headline only tilted back into depth on the dark ground, never a
+    // flat window under a centred headline; short-rise (a tech page's one window hero) tilted or under the object as display
+    // type; collage holds every one of them; fix-39 deal item 5)
+    const TT = o.heroId === 'live-demo' ? T.filter((t) => /edge to edge/.test(t[0])) : o.heroId === 'centred' ? T.filter((t) => /tilted/.test(t[0])) : o.heroId === 'short-rise' ? T.filter((t) => /tilted|display type/.test(t[0])) : T;
     const pickT = TT[Math.floor(rng((o.seed ?? 1) + ':screen-hero')() * TT.length)];
     how = how + '; in the hero: ' + pickT[0] + ', never a pale headline over a screenshot';
     heroGround = pickT[1];
@@ -111,7 +113,7 @@ const MAKE = {
   'exploded-assembly': 'the three kit\'s exploded-assembly piece (<skill>/references/three.md) pinned in a track of about 300svh, three to six parts named in HTML',
   'thrown-piece': 'the three kit\'s thrown-piece section: copy <skill>/assets/three/thrown-piece/ (vessel() in assets/three/kit.js; <skill>/references/three.md, Thrown piece), a pinned stage whose beats are the plan\'s big.beats (throw, dip, one a glaze), the glazes from big.glazes, procedural stoneware and glaze (no image files), one warm light, the palette-toned ground with its light pool and floor shadow, captions by data-three-caption, its poster from scripts/three-poster.mjs',
   screen: 'the product\'s own screen in HTML, edge to edge (scripts/ground.mjs make screen; references/grounds.md): no bezel, no glow, no floating cards; each state a real view of the app',
-  'photo-bleed': 'the hero photograph edge to edge and the returns as full-bleed sections (references/picture-idea.md, Full-bleed returns: comp-bleed, photo-band, edge-split, colour-half), every photograph graded to one look',
+  'photo-bleed': 'the hero photograph edge to edge and the returns as full-bleed sections (references/picture-idea.md, Full-bleed returns: comp-bleed, photo-band, edge-split, colour-half), every photograph graded to one look; its words a type-only sc-caption over the picture’s dark area or a scrim, never a panel',
   'scene-map': 'node <skill>/tools/draw.mjs make map|scene --from index.html --ratio wide (references/drawing.md): one hand for the whole page, never beside photographs',
   'terrain-flyover': 'the three kit\'s terrain-flyover piece pinned in a track of about 260svh (references/three.md)',
   wordmark: 'node <skill>/scripts/type.mjs wordmark, set at the full page width (references/type-elements.md)',
@@ -529,6 +531,7 @@ export function sceneLines(scenes, o = {}) {
     'data-scene="<role>" on each section. bleed: a picture, film, 3D or screen edge to edge · display: one page-wide line of type is the visual · object: the product or one thing large, alone · screen: the app’s own view at full size · split: picture and words share the screen, the picture to the edge · quiet: a small text spread, the pause · practical: a form, prices, FAQ, hours (the only place boxed panels belong)',
     'headings: D display (.h-display) 8 to 14vw on one line' + face + ' · S statement (.h-statement) 4.5 to 7vw' + face + ', two lines at most, where a chapter turns · q quiet (.h-quiet) caption size, under 2.5vw' + small + ': the picture is the big thing there. ' + quiet + ' of ' + scenes.length + ' headings are quiet (half at most); a heading dealt D or S is never set back to a section-heading size (40 to 56px at 1440 is neither role). One dominant thing a scene, a quiet scene under 25 words; the scale changes hard from scene to scene.',
   ];
+  out.push('captions: words on a photograph (a bleed or split scene, the photo-bleed hero and its returns, each hour of day-journey, each step of pinned-chapter or sideways-chapter): a type-only caption, class sc-caption, over the picture\'s own dark area or a soft scrim from its edge, or beside the picture on the page ground; never a filled panel, card or box over a photograph (no background, border or radius on the words).');
   if (prac.length) out.push('practical (' + prac.map((s) => s.id + (s.ground ? ' on ' + s.ground : '')).join(', ') + '): a scene like the others, on its dealt ground (the page’s or the colour idea’s), never a white or pale panel laid on a cream, coloured or dark page. The heading in the statement role' + face + '; the form or the prices at the scene’s scale: fields set straight on the ground in the page’s type (a rule under each or a tint of the ground, the label in the text face, inputs 18px or more), prices as large figures in a row or a plain list, one button. ' + (prac.length > 1 ? 'The two practical rows stand near the end of the page; ' : 'It stands near the end of the page; ') + 'prices, hours or a short form earlier on the page are set as plain lines inside a split or a quiet scene, never a third panel.');
   return out;
 }
