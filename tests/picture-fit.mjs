@@ -98,13 +98,24 @@ try {
       rows.push('tracewell ' + seed.slice(0, 6) + ' ' + p.hero + ' / ' + p.picture.id);
     }
     for (const seed of ['a32879258fa51fb9', 'fit-brisa-2']) {
-      const { p } = plan('brisa', ['--page', 'product', '--trade', 'consumer-product', '--has', 'photo,pictures:1,form', '--carry', 'figures', '--action', 'order', '--brief', BRIEF.brisa, '--seed', seed]);
-      assert.equal(p.picture.family, 'photo', 'Brisa (seed ' + seed + '): a product keeps its photograph, not ' + p.picture.id);
-      assert.notEqual(p.picture.id, 'photo duotone', 'Brisa (seed ' + seed + '): no duotone on no word');
+      const { p, out } = plan('brisa', ['--page', 'product', '--trade', 'consumer-product', '--has', 'photo,pictures:1,form', '--carry', 'figures', '--action', 'order', '--brief', BRIEF.brisa, '--seed', seed]);
+      // (deal-35 a: no photographs of the client's own, so the hero is the object in 3D, the big piece, held by an
+      // architecture made for one object; never a stand-in of the same kind of goods)
+      assert.equal(p.picture.id, 'three product-turn', 'Brisa (seed ' + seed + '): the object in 3D opens the page, not ' + p.picture.id);
+      assert.equal(p.big.id, 'product-turn'); assert.equal(p.big.row, p.scenes[0].id, 'Brisa: the big piece is the hero');
+      assert(['pinned-chapter', 'snap-chapters'].includes(p.architecture), 'Brisa (seed ' + seed + '): ' + p.architecture + ' holds no object');
+      assert(/^  photos +the brief names no photographs of the client.s own, so the product itself is modelled in code/m.test(out), 'Brisa: the photos line says use and setting only');
       assert(!hc.WINDOW.includes(p.hero) || p.hero === 'short-rise', 'Brisa (seed ' + seed + '): no window hero, ' + p.hero);
       rows.push('brisa ' + seed.slice(0, 6) + ' ' + p.hero + ' / ' + p.picture.id);
     }
-    ok('r16 briefs, two seeds each: Fieldnote and Tracewell deal the screen in a window hero (also from the hero row alone), Brisa keeps its photograph\n    ' + rows.join('\n    '));
+    // with the client's own product photographs: the photograph, and photo-bleed
+    for (const seed of ['fit-brisa-own-1', 'fit-brisa-own-2']) {
+      const { p } = plan('brisa-own', ['--page', 'product', '--trade', 'consumer-product', '--has', 'photo,pictures:8,form', '--carry', 'figures', '--action', 'order', '--sections', '7', '--brief', BRIEF.brisa + ' The client supplies eight product photographs.', '--seed', seed]);
+      assert.equal(p.picture.family, 'photo', 'Brisa with its own photographs (seed ' + seed + '): ' + p.picture.id);
+      assert.equal(p.big.id, 'photo-bleed', 'Brisa with its own photographs: big ' + p.big.id);
+      rows.push('brisa, own photographs ' + seed.slice(-1) + ' ' + p.hero + ' / ' + p.picture.id + ' / ' + p.architecture);
+    }
+    ok('r16 briefs, two seeds each: Fieldnote and Tracewell deal the screen in a window hero (also from the hero row alone), Brisa opens on the object in 3D (the photograph with its own)\n    ' + rows.join('\n    '));
   }
   // ---------------------------------------------------------------- a place, product, service or portfolio never opens on type alone
   {

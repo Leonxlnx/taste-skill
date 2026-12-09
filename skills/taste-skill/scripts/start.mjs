@@ -1178,7 +1178,9 @@ if (cmd === 'deal') {
   // (a software or tech hero row that shows a product view takes the screen idea and a window hero: fix-33a, r16 Fieldnote's
   // mapped hero "the transcript window with tagged moments" was dealt a word over bars)
   const mappedView = ['software', 'tech'].includes(page) && !!shows?.[0] && /\b(?:window|screens?|views?|dashboard|app|editor|inbox|interface|ui|workspace|transcript|trace|timeline|terminal|console|side ?bar|diff|board)\b/i.test(shows[0]);
-  const pictureBase = { page, brief: briefWords, has: [...assets], sections, seed, photoPage: photoOnPage, noPhotoHero: !!leadNote, physical, mappedView, artLed: page === 'gaming' && (assets.has('art') || ['lively', 'loud'].includes(temper)), recent: keep ? [] : recentIds('pictures') };
+  // (a physical product without photographs of the client's own opens on the object in 3D: deal-35 a)
+  const objectFirst = physical && ['product', 'tech'].includes(page) && !photosSupplied(briefWords) && !assets.has('film') && !assets.has('art');
+  const pictureBase = { objectFirst, page, brief: briefWords, has: [...assets], sections, seed, photoPage: photoOnPage, noPhotoHero: !!leadNote, physical, mappedView, artLed: page === 'gaming' && (assets.has('art') || ['lively', 'loud'].includes(temper)), recent: keep ? [] : recentIds('pictures') };
   const ideaForce = (typeof opt('picture') === 'string' ? opt('picture') : null) || keep?.picture?.id || null;
   const heroArgs = [
     '--type', pageType, '--kind', page, '--has', heroHas, '--carry', [...carry].join(','), '--temper', temper,
@@ -1212,6 +1214,8 @@ if (cmd === 'deal') {
     }
     if (!dealtHero) { dealtHero = run(dealPath, heroArgs); pictureDeal = pi.dealPicture({ ...pictureBase, carriedBy: dealtHero.hero.id }); }
   }
+  // (the hero is the object in 3D: the stand-ins of the same kind of goods go; photographs show use and setting only)
+  if (pictureDeal.pick.family === 'three' && objectFirst && photoNote) photoNote = 'the brief names no photographs of the client\'s own, so the product itself is modelled in code (the picture and big lines): no stand-in photograph of the same kind of goods anywhere on the page, which would show a second, different product. Photographs from the library show use and setting only (a desk, a hand, a room, the workshop, the material close up), marked data-source="stand-in" and listed under Client must supply. With the client\'s own product photographs in hand, say so in the brief and plan again: the page is then dealt photo-bleed.';
   // the headline scale and alignment deal.mjs dealt within the template's (deal-1 item 3): printed, recorded, measured
   const { hero, form, book, bookPlace, peekLine, bookLine, scale: heroScale, align: heroAlign, scaleLine, alignLine, files: heroFiles = {} } = dealtHero;
   const { palette, type, layout, typeNext = [] } = keep ? keptFrame(keep) : dealFrame(frameHistory, artPalette, hero.face === 'character' ? hero.id : null);
@@ -1679,7 +1683,7 @@ if (cmd === 'deal') {
   // zoom-through opens the hero's picture to the whole screen: only with the client's own wide photograph or film in hand
   // and a photograph idea on the hero (stand-ins are no strong wide photograph; r15 Osteria)
   const widePhoto = pictureDeal.pick.family === 'photo' && (assets.has('film') || assets.has('photo') && photosSupplied(briefWords));
-  const archOpts = { page, story: story.id, sections, brief: briefWords, has: [...assets, ...carry, ...(photoOnPage ? ['photo'] : []), ...(physical && ['product', 'tech'].includes(page) && pictureDeal.pick.family !== 'three' ? ['object'] : [])], seed, turn: turn.kinds, big: big?.kind === 'architecture' ? 'scene' : big?.kind, calm: opt('architecture') === 'calm', recent: keep ? [] : recentIds('architectures'), exclude: widePhoto ? [] : ['zoom-through'] };
+  const archOpts = { page, story: story.id, sections, brief: briefWords, has: [...assets, ...carry, ...(photoOnPage ? ['photo'] : []), ...(pictureDeal.pick.family === 'three' && pictureDeal.pick.id !== 'three terrain-flyover' ? ['object'] : [])], seed, turn: turn.kinds, big: big?.kind === 'architecture' ? 'scene' : big?.kind, calm: opt('architecture') === 'calm', recent: keep ? [] : recentIds('architectures'), exclude: widePhoto ? [] : ['zoom-through'] };
   let architecture = dealArchitecture({ ...archOpts, force: typeof opt('architecture') === 'string' ? opt('architecture') : null });
   // (a kept plan prints its own architecture: the seed deals it again, and it is taken by name only where that differs)
   if (keep?.architecture && typeof opt('architecture') !== 'string' && architecture.pick.id !== keep.architecture) architecture = dealArchitecture({ ...archOpts, force: keep.architecture });
@@ -1720,7 +1724,7 @@ if (cmd === 'deal') {
     : rhythm.sequence.map((f, i, all) => ({ id: i === 0 ? 'hero' : 'section ' + (i + 1) + ' (' + f + ')', family: f, shows: '', form: i === all.length - 1 && (ownFormClose || close === 'close-form') }));
   // (as the brief gave them: the product deal above leaves stand-in photographs out of the section deal)
   const pictureCount = Math.max(0, ...String(opt('has', '') || '').split(',').map(a => a.trim()).map(a => +(/^(?:pictures|photos):(\d+)$/.exec(a) || [])[1] || 0));
-  const bigPiece = sd.dealBig({ page, brief: briefWords, physical, photoPage: photoOnPage, photoRich: photoOnPage && (photosSupplied(briefWords) || /(?:^|,)\s*photos\s*(?:,|$)/.test(String(opt('carry', '') || '')) || pictureCount >= 4), typeBrand: pi.typeBrand(briefWords), art: assets.has('art'),
+  const bigPiece = sd.dealBig({ page, brief: briefWords, physical, photoPage: photoOnPage, photoRich: photoOnPage && photosSupplied(briefWords), typeBrand: pi.typeBrand(briefWords), art: assets.has('art'),
     picture: pictureDeal.pick, heroRow: sdRows[0]?.id || 'hero', turnRow: turn.row && turn.row !== sdRows[0]?.id ? turn.row : '', afterHero: sdRows[1]?.id || '', architecture: { id: architecture.pick.id, holds: !!architecture.held }, returns: pictureDeal.returns });
   const scenes = sd.dealScenes(sdRows, bigPiece, { page, physical, picture: pictureDeal.pick, heroSplit: /split|halves|diptych|beside|flank/.test(hero.id), heroQuiet: /quiet|small|compact/.test(String(heroScale || '')), returns: pictureDeal.returns, turnRow: turn.row || '', seed });
   const plan = {
@@ -1807,7 +1811,7 @@ if (cmd === 'deal') {
   pi.pictureLines(pictureDeal, piOpts).forEach((l, i) => i ? console.log(pad + l.split('<skill>').join(ref)) : line('picture', l.split('<skill>').join(ref)));
   if (gaveWay) console.log(pad + gaveWay + ' dealt for the hero gave way to the picture idea (one picture a hero)');
   line('wordmark', studyL.wordmark.split('<skill>').join(ref));
-  sd.bigLines(bigPiece, { photoPage: photoOnPage, architecture: { id: architecture.pick.id, holds: !!architecture.held } }).forEach((l, i) => i ? console.log(pad + l.split('<skill>').join(ref)) : line('big', l.split('<skill>').join(ref)));
+  sd.bigLines(bigPiece, { turnRow: turn.row || '', photoPage: photoOnPage, architecture: { id: architecture.pick.id, holds: !!architecture.held } }).forEach((l, i) => i ? console.log(pad + l.split('<skill>').join(ref)) : line('big', l.split('<skill>').join(ref)));
   sd.sceneLines(scenes).forEach((l, i) => i ? console.log(pad + l) : line('scenes', l));
   // where the booking bar stands, dealt per page (deal.mjs BOOK_PLACES); the gate's book-match holds the page to it
   if (book) line('booking', comps.form === 'close-form' ? bookLine : String(bookLine).replace('the full form at the close', 'the full form in its ' + comps.form + ' section (the dealt form composition)'));

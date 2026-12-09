@@ -83,14 +83,17 @@ export function dealArchitecture(opts = {}) {
     // show and a brief that names nothing for it count against it without ruling it out
     const fit = (a.kinds[0] === page ? 1.5 : 1) * (!story ? 1 : a.stories.indexOf(story) === 0 ? 1.5 : a.stories.includes(story) ? 1 : 0.4)
       * (a.holds && turn.length && !a.shows.some(k => turn.includes(k)) ? 0.5 : 1);
-    const says = Math.min(4, found.length) + have.length * 1.5;
-    return { a, found, have, weight: a.weight * fit * (says ? 1 + says : 0.3) };
+    // (the object in 3D as hero and spine: the architectures that hold one object while its qualities pass lead)
+    const says = Math.min(4, found.length) + have.length * 1.5 + (have.includes('object') ? 6 : 0);
+    return { a, found, have, weight: a.weight * fit * (says ? 1 + says : 0.3) * (hand.has('object') && !(a.has || []).includes('object') ? 0.12 : 1) };
   };
   let pool = [];
   if (!small && !opts.calm) {
     pool = all.filter(a => a !== classic).map(a => score(a, true)).filter(Boolean);
     if (!pool.length) pool = all.filter(a => a !== classic).map(a => score(a, false)).filter(Boolean);
   }
+  // (the object in 3D is hero and spine: only the architectures that hold one object while its qualities pass)
+  if (hand.has('object') && pool.some(p => p.have.includes('object'))) pool = pool.filter(p => p.have.includes('object'));
   if (!pool.length) pool.push({ a: classic, found: [], have: [], weight: 1 });
   // no architecture takes more than 30% of a pool of four or more (38% of three) (picture-idea.mjs capShares): the best fit stays the
   // most likely, and similar briefs still get different builds

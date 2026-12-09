@@ -23,10 +23,12 @@ the page stays flat.
 - A second 3D piece on the page, or a 3D piece next to a big CSS or canvas scene. One per page.
 - Text inside WebGL. Headlines and labels stay HTML over the canvas.
 - A product the client does not make in that shape. The piece shows the real object or nothing.
-- Photographs of the whole product next to the render: choose one. When the plan's `big` line deals `product-turn` on a
-  page that also carries photographs (a product with one or two stand-ins), the render is the product and the
-  photographs show it in use, its material close up or where it is made. A page carried by many photographs of the
-  goods is dealt `photo-bleed` instead, and the hero's picture idea is never the product turn beside photographs.
+- Photographs of the product next to the render: choose one. A product without photographs of the client's own is
+  dealt the model as hero and big piece (`data-big`), and the same model is what the page's architecture holds
+  (`pinned-chapter`, `snap-chapters`): closer, turned, another side for each quality. Library photographs on that page
+  show use and setting only (a desk, a hand, a room, the workshop, the material close up), never the same kind of
+  goods: that would be a second, different product. With the client's own product photographs the page is dealt
+  `photo-bleed` and no render.
 
 ## Markup
 

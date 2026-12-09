@@ -7,7 +7,7 @@
     software, tech without a device     screen             the app's own view full bleed, stepping through its states
     a product, a device                 product-turn       the object modelled in code with the three kit, turning
                                         exploded-assembly  when the brief names its parts
-                                        photo-bleed        when the page is carried by many photographs of the goods
+                                        photo-bleed        with the client's own photographs of the goods
     a place, a service, a portfolio     photo-bleed        the hero picture full bleed and one or two full-bleed returns
       without photographs               scene-map          a drawn map or scene (tools/draw.mjs), never beside photographs
     a pure type brand                   wordmark           the name drawn at page width
@@ -37,7 +37,7 @@ export function dealBig(o = {}) {
   if (pic.id === 'three terrain-flyover') { id = 'terrain-flyover'; why = 'the picture idea is the relief of the place with its route'; }
   else if (page === 'software' || (page === 'tech' && !o.physical)) { id = 'screen'; why = 'software shows its own screen'; }
   else if (page === 'product' || page === 'tech') {
-    if (o.photoRich && pic.family !== 'three') { id = 'photo-bleed'; why = 'the page is carried by photographs of the goods (no render of the same goods beside them)'; }
+    if ((o.photoRich || pic.family === 'photo' && o.picked) && pic.family !== 'three') { id = 'photo-bleed'; why = 'the client\'s own photographs of the goods carry the page (no render of the same goods beside them)'; }
     else if (PARTS.test(brief) && page === 'tech' || /\b(?:inside|modular|repairable|comes apart|exploded)\b/i.test(brief) || pic.id === 'three exploded-assembly') { id = 'exploded-assembly'; why = 'the brief names the parts of the object'; }
     else { id = 'product-turn'; why = 'a physical object: shown whole, large and turning'; }
   } else if (o.typeBrand && pic.family !== 'photo') { id = 'wordmark'; why = 'a type brand: the letters are the picture'; }
@@ -73,8 +73,9 @@ const MAKE = {
 export function bigLines(big, o = {}) {
   const out = [big.id + ' on ' + big.row + ' (' + big.why + '): ' + big.how + (big.inHero && !['product-turn', 'screen'].includes(big.id) ? '' : '; where it is held, 4 to 8 screens with one new beat a screen, never a full screen with nothing new') + '. Mark it data-big="' + big.id + '"; it covers at least half of the 1440x900 screen where it stands and is the largest thing on the page.'];
   out.push('make: ' + MAKE[big.id]);
-  if (['product-turn', 'exploded-assembly'].includes(big.id) && o.photoPage) out.push('with photographs on the page: they show the object in use, its material close up or where it is made, never the whole product alone beside the render (references/three.md)');
+  if (['product-turn', 'exploded-assembly'].includes(big.id)) out.push('photographs on this page show use and setting only (a desk, a hand, a room, the workshop, the material close up): never the same kind of goods from a photo library, which would show a second, different product beside the render (references/three.md)');
   if (['product-turn', 'exploded-assembly', 'terrain-flyover'].includes(big.id)) out.push('WebGL: starts in view, pauses off screen, pixel ratio 1.5 at most, a still poster before the start, on failure and under reduced motion');
+  if (big.inHero && ['product-turn', 'exploded-assembly'].includes(big.id) && o.architecture?.holds) out.push('It is hero and spine: the same model is what the architecture ' + o.architecture.id + ' holds' + (o.turnRow ? ' on ' + o.turnRow : '') + ' (one piece a page, carried from the hero: closer, turned, another side for each quality), never a second object or a photograph of it there');
   if (!big.inHero && o.architecture?.holds) out.push('It is what the architecture ' + o.architecture.id + ' holds on ' + big.row + ': one experience, the big piece inside its data-ar-track, never a second pin');
   return out;
 }

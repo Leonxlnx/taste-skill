@@ -167,7 +167,17 @@ export function pictureCandidates(o = {}) {
   // three: one piece a page, only where its index.json names the subject, never beside photographs of the same subject
   if (!fieldHero) for (const p of pieces) {
     const fit = THREE_FIT[p.id]; if (!fit || !fit.kinds.includes(page)) continue;
-    const hits = w.hits(fit.words); if (!hits.length) continue;
+    const hits = w.hits(fit.words);
+    // (a physical product without photographs of the client's own opens on the object itself, modelled in code: the
+    // 3D piece is hero and spine, and stand-in photographs show only use and setting, never the same kind of goods,
+    // which would be a second, different product; o.objectFirst from start.mjs, deal-35 a)
+    if (o.objectFirst && p.id !== 'terrain-flyover') {
+      const parts = /\b(?:inside|modular|repairable|comes apart|exploded|take[ns]? apart)\b/i.test(brief);
+      if ((p.id === 'exploded-assembly') !== parts) continue;
+      out.push({ id: 'three ' + p.id, family: 'three', weight: 3, why: 'a physical product without photographs of the client\'s own: the object itself, modelled in code' + (hits.length ? ' (the brief names ' + hits.slice(0, 3).join(', ') + ')' : ''), piece: p.id, shape: hits.length ? fit.shape(w) : '', own: !hits.length });
+      continue;
+    }
+    if (!hits.length) continue;
     if (photoPage && p.id !== 'terrain-flyover') continue;
     if (p.id === 'terrain-flyover' && INDOOR.test(brief) && !WALKED.test(w.text)) continue;
     if (p.id === 'exploded-assembly' && hits.length < 2 && !/\b(?:inside|parts|repair\w*|modular)\b/i.test(brief)) continue;
@@ -260,7 +270,7 @@ export function dealPicture(o = {}) {
   const ws = capShares(recentBehind(cands.map((c) => c.weight), cands.map((c) => c.id), o.recent));
   // (software, and tech with its product UI: the screen, never a ground or a word in its place; the rest of the pool
   // stays on the also-fit line. A hero that carries no screen (one given by name) takes what it carries)
-  let pick = forced || (screenFirst(o) && cands.find((c) => c.id === 'screen')) || null;
+  let pick = forced || (screenFirst(o) && cands.find((c) => c.id === 'screen')) || (o.objectFirst && cands.find((c) => c.family === 'three' && c.piece !== 'terrain-flyover')) || null;
   if (!pick) {
     const total = ws.reduce((s, w) => s + w, 0);
     let t = rng((o.seed ?? 1) + ':picture')() * total;
@@ -276,7 +286,7 @@ export function dealPicture(o = {}) {
   const once = pick.id === 'type wordmark' ? ['the close'] : pick.family === 'type' ? ['a full-bleed band in the middle third'] : ['scene', 'effect'].includes(pick.family) ? [] : returns;
   const back = o.closeField ? [...new Set(once.map((x) => (x === 'the close' ? 'a full-bleed band in the middle third' : x)))] : once;
   // (quietForce: a kept plan's own idea, printed as it was dealt)
-  return { pick, why: forced && !o.quietForce ? 'chosen with --picture' : !forced && pick.id === 'screen' && screenFirst(o) ? 'the product UI is in hand: the screen first' : 'dealt among ' + cands.length + ' that fit (' + famW.map((x) => x.f).join(', ') + ')', pool: cands.map((c) => ({ id: c.id, family: c.family, weight: +c.weight.toFixed(2) })), returns: back, small: !!(n && n <= 5) };
+  return { pick, why: forced && !o.quietForce ? 'chosen with --picture' : !forced && pick.id === 'screen' && screenFirst(o) ? 'the product UI is in hand: the screen first' : !forced && o.objectFirst && pick.family === 'three' ? 'no photographs of the client\'s own: the object in 3D first' : 'dealt among ' + cands.length + ' that fit (' + famW.map((x) => x.f).join(', ') + ')', pool: cands.map((c) => ({ id: c.id, family: c.family, weight: +c.weight.toFixed(2) })), returns: back, small: !!(n && n <= 5) };
 }
 
 // the brief as a command argument: no quotes, cut at a word within 80 characters
@@ -295,7 +305,7 @@ function make(p, o = {}) {
       if (p.ground === 'mark') return { make: 'node <skill>/tools/draw.mjs make mark --preset crop --from index.html --out assets/mark-crop.svg (the shape; --mark-path for the client\'s own mark), placed by the grounds kit: node <skill>/scripts/ground.mjs make mark --out assets/ground (one big crop, never the repeated field)', back: 'the same mark crop on the close' };
       return { make: 'node <skill>/scripts/ground.mjs make ' + p.ground + ' --out assets/ground, on the hero as <section class="ground" data-ground="' + p.ground + '"> (composition ' + p.comp + '; references/grounds.md)', back: 'the same ground on one band or the close (data-ground on that section)' };
     case 'three':
-      return { make: '<div data-three="' + p.piece + '"' + (p.shape ? ' data-three-opts=\'{"shape":"' + p.shape + '"}\'' : '') + '> with assets/three/kit.js and kit.css, its poster from node <skill>/scripts/three-poster.mjs (references/three.md; about 690 KB more script, lazy, paused off screen, the poster under reduced motion)', back: 'the piece\'s poster or a second view at full width (one live piece a page)' };
+      return { make: (p.own ? 'model the client\'s object in code on this piece (its own lathe, tube and extrude profile, the piece\'s light and materials; references/three.md): ' : '') + '<div data-three="' + p.piece + '"' + (p.shape ? ' data-three-opts=\'{"shape":"' + p.shape + '"}\'' : '') + '> with assets/three/kit.js and kit.css, its poster from node <skill>/scripts/three-poster.mjs (references/three.md; about 690 KB more script, lazy, paused off screen, the poster under reduced motion)', back: 'the piece\'s poster or a second view at full width (one live piece a page)' };
     case 'drawn':
       if (p.id === 'drawn world') return { make: 'the game\'s own world, drawn edge to edge (subskills/illustrate)', back: 'another place of the same world full bleed' };
       return { make: 'node <skill>/tools/draw.mjs make ' + p.draw.kind + ' --preset ' + p.draw.preset + ' --from index.html --ratio wide --out assets/' + p.draw.preset + '.svg (references/drawing.md; the headline over its calm sky)', back: 'a second crop of the same drawing (--ratio tall on a phone), or the ' + (p.draw.kind === 'map' ? 'scene of the place' : 'map of the place') + ' in the same hand' };
