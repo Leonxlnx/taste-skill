@@ -25,7 +25,11 @@
       win over --bg (or --ground), --surface, --ink, --muted, --accent, --accent-ink;
     - scroll progress: ctx.p, 0..1 over the nearest [data-three-track] ancestor (a tall section with a sticky
       stage: 0 when its top meets the top of the screen, 1 when its bottom meets the bottom), or else over the
-      host's own pass through the screen (a hero starts at 0); eased, so a jump of the scroll glides.
+      host's own pass through the screen (a hero starts at 0); eased, so a jump of the scroll glides;
+    - the same eased progress for the page: the CSS variable --three-p (0..1) on the track (or on the host when
+      there is no track), written each frame it changes, and a callback: mount(el, piece, { onProgress(p, raw) })
+      or stage(track, { onProgress }). HTML over the model reads the number the model reads, so words and
+      picture move in step. stage(el) works without a piece too (an HTML stage in a [data-three-track]).
 
   A piece is <id>/piece.js:
     export default {
@@ -280,6 +284,57 @@ function progressOf(el) {
   return clamp((y - from) / Math.max(1, to - from));
 }
 
+/* ------------------------------------------------------------------ the stage: one eased progress per track */
+
+// stage(el): the progress of a [data-three-track] (or of a host with no track), eased once and shared by the model
+// and the HTML over it. It writes --three-p on el and calls every onProgress(p, raw) listener when the value moves.
+// A piece mounted inside reads this value, so a caption and the model never drift apart. With no piece (an HTML
+// stage: a pinned screen, a drawing) call it yourself: import { stage } from kit.js; stage(track, { onProgress }).
+// Three.js is not loaded by this. Returns { el, p, raw, on(fn), tick(now), hold(p), destroy() }.
+const stages = HAS_DOM ? new WeakMap() : null;
+export function stage(el, options = {}) {
+  let st = stages.get(el);
+  if (st) { if (options.onProgress) st.on(options.onProgress); return st; }
+  const listeners = [];
+  let last = 0, lastNow = -1, raf = 0, visible = false, written = '', held = false;
+  st = {
+    el, p: 0, raw: 0, isTrack: el.hasAttribute('data-three-track'),
+    on(fn) { listeners.push(fn); fn(st.p, st.raw); return st; },
+    // one step of the easing; safe to call from several loops in one frame (the same timestamp steps once)
+    tick(now = performance.now()) {
+      if (held || now === lastNow) return st.p;
+      const dt = Math.min(0.05, last ? (now - last) / 1000 : 0);
+      last = lastNow = now;
+      st.raw = progressOf(el);
+      st.p += (st.raw - st.p) * (1 - Math.exp(-dt * 7));
+      if (Math.abs(st.raw - st.p) < 1e-4) st.p = st.raw;
+      apply();
+      return st.p;
+    },
+    // a fixed progress (a still, a poster): the scroll no longer moves it
+    hold(p) { held = true; st.raw = st.p = p; apply(); },
+    destroy() { cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener('scroll', kick); stages.delete(el); },
+  };
+  function apply() {
+    const v = st.p.toFixed(4);
+    if (v === written) return;
+    written = v;
+    el.style.setProperty('--three-p', v);
+    for (const fn of listeners) fn(st.p, st.raw);
+  }
+  // its own loop runs only while the value is still moving and the element is on screen
+  function loop(now) { raf = 0; st.tick(now); if (visible && !held && st.p !== st.raw) raf = requestAnimationFrame(loop); }
+  function kick() { if (!raf && visible && !held) { last = 0; raf = requestAnimationFrame(loop); } }
+  const io = new IntersectionObserver((ents) => { for (const e of ents) visible = e.isIntersecting; kick(); });
+  stages.set(el, st);
+  st.raw = st.p = config.still ? 0 : progressOf(el);
+  if (config.still) held = true;
+  apply();
+  if (options.onProgress) st.on(options.onProgress);
+  if (!config.still) { io.observe(el); window.addEventListener('scroll', kick, { passive: true }); window.addEventListener('resize', kick, { passive: true }); }
+  return st;
+}
+
 function reducedMotion() { return HAS_DOM && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
 
 function setupPoster(el) {
@@ -303,6 +358,9 @@ export function mount(el, piece, options = {}) {
   const set = (s) => { rec.state = s; el.dataset.threeState = s; };
   const reduced = reducedMotion();
   const hasPoster = !!el.getAttribute('data-three-poster');
+  // the eased progress lives on the track (or on the host): the page's HTML reads the same number
+  const st = stage(el.closest('[data-three-track]') || el, { onProgress: options.onProgress });
+  rec.stage = st;
   if (config.fallback || !('WebGLRenderingContext' in window)) { set('fallback'); return rec; }
   if (reduced && hasPoster && !config.still) { set('still'); return rec; }
 
@@ -343,7 +401,8 @@ export function mount(el, piece, options = {}) {
         p: 0, raw: 0, t: 0, still: stillOnly, w: 1, h: 1,
         kit: { studioEnv, contactShadow, labelTexture, placeLabels, pageFont, noise2, rng, mixHex, isDark, clamp, lerp, smooth, ease },
       };
-      ctx.raw = ctx.p = stillOnly ? (piece.posterAt ?? 0.35) : progressOf(el);
+      if (stillOnly) st.hold(piece.posterAt ?? 0.35); else st.tick();
+      ctx.raw = st.raw; ctx.p = st.p;
       api = await piece.mount(ctx);
       if (!ctx.camera) throw new Error('piece made no camera');
       const ro = new ResizeObserver(() => resize());
@@ -354,7 +413,7 @@ export function mount(el, piece, options = {}) {
         pause, resume, ctx, rec,
         snapshot(type = 'image/png', quality = 0.9, at) {
           const p = at ?? (piece.posterAt ?? 0.35);
-          ctx.raw = ctx.p = p; ctx.t = piece.posterTime ?? 0;
+          st.hold(p); ctx.raw = ctx.p = p; ctx.t = piece.posterTime ?? 0;
           // a JPEG has no alpha: paint the page's ground behind a transparent piece
           const opaque = type === 'image/jpeg' && !ctx.scene.background;
           if (opaque) renderer.setClearColor(ctx.palette.bg, 1);
@@ -372,7 +431,6 @@ export function mount(el, piece, options = {}) {
       if (stillOnly) { set('still'); return; }
       set('live');
       io2.observe(el);
-      window.addEventListener('scroll', onScroll, { passive: true });
       document.addEventListener('visibilitychange', () => (document.hidden ? pause() : onScreen && resume()));
     } catch (err) {
       rec.error = String(err && err.message || err);
@@ -393,14 +451,12 @@ export function mount(el, piece, options = {}) {
     api.resize?.(w, h);
     if (!running) draw(performance.now());
   }
-  function onScroll() { if (ctx) ctx.raw = progressOf(el); }
   function draw(now) {
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0);
     last = now;
     if (!stillOnly) {
-      ctx.raw = progressOf(el);
-      ctx.p += (ctx.raw - ctx.p) * (1 - Math.exp(-dt * 7));
-      if (Math.abs(ctx.raw - ctx.p) < 1e-4) ctx.p = ctx.raw;
+      st.tick(now);
+      ctx.raw = st.raw; ctx.p = st.p;
       ctx.t = (now - t0) / 1000;
     }
     api.frame(ctx.t, dt, stillOnly);
@@ -435,4 +491,4 @@ export async function mountAll(root = document, options = {}) {
   return out;
 }
 
-export default { mount, mountAll, config, loadThree, readPalette };
+export default { mount, mountAll, stage, config, loadThree, readPalette };
