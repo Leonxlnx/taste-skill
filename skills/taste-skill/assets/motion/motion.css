@@ -324,6 +324,10 @@ html.m-live.m-sdt [data-scroll].m-pin-p.m-pin-p { animation: none; }
 [data-scroll="parallax"] > :is(img, video, picture) {
   display: block; position: absolute; left: 0; top: calc(var(--depth, 96px) / -2); width: 100%; height: calc(100% + var(--depth, 96px)); object-fit: cover;
 }
+/* the oversize wins inside a kit frame too (gate-41 item 7, r20 Osteria: .frame__img's inset: 0 and height: 100%, a
+   stronger selector, held the photograph at the frame's size, so the travel showed the frame's edge) */
+:root [data-scroll="parallax"] > :is(img, video, picture, .frame__img) { inset: calc(var(--depth, 96px) / -2) auto auto 0; width: 100%; height: calc(100% + var(--depth, 96px)); max-width: none; }
+[data-scroll="parallax"] > picture > img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 html.m-live [data-scroll="parallax"] > :is(img, video, picture) { translate: 0 calc((var(--m-p) - .5) * var(--depth, 96px)); will-change: translate; }
 
 /* grow: a picture rises from an inset frame (--from, .76) to the full bleed as it comes to the middle */
