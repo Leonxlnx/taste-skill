@@ -598,7 +598,9 @@ function dealTypes(h, { axis = false, character = false } = {}) {
   // the first pairing has a display face with character more often than not (fix-37 item 2; r17: "small neutral sans
   // headlines ... no type character"): a serif with optical sizes, a slab, a wide or a condensed face, from the kind's
   // own list, else (software has none) from the other kinds'. The next two stay the kind's plain pairings, the exit.
-  const CHARACTER_SHARE = { software: 0.45, tech: 0.45, gaming: 0.5 };
+  // (software and tech: always, fix-38 item 6; r17 and r18 Tracewell were dealt IBM Plex and Funnel, plain grotesks
+  // the critic called neutral: a wide grotesk, a condensed one or a serif display there, the mono for code only)
+  const CHARACTER_SHARE = { software: 1, tech: 1, gaming: 0.5 };
   if (!expressive && !character && !axis && frameRand() < (CHARACTER_SHARE[page] ?? 0.7)) {
     const own = src.filter(hasCharacter);
     const wide = own.length >= 2 ? own : allTypes.filter(t => hasCharacter(t) && !isExpressiveType(t) && fits(t) && Object.values(t.kinds || {}).some(n => n > 0));

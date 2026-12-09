@@ -451,6 +451,8 @@ export function typeUse(o = {}) {
     d + (o.cls ? ' (' + o.cls + (o.weight ? ', ' + o.weight : '') + ')' : '') + ': every display heading (8 to 14vw, one line, leading 0.9 to 1), every statement heading (4.5 to 7vw, two lines at most, leading 1 to 1.08), the wordmark and the large figures. It is on the page at scale at least three times after the hero, never once in the hero only.',
     (one ? t + ' again, at reading sizes' : t) + ': leads, body, quiet headings, captions, fields, buttons, the nav.' + (o.mono ? ' ' + o.mono + ': code, commands and data in a product view, never a label or a heading.' : ' No mono on this page.')
       + (one ? ' One family carries both: the character comes from the jump in size, so nothing sits between 2.5vw and 4.5vw; when the name set at 12vw reads as a default face, take the next pairing.' : ''),
+    // (fix-38 item 6; r18: labels and body "too small to read" on every page; the gate's readable-size WARN measures it)
+    'sizes at 1440: body and leads 17px or more (a lead 19 to 22px), labels, captions, table text, fields and the nav 13px or more; on a phone body 16px or more. Small text is set in the text face at its regular weight, never light grey on a tint.',
   ] };
 }
 
