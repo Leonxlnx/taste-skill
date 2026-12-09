@@ -102,7 +102,8 @@ and `scenes: [{ id, role, heading }]`).
 - **One big piece a page, by brief.** Software: `screen` (the app's own view edge to edge, stepping through its
   states). A product or a device: `product-turn` (the object modelled in code with the three kit; `exploded-assembly`
   when the brief names its parts) as the hero's picture idea, held again by `pinned-chapter` or `snap-chapters` while
-  its qualities pass; `photo-bleed` when the brief names the client's own photographs of the goods. A place,
+  its qualities pass; `photo-bleed` when the brief names the client's own photographs of the goods, and for handmade
+  or organic goods with photographs on the page (ceramics, food, textiles, leather, plants: they read as CG in 3D). A place,
   a service, a portfolio with photographs: `photo-bleed`. No photographs and no software: `scene-map` (a drawn map or
   scene, never beside photographs); a pure type brand: `wordmark`. It stands in the hero when the hero's picture idea
   is the same thing, otherwise pinned on the turn's row, inside the architecture's `data-ar-track` when that holds the

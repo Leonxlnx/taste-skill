@@ -83,6 +83,14 @@ const SUBJECT_KINDS = new Set(['place', 'product', 'service']);
 const TYPE_BRAND = /\b(?:type ?foundry|foundry|typefaces?|fonts?|lettering|letterpress|calligraph\w+|writer|author|poet|novelist|essayist|copywriter|copywriting|ghostwriter|translator|publisher|publishing house|small press|literary|newsletter|zine)\b/i;
 export const typeBrand = (brief) => TYPE_BRAND.test(String(brief || ''));
 
+// handmade and organic goods read as CG when modelled in code: with photographs on the page they keep the photograph
+// (r16 Halde's glazes in photographs; a lathe bowl in WebGL does not hold beside them). Made, engineered objects take the
+// 3D opening. When the brief names both, the engineered side wins only with a mechanism in the brief
+const HANDMADE = /\b(?:handmade|hand-made|hand ?thrown|thrown on the wheel|ceramics?|pottery|stoneware|porcelain|earthenware|glazes?|glazed|clay|food|bread|bakery|baked|sourdough|pastr(?:y|ies)|cheese|chocolate|coffee beans?|roastery|roasted|tea leaves|textiles?|woven|linen|wool|knit(?:ted|wear)?|yarn|leather|wood ?carving|carved|plants?|flowers?|bouquets?|soaps?|cosmetics|skincare|candles?)\b/i;
+const ENGINEERED = /\b(?:metal|steel|alumin(?:i)?um|plastic|glass|device|appliance|tool|fan|kettle|lamp|speaker|bottle|headphones|keyboard|camera|drone|radio|watch|machine|gadget|hardware)\b/i;
+const MECHANISM = /\b(?:motor|battery|sensor|chip|usb(?:-c)?|bluetooth|firmware|circuit|brushless|charg(?:es|ing|er))\b/i;
+export const handmadeGoods = (brief) => { const b = String(brief || ''); return HANDMADE.test(b) && !(ENGINEERED.test(b) && MECHANISM.test(b)); };
+
 /* the product's own screen is the picture (references/picture-idea.md, fix-33a): software, and tech that is no physical
    device, with the product UI in hand (--has ui, a software page's default) or a hero row that shows a product view
    (o.mappedView, start.mjs), unless the brief says no screen. r16 Fieldnote: a notes app dealt bars behind a word, its
