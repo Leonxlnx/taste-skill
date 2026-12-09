@@ -57,3 +57,25 @@ export function experienceChecks(html, dot, skill) {
     msg: `the plan deals the architecture ${dealt} and the page holds ${tracks ? `${tracks} data-ar-track${tracks > 1 ? 's' : ''}${have.length ? ' of ' + have.join(', ') : ' of no known architecture'}` : 'no data-ar-track'}${named.length ? `; the Swap line names ${named.join(', ')}, which is not on the page` : swaps.length ? '; the Swap line names no built architecture (classic-stack is no swap)' : ''}`,
     fix: `build ${dealt} from assets/architecture/${dealt}.html (its data-ar-track and ${marks[dealt].cls ? '.' + marks[dealt].cls : 'its marks'}, with assets/architecture/architecture.js and .css) with the client's own content at each step (references/architecture.md); a swap to another built architecture is planned with start.mjs plan --architecture <id> and written as Swap: <id> | <why> in .taste-skill/copy.md` }];
 }
+
+// motion-dealt (fix-39 item 6, a WARN): a move the plan deals (plan.json patterns.motion[], not the page-wide heading
+// move of kind text-split-reveal) with no element marked data-move="<id>" on the page (the builder writes the mark on
+// the element that carries the move; the motion kit sets none), unless .taste-skill/report*.md, copy.md or a waiver
+// names the move as left out with a reason (r19 Tracewell: scrub and ground retone dealt, neither built).
+export function motionDealtChecks(html, dot) {
+  let plan = null;
+  try { plan = JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8')); } catch { return []; }
+  const moves = (plan && plan.patterns && Array.isArray(plan.patterns.motion) ? plan.patterns.motion : []).filter((m) => m && m.id && m.kind !== 'text-split-reveal');
+  if (!moves.length) return [];
+  const src = strip(html);
+  const marked = new Set([...src.matchAll(/\sdata-move\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)].flatMap((m) => String(m[1] ?? m[2] ?? m[3] ?? '').split(/\s+/)).filter(Boolean));
+  // the builder's own words: the report, the copy notes and the waivers
+  let words = '';
+  try { for (const f of fs.readdirSync(dot)) if (/^(report[\w.-]*\.(md|txt)|copy\.md)$/i.test(f)) words += '\n' + fs.readFileSync(path.join(dot, f), 'utf8'); } catch { /* none */ }
+  try { const w = JSON.parse(fs.readFileSync(path.join(dot, 'waivers.json'), 'utf8')); if (Array.isArray(w)) words += '\n' + w.map((x) => `${x.check || ''} ${x.target || ''} ${x.reason || ''}`).join('\n'); } catch { /* none */ }
+  const LEFT = /\b(left (it )?out|leave (it )?out|not built|never built|skipped|dropped|omitted|without it|no (picture|object|scene|ground change|room) for it)\b/i;
+  const named = (id) => words.split(/\r?\n/).some((l) => l.includes(id) && LEFT.test(l) && l.replace(id, '').replace(LEFT, '').replace(/[^\p{L}]+/gu, ' ').trim().split(' ').length >= 4);
+  return moves.filter((m) => !marked.has(m.id) && !named(m.id)).map((m) => ({ check: 'motion-dealt', where: `[data-move="${m.id}"]`, widths: [], from: 'gate',
+    msg: `the plan deals the move ${m.id} (${m.kind || 'a move'}${m.on ? ` on ${String(m.on).slice(0, 70)}` : ''}) and no element carries data-move="${m.id}"`,
+    fix: `build the move on the element whose object changes at that beat and mark it data-move="${m.id}" (references/motion.md); a move left out is named in .taste-skill/report.md with its id and the reason` }));
+}

@@ -89,6 +89,8 @@ How it holds:
 
 ## Moves as code
 
+Mark each dealt move on the element that carries it with `data-move="<move id>"` (the id from `plan.json` `patterns.motion`); the kit sets no mark itself. The gate WARNs `motion-dealt` for a dealt move (the heading move aside) with no mark, unless `.taste-skill/report.md` names it as left out with the reason.
+
 The library's most used moves, each as one attribute at a range a visitor sees. The plan prints the attribute under every dealt move (its `build` line). All of them are on one page: `assets/motion/moves.html`.
 
 | Dealt move (library kind) | Attribute | Range | Phone | Reduced motion, no script, a still |
