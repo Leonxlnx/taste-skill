@@ -333,7 +333,10 @@ let bookPlace = null;
 if (book) {
   const given = typeof opt('book-place') === 'string' ? BOOK_PLACES.find(p => p.id === opt('book-place')) : null;
   if (opt('book-place') && opt('book-place') !== true && !given) { console.error(`deal: unknown --book-place ${opt('book-place')} (one of ${BOOK_PLACES.map(p => p.id).join(', ')})`); process.exit(2); }
-  bookPlace = given || dealBookPlace(placeForm?.id || null, [...recentIds('bookPlaces').slice(-1), ...(hist.bookPlaces || []).slice(-1)], hero.id);
+  // (a page that ends on its own booking form carries one form: the bar is the nav's panel, never a bar on the hero or a
+  // band after it in the first screens; fix-40 deal item 8, r19 Chasa's bar at screens 2 and 10)
+  const late = opt('last-section') === 'form' ? BOOK_PLACES.find(p => p.id === 'nav') : null;
+  bookPlace = given || late || dealBookPlace(placeForm?.id || null, [...recentIds('bookPlaces').slice(-1), ...(hist.bookPlaces || []).slice(-1)], hero.id);
   if (!given && !opt('no-record')) recordIds({ bookPlaces: bookPlace.id });
 }
 const bookLine = !bookPlace ? null : bookPlace.id + ' (dealt per page; the gate measures where the bar stands): ' + bookPlace.how + '. Same fields everywhere: day or dates, guests, time or room, the "from" price and the main button; its link on phones; the full form at the close';

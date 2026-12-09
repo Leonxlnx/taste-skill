@@ -173,9 +173,12 @@ export function dealScenes(rows = [], big = {}, o = {}) {
   if (closeAt > 0) { role[closeAt] = 'quiet'; locked[closeAt] = true; }
   // practical: two at most and near the end (the last three rows), the form and the prices first; prices or hours earlier
   // on the page are set as plain lines beside a picture (a split) or in a quiet spread
-  const prac = rows.map((r, i) => ({ r, i })).filter(({ r, i }) => i > 0 && !locked[i] && i >= Math.max(1, n - 3 - (closeAt > 0 ? 1 : 0)) && (PRACTICAL.test(r.family || '') || r.form)).sort((a, b) => PRACTICAL_RANK(b.r, b.i, n) - PRACTICAL_RANK(a.r, a.i, n));
-  const kept = [];
-  for (const p of prac) { if (kept.length >= 2) break; if (kept.some((k) => Math.abs(k - p.i) === 1)) continue; kept.push(p.i); role[p.i] = 'practical'; locked[p.i] = true; }
+  // (fix-40 deal item 8, no forms before the story: never in the first three scenes after the hero on a page of six or
+  // more, only the last row on a shorter one; one form scene a page, a price list may be the second practical)
+  const early = n >= 6 ? 4 : n - 1;
+  const prac = rows.map((r, i) => ({ r, i })).filter(({ r, i }) => i > 0 && !locked[i] && i >= Math.max(1, early, n - 3 - (closeAt > 0 ? 1 : 0)) && (PRACTICAL.test(r.family || '') || r.form)).sort((a, b) => PRACTICAL_RANK(b.r, b.i, n) - PRACTICAL_RANK(a.r, a.i, n));
+  const kept = [], FORMISH = (r) => r.form || /form|booking|contact|order/.test(r.family || '');
+  for (const p of prac) { if (kept.length >= 2) break; if (kept.some((k) => Math.abs(k - p.i) === 1)) continue; if (FORMISH(p.r) && kept.some((k) => FORMISH(rows[k]))) continue; kept.push(p.i); role[p.i] = 'practical'; locked[p.i] = true; }
   // the subject scenes: three after the hero (the big piece counts, wherever it stands)
   const subjectRoles = page === 'software' || (page === 'tech' && !o.physical) ? ['screen', 'bleed', 'object'] : page === 'product' || page === 'tech' ? ['object', 'bleed'] : ['bleed', 'object'];
   const free = () => rows.map((r, i) => i).filter((i) => i > 0 && !role[i]);
