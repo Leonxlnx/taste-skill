@@ -164,6 +164,15 @@ html[data-pictures] :is(.pl-photo, .media, figure:has(> img), figure:has(> pictu
 }
 html[data-pictures="soft"] [data-picture-mask] { border-start-start-radius: 28% 38%; overflow: clip; }
 
+/* One grade for the page's photographs (fix-40 item 11): the plan names it (plan.json grade), the builder sets
+   <html data-grade="warm|neutral|cool|mono">. A filter on photographs only: never a built still, a 3D poster or
+   canvas, an app screen, an svg or a drawing. */
+html[data-grade="warm"] { --grade-filter: sepia(.14) saturate(1.05) hue-rotate(-5deg); }
+html[data-grade="neutral"] { --grade-filter: saturate(.9) contrast(1.02); }
+html[data-grade="cool"] { --grade-filter: saturate(.86) hue-rotate(8deg) brightness(1.02); }
+html[data-grade="mono"] { --grade-filter: grayscale(1) contrast(1.05); }
+html[data-grade] main :is(img.photo, .pl-photo img, figure img, picture img, img.hero__bg, .sc-media img, img[data-ar-state], [data-ar-state] img, img[data-source]):not([data-source^="built"], [data-source^="drawn"], .three-still, .three-poster, [src$=".svg"], [src^="data:image/svg"]):not([data-ui] *, .three *, [data-three] *, [data-drawn] *, [role="img"]:not(picture) *) { filter: var(--grade-filter, none); }
+
 /* ---------------------------------------------------------------- section grounds */
 :root, .ground-base {
   --bg: var(--p-bg); --surface: var(--p-surface); --ink: var(--p-ink); --muted: var(--p-muted);

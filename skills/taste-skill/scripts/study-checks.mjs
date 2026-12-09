@@ -269,6 +269,30 @@ export function studyLib(grounds, typeIdea = false) {
       scrollTo(0, 0);
       return { kind, top: top1 ? { sel: sel(top1.el), vw: vw(top1.size), px: Math.round(top1.size), text: top1.text } : null, scenes, cuts: [...cuts.values()], voids, forms, practical, screens: +(total / H).toFixed(1) };
     },
+    // photo-grade (fix-40 item 11): each photograph's mean colour in CIELAB, read from its file through a canvas (64 px
+    // wide), photographs only: no built still (data-source="built"), no 3D poster, app screen or drawing
+    async grades() {
+      const out = [];
+      const lab = (r, g, b) => { const f = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; const R = f(r), G = f(g), B = f(b);
+        const X = (0.4124 * R + 0.3576 * G + 0.1805 * B) / 0.95047, Y = 0.2126 * R + 0.7152 * G + 0.0722 * B, Z = (0.0193 * R + 0.1192 * G + 0.9505 * B) / 1.08883;
+        const k = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116); const fx = k(X), fy = k(Y), fz = k(Z); return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)]; };
+      const seen = new Set();
+      for (const img of document.querySelectorAll('main img')) {
+        if (img.closest(WINDOW + ', [role="img"]:not(picture), .three, [data-three], [data-drawn], svg') || /^(built|drawn|render)/i.test(img.getAttribute('data-source') || '') || img.classList.contains('three-still') || img.classList.contains('three-poster')) continue;
+        const src = img.currentSrc || img.src; if (!src || /\.svg(\?|$)|^data:image\/svg/i.test(src) || seen.has(src.replace(/-\d+(x\d+)?(\.\w+)$/, '$2'))) continue;
+        const r = img.getBoundingClientRect(); if (r.width * r.height < 200 * 150 && img.naturalWidth * img.naturalHeight < 400 * 300) continue;
+        try { if (!img.complete) await img.decode(); } catch { continue; }
+        if (!img.naturalWidth) continue;
+        seen.add(src.replace(/-\d+(x\d+)?(\.\w+)$/, '$2'));
+        const w = 64, h = Math.max(1, Math.round(64 * img.naturalHeight / img.naturalWidth)), cv = Object.assign(document.createElement('canvas'), { width: w, height: h }), cx = cv.getContext('2d', { willReadFrequently: true });
+        try { cx.drawImage(img, 0, 0, w, h); const d = cx.getImageData(0, 0, w, h).data; let L = 0, A = 0, Bb = 0, C = 0, n = 0;
+          for (let i = 0; i < d.length; i += 4) { const q = lab(d[i], d[i + 1], d[i + 2]); L += q[0]; A += q[1]; Bb += q[2]; C += Math.hypot(q[1], q[2]); n++; }
+          out.push({ src: src.split('/').pop().slice(0, 50), L: +(L / n).toFixed(1), a: +(A / n).toFixed(1), b: +(Bb / n).toFixed(1), C: +(C / n).toFixed(1) });
+        } catch { /* a picture from another origin: not read */ }
+        if (out.length >= 24) break;
+      }
+      return { photos: out, grade: document.documentElement.getAttribute('data-grade') || '' };
+    },
     // caption-box (fix-39 item 4): a text block whose own background is a solid or near-solid fill (alpha over 0.6)
     // and whose box lies inside a photograph or a film of a composed scene ([data-scene] not practical, [data-big],
     // [data-ar-track], [data-signature]), read at every half screen (a held stage changes its picture). Mocks, forms,
@@ -486,6 +510,17 @@ export function groundFindings(G, colour) {
 }
 const UTILITY = /^(privacy( policy| notice)?|datenschutz(erkl(ä|ae)rung)?|terms( of (use|service|sale)| and conditions)?|agb|imprint|impressum|legal( notice)?|credits|cookies?( policy)?|docs?|documentation|changelog|api( reference)?|status|404|not found)$/i;
 
+// photo-grade: three photographs or more whose mean b* (warm to cool) spans 10 or more, or whose mean chroma spans 14
+export function gradeFindings(PG) {
+  const P = PG.photos || []; if (P.length < 3) return [];
+  const span = (k) => { const v = P.map((p) => p[k]); return { lo: Math.min(...v), hi: Math.max(...v), d: +(Math.max(...v) - Math.min(...v)).toFixed(1) }; };
+  const b = span('b'), c = span('C');
+  if (b.d < 10 && c.d < 14) return [];
+  const warm = P.reduce((m, p) => (p.b > m.b ? p : m)), cool = P.reduce((m, p) => (p.b < m.b ? p : m)), grey = P.reduce((m, p) => (p.C < m.C ? p : m)), rich = P.reduce((m, p) => (p.C > m.C ? p : m));
+  const parts = [b.d >= 10 ? `warmth b* ${b.lo} to ${b.hi} (spread ${b.d}: ${warm.src} warmest, ${cool.src} coolest)` : '', c.d >= 14 ? `colourfulness chroma ${c.lo} to ${c.hi} (spread ${c.d}: ${rich.src} richest, ${grey.src} greyest)` : ''].filter(Boolean);
+  return [{ check: 'photo-grade', sev: 'WARN', id: 0, sel: '(the page)', text: '', msg: `${P.length} photographs in more than one grade, measured in their files: ${parts.join('; ')}${PG.grade ? `; the page's data-grade="${PG.grade}" filter evens them only in part` : ''}`, fix: studyMod.fixes['photo-grade'] }];
+}
+
 // fix-40 items 8 to 10 from the walk above
 export function fortyFindings(X) {
   const F = [];
@@ -515,6 +550,7 @@ export const studyMod = {
     { id: 'stage-cut', sev: 'FAIL', what: 'a heading or display line inside a held stage cut by the top edge or the nav at a scroll step at 1440' },
     { id: 'void-screen', sev: 'WARN', what: 'a scroll step at 1440 where pictures, canvases and text cover under 15% of the screen and no text reaches 4.5vw' },
     { id: 'forms-twice', sev: 'WARN', what: 'more than one form or booking widget outside the nav, or a practical scene within the first three screens after the hero (not on a tool)' },
+    { id: 'photo-grade', sev: 'WARN', what: 'three photographs or more whose mean warmth (Lab b*) spans 10 or more, or whose mean chroma spans 14 or more' },
     { id: 'caption-box', sev: 'WARN', what: 'captions in a filled panel (a fill over 0.6 alpha) over the photographs or films of composed scenes, on two pictures or more or on the picture of the first screen' },
     { id: 'big-missing', sev: 'FAIL', what: 'the plan deals a big piece (plan.json big: { id, row, how }) and no [data-big="<id>"] covers half the 1440 x 900 screen at its largest moment' },
   ],
@@ -529,6 +565,7 @@ export const studyMod = {
     'stage-cut': 'keep every heading of a held stage below the nav and the top edge for the whole hold: start the stage under the nav (top: var(--nav)), or move the words down as the stage holds',
     'void-screen': 'let something own that screen: the scene\u2019s picture larger or held, the statement at its size, or less scroll there (a shorter hold, less padding)',
     'forms-twice': 'one form scene a page, after the story has started (not in the first three screens after the hero); the nav action and the close\u2019s button lead to it',
+    'photo-grade': 'choose photographs in one light (the plan\u2019s grade: warm, neutral, cool or mono), set data-grade on <html> so the kit grades every photograph alike, and replace the one far off',
     'caption-box': 'set the caption as type on the picture: over its own dark area or a scrim from its edge (.sc-caption, the scrim of a bleed scene), or beside the picture on the page ground; no filled box, border or radius behind words on a photograph (references/scene.md)',
     'big-missing': 'build the plan\'s big piece as its big line says, mark it data-big="<id>" and let it fill half the screen or more at its largest moment (in the hero, or pinned on its row); a page that leaves it out does not pass',
   },
@@ -602,6 +639,9 @@ export const studyMod = {
       // stage-cut (FAIL), void-screen (WARN), forms-twice (WARN)
       const X = await ctx.safe('type-event', () => tab.eval('window.__st.fortyPass(' + JSON.stringify(ctx.type || '') + ')', 240000));
       if (X) F.push(...fortyFindings(X));
+      // photo-grade (fix-40 item 11): the photographs' mean warmth (b*) or colourfulness (chroma) far apart
+      const PG = await ctx.safe('photo-grade', () => tab.eval('window.__st.grades()', 120000));
+      if (PG) F.push(...gradeFindings(PG));
       // caption-box (fix-39 item 4): filled caption panels over the photographs of composed scenes, on two pictures or more
       const CB = await ctx.safe('caption-box', () => tab.eval('window.__st.captionBoxes()', 180000));
       if (CB && CB.boxes.length && (CB.pictures >= 2 || CB.boxes.some((b) => b.hero))) F.push({ check: 'caption-box', sev: 'WARN', id: 0, sel: CB.boxes.slice(0, 3).map((b) => b.sel).join(', '), text: '',
