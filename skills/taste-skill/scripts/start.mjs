@@ -79,7 +79,7 @@
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import { dealRhythm } from './page-rhythm.mjs';
-import { briefCommand, partsDeck, partFits, dealPart, closeHasPicture } from './lib/parts.mjs';
+import { briefCommand, partsDeck, partFits, dealPart, closeHasPicture, placeCount, placesFit } from './lib/parts.mjs';
 import { mascotRequest } from './heading-copy.mjs';
 import { suppliedStreet } from './place-address.mjs';
 import path from 'node:path';
@@ -857,7 +857,7 @@ function dealLayout(h) {
   const namedStreet = opt('street');
   const hasStreet = !!suppliedStreet(briefWords) || typeof namedStreet === 'string' && briefWords.toLowerCase().includes(namedStreet.toLowerCase()) &&
     (/\p{L}/u.test(namedStreet) && /\d/.test(namedStreet) || /^(?:rue|via|calle|rua|avenida|quai|chemin|piazza)\s+\S/i.test(namedStreet));
-  const partPage = { kind: k, temper, pictures, carry: carry === undefined ? undefined : new Set(String(carry).split(',').map(x => x.trim())), action, logo: materials.includes('logo'), street: hasStreet, command: briefCommand(briefWords) };
+  const partPage = { kind: k, temper, pictures, carry: carry === undefined ? undefined : new Set(String(carry).split(',').map(x => x.trim())), action, logo: materials.includes('logo'), street: hasStreet, command: briefCommand(briefWords), places: placeCount(briefWords, materials) };
   // one booking place a page: a dated booking takes its bar where deal.mjs deals it (foot, words, section, nav, ride),
   // so a nav that carries its own booking form is not dealt beside it (r13 Osteria Lume: the nav's fields and a riding bar)
   const dealtBar = action === 'booking' && k === 'place' && ['stay', 'table', 'class'].includes(String(opt('booking')));
@@ -1295,16 +1295,9 @@ if (cmd === 'deal') {
   const common = ['--page', page, '--history', histFile, '--seed', seed, ...(tone ? ['--tone', tone] : []),
     ...(opt('no-record') ? ['--no-record'] : [])];
   // how many shops, offices or venues the client has: --has locations:N, else the brief's words ("two shops", "our
-  // branches", "studios in Leipzig and Halle"), else one; a section of several (manifest needs.locations) needs as many
-  const locationCount = (words, has) => {
-    const given = [...has].map(a => /^locations:(\d+)$/.exec(a)).find(Boolean);
-    if (given) return Number(given[1]);
-    const PLACES = /(?:shops|stores|locations|branches|cafes|cafés|bakeries|studios|offices|venues|restaurants|bars|salons|clinics|outlets)/.source;
-    const n = { two: 2, both: 2, three: 3, four: 4, five: 5, six: 6, several: 2 };
-    const m = new RegExp(/\b(two|both|three|four|five|six|several|[2-9])\s+(?:\w+\s+)?/.source + PLACES + /\b/.source, 'i').exec(words || '');
-    if (m) return n[m[1].toLowerCase()] || Number(m[1]) || 2;
-    return new RegExp(/\b(?:our|its|their)\s+(?:\w+\s+)?/.source + PLACES + /\b|\b/.source + PLACES + /\s+in\s+\p{Lu}\p{L}+(?:\s*,\s*\p{Lu}\p{L}+)*\s+and\s+\p{Lu}/.source, 'iu').test(words || '') ? 2 : 1;
-  };
+  // branches", "studios in Leipzig and Halle", "a group of three guesthouses"), else one; a section of several (manifest
+  // needs.locations, or a count in needs.places) needs as many (lib/parts.mjs placeCount, deal-41 item 4)
+  const locationCount = (words, has) => placeCount(words, has);
   // the content rows after the hero (the close row too on a short page): the rows the library deals patterns, moves and
   // the big moment to
   const contentRows = rows.length
@@ -1317,8 +1310,15 @@ if (cmd === 'deal') {
     ui: assets.has('ui'), logos: [...assets].some(a => /^logos(?::\d+)?$/.test(a)),
     steps: carry.has('steps'), list: carry.has('list'), figures: carry.has('figures'), words: carry.has('words'), locations: locationCount(briefWords, assets),
     // the plans the brief sells (--has plans:<n>): a price row takes the pricing sections of that count (library.mjs rowPlans)
-    plans: Math.max(0, ...[...assets].map(a => /^plans:(\d+)$/.exec(a)?.[1] || 0).map(Number)) || null };
-  const { dealLibrary, dealBig, sceneRow, patternLines, MOVE_ATTRS, PIN_MOVES } = await import('./library.mjs');
+    plans: Math.max(0, ...[...assets].map(a => /^plans:(\d+)$/.exec(a)?.[1] || 0).map(Number)) || null,
+    // the pictures the page can fill (deal-41 item 3): the photographs in hand (--has pictures:<n>; none counted, as many as
+    // can be found) and the product's views (--has views:<n>); a pattern that needs more is not dealt (library.mjs picturesFor)
+    photoCount: Math.max(0, ...[...assets].map(a => /^(?:pictures|photos):(\d+)$/.exec(a)?.[1] || 0).map(Number)) || null,
+    views: Math.max(0, ...[...assets].map(a => /^views:(\d+)$/.exec(a)?.[1] || 0).map(Number)) || null,
+    // the named list the copy holds (--has names:<n>: dishes, dates, towns): a list row takes a kit section built for about
+    // that many items (deal-41 item 7, library.mjs rowItems)
+    names: Math.max(0, ...[...assets].map(a => /^names:(\d+)$/.exec(a)?.[1] || 0).map(Number)) || null };
+  const { dealLibrary, dealBig, sceneRow, patternLines, MOVE_ATTRS, PIN_MOVES, MOVE_IN_PLACE, unpinnedMove } = await import('./library.mjs');
   // the story's turn (references/story.md, The turn; library/stories.json turn): the row where the client's offer changes
   // something and the kinds of change it shows, its own first. The notes' Turn line wins ("Turn: #waitlist | change |
   // ..."), else the shape's turn beat on the section plan. The big moment is dealt by these kinds and stands on that row.
@@ -1487,7 +1487,8 @@ if (cmd === 'deal') {
       layout.grounds ={ ...layout.grounds, pattern: expressive ? layout.grounds.pattern : 'band', bySection: by };
       const own = FOOTER_GROUND[layout.footer];
       if (!expressive && own && own !== 'ground-inverse') {
-        const alt = PART_DECK.filter(e => e.part === 'footer' && e.kinds.includes(page) && (!FOOTER_GROUND[e.id] || FOOTER_GROUND[e.id] === 'ground-inverse')).map(e => e.id);
+        // (a footer of several houses only for a client with several: deal-41 item 4)
+        const alt = PART_DECK.filter(e => e.part === 'footer' && e.kinds.includes(page) && (!FOOTER_GROUND[e.id] || FOOTER_GROUND[e.id] === 'ground-inverse') && placesFit(e.needs || {}, libContent.locations)).map(e => e.id);
         if (alt.length) {
           layout.footer = alt[Math.floor(rng(seed + ':scene-footer')() * alt.length)];
           const fh = frameHistory.layout?.[page + ':footer'];
@@ -1846,6 +1847,9 @@ if (cmd === 'deal') {
       h.patternsLast = library.sections.map(s => s.id);
     }
   }
+  // the page's one held stage (its big moment: a held architecture, the scene, a kit section that holds, the builder's own
+  // held turn), named for the move lines: beside it no move pins (deal-41 item 1)
+  const heldStage = big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) ? ({ architecture: 'the architecture ' + big.id, scene: 'the scene ' + big.id, kit: 'the kit section ' + big.id }[big.kind] || 'your own held stage') + (big.row ? ' on ' + String(big.row).split(/\s/)[0] : '') : '';
   // the moves land where their object changes (fix-39 deal item 3; r19: Tracewell's scrub on #install and colour turn on
   // #pricing, Osteria's parallax on #visit were never built, the line let them go): a scrub, a pin, a scale, a parallax or
   // a counter on the scene that changes (the signature, the big piece's or the architecture's held row, the back half's
@@ -1873,6 +1877,19 @@ if (cmd === 'deal') {
       used.add(row); kept.push({ ...m, on: row === was ? m.on : row + what(row) });
     }
     library.motion = kept;
+    // one pin a page (deal-41 item 1; r20 Tracewell: a pin sequence on #install beside the pinned-chapter architecture,
+    // whose line says none pinned): beside the page's held stage a move that pins by its kind is dealt again as one that
+    // does not (library.mjs unpinnedMove: a scrub, a scale or a parallax on the same row), else built in place; a move whose
+    // studied numbers say pinned prints them without the pin (patternLines, held)
+    if (heldStage) {
+      const freed = new Set();
+      library.motion = library.motion.map(m => {
+        if (!PIN_MOVES.includes(m.kind)) return m;
+        freed.add(rowOf(m.on));
+        return unpinnedMove(m, { kind: page, content: libContent, temper, rand: rng(seed + ':unpin:' + m.id), recent: recentIds('patterns'), taken: library.motion.map(x => x.id) }) || { ...m, inPlace: true };
+      });
+      if (Array.isArray(library.pinned)) library.pinned = library.pinned.filter(r => !freed.has(rowOf(r)));
+    }
   }
   // one grade for the page's photographs (fix-40 deal item 10; the r19 critic: stock in three colour grades): warm for food,
   // handmade goods, places and care or a warm accent, cool for software, tech and finance or a cool accent, mono when the
@@ -1888,7 +1905,7 @@ if (cmd === 'deal') {
       : ['software', 'tech', 'finance'].includes(fit) || TECH.has(page) || (hue !== null && hue > 180 && hue < 290) ? 'cool' : 'neutral';
     return { id, ...G[id] };
   })();
-  const typeEv = sd.typeEvents(scenes, { ...bigPiece, ...storyBack }, { brief: briefWords, name: clientName, page, turnRow: turn.row || '', signature: signatureRow });
+  const typeEv = sd.typeEvents(scenes, { ...bigPiece, ...storyBack }, { brief: briefWords, name: clientName, page, turnRow: turn.row || '', signature: signatureRow, rows: sdRows });
   const plan = {
     architecture: architecture.pick.id,
     ...(photoGrade ? { grade: photoGrade } : {}), typeEvents: typeEv,
@@ -2066,7 +2083,14 @@ if (cmd === 'deal') {
   if (leadNote) line('hero photo', leadNote);
   else if (!techPage || assets.has('photo')) line('photos', "show the subject itself with client pictures, a built view or a matching photograph (references/photos.md)");
   // fewer and right (fix-37 item 4): the brief's subject words in every search, five or six at most without the client's own, each in a named scene
-  if (photoOnPage || assets.has('photo') || pictureDeal.pick.family === 'photo') sd.photoLines(scenes, { brief: briefWords, trade, client: photosSupplied(briefWords), big: bigPiece, beats: stageBeats }).forEach(l => line('photos', l));
+  // (the photo cap counts what the dealt parts take, deal-41 item 7: the hero template's own photographs, the distinct
+  // pictures in the hero section of its demo, one when it shows none)
+  const heroPictures = (() => { try {
+    const html = fs.readFileSync(path.join(skill, 'assets', 'layout', 'hero-' + hero.id + '.html'), 'utf8');
+    const sec = (html.match(/<(section|header)\b[^>]*class="[^"]*\bhero\b[\s\S]*?<\/\1>/i) || [''])[0];
+    return new Set([...sec.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)].map(m => m[1].replace(/^.*\//, '').replace(/-\d+\.\w+$/, ''))).size || 1;
+  } catch { return 1; } })();
+  if (photoOnPage || assets.has('photo') || pictureDeal.pick.family === 'photo') sd.photoLines(scenes, { brief: briefWords, trade, client: photosSupplied(briefWords), big: bigPiece, beats: stageBeats, hero: heroPictures, heldRow: big?.row || '', inHand: pictureCount }).forEach(l => line('photos', l));
   line('reveals', reveals === 'rise' ? 'rise · the sections that carry a beat reveal as they enter, about a third to a half and two at least (the gate WARNs one entrance on more than 70% of the sections); the others sit still or carry a scroll detail: ' + (headingReveal ? 'data-reveal="heading" on its h2 (it arrives as the headings line says)' : 'data-reveal="lines" on its h2 (the lines rise from a mask)') + ', "stagger" on a list or grid and "up" on a block (the content follows 60 to 90ms apart), "up" or "stagger" on a picture or product window too (it takes the reveal size line); 600 to 900ms on the page\'s curve (a picture\'s larger reveal 1000ms), travel 16px for text, what arrives together at most 240ms apart, never a bounce; no reveal inside a block that itself reveals, none on an element that carries a data-scroll. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
     : reveals === 'fade' ? 'fade · mark one section content block data-reveal="fade".' : 'none');
   // the library deal: section patterns on their rows and motion moves, each with its blueprint
@@ -2097,11 +2121,26 @@ if (cmd === 'deal') {
   const turnTo = [...new Set(plan.grounds?.bySection || [])].filter(g => g !== 'page').map(groundName);
   const beatOn = on => { const b = rowBeat(String(on).split(/\s/)[0]); return b ? ' · shows: ' + b + ' (dealt where that scene\'s object changes: build it there)'
     : /^every\b/.test(String(on)) ? ' · shows: every heading, in the page\'s one heading grammar (no beat of its own)' : ' · shows: the beat of the row you build it on; on none, leave it out'; };
-  library.motion.forEach((m, i) => { line('move ' + (i + 1), m.id + ' (' + m.kind + ') on ' + m.on + beatOn(m.on) + (m.kind === 'colour-turn' ? ': it turns that section to the dealt ' + (turnTo.join(' or ') || 'second') + ' ground (put that ground there), never a colour of its own' : ''));
+  // the page's own grounds and ink for a move's colours (deal-41 item 2; r20 Tracewell: a colour turn printed "from fill
+  // #000000, to fill #d60001", a studied site's red): a colour turn turns from the ground of the scene before its row to its
+  // row's dealt ground, each printed with its token and hex; a studied colour in the numbers becomes one of these
+  const GROUND_NAME = { '--p-bg': 'the page ground', '--p-surface': 'the tint ground', '--p-accent': 'the brand ground', '--p-inv-bg': 'the opposite ground', '--p-inv-surface': 'the opposite ground\'s shade' };
+  const groundOf = t => t + (sceneHex[t] ? ' ' + sceneHex[t] : '') + ' (' + (GROUND_NAME[t] || 'a dealt ground') + ')';
+  const moveOwn = m => {
+    const on = String(m.on || ''), at = scenes.map((s, j) => [s, j]).filter(([s]) => on === s.id || on.startsWith(s.id + ' ')).sort((a, b) => b[0].id.length - a[0].id.length)[0];
+    const to = at?.[0].ground || '--p-bg', before = at && at[1] > 0 ? scenes[at[1] - 1].ground : '--p-bg';
+    const from = before && before !== to ? before : to !== '--p-bg' ? '--p-bg' : '';
+    return { from: from ? groundOf(from) : '', to: groundOf(to), ink: '--p-ink' + (sceneTk?.ink ? ' ' + sceneTk.ink : '') + ' (the page\'s ink)', turns: !!from };
+  };
+  library.motion.forEach((m, i) => { const own = moveOwn(m);
+    line('move ' + (i + 1), m.id + ' (' + m.kind + ') on ' + m.on + beatOn(m.on) + (m.kind === 'colour-turn' ? (own.turns ? ': it turns that section from ' + own.from + ' to its own dealt ground ' + own.to + ' (the grounds line), never a colour of its own' : ': it turns that section to the dealt ' + (turnTo.join(' or ') || 'second') + ' ground (put that ground there), never a colour of its own') : ''));
+    // (dealt in place of a pin, or built in place: the page's held stage is its one pin, deal-41 item 1)
+    if (m.was) console.log(pad + 'dealt in place of ' + m.was + ', which pins: ' + (heldStage || 'the page\'s held stage') + ' is the page\'s one held stage, and no other section pins');
     // the kit attribute that builds this kind of move at a visible range (references/motion.md, Moves as code)
-    if (MOVE_ATTRS[m.kind]) console.log(pad + 'build: ' + MOVE_ATTRS[m.kind]);
+    const build = (m.inPlace && MOVE_IN_PLACE[m.kind]) || MOVE_ATTRS[m.kind];
+    if (build) console.log(pad + 'build: ' + build);
     if (m.kind !== 'text-split-reveal') console.log(pad + 'mark: data-move="' + m.id + '" on the element that carries it in ' + String(m.on).split(/\s/)[0] + '; left out only with the reason in .taste-skill/report (the gate WARNs a dealt move with no marked element)');
-    blue(m.id); });
+    for (const l of patternLines(m.id, { held: heldStage, own })) console.log(pad + l); });
   if (library.motion.length || library.sections.length) line('timing', 'reveals take the kit timing whatever a studied site ran: 600 to 900ms on the dealt curve (a picture\'s larger reveal 1000ms), 60 to 90ms apart, 16px of travel for text and the reveal size line for pictures, never a bounce; headings arrive as the headings line says. A dealt move keeps its own range: build it with the attribute on its build line at that attribute\'s range (a grow from .4, a 96px parallax, a pin of a screen a step), never cut down to a reveal (references/motion.md)');
   motion.picks.forEach((m, i) => {
     const place = motion.rides[m.id] ? rideLine(motion.rides[m.id]) : m.fits.includes('closing') ? 'at the close' : 'in a content section';

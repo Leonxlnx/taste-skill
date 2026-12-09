@@ -331,18 +331,49 @@ export function sceneFacts(scenes, big = {}) {
    the story peaks: one word, name or figure at 12 to 22vw set into the scene's picture or ground, the figure the story
    turns on. Returns { statement: [5.5, 7], moments: [{ row, word, why }] } (plan.json typeEvents) */
 const NOT_PLACE = /^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|The|Our|We|OpenTelemetry)$/;
+// The word on a scene belongs to that scene (deal-41 item 6; r20 Osteria: the #room moment was dealt "15,", a fragment of
+// "ravioli ... 15," from the brief's menu, where the room's figure is 40 seats). A count is a whole number token followed
+// by its noun ("40 seats", "300-seat"), never a price and never a number with a comma or bracket after it; it goes on a
+// scene whose id, family or subject names its noun or a word of the same thing (RELATED: seats on the room or the hall,
+// rooms on the house, wines on the wine). A place goes on a scene about where (a visit, the valley, the view, the route),
+// a glaze on the glazes or a thrown piece's peak, the name on a house or about scene. A scene none of them belongs to gets
+// one word or figure of its own content. o.rows: [{ id, family, shows }] (start.mjs sdRows) for the scenes' subjects
+const RELATED = {
+  seat: ['seat', 'room', 'hall', 'dining', 'table', 'guest', 'house', 'space', 'auditorium', 'stage'], room: ['room', 'stay', 'bed', 'house', 'suite', 'sleep'], bed: ['bed', 'room', 'stay'],
+  wine: ['wine', 'cellar', 'bar', 'glass', 'bottle', 'drink'], bottle: ['bottle', 'wine', 'cellar', 'bar'], glaze: ['glaze', 'colour', 'color', 'dip'], colour: ['colour', 'color', 'glaze'],
+  night: ['night', 'programme', 'program', 'week', 'evening', 'concert', 'stay'], dish: ['dish', 'menu', 'kitchen', 'plate', 'food', 'course'], course: ['course', 'menu', 'dish', 'kitchen'],
+  table: ['table', 'room', 'dining'], cover: ['room', 'table', 'dining'], guest: ['guest', 'room', 'table', 'stay'], year: ['year', 'story', 'history', 'house', 'about'],
+  minute: ['minute', 'step', 'setup', 'install', 'start'], step: ['step', 'setup', 'install', 'how'],
+};
+const PLACE_ROW = /\b(?:visit|arriv\w*|route|valley|views?|window|map|town|city|street|door|outside|landscape|mountains?|pass|lake|coast|sea|where|location|getting|journey|region|neighbou?rhood)\b/i;
+const NAME_ROW = /\b(?:house|about|story|name|studio|home|who|founders?|makers?|us|history)\b/i;
+const GLAZE_ROW = /\b(?:glazes?|colou?rs?|dip\w*)\b/i;
+const stemOf = (w) => String(w || '').toLowerCase().replace(/ies$/, 'y').replace(/(?:(?<=ss|x|ch|sh)es|(?<!s)s)$/, '');
 export function typeEvents(scenes = [], big = {}, o = {}) {
   const brief = String(o.brief || ''), name = String(o.name || '').trim(), n = scenes.length;
   if (n < 3) return { statement: [5.5, 7], moments: [] };
-  // the words: a glaze, a count the brief gives (never a price), a place it names, else the client's name
+  const rowOf = new Map((o.rows || []).map((r) => [String(r.id), r]));
+  // a scene's words: its id, family and subject, scored 3, 2 and 1 where a word is found
+  const parts = (id) => { const r = rowOf.get(String(id)) || {}; return [String(id).replace(/[#-]/g, ' '), String(r.family || '').replace(/-/g, ' '), String(r.shows || '')]; };
+  const score = (id, test) => { const [a, b, c] = parts(id); return test(a) ? 3 : test(b) ? 2 : test(c) ? 1 : 0; };
+  const has = (stems) => (t) => stems.some((s) => new RegExp('\\b' + s + '(?:e?s)?\\b', 'i').test(t));
+  // the words: a glaze, the counts the brief gives (never a price), the places it names, the client's name
   const words = [];
-  if (big.glazes?.length) words.push({ word: big.glazes[0].name, why: 'the first glaze' });
-  const count = /(?:^|[\s(])(\d[\d,.']*)(?:-|\s)(?!(?:francs?|euros?|dollars?|pounds?|chf|eur|usd|gbp|kr)\b)([a-z][a-z-]+)/i.exec(brief);
-  if (count && !/^(?:am|pm|a|to|and|or)$/i.test(count[2])) words.push({ word: count[1], why: 'the count the brief gives (' + count[1] + ' ' + count[2] + ')' });
+  if (big.glazes?.length) words.push({ word: big.glazes[0].name, why: 'the first glaze', fits: (id, peak) => (id === peak ? 3 : score(id, (t) => GLAZE_ROW.test(t))) });
+  const CURRENCY = /^(?:francs?|euros?|dollars?|pounds?|chf|eur|usd|gbp|kr|cents?|percent)$/i;
+  for (const m of brief.matchAll(/(?:^|[\s(])(\d+(?:[.,']\d{3})*)(?:-|\s)([a-z][a-z-]+)(?:\s([a-z][a-z-]+))?/gi)) {
+    if (CURRENCY.test(m[2]) || /^(?:am|pm|a|to|and|or|of|in|at|from)$/i.test(m[2])) continue;
+    const second = m[3] && !/^(?:and|or|a|an|the|in|of|to|from|for|with|at|on|by|per|each|is|are)$/i.test(m[3]) ? m[3] : '';
+    const nouns = [m[2], second].filter(Boolean).map(stemOf);
+    const stems = [...new Set(nouns.flatMap((s) => RELATED[s] || [s]))];
+    words.push({ word: m[1], why: 'the count the brief gives (' + m[1] + ' ' + m[2] + (second ? ' ' + second : '') + ')', fits: (id) => score(id, has(stems)) });
+  }
   const places = [...brief.matchAll(/\b(?:in|at|of|below|near|above|under|from)\s+(?:the\s+)?(\p{Lu}[\p{L}'’-]+(?:[\s-]\p{Lu}[\p{L}'’-]+)*)/gu)].map((m) => m[1]).filter((p) => !NOT_PLACE.test(p) && !name.includes(p) && !p.includes(name || '\u0000'));
-  if (places.length) words.push({ word: places[0], why: 'the place the brief names' });
-  if (name) words.push({ word: name, why: 'the client’s name' });
-  if (!words.length || (words.length === 1 && words[0].word === name && ['software', 'tech'].includes(String(o.page)))) words.unshift({ word: '<the product’s one number>', why: 'the figure the product shows (a duration, a count, a result) at the turn' });
+  for (const p of [...new Set(places)]) words.push({ word: p, why: 'the place the brief names', fits: (id) => score(id, (t) => PLACE_ROW.test(t)) });
+  if (name) words.push({ word: name, why: 'the client’s name', fits: (id) => score(id, (t) => NAME_ROW.test(t)) });
+  // (a product page with no count or place: the figure the product shows, on its peak)
+  const tech = ['software', 'tech'].includes(String(o.page));
+  if (tech && !words.some((w) => w.why !== 'the client’s name')) words.unshift({ word: '<the product’s one number>', why: 'the figure the product shows (a duration, a count, a result) at the turn', fits: (id, peak) => (id === peak ? 3 : 0) });
   // the scenes: the peak (the big piece's row after the hero, the turn, the signature, the second change), then a display line
   const ids = scenes.map((s) => s.id), at = (r) => { const i = ids.indexOf(String(r || '')); return i > 0 && scenes[i].role !== 'practical' ? scenes[i].id : ''; };
   const big1 = (r) => { const id = at(r); return id && ['bleed', 'object', 'screen', 'split', 'display'].includes(scenes[ids.indexOf(id)].role) ? id : ''; };
@@ -350,7 +381,15 @@ export function typeEvents(scenes = [], big = {}, o = {}) {
   const rows = [peak];
   const disp = scenes.find((s, i) => i > 0 && s.role === 'display' && s.id !== peak);
   if (n >= 7 && disp) rows.push(disp.id);
-  const moments = rows.filter(Boolean).map((row, i) => ({ row, word: (words[i] || words[0]).word, why: (words[i] || words[0]).why }));
+  // each scene takes the word that belongs to it best (its id over its family over its subject, then the brief's order),
+  // one word a scene; none belongs: a word or figure of its own
+  const used = new Set();
+  const moments = rows.filter(Boolean).map((row) => {
+    const best = words.map((w, i) => [w, w.fits(row, peak), i]).filter(([w, s]) => s > 0 && !used.has(w.word)).sort((a, b) => b[1] - a[1] || a[2] - b[2])[0];
+    if (!best) return { row, word: '<one word or figure of this scene>', why: 'no count, place or name of the brief belongs to this scene: one word or figure of its own content, never a fact of another scene' };
+    used.add(best[0].word);
+    return { row, word: best[0].word, why: best[0].why };
+  });
   return { statement: [5.5, 7], moments };
 }
 export function typeEventLines(ev = {}, o = {}) {
@@ -544,12 +583,21 @@ export function photoSubject(brief = '', trade = '') {
 export function photoLines(scenes = [], o = {}) {
   // (the cap grows with the held stage's beats: beats + 2; fix-38 item 8, r18 Halde: five photographs could not cover
   // four glazes and the hero without a repeat)
-  const subj = photoSubject(o.brief, o.trade), n = scenes.length, max = Math.max(n >= 8 ? 6 : 5, (Number(o.beats) || 0) + 2);
+  // (and with what the dealt parts take, deal-41 item 7; r20 Osteria: "6 photographs at most" beside a slider hero of three
+  // pictures, a sideways chapter of three or more steps and the returns, ten in all): the hero template's pictures
+  // (o.hero), the held stage's beats and one for each other photograph scene. o.heldRow: the held stage's row; o.inHand:
+  // the photographs in hand (--has pictures:<n>)
   const three = THREE_OBJECTS.includes(o.big?.id);
-  const where = scenes.filter((s) => ['bleed', 'split'].includes(s.role) || (s.role === 'object' && !three)).map((s) => s.id).slice(0, max);
+  const photoScenes = scenes.filter((s) => ['bleed', 'split'].includes(s.role) || (s.role === 'object' && !three)).map((s) => s.id);
+  const others = photoScenes.filter((id) => id !== scenes[0]?.id && id !== String(o.heldRow || '').split(/\s/)[0]).length;
+  const heroPics = Math.max(1, Number(o.hero) || 1), beats = Number(o.beats) || 0, need = heroPics + beats + others;
+  const subj = photoSubject(o.brief, o.trade), n = scenes.length, max = Math.max(n >= 8 ? 6 : 5, beats + 2, need);
+  const where = photoScenes.slice(0, max);
+  const takes = need > Math.max(n >= 8 ? 6 : 5, beats + 2) ? ', as many as the dealt parts take (the hero ' + heroPics + (heroPics > 1 ? ' pictures' : ' picture') + (beats ? ', the held stage ' + beats + ' steps' : '') + ', ' + others + ' other photograph scene' + (others === 1 ? '' : 's') + ')' : '';
+  const inHand = Number(o.inHand) > 0 && Number(o.inHand) < max ? ' ' + o.inHand + ' are in hand: find the rest for their own subjects the same way, or build a scene without one (below).' : '';
   const out = ['subject words for every search: ' + (subj.join(', ') || 'the goods and the place the brief names') + (three ? ' (beside the 3D piece: its use and setting only, the desk, the hand, the room, never the goods)' : '') + '. Each query holds at least one of them; a frame whose own title or tags name another subject is not taken, however good it looks.'];
   out.push(o.client ? 'the client’s own photographs stand in: ' + (where.join(', ') || 'the hero') + '; a library frame only where they leave a gap, of the same subject and graded to them.'
-    : max + ' photographs at most on this page (the brief gives none of the client’s own), one a scene: ' + (where.join(', ') || 'the hero') + '. Fewer is fine.');
+    : max + ' photographs at most on this page (the brief gives none of the client’s own)' + takes + ', one a scene: ' + (where.join(', ') || 'the hero') + '. Fewer is fine.' + inHand);
   out.push('A wrong-subject stand-in is worse than no photograph: a scene whose photograph cannot be found for its own subject is built as a display line or a colour scene on its dealt ground (data-scene="display", the line at 8 to 14vw), and the missing photograph is listed under Client must supply.');
   return out;
 }
