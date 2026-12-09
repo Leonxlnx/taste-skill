@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" class="no-js" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aster, a pour-over kettle made in Porto</title>
+<meta name="description" content="Aster is a one litre pour-over kettle in brushed steel with a walnut handle and a thermometer in the lid. Made by four people in Porto. EUR 149.">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#15130f">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../three/kit.css">
+<link rel="stylesheet" href="own.css">
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+<a class="skip" href="#order">Skip to the order</a>
+
+<header class="nav">
+  <a class="nav__name" href="#top" aria-label="Aster, to the top">Aster</a>
+  <nav class="nav__links" aria-label="Page">
+    <a class="lk" href="#pour">The pour</a>
+    <a class="lk" href="#porto">Porto</a>
+    <a class="nav__order" href="#order">Order Aster</a>
+  </nav>
+</header>
+
+<main>
+  <!-- scene 1: the kettle, pinned; the scroll turns it from quality to quality and then it pours -->
+  <section class="spine" id="top" data-scene="object" data-big="product-turn" data-three-track>
+    <div class="three-stage spine__stage">
+      <div class="three spine__canvas" data-three="aster-kettle" data-three-poster="stills/hero.webp" aria-hidden="true"></div>
+
+      <div class="cap cap--hero" data-cap="0">
+        <picture class="cap__still">
+          <source media="(max-width: 899px)" srcset="stills/hero-p.webp" width="780" height="900">
+          <img src="stills/hero.webp" width="1440" height="900" alt="The Aster kettle: a brushed steel cone with a gooseneck spout and a walnut handle" fetchpriority="high" decoding="async">
+        </picture>
+        <div class="cap__text">
+          <h1 class="rv"><span class="ln"><span>Precision,</span></span> <span class="ln"><span>poured.</span></span></h1>
+          <p class="lead rv-f">Aster is a one litre pour-over kettle in brushed steel and walnut, made by four people in Porto.</p>
+          <p class="hero__act rv-f"><a class="btn" href="#order"><span data-label="Order Aster">Order Aster</span></a><span class="price">EUR 149</span></p>
+        </div>
+      </div>
+
+      <article class="cap cap--right" data-cap="1" id="pour">
+        <picture class="cap__still">
+          <source media="(max-width: 899px)" srcset="stills/spout-p.webp" width="780" height="900">
+          <img src="stills/spout.webp" width="1440" height="900" alt="The gooseneck spout seen from the side, rising in an S to a small mouth" loading="lazy" decoding="async">
+        </picture>
+        <div class="cap__text">
+          <h2 class="statement">The gooseneck pours a thread.</h2>
+          <p class="lead">Thin enough to place on the grounds, circle by circle.</p>
+        </div>
+      </article>
+
+      <article class="cap cap--right" data-cap="2">
+        <picture class="cap__still">
+          <source media="(max-width: 899px)" srcset="stills/handle-p.webp" width="780" height="900">
+          <img src="stills/handle.webp" width="1440" height="900" alt="The walnut grip held between two steel straps" loading="lazy" decoding="async">
+        </picture>
+        <div class="cap__text">
+          <h2 class="statement">Walnut where your hand goes.</h2>
+          <p class="lead">A turned grip between two steel straps, set away from the heat.</p>
+        </div>
+      </article>
+
+      <article class="cap" data-cap="3">
+        <picture class="cap__still">
+          <source media="(max-width: 899px)" srcset="stills/lid-p.webp" width="780" height="900">
+          <img src="stills/lid.webp" width="1440" height="900" alt="The lid from above with its thermometer dial reading 93 degrees" loading="lazy" decoding="async">
+        </picture>
+        <div class="cap__text">
+          <h2 class="statement">A thermometer in the lid.</h2>
+          <p class="lead">Read the water before you pour, without lifting anything.</p>
+        </div>
+      </article>
+
+      <article class="cap cap--pour" data-cap="4">
+        <picture class="cap__still">
+          <source media="(max-width: 899px)" srcset="stills/pour-p.webp" width="780" height="900">
+          <img src="stills/pour.webp" width="1440" height="900" alt="The kettle tilted, a thin thread of water falling from the spout" loading="lazy" decoding="async">
+        </picture>
+        <div class="cap__text">
+          <h2 class="display">Then you pour.</h2>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- scene 2: where the water lands; slides over the pinned stage -->
+  <section class="bleed bleed--over" data-scene="bleed">
+    <picture>
+      <source media="(max-width: 699px)" srcset="img/drip-phone.webp" width="900" height="1170">
+      <img data-depth="0.86" src="img/drip-1920.webp" width="1920" height="1267" alt="Wet coffee grounds blooming in a paper filter on a ceramic dripper, on a dark wooden table" loading="lazy" decoding="async" data-source="f45789291" data-subject="pour-over">
+    </picture>
+    <div class="bleed__text">
+      <h2 class="statement rv"><span class="ln"><span>The water lands</span></span> <span class="ln"><span>where you put it.</span></span></h2>
+    </div>
+  </section>
+
+  <!-- scene 3: the pause -->
+  <section class="quiet" data-scene="quiet">
+    <p class="quiet__line rv-f">One kettle, one litre. Brushed steel, a walnut grip, a thermometer in the lid. Nothing else to learn before the first cup.</p>
+  </section>
+
+  <!-- scene 4: the workshop; the picture opens from a window to the whole screen -->
+  <section class="bleed bleed--open" id="porto" data-scene="bleed">
+    <picture>
+      <img data-depth="0.9" src="img/bench-1800.webp" width="1800" height="1350" alt="A pair of steel dividers on a worn wooden workbench in soft window light" loading="lazy" decoding="async" data-source="m58811588" data-subject="workbench">
+    </picture>
+    <div class="bleed__text">
+      <h2 class="statement rv"><span class="ln"><span>Made in Porto,</span></span> <span class="ln"><span>by four people.</span></span></h2>
+    </div>
+  </section>
+
+  <!-- scene 5: one line as wide as the page -->
+  <section class="hobs" data-scene="display">
+    <h2 class="display hobs__line" data-drift="-0.05">Gas, electric, induction.</h2>
+    <p class="hobs__note rv-f">Aster holds one litre and works on all three.</p>
+  </section>
+
+  <!-- scene 6: the order -->
+  <section class="order" id="order" data-scene="object">
+    <div class="three order__canvas" data-three="aster-kettle" data-three-opts='{"stage":"turn","shift":-0.15}' data-three-poster="stills/order-steel.webp" aria-hidden="true"></div>
+    <figure class="order__pic">
+      <img class="is-on" data-finish="steel" src="stills/order-steel.webp" srcset="stills/order-steel-p.webp 780w, stills/order-steel.webp 1440w" sizes="100vw" width="1440" height="900" alt="Aster in brushed steel" loading="lazy" decoding="async">
+      <img data-finish="black" src="stills/order-black.webp" srcset="stills/order-black-p.webp 780w, stills/order-black.webp 1440w" sizes="100vw" width="1440" height="900" alt="Aster in black steel" loading="lazy" decoding="async">
+    </figure>
+    <form class="order__form" action="#order" method="get">
+      <h2 class="display">Aster</h2>
+      <p class="order__price">EUR 149</p>
+      <fieldset class="finish">
+        <legend>Finish</legend>
+        <label><input type="radio" name="finish" value="steel" checked><span class="sw sw--steel"></span>Brushed steel</label>
+        <label><input type="radio" name="finish" value="black"><span class="sw sw--black"></span>Black steel</label>
+      </fieldset>
+      <p class="order__facts">One litre. Gas, electric and induction. Ships across Europe in three days.</p>
+      <button class="btn btn--wide" type="submit"><span data-label="Order Aster">Order Aster</span></button>
+    </form>
+  </section>
+</main>
+
+<footer class="foot" data-scene="display">
+  <p class="foot__mark rv" aria-hidden="true"><span class="ln"><span>Aster</span></span></p>
+  <div class="foot__row">
+    <p>Aster, Porto, Portugal</p>
+    <p><a class="lk" href="mailto:hello@aster.example">Write to the workshop</a></p>
+    <p class="foot__credits">Photographs: Alanthebox and Jeff Sheldon, Wikimedia Commons, CC0.</p>
+  </div>
+</footer>
+
+<script src="../../architecture/architecture.js" defer></script>
+<script type="module" id="own-motion" src="own.js"></script>
+</body>
+</html>

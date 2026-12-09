@@ -1,0 +1,168 @@
+/* Aster - own.css. One dark ground for the film (the kettle and the pour), paper where the story turns to the
+   people and the facts, dark again for the order. Fraunces light for display (its hairlines are the thread),
+   Hanken Grotesk for text. */
+@font-face { font-family: Fraunces; src: url(fonts/fraunces.woff2) format('woff2'); font-weight: 200 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Hanken Grotesk'; src: url(fonts/hanken.woff2) format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
+
+:root {
+  --night: #15130f; --night-2: #101a1e; --paper: #efebe3; --ink: #191713;
+  --on-night: #efe9df; --on-night-2: #b9b2a6; --on-paper-2: #5b554b;
+  --accent: #c8532a;
+  --bg: var(--night); --font-display: Fraunces, 'Iowan Old Style', Georgia, serif; --font-text: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif; --display-weight: 400;
+  --pad: clamp(20px, 4.4vw, 72px);
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--night); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--night); color: var(--on-night); font: 400 17px/1.5 var(--font-text); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
+img { display: block; max-width: 100%; }
+h1, h2, p, ul, figure, fieldset { margin: 0; padding: 0; }
+a { color: inherit; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--paper); color: var(--ink); padding: 10px 14px; z-index: 50; }
+.skip:focus { left: 8px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* ------------------------------------------------ type roles */
+h1, h2, .display, .statement, .order__price, .foot__mark, .nav__name { font-family: var(--font-display); font-weight: 300; font-variation-settings: 'opsz' 144, 'SOFT' 0; }
+h1 { font-size: clamp(64px, 10.4vw, 176px); line-height: .9; letter-spacing: -.035em; }
+.display { font-size: clamp(54px, 9vw, 156px); line-height: .92; letter-spacing: -.035em; text-wrap: balance; }
+.statement { font-size: clamp(38px, 4.7vw, 84px); line-height: 1; letter-spacing: -.025em; text-wrap: balance; }
+.lead { font-size: clamp(17px, 1.35vw, 22px); line-height: 1.45; color: var(--on-night-2); max-width: 30ch; text-wrap: pretty; }
+.ln { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
+.ln > span { display: block; }
+.js .rv .ln > span { transform: translateY(112%); transition: transform 1s var(--ease); }
+.js .rv .ln:nth-child(2) > span { transition-delay: .09s; }
+.js .rv.in .ln > span { transform: none; }
+.js .rv-f { opacity: 0; transform: translateY(18px); transition: opacity .8s ease .25s, transform .9s var(--ease) .25s; }
+.js .rv-f.in { opacity: 1; transform: none; }
+
+/* ------------------------------------------------ nav: white, read through difference on any ground */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 22px var(--pad); color: #fff; mix-blend-mode: difference; pointer-events: none; }
+.nav a { pointer-events: auto; text-decoration: none; }
+.nav__name { font-size: 26px; letter-spacing: -.02em; line-height: 1; }
+.nav__links { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 36px); font-size: 15px; }
+.nav__order { border: 1px solid currentColor; border-radius: 999px; padding: 9px 18px; transition: background .25s ease, color .25s ease; }
+.nav__order:hover { background: #fff; color: #000; }
+.lk { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 2px; transition: background-size .35s var(--ease); text-decoration: none; }
+.lk:hover, .lk:focus-visible { background-size: 100% 1px; }
+
+/* the button: the label rolls */
+.btn { display: inline-flex; overflow: hidden; border: 0; border-radius: 999px; background: var(--on-night); color: var(--ink); font: 500 16px/1 var(--font-text); padding: 0; cursor: pointer; text-decoration: none; }
+.btn > span { position: relative; display: block; padding: 17px 28px; transition: transform .45s var(--ease); }
+.btn > span::after { content: attr(data-label); position: absolute; left: 0; right: 0; top: 100%; padding: 17px 28px; text-align: center; }
+.btn:hover > span, .btn:focus-visible > span { transform: translateY(-100%); }
+.btn--wide { width: 100%; justify-content: center; }
+.btn--wide > span { width: 100%; text-align: center; }
+
+/* ------------------------------------------------ scene 1: the kettle. Stack first (no script, reduced motion,
+   phones): each quality is a screen with its still. html.spine-on turns it into one pinned stage. */
+.spine { position: relative; background: var(--night); }
+.spine > .spine__stage.three-stage { position: relative; height: auto; }   /* kit.css pins every .three-stage: only with html.spine-on here */
+.spine__canvas { display: none; }
+.cap { position: relative; display: grid; min-height: 100svh; align-items: center; isolation: isolate; }
+.cap__still { position: absolute; inset: 0; z-index: -1; }
+.cap__still img { width: 100%; height: 100%; object-fit: cover; }
+.cap__text { padding: 120px var(--pad) 72px; max-width: 46vw; display: grid; gap: clamp(16px, 1.6vw, 26px); }
+.cap--right { justify-items: end; }
+.cap--right .cap__text { width: 40vw; max-width: 40vw; padding-left: 0; }
+.cap--hero { align-items: end; }
+.cap--hero .cap__text { max-width: 60vw; padding-bottom: clamp(36px, 6svh, 72px); gap: clamp(18px, 2vw, 30px); }
+.cap--hero .lead { max-width: 34ch; }
+.hero__act { display: flex; align-items: center; gap: 22px; }
+.price { font-size: 16px; color: var(--on-night-2); font-variant-numeric: tabular-nums; }
+.cap--pour { align-items: end; }
+.cap--pour .cap__text { max-width: none; padding-bottom: clamp(36px, 7svh, 80px); }
+
+html.spine-on .spine { height: 600svh; }
+html.spine-on .spine > .spine__stage.three-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: color-mix(in oklab, var(--night), var(--night-2) calc(var(--pour, 0) * 100%)); }
+html.spine-on .spine__canvas { display: block; position: absolute; inset: 0; z-index: 0; }
+html.spine-on .cap { position: absolute; inset: 0; min-height: 0; z-index: 1; opacity: 0; pointer-events: none; will-change: opacity, transform; }
+html.spine-on .cap[data-cap="0"] { opacity: 1; }
+html.spine-on .cap.is-on a { pointer-events: auto; }
+html.spine-on .cap__still { display: none; }
+
+/* ------------------------------------------------ bleed scenes */
+.bleed { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: #0b0a08; color: #fff; z-index: 3; }
+.bleed picture { position: absolute; inset: 0; }
+.bleed img { position: absolute; left: 0; top: -9%; width: 100%; height: 118%; object-fit: cover; filter: saturate(.82) contrast(1.06) sepia(.1) brightness(.92); will-change: transform; }
+.bleed::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(12, 10, 8, .72), rgba(12, 10, 8, .18) 46%, rgba(12, 10, 8, 0) 70%); pointer-events: none; }
+.bleed__text { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: clamp(36px, 8svh, 92px); }
+/* slides over the pinned stage. opacity .999: headless Chrome on software GL (the gate's and every screenshot tool's
+   browser) culls the part of a WebGL canvas that an opaque layer covers and then draws the rest flipped: the top of
+   the canvas goes blank by as many pixels as are covered at the bottom. A layer that is not fully opaque is no occluder. */
+html.spine-on .bleed--over { margin-top: -100svh; opacity: .999; }
+.bleed--open { height: 104svh; }
+.bleed--open picture { overflow: hidden; clip-path: inset(var(--open-y, 0%) var(--open-x, 0%)); background: #0b0a08; }
+.bleed--open::after { clip-path: inset(var(--open-y, 0%) var(--open-x, 0%)); }
+.bleed--open img { object-position: 30% 78%; }
+.bleed--open .bleed__text { bottom: calc(clamp(36px, 8svh, 92px) + var(--open-y, 0%)); left: calc(var(--pad) + var(--open-x, 0%)); }
+
+/* ------------------------------------------------ quiet */
+.quiet { background: var(--paper); color: var(--ink); padding: clamp(110px, 22svh, 240px) var(--pad) clamp(90px, 18svh, 200px); display: grid; grid-template-columns: repeat(12, 1fr); position: relative; z-index: 3; }
+.quiet__line { grid-column: 2 / 12; font-family: var(--font-display); font-weight: 300; font-variation-settings: 'opsz' 144; font-size: clamp(30px, 4.3vw, 76px); line-height: 1.06; letter-spacing: -.025em; text-wrap: balance; }
+
+/* ------------------------------------------------ display line */
+.hobs { background: var(--paper); color: var(--ink); padding: clamp(110px, 24svh, 260px) 0 clamp(90px, 20svh, 220px); overflow: hidden; }
+.hobs__line { white-space: nowrap; padding-left: var(--pad); font-size: clamp(44px, 12vw, 230px); line-height: 1; will-change: transform; }
+.hobs__note { margin: clamp(28px, 4vw, 64px) var(--pad) 0; margin-left: 50%; font-size: clamp(18px, 1.5vw, 24px); color: var(--on-paper-2); max-width: 26ch; }
+
+/* ------------------------------------------------ order: a scene. The kettle large again (a second mount of the
+   same piece, live: the swatch changes its steel), name, price and the one action beside it. Stack: the stills. */
+.order { position: relative; background: var(--night); min-height: 100svh; display: grid; grid-template-columns: 1fr; align-items: center; overflow: hidden; }
+.order__canvas { display: none; }
+.order__pic { position: absolute; inset: 0; }
+.order__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; }
+.order__pic img.is-on { opacity: 1; }
+html.spine-on .order__canvas { display: block; position: absolute; inset: 0; }
+html.spine-on .order__pic { display: none; }
+.order__form { position: relative; z-index: 1; justify-self: end; width: min(400px, 30vw); margin-right: clamp(32px, 7vw, 120px); display: grid; gap: 24px; }
+.order__form .display { font-size: clamp(64px, 7.4vw, 128px); }
+.order__price { font-size: clamp(26px, 2.2vw, 36px); line-height: 1; letter-spacing: -.02em; color: var(--on-night-2); margin-top: -12px; }
+.finish { border: 0; display: flex; gap: 26px; flex-wrap: wrap; }
+.finish legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.finish label { display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 6px 0; font-size: 15px; }
+.finish input { position: absolute; opacity: 0; }
+.sw { width: 30px; height: 30px; border-radius: 50%; outline: 1px solid transparent; outline-offset: 4px; transition: outline-color .2s ease; }
+.sw--steel { background: linear-gradient(100deg, #8d9093, #f1f1ee 42%, #9b9ea1 70%, #c9cbcc); }
+.sw--black { background: linear-gradient(100deg, #1c1d1f, #55575b 42%, #232427 70%, #34363a); }
+.finish input:checked + .sw { outline-color: var(--on-night); }
+.finish input:focus-visible + .sw { outline: 2px solid var(--on-night); }
+.order__facts { color: var(--on-night-2); font-size: 16px; max-width: 30ch; }
+
+/* ------------------------------------------------ foot */
+.foot { background: var(--night); padding: clamp(40px, 8svh, 100px) var(--pad) 28px; overflow: hidden; }
+.foot__mark { font-size: clamp(120px, 47vw, 900px); line-height: .78; letter-spacing: -.05em; margin-left: -.05em; color: var(--on-night); }
+.foot__mark .ln { padding-bottom: .1em; margin-bottom: -.02em; }
+.foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; margin-top: clamp(24px, 4vw, 56px); font-size: 14px; color: var(--on-night-2); }
+
+/* ------------------------------------------------ narrower */
+@media (max-width: 1100px) {
+  .cap__text { max-width: 44vw; }
+}
+@media (max-width: 899px) {
+  .nav { position: absolute; }   /* on a phone the bar scrolls away: a see-through bar over running text is in the way */
+  .nav__links .lk { display: none; }
+  .cap { min-height: 0; display: block; }
+  .cap__still { position: relative; display: block; aspect-ratio: 780 / 900; z-index: 0; }
+  .cap--right .cap__text { width: auto; }
+  .cap__text, .cap--hero .cap__text, .cap--right .cap__text { max-width: none; padding: 0 var(--pad) 72px; margin-top: -8vw; position: relative; }
+  .cap:not(.cap--hero) .cap__text { margin-top: 20px; }
+  .cap--hero .cap__still { aspect-ratio: 780 / 860; }
+  .cap--hero .cap__text { padding-bottom: 80px; }
+  .cap--pour .cap__text { padding-bottom: 88px; }
+  h1 { font-size: clamp(60px, 18vw, 130px); }
+  .display { font-size: clamp(48px, 14vw, 110px); }
+  .statement { font-size: clamp(36px, 9.6vw, 72px); }
+  .lead { max-width: 34ch; }
+  .bleed { height: 92svh; }
+  .quiet__line { grid-column: 1 / -1; }
+  .hobs__line { white-space: normal; padding-right: var(--pad); }
+  .hobs__note { margin-left: var(--pad); }
+  .order { min-height: 0; display: block; padding-bottom: 64px; }
+  .order__pic { position: relative; inset: auto; aspect-ratio: 6 / 5; }
+  .order__form { width: auto; margin: 0 var(--pad); justify-self: stretch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .rv .ln > span, .js .rv-f { transform: none; opacity: 1; transition: none; }
+  .btn > span, .lk, .order__pic img { transition: none; }
+}

@@ -1,0 +1,178 @@
+/* Contour - own.css. A pale, cool paper ground; the map is the picture and its route line (hi-vis orange) is the
+   one accent and the story's thread. Archivo in two widths: wide and heavy for display, normal for text and the UI. */
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format('woff2'); font-weight: 300 800; font-stretch: 62% 125%; font-display: swap; }
+:root {
+  --paper: #f1f3ee; --ink: #10201c; --muted: #55635d; --accent: #ff5a1f; --teal: #168a7c; --spruce: #0f1d1a; --on-spruce: #eef2ec; --on-spruce-2: #a9b7b0;
+  --pad: clamp(20px, 4.4vw, 72px); --ease: cubic-bezier(.2, .7, .1, 1);
+  --font: Archivo, 'Helvetica Neue', Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.5 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; }
+.defs { position: absolute; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 10px 14px; z-index: 50; }
+.skip:focus { left: 8px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* ---------------- type roles ---------------- */
+h1, .display, .statement, .foot__mark { font-weight: 640; font-stretch: 112%; letter-spacing: -.035em; text-wrap: balance; }
+h1 { font-size: clamp(46px, 6.9vw, 124px); line-height: .94; }
+.display { font-size: clamp(54px, 10.5vw, 190px); line-height: .9; letter-spacing: -.045em; }
+.statement { font-size: clamp(34px, 3.5vw, 62px); line-height: 1; }
+.lead { font-size: clamp(17px, 1.3vw, 21px); line-height: 1.45; color: var(--muted); max-width: 30ch; text-wrap: pretty; }
+.ln { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.ln > span { display: block; }
+.js .rv .ln > span { transform: translateY(110%); transition: transform .9s var(--ease); }
+.js .rv .ln:nth-child(2) > span { transition-delay: .08s; }
+.js .rv.in .ln > span { transform: none; }
+.js .rv-f { opacity: 0; transform: translateY(16px); transition: opacity .7s ease .2s, transform .8s var(--ease) .2s; }
+.js .rv-f.in { opacity: 1; transform: none; }
+
+/* ---------------- nav ---------------- */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 18px var(--pad); color: #fff; mix-blend-mode: difference; pointer-events: none; }
+.nav a { pointer-events: auto; text-decoration: none; }
+.nav__name { display: flex; align-items: center; gap: 10px; font-weight: 700; font-stretch: 112%; font-size: 20px; letter-spacing: -.02em; }
+.nav__name .logo { stroke: currentColor; }
+.nav__links { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 34px); font-size: 15px; }
+.nav__cta { border: 1.5px solid currentColor; border-radius: 999px; padding: 8px 18px; font-weight: 600; transition: background .25s ease, color .25s ease; }
+.nav__cta:hover { background: #fff; color: #000; }
+.lk { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; padding-bottom: 2px; transition: background-size .35s var(--ease); text-decoration: none; }
+.lk:hover, .lk:focus-visible { background-size: 100% 1.5px; }
+.btn { display: inline-flex; overflow: hidden; border-radius: 999px; background: var(--ink); color: var(--paper); font: 600 16px/1 var(--font); text-decoration: none; }
+.btn > span { position: relative; display: block; padding: 17px 28px; transition: transform .45s var(--ease); }
+.btn > span::after { content: attr(data-label); position: absolute; left: 0; right: 0; top: 100%; padding: 17px 28px; text-align: center; }
+.btn:hover > span, .btn:focus-visible > span { transform: translateY(-100%); }
+.btn--line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+
+/* ---------------- the app's drawing (the rules match the parts in <defs>; every <use> shows them) ---------------- */
+.board text, .shot text { font-family: var(--font); }
+.m-ground { fill: #e2e8dc; }
+.m-shade { fill: url(#g-sh); } .m-lit { fill: url(#g-li); }
+.m-contours path { fill: none; stroke: #b3c0b1; stroke-width: 1.1; }
+.m-contours .cm { stroke: #c6d0c4; stroke-width: .8; }
+.m-contours .ci { stroke: #93a494; stroke-width: 1.9; }
+.m-river { fill: none; stroke: #b4d2dc; stroke-width: 13; stroke-linecap: round; }
+.m-road-case { fill: none; stroke: #c9d0c6; stroke-width: 8; stroke-linejoin: round; }
+.m-road { fill: none; stroke: #fdfefb; stroke-width: 5; stroke-linejoin: round; }
+.m-town rect { fill: #c6cdc2; }
+.pk { fill: var(--ink); } .pk-t { font-size: 17px; font-weight: 600; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.rt { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.rt-tail { fill: none; stroke: var(--teal); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.wp { fill: #fff; stroke: var(--accent); stroke-width: 4.5; opacity: clamp(0, calc((var(--tap, 99) - var(--i)) * 4), 1); }
+.wp--start { fill: var(--accent); stroke: #fff; }
+.marker { fill: var(--ink); stroke: #fff; stroke-width: 5; }
+.arw { fill: none; stroke: #5f7f8c; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transform: rotate(var(--wd, 45deg)); opacity: .75; }
+.arw--big { stroke: var(--ink); opacity: 1; stroke-width: 2.6; }
+.p-bar { fill: #fbfcf9; }
+.p-card { fill: #fbfcf9; stroke: rgba(16, 32, 28, .1); stroke-width: 1; }
+.logo { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; }
+.t-name { font-size: 23px; font-weight: 700; font-stretch: 112%; letter-spacing: -.02em; fill: var(--ink); }
+.t-muted { font-size: 18px; fill: var(--muted); }
+.btn-ink { fill: var(--ink); } .t-btn { font-size: 17px; font-weight: 600; fill: #fff; }
+.t-send { opacity: calc(1 - var(--sent, 0)); } .t-sent { opacity: var(--sent, 0); }
+.t-lab { font-size: 17px; fill: var(--muted); } .t-tick { font-size: 15px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.t-val { font-size: 35px; font-weight: 640; font-stretch: 108%; letter-spacing: -.025em; fill: var(--ink); font-variant-numeric: tabular-nums; } .t-val--s { font-size: 28px; }
+.pf-area { fill: #e3e8df; } .pf-climb { fill: rgba(255, 90, 31, .26); } .pf-line { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
+.pf-dot { fill: var(--accent); } .pf-top { font-size: 16px; font-weight: 600; fill: var(--ink); } .pf-lab { font-size: 15px; fill: var(--muted); }
+.pf-cursor { stroke: var(--ink); stroke-width: 2; }
+.w-ring { fill: none; stroke: rgba(16, 32, 28, .14); stroke-width: 1.5; }
+.w-track { stroke: rgba(16, 32, 28, .18); stroke-width: 4; stroke-linecap: round; } .w-thumb { fill: var(--ink); transform: translateX(calc(var(--wt, .5) * 236px)); }
+.w-key { stroke: var(--teal); stroke-width: 7; stroke-linecap: round; }
+.d-body { fill: #1a211f; } .d-screen { fill: #f4f6f1; } .d-route { stroke-width: 26; }
+.d-lab { font-size: 15px; fill: var(--muted); } .d-val { font-size: 29px; font-weight: 640; fill: var(--ink); letter-spacing: -.02em; } .d-rule { stroke: rgba(16, 32, 28, .14); }
+
+/* ---------------- scene 1. Stack: each step is its words and a still view of the screen ---------------- */
+.spine { position: relative; }
+.win { display: none; }
+.cap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(40px, 8svh, 96px) 0 clamp(40px, 8svh, 96px) var(--pad); }
+.cap__text { display: grid; gap: clamp(14px, 1.5vw, 24px); }
+.shot svg { width: 100%; height: auto; border-radius: 14px 0 0 14px; box-shadow: 0 30px 70px -30px rgba(16, 32, 28, .35); }
+.shot--tall { display: none; }
+.cap--hero { grid-template-columns: 1fr; padding-top: clamp(110px, 17svh, 170px); gap: clamp(36px, 6svh, 72px); }
+.cap--hero .cap__text { gap: clamp(18px, 2vw, 28px); }
+.cap--hero .shot { margin-left: calc(26vw - var(--pad)); }
+.cap:not(.cap--hero) .shot svg { border-radius: 14px; }
+.cap:not(.cap--hero) { padding-right: var(--pad); }
+.cap:not(.cap--hero) .statement { font-size: clamp(27px, 2.6vw, 46px); line-height: 1.03; }
+.cap--hero .lead { max-width: 34ch; }
+.hero__act { display: flex; align-items: center; gap: 20px; }
+.note { color: var(--muted); font-size: 16px; }
+
+/* pinned: one live screen, at full size to the right edge; the words keep the left column */
+html.spine-on .spine { height: 620svh; }
+html.spine-on .spine__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+html.spine-on .win { display: block; position: absolute; right: 0; top: calc(50% - 23.75vw + 30px); width: 76vw; aspect-ratio: 1600 / 1000; border-radius: 14px 0 0 14px; overflow: hidden; box-shadow: 0 40px 90px -40px rgba(16, 32, 28, .4); will-change: transform; transform: translate3d(0, 31svh, 0); background: #e6eae1; }
+html.spine-on .win .board { width: 100%; height: 100%; }
+html.spine-on .cap { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr; align-items: center; padding: 0 0 0 var(--pad); opacity: 0; pointer-events: none; will-change: opacity, transform; }
+html.spine-on .cap .cap__text { width: 19.5vw; }
+html.spine-on .cap:not(.cap--hero) .statement { font-size: clamp(22px, 2.05vw, 40px); line-height: 1.04; letter-spacing: -.03em; }
+html.spine-on .cap:not(.cap--hero) .lead { font-size: clamp(15px, 1.1vw, 19px); }
+html.spine-on .cap[data-cap="0"] { opacity: 1; align-items: start; padding-top: clamp(84px, 12svh, 130px); }
+html.spine-on .cap--hero .cap__text { width: auto; max-width: 78vw; }
+html.spine-on .cap.is-on a { pointer-events: auto; }
+html.spine-on .shot { display: none; }
+#u-marker, #pf-cursor { opacity: 0; }
+
+/* ---------------- bleed ---------------- */
+.bleed { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--spruce); color: #fff; z-index: 3; }
+.bleed picture { position: absolute; inset: 0; }
+.bleed img { position: absolute; left: 0; top: -9%; width: 100%; height: 118%; object-fit: cover; object-position: 60% 60%; filter: saturate(.72) contrast(1.05) hue-rotate(-6deg) brightness(.9); will-change: transform; }
+.bleed::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 22, 20, .7), rgba(10, 22, 20, .08) 55%, rgba(10, 22, 20, .18)); pointer-events: none; }
+.bleed__text { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: clamp(30px, 7svh, 84px); }
+html.spine-on .bleed--over { margin-top: -100svh; }
+
+/* ---------------- made ---------------- */
+.made .statement { font-size: clamp(28px, 3.2vw, 58px); }
+.made { display: grid; grid-template-columns: 6fr 6fr; align-items: end; gap: clamp(24px, 4vw, 72px); padding: clamp(90px, 18svh, 200px) 0 clamp(90px, 18svh, 200px) var(--pad); position: relative; z-index: 3; background: var(--paper); }
+.made__pic { aspect-ratio: 3 / 2; overflow: hidden; border-radius: 14px 0 0 14px; }
+.made__pic img { width: 100%; height: 118%; margin-top: -6%; object-fit: cover; filter: saturate(.72) contrast(1.05) hue-rotate(-6deg) brightness(.96); will-change: transform; }
+
+/* ---------------- plans: type, no boxes ---------------- */
+.plans { padding: clamp(60px, 12svh, 150px) var(--pad) clamp(90px, 16svh, 190px); display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 4vw, 72px); align-items: start; }
+.plans__free { color: #e8470f; font-size: clamp(72px, 15vw, 270px); margin-left: -.04em; }
+.plans__cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 56px); padding-top: clamp(12px, 3vw, 48px); }
+.plan { display: grid; gap: 18px; align-content: start; justify-items: start; }
+.plan h3 { font-size: 17px; font-weight: 500; color: var(--muted); }
+.plan__price { font-size: clamp(30px, 3vw, 52px); font-weight: 640; font-stretch: 112%; letter-spacing: -.035em; line-height: 1; margin-top: -8px; }
+.plan ul { display: grid; gap: 8px; margin-bottom: 10px; min-height: 96px; }
+
+/* ---------------- foot: the route comes back ---------------- */
+.foot { position: relative; background: var(--spruce); color: var(--on-spruce); padding: clamp(60px, 12svh, 140px) var(--pad) 28px; overflow: hidden; }
+.foot__route { position: absolute; right: -6vw; top: 6%; width: 62vw; height: auto; opacity: .95; }
+.foot__mark { position: relative; font-size: clamp(84px, 21.5vw, 400px); line-height: .8; letter-spacing: -.055em; margin: 22vw 0 0 -.05em; }
+.foot__row { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; margin-top: clamp(24px, 4vw, 56px); font-size: 14px; color: var(--on-spruce-2); }
+
+/* ---------------- narrower ---------------- */
+@media (max-width: 899px) {
+  .nav { position: absolute; }   /* on a phone the bar scrolls away: a see-through bar over running text is in the way */
+  .nav__links .lk { display: none; }
+  .cap, .cap--hero { grid-template-columns: 1fr; padding: 44px 0 44px; gap: 26px; }
+  .cap--hero { padding-top: 110px; }
+  .cap__text { padding: 0 var(--pad); }
+  .shot { order: -1; }
+  .cap--hero .shot { order: 2; margin-left: var(--pad); }
+  .shot--wide { display: none; } .shot--tall { display: block; }
+  .shot svg { border-radius: 0; box-shadow: none; }
+  .cap--hero .shot svg { border-radius: 14px 0 0 14px; }
+  h1 { font-size: clamp(34px, 9.4vw, 80px); font-stretch: 90%; }
+  .display { font-size: clamp(50px, 14.5vw, 120px); }
+  .statement { font-size: clamp(27px, 7.3vw, 56px); font-stretch: 100%; }
+  .cap:not(.cap--hero) .statement, .made .statement { font-size: clamp(27px, 7.3vw, 56px); }
+  .bleed { height: 88svh; }
+  .made { grid-template-columns: 1fr; padding: 72px 0 72px; }
+  .made__text { padding: 0 var(--pad); }
+  .made__pic { margin-left: var(--pad); }
+  .plans { grid-template-columns: 1fr; }
+  .plans__cols { grid-template-columns: 1fr; gap: 44px; }
+  .plan ul { min-height: 0; }
+  .foot__route { width: 110vw; right: -30vw; top: 3%; }
+  .foot__mark { margin-top: 62vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .rv .ln > span, .js .rv-f { transform: none; opacity: 1; transition: none; }
+  .btn > span, .lk { transition: none; }
+}
