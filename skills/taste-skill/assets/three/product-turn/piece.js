@@ -19,6 +19,11 @@
   it, a full width is a full turn; on release it eases back to the front, so the label comes home), fill (share of the frame height the object fills),
   shift (moves it across the frame, -0.4..0.4 of the width, so a headline can have the other side), tilt (degrees the
   camera looks down), start (degrees turned at progress 0; the label faces the viewer at 0), clear (clear glass).
+  views: beats for a pinned track, instead of the even turn: [{ at, yaw, zoom, look, tilt, shift }], at = progress of
+  the key, yaw = degrees turned from the start, zoom = times closer than the whole object (1 = whole), look = the
+  height on the object the camera centres (0 foot, 0.5 middle, 1 top), tilt and shift as above. Each view rests
+  0.03 of the progress either side of its key and eases to the next (kit.keyed); captions take the same windows
+  (data-three-caption). centre: true drops every shift (stills for the stack).
 
   Laptop frame budget, measured (renderer.info, 1440x900 page, host 760x820 at DPR 1.5): bottle 9 calls, 87k
   triangles (glass adds the transmission pass: the opaque scene drawn once more at half size); can 4 calls, 39k;
@@ -45,12 +50,16 @@ export default {
     tilt: { default: 9, min: 0, max: 25 },
     start: { default: -24, min: -180, max: 180 },
     clear: { default: false },
+    views: { default: null },
+    centre: { default: false },
   },
 
   async mount(ctx) {
     const { THREE, scene, opts, palette, kit } = ctx;
     const cm = 0.1;   // world unit = 10 cm
-    const env = kit.studioEnv(ctx, { warmth: 0.2 });
+    // a metal object (the can, or material: metal) gets the metal studio: a room that is not the page ground
+    const isMetal = opts.material === 'metal' || (opts.material === 'auto' && opts.shape === 'can');
+    const env = kit.studioEnv(ctx, { warmth: 0.2, preset: isMetal ? 'metal' : 'page' });
     scene.environment = env;
     const body = new THREE.Color(opts.color || palette.accent);
     const darkGround = kit.isDark(palette.bg);
@@ -69,13 +78,16 @@ export default {
     };
     // the widest radius of a profile between two heights (cm), for a printed band that sits just outside it
     const widest = (pts, y0, y1) => profile(pts, 400).filter((v) => v.y >= y0 * cm && v.y <= y1 * cm).reduce((m, v) => Math.max(m, v.x), 0) / cm;
-    const lathe = (pts, n, seg = 96) => { const g = new THREE.LatheGeometry(profile(pts, n), seg); g.computeVertexNormals(); return g; };
+    // kit.lathe writes tangents round the axis (the brushed metal's anisotropy needs them)
+    const lathe = (pts, n, seg = 96) => kit.lathe(ctx, profile(pts, n), seg);
 
     const mats = {
       // tinted glass (the body colour lives in the glass, as in an oil or a spirits bottle); opts.clear for clear glass
       glass: () => new THREE.MeshPhysicalMaterial({ color: '#ffffff', metalness: 0, roughness: 0.05, transmission: 1, thickness: 0.6, ior: 1.5, envMapIntensity: 1.25, specularIntensity: 1, attenuationColor: opts.clear ? new THREE.Color(kit.mixHex('#ffffff', palette.accent, 0.1)) : body.clone(), attenuationDistance: opts.clear ? 3 : 0.55 }),
       ceramic: (c = body) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.42, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 0.9 }),
-      metal: (c = '#d9dbde') => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.26, metalness: 1, envMapIntensity: 1.1 }),
+      // brushed round the axis: streaked roughness and anisotropy (kit.brushed), darker towards the foot
+      metal: (c = '#d9dbde') => { if (!isMetal) return new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.26, metalness: 1, envMapIntensity: 1.1 });   // a small cap on glass: plain
+        const m = kit.brushed(ctx, { color: c, roughness: 0.3, grain: 0.45, repeat: [3, 4] }); disposables.push(m.roughnessMap); return kit.footOcclusion(m, { floorY: -height * cm / 2, height: 0.12, strength: 0.3 }); },
       matte: (c = body) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.78, metalness: 0, sheen: 0.3, sheenRoughness: 0.8, sheenColor: new THREE.Color('#ffffff'), envMapIntensity: 0.8 }),
       printed: (map) => new THREE.MeshPhysicalMaterial({ map, roughness: 0.3, metalness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.2, envMapIntensity: 1 }),
       paper: (map) => new THREE.MeshPhysicalMaterial({ map, roughness: 0.72, metalness: 0, envMapIntensity: 0.7, side: THREE.DoubleSide }),
@@ -159,6 +171,7 @@ export default {
       height = 29.9; radius = 3.7; foot = 3.6;
     } else if (shape === 'can') {
       const outer = [[0, 0.55], [1.9, 0.25], [2.55, 0.02], [2.95, 0.18], [3.28, 0.9], [3.3, 1.4], [3.3, 6], [3.3, 10.6], [3.15, 11.35], [2.8, 11.85], [2.74, 12.05], [2.82, 12.22], [2.62, 12.25], [2.5, 12.0], [0, 12.0]];
+      height = 12.25;
       add(lathe(outer, 200), mats.metal('#e4e6e9'));
       // the print covers the straight wall; drawn round the whole can, the word on the front
       const hex = '#' + body.getHexString();
@@ -185,7 +198,8 @@ export default {
       const inner = [[2.45, 22.05], [2.3, 21.2], [1.85, 19.6], [2.2, 18.2], [3.95, 15], [5.0, 11.5], [5.15, 7.5], [4.5, 3.2], [2.8, 1.1], [0, 1.05]];
       const pts = profile(outer.concat(inner), 260);
       pts[0].x = 0;
-      const g = new THREE.LatheGeometry(pts, 128); g.computeVertexNormals();
+      height = 22.05;
+      const g = kit.lathe(ctx, pts, 128);
       add(g, kind === 'glass' ? mats.glass() : mats[kind]());
       height = 22.05; radius = 5.6; foot = 3.3;
     }
@@ -206,15 +220,28 @@ export default {
     const camera = new THREE.PerspectiveCamera(20, 1, 0.05, 50);
     ctx.camera = camera;
     const tilt = (opts.tilt * Math.PI) / 180;
+    const views = Array.isArray(opts.views) && opts.views.length > 1
+      ? opts.views.map((v, i, all) => ({ at: v.at ?? i / (all.length - 1), yaw: v.yaw ?? 0, zoom: v.zoom ?? 1, look: v.look ?? 0.5, tilt: v.tilt ?? opts.tilt, shift: v.shift ?? opts.shift })) : null;
+    let view = null;
     const fit = () => {
       // distance so the object's height (and its width on a narrow frame) fills opts.fill
       const vfov = (camera.fov * Math.PI) / 180;
       const hNeed = (height * cm) / opts.fill, wNeed = Math.max((radius * 2.4 * cm) / opts.fill, shadowSize * 1.08) / Math.max(0.2, camera.aspect);
       const dist = Math.max(hNeed, wNeed) / 2 / Math.tan(vfov / 2) + radius * cm;
+      const w = ctx.w, h = ctx.h;
+      if (view) {
+        // a view: closer by its zoom, centred on a height of the object, from its own tilt
+        const d = dist / view.zoom, a = (view.tilt * Math.PI) / 180, y = (view.look - 0.5) * height * cm;
+        camera.position.set(0, y + Math.sin(a) * d, Math.cos(a) * d);
+        camera.lookAt(0, y, 0);
+        const sh = opts.centre ? 0 : view.shift;
+        if (sh) camera.setViewOffset(w, h, -sh * w, 0, w, h); else camera.clearViewOffset();
+        return;
+      }
       camera.position.set(0, Math.sin(tilt) * dist, Math.cos(tilt) * dist);
       camera.lookAt(0, 0, 0);
-      const w = ctx.w, h = ctx.h;
-      if (opts.shift) camera.setViewOffset(w, h, -opts.shift * w, 0, w, h); else camera.clearViewOffset();
+      const shift = opts.centre ? 0 : opts.shift;
+      if (shift) camera.setViewOffset(w, h, -shift * w, 0, w, h); else camera.clearViewOffset();
     };
 
     const start = (opts.start * Math.PI) / 180;
@@ -244,6 +271,12 @@ export default {
           const home = Math.round(dragTurn / (Math.PI * 2)) * Math.PI * 2;
           dragTurn += (home - dragTurn) * (1 - Math.exp(-(dt || 0.016) * 2.5));
           if (Math.abs(home - dragTurn) < 1e-3) dragTurn = 0;
+        }
+        if (views) {
+          view = kit.keyed(views, ctx.p);
+          group.rotation.y = start + (view.yaw * Math.PI) / 180 + idle + dragTurn;
+          fit();
+          return;
         }
         group.rotation.y = start + ctx.p * opts.turn * Math.PI * 2 + idle + dragTurn;
         if (!camera.userData.fit) { fit(); camera.userData.fit = true; }

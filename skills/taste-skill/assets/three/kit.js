@@ -25,7 +25,11 @@
       win over --bg (or --ground), --surface, --ink, --muted, --accent, --accent-ink;
     - scroll progress: ctx.p, 0..1 over the nearest [data-three-track] ancestor (a tall section with a sticky
       stage: 0 when its top meets the top of the screen, 1 when its bottom meets the bottom), or else over the
-      host's own pass through the screen (a hero starts at 0); eased, so a jump of the scroll glides.
+      host's own pass through the screen (a hero starts at 0); eased, so a jump of the scroll glides;
+    - the same eased progress for the page: the CSS variable --three-p (0..1) on the track (or on the host when
+      there is no track), written each frame it changes, and a callback: mount(el, piece, { onProgress(p, raw) })
+      or stage(track, { onProgress }). HTML over the model reads the number the model reads, so words and
+      picture move in step. stage(el) works without a piece too (an HTML stage in a [data-three-track]).
 
   A piece is <id>/piece.js:
     export default {
@@ -47,6 +51,7 @@ export const config = {
   url: null,             // Three.js module URL; default vendor/three.module.min.js next to this file
   fallback: false,       // true: every host keeps its poster (testing)
   still: false,          // true: one frame at posterAt, no loop (posters)
+  opts: null,            // options laid over every host's data-three-opts (a still in another framing: three-poster --opts)
 };
 
 const HAS_DOM = typeof window !== 'undefined' && typeof document !== 'undefined';
@@ -78,6 +83,25 @@ export const ease = {
   out: (t) => 1 - Math.pow(1 - t, 3),
   in: (t) => t * t * t,
 };
+
+// Views held at keys of the progress: keyed([{ at: 0, yaw: -30, zoom: 1 }, { at: 0.2, yaw: 40, zoom: 2 }], p) gives
+// every number of the two keys round p, mixed. Each view rests `rest` of the progress either side of its key (a held
+// view is what a caption is read against) and moves cubic in-out between. A number missing from a key keeps the
+// previous key's value.
+export function keyed(keys, p, rest = 0.03) {
+  let i = 0;
+  while (i < keys.length - 2 && p > keys[i + 1].at) i++;
+  const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)];
+  const from = a.at + rest, to = b.at - rest;
+  const t = to > from ? ease.inOut(clamp((p - from) / (to - from))) : (p >= b.at ? 1 : 0);
+  const out = {};
+  for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    if (k === 'at') continue;
+    const x = a[k] ?? b[k], y = b[k] ?? a[k];
+    out[k] = typeof x === 'number' && typeof y === 'number' ? lerp(x, y, t) : (t < 0.5 ? x : y);
+  }
+  return out;
+}
 
 // seeded random, mulberry32
 export function rng(seed) {
@@ -160,8 +184,17 @@ export const isDark = (h) => luminance(h) < 0.18;
 // A studio made of soft boxes, turned into a prefiltered environment map: reflections with real shape (a big key
 // box over the left shoulder, a strip on the right for the rim, a low bounce card) instead of a flat ambient light.
 // warmth -1..1 tints the key; ground is the page colour that the room's walls take, so reflections belong to the page.
-export function studioEnv(ctx, { ground = ctx.palette.bg, warmth = 0.15, key = 1, contrast = 1 } = {}) {
+//
+// preset 'metal': a room of its own for steel, aluminium, chrome. Metal has no colour of its own to show: it is a
+// picture of the room, so a room in the page's colour gives black metal on a dark page and flat grey on a light one.
+// This room never takes the page ground: neutral walls (dim on a dark page, mid grey with two black flags on a light
+// one, so the silhouette keeps a dark edge against a light ground), softboxes that fall off towards their edges
+// (a reflection with a bright middle and a soft end reads as a lamp; an even rectangle reads as CG), a tall cool
+// strip for the rim, a broad top light for lids and shoulders, a low front fill, a kicker, and a dark warm floor,
+// so the underside of the object goes dark towards its foot. Use it with brushed() and lathe()/sweep() below.
+export function studioEnv(ctx, { preset = 'page', ground = ctx.palette.bg, warmth = 0.15, key = 1, contrast = 1 } = {}) {
   const { THREE, renderer } = ctx;
+  if (preset === 'metal') return metalStudio(ctx, { dark: isDark(ground), warmth, key, contrast });
   const room = new THREE.Scene();
   const wall = new THREE.Color(ground).multiplyScalar(isDark(ground) ? 0.9 : 0.42);
   const box = new THREE.Mesh(new THREE.BoxGeometry(20, 12, 20), new THREE.MeshBasicMaterial({ color: wall, side: THREE.BackSide }));
@@ -180,6 +213,158 @@ export function studioEnv(ctx, { ground = ctx.palette.bg, warmth = 0.15, key = 1
   pm.dispose();
   room.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
   return tex;
+}
+
+function metalStudio(ctx, { dark, warmth, key, contrast }) {
+  const { THREE, renderer } = ctx;
+  const room = new THREE.Scene();
+  const made = [];
+  // a softbox face: bright in the middle, falling to about a third at the edge; strip: the falloff runs along its length only
+  const face = (strip) => {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d');
+    const grd = strip ? g.createLinearGradient(0, 0, 0, 64) : g.createRadialGradient(32, 32, 2, 32, 32, 46);
+    if (strip) { grd.addColorStop(0, '#3c3c3c'); grd.addColorStop(0.3, '#ffffff'); grd.addColorStop(0.7, '#ffffff'); grd.addColorStop(1, '#3c3c3c'); }
+    else { grd.addColorStop(0, '#ffffff'); grd.addColorStop(0.55, '#d8d8d8'); grd.addColorStop(1, '#4a4a4a'); }
+    g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; made.push(t); return t;
+  };
+  const soft = face(false), strip = face(true);
+  const mk = (w, h, rgb, pos, map = null) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(...rgb), map, side: THREE.DoubleSide }));
+    m.position.set(...pos); m.lookAt(0, 0.6, 0); room.add(m);
+  };
+  const wall = dark ? [0.035, 0.034, 0.032] : [0.3, 0.3, 0.31];
+  room.add(new THREE.Mesh(new THREE.BoxGeometry(24, 14, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color(...wall), side: THREE.BackSide })));
+  const k = 5.4 * key * contrast, w = warmth;
+  mk(8, 7, [k, k * (1 - 0.1 * w), k * (1 - 0.26 * w)], [-7.5, 4.5, 5], soft);      // key box, upper left front, warm
+  mk(11, 9, [1.3, 1.3, 1.36], [0.5, 6.8, 0.5], soft);                              // top, for lids and shoulders
+  mk(12, 5, dark ? [0.5, 0.5, 0.52] : [0.95, 0.95, 0.97], [2, 1.2, 11], soft);     // low front fill
+  mk(1.5, 10, [6.4 * contrast, 6.6 * contrast, 7 * contrast], [9.5, 2, -3.5], strip); // rim strip, right back, cool
+  mk(3, 8, [1.5, 1.5, 1.6], [-9, 1, -6], strip);                                   // kicker, back left
+  mk(18, 18, dark ? [0.1, 0.075, 0.055] : [0.13, 0.11, 0.095], [0, -6.5, 0]);      // dark warm floor
+  if (!dark) { mk(2.4, 10, [0.012, 0.012, 0.012], [-4.2, 1, 9.5]); mk(2.4, 10, [0.012, 0.012, 0.012], [6.5, 1, 7.5]); }   // black flags
+  const pm = new THREE.PMREMGenerator(renderer);
+  const tex = pm.fromScene(room, 0.02).texture;
+  pm.dispose();
+  room.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
+  made.forEach((t) => t.dispose());
+  return tex;
+}
+
+// Brushed metal (steel, aluminium): a MeshPhysicalMaterial whose roughness changes along and across the brushing.
+// One canvas of long fine streaks (each its own grey, each fading along its length, a few slow bands under them)
+// is the roughness map and a shallow bump: the highlight breaks into fine lines and is wider in one place than
+// another, as on a real sheet; an even roughness gives the plastic sheen. Anisotropy 0.7, turned 90 degrees: the
+// streaks run along u (round a lathe() body, round a sweep() tube), the highlight stretches across them.
+// The geometry needs a tangent attribute (lathe() and sweep() write one); without it the highlight breaks at the
+// uv seam. repeat: [round, along] tiles of the streak texture; grain 0..1 how strong the streaks are.
+export function brushed(ctx, { color = '#c9ccd0', roughness = 0.36, grain = 0.6, repeat = [2, 2], anisotropy = 0.7, envMapIntensity = 1.15, seed = 11 } = {}) {
+  const { THREE } = ctx;
+  const W = 1024, H = 1024, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'), r = rng(seed);
+  g.fillStyle = '#9c9c9c'; g.fillRect(0, 0, W, H);
+  // slow bands along the brushing: where the belt pressed harder
+  for (let i = 0; i < 26; i++) {
+    const y = r() * H, h = 20 + r() * 120, x = r() * W, len = W * (0.5 + r() * 0.9), v = r() < 0.5 ? 70 : 215;
+    const grd = g.createLinearGradient(x, 0, x + len, 0);
+    grd.addColorStop(0, `rgba(${v},${v},${v},0)`); grd.addColorStop(0.5, `rgba(${v},${v},${v},${0.1 + r() * 0.12})`); grd.addColorStop(1, `rgba(${v},${v},${v},0)`);
+    g.fillStyle = grd;
+    for (const dx of [0, -W]) g.fillRect(x + dx, y, len, h);
+  }
+  // the streaks: each one pixel or two high, long, fading in and out along its length; drawn twice so the tile wraps
+  for (let i = 0; i < 5200; i++) {
+    const y = Math.floor(r() * H), x = r() * W, len = W * (0.08 + r() * r() * 0.9), v = Math.round(40 + r() * 215), a = (0.1 + r() * 0.4) * grain * 1.4;
+    const grd = g.createLinearGradient(x, 0, x + len, 0);
+    grd.addColorStop(0, `rgba(${v},${v},${v},0)`); grd.addColorStop(0.2 + r() * 0.3, `rgba(${v},${v},${v},${a})`); grd.addColorStop(1, `rgba(${v},${v},${v},0)`);
+    g.fillStyle = grd;
+    const h = r() < 0.82 ? 1 : 2;
+    for (const dx of [0, -W]) g.fillRect(x + dx, y, len, h);
+  }
+  const map = new THREE.CanvasTexture(c);
+  map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(repeat[0], repeat[1]); map.anisotropy = 8;
+  // the map's mid grey (0.61) times this gives the asked roughness on average; streaks swing it about 0.6x to 1.5x
+  const m = new THREE.MeshPhysicalMaterial({ color, metalness: 1, roughness: Math.min(1, roughness / 0.61), roughnessMap: map, bumpMap: map, bumpScale: 0.25 * grain,
+    anisotropy, anisotropyRotation: Math.PI / 2, envMapIntensity });
+  m.userData.dispose = () => map.dispose();
+  return m;
+}
+
+// Faint ambient occlusion towards the foot: the material goes darker over the lowest `height` world units above
+// floorY (an object standing on a ground takes less light there). With contactShadow() under it, the object sits.
+export function footOcclusion(material, { floorY = 0, height = 0.3, strength = 0.35 } = {}) {
+  const prev = material.onBeforeCompile;
+  material.onBeforeCompile = (sh, renderer) => {
+    prev?.(sh, renderer);
+    sh.uniforms.uFoot = { value: [floorY, Math.max(1e-4, height), strength] };
+    sh.vertexShader = 'varying float vFootY;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  vFootY = (modelMatrix * vec4(transformed, 1.0)).y;');
+    sh.fragmentShader = 'varying float vFootY;\nuniform vec3 uFoot;\n' + sh.fragmentShader.replace('#include <opaque_fragment>',
+      '{ float k = clamp((vFootY - uFoot.x) / uFoot.y, 0.0, 1.0); outgoingLight *= mix(1.0 - uFoot.z, 1.0, k * k * (3.0 - 2.0 * k)); }\n  #include <opaque_fragment>');
+  };
+  const key = material.customProgramCacheKey?.() || '';
+  material.customProgramCacheKey = () => key + 'foot';
+  return material;
+}
+
+// A profile turned round the y axis, with tangents. points: Vector2 (radius, height) running from the foot up
+// (then the faces look outwards). Normals are the lathe's own (smooth across the seam); the tangent runs round the
+// axis at every vertex, the same on both sides of the uv seam, so an anisotropic highlight has no vertical edge.
+export function lathe(ctx, points, segments = 96) {
+  const { THREE } = ctx;
+  const g = new THREE.LatheGeometry(points, segments);
+  const P = g.attributes.position, tan = new Float32Array(P.count * 4), per = points.length;
+  for (let i = 0; i < P.count; i++) {
+    // on the axis (radius 0) the direction comes from the column's angle
+    const a = (Math.floor(i / per) / segments) * Math.PI * 2;
+    tan[i * 4] = Math.cos(a); tan[i * 4 + 1] = 0; tan[i * 4 + 2] = -Math.sin(a); tan[i * 4 + 3] = 1;
+  }
+  g.setAttribute('tangent', new THREE.BufferAttribute(tan, 4));
+  return g;
+}
+
+// A tube along any curve (a spout, a handle, a strap, a cable, a stand): position, normal, uv (u round, v along),
+// tangent (round the tube) and an index wound so every face looks outwards (a hand-rolled tube is easy to wind
+// inside out: then the far wall shows and nearer parts draw through it).
+// radius: a number, (t) => number, or (t) => [across, along] for a flat section (a strap: [0.02, 0.2]); the first
+// is along the frame's normal, the second along its binormal. t runs 0..1 along the curve. caps: flat ends.
+// Frames are parallel transported (curve.computeFrenetFrames), so the section does not twist on a bend.
+export function sweep(ctx, curve, { radius = 0.05, steps = 64, sides = 20, caps = true } = {}) {
+  const { THREE } = ctx;
+  const fr = curve.computeFrenetFrames(steps, false);
+  const rad = (t) => { const v = typeof radius === 'function' ? radius(t) : radius; return Array.isArray(v) ? v : [v, v]; };
+  const pos = [], nor = [], uv = [], tan = [], idx = [];
+  const P = new THREE.Vector3();
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps, N = fr.normals[i], B = fr.binormals[i];
+    const [a, b] = rad(t).map((v) => Math.max(v, 1e-5));
+    curve.getPointAt(t, P);
+    for (let j = 0; j <= sides; j++) {
+      const ang = (j / sides) * Math.PI * 2, c = Math.cos(ang), s = Math.sin(ang);
+      pos.push(P.x + N.x * a * c + B.x * b * s, P.y + N.y * a * c + B.y * b * s, P.z + N.z * a * c + B.z * b * s);
+      // the normal of an ellipse: the gradient, not the radius
+      let nx = N.x * c / a + B.x * s / b, ny = N.y * c / a + B.y * s / b, nz = N.z * c / a + B.z * s / b, l = Math.hypot(nx, ny, nz) || 1;
+      nor.push(nx / l, ny / l, nz / l);
+      nx = -N.x * a * s + B.x * b * c; ny = -N.y * a * s + B.y * b * c; nz = -N.z * a * s + B.z * b * c; l = Math.hypot(nx, ny, nz) || 1;
+      tan.push(nx / l, ny / l, nz / l, 1);
+      uv.push(j / sides, t);
+    }
+  }
+  const row = sides + 1;
+  for (let i = 0; i < steps; i++) for (let j = 0; j < sides; j++) { const a = i * row + j, b = a + row; idx.push(a, a + 1, b, b, a + 1, b + 1); }
+  if (caps) for (const end of [0, 1]) {
+    const i = end * steps, T = fr.tangents[i], sgn = end ? 1 : -1, N = fr.normals[i], base = pos.length / 3;
+    curve.getPointAt(end, P);
+    pos.push(P.x, P.y, P.z); nor.push(T.x * sgn, T.y * sgn, T.z * sgn); tan.push(N.x, N.y, N.z, 1); uv.push(0.5, end);
+    for (let j = 0; j <= sides; j++) { const k = (i * row + j) * 3; pos.push(pos[k], pos[k + 1], pos[k + 2]); nor.push(T.x * sgn, T.y * sgn, T.z * sgn); tan.push(N.x, N.y, N.z, 1); uv.push(j / sides, end); }
+    for (let j = 0; j < sides; j++) end ? idx.push(base, base + 1 + j, base + 2 + j) : idx.push(base, base + 2 + j, base + 1 + j);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setAttribute('tangent', new THREE.Float32BufferAttribute(tan, 4));
+  g.setIndex(idx);
+  return g;
 }
 
 // A contact shadow: a soft radial falloff on a plane under the object, drawn once on a 2D canvas. On a transparent
@@ -249,6 +434,7 @@ export function placeLabels(ctx, items) {
 function readOpts(el, params) {
   let o = {};
   try { o = JSON.parse(el.getAttribute('data-three-opts') || '{}'); } catch { console.warn('three: data-three-opts is not JSON', el); }
+  if (config.opts) o = { ...o, ...config.opts };
   const out = {};
   for (const [k, spec] of Object.entries(params || {})) {
     let v = o[k];
@@ -280,6 +466,109 @@ function progressOf(el) {
   return clamp((y - from) / Math.max(1, to - from));
 }
 
+/* ------------------------------------------------------------------ the stage: one eased progress per track */
+
+// stage(el): the progress of a [data-three-track] (or of a host with no track), eased once and shared by the model
+// and the HTML over it. It writes --three-p on el and calls every onProgress(p, raw) listener when the value moves.
+// A piece mounted inside reads this value, so a caption and the model never drift apart. With no piece (an HTML
+// stage: a pinned screen, a drawing) call it yourself: import { stage } from kit.js; stage(track, { onProgress }).
+// Three.js is not loaded by this. Returns { el, p, raw, on(fn), tick(now), hold(p), destroy() }.
+const stages = HAS_DOM ? new WeakMap() : null;
+export function stage(el, options = {}) {
+  let st = stages.get(el);
+  if (st) { if (options.onProgress) st.on(options.onProgress); return st; }
+  const listeners = [];
+  let last = 0, lastNow = -1, raf = 0, visible = false, written = '', held = false;
+  st = {
+    el, p: 0, raw: 0, isTrack: el.hasAttribute('data-three-track'),
+    on(fn) { listeners.push(fn); fn(st.p, st.raw); return st; },
+    // one step of the easing; safe to call from several loops in one frame (the same timestamp steps once)
+    tick(now = performance.now()) {
+      if (held || now === lastNow) return st.p;
+      const dt = Math.min(0.05, last ? (now - last) / 1000 : 0);
+      last = lastNow = now;
+      st.raw = progressOf(el);
+      st.p += (st.raw - st.p) * (1 - Math.exp(-dt * 7));
+      if (Math.abs(st.raw - st.p) < 1e-4) st.p = st.raw;
+      apply();
+      return st.p;
+    },
+    // a fixed progress (a still, a poster): the scroll no longer moves it
+    hold(p) { held = true; st.raw = st.p = p; apply(); },
+    destroy() { cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener('scroll', kick); stages.delete(el); },
+  };
+  function apply() {
+    const v = st.p.toFixed(4);
+    if (v === written) return;
+    written = v;
+    el.style.setProperty('--three-p', v);
+    scrub();
+    for (const fn of listeners) fn(st.p, st.raw);
+  }
+  // captions: <div data-three-caption="0.2 0.38" data-three-side="right">...</div> anywhere inside the track is
+  // shown while the progress is inside its window: in over 0.05 of the progress from 48px below, out over 0.04 to
+  // 24px above (data-three-in / data-three-out change the two spans; --three-caption-travel the distance). A window
+  // that starts at 0 is there from the first frame; one that ends at 1 stays. The runtime writes --cap (0..1) and
+  // --cap-y (1 below .. 0 in place .. -0.5 above) and sets data-three-on while it shows; kit.css turns them into
+  // opacity and travel, only while the track is pinned. The side is the page's choice per caption: put it where
+  // the picture is calm (left, right, bottom), never over the object.
+  const caps = [...el.querySelectorAll('[data-three-caption]')].map((c) => {
+    const [from, to] = (c.getAttribute('data-three-caption') || '').trim().split(/[\s,]+/).map(Number);
+    const num = (a, d) => { const v = parseFloat(c.getAttribute(a)); return v > 0 ? v : d; };
+    return { c, from: from || 0, to: to > 0 ? to : 1, tin: num('data-three-in', 0.05), tout: num('data-three-out', 0.04), key: '' };
+  });
+  st.captions = caps.length;
+  // The pin. kit.css pins .three-stage (sticky, the track tall) only under .three-pin, and only this sets it: on a
+  // track, with a fine pointer (touch: add data-three-touch="pin" to pin there too), at least data-three-min px
+  // wide (default 700), without prefers-reduced-motion, and, when the track holds a 3D piece, with WebGL. Everything
+  // else (no script, touch, reduced motion, a narrow window, WebGL lost) is the stack: the track at its natural
+  // height, each caption a block in the flow with its still (img.three-still) and the canvas host hidden.
+  const pinListeners = [];
+  st.pinned = false;
+  st.onPin = (fn) => { pinListeners.push(fn); return st; };
+  st.failed = false;   // set by a piece whose WebGL failed: back to the stack
+  st.repin = () => {
+    if (!st.isTrack) return;
+    const min = parseFloat(el.getAttribute('data-three-min')) || 700;
+    const has3d = !!el.querySelector('[data-three]');
+    const touch = matchMedia('(hover: none) and (pointer: coarse)').matches && el.getAttribute('data-three-touch') !== 'pin';
+    const on = config.still || (!reducedMotion() && !touch && window.innerWidth >= min && !st.failed
+      && !(has3d && (config.fallback || !('WebGLRenderingContext' in window))));
+    if (on === st.pinned) return;
+    st.pinned = on;
+    el.classList.toggle('three-pin', on);
+    for (const fn of pinListeners) fn(on);
+  };
+  st.repin();
+  if (st.isTrack) {
+    window.addEventListener('resize', st.repin, { passive: true });
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', st.repin);
+  }
+  function scrub() {
+    for (const k of caps) {
+      const a = k.from <= 0 ? 1 : ease.out(clamp((st.p - k.from) / k.tin)), b = k.to >= 1 ? 1 : ease.out(clamp((k.to - st.p) / k.tout));
+      const show = Math.min(a, b), y = a < 1 ? 1 - a : -(1 - b) * 0.5;
+      const key = show.toFixed(3) + y.toFixed(3);
+      if (key === k.key) continue;
+      k.key = key;
+      k.c.style.setProperty('--cap', show.toFixed(3));
+      k.c.style.setProperty('--cap-y', y.toFixed(3));
+      k.c.toggleAttribute('data-three-on', show > 0.01);
+    }
+  }
+  // its own loop runs only while the value is still moving and the element is on screen
+  function loop(now) { raf = 0; st.tick(now); if (visible && !held && st.p !== st.raw) raf = requestAnimationFrame(loop); }
+  function kick() { if (!raf && visible && !held) { last = 0; raf = requestAnimationFrame(loop); } }
+  const io = new IntersectionObserver((ents) => { for (const e of ents) visible = e.isIntersecting; kick(); });
+  stages.set(el, st);
+  st.raw = st.p = config.still ? 0 : progressOf(el);
+  if (config.still) held = true;
+  apply();
+  if (options.onProgress) st.on(options.onProgress);
+  if (!config.still) { io.observe(el); window.addEventListener('scroll', kick, { passive: true }); window.addEventListener('resize', kick, { passive: true }); }
+  return st;
+}
+
 function reducedMotion() { return HAS_DOM && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
 
 function setupPoster(el) {
@@ -303,8 +592,25 @@ export function mount(el, piece, options = {}) {
   const set = (s) => { rec.state = s; el.dataset.threeState = s; };
   const reduced = reducedMotion();
   const hasPoster = !!el.getAttribute('data-three-poster');
+  // the eased progress lives on the track (or on the host): the page's HTML reads the same number
+  const st = stage(el.closest('[data-three-track]') || el, { onProgress: options.onProgress });
+  rec.stage = st;
   if (config.fallback || !('WebGLRenderingContext' in window)) { set('fallback'); return rec; }
   if (reduced && hasPoster && !config.still) { set('still'); return rec; }
+  // WebGL failed after the pin was set: the track goes back to the stack of stills
+  let begun = false;
+  const fail = () => { set('fallback'); if (st.isTrack) { st.failed = true; st.repin(); } };
+  // inside a track that is not pinned (touch, a narrow window): the still; it starts when the track pins
+  if (st.isTrack && !st.pinned) {
+    set('still');
+    st.onPin((on) => { if (on && rec.state === 'still' && !begun) begin(); });
+    return rec;
+  }
+  begin();
+  return rec;
+
+  function begin() {
+  begun = true;
 
   let started = false, visible = false, running = false, raf = 0, api = null, ctx = null, last = 0, t0 = 0;
   const stillOnly = config.still || reduced;
@@ -341,9 +647,10 @@ export function mount(el, piece, options = {}) {
         THREE, el, canvas, renderer, scene: new THREE.Scene(), camera: null,
         opts: readOpts(el, piece.params), palette: readPalette(el), seed, rand: rng(seed),
         p: 0, raw: 0, t: 0, still: stillOnly, w: 1, h: 1,
-        kit: { studioEnv, contactShadow, labelTexture, placeLabels, pageFont, noise2, rng, mixHex, isDark, clamp, lerp, smooth, ease },
+        kit: { keyed, studioEnv, brushed, footOcclusion, lathe, sweep, contactShadow, labelTexture, placeLabels, pageFont, noise2, rng, mixHex, isDark, clamp, lerp, smooth, ease },
       };
-      ctx.raw = ctx.p = stillOnly ? (piece.posterAt ?? 0.35) : progressOf(el);
+      if (stillOnly) st.hold(piece.posterAt ?? 0.35); else st.tick();
+      ctx.raw = st.raw; ctx.p = st.p;
       api = await piece.mount(ctx);
       if (!ctx.camera) throw new Error('piece made no camera');
       const ro = new ResizeObserver(() => resize());
@@ -354,7 +661,7 @@ export function mount(el, piece, options = {}) {
         pause, resume, ctx, rec,
         snapshot(type = 'image/png', quality = 0.9, at) {
           const p = at ?? (piece.posterAt ?? 0.35);
-          ctx.raw = ctx.p = p; ctx.t = piece.posterTime ?? 0;
+          st.hold(p); ctx.raw = ctx.p = p; ctx.t = piece.posterTime ?? 0;
           // a JPEG has no alpha: paint the page's ground behind a transparent piece
           const opaque = type === 'image/jpeg' && !ctx.scene.background;
           if (opaque) renderer.setClearColor(ctx.palette.bg, 1);
@@ -365,19 +672,18 @@ export function mount(el, piece, options = {}) {
         },
         destroy() { pause(); io.disconnect(); io2.disconnect(); ro.disconnect(); api.destroy?.(); renderer.dispose(); renderer.forceContextLoss(); canvas.remove(); set('poster'); },
       };
-      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); pause(); set('fallback'); });
+      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); pause(); fail(); });
       t0 = performance.now();
       draw(t0);       // first frame now, so the canvas replaces the poster without a blank beat
       el.classList.add('three-live');
       if (stillOnly) { set('still'); return; }
       set('live');
       io2.observe(el);
-      window.addEventListener('scroll', onScroll, { passive: true });
       document.addEventListener('visibilitychange', () => (document.hidden ? pause() : onScreen && resume()));
     } catch (err) {
       rec.error = String(err && err.message || err);
       console.warn('three: ' + piece.id + ' fell back to its poster: ' + rec.error);
-      set('fallback');
+      fail();
       el.classList.remove('three-live');
       el.querySelector(':scope > canvas.three-canvas')?.remove();
     }
@@ -393,14 +699,12 @@ export function mount(el, piece, options = {}) {
     api.resize?.(w, h);
     if (!running) draw(performance.now());
   }
-  function onScroll() { if (ctx) ctx.raw = progressOf(el); }
   function draw(now) {
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0);
     last = now;
     if (!stillOnly) {
-      ctx.raw = progressOf(el);
-      ctx.p += (ctx.raw - ctx.p) * (1 - Math.exp(-dt * 7));
-      if (Math.abs(ctx.raw - ctx.p) < 1e-4) ctx.p = ctx.raw;
+      st.tick(now);
+      ctx.raw = st.raw; ctx.p = st.p;
       ctx.t = (now - t0) / 1000;
     }
     api.frame(ctx.t, dt, stillOnly);
@@ -411,7 +715,7 @@ export function mount(el, piece, options = {}) {
   function loop(now) { if (!running) return; draw(now); raf = requestAnimationFrame(loop); }
   function resume() { if (running || !api || stillOnly || !onScreen || document.hidden) return; running = true; last = 0; set('live'); raf = requestAnimationFrame(loop); }
   function pause() { if (!running) { if (api && !stillOnly && rec.state === 'live') set('paused'); return; } running = false; cancelAnimationFrame(raf); set('paused'); }
-  return rec;
+  }
 }
 
 // mount every [data-three] host under root. A host names its piece by id; the piece module is loaded from
@@ -435,4 +739,4 @@ export async function mountAll(root = document, options = {}) {
   return out;
 }
 
-export default { mount, mountAll, config, loadThree, readPalette };
+export default { mount, mountAll, stage, config, loadThree, readPalette };
