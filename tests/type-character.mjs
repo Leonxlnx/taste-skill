@@ -5,6 +5,7 @@
 // everything serif ... serif is not used that often"; fix-38 item 6 had dealt a display face with character, a
 // serif among them, first on every software page and on 70% of the others.)
 //   TASTE_SKILL_TMP=<dir> node tests/type-character.mjs
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

@@ -2,6 +2,7 @@
 // picture-deal: the plan's picture idea, word budget, scale change and wordmark (scripts/picture-idea.mjs), and the spread
 // of picture ideas, architectures and grounds over seeded deals. Pure deals, plus one start.mjs plan run.
 //   TASTE_SKILL_TMP=<dir> node tests/picture-deal.mjs
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // node tests/deal-variety.mjs (Node 22). To run bounded batches, give each --kind the same --run-dir.
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import { fitsKind, needsMet, hasFor } from '../skills/taste-skill/scripts/moments.mjs';
 import { kitPins, patternPins, PIN_MOVES } from '../skills/taste-skill/scripts/library.mjs';

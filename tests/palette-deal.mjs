@@ -3,6 +3,7 @@
 // mustard or brown accent; r15 Osteria) and never a loud magenta or neon accent to a calm trade on a quiet page (r15
 // Atelier Ronne: magenta on an architecture practice). 40 deals of start.mjs deal over eight trades (fix-32a).
 //   TASTE_SKILL_TMP=<dir> node tests/palette-deal.mjs
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

@@ -10,6 +10,7 @@
 //                 pinned section that is not marked does not. --scenes measures every scene the deal can reach.
 //   node tests/motion-big.mjs [--no-browser] [--scenes] [--r10 <folder of r10 pages>]
 //   (scratch in $TASTE_SKILL_TMP when set; one headless Chrome at a time, WebGL on the CPU)
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

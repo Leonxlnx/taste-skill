@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // The reference library (library/sites.json, patterns.json, norms.json), library.mjs and the plan's deal from it.
 //   node tests/library.mjs   (set TASTE_SKILL_TMP for the plan runs' folders)
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

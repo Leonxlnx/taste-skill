@@ -3,6 +3,7 @@
 // a terrain flyover to a bouldering hall), --trade gym is a gym, and a plan flag changes only its own line (--architecture
 // and --picture keep the rest of the deal, like --story). fix-32a U and V.
 //   TASTE_SKILL_TMP=<dir> node tests/plan-flags.mjs
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

@@ -3,6 +3,7 @@
 // role for every section (scenes: [{ id, role, heading }]), and a built architecture from five sections on (deal-35).
 // Fixtures: the six r16 briefs, two seeds each, a game and a type foundry, through start.mjs plan.
 //   TASTE_SKILL_TMP=<dir> node tests/scene-deal.mjs
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

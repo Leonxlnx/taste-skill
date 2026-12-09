@@ -27,6 +27,7 @@
 // 15. the idea check (lib/idea.mjs): a section plan with no idea.json FAILs idea-missing; after idea-check.mjs, four of
 //     six rows generic FAIL idea-generic; an Unlike line and a Take line resolve two of them and the gate passes.
 //   node tests/gate-flow.mjs        (scratch in $TASTE_SKILL_TMP when set, else the OS temp folder)
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

@@ -6,6 +6,7 @@
 // is dealt only where the page has a source that gives N: the client's pictures:N, photographs to find (no count), the
 // product's views:N. The five r20 briefs with their own inputs and section plans, six seeds each, through start.mjs plan.
 //   TASTE_SKILL_TMP=<dir> node tests/deal-fill.mjs
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

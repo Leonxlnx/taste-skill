@@ -2,6 +2,7 @@
 // The temper (references/expressive.md): the dealer, the type library, the kit's motion and the checker, both ways.
 //   node tests/expressive.mjs [--no-browser]   (scratch in $TASTE_SKILL_TMP when set, else the OS temp folder; the
 //   browser part runs consistency.mjs on three fixture pages, one headless Chrome at a time, about five minutes)
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

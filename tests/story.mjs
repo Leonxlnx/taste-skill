@@ -2,6 +2,7 @@
 // The page as a story (references/story.md), without a browser: the dealt shape in plan.json, copy-lint's copy-story
 // both ways, and each story check of the checker (scripts/story-check.mjs, run by consistency.mjs) both ways.
 //   node tests/story.mjs        (rules-254.mjs runs it first)
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

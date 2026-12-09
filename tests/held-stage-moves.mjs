@@ -12,6 +12,7 @@
 // 30 seeds through start.mjs plan: the Tracewell brief with its section plan, a software page with steps and a product
 // window, and a place, a product and a service page.
 //   TASTE_SKILL_TMP=<dir> node tests/held-stage-moves.mjs
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

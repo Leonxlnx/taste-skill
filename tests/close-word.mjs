@@ -9,6 +9,7 @@
 //   the css     in a headless Chrome: a quiet page's .close__word in the last section of main is hidden without
 //               footer[data-wordmark="large"] and shown with it (the footer's name then small); a loud page shows it
 //   node tests/close-word.mjs [--no-browser]   (scratch in $TASTE_SKILL_TMP when set)
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

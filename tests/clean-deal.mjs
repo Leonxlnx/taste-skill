@@ -9,6 +9,8 @@
 //           picture fade (pictureReveal "fade")
 //   item 3  no 3D or shader piece on a place or a service (the five r20 briefs and Feld with their own inputs and seeds);
 //           a product page gets one only when no photographs are in hand
+//   item 4  the printed plan is the decisions only, 8 KB at most, one line a section; --verbose prints the long form and
+//           keeps the deal (plan.json the same)
 //   TASTE_SKILL_TMP=<dir> node tests/clean-deal.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -64,12 +66,12 @@ const CASES = Array.from({ length: 30 }, (_, i) => {
   return { name: k + '-' + i, kind: page, seed: 'clean-' + k + '-' + i, args, rows: k === 'trace' && i >= 22 ? TRACE_ROWS : null };
 });
 
-const plan = (c) => {
+const plan = (c, verbose = true) => {
   const dir = path.join(work, c.name), dot = path.join(dir, '.taste-skill');
   fs.mkdirSync(dot, { recursive: true });
   const args = [...c.args, '--seed', c.seed];
   if (c.rows) { fs.writeFileSync(path.join(dot, 'sections.txt'), c.rows); args.push('--section-plan', '.taste-skill/sections.txt'); }
-  const out = execFileSync(process.execPath, [path.join(skill, 'scripts', 'start.mjs'), 'plan', ...args, '--no-record', '--no-recent', '--verbose'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 240000, env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+  const out = execFileSync(process.execPath, [path.join(skill, 'scripts', 'start.mjs'), 'plan', ...args, '--no-record', '--no-recent', ...(verbose ? ['--verbose'] : [])], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 240000, env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
   return { out: out.replace(/\r\n/g, '\n'), p: JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8')) };
 };
 
@@ -105,15 +107,28 @@ try {
   }
   // item 3: no WebGL where it does not belong
   const THREE = ['product-turn', 'exploded-assembly', 'thrown-piece', 'terrain-flyover'];
-  const rows3 = [];
+  const rows3 = [], sizes4 = [];
   for (const r of R20) {
     const args = Object.entries(r.inputs).flatMap(([k, v]) => ['--' + k, String(v)]);
     const { out, p } = plan({ name: 'r20-' + r.name, seed: r.seed, args });
     const gl = THREE.includes(p.big?.id) || p.picture?.family === 'three' || /data-three=|WebGL: starts in view/.test(out);
     if (['place', 'service'].includes(p.kind)) assert.ok(!gl, r.name + ': a ' + p.kind + ' page deals a 3D piece (big ' + p.big?.id + ', picture ' + p.picture?.id + ')');
-    if (p.kind === 'product' && gl) assert.ok(!/(?:^|,)(?:photo|pictures:[1-9]d*)(?:,|$)/.test(String(r.inputs.has || '')), r.name + ': a 3D piece beside photographs in hand');
+    if (p.kind === 'product' && gl) assert.ok(!/(?:^|,)(?:photo|pictures:[1-9]\d*)(?:,|$)/.test(String(r.inputs.has || '')), r.name + ': a 3D piece beside photographs in hand');
+    // item 4: the short plan (a second run in the same folder keeps the deal)
+    const short = plan({ name: 'r20-' + r.name, seed: r.seed, args }, false);
+    // (--verbose is no input: the second run keeps the deal; a kept plan may re-deal a picture idea that no longer fits,
+    // r21 Feld's type wordmark, which is the keep path's own matter)
+    assert.ok(/is kept and printed again/.test(short.out) && ['palette', 'type', 'hero', 'seed', 'architecture'].every((k) => JSON.stringify(short.p[k]) === JSON.stringify(p[k])), r.name + ': the short print keeps the deal');
+    const kb = Buffer.byteLength(short.out) / 1024;
+    assert.ok(kb <= 8, r.name + ': the short plan takes ' + kb.toFixed(1) + ' KB (8 at most)');
+    assert.ok(Buffer.byteLength(out) > Buffer.byteLength(short.out) * 2, r.name + ': --verbose prints the long form');
+    for (const label of ['page', 'palette', 'type', 'hero', 'big moment', 'sections', 'motion', 'attributes', 'nav', 'copy first', 'then']) assert.ok(new RegExp('^  ' + label + ' +\\S', 'm').test(short.out), r.name + ': the short plan has no ' + label + ' line');
+    for (const sc of short.p.scenes) assert.ok(short.out.includes('\n    ' + String(sc.id).padEnd(12) + ' ' + sc.role), r.name + ': no line for the section ' + sc.id);
+    assert.ok(!/^ +(?:seen on|numbers|1440|390): |^ +also fit: |^PALETTES|^TYPE for/m.test(short.out), r.name + ': studied numbers or alternatives in the short plan');
+    sizes4.push(r.name + ' ' + kb.toFixed(1) + ' KB (long ' + (Buffer.byteLength(out) / 1024).toFixed(1) + ')');
     rows3.push(r.name + ' ' + p.kind + ': big ' + p.big?.id + ', picture ' + p.picture?.id);
   }
+  ok('item 4: the short plans ' + sizes4.join(', '));
   ok('item 3: no 3D or shader piece on a place or a service; ' + rows3.join('; '));
   ok('item 2: data-bleed sections a plan ' + JSON.stringify(tally.bleeds) + ', no returns, the quiet fade on every plan');
   ok('item 1: 30 plans, no also piece, ' + tally.moves + ' moves in all (' + tally.none + ' plans with none), no heading move, no display moments, sections ' + JSON.stringify(tally.sections));

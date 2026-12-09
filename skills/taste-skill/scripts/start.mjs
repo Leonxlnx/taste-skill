@@ -704,7 +704,7 @@ const action = actionArg !== undefined ? actionArg : linkLabel(inferredPrimary) 
 // of the frame: a run that changes only the story keeps every other dealt part (r9 Fika: --story day-with-it dealt a new
 // palette and hero form too). --architecture and --picture are the same: each changes its own line (fix-32a; r15
 // Kalkwand: --architecture classic-stack dealt the whole plan again)
-const NOT_INPUTS = ['history', 'no-record', 'redeal', 'json', 'seed', 'story', 'architecture', 'picture'];
+const NOT_INPUTS = ['history', 'no-record', 'redeal', 'json', 'seed', 'story', 'architecture', 'picture', 'verbose'];
 function planInputs() {
   const out = {}, rest = args.slice(1);
   for (let i = 0; i < rest.length; i++) {
@@ -1054,6 +1054,16 @@ if (cmd === 'deal') {
   if (!opt('no-record')) writeHistory(histFile, h);
 } else if (cmd === 'plan') {
   const { randomBytes } = await import('node:crypto');
+  // a short plan (clean-1 item 4; r20 Saal printed 156 lines, about 36 KB, and builders drowned in it): what the plan
+  // prints goes to a buffer, and its end prints the decisions only (shortPlan, about 8 KB at most). --verbose (or
+  // TASTE_SKILL_PLAN=verbose) prints the long form: every reason, the studied sites' numbers, the alternatives. plan.json
+  // stays complete either way, and a run that stops early prints what it had
+  const VERBOSE = !!opt('verbose') || process.env.TASTE_SKILL_PLAN === 'verbose';
+  const planBuffer = [], planLog = console.log;
+  if (!VERBOSE) {
+    console.log = (...a) => { planBuffer.push(a.map(String).join(' ')); };
+    process.on('exit', () => { if (planBuffer.length) { console.log = planLog; try { fs.writeSync(1, planBuffer.join('\n') + '\n'); } catch { /* closed */ } } });
+  }
   const { FIT, fitsKind, HAS_BY_KIND, carryFor, momentSource, rideLine, textRule, rng } = await import('./moments.mjs');
   const skill = path.join(here, '..');
   const dir = path.dirname(histFile);
@@ -2180,6 +2190,78 @@ if (cmd === 'deal') {
   line('hover layer', hover ? hoverLine(hover) : 'Hover motion on every button, linked card, link and picture: a button lifts 2px, a card 4px, a picture grows to 1.045 in its frame, a link draws its line; press .98 (references/motion.md, Hover)');
   if (motion.picks.length) line('re-deal', 'to replace one moment, write "<id> (re-dealt for <the old id>)" on the plan comment\'s moments line.');
   line('then', 'record this plan in the comment at the top of <body>, build in index.html from starter.html, then run node ' + ref + '/scripts/type.mjs check index.html (the type: treatments, two-line headlines, faces as loaded)' + (pictureDeal.pick.family === 'drawn' ? ', node ' + ref + '/scripts/svg-quality.mjs index.html (the drawing)' : '') + ' and node ' + ref + '/scripts/gate.mjs index.html');
+  // ---- the short plan (clean-1 item 4): the decisions, one line each, read back from the long form and plan.json
+  if (!VERBOSE) {
+    console.log = planLog;
+    const full = planBuffer.splice(0).join('\n').split('\n');
+    const at = full.findIndex(l => l.startsWith('==== PLAN'));
+    const blocks = [];
+    for (const x of at < 0 ? [] : full.slice(at + 1)) {
+      if (/^ {15}\S/.test(x) && blocks.length) blocks[blocks.length - 1].more.push(x.trim());
+      else if (/^ {2}\S/.test(x)) blocks.push({ label: x.slice(2, 15).trim(), first: x.slice(15).trim(), more: [] });
+      else if (blocks.length && x.trim()) blocks[blocks.length - 1].more.push(x.trim());
+    }
+    const get = (label) => blocks.find(b => b.label === label);
+    const cut = (t, n = 220) => {
+      t = String(t || '').replace(/\s+/g, ' ').trim(); if (t.length <= n) return t;
+      const s = t.slice(0, n), i = Math.max(s.lastIndexOf('. '), s.lastIndexOf('; '), s.lastIndexOf(' · '));
+      return (i > n * 0.45 ? s.slice(0, i) : s.replace(/\s+\S*$/, '')) + ' ...';
+    };
+    const out = [];
+    const put = (name, value) => { if (value) out.push('  ' + name.padEnd(13) + value); };
+    // (the notes before the plan: a kept or replaced deal, a raised section count)
+    for (const l of full.slice(0, Math.max(0, at))) if (/^(?:start:|Raised|KEPT|scene:)/.test(l)) out.push(l);
+    out.push('', '==== PLAN (the decisions; build them as dealt. The long form, with every reason, the studied numbers and the alternatives: the same command with --verbose, which keeps this deal) ====');
+    put('page', get('kind')?.first);
+    put('story', cut(get('story')?.first, 200));
+    put('turn', cut(get('turn')?.first, 200));
+    put('palette', get('palette')?.first);
+    put('type', plan.typeUse + ': ' + cut(get('type use')?.first.replace(/^[^:]*: /, ''), 200));
+    put('sizes', cut(get('type scale')?.first, 240));
+    put('colour', cut(get('colour idea')?.first, 240));
+    put('hero', cut(get('hero')?.first, 460));
+    put('hero size', cut(get('hero size')?.first, 160));
+    put('picture', cut(get('picture')?.first, 220));
+    const arch = get('architecture'), archBuild = (arch?.more || []).find(l => /^build: /.test(l));
+    if (plan.moment?.kind === 'architecture' && arch) put('architecture', cut(arch.first, 160) + (archBuild ? ' · ' + cut(archBuild, 200) : ''));
+    put('big moment', cut(get('big moment')?.first, 260));
+    put('second', cut(get('second')?.first, 200));
+    put('signature', cut(get('signature')?.first, 220));
+    // each section in one line: its scene role (data-bleed where dealt), heading size, ground, what builds it, its picture
+    const H = { display: 'display line', statement: 'statement heading', quiet: 'quiet heading' };
+    const shows = (i) => { const b = get('section ' + (i + 1)); return b ? b.first.replace(/^shows\s+/, '').split(' · ')[0] : (plan.shows || [])[i] || ''; };
+    const rowIs = (r, id) => !!r && (r === id || String(r).startsWith(id + ' ') || id.startsWith(String(r).split(/\s/)[0] + ' ') || String(r).split(/\s/)[0] === id.split(/\s/)[0]);
+    put('sections', plan.scenes.length + ': each its role, heading, ground, what builds it and its picture (data-scene, data-ground; data-bleed only where it says so)');
+    plan.scenes.forEach((s, i) => {
+      const pat = (plan.patterns?.sections || []).find(p => rowIs(p.row, s.id));
+      const build = i === 0 ? 'the hero ' + plan.hero
+        : rowIs(plan.moment?.row, s.id) ? 'the held stage: ' + (plan.moment.kind === 'own' ? 'your own' : plan.moment.kind + ' ' + plan.moment.id)
+        : rowIs(plan.big?.row, s.id) ? 'the big piece ' + plan.big.id
+        : pat ? (pat.kit ? 'kit section ' + ref + '/' + pat.kit : 'pattern ' + pat.id)
+        : rowIs(plan.big?.second?.row, s.id) ? 'the second change (above)'
+        : i === plan.scenes.length - 1 && plan.big?.callback ? 'the close, calling back to the hero' : 'the scene layer';
+      const what = shows(i);
+      out.push('    ' + String(s.id).padEnd(12) + ' ' + s.role + (s.bleed ? ' (data-bleed)' : '') + ' · ' + (H[s.heading] || s.heading) + ' · ' + (s.ground || '--p-bg') + ' · ' + build + (what ? ' · ' + cut(what, 90) : ''));
+    });
+    const sc = get('scenes');
+    if (sc) { put('scene roles', cut(sc.more.find(l => /^data-scene=/.test(l)), 420)); put('captions', cut(sc.more.find(l => /^captions: /.test(l))?.replace(/^captions: /, ''), 200)); }
+    const moves = blocks.filter(b => /^move \d/.test(b.label));
+    put('motion', moves.length ? moves.map(b => cut(b.first, 200) + (b.more.find(l => /^build: /.test(l)) ? ' · ' + cut(b.more.find(l => /^build: /.test(l)), 200) : '')).join(' | ')
+      : 'one idea: ' + (plan.moment ? 'the held stage' + (plan.moment.row ? ' on ' + String(plan.moment.row).split(/\s/)[0] : '') + ' carries the page\'s story' : 'the hero entrance') + '; everything else stays quiet: text rises 16px, pictures fade in (data-picture-reveal="fade"), no parallax, no scale-in');
+    const attrs = [];
+    for (const l of ['entrance', 'headings', 'reveal size', 'curve', 'action', 'buttons', 'density', 'pictures', 'grade']) { const m = /data-[\w-]+="[^"]*"/.exec(get(l)?.first || '') || /data-[\w-]+="[^"]*"/.exec((get(l)?.more || []).join(' ')); if (m) attrs.push(m[0]); }
+    put('attributes', attrs.join(' ') + (attrs.length ? ' (on <html>; data-enter on the hero)' : ''));
+    put('nav', cut((get('nav')?.first || '').split(' · ')[0], 80) + ' · close ' + cut(get('close')?.first, 120) + ' · footer ' + cut((get('footer')?.first || '').split(' · ')[0], 60));
+    if (get('booking')) put('booking', cut(get('booking').first, 200));
+    put('forms', cut(get('forms')?.first, 200));
+    const ph = blocks.filter(b => b.label === 'photos');
+    if (ph.length) put('photos', ph.slice(1, 3).map(b => cut(b.first, 240)).join(' '));
+    if (plan.parts?.length) put('parts', plan.parts.map(p => p.id).join(', ') + ' (' + ref + '/assets/motion/parts/<id>/demo.html)');
+    put('words', cut(get('words')?.first, 200));
+    put('copy first', get('copy first')?.first);
+    put('then', get('then')?.first);
+    console.log(out.join('\n'));
+  }
 } else if (cmd === 'types') {
   for (const t of allTypes.filter(t => suits(t, page))) console.log(describe(t, true));
 } else if (cmd === 'css' || cmd === 'brand') {
