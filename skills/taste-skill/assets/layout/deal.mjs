@@ -19,7 +19,7 @@
          [--kind tech]                         hardware or a tech device (page type product, kind tech): the grounds, moments
                                                print as for software; without it a product, service or
                                                place prints none (kind other is flat)
-         [--kind gaming]                       a game: page type software, kind gaming (SKILL.md section 1).
+         [--kind gaming]                       a game: page type software, kind gaming (SKILL.md step 1).
                                                It deals the game's world or actual product window;
                                                --type gaming means the same. Also read as a game:
                                                --type software with film, photo or setting in --has and no ui

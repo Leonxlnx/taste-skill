@@ -4,8 +4,8 @@ A page is a story when its headings, read alone in order, make sense and somethi
 hero comes back changed; a list when two neighbours could swap places.
 
 The story is the order of the sections. Headings, pictures and the product's state carry it,
-never added sentences: every section keeps its word budget (SKILL.md house rule 10: a lead 22
-words, a card 18, a section 60 running words).
+never added sentences: every section keeps its word budget (SKILL.md house rule 10: a lead 18
+words, a card 18, a section 40 running words).
 
 For each spine line name the visitor’s question, its worked form and what changes there.
 A float leads to a clue, or a delayed call changes three teams’ times. Map every required `beat: <id> | section: #id`. Use `Short:` only to quote a brief asking for a small page.

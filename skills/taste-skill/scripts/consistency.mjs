@@ -13,7 +13,7 @@
 // .taste-skill/chrome-consistency.
 // The copy flags take comma lists. Without --category the terms come from a <title> written as the starter has it,
 // "Name: what it is for whom" ("Larkmoor: electric kettles for small offices"); with neither, the headline check warns.
-// --page (or --type) is the page's kind (SKILL.md section 1); without it the kind is read from what the page declares: the
+// --page (or --type) is the page's kind (SKILL.md step 1); without it the kind is read from what the page declares: the
 // starter and the layouts write <html data-type>, <meta name="page-type"> (the same value), <meta name="site-kind"> and, on a
 // place, <meta name="page-kind" content="place"> (read in that order); a <meta name="taste-kind" content="tech|gaming|software|
 // product|place|service"> is only a last alias, read after those and before the title (then the category or the title);

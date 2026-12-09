@@ -1,6 +1,8 @@
 # Studio: the page as scenes
 
-Read this before planning any page. It is the method the five moves in SKILL.md stand on, measured on sixteen pages that hold a visitor from the first screen to the last (products, places, software, studios). The mechanics (attributes, helpers, ranges) are in `scene.md`; finished pages built this way are in `assets/exemplars/`.
+Measurements of studied launch pages, kept for reference: the pages you build keep the calmer scale of the plan and
+`system.md` (the hero headline up to 7vw, statements 3.5 to 5vw, a display line 5 to 7vw; pictures in the grid, with
+`data-bleed` on the hero and one more section; one held stage). Measured on sixteen pages that hold a visitor from the first screen to the last (products, places, software, studios). The mechanics (attributes, helpers, ranges) are in `scene.md`; finished pages built this way are in `assets/exemplars/`.
 
 A strong page is a short film the visitor scrolls through. It has 6 to 10 scenes over 14 to 24 screens (a product story may run 30). The same content laid out as 9 sections of one screen each reads as a template, however good each section is. Length comes from holding the important things longer, never from more content.
 
