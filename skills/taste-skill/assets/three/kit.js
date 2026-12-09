@@ -497,6 +497,32 @@ export function stage(el, options = {}) {
     return { c, from: from || 0, to: to > 0 ? to : 1, tin: num('data-three-in', 0.05), tout: num('data-three-out', 0.04), key: '' };
   });
   st.captions = caps.length;
+  // The pin. kit.css pins .three-stage (sticky, the track tall) only under .three-pin, and only this sets it: on a
+  // track, with a fine pointer (touch: add data-three-touch="pin" to pin there too), at least data-three-min px
+  // wide (default 700), without prefers-reduced-motion, and, when the track holds a 3D piece, with WebGL. Everything
+  // else (no script, touch, reduced motion, a narrow window, WebGL lost) is the stack: the track at its natural
+  // height, each caption a block in the flow with its still (img.three-still) and the canvas host hidden.
+  const pinListeners = [];
+  st.pinned = false;
+  st.onPin = (fn) => { pinListeners.push(fn); return st; };
+  st.failed = false;   // set by a piece whose WebGL failed: back to the stack
+  st.repin = () => {
+    if (!st.isTrack) return;
+    const min = parseFloat(el.getAttribute('data-three-min')) || 700;
+    const has3d = !!el.querySelector('[data-three]');
+    const touch = matchMedia('(hover: none) and (pointer: coarse)').matches && el.getAttribute('data-three-touch') !== 'pin';
+    const on = config.still || (!reducedMotion() && !touch && window.innerWidth >= min && !st.failed
+      && !(has3d && (config.fallback || !('WebGLRenderingContext' in window))));
+    if (on === st.pinned) return;
+    st.pinned = on;
+    el.classList.toggle('three-pin', on);
+    for (const fn of pinListeners) fn(on);
+  };
+  st.repin();
+  if (st.isTrack) {
+    window.addEventListener('resize', st.repin, { passive: true });
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', st.repin);
+  }
   function scrub() {
     for (const k of caps) {
       const a = k.from <= 0 ? 1 : ease.out(clamp((st.p - k.from) / k.tin)), b = k.to >= 1 ? 1 : ease.out(clamp((k.to - st.p) / k.tout));
@@ -550,6 +576,20 @@ export function mount(el, piece, options = {}) {
   rec.stage = st;
   if (config.fallback || !('WebGLRenderingContext' in window)) { set('fallback'); return rec; }
   if (reduced && hasPoster && !config.still) { set('still'); return rec; }
+  // WebGL failed after the pin was set: the track goes back to the stack of stills
+  let begun = false;
+  const fail = () => { set('fallback'); if (st.isTrack) { st.failed = true; st.repin(); } };
+  // inside a track that is not pinned (touch, a narrow window): the still; it starts when the track pins
+  if (st.isTrack && !st.pinned) {
+    set('still');
+    st.onPin((on) => { if (on && rec.state === 'still' && !begun) begin(); });
+    return rec;
+  }
+  begin();
+  return rec;
+
+  function begin() {
+  begun = true;
 
   let started = false, visible = false, running = false, raf = 0, api = null, ctx = null, last = 0, t0 = 0;
   const stillOnly = config.still || reduced;
@@ -611,7 +651,7 @@ export function mount(el, piece, options = {}) {
         },
         destroy() { pause(); io.disconnect(); io2.disconnect(); ro.disconnect(); api.destroy?.(); renderer.dispose(); renderer.forceContextLoss(); canvas.remove(); set('poster'); },
       };
-      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); pause(); set('fallback'); });
+      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); pause(); fail(); });
       t0 = performance.now();
       draw(t0);       // first frame now, so the canvas replaces the poster without a blank beat
       el.classList.add('three-live');
@@ -622,7 +662,7 @@ export function mount(el, piece, options = {}) {
     } catch (err) {
       rec.error = String(err && err.message || err);
       console.warn('three: ' + piece.id + ' fell back to its poster: ' + rec.error);
-      set('fallback');
+      fail();
       el.classList.remove('three-live');
       el.querySelector(':scope > canvas.three-canvas')?.remove();
     }
@@ -654,7 +694,7 @@ export function mount(el, piece, options = {}) {
   function loop(now) { if (!running) return; draw(now); raf = requestAnimationFrame(loop); }
   function resume() { if (running || !api || stillOnly || !onScreen || document.hidden) return; running = true; last = 0; set('live'); raf = requestAnimationFrame(loop); }
   function pause() { if (!running) { if (api && !stillOnly && rec.state === 'live') set('paused'); return; } running = false; cancelAnimationFrame(raf); set('paused'); }
-  return rec;
+  }
 }
 
 // mount every [data-three] host under root. A host names its piece by id; the piece module is loaded from

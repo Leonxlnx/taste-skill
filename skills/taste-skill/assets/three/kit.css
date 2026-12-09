@@ -36,9 +36,21 @@
   will-change: transform, opacity;
 }
 
-/* a tall track with a sticky stage: the piece's progress runs over the track's scroll */
+/* A tall track with a sticky stage: the progress runs over the track's scroll. The stage pins only under .three-pin,
+   which kit.js sets (a fine pointer, a wide window, no reduced motion, WebGL when a piece needs it). Without it
+   (no script, touch, reduced motion, a narrow window) the track is a plain sequence: its natural height, the stage in
+   the flow, each caption a block with its still. Give the track its length with --three-track (default 300svh);
+   a height set any other way is dropped in the stack. */
 [data-three-track] { position: relative; }
-[data-three-track] > .three-stage { position: sticky; top: 0; height: 100svh; }
+/* :where: no specificity, so a height the page gives its track still wins while pinned */
+:where([data-three-track].three-pin) { height: var(--three-track, 300svh); }
+[data-three-track]:not(.three-pin) { height: auto !important; }
+[data-three-track].three-pin > .three-stage { position: sticky; top: 0; height: 100svh; }
+/* the stills of the stack: one per caption (scripts/three-poster.mjs --beats makes them, --portrait the phone set).
+   With stills in the stage the live host is not shown in the stack, so Three.js never loads there. */
+.three-still { display: block; width: 100%; height: auto; }
+.three-pin .three-still { display: none; }
+[data-three-track]:not(.three-pin) > .three-stage:has(.three-still) > .three { display: none; }
 
 /* captions scrubbed by the track's progress (kit.js stage(): --cap 0..1, --cap-y 1 below .. 0 .. -0.5 above).
    They scrub only on a pinned track; in the stack they are plain blocks in the page's flow. The side is the page's:
