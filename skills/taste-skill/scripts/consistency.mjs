@@ -5047,8 +5047,16 @@ function lib(itemContext) {
       const c = CS(a);
       if (c.backgroundImage && c.backgroundImage !== 'none') return null;
       const bg = rgba(c.backgroundColor);
+      // a scene on the live ground stands on its own settled ground (--sc-g, scene.js), also where it paints the live
+      // ground itself (a .ground-inverse or practical scene takes --bg from html's --ground): read away from it (the
+      // page facts are read at the top) it shows the colour of the moment, the page's first ground (gate-41 item 3,
+      // r20 Saal 4: the ticket form's light submit on the dark close read as no button, white on white at the top)
+      if (a.tagName === 'SECTION' && a.hasAttribute('data-scene') && liveGround()) {
+        const g = (a.style.getPropertyValue('--sc-g') || '').trim(), v = g ? rgba(g) : null;
+        const live = rgba(CS(document.body).backgroundColor);
+        if (v && v.a >= 0.5 && (bg.a < 0.5 || Math.max(Math.abs(bg.r - live.r), Math.abs(bg.g - live.g), Math.abs(bg.b - live.b)) < 3)) return v;
+      }
       if (bg.a >= 0.5) return bg;
-      if (a.tagName === 'SECTION' && a.hasAttribute('data-scene') && liveGround()) { const g = (a.style.getPropertyValue('--sc-g') || '').trim(); if (g) { const v = rgba(g); if (v.a >= 0.5) return v; } }
     }
     return { r: 255, g: 255, b: 255, a: 1 };
   }
