@@ -106,8 +106,8 @@ export default {
     disposables.push(floorGeo, floorMat);
 
     // one light: a key from the upper left, a little in front; the studio does the rest
-    const key = new THREE.DirectionalLight(new THREE.Color('#fff1df'), 2.8);
-    scene.environmentIntensity = 0.85;
+    const key = new THREE.DirectionalLight(new THREE.Color('#fff1df'), 3.1);
+    scene.environmentIntensity = 0.75;
     key.position.set(-2.6, 3.6, 2.2);
     scene.add(key);
     v.set({ sun: key.position.clone() });
@@ -125,7 +125,7 @@ export default {
         yaw: q.yaw ?? 0, zoom: q.zoom ?? 1, look: q.look ?? 0.5, tilt: (q.tilt ?? opts.tilt) + (flat && !opts.views ? 20 : 0), shift: q.shift ?? opts.shift }));
     const fit = (view, lift) => {
       const vfov = (camera.fov * Math.PI) / 180;
-      const hNeed = Math.max(H, R * 0.9) / opts.fill, wNeed = (R * 2.6) / opts.fill / Math.max(0.2, camera.aspect);
+      const hNeed = Math.max(H, R * 0.9) / opts.fill, wNeed = (R * 3) / opts.fill / Math.max(0.2, camera.aspect);
       const dist = Math.max(hNeed, wNeed) / 2 / Math.tan(vfov / 2) / view.zoom + R;
       const a = (view.tilt * Math.PI) / 180, y = lift + (view.look - 0.5) * H + H * 0.5;
       camera.position.set(0, y + Math.sin(a) * dist, Math.cos(a) * dist);

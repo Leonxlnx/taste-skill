@@ -249,8 +249,11 @@ function metalStudio(ctx, { dark, warmth, key, contrast, ground = null }) {
   mk(12, 5, dark ? [0.5, 0.5, 0.52] : [0.95, 0.95, 0.97], [2, 1.2, 11], soft);     // low front fill
   mk(1.5, 10, [6.4 * contrast, 6.6 * contrast, 7 * contrast], [9.5, 2, -3.5], strip); // rim strip, right back, cool
   mk(3, 8, [1.5, 1.5, 1.6], [-9, 1, -6], strip);                                   // kicker, back left
-  mk(18, 18, gc ? [gc.r * 0.3, gc.g * 0.27, gc.b * 0.24] : dark ? [0.1, 0.075, 0.055] : [0.13, 0.11, 0.095], [0, -6.5, 0]);      // dark warm floor
-  if (gc) mk(3, 10, [0.015, 0.015, 0.015], [7, 1.5, 6.5]);
+  // the floor: dark and warm for metal; for a glaze the page's own ground, lit (a bowl's flaring outside mirrors the table)
+  mk(18, 18, gc ? (dark ? [gc.r * 0.3, gc.g * 0.27, gc.b * 0.24] : [gc.r * 1.1, gc.g * 1.06, gc.b * 1.0]) : dark ? [0.1, 0.075, 0.055] : [0.13, 0.11, 0.095], [0, -6.5, 0]);
+  // a glossy pot in a studio picture carries a tall streak of the strip light down its body: two strips either side of
+  // the camera (the left one the brighter), and the flag pushed behind the right one
+  if (gc) { mk(2.2, 8, [4.6, 4.4 * (1 - 0.05 * w), 4.1 * (1 - 0.15 * w)], [-6.2, 1.8, 8.5], strip); mk(1.6, 7, [1.9, 1.9, 2], [6.8, 1.5, 8], strip); mk(3, 10, [0.015, 0.015, 0.015], [9, 1.5, 3]); mk(13, 5, [1.7, 1.66, 1.6], [0, 7, -8.5], soft); }   // and a wide box high behind, for the face of a plate
   else if (!dark) { mk(2.4, 10, [0.012, 0.012, 0.012], [-4.2, 1, 9.5]); mk(2.4, 10, [0.012, 0.012, 0.012], [6.5, 1, 7.5]); }   // black flags
   const pm = new THREE.PMREMGenerator(renderer);
   const tex = pm.fromScene(room, 0.02).texture;
@@ -498,8 +501,8 @@ export const VESSEL_SHAPES = {
     inner: [[12.65, 2.75], [12.2, 2.35], [11.3, 1.75], [9.8, 1.25], [8, 1.08], [4, 1.05], [0, 1.05]] },
   // a 9.6 cm tea cup, 6.6 tall, conical, the lip pinched in a little below the rim (as on a tenmoku cup)
   cup: { dip: 1.2,
-    body: [[0, 0.45], [1.2, 0.46], [1.55, 0.4], [1.65, 0.12], [1.75, 0.01], [1.95, 0], [2.05, 0.1], [2.08, 0.45], [2.3, 0.66], [3.1, 1.3], [3.9, 2.5], [4.5, 4.0], [4.75, 5.4], [4.7, 6.0], [4.8, 6.6]],
-    inner: [[4.48, 6.6], [4.4, 6.0], [4.45, 5.4], [4.18, 4.0], [3.58, 2.6], [2.7, 1.55], [1.5, 1.08], [0, 1.0]] },
+    body: [[0, 0.45], [1.2, 0.46], [1.55, 0.4], [1.65, 0.12], [1.75, 0.01], [1.95, 0], [2.05, 0.1], [2.08, 0.45], [2.3, 0.66], [3.1, 1.3], [3.9, 2.5], [4.5, 4.0], [4.74, 5.4], [4.72, 6.0], [4.78, 6.6]],
+    inner: [[4.46, 6.6], [4.42, 6.0], [4.44, 5.4], [4.18, 4.0], [3.58, 2.6], [2.7, 1.55], [1.5, 1.08], [0, 1.0]] },
   // a 24 cm vase: belly 13 across, neck 4.8, a flared lip
   vase: { dip: 2.6,
     body: [[0, 0.5], [2.4, 0.5], [2.7, 0.4], [2.8, 0.1], [2.95, 0], [3.35, 0], [3.5, 0.15], [3.6, 0.6], [4.6, 2.2], [5.9, 5], [6.5, 8.5], [6.3, 12], [5.2, 15.5], [3.5, 18.4], [2.5, 20.2], [2.4, 21.6], [2.7, 23.2], [3.0, 24]],
@@ -683,7 +686,7 @@ export const GLAZES = {
   white: { color: '#ece7dc', pool: '#e2ddd3', break: '#c9a888', rough: 0.34, coat: 1, coatR: 0.07, speck: 0.95 },
   celadon: { color: '#a2b8a1', pool: '#6a907e', break: '#d3d8c4', rough: 0.2, coat: 1, coatR: 0.035, speck: 0.45, crackle: 0.5 },
   amber: { color: '#92541b', pool: '#4a2209', break: '#c99a52', rough: 0.2, coat: 1, coatR: 0.04, speck: 0.3 },
-  tenmoku: { color: '#2a1911', pool: '#100906', break: '#8a4a20', rough: 0.17, coat: 1, coatR: 0.03, speck: 0.1 },
+  tenmoku: { color: '#2a1810', pool: '#0f0805', break: '#7c4524', rough: 0.17, coat: 1, coatR: 0.03, speck: 0.1 },
   black: { color: '#1f1e1c', pool: '#0e0e0d', break: '#4f453b', rough: 0.45, coat: 0.45, coatR: 0.22, speck: 0.2 },
 };
 GLAZES.green = GLAZES.celadon; GLAZES.tenmoku_amber = GLAZES.amber;
@@ -782,7 +785,10 @@ vec3 vPerturb(vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float faceDirection) {
   float ridge = (0.6 + 0.4 * sin(yP * 0.37 + 1.3)) * sin((yP / 1.18) * 6.2832 + 0.9 * sin(yP * 0.53)) * (inner ? -1.0 : 1.0);
   // runs: the glaze moved down the wall in the fire, so its unevenness is long and upright
   float runs = vfbm(vec3(vObj.x * 2.4, vObj.y * 0.35, vObj.z * 2.4) + uSeed);
-  float t = 1.0 + 0.16 * (vfbm(vObj * 0.9 + uSeed) - 0.5) + (inner ? 0.12 : 0.3) * (runs - 0.5);
+  // and fine upright streaks where it ran thin over the upper wall (on a dark glaze: the rust hare's fur)
+  float streak = smoothstep(0.45, 0.85, vn3(vec3(ang * 46.0, yP * 0.5, uSeed)) * 0.65 + vn3(vec3(ang * 13.0, yP * 0.9, 4.0)) * 0.35);
+  float t = 1.0 + 0.16 * (vfbm(vObj * 0.9 + uSeed) - 0.5) + (inner ? 0.12 : 0.3) * (runs - 0.5)
+    - 0.42 * streak * smoothstep(uRim * 0.35, uRim * 0.9, yP) * (inner ? 0.5 : 1.0);
   float well = 1.0 - smoothstep(uFloor - 0.1, uFloor + 0.62 * (uRim - uFloor), yP);
   t += inner ? 0.85 * well * well : 0.0;
   t += inner ? 0.0 : 0.75 * exp(-max(0.0, yP - lowA) / 0.22) + 0.28 * (1.0 - clamp((yP - uDipY) / max(0.5, uRim - uDipY), 0.0, 1.0));
@@ -807,7 +813,8 @@ vec3 vPerturb(vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float faceDirection) {
   glz = mix(glz, glz * mix(vec3(1.0), uToast / max(uClay, vec3(0.01)), 0.55), halo * sv * 0.35);
   glz = mix(glz, mix(uClaySpeck, uToast, 0.25), spk * sv * 0.9);
   float crk = mix(uXA, uXB, covB);
-  if (crk > 0.0) { vec2 cp = vec2(ang * length(vObj.xz), yP) * 1.3; float c1 = vcrack(cp + vn3(vec3(cp * 0.8, 1.0)) * 0.6), c2 = vcrack(cp * 2.3 + 5.0);
+  if (crk > 0.0) { vec3 wN = inverseTransformDirection(normalize(vNormal), viewMatrix);
+    vec2 cp = (abs(wN.y) > 0.75 ? vObj.xz : vec2(ang * length(vObj.xz), yP)) * 1.3; float c1 = vcrack(cp + vn3(vec3(cp * 0.8, 1.0)) * 0.6), c2 = vcrack(cp * 2.3 + 5.0);
     glz *= 1.0 - crk * 0.28 * max(c1, c2 * 0.6) * smoothstep(0.4, 0.9, t); }
   float cov = covA * (1.0 - uWet);
   diffuseColor.rgb = mix(clay, glz, cov);
