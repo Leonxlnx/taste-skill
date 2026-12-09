@@ -73,6 +73,12 @@ assert(/--three-p/.test(kit) && /onProgress/.test(kit) && /data-three-caption/.t
   const near = (c) => { let best = null, bd = 1e9; for (let i = 0; i <= 300; i++) { const q = curve.getPointAt(i / 300), d = q.distanceTo(c); if (d < bd) { bd = d; best = q; } } return best; };
   check(K.sweep(ctx, curve, { radius: (t) => 0.2 - 0.1 * t, caps: false }), 'sweep', near);
   check(K.sweep(ctx, curve, { radius: () => [0.05, 0.3] }), 'sweep (strap, caps)', (c) => c);
+  // the stage (kit-37): on a white page a ground tone that is not white, a lit pool lighter than it, a floor darker;
+  // the metal room is the default for a metal material
+  const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).reduce((a, v) => a + v, 0) / 3;
+  const sc = K.stageColours({ bg: '#ffffff', ink: '#141414', accent: '#6f7a1f' });
+  assert(lum(sc.ground) < 235 && lum(sc.lit) > lum(sc.ground) && lum(sc.floor) < lum(sc.ground), 'stageColours: ' + JSON.stringify(sc));
+  assert(/METALS\.includes/.test(kit) && /stageWanted\(el, ctx\.palette\)/.test(kit), 'kit.js: the metal default or the stage is not wired');
   const keys = [{ at: 0, yaw: 0, zoom: 1 }, { at: 0.5, yaw: 90, zoom: 2 }, { at: 1, yaw: 180 }];
   assert(K.keyed(keys, 0.52).yaw === 90 && K.keyed(keys, 0.48).yaw === 90 && Math.abs(K.keyed(keys, 0.25).yaw - 45) < 1e-6 && K.keyed(keys, 1).zoom === 2, 'keyed: a view does not rest at its key');
   console.log('ok - lathe and sweep: faces and normals outwards, tangents at right angles and whole across the seam; keyed rests at its keys');
@@ -112,6 +118,10 @@ try {
     const live = await open(id);
     assert(live && live.state === 'live' && live.frames > 3, `${id}: did not run live (${JSON.stringify(live)})`);
     assert(!errors.length, `${id}: console errors or warnings: ${errors.join(' | ')}`);
+    // the stage: drawn on a pale ground, never on a dark one (the page's ground is the stage there)
+    const stg = await ev(`(() => { const c = window.__threeKit[0].el.__three.ctx, h = c.palette.bg, v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return { stage: !!c.stage, pale: .2126 * v[0] + .7152 * v[1] + .0722 * v[2] > .5, attr: c.el.getAttribute('data-three-stage') }; })()`);
+    if (!stg.attr) assert.equal(stg.stage, stg.pale, `${id}: the stage ${JSON.stringify(stg)}`);
+    if (id === 'product-turn') assert(stg.stage, 'product-turn on its pale demo ground has no stage');
     assert(requests.every((u) => u.startsWith(`http://127.0.0.1:${port}/`) || u.startsWith('data:') || u.startsWith('blob:')), `${id}: a request left the page's own server`);
     // off screen: scroll far past the host, frames stop
     await ev(`window.scrollTo(0, document.documentElement.scrollHeight); 1`);
