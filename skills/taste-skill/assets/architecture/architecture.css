@@ -117,7 +117,7 @@ svg .ar-part { transform-box: fill-box; }
 .ar-panel h3 { font-size: var(--t-h3); }
 .ar-panel p { max-width: 44ch; }
 .ar-on .ar-sideways { padding-block: 0; height: calc(var(--ar-vh) + var(--ar-len, 0px)); }
-.ar-on .ar-sideways__pin { position: sticky; top: 0; height: var(--ar-vh); display: flex; flex-direction: column; justify-content: center; padding-top: var(--ar-top); overflow: clip; }
+.ar-on .ar-sideways__pin { position: sticky; top: 0; height: var(--ar-vh); display: flex; flex-direction: column; justify-content: safe center; padding-top: var(--ar-top); overflow: clip; box-sizing: border-box; }
 .ar-on .ar-sideways__head { margin-bottom: var(--s-6); }
 .ar-on .ar-sideways__count { display: block; }
 .ar-on .ar-sideways__row { display: flex; gap: var(--s-6); width: auto; margin: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding-inline: max(var(--gut), (100vw - var(--container)) / 2); overscroll-behavior-x: none; }
