@@ -81,7 +81,7 @@ These ten win over everything else in this skill.
    illustrated brand): drawings in one style (`data-drawn`), never beside a photograph. Without the
    client's photographs: the product's UI, type-led sections, or a stand-in photograph of the right
    subject (a landscape, a material, hands at work; for goods, the same kind of goods, credited and listed);
-   never a drawing, texture or noise as a stand-in, another maker's product, repeated pictures or icon tiles.
+   never a drawing, texture or noise as a stand-in, another maker's product, repeated pictures or icon tiles. Search with the brief's subject words (the goods, the place); a display or colour scene beats a stand-in of the wrong subject [photo-off-subject].
    On a product page marked stand-ins of the same kind of goods go in as `--has photo,pictures:<n>`: they count as
    the page's photographs (the hero shows one; no 3D render or drawing of those goods beside them; `photos.md`).
    A hero or close photograph is rated 8 or more, one grade a page, no subject more than twice (`photos.md`,
