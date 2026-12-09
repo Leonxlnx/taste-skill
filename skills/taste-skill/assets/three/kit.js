@@ -475,6 +475,185 @@ export function placeLabels(ctx, items) {
   }
 }
 
+/* ------------------------------------------------------------------ thrown vessels (kit-38) */
+
+// Profiles in cm, measured the way a potter would. body runs from the axis under the foot, round the foot ring and
+// up the outside to the outer edge of the rim; inner runs from the rim's inner edge down the inside to the axis. The
+// rim between them is rounded (a half circle as wide as the wall). dip: the height (cm) the glaze stops above the
+// foot (wax resist: raw clay below). Centripetal Catmull-Rom through the points, so straight walls stay straight.
+export const VESSEL_SHAPES = {
+  // a 16 cm bowl, 7.2 tall, on a 6.8 cm foot ring
+  bowl: { dip: 1.5,
+    body: [[0, 0.55], [1.5, 0.58], [2.55, 0.52], [2.7, 0.22], [2.85, 0.03], [3.2, 0], [3.35, 0.12], [3.4, 0.5], [3.58, 0.78], [4.4, 1.05], [5.8, 1.9], [7.0, 3.3], [7.75, 4.9], [8.05, 6.4], [8.08, 7.15]],
+    inner: [[7.66, 7.15], [7.62, 6.3], [7.3, 4.8], [6.5, 3.3], [5.2, 2.1], [3.6, 1.45], [1.8, 1.22], [0, 1.18]] },
+  // a 26 cm plate, 2.7 tall, a wide flat well, the rim lifting at about 40 degrees
+  plate: { dip: 0.9,
+    body: [[0, 0.5], [4, 0.52], [7.0, 0.48], [7.15, 0.2], [7.3, 0.02], [7.7, 0], [7.85, 0.1], [7.9, 0.42], [8.2, 0.62], [10, 0.95], [11.6, 1.5], [12.6, 2.1], [12.95, 2.45]],
+    inner: [[12.65, 2.75], [12.2, 2.35], [11.3, 1.75], [9.8, 1.25], [8, 1.08], [4, 1.05], [0, 1.05]] },
+  // a 9.6 cm tea cup, 6.6 tall, conical, the lip pinched in a little below the rim (as on a tenmoku cup)
+  cup: { dip: 1.2,
+    body: [[0, 0.45], [1.2, 0.46], [1.55, 0.4], [1.65, 0.12], [1.75, 0.01], [1.95, 0], [2.05, 0.1], [2.08, 0.45], [2.3, 0.66], [3.1, 1.3], [3.9, 2.5], [4.5, 4.0], [4.75, 5.4], [4.7, 6.0], [4.8, 6.6]],
+    inner: [[4.48, 6.6], [4.4, 6.0], [4.45, 5.4], [4.18, 4.0], [3.58, 2.6], [2.7, 1.55], [1.5, 1.08], [0, 1.0]] },
+  // a 24 cm vase: belly 13 across, neck 4.8, a flared lip
+  vase: { dip: 2.6,
+    body: [[0, 0.5], [2.4, 0.5], [2.7, 0.4], [2.8, 0.1], [2.95, 0], [3.35, 0], [3.5, 0.15], [3.6, 0.6], [4.6, 2.2], [5.9, 5], [6.5, 8.5], [6.3, 12], [5.2, 15.5], [3.5, 18.4], [2.5, 20.2], [2.4, 21.6], [2.7, 23.2], [3.0, 24]],
+    inner: [[2.58, 24], [2.3, 23.1], [2.0, 21.6], [2.08, 20.1], [3.05, 18.2], [4.75, 15.4], [5.85, 12], [6.05, 8.5], [5.45, 5.2], [4.1, 2.4], [2.4, 1.3], [0, 1.15]] },
+};
+VESSEL_SHAPES.tall = VESSEL_SHAPES.vase;
+
+// points through a centripetal Catmull-Rom spline, resampled to n points evenly spaced along its length
+function splineEven(ctrl, n) {
+  const P = [[2 * ctrl[0][0] - ctrl[1][0], 2 * ctrl[0][1] - ctrl[1][1]], ...ctrl, [2 * ctrl.at(-1)[0] - ctrl.at(-2)[0], 2 * ctrl.at(-1)[1] - ctrl.at(-2)[1]]];
+  const dense = [];
+  const span = (p0, p1, p2, p3, t) => {
+    const d = (a, b) => Math.sqrt(Math.hypot(b[0] - a[0], b[1] - a[1])) || 1e-4;
+    const t1 = d(p0, p1), t2 = t1 + d(p1, p2), t3 = t2 + d(p2, p3), u = t1 + (t2 - t1) * t;
+    const L = (a, b, ta, tb) => [((tb - u) * a[0] + (u - ta) * b[0]) / (tb - ta), ((tb - u) * a[1] + (u - ta) * b[1]) / (tb - ta)];
+    const A1 = L(p0, p1, 0, t1), A2 = L(p1, p2, t1, t2), A3 = L(p2, p3, t2, t3);
+    return L(L(A1, A2, 0, t2), L(A2, A3, t1, t3), t1, t2);
+  };
+  for (let i = 1; i < P.length - 2; i++) for (let k = 0; k < 24; k++) dense.push(span(P[i - 1], P[i], P[i + 1], P[i + 2], k / 24));
+  dense.push(ctrl.at(-1));
+  const cum = [0];
+  for (let i = 1; i < dense.length; i++) cum.push(cum[i - 1] + Math.hypot(dense[i][0] - dense[i - 1][0], dense[i][1] - dense[i - 1][1]));
+  const out = [], total = cum.at(-1);
+  for (let k = 0, j = 0; k < n; k++) {
+    const s = (k / (n - 1)) * total;
+    while (j < dense.length - 2 && cum[j + 1] < s) j++;
+    const f = clamp((s - cum[j]) / Math.max(1e-9, cum[j + 1] - cum[j]));
+    out.push([lerp(dense[j][0], dense[j + 1][0], f), lerp(dense[j][1], dense[j + 1][1], f)]);
+  }
+  return out;
+}
+const VN = { body: 150, rim: 13, inner: 120 };   // points per part: every key of the throw has the same structure
+// body + rounded rim + inner as one profile; side 0 outside, 1 inside (the rim runs 0..1); s the distance (cm) from
+// the rim's crest along the profile
+function assemble(body, inner) {
+  const b = splineEven(body, VN.body), q = splineEven(inner, VN.inner);
+  const o = b.at(-1), i0 = q[0], d = [i0[0] - o[0], i0[1] - o[1]], R = Math.hypot(...d) / 2;
+  const n = [d[1] / (2 * R), -d[0] / (2 * R)], mid = [(o[0] + i0[0]) / 2, (o[1] + i0[1]) / 2];
+  const rim = [];
+  for (let k = 1; k <= VN.rim; k++) {
+    const a = (k / (VN.rim + 1)) * Math.PI;
+    rim.push([mid[0] - (d[0] / 2) * Math.cos(a) + n[0] * R * Math.sin(a), mid[1] - (d[1] / 2) * Math.cos(a) + n[1] * R * Math.sin(a)]);
+  }
+  const pts = [...b, ...rim, ...q];
+  const side = pts.map((_, k) => (k < VN.body ? 0 : k < VN.body + VN.rim ? (k - VN.body + 1) / (VN.rim + 1) : 1));
+  return { pts, side };
+}
+// the volume (cm3) a closed profile turns (Pappus), the axis closing it
+function profileVolume(pts) {
+  let v = 0;
+  for (let k = 0; k < pts.length; k++) { const [r0, y0] = pts[k], [r1, y1] = pts[(k + 1) % pts.length]; v += (r0 + r1) * (r0 * y1 - r1 * y0); }
+  return Math.abs((Math.PI / 3) * v);
+}
+
+// The profile of a vessel (cm) at a moment of its throwing. th 0: a centred lump of the same clay (the same volume,
+// a low dome with a dimple); 0.15..0.45 it opens (a thick low ring with a floor); 0.45..1 the walls are pulled up into
+// the final form, throwing lines rising with them. Every key has the same points, so the morph is a plain mix.
+export function vesselProfile(shape = 'bowl', th = 1, { points } = {}) {
+  const S = points && points.body && points.inner ? points : VESSEL_SHAPES[shape] || VESSEL_SHAPES.bowl;
+  const fin = assemble(S.body, S.inner);
+  const V = profileVolume(fin.pts);
+  const H = Math.max(...fin.pts.map((p) => p[1])), floor = S.inner.at(-1)[1];
+  const Rl = Math.cbrt(V / ((2 / 3) * Math.PI * 0.7)), Hl = Rl * 0.7;
+  const dome = [0.06, 0.25, 0.45, 0.63, 0.8, 0.92].map((f) => [Rl * Math.pow(1 - Math.pow(f, 1.8), 0.6), Hl * f]);
+  const lump = assemble([[0, 0], [Rl * 0.45, 0], [Rl * 0.9, 0], ...dome, [Rl * 0.17, Hl * 0.985]], [[Rl * 0.11, Hl * 0.985], [Rl * 0.05, Hl * 0.968], [0, Hl * 0.96]]);
+  const Ro = Rl * 0.86, Ho = Math.min(Hl * 1.15, Math.max(H * 0.5, Hl * 0.6)), w = Ro * 0.3, f = floor + 0.35, ri = Ro * 0.93 - w;
+  const opened = assemble([[0, 0], [Ro * 0.5, 0], [Ro * 0.97, 0], [Ro, Ho * 0.15], [Ro * 0.99, Ho * 0.5], [Ro * 0.95, Ho * 0.85], [Ro * 0.93, Ho]],
+    [[ri, Ho], [ri * 1.01, Ho * 0.6], [ri * 0.95, f + Ho * 0.22], [ri * 0.6, f + 0.04], [0, f]]);
+  const sm = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * t * (t * (t * 6 - 15) + 10); };
+  const a = sm(0.15, 0.45, th), b = sm(0.45, 1, th);
+  const pts = fin.pts.map((p, k) => {
+    const l = lump.pts[k], o = opened.pts[k];
+    const x = lerp(lerp(l[0], o[0], a), p[0], b), y = lerp(lerp(l[1], o[1], a), p[1], b);
+    return [x, y];
+  });
+  // throwing lines: the fingers' rings on the walls, deeper inside, faint near the rim and the foot
+  const ring = 0.025 * sm(0.3, 0.8, th) * (1 + 0.8 * (1 - b));
+  const top = Math.max(...pts.map((p) => p[1]));
+  for (let k = 0; k < pts.length; k++) {
+    const sd = fin.side[k], y = pts[k][1];
+    if (sd > 0 && sd < 1) continue;
+    const fade = sm(floor * 0.9 + 0.3, floor + 1.4, y) * sm(0, 0.9, top - y);
+    pts[k][0] += (sd ? 1.5 : 1) * ring * fade * Math.sin((y / 1.25) * Math.PI * 2 + 0.7 * Math.sin(y * 0.6));
+  }
+  const cum = [0];
+  for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
+  const crest = cum[VN.body + (VN.rim >> 1)];
+  return { pts, side: fin.side, s: cum.map((c) => Math.abs(c - crest)), height: H, top, floor, dip: S.dip ?? H * 0.2, volume: V };
+}
+
+// A wheel-thrown vessel: vessel(ctx, { shape, points, throw, scale, segments, seed }) -> { group, mesh, geometry,
+// material, height, radius, foot, rimY, set(state), dispose() }. A lathe body (kit.lathe, tangents round the axis)
+// with a wall: the outside, a rounded rim, the inside down to the well, and a foot ring under it. shape: bowl, plate,
+// cup, vase (tall), or points: { body, inner } in cm as in VESSEL_SHAPES. scale: world units per cm (0.1: 1 = 10 cm).
+// set({ throw }) morphs the form from a lump of clay (0) to the final profile (1), for a stage's eased progress.
+// The surface is a little out of round and the rim a little out of level (a few tenths of a millimetre to half a
+// millimetre), as on a pot made by hand; the throwing lines are in the profile, so the light finds them.
+export function vessel(ctx, opts = {}) {
+  const { THREE } = ctx;
+  const shape = opts.shape || 'bowl', scale = opts.scale ?? 0.1, segments = opts.segments ?? 128;
+  const r = rng(opts.seed ?? 7);
+  const wob = [r() * 6.28, r() * 6.28, r() * 6.28, r() * 6.28];
+  let prof = vesselProfile(shape, 1, opts);
+  const n = prof.pts.length;
+  const geometry = lathe(ctx, prof.pts.map(([x, y]) => new THREE.Vector2(x * scale, y * scale)), segments);
+  const P = geometry.attributes.position, N = geometry.attributes.normal;
+  const vp = new Float32Array(P.count * 3);
+  geometry.setAttribute('vprof', new THREE.BufferAttribute(vp, 3));
+  const nrm = new Float32Array(n * 2);
+  const ring = [];
+  for (let i = 0; i <= segments; i++) {
+    const a = (i / segments) * Math.PI * 2;
+    ring.push([Math.sin(a), Math.cos(a), 0.0045 * Math.sin(2 * a + wob[0]) + 0.003 * Math.sin(3 * a + wob[1]), Math.sin(2 * a + wob[2]) * 0.6 + Math.sin(5 * a + wob[3]) * 0.4]);
+  }
+  const state = { throw: 1 };
+  function fill(th) {
+    prof = vesselProfile(shape, th, opts);
+    const pts = prof.pts, top = prof.top;
+    for (let j = 0; j < n; j++) {
+      // the lathe's normal: the profile's own, averaged over the two segments at each point
+      const a = pts[Math.max(0, j - 1)], b = pts[Math.min(n - 1, j + 1)];
+      let nx = b[1] - a[1], ny = -(b[0] - a[0]); const l = Math.hypot(nx, ny) || 1;
+      nrm[j * 2] = nx / l; nrm[j * 2 + 1] = ny / l;
+    }
+    for (let i = 0; i <= segments; i++) {
+      const [sn, cs, w, h] = ring[i];
+      for (let j = 0; j < n; j++) {
+        const [x, y] = pts[j], up = clamp(y / Math.max(1e-3, top));
+        const rr = x * (1 + w * up * up), yy = y + h * 0.05 * smooth(0.82, 1, up);   // out of round toward the rim, rim out of level
+        const k = i * n + j;
+        P.setXYZ(k, rr * sn * scale, yy * scale, rr * cs * scale);
+        N.setXYZ(k, nrm[j * 2] * sn, nrm[j * 2 + 1], nrm[j * 2] * cs);
+        vp[k * 3] = prof.side[j]; vp[k * 3 + 1] = prof.s[j]; vp[k * 3 + 2] = y;
+      }
+    }
+    P.needsUpdate = N.needsUpdate = true; geometry.attributes.vprof.needsUpdate = true;
+    geometry.computeBoundingSphere(); geometry.computeBoundingBox();
+    state.throw = th;
+  }
+  fill(clamp(opts.throw ?? 1));
+  const material = opts.material || new THREE.MeshPhysicalMaterial({ color: '#b9a58c', roughness: 0.85, metalness: 0 });
+  const mesh = new THREE.Mesh(geometry, material);
+  const group = new THREE.Group();
+  group.add(mesh);
+  const fin = vesselProfile(shape, 1, opts);
+  const api = {
+    group, mesh, geometry, material, scale, shape,
+    height: fin.height * scale, radius: Math.max(...fin.pts.map((p) => p[0])) * scale,
+    foot: Math.max(...fin.pts.filter((p) => p[1] < 0.15).map((p) => p[0]), 0) * scale, rimY: fin.height * scale, floorY: fin.floor * scale, dipY: fin.dip * scale,
+    profile: () => prof,
+    set(s = {}) {
+      if (s.throw != null && Math.abs(s.throw - state.throw) > 1e-4) fill(clamp(s.throw));
+      api.onSet?.(s, state);
+      return api;
+    },
+    dispose() { geometry.dispose(); material.dispose?.(); },
+  };
+  return api;
+}
+
 /* ------------------------------------------------------------------ mounting */
 
 function readOpts(el, params) {
