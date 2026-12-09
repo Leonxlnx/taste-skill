@@ -151,12 +151,35 @@ function affinity(p, kind) {
   const a = AFFINITY[kind] || {};
   return Math.max(0, ...(p.fits?.kinds || []).map(k => a[k] || 0));
 }
-// a kit section's needs against the page: photographs, the product's UI, client logos, figures
+// the pictures the page can fill (deal-41 item 3; r20 Tracewell: a field of eight pictures over 1.3 screens dealt to a
+// software page with two product views and no photograph): its photographs (content.photoCount, the client's or the
+// stand-ins' pictures:N; photographs to find, with no count, as many as needed) and its product views (content.views,
+// views:N; four with the product's UI and no count, as many as the plan's views line names fragments and a chart). A
+// pattern that needs N pictures, a kit section that needs N photographs,
+// is dealt only where the page gives N
+const COUNT_WORDS = { one: 1, a: 1, single: 1, two: 2, pair: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
+const countIn = v => { if (typeof v === 'number') return v > 0 ? v : 0; const m = /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/i.exec(String(v ?? '')); return m ? Number(m[1]) || COUNT_WORDS[m[1].toLowerCase()] : 0; };
+export const photosFor = (content = {}) => Number.isFinite(content.photoCount) && content.photoCount > 0 ? content.photoCount : content.pictures ? Infinity : 0;
+export const picturesFor = (content = {}) => photosFor(content) + (content.ui ? Number(content.views) || 4 : 0);
+// the pictures a pattern needs: a kit section's needs.photos (the count it names first), else the count the pattern's
+// recipe names (the kit's own number: "8 pictures or views"), else the studied page's; m: its kit section, when it is one
+export function picturesNeeded(id, m = null) {
+  if (m?.needs && m.needs.photos !== undefined) return /^\s*none\b/i.test(String(m.needs.photos)) ? 0 : countIn(m.needs.photos);
+  const p = loadLibrary().byId.get(id);
+  if (!p) return 0;
+  const r = /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:pictures|photographs|photos|images|views|frames|thumbnails|tiles|portraits|stills)\b/i.exec(p.recipe || '');
+  return r ? (Number(r[1]) || COUNT_WORDS[r[1].toLowerCase()]) : countIn(p.fits?.needs?.pictures);
+}
+// a logo row fills with the client's logos, not with pictures
+const logoPattern = p => p.form === 'logos' || /\blogos?\b/.test(String(p.id).replace(/-/g, ' '));
+const picturesOk = (p, content) => logoPattern(p) ? (content.logos || picturesNeeded(p.id) <= picturesFor(content)) : picturesNeeded(p.id) <= picturesFor(content);
+// a kit section's needs against the page: photographs (as many as it shows), the product's UI, client logos, figures
 function kitFits(m, kind, content) {
   const kinds = m.kinds || [];
   if (!(kinds.includes(kind) || (kind === 'service' && kinds.includes('studio')))) return false;
   const n = m.needs || {};
   if (n.photos && !content.pictures) return false;
+  if (n.photos && picturesNeeded(m.id, m) > photosFor(content)) return false;
   if (n.ui && !content.ui) return false;
   if (n.logos && !content.logos) return false;
   if (n.figures && !content.figures) return false;
@@ -272,7 +295,7 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
       for (const m of fit) pool.push([{ m, f }, away(m.id, found ? 0.5 : 1)]);
       // (a library pattern that is a kit section which holds its stage comes only as that kit section, with its rules)
       for (const p of L.patterns.sections) {
-        if (!p.deal || taken.has(p.id) || p.form !== f || !plansOk(p, f, plans) || fit.some(m => m.id === p.id) || kitById.get(p.id)?.big || !materialOk(p, content) || (temper === 'quiet' && livelyOnly(p)) || !subjectOk(p.id, about) || (pins(p) && besidePin(row.id))) continue;
+        if (!p.deal || taken.has(p.id) || p.form !== f || !plansOk(p, f, plans) || fit.some(m => m.id === p.id) || kitById.get(p.id)?.big || !materialOk(p, content) || !picturesOk(p, content) || (temper === 'quiet' && livelyOnly(p)) || !subjectOk(p.id, about) || (pins(p) && besidePin(row.id))) continue;
         const aff = affinity(p, kind); if (!aff) continue;
         pool.push([{ p, f }, away(p.id, aff * (found ? 0.5 : 1))]);
       }

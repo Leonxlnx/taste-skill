@@ -1317,7 +1317,11 @@ if (cmd === 'deal') {
     ui: assets.has('ui'), logos: [...assets].some(a => /^logos(?::\d+)?$/.test(a)),
     steps: carry.has('steps'), list: carry.has('list'), figures: carry.has('figures'), words: carry.has('words'), locations: locationCount(briefWords, assets),
     // the plans the brief sells (--has plans:<n>): a price row takes the pricing sections of that count (library.mjs rowPlans)
-    plans: Math.max(0, ...[...assets].map(a => /^plans:(\d+)$/.exec(a)?.[1] || 0).map(Number)) || null };
+    plans: Math.max(0, ...[...assets].map(a => /^plans:(\d+)$/.exec(a)?.[1] || 0).map(Number)) || null,
+    // the pictures the page can fill (deal-41 item 3): the photographs in hand (--has pictures:<n>; none counted, as many as
+    // can be found) and the product's views (--has views:<n>); a pattern that needs more is not dealt (library.mjs picturesFor)
+    photoCount: Math.max(0, ...[...assets].map(a => /^(?:pictures|photos):(\d+)$/.exec(a)?.[1] || 0).map(Number)) || null,
+    views: Math.max(0, ...[...assets].map(a => /^views:(\d+)$/.exec(a)?.[1] || 0).map(Number)) || null };
   const { dealLibrary, dealBig, sceneRow, patternLines, MOVE_ATTRS, PIN_MOVES, MOVE_IN_PLACE, unpinnedMove } = await import('./library.mjs');
   // the story's turn (references/story.md, The turn; library/stories.json turn): the row where the client's offer changes
   // something and the kinds of change it shows, its own first. The notes' Turn line wins ("Turn: #waitlist | change |
