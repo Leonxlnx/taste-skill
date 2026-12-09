@@ -17,8 +17,8 @@
   Default beats: 0 the lump on the wheel, 0.16 thrown, 0.3 fired raw clay, 0.44 dipped in the first glaze, 0.58 the
   second, 0.72 the third; the last fifth is left for the section that slides over the stage. While the wheel shows, the piece turns with time as well (not in stills).
 
-  Laptop frame budget, measured (renderer.info, 1440x900 page, DPR 1.5): 5 draw calls, 75k triangles (the vessel
-  73k, the wheel head 1.5k, two shadows, the floor); textures: the environment cube 256 px and two 512 px shadows,
+  Laptop frame budget, measured (renderer.info, 1440x900 page, DPR 1.5): 7 draw calls with the wheel, 5 without,
+  73k triangles (the vessel 72k, the wheel head 1k, two shadows, the floor); textures: the environment cube 256 px and two 512 px shadows,
   under 4 MB. No shadow maps: the rim's shadow inside the well is worked out in the vessel's shader.
 */
 

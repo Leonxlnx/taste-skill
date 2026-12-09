@@ -84,8 +84,8 @@
         "views"
       ],
       "weight": {
-        "calls": 5,
-        "triangles": "75k",
+        "calls": "5-7",
+        "triangles": "73k",
         "textureMB": 4
       },
       "cost": "low per frame on a GPU; the glaze shader is per pixel, so a full-screen still on the CPU takes about a second"
