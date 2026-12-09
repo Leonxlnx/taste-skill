@@ -96,7 +96,9 @@ for (const kind of kindsToRun) {
     assert(printed.startsWith('==== PLAN'));
     // the headline scale and alignment are dealt per page within the template's (deal-1 item 3); no wide view is dealt
     // on its own (audit-1: it forced the headline above the window), only a lively game's world on its photo hero
-    assert.deepEqual(Object.keys(p).sort(), [...keys, 'moment', 'scenes', 'colour', 'typeUse', 'heroScale', ...(p.heroAlign ? ['heroAlign'] : []), ...(p.heroBook ? ['bookPlace'] : []), ...(p.typeNext ? ['typeNext'] : []), ...(p.hero === 'place' ? ['heroForm'] : []), ...((p.temper !== 'quiet' && kind==='gaming' && p.hero==='photo') ? ['heroVariant'] : [])].sort());
+    assert.deepEqual(Object.keys(p).sort(), [...keys, 'moment', 'scenes', 'colour', 'typeUse', 'heroScale', ...(p.heroAlign ? ['heroAlign'] : []), ...(p.heroBook ? ['bookPlace'] : []), ...(p.typeNext ? ['typeNext'] : []), ...(p.grade ? ['grade'] : []), ...(p.hero === 'place' ? ['heroForm'] : []), ...((p.temper !== 'quiet' && kind==='gaming' && p.hero==='photo') ? ['heroVariant'] : [])].sort());
+    // one grade for the photographs (fix-40 deal item 10): the kit applies data-grade on <html>
+    if (p.grade) assert(['warm', 'neutral', 'cool', 'mono'].includes(p.grade.id) && typeof p.grade.temp === 'number' && typeof p.grade.sat === 'number' && new RegExp('data-grade="' + p.grade.id + '" on <html>').test(printed), kind + '/' + i + ' grade ' + JSON.stringify(p.grade));
     {
       const entry = loadHeroes(path.join(root, 'assets/layout')).heroes.find(h => h.id === p.hero);
       assert((entry.scales || ['quiet']).includes(p.heroScale), kind + '/' + i + ': scale ' + p.heroScale + ' is not one ' + p.hero + ' takes');

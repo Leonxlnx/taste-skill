@@ -1874,8 +1874,23 @@ if (cmd === 'deal') {
     }
     library.motion = kept;
   }
+  // one grade for the page's photographs (fix-40 deal item 10; the r19 critic: stock in three colour grades): warm for food,
+  // handmade goods, places and care or a warm accent, cool for software, tech and finance or a cool accent, mono when the
+  // brief asks for black and white or an archive, else neutral. The kit applies it (gate-39, system.css html[data-grade]:
+  // photographs only); plan.json grade { id, temp (b* shift), sat }
+  const photoGrade = (() => {
+    if (!photoOnPage && pictureDeal.pick.family !== 'photo') return null;
+    const G = { warm: { temp: 6, sat: 1 }, neutral: { temp: 0, sat: 0.95 }, cool: { temp: -5, sat: 0.92 }, mono: { temp: 0, sat: 0 } };
+    const fit = tradeFit(trade, briefWords);
+    let hue = null; try { const [, C, h] = color.lch(palette.accent); if (C >= 0.05) hue = h; } catch { /* art palette */ }
+    const id = /\b(?:black and white|black-and-white|monochrome|b&w|archive|archival|documentary)\b/i.test(briefWords) ? 'mono'
+      : ['food', 'handmade', 'places', 'care'].includes(fit) || (hue !== null && (hue < 110 || hue > 340)) ? 'warm'
+      : ['software', 'tech', 'finance'].includes(fit) || TECH.has(page) || (hue !== null && hue > 180 && hue < 290) ? 'cool' : 'neutral';
+    return { id, ...G[id] };
+  })();
   const plan = {
     architecture: architecture.pick.id,
+    ...(photoGrade ? { grade: photoGrade } : {}),
     scenes, moment: big,
     picture: { id: pictureDeal.pick.id, family: pictureDeal.pick.family, returns: pictureDeal.returns }, words: wordsDeal, scale: scaleDeal.id, wordmark: { face: wordmarkDeal.face, big: wordmarkDeal.big },
     rhythm, ...(signatureOwn ? { signature: signatureOwn } : {}),
@@ -1973,6 +1988,7 @@ if (cmd === 'deal') {
     const lets = /\b(?:hotel|guest ?house|inn|b&b|hostel|lodge|holiday (?:home|flat|rooms?))\b/i.test(briefWords);
     const PRICE_ROW = new RegExp(String.raw`\b(?:menu|menus|dishes|prices?|pricing|plans?|shop|store|products?|pieces|range|rates?|tariffs?|order|wines?|courses${lets ? '|rooms?' : ''})\b`, 'i');
     const priceRows = priced ? [] : sdRows.slice(1).filter(r => PRICE_ROW.test(r.id + ' ' + (r.family || '') + ' ' + (r.shows || ''))).map(r => r.id.split(/\s/)[0]);
+    if (photoGrade) line('grade', photoGrade.id + (photoGrade.id === 'mono' ? ' (no colour)' : ' (b* ' + (photoGrade.temp > 0 ? '+' : '') + photoGrade.temp + ', saturation ' + photoGrade.sat + ')') + ': every photograph on the page in one grade. Put data-grade="' + photoGrade.id + '" on <html> (system.css applies it to photographs only, never to 3D, screens or drawn work; plan.json grade) and pick the stand-ins near that look: never three grades on one page (the gate WARNs photo-grade).');
     if (priceRows.length) line('prices', 'the brief names no prices for ' + priceRows.join(', ') + ': they stay the client\'s to fill (references/copy.md: <span data-price="to-fill">€ –</span>, each listed under Client must supply), and the scene still looks finished: the dish, piece or room names large in the display or statement face, each to-fill price small after its name in the text tone; never a price column, a table of dashes or a grid of cards with a dash in each.');
   }
   if (scenes.some(s => s.ground)) sd.groundLines(scenes, { dark: !!(palette.bg && color.isDark(palette.bg)), hex: sceneHex }).forEach(l => console.log(pad + l));
