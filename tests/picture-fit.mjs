@@ -5,6 +5,7 @@
 // behind giant type); a product that is no software (r16 Brisa) keeps its photograph. Fixtures: the r16 briefs, two
 // seeds each, through start.mjs plan.
 //   TASTE_SKILL_TMP=<dir> node tests/picture-fit.mjs
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

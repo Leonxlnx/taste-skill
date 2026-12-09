@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Check CSS output for the full palette library and legacy CLI flags against the current data.
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';

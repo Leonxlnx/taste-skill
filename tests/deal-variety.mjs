@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // node tests/deal-variety.mjs (Node 22). To run bounded batches, give each --kind the same --run-dir.
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import { fitsKind, needsMet, hasFor } from '../skills/taste-skill/scripts/moments.mjs';
 import { kitPins, patternPins, PIN_MOVES } from '../skills/taste-skill/scripts/library.mjs';
@@ -187,7 +188,8 @@ for (const kind of kindsToRun) {
     assert(!/data-reveal="lines" on (its h2|every heading)/.test(printed), kind + '/' + i + ': the plan still asks for line masks on every heading');
     headingReveals[p.headingReveal] = (headingReveals[p.headingReveal] || 0) + 1;
     // reveals in two sizes (2.5.4 fix-25): the picture reveal is dealt and printed as dealt
-    assert(['rise', 'clip'].includes(p.pictureReveal) && new RegExp('^  reveal size +data-picture-reveal="' + p.pictureReveal + '" on <html>', 'm').test(printed), kind + '/' + i + ': the plan does not print the dealt picture reveal ' + p.pictureReveal);
+    // (clean-1 item 2: the quiet fade on every page)
+    assert(p.pictureReveal === 'fade' && new RegExp('^  reveal size +data-picture-reveal="' + p.pictureReveal + '" on <html>', 'm').test(printed), kind + '/' + i + ': the plan does not print the dealt picture reveal ' + p.pictureReveal);
     pictureReveals[p.pictureReveal] = (pictureReveals[p.pictureReveal] || 0) + 1;
     assert(['out', 'soft', 'ease'].includes(p.curve) && new RegExp('^  curve +data-curve="' + p.curve + '" on <html>', 'm').test(printed), kind + '/' + i + ' curve ' + p.curve);
     curves[p.curve] = (curves[p.curve] || 0) + 1;
@@ -201,8 +203,9 @@ for (const kind of kindsToRun) {
     // took its favourite whenever one was offered)
     assert.equal(p.patterns.heroes.length, 0, kind + '/' + i + ': hero alternatives dealt ' + JSON.stringify(p.patterns.heroes));
     assert(!/^  hero option /m.test(printed) && (printed.match(/^  hero  +/gm) || []).length === 1, kind + '/' + i + ': the PLAN prints more than one hero to build');
-    assert(p.patterns.motion.length >= 3 && p.patterns.motion.length <= 4, kind + "/" + i + " moves " + JSON.stringify(p.patterns.motion) + " big " + JSON.stringify(p.moment) + " rows " + p.rhythm.sequence);
-    assert.equal(p.patterns.motion[0].kind, 'text-split-reveal');
+    // (clean-1 item 1: beside the held stage at most one move, never the studied heading move; was three or four)
+    assert(p.patterns.motion.length <= 1, kind + "/" + i + " moves " + JSON.stringify(p.patterns.motion) + " big " + JSON.stringify(p.moment) + " rows " + p.rhythm.sequence);
+    assert(!p.patterns.motion.some(m => m.kind === 'text-split-reveal'), kind + '/' + i + ': the studied heading move is no longer dealt');
     for (const s of p.patterns.sections) assert(printed.includes(s.id + ' on ' + s.row + ': '), 'the PLAN does not print ' + s.id);
     for (const m of p.patterns.motion) assert(printed.includes(m.id + ' (' + m.kind + ') on '));
     assert(p.moments.every(id => eligible.some(m => m.id === id)));
@@ -408,8 +411,8 @@ if (kindsToRun.includes('product') || kindsToRun.includes('tech')) {
   if (!opt('kind')) assert((hovers.lift || 0) / hTotal <= 0.3 && hovers.lift > 0, 'the card lift is on more than 30% of the pages or on none: ' + JSON.stringify(hovers));
   console.log('ok - the hover is dealt: ' + Object.entries(hovers).map(([k, n]) => k + ' ' + n).join(', '));
   console.log('ok - one curve a page, dealt: ' + Object.entries(curves).map(([k, n]) => k + ' ' + n).join(', '));
-  if (!opt('kind')) assert(Object.keys(pictureReveals).length === 2 && Math.max(...Object.values(pictureReveals)) / hTotal <= 0.7, 'the picture reveal is not dealt over both sizes: ' + JSON.stringify(pictureReveals));
-  console.log('ok - reveals in two sizes, the picture reveal dealt: ' + Object.entries(pictureReveals).map(([k, n]) => k + ' ' + n).join(', '));
+  if (!opt('kind')) assert(Object.keys(pictureReveals).length === 1 && pictureReveals.fade, 'the picture reveal is not dealt over both sizes: ' + JSON.stringify(pictureReveals));
+  console.log('ok - the quiet picture fade on every page: ' + Object.entries(pictureReveals).map(([k, n]) => k + ' ' + n).join(', '));
   console.log('ok - one heading reveal a page, dealt: ' + Object.entries(headingReveals).sort((a, b) => b[1] - a[1]).map(([k, n]) => k + ' ' + n).join(', '));
   console.log('ok - the hero entrance is dealt and printed as dealt: ' + Object.entries(entrances).sort((a, b) => b[1] - a[1]).map(([k, n]) => k + ' ' + n).join(', '));
 }

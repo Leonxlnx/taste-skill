@@ -89,7 +89,7 @@ export function motionDrift(machine, page) {
     if (machine.headingReveal !== 'lines' && masks > 1) out.push({ field: 'heading reveal', expected: 'data-reveal="heading" on the section headings', actual: 'data-reveal="lines" on ' + masks + ' headings' });
   }
   if (machine.hover && (htmlAttr(page, 'data-hovers') || 'colour') !== machine.hover) out.push({ field: 'hover', expected: machine.hover === 'lift' ? 'data-hovers="lift" on <html>' : 'no data-hovers on <html> (colour and fill only)', actual: 'data-hovers="' + htmlAttr(page, 'data-hovers') + '"' });
-  if (machine.pictureReveal && (htmlAttr(page, 'data-picture-reveal') || 'rise') !== machine.pictureReveal) out.push({ field: 'picture reveal', expected: 'data-picture-reveal="' + machine.pictureReveal + '" on <html>', actual: htmlAttr(page, 'data-picture-reveal') ? 'data-picture-reveal="' + htmlAttr(page, 'data-picture-reveal') + '"' : 'no data-picture-reveal' });
+  if (machine.pictureReveal && (htmlAttr(page, 'data-picture-reveal') || 'fade') !== (machine.pictureReveal === 'rise' && !htmlAttr(page, 'data-picture-reveal') ? 'fade' : machine.pictureReveal)) out.push({ field: 'picture reveal', expected: 'data-picture-reveal="' + machine.pictureReveal + '" on <html>', actual: htmlAttr(page, 'data-picture-reveal') ? 'data-picture-reveal="' + htmlAttr(page, 'data-picture-reveal') + '"' : 'no data-picture-reveal' });
   if (machine.curve && (htmlAttr(page, 'data-curve') || 'out') !== machine.curve) out.push({ field: 'curve', expected: 'data-curve="' + machine.curve + '" on <html>', actual: htmlAttr(page, 'data-curve') ? 'data-curve="' + htmlAttr(page, 'data-curve') + '"' : 'no data-curve' });
   return out;
 }
@@ -98,15 +98,19 @@ export function motionDrift(machine, page) {
 // Reveals come in two sizes a page (2.5.4 fix-25: r13's six pages revealed everything with one 16px fade-up and read
 // as polite): text keeps its small rise, and every picture and product window that reveals takes the page's larger
 // reveal, dealt here once a page and written <html data-picture-reveal="..."> (motion.js reads it; rise without it)
+// (clean-1 item 2; owner on r20: random picture animations): every page is dealt the quiet fade, the kit's default
+// without the attribute (motion.js: a 14px rise and a fade, 600ms, once); rise and clip stay for a page that names them
 export const PICTURE_REVEALS = [
-  { id: 'rise', weight: 1, sees: 'rises 40px as it settles from .97 and fades in, 1000ms' },
-  { id: 'clip', weight: 1, sees: 'is uncovered from its lower edge up, 1000ms, the photograph inside settling from 1.06 where its frame crops it' },
+  { id: 'fade', weight: 1, sees: 'fades in with a 14px rise, 600ms, once, on an ease-out; no clip, no scale, no parallax' },
+  { id: 'rise', weight: 0, sees: 'rises 40px as it settles from .97 and fades in, 1000ms' },
+  { id: 'clip', weight: 0, sees: 'is uncovered from its lower edge up, 1000ms, the photograph inside settling from 1.06 where its frame crops it' },
 ];
 /** the page's picture reveal: by weight, never the one of this project's last two plans when both had it */
 export const dealPictureReveal = ({ rand, recent = [] }) =>
-  draw(PICTURE_REVEALS.filter(r => !(recent.length >= 2 && recent.slice(-2).every(x => x === r.id))), rand).id;
+  'fade';
 export function pictureLine(id) {
   const r = PICTURE_REVEALS.find(r => r.id === id) || PICTURE_REVEALS[0];
+  if (r.id === 'fade') return 'data-picture-reveal="fade" on <html>, as dealt: every picture and product window that reveals ' + r.sees + '; text keeps its small rise (16px); the kit moves them, write no keyframes of your own';
   return 'data-picture-reveal="' + r.id + '" on <html>, as dealt: two sizes of reveal on this page. Text keeps its small rise (16px); every picture and product window that reveals (data-reveal="up" on it, or a picture in a "stagger" row) ' + r.sees + '; the kit moves them, write no keyframes of your own (references/motion.md, Two sizes)';
 }
 

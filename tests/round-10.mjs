@@ -5,6 +5,7 @@
 //   copy-lint's heading words and word budgets on .taste-skill/copy.md; the old motion checks relaxed to the contract.
 //   node tests/round-10.mjs [--no-browser] [--only <group>]   (scratch in $TASTE_SKILL_TMP when set, else the OS temp
 //   folder; the browser part runs consistency.mjs on fixture pages, one headless Chrome at a time)
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

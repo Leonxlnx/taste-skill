@@ -3,6 +3,7 @@
 // --isolate <composition> measures one recipe in the shell, retaining a preceding section when required.
 // --reuse points at saved kit-clean tables for an already measured shipped page.
 // The complete page findings are retained, including a demo's surrounding scaffold.
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';

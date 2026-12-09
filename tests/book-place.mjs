@@ -6,6 +6,7 @@
 // one headless Chrome at a time: a bar built on the hero's foot where the deal said a band after the hero FAILs, the
 // band passes, and each of the five places is read as itself.
 //   node tests/book-place.mjs    (TASTE_SKILL_TMP for the scratch folder, TASTE_SKILL_CHROME_PROFILE for Chrome)
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

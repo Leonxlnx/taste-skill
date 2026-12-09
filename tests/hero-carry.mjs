@@ -5,6 +5,7 @@
 // photographs, close-type takes no gradient, the same seed deals the same hero, and no hero takes more than 35% of a kind
 // with three or more templates in its pool.
 //   TASTE_SKILL_TMP=<dir> node tests/hero-carry.mjs
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

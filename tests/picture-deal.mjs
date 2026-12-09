@@ -2,6 +2,7 @@
 // picture-deal: the plan's picture idea, word budget, scale change and wordmark (scripts/picture-idea.mjs), and the spread
 // of picture ideas, architectures and grounds over seeded deals. Pure deals, plus one start.mjs plan run.
 //   TASTE_SKILL_TMP=<dir> node tests/picture-deal.mjs
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -93,7 +94,7 @@ const CASES = [
   { k: 'studio', page: 'service', has: '', story: 'work-path', limit: 0.5, minIdeas: 3, briefs: ['architecture studio for houses and interiors', 'brand design studio, identities and editorial work', 'landscape architects for gardens and courtyards', 'photography studio for food and interiors'] },
   // (a page with photographs takes its treatments on their cue; a game no longer takes the flow shader on no word, so
   // its own drawn world leads at up to 45%: fix-33a)
-  { k: 'culture', page: 'service', has: 'photo', story: 'chapters', minIdeas: 3, limit: 0.45, briefs: ['a music festival by the river with three stages', 'a record label and print shop for zines', 'a small theatre with a museum of its posters', 'a foundation that publishes a yearly report on schools'] },
+  { k: 'culture', page: 'service', has: 'photo', story: 'chapters', minIdeas: 3, limit: 0.5 /* clean-1 item 3: the terrain flyover left this pool */, briefs: ['a music festival by the river with three stages', 'a record label and print shop for zines', 'a small theatre with a museum of its posters', 'a foundation that publishes a yearly report on schools'] },
   { k: 'letters', page: 'service', has: '', story: 'catalogue-argued', typeBrand: true, limit: 0.6, minIdeas: 2, briefs: ['an independent type foundry with six typefaces', 'a writer and essayist with three books and a newsletter', 'a lettering studio that draws wordmarks', 'a small press that publishes poetry'] },
   { k: 'game', page: 'gaming', has: '', story: 'chapters', limit: 0.45, briefs: ['cozy island farming game with a seasons map', 'pixel roguelike in a sunken city', 'puzzle game about a lighthouse keeper', 'racing game on mountain passes'] },
 ];
@@ -128,7 +129,8 @@ for (const c of CASES) {
   assert(Object.keys(pic).length >= (c.minIdeas || 4), `${c.k}: only ${Object.keys(pic).length} picture ideas over ${N} deals`);
   report.push(`${c.k} ${pTop} ${pN}/${N}, ground ${gTop} ${gN}, architecture ${top(arch).map(([k, v]) => k + ' ' + v).join(' ')}`);
 }
-for (const must of ['photo', 'ground', 'three', 'drawn', 'type', 'screen', 'drawn scene valley', 'photo duotone', 'three product-turn', 'three terrain-flyover', 'three exploded-assembly', 'type wordmark', 'type page-word'])
+// (clean-1 item 3: no 3D piece on a place or a service, so the terrain flyover, whose kinds are those two, is never dealt)
+for (const must of ['photo', 'ground', 'three', 'drawn', 'type', 'screen', 'drawn scene valley', 'photo duotone', 'three product-turn', 'three exploded-assembly', 'type wordmark', 'type page-word'])
   assert(seen.has(must), 'never dealt over the eight kinds: ' + must);
 assert([...seen].some((x) => x.startsWith('architecture ')), 'no architecture other than the classic stack was dealt');
 ok('spread over 8 kinds x 40 seeded deals (with the machine\'s recent deals): no picture idea or ground above 35% in a kind, at least four ideas in each, every kit dealt where it fits\n    ' + report.join('\n    '));
@@ -140,7 +142,8 @@ ok('spread over 8 kinds x 40 seeded deals (with the machine\'s recent deals): no
   try {
     const out = execFileSync(process.execPath, [path.join(skill, 'scripts', 'start.mjs'), 'plan', '--page', 'product', '--sections', '7', '--brief', 'stoneware ceramics studio, glazed bowls and vases', '--seed', 'pd1', '--no-record', '--no-recent', '--name', 'Halde'], { cwd: dir, encoding: 'utf8', timeout: 240000, env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
     for (const k of ['picture', 'words', 'scale', 'wordmark']) assert(new RegExp('^  ' + k + ' +\\S', 'm').test(out), 'the plan prints its ' + k + ' line');
-    assert(/^ +make: /m.test(out) && /^ +returns: /m.test(out), 'the picture line says how it is made and where it returns');
+    // (clean-1 item 2: the plan deals no picture returns, so no returns line; picture-idea.mjs still names where one would go)
+    assert(/^ +make: /m.test(out) && !/^ +returns: /m.test(out), 'the picture line says how it is made, and no return');
     assert(/type\.mjs wordmark --name "Halde"/.test(out), 'the wordmark command carries the name');
     assert(/type\.mjs check index\.html/.test(out), 'the then line names the type check');
     const plan = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill', 'plan.json'), 'utf8'));

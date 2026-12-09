@@ -209,7 +209,9 @@ export function pictureCandidates(o = {}) {
   // (lathe-shaped handmade goods without the client's photographs: the thrown piece, the kit's vessel thrown, dipped and
   // glazed in turn; o.thrownPiece from start.mjs. It takes the object's place, so product-turn's vase is not dealt too)
   if (!fieldHero && o.thrownPiece) out.push({ id: 'three thrown-piece', family: 'three', weight: 3, why: 'thrown goods without photographs of the client\'s own: the piece itself, modelled in code, thrown on the wheel, dipped and glazed', piece: 'thrown-piece', shape: latheShape(brief) });
-  if (!fieldHero) for (const p of pieces) {
+  // (no WebGL on a place or a service, clean-1 item 3; r20 Chasa: the terrain relief read as a grey placeholder and cost
+  // frames: its picture is a photograph or its own type and layout)
+  if (!fieldHero && !['place', 'service'].includes(page)) for (const p of pieces) {
     const fit = THREE_FIT[p.id]; if (!fit || !fit.kinds.includes(page)) continue;
     if (o.thrownPiece && p.id !== 'terrain-flyover') continue;
     if (p.id === 'terrain-flyover' && placeBrief(page, brief)) continue;

@@ -4,6 +4,7 @@
 // motion shows, spectacle scenes are held, and story-motion.mjs (the gate's big-beat and big-many) WARNs.
 //
 //   node tests/story-motion.mjs
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

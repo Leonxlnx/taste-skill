@@ -2,6 +2,7 @@
 // The page as a story (references/story.md), without a browser: the dealt shape in plan.json, copy-lint's copy-story
 // both ways, and each story check of the checker (scripts/story-check.mjs, run by consistency.mjs) both ways.
 //   node tests/story.mjs        (rules-254.mjs runs it first)
+process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -126,7 +127,7 @@ assert.equal(readStory(GOOD).spine.length, 5);
   fs.writeFileSync(file,subjects.map((v,i)=>'Section '+(i+1)+' | family timeline | shows  '+v+' | supplied').join('\n'));
   const mappedPlan = plan(args).p;
   assert.deepEqual(mappedPlan.shows,subjects);
-  assert.deepEqual(mappedPlan.rhythm.range,[7,11]);
+  assert.deepEqual(mappedPlan.rhythm.range,[6,8]);   // (clean-1 item 1: five to seven sections and the close)
   assert.equal(mappedPlan.rhythm.mapped[2].subject,subjects[2]);
   assert.equal(mappedPlan.rhythm.mapped[2].family,'timeline');
   assert.equal(mappedPlan.rhythm.mapped[2].width,'content');
