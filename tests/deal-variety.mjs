@@ -10,6 +10,9 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadHeroes } from '../skills/taste-skill/scripts/lib/hero-sig.mjs';
 import { kitManifest as kitManifestAll } from '../skills/taste-skill/scripts/lib/kit-manifest.mjs';   // manifest.json and its manifest-*.json fragments
+import * as sceneDeal from '../skills/taste-skill/scripts/scene-deal.mjs';
+import { readArchitectures } from '../skills/taste-skill/scripts/architecture.mjs';
+const architectures = readArchitectures();
 // the machine's recent deals (assets/layout/recent.mjs, on by default) stay out of this test's draws unless it names a file
 process.env.TASTE_SKILL_RECENT ||= 'off';
 
@@ -93,7 +96,7 @@ for (const kind of kindsToRun) {
     assert(printed.startsWith('==== PLAN'));
     // the headline scale and alignment are dealt per page within the template's (deal-1 item 3); no wide view is dealt
     // on its own (audit-1: it forced the headline above the window), only a lively game's world on its photo hero
-    assert.deepEqual(Object.keys(p).sort(), [...keys, 'heroScale', ...(p.heroAlign ? ['heroAlign'] : []), ...(p.heroBook ? ['bookPlace'] : []), ...(p.typeNext ? ['typeNext'] : []), ...(p.hero === 'place' ? ['heroForm'] : []), ...((p.temper !== 'quiet' && kind==='gaming' && p.hero==='photo') ? ['heroVariant'] : [])].sort());
+    assert.deepEqual(Object.keys(p).sort(), [...keys, 'moment', 'scenes', 'heroScale', ...(p.heroAlign ? ['heroAlign'] : []), ...(p.heroBook ? ['bookPlace'] : []), ...(p.typeNext ? ['typeNext'] : []), ...(p.hero === 'place' ? ['heroForm'] : []), ...((p.temper !== 'quiet' && kind==='gaming' && p.hero==='photo') ? ['heroVariant'] : [])].sort());
     {
       const entry = loadHeroes(path.join(root, 'assets/layout')).heroes.find(h => h.id === p.hero);
       assert((entry.scales || ['quiet']).includes(p.heroScale), kind + '/' + i + ': scale ' + p.heroScale + ' is not one ' + p.hero + ' takes');
@@ -117,33 +120,48 @@ for (const kind of kindsToRun) {
     // a quiet page takes no moment; a lively one takes one, beside a scene one at most and in another third
     if (p.temper === 'quiet') assert.equal(p.moments.length, 0, kind + '/' + i + ' moment count');
     else if (!p.scene) assert.equal(p.moments.length, Number(eligible.length > 0), kind + '/' + i + ' moment count');
-    else { assert(p.moments.length <= 1, kind + '/' + i + ': two moments beside a scene'); for (const id of p.moments) assert(p.thirds[id] && p.thirds[id] !== p.big.third, kind + '/' + i + ': ' + id + ' in the third of the scene'); }
+    else { assert(p.moments.length <= 1, kind + '/' + i + ': two moments beside a scene'); for (const id of p.moments) assert(p.thirds[id] && p.thirds[id] !== p.moment.third, kind + '/' + i + ': ' + id + ' in the third of the scene'); }
     // every page is dealt one big moment, whatever its temper (2.5.4 motion-1): its scene, else a kit section that holds its
     // stage, else (story-motion) the story's turn as the builder's own held stage when nothing shows the turn's kind; each
     // names a beat of the page's story
-    assert(p.big && ['scene', 'kit', 'own'].includes(p.big.kind), kind + '/' + i + ': no big moment dealt');
-    assert(stories.find(st => st.id === p.story).beats.some(b => b.id === p.big.beat), kind + '/' + i + ': the big moment names no beat of ' + p.story + ': ' + JSON.stringify(p.big));
-    if (p.scene) assert.deepEqual([p.big.kind, p.big.id], ['scene', p.scene]);
-    else if (p.big.kind === 'own') assert.equal(p.big.beat, p.turn.beat, kind + '/' + i + ': the own big moment is not the turn');
-    else {
-      assert(kitSections.find(m => m.id === p.big.id)?.big, kind + '/' + i + ': ' + p.big.id + ' is no big kit section');
-      assert(p.patterns.sections.some(s => s.id === p.big.id && s.row === p.big.row && s.kit), kind + '/' + i + ': the big kit section is not among the dealt patterns');
+    // (2.5.5, deal-35: a page of five sections or more is dealt a built architecture; one that holds the screen is the
+    // page's one held stage, on the turn, and no scene or big kit section is dealt beside it. plan.json keeps the held
+    // stage as moment; big is the page's one big piece { id, row, how } and scenes holds a role for every row)
+    assert(p.moment && ['scene', 'kit', 'own', 'architecture'].includes(p.moment.kind), kind + '/' + i + ': no big moment dealt');
+    if (p.sections >= 5) assert.notEqual(p.architecture, 'classic-stack', kind + '/' + i + ': a page of ' + p.sections + ' sections on the classic stack');
+    assert.equal(p.moment.kind === 'architecture', !!architectures.find(a => a.id === p.architecture)?.holds, kind + '/' + i + ': the held architecture ' + p.architecture + ' and the big moment ' + JSON.stringify(p.moment) + ' disagree');
+    assert(p.big && sceneDeal.BIG_IDS.includes(p.big.id) && p.big.row && p.big.how, kind + '/' + i + ': no big piece { id, row, how }: ' + JSON.stringify(p.big));
+    assert(new RegExp('^  big          ' + p.big.id + ' on ', 'm').test(printed) && /^  scenes       /m.test(printed), kind + '/' + i + ': no big or scenes line');
+    {
+      const f = sceneDeal.sceneFacts(p.scenes, p.big);
+      assert(p.scenes.length === p.rhythm.sequence.length && p.scenes.some(s => s.id === p.big.row), kind + '/' + i + ': scenes ' + JSON.stringify(p.scenes) + ' big ' + p.big.row);
+      if (p.scenes.length >= 5) assert(f.subjects >= 3 && f.loud >= 2, kind + '/' + i + ': scenes ' + p.scenes.map(s => s.role + '/' + s.heading).join(' '));
+      assert(f.practical <= 2 && f.practicalEarly === 0 && f.twins === 0 && f.quiet <= 2, kind + '/' + i + ': scenes ' + p.scenes.map(s => s.role).join(' '));
     }
-    assert(new RegExp('^  big moment   ' + (p.big.kind === 'own' ? 'your own, on ' : 'the (scene|kit section) ' + p.big.id), 'm').test(printed), kind + '/' + i + ': no big moment line');
-    assert(new RegExp('^  big moment   .* · shows: ' + p.big.beat + '\\b', 'm').test(printed), kind + '/' + i + ': the big moment line does not say what it shows');
+    assert(stories.find(st => st.id === p.story).beats.some(b => b.id === p.moment.beat), kind + '/' + i + ': the big moment names no beat of ' + p.story + ': ' + JSON.stringify(p.moment));
+    if (p.moment.kind === 'architecture') { assert.equal(p.moment.id, p.architecture); assert(!p.scene, kind + '/' + i + ': a scene beside the held architecture'); assert.equal(p.moment.beat, p.turn.beat, kind + '/' + i + ': the held architecture is not on the turn'); assert(!p.patterns.sections.some(s => kitSections.find(m => m.id === s.id)?.big), kind + '/' + i + ': a big kit section beside the held architecture'); }
+    else if (p.scene) assert.deepEqual([p.moment.kind, p.moment.id], ['scene', p.scene]);
+    else if (p.moment.kind === 'own') assert.equal(p.moment.beat, p.turn.beat, kind + '/' + i + ': the own big moment is not the turn');
+    else {
+      assert(kitSections.find(m => m.id === p.moment.id)?.big, kind + '/' + i + ': ' + p.moment.id + ' is no big kit section');
+      assert(p.patterns.sections.some(s => s.id === p.moment.id && s.row === p.moment.row && s.kit), kind + '/' + i + ': the big kit section is not among the dealt patterns');
+    }
+    if (p.moment.kind === 'architecture') assert(new RegExp('^  big moment   the architecture ' + p.moment.id + ' ', 'm').test(printed) && /^  scene +none: the architecture/m.test(printed), kind + '/' + i + ': no big moment line for the held architecture');
+    else assert(new RegExp('^  big moment   ' + (p.moment.kind === 'own' ? 'your own, on ' : 'the (scene|kit section) ' + p.moment.id), 'm').test(printed), kind + '/' + i + ': no big moment line');
+    if (p.moment.kind !== 'architecture') assert(new RegExp('^  big moment   .* · shows: ' + p.moment.beat + '\\b', 'm').test(printed), kind + '/' + i + ': the big moment line does not say what it shows');
     // it stands in the middle: never the first content row of a longer page, never the close; a scene's row takes no
     // pattern and no move, and no big kit section stands beside a scene (r11 Moss, Fika, Kanto)
     const content = p.rhythm.sequence.map((f, j) => ({ id: 'section ' + (j + 1) + ' (' + f + ')', f })).filter((r, j) => j > 0 && r.f !== 'closing-action');
-    if (p.big.row) assert(!(content.length >= 3 && p.big.row === content[0].id) && !/closing-action/.test(p.big.row), kind + '/' + i + ': the big moment stands on ' + p.big.row);
-    if (p.big.kind === 'scene') {
+    if (p.moment.row) assert(!(content.length >= 3 && p.moment.row === content[0].id) && !/closing-action/.test(p.moment.row), kind + '/' + i + ': the big moment stands on ' + p.moment.row);
+    if (p.moment.kind === 'scene') {
       assert(!p.patterns.sections.some(s => kitSections.find(m => m.id === s.id)?.big), kind + '/' + i + ': a big kit section beside the scene');
-      if (p.big.row) assert(!p.patterns.sections.some(s => s.row === p.big.row) && !p.patterns.motion.some(m => String(m.on).startsWith(p.big.row + ' ') || m.on === p.big.row), kind + '/' + i + ': a pattern or move on the scene\'s row');
+      if (p.moment.row) assert(!p.patterns.sections.some(s => s.row === p.moment.row) && !p.patterns.motion.some(m => String(m.on).startsWith(p.moment.row + ' ') || m.on === p.moment.row), kind + '/' + i + ': a pattern or move on the scene\'s row');
     }
     // never two pinned stages side by side (the scene, a kit section that pins, a pattern whose motion pins, a pin move):
     // one plain section at least between them (r11 Haus Alma)
     {
       const ids = content.map(r => r.id), pins = new Set();
-      if (p.big.kind === 'scene' && p.big.row) pins.add(p.big.row);
+      if (p.moment.kind === 'scene' && p.moment.row) pins.add(p.moment.row);
       for (const s of p.patterns.sections) if (kitPins(kitSections.find(m => m.id === s.id)) || patternPins(libPatterns.get(s.id))) pins.add(s.row);
       for (const m of p.patterns.motion) if (PIN_MOVES.includes(m.kind)) { const r = ids.find(id => String(m.on) === id || String(m.on).startsWith(id + ' (')); if (r) pins.add(r); }
       const beside = ids.filter((id, j) => pins.has(id) && pins.has(ids[j + 1]));
@@ -152,7 +170,7 @@ for (const kind of kindsToRun) {
       if (pins.size) pinPages++;
     }
     assert(!/^  timing .*build every reveal and move/m.test(printed), kind + '/' + i + ': the timing line still cuts dealt moves down to a reveal');
-    counts.big = counts.big || {}; counts.big[p.big.kind] = (counts.big[p.big.kind] || 0) + 1;
+    counts.big = counts.big || {}; counts.big[p.moment.kind] = (counts.big[p.moment.kind] || 0) + 1;
     // every page enters and reveals (quiet pages too) and deals from the library: up to 6 section patterns on content
     // rows (4 when the page has four content rows), two hero blueprints, a text split reveal and two scroll moves or more
     // the entrance is dealt from the deck and printed as dealt (motion-fix item 1: 340 of 340 plans printed the stagger)
@@ -180,7 +198,7 @@ for (const kind of kindsToRun) {
     // took its favourite whenever one was offered)
     assert.equal(p.patterns.heroes.length, 0, kind + '/' + i + ': hero alternatives dealt ' + JSON.stringify(p.patterns.heroes));
     assert(!/^  hero option /m.test(printed) && (printed.match(/^  hero  +/gm) || []).length === 1, kind + '/' + i + ': the PLAN prints more than one hero to build');
-    assert(p.patterns.motion.length >= 3 && p.patterns.motion.length <= 4, kind + "/" + i + " moves " + JSON.stringify(p.patterns.motion) + " big " + JSON.stringify(p.big) + " rows " + p.rhythm.sequence);
+    assert(p.patterns.motion.length >= 3 && p.patterns.motion.length <= 4, kind + "/" + i + " moves " + JSON.stringify(p.patterns.motion) + " big " + JSON.stringify(p.moment) + " rows " + p.rhythm.sequence);
     assert.equal(p.patterns.motion[0].kind, 'text-split-reveal');
     for (const s of p.patterns.sections) assert(printed.includes(s.id + ' on ' + s.row + ': '), 'the PLAN does not print ' + s.id);
     for (const m of p.patterns.motion) assert(printed.includes(m.id + ' (' + m.kind + ') on '));
@@ -254,7 +272,7 @@ for (const kind of kindsToRun) {
     if (p.scene) {
       const s = load(path.join(root, 'assets/scenes', p.scene, 'meta.json'));
       // a type scene dealt where nothing fits the material carries the page's own claim as its words (motion-fix item 5)
-      if (p.big?.words) {
+      if (p.moment?.words) {
         assert(!(s.needs?.list || []).some(n => !/^(?:pictures:0|names:\d+)$/.test(n)), kind + '/' + i + ': ' + p.scene + ' took the claim as its words but needs material');
         checkNeeds(s, [...carry, 'words'], assets);
         assert(/carries the page's own main claim/.test(printed), kind + '/' + i + ': the scene line does not say the claim is its words');
@@ -356,15 +374,15 @@ if (!opt('kind') || opt('kind') === 'gaming') {
 if (kindsToRun.includes('product') || kindsToRun.includes('tech')) {
   // (story-motion: the scene follows the story's turn; where none shows it the turn is the builder's own held stage, so
   // the spread is counted over scenes and own turns, each own one by its story and beat)
-  const bigs = { scene: 0, kit: 0, own: 0, none: 0 }, ids = {};
+  const bigs = { scene: 0, kit: 0, own: 0, architecture: 0, none: 0 }, ids = {};
   for (const kind of ['product', 'tech']) for (let i = 0; i < 8; i++) {
     const dir = path.join(run, 'bare-' + kind + '-' + i);
     fs.mkdirSync(dir, { recursive: true });
     const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', kind, '--sections', String(6 + i % 3), '--seed', 'bare-' + kind + '-' + i], { cwd: dir, encoding: 'utf8', windowsHide: true, timeout: 60000 });
     assert.equal(r.status, 0, 'bare ' + kind + '/' + i + ': ' + (r.error || r.stderr));
     const p = load(path.join(dir, '.taste-skill/plan.json'));
-    bigs[p.big?.kind || 'none']++;
-    const key = p.big?.kind === 'scene' ? p.big.id : p.big?.kind === 'own' ? 'own ' + p.story + '/' + p.big.beat : null;
+    bigs[p.moment?.kind || 'none']++;
+    const key = p.moment?.kind === 'scene' ? p.moment.id : p.moment?.kind === 'own' ? 'own ' + p.story + '/' + p.moment.beat : p.moment?.kind === 'architecture' ? 'architecture ' + p.moment.id : null;
     if (key) ids[key] = (ids[key] || 0) + 1;
   }
   assert(bigs.kit <= 2 && bigs.none === 0, 'bare product and tech deals still fall back to the kit sections: ' + JSON.stringify(bigs));

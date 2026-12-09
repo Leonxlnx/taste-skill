@@ -22,12 +22,12 @@ brief and what is in hand, and seeded: two similar briefs can get different idea
 
 | Family | What it is | Dealt when | Made with |
 |---|---|---|---|
-| photo | the client's photograph full bleed, plain or treated (duotone, halftone, dither), or beside a felt surface (paper, limewash) | photographs are in hand, or the page carries stand-ins anyway | the photograph; `scripts/ground.mjs make <treatment> --src` |
-| ground | a ground of role picture: window, leaves, sky, topo, mark, terrazzo, metal; flow, bars, dots on tech pages | the brief names its material; never a surface alone, never a cut ground | `scripts/ground.mjs make <id>` (references/grounds.md) |
-| three | a Three.js piece: product-turn, terrain-flyover, exploded-assembly | only the subjects its index names; one a page; never beside photographs of the same subject (stand-ins count) | `assets/three/kit.js`, `scripts/three-poster.mjs` (references/three.md) |
+| photo | the client's photograph full bleed, plain or treated (duotone, halftone, dither), or beside a felt surface (paper, limewash) | photographs are in hand, or the page carries stand-ins anyway; a treatment or surface only when the brief names its words (grounds index) | the photograph; `scripts/ground.mjs make <treatment> --src` |
+| ground | a ground of role picture: window, leaves, sky, topo, mark, terrazzo, metal; flow, bars, dots on tech pages | the brief names its material (the shaders too: bars for speed, launches or deploys, flow for data or sound that moves, dots for counting or monitoring); never a surface alone, never a cut ground | `scripts/ground.mjs make <id>` (references/grounds.md) |
+| three | a Three.js piece: product-turn, terrain-flyover, exploded-assembly | a physical product or device without photographs of the client's own: always, first (the object modelled in code is hero and spine; library photographs then show use and setting only, never the same kind of goods, which would be a second, different product). Otherwise only the subjects its index names; one a page; never beside photographs of the same subject | `assets/three/kit.js`, `scripts/three-poster.mjs` (references/three.md) |
 | drawn | a drawn valley scene or a map (town, district); shore and street are not dealt as a hero (at full size they still read as stock) | the brief names the place; never on a page with photographs or supplied art | `tools/draw.mjs make scene|map` (references/drawing.md) |
-| type | the drawn wordmark at page width, or one page-wide word | the hero is type-led (one of the templates below); never on a physical product page (its hero shows the product) | `scripts/type.mjs wordmark`, `type.mjs make edge-word` (references/type-elements.md) |
-| screen | the product's own screen at full bleed (the grounds kit's `screen`) | software, and tech with a product UI; always when the dealt hero shows the product window | `scripts/ground.mjs make screen` (references/grounds.md) |
+| type | the drawn wordmark at page width, or one page-wide word | software, tech, a game, or a pure type brand (a type foundry, a lettering studio, a writer, a press): the name or the word is what they sell. Never on a place, product, service or portfolio page: its first screen shows the subject (the client's photographs, stand-ins, a made ground, the 3D piece or a drawing), and the wordmark sits over or beside that picture | `scripts/type.mjs wordmark`, `type.mjs make edge-word` (references/type-elements.md) |
+| screen | the product's own screen at full bleed (the grounds kit's `screen`) | always, before any other idea, for software and tech (not a device) with the product UI in hand (`--has ui`, a software page's default) or a hero row that shows a product view; another idea only when the brief says no screenshots, or with `--picture` | `scripts/ground.mjs make screen` (references/grounds.md) |
 
 ## One hero, one story
 
@@ -53,7 +53,8 @@ lines agree:
   without it (a physical product's hero shows the product, so its idea is a photograph or the 3D piece). A hero whose h1
   is the client's name is dealt only when the name fits its character limit.
 - A hero that shows the product's own window (the UI in hand) takes the screen idea; any other idea takes no window,
-  no peek and no product-window pair. The hero's pair follows the idea: none for a ground, a 3D piece or a scene.
+  no peek and no product-window pair. A section plan whose hero row shows a product view (a window, a screen, a view,
+  the dashboard, the transcript, the trace) on a software or tech page gets the screen and a window hero. The hero's pair follows the idea: none for a ground, a 3D piece or a scene.
 - A gradient, moving field or effect dealt for the hero gives way to the picture idea (the plan says so). A gradient
   dealt for the close stays, and the idea comes back in the middle instead.
 - The name is large once: on the hero when the hero template or the picture idea is the name, in the footer when the
@@ -92,6 +93,38 @@ page scale (`figure-unit`) or a statement across the width (`statement-text`), a
 spread. Everywhere else the headings keep one size. The element that carries the jump takes `data-scale-jump`
 (and the type kit's class: `tt-edge`, `tt-figure`, `tt-statement`): it is the one size jump the plan deals, so the
 gate's heading-scale leaves that one element alone.
+
+## The big piece and the scenes
+
+After `wordmark` the plan prints `big` and `scenes` (`scripts/scene-deal.mjs`; `plan.json` keeps `big: { id, row, how }`
+and `scenes: [{ id, role, heading }]`).
+
+- **One big piece a page, by brief.** Software: `screen` (the app's own view edge to edge, stepping through its
+  states). A product or a device: `product-turn` (the object modelled in code with the three kit; `exploded-assembly`
+  when the brief names its parts) as the hero's picture idea, held again by `pinned-chapter` or `snap-chapters` while
+  its qualities pass; `photo-bleed` when the brief names the client's own photographs of the goods. A place,
+  a service, a portfolio with photographs: `photo-bleed`. No photographs and no software: `scene-map` (a drawn map or
+  scene, never beside photographs); a pure type brand: `wordmark`. It stands in the hero when the hero's picture idea
+  is the same thing, otherwise pinned on the turn's row, inside the architecture's `data-ar-track` when that holds the
+  row. Mark it `data-big="<id>"`: it covers at least half of the first 1440x900 screen of its row.
+- **Every section is a scene with a role** (`data-scene`): `bleed`, `display`, `object`, `screen`, `split`, `quiet`,
+  `practical`. The deal holds: three scenes or more after the hero are bleed, object or screen (the big piece counts),
+  two practical scenes at most (forms, prices, FAQ, hours: the only place for boxed panels), no two neighbours with
+  the same role.
+- **Headings have roles too:** display (8 to 14vw, one line, the line is the visual), statement (4 to 6vw, two lines
+  at most), quiet (2 to 3vw). Two display or statement headings or more after the hero.
+
+## Full-bleed returns
+
+The idea comes back edge to edge once or twice (the plan's `returns:`). Build each return as one of these, which the
+gate reads as a picture at the edge, never as a boxed picture in a container:
+
+- a section whose direct child is the picture (`img`, `picture`, `video` or `canvas`) with class `layer`, absolute and
+  edge to edge (`comp-bleed` in sections-library.md), `data-scene="bleed"` on the section;
+- the photo band: a section with class `photo-band` (the kit's `sec-photo-band`), one photograph across the full width
+  with at most one short line over its quiet part;
+- `.edge-split > .edge-photo` or `.colour-half > .edge-photo`: the picture to the screen edge, words on the other half
+  (`data-scene="split"`).
 
 ## The wordmark
 

@@ -75,7 +75,7 @@ export function dealHeadingReveal({ rand, recent = [] }) {
 }
 export function headingLine(id) {
   const r = HEADING_REVEALS.find(r => r.id === id) || HEADING_REVEALS[0];
-  return 'data-heading-reveal="' + r.id + '" on <html>, as dealt: ' + r.sees + '. Write data-reveal="heading" on every section heading (the kit sections carry it) and the kit moves them this way; ' +
+  return 'data-heading-reveal="' + r.id + '" on <html>, as dealt: ' + r.sees + '. Write data-reveal="heading" on the headings of a third to half of the scenes, two at least: the statement and display headings, where a chapter turns (the scenes line). A caption-size heading beside a big picture and the practical scenes stand still, so the page does not move the same way in every section (the gate check motion-same); take the attribute off the heading of a kit section where it would be one too many. The kit moves them this way; ' +
     (r.id === 'lines' ? 'no other heading reveal on this page' : 'never data-reveal="lines" on a section heading of this page') + ' (references/motion.md, The floor)';
 }
 const htmlAttr = (page, name) => ((String(page).match(/<html\b[^>]*>/i) || [''])[0].match(new RegExp('\\b' + name + '="([^"]*)"')) || [])[1] || '';

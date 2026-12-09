@@ -6,7 +6,7 @@
     node scripts/picture-idea.mjs deal --page <kind> --brief "<words>" [--has photo,ui,art,logo] [--sections <n>]
                                        [--seed <n>] [--dark] [--accent "#hex"] [--photo-page] [--type-hero] [--hero-field] [--close-field]
                                        [--picture <id|family>] [--name "<client>"] [--face "<display family>"]
-                                       [--weight <w>] [--json]
+                                       [--weight <w>] [--physical] [--mapped-view] [--json]
 
   deal  One picture idea carries the hero and comes back in one or two full-bleed moments later on the page:
           photo   the client's own photograph, plain or treated by the grounds kit (photo, duotone, halftone, dither),
@@ -16,7 +16,11 @@
           three   a Three.js piece from the three kit, only for the kinds and briefs its index.json names, one a page
           drawn   a drawn scene or map from tools/draw.mjs; never on a page with photographs or supplied art
           type    a type-led poster: the drawn wordmark at page width, or a page-wide word
-          screen  the product's own screen at full bleed (software and tech with a product UI)
+          screen  the product's own screen at full bleed: dealt first for software, and tech that is no device, with the
+                  product UI in hand (--has ui, a software page's default) or a hero row that shows a product view
+                  (--mapped-view), unless the brief says no screen
+        Every cued idea is dealt only on its cue: a ground, a treatment and a 3D piece or drawing on the words of the brief
+        its index names (bars only for speed, launches or deploys; dots only for counting or monitoring).
         Every idea is scored by what the brief names and what is in hand, and the pick is random among the fitting ones
         by their weights, fixed by --seed: briefs that read alike can get different ideas, and the same seed gives
         the same one again. The machine's last one or two ideas stand behind the others (recent deals), and no idea
@@ -68,6 +72,27 @@ export function coolAccent(hexIn) {
 
 const TECHISH = new Set(['tech', 'software', 'gaming']);
 const PHOTO_TREAT = ['photo', 'duotone', 'halftone', 'dither'];
+// the dots ground's cue: a product that counts or monitors
+const DOTS_CUE = /\b(?:count|counts|counting|monitor|monitors|monitoring|metrics|uptime|events|signals|sensors?|telemetry|requests)\b/i;
+// a brief that says no screen: the one way a software page with its UI is dealt another picture than the screen
+const NO_SCREEN = /\b(?:no|without|never|not)\s+(?:show(?:ing)?\s+)?(?:the\s+|any\s+|a\s+)?(?:product\s+|app\s+)?(?:screenshots?|screens?|ui|interface|mock-?ups?|product shots?)\b/i;
+
+// the kinds whose page shows a subject (a place, a product, a service or its portfolio): never a hero without a picture
+const SUBJECT_KINDS = new Set(['place', 'product', 'service']);
+// a pure type brand: its letters or its words are what it sells, so the name or a word may be the whole first screen
+const TYPE_BRAND = /\b(?:type ?foundry|foundry|typefaces?|fonts?|lettering|letterpress|calligraph\w+|writer|author|poet|novelist|essayist|copywriter|copywriting|ghostwriter|translator|publisher|publishing house|small press|literary|newsletter|zine)\b/i;
+export const typeBrand = (brief) => TYPE_BRAND.test(String(brief || ''));
+
+/* the product's own screen is the picture (references/picture-idea.md, fix-33a): software, and tech that is no physical
+   device, with the product UI in hand (--has ui, a software page's default) or a hero row that shows a product view
+   (o.mappedView, start.mjs), unless the brief says no screen. r16 Fieldnote: a notes app dealt bars behind a word, its
+   mapped hero "the transcript window with tagged moments"; r16 Tracewell: a trace viewer dealt flow behind giant type */
+export function screenFirst(o = {}) {
+  const page = String(o.page || '');
+  if (!['software', 'tech'].includes(page) || page === 'tech' && o.physical) return false;
+  const assets = new Set(Array.isArray(o.has) ? o.has : String(o.has || '').split(',').map((s) => s.trim()).filter(Boolean));
+  return (assets.has('ui') || !!o.mappedView) && !NO_SCREEN.test(String(o.brief || ''));
+}
 // three pieces: the page kinds and the brief words each is dealt for (assets/three/index.json names the subjects)
 const THREE_FIT = {
   'product-turn': { kinds: ['product'], words: ['bottle', 'oil', 'olive oil', 'wine', 'gin', 'spirits', 'vinegar', 'can', 'soda', 'beer', 'lemonade', 'drink', 'drinks', 'jar', 'cream', 'balm', 'honey', 'jam', 'skincare', 'vase', 'vases', 'ceramic', 'ceramics', 'stoneware', 'pottery', 'glaze', 'glazed'], shape: (w) => (w.has('vase') || w.has('ceramic') || w.has('ceramics') || w.has('stoneware') || w.has('pottery') || w.has('glaze') || w.has('glazed') ? 'vase' : w.has('can') || w.has('soda') || w.has('beer') || w.has('lemonade') ? 'can' : w.has('jar') || w.has('cream') || w.has('balm') || w.has('honey') || w.has('jam') || w.has('skincare') ? 'jar' : 'bottle') },
@@ -105,7 +130,9 @@ export function pictureCandidates(o = {}) {
     for (const id of ['duotone', 'halftone', 'dither']) {
       const x = g(id); if (!x || !(x.kinds || []).includes(page) && !(page === 'gaming' && (x.kinds || []).includes('tech'))) continue;
       const hits = w.hits(x.words);
-      if (!hits.length && id !== 'duotone') continue;
+      // (every treatment only on its cue, duotone too: two tones hide the colours a fan is sold in and make food grey;
+      // r16 Brisa, a desk fan in three colours, was dealt a duotone hero with no word of the brief for it; fix-33a)
+      if (!hits.length) continue;
       out.push({ id: 'photo ' + id, family: 'photo', weight: 1 + Math.min(3, hits.length) * 0.8, why: 'the client\'s photograph in ' + id + (hits.length ? '; the brief names ' + hits.slice(0, 3).join(', ') : ''), ground: id, comp: (x.compositions || ['full-bleed'])[0] });
     }
     for (const id of ['paper', 'limewash']) {
@@ -126,9 +153,11 @@ export function pictureCandidates(o = {}) {
     if (x.palette === 'light' && dark) continue;                 // a light ground on a dark page would sit on a band: not a hero
     if (x.accent === 'cool' && !cool) continue;                  // flow in warm tones reads as smoke
     const hits = w.hits(x.words);
-    if (x.id === 'dots' && !/\b(?:count|counts|counting|monitor|monitors|monitoring|metrics|uptime|events|signals|sensors?|telemetry|requests)\b/i.test(brief)) continue;
+    if (x.id === 'dots' && !DOTS_CUE.test(brief)) continue;
     if (x.id === 'mark' && !hits.length && !assets.has('logo') && !/\b(?:brand|label|studio|house|press|edition)\b/i.test(brief)) continue;
-    if (!hits.length && !(x.family === 'shader' && TECHISH.has(page)) && x.id !== 'mark') continue;   // a ground needs the brief to speak for it
+    // a ground needs the brief to speak for it: its dealt-when words, the shaders too (bars only for speed, launches or
+    // deploys, flow only for data or sound that moves; r16 Fieldnote, a notes app, was dealt bars on no word; fix-33a)
+    if (!hits.length && x.id !== 'mark' && x.id !== 'dots') continue;
     if (photoPage && x.id === 'mark') continue;                    // its shape is a drawn svg: never beside photographs (picture-mix)
     if (photoPage && x.family !== 'shader') { if (hits.length < 2) continue; }   // photographs win unless the brief names the material twice
     const weight = (x.family === 'shader' ? 1.4 : 1) + Math.min(3, hits.length) * 0.9 + (x.weight === 3 ? 0.4 : 0);
@@ -138,7 +167,17 @@ export function pictureCandidates(o = {}) {
   // three: one piece a page, only where its index.json names the subject, never beside photographs of the same subject
   if (!fieldHero) for (const p of pieces) {
     const fit = THREE_FIT[p.id]; if (!fit || !fit.kinds.includes(page)) continue;
-    const hits = w.hits(fit.words); if (!hits.length) continue;
+    const hits = w.hits(fit.words);
+    // (a physical product without photographs of the client's own opens on the object itself, modelled in code: the
+    // 3D piece is hero and spine, and stand-in photographs show only use and setting, never the same kind of goods,
+    // which would be a second, different product; o.objectFirst from start.mjs, deal-35 a)
+    if (o.objectFirst && p.id !== 'terrain-flyover') {
+      const parts = /\b(?:inside|modular|repairable|comes apart|exploded|take[ns]? apart)\b/i.test(brief);
+      if ((p.id === 'exploded-assembly') !== parts) continue;
+      out.push({ id: 'three ' + p.id, family: 'three', weight: 3, why: 'a physical product without photographs of the client\'s own: the object itself, modelled in code' + (hits.length ? ' (the brief names ' + hits.slice(0, 3).join(', ') + ')' : ''), piece: p.id, shape: hits.length ? fit.shape(w) : '', own: !hits.length });
+      continue;
+    }
+    if (!hits.length) continue;
     if (photoPage && p.id !== 'terrain-flyover') continue;
     if (p.id === 'terrain-flyover' && INDOOR.test(brief) && !WALKED.test(w.text)) continue;
     if (p.id === 'exploded-assembly' && hits.length < 2 && !/\b(?:inside|parts|repair\w*|modular)\b/i.test(brief)) continue;
@@ -155,11 +194,16 @@ export function pictureCandidates(o = {}) {
   // type: the drawn wordmark or a page-wide word, for a type-led hero (a hero with a picture slot keeps a picture)
   // (typeW: a lower weight with photographs in hand was tried and dropped: the share cap, capShares, spreads the weight
   // back over a pool of four, and the restaurant pool then gave the photograph 15 of 40; fix-32a)
+  // (a place, product, service or portfolio shows its subject: no type idea opens it, with photographs in hand or
+  // stand-ins to find; the wordmark then sits over or beside the picture (the plan's wordmark line). A pure type brand
+  // (a type foundry, a writer, a press) keeps the type ideas, and so does a page no photograph can open. r16 Kalkwand,
+  // a bouldering hall whose brief says "see the walls", was dealt the name alone on a title page; fix-33a item 7)
   const serious = SERIOUS.test(brief), typeW = 1;
-  if (!o.slotHero) out.push({ id: 'type wordmark', family: 'type', weight: typeW * (['service', 'place', 'product'].includes(page) ? 1.6 : page === 'gaming' ? 1 : 1.2), why: 'the client\'s name, drawn, at page width: one graphic thing no font gives' });
-  if (!o.slotHero && !serious && ['place', 'product', 'service'].includes(page)) out.push({ id: 'type page-word', family: 'type', weight: typeW, why: 'one word of the offer across the whole width, the picture of a type-led page' });
-  // screen: the product's own UI at full bleed
-  if (['software', 'tech'].includes(page) && (ui || page === 'software')) out.push({ id: 'screen', family: 'screen', weight: ui ? 2.4 : 1.6, why: 'the product\'s own screen at full bleed (the grounds kit\'s screen) is the software page\'s picture' });
+  const typeOk = !SUBJECT_KINDS.has(page) || typeBrand(brief) || !!o.noPhotoHero;
+  if (typeOk && !o.slotHero) out.push({ id: 'type wordmark', family: 'type', weight: typeW * (['service', 'place', 'product'].includes(page) ? 1.6 : page === 'gaming' ? 1 : 1.2), why: 'the client\'s name, drawn, at page width: one graphic thing no font gives' });
+  if (typeOk && !o.slotHero && !serious && ['place', 'product', 'service'].includes(page)) out.push({ id: 'type page-word', family: 'type', weight: typeW, why: 'one word of the offer across the whole width, the picture of a type-led page' });
+  // screen: the product's own UI at full bleed (dealt first where screenFirst holds: dealPicture)
+  if (['software', 'tech'].includes(page) && (ui || page === 'software' || o.mappedView)) out.push({ id: 'screen', family: 'screen', weight: ui ? 2.4 : 1.6, why: screenFirst(o) ? 'the product\'s own screen at full bleed (the grounds kit\'s screen): a ' + page + ' page with its product UI shows that UI first' : 'the product\'s own screen at full bleed (the grounds kit\'s screen) is the software page\'s picture' });
   // gaming: the game's own drawn world stays the illustrate subskill's (supplied art first)
   if (page === 'gaming') out.push({ id: art ? 'art' : 'drawn world', family: art ? 'photo' : 'drawn', weight: 3, why: art ? 'the supplied game art carries the page' : 'the game\'s own world, drawn (subskills/illustrate)' });
   // a scene dealt as the hero is the hero's picture: nothing else is dealt there
@@ -224,7 +268,9 @@ export function dealPicture(o = {}) {
   if (o.force && !forced && o.softForce) return dealPicture({ ...o, force: null, softForce: false });
   if (o.force && !forced) throw new Error('--picture needs one of ' + cands.map((c) => c.id).join(', '));
   const ws = capShares(recentBehind(cands.map((c) => c.weight), cands.map((c) => c.id), o.recent));
-  let pick = forced;
+  // (software, and tech with its product UI: the screen, never a ground or a word in its place; the rest of the pool
+  // stays on the also-fit line. A hero that carries no screen (one given by name) takes what it carries)
+  let pick = forced || (screenFirst(o) && cands.find((c) => c.id === 'screen')) || (o.objectFirst && cands.find((c) => c.family === 'three' && c.piece !== 'terrain-flyover')) || null;
   if (!pick) {
     const total = ws.reduce((s, w) => s + w, 0);
     let t = rng((o.seed ?? 1) + ':picture')() * total;
@@ -240,7 +286,7 @@ export function dealPicture(o = {}) {
   const once = pick.id === 'type wordmark' ? ['the close'] : pick.family === 'type' ? ['a full-bleed band in the middle third'] : ['scene', 'effect'].includes(pick.family) ? [] : returns;
   const back = o.closeField ? [...new Set(once.map((x) => (x === 'the close' ? 'a full-bleed band in the middle third' : x)))] : once;
   // (quietForce: a kept plan's own idea, printed as it was dealt)
-  return { pick, why: forced && !o.quietForce ? 'chosen with --picture' : 'dealt among ' + cands.length + ' that fit (' + famW.map((x) => x.f).join(', ') + ')', pool: cands.map((c) => ({ id: c.id, family: c.family, weight: +c.weight.toFixed(2) })), returns: back, small: !!(n && n <= 5) };
+  return { pick, why: forced && !o.quietForce ? 'chosen with --picture' : !forced && pick.id === 'screen' && screenFirst(o) ? 'the product UI is in hand: the screen first' : !forced && o.objectFirst && pick.family === 'three' ? 'no photographs of the client\'s own: the object in 3D first' : 'dealt among ' + cands.length + ' that fit (' + famW.map((x) => x.f).join(', ') + ')', pool: cands.map((c) => ({ id: c.id, family: c.family, weight: +c.weight.toFixed(2) })), returns: back, small: !!(n && n <= 5) };
 }
 
 // the brief as a command argument: no quotes, cut at a word within 80 characters
@@ -259,7 +305,7 @@ function make(p, o = {}) {
       if (p.ground === 'mark') return { make: 'node <skill>/tools/draw.mjs make mark --preset crop --from index.html --out assets/mark-crop.svg (the shape; --mark-path for the client\'s own mark), placed by the grounds kit: node <skill>/scripts/ground.mjs make mark --out assets/ground (one big crop, never the repeated field)', back: 'the same mark crop on the close' };
       return { make: 'node <skill>/scripts/ground.mjs make ' + p.ground + ' --out assets/ground, on the hero as <section class="ground" data-ground="' + p.ground + '"> (composition ' + p.comp + '; references/grounds.md)', back: 'the same ground on one band or the close (data-ground on that section)' };
     case 'three':
-      return { make: '<div data-three="' + p.piece + '"' + (p.shape ? ' data-three-opts=\'{"shape":"' + p.shape + '"}\'' : '') + '> with assets/three/kit.js and kit.css, its poster from node <skill>/scripts/three-poster.mjs (references/three.md; about 690 KB more script, lazy, paused off screen, the poster under reduced motion)', back: 'the piece\'s poster or a second view at full width (one live piece a page)' };
+      return { make: (p.own ? 'model the client\'s object in code on this piece (its own lathe, tube and extrude profile, the piece\'s light and materials; references/three.md): ' : '') + '<div data-three="' + p.piece + '"' + (p.shape ? ' data-three-opts=\'{"shape":"' + p.shape + '"}\'' : '') + '> with assets/three/kit.js and kit.css, its poster from node <skill>/scripts/three-poster.mjs (references/three.md; about 690 KB more script, lazy, paused off screen, the poster under reduced motion)', back: 'the piece\'s poster or a second view at full width (one live piece a page)' };
     case 'drawn':
       if (p.id === 'drawn world') return { make: 'the game\'s own world, drawn edge to edge (subskills/illustrate)', back: 'another place of the same world full bleed' };
       return { make: 'node <skill>/tools/draw.mjs make ' + p.draw.kind + ' --preset ' + p.draw.preset + ' --from index.html --ratio wide --out assets/' + p.draw.preset + '.svg (references/drawing.md; the headline over its calm sky)', back: 'a second crop of the same drawing (--ratio tall on a phone), or the ' + (p.draw.kind === 'map' ? 'scene of the place' : 'map of the place') + ' in the same hand' };
@@ -281,7 +327,9 @@ export function pictureLines(deal, o = {}) {
   out.push(p.id + ': ' + p.why + '. ' + (p.family === 'type' ? 'It is the hero: ' + (p.id === 'type page-word' ? 'the word' : 'the name') + ' at the full column width on a plain ground of the palette, no window, picture or gradient beside it'
     : p.family === 'screen' ? 'The hero’s picture is the product screen at full width under a short headline, on a plain band: no gradient or effect behind it'
     : 'It fills the hero’s picture slot, or its whole ground behind a type-led hero; no gradient, effect or window beside it; the words sit where it is quiet'));
-  if (deal.returns.length && m.back) out.push('returns: ' + deal.returns.join(' and ') + ': ' + m.back + (deal.small ? ' (a page of five sections or fewer keeps this one moment)' : '; the sections between stay flat and small'));
+  // (the structures the gate reads as a picture at the edge: r16 Osteria built a return three checks failed, and took it out)
+  const built = ['photo', 'drawn', 'screen', 'three', 'ground'].includes(p.family) ? '. Build each return as one of: the photo band (section class photo-band, the kit section sec-photo-band); comp-bleed (the picture a direct child of the section with class layer, edge to edge, data-scene="bleed"); edge-split or colour-half (.edge-split > .edge-photo, .colour-half > .edge-photo, data-scene="split"). Never a picture boxed in the container (references/picture-idea.md, Full-bleed returns)' : '';
+  if (deal.returns.length && m.back) out.push('returns: ' + deal.returns.join(' and ') + ': ' + m.back + (deal.small ? ' (a page of five sections or fewer keeps this one moment)' : '; the scenes between follow the scenes line') + built);
   out.push('make: ' + m.make);
   const rest = deal.pool.filter((x) => x.id !== p.id).map((x) => x.id);
   if (rest.length) out.push('also fit: ' + rest.slice(0, 4).join(', ') + ' (another one only with a reason on plan line 3)');
@@ -362,7 +410,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const argv = process.argv.slice(2), cmd = argv[0];
   const opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : (argv[i + 1] !== undefined && !argv[i + 1].startsWith('--') ? argv[i + 1] : true); };
   if (cmd !== 'deal') { console.error('usage: node scripts/picture-idea.mjs deal --page <kind> --brief "<words>" [--has photo,ui] [--sections n] [--seed n] [--dark] [--accent #hex] [--json]'); process.exit(2); }
-  const o = { page: opt('page', 'product'), brief: opt('brief', ''), has: opt('has', ''), sections: opt('sections', 7), seed: opt('seed', 1), dark: !!opt('dark'), accent: opt('accent') === true ? undefined : opt('accent'), force: typeof opt('picture') === 'string' ? opt('picture') : null, photoPage: !!opt('photo-page'), typeHero: !!opt('type-hero'), heroField: !!opt('hero-field'), closeField: !!opt('close-field'), name: opt('name'), face: opt('face'), weight: opt('weight') };
+  const o = { page: opt('page', 'product'), brief: opt('brief', ''), has: opt('has', ''), sections: opt('sections', 7), seed: opt('seed', 1), dark: !!opt('dark'), accent: opt('accent') === true ? undefined : opt('accent'), force: typeof opt('picture') === 'string' ? opt('picture') : null, photoPage: !!opt('photo-page'), typeHero: !!opt('type-hero'), heroField: !!opt('hero-field'), closeField: !!opt('close-field'), name: opt('name'), face: opt('face'), weight: opt('weight'), physical: !!opt('physical'), mappedView: !!opt('mapped-view') };
   const deal = dealPicture(o);
   const budget = wordBudget(o.sections, { held: !!opt('held') });
   const scale = dealScale({ ...o, picture: deal });

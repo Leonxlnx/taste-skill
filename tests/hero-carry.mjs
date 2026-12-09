@@ -87,11 +87,14 @@ try {
       if (hc.NAME_H1.includes(p.hero) && (['nav-corners', 'nav-corner-stack'].includes(p.nav) || p.mark === 'wordmark')) why('a name hero with the nav ' + p.nav + ' and mark ' + p.mark);
       if (/^  scale /m.test(out) && !/data-scale-jump/.test(out)) why('the scale line names no data-scale-jump');
       // (item 2) stand-ins on a product page count as photographs: no 3D product or drawing beside them
-      if (c.k === 'ceramics' && /^(three|drawn) /.test(p.picture.id)) why('a 3D or drawn idea beside stand-in photographs');
+      // (deal-35 a: a product without photographs of the client's own opens on the object in 3D; stand-ins of the same
+      // kind of goods are then off the page, the photos line says so; never a drawing beside photographs)
+      if (c.k === 'ceramics' && /^drawn /.test(p.picture.id)) why('a drawn idea beside stand-in photographs');
+      if (c.k === 'ceramics' && /^three /.test(p.picture.id) && !/^  photos +left out: .*the brief names no photographs of the client.s own, so the product itself is modelled in code/m.test(out)) why('a 3D idea beside stand-in photographs of the same goods (no photos line that takes them off the page)');
       if ((out.match(/^  picture /mg) || []).length !== 1) why('the picture line is printed ' + (out.match(/^  picture /mg) || []).length + ' times');
       // one held stage a page: a held architecture is the big moment, no scene beside it
       const held = !/^  architecture (classic-stack|index-first|long-read):/m.test(out);
-      if (held && (p.scene || p.big?.kind !== 'architecture' || !/^  scene +none: the architecture/m.test(out))) why('a held architecture ' + p.architecture + ' beside a scene or another big moment (' + p.scene + ', ' + p.big?.kind + ')');
+      if (held && (p.scene || p.moment?.kind !== 'architecture' || !/^  scene +none: the architecture/m.test(out))) why('a held architecture ' + p.architecture + ' beside a scene or another big moment (' + p.scene + ', ' + p.moment?.kind + ')');
       if (p.architecture === 'zoom-through') why('zoom-through without the client\'s own wide photograph');
       if (p.close === 'close-type' && p.gradient?.slot === 'close') why('a gradient on close-type');
       if (/^  scene .* as the hero/m.test(out)) why('a scene as the hero beside the picture idea');

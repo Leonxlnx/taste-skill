@@ -74,18 +74,18 @@ const { dealBig, MOVE_ATTRS } = await lib('library.mjs');
   const dir = path.join(TMP, 'plan'); fs.mkdirSync(dir, { recursive: true });
   const plan = (...args) => { const r = spawnSync(process.execPath, [path.join(SKILL, 'scripts/start.mjs'), 'plan', '--no-recent', ...args], { cwd: dir, encoding: 'utf8', windowsHide: true, timeout: 120000 }); assert.equal(r.status, 0, r.stderr); return { out: r.stdout, p: JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill/plan.json'), 'utf8')) }; };
   // (a second print in the same folder keeps the deal, the big moment with it)
-  const twice = (...args) => { const a = plan(...args), b = plan(...args); assert.deepEqual(b.p.big, a.p.big, 'a second print dealt another big moment'); return a; };
+  const twice = (...args) => { const a = plan(...args), b = plan(...args); assert.deepEqual(b.p.moment, a.p.moment, 'a second print dealt another big moment'); return a; };
   const bare = twice('--page', 'gaming', '--has', '', '--carry', '', '--sections', '6', '--seed', 'bare');
   // a page with no material is dealt a type scene on its own claim (motion-fix item 5); the kit section that holds its
   // stage comes only where not even a type scene fits (dealBig, above)
-  assert.deepEqual([bare.p.big.kind, bare.p.big.id, bare.p.big.words], ['scene', bare.p.scene, 'claim'], 'a page with no material: ' + JSON.stringify(bare.p.big));
+  assert.deepEqual([bare.p.moment.kind, bare.p.moment.id, bare.p.moment.words], ['scene', bare.p.scene, 'claim'], 'a page with no material: ' + JSON.stringify(bare.p.moment));
   assert.match(bare.out, /^  big moment   the scene /m);
   assert.match(bare.out, /carries the page's own main claim/);
   const quiet = twice('--page', 'place', '--has', 'photo', '--carry', 'words,photos', '--sections', '6', '--seed', 'quiet-place');
   assert.equal(quiet.p.temper, 'quiet');
-  assert.deepEqual([quiet.p.big.kind, quiet.p.big.id], ['scene', quiet.p.scene], 'a quiet place page is dealt a scene');
+  assert.deepEqual([quiet.p.moment.kind, quiet.p.moment.id], ['scene', quiet.p.scene], 'a quiet place page is dealt a scene');
   assert.match(quiet.out, /^  big moment   the scene /m);
-  if (quiet.p.big.fetch) assert.match(quiet.out, new RegExp('Fetch ' + quiet.p.big.fetch + ' photographs for this scene'));
+  if (quiet.p.moment.fetch) assert.match(quiet.out, new RegExp('Fetch ' + quiet.p.moment.fetch + ' photographs for this scene'));
   for (const { out } of [bare, quiet]) {
     const lines = out.split('\n');
     for (const [i, l] of lines.entries()) if (/^  move \d/.test(l)) { const kind = (l.match(/\(([\w-]+)\) on /) || [])[1]; assert.ok(!MOVE_ATTRS[kind] || /^\s+build: .*data-(scroll|reveal)=/.test(lines[i + 1]), 'no build line under: ' + l); }

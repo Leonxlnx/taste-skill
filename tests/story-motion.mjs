@@ -78,21 +78,27 @@ try {
       ['--page', 'software', '--trade', 'saas', '--sections', '7', '--has', 'ui,plans:1', '--carry', 'steps', '--action', 'trial', '--seed', seed]);
     assert.equal(p.story, 'work-path', 'the notes\' Shape is the story');
     assert.deepEqual([p.turn.row, p.turn.kinds[0], p.turn.from], ['#waitlist', 'change', 'copy.md']);
-    assert.equal(p.big.row, '#waitlist', 'the big moment stands on the turn\'s row: ' + JSON.stringify(p.big));
-    assert.equal(p.big.beat, 'next-step');
-    assert.equal(p.big.shows, 'change');
-    if (p.big.kind === 'scene') assert.equal(showsOf(scenes.find(s => s.id === p.big.id))[0], 'change', p.big.id);
+    assert.equal(p.moment.row, '#waitlist', 'the big moment stands on the turn\'s row: ' + JSON.stringify(p.moment));
+    assert.equal(p.moment.beat, 'next-step');
+    assert.equal(p.moment.shows, 'change');
+    if (p.moment.kind === 'scene') assert.equal(showsOf(scenes.find(s => s.id === p.moment.id))[0], 'change', p.moment.id);
     assert.match(out, /\n {2}turn {9}next-step on #waitlist, shows a change/);
     assert.match(out, /\n {2}entrance .* · shows: central-view/);
-    assert.match(out, /\n {2}big moment .* · shows: next-step \(a change\)/);
-    assert.match(out, /It stands off the turn \(#waitlist\)/, 'a signature off the turn is named');
+    // (2.5.5: a held architecture is the one held stage, on the turn; a signature off it is told to become it or stay small)
+    if (p.moment.kind === 'architecture') {
+      assert.match(out, /big moment +the architecture [\w-]+ \(the architecture line above\), showing the turn on #waitlist/);
+      assert.match(out, /is the page's one held stage: make this signature that experience \([^)]*on #waitlist\), or keep the signature small/, 'a signature off the held stage is named');
+    } else {
+      assert.match(out, /\n {2}big moment .* · shows: next-step \(a change\)/);
+      assert.match(out, /It stands off the turn \(#waitlist\)/, 'a signature off the turn is named');
+    }
     for (const l of out.split('\n').filter(x => /^ {2}move \d/.test(x))) assert.match(l, /· shows: [\w-]+/, 'every move says what it shows: ' + l);
   }
   // the signature on the turn: the scene stands there (one job), and the shape's own turn without a Turn line
   {
     const { p } = plan('seam-sig', seam, notes('work-path', '#waitlist, where the cancelled slot is refilled', '#waitlist | the cancelled slot fills from the waitlist | the scene'),
       ['--page', 'software', '--trade', 'saas', '--sections', '7', '--has', 'ui,plans:1', '--carry', 'steps', '--action', 'trial', '--seed', 'p4']);
-    assert.equal(p.big.row, '#waitlist', 'the signature on the turn keeps the scene on it');
+    assert.equal(p.moment.row, '#waitlist', 'the signature on the turn keeps the scene on it');
     assert.deepEqual(p.turn.kinds.slice(0, 2), ['change', 'steps'], 'no kind in the Turn line: the shape\'s kinds');
   }
   ok('start.mjs plan: the notes\' shape and turn, the big moment on the turn\'s row, shows: on the entrance, moves and big moment');

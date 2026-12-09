@@ -93,7 +93,7 @@ The library's most used moves, each as one attribute at a range a visitor sees. 
 
 | Dealt move (library kind) | Attribute | Range | Phone | Reduced motion, no script, a still |
 |---|---|---|---|---|
-| text split reveal | `data-reveal="heading"` on every section heading; `words`, `chars`, `blur` or `data-scroll="words"` on one statement | the page's dealt heading reveal | the same | the heading in place |
+| text split reveal | `data-reveal="heading"` on the statement and display headings (a third to half of the scenes, two at least; caption-size headings and practical scenes stand still); `words`, `chars`, `blur` or `data-scroll="words"` on one statement | the page's dealt heading reveal | the same | the heading in place |
 | display line scrub (text split, scroll scrub) | `data-scroll="line"` with `[data-line]` rows | 14vw of travel a row, opposite ways | the same | the rows in place, unmoved |
 | split headline gap (scroll scrub) | `data-scroll="gap"` with two `[data-gap]` and one frame | the halves part by 30vw, the picture grows from .4 | word, picture, word, one under the other, still | word, picture, word in a row |
 | media scale | `data-scroll="grow" data-from="deep"` | scale .4 to 1 | the same | full size |

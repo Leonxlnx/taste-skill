@@ -548,7 +548,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
     '#work | beat stage | what do they do | the services one at a time | ground page | family photo-gallery | width wide | shows a cut, a fade, a shave and the chairs | stand-in',
     '#shop | beat stage | how late can I come | the room edge to edge | ground page | family editorial-statement | width bleed | shows the room with its chairs | stand-in',
     '#book | beat close | can I get an afternoon chair | the booking form | ground page | family closing-action | width content | shows nothing | brief'].join('\n') + '\n');
-  let scenes = 0;
+  let scenes = 0, held = 0;
   for (let i = 0; i < 8; i++) {
     const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--section-plan', '.taste-skill/sections.txt', '--page', 'place', '--trade', 'barbershop', '--sections', '5', '--has', 'photo', '--carry', 'words,list,photos',
       '--action', 'booking', '--booking', 'table', '--last-section', 'form', '--seed', 'kanto-' + i, '--no-recent', '--no-record', '--redeal', '--brief', 'Kanto, our barbershop in Leipzig-Plagwitz. Four chairs. People should see our work and book a chair online.'], { cwd: shop, encoding: 'utf8', windowsHide: true, timeout: 60000 });
@@ -557,17 +557,27 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
     const printed = r.stdout.slice(r.stdout.indexOf('==== PLAN'));
     assert.ok(!p.patterns.sections.some((s) => multi.includes(s.id)), i + ': a section of several shops for one barbershop: ' + JSON.stringify(p.patterns.sections));
     assert.ok(!p.patterns.sections.some((s) => s.row === '#book' && s.form === 'close-cta'), i + ': a close-cta pattern on the booking form that closes the page');
-    if (p.big?.kind === 'scene' && p.big.row) {
+    if (p.moment?.kind === 'scene' && p.moment.row) {
       scenes++;
-      const meta = JSON.parse(fs.readFileSync(path.join(root, 'assets/scenes', p.big.id, 'meta.json'), 'utf8'));
-      assert.ok(!(meta.avoidRows || []).length || p.big.row !== '#work', i + ': ' + p.big.id + ' was put on #work against its notes');
-      assert.notEqual(p.big.row, '#day', i + ': the scene stands right after the hero');
-      assert.ok(!p.patterns.sections.some((s) => s.row === p.big.row) && !p.patterns.motion.some((m) => String(m.on).startsWith(p.big.row)), i + ': a pattern or move on the scene\'s row ' + p.big.row);
+      const meta = JSON.parse(fs.readFileSync(path.join(root, 'assets/scenes', p.moment.id, 'meta.json'), 'utf8'));
+      assert.ok(!(meta.avoidRows || []).length || p.moment.row !== '#work', i + ': ' + p.moment.id + ' was put on #work against its notes');
+      assert.notEqual(p.moment.row, '#day', i + ': the scene stands right after the hero');
+      assert.ok(!p.patterns.sections.some((s) => s.row === p.moment.row) && !p.patterns.motion.some((m) => String(m.on).startsWith(p.moment.row)), i + ': a pattern or move on the scene\'s row ' + p.moment.row);
       assert.ok(!p.patterns.sections.some((s) => kitManifest.find((m) => m.id === s.id)?.big), i + ': a big kit section beside the scene');
-      assert.ok(new RegExp('^  scene +' + p.big.id + ' on ' + p.big.row, 'm').test(printed) && new RegExp('^  big moment +the scene ' + p.big.id + ' on ' + p.big.row, 'm').test(printed), i + ': the PLAN does not name the scene\'s row');
-    } else if (p.big?.kind === 'kit') assert.notEqual(p.big.row, '#day', i + ': the big kit section stands right after the hero');
+      assert.ok(new RegExp('^  scene +' + p.moment.id + ' on ' + p.moment.row, 'm').test(printed) && new RegExp('^  big moment +the scene ' + p.moment.id + ' on ' + p.moment.row, 'm').test(printed), i + ': the PLAN does not name the scene\'s row');
+    } else if (p.moment?.kind === 'kit') assert.notEqual(p.moment.row, '#day', i + ': the big kit section stands right after the hero');
+    // (2.5.5: a page of five sections is dealt a built architecture; one that holds the screen is the held stage in the
+    // scene's place: on a middle row too, never the close, no scene or big kit section beside it, named in the PLAN)
+    else if (p.moment?.kind === 'architecture') {
+      held++;
+      assert.equal(p.moment.id, p.architecture, i + ': the held stage is not the dealt architecture');
+      assert.ok(!p.scene && !p.patterns.sections.some((s) => kitManifest.find((m) => m.id === s.id)?.big), i + ': a scene or a big kit section beside the held architecture');
+      assert.notEqual(p.moment.row, '#book', i + ': the held architecture stands on the close');
+      assert.ok(new RegExp('^  big moment +the architecture ' + p.moment.id + ' ', 'm').test(printed) && /^  scene +none: the architecture/m.test(printed), i + ': the PLAN does not name the held architecture');
+    }
+    assert.notEqual(p.architecture, 'classic-stack', i + ': a page of five sections on the classic stack');
   }
-  assert.ok(scenes >= 3, 'scenes with a row: ' + scenes + ' of 8');
+  assert.ok(scenes + held >= 6, 'a scene or a held architecture with a row: ' + scenes + ' + ' + held + ' of 8');
   fs.rmSync(shop, { recursive: true, force: true });
   ok(`the big moment stands in the middle (never right after the hero of a longer page, never the close, never a row its scene's notes exclude: the relay stays off #work), its row takes no pattern or move, no big kit section beside a scene; several-shop sections only for several shops (${two} of 30 with two); an own-form close takes no close-cta pattern`);
 }
@@ -730,7 +740,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   const kept = planR('repeat-0');
   assert.ok(!/^  earlier /m.test(kept.out), 'a kept deal names an earlier plan');
   assert.equal(kept.p.signature, sig, 'plan.json does not record the signature copy.md holds');
-  let prev = kept.p; const heroes = [prev.hero], bigs = [prev.big?.id];
+  let prev = kept.p; const heroes = [prev.hero], bigs = [prev.moment?.id];
   // a new build armed after the earlier plan (gate.mjs --start writes build.json with its start): the earlier plan is
   // another page's
   const armNew = () => fs.writeFileSync(path.join(rd, '.taste-skill/build.json'), JSON.stringify({ page: 'index.html', start: new Date().toISOString(), by: 'gate.mjs --start' }));
@@ -741,12 +751,12 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
     const { out, p } = planR('repeat-' + i, '--redeal');
     const line = out.match(/^  earlier +(.*)$/m)?.[1] || '';
     assert.ok(line.includes('hero ' + prev.hero), 'the earlier line does not name the earlier hero ' + prev.hero + ': ' + line);
-    assert.ok(line.includes('big moment ' + (prev.big?.id || 'none')), 'the earlier line does not name the earlier big moment: ' + line);
+    assert.ok(line.includes('big moment ' + (prev.moment?.id || 'none')), 'the earlier line does not name the earlier big moment: ' + line);
     assert.ok(line.includes('"' + sig), 'the earlier line does not name the earlier signature: ' + line);
     assert.notEqual(p.hero, prev.hero, 'repeat ' + i + ': the earlier hero ' + prev.hero + ' dealt again');
-    assert.notEqual(p.big?.id, prev.big?.id, 'repeat ' + i + ': the earlier big moment ' + prev.big?.id + ' dealt again');
+    assert.notEqual(p.moment?.id, prev.moment?.id, 'repeat ' + i + ': the earlier big moment ' + prev.moment?.id + ' dealt again');
     assert.match(out, /^  signature +copy\.md still holds the earlier plan's signature/m, 'repeat ' + i + ': the plan does not ask for a new signature');
-    heroes.push(p.hero); bigs.push(p.big?.id); prev = p;
+    heroes.push(p.hero); bigs.push(p.moment?.id); prev = p;
   }
   // a new signature in copy.md is taken as this page's
   fs.writeFileSync(path.join(rd, '.taste-skill/copy.md'), 'Signature: #price | one price set large beside the button that buys it\n');
@@ -844,7 +854,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
 {
   const cnt = fs.mkdtempSync(path.join(temp, 'count-'));
   const plan = (...extra) => { const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'place', '--trade', 'bakery', '--has', 'photo', '--carry', 'photos,list', '--history', '.taste-skill/history.json', ...extra], { cwd: cnt, encoding: 'utf8', windowsHide: true, timeout: 60000 }); assert.equal(r.status, 0, r.stderr); return { out: r.stdout, p: JSON.parse(fs.readFileSync(path.join(cnt, '.taste-skill/plan.json'), 'utf8')) }; };
-  const frame = (p) => [p.seed, p.palette, p.type, p.hero, p.close, p.nav, p.big?.id, p.patterns.sections.map((s) => s.id).join(',')].join(' | ');
+  const frame = (p) => [p.seed, p.palette, p.type, p.hero, p.close, p.nav, p.moment?.id, p.patterns.sections.map((s) => s.id).join(',')].join(' | ');
   const a = plan('--sections', '6');
   const b = plan('--sections', '7');
   assert.equal(frame(b.p), frame(a.p), 'one more section dealt a new frame');
@@ -914,17 +924,17 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
       '--action', 'contact', '--last-section', 'form', '--dark', '--seed', 'harbor-' + i, '--no-recent', '--no-record', '--redeal', '--brief', 'Harborline, one place for berth planning, customs paperwork and truck slots at 14 port terminals.'], { cwd: hb, encoding: 'utf8', windowsHide: true, timeout: 60000 });
     assert.equal(r.status, 0, r.stderr);
     const p = JSON.parse(fs.readFileSync(path.join(hb, '.taste-skill/plan.json'), 'utf8'));
-    const meta = p.big?.kind === 'scene' ? JSON.parse(fs.readFileSync(path.join(root, 'assets/scenes', p.big.id, 'meta.json'), 'utf8')) : {};
+    const meta = p.moment?.kind === 'scene' ? JSON.parse(fs.readFileSync(path.join(root, 'assets/scenes', p.moment.id, 'meta.json'), 'utf8')) : {};
     const scene = (r.stdout.match(/^  scene +(.*)$/m) || [])[1] || '';
-    if (meta.after === 'inverse' && p.big.row) {
+    if (meta.after === 'inverse' && p.moment.row) {
       after++;
-      const at = ids.indexOf(p.big.row);
-      assert.deepEqual(p.big.after, { row: ids[at + 1], ground: 'ground-inverse' }, i + ': ' + JSON.stringify(p.big));
-      assert.equal(p.grounds.bySection[at + 1], 'ground-inverse', i + ': the section after ' + p.big.id + ' is on ' + p.grounds.bySection[at + 1]);
+      const at = ids.indexOf(p.moment.row);
+      assert.deepEqual(p.moment.after, { row: ids[at + 1], ground: 'ground-inverse' }, i + ': ' + JSON.stringify(p.moment));
+      assert.equal(p.grounds.bySection[at + 1], 'ground-inverse', i + ': the section after ' + p.moment.id + ' is on ' + p.grounds.bySection[at + 1]);
       assert.equal(p.grounds.bySection[at], 'page', i + ': the scene\'s own row is on ' + p.grounds.bySection[at]);
       assert.ok(new Set([...p.grounds.bySection, FG[p.footer] || 'page']).size <= 2, i + ': a quiet page on three grounds: ' + p.grounds.bySection + ' + ' + p.footer);
       assert.match(scene, new RegExp('The section after it, ' + ids[at + 1] + ', stands on the inverse ground \\(light on this dark page'), i + ': ' + scene);
-    } else { other++; assert.ok(!p.big?.after, i + ': ' + p.big?.id + ' has no after in its notes: ' + JSON.stringify(p.big)); assert.ok(!/stands on the inverse ground/.test(scene)); }
+    } else { other++; assert.ok(!p.moment?.after, i + ': ' + p.moment?.id + ' has no after in its notes: ' + JSON.stringify(p.moment)); assert.ok(!/stands on the inverse ground/.test(scene)); }
   }
   for (const id of ['letter-bar-floods-the-ground', 'dot-becomes-the-full-stop']) {
     const m = JSON.parse(fs.readFileSync(path.join(root, 'assets/scenes', id, 'meta.json'), 'utf8'));
