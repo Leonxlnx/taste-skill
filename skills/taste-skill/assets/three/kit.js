@@ -569,9 +569,11 @@ export function vesselProfile(shape = 'bowl', th = 1, { points, trim = 1 } = {})
   const fin = assemble(S.body, S.inner);
   const V = profileVolume(fin.pts);
   const H = Math.max(...fin.pts.map((p) => p[1])), floor = S.inner.at(-1)[1];
-  const Rl = Math.cbrt(V / ((2 / 3) * Math.PI * 0.7)), Hl = Rl * 0.7;
-  const dome = [0.06, 0.25, 0.45, 0.63, 0.76, 0.86].map((f) => [Rl * Math.pow(1 - Math.pow(f, 1.8), 0.6), Hl * f]);
-  const lump = assemble([[0, 0], [Rl * 0.45, 0], [Rl * 0.9, 0], ...dome, [Rl * 0.2, Hl * 0.975]], [[Rl * 0.17, Hl * 0.975], [Rl * 0.08, Hl * 0.972], [0, Hl * 0.97]]);
+  // the centred lump: a low beehive cone that flares into the wheel head through a collar of slurry (no step), a
+  // shallow thumb dimple on top
+  const Rl = Math.cbrt(V / ((2 / 3) * Math.PI * 0.7)), Hl = Rl * 0.8;
+  const dome = [0.2, 0.45, 0.63, 0.76, 0.86].map((f) => [Rl * 0.95 * Math.pow(1 - Math.pow(f, 1.4), 0.75), Hl * f]);
+  const lump = assemble([[0, 0], [Rl * 0.5, 0], [Rl * 1.06, 0], [Rl * 1.0, Hl * 0.03], [Rl * 0.95, Hl * 0.09], ...dome, [Rl * 0.2, Hl * 0.975]], [[Rl * 0.17, Hl * 0.975], [Rl * 0.08, Hl * 0.968], [0, Hl * 0.965]]);
   const Ro = Rl * 0.86, Ho = Math.min(Hl * 1.15, Math.max(H * 0.5, Hl * 0.6)), w = Ro * 0.3, f = floor + 0.35, ri = Ro * 0.93 - w;
   const opened = assemble([[0, 0], [Ro * 0.5, 0], [Ro * 0.97, 0], [Ro, Ho * 0.15], [Ro * 0.99, Ho * 0.5], [Ro * 0.95, Ho * 0.85], [Ro * 0.93, Ho]],
     [[ri, Ho], [ri * 1.01, Ho * 0.6], [ri * 0.95, f + Ho * 0.22], [ri * 0.6, f + 0.04], [0, f]]);
@@ -584,19 +586,20 @@ export function vesselProfile(shape = 'bowl', th = 1, { points, trim = 1 } = {})
   });
   // throwing lines: the fingers' rings on the walls, a fraction of a millimetre, uneven in depth and spacing, deeper
   // inside, faint near the rim and the foot; trim (0..1) turns the lower half of the outside smooth, as trimming does
-  const ring = 0.0075 * sm(0.3, 0.8, th) * (1 + 2.5 * (1 - b));
+  // fresh from the wheel (trim 0) the rings stand proud; fired and trimmed they are faint
+  const ring = 0.0075 * sm(0.3, 0.8, th) * (1 + 1.2 * (1 - b)) * (1 + 1.6 * (1 - trim));
   const top = Math.max(...pts.map((p) => p[1]));
   for (let k = 0; k < pts.length; k++) {
     const sd = fin.side[k], y = pts[k][1];
     if (sd > 0 && sd < 1) continue;
     pts[k][0] += (sd ? 1.7 : 1) * ring * throwLines(y, top, floor, sd ? 0 : trim * b);
     // the centred lump and the opened ring carry the hands' rings, wider apart, gone once the walls are pulled
-    if (!sd) pts[k][0] += 0.03 * (1 - b) * (1 - 0.65 * a) * smooth(0.25, 1.2, y) * smooth(0, 0.6, top - y) * Math.sin((y / 0.85) * Math.PI * 2 + 1.1 * Math.sin(y * 0.8));
+    if (!sd) pts[k][0] += 0.03 * (1 - b) * (1 - 0.85 * a) * smooth(0.25, 1.2, y) * smooth(0, 0.6, top - y) * Math.sin((y / 0.85) * Math.PI * 2 + 1.1 * Math.sin(y * 0.8));
   }
   const cum = [0];
   for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
   const crest = cum[VN.body + (VN.rim >> 1)];
-  return { pts, side: fin.side, s: cum.map((c) => Math.abs(c - crest)), height: H, top, floor, dip: S.dip ?? H * 0.2, volume: V };
+  return { pts, side: fin.side, s: cum.map((c) => Math.abs(c - crest)), height: H, top, floor, dip: S.dip ?? H * 0.2, volume: V, pull: b };
 }
 
 // A wheel-thrown vessel: vessel(ctx, { shape, points, throw, scale, segments, seed }) -> { group, mesh, geometry,
@@ -639,8 +642,8 @@ export function vessel(ctx, opts = {}) {
       for (let j = 0; j < n; j++) {
         const [x, y] = pts[j], up = clamp(y / Math.max(1e-3, top));
         const rr = x * (1 + w * up * up), yy = y + h * 0.05 * smooth(0.82, 1, up) * smooth(0.5, 1, th);   // out of round toward the rim, rim out of level
-        const k = i * n + j;
-        P.setXYZ(k, rr * sn * scale, yy * scale, rr * cs * scale);
+        const k = i * n + j, lean = 0.14 * (1 - prof.pull) * up * up;   // the lump a little off true until the walls are pulled
+        P.setXYZ(k, (rr * sn + lean * 0.8) * scale, yy * scale, (rr * cs + lean * 0.6) * scale);
         N.setXYZ(k, nrm[j * 2] * sn, nrm[j * 2 + 1], nrm[j * 2] * cs);
         vp[k * 3] = prof.side[j]; vp[k * 3 + 1] = prof.s[j]; vp[k * 3 + 2] = y;
       }
@@ -693,7 +696,7 @@ export const GLAZES = {
 };
 GLAZES.green = GLAZES.celadon; GLAZES.tenmoku_amber = GLAZES.amber;
 export const CLAYS = {
-  buff: { color: '#c6b49d', speck: '#3e291b', toast: '#b07f58', wet: '#716659' },
+  buff: { color: '#c6b49d', speck: '#3e291b', toast: '#b07f58', wet: '#5e5349' },
   white: { color: '#ddd4c6', speck: '#5a4636', toast: '#c49270', wet: '#8f8578' },
   red: { color: '#9c5c3e', speck: '#2e1a12', toast: '#7e3f22', wet: '#5e3a2a' },
 };
@@ -809,7 +812,13 @@ vec3 vPerturb(vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float faceDirection) {
   float toast = inner ? 0.0 : (exp(-max(0.0, lowA - yP) / 0.5) * 0.55 + (1.0 - smoothstep(0.0, 0.9, yP)) * 0.35) * step(yP, lowA + 0.05);
   clay = mix(clay, uToast, toast * (0.6 + 0.4 * vfbm(q * 1.7)));
   clay = mix(clay, uClaySpeck, spk * 0.85);
-  clay = mix(clay, uWetClay * (0.92 + 0.14 * vfbm(q * vec3(0.8, 5.0, 0.8) + 3.0)), uWet);
+  // wet clay: dark and mostly matte; a thin water film only in broken streaks along the rings; a paler, creamier slurry
+  // collar where the clay meets the wheel
+  float sheen = smoothstep(0.6, 0.76, vfbm(q * vec3(1.4, 6.5, 1.4) + 9.0)) * (0.6 + 0.4 * vn3(q * 7.0));
+  float slurry = inner ? 0.0 : (1.0 - smoothstep(0.05, 0.75, yP));
+  vec3 wetC = uWetClay * (0.9 + 0.18 * vfbm(q * vec3(0.9, 4.0, 0.9) + 3.0));
+  wetC = mix(wetC, mix(uWetClay, uClay, 0.45) * (0.95 + 0.1 * vn3(q * 5.0)), slurry * 0.85);
+  clay = mix(clay, wetC, uWet);
   // speckle through the glaze: the spot, and a soft halo where the iron bled into it; less where the glaze is thick
   float sv = gp.w * (1.0 - 0.6 * smoothstep(1.0, 1.7, t)) * (1.0 - uWet);
   glz = mix(glz, glz * mix(vec3(1.0), uToast / max(uClay, vec3(0.01)), 0.55), halo * sv * 0.35);
@@ -820,9 +829,9 @@ vec3 vPerturb(vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float faceDirection) {
     glz *= 1.0 - crk * 0.28 * max(c1, c2 * 0.6) * smoothstep(0.4, 0.9, t); }
   float cov = covA * (1.0 - uWet);
   diffuseColor.rgb = mix(clay, glz, cov);
-  float gRough = mix(mix(0.86 + 0.08 * vfbm(q * 4.0), 0.36, uWet), gp.x, cov);
-  float gCoat = max(gp.y * cov, 0.85 * uWet);
-  float gCoatR = mix(mix(0.3, 0.16 + 0.2 * vfbm(q * vec3(2.0, 9.0, 2.0)), uWet), gp.z * (0.85 + 0.4 * vfbm(q * 3.0 + 2.0)), cov);
+  float gRough = mix(mix(0.86 + 0.08 * vfbm(q * 4.0), mix(0.66 + 0.12 * vn3(q * 3.0), 0.3, sheen * (1.0 - slurry)) + 0.15 * slurry, uWet), gp.x, cov);
+  float gCoat = max(gp.y * cov, 0.32 * sheen * (1.0 - slurry) * uWet);
+  float gCoatR = mix(mix(0.3, 0.1 + 0.1 * vfbm(q * vec3(2.0, 9.0, 2.0)), uWet), gp.z * (0.85 + 0.4 * vfbm(q * 3.0 + 2.0)), cov);
   // bump: the clay's grit, the glaze's faint orange peel, the speckle sitting a hair proud of the raw clay
   float gH = mix(mix(0.0022 * vn3(q * 26.0) + 0.0012 * vn3(q * 60.0) + 0.0015 * spk, 0.0012 * vn3(q * 3.5 + 1.0), cov),
     0.0016 * vn3(q * vec3(2.0, 34.0, 2.0)) + 0.0012 * vn3(q * 9.0 + 4.0), uWet);

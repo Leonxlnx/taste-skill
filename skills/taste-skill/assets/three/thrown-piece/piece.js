@@ -23,7 +23,7 @@
 */
 
 const DEFAULT_VIEWS = [
-  { at: 0, throw: 0, wet: 1, wheel: 1, dip: 0, glaze: 0, yaw: 0, zoom: 1.75, look: 0.22, tilt: 20 },
+  { at: 0, throw: 0.72, wet: 1, wheel: 1, dip: 0, glaze: 0, yaw: 0, zoom: 1.15, look: 0.4, tilt: 16 },
   { at: 0.16, throw: 1, wet: 1, wheel: 1, dip: 0, glaze: 0, yaw: 40, zoom: 1.05, look: 0.45, tilt: 20 },
   { at: 0.3, throw: 1, wet: 0, wheel: 0, dip: 0, glaze: 0, yaw: 70, zoom: 1, look: 0.5, tilt: 18 },
   { at: 0.44, throw: 1, wet: 0, wheel: 0, dip: 1, glaze: 0, yaw: 110, zoom: 1, look: 0.5, tilt: 22 },
@@ -64,40 +64,38 @@ export default {
     const H = v.height, R = v.radius, flat = H < R * 0.5;   // a plate is seen from higher up
 
     // the wheel head: a cast disc, satin grey under a film of slip, a little wider than the piece
-    const wr = Math.max(R * 1.12, 9 * cm), wt = 1.4 * cm;
-    // the wheel head: cast aluminium, its edge turned (kit.brushed round the lathe's tangents); its top a disc whose
-    // picture is drawn once on a canvas: fine turning marks, wet slip smeared round in rings, the slurry at the foot
-    const wheelMat = kit.brushed(ctx, { color: '#9b9891', roughness: 0.5, grain: 0.22, repeat: [10, 1] });
-    disposables.push({ dispose: () => wheelMat.userData.dispose?.() });
+    const wr = Math.max(R * 1.2, 9 * cm), wt = 1.8 * cm;
+    // the bat on the wheel head: matte plaster, damp where the slurry ran, faint turning marks; its top drawn once on a
+    // canvas. Nothing shiny: a polished wheel reads as a machine part, not a studio
+    const batMat = new THREE.MeshStandardMaterial({ color: '#aaa296', roughness: 0.94, metalness: 0 });
     const wheel = new THREE.Group();
-    const rimGeo = kit.lathe(ctx, [[wr * 0.9, -wt], [wr * 0.97, -wt], [wr, -wt * 0.88], [wr, -wt * 0.14], [wr * 0.985, -0.0005]].map(([x, y]) => new THREE.Vector2(x, y)), 96);
-    wheel.add(new THREE.Mesh(rimGeo, wheelMat));
+    const rimGeo = kit.lathe(ctx, [[wr * 0.9, -wt], [wr * 0.975, -wt], [wr, -wt * 0.85], [wr, -wt * 0.15], [wr * 0.985, -0.0005]].map(([x, y]) => new THREE.Vector2(x, y)), 96);
+    wheel.add(new THREE.Mesh(rimGeo, batMat));
     const topTex = (() => {
       const N = 1024, c = document.createElement('canvas'); c.width = c.height = N;
       const g = c.getContext('2d'), rr = kit.rng((Number(opts.seed) || 7) + 5), cx = N / 2;
-      g.fillStyle = '#8e8b85'; g.fillRect(0, 0, N, N);
-      for (let r = 2; r < cx; r += 1.5) { g.strokeStyle = rr() < 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'; g.lineWidth = 1; g.beginPath(); g.arc(cx, cx, r, 0, Math.PI * 2); g.stroke(); }
-      // slip: a soft wash of wet clay turned into rings, blurred; the slurry where the clay meets the head
-      g.filter = 'blur(5px)';
-      for (let i = 0; i < 70; i++) {
-        const r = rr() * cx * 0.97;
-        g.strokeStyle = `rgba(${100 + rr() * 20},${84 + rr() * 16},${70 + rr() * 12},${0.04 + rr() * 0.1})`; g.lineWidth = 3 + rr() * 22;
+      g.fillStyle = '#b9b2a6'; g.fillRect(0, 0, N, N);
+      for (let r = 2; r < cx; r += 2) { g.strokeStyle = rr() < 0.5 ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.025)'; g.lineWidth = 1; g.beginPath(); g.arc(cx, cx, r, 0, Math.PI * 2); g.stroke(); }
+      // damp plaster and slurry: a soft wash, heaviest near the clay, thrown outwards in a few rings
+      g.filter = 'blur(10px)';
+      for (let i = 0; i < 40; i++) {
+        const r = Math.pow(rr(), 1.6) * cx * 0.95;
+        g.strokeStyle = `rgba(${110 + rr() * 20},${96 + rr() * 14},${82 + rr() * 12},${0.05 + rr() * 0.12})`; g.lineWidth = 6 + rr() * 30;
         g.beginPath(); g.arc(cx, cx, r, 0, Math.PI * 2); g.stroke();
       }
-      g.filter = 'blur(3px)';
-      for (const rf of [(v.foot / wr) * cx, cx * 0.62]) {
-        g.strokeStyle = 'rgba(96,82,70,0.7)'; g.lineWidth = rf * 0.16; g.beginPath(); g.arc(cx, cx, rf * 1.04, 0, Math.PI * 2); g.stroke();
-      }
+      const damp = g.createRadialGradient(cx, cx, 0, cx, cx, cx * 0.75);
+      damp.addColorStop(0, 'rgba(104,92,80,0.7)'); damp.addColorStop(0.6, 'rgba(104,92,80,0.35)'); damp.addColorStop(1, 'rgba(120,106,92,0)');
+      g.fillStyle = damp; g.fillRect(0, 0, N, N);
       g.filter = 'none';
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
     })();
     const topGeo = new THREE.CircleGeometry(wr * 0.985, 96);
-    const topMat = new THREE.MeshPhysicalMaterial({ map: topTex, metalness: 0.25, roughness: 0.38, clearcoat: 0.8, clearcoatRoughness: 0.18 });
+    const topMat = new THREE.MeshStandardMaterial({ map: topTex, metalness: 0, roughness: 0.88 });
     const top = new THREE.Mesh(topGeo, topMat);
     top.rotation.x = -Math.PI / 2;
     wheel.add(top);
     scene.add(wheel);
-    disposables.push(rimGeo, wheelMat, topGeo, topMat, topTex);
+    disposables.push(rimGeo, batMat, topGeo, topMat, topTex);
     // the floor: writes depth only, so the wheel sinks out of sight through it and the stage shows round the piece
     const floorGeo = new THREE.PlaneGeometry(40, 40), floorMat = new THREE.MeshBasicMaterial({ colorWrite: false });
     const floor = new THREE.Mesh(floorGeo, floorMat);
