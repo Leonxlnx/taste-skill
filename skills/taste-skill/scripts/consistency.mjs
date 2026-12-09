@@ -277,7 +277,7 @@
 //              120px or more (a .frame with no ratio and its photograph laid over it: 0px)
 //   added in 2.5.4 (the owner's rules, measured in their own tabs at the first width: scripts/rule-checks.mjs)
 //   rules      heading-lines (the h1 on 2 lines at most at every width; section h2s 2 at 1440, 1024 and 768, 3 at 390, counted from
-//              their line boxes), too-much-text (running words: a section 60, a paragraph 40, a lead 22, the hero 32,
+//              their line boxes), too-much-text (running words: a section 40, a paragraph 40, a lead 18, the hero 32,
 //              the page 650, 800 on software; product UI, forms, tables, menus, price lists, [data-list], FAQ answers
 //              and the footer left out), cramped (section padding read from boxes, 104px at 1440 and 64 at 390 unless
 //              .section--compact; heading block to content 40 and 28; cards in a row 20px apart; text 16px from a

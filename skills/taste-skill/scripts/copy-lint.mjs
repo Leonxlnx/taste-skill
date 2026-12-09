@@ -48,11 +48,12 @@
                         Category: line), no verb, no person, no figure. INFO when the voice card's hero form chose it.
     copy-close-repeat   FAIL: the close's heading repeats the heading or a button of the section before it.
     copy-close-ask      WARN: the close's heading only restates its own button (the ask as a heading).
-    copy-heading-echo   WARN: two headings (h1, h2) share three content words or more.
-    copy-heading-words  WARN: an h1 or h2 over 8 words; FAIL over 11 (the page's and the draft's; the gate's
+    copy-heading-echo   WARN: two headings (h1, h2) share three content words or more, or two neighbouring
+                        headings share a noun (references/copy.md: no repeated nouns across neighbouring headings).
+    copy-heading-words  WARN: an h1 or h2 over 7 words; FAIL over 11 (the page's and the draft's; the gate's
                         heading-lines measures its rendered lines in the browser).
-    copy-budget         FAIL (copy.md only): the draft over its word budgets: a section 60 running words, a paragraph
-                        40, a lead 22, the hero 32 (headline, lead and terms), the page 650 (800 for software, tech and
+    copy-budget         FAIL (copy.md only): the draft over its word budgets: a section 40 running words beside its
+                        heading, a paragraph 40, a lead 18, the hero 32 (headline, lead and terms), the page 650 (800 for software, tech and
                         gaming); buttons, labels, form messages, FAQ answers and the footer are not counted. The page
                         itself is measured in the browser (too-much-text).
   [NEED: ...] in a .md draft is INFO (copy-need: list it under "Client must supply"); on a page it is residue.
@@ -1132,16 +1133,19 @@ function lintRead(R, isHtml) {
       if (C && ((a === C.head && b === C.prevHead) || (b === C.head && a === C.prevHead))) continue;
       const shared = contentWords(a.text).filter((w) => contentWords(b.text).includes(w));
       if (shared.length >= 3) echo.push({ m: shared.join(' '), s: `"${a.text}" / "${b.text}"` });
+      // neighbours (clean-1 item 6): two headings in a row share a word of five letters or more (a noun, most often:
+      // "Rooms panelled in pine" then "Rooms for families")
+      else if (j === i + 1) { const near = shared.filter((w) => w.length >= 5); if (near.length) echo.push({ m: near.join(' '), s: `neighbours "${a.text}" / "${b.text}"` }); }
     }
     if (echo.length) add('WARN', 'copy-heading-echo', echo, `${echo.length} pair${echo.length > 1 ? 's' : ''} of headings share a key phrase`, 'each heading says its own thing: name the part, then let the line under it carry the claim; one phrase belongs to one heading');
   }
 
-  // ---- the owner's rules (references/copy.md, The budgets): an h1 or h2 of 8 words at most (WARN over 8, FAIL over 11),
+  // ---- the owner's rules (references/copy.md, Write like a copywriter): an h1 or h2 of 7 words at most (WARN over 7, FAIL over 11),
   // and in the draft (.taste-skill/copy.md) the word budgets the gate measures on the page (too-much-text)
-  for (const h of R.headings.filter((x) => !x.footer && !x.item && x.level <= 2 && wc(x.text) > 8)) {
+  for (const h of R.headings.filter((x) => !x.footer && !x.item && x.level <= 2 && wc(x.text) > 7)) {
     const n = wc(h.text);
-    add(n > 11 ? 'FAIL' : 'WARN', 'copy-heading-words', [h.text], `the h${h.level} "${clip(h.text, 70)}" has ${n} words (8 at most${n > 11 ? ', over 11 fails' : ''})`,
-      'cut it to 8 words or fewer: the heading names the thing and the lead under it carries the rest; it must sit on two lines at 1440, 1024 and 768 (heading-lines)');
+    add(n > 11 ? 'FAIL' : 'WARN', 'copy-heading-words', [h.text], `the h${h.level} "${clip(h.text, 70)}" has ${n} words (2 to 7${n > 11 ? ', over 11 fails' : ''})`,
+      'cut it to 7 words or fewer, one idea with a turn: the lead under it carries the rest; it must sit on two lines at 1440, 1024 and 768 (heading-lines)');
   }
   if (!isHtml && /^copy\.md$/i.test(path.basename(R.file || ''))) for (const [sev, hits, msg, fix] of draftBudgets(R.raw, R.file)) add(sev, 'copy-budget', hits, msg, fix);
 
@@ -1155,7 +1159,7 @@ function lintRead(R, isHtml) {
 // paragraphs as body and the first one under a heading as its lead). The hero is the H1 and what follows it up to the
 // first H2; every H2 opens a section. Running words are the lead, body, line, text, card and quote parts: headings,
 // buttons, labels, the form's messages, FAQ answers (Q:, A:), the footer and the meta lines are not. Budgets: a section
-// 60, a paragraph 40, a lead 22, the hero 32 (its headline, lead and terms), the page 650 (800 for software, tech and
+// 40, a paragraph 40, a lead 18, the hero 32 (its headline, lead and terms), the page 650 (800 for software, tech and
 // gaming, as --kind or the plan.json beside the notes names the kind). Each over budget is a FAIL.
 const RUNNING = /^(lead|sub-?line|body|line|text|card|quote)$/i;
 function draftBudgets(raw, file) {
@@ -1194,13 +1198,13 @@ function draftBudgets(raw, file) {
     if (!RUNNING.test(p.kind)) continue;
     cur.words += n;
     if (!cur.longest || n > cur.longest.n) cur.longest = { n, text: p.text };
-    if (/^(lead|subline)$/.test(p.kind) && n > 22) out.push(['FAIL', [p.text], `a lead of ${n} words under "${clip(cur.head, 50)}" (22 at most)`, 'one sentence that adds what the heading leaves out']);
+    if (/^(lead|subline)$/.test(p.kind) && n > 18) out.push(['FAIL', [p.text], `a lead of ${n} words under "${clip(cur.head, 50)}" (18 at most)`, 'one sentence: what the heading means for the visitor']);
     else if (n > 40) out.push(['FAIL', [p.text], `a paragraph of ${n} words under "${clip(cur.head, 50)}" (40 at most)`, 'cut it to two short sentences, or set what is a list as a list']);
   }
   const first = (s) => (s.longest ? `cut "${clip(s.longest.text, 50)}" (${s.longest.n} words) first` : 'cut its longest paragraph first');
   for (const s of secs) {
     if (s.hero && s.heroWords > 32) out.push(['FAIL', [s.head], `the hero "${clip(s.head, 50)}" holds ${s.heroWords} words (headline, lead and terms: 32 at most)`, first(s)]);
-    else if (!s.hero && s.words > 60) out.push(['FAIL', [s.head], `the section "${clip(s.head, 50)}" holds ${s.words} running words (60 a section at most)`, first(s)]);
+    else if (!s.hero && s.words > 40) out.push(['FAIL', [s.head], `the section "${clip(s.head, 50)}" holds ${s.words} running words (40 beside its heading at most)`, first(s)]);
   }
   const total = secs.reduce((a, s) => a + s.words, 0);
   if (total > cap) out.push(['FAIL', [String(total)], `the draft holds ${total} running words (${cap} at most on a ${cap === 800 ? 'software' : 'place, product or service'} page)`,

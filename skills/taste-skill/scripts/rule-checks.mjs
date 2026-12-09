@@ -4,7 +4,7 @@
 //
 //   rules       heading-lines (FAIL: the h1 on at most 2 rendered lines at every width, 390 included; every section h2 on
 //               at most 2 at 1440, 1024 and 768 and 3 at 390; lines are counted from the text's line boxes), too-much-text
-//               (FAIL: running words a section 60, a paragraph 40, a lead 22, the hero 32, the page 650, 800 on a
+//               (FAIL: running words a section 40, a paragraph 40, a lead 18, the hero 32, the page 650, 800 on a
 //               software page; product UI, forms, tables, menus and price lists ([data-list], dl, table and the kit's
 //               list blocks), FAQ answers (details), the footer and legal lines are not running text), cramped (FAIL: a
 //               content section's padding read from its boxes, 104px top and bottom at 1440 and 64px at 390, unless it
@@ -99,7 +99,7 @@ export function rulesLib() {
       else out.sections.push({ sel: nameOf(s), count, longest: list.find((x) => !x.lead) || list[0] || null, blocks: list.length });
       out.total += body;
       for (const x of list) {
-        if (x.lead && x.w > 22) out.leads.push({ ...x, where: nameOf(s) });
+        if (x.lead && x.w > 18) out.leads.push({ ...x, where: nameOf(s) });
         else if (x.w > 40) out.paras.push({ ...x, where: nameOf(s) });
       }
     }
@@ -585,7 +585,7 @@ export const rulesMod = {
   id: 'rules', phase: 'pass', quick: true,
   checks: [
     { id: 'heading-lines', sev: 'FAIL', what: 'the h1 on more than 2 rendered lines at any width (390 included), or a section h2 on more than 2 at 1440, 1024 or 768, more than 3 at 390' },
-    { id: 'too-much-text', sev: 'FAIL', what: 'running words over budget: a section 60, a paragraph 40, a lead 22, the hero 32, the page 650 (800 on a software page)' },
+    { id: 'too-much-text', sev: 'FAIL', what: 'running words over budget: a section 40 beside its heading, a paragraph 40, a lead 18, the hero 32, the page 650 (800 on a software page)' },
     { id: 'cramped', sev: 'FAIL', what: 'a content section padded under 104px (64 at 390), a heading block under 40px (28) from its content, cards in a row under 20px apart, text under 16px from a picture or window edge' },
     { id: 'picture-mix', sev: 'FAIL', what: 'photographs and drawn illustrations on one page' },
   ],
@@ -597,7 +597,7 @@ export const rulesMod = {
   },
   summary: [
     '  rules      heading-lines (the h1 2 lines at most at every width, 390 too; section h2s 2 at 1440, 1024, 768 and 3 at 390),',
-    '             too-much-text (running words: section 60, paragraph 40, lead 22, hero 32, page 650 or 800 on software),',
+    '             too-much-text (running words: section 40, paragraph 40, lead 18, hero 32, page 650 or 800 on software),',
     '             cramped (section padding 104px at 1440 and 64 at 390, heading block to content 40 and 28, cards 20px apart,',
     '             text 16px from a picture edge), picture-mix (photographs and drawn illustrations on one page), each FAIL',
   ].join('\n'),
@@ -628,9 +628,9 @@ export const rulesMod = {
             const cap = ctx.type === 'software' ? 800 : 650;
             const cutFirst = (x) => x ? `cut "${x.text}${x.text.length >= 60 ? '...' : ''}" (${plural(x.w, 'word')}, ${x.sel}) first` : 'cut its longest paragraph first';
             if (T.hero && T.hero.count > 32) F.push({ check: 'too-much-text', sev: 'FAIL', id: 0, sel: T.hero.sel, text: '', msg: `the hero ${T.hero.sel} holds ${T.hero.count} words (headline, lead and terms: 32 at most)`, fix: `${cutFirst(T.hero.longest)}; the hero says one thing` });
-            for (const s of T.sections) if (s.count > 60) F.push({ check: 'too-much-text', sev: 'FAIL', id: 0, sel: s.sel, text: '', msg: `${s.sel} holds ${s.count} running words (60 a section at most)`, fix: cutFirst(s.longest) });
+            for (const s of T.sections) if (s.count > 40) F.push({ check: 'too-much-text', sev: 'FAIL', id: 0, sel: s.sel, text: '', msg: `${s.sel} holds ${s.count} running words (40 beside its heading at most)`, fix: cutFirst(s.longest) });
             for (const p of T.paras.slice(0, 4)) F.push({ check: 'too-much-text', sev: 'FAIL', id: 0, sel: p.where + ' ' + p.sel, text: '', msg: `a paragraph of ${p.w} words in ${p.where} (40 at most): "${p.text}..."`, fix: 'cut it to two short sentences, or set what is a list as a list' });
-            for (const p of T.leads.slice(0, 3)) F.push({ check: 'too-much-text', sev: 'FAIL', id: 0, sel: p.where + ' ' + p.sel, text: '', msg: `a lead of ${p.w} words in ${p.where} (22 at most): "${p.text}..."`, fix: 'one sentence that adds what the heading leaves out' });
+            for (const p of T.leads.slice(0, 3)) F.push({ check: 'too-much-text', sev: 'FAIL', id: 0, sel: p.where + ' ' + p.sel, text: '', msg: `a lead of ${p.w} words in ${p.where} (18 at most): "${p.text}..."`, fix: 'one sentence: what the heading means for the visitor' });
             if (T.total > cap) {
               const worst = [...T.sections].sort((a, b) => b.count - a.count).slice(0, 2).map((s) => `${s.sel} (${s.count})`).join(', ');
               F.push({ check: 'too-much-text', sev: 'FAIL', id: 0, sel: '(the page)', text: '', msg: `the page holds ${T.total} running words (${cap} at most on a ${ctx.type === 'software' ? 'software' : 'place, product or service'} page)`, fix: `cut the longest sections first: ${worst}` });
