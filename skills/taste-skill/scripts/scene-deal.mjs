@@ -77,7 +77,7 @@ export function dealBig(o = {}) {
   const back = (o.returns || []).length ? ' and comes back full bleed on ' + o.returns.join(' and ') : '';
   const glazes = id === 'thrown-piece' ? glazesOf(brief) : null, form = pic.shape || 'bowl';
   let how = {
-    'thrown-piece': 'the lump of clay rises into the ' + form + ' on the turning wheel, the glaze dip line climbs from the foot, then the glazes change (' + (glazes || []).map((g) => g.name).join(', ') + ') and the stage’s ground takes each glaze’s colour' + (ar.holds && !inHero ? ', as the pinned part of ' + ar.id : ''),
+    'thrown-piece': 'it opens on the finished ' + form + ' in the first glaze (a product shot), goes back to the wheel where the wet clay is pulled up, the glaze dip line climbs from the foot, then the glazes change (' + (glazes || []).map((g) => g.name).join(', ') + ') and the stage’s ground takes each glaze’s colour' + (ar.holds && !inHero ? ', as the pinned part of ' + ar.id : ''),
     'product-turn': 'turns with the scroll while its qualities pass beside it' + (ar.id === 'snap-chapters' ? ', a new side at each chapter' : ar.holds && !inHero ? ', as the pinned part of ' + ar.id : ''),
     'exploded-assembly': 'comes apart along its axis and back together with the scroll while its parts are named',
     screen: 'steps through its states as the steps are named' + (ar.holds && !inHero ? ', as the pinned part of ' + ar.id : inHero ? '; the same screen returns in another state on the turn' : ''),
@@ -100,7 +100,7 @@ export function dealBig(o = {}) {
     how = how + '; in the hero: ' + pickT[0] + ', never a pale headline over a screenshot';
     heroGround = pickT[1];
   }
-  return { id, row, how, why, role: BIG_ROLE[id], inHero, ...(heroGround ? { heroGround } : {}), ...(glazes ?{ form, glazes, beats: ['throw', 'dip', ...glazes.map((g) => 'glaze ' + g.name)] } : {}) };
+  return { id, row, how, why, role: BIG_ROLE[id], inHero, ...(heroGround ? { heroGround } : {}), ...(glazes ?{ form, glazes, beats: ['finished ' + glazes[0].name, 'throw', 'dip', ...glazes.map((g) => 'glaze ' + g.name)] } : {}) };
 }
 
 const MAKE = {

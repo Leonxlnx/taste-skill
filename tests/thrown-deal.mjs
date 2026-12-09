@@ -52,9 +52,9 @@ try {
     assert.equal(p.picture.id, 'three thrown-piece', 'the picture idea is the thrown piece');
     assert.equal(p.colour.id, 'glaze-grounds', 'the glazes are the colour idea');
     assert.equal(p.big.glazes.length, 4, 'four glazes');
-    assert.deepEqual(p.big.beats.slice(0, 2), ['throw', 'dip'], 'the beats: throw, dip, then the glazes');
+    assert.deepEqual(p.big.beats.slice(1, 3), ['throw', 'dip'], 'the beats: the finished piece, throw, dip, then the glazes'); assert.match(p.big.beats[0], /^finished /);
     assert(/assets\/three\/thrown-piece\//.test(out) && /vessel\(\)/.test(out), 'the build lines point to the thrown-piece section and vessel()');
-    assert(/lump of clay rises/.test(p.big.how) && /dip line climbs/.test(p.big.how), 'how names the beats');
+    assert(/opens on the finished/.test(p.big.how) && /wet clay is pulled up/.test(p.big.how) && /dip line climbs/.test(p.big.how), 'how names the beats');
     assert(p.scenes.filter((s, i) => i > 0 && s.ground !== '--p-bg').length >= 2, 'two scenes after the hero off the page ground');
   }
   ok('Halde without photographs of its own: thrown-piece, glaze grounds');
