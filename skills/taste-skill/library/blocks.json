@@ -13467,6 +13467,7 @@
     "picture",
     "product",
     "window",
+    "quiet",
     "instead"
    ],
    "where": "data-reveal=\"up\" on one block",
@@ -13484,7 +13485,6 @@
    "type": "attribute",
    "does": "Its children rise one after another, 75ms apart.",
    "keywords": [
-    "reveal",
     "grid",
     "photo",
     "stagger",
@@ -13492,7 +13492,9 @@
     "children",
     "rise",
     "apart",
-    "picture"
+    "picture",
+    "quiet",
+    "fade"
    ],
    "where": "data-reveal=\"stagger\" on a list, grid or row",
    "fits": [
@@ -13513,16 +13515,16 @@
     "photo",
     "picture",
     "frame",
-    "pattern",
-    "name",
-    "fade",
-    "settle",
-    "inside",
+    "marked",
+    "data",
     "move",
-    "dealt",
-    "data"
+    "plan",
+    "motion",
+    "idea",
+    "fade",
+    "settle"
    ],
-   "where": "data-reveal=\"scale\" on a picture frame a pattern names",
+   "where": "data-reveal=\"scale\" on a picture frame marked data-move (the plan's one motion idea)",
    "fits": [
     "software",
     "gaming",
@@ -13542,13 +13544,15 @@
     "clip",
     "picture",
     "frame",
-    "pattern",
-    "name",
+    "marked",
+    "data",
+    "move",
     "cover",
     "ground",
-    "move"
+    "quiet",
+    "fade"
    ],
-   "where": "data-reveal=\"clip\" on a picture frame a pattern names",
+   "where": "data-reveal=\"clip\" on a picture frame marked data-move",
    "fits": [
     "software",
     "gaming",
@@ -13711,11 +13715,12 @@
     "ratio",
     "holding",
     "picture",
-    "travel",
-    "depth",
-    "slowly"
+    "marked",
+    "data",
+    "move",
+    "inside"
    ],
-   "where": "data-scroll=\"parallax\" on a frame with its own height or aspect-ratio, holding one picture",
+   "where": "data-scroll=\"parallax\" on a frame with its own height or aspect-ratio, holding one picture, marked data-move (or inside a block that is)",
    "fits": [
     "software",
     "gaming",
@@ -13991,11 +13996,11 @@
     "aspect",
     "ratio",
     "holding",
-    "move",
-    "inside",
-    "cross"
+    "marked",
+    "data",
+    "move"
    ],
-   "where": "data-scroll=\"drift\" on a picture frame with its own height or aspect-ratio, holding one picture",
+   "where": "data-scroll=\"drift\" on a picture frame with its own height or aspect-ratio, holding one picture, marked data-move",
    "fits": [
     "software",
     "gaming",
