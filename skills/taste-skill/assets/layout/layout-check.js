@@ -183,9 +183,9 @@ window.lyRules = (() => {
     const normal = (phone ? 56 : 72) * scale;
     const compact = a?.matches('.section--compact') || b?.matches('.section--compact');
     const min = compact ? Math.min(normal, Math.max(32, Math.min(48,root.clientWidth * .0334))) : normal;
-    // the longest empty run between two sections on one ground: the same-ground air (--same-distance, 256 at 1440 and 160
+    // the longest empty run between two sections on one ground: the same-ground air (--same-distance, 288 at 1440 and 176
     // on a phone) and a little leading
-    return {min, max:(phone ? 240 : 360) * scale};
+    return {min, max:(phone ? 256 : 392) * scale};   // (clean-1 item 2: air 144 and 88, the limit moved with it)
   }
   function emptyRun(above, below, inside, height, limit = air().max) {
     const edge = Math.max(above, below), longest = Math.max(edge, inside);
@@ -473,7 +473,7 @@ window.lyRules = (() => {
       // a picture that holds the words (a film frame with its words on it) still counts; the hero itself only by its own photograph
       if (a > best) { best = a; media = { el: e, q, full: doc(e.getBoundingClientRect()) }; }
     }
-    if (best < vw * vh * .05) media = null;
+    if (best < vw * vh * .04) media = null;   // (4%: a 1240 column makes a row of four hero pictures 4.9% each, clean-1)
     const T = join([H, ...[lead, action].filter(seen).filter(e => !media || !media.el.contains(e) || media.el.contains(h1)).map(e => doc(e.getBoundingClientRect()))]);
     const ta = getComputedStyle(h1).textAlign;
     const centres = lines.map(l => (l.left + l.right) / 2);

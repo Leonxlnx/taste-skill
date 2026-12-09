@@ -2,7 +2,7 @@
 // deal-practical (deal-42): what the plan says about practical blocks, the second 3D piece and captions.
 // Item 2, practical blocks after the story: r20 Osteria had three forms, Chasa a booking form in its second screen,
 // Halde's plan asked for an order pad in the first three sections and for one form scene a page.
-// Item 3, no pinned second piece beside the held stage: r20 Chasa's flyover printed "pinned at most 200svh" beside its
+// Item 3 (since clean-1: no also piece at all), before it no pinned second piece beside the held stage: r20 Chasa's flyover printed "pinned at most 200svh" beside its
 // sideways chapter. Item 4, captions beside, never under: r20 Chasa set them under the pictures (visual-caption FAIL).
 // The five r20 briefs with their section plans, six seeds each (three with the builder's Turn line), and each once
 // without its section plan, through start.mjs plan.
@@ -75,27 +75,15 @@ try {
     ok('practical blocks after the story: every plan prints the rule, no practical scene before the turn; Osteria one form (#book), Halde the collection early with plain choices and the contact fields in #quote');
   }
 
-  // ---------------------------------------------------------------- item 3: no pinned second piece beside the held stage
+  // ---------------------------------------------------------------- item 3: no second 3D piece at all (clean-1 item 1)
+  // (deal-42 played the also piece in place beside the held stage; clean-1 deals no also piece: the terrain flyover beside a
+  // place's photograph read as a grey placeholder and cost frames, owner on r20: busy pages)
   {
-    let also = 0, inPlace = 0, pinned = 0;
     for (const { name, seed, out, p } of plans) {
-      const a = p.big?.also; if (!a) continue;
-      also++;
-      const at = name + ' ' + seed, text = block(out, 'also'), held = p.moment?.row && (p.moment.kind === 'architecture' || p.moment.hold) ? p.moment.row : '';
-      const holds = held || /This is the page's one (?:big moment|big scroll experience)|takes the place of the dealt big moment/.test(block(out, 'architecture'));
-      if (holds && held !== a.row) {
-        inPlace++;
-        assert.equal(a.inPlace, true, at + ': plan.json big.also.inPlace beside the held stage');
-        assert.match(text, /played in place over its own pass through the screen/, at + ': the also piece plays in place');
-        assert.match(text, /never pinned: .* is the page's one held stage/, at + ': and says why');
-        assert(!/pinned at most 200svh/.test(text), at + ': no pin printed for the also piece beside the held stage');
-      } else { pinned++; assert.match(text, /pinned at most 200svh/, at + ': with no other held stage the also piece keeps its pin'); }
+      assert(!p.big?.also, name + ' ' + seed + ': no also piece in plan.json');
+      assert(!/^  also /m.test(out), name + ' ' + seed + ': no also line in the plan');
     }
-    const chasa = plans.find((x) => x.name === 'chasa' && x.seed === OWN.chasa);
-    assert.equal(chasa.p.big.also?.row, '#visit', 'Chasa: the terrain flyover is the also piece on #visit');
-    assert.match(block(chasa.out, 'also'), /never pinned: the architecture sideways-chapter on #sauna is the page's one held stage/, 'Chasa: the flyover plays in place beside the sideways chapter on #sauna');
-    assert(also >= 3 && inPlace >= 3, 'the also piece was dealt beside a held stage (' + also + ', ' + inPlace + ')');
-    ok('no pinned second piece beside the held stage: ' + also + ' plans with an also piece, ' + inPlace + ' in place beside the held stage, ' + pinned + ' pinned alone; Chasa\'s flyover on #visit plays in place');
+    ok('no second 3D piece: ' + plans.length + ' plans, none with an also piece');
   }
 
   // ---------------------------------------------------------------- item 4: captions beside, never under
