@@ -117,7 +117,54 @@
       } catch { return null; }
     };
   })();
+  // a brand or accent field: data-ground names the accent (--p-accent, --accent, brand, accent, a --p-field tone), the
+  // section is .ground-brand / .ground-accent, or its ground is the accent itself; it carries body text when a
+  // paragraph or list item of 12 words or more under 24px stands straight on it (no panel, picture or app screen between)
+  const accentRgb = (() => { const v = tok(d, '--p-accent') || tok(d, '--accent'); return v ? toRgb(v, d) : null; })();
+  function brandStop(s) {
+    const v = (s.el.getAttribute('data-ground') || '').trim();
+    const brand = /^(--p-accent|--accent|brand|accent|--p-field[\w-]*|--p-brand[\w-]*)$/i.test(v) || s.el.matches('.ground-brand, .ground-accent') ||
+      (accentRgb && s.rgb.every((c, i) => Math.abs(c - accentRgb[i]) <= 6));
+    if (!brand) return false;
+    const alpha = (c) => { if (!c || c === 'transparent') return 0; const m = /\/\s*([\d.]+)(%?)\s*\)$/.exec(c) || /^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\s*\)$/.exec(c); return m ? (m[2] ? +m[1] / 100 : +m[1]) : 1; };
+    for (const p of s.el.querySelectorAll('p, li, dd, blockquote')) {
+      if (p.closest('[aria-hidden="true"], [data-ui], [data-ground="screen"], figure')) continue;
+      const cs = getComputedStyle(p);
+      if (parseFloat(cs.fontSize) >= 24 || cs.display === 'none' || cs.visibility === 'hidden') continue;
+      if ((p.textContent || '').trim().split(/\s+/).length < 12) continue;
+      let clear = true;
+      for (let a = p; a && a !== s.el; a = a.parentElement) { const c = getComputedStyle(a); if ((c.backgroundImage && c.backgroundImage !== 'none') || alpha(c.backgroundColor) >= .5) { clear = false; break; } }
+      if (clear) { s.body = p; return true; }
+    }
+    return false;
+  }
+  // OKLab of sRGB and back (linear sRGB out): the field keeps its hue while its lightness moves
+  const lin1 = (c) => { c /= 255; return c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); };
+  const gam1 = (v) => 255 * (v <= .0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - .055);
+  const oklab = (rgb) => { const [r, g, b] = rgb.map(lin1);
+    const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), q = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+    return [.2104542553 * l + .793617785 * m - .0040720468 * q, 1.9779984951 * l - 2.428592205 * m + .4505937099 * q, .0259040371 * l + .7827717662 * m - .808675766 * q]; };
+  const linOf = ([L, A, B]) => { const l = (L + .3963377774 * A + .2158037573 * B) ** 3, m = (L - .1055613458 * A - .0638541728 * B) ** 3, q = (L - .0894841775 * A - 1.291485548 * B) ** 3;
+    return [4.0767416621 * l - 3.3077115913 * m + .2309699292 * q, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * q, -.0041960863 * l - .7034186147 * m + 1.707614701 * q]; };
+  function deepen(rgb, ink, need) {
+    const lum = (c) => { const [r, g, b] = c.map(lin1); return .2126 * r + .7152 * g + .0722 * b; };
+    const rat = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+    const li = lum(ink); if (rat(lum(rgb), li) >= need) return rgb;
+    const [L, A, B] = oklab(rgb), C = Math.hypot(A, B), h = Math.atan2(B, A), down = li > lum(rgb);
+    for (let k = 1; k <= 200; k++) {
+      const L2 = down ? L - k * .004 : L + k * .004; if (L2 <= 0 || L2 >= 1) break;
+      let c = C, out = null;
+      for (let j = 0; j < 40 && !out; j++) { const v = linOf([L2, c * Math.cos(h), c * Math.sin(h)]); if (v.every((x) => x >= -1e-4 && x <= 1.0001)) out = v; else c *= .94; }
+      if (!out) continue;
+      const to = out.map((x) => Math.round(gam1(Math.min(1, Math.max(0, x)))));
+      if (rat(lum(to), li) >= need) return to;
+    }
+    return rgb;
+  }
   const stops = $$('[data-ground]').filter((el) => el !== d && el.matches(ROLES + ', footer')).map((el) => ({ el, rgb: toRgb(el.getAttribute('data-ground'), el) })).filter((s) => s.rgb);
+  // a brand or accent field under body text keeps its hue and deepens until the text's ink reaches 7:1 (below)
+  const deepAt = [];
+  for (const s of stops) if (brandStop(s)) deepAt.push(s);
   for (const s of stops) s.el.style.setProperty('--sc-g', 'rgb(' + s.rgb.join(' ') + ')');
   if (stops.length) d.classList.add('scn-ground');
 
@@ -133,6 +180,18 @@
   const lDark = relLum(inkDark), lLight = relLum(inkLight);
   const lMid = Math.sqrt((lDark + .05) * (lLight + .05)) - .05;
   const toneOf = (rgb, was) => { const l = relLum(rgb), h = .01; return l < lMid - (was === 'dark' ? -h : h) ? 'dark' : 'light'; };
+  // the brand fields under body text (fix-39 item 2, r19 Tracewell: white body text on #d10a6d read 5.28:1 and the
+  // builder darkened it by hand): the ink is the text's own on a field with its own ink (.ground-brand, data-tone,
+  // data-own-ground), else the scene ink its tone takes; the field steps in OKLCH lightness away from that ink, hue
+  // kept, chroma cut only to stay in sRGB, until the ink reads 7:1. A field with display type alone keeps its tone.
+  for (const s of deepAt) {
+    const own = s.el.matches('.ground-brand, .ground-accent, .ground-inverse, [data-tone], [data-own-ground]');
+    const ink = own ? toRgb(getComputedStyle(s.body).color, s.el) : (toneOf(s.rgb) === 'dark' ? inkLight : inkDark);
+    if (!ink) continue;
+    const to = deepen(s.rgb, ink, 7.05);
+    // (a scene section paints --sc-g or the live ground; a footer on a .ground-brand paints its own --bg)
+    if (to !== s.rgb) { s.rgb = to; s.el.style.setProperty('--sc-g', 'rgb(' + to.join(' ') + ')'); s.el.setAttribute('data-field-deep', ''); if (!s.el.matches(ROLES)) s.el.style.setProperty('--bg', 'rgb(' + to.join(' ') + ')'); }
+  }
   const mixAt = (a, b, e) => a.map((c, i) => c + (b[i] - c) * e);
   // every hand-over between two neighbouring grounds, with the worst contrast its live ink reaches on the way
   // (the gate reads this: ground-mix)

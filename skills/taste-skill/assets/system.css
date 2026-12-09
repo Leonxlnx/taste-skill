@@ -1767,9 +1767,12 @@ html[data-action]:not([data-temper="lively"], [data-temper="loud"]) .ground-bran
 .show-field { position:relative; isolation:isolate; overflow:hidden; width:100%; aspect-ratio:16/9; min-height:inherit; }
 .show-field > [data-show-field] { position:absolute; inset:0; z-index:-1; }
 
-/* Pair the button surface and ink on a colour field. */
-:root :is(.ground-inverse, .ground-brand, .ts-gradient) .btn.btn--primary { background: var(--p-inv-action); color: var(--p-inv-action-ink); border-color: transparent; }
-:root :is(.ground-inverse, .ground-brand, .ts-gradient) .btn.btn--secondary { background: var(--p-bg); color: var(--p-ink); border-color: transparent; }
+/* Pair the button surface and ink on a colour field. On the brand field the pair inverts: the primary fills with the
+   field's ink, the secondary outlines in it (the inverse action is often the brand itself: magenta on magenta). */
+:root :is(.ground-inverse, .ts-gradient) .btn.btn--primary { background: var(--p-inv-action); color: var(--p-inv-action-ink); border-color: transparent; }
+:root :is(.ground-inverse, .ts-gradient) .btn.btn--secondary { background: var(--p-bg); color: var(--p-ink); border-color: transparent; }
+:root .ground-brand .btn.btn--primary { background: var(--ink); color: var(--bg); border-color: transparent; }
+:root .ground-brand .btn.btn--secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
 /* A gradient band is no inverse ground: its button is the pair the gradient tool chose against the band's own pixels
    (--gradient-action: the page's action, else its inverse, else the band's ink, the first at 3:1). Without it, on a
    dark page the page's own action: the show field is dark on every page (r8: a near-black button on a near-black band). */

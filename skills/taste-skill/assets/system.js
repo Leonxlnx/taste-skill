@@ -542,6 +542,54 @@ function tone() {
   }
 }
 
+/* ------------------------------------------------------------------ brand fields under body text
+   A .ground-brand or .ground-accent box whose own paragraphs (12 words or more under 24px, straight on the field)
+   read under 7:1 in their ink keeps its hue and steps in OKLCH lightness away from the ink until they read 7:1
+   (fix-39 item 2: white body text on a #d10a6d field read 5.28:1). It writes --bg on the box; a field with display
+   type alone keeps its tone (large text needs 3:1). scene.js does the same for a scene's data-ground. */
+function brandFields() {
+  const lin1 = c => { c /= 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; };
+  const gam1 = v => 255 * (v <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055);
+  const lum = c => { const [r, g, b] = c.map(lin1); return .2126 * r + .7152 * g + .0722 * b; };
+  const rat = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+  const oklab = c => { const [r, g, b] = c.map(lin1);
+    const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), q = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+    return [.2104542553 * l + .793617785 * m - .0040720468 * q, 1.9779984951 * l - 2.428592205 * m + .4505937099 * q, .0259040371 * l + .7827717662 * m - .808675766 * q]; };
+  const linOf = ([L, A, B]) => { const l = (L + .3963377774 * A + .2158037573 * B) ** 3, m = (L - .1055613458 * A - .0638541728 * B) ** 3, q = (L - .0894841775 * A - 1.291485548 * B) ** 3;
+    return [4.0767416621 * l - 3.3077115913 * m + .2309699292 * q, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * q, -.0041960863 * l - .7034186147 * m + 1.707614701 * q]; };
+  const deepen = (c0, ink, need) => {
+    const li = lum(ink); if (rat(lum(c0), li) >= need) return null;
+    const [L, A, B] = oklab(c0), C = Math.hypot(A, B), h = Math.atan2(B, A), down = li > lum(c0);
+    for (let k = 1; k <= 200; k++) {
+      const L2 = down ? L - k * .004 : L + k * .004; if (L2 <= 0 || L2 >= 1) break;
+      let c = C, out = null;
+      for (let j = 0; j < 40 && !out; j++) { const v = linOf([L2, c * Math.cos(h), c * Math.sin(h)]); if (v.every(x => x >= -1e-4 && x <= 1.0001)) out = v; else c *= .94; }
+      if (!out) continue;
+      const to = out.map(x => Math.round(gam1(Math.min(1, Math.max(0, x)))));
+      if (rat(lum(to), li) >= need) return to;
+    }
+    return null;
+  };
+  const solid = c => { const v = rgb(c); if (!v) return false; const m = /\/\s*([\d.]+)(%?)\s*\)$/.exec(c) || /^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\s*\)$/.exec(c); return !m || (m[2] ? +m[1] / 100 : +m[1]) >= .5; };
+  for (const f of document.querySelectorAll('.ground-brand, .ground-accent')) {
+    // (a scene's data-ground is scene.js's: it deepens the ground it paints)
+    if (f.hasAttribute('data-field-deep') || (f.hasAttribute('data-ground') && document.documentElement.classList.contains('scn-ground'))) continue;
+    const bg = rgb(getComputedStyle(f).backgroundColor); if (!bg) continue;
+    for (const p of f.querySelectorAll('p, li, dd, blockquote')) {
+      if (p.closest('[aria-hidden="true"], [data-ui], [data-ground="screen"], figure')) continue;
+      const cs = getComputedStyle(p);
+      if (parseFloat(cs.fontSize) >= 24 || cs.display === 'none' || (p.textContent || '').trim().split(/\s+/).length < 12) continue;
+      let clear = true;
+      for (let a = p; a && a !== f; a = a.parentElement) { const c = getComputedStyle(a); if ((c.backgroundImage && c.backgroundImage !== 'none') || solid(c.backgroundColor)) { clear = false; break; } }
+      if (!clear) continue;
+      const ink = rgb(cs.color); if (!ink) break;
+      const to = deepen(bg, ink, 7.05);
+      if (to) { f.style.setProperty('--bg', hex(to)); f.setAttribute('data-field-deep', ''); }
+      break;
+    }
+  }
+}
+
 /* ------------------------------------------------------------------ pictures always draw
    A photograph never shows as an empty frame: once the page has loaded, every lazy image is fetched
    (so one far down the page is there when a visitor or a screenshot reaches it), and one that fails
@@ -693,6 +741,7 @@ function chapterNav() {
 
 function init() {
   try { tone(); } catch (e) { console.warn('system.js: tone', e); }
+  try { brandFields(); } catch (e) { console.warn('system.js: brand fields', e); }
   try { chapterNav(); } catch (e) { console.warn('system.js: chapter-nav', e); }
   nav();
   fitClosingName();

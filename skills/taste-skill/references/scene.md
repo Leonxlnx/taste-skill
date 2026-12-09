@@ -86,6 +86,11 @@ light-to-dark mix bottoms out near 4:1 for a few percent of a screen and every s
 reads in full. A scene with `data-tone="dark|light"` keeps that ink and so keeps its own ground
 (a cut at its edges). A panel that must keep its own ground (`.sc-over`, or `data-own-ground`)
 paints it itself. The gate reads the ink on settled grounds and the mix itself (`ground-mix`).
+A brand or accent field (`data-ground` naming the accent or `brand`, or `.ground-brand`) that carries
+body text keeps its hue and steps in lightness until that text's ink reads 7:1 (`scene.js`, and
+`system.js` for a `.ground-brand` box with no scene ground); a field with display type alone keeps
+the bright accent. Leave the colour to the kit: no hand-darkened field. On the brand field the
+kit's primary fills with the field's ink and the secondary outlines in it.
 
 ## Phones, reduced motion, no script
 
