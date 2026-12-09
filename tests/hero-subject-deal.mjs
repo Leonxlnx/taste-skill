@@ -44,4 +44,20 @@ assert(seen.size >= 3, 'the treatments rotate: ' + [...seen].join(' | '));
 const later = sd.dealBig({ page: 'software', brief: 'x', picture: { id: 'type wordmark', family: 'type' }, turnRow: 'demo', seed: 1 });
 assert(!later.heroGround && !/in the hero:/.test(later.how), 'a screen off the hero takes no hero treatment');
 ok('software screen heroes rotate over ' + seen.size + ' treatments on the dark or brand ground');
+// fix-38 item 7: the back half changes once more and the close calls back to the big piece
+{
+  const scenes = [{ id: '#top', role: 'screen' }, { id: '#read', role: 'split' }, { id: '#found', role: 'quiet' }, { id: '#otel', role: 'screen' }, { id: '#pricing', role: 'practical' }, { id: '#faq', role: 'practical' }, { id: '#close', role: 'quiet' }];
+  const rows = [{ family: 'hero' }, { family: 'split' }, { family: 'editorial-statement' }, { family: 'wide-product-view' }, { family: 'pricing' }, { family: 'faq' }, { family: 'closing-action' }];
+  const b = sd.backHalf(scenes, rows, { id: 'screen', row: '#top' }, { page: 'software', brief: 'a trace viewer' });
+  assert.equal(b.second.row, '#pricing'); assert(/price follows a slider/.test(b.second.how), b.second.how);
+  assert.equal(b.callback.row, '#close'); assert(/calls back to screen: the screen’s last state/.test(b.callback.how), b.callback.how);
+  const halde = sd.backHalf([{ id: '#hero', role: 'object' }, { id: '#glazes', role: 'bleed' }, { id: '#collection', role: 'object' }, { id: '#clay', role: 'quiet' }, { id: '#restaurants', role: 'practical' }, { id: '#close', role: 'quiet' }],
+    [{ family: 'hero' }, { family: 'photo-gallery' }, { family: 'product-shelf' }, { family: 'editorial-statement' }, { family: 'booking', shows: 'the quote form for a restaurant set' }, { family: 'closing-action' }],
+    { id: 'thrown-piece', row: '#hero', glazes: [{ name: 'white' }, { name: 'black' }] }, { page: 'product', brief: 'plates, bowls and cups' });
+  assert.equal(halde.second.row, '#restaurants'); assert(/set sheet assembles in the chosen glaze/.test(halde.second.how), halde.second.how);
+  assert(/last glaze \(black\)/.test(halde.callback.how), halde.callback.how);
+  const short = sd.backHalf([{ id: 'a', role: 'bleed' }, { id: 'b', role: 'quiet' }, { id: 'c', role: 'split' }, { id: 'd', role: 'object' }, { id: 'e', role: 'quiet' }], [], { id: 'photo-bleed', row: 'a' }, { page: 'place' });
+  assert(short.second && /smaller held beat/.test(short.second.how) && short.callback.row === 'e', JSON.stringify(short));
+  ok('the back half: a transforming practical scene or a smaller held beat, and a close that calls back');
+}
 console.log('hero-subject-deal: all passed');

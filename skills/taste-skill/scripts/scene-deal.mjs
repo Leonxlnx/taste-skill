@@ -232,6 +232,44 @@ export function dealScenes(rows = [], big = {}, o = {}) {
   return rows.map((r, i) => ({ id: r.id, role: role[i], heading: heading[i] }));
 }
 
+/* the back half keeps the story (fix-38 item 7; r18: "stages end by about frame 9 of 14; menus, pricing, FAQ and forms
+   fall back to small type on flat grey; the close rarely calls back"). A second change in the back half: a practical
+   scene that transforms (the menu fills as the week passes, the price follows a slider, the set sheet assembles in the
+   chosen glaze), else a smaller held beat of the big piece; and a close that calls back to the big piece (its last
+   state, its colour, its object). rows: the dealt rows ({ id, family, shows }); returns { second: { row, how }, callback: { row, how } }
+   (plan.json big.second and big.callback) */
+export function backHalf(scenes = [], rows = [], big = {}, o = {}) {
+  const n = scenes.length; if (n < 4) return {};
+  const brief = String(o.brief || ''), page = String(o.page || '');
+  const bigAt = scenes.findIndex((s) => s.id === big.row);
+  const fam = (i) => String(rows[i]?.family || '') + ' ' + String(rows[i]?.shows || '') + ' ' + String(scenes[i]?.id || '');
+  const back = scenes.map((s, i) => i).filter((i) => i >= Math.ceil(n / 2) - (n <= 5 ? 1 : 0) && i < n - 1 && i !== bigAt && i > 0);
+  const glaze = big.glazes?.length ? big.glazes[big.glazes.length - 1].name : '';
+  const change = (i) => {
+    const f = fam(i);
+    if (/menu|dish|kitchen|food/i.test(f) || (/hours|week|menu/i.test(f) && /\b(?:menu|dish|pasta|kitchen)\b/i.test(brief))) return 'the menu fills as the week passes: the days stand in a row and each day’s dishes set in as the scroll reaches it, today’s held largest';
+    if (/pricing|plans?|price/i.test(f)) return page === 'software' || page === 'tech' ? 'the price follows a slider of the one thing it is billed by (seats, events, projects): the figure at display size changes as the handle moves, the plan names beside it' : 'the price follows the choice: the figure at display size changes as the quantity or the set is chosen';
+    if (/booking|form|quote|contact|order|set/i.test(f)) return big.id === 'thrown-piece' ? 'the set sheet assembles in the chosen glaze: as plates, bowls and cups are chosen they stack into the set, drawn in ' + (glaze || 'the chosen glaze') + ', the count and the price at display size' : /\b(?:table|book|booking|seats?)\b/i.test(brief) ? 'the booking fills in as it is chosen: the evening, the time and the seats set in as one large sentence, the button finishing it' : 'the form builds the answer as it is filled: the choices set in as one large sentence above the button';
+    if (/faq|questions/i.test(f)) return 'the questions open one at a time at statement size, the answer replacing the last one, never a boxed accordion of small rows';
+    if (/hours|timetable|event|visit/i.test(f)) return 'the hours as one large line that changes with the day: today held, the week passing under it';
+    return '';
+  };
+  let second = null;
+  for (const i of back) { const how = scenes[i].role === 'practical' ? change(i) : ''; if (how) { second = { row: scenes[i].id, how }; break; } }
+  if (!second) for (const i of back) { const how = change(i); if (how) { second = { row: scenes[i].id, how }; break; } }
+  if (!second) { const i = back.find((j) => ['object', 'screen', 'bleed', 'split'].includes(scenes[j].role)) ?? back[0];
+    if (i !== undefined) second = { row: scenes[i].id, how: 'a smaller held beat (one to two screens): ' + ({ 'thrown-piece': 'the piece turns in its last glaze while the range is named', screen: 'the screen returns in a second state, the result after the turn', 'product-turn': 'the object comes back turned to another side, one quality named', 'exploded-assembly': 'one part comes out alone and is named', 'photo-bleed': 'one picture opens from a crop to the whole frame as the line is read', 'scene-map': 'the drawn route draws its last leg', wordmark: 'one word of the offer rises across the width' }[big.id] || 'one thing of the page changes state as the line is read') }; }
+  const last = scenes[n - 1];
+  const callback = { row: last.id, how: 'calls back to ' + big.id + ': ' + ({
+    'thrown-piece': 'the piece in its last glaze' + (glaze ? ' (' + glaze + ')' : '') + ' or its poster beside the last line, on that glaze’s colour',
+    screen: 'the screen’s last state (the result the page promised), small beside the button or as the ground under it',
+    'product-turn': 'the object at rest, front on, beside the last line', 'exploded-assembly': 'the object whole again beside the last line',
+    'photo-bleed': 'the hero’s picture again in its last light (another crop, never the same frame)', 'scene-map': 'the route’s end point, the place it arrives at',
+    wordmark: 'the name at page width under the last line', 'terrain-flyover': 'the route’s end, the camera at rest',
+  }[big.id] || 'the opening picture’s last state') + '; never a generic band' };
+  return { ...(second ? { second } : {}), callback };
+}
+
 // a library pattern stands only where a module belongs: on a practical row, and on a quiet row when its form is a
 // small spread (a statement, a quote, figures in a sentence, a list of prices or questions set as plain lines)
 export const QUIET_FORMS = /^(?:statement|editorial-statement|quote|testimonial|figures|faq|menu-offer|pricing|hours|logos|logo-row)$/;
