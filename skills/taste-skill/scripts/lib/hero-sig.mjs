@@ -79,16 +79,27 @@ export const describe = s => s ? [TEXT[s.text] || s.text, MEDIA[s.media] || s.me
 // the gate's hero-match: the built hero's signature (check.mjs at 1440x900) against the dealt hero's. Its composition
 // (where the words stand, where the picture stands), the headline's size band when the plan dealt a scale and the
 // alignment when it dealt one; how tall the hero is and whether its picture bleeds stay the template's business
-export function heroMatch(plan, built, heroes) {
+// A type-led hero (its signature shows no picture) dealt together with a picture idea that fills its ground (plan.json
+// picture: a photograph, a ground, a scene; not the type family) is built as both lines say: the picture behind the
+// words, the words over it. That is the dealt composition, not a mismatch (r16: three of six pages waived it).
+// A composed hero (lib/composed.mjs: a [data-scene], the big piece or the signature in the hero, opts.composed) is the
+// builder's scene: only a hero dealt with a picture and built with none still FAILs.
+export const groundBehind = (plan) => !!(plan && plan.picture && plan.picture.id && plan.picture.family && plan.picture.family !== 'type');
+export function heroMatch(plan, built, heroes, opts = {}) {
   if (!plan || !built || built.scene) return [];
   const want = expectedSig(plan, heroes);
   if (!want) return [];
   const { hero, form, sig } = want;
   const parts = [];
-  if (built.text !== sig.text) parts.push(['words', TEXT[built.text] || built.text, TEXT[sig.text] || sig.text]);
-  if (built.media !== sig.media) parts.push(['picture', MEDIA[built.media] || built.media, MEDIA[sig.media] || sig.media]);
-  if (sig.h1 && built.h1 !== sig.h1) parts.push(['headline', 'a ' + built.h1 + ' headline' + (built.px ? ' (' + built.px + 'px)' : ''), 'a ' + sig.h1 + ' one (data-hero-scale="' + sig.h1 + '")']);
-  if (plan.heroAlign && sig.text !== 'over' && built.align !== sig.align) parts.push(['alignment', 'lines aligned ' + built.align, 'lines aligned ' + sig.align + ' (data-hero-align="' + sig.align + '")']);
+  const overGround = sig.media === 'none' && built.media === 'behind' && groundBehind(plan);
+  if (opts.composed) {
+    if (sig.media !== 'none' && built.media === 'none') parts.push(['picture', MEDIA.none, MEDIA[sig.media] || sig.media]);
+  } else {
+    if (built.text !== sig.text && !(overGround && built.text === 'over')) parts.push(['words', TEXT[built.text] || built.text, TEXT[sig.text] || sig.text]);
+    if (built.media !== sig.media && !overGround) parts.push(['picture', MEDIA[built.media] || built.media, MEDIA[sig.media] || sig.media]);
+  }
+  if (opts.composed) { /* the scene's own type */ } else if (sig.h1 && built.h1 !== sig.h1) parts.push(['headline', 'a ' + built.h1 + ' headline' + (built.px ? ' (' + built.px + 'px)' : ''), 'a ' + sig.h1 + ' one (data-hero-scale="' + sig.h1 + '")']);
+  if (!opts.composed && plan.heroAlign && sig.text !== 'over' && built.align !== sig.align) parts.push(['alignment', 'lines aligned ' + built.align, 'lines aligned ' + sig.align + ' (data-hero-align="' + sig.align + '")']);
   if (!parts.length) return [];
   const label = hero.id + (form && !form.startsWith('align-') ? ' (' + (hero.id === 'place' ? 'data-form="' + form + '"' : 'data-headline="' + (form === 'beside' ? 'split' : form) + '"') + ')' : '');
   const msg = 'The hero at 1440 shows ' + parts.map(p => p[1]).join(', ') + ' and the plan dealt ' + label + ' with ' + parts.map(p => p[2]).join(', ') + ', so build the dealt composition: ' + describe(sig) + '.';

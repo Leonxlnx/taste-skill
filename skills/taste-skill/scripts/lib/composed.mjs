@@ -1,0 +1,84 @@
+// The composed licence (v2.5.5): a section built as a scene is composed on purpose, so the checks that read
+// composition (where a block starts and ends, how tall a section is against its content, how columns and rows line up,
+// how headings rank) do not judge inside it; the checks that read breakage always do.
+//
+// Composed, as RULES and SKILL.md name it: [data-scene] other than "practical" (a form, prices, FAQ, hours: boxed
+// panels belong there and are judged), [data-big] (the plan's one big piece), [data-ar-track] (the dealt page
+// architecture) and [data-signature] (the builder's own idea). The licence reaches the section that holds one (the
+// scene is its section: a big piece or a signature inside a section composes that section), or the whole of an
+// architecture's track (a wrapper of several sections). It is read in the browser (composedProbe) and applied to the
+// findings by where they point (licence): the id of the section, or of anything inside it, in the finding's where.
+//
+// Not judged inside a composed scene (LICENSED, each reads composition):
+//   container-edges, row-lines, section-height, section-air, empty-area, empty-band, one-section, split-pair,
+//   hero-screen, hero-fold, edge-left, edge-right, bleed-one-side, spill, lines, one-sided, uneven-columns,
+//   thin-section, split-run, boxed-run, stagger, top-stagger, off-grid, col-edge, right-edge, centre-axis, row-gap,
+//   section-gaps, hole, proximity, heading-scale, heading-align, split-align, tilt, no-visual, text-only, card-visual,
+//   card-layout, half-empty, view-thin, picture-sparse, small-in-frame, headline-narrow, no-scale-contrast,
+//   photo-tall, hero-empty-column, words-beside-picture (finish-checks.mjs leaves a composed section out of
+//   its count; a split scene still counts), cramped (the section's padding,
+//   the heading's gap and the card gap; text against a picture's edge stays), hero-match (the hero's composition; a
+//   hero dealt with a picture and built with none still FAILs: lib/hero-sig.mjs).
+// Judged everywhere (breakage, the house rules, the slop list): overflow and off-viewport, collide, cut-text,
+//   fold-cut, overlap-text, contrast, text-contrast, busy-ground, button-contrast, assets, console-error,
+//   empty-visual, blank-screen, broken, missing, stretched or upscaled photographs (photo-upscale, photo-stretch,
+//   photo-sharp, photo-weight, photo-repeat), perf, reduced-motion, hidden-content and still-wrong (no-script
+//   visibility), tap-size, focus, heading-lines, too-much-text and word-budget, picture-mix and line-diagram,
+//   hairline-heavy, icon-rainbow, mockup-glow, device-bezel, device-satellites, mockup-words, the copy and motion
+//   lints, and every check not named above.
+// (and [data-big-scene], a kit scene's held stage: the kit composes it, lib/scene-stage.mjs)
+export const COMPOSED = '[data-scene]:not([data-scene="practical"]), [data-big], [data-ar-track], [data-signature], [data-big-scene]';
+
+export const LICENSED = new Set([
+  'container-edges', 'row-lines', 'section-height', 'section-air', 'empty-area', 'empty-band', 'one-section', 'split-pair',
+  'hero-screen', 'hero-fold', 'edge-left', 'edge-right', 'bleed-one-side', 'spill', 'lines', 'one-sided', 'uneven-columns',
+  'thin-section', 'split-run', 'boxed-run', 'stagger', 'top-stagger', 'off-grid', 'col-edge', 'right-edge', 'centre-axis',
+  'row-gap', 'section-gaps', 'hole', 'proximity', 'heading-scale', 'heading-align', 'split-align', 'tilt', 'no-visual',
+  'text-only', 'card-visual', 'card-layout', 'half-empty', 'view-thin', 'picture-sparse', 'small-in-frame',
+  'headline-narrow', 'no-scale-contrast', 'photo-tall', 'hero-empty-column', 'cramped',
+]);
+// cramped's text-against-an-edge part (key "edge") is a reading fault, kept everywhere
+const licensedCheck = (f) => LICENSED.has(f.check) && !(f.check === 'cramped' && /^edge/.test(String(f.key || '')));
+
+// in the page (serialised: nothing from module scope). Returns the ids the licence covers, the scenes found, how many
+// composed scopes carry no id (the licence cannot point at them) and whether the hero is one.
+export function composedProbe(COMPOSED) {
+  const roots = [...document.querySelectorAll(COMPOSED)];
+  const scopes = new Set();
+  for (const e of roots) {
+    if (e.matches('[data-ar-track]')) { scopes.add(e); continue; }
+    let s = e.matches('section') ? e : e.closest('section');
+    while (s && s.parentElement && s.parentElement.closest('section')) s = s.parentElement.closest('section');
+    scopes.add(s || e.closest('header, footer, main > *') || e);
+  }
+  // an architecture's track holds its sections: one scope, not each again
+  const top = [...scopes].filter((s) => ![...scopes].some((o) => o !== s && o.contains(s)));
+  const ids = new Set();
+  let unnamed = 0;
+  for (const s of top) {
+    if (s.id) ids.add(s.id); else unnamed++;
+    for (const e of s.querySelectorAll('[id]')) if (e.id) ids.add(e.id);
+  }
+  const hero = document.querySelector('main > .hero, main > section:first-of-type, .hero');
+  const scenes = roots.map((e) => ({ id: e.id || (e.closest('[id]') || {}).id || '', tag: e.localName, scene: e.getAttribute('data-scene'), big: e.getAttribute('data-big'), ar: e.hasAttribute('data-ar-track'), signature: e.hasAttribute('data-signature') }));
+  return { ids: [...ids], scenes, unnamed, hero: !!(hero && top.some((s) => s.contains(hero) || hero.contains(s))) };
+}
+
+// the part of a where that names elements: up to the quoted text a checker adds ("... "the words"")
+const namesOf = (w) => String(w || '').split('"')[0];
+export function inComposed(where, map) {
+  if (!map || !map.ids || !map.ids.length) return false;
+  const w = namesOf(where);
+  if (!w.includes('#')) return false;
+  return map.ids.some((id) => new RegExp('#' + id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w-])').test(w));
+}
+
+// findings (consistency's { check, sel } or the layout check's { rule, where }) split into the kept and the licensed
+export function licence(findings, map) {
+  const kept = [], licensed = [];
+  for (const f of findings || []) {
+    const check = f.check || f.rule;
+    if (licensedCheck({ ...f, check }) && inComposed(f.sel || f.where, map)) licensed.push(f); else kept.push(f);
+  }
+  return { kept, licensed };
+}

@@ -407,8 +407,11 @@ export function finishLib(N) {
   function beside() {
     const hero = heroOf(), out = [];
     const VIS = 'img, picture, video, canvas, svg, ' + MOCK + ', [style*="background-image"]';
+    // a composed scene (lib/composed.mjs) is the plan's own composition and is not counted; a split scene still is
+    const SCENE = '[data-scene]:not([data-scene="practical"]):not([data-scene="split"]), [data-big], [data-ar-track], [data-signature], [data-big-scene]';
     for (const s of sections()) {
       if (s === hero || s.matches('.hero, [class*="hero"]')) continue;
+      if (s.matches(SCENE) || s.closest(SCENE) || s.querySelector(SCENE)) continue;
       const S = s.getBoundingClientRect(); if (S.height < N.besideMinH) continue;
       const vis = [];
       for (const e of s.querySelectorAll(VIS)) {

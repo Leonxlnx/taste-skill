@@ -325,13 +325,14 @@ import { join, resolve, dirname, basename, extname, relative, sep, isAbsolute } 
 import { fileURLToPath } from 'node:url';
 import {partFixture,inspectParts} from './part-fixtures.mjs';
 import { inflateSync } from 'node:zlib';
-import { STOP, norm, words, stem, holds, holdsAny, headingSubjects, copyTerms, headingFindings, itemContext, closingActionMatches } from './heading-copy.mjs';
+import { STOP, norm, words, stem, holds, holdsAny, headingSubjects, copyTerms, headingFindings, itemContext, closingActionMatches, draftless } from './heading-copy.mjs';
 import { areaInSource, suppliedStreet } from './place-address.mjs';
 import { storyProbe, storyFindings, findBeside } from './story-check.mjs';
 import { rulesMod, motionRuleMod } from './rule-checks.mjs';
 import { finishMod } from './finish-checks.mjs';
 import { pictureLangMod, phoneFitMod } from './picture-phone-checks.mjs';
 import { studyMod } from './study-checks.mjs';
+import { COMPOSED, composedProbe, licence } from './lib/composed.mjs';
 import { frameMatches } from './lib/parts.mjs';
 
 const motionAudit = readFileSync(new URL('../assets/layout/motion-audit.js', import.meta.url), 'utf8');
@@ -10690,7 +10691,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
   let glMax = { n: 0, stop: null, items: [] }, glAsked = 0; // the screen with the most live WebGL contexts
   const fxObs = []; // every effect ground seen, with how flat it read
   const btnSeen = new Set(); // buttons already read against their ground (button-contrast)
-  let frame = null, restingProbe = null, previewEvidence = {};
+  let frame = null, restingProbe = null, previewEvidence = {}, composed = null;
   let vw = width, vh = height, docWidth = width, stops = 0, held = [], PG = null, copy = null, secCount = 0, heroNav = false;
   let tm0 = Date.now(); const TM = (n) => { if (process.env.CC_TIMING) { console.error(`  [${width}] ${n}: ${((Date.now() - tm0) / 1000).toFixed(1)} s`); } tm0 = Date.now(); };
   const safe = async (name, fn) => { try { return await fn(); } catch (e) { lose(errors, name, e); return null; } };
@@ -10751,6 +10752,8 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     // the page as the browser built it, for copy-lint (gate.mjs): a dev server or a built app writes its words with
     // a script, so its file or served shell holds none of them
     if (first) await safe('rendered page', async () => writeFile(join(outDir, 'rendered.html'), '<!doctype html>\n' + await tab.eval('document.documentElement.outerHTML')));
+    // the composed scenes (lib/composed.mjs): the ids the composed licence covers, read once on the built page
+    if (first) composed = await safe('composed', () => tab.eval('(' + composedProbe.toString() + ')(' + JSON.stringify(COMPOSED) + ')'));
     await sleep(quick ? 1200 : 400);
     held = (await safe('held', () => tab.eval('window.__cc.findHeld()'))) || [];
     if (PROBE) console.log(`probe @${width}:`, JSON.stringify(await tab.eval(PROBE).catch((e) => e.message), null, 1));
@@ -11750,7 +11753,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
   let n = 0;
   const crops = out.filter((f) => f.stop != null && shots[f.stop] && f.rects && f.rects.length).sort((a, b) => a.stop - b.stop).slice(0, 80);
   for (const f of crops) await cropTo(helper, shots[f.stop], f, vw, vh, `${width}-${String(++n).padStart(2, '0')}-${f.check}.jpg`);
-  return { width, height, frame, previewEvidence, restingProbe, screens: stops, held: held.length, errors, findings: out.map(clean), glAsked };
+  return { width, height, frame, previewEvidence, restingProbe, composed, screens: stops, held: held.length, errors, findings: out.map(clean), glAsked };
 }
 
 // a drawn window on the first screen whose own lines run out of their column and under another pane of it (a column
@@ -12048,6 +12051,17 @@ const missed = [...report.widths.filter((w) => w.failed).map((w) => w.width), ..
 if (missed.length) { report.notCheckedAt = missed; if (!code) code = 2; }
 // the dealt kit scene's held stage: its picture, height and air checks are a WARN there (lib/scene-stage.mjs)
 try { const { sceneStage } = await import('./lib/scene-stage.mjs'); const src = PAGE_FILE ? readFileSync(PAGE_FILE, 'utf8') : ''; for (const w of report.widths) w.findings = sceneStage(w.findings, src); if (report.narrow) report.narrow.findings = sceneStage(report.narrow.findings, src); if (report.sweep) report.sweep.findings = sceneStage(report.sweep.findings, src); } catch (e) { console.error('consistency: scene stage: ' + e.message); }
+// the composed licence (lib/composed.mjs): inside a scene, an architecture's track, or the section of the big piece or
+// the signature, the checks that read composition do not judge; what they found is kept in report.licensed, never counted
+report.composed = report.widths.find((w) => w.composed)?.composed || null;
+for (const w of report.widths) delete w.composed;
+if (report.composed) {
+  report.licensed = [];
+  const lic = (list, width) => { const L = licence(list, report.composed); report.licensed.push(...L.licensed.map((f) => ({ ...f, width: f.width || width }))); return L.kept; };
+  for (const w of report.widths) w.findings = lic(w.findings, w.width);
+  if (report.sweep) report.sweep.findings = lic(report.sweep.findings);
+  if (report.narrow) report.narrow.findings = lic(report.narrow.findings, report.narrow.width);
+}
 // what caption or empty-visual told at one width is not told again by the visuals block at another (caption reads once)
 { const all = report.widths.flatMap((w) => w.findings); for (const w of report.widths) w.findings = w.findings.filter((f) => !sameFault(f, all)); }
 const lists = [...report.widths.map((w) => w.findings), report.sweep ? report.sweep.findings : [], report.narrow ? report.narrow.findings : []];
