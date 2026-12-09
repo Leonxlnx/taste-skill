@@ -2775,7 +2775,7 @@ function measure(opt) {
         footer.querySelector('.ts-gradient,.closing__cta h2,[data-family="closing-action"],form');
       if (closing) dOff.push(off(closing, null, 'Move the closing action and its ground to the last section of main. Keep the name, links and legal line in the footer.'));
     }
-    if (main) for (const c of main.children) if (okChild(c) && !liftWrapper(c) && !rideBar(c) && TU(c) !== 'SECTION') dOff.push(off(c, null, `a <${c.tagName.toLowerCase()}> sits directly in <main>: every part of <main> is a <section>`));
+    if (main) for (const c of main.children) if (okChild(c) && !liftWrapper(c) && !rideBar(c) && !arWrapper(c) && TU(c) !== 'SECTION') dOff.push(off(c, null, `a <${c.tagName.toLowerCase()}> sits directly in <main>: every part of <main> is a <section>`));
     const effBg = (el) => { for (let e = el; e; e = e.parentElement) { const c = cs(e).backgroundColor; if (alpha(c) > 0.01) return c; } return 'rgb(255, 255, 255)'; };
     for (const s of S) {
       if (s.el.matches('section[data-own]')) continue;
