@@ -43,6 +43,9 @@ const ok = (m) => console.log('ok - ' + m);
   assert.deepEqual(ids(licensed), ['container-edges section#band > img.band-pic', 'row-lines p#band-cap', 'section-height section#band', 'empty-band section#menu / section#band', 'cramped #band pad', 'one-sided #story figure.x "A photo"'], 'licensed: ' + JSON.stringify(ids(licensed)));
   assert.deepEqual(ids(kept), ['cramped #band edge', 'contrast section#band > div.wrap > h2', 'cut-text section#band h2', 'container-edges section#bandit > p', 'container-edges section#menu > p', 'console-error #story'], 'kept: ' + JSON.stringify(ids(kept)));
   assert(licence(F, null).kept.length === F.length && licence(F, { ids: [] }).kept.length === F.length, 'no composed scene: everything kept');
+  // a scene with no id, found by its tag and first class (the probe gives one only when no other section shares it)
+  const byName = licence([{ check: 'section-height', sev: 'FAIL', sel: 'main > section.height:nth-of-type(3)' }, { rule: 'one-sided', where: 'section.height (section 3)' }, { check: 'section-height', sev: 'FAIL', sel: 'main > section.heights' }], { ids: [], names: ['section.height'] });
+  assert.equal(byName.licensed.length, 2, 'by name: ' + JSON.stringify(byName));
   for (const c of ['contrast', 'cut-text', 'off-viewport', 'collide', 'photo-upscale', 'console-error', 'reduced-motion', 'hidden-content', 'too-much-text', 'heading-lines', 'hairline-heavy', 'mockup-glow', 'picture-mix', 'busy-ground']) assert(!LICENSED.has(c), c + ' is breakage or a house rule: never licensed');
   assert(/\[data-scene\]:not\(\[data-scene="practical"\]\)/.test(COMPOSED) && /\[data-big\]/.test(COMPOSED) && /\[data-ar-track\]/.test(COMPOSED) && /\[data-signature\]/.test(COMPOSED), 'the composed selector: ' + COMPOSED);
   ok('licence(): composition checks inside a composed section are licensed (by id, the text part ignored), breakage and other sections kept');

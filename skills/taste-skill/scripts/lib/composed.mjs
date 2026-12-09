@@ -27,6 +27,11 @@
 //   hairline-heavy, icon-rainbow, mockup-glow, device-bezel, device-satellites, mockup-words, the copy and motion
 //   lints, and every check not named above.
 // (and [data-big-scene], a kit scene's held stage: the kit composes it, lib/scene-stage.mjs)
+// the seven scene roles a section carries (data-scene="<role>", RULES' contract); any other data-scene value is the objects
+// kit's mount (product-turntable, exploded-layers, split-reveal, dot-object, dither-sequence), which the effect checks read
+export const SCENE_ROLES = ['bleed', 'display', 'object', 'screen', 'split', 'quiet', 'practical'];
+// the objects kit's mounts alone, as a selector: [data-scene] whose value is no role
+export const SCENE_MOUNT = '[data-scene]:not(' + SCENE_ROLES.map((r) => '[data-scene=' + r + ']').join(',') + ')';
 export const COMPOSED = '[data-scene]:not([data-scene="practical"]), [data-big], [data-ar-track], [data-signature], [data-big-scene]';
 
 export const LICENSED = new Set([
@@ -53,24 +58,33 @@ export function composedProbe(COMPOSED) {
   }
   // an architecture's track holds its sections: one scope, not each again
   const top = [...scopes].filter((s) => ![...scopes].some((o) => o !== s && o.contains(s)));
-  const ids = new Set();
+  const ids = new Set(), names = [];
   let unnamed = 0;
+  // a scope with no id is found by its tag and first class (section.height) when no section outside the licence shares it
+  const all = [...document.querySelectorAll('section, article, [data-ar-track]')];
   for (const s of top) {
-    if (s.id) ids.add(s.id); else unnamed++;
+    if (s.id) ids.add(s.id);
+    else {
+      const c = [...s.classList].find((x) => /^[A-Za-z_][\w-]*$/.test(x)), token = c ? s.localName + '.' + c : '';
+      if (token && all.every((o) => !o.matches(token) || top.some((t) => t.contains(o)))) names.push(token); else unnamed++;
+    }
     for (const e of s.querySelectorAll('[id]')) if (e.id) ids.add(e.id);
   }
   const hero = document.querySelector('main > .hero, main > section:first-of-type, .hero');
   const scenes = roots.map((e) => ({ id: e.id || (e.closest('[id]') || {}).id || '', tag: e.localName, scene: e.getAttribute('data-scene'), big: e.getAttribute('data-big'), ar: e.hasAttribute('data-ar-track'), signature: e.hasAttribute('data-signature') }));
-  return { ids: [...ids], scenes, unnamed, hero: !!(hero && top.some((s) => s.contains(hero) || hero.contains(s))) };
+  return { ids: [...ids], names: [...new Set(names)], scenes, unnamed, hero: !!(hero && top.some((s) => s.contains(hero) || hero.contains(s))) };
 }
 
 // the part of a where that names elements: up to the quoted text a checker adds ("... "the words"")
 const namesOf = (w) => String(w || '').split('"')[0];
 export function inComposed(where, map) {
-  if (!map || !map.ids || !map.ids.length) return false;
+  if (!map || !((map.ids && map.ids.length) || (map.names && map.names.length))) return false;
   const w = namesOf(where);
+  const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // a scope with no id, by its tag and first class: section.height, section.height.band, section.height:nth-of-type(3)
+  if ((map.names || []).some((n) => new RegExp('(^|[\\s>(/])' + esc(n) + '(?![\\w-])').test(w))) return true;
   if (!w.includes('#')) return false;
-  return map.ids.some((id) => new RegExp('#' + id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w-])').test(w));
+  return (map.ids || []).some((id) => new RegExp('#' + id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w-])').test(w));
 }
 
 // findings (consistency's { check, sel } or the layout check's { rule, where }) split into the kept and the licensed

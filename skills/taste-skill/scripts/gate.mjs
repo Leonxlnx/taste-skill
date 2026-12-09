@@ -1077,7 +1077,7 @@ async function browserChecks(target, proj, opts, gateDir) {
       // the composed scenes the checker found (lib/composed.mjs) and what the licence left unjudged there
       res.composed = rep.composed || null;
       res.licensed = (rep.licensed || []).map(f => ({ check: f.check, where: f.sel || '(the page)', widths: [f.width].filter(Boolean), from: 'consistency' }));
-      if (res.composed && res.composed.unnamed) res.warns.push({ check: 'composed-unnamed', where: '(the page)', msg: `${res.composed.unnamed} composed scene${res.composed.unnamed > 1 ? 's carry' : ' carries'} no id, so the composed licence cannot point at ${res.composed.unnamed > 1 ? 'them' : 'it'}: its composition is judged like any section's`, fix: 'give every section marked data-scene, data-big, data-ar-track or data-signature (or the section that holds one) an id', widths: [1440], from: 'consistency' });
+      if (res.composed && res.composed.unnamed) res.warns.push({ check: 'composed-unnamed', where: '(the page)', msg: `${res.composed.unnamed} composed scene${res.composed.unnamed > 1 ? 's carry' : ' carries'} no id, so the composed licence cannot point at ${res.composed.unnamed > 1 ? 'them' : 'it'}: its composition is judged like any section's`, fix: 'give every section marked data-scene, data-big, data-ar-track or data-signature (or the section that holds one) an id, or a first class no other section shares', widths: [1440], from: 'consistency' });
       const lists = [...rep.widths.map(w => w.findings.map(f => ({ ...f, width: w.width }))), ...(rep.sweep ? [rep.sweep.findings] : []), ...(rep.narrow ? [rep.narrow.findings] : [])];
       for (const f of lists.flat()) {
         const item = { check: f.check, where: (f.sel || '(the page)') + (f.text ? ` "${String(f.text).slice(0, 40)}"` : ''), msg: f.msg || '', fix: f.fix || '', widths: [f.width].filter(Boolean), from: 'consistency', ...(UNWAIVABLE.has(f.check) && f.sev === 'FAIL' ? { hard: true } : {}) };
@@ -1484,7 +1484,7 @@ else if (state.fp === FP && state.found && Array.isArray(state.found.crashed) &&
     const staticFails = stat.filter(f=>f.check!=='play-dead' || !covered.has(f.at));
     found = { asks: c.asks || [], fails: mergeFamilies(merge([...staticFails, ...b.fails, ...sourceFails, ...mo.fails, ...dd.fails, ...hm, ...sig])), warns: merge([...b.warns, ...c.warns, ...mo.warns, ...dd.warns, ...handoffs, ...pp, ...thrown]), crashed: [...c.crashed, ...mo.crashed, ...b.crashed, ...skipped], seconds: b.seconds || {},
       // the composed licence (lib/composed.mjs): the scenes found and what was not judged inside them
-      composed: b.composed ? { ids: b.composed.ids, scenes: b.composed.scenes, hero: b.composed.hero, unnamed: b.composed.unnamed } : null, licensed: b.licensed || [] };
+      composed: b.composed ? { ids: b.composed.ids, names: b.composed.names || [], scenes: b.composed.scenes, hero: b.composed.hero, unnamed: b.composed.unnamed } : null, licensed: b.licensed || [] };
   } catch (e) {
     for (const c of children) killTree(c);
     found = { fails: [], warns: [], crashed: ['the gate itself failed: ' + e.message], seconds: {} };

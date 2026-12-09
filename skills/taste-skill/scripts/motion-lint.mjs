@@ -117,7 +117,8 @@ const isZeroScale = (v) => /\bscale\(\s*0(\.0+)?\s*(,\s*0(\.0+)?\s*)?\)|\bscale3
 const UI_SEL = /:(hover|focus|focus-visible|focus-within|active)\b|\b(btn|button|nav|menu|tab|link|chip|pill|switch|check|field|input|select|toggle)\b/i;
 const MEDIA_SEL = /\b(img|video|picture|frame__img|tile__media|m-zoom)\b/i;
 const LOOP_SEL = /data-m-loop|data-ui|data-moment|data-fx|data-big-scene|\.loop|spinner|caret|marquee|ticker/i;
-const ENTRANCE_SEL = /data-enter|m-enter|m-rv|is-entering|data-moment|data-scene|data-big-scene/i;
+// (data-scene with a v2.5.5 scene role is a section's role, never the objects kit's scene mount)
+const ENTRANCE_SEL = /data-enter|m-enter|m-rv|is-entering|data-moment|data-scene(?!\s*[~|^$*]?=\s*["']?(?:bleed|display|object|screen|split|quiet|practical)\b)|data-big-scene/i;
 // 8 Dec (motion-detail): a page's own scroll entrance, by its usual names; text, by tag or class
 const REVEAL_SEL = /(?:\b|-)(?:reveal|in-?view|is-visible|is-inview|fade-?in|fade-?up|appear|aos|animate-in|slide-up|m-rv)\b|\[data-(?:reveal|aos)\b/i;
 const TEXT_SEL = /(?:^|[\s>+~,(])(?:h[1-6]|p)\b|\.(?:lead|title|headline|heading|intro|copy|text)\b/i;

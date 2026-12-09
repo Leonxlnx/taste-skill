@@ -697,8 +697,10 @@ function effectSignals(scan) {
   const page = (scan.files.find((f) => f.isPage) || { text: '' }).text;
   const css = scan.files.filter((f) => f.kind === 'css').map((f) => f.text).join('\n') + '\n' + page;
   const attr = (a) => (page.match(new RegExp('<[^>]+\\sdata-' + a + '(?=[\\s=>/])', 'g')) || []).length;
+  // (data-scene with a scene role, v2.5.5's section contract, is no objects-kit mount: lib/composed.mjs SCENE_ROLES)
+  const roles = (page.match(/<[^>]+\sdata-scene\s*=\s*["']?(?:bleed|display|object|screen|split|quiet|practical)["'\s>]/g) || []).length;
   return {
-    dataFx: attr('fx'), dataScene: attr('scene') + attr('big-scene'), dataBigScene: attr('big-scene'), dataPrint: attr('print'), dataMoment: attr('moment'),
+    dataFx: attr('fx'), dataScene: attr('scene') - roles + attr('big-scene'), dataBigScene: attr('big-scene'), dataPrint: attr('print'), dataMoment: attr('moment'),
     photoObjects: [...new Set([...all.matchAll(/objects\/(photo-halftone|photo-dither|photo-engraving|dot-object|dither-sequence|exploded-layers|split-reveal)\b/g)].map((m) => m[1]))],
     shaderStrings: scan.files.reduce((n, f) => n + shadersOf(f).length, 0),
     // (a dealt moment's own files follow the scroll inside its section: effect-kind judges the moment. Only the kit's own
@@ -816,7 +818,7 @@ function visualProbe(o) {
     if (tag === 'svg' && el.parentElement && el.parentElement.closest('svg')) continue;
     // lettering in a heading (the type kit's drawn wordmark) is type, not a visual a caption could sit under
     if (tag === 'svg' && el.closest('h1, h2, .tt-wordmark, [data-wordmark]')) continue;
-    const media = /^(img|canvas|video|svg)$/.test(tag), mount = el.matches('[data-fx],[data-print],[data-product],[data-scene],[data-webgl],[data-diagram]');
+    const media = /^(img|canvas|video|svg)$/.test(tag), mount = el.matches('[data-fx],[data-print],[data-product],[data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]),[data-webgl],[data-diagram]');
     // a background picture is a url that is no data: texture (a grain or noise tile under a card is its ground)
     const bg = !media && !mount && picUrls(cs(el).backgroundImage).length > 0 && !/^(body|html|main|section|header|footer|article|nav|aside)$/.test(tag);
     if (!(media || mount || bg) || !vis(el)) continue;
@@ -1008,7 +1010,7 @@ function kindProbe() {
   const first = (s) => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return r.width >= 1 && r.height >= 1 ? { sel: sel(e), doc: { left: Math.round(Math.max(0, r.left)), top: Math.round(r.top + scrollY), width: Math.round(Math.min(W, r.right) - Math.max(0, r.left)), height: Math.round(r.height) } } : { sel: sel(e), doc: null }; };
   // the page's own prints: a [data-print] inside a scene is that scene's part (2.5.3: hinged-sheets marks its nine
   // lines of fine print data-print, and a gaming page was told of "10 big scenes")
-  const ownPrints = () => [...document.querySelectorAll('[data-print]')].filter((e) => !(e.parentElement && e.parentElement.closest('[data-scene], [data-big-scene]')));
+  const ownPrints = () => [...document.querySelectorAll('[data-print]')].filter((e) => !(e.parentElement && e.parentElement.closest('[data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]), [data-big-scene]')));
   // the canvases holding a live context now (the guard's list, lost and dropped ones left out)
   const live = [];
   try { for (const x of (G && G.list) || []) { const c = x.c && x.c.deref && x.c.deref(), g = x.g && x.g.deref && x.g.deref(); if (!c || !g || !c.isConnected) continue; try { if (g.isContextLost()) continue; } catch (e) { continue; } live.push(c); } } catch (e) { /* guard changed */ }
@@ -1021,9 +1023,9 @@ function kindProbe() {
     fxIds: [...document.querySelectorAll('[data-fx]')].map((e) => String(e.getAttribute('data-fx') || '').trim().split(/[\s:]/)[0]),
     bigIds: [...document.querySelectorAll('[data-big-scene]')].map((e) => String(e.getAttribute('data-big-scene') || '').trim()),
     retiredMoments: q('[data-moment][data-moment-still="retired"]'),
-    ownSections: q('section[data-own]'), dataFx: q('[data-fx]'), dataScene: q('[data-scene], [data-big-scene]'), dataPrint: ownPrints().length, dataMoment: q('[data-scroll-moment], [data-moment]'),
+    ownSections: q('section[data-own]'), dataFx: q('[data-fx]'), dataScene: q('[data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]), [data-big-scene]'), dataPrint: ownPrints().length, dataMoment: q('[data-scroll-moment], [data-moment]'),
     bigScene: q('[data-big-scene]'), fxBeside: [...document.querySelectorAll('[data-fx]')].filter((e) => !e.closest('[data-big-scene], [data-scroll-moment], [data-moment][data-moment-mounted]')).length,
-    mount: first('[data-fx], [data-scene], [data-big-scene], [data-print]'), moment: first('[data-scroll-moment], [data-moment]'),
+    mount: first('[data-fx], [data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]), [data-big-scene], [data-print]'), moment: first('[data-scroll-moment], [data-moment]'),
     // the hero's entrance (motion.md): data-enter on the hero section and the head line that sets html.m-enter; a hero
     // that holds a big scene with its own load motion writes data-enter="off" (motion.md), and the scene is its entrance
     enter: { hero: first('main > section.hero, section.hero, .hero'), data: !!document.querySelector('.hero[data-enter]:not([data-enter="off"])'), head: document.documentElement.classList.contains('m-enter'), scene: !!document.querySelector('.hero[data-enter="off"][data-big-scene], .hero[data-enter="off"] [data-big-scene]') },
@@ -1033,7 +1035,7 @@ function kindProbe() {
     // refusal is counted once more by the guard); big: a large live canvas that is no data-fx ground and no part of a
     // scene (bigGlNonFx)
     gl: G ? { asked: (G.asked || 0) - (G.prodAsked || 0), created: Math.max(0, ((G.asked || 0) - (G.prodAsked || 0)) - ((G.refused || 0) - (G.prodRefused || 0))), prodAsked: G.prodAsked || 0, peak: G.peak, at: (G.peakAt || []).slice(0, 8), refused: G.refused,
-      big: live.filter((c) => { const r = c.getBoundingClientRect(); return r.width >= 0.5 * W && r.height >= 0.4 * H && !prodEls.has(c) && !c.closest('[data-fx], [data-fx-mounted], [data-scene], [data-big-scene], [data-product]') && !c.matches('.ground > .gr-canvas'); }).length,   // (a grounds-kit shader ground's canvas is the section's ground, no scene)
+      big: live.filter((c) => { const r = c.getBoundingClientRect(); return r.width >= 0.5 * W && r.height >= 0.4 * H && !prodEls.has(c) && !c.closest('[data-fx], [data-fx-mounted], [data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]), [data-big-scene], [data-product]') && !c.matches('.ground > .gr-canvas'); }).length,   // (a grounds-kit shader ground's canvas is the section's ground, no scene)
       outsidePrint: (() => { try { return ((G && G.list) || []).map((x) => x.c && x.c.deref && x.c.deref()).filter((c) => c && !prodEls.has(c) && !c.closest('[data-print], [data-product]')).length; } catch (e) { return G.asked; } })() } : null,
     canvas: (() => { try { const c = live[0] || ((G && G.list) || []).map((x) => x.c && x.c.deref && x.c.deref()).find((e) => e && e.isConnected); if (c) { c.setAttribute('data-vx-gl', ''); const f = first('[data-vx-gl]'); c.removeAttribute('data-vx-gl'); return f; } } catch (e) { /* guard changed */ } return first('canvas'); })(),
     fetched: fetched.slice(0, 300),
@@ -4668,7 +4670,10 @@ const GL_GUARD = `(() => {
   // a context asked for by a product's own render (a [data-product] frame, its canvas often off the page by the time the
   // checker looks: freed after a still) is the picture of the product, never an effect: known by its host at the time of
   // the ask, or by the render kit's own files in the call stack
-  const subject = c => c && c.closest && !c.closest('[data-fx],[data-scene],[data-big-scene],[data-print]') && c.closest('[data-product],[data-ui],[data-diagram],.app-frame,canvas[aria-label]');
+  const subject = c => c && c.closest && !c.closest('[data-fx],[data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]),[data-big-scene],[data-print]') && c.closest('[data-product],[data-ui],[data-diagram],.app-frame,canvas[aria-label]')
+    // v2.5.5: the plan's big piece ([data-big]: the three kit's product turn, a drawn scene) is the page's picture on any
+    // kind, never an effect; a shader ground ([data-fx]) stays an effect wherever it sits
+    || (c && c.closest && c.closest('[data-big]') && !c.closest('[data-fx],[data-fx-mounted]'));
   const isProd = (c) => {
     try { if (subject(c)) return true; } catch (e) {}
     try { return /\\/objects\\/product-render\\//.test(String(new Error().stack || '')); } catch (e) { return false; }
@@ -9102,7 +9107,7 @@ function lib(itemContext) {
     const GG = window.__ccgl, glCv = new Set();
     try { for (const x of (GG && GG.list) || []) { const c = x.c && x.c.deref && x.c.deref(); if (c) glCv.add(c); } } catch (e) { /* guard changed */ }
     const isGl = (cv) => !GG || !Array.isArray(GG.list) || glCv.has(cv) || !!(GG.refusedEls && GG.refusedEls.has(cv));
-    for (const cv of document.querySelectorAll('canvas')) { if (!isGl(cv)) continue; const h = cv.closest('[data-fx], [data-fx-mounted], [data-object], [data-scene]') || cv.parentElement; if (h) hosts.add(h); }
+    for (const cv of document.querySelectorAll('canvas')) { if (!isGl(cv)) continue; const h = cv.closest('[data-fx], [data-fx-mounted], [data-object], [data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical])') || cv.parentElement; if (h) hosts.add(h); }
     for (const h of document.querySelectorAll('[data-fx], [data-fx-mounted]')) hosts.add(h);
     for (const h of hosts) {
       if (inFixed(h) || h.closest('dialog, [role="menu"], .nav__menu, [hidden]')) continue;
@@ -9203,7 +9208,7 @@ function lib(itemContext) {
       const q = cv.getBoundingClientRect(); if (q.width < 120 || q.height < 80) continue;
       const kit0 = /\bpk-canvas\b/.test(cv.className || '');
       // an effect ground, a scene or a printed object keeps its own still picture as its fallback: not a photograph
-      if (!kit0 && cv.closest('[data-fx], [data-fx-mounted], [data-scene], [data-big-scene], [data-print], [data-product], [data-object], [data-moment][data-moment-mounted], [data-scroll-moment]')) continue;
+      if (!kit0 && cv.closest('[data-fx], [data-fx-mounted], [data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]), [data-big-scene], [data-print], [data-product], [data-object], [data-moment][data-moment-mounted], [data-scroll-moment]')) continue;
       const host = cv.closest('.frame, .panel, figure, [data-photo]') || cv.parentElement; if (!host) continue;
       let photo = null;
       for (const im of host.querySelectorAll('img')) {
@@ -11666,7 +11671,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       // a product with a technical subject is tech (TECH, the one verdict effect-kind's kindFrom gives too): no effects-fit
       if (first && (G ? G.asked - (G.prodAsked || 0) : 0) > 0 && /^(place|service|product)$/.test(TYPE) && !TECH) {
         const fx = [...new Set([...glMax.items.map((i) => i.name), ...((G && G.at) || [])])].slice(0, 5);
-        const grounds = (await tab.eval(`[...document.querySelectorAll('[data-fx], [data-fx-mounted], [data-scene], [data-big-scene]')].map((e) => e.getAttribute('data-fx') || e.getAttribute('data-scene') || e.getAttribute('data-big-scene') || 'an effect').slice(0, 4)`).catch(() => [])) || [];
+        const grounds = (await tab.eval(`[...document.querySelectorAll('[data-fx], [data-fx-mounted], [data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]), [data-big-scene]')].map((e) => e.getAttribute('data-fx') || e.getAttribute('data-scene') || e.getAttribute('data-big-scene') || 'an effect').slice(0, 4)`).catch(() => [])) || [];
         const pr = (await tab.eval('window.__cc.moreChecks().prints.length').catch(() => 0)) || 0;
         // 2.5.2: one quiet treatment (meta "treatment": true) in one context, beside a scene that fits, is allowed
         // (the helpers live in the visuals module: visualMod.kit; named bare here they were never defined)

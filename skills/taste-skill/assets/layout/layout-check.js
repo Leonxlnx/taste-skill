@@ -151,7 +151,7 @@ window.lyRules = (() => {
   function holdsStage(section) {
     if (section.matches('.mo-cl__under') && section.parentElement?.matches('[data-moment="closing-lift"].is-live') &&
         section.previousElementSibling?.matches('.mo-cl__sheet') && getComputedStyle(section).position === 'sticky') return true;
-    if (section.matches('[data-big-scene],[data-scene],.sc') || section.querySelector('[data-big-scene],[data-scene]')) return true;
+    if (section.matches('[data-big-scene],[data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]),.sc') || section.querySelector('[data-big-scene],[data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical])')) return true;
     return [section,...section.querySelectorAll('[data-moment]')].filter(m=>m.matches('[data-moment]')).some(m=>
       [m,...m.querySelectorAll('*')].some(e=>getComputedStyle(e).position==='sticky' && e.getBoundingClientRect().height>0));
   }
@@ -202,7 +202,7 @@ window.lyRules = (() => {
           if (b > top && a < bottom && b > a) painted.push([Math.max(top,a),Math.min(bottom,b)]);
         }
       }
-      const layers=[...section.querySelectorAll('img,video,canvas,svg,.app-frame,[role=img],.layer,[data-scene],[data-big-scene],[data-moment]:not(section)')];
+      const layers=[...section.querySelectorAll('img,video,canvas,svg,.app-frame,[role=img],.layer,[data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]),[data-big-scene],[data-moment]:not(section)')];
       if (/url\(|image-set\(/.test(getComputedStyle(section).backgroundImage)) layers.push(section);
       for (const el of layers) {
         const r=el.getBoundingClientRect();
@@ -585,7 +585,7 @@ window.lyCheck = function lyCheck(opts = {}) {
     if (full || window.lyRules.edgePicture(el)) continue;
     // a dealt scene's stage places and moves its own parts (a sheet tipping in from one edge): its parts are the scene's
     // geometry, never a block left running out to one side (r12 Ostra, sheets-tip-in-and-away)
-    if ((bleedR || bleedL) && el.closest('[data-big-scene], [data-scene]')) continue;
+    if ((bleedR || bleedL) && el.closest('[data-big-scene], [data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical])')) continue;
     if (bleedR) { add('bleed-one-side', name(el), `runs from x ${R1(r.left)} out to the right viewport edge; the left side stays at ${R1(L)}`); continue; }
     if (bleedL) { add('bleed-one-side', name(el), `runs from the left viewport edge to x ${R1(r.right)}; the right side stays at ${R1(vw - R)} from the edge`); continue; }
     if (r.left < L - tol || r.right > R + tol) {

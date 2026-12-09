@@ -178,7 +178,7 @@ function sectionsProbe(o) {
   secs.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
   window.__tilesSecs = secs;
   // a held stage: a sticky panel 60% of the screen each way, a GSAP pin, or a scroll scene (its height is its runway)
-  const held = (e) => e.matches('[data-scene], [data-big-scene], .pin-spacer') || !!e.closest("[data-scene], [data-big-scene]") || !!e.querySelector('.pin-spacer, [data-scene], [data-big-scene]') ||
+  const held = (e) => e.matches('[data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]), [data-big-scene], .pin-spacer') || !!e.closest("[data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]), [data-big-scene]") || !!e.querySelector('.pin-spacer, [data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]), [data-big-scene]') ||
     [...e.querySelectorAll('*')].some((x) => { if (getComputedStyle(x).position !== 'sticky') return false; const q = x.getBoundingClientRect(); return q.width >= vw * 0.6 && q.height >= H * 0.6; });
   const label = (e) => (e ? e.innerText || e.textContent || '' : '').replace(/\s+/g, ' ').trim().slice(0, 40);
   const sections = secs.map((e) => {
@@ -386,7 +386,7 @@ try {
   const picsIn = `new Promise(res => { const t0 = performance.now(); const pend = () => [...document.images].filter(i => { if (i.complete || !i.getAttribute('src')) return false; const r = i.getBoundingClientRect(); return r.width > 8 && r.bottom > 0 && r.top < innerHeight; }); (function w() { const p = pend(); if (!p.length || performance.now() - t0 > 3000) res(p.map(i => (i.currentSrc || i.getAttribute('src') || '').split('/').pop().slice(0, 60))); else setTimeout(w, 100); })(); })`;
   // a WebGL ground or object on screen (mounted as it came into view) gets one more settle and two frames to draw its
   // first picture, so it is not shot as its bare ground
-  const fxWait = `(() => { const on = [...document.querySelectorAll("canvas, [data-fx], [data-fx-mounted], [data-object], [data-scene], [data-big-scene]")].some(e => { const r = e.getBoundingClientRect(); return r.width > 40 && r.height > 40 && r.bottom > 0 && r.top < innerHeight; }); return on ? new Promise(r => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(() => r(1))), ${settle})) : 0; })()`;
+  const fxWait = `(() => { const on = [...document.querySelectorAll("canvas, [data-fx], [data-fx-mounted], [data-object], [data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]), [data-big-scene]")].some(e => { const r = e.getBoundingClientRect(); return r.width > 40 && r.height > 40 && r.bottom > 0 && r.top < innerHeight; }); return on ? new Promise(r => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(() => r(1))), ${settle})) : 0; })()`;
   const grab = async () => { const { data } = await S('Page.captureScreenshot', { format: 'png' }); return decodePNG(Buffer.from(data, 'base64')); };
   // the first screen, as the visitor lands on it
   await at(0);
