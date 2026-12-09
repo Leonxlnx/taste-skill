@@ -817,7 +817,9 @@ function visualProbe(o) {
     if (tag !== 'svg' && el.closest('svg')) continue;
     if (tag === 'svg' && el.parentElement && el.parentElement.closest('svg')) continue;
     // lettering in a heading (the type kit's drawn wordmark) is type, not a visual a caption could sit under
-    if (tag === 'svg' && el.closest('h1, h2, .tt-wordmark, [data-wordmark]')) continue;
+    if (tag === 'svg' && el.closest('h1, h2, .tt-wordmark, [data-wordmark], [data-part="footer-ghost-name"] .gn__word')) continue;
+    // (an svg that draws only text is a word set as type: no picture to be empty; the ghost-name part's outlined word is above)
+    if (tag === 'svg' && el.querySelector('text') && !el.querySelector('path, rect, circle, ellipse, polygon, polyline, line, image, use, foreignObject')) continue;
     const media = /^(img|canvas|video|svg)$/.test(tag), mount = el.matches('[data-fx],[data-print],[data-product],[data-scene]:not([data-scene=bleed],[data-scene=display],[data-scene=object],[data-scene=screen],[data-scene=split],[data-scene=quiet],[data-scene=practical]),[data-webgl],[data-diagram]');
     // a background picture is a url that is no data: texture (a grain or noise tile under a card is its ground)
     const bg = !media && !mount && picUrls(cs(el).backgroundImage).length > 0 && !/^(body|html|main|section|header|footer|article|nav|aside)$/.test(tag);
@@ -2582,6 +2584,13 @@ function measure(opt) {
     for (const k of s.el.children) {
       if (k === s.wrap || !/^(IMG|PICTURE|VIDEO|CANVAS|FIGURE)$/.test(TU(k)) || !visible(k) || /absolute|fixed/.test(cs(k).position)) continue;
       const r = rectOf(k); if (r.r - r.l >= W * 0.95 && r.b - r.t >= 120) runs.push([r.t, r.b]);
+    }
+    // a word set in an svg (the footer-ghost-name part's ghost word, outlined or as text, aria-hidden by design, its feet cropped
+    // by the footer's edge) is the band's content, never an empty band (r19 Tracewell waived it)
+    for (const g of s.el.querySelectorAll('svg')) {
+      const ghost = !!g.closest('[data-part="footer-ghost-name"] .gn__word'), textOnly = !!g.querySelector('text') && !g.querySelector('path, rect, circle, ellipse, polygon, polyline, line, image, use, foreignObject');
+      if (!(ghost || textOnly) || !visible(g)) continue;
+      const r = rectOf(g); if (r.b - r.t >= 40) runs.push([r.t, Math.min(r.b, s.bottom)]);
     }
     for (const d of decoBySec[s.i]) {
       if (d.el === s.el || d.el === s.wrap || (s.wrap && !s.wrap.contains(d.el))) continue;
@@ -7556,6 +7565,11 @@ function lib(itemContext) {
     const SCALE_CHANGE = '.tt-statement, .tt-edge, .tt-figure, [data-scale-jump]';
     const heads = [];
     const closingSection = document.querySelector('main > section:last-of-type');
+    // the scene layer's heading role (references/scene.md, Heading roles): .h-display, .h-statement, .h-quiet, or a plain h2
+    // in a bleed, display, object, screen, split or practical scene, which reads as a statement; '' outside the scene layer
+    const headRole = (h) => { const c = h.closest('.h-display, .h-statement, .h-quiet'); if (c) return c.classList.contains('h-display') ? 'display' : c.classList.contains('h-statement') ? 'statement' : 'quiet';
+      const s = h.tagName === 'H2' && h.closest('[data-scene]'), r = s && s.getAttribute('data-scene');
+      return ['bleed', 'display', 'object', 'screen', 'split', 'practical'].includes(r) ? 'statement' : r === 'quiet' ? 'quiet' : ''; };
     for (const h of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
       if (inDrawn(h) || inFixed(h) || h.closest('dialog, .nav__menu, [role="menu"], header nav') || !visible(h)) continue;
       let mx = ownText(h) ? parseFloat(CS(h).fontSize) || 16 : 0;
@@ -7565,7 +7579,7 @@ function lib(itemContext) {
       // its lines on screen and its words (a paragraph set as a heading: copy-length)
       const hl = deepLines(h), tops = []; for (const l of hl) if (!tops.some((t) => Math.abs(t - l.top) < Math.max(4, l.height * 0.5))) tops.push(l.top);
       const item = isItem(h);
-      heads.push({ id: idOf(h), sel: sel(h), text: label(h), full: full(h), item, step: h.tagName === 'H3' && !!h.closest('[class*="steps"], [class*="chapters"], [data-moment="pinned-chapters"], [data-moment="photo-chapters"]'), alignmentExempt: !!h.closest('footer,.hero,.closing__cta,[class*="close--"]') || h.closest('section') === closingSection || (/center/.test(CS(h).textAlign) && !!h.closest('section[data-pattern]:is([data-align="centre" i], [data-align="center" i])')), level: +h.tagName[1], fs: Math.round(mx * 10) / 10, foot: !!h.closest('footer'), closeMoment: h.matches('h2[data-moment]') && !!h.closest('main > section:last-of-type'), card: inCard(h) || (item && !!h.closest('article,[role=option]')), doc: doc(h), centred: /center/.test(CS(h).textAlign), lines: tops.length, words: full(h).split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length, moment: (inMoment(h) && !h.matches('h2[data-moment]')) || inKitScene(h) || !!h.closest('main > section:last-of-type .close--type') || !!h.closest('section[data-pattern][data-heading="giant"]') || !!h.closest(SCALE_CHANGE) });
+      heads.push({ id: idOf(h), sel: sel(h), text: label(h), full: full(h), item, step: h.tagName === 'H3' && !!h.closest('[class*="steps"], [class*="chapters"], [data-moment="pinned-chapters"], [data-moment="photo-chapters"]'), alignmentExempt: !!h.closest('footer,.hero,.closing__cta,[class*="close--"]') || h.closest('section') === closingSection || (/center/.test(CS(h).textAlign) && !!h.closest('section[data-pattern]:is([data-align="centre" i], [data-align="center" i])')), level: +h.tagName[1], fs: Math.round(mx * 10) / 10, hrole: headRole(h), foot: !!h.closest('footer'), closeMoment: h.matches('h2[data-moment]') && !!h.closest('main > section:last-of-type'), card: inCard(h) || (item && !!h.closest('article,[role=option]')), doc: doc(h), centred: /center/.test(CS(h).textAlign), lines: tops.length, words: full(h).split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length, moment: (inMoment(h) && !h.matches('h2[data-moment]')) || inKitScene(h) || !!h.closest('main > section:last-of-type .close--type') || !!h.closest('section[data-pattern][data-heading="giant"]') || !!h.closest(SCALE_CHANGE) });
     }
     // text that is not a heading but is set as large as one (a figure or a price excepted)
     const big = [];
@@ -10889,9 +10903,12 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       const h1 = lv(1), h2 = lv(2), h3 = lv(3).filter((x) => !x.card), h3all = lv(3);
       const top = h1.length ? Math.max(...h1.map((x) => x.fs)) : null;
       if (!h1.length) later.push({ check: 'heading-scale', sev: 'WARN', id: 0, sel: '(the page)', text: '', msg: 'the page has no visible h1', doc: null });
-      if (top) for (const x of h2.filter((x) => x.fs >= top - 0.5).slice(0, 3)) later.push({ check: 'heading-scale', sev: 'FAIL', id: x.id, sel: x.sel, text: x.text, msg: `an h2 at ${x.fs}px, as large as the h1 (${top}px) or larger`, doc: x.doc });
+      if (top) for (const x of h2.filter((x) => x.fs >= top - 0.5 && x.hrole !== 'display').slice(0, 3)) later.push({ check: 'heading-scale', sev: 'FAIL', id: x.id, sel: x.sel, text: x.text, msg: `an h2 at ${x.fs}px, as large as the h1 (${top}px) or larger`, doc: x.doc });
       if (h2.length) { const m2 = Math.min(...h2.map((x) => x.fs)); for (const x of h3all.filter((x) => x.fs >= m2 - 0.5).slice(0, 3)) later.push({ check: 'heading-scale', sev: 'FAIL', id: x.id, sel: x.sel, text: x.text, msg: `an h3 at ${x.fs}px, as large as the smallest h2 (${m2}px) or larger`, doc: x.doc }); }
-      for (const [n, list] of [[2, h2], [3, h3]]) {
+      // (the scene layer sizes h2s by heading role, display, statement and quiet, each a size of its own: the sizes are
+      // ranked within one role, r19 Tracewell's quiet 37px and statement 80px h2s are three roles, not four sizes of one level)
+      const byRole = (l) => { const g = new Map(); for (const x of l) { const k = x.hrole || ''; if (!g.has(k)) g.set(k, []); g.get(k).push(x); } return [...g.values()]; };
+      for (const [n, list] of [...byRole(h2).map((l) => [2, l]), [3, h3]]) {
         if (list.length < 2) continue;
         const mx = Math.max(...list.map((x) => x.fs)), mn = Math.min(...list.map((x) => x.fs)), k = mx / mn;
         if (k > 1.15) { const big = list.find((x) => x.fs === mx), small = list.find((x) => x.fs === mn); later.push({ check: 'heading-scale', sev: k > 1.3 ? 'FAIL' : 'WARN', id: big.id, sel: big.sel, text: big.text, msg: `h${n} headings in ${new Set(list.map((x) => x.fs)).size} sizes, ${mn}px ("${small.text.slice(0, 24)}") to ${mx}px (x${k.toFixed(2)})`, doc: big.doc }); }
