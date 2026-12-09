@@ -327,7 +327,9 @@ export function pictureLines(deal, o = {}) {
   out.push(p.id + ': ' + p.why + '. ' + (p.family === 'type' ? 'It is the hero: ' + (p.id === 'type page-word' ? 'the word' : 'the name') + ' at the full column width on a plain ground of the palette, no window, picture or gradient beside it'
     : p.family === 'screen' ? 'The hero’s picture is the product screen at full width under a short headline, on a plain band: no gradient or effect behind it'
     : 'It fills the hero’s picture slot, or its whole ground behind a type-led hero; no gradient, effect or window beside it; the words sit where it is quiet'));
-  if (deal.returns.length && m.back) out.push('returns: ' + deal.returns.join(' and ') + ': ' + m.back + (deal.small ? ' (a page of five sections or fewer keeps this one moment)' : '; the sections between stay flat and small'));
+  // (the structures the gate reads as a picture at the edge: r16 Osteria built a return three checks failed, and took it out)
+  const built = ['photo', 'drawn', 'screen', 'three', 'ground'].includes(p.family) ? '. Build each return as one of: the photo band (section class photo-band, the kit section sec-photo-band); comp-bleed (the picture a direct child of the section with class layer, edge to edge, data-scene="bleed"); edge-split or colour-half (.edge-split > .edge-photo, .colour-half > .edge-photo, data-scene="split"). Never a picture boxed in the container (references/picture-idea.md, Full-bleed returns)' : '';
+  if (deal.returns.length && m.back) out.push('returns: ' + deal.returns.join(' and ') + ': ' + m.back + (deal.small ? ' (a page of five sections or fewer keeps this one moment)' : '; the scenes between follow the scenes line') + built);
   out.push('make: ' + m.make);
   const rest = deal.pool.filter((x) => x.id !== p.id).map((x) => x.id);
   if (rest.length) out.push('also fit: ' + rest.slice(0, 4).join(', ') + ' (another one only with a reason on plan line 3)');

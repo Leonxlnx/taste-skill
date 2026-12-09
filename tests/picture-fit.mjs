@@ -104,7 +104,7 @@ try {
       assert.equal(p.picture.id, 'three product-turn', 'Brisa (seed ' + seed + '): the object in 3D opens the page, not ' + p.picture.id);
       assert.equal(p.big.id, 'product-turn'); assert.equal(p.big.row, p.scenes[0].id, 'Brisa: the big piece is the hero');
       assert(['pinned-chapter', 'snap-chapters'].includes(p.architecture), 'Brisa (seed ' + seed + '): ' + p.architecture + ' holds no object');
-      assert(/^  photos +the brief names no photographs of the client.s own, so the product itself is modelled in code/m.test(out), 'Brisa: the photos line says use and setting only');
+      assert(/^  photos +left out: .*the brief names no photographs of the client.s own, so the product itself is modelled in code/m.test(out), 'Brisa: the photos line says use and setting only');
       assert(!hc.WINDOW.includes(p.hero) || p.hero === 'short-rise', 'Brisa (seed ' + seed + '): no window hero, ' + p.hero);
       rows.push('brisa ' + seed.slice(0, 6) + ' ' + p.hero + ' / ' + p.picture.id);
     }

@@ -90,7 +90,7 @@ try {
       // (deal-35 a: a product without photographs of the client's own opens on the object in 3D; stand-ins of the same
       // kind of goods are then off the page, the photos line says so; never a drawing beside photographs)
       if (c.k === 'ceramics' && /^drawn /.test(p.picture.id)) why('a drawn idea beside stand-in photographs');
-      if (c.k === 'ceramics' && /^three /.test(p.picture.id) && !/^  photos +the brief names no photographs of the client.s own, so the product itself is modelled in code/m.test(out)) why('a 3D idea beside stand-in photographs of the same goods (no photos line that takes them off the page)');
+      if (c.k === 'ceramics' && /^three /.test(p.picture.id) && !/^  photos +left out: .*the brief names no photographs of the client.s own, so the product itself is modelled in code/m.test(out)) why('a 3D idea beside stand-in photographs of the same goods (no photos line that takes them off the page)');
       if ((out.match(/^  picture /mg) || []).length !== 1) why('the picture line is printed ' + (out.match(/^  picture /mg) || []).length + ' times');
       // one held stage a page: a held architecture is the big moment, no scene beside it
       const held = !/^  architecture (classic-stack|index-first|long-read):/m.test(out);
