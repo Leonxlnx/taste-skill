@@ -1677,7 +1677,7 @@ if (cmd === 'deal') {
   // zoom-through opens the hero's picture to the whole screen: only with the client's own wide photograph or film in hand
   // and a photograph idea on the hero (stand-ins are no strong wide photograph; r15 Osteria)
   const widePhoto = pictureDeal.pick.family === 'photo' && (assets.has('film') || assets.has('photo') && photosSupplied(briefWords));
-  const archOpts = { page, story: story.id, sections, brief: briefWords, seed, turn: turn.kinds, big: big?.kind === 'architecture' ? 'scene' : big?.kind, calm: opt('architecture') === 'calm', recent: keep ? [] : recentIds('architectures'), exclude: widePhoto ? [] : ['zoom-through'] };
+  const archOpts = { page, story: story.id, sections, brief: briefWords, has: [...assets, ...carry], seed, turn: turn.kinds, big: big?.kind === 'architecture' ? 'scene' : big?.kind, calm: opt('architecture') === 'calm', recent: keep ? [] : recentIds('architectures'), exclude: widePhoto ? [] : ['zoom-through'] };
   let architecture = dealArchitecture({ ...archOpts, force: typeof opt('architecture') === 'string' ? opt('architecture') : null });
   // (a kept plan prints its own architecture: the seed deals it again, and it is taken by name only where that differs)
   if (keep?.architecture && typeof opt('architecture') !== 'string' && architecture.pick.id !== keep.architecture) architecture = dealArchitecture({ ...archOpts, force: keep.architecture });

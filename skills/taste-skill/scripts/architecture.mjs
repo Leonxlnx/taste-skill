@@ -3,20 +3,15 @@
   architecture.mjs - how the page is built along the scroll (references/architecture.md, assets/architecture).
 
     node scripts/architecture.mjs deal --page <kind> --story <id> --sections <n> --brief "<words>" [--seed <n>]
-                                       [--turn <kind,kind>] [--big scene|kit|own] [--architecture calm|<id>] [--json]
+                                       [--has <a,b>] [--turn <kind,kind>] [--big scene|kit|own] [--architecture calm|<id>] [--json]
     node scripts/architecture.mjs list [--json]
 
-  deal  Picks one architecture among the ones that fit: the kind, the story shape, the number of sections, and what
-        the brief carries (each architecture lists the words it needs to find there). The pick is random among the
-        fitting ones, weighted by how much of the brief speaks for each, and fixed by --seed: two briefs that read
-        alike can get different builds, and the same seed gives the same build again.
-        A page gets a held scroll experience only when its content carries one: under six sections, or with nothing in
-        the brief that speaks for an architecture, the pick is the classic stack (or the list or the long read, which
-        hold nothing). --big scene|kit says the plan already deals a held stage as the big moment: then an
-        architecture that holds the screen takes that stage's place when it is picked (the lines say so), and the
-        classic stack, which keeps the dealt stage, gets half the weight. --architecture calm never replaces the dealt
-        stage; --architecture <id> takes that one. --turn narrows the held ones to those that show the turn's kind of
-        change.
+  deal  Picks one of the nine built architectures for every page of five sections or more: by the kind, the story
+        shape, what the brief has in hand (--has: photographs, the product UI, steps, a range, hours, parts, figures,
+        someone who signs) and the words of the brief each architecture listens for. The pick is random among the
+        fitting ones, weighted by fit, spread by the machine's recent deals and fixed by --seed. The classic stack
+        only under five sections or with --architecture calm; --architecture <id> takes that one. --turn weighs the
+        held ones by whether they show the turn's kind of change.
         Prints the plan lines: what is pinned, what moves, what the visitor sees change, what it needs.
   list  Every architecture with what it fits.
 
@@ -45,34 +40,57 @@ export function cuesFound(a, brief) {
   return found;
 }
 
-/* the deal. opts: page, story, sections, brief, seed, turn (kinds), big ('scene' | 'kit' | 'own' | undefined), recent (ids)
+// what the brief has in hand, as the architectures name it (index.json "has"): photo, ui, steps, range, hours, parts,
+// figures, signer. Read from --has / --carry tokens and from the brief's own words.
+export function inHand(has = [], brief = '') {
+  const t = new Set((Array.isArray(has) ? has : String(has || '').split(',')).map(x => String(x).trim().toLowerCase()).filter(Boolean));
+  const any = (re) => [...t].some(x => re.test(x)), w = String(brief || '');
+  const out = new Set();
+  if (any(/^(?:photos?|film|pictures:[1-9]\d*|photos:[1-9]\d*|archive|setting|art)$/)) out.add('photo');
+  if (any(/^(?:ui|views:[1-9]\d*)$/)) out.add('ui');
+  if (any(/^steps$/) || /\b(?:first|then|step by step|in (?:three|four|five) steps|how it works)\b/i.test(w)) out.add('steps');
+  if (any(/^(?:list|names:[1-9]\d*|products:[1-9]\d*|projects:[1-9]\d*)$/) || /\b(?:collection|range|projects|case studies|portfolio|menu|rooms|releases|typefaces|(?:three|four|five|six|eight|\d+) (?:colou?rs|glazes|wines|rooms|products|typefaces|projects))\b/i.test(w)) out.add('range');
+  if (/\bopen (?:daily|every|mon|tue|wed|thu|fri|sat|sun)|\b\d{1,2}(?::\d\d)? to \d{1,2}\b|\bfrom \d{1,2}:\d\d\b|\bevery (?:morning|afternoon|evening|night)\b|\bopening hours\b/i.test(w)) out.add('hours');
+  if (/\b(?:parts?|layers?|inside|modular|repairable|assembl\w+|motor|sensor|battery|body|handle|lid|spout|made (?:of|from))\b/i.test(w)) out.add('parts');
+  if (any(/^figures$/) || /\d+ ?(?:db|g|kg|mm|cm|ml|l|h|hours?|w|°c|euros?|dollars?|%)\b/i.test(w)) out.add('figures');
+  if (/\b(?:we started|i started|founded by|run by|our story|two-person|three people|four people|family[- ]run|our studio|our workshop|open-source)\b/i.test(w)) out.add('signer');
+  return out;
+}
+
+/* the deal. opts: page, story, sections, brief, seed, turn (kinds), has (tokens: --has and --carry), recent (ids),
+   exclude (ids), calm, force
+   A page of five sections or more always gets one of the nine built architectures (deal-35, r16: the classic stack took
+   most deals and the one architecture dealt was swapped for it): chosen by fit (the kind, the story, what the brief has
+   in hand, the words of the brief), spread by the machine's recent deals. The classic stack only under five sections or
+   with --architecture calm.
    returns { pick, why, found, pool: [{ id, weight }], held } */
 export function dealArchitecture(opts = {}) {
   const all = opts.all || readArchitectures();
   const page = String(opts.page || ''), story = String(opts.story || ''), n = Number(opts.sections) || 0, brief = String(opts.brief || '');
   const turn = (Array.isArray(opts.turn) ? opts.turn : String(opts.turn || '').split(',')).map(s => String(s).trim()).filter(Boolean);
-  const dealtStage = opts.big === 'scene' || opts.big === 'kit';
   const classic = all.find(a => a.id === 'classic-stack');
-  const pool = [];
-  for (const a of all) {
-    if (a === classic) continue;
-    if ((opts.exclude || []).includes(a.id)) continue;                        // its need is not in hand (start.mjs: zoom-through without a wide photograph)
-    if (page && !a.kinds.includes(page)) continue;
-    if (story && !a.stories.includes(story)) continue;
-    if (n && (n < a.sections[0] || n > a.sections[1])) continue;
-    if (a.holds && ((dealtStage && opts.calm) || (n && n < 6))) continue;   // calm: the dealt stage stays the one experience                                      // one big scroll experience per page
-    if (a.holds && turn.length && !a.shows.some(k => turn.includes(k))) continue;
-    const found = cuesFound(a, brief);
-    if (!found.length) continue;                                              // complex only when the content carries it
-    if (a.load >= 3 && found.length < 2) continue;                            // the heaviest need two things in the brief
-    // the kind it lists first and the story it lists first are the ones it was made for
-    const fit = (a.kinds[0] === page ? 1.5 : 1) * (a.stories.indexOf(story) === 0 ? 1.5 : 1);
-    pool.push({ a, found, weight: a.weight * fit * Math.min(4, found.length) });
+  const hand = inHand(opts.has, brief);
+  const small = !!n && n < 5;
+  const score = (a, strict) => {
+    if ((opts.exclude || []).includes(a.id)) return null;                    // its need is not in hand (start.mjs: zoom-through without a wide photograph)
+    if (page && !a.kinds.includes(page)) return null;
+    if (n && n > a.sections[1]) return null;
+    if ((a.not || []).some(x => hand.has(x))) return null;                    // a drawing never beside photographs
+    const found = cuesFound(a, brief), have = (a.has || []).filter(x => hand.has(x));
+    if (strict && a.load >= 3 && found.length + have.length < 2) return null; // the heaviest need two things in the brief
+    // the kind and the story it lists first are the ones it was made for; a story it does not list, a turn it does not
+    // show and a brief that names nothing for it count against it without ruling it out
+    const fit = (a.kinds[0] === page ? 1.5 : 1) * (!story ? 1 : a.stories.indexOf(story) === 0 ? 1.5 : a.stories.includes(story) ? 1 : 0.4)
+      * (a.holds && turn.length && !a.shows.some(k => turn.includes(k)) ? 0.5 : 1);
+    const says = Math.min(4, found.length) + have.length * 1.5;
+    return { a, found, have, weight: a.weight * fit * (says ? 1 + says : 0.3) };
+  };
+  let pool = [];
+  if (!small && !opts.calm) {
+    pool = all.filter(a => a !== classic).map(a => score(a, true)).filter(Boolean);
+    if (!pool.length) pool = all.filter(a => a !== classic).map(a => score(a, false)).filter(Boolean);
   }
-  // the classic stack is always in: about a third of the weight of the fitting ones, all of it when nothing fits
-  const others = pool.reduce((s, p) => s + p.weight, 0);
-  // (as much as the others together when the plan already deals a held stage: then the stack keeps that stage)
-  pool.push({ a: classic, found: [], weight: others ? Math.max(classic.weight, others * (dealtStage ? 1 : .3)) : 1 });
+  if (!pool.length) pool.push({ a: classic, found: [], have: [], weight: 1 });
   // no architecture takes more than 30% of a pool of four or more (38% of three) (picture-idea.mjs capShares): the best fit stays the
   // most likely, and similar briefs still get different builds
   const capped = capShares(recentBehind(pool.map((p) => p.weight), pool.map((p) => p.a.id), opts.recent));
@@ -81,12 +99,14 @@ export function dealArchitecture(opts = {}) {
   let ticket = rng((opts.seed ?? 1) + ':architecture')() * total;
   const forced = opts.force && opts.force !== 'calm' ? all.find(a => a.id === opts.force) : null;
   if (opts.force && opts.force !== 'calm' && !forced) throw new Error('--architecture needs calm or one of ' + all.map(a => a.id).join(', '));
-  const hit = forced ? (pool.find(p => p.a === forced) || { a: forced, found: cuesFound(forced, brief), weight: 0 }) : pool.find(p => (ticket -= p.weight) < 0) || pool[pool.length - 1];
+  const hit = forced ? (pool.find(p => p.a === forced) || { a: forced, found: cuesFound(forced, brief), have: [], weight: 0 }) : pool.find(p => (ticket -= p.weight) < 0) || pool[pool.length - 1];
+  const has = [...(hit.have || []).map(x => HAND_WORD[x] || x), ...hit.found].slice(0, 5);
   const why = forced ? 'chosen with --architecture' : hit.a === classic
-    ? (others ? 'dealt among ' + pool.length + ' that fit' : n && n < 6 ? 'a page of ' + n + ' sections carries no held scroll experience' : dealtStage ? 'the dealt big moment is the page\'s one held stage, and no calm architecture fits the brief' : 'nothing in the brief speaks for another')
-    : 'fits ' + [page, story, n ? n + ' sections' : ''].filter(Boolean).join(', ') + '; the brief has: ' + hit.found.slice(0, 4).join(', ');
-  return { pick: hit.a, why, found: hit.found, held: !!hit.a.holds, replaces: !!hit.a.holds && dealtStage, pool: pool.map(p => ({ id: p.a.id, weight: +p.weight.toFixed(2) })) };
+    ? (opts.calm ? 'chosen with --architecture calm' : small ? 'a page of ' + n + ' sections is too short for a built scroll experience' : 'no built architecture is made for a ' + (page || 'page of this kind'))
+    : 'fits ' + [page, story, n ? n + ' sections' : ''].filter(Boolean).join(', ') + (has.length ? '; the brief has: ' + has.join(', ') : '; the best fit of ' + pool.length);
+  return { pick: hit.a, why, found: hit.found, have: hit.have || [], held: !!hit.a.holds, replaces: !!hit.a.holds && (opts.big === 'scene' || opts.big === 'kit'), pool: pool.map(p => ({ id: p.a.id, weight: +p.weight.toFixed(2) })) };
 }
+const HAND_WORD = { photo: 'photographs', ui: 'the product UI', steps: 'steps', range: 'a range', hours: 'hours', parts: 'parts', figures: 'figures', signer: 'someone who signs' };
 
 // the plan lines (start.mjs prints them under "architecture"); turnRow: the id of the turn's section, when known
 export function architectureLines(deal, { turnRow = '', big = '' } = {}) {
@@ -98,16 +118,17 @@ export function architectureLines(deal, { turnRow = '', big = '' } = {}) {
     out.push('pinned: ' + a.pinned + (a.holds && turnRow ? ' (the turn: ' + turnRow + ')' : ''));
     out.push('moves: ' + a.moves);
     out.push('sees: ' + a.sees);
-    out.push('needs: ' + a.needs + '. Without it, build the classic stack.');
+    out.push('needs: ' + a.needs + '. Where the brief gives fewer, find them in the content (states of the view, crops of the photographs, the hours) before you swap.');
     out.push(a.holds
-      ? (big === 'architecture' ? 'This is the page\'s one big moment and its one held stage, showing the turn: no scene, pinned kit section or held signature on another row is dealt or built beside it (the big moment line points here). Every other section is a plain stack.'
-        : deal.replaces ? 'This takes the place of the dealt big moment: leave the scene or pinned kit section of the big moment line out (its row becomes a plain section) and build this as the one big scroll experience of the page, showing the turn. Every other section is a plain stack.'
-        : big === 'own' ? 'This is the page\'s big moment (your own, on the turn): nothing else on the page pins or holds the screen.' : 'This is the page\'s one big scroll experience: every other section is a plain stack, and no scene or pinned section is built beside it.')
+      ? (big === 'architecture' ? 'This is the page\'s one big moment and its one held stage, showing the turn: no scene, pinned kit section or held signature on another row is dealt or built beside it (the big moment line points here). The other sections hold nothing: each is its own scene (the scenes line), none pinned.'
+        : deal.replaces ? 'This takes the place of the dealt big moment: leave the scene or pinned kit section of the big moment line out (its row becomes a plain section) and build this as the one big scroll experience of the page, showing the turn. The other sections hold nothing: each is its own scene (the scenes line), none pinned.'
+        : big === 'own' ? 'This is the page\'s big moment (your own, on the turn): nothing else on the page pins or holds the screen.' : 'This is the page\'s one big scroll experience: no second pinned section or held scene beside it; the other sections are scenes of their own (the scenes line).')
       : 'It holds nothing: the dealt big moment stays the page\'s one held stage.');
     out.push('build: <skill>/assets/architecture/' + a.file + ' (the skeleton), architecture.css and architecture.js beside it; rules in <skill>/references/architecture.md. The skeleton shows the architecture only: replace everything marked data-ar-filler with the dealt hero and kit sections' + (a.holds ? ', and make the pinned picture a different picture at each step (camera, second state, parts), never one picture with a moving highlight' : '') + '.');
   }
-  const rest = deal.pool.filter(p => p.id !== a.id).map(p => p.id);
-  if (rest.length) out.push('also fit: ' + rest.join(', ') + ' (take one of these when the content suits it better, and say why on plan line 3)');
+  if (a.id !== 'classic-stack') out.push('Built as dealt: its data-ar-track on ' + (a.holds && turnRow ? turnRow : 'its row') + ' (the gate looks for it). Another one only at plan time, with --architecture <id>, and a line in .taste-skill/copy.md: Swap: <dealt id> to <built id> | <the reason in the content>.');
+  const rest = deal.pool.filter(p => p.id !== a.id).sort((x, y) => y.weight - x.weight).map(p => p.id);
+  if (rest.length) out.push('also fit: ' + rest.join(', ') + ' (your informed choice when the content suits one better: plan again with --architecture <id> and write the Swap line)');
   return out;
 }
 
@@ -124,7 +145,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const page = opt('page'), story = opt('story');
     if (!page || !all[0].kinds.includes(page)) { console.error('architecture: deal needs --page <' + all[0].kinds.join('|') + '>'); process.exit(2); }
     if (story && !all[0].stories.includes(story)) { console.error('architecture: --story needs one of ' + all[0].stories.join(', ')); process.exit(2); }
-    const deal = dealArchitecture({ all, page, story, sections: opt('sections'), brief: opt('brief', ''), seed: opt('seed', 1), turn: opt('turn', ''), big: opt('big'), calm: opt('architecture') === 'calm', force: opt('architecture') });
+    const deal = dealArchitecture({ all, page, story, sections: opt('sections'), brief: opt('brief', ''), seed: opt('seed', 1), turn: opt('turn', ''), has: opt('has', ''), big: opt('big'), calm: opt('architecture') === 'calm', force: opt('architecture') });
     if (json) console.log(JSON.stringify({ id: deal.pick.id, held: deal.held, why: deal.why, found: deal.found, pool: deal.pool, lines: architectureLines(deal, { big: opt('big', '') }) }, null, 1));
     else architectureLines(deal, { big: opt('big', '') }).forEach((l, i) => console.log(i ? '               ' + l : '  architecture ' + l));
   } else {

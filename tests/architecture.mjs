@@ -57,16 +57,37 @@ const files = all.filter((a) => a.file);
   const picks = new Set(); for (let i = 0; i < 60; i++) picks.add(dealArchitecture({ ...base, seed: i }).pick.id);
   assert.ok(picks.size >= 3, 'sixty seeds give only ' + [...picks].join(', '));
   for (let i = 0; i < 40; i++) {
-    assert.ok(!dealArchitecture({ ...base, sections: 5, seed: i }).pick.holds, 'a page of five sections got a held experience');
-    assert.equal(dealArchitecture({ page: 'place', story: 'claim-proofs', sections: 8, brief: 'We sell good things to nice people.', seed: i }).pick.id, 'classic-stack', 'a brief that carries nothing left the stack');
-    assert.ok(!dealArchitecture({ ...base, big: 'scene', calm: true, seed: i }).pick.holds, 'calm replaced the dealt stage');
+    // (deal-35: every page of five sections or more gets a built architecture; the classic stack only under five or with calm)
+    for (const n of [5, 6, 8, 11]) assert.notEqual(dealArchitecture({ ...base, sections: n, seed: i }).pick.id, 'classic-stack', 'a page of ' + n + ' sections got the classic stack');
+    assert.notEqual(dealArchitecture({ page: 'place', story: 'claim-proofs', sections: 8, brief: 'We sell good things to nice people.', seed: i }).pick.id, 'classic-stack', 'a brief that names nothing still gets a built architecture');
+    assert.equal(dealArchitecture({ ...base, sections: 4, seed: i }).pick.id, 'classic-stack', 'a page of four sections stays on the stack');
+    assert.equal(dealArchitecture({ ...base, calm: true, seed: i }).pick.id, 'classic-stack', '--architecture calm is the classic stack');
+    for (const page of ['software', 'tech', 'product', 'place', 'service', 'gaming']) assert.notEqual(dealArchitecture({ page, story: 'claim-proofs', sections: 7, brief: '', seed: i }).pick.id, 'classic-stack', page + ' without a brief got the classic stack');
+    assert.notEqual(dealArchitecture({ page: 'product', story: 'chapters', sections: 7, has: 'photo,pictures:9', brief: 'stoneware made of local clay in layers', seed: i }).pick.id, 'built-in-steps', 'a drawing built in steps beside photographs');
+  }
+  {
+    // by fit: what the brief has in hand speaks for the architecture made for it
+    const share = (o, id) => { let k = 0; for (let i = 0; i < 200; i++) if (dealArchitecture({ ...o, seed: 'f' + i }).pick.id === id) k++; return k / 200; };
+    const hours = { page: 'place', story: 'day-with-it', sections: 7, has: 'photo', brief: 'A bouldering hall, open daily 10 to 23, new routes every week.' };
+    assert.ok(share(hours, 'day-journey') >= 0.25, 'hours in the brief: day-journey at ' + share(hours, 'day-journey'));
+    const steps = { page: 'software', story: 'work-path', sections: 7, has: 'ui,steps', brief: 'You record interviews, then tag moments, then see the patterns.' };
+    assert.ok(share(steps, 'sticky-spine') >= 0.25, 'steps and the UI: sticky-spine at ' + share(steps, 'sticky-spine'));
+    const range = { page: 'service', story: 'catalogue-argued', sections: 8, has: 'photo,list', brief: 'An architecture studio with twelve projects.' };
+    assert.ok(share(range, 'sideways-chapter') + share(range, 'index-first') >= 0.5, 'a range with photographs: the sideways chapter or the index');
+    for (const o of [hours, steps, range]) for (const id of new Set(Array.from({ length: 200 }, (_, i) => dealArchitecture({ ...o, seed: 'f' + i }).pick.id))) assert.ok(share(o, id) <= 0.45, id + ' takes ' + share(o, id) + ' of one brief');
+    // spread by the recent deals: the last two dealt stand behind
+    const recent = []; const seen = new Set(); let twice = 0;
+    for (let i = 0; i < 24; i++) { const d = dealArchitecture({ ...hours, seed: 'r' + i, recent }); if (recent.slice(-1).includes(d.pick.id)) twice++; recent.push(d.pick.id); seen.add(d.pick.id); }
+    assert.ok(twice <= 3, 'the same architecture twice in a row ' + twice + ' times in 24 deals');
+    assert.ok(seen.size >= 3, 'twenty-four deals of one brief gave only ' + [...seen].join(', '));
   }
   assert.equal(dealArchitecture({ ...base, force: 'zoom-through' }).pick.id, 'zoom-through');
   assert.throws(() => dealArchitecture({ ...base, force: 'nope' }));
   const held = dealArchitecture({ ...base, force: 'sticky-spine' });
   const lines = architectureLines(held).join('\n');
   assert.match(lines, /pinned: /); assert.match(lines, /data-ar-filler/); assert.match(lines, /a different picture at each step/);
-  ok('the deal: seeded, varied over seeds, small or bare briefs stay on the stack, calm keeps the dealt stage');
+  assert.match(lines, /Built as dealt: its data-ar-track/); assert.match(lines, /Swap: <dealt id> to <built id>/);
+  ok('the deal: seeded, varied over seeds, a built architecture from five sections on (by fit, spread by the recent deals), the classic stack under five or with calm, the Swap line');
 }
 
 // ---- in the browser

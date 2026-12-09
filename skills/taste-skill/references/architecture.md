@@ -12,12 +12,22 @@ the visitor sees change, what it needs. The same deal alone:
     node scripts/architecture.mjs deal --page <kind> --story <id> --sections <n> --brief "<words>" --seed <n>
     node scripts/architecture.mjs list
 
-The deal is random among the ones that fit the kind, the story shape, the number of sections and
-words in the brief, and fixed by the seed: two briefs that read alike can get different builds.
-Under six sections, or with nothing in the brief that speaks for one, the page stays the classic
-stack. `--architecture calm` keeps the dealt big moment as the one held stage; `--architecture <id>`
-takes one by name. Either flag changes only this line: the rest of a kept plan stays as dealt. Take another of the `also fit` line when the content suits it better, and say
-why on plan line 3.
+Every page of five sections or more gets one of the nine built architectures: the page is an
+experience, not a stack. The deal weighs each by the kind, the story shape, what the brief has in
+hand (`--has`: photographs, the product UI, steps, a range, hours, parts, figures, someone who
+signs) and the words of the brief it listens for; no one takes more than 30% of a pool of four,
+the machine's last deals stand behind, and `--seed` fixes the pick. The classic stack only under
+five sections or with `--architecture calm`. A drawing built in steps is never dealt beside
+photographs.
+
+Build it as dealt: its `data-ar-track` stands on its row and the gate looks for it. The `also fit`
+line is your informed choice, at plan time only: plan again with `--architecture <id>` (it changes
+this line alone; the rest of a kept plan stays) and write the reason into `.taste-skill/copy.md`:
+
+    Swap: <dealt id> to <built id> | <the reason in the content>
+
+Where the brief gives fewer states, items or hours than the architecture needs, find them in the
+content (states of the view, crops of the photographs, the hours of the day) before you swap.
 
 ## What the studied pages do
 
