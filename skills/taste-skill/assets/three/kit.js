@@ -51,6 +51,7 @@ export const config = {
   url: null,             // Three.js module URL; default vendor/three.module.min.js next to this file
   fallback: false,       // true: every host keeps its poster (testing)
   still: false,          // true: one frame at posterAt, no loop (posters)
+  opts: null,            // options laid over every host's data-three-opts (a still in another framing: three-poster --opts)
 };
 
 const HAS_DOM = typeof window !== 'undefined' && typeof document !== 'undefined';
@@ -82,6 +83,25 @@ export const ease = {
   out: (t) => 1 - Math.pow(1 - t, 3),
   in: (t) => t * t * t,
 };
+
+// Views held at keys of the progress: keyed([{ at: 0, yaw: -30, zoom: 1 }, { at: 0.2, yaw: 40, zoom: 2 }], p) gives
+// every number of the two keys round p, mixed. Each view rests `rest` of the progress either side of its key (a held
+// view is what a caption is read against) and moves cubic in-out between. A number missing from a key keeps the
+// previous key's value.
+export function keyed(keys, p, rest = 0.03) {
+  let i = 0;
+  while (i < keys.length - 2 && p > keys[i + 1].at) i++;
+  const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)];
+  const from = a.at + rest, to = b.at - rest;
+  const t = to > from ? ease.inOut(clamp((p - from) / (to - from))) : (p >= b.at ? 1 : 0);
+  const out = {};
+  for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    if (k === 'at') continue;
+    const x = a[k] ?? b[k], y = b[k] ?? a[k];
+    out[k] = typeof x === 'number' && typeof y === 'number' ? lerp(x, y, t) : (t < 0.5 ? x : y);
+  }
+  return out;
+}
 
 // seeded random, mulberry32
 export function rng(seed) {
@@ -414,6 +434,7 @@ export function placeLabels(ctx, items) {
 function readOpts(el, params) {
   let o = {};
   try { o = JSON.parse(el.getAttribute('data-three-opts') || '{}'); } catch { console.warn('three: data-three-opts is not JSON', el); }
+  if (config.opts) o = { ...o, ...config.opts };
   const out = {};
   for (const [k, spec] of Object.entries(params || {})) {
     let v = o[k];
@@ -626,7 +647,7 @@ export function mount(el, piece, options = {}) {
         THREE, el, canvas, renderer, scene: new THREE.Scene(), camera: null,
         opts: readOpts(el, piece.params), palette: readPalette(el), seed, rand: rng(seed),
         p: 0, raw: 0, t: 0, still: stillOnly, w: 1, h: 1,
-        kit: { studioEnv, brushed, footOcclusion, lathe, sweep, contactShadow, labelTexture, placeLabels, pageFont, noise2, rng, mixHex, isDark, clamp, lerp, smooth, ease },
+        kit: { keyed, studioEnv, brushed, footOcclusion, lathe, sweep, contactShadow, labelTexture, placeLabels, pageFont, noise2, rng, mixHex, isDark, clamp, lerp, smooth, ease },
       };
       if (stillOnly) st.hold(piece.posterAt ?? 0.35); else st.tick();
       ctx.raw = st.raw; ctx.p = st.p;
