@@ -32,6 +32,8 @@ fs.writeFileSync(path.join(dir, 'panel.html'), page('panel'));
 fs.writeFileSync(path.join(dir, 'type.html'), page('type'));
 fs.writeFileSync(path.join(dir, 'one.html'), page('panel', 'data-scene="bleed"', 1));
 fs.writeFileSync(path.join(dir, 'plain.html'), page('panel', ''));
+// one panel on the first screen's photograph (r19 Osteria's white title box on the pasta): told by itself
+fs.writeFileSync(path.join(dir, 'hero.html'), page('panel', 'data-scene="bleed"', 1).replace('<section class="plain hero"><h1>The pass shuts in winter</h1></section>', ''));
 const server = createStaticServer(dir, { page: path.join(dir, 'panel.html') });
 const port = await listenLocal(server, 5531, 5532);
 const chrome = startChrome({ base: path.join(dir, 'chrome'), args: ['--hide-scrollbars', ...CPU_GL, '--window-size=1440,900'] });
@@ -57,8 +59,10 @@ try {
   assert(P.length === 1 && P[0].sev === 'WARN' && /over 3 photographs/.test(P[0].msg) && /div\.cap\.panel/.test(P[0].sel), 'filled caption panels over three bleed photographs WARN: ' + JSON.stringify(P));
   assert.deepEqual(await run('type.html'), [], 'type-only captions over a scrim pass');
   assert.deepEqual(await run('one.html'), [], 'a panel on one picture only passes');
+  const H = await run('hero.html');
+  assert(H.length === 1 && /first screen/.test(H[0].msg), 'a panel on the photograph of the first screen is told by itself: ' + JSON.stringify(H));
   assert.deepEqual(await run('plain.html'), [], 'a box over a picture outside composed scenes is not this check\'s');
-  ok('caption-box: panels over three bleed photographs WARN (' + P[0].msg.slice(0, 120) + '); type over a scrim, one picture, uncomposed sections pass');
+  ok('caption-box: panels over three bleed photographs WARN (' + P[0].msg.slice(0, 120) + '), one on the photograph of the first screen too; type over a scrim, one picture further down, uncomposed sections pass');
 } catch (e) { failed = e; }
 finally { try { await chrome.close(); } catch {} server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
 if (failed) { console.error('not ok - ' + (failed.stack || failed.message)); process.exit(1); }

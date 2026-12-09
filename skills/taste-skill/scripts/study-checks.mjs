@@ -217,7 +217,8 @@ export function studyLib(grounds, typeIdea = false) {
           const r = b.getBoundingClientRect(); if (r.width < 120 || r.height < 40 || r.bottom <= 0 || r.top >= H) continue;
           const on = photos.find((p) => { if (b.contains(p.e) || p.e.contains(b)) return false; const iw = Math.max(0, Math.min(r.right, p.r.right) - Math.max(r.left, p.r.left)), ih = Math.max(0, Math.min(r.bottom, p.r.bottom) - Math.max(r.top, p.r.top)); return iw * ih >= 0.9 * r.width * r.height && r.width * r.height < 0.6 * p.r.width * p.r.height; });
           if (!on) continue;
-          out.set(b, { sel: sel(b), pic: sel(on.e) + ' ' + (on.e.currentSrc || on.e.src || '').split('/').pop().slice(0, 40), fill: c.backgroundColor, text: t.slice(0, 40) });
+          // (the first screen's picture, the most seen: one panel there is enough to tell)
+          out.set(b, { sel: sel(b), pic: sel(on.e) + ' ' + (on.e.currentSrc || on.e.src || '').split('/').pop().slice(0, 40), fill: c.backgroundColor, text: t.slice(0, 40), hero: y === 0 && on.r.top < H * 0.5 });
           pics.add(on.e);
         }
       }
@@ -416,7 +417,7 @@ export const studyMod = {
     { id: 'boxed-flood', sev: 'WARN', what: 'more than half the sections after the hero are boxed panels or cards on a flat ground' },
     { id: 'slab', sev: 'WARN', what: 'a section whose own ground, or a wide panel in it, is white or pale and differs from both neighbours\' grounds and every ground of the page (a pale panel dropped into a coloured or cream page)' },
     { id: 'ground-flat', sev: 'FAIL', what: 'the plan has a colour idea (plan.json colourIdea) and fewer than two sections after the hero whose ground shows stand on a ground that is not white, cream or pale grey' },
-    { id: 'caption-box', sev: 'WARN', what: 'captions in a filled panel (a fill over 0.6 alpha) over the photographs or films of composed scenes, on two pictures or more' },
+    { id: 'caption-box', sev: 'WARN', what: 'captions in a filled panel (a fill over 0.6 alpha) over the photographs or films of composed scenes, on two pictures or more or on the picture of the first screen' },
     { id: 'big-missing', sev: 'FAIL', what: 'the plan deals a big piece (plan.json big: { id, row, how }) and no [data-big="<id>"] covers half the 1440 x 900 screen at its largest moment' },
   ],
   fixes: {
@@ -497,8 +498,8 @@ export const studyMod = {
       if (G) F.push(...groundFindings(G, planColour(ctx.pageFile)));
       // caption-box (fix-39 item 4): filled caption panels over the photographs of composed scenes, on two pictures or more
       const CB = await ctx.safe('caption-box', () => tab.eval('window.__st.captionBoxes()', 180000));
-      if (CB && CB.pictures >= 2 && CB.boxes.length) F.push({ check: 'caption-box', sev: 'WARN', id: 0, sel: CB.boxes.slice(0, 3).map((b) => b.sel).join(', '), text: '',
-        msg: `${CB.boxes.length} caption${CB.boxes.length > 1 ? 's' : ''} in a filled panel over ${CB.pictures} photographs of composed scenes: ${CB.boxes.slice(0, 4).map((b) => `${b.sel} (${b.fill}) on ${b.pic}`).join('; ')}`,
+      if (CB && CB.boxes.length && (CB.pictures >= 2 || CB.boxes.some((b) => b.hero))) F.push({ check: 'caption-box', sev: 'WARN', id: 0, sel: CB.boxes.slice(0, 3).map((b) => b.sel).join(', '), text: '',
+        msg: `${CB.boxes.length} caption${CB.boxes.length > 1 ? 's' : ''} in a filled panel over ${CB.pictures} photograph${CB.pictures > 1 ? 's' : ''} of composed scenes${CB.boxes.some((b) => b.hero) ? ', the picture of the first screen among them' : ''}: ${CB.boxes.slice(0, 4).map((b) => `${b.sel} (${b.fill}) on ${b.pic}`).join('; ')}`,
         fix: studyMod.fixes['caption-box'] });
       // big-missing (v2.5.5): the plan's big piece (plan.json big: { id, row, how }) is on the page, marked
       // data-big="<id>", and covers half the 1440 x 900 screen or more at its largest moment (in flow or pinned)
