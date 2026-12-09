@@ -363,7 +363,7 @@ export const LOAD_WATCH = `(() => {
   };
 })();`;
 
-import { bigMoments, CHANGE_MIN } from './lib/motion-stage.mjs';
+import { bigMoments, holdBeats, CHANGE_MIN } from './lib/motion-stage.mjs';
 
 export function motionLib() {
   if (window.__rm) return 1;
@@ -748,10 +748,19 @@ export const motionRuleMod = {
           if (B) {
             // motion-hold: a held stage over three screens reads as a stuck page once it stops changing (references/scenes.md;
             // motion-audit-2: four scenes held 3.25 to 8.6); a route or a walk through rooms takes what its stops need
+            // Inside the dealt architecture's track or the big piece (the experience) a hold of up to 8 screens is the
+            // form when a new beat comes at least every 1.5 screens (lib/motion-stage.mjs holdBeats: the stage changes
+            // by the motion-big measure); the WARN stays for a longer hold, a hold without beats, and everywhere else
             for (const s of B.stages.filter((x) => x.screens > 3.25)) {
-              const id = await tab.eval(`(() => { const e = document.querySelector(${JSON.stringify(s.sel)}); const sc = e && e.closest('[data-big-scene]'); return sc ? sc.dataset.bigScene : ''; })()`).catch(() => '');
-              if (['route-journey', 'room-walk-track'].includes(id)) continue;
-              F.push({ check: 'motion-hold', sev: 'WARN', id: 0, sel: s.sel, text: '', msg: `${s.sel} is held for ${s.screens} screens of scroll; the page's one scene holds 1 to 3`, fix: 'set the hold of the scene within its meta range, 3 at most, or give it fewer chapters (references/scenes.md)' });
+              const at = await tab.eval(`(() => { const e = document.querySelector(${JSON.stringify(s.sel)}); const sc = e && e.closest('[data-big-scene]'); const own = e && (e.closest('[data-ar-track], [data-big]') || e.querySelector('[data-ar-track], [data-big]')); return { id: sc ? sc.dataset.bigScene : '', own: own ? (own.matches('[data-ar-track]') ? 'the architecture track' : 'the big piece') : '' }; })()`).catch(() => ({ id: '', own: '' })) || { id: '', own: '' };
+              if (['route-journey', 'room-walk-track'].includes(at.id)) continue;
+              if (at.own && s.screens <= 8.25) {
+                const beat = await ctx.safe('motion beats', () => holdBeats({ eval: (x, ms) => tab.eval(x, ms), send: (m, p, ms) => tab.send(m, p, ms) }, s, { vw: B.vw, vh: B.vh }));
+                if (!beat || beat.longest <= 1.5 + beat.step) continue;
+                F.push({ check: 'motion-hold', sev: 'WARN', id: 0, sel: s.sel, text: '', msg: `${s.sel}, ${at.own}'s stage, is held for ${s.screens} screens of scroll and goes ${beat.longest} screens without a new beat (${beat.beats.length ? 'beats at ' + beat.beats.join(', ') + ' screens' : 'no beat'}: 40% of the screen changing); a long hold needs one every 1.5 screens`, fix: 'give the hold a new state at least every 1.5 screens (the next picture, the ground, the step), or shorten it to what its beats need (references/scene.md)' });
+                break;
+              }
+              F.push({ check: 'motion-hold', sev: 'WARN', id: 0, sel: s.sel, text: '', msg: at.own ? `${s.sel}, ${at.own}'s stage, is held for ${s.screens} screens of scroll; the experience holds 4 to 8` : `${s.sel} is held for ${s.screens} screens of scroll; the page's one scene holds 1 to 3`, fix: at.own ? 'shorten the hold to 8 screens at most, a new beat every 1.5 screens (references/scene.md)' : 'set the hold of the scene within its meta range, 3 at most, or give it fewer chapters; a longer hold belongs to the dealt architecture track or the big piece (references/scenes.md)' });
               break;
             }
             const best = [...B.stages].sort((a, b) => b.share - a.share)[0];

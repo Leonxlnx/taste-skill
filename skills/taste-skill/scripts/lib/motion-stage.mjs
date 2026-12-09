@@ -10,6 +10,7 @@
     stageLib            runs in the page: window.__stage.find() and window.__stage.jump(y, ms)
     findStages(tab)     -> [{ sel, y0, y1, screens, rect: { x, y, w, h }, area }], the longest hold first
     filmStage(tab, st)  -> { frames: [{ y, png }], share, cells, changed }   share: 0..1 of the viewport
+    holdBeats(tab, st)  -> { beats: [screens into the hold], longest }   a long hold's beats (motion-hold)
     decodePng(buf)      -> { w, h, ch, data }
 
   tab is anything with eval(expression, ms) and send(method, params): the gate's tab, or the close look's session.
@@ -178,6 +179,31 @@ export async function filmStage(tab, st, { vw, vh, frames = FRAMES, wait = 420, 
   for (let i = 1; i < small.length; i++) for (const c of changedCells(small[i - 1], small[i])) if (inside.has(c) && !loop.has(c)) changed.add(c);
   for (const c of changedCells(small[0], small[small.length - 1])) if (inside.has(c) && !loop.has(c)) changed.add(c);
   return { ys, frames: big, cells: COLS * ROWS, changed: changed.size, share: Math.round((changed.size / (COLS * ROWS)) * 100) / 100 };
+}
+
+// the beats of a long hold (9 Dec, gate-36): an experience (a dealt architecture's track, the big piece) may hold 4 to 8
+// screens when something new arrives at least every 1.5 screens. Frames every quarter screen across the hold; a beat is
+// a frame where the stage has changed by the motion-big measure (CHANGE_MIN of the viewport, loops left out) since the
+// last beat. longest: the most screens of scroll with no beat, from the hold's start, between beats or to its end.
+export async function holdBeats(tab, st, { vw, vh, step = 0.25, wait = 300, scale = 0.125 } = {}) {
+  const n = Math.max(2, Math.min(48, Math.round((st.y1 - st.y0) / (vh * step)) + 1));
+  const ys = Array.from({ length: n }, (_, i) => Math.round(st.y0 + ((st.y1 - st.y0) * i) / (n - 1)));
+  const inside = new Set();
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+    const cx = ((c + 0.5) / COLS) * vw, cy = ((r + 0.5) / ROWS) * vh;
+    if (cx >= st.rect.x && cx <= st.rect.x + st.rect.w && cy >= st.rect.y && cy <= st.rect.y + st.rect.h) inside.add(r * COLS + c);
+  }
+  let ref = null, refY = st.y0, loop = new Set(), longest = 0;
+  const beats = [];
+  for (const [i, y] of ys.entries()) {
+    const at = await tab.eval(`window.__stage.jump(${y}, ${wait})`, 20000);
+    const png = await frame(tab, at, vw, vh, scale), img = png ? decodePng(png) : null;
+    if (i === 0) { ref = img; await tab.eval(`window.__stage.jump(${y}, 260)`, 20000); const again = await frame(tab, at, vw, vh, scale); loop = changedCells(img, again ? decodePng(again) : null); continue; }
+    const share = [...changedCells(ref, img)].filter((c) => inside.has(c) && !loop.has(c)).length / (COLS * ROWS);
+    if (share >= CHANGE_MIN) { longest = Math.max(longest, (y - refY) / vh); beats.push(Math.round(((y - st.y0) / vh) * 100) / 100); ref = img; refY = y; }
+  }
+  longest = Math.max(longest, (st.y1 - refY) / vh);
+  return { beats, longest: Math.round(longest * 100) / 100, step };
 }
 
 // the page's biggest moment: every stage held a screen or more, filmed; the best share first. opts.enough (a share):
