@@ -21,8 +21,8 @@
 //           cards (own fill, border or shadow) holding 30% of the section on a ground with no picture.
 //           big-missing (FAIL): plan.json big { id, row, how } and no [data-big="<id>"] covers half the screen at its largest.
 //           slab (WARN, kit-37): a section whose own ground, or one wide panel in it, is white or pale and differs from both
-//           neighbours' grounds and every ground of the page. ground-flat (FAIL): plan.json colourIdea set and every
-//           section after the hero whose ground shows stands on white, cream or pale grey (groundFindings, __st.grounds).
+//           neighbours' grounds and every ground of the page. ground-flat (FAIL): plan.json colourIdea set and fewer than
+//           two sections after the hero whose ground shows stand on a ground that is not white, cream or pale grey.
 // Each WARN asks for the reason in the report when the page keeps it. --no-study skips the block. The block runs under
 // --quick too (the gate always calls the checker with --quick, so until 8 Dec it never ran in a gate round).
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
@@ -330,10 +330,12 @@ export const planColour = (pageFile) => {
 // OKLab: pale is a ground of lightness 0.86 or more and chroma under 0.05 (white, cream, paper, pale grey, a pale tint)
 const pale = (lab) => lab[0] >= 0.86 && Math.hypot(lab[1], lab[2]) < 0.05;
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const GROUNDS_MIN = 2;   // the colour idea's deal puts two scenes after the hero or more on a ground that is not pale
 const SLAB_D = 0.045;   // white on cream is about 0.056; a step a card takes off its ground (item 1) about 0.035
 // slab (WARN): a section whose own ground, or a wide pale panel in it, is pale and differs by more than SLAB_D from both
 // neighbours' grounds, its own section's ground and every ground of the page. ground-flat (FAIL): the plan has a colour
-// idea and every section after the hero whose ground shows (pictures hide under 70% of it) stands on a pale ground
+// idea and fewer than two sections after the hero whose ground shows (pictures hide under 70% of it) stand on a ground
+// that is not pale (the colour idea's deal gives two or more; one dark close is no colour idea)
 export function groundFindings(G, colour) {
   const F = [];
   if (!G || !Array.isArray(G.rows)) return F;
@@ -341,7 +343,9 @@ export function groundFindings(G, colour) {
   const far = (lab, list) => list.every((o) => dist(lab, o) > SLAB_D);
   rows.forEach((r, i) => {
     const near = [rows[i - 1], rows[i + 1]].filter(Boolean).map((n) => n.lab);
-    if (pale(r.lab) && (r.from === 'own' || r.from === 'box') && near.length && far(r.lab, near) && far(r.lab, page)) {
+    // (a ground another section of the page also takes is one of the page's grounds: a band it repeats is no slab)
+    const others = rows.filter((o, j) => Math.abs(j - i) > 1).map((o) => o.lab);
+    if (pale(r.lab) && (r.from === 'own' || r.from === 'box') && near.length && far(r.lab, near) && far(r.lab, page) && far(r.lab, others)) {
       F.push({ check: 'slab', sev: 'WARN', id: 0, sel: r.sel, text: '',
         msg: `${r.sel} paints its own pale ground ${r.ground} between ${near.length > 1 ? 'grounds' : 'the ground'} ${[rows[i - 1], rows[i + 1]].filter(Boolean).map((n) => n.ground).join(' and ')}, a colour none of the page's grounds (${(G.page || []).map((p) => p.c).join(', ')}) has: a pale panel dropped into the page`,
         fix: studyMod.fixes.slab });
@@ -355,8 +359,9 @@ export function groundFindings(G, colour) {
   if (colour) {
     const after = rows.filter((r, i) => !r.hero && i > rows.findIndex((x) => x.hero));
     const shown = after.filter((r) => r.covered < 0.7);
-    if (shown.length >= 2 && shown.every((r) => pale(r.lab))) F.push({ check: 'ground-flat', sev: 'FAIL', id: 0, sel: '(the page)', text: '',
-      msg: `the plan's colour idea is ${colour} and all ${shown.length} sections after the hero whose ground shows stand on white, cream or pale grey (${[...new Set(shown.map((r) => r.ground))].slice(0, 5).join(', ')}): the page holds no colour idea`,
+    const strong = shown.filter((r) => !pale(r.lab));
+    if (shown.length >= 2 && strong.length < GROUNDS_MIN) F.push({ check: 'ground-flat', sev: 'FAIL', id: 0, sel: '(the page)', text: '',
+      msg: `the plan's colour idea is ${colour} and ${strong.length ? `only ${strong.length} of the ${shown.length} sections after the hero whose ground shows (${strong.map((r) => r.sel + ' ' + r.ground).join(', ')}) stands` : `all ${shown.length} sections after the hero whose ground shows stand on white, cream or pale grey`}${strong.length ? ' on a ground that is not white, cream or pale grey' : ''} (${[...new Set(shown.filter((r) => pale(r.lab)).map((r) => r.ground))].slice(0, 5).join(', ')}${strong.length ? ' on the rest' : ''}): the page holds no colour idea; ${GROUNDS_MIN} at least, as the deal gives them`,
       fix: studyMod.fixes['ground-flat'] });
   }
   return F;
@@ -371,7 +376,7 @@ export const studyMod = {
     { id: 'scene-flat', sev: 'FAIL', what: 'a page of five sections or more where fewer than three sections after the hero have one thing that owns the screen (a picture, film, canvas or product view over 60% of 1440 x 900 at some scroll position, or a page-wide line of type)' },
     { id: 'boxed-flood', sev: 'WARN', what: 'more than half the sections after the hero are boxed panels or cards on a flat ground' },
     { id: 'slab', sev: 'WARN', what: 'a section whose own ground, or a wide panel in it, is white or pale and differs from both neighbours\' grounds and every ground of the page (a pale panel dropped into a coloured or cream page)' },
-    { id: 'ground-flat', sev: 'FAIL', what: 'the plan has a colour idea (plan.json colourIdea) and every section after the hero whose ground shows stands on white, cream or pale grey' },
+    { id: 'ground-flat', sev: 'FAIL', what: 'the plan has a colour idea (plan.json colourIdea) and fewer than two sections after the hero whose ground shows stand on a ground that is not white, cream or pale grey' },
     { id: 'big-missing', sev: 'FAIL', what: 'the plan deals a big piece (plan.json big: { id, row, how }) and no [data-big="<id>"] covers half the 1440 x 900 screen at its largest moment' },
   ],
   fixes: {
@@ -388,7 +393,7 @@ export const studyMod = {
     '             fold: FAIL; 35% of all screens: WARN; a dealt type idea\'s drawn word counts), word-budget (words over the plan\'s budget by more than 25%, WARN),',
     '             scene-flat (fewer than three sections after the hero where one thing owns the screen: FAIL), boxed-flood (WARN),',
     '             big-missing (the plan\'s big piece missing or under half the screen: FAIL), slab (a pale panel off the page\'s',
-    '             grounds: WARN), ground-flat (a colour idea in the plan and every ground after the hero pale: FAIL)',
+    '             grounds: WARN), ground-flat (a colour idea in the plan and fewer than two grounds after the hero not pale: FAIL)',
   ].join('\n'),
   flags: [],
   when: (ctx) => ctx.first,

@@ -61,7 +61,7 @@
   held stage. picture-cover (FAIL under 45% of the first screen on place, product, service and portfolio pages, WARN
   over the page), word-budget (WARN, a product window's words counted apart), scene-flat (FAIL), boxed-flood (WARN), big-missing
   (FAIL, no waiver), slab (WARN: a pale section or wide panel off every ground of the page), ground-flat (FAIL: a colour
-  idea in plan.json colourIdea and every ground after the hero pale) (study-checks.mjs in the checker's tab: the study's measures). experience-missing (FAIL, no waiver,
+  idea in plan.json colourIdea and fewer than two grounds after the hero not pale) (study-checks.mjs in the checker's tab: the study's measures). experience-missing (FAIL, no waiver,
   lib/scene-checks.mjs): the dealt architecture's track is not on the page and no Swap line names a built one that is.
   The composed licence (lib/composed.mjs): inside a [data-scene] (not practical), the section of [data-big] or [data-signature],
   a [data-ar-track] or a [data-big-scene], the checks that read composition are not judged (found.licensed).

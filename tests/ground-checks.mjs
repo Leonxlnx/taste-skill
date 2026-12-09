@@ -45,11 +45,16 @@ const plan = (d, p) => { fs.mkdirSync(path.join(dir, d, '.taste-skill'), { recur
   assert.deepEqual(groundFindings(blocks, 'colour blocks').map((f) => f.check + ' ' + f.sel), ['slab #b']);
   const step = { rows: [row('#hero', cream, { hero: true }), row('#a', night, { from: 'own' }), row('#b', cream, { panels: [{ sel: 'div.card', c: '#e7e1d6', lab: [0.91, 0.003, 0.012] }] }), row('#c', night, { from: 'own' })], page: pageG };
   assert.deepEqual(groundFindings(step, 'dark stage'), [], 'a card a step off the cream is no slab');
+  // one dark close is no colour idea; a pale band the page repeats is one of its grounds (r17 Tracewell)
+  const grey = [0.94, 0, 0];
+  const close = { rows: [row('#hero', white, { hero: true, from: 'own' }), row('#found', grey, { from: 'own' }), row('#install', grey, { from: 'own' }), row('#otel', white), row('#pricing', white, { from: 'own' }), row('#faq', grey, { from: 'own' }), row('#close', night, { from: 'own' })], page: [{ c: '#ffffff', lab: white }] };
+  assert.deepEqual(groundFindings(close, 'colour blocks').map((f) => f.check + ' ' + f.sel), ['ground-flat (the page)'], 'one dark close: ground-flat; a repeated grey band: no slab');
+  assert(/only 1 of the 6/.test(groundFindings(close, 'colour blocks')[0].msg));
   const covered = { rows: [row('#hero', cream, { hero: true }), row('#a', cream, { covered: 0.9 }), row('#b', cream, { covered: 0.95 })], page: pageG };
   assert.deepEqual(groundFindings(covered, 'one field'), [], 'grounds hidden under pictures are not judged');
   assert(studyMod.checks.some((c) => c.id === 'slab' && c.sev === 'WARN') && studyMod.checks.some((c) => c.id === 'ground-flat' && c.sev === 'FAIL'));
   assert(studyMod.fixes.slab && studyMod.fixes['ground-flat'] && /slab/.test(studyMod.summary) && /ground-flat/.test(studyMod.summary));
-  ok('unit: planColour reads colourIdea and its variants; slab and ground-flat on measured rows; covered grounds and a card\'s step are left alone');
+  ok('unit: planColour reads colourIdea and its variants; slab and ground-flat on measured rows; one dark close FAILs, a repeated band is no slab; covered grounds and a card\'s step are left alone');
 }
 
 if (!process.argv.includes('--unit')) {
