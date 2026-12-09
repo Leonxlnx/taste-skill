@@ -2243,7 +2243,10 @@ if (cmd === 'deal') {
     // each section in one line: its scene role (data-bleed where dealt), heading size, ground, what builds it, its picture
     const H = { display: 'display line', statement: 'statement heading', quiet: 'quiet heading' };
     const shows = (i) => { const b = get('section ' + (i + 1)); return b ? b.first.replace(/^shows\s+/, '').split(' · ')[0] : (plan.shows || [])[i] || ''; };
-    const rowIs = (r, id) => !!r && (r === id || String(r).startsWith(id + ' ') || id.startsWith(String(r).split(/\s/)[0] + ' ') || String(r).split(/\s/)[0] === id.split(/\s/)[0]);
+    // (a row's key: '#menu', or 'section 3' on a page without a section plan; the first word alone matched every
+    // 'section N' row to the big piece's row)
+    const rowKey = (r) => { const t = String(r || '').trim(); return (/^section \d+/i.exec(t) || /^\S+/.exec(t) || [''])[0].toLowerCase(); };
+    const rowIs = (r, id) => !!r && rowKey(r) === rowKey(id);
     put('sections', plan.scenes.length + ': each its role, heading, ground, what builds it and its picture (data-scene, data-ground; data-bleed only where it says so)');
     plan.scenes.forEach((s, i) => {
       const pat = (plan.patterns?.sections || []).find(p => rowIs(p.row, s.id));
@@ -2260,7 +2263,7 @@ if (cmd === 'deal') {
     if (sc) { put('scene roles', cut(sc.more.find(l => /^data-scene=/.test(l)), 420)); put('captions', cut(sc.more.find(l => /^captions: /.test(l))?.replace(/^captions: /, ''), 200)); }
     const moves = blocks.filter(b => /^move \d/.test(b.label));
     put('motion', moves.length ? moves.map(b => cut(b.first, 200) + (b.more.find(l => /^build: /.test(l)) ? ' · ' + cut(b.more.find(l => /^build: /.test(l)), 200) : '')).join(' | ')
-      : 'one idea: ' + (plan.moment ? 'the held stage' + (plan.moment.row ? ' on ' + String(plan.moment.row).split(/\s/)[0] : '') + ' carries the page\'s story' : 'the hero entrance') + '; everything else stays quiet: text rises 16px, pictures fade in (data-picture-reveal="fade"), no parallax, no scale-in');
+      : 'one idea: ' + (plan.moment ? 'the held stage' + (plan.moment.row ? ' on ' + rowKey(plan.moment.row) : '') + ' carries the page\'s story' : 'the hero entrance') + '; everything else stays quiet: text rises 16px, pictures fade in (data-picture-reveal="fade"), no parallax, no scale-in');
     const attrs = [];
     for (const l of ['entrance', 'headings', 'reveal size', 'curve', 'action', 'buttons', 'density', 'pictures', 'grade']) { const m = /data-[\w-]+="[^"]*"/.exec(get(l)?.first || '') || /data-[\w-]+="[^"]*"/.exec((get(l)?.more || []).join(' ')); if (m) attrs.push(m[0]); }
     put('attributes', attrs.join(' ') + (attrs.length ? ' (on <html>; data-enter on the hero)' : ''));
