@@ -136,7 +136,11 @@ export function studyLib(grounds, typeIdea = false) {
       const rows = [];
       for (const s of secs) {
         if (s === heroSec) continue;
-        const els = all.filter((e) => s.contains(e) || e.contains(s));
+        // an architecture track's stage holds each step's picture beside the steps' sections (day-journey: div[data-ar-track]
+        // > .ar-stage, then one section an hour): a picture in the track and in no other section is credited to every
+        // section inside the track (fix-39 item 3a, r19 Chasa waived it)
+        const trk = s.parentElement && s.parentElement.closest('[data-ar-track]');
+        const els = all.filter((e) => s.contains(e) || e.contains(s) || (trk && trk.contains(e) && !secs.some((o) => o !== s && (o.contains(e) || e.contains(o)))));
         // a page-wide line of type: a heading or display line set at 8vw or more whose one line spans 60% of the screen
         let type = 0, typeSel = '';
         for (const t of s.querySelectorAll('h1, h2, h3, p, span, div, figure, strong, em, b, i')) {

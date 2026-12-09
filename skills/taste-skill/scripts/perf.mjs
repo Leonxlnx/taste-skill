@@ -17,7 +17,8 @@
   and each FAIL there is a FAIL of the gate while the page and the files it loads are unchanged since the run.
 
   Reports PASS / WARN / FAIL per check against the budget in references/perf.md:
-    bytes by type + total, requests, fonts (families, files), JS parsed, images (size attrs, lazy below the fold,
+    bytes by type + total, requests, fonts (families, files), JS parsed (a dealt 3D big piece that loads three.js lazily
+    counts three.js, kit.js and its piece on its own line, lib/perf-big.mjs), images (size attrs, lazy below the fold,
     oversized or upscaled; <img>, CSS background and SVG <image>), WebGL contexts at load / after the scroll / peak,
     long tasks, FCP, LCP, layout shift, effect / object / component modules loaded but never mounted, broken requests.
   FCP and LCP are CPU-rendered: compare pages with each other, never with field data. With WebGL on, SwiftShader runs
@@ -35,6 +36,7 @@ import os from 'node:os';
 import { startChrome, CPU_GL } from './lib/browser.mjs';
 import { serveFolder } from './lib/serve.mjs';
 import { writeFile } from './lib/files.mjs';
+import { BIG3_KB, bigPieceJs, planBigThree } from './lib/perf-big.mjs';
 
 const args = process.argv.slice(2);
 const pos = [], widths = [];
@@ -266,7 +268,14 @@ function analyse(m, W, timed, glRun, load) {
   const big = own.filter(r => r.type === 'Image').sort((a, b) => b.bytes - a.bytes)[0];
   if (big) add('largest image', kb(big.bytes) + ' KiB', rate(kb(big.bytes), B.oneImageKB), big.url.split('/').slice(-2).join('/'));
   const js = own.filter(r => r.type === 'Script'), jsParsed = js.reduce((a, r) => a + (r.decoded || r.bytes), 0);
-  add('JS parsed', kb(jsParsed) + ' KiB', rate(kb(jsParsed), B.jsKB), `${js.length} files, ${kb(js.reduce((a, r) => a + r.bytes, 0))}K gz`);
+  // a dealt 3D big piece that loads three.js lazily, only where it runs: three.js, kit.js and its piece in the piece's
+  // own budget, the rest of the page on the JS line (lib/perf-big.mjs; fix-39 item 3c)
+  const bp = BIG3 ? bigPieceJs(js.map(r => ({ url: r.url, bytes: r.decoded || r.bytes })), BIG3) : null;
+  if (bp && bp.files.length && bp.lazy) {
+    const rest = jsParsed - bp.bytes;
+    add('JS parsed', kb(rest) + ' KiB', rate(kb(rest), B.jsKB), `${js.length - bp.files.length} files besides the 3D big piece, ${kb(jsParsed)} KiB with it`);
+    add(`JS 3D big piece (${bp.bigId})`, kb(bp.bytes) + ' KiB', rate(kb(bp.bytes), BIG3_KB), `three.js, kit.js and the piece, loaded lazily where it runs: ${bp.files.map(f => f.url.split('/').slice(-2).join('/')).join(', ')}`);
+  } else add('JS parsed', kb(jsParsed) + ' KiB', rate(kb(jsParsed), B.jsKB), `${js.length} files, ${kb(js.reduce((a, r) => a + r.bytes, 0))}K gz` + (bp && bp.files.length && !bp.lazy ? '; three.js loads eagerly (a script tag, a modulepreload or a static import): import kit.js and let it load three.js when the piece mounts' : ''));
   add('CSS', kb(g('css')) + ' KiB', rate(kb(g('css')), B.cssKB), `${by.css?.n || 0} files`);
   const fontFiles = own.filter(r => r.type === 'Font');
   const fams = [...new Set(m.audit.fonts.map(f => f.split('|')[0]))];
@@ -383,13 +392,16 @@ function remember(partial) {
 }
 
 /* ---------------------------------------------------------------- run */
-let url = target, srvObj = null;
+let url = target, srvObj = null, BIG3 = null;
 if (!/^https?:/.test(target)) {
   const abs = path.resolve(target);
   if (!fs.existsSync(abs)) die('not found: ' + abs);
   const isDir = fs.statSync(abs).isDirectory(), dir = rootArg || (isDir ? abs : path.dirname(abs)), rel = path.relative(dir, abs);
   if (rel.split(path.sep)[0] === '..' || path.isAbsolute(rel)) { console.error(`perf: the page is not inside --root ${dir}: ${abs}`); process.exit(2); }
   srvObj = await serve(dir, abs);
+  // the dealt 3D big piece (plan.json big.id one of the kit's three pieces) and the page's own source
+  const pageFile = isDir ? path.join(abs, 'index.html') : abs, bigId = planBigThree(pageFile);
+  if (bigId) { let html = ''; try { html = fs.readFileSync(pageFile, 'utf8'); } catch { /* none */ } BIG3 = { bigId, html }; }
   url = `http://127.0.0.1:${srvObj.port}/` + rel.split(path.sep).map(encodeURIComponent).join('/') + (isDir && rel ? '/' : '');
 }
 // a profile stays in the OS temp folder or the project: a relative --profile that leads out of this folder (or the folder

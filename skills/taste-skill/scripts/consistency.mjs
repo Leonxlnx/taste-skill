@@ -488,7 +488,8 @@ const RESERVED_SET = new Set(RESERVED);
 const QUALIFIER_WORDS = new Set(['flat', 'smooth', 'layout']);
 const TYPE_BEFORE = /\b(?:float|int|uint|bool|vec[234]|ivec[234]|uvec[234]|bvec[234]|mat[234](?:x[234])?|sampler\w+|void|struct|const|in|out|inout|highp|mediump|lowp)\s+$/;
 const blank = (s) => s.replace(/[^\n]/g, ' ');
-const stripGlslComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, blank).replace(/\/\/[^\n]*/g, (m) => ' '.repeat(m.length));
+// (and three.js's "#include <chunk>" directives, wherever a builder's string puts them: replaced before the GPU reads)
+const stripGlslComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, blank).replace(/\/\/[^\n]*/g, (m) => ' '.repeat(m.length)).replace(/#[ \t]*include[ \t]*<[\w.\/-]+>/g, (m) => ' '.repeat(m.length));
 
 // every reserved word one shader uses as a name: [{ word, line, use, snippet, sev }], line 1-based inside src
 function lintGlsl(src) {
@@ -10311,7 +10312,9 @@ function lintGLSL(src) {
   // "#define attribute in" and "#define varying out" under #version 300 es, and real GPUs take it. The defined names are
   // legal in the body, and the "#define NAME" itself is not read (its replacement text is)
   const macros = new Set([...src.matchAll(/^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)/gm)].map((m) => m[1]));
-  const code = src.replace(/\/\*[\s\S]*?\*\//g, blank).replace(/\/\/[^\n]*/g, blank).replace(/^[ \t]*#[ \t]*(version|extension|pragma|line|if|ifdef|ifndef|else|elif|endif|error|undef)\b[^\n]*/gm, blank).replace(/^[ \t]*#[ \t]*define[ \t]+[A-Za-z_]\w*(?:\([^)\n]*\))?/gm, blank);
+  // (three.js's "#include <common>" is replaced by its chunk before the GPU sees it: the chunk's name is no name in
+  // the shader; fix-39 item 3b, r19 Chasa waived the kit's own terrain-flyover/piece.js)
+  const code = src.replace(/\/\*[\s\S]*?\*\//g, blank).replace(/\/\/[^\n]*/g, blank).replace(/#[ \t]*include[ \t]*<[\w.\/-]+>/g, blank).replace(/^[ \t]*#[ \t]*(version|extension|pragma|line|if|ifdef|ifndef|else|elif|endif|error|undef)\b[^\n]*/gm, blank).replace(/^[ \t]*#[ \t]*define[ \t]+[A-Za-z_]\w*(?:\([^)\n]*\))?/gm, blank);
   const toks = [...code.matchAll(/[A-Za-z_]\w*|[^\sA-Za-z_\w]/g)];
   const hits = [], es3 = /^[ \t]*#[ \t]*version[ \t]+3\d\d[ \t]+es\b/m.test(src);
   toks.forEach((m, i) => {

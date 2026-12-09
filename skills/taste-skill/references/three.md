@@ -77,8 +77,11 @@ first frame at the host's size, DPR 1.5, 10 to 50 KB).
 
 ## Cost
 
-Three.js adds about 690 KB of JS (171 KB gzipped) on a page that shows a piece: over perf's JS warning line on its
-own, so keep the page's other JS small. Per frame the pieces stay under 30 draw calls and 100k triangles (measured
+Three.js adds about 690 KB of JS (171 KB gzipped) on a page that shows a piece. As the dealt big piece (on any kind
+of page) it has its own line in perf.mjs: three.js, kit.js and the piece, loaded lazily where the piece runs (kit.js
+imports three.js when the piece mounts; a phone showing the stills loads none of it), WARN above 850 KiB and FAIL
+above 950; the rest of the page's JS keeps perf's usual line (`perf.md`). Loaded eagerly, every byte counts on the
+JS line. Per frame the pieces stay under 30 draw calls and 100k triangles (measured
 numbers in each header). No shadow maps, no post passes.
 
 ## A pinned piece of several beats (the big piece)
