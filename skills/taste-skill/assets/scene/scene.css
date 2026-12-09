@@ -101,7 +101,8 @@ section[data-scene="practical"] :is(input, textarea)::placeholder { color: var(-
   font-family: var(--font-display); font-weight: var(--display-weight, 500); margin: 0; max-width: none;
   color: var(--heading-ink, currentColor); text-wrap: balance; hyphens: manual;
 }
-:root:root .h-display   { font-size: var(--h-size, clamp(64px, 11vw, 240px)); line-height: .9; letter-spacing: calc(-.045em * var(--h-track, 1)); white-space: nowrap; }
+/* a display line is 5 to 7vw on a wide screen (clean-2: the plan's sizes line; no giant display words) */
+:root:root .h-display   { font-size: var(--h-size, clamp(48px, 6vw, 104px)); line-height: .9; letter-spacing: calc(-.045em * var(--h-track, 1)); white-space: nowrap; }
 /* a statement is a calm 3.5 to 5vw on a wide screen (clean-1 item 4): an --h-size under 3.5vw is lifted to it (--h-floor
    moves the floor), one over 5vw (or 40px on a small screen) is held to it */
 :root:root .h-statement { font-size: min(max(var(--h-size, clamp(40px, 4.6vw, 88px)), var(--h-floor, 3.5vw)), max(5vw, 40px)); line-height: 1; letter-spacing: calc(-.03em * var(--h-track, 1)); }
@@ -120,7 +121,7 @@ section[data-scene="practical"] :is(input, textarea)::placeholder { color: var(-
    page ground; never a filled panel (fix-39 item 4, the gate WARNs caption-box) */
 .sc-caption  { background: none; border: 0; border-radius: 0; box-shadow: none; }
 @media (max-width: 767px) {
-  :root:root .h-display   { font-size: var(--h-size-s, 17vw); white-space: normal; line-height: .92; }
+  :root:root .h-display   { font-size: var(--h-size-s, 11vw); white-space: normal; line-height: .92; }
   :root:root .h-statement, :root:root section[data-scene]:not([data-scene="quiet"]) h2:not(.h-display, .h-statement, .h-quiet, [class*="tt-"]):not(:is(.sc-note, .card, article, li, figure, form, aside, [data-ui], .app-frame, .ui) h2) { font-size: var(--h-size-s, clamp(30px, 8.6vw, 44px)); line-height: 1.02; }
   :root:root .h-quiet     { font-size: var(--h-size-s, clamp(21px, 5.8vw, 26px)); }
   .sc-caption  { font-size: 16px; }

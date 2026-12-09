@@ -29,11 +29,11 @@ scene holds), `.sc-media` (the picture, film, canvas or app view), `.sc-words` (
 
 ## Heading roles
 
-`.h-display` (8 to 14vw, one line, line-height .9; one a page at most, where the story turns on that word), `.h-statement` (a calm 3.5 to 5vw, default 4.6vw,
+`.h-display` (a display line, one line at 5 to 7vw, default 6vw; line-height .9; one a page at most, where the story turns), `.h-statement` (a calm 3.5 to 5vw, default 4.6vw,
 two lines, line-height 1), `.h-quiet` (2 to 3vw). All use the page's display face; the negative
 tracking grows with the size and `--h-track` scales it for the face. `--h-size` sets a size for
 wide screens (a statement under 3.5vw is lifted to it, one over 5vw held to it; `--h-floor` moves the floor), `--h-size-s`
-for phones (defaults: display 17vw and free to take two lines, statement 8.6vw). Put each line of
+for phones (defaults: display 11vw and free to take two lines, statement 8.6vw). Put each line of
 a statement in its own `<span>`. `.sc-caption` is the small text of a scene. On a photograph a caption is type only: over the picture's own
 dark area or a scrim from its edge, or beside the picture on the page ground; never a filled box, border or
 radius (the kit's day-journey, pinned-chapter and place-hero captions do this by default; the gate WARNs `caption-box`).
