@@ -8,7 +8,7 @@
   because module scripts do not load from file://. --root serves from that folder instead (a built site whose links start at its root, /style.css). Then ONE headless Chrome on the CPU (--headless=new
   --disable-gpu --use-angle=swiftshader --enable-unsafe-swiftshader) loads the page at 1440x900 and at 390x844 over the
   Chrome DevTools Protocol, waits until the effects near the viewport are mounted, scrolls to the bottom one screen at a
-  time, and measures. Chrome is closed by its own PID. No fps measurement, no soak: it only counts.
+  time, and measures. Chrome is closed by its own PID. At 1440 one steady scroll counts long frames; no soak.
 
   Timing (long tasks, blocking time, FCP, LCP, layout shift) is the MEDIAN of --runs loads (default 3), with the spread
   printed, because one CPU sample is noise. Host CPU load is sampled before and after; a busy host (over 50%) is reported
@@ -20,7 +20,10 @@
     bytes by type + total, requests, fonts (families, files), JS parsed (a dealt 3D big piece that loads three.js lazily
     counts three.js, kit.js and its piece on its own line, lib/perf-big.mjs), images (size attrs, lazy below the fold,
     oversized or upscaled; <img>, CSS background and SVG <image>), WebGL contexts at load / after the scroll / peak,
-    long tasks, FCP, LCP, layout shift, effect / object / component modules loaded but never mounted, broken requests.
+    long tasks, FCP, LCP, layout shift, effect / object / component modules loaded but never mounted, broken requests;
+    at 1440 the scroll smoothness (the whole page scrolled at a steady 1500 px/s: FAIL when over 5% of the frames take
+    over 50 ms or one takes over 200 ms, WARN over 2% or 100 ms, the worst section named) and a WebGL library (three.js,
+    ogl, pixi, regl, babylon) on a page whose plan.json deals no 3D piece (FAIL).
   FCP and LCP are CPU-rendered: compare pages with each other, never with field data. With WebGL on, SwiftShader runs
   the shaders on the CPU: the timing verdicts come from loads where every WebGL piece shows its still fallback, which
   is a proxy (it does not measure shader compile or link on a real GPU).
@@ -66,6 +69,8 @@ const B = {
   fontKB: [160, 320], fontFamilies: [2, 3], fontFiles: [4, 6], requests: [60, 110],
   glPeak: [4, 4], glCreated: [12, 24], blockingMs: [1500, 4000], longTasks: [8, 20],
   fcp: [2500, 4500], lcp: [4500, 8000], cls: [0.1, 0.25], unmounted: [0, 2],
+  // scroll smoothness at 1440 (clean-1 item 5): the share of frames over 50 ms in percent, and the slowest frame in ms
+  longFramePct: [2, 5], worstFrameMs: [100, 200],
 };
 const rate = (v, [w, f]) => (v > f ? 'FAIL' : v > w ? 'WARN' : 'PASS');
 const count = n => (n === 0 ? 'PASS' : n > 3 ? 'FAIL' : 'WARN');   // 1 to 3 WARN, 4 or more FAIL
@@ -121,6 +126,34 @@ const SETTLE = (min, max) => `new Promise(r => { const t0 = performance.now(); (
   const pend = [...document.querySelectorAll('[data-fx]:not([data-glow])')].filter(e => { const b = e.getBoundingClientRect();
     return b.width >= 2 && b.height >= 2 && b.top < vh * 1.5 && b.bottom > -vh * 0.5 && !e.hasAttribute('data-fx-mounted') && !e.hasAttribute('data-fx-fallback') && !e.querySelector('canvas,[data-fx-mounted]'); });
   if (el > ${max} || (el > ${min} && (!pend.length || document.documentElement.dataset.ready))) r(pend.length); else setTimeout(w, 80); })(); })`;
+
+// scroll smoothness (clean-1 item 5, the owner on round 20: "websites fast and smooth, never laggy"): from the top, the
+// whole page is scrolled at a steady 1500 px a second (scrollTo once a frame, the step from the time since the last
+// frame), every requestAnimationFrame interval recorded with the section at the middle of the screen. Runs on the load
+// with WebGL as the page asks for it, at 1440, after the first walk has loaded every picture
+const SMOOTH = `(async () => {
+  const H = innerHeight, max = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - H;
+  const name = (el) => el.id ? '#' + el.id : el.dataset.pattern ? el.localName + '[data-pattern=' + el.dataset.pattern + ']' : el.localName + (el.classList[0] ? '.' + el.classList[0] : '');
+  const parts = [...document.querySelectorAll('header, main > *, body > footer, main ~ footer')].filter((e) => !/^(script|style|template|link)$/i.test(e.localName));
+  const frame = () => new Promise((r) => requestAnimationFrame(r));
+  scrollTo(0, 0); await frame(); await frame();
+  const spans = parts.map((e) => { const r = e.getBoundingClientRect(); return { n: name(e), a: r.top + scrollY, b: r.bottom + scrollY }; }).filter((x) => x.b > x.a);
+  const at = (y) => { const mid = y + H / 2; const hit = spans.find((x) => mid >= x.a && mid < x.b); return hit ? hit.n : '(between)'; };
+  const SPEED = 1.5, out = [];
+  let last = await frame(), y = 0;
+  const t0 = last;
+  while (y < max && out.length < 2400 && last - t0 < 30000) {
+    const now = await frame(), dt = now - last;
+    out.push([Math.round(dt * 10) / 10, at(y)]);
+    last = now; y = Math.min(max, y + SPEED * dt); scrollTo(0, y);
+  }
+  scrollTo(0, 0);
+  const long = out.filter((f) => f[0] > 50), by = {};
+  long.forEach((f) => { by[f[1]] = (by[f[1]] || 0) + 1; });
+  const worst = out.reduce((w, f) => (f[0] > w[0] ? f : w), [0, '']);
+  const slowest = Object.entries(by).sort((a, b) => b[1] - a[1])[0] || null;
+  return { frames: out.length, long: long.length, worstMs: worst[0], worstAt: worst[1], most: slowest, px: Math.round(max), ms: Math.round(last - t0) };
+})()`;
 
 const AUDIT = `(async () => {
   const sy = scrollY, out = { imgs: [], fonts: [], mountedFx: [], declaredFx: [], dom: document.getElementsByTagName('*').length };
@@ -190,7 +223,7 @@ const AUDIT = `(async () => {
 })()`;
 
 /* ---------------------------------------------------------------- one measurement */
-async function measure(chrome, url, W, H, nogl = false) {
+async function measure(chrome, url, W, H, nogl = false, smooth = false) {
   const { send, S, ev, on } = chrome;
   const { result: { targetId } } = await send('Target.createTarget', { url: 'about:blank' });
   const { result: { sessionId } } = await send('Target.attachToTarget', { targetId, flatten: true });
@@ -227,9 +260,10 @@ async function measure(chrome, url, W, H, nogl = false) {
   await sleep(400);
   const atEnd = await E(SNAP);
   const audit = await E(AUDIT);
+  const scroll = smooth ? await E(SMOOTH).catch(() => null) : null;
   off();
   await send('Target.closeTarget', { targetId }).catch(() => {});
-  return { reqs: [...reqs.values()], atLoad, atEnd, audit, loadReqs, errors, docH: audit.docH, stuck, waiting0 };
+  return { reqs: [...reqs.values()], atLoad, atEnd, audit, loadReqs, errors, docH: audit.docH, stuck, waiting0, scroll };
 }
 
 /* ---------------------------------------------------------------- analysis */
@@ -321,6 +355,18 @@ function analyse(m, W, timed, glRun, load) {
   add('WebGL live at bottom', glRun.atEnd.glLive, rate(glRun.atEnd.glLive, B.glPeak));
   add('WebGL peak live', glRun.atEnd.glPeak, rate(glRun.atEnd.glPeak, B.glPeak), `${glRun.atEnd.glCreated} contexts made in all`);
   if (glRun.atEnd.glCreated > B.glCreated[0]) add('WebGL contexts made', glRun.atEnd.glCreated, rate(glRun.atEnd.glCreated, B.glCreated), 'mount and release churn');
+  // a WebGL library (three.js or another) on a page whose plan deals no 3D piece (clean-1 item 5): a still picture or
+  // the page's own type does the job at a fraction of the frames
+  const glLib = own.filter(r => r.type === 'Script' && /(^|\/)(three(\.module|\.core)?(\.min)?\.js|ogl(\.module)?(\.min)?\.js|pixi(\.min)?\.m?js|regl(\.min)?\.js|babylon(\.max)?\.js)([?#]|$)/i.test(r.url));
+  if (PLAN && !PLAN.three && glLib.length) add('WebGL library without a dealt 3D piece', glLib.length, 'FAIL', glLib.map(r => r.url.split('/').slice(-2).join('/')).join(', ') + ': the plan deals no 3D piece; use a photograph or the page\'s own type');
+  // scroll smoothness, on the load with WebGL as the page asks for it (SwiftShader draws WebGL on the CPU, so a WebGL
+  // piece costs more frames here than on a laptop's GPU: a FAIL on a WebGL page names it, read the worst section)
+  const sc = glRun.scroll;
+  if (sc && sc.frames >= 10) {
+    const pct = Math.round(sc.long / sc.frames * 1000) / 10;
+    const v = [rate(pct, B.longFramePct), rate(sc.worstMs, B.worstFrameMs)].includes('FAIL') ? 'FAIL' : [rate(pct, B.longFramePct), rate(sc.worstMs, B.worstFrameMs)].includes('WARN') ? 'WARN' : 'PASS';
+    add('scroll: frames over 50 ms', `${pct} %`, v, `${sc.long} of ${sc.frames} frames scrolling ${sc.px}px at 1500 px/s; slowest ${sc.worstMs} ms at ${sc.worstAt}` + (sc.most ? `; most long frames at ${sc.most[0]} (${sc.most[1]})` : '') + (glRun.atEnd.glCreated ? '; WebGL drawn on the CPU' : ''));
+  }
   // timing: median of the repeated loads
   if (glRun.atEnd.glCreated > 0) {
     timing(add, timed, ' (WebGL off)', busy);
@@ -392,7 +438,7 @@ function remember(partial) {
 }
 
 /* ---------------------------------------------------------------- run */
-let url = target, srvObj = null, BIG3 = null;
+let url = target, srvObj = null, BIG3 = null, PLAN = null;
 if (!/^https?:/.test(target)) {
   const abs = path.resolve(target);
   if (!fs.existsSync(abs)) die('not found: ' + abs);
@@ -401,6 +447,8 @@ if (!/^https?:/.test(target)) {
   srvObj = await serve(dir, abs);
   // the dealt 3D big piece (plan.json big.id one of the kit's three pieces) and the page's own source
   const pageFile = isDir ? path.join(abs, 'index.html') : abs, bigId = planBigThree(pageFile);
+  // the plan beside the page, when there is one: does it deal a 3D piece (a three kit as the big piece)?
+  if (fs.existsSync(path.join(path.dirname(pageFile), '.taste-skill', 'plan.json'))) PLAN = { three: !!bigId };
   if (bigId) { let html = ''; try { html = fs.readFileSync(pageFile, 'utf8'); } catch { /* none */ } BIG3 = { bigId, html }; }
   url = `http://127.0.0.1:${srvObj.port}/` + rel.split(path.sep).map(encodeURIComponent).join('/') + (isDir && rel ? '/' : '');
 }
@@ -446,7 +494,7 @@ try {
     const H = W < 600 ? 844 : 900;
     // load 1: WebGL as the page asks for it (counts, bytes, audit). If it made WebGL contexts, the timing comes from RUNS loads with WebGL off;
     // otherwise load 1 is the first timing run and RUNS-1 more follow.
-    const first = await measure(chrome, url, W, H); first.vh = H;
+    const first = await measure(chrome, url, W, H, false, W >= 1024); first.vh = H;
     const usesGl = first.atEnd.glCreated > 0;
     const timed = usesGl ? [] : [first];
     while (timed.length < RUNS) timed.push(await measure(chrome, url, W, H, usesGl));
@@ -462,6 +510,6 @@ loadAfter = await hostLoad(800);
 const load = Math.max(loadBefore, loadAfter);
 for (const r of results) {
   const h = r.rows[0]; h.value = `${loadBefore}/${loadAfter} %`;
-  if (load > 50) { h.verdict = 'WARN'; h.note = 'busy host: timing verdicts capped at WARN, rerun when idle'; r.rows.forEach(x => { if (x.verdict === 'FAIL' && /^(long tasks|blocking time|FCP|LCP)/.test(x.name)) x.verdict = 'WARN'; }); }
+  if (load > 50) { h.verdict = 'WARN'; h.note = 'busy host: timing verdicts capped at WARN, rerun when idle'; r.rows.forEach(x => { if (x.verdict === 'FAIL' && /^(long tasks|blocking time|FCP|LCP|scroll:)/.test(x.name)) x.verdict = 'WARN'; }); }
 }
 process.exit(report(false) ? 1 : 0);

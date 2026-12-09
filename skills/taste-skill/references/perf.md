@@ -9,6 +9,7 @@ Reading the numbers:
 - **Timing is a median of 3 loads** with the spread printed (`runs 3, 33..161`). One load on a CPU is noise; a wide spread means the host was busy.
 - **Host load** is sampled before and after. Above 50% the check says so and caps timing at WARN: rerun when the machine is idle before believing a timing FAIL.
 - **FCP and LCP are CPU-rendered.** Compare pages with each other, never with field data.
+- **Smooth, never laggy.** perf.mjs scrolls the whole page at 1440 at a steady speed with WebGL as the page asks for it and counts the frames over 50 ms. A FAIL names the section with the most long frames: lighten what runs there (a scroll listener that reads layout, a canvas drawn every frame, a picture far larger than its frame), or show a still. SwiftShader draws WebGL on the CPU, so a 3D piece costs more frames here than on a laptop; the line still tells which section costs most. Pictures are served at most at about twice their shown width (the oversized-images line).
 - **WebGL off is a proxy, not a verdict.** SwiftShader runs shaders on the CPU and would swamp the main thread, so long tasks and blocking time come from loads where every WebGL piece shows its still fallback. That is different work from the shader: shader compile and link on a real GPU is not measured, and the INFO line with WebGL on is for orientation only.
 - Counts (images, contexts, modules) and bytes are exact; they do not depend on host load.
 
@@ -31,6 +32,8 @@ Reading the numbers:
 | Layout shift, median | above 0.1 | above 0.25 |
 | Effect, object or component module loaded, never mounted | 1 or 2 | 3 or more |
 | Broken request, sideways overflow | | any |
+| Scroll smoothness at 1440: the whole page scrolled at a steady 1500 px/s, frames over 50 ms / the slowest frame (the section with the most long frames named; a busy host caps it at WARN) | above 2% / 100 ms | above 5% / 200 ms |
+| A WebGL library (three.js, ogl, pixi, regl, babylon) on a page whose `plan.json` deals no 3D piece | | any |
 
 Sizes are KiB (1024 bytes). The 2.2x rule already covers a 2x screen; a picture inside a held scene (`[data-big-scene]`) is not counted, as the scene grows it, up to the full screen. photos.mjs fetch hands out a 300, 600 and 1200 with sizes="auto, ...", which passes it in any slot; a photo that is also upscaled (natural under 0.75x shown) warns. "Never mounted" counts entry files only (`effect.js`, `object.js`, `component.js`, a ui `fragment.js`); shared helpers such as `photo-kit` never count. An object has no marker, so objects are judged by count: more object modules loaded than canvases or fallback hosts drawn.
 
