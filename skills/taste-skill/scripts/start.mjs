@@ -94,6 +94,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const lib = f => JSON.parse(fs.readFileSync(path.join(here, '..', 'library', f), 'utf8'));
 const args = process.argv.slice(2);
 const cmd = args[0];
+// a brief whose name is the product or the story: a type foundry, lettering, a writer or a press (picture-idea.mjs TYPE_BRAND)
+const NAME_STORY = /\b(?:type ?foundry|foundry|typefaces?|fonts?|lettering|letterpress|calligraph\w+|writer|author|poet|novelist|essayist|publisher|publishing house|small press|literary|zine)\b/i;
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : (args[i + 1] !== undefined && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
 
 // company-site palettes: quiet grounds
@@ -860,7 +862,13 @@ function dealLayout(h) {
   // so a nav that carries its own booking form is not dealt beside it (r13 Osteria Lume: the nav's fields and a riding bar)
   const dealtBar = action === 'booking' && k === 'place' && ['stay', 'table', 'class'].includes(String(opt('booking')));
   const formNav = e => e.part === 'nav' && /\b(?:arrival|departure|guests|dates?|time|party)\b/i.test(String(e.needs?.form || ''));
-  const deckOf = part => PART_DECK.filter(e => e.part === part && !e.composition && partFits(e, partPage) && !(dealtBar && formNav(e)));
+  // the faded, outlined or giant name across the footer (footer-ghost-name, footer-outline-name) only where the name is itself
+  // the story, a type foundry or a writer (fix-40 deal item 9; the r19 critics: "the most generic close possible"): the
+  // close is the callback scene, the footer plain and small
+  // (the name as the footer's picture too: colour-centre, photo-ground; footer-dark keeps its name, the quiet page's one
+  // dark block rests on it)
+  const fadedName = e => ['footer-ghost-name', 'footer-outline-name', 'footer-colour-centre', 'footer-photo-ground'].includes(e.id) && !NAME_STORY.test(String(opt('brief') || ''));
+  const deckOf = part => PART_DECK.filter(e => e.part === part && !e.composition && partFits(e, partPage) && !(dealtBar && formNav(e)) && !fadedName(e));
   const acceptsClose = id => { const e = PART_DECK.find(x => x.id === id); return !!e && partFits(e, partPage); };
   const get = key => LISTS[key][k] || LISTS[key]['*'];
   const out = {};
@@ -1555,7 +1563,8 @@ if (cmd === 'deal') {
     sub.mascot = placements.map(p => p.place + ': ' + p.pose).join('. ') + '. Use three distinct poses from subskills/mascot, each marked data-mascot and at least 96px tall at 1440px';
   }
   const actionColour = keep ? keep.actionColour : !expressive && rng(seed + ':action-colour')() < 1/3 ? 'ink' : 'accent';
-  let footerWordmark = keep ? !!keep.footerWordmark : !expressive && rng(seed + ':footer-wordmark')() < 1/8;
+  // (the name large in the footer only where the name is the story: fix-40 deal item 9)
+  let footerWordmark = keep ? !!keep.footerWordmark : !expressive && NAME_STORY.test(briefWords || '') && rng(seed + ':footer-wordmark')() < 1/2;
   // the picture idea was dealt before the hero (above). What the frame dealt since may still ask for another one: the
   // palette (a light ground on a dark page, a cool-only ground on a warm accent), a scene that fetches photographs (one
   // picture language: no drawing or 3D object beside them), or an effect the brief asked for (it is the hero's picture)
