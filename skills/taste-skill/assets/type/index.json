@@ -105,12 +105,12 @@
     "close"
    ],
    "fits": {
-    "product": 3,
-    "service": 3,
-    "place": 3,
-    "software": 2,
-    "tech": 1,
-    "gaming": 1
+    "product": 0,
+    "service": 0,
+    "place": 0,
+    "software": 0,
+    "tech": 0,
+    "gaming": 0
    },
    "cues": [
     "hand",
@@ -133,7 +133,7 @@
     "letter"
    ],
    "says": "The one word that holds the promise, the material or the feeling, in the voice of the maker.",
-   "when": "A grotesk display face with a serif accent in the pairing (type.json accent). One word or two, never the brand name, at most on the hero and the close.",
+   "when": "Only with a serif in the pairing the client asked for (start.mjs --serif); never dealt by default (9 Dec: sans by default). A grotesk display face with a serif accent in the pairing (type.json accent). One word or two, never the brand name, at most on the hero and the close.",
    "never": "Two accent words in one heading; an accent face that is a second grotesk; an italic the face does not have (faked oblique).",
    "needs": "type.json accent face loaded with its italic"
   },

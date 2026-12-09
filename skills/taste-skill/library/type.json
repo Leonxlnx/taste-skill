@@ -42,7 +42,8 @@
    ]
   },
   "suits": "developer tools, AI, infrastructure, fintech: exact, plain and fast",
-  "scaleNote": "Quiet type at 1440/390: headline 64/36, section heading 40/28, small heading 20/18 at 500, lead 18/16, body 16. Tracking −0.012em for headlines, −0.008em for section headings, zero for small headings."
+  "scaleNote": "Quiet type at 1440/390: headline 64/36, section heading 40/28, small heading 20/18 at 500, lead 18/16, body 16. Tracking −0.012em for headlines, −0.008em for section headings, zero for small headings.",
+  "place": "plain"
  },
  {
   "id": "host",
@@ -84,7 +85,8 @@
     400,
     500
    ]
-  }
+  },
+  "place": "plain"
  },
  {
   "id": "instrument",
@@ -135,7 +137,8 @@
     400,
     500
    ]
-  }
+  },
+  "place": "plain"
  },
  {
   "id": "mona",
@@ -227,7 +230,8 @@
     400,
     500
    ]
-  }
+  },
+  "place": "plain"
  },
  {
   "id": "schibsted",
@@ -268,7 +272,8 @@
     400,
     500
    ]
-  }
+  },
+  "place": "plain"
  },
  {
   "id": "onest",
@@ -309,7 +314,8 @@
     400,
     500
    ]
-  }
+  },
+  "place": "plain"
  },
  {
   "id": "funnel",
@@ -393,7 +399,8 @@
     400,
     500
    ]
-  }
+  },
+  "place": "plain"
  },
  {
   "id": "plex",
@@ -670,7 +677,8 @@
     400,
     500
    ]
-  }
+  },
+  "place": "plain"
  },
  {
   "id": "gabarito",
@@ -879,7 +887,8 @@
     400,
     500
    ]
-  }
+  },
+  "place": "plain"
  },
  {
   "id": "urbanist",

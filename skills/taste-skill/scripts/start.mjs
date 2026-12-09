@@ -13,11 +13,11 @@
       Take the first palette and the first pairing; the next only when the first clashes with the client's
       own logo or photographs, said on plan line 2 with the one sentence on why the palette fits the trade;
       after the plan, swap-palette [<id>] makes that swap in plan.json and history.json (the gate reads plan.json).
-      A place is dealt one serif, one plain sans and one soft sans, the trade's group first. Add --axis when
+      A place is dealt plain and soft sans faces; every page is sans unless --serif (the client asks for a classic or editorial look, or its logo is a serif). Add --axis when
       the hero is a word or editorial one: it keeps only faces with a weight or width axis. Add --character when
       the hero's entry says "face": "character" (the wordmarks, the masthead, giant-left-type, giant-word-behind,
       title-page, side-spine): it keeps only faces with character, a serif, a slab, a wide or a condensed face, never a
-      plain grotesque or a playful face (a place: its serifs). plan does this itself for the hero it deals.
+      plain grotesque or a playful face (sans: a wide or condensed face; a serif only with --serif). plan does this itself for the hero it deals.
       Trades: cafe, bakery, restaurant, hotel, wellness, studio, workshop, wedding, retail, law, clinic,
       agency, saas, devtool, fintech, ai, game, hardware, consumer-product (a brief's word works too:
       guesthouse, yoga studio, bike shop, florist, dentist, developer tool).
@@ -413,7 +413,10 @@ if (cmd === 'deal' || cmd === 'plan') {
   } catch { /* the gate is optional: never stop a deal over it */ }
 }
 const GROUPS = { serif: 'a serif', plain: 'a plain sans', soft: 'a soft sans' };
-const PLACE_GROUP = { bakery: 'serif', hotel: 'serif', restaurant: 'serif', wedding: 'serif', retail: 'plain', workshop: 'plain',
+// sans by default on every page (9 Dec, the owner: "serif is not used that often"); a serif only when the client asks
+// for one (--serif: a classic or editorial look, or a serif logo), never dealt for character or by trade
+const SERIF_OK = !!opt('serif');
+const PLACE_GROUP = { bakery: 'plain', hotel: 'plain', restaurant: 'plain', wedding: 'plain', retail: 'plain', workshop: 'plain',
   studio: 'plain', clinic: 'plain', law: 'plain', agency: 'plain', wellness: 'soft', cafe: 'soft' };
 
 const allTypes = lib('type.json');
@@ -543,19 +546,20 @@ const temperWeight = t => !t.tempers || t.tempers.includes(temper) ? 1 : 0.2;
 // a face with character for a hero whose name or headline is the picture (its entry's "face": "character": the
 // wordmarks, the masthead, the giant type, the title page): a serif or a slab, a wide or a condensed face. Never a plain
 // grotesque or a neutral sans (a poster-sized name in one reads as a default), never a playful face (serious type)
-const CHARACTER_CLASSES = ['serif', 'slab', 'wide', 'condensed'];
+const CHARACTER_CLASSES = SERIF_OK ? ['serif', 'wide', 'condensed', 'grotesk-soft'] : ['wide', 'condensed', 'grotesk-soft'];
 const hasCharacter = t => CHARACTER_CLASSES.includes(t.class) && !(t.moods || []).includes('playful');
 function dealTypes(h, { axis = false, character = false } = {}) {
   // a quiet page never sees an expressive face; a lively or loud one is dealt two of them and one plain pairing as the exit
   const fits = t => (!axis || t.display.letters || isExpressiveType(t)) && (expressive || !isExpressiveType(t));
-  let pool = allTypes.filter(t => suits(t, page) && fits(t));
+  let pool = allTypes.filter(t => suits(t, page) && fits(t) && (SERIF_OK || !['serif', 'slab'].includes(t.class)));
+  if (SERIF_OK) { const ser = pool.filter(t => t.class === 'serif'); if (ser.length) pool = [...ser, ...pool.filter(t => t.class !== 'serif')]; }
   // a type-led hero: the kind's faces with character, else (software has none) those of the other kinds the page's
-  // temper allows; on a place page that is its serif group
+  // temper allows; sans faces with character (a serif only with --serif)
   if (character) {
     // (on a lively or loud page its expressive faces are its character, never a rounded or playful one: a pixel game's
     // masthead in its pixel face; fix-27 retired the poster and slab faces that stood here before)
     const own = pool.filter(t => hasCharacter(t) || (expressive && isExpressiveType(t) && !['rounded', 'soft'].includes(t.class) && !(t.moods || []).includes('playful')));
-    pool = own.length ? own : allTypes.filter(t => hasCharacter(t) && fits(t) && Object.values(t.kinds || {}).some(n => n > 0));
+    pool = own.length ? own : allTypes.filter(t => hasCharacter(t) && fits(t) && (SERIF_OK || !['serif', 'slab'].includes(t.class)) && Object.values(t.kinds || {}).some(n => n > 0));
   }
   const recent = recentIds('types');
   const fresh = pool.filter(t => !recent.includes(t.id));
@@ -571,7 +575,7 @@ function dealTypes(h, { axis = false, character = false } = {}) {
   };
   if (placePage) {
     const seen = [...(h.types || []).slice(-6), ...dealt];
-    // a type-led hero: three of the serif group (the pool holds no other)
+    // a type-led hero: three faces with character from the pool (sans unless --serif)
     if (character) {
       for (let gp = pool.slice(), i = 0; i < 3 && gp.length; i++) {
         const gf = gp.filter(t => !seen.includes(t.id));
@@ -580,10 +584,10 @@ function dealTypes(h, { axis = false, character = false } = {}) {
       }
       return choices();
     }
-    // the trade's group first (sections.md section 4, Look): a serif for a bakery or a guesthouse, a plain sans
+    // the trade's group first (sections.md section 4, Look): a plain sans for most trades (a serif only with --serif)
     // for a shop, a workshop or a studio, a soft sans for a cafe; so the first pairing is the one to take
-    const first = PLACE_GROUP[trade];
-    for (const g of Object.keys(GROUPS).sort((a, b) => (b === first) - (a === first))) {
+    const first = SERIF_OK ? 'serif' : PLACE_GROUP[trade];
+    for (const g of Object.keys(GROUPS).filter(g => SERIF_OK || g !== 'serif').sort((a, b) => (b === first) - (a === first))) {
       const gp = pool.filter(t => t.place === g);
       const gf = gp.filter(t => !seen.includes(t.id));
       const pick = wpick(gf.length ? gf : gp, () => 1);
@@ -602,10 +606,10 @@ function dealTypes(h, { axis = false, character = false } = {}) {
   // own list, else (software has none) from the other kinds'. The next two stay the kind's plain pairings, the exit.
   // (software and tech: always, fix-38 item 6; r17 and r18 Tracewell were dealt IBM Plex and Funnel, plain grotesks
   // the critic called neutral: a wide grotesk, a condensed one or a serif display there, the mono for code only)
-  const CHARACTER_SHARE = { software: 1, tech: 1, gaming: 0.5 };
-  if (!expressive && !character && !axis && frameRand() < (CHARACTER_SHARE[page] ?? 0.7)) {
+  const CHARACTER_SHARE = { software: 0.4, tech: 0.4, gaming: 0.5 };
+  if (!expressive && !character && !axis && frameRand() < (CHARACTER_SHARE[page] ?? 0.3)) {
     const own = src.filter(hasCharacter);
-    const wide = own.length >= 2 ? own : allTypes.filter(t => hasCharacter(t) && !isExpressiveType(t) && fits(t) && Object.values(t.kinds || {}).some(n => n > 0));
+    const wide = own.length >= 2 ? own : allTypes.filter(t => hasCharacter(t) && !isExpressiveType(t) && fits(t) && (SERIF_OK || !['serif', 'slab'].includes(t.class)) && Object.values(t.kinds || {}).some(n => n > 0));
     const rested = wide.filter(t => !recent.includes(t.id));
     const from = rested.length >= 2 ? rested : wide;
     if (from.length) {
