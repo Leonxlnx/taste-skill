@@ -8160,7 +8160,10 @@ function lib(itemContext) {
     for (const b of blocks) {
       const t = full(b); if (!t) continue;
       const it = () => ({ id: idOf(b), sel: sel(b), text: t.slice(0, 80), doc: doc(b), drawn: inDrawn(b) });
-      const ph = placeholderIn(t); if (ph) out.placeholders.push(Object.assign(it(), { what: ph }));
+      // (a price the client must supply, marked <span data-price="to-fill">€ –</span> as copy.md asks, is price-to-fill's:
+      // its words are read without it; the orchestrator's change to fix-39 item 5)
+      const tp = b.closest('[data-price="to-fill"]') ? '' : b.querySelector('[data-price="to-fill"]') ? (() => { const c = b.cloneNode(true); c.querySelectorAll('[data-price="to-fill"]').forEach((x) => x.remove()); return String(c.textContent || '').replace(/\s+/g, ' ').trim(); })() : t;
+      const ph = tp && placeholderIn(tp); if (ph) out.placeholders.push(Object.assign(it(), { what: ph }));
       if (SAMPLE.test(t) && !workingExampleLabel(b, t, labelledObjects)) out.samples.push(it());
       // (a licence credit that names its source "... Free Stock Photos" is a credit, not a note about the page)
       const nw = NOTE.test(t) && t.length <= 400 ? (t.match(NOTE) || [''])[0] : null;
