@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// placeholder-figures (fix-39 gate item 5): visible text that is a placeholder FAILs placeholder (consistency.mjs):
+// placeholder-figures (fix-39 gate item 5): visible text that is a placeholder FAILs placeholder (consistency.mjs; a price
+// marked data-price="to-fill" is read without its words, price-to-fill's, checked on the r19 Osteria copy):
 // a currency sign with a dash and no figure, or alone in its cell ("€ –", "$ —", "£-"; r19 Osteria's menu), TBD, TODO,
 // lorem, XX, a bracketed stand-in ([price]), a {name} in single braces, a number of zeros (000-000). Real figures,
 // a shell prompt ("$ tracewell install"), "Prices in €" and a range ("€12–18") pass. The function is read out of
