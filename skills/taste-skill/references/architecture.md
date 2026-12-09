@@ -54,12 +54,24 @@ the held experience as two to four of the page's screens, not as extra length on
 | `snap-chapters` | one quality of the object per screen, each with its figure | four to six qualities, a picture each |
 | `index-first` | the whole range as a large list, then each item opened | three to eight named items |
 | `long-read` | the makers' argument in one column, facts in the margin | someone who signs, 250 to 450 words |
-| `day-journey` | the day in its order; a bar keeps the hour, the ground moves from morning to evening | hours or seasons in the brief |
+| `day-journey` | the day as one held stage: a screen an hour, the ground of the whole screen and the hour's picture change while it is pinned, a bar keeps the hour | hours or seasons in the brief |
 
 Each has a skeleton in `assets/architecture/<id>.html`; `architecture.css` and `architecture.js`
 beside it are the one runtime. `assets/architecture/index.json` holds the fits the deal reads.
 
 ## A skeleton shows the architecture only
+
+`index-first` opens on the list itself, so it is dealt only with a hero that is a list or a page of
+type; a page whose hero is a picture, an object or a screen is dealt another architecture.
+
+The track element stands directly in `<main>`. A `<section>` or `<article>` with `data-ar-track` is
+the section itself: one heading, its steps as `<article data-ar-step>` inside. A track that is not a
+section (`<div data-ar-track>`: `snap-chapters`, `day-journey`) is a transparent wrapper: its child
+`<section>`s are the page's sections, one `h2` each, direct children of the track. Neither the track
+nor the wrapper needs `data-scene`; no other wrapper element goes around the sections of the page.
+`day-journey` is one held stage: the track is pinned a
+screen an hour, the ground of the whole screen and the hour's picture (`data-ar-state`) change while
+it is held, and the bar keeps the time.
 
 Copy the part that is the architecture: the section with `data-own` and `data-ar-track`, and the
 runtime. Everything marked `data-ar-filler` (the stand-in hero, the sections after the

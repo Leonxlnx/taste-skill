@@ -300,6 +300,10 @@ export function dealPicture(o = {}) {
 // the brief as a command argument: no quotes, cut at a word within 80 characters
 const shortBrief = (b) => { const t = String(b || '').replace(/["`$\\]/g, '').replace(/\s+/g, ' ').trim(); return t.length <= 80 ? t : t.slice(0, 80).replace(/\s+\S*$/, '').replace(/[,;:.\s]+$/, ''); };
 
+// the brief for the wordmark command: whole (the move is chosen from its words: r17 Halde's glaze dip stood past the
+// 80th character and the builder had to run the command again with the full brief), only the shell's own characters out
+const wholeBrief = (b) => { const t = String(b || "").replace(/["`$!%^\\]/g, "").replace(/\s+/g, " ").trim(); return t.length <= 900 ? t : t.slice(0, 900).replace(/ [^ ]*$/, ""); };
+
 // the kit command that makes the idea, and what comes back later
 function make(p, o = {}) {
   const name = o.name || '<client name>', face = o.face || '<display face>', wt = o.weight || 600, page = o.page || '<kind>';
@@ -319,7 +323,7 @@ function make(p, o = {}) {
       return { make: 'node <skill>/tools/draw.mjs make ' + p.draw.kind + ' --preset ' + p.draw.preset + ' --from index.html --ratio wide --out assets/' + p.draw.preset + '.svg (references/drawing.md; the headline over its calm sky)', back: 'a second crop of the same drawing (--ratio tall on a phone), or the ' + (p.draw.kind === 'map' ? 'scene of the place' : 'map of the place') + ' in the same hand' };
     case 'type':
       if (p.id === 'type page-word') return { make: 'node <skill>/scripts/type.mjs make edge-word --out assets/edge-word.css: one word of the offer across the full width (references/type-elements.md)', back: 'the word again across the width, on its own band' };
-      return { make: 'node <skill>/scripts/type.mjs wordmark --name "' + name + '" --family "' + face + '" --weight ' + wt + ' --move auto --page ' + page + ' --brief "' + brief + '" --out assets/wordmark.svg, set at the full column width', back: 'one word of the offer across the width (type kit edge-word), never the name a second time' };
+      return { make: 'node <skill>/scripts/type.mjs wordmark --name "' + name + '" --family "' + face + '" --weight ' + wt + ' --move auto --page ' + page + ' --brief "' + wholeBrief(o.brief) + '" --out assets/wordmark.svg, set at the full column width', back: 'one word of the offer across the width (type kit edge-word), never the name a second time' };
     case 'screen':
       return { make: 'node <skill>/scripts/ground.mjs make screen --out assets/ground: the page’s own product screen in HTML past the right and bottom edges, one region in focus (references/grounds.md; no bezel, no glow, no floating cards, no gradient behind it)', back: 'a second state of the same screen full bleed (the result after the turn)' };
     case 'scene':
@@ -410,7 +414,7 @@ export function studyLines({ budget, scale, wordmark, name = '<client name>', pa
   return {
     words: 'about ' + budget.target + ' words in main over about ' + budget.screens + ' screens (' + budget.lo + ' to ' + budget.hi + '; 40 a screen, nav and footer not counted; the gate WARNs over ' + budget.warn + '). Cut sentences before sections: pictures carry what words would say.',
     scale: scale.line + '. Everywhere else the headings keep one size; this is the one place the page jumps: put data-scale-jump on the element that makes it' + ({ 'edge-word': ' (with the type kit class tt-edge)', 'figure-unit': ' (with tt-figure)', 'statement-text': ' (with tt-statement)' }[scale.id] || '') + ', and the gate\'s heading-scale leaves that one element alone.',
-    wordmark: (wordmark.quiet ? 'a quiet move (tracking, a pair, a join or a stack)' : 'one move the letters allow (a join, a stack, a dip, a drawn form or dot when the brief names it)') + ': node <skill>/scripts/type.mjs wordmark --name "' + name + '" --family "' + wordmark.face + '" --weight ' + wordmark.weight + ' --move auto --page ' + page + ' --brief "' + b + '" --out assets/wordmark.svg. ' + (heroName ? 'The hero\'s h1 is the name: drawn large there, once; the header carries the mark, the links and the action, never the name again (the template\'s rule); nowhere else large.' : 'In the header at nav size, and once large ' + (wordmark.big === 'footer' ? 'in the footer (as the footer line says)' : wordmark.big === 'close' ? 'on the close (as the close line says)' : 'on the ' + wordmark.big + ' (the full column width)') + '; nowhere else large.') + (wordmark.over ? ' (The dealt display face is on the type kit\'s overused list, so the name is drawn in ' + wordmark.face + '.)' : ''),
+    wordmark: (wordmark.quiet ? 'a quiet move (tracking, a pair, a join or a stack)' : 'one move the letters allow (a join, a stack, a dip, a drawn form or dot when the brief names it)') + ': node <skill>/scripts/type.mjs wordmark --name "' + name + '" --family "' + wordmark.face + '" --weight ' + wordmark.weight + ' --move auto --page ' + page + ' --brief "' + wholeBrief(brief) + '" --out assets/wordmark.svg. ' + (heroName ? 'The hero\'s h1 is the name: drawn large there, once; the header carries the mark, the links and the action, never the name again (the template\'s rule); nowhere else large.' : 'In the header at nav size, and once large ' + (wordmark.big === 'footer' ? 'in the footer (as the footer line says)' : wordmark.big === 'close' ? 'on the close (as the close line says)' : 'on the ' + wordmark.big + ' (the full column width)') + '; nowhere else large.') + (wordmark.over ? ' (The dealt display face is on the type kit\'s overused list, so the name is drawn in ' + wordmark.face + '.)' : ''),
   };
 }
 

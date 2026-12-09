@@ -101,6 +101,18 @@ const pictureIdea = typeof opt('picture') === 'string' ? opt('picture') : null;
 const ideaHeroes = pictureIdea ? heroesFor(pictureIdea) : null;
 for (const m of ideaHeroes?.drop || []) { has.delete(m); if (m === 'photo') for (const k of [...has]) if (/^(?:pictures|photos):/.test(k)) has.delete(k); }
 for (const m of ideaHeroes?.add || []) has.add(m);
+// the page's big piece when it stands in the hero (start.mjs passes --big photo-bleed|product-turn|exploded-assembly|
+// screen; fix-36 item 2): only the templates where that piece fills the first screen. A photograph bleeds behind the
+// words or above a caption strip (never an inset frame or a half: r17 Kalkwand inset-frame, Osteria split-halves at 39%
+// of the screen); the object stands on a stage behind or under the words; the screen runs behind or under them at full
+// width (never in a half column). Templates outside stay for pages whose big piece stands later.
+const bigPiece = typeof opt('big') === 'string' ? opt('big') : null;
+const bigFills = (h, big) => { const s = h.sig || {};
+  if (big === 'photo-bleed') return !!s.bleed && ['behind', 'above'].includes(s.media);
+  if (big === 'product-turn' || big === 'exploded-assembly') return !!s.bleed || (['behind', 'below'].includes(s.media) && (h.needs || []).some(n => n.split('|').includes('object')));
+  if (big === 'screen') return ['behind', 'below'].includes(s.media);
+  return true; };
+const BIG_FORMS = ['bleed', 'foot'];
 const nameChars = Number(opt('name-chars')) || 0;
 // a template whose h1 is the client's name takes it only when the name fits its limit at one of its scales (r15 Atelier
 // Ronne: a nine-character hero dealt to a thirteen-character name)
@@ -174,7 +186,10 @@ function fitting() {
   const all = heroes.filter(h => !h.held && (h.types[weightKey] || 0) > 0 && needsMet(h) && (h.id !== 'triptych' || separateSubjects)
     && (!productShown || showsPicture(h)) && enoughPictures(h) && nameFits(h) && (!ideaHeroes || ideaHeroes.ids.includes(h.id)));
   const led = gaming && (has.has('art') || drawnWorld) ? all.filter(artLed) : [];
-  return led.length ? led : all;
+  const pool = led.length ? led : all;
+  // (no template fills the screen with this picture idea, a photograph beside a surface for one: none fits, and
+  // start.mjs deals the next idea)
+  return bigPiece ? pool.filter(h => bigFills(h, bigPiece)) : pool;
 }
 const even = () => 1;
 // The four forms the owner found on nearly every page (RULES.md of the 7 Dec run, the round 13 review): a small left
@@ -219,7 +234,8 @@ const PLACE_FORMS = [
   { id: 'name', how: 'band, with the name or the street set large across the .wrap first in .hero__text: <p class="hero__name">Henderson Street</p>. It is the page\'s one type moment (the address|name moment is then this). data-form="name"' },
 ];
 // (a photograph idea keeps the photograph over most of the first screen: the split form, five columns, is not dealt then)
-const dealForm = recent => draw(ideaHeroes ? PLACE_FORMS.filter(f => PLACE_FORMS_LARGE.includes(f.id)) : PLACE_FORMS, weighed, recent);
+// (the photograph as the page's big piece: the forms where it covers the whole first screen)
+const dealForm = recent => draw(bigPiece === 'photo-bleed' ? PLACE_FORMS.filter(f => BIG_FORMS.includes(f.id)) : ideaHeroes ? PLACE_FORMS.filter(f => PLACE_FORMS_LARGE.includes(f.id)) : PLACE_FORMS, bigPiece === 'photo-bleed' ? even : weighed, recent);
 // Where a dated booking's bar stands. audit-1 found it on the hero's foot on 6 of 6 place booking pages, because the
 // skill always put it there. Real booking sites use several places (lab study of 250 sites: heroes and booking
 // sections), so the place is dealt evenly per page, away from the last page's, like the hero. Each is the same
