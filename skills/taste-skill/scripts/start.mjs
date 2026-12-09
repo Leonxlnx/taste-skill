@@ -11,7 +11,8 @@
       the palettes made for the trade first (library/palettes.json "trades"), so two cafes do not share a
       ground and an accent; a place takes only palettes whose ground fits a place (light, low saturation).
       Take the first palette and the first pairing; the next only when the first clashes with the client's
-      own logo or photographs, said on plan line 2 with the one sentence on why the palette fits the trade.
+      own logo or photographs, said on plan line 2 with the one sentence on why the palette fits the trade;
+      after the plan, swap-palette [<id>] makes that swap in plan.json and history.json (the gate reads plan.json).
       A place is dealt one serif, one plain sans and one soft sans, the trade's group first. Add --axis when
       the hero is a word or editorial one: it keeps only faces with a weight or width axis. Add --character when
       the hero's entry says "face": "character" (the wordmarks, the masthead, giant-left-type, giant-word-behind,
@@ -24,6 +25,10 @@
       machine are kept apart by the recent deals (assets/layout/recent.mjs): ids only (palette, pairing, hero, big
       moment, section patterns, photographs) in the skill's own <skill>/.taste-skill/recent.json; --recent <file> or
       TASTE_SKILL_RECENT=<file> names another file, --no-recent or TASTE_SKILL_RECENT=off turns it off.
+  node scripts/start.mjs swap-palette [<id>] [--why "..."] [--history .taste-skill/history.json]
+      the next palette (or <id>) in plan.json: palette and colour.hex rewritten, the grounds keep their tokens, the
+      swap recorded in history.json (paletteSwaps), the new tokens printed. No id: the next that fits the kind, the
+      trade's family (library/palettes.json "fits") and the colour idea.
   node scripts/start.mjs css --page <kind> --palette <id> --type <id> [--radius sharp|soft|round]
                              [--no-mono|--mono] [--force] [--history <file>]
       prints the Google Fonts link, the six stylesheet links in their order, and the :root block (palette,
@@ -1000,7 +1005,7 @@ function dealFrame(h, artPalette = false, heroFace = null) {
       dealt.splice(0,dealt.length,first,...alternatives.slice(0,2));
     }
     console.log(trade
-      ? `PALETTES for ${TRADE_NAME[trade]} (made for the trade; take the first, the next only when the first clashes with the client's own logo or photographs; ignore a "note" about layout):`
+      ? `PALETTES for ${TRADE_NAME[trade]} (made for the trade; take the first, the next only when the first clashes with the client's own logo or photographs: then start.mjs swap-palette [<id>] after the plan, which rewrites plan.json so the gate takes it; ignore a "note" about layout):`
       : `PALETTES (take the first; --trade <trade> deals the palettes made for the trade; ignore a "note" about layout):`);
     for (const p of dealt) {
       const tk = tokens(p);
@@ -2098,6 +2103,52 @@ if (cmd === 'deal') {
     h.palettes.push(p.id); h.types.push(t.id);
     writeHistory(histFile, h);
   }
+} else if (cmd === 'swap-palette' || cmd === '--swap-palette') {
+  // the plan's "the next palette only when the first clashes with the client's own logo or photographs", as a command
+  // (fix-38 item 3; r18 Halde: the builder wanted the next palette and the gate failed it, since the gate reads
+  // plan.json): rewrites plan.json palette and colour.hex (the grounds keep their tokens), records the swap in
+  // history.json (paletteSwaps) and prints the new tokens. No id: the next palette that fits the same kind and trade.
+  //   node scripts/start.mjs swap-palette [<id>] [--why "the client's logo is red"] [--history .taste-skill/history.json]
+  const planFile = path.join(path.dirname(histFile), 'plan.json');
+  if (!fs.existsSync(planFile)) { console.error('start: swap-palette needs a plan: no ' + planFile + ' (run start.mjs plan first)'); process.exit(1); }
+  const plan = JSON.parse(fs.readFileSync(planFile, 'utf8'));
+  if (plan.palette === 'art' || !plan.palette) { console.error('start: this plan takes its colours from the artwork (palette art): nothing to swap; use start.mjs brand'); process.exit(2); }
+  const all = lib('palettes.json'), from = all.find(p => p.id === plan.palette);
+  const h = readHistory(histFile);
+  const swaps = Array.isArray(h.paletteSwaps) ? h.paletteSwaps : [];
+  const want = args[1] && !args[1].startsWith('--') ? args[1] : null;
+  const fam = tradeFit(plan.trade || '', plan.brief || '');
+  const darkFrom = from ? color.isDark(from.bg) : false;
+  const blockIdea = ['colour-blocks', 'one-field'].includes(plan.colour?.id);
+  const sd = await import('./scene-deal.mjs');
+  // the next ones: same darkness, the kind's grounds (a place: light and quiet), never beige, violet or a poster
+  // palette on a quiet page, fitting the trade's family and the colour idea; made for the trade first
+  const ok = p => p.id !== plan.palette && !swaps.some(s => s.from === p.id) && color.isDark(p.bg) === darkFrom && violetFree(p) && !beigePalette(p)
+    && (plan.temper !== 'quiet' || paletteOk(p)) && (plan.kind !== 'place' || placeGround(p)) && (!fam || (p.fits || []).includes(fam))
+    && (!blockIdea || sd.blockSuits(fam, plan.colour.id === 'one-field' ? p.bg : p.accent));
+  const next = all.filter(ok).sort((a, b) => ((b.trades || []).includes(plan.trade) - (a.trades || []).includes(plan.trade)));
+  const to = want ? all.find(p => p.id === want) : next[0];
+  if (!to) { console.error(want ? `start: no palette "${want}" in library/palettes.json` : 'start: no other palette fits this kind, trade and colour idea; name one: swap-palette <id>'); process.exit(2); }
+  if (to.id === plan.palette) { console.error('start: the plan already holds ' + to.id); process.exit(2); }
+  const notes = [];
+  if (fam && !(to.fits || []).includes(fam)) notes.push(to.id + ' does not fit ' + fam + ' (fits ' + (to.fits || []).join(', ') + ')');
+  if (blockIdea && !sd.blockSuits(fam, plan.colour.id === 'one-field' ? to.bg : to.accent)) notes.push('the colour idea ' + plan.colour.id + ' fills whole screens with ' + (plan.colour.id === 'one-field' ? to.bg : to.accent) + ', a colour ' + (fam || 'the trade') + ' does not wear');
+  if (color.isDark(to.bg) !== darkFrom) notes.push(to.id + ' turns the page ' + (darkFrom ? 'light' : 'dark'));
+  const tk = tokens(to);
+  plan.palette = to.id;
+  if (plan.colour && typeof plan.colour === 'object') plan.colour.hex = { '--p-bg': tk.bg, '--p-surface': tk.surface, '--p-accent': tk.accent, '--p-inv-bg': tk.invBg, '--p-inv-surface': tk.invSurface };
+  writeHistory(planFile, plan, 2);
+  const why = typeof opt('why') === 'string' ? opt('why') : '';
+  h.paletteSwaps = [...swaps, { from: from?.id || null, to: to.id, at: new Date().toISOString(), ...(why ? { why } : {}) }];
+  h.palettes.push(to.id);
+  writeHistory(histFile, h);
+  console.log(`SWAPPED palette ${from?.id || '?'} -> ${to.id} (${to.name}) in ${path.relative('.', planFile).split(path.sep).join('/')}; the grounds keep their tokens (${(plan.colour?.grounds || []).join(' ') || 'none'}); recorded in ${histFile}`);
+  console.log(`  bg ${tk.bg} surface ${tk.surface} ink ${tk.ink} accent ${tk.accent} accent-ink ${tk.accentInk} inv-bg ${tk.invBg} inv-surface ${tk.invSurface}`);
+  console.log(`  ${groundWord(tk.bg)} ground, ${hueWord(tk.accent)} accent; fits ${(to.fits || []).join(', ')}`);
+  for (const n of notes) console.log('  note: ' + n);
+  if (!want && next.length > 1) console.log('  the next ones after it: ' + next.slice(1, 4).map(p => p.id).join(', '));
+  console.log(`then: node scripts/start.mjs css --page ${plan.kind} --palette ${to.id} --type ${plan.type} --history ${histFile} (the :root block for the page; the gate reads plan.json, so the swapped palette passes)`);
+  console.log(`  plan line 2: "palette ${to.id}" and the one sentence on why it fits, plus why the first clashed${why ? ' (' + why + ')' : ''}`);
 } else {
   console.log('usage: node scripts/start.mjs plan --page <kind> [--sections N] [--carry words,list,photos,steps,figures] [--action booking|order|trial|visit|contact|link] [--booking stay|table|class] [--last-section form] | deal --page <kind> | css --page <kind> (--palette <id> | --brand <hex>) --type <id> [--radius soft] | brand --page <kind> --bg .. --ink .. --accent .. --type <id> | types --page <kind>\n  kind: ' + PAGES.join(' | '));
 }
