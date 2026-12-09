@@ -191,7 +191,7 @@ export function studyLib(grounds, typeIdea = false) {
       scrollTo(0, 0);
       return { sections: secs.length, rows };
     },
-    // fix-40 items 8 to 10, one walk at 1440: the largest text of the page (type-event), the composed scenes' largest
+    // fix-40 items 8 to 10, one walk at 1440: the largest text of the page (type-scale), the composed scenes' largest
     // heading, headings cut by the top edge or the nav inside a held stage at every half screen, void screens (pictures,
     // canvases and text under 15% of the screen and no text at 4.5vw), and the forms and practical scenes
     async fortyPass(kind) {
@@ -303,6 +303,42 @@ export function studyLib(grounds, typeIdea = false) {
     // and whose box lies inside a photograph or a film of a composed scene ([data-scene] not practical, [data-big],
     // [data-ar-track], [data-signature]), read at every half screen (a held stage changes its picture). Mocks, forms,
     // buttons and the nav are left out. Returns each such box with the picture it sits on
+    // picture-bleed (clean-1 item 3): the sections after the hero that show a picture edge to edge at some scroll position
+    // (an img, video or canvas whose visible box, clipped by its frames, covers over 90% of the screen's width and 70% of
+    // its height); data-bleed marks the ones the plan granted
+    async bleeds() {
+      const secs = this.sections();
+      const hero = document.querySelector('main .hero, main [class*="hero"]');
+      const heroSec = hero ? secs.find((s) => s.contains(hero) || hero.contains(s)) : secs[0];
+      const after = secs.filter((s) => s !== heroSec && (!heroSec || !!(heroSec.compareDocumentPosition(s) & Node.DOCUMENT_POSITION_FOLLOWING)));
+      const W = innerWidth, H = innerHeight, found = new Map();
+      const seen = (e, stop) => {
+        let b = e.getBoundingClientRect(), l = Math.max(b.left, 0), t = Math.max(b.top, 0), r = Math.min(b.right, W), d = Math.min(b.bottom, H);
+        for (let a = e.parentElement; a && a !== stop.parentElement; a = a.parentElement) {
+          const c = getComputedStyle(a);
+          if (c.overflowX === 'visible' && c.overflowY === 'visible' && c.clipPath === 'none') continue;
+          const k = a.getBoundingClientRect(); l = Math.max(l, k.left); t = Math.max(t, k.top); r = Math.min(r, k.right); d = Math.min(d, k.bottom);
+        }
+        return { w: Math.max(0, r - l), h: Math.max(0, d - t) };
+      };
+      const total = document.documentElement.scrollHeight;
+      for (let y = 0, n = 0; y < total && n < 60; y += H * 0.5, n++) {
+        scrollTo(0, y);
+        await new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 80));
+        for (const s of after) {
+          if (found.has(s)) continue;
+          const sr = s.getBoundingClientRect();
+          if (sr.bottom <= 0 || sr.top >= H) continue;
+          for (const e of s.querySelectorAll('img, video, canvas')) {
+            if (!shown(e) || e.closest(OUT)) continue;
+            const v = seen(e, s);
+            if (v.w > W * 0.9 && v.h > H * 0.7) { found.set(s, { sel: sel(s), marked: s.hasAttribute('data-bleed'), w: Math.round(v.w), h: Math.round(v.h) }); break; }
+          }
+        }
+      }
+      scrollTo(0, 0);
+      return { sections: after.length, bleeds: [...found.values()] };
+    },
     async captionBoxes() {
       const W = innerWidth, H = innerHeight, COMPOSED = '[data-scene]:not([data-scene="practical"]), [data-big], [data-ar-track], [data-signature]';
       const alpha = (c) => { const m = String(c).match(/[\d.]+/g); if (!m || /transparent/.test(c)) return 0; return m.length >= 4 ? +m[3] : 1; };
@@ -531,9 +567,13 @@ export function gradeFindings(PG) {
 export function fortyFindings(X) {
   const F = [];
   const top = X.top ? `the largest is ${X.top.sel} "${X.top.text}" at ${X.top.vw}vw (${X.top.px}px at 1440)` : 'no text found';
-  if (!X.top || X.top.vw < 9) F.push({ check: 'type-event', sev: 'FAIL', id: 0, sel: X.top ? X.top.sel : '(the page)', text: '', msg: `no visible text on the page reaches 9vw at 1440 (aria-hidden words and the ghost footer not counted): ${top}`, fix: studyMod.fixes['type-event'] });
-  const big = X.scenes.filter((s) => s.vw >= 4.5);
-  if (X.scenes.length >= 2 && big.length * 2 < X.scenes.length) F.push({ check: 'type-event', sev: 'WARN', id: 0, sel: X.scenes.filter((s) => s.vw < 4.5).slice(0, 4).map((s) => s.sel).join(', '), text: '', msg: `${big.length} of the ${X.scenes.length} composed scenes after the hero carry a heading or display line at 4.5vw or more (${X.scenes.slice(0, 6).map((s) => `${s.sel} ${s.vw}vw`).join(', ')}); ${top}`, fix: studyMod.fixes['type-event'] });
+  // type-scale (clean-1 item 4, replacing fix-40's type-event FAIL at 9vw: the owner wants clean pages, not giant words
+  // everywhere): a WARN that keeps the hierarchy. No line on the page reaches 3.5vw (nothing carries it), or two composed
+  // scenes or more after the hero set a heading or display line over 7vw (section headings sit at 3.5 to 5vw, the hero
+  // headline up to 7vw)
+  if (!X.top || X.top.vw < 3.5) F.push({ check: 'type-scale', sev: 'WARN', id: 0, sel: X.top ? X.top.sel : '(the page)', text: '', msg: `no visible text on the page reaches 3.5vw at 1440, so no headline leads (aria-hidden words and the ghost footer not counted): ${top}`, fix: studyMod.fixes['type-scale'] });
+  const loud = X.scenes.filter((s) => s.vw > 7);
+  if (loud.length >= 2) F.push({ check: 'type-scale', sev: 'WARN', id: 0, sel: loud.slice(0, 4).map((s) => s.sel).join(', '), text: '', msg: `${loud.length} composed scenes after the hero set a heading or display line over 7vw (${loud.slice(0, 6).map((s) => `${s.sel} ${s.vw}vw`).join(', ')}); giant type in scene after scene reads loud, not clean`, fix: studyMod.fixes['type-scale'] });
   for (const c of X.cuts.slice(0, 4)) F.push({ check: 'stage-cut', sev: 'FAIL', id: 0, sel: c.sel, text: c.text, msg: `"${c.text}" is cut ${c.by}px under ${c.under} inside a held stage at ${c.at} screens of scroll`, fix: studyMod.fixes['stage-cut'] });
   if (X.voids.length) F.push({ check: 'void-screen', sev: 'WARN', id: 0, sel: '(the page)', text: '', msg: `${X.voids.length} scroll step${X.voids.length > 1 ? 's' : ''} at 1440 where pictures, canvases and text cover under 15% of the screen and no text reaches 4.5vw: at ${X.voids.slice(0, 6).map((v) => `${v.at} screens (${Math.round(v.cover * 100)}%)`).join(', ')}`, fix: studyMod.fixes['void-screen'] });
   const tool = /\btool\b/i.test(X.kind || '');
@@ -552,12 +592,13 @@ export const studyMod = {
     { id: 'boxed-flood', sev: 'WARN', what: 'more than half the sections after the hero are boxed panels or cards on a flat ground' },
     { id: 'slab', sev: 'WARN', what: 'a section whose own ground, or a wide panel in it, is white or pale and differs from both neighbours\' grounds and every ground of the page (a pale panel dropped into a coloured or cream page)' },
     { id: 'ground-flat', sev: 'FAIL', what: 'the plan has a colour idea (plan.json colourIdea) and fewer than two sections after the hero whose ground shows stand on a ground that is not white, cream or pale grey' },
-    { id: 'type-event', sev: 'FAIL', what: 'no visible text on the page reaches 9vw at 1440 (FAIL); fewer than half the composed scenes after the hero carry a heading or display line at 4.5vw (WARN)' },
+    { id: 'type-scale', sev: 'WARN', what: 'no visible text on the page reaches 3.5vw at 1440 (no headline leads), or two composed scenes or more after the hero set a heading or display line over 7vw' },
     { id: 'stage-cut', sev: 'FAIL', what: 'a heading or display line inside a held stage cut by the top edge or the nav at a scroll step at 1440' },
     { id: 'void-screen', sev: 'WARN', what: 'a scroll step at 1440 where pictures, canvases and text cover under 15% of the screen and no text reaches 4.5vw' },
     { id: 'forms-twice', sev: 'WARN', what: 'more than one form or booking widget outside the nav, or a practical scene within the first three screens after the hero (not on a tool); the order pad of a shop (choice controls only: radio, select, a count, an add button; no text, email or phone field) is no form scene' },
     { id: 'photo-grade', sev: 'WARN', what: 'three photographs or more whose mean warmth (Lab b*) spans 10 or more, or whose mean chroma spans 14 or more' },
     { id: 'caption-box', sev: 'WARN', what: 'captions in a filled panel (a fill over 0.6 alpha) over the photographs or films of composed scenes, on two pictures or more or on the picture of the first screen' },
+    { id: 'picture-bleed', sev: 'WARN', what: 'more than two sections after the hero show a picture edge to edge (over 90% of the width and 70% of the height of the 1440 x 900 screen)' },
     { id: 'big-missing', sev: 'FAIL', what: 'the plan deals a big piece (plan.json big: { id, row, how }) and no [data-big="<id>"] covers half the 1440 x 900 screen at its largest moment' },
   ],
   fixes: {
@@ -567,12 +608,13 @@ export const studyMod = {
     'boxed-flood': 'keep panels and cards to the practical scenes (a form, prices, questions, hours): build the other sections as scenes, one picture or line of type owning each',
     slab: 'let the section stand on the page\'s ground or a ground of the colour idea (data-ground with a palette token): a practical scene takes it by itself (scene.css); a panel is a small step off its ground (var(--surface), var(--card)), never white on cream, dark or brand colour. A page that keeps it says why in the report',
     'ground-flat': 'give two scenes after the hero or more the colour idea\'s grounds (data-ground="<palette token>" from the plan\'s colour idea line: a brand-colour block, a dark stage, a passing day, one field, ink and paper), with the ink that reads on them',
-    'type-event': 'give the page its type event: one word, name or figure the story turns on at 12 to 22vw set into a scene, and the statement headings of the composed scenes at 5.5 to 7vw (two lines at most); quiet and practical scenes keep small headings',
+    'type-scale': 'keep one calm scale: the hero headline the largest line, up to about 7vw; section and scene headings at 3.5 to 5vw (two lines at most); quiet and practical sections smaller still. One display word a page at most, where the story turns on it (references/system.md, Type)',
     'stage-cut': 'keep every heading of a held stage below the nav and the top edge for the whole hold: start the stage under the nav (top: var(--nav)), or move the words down as the stage holds',
     'void-screen': 'let something own that screen: the scene\u2019s picture larger or held, the statement at its size, or less scroll there (a shorter hold, less padding)',
     'forms-twice': 'one form scene a page, after the story has started (not in the first three screens after the hero); the nav action and the close\u2019s button lead to it',
     'photo-grade': 'choose photographs in one light (the plan\u2019s grade: warm, neutral, cool or mono), set data-grade on <html> so the kit grades every photograph alike, and replace the one far off',
     'caption-box': 'set the caption as type on the picture: over its own dark area or a scrim from its edge (.sc-caption, the scrim of a bleed scene), or beside the picture on the page ground; no filled box, border or radius behind words on a photograph (references/scene.md)',
+    'picture-bleed': 'keep pictures at a sensible size: edge to edge only where the plan grants data-bleed (the hero and at most one more section); every other picture sits in the grid in a frame at a steady ratio (4:5, 3:2 or 16:9, references/photos.md)',
     'big-missing': 'build the plan\'s big piece as its big line says, mark it data-big="<id>" and let it fill half the screen or more at its largest moment (in the hero, or pinned on its row); a page that leaves it out does not pass',
   },
   summary: [
@@ -641,9 +683,9 @@ export const studyMod = {
       // slab and ground-flat (kit-37): the grounds the sections stand on, with the page's scene.js mixing them
       const G = await ctx.safe('grounds', () => tab.eval('window.__st.grounds()', 180000));
       if (G) F.push(...groundFindings(G, planColour(ctx.pageFile)));
-      // fix-40: type-event (FAIL under 9vw anywhere; WARN when under half the composed scenes after the hero reach 4.5vw),
+      // type-scale (WARN: no line at 3.5vw, or two composed scenes or more with a heading over 7vw; clean-1 item 4),
       // stage-cut (FAIL), void-screen (WARN), forms-twice (WARN)
-      const X = await ctx.safe('type-event', () => tab.eval('window.__st.fortyPass(' + JSON.stringify(ctx.type || '') + ')', 240000));
+      const X = await ctx.safe('type-scale', () => tab.eval('window.__st.fortyPass(' + JSON.stringify(ctx.type || '') + ')', 240000));
       if (X) F.push(...fortyFindings(X));
       // photo-grade (fix-40 item 11): the photographs' mean warmth (b*) or colourfulness (chroma) far apart
       const PG = await ctx.safe('photo-grade', () => tab.eval('window.__st.grades()', 120000));
@@ -653,6 +695,11 @@ export const studyMod = {
       if (CB && CB.boxes.length && (CB.pictures >= 2 || CB.boxes.some((b) => b.hero))) F.push({ check: 'caption-box', sev: 'WARN', id: 0, sel: CB.boxes.slice(0, 3).map((b) => b.sel).join(', '), text: '',
         msg: `${CB.boxes.length} caption${CB.boxes.length > 1 ? 's' : ''} in a filled panel over ${CB.pictures} photograph${CB.pictures > 1 ? 's' : ''} of composed scenes${CB.boxes.some((b) => b.hero) ? ', the picture of the first screen among them' : ''}: ${CB.boxes.slice(0, 4).map((b) => `${b.sel} (${b.fill}) on ${b.pic}`).join('; ')}`,
         fix: studyMod.fixes['caption-box'] });
+      // picture-bleed (clean-1 item 3): more than two sections after the hero with a picture edge to edge
+      const PB = await ctx.safe('picture-bleed', () => tab.eval('window.__st.bleeds()', 180000));
+      if (PB && PB.bleeds.length > 2) F.push({ check: 'picture-bleed', sev: 'WARN', id: 0, sel: PB.bleeds.slice(0, 4).map((b) => b.sel).join(', '), text: '',
+        msg: `${PB.bleeds.length} of the ${PB.sections} sections after the hero show a picture edge to edge (${PB.bleeds.slice(0, 6).map((b) => `${b.sel} ${b.w} x ${b.h}${b.marked ? ', data-bleed' : ''}`).join('; ')}); two at most, the plan's data-bleed sections`,
+        fix: studyMod.fixes['picture-bleed'] });
       // big-missing (v2.5.5): the plan's big piece (plan.json big: { id, row, how }) is on the page, marked
       // data-big="<id>", and covers half the 1440 x 900 screen or more at its largest moment (in flow or pinned)
       const big = planBig(ctx.pageFile);

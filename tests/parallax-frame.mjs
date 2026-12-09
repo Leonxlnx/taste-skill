@@ -6,7 +6,8 @@
 // One headless Chrome at 1440x900 with motion live: three 420px frames with data-scroll="parallax" (a kit frame with
 // .frame__img, a plain figure with an img, a figure with a picture); each is measured where its travel starts (its top
 // at the bottom of the screen) and where it ends (its bottom at the top): the picture covers the frame both times, and
-// it really travels (its offset differs by about the depth).
+// it really travels (its offset differs by about the depth). The frames carry data-move: since clean-1 item 1 a picture
+// travels only as the plan's dealt move (tests/picture-quiet.mjs checks that an unmarked one stands still).
 //   node tests/parallax-frame.mjs     (TASTE_SKILL_TMP sets the scratch folder, CHROME_PATH the browser; serves on
 //   127.0.0.1:5531-5532)
 import assert from 'node:assert/strict';
@@ -28,9 +29,9 @@ const photo = 'assets/photos/img/' + fs.readdirSync(path.join(ASSETS, 'photos', 
 fs.writeFileSync(path.join(TMP, 'a.html'), `<!doctype html><html lang="en" data-type="place" data-motion="live" data-pictures="soft"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>parallax in a frame</title>
 <link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/motion/motion.css">
 <style>body{margin:0} .gap{height:130vh} .f{height:420px;width:min(900px,80vw);margin:0 auto}</style></head><body><main>
-<div class="gap"></div><figure class="frame frame--photo f" id="kit" data-scroll="parallax"><img class="frame__img" src="${photo}" alt="A room" width="1200" height="800"></figure>
-<div class="gap"></div><figure class="f" id="plain" data-scroll="parallax"><img src="${photo}" alt="A room" width="1200" height="800"></figure>
-<div class="gap"></div><figure class="f" id="pic" data-scroll="parallax"><picture><img src="${photo}" alt="A room" width="1200" height="800"></picture></figure>
+<div class="gap"></div><figure class="frame frame--photo f" id="kit" data-scroll="parallax" data-move="photo-depth"><img class="frame__img" src="${photo}" alt="A room" width="1200" height="800"></figure>
+<div class="gap"></div><figure class="f" id="plain" data-scroll="parallax" data-move="photo-depth"><img src="${photo}" alt="A room" width="1200" height="800"></figure>
+<div class="gap"></div><figure class="f" id="pic" data-scroll="parallax" data-move="photo-depth"><picture><img src="${photo}" alt="A room" width="1200" height="800"></picture></figure>
 <div class="gap"></div></main><script type="module" src="assets/motion/motion.js"></script></body></html>`);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

@@ -2,9 +2,9 @@
 <!-- taste-skill motion details: the small motion of a page on one place page (references/motion.md, Small details).
      Open it served from the skill folder (http://localhost:<port>/assets/motion/detail.html).
      ?live enables motion in a headless capture. What is shown: the dealt entrance (rise) kept small, the picture
-     reveal, drift on pictures, a heading that settles, a route drawn with the scroll, a figure that counts once,
+     reveal (the quiet fade every picture takes), drift on a picture as the dealt move (data-move), a heading that settles, a route drawn with the scroll, a figure that counts once,
      the hovers (m-roll, m-fill, m-nudge, m-rows, m-zoom, m-line), the marquee speed by screen width, the focus ring. -->
-<html lang="en" data-type="place" data-action="ink" data-buttons="solid" data-radius="soft" data-curve="out" data-heading-reveal="fade" data-picture-reveal="clip" data-motion>
+<html lang="en" data-type="place" data-action="ink" data-buttons="solid" data-radius="soft" data-curve="out" data-heading-reveal="fade" data-picture-reveal="fade" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -84,7 +84,7 @@
     <div class="wrap">
       <h2 class="settle display" data-scroll="settle">Dinner at the window</h2>
     </div>
-    <figure class="frame" data-scroll="drift"><img src="../layout/img/photo-m61638395-1800.webp" alt="Lodge dining room with tall windows facing snowy mountains" loading="lazy"></figure>
+    <figure class="frame" data-scroll="drift" data-move="photo-drift"><img src="../layout/img/photo-m61638395-1800.webp" alt="Lodge dining room with tall windows facing snowy mountains" loading="lazy"></figure>
   </section>
 
   <section class="block" id="route">

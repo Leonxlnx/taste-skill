@@ -59,7 +59,8 @@
     const range = (el.getAttribute('data-fill') || '.1 .8').trim().split(/\s+/).map(Number);
     return { el, cur: -1, want: 1, live: true, snap: false, host: scrubOf.get(el.closest('[data-scrub="pin"]')) || null, a: range[0] || 0, b: range[1] > range[0] ? range[1] : 1 };
   });
-  const depths = $$('.sc-depth, .sc-fore').map((el) => ({ el, fore: el.classList.contains('sc-fore'), dy: 0, live: true, snap: false }));
+  // a picture that travels in its frame (.sc-depth) only as the plan's one motion idea, marked data-move (clean-1 item 1)
+  const depths = $$('.sc-depth, .sc-fore').filter((el) => el.classList.contains('sc-fore') || el.closest('[data-move]')).map((el) => ({ el, fore: el.classList.contains('sc-fore'), dy: 0, live: true, snap: false }));
   const rises = $$('.sc-rise');
 
   // the words of a filling sentence, each in its own span (inline children keep their place)

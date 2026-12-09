@@ -290,22 +290,25 @@ html[data-curve="ease"] { --m-out-ease: cubic-bezier(.25, .1, .25, 1); }
 html.m-live .m-rv:not(.is-in) { opacity: 0; }
 html.m-live .m-rv[data-reveal="stagger"]:not(.is-in) { opacity: 1; }
 html.m-live .m-rv[data-reveal="stagger"]:not(.is-in) > * { opacity: 0; }
-html.m-live .m-rv[data-reveal="clip"]:not(.is-in) { opacity: 1; }
+/* clip and scale are picture moves: they play only as the dealt move (data-move on the frame or around it, motion.js
+   adds m-rv-clip); any other picture fades in quietly */
+html.m-live .m-rv.m-rv-clip:not(.is-in) { opacity: 1; }
 [data-reveal="scale"], [data-reveal="clip"] { overflow: clip; }
-html.m-live [data-reveal="clip"] { position: relative; }
-html.m-live [data-reveal="clip"].m-rv::after {
+html.m-live .m-rv-clip { position: relative; }
+html.m-live .m-rv-clip.m-rv::after {
   content: ""; position: absolute; inset: 0; z-index: 2; background: var(--bg); pointer-events: none;
   transform-origin: 50% 0; transform: scaleY(0);
 }
-html.m-live [data-reveal="clip"].m-rv:not(.is-in)::after { transform: scaleY(1); }
+html.m-live .m-rv-clip.m-rv:not(.is-in)::after { transform: scaleY(1); }
 .m-count__n { display: inline-block; text-align: right; font-variant-numeric: tabular-nums; }
 
 /* scroll progress: --m-p runs 0 to 1 on a CSS view timeline (m-sdt) or from motion.js's one rAF loop.
    data-range: cover (default, entering to leaving), enter (entering to the middle), exit, contain (a pinned part) */
 @keyframes m-p { from { --m-p: 0; } to { --m-p: 1; } }
-html.m-live.m-sdt :is([data-scroll="scrub"], [data-scroll="parallax"], [data-scroll="grow"], [data-scroll="words"], [data-scroll="pan"].m-pan-on,
+html.m-live.m-sdt :is([data-scroll="scrub"], [data-scroll="grow"], [data-scroll="words"], [data-scroll="pan"].m-pan-on,
   [data-scroll="line"], [data-scroll="gap"], [data-scroll="open"], [data-scroll="wipe"], [data-scroll="sequence"].m-seq-on,
-  [data-scroll="drift"], [data-scroll="settle"], [data-scroll="draw"]) {
+  [data-scroll="settle"], [data-scroll="draw"]),
+html.m-live.m-sdt :is([data-scroll="parallax"], [data-scroll="drift"]):is([data-move], [data-move] *) {
   animation: m-p linear both; animation-timeline: view();
 }
 /* gap, open and wipe are done by the middle of the screen; a sequence runs while it is pinned */
@@ -328,7 +331,9 @@ html.m-live.m-sdt [data-scroll].m-pin-p.m-pin-p { animation: none; }
    stronger selector, held the photograph at the frame's size, so the travel showed the frame's edge) */
 :root [data-scroll="parallax"] > :is(img, video, picture, .frame__img) { inset: calc(var(--depth, 96px) / -2) auto auto 0; width: 100%; height: calc(100% + var(--depth, 96px)); max-width: none; }
 [data-scroll="parallax"] > picture > img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
-html.m-live [data-scroll="parallax"] > :is(img, video, picture) { translate: 0 calc((var(--m-p) - .5) * var(--depth, 96px)); will-change: translate; }
+/* a picture travels in its frame only as the plan's one motion idea: data-move on the frame or around it (clean-1
+   item 1); without it the picture sits centred and still */
+html.m-live [data-scroll="parallax"]:is([data-move], [data-move] *) > :is(img, video, picture) { translate: 0 calc((var(--m-p) - .5) * var(--depth, 96px)); will-change: translate; }
 
 /* grow: a picture rises from an inset frame (--from, .76) to the full bleed as it comes to the middle */
 html.m-live [data-scroll="grow"] { scale: calc(var(--from, .76) + (1 - var(--from, .76)) * var(--m-p)); transform-origin: 50% 50%; will-change: scale; }
@@ -341,7 +346,7 @@ html.m-live [data-scroll="grow"][data-from="deep"] { --from: .4; }
    drift: the picture moves 5% of its own height inside its frame while the frame crosses the screen (scaled 1.06, so
    no edge shows). On the frame (a height or aspect-ratio of its own) that holds one img, video or picture. */
 [data-scroll="drift"] { overflow: clip; }
-html.m-live [data-scroll="drift"] > :is(img, video, picture) { scale: 1.06; translate: 0 calc((.5 - var(--m-p)) * 5%); will-change: translate; }
+html.m-live [data-scroll="drift"]:is([data-move], [data-move] *) > :is(img, video, picture) { scale: 1.06; translate: 0 calc((.5 - var(--m-p)) * 5%); will-change: translate; }
 /* settle: a display heading comes up its last 32px into place while it enters the lower half (no fade: it is read) */
 html.m-live [data-scroll="settle"] { translate: 0 calc((1 - var(--m-p)) * 32px); will-change: translate; }
 /* draw: the strokes of an inline svg drawn with the scroll, done at the middle of the screen: a route on a map, a

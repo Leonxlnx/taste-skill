@@ -17,11 +17,11 @@ The kit sets three distances. These are CSS pixels at regular density.
 
 | Boundary | Desktop | Tablet | Phone |
 |---|---:|---:|---:|
-| Section padding, any ground, after the hero too | 128 each side | 104 each side | 80 each side |
-| Between content on the same ground | 256 total (never shortened) | 208 total | 160 total |
-| Thin section padding | 112 each side | 96 each side | 80 each side |
+| Section padding, any ground, after the hero too | 144 each side | 112 each side | 88 each side |
+| Between content on the same ground | 288 total (never shortened) | 224 total | 176 total |
+| Thin section padding | 72 each side | 56 each side | 48 each side |
 
-`--padt` and `--padb` use `--air-side`. Sections on the same ground keep their full padding. `.section--thin` uses `--air-thin` on both sides. Set the dealt `data-density` on `html`. At 1440, open sets the section padding to 160, regular to 128 and compact to 112; never under 80 on a phone. Leave the arithmetic to the kit.
+`--padt` and `--padb` use `--air-side`. Sections on the same ground keep their full padding. `.section--thin` uses `--air-thin` on both sides. Set the dealt `data-density` on `html`. At 1440, open sets the section padding to 173, regular to 144 and compact to 130 (system.md, Rhythm tokens). Leave the arithmetic to the kit.
 
 ## 2. Sections as tall as their content
 
@@ -131,7 +131,7 @@ On a phone, a product or hardware split with offer facts keeps its lead, action 
 ## 4. Equal edges and the grid
 
 - **One `.wrap`** for the header, every section and the footer: `width: min(100% - 2 * var(--gut),
-  1280px)`. Lines at x 80 and 1360 at 1440 for every kind, x 24 and 366 at 390.
+  1240px)`. Lines at x 100 and 1340 at 1440 for every kind, x 24 and 366 at 390.
   The same all the way down.
 - **12 columns, 24px gutter** (12 on a phone). Column starts at 1440: 80, 189, 297, 406, 515, 623,
   732, 841, 949, 1058, 1167, 1275; spans 3 = 302, 4 = 411, 5 = 519, 6 = 628, 7 = 737. On a phone one 342 column or two 165 tiles 12 apart; nothing narrower than 165.

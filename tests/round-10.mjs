@@ -79,7 +79,7 @@ const tick=()=>{if(!pin)return;const r=pin.getBoundingClientRect(),p=Math.min(.9
 addEventListener('scroll',tick,{passive:true});tick();
 </script>`;
   const rv = o.still ? '' : ' rv';
-  const hero = o.hero || `<section class="hero"><div class="wrap"><h1 class="e">${o.h1 || 'Kitchens built in oak for homes in Leeds'}</h1><p class="lead e">${o.heroLead || 'Made to measure in our workshop, fitted in four weeks.'}</p><a class="btn e" href="#visit">Book a visit</a><img class="pic e" src="assets/layout/img/photo-1068.jpg" alt="An oak kitchen" style="margin-top:40px"></div></section>`;
+  const hero = o.hero || `<section class="hero"><div class="wrap"><h1 class="e">${o.h1 || 'Oak kitchens built for homes in Leeds'}</h1><p class="lead e">${o.heroLead || 'Made to measure in our workshop, fitted in four weeks.'}</p><a class="btn e" href="#visit">Book a visit</a><img class="pic e" src="assets/layout/img/photo-1068.jpg" alt="An oak kitchen" style="margin-top:40px"></div></section>`;
   const work = `<section id="work"><div class="wrap"><div class="head${rv}"><h2>${o.h2 || 'Three kitchens from this year'}</h2>${o.lead2 ? `<p class="lead">${o.lead2}</p>` : ''}</div>
 <div class="cards">${[1081, 465, 559].map((n, i) => `<a class="card${rv}" href="#visit"><img class="pic" src="assets/layout/img/photo-${n}.jpg" alt="Kitchen ${i + 1}" style="height:220px"><h3>Kitchen ${i + 1}</h3><p>${o.cardText || 'Oak fronts, a stone top.'}</p></a>`).join('')}</div></div></section>`;
   const story = `<section id="story"><div class="wrap split"><div class="${rv.trim()}"><h2>How a kitchen is made</h2>${o.story || '<p>We measure, draw and build in the workshop, then fit in two days.</p>'}</div>
@@ -100,30 +100,37 @@ function copyLint(name, html, notes) {
   return { page: lint(path.join(dir, 'index.html')), notes: lint(path.join(dir, '.taste-skill', 'copy.md')) };
 }
 if (want('copy')) {
-  const html = (h2) => `<!doctype html><html lang="en"><head><title>Larch &amp; Co: oak kitchens for homes in Leeds</title></head><body><main><section><h1>Kitchens built in oak for homes in Leeds</h1></section><section><h2>${h2}</h2><p>Oak fronts and stone tops.</p></section></main></body></html>`;
+  const html = (h2) => `<!doctype html><html lang="en"><head><title>Larch &amp; Co: oak kitchens for homes in Leeds</title></head><body><main><section><h1>Oak kitchens built for homes in Leeds</h1></section><section><h2>${h2}</h2><p>Oak fronts and stone tops.</p></section></main></body></html>`;
   const notes = (draft) => `# Copy notes: Larch & Co\n\n## Fact sheet\nWhat it is: oak kitchens.\n\n## Voice card\nRegister: plain.\n\n## Draft\n${draft}\n\n## Client must supply\n- nothing\n`;
   const id = (rep, k) => rep.findings.filter((f) => f.id === k);
-  const short = copyLint('heads-short', html('Three kitchens from this year'), notes('H1: Kitchens built in oak for homes in Leeds\nLead: Made to measure, fitted in four weeks.\nH2: Three kitchens from this year\nBody: Oak fronts and stone tops.'));
-  assert.equal(id(short.page, 'copy-heading-words').length, 0, 'an 8-word h1 and a 5-word h2: ' + JSON.stringify(short.page.findings.map((f) => f.id)));
+  const short = copyLint('heads-short', html('Three kitchens from this year'), notes('H1: Oak kitchens built for homes in Leeds\nLead: Made to measure, fitted in four weeks.\nH2: Three kitchens from this year\nBody: Oak fronts and stone tops.'));
+  assert.equal(id(short.page, 'copy-heading-words').length, 0, 'a 7-word h1 and a 5-word h2: ' + JSON.stringify(short.page.findings.map((f) => f.id)));
   assert.equal(id(short.notes, 'copy-budget').length, 0, 'a short draft: ' + JSON.stringify(id(short.notes, 'copy-budget')));
   const nine = copyLint('heads-nine', html('Every kitchen we build starts with a visit to your home'), notes('H2: Every kitchen we build starts with a visit to your home'));
   assert.deepEqual(id(nine.page, 'copy-heading-words').map((f) => f.sev), ['WARN'], 'an 11-word h2 WARNs: ' + JSON.stringify(nine.page.findings.map((f) => f.id + ' ' + f.sev)));
-  const long = copyLint('heads-long', html('Every single kitchen that we build in the workshop starts with a long visit to your home'), notes('H1: Kitchens built in oak for homes in Leeds\nH2: Every single kitchen that we build in the workshop starts with a long visit to your home'));
+  const long = copyLint('heads-long', html('Every single kitchen that we build in the workshop starts with a long visit to your home'), notes('H1: Oak kitchens built for homes in Leeds\nH2: Every single kitchen that we build in the workshop starts with a long visit to your home'));
   assert.deepEqual(id(long.page, 'copy-heading-words').map((f) => f.sev), ['FAIL'], 'a 17-word h2 FAILs');
   assert.match(id(long.page, 'copy-heading-words')[0].msg, /17 words/);
   assert.deepEqual(id(long.notes, 'copy-heading-words').map((f) => f.sev), ['FAIL'], 'the draft\'s h2 too');
-  ok('copy-lint: an h1 or h2 over 8 words WARNs, over 11 FAILs, on the page and in the draft');
-  const wall = notes(['H1: Kitchens built in oak for homes in Leeds', 'Lead: ' + WORDS(26), 'H2: How a kitchen is made', 'Body: ' + WORDS(45), 'Body: ' + WORDS(30), 'H2: Visit the workshop', 'Body: Open Monday to Friday.'].join('\n'));
+  ok('copy-lint: an h1 or h2 over 7 words WARNs, over 11 FAILs, on the page and in the draft (clean-1 item 6: headlines of 2 to 7 words)');
+  const wall = notes(['H1: Oak kitchens built for homes in Leeds', 'Lead: ' + WORDS(26), 'H2: How a kitchen is made', 'Body: ' + WORDS(45), 'Body: ' + WORDS(30), 'H2: Visit the workshop', 'Body: Open Monday to Friday.'].join('\n'));
   const W = copyLint('budget-wall', html('How a kitchen is made'), wall);
   const B = id(W.notes, 'copy-budget');
-  assert.ok(B.some((f) => f.sev === 'FAIL' && /"How a kitchen is made" holds 75 running words \(60/.test(f.msg)), 'a 75-word section: ' + JSON.stringify(B.map((f) => f.msg)));
+  assert.ok(B.some((f) => f.sev === 'FAIL' && /"How a kitchen is made" holds 75 running words \(40 beside its heading/.test(f.msg)), 'a 75-word section: ' + JSON.stringify(B.map((f) => f.msg)));
   assert.ok(B.some((f) => /paragraph of 45 words/.test(f.msg)), 'a 45-word paragraph');
   assert.ok(B.some((f) => /lead of 26 words/.test(f.msg)), 'a 26-word lead');
-  assert.ok(B.some((f) => /the hero ".*" holds 34 words/.test(f.msg)), 'a 34-word hero');
+  assert.ok(B.some((f) => /the hero ".*" holds 33 words/.test(f.msg)), 'a 33-word hero');
   assert.ok(!id(W.page, 'copy-budget').length, 'the page itself is measured by the browser (too-much-text), not by copy-lint');
   const page800 = notes(Array.from({ length: 14 }, (_, i) => `H2: Section ${i + 1}\nBody: ${WORDS(50)}`).join('\n'));
   assert.ok(id(copyLint('budget-page', html('x'), page800).notes, 'copy-budget').some((f) => /700 running words \(650/.test(f.msg)), 'the page budget');
-  ok('copy-lint: the draft in copy.md keeps the budgets (section 60, paragraph 40, lead 22, hero 32, page 650)');
+  ok('copy-lint: the draft in copy.md keeps the budgets (section 40 beside its heading, paragraph 40, lead 18, hero 32, page 650)');
+  // clean-1 item 6: a 20-word lead FAILs at 18; neighbouring headings that share a noun WARN
+  const L20 = copyLint('budget-lead', html('How a kitchen is made'), notes(['H1: Oak kitchens built for homes in Leeds', 'Lead: ' + WORDS(10), 'H2: How a kitchen is made', 'Lead: ' + WORDS(20)].join(String.fromCharCode(10))));
+  assert.ok(id(L20.notes, 'copy-budget').some((f) => /lead of 20 words.*\(18 at most\)/.test(f.msg)), 'a 20-word lead: ' + JSON.stringify(id(L20.notes, 'copy-budget').map((f) => f.msg)));
+  const two = '<!doctype html><html lang="en"><head><title>Larch &amp; Co: oak kitchens for homes in Leeds</title></head><body><main><section><h1>Oak kitchens built for homes in Leeds</h1></section><section><h2>Three kitchens from this year</h2><p>Oak fronts.</p></section><section><h2>Small kitchens for city flats</h2><p>Stone tops.</p></section></main></body></html>';
+  const E2 = copyLint('heads-neighbours', two, notes('H1: Oak kitchens built for homes in Leeds'));
+  assert.ok(id(E2.page, 'copy-heading-echo').some((f) => f.sev === 'WARN' && /kitchens/.test(JSON.stringify(f))), 'neighbouring headings sharing "kitchens" WARN: ' + JSON.stringify(E2.page.findings.map((f) => f.id)));
+  ok('copy-lint: a 20-word lead FAILs (18 at most); neighbouring headings that share a noun WARN copy-heading-echo');
 }
 
 // ---------------------------------------------------------------- the old motion checks, relaxed to the contract
@@ -360,7 +367,7 @@ if (want('heading-lines')) {
   assert.match(H[0].msg, /1024px/); assert.match(H[0].msg, /390px \(3 at most\)/);
   assert.match(H[0].fix, /cut it to \d+ words or fewer \(it has 17\), or widen the heading box/);
   const narrow = await rules('heads-narrow', page({ h1w: '9ch', noPin: true }), ['--no-motion', '--rules-widths', '1440']);
-  assert.ok(of(narrow, 'heading-lines').some((x) => /the h1 "Kitchens built in oak for homes in Leeds" runs to [34] lines at 1440px/.test(x.msg) && /max-width/.test(x.msg)), 'a box too narrow for 8 words: ' + show(narrow));
+  assert.ok(of(narrow, 'heading-lines').some((x) => /the h1 "Oak kitchens built for homes in Leeds" runs to [34] lines at 1440px/.test(x.msg) && /max-width/.test(x.msg)), 'a box too narrow for 8 words: ' + show(narrow));
   ok('heading-lines: a 17-word h2 FAILs at 1440, 1024, 768 and 390 in one finding; an 8-word h1 in a 9ch box FAILs and names the box');
 }
 if (want('too-much-text')) {

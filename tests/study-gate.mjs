@@ -114,7 +114,7 @@ try {
   };
   const errors = [];
   const run = (file, type = 'place') => studyMod.run({ url: `http://127.0.0.1:${port}/${file}`, pageFile: path.join(dir, file), type, first: true, openTab, waitReady: async () => {}, safe: async (n, fn) => { try { return await fn(); } catch (e) { errors.push(n + ': ' + e.message); return null; } } });
-  // (fix-40's walk: type-event, stage-cut, void-screen, forms-twice are tests/forty-pass.mjs's)
+  // (fix-40's walk: type-scale (was type-event), stage-cut, void-screen, forms-twice are tests/forty-pass.mjs's)
   const checks = (F) => F.filter((f) => !['type-event', 'stage-cut', 'void-screen', 'forms-twice'].includes(f.check)).map((f) => f.check).sort();
 
   const F1 = await run('flat.html');

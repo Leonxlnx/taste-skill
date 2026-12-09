@@ -18,8 +18,9 @@ const js = readFileSync(join(SKILL, 'assets/motion/motion.js'), 'utf8');
 const LINT = join(SKILL, 'scripts/motion-lint.mjs');
 
 // ---------------------------------------------------------------- the kit's text
-assert.match(css, /\[data-scroll="drift"\], \[data-scroll="settle"\], \[data-scroll="draw"\]\) \{\s*animation: m-p linear both; animation-timeline: view\(\);/, 'drift, settle and draw ride the one view-timeline runtime');
-assert.match(css, /html\.m-live \[data-scroll="drift"\] > :is\(img, video, picture\) \{ scale: 1\.06; translate: 0 calc\(\(\.5 - var\(--m-p\)\) \* 5%\)/, 'drift: 5% of the picture inside a 1.06 scale');
+// (clean-1 item 1: a picture travels in its frame, parallax or drift, only as the dealt move marked data-move)
+assert.match(css, /\[data-scroll="settle"\], \[data-scroll="draw"\]\),\s*html\.m-live\.m-sdt :is\(\[data-scroll="parallax"\], \[data-scroll="drift"\]\):is\(\[data-move\], \[data-move\] \*\) \{\s*animation: m-p linear both; animation-timeline: view\(\);/, 'settle and draw ride the one view-timeline runtime, drift and parallax only as the dealt move');
+assert.match(css, /html\.m-live \[data-scroll="drift"\]:is\(\[data-move\], \[data-move\] \*\) > :is\(img, video, picture\) \{ scale: 1\.06; translate: 0 calc\(\(\.5 - var\(--m-p\)\) \* 5%\)/, 'drift: 5% of the picture inside a 1.06 scale, only as the dealt move');
 assert.match(css, /html\.m-live \[data-scroll="settle"\] \{ translate: 0 calc\(\(1 - var\(--m-p\)\) \* 32px\)/, 'settle: the last 32px, no fade');
 assert.ok(!/\[data-scroll="settle"\][^}]*opacity/.test(css), 'settle never fades a heading in with the scroll');
 assert.match(css, /--m-close: 120ms;/, 'menus close faster than they open');

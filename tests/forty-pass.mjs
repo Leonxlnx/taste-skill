@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 // forty-pass (fix-40 gate items 8 to 10): study-checks.mjs's walk at 1440, with a stand-in for consistency.mjs's tab
 // context in one headless Chrome (server on 5531-5532).
-//   bad:  the largest text 64px (4.4vw), composed scenes with 40px headings (type-event FAIL and WARN); a held stage
+//   bad:  giant type scene after scene: a 9vw heading on the bleed, a 16vw word on the display scene (type-scale WARN,
+//         clean-1 item 4: the giant-type demand is gone, giant words everywhere WARN); a held stage
 //         whose heading sits half under the fixed nav (stage-cut FAIL); a tall section with one small line (void-screen
 //         WARN); a booking form right after the hero and another at the end (forms-twice WARN twice).
-//   good: a 16vw word in a scene, statements at 6vw, the stage's heading below the nav, one form late: none of them;
+//   good: an 84px headline (5.8vw), statements at 4.5vw, the stage's heading below the nav, one form late: none of them;
 //         a shop's order pad right after the hero (piece, glaze, how many, add: choice controls only, fix-42 item 6)
 //         is no form scene: no forms-twice. The same pad with an email field is one again.
+//   flat: nothing reaches 3.5vw (a 40px headline): type-scale WARNs that no headline leads.
 //   TASTE_SKILL_TMP=<dir> node tests/forty-pass.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -31,17 +33,18 @@ const css = `body{margin:0;font:18px/1.5 system-ui;color:#222;background:#f4f1ec
 const form = (id) => `<form id="${id}" action="#"><label>Date <input name="d"></label><button>Book a table</button></form>`;
 const pad = (email) => `<form id="pad" action="#"><fieldset><legend>Glaze</legend><label><input type="radio" name="g" checked> White</label><label><input type="radio" name="g"> Celadon</label></fieldset><label>Piece <select name="p"><option>Plate</option><option>Bowl</option></select></label><label>How many <input type="number" name="n" value="1" min="1"></label><label>Cups <input type="text" inputmode="numeric" name="c" value="0"></label>${email ? '<label>Email <input type="email" name="e"></label>' : ''}<button type="submit">Add to order</button></form>`;
 const page = (good) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lume</title><style>${css}</style></head><body><header><a href="#">Lume</a></header><main>
-  <section class="hero pad"><h1 style="font-size:${good ? 120 : 64}px">Pasta made this afternoon</h1><p>Wine bar and pasta kitchen, Tuesday to Saturday from 18:00.</p></section>
-  ${good ? `<section class="pad" id="shop"><p style="font-size:7vw;margin:0;line-height:1">Plate 38 €</p>${pad(good === 'email')}</section>` : `<section class="pad" data-scene="practical" id="book1"><h2 style="font-size:40px">Book a table</h2>${form('f1')}</section>`}
-  <section data-scene="bleed" id="pasta">${pic}<div class="cap"><h2 style="font-size:${good ? '6vw' : '40px'}">Rolled at four</h2></div></section>
-  <section data-scene="display" id="word" class="pad"><p style="font-size:${good ? '16vw' : '40px'};margin:0;line-height:1">${good ? '18:00' : 'From six'}</p></section>
-  <div class="track" data-ar-track id="room"><div class="stage"><h2 style="top:${good ? 120 : 40}px;font-size:${good ? '6vw' : '48px'}">The room at night</h2></div></div>
-  <section data-scene="quiet" id="quiet" style="min-height:${good ? 100 : 220}vh" class="pad"><p style="margin-top:${good ? 0 : 60}vh">${good ? '<span style="font-size:7vw;display:block;line-height:1">Fourteen seats</span>' : ''}A small line.</p>${good ? pic : ''}</section>
+  <section class="hero pad"><h1 style="font-size:${good === 'flat' ? 40 : good ? 84 : 64}px">Pasta made this afternoon</h1><p>Wine bar and pasta kitchen, Tuesday to Saturday from 18:00.</p></section>
+  ${good ? `<section class="pad" id="shop"><p style="font-size:${good === 'flat' ? '40px' : '5vw'};margin:0;line-height:1">Plate 38 €</p>${pad(good === 'email')}</section>` : `<section class="pad" data-scene="practical" id="book1"><h2 style="font-size:40px">Book a table</h2>${form('f1')}</section>`}
+  <section data-scene="bleed" id="pasta">${pic}<div class="cap"><h2 style="font-size:${good === 'flat' ? '40px' : good ? '4.5vw' : '9vw'}">Rolled at four</h2></div></section>
+  <section data-scene="display" id="word" class="pad"><p style="font-size:${good === 'flat' ? '40px' : good ? '5vw' : '16vw'};margin:0;line-height:1">${good ? '18:00' : 'From six'}</p></section>
+  <div class="track" data-ar-track id="room"><div class="stage"><h2 style="top:${good ? 120 : 40}px;font-size:${good === 'flat' ? '40px' : good ? '4.5vw' : '48px'}">The room at night</h2></div></div>
+  <section data-scene="quiet" id="quiet" style="min-height:${good ? 100 : 220}vh" class="pad"><p style="margin-top:${good ? 0 : 60}vh">${good ? `<span style="font-size:${good === 'flat' ? '40px' : '4.6vw'};display:block;line-height:1">Fourteen seats</span>` : ''}A small line.</p>${good ? pic : ''}</section>
   <section class="pad" data-scene="practical" id="book"><h2>Book</h2>${form('f2')}</section>
 </main></body></html>`;
 fs.writeFileSync(path.join(dir, 'bad.html'), page(false));
 fs.writeFileSync(path.join(dir, 'good.html'), page(true));
 fs.writeFileSync(path.join(dir, 'email.html'), page('email'));
+fs.writeFileSync(path.join(dir, 'flat.html'), page('flat'));
 const server = createStaticServer(dir, { page: path.join(dir, 'bad.html') });
 const port = await listenLocal(server, 5531, 5532);
 const chrome = startChrome({ base: path.join(dir, 'chrome'), args: ['--hide-scrollbars', ...CPU_GL, '--window-size=1440,900'] });
@@ -61,23 +64,26 @@ try {
     };
   };
   const errors = [];
-  const FORTY = ['type-event', 'stage-cut', 'void-screen', 'forms-twice'];
+  const FORTY = ['type-scale', 'type-event', 'stage-cut', 'void-screen', 'forms-twice'];
   const run = async (file) => (await studyMod.run({ url: `http://127.0.0.1:${port}/${file}`, pageFile: path.join(dir, file), type: 'place', first: true, openTab, waitReady: async () => {}, safe: async (n, fn) => { try { return await fn(); } catch (e) { errors.push(n + ': ' + e.message); return null; } } })).filter((f) => FORTY.includes(f.check));
   const B = await run('bad.html');
   assert.deepEqual(errors, [], 'the study block ran: ' + errors.join(' | '));
   const has = (c, sev, re) => B.some((f) => f.check === c && f.sev === sev && (!re || re.test(f.msg)));
-  assert(has('type-event', 'FAIL', /reaches 9vw.*64px/), 'no text at 9vw FAILs, naming the largest: ' + JSON.stringify(B));
-  assert(has('type-event', 'WARN'), 'small headings in the composed scenes WARN: ' + JSON.stringify(B));
+  assert(!B.some((f) => f.check === 'type-event' || f.sev === 'FAIL' && f.check === 'type-scale'), 'no giant-type FAIL any more (clean-1 item 4): ' + JSON.stringify(B));
+  assert(has('type-scale', 'WARN', /2 composed scenes.*over 7vw/), 'giant type in two scenes WARNs type-scale: ' + JSON.stringify(B));
   assert(has('stage-cut', 'FAIL', /The room at night.*under the nav/), 'the held stage heading under the nav FAILs: ' + JSON.stringify(B));
   assert(has('void-screen', 'WARN'), 'the tall section with one small line WARNs void-screen: ' + JSON.stringify(B));
   assert(has('forms-twice', 'WARN', /2 forms/) && has('forms-twice', 'WARN', /practical scene starts/), 'two forms, one right after the hero, WARN twice: ' + JSON.stringify(B));
   ok('bad: ' + B.map((f) => `${f.sev} ${f.check}`).join(', '));
   const G = await run('good.html');
   assert.deepEqual(G.map((f) => `${f.sev} ${f.check}: ${f.msg}`), [], 'the good page passes the walk');
-  ok('good: a 16vw figure, statements at 6vw, the stage heading below the nav, one form late, an order pad early: nothing told');
+  ok('good: an 84px headline, statements at 4.5 to 5vw, the stage heading below the nav, one form late, an order pad early: nothing told');
   const E = (await run('email.html')).filter((f) => f.check === 'forms-twice');
   assert(E.some((f) => /2 forms/.test(f.msg) && /#pad/.test(f.msg)) && E.some((f) => /practical scene starts/.test(f.msg)), 'the pad with an email field is a form scene again: ' + JSON.stringify(E));
   ok('the order pad with an email field counts as a form: ' + E.map((f) => f.msg.slice(0, 80)).join(' | '));
+  const L = await run('flat.html');
+  assert(L.some((f) => f.check === 'type-scale' && f.sev === 'WARN' && /reaches 3\.5vw/.test(f.msg)), 'a page with no line at 3.5vw WARNs type-scale: ' + JSON.stringify(L));
+  ok('flat: no line reaches 3.5vw: WARN type-scale');
 } catch (e) { failed = e; }
 finally { try { await chrome.close(); } catch {} server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
 if (failed) { console.error('not ok - ' + (failed.stack || failed.message)); process.exit(1); }

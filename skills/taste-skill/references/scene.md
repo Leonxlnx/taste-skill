@@ -29,10 +29,10 @@ scene holds), `.sc-media` (the picture, film, canvas or app view), `.sc-words` (
 
 ## Heading roles
 
-`.h-display` (8 to 14vw, one line, line-height .9), `.h-statement` (4.5 to 7vw, default 5.6vw,
+`.h-display` (8 to 14vw, one line, line-height .9; one a page at most, where the story turns on that word), `.h-statement` (a calm 3.5 to 5vw, default 4.6vw,
 two lines, line-height 1), `.h-quiet` (2 to 3vw). All use the page's display face; the negative
 tracking grows with the size and `--h-track` scales it for the face. `--h-size` sets a size for
-wide screens (a statement under 4.5vw is lifted to it; `--h-floor` moves that floor), `--h-size-s`
+wide screens (a statement under 3.5vw is lifted to it, one over 5vw held to it; `--h-floor` moves the floor), `--h-size-s`
 for phones (defaults: display 17vw and free to take two lines, statement 8.6vw). Put each line of
 a statement in its own `<span>`. `.sc-caption` is the small text of a scene. On a photograph a caption is type only: over the picture's own
 dark area or a scrim from its edge, or beside the picture on the page ground; never a filled box, border or
@@ -64,7 +64,7 @@ CSS does the rest with `calc()` on `--p`. Helpers:
   `--o-end` of the range; the picture settles from scale 1.2 around `--o-origin`.
 - `.sc-travel`: a line wider than the screen crosses it.
 - `.sc-rise`: the lines of a heading (its direct children) rise out of a mask once, on arrival.
-- `.sc-depth`: the picture in the frame moves at `--depth` (.88) of the scroll speed;
+- `.sc-depth`: the picture in the frame moves at `--depth` (.88) of the scroll speed, only when the plan's one motion idea is this picture move (mark the frame `data-move`; without it the picture stands still);
   `.sc-fore` is a foreground piece at 1.15.
 - `.sc-fill`: a sentence fills in word by word from 25% to full as it crosses the screen
   (inside a pinned scene: over `data-fill="a b"` of the pin).
