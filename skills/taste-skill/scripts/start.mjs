@@ -1855,6 +1855,10 @@ if (cmd === 'deal') {
   // the page's one held stage (its big moment: a held architecture, the scene, a kit section that holds, the builder's own
   // held turn), named for the move lines: beside it no move pins (deal-41 item 1)
   const heldStage = big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) ? ({ architecture: 'the architecture ' + big.id, scene: 'the scene ' + big.id, kit: 'the kit section ' + big.id }[big.kind] || 'your own held stage') + (big.row ? ' on ' + String(big.row).split(/\s/)[0] : '') : '';
+  // one held stage a page (clean-2; motion.md, How long a stage holds: with a stage that holds, no other move pins): the
+  // back half's "smaller held beat" would be a second pin beside it, so the page keeps one motion idea and that row stays
+  // a plain scene (a practical scene that transforms is kept: it changes with the visitor's choice, not a second pin)
+  if (heldStage && /^a smaller held beat/.test(storyBack.second?.how || '')) delete storyBack.second;
   // the moves land where their object changes (fix-39 deal item 3; r19: Tracewell's scrub on #install and colour turn on
   // #pricing, Osteria's parallax on #visit were never built, the line let them go): a scrub, a pin, a scale, a parallax or
   // a counter on the scene that changes (the signature, the big piece's or the architecture's held row, the back half's
@@ -2235,6 +2239,8 @@ if (cmd === 'deal') {
     put('hero', cut(get('hero')?.first, 460));
     put('hero size', cut(get('hero size')?.first, 160));
     put('picture', cut(get('picture')?.first, 220));
+    // (clean-2: a place or service dealt without a hero photograph says how to get one, so the short plan keeps it)
+    put('hero photo', cut(get('hero photo')?.first, 600));
     const arch = get('architecture'), archBuild = (arch?.more || []).find(l => /^build: /.test(l));
     if (plan.moment?.kind === 'architecture' && arch) put('architecture', cut(arch.first, 160) + (archBuild ? ' · ' + cut(archBuild, 200) : ''));
     put('big moment', cut(get('big moment')?.first, 260));
