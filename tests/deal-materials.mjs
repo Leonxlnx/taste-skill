@@ -512,7 +512,7 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
     }
     // (the big moment: a scene, a kit section, or the story's turn built by the builder where nothing shows its kind,
     // story-motion; the variety comes from the stories)
-    if (page === 'product') { seen.hero.add(p.hero); seen.scene.add(p.scene || p.big.kind + ':' + (p.big.id || p.story + '/' + p.big.beat)); }
+    if (page === 'product') { seen.hero.add(p.hero); seen.scene.add(p.scene || p.moment.kind + ':' + (p.moment.id || p.story + '/' + p.moment.beat)); }
   }
   assert(seen.hero.size >= 2 && seen.scene.size >= 2, 'the no-photo product deal is not varied: heroes ' + [...seen.hero] + ', big moments ' + [...seen.scene]);
   // the client's own photographs named in the brief: photo heroes and scenes stay in the pool
@@ -552,12 +552,12 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
     for (const k of ['palettes', 'types', 'heroes', 'bigs', 'patterns', 'navs', 'footers', 'closes']) assert(Array.isArray(state[k]) && state[k].length, 'the recent file holds no ' + k);
     assert(!JSON.stringify(state).includes('recent-default-'), 'the recent file holds a project path');
     assert.notEqual(a.hero, b.hero, 'two plans a moment apart took one hero: ' + a.hero);
-    assert.notEqual(a.big?.id, b.big?.id, 'two plans a moment apart took one big moment: ' + a.big?.id);
+    assert.notEqual(a.moment?.id, b.moment?.id, 'two plans a moment apart took one big moment: ' + a.moment?.id);
     for (const k of ['close', 'footer', 'nav']) assert.notEqual(a[k], b[k], 'two plans a moment apart took one ' + k + ': ' + a[k]);
     const before = fs.readFileSync(file, 'utf8');
     plan('recent-c', '--no-recent');
     assert.equal(fs.readFileSync(file, 'utf8'), before, '--no-recent wrote the recent file');
-    console.log('ok - recent deals on by default in the skill\'s own .taste-skill/recent.json: two fresh folders took ' + a.hero + ' / ' + b.hero + ' and ' + a.big?.id + ' / ' + b.big?.id + '; --no-recent writes nothing; ids only');
+    console.log('ok - recent deals on by default in the skill\'s own .taste-skill/recent.json: two fresh folders took ' + a.hero + ' / ' + b.hero + ' and ' + a.moment?.id + ' / ' + b.moment?.id + '; --no-recent writes nothing; ids only');
   } finally {
     if (saved) fs.writeFileSync(file, saved); else fs.rmSync(file, { force: true });
   }
@@ -658,7 +658,7 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
   fs.writeFileSync(path.join(project, '.taste-skill/sections.txt'), ['#hero | shows the week window | family hero', '#patients | shows the booking page on a phone | family split', '#waitlist | shows one day column in four states | family steps', '#week | shows the week per therapist and room in one window | family wide-product-view', '#data | shows what is kept about patients | family security', '#price | shows one price per therapist | family pricing', '#close | shows nothing | family closing-action'].join('\n'));
   const deal = (seed) => { execFileSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'software', '--has', 'ui', '--carry', 'steps', '--seed', seed, '--redeal', '--no-record'], { cwd: project, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TASTE_SKILL_RECENT: 'off' } }); return JSON.parse(fs.readFileSync(path.join(project, '.taste-skill/plan.json'), 'utf8')); };
   const rowsBefore = {}, rowsAfter = {};
-  for (let i = 0; i < 10; i++) { const p = deal('sig-row-' + i); if (p.big?.kind === 'scene') rowsBefore[p.big.row] = (rowsBefore[p.big.row] || 0) + 1; }
+  for (let i = 0; i < 10; i++) { const p = deal('sig-row-' + i); if (p.moment?.kind === 'scene') rowsBefore[p.moment.row] = (rowsBefore[p.moment.row] || 0) + 1; }
   const top = Object.entries(rowsBefore).sort((a, b) => b[1] - a[1])[0]?.[0] || '#week';
   fs.writeFileSync(path.join(project, '.taste-skill/copy.md'), 'Signature: ' + top + ' | the one thing a visitor remembers on this row | built by hand\n');
   // (fix-31, r14 Haus am Deich: a library pattern was dealt onto the signature row) no pattern on the signature row nor on
@@ -666,7 +666,7 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
   let patterns = 0;
   for (let i = 0; i < 10; i++) {
     const p = deal('sig-row-' + i);
-    if (p.big?.kind === 'scene') { rowsAfter[p.big.row] = (rowsAfter[p.big.row] || 0) + 1; assert.notEqual(p.big.row, top, 'seed ' + i + ': the scene was dealt to the signature row ' + top); }
+    if (p.moment?.kind === 'scene') { rowsAfter[p.moment.row] = (rowsAfter[p.moment.row] || 0) + 1; assert.notEqual(p.moment.row, top, 'seed ' + i + ': the scene was dealt to the signature row ' + top); }
     for (const s of p.patterns?.sections || []) {
       patterns++;
       assert.notEqual(s.row.split(/\s/)[0], top, 'seed ' + i + ': the pattern ' + s.id + ' was dealt to the signature row ' + top);

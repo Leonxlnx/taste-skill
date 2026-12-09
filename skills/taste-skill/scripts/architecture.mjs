@@ -48,6 +48,7 @@ export function inHand(has = [], brief = '') {
   const out = new Set();
   if (any(/^(?:photos?|film|pictures:[1-9]\d*|photos:[1-9]\d*|archive|setting|art)$/)) out.add('photo');
   if (any(/^(?:ui|views:[1-9]\d*)$/)) out.add('ui');
+  if (any(/^object$/)) out.add('object');                                   // start.mjs: the big piece is the object in 3D, pinned on the turn
   if (any(/^steps$/) || /\b(?:first|then|step by step|in (?:three|four|five) steps|how it works)\b/i.test(w)) out.add('steps');
   if (any(/^(?:list|names:[1-9]\d*|products:[1-9]\d*|projects:[1-9]\d*)$/) || /\b(?:collection|range|projects|case studies|portfolio|menu|rooms|releases|typefaces|(?:three|four|five|six|eight|\d+) (?:colou?rs|glazes|wines|rooms|products|typefaces|projects))\b/i.test(w)) out.add('range');
   if (/\bopen (?:daily|every|mon|tue|wed|thu|fri|sat|sun)|\b\d{1,2}(?::\d\d)? to \d{1,2}\b|\bfrom \d{1,2}:\d\d\b|\bevery (?:morning|afternoon|evening|night)\b|\bopening hours\b/i.test(w)) out.add('hours');
@@ -106,7 +107,7 @@ export function dealArchitecture(opts = {}) {
     : 'fits ' + [page, story, n ? n + ' sections' : ''].filter(Boolean).join(', ') + (has.length ? '; the brief has: ' + has.join(', ') : '; the best fit of ' + pool.length);
   return { pick: hit.a, why, found: hit.found, have: hit.have || [], held: !!hit.a.holds, replaces: !!hit.a.holds && (opts.big === 'scene' || opts.big === 'kit'), pool: pool.map(p => ({ id: p.a.id, weight: +p.weight.toFixed(2) })) };
 }
-const HAND_WORD = { photo: 'photographs', ui: 'the product UI', steps: 'steps', range: 'a range', hours: 'hours', parts: 'parts', figures: 'figures', signer: 'someone who signs' };
+const HAND_WORD = { object: 'the object in 3D', photo: 'photographs', ui: 'the product UI', steps: 'steps', range: 'a range', hours: 'hours', parts: 'parts', figures: 'figures', signer: 'someone who signs' };
 
 // the plan lines (start.mjs prints them under "architecture"); turnRow: the id of the turn's section, when known
 export function architectureLines(deal, { turnRow = '', big = '' } = {}) {

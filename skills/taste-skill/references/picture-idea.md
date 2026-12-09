@@ -94,6 +94,37 @@ spread. Everywhere else the headings keep one size. The element that carries the
 (and the type kit's class: `tt-edge`, `tt-figure`, `tt-statement`): it is the one size jump the plan deals, so the
 gate's heading-scale leaves that one element alone.
 
+## The big piece and the scenes
+
+After `wordmark` the plan prints `big` and `scenes` (`scripts/scene-deal.mjs`; `plan.json` keeps `big: { id, row, how }`
+and `scenes: [{ id, role, heading }]`).
+
+- **One big piece a page, by brief.** Software: `screen` (the app's own view edge to edge, stepping through its
+  states). A product or a device: `product-turn` (the object modelled in code with the three kit; `exploded-assembly`
+  when the brief names its parts), or `photo-bleed` when the page is carried by many photographs of the goods. A place,
+  a service, a portfolio with photographs: `photo-bleed`. No photographs and no software: `scene-map` (a drawn map or
+  scene, never beside photographs); a pure type brand: `wordmark`. It stands in the hero when the hero's picture idea
+  is the same thing, otherwise pinned on the turn's row, inside the architecture's `data-ar-track` when that holds the
+  row. Mark it `data-big="<id>"`: it covers at least half of the first 1440x900 screen of its row.
+- **Every section is a scene with a role** (`data-scene`): `bleed`, `display`, `object`, `screen`, `split`, `quiet`,
+  `practical`. The deal holds: three scenes or more after the hero are bleed, object or screen (the big piece counts),
+  two practical scenes at most (forms, prices, FAQ, hours: the only place for boxed panels), no two neighbours with
+  the same role.
+- **Headings have roles too:** display (8 to 14vw, one line, the line is the visual), statement (4 to 6vw, two lines
+  at most), quiet (2 to 3vw). Two display or statement headings or more after the hero.
+
+## Full-bleed returns
+
+The idea comes back edge to edge once or twice (the plan's `returns:`). Build each return as one of these, which the
+gate reads as a picture at the edge, never as a boxed picture in a container:
+
+- a section whose direct child is the picture (`img`, `picture`, `video` or `canvas`) with class `layer`, absolute and
+  edge to edge (`comp-bleed` in sections-library.md), `data-scene="bleed"` on the section;
+- the photo band: a section with class `photo-band` (the kit's `sec-photo-band`), one photograph across the full width
+  with at most one short line over its quiet part;
+- `.edge-split > .edge-photo` or `.colour-half > .edge-photo`: the picture to the screen edge, words on the other half
+  (`data-scene="split"`).
+
 ## The wordmark
 
 The client's name drawn with `type.mjs wordmark --move auto`, in the header at nav size and once large on the hero, the

@@ -1,0 +1,200 @@
+#!/usr/bin/env node
+/*
+  scene-deal.mjs - the page's one big piece and the scene role of every section (start.mjs plan prints both and keeps
+  them in plan.json as big: { id, row, how } and scenes: [{ id, role, heading }]).
+
+  The big piece, by brief:
+    software, tech without a device     screen             the app's own view full bleed, stepping through its states
+    a product, a device                 product-turn       the object modelled in code with the three kit, turning
+                                        exploded-assembly  when the brief names its parts
+                                        photo-bleed        when the page is carried by many photographs of the goods
+    a place, a service, a portfolio     photo-bleed        the hero picture full bleed and one or two full-bleed returns
+      without photographs               scene-map          a drawn map or scene (tools/draw.mjs), never beside photographs
+    a pure type brand                   wordmark           the name drawn at page width
+    a game                              photo-bleed with its art in hand, scene-map for its drawn world
+  It stands in the hero when the hero's picture idea is the same thing, else pinned on the turn's row. The builder
+  marks it data-big="<id>".
+
+  The scene roles (data-scene on each section): bleed, display, object, screen, split, quiet, practical. Heading roles:
+  display (8 to 14vw, one line), statement (4 to 6vw), quiet (caption size). Dealt so that at least three scenes after the hero are bleed, object or
+  screen (the big piece counts), at least two headings after the hero are display or statement (three to six
+  statements a page), one or two scenes are quiet, at most two are practical and those near the end, a display line
+  stands one to three times on a place, a studio or a game, and no two neighbours share a role.
+*/
+const PARTS = /\b(?:parts?|inside|modular|repairable|repair|assembl\w+|comes apart|exploded|layers?)\b/i;
+
+export const BIG_IDS = ['product-turn', 'exploded-assembly', 'screen', 'photo-bleed', 'scene-map', 'wordmark', 'terrain-flyover'];
+const BIG_ROLE = { 'product-turn': 'object', 'exploded-assembly': 'object', screen: 'screen', 'photo-bleed': 'bleed', 'scene-map': 'bleed', 'terrain-flyover': 'bleed', wordmark: 'display' };
+// the picture idea family that is the same thing as the big piece (then the hero holds it)
+const SAME = { 'product-turn': ['three'], 'exploded-assembly': ['three'], 'terrain-flyover': ['three'], screen: ['screen'], 'photo-bleed': ['photo'], 'scene-map': ['drawn'], wordmark: ['type'] };
+
+/* o: page, brief, physical, software UI (ui), photoPage, photoRich (the page is carried by photographs of the goods),
+      typeBrand, art, picture { id, family }, heroRow, turnRow, afterHero (the first row after the hero), architecture { id, holds },
+      returns (the picture idea's returns) */
+export function dealBig(o = {}) {
+  const page = String(o.page || ''), brief = String(o.brief || ''), pic = o.picture || {};
+  let id, why;
+  if (pic.id === 'three terrain-flyover') { id = 'terrain-flyover'; why = 'the picture idea is the relief of the place with its route'; }
+  else if (page === 'software' || (page === 'tech' && !o.physical)) { id = 'screen'; why = 'software shows its own screen'; }
+  else if (page === 'product' || page === 'tech') {
+    if (o.photoRich && pic.family !== 'three') { id = 'photo-bleed'; why = 'the page is carried by photographs of the goods (no render of the same goods beside them)'; }
+    else if (PARTS.test(brief) && page === 'tech' || /\b(?:inside|modular|repairable|comes apart|exploded)\b/i.test(brief) || pic.id === 'three exploded-assembly') { id = 'exploded-assembly'; why = 'the brief names the parts of the object'; }
+    else { id = 'product-turn'; why = 'a physical object: shown whole, large and turning'; }
+  } else if (o.typeBrand && pic.family !== 'photo') { id = 'wordmark'; why = 'a type brand: the letters are the picture'; }
+  else if (page === 'gaming') { id = o.art ? 'photo-bleed' : 'scene-map'; why = o.art ? 'the game\'s own art full bleed' : 'the game\'s world, drawn'; }
+  else if (o.photoPage || pic.family === 'photo') { id = 'photo-bleed'; why = 'a ' + (page || 'page') + ' with photographs shows them edge to edge'; }
+  else if (pic.family === 'type' || o.typeBrand) { id = 'wordmark'; why = 'a type brand: the letters are the picture'; }
+  else { id = 'scene-map'; why = 'no photographs and no product screen: the place or the work drawn in one hand'; }
+  const inHero = (SAME[id] || []).includes(pic.family);
+  const row = inHero ? (o.heroRow || 'the hero') : (o.turnRow || o.afterHero || o.heroRow || 'the hero');
+  const ar = o.architecture || {};
+  const back = (o.returns || []).length ? ' and comes back full bleed on ' + o.returns.join(' and ') : '';
+  const how = {
+    'product-turn': 'turns with the scroll while its qualities pass beside it' + (ar.id === 'snap-chapters' ? ', a new side at each chapter' : ar.holds && !inHero ? ', as the pinned part of ' + ar.id : ''),
+    'exploded-assembly': 'comes apart along its axis and back together with the scroll while its parts are named',
+    screen: 'steps through its states as the steps are named' + (ar.holds && !inHero ? ', as the pinned part of ' + ar.id : inHero ? '; the same screen returns in another state on the turn' : ''),
+    'photo-bleed': (ar.id === 'zoom-through' ? 'opens from a window to the whole screen' : 'settles on load (scale 1.08 to 1) and drifts slower than the scroll') + back,
+    'scene-map': 'the route draws with the scroll and the places on it appear in order',
+    'terrain-flyover': 'the camera rides the route while the places on it are named',
+    wordmark: 'the letters rise out of a mask on load; one word of the offer returns at page width later',
+  }[id];
+  return { id, row, how, why, role: BIG_ROLE[id], inHero };
+}
+
+const MAKE = {
+  'product-turn': 'the three kit\'s product-turn piece (<skill>/references/three.md): the client\'s object modelled in code (the kit\'s bottle, can, jar or vase where it is one; otherwise your own lathe, tube and extrude profile on the piece\'s lights and materials), one light, real materials, its poster from scripts/three-poster.mjs',
+  'exploded-assembly': 'the three kit\'s exploded-assembly piece (<skill>/references/three.md) pinned in a track of about 300svh, three to six parts named in HTML',
+  screen: 'the product\'s own screen in HTML, edge to edge (scripts/ground.mjs make screen; references/grounds.md): no bezel, no glow, no floating cards; each state a real view of the app',
+  'photo-bleed': 'the hero photograph edge to edge and the returns as full-bleed sections (references/picture-idea.md, Full-bleed returns: comp-bleed, photo-band, edge-split, colour-half), every photograph graded to one look',
+  'scene-map': 'node <skill>/tools/draw.mjs make map|scene --from index.html --ratio wide (references/drawing.md): one hand for the whole page, never beside photographs',
+  'terrain-flyover': 'the three kit\'s terrain-flyover piece pinned in a track of about 260svh (references/three.md)',
+  wordmark: 'node <skill>/scripts/type.mjs wordmark, set at the full page width (references/type-elements.md)',
+};
+export function bigLines(big, o = {}) {
+  const out = [big.id + ' on ' + big.row + ' (' + big.why + '): ' + big.how + (big.inHero && !['product-turn', 'screen'].includes(big.id) ? '' : '; where it is held, 4 to 8 screens with one new beat a screen, never a full screen with nothing new') + '. Mark it data-big="' + big.id + '"; it covers at least half of the 1440x900 screen where it stands and is the largest thing on the page.'];
+  out.push('make: ' + MAKE[big.id]);
+  if (['product-turn', 'exploded-assembly'].includes(big.id) && o.photoPage) out.push('with photographs on the page: they show the object in use, its material close up or where it is made, never the whole product alone beside the render (references/three.md)');
+  if (['product-turn', 'exploded-assembly', 'terrain-flyover'].includes(big.id)) out.push('WebGL: starts in view, pauses off screen, pixel ratio 1.5 at most, a still poster before the start, on failure and under reduced motion');
+  if (!big.inHero && o.architecture?.holds) out.push('It is what the architecture ' + o.architecture.id + ' holds on ' + big.row + ': one experience, the big piece inside its data-ar-track, never a second pin');
+  return out;
+}
+
+const PRACTICAL = /^(?:pricing|plans?|faq|questions|booking|form|contact|closing-form|hours|event-list|timetable|comparison|compare-table|specs?|spec-table|details|logistics|visit)$/;
+const PRACTICAL_RANK = (r, i, n) => (/(?:form|booking|contact)/.test(r.family) || r.form ? 4 : /pricing|plans?/.test(r.family) ? 3 : /hours|event-list|timetable|visit/.test(r.family) ? 2 : 1) + (i === n - 1 ? 0.5 : 0);
+const WORDY = /^(?:editorial-statement|statement|manifesto|quote|testimonial|pull-quote|letter|story|about|closing-action|close|cta)$/;
+const nothing = (s) => !s || /^nothing\.?$/i.test(String(s).trim());
+
+function rng(seed) {
+  let h = 2166136261;
+  for (const c of String(seed)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+
+/* rows: [{ id, family, shows, form }] hero first; big: dealBig's; o: page, physical, picture { id, family, comp }, heroSplit,
+   returns (the picture idea's returns), turnRow, seed
+   returns [{ id, role, heading }] */
+export function dealScenes(rows = [], big = {}, o = {}) {
+  const n = rows.length, page = String(o.page || ''), pic = o.picture || {};
+  const rand = rng((o.seed ?? 1) + ':scenes');
+  const role = new Array(n).fill(null), locked = new Array(n).fill(false);
+  if (!n) return [];
+  const SUBJECT = new Set(['bleed', 'object', 'screen']);
+  const known = rows.some((r) => r.shows);                       // a section plan says what each row shows
+  // the hero: what its picture idea is
+  role[0] = pic.family === 'screen' ? 'screen' : pic.family === 'three' && pic.id !== 'three terrain-flyover' ? 'object' : pic.family === 'type' ? 'display' : o.heroSplit || /beside/.test(pic.id || '') ? 'split' : 'bleed';
+  locked[0] = true;
+  const bigAt = rows.findIndex((r) => r.id === big.row);
+  if (bigAt > 0) { role[bigAt] = big.role; locked[bigAt] = true; }
+  // practical: two at most and near the end (the last three rows), the form and the prices first; prices or hours earlier
+  // on the page are set as plain lines beside a picture (a split) or in a quiet spread
+  const prac = rows.map((r, i) => ({ r, i })).filter(({ r, i }) => i > 0 && !locked[i] && i >= Math.max(1, n - 3) && (PRACTICAL.test(r.family || '') || r.form)).sort((a, b) => PRACTICAL_RANK(b.r, b.i, n) - PRACTICAL_RANK(a.r, a.i, n));
+  const kept = [];
+  for (const p of prac) { if (kept.length >= 2) break; if (kept.some((k) => Math.abs(k - p.i) === 1)) continue; kept.push(p.i); role[p.i] = 'practical'; locked[p.i] = true; }
+  // the subject scenes: three after the hero (the big piece counts, wherever it stands)
+  const subjectRoles = page === 'software' || (page === 'tech' && !o.physical) ? ['screen', 'bleed', 'object'] : page === 'product' || page === 'tech' ? ['object', 'bleed'] : ['bleed', 'object'];
+  const free = () => rows.map((r, i) => i).filter((i) => i > 0 && !role[i]);
+  const subjects = () => role.filter((x, i) => i > 0 && SUBJECT.has(x)).length + (bigAt <= 0 && big.id && SUBJECT.has(big.role) ? 1 : 0);
+  const back = (o.returns || []).join(' ');
+  const want = (i) => {
+    const r = rows[i], third = i / Math.max(1, n - 1);
+    let s = nothing(r.shows) && rows.some((x) => x.shows) ? -2 : 1;
+    if (/photo|gallery|picture|film|split|feature|showcase|product|demo|screen|view|map|bleed/.test(r.family || '')) s += 2;
+    if (/bleed/.test(r.width || '')) s += 2;
+    if (/middle third/.test(back) && third > 0.33 && third < 0.67) s += 1;
+    if (/after the turn/.test(back) && o.turnRow && rows[i - 1]?.id === o.turnRow) s += 1.5;
+    if (/the close/.test(back) && i === n - 1) s += 1.5;
+    if (SUBJECT.has(role[i - 1]) && i - 1 > 0) s -= 1.5;
+    if (SUBJECT.has(role[i + 1])) s -= 1.5;
+    return s + rand() * 0.5;
+  };
+  // (a row takes a subject role only where one differs from both neighbours)
+  const fits = (i) => subjectRoles.find((x) => x !== role[i - 1] && x !== role[i + 1]);
+  for (let guard = 0; subjects() < 3 && guard < 12; guard++) {
+    const i = free().filter(fits).sort((a, b) => want(b) - want(a))[0];
+    if (i === undefined) break;
+    role[i] = fits(i);
+  }
+  // (a short page whose rows are all taken: a practical scene gives way before the page loses its subject scenes)
+  for (let guard = 0; subjects() < 3 && guard < 4; guard++) {
+    const i = kept.pop(); if (i === undefined) break;
+    role[i] = null; role[i] = fits(i) || 'split'; locked[i] = false;
+  }
+  // the rest: a display line where the row is words, a split where it shows something, a quiet spread between big ones
+  const placeish = ['place', 'service', 'gaming'].includes(page);
+  for (const i of free()) {
+    const r = rows[i], around = [role[i - 1], role[i + 1]];
+    const wordy = WORDY.test(r.family || '') || (known && nothing(r.shows));
+    const pref = wordy ? (placeish ? ['display', 'quiet', 'split'] : ['quiet', 'split', 'display']) : SUBJECT.has(role[i - 1]) ? ['quiet', 'split', 'display'] : ['split', 'quiet', 'display'];
+    role[i] = pref.find((x) => !around.includes(x)) || pref[0];
+  }
+  // the measured pages (16 studied): one or two quiet scenes on every page, a display line one to three times on a
+  // place, a studio or a game and optional elsewhere (the object or the screen carries the scale there)
+  const count = (x) => role.filter((y, i) => i > 0 && y === x).length;
+  const open = (i, x) => i > 0 && !locked[i] && role[i - 1] !== x && role[i + 1] !== x;
+  const swap = (from, to, back) => { const order = rows.map((r, i) => i).filter((i) => role[i] === from && open(i, to)); const i = back ? order.pop() : order.shift(); if (i === undefined) return false; role[i] = to; return true; };
+  for (let g = 0; g < 8 && count('quiet') > 2; g++) if (!swap('quiet', 'split') && !(placeish && count('display') < 3 && swap('quiet', 'display')) && !subjectRoles.some((x) => swap('quiet', x))) break;
+  for (let g = 0; g < 8 && count('display') > (placeish ? 3 : 1); g++) if (!swap('display', 'split') && !(count('quiet') < 2 && swap('display', 'quiet')) && !subjectRoles.some((x) => swap('display', x))) break;
+  if (!count('quiet')) swap('split', 'quiet', true) || swap('display', 'quiet', true);
+  if (placeish && n >= 6 && !count('display')) (count('quiet') > 1 && swap('quiet', 'display', true)) || swap('split', 'display', true);
+  // neighbours never share a role
+  for (let i = 1; i < n; i++) if (role[i] === role[i - 1]) {
+    const j = locked[i] && !locked[i - 1] ? i - 1 : i;
+    const around = [role[j - 1], role[j + 1]];
+    const pool = (SUBJECT.has(role[j]) ? [...subjectRoles, 'split'] : ['split', 'quiet', 'display', ...subjectRoles]).filter((x) => !around.includes(x));
+    if (pool.length) role[j] = pool[0];
+  }
+  // headings: display where the line is the visual; statements where a chapter turns (three to six a page: the big
+  // piece, the splits, every other subject scene); on the other scenes, about half, the heading is caption size (quiet)
+  // because the picture is the big thing
+  const heading = role.map((x, i) => i === 0 ? (pic.family === 'type' ? 'display' : o.heroQuiet ? 'quiet' : 'statement') : x === 'display' ? 'display' : i === bigAt || x === 'split' ? 'statement' : 'quiet');
+  let flip = true;
+  for (let i = 1; i < n; i++) if (SUBJECT.has(role[i]) && i !== bigAt) { heading[i] = flip ? 'statement' : 'quiet'; flip = !flip; }
+  const st = () => heading.filter((h) => h === 'statement').length, loud = () => heading.filter((h, i) => i > 0 && h !== 'quiet').length;
+  for (let i = 1; i < n && (st() < 3 || loud() < 2); i++) if (heading[i] === 'quiet' && (SUBJECT.has(role[i]) || role[i] === 'split')) heading[i] = 'statement';
+  for (let i = n - 1; i > 0 && st() > 6; i--) if (heading[i] === 'statement' && i !== bigAt && SUBJECT.has(role[i])) heading[i] = 'quiet';
+  for (let i = n - 1; i > 0 && loud() < 2; i--) if (role[i] === 'quiet' && !locked[i]) { role[i] = role[i - 1] === 'split' || role[i + 1] === 'split' ? 'display' : 'split'; heading[i] = role[i] === 'display' ? 'display' : 'statement'; }
+  return rows.map((r, i) => ({ id: r.id, role: role[i], heading: heading[i] }));
+}
+
+// what the deal holds, for the tests and the plan's own check
+export function sceneFacts(scenes, big = {}) {
+  const after = scenes.slice(1), SUBJECT = new Set(['bleed', 'object', 'screen']);
+  return {
+    subjects: after.filter((s) => SUBJECT.has(s.role)).length + (big.id && scenes[0]?.id === big.row && SUBJECT.has(big.role || BIG_ROLE[big.id]) ? 1 : 0),
+    loud: after.filter((s) => s.heading === 'display' || s.heading === 'statement').length,
+    practical: scenes.filter((s) => s.role === 'practical').length,
+    twins: scenes.filter((s, i) => i > 0 && s.role === scenes[i - 1].role).length,
+    quiet: after.filter((s) => s.role === 'quiet').length, display: after.filter((s) => s.role === 'display').length,
+    statements: scenes.filter((s) => s.heading === 'statement').length,
+    practicalEarly: scenes.filter((s, i) => s.role === 'practical' && i < scenes.length - 3).length,
+  };
+}
+
+export function sceneLines(scenes) {
+  const H = { display: 'D', statement: 'S', quiet: 'q' };
+  return [
+    scenes.map((s) => s.id + ' ' + s.role + '/' + H[s.heading]).join(' · '),
+    'data-scene="<role>" on each section. bleed: a picture, film, 3D or screen edge to edge · display: one page-wide line of type is the visual · object: the product or one thing large, alone · screen: the app\'s own view at full size · split: picture and words share the screen, the picture to the edge · quiet: a small text spread, the pause · practical: a form, prices, FAQ, hours (the only place boxed panels belong)',
+    'headings: D display 8 to 14vw on one line · S statement 4 to 6vw, two lines at most, where a chapter turns · q caption size (under 2.5vw): the picture is the big thing there. One dominant thing a scene, a quiet scene under 25 words; the scale changes hard from scene to scene.',
+  ];
+}

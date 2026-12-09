@@ -1020,6 +1020,8 @@ if (cmd === 'deal') {
   // new row takes the page's grounds (r11 Pebble: one more section dealt everything again)
   const countOnly = changed.length > 0 && changed.every(k => k === 'sections');
   const keep = prior && !opt('redeal') && (!changed.length || countOnly) ? prior : null;
+  // (the held stage of a kept plan: plan.json's moment; plans from before 2.5.5 kept it as big)
+  const keptMoment = keep ? (keep.moment !== undefined ? keep.moment : keep.big && keep.big.how === undefined ? keep.big : null) : null;
   // a repeated client (2.5.4 deal-2 item 7): the plan of an earlier build in this folder, which this deal replaces. The
   // PLAN prints its hero, signature and big moment, and the deal stays away from them (the hero and the big moment sit
   // out while another fits, also when the folder's history no longer holds them)
@@ -1035,7 +1037,7 @@ if (cmd === 'deal') {
     const otherPage = Number.isFinite(at) && (open && typeof open.start === 'string' ? Date.parse(open.start) > at
       : ranAfter && /^(pass|open|done)$/.test(String(gs.status || '')));
     return { at: String(prior.deal.at || ''), seed: prior.seed, hero: prior.hero || null, heroForm: prior.heroForm || null,
-      signature: typeof prior.signature === 'string' ? prior.signature : null, big: prior.big?.id || null, bigKind: prior.big?.kind || null,
+      signature: typeof prior.signature === 'string' ? prior.signature : null, big: (prior.moment !== undefined ? prior.moment : prior.big)?.id || null, bigKind: (prior.moment !== undefined ? prior.moment : prior.big)?.kind || null,
       built: ranAfter, otherPage };
   })() : null;
   const dealtAt = keep ? keep.deal.at : new Date().toISOString();
@@ -1403,7 +1405,7 @@ if (cmd === 'deal') {
   const secondGround = new Set(layout.grounds?.bySection || ['page']).size > 1;
   // the dealt scene's row gets no pattern and no move: the scene is that section (r11 Fika: the scene and a pattern were
   // dealt to the same section)
-  const sceneAt = keep ? (keep.big?.kind === 'scene' ? keep.big.row || null : null) : motion.scene ? sceneRowOf(motion, sceneMetaOf(motion.scene)) || null : null;
+  const sceneAt = keep ? (keptMoment?.kind === 'scene' ? keptMoment.row || null : null) : motion.scene ? sceneRowOf(motion, sceneMetaOf(motion.scene)) || null : null;
   // a scene whose column or cut becomes the next section's ground (meta after: "inverse") has the inverse ground dealt to
   // the section after its row, on its own row the page's ground (r11 Harborline: the type scene asked for the inverse
   // section after it, its notes said never a light one, and the deal gave the dark page one ground). A quiet page keeps
@@ -1443,7 +1445,7 @@ if (cmd === 'deal') {
   const library = keep?.patterns || dealLibrary({ kind: page, rows: patternRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), last: [...(Array.isArray(h.patternsLast) ? h.patternsLast : []), ...(earlier?.big && earlier.bigKind !== 'scene' ? [earlier.big] : []), ...recentIds('patterns')], manifest: kitSections, secondGround, scene: !!motion.scene, order: contentRows.map(r => r.id), sceneRow: sceneAt });
   // the page's one big moment (SKILL.md rule 5, the peak): the dealt scene, else a kit section that holds its stage
   // (manifest "big"), on the row that suits it. Every page gets one, whatever its temper (r10: 0 scenes on 10 pages)
-  let big = keep ? keep.big || null : null;
+  let big = keep ? keptMoment || null : null;
   if (!keep) {
     if (motion.scene) big = { kind: 'scene', id: motion.scene, beat: rowBeat(sceneAt) || turn.beat, shows: motion.sceneShows || turn.kinds[0] || '', ...(sceneAt ? { row: sceneAt } : {}), ...(sceneAfter ? { after: sceneAfter } : {}), third: motion.sceneThird || 'middle', hold: Math.min(3, motion.sceneHold || 1), ...(motion.fetch ? { fetch: motion.fetch } : {}), ...(motion.sceneWords ? { words: 'claim' } : {}) };
     else {
@@ -1677,7 +1679,7 @@ if (cmd === 'deal') {
   // zoom-through opens the hero's picture to the whole screen: only with the client's own wide photograph or film in hand
   // and a photograph idea on the hero (stand-ins are no strong wide photograph; r15 Osteria)
   const widePhoto = pictureDeal.pick.family === 'photo' && (assets.has('film') || assets.has('photo') && photosSupplied(briefWords));
-  const archOpts = { page, story: story.id, sections, brief: briefWords, has: [...assets, ...carry], seed, turn: turn.kinds, big: big?.kind === 'architecture' ? 'scene' : big?.kind, calm: opt('architecture') === 'calm', recent: keep ? [] : recentIds('architectures'), exclude: widePhoto ? [] : ['zoom-through'] };
+  const archOpts = { page, story: story.id, sections, brief: briefWords, has: [...assets, ...carry, ...(photoOnPage ? ['photo'] : []), ...(physical && ['product', 'tech'].includes(page) && pictureDeal.pick.family !== 'three' ? ['object'] : [])], seed, turn: turn.kinds, big: big?.kind === 'architecture' ? 'scene' : big?.kind, calm: opt('architecture') === 'calm', recent: keep ? [] : recentIds('architectures'), exclude: widePhoto ? [] : ['zoom-through'] };
   let architecture = dealArchitecture({ ...archOpts, force: typeof opt('architecture') === 'string' ? opt('architecture') : null });
   // (a kept plan prints its own architecture: the seed deals it again, and it is taken by name only where that differs)
   if (keep?.architecture && typeof opt('architecture') !== 'string' && architecture.pick.id !== keep.architecture) architecture = dealArchitecture({ ...archOpts, force: keep.architecture });
@@ -1710,8 +1712,20 @@ if (cmd === 'deal') {
   // a gradient dealt for the close keeps the close: the idea comes back in the middle of the page instead (read
   // after every change to the gradient above, so a kept plan prints the same returns)
   if (gradient?.slot === 'close' && pictureDeal.returns.includes('the close')) pictureDeal.returns = [...new Set(pictureDeal.returns.map(x => x === 'the close' ? 'a full-bleed band in the middle third' : x))];
+  // the page's one big piece and the scene role of every section (scripts/scene-deal.mjs, deal-35): plan.json keeps
+  // them as big: { id, row, how } and scenes: [{ id, role, heading }]; the held stage dealt above is plan.json's moment
+  const sd = await import('./scene-deal.mjs');
+  const sdRows = rows.length
+    ? rows.map((row, i) => ({ id: row.split('|')[0].trim() || 'section ' + (i + 1), family: rhythm.families[i] || '', shows: shows?.[i] || '', width: (row.match(/\|\s*width\s+([\w-]+)/i) || [])[1] || '', form: i === rows.length - 1 && (ownFormClose || close === 'close-form') }))
+    : rhythm.sequence.map((f, i, all) => ({ id: i === 0 ? 'hero' : 'section ' + (i + 1) + ' (' + f + ')', family: f, shows: '', form: i === all.length - 1 && (ownFormClose || close === 'close-form') }));
+  // (as the brief gave them: the product deal above leaves stand-in photographs out of the section deal)
+  const pictureCount = Math.max(0, ...String(opt('has', '') || '').split(',').map(a => a.trim()).map(a => +(/^(?:pictures|photos):(\d+)$/.exec(a) || [])[1] || 0));
+  const bigPiece = sd.dealBig({ page, brief: briefWords, physical, photoPage: photoOnPage, photoRich: photoOnPage && (photosSupplied(briefWords) || /(?:^|,)\s*photos\s*(?:,|$)/.test(String(opt('carry', '') || '')) || pictureCount >= 4), typeBrand: pi.typeBrand(briefWords), art: assets.has('art'),
+    picture: pictureDeal.pick, heroRow: sdRows[0]?.id || 'hero', turnRow: turn.row && turn.row !== sdRows[0]?.id ? turn.row : '', afterHero: sdRows[1]?.id || '', architecture: { id: architecture.pick.id, holds: !!architecture.held }, returns: pictureDeal.returns });
+  const scenes = sd.dealScenes(sdRows, bigPiece, { page, physical, picture: pictureDeal.pick, heroSplit: /split|halves|diptych|beside|flank/.test(hero.id), heroQuiet: /quiet|small|compact/.test(String(heroScale || '')), returns: pictureDeal.returns, turnRow: turn.row || '', seed });
   const plan = {
     architecture: architecture.pick.id,
+    scenes, moment: big,
     picture: { id: pictureDeal.pick.id, family: pictureDeal.pick.family, returns: pictureDeal.returns }, words: wordsDeal, scale: scaleDeal.id, wordmark: { face: wordmarkDeal.face, big: wordmarkDeal.big },
     rhythm, ...(signatureOwn ? { signature: signatureOwn } : {}),
     actionColour, footerWordmark, headline, ...(requestedMascot ? {mascot: placements} : {}), ...(shows ? {shows} : {}),
@@ -1719,7 +1733,7 @@ if (cmd === 'deal') {
     hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroScale, ...(heroAlign ? { heroAlign } : {}), heroPeek: peek, heroBook: book, ...(book && bookPlace ? { bookPlace } : {}), entrance: entrance.id, motionDeal: keep ? keep.motionDeal : MOTION_DEAL, ...(headingReveal ? { headingReveal } : {}), ...(curve ? { curve } : {}), ...(hover ? { hover } : {}), reveals, nav: layout.nav, footer: layout.footer,
     close, buttons: layout.buttons, mark: layout.mark, grounds: layout.grounds, density: layout.density,
     align: gradient?.slot === 'close' && layout.align !== 'left' ? 'centred heads on proof, left on the closing band' : layout.align, pictures: layout.pictures, compositions: comps, own: sections < 6 ? 1 : 2,
-    ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides, thirds: motion.thirds || {}, big,
+    ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides, thirds: motion.thirds || {}, big: { id: bigPiece.id, row: bigPiece.row, how: bigPiece.how, role: bigPiece.role, beat: bigPiece.row === turn.row ? turn.beat : big?.beat || turn.beat || null },
     parts, gradient, demo, tools, seed, scene: motion.scene, effect, story: story.id, turn, ...(briefWords ? { brief: briefWords } : {}),
     pairs: { hero: heroPair, views: viewPairs, ...(sectionPairs ? { sections: sectionPairs } : {}) },
     patterns: library,
@@ -1793,6 +1807,8 @@ if (cmd === 'deal') {
   pi.pictureLines(pictureDeal, piOpts).forEach((l, i) => i ? console.log(pad + l.split('<skill>').join(ref)) : line('picture', l.split('<skill>').join(ref)));
   if (gaveWay) console.log(pad + gaveWay + ' dealt for the hero gave way to the picture idea (one picture a hero)');
   line('wordmark', studyL.wordmark.split('<skill>').join(ref));
+  sd.bigLines(bigPiece, { photoPage: photoOnPage, architecture: { id: architecture.pick.id, holds: !!architecture.held } }).forEach((l, i) => i ? console.log(pad + l.split('<skill>').join(ref)) : line('big', l.split('<skill>').join(ref)));
+  sd.sceneLines(scenes).forEach((l, i) => i ? console.log(pad + l) : line('scenes', l));
   // where the booking bar stands, dealt per page (deal.mjs BOOK_PLACES); the gate's book-match holds the page to it
   if (book) line('booking', comps.form === 'close-form' ? bookLine : String(bookLine).replace('the full form at the close', 'the full form in its ' + comps.form + ' section (the dealt form composition)'));
   if (action === 'trial') line('destination','Use a link button to the app. With no address use https://app.brand.example/signup and data-needs="sign-up address". List it first under Client must supply.');

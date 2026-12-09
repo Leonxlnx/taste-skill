@@ -91,7 +91,7 @@ try {
       if ((out.match(/^  picture /mg) || []).length !== 1) why('the picture line is printed ' + (out.match(/^  picture /mg) || []).length + ' times');
       // one held stage a page: a held architecture is the big moment, no scene beside it
       const held = !/^  architecture (classic-stack|index-first|long-read):/m.test(out);
-      if (held && (p.scene || p.big?.kind !== 'architecture' || !/^  scene +none: the architecture/m.test(out))) why('a held architecture ' + p.architecture + ' beside a scene or another big moment (' + p.scene + ', ' + p.big?.kind + ')');
+      if (held && (p.scene || p.moment?.kind !== 'architecture' || !/^  scene +none: the architecture/m.test(out))) why('a held architecture ' + p.architecture + ' beside a scene or another big moment (' + p.scene + ', ' + p.moment?.kind + ')');
       if (p.architecture === 'zoom-through') why('zoom-through without the client\'s own wide photograph');
       if (p.close === 'close-type' && p.gradient?.slot === 'close') why('a gradient on close-type');
       if (/^  scene .* as the hero/m.test(out)) why('a scene as the hero beside the picture idea');
