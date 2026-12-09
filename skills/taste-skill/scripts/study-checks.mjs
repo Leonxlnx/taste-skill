@@ -191,6 +191,41 @@ export function studyLib(grounds, typeIdea = false) {
       scrollTo(0, 0);
       return { sections: secs.length, rows };
     },
+    // caption-box (fix-39 item 4): a text block whose own background is a solid or near-solid fill (alpha over 0.6)
+    // and whose box lies inside a photograph or a film of a composed scene ([data-scene] not practical, [data-big],
+    // [data-ar-track], [data-signature]), read at every half screen (a held stage changes its picture). Mocks, forms,
+    // buttons and the nav are left out. Returns each such box with the picture it sits on
+    async captionBoxes() {
+      const W = innerWidth, H = innerHeight, COMPOSED = '[data-scene]:not([data-scene="practical"]), [data-big], [data-ar-track], [data-signature]';
+      const alpha = (c) => { const m = String(c).match(/[\d.]+/g); if (!m || /transparent/.test(c)) return 0; return m.length >= 4 ? +m[3] : 1; };
+      const out = new Map(), pics = new Set();
+      const total = document.documentElement.scrollHeight;
+      for (let y = 0, n = 0; y < total && n < 40; y += H * 0.5, n++) {
+        scrollTo(0, y);
+        await new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 120));
+        const photos = [...document.querySelectorAll('img, video')].filter((e) => {
+          if (!shown(e) || e.closest(WINDOW + ', ' + OUT + ', [role="img"]') || !e.closest(COMPOSED)) return false;
+          let op = 1; for (let a = e; a && a !== document.documentElement; a = a.parentElement) op *= +getComputedStyle(a).opacity; if (op < 0.5) return false;
+          const r = e.getBoundingClientRect(); return r.width >= 400 && r.height >= 260 && r.bottom > 0 && r.top < H;
+        }).map((e) => ({ e, r: e.getBoundingClientRect() }));
+        if (!photos.length) continue;
+        for (const b of document.querySelectorAll('main div, main p, main figcaption, main span, main article, main aside, main header, main h1, main h2, main h3')) {
+          if (out.has(b) || !shown(b) || b.closest(WINDOW + ', ' + OUT + ', form, a, [role="img"], .btn') || b.querySelector('img, video, canvas, input, select, textarea, button')) continue;
+          const c = getComputedStyle(b);
+          if (alpha(c.backgroundColor) <= 0.6 || /gradient/.test(c.backgroundImage)) continue;
+          const t = (b.innerText || '').trim(); if (t.length < 12) continue;
+          const r = b.getBoundingClientRect(); if (r.width < 120 || r.height < 40 || r.bottom <= 0 || r.top >= H) continue;
+          const on = photos.find((p) => { if (b.contains(p.e) || p.e.contains(b)) return false; const iw = Math.max(0, Math.min(r.right, p.r.right) - Math.max(r.left, p.r.left)), ih = Math.max(0, Math.min(r.bottom, p.r.bottom) - Math.max(r.top, p.r.top)); return iw * ih >= 0.9 * r.width * r.height && r.width * r.height < 0.6 * p.r.width * p.r.height; });
+          if (!on) continue;
+          out.set(b, { sel: sel(b), pic: sel(on.e) + ' ' + (on.e.currentSrc || on.e.src || '').split('/').pop().slice(0, 40), fill: c.backgroundColor, text: t.slice(0, 40) });
+          pics.add(on.e);
+        }
+      }
+      scrollTo(0, 0);
+      // the outer box only: a filled box inside another filled box on the same picture is one caption
+      const boxes = [...out.entries()].filter(([b]) => ![...out.keys()].some((o) => o !== b && o.contains(b))).map(([, v]) => v);
+      return { boxes, pictures: pics.size };
+    },
     // slab and ground-flat (v2.5.5, kit-37): the ground each section stands on, measured as a visitor sees it (scene.js
     // mixes the page's ground as it scrolls): the section's own paint, else a box in it that paints most of it, else the
     // ground behind it; whether pictures hide that ground (70% of its visible part); and the pale panels in it (one box
@@ -381,6 +416,7 @@ export const studyMod = {
     { id: 'boxed-flood', sev: 'WARN', what: 'more than half the sections after the hero are boxed panels or cards on a flat ground' },
     { id: 'slab', sev: 'WARN', what: 'a section whose own ground, or a wide panel in it, is white or pale and differs from both neighbours\' grounds and every ground of the page (a pale panel dropped into a coloured or cream page)' },
     { id: 'ground-flat', sev: 'FAIL', what: 'the plan has a colour idea (plan.json colourIdea) and fewer than two sections after the hero whose ground shows stand on a ground that is not white, cream or pale grey' },
+    { id: 'caption-box', sev: 'WARN', what: 'captions in a filled panel (a fill over 0.6 alpha) over the photographs or films of composed scenes, on two pictures or more' },
     { id: 'big-missing', sev: 'FAIL', what: 'the plan deals a big piece (plan.json big: { id, row, how }) and no [data-big="<id>"] covers half the 1440 x 900 screen at its largest moment' },
   ],
   fixes: {
@@ -390,6 +426,7 @@ export const studyMod = {
     'boxed-flood': 'keep panels and cards to the practical scenes (a form, prices, questions, hours): build the other sections as scenes, one picture or line of type owning each',
     slab: 'let the section stand on the page\'s ground or a ground of the colour idea (data-ground with a palette token): a practical scene takes it by itself (scene.css); a panel is a small step off its ground (var(--surface), var(--card)), never white on cream, dark or brand colour. A page that keeps it says why in the report',
     'ground-flat': 'give two scenes after the hero or more the colour idea\'s grounds (data-ground="<palette token>" from the plan\'s colour idea line: a brand-colour block, a dark stage, a passing day, one field, ink and paper), with the ink that reads on them',
+    'caption-box': 'set the caption as type on the picture: over its own dark area or a scrim from its edge (.sc-caption, the scrim of a bleed scene), or beside the picture on the page ground; no filled box, border or radius behind words on a photograph (references/scene.md)',
     'big-missing': 'build the plan\'s big piece as its big line says, mark it data-big="<id>" and let it fill half the screen or more at its largest moment (in the hero, or pinned on its row); a page that leaves it out does not pass',
   },
   summary: [
@@ -458,6 +495,11 @@ export const studyMod = {
       // slab and ground-flat (kit-37): the grounds the sections stand on, with the page's scene.js mixing them
       const G = await ctx.safe('grounds', () => tab.eval('window.__st.grounds()', 180000));
       if (G) F.push(...groundFindings(G, planColour(ctx.pageFile)));
+      // caption-box (fix-39 item 4): filled caption panels over the photographs of composed scenes, on two pictures or more
+      const CB = await ctx.safe('caption-box', () => tab.eval('window.__st.captionBoxes()', 180000));
+      if (CB && CB.pictures >= 2 && CB.boxes.length) F.push({ check: 'caption-box', sev: 'WARN', id: 0, sel: CB.boxes.slice(0, 3).map((b) => b.sel).join(', '), text: '',
+        msg: `${CB.boxes.length} caption${CB.boxes.length > 1 ? 's' : ''} in a filled panel over ${CB.pictures} photographs of composed scenes: ${CB.boxes.slice(0, 4).map((b) => `${b.sel} (${b.fill}) on ${b.pic}`).join('; ')}`,
+        fix: studyMod.fixes['caption-box'] });
       // big-missing (v2.5.5): the plan's big piece (plan.json big: { id, row, how }) is on the page, marked
       // data-big="<id>", and covers half the 1440 x 900 screen or more at its largest moment (in flow or pinned)
       const big = planBig(ctx.pageFile);

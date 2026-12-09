@@ -100,6 +100,9 @@ section[data-scene="practical"] :is(input, textarea)::placeholder { color: var(-
   font-size: max(var(--h-size, clamp(44px, 5.6vw, 128px)), var(--h-floor, 4.5vw)); line-height: 1; letter-spacing: calc(-.03em * var(--h-track, 1));
 }
 .sc-caption  { font-size: clamp(16px, 1.25vw, 22px); line-height: 1.45; max-width: 30em; margin: 0; }
+/* a caption is type: on a photograph it stands over the picture's dark area or the scene's scrim, beside one on the
+   page ground; never a filled panel (fix-39 item 4, the gate WARNs caption-box) */
+.sc-caption  { background: none; border: 0; border-radius: 0; box-shadow: none; }
 @media (max-width: 767px) {
   :root:root .h-display   { font-size: var(--h-size-s, 17vw); white-space: normal; line-height: .92; }
   :root:root .h-statement, :root:root section[data-scene]:not([data-scene="quiet"]) h2:not(.h-display, .h-statement, .h-quiet, [class*="tt-"]):not(:is(.sc-note, .card, article, li, figure, form, aside, [data-ui], .app-frame, .ui) h2) { font-size: var(--h-size-s, clamp(30px, 8.6vw, 44px)); line-height: 1.02; }

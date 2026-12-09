@@ -280,6 +280,12 @@ html:is([data-buttons="arrow"], [data-buttons="block"]) .hero--photo[data-box="n
   :root .hero--place[data-form="bleed"] .hero__text { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--s-5); width: min(100%, 580px); padding: var(--s-7); background: var(--bg); }
   :root .hero--place[data-form="bleed"] .hero__text > * { grid-column: auto; }
   :root .hero--place[data-form="bleed"][data-corner="end"] .hero__text { margin-left: auto; }
+  /* the words stand on the photograph, type only, over a scrim from the foot (fix-39 item 4: a white box on the
+     pasta read as a caption panel); data-box="panel" keeps the panel, data-tone="light" sets dark ink with no scrim */
+  :root .hero--place[data-form="bleed"]:not([data-box="panel"]) .hero__text { background: none; padding: 0; }
+  :root .hero--place[data-form="bleed"]:not([data-box="panel"], [data-tone="light"]) .hero__text { --ink: #fff; --muted: rgb(255 255 255 / .86); --heading-ink: currentColor; color: var(--ink); }
+  :root .hero--place[data-form="bleed"]:not([data-box="panel"], [data-tone="light"])::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: var(--nav); z-index: 0; pointer-events: none;
+    background: linear-gradient(to top, rgb(12 10 9 / .74), rgb(12 10 9 / .4) 34%, rgb(12 10 9 / 0) 66%); }
 }
 @media (min-width: 1024px) {
   .hero--place[data-form="bleed"][data-box="none"][data-tone] .hero__text { background: transparent; padding: 0; }
