@@ -1,0 +1,221 @@
+/* taste-skill scene.js - the runtime of the scene layer (assets/scene/scene.css, references/scene.md).
+
+   A plain script: load it at the end of the body, after the kit's own scripts. It reads the scroll position once a
+   frame and writes custom properties only; scene.css turns them into transforms, opacity and clip-path.
+
+     html.scn-js                script is here
+     html.scn-motion            no reduced motion: headings with .sc-rise rise once on arrival
+     html.scn-on                768px and wider, a fine pointer, no reduced motion: scenes pin and scrub
+     --p on [data-scrub]        0 to 1, eased toward the scroll position by about 12% a frame, written whenever it
+                                changes while the element is near the screen. Ranges:
+                                  pin    while the scene's .sc-stage is held (data-pin="<screens>", default 2)
+                                  cover  from the top entering at the bottom of the screen to the top reaching the top
+                                  leave  while the next section slides over this held one
+     --f on .sc-fill            0 to 1 as the sentence crosses the screen (inside a pinned scene: over data-fill="a b"
+                                of the pin, default ".1 .8"); the words are split into .sc-word spans
+     --dy on .sc-depth/.sc-fore the offset in px that makes the picture move at --depth of the scroll speed
+     --ground on <html>         the ground colour, mixed between the scenes' data-ground (a hex, a colour or a
+                                --token) from 30% of a screen before a border to 15% after it;
+                                html[data-ground-tone="dark|light"] says which ink reads on it
+     --pin, --sc-h, --sc-g      sizes and colours read from the markup for scene.css
+
+   Off scn-on (a phone, touch, reduced motion) every --p and --dy is removed: scene.css's default --p: 1 gives the
+   finished state and nothing is pinned. The ground and the filling words keep running there (colour and opacity
+   only); with reduced motion the words are simply full. window.tasteScene.refresh() re-measures. */
+(() => {
+  const d = document.documentElement;
+  if (d.classList.contains('scn-js')) return;
+  d.classList.add('scn-js');
+  const EASE = .12;                       // share of the remaining distance a 60 Hz frame takes
+  const MIX_BEFORE = .3, MIX_AFTER = .15; // the ground mixes over this much of a screen around a border
+  const mqOn = matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const mqMotion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const ROLES = '[data-scene="bleed"], [data-scene="display"], [data-scene="object"], [data-scene="screen"], [data-scene="split"], [data-scene="quiet"], [data-scene="practical"]';
+
+  /* ---- what the page holds ---- */
+  const scrubs = $$('[data-scrub]').filter((el) => el.closest(ROLES)).map((el) => {
+    const kind = ['pin', 'cover', 'leave'].includes(el.getAttribute('data-scrub')) ? el.getAttribute('data-scrub') : 'cover';
+    const s = { el, kind, cur: -1, want: 0, live: true, snap: false, next: kind === 'leave' ? el.nextElementSibling : null, outs: $$('.sc-out', el) };
+    if (kind === 'pin') { const n = parseFloat(el.getAttribute('data-pin')); if (n > 0) el.style.setProperty('--pin', String(n)); }
+    return s;
+  });
+  const scrubOf = new Map(scrubs.map((s) => [s.el, s]));
+  const fills = $$('.sc-fill').map((el) => {
+    const range = (el.getAttribute('data-fill') || '.1 .8').trim().split(/\s+/).map(Number);
+    return { el, cur: -1, want: 1, live: true, snap: false, host: scrubOf.get(el.closest('[data-scrub="pin"]')) || null, a: range[0] || 0, b: range[1] > range[0] ? range[1] : 1 };
+  });
+  const depths = $$('.sc-depth, .sc-fore').map((el) => ({ el, fore: el.classList.contains('sc-fore'), dy: 0, live: true, snap: false }));
+  const rises = $$('.sc-rise');
+
+  // the words of a filling sentence, each in its own span (inline children keep their place)
+  for (const f of fills) {
+    let i = 0;
+    const walk = (node) => {
+      for (const c of [...node.childNodes]) {
+        if (c.nodeType === 1) { walk(c); continue; }
+        if (c.nodeType !== 3 || !c.nodeValue.trim()) continue;
+        const frag = document.createDocumentFragment();
+        for (const part of c.nodeValue.split(/(\s+)/)) {
+          if (!part) continue;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); continue; }
+          const w = document.createElement('span'); w.className = 'sc-word'; w.style.setProperty('--i', String(i++)); w.textContent = part; frag.appendChild(w);
+        }
+        c.replaceWith(frag);
+      }
+    };
+    walk(f.el);
+    f.el.style.setProperty('--n', String(i));
+  }
+
+  // the grounds: any CSS colour or a --token, read once through a canvas so every notation ends as r g b
+  const toRgb = (() => {
+    let ctx = null;
+    return (value, el) => {
+      let v = (value || '').trim();
+      if (!v) return null;
+      if (/^--[\w-]+$/.test(v)) v = getComputedStyle(el).getPropertyValue(v).trim() || getComputedStyle(d).getPropertyValue(v).trim();
+      const hex = /^#([0-9a-f]{6})$/i.exec(v);
+      if (hex) return [0, 2, 4].map((n) => parseInt(hex[1].slice(n, n + 2), 16));
+      try {
+        ctx = ctx || Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+        ctx.fillStyle = '#000'; ctx.fillStyle = v; ctx.fillRect(0, 0, 1, 1);
+        return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)];
+      } catch { return null; }
+    };
+  })();
+  const stops = $$('[data-ground]').filter((el) => el !== d && el.matches(ROLES + ', footer')).map((el) => ({ el, rgb: toRgb(el.getAttribute('data-ground'), el) })).filter((s) => s.rgb);
+  for (const s of stops) s.el.style.setProperty('--sc-g', 'rgb(' + s.rgb.join(' ') + ')');
+  if (stops.length) d.classList.add('scn-ground');
+
+  /* ---- the frame: reads, then writes ---- */
+  let on = false, raf = 0, last = 0, lastY = -1, lastGround = '', lastTone = '';
+  const set = (el, k, v) => el.style.setProperty(k, v);
+
+  function frame(now) {
+    raf = 0;
+    const vh = innerHeight, y = scrollY;
+    const dt = last ? Math.min(100, Math.max(1, now - last)) : 16.7; last = now;
+    const k = 1 - Math.pow(1 - EASE, dt / 16.667);
+    const jump = lastY < 0 || Math.abs(y - lastY) > vh * 2.5;   // an anchor, a reload, the End key: land, do not travel
+    lastY = y;
+
+    // reads
+    if (on) {
+      for (const s of scrubs) {
+        if (!s.live && !s.snap && s.cur >= 0) continue;
+        const r = s.el.getBoundingClientRect();
+        if (s.kind === 'pin') s.want = clamp(-r.top / Math.max(1, r.height - vh));
+        else if (s.kind === 'cover') s.want = clamp((vh - r.top) / vh);
+        else { const n = s.next ? s.next.getBoundingClientRect().top : vh; s.want = clamp((vh - n) / vh); s.past = n <= 0; }
+      }
+      for (const t of depths) {
+        if (!t.live && !t.snap) continue;
+        const r = t.el.getBoundingClientRect(), cs = getComputedStyle(t.el);
+        const depth = parseFloat(cs.getPropertyValue('--depth')) || (t.fore ? 1.15 : .88);
+        const mid = r.top + r.height / 2 - (t.fore ? t.dy : 0);
+        let dy = (depth - 1) * (mid - vh / 2);
+        if (!t.fore) { const room = ((parseFloat(cs.getPropertyValue('--depth-scale')) || 1.16) - 1) / 2 * r.height; dy = clamp(dy, -room, room); }
+        t.want = Math.round(dy * 10) / 10;
+      }
+    }
+    const motion = mqMotion.matches;
+    for (const f of fills) {
+      if (!motion) { f.want = 1; continue; }
+      if (f.host && on) { f.want = clamp((Math.max(0, f.host.want) - f.a) / (f.b - f.a)); continue; }
+      if (!f.live && !f.snap && f.cur >= 0) continue;
+      const r = f.el.getBoundingClientRect();
+      f.want = clamp((vh * .86 - r.top) / (vh * .7));
+    }
+    const edges = stops.map((s) => s.el.getBoundingClientRect().top);
+
+    // writes
+    let moving = false;
+    const ease = (s) => {
+      const first = s.cur < 0 || jump || s.snap; s.snap = false;
+      const next = first ? s.want : s.cur + (s.want - s.cur) * k;
+      const v = Math.abs(next - s.want) < .0005 ? s.want : next;
+      if (v === s.cur) return false;
+      s.cur = v; if (v !== s.want) moving = true;
+      return true;
+    };
+    if (on) {
+      for (const s of scrubs) {
+        if (ease(s)) set(s.el, '--p', s.cur.toFixed(4));
+        if (s.kind === 'leave') s.el.toggleAttribute('data-sc-past', !!s.past);
+        for (const o of s.outs) o.toggleAttribute('data-sc-gone', s.cur >= (parseFloat(getComputedStyle(o).getPropertyValue('--out')) || .2));
+      }
+      for (const t of depths) if (t.want !== t.dy && t.want != null) { t.dy = t.want; set(t.el, '--dy', t.dy + 'px'); }
+    }
+    for (const f of fills) {
+      if (f.host && on) { f.cur = -1; if (f.host.cur !== f.host.want) moving = true; const v = clamp((f.host.cur - f.a) / (f.b - f.a)).toFixed(4); if (v !== f.shown) { f.shown = v; set(f.el, '--f', v); } continue; }
+      if (ease(f)) { f.shown = null; set(f.el, '--f', f.cur.toFixed(4)); }
+    }
+    // the ground: each scene holds its colour; near a border it mixes with the next one (smoothstep), measured
+    // against the middle of the screen
+    if (stops.length) {
+      const mid = vh / 2; let rgb = stops[0].rgb;
+      for (let j = 1; j < stops.length; j++) {
+        const t = clamp((mid - (edges[j] - vh * MIX_BEFORE)) / (vh * (MIX_BEFORE + MIX_AFTER)));
+        if (t <= 0) continue;
+        const e = t * t * (3 - 2 * t), n = stops[j].rgb;
+        rgb = rgb.map((c, i) => c + (n[i] - c) * e);
+      }
+      rgb = rgb.map(Math.round);
+      const g = 'rgb(' + rgb.join(' ') + ')';
+      if (g !== lastGround) { lastGround = g; set(d, '--ground', g); }
+      const lum = (.2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2]) / 255;
+      const tone = lum < (lastTone === 'dark' ? .46 : .4) ? 'dark' : 'light';
+      if (tone !== lastTone) { lastTone = tone; d.setAttribute('data-ground-tone', tone); }
+    }
+    if (moving) ask();
+  }
+  const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+  /* ---- the mode ---- */
+  function mode() {
+    const want = mqOn.matches;
+    d.classList.toggle('scn-motion', mqMotion.matches);
+    if (want !== on) {
+      on = want;
+      d.classList.toggle('scn-on', on);
+      for (const s of scrubs) { s.cur = -1; if (!on) { s.el.style.removeProperty('--p'); s.el.removeAttribute('data-sc-past'); for (const o of s.outs) o.removeAttribute('data-sc-gone'); } }
+      for (const t of depths) { t.dy = 0; t.el.style.removeProperty('--dy'); }
+      for (const f of fills) { f.cur = -1; f.shown = null; }
+    }
+    measure();
+  }
+  function measure() {
+    for (const s of scrubs) if (s.kind === 'leave') set(s.el, '--sc-h', s.el.offsetHeight + 'px');
+    last = 0; lastY = -1;
+    if (raf) cancelAnimationFrame(raf);
+    frame(performance.now());
+  }
+
+  /* ---- start and stop: only what is near the screen is measured ---- */
+  if ('IntersectionObserver' in window) {
+    const items = new Map();
+    const near = new IntersectionObserver((entries) => {
+      for (const e of entries) for (const it of items.get(e.target) || []) { it.live = e.isIntersecting; if (!e.isIntersecting) it.snap = true; }
+      ask();
+    }, { rootMargin: '60% 0px 60% 0px' });
+    const watch = (el, it) => { if (!el) return; if (!items.has(el)) { items.set(el, []); near.observe(el); } items.get(el).push(it); };
+    for (const s of scrubs) { watch(s.el, s); if (s.next) watch(s.next, s); }
+    for (const f of fills) watch(f.el, f);
+    for (const t of depths) watch(t.el, t);
+    const arrive = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); arrive.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -10% 0px' });
+    rises.forEach((el) => arrive.observe(el));
+  } else rises.forEach((el) => el.classList.add('is-in'));
+
+  mode();
+  mqOn.addEventListener('change', mode);
+  mqMotion.addEventListener('change', mode);
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  window.tasteScene = { refresh: measure, get on() { return on; } };
+})();

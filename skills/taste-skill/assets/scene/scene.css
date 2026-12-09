@@ -1,0 +1,219 @@
+/* taste-skill scene.css - the scene layer (references/scene.md). Load it after system.css and the kit's sheets.
+
+   A section that carries data-scene="<role>" is a composed screen and leaves the section module: no section padding,
+   no .wrap, no 56px h2. Roles: bleed, display, object, screen, split, quiet, practical (practical keeps the module).
+   Parts inside a scene: .sc-stage (the one screen a pinned scene holds), .sc-media (the picture, film, canvas or app
+   view), .sc-words (the few words), .sc-note (a small caption placed by --x and --y).
+   Heading roles: .h-display, .h-statement, .h-quiet.
+   scene.js writes --p (0 to 1) on every [data-scrub]; the helpers below turn it into transforms, opacity and
+   clip-path: .sc-open, .sc-travel, .sc-rise, .sc-depth, .sc-fore, .sc-fill, .sc-over, .sc-at, .sc-out.
+
+   Everything pinned or scrubbed sits under html.scn-on (768px and wider, a fine pointer, no reduced motion). Without
+   it (a phone, reduced motion, no script) --p is 1: nothing is pinned and every scene shows its finished state. */
+
+:root {
+  --p: 1;                                   /* a scene's progress; scene.js writes it per [data-scrub] */
+  --ground: var(--bg, #fff);                /* the page's ground; scene.js mixes it between the scenes' data-ground */
+  --sc-vh: var(--vh100, 100svh);
+  --sc-gut: var(--gut, clamp(20px, 5vw, 80px));
+  --sc-ease: cubic-bezier(.2, .7, .1, 1);
+  --sc-on-dark: #f5f2ea;                    /* the ink on a dark ground and over a picture */
+  --sc-on-light: var(--p-ink, #141414);
+  --sc-r: 24px;                             /* the top corners of a slide-over panel (16 to 32px) */
+}
+html.scn-ground body { background-color: var(--ground); }
+
+/* ------------------------------------------------------------ the scene box */
+section:is([data-scene="bleed"], [data-scene="display"], [data-scene="object"], [data-scene="screen"], [data-scene="split"], [data-scene="quiet"]) {
+  position: relative; box-sizing: border-box; padding: 0; margin: 0; --p: 1;
+  color: var(--ink);
+}
+/* the tone: data-tone on the scene fixes it; a scene without one follows the live ground (html[data-ground-tone]) */
+section[data-scene][data-tone="dark"], html[data-ground-tone="dark"] section[data-scene]:not([data-tone], [data-scene="practical"]) {
+  --ink: var(--sc-on-dark); --muted: color-mix(in oklab, var(--sc-on-dark) 72%, transparent); --heading-ink: var(--sc-on-dark);
+  --line: color-mix(in oklab, var(--sc-on-dark) 18%, transparent); color: var(--ink);
+}
+section[data-scene][data-tone="light"], html[data-ground-tone="light"] section[data-scene]:not([data-tone], [data-scene="practical"]) {
+  --ink: var(--sc-on-light); --muted: color-mix(in oklab, var(--sc-on-light) 68%, transparent); --heading-ink: var(--sc-on-light);
+  --line: color-mix(in oklab, var(--sc-on-light) 14%, transparent); color: var(--ink);
+}
+/* a scene's own ground: without the script every scene paints its data-ground itself (where attr() gives colours),
+   and a dark scene at least gets a dark ground; with the script the page's --ground carries it */
+html:not(.scn-js) section[data-scene][data-tone="dark"][data-ground] { background-color: #141210; }
+@supports (background-color: attr(data-ground type(<color>), red)) {
+  html:not(.scn-js) section[data-scene][data-ground] { background-color: attr(data-ground type(<color>), transparent); }
+}
+/* --bg is the ground the scene's words stand on: system.css reads it for the colour of a lead under a heading */
+html.scn-ground section[data-scene] { --bg: var(--ground); }
+html.scn-ground section[data-scene]:is(.sc-over, [data-own-ground]), html.scn-on section[data-scene][data-scrub="leave"] + section[data-scene] { --bg: var(--sc-g, var(--ground)); }
+html.scn-ground section[data-scene][data-own-ground] { background-color: var(--sc-g); }
+
+/* ------------------------------------------------------------ heading roles
+   One face (the page's display face), three sizes. --h-track scales the negative tracking for a face that is already
+   tight (0.6) or loose (1.3). A display line is one line on a wide screen; on a phone it may take two.
+   (:root:root: the page types set heading line-heights with two attributes' weight.) */
+:root:root :is(.h-display, .h-statement, .h-quiet) {
+  font-family: var(--font-display); font-weight: var(--display-weight, 500); margin: 0; max-width: none;
+  color: var(--heading-ink, currentColor); text-wrap: balance; hyphens: manual;
+}
+:root:root .h-display   { font-size: var(--h-size, clamp(64px, 11vw, 240px)); line-height: .9; letter-spacing: calc(-.045em * var(--h-track, 1)); white-space: nowrap; }
+:root:root .h-statement { font-size: var(--h-size, clamp(40px, 5vw, 104px)); line-height: 1; letter-spacing: calc(-.03em * var(--h-track, 1)); }
+:root:root .h-quiet     { font-size: var(--h-size, clamp(24px, 2.6vw, 46px)); line-height: 1.14; letter-spacing: calc(-.015em * var(--h-track, 1)); max-width: 26em; }
+.h-display > span, .h-statement > span { display: block; }
+.sc-caption  { font-size: clamp(16px, 1.25vw, 22px); line-height: 1.45; max-width: 30em; margin: 0; }
+@media (max-width: 767px) {
+  :root:root .h-display   { font-size: var(--h-size-s, 17vw); white-space: normal; line-height: .92; }
+  :root:root .h-statement { font-size: var(--h-size-s, clamp(30px, 8.6vw, 44px)); line-height: 1.02; }
+  :root:root .h-quiet     { font-size: var(--h-size-s, clamp(21px, 5.8vw, 26px)); }
+  .sc-caption  { font-size: 16px; }
+}
+
+/* ------------------------------------------------------------ parts */
+.sc-stage { position: relative; min-height: var(--sc-vh); }
+.sc-media { position: relative; margin: 0; overflow: clip; }
+.sc-media > :is(img, video, canvas), .sc-media > picture > img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--focus, 50% 50%); }
+.sc-media > picture { display: block; width: 100%; height: 100%; }
+.sc-words { position: relative; z-index: 2; display: grid; gap: clamp(14px, 1.6vw, 26px); justify-items: start; align-content: start; min-width: 0; }
+.sc-note { position: absolute; z-index: 2; left: var(--x, auto); top: var(--y, auto); right: var(--x-end, auto); bottom: var(--y-end, auto); max-width: 15em; font-size: clamp(15px, 1.15vw, 20px); line-height: 1.4; margin: 0; }
+@media (max-width: 767px) {
+  .sc-media > :is(img, video, canvas), .sc-media > picture > img { object-position: var(--focus-s, var(--focus, 50% 50%)); }
+  .sc-note { position: static; max-width: none; font-size: 16px; }
+}
+
+/* ------------------------------------------------------------ bleed: the picture is the screen, words on its calm part */
+section[data-scene="bleed"] { min-height: var(--sc-vh); }
+section[data-scene="bleed"]:not(:has(> .sc-stage)), section[data-scene="bleed"] > .sc-stage { display: grid; overflow: clip; }
+section[data-scene="bleed"] .sc-media { position: absolute; inset: 0; z-index: 0; }
+/* the scrim lies under the words only; --scrim (0 to 1) fades it, --scrim-rgb tints it, .sc-words--top turns it */
+section[data-scene="bleed"] .sc-media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--scrim, 1);
+  background: linear-gradient(to top, rgb(var(--scrim-rgb, 12 10 9) / .8), rgb(var(--scrim-rgb, 12 10 9) / .5) 38%, rgb(var(--scrim-rgb, 12 10 9) / 0) 76%);
+}
+section[data-scene="bleed"]:has(.sc-words--top) .sc-media::after { background: linear-gradient(to bottom, rgb(var(--scrim-rgb, 12 10 9) / .8), rgb(var(--scrim-rgb, 12 10 9) / .5) 38%, rgb(var(--scrim-rgb, 12 10 9) / 0) 76%); }
+section[data-scene="bleed"] .sc-words {
+  align-self: end; padding: clamp(96px, 16vh, 180px) var(--sc-gut) clamp(40px, 9vh, 104px);
+  --ink: var(--sc-on-dark); --heading-ink: var(--sc-on-dark); --muted: color-mix(in oklab, var(--sc-on-dark) 80%, transparent); color: var(--sc-on-dark);
+  --bg: rgb(var(--scrim-rgb, 12 10 9));
+}
+section[data-scene="bleed"] .sc-words--top { align-self: start; }
+section[data-scene="bleed"] .sc-words--end { justify-self: end; justify-items: end; text-align: end; }
+
+/* ------------------------------------------------------------ display: one line of type is the picture */
+section[data-scene="display"] { padding-block: clamp(72px, 15vh, 190px); overflow: clip; display: grid; gap: clamp(24px, 5vh, 64px); }
+section[data-scene="display"] > .sc-stage { display: grid; align-content: center; gap: clamp(24px, 5vh, 64px); }
+section[data-scene="display"] :is(.sc-words, .h-display:not(.sc-travel)) { padding-inline: var(--sc-gut); }
+html.scn-on section[data-scene="display"][data-scrub="pin"] { padding-block: 0; }
+
+/* ------------------------------------------------------------ object: the thing large and alone, small notes beside it */
+section[data-scene="object"] { min-height: var(--sc-vh); overflow: clip; display: grid; place-items: center; padding: clamp(72px, 12vh, 140px) var(--sc-gut); }
+section[data-scene="object"] > .sc-stage { display: grid; place-items: center; width: 100%; }
+section[data-scene="object"] .sc-media { width: var(--obj, min(68vw, 108vh)); overflow: visible; }
+section[data-scene="object"] .sc-media > :is(img, video, canvas), section[data-scene="object"] .sc-media > picture > img { height: auto; object-fit: contain; }
+section[data-scene="object"] .sc-words { position: absolute; left: var(--sc-gut); top: clamp(72px, 12vh, 140px); max-width: min(36vw, 30em); }
+html.scn-on section[data-scene="object"][data-scrub="pin"] { padding: 0; }
+html.scn-on section[data-scene="object"][data-scrub="pin"] > .sc-stage { padding: clamp(72px, 12vh, 140px) var(--sc-gut); }
+@media (max-width: 767px) {
+  section[data-scene="object"], section[data-scene="object"] > .sc-stage { min-height: 0; place-items: start; gap: 20px; }
+  section[data-scene="object"] { padding-block: 72px; }
+  section[data-scene="object"] .sc-media { width: var(--obj-s, 100%); order: -1; }
+  section[data-scene="object"] .sc-words { position: relative; left: auto; top: auto; max-width: none; }
+}
+
+/* ------------------------------------------------------------ screen: the app's own view at 70 to 100% of the width */
+section[data-scene="screen"] { overflow: clip; display: grid; gap: clamp(36px, 7vh, 80px); padding-top: clamp(80px, 15vh, 180px); justify-items: center; }
+section[data-scene="screen"] > .sc-words { justify-self: stretch; padding-inline: var(--sc-gut); }
+section[data-scene="screen"] .sc-media {
+  width: var(--screen, min(92vw, 1560px)); border-radius: var(--screen-r, 14px) var(--screen-r, 14px) 0 0;
+  box-shadow: 0 0 0 1px color-mix(in oklab, currentColor 12%, transparent), 0 40px 80px -40px rgb(0 0 0 / .28);
+}
+section[data-scene="screen"][data-crop] .sc-media { max-height: calc(var(--sc-vh) * .78); }
+@media (max-width: 767px) {
+  section[data-scene="screen"] { padding-top: 72px; }
+  section[data-scene="screen"] .sc-media { width: var(--screen-s, calc(100% - 16px)); }
+}
+
+/* ------------------------------------------------------------ split: picture to the edge, words on the other side */
+section[data-scene="split"] { display: grid; grid-template-columns: minmax(0, var(--split, 1.2fr)) minmax(0, 1fr); min-height: var(--sc-vh); overflow: clip; }
+section[data-scene="split"] .sc-media > :is(img, video, canvas, picture) { position: absolute; inset: 0; }
+section[data-scene="split"] .sc-words { align-self: center; padding: clamp(72px, 12vh, 140px) var(--sc-gut); }
+section[data-scene="split"].sc-flip .sc-media { order: 2; }
+section[data-scene="split"].sc-flip { grid-template-columns: minmax(0, 1fr) minmax(0, var(--split, 1.2fr)); }
+@media (max-width: 767px) {
+  section[data-scene="split"], section[data-scene="split"].sc-flip { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  section[data-scene="split"] .sc-media { aspect-ratio: var(--ratio-s, 4 / 5); order: 0; }
+  section[data-scene="split"] .sc-words { padding-block: 48px 72px; }
+}
+
+/* ------------------------------------------------------------ quiet: a small spread, the pause between big scenes */
+section[data-scene="quiet"] { display: grid; padding: clamp(110px, 26vh, 300px) var(--sc-gut); }
+section[data-scene="quiet"] .sc-words { width: min(100%, var(--quiet, 52rem)); justify-self: var(--quiet-at, center); }
+@media (max-width: 767px) { section[data-scene="quiet"] { padding-block: 96px; } }
+
+/* ------------------------------------------------------------ the ranges (html.scn-on only)
+   pin: the scene is a tall track, its .sc-stage holds the screen for --pin screens (data-pin, default 2) */
+html.scn-on section[data-scene][data-scrub="pin"] { height: calc(var(--sc-vh) * (1 + var(--pin, 2))); min-height: 0; display: block; }
+html.scn-on section[data-scene][data-scrub="pin"] > .sc-stage { position: sticky; top: 0; height: var(--sc-vh); min-height: 0; overflow: clip; }
+/* leave: the scene is held while the next one slides over it; a veil darkens it as it goes */
+html.scn-on section[data-scene][data-scrub="leave"] { position: sticky; top: min(0px, calc(var(--sc-vh) - var(--sc-h, 100vh))); z-index: 0; }
+html.scn-on section[data-scene][data-scrub="leave"] ~ * { position: relative; z-index: 1; }
+html.scn-on section[data-scene][data-scrub="leave"] + * { min-height: var(--sc-vh); background-color: var(--sc-g, var(--ground)); }
+html.scn-on section[data-scene][data-scrub="leave"]::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: #000; opacity: calc(var(--p) * var(--leave-veil, .4)); }
+html.scn-on section[data-scene][data-scrub="leave"][data-sc-past] { visibility: hidden; }
+
+/* ------------------------------------------------------------ helpers
+   .sc-open: a picture opens from a window to the full screen. The window is four insets (--o-t --o-r --o-b --o-l),
+   rounded by --o-round-top and --o-round-bottom (a large top value gives an arch); it is fully open at --o-end of the
+   range, and the picture inside settles from 1 + --o-scale to 1 around --o-origin. */
+html.scn-on .sc-open {
+  --o: clamp(0, var(--p) / var(--o-end, .6), 1); --k: calc(1 - var(--o));
+  clip-path: inset(calc(var(--k) * var(--o-t, 14vh)) calc(var(--k) * var(--o-r, 12vw)) calc(var(--k) * var(--o-b, 14vh)) calc(var(--k) * var(--o-l, 12vw))
+    round calc(var(--k) * var(--o-round-top, 0px)) calc(var(--k) * var(--o-round-top, 0px)) calc(var(--k) * var(--o-round-bottom, 0px)) calc(var(--k) * var(--o-round-bottom, 0px)));
+}
+html.scn-on .sc-open > :is(img, video, canvas, picture) { transform: scale(calc(1 + var(--k) * var(--o-scale, .2))); transform-origin: var(--o-origin, 50% 50%); will-change: transform; }
+
+/* .sc-travel: a line wider than the screen crosses it, from --tr-from inside the left edge to the same inside the right */
+html.scn-on .sc-travel {
+  display: block; width: max-content; max-width: none; white-space: nowrap; will-change: transform;
+  transform: translate3d(calc(var(--tr-from, 6vw) - var(--p) * (100% - 100vw + 2 * var(--tr-from, 6vw))), 0, 0);
+}
+
+/* off scn-on on a wide screen (reduced motion, a tablet) the line is set whole: it wraps and is capped in size */
+@media (min-width: 768px) { :root:root:not(.scn-on) .sc-travel { white-space: normal; font-size: min(var(--h-size, 11vw), 12.5vw); padding-inline: var(--sc-gut); } }
+
+/* .sc-at comes in at --at of the range over --span; .sc-out is gone by --out. For words inside a pinned scene. */
+html.scn-on .sc-at { --t: clamp(0, (var(--p) - var(--at, .6)) / var(--span, .2), 1); opacity: var(--t); transform: translate3d(0, calc((1 - var(--t)) * var(--at-rise, 32px)), 0); }
+html.scn-on .sc-out { --u: clamp(0, var(--p) / var(--out, .2), 1); opacity: calc(1 - var(--u)); transform: translate3d(0, calc(var(--u) * var(--out-rise, -18vh)), 0); }
+html.scn-on .sc-out[data-sc-gone] { visibility: hidden; }
+
+/* .sc-rise: the lines (direct children) rise out of a mask once, when the heading arrives. No wrapper needed: the
+   line is moved down and clipped by the same amount. */
+.sc-rise > * { display: block; }
+html.scn-motion .sc-rise > * {
+  transform: translate3d(0, 112%, 0); clip-path: inset(-112% -.12em 112% -.12em);
+  transition: transform 1s var(--sc-ease), clip-path 1s var(--sc-ease); transition-delay: calc(var(--rise-i, 0) * 80ms);
+}
+html.scn-motion .sc-rise > :nth-child(2) { --rise-i: 1; }
+html.scn-motion .sc-rise > :nth-child(3) { --rise-i: 2; }
+html.scn-motion .sc-rise > :nth-child(4) { --rise-i: 3; }
+html.scn-motion .sc-rise.is-in > * { transform: none; clip-path: inset(0 -.12em -.2em -.12em); }
+
+/* .sc-depth: the picture inside the frame moves at --depth (default .88) of the scroll speed; scene.js writes --dy.
+   .sc-fore: a foreground piece moves faster (default 1.15). */
+.sc-depth { overflow: clip; }
+html.scn-on .sc-depth > :is(img, video, canvas, picture) { scale: var(--depth-scale, 1.16); translate: 0 var(--dy, 0px); will-change: translate; }
+html.scn-on .sc-fore { translate: 0 var(--dy, 0px); will-change: translate; }
+
+/* .sc-fill: a sentence fills in word by word, from 25% to full, as it crosses the screen; scene.js splits the words
+   and writes --f */
+.sc-fill .sc-word { opacity: clamp(.25, .25 + .75 * (var(--f, 1) * (var(--n, 1) + 3) - var(--i, 0)) / 3, 1); }
+
+/* .sc-over: the scene is a panel with rounded top corners that lies over the end of the scene before it; after a
+   scene with data-scrub="leave" it slides over the held screen */
+section[data-scene].sc-over { z-index: 1; margin-top: calc(-1 * var(--sc-r)); border-radius: var(--sc-r) var(--sc-r) 0 0; overflow: clip; background-color: var(--sc-g, var(--bg, #fff)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-rise > *, .sc-fill .sc-word { transition: none; }
+}
+@media print {
+  section[data-scene] { --p: 1 !important; }
+}
