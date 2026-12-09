@@ -106,5 +106,37 @@ try {
     assert.equal(st[1].how, 'stage'); assert.equal(new Set(st[1].posters.map((b) => b.what)).size, 3, 'one subject over three beats: three pictures, each named apart');
     ok('every row names its poster: ' + plans.length + ' plans (the five r20 briefs, six seeds each and once without the section plan), ' + screens + ' screens after the heroes, ' + stages + ' held stages by beats (' + loose + ' more before the Turn line names the row), ' + typed + ' rows set as type, ' + folds + ' folded');
   }
+
+  // ---------------------------------------------------------------- item 2: practical blocks after the story
+  {
+    const own = (n) => plans.find((x) => x.name === n && x.seed === OWN[n]);
+    for (const { name, seed, out, p, free } of plans) {
+      const at = name + ' ' + seed, forms = block(out, 'forms');
+      assert.match(forms, /the story runs first: forms, menus, prices and FAQ come after its turn/, at + ': the forms line puts the practical blocks after the story');
+      assert.match(forms, /one practical scene each at most, in the page's own look/, at);
+      assert.match(forms, /never a second form/, at + ': one form a page');
+      assert(!/order pad within the first three sections/.test(out), at + ': no line asks for an order pad in the first three sections');
+      // a practical scene never stands before the turn
+      const turnAt = p.scenes.findIndex((s) => s.id === p.turn?.row);
+      if (turnAt > 0) p.scenes.forEach((s, i) => assert(!(s.role === 'practical' && i < turnAt), at + ': ' + s.id + ' is a practical scene before the turn'));
+    }
+    // Osteria: its form is #book, the private room asks through it, the hours row before the turn carries no fields
+    const os = block(own('osteria').out, 'forms');
+    assert.match(os, /after its turn \(#afternoon\)/); assert.match(os, /One form on the page, #book, at the close/);
+    assert.match(os, /an enquiry for a private room, a group or a quote\) is a button or a link to it/);
+    assert.match(os, /#visit stands before the story has turned: build it as part of the story, no fields and no price cards there/);
+    assert.match(block(own('chasa').out, 'forms'), /#visit stands before the story has turned/, 'Chasa: no booking form in the second screen');
+    // Halde: the collection may stand early as posters with plain choices; the contact fields go to #quote
+    for (const x of plans.filter((y) => y.name === 'halde' && !y.free)) {
+      const order = block(x.out, 'order');
+      assert.match(order, /the collection \(#collection\) may stand early, before the turn: each piece a poster \(the piece large, its price at display size\)/, 'Halde ' + x.seed + ': the order line');
+      assert.match(order, /no text fields, no price panels and no form there/);
+      assert.match(order, /contact fields \(name, address, email\) stand in the one form scene at the close, #quote/);
+      assert.match(block(x.out, 'forms'), /One form on the page, #quote, at the close/);
+    }
+    // a page whose practical scene is a price list names no form row
+    assert.match(block(own('tracewell').out, 'forms'), /One form on the page at most, in its last practical scene/);
+    ok('practical blocks after the story: every plan prints the rule, no practical scene before the turn; Osteria one form (#book), Halde the collection early as posters and the contact fields in #quote');
+  }
 } finally { fs.rmSync(work, { recursive: true, force: true }); }
 console.log('deal-posters: all passed');
