@@ -352,7 +352,7 @@ export function pageKind(v) {
   if (v == null || v === true) return null;
   const k = String(v).toLowerCase().trim();
   if (PAGE_ALIAS[k]) return { page: PAGE_ALIAS[k] };
-  return { none: `"${k}" is not a page kind: pass the kind from SKILL.md section 1, one of ${PAGES.join(', ')} (site-kind other is place, product or service)` };
+  return { none: `"${k}" is not a page kind: pass the kind from SKILL.md step 1, one of ${PAGES.join(', ')} (site-kind other is place, product or service)` };
 }
 export const isOther = page => OTHER.includes(page);
 const group = m => (m.kind === 'hover' || m.kind === 'liquid' ? 'pointer' : m.kind);
@@ -588,7 +588,7 @@ export function writeHistory(file, hist, indent = 1) {
 }
 function pageArg(a, cmd) {
   const pg = pageKind(a.page || a.type);
-  if (!pg) die(`${cmd}: pass --page <kind>, one of ${PAGES.join(', ')} (SKILL.md section 1). Use --motion ask for an explicitly requested moment.`);
+  if (!pg) die(`${cmd}: pass --page <kind>, one of ${PAGES.join(', ')} (SKILL.md step 1). Use --motion ask for an explicitly requested moment.`);
   if (!pg.page) die(`${cmd}: ` + pg.none);
   return pg.page;
 }

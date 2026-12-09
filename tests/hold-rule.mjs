@@ -16,12 +16,12 @@ const SK = path.join(root, 'skills', 'taste-skill');
 const read = (p) => fs.readFileSync(path.join(SK, p), 'utf8').replace(/\r\n/g, '\n');
 const ok = (m) => console.log('ok - ' + m);
 
-// SKILL.md, house rule 5
+// SKILL.md, house rule 5 (clean-2: the short SKILL.md states the numbers in one rule; motion.md below holds the full text)
 const skill = read('SKILL.md');
-const r5 = skill.slice(skill.indexOf('5. **Every page moves'), skill.indexOf('   - **Hand-overs:**'));
+const r5 = skill.slice(skill.indexOf('5. **One motion idea'), skill.indexOf('6. **One picture language'));
 assert.ok(r5.length > 100, 'SKILL.md: rule 5 not found');
-assert.match(r5, /holds its stage for 4 to 8 screens with a new beat at least\s+every 1\.5 screens/, 'SKILL.md rule 5: the held stage');
-assert.match(r5, /over 1 to 3 screens of scroll, a stretch of those 4 to 8, not extra/, 'SKILL.md rule 5: the big moment inside the held stage');
+assert.match(r5, /holds 4 to 8 screens with a new beat at least\s+every 1\.5 screens/, 'SKILL.md rule 5: the held stage');
+assert.match(r5, /the big moment inside it[^.]*over 1 to 3 screens of scroll/, 'SKILL.md rule 5: the big moment inside the held stage');
 assert.match(r5, /A pinned move or scene outside a held stage holds 1 to 3 screens \(`motion\.md`, How long a stage holds\)/, 'SKILL.md rule 5: a pinned move');
 ok('SKILL.md rule 5: the held stage 4 to 8 screens, a beat every 1.5 at most; the big moment 1 to 3 of those; a pinned move 1 to 3');
 
