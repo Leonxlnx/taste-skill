@@ -1,18 +1,19 @@
 ---
 name: design-taste-frontend
 description: >-
-  tasteskill 2.5.4, a frontend design skill. Builds professional company websites: short,
-  plain copy written from a fact sheet first, one system, generous air, equal edges, and sections
-  composed for their content (a timeline for a timeline product, a booking bar for a stay) on a
-  dealt frame, so pages differ. Pictures show the thing itself, one language a page:
-  photographs, the product's own UI and charts, or drawings made in code to the bar of finished
-  pairs. A toolbox of generators. Every page moves: an entrance, reveals, scroll moments. Small
-  sub-skills handle single jobs (a mascot, an illustration, a logo mark, a chart, photos),
-  and a checker, a close look and a finish gate hold it in a real browser. Use this whenever you
-  build or design a landing page, company, product, shop, cafe, hotel, studio, SaaS, AI,
-  developer-tool or game site, as static HTML/CSS or inside an existing React, Next.js, Vue,
-  Svelte, Astro or Tailwind project, or when the user says a page looks generic, templated or
-  "AI-made".
+  tasteskill 2.5.5, a frontend design skill. Builds websites the way a top studio builds a
+  launch: a short film in scroll about the client's own thing. One big piece carries the page (the
+  product modelled in 3D, the app's own screen at full size, the place or the work in full-bleed
+  photographs, a drawn map), one built scroll experience changes it as the visitor moves (a pinned
+  stage, a sideways chapter, a picture the page walks into, a day that passes), and 6 to 10 scenes
+  change scale hard, each with one dominant thing and few words. Short, plain copy written from a
+  fact sheet first; the frame is dealt so pages differ; motion is tied to the scroll. Small
+  sub-skills handle single jobs (a mascot, an illustration, a logo mark, a chart, photos), and a
+  checker, a close look and a finish gate hold the floor in a real browser without judging the
+  composition of the bold parts. Use this whenever you build or design a landing page, company,
+  product, shop, cafe, hotel, studio, SaaS, AI, developer-tool or game site, as static HTML/CSS or
+  inside an existing React, Next.js, Vue, Svelte, Astro or Tailwind project, or when the user says
+  a page looks generic, templated or "AI-made".
 hooks:
   Stop:
     - hooks:
@@ -21,22 +22,36 @@ hooks:
           timeout: 600
 ---
 
-# tasteskill 2.5.4
+# tasteskill 2.5.5
 
-Build the website a good company would ship: it says plainly what is sold, shows the subject on at least three in four desktop screens, and looks made for this client, not from a template and not like an art piece.
-The studied sites in `references/library.md` are the bar (in words: `layout-v4.md`).
+Build the page the way a top studio builds a launch: a short film in scroll about the client's own thing. The visitor sees the subject large on almost every screen, watches it change as they scroll, reads little, and leaves knowing what is sold and how to get it.
 
 `<skill>` is this folder. Run its commands from the page project. It needs Node 22+ and Chrome, Edge or Chromium (ffmpeg optional).
 
+## The page in five moves
+
+Read this first. Everything after it serves these five.
+
+1. **The subject and its change.** Name the one thing the page is about (the product, the place, the app, the work) and what changes about it as the story goes: the kettle turns and pours, the guesthouse goes from morning to night, the route draws and its climbs rise, the projects open one by one. One sentence in `.taste-skill/idea.md` (`Idea:`).
+2. **The big piece** (the plan's `big` line, dealt by kind and material): the subject at full size, built first and finished before anything else. A product modelled in 3D that turns as the qualities are named (`assets/three`), the app's own screen full bleed stepping through its states (`assets/grounds`, `screen`), the place or the work in full-bleed photographs that return later at full size, a drawn map or scene where nothing can be photographed (`tools/draw.mjs`). Mark it `data-big="<id>"` [big-missing].
+3. **The experience** (the plan's `architecture` line): how the screen changes while the visitor scrolls: a pinned stage, a chapter that runs sideways, a picture the page walks into, a day that passes, the product assembled. Built as dealt, on its row, from its exemplar in `assets/architecture/` [experience-missing]. A swap takes `--architecture <id>` at plan time and a `Swap:` line with the reason.
+4. **Scenes, not sections** (the plan's `scenes` line): 6 to 9 scenes, each one idea with one dominant thing and a role: `bleed`, `object`, `screen`, `display` (one line of type as wide as the page), `split`, `quiet` (a small spread of text between big scenes), `practical` (form, prices, hours, questions: the only place for boxed panels, two at most). Scale changes hard from scene to scene; headings take their dealt role: display 8 to 14vw on one line, statement 4 to 6vw, quiet 2 to 3vw. Set `data-scene` on each section [scene-flat, boxed-flood].
+5. **Motion tied to the scroll.** Entrances are small (the hero's picture settles, the words rise out of a mask line by line). The movement that counts follows the scroll: the pin, the scrubbed change, pictures at depth, masks that open, the ground's colour where the story turns. Smooth wheel on desktop; touch and reduced motion get plain scrolling and finished content (`motion.md`, `architecture.md`).
+
+**Freedom.** The house rules and the never list hold on every page. Everything else in this skill (families, widths, grounds, dealt patterns, heading sizes, reveal ranges) is a default. A scene may bend any of it when the bend serves the story: write `Bend: #<id> | <what> | <why>` in `.taste-skill/copy.md`. The gate does not judge the composition inside a scene, the big piece or the experience; it still fails what is broken, unreadable, slow or on the never list.
+
+The studied sites are the bar: `references/studio.md` (how the best pages are built as scenes, measured) and `references/library.md`; finished pages built this way: `assets/exemplars/`.
+
 - **The frame is dealt**, so two pages never come out alike and none falls back on a model's
-  habits: palette, type pairing, hero, entrance, nav, footer, close, buttons, mark and density (step 4).
-- **The content is yours.** Every section takes the form its content asks for (a price beside
+  habits: the big piece, the experience, the scene roles, palette, type pairing, hero, entrance,
+  nav, footer, close, buttons, mark and density (step 4).
+- **The content is yours.** Every scene takes the form its content asks for (a price beside
   the offer, the product's own screen built large); `compose.md` is the method, and one signature
   move of your own is what a visitor keeps.
-- **The kit is the floor:** the starter and the kit carry the type scale, spacing, grid, nav,
-  phone menu, forms, entrances and hover; the gate fails a page built without them.
-- **The finish is the bar:** every visual you draw or build is finished to the pair of its kind in
-  `assets/craft/pairs/` (`craft.md`), and you look at it up close before the gate passes (step 6).
+- **The kit is the floor:** the starter, the scene layer and the kit carry the type scale,
+  spacing, nav, phone menu, forms, scrubs, pins and hover; the gate fails a page built without them.
+- **The finish is the bar:** every visual you draw or build is finished to its exemplar or the pair
+  of its kind in `assets/craft/pairs/` (`craft.md`), and you look at it up close before the gate passes (step 6).
 
 ## House rules
 
@@ -47,24 +62,23 @@ These ten win over everything else in this skill.
    at most). Label example data inside the product view. Licence credits go in one footer line.
 2. **Every visual renders, never an empty ground,** at 1440, 1024, 768 and 390, and every section
    is complete and correct without script: a counter shows its final number, nothing waits hidden.
-3. **Keep the hero's headline, lead, action and terms in one stack.** Size a content-led opening to its words between 72 and 100svh. A large picture or product window can fill the screen. A complete heading from the next section may show.
-4. **Equal left and right content edges.**
-5. **Every page moves like a professional site, and has one big moment** (`motion.md`,
-   `assets/sections/`, `assets/scenes/`).
-   - **The floor, everywhere:** the hero enters as the plan dealt it (`data-enter`, one of a deck: the picture settles,
-     opens or is uncovered, a product window slides up into place, and the words rise, word by word or by line; 900 to 1200ms); the sections that carry a beat reveal on scroll, about a third to a half and two at least (the headings
-     the one way the plan dealt, the content staggers, pictures take the dealt picture reveal), the others sit still; buttons, cards and links answer hover
-     in colour and fill (cards lift only where the plan deals `data-hovers="lift"`; a button never lifts). Reveals take 600 to 900ms (a picture's larger reveal 1000ms) on the page's dealt curve (`data-curve`), stagger 60 to 90ms,
-     travel 16px for text while pictures and product windows take the page's larger reveal (the plan's `reveal size` line, `data-picture-reveal`: a 40px rise or a clip), never a bounce, one move on one element; the hero entrance takes 900 to 1200ms.
-   - **The peak, once:** one big moment a page, quiet pages too: a held or scrubbed stage that
-     changes at least half the screen over 1 to 3 screens of scroll, built from the dealt scene
-     or kit section (the plan's `big moment` line), showing the story's turn with the client's own
-     content (`story.md`, The turn), and finished to the bar of the studied sites.
-     The small ranges above are for reveals, never for it: keep its pin, its sizes and its range.
-     Do this one fully before anything else moves with the scroll. Further dealt moves are optional; build one
-     only where it shows its row's beat (the plan's `shows:`), with its kit attribute at that attribute's range.
-   Reduced motion: everything in place; no script: everything visible. Shaders and WebGL: tech and
-   gaming pages only.
+3. **Keep the hero's headline, lead, action and terms in one stack.** Size a content-led opening to its words between 72 and 100svh. A large picture, the big piece or the product window can fill the screen, and a hero that starts the experience may hold for two or three screens while its picture opens or its object turns. A complete heading from the next section may show.
+4. **Equal left and right edges for text.** Pictures, the big piece and scenes may run to the screen's edge or past it.
+5. **Every page moves, and the movement tells the story** (`studio.md`, `scene.md`, `motion.md`).
+   - **The experience, once:** the dealt architecture holds its stage for 4 to 8 screens with one new beat a
+     screen, every change scrubbed by the scroll (eased, never on a timer), and starts in the hero where it can.
+     It carries the plan's `big moment` (the story's turn) inside it. Build it right after the big piece and keep
+     its pin, sizes and range; the gate measures it with motion on [motion-big, experience-missing].
+   - **Hand-overs:** scenes overlap: a panel slides over the held one, the ground changes colour where the story
+     turns, a picture opens from a shape to the full screen, the subject of one scene is carried into the next.
+     Pick two or three and keep them through the page.
+   - **The floor, everywhere:** the hero enters as dealt (`data-enter`: the picture settles from 1.08 to 1 over
+     about 1.2s, the words rise out of a mask line by line); other entrances stay small (a fade or a 12 to 24px
+     rise, 500 to 900ms on the page's dealt curve `data-curve`, never a bounce) on about a third to a half of the
+     scenes; buttons, cards and links answer hover in colour and fill (cards lift only where the plan deals
+     `data-hovers="lift"`; a button never lifts).
+   Reduced motion and touch: nothing pinned, the beats as a plain sequence, everything in place; no script:
+   everything visible. WebGL: the dealt big piece on any kind; shader effect grounds stay on tech and gaming pages.
 6. **Show the thing itself, in one picture language a page.** A photographic page: photographs,
    the product's UI as live HTML, charts, icons. A drawn page (a game world, a mascot app, an
    illustrated brand): drawings in one style (`data-drawn`), never beside a photograph. Without the
@@ -89,7 +103,7 @@ These ten win over everything else in this skill.
 10. **Short words, generous air.** An h1 or h2: at most 8 words; the h1 two lines at every width,
     an h2 two lines at 1440, 1024 and 768 (three at 390). Word budgets: hero 32 (headline, lead, terms), lead 22, card 18,
     paragraph 40, section 60 running words (UI, forms, tables, menus, prices and FAQ answers don't
-    count), page 650 (software 800). Air at 1440: sections 128px top and bottom (compact 112, open
+    count), page 650 (software 800). Air at 1440 for quiet and practical sections: 128px top and bottom (compact 112, open
     160; 80 at 390), heading block to content 56px (40), heading to lead 20 to 24px, card gap and
     padding 24px or more.
 
@@ -121,14 +135,15 @@ What each kind leads with (the full plans: `sections.md` section 3):
 - **Gaming:** the game's name and its world. With the client's art, that art everywhere; without
   it, the world drawn in one style (`subskills/illustrate`), never a stock coastline in its place.
 - **Tech hardware and products:** the product big and whole, a different view each section, every
-  headline promise pictured; with no photograph, its output and companion screen built in HTML
-  and type-led sections, never a drawing in a photograph's place.
+  headline promise pictured; with no photograph, the product modelled in 3D (`three.md`), its output and companion screen
+  built in HTML, never a flat drawing in a photograph's place.
 - **Service:** the work as cases with a fact line each, the process with what the client gets at
   each step, what it costs, who does it.
 - **Place:** photographs of the place and what it serves, the visit (street, hours) on screen
   two, the offer, the booking or order as real fields.
-- **Shader grounds, WebGL effects and dark pages are tech only** (`effects-usage.md`); other
-  pages take their richness from pictures, grounds, type, motion and own sections.
+- **Shader effect grounds are tech only** (`effects-usage.md`). WebGL is for the dealt big piece on
+  any kind (a product turning, a place flown over); a dark page suits any kind whose material is dark
+  (night, a bar, film, black steel) when the plan's palette is dark.
 
 **The temper.** The plan deals `quiet`, `lively` or `loud` from the brief's words, the kind and the
 art. A quiet page keeps every rule as written. A lively or loud one (a game, a mascot app, a drink
@@ -218,6 +233,18 @@ world within the limits of `expressive.md`, each naming its source.
    It ends with a PLAN block and writes `.taste-skill/plan.json`; run again with the same inputs it keeps that deal and prints it again (`--redeal` deals a new one). Keep the section file as input. Record the PLAN after the kind in your working plan and in the comment at the top of `<body>` when building.
    Recent deals are shared across projects on this machine: the skill keeps the ids it dealt (never a project's name or words) in `<skill>/.taste-skill/recent.json`, not in the project, and deals others first; `--no-recent` or `TASTE_SKILL_RECENT=off` turns it off.
 
+   - **The big piece** (the `big` line: id, row, how): build it first, on its row, at full size, marked
+     `data-big="<id>"`, finished to its exemplar before anything else is polished [big-missing].
+     `product-turn`: the product modelled in code on the three kit (`three.md`); `screen`: the app's own
+     view full bleed, stepping through its states (`grounds.md`, screen); `photo-bleed`: the hero photograph
+     full bleed and one or two full-bleed returns (`photo-band`, `comp-bleed`); `scene-map`: a drawn map or
+     scene (`drawing.md`), never beside photographs; `wordmark`: a type brand's drawn name.
+   - **The experience** (the `architecture` line): built as dealt from `assets/architecture/<id>.html`, on its
+     row, with its `data-ar-track`, held 4 to 8 screens with a beat a screen; a swap only with `--architecture <id>`
+     at plan time and a `Swap:` line with the reason in `.taste-skill/copy.md` [experience-missing].
+   - **Scenes** (the `scenes` line): each section row has its role and heading role. Set `data-scene="<role>"` on
+     the section and the heading's class (`h-display`, `h-statement`, `h-quiet`); a scene leaves the section
+     module and takes its own scale (`scene.md`) [scene-flat, boxed-flood].
    - **Story:** the dealt shape and its beats; keep it, or deal again with `--story <id>` for the
      one your `## Story` names (it changes the story only; the rest of the deal is kept), and say why on plan line 3.
      The signed `letter` is dealt only when `--brief` names someone to sign it (a founder, owner or
@@ -245,10 +272,12 @@ world within the limits of `expressive.md`, each naming its source.
    `<section class="hero …" data-enter>` of the dealt `assets/layout/hero-<id>.html`, with the
    attributes and files the PLAN's hero line names (a group template's stylesheet comes with the
    palette command's links, its script after `layout.js`), and make every word and picture the client's; move the dealt close and footer out of their
-   `<template>`s and delete the rest. Content sections are `main > section` with one `.wrap`, h2 first. The close (a final form or booking panel counts) and its ground are the last section of main; the footer follows with the name, links and legal line. Count hero and close.
+   `<template>`s and delete the rest. Content sections are `main > section` with one `.wrap`, h2 first; a scene (`data-scene`) builds its own frame from the scene layer the starter loads (`scene.md`). The close (a final form or booking panel counts) and its ground are the last section of main; the footer follows with the name, links and legal line. Count hero and close.
    Read `references/craft.md` once before the first visual. A visual is not finished when it shows
    the idea; it is finished when its close-up passes the finish checklist there. Build the
-   big moment first, then the signature section (one job when the signature is the big moment).
+   big piece first, then the experience with the big moment inside it, then the signature section (one job
+   when they are the same), then the scenes in order. Open the exemplar of the dealt architecture or the nearest
+   one in `assets/exemplars/` before you start: learn its scale, timing and finish, never its layout or words.
 
    - **Own sections:** `<section class="section own" id="…" data-own="<what it is>">`, styled in
      the one `<style id="own-css">` block with the kit's tokens only (spacing, type, colour,
@@ -315,11 +344,13 @@ A tool generates a small material in the page palette. Run `node <skill>/tools/<
 
 ## 3. What to read
 
-Before the first page, in full: `compose.md`, `sections.md`, `layout-v4.md`, `system.md`,
-`copy.md`, `story.md`. Then only what the page uses:
+Before the first page, in full: `studio.md`, `scene.md`, `compose.md`, `sections.md`, `layout-v4.md`,
+`system.md`, `copy.md`, `story.md`. Then only what the page uses:
 
 | For | Read | Kit |
 |---|---|---|
+| The page as scenes: roles, the experience, hand-overs, phones, measured on sixteen pages (read first) | `studio.md` | `assets/exemplars` |
+| The scene layer: `data-scene` roles, heading roles, the eased scrub (`data-scrub`: pin, cover, leave), the ground between scenes | `scene.md` | `assets/scene` |
 | The rhythm of your kind (study it, never copy it) | [layouts.md](references/layouts.md) | [Developer tool](assets/pages/software.html), [consumer app](assets/pages/app.html), [hardware](assets/pages/product.html), [place](assets/pages/place.html) |
 | Composing a section from its content, the idea seeds, the worked examples | `compose.md` | `assets/own`, `library/ideas.json` |
 | The page as a story: shapes, spine, handover devices | `story.md` | `library/stories.json` |
@@ -365,7 +396,10 @@ For your eyes first, then the gate (its check ids in brackets):
 - **Sections from their content:** two own sections from six sections up, one below six [own-count]. Check the family sequence [split-run, one-family]; no section holds a few
   words in an empty band; no content cut or hidden to fit [section-height, empty-area,
   still-wrong].
-- **Air and grounds:** one ground is sufficient; 128px above and below each section at 1440 (about 256 between two); headings in two lines at most [section-air, empty-band].
+- **Scenes and the big piece:** the dealt big piece on its row at full size, the dealt experience
+  built and held, three scenes or more after the hero where one thing fills most of the screen,
+  boxed panels only in practical scenes [big-missing, experience-missing, scene-flat, boxed-flood].
+- **Air and grounds:** 128px above and below each quiet or practical section at 1440 (about 256 between two); headings in two lines at most [section-air, empty-band].
 - **A designed phone layout:** the h1 in two lines at 390 too; steps and rows reflow, never cut at the edge; one bar
   at the top, no dock, bottom bar or floating pill over the words [heading-lines, phone-cut, bar-covers].
 - **Equal text edges,** with the page inside the viewport [container-edges, right-edge,
@@ -401,7 +435,8 @@ For your eyes first, then the gate (its check ids in brackets):
 
 Slop bans hold on every page; style limits follow the temper.
 
-- Rotating words, ground loops, scroll-jacking, a bounce, or content hidden until a script runs.
+- Rotating words, ground loops, scroll-jacking (taking the wheel away or changing its speed beyond the
+  kit's smooth wheel; a pin is no scroll-jacking), a bounce, or content hidden until a script runs.
 - A stand-in photograph of the wrong subject; stock passed off as the client's product, people or
   place; two drawing styles, or drawings beside photographs, on one page; a product page that never
   shows the product.
