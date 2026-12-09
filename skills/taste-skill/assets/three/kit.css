@@ -74,3 +74,13 @@
 @media (prefers-reduced-motion: reduce) {
   .three > .three-poster, .three > .three-canvas, .three-label { transition: none; }
 }
+
+/* Slide-over: the section after a pinned track marked data-three-cover rises over the stage during the last screen
+   of the track (leave the last fifth of the progress for it: nothing happens in the model there).
+   opacity .999 is on purpose. In headless Chrome on software GL (SwiftShader: the gate's browser and every
+   screenshot tool's) a fully opaque layer over part of a WebGL canvas is taken as an occluder, the covered part of
+   the canvas is culled and the rest is drawn from the wrong edge: the top of the canvas goes blank by as many pixels
+   as are covered at the bottom. A layer that is not fully opaque is no occluder, so the canvas is drawn whole.
+   Anything else that covers part of a live canvas edge to edge (a sheet, a drawer) needs the same: .three-cover. */
+[data-three-track].three-pin + [data-three-cover] { position: relative; z-index: 1; margin-top: -100svh; opacity: .999; }
+.three-cover { opacity: .999; }
