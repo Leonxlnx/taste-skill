@@ -244,7 +244,11 @@ world within the limits of `expressive.md`, each naming its source.
      at plan time and a `Swap:` line with the reason in `.taste-skill/copy.md` [experience-missing].
    - **Scenes** (the `scenes` line): each section row has its role and heading role. Set `data-scene="<role>"` on
      the section and the heading's class (`h-display`, `h-statement`, `h-quiet`); a scene leaves the section
-     module and takes its own scale (`scene.md`) [scene-flat, boxed-flood].
+     module and takes its own scale; only `practical` scenes use boxed panels and `.wrap`. Motion after the hero is
+     scrubbed: `data-scrub="pin|cover|leave"` gives the scene an eased `--p`; move with the helpers (`sc-open`,
+     `sc-travel`, `sc-depth`, `sc-fill`, `sc-over`) or your own `calc()` on `--p` under `html.scn-on`, the finished
+     state first. A `data-ground` where the story turns, three or four a page (`scene.md`, `assets/scene/demo.html`)
+     [scene-flat, boxed-flood].
    - **Story:** the dealt shape and its beats; keep it, or deal again with `--story <id>` for the
      one your `## Story` names (it changes the story only; the rest of the deal is kept), and say why on plan line 3.
      The signed `letter` is dealt only when `--brief` names someone to sign it (a founder, owner or
