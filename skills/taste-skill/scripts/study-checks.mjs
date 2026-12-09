@@ -13,8 +13,13 @@
 //           pages keep a median 81% of the screen under a picture and 100% at the fold; round 14 kept 24%.
 //           word-budget (WARN): the words in the page outside the nav, the footer and the site header over the
 //           plan's budget by more than 25% (plan.json "words"; without a plan, 40 a screen over the page's sections).
-//           scale-flat (WARN): the largest text of every section after the hero within 1.5x of each other, and no
-//           section after the hero that is a full-bleed picture: the page never changes scale hard.
+//           (a product window's words are the product's: counted apart and named in the message)
+//           scene-flat (FAIL): on a page of five sections or more, fewer than three sections after the hero where one thing
+//           owns the screen: a picture, film, canvas, product view or painting ground over 60% of 1440 x 900 at some scroll
+//           position (a stage that grows or pins is measured as it scrolls), or one page-wide line of type (8vw or more,
+//           60% of the width). boxed-flood (WARN): more than half the sections after the hero are two or more panels or
+//           cards (own fill, border or shadow) holding 30% of the section on a ground with no picture.
+//           big-missing (FAIL): plan.json big { id, row, how } and no [data-big="<id>"] covers half the screen at its largest.
 // Each WARN asks for the reason in the report when the page keeps it. --no-study skips the block. The block runs under
 // --quick too (the gate always calls the checker with --quick, so until 8 Dec it never ran in a gate round).
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
@@ -90,7 +95,7 @@ export function studyLib(grounds, typeIdea = false) {
       return { fold: per[0], mean: +(per.reduce((s, v) => s + v, 0) / per.length).toFixed(2), per, pictures: els.length, screens: +(total / H).toFixed(1) };
     },
     words() {
-      const out = { words: 0, sections: document.querySelectorAll(SECTION).length || document.querySelectorAll('main section').length, screens: +(document.documentElement.scrollHeight / innerHeight).toFixed(1) };
+      const out = { words: 0, ui: 0, sections: document.querySelectorAll(SECTION).length || document.querySelectorAll('main section').length, screens: +(document.documentElement.scrollHeight / innerHeight).toFixed(1) };
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       let n;
       while ((n = walker.nextNode())) {
@@ -98,36 +103,110 @@ export function studyLib(grounds, typeIdea = false) {
         if (!el || el.closest('script, style, template, noscript, nav, footer, [role="navigation"], [role="contentinfo"], .sr-only, .visually-hidden, [hidden]')) continue;
         if (el.closest('body > header, body > .header, body > .site-header')) continue;
         if (!shown(el)) continue;
-        out.words += String(n.nodeValue).split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+        const k = String(n.nodeValue).split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+        // the words of a product window or a drawn UI are the product's, not the page's copy: counted apart
+        if (el.closest(WINDOW + ', .ui, [data-ui-loop], [data-m-loop]')) out.ui += k; else out.words += k;
       }
       return out;
     },
-    scale() {
-      let secs = [...document.querySelectorAll(SECTION)];
-      if (!secs.length) secs = [...document.querySelectorAll('main section')].filter((x) => !x.parentElement.closest('main section'));
-      secs = secs.filter((s) => shown(s));
+    // the page's sections as scenes: an architecture's wrapper of several sections counts each of them
+    sections() {
+      let secs = [];
+      for (const el of document.querySelectorAll('main > *')) {
+        if (!shown(el) || el.matches('script, style, template, link')) continue;
+        const kids = [...el.querySelectorAll(':scope > section, :scope > article, :scope > .section')].filter(shown);
+        if (!el.matches('section, article, .section, [role="region"]') && kids.length > 1) secs.push(...kids); else secs.push(el);
+      }
+      if (!secs.length) secs = [...document.querySelectorAll('main section')].filter((x) => !x.parentElement.closest('main section') && shown(x));
+      return secs.filter((s) => s.getBoundingClientRect().height > 80);
+    },
+    // scene-flat and boxed-flood (v2.5.5, scene grammar): per section after the hero, the largest share of the 1440 x 900
+    // screen one thing covers at any scroll position (a picture, a canvas, a video, a product view, a ground that paints
+    // its box), and whether a page-wide line of type owns it (one line of 8vw or more, 60% of the screen's width or
+    // more); then whether the section is a run of boxed panels or cards on a flat ground
+    async scenes() {
+      const secs = this.sections();
       const hero = document.querySelector('main .hero, main [class*="hero"]');
-      const heroSec = hero ? secs.find((s) => s.contains(hero)) : secs[0];
-      const W = innerWidth, H = innerHeight, els = pictures();
+      const heroSec = hero ? secs.find((s) => s.contains(hero) || hero.contains(s)) : secs[0];
+      const W = innerWidth, H = innerHeight, all = pictures();
+      const fill = (c) => { const m = c.backgroundColor.match(/[\d.]+/g); return !!m && (m.length < 4 || +m[3] > 0.05); };
       const rows = [];
       for (const s of secs) {
         if (s === heroSec) continue;
-        let max = 0;
-        const walker = document.createTreeWalker(s, NodeFilter.SHOW_TEXT);
-        let n;
-        while ((n = walker.nextNode())) {
-          if (!String(n.nodeValue).trim()) continue;
-          const el = n.parentElement;
-          if (!el || el.closest('.sr-only, .visually-hidden, script, style, template') || !shown(el)) continue;
-          max = Math.max(max, parseFloat(getComputedStyle(el).fontSize) || 0);
+        const els = all.filter((e) => s.contains(e) || e.contains(s));
+        // a page-wide line of type: a heading or display line set at 8vw or more whose one line spans 60% of the screen
+        let type = 0, typeSel = '';
+        for (const t of s.querySelectorAll('h1, h2, h3, p, span, div, figure, strong, em, b, i')) {
+          if (!shown(t) || ![...t.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim())) continue;
+          const fs = parseFloat(getComputedStyle(t).fontSize) || 0;
+          if (fs < W * 0.08) continue;
+          const r = t.getBoundingClientRect(), share = Math.min(r.width, W) / W;
+          if (share >= 0.6 && share > type) { type = share; typeSel = sel(t); }
         }
-        // a drawn wordmark (svg outlines in a heading or .tt-wordmark) counts at its drawn height
-        for (const svg of s.querySelectorAll('h1 svg, h2 svg, h3 svg, .tt-wordmark svg, svg.tt-wordmark')) if (shown(svg)) max = Math.max(max, svg.getBoundingClientRect().height);
-        const sr = s.getBoundingClientRect();
-        const bleed = els.some((el) => { if (!s.contains(el) && !el.contains(s)) return false; const r = el.getBoundingClientRect(); return r.width >= W * 0.95 && r.height >= Math.min(H, sr.height) * 0.7; });
-        if (max || bleed) rows.push({ sel: sel(s), max: Math.round(max), bleed });
+        for (const svg of s.querySelectorAll('h1 svg, h2 svg, .tt-wordmark svg, svg.tt-wordmark-svg, [data-wordmark] svg')) {
+          if (!shown(svg)) continue; const r = svg.getBoundingClientRect(), share = Math.min(r.width, W) / W;
+          if (share >= 0.6 && r.height >= W * 0.08 && share > type) { type = share; typeSel = sel(svg); }
+        }
+        // the largest share of the screen one picture covers, over the section's scroll range (a stage that grows
+        // as it is scrolled, a pinned one, a picture in flow)
+        const sr = s.getBoundingClientRect(), top = sr.top + scrollY, bottom = sr.bottom + scrollY;
+        let best = 0, bestSel = '';
+        if (els.length) {
+          const from = Math.max(0, top - H * 0.5), to = Math.max(from, Math.min(document.documentElement.scrollHeight - H, bottom - H * 0.5));
+          const steps = Math.min(16, Math.max(1, Math.ceil((to - from) / (H * 0.5))));
+          for (let k = 0; k <= steps; k++) {
+            scrollTo(0, from + (to - from) * k / steps);
+            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+            for (const e of els) {
+              const r = e.getBoundingClientRect();
+              const a = Math.max(0, Math.min(r.right, W) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0));
+              if (a / (W * H) > best) { best = a / (W * H); bestSel = sel(e); }
+            }
+          }
+        }
+        // boxed: two or more panels or cards (a box with its own fill, border or shadow, 120 x 80 or more, under 90% of
+        // the width) holding 30% or more of the section, on a ground with no picture
+        const boxes = [];
+        for (const b of s.querySelectorAll('article, li, div, figure, a, form, details, aside')) {
+          if (!shown(b)) continue;
+          const r = b.getBoundingClientRect(); if (r.width < 120 || r.height < 80 || r.width > W * 0.9) continue;
+          const c = getComputedStyle(b);
+          const boxed = fill(c) && c.backgroundColor !== getComputedStyle(s).backgroundColor || parseFloat(c.borderTopWidth) > 0 && parseFloat(c.borderLeftWidth) > 0 || c.boxShadow !== 'none';
+          if (boxed && !boxes.some((o) => o.contains(b))) boxes.push(b);
+        }
+        const boxArea = boxes.reduce((t, b) => { const r = b.getBoundingClientRect(); return t + r.width * r.height; }, 0);
+        const boxedFlat = boxes.length >= 2 && boxArea >= 0.3 * sr.width * sr.height && best < 0.6 && !bgPicture(s);
+        rows.push({ sel: sel(s), scene: s.getAttribute('data-scene') || '', picture: +best.toFixed(2), pictureSel: bestSel, type: +type.toFixed(2), typeSel, boxes: boxes.length, boxed: boxedFlat, dominant: best >= 0.6 || type >= 0.6 });
       }
-      return rows;
+      scrollTo(0, 0);
+      return { sections: secs.length, rows };
+    },
+    // big-missing: the largest share of the 1440 x 900 screen the plan's big piece ([data-big="<id>"]) covers at any
+    // scroll position, in flow or pinned: its pictures, canvas, video or product view, or, for a wordmark, its drawn word
+    async bigCover(id) {
+      const roots = [...document.querySelectorAll('[data-big]')].filter((e) => e.getAttribute('data-big') === id && shown(e));
+      if (!roots.length) return { found: false, marked: [...document.querySelectorAll('[data-big]')].map((e) => e.getAttribute('data-big')) };
+      const W = innerWidth, H = innerHeight, all = pictures();
+      const parts = [];
+      for (const r of roots) {
+        const own = all.filter((e) => r.contains(e) || e === r || e.contains(r));
+        if (own.length) parts.push(...own.filter((e) => r.contains(e) || e === r));
+        if (r.matches('img, picture, video, canvas, svg, iframe, [data-three], [data-ui], .app-frame') || /wordmark/.test(id)) parts.push(r);
+        for (const w of r.querySelectorAll('.tt-wordmark svg, svg.tt-wordmark-svg, [data-wordmark] svg, h1 svg, .tt-edge')) parts.push(w);
+        if (!parts.length && own.length) parts.push(...own);
+      }
+      const rs = roots.map((e) => e.getBoundingClientRect());
+      const top = Math.min(...rs.map((r) => r.top)) + scrollY, bottom = Math.max(...rs.map((r) => r.bottom)) + scrollY;
+      const from = Math.max(0, top - H), to = Math.max(from, Math.min(document.documentElement.scrollHeight - H, bottom));
+      const steps = Math.min(40, Math.max(1, Math.ceil((to - from) / (H * 0.25))));
+      let best = 0;
+      for (let k = 0; k <= steps; k++) {
+        scrollTo(0, from + (to - from) * k / steps);
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        best = Math.max(best, await coverAt(scrollY, parts));
+      }
+      scrollTo(0, 0);
+      return { found: true, cover: +best.toFixed(2), parts: parts.length };
     },
   };
   return 1;
@@ -140,6 +219,18 @@ const planPicture = (pageFile) => {
   for (const dir of [path.dirname(pageFile), path.dirname(path.dirname(pageFile))]) { try { const p = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill', 'plan.json'), 'utf8')); if (p && p.picture) return p.picture; } catch { /* none here */ } }
   return {};
 };
+const SCENES_MIN = 3, BIG_MIN = 0.5;
+// the plan's big piece (v2.5.5: plan.json big: { id, row, how }); the older big moment ({ kind, row, hold, beat }) is no
+// piece and is skipped, as is a plan without one (an older build)
+export const planBig = (pageFile) => {
+  if (!pageFile) return null;
+  for (const dir of [path.dirname(pageFile), path.dirname(path.dirname(pageFile))]) {
+    let p = null; try { p = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill', 'plan.json'), 'utf8')); } catch { continue; }
+    for (const b of [p && p.bigPiece, p && p.piece, p && p.big]) if (b && typeof b.id === 'string' && b.id && typeof b.how === 'string') return { id: b.id, row: b.row || '', how: b.how };
+    return null;
+  }
+  return null;
+};
 const UTILITY = /^(privacy( policy| notice)?|datenschutz(erkl(ä|ae)rung)?|terms( of (use|service|sale)| and conditions)?|agb|imprint|impressum|legal( notice)?|credits|cookies?( policy)?|docs?|documentation|changelog|api( reference)?|status|404|not found)$/i;
 
 export const studyMod = {
@@ -147,17 +238,22 @@ export const studyMod = {
   checks: [
     { id: 'picture-cover', sev: 'FAIL', what: 'a place, product, service or portfolio page under a picture for less than 45% of the first screen at 1440 (FAIL) or 35% of all screens (WARN); the studied pages: 100% and 81%' },
     { id: 'word-budget', sev: 'WARN', what: 'more words outside the nav and footer than the plan\'s budget plus 25% (about 40 a screen)' },
-    { id: 'scale-flat', sev: 'WARN', what: 'every section after the hero at one scale: the largest text of each within 1.5x of the others, and no full-bleed picture among them' },
+    { id: 'scene-flat', sev: 'FAIL', what: 'a page of five sections or more where fewer than three sections after the hero have one thing that owns the screen (a picture, film, canvas or product view over 60% of 1440 x 900 at some scroll position, or a page-wide line of type)' },
+    { id: 'boxed-flood', sev: 'WARN', what: 'more than half the sections after the hero are boxed panels or cards on a flat ground' },
+    { id: 'big-missing', sev: 'FAIL', what: 'the plan deals a big piece (plan.json big: { id, row, how }) and no [data-big="<id>"] covers half the 1440 x 900 screen at its largest moment' },
   ],
   fixes: {
     'picture-cover': 'let the plan\'s picture idea fill the hero and come back full bleed once or twice (references/picture-idea.md); a framed photo on a pale ground is not a picture moment. The drawn word of a dealt type idea counts as picture; a first screen that stays type-led without one waives the FAIL with its reason; a page that keeps the page-wide WARN says why in the report',
     'word-budget': 'cut sentences before sections until the page sits near the plan\'s words line; a picture says what a paragraph would. A page that keeps it says why in the report',
-    'scale-flat': 'build the plan\'s scale line: one page-wide word or full-bleed picture straight after a small text spread. A page that keeps one scale says why in the report',
+    'scene-flat': 'build the plan\'s scenes: let one thing own the screen in three sections after the hero or more (a full-bleed photograph or film, the product or object large, the app\'s screen at full size, one page-wide line of type), with the words few beside it; boxed panels only where the page is practical (a form, prices, questions, hours)',
+    'boxed-flood': 'keep panels and cards to the practical scenes (a form, prices, questions, hours): build the other sections as scenes, one picture or line of type owning each',
+    'big-missing': 'build the plan\'s big piece as its big line says, mark it data-big="<id>" and let it fill half the screen or more at its largest moment (in the hero, or pinned on its row); a page that leaves it out does not pass',
   },
   summary: [
     '  study      picture-cover (a place, product, service or portfolio page under a picture for less than 45% of the',
-    '             fold: FAIL; 35% of all screens: WARN; a dealt type idea\'s drawn word counts), word-budget (words over the plan\'s budget by more than 25%), scale-flat (every section',
-    '             after the hero at one scale), each WARN',
+    '             fold: FAIL; 35% of all screens: WARN; a dealt type idea\'s drawn word counts), word-budget (words over the plan\'s budget by more than 25%, WARN),',
+    '             scene-flat (fewer than three sections after the hero where one thing owns the screen: FAIL), boxed-flood (WARN),',
+    '             big-missing (the plan\'s big piece missing or under half the screen: FAIL)',
   ].join('\n'),
   flags: [],
   when: (ctx) => ctx.first,
@@ -186,16 +282,33 @@ export const studyMod = {
         const plan = planWords(ctx.pageFile);
         const b = plan || wordBudget(Wd.sections);
         if (Wd.words > b.warn) F.push({ check: 'word-budget', sev: 'WARN', id: 0, sel: '(the page)', text: '',
-          msg: `the page says ${Wd.words} words over ${Wd.screens} screens outside the nav and footer; ${plan ? 'the plan\'s budget is' : 'a page of ' + Wd.sections + ' sections has a budget of'} about ${b.target} over ${b.screens} screens (warned past ${b.warn}; the studied pages say about 290 over 7.5)`,
+          msg: `the page says ${Wd.words} words over ${Wd.screens} screens outside the nav, the footer${Wd.ui ? ` and its product windows (${Wd.ui} more there, the product's own, not counted)` : ''}; ${plan ? 'the plan\'s budget is' : 'a page of ' + Wd.sections + ' sections has a budget of'} about ${b.target} over ${b.screens} screens (warned past ${b.warn}; the studied pages say about 290 over 7.5)`,
           fix: studyMod.fixes['word-budget'] });
       }
-      const S = await ctx.safe('scale-flat', () => tab.eval('window.__st.scale()'));
-      if (S && S.length >= 3 && !S.some((s) => s.bleed)) {
-        const sizes = S.map((s) => s.max).filter(Boolean);
-        const hi = Math.max(...sizes), lo = Math.min(...sizes);
-        if (lo > 0 && hi / lo < 1.5) F.push({ check: 'scale-flat', sev: 'WARN', id: 0, sel: '(the page)', text: '',
-          msg: `the ${S.length} sections after the hero set their largest text from ${lo}px to ${hi}px (${(hi / lo).toFixed(2)}x; a hard change wants 1.5x or a full-bleed picture), so the page reads at one scale`,
-          fix: studyMod.fixes['scale-flat'] });
+      // scene-flat (v2.5.5): on a page of five sections or more, fewer than three sections after the hero where one thing
+      // owns the screen (60% of 1440 x 900 at some scroll position, or a page-wide line of type) FAILs; boxed-flood WARNs
+      // when more than half the sections after the hero are boxed panels or cards on a flat ground
+      const S = await ctx.safe('scene-flat', () => tab.eval('window.__st.scenes()', 180000));
+      if (S && S.sections >= 5) {
+        const dom = S.rows.filter((r) => r.dominant), boxed = S.rows.filter((r) => r.boxed);
+        const list = (rows) => rows.slice(0, 6).map((r) => `${r.sel} ${Math.round(Math.max(r.picture, r.type) * 100)}%`).join(', ');
+        if (dom.length < SCENES_MIN) F.push({ check: 'scene-flat', sev: 'FAIL', id: 0, sel: '(the page)', text: '',
+          msg: `${dom.length} of the ${S.rows.length} sections after the hero ${dom.length === 1 ? 'has' : 'have'} one thing that owns the screen (a picture, film, canvas or product view over 60% of 1440 x 900 at some scroll position, or a page-wide line of type)${dom.length ? ': ' + list(dom) : ''}; ${SCENES_MIN} at least on a page of five sections or more. The largest in the others: ${list(S.rows.filter((r) => !r.dominant))}`,
+          fix: studyMod.fixes['scene-flat'] });
+        if (boxed.length * 2 > S.rows.length) F.push({ check: 'boxed-flood', sev: 'WARN', id: 0, sel: boxed.map((r) => r.sel).slice(0, 4).join(', '), text: '',
+          msg: `${boxed.length} of the ${S.rows.length} sections after the hero are panels or cards on a flat ground (${boxed.slice(0, 5).map((r) => `${r.sel}: ${r.boxes} boxes`).join(', ')}); boxes belong to the practical scenes (a form, prices, questions, hours)`,
+          fix: studyMod.fixes['boxed-flood'] });
+      }
+      // big-missing (v2.5.5): the plan's big piece (plan.json big: { id, row, how }) is on the page, marked
+      // data-big="<id>", and covers half the 1440 x 900 screen or more at its largest moment (in flow or pinned)
+      const big = planBig(ctx.pageFile);
+      if (big) {
+        const B = await ctx.safe('big-missing', () => tab.eval('window.__st.bigCover(' + JSON.stringify(big.id) + ')', 180000));
+        if (B && (!B.found || B.cover < BIG_MIN)) F.push({ check: 'big-missing', sev: 'FAIL', id: 0, sel: B.found ? `[data-big="${big.id}"]` : '(the page)', text: '',
+          msg: B.found
+            ? `the big piece [data-big="${big.id}"] covers ${Math.round(B.cover * 100)}% of the 1440 x 900 screen at its largest; the plan's big piece (${big.how}) wants half the screen or more at its largest moment`
+            : `the plan deals the big piece ${big.id}${big.row ? ' on ' + big.row : ''} (${big.how}) and no element carries data-big="${big.id}"${B.marked && B.marked.length ? ` (the page marks ${B.marked.map((x) => `data-big="${x}"`).join(', ')})` : ''}`,
+          fix: studyMod.fixes['big-missing'] });
       }
     } finally { await tab.close(); }
     return F;

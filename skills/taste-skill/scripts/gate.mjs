@@ -59,7 +59,11 @@
   section's photographs (alt, data-subject) show none of it.
   scroll-many (WARN, lib/study-measure.mjs): an architecture that holds the screen or a pinned three piece beside another
   held stage. picture-cover (FAIL under 45% of the first screen on place, product, service and portfolio pages, WARN
-  over the page), word-budget, scale-flat (WARN) (study-checks.mjs in the checker's tab: the study's measures).
+  over the page), word-budget (WARN, a product window's words counted apart), scene-flat (FAIL), boxed-flood (WARN), big-missing
+  (FAIL, no waiver) (study-checks.mjs in the checker's tab: the study's measures). experience-missing (FAIL, no waiver,
+  lib/scene-checks.mjs): the dealt architecture's track is not on the page and no Swap line names a built one that is.
+  The composed licence (lib/composed.mjs): inside a [data-scene] (not practical), the section of [data-big] or [data-signature],
+  a [data-ar-track] or a [data-big-scene], the checks that read composition are not judged (found.licensed).
   big-beat, big-many (WARN, lib/story-motion.mjs): the plan's big moment names no beat of the story; the page holds more
   than one big moment (two scenes, a scene and a big kit section).
   WARNs print one line per check (its other places counted). assumed, price-to-fill and ask-outcome are notes for
@@ -1465,7 +1469,9 @@ else if (state.fp === FP && state.found && Array.isArray(state.found.crashed) &&
     hm.push(...await safely('book-match', () => heroMatchChecks(dot, b.heroSig, 'book'), []));
     const pp = await safely('photo-product', () => productChecks(html || renderedHtml, dot), []);
     const sig = await safely('signature', () => signatureChecks(html || renderedHtml, dot), []);
-    sig.push(...await safely('pattern', async () => (await import('./lib/pattern-check.mjs')).patternChecks(html || renderedHtml, dot), []));   // lib/pattern-check.mjs: pattern-missing
+    sig.push(...await safely('pattern', async () => (await import('./lib/pattern-check.mjs')).patternChecks(html || renderedHtml, dot), []));
+    // the dealt page architecture built (lib/scene-checks.mjs): experience-missing, no waiver
+    sig.push(...await safely('experience', async () => (await import('./lib/scene-checks.mjs')).experienceChecks((html || '') + ' ' + (renderedHtml || ''), dot, SKILL), []));   // lib/pattern-check.mjs: pattern-missing
     sig.push(...await safely('idea', async () => (await import('./lib/idea.mjs')).ideaGateChecks(dot, SKILL, html || renderedHtml), []));   // lib/idea.mjs: idea-missing, idea-generic (the words and what is built)
     const headingMessages = new Set(b.fails.filter(f => f.check === 'copy-headings').map(f => f.msg));
     const sourceFails = c.fails.filter(f => f.check !== 'copy-headings' || !headingMessages.has(f.msg));
