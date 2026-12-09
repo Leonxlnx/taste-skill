@@ -177,6 +177,10 @@ export function pictureCandidates(o = {}) {
     // deploys, flow only for data or sound that moves; r16 Fieldnote, a notes app, was dealt bars on no word; fix-33a)
     if (!hits.length && x.id !== 'mark' && x.id !== 'dots') continue;
     if (photoPage && x.id === 'mark') continue;                    // its shape is a drawn svg: never beside photographs (picture-mix)
+    // (a place, product or service page with photographs in hand or to find opens on its subject: a made ground, light and
+    // shadow or a plaster wall, is no hero idea there, it comes back as a section ground. fix-38 item 5; r18 Osteria: window
+    // light on grey, no food and no room in the first screen. Only when no photograph can open the page, noPhotoHero)
+    if (photoPage && SUBJECT_KINDS.has(page) && !o.noPhotoHero) continue;
     if (photoPage && x.family !== 'shader') { if (hits.length < 2) continue; }   // photographs win unless the brief names the material twice
     const weight = (x.family === 'shader' ? 1.4 : 1) + Math.min(3, hits.length) * 0.9 + (x.weight === 3 ? 0.4 : 0);
     const comps = x.compositions || ['full-bleed'];

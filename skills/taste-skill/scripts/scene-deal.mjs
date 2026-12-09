@@ -76,7 +76,7 @@ export function dealBig(o = {}) {
   const ar = o.architecture || {};
   const back = (o.returns || []).length ? ' and comes back full bleed on ' + o.returns.join(' and ') : '';
   const glazes = id === 'thrown-piece' ? glazesOf(brief) : null, form = pic.shape || 'bowl';
-  const how = {
+  let how = {
     'thrown-piece': 'the lump of clay rises into the ' + form + ' on the turning wheel, the glaze dip line climbs from the foot, then the glazes change (' + (glazes || []).map((g) => g.name).join(', ') + ') and the stage’s ground takes each glaze’s colour' + (ar.holds && !inHero ? ', as the pinned part of ' + ar.id : ''),
     'product-turn': 'turns with the scroll while its qualities pass beside it' + (ar.id === 'snap-chapters' ? ', a new side at each chapter' : ar.holds && !inHero ? ', as the pinned part of ' + ar.id : ''),
     'exploded-assembly': 'comes apart along its axis and back together with the scroll while its parts are named',
@@ -86,7 +86,21 @@ export function dealBig(o = {}) {
     'terrain-flyover': 'the camera rides the route while the places on it are named',
     wordmark: 'the letters rise out of a mask on load; one word of the offer returns at page width later',
   }[id];
-  return { id, row, how, why, role: BIG_ROLE[id], inHero, ...(glazes ? { form, glazes, beats: ['throw', 'dip', ...glazes.map((g) => 'glaze ' + g.name)] } : {}) };
+  // the screen in the hero never stands as a pale headline over a screenshot (fix-38 item 5; r17 and r18 Tracewell): one
+  // of four treatments, dealt by the seed, each on the dark or the brand ground (heroGround, read by sceneGrounds)
+  let heroGround = null;
+  if (id === 'screen' && inHero) {
+    const T = [
+      ['the screen edge to edge on the dark ground, the headline over its quiet top left, the window running past the right and bottom edges', '--p-inv-bg'],
+      ['the screen tilted back into depth (rotateX 12 to 18deg, its far edge smaller) on the dark ground, laid flat as the first scroll passes', '--p-inv-bg'],
+      ['the product’s own object as display type: its name or its one number at display size across the width, the screen rising under it to the fold', '--p-inv-bg'],
+      ...(o.brandOk ? [['the screen edge to edge on the brand ground (--p-accent, ink --p-accent-ink), the headline over its quiet part', '--p-accent']] : []),
+    ];
+    const pickT = T[Math.floor(rng((o.seed ?? 1) + ':screen-hero')() * T.length)];
+    how = how + '; in the hero: ' + pickT[0] + ', never a pale headline over a screenshot';
+    heroGround = pickT[1];
+  }
+  return { id, row, how, why, role: BIG_ROLE[id], inHero, ...(heroGround ? { heroGround } : {}), ...(glazes ?{ form, glazes, beats: ['throw', 'dip', ...glazes.map((g) => 'glaze ' + g.name)] } : {}) };
 }
 
 const MAKE = {
@@ -374,7 +388,12 @@ export function colourLines(idea, scenes = [], o = {}) {
    the tint under the display lines and every other split, the page everywhere else.
    o: turnRow, brand (the grounds line dealt a brand ground) */
 export function sceneGrounds(scenes = [], big = {}, o = {}) {
-  if (o.idea) return ideaGrounds(scenes, big, o);
+  // (a screen hero dealt on the dark or the brand ground: dealBig's heroGround; a dark palette is the dark ground already)
+  const heroOn = (g) => { if (big.heroGround && scenes.length && o.idea !== 'one-field' && (!o.dark || big.heroGround === '--p-accent')) g[0] = big.heroGround; return g; };
+  if (o.idea) return heroOn(ideaGrounds(scenes, big, o));
+  return sceneGroundsPlain(scenes, big, o);
+}
+function sceneGroundsPlain(scenes = [], big = {}, o = {}) {
   const n = scenes.length, SUBJECT = new Set(['bleed', 'object', 'screen']);
   const g = new Array(n).fill('--p-bg');
   const subject = scenes.map((s, i) => i).filter((i) => i > 0 && SUBJECT.has(scenes[i].role));
