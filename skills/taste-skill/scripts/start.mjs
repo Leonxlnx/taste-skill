@@ -1906,9 +1906,11 @@ if (cmd === 'deal') {
     return { id, ...G[id] };
   })();
   const typeEv = sd.typeEvents(scenes, { ...bigPiece, ...storyBack }, { brief: briefWords, name: clientName, page, turnRow: turn.row || '', signature: signatureRow, rows: sdRows });
+  // every screen a poster (fix-42 deal item 1): per scene row its screens and the poster of each (plan.json posters)
+  const posters = sd.dealPosters(scenes, { rows: sdRows, moments: typeEv.moments, heldRow: big?.row && (big.kind === 'architecture' || big.hold) ? big.row : '', beats: stageBeats || big?.hold || 0, big: bigPiece, patterns: library.sections, keep: [storyBack.second?.row, storyBack.callback?.row].filter(Boolean) });
   const plan = {
     architecture: architecture.pick.id,
-    ...(photoGrade ? { grade: photoGrade } : {}), typeEvents: typeEv,
+    ...(photoGrade ? { grade: photoGrade } : {}), typeEvents: typeEv, posters,
     scenes, moment: big,
     picture: { id: pictureDeal.pick.id, family: pictureDeal.pick.family, returns: pictureDeal.returns }, words: wordsDeal, scale: scaleDeal.id, wordmark: { face: wordmarkDeal.face, big: wordmarkDeal.big },
     rhythm, ...(signatureOwn ? { signature: signatureOwn } : {}),
@@ -1997,6 +1999,7 @@ if (cmd === 'deal') {
   line('wordmark', studyL.wordmark.split('<skill>').join(ref));
   sd.bigLines(bigPiece, { turnRow: turn.row || '', photoPage: photoOnPage, architecture: { id: architecture.pick.id, holds: !!architecture.held } }).forEach((l, i) => i ? console.log(pad + l.split('<skill>').join(ref)) : line('big', l.split('<skill>').join(ref)));
   sd.sceneLines(scenes, { display: type.display?.family, text: type.text?.family }).forEach((l, i) => i ? console.log(pad + l) : line('scenes', l));
+  sd.posterLines(posters, scenes, { stage: architecture.held && !big?.row ? { id: architecture.pick.id, beats: Math.max(2, Math.min(6, stageBeats || 4)) } : null }).forEach((l, i) => i ? console.log(pad + l) : line('posters', l));
   // a menu, shop or price list whose brief names no price (fix-39 deal item 4, as the orchestrator turned it: prices come
   // only from the brief, references/copy.md; r19 Osteria's menu was a pale grid of "€ –" cells): the price stays the
   // client's to fill and the scene is still finished, its names large and the to-fill price small after each name
