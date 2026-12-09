@@ -77,6 +77,12 @@ const DOTS_CUE = /\b(?:count|counts|counting|monitor|monitors|monitoring|metrics
 // a brief that says no screen: the one way a software page with its UI is dealt another picture than the screen
 const NO_SCREEN = /\b(?:no|without|never|not)\s+(?:show(?:ing)?\s+)?(?:the\s+|any\s+|a\s+)?(?:product\s+|app\s+)?(?:screenshots?|screens?|ui|interface|mock-?ups?|product shots?)\b/i;
 
+// the kinds whose page shows a subject (a place, a product, a service or its portfolio): never a hero without a picture
+const SUBJECT_KINDS = new Set(['place', 'product', 'service']);
+// a pure type brand: its letters or its words are what it sells, so the name or a word may be the whole first screen
+const TYPE_BRAND = /\b(?:type ?foundry|foundry|typefaces?|fonts?|lettering|letterpress|calligraph\w+|writer|author|poet|novelist|essayist|copywriter|copywriting|ghostwriter|translator|publisher|publishing house|small press|literary|newsletter|zine)\b/i;
+export const typeBrand = (brief) => TYPE_BRAND.test(String(brief || ''));
+
 /* the product's own screen is the picture (references/picture-idea.md, fix-33a): software, and tech that is no physical
    device, with the product UI in hand (--has ui, a software page's default) or a hero row that shows a product view
    (o.mappedView, start.mjs), unless the brief says no screen. r16 Fieldnote: a notes app dealt bars behind a word, its
@@ -178,9 +184,14 @@ export function pictureCandidates(o = {}) {
   // type: the drawn wordmark or a page-wide word, for a type-led hero (a hero with a picture slot keeps a picture)
   // (typeW: a lower weight with photographs in hand was tried and dropped: the share cap, capShares, spreads the weight
   // back over a pool of four, and the restaurant pool then gave the photograph 15 of 40; fix-32a)
+  // (a place, product, service or portfolio shows its subject: no type idea opens it, with photographs in hand or
+  // stand-ins to find; the wordmark then sits over or beside the picture (the plan's wordmark line). A pure type brand
+  // (a type foundry, a writer, a press) keeps the type ideas, and so does a page no photograph can open. r16 Kalkwand,
+  // a bouldering hall whose brief says "see the walls", was dealt the name alone on a title page; fix-33a item 7)
   const serious = SERIOUS.test(brief), typeW = 1;
-  if (!o.slotHero) out.push({ id: 'type wordmark', family: 'type', weight: typeW * (['service', 'place', 'product'].includes(page) ? 1.6 : page === 'gaming' ? 1 : 1.2), why: 'the client\'s name, drawn, at page width: one graphic thing no font gives' });
-  if (!o.slotHero && !serious && ['place', 'product', 'service'].includes(page)) out.push({ id: 'type page-word', family: 'type', weight: typeW, why: 'one word of the offer across the whole width, the picture of a type-led page' });
+  const typeOk = !SUBJECT_KINDS.has(page) || typeBrand(brief) || !!o.noPhotoHero;
+  if (typeOk && !o.slotHero) out.push({ id: 'type wordmark', family: 'type', weight: typeW * (['service', 'place', 'product'].includes(page) ? 1.6 : page === 'gaming' ? 1 : 1.2), why: 'the client\'s name, drawn, at page width: one graphic thing no font gives' });
+  if (typeOk && !o.slotHero && !serious && ['place', 'product', 'service'].includes(page)) out.push({ id: 'type page-word', family: 'type', weight: typeW, why: 'one word of the offer across the whole width, the picture of a type-led page' });
   // screen: the product's own UI at full bleed (dealt first where screenFirst holds: dealPicture)
   if (['software', 'tech'].includes(page) && (ui || page === 'software' || o.mappedView)) out.push({ id: 'screen', family: 'screen', weight: ui ? 2.4 : 1.6, why: screenFirst(o) ? 'the product\'s own screen at full bleed (the grounds kit\'s screen): a ' + page + ' page with its product UI shows that UI first' : 'the product\'s own screen at full bleed (the grounds kit\'s screen) is the software page\'s picture' });
   // gaming: the game's own drawn world stays the illustrate subskill's (supplied art first)
