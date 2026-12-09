@@ -80,10 +80,12 @@ palette role (`surface`, `inverse`, `brand`), a tone the palette defines as `--<
 surface (`limewash` paints its flat base). A name the page does not define keeps the page's own
 ground, so check the colour on screen. The script mixes the page's
 `--ground` between neighbours, from 30% of a screen before a border to 15% after it, so the
-colour turns where the story turns. Three or four grounds a page. A scene with
-`data-tone="dark|light"` keeps that ink; a scene without one follows the live ground, so words
-never stand in the wrong ink while the colour changes. A panel that must keep its own ground
-(`.sc-over`, or `data-own-ground`) paints it itself.
+colour turns where the story turns. Three or four grounds a page. A scene without `data-tone`
+follows the live ground: the ink changes where the ground reads equally with both inks, so a
+light-to-dark mix bottoms out near 4:1 for a few percent of a screen and every settled ground
+reads in full. A scene with `data-tone="dark|light"` keeps that ink and so keeps its own ground
+(a cut at its edges). A panel that must keep its own ground (`.sc-over`, or `data-own-ground`)
+paints it itself. The gate reads the ink on settled grounds and the mix itself (`ground-mix`).
 
 ## Phones, reduced motion, no script
 

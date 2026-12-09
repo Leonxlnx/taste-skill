@@ -18,7 +18,10 @@
                                 --token, a palette role or tone by name: surface, inverse, brand, sage for --sage;
                                 a grounds-kit surface name takes its flat base; an unknown name the page's own
                                 ground) from 30% of a screen before a border to 15% after it;
-                                html[data-ground-tone="dark|light"] says which ink reads on it
+                                html[data-ground-tone="dark|light"] says which ink reads on it: it changes where
+                                the ground's contrast with both inks is equal; html[data-ground-mix] is set while two
+                                grounds mix. A scene with a fixed data-tone and a data-ground keeps its own ground
+                                (a cut, scene.css): its ink cannot follow a mixing ground
      --pin, --sc-h, --sc-g      sizes and colours read from the markup for scene.css
 
    Off scn-on (a phone, touch, reduced motion) every --p and --dy is removed: scene.css's default --p: 1 gives the
@@ -118,6 +121,27 @@
   for (const s of stops) s.el.style.setProperty('--sc-g', 'rgb(' + s.rgb.join(' ') + ')');
   if (stops.length) d.classList.add('scn-ground');
 
+  // the two inks and where the ink changes: at the ground whose contrast with the dark ink equals its contrast with
+  // the light ink (WCAG relative luminance), so the words never sit on the wrong side of the middle. A hand-over
+  // between a light and a dark ground still passes a stretch where neither ink reaches 7:1; it lasts a few percent of
+  // a screen and its worst point is the same for both inks (about 3.9:1 for near-black and near-white inks).
+  const lin = (c) => { c /= 255; return c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); };
+  const relLum = (rgb) => .2126 * lin(rgb[0]) + .7152 * lin(rgb[1]) + .0722 * lin(rgb[2]);
+  const ratio = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+  const inkOf = (name, fall) => { const v = tok(d, name); const hex = /^#([0-9a-f]{6})$/i.exec(v); return hex ? [0, 2, 4].map((n) => parseInt(hex[1].slice(n, n + 2), 16)) : (toRgb(v || fall, d) || toRgb(fall, d)); };
+  const inkDark = inkOf('--sc-on-light', '#141414'), inkLight = inkOf('--sc-on-dark', '#f5f2ea');
+  const lDark = relLum(inkDark), lLight = relLum(inkLight);
+  const lMid = Math.sqrt((lDark + .05) * (lLight + .05)) - .05;
+  const toneOf = (rgb, was) => { const l = relLum(rgb), h = .01; return l < lMid - (was === 'dark' ? -h : h) ? 'dark' : 'light'; };
+  const mixAt = (a, b, e) => a.map((c, i) => c + (b[i] - c) * e);
+  // every hand-over between two neighbouring grounds, with the worst contrast its live ink reaches on the way
+  // (the gate reads this: ground-mix)
+  const handovers = () => stops.slice(1).map((s, j) => {
+    const a = stops[j].rgb, b = s.rgb; let worst = 99, at = 0;
+    for (let i = 0; i <= 100; i++) { const g = mixAt(a, b, i / 100), l = relLum(g), k = ratio(l, toneOf(g) === 'dark' ? lLight : lDark); if (k < worst) { worst = k; at = i / 100; } }
+    return { from: stops[j].el.id || stops[j].el.getAttribute('data-scene') || stops[j].el.tagName.toLowerCase(), to: s.el.id || s.el.getAttribute('data-scene') || s.el.tagName.toLowerCase(), worst: Math.round(worst * 100) / 100, at };
+  });
+
   /* ---- the frame: reads, then writes ---- */
   let on = false, raf = 0, last = 0, lastY = -1, lastGround = '', lastTone = '';
   const set = (el, k, v) => el.style.setProperty(k, v);
@@ -188,19 +212,22 @@
     // the ground: each scene holds its colour; near a border it mixes with the next one (smoothstep), measured
     // against the middle of the screen
     if (stops.length) {
-      const mid = vh / 2; let rgb = stops[0].rgb;
+      const mid = vh / 2; let rgb = stops[0].rgb, mixing = false;
       for (let j = 1; j < stops.length; j++) {
         const t = clamp((mid - (edges[j] - vh * MIX_BEFORE)) / (vh * (MIX_BEFORE + MIX_AFTER)));
         if (t <= 0) continue;
         const e = t * t * (3 - 2 * t), n = stops[j].rgb;
-        rgb = rgb.map((c, i) => c + (n[i] - c) * e);
+        if (e < .995 && n.some((c, i) => Math.abs(c - stops[j - 1].rgb[i]) > 2)) mixing = true;
+        rgb = mixAt(rgb, n, e);
       }
       rgb = rgb.map(Math.round);
       const g = 'rgb(' + rgb.join(' ') + ')';
       if (g !== lastGround) { lastGround = g; set(d, '--ground', g); }
-      const lum = (.2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2]) / 255;
-      const tone = lum < (lastTone === 'dark' ? .46 : .4) ? 'dark' : 'light';
+      const tone = toneOf(rgb, lastTone);
       if (tone !== lastTone) { lastTone = tone; d.setAttribute('data-ground-tone', tone); }
+      // while two grounds are mixing the words stand on neither one: html[data-ground-mix] says so (the gate reads the
+      // ink's contrast on settled grounds, and the hand-over itself through ground-mix)
+      d.toggleAttribute('data-ground-mix', mixing);
     }
     if (moving) ask();
   }
@@ -250,5 +277,5 @@
   addEventListener('resize', measure);
   addEventListener('load', measure);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-  window.tasteScene = { refresh: measure, get on() { return on; } };
+  window.tasteScene = { refresh: measure, get on() { return on; }, handovers };
 })();

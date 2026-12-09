@@ -6876,6 +6876,9 @@ function lib(itemContext) {
     run('fakes', () => collectFakes(view, out, vw, vh));
     run('centre', () => checkCentre(view, first, out, vw));
     run('ink', () => inkCands(full, out, vw, vh));
+    // ground-mix: a hand-over between two scene grounds (assets/scene/scene.js) whose live ink drops under 3:1 on the
+    // way (the ink changes where both inks read equally; with a weak ink pair the middle reads at neither)
+    run('ground-mix', () => { if (stop === 0 && window.tasteScene && typeof window.tasteScene.handovers === 'function') for (const h of window.tasteScene.handovers()) if (h.worst < 3) add(out, 'ground-mix', 'FAIL', document.getElementById(h.to) || document.querySelector('[data-ground]'), `the ground hand-over from ${h.from} to ${h.to} passes a ground where the live ink reads ${h.worst}:1 at ${Math.round(h.at * 100)}% of the mix (needs 3:1): the two inks (--sc-on-light, --sc-on-dark) are too close to each other`, []); });
     run('visuals', () => { out.visuals = visualCands(view, vw, vh); });
     run('fades', () => { out.fades = fadeCands(view, vw, vh); });
     return out;
@@ -8344,6 +8347,9 @@ function lib(itemContext) {
       if (!ls.length) continue;
       // words of the kit's big scene caught mid-fade (the scene's own scroll motion) are read at a later stop, at rest
       if (inKitScene(el) && effOpacity(el) < 0.98) continue;
+      // words on the live ground while two scene grounds mix (html[data-ground-mix], scene.js): read at a later stop, on
+      // a settled ground; the hand-over itself is ground-mix's (the worst point of the mix at 3:1)
+      if (document.documentElement.hasAttribute('data-ground-mix') && el.closest('section[data-scene]:not([data-tone], [data-own-ground], .ground-inverse, .ground-brand, .sc-over)')) continue;
       ink.seen.add(el);
       let bg = null;
       for (const L of ls) { const u = under((L.left + L.right) / 2, (L.top + L.bottom) / 2, el); if (u.kind !== 'solid') { bg = null; break; } if (!bg) bg = u.col; }
@@ -9755,6 +9761,7 @@ const FIX = {
   'empty-band': 'close the strip where it starts: the section above ends on its content (a split column that ends short: stretch it or move content into it) and both keep the kit padding (no padding, height or min-height of their own); never take a picture out to shorten it, which no-visual and half-empty then FAIL',
   nav: 'make the nav one bar from the content\'s left edge to its right edge, with every link and action inside it',
   'nav-covers': 'make the fixed nav one opaque band across the whole screen, or let it scroll away with the page',
+  'ground-mix': 'set --sc-on-light near black and --sc-on-dark near white (the scene layer's two inks), or give one of the two scenes a fixed data-tone (it then keeps its own ground, a cut)',
   'nav-family': 'keep one nav on every screen: the same bar, fill, links and type',
   'nav-labels': 'give each link a destination its label predicts',
   'link-styles': 'give text links one look wherever they sit: one underline, one weight',
@@ -10696,7 +10703,7 @@ function groupSame(F) {
   }
   for (const g of firsts.values()) if (g.more.length) g.f.msg += ` (and ${g.more.length} more like it: ${g.more.slice(0, 4).map((x) => (x.text ? `"${x.text.slice(0, 24)}"` : x.sel.split(' > ').pop())).join(', ')}${g.more.length > 4 ? ', ...' : ''})`;
 }
-const ORDER = ['assets', 'builder-words', 'footer-thin', 'heading-pair', 'shader-lint', 'gl-fallback', 'empty-visual', 'hero-fill', 'flush', 'placeholder', 'sample-label', 'caption', 'credit-wall', 'nav', 'nav-covers', 'spill', 'off-viewport', 'fold-card', 'hover-spill', 'overlap-text', 'row-gap', 'cut-text', 'fold-cut', 'marquee', 'scroll-linked', 'scroll-reveal', 'pinned', 'loop-pause', 'reduced-motion', 'webgl', 'no-visual', 'text-only', 'card-visual', 'hidden-visual', 'card-family', 'card-layout', 'nesting', 'effect-repeat', 'ui-fit', 'ui-centre', 'dark-ground', 'button-styles', 'button-shape', 'same-action', 'button-picture', 'cta', 'pricing-tiers', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'heading-scale', 'stagger', 'top-stagger', 'off-grid', 'col-edge', 'right-edge', 'centre-axis', 'tilt', 'contrast', 'text-contrast', 'body-size', 'busy-ground', 'section-gaps', 'proximity', 'hole', 'links', 'forms', 'photo-upscale', 'photo-stretch', 'photo-tall', 'photo-crop', 'photo-sharp', 'photo-set', 'photo-credit', 'nav-family', 'nav-labels', 'link-styles', 'heading-align', 'label-centre', 'fake-button', 'stranded-action', 'orphan', 'unit-break', 'tab-wrap', 'effects-fit', 'fade-cut', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'button-contrast', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object', 'font-load'];
+const ORDER = ['assets', 'builder-words', 'footer-thin', 'heading-pair', 'shader-lint', 'gl-fallback', 'empty-visual', 'hero-fill', 'flush', 'placeholder', 'sample-label', 'caption', 'credit-wall', 'nav', 'nav-covers', 'spill', 'off-viewport', 'fold-card', 'hover-spill', 'overlap-text', 'row-gap', 'cut-text', 'fold-cut', 'marquee', 'scroll-linked', 'scroll-reveal', 'pinned', 'loop-pause', 'reduced-motion', 'webgl', 'no-visual', 'text-only', 'card-visual', 'hidden-visual', 'card-family', 'card-layout', 'nesting', 'effect-repeat', 'ui-fit', 'ui-centre', 'dark-ground', 'button-styles', 'button-shape', 'same-action', 'button-picture', 'cta', 'pricing-tiers', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'heading-scale', 'stagger', 'top-stagger', 'off-grid', 'col-edge', 'right-edge', 'centre-axis', 'tilt', 'contrast', 'text-contrast', 'ground-mix', 'body-size', 'busy-ground', 'section-gaps', 'proximity', 'hole', 'links', 'forms', 'photo-upscale', 'photo-stretch', 'photo-tall', 'photo-crop', 'photo-sharp', 'photo-set', 'photo-credit', 'nav-family', 'nav-labels', 'link-styles', 'heading-align', 'label-centre', 'fake-button', 'stranded-action', 'orphan', 'unit-break', 'tab-wrap', 'effects-fit', 'fade-cut', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'button-contrast', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object', 'font-load'];
 ORDER.push('half-empty','view-thin','picture-sparse','headline-narrow','accent-wide','arrow-links','rule-heavy');
 ORDER.push('flat-drawing','no-shadow','one-weight','small-in-frame','opaque-borders','no-scale-contrast','use-unstyled');
 ORDER.splice(ORDER.indexOf('reduced-motion') + 1, 0, 'hidden-content');
