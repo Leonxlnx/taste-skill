@@ -7,7 +7,9 @@ Use the kit's fonts, palette, spacing, radius and button families throughout. Us
 - `*{box-sizing:border-box}`, `html,body{margin:0}` and `<meta name="viewport" content="width=device-width,
   initial-scale=1, viewport-fit=cover">` (without the reset the hero ends at 908 and `.wrap` at x 88).
 - Spacing scale 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 (`--s-1` to `--s-10`) for every margin, gap
-  and padding you write. Heading to content 56px (40 on a phone); cards 24px apart (16).
+  and padding you write. One rhythm inside a section: heading to lead `--head-lead` (20px, 16 on a phone), lead to
+  content `--head-gap` (56px, 48 on a phone), running text at most `--measure` (64ch); cards 24px apart (20). A kit
+  section and your own sections take these tokens and the section air below, never numbers of their own.
 - Let each section grow with its content. Keep cards aligned within a row.
 - The skip link is the first child of the header's `.wrap`, as `starter.html` has it:
   `<a class="skip-link" href="#top">Skip to content</a>` (`main id="top"`), in the page's language.
@@ -24,15 +26,18 @@ On `:root`, used everywhere (desktop / under 640px):
 | Token | Value | Use |
 |---|---|---|
 | `--nav` | 72 / 56 | the fixed header |
-| `--air-side` | 128 / 104 tablet / 80 phone | `--padt` and `--padb` of every section, after the hero too (open 160, compact 112 at 1440) |
-| `--air-same` | 256 / 208 tablet / 160 phone | total gap on one ground: never shortened |
-| `--air-thin` | 112 / 96 tablet / 80 phone | padding per side of `.section--thin` |
-| `--gut` | 80 / 24 | the `.wrap`'s side margin: 1280 wide at 1440 |
+| `--air-side` | 144 / 112 tablet / 88 phone | `--padt` and `--padb` of every section, after the hero too (open 173, compact 130 at 1440) |
+| `--air-same` | 288 / 224 tablet / 176 phone | total gap on one ground: never shortened |
+| `--air-thin` | 72 / 56 tablet / 48 phone | padding per side of `.section--thin` |
+| `--head-lead` | 20 / 16 | heading to its lead (`.section-head` gap, an h2 followed by a p) |
+| `--head-gap` | 56 / 48 | the heading block (heading and lead) to the content |
+| `--measure` | 64ch | the longest line of running text (`.measure`, a section head's lead, FAQ answers) |
+| `--container` | 1240 | the content column; `--gut` (80 / 48 tablet / 24 phone) is its least side margin: x 100 to 1340 at 1440 |
 | `--hgap` | 48 / 40 (place 40 / 24) | the local hero gap, subject to `--hero-clearance` (122 / 74px) for the opening copy |
 | `--hpadb` | 64 / 24 | the hero's bottom padding (plus `--bar`) |
 | `--bar` | 0, or `calc(64px + env(safe-area-inset-bottom))` with `nav.actionbar` under 640 | added to the footer's bottom padding (the hero's only without script: the bar is never on the first screen), so the page's end clears it; content is never cut to hide behind the bar |
 
-These air values are at regular density. The PLAN sets `data-density` on `html`. The kit scales the three distances by 1.15, 1 or 0.85. A closing footer ends with 64px plus `--bar`.
+These air values are at regular density. The PLAN sets `data-density` on `html`. The kit scales the three distances by 1.2 (open), 1 or 0.9 (compact); a phone keeps 1. A closing footer ends with 64px plus `--bar`.
 
 `.grid` has twelve columns and a 24px gap (12px on a phone). Section and header edges share `.wrap`.
 

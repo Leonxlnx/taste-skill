@@ -5,27 +5,30 @@
   Do not add a second grid, spacing scale, type scale, radius scale, button or card style.
 */
 
-/* Section air in CSS pixels (the contract: 128 top and bottom at 1440, compact 112, open 160, 80 at 390). Two
-   sections on one ground share their air: the incoming one pads to --same-distance (256, twice the padding) from the
-   last line above. */
+/* One vertical rhythm (clean-1 item 2: calm, generous spacing as one system). Section air in CSS pixels: 144 top and
+   bottom at 1440 (compact 130, open 173), 112 on a tablet, 88 on a phone. Inside a section: the heading, then its lead
+   --head-lead under it (20, 16 on a phone), then the content --head-gap under the lead (56, 48 on a phone); text runs at
+   most --measure (64ch) wide in a content column of at most --container (1240). Sections use these tokens, never their
+   own numbers. Two sections on one ground share their air: the incoming one pads to --same-distance (twice the
+   padding) from the last line above. */
 :root {
   --density: 1;
-  --air-side: 128px;
-  --same-distance: 256px;
-  --thin-side: 64px;
+  --air-side: 144px;
+  --same-distance: 288px;
+  --thin-side: 72px;
   --padt: calc(var(--air-side) * var(--density));
   --padb: calc(var(--air-side) * var(--density));
   --air-same: calc(var(--same-distance) * var(--density));
   --air-thin: calc(var(--thin-side) * var(--density));
 }
 @media (640px <= width < 1024px) {
-  :root { --air-side: 104px; --same-distance: 208px; --thin-side: 56px; }
+  :root { --air-side: 112px; --same-distance: 224px; --thin-side: 56px; }
 }
 @media (width < 640px) {
-  :root { --air-side: 80px; --same-distance: 160px; --thin-side: 48px; }
+  :root { --air-side: 88px; --same-distance: 176px; --thin-side: 48px; }
 }
-html[data-density="compact"] { --density: .875; }
-html[data-density="open"] { --density: 1.25; }
+html[data-density="compact"] { --density: .9; }
+html[data-density="open"] { --density: 1.2; }
 @media (width < 640px) { html[data-density] { --density: 1; } }
 
 /* ---------------------------------------------------------------- tokens */
@@ -66,8 +69,9 @@ html[data-density="open"] { --density: 1.25; }
   --hpadb: 64px;
   --bar: 0px;
   /* grid: one .wrap (alias .container) for the header, every section and the footer, the same
-     --gut on both sides: 1280 wide at x 80-1360 at 1440, 342 at x 24-366 at 390 */
-  --container: 1280px;
+     --gut on both sides: 1240 wide at x 100-1340 at 1440 (the gutter grows past 80 where the screen is wider than
+     the column), 342 at x 24-366 at 390 */
+  --container: 1240px;
   --near: 8px;
   --gut: 80px;
   --pad: var(--gut);
@@ -79,7 +83,9 @@ html[data-density="open"] { --density: 1.25; }
   --section: 40px;      /* only a .section outside main (the kit's demo pages); every main > section and
                            footer.closing take --padt and --padb */
   --section-band: 56px; /* the same for an older footer outside footer.closing */
-  --head-gap: 56px;     /* the one heading-to-content gap, 40 on a phone (layout.css reads it as --ly-head-gap) */
+  --head-lead: 20px;    /* heading to its lead, 16 on a phone */
+  --head-gap: 56px;     /* the one heading-block-to-content gap (lead to content), 48 on a phone (layout.css reads it as --ly-head-gap) */
+  --measure: 64ch;      /* the longest line of running text */
   --card-pad: 24px;     /* card padding (cards.css sets its own for cards with a panel), 20 on a phone */
   --card-gap: 24px;     /* gap between cards, 20 on a phone */
 
@@ -130,7 +136,7 @@ html[data-radius] .panel { --p-r: var(--r-md); }
 
 /* Phone header, content gutters and heading gap. */
 @media (max-width: 639px) {
-  :root { --nav: 56px; --hero-clearance: 74px; --hgap: 40px; --hpadb: 24px; --gut: 24px; --gutter: 12px; --card-gap: 20px; --card-pad: 20px; --head-gap: 40px; }
+  :root { --nav: 56px; --hero-clearance: 74px; --hgap: 40px; --hpadb: 24px; --gut: 24px; --gutter: 12px; --card-gap: 20px; --card-pad: 20px; --head-lead: 16px; --head-gap: 48px; }
 }
 @media (min-width: 640px) {
   :root { --gut: 48px; --section: 48px; --section-band: 72px; --card-pad: 24px; }
@@ -259,7 +265,7 @@ p { text-wrap: pretty; }
            line-height: 1; letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
 .muted { color: var(--muted); }
 .mono  { font-family: var(--font-mono); }
-.measure { max-width: 62ch; }
+.measure { max-width: var(--measure); }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
 ::selection { background: color-mix(in oklab, var(--accent) 30%, transparent); }
 
@@ -312,7 +318,7 @@ main > :is(section, .section):not(:where(.own, [data-own])) > :is(.wrap, .contai
    column): the head's own spacing, 16px under the h2 and between its lines, then --head-gap before the
    content (in testing the h2, its lead and the list under them touched). At the weight of one or two
    tags, so a moment's or a card's own class still sets its own margins. */
-:where(main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap, main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap > :not(.section-head, .section-head--split, .section-head--row, .card, .tile, [data-moment])) > :where(h2, p) + :is(p, h2) { margin-top: var(--s-4); }
+:where(main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap, main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap > :not(.section-head, .section-head--split, .section-head--row, .card, .tile, [data-moment])) > :where(h2, p) + :is(p, h2) { margin-top: var(--head-lead); }
 :where(main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap, main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap > :not(.section-head, .section-head--split, .section-head--row, .card, .tile, [data-moment])) > h2 + :where(:not(p, h2, h3, br)) { margin-top: var(--head-gap); }
 :where(main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap, main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap > :not(.section-head, .section-head--split, .section-head--row, .card, .tile, [data-moment])) > h2 + p + :where(:not(p, h2, h3, address, br)) { margin-top: var(--head-gap); }
 /* a layer: the photograph or ground of a whole section, under its words, edge to edge */
@@ -573,7 +579,7 @@ main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.h
 }
 
 /* ---------------------------------------------------------------- section heading */
-.section-head { max-width: 760px; margin-bottom: var(--head-gap); display: grid; gap: var(--s-4); }
+.section-head { max-width: 760px; margin-bottom: var(--head-gap); display: grid; gap: var(--head-lead); }
 /* The dealer may centre proof and closing heads. Other sections keep their left edge. */
 .section-head--center { text-align: center; justify-items: center; margin-inline: auto; }
 .section-head--split.section-head--center { display: grid; justify-content: center; justify-items: center; }
@@ -581,10 +587,10 @@ main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.h
 .section-head--center :is(h2, p) { margin-inline: auto; }
 /* a head row: the h2 (and its line) left, one link or the section's button at the right line */
 .section-head--split { max-width: none; display: flex; align-items: end; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; }
-.section-head--split > div { display: grid; gap: var(--s-4); max-width: 760px; }
-.section-head p { color: var(--ink); font-size: var(--t-lead); line-height: 1.5; max-width: 60ch; }
+.section-head--split > div { display: grid; gap: var(--head-lead); max-width: 760px; }
+.section-head p { color: var(--ink); font-size: var(--t-lead); line-height: 1.5; max-width: var(--measure); }
 .section-head--row { max-width: none; display: flex; align-items: end; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; }
-.section-head--row > div { display: grid; gap: var(--s-4); max-width: 760px; }
+.section-head--row > div { display: grid; gap: var(--head-lead); max-width: 760px; }
 /* the hero row (hero-product, hero-cycle): the h1 and its line left, the buttons right, across 1280 */
 .section--hero .section-head--row { max-width: none; }
 
@@ -1119,7 +1125,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .faq summary { pointer-events: none; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq details::details-content { content-visibility: visible; }
-.faq :is(.faq__item, details) p { color: var(--ink); max-width: 64ch; }
+.faq :is(.faq__item, details) p { color: var(--ink); max-width: var(--measure); }
 @media (max-width: 639px) { .faq > :is(.faq__item, details) { padding: var(--s-4) 0; } }
 /* .faq--fold: a long FAQ (ten questions or more, from a brief with many questions): the questions closed, each
    answer opening on a click at once (nothing animates its height), a chevron at the row's right; the section
@@ -1675,7 +1681,7 @@ html.has-chapter-bar main section[id] { scroll-margin-top: calc(var(--nav) + var
 /* end-notes: a superscript mark on a sourced figure links to its note above the footer; the note links back */
 .note-mark { font-size: .7em; line-height: 0; vertical-align: super; }
 .note-mark a { display: inline-block; min-width: 1.6em; padding: 0 .15em; color: var(--action); text-decoration: none; font-variant-numeric: tabular-nums; }
-.end-notes { margin: 0; padding: 0; list-style: none; counter-reset: note; max-width: 62ch; }
+.end-notes { margin: 0; padding: 0; list-style: none; counter-reset: note; max-width: var(--measure); }
 .end-notes li { counter-increment: note; display: grid; grid-template-columns: 2em 1fr; gap: var(--s-2); padding-block: var(--s-2);
   font-size: var(--t-small); line-height: 1.5; color: var(--ink); }
 .end-notes li::before { content: counter(note); color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -1688,7 +1694,7 @@ html.has-chapter-bar main section[id] { scroll-margin-top: calc(var(--nav) + var
 .record::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--action); }
 .record--quiet { background: none; }
 /* an own section's lead sits close under its h2 (2.5.4 story proof: a builder's own section left it touching) */
-main > section.own > .wrap > h2 + .t-lead { margin-top: var(--s-4); }
+main > section.own > .wrap > h2 + .t-lead { margin-top: var(--head-lead); }
 
 /* Keep the condition of the offer within one space of its action. */
 .terms, .hero .terms, .form .terms { font-size: max(16px, var(--t-body)); line-height: 1.5; color: var(--ink); margin-block: var(--s-2) 0; }

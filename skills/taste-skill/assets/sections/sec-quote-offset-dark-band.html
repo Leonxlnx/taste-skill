@@ -12,7 +12,6 @@
 /* sec-quote-offset-dark-band: a short dark band with one client's words set large from a third of the width, the
    opening mark hanging in the margin, the name under it, and a picture of the work in the last third (a quote section
    needs a visual: a photograph of the work, else the client's logo; a split keeps its words on the left). The quote rises line by line (data-reveal="lines"). It can come back between projects through the page. */
-main > section[data-pattern="sec-quote-offset-dark-band"] { padding-block: 112px 128px; }
 [data-pattern="sec-quote-offset-dark-band"] {
   & .qb { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
   & .qb figure { grid-column: 9 / -1; aspect-ratio: 4 / 3; min-height: 0; border-radius: var(--r-sm); overflow: clip; position: relative; }
@@ -24,7 +23,6 @@ main > section[data-pattern="sec-quote-offset-dark-band"] { padding-block: 112px
 }
 @media (max-width: 1023px) { [data-pattern="sec-quote-offset-dark-band"] { & .qb figure { grid-column: 8 / -1; } & blockquote { grid-column: 1 / span 6; } } }
 @media (max-width: 639px) {
-  main > section[data-pattern="sec-quote-offset-dark-band"] { padding-block: 80px; }
   [data-pattern="sec-quote-offset-dark-band"] { & .qb { grid-template-columns: 1fr; gap: var(--head-gap); } & :is(.qb figure, blockquote) { grid-column: 1; } & blockquote p::before { position: static; margin-right: .08em; } }
 }
 </style>

@@ -1,5 +1,6 @@
 /* taste-skill scene.css - the scene layer (references/scene.md). Load it after system.css and the kit's sheets.
 
+   (clean-1 item 2: the scenes' vertical air is the system's one rhythm, --padt and --padb, never numbers of their own.)
    A section that carries data-scene="<role>" is a composed screen and leaves the section module: no section padding,
    no .wrap, no 56px h2. Roles: bleed, display, object, screen, split, quiet, practical (practical keeps the module on
    the scene's ground and ink: no white panel on a cream or coloured page).
@@ -115,7 +116,7 @@ section[data-scene="practical"] :is(input, textarea)::placeholder { color: var(-
 .sc-media { position: relative; margin: 0; overflow: clip; }
 .sc-media > :is(img, video, canvas), .sc-media > picture > img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--focus, 50% 50%); }
 .sc-media > picture { display: block; width: 100%; height: 100%; }
-.sc-words { position: relative; z-index: 2; display: grid; gap: clamp(14px, 1.6vw, 26px); justify-items: start; align-content: start; min-width: 0; }
+.sc-words { position: relative; z-index: 2; display: grid; gap: var(--head-lead, 20px); justify-items: start; align-content: start; min-width: 0; }
 /* the words keep their own width; a block of content in them (a grid, a list, a table, a form, a row) takes the whole width */
 .sc-words > :is(div, ul, ol, dl, table, form, section, article, nav, .grid, .wrap) { justify-self: stretch; min-width: 0; }
 .sc-note { position: absolute; z-index: 2; left: var(--x, auto); top: var(--y, auto); right: var(--x-end, auto); bottom: var(--y-end, auto); max-width: 15em; font-size: clamp(15px, 1.15vw, 20px); line-height: 1.4; margin: 0; }
@@ -143,28 +144,28 @@ section[data-scene="bleed"] .sc-words--top { align-self: start; }
 section[data-scene="bleed"] .sc-words--end { justify-self: end; justify-items: end; text-align: end; }
 
 /* ------------------------------------------------------------ display: one line of type is the picture */
-section[data-scene="display"] { padding-block: clamp(72px, 15vh, 190px); overflow: clip; display: grid; gap: clamp(24px, 5vh, 64px); }
+section[data-scene="display"] { padding-block: var(--padt, 144px) var(--padb, 144px); overflow: clip; display: grid; gap: clamp(24px, 5vh, 64px); }
 section[data-scene="display"] > .sc-stage { display: grid; align-content: center; gap: clamp(24px, 5vh, 64px); }
 section[data-scene="display"] :is(.sc-words, .h-display:not(.sc-travel)) { padding-inline: var(--sc-gut); }
 html.scn-on section[data-scene="display"][data-scrub="pin"] { padding-block: 0; }
 
 /* ------------------------------------------------------------ object: the thing large and alone, small notes beside it */
-section[data-scene="object"] { min-height: var(--sc-vh); overflow: clip; display: grid; place-items: center; padding: clamp(72px, 12vh, 140px) var(--sc-gut); }
+section[data-scene="object"] { min-height: var(--sc-vh); overflow: clip; display: grid; place-items: center; padding: var(--padt, 144px) var(--sc-gut) var(--padb, 144px); }
 section[data-scene="object"] > .sc-stage { display: grid; place-items: center; width: 100%; }
 section[data-scene="object"] .sc-media { width: var(--obj, min(68vw, 108vh)); overflow: visible; }
 section[data-scene="object"] .sc-media > :is(img, video, canvas), section[data-scene="object"] .sc-media > picture > img { height: auto; object-fit: contain; }
 section[data-scene="object"] .sc-words { position: absolute; left: var(--sc-gut); top: clamp(72px, 12vh, 140px); max-width: min(36vw, 30em); }
 html.scn-on section[data-scene="object"][data-scrub="pin"] { padding: 0; }
-html.scn-on section[data-scene="object"][data-scrub="pin"] > .sc-stage { padding: clamp(72px, 12vh, 140px) var(--sc-gut); }
+html.scn-on section[data-scene="object"][data-scrub="pin"] > .sc-stage { padding: var(--padt, 144px) var(--sc-gut) var(--padb, 144px); }
 @media (max-width: 767px) {
   section[data-scene="object"], section[data-scene="object"] > .sc-stage { min-height: 0; place-items: start; gap: 20px; grid-template-columns: minmax(0, 1fr); }
-  section[data-scene="object"] { padding-block: 72px; }
+  section[data-scene="object"] { padding-block: var(--padt, 88px) var(--padb, 88px); }
   section[data-scene="object"] .sc-media { width: var(--obj-s, 100%); order: -1; }
   section[data-scene="object"] .sc-words { position: relative; left: auto; top: auto; max-width: none; width: 100%; }
 }
 
 /* ------------------------------------------------------------ screen: the app's own view at 70 to 100% of the width */
-section[data-scene="screen"] { overflow: clip; display: grid; gap: clamp(36px, 7vh, 80px); padding-top: clamp(80px, 15vh, 180px); justify-items: center; }
+section[data-scene="screen"] { overflow: clip; display: grid; gap: clamp(36px, 7vh, 80px); padding-top: var(--padt, 144px); justify-items: center; }
 section[data-scene="screen"] > .sc-words { justify-self: stretch; padding-inline: var(--sc-gut); }
 section[data-scene="screen"] .sc-media {
   width: var(--screen, min(92vw, 1560px)); border-radius: var(--screen-r, 14px) var(--screen-r, 14px) 0 0;
@@ -172,14 +173,14 @@ section[data-scene="screen"] .sc-media {
 }
 section[data-scene="screen"][data-crop] .sc-media { max-height: calc(var(--sc-vh) * .78); }
 @media (max-width: 767px) {
-  section[data-scene="screen"] { padding-top: 72px; }
+  section[data-scene="screen"] { padding-top: var(--padt, 88px); }
   section[data-scene="screen"] .sc-media { width: var(--screen-s, calc(100% - 16px)); }
 }
 
 /* ------------------------------------------------------------ split: picture to the edge, words on the other side */
 section[data-scene="split"] { display: grid; grid-template-columns: minmax(0, var(--split, 1.2fr)) minmax(0, 1fr); min-height: var(--sc-vh); overflow: clip; }
 section[data-scene="split"] .sc-media > :is(img, video, canvas, picture) { position: absolute; inset: 0; }
-section[data-scene="split"] .sc-words { align-self: center; padding: clamp(72px, 12vh, 140px) var(--sc-gut); }
+section[data-scene="split"] .sc-words { align-self: center; padding: var(--padt, 144px) var(--sc-gut) var(--padb, 144px); }
 section[data-scene="split"].sc-flip .sc-media { order: 2; }
 section[data-scene="split"].sc-flip { grid-template-columns: minmax(0, 1fr) minmax(0, var(--split, 1.2fr)); }
 @media (max-width: 767px) {
@@ -189,9 +190,9 @@ section[data-scene="split"].sc-flip { grid-template-columns: minmax(0, 1fr) minm
 }
 
 /* ------------------------------------------------------------ quiet: a small spread, the pause between big scenes */
-section[data-scene="quiet"] { display: grid; padding: clamp(110px, 26vh, 300px) var(--sc-gut); }
+section[data-scene="quiet"] { display: grid; padding: var(--padt, 144px) var(--sc-gut) var(--padb, 144px); }
 section[data-scene="quiet"] .sc-words { width: min(100%, var(--quiet, 52rem)); justify-self: var(--quiet-at, center); }
-@media (max-width: 767px) { section[data-scene="quiet"] { padding-block: 96px; } }
+@media (max-width: 767px) { section[data-scene="quiet"] { padding-block: var(--padt, 88px) var(--padb, 88px); } }
 
 /* ------------------------------------------------------------ the ranges (html.scn-on only)
    pin: the scene is a tall track, its .sc-stage holds the screen for --pin screens (data-pin, default 2) */

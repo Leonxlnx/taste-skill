@@ -12,7 +12,6 @@
 /* sec-colour-panel-text-left-media-right: one wide panel in the brand colour, the words on the left centred in its
    height, a large photograph inset at the right. The words rise in order; the photograph is drawn open
    (data-reveal="clip") and drifts a little inside its frame (data-scroll="parallax"). */
-main > section[data-pattern="sec-colour-panel-text-left-media-right"] { padding-block: 112px; }
 [data-pattern="sec-colour-panel-text-left-media-right"] {
   & .panel { width: min(100% - 48px, 1392px); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 64px; align-items: center;
              padding: 96px 56px 96px 80px; border-radius: var(--r-sm); background: var(--p-accent); color: var(--p-accent-ink); --bg: var(--p-accent); }
@@ -26,7 +25,6 @@ main > section[data-pattern="sec-colour-panel-text-left-media-right"] { padding-
   [data-pattern="sec-colour-panel-text-left-media-right"] .panel { grid-template-columns: 1fr; padding: 56px 40px; gap: 48px; }
 }
 @media (max-width: 639px) {
-  main > section[data-pattern="sec-colour-panel-text-left-media-right"] { padding-block: 80px; }
   [data-pattern="sec-colour-panel-text-left-media-right"] {
     & .panel { width: calc(100% - 24px); padding: 40px 24px 24px; gap: 40px; }
     & .media { aspect-ratio: 4 / 3; --depth: 48px; }
