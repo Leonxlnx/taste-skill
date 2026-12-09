@@ -548,7 +548,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
     '#work | beat stage | what do they do | the services one at a time | ground page | family photo-gallery | width wide | shows a cut, a fade, a shave and the chairs | stand-in',
     '#shop | beat stage | how late can I come | the room edge to edge | ground page | family editorial-statement | width bleed | shows the room with its chairs | stand-in',
     '#book | beat close | can I get an afternoon chair | the booking form | ground page | family closing-action | width content | shows nothing | brief'].join('\n') + '\n');
-  let scenes = 0;
+  let scenes = 0, held = 0;
   for (let i = 0; i < 8; i++) {
     const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--section-plan', '.taste-skill/sections.txt', '--page', 'place', '--trade', 'barbershop', '--sections', '5', '--has', 'photo', '--carry', 'words,list,photos',
       '--action', 'booking', '--booking', 'table', '--last-section', 'form', '--seed', 'kanto-' + i, '--no-recent', '--no-record', '--redeal', '--brief', 'Kanto, our barbershop in Leipzig-Plagwitz. Four chairs. People should see our work and book a chair online.'], { cwd: shop, encoding: 'utf8', windowsHide: true, timeout: 60000 });
@@ -566,8 +566,18 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
       assert.ok(!p.patterns.sections.some((s) => kitManifest.find((m) => m.id === s.id)?.big), i + ': a big kit section beside the scene');
       assert.ok(new RegExp('^  scene +' + p.moment.id + ' on ' + p.moment.row, 'm').test(printed) && new RegExp('^  big moment +the scene ' + p.moment.id + ' on ' + p.moment.row, 'm').test(printed), i + ': the PLAN does not name the scene\'s row');
     } else if (p.moment?.kind === 'kit') assert.notEqual(p.moment.row, '#day', i + ': the big kit section stands right after the hero');
+    // (2.5.5: a page of five sections is dealt a built architecture; one that holds the screen is the held stage in the
+    // scene's place: on a middle row too, never the close, no scene or big kit section beside it, named in the PLAN)
+    else if (p.moment?.kind === 'architecture') {
+      held++;
+      assert.equal(p.moment.id, p.architecture, i + ': the held stage is not the dealt architecture');
+      assert.ok(!p.scene && !p.patterns.sections.some((s) => kitManifest.find((m) => m.id === s.id)?.big), i + ': a scene or a big kit section beside the held architecture');
+      assert.notEqual(p.moment.row, '#book', i + ': the held architecture stands on the close');
+      assert.ok(new RegExp('^  big moment +the architecture ' + p.moment.id + ' ', 'm').test(printed) && /^  scene +none: the architecture/m.test(printed), i + ': the PLAN does not name the held architecture');
+    }
+    assert.notEqual(p.architecture, 'classic-stack', i + ': a page of five sections on the classic stack');
   }
-  assert.ok(scenes >= 3, 'scenes with a row: ' + scenes + ' of 8');
+  assert.ok(scenes + held >= 6, 'a scene or a held architecture with a row: ' + scenes + ' + ' + held + ' of 8');
   fs.rmSync(shop, { recursive: true, force: true });
   ok(`the big moment stands in the middle (never right after the hero of a longer page, never the close, never a row its scene's notes exclude: the relay stays off #work), its row takes no pattern or move, no big kit section beside a scene; several-shop sections only for several shops (${two} of 30 with two); an own-form close takes no close-cta pattern`);
 }

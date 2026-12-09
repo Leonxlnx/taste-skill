@@ -84,8 +84,14 @@ try {
     if (p.moment.kind === 'scene') assert.equal(showsOf(scenes.find(s => s.id === p.moment.id))[0], 'change', p.moment.id);
     assert.match(out, /\n {2}turn {9}next-step on #waitlist, shows a change/);
     assert.match(out, /\n {2}entrance .* · shows: central-view/);
-    assert.match(out, /\n {2}big moment .* · shows: next-step \(a change\)/);
-    assert.match(out, /It stands off the turn \(#waitlist\)/, 'a signature off the turn is named');
+    // (2.5.5: a held architecture is the one held stage, on the turn; a signature off it is told to become it or stay small)
+    if (p.moment.kind === 'architecture') {
+      assert.match(out, /big moment +the architecture [\w-]+ \(the architecture line above\), showing the turn on #waitlist/);
+      assert.match(out, /is the page's one held stage: make this signature that experience \([^)]*on #waitlist\), or keep the signature small/, 'a signature off the held stage is named');
+    } else {
+      assert.match(out, /\n {2}big moment .* · shows: next-step \(a change\)/);
+      assert.match(out, /It stands off the turn \(#waitlist\)/, 'a signature off the turn is named');
+    }
     for (const l of out.split('\n').filter(x => /^ {2}move \d/.test(x))) assert.match(l, /· shows: [\w-]+/, 'every move says what it shows: ' + l);
   }
   // the signature on the turn: the scene stands there (one job), and the shape's own turn without a Turn line
