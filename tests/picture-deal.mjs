@@ -93,7 +93,7 @@ const CASES = [
   { k: 'studio', page: 'service', has: '', story: 'work-path', limit: 0.5, minIdeas: 3, briefs: ['architecture studio for houses and interiors', 'brand design studio, identities and editorial work', 'landscape architects for gardens and courtyards', 'photography studio for food and interiors'] },
   // (a page with photographs takes its treatments on their cue; a game no longer takes the flow shader on no word, so
   // its own drawn world leads at up to 45%: fix-33a)
-  { k: 'culture', page: 'service', has: 'photo', story: 'chapters', minIdeas: 3, limit: 0.45, briefs: ['a music festival by the river with three stages', 'a record label and print shop for zines', 'a small theatre with a museum of its posters', 'a foundation that publishes a yearly report on schools'] },
+  { k: 'culture', page: 'service', has: 'photo', story: 'chapters', minIdeas: 3, limit: 0.5 /* clean-1 item 3: the terrain flyover left this pool */, briefs: ['a music festival by the river with three stages', 'a record label and print shop for zines', 'a small theatre with a museum of its posters', 'a foundation that publishes a yearly report on schools'] },
   { k: 'letters', page: 'service', has: '', story: 'catalogue-argued', typeBrand: true, limit: 0.6, minIdeas: 2, briefs: ['an independent type foundry with six typefaces', 'a writer and essayist with three books and a newsletter', 'a lettering studio that draws wordmarks', 'a small press that publishes poetry'] },
   { k: 'game', page: 'gaming', has: '', story: 'chapters', limit: 0.45, briefs: ['cozy island farming game with a seasons map', 'pixel roguelike in a sunken city', 'puzzle game about a lighthouse keeper', 'racing game on mountain passes'] },
 ];
@@ -128,7 +128,8 @@ for (const c of CASES) {
   assert(Object.keys(pic).length >= (c.minIdeas || 4), `${c.k}: only ${Object.keys(pic).length} picture ideas over ${N} deals`);
   report.push(`${c.k} ${pTop} ${pN}/${N}, ground ${gTop} ${gN}, architecture ${top(arch).map(([k, v]) => k + ' ' + v).join(' ')}`);
 }
-for (const must of ['photo', 'ground', 'three', 'drawn', 'type', 'screen', 'drawn scene valley', 'photo duotone', 'three product-turn', 'three terrain-flyover', 'three exploded-assembly', 'type wordmark', 'type page-word'])
+// (clean-1 item 3: no 3D piece on a place or a service, so the terrain flyover, whose kinds are those two, is never dealt)
+for (const must of ['photo', 'ground', 'three', 'drawn', 'type', 'screen', 'drawn scene valley', 'photo duotone', 'three product-turn', 'three exploded-assembly', 'type wordmark', 'type page-word'])
   assert(seen.has(must), 'never dealt over the eight kinds: ' + must);
 assert([...seen].some((x) => x.startsWith('architecture ')), 'no architecture other than the classic stack was dealt');
 ok('spread over 8 kinds x 40 seeded deals (with the machine\'s recent deals): no picture idea or ground above 35% in a kind, at least four ideas in each, every kit dealt where it fits\n    ' + report.join('\n    '));

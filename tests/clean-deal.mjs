@@ -7,6 +7,8 @@
 //           default (plan.sections 6 to 8 counting the hero and the close)
 //   item 2  data-bleed on the hero and at most one other section, no other bleed scene; no picture returns; the quiet
 //           picture fade (pictureReveal "fade")
+//   item 3  no 3D or shader piece on a place or a service (the five r20 briefs and Feld with their own inputs and seeds);
+//           a product page gets one only when no photographs are in hand
 //   TASTE_SKILL_TMP=<dir> node tests/clean-deal.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -43,6 +45,16 @@ const TRACE_ROWS = [
   '#pricing | beat first-step | what does it cost | two plans | family pricing | shows the two plans | client brief',
   '#close | beat close | what now | the close | family closing-action | shows the finished trace strip | built UI',
 ].join('\n') + '\n';
+// the r20 briefs with the inputs and seeds of their own plan.json, and the r21 Feld brief
+const R20 = [
+  {"name":"halde","seed":"8bf607450fe49178","inputs":{"brief":"Website for Halde, handmade stoneware from our studio in Lisbon. Plates, bowls and cups thrown on the wheel and glazed in four colours (white, celadon, amber, black) from local clay and ash. Plates 38 euros, bowls 32, cups 24. We sell online across Europe and supply restaurants with custom sets. Customers should see the pieces and the glazes up close, buy from the collection, and restaurants should be able to ask for a quote.","carry":"list,words","has":"object,setting,form","last-section":"form","page":"product","sections":"6","trade":"pottery","action":"order"}},
+  {"name":"chasa","seed":"22dccd861ef0a5d4","inputs":{"booking":"stay","brief":"Website for Chasa Lunga, a hotel with 16 rooms in a restored 1890s post house at the foot of the Albula pass in Graubünden. Pine-panelled rooms, a sauna that looks down the valley, half board with food from the valley, ski touring and hiking from the door. Rooms from 190 francs a night with breakfast. Guests should feel the valley and the house, see the rooms, and book direct.","carry":"photos,list","has":"photo,setting,pictures:8","last-section":"form","page":"place","sections":"8","trade":"hotel","action":"booking"}},
+  {"name":"osteria-lume","seed":"6b17f59d44d0d109","inputs":{"booking":"table","brief":"Website for Osteria Lume, our wine bar and pasta kitchen in Leipzig-Plagwitz. Fresh pasta made every afternoon, a short menu that changes weekly (this week: tagliatelle with ragù 16 euros, ravioli with ricotta and lemon 15, pappardelle with mushrooms 17, tiramisu 8), about 120 natural wines (by the glass from 6 euros, bottles from 32), 40 seats and a private room for up to 14. Open Tuesday to Saturday from 18:00. Guests should get hungry, see the room, book a table, and ask about the private room.","carry":"words,list,photos","has":"photo,setting,pictures:9,names:4","last-section":"form","page":"place","sections":"8","trade":"restaurant","action":"booking"}},
+  {"name":"saal","seed":"9593eabdcc812b1e","inputs":{"booking":"class","brief":"Website for Saal 4, a 300-seat concert hall in a former tram depot in Basel. Jazz, contemporary and chamber music five nights a week, a bar in the old repair pit under the stage, tickets from 18 francs, students 10. This month: the Lea Brun Trio, a night of Steve Reich, a Schubert quintet and a late jazz session every Friday. Visitors should see what is on, feel the room and its sound, and buy tickets.","carry":"words,list,photos","has":"photo,pictures:6,names:4,form","last-section":"form","page":"place","sections":"6","action":"booking"}},
+  {"name":"tracewell","seed":"773a54c7c2158004","inputs":{"brief":"Website for Tracewell, an open-source tool that shows where a slow web request spends its time across your services, queues and databases. One line to install, works with OpenTelemetry, runs on your own servers. Free for teams; a hosted version from 20 dollars a month. Developers should see a real trace, understand it in a minute, and try it.","carry":"steps","has":"ui,views:2,plans:2,command","page":"software","sections":"7","trade":"devtool","action":"link"}},
+  {"name":"feld","seed":"clean-feld","inputs":{"brief":"Website for Atelier Feld, a four-person architecture studio in Vienna. We design and convert small public buildings in timber and reused brick: a village library in the Waldviertel, a timber kindergarten in Graz, a former brewery turned music school in Linz. Eleven competition wins since 2011. Councils and foundations should see the built work, understand how we work with the people who will use a building from the first sketch, and get in touch about a new project.","page":"service","trade":"studio","action":"contact"}},
+  {"name":"guides","seed":"clean-guides","inputs":{"brief":"Website for Steinbock Guides, a mountain guide service in Pontresina: guided hikes on the ridge trails and the pass routes of the valley.","page":"service","action":"contact"}},   // (a service whose words fit the terrain relief: dealt it before clean-1)
+];
 const names = Object.keys(B);
 const CASES = Array.from({ length: 30 }, (_, i) => {
   const k = names[i % names.length], [brief, page, trade, has, action] = B[k];
@@ -91,6 +103,18 @@ try {
     tally.moves += moves.length; if (!moves.length) tally.none++;
     tally.sections[p.sections] = (tally.sections[p.sections] || 0) + 1;
   }
+  // item 3: no WebGL where it does not belong
+  const THREE = ['product-turn', 'exploded-assembly', 'thrown-piece', 'terrain-flyover'];
+  const rows3 = [];
+  for (const r of R20) {
+    const args = Object.entries(r.inputs).flatMap(([k, v]) => ['--' + k, String(v)]);
+    const { out, p } = plan({ name: 'r20-' + r.name, seed: r.seed, args });
+    const gl = THREE.includes(p.big?.id) || p.picture?.family === 'three' || /data-three=|WebGL: starts in view/.test(out);
+    if (['place', 'service'].includes(p.kind)) assert.ok(!gl, r.name + ': a ' + p.kind + ' page deals a 3D piece (big ' + p.big?.id + ', picture ' + p.picture?.id + ')');
+    if (p.kind === 'product' && gl) assert.ok(!/(?:^|,)(?:photo|pictures:[1-9]d*)(?:,|$)/.test(String(r.inputs.has || '')), r.name + ': a 3D piece beside photographs in hand');
+    rows3.push(r.name + ' ' + p.kind + ': big ' + p.big?.id + ', picture ' + p.picture?.id);
+  }
+  ok('item 3: no 3D or shader piece on a place or a service; ' + rows3.join('; '));
   ok('item 2: data-bleed sections a plan ' + JSON.stringify(tally.bleeds) + ', no returns, the quiet fade on every plan');
   ok('item 1: 30 plans, no also piece, ' + tally.moves + ' moves in all (' + tally.none + ' plans with none), no heading move, no display moments, sections ' + JSON.stringify(tally.sections));
 } finally {

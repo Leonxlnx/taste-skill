@@ -66,7 +66,11 @@ export function glazesOf(brief = '') {
 export function dealBig(o = {}) {
   const page = String(o.page || ''), brief = String(o.brief || ''), pic = o.picture || {};
   let id, why;
-  if (pic.id === 'three terrain-flyover') { id = 'terrain-flyover'; why = 'the picture idea is the relief of the place with its route'; }
+  // (clean-1 item 3: no 3D or shader piece on a place or a service; a product gets one only when the product itself is
+  // the object and no photographs are in hand, which the product branch below already holds: photoRich deals photo-bleed)
+  const noGl = ['place', 'service'].includes(page);
+  if (noGl && pic.family === 'three') { id = o.photoPage || pic.family === 'photo' ? 'photo-bleed' : o.typeBrand ? 'wordmark' : 'scene-map'; why = 'a ' + page + ' shows photographs or its own type, never a 3D piece'; }
+  else if (pic.id === 'three terrain-flyover') { id = 'terrain-flyover'; why = 'the picture idea is the relief of the place with its route'; }
   else if (pic.id === 'three thrown-piece') { id = 'thrown-piece'; why = 'thrown goods without photographs of the client\'s own: the piece modelled in code, thrown, dipped and glazed'; }
   else if (page === 'software' || (page === 'tech' && !o.physical)) { id = 'screen'; why = 'software shows its own screen'; }
   else if (page === 'product' || page === 'tech') {
