@@ -1,0 +1,92 @@
+// photo-subject.mjs - a library or stand-in photograph against the page's subject (9 Dec, gate-36 item 7).
+//
+// House rule: never a stand-in of the wrong subject. r17 Halde (handmade stoneware) shipped a honey pot, eggs in a
+// bowl, a cup of coffee and a meal on a plate as its glazes, with alts written for stoneware. The alt on the page is the
+// builder's; the source's own words are not: photos.mjs keeps them in credits.json beside the pictures (alt: the
+// library frame's alt or the stand-in's title on its source; page: its link, whose file name is a title too).
+//
+//   photoSubjectChecks(html, pageDir, { category, notes, brief })
+//     -> [{ check: 'photo-off-subject', sev, where, msg, fix }]
+//   WARN for a picture whose source words share no word with the page's subject words (the category, the copy notes'
+//   Products and What it is lines, the plan's brief), or that name a food or a drink on a page that sells none (the
+//   bowl holds honey: the picture is of the honey). FAIL when that picture is in the hero or in the big piece
+//   ([data-big]). A few words stand for one another (stoneware is ceramic, a mug is a cup, dinnerware is plates).
+import fs from 'node:fs';
+import path from 'node:path';
+
+const FAMILIES = [
+  'ceramic ceramics stoneware pottery porcelain earthenware terracotta clay glaze glazed potter kiln wheel',
+  'cup mug teacup beaker tumbler',
+  'plate dish dinnerware tableware platter saucer crockery',
+  'bowl',
+  'vase jug pitcher jar',
+  'coffee espresso latte cappuccino cortado roast beans',
+  'bread loaf sourdough baguette bakery',
+  'cake pastry tart torte',
+  'bike bicycle cycle',
+  'flower bouquet rose tulip bloom',
+  'chair stool seat',
+  'table desk',
+  'lamp light',
+];
+const FOOD = new Set('honey egg eggs coffee cappuccino espresso latte tea soup salad vegetable vegetables veggies fish meat steak chicken wine beer cocktail cake bread fruit fruits berries berry strawberries lemon lemons orange oranges meal breakfast lunch dinner pasta rice noodles cereal granola yogurt yoghurt cream chocolate cookies cookie pancake pancakes pizza burger sandwich cheese olives oil butter jam milk juice smoothie dessert'.split(' '));
+const STOP = new Set('the and for with from our your their this that these those into onto over under beside near page website site studio shop store online europe customers customer should see buy sell sells sold make makes made handmade hand small large local custom sets set pieces piece collection quote restaurants restaurant ask able also each every one two three four five colours colors colour color up close across thrown glazed photo photograph picture image unsplash commons file jpg jpeg png webp wikimedia stand-in'.split(' '));
+
+const stem = (w) => w.toLowerCase().replace(/ies$/, 'y').replace(/(s|x|sh|ch)es$/, '$1').replace(/([^s])s$/, '$1');
+const words = (t) => String(t || '').toLowerCase().replace(/[_%]/g, ' ').match(/\p{L}[\p{L}'-]*/gu) || [];
+const family = (w) => { const s = stem(w); const f = FAMILIES.find((x) => x.split(' ').some((y) => stem(y) === s)); return f ? 'fam:' + f.split(' ')[0] : s; };
+const keys = (t) => new Set(words(t).filter((w) => w.length > 2 && !STOP.has(w)).map(family));
+
+// the end of the element that opens at i (a tag counted with its own nesting)
+function spanEnd(html, i, tag) {
+  const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, 'gi');
+  re.lastIndex = i;
+  let depth = 0, m;
+  while ((m = re.exec(html))) { if (m[1]) { depth--; if (depth <= 0) return m.index; } else if (!/\/>$/.test(m[0])) depth++; }
+  return html.length;
+}
+
+export function photoSubjectChecks(html, pageDir, { category = '', notes = '', brief = '' } = {}) {
+  const out = [];
+  if (!html || !pageDir) return out;
+  const live = html.replace(/<!--[\s\S]*?-->/g, (c) => ' '.repeat(c.length));
+  const line = (k) => ((notes.match(new RegExp(`^\\s*${k}\\s*:\\s*(.+)$`, 'im')) || [])[1] || '');
+  const subject = keys([category, line('Products'), line('What it is'), line('Category'), brief].join(' '));
+  const named = [...keys([category, line('Products')].join(' '))].map((k) => k.replace(/^fam:/, ''));
+  if (!subject.size) return out;
+  const sellsFood = [...subject].some((k) => FOOD.has(k) || /^fam:(coffee|bread|cake)/.test(k));
+  // the pictures' sources: every credits.json in a folder an <img> loads from
+  const imgs = [...live.matchAll(/<img\b[^>]*>/gi)].map((m) => ({ at: m.index, src: ((m[0].match(/\ssrc\s*=\s*["']([^"']+)["']/i) || [])[1] || '') })).filter((x) => x.src && !/^(data:|https?:)/i.test(x.src));
+  const credits = new Map();
+  for (const dir of new Set(imgs.map((x) => path.dirname(x.src)))) {
+    let c = null;
+    try { c = JSON.parse(fs.readFileSync(path.join(pageDir, dir, 'credits.json'), 'utf8')); } catch { continue; }
+    for (const p of (c && c.photos) || []) for (const f of [p.file, ...(p.files || [])].filter(Boolean)) credits.set(path.posix.join(dir.replace(/\\/g, '/'), f), p);
+  }
+  if (!credits.size) return out;
+  // where the hero and the big piece stand in the markup
+  const mainAt = live.search(/<main\b/i);
+  const heroOpen = (() => { const m = /<(section|header|div)\b[^>]*class\s*=\s*["'][^"']*\bhero\b[^"']*["'][^>]*>/i.exec(live.slice(Math.max(0, mainAt))); if (m) return { at: Math.max(0, mainAt) + m.index, tag: m[1] }; const s = /<section\b/i.exec(live.slice(Math.max(0, mainAt))); return s ? { at: Math.max(0, mainAt) + s.index, tag: 'section' } : null; })();
+  const spans = [];
+  if (heroOpen) spans.push({ what: 'the hero', a: heroOpen.at, b: spanEnd(live, heroOpen.at, heroOpen.tag) });
+  for (const m of live.matchAll(/<([a-z][\w-]*)\b[^>]*\sdata-big\s*=\s*["']([^"']*)["'][^>]*>/gi)) spans.push({ what: `the big piece (${m[2]})`, a: m.index, b: spanEnd(live, m.index, m[1]) });
+  const seen = new Set();
+  for (const im of imgs) {
+    const p = credits.get(path.posix.normalize(im.src.replace(/\\/g, '/')));
+    if (!p || seen.has(p.id || p.file)) continue;
+    seen.add(p.id || p.file);
+    const title = decodeURIComponent(String(p.page || '').split('/').pop() || '').replace(/^File:/i, '').replace(/\.(jpe?g|png|webp|tiff?)$/i, '');
+    const said0 = [p.alt, /^[A-Za-z0-9_-]{8,14}$/.test(title) ? '' : title].join(' ');
+    const own = keys(said0);
+    if (!own.size) continue;
+    const shared = [...own].filter((k) => subject.has(k));
+    const food = sellsFood ? [] : [...new Set(words(said0).filter((w) => FOOD.has(w) || FOOD.has(stem(w))).map(stem))];
+    if (shared.length && !food.length) continue;
+    const at = spans.find((s) => im.at >= s.a && im.at < s.b);
+    const said = String(p.alt || title).slice(0, 80);
+    out.push({ check: 'photo-off-subject', sev: at ? 'FAIL' : 'WARN', where: `img ${im.src.split('/').pop()}${at ? ' in ' + at.what : ''}`,
+      msg: food.length ? `its source calls it "${said}": a picture of ${food.join(', ')}, on a page that sells ${category || 'no food'}` : `its source calls it "${said}": nothing of what the page is about (${(named.length ? named : [...subject].map((k) => k.replace(/^fam:/, ''))).slice(0, 5).join(', ')})`,
+      fix: 'show the client\'s own subject: their photograph, a library frame of that subject (photos.mjs search with the product\'s noun), or a drawing or 3D of it; never a stand-in of another subject under an alt written for this one (house rule 6)' });
+  }
+  return out;
+}
