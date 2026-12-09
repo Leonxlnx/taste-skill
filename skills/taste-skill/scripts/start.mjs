@@ -11,7 +11,8 @@
       the palettes made for the trade first (library/palettes.json "trades"), so two cafes do not share a
       ground and an accent; a place takes only palettes whose ground fits a place (light, low saturation).
       Take the first palette and the first pairing; the next only when the first clashes with the client's
-      own logo or photographs, said on plan line 2 with the one sentence on why the palette fits the trade.
+      own logo or photographs, said on plan line 2 with the one sentence on why the palette fits the trade;
+      after the plan, swap-palette [<id>] makes that swap in plan.json and history.json (the gate reads plan.json).
       A place is dealt one serif, one plain sans and one soft sans, the trade's group first. Add --axis when
       the hero is a word or editorial one: it keeps only faces with a weight or width axis. Add --character when
       the hero's entry says "face": "character" (the wordmarks, the masthead, giant-left-type, giant-word-behind,
@@ -24,6 +25,10 @@
       machine are kept apart by the recent deals (assets/layout/recent.mjs): ids only (palette, pairing, hero, big
       moment, section patterns, photographs) in the skill's own <skill>/.taste-skill/recent.json; --recent <file> or
       TASTE_SKILL_RECENT=<file> names another file, --no-recent or TASTE_SKILL_RECENT=off turns it off.
+  node scripts/start.mjs swap-palette [<id>] [--why "..."] [--history .taste-skill/history.json]
+      the next palette (or <id>) in plan.json: palette and colour.hex rewritten, the grounds keep their tokens, the
+      swap recorded in history.json (paletteSwaps), the new tokens printed. No id: the next that fits the kind, the
+      trade's family (library/palettes.json "fits") and the colour idea.
   node scripts/start.mjs css --page <kind> --palette <id> --type <id> [--radius sharp|soft|round]
                              [--no-mono|--mono] [--force] [--history <file>]
       prints the Google Fonts link, the six stylesheet links in their order, and the :root block (palette,
@@ -163,6 +168,15 @@ const TRADE_NAME = { cafe: 'a cafe', bakery: 'a bakery', restaurant: 'a restaura
   studio: 'a studio', workshop: 'a workshop', wedding: 'a wedding business', retail: 'a shop', law: 'a law firm', clinic: 'a clinic', agency: 'an agency',
   saas: 'a software product', devtool: 'a developer tool', fintech: 'a fintech product', ai: 'an AI product', game: 'a game', hardware: 'hardware',
   'consumer-product': 'a consumer product' };
+// the trade's family, as library/palettes.json "fits" names it (fix-38 item 2): the palette deal draws only from the
+// palettes that fit it. A studio, workshop, shop or product brief that names handmade work (stoneware, the wheel, a
+// kiln, weaving) is handmade goods, whose palettes are earths, clay, olive, stone and deep greens (r18 Halde: sky-sand's
+// magenta took whole screens next to earth glazes)
+const TRADE_FIT = { cafe: 'food', bakery: 'food', restaurant: 'food', hotel: 'places', wellness: 'care', clinic: 'care', gym: 'sport',
+  studio: 'creative', workshop: 'handmade', wedding: 'culture', retail: 'retail', law: 'professional', agency: 'creative', saas: 'software',
+  devtool: 'software', ai: 'software', fintech: 'finance', game: 'games', hardware: 'tech', 'consumer-product': 'retail' };
+const HANDMADE_WORDS = /hand-?made|hand ?thrown|thrown on the wheel|\bwheel-thrown|stoneware|earthenware|porcelain|ceramic|potter|\bkiln|glaze|weav(?:e|er|ing)|woodwork|joiner|furniture maker|leather ?work|blacksmith|letterpress|bookbind|hand-?knit|quilt|hand-?dyed|hand-?poured/i;
+export const tradeFit = (t, brief) => (!t || ['studio', 'workshop', 'consumer-product', 'retail'].includes(t)) && HANDMADE_WORDS.test(String(brief || '')) ? 'handmade' : TRADE_FIT[t] || '';
 const tradeArg = opt('trade');
 let trade = '';
 if (typeof tradeArg === 'string') {
@@ -584,7 +598,9 @@ function dealTypes(h, { axis = false, character = false } = {}) {
   // the first pairing has a display face with character more often than not (fix-37 item 2; r17: "small neutral sans
   // headlines ... no type character"): a serif with optical sizes, a slab, a wide or a condensed face, from the kind's
   // own list, else (software has none) from the other kinds'. The next two stay the kind's plain pairings, the exit.
-  const CHARACTER_SHARE = { software: 0.45, tech: 0.45, gaming: 0.5 };
+  // (software and tech: always, fix-38 item 6; r17 and r18 Tracewell were dealt IBM Plex and Funnel, plain grotesks
+  // the critic called neutral: a wide grotesk, a condensed one or a serif display there, the mono for code only)
+  const CHARACTER_SHARE = { software: 1, tech: 1, gaming: 0.5 };
   if (!expressive && !character && !axis && frameRand() < (CHARACTER_SHARE[page] ?? 0.7)) {
     const own = src.filter(hasCharacter);
     const wide = own.length >= 2 ? own : allTypes.filter(t => hasCharacter(t) && !isExpressiveType(t) && fits(t) && Object.values(t.kinds || {}).some(n => n > 0));
@@ -964,7 +980,11 @@ function dealFrame(h, artPalette = false, heroFace = null) {
     if (!expressive && calmTrade()) { const nl = pals.filter(p => !loudAccent(p.accent)); if (nl.length) pals = nl; }
     // the palettes made for the trade first, away from this folder's last ones and (with TASTE_SKILL_RECENT) the trade's
     // last six in the shared file; topped up from the rest of the kind only when fewer than three are made for it
-    if (!expressive && !placePage) pals = pals.filter(p => !['moss-sand','green-mat-chocolate','warm-paper-walnut','flour-terracotta','limewash-ochre','clay-pine'].includes(p.id));
+    // (the earth palettes stay for food and handmade goods on any kind: a ceramics studio is a product page)
+    const fam = tradeFit(trade, opt('brief'));
+    if (!expressive && !placePage && !['food', 'handmade'].includes(fam)) pals = pals.filter(p => !['moss-sand','green-mat-chocolate','warm-paper-walnut','flour-terracotta','limewash-ochre','clay-pine'].includes(p.id));
+    // only the palettes that fit the trade's family (fits), while any are left (fix-38 item 2)
+    if (fam) { const f = pals.filter(p => (p.fits || []).includes(fam)); if (f.length) pals = f; }
     const shared = recentIds('palettes');
     const avoid = [...shared, ...h.palettes.slice(-12)];
     const fresh = pals.filter(p => !shared.includes(p.id));
@@ -974,7 +994,10 @@ function dealFrame(h, artPalette = false, heroFace = null) {
       const group = pals.filter(p => color.isDark(p.bg) === dark);
       if (group.length >= 3 && (!shared.length || fresh.length >= 3)) pals = group;
     }
-    const fit = trade ? pals.filter(p => (p.trades || []).includes(trade)) : [];
+    // (made for the trade first; fewer than three of those: every palette that fits the trade's family, so one made
+    // palette is not dealt first every time)
+    let fit = trade ? pals.filter(p => (p.trades || []).includes(trade)) : [];
+    if (fam && fit.length < 3) fit = pals.filter(p => (p.trades || []).includes(trade) || (p.fits || []).includes(fam));
     const consumerFields = page === 'software' && temper === 'lively' ? fit.filter(p => p.tags.some(t => ['pastel-fields','flat-loud'].includes(t))) : [];
     const dealt = drawFresh(consumerFields.length ? consumerFields : fit, 3, avoid);
     if (dealt.length < 3) dealt.push(...drawFresh(pals.filter(p => !dealt.includes(p)), 3 - dealt.length, avoid));
@@ -984,11 +1007,11 @@ function dealFrame(h, artPalette = false, heroFace = null) {
       dealt.splice(0,dealt.length,first,...alternatives.slice(0,2));
     }
     console.log(trade
-      ? `PALETTES for ${TRADE_NAME[trade]} (made for the trade; take the first, the next only when the first clashes with the client's own logo or photographs; ignore a "note" about layout):`
+      ? `PALETTES for ${TRADE_NAME[trade]} (made for the trade; take the first, the next only when the first clashes with the client's own logo or photographs: then start.mjs swap-palette [<id>] after the plan, which rewrites plan.json so the gate takes it; ignore a "note" about layout):`
       : `PALETTES (take the first; --trade <trade> deals the palettes made for the trade; ignore a "note" about layout):`);
     for (const p of dealt) {
       const tk = tokens(p);
-      const made = !trade ? `made for ${(p.trades || []).join(', ') || 'any trade'}` : (p.trades || []).includes(trade) ? `made for ${trade}` : `from the rest of the ${page} palettes: fewer than three are made for ${trade}`;
+      const made = !trade ? `made for ${(p.trades || []).join(', ') || 'any trade'}` : (p.trades || []).includes(trade) ? `made for ${trade}` : fam && (p.fits || []).includes(fam) ? `fits ${fam === 'handmade' ? 'handmade goods' : fam}` : `from the rest of the ${page} palettes: fewer than three are made for ${trade}`;
       console.log(`  ${p.id.padEnd(26)} ${p.name}  bg ${tk.bg} surface ${tk.surface} ink ${tk.ink} accent ${tk.accent}  [${p.tags.join(', ')}]`);
       console.log(`      ${groundWord(tk.bg)} ground, ${hueWord(tk.accent)} accent; ${made}`);
     }
@@ -1194,9 +1217,12 @@ if (cmd === 'deal') {
   const mappedView = ['software', 'tech'].includes(page) && !!shows?.[0] && /\b(?:window|screens?|views?|dashboard|app|editor|inbox|interface|ui|workspace|transcript|trace|timeline|terminal|console|side ?bar|diff|board)\b/i.test(shows[0]);
   // (a physical product without photographs of the client's own opens on the object in 3D: deal-35 a)
   // (handmade and organic goods with stand-in photographs keep the photograph: a bowl modelled in code reads as CG)
-  const handmadePhotos = photoOnPage && pi.handmadeGoods(briefWords);
-  const objectFirst = physical && ['product', 'tech'].includes(page) && !photosSupplied(briefWords) && !assets.has('film') && !assets.has('art') && !handmadePhotos;
-  const pictureBase = { objectFirst, page, brief: briefWords, has: [...assets], sections, seed, photoPage: photoOnPage, noPhotoHero: !!leadNote, physical, mappedView, artLed: page === 'gaming' && (assets.has('art') || ['lively', 'loud'].includes(temper)), recent: keep ? [] : recentIds('pictures') };
+  // (but lathe-shaped goods, a potter's or a wood turner's, without the client's photographs take the thrown piece: no
+  // right stand-in exists, a museum piece or another maker's bowl is not this studio; fix-38b, r18 Halde)
+  const thrownPiece = page === 'product' && !photosSupplied(briefWords) && !assets.has('film') && !assets.has('art') && pi.latheGoods(briefWords);
+  const handmadePhotos = photoOnPage && pi.handmadeGoods(briefWords) && !thrownPiece;
+  const objectFirst = (physical || thrownPiece) && ['product', 'tech'].includes(page) && !photosSupplied(briefWords) && !assets.has('film') && !assets.has('art') && !handmadePhotos;
+  const pictureBase = { objectFirst, thrownPiece, page, brief: briefWords, has: [...assets], sections, seed, photoPage: photoOnPage, noPhotoHero: !!leadNote, physical, mappedView, artLed: page === 'gaming' && (assets.has('art') || ['lively', 'loud'].includes(temper)), recent: keep ? [] : recentIds('pictures') };
   const ideaForce = (typeof opt('picture') === 'string' ? opt('picture') : null) || keep?.picture?.id || null;
   const heroArgs = [
     '--type', pageType, '--kind', page, '--has', heroHas, '--carry', [...carry].join(','), '--temper', temper,
@@ -1227,7 +1253,7 @@ if (cmd === 'deal') {
       // the big piece this picture idea brings into the hero (scene-deal.mjs dealBig, dealt again below with the
       // architecture): the hero deal then draws only templates where it fills the first screen (fix-36 item 2)
       const bigHere = sdEarly.dealBig({ page, brief: briefWords, physical, photoPage: photoOnPage, photoRich: photoOnPage && (photosSupplied(briefWords) || handmadePhotos), typeBrand: pi.typeBrand(briefWords), art: assets.has('art'), picture: d.pick });
-      const fill = bigHere.inHero && ['photo-bleed', 'product-turn', 'exploded-assembly', 'screen'].includes(bigHere.id) ? ['--big', bigHere.id] : [];
+      const fill = bigHere.inHero && ['photo-bleed', 'product-turn', 'exploded-assembly', 'thrown-piece', 'screen'].includes(bigHere.id) ? ['--big', bigHere.id] : [];
       const r = run(dealPath, [...heroArgs, '--picture', d.pick.id, ...fill]);
       // (the idea as the hero carries it: its also-fit line names the ideas this hero carries, as a kept plan prints it)
       if (!r.noHero) { dealtHero = r; pictureDeal = pi.dealPicture({ ...pictureBase, carriedBy: r.hero.id, force: d.pick.id, quietForce: !ideaForce }); break; }
@@ -1757,7 +1783,7 @@ if (cmd === 'deal') {
     : rhythm.sequence.map((f, i, all) => ({ id: i === 0 ? 'hero' : 'section ' + (i + 1) + ' (' + f + ')', family: f, shows: '', form: i === all.length - 1 && (ownFormClose || close === 'close-form') }));
   // (as the brief gave them: the product deal above leaves stand-in photographs out of the section deal)
   const pictureCount = Math.max(0, ...String(opt('has', '') || '').split(',').map(a => a.trim()).map(a => +(/^(?:pictures|photos):(\d+)$/.exec(a) || [])[1] || 0));
-  const bigPiece = sd.dealBig({ page, brief: briefWords, physical, photoPage: photoOnPage, photoRich: photoOnPage && (photosSupplied(briefWords) || handmadePhotos), typeBrand: pi.typeBrand(briefWords), art: assets.has('art'),
+  const bigPiece = sd.dealBig({ page, seed, brandOk: (() => { try { return !!palette.accent && color.chroma(palette.accent) >= 0.1 && color.lab(palette.accent)[0] < 0.75; } catch { return false; } })(), brief: briefWords, physical, photoPage: photoOnPage, photoRich: photoOnPage && (photosSupplied(briefWords) || handmadePhotos), typeBrand: pi.typeBrand(briefWords), art: assets.has('art'),
     picture: pictureDeal.pick, heroRow: sdRows[0]?.id || 'hero', turnRow: turn.row && turn.row !== sdRows[0]?.id ? turn.row : '', afterHero: sdRows[1]?.id || '', architecture: { id: architecture.pick.id, holds: !!architecture.held }, returns: pictureDeal.returns });
   const scenes = sd.dealScenes(sdRows, bigPiece, { page, physical, picture: pictureDeal.pick, heroSplit: /split|halves|diptych|beside|flank/.test(hero.id), heroQuiet: /quiet|small|compact/.test(String(heroScale || '')), returns: pictureDeal.returns, turnRow: turn.row || '', seed,
     // (the section plan's last row is the close: a dealt close layout without a picture slot makes it a quiet scene)
@@ -1766,8 +1792,13 @@ if (cmd === 'deal') {
   // the colour idea (fix-37 item 1): one a plan, by palette, kind and brief; the scenes take their grounds from it
   const sceneTk = palette.bg ? tokens(palette) : null;
   const sceneHex = sceneTk ? { '--p-bg': sceneTk.bg, '--p-surface': sceneTk.surface, '--p-accent': sceneTk.accent, '--p-inv-bg': sceneTk.invBg, '--p-inv-surface': sceneTk.invSurface } : {};
-  const colourIdea = sd.dealColour({ page, brief: briefWords, seed, big: bigPiece, palette: sceneTk ? { bg: sceneTk.bg, accent: sceneTk.accent, tags: palette.tags || [] } : null });
+  const colourIdea = sd.dealColour({ page, brief: briefWords, seed, big: bigPiece, fit: tradeFit(trade, briefWords), palette: sceneTk ? { bg: sceneTk.bg, accent: sceneTk.accent, tags: palette.tags || [] } : null });
   { const sg = sd.sceneGrounds(scenes, bigPiece, { turnRow: turn.row || '', idea: colourIdea.id, dark: colourIdea.dark }); scenes.forEach((s, i) => { s.ground = sg[i]; }); }
+  // the back half keeps the story (fix-38 item 7): a second change past the middle and a close that calls back
+  // the held stage's beats (the photo cap grows with them): the thrown piece's glazes, else the items the brief counts
+  // ("four glazes", "three rooms"), else a held architecture's three or four states
+  const stageBeats = bigPiece.glazes?.length || (() => { const m = /\b(two|three|four|five|six|[2-6])\s+(?:glazes|colou?rs|rooms|courses|steps|dishes|seasons|chapters|routes|walls|models|parts|stages)\b/i.exec(briefWords); return m ? ({ two: 2, three: 3, four: 4, five: 5, six: 6 }[m[1].toLowerCase()] || +m[1]) : 0; })() || (architecture.held ? 4 : 0);
+  const storyBack = sd.backHalf(scenes, sdRows, bigPiece, { page, brief: briefWords });
   // library patterns stand only where a module belongs (fix-36 item 1; r17 Fieldnote, Kalkwand, Osteria: a pattern on a
   // bleed, display or split row brought the small h2 in .wrap over boxed content back into the scene): on the practical
   // rows, and on a quiet row when the pattern is a small spread (scene-deal.mjs patternFits). Every other row is built
@@ -1800,7 +1831,7 @@ if (cmd === 'deal') {
     hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroScale, ...(heroAlign ? { heroAlign } : {}), heroPeek: peek, heroBook: book, ...(book && bookPlace ? { bookPlace } : {}), entrance: entrance.id, motionDeal: keep ? keep.motionDeal : MOTION_DEAL, ...(headingReveal ? { headingReveal } : {}), ...(curve ? { curve } : {}), ...(hover ? { hover } : {}), reveals, nav: layout.nav, footer: layout.footer,
     close, buttons: layout.buttons, mark: layout.mark, grounds: layout.grounds, density: layout.density,
     align: gradient?.slot === 'close' && layout.align !== 'left' ? 'centred heads on proof, left on the closing band' : layout.align, pictures: layout.pictures, compositions: comps, own: sections < 6 ? 1 : 2,
-    ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides, thirds: motion.thirds || {}, big: { id: bigPiece.id, row: bigPiece.row, how: bigPiece.how, role: bigPiece.role, beat: bigPiece.row === turn.row ? turn.beat : big?.beat || turn.beat || null },
+    ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides, thirds: motion.thirds || {}, big: { id: bigPiece.id, row: bigPiece.row, how: bigPiece.how, role: bigPiece.role, beat: bigPiece.row === turn.row ? turn.beat : big?.beat || turn.beat || null, ...(bigPiece.glazes ? { form: bigPiece.form, glazes: bigPiece.glazes, beats: bigPiece.beats } : {}), ...storyBack },
     parts, gradient, demo, tools, seed, scene: motion.scene, effect, story: story.id, turn, ...(briefWords ? { brief: briefWords } : {}),
     pairs: { hero: heroPair, views: viewPairs, ...(sectionPairs ? { sections: sectionPairs } : {}) },
     patterns: library,
@@ -1881,6 +1912,8 @@ if (cmd === 'deal') {
   sd.bigLines(bigPiece, { turnRow: turn.row || '', photoPage: photoOnPage, architecture: { id: architecture.pick.id, holds: !!architecture.held } }).forEach((l, i) => i ? console.log(pad + l.split('<skill>').join(ref)) : line('big', l.split('<skill>').join(ref)));
   sd.sceneLines(scenes, { display: type.display?.family, text: type.text?.family }).forEach((l, i) => i ? console.log(pad + l) : line('scenes', l));
   if (scenes.some(s => s.ground)) sd.groundLines(scenes, { dark: !!(palette.bg && color.isDark(palette.bg)), hex: sceneHex }).forEach(l => console.log(pad + l));
+  if (storyBack.second) line('second', storyBack.second.row + ': ' + storyBack.second.how + '. The back half changes once more after the big piece, at the scene\'s full scale and on its dealt ground (plan.json big.second); small type on a flat panel there is the page dropping off.');
+  if (storyBack.callback) line('close back', storyBack.callback.row + ' ' + storyBack.callback.how + ' (plan.json big.callback).');
   // where the booking bar stands, dealt per page (deal.mjs BOOK_PLACES); the gate's book-match holds the page to it
   if (book) line('booking', comps.form === 'close-form' ? bookLine : String(bookLine).replace('the full form at the close', 'the full form in its ' + comps.form + ' section (the dealt form composition)'));
   if (action === 'trial') line('destination','Use a link button to the app. With no address use https://app.brand.example/signup and data-needs="sign-up address". List it first under Client must supply.');
@@ -1937,7 +1970,7 @@ if (cmd === 'deal') {
   if (leadNote) line('hero photo', leadNote);
   else if (!techPage || assets.has('photo')) line('photos', "show the subject itself with client pictures, a built view or a matching photograph (references/photos.md)");
   // fewer and right (fix-37 item 4): the brief's subject words in every search, five or six at most without the client's own, each in a named scene
-  if (photoOnPage || assets.has('photo') || pictureDeal.pick.family === 'photo') sd.photoLines(scenes, { brief: briefWords, trade, client: photosSupplied(briefWords), big: bigPiece }).forEach(l => line('photos', l));
+  if (photoOnPage || assets.has('photo') || pictureDeal.pick.family === 'photo') sd.photoLines(scenes, { brief: briefWords, trade, client: photosSupplied(briefWords), big: bigPiece, beats: stageBeats }).forEach(l => line('photos', l));
   line('reveals', reveals === 'rise' ? 'rise · the sections that carry a beat reveal as they enter, about a third to a half and two at least (the gate WARNs one entrance on more than 70% of the sections); the others sit still or carry a scroll detail: ' + (headingReveal ? 'data-reveal="heading" on its h2 (it arrives as the headings line says)' : 'data-reveal="lines" on its h2 (the lines rise from a mask)') + ', "stagger" on a list or grid and "up" on a block (the content follows 60 to 90ms apart), "up" or "stagger" on a picture or product window too (it takes the reveal size line); 600 to 900ms on the page\'s curve (a picture\'s larger reveal 1000ms), travel 16px for text, what arrives together at most 240ms apart, never a bounce; no reveal inside a block that itself reveals, none on an element that carries a data-scroll. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
     : reveals === 'fade' ? 'fade · mark one section content block data-reveal="fade".' : 'none');
   // the library deal: section patterns on their rows and motion moves, each with its blueprint
@@ -2082,6 +2115,52 @@ if (cmd === 'deal') {
     h.palettes.push(p.id); h.types.push(t.id);
     writeHistory(histFile, h);
   }
+} else if (cmd === 'swap-palette' || cmd === '--swap-palette') {
+  // the plan's "the next palette only when the first clashes with the client's own logo or photographs", as a command
+  // (fix-38 item 3; r18 Halde: the builder wanted the next palette and the gate failed it, since the gate reads
+  // plan.json): rewrites plan.json palette and colour.hex (the grounds keep their tokens), records the swap in
+  // history.json (paletteSwaps) and prints the new tokens. No id: the next palette that fits the same kind and trade.
+  //   node scripts/start.mjs swap-palette [<id>] [--why "the client's logo is red"] [--history .taste-skill/history.json]
+  const planFile = path.join(path.dirname(histFile), 'plan.json');
+  if (!fs.existsSync(planFile)) { console.error('start: swap-palette needs a plan: no ' + planFile + ' (run start.mjs plan first)'); process.exit(1); }
+  const plan = JSON.parse(fs.readFileSync(planFile, 'utf8'));
+  if (plan.palette === 'art' || !plan.palette) { console.error('start: this plan takes its colours from the artwork (palette art): nothing to swap; use start.mjs brand'); process.exit(2); }
+  const all = lib('palettes.json'), from = all.find(p => p.id === plan.palette);
+  const h = readHistory(histFile);
+  const swaps = Array.isArray(h.paletteSwaps) ? h.paletteSwaps : [];
+  const want = args[1] && !args[1].startsWith('--') ? args[1] : null;
+  const fam = tradeFit(plan.trade || '', plan.brief || '');
+  const darkFrom = from ? color.isDark(from.bg) : false;
+  const blockIdea = ['colour-blocks', 'one-field'].includes(plan.colour?.id);
+  const sd = await import('./scene-deal.mjs');
+  // the next ones: same darkness, the kind's grounds (a place: light and quiet), never beige, violet or a poster
+  // palette on a quiet page, fitting the trade's family and the colour idea; made for the trade first
+  const ok = p => p.id !== plan.palette && !swaps.some(s => s.from === p.id) && color.isDark(p.bg) === darkFrom && violetFree(p) && !beigePalette(p)
+    && (plan.temper !== 'quiet' || paletteOk(p)) && (plan.kind !== 'place' || placeGround(p)) && (!fam || (p.fits || []).includes(fam))
+    && (!blockIdea || sd.blockSuits(fam, plan.colour.id === 'one-field' ? p.bg : p.accent));
+  const next = all.filter(ok).sort((a, b) => ((b.trades || []).includes(plan.trade) - (a.trades || []).includes(plan.trade)));
+  const to = want ? all.find(p => p.id === want) : next[0];
+  if (!to) { console.error(want ? `start: no palette "${want}" in library/palettes.json` : 'start: no other palette fits this kind, trade and colour idea; name one: swap-palette <id>'); process.exit(2); }
+  if (to.id === plan.palette) { console.error('start: the plan already holds ' + to.id); process.exit(2); }
+  const notes = [];
+  if (fam && !(to.fits || []).includes(fam)) notes.push(to.id + ' does not fit ' + fam + ' (fits ' + (to.fits || []).join(', ') + ')');
+  if (blockIdea && !sd.blockSuits(fam, plan.colour.id === 'one-field' ? to.bg : to.accent)) notes.push('the colour idea ' + plan.colour.id + ' fills whole screens with ' + (plan.colour.id === 'one-field' ? to.bg : to.accent) + ', a colour ' + (fam || 'the trade') + ' does not wear');
+  if (color.isDark(to.bg) !== darkFrom) notes.push(to.id + ' turns the page ' + (darkFrom ? 'light' : 'dark'));
+  const tk = tokens(to);
+  plan.palette = to.id;
+  if (plan.colour && typeof plan.colour === 'object') plan.colour.hex = { '--p-bg': tk.bg, '--p-surface': tk.surface, '--p-accent': tk.accent, '--p-inv-bg': tk.invBg, '--p-inv-surface': tk.invSurface };
+  writeHistory(planFile, plan, 2);
+  const why = typeof opt('why') === 'string' ? opt('why') : '';
+  h.paletteSwaps = [...swaps, { from: from?.id || null, to: to.id, at: new Date().toISOString(), ...(why ? { why } : {}) }];
+  h.palettes.push(to.id);
+  writeHistory(histFile, h);
+  console.log(`SWAPPED palette ${from?.id || '?'} -> ${to.id} (${to.name}) in ${path.relative('.', planFile).split(path.sep).join('/')}; the grounds keep their tokens (${(plan.colour?.grounds || []).join(' ') || 'none'}); recorded in ${histFile}`);
+  console.log(`  bg ${tk.bg} surface ${tk.surface} ink ${tk.ink} accent ${tk.accent} accent-ink ${tk.accentInk} inv-bg ${tk.invBg} inv-surface ${tk.invSurface}`);
+  console.log(`  ${groundWord(tk.bg)} ground, ${hueWord(tk.accent)} accent; fits ${(to.fits || []).join(', ')}`);
+  for (const n of notes) console.log('  note: ' + n);
+  if (!want && next.length > 1) console.log('  the next ones after it: ' + next.slice(1, 4).map(p => p.id).join(', '));
+  console.log(`then: node scripts/start.mjs css --page ${plan.kind} --palette ${to.id} --type ${plan.type} --history ${histFile} (the :root block for the page; the gate reads plan.json, so the swapped palette passes)`);
+  console.log(`  plan line 2: "palette ${to.id}" and the one sentence on why it fits, plus why the first clashed${why ? ' (' + why + ')' : ''}`);
 } else {
   console.log('usage: node scripts/start.mjs plan --page <kind> [--sections N] [--carry words,list,photos,steps,figures] [--action booking|order|trial|visit|contact|link] [--booking stay|table|class] [--last-section form] | deal --page <kind> | css --page <kind> (--palette <id> | --brand <hex>) --type <id> [--radius soft] | brand --page <kind> --bg .. --ink .. --accent .. --type <id> | types --page <kind>\n  kind: ' + PAGES.join(' | '));
 }

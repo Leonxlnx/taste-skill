@@ -498,7 +498,7 @@
    "name": "Picture with a caption strip on the fold",
    "from": "Studios, hotels and makers whose film or photograph fills the screen with nothing on it while one strip on its bottom edge holds a single line and the action, like the strip under a film",
    "demo": "hero-caption-bar.html",
-   "job": "The picture fills the screen with nothing on it. One strip on the fold, on the page ground, holds the headline on one line (two under 1100px) on the left line and one button on the right line.",
+   "job": "The picture fills the screen with nothing on it. One strip on the fold, on the page ground, holds the headline on one line (two under 1100px) on the left line with the lead under it in one line, and on the right line one button with one short term beside it (delivery, hours or a price from): the hero's whole stack, house rule 3.",
    "types": {
     "place": 2,
     "service": 3,
@@ -533,7 +533,7 @@
    ],
    "grid": {
     "picture": "full bleed from the top edge to the strip",
-    "strip": "136px tall on the fold (168 under 1100px), on the page ground, no box and no rule: the h1 on the left line, centred on the height of the strip, one filled button on the right line",
+    "strip": "136px tall on the fold (168 under 1100px), on the page ground, no box and no rule: the h1 on the left line with a one-line lead under it (12 words at most, the text face at 18 to 20px), the pair centred on the height of the strip; one filled button on the right line with one short term beside it in the text face (no chip, no label)",
     "below": "on a phone the picture runs from the header to the strip (184px): two lines of headline and a full-width button"
    },
    "at1440": {

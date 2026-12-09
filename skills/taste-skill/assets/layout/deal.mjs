@@ -109,7 +109,7 @@ for (const m of ideaHeroes?.add || []) has.add(m);
 const bigPiece = typeof opt('big') === 'string' ? opt('big') : null;
 const bigFills = (h, big) => { const s = h.sig || {};
   if (big === 'photo-bleed') return !!s.bleed && ['behind', 'above'].includes(s.media);
-  if (big === 'product-turn' || big === 'exploded-assembly') return !!s.bleed || (['behind', 'below'].includes(s.media) && (h.needs || []).some(n => n.split('|').includes('object')));
+  if (big === 'product-turn' || big === 'exploded-assembly' || big === 'thrown-piece') return !!s.bleed || (['behind', 'below'].includes(s.media) && (h.needs || []).some(n => n.split('|').includes('object')));
   if (big === 'screen') return ['behind', 'below'].includes(s.media);
   return true; };
 const BIG_FORMS = ['bleed', 'foot'];
@@ -303,12 +303,14 @@ if (hero.id === 'place') {
 }
 const scale = dealAxis(scalesOf(hero), opt('scale'), (hist.heroScales || []).slice(-1));
 const align = alignsOf(hero) ? dealAxis(alignsOf(hero), opt('align'), (hist.heroAligns || []).slice(-1)) : null;
-const maxChars = maxCharsAt(hero, scale);
+// (the display size keeps its two lines down to 1280, where the measure narrows faster than the type: fix-38 item 8,
+// r18 Osteria: three h1 lines below 1440)
+const maxChars = scale === 'display' && hero.h1?.maxCharsAt?.display == null ? Math.floor(maxCharsAt(hero, scale) * 0.85) : maxCharsAt(hero, scale);
 // a group template whose size is its layout (fitted type, a small index headline) keeps its own size at its one scale:
 // the line names that size, not the kit's
 const KIT_PX = { quiet: [64, 36], large: [96, 44], display: [140, 52] };
 const ownSize = hero.file !== 'heroes.json' && scalesOf(hero).length === 1 && Array.isArray(hero.h1?.size) && Math.abs(hero.h1.size[0] - KIT_PX[scale][0]) > 8;
-const scaleLine = scale + ' (data-hero-scale="' + scale + '" on the hero)' + ': ' + (ownSize ? "the template's own size, about " + hero.h1.size[0] + 'px at 1440 and ' + hero.h1.size[1] + 'px at 390' + (/^fitted/.test(String(hero.h1.token)) ? ', fitted to the headline by its script' : '') + ', set by its stylesheet' : SCALES[scale]) + '; at most ' + maxChars + ' characters, so it stays on ' + ((hero.h1?.lines || [2])[0] === 1 ? 'one line' : 'two lines');
+const scaleLine = scale + ' (data-hero-scale="' + scale + '" on the hero)' + ': ' + (ownSize ? "the template's own size, about " + hero.h1.size[0] + 'px at 1440 and ' + hero.h1.size[1] + 'px at 390' + (/^fitted/.test(String(hero.h1.token)) ? ', fitted to the headline by its script' : '') + ', set by its stylesheet' : SCALES[scale]) + '; at most ' + maxChars + ' characters, so it stays on ' + ((hero.h1?.lines || [2])[0] === 1 ? 'one line' : 'two lines') + (scale === 'display' ? ' down to 1280' : '');
 const alignLine = !align ? null : align + (alignsOf(hero).length > 1 ? ' (data-hero-align="' + ALIGN_ATTR[align] + '" on the hero; the template takes ' + alignsOf(hero).join(' or ') + ')' : " (the template's only alignment)");
 
 const window = !!hero.window && has.has('ui') && tech;

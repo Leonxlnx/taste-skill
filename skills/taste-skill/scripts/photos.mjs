@@ -146,7 +146,7 @@ const TERMS = [
   [/\bgym\b|fitness|climb|boulder|boxing/i, ['climbing gym', 'gym interior', 'dumbbells']],
   [/dent(?:ist|al)|clinic|physio|doctor|medical/i, ['dental clinic', 'dental instruments', 'treatment room']],
   [/pizz|wood-?fired/i, ['wood fired pizza oven', 'pizza dough', 'pizza peel']],
-  [/potter|ceramic|clay/i, ['pottery wheel', 'pottery studio', 'ceramics workshop']],
+  [/potter|ceramic|clay|stoneware/i, ['pottery wheel', 'pottery studio', 'ceramics workshop', 'stoneware tableware', 'potter hands clay']],
   [INTERIOR, ['living room interior', 'kitchen interior', 'bedroom interior', 'dining room interior']],
   [/studio|atelier/i, ['artist studio', 'design studio', 'photography studio']],
   [/bike|bicycle|cycl/i, ['bicycle workshop', 'bicycle repair stand', 'bicycle mechanic', 'city bicycle', 'cargo bicycle']],
@@ -800,8 +800,26 @@ const NOT_HOME = /\b(?:restaurant|caf[eé]|coffee|bar|pub|bistro|hotel|hostel|in
 export const homeRoom = (q, trade) => INTERIOR.test(String(trade || '')) || (HOME_ROOM.test(q) && !NOT_HOME.test(q));
 const NOT_A_ROOM = /\b(?:restaurants?|caf[eé]s?|coffee ?(?:shop|house)s?|(?<!breakfast )bars?(?! ?stools?)|pubs?|bistros?|brasseries?|diners?|canteens?|hotels?|hostels?|lobb(?:y|ies)|stores?|shops?|showrooms?|boutiques?|malls?|ikea|brands?|logos?|trademarks?|people|persons?|m[ae]n|wom[ae]n|girls?|boys?|couples?|portraits?|selfies?|staff|crowds?|seated|posing|née)\b|\bsitting\b(?! ?rooms?)|\bin (?:his|her|their) (?:apartment|home|house|flat|room)\b/i;
 export const offRoom = (title, categories = '') => NOT_A_ROOM.test(String(title) + ' | ' + String(categories));
-export const searchText = (q, trade) => q + ' filetype:bitmap -painting -paintings -drawing -engraving -illustration -lithograph -poster -map' +
-  (homeRoom(q, trade) ? ' -people -woman -man -portrait -restaurant -cafe -bar -hotel -store -shop -showroom -ikea' : '');
+// a living maker (handmade goods, a studio, a workshop) without its own photographs: the search wants today's pieces in
+// use and in the studio (on a table, in hands, on the wheel, in the kiln room, a shelf of the range), never a museum's
+// catalogue shot of an old piece on grey seamless (fix-38 item 4; r18 Halde: tea bowls from museum collections). A brief
+// that is itself a museum, a gallery or an antiques dealer keeps them. MUSEUM_WORDS is the list the gate's museum-photo
+// check reads too (gate-38 item 6)
+export const MAKER_BRIEF = /hand-?made|hand ?thrown|thrown on the wheel|stoneware|earthenware|porcelain|ceramic|potter|\bkiln|glaze|\bstudio\b|workshop|atelier|\bmakers?\b|weav(?:e|er|ing)|woodwork|joiner|leather ?work|blacksmith|letterpress|bookbind/i;
+export const MUSEUM_BRIEF = /\bmuseums?\b|\bantiques?\b|\bantiquarian|\bauction|\bheritage\b|archaeolog|\bcollectors?\b|\bart gallery|\bgallery of\b/i;
+export const MUSEUM_WORDS = /museum|musée|museo|smithsonian|\bdynast(?:y|ies)\b|\bperiod\b|\baccession\b|\bcollections? of\b|\bantiques?\b|\bantiquit|\bcentur(?:y|ies)\b|\bB\.?C\.?E?\b|\b(?:1[0-8]\d\d|19[0-6]\d)s?\b/i;
+// a potter's stand-in names its craft in the title or categories (a "stoneware bowl" search also finds the Super Bowl)
+const POTTERY_BRIEF = /stoneware|earthenware|porcelain|ceramic|potter|\bkiln|glaze/i;
+const POTTERY_FILE = /stoneware|earthenware|porcelain|ceramic|potter|pottery|\bkiln|glaze|\bclay\b|tableware|crockery/i;
+export const offCraft = (brief, words) => POTTERY_BRIEF.test(String(brief || '')) && !POTTERY_FILE.test(String(words || ''));
+export const makerBrief = (brief) => MAKER_BRIEF.test(String(brief || '')) && !MUSEUM_BRIEF.test(String(brief || ''));
+export const museumFile = (words) => MUSEUM_WORDS.test(String(words || ''));
+// in use, in the studio, made today: these rank first among a maker's candidates
+const IN_USE = /\b(?:table|tableware|dinner|breakfast|lunch|meal|food|served|serving|hands?|wheel|throwing|thrown|kiln|studio|workshop|shel(?:f|ves)|glazing|potter|making|handmade|contemporary|modern|cafe|kitchen)\b/i;
+export const inUse = (words) => IN_USE.test(String(words || ''));
+export const searchText = (q, trade, maker = false) => q + ' filetype:bitmap -painting -paintings -drawing -engraving -illustration -lithograph -poster -map' +
+  (homeRoom(q, trade) ? ' -people -woman -man -portrait -restaurant -cafe -bar -hotel -store -shop -showroom -ikea' : '') +
+  (maker ? ' -museum -dynasty -antique -accession -century' : '');
 const DRAWN = `rather than a photograph of the wrong room, build the section type-led (or around the product's UI) and list the photograph to shoot under Client must supply; never a drawing in a photograph's place (house rule 6)`;
 const stripHtml = (s) => String(s || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 async function searchCmd() {
@@ -812,7 +830,8 @@ async function searchCmd() {
   const brief = (() => { try { return String(JSON.parse(fs.readFileSync(path.join(out, '.taste-skill', 'plan.json'), 'utf8')).brief || ''); } catch { return ''; } })();
   const trade = /^studios?$/i.test(tradeWord) && INTERIOR.test(brief) ? 'interior design studio' : tradeWord;
   const briefSays = [brief, typeof opt('brief') === 'string' ? opt('brief') : ''].join(' ').trim();
-  let against = 0;
+  let against = 0, museum = 0, offCraftN = 0;
+  const maker = makerBrief([briefSays, tradeWord].join(' '));
   const queries = words ? [words] : termsFor(trade);
   if (!queries.length) die(tradeWord ? `no search words for "${tradeWord}": name the subject, e.g. photos.mjs search "${tradeWord} interior" (a game: its setting in plain words, "flooded coastal town at dusk")` : 'usage: photos.mjs search "<what the photograph shows>" [--trade <trade>] [--count 12] [--min 1600] [--orientation landscape|portrait] [--out .]');
   const count = Math.max(1, Math.min(60, parseInt(opt('count', 12), 10) || 12));
@@ -826,8 +845,8 @@ async function searchCmd() {
     const u = 'https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({
       action: 'query', format: 'json', formatversion: '2', generator: 'search', gsrnamespace: '6', gsrlimit: '50',
       // photographs only: paintings, prints and drawings of the subject are left out by their categories' words
-      gsrsearch: searchText(q, trade),
-      prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|ObjectName|Restrictions|Categories',
+      gsrsearch: searchText(q, trade, maker),
+      prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|ObjectName|Restrictions|Categories|DateTimeOriginal|Credit',
     });
     let data = null, err = '';
     for (let attempt = 0; attempt < 4 && !data; attempt++) {
@@ -853,6 +872,10 @@ async function searchCmd() {
       // a file whose title or categories take the other side of the brief's words (a modern stoneware shop, a museum's
       // antique bowl; fresh pasta, a jar of dried) is never a candidate (fix-31, r14 Halde and Osteria)
       if (briefSays && contradicts(briefSays, norm(title + ' ' + val('ObjectName') + ' ' + val('Categories')).replace(/-/g, ' '))) { against++; continue; }
+      // a living maker's stand-in is never a museum's catalogue piece (title, categories or credit name a museum, a
+      // dynasty, a period, an accession, a century or an old year)
+      if (maker && museumFile([title, val('ObjectName'), val('Categories'), val('Credit')].join(' | '))) { museum++; continue; }
+      if (maker && offCraft(briefSays, title + ' | ' + val('ObjectName') + ' | ' + val('Categories'))) { offCraftN++; continue; }
       const ratio = Math.round((ii.width / ii.height) * 100) / 100;
       const orientation = ratio >= 1.05 ? 'landscape' : ratio <= 0.95 ? 'portrait' : 'square';
       if (orient && orient !== true && orientation !== orient) continue;
@@ -864,10 +887,12 @@ async function searchCmd() {
       mine.push({ id, source: 'commons', url: String(ii.url).split('?')[0], width: ii.width, height: ii.height, ratio, orientation, by: commonsBy(val('Artist')), licence,
         licenceUrl: okUrl(val('LicenseUrl'), LINK_HOSTS.commons.licence) ? val('LicenseUrl') : (/public domain|pd/i.test(licence) ? 'https://creativecommons.org/publicdomain/mark/1.0/' : ''), page: String(ii.descriptionurl).split('?')[0],
         alt: val('ObjectName') || title, subject: typeof opt('subject') === 'string' ? opt('subject') : 'stand-in', tone: 'mid', calm: 'none',
-        standIn: true, query: q, series, ...(tradeWord ? { trade: tradeWord } : {}), at: new Date().toISOString() });
+        standIn: true, query: q, series, ...(tradeWord ? { trade: tradeWord } : {}), ...(Math.max(ii.width, ii.height) < 1600 ? { small: true } : {}),
+        ...(maker ? { inUse: inUse(title + ' ' + val('ObjectName') + ' ' + val('Categories')), year: parseInt((val('DateTimeOriginal').match(/\b(?:19|20)\d\d\b/) || [])[0], 10) || null } : {}), at: new Date().toISOString() });
     }
     // fresh first: a file another build fetched lately goes behind the others of its query
-    mine.sort((a, b) => (recent.has(a.id) ? 1 : 0) - (recent.has(b.id) ? 1 : 0));
+    // a maker's: in use or in the studio first, then the recent photographs (2010 on)
+    mine.sort((a, b) => (recent.has(a.id) ? 1 : 0) - (recent.has(b.id) ? 1 : 0) || (maker ? (b.inUse ? 1 : 0) - (a.inUse ? 1 : 0) || ((b.year || 0) >= 2010) - ((a.year || 0) >= 2010) : 0));
     results.push(...mine.slice(0, per));
     if (qi < queries.length - 1) await sleep(1200);   // Commons answers 429 to quick runs
   }
@@ -891,6 +916,8 @@ async function searchCmd() {
   if (failed.length) console.log('\nnot searched: ' + failed.join('; '));
   if (against) console.log(`
 ${against} left out: the title or categories contradict the brief's words (antique or museum pieces for modern goods, dried for fresh)`);
+  if (offCraftN) console.log(`\n${offCraftN} left out: the title and categories name no pottery (stoneware, ceramic, glaze, clay)`);
+  if (museum) console.log(`\n${museum} left out: museum catalogue pieces (museum, dynasty, period, accession, century or an old year in the title, categories or credit), never a living maker's stand-in`);
   if (offRooms) console.log(`\n${offRooms} left out: the title or categories name a restaurant, cafe, bar, hotel, shop, brand or a person, not a room of a home`);
   if (!keep.length) { console.log(`nothing fits: other words (the subject plainly, "bicycle workshop", "hotel room"), --min 1200, or leave the slot to the client's own photograph or type`); if (rooms) console.log(DRAWN); return; }
   console.log(`\n- candidates only: open each page and look at the file full size. Keep a frame only when it shows the subject sharp, in plain colour, with no readable name, logo or sign of another business, no face shown as the client's staff or guests, no landmark passed off as the client's place; one light and grade across the set (references/photos.md, Live search)

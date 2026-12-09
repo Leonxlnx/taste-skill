@@ -50,6 +50,9 @@ language a page.
 
 ## Live search (stand-ins for what the library lacks)
 
+A living maker (handmade goods, a studio, a workshop) gets today's pieces in use: on a table, in hands, on the wheel, in the kiln room, a shelf of the range. Museum catalogue shots (museum, dynasty, period, accession, century or an old year in the file's title, categories or credit) are left out unless the brief is a museum or antiques; a bleed or stage picture is 1600 px or more on its long side.
+Thrown and turned goods (pottery, stoneware, porcelain, turned wood, blown glass) without the client's own photographs are dealt the three kit's thrown piece: the open collections hold no right stand-in for one studio's pieces, so photographs there show only use and setting, and only where a right one exists.
+
 `photos.mjs search` asks Wikimedia Commons for photographs (JPEG, 1600 px wide or more; CC0 or public domain, never
 CC BY or CC BY-SA; files named as paintings, drawings, maps, logos or posters left out; one file of a series) and keeps the
 results in `.taste-skill/found.json` under `--out`, so `fetch` and `credits` take their ids (`f` and a number) like
@@ -208,7 +211,7 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
 - A photograph in a menu, a tab panel, a carousel or a sideways row keeps `loading="lazy"` in the source like every picture below the fold: the kit's `system.js` turns every lazy picture eager once the page has loaded and the browser is idle, so a row that moves sideways (where the browser's own lazy loading may never fire) has its files before it is reached, and perf still reads the source as lazy. Without `system.js`, load such a row's pictures eagerly with `fetchpriority="low"`. Only a kit scene's own stage pictures load eagerly in the source (the scene's script needs them), and perf counts a copy of one file once. Set `object-position` to keep the subject in the phone crop.
 - **Show the complete photograph.** Keep individual photos free of blur and of masks or zooms of your own: the kit's dealt entrance and picture reveal (a clip, a settle from 1.06 to 1.08, a 40px rise; `motion.md`) and a dealt scroll move or scene that holds it are the only moves a photograph takes. Shoot 1440,
   1024, 768 and 390 and look for any empty frame (a grey, blank or half-loaded frame counts): an empty ground is a fault.
-- Keep decorative halftone, dither, duotone, grain, glitch and canvas effects on non-photo grounds. Use a corrective grade only to bring a mismatched photo set to a common light and warmth.
+- Keep decorative halftone, dither, duotone, grain, glitch and canvas effects on non-photo grounds. The one exception is a treatment the plan deals as the picture idea (photo duotone, halftone or dither, on its cue words: a festival, a press, a developer tool), applied to every photograph alike; the deal never gives one to handmade goods or food, whose colours are what is sold. Use a corrective grade only to bring a mismatched photo set to a common light and warmth.
 - Keep the linked picture still and change its border or title underline (`motion.md`). Apply the corners from the PLAN.
 
 ## Credits and words (PH-38, CO-22)

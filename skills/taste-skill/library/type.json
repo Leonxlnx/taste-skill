@@ -492,7 +492,8 @@
    "product": 3,
    "tech": 1,
    "gaming": 2,
-   "service": 1
+   "service": 1,
+   "software": 2
   },
   "moods": [
    "bold",
@@ -1200,7 +1201,9 @@
   "class": "serif",
   "kinds": {
    "product": 3,
-   "service": 2
+   "service": 2,
+   "software": 2,
+   "tech": 1
   },
   "moods": [
    "refined",
@@ -2180,6 +2183,48 @@
    "merch",
    "soda"
   ]
+ },
+ {
+  "id": "sofia-condensed",
+  "class": "condensed",
+  "kinds": {
+   "software": 3,
+   "tech": 2,
+   "product": 1
+  },
+  "moods": [
+   "technical",
+   "precise",
+   "bold"
+  ],
+  "display": {
+   "family": "Sofia Sans Condensed",
+   "w": [
+    400,
+    800
+   ],
+   "tech": 700,
+   "stretch": "100%",
+   "tracking": -0.01,
+   "trackingXl": -0.015,
+   "scale": 1.1,
+   "letters": "wght"
+  },
+  "text": {
+   "family": "Sofia Sans",
+   "w": [
+    400,
+    600
+   ]
+  },
+  "mono": {
+   "family": "JetBrains Mono",
+   "w": [
+    400,
+    500
+   ]
+  },
+  "suits": "developer tools, data and infrastructure that want a tall, firm headline with a plain reading face beside it"
  },
  {
   "id": "saira",
