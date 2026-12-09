@@ -731,7 +731,15 @@ function armCount(el) {
 // <html data-heading-reveal="lines | words | blur | fade | none">, dealt by the plan. A copied kit section no longer
 // decides the look; a page without the attribute gets the plain fade-up
 const HEADING_REVEALS = ['lines', 'words', 'blur', 'fade', 'none'];
-const kindOf = el => el.dataset.reveal !== 'heading' ? el.dataset.reveal : HEADING_REVEALS.includes(html.dataset.headingReveal) ? html.dataset.headingReveal : 'fade';
+// a picture move is the plan's one motion idea or nothing (clean-1 item 1, r20: clip wipes, scale-ins and parallax dealt
+// for variety read as random): data-reveal="clip" or "scale" and data-scroll="parallax" or "drift" play only on an
+// element marked data-move (the dealt move, references/motion.md) or inside one; every other picture takes the quiet fade
+const named = el => !!el.closest('[data-move]');
+const PICTURE_MOVES = ['clip', 'scale'];
+const kindOf = el => {
+  const k = el.dataset.reveal !== 'heading' ? el.dataset.reveal : HEADING_REVEALS.includes(html.dataset.headingReveal) ? html.dataset.headingReveal : 'fade';
+  return PICTURE_MOVES.includes(k) && !named(el) ? 'picture' : k;
+};
 // words (or letters) arrive one after the other, each fading up a third of its height; all are on their way within 400ms
 function riseWords(el, delay, chars) {
   const split = splitLines(el, true);
@@ -748,12 +756,13 @@ function riseWords(el, delay, chars) {
 }
 let revealIO = null;
 const armed = new Set();
-// two sizes of reveal a page (2.5.4 fix-25: r13's six pages revealed everything with one 16px fade-up): text keeps its
-// small rise, and a picture or a product window takes the page's larger one, dealt by the plan as
-// <html data-picture-reveal="rise | clip">: rise, 40px as it settles from .97 and fades in; clip, uncovered from its
-// lower edge up (past its edges, so a shadow is never cut), the photograph inside settling from 1.06 where its frame
-// crops it. A picture is an img, video, canvas or drawn screen ([data-ui]), or a block one of them fills (55% of it)
+// every picture appears quietly (clean-1 item 1): a picture or product window that reveals fades in with a 14px rise,
+// 600ms, once, on an ease-out; no clip, no scale. <html data-picture-reveal="fade"> (or none) is that default; the older
+// larger reveals stay only by name: "rise", 40px as it settles from .97; "clip", uncovered from its lower edge up, the
+// photograph inside settling from 1.06 where its frame crops it. A picture is an img, video, canvas or drawn screen
+// ([data-ui]), or a block one of them fills (55% of it)
 const PICTURE_REVEALS = ['rise', 'clip'];
+const QUIET = 'cubic-bezier(.25, 1, .5, 1)', QUIET_MS = 600, QUIET_RISE = 14;
 const area = el => { const r = el.getBoundingClientRect(); return r.width * r.height; };
 function isPicture(el) {
   if (el.matches('img, video, picture, canvas, [data-ui]')) return true;
@@ -762,7 +771,13 @@ function isPicture(el) {
   return [...el.querySelectorAll('img, video, canvas, [data-ui]')].some(p => area(p) >= a * .55);
 }
 function revealPicture(el, delay) {
-  const how = PICTURE_REVEALS.includes(html.dataset.pictureReveal) ? html.dataset.pictureReveal : 'rise';
+  const how = PICTURE_REVEALS.includes(html.dataset.pictureReveal) ? html.dataset.pictureReveal : 'fade';
+  const [x = '0px', y = '0px'] = own(el, 'translate').split(' ').filter(Boolean), b = parseFloat(own(el, 'scale')) || 1;
+  if (how === 'fade') {
+    el.animate([{ opacity: 0, translate: `${x} calc(${y} + ${QUIET_RISE}px)` }, { opacity: 1, translate: `${x} ${y}` }],
+      { id: 'kit-picture-reveal', duration: QUIET_MS, delay, easing: QUIET, fill: 'backwards' });
+    return;
+  }
   if (how === 'clip' && getComputedStyle(el).clipPath === 'none') {
     el.animate([{ clipPath: 'inset(100% -40px -40px -40px)' }, { clipPath: 'inset(-40px -40px -40px -40px)' }], { id: 'kit-picture-reveal', duration: 1000, delay, easing: OUT, fill: 'backwards' });
     const pic = el.matches('img, video') ? null : el.querySelector('img, video');
@@ -770,7 +785,6 @@ function revealPicture(el, delay) {
     if (crops) pic.animate(settleFrames(pic, 1.06), { id: 'kit-picture-reveal', duration: 1200, delay, easing: OUT, fill: 'backwards' });
     return;
   }
-  const [x = '0px', y = '0px'] = own(el, 'translate').split(' ').filter(Boolean), b = parseFloat(own(el, 'scale')) || 1;
   el.animate([{ opacity: 0, translate: `${x} calc(${y} + 40px)`, scale: String(b * .97) }, { opacity: 1, translate: `${x} ${y}`, scale: String(b) }],
     { id: 'kit-picture-reveal', duration: 1000, delay, easing: OUT, fill: 'backwards' });
 }
@@ -782,6 +796,7 @@ function play(el, delay) {
   if (kind === 'blur') { el.animate([{ opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)' }], { duration: 700, delay, easing: SOFT, fill: 'backwards' }); return delay + STAGGER; }
   if (kind === 'fade') { el.animate(RISE(14), { duration: 700, delay, easing: SOFT, fill: 'backwards' }); return delay + STAGGER; }
   if (kind === 'lines') return riseLines(el, delay).end + 120;
+  if (kind === 'picture') { revealPicture(el, delay); return delay + STAGGER; }
   if (kind === 'stagger') { [...el.children].forEach((c, i) => riseOrPicture(c, delay + Math.min(i * STAGGER, BATCH))); return delay + el.children.length * STAGGER; }
   if (kind === 'scale') {
     const pic = el.querySelector('img, video, picture') || el;
@@ -823,11 +838,13 @@ function reveals2() {
     // one move on one element: a block the scroll already moves takes no rise or scale on top (a clip cover and a
     // count stay), and nothing reveals inside a block that itself rises or staggers (the travel would add up)
     const outer = el.parentElement?.closest('[data-reveal="up"], [data-reveal="stagger"]');
-    if ((el.hasAttribute('data-scroll') && !['clip', 'count'].includes(kindOf(el))) || (outer && !outer.closest('.hero'))) { el.classList.add('is-in'); continue; }
+    const scrolls = el.hasAttribute('data-scroll') && !(QUIET_SCROLL.includes(el.dataset.scroll) && !named(el));
+    if ((scrolls && !['clip', 'count'].includes(kindOf(el))) || (outer && !outer.closest('.hero'))) { el.classList.add('is-in'); continue; }
     // already on the first screen when the script runs: it stays as the visitor first saw it
     if (el.getBoundingClientRect().top < innerHeight * .9) { el.classList.add('is-in'); continue; }
     if (el.dataset.reveal === 'count') el.__mCountRun = armCount(el);
     el.classList.add('m-rv');
+    if (kindOf(el) === 'clip') el.classList.add('m-rv-clip');
     armed.add(el);
     revealIO.observe(el);
   }
@@ -1076,12 +1093,15 @@ function cursorLabels() {
   });
 }
 
+const QUIET_SCROLL = ['parallax', 'drift'];
 function scrollParts() {
   document.querySelectorAll('[data-hover="index"]').forEach(p => { try { indexList(p); } catch (e) { console.warn('motion.js: index list', e); } });
   const parts = [...document.querySelectorAll('[data-scroll]')].filter(el => !el.__mSc);
   for (const part of parts) {
     part.__mSc = 1;
     const kind = part.dataset.scroll;
+    // a picture that travels in its frame only as the dealt move (motion.css holds the rest still)
+    if (QUIET_SCROLL.includes(kind) && !named(part)) continue;
     try {
       // inside a pinned stage: the rAF loop reads the track's pass (pinTrack, above)
       if (live() && mayPin(part)) { part.classList.add('m-pin-p'); if (kind === 'words') words(part); progressParts.add(part); continue; }

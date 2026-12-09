@@ -64,7 +64,7 @@ CSS does the rest with `calc()` on `--p`. Helpers:
   `--o-end` of the range; the picture settles from scale 1.2 around `--o-origin`.
 - `.sc-travel`: a line wider than the screen crosses it.
 - `.sc-rise`: the lines of a heading (its direct children) rise out of a mask once, on arrival.
-- `.sc-depth`: the picture in the frame moves at `--depth` (.88) of the scroll speed;
+- `.sc-depth`: the picture in the frame moves at `--depth` (.88) of the scroll speed, only when the plan's one motion idea is this picture move (mark the frame `data-move`; without it the picture stands still);
   `.sc-fore` is a foreground piece at 1.15.
 - `.sc-fill`: a sentence fills in word by word from 25% to full as it crosses the screen
   (inside a pinned scene: over `data-fill="a b"` of the pin).

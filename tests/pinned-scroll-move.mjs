@@ -5,7 +5,8 @@
 // its own code).
 // One headless Chrome at 1440x900 with motion live, on the pinned-chapter skeleton's markup (architecture.css and
 // architecture.js): a three-step .ar-pinned track whose stage holds a picture with data-scroll="open" (range enter) and
-// one with data-scroll="grow", the stage itself with data-scroll="parallax", and a plain grow outside any track.
+// one with data-scroll="grow", the stage itself with data-scroll="parallax" (marked data-move: a picture travels only as
+// the dealt move since clean-1 item 1), and a plain grow outside any track.
 //   - while the stage is held (the track's top from 0 to past one screen up) the open's --m-p rises from about .5 to 1
 //     and the grow's (cover) rises the whole hold; the stage is really held (its top stays at 0);
 //   - the parts inside the track carry m-pin-p; the plain grow outside does not and still runs on its own pass;
@@ -35,7 +36,7 @@ const pageHtml = (noTimeline) => `<!doctype html><html lang="en" data-type="soft
 <style>body{margin:0} .filler{min-height:120vh;padding:80px} #outside{height:60vh;margin:40px}</style></head><body><main>
 <section class="filler"><h1>Before</h1><div id="outside" data-scroll="grow" style="background:#456"></div></section>
 <section class="ar-pinned" id="turn" data-ar-track data-ar-steps>
-  <div class="ar-stage" id="stage" data-scroll="parallax">${plate(0, ' id="open" data-scroll="open"')}${plate(1, ' id="grow" data-scroll="grow"')}${plate(2)}</div>
+  <div class="ar-stage" id="stage" data-scroll="parallax" data-move="stage-depth">${plate(0, ' id="open" data-scroll="open"')}${plate(1, ' id="grow" data-scroll="grow"')}${plate(2)}</div>
   <div class="ar-pinned__steps">
     <article class="ar-step" data-ar-step="0"><div class="ar-step__card"><h2>The turn</h2><p>One sentence.</p></div></article>
     <article class="ar-step" data-ar-step="1"><div class="ar-step__card"><h3>What changes</h3><p>One sentence.</p></div></article>

@@ -242,9 +242,10 @@ html.scn-motion .sc-rise > :nth-child(4) { --rise-i: 3; }
 html.scn-motion .sc-rise.is-in > * { transform: none; clip-path: inset(0 -.12em -.2em -.12em); }
 
 /* .sc-depth: the picture inside the frame moves at --depth (default .88) of the scroll speed; scene.js writes --dy.
+   Only as the plan's one motion idea: on a frame marked data-move or inside one; otherwise it stands still.
    .sc-fore: a foreground piece moves faster (default 1.15). */
 .sc-depth { overflow: clip; }
-html.scn-on .sc-depth > :is(img, video, canvas, picture) { scale: var(--depth-scale, 1.16); translate: 0 var(--dy, 0px); will-change: translate; }
+html.scn-on .sc-depth:is([data-move], [data-move] *) > :is(img, video, canvas, picture) { scale: var(--depth-scale, 1.16); translate: 0 var(--dy, 0px); will-change: translate; }
 html.scn-on .sc-fore { translate: 0 var(--dy, 0px); will-change: translate; }
 
 /* .sc-fill: a sentence fills in word by word, from 25% to full, as it crosses the screen; scene.js splits the words
