@@ -2,7 +2,8 @@
 // big-webgl (v2.5.5, gate-35 item 5): WebGL is fine on any kind when it is the plan's big piece ([data-big]: the three
 // kit's product turn, a drawn scene); a shader ground ([data-fx]) stays tech only. consistency.mjs --quick at 1440 on two
 // place pages that each draw one WebGL canvas: inside [data-big] no effects-fit or effect-kind finding; the same canvas
-// as a [data-fx] ground still FAILs.
+// as a [data-fx] ground still FAILs. fix-42 item 4 (r20 Chasa waived it): the plan's second piece, marked data-also="<id>"
+// as plan.json big.also names it, is the page's picture too; the same data-also with no plan naming it still FAILs.
 //   TASTE_SKILL_TMP=<dir> node tests/big-webgl.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -29,8 +30,9 @@ const page = (host, heroBg = '') => `<!doctype html><html lang="en"><head><meta 
   const gl = c.getContext('webgl'); if (gl) { gl.clearColor(0.8, 0.75, 0.7, 1); gl.clear(gl.COLOR_BUFFER_BIT); }
 </script></body></html>`;
 const photo = fs.readdirSync(path.join(SKILL, 'assets', 'photos', 'img')).find((f) => /-1800\.webp$/.test(f));
-const run = async (name, host, heroBg) => {
+const run = async (name, host, heroBg, plan) => {
   const dir = path.join(tmp, name); fs.mkdirSync(dir);
+  if (plan) { fs.mkdirSync(path.join(dir, '.taste-skill')); fs.writeFileSync(path.join(dir, '.taste-skill', 'plan.json'), JSON.stringify(plan)); }
   fs.copyFileSync(path.join(SKILL, 'assets', 'photos', 'img', photo), path.join(dir, 'photo.webp'));
   fs.writeFileSync(path.join(dir, 'index.html'), page(host, heroBg));
   const r = await runCheck([path.join(SKILL, 'scripts', 'consistency.mjs'), path.join(dir, 'index.html'), '--quick', '--type', 'place', '--widths', '1440', '--json', '--no-sweep', '--no-narrow', '--profile', path.join(dir, 'prof'), '--out', path.join(dir, 'out'), '--no-study', '--no-rules', '--no-motion', '--no-finish'], dir, 480000);
@@ -48,4 +50,10 @@ assert.equal(big.scale.length, 0, 'a hero whose photograph covers the first scre
 assert(fx.scale.length, 'the same quiet hero with no picture still WARNs no-scale-contrast: ' + show(fx.scale));
 ok('no-scale-contrast: a quiet headline over a full photograph passes, the same hero with no picture WARNs');
 ok(`WebGL in the big piece passes on a place page; as a [data-fx] ground it FAILs (${[...new Set(fx.map((f) => f.check))].join(', ')})`);
+const planAlso = { big: { id: 'photo-bleed', row: '#hero', how: 'the photograph full bleed', also: { id: 'terrain-flyover', row: '#bowl', how: 'the valley flown over', role: 'split' } } };
+const also = await run('also', 'data-also="terrain-flyover"', true, planAlso);
+assert.deepEqual(also.map((f) => f.check), [], 'the plan\'s second piece (data-also, named in plan.json big.also) on a place page: ' + show(also));
+const stray = await run('stray', 'data-also="terrain-flyover"', true, { big: { id: 'photo-bleed', row: '#hero', how: 'the photograph full bleed' } });
+assert(stray.some((f) => f.check === 'effects-fit'), 'a data-also the plan does not name still FAILs effects-fit: ' + show(stray));
+ok('the plan\'s data-also piece passes effects-fit and effect-kind; a data-also the plan does not name still FAILs');
 fs.rmSync(tmp, { recursive: true, force: true });
