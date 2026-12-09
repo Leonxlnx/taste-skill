@@ -154,6 +154,9 @@ export function patternChecks(html, dot) {
   // data-align="centre" only on the section of a pattern dealt (or swapped in) with a centred heading
   const centred = new Set(dealt.filter(s => (s.align || patternAlign(s.id)) === 'centre').map(s => s.id));
   for (const [from, sw] of swap) if (dealt.some(s => s.id === from) && patternAlign(sw.to) === 'centre') centred.add(sw.to);
+  // the dealt close when it is a kit section that centres its heading (r20 Tracewell: sec-close-cta-centred-heading-band-
+  // turns-colour, dealt as the close and told "a centred two-line heading", FAILed pattern-align)
+  if (typeof plan.close === 'string' && patternAlign(plan.close) === 'centre') centred.add(plan.close);
   for (const a of aligned(strip(html))) {
     if (a.pattern && centred.has(a.pattern)) continue;
     if (a.part && partCentred().has(a.part)) continue;

@@ -285,6 +285,12 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   assert.match(f[0].msg, /sec-tile-pair-caption-inside, which the plan did not deal with a centred heading/);
   f = patternChecks(centredOk + `<section data-align="center">${body}</section>`, dot);
   assert.deepEqual(f.map(x => x.check), ['pattern-align'], 'data-align on a section with no pattern: ' + JSON.stringify(f));
+  // the dealt close from the kit with its own centred heading carries data-align="centre" too (r20 Tracewell)
+  { const pj = JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8'));
+    fs.writeFileSync(path.join(dot, 'plan.json'), JSON.stringify({ ...pj, close: 'sec-close-cta-centred-heading-band-turns-colour' }));
+    f = patternChecks(centredOk + `<section data-pattern="sec-close-cta-centred-heading-band-turns-colour" data-align="centre">${body}</section>`, dot);
+    assert.deepEqual(f, [], 'a centred kit close with data-align="centre": ' + JSON.stringify(f));
+    fs.writeFileSync(path.join(dot, 'plan.json'), JSON.stringify(pj)); }
   const printed = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'place', '--trade', 'bakery', '--carry', 'photos,list', '--seed', 'lib-plan', '--no-recent', '--no-record', '--redeal'], { cwd: dir, encoding: 'utf8', windowsHide: true, timeout: 60000 });
   assert.equal(printed.status, 0, printed.stderr);
   const p2 = JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8'));
