@@ -60,7 +60,7 @@ Attributes: `data-src` and `data-focus` (photo grounds), `data-time` and `data-h
 The software pages that read as finished carry the product itself at full bleed: the real app, large, cut by the edge of the screen. `screen` sets the page's own product screen that way; it paints nothing.
 
 ```html
-<section class="ground hero" data-ground="screen" data-quiet="top" data-scroll="scrub" data-range="exit" data-push="in">
+<section class="ground hero" data-ground="screen" data-big="screen" data-quiet="top" data-scroll="scrub" data-range="exit" data-push="in">
   <div class="copy"><h1>...</h1><p>...</p><a class="btn" href="#">...</a></div>
   <div class="gr-screen" role="img" aria-label="What the screen shows, in one sentence">
     <div class="app" inert aria-hidden="true"> ... the app at its own width, 1200 to 1440 px ... <div data-screen-focus> ... </div> ... </div>
