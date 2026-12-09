@@ -624,7 +624,8 @@
         if (sc.contains(t) || t.closest('nav, header, [data-part^="nav"]') || !t.getClientRects().length) continue;
         const r = t.getBoundingClientRect(); tb = Math.max(tb, r.bottom - box.top); tr = Math.max(tr, r.right - box.left);
       }
-      const nav = el.querySelector('nav, header, [data-part^="nav"]');
+      // the page's nav or header, never one inside the app (an app's own <header> bar would push the screen out of the box)
+      const nav = [...el.querySelectorAll('nav, header, [data-part^="nav"]')].find((n) => !sc.contains(n));
       const top0 = nav ? Math.max(0, nav.getBoundingClientRect().bottom - box.top) : 0;
       const narrow = W < 720, side = !narrow && (el.dataset.quiet || 'top') === 'left';
       const gap = Math.max(24, Math.min(64, W * 0.04)), pad = Math.max(20, Math.min(64, W * 0.045));
@@ -720,7 +721,7 @@
       textInk: tone(el, '--ink', '#fff'),
       quietSide: el.dataset.quiet || 'left',
     };
-    const side = quietFn(k.quietSide), nav = el.querySelector('nav, header, [data-part^="nav"]');
+    const side = quietFn(k.quietSide), nav = [...el.querySelectorAll('nav, header, [data-part^="nav"]')].find((n) => !n.closest('.gr-screen'));
     const navEnd = nav ? (nav.getBoundingClientRect().bottom - rect.top) / Math.max(1, rect.height) : 0, fade = 90 / Math.max(1, rect.height);
     k.quiet = navEnd > 0 && navEnd < 0.4 ? (x, y) => { const t = Math.min(1, Math.max(0, (y - navEnd) / fade)); return side(x, y) * t * t * (3 - 2 * t); } : side;
     const t0 = performance.now();
