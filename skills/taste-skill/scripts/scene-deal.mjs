@@ -96,7 +96,10 @@ export function dealBig(o = {}) {
       ['the product’s own object as display type: its name or its one number at display size across the width, the screen rising under it to the fold', '--p-inv-bg'],
       ...(o.brandOk ? [['the screen edge to edge on the brand ground (--p-accent, ink --p-accent-ink), the headline over its quiet part', '--p-accent']] : []),
     ];
-    const pickT = T[Math.floor(rng((o.seed ?? 1) + ':screen-hero')() * T.length)];
+    // (the treatment the dealt hero template can hold: live-demo's app fills the screen flat, so edge to edge on the dark
+    // or the brand ground; collage holds every one of them; fix-39 deal item 5)
+    const TT = o.heroId === 'live-demo' ? T.filter((t) => /edge to edge/.test(t[0])) : T;
+    const pickT = TT[Math.floor(rng((o.seed ?? 1) + ':screen-hero')() * TT.length)];
     how = how + '; in the hero: ' + pickT[0] + ', never a pale headline over a screenshot';
     heroGround = pickT[1];
   }

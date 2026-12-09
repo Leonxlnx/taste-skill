@@ -107,10 +107,14 @@ for (const m of ideaHeroes?.add || []) has.add(m);
 // of the screen); the object stands on a stage behind or under the words; the screen runs behind or under them at full
 // width (never in a half column). Templates outside stay for pages whose big piece stands later.
 const bigPiece = typeof opt('big') === 'string' ? opt('big') : null;
+const SCREEN_ABOVE = ['centred', 'short-rise'];
 const bigFills = (h, big) => { const s = h.sig || {};
   if (big === 'photo-bleed') return !!s.bleed && ['behind', 'above'].includes(s.media);
   if (big === 'product-turn' || big === 'exploded-assembly' || big === 'thrown-piece') return !!s.bleed || (['behind', 'below'].includes(s.media) && (h.needs || []).some(n => n.split('|').includes('object')));
-  if (big === 'screen') return ['behind', 'below'].includes(s.media);
+  // (the screen as the big piece in the hero opens edge to edge, tilted or under the product's object as display type:
+  // never a centred headline above a boxed window, centred and short-rise; fix-39 deal item 5, r19 Tracewell: an often
+  // centred hero took the pool while collage and live-demo were recent)
+  if (big === 'screen') return ['behind', 'below'].includes(s.media) && !SCREEN_ABOVE.includes(h.id);
   return true; };
 const BIG_FORMS = ['bleed', 'foot'];
 const nameChars = Number(opt('name-chars')) || 0;
