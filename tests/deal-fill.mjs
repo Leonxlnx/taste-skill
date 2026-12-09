@@ -84,5 +84,31 @@ try {
     }
     ok('pictures a pattern needs: ' + patterns + ' patterns over ' + plans + ' plans of the five r20 briefs, each within the page\'s source (Tracewell 2 views, Osteria 9, Chasa 8, Saal 4 6 photographs, Halde photographs to find); 40 Tracewell-like draws dealt ' + seen.size + ' patterns, none over two pictures');
   }
+  // ---------------------------------------------------------------- item 4: a part that shows several places
+  {
+    const { placeCount, placesFit, partsDeck, partFits } = await import(pathToFileURL(path.join(skill, 'scripts', 'lib', 'parts.mjs')).href);
+    const THREE = 'Website for Drei Höfe, a family group of three guesthouses in the Bregenzerwald: Hof Egg in Egg, Hof Bezau in Bezau and Hof Mellau in Mellau. Twenty-four rooms in all, breakfast from the valley, rooms from 140 euros. Guests should see the three houses, choose one and book direct.';
+    for (const [b, n] of [[R20.saal.brief, 1], [R20.chasa.brief, 1], [R20.osteria.brief, 1], [R20.halde.brief, 1], [THREE, 3], ['Website for Kanto, barbers with two shops in Leipzig.', 2], ['Website for Feld, design studios in Leipzig, Halle and Jena.', 3]]) assert.equal(placeCount(b, []), n, 'places in "' + b.slice(0, 60) + '"');
+    assert.equal(placeCount('Website for Saal 4', ['locations:4']), 4, '--has locations:N wins');
+    const deck = partsDeck(), several = deck.filter((e) => !placesFit(e.needs || {}, 1)).map((e) => e.id);
+    assert(several.includes('footer-place-thumbs'), 'footer-place-thumbs shows several houses: ' + several);
+    const page = (places) => ({ kind: 'place', temper: 'quiet', pictures: 8, action: 'booking', places });
+    assert(!partFits(deck.find((e) => e.id === 'footer-place-thumbs'), page(1)) && partFits(deck.find((e) => e.id === 'footer-place-thumbs'), page(3)), 'a row of houses fits three houses, not one');
+    const kitSeveral = [...KIT.values()].filter((m) => (m.needs?.places || m.needs?.locations) && !placesFit(m.needs, 1)).map((m) => m.id);
+    let one = 0, three = 0, threeThumbs = 0;
+    for (const name of ['saal', 'chasa']) for (let i = 0; i < 10; i++) {
+      const { p } = planR20(name, 'places-' + name + '-' + i);
+      one++;
+      assert(!several.includes(p.footer) && !several.includes(p.close), name + ' seed ' + i + ': one house dealt a part of several places: ' + p.footer + ' / ' + p.close);
+      for (const s of p.patterns?.sections || []) assert(!kitSeveral.includes(s.id), name + ' seed ' + i + ': one house dealt the section of several places ' + s.id);
+    }
+    for (let i = 0; i < 16; i++) {
+      const { p } = planR20('chasa', 'places-three-' + i, { brief: THREE });
+      three++;
+      if (p.footer === 'footer-place-thumbs') threeThumbs++;
+    }
+    assert(threeThumbs >= 1, 'a group of three houses is dealt its row of houses on none of 16 seeds');
+    ok('several places only for several: Saal 4 and Chasa (one house each) were dealt no part of several places on ' + one + ' plans (' + several.join(', ') + '; kit sections ' + kitSeveral.join(', ') + '); a three-house group took footer-place-thumbs on ' + threeThumbs + ' of ' + three);
+  }
 } finally { fs.rmSync(work, { recursive: true, force: true }); }
 console.log('deal-fill: all passed');

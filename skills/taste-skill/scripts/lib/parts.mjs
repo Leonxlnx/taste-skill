@@ -47,8 +47,34 @@ export function closeHasPicture(id, deck) {
   const n = deck.find(e => e.id === id)?.needs || {};
   return Number(n.pictures ?? n.photos) > 0;
 }
+// how many houses, shops, offices or venues the client has (deal-41 item 4; start.mjs plan): --has locations:N, else the
+// brief's words ("three guesthouses", "two shops", "our branches", "studios in Leipzig and Halle", "sister hotels", "a
+// chain of bakeries"), else one. has: the --has list (an array or a Set)
+const PLACES = /(?:shops|stores|locations|branches|cafes|cafés|bakeries|studios|offices|venues|restaurants|bars|salons|clinics|outlets|hotels|guesthouses|guest houses|inns|houses|lodges|hostels|halls|theatres|theaters|cinemas|galleries|spas|gyms|kitchens|sites|properties)/.source;
+const PLACE_NUMBERS = { two: 2, both: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, several: 3, many: 3 };
+export function placeCount(words, has = []) {
+  const given = [...has].map(a => /^locations:(\d+)$/.exec(String(a))).find(Boolean);
+  if (given) return Number(given[1]);
+  const w = String(words || '');
+  const m = new RegExp(/\b(two|both|three|four|five|six|seven|eight|nine|ten|twelve|several|many|[2-9]|1\d)\s+(?:[\w-]+\s+){0,2}/.source + PLACES + /\b/.source, 'i').exec(w);
+  if (m) return PLACE_NUMBERS[m[1].toLowerCase()] || Number(m[1]) || 2;
+  if (new RegExp(/\b(?:sister|partner)\s+/.source + PLACES + /\b|\b(?:a|our|their)\s+(?:small\s+|family\s+)?(?:group|chain|collection|family)\s+of\s+(?:[\w-]+\s+)?/.source + PLACES + /\b/.source, 'i').test(w)) return 3;
+  const towns = new RegExp(PLACES + /\s+in\s+(\p{Lu}\p{L}+(?:\s*,\s*\p{Lu}\p{L}+)*)\s+and\s+\p{Lu}/.source, 'iu').exec(w);
+  if (towns) return towns[1].split(',').length + 1;
+  return new RegExp(/\b(?:our|its|their)\s+(?:\w+\s+)?/.source + PLACES + /\b/.source, 'i').test(w) ? 2 : 1;
+}
+// the places a part or a kit section shows side by side: needs.locations, else the first count in needs.places ("5 to 8
+// houses", "3, each a name, where it is and the hours"); one when it names none
+export function placesShown(needs = {}) {
+  if (Number(needs.locations) > 0) return Number(needs.locations);
+  const m = /\b(\d+|one|two|three|four|five|six)\b/i.exec(String(needs.places || ''));
+  return m ? Number(m[1]) || { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 }[m[1].toLowerCase()] : 1;
+}
+// a part that shows several places (a row of houses, a run of towns) only for a client with several: as many as it shows,
+// three at most asked for (a group of three fills a row of houses); places: placeCount's (one when not given)
+export const placesFit = (needs, places) => Math.min(3, placesShown(needs)) <= (Number(places) || 1);
 // page: { kind, temper, pictures (how many of the client's photographs), carry (a Set or undefined), action, logo, street,
-//   command (the brief writes an install command out: briefCommand) }
+//   command (the brief writes an install command out: briefCommand), places (placeCount: the houses or venues it has) }
 export const briefCommand = words => /`[^`\n]{3,}`|\b(?:npm|npx|pnpm|yarn|bun|pip3?|pipx|uv|brew|cargo|go|gem|apt(?:-get)?|curl|wget|docker|helm|kubectl|composer|dotnet|winget)\s+(?:i|install|add|get|run|tool|-[a-zA-Z]+)\b/.test(String(words || ''));
 export function partFits(e, page) {
   if (!e.kinds.includes(kindOf(page.kind))) return false;
@@ -59,6 +85,9 @@ export function partFits(e, page) {
   if (n.form && !(['order', 'booking', 'contact'].includes(page.action) || !page.action)) return false;
   if (n.logo && !page.logo) return false;
   if (n.address && !page.street) return false;
+  // (a footer of every house of a group, a run of towns, only for a client with several: r20 Saal 4, one concert hall, was
+  // dealt footer-place-thumbs, a row of houses; deal-41 item 4)
+  if (!placesFit(n, page.places)) return false;
   // (a close built around an install command needs the command itself in the brief: r15 Tracewell invented one)
   if (n.command && !page.command) return false;
   return true;

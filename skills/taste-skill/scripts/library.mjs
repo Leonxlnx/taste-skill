@@ -28,6 +28,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { patternAlign } from './lib/pattern-check.mjs';
+import { placesFit } from './lib/parts.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const LIB = path.join(here, '..', 'library');
@@ -186,6 +187,9 @@ function kitFits(m, kind, content) {
   // a section of several shops or offices (a storefront pair, a stack of cities) only for a client with that many
   // (r11 Kanto: two storefronts and a street were dealt to one barbershop with no street)
   if (n.locations && (content.locations || 1) < n.locations) return false;
+  // (and a section of three or four venues side by side, needs.places "3, each a name, where it is and the hours": deal-41
+  // item 4, the same rule as the footers of several houses)
+  if (n.places && !placesFit({ places: n.places }, content.locations)) return false;
   return true;
 }
 const formName = f => f.replace(/-/g, ' ');

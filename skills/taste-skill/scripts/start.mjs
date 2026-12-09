@@ -79,7 +79,7 @@
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import { dealRhythm } from './page-rhythm.mjs';
-import { briefCommand, partsDeck, partFits, dealPart, closeHasPicture } from './lib/parts.mjs';
+import { briefCommand, partsDeck, partFits, dealPart, closeHasPicture, placeCount, placesFit } from './lib/parts.mjs';
 import { mascotRequest } from './heading-copy.mjs';
 import { suppliedStreet } from './place-address.mjs';
 import path from 'node:path';
@@ -857,7 +857,7 @@ function dealLayout(h) {
   const namedStreet = opt('street');
   const hasStreet = !!suppliedStreet(briefWords) || typeof namedStreet === 'string' && briefWords.toLowerCase().includes(namedStreet.toLowerCase()) &&
     (/\p{L}/u.test(namedStreet) && /\d/.test(namedStreet) || /^(?:rue|via|calle|rua|avenida|quai|chemin|piazza)\s+\S/i.test(namedStreet));
-  const partPage = { kind: k, temper, pictures, carry: carry === undefined ? undefined : new Set(String(carry).split(',').map(x => x.trim())), action, logo: materials.includes('logo'), street: hasStreet, command: briefCommand(briefWords) };
+  const partPage = { kind: k, temper, pictures, carry: carry === undefined ? undefined : new Set(String(carry).split(',').map(x => x.trim())), action, logo: materials.includes('logo'), street: hasStreet, command: briefCommand(briefWords), places: placeCount(briefWords, materials) };
   // one booking place a page: a dated booking takes its bar where deal.mjs deals it (foot, words, section, nav, ride),
   // so a nav that carries its own booking form is not dealt beside it (r13 Osteria Lume: the nav's fields and a riding bar)
   const dealtBar = action === 'booking' && k === 'place' && ['stay', 'table', 'class'].includes(String(opt('booking')));
@@ -1295,16 +1295,9 @@ if (cmd === 'deal') {
   const common = ['--page', page, '--history', histFile, '--seed', seed, ...(tone ? ['--tone', tone] : []),
     ...(opt('no-record') ? ['--no-record'] : [])];
   // how many shops, offices or venues the client has: --has locations:N, else the brief's words ("two shops", "our
-  // branches", "studios in Leipzig and Halle"), else one; a section of several (manifest needs.locations) needs as many
-  const locationCount = (words, has) => {
-    const given = [...has].map(a => /^locations:(\d+)$/.exec(a)).find(Boolean);
-    if (given) return Number(given[1]);
-    const PLACES = /(?:shops|stores|locations|branches|cafes|cafés|bakeries|studios|offices|venues|restaurants|bars|salons|clinics|outlets)/.source;
-    const n = { two: 2, both: 2, three: 3, four: 4, five: 5, six: 6, several: 2 };
-    const m = new RegExp(/\b(two|both|three|four|five|six|several|[2-9])\s+(?:\w+\s+)?/.source + PLACES + /\b/.source, 'i').exec(words || '');
-    if (m) return n[m[1].toLowerCase()] || Number(m[1]) || 2;
-    return new RegExp(/\b(?:our|its|their)\s+(?:\w+\s+)?/.source + PLACES + /\b|\b/.source + PLACES + /\s+in\s+\p{Lu}\p{L}+(?:\s*,\s*\p{Lu}\p{L}+)*\s+and\s+\p{Lu}/.source, 'iu').test(words || '') ? 2 : 1;
-  };
+  // branches", "studios in Leipzig and Halle", "a group of three guesthouses"), else one; a section of several (manifest
+  // needs.locations, or a count in needs.places) needs as many (lib/parts.mjs placeCount, deal-41 item 4)
+  const locationCount = (words, has) => placeCount(words, has);
   // the content rows after the hero (the close row too on a short page): the rows the library deals patterns, moves and
   // the big moment to
   const contentRows = rows.length
@@ -1491,7 +1484,8 @@ if (cmd === 'deal') {
       layout.grounds ={ ...layout.grounds, pattern: expressive ? layout.grounds.pattern : 'band', bySection: by };
       const own = FOOTER_GROUND[layout.footer];
       if (!expressive && own && own !== 'ground-inverse') {
-        const alt = PART_DECK.filter(e => e.part === 'footer' && e.kinds.includes(page) && (!FOOTER_GROUND[e.id] || FOOTER_GROUND[e.id] === 'ground-inverse')).map(e => e.id);
+        // (a footer of several houses only for a client with several: deal-41 item 4)
+        const alt = PART_DECK.filter(e => e.part === 'footer' && e.kinds.includes(page) && (!FOOTER_GROUND[e.id] || FOOTER_GROUND[e.id] === 'ground-inverse') && placesFit(e.needs || {}, libContent.locations)).map(e => e.id);
         if (alt.length) {
           layout.footer = alt[Math.floor(rng(seed + ':scene-footer')() * alt.length)];
           const fh = frameHistory.layout?.[page + ':footer'];
