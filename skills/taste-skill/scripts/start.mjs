@@ -230,6 +230,21 @@ function readingInk(c) {
   return chroma <= 0.02 ? color.hex(c) : color.fromLch([l, 0.014, hue]);
 }
 
+// a panel on a dark ground (clean-6c item 4): at least this contrast against the ground, reached by mixing the ink in a
+// little at a time while the ink keeps 7:1 on the panel
+const PANEL_DARK = 1.3;
+// (a mid-dark ground whose ink would drop under 7:1 on a lighter panel takes a deeper one: r23 teal-on-paper's #404b4c)
+function stepOff(ground, ink, min) {
+  let s = color.hex(color.mix(ground, ink, 0.07));
+  for (let t = 0.09; t <= 0.4 && color.contrast(s, ground) < min; t += 0.02) {
+    const next = color.hex(color.mix(ground, ink, t));
+    if (color.contrast(next, ink) < 7) break;
+    s = next;
+  }
+  if (color.contrast(s, ground) >= min) return s;
+  for (let t = 0.1; t <= 0.6; t += 0.02) { const deeper = color.hex(color.mix(ground, '#000000', t)); if (color.contrast(deeper, ground) >= min) return deeper; }
+  return s;
+}
 function tokens(p, adjustSurface = true) {
   const bg = color.hex(p.bg), ink = readingInk(p.ink);
   const supplied = color.hex(p.surface || color.mix(bg, ink, 0.05));
@@ -237,7 +252,10 @@ function tokens(p, adjustSurface = true) {
   // the tint ground must read as a second ground: OKLab lightness is steep near black, so a 6% step from #000000 is
   // #010101, the ground itself (r11 Lumen: candy-on-black's tint #010101 on #000000). Below 1.08:1 against the ground
   // it is derived again, stepping on until it reads
-  const SEEN = 1.08;
+  // A panel on a dark ground is a clear step off it, 1.3:1 at least (clean-6c item 4; r23 Tracewell: the slate ground
+  // #262f33 and its shade #333b3f stood 1.2:1 apart, "grey on grey, drab and low in contrast", critic 8; the dark
+  // palettes' own tints 1.08 to 1.16:1)
+  const SEEN = color.isDark(bg) ? PANEL_DARK : 1.08;
   const derived = adjustSurface && (distance < 0.04 || distance > 0.09 || color.contrast(supplied, bg) < SEEN);
   let surface = derived ? color.lighten(bg, color.isDark(bg) ? 0.06 : -0.06) : supplied;
   for (let d = 0.08; derived && color.contrast(surface, bg) < SEEN && d <= 0.3; d += 0.02) surface = color.lighten(bg, color.isDark(bg) ? d : -d);
@@ -253,7 +271,8 @@ function tokens(p, adjustSurface = true) {
   const inverseTint = color.mix(invBg, neutralGround, 0.07);
   const invInk = [invBg, inverseTint].every(g => color.contrast(g, neutralGround) >= 7) ? neutralGround : color.readable(invBg, '#ffffff', '#111111');
   const tint = color.mix(invBg, invInk, 0.07);
-  const invSurface = color.contrast(tint, invInk) >= 7 ? tint : color.lighten(invBg, color.isDark(invInk) ? 0.04 : -0.04);
+  // (the opposite ground's shade, the panel on a dark band: a clear step off it, its ink still 7:1 on it)
+  const invSurface = color.isDark(invBg) ? stepOff(invBg, invInk, PANEL_DARK) : color.contrast(tint, invInk) >= 7 ? tint : color.lighten(invBg, color.isDark(invInk) ? 0.04 : -0.04);
   const invMuted = readableMuted([invBg, invSurface]);
   const invAccent = color.contrast(accent, invBg) >= 3 && (color.chroma(invBg) < 0.03 || color.hueDistance(accent, invBg) > 20) ? accent : invInk;
   const inverseLabel = readingInk(invBg);

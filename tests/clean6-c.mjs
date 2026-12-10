@@ -15,7 +15,11 @@
 //           is a statement or a picture, never a page-wide word; no photo-bleeding kit section on a quiet row; the
 //           r23 Osteria #room is not dealt the menu line; the close back line floats nothing beside the headline, and
 //           the layout check's close-chip WARNs a card beside the close's headline while every close part passes
-//   TASTE_SKILL_TMP=<dir> node tests/clean6-c.mjs [--only 1,2,3]
+//   item 4  contrast on dark software pages: on the 28 software and tech palettes the palette command's panels on a dark
+//           ground (--p-surface of a dark palette, --p-inv-surface) stand 1.3:1 or more off it, the ink and the muted
+//           text AA on the ground and the panel (Tracewell's slate #262f33 among them); the scene layer's practical
+//           panel takes the same step on a dark scene and keeps its ground's hue (slate stays blue-grey, cream warm)
+//   TASTE_SKILL_TMP=<dir> node tests/clean6-c.mjs [--only 1,2,3,4]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -369,6 +373,47 @@ ${chip ? '<div class="span-5 start-8" style="align-self:center"><div style="back
       assert.deepEqual(w, [], f + ': the close as delivered floats a box beside its headline');
     }
     ok('item 3i: no chip in the close: the plan\'s close back lines (' + closes.length + ' plans and Tracewell r23) ask for none, close-chip WARNs a 420px card beside the headline and passes the plain close and all ' + parts.length + ' close parts');
+  }
+
+  // ---------------------------------------------------------------- item 4: contrast on dark software pages
+  if (want(4)) {
+    const { color } = await import('../skills/taste-skill/assets/effects/fx.js');
+    const k = (a, b) => color.contrast(a, b);
+    const palettes = JSON.parse(read(path.join(skill, 'library', 'palettes.json')));
+    const list = (Array.isArray(palettes) ? palettes : palettes.palettes).filter((p) => (p.fits || []).some((f) => ['software', 'tech'].includes(f)));
+    const rows = [];
+    for (const p of list) {
+      const out = execFileSync(process.execPath, [path.join(skill, 'scripts', 'start.mjs'), 'css', '--page', 'software', '--palette', p.id, '--type', 'chivo', '--radius', 'soft'], { cwd: work, encoding: 'utf8', env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+      const t = Object.fromEntries([...out.matchAll(/--p-([a-z-]+):\s*(#[0-9a-fA-F]{6})/g)].map((m) => [m[1], m[2]]));
+      const at = p.id + ' ' + JSON.stringify(t);
+      for (const [g, s, ink, muted] of [['bg', 'surface', 'ink', 'muted'], ['inv-bg', 'inv-surface', 'inv-ink', 'inv-muted']]) {
+        if (!t[g] || !t[s]) continue;
+        // the body and muted text at AA or better on the ground and on its panel
+        for (const ground of [t[g], t[s]]) for (const text of [t[ink], t[muted]]) assert.ok(k(text, ground) >= 4.5, at + ': ' + text + ' on ' + ground + ' at ' + k(text, ground).toFixed(2));
+        // a panel on a dark ground a clear step off it
+        if (color.isDark(t[g])) { assert.ok(k(t[s], t[g]) >= 1.3, at + ': the panel ' + t[s] + ' on ' + t[g] + ' at ' + k(t[s], t[g]).toFixed(2) + ' (1.3 at least)'); rows.push(p.id + (g === 'bg' ? '' : ' inv') + ' ' + k(t[s], t[g]).toFixed(2)); }
+      }
+      if (p.id === 'cool-white-slate') assert.ok(k(t['inv-surface'], t['inv-bg']) >= 1.3 && t['inv-bg'] === '#262f33', 'Tracewell\'s slate: ' + at);
+    }
+    // the scene layer's practical panel on a dark ground: a clear step, its own hue (a grey kept grey, not pinkish)
+    const { ev, size, open } = await browser();
+    await size(1440, 900);
+    const page = `<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/scene/scene.css"></head><body><main>
+${['#262f33', '#0a0a0a', '#18191b', '#f3efe6'].map((g, i) => `<section data-scene="practical" data-tone="${i < 3 ? 'dark' : 'light'}" style="--sc-g:${g}" id="s${i}"><div class="wrap"><div class="panel" style="background:var(--surface);height:80px"></div></div></section>`).join('')}</main></body></html>`;
+    await open('panels.html', page);
+    const got = await ev(`[...document.querySelectorAll('section')].map(s => { const c = document.createElement('canvas').getContext('2d'); const px = (v) => { c.fillStyle = '#000'; c.fillRect(0,0,1,1); c.fillStyle = v; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data.slice(0, 3)]; };
+      return { bg: px(getComputedStyle(s).backgroundColor), panel: px(getComputedStyle(s.querySelector('.panel')).backgroundColor) }; })`);
+    const hex = (a) => '#' + a.map((x) => x.toString(16).padStart(2, '0')).join('');
+    got.forEach((g, i) => {
+      const bg = hex(g.bg), panel = hex(g.panel), step = k(bg, panel);
+      if (i < 3) assert.ok(step >= 1.3, 'the dark practical panel ' + panel + ' on ' + bg + ' at ' + step.toFixed(2));
+      else assert.ok(step >= 1.05, 'the light practical panel ' + panel + ' on ' + bg + ' at ' + step.toFixed(2));
+      // a grey keeps its own hue: blue-grey slate stays blue (b >= r), a cream stays warm (r >= b)
+      if (i === 0) assert.ok(g.panel[2] >= g.panel[0], 'the slate panel turned warm: ' + panel);
+      if (i === 3) assert.ok(g.panel[0] >= g.panel[2], 'the cream panel lost its warmth: ' + panel);
+      rows.push('scene ' + bg + ' -> ' + panel + ' ' + step.toFixed(2));
+    });
+    ok('item 4: dark panels a clear step off their ground, text AA on both (' + list.length + ' software and tech palettes): ' + rows.join(', '));
   }
 } catch (e) { failed = e; }
 finally {

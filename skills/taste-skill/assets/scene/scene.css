@@ -65,15 +65,17 @@ html.scn-ground section[data-scene][data-sc-cut][data-sc-tone="light"]:not([data
   --ink: var(--sc-on-light); --muted: color-mix(in oklab, var(--sc-on-light) 68%, transparent); --heading-ink: var(--sc-on-light);
   --line: color-mix(in oklab, var(--sc-on-light) 14%, transparent); color: var(--ink);
 }
-html.scn-ground section[data-scene="practical"][data-sc-cut][data-sc-tone="dark"]:not([data-tone], .ground-brand) { --surface: oklch(from var(--bg) calc(l * .88 + .045) c h); }
-html.scn-ground section[data-scene="practical"][data-sc-cut][data-sc-tone="light"]:not([data-tone], .ground-brand) { --surface: oklch(from var(--bg) calc(l - .035) c h); }
+html.scn-ground section[data-scene="practical"][data-sc-cut][data-sc-tone="dark"]:not([data-tone], .ground-brand) { --surface: oklab(from var(--bg) calc(max(l + .09, .27) * (1 - clamp(0, (l - .36) * 1000, 1)) + (l - .09) * clamp(0, (l - .36) * 1000, 1)) a b); }
+html.scn-ground section[data-scene="practical"][data-sc-cut][data-sc-tone="light"]:not([data-tone], .ground-brand) { --surface: oklab(from var(--bg) calc(l - .035) a b); }
 
 /* ------------------------------------------------------------ practical: the kit's module on the scene's ground
    A form, prices, questions or hours keep the section module (its padding, .wrap, panels and fields) but stand on the
    page's ground: the scene's own data-ground, else the live ground scene.js mixes, else the page's. The ink follows
    that ground (the tone rules above); the panels, cards and fields are a step off it (--surface, --card: the ground's
-   own colour a little deeper on a light ground; on a dark one its lightness pulled toward 0.375, so a near-black
-   ground gives a slightly lighter card and a brand colour a slightly deeper one, and the text keeps its contrast),
+   own colour a little deeper on a light ground; on a dark one a clear step: OKLab lightness 0.09 up (0.27 at least, so
+   a near-black ground still shows its panel) below 0.36, and 0.09 down above it, so a brand colour takes a deeper card and
+   the text keeps its contrast; 1.3:1 or more against the ground, clean-6c item 4: r23 Tracewell's slate panels stood
+   1.03:1 off the ground and the builder painted them by hand. In OKLab, so a grey keeps its own hue),
    never a white slab on a cream, dark or brand-colour page. A practical scene that carries .ground-inverse or
    .ground-brand keeps that ground and its own ink. */
 section[data-scene="practical"]:not(.ground-inverse, .ground-brand) {
@@ -82,13 +84,13 @@ section[data-scene="practical"]:not(.ground-inverse, .ground-brand) {
 }
 html.scn-ground section[data-scene="practical"]:not(.ground-inverse, .ground-brand, .sc-over, [data-own-ground]) { background-color: transparent; }
 section[data-scene="practical"]:not(.ground-brand) {
-  --surface: oklch(from var(--bg) calc(l - .035) c h); --card: var(--surface);
+  --surface: oklab(from var(--bg) calc(l - .035) a b); --card: var(--surface);
   --line: color-mix(in oklab, var(--ink) 14%, transparent); --line-strong: color-mix(in oklab, var(--ink) 26%, transparent);
   --ui-matte: color-mix(in oklab, var(--bg) 90%, var(--ink));
   --fx-bg: var(--bg); --fx-surface: var(--surface); --fx-ink: var(--ink); --fx-muted: var(--muted);
 }
 section[data-scene="practical"][data-tone="dark"]:not(.ground-brand), html[data-ground-tone="dark"] section[data-scene="practical"]:not([data-tone], .ground-brand) {
-  --surface: oklch(from var(--bg) calc(l * .88 + .045) c h);
+  --surface: oklab(from var(--bg) calc(max(l + .09, .27) * (1 - clamp(0, (l - .36) * 1000, 1)) + (l - .09) * clamp(0, (l - .36) * 1000, 1)) a b);
 }
 section[data-scene="practical"] :is(input:not([type=checkbox], [type=radio], [type=range], [type=submit], [type=button]), select, textarea) { font-family: var(--font-text, inherit); color: var(--ink); }
 section[data-scene="practical"] :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }

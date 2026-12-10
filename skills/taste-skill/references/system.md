@@ -70,6 +70,7 @@ The centred proof and close deal uses `.section-head--center` on the heading or 
 - **One accent at most,** from the client (its product, shopfront paint, tiles, a bag label): the
   primary button (the only filled accent), links, focus and at most one small mark. Use ink on rules, large type and repeated figures or icons. A dealt ink action keeps saturated colour off controls. Set `data-action="ink"` or `data-action="accent"` on the root as dealt. A quiet brand band uses the palette’s separate field. Use `--action` for buttons, links and focus. Check the label reaches 4.5:1 and the button 3:1 on its ground.
 - **Grounds.** Any section can take its planned ground. Page inherits `--bg`. Add `.ground-surface`, `.ground-inverse` or `.ground-brand` directly to the section for tint, inverse or brand. The hero uses the page ground outside tech.
+- **Panels on a dark ground** stand a clear step off it: 1.3:1 or more (the palette command derives `--p-surface` on a dark palette and `--p-inv-surface` so; the scene layer's practical panels take the same step), the body and muted text on them at AA or better (the tokens aim at 7:1). Never grey on grey: no panel a shade off the ground with grey text on it, no white card on a dark page.
 - **The grade** (light or evening) is chosen once on load or by a click, never by scrolling; the dark
   evening grade is tech only.
 - **Words on a photograph.** Choose the crop and check contrast at each width (`photos.md`).
