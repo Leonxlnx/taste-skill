@@ -13,6 +13,7 @@
 //      (fetch, http.get, WebSocket, node:net) is used outside scripts/lib/net.mjs;
 //   5. a child process is started outside scripts/lib/proc.mjs, or proc.mjs starts node on a file outside the skill;
 //   6. eval or new Function appears;
+//      or the kit's runtime sets HTML from text it read from the page (textContent into innerHTML);
 //   7. the Stop hook does more than exit with no build armed (it must write nothing, block nothing, and leave a linked
 //      .taste-skill/gate.json and its target alone), or runs a gate.mjs that a project's build.json names.
 //   8. a project's build.json page or root, or a link in the project, takes the folder the checks serve out of it.
@@ -191,6 +192,23 @@ const NAMED = hostsIn(section('### Hosts that are only named'));
     }
   }
   check(!dyn.length, 'no eval or new Function in the skill', dyn.join('\n'));
+}
+// the kit's runtime never puts text it read from the page back in as HTML: the page holds a client's words escaped
+// (&lt;img ...&gt;), and textContent gives them back as markup (v2.5.5 security 3: letter-bar-floods-the-ground set
+// line.innerHTML from line.textContent, so an escaped <img onerror> in its headline ran on the client's site)
+{
+  const runtime = skillFiles.filter((f) => /\.js$/.test(f) && /[\\/]assets[\\/]/.test(f) && !/lab-bundle|vendor|three\.module|[\\/]_lab|[\\/]_demo|demo\.js$/.test(f));
+  const SINK = /(?:\.(?:innerHTML|outerHTML)\s*\+?=|\binsertAdjacentHTML\s*\(|\bdocument\.write(?:ln)?\s*\()([^;\n]*)/g;
+  const bad = [];
+  for (const f of runtime) {
+    const t = S(f).text;
+    const vars = [...t.matchAll(/\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*[\w$.[\]()?]*\.(?:textContent|innerText|nodeValue)\b/g)].map((m) => m[1]);
+    for (const m of t.matchAll(SINK)) {
+      const rhs = m[1];
+      if (/\.(?:textContent|innerText|nodeValue)\b/.test(rhs) || vars.some((v) => new RegExp(`(?<![\\w$.])${v.replace(/\$/g, '\\$')}(?![\\w$])`).test(rhs))) bad.push(`${rel(f)}:${lineOf(t, m.index)}: ${m[0].trim().slice(0, 90)}`);
+    }
+  }
+  check(runtime.length > 50 && !bad.length, `the kit's runtime never sets HTML from text it read from the page (${runtime.length} files)`, bad.join('\n'));
 }
 
 // ---------------------------------------------------------------- 1 and 3, run: the server and the writes against links

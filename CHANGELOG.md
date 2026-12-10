@@ -52,6 +52,7 @@ Pages built on 2.5.4 shared one module: a small heading top left, a lead, boxed 
 
 - A project's `.taste-skill/build.json` names a page and a root for the checks only inside the project, by real path too, and the local server's folder never lifts out of the project through a link: a cloned project's `root: ".."` had the Stop hook serve the folder around it, and the page's own script read files there in headless Chrome.
 - The local server serves a hidden name only on the page's own folder path: a page in `sub/.env/` read the project's own `.env`, and one in `x/.ssh/` every `.ssh` below the served folder.
+- `letter-bar-floods-the-ground` builds its pivot from text nodes: it set the headline's `innerHTML` from its `textContent`, so an escaped `<img onerror>` in the headline ran on the client's site.
 
 ## 2.5.4 - unreleased
 
