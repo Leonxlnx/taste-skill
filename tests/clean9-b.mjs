@@ -38,7 +38,7 @@ const read = (f) => fs.readFileSync(f, 'utf8');
 
 // ---------------------------------------------------------------- the index, the skeletons, the runtime
 const index = JSON.parse(read(path.join(dir, 'index.json')));
-assert.ok(Array.isArray(index) && index.length >= 1, 'index.json is a list of the pieces');
+assert.ok(Array.isArray(index) && index.length >= 7, 'index.json is a list of the pieces');
 const ref = read(path.join(skill, 'references', 'architecture.md'));
 for (const p of index) {
   for (const k of ['id', 'file', 'demo', 'carries', 'needs', 'marks']) assert.ok(p[k] && (!Array.isArray(p[k]) || p[k].length), p.id + ' lacks ' + k);
@@ -54,6 +54,7 @@ for (const p of index) {
   assert.ok(ref.includes('`' + p.id + '`'), 'architecture.md does not name ' + p.id);
 }
 const covered = new Set(index.flatMap((p) => p.carries));
+for (const m of ['dial', 'converter', 'race', 'years', 'before-after', 'sketch-to-building', 'trail', 'route']) assert.ok(covered.has(m), 'no piece carries ' + m);
 const js = read(path.join(dir, 'moves.js')), css = read(path.join(dir, 'moves.css'));
 assert.doesNotMatch(js, /addEventListener\(\s*['"](scroll|wheel|touchmove|keydown)/, 'moves.js listens to the scroll, the wheel or the keys');
 assert.match(js, /MutationObserver/, 'moves.js reads architecture.js\'s numbers as they are written');

@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- move piece: route-inset, carries the move route (references/architecture.md, The move pieces; assets/moves/index.json).
+     For a path in the brief ("Waldviertel, Graz, Linz", "four huts in four days", a delivery round): a small map inset
+     beside the photographs, never a page of map: the line draws itself from stop to stop with the scroll, its head
+     riding it; a stop lights once the line reaches it, the photograph is the stop's, the readout gives the distance and
+     the stop. P04 Boom: the route on the globe; M13 ERA: the location stage.
+     Lay it on its row as one section; every [bracket] is replaced before the page ships. Without script, under 768px
+     and with reduced motion it is the heading, the last stop's photograph, the map with the whole line and every stop
+     lit, the beats in order. Demo with real content: demo/route-inset.html. -->
+<html lang="[en]" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<!-- the block start.mjs css prints (fonts, system.css, layout.css, the hero's stylesheet), then: -->
+<link rel="stylesheet" href="../architecture/architecture.css">
+<link rel="stylesheet" href="moves.css">
+</head>
+<body>
+<header class="nav">[the dealt nav]</header>
+<main id="top">
+  <section class="hero hero--[dealt id]" [the template's attributes]>[the dealt hero]</section>
+
+  <!-- THE ROUTE: three to five beats of about 0.85 screen each (--mv-step), one a stop: each names the stop the line has
+       reached (data-mv-stop="<k>") and the distance there (data-mv-km). The map: an SVG of 320 x 240 user units, drawn
+       to the stops' real places (from a map, scaled): the route once as the way (dashed) and once as the line
+       (data-mv-route, pathLength="1"), the same d; each stop a <g data-mv-stop data-mv-name> with its circle and its
+       name; a scale bar. Nothing else on it: no land, no water, no pictures. One photograph a stop (data-mv-pic, named
+       by the beat's data-mv-shows). The markup carries the end: the last stop's photograph, every stop lit (class
+       is-on), the readout at the last stop (data-final its distance). -->
+  <section class="mv" id="[route]" data-own="route-inset" data-mv="route" data-ar-track style="--mv-step: calc(var(--ar-vh) * .85)" aria-labelledby="[route]-h">
+    <div class="mv__stage">
+      <div class="wrap mv__grid">
+        <div class="mv__head"><h2 id="[route]-h">[The route, in a few words]</h2></div>
+        <div class="mv__view mv-route">
+          <figure class="mv__pic">
+            <img data-mv-pic="0" src="[the first stop]" alt="[...]" width="[w]" height="[h]" loading="lazy">
+            <img data-mv-pic="1" src="[...]" alt="[...]" width="[w]" height="[h]" loading="lazy">
+            <img data-mv-pic="2" class="is-on" src="[the last stop]" alt="[...]" width="[w]" height="[h]" loading="lazy">
+          </figure>
+          <div class="mv-route__foot">
+            <figure class="mv-route__map">
+              <svg viewBox="0 0 320 240" role="img" aria-label="[A map of the route: the stops in order]">
+                <path class="mv-route__way" d="[M40 190 C ...]"/>
+                <path class="mv-route__line" data-mv-route pathLength="1" d="[the same]"/>
+                <g class="mv-route__stop is-on" data-mv-stop="0" data-mv-name="[First]"><circle cx="[40]" cy="[190]" r="5"/><text x="[52]" y="[204]">[First]</text></g>
+                <g class="mv-route__stop is-on" data-mv-stop="1" data-mv-name="[Second]"><circle cx="[...]" cy="[...]" r="5"/><text x="[...]" y="[...]">[Second]</text></g>
+                <g class="mv-route__stop is-on" data-mv-stop="2" data-mv-name="[Last]"><circle cx="[...]" cy="[...]" r="5"/><text x="[...]" y="[...]">[Last]</text></g>
+                <circle class="mv-route__head" data-mv-head r="6" cx="[the last stop's x]" cy="[y]"/>
+                <path class="mv-route__scale" d="M244 222 h48"/><text class="mv-route__scale-label" x="292" y="214" text-anchor="end">[5 km]</text>
+              </svg>
+            </figure>
+            <p class="mv__read" data-readout><span><span class="mv__big" data-mv-out="km" data-final="[41]">[41]</span><span class="mv__unit"> km</span></span><span class="mv__label" data-mv-out="stop">[Last]</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mv__beats">
+      <article class="mv__beat" data-ar-step="0" data-mv-stop="0" data-mv-km="0" data-mv-shows="0"><div class="mv__card"><h3>[The start]</h3><p>[One fact.]</p></div></article>
+      <article class="mv__beat" data-ar-step="1" data-mv-stop="1" data-mv-km="[14]" data-mv-shows="1"><div class="mv__card"><h3>[The second stop, the distance]</h3><p>[One fact.]</p></div></article>
+      <article class="mv__beat" data-ar-step="2" data-mv-stop="2" data-mv-km="[41]" data-mv-shows="2"><div class="mv__card"><h3>[The last stop]</h3><p>[One fact.]</p></div></article>
+    </div>
+  </section>
+
+  <!-- the dealt sections follow, plain: the route is the page's one held stage -->
+</main>
+<footer>[the dealt footer]</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="../architecture/architecture.js"></script>
+<script defer src="moves.js"></script>
+</body>
+</html>

@@ -63,8 +63,11 @@ html:not(.ar-on) .mv__pic > [data-mv-pic]:not(.is-on) { display: none; }
 /* the beats scroll over the held stage: empty but for their words, each a screen (or --mv-step) of scroll; a beat's
    words stand at --mv-card-top in its own box and stick there while it passes, so they arrive where they will rest */
 .ar-on .mv__beats { position: relative; z-index: 1; width: auto; margin: calc(-1 * var(--ar-vh)) 0 0; display: block; pointer-events: none; }
-.ar-on .mv__beat { min-height: var(--mv-step, var(--ar-vh)); padding-top: var(--mv-card-top); box-sizing: border-box; }
-.ar-on .mv__beat:last-child { min-height: var(--ar-vh); }
+/* (the first and the last beat are a whole screen, so the stage is held from the first beat's rest to the last's; a beat
+   between them shorter than a screen, --mv-step, starts its words higher by half the difference, so at rest, its middle
+   at the screen's middle, they stand where every beat's stand) */
+.ar-on .mv__beat { min-height: var(--mv-step, var(--ar-vh)); padding-top: calc(var(--mv-card-top) - (var(--ar-vh) - var(--mv-step, var(--ar-vh))) / 2); box-sizing: border-box; }
+.ar-on .mv__beat:is(:first-child, :last-child) { min-height: var(--ar-vh); padding-top: var(--mv-card-top); }
 .ar-on .mv__card { position: sticky; top: var(--mv-card-top); width: calc(4 * var(--mv-col) + 3 * var(--gutter)); margin-left: calc((100% - var(--mv-w)) / 2); pointer-events: auto; transition: opacity 300ms var(--ar-ease); }
 .ar-on .mv[data-side="left"] .mv__card { margin-left: calc((100% - var(--mv-w)) / 2 + 8 * (var(--mv-col) + var(--gutter))); }
 .ar-on .mv__card p { font-size: var(--t-lead); line-height: 1.5; }
@@ -251,3 +254,26 @@ html:not(.ar-on) .mv__pic > [data-mv-pic]:not(.is-on) { display: none; }
   .mv-trail__axis { margin-left: var(--s-3); margin-right: calc(var(--s-3) + 9ch); }
   .mv-trail.is-found .mv-trail__cause { padding-left: 0; }
 }
+
+/* =====================================================================================================
+   7  route (route): a small map inset beside the photographs, never the page's ground: the line draws itself from
+      stop to stop with the scroll (--mv-v), its head riding it; a stop lights once the line reaches it, the photograph
+      is the stop's, and the readout gives the distance and the stop.
+   ===================================================================================================== */
+.mv-route__foot { display: grid; gap: var(--s-5); align-items: end; }
+.mv-route__map { margin: 0; background: var(--surface); border-radius: var(--r-md); aspect-ratio: 4 / 3; max-width: 360px; overflow: hidden; }
+.mv-route__map svg { display: block; width: 100%; height: 100%; }
+.mv-route__way { fill: none; stroke: var(--mv-line); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; }
+.mv-route__line { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--mv-v, 1)); }
+.mv-route__stop circle { fill: var(--surface); stroke: var(--ink); stroke-width: 2; transition: fill 300ms var(--ar-ease); }
+.mv-route__stop text { fill: var(--muted); font-family: var(--font-text); font-size: 14px; transition: fill 300ms var(--ar-ease); }
+.mv-route__stop.is-on circle { fill: var(--ink); }
+.mv-route__stop.is-on text { fill: var(--ink); }
+.mv-route__head { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.mv-route__scale { stroke: var(--muted); stroke-width: 1.5; }
+.mv-route__scale-label { fill: var(--muted); font-family: var(--font-text); font-size: 12px; }
+/* the readout beside the map: the distance, the stop's name under it */
+.mv-route__foot > .mv__read { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: var(--s-2); }
+@media (min-width: 768px) { .mv-route__foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.ar-on .mv-route { grid-template-rows: minmax(0, 1fr) auto; }
+.ar-on .mv-route__map { max-width: none; height: min(30vh, 260px); aspect-ratio: 4 / 3; }

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-type="place" data-radius="sharp" data-buttons="solid" data-curve="out" data-heading-reveal="fade" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hüttenweg: four days from hut to hut in the Prättigau · move demo</title>
+<meta name="description" content="Demo of the route-inset move piece: a small map beside the photographs, the line drawn from hut to hut as the scroll walks the four days.">
+<script>(d=>{d.classList.add('m-enter');const done=()=>d.classList.add('m-enter-done'),t=setTimeout(done,1200);addEventListener('DOMContentLoaded',()=>{clearTimeout(t);setTimeout(done,100)},{once:true})})(document.documentElement)</script>
+<meta name="site-kind" content="other"><meta name="page-type" content="place">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../system.css">
+<link rel="stylesheet" href="../../motion/motion.css">
+<link rel="stylesheet" href="../../layout/layout.css">
+<link rel="stylesheet" href="../../architecture/architecture.css">
+<link rel="stylesheet" href="../moves.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --p-bg: #f1f3f2; --p-surface: #e1e6e3; --p-ink: #17201c; --p-muted: #515b56; --p-accent: #c0532b; --p-accent-ink: #ffffff; --p-action: #17201c; --p-action-ink: #f1f3f2;
+          --p-inv-bg: #1d1b19; --p-inv-surface: #2a2724; --p-inv-ink: #f3f1ec; --p-inv-muted: #b8b2a9; --p-inv-accent: #f3f1ec; --p-inv-accent-ink: #1d1b19; --p-inv-action: #f3f1ec; --p-inv-action-ink: #1d1b19;
+          --font-display: "Instrument Sans", system-ui, sans-serif; --font-text: "Instrument Sans", system-ui, sans-serif; --display-weight: 400; --display-tracking: -0.02em; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Hüttenweg</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#route">The route</a></div>
+      <div class="nav__item"><a class="nav__link" href="#made">The week</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#order">Book the walk</a></div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--product" data-enter="still" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">Walk hut to hut</h1>
+          <p class="hero__lead">A walk through the Prättigau, your bag carried ahead. CHF 690.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="#order">Book the walk</a><a class="btn btn--secondary" href="#route">The route</a></div>
+      </div>
+      <div class="hero__stage">
+        <img src="../../photos/img/m61894806-1800.webp" srcset="../../photos/img/m61894806-1200.webp 1200w, ../../photos/img/m61894806-1800.webp 1800w" sizes="100vw" width="1800" height="1200" alt="Green alpine slopes with cloud on the peaks" style="--ly-pos: 50% 55%" fetchpriority="high" data-subject="mountains">
+      </div>
+    </div></div>
+  </section>
+
+  <section class="mv" id="route" data-own="route-inset" data-mv="route" data-ar-track style="--mv-step: calc(var(--ar-vh) * .85)" aria-labelledby="route-h">
+    <div class="mv__stage">
+      <div class="wrap mv__grid">
+        <div class="mv__head"><h2 id="route-h">Four huts, 41 km</h2></div>
+        <div class="mv__view mv-route">
+          <figure class="mv__pic">
+            <img data-mv-pic="0" src="../../photos/img/m61657078-1800.webp" srcset="../../photos/img/m61657078-1200.webp 1200w, ../../photos/img/m61657078-1800.webp 1800w" sizes="(max-width: 767px) 90vw, 50vw" alt="A green valley with scattered huts below sharp snowy peaks" width="1800" height="1201" loading="lazy">
+            <img data-mv-pic="1" src="../../photos/img/m61491388-1800.webp" srcset="../../photos/img/m61491388-1200.webp 1200w, ../../photos/img/m61491388-1800.webp 1800w" sizes="(max-width: 767px) 90vw, 50vw" alt="The old shingled hut of Gratalp with flower boxes on a green slope" width="1800" height="1198" loading="lazy">
+            <img data-mv-pic="2" src="../../photos/img/m62229696-1800.webp" srcset="../../photos/img/m62229696-1200.webp 1200w, ../../photos/img/m62229696-1800.webp 1800w" sizes="(max-width: 767px) 90vw, 50vw" alt="The hut at Seealp on a meadow of crocuses under dark cloud" width="1800" height="1200" loading="lazy">
+            <img data-mv-pic="3" class="is-on" src="../../photos/img/m61699422-1800.webp" srcset="../../photos/img/m61699422-1200.webp 1200w, ../../photos/img/m61699422-1800.webp 1800w" sizes="(max-width: 767px) 90vw, 50vw" alt="The meadow above Ennetberg with firs and a long valley of blue ridges" width="1800" height="1200" loading="lazy">
+          </figure>
+          <div class="mv-route__foot">
+            <figure class="mv-route__map">
+              <svg viewBox="0 0 320 240" role="img" aria-label="A map of the walk: Talboden, Gratalp, Seealp and Ennetberg, from the south-west to the north-east">
+                <path class="mv-route__way" d="M44 196 C70 176 92 140 116 120 S172 166 206 152 S252 96 276 62"/>
+                <path class="mv-route__line" data-mv-route pathLength="1" d="M44 196 C70 176 92 140 116 120 S172 166 206 152 S252 96 276 62"/>
+                <g class="mv-route__stop is-on" data-mv-stop="0" data-mv-name="Talboden"><circle cx="44" cy="196" r="5"/><text x="56" y="212">Talboden</text></g>
+                <g class="mv-route__stop is-on" data-mv-stop="1" data-mv-name="Gratalp"><circle cx="116" cy="120" r="5"/><text x="80" y="104">Gratalp</text></g>
+                <g class="mv-route__stop is-on" data-mv-stop="2" data-mv-name="Seealp"><circle cx="206" cy="152" r="5"/><text x="176" y="180">Seealp</text></g>
+                <g class="mv-route__stop is-on" data-mv-stop="3" data-mv-name="Ennetberg"><circle cx="276" cy="62" r="5"/><text x="228" y="44">Ennetberg</text></g>
+                <circle class="mv-route__head" data-mv-head r="6" cx="276" cy="62"/>
+                <path class="mv-route__scale" d="M244 222 h40"/><text class="mv-route__scale-label" x="284" y="214" text-anchor="end">5 km</text>
+              </svg>
+            </figure>
+            <p class="mv__read" data-readout><span><span class="mv__big" data-mv-out="km" data-final="41">41</span><span class="mv__unit"> km</span></span><span class="mv__label" data-mv-out="stop">Ennetberg</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mv__beats">
+      <article class="mv__beat" data-ar-step="0" data-mv-stop="0" data-mv-km="0" data-mv-shows="0"><div class="mv__card"><h3>Day one from Talboden</h3><p>The bus stops at the church.</p></div></article>
+      <article class="mv__beat" data-ar-step="1" data-mv-stop="1" data-mv-km="14" data-mv-shows="1"><div class="mv__card"><h3>Gratalp, 14 km</h3><p>Dinner at seven, bunks under the roof.</p></div></article>
+      <article class="mv__beat" data-ar-step="2" data-mv-stop="2" data-mv-km="27" data-mv-shows="2"><div class="mv__card"><h3>Seealp, 27 km</h3><p>The lake stays cold until July.</p></div></article>
+      <article class="mv__beat" data-ar-step="3" data-mv-stop="3" data-mv-km="41" data-mv-shows="3"><div class="mv__card"><h3>Ennetberg, 41 km</h3><p>The last hut, and the bus back down.</p></div></article>
+    </div>
+  </section>
+
+  <section class="section" id="made" aria-labelledby="made-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head"><h2 id="made-h" data-reveal="heading">What the week holds</h2></div>
+        <ul class="rows" data-reveal="stagger">
+          <li><span class="rows__name">Walking<small>Five to six hours a day</small></span><span class="rows__value">4 days</span></li>
+          <li><span class="rows__name">Huts<small>Dinner, bunk and breakfast</small></span><span class="rows__value">3 nights</span></li>
+          <li><span class="rows__name">Bags<small>Carried from hut to hut</small></span><span class="rows__value">included</span></li>
+          <li><span class="rows__name">Price<small>July to September</small></span><span class="rows__value">CHF 690</span></li>
+        </ul>
+      </div>
+      <figure class="pl-photo span-6 start-7" data-reveal="up"><img src="../../photos/img/m62197902-1200.webp" alt="A trail through mossy hills with snow on the far ridge" loading="lazy" width="1200" height="900"></figure>
+    </div>
+  </section>
+
+  <section class="section closing" data-family="closing-action" id="order" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="closing__cta close--type">
+        <div class="section-head"><h2 id="close-h">Walk it this summer</h2><p>Departures every Monday, July to September.</p></div>
+        <a class="btn btn--primary btn--xl" href="mailto:walk@huettenweg.example">Book the walk</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+  <div class="closing__links">
+    <div class="grid">
+      <div class="span-6 stack-5"><a class="nav__logo" href="#top">Hüttenweg</a></div>
+      <div class="span-3 start-7 footer__col"><h4>The walk</h4><ul><li><a href="#route">The route</a></li><li><a href="#made">The week</a></li></ul></div>
+      <div class="span-3 footer__col"><h4>Office</h4><ul><li>Schiers, Graubünden</li><li><a href="mailto:walk@huettenweg.example">Write to us</a></li></ul></div>
+    </div>
+    <div class="footer__legal"><span>&copy; 2026 Hüttenweg · demo of the move piece route-inset</span><details class="credits"><summary>Photographs from the kit's library (CC0)</summary><p>The slopes, the four stops and the trail: library frames, CC0, via Wikimedia Commons. The map is drawn for the demo.</p></details></div>
+  </div>
+</div></footer>
+<script type="module" src="../../system.js"></script>
+<script type="module" src="../../motion/motion.js"></script>
+<script type="module" src="../../layout/layout.js"></script>
+<script defer src="../../architecture/architecture.js"></script>
+<script defer src="../moves.js"></script>
+</body>
+</html>

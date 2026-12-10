@@ -204,6 +204,34 @@
         for (const el of P.out('number')) write(el, (h && h.getAttribute('data-mv-number')) || '');
       },
     },
+    // route: a line ([data-mv-route], pathLength="1") drawn over a small map, through its stops ([data-mv-stop="<k>"],
+    // a <g> with its circle and name, data-mv-name); each beat names the stop the line has reached (data-mv-stop) and,
+    // optionally, the distance there (data-mv-km). The line draws to it (--mv-v), its head rides the line
+    // ([data-mv-head]), a stop lights (.is-on) once the line is there
+    route: {
+      init(P) {
+        P.path = P.el.querySelector('[data-mv-route]'); P.head = P.el.querySelector('[data-mv-head]');
+        const L = P.path && P.path.getTotalLength ? P.path.getTotalLength() : 0;
+        P.L = L;
+        P.stops = [...P.el.querySelectorAll('[data-mv-stop]:not([data-ar-step])')].map((g) => {
+          const c = g.querySelector('circle'), cx = num(c, 'cx', 0), cy = num(c, 'cy', 0);
+          let best = 0, bd = Infinity;
+          for (let i = 0; L && i <= 400; i++) { const q = P.path.getPointAtLength((L * i) / 400), dd = (q.x - cx) ** 2 + (q.y - cy) ** 2; if (dd < bd) { bd = dd; best = i / 400; } }
+          return { el: g, k: g.getAttribute('data-mv-stop'), f: best, name: g.getAttribute('data-mv-name') || g.textContent.trim() };
+        });
+        P.fs = P.beats.map((b, i) => { const s = P.stops.find((q) => q.k === b.getAttribute('data-mv-stop')); return s ? s.f : P.ps[i]; });
+        P.kms = P.beats.map((b) => num(b, 'data-mv-km', NaN));
+      },
+      draw(P, x) {
+        const f = clamp(along(P.fs, x));
+        prop(P.stage, '--mv-v', f);
+        let last = null;
+        for (const s of P.stops) { const on = s.f <= f + 0.004; mark(s.el, 'is-on', on); if (on && (!last || s.f >= last.f)) last = s; }
+        if (P.head && P.L) { const q = P.path.getPointAtLength(P.L * f); P.head.setAttribute('cx', q.x.toFixed(1)); P.head.setAttribute('cy', q.y.toFixed(1)); }
+        if (P.kms.every(Number.isFinite)) for (const el of P.out('km')) write(el, whole(along(P.kms, x)));
+        for (const el of P.out('stop')) write(el, last ? last.name : '');
+      },
+    },
   };
   KIND['sketch-to-building'] = KIND['before-after'];
 

@@ -52,5 +52,14 @@
     "marks": "section.mv[data-mv=trail][data-ar-track] (--mv-step .85 screen); .mv-trail; .mv-trail__win[data-ui] with .mv-trail__top, .mv-trail__axis, .mv-trail__body (span.mv-trail__band style=\"--at; --len\", the cause's, and ol.mv-trail__rows of .mv-trail__row: [data-mv-suspect], data-mv-name and data-mv-number on a suspect's first row, its bar i style=\"--at; --len\"), p.mv-trail__cause; the readout [data-readout] with [data-mv-out=name] and [data-mv-out=number] (data-final); each beat data-mv-suspect, the last naming the cause again",
     "readout": "the lit suspect's name and number (610 ms, 23 queries, 1.92 s), the cause's share under the rows at the end",
     "numbers": "3 to 5 beats of 0.85 screen; 5 to 9 rows; the last beat's h3 is the culprit line"
+  },
+  {
+    "id": "route-inset", "file": "route-inset.html", "demo": "demo/route-inset.html", "carries": ["route"],
+    "from": ["P04 Boom", "M13 ERA"],
+    "line": "a small map inset beside the photographs: the line draws itself from stop to stop with the scroll, its head riding it, a stop lit once it is reached; the photograph is the stop's",
+    "needs": "a path in the brief (three to five stops in order, a distance or a day each) and a photograph a stop",
+    "marks": "section.mv[data-mv=route][data-ar-track] (--mv-step .85 screen); .mv-route; .mv__pic with img[data-mv-pic] a stop; .mv-route__foot with figure.mv-route__map (svg 320 x 240: path.mv-route__way, path.mv-route__line[data-mv-route][pathLength=1], g.mv-route__stop[data-mv-stop][data-mv-name] each with circle and text, circle.mv-route__head[data-mv-head], the scale) and the readout [data-readout] with [data-mv-out=km] (data-final) and [data-mv-out=stop]; each beat data-mv-stop, data-mv-km, data-mv-shows",
+    "readout": "the distance walked and the stop reached",
+    "numbers": "3 to 5 beats of 0.85 screen; the map at most 360px wide (30% of the screen's height held), never the page's ground"
   }
 ]
