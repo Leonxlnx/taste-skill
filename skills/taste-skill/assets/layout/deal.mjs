@@ -260,7 +260,17 @@ const BOOK_PLACES = [
 // foot and words stand inside the place hero's own words block (.hero__text); any other template on a booking page takes
 // the bar outside its hero: the band after it, the nav's panel or the bar that rides under the nav
 const IN_HERO = ['foot', 'words'];
-const dealBookPlace = (form, recent, heroId = 'place') => draw(BOOK_PLACES.filter(p => (!p.fits || p.fits(form)) && (heroId === 'place' || !IN_HERO.includes(p.id))), weighed, recent);
+// In a row (this folder's history, run): when the folder's last eight pages took two places or fewer, a place that fits
+// and is not among them is dealt now (clean-8c item 4: beside every template but the place hero only the band after it,
+// the nav's panel and the ride fit, the band at a fifth of a share, and the last page's place sits out, so the nav and
+// the ride took turns: ten pages in a row held only those two about one row in five). The shares stay as they were.
+const STARVED = 8;
+const dealBookPlace = (form, recent, heroId = 'place', run = []) => {
+  const fits = BOOK_PLACES.filter(p => (!p.fits || p.fits(form)) && (heroId === 'place' || !IN_HERO.includes(p.id)));
+  const last = run.slice(-STARVED);
+  const starved = last.length >= STARVED && new Set(last).size <= 2 ? fits.filter(p => !last.includes(p.id) && !recent.includes(p.id)) : [];
+  return draw(starved.length ? starved : fits, weighed, recent);
+};
 // The headline scale and the alignment, dealt per page within what the template takes (heroes.json scales and aligns;
 // lib/hero-sig.mjs), evenly and away from the last page's, independently of the hero: the builder never picks its
 // favourite size. The hero carries them as data-hero-scale and data-hero-align (layout.css); --scale and --align print the given one (a kept deal).
@@ -286,7 +296,7 @@ if (opt('stats')) {
   for (let i = 0; i < n; i++) { const h = dealOnce([]); count(F, h.id); const fm = h.id === 'place' ? dealForm([]).id : null; if (fm) count(FF, fm); count(FS, dealAxis(scalesOf(h), null, [])); count(FA, alignsOf(h) ? dealAxis(alignsOf(h), null, []) : 'fixed'); if (bookDealt) count(FB, dealBookPlace(fm, [], h.id).id); }
   // one folder in a row: each away from the last 6 heroes and the last two place forms
   const R = {}, RF = {}, rh = [], rf = [];
-  for (let i = 0; i < n; i++) { const h = dealOnce(rh.slice(-6)); rh.push(h.id); count(R, h.id); let fm = null; if (h.id === 'place') { const f = dealForm(rf.slice(-2)); rf.push(f.id); count(RF, f.id); fm = f.id; } if (bookDealt) { const b = dealBookPlace(fm, rb.slice(-1), h.id); rb.push(b.id); count(RB, b.id); } }
+  for (let i = 0; i < n; i++) { const h = dealOnce(rh.slice(-6)); rh.push(h.id); count(R, h.id); let fm = null; if (h.id === 'place') { const f = dealForm(rf.slice(-2)); rf.push(f.id); count(RF, f.id); fm = f.id; } if (bookDealt) { const b = dealBookPlace(fm, rb.slice(-1), h.id, rb); rb.push(b.id); count(RB, b.id); } }
   const fit = fitting();
   console.log(`${n} pages of ${gaming ? 'a game' : 'type ' + type} with ${[...has].join(', ')}${carry.size ? ' carrying ' + [...carry].join(', ') : ''}:
 fitting heroes: ${fit.length} (${fit.map(h => h.id).join(', ')})
@@ -296,7 +306,8 @@ heroes, in a row (away from the last 6): ${show(R)}${Object.keys(FF).length ? `
 place forms, a new folder each (of the ${F.place || 0} place heroes): ${show(FF, F.place)}
 place forms, in a row (away from the last 2; of the ${R.place || 0} place heroes): ${show(RF, R.place)}` : ''}${bookDealt ? `
 booking bar places, a new folder each: ${show(FB)}
-booking bar places, in a row (away from the last page's): ${show(RB)}` : ''}
+booking bar places, in a row (away from the last page's): ${show(RB)}
+booking bar places, ten pages in a row on two places or fewer: ${rb.slice(9).filter((x, i) => new Set(rb.slice(i, i + 10)).size <= 2).length} of ${Math.max(0, rb.length - 9)}` : ''}
 scales, a new folder each: ${show(FS)}
 aligns, a new folder each: ${show(FA)}`);
   process.exit(0);
@@ -346,7 +357,7 @@ if (book) {
   // (a page that ends on its own booking form carries one form: the bar is the nav's panel, never a bar on the hero or a
   // band after it in the first screens; fix-40 deal item 8, r19 Chasa's bar at screens 2 and 10)
   const late = opt('last-section') === 'form' ? BOOK_PLACES.find(p => p.id === 'nav') : null;
-  bookPlace = given || late || dealBookPlace(placeForm?.id || null, [...recentIds('bookPlaces').slice(-1), ...(hist.bookPlaces || []).slice(-1)], hero.id);
+  bookPlace = given || late || dealBookPlace(placeForm?.id || null, [...recentIds('bookPlaces').slice(-1), ...(hist.bookPlaces || []).slice(-1)], hero.id, hist.bookPlaces || []);
   if (!given && !opt('no-record')) recordIds({ bookPlaces: bookPlace.id });
 }
 const bookLine = !bookPlace ? null : bookPlace.id + ' (dealt per page; the gate measures where the bar stands): ' + bookPlace.how + '. Same fields everywhere: day or dates, guests, time or room, the "from" price and the main button; its link on phones; the full form at the close';

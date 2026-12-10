@@ -365,6 +365,29 @@ try {
     ok('item 3: ' + done.join('; '));
   }
 
+  // ---------------------------------------------------------------- item 4: the booking place in a row
+  if (want(4)) {
+    // beside every template but the place hero only the band, the nav's panel and the ride fit, the band at a fifth, and
+    // the last page's place sits out: the nav and the ride took turns (225 of 1491 runs of ten pages on two places on
+    // 4094f22f). Now a third place comes in once eight pages held two; the shares stay as they were
+    const deal = path.join(assets, 'layout', 'deal.mjs');
+    const booking = ['--type', 'place', '--kind', 'place', '--has', 'photo', '--action', 'booking', '--booking', 'table'];
+    const env = { ...process.env, TASTE_SKILL_RECENT: 'off' };
+    const stat = (extra) => execFileSync(process.execPath, [deal, ...booking, ...extra, '--stats', '1500'], { encoding: 'utf8', env, timeout: 240000 });
+    const two = (out) => +(/ten pages in a row on two places or fewer: (\d+) of/.exec(out) || [])[1];
+    const shares = (out, line) => Object.fromEntries([...((out.match(new RegExp('^' + line + ': (.*)$', 'm')) || [, ''])[1]).matchAll(/(\w+) (\d+)%/g)].map((m) => [m[1], +m[2]]));
+    const free = stat([]), place = stat(['--hero', 'place']);
+    assert.equal(two(free), 0, 'ten pages in a row on two places: ' + free);
+    assert.equal(two(place), 0, 'ten place-hero pages in a row on two places: ' + place);
+    const fresh = shares(place, 'booking bar places, a new folder each'), row = shares(place, 'booking bar places, in a row \\(away from the last page\'s\\)');
+    for (const p of ['foot', 'section']) assert.ok(fresh[p] <= 12 && row[p] >= 2 && row[p] <= 13, p + ' takes more than its fifth: ' + JSON.stringify({ fresh, row }));
+    // one folder, ten seeded deals in a row: three places at least, never the last page's
+    const hist = path.join(work, 'book-row', 'layout-history.json'); fs.mkdirSync(path.dirname(hist), { recursive: true });
+    const seen = [];
+    for (let i = 0; i < 10; i++) seen.push(JSON.parse(execFileSync(process.execPath, [deal, ...booking, '--history', hist, '--seed', 'row' + i, '--json'], { encoding: 'utf8', env })).bookPlace);
+    assert.ok(new Set(seen).size >= 3 && seen.every((p, i) => !i || p !== seen[i - 1]), 'ten seeded pages in a row: ' + seen.join(', '));
+    ok(`item 4: no run of ten pages on two places in 1491 (free heroes and the place hero); the band and the foot keep their fifth (in a row ${row.section}% and ${row.foot}%); a seeded row: ${seen.join(', ')}`);
+  }
 } catch (e) { failed = e; }
 finally {
   try { await chrome?.b.close(); } catch {}
