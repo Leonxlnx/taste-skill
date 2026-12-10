@@ -65,8 +65,8 @@ items in a column), and `day-journey` keeps the hour's picture at 55% of the wid
 | `held-column` | one picture held in a column at about half the width while three items pass beside it and change it | three items of one kind, a photograph each |
 | `indexed-build` | a numbered list of four or five steps lights in turn while one object beside it gains a layer a step | a process that builds one thing, a picture or part at each step |
 | `backdrop-statements` | the opening as three or four photographs, one a screen, each under one short statement | three or four photographs of the client's own work or place |
-| `chapter-half` | a half panel that takes each chapter's tone or photograph while the words scroll beside it | three or four chapters, a photograph or a tone each |
-| `growing-line` | one line drawn from the hero down to the first sentence of the story | a thread the line can be, a first sentence below the hero |
+| `chapter-half` | a half panel that takes each chapter's photograph while the words scroll beside it | three or four chapters, a photograph each (or one tone of the palette) |
+| `growing-line` | one short line drawn from the hero to the first sentence of the story | a thread the line can be, a first sentence at the top of the next section |
 
 Each has a skeleton in `assets/architecture/<id>.html`; `architecture.css` and `architecture.js`
 beside it are the one runtime. `assets/architecture/index.json` holds the fits the deal reads.
@@ -82,10 +82,13 @@ Steirereck). Each has a demo page with real content in `assets/architecture/demo
   five steps lit in turn, a step every 0.6 screen, and one object at 40 to 50% of the width, a layer a step.
 - **`backdrop-statements`**: up to five photographs over the whole screen behind the opening, one a
   screen; one statement of at most three lines at about 48px, bottom left. Nothing holds past a screen.
-- **`chapter-half`**: the left half of the screen held for 2 to 3 screens, one tone or photograph a
-  chapter; the words scroll on the right half; a heading may cross the seam over a flat tone.
-- **`growing-line`**: one 1.5px line drawn from the hero over about 1 to 1.5 screens of scroll down to
-  the first real sentence; it holds nothing, so the dealt big moment stays the one held stage.
+- **`chapter-half`**: the left half of the screen held for 2 to 3 screens, a photograph a chapter (the
+  room, the dish, the glass); a chapter without one takes one tone of the page's palette (the ground's
+  deeper step or the brand colour), the same for every such chapter, never a new hue a chapter. A heading
+  crosses the seam only where it holds its contrast on both sides all the way up the screen.
+- **`growing-line`**: one short 2px line in the ink, drawn over the first screen of scroll from the hero
+  to the first real sentence at the top of the next section, inside the space the two take (never a
+  screen of its own); it holds nothing, so the dealt big moment stays the one held stage.
 
 ## A skeleton shows the architecture only
 

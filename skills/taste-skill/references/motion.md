@@ -41,8 +41,8 @@ The five held moves of the calm sites (`architecture.md`), each with its numbers
 - **held-column**: a picture in 7 of the 12 columns (about 50% wide, at most 80% of the screen's height) held about 2 screens; three items of about 0.8 screen pass beside it, the picture changing with each (a 500ms fade).
 - **indexed-build**: one screen held for 2.5 of a 3.5-screen section; a numbered list of four or five steps lights a step every 0.6 screen while the object at 40 to 50% of the width takes a layer (600ms, a 24px rise).
 - **backdrop-statements**: up to five photographs over the whole screen behind the opening, one a screen, each fading in over 600ms as its screen arrives; one statement of at most three lines, about 48px, bottom left.
-- **chapter-half**: the left half held 2 to 3 screens, a chapter a screen; the panel takes the next chapter's tone or photograph (600ms) a third of a screen before its words arrive.
-- **growing-line**: one 1.5px line drawn by the scroll from the hero down to the first real sentence over about 1 to 1.5 screens; it holds nothing.
+- **chapter-half**: the left half held 2 to 3 screens, a chapter a screen; the panel takes the next chapter's photograph (600ms) a third of a screen before its words arrive; a tone, where a chapter has no photograph, is one tone of the page's palette.
+- **growing-line**: one short 2px line drawn by the scroll over the first screen, from the hero to the first real sentence at the top of the next section; it holds nothing and never leaves a screen empty.
 
 ## The attributes
 

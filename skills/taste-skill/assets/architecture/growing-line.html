@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- architecture: growing-line (references/architecture.md). A classic stack whose hero is tied to the story by one drawn line: it starts in the hero and is drawn as the visitor scrolls, over about a screen and a half, down to the first real sentence of the next section. It holds nothing: the dealt big moment stays the page's one held stage.
+<!-- architecture: growing-line (references/architecture.md). A classic stack whose hero is tied to the story by one short drawn line: it starts in the hero and is drawn as the visitor scrolls the first screen, down to the first real sentence of the next section, inside the space the two already take. It holds nothing: the dealt big moment stays the page's one held stage.
      Every [bracket] is replaced before the page ships. Without scripts, on a narrow screen and with reduced motion this
      page is a plain stack in the same order; architecture.js adds html.ar-on and only then does anything pin or travel. -->
 <html lang="[en]" data-type="[place | service]" data-radius="soft" data-buttons="solid" data-architecture="growing-line" data-ar-smooth>
@@ -31,10 +31,11 @@
        svg below as its first child; its own words and picture stay as the template has them (this split stands in).
        data-ar-line-from marks where the line starts: on the hero's picture or under its words, "<x%> <y%>" of that
        element (default "50% 100%", the middle of its foot). data-ar-line-to marks the first real sentence of the next
-       section, about two screens down (a short statement may stand between): the line drops from its start, turns
-       once above that sentence and comes down onto its first word. architecture.js lays the path for every width and
-       draws it with the scroll; with reduced motion and on a phone there is no line. One line a page, in the ink or
-       the accent, 1.5px; it carries a thread of the brief: an ingredient's stem, a route, a building's section line. -->
+       section, at its top, beside its heading rather than under it: the line drops from its start, turns once in the
+       section's top air and comes down onto the sentence's first word. It is short: it never gets a screen of its own
+       or leaves a screen empty while it draws. architecture.js lays the path for every width and draws it with the
+       scroll; with reduced motion and on a phone there is no line. One line a page, in the ink at full strength (or
+       the accent), 2px; it carries a thread of the brief: an ingredient's stem, a route, a building's section line. -->
   <section class="ar-line hero hero--split" id="hero" data-own="growing-line" data-ar-track="line" aria-labelledby="hero-h">
     <svg class="ar-line__svg" aria-hidden="true" focusable="false"><path pathLength="1" d=""/><circle class="ar-line__start" r="3.5"/><circle class="ar-line__end" r="3.5"/></svg>
     <div class="wrap">
@@ -49,7 +50,8 @@
     </div>
   </section>
   <!-- The section the line runs into: the dealt kit section for this beat, at its own scale. Its first real sentence
-       carries data-ar-line-to; a short statement above it gives the line its way down. -->
+       carries data-ar-line-to and stands at its top, beside the heading (here the heading left, the sentence right,
+       under the hero's picture). -->
   <section class="ar-line__next" id="story" aria-labelledby="story-h">
     <div class="wrap">
       <h2 id="story-h">[A short statement, one or two lines]</h2>

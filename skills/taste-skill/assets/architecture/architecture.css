@@ -407,34 +407,40 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 .ar-half__chapter > [data-ar-state] > :is(img, video) { width: 100%; height: 100%; object-fit: cover; }
 .ar-half__chapter h2 { max-width: 16ch; }
 .ar-half__chapter p { max-width: 40ch; }
-.ar-half__chapter .ar-half__pic { margin: var(--s-3) 0 0; aspect-ratio: 4 / 3; max-width: 420px; }
 .ar-on .ar-half { position: relative; display: block; }
 .ar-on .ar-half__panel { display: block; position: sticky; top: 0; z-index: 0; width: 50%; height: var(--ar-vh); overflow: clip; }
 .ar-on .ar-half__panel > [data-ar-state] { position: absolute; inset: 0; margin: 0; aspect-ratio: auto; background: var(--ar-tone, var(--p-surface)); opacity: 0; transition: opacity 600ms var(--ar-ease); }
-.ar-on .ar-half__panel > [data-ar-state] > :is(img, video) { width: 100%; height: 100%; object-fit: cover; }
+.ar-on .ar-half__panel > [data-ar-state] > :is(img, video) { width: 100%; height: 100%; object-fit: cover; object-position: var(--ar-focus, 50% 50%); }
 .ar-on .ar-half__panel > [data-ar-state].is-on { opacity: 1; }
 .ar-on .ar-half__panel + .ar-half__chapter { margin-top: calc(-1 * var(--ar-vh)); }
 .ar-on .ar-half__chapter { position: relative; z-index: 1; min-height: var(--ar-vh); padding: calc(var(--ar-top) + var(--s-8)) 0 var(--s-8); display: grid; align-items: center; }
 .ar-on .ar-half__chapter > .wrap { width: auto; margin: 0 max(var(--gut), (100vw - var(--container)) / 2) 0 calc(50% + var(--s-8)); }
-/* a heading that crosses the seam: it starts in the panel and runs on over the page ground. Only over a flat tone
-   that holds the ink (never over a photograph) */
-.ar-on .ar-half__cross { margin-left: calc(-1 * min(26vw, 380px)); max-width: min(56vw, 840px); font-size: clamp(40px, 4.2vw, 64px); line-height: 1.05; }
+/* a heading that crosses the seam: it starts in the panel and runs on over the page ground, only where it holds its
+   contrast on both sides (a photograph's quiet light area, a light tone of the palette) */
+.ar-on .ar-half__cross { margin-left: calc(-1 * min(26vw, 380px)); max-width: min(56vw, 840px); font-size: clamp(40px, 4.2vw, 64px); line-height: 1.05; transition: opacity 300ms var(--ar-ease); }
+/* it crosses only beside its own picture: while another chapter's photograph holds the panel it steps back */
+.ar-on .ar-half__chapter:not(.is-on) .ar-half__cross { opacity: 0; }
 
 /* =====================================================================================================
-   14  growing-line: one drawn line from the hero into the next section, drawn as the visitor scrolls over about a
-       screen and a half; it ends at the first real sentence (Steirereck). architecture.js lays the path between the
-       two anchors and writes --ar-p; the hero's own composition stays as dealt.
+   14  growing-line: one short drawn line that joins the hero to the first real sentence of the next section, drawn
+       as the visitor scrolls the first screen (Steirereck). It lives in the space the two sections already take: no
+       screen of its own. architecture.js lays the path between the two anchors and writes --ar-p; the hero's own
+       composition stays as dealt.
    ===================================================================================================== */
 .ar-line__svg { display: none; }
-.ar-line__next > .wrap { display: grid; gap: var(--s-9); }
+main > section.ar-line__next > .wrap.wrap { display: grid; gap: var(--s-5); }
 .ar-line__next h2 { max-width: 18ch; }
 .ar-line__next p { max-width: 44ch; }
-.ar-on .ar-line__next { min-height: var(--ar-vh); display: grid; align-content: center; }
+@media (min-width: 768px) {
+  main > section.ar-line__next > .wrap.wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .ar-line__next h2 { grid-column: 1 / 7; }
+  .ar-line__next p { grid-column: 8 / -1; }
+}
 /* the line runs behind the words of the section it enters (that section stands over it), never over them */
 .ar-on .ar-line { position: relative; }
 .ar-on .ar-line + * { position: relative; z-index: 1; }
 .ar-on .ar-line__svg { display: block; position: absolute; left: 0; top: 0; z-index: 0; width: 100%; pointer-events: none; overflow: visible; }
-.ar-line__svg path { fill: none; stroke: var(--ar-line-ink, var(--ink)); stroke-width: var(--ar-line-w, 1.5px); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--ar-p, 0)); }
+.ar-line__svg path { fill: none; stroke: var(--ar-line-ink, var(--ink)); stroke-width: var(--ar-line-w, 2px); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--ar-p, 0)); }
 .ar-line__svg circle { fill: var(--ar-line-ink, var(--ink)); }
 .ar-line__svg .ar-line__end { opacity: 0; transition: opacity 300ms var(--ar-ease); }
 .ar-line[data-ar-done] .ar-line__svg .ar-line__end { opacity: 1; }

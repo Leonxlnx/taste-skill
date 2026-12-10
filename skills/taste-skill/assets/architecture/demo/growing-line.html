@@ -14,14 +14,14 @@
 <style>
   :root { --p-bg: #f4f2ed; --p-surface: #e9e6de; --p-ink: #1e1d1a; --p-muted: #66635b; --p-accent: #1e1d1a; --p-accent-ink: #f4f2ed; --p-action: #1e1d1a; --p-action-ink: #f4f2ed;
           --font-display: "Public Sans", system-ui, sans-serif; --font-text: "Public Sans", system-ui, sans-serif; --display-weight: 400; --display-tracking: -0.02em; }
-  /* the story: a short statement on the left, the first real sentence lower on the right, under the hero's picture */
+  /* the story: a short statement on the left, the first real sentence beside it on the right, under the hero's picture */
   main > .dm-story > .wrap { display: grid; gap: var(--s-8); }
   .dm-story h2 { max-width: 14ch; }
   .dm-story p { max-width: 40ch; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; }
   @media (min-width: 768px) {
     main > .dm-story > .wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
     .dm-story h2 { grid-column: 1 / 6; }
-    .dm-story p { grid-column: 8 / -1; margin-top: clamp(160px, 44vh, 440px); }
+    .dm-story p { grid-column: 8 / -1; padding-top: 6px; }
   }
   .dm-work { display: grid; gap: var(--s-7); }
   @media (min-width: 768px) { .dm-work { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); } }
@@ -54,7 +54,7 @@
           <p class="t-lead">Houses, schools and mountain huts in the Vorarlberg, built from the forests around them.</p>
           <div class="btn-row"><a class="link" href="#work">See the buildings</a></div>
         </div>
-        <figure class="hero-visual span-5 start-8" data-ar-line-from="0% 100%"><img src="../../photos/img/m61716739-1800.webp" srcset="../../photos/img/m61716739-1200.webp 1200w, ../../photos/img/m61716739-1800.webp 1800w" sizes="42vw" alt="A timber-lined room with armchairs facing tall windows onto the woods" width="1440" height="1800"></figure>
+        <figure class="hero-visual span-5 start-8" data-ar-line-from="22% 100%"><img src="../../photos/img/m61716739-1800.webp" srcset="../../photos/img/m61716739-1200.webp 1200w, ../../photos/img/m61716739-1800.webp 1800w" sizes="42vw" alt="A timber-lined room with armchairs facing tall windows onto the woods" width="1440" height="1800"></figure>
       </div>
     </div>
   </section>
