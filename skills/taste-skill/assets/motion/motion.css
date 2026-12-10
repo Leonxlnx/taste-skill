@@ -422,14 +422,19 @@ html.m-live [data-scroll="stack"] > [data-stack-card] { position: sticky; top: c
 html.m-live [data-scroll="stack"] > [data-stack-card] { scale: calc(1 - var(--m-s, 0) * .05); }
 
 /* steps: each [data-step] carries its own picture ([data-step-media]); on a desktop with motion the pictures move
-   into the sticky [data-stage] and change as each step crosses the middle of the screen */
+   into the sticky [data-stage] and change as each step's top crosses the middle of the screen (motion.js reads it on
+   scroll). One beat at a time (clean-7 item 2, as the architecture kit since clean-6b): the step the
+   screen is at is the stage's only words; the others wait at opacity 0 in the flow (find and the keys still reach them:
+   a step that holds the focus shows) and cross in 300ms, so no resting step shows two (the gate's stage-beats walks it).
+   :where() keeps the rule light, so a section that marks a list instead of a stage (every row shown, or the rest pale
+   under 30%) sets its own */
 [data-scroll="steps"] [data-stage] { display: none; }
 [data-scroll="steps"].m-steps-on [data-stage] { display: grid; }
 [data-scroll="steps"].m-steps-on [data-step-media] { display: none; }
 [data-scroll="steps"] .m-view { grid-area: 1 / 1; min-width: 0; opacity: 0; scale: 1.04; transition: opacity 600ms var(--m-soft-ease), scale 900ms var(--m-out-ease); }
 [data-scroll="steps"] .m-view.is-active { opacity: 1; scale: 1; }
-[data-scroll="steps"].m-steps-on [data-step] { opacity: .34; transition: opacity 500ms var(--m-soft-ease); }
-[data-scroll="steps"].m-steps-on [data-step].is-active { opacity: 1; }
+[data-scroll="steps"].m-steps-on [data-step] { transition: opacity 300ms var(--m-soft-ease); }
+[data-scroll="steps"].m-steps-on [data-step]:where(:not(.is-active, :focus-within)) { opacity: 0; }
 
 /* marquee: a row of names or logos that drifts and stops under the pointer; without motion the row wraps, all of it seen */
 [data-scroll="marquee"] { overflow: clip; }

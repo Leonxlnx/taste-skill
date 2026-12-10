@@ -677,8 +677,9 @@ export function fortyFindings(X) {
 // stage-beats (clean-6b items 1 to 3; r23: Tracewell f5 showed the next step's heading at .38 under the one the screen
 // was at, Nordlicht's and Feld's held columns the same at .62 and .78, Feld's captions 20px beside a picture that fills
 // the stage). Runs in the page, motion on, at 1440: every held stage of the kit's architectures ([data-ar-track]; the
-// zoom, whose change is its box, and the growing line left out) walked a quarter screen a step while its track covers
-// the screen, each step read once its transitions have ended (a resting step). Its beats are its [data-ar-step]s with
+// zoom, whose change is its box, and the growing line left out) and of the motion kit (a data-scroll="steps" part that
+// holds its [data-stage]: clean-7 item 2) walked a quarter screen a step while its track covers the screen, each step
+// read once its transitions have ended (a resting step). Its beats are its [data-ar-step]s (or [data-step]s) with
 // words, or a sideways row's panels. It returns, per track: the resting steps where two beats' words show at 30%
 // opacity or more on the screen (under the nav, inside every box that clips them), each beat's largest line, the held
 // picture's box at each step (the largest picture of a sticky or fixed holder stuck at its place, as its clipping boxes
@@ -688,7 +689,7 @@ export async function stageBeatsWalk() {
   const H = innerHeight, W = innerWidth;
   const NAV = 'body > header, header.nav, [role="banner"], body > nav, .nav';
   const SKIP = '[aria-hidden="true"], [data-ui], svg, .sr-only, .visually-hidden, script, style, noscript, template, [data-opening], [data-op-next]';
-  const sel = (el) => (el.id ? '#' + el.id : el.localName + [...el.classList].filter((c) => !/^(is|was)-/.test(c)).slice(0, 2).map((c) => '.' + c).join(''));
+  const sel = (el) => (el.id ? '#' + el.id : el.localName + [...el.classList].filter((c) => !/^(is|was|m)-/.test(c)).slice(0, 2).map((c) => '.' + c).join(''));
   const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   const settle = async () => {
     await frames(); await new Promise((r) => setTimeout(r, 90)); await frames();
@@ -756,15 +757,25 @@ export async function stageBeatsWalk() {
   };
   const out = [];
   const tracks = [...document.querySelectorAll('[data-ar-track]')].filter((t) => !t.parentElement.closest('[data-ar-track]') && !t.matches('.ar-zoom, [data-ar-two], [data-ar-track="line"], [data-opening], [data-op-next]'));
-  for (const t of tracks) {
-    const sideways = t.getAttribute('data-ar-track') === 'sideways';
+  // the motion kit's held steps (clean-7 item 2): a data-scroll="steps" part that is on (a desktop with motion) and holds
+  // its [data-stage] (the stage, or a box round it inside the part, sticky or fixed, a fifth of the screen tall or more);
+  // its beats are its [data-step]s. A part whose stage is hidden or not held is a list that marks its row, never a stage
+  const heldStage = (p) => {
+    const st = p.querySelector('[data-stage]'); if (!st || getComputedStyle(st).display === 'none') return false;
+    const r = st.getBoundingClientRect(); if (r.width < 40 || r.height < H * 0.2) return false;
+    for (let a = st; a && a !== p.parentElement; a = a.parentElement) if (/^(sticky|fixed)$/.test(getComputedStyle(a).position)) return true;
+    return false;
+  };
+  const stepParts = [...document.querySelectorAll('[data-scroll="steps"].m-steps-on')].filter((p) => !p.closest('[data-ar-track], [data-opening], [data-op-next]') && heldStage(p));
+  for (const t of [...tracks, ...stepParts]) {
+    const sideways = t.getAttribute('data-ar-track') === 'sideways', steps = t.matches('[data-scroll="steps"]');
     const row = sideways ? (t.querySelector('.ar-sideways__row') || [...t.querySelectorAll('*')].find((e) => /auto|scroll/.test(getComputedStyle(e).overflowX) && e.children.length > 1)) : null;
-    const beats = (sideways ? (row ? [...row.children] : []) : [...t.querySelectorAll('[data-ar-step]')].filter((s) => !s.parentElement.closest('[data-ar-step]')))
+    const beats = (sideways ? (row ? [...row.children] : []) : [...t.querySelectorAll(steps ? '[data-step]' : '[data-ar-step]')].filter((s) => !s.parentElement.closest(steps ? '[data-step]' : '[data-ar-step]')))
       .filter((b) => !b.closest('[data-opening], [data-op-next]') && largest(b).px > 0);
     const r0 = t.getBoundingClientRect(), y0 = Math.max(0, Math.round(r0.top + scrollY)), y1 = Math.round(r0.bottom + scrollY - H);
     if (y1 - y0 < H * 0.5) continue;   // shorter than a screen and a half: nothing is held
     // (the half panel and the backdrop hold a picture to the screen's edge by design: their edge is not read)
-    const T = { sel: sel(t), kind: t.getAttribute('data-ar-track') || t.getAttribute('data-own') || '', beats: beats.length, steps: 0, two: [], sizes: beats.map((b) => largest(b)), boxes: [], edge: 0, held: 0, flush: t.matches('.ar-half, .ar-backdrop') };
+    const T = { sel: sel(t), kind: steps ? 'steps' : t.getAttribute('data-ar-track') || t.getAttribute('data-own') || '', beats: beats.length, steps: 0, two: [], sizes: beats.map((b) => largest(b)), boxes: [], edge: 0, held: 0, flush: t.matches('.ar-half, .ar-backdrop') };
     for (let y = y0, k = 0; y <= y1 + 2 && k < 48; y += Math.round(H / 4), k++) {
       scrollTo(0, Math.min(y, y1)); await settle();
       const at = Math.round((scrollY / H) * 100) / 100, top = navBottom();
@@ -909,7 +920,7 @@ export const studyMod = {
     { id: 'type-scale', sev: 'WARN', what: 'no visible text on the page reaches 3.5vw at 1440 (no headline leads), or two composed scenes or more after the hero set a heading or display line over 7vw' },
     { id: 'stage-cut', sev: 'FAIL', what: 'words inside a held stage cut at a beat at 1440: a heading or display line by the top edge or the nav, any text at its side by a box that clips it or by the edge of the screen (read every quarter screen of the hold)' },
     { id: 'void-screen', sev: 'WARN', what: 'a scroll step at 1440 where pictures, canvases and text cover under 15% of the screen and no text reaches 4.5vw' },
-    { id: 'stage-beats', sev: 'FAIL', what: 'a held stage of the architecture walked a quarter screen a step at 1440, motion on: two beats’ words on the screen at 30% opacity or more at one resting step, or the held picture’s box changing width by more than 10% between two resting steps (FAIL); a beat whose largest line is under 22px, or a held picture at the screen’s side edge for the whole hold (WARN)' },
+    { id: 'stage-beats', sev: 'FAIL', what: 'a held stage of the architecture or of the motion kit (data-scroll="steps") walked a quarter screen a step at 1440, motion on: two beats’ words on the screen at 30% opacity or more at one resting step, or the held picture’s box changing width by more than 10% between two resting steps (FAIL); a beat whose largest line is under 22px, or a held picture at the screen’s side edge for the whole hold (WARN)' },
     { id: 'picture-overlap', sev: 'FAIL', what: 'at 1440, motion on, walked half a screen a step: two photographs or films that overlap, or touch with no air between them from two sections, at a resting step (a collage, data-overlap, a held stage’s own pictures and an opening move aside); a fixed or sticky part of the hero still on the screen after the hero has left it' },
     { id: 'forms-twice', sev: 'WARN', what: 'more than one form or booking widget outside the nav, or a practical scene within the first three screens after the hero (not on a tool); the order pad of a shop (choice controls only: radio, select, a count, an add button; no text, email or phone field) is no form scene' },
     { id: 'photo-grade', sev: 'WARN', what: 'three photographs or more whose mean warmth (Lab b*) spans 10 or more, or whose mean chroma spans 14 or more' },
@@ -934,7 +945,7 @@ export const studyMod = {
     'stage-beats-edge': 'stand the held picture in the grid (6 or 7 of the 12 columns, inside the page’s container): no data-bleed and no bleed off a side on a held stage; a picture over 55% of the screen holds 1.5 screens at most (references/architecture.md)',
     'picture-overlap': 'give each photograph its own place: air between two pictures of two sections (the section’s padding, never a negative margin or a picture bled into its neighbour), one picture over another only in a dealt collage (data-overlap on the piece that crosses)',
     'picture-overlap-strip': 'let the hero’s strip (thumbnails, a caption bar, chips) scroll away with the hero: no position fixed or sticky on a part of the hero; a bar that rides under the nav is the dealt .book-ride after the hero, nothing else',
-    'stage-beats': 'show one beat at a time: the kit’s held stages keep the step the screen is at and hide the others (opacity 0, crossing in 300ms; architecture.css); a stage of your own does the same with .is-on, never a dimmed next step under the current one (references/architecture.md, One beat at a time)',
+    'stage-beats': 'show one beat at a time: the kit’s held stages keep the step the screen is at and hide the others (opacity 0, crossing in 300ms; architecture.css, and motion.css for data-scroll="steps": take out a rule that raises the waiting [data-step]s); a stage of your own does the same with .is-on, never a dimmed next step under the current one (references/architecture.md, One beat at a time)',
     'void-screen': 'let something own that screen: the scene\u2019s picture larger or held, the statement at its size, or less scroll there (a shorter hold, less padding)',
     'forms-twice': 'one form scene a page, after the story has started (not in the first three screens after the hero); the nav action and the close\u2019s button lead to it',
     'photo-count': 'keep the plan’s count: drop the weakest frame (a soft, dark or repeated one first), or build that scene as a display line or a colour scene on its ground',

@@ -947,16 +947,31 @@ function steps(part) {
     view.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
     stage.append(view);
   });
+  let at = -1;
   const set = i => {
+    if (i === at) return;
+    at = i;
     part.style.setProperty('--m-step', i);
     list.forEach((s, k) => s.classList.toggle('is-active', k === i));
     stage.querySelectorAll(':scope > .m-view').forEach(v => v.classList.toggle('is-active', +v.dataset.i === i));
   };
   set(0);
-  const sync = () => part.classList.toggle('m-steps-on', live() && desk.matches);
+  // the step whose top has passed the middle of the screen is the one shown (the last such; the first until one has),
+  // read on scroll a frame at a time: the waiting steps are hidden (motion.css), so a step never waits on an
+  // IntersectionObserver that does not call back, and the change sits on the middle line, never a band of a screen
+  let raf = 0;
+  const pick = () => {
+    raf = 0;
+    if (!part.classList.contains('m-steps-on')) return;
+    const mid = innerHeight / 2;
+    let i = 0;
+    list.forEach((s, k) => { if (s.getBoundingClientRect().top <= mid) i = k; });
+    set(i);
+  };
+  const queue = () => { raf ||= requestAnimationFrame(pick); };
+  const sync = () => { part.classList.toggle('m-steps-on', live() && desk.matches); queue(); };
   sync(); desk.addEventListener('change', sync);
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(list.indexOf(e.target)); }), { rootMargin: '-48% 0px -48% 0px' });
-  list.forEach(s => io.observe(s));
+  addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue);
 }
 
 // a pinned picture sequence: --n frames on the part, --i on each; pinned (m-seq-on) on a desktop with motion only

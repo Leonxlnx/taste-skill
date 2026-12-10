@@ -10659,6 +10659,9 @@ function hiddenProbe() {
     // until the screen reaches them; the gate's stage-beats holds it): its track has a beat on, and this one shows there
     const wait = el.closest('[data-ar-track] [data-ar-step]:not(.is-on), [data-ar-track] .ar-panel:not(.is-on)');
     if (wait && wait.closest('[data-ar-track]').querySelector('[data-ar-step].is-on, .ar-panel.is-on')) continue;
+    // the same in the motion kit's held steps (clean-7 item 2): a [data-step] waiting while its part has one active
+    const waitStep = el.closest('[data-scroll="steps"].m-steps-on [data-step]:not(.is-active)');
+    if (waitStep && waitStep.closest('[data-scroll="steps"]').querySelector('[data-step].is-active')) continue;
     const det = el.closest('details:not([open])'); if (det && !el.closest('summary')) continue;
     const tp = el.closest('[role=tabpanel]'); if (tp && (tp.hidden || tp.getAttribute('aria-hidden') === 'true')) continue;
     let why = '', op = 1, popup = false, grad = false, tx = 0, ty = 0;

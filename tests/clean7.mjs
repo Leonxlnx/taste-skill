@@ -9,13 +9,19 @@
 //           a grey source stays grey (chroma 0.004 at most); the violet guard holds on a strong-colour page whose tint
 //           comes from an OKLab mix (cobalt-field, ultramarine-yellow); no color-mix in oklch and no oklch() step
 //           straight from a colour in the kit's CSS (only through the hue-keeping read)
+//   item 2  one beat at a time in the motion kit: a data-scroll="steps" stage whose waiting steps stand at the old .34
+//           FAILs the gate's stage-beats (which now walks a steps part that holds its [data-stage]); the kit as it ships
+//           passes, and walked every 0.05 screen it never shows two steps' words at rest while every step shows once
+//           (the crossing under 0.1 screen), also with an IntersectionObserver that never calls back (the gate's dead-IO
+//           pass: motion.js reads the step at the middle on scroll); the kit's own steps pages pass, a list whose stage
+//           is hidden (the split tiles) is not walked; hidden-content passes a waiting step (and tells it without that rule)
 //   TASTE_SKILL_TMP=<dir> node tests/clean7.mjs [--only 1,2,3]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { createStaticServer, listenLocal } from '../skills/taste-skill/scripts/lib/serve.mjs';
 
@@ -152,6 +158,76 @@ try {
     // the fault, as this browser shows it: a cream read through oklch() comes out pink
     const fault = await ev(`(() => { const d = document.createElement('i'); document.body.append(d); d.style.color = 'oklch(from #f3efe6 l c h)'; const a = getComputedStyle(d).color; d.style.color = 'color-mix(in oklch, #f3efe6 30%, #000)'; const b = getComputedStyle(d).color; d.remove(); return [a, b]; })()`);
     ok('item 1: a neutral stays neutral: ' + tally.steps + ' colour steps on ' + CASES.length + ' palettes (' + tally.neutral + ' from a near-neutral keep their hue, ' + tally.grey + ' from a grey stay grey); ' + seen.join(', ') + '; no color-mix in oklch and no oklch step straight from a colour in ' + files.length + ' CSS and HTML files (this browser reads #f3efe6 through oklch as ' + fault[0] + ', mixed 30% with black in oklch as ' + fault[1] + ')');
+  }
+
+  // ---------------------------------------------------------------- item 2: one beat at a time in the motion kit
+  if (want(2)) {
+    const { stageBeatsWalk, stageBeatFindings } = await import(pathToFileURL(path.join(skill, 'scripts', 'study-checks.mjs')).href);
+    const { b, S, ev, size, open, port } = await browser();
+    // the gate's live tab says Chrome (motion.js keeps a headless still shot still)
+    await S('Emulation.setUserAgentOverride', { userAgent: String((await b.call('Browser.getVersion', {})).userAgent || '').replace(/HeadlessChrome/g, 'Chrome') });
+    await size(1440, 900);
+    const pic = (t) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900"><rect width="100%" height="100%" fill="${t}"/></svg>`)}`;
+    const STEPS = ['Thrown on the wheel', 'Dried for a week', 'Glazed by hand', 'Fired twice'];
+    const page = (css = '') => `<!doctype html><html lang="en" data-motion><head><meta charset="utf-8"><title>Halde: stoneware from Lisbon</title>
+<link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/motion/motion.css">
+<style>.tour.m-steps-on{display:grid;grid-template-columns:5fr 7fr;gap:96px} .tour.m-steps-on [data-step]{min-height:62vh;display:grid;align-content:center}
+.tour [data-stage]{position:sticky;top:calc(50vh - 260px);height:520px;align-self:start;overflow:clip;border-radius:16px} .m-view img{width:100%;height:100%;object-fit:cover;display:block}
+[data-step] h3{font-size:32px;line-height:1.15} ${css}</style></head><body><main>
+<section class="section" style="min-height:100vh"><div class="wrap"><h1>Stoneware from Lisbon</h1></div></section>
+<section class="section" id="how"><div class="wrap"><h2>From clay to cup</h2><div class="tour" data-scroll="steps"><div class="steps">
+${STEPS.map((t, i) => `<article data-step><h3>${t}</h3><p>Step ${i + 1}: one line about it.</p><figure data-step-media><img alt="" src="${pic(['#b08a5a', '#8a6a4a', '#6a5a4a', '#4a3a2a'][i])}"></figure></article>`).join('')}
+</div><div data-stage></div></div></div></section>
+<section class="section" style="min-height:100vh"><div class="wrap"><h2>Order a set</h2></div></section></main><script type="module" src="assets/motion/motion.js"></script></body></html>`;
+    const walk = async () => { const X = await ev('(' + stageBeatsWalk.toString() + ')()'); return { X, F: stageBeatFindings(X) }; };
+    const say = (F) => F.map((f) => f.sev + ' ' + f.msg).join(' | ');
+    // the old kit: the waiting steps at .34
+    await open('steps-old.html', page('[data-scroll="steps"].m-steps-on [data-step]:not(.is-active) { opacity: .34 }'));
+    const O = await walk();
+    assert.equal(O.X.tracks.length, 1, 'the steps part is read as a held stage: ' + JSON.stringify(O.X));
+    const two = O.F.filter((f) => f.check === 'stage-beats' && f.sev === 'FAIL' && /two beats' words on the screen at once/.test(f.msg));
+    assert.ok(two.length === 1 && /opacity 0\.34/.test(two[0].msg), 'the waiting steps at .34 show two beats at once: FAIL: ' + say(O.F));
+    // the kit as it ships
+    await open('steps-kit.html', page());
+    const K = await walk();
+    assert.ok(K.X.tracks.length === 1 && K.X.tracks[0].beats === 4 && K.X.tracks[0].two.length === 0 && !K.F.some((f) => f.sev === 'FAIL'), 'the kit shows one step at each resting step: ' + say(K.F) + JSON.stringify(K.X.tracks));
+    // walked every 0.05 screen, each position at rest: never two steps' words at 30% or more, every step shown
+    const fine = `(async () => { const part = document.querySelector('[data-scroll="steps"]'), steps = [...part.querySelectorAll('[data-step]')], H = innerHeight;
+      const op = (e) => { let o = 1; for (let a = e; a && a.nodeType === 1; a = a.parentElement) o *= parseFloat(getComputedStyle(a).opacity); return o; };
+      const r0 = part.getBoundingClientRect(), y0 = r0.top + scrollY - H / 2, y1 = r0.bottom + scrollY - H / 2; let most = 0, at = [], n = 0; const seen = new Set();
+      for (let y = y0; y <= y1; y += H * 0.05) { scrollTo(0, y); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); await new Promise((r) => setTimeout(r, 380)); n++;
+        const on = steps.map((s, i) => { const q = s.querySelector('h3').getBoundingClientRect(); return q.bottom > 0 && q.top < H && op(s.querySelector('h3')) >= 0.3 ? i : -1; }).filter((i) => i >= 0);
+        on.forEach((i) => seen.add(i)); if (on.length > most) { most = on.length; at = on; } }
+      scrollTo(0, 0); return { n, most, at, seen: [...seen] }; })()`;
+    const R = await ev(fine);
+    assert.ok(R.most === 1 && R.seen.length === 4, 'walked every 0.05 screen: ' + JSON.stringify(R));
+    // hidden-content (consistency.mjs's own probe) passes a waiting step, and without that rule tells it
+    const src = read(path.join(skill, 'scripts', 'consistency.mjs')), i0 = src.indexOf('function hiddenProbe() {'), probe = src.slice(i0, src.indexOf('\n}\n', i0) + 2);
+    const bare = probe.replace(/ {4}const waitStep[^\n]*\n {4}if \(waitStep[^\n]*\n/, '');
+    assert.ok(i0 > 0 && bare !== probe, 'consistency.mjs passes a waiting [data-step]');
+    const hid = await ev(`(async () => { window.lyRules = window.lyRules || { choiceStatus: () => false }; const part = document.querySelector('[data-scroll="steps"]'); scrollTo(0, part.getBoundingClientRect().top + scrollY + innerHeight * 0.6 - innerHeight / 2);
+      await new Promise((r) => setTimeout(r, 700)); return { kit: (${probe})().map((x) => x.text), bare: (${bare})().map((x) => x.text) }; })()`);
+    assert.ok(hid.kit.length === 0 && hid.bare.some((t) => STEPS.some((w) => t.includes(w))), 'hidden-content and the waiting steps: ' + JSON.stringify(hid));
+    // an IntersectionObserver that never calls back (the gate's dead-IO pass): the steps still change at the middle
+    const { identifier } = await S('Page.addScriptToEvaluateOnNewDocument', { source: 'window.IntersectionObserver = class { constructor() {} observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } };' });
+    await open('steps-kit-deadio.html', page());
+    const D = await ev(fine);
+    await S('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+    assert.ok(D.most === 1 && D.seen.length === 4, 'with a dead IntersectionObserver: ' + JSON.stringify(D));
+    // the kit's own pages with a steps part: every held one passes, a list whose stage is hidden is not walked
+    const kit = ['sec-feature-list-sticky-index-split-tiles', 'sec-greying-line-list-beside-sticky-picture-card', 'sec-pinned-giant-word-sequence', 'sec-pinned-three-step-media-panel-and-word-roller', 'sec-steps-pinned-rail-photo-words', 'sec-steps-sticky-rolling-numeral', 'sec-sticky-notched-media-beside-text-steps'].map((n) => 'sections/' + n).concat(['expressive/demo']);
+    const rows = [];
+    for (const k of kit) {
+      await S('Page.navigate', { url: 'http://127.0.0.1:' + port + '/assets/' + k + '.html' });
+      for (let i = 0; i < 100; i++) { await sleep(100); if (await ev('document.readyState === "complete"').catch(() => false)) break; }
+      await sleep(800);
+      const { X, F } = await walk();
+      assert.ok(!F.some((f) => f.check === 'stage-beats'), k + ': ' + say(F));
+      if (/split-tiles/.test(k)) assert.equal(X.tracks.length, 0, k + ': a list that marks its row is no held stage');
+      else assert.equal(X.tracks.length, 1, k + ': its held steps are walked');
+      rows.push(k.split('/').pop().replace(/^sec-/, '') + (X.tracks.length ? ' ' + X.tracks[0].steps + ' steps' : ' not held'));
+    }
+    ok('item 2: one beat at a time in the motion kit: the waiting steps at .34 ' + two[0].msg.slice(two[0].msg.indexOf('two beats'), two[0].msg.indexOf(':', two[0].msg.indexOf('screens of scroll'))) + ' (FAIL); the kit passes (' + K.X.tracks[0].steps + ' resting steps), walked every 0.05 screen ' + R.n + ' positions with one step at most and all 4 shown, the same with a dead IntersectionObserver; hidden-content passes a waiting step (and without its rule tells ' + hid.bare.length + '); the kit\'s pages: ' + rows.join(', '));
   }
 } catch (e) { failed = e; }
 finally {
