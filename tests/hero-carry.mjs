@@ -19,6 +19,7 @@ const skill = path.join(root, 'skills', 'taste-skill');
 const hc = await import(pathToFileURL(path.join(skill, 'scripts', 'lib', 'hero-carry.mjs')).href);
 const sig = await import(pathToFileURL(path.join(skill, 'scripts', 'lib', 'hero-sig.mjs')).href);
 const { heroes } = sig.loadHeroes(path.join(skill, 'assets', 'layout'));
+const ARCH = JSON.parse(fs.readFileSync(path.join(skill, 'assets', 'architecture', 'index.json'), 'utf8'));
 const ok = (m) => console.log('ok - ' + m);
 const parts = await import(pathToFileURL(path.join(skill, 'scripts', 'lib', 'parts.mjs')).href);
 const DECK = parts.partsDeck();
@@ -94,7 +95,8 @@ try {
       if (c.k === 'ceramics' && /^three /.test(p.picture.id) && !/^  photos +left out: .*the brief names no photographs of the client.s own, so the product itself is modelled in code/m.test(out)) why('a 3D idea beside stand-in photographs of the same goods (no photos line that takes them off the page)');
       if ((out.match(/^  picture /mg) || []).length !== 1) why('the picture line is printed ' + (out.match(/^  picture /mg) || []).length + ' times');
       // one held stage a page: a held architecture is the big moment, no scene beside it
-      const held = !/^  architecture (classic-stack|index-first|long-read):/m.test(out);
+      // (the ones that hold nothing are read from the index: clean-5 adds growing-line beside classic-stack, index-first and long-read)
+      const held = !!ARCH.find((a) => a.id === p.architecture)?.holds;
       if (held && (p.scene || p.moment?.kind !== 'architecture' || !/^  scene +none: the architecture/m.test(out))) why('a held architecture ' + p.architecture + ' beside a scene or another big moment (' + p.scene + ', ' + p.moment?.kind + ')');
       if (p.architecture === 'zoom-through') why('zoom-through without the client\'s own wide photograph');
       if (p.close === 'close-type' && p.gradient?.slot === 'close') why('a gradient on close-type');

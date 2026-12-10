@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="sharp" data-buttons="solid" data-architecture="held-column" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atelier Rauch: interiors for homes and small hotels in Basel · architecture demo</title>
+<meta name="description" content="Demo of the held-column architecture: a picture held at half the width while three rooms pass beside it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../system.css">
+<link rel="stylesheet" href="../../layout/layout.css">
+<link rel="stylesheet" href="../architecture.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --p-bg: #fbfaf7; --p-surface: #f0eee8; --p-ink: #1b1b19; --p-muted: #66635c; --p-accent: #1b1b19; --p-accent-ink: #fbfaf7; --p-action: #1b1b19; --p-action-ink: #fbfaf7;
+          --font-display: "Instrument Sans", system-ui, sans-serif; --font-text: "Instrument Sans", system-ui, sans-serif; --display-weight: 400; --display-tracking: -0.02em; }
+  .dm-steps { counter-reset: dm; }
+  .dm-steps h3::before { counter-increment: dm; content: "0" counter(dm) "  "; color: var(--muted); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Atelier Rauch</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#rooms">Rooms</a></div>
+      <div class="nav__item"><a class="nav__link" href="#how">How we work</a></div>
+      <div class="nav__item"><a class="nav__link" href="#contact">Contact</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#contact">Start a project</a></div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--split" data-hero-scale="quiet" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-6">
+          <h1 id="hero-h">Rooms that stay calm all day</h1>
+          <p class="t-lead">Interiors for homes and small hotels in Basel: the floor, the light and every piece you sit on. Twelve rooms finished in 2025.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#rooms">See three rooms</a></div>
+        </div>
+        <figure class="hero-visual span-5 start-8"><img src="../../photos/img/m62118191-1800.webp" srcset="../../photos/img/m62118191-1200.webp 1200w, ../../photos/img/m62118191-1800.webp 1800w" sizes="42vw" alt="A black floor lamp against a sage green wall" width="1800" height="1205"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-hold" id="rooms" data-own="held-column" data-ar-track data-ar-steps aria-labelledby="rooms-h">
+    <div class="wrap">
+      <div class="ar-hold__head">
+        <h2 id="rooms-h">Three rooms from this year</h2>
+        <p>Each began as an empty shell with a fixed budget and took four to seven months.</p>
+      </div>
+      <div class="ar-stage ar-hold__pic">
+        <figure class="ar-plate" data-ar-state="0"><img src="../../photos/img/m61853899-1800.webp" srcset="../../photos/img/m61853899-1200.webp 1200w, ../../photos/img/m61853899-1800.webp 1800w" sizes="50vw" alt="A loft living room with a grey sofa against an old brick wall" loading="lazy" width="1800" height="1200"></figure>
+        <figure class="ar-plate" data-ar-state="1"><img src="../../photos/img/m58833482-1800.webp" srcset="../../photos/img/m58833482-1200.webp 1200w, ../../photos/img/m58833482-1800.webp 1800w" sizes="50vw" alt="A long white living room with two grey sofas under factory windows" loading="lazy" width="1800" height="1153"></figure>
+        <figure class="ar-plate" data-ar-state="2"><img src="../../photos/img/m61682828-1800.webp" srcset="../../photos/img/m61682828-1200.webp 1200w, ../../photos/img/m61682828-1800.webp 1800w" sizes="50vw" alt="A white dining corner with a round table, black chairs and wall shelves" loading="lazy" width="1800" height="1187"></figure>
+      </div>
+      <div class="ar-hold__items">
+        <article class="ar-hold__item" data-ar-step="0"><h3>Loft in Klybeck</h3><p>A former print shop. We kept the brick, laid oak over the concrete and hid the kitchen in one wall of cupboards.</p><p class="ar-hold__fact">140 m², finished in March</p></article>
+        <article class="ar-hold__item" data-ar-step="1"><h3>Flat on the Rhine</h3><p>Two sofas face each other under the factory windows; the rug draws the plan of the old workshop.</p><p class="ar-hold__fact">96 m², finished in June</p></article>
+        <article class="ar-hold__item" data-ar-step="2"><h3>Kitchen in St. Johann</h3><p>A round table where the corridor was, and shelves built into the wall between the kitchen and the hall.</p><p class="ar-hold__fact">38 m², finished in October</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dm-section" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="dm-head"><h2 id="how-h">How a project runs</h2><p>One architect from the first visit to the keys.</p></div>
+      <div class="dm-cols dm-steps">
+        <div><h3>The visit</h3><p>An hour in the empty room with you, free of charge.</p></div>
+        <div><h3>The plan</h3><p>Four weeks later: one drawing, the materials and a fixed price.</p></div>
+        <div><h3>The building</h3><p>We run the trades on site until the last shelf is in.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dm-section" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="dm-head"><h2 id="contact-h">Tell us about the room</h2><p>Send the address and two photographs; we answer within three days.</p></div>
+      <div class="btn-row"><a class="btn btn--primary" href="#top">Start a project</a><a class="link" href="#top">hello@atelier-rauch.ch</a></div>
+    </div>
+  </section>
+</main>
+<footer class="dm-foot"><div class="wrap"><span>Atelier Rauch · demo of the architecture held-column</span><span>Photographs: David van Dijk, Justin Schüler, Breather (CC0, Wikimedia Commons)</span></div></footer>
+<script type="module" src="../../system.js"></script>
+<script defer src="../architecture.js"></script>
+</body>
+</html>

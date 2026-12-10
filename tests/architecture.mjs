@@ -146,7 +146,9 @@ try {
     if (a.holds && held) {
       const [lo, hi] = a.id === 'zoom-through' ? [1, 3] : [2, 4];
       assert.ok(held.screens >= lo - 0.1 && held.screens <= hi, a.id + ': the stage holds ' + held.screens + ' screens (' + lo + ' to ' + hi + ')');
-      if (a.id !== 'zoom-through') assert.ok(held.beats >= 3 && held.beats <= 4, a.id + ': ' + held.beats + ' beats in the skeleton (3 or 4)');
+      // (clean-5: the indexed build lists its four or five steps on screen, so it may carry five)
+      const most = a.id === 'indexed-build' ? 5 : 4;
+      if (a.id !== 'zoom-through') assert.ok(held.beats >= 3 && held.beats <= most, a.id + ': ' + held.beats + ' beats in the skeleton (3 to ' + most + ')');
       holds.push(a.id + ' ' + held.screens);
     }
     if (a.id === 'snap-chapters') assert.ok(await ev('document.querySelectorAll(".ar-chapter").length') <= 4, 'snap-chapters: more than four chapters');

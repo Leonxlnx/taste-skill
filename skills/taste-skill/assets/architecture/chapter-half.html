@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- architecture: chapter-half (references/architecture.md). The middle of the page is three or four chapters: the left half of the screen is a held panel that takes each chapter's tone or photograph, the right half scrolls the chapters' words on the page's own ground, and a heading may cross the seam.
+     Every [bracket] is replaced before the page ships. Without scripts, on a narrow screen and with reduced motion this
+     page is a plain stack in the same order; architecture.js adds html.ar-on and only then does anything pin or travel. -->
+<html lang="[en]" data-type="[place | service]" data-radius="soft" data-buttons="solid" data-architecture="chapter-half" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<meta name="description" content="[One sentence: what it is, for whom or where, the main benefit.]">
+<!-- the block start.mjs css prints goes here (fonts, system.css, the :root palette); then the architecture's sheet -->
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../layout/layout.css">
+<link rel="stylesheet" href="architecture.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">[Name]</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#close">[Main action]</a></div>
+  </div>
+</header>
+<main id="top">
+  <!-- FILLER, not part of the architecture: the dealt hero (assets/layout/hero-<id>.html) replaces this stand-in -->
+  <section class="hero hero--split" data-ar-filler aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-7">
+          <h1 id="hero-h">[The hero line]</h1>
+          <p class="t-lead">[What it is and where, plainly; then one hard fact.]</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#close">[Main action]</a></div>
+        </div>
+        <figure class="hero-visual ar-plate span-5 start-8">[picture: the place, as the visitor first meets it]</figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE CHAPTERS: three or four, a screen each. The panel is the left half of the screen, held while the chapters
+       pass; each chapter names its panel: a photograph (data-ar-state="<n>" with the picture) or a flat tone of the
+       palette (data-ar-state="<n>" data-ar-keep style="--ar-tone: <a palette colour>", nothing inside). Tones that
+       hold the page's ink (a light tint of the accent, the surface, a pale second colour); the page's own ground stays
+       the right half's, so the page has one ground plus the panel. A chapter's heading may cross the seam
+       (class ar-half__cross) only where its panel is a flat tone, never a photograph. Each chapter: one h2, one or two
+       sentences, a fact or a link; a small photograph under the words is fine.
+       The track is a <div data-ar-track> directly in <main>, a transparent wrapper: the panel and then each chapter as
+       a real <section> with its h2, direct children of the track. Give each chapter the id of its row in the section
+       plan. Without scripts, on a phone and with reduced motion the chapters are plain sections, a photograph at the
+       top of each chapter that has one. -->
+  <div class="ar-half" id="chapters" data-own="chapter-half" data-ar-track data-ar-steps data-ar-lead=".3">
+    <div class="ar-stage ar-half__panel" aria-hidden="true">
+      <figure class="ar-plate" data-ar-state="0">[photograph: the place, the room or the work]</figure>
+      <div data-ar-state="1" data-ar-keep style="--ar-tone: var(--p-surface)"></div>
+      <div data-ar-state="2" data-ar-keep style="--ar-tone: color-mix(in oklab, var(--p-accent) 30%, var(--p-bg))"></div>
+    </div>
+    <section class="ar-half__chapter" id="[row one]" data-ar-step="0" aria-labelledby="c0-h">
+      <div class="wrap"><h2 id="c0-h">[The first chapter in a few words]</h2><p>[One or two sentences with a fact.]</p></div>
+    </section>
+    <section class="ar-half__chapter" id="[row two]" data-ar-step="1" aria-labelledby="c1-h">
+      <div class="wrap"><h2 class="ar-half__cross" id="c1-h">[A heading that crosses the seam]</h2><p>[One or two sentences with a fact.]</p></div>
+    </section>
+    <section class="ar-half__chapter" id="[row three]" data-ar-step="2" aria-labelledby="c2-h">
+      <div class="wrap"><h2 id="c2-h">[The third chapter in a few words]</h2><p>[One or two sentences with a fact.]</p><a class="link" href="#close">[Where it leads]</a></div>
+    </section>
+  </div>
+  <!-- FILLER, not part of the architecture: The practical part. Replace this whole section with the kit section the PLAN
+       deals for this beat (assets/sections/sec-*.html), at the kit's own scale. Nothing with data-ar-filler ships. -->
+  <section class="section" id="practical" data-ar-filler aria-labelledby="practical-h">
+    <div class="wrap"><div class="section-head"><h2 id="practical-h">[The practical part: the hours, the way there, booking]</h2><p>[The dealt kit section stands here.]</p></div></div>
+  </section>
+</main>
+<!-- the close brings the hero's thread back, changed (references/story.md, step 5) -->
+<footer class="closing" id="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta">
+      <div class="section-head"><h2 id="close-h">[The close: the hero's thread, with the fact the page earned]</h2></div>
+      <a class="btn btn--primary" href="[the action's destination]">[Main action]</a>
+    </div>
+    <p class="muted">&copy; 2026 [Company]</p>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="architecture.js"></script>
+</body>
+</html>

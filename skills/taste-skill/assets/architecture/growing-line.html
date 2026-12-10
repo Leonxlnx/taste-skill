@@ -1,0 +1,83 @@
+<!doctype html>
+<!-- architecture: growing-line (references/architecture.md). A classic stack whose hero is tied to the story by one drawn line: it starts in the hero and is drawn as the visitor scrolls, over about a screen and a half, down to the first real sentence of the next section. It holds nothing: the dealt big moment stays the page's one held stage.
+     Every [bracket] is replaced before the page ships. Without scripts, on a narrow screen and with reduced motion this
+     page is a plain stack in the same order; architecture.js adds html.ar-on and only then does anything pin or travel. -->
+<html lang="[en]" data-type="[place | service]" data-radius="soft" data-buttons="solid" data-architecture="growing-line" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<meta name="description" content="[One sentence: what it is, for whom or where, the main benefit.]">
+<!-- the block start.mjs css prints goes here (fonts, system.css, the :root palette); then the architecture's sheet -->
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../layout/layout.css">
+<link rel="stylesheet" href="architecture.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">[Name]</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#close">[Main action]</a></div>
+  </div>
+</header>
+<main id="top">
+
+  <!-- THE LINE: the dealt hero (assets/layout/hero-<id>.html) takes the class ar-line, data-ar-track="line" and the
+       svg below as its first child; its own words and picture stay as the template has them (this split stands in).
+       data-ar-line-from marks where the line starts: on the hero's picture or under its words, "<x%> <y%>" of that
+       element (default "50% 100%", the middle of its foot). data-ar-line-to marks the first real sentence of the next
+       section, about two screens down (a short statement may stand between): the line drops from its start, turns
+       once above that sentence and comes down onto its first word. architecture.js lays the path for every width and
+       draws it with the scroll; with reduced motion and on a phone there is no line. One line a page, in the ink or
+       the accent, 1.5px; it carries a thread of the brief: an ingredient's stem, a route, a building's section line. -->
+  <section class="ar-line hero hero--split" id="hero" data-own="growing-line" data-ar-track="line" aria-labelledby="hero-h">
+    <svg class="ar-line__svg" aria-hidden="true" focusable="false"><path pathLength="1" d=""/><circle class="ar-line__start" r="3.5"/><circle class="ar-line__end" r="3.5"/></svg>
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-7">
+          <h1 id="hero-h">[The hero line]</h1>
+          <p class="t-lead">[What it is and where, plainly; then one hard fact.]</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#close">[Main action]</a></div>
+        </div>
+        <figure class="hero-visual ar-plate span-5 start-8" data-ar-line-from="50% 100%">[picture: the place or the work, as the visitor first meets it]</figure>
+      </div>
+    </div>
+  </section>
+  <!-- The section the line runs into: the dealt kit section for this beat, at its own scale. Its first real sentence
+       carries data-ar-line-to; a short statement above it gives the line its way down. -->
+  <section class="ar-line__next" id="story" aria-labelledby="story-h">
+    <div class="wrap">
+      <h2 id="story-h">[A short statement, one or two lines]</h2>
+      <p class="t-lead" data-ar-line-to>[The first real sentence: what the client does and why, with one fact.]</p>
+    </div>
+  </section>
+  <!-- FILLER, not part of the architecture: the page's one held stage (the dealt big moment). Replace this whole section with the scene or
+       kit section the PLAN deals for this beat, at its own scale. Nothing with data-ar-filler ships. -->
+  <section class="section" id="turn" data-ar-filler aria-labelledby="turn-h">
+    <div class="wrap"><div class="section-head"><h2 id="turn-h">[The turn: the dealt big moment stands here]</h2><p>[The dealt scene or kit section stands here.]</p></div></div>
+  </section>
+  <!-- FILLER, not part of the architecture: The practical part. Replace this whole section with the kit section the PLAN
+       deals for this beat (assets/sections/sec-*.html), at the kit's own scale. Nothing with data-ar-filler ships. -->
+  <section class="section" id="practical" data-ar-filler aria-labelledby="practical-h">
+    <div class="wrap"><div class="section-head"><h2 id="practical-h">[The practical part: the hours, the way there, booking]</h2><p>[The dealt kit section stands here.]</p></div></div>
+  </section>
+</main>
+<!-- the close brings the hero's thread back, changed (references/story.md, step 5) -->
+<footer class="closing" id="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta">
+      <div class="section-head"><h2 id="close-h">[The close: the hero's thread, with the fact the page earned]</h2></div>
+      <a class="btn btn--primary" href="[the action's destination]">[Main action]</a>
+    </div>
+    <p class="muted">&copy; 2026 [Company]</p>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="architecture.js"></script>
+</body>
+</html>

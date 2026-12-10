@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- architecture: indexed-build (references/architecture.md). A classic stack whose process is built on one held screen: a numbered list of four or five steps on the left lights in turn while one object beside it gains a layer at each step (a dish from flour to plate, a product's parts, a pipeline, a service's process).
+     Every [bracket] is replaced before the page ships. Without scripts, on a narrow screen and with reduced motion this
+     page is a plain stack in the same order; architecture.js adds html.ar-on and only then does anything pin or travel. -->
+<html lang="[en]" data-type="[product | place | software | service]" data-radius="soft" data-buttons="solid" data-architecture="indexed-build" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<meta name="description" content="[One sentence: what it is, for whom or where, the main benefit.]">
+<!-- the block start.mjs css prints goes here (fonts, system.css, the :root palette); then the architecture's sheet -->
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../layout/layout.css">
+<link rel="stylesheet" href="architecture.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">[Name]</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#close">[Main action]</a></div>
+  </div>
+</header>
+<main id="top">
+  <!-- FILLER, not part of the architecture: the dealt hero (assets/layout/hero-<id>.html) replaces this stand-in -->
+  <section class="hero hero--split" data-ar-filler aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-7">
+          <h1 id="hero-h">[The hero line]</h1>
+          <p class="t-lead">[What is sold and for whom, plainly; then one hard fact.]</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#close">[Main action]</a></div>
+        </div>
+        <figure class="hero-visual ar-plate span-5 start-8">[picture: the finished object, as the visitor first meets it]</figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE INDEXED BUILD: the process in four or five steps, on one screen held for about two and a half screens of
+       scroll, a step every 0.6 of a screen. The list is the words (a number, a name of two or three words, one line
+       that opens when its step is lit); the object is one picture built up: each layer (data-ar-state="<step>") is
+       stacked in one frame and comes in at its step and stays, so the last step shows the finished object. Layers are
+       the parts of one drawing, or photographs of the same thing at each step in one crop and light. The object sits
+       at 40 to 50% of the width; --ar-ib-ratio (default 4 / 3) and --ar-ib-w (the same ratio as a number, default
+       1.333) set its frame. The empty markers in .ar-ib__steps are the scroll the steps take: one per step, nothing in them. -->
+  <section class="ar-ib" id="process" data-own="indexed-build" data-ar-track data-ar-steps aria-labelledby="process-h">
+    <div class="ar-ib__stage">
+      <div class="wrap ar-ib__grid">
+        <div class="ar-ib__index">
+          <h2 id="process-h">[The process in a few words]</h2>
+          <ol class="ar-ib__list">
+            <li class="ar-ib__li" data-ar-link="0"><span class="ar-ib__n">01</span><span class="ar-ib__name">[Step one]</span><p class="ar-ib__note"><span>[One line: what happens, with a fact.]</span></p></li>
+            <li class="ar-ib__li" data-ar-link="1"><span class="ar-ib__n">02</span><span class="ar-ib__name">[Step two]</span><p class="ar-ib__note"><span>[One line: what happens, with a fact.]</span></p></li>
+            <li class="ar-ib__li" data-ar-link="2"><span class="ar-ib__n">03</span><span class="ar-ib__name">[Step three]</span><p class="ar-ib__note"><span>[One line: what happens, with a fact.]</span></p></li>
+            <li class="ar-ib__li" data-ar-link="3"><span class="ar-ib__n">04</span><span class="ar-ib__name">[Step four]</span><p class="ar-ib__note"><span>[One line: what happens, with a fact.]</span></p></li>
+            <li class="ar-ib__li" data-ar-link="4"><span class="ar-ib__n">05</span><span class="ar-ib__name">[Step five]</span><p class="ar-ib__note"><span>[One line: the finished thing, with a fact.]</span></p></li>
+          </ol>
+        </div>
+        <figure class="ar-ib__object ar-plate" aria-label="[The object, finished]">
+          <div class="ar-plate" data-ar-state="0" data-ar-keep>[layer: what step one puts down]</div>
+          <div class="ar-plate" data-ar-state="1" data-ar-keep>[layer: what step two adds]</div>
+          <div class="ar-plate" data-ar-state="2" data-ar-keep>[layer: what step three adds]</div>
+          <div class="ar-plate" data-ar-state="3" data-ar-keep>[layer: what step four adds]</div>
+          <div class="ar-plate" data-ar-state="4" data-ar-keep>[layer: the finished object]</div>
+        </figure>
+      </div>
+    </div>
+    <div class="ar-ib__steps" aria-hidden="true">
+      <div class="ar-ib__step" data-ar-step="0"></div>
+      <div class="ar-ib__step" data-ar-step="1"></div>
+      <div class="ar-ib__step" data-ar-step="2"></div>
+      <div class="ar-ib__step" data-ar-step="3"></div>
+      <div class="ar-ib__step" data-ar-step="4"></div>
+    </div>
+  </section>
+  <!-- FILLER, not part of the architecture: The price and what it includes. Replace this whole section with the kit section the PLAN
+       deals for this beat (assets/sections/sec-*.html), at the kit's own scale. Nothing with data-ar-filler ships. -->
+  <section class="section" id="price" data-ar-filler aria-labelledby="price-h">
+    <div class="wrap"><div class="section-head"><h2 id="price-h">[The price and what it includes]</h2><p>[The dealt kit section stands here.]</p></div></div>
+  </section>
+</main>
+<!-- the close brings the hero's thread back, changed (references/story.md, step 5) -->
+<footer class="closing" id="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta">
+      <div class="section-head"><h2 id="close-h">[The close: the hero's thread, with the fact the page earned]</h2></div>
+      <a class="btn btn--primary" href="[the action's destination]">[Main action]</a>
+    </div>
+    <p class="muted">&copy; 2026 [Company]</p>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="architecture.js"></script>
+</body>
+</html>

@@ -58,9 +58,30 @@ holds 1 to 3 (`motion.md`, How long a stage holds). The held picture stands in t
 | `index-first` | the whole range as a large list, then each item opened | three to eight named items |
 | `long-read` | the makers' argument in one column, facts in the margin | someone who signs, 250 to 450 words |
 | `day-journey` | the day as one held stage: a screen an hour for three or four hours, the hour's picture in the grid changes while it is pinned and the ground warms from morning to evening, a bar keeps the hour | hours or seasons in the brief |
+| `held-column` | one picture held in a column at about half the width while three items pass beside it and change it | three items of one kind, a photograph each |
+| `indexed-build` | a numbered list of four or five steps lights in turn while one object beside it gains a layer a step | a process that builds one thing, a picture or part at each step |
+| `backdrop-statements` | the opening as three or four photographs, one a screen, each under one short statement | three or four photographs of the client's own work or place |
+| `chapter-half` | a half panel that takes each chapter's tone or photograph while the words scroll beside it | three or four chapters, a photograph or a tone each |
+| `growing-line` | one line drawn from the hero down to the first sentence of the story | a thread the line can be, a first sentence below the hero |
 
 Each has a skeleton in `assets/architecture/<id>.html`; `architecture.css` and `architecture.js`
 beside it are the one runtime. `assets/architecture/index.json` holds the fits the deal reads.
+
+## The five moves of the calm sites
+
+Five of them come from the admired calm sites (Whitney, Koto, Tòpas, Attio, Olson Kundig, Mugaritz,
+Steirereck). Each has a demo page with real content in `assets/architecture/demo/<id>.html`.
+
+- **`held-column`**: a picture held in seven of the twelve columns (about 50% of the width, at most
+  80% of the screen's height) for about 2 screens while three items of about 0.8 screen pass beside it.
+- **`indexed-build`**: a section of about 3.5 screens with one held screen: a numbered list of four or
+  five steps lit in turn, a step every 0.6 screen, and one object at 40 to 50% of the width, a layer a step.
+- **`backdrop-statements`**: up to five photographs over the whole screen behind the opening, one a
+  screen; one statement of at most three lines at about 48px, bottom left. Nothing holds past a screen.
+- **`chapter-half`**: the left half of the screen held for 2 to 3 screens, one tone or photograph a
+  chapter; the words scroll on the right half; a heading may cross the seam over a flat tone.
+- **`growing-line`**: one 1.5px line drawn from the hero over about 1 to 1.5 screens of scroll down to
+  the first real sentence; it holds nothing, so the dealt big moment stays the one held stage.
 
 ## A skeleton shows the architecture only
 

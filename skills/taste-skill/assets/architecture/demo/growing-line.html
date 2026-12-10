@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="sharp" data-buttons="solid" data-architecture="growing-line" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Holm Architekten: timber buildings in the Vorarlberg · architecture demo</title>
+<meta name="description" content="Demo of the growing-line architecture: one line drawn from the hero down to the first sentence of the story.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../system.css">
+<link rel="stylesheet" href="../../layout/layout.css">
+<link rel="stylesheet" href="../architecture.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --p-bg: #f4f2ed; --p-surface: #e9e6de; --p-ink: #1e1d1a; --p-muted: #66635b; --p-accent: #1e1d1a; --p-accent-ink: #f4f2ed; --p-action: #1e1d1a; --p-action-ink: #f4f2ed;
+          --font-display: "Public Sans", system-ui, sans-serif; --font-text: "Public Sans", system-ui, sans-serif; --display-weight: 400; --display-tracking: -0.02em; }
+  /* the story: a short statement on the left, the first real sentence lower on the right, under the hero's picture */
+  main > .dm-story > .wrap { display: grid; gap: var(--s-8); }
+  .dm-story h2 { max-width: 14ch; }
+  .dm-story p { max-width: 40ch; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; }
+  @media (min-width: 768px) {
+    main > .dm-story > .wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .dm-story h2 { grid-column: 1 / 6; }
+    .dm-story p { grid-column: 8 / -1; margin-top: clamp(160px, 44vh, 440px); }
+  }
+  .dm-work { display: grid; gap: var(--s-7); }
+  @media (min-width: 768px) { .dm-work { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); } }
+  .dm-work figure { margin: 0; display: grid; gap: var(--s-3); }
+  .dm-work img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .dm-work figcaption b { font-weight: 500; display: block; }
+  .dm-work figcaption span { color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Holm Architekten</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#story">Studio</a></div>
+      <div class="nav__item"><a class="nav__link" href="#work">Buildings</a></div>
+      <div class="nav__item"><a class="nav__link" href="#contact">Contact</a></div>
+    </nav>
+    <div class="nav__actions"><a class="nav__link" href="#contact">office@holm-architekten.at</a></div>
+  </div>
+</header>
+<main id="top">
+  <section class="ar-line hero hero--split" id="hero" data-own="growing-line" data-ar-track="line" data-hero-scale="quiet" aria-labelledby="hero-h">
+    <svg class="ar-line__svg" aria-hidden="true" focusable="false"><path pathLength="1" d=""/><circle class="ar-line__start" r="3.5"/><circle class="ar-line__end" r="3.5"/></svg>
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-6">
+          <h1 id="hero-h">Timber houses for steep ground</h1>
+          <p class="t-lead">Houses, schools and mountain huts in the Vorarlberg, built from the forests around them.</p>
+          <div class="btn-row"><a class="link" href="#work">See the buildings</a></div>
+        </div>
+        <figure class="hero-visual span-5 start-8" data-ar-line-from="0% 100%"><img src="../../photos/img/m61716739-1800.webp" srcset="../../photos/img/m61716739-1200.webp 1200w, ../../photos/img/m61716739-1800.webp 1800w" sizes="42vw" alt="A timber-lined room with armchairs facing tall windows onto the woods" width="1440" height="1800"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="dm-story" id="story" data-own="story" aria-labelledby="story-h">
+    <div class="wrap">
+      <h2 id="story-h">Built from the forest behind the house</h2>
+      <p data-ar-line-to>We are four architects in Dornbirn. Since 2009 we have built 31 houses, two schools and a hut on the Hochälpele, all in spruce and fir cut within forty kilometres.</p>
+    </div>
+  </section>
+
+  <section class="dm-section" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="dm-head"><h2 id="work-h">Recent buildings</h2></div>
+      <div class="dm-work">
+        <figure><img src="../../photos/img/m61782104-1200.webp" alt="A wooden hut on a golden alpine meadow below grey peaks" loading="lazy" width="1200" height="675"><figcaption><b>Hut on the Hochälpele</b><span>A refuge for twelve, 1,460 m, 2024</span></figcaption></figure>
+        <figure><img src="../../photos/img/m62222857-1200.webp" alt="A weathered red barn on a lakeshore below snowy peaks" loading="lazy" width="1200" height="827"><figcaption><b>House by the barn</b><span>A family house beside an old hay barn, 2023</span></figcaption></figure>
+        <figure><img src="../../photos/img/m61684273-1200.webp" alt="A timber workshop with benches and bent wooden hoops hanging" loading="lazy" width="1200" height="893"><figcaption><b>Workshop in Egg</b><span>A joinery under one roof of fir, 2022</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="dm-section" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="dm-head"><h2 id="contact-h">Start with a walk on the site</h2><p>Tell us where the land is. The first visit is free and takes a morning.</p></div>
+      <div class="btn-row"><a class="link" href="#top">office@holm-architekten.at</a><a class="link" href="#top">+43 5572 340 18</a></div>
+    </div>
+  </section>
+</main>
+<footer class="dm-foot"><div class="wrap"><span>Holm Architekten · demo of the architecture growing-line</span><span>Photographs: Drew Coffman, Pietro De Grandi, Cem Sagisman, manu schwendener (CC0, Wikimedia Commons)</span></div></footer>
+<script type="module" src="../../system.js"></script>
+<script defer src="../architecture.js"></script>
+</body>
+</html>

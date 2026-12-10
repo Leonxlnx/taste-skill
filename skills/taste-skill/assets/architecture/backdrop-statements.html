@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- architecture: backdrop-statements (references/architecture.md). The page opens on photographs held behind it, one a screen: each screen carries one short statement at the bottom left, and its photograph fades in as the screen arrives. After the last one the page goes on as a calm stack.
+     Every [bracket] is replaced before the page ships. Without scripts, on a narrow screen and with reduced motion this
+     page is a plain stack in the same order; architecture.js adds html.ar-on and only then does anything pin or travel. -->
+<html lang="[en]" data-type="[service | place]" data-radius="soft" data-buttons="solid" data-architecture="backdrop-statements" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<meta name="description" content="[One sentence: what it is, for whom or where, the main benefit.]">
+<!-- the block start.mjs css prints goes here (fonts, system.css, the :root palette); then the architecture's sheet -->
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../layout/layout.css">
+<link rel="stylesheet" href="architecture.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">[Name]</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#close">[Main action]</a></div>
+  </div>
+</header>
+<main id="top">
+
+  <!-- THE BACKDROP: the page's opening is three or four screens, each one photograph of the client's own work or
+       place over the whole screen and one statement of at most three lines (about 48px, at the bottom left, white on
+       the photograph's calm lower part; a link at its end may lead on). The first screen is the hero: its statement is
+       the h1, which says who and what. Each photograph fades in as its screen arrives and is replaced a screen later:
+       nothing holds longer than a screen. Five photographs at most, one subject each, in one light; never stand-ins.
+       The bar is clear over them (white words, no ground) until they have passed under it.
+       The track is a <div data-ar-track> directly in <main>, a transparent wrapper: the stage and then each screen as
+       a real <section> (the hero first, then one h2 each), direct children of the track. Give each screen the id of
+       its row in the section plan. Without scripts, on a phone and with reduced motion each screen is a section over
+       its own photograph. -->
+  <div class="ar-backdrop" id="intro" data-own="backdrop-statements" data-ar-track data-ar-steps>
+    <div class="ar-stage ar-backdrop__stage">
+      <figure class="ar-plate" data-ar-state="0">[photograph: the work or the place, whole]</figure>
+      <figure class="ar-plate" data-ar-state="1">[photograph: a second view, another light or scale]</figure>
+      <figure class="ar-plate" data-ar-state="2">[photograph: the people or the making, no faces needed]</figure>
+      <figure class="ar-plate" data-ar-state="3">[photograph: a detail, close]</figure>
+    </div>
+    <section class="ar-backdrop__screen" id="hero" data-ar-step="0" aria-labelledby="hero-h">
+      <div class="wrap"><h1 id="hero-h">[Who this is and what they do, in one or two lines]</h1></div>
+    </section>
+    <section class="ar-backdrop__screen" id="[row two]" data-ar-step="1" aria-labelledby="s1-h">
+      <div class="wrap"><h2 id="s1-h">[A statement about the work, two or three lines.] <a class="link" href="#[work]">[See the work.]</a></h2></div>
+    </section>
+    <section class="ar-backdrop__screen" id="[row three]" data-ar-step="2" aria-labelledby="s2-h">
+      <div class="wrap"><h2 id="s2-h">[A statement about how they work, two or three lines.]</h2></div>
+    </section>
+    <section class="ar-backdrop__screen" id="[row four]" data-ar-step="3" aria-labelledby="s3-h">
+      <div class="wrap"><h2 id="s3-h">[A statement about the detail, two or three lines.] <a class="link" href="#[contact]">[Start a project.]</a></h2></div>
+    </section>
+  </div>
+  <!-- FILLER, not part of the architecture: The work, plainly. Replace this whole section with the kit section the PLAN
+       deals for this beat (assets/sections/sec-*.html), at the kit's own scale. Nothing with data-ar-filler ships. -->
+  <section class="section" id="work" data-ar-filler aria-labelledby="work-h">
+    <div class="wrap"><div class="section-head"><h2 id="work-h">[The work, plainly]</h2><p>[The dealt kit section stands here.]</p></div></div>
+  </section>
+</main>
+<!-- the close brings the hero's thread back, changed (references/story.md, step 5) -->
+<footer class="closing" id="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta">
+      <div class="section-head"><h2 id="close-h">[The close: the opening's first statement, with the fact the page earned]</h2></div>
+      <a class="btn btn--primary" href="[the action's destination]">[Main action]</a>
+    </div>
+    <p class="muted">&copy; 2026 [Company]</p>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="architecture.js"></script>
+</body>
+</html>

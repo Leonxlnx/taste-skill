@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-type="place" data-radius="sharp" data-buttons="solid" data-architecture="indexed-build" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forno Lento: wood-fired pizza in Zürich-Wiedikon · architecture demo</title>
+<meta name="description" content="Demo of the indexed-build architecture: one pizza built in five steps beside a numbered list.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../system.css">
+<link rel="stylesheet" href="../../layout/layout.css">
+<link rel="stylesheet" href="../architecture.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --p-bg: #141210; --p-surface: #1e1b18; --p-ink: #f1ebe2; --p-muted: #a89f93; --p-accent: #e0763b; --p-accent-ink: #141210; --p-action: #e0763b; --p-action-ink: #141210;
+          --p-inv-bg: #f1ebe2; --p-inv-ink: #141210;
+          --font-display: "Schibsted Grotesk", system-ui, sans-serif; --font-text: "Schibsted Grotesk", system-ui, sans-serif; --display-weight: 400; --display-tracking: -0.02em; }
+  .hero.hero[data-hero-scale="display"] h1 { font-size: clamp(56px, 7vw, 104px); line-height: .95; letter-spacing: -.035em; }
+  .ar-ib { --ar-ib-ratio: 4 / 3; --ar-ib-w: 1.333; }
+  .dm-list > li { padding-block: var(--s-4); }
+  .dm-visit { display: grid; gap: var(--s-6); }
+  @media (min-width: 768px) { .dm-visit { grid-template-columns: 1fr 1fr; align-items: end; } }
+  .dm-visit dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-2) var(--s-6); margin: 0; }
+  .dm-visit dt { color: var(--muted); } .dm-visit dd { margin: 0; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Forno Lento</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#pizza">The pizza</a></div>
+      <div class="nav__item"><a class="nav__link" href="#menu">Menu</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">Visit</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#visit">Book a table</a></div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--split" data-hero-scale="display" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-6">
+          <h1 id="hero-h">Forno Lento</h1>
+          <p class="t-lead">Wood-fired pizza in Zürich-Wiedikon. One dough, one oven, open Wednesday to Sunday from half past five.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#visit">Book a table</a><a class="link" href="#menu">This week's menu</a></div>
+        </div>
+        <figure class="hero-visual span-5 start-8"><img src="../../photos/img/m62098431-1800.webp" srcset="../../photos/img/m62098431-1200.webp 1200w, ../../photos/img/m62098431-1800.webp 1800w" sizes="42vw" alt="Flames rising from beech logs in the dark oven" width="1800" height="1200"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-ib" id="pizza" data-own="indexed-build" data-ar-track data-ar-steps aria-labelledby="pizza-h">
+    <div class="ar-ib__stage">
+      <div class="wrap ar-ib__grid">
+        <div class="ar-ib__index">
+          <h2 id="pizza-h">One pizza, five steps</h2>
+          <ol class="ar-ib__list">
+            <li class="ar-ib__li" data-ar-link="0"><span class="ar-ib__n">01</span><span class="ar-ib__name">The dough</span><p class="ar-ib__note"><span>Flour, water, salt and a little yeast, left to rest for 48 hours.</span></p></li>
+            <li class="ar-ib__li" data-ar-link="1"><span class="ar-ib__n">02</span><span class="ar-ib__name">The wood</span><p class="ar-ib__note"><span>Beech from the Sihlwald, split and dried for two years.</span></p></li>
+            <li class="ar-ib__li" data-ar-link="2"><span class="ar-ib__n">03</span><span class="ar-ib__name">The fire</span><p class="ar-ib__note"><span>Lit at four; by six the stone holds 450 °C.</span></p></li>
+            <li class="ar-ib__li" data-ar-link="3"><span class="ar-ib__n">04</span><span class="ar-ib__name">Ninety seconds</span><p class="ar-ib__note"><span>On the stone, turned once with the peel.</span></p></li>
+            <li class="ar-ib__li" data-ar-link="4"><span class="ar-ib__n">05</span><span class="ar-ib__name">To your table</span><p class="ar-ib__note"><span>While the crust still crackles.</span></p></li>
+          </ol>
+        </div>
+        <figure class="ar-ib__object" aria-label="A pizza, from the dough to the table">
+          <img data-ar-state="0" data-ar-keep src="../../photos/img/m61667266-1200.webp" alt="A hand crumbling dough over a glass bowl" loading="lazy" width="1200" height="1797">
+          <img data-ar-state="1" data-ar-keep src="../../photos/img/m61726441-1200.webp" alt="Split beech wood stacked in a wall" loading="lazy" width="1200" height="901">
+          <img data-ar-state="2" data-ar-keep src="../../photos/img/m62096179-1200.webp" alt="Flames and glowing embers across the floor of the oven" loading="lazy" width="1200" height="800">
+          <img data-ar-state="3" data-ar-keep src="../../photos/img/m62311875-1800.webp" srcset="../../photos/img/m62311875-1200.webp 1200w, ../../photos/img/m62311875-1800.webp 1800w" sizes="50vw" alt="The wood-fired oven burning, the cook working behind it" loading="lazy" width="1800" height="1200">
+          <img data-ar-state="4" data-ar-keep src="../../photos/img/m61660665-1800.webp" srcset="../../photos/img/m61660665-1200.webp 1200w, ../../photos/img/m61660665-1800.webp 1800w" sizes="50vw" alt="A pizza with rocket, olives and peppers on a wooden peel" loading="lazy" width="1800" height="1198">
+        </figure>
+      </div>
+    </div>
+    <div class="ar-ib__steps" aria-hidden="true">
+      <div class="ar-ib__step" data-ar-step="0"></div>
+      <div class="ar-ib__step" data-ar-step="1"></div>
+      <div class="ar-ib__step" data-ar-step="2"></div>
+      <div class="ar-ib__step" data-ar-step="3"></div>
+      <div class="ar-ib__step" data-ar-step="4"></div>
+    </div>
+  </section>
+
+  <section class="dm-section" id="menu" aria-labelledby="menu-h">
+    <div class="wrap">
+      <div class="dm-head"><h2 id="menu-h">This week</h2><p>Five pizzas, one dessert. Prices in francs.</p></div>
+      <ul class="dm-list">
+        <li><b>Margherita</b><span>17</span></li>
+        <li><b>Marinara, oregano, garlic</b><span>15</span></li>
+        <li><b>Funghi e salsiccia</b><span>22</span></li>
+        <li><b>Rucola, olive, peperoni</b><span>21</span></li>
+        <li><b>Bianca, potato, rosemary</b><span>20</span></li>
+        <li><b>Tiramisu</b><span>9</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="dm-section" id="visit" aria-labelledby="visit-h">
+    <div class="wrap"><div class="dm-visit">
+      <div class="dm-head"><h2 id="visit-h">Come hungry</h2><p>46 seats. Tables for four or more can be booked; for two, just come.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#top">Book a table</a></div></div>
+      <dl><dt>Where</dt><dd>Weststrasse 112, 8003 Zürich</dd><dt>When</dt><dd>Wednesday to Sunday, 17:30 to 23:00</dd><dt>Tram</dt><dd>Lines 2 and 3 to Lochergut</dd></dl>
+    </div></div>
+  </section>
+</main>
+<footer class="dm-foot"><div class="wrap"><span>Forno Lento · demo of the architecture indexed-build</span><span>Photographs: Josh Howard, Gaelle Marcel, Patrick Tomasso, raquel raclette, Cathal Mac an Bheatha, David Nuescheler (CC0, Wikimedia Commons)</span></div></footer>
+<script type="module" src="../../system.js"></script>
+<script defer src="../architecture.js"></script>
+</body>
+</html>

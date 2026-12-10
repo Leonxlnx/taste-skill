@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- architecture: held-column (references/architecture.md). A classic stack with one held column: a picture at about half the width stays beside three items (the rooms, the dishes, the projects, the evenings of the programme) and changes with the one at the middle of the screen.
+     Every [bracket] is replaced before the page ships. Without scripts, on a narrow screen and with reduced motion this
+     page is a plain stack in the same order; architecture.js adds html.ar-on and only then does anything pin or travel. -->
+<html lang="[en]" data-type="[place | service | product]" data-radius="soft" data-buttons="solid" data-architecture="held-column" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<meta name="description" content="[One sentence: what it is, for whom or where, the main benefit.]">
+<!-- the block start.mjs css prints goes here (fonts, system.css, the :root palette); then the architecture's sheet -->
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../layout/layout.css">
+<link rel="stylesheet" href="architecture.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">[Name]</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#close">[Main action]</a></div>
+  </div>
+</header>
+<main id="top">
+  <!-- FILLER, not part of the architecture: the dealt hero (assets/layout/hero-<id>.html) replaces this stand-in -->
+  <section class="hero hero--split" data-ar-filler aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-7">
+          <h1 id="hero-h">[The hero line]</h1>
+          <p class="t-lead">[What it is and where, plainly; then one hard fact.]</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#close">[Main action]</a></div>
+        </div>
+        <figure class="hero-visual ar-plate span-5 start-8">[picture: the place or the work, as the visitor first meets it]</figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE HELD COLUMN: the section of the range (the rooms, the dishes, the projects, the evenings). One picture per
+       item, the same crop and light for all three, stacked in one column of seven of the twelve (about half the
+       screen) and at most 80% of its height; it is held for about two screens while the three items pass beside it,
+       and it changes to the item at the middle of the screen. Each item: its name (h3), one or two sentences, one fact
+       (a size, a price, a date). Three items, four at most; never a fifth. data-side="right" puts the picture on the
+       right. The words never stand on the picture. -->
+  <section class="ar-hold" id="range" data-own="held-column" data-ar-track data-ar-steps aria-labelledby="range-h">
+    <div class="wrap">
+      <div class="ar-hold__head">
+        <h2 id="range-h">[The range in a few words]</h2>
+        <p>[One sentence: how many there are and what they share.]</p>
+      </div>
+      <div class="ar-stage ar-hold__pic">
+        <figure class="ar-plate" data-ar-state="0">[picture: item one]</figure>
+        <figure class="ar-plate" data-ar-state="1">[picture: item two, the same crop and light]</figure>
+        <figure class="ar-plate" data-ar-state="2">[picture: item three]</figure>
+      </div>
+      <div class="ar-hold__items">
+        <article class="ar-hold__item" data-ar-step="0"><h3>[Item one]</h3><p>[One or two sentences: what it is like.]</p><p class="ar-hold__fact">[A fact: size, price, date]</p></article>
+        <article class="ar-hold__item" data-ar-step="1"><h3>[Item two]</h3><p>[One or two sentences: what it is like.]</p><p class="ar-hold__fact">[A fact: size, price, date]</p></article>
+        <article class="ar-hold__item" data-ar-step="2"><h3>[Item three]</h3><p>[One or two sentences: what it is like.]</p><p class="ar-hold__fact">[A fact: size, price, date]</p></article>
+      </div>
+    </div>
+  </section>
+  <!-- FILLER, not part of the architecture: The practical part. Replace this whole section with the kit section the PLAN
+       deals for this beat (assets/sections/sec-*.html), at the kit's own scale. Nothing with data-ar-filler ships. -->
+  <section class="section" id="practical" data-ar-filler aria-labelledby="practical-h">
+    <div class="wrap"><div class="section-head"><h2 id="practical-h">[The practical part: prices, hours, the way there]</h2><p>[The dealt kit section stands here.]</p></div></div>
+  </section>
+</main>
+<!-- the close brings the hero's thread back, changed (references/story.md, step 5) -->
+<footer class="closing" id="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta">
+      <div class="section-head"><h2 id="close-h">[The close: the hero's thread, with the fact the page earned]</h2></div>
+      <a class="btn btn--primary" href="[the action's destination]">[Main action]</a>
+    </div>
+    <p class="muted">&copy; 2026 [Company]</p>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="architecture.js"></script>
+</body>
+</html>

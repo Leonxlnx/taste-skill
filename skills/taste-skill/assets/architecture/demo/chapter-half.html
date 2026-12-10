@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-type="place" data-radius="sharp" data-buttons="solid" data-architecture="chapter-half" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brakwater: one menu a night at the Maashaven, Rotterdam · architecture demo</title>
+<meta name="description" content="Demo of the chapter-half architecture: a half panel that changes tone per chapter while the words scroll beside it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../system.css">
+<link rel="stylesheet" href="../../layout/layout.css">
+<link rel="stylesheet" href="../architecture.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --p-bg: #fbfaf6; --p-surface: #efede6; --p-ink: #161513; --p-muted: #625f58; --p-accent: #161513; --p-accent-ink: #fbfaf6; --p-action: #161513; --p-action-ink: #fbfaf6;
+          --font-display: "Geist", system-ui, sans-serif; --font-text: "Geist", system-ui, sans-serif; --display-weight: 400; --display-tracking: -0.025em;
+          --tone-saffron: #f2c94c; --tone-sea: #bfe3dc; }
+  .ar-half__chapter p { color: var(--muted); }
+  .ar-half__chapter .ar-half__fact { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .dm-visit { display: grid; gap: var(--s-6); }
+  @media (min-width: 768px) { .dm-visit { grid-template-columns: 1fr 1fr; align-items: end; } }
+  .dm-visit dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-2) var(--s-6); margin: 0; }
+  .dm-visit dt { color: var(--muted); } .dm-visit dd { margin: 0; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Brakwater</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#room">The room</a></div>
+      <div class="nav__item"><a class="nav__link" href="#menu">The menu</a></div>
+      <div class="nav__item"><a class="nav__link" href="#wine">Wine</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">Visit</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#visit">Book a table</a></div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--split" data-hero-scale="quiet" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-6">
+          <h1 id="hero-h">One menu a night, cooked from the harbour</h1>
+          <p class="t-lead">Brakwater is a kitchen and wine bar at the Maashaven in Rotterdam. Seven courses, twenty-eight seats, Wednesday to Saturday.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#visit">Book a table</a></div>
+        </div>
+        <figure class="hero-visual span-5 start-8"><img src="../../photos/img/m61664191-1800.webp" srcset="../../photos/img/m61664191-1200.webp 1200w, ../../photos/img/m61664191-1800.webp 1800w" sizes="42vw" alt="Two small plates and a glass of white wine on a wooden table" width="1800" height="1200"></figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="ar-half" id="chapters" data-own="chapter-half" data-ar-track data-ar-steps data-ar-lead=".3">
+    <div class="ar-stage ar-half__panel" aria-hidden="true">
+      <figure class="ar-plate" data-ar-state="0"><img src="../../photos/img/m61755721-1800.webp" srcset="../../photos/img/m61755721-1200.webp 1200w, ../../photos/img/m61755721-1800.webp 1800w" sizes="50vw" alt="The long table laid with glasses and napkins in the evening" loading="lazy" width="1800" height="1200"></figure>
+      <div data-ar-state="1" data-ar-keep style="--ar-tone: var(--tone-saffron)"></div>
+      <div data-ar-state="2" data-ar-keep style="--ar-tone: var(--tone-sea)"></div>
+    </div>
+    <section class="ar-half__chapter" id="room" data-ar-step="0" aria-labelledby="room-h">
+      <div class="wrap"><h2 id="room-h">Twenty-eight seats</h2><p>One long table to share and four small ones by the window over the water. We seat at half past six and at a quarter to nine.</p></div>
+    </section>
+    <section class="ar-half__chapter" id="menu" data-ar-step="1" aria-labelledby="menu-h">
+      <div class="wrap"><h2 class="ar-half__cross" id="menu-h">Seven courses, one sitting</h2><p>We cook one menu a night from what the boats and the farms bring that morning: this week oysters, mackerel, beetroot and rhubarb.</p><p class="ar-half__fact">95 euros</p>
+        <figure class="ar-half__pic dm-photo"><img src="../../photos/img/m61665868-1200.webp" alt="Opened oysters on coarse salt with pink pepper" loading="lazy" width="1200" height="900"></figure></div>
+    </section>
+    <section class="ar-half__chapter" id="wine" data-ar-step="2" aria-labelledby="wine-h">
+      <div class="wrap"><h2 class="ar-half__cross" id="wine-h">Wine from growers we know</h2><p>About two hundred bottles, most from within a day's drive. The pairing is five glasses, poured at the table.</p><p class="ar-half__fact">55 euros</p>
+        <figure class="ar-half__pic dm-photo"><img src="../../photos/img/m61732695-1200.webp" alt="Glasses of white wine on a table in low evening light" loading="lazy" width="1200" height="797"></figure></div>
+    </section>
+  </div>
+
+  <section class="dm-section" id="visit" aria-labelledby="visit-h">
+    <div class="wrap"><div class="dm-visit">
+      <div class="dm-head"><h2 id="visit-h">Book a table</h2><p>Tables open eight weeks ahead. Tell us about allergies when you book; the menu changes around them.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#top">Book a table</a></div></div>
+      <dl><dt>Where</dt><dd>Maashaven Oostzijde 12, Rotterdam</dd><dt>When</dt><dd>Wednesday to Saturday from 18:30</dd><dt>Metro</dt><dd>Maashaven, then four minutes on foot</dd></dl>
+    </div></div>
+  </section>
+</main>
+<footer class="dm-foot"><div class="wrap"><span>Brakwater · demo of the architecture chapter-half</span><span>Photographs: Stefan Johnson, Michael Browning, Paula Borowska, henry fournier (CC0, Wikimedia Commons)</span></div></footer>
+<script type="module" src="../../system.js"></script>
+<script defer src="../architecture.js"></script>
+</body>
+</html>

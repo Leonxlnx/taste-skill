@@ -6,8 +6,16 @@
      html.ar-on                 768px and wider, no reduced motion: architecture.css pins, travels and snaps only then
      --ar-p on [data-ar-track]  0 to 1 while the track crosses the screen (only where CSS scroll timelines are missing,
                                 or with html[data-ar-js]); --ar-x and data-ar-at on tracks with steps
-     .is-on / .was-on           on the step, state or stop the screen is at, and the ones before it
+     .is-on / .was-on           on the step, state or stop the screen is at, and the ones before it (a state that was
+                                on stays .was-on: the layers of an indexed build stay in)
      --ar-cx --ar-cy --ar-cz    where the stage's camera (.ar-cam) stands, from the step's data-ar-view="x y zoom"
+     data-ar-under-nav          on a track while it runs under the bar (a clear bar over a backdrop)
+     data-ar-lead="<0 to .5>"   on a track: its next step is taken that much earlier (chapter-half .3: the panel takes the
+                                next chapter's tone before that chapter's words reach it)
+     the growing line           a track data-ar-track="line" (growing-line): its svg.ar-line__svg path is laid from
+                                [data-ar-line-from] ("<x%> <y%>" of that element, default its foot's middle) to
+                                above the first line of [data-ar-line-to], and --ar-p runs 0 to 1 from the top of the
+                                page until that sentence stands at the middle of the screen; data-ar-done at the end
    In the stack (narrow, reduced motion) a state that is its own picture is moved into its step, so each step reads
    with its picture; data-ar-at is "all" and every part of a layered drawing is in.
 
@@ -21,7 +29,7 @@
     el, kind: el.getAttribute('data-ar-track') || '',
     steps: [...el.querySelectorAll('[data-ar-step]')],
     states: [...el.querySelectorAll('[data-ar-state]')],
-    homes: new Map(), cam: !!el.querySelector('.ar-cam'),
+    homes: new Map(), cam: !!el.querySelector('.ar-cam'), lead: parseFloat(el.getAttribute('data-ar-lead')) || 0,
   }));
   let on = null, queued = false;
 
@@ -30,7 +38,7 @@
     t.at = i;
     t.el.setAttribute('data-ar-at', String(i));
     for (const s of t.steps) { const n = +s.getAttribute('data-ar-step'); s.classList.toggle('is-on', n === i); s.classList.toggle('was-on', n < i); }
-    for (const s of t.states) s.classList.toggle('is-on', +s.getAttribute('data-ar-state') === i);
+    for (const s of t.states) { const n = +s.getAttribute('data-ar-state'); s.classList.toggle('is-on', n === i); s.classList.toggle('was-on', n < i); }
     const count = t.el.querySelector('[data-ar-count]');
     if (count) count.textContent = (i + 1) + ' / ' + (t.kind === 'sideways' ? t.panels.length : t.steps.length);
     if (t.cam) {
@@ -60,7 +68,7 @@
       if (!on) {
         t.el.setAttribute('data-ar-at', 'all');
         t.el.style.removeProperty('--ar-x'); t.el.style.removeProperty('--ar-p'); t.el.style.removeProperty('--ar-len');
-        t.el.removeAttribute('data-ar-in');
+        t.el.removeAttribute('data-ar-in'); t.el.removeAttribute('data-ar-under-nav'); t.el.removeAttribute('data-ar-done'); t.inside = t.under = undefined;
         for (const s of [...t.steps, ...t.states]) s.classList.remove('is-on', 'was-on');
       }
       if (t.kind === 'index') setAt(t, 0);
@@ -72,6 +80,7 @@
   function measure() {
     if (!on) return;
     for (const t of tracks) {
+      if (t.kind === 'line') lay(t);
       if (t.kind === 'sideways') {
         t.row = t.el.querySelector('.ar-sideways__row');
         t.panels = [...t.row.children];
@@ -83,15 +92,50 @@
     frame();
   }
 
+  /* ---- the growing line: a calm route from the hero down to the first real sentence. It drops from its start,
+     turns once above the sentence and comes down onto its first letter, round at both turns; the page's own layout
+     places both ends, so it fits every width. ---- */
+  function lay(t) {
+    const svg = t.el.querySelector('.ar-line__svg'), path = svg && svg.querySelector('path');
+    const from = t.el.querySelector('[data-ar-line-from]'), to = document.querySelector('[data-ar-line-to]');
+    if (!path || !from || !to) return;
+    const box = t.el.getBoundingClientRect(), a = from.getBoundingClientRect();
+    const [fx, fy] = (from.getAttribute('data-ar-line-from') || '50% 100%').split(/\s+/).map((v) => parseFloat(v) / 100);
+    const x1 = a.left - box.left + a.width * (isNaN(fx) ? .5 : fx), y1 = a.top - box.top + a.height * (isNaN(fy) ? 1 : fy);
+    const rg = document.createRange(); rg.selectNodeContents(to);
+    const first = [...rg.getClientRects()].find((q) => q.width > 1) || to.getBoundingClientRect();
+    const x2 = first.left - box.left + 2, top = first.top - box.top, y2 = top - 14;
+    const ym = Math.max(y1 + 24, top - 48), s = Math.sign(x2 - x1), r = Math.min(24, Math.abs(x2 - x1) / 2, (ym - y1) / 2, Math.max(0, y2 - ym));
+    const f = (n) => Math.round(n * 10) / 10;
+    const d = Math.abs(x2 - x1) < 4 || r < 2 ? `M${f(x1)} ${f(y1)}V${f(y2)}`
+      : `M${f(x1)} ${f(y1)}V${f(ym - r)}Q${f(x1)} ${f(ym)} ${f(x1 + s * r)} ${f(ym)}H${f(x2 - s * r)}Q${f(x2)} ${f(ym)} ${f(x2)} ${f(ym + r)}V${f(y2)}`;
+    svg.setAttribute('viewBox', `0 0 ${f(box.width)} ${f(y2 + 16)}`);
+    svg.style.height = f(y2 + 16) + 'px';
+    path.setAttribute('d', d); path.setAttribute('pathLength', '1');
+    const dots = svg.querySelectorAll('circle');
+    if (dots[0]) { dots[0].setAttribute('cx', f(x1)); dots[0].setAttribute('cy', f(y1)); }
+    if (dots[1]) { dots[1].setAttribute('cx', f(x2)); dots[1].setAttribute('cy', f(y2)); }
+    t.lineFrom = Math.max(0, box.top + scrollY - (innerHeight - Math.min(innerHeight, box.height)));
+    t.lineTo = top + box.top + scrollY - innerHeight * .5;
+  }
+
   /* ---- one read of the scroll position ---- */
   function frame() {
     queued = false;
     if (!on) return;
-    const vh = innerHeight, mid = vh / 2;
+    const vh = innerHeight, mid = vh / 2, bar = (document.querySelector('.nav, body > header') || { offsetHeight: 0 }).offsetHeight / 2;
     for (const t of tracks) {
       const r = t.el.getBoundingClientRect();
       const inside = r.top <= mid && r.bottom >= mid;
       if (inside !== t.inside) { t.inside = inside; t.el.toggleAttribute('data-ar-in', inside); }
+      const under = r.top <= bar && r.bottom > bar;
+      if (under !== t.under) { t.under = under; t.el.toggleAttribute('data-ar-under-nav', under); }
+      if (t.kind === 'line') {
+        const p = t.lineTo > t.lineFrom ? clamp((scrollY - t.lineFrom) / (t.lineTo - t.lineFrom)) : 1;
+        t.el.style.setProperty('--ar-p', p.toFixed(4));
+        t.el.toggleAttribute('data-ar-done', p > .985);
+        continue;
+      }
       if (r.bottom < -vh || r.top > 2 * vh) continue;
       const cover = t.el.getAttribute('data-ar-range') === 'cover';
       const p = cover ? clamp((vh - r.top) / (vh + r.height)) : clamp(-r.top / Math.max(1, r.height - vh));
@@ -114,7 +158,7 @@
         else if (mid >= c[c.length - 1]) x = c.length - 1 + clamp((mid - c[c.length - 1]) / vh, 0, 2);
         else { let i = 0; while (mid > c[i + 1]) i++; x = i + (mid - c[i]) / (c[i + 1] - c[i]); }
         t.el.style.setProperty('--ar-x', x.toFixed(3));
-        setAt(t, clamp(Math.round(x), 0, c.length - 1));
+        setAt(t, clamp(Math.round(x + t.lead), 0, c.length - 1));
       } else if (t.el.hasAttribute('data-ar-two')) {
         setAt(t, p > .5 ? 1 : 0);
       }
