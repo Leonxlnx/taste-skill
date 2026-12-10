@@ -243,6 +243,25 @@ try {
     }
     ok('item 4: FACT_KINDS (ten kinds, their turn kinds, moves and live scenes), the shapes\' fact kinds, story.md\'s table; day-with-it only with hours (the lamp\'s notes asked for it: ' + lamp.p.story + '); the scene deal keeps to the move\'s scenes');
   }
+  // ---------------------------------------------------------------- item 5: two briefs, two moves
+  if (want(5)) {
+    const recent = path.join(work, 'recent-round.json');
+    const os1 = plan('round-osteria', R25[2].inputs, R25[2].seed, { recent, record: true }).p;
+    assert.equal(os1.move.id, 'clock', 'Osteria first: its clock');
+    const kh = plan('round-kalkhof', R25[4].inputs, R25[4].seed, { recent, record: true });
+    assert.equal(kh.p.move.id, 'race', 'Kalkhof after Osteria\'s clock takes its next fact, the drive: ' + kh.p.move.id);
+    assert.ok(kh.p.move.quotes.includes('an hour south of Stuttgart') && /next fact: clock was dealt to the last page of another client/.test(kh.p.move.why) && /^race on "an hour south of Stuttgart"/.test(lineOf(kh.out, 'move')), 'Kalkhof: the race on "an hour south of Stuttgart", and why');
+    const state = JSON.parse(fs.readFileSync(recent, 'utf8'));
+    assert.equal(state.moves.length, 2, 'the recent deals keep each page\'s move: ' + JSON.stringify(state.moves));
+    for (const e of state.moves) assert.match(e, /^[a-z-]+\|[0-9a-f]{8}\|[\w:.,>]*$/, 'a recent move entry holds ids and figures only: ' + e);
+    assert.ok(!JSON.stringify(state).includes('Kalkhof') && !JSON.stringify(state).includes('Stuttgart') && !JSON.stringify(state).includes('Osteria'), 'no client word in the recent deals');
+    // the client's own page last: no other client took its move, so Kalkhof planned again keeps its clock
+    const kh2 = plan('round-kalkhof-again', R25[4].inputs, 'kalkhof-again', { recent, record: true }).p;
+    assert.equal(kh2.move.id, 'clock', 'Kalkhof planned again after its own page keeps its strongest fact');
+    // and a plan without the recent deals is never moved
+    assert.equal(plan('round-kalkhof-off', R25[4].inputs, R25[4].seed).p.move.id, 'clock', 'with --no-recent the strongest fact');
+    ok('item 5: recent.mjs keeps the move (' + state.moves.join(', ') + '); Kalkhof after Osteria\'s clock takes the race on "an hour south of Stuttgart", after its own page the clock again');
+  }
 } finally {
   fs.rmSync(work, { recursive: true, force: true });
 }

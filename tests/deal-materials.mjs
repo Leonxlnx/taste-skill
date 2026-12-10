@@ -398,7 +398,8 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
     }
     // (a page whose close is its scene, page-lifts-off-closing-picture, or its own form has no close part to record: the
     // first of the fourteen dealt one and the file had no closes yet, a flake seen by fix-27)
-    assert.deepEqual(Object.keys(after).filter(k => k !== 'closes').sort(),['architectures','bigs','footers','heroes','navs','palettes','patterns','pictures','types']);
+    // (clean-9a item 5: a brief's plan records its move too)
+    assert.deepEqual(Object.keys(after).filter(k => k !== 'closes').sort(),['architectures','bigs','footers','heroes','moves','navs','palettes','patterns','pictures','types']);
     if (plan.close) assert.equal(after.closes.at(-1), plan.close, 'the close as finally dealt is recorded');
   }
   const state=fs.readFileSync(shared,'utf8');

@@ -1438,7 +1438,9 @@ if (cmd === 'deal') {
   // facts typed and quoted, the move scored from them, its axis, readout and beats; dealt before the scenes and the
   // architecture, which carry it. A kept plan keeps its move; a plan without --brief has none (r25: Osteria's clock and
   // Tracewell's culprit trail were in the brief, and no step read them)
-  const move = keep ? keep.move || null : briefWords ? md.dealMove({ brief: briefWords, page, client: clientName }) : null;
+  // (two briefs, two moves: a brief whose best move was dealt to the last page of another client on this machine takes
+  // its next fact; recent.mjs keeps the move, a hash of the client and its axis's figures; clean-9a item 5)
+  const move = keep ? keep.move || null : briefWords ? md.dealMove({ brief: briefWords, page, client: clientName, recent: recentIds('moves') }) : null;
   // (the scenes that may carry it: its fact kind's, ranked by the kinds its fact shows first; clean-9a item 4)
   const moveFact = move?.fact ? FACT_KINDS[move.fact] : null;
   const sceneMetaOf = id => { try { return JSON.parse(fs.readFileSync(path.join(skill, 'assets/scenes', id, 'meta.json'), 'utf8')); } catch { return {}; } };
@@ -1870,7 +1872,7 @@ if (cmd === 'deal') {
   let architecture = dealArchitecture({ ...archOpts, force: typeof opt('architecture') === 'string' ? opt('architecture') : null });
   // (a kept plan prints its own architecture: the seed deals it again, and it is taken by name only where that differs)
   if (keep?.architecture && typeof opt('architecture') !== 'string' && architecture.pick.id !== keep.architecture) architecture = dealArchitecture({ ...archOpts, force: keep.architecture });
-  if (!keep && !opt('no-record')) recordIds({ architectures: architecture.pick.id });
+  if (!keep && !opt('no-record')) recordIds({ architectures: architecture.pick.id, ...(move ? { moves: md.moveKey(move, clientName, briefWords) } : {}) });
   // an architecture that holds the screen is the page's one big moment (r15 Osteria zoom-through, Tracewell sticky-spine:
   // each printed beside a scene as "the one big moment"): the dealt scene or kit section goes (its row becomes a plain
   // section), the scene line prints none and the big moment line points to the architecture, on the turn
