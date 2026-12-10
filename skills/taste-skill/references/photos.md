@@ -151,6 +151,16 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   (`photos.mjs measure`). `pick` keeps a page's frames within 0.08 of its first frame's warmth where the library allows
   and says when the set spans more; leave the odd one out or bring the set to one light with `tools/grade.mjs`. A blue
   sky never sits on a clay palette; a search result joins the page only in its light.
+- **One light a page** (clean-6a; r23 Osteria: a tagliatelle nest cut out on studio white beside dim evening rooms, "two
+  grades" to both critics). The plan deals one band, `plan.json grade { id, light }`, named on its `one light` line:
+  daylight or low light (a place that lives in the evening: a wine bar, a dinner kitchen, a hall with nights a week),
+  warm or neutral (none on mono). `photos.mjs measure` keeps each frame's mean L*, b*, near-white and near-black shares
+  and the white of its outer ring (`lib/photo-band.mjs`): daylight is L* 68 or more or a cut-out on studio white, low
+  light under 38 or 45% near-black, the rest fits either; a warm band takes nothing under b* -4, a neutral one -10 to 16.
+  `pick --band low,warm` leaves a frame outside the band out, `fetch` names a search result outside the band of the plan
+  beside `--out`, and the gate's `photo-band` WARNs one photograph outside it and FAILs two. A cut-out on white is the
+  product's own shot: it sits only beside photographs of the same light; on a low-light page it stands on the page
+  ground with its white taken out (a transparent WebP or PNG), which the gate does not judge, or it is left out.
 - **The land is only ever the client's own.** Library land is a draft stand-in, dealt only for the region a `--place` or the `--brief` names (as the lead; `--own-land` adds the land sections).
   A photograph's source names its places, the most exact first (Westfjords, Iceland), and a frame is dealt when its
   most exact name is the client's place, or the client's place is a broader one it lies in. `--place Westfjords`

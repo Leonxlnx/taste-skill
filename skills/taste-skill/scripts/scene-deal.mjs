@@ -23,6 +23,7 @@
 */
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import { color } from '../assets/effects/fx.js';
+import { bandLine } from './lib/photo-band.mjs';
 
 const PARTS = /\b(?:parts?|inside|modular|repairable|repair|assembl\w+|comes apart|exploded|layers?)\b/i;
 
@@ -657,7 +658,7 @@ export function photoLines(scenes = [], o = {}) {
   // (and with what the dealt parts take, deal-41 item 7; r20 Osteria: "6 photographs at most" beside a slider hero of three
   // pictures, a sideways chapter of three or more steps and the returns, ten in all): the hero template's pictures
   // (o.hero), the held stage's beats and one for each other photograph scene. o.heldRow: the held stage's row; o.inHand:
-  // the photographs in hand (--has pictures:<n>)
+  // the photographs in hand (--has pictures:<n>); o.band: the page's one light (lib/photo-band.mjs bandOf, clean-6a item 1)
   const three = THREE_OBJECTS.includes(o.big?.id);
   const photoScenes = scenes.filter((s) => ['bleed', 'split'].includes(s.role) || (s.role === 'object' && !three)).map((s) => s.id);
   const others = photoScenes.filter((id) => id !== scenes[0]?.id && id !== String(o.heldRow || '').split(/\s/)[0]).length;
@@ -666,9 +667,10 @@ export function photoLines(scenes = [], o = {}) {
   const where = photoScenes.slice(0, max);
   const takes = need > Math.max(n >= 8 ? 6 : 5, beats + 2) ? ', as many as the dealt parts take (the hero ' + heroPics + (heroPics > 1 ? ' pictures' : ' picture') + (beats ? ', the held stage ' + beats + ' steps' : '') + ', ' + others + ' other photograph scene' + (others === 1 ? '' : 's') + ')' : '';
   const inHand = Number(o.inHand) > 0 && Number(o.inHand) < max ? ' ' + o.inHand + ' are in hand: find the rest for their own subjects the same way, or build a scene without one (below).' : '';
-  const out = ['subject words for every search: ' + (subj.join(', ') || 'the goods and the place the brief names') + (three ? ' (beside the 3D piece: its use and setting only, the desk, the hand, the room, never the goods)' : '') + '. Each query holds at least one of them; a frame whose own title or tags name another subject is not taken, however good it looks.'];
+  const out = ['subject words for every search: ' + (subj.join(', ') || 'the goods and the place the brief names') + (three ? ' (beside the 3D piece: its use and setting only, the desk, the hand, the room, never the goods)' : '') + '. Each query holds one of them; a frame whose own title or tags name another subject is not taken.'];
   out.push(o.client ? 'the client’s own photographs stand in: ' + (where.join(', ') || 'the hero') + '; a library frame only where they leave a gap, of the same subject and graded to them.'
     : max + ' photographs at most on this page (the brief gives none of the client’s own)' + takes + ', one a scene: ' + (where.join(', ') || 'the hero') + '. Fewer is fine.' + inHand);
+  if (o.band) out.push(bandLine(o.band));
   out.push('A wrong-subject stand-in is worse than no photograph: a scene whose photograph cannot be found for its own subject is built as a display line or a colour scene on its dealt ground (data-scene="display", the line at 5 to 7vw), and the missing photograph is listed under Client must supply.');
   return out;
 }

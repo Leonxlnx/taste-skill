@@ -8,14 +8,16 @@
     node <skill>/scripts/photos.mjs pick --trade cafe --sections hero,bar,roastery,coffee,visit --seed s1 --history .taste-skill/history.json
                                     [--count 6] [--tone light|dark] [--place "Westfjords, Iceland"] [--setting coast,mountain]
                                     [--pictures 12] [--brief BRIEF.md] [--draft-lead | --no-client-photos] [--own-land] [--shop] [--mono] [--commons-only] [--json]
+                                    [--band low,warm | day,neutral]   (the plan's one light: frames outside it are left out)
     node <skill>/scripts/photos.mjs pick --product-without-photos   a physical product with no photographs: no library frame; prints the picture ladder
     node <skill>/scripts/photos.mjs search "yoga studio interior" [--trade wellness] [--count 12] [--min 1600] [--orientation landscape|portrait] [--out .]
     node <skill>/scripts/photos.mjs search --trade hotel          a live search of Wikimedia Commons (CC0 and public-domain JPEGs only), by
                                                                   the trade's own search words when no words are given; writes .taste-skill/found.json
     node <skill>/scripts/photos.mjs fetch 326,m61713103,f12345 --out <site folder> [--hero 326] [--big id] [--lqip] [--dir assets/img]
     node <skill>/scripts/photos.mjs credits --out <site folder> [--adapted c141] [--write] [--text]    the ONE footer line and the credits list for the photographs the pages use
-    node <skill>/scripts/photos.mjs measure [--write]               (the library's upkeep) each frame on disk's grade: its warmth and its luminance, read
-                                                                  from its pixels with ffmpeg; --write keeps them in photos.json for pick
+    node <skill>/scripts/photos.mjs measure [--write]               (the library's upkeep) each frame on disk's grade and light: its warmth, luminance,
+                                                                  mean L* and b*, near-white and near-black shares, read from its pixels with ffmpeg;
+                                                                  --write keeps them in photos.json for pick and its --band
 
   pick deals library frames as DETAIL slots: hands, tools, materials, process (the oven, the roasting drum, a hammer,
   stems, a bag of beans), never a hero, a room, a shopfront, a product or a person (PH-02), and at most 1 in 3 of the
@@ -26,7 +28,10 @@
   so are land, sky and street. Only photographs rated 7 or more, with no whole figure, animal, vehicle, landmark or
   mood frame (curtain, sky, fog, aurora, waterfall), are dealt; a lead is rated 8 or more and never soft, and every
   frame says whether it may close the page (close: yes). No subject more than twice on a page (the frames already
-  fetched into it count), and the frames keep near the first one's measured warmth (one grade). With a history file it
+  fetched into it count), and the frames keep near the first one's measured warmth (one grade). --band names the plan's one
+  light (the photos line: low light or daylight, warm or neutral; lib/photo-band.mjs): a frame outside it is left out (a
+  cut-out on studio white beside dim evening rooms, a dark room on a daylight page), and fetch says when a search result
+  falls outside the band of the plan beside --out (plan.json grade). With a history file it
   never repeats a frame dealt before. Two explicit exceptions, both for a draft, both listed in the report as stand-ins:
     --draft-lead  a hero frame may be dealt (the client has no hero photograph yet); Recipe 3, nothing on it. This is the DRAFT
                   path for a brief that supplies no photograph files (a cafe, a guesthouse): the 1-in-3 cap and the one frame per
@@ -85,6 +90,7 @@ import { fileURLToPath } from 'node:url';
 import { request } from './lib/net.mjs';
 import { MUSEUM_WORDS as SHARED_MUSEUM } from './lib/photo-subject.mjs';
 import { ffmpeg, hasFfmpeg } from './lib/proc.mjs';
+import { lightOf, outOfBand, parseBand, bandWords, bandArg } from './lib/photo-band.mjs';
 import { writeFile, writeJson, copyFile, moveFile, ensureDir, makeTempDir } from './lib/files.mjs';
 import { recentPath } from '../assets/layout/recent.mjs';
 
@@ -507,6 +513,17 @@ function pick() {
     const toned = pool.filter((p) => p.tone === tone || p.tone === 'mid');
     if (toned.length >= Math.min(count, 4)) pool = toned; else notes.push(`--tone ${tone} left ${toned.length}: the tone is ignored for this deal`);
   }
+  // one light (clean-6a item 1; r23 Osteria: a nest cut out on studio white beside dim evening rooms): with --band (the
+  // plan's photos line), a measured frame outside the band is left out where the library leaves three inside it, else it
+  // goes behind the others; a frame with no measure (an older remote file) is not judged
+  const bandOpt = opt('band'), band = bandOpt && bandOpt !== true ? parseBand(bandOpt) : null;
+  if (bandOpt && !band) die('--band takes the plan\'s light and temperature: low,warm or day,neutral (lib/photo-band.mjs)');
+  const outBand = (p) => (band && outOfBand(p, band) ? 1 : 0);
+  if (band) {
+    const inBand = pool.filter((p) => !outBand(p)), off = pool.length - inBand.length;
+    if (inBand.length >= Math.min(count, 3)) { pool = inBand; if (off) notes.push(`one light (${bandWords(band)}): ${off} frame${off === 1 ? '' : 's'} outside it left out`); }
+    else if (off) notes.push(`--band ${bandArg(band)} leaves ${inBand.length} frame${inBand.length === 1 ? '' : 's'}: the ${off} outside it go behind the others; give a section none rather than a frame in another light`);
+  }
 
   const recent = mine.slice(-8);
   const uses = (p) => recent.filter((d) => d.ids.includes(p.id)).length;
@@ -533,6 +550,7 @@ function pick() {
     if (leads.length) { const lo = Math.min(...leads.map(elsewhere)); leads = leads.filter((p) => elsewhere(p) === lo); }   // the one other builds used least lately
     // a sharp, well-made photograph opens the page whenever these options leave one (older soft, hazy files stay in rows)
     leads = leads.filter((p) => !full(p.subject));
+    if (band && leads.some((p) => !outBand(p))) leads = leads.filter((p) => !outBand(p));   // the lead in the page's light
     if (leads.length === 1 && leadsBack(1).has(leads[0].id) && mine.length) notes.push('only one photograph can lead this trade with these options: it led last time too');
     if (!leads.length) {
       if (!draftLead) notes.push('no hero is dealt: a library frame never leads a page (PH-02), the hero is the client\'s own photograph (Recipe 3 on a place), else type, its UI or its object. Only a draft (the brief supplies no photograph files) may stand one in: --draft-lead (or --no-client-photos)');
@@ -589,12 +607,12 @@ function pick() {
       // a repeated word opens the row in the orientation most of its frames have (landscape on a tie), so a row is as long as the library allows
       const nOf = (o) => avail.filter((p) => subj.includes(p.subject) && p.orientation === o && (!p.moodOnly || mood)).length;
       const rowPref = nOf('landscape') >= nOf('portrait') ? 'landscape' : 'portrait';
-      const rank = (p) => [subj.indexOf(p.subject), (repeated && p.orientation !== rowPref ? 100 : 0) - fit(p), elsewhere(p) * 2 + (hint && hint.test(p.alt) ? 0 : 1), motifs.has(p.motif) ? 1 : 0, clash(p), gradeOff(p), last.has(p.id) ? 1 : 0, uses(p), p.soft ? 1 : 0, score(p)];
+      const rank = (p) => [subj.indexOf(p.subject), outBand(p), (repeated && p.orientation !== rowPref ? 100 : 0) - fit(p), elsewhere(p) * 2 + (hint && hint.test(p.alt) ? 0 : 1), motifs.has(p.motif) ? 1 : 0, clash(p), gradeOff(p), last.has(p.id) ? 1 : 0, uses(p), p.soft ? 1 : 0, score(p)];
       const fits = avail.filter((p) => subj.includes(p.subject) && (!row || p.orientation === row) && (!p.moodOnly || mood));
       if (fits.length && fits.every((p) => full(p.subject))) capped2.add(s);
       const cands = fits.filter((p) => !full(p.subject)).map((p) => [rank(p), p])
         .sort((a, b) => { for (let i = 0; i < a[0].length; i++) if (a[0][i] !== b[0][i]) return a[0][i] - b[0][i]; return 0; });
-      const best = cands.find(([r]) => r[3] === 0) || null; // never the same motif twice: a section goes empty rather than repeat
+      const best = cands.find(([r]) => r[4] === 0) || null; // never the same motif twice: a section goes empty rather than repeat
       if (best) take(best[1], best[1].subject, s); else { empty.push(s); chosen.push({ p: null, slot: '', section: s }); }
     }
     // a draft deals N frames besides the lead: the one-frame-per-section limit lifts, and the picture sections take a
@@ -614,7 +632,7 @@ function pick() {
             if (!rule) continue;
             const [, subj, hint, mood] = rule;
             const row = chosen.find((c) => c.p && norm(c.section) === w)?.p.orientation;
-            const rank = (p) => [subj.indexOf(p.subject), -fit(p), clash(p), gradeOff(p), elsewhere(p) * 2 + (hint && hint.test(p.alt) ? 0 : 1), last.has(p.id) ? 1 : 0, uses(p), p.soft ? 1 : 0, score(p)];
+            const rank = (p) => [subj.indexOf(p.subject), outBand(p), -fit(p), clash(p), gradeOff(p), elsewhere(p) * 2 + (hint && hint.test(p.alt) ? 0 : 1), last.has(p.id) ? 1 : 0, uses(p), p.soft ? 1 : 0, score(p)];
             const cands = avail.filter((p) => subj.includes(p.subject) && !full(p.subject) && !motifs.has(p.motif) && (!p.moodOnly || mood) && (!strictRow || !row || p.orientation === row))
               .map((p) => [rank(p), p]).sort((a, b) => { for (let i = 0; i < a[0].length; i++) if (a[0][i] !== b[0][i]) return a[0][i] - b[0][i]; return 0; });
             if (!cands.length) continue;
@@ -657,7 +675,7 @@ function pick() {
           if (chosen.length >= count) break;
           if (per(s) >= cap(s)) continue;
           const fit = (q) => q.subject === s && slotOK(q) && !q.moodOnly && !(newMotif && motifs.has(q.motif)) && !(fresh && last.has(q.id));
-          const p = left.find((q) => fit(q) && !clash(q) && !gradeOff(q)) || left.find((q) => fit(q) && !clash(q)) || left.find(fit);
+          const p = left.find((q) => fit(q) && !outBand(q) && !clash(q) && !gradeOff(q)) || left.find((q) => fit(q) && !outBand(q) && !clash(q)) || left.find((q) => fit(q) && !outBand(q)) || left.find(fit);
           if (!p) continue;
           take(p, p.subject, ''); took = true;
         }
@@ -713,7 +731,7 @@ function pick() {
   const standIn = (c) => (c.slot === 'lead'
     ? `stand-in for the client's hero photograph (${c.p.subject}, another place's): shoot the client's own ${LAND.has(c.p.subject) ? 'land from the house' : 'room or shopfront from the door'}, then replace it`
     : `stand-in for the client's own ${c.p.subject} (another place's): shoot the same subject at the client's${c.section ? ` for "${c.section}"` : ''}, then replace it`);
-  if (opt('json')) { console.log(JSON.stringify({ ...deal, pool: pool.length, notes, empty, photos: chosen.map((c) => (c.p ? { ...strip(c.p), section: c.section || undefined, slot: c.slot, place: where(c), words: wordsFor(c.p), credit: credit(c.p), close: closeOK(c.p), ...(draftPath ? { standIn: standIn(c) } : {}) } : { section: c.section, empty: true })) }, null, 1)); return; }
+  if (opt('json')) { console.log(JSON.stringify({ ...deal, ...(band ? { band: bandArg(band) } : {}), pool: pool.length, notes, empty, photos: chosen.map((c) => (c.p ? { ...strip(c.p), section: c.section || undefined, slot: c.slot, place: where(c), words: wordsFor(c.p), credit: credit(c.p), close: closeOK(c.p), ...(draftPath ? { standIn: standIn(c) } : {}) } : { section: c.section, empty: true })) }, null, 1)); return; }
 
   console.log(`${trade}: ${got.length} photograph${got.length === 1 ? '' : 's'} (seed ${seed}; ${pool.length} fit these options)`);
   console.log(`show: ${T.show}\nnever: ${T.never}\n`);
@@ -1113,6 +1131,14 @@ async function fetchCmd() {
   const failed = [], tags = [], saved = [];
   // a live search's results (photos.mjs search, .taste-skill/found.json in the site folder or here) fetch like library frames
   const found = readFound(out, '.');
+  // the page's one light (clean-6a item 1): --band, else the plan beside --out (plan.json grade { id, light }); each
+  // saved frame is measured and named when it falls outside it
+  const band = (() => {
+    const b = opt('band'); if (b && b !== true) return parseBand(b);
+    try { const g = JSON.parse(fs.readFileSync(path.join(out, '.taste-skill', 'plan.json'), 'utf8')).grade; if (g && g.light) return { light: g.light, temp: g.id === 'warm' ? 'warm' : g.id === 'mono' ? null : 'neutral' }; } catch { /* no plan */ }
+    return null;
+  })();
+  const offBand = [];
   for (const id of ids) {
     const p = byId.get(id) || found.get(id);
     if (!p) { failed.push(id + (found.refused.has(id) ? ': refused, its .taste-skill/found.json entry is not one photos.mjs search writes (' + found.refused.get(id) + ')' : /^f\d+$/.test(id) ? ': not in .taste-skill/found.json (run photos.mjs search with the same --out first)' : ': not in the library')); continue; }
@@ -1191,6 +1217,7 @@ async function fetchCmd() {
     if (isHero && !crop) console.log('  no phone crop: ffmpeg is not on the path (the phone sizes term on the img fetches a file that covers a 4:5 box at 390 until a 780x975 crop exists)');
     if (!isHero && !p.files && p.source === 'commons' && !hasFfmpeg()) console.log('  JPEG: ffmpeg is not on the path, so no WebP (PH-27 asks for WebP or AVIF)');
     if (p.standIn) console.log('  a live search result: a STAND-IN for the client\'s own photograph; list it in the build report, write its alt text new');
+    if (band && hasFfmpeg()) { const why = outOfBand(fileLight(fileIn(dir, srcName)), band); if (why) { offBand.push(id); console.log('  OUTSIDE the page\'s one light (' + bandWords(band) + '): ' + why + '; take a frame in the page\'s light, or leave it out'); } }
     saved.push(id);
   }
   writeJson(credFile, cred);
@@ -1207,6 +1234,7 @@ async function fetchCmd() {
   }
   if (tags.length) console.log('\nthe <img> for each (the hero is sized 100vw, as Recipe 3 shows it full width, with a 780x975 phone crop in a <picture>; keep data-phone-fill on the hero picture or img; any other picture carries sizes="auto, ..." and a 300, 600 and 1200 file, so its own box picks the file (keep it lazy; a picture a scene grows to the full screen keeps the list after auto); the hero eager, the rest lazy, none hidden or faded in; a photograph in a nav menu, a tab, a carousel or a sideways-scrolling row keeps loading="lazy" too: system.js turns every lazy picture eager once the page has loaded (without system.js, load that row eagerly with fetchpriority="low"; references/photos.md); data-source and data-subject stay on every picture):\n' + tags.join('\n'));
   console.log('\n' + slash(credFile) + '\nonce the page\'s markup uses these files (credits reads the page for them, so not before): node ' + cmdPath(path.join(HERE, 'photos.mjs')) + ' credits --out ' + cmdPath(out) + (rel !== 'assets/img' ? ' --dir ' + rel : '') + ' prints the footer credits for the photographs it uses');
+  if (offBand.length) console.log('\noutside the page\'s one light (' + bandWords(band) + '): ' + offBand.join(', ') + ': the gate WARNs one such photograph on the page and FAILs two (photo-band)');
   if (failed.length) { console.log('\nnot saved:\n' + failed.join('\n')); process.exitCode = 1; }
 }
 // the footer holds ONE line that links the credits page; the list of photographers, licences and source pages is a block of its own
@@ -1311,6 +1339,12 @@ export function gradeOf(rgb) {
   const round = (x) => Math.round(x * 100) / 100;
   return { warmth: round((r - b) / 255), luma: round((0.2126 * r + 0.7152 * g + 0.0722 * b) / 255) };
 }
+// a picture file's light (lib/photo-band.mjs lightOf): 48x48 by area with its alpha, so a cut-out on a transparent ground
+// reads as one; null without ffmpeg or a readable file
+export function fileLight(file) {
+  const r = ffmpeg(['-v', 'error', '-i', file, '-vf', 'scale=48:48:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgba', 'pipe:1'], { maxBuffer: 1 << 22 });
+  return r.status === 0 && r.stdout && r.stdout.length >= 4 ? lightOf(r.stdout, 4) : null;
+}
 function measureCmd() {
   if (!hasFfmpeg()) die('measure needs ffmpeg on the path');
   let done = 0, failed = 0;
@@ -1320,12 +1354,18 @@ function measureCmd() {
     let file; try { file = libFile(f); } catch { failed++; continue; }
     const r = ffmpeg(['-v', 'error', '-i', file, '-vf', 'scale=16:16:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', 'pipe:1'], { maxBuffer: 1 << 20 });
     const g = r.status === 0 && r.stdout && r.stdout.length >= 3 ? gradeOf(r.stdout) : null;
-    if (!g) { failed++; continue; }
-    p.warmth = g.warmth; p.luma = g.luma; done++;
-    if (!opt('write')) console.log(`${p.id.padEnd(12)} warmth ${g.warmth.toFixed(2).padStart(5)}  luma ${g.luma.toFixed(2)}  ${p.alt.slice(0, 60)}`);
+    const m = g ? fileLight(file) : null;
+    if (!g || !m) { failed++; continue; }
+    p.warmth = g.warmth; p.luma = g.luma; p.lstar = m.lstar; p.bstar = m.bstar; p.white = m.white; p.dark = m.dark; p.edge = m.edge; done++;
+    if (!opt('write')) console.log(`${p.id.padEnd(12)} warmth ${g.warmth.toFixed(2).padStart(5)}  luma ${g.luma.toFixed(2)}  L* ${String(m.lstar).padStart(4)}  b* ${String(m.bstar).padStart(5)}  white ${m.white.toFixed(2)}  edge ${m.edge.toFixed(2)}  dark ${m.dark.toFixed(2)}  ${p.alt.slice(0, 50)}`);
   }
   if (opt('write')) {
-    lib.fields = { ...lib.fields, warmth: 'its grade, measured from its pixels (photos.mjs measure): (mean red - mean blue) / 255; pick keeps the frames of a page within ' + GRADE_SPAN + ' of the first one, so one page holds one colour temperature', luma: 'its mean luminance, 0 to 1, measured with warmth (photos.mjs measure)' };
+    lib.fields = { ...lib.fields, warmth: 'its grade, measured from its pixels (photos.mjs measure): (mean red - mean blue) / 255; pick keeps the frames of a page within ' + GRADE_SPAN + ' of the first one, so one page holds one colour temperature', luma: 'its mean luminance, 0 to 1, measured with warmth (photos.mjs measure)',
+      lstar: 'its light (photos.mjs measure, lib/photo-band.mjs): mean CIELAB L*, 0 to 100; with white and dark it puts the frame in daylight (L* 68 or more, or on studio white), low light (under 38, or 45% near-black) or between (fits either); pick --band keeps a page in one light',
+      bstar: 'its mean CIELAB b*: warm over 0, cool under; a warm band takes nothing under -4, a neutral one -10 to 16',
+      white: 'the share of its pixels near white (L* 88 or more, chroma under 10): with its edge, a cut-out on studio white, a daylight frame',
+      dark: 'the share of its pixels near black (L* under 25)',
+      edge: 'the share of its outer ring (3 of 48 pixels deep) near white: with white 0.25 or more, 0.6 or more is a cut-out on studio white (snow or a pale sky is not)' };
     writeJson(LIB_FILE, lib);
   }
   console.log(`measured ${done} frames${failed ? `, ${failed} could not be read` : ''}${opt('write') ? ': written to photos.json' : ' (--write keeps them in photos.json)'}`);

@@ -30,6 +30,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { wordBudget, planWords } from './lib/study-measure.mjs';
+import { outOfBand, bandWords } from './lib/photo-band.mjs';
 
 const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pictureGrounds = () => { try { return JSON.parse(fs.readFileSync(path.join(SKILL, 'assets', 'grounds', 'index.json'), 'utf8')).grounds.filter((g) => g.role === 'picture').map((g) => g.id); } catch { return []; } };
@@ -337,8 +338,15 @@ export function studyLib(grounds, typeIdea = false) {
         seen.add(src.replace(/-\d+(x\d+)?(\.\w+)$/, '$2'));
         const w = 64, h = Math.max(1, Math.round(64 * img.naturalHeight / img.naturalWidth)), cv = Object.assign(document.createElement('canvas'), { width: w, height: h }), cx = cv.getContext('2d', { willReadFrequently: true });
         try { cx.drawImage(img, 0, 0, w, h); const d = cx.getImageData(0, 0, w, h).data; let L = 0, A = 0, Bb = 0, C = 0, n = 0;
-          for (let i = 0; i < d.length; i += 4) { const q = lab(d[i], d[i + 1], d[i + 2]); L += q[0]; A += q[1]; Bb += q[2]; C += Math.hypot(q[1], q[2]); n++; }
-          out.push({ src: src.split('/').pop().slice(0, 50), L: +(L / n).toFixed(1), a: +(A / n).toFixed(1), b: +(Bb / n).toFixed(1), C: +(C / n).toFixed(1) });
+          // its light for photo-band (clean-6a item 1, lib/photo-band.mjs lightOf): the opaque pixels' mean L* and b*, the
+          // shares near white (L* 88+, chroma under 10) and near black (L* under 25), and the share it leaves transparent
+          let oL = 0, oB = 0, on = 0, white = 0, dark = 0, clear = 0, ring = 0, ringWhite = 0;
+          for (let i = 0; i < d.length; i += 4) { const q = lab(d[i], d[i + 1], d[i + 2]); L += q[0]; A += q[1]; Bb += q[2]; C += Math.hypot(q[1], q[2]); n++;
+            if (d[i + 3] < 128) { clear++; continue; } oL += q[0]; oB += q[2]; on++; const wh = q[0] >= 88 && Math.hypot(q[1], q[2]) < 10; if (wh) white++; if (q[0] < 25) dark++;
+            const x = (i / 4) % w, y = Math.floor(i / 4 / w); if (x < 3 || y < 3 || x >= w - 3 || y >= h - 3) { ring++; if (wh) ringWhite++; } }
+          const tag = (img.closest('figure, picture') || img), sl = tag.id ? '#' + tag.id : tag.localName + [...tag.classList].slice(0, 2).map((c) => '.' + c).join('');
+          out.push({ src: src.split('/').pop().slice(0, 50), sel: sl, L: +(L / n).toFixed(1), a: +(A / n).toFixed(1), b: +(Bb / n).toFixed(1), C: +(C / n).toFixed(1),
+            light: on ? { lstar: +(oL / on).toFixed(1), bstar: +(oB / on).toFixed(1), white: +(white / on).toFixed(2), dark: +(dark / on).toFixed(2), edge: +(ringWhite / Math.max(1, ring)).toFixed(2), clear: +(clear / n).toFixed(2) } : null });
         } catch { /* a picture from another origin: not read */ }
         if (out.length >= 24) break;
       }
@@ -621,6 +629,27 @@ export function gradeFindings(PG) {
   return [{ check: 'photo-grade', sev: 'WARN', id: 0, sel: '(the page)', text: '', msg: `${P.length} photographs in more than one grade, measured in their files: ${parts.join('; ')}${PG.grade ? `; the page's data-grade="${PG.grade}" filter evens them only in part` : ''}`, fix: studyMod.fixes['photo-grade'] }];
 }
 
+// photo-band (clean-6a item 1; r23 Osteria: a tagliatelle nest cut out on studio white beside dim evening rooms, "two
+// grades" to both critics): each photograph outside the plan's one light (plan.json grade { id, light }; lib/photo-band.mjs):
+// a WARN for one, a FAIL for two or more. A cut-out on a transparent ground stands in the page's light and is not judged
+export function bandFindings(PG, band) {
+  if (!PG || !band) return [];
+  const off = (PG.photos || []).map((p) => ({ p, why: outOfBand(p.light, band) })).filter((x) => x.why);
+  if (!off.length) return [];
+  return [{ check: 'photo-band', sev: off.length >= 2 ? 'FAIL' : 'WARN', id: 0, sel: off.slice(0, 3).map((x) => x.p.sel || x.p.src).join(', '), text: '',
+    msg: `${off.length} photograph${off.length > 1 ? 's' : ''} outside the plan's one light (${bandWords(band)}), measured in their files: ${off.slice(0, 4).map((x) => `${x.p.src}: ${x.why}`).join('; ')}`, fix: studyMod.fixes['photo-band'] }];
+}
+// the plan's one light (start.mjs writes plan.json grade { id, temp, sat, light }); null on a plan without it
+export const planBand = (pageFile) => {
+  if (!pageFile) return null;
+  for (const dir of [path.dirname(pageFile), path.dirname(path.dirname(pageFile))]) {
+    let p = null; try { p = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill', 'plan.json'), 'utf8')); } catch { continue; }
+    const g = p && p.grade;
+    return g && (g.light === 'day' || g.light === 'low') ? { light: g.light, temp: g.id === 'warm' ? 'warm' : g.id === 'mono' ? null : 'neutral' } : null;
+  }
+  return null;
+};
+
 // fix-40 items 8 to 10 from the walk above
 export function fortyFindings(X) {
   const F = [];
@@ -655,6 +684,7 @@ export const studyMod = {
     { id: 'void-screen', sev: 'WARN', what: 'a scroll step at 1440 where pictures, canvases and text cover under 15% of the screen and no text reaches 4.5vw' },
     { id: 'forms-twice', sev: 'WARN', what: 'more than one form or booking widget outside the nav, or a practical scene within the first three screens after the hero (not on a tool); the order pad of a shop (choice controls only: radio, select, a count, an add button; no text, email or phone field) is no form scene' },
     { id: 'photo-grade', sev: 'WARN', what: 'three photographs or more whose mean warmth (Lab b*) spans 10 or more, or whose mean chroma spans 14 or more' },
+    { id: 'photo-band', sev: 'FAIL', what: 'photographs outside the plan’s one light (plan.json grade light: daylight or low light, warm or neutral), measured in their files: one WARNs, two or more FAIL; a cut-out on a transparent ground is not judged' },
     { id: 'photo-count', sev: 'WARN', what: 'more photographs on the page than the plan’s photos line allows' },
     { id: 'photo-radius', sev: 'WARN', what: 'photographs in the grid with more than one corner: square ones beside rounded ones, or two radii (circles, arches and pictures edge to edge aside)' },
     { id: 'caption-box', sev: 'WARN', what: 'captions in a filled panel (a fill over 0.6 alpha) over the photographs or films of composed scenes, on two pictures or more or on the picture of the first screen' },
@@ -674,6 +704,7 @@ export const studyMod = {
     'forms-twice': 'one form scene a page, after the story has started (not in the first three screens after the hero); the nav action and the close\u2019s button lead to it',
     'photo-count': 'keep the plan’s count: drop the weakest frame (a soft, dark or repeated one first), or build that scene as a display line or a colour scene on its ground',
     'photo-radius': 'one corner for every photograph of the page: square (0 to 2px, the default) or the one radius the plan deals (data-pictures on <html>); cards may take one radius of their own',
+    'photo-band': 'keep every photograph in the plan’s one light (its photos line): replace the frame outside it with one of the same subject in that light, or leave it out; a cut-out on studio white beside low-light photographs is cut out onto the page ground (a transparent WebP or PNG) or dropped (references/photos.md, One light)',
     'photo-grade': 'choose photographs in one light (the plan\u2019s grade: warm, neutral, cool or mono), set data-grade on <html> so the kit grades every photograph alike, and replace the one far off',
     'caption-box': 'set the caption as type on the picture: over its own dark area or a scrim from its edge (.sc-caption, the scrim of a bleed scene), or beside the picture on the page ground; no filled box, border or radius behind words on a photograph (references/scene.md)',
     'picture-bleed': 'keep pictures at a sensible size: edge to edge only where the plan grants data-bleed (the hero and at most one more section); every other picture sits in the grid in a frame at a steady ratio (4:5, 3:2 or 16:9, references/photos.md)',
@@ -751,7 +782,7 @@ export const studyMod = {
       if (X) F.push(...fortyFindings(X));
       // photo-grade (fix-40 item 11): the photographs' mean warmth (b*) or colourfulness (chroma) far apart
       const PG = await ctx.safe('photo-grade', () => tab.eval('window.__st.grades()', 120000));
-      if (PG) F.push(...gradeFindings(PG));
+      if (PG) F.push(...gradeFindings(PG), ...bandFindings(PG, planBand(ctx.pageFile)));
       // photo-count and photo-radius (clean-4 item 4; r22 Osteria: the plan said 6 photographs at most and the page showed
       // 8; rounded photographs stood beside square ones). Photographs: images in main read from a file (no svg, no app
       // screen, no 3D still or poster, no built or drawn picture), 160 x 120 or larger

@@ -1,0 +1,139 @@
+#!/usr/bin/env node
+// clean6-a (clean-6 Part A, 10 Dec; round 23 at efe5f6dc): one grade, no repeats, no odd shapes. The critics of r23 marked
+// photographs in two grades (Osteria's tagliatelle nest cut out on studio white beside dim evening rooms), a cobalt
+// duotone that turned Feld's timber and brick into blueprints, an arched corner on one picture (Osteria #private, Feld
+// #contact), the hero's photograph again in the close and the footer (Osteria's nest three times, Feld's timber), and
+// Tracewell's ground going dark, white, dark. No browser except the photo-repeat fixture (consistency.mjs).
+//   item 1  the band kept on three plans (plan.json grade light, the one light line), pick --band deals nothing outside
+//           it, fetch names a frame outside the plan's band, the gate's photo-band WARNs one and FAILs two
+//   TASTE_SKILL_TMP=<dir> node tests/clean6-a.mjs
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SKILL = path.join(ROOT, 'skills', 'taste-skill');
+const tmpBase = process.env.TASTE_SKILL_TMP || os.tmpdir();
+fs.mkdirSync(tmpBase, { recursive: true });
+const work = fs.mkdtempSync(path.join(tmpBase, 'clean6-a-'));
+const ok = (m) => console.log('ok - ' + m);
+const env = { ...process.env, TASTE_SKILL_RECENT: 'off' };
+const band = await import(pathToFileURL(path.join(SKILL, 'scripts', 'lib', 'photo-band.mjs')).href);
+const study = await import(pathToFileURL(path.join(SKILL, 'scripts', 'study-checks.mjs')).href);
+const LIB = JSON.parse(fs.readFileSync(path.join(SKILL, 'assets', 'photos', 'photos.json'), 'utf8'));
+const byId = new Map(LIB.photos.map((p) => [p.id, p]));
+
+// a plan through start.mjs in its own folder (the r23 inputs where named, a section plan copied beside it)
+const plan = (name, args, rows) => {
+  const dir = path.join(work, name), dot = path.join(dir, '.taste-skill');
+  fs.mkdirSync(dot, { recursive: true });
+  if (rows) { fs.writeFileSync(path.join(dot, 'sections.txt'), rows); args = [...args, '--section-plan', '.taste-skill/sections.txt']; }
+  const out = execFileSync(process.execPath, [path.join(SKILL, 'scripts', 'start.mjs'), 'plan', ...args, '--no-record', '--no-recent'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 240000, env });
+  return { dir, out: out.replace(/\r\n/g, '\n'), p: JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8')) };
+};
+const pick = (args) => {
+  const r = spawnSync(process.execPath, [path.join(SKILL, 'scripts', 'photos.mjs'), 'pick', ...args, '--json', '--no-recent'], { cwd: work, encoding: 'utf8', env, windowsHide: true, timeout: 60000 });
+  assert.equal(r.status, 0, 'pick ' + args.join(' ') + ': ' + r.stderr);
+  return JSON.parse(r.stdout);
+};
+
+// the r23 briefs (plan.json deal.inputs of E:\tasteskill-test-255\r23-*), their seeds and section plans
+const R23 = {
+  osteria: { seed: '5dcd0a9b957766e9', inputs: { action: 'booking', booking: 'table', brief: 'Website for Osteria Lume, our wine bar and pasta kitchen in Leipzig-Plagwitz. Fresh pasta made every afternoon, a short menu that changes weekly (this week: tagliatelle with ragù 16 euros, ravioli with ricotta and lemon 15, pappardelle with mushrooms 17, tiramisu 8), about 120 natural wines (by the glass from 6 euros, bottles from 32), 40 seats and a private room for up to 14. Open Tuesday to Saturday from 18:00. Guests should get hungry, see the room, book a table, and ask about the private room.', carry: 'words,list,photos', has: 'photo,pictures:10,names:4,form', 'last-section': 'form', page: 'place', trade: 'restaurant' },
+    rows: [
+      "#top | beat arrival | what is this and when is it open | this afternoon's pasta, tonight; wine bar and pasta kitchen in Leipzig-Plagwitz; book a table | thread: tonight's pasta named | ground page | family hero | width bleed | shows a plate of pasta with a glass of red wine | stand-in photograph",
+      "#afternoon | beat stage | why is the pasta different here | the afternoon in three moments: dough, cut and filled pasta, the plate at 18:00 | thread: the pasta from dough to plate | ground page | family steps | width wide | shows hands in dough, ravioli being filled, the pasta on the plate | stand-in photographs",
+      "#menu | beat stage | what can I eat and what does it cost | this week's four dishes with prices | thread: the tagliatelle at 16 euros | ground page | family menu | width content | shows the pasta shapes of this week | client brief, stand-in photographs",
+      "#wine | beat stage | what is there to drink | about 120 natural wines, glass from 6, bottles from 32 | thread: the glass beside the plate | ground page | family figure-statement | width content | shows wine glasses on a laid table | stand-in photograph",
+      "#room | beat practical | where do I sit and when can I come | 40 seats, Tuesday to Saturday from 18:00, Leipzig-Plagwitz | thread: the table the plate lands on | ground page | family visit-hours | width wide | shows the whole dining room | stand-in photograph",
+      "#private | beat stage | can we come as a group | the private room for up to 14 and its enquiry form | thread: the same pasta for fourteen | ground page | family enquiry-form | width content | shows a long laid table | stand-in photograph",
+      "#book | beat close | how do I get a table | the booking form, the hours | thread: 18:00, the plate arrives | ground page | family closing-action | width reading | shows nothing | client brief",
+    ].join('\n') + '\n' },
+  feld: { seed: '50f4300b18c8d6f9', inputs: { action: 'contact', brief: 'Website for Atelier Feld, a four-person architecture studio in Vienna. We design and convert small public buildings in timber and reused brick: a village library in the Waldviertel, a timber kindergarten in Graz, a former brewery turned music school in Linz. Eleven competition wins since 2011. Councils and foundations should see the built work, understand how we work with the people who will use a building from the first sketch, and get in touch about a new project.', carry: 'words,list,photos', has: 'photo,pictures:6,names:3', 'last-section': 'form', page: 'service', trade: 'architecture' },
+    rows: [
+      "#top | beat range | what does this studio build, and for whom | the h1, the lead and an index of the three buildings by town | thread: the users named in the h1 | ground page | family hero | width content | shows a timber room | stand-in",
+      "#library | beat example | how do they work with the people who will use a building | the village library in three states: first sketch with the readers, timber frame, reading room | thread: the first sketch, drawn with the readers | ground page | family steps | width wide | shows the library at each state | stand-in",
+      "#kindergarten | beat remainder | what else have they built in timber | the timber kindergarten in Graz with one fact line | thread: planned with teachers and parents from the first sketch | ground page | family case-studies | width wide | shows a timber kindergarten room | stand-in",
+      "#music-school | beat remainder | can they convert an old building | the former brewery in Linz turned music school, its brick kept and reused | thread: the users from the first sketch | ground page | family split | width content | shows the brick brewery building | stand-in",
+      "#studio | beat buying | why trust a studio of four with a public building | eleven competition wins since 2011, how councils and foundations reach them, small buildings only | thread: one architect from sketch to opening | ground alt | family editorial-statement | width reading | shows nothing | client brief",
+      "#contact | beat close | how do we start a project | the enquiry form: name, council or foundation, email, the place and the building | thread: bring the people who will use it | ground page | family closing-action | width content | shows the enquiry form | client brief",
+    ].join('\n') + '\n' },
+  tracewell: { seed: 'f48a44789bcd3738', inputs: { action: 'link', brief: 'Website for Tracewell, an open-source tool that shows where a slow web request spends its time across your services, queues and databases. One line to install, works with OpenTelemetry, runs on your own servers. Free for teams; a hosted version from 20 dollars a month. Developers should see a real trace, understand it in a minute, and try it.', carry: 'words,steps', has: 'ui,plans:2', page: 'software', trade: 'devtool' },
+    rows: [
+      "#top | beat central-view | what is this and can I see a real trace | the trace of one slow checkout request across five services, a queue and a database, as a waterfall | thread: POST /checkout at 2.84 s, whole | ground page | family hero | width wide | shows the trace waterfall of POST /checkout | client brief",
+      "#install | beat first-step | how do I start and does it take my OpenTelemetry data | the one install line and the two exporter settings that point OpenTelemetry at it | thread: POST /checkout arriving as its first spans | ground page | family code-panel | width content | shows the terminal with the install line and the first spans arriving | client brief",
+      "#trace | beat next-step | what does the trace tell me in a minute | the same trace read in four steps: the whole request, the services, the database, the 1.9 s gap | thread: POST /checkout read top to bottom | ground page | family wide-product-view | width wide | shows the trace window in four states | client brief",
+      "#span | beat result | what was the slow part | the gap opened as one span record: the orders queue, its wait, its consumer and attributes | thread: the one span of POST /checkout that waited 1.9 s | ground page | family split | width content | shows the span detail panel beside its row of the waterfall | client brief",
+      "#pricing | beat price | what does it cost and who runs it | two ways to run it: self-hosted free for teams, hosted from 20 dollars a month | thread: none | ground band | family pricing | width content | shows the two plans with their prices | client brief",
+      "#close | beat close | how do I try it now | the install line again beside the request's name | thread: POST /checkout, now the reader's own | ground page | family closing-action | width reading | shows nothing | client brief",
+    ].join('\n') + '\n' },
+};
+const argsOf = (c) => [...Object.entries(c.inputs).flatMap(([k, v]) => ['--' + k, v]), '--seed', c.seed];
+const r23 = {};
+for (const [k, c] of Object.entries(R23)) r23[k] = plan('r23-' + k, argsOf(c), c.rows);
+
+// ---------------------------------------------------------------- item 1: one light a page
+{
+  // the band on three plans: Osteria (an evening wine bar) low light and warm, Feld and a daylight hotel in daylight
+  const chasa = plan('chasa', ['--brief', 'Website for Chasa Lunga, a hotel with 16 rooms in a restored 1890s post house at the foot of the Albula pass in Graubünden. Pine-panelled rooms, a sauna that looks down the valley, half board from the valley\'s farms. Rooms from 190 francs a night.', '--page', 'place', '--trade', 'hotel', '--has', 'photo', '--action', 'booking', '--seed', 'clean6a-chasa']);
+  const want = { osteria: ['low', r23.osteria], feld: ['day', r23.feld], chasa: ['day', chasa] };
+  for (const [k, [light, r]] of Object.entries(want)) {
+    assert(r.p.grade && r.p.grade.light === light, `${k}: plan.json grade light ${light}: ${JSON.stringify(r.p.grade)}`);
+    const temp = r.p.grade.id === 'warm' ? 'warm' : r.p.grade.id === 'mono' ? null : 'neutral';
+    const words = band.bandWords({ light, temp });
+    assert(new RegExp('^  one light +' + words.replace(/[,]/g, '\\$&')).test(r.out.split('\n').find((l) => /^  one light /.test(l)) || ''), `${k}: the short plan's one light line names ${words}:\n` + r.out);
+    assert(r.out.includes('--band ' + light + (temp ? ',' + temp : '')), `${k}: the line names the pick option`);
+    assert(Buffer.byteLength(r.out) <= 8192, `${k}: the plan stays under 8 KB (${Buffer.byteLength(r.out)})`);
+  }
+  assert(/cut-out on studio white/.test(r23.osteria.out), 'the low-light line keeps a cut-out on studio white out');
+  ok(`the band on three plans: Osteria ${band.bandWords({ light: r23.osteria.p.grade.light, temp: r23.osteria.p.grade.id === 'warm' ? 'warm' : 'neutral' })}, Feld and Chasa daylight; the short plan's one light line names it and pick --band (plans ${['osteria', 'feld'].map((k) => Buffer.byteLength(want[k][1].out)).join(', ')}, ${Buffer.byteLength(chasa.out)} bytes)`);
+
+  // pick --band: every measured frame dealt is inside the band (the cafe's dark espresso frames on a daylight page, the
+  // florist's stems on studio white on a low-light one)
+  let judged = 0;
+  for (const [args, b] of [[['--trade', 'cafe', '--draft-lead', '--pictures', '8', '--sections', 'hero,bar,coffee,roastery,bar,coffee'], 'day,neutral'], [['--trade', 'florist', '--draft-lead', '--pictures', '8', '--sections', 'hero,flowers,stems,workshop,flowers'], 'low,warm'], [['--trade', 'bar', '--draft-lead', '--pictures', '6', '--sections', 'hero,bar,drinks,room'], 'low,warm']]) {
+    for (const seed of ['a', 'b', 'c']) {
+      const j = pick([...args, '--seed', 'clean6a-' + seed, '--band', b]);
+      assert.equal(j.band, b, 'the deal names its band');
+      for (const ph of j.photos.filter((x) => !x.empty)) { const p = byId.get(ph.id); if (typeof p.lstar !== 'number') continue; judged++; assert.equal(band.outOfBand(p, band.parseBand(b)), '', `${args[1]} ${b} seed ${seed}: ${p.id} (L* ${p.lstar}, white ${p.white}, b* ${p.bstar}) is outside the band`); }
+    }
+  }
+  assert(judged >= 12, 'measured frames were dealt: ' + judged);
+  // without the band the cafe's deals hold a low-light frame now and then: the band is what keeps them out
+  const loose = ['a', 'b', 'c', 'd'].flatMap((s) => pick(['--trade', 'cafe', '--draft-lead', '--pictures', '8', '--sections', 'hero,bar,coffee,roastery,bar,coffee', '--seed', 'clean6a-' + s]).photos.filter((x) => !x.empty).map((x) => byId.get(x.id)));
+  assert(loose.some((p) => band.lightClass(p) === 'low'), 'a cafe deal without --band holds a low-light frame');
+  ok(`pick --band: ${judged} measured frames dealt over three trades and three seeds, none outside the band (the cafe's dark espresso frames out of a daylight page, which a deal without --band takes)`);
+
+  // the gate's photo-band: measured as grades() returns them
+  const ph = (src, light) => ({ src, sel: 'figure', L: light.lstar, a: 0, b: light.bstar, C: 10, light });
+  const room = (i) => ph(`room-${i}.webp`, { lstar: 33.9, bstar: 6, white: 0.01, dark: 0.5, edge: 0.01, clear: 0 });
+  const nest = ph('nest.webp', { lstar: 90.4, bstar: 9.8, white: 0.8, dark: 0, edge: 1, clear: 0 });
+  const nest2 = ph('pappardelle.webp', { lstar: 92.5, bstar: 9.1, white: 0.78, dark: 0, edge: 1, clear: 0 });
+  const cut = ph('nest-cut.webp', { lstar: 74, bstar: 30, white: 0.05, dark: 0, edge: 0, clear: 0.55 });
+  const ricotta = ph('ricotta.webp', { lstar: 65.7, bstar: 35.2, white: 0, dark: 0.08, edge: 0, clear: 0 });
+  const low = { light: 'low', temp: 'warm' }, day = { light: 'day', temp: 'neutral' };
+  const one = study.bandFindings({ photos: [room(1), room(2), ricotta, nest] }, low);
+  assert(one.length === 1 && one[0].check === 'photo-band' && one[0].sev === 'WARN' && /nest\.webp: a cut-out on studio white/.test(one[0].msg), 'one photograph outside the band WARNs: ' + JSON.stringify(one));
+  const two = study.bandFindings({ photos: [room(1), room(2), nest, nest2] }, low);
+  assert(two.length === 1 && two[0].sev === 'FAIL' && /2 photographs/.test(two[0].msg), 'two outside FAIL: ' + JSON.stringify(two));
+  assert.deepEqual(study.bandFindings({ photos: [room(1), room(2), ricotta, cut] }, low), [], 'a cut-out on a transparent ground and a mid frame pass');
+  const dark = study.bandFindings({ photos: [room(1), room(2), ph('bench.webp', { lstar: 61, bstar: 4, white: 0.02, dark: 0.05, edge: 0.02, clear: 0 })] }, day);
+  assert(dark.length === 1 && dark[0].sev === 'FAIL' && /low light/.test(dark[0].msg), 'two dim rooms on a daylight page FAIL: ' + JSON.stringify(dark));
+  assert.deepEqual(study.bandFindings({ photos: [room(1), nest] }, null), [], 'a plan without a band is not judged');
+  // the plan's band as the gate reads it, beside the page
+  const page = path.join(r23.osteria.dir, 'index.html'); fs.writeFileSync(page, '<!doctype html>');
+  assert.deepEqual(study.planBand(page), { light: 'low', temp: r23.osteria.p.grade.id === 'warm' ? 'warm' : 'neutral' }, 'planBand reads plan.json grade');
+  ok('photo-band: a cut-out on studio white beside low-light rooms WARNs, two FAIL, dim rooms on a daylight page FAIL; a transparent cut-out and a mid frame pass; the band read from plan.json');
+
+  // fetch names a frame outside the plan's band (a library frame on studio white into the low-light Osteria folder)
+  const white = LIB.photos.find((p) => p.files && band.onWhite(p) && !p.weak);
+  const r = spawnSync(process.execPath, [path.join(SKILL, 'scripts', 'photos.mjs'), 'fetch', white.id, '--out', r23.osteria.dir, '--no-recent'], { cwd: work, encoding: 'utf8', env, windowsHide: true, timeout: 120000 });
+  assert.equal(r.status, 0, r.stderr + r.stdout);
+  assert(/OUTSIDE the page's one light \(low light/.test(r.stdout) && /cut-out on studio white/.test(r.stdout), 'fetch names the frame outside the band:\n' + r.stdout);
+  ok(`fetch: ${white.id} (on studio white) fetched into the low-light plan's folder is named outside its one light`);
+}
+
+console.log('clean6-a: all passed');
