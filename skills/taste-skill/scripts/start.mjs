@@ -1975,7 +1975,8 @@ if (cmd === 'deal') {
   const pad = ' '.repeat(15);
   architectureLines(architecture, { turnRow: turn.row || '', big: big?.kind || '' }).forEach((l, i) => i ? console.log(pad + l.replace('<skill>', ref)) : line('architecture', l));
   // the picture idea and the study's numbers (references/picture-idea.md): one picture that carries the hero and comes back
-  const piOpts = { name: clientName || '<client name>', face: wordmarkDeal.face, weight: wordmarkDeal.weight, page, brief: briefWords };
+  // (the made grounds in the page's own palette: ground.mjs make wrote limewash-ochre's tokens without --palette; clean-4 item 2, r22 Feld's mauve duotone)
+  const piOpts = { name: clientName || '<client name>', face: wordmarkDeal.face, weight: wordmarkDeal.weight, page, brief: briefWords, palette: palette.id && palette.id !== 'art' && lib('palettes.json').some(x => x.id === palette.id) ? palette.id : null };
   const studyL = pi.studyLines({ budget: wordsDeal, scale: scaleDeal, wordmark: wordmarkDeal, name: piOpts.name, page, brief: briefWords, heroName: NAME_H1.includes(hero.id) });
   for (const k of ['words', 'scale']) line(k, studyL[k].split('<skill>').join(ref));
   console.log(pad + 'minimum ' + minimum + ' sections; map every required beat to its section id.');
@@ -2065,7 +2066,10 @@ if (cmd === 'deal') {
   if (pictureReveal) line('reveal size', pictureLine(pictureReveal));
   if (curve) line('curve', curveLine(curve));
   line('headline', headline + (split && headline === 'across' ? ': add data-headline="across" to stack the picture below the full-width copy.' : form === 'bleed' && headline === 'split' ? ': add data-headline="split" for a seven-column panel.' : split && headline === 'split' ? ': keep seven copy columns and five picture columns. Omit data-work-window from the side-by-side template.' : ''));
-  line('action', actionColour + ': set data-action="' + actionColour + '" on html.');
+  // on the brand colour the button is that ground's ink, never a second shade of the same hue (clean-4 item 2; r22 Osteria:
+  // bright red buttons on a ground the kit had dulled from the same red to maroon)
+  const brandRows = scenes.filter(s => s.ground === '--p-accent').map(s => s.id);
+  line('action', actionColour + ': set data-action="' + actionColour + '" on html.' + (brandRows.length ? ' On the brand-colour scenes (' + brandRows.join(', ') + ', the brand colour itself) the button is the ground\'s ink: filled in --p-accent-ink, its label in --p-accent; never the brand colour or a second shade of it there.' : ''));
   if (shows) shows.forEach((subject,i) => line('section ' + (i+1), 'shows  ' + subject + (i === closeRow ? ' · the close, ' + close + (closeShows ? ': the subject in its picture slot' : '') : '') + (sectionPairs[i].length ? ' · pair ' + sectionPairs[i].join(', ') : '')));
   console.log(pad + 'A pair is a finished piece of the same kind: ' + ref + '/assets/craft/pairs/<id>.html. Open it before you draw; references/craft.md names its moves.');
   // a Quickstart only for a developer tool or software with a setup step; a consumer app's route is its download or

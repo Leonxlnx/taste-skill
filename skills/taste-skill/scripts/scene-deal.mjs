@@ -474,6 +474,12 @@ export function dealColour(o = {}) {
     if (w['one-field'] && !blockSuits(o.fit, pal.bg)) { delete w['one-field']; if (!Object.keys(w).length) w = { 'ink-and-paper': 1 }; }
     if (w['ink-and-paper']) w['ink-and-paper'] *= ac < 0.1 ? 0.3 : tags.includes('mono-accent') ? 1.5 : 1;
   }
+  // a hero on its own ground (dealBig's heroGround: a screen hero on the dark or the brand ground) is the page's one other
+  // ground (clean-4 item 2: two grounds a page): a brand-ground hero takes colour blocks, a dark-ground hero never does
+  const hg = o.big?.heroGround, before = { ...w };
+  if (hg === '--p-accent') for (const k of ['ink-and-paper', 'day-passes', ...(dark ? [] : ['dark-stage'])]) delete w[k];
+  if (hg === '--p-inv-bg' && !dark) delete w['colour-blocks'];
+  if (!Object.values(w).some((x) => x > 0)) w = before;
   const list = Object.entries(w).filter(([, n]) => n > 0), tot = list.reduce((n, [, x]) => n + x, 0);
   let r = rand() * tot, id = list[0][0];
   for (const [k, n] of list) { r -= n; if (r <= 0) { id = k; break; } }
@@ -482,57 +488,58 @@ export function dealColour(o = {}) {
     : id === 'colour-blocks' ? 'the brand colour carries whole screens' : 'two grounds only, so the one accent reads large';
   return { id, why, dark };
 }
-/* the scenes' grounds under a colour idea. Tokens only: --p-bg, --p-surface, --p-accent, --p-inv-bg, --p-inv-surface.
-   Coloured grounds go to scenes that show their ground first (display, quiet, split, practical, object, screen: a
-   bleed scene's picture covers it). o: idea (the id), dark (the palette is dark), turnRow */
+/* the scenes' grounds under a colour idea. Tokens only: --p-bg, --p-accent, --p-inv-bg. One main ground (the page's)
+   and at most one other for whole scenes (the opposite ground, or the brand colour itself under colour blocks), laid on
+   one run of neighbouring scenes: the ground changes twice down the page at most, never section by section, and the
+   held stage (the turn) keeps one ground through its beats (clean-4 item 2; r22: Tracewell black, white, black, white;
+   Feld a plum ground beside an aubergine one; Osteria oxblood beside red; the tints under display lines and splits were
+   a third ground). The run takes scenes that show their ground (a bleed scene's picture covers it) until two of them
+   do. A hero on its own ground (a screen hero on the dark or the brand ground, the big piece in the hero of a dark
+   stage) is that one other ground: the run meets it or runs on to the close. o: idea (the id), dark (the palette is
+   dark), turnRow */
 function ideaGrounds(scenes, big, o) {
-  const n = scenes.length, g = new Array(n).fill('--p-bg'), SUBJECT = new Set(['bleed', 'object', 'screen']);
-  if (n < 2) return g;
+  const n = scenes.length, g = new Array(n).fill('--p-bg'), SUBJECT = new Set(['bleed', 'object', 'screen']), idea = o.idea;
+  // the field everywhere (one field), or a dark page that is itself the stage: one ground
+  if (n < 2 || idea === 'one-field' || (o.dark && ['dark-stage', 'day-passes', 'glaze-grounds'].includes(idea))) return g;
   const at = (id) => scenes.findIndex((s, i) => i > 0 && s.id === id);
   const subject = scenes.map((s, i) => i).filter((i) => i > 0 && SUBJECT.has(scenes[i].role));
   let turn = at(o.turnRow); if (turn < 0) turn = at(big.row); if (turn < 0) turn = subject.find((i) => i >= n / 3 && i < n - 1) ?? subject.find((i) => i < n - 1) ?? subject[0] ?? Math.min(n - 1, Math.max(1, Math.floor(n / 2)));
   const shows = (i) => scenes[i].role !== 'bleed';
-  // k scenes after the hero for a coloured ground, by role order, apart from one another and from `taken`
-  const pick = (k, order, taken = []) => {
-    const out = [];
-    const free = (i, gap) => !taken.includes(i) && !out.includes(i) && (!gap || ![...taken, ...out].some((j) => Math.abs(j - i) === 1));
-    for (const gap of [true, false]) for (const role of order) for (let i = n - 1; i > 0 && out.length < (gap ? k : Math.min(k, 2)); i--) if (scenes[i].role === role && free(i, gap)) out.push(i);
-    return out;
-  };
-  const tints = (skip) => { let tint = false; for (let i = 1; i < n; i++) { if (skip.includes(i) || g[i] !== '--p-bg') continue; const r = scenes[i].role;
-    if (r === 'display' || r === 'split') { if (!tint && g[i - 1] !== '--p-surface') g[i] = '--p-surface'; tint = !tint; } } };
-  const idea = o.idea;
-  if (idea === 'one-field') { tints([]); return g; }                       // the field everywhere, its own shade under the display lines
-  if (idea === 'day-passes' && !o.dark) {
-    for (let i = 1; i < n; i++) { const f = i / (n - 1); g[i] = f < 0.3 ? '--p-bg' : f < 0.55 ? '--p-surface' : f < 0.8 ? '--p-inv-surface' : '--p-inv-bg'; }
-    if (n > 2) { g[n - 1] = '--p-inv-bg'; if (!['--p-inv-surface', '--p-inv-bg'].includes(g[n - 2])) g[n - 2] = '--p-inv-surface'; }
-    return g;
-  }
-  // (glaze-grounds: the stage's tokens are a dark stage's; the glaze colours are painted inside the thrown piece's stage)
-  if (idea === 'dark-stage' || idea === 'day-passes' || idea === 'glaze-grounds') {
-    if (o.dark) { tints([]); return g; }                                   // the page is the stage: no light slab on it
-    const heroBig = big.row && scenes[0].id === big.row && big.role !== 'bleed';
-    if (heroBig) g[0] = '--p-inv-bg';
-    g[turn] = '--p-inv-bg';
-    // the stage is the experience: the scene after the turn stays on it (the one before, at the end of the page)
+  const count = (a, b) => { let k = 0; for (let i = a; i <= b; i++) if (shows(i)) k++; return k; };
+  const heroBig = big.row && scenes[0].id === big.row && big.role !== 'bleed';
+  const heroG = big.heroGround && (!o.dark || big.heroGround === '--p-accent') ? big.heroGround
+    : !o.dark && heroBig && ['dark-stage', 'glaze-grounds'].includes(idea) ? '--p-inv-bg' : null;
+  // (dealColour gives a hero on its own ground the colour idea of that ground; a call that pairs them otherwise keeps two grounds)
+  const other = heroG || (idea === 'colour-blocks' ? '--p-accent' : '--p-inv-bg');
+  let a, b;
+  if (o.dark && idea === 'ink-and-paper') {
+    // one paper screen on the ink page, never the practical one
+    const i = [...scenes.keys()].reverse().find((j) => j > 0 && ['display', 'quiet', 'split'].includes(scenes[j].role));
+    if (i === undefined) { if (heroG) g[0] = heroG; return g; }
+    a = b = i;
+  } else if (idea === 'day-passes') {
+    // light to dark once, at the evening, and dark to the close
+    a = Math.max(1, Math.ceil((n - 1) * 0.55)); b = n - 1;
+    while (count(a, b) < 2 && a > 1) a--;
+  } else if (idea === 'colour-blocks') {
+    // two neighbouring scenes that show their ground, where the colour reads best: a display line, a quiet spread, the
+    // prices or the form before an object or a screen; the later pair on a tie
+    const W = { display: 2, quiet: 2, practical: 2, split: 2, object: 1, screen: 1, bleed: 0 };
+    let best = -1;
+    for (let i = 1; i + 1 < n; i++) { const s = count(i, i + 1) * 10 + (W[scenes[i].role] || 0) + (W[scenes[i + 1].role] || 0); if (s >= best) { best = s; a = i; b = i + 1; } }
+    if (a === undefined) a = b = n - 1;
+  } else {
+    // a dark stage, glaze grounds, ink and paper: the turn and the scene after it (before it when that one is the practical
+    // one), grown along the page until two scenes of the run show their ground
+    a = b = turn;
     const next = turn + 1 < n && scenes[turn + 1].role !== 'practical' ? turn + 1 : turn - 1 > 0 ? turn - 1 : turn + 1 < n ? turn + 1 : -1;
-    if (next > 0) g[next] = '--p-inv-bg';
-    const stage = [turn, next].filter((i) => i > 0);
-    if (stage.filter(shows).length < 2 && !heroBig) for (const i of pick(1, ['quiet', 'display', 'split', 'practical', 'object', 'screen'], stage)) g[i] = '--p-inv-bg';   // (the close, most often: the stage returns)
-    tints(stage);
-    return g;
+    if (next > 0) { a = Math.min(a, next); b = Math.max(b, next); }
+    while (count(a, b) < 2 && (b + 1 < n || a > 1)) { if (b + 1 < n) b++; else a--; }
   }
-  if (idea === 'colour-blocks') {
-    if (!o.dark) g[turn] = '--p-inv-bg';
-    const blocks = pick(n >= 7 ? 3 : 2, ['display', 'quiet', 'practical', 'split', 'object', 'screen', 'bleed'], [turn]);
-    for (const i of blocks) g[i] = '--p-accent';
-    tints([turn, ...blocks]);
-    return g;
-  }
-  // ink-and-paper: two grounds, no tint
-  if (o.dark) { for (const i of pick(1, ['display', 'quiet', 'split'], [])) g[i] = '--p-inv-bg'; return g; }   // one paper screen on the ink page, never the practical one
-  g[turn] = '--p-inv-bg';
-  for (const i of pick(n >= 8 ? 2 : 1, ['display', 'quiet', 'practical', 'split', 'object', 'screen', 'bleed'], [turn])) g[i] = '--p-inv-bg';
+  // the hero on the other ground: the run meets it or runs on to the close, whichever is nearer (the close on a tie)
+  if (heroG && a > 1 && b < n - 1) { if (n - 1 - b <= a - 1) b = n - 1; else a = 1; }
+  for (let i = a; i <= b; i++) g[i] = other;
+  if (heroG) g[0] = heroG;
   return g;
 }
 const IDEA_NAME = { 'colour-blocks': 'colour blocks', 'dark-stage': 'dark stage', 'day-passes': 'day passes', 'one-field': 'one field', 'ink-and-paper': 'ink and paper', 'glaze-grounds': 'glaze grounds' };
@@ -540,16 +547,17 @@ export function colourLines(idea, scenes = [], o = {}) {
   const on = (t) => scenes.filter((s) => s.ground === t).map((s) => s.id);
   const acc = on('--p-accent'), inv = scenes.filter((s) => ['--p-inv-bg', '--p-inv-surface'].includes(s.ground)).map((s) => s.id);
   const what = {
-    'colour-blocks': 'whole screens in the brand colour: ' + (acc.join(', ') || 'the dealt scenes') + ' on --p-accent edge to edge with every word in --p-accent-ink (buttons there in the ink, never accent on accent)' + (inv.length ? '; ' + inv.join(', ') + ' on the palette’s opposite ground' : ''),
+    // (clean-4 item 2, r22 Osteria: the brand red dulled to maroon under bright red buttons, two reds fighting)
+    'colour-blocks': (acc.join(', ') || 'two neighbouring scenes') + ' in the brand colour itself (--p-accent edge to edge, never a deeper or duller shade of it), every word and the button there in its ink (--p-accent-ink: the button filled in the ink, its label in the brand colour), never the brand colour or a second shade of it on it' + (inv.length ? '; ' + inv.join(', ') + ' on the palette’s opposite ground' : '') + '; every other scene on the page ground',
     'dark-stage': idea.dark ? 'the page is the stage: every scene on the dark ground or its shade, the pictures and the screen lit on it; no white or pale panel anywhere, prices and forms included'
-      : 'the experience and the big piece stand on the dark ground (' + (inv.join(', ') || 'the dealt scenes') + ': --p-inv-bg, ink --p-inv-ink), lit from one side; the rest of the page stays light, so the page goes dark once and comes back',
-    'day-passes': 'the grounds move from light to dark with the story, one step a scene and never back: ' + scenes.map((s) => s.ground.replace('--p-', '')).filter((x, i, a) => x !== a[i - 1]).join(' to ') + '; a mix of two neighbouring tokens between steps is fine, pictures graded to their hour',
-    'one-field': 'the whole page on the palette’s one strong colour (--p-bg), nav and footer included: no white or cream section, its shade (--p-surface) under the display lines only',
-    'ink-and-paper': 'two grounds only, near-black and paper, each a whole screen (' + (idea.dark ? 'paper once: ' : 'ink: ') + (inv.join(', ') || 'the dealt scenes') + '), no grey tint between; the one accent used large once or twice (a display line, a figure, the key part of the big piece in --p-accent), never only as a small label',
+      : 'the experience and the big piece stand on the dark ground (' + (inv.join(', ') || 'the dealt scenes') + ': --p-inv-bg, ink --p-inv-ink), lit from one side, in one run of neighbouring scenes; the rest of the page stays on the light ground',
+    'day-passes': 'the page turns from light to dark once, ' + (inv.length ? 'at ' + inv[0] + ', ' : '') + 'and stays dark to the close, never back (' + (inv.join(', ') || 'the dealt scenes') + ' on --p-inv-bg); scene.js mixes the turn over the border, pictures graded to their hour',
+    'one-field': 'the whole page on the palette’s one strong colour (--p-bg), nav and footer included: no white or cream section and no second ground',
+    'ink-and-paper': 'two grounds only, near-black and paper, each a whole screen (' + (idea.dark ? 'paper once: ' : 'ink, one run: ') + (inv.join(', ') || 'the dealt scenes') + '), no grey tint between; the one accent used large once or twice (a display line, a figure, the key part of the big piece in --p-accent), never only as a small label',
     'glaze-grounds': 'the thrown piece’s stage (' + (inv.join(', ') || 'the dealt scenes') + ', dealt --p-inv-bg) turns its whole screen to a deeper or lighter tone of each glaze in turn (the same hue, so the piece stays visible on it): ' + (idea.glazes || []).map((g) => g.name + ' ' + g.hex + ' on ' + glazeGround(g.hex)).join(', ') + ', the ink switching at the luminance midpoint; the rest of the page stays on the palette’s grounds, so the glazes are the only strong colours and they belong to the goods',
   }[idea.id];
   return [IDEA_NAME[idea.id] + ' (' + idea.why + '): ' + what + '.',
-    'Every scene paints its dealt ground from the grounds line under the scenes; at least two scenes after the hero stand on a ground that is not white, cream or pale grey. A page that ends with every scene on the page ground has lost its colour idea.'];
+    'Every scene paints its dealt ground from the grounds line under the scenes: one main ground and at most one other, on one run of neighbouring scenes, so the ground changes twice down the page at most and never section by section, and the held stage keeps one ground through its beats; at least two scenes after the hero stand on a ground that is not white, cream or pale grey. A page that ends with every scene on the page ground has lost its colour idea.'];
 }
 
 /* the ground of every scene, as values the page can paint (fix-36 item 3; r17 Fieldnote: data-ground="sage", a light
