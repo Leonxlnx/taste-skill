@@ -25,6 +25,9 @@
     section-air              neighbouring content closer than 72px (56 on a phone), scaled by density.
     hero-letter              (WARN) a picture, canvas or filled box in front of the hero's headline hides more
                              than a third of one letter's ink (lyRules.heroLetters; the sig's cover), at every width.
+    close-chip               (WARN, from 1024 up) a small box of its own ground, border or shadow holding words
+                             floats beside the close's headline (the last section of main): the close is words and
+                             the one action, or one picture in the grid.
     hero-fold                the hero does not fill the first screen, runs past it (taller than one
                              screen), or the next section shows on it.
   Elements inside a visual (cards, frames, panels, stages, UI fragments, a collage) are not page edges.
@@ -925,6 +928,28 @@ window.lyCheck = function lyCheck(opts = {}) {
     if (cover) out.push({ rule: 'hero-letter', where: name(hs.querySelector('h1')), sev: 'WARN',
       detail: `The picture in front of the headline covers ${Math.round(cover.share * 100)}% of the "${cover.ch}" in "${cover.word}" at ${vw}px, so move it to a gap between the letters or the word's end, or scale it down: it may cross a letter's edge, never more than a third of any letter.`,
       fix: 'giant-word-behind places its object itself (heroes-b.js, data-hb-place: keep that script and the object\'s own picture readable); another hero keeps its picture off the letters (references/layout-v4.md, The name stays readable)' });
+  }
+  // close-chip (WARN, from 1024 up): the close is words and the one action, or one picture in the grid; never a small
+  // chip, card or window floating beside its headline (clean-6c item 3; r23 Tracewell: a trace chip, 500x85, beside
+  // "Your slowest request is next"). A box of its own ground, border or shadow holding words, under 45% of the
+  // container's width and 40% of the screen's height, level with the close's heading and clear of it to one side.
+  const closeSec = [...document.querySelectorAll('main > section, main > div.section')].filter(shown).pop();
+  const closeHead = closeSec && [...closeSec.querySelectorAll('h1, h2')].find(shown);
+  if (closeHead && vw >= 1024 && !closeSec.matches('[data-scene="practical"]') && !closeSec.querySelector('form')) {
+    const hr = closeHead.getBoundingClientRect(), W = R - L;
+    const clear = bg => !bg || bg === 'transparent' || /rgba\([^)]*,\s*0(?:\.0+)?\)$/.test(bg) || /\/\s*0(?:\.0+)?\)$/.test(bg);
+    const ownBox = el => { const c = getComputedStyle(el), p = el.parentElement ? getComputedStyle(el.parentElement).backgroundColor : '';
+      return (!clear(c.backgroundColor) && c.backgroundColor !== p) || c.boxShadow !== 'none' || ['Top', 'Right', 'Bottom', 'Left'].filter(s => parseFloat(c['border' + s + 'Width']) > 0 && c['border' + s + 'Style'] !== 'none').length >= 3; };
+    const chip = [...closeSec.querySelectorAll('div, figure, aside, article, section, li, p, span')].find(el => {
+      if (el.closest('form, nav, footer, .btn, button, .terms') || el.contains(closeHead) || closeHead.contains(el) || !shown(el) || !el.textContent.trim()) return false;
+      const r = el.getBoundingClientRect();
+      if (r.width < 80 || r.height < 28 || r.width > W * .45 || r.height > vh * .4) return false;
+      const beside = r.left >= hr.right - 8 || r.right <= hr.left + 8, level = r.top < hr.bottom + vh * .3 && r.bottom > hr.top - vh * .2;
+      return beside && level && ownBox(el);
+    });
+    if (chip) out.push({ rule: 'close-chip', where: name(chip), sev: 'WARN',
+      detail: `A ${Math.round(chip.getBoundingClientRect().width)}x${Math.round(chip.getBoundingClientRect().height)}px box floats beside the close's headline, so take it out: the close is its words and the one action, or one picture in the grid; the callback to the hero is said in the headline.`,
+      fix: 'the plan\'s close back line (lib/close-callback.mjs): in the headline\'s words, or the close\'s one picture in the grid when the dealt close has a picture slot (references/sections-library.md, close-type)' });
   }
   return {
     vw, vh, L: R1(L), R: R1(R), nav: Math.round(navH), screen: Math.round(screen), hero,

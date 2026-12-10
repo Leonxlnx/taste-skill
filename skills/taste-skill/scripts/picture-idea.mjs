@@ -396,9 +396,9 @@ export function pictureLines(deal, o = {}) {
 // words: the formula is shared with the gate (lib/study-measure.mjs)
 export { wordBudget };
 
-/* the one hard scale change: a page-wide word or a full-bleed picture after a small text spread */
+/* the one hard scale change: a statement at the statement size or a full-bleed picture after a small text spread */
 export function dealScale(o = {}) {
-  const page = String(o.page || ''), w = wordsOf(o.brief);
+  const page = String(o.page || '');
   const r = rng((o.seed ?? 1) + ':scale')();
   const ideaBack = o.picture && !o.picture.small && o.picture.returns.some((x) => /band/.test(x));
   const opts = [];
@@ -406,10 +406,11 @@ export function dealScale(o = {}) {
   const typeIdx = readJson('assets/type/index.json', { treatments: [] }).treatments || [];
   const t = (id) => typeIdx.find((x) => x.id === id);
   const fits = (id) => ((t(id)?.fits || {})[page] || 0);
-  if (fits('edge-word') >= 1) opts.push({ id: 'edge-word', weight: fits('edge-word') + w.hits(t('edge-word')?.cues || []).length, line: 'a page-wide word (type kit edge-word: node <skill>/scripts/type.mjs make edge-word) right after a small text spread, the word as tall as a third of the screen' });
-  if (fits('figure-unit') >= 2 && /\d/.test(String(o.brief || ''))) opts.push({ id: 'figure-unit', weight: fits('figure-unit'), line: 'one true figure of the brief set at page scale (type kit figure-unit) after a small text spread, its unit small beside it' });
-  if (fits('statement-text') >= 2) opts.push({ id: 'statement-text', weight: fits('statement-text') - 0.5, line: 'one statement set large across the width (type kit statement-text) after a section of small text and lists' });
-  if (!opts.length) opts.push({ id: 'statement-text', weight: 1, line: 'one statement set large across the width after a section of small text' });
+  // (one rule with the type scale line, clean-6c item 3: no display moments, no word or figure set at page width; r23 Feld's
+  // plan dealt a page-wide edge-word beside "No display moments". The type kit's edge-word and figure-unit stay for a
+  // brief that asks for them by name; the jump is a statement at the statement size or the picture's band)
+  if (fits('statement-text') >= 2) opts.push({ id: 'statement-text', weight: fits('statement-text') - 0.5, line: 'one statement at the statement size (type kit statement-text, 3.2vw, 48px at 1440, a 30ch measure) after a section of small text and lists' });
+  if (!opts.length) opts.push({ id: 'statement-text', weight: 1, line: 'one statement at the statement size (type kit statement-text, 48px at 1440) after a section of small text' });
   const total = opts.reduce((s, x) => s + x.weight, 0);
   let u = r * total;
   return opts.find((x) => (u -= x.weight) < 0) || opts[opts.length - 1];

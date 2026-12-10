@@ -108,7 +108,7 @@ a label on it. The order rules stay (visit on screen two, order within three sec
 - **Margin track:** a gutter line with a stop per chapter (`assets/own/margin-track.html`).
 - **Ground per chapter:** the plan's `chapters` grounds; never a new ground every section.
 - **Recurring object:** at three turns, doing something new each time.
-- **Bookend:** the close brings back the hero, changed (step 5).
+- **Bookend:** the close brings back the hero, changed (step 5): in its headline's words, or as the close's one picture in the grid when the dealt close has a picture slot; never a small chip or card floating beside the words.
 - **Question answered:** a heading asks the reader's question; the next section answers.
 - **Edge at the turn:** one shaped edge (`data-edge`, lively and loud pages only, `expressive.md`).
 - **Footnote marks** (`end-notes`) and **one constant action** (the phone bar).

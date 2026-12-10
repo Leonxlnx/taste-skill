@@ -8,7 +8,14 @@
 //           giant-word-behind "Nordlicht": without heroes-b.js the layout check WARNs hero-letter with the letter and its
 //           share; with it the kit moves or scales the lamp until no letter is more than a third hidden, and the check
 //           is quiet (CLEAN6C_SHOTS=<dir> keeps the two placed screens)
-//   TASTE_SKILL_TMP=<dir> node tests/clean6-c.mjs [--only 1,2]
+//   item 3  the kit's contradictions: sticky-spine and built-in-steps carry one h2 and h3 step lines; no hero tilt or
+//           demo loop beside a held stage or an opening (dealBig on five heroes, 12 software plans, the r23 Tracewell
+//           inputs); the pricing kit section on its own ground (no card, no tag, the display weight, no lift);
+//           caption-bar's lead is one rule; the hero size line says one line at 1440 and two at most; the scale jump
+//           is a statement or a picture, never a page-wide word; no photo-bleeding kit section on a quiet row; the
+//           r23 Osteria #room is not dealt the menu line; the close back line floats nothing beside the headline, and
+//           the layout check's close-chip WARNs a card beside the close's headline while every close part passes
+//   TASTE_SKILL_TMP=<dir> node tests/clean6-c.mjs [--only 1,2,3]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -32,11 +39,12 @@ const want = (n) => !only || only.has(String(n));
 const read = (f) => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
 
 // a plan in its own folder (start.mjs plan, no history); out: the printed plan, p: plan.json
-const plan = (name, args, { verbose = true, rows = null } = {}) => {
+const plan = (name, args, { verbose = true, rows = null, copy = null } = {}) => {
   const dir = path.join(work, name), dot = path.join(dir, '.taste-skill');
   fs.mkdirSync(dot, { recursive: true });
   const a = [...args];
   if (rows) { fs.writeFileSync(path.join(dot, 'sections.txt'), rows); a.push('--section-plan', '.taste-skill/sections.txt'); }
+  if (copy) fs.writeFileSync(path.join(dot, 'copy.md'), copy);
   const out = execFileSync(process.execPath, [path.join(skill, 'scripts', 'start.mjs'), 'plan', ...a, '--no-record', '--no-recent', ...(verbose ? ['--verbose'] : [])], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 240000, env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
   return { out: out.replace(/\r\n/g, '\n'), p: JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8')) };
 };
@@ -60,6 +68,26 @@ const R23 = {
   tracewell: { seed: 'f48a44789bcd3738', inputs: { action: 'link', brief: 'Website for Tracewell, an open-source tool that shows where a slow web request spends its time across your services, queues and databases. One line to install, works with OpenTelemetry, runs on your own servers. Free for teams; a hosted version from 20 dollars a month. Developers should see a real trace, understand it in a minute, and try it.', carry: 'words,steps', has: 'ui,plans:2', page: 'software', trade: 'devtool' } },
 };
 
+// the r23 builders' own section plans (Osteria, Tracewell)
+const R23_ROWS = {
+  osteria: [
+    "#top | beat arrival | what is this and when is it open | this afternoon's pasta, tonight; wine bar and pasta kitchen in Leipzig-Plagwitz; book a table | thread: tonight's pasta named | ground page | family hero | width bleed | shows a plate of pasta with a glass of red wine | stand-in photograph",
+    '#afternoon | beat stage | why is the pasta different here | the afternoon in three moments: dough, cut and filled pasta, the plate at 18:00 | thread: the pasta from dough to plate | ground page | family steps | width wide | shows hands in dough, ravioli being filled, the pasta on the plate | stand-in photographs',
+    "#menu | beat stage | what can I eat and what does it cost | this week's four dishes with prices | thread: the tagliatelle at 16 euros | ground page | family menu | width content | shows the pasta shapes of this week | client brief, stand-in photographs",
+    '#wine | beat stage | what is there to drink | about 120 natural wines, glass from 6, bottles from 32 | thread: the glass beside the plate | ground page | family figure-statement | width content | shows wine glasses on a laid table | stand-in photograph',
+    '#room | beat practical | where do I sit and when can I come | 40 seats, Tuesday to Saturday from 18:00, Leipzig-Plagwitz | thread: the table the plate lands on | ground page | family visit-hours | width wide | shows the whole dining room | stand-in photograph',
+    '#private | beat stage | can we come as a group | the private room for up to 14 and its enquiry form | thread: the same pasta for fourteen | ground page | family enquiry-form | width content | shows a long laid table | stand-in photograph',
+    '#book | beat close | how do I get a table | the booking form, the hours | thread: 18:00, the plate arrives | ground page | family closing-action | width reading | shows nothing | client brief',
+  ].join('\n') + '\n',
+  tracewell: [
+    '#top | beat central-view | what is this and can I see a real trace | the trace of one slow checkout request across five services, a queue and a database, as a waterfall | thread: POST /checkout at 2.84 s, whole | ground page | family hero | width wide | shows the trace waterfall of POST /checkout | client brief',
+    '#install | beat first-step | how do I start and does it take my OpenTelemetry data | the one install line and the two exporter settings that point OpenTelemetry at it | thread: POST /checkout arriving as its first spans | ground page | family code-panel | width content | shows the terminal with the install line and the first spans arriving | client brief',
+    '#trace | beat next-step | what does the trace tell me in a minute | the same trace read in four steps: the whole request, the services, the database, the 1.9 s gap | thread: POST /checkout read top to bottom | ground page | family wide-product-view | width wide | shows the trace window in four states | client brief',
+    '#span | beat result | what was the slow part | the gap opened as one span record: the orders queue, its wait, its consumer and attributes | thread: the one span of POST /checkout that waited 1.9 s | ground page | family split | width content | shows the span detail panel beside its row of the waterfall | client brief',
+    '#pricing | beat price | what does it cost and who runs it | two ways to run it: self-hosted free for teams, hosted from 20 dollars a month | thread: none | ground band | family pricing | width content | shows the two plans with their prices | client brief',
+    "#close | beat close | how do I try it now | the install line again beside the request's name | thread: POST /checkout, now the reader's own | ground page | family closing-action | width reading | shows nothing | client brief",
+  ].join('\n') + '\n',
+};
 const deck = partsDeck(skill);
 const navs = deck.filter((e) => e.part === 'nav');
 const EXPRESSIVE = navs.filter((e) => e.look === 'expressive').map((e) => e.id);
@@ -206,6 +234,141 @@ ${script ? '<script type="module" src="assets/layout/heroes-b.js"></script>' : '
       seen.push(w + ': WARN "' + warned[0].detail.slice(0, 70) + '...", then ' + placed.place + ' (dx ' + String(placed.dx).trim() + ', scale ' + String(placed.s).trim() + ', cover ' + (sig.cover ?? 0) + ')');
     }
     ok('item 2: the third-of-a-letter check and the kit\'s placement; ' + seen.join('; '));
+  }
+
+  // ---------------------------------------------------------------- item 3: the kit's contradictions
+  if (want(3)) {
+    // (a) one heading: the held step sections carry the section's h2 on their first step, h3 lines after it
+    for (const f of ['sticky-spine', 'built-in-steps']) {
+      const html = read(path.join(assets, 'architecture', f + '.html'));
+      const track = (html.match(/<section[^>]*data-ar-track[\s\S]*?<\/section>/) || [''])[0];
+      const h2 = track.match(/<h2\b/g) || [], steps = [...track.matchAll(/<article class="ar-step" data-ar-step="(\d)"[^>]*>(<h[23])/g)];
+      assert.equal(h2.length, 1, f + ': ' + h2.length + ' h2 in its held section (one heading)');
+      assert.ok(steps.length >= 3 && steps.every(([, k, h]) => (k === '0') === (h === '<h2')), f + ': the first step carries the h2, the others an h3: ' + steps.map((s) => s[1] + s[2]).join(' '));
+      assert.match(track, /aria-labelledby="[\w-]+-h"/, f + ': the section is labelled by its one heading');
+    }
+    assert.match(read(path.join(skill, 'references', 'architecture.md')), /every later step an h3 line/, 'architecture.md says the steps carry h3 lines');
+    ok('item 3a: sticky-spine and built-in-steps carry one h2 (the first step) and h3 lines, as architecture.md says');
+
+    // (b) one motion idea: beside a held stage or an opening no hero tilt and no demo loop
+    const sd = await import('../skills/taste-skill/scripts/scene-deal.mjs');
+    for (const heroId of ['collage', 'centred', 'short-rise', 'live-demo', 'split']) for (let i = 0; i < 6; i++) {
+      const held = sd.dealBig({ page: 'software', seed: 'c6c-' + heroId + i, heroId, brandOk: true, picture: { id: 'screen window', family: 'screen' }, heroRow: '#top', turnRow: '#trace', architecture: { id: 'sticky-spine', holds: true }, held: true });
+      assert.ok(held.inHero && held.still && !/tilted|laid flat/.test(held.how), heroId + ' ' + i + ': a tilt beside the held stage: ' + held.how);
+      const free = sd.dealBig({ page: 'software', seed: 'c6c-' + heroId + i, heroId, brandOk: true, picture: { id: 'screen window', family: 'screen' }, heroRow: '#top', architecture: { id: 'long-read', holds: false } });
+      assert.ok(!free.still, heroId + ' ' + i + ': still with no held stage');
+    }
+    const loops = { plans: 0, held: 0 };
+    const SOFT = ['Website for Tracewell, an open-source tool that shows where a slow web request spends its time across your services, queues and databases. One line to install. Free for teams; hosted from 20 dollars a month.', 'Website for Tally, a time tracker for freelancers: start a timer, tag the client, and send the invoice. 9 euros a month.', 'Website for Rotaro, shift planning software for small care homes: plan next week\'s rota in ten minutes. From 49 euros a month.'];
+    for (let i = 0; i < 12; i++) {
+      const { out, p } = plan('loop-' + i, ['--brief', SOFT[i % 3], '--page', 'software', '--action', i % 3 ? 'trial' : 'link', '--has', 'ui,views:3', '--seed', 'c6c-loop-' + i, ...(i % 3 ? [] : ['--trade', 'devtool'])]);
+      loops.plans++;
+      const heldHere = !!p.moment || !!p.opening;
+      if (heldHere) {
+        loops.held++;
+        assert.equal(p.demo, null, 'loop ' + i + ': a demo loop beside ' + (p.moment ? 'the held stage ' + (p.moment.id || p.moment.kind) : 'the opening ' + p.opening.id));
+        assert.ok(!p.parts.some((x) => x.id === 'demo-loop'), 'loop ' + i + ': the demo-loop part beside the held stage');
+        assert.ok(!/^ {2}demo {9}loop/m.test(out), 'loop ' + i + ': the demo line loops');
+      }
+      const bigLine = out.split('\n').find((l) => l.startsWith('  big ')) || '';
+      if (heldHere && p.big?.row && p.scenes?.[0] && p.big.row === p.scenes[0].id && ['screen', 'product-turn', 'exploded-assembly'].includes(p.big.id)) {
+        assert.ok(!/tilted|laid flat/.test(bigLine), 'loop ' + i + ': a hero tilt beside the held stage: ' + bigLine.slice(0, 300));
+        assert.equal(p.big.still, true, 'loop ' + i + ': the hero piece is not marked still');
+      }
+    }
+    assert.ok(loops.held >= 6, 'too few held plans to judge: ' + JSON.stringify(loops));
+    {
+      const r = R23.tracewell;
+      const { out, p } = plan('r23-tracewell-rows', [...argsOf(r.inputs), '--seed', r.seed], { rows: R23_ROWS.tracewell });
+      assert.equal(p.demo, null, 'Tracewell r23: a demo loop beside its held stage');
+      const bigLine = out.split('\n').find((l) => l.startsWith('  big ')) || '';
+      assert.ok(!/tilted|laid flat/.test(bigLine), 'Tracewell r23: a hero tilt: ' + bigLine.slice(0, 300));
+      assert.match(bigLine, /stands on its complete result in the hero|stands still in the hero/, 'Tracewell r23: the hero piece still');
+      ok('item 3b: no hero tilt or demo loop beside a held stage or an opening (' + loops.held + ' of ' + loops.plans + ' software plans held one; the r23 Tracewell inputs: "' + bigLine.slice(15, 140) + '...")');
+    }
+
+    // (c) the pricing kit section on the page's own ground: no card ground, no tag, the kit's weights, no lift
+    {
+      const html = read(path.join(assets, 'sections', 'sec-pricing-two-editions-colour-field.html'));
+      const style = (html.match(/<style data-section>[\s\S]*?<\/style>/) || [''])[0], body = html.slice(html.indexOf('<body'));
+      assert.ok(!/class="tag"|Picked by/.test(body), 'pricing: a tag');
+      assert.ok(!/font-weight:\s*9\d\d/.test(style) && /font-weight: var\(--display-weight\)/.test(style), 'pricing: the price not at the kit\'s display weight');
+      assert.ok(!/ground-inverse|ground-surface|ground-brand/.test(body), 'pricing: the demo section on a ground of its own');
+      assert.ok(!/\.ed[^{]*\{[^}]*background/.test(style) && !/--p-bg/.test(style), 'pricing: an edition card with its own ground');
+      assert.ok(!/data-hover="lift"/.test(body), 'pricing: a card that lifts');
+      const entry = (await import('../skills/taste-skill/scripts/lib/kit-manifest.mjs')).kitManifest(skill).find((m) => m.id === 'sec-pricing-two-editions-colour-field');
+      assert.ok(!entry.motion.includes('hover:lift') && /section's own ground, no cards and no tag/.test(entry.summary), 'pricing: the manifest entry still promises cards or a lift');
+      ok('item 3c: the pricing kit section stands on the section\'s own ground, no card, no tag, the display weight, no lift');
+    }
+
+    // (d) caption-bar: the one-line lead is the strip's, not a mistake; (f) the hero size line says one line and two at most
+    {
+      const a = JSON.parse(read(path.join(assets, 'layout', 'heroes-a.json'))).heroes.find((h) => h.id === 'caption-bar');
+      assert.match(a.job, /the lead under it in one line/);
+      assert.ok(!a.mistakes.some((m) => /^a lead or small print/.test(m)) && a.mistakes.some((m) => /a lead of more than one line/.test(m)), 'caption-bar: its mistakes still forbid the lead its job asks for');
+      const out = execFileSync(process.execPath, [path.join(assets, 'layout', 'deal.mjs'), '--type', 'service', '--has', 'photo', '--hero', 'caption-bar'], { cwd: work, encoding: 'utf8', env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+      assert.match(out, /at most 30 characters: one line at 1440 at this size \(the template sets it on one line\), and two lines at most at every narrower width/, 'the hero size line of a one-line template');
+      assert.match(read(path.join(skill, 'SKILL.md')), /the h1 two lines at most at every width \(a one-line hero template keeps it on one line at 1440/, 'SKILL.md house rule 1 says both');
+      ok('item 3d, 3f: caption-bar keeps its one-line lead; the hero size line and house rule 1 say one line at 1440 and two at most');
+    }
+
+    // (e) one rule for the scale jump: no page-wide word or figure beside "no display moments"; (g) no photo-bleeding kit
+    // section on a quiet row; (h) a second line only where the row can show it; (i) no chip in the close
+    const { floatsInClose } = await import('../skills/taste-skill/scripts/lib/close-callback.mjs');
+    const { kitManifest } = await import('../skills/taste-skill/scripts/lib/kit-manifest.mjs');
+    const kits = kitManifest(skill);
+    const pi = await import('../skills/taste-skill/scripts/picture-idea.mjs');
+    for (const page of ['product', 'service', 'software', 'place', 'tech', 'gaming']) for (let i = 0; i < 8; i++) {
+      const s = pi.dealScale({ page, brief: 'Website for Kelvo, 149 euros, 3 sensors in 40 classrooms.', seed: 'c6c-scale-' + page + i, picture: { returns: [] } });
+      assert.ok(!['edge-word', 'figure-unit'].includes(s.id) && !/page-wide|page scale|across the width/.test(s.line), page + ' ' + i + ': the scale jump ' + s.id + ': ' + s.line);
+    }
+    assert.ok(!sd.patternFits('quiet', 'menu-offer', kits.find((m) => m.id === 'sec-menu-offer-folding-cards-over-photo')), 'a menu over a full-bleed photograph fits a quiet row');
+    assert.ok(sd.patternFits('quiet', 'menu-offer', kits.find((m) => m.id === 'sec-menu-offer-heading-left-table-right-photo-between')) && sd.patternFits('quiet', 'menu-offer'), 'a quiet menu no longer fits');
+    const quietBleeds = [], closes = [];
+    const osteria = plan('r23-osteria-rows', [...argsOf(R23.osteria.inputs), '--last-section', 'form', '--seed', R23.osteria.seed], { rows: R23_ROWS.osteria, copy: '## Story\nTurn: #afternoon | change | the afternoon\'s dough becomes tonight\'s plate\n' });
+    for (const { out, p } of [osteria, ...Object.keys(QUIET).slice(0, 4).map((k, i) => { const [brief, page, trade, has, action] = QUIET[k]; return plan('c6c-quiet-' + k, ['--brief', brief, '--page', page, '--action', action, '--seed', 'c6c-quiet-' + i, ...(trade ? ['--trade', trade] : []), ...(has ? ['--has', has] : [])]); })]) {
+      const role = Object.fromEntries(p.scenes.map((s) => [s.id, s.role]));
+      for (const s of p.patterns?.sections || []) if (role[s.row] === 'quiet' && sd.bleedsPhoto(kits.find((m) => m.id === s.id))) quietBleeds.push(s.id + ' on ' + s.row);
+      assert.match(out, /No display moments: no word or figure set at page width \(the scale line’s one jump is a statement at the statement size or a picture\)/, 'the type scale line names the one jump');
+      assert.ok(!/page-wide word|edge-word/.test(out.split('\n').find((l) => l.startsWith('  scale ')) || ''), 'the scale line deals a page-wide word');
+      if (p.big?.callback) { closes.push(p.big.callback.how); assert.ok(!floatsInClose(p.big.callback.how), 'a close back line floats something beside the headline: ' + p.big.callback.how); }
+    }
+    assert.deepEqual(quietBleeds, [], 'a photo-bleeding kit section on a quiet row');
+    const room = osteria.p.big?.second;
+    assert.ok(!room || !(room.row === '#room' && /menu fills/.test(room.how)), 'Osteria r23: #room (the dining room and its hours) dealt the menu line: ' + JSON.stringify(room));
+    ok('item 3e, 3g, 3h: the scale jump is a statement or a picture (48 deals), no photo-bleeding kit on a quiet row, Osteria\'s #room second: ' + (room ? room.row + ' "' + room.how.slice(0, 60) + '..."' : 'none'));
+    {
+      const r = R23.tracewell;
+      const { out, p } = plan('r23-tracewell-close', [...argsOf(r.inputs), '--seed', r.seed], { rows: R23_ROWS.tracewell });
+      const line = out.split('\n').find((l) => l.startsWith('  close back ')) || '';
+      assert.ok(line && !floatsInClose(line) && !/small beside the button/.test(line), 'Tracewell r23: the close back line still floats the screen: ' + line);
+      assert.ok(!floatsInClose(p.big.callback.how));
+    }
+    // the gate: close-chip WARNs a chip beside the close's headline and passes the same close without it; every close part
+    // and kit close-cta section as delivered passes it
+    const { ev, size, open, port } = await browser();
+    await size(1440, 900);
+    const check = fs.readFileSync(path.join(assets, 'layout', 'layout-check.js'), 'utf8');
+    const closePage = (chip) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="assets/system.css"></head><body>
+<main><section class="section" id="a"><div class="wrap"><h2>One request, read top to bottom</h2><p>Five services, a queue and a database.</p></div></section>
+<section class="section" id="close"><div class="wrap grid"><div class="span-6"><h2>Your slowest request is next</h2><p>Run the install line and read its trace.</p><a class="btn btn--primary" href="#a">Install Tracewell</a></div>
+${chip ? '<div class="span-5 start-8" style="align-self:center"><div style="background:#fff;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.3);padding:16px;width:420px"><b>POST /checkout</b> 2.84 s<br>wait in orders 1.92 s</div></div>' : ''}</div></section></main></body></html>`;
+    await open('close-chip.html', closePage(true));
+    const withChip = (await ev(check + '\n;window.lyCheck()')).findings.filter((f) => f.rule === 'close-chip');
+    assert.equal(withChip.length, 1, 'a chip beside the close\'s headline is not WARNed: ' + JSON.stringify(withChip));
+    assert.equal(withChip[0].sev, 'WARN');
+    await open('close-plain.html', closePage(false));
+    assert.deepEqual((await ev(check + '\n;window.lyCheck()')).findings.filter((f) => f.rule === 'close-chip'), [], 'a plain close WARNed');
+    const parts = [...new Set(deck.filter((e) => e.part === 'close' && !e.starter).map((e) => e.file))];
+    const { S } = chrome;
+    for (const f of parts) {
+      await S('Page.navigate', { url: 'http://127.0.0.1:' + port + '/assets/' + f.replace(/^assets\//, '') });
+      for (let i = 0; i < 60; i++) { await sleep(100); if (await ev('document.readyState === "complete"').catch(() => false)) break; }
+      await sleep(600);
+      const w = (await ev(check + '\n;window.lyCheck()')).findings.filter((x) => x.rule === 'close-chip');
+      assert.deepEqual(w, [], f + ': the close as delivered floats a box beside its headline');
+    }
+    ok('item 3i: no chip in the close: the plan\'s close back lines (' + closes.length + ' plans and Tracewell r23) ask for none, close-chip WARNs a 420px card beside the headline and passes the plain close and all ' + parts.length + ' close parts');
   }
 } catch (e) { failed = e; }
 finally {

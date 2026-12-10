@@ -37,6 +37,7 @@ Reveals show how a page is built; nobody remembers them. Every page, a quiet one
 - **On the turn.** It stands on the row the plan names, the turn's row where it may: a content section with a section before it, never the first section after the hero on a page with three content sections or more, never the close. No pattern or other move is dealt to its row. Build it first, before the other sections after the hero.
 - **The signature moves big too.** When the page's signature (`data-signature`, SKILL.md) moves, what moves covers at least a third of the screen's area or height at 1440: a card that travels across the whole window, a picture that opens to the width. A 120px card moving inside a 1280px window is not seen.
 - **One.** A second set piece (a moment, on a lively or loud page) stands in another third of the page with a plain section between. Everything else on the page is the floor.
+- **The hero takes its entrance only.** Beside the held stage (or a dealt opening, which moves the hero's picture itself) the piece in the hero stands on its complete result: no tilt laid flat by the scroll, no turn or step with the scroll, no loop in its window. The product's states play in the held stage; the plan's big line says so and its demo line says still.
 - **Measured.** The gate's `motion-big` walks the page with motion on and FAILs a page with no stage held for a screen of scroll or more while at least 40% of the viewport changes inside it (on the pixels: a sticky picture a fifth of the screen wide does not count). The close look films it: `inspect.mjs` puts six frames across every held stage on `moments-1440.jpg`. Look at the strip before you call the page done.
 - **Still correct at rest.** Reduced motion, no script and a still show its finished composition, complete and in reading order.
 
@@ -153,7 +154,7 @@ Use `--m-ease: cubic-bezier(.4, 0, .2, 1)` for controls. Hover uses `--m-in` (13
 
 Give a visitor an action with a visible result. In a section marked `data-own`, a button can show a count of completed steps with `data-m-count` (its final value; the duration is `data-m-count-ms`) or draw a chart path with `data-m-draw`. Write the complete number and path in HTML. For a view the visitor drives with a control, name it: `data-m-progress="#wall-slider"` binds `--p` to a range or number input, a select, or a group of buttons with `data-m-value="0"` to `"1"`. With no script the view stays at `var(--p, 1)`, so draw that as the complete state.
 
-A loop belongs inside the product window or media frame it explains. A loop over five seconds has a pause button inside that frame's corner.
+A loop belongs inside the product window or media frame it explains, on a page with no held stage and no opening (the plan deals none beside them). A loop over five seconds has a pause button inside that frame's corner.
 
 ## Never
 

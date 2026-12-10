@@ -557,7 +557,7 @@
    "mistakes": [
     "a weak line: it is the only text on the screen",
     "a headline of two lines at 1440: the strip becomes a block",
-    "a lead or small print in the strip",
+    "small print in the strip, or a lead of more than one line (the strip holds the headline, the one-line lead under it, the button and one term)",
     "a box, a rule or a shadow round the strip",
     "words on the picture as well"
    ],

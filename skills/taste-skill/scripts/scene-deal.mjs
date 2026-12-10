@@ -63,7 +63,7 @@ export function glazesOf(brief = '') {
 
 /* o: page, brief, physical, software UI (ui), photoPage, photoRich (the page is carried by photographs of the goods),
       typeBrand, art, picture { id, family }, heroRow, turnRow, afterHero (the first row after the hero), architecture { id, holds },
-      returns (the picture idea's returns) */
+      returns (the picture idea's returns), held (a stage is held after the hero), opening (an opening moves the hero's picture) */
 export function dealBig(o = {}) {
   const page = String(o.page || ''), brief = String(o.brief || ''), pic = o.picture || {};
   let id, why;
@@ -88,7 +88,19 @@ export function dealBig(o = {}) {
   const ar = o.architecture || {};
   const back = (o.returns || []).length ? ' and comes back full bleed on ' + o.returns.join(' and ') : '';
   const glazes = id === 'thrown-piece' ? glazesOf(brief) : null, form = pic.shape || 'bowl';
-  let how = {
+  // one motion idea (clean-6c item 3; r23 Tracewell's plan dealt a hero tilt laid flat on scroll and a demo loop in the
+  // hero window beside its sticky-spine): where the page holds a stage after the hero (o.held: an architecture, a scene,
+  // a kit section or the builder's own held turn) or a dealt opening moves the hero's picture (o.opening), the piece in the
+  // hero takes its entrance only and moves in that stage
+  const still = inHero && !!(ar.holds || o.held || o.opening) && ['screen', 'product-turn', 'exploded-assembly'].includes(id);
+  const stage = o.opening && !ar.holds && !o.held ? 'the opening' : 'the held stage' + (ar.holds && ar.id ? ' (' + ar.id + ')' : '');
+  // (a dealt opening moves the hero's picture itself: the piece is still there but for that opening)
+  const rest = o.opening ? 'stands on its complete result in the hero, moved only by the opening (' + o.opening + ') and its entrance' : '';
+  let how = still ? {
+    'product-turn': (rest || 'stands whole and still in the hero (its entrance only)') + '; it turns in ' + stage + ', a new side each beat, while its qualities are named',
+    'exploded-assembly': (rest || 'stands whole and still in the hero (its entrance only)') + '; it comes apart and back together in ' + stage + ' while its parts are named',
+    screen: (rest || 'stands still in the hero on its complete result (its entrance only)') + '; it steps through its states in ' + stage + ' as the steps are named',
+  }[id] : {
     'thrown-piece': 'it opens on the finished ' + form + ' in the first glaze (a product shot), goes back to the wheel where the wet clay is pulled up, the glaze dip line climbs from the foot, then the glazes change (' + (glazes || []).map((g) => g.name).join(', ') + ') and the stage’s ground takes each glaze’s colour' + (ar.holds && !inHero ? ', as the pinned part of ' + ar.id : ''),
     'product-turn': 'turns with the scroll while its qualities pass beside it' + (ar.id === 'snap-chapters' ? ', a new side at each chapter' : ar.holds && !inHero ? ', as the pinned part of ' + ar.id : ''),
     'exploded-assembly': 'comes apart along its axis and back together with the scroll while its parts are named',
@@ -113,12 +125,15 @@ export function dealBig(o = {}) {
     // or the brand ground; centred's window under the headline only tilted back into depth on the dark ground, never a
     // flat window under a centred headline; short-rise (a tech page's one window hero) tilted or under the object as display
     // type; collage holds every one of them; fix-39 deal item 5)
-    const TT = o.heroId === 'live-demo' ? T.filter((t) => /edge to edge/.test(t[0])) : o.heroId === 'centred' ? T.filter((t) => /tilted/.test(t[0])) : o.heroId === 'short-rise' ? T.filter((t) => /tilted|display type/.test(t[0])) : T;
+    // (a still hero takes no tilt: the tilt is laid flat by the scroll, a second motion idea beside the held stage or the
+    // opening; centred and short-rise then set the product's object as display type over the screen, clean-6c item 3)
+    const TS = still ? T.filter((t) => !/tilted/.test(t[0])).map((t) => [t[0].replace('the screen rising under it to the fold', 'the screen standing under it to the fold'), t[1]]) : T;
+    const TT = o.heroId === 'live-demo' ? TS.filter((t) => /edge to edge/.test(t[0])) : o.heroId === 'centred' ? TS.filter((t) => still ? /display type/.test(t[0]) : /tilted/.test(t[0])) : o.heroId === 'short-rise' ? TS.filter((t) => /tilted|display type/.test(t[0])) : TS;
     const pickT = TT[Math.floor(rng((o.seed ?? 1) + ':screen-hero')() * TT.length)];
     how = how + '; in the hero: ' + pickT[0] + ', never a pale headline over a screenshot';
     heroGround = pickT[1];
   }
-  return { id, row, how, why, role: BIG_ROLE[id], inHero, ...(heroGround ? { heroGround } : {}), ...(glazes ?{ form, glazes, beats: ['finished ' + glazes[0].name, 'throw', 'dip', ...glazes.map((g) => 'glaze ' + g.name)] } : {}) };
+  return { id, row, how, why, role: BIG_ROLE[id], inHero, ...(still ? { still: true } : {}), ...(heroGround ? { heroGround } : {}), ...(glazes ?{ form, glazes, beats: ['finished ' + glazes[0].name, 'throw', 'dip', ...glazes.map((g) => 'glaze ' + g.name)] } : {}) };
 }
 
 const MAKE = {
@@ -318,7 +333,10 @@ export function backHalf(scenes = [], rows = [], big = {}, o = {}) {
   const glaze = big.glazes?.length ? big.glazes[big.glazes.length - 1].name : '';
   const change = (i) => {
     const f = fam(i);
-    if (/menu|dish|kitchen|food/i.test(f) || (/hours|week|menu/i.test(f) && /\b(?:menu|dish|pasta|kitchen)\b/i.test(brief))) return 'the menu fills as the week passes: the days stand in a row and each day’s dishes set in as the scroll reaches it, today’s held largest';
+    // (a second change only where the row's own kind can show it, clean-6c item 3: r23 Osteria's #room, the dining room
+    // with its hours, was dealt "the menu fills as the week passes" because the brief has a menu; the menu line goes to a
+    // row that is the menu or the dishes, the hours line to a row of hours)
+    if (/menu|dish|kitchen|food/i.test(f)) return 'the menu fills as the week passes: the days stand in a row and each day’s dishes set in as the scroll reaches it, today’s held largest';
     // (a price that follows a control only where the brief bills by a unit: clean-4 item 5, r22 Tracewell's "from 20
     // dollars a month" was dealt a slider of seats, events or projects, and Feld's commission a price for an architect)
     const unit = billingUnit(brief);
@@ -347,7 +365,10 @@ export function backHalf(scenes = [], rows = [], big = {}, o = {}) {
 // a library pattern stands only where a module belongs: on a practical row, and on a quiet row when its form is a
 // small spread (a statement, a quote, figures in a sentence, a list of prices or questions set as plain lines)
 export const QUIET_FORMS = /^(?:statement|editorial-statement|quote|testimonial|figures|faq|menu-offer|pricing|hours|logos|logo-row)$/;
-export const patternFits = (role, form) => role === 'practical' || (role === 'quiet' && QUIET_FORMS.test(String(form || '')));
+// (a kit section that lays its rows over a full-bleed photograph is no small spread: clean-6c item 3, r23 Osteria's #menu,
+// a quiet row, was dealt sec-menu-offer-folding-cards-over-photo. kit: its manifest entry, when the pattern is one)
+export const bleedsPhoto = (kit) => !!kit && Number(kit.needs?.photos ?? kit.needs?.pictures) > 0 && /\b(?:full[- ]bleed|edge to edge|bleeds?|full[- ]screen|whole screen|across the (?:whole )?screen)\b/i.test(String(kit.summary || '') + ' ' + String(kit.layout || ''));
+export const patternFits = (role, form, kit) => role === 'practical' || (role === 'quiet' && QUIET_FORMS.test(String(form || '')) && !bleedsPhoto(kit));
 
 // what the deal holds, for the tests and the plan's own check
 export function sceneFacts(scenes, big = {}) {
@@ -437,7 +458,7 @@ export function typeEventLines(ev = {}, o = {}) {
   // (clean-1 item 1: calm type, no giant display words; the owner on r20 wants clean pages, the pictures carry the scale)
   // (clean-refs 8: the calm sites set every section heading at one size, 1.5 to 3.5 times the body, and a statement
   // size above it a few times at most)
-  const out = ['one heading size for every section, quiet and practical ones too: the kit’s h2, 56px at 1440 (about 3.3 times the 17px body), two lines at most; at most one statement size above it (.h-statement, 3.5 to 5vw, ' + px(3.5) + ' to ' + px(5) + 'px at 1440) for one to three lines of the page; the hero headline up to 7vw (' + px(7) + 'px) at the size its hero size line allows. No display moments: no word or figure set at page width'];
+  const out = ['one heading size for every section, quiet and practical ones too: the kit’s h2, 56px at 1440 (about 3.3 times the 17px body), two lines at most; at most one statement size above it (.h-statement, 3.5 to 5vw, ' + px(3.5) + ' to ' + px(5) + 'px at 1440) for one to three lines of the page; the hero headline up to 7vw (' + px(7) + 'px) at the size its hero size line allows. No display moments: no word or figure set at page width (the scale line’s one jump is a statement at the statement size or a picture)'];
   return out;
 }
 

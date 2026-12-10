@@ -80,6 +80,7 @@ import './lib/help.mjs';   // first: --help prints the comment at the top and ex
 import fs from 'node:fs';
 import { dealRhythm } from './page-rhythm.mjs';
 import { briefCommand, partsDeck, partFits, dealPart, closeHasPicture, placeCount, placesFit } from './lib/parts.mjs';
+import { closeCallback } from './lib/close-callback.mjs';
 import { mascotRequest } from './heading-copy.mjs';
 import { suppliedStreet } from './place-address.mjs';
 import path from 'node:path';
@@ -1835,7 +1836,9 @@ if (cmd === 'deal') {
   // (as the brief gave them: the product deal above leaves stand-in photographs out of the section deal)
   const pictureCount = Math.max(0, ...String(opt('has', '') || '').split(',').map(a => a.trim()).map(a => +(/^(?:pictures|photos):(\d+)$/.exec(a) || [])[1] || 0));
   const bigPiece = sd.dealBig({ page, seed, heroId: hero.id, brandOk: (() => { try { return !!palette.accent && color.chroma(palette.accent) >= 0.1 && color.lab(palette.accent)[0] < 0.75; } catch { return false; } })(), brief: briefWords, physical, photoPage: photoOnPage, photoRich: photoOnPage && (photosSupplied(briefWords) || handmadePhotos), typeBrand: pi.typeBrand(briefWords), art: assets.has('art'),
-    picture: pictureDeal.pick, heroRow: sdRows[0]?.id || 'hero', turnRow: turn.row && turn.row !== sdRows[0]?.id ? turn.row : '', afterHero: sdRows[1]?.id || '', architecture: { id: architecture.pick.id, holds: !!architecture.held }, returns: pictureDeal.returns });
+    picture: pictureDeal.pick, heroRow: sdRows[0]?.id || 'hero', turnRow: turn.row && turn.row !== sdRows[0]?.id ? turn.row : '', afterHero: sdRows[1]?.id || '', architecture: { id: architecture.pick.id, holds: !!architecture.held }, returns: pictureDeal.returns,
+    // (one motion idea, clean-6c item 3: a stage held after the hero, or the opening, and the hero's piece takes its entrance only)
+    held: !!big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) && String(big.row || '').split(/\s/)[0] !== String(sdRows[0]?.id || 'hero').split(/\s/)[0], opening: opening?.id || '' });
   // (clean-1 item 1: no second "also" 3D piece beside the big piece; the terrain relief on a place brief is gone, so no
   // route scene is dealt for it)
   const routeAt = -1;
@@ -1853,6 +1856,11 @@ if (cmd === 'deal') {
   // ("four glazes", "three rooms"), else a held architecture's three or four states
   const stageBeats = bigPiece.glazes?.length || (() => { const m = /\b(two|three|four|five|six|[2-6])\s+(?:glazes|colou?rs|rooms|courses|steps|dishes|seasons|chapters|routes|walls|models|parts|stages)\b/i.exec(briefWords); return m ? ({ two: 2, three: 3, four: 4, five: 5, six: 6 }[m[1].toLowerCase()] || +m[1]) : 0; })() || (architecture.held ? 4 : 0);
   const storyBack = sd.backHalf(scenes, sdRows, bigPiece, { page, brief: briefWords });
+  // the close is words and the one action, or one picture in the grid: never a small chip or card floating beside its
+  // headline (clean-6c item 3; r23 Tracewell's close back line asked for "the screen's last state, small beside the
+  // button", and the close put a trace chip beside its headline). A close with a picture slot takes the callback as that
+  // one picture; a close without one says it in words (lib/close-callback.mjs)
+  if (storyBack.callback) storyBack.callback = closeCallback(storyBack.callback, { big: bigPiece.id, picture: !!close && close !== 'close-form' && !closeTaken && closeHasPicture(close, PART_DECK) });
   // library patterns stand only where a module belongs (fix-36 item 1; r17 Fieldnote, Kalkwand, Osteria: a pattern on a
   // bleed, display or split row brought the small h2 in .wrap over boxed content back into the scene): on the practical
   // rows, and on a quiet row when the pattern is a small spread (scene-deal.mjs patternFits). Every other row is built
@@ -1863,7 +1871,7 @@ if (cmd === 'deal') {
   if (library?.sections) {
     library.sections = library.sections.filter(s => {
       const role = sceneRole[s.row];
-      if (!role || sd.patternFits(role, s.form) || (big?.kind === 'kit' && big.row === s.row)) return true;
+      if (!role || sd.patternFits(role, s.form, s.kit ? kitSections.find(m => m.id === s.id) : null) || (big?.kind === 'kit' && big.row === s.row)) return true;
       sceneBuilt.push({ row: s.row, role, id: s.id }); return false;
     });
     const bare = contentRows.filter(r => sceneRole[r.id] === 'practical' && !library.sections.some(s => s.row === r.id) && !(signatureRow && r.id.split(/\s/)[0] === signatureRow) && r.id !== big?.row);
@@ -1882,6 +1890,10 @@ if (cmd === 'deal') {
   // back half's "smaller held beat" would be a second pin beside it, so the page keeps one motion idea and that row stays
   // a plain scene (a practical scene that transforms is kept: it changes with the visitor's choice, not a second pin)
   if (heldStage && /^a smaller held beat/.test(storyBack.second?.how || '')) delete storyBack.second;
+  // one motion idea (clean-6c item 3; r23 Tracewell: a demo loop in the hero window and a hero tilt on top of the
+  // sticky-spine): beside a held stage or a dealt opening no product window loops by itself; the window shows its
+  // complete result and the held stage steps through its states (the demo line says still)
+  if ((heldStage || opening) && demo) { demo = null; parts = parts.filter(p => p.id !== 'demo-loop'); }
   // the moves land where their object changes (fix-39 deal item 3; r19: Tracewell's scrub on #install and colour turn on
   // #pricing, Osteria's parallax on #visit were never built, the line let them go): a scrub, a pin, a scale, a parallax or
   // a counter on the scene that changes (the signature, the big piece's or the architecture's held row, the back half's
@@ -1957,7 +1969,7 @@ if (cmd === 'deal') {
     hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroScale, ...(heroAlign ? { heroAlign } : {}), heroPeek: peek, heroBook: book, ...(book && bookPlace ? { bookPlace } : {}), entrance: entrance.id, motionDeal: keep ? keep.motionDeal : MOTION_DEAL, ...(headingReveal ? { headingReveal } : {}), ...(curve ? { curve } : {}), ...(hover ? { hover } : {}), reveals, nav: layout.nav, footer: layout.footer,
     close, buttons: layout.buttons, mark: layout.mark, grounds: layout.grounds, density: layout.density,
     align: gradient?.slot === 'close' && layout.align !== 'left' ? 'centred heads on proof, left on the closing band' : layout.align, pictures: layout.pictures, compositions: comps, own: sections < 6 ? 1 : 2,
-    ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides, thirds: motion.thirds || {}, big: { id: bigPiece.id, row: bigPiece.row, how: bigPiece.how, role: bigPiece.role, beat: bigPiece.row === turn.row ? turn.beat : big?.beat || turn.beat || null, ...(bigPiece.glazes ? { form: bigPiece.form, glazes: bigPiece.glazes, beats: bigPiece.beats } : {}), ...(bigPiece.also ? { also: bigPiece.also } : {}), ...storyBack },
+    ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides, thirds: motion.thirds || {}, big: { id: bigPiece.id, row: bigPiece.row, how: bigPiece.how, role: bigPiece.role, beat: bigPiece.row === turn.row ? turn.beat : big?.beat || turn.beat || null, ...(bigPiece.still ? { still: true } : {}), ...(bigPiece.glazes ? { form: bigPiece.form, glazes: bigPiece.glazes, beats: bigPiece.beats } : {}), ...(bigPiece.also ? { also: bigPiece.also } : {}), ...storyBack },
     parts, gradient, demo, tools, seed, scene: motion.scene, effect, story: story.id, turn, ...(briefWords ? { brief: briefWords } : {}),
     pairs: { hero: heroPair, views: viewPairs, ...(sectionPairs ? { sections: sectionPairs } : {}) },
     patterns: library,

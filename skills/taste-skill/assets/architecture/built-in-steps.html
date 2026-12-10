@@ -40,11 +40,11 @@
     </div>
   </section>
 
-  <!-- THE BUILD: the stage is ONE drawing of the product. Each part carries class="ar-part" style="--i:<step>": it
+  <!-- THE BUILD: one heading, the first step's h2; the later steps carry h3 lines. The stage is ONE drawing of the product. Each part carries class="ar-part" style="--i:<step>": it
        moves into place while the page scrolls from the step before to its own, and stays. data-from="left|right|place"
        sets where it comes from (default: from above). class="ar-only" data-at="<step>" marks what shows at one step
        only. The blocks below stand in for the client's product: redraw it, keep the mechanism. -->
-  <section class="ar-build" id="made" data-own="built-in-steps" data-ar-track data-ar-steps>
+  <section class="ar-build" id="made" data-own="built-in-steps" data-ar-track data-ar-steps aria-labelledby="made-h">
     <div class="wrap">
       <div class="ar-stage">
         <!-- slot:drawing -->
@@ -57,10 +57,10 @@
         <!-- /slot:drawing -->
       </div>
       <div class="ar-spine__steps">
-        <article class="ar-step" data-ar-step="0"><h2>[What it starts from]</h2><p>[The material or the base, with a fact.]</p></article>
-        <article class="ar-step" data-ar-step="1"><h2>[The first part added]</h2><p>[What it does, with a fact.]</p></article>
-        <article class="ar-step" data-ar-step="2"><h2>[The second part added]</h2><p>[What it does, with a fact.]</p></article>
-        <article class="ar-step" data-ar-step="3"><h2>[The finished thing]</h2><p>[What the visitor gets, with the price or the result.]</p><p><a class="btn btn--secondary" href="#close">[A next step]</a></p></article>
+        <article class="ar-step" data-ar-step="0"><h2 id="made-h">[What it starts from]</h2><p>[The material or the base, with a fact.]</p></article>
+        <article class="ar-step" data-ar-step="1"><h3>[The first part added]</h3><p>[What it does, with a fact.]</p></article>
+        <article class="ar-step" data-ar-step="2"><h3>[The second part added]</h3><p>[What it does, with a fact.]</p></article>
+        <article class="ar-step" data-ar-step="3"><h3>[The finished thing]</h3><p>[What the visitor gets, with the price or the result.]</p><p><a class="btn btn--secondary" href="#close">[A next step]</a></p></article>
       </div>
     </div>
   </section>

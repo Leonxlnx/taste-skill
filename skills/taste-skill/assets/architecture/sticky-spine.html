@@ -40,7 +40,9 @@
     </div>
   </section>
 
-  <!-- THE SPINE: three or four sections of the story, each a step, about a screen each. The stage holds the thread once, and it must
+  <!-- THE SPINE: three or four sections of the story, each a step, about a screen each. One heading: the first step carries
+       the section's h2 (the thread, in a few words), every later step an h3 line at the kit's h3 size or larger, its body
+       line under it (architecture.md, A skeleton shows the architecture only). The stage holds the thread once, and it must
        change more than a highlight from step to step. Three means, use at least two of them:
        1 the camera: the drawing sits in .ar-cam and each step's data-ar-view="<x> <y> <zoom>" takes the visitor into
          the part it speaks of (the point, in percent of the drawing, that comes to the middle; 1 is the whole);
@@ -49,7 +51,7 @@
        3 parts: class="ar-part" style="--i:<step>" comes in at its step and stays; class="ar-only" data-at="<step>"
          shows at that step only. Draw the detail the close view needs: what is a dot from far is a label up close.
        data-side="left" puts the stage on the left. -->
-  <section class="ar-spine" id="story" data-own="sticky-spine" data-ar-track data-ar-steps>
+  <section class="ar-spine" id="story" data-own="sticky-spine" data-ar-track data-ar-steps aria-labelledby="story-h">
     <div class="wrap">
       <div class="ar-stage">
         <div class="ar-stage__frame">
@@ -58,10 +60,10 @@
         </div>
       </div>
       <div class="ar-spine__steps">
-        <article class="ar-step" data-ar-step="0" data-ar-view="50 50 1" id="[beat id]"><h2>[Beat one, a heading that says what happens]</h2><p>[One or two sentences with a fact.]</p></article>
-        <article class="ar-step" data-ar-step="1" data-ar-view="35 40 1.8" id="[beat id]"><h2>[Beat two, joined to the one before by so, but or then]</h2><p>[One or two sentences with a fact.]</p></article>
-        <article class="ar-step" data-ar-step="2" data-ar-view="70 55 3" id="[beat id]"><h2>[Beat three]</h2><p>[One or two sentences with a fact.]</p></article>
-        <article class="ar-step" data-ar-step="3" id="[beat id]"><h2>[Beat four, the outcome]</h2><p>[One or two sentences with a fact.]</p><p><a class="btn btn--secondary" href="#close">[A next step]</a></p></article>
+        <article class="ar-step" data-ar-step="0" data-ar-view="50 50 1" id="[beat id]"><h2 id="story-h">[The thread, a heading that says what happens first]</h2><p>[One or two sentences with a fact.]</p></article>
+        <article class="ar-step" data-ar-step="1" data-ar-view="35 40 1.8" id="[beat id]"><h3>[Beat two, joined to the one before by so, but or then]</h3><p>[One or two sentences with a fact.]</p></article>
+        <article class="ar-step" data-ar-step="2" data-ar-view="70 55 3" id="[beat id]"><h3>[Beat three]</h3><p>[One or two sentences with a fact.]</p></article>
+        <article class="ar-step" data-ar-step="3" id="[beat id]"><h3>[Beat four, the outcome]</h3><p>[One or two sentences with a fact.]</p><p><a class="btn btn--secondary" href="#close">[A next step]</a></p></article>
       </div>
     </div>
   </section>
