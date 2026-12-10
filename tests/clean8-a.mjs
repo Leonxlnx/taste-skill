@@ -173,8 +173,9 @@ try {
     assert.notEqual(inv.toLowerCase(), '#7d0c14');
     ok('item 1: the r24 inputs: Tracewell ' + tw.p.colour.id + ' (' + tw.p.scenes.map((s) => s.ground).join(' ') + '; was colour blocks, #pricing and #close in #ff6742), Feld ' + fe.p.colour.id + ' on ' + inv + ' (was #7d0c14 under three sections)');
 
-    // the colour idea on a muted palette: one scene on a calm page, two on a loud one
-    const scenes = ['hero', 'a', 'b', 'c', 'd', 'e'].map((id, i) => ({ id: '#' + id, role: ['screen', 'quiet', 'screen', 'split', 'practical', 'quiet'][i] }));
+    // the colour idea on a muted palette: one scene on a calm page, two on a loud one (the page ends on a split: clean-9c
+    // item 1 lays a calm page's one block only on a last scene its content fills, never a quiet close or a form)
+    const scenes = ['hero', 'a', 'b', 'c', 'd', 'e'].map((id, i) => ({ id: '#' + id, role: ['screen', 'quiet', 'screen', 'split', 'practical', 'split'][i] }));
     const moss = { bg: '#f5f2ee', accent: '#4f6238', tags: [] };
     for (const [temper, n] of [['quiet', 1], ['lively', 1], ['loud', 2]]) {
       let seen = 0;

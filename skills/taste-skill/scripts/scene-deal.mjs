@@ -617,10 +617,11 @@ function ideaGrounds(scenes, big, o) {
    dead lower half"): one scene of about 1.2 screens at most, near the page's end, as the clean refs set their second
    ground (TE's black finale, Casa Momo's cream end); a hero on the brand ground is the block itself. Only a scene whose
    content fills its block (clean-9c item 1; r25 Osteria f12-13: the booking form on a flat olive slab, "half a screen of
-   dead green"): a split (a picture beside the words) or an object scene, never a form, prices or a lone line (a practical,
-   quiet or display scene), a bleed or the held stage: the last scene when it is one, else the latest one in the back half.
-   A dealt close part made for the brand ground (o.closeBrand) is the block on the last scene. -1: no place for one (the
-   deal takes another colour idea). o: held, heroBrand, closeBrand */
+   dead green"): the last scene when it is a split (a picture beside the words) or an object scene, never a form, prices
+   or a lone line (a practical, quiet or display scene), a bleed or the held stage; a block between two sections of the
+   page ground is a flip (clean-6a item 5), so it is the end or none. A dealt close part made for the brand ground
+   (o.closeBrand) is the block on the last scene. -1: no place for one (the deal takes another colour idea). o: held,
+   heroBrand, closeBrand */
 export const BLOCK_FILLS = new Set(['split', 'object']);
 export function calmBlockAt(scenes = [], o = {}) {
   if (o.heroBrand) return 0;
@@ -628,8 +629,7 @@ export function calmBlockAt(scenes = [], o = {}) {
   if (n < 2 || !last) return -1;
   const fits = (s) => !!s && BLOCK_FILLS.has(s.role) && !(o.held && s.id === o.held);
   if (o.closeBrand && last.role !== 'bleed' && !(o.held && last.id === o.held)) return n - 1;
-  for (let i = n - 1; i >= Math.max(1, Math.ceil(n / 2)); i--) if (fits(scenes[i])) return i;
-  return -1;
+  return fits(last) ? n - 1 : -1;
 }
 const IDEA_NAME = { 'colour-blocks': 'colour blocks', 'dark-stage': 'dark stage', 'day-passes': 'day passes', 'one-field': 'one field', 'ink-and-paper': 'ink and paper', 'glaze-grounds': 'glaze grounds' };
 export function colourLines(idea, scenes = [], o = {}) {

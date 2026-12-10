@@ -5,17 +5,20 @@
 //   screens  form-slab (FAIL; r25 Osteria f12-13: the booking form on a flat olive slab, "dim fields, tiny button, half a
 //            screen of dead green"): a form of two fields or more standing on a coloured ground (OKLCH chroma .06 or
 //            more) that is not the page's own; a booking or close form stands on the page ground.
-//            block-empty (FAIL): a section, or a box in it 40% of the screen wide and 60% of it tall, on a coloured
-//            ground that is not the page's own, whose words, fields and pictures fill under 60% of it (its height by
-//            the page's text column): a coloured block only where its content fills it, a third of it empty at most.
+//            block-empty (FAIL): a section after the hero, or a box in it 40% of the screen wide and 60% of it tall, on a
+//            coloured ground that is not the page's own, whose words, fields and pictures fill under 45% of it by the box
+//            they span (its width read in the page's text column): a coloured block only where its content fills it (a
+//            third of it empty at most as built; the box its content spans is a generous measure, so the gate FAILs past
+//            more than half; r25 Osteria's #book 60% empty, r24 Tracewell's rust close 84%, Feld's crimson 66% and 82%).
 //            field-contrast (FAIL): on a ground other than the page's own (a slab, a panel, a dark run), a form field
 //            or its submit button whose edge (its fill or its border) reads under 2:1 on that ground, or whose words or
 //            label read under 4.5:1 on its fill (the kit's --field-line holds 2:1 on any ground).
 // --no-screens skips the block.
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 
-// the numbers (calibrated on the round 25 pages: Osteria's #book is 59% empty)
-export const SCREENS = { coloured: 0.06, pageDist: 0.03, emptyMax: 0.4, fieldEdge: 2, text: 4.5, boxW: 0.4, boxH: 0.6 };
+// the numbers (calibrated on the round 25 pages: Osteria's #book is 60% empty by its content's box, r24 Tracewell's close
+// 84%, Feld's crimson 66% and 82%; the kit's close parts made for the brand ground 52% and 55%)
+export const SCREENS = { coloured: 0.06, pageDist: 0.03, emptyMax: 0.55, fieldEdge: 2, text: 4.5, boxW: 0.4, boxH: 0.6 };
 
 // ---------------------------------------------------------------- shared in-page helpers (copied into each probe: a
 // probe is serialised with toString, so nothing from module scope reaches the page)
@@ -167,7 +170,7 @@ export function formGroundFindings(X, N = SCREENS) {
     if (b.held || b.covered >= 0.7 || !colouredGround(b.ground, X.page, N) || seen.has(b.sel)) continue;
     seen.add(b.sel);
     if (1 - b.fill > N.emptyMax) F.push({ check: 'block-empty', sev: 'FAIL', id: 0, sel: b.sel, text: '', fix: fix('block-empty'),
-      msg: `${b.sel} paints a block of ${hex(b.ground)} ${b.w} x ${b.h}px (${b.screens} screens) and its words, fields and pictures fill ${Math.round(b.fill * 100)}% of it (${Math.round(b.across * 100)}% of its width in the page's text column, ${Math.round(b.down * 100)}% of its height): ${Math.round((1 - b.fill) * 100)}% dead field; a coloured block only where its content fills it, a third of it empty at most` });
+      msg: `${b.sel} paints a block of ${hex(b.ground)} ${b.w} x ${b.h}px (${b.screens} screens) and its words, fields and pictures fill ${Math.round(b.fill * 100)}% of it (${Math.round(b.across * 100)}% of its width in the page's text column, ${Math.round(b.down * 100)}% of its height): ${Math.round((1 - b.fill) * 100)}% dead field; a coloured block only where its content fills it (a third of it empty at most; the gate FAILs past ${Math.round(N.emptyMax * 100)}%)` });
   }
   // (a field on the page's own ground is the kit's look, a light fill or a hairline; on any other ground, a slab, a panel,
   // a dark run, its edge and words hold as the kit's do: --field-line in system.css)
@@ -191,7 +194,7 @@ export const screenMod = {
   id: 'screens', phase: 'pass', quick: true,
   checks: [
     { id: 'form-slab', sev: 'FAIL', what: 'a form of two fields or more standing on a coloured ground (OKLCH chroma .06 or more) that is not the page\'s own; a booking or close form stands on the page ground' },
-    { id: 'block-empty', sev: 'FAIL', what: 'a section after the hero (or a box in it 40% of the screen wide and 60% tall) on a coloured ground that is not the page\'s own, its words, fields and pictures filling under 60% of it (its width in the page\'s text column)' },
+    { id: 'block-empty', sev: 'FAIL', what: 'a section after the hero (or a box in it 40% of the screen wide and 60% tall) on a coloured ground that is not the page’s own, its words, fields and pictures filling under 45% of it by the box they span (its width in the page’s text column)' },
     { id: 'field-contrast', sev: 'FAIL', what: 'on a ground other than the page’s own, a form field or its submit button whose edge reads under 2:1 on that ground, or its words or label under 4.5:1 on its fill' },
   ],
   fixes: {
@@ -201,7 +204,7 @@ export const screenMod = {
   },
   summary: [
     '  screens    form-slab (a form on a coloured ground that is not the page\'s), block-empty (a coloured block whose content',
-    '             fills under 60% of it), field-contrast (a field or its button under 2:1 off the page ground), each FAIL',
+    '             fills under 45% of it), field-contrast (a field or its button under 2:1 off the page ground), each FAIL',
   ].join('\n'),
   flags: [],
   when: (ctx) => ctx.first && ctx.width >= 1200,

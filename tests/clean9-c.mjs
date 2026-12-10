@@ -2,7 +2,7 @@
 // clean9-c (clean-9 Part C, 10 Dec, from round 25): the finish. Each item's fault on a fixture (and on the r25 page, read
 // from E:\tasteskill-test-255 when it is there) FAILs or WARNs, the fixed case passes.
 //   item 1  a form never stands on a coloured slab: form-slab FAILs a booking form on the brand colour, block-empty a
-//           coloured block whose content fills under 60% of it, field-contrast a field whose edge reads under 2:1 off
+//           coloured block whose content's box fills under 45% of it, field-contrast a field whose edge reads under 2:1 off
 //           the page ground (r25 Osteria f12-13: the olive slab, its fields at 1.7:1, 60% dead field); the same form on
 //           the page ground and a coloured block filled by a picture beside the words pass, as does the kit's field
 //           (--field-line) on a dark panel; the deal puts a calm page's one block on a scene its content fills (a split
@@ -132,10 +132,11 @@ try {
     // the deal: a calm page's one block on a scene its content fills; a loud page's pair off the practical scenes
     const sd = await import(pathToFileURL(path.join(skill, 'scripts', 'scene-deal.mjs')).href);
     const S = (roles) => roles.map((role, i) => ({ id: '#s' + i, role }));
-    assert.equal(sd.calmBlockAt(S(['bleed', 'split', 'quiet', 'split', 'bleed', 'practical'])), 3, 'Osteria\'s shape: the block on the last split before the form close, never the form');
-    assert.equal(sd.calmBlockAt(S(['bleed', 'quiet', 'display', 'quiet', 'practical'])), -1, 'no scene that a block fills: no colour blocks');
+    assert.equal(sd.calmBlockAt(S(['bleed', 'split', 'quiet', 'split', 'bleed', 'practical'])), -1, "Osteria's shape: never the form close, and no block between two of the page ground: no colour blocks");
+    assert.equal(sd.calmBlockAt(S(['bleed', 'quiet', 'display', 'split', 'quiet'])), -1, 'a quiet close, a lone line: no colour blocks');
     assert.equal(sd.calmBlockAt(S(['bleed', 'split', 'quiet', 'object'])), 3, 'an object scene at the end takes it');
-    assert.equal(sd.calmBlockAt(S(['bleed', 'split', 'quiet', 'split', 'object']), { held: '#s4' }), 3, 'never the held stage');
+    assert.equal(sd.calmBlockAt(S(['bleed', 'split', 'quiet', 'split'])), 3, 'a split at the end takes it');
+    assert.equal(sd.calmBlockAt(S(['bleed', 'split', 'quiet', 'split', 'object']), { held: '#s4' }), -1, 'never the held stage');
     assert.equal(sd.calmBlockAt(S(['bleed', 'split', 'quiet', 'practical']), { closeBrand: true }), 3, 'a close part made for the brand ground is the block');
     const FAM = ['feature', 'pricing', 'photo-gallery', 'editorial-statement', 'split', 'faq', 'testimonial', 'steps', 'story'];
     let calmN = 0, loudN = 0;
@@ -147,12 +148,12 @@ try {
       for (const calm of [true, false]) {
         const g = sd.sceneGrounds(scenes, big, { idea: 'colour-blocks', dark: false, calm });
         scenes.forEach((x, i) => { if (g[i] === '--p-accent') assert.notEqual(x.role, 'practical', (calm ? 'calm' : 'loud') + ': the brand colour under the practical ' + x.id + ': ' + scenes.map((y, j) => y.role + ' ' + g[j]).join(' · ')); });
-        if (calm) { const at = g.indexOf('--p-accent'); if (at > 0) { assert.ok(sd.BLOCK_FILLS.has(scenes[at].role), 'calm: the block on a ' + scenes[at].role); calmN++; } }
+        if (calm) { const at = g.indexOf('--p-accent'); if (at > 0) { assert.ok(sd.BLOCK_FILLS.has(scenes[at].role) && at === scenes.length - 1, 'calm: the block on a ' + scenes[at].role + ' at ' + at); calmN++; } }
         else if (g.includes('--p-accent')) loudN++;
       }
     }
-    assert.ok(calmN > 0 && loudN > 0, 'blocks dealt: calm ' + calmN + ', loud ' + loudN);
-    ok('item 1: the deal: a calm page\'s block on a split or an object scene (' + calmN + ' of 40 row sets), never a form, prices or a lone line; a loud page\'s pair never on a practical scene (' + loudN + ')');
+    assert.ok(loudN > 0, 'blocks dealt: calm ' + calmN + ', loud ' + loudN);
+    ok('item 1: the deal: a calm page’s block only on a split or an object scene at its end (' + calmN + ' of 40 form-closed row sets: none), never a form, prices or a lone line; a loud page’s pair never on a practical scene (' + loudN + ')');
   }
   // ---------------------------------------------------------------- item 2: on a dark page the held stage's ground holds
   if (want(2)) {
