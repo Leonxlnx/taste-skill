@@ -21,7 +21,7 @@
           --p-inv-bg: #1d1b19; --p-inv-surface: #2a2724; --p-inv-ink: #f3f1ec; --p-inv-muted: #b8b2a9; --p-inv-accent: #f3f1ec; --p-inv-accent-ink: #1d1b19; --p-inv-action: #f3f1ec; --p-inv-action-ink: #1d1b19;
           --font-display: "Instrument Sans", system-ui, sans-serif; --font-text: "Instrument Sans", system-ui, sans-serif; --display-weight: 400; --display-tracking: -0.02em; }
   /* the hero's line stays clear of the lamp's arm */
-  .hb-flank__name .hero__lead { max-width: 22ch; }
+  :root:root .hero--object-flank .hb-flank__name .hero__lead { max-width: 17ch; }
   /* the lamp's room: lit, a warm paper; dark, a brown near black */
   .mv-level { --mv-on: #f0e6d3; --mv-off: #2a1d14; }
 </style>
@@ -67,6 +67,7 @@
           <figure class="mv-level__room" role="img" aria-label="The Brask lamp in its room, the light at the level the readout names">
             <div class="mv-level__obj">
               <img src="../../layout/img/render-desk-lamp-orange.webp" srcset="../../layout/img/render-desk-lamp-orange-733.webp 733w, ../../layout/img/render-desk-lamp-orange.webp 1466w" sizes="(max-width: 767px) 90vw, 46vw" width="1466" height="1259" alt="The Brask lamp in ember orange on its oak base" loading="lazy">
+              <span class="mv-level__light" aria-hidden="true"></span><span class="mv-level__rim" aria-hidden="true"></span>
             </div>
           </figure>
           <p class="mv__read mv-level__read" data-readout><b class="mv__big" data-mv-out="word">Low</b><span class="mv__big"><span data-mv-out="level" data-final="15">15</span><span class="mv__unit"> %</span></span></p>

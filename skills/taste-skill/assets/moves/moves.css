@@ -75,25 +75,41 @@ html:not(.ar-on) .mv__pic > [data-mv-pic]:not(.is-on) { display: none; }
 .ar-on .mv__beat:not(.is-on, :focus-within) .mv__card { opacity: 0; }
 
 /* =====================================================================================================
-   1  level-stage (dial): one object held at about half the width; the scroll sets the level the product sets, and the
-      ground of its room, the light on its desk and the object follow it between the dealt states; the readout names
-      the level in the beat's word and in percent. --mv-v is the level, 0 to 1. No glow: the light is the room's.
+   1  level-stage (dial): one object held at about half the width; the scroll sets the level the product sets, and its
+      light follows it between the dealt states: the light inside the shade, the beam and the pool it throws on the
+      desk grow and fade with the level, the room around it a little with them; the readout names the level in the
+      beat's word and in percent. --mv-v is the level, 0 to 1.
    ===================================================================================================== */
-.mv-level { --mv-on: color-mix(in oklab, var(--bg) 70%, #f3e6cf); --mv-off: #2a1d14; }
-/* the room: its ground mixes from the lit state (--mv-on) to the dark one (--mv-off) with the level, in OKLCh so a warm
-   pair passes a taupe, never a grey (keep both ends of one hue); the desk under the object (its lower fifth) keeps a
-   little more of the light as the room goes dark */
-.mv-level__room { --mv-room: color-mix(in oklch, var(--mv-on) calc(var(--mv-v, 1) * 100%), var(--mv-off));
+.mv-level { --mv-on: color-mix(in oklab, var(--bg) 70%, #f3e6cf); --mv-off: #2a1d14; --mv-lit: rgb(255 248 236); }
+/* the room: an evening room whose ground moves softly with the level, from a lamp-lit taupe (--mv-on mixed into
+   --mv-off, at most 55%) to the dark one; mixed in OKLCh so a warm pair passes a taupe, never a grey (one hue) */
+.mv-level__room { --mv-room: color-mix(in oklch, var(--mv-on) calc(var(--mv-v, 1) * 55%), var(--mv-off));
   position: relative; margin: 0; overflow: clip; aspect-ratio: 5 / 4; container-type: size; display: grid; place-items: center; border-radius: var(--r-photo, var(--picture-radius, 0px));
-  background: linear-gradient(to bottom, var(--mv-room) 62%, color-mix(in oklch, var(--mv-room), var(--mv-on) calc((1 - var(--mv-v, 1)) * 16%)) 100%); }
+  background: var(--mv-room); }
 /* the object in its own box at its picture's ratio (--mv-obj-ratio, width / height) */
 .mv-level__obj { position: relative; width: min(84%, 84cqh * var(--mv-obj-ratio, 1)); aspect-ratio: var(--mv-obj-ratio, 1); }
 .mv-level__obj > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-/* a cut-out object is lit by the room: darker as it goes dark, never black (a level's own photograph keeps its pixels) */
-.mv-level__obj > img:not([data-mv-state]) { filter: brightness(calc(.62 + var(--mv-v, 1) * .38)); }
-/* the level's own photographs (the client's product at full, half and low): each crosses with its neighbours by the
-   beat, style="--i:<beat>" */
+/* a cut-out object is lit by its own lamp and the room: darker as both go down, never black (a level's own
+   photograph, [data-mv-state], keeps its pixels) */
+.mv-level__obj > img:not([data-mv-state]) { filter: brightness(calc(.7 + var(--mv-v, 1) * .3)); }
+/* the level's own photographs (the client's lamp lit at full, half and low, one frame): each crosses with its
+   neighbours by the beat, style="--i:<beat>"; with them the drawn light below is left out */
 .mv-level__obj > img[data-mv-state] { opacity: clamp(0, 1 - max(var(--mv-x, 0) - var(--i, 0), var(--i, 0) - var(--mv-x, 0)), 1); }
+/* the light, laid on a cut-out where its picture says (in percent of the object's box): --mv-rim-x, -y, -w the
+   opening of the shade, --mv-desk-y where its light lands. The beam and the pool are the lamp's own warm white, added
+   to what lies under them (screen), as bright and as wide as the level; the inside of the shade dims with it (a
+   multiply), so at low it is a small warm light, not a white disc. No coloured glow: the light is white, the room
+   gives it its colour */
+.mv-level__light { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; filter: blur(10px);   /* soft edges: light, never a drawn cone */
+  --x: var(--mv-rim-x, 81%); --y: var(--mv-rim-y, 44.6%); --w: var(--mv-rim-w, 30.6%); --d: var(--mv-desk-y, 88%); }
+.mv-level__light::before { content: ""; position: absolute; left: calc(var(--x) - var(--w) * (.62 + var(--mv-v, 1) * .5)); width: calc(var(--w) * (1.24 + var(--mv-v, 1))); top: var(--y); height: calc(var(--d) - var(--y));
+  clip-path: polygon(calc(50% - 50% / (1.24 + var(--mv-v, 1))) 0, calc(50% + 50% / (1.24 + var(--mv-v, 1))) 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom, rgb(from var(--mv-lit) r g b / calc(var(--mv-v, 1) * .42)), rgb(from var(--mv-lit) r g b / calc(var(--mv-v, 1) * .1))); }
+.mv-level__light::after { content: ""; position: absolute; left: var(--x); top: var(--d); width: calc(var(--w) * (1.1 + var(--mv-v, 1) * 1.4)); aspect-ratio: 4 / 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(from var(--mv-lit) r g b / calc(.12 + var(--mv-v, 1) * .7)), rgb(from var(--mv-lit) r g b / 0)); }
+.mv-level__rim { position: absolute; left: var(--mv-rim-x, 81%); top: var(--mv-rim-y, 44.6%); width: var(--mv-rim-w, 30.6%); height: var(--mv-rim-h, 6.8%); translate: -50% -50%; border-radius: 50%;
+  background: #6b4a2c; mix-blend-mode: multiply; opacity: calc((1 - var(--mv-v, 1)) * .9); pointer-events: none; }
+.mv-level__obj:has(> img[data-mv-state]) > :is(.mv-level__light, .mv-level__rim) { display: none; }
 /* the readout: the level's word, its percent, and the dimmer's scale with the beats' levels marked */
 .mv-level__read .mv__big:first-child { min-width: 4ch; }
 .mv-level__scale { position: relative; height: 32px; margin: 0 0 var(--s-4); }

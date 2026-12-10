@@ -1,8 +1,8 @@
 <!doctype html>
 <!-- move piece: level-stage, carries the move dial (references/architecture.md, The move pieces; assets/moves/index.json).
      For a level the product sets ("dimmable", "three speeds", "from a whisper to full"): one object held at about half the
-     width while the scroll sets the level; the ground of its room, the desk's light and the object follow the level
-     between the dealt states, and the readout names it (the beat's word and a percent). P04 Boom: the shock cone folds
+     width while the scroll sets the level; its light (inside the shade, the beam, the pool on the desk) follows the level
+     between the dealt states, the room more softly, and the readout names it (the beat's word and a percent). P04 Boom: the shock cone folds
      as Mach passes 1, the gauge beside it.
      Lay it on its row as one section; every [bracket] is replaced before the page ships. Without script, under 768px
      and with reduced motion it is the heading, the object on the last level and the beats in order. Demo with real
@@ -21,14 +21,16 @@
 <main id="top">
   <section class="hero hero--[dealt id]" [the template's attributes]>[the dealt hero]</section>
 
-  <!-- THE LEVEL STAGE: three or four beats, a screen of scroll each. Each beat names its level (data-mv-level, a percent,
-       from the brief or marked Assumed in copy.md) and its word (data-mv-word); the first beat is the brightest or the
-       fastest, the last the quietest, or the other way round, one direction. The object: the product's own cut-out
-       photograph or render (--mv-obj-ratio its width / height), or one photograph a level (img data-mv-state style="--i:<beat>" each, the same crop and light). The room is one
-       picture (role="img", its label names the object and the level); its two grounds: --mv-on (lit, default the page
-       ground warmed) and --mv-off (dark) on .mv-level, one hue. The scale marks each
-       beat's level (style="--at: <level / 100>"). The readout writes the beat's word and the level as it moves; the markup carries the last beat's (a number's
-       data-final names it, so the still at rest is its end). No glow, no light drawn: the light is the room's. -->
+  <!-- THE LEVEL STAGE: three or four beats, a screen of scroll each. Each beat names its level (data-mv-level, a
+       percent, from the brief or marked Assumed in copy.md) and its word (data-mv-word), one direction: the brightest
+       first and the quietest last, or the other way round. The level changes the light itself: the inside of the shade,
+       the beam and the pool on the desk (the lamp's own white, added to what lies under it) grow and fade with it; the
+       room's ground follows more softly. The object: the product's own cut-out photograph or render (--mv-obj-ratio its
+       width / height) with its light laid on it (--mv-rim-x, -y, -w, -h the opening of the shade, --mv-desk-y where the
+       light lands, in percent of the object's box), or one photograph a level (img data-mv-state style="--i:<beat>"
+       each, one frame and crop; then no light is laid on). The room is one picture (role="img", its label names the
+       object and the level); its grounds --mv-on (lit) and --mv-off (dark) on .mv-level, one hue. The scale marks each
+       beat's level (style="--at: <level / 100>"). The markup carries the last beat's readout (data-final). -->
   <section class="mv" id="[level]" data-own="level-stage" data-mv="dial" data-ar-track aria-labelledby="[level]-h">
     <div class="mv__stage">
       <div class="wrap mv__grid">
@@ -40,6 +42,7 @@
           <figure class="mv-level__room" role="img" aria-label="[The object in its room, at the level the readout names]">
             <div class="mv-level__obj">
               <img src="[the product, cut out]" width="[w]" height="[h]" alt="[The object]" loading="lazy">
+              <span class="mv-level__light" aria-hidden="true"></span><span class="mv-level__rim" aria-hidden="true"></span>
             </div>
           </figure>
           <p class="mv__read mv-level__read" data-readout><b class="mv__big" data-mv-out="word">[Low]</b><span class="mv__big"><span data-mv-out="level" data-final="[15]">[15]</span><span class="mv__unit"> %</span></span></p>

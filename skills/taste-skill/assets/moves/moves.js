@@ -38,6 +38,8 @@
   const mins = (s) => { const m = /^(\d{1,2})[:.h](\d{2})$/.exec(String(s || '').trim()); return m ? +m[1] * 60 + +m[2] : 0; };
   const clock = (m) => { m = Math.round(m); return Math.floor(m / 60) % 24 + ':' + String(m % 60).padStart(2, '0'); };
   const span = (m) => { m = Math.round(m); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0'); };
+  // a count's unit, one or many ([data-mv-out="unit"] with data-one and data-many: " prize", " prizes")
+  const units = (P, n) => { for (const el of P.out('unit')) { const w = el.getAttribute(n === 1 ? 'data-one' : 'data-many'); if (w != null) write(el, w); } };
 
   /* ---- the pieces: each kind reads its beats once (init) and draws a place on its axis (draw) ---- */
   const KIND = {
@@ -81,6 +83,7 @@
         for (const el of P.out('count')) write(el, whole(P.fig * p));
         // the big units climb with the count; their end (and the rate's) is the number the markup rests on, data-final
         for (const el of P.out('years')) { write(el, big(P.big * p)); el.setAttribute('data-final', big(P.big)); }
+        units(P, +big(P.big * p).replace(/[^\d.]/g, ''));
         for (const el of P.out('rate')) { write(el, whole(P.rate)); el.setAttribute('data-final', whole(P.rate)); }
         (P.blocks || []).forEach((b, i) => prop(b, '--f', clamp(p * P.big - i)));
       },
