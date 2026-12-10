@@ -125,13 +125,19 @@ try {
     assert(!pi.handmadeGoods('A ceramic speaker with a brushless motor and a battery, in a glazed body.'), 'both lists and a mechanism: engineered');
     assert(pi.handmadeGoods('Handmade leather bags with a steel buckle.'), 'both lists, no mechanism: handmade');
     const rows = [];
+    // (fix-38b, tests/thrown-deal.mjs: lathe goods such as Halde's stoneware without photographs of the client's own are
+    // dealt the three kit's thrown piece; the photograph rule holds for the other handmade goods, here hand-woven blankets)
+    const LOOM = 'Website for Loom, hand-woven wool blankets and throws from a small weaving studio in the Scottish Borders. Each piece is woven on a wooden loom from local wool and dyed with plants. We sell online across Europe and weave custom pieces for hotels. Customers should see the weave and the colours up close, buy from the collection, and hotels should be able to ask for a quote.';
     for (const seed of ['56ff1a0be0a4f7c1', 'fit-halde-3']) {
-      const { p } = plan('halde-photo', ['--page', 'product', '--trade', 'ceramics', '--has', 'photo,pictures:13,form', '--carry', 'list,photos', '--action', 'order', '--sections', '7', '--brief', BRIEF.halde, '--seed', seed]);
-      assert.equal(p.picture.family, 'photo', 'Halde (seed ' + seed + '): handmade goods with stand-in photographs keep the photograph, not ' + p.picture.id);
-      assert.equal(p.big.id, 'photo-bleed', 'Halde (seed ' + seed + '): big ' + p.big.id);
-      rows.push('halde ' + seed.slice(0, 6) + ' ' + p.hero + ' / ' + p.picture.id + ' / big ' + p.big.id);
+      const { p } = plan('loom-photo', ['--page', 'product', '--trade', 'studio', '--has', 'photo,pictures:13,form', '--carry', 'list,photos', '--action', 'order', '--sections', '7', '--brief', LOOM, '--seed', seed]);
+      assert.equal(p.picture.family, 'photo', 'Loom (seed ' + seed + '): handmade goods with stand-in photographs keep the photograph, not ' + p.picture.id);
+      assert.equal(p.big.id, 'photo-bleed', 'Loom (seed ' + seed + '): big ' + p.big.id);
+      rows.push('loom ' + seed.slice(0, 6) + ' ' + p.hero + ' / ' + p.picture.id + ' / big ' + p.big.id);
+      const halde = plan('halde-photo', ['--page', 'product', '--trade', 'ceramics', '--has', 'photo,pictures:13,form', '--carry', 'list,photos', '--action', 'order', '--sections', '7', '--brief', BRIEF.halde, '--seed', seed]).p;
+      assert.equal(halde.big.id, 'thrown-piece', 'Halde (seed ' + seed + '): lathe goods without photographs of their own take the thrown piece, not ' + halde.big.id);
+      rows.push('halde ' + seed.slice(0, 6) + ' ' + halde.hero + ' / ' + halde.picture.id + ' / big ' + halde.big.id);
     }
-    ok('handmade and organic goods with stand-in photographs keep the photograph and photo-bleed; a mechanism in the brief makes it engineered\n    ' + rows.join('\n    '));
+    ok('handmade and organic goods with stand-in photographs keep the photograph and photo-bleed (lathe goods take the thrown piece); a mechanism in the brief makes it engineered\n    ' + rows.join('\n    '));
   }
   // ---------------------------------------------------------------- a place, product, service or portfolio never opens on type alone
   {

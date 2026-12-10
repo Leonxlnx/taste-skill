@@ -21,6 +21,7 @@
   statements a page), one or two scenes are quiet, at most two are practical and those near the end, a display line
   stands one to three times on a place, a studio or a game, and no two neighbours share a role.
 */
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import { color } from '../assets/effects/fx.js';
 
 const PARTS = /\b(?:parts?|inside|modular|repairable|repair|assembl\w+|comes apart|exploded|layers?)\b/i;
