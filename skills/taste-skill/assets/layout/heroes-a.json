@@ -734,7 +734,7 @@
    "name": "Picture with two to four doors",
    "from": "Restaurants, makers and studios whose first screen is a full-bleed picture carrying nothing but two to four large word links: the visitor picks a way in",
    "demo": "hero-bleed-doors.html",
-   "job": "The picture fills the screen. Two to four word links, one word each, stand in one centred row at 96px (the h1); one small line under them names the client and says what the business is (the doors say neither: \"Ofenhaus, a wood-oven bakery in Freiburg\"), and one button holds the main action.",
+   "job": "The picture fills the screen. The headline, a short claim, stands centred at 96px (the h1: a message, never the doors); two to four word links, one word each, stand in one centred row under it at the h3 size (the doors); one small line under them names the client and says what the business is (\"Ofenhaus, a wood-oven bakery in Freiburg\"), and one button holds the main action.",
    "types": {
     "place": 3,
     "service": 2,
@@ -773,18 +773,18 @@
    ],
    "grid": {
     "picture": "full bleed from the top edge to the fold: a texture or a wide view with no single subject",
-    "doors": "one centred row, .8em between the words, on the plain band of the picture (data-calm top, centre or bottom); 32 under it one line of lead (52ch at most) and one button",
-    "below": "on a phone one door per line at 52px on the left line, on the foot of the portrait crop, the lead under them"
+    "doors": "the headline centred, then one centred row of doors at 28 to 40px, .6em between the words, on the plain band of the picture (data-calm top, centre or bottom); 32 under it one line of lead (52ch at most) and one button",
+    "below": "on a phone the headline and the doors on the left line, on the foot of the portrait crop, the lead under them"
    },
    "at1440": {
     "hero": "900px tall. Content edges at x 80 and 1360.",
-    "h1": "106px on 1 line. Box 772 × 111px at x 334, y 552.",
+    "h1": "84px on 1 line. Box 548 × 84px at x 446, y 505; the doors 38px on 1 line under it, 282px wide.",
     "lead": "20px on 1 line, 447px wide.",
     "picture": "1440 × 900px at x 0, y 0."
    },
    "at390": {
     "hero": "844px tall. Content edges at x 24 and 366.",
-    "h1": "57px on 3 lines. Box 143 × 185px at x 24, y 459.",
+    "h1": "42px on 1 line. Box 312 × 42px at x 24, y 547; the doors 28px on 1 line under it.",
     "lead": "18px on 2 lines, 342px wide.",
     "picture": "390 × 788px at x 0, y 56."
    },
@@ -799,7 +799,8 @@
    "mistakes": [
     "more than four doors",
     "doors with vague names (Discover, Explore, More)",
-    "a lead without the client's name or what the business is: the doors name neither (the gate's copy-headline FAILs it)",
+    "the doors as the h1: a list of names is no message (r25 Feld; the gate's copy-headline FAILs it)",
+  "a lead without the client's name or what the business is",
     "a door of two or three words: the row breaks",
     "a second button",
     "a picture with one clear subject: the words cover it"

@@ -340,6 +340,7 @@ import { COMPOSED, composedProbe, licence } from './lib/composed.mjs';
 import { frameMatches } from './lib/parts.mjs';
 import { deadline, deadlineMs } from './lib/deadline.mjs';
 import { displayName } from './lib/display-name.mjs';
+import { nameList } from './lib/headline-list.mjs';
 
 const motionAudit = readFileSync(new URL('../assets/layout/motion-audit.js', import.meta.url), 'utf8');
 const layoutRules = readFileSync(new URL('../assets/layout/layout-check.js', import.meta.url), 'utf8');
@@ -10083,7 +10084,12 @@ function copyChecks(P) {
     // the hero names the client or what it does in its headline or lead (clean-8c item 3; r24 Feld: "Library Kindergarten
     // Music school", three door links as the h1, "doesn't say who this is"): a headline of links says neither, so the
     // lead under it names the client (the <title> up to its colon, or the header's wordmark)
-    if (P.h1.links) {
+    // a headline is a message, never a list of names (clean-9c item 8; r25 Feld: "Waldviertel Graz Linz", three place
+    // names as door links, passed while the lead named the client): an h1 of links alone, or of capitalised names alone
+    // that are not the client's, FAILs whatever the lead says (lib/headline-list.mjs)
+    const listed = nameList(P.h1, [String(P.title || '').split(/[:|\u2013\u2014]|\s-\s/)[0], String(P.brand || '').split(',')[0]].map((x) => x.trim()));
+    if (listed) f('copy-headline', 'FAIL', P.h1, `the h1 "${P.h1.text.slice(0, 48)}" is ${listed}: a headline is a message, a claim or a sentence (the hero form on the voice card), never a list of names; the names go under it as links (the doors hero) or into the lead`);
+    else if (P.h1.links) {
       const name = [String(P.title || '').split(/[:|\u2013\u2014]|\s-\s/)[0], String(P.brand || '').split(',')[0]].map((x) => x.trim()).filter((x) => x.length >= 2);
       if (name.length && !holdsAny(`${P.after || ''} ${P.heroText || ''}`, name.map(norm).filter(Boolean))) f('copy-headline', 'FAIL', P.h1, `the h1 is ${P.h1.links} links ("${P.h1.text.slice(0, 48)}"), which say neither who the client is nor what it does, and the lead does not name ${name[0]}: start the lead with the name and what it does ("${name[0]}, ...")`);
     }

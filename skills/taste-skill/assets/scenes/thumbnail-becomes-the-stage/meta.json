@@ -36,7 +36,7 @@
   "weight": 0.5,
   "place": "In the middle, as the door from the intro into the showcase or the work; the opened picture carries the chapter's feature notes on a solid band at its foot, and below 600px they follow it in the page's flow.",
   "content": "One chapter picture or muted loop of 8-15 s (16:9, 1920x1080 or more, 8MB at most, with a poster; for software, a screen recording of the product), its subject in the centre: the keyhole opens on about the central half of its width and three quarters of its height on desktop (that crop is the thumbnail); its upper left calm and dark for the white heading; a 4:5 cut for phones. One or two satellite stills a side of neighbouring chapters in the same grade, 960px wide or more with the subject in the centre (the row crops them close to square on desktop, 3:4 on tablets, 3:5 on phones). No text burned into the pictures. A statement of up to two lines of 20 characters or fewer that names the chapter and becomes its heading word for word; an optional note under the heading; three or four feature items of a 2-3 word label and 16 words or fewer.",
-  "options": "The held scroll is capped at 1 screen plus the stage. See the demo for framing options.",
+  "options": "The held scroll is capped at 1 screen plus the stage; settle centre (default: the statement stays where it stands, the picture opens behind it, one heading in one place) or left (it slides flush left). See the demo for framing options.",
   "roles": [
     "showcase",
     "features",

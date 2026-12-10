@@ -30,6 +30,11 @@
 //   item 7  the parts named within reach: label-reach FAILs a column of part names beside a lamp's picture, 159px and more
 //           from the lamp read from the picture's pixels (r25 Nordlicht f8, and the r25 page), passes the same labels on
 //           their parts and the far ones with a leader drawn to them; the mostly empty f10 is fragment-screen's (item 3)
+//   item 8  Feld: a headline is a message: nameList names an h1 of door links or of capitalised names alone (r25 "Waldviertel
+//           Graz Linz", r24 "Library Kindergarten Music school") and passes a claim, the client's name and the kit's doors
+//           hero (its h1 now a claim, the doors under it); consistency.mjs's copy-headline FAILs the r25 Feld page whose
+//           lead named the client; the thumbnail scene keeps its statement in one place (heading-slide passes the kit's
+//           demo, WARNs the r25 page); the tick-row enquiry section shows no "Ticked" count
 //   TASTE_SKILL_TMP=<dir> node tests/clean9-c.mjs [--only 1,2,...]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -384,6 +389,48 @@ try {
       const t = await page(dir);
       try { const F = sc.labelReachFindings(await probe(t, 'labelReachProbe', String(sc.SCREENS.reach))); assert.ok(F.some((f) => f.check === 'label-reach' && /nl-plate__notes/.test(f.sel)), 'r25 Nordlicht: ' + F.map((f) => f.msg).join(' | ')); ok('item 7: the r25 Nordlicht page: ' + F[0].msg.slice(0, 140)); } finally { await t.close(); }
     } else console.log('skip - item 7: the r25 Nordlicht page is not on this machine');
+  }
+  // ---------------------------------------------------------------- item 8: Feld, a headline is a message, one heading, no debug text
+  if (want(8)) {
+    const { open, page } = await browser();
+    const { nameList } = await import(pathToFileURL(path.join(skill, 'scripts', 'lib', 'headline-list.mjs')).href);
+    const L = (text, links = 0) => nameList({ text, links }, ['Atelier Feld', 'Osteria Lume']);
+    assert.match(L('Waldviertel Graz Linz', 3), /3 links/, 'r25 Feld\'s doors as the h1');
+    assert.match(L('Library Kindergarten Music school', 3), /3 links/, 'r24 Feld\'s doors as the h1');
+    assert.match(L('Waldviertel Graz Linz'), /capitalised/, 'the same names as plain words');
+    for (const t of ['Come hungry at six', 'Stuttgart is behind you', 'Find the span that made it slow', 'Bread from the oven', 'Osteria Lume', 'Nordlicht', 'Timber cut to the old walls']) assert.equal(L(t), '', t);
+    // the kit's doors hero: its h1 a claim, the doors under it
+    const doors = fs.readFileSync(path.join(assets, 'layout', 'hero-bleed-doors.html'), 'utf8');
+    const h1 = (doors.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '';
+    assert.ok(h1 && !/<a\b/.test(h1) && nameList({ text: h1.replace(/<[^>]+>/g, ''), links: 0 }, ['Ofenhaus']) === '', 'the doors hero\'s h1 is a claim: ' + h1);
+    assert.match(doors, /<p class="hero__doors">(?:<a [^>]+>[^<]+<\/a>\s*){2,4}<\/p>/, 'the doors stand under the h1 as links');
+    ok('item 8: nameList names an h1 of door links or capitalised names alone and passes a claim and the client\'s name; the kit\'s doors hero sets a claim as its h1, the doors under it');
+    // the tick-row enquiry section: no count of the ticked rows
+    const tick = fs.readFileSync(path.join(assets, 'sections', 'sec-booking-room-rows-tick-and-ask.html'), 'utf8');
+    assert.ok(!/ticked:\s*</i.test(tick) && !/counter\(rooms\)/.test(tick) && !/class="chosen"/.test(tick), 'the tick-row section shows no Ticked count');
+    const t0 = await open('assets/sections/sec-booking-room-rows-tick-and-ask.html');
+    let words; try { words = await t0.ev('document.body.innerText'); } finally { await t0.close(); }
+    assert.ok(!/ticked\s*:?\s*\d/i.test(words), 'no "ticked: n" on the section\'s page: ' + (words.match(/.{0,20}ticked.{0,10}/i) || [''])[0]);
+    ok('item 8: the tick-row enquiry section shows no "Ticked" count');
+    // the thumbnail scene: its statement in one place
+    const tk = await open('assets/scenes/thumbnail-becomes-the-stage/demo.html');
+    let K; try { K = sc.headingSlideFindings(await probe(tk, 'headingSlideWalk')); } finally { await tk.close(); }
+    assert.deepEqual(K.map((f) => f.msg), [], 'the kit\'s thumbnail scene keeps its statement in one place');
+    ok('item 8: the thumbnail scene\'s statement stays in one place (heading-slide passes its demo)');
+    const dir = r25('r25-opus-feld');
+    if (dir) {
+      const t = await page(dir);
+      try { const F = sc.headingSlideFindings(await probe(t, 'headingSlideWalk')); assert.ok(F.some((f) => /For readers and children/.test(f.msg)), 'r25 Feld: ' + F.map((f) => f.msg).join(' | ')); ok('item 8: the r25 Feld page: ' + F[0].msg.slice(0, 120)); } finally { await t.close(); }
+      // copy-headline on the r25 page: the three place names FAIL though the lead names the client
+      const { spawnSync } = await import('node:child_process');
+      const out = path.join(work, 'feld-check');
+      const r = spawnSync(process.execPath, [path.join(skill, 'scripts', 'consistency.mjs'), path.join(dir, 'index.html'), '--quick', '--widths', '1440', '--json', '--no-screens', '--no-study', '--no-finish', '--no-narrow', '--out', out, '--profile', path.join(work, 'chrome-cc')], { encoding: 'utf8', maxBuffer: 1 << 26, timeout: 900000, env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+      let rep = null; try { rep = JSON.parse(r.stdout); } catch { /* not json */ }
+      const all = rep ? (rep.widths || []).flatMap((w) => w.findings || []) : [];
+      const ch = all.filter((f) => f.check === 'copy-headline' && f.sev === 'FAIL');
+      assert.ok(ch.some((f) => /list of names|row of names/.test(f.msg)), 'r25 Feld copy-headline: ' + (rep ? ch.map((f) => f.msg).join(' | ') || all.map((f) => f.check).join(',') : (r.stdout + r.stderr).slice(-1500)));
+      ok('item 8: consistency.mjs on the r25 Feld page: ' + ch.find((f) => /names/.test(f.msg)).msg.slice(0, 140));
+    } else console.log('skip - item 8: the r25 Feld page is not on this machine');
   }
 } catch (e) { failed = e; }
 finally {

@@ -22,6 +22,7 @@
 //            nav-blank (FAIL; r25 Tracewell f2-5): a header control whose icon or label reads under 2:1 on its own fill.
 //            label-reach (FAIL; r25 Nordlicht f8): a parts-named view whose labels stand far from their parts (read from
 //            the picture's pixels) with no leader line.
+//            heading-slide (WARN; r25 Feld f3-5): a heading that slides across the screen between two resting steps.
 // --no-screens skips the block.
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 
@@ -506,6 +507,43 @@ export function labelReachFindings(X) {
   return F;
 }
 
+// heading-slide (clean-9c item 8; r25 Feld f3-5: the thumbnail scene's statement "For readers and children" centred over
+// the row, then slid flush left over the opened picture, then cut under the nav: the critics read the same words as a
+// heading three times). Runs in the page at 1440, motion on, walked half a screen a step from half a screen down: a
+// heading (an h1 to h3, a [role="heading"]) seen whole at two resting steps in a row whose first line moved across the
+// screen by 48px or more while it stayed within 48px of its height (it slid sideways; it did not scroll).
+export async function headingSlideWalk() {
+  const H = innerHeight, W = innerWidth;
+  const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const settle = async () => {
+    await frames(); await new Promise((r) => setTimeout(r, 120)); await frames();
+    const run = document.getAnimations().filter((a) => a.playState === 'running' && a.effect && a.effect.getComputedTiming().iterations !== Infinity && (!a.timeline || a.timeline === document.timeline));
+    await Promise.race([Promise.all(run.map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 1600))]);
+    await frames();
+  };
+  const opacity = (el) => { let o = 1; for (let a = el; a && a.nodeType === 1; a = a.parentElement) { const c = getComputedStyle(a); if (c.visibility === 'hidden' || c.display === 'none') return 0; o *= parseFloat(c.opacity); } return o; };
+  const heads = [...document.querySelectorAll('main h1, main h2, main h3, main [role="heading"]')].filter((h) => !h.closest('[aria-hidden="true"], [data-ui]'));
+  const firstLine = (h) => { const rg = document.createRange(); rg.selectNodeContents(h); const q = [...rg.getClientRects()].filter((x) => x.width > 2 && x.height > 2); return q.length ? q.reduce((a, b) => (b.top < a.top - 2 || (Math.abs(b.top - a.top) <= 2 && b.left < a.left) ? b : a)) : null; };
+  const max = Math.max(0, document.documentElement.scrollHeight - H), last = new Map(), slides = [];
+  for (let k = 1; k < 80; k++) {
+    const y = Math.min(max, Math.round(k * H / 2)); scrollTo(0, y); await settle();
+    const at = Math.round((scrollY / H) * 100) / 100;
+    for (const h of heads) {
+      const q = firstLine(h), seen = q && opacity(h) >= 0.3 && q.top >= 0 && q.bottom <= H && q.left >= 0 && q.right <= W;
+      const prev = last.get(h);
+      if (seen && prev && prev.k === k - 1 && Math.abs(q.left - prev.x) >= 48 && Math.abs(q.top - prev.y) <= 48 && !slides.some((s) => s.h === h)) slides.push({ h, text: h.textContent.trim().replace(/\s+/g, ' ').slice(0, 40), from: Math.round(prev.x), to: Math.round(q.left), y: Math.round(q.top), at: prev.at, at2: at });
+      if (seen) last.set(h, { k, x: q.left, y: q.top, at }); else last.delete(h);
+    }
+    if (y >= max) break;
+  }
+  scrollTo(0, 0); await settle();
+  return { slides: slides.map(({ h, ...s }) => ({ ...s, sel: h.id ? '#' + h.id : (h.closest('main > *')?.id ? '#' + h.closest('main > *').id + ' ' : '') + h.localName })) };
+}
+export function headingSlideFindings(X) {
+  return ((X && X.slides) || []).slice(0, 3).map((s) => ({ check: 'heading-slide', sev: 'WARN', id: 0, sel: s.sel, text: s.text, fix: screenMod.fixes['heading-slide'],
+    msg: `"${s.text}" slides across the screen from x ${s.from} to ${s.to} at y ${s.y} between ${s.at} and ${s.at2} screens of scroll: the same words read as a second heading (r25 Feld f3-5: "For readers and children" three times); one heading in one place` }));
+}
+
 // ---------------------------------------------------------------- colour helpers (node side)
 const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
 export const relLum = (c) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
@@ -567,6 +605,7 @@ export const screenMod = {
     { id: 'twin-action', sev: 'WARN', what: 'two buttons or button-like links that do one thing (the same address or the same words) on one screen at rest, walked half a screen a step at 1440 from the top (the kit’s header steps its button aside while the hero’s is on the screen)' },
     { id: 'nav-blank', sev: 'FAIL', what: 'a control of the header (a button or link with a fill of its own) whose icon or label reads under 2:1 on that fill at a resting step, walked half a screen a step at 1440' },
     { id: 'label-reach', sev: 'FAIL', what: 'a parts-named view (three or more short labels laid over or beside one picture) whose label stands more than 72px from the object it names (read from the picture’s pixels) with no leader line to it' },
+    { id: 'heading-slide', sev: 'WARN', what: 'a heading seen whole at two resting steps in a row (half a screen a step at 1440, motion on) whose first line slid 48px or more across the screen while staying at its height: the same words read as a second heading' },
     { id: 'field-contrast', sev: 'FAIL', what: 'on a ground other than the page’s own, a form field or its submit button whose edge reads under 2:1 on that ground, or its words or label under 4.5:1 on its fill' },
   ],
   fixes: {
@@ -577,6 +616,7 @@ export const screenMod = {
     'twin-action': 'show an action once a screen: the kit’s header steps its button aside while the same action is on the screen in main (system.js, data-twin-on); a header of your own does the same, or the hero’s second copy goes (references/system.md, Nav)',
     'nav-blank': 'fill a header control from the bar’s own ground and ink (a tint of its ink over the bar, color-mix(in oklab, currentColor 10%, transparent), or none), never from a --surface the section under it may not set; the kit’s parts do, and system.js gives the header a surface of its own ground (assets/parts/nav-action-stays.html)',
     'label-reach': 'set each label on its part or beside it, within 72px of the object, or draw a leader from the label to the part (a 1px line ending in a dot on the part: assets/craft pairs/callout.html); never a column of names far from the picture (references/compose.md, parts named)',
+    'heading-slide': 'keep a heading in one place: a statement that becomes a picture’s heading stays where it stands while the picture opens behind it (the thumbnail scene does so by default; its settle "left" option slides it), never centred, then flush left, then cut under the nav',
     'field-contrast': 'keep the kit\'s field and button on every ground: the field\'s border var(--field-line) and its words in the ground\'s ink (system.css), the button the ground\'s own pair (filled in the ink, its label in the ground); a field filled with the ground\'s own colour keeps a border that reads 2:1',
   },
   summary: [
@@ -584,7 +624,8 @@ export const screenMod = {
     '             fills under 43% of it), field-contrast (a field or its button under 2:1 off the page ground), fragment-screen (a',
     '             resting step of cut pieces with no heading or picture whole), toggle-pair (two photographs of a toggle at once), each FAIL;',
     '             twin-action (one action twice on one screen at rest, WARN), nav-blank (a header control blank on its fill, FAIL),',
-    '             label-reach (a part’s label far from its part with no leader, FAIL)',
+    '             label-reach (a part’s label far from its part with no leader, FAIL), heading-slide (a heading that slides',
+    '             across between two resting steps, WARN)',
   ].join('\n'),
   flags: [],
   when: (ctx) => ctx.first && ctx.width >= 1200,
@@ -610,6 +651,9 @@ export const screenMod = {
       // label-reach (clean-9c item 7): a parts-named view whose labels stand far from their parts with no leader
       const LR = await ctx.safe('label-reach', () => live.eval('(' + labelReachProbe.toString() + ')(' + SCREENS.reach + ')', 120000));
       if (LR) F.push(...labelReachFindings(LR));
+      // heading-slide (clean-9c item 8): a heading that slides sideways from one resting step to the next
+      const HS = await ctx.safe('heading-slide', () => live.eval('(' + headingSlideWalk.toString() + ')()', 240000));
+      if (HS) F.push(...headingSlideFindings(HS));
       // twin-action (clean-9c item 5): one action twice on one screen at rest
       const TW = await ctx.safe('twin-action', () => live.eval('(' + twinWalk.toString() + ')()', 240000));
       if (TW) F.push(...twinFindings(TW));

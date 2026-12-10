@@ -384,3 +384,10 @@ html.sc-js [data-big-scene="thumbnail-becomes-the-stage"].is-live.kh-list-after 
   gap: 24px 16px;
 }
 [data-big-scene="thumbnail-becomes-the-stage"] .kh-after .kh-features li { opacity: 1; transform: none; }
+/* one heading in one place (clean-9c item 8; r25 Feld f3-5: "For readers and children" centred over the row, slid
+   flush left over the opened picture, then cut under the nav, read as three headings): the statement stays where it
+   stands while the picture opens behind it, so the finished composition sets the heading and its note centred too;
+   option settle "left" (data-kh-settle="left") keeps the slide to the gutter and the flush-left composition */
+[data-big-scene="thumbnail-becomes-the-stage"]:not([data-kh-settle="left"]) .kh-statement-box--paper { text-align: center; }
+[data-big-scene="thumbnail-becomes-the-stage"]:not([data-kh-settle="left"]) .kh-note { margin-inline: auto; text-align: center; }
+html.sc-js [data-big-scene="thumbnail-becomes-the-stage"].is-live:not([data-kh-settle="left"]) .kh-note { left: 0; right: 0; margin-inline: auto; }
