@@ -35,6 +35,14 @@
     if (count) count.textContent = (i + 1) + ' / ' + (t.kind === 'sideways' ? t.panels.length : t.steps.length);
     if (t.cam) {
       const v = ((t.steps.find((s) => +s.getAttribute('data-ar-step') === i) || t.el).getAttribute('data-ar-view') || '50 50 1').trim().split(/\s+/);
+      // a photograph under the camera is never zoomed past its file: the zoom stops where a file pixel would cover 1.3
+      // screen pixels (clean-4 item 5, r22 Feld: a 960px brick photo zoomed 1.49 times past its file, soft, and the
+      // gate's photo-upscale failed it); a drawing (svg) zooms as far as the step asks
+      const img = t.el.querySelector('.ar-cam > img'), cam = img && img.parentElement;
+      if (img && img.naturalWidth && cam.offsetWidth) {
+        const fill = Math.max(cam.offsetWidth / img.naturalWidth, cam.offsetHeight / img.naturalHeight) * (devicePixelRatio || 1);
+        v[2] = String(+Math.max(1, Math.min(+v[2] || 1, 1.3 / fill)).toFixed(3));
+      }
       ['--ar-cx', '--ar-cy', '--ar-cz'].forEach((k, n) => t.el.style.setProperty(k, v[n] || (n < 2 ? '50' : '1')));
     }
     for (const a of t.el.querySelectorAll('[data-ar-link]')) a.setAttribute('aria-current', String(+a.getAttribute('data-ar-link') === i));

@@ -806,7 +806,7 @@ main > .section .split-col > .section-head { margin-bottom: 0; }
 .frame > .frame__fx { position: absolute; inset: 0; z-index: 0; }
 /* on a light page the buttons on a lit ground keep the page's own action colour: one action, one look
    (a dark page keeps the lit ground's ink, which reads on the bright ground) */
-html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) { --action: var(--p-action); --action-ink: var(--p-action-ink); }
+html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement:not([data-ground])) { --action: var(--p-action); --action-ink: var(--p-action-ink); }
 /* a card on a photograph (a booking form over the room): the card holds the page's colours */
 .frame--photo:has(> .card) { padding: clamp(var(--s-5), 5vw, var(--s-8)) clamp(var(--s-4), 4vw, var(--s-7)); }
 .frame--photo > .card { position: relative; z-index: 1; width: min(100%, 480px); }   /* flat: no shadow at rest (ST-97) */
@@ -1199,9 +1199,11 @@ html[data-tone="dark"] .footer--dark {
 .footer__nav .socials { margin-left: auto; }
 .footer--visit .footer__legal { margin-top: var(--s-5); border-top: 0; padding-top: 0; }
 /* .footer--statement: the close and the footer in one inset slab on the page's lit ground (sand,
-   sky, sage or painting): one big line, one full-width button, then the columns */
-.footer--statement {
-  margin: 0; border: 0; border-radius: 0; padding-block: var(--s-10) var(--s-6);
+   sky, sage or painting): one big line, one full-width button, then the columns. A closing section with a dealt
+   ground (data-ground: the plan's scenes line deals the close its ground) stands on that ground instead, never a lit
+   slab of its own (clean-4 item 5, r22 Tracewell: a sand slab under a dark close) */
+.footer--statement { margin: 0; border: 0; border-radius: 0; padding-block: var(--s-10) var(--s-6); }
+.footer--statement:not([data-ground]) {
   background: var(--ground-bg); color: var(--ground-ink);
   --bg: var(--ground-bg); --surface: var(--ground-surface); --ink: var(--ground-ink); --muted: var(--ground-muted);
   --action: var(--ground-ink); --action-ink: var(--ground-surface); --accent: var(--ground-accent);
@@ -1210,7 +1212,7 @@ html[data-tone="dark"] .footer--dark {
 /* on a dark page (system.js sets <html data-tone="dark">) the lit grounds are light: the slab is the page's own ground a
    step lighter and its button the page's own action, never a light slab and a recoloured button under a dark page
    (r8: a sand slab and an ink button on a dark game page failed same-action) */
-html[data-tone="dark"] .footer--statement {
+html[data-tone="dark"] .footer--statement:not([data-ground]) {
   --ground-bg: color-mix(in oklab, var(--p-bg) 90%, var(--p-ink)); --ground-surface: color-mix(in oklab, var(--p-bg) 82%, var(--p-ink));
   --ground-ink: var(--p-ink); --ground-muted: var(--p-muted); --ground-accent: var(--p-accent);
   --action: var(--p-action); --action-ink: var(--p-action-ink);

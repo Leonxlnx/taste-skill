@@ -85,6 +85,11 @@ main > .hero--bleed-foot-left { padding: var(--nav) 0 var(--s-8); }
 .hero--bleed-foot-left .hero__foot { position: absolute; right: 0; bottom: 0; width: calc(4 * var(--col) + 3 * var(--gutter)); }
 .hero--bleed-foot-left .hero__foot > .btn-row { margin-top: var(--s-5); }
 :root:root .hero.hero--bleed-foot-left p.hero__lead { font-size: var(--t-lead); line-height: 1.45; max-width: 32ch; color: #fff; }
+/* the claim keeps its eight columns at every dealt scale (layout.css lifts max-width at large and display; r22 Osteria:
+   the display claim ran under the foot and the two collided) */
+@media (min-width: 1024px) {
+  html:root .hero.hero.hero--bleed-foot-left[data-hero-scale] h1 { max-width: calc(8 * var(--col) + 7 * var(--gutter)); }
+}
 @media (max-width: 1023px) {
   main > .hero--bleed-foot-left { padding-bottom: var(--s-7); }
   :root:root .hero.hero--bleed-foot-left h1 { max-width: none; }

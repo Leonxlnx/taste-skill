@@ -152,6 +152,15 @@ async function frame(tab, y, vw, vh, scale) {
   return r && r.data ? Buffer.from(r.data, 'base64') : null;
 }
 
+// the stage a second after a jump, and what still moves there: two frames 260ms apart once a transition has ended
+async function settled(tab, y, at, vw, vh, scale) {
+  await tab.eval(`window.__stage.jump(${y}, 1100)`, 20000);
+  const a = await frame(tab, at, vw, vh, scale); if (!a) return null;
+  await tab.eval(`window.__stage.jump(${y}, 260)`, 20000);
+  const b = await frame(tab, at, vw, vh, scale); const A = decodePng(a);
+  return { img: A, loop: changedCells(A, b ? decodePng(b) : null) };
+}
+
 export async function findStages(tab, { wait = 110, keep = 14 } = {}) {
   await tab.eval('(' + stageLib.toString() + ')()');
   const r = await tab.eval(`window.__stage.find(${wait}, ${keep})`, 300000);
@@ -168,7 +177,13 @@ export async function filmStage(tab, st, { vw, vh, frames = FRAMES, wait = 420, 
     const at = await tab.eval(`window.__stage.jump(${y}, ${wait})`, 20000);
     const png = await frame(tab, at, vw, vh, scale);
     small.push(png ? decodePng(png) : null);
-    if (i === 0) { await tab.eval(`window.__stage.jump(${y}, 260)`, 20000); const again = await frame(tab, at, vw, vh, scale); loop = changedCells(small[0], again ? decodePng(again) : null); }
+    if (i === 0) {
+      await tab.eval(`window.__stage.jump(${y}, 260)`, 20000); const again = await frame(tab, at, vw, vh, scale); loop = changedCells(small[0], again ? decodePng(again) : null);
+      // a transition still running after the jump (the camera easing to its step's view, a state fading in) is no loop:
+      // a second look a second later keeps only the cells that still move, and the settled frame opens the film
+      // (clean-4 item 5, r22 Feld: the spine's timed camera read as a loop, so its change counted 3% of the screen)
+      if (loop.size) { const s = await settled(tab, y, at, vw, vh, scale); if (s) { small[0] = s.img; loop = s.loop; } }
+    }
     if (full) { const r = await call(tab, 'Page.captureScreenshot', { format: 'jpeg', quality: 70, clip: { x: 0, y: at, width: vw, height: vh, scale: full } }); big.push({ y: at, jpeg: r && r.data ? r.data : null }); }
   }
   const inside = new Set();
@@ -201,7 +216,11 @@ export async function holdBeats(tab, st, { vw, vh, step = 0.25, wait = 300, scal
   for (const [i, y] of ys.entries()) {
     const at = await tab.eval(`window.__stage.jump(${y}, ${wait})`, 20000);
     const png = await frame(tab, at, vw, vh, scale), img = png ? decodePng(png) : null;
-    if (i === 0) { ref = img; await tab.eval(`window.__stage.jump(${y}, 260)`, 20000); const again = await frame(tab, at, vw, vh, scale); loop = changedCells(img, again ? decodePng(again) : null); continue; }
+    if (i === 0) {
+      ref = img; await tab.eval(`window.__stage.jump(${y}, 260)`, 20000); const again = await frame(tab, at, vw, vh, scale); loop = changedCells(img, again ? decodePng(again) : null);
+      if (loop.size) { const s = await settled(tab, y, at, vw, vh, scale); if (s) { ref = s.img; loop = s.loop; } }
+      continue;
+    }
     const share = [...changedCells(ref, img)].filter((c) => inside.has(c) && !loop.has(c)).length / (COLS * ROWS);
     if (share >= need) { longest = Math.max(longest, (y - refY) / vh); beats.push(Math.round(((y - st.y0) / vh) * 100) / 100); ref = img; refY = y; }
   }
