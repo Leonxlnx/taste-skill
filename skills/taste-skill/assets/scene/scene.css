@@ -27,9 +27,11 @@ html.scn-ground body { background-color: var(--ground); }
 
 /* ------------------------------------------------------------ the scene box */
 section:is([data-scene="bleed"], [data-scene="display"], [data-scene="object"], [data-scene="screen"], [data-scene="split"], [data-scene="quiet"]) {
-  position: relative; box-sizing: border-box; padding: 0; margin: 0; --p: 1;
+  position: relative; box-sizing: border-box; margin: 0; --p: 1;
   color: var(--ink);
 }
+/* (the dealt hero and the close keep their own padding: the box rules below, clean-9d item 5) */
+section:is([data-scene="bleed"], [data-scene="display"], [data-scene="object"], [data-scene="screen"], [data-scene="split"], [data-scene="quiet"]):where(:not(.hero, [data-part^="close"], :has(> .wrap > .closing__cta))) { padding: 0; }
 /* the tone: data-tone on the scene fixes it; a scene without one follows the live ground (html[data-ground-tone]) */
 section[data-scene][data-tone="dark"], html[data-ground-tone="dark"] section[data-scene]:not([data-tone], .ground-inverse, .ground-brand) {
   --ink: var(--sc-on-dark); --muted: color-mix(in oklab, var(--sc-on-dark) 72%, transparent); --heading-ink: var(--sc-on-dark);
@@ -56,7 +58,9 @@ html.scn-ground section[data-scene][data-tone][data-ground] { --bg: var(--sc-g, 
 /* far grounds cut (scene.js, data-sc-cut): two neighbouring grounds more than 30 apart in L* never cross-fade through
    a mid-grey; the scenes on both sides of the border paint their own ground, so the change travels with the section
    edge (the new ground wipes in from the bottom), and each takes the ink its own ground reads with (data-sc-tone) */
-html.scn-ground.scn-js :is(section[data-scene], main section, footer)[data-sc-cut]:not(.ground-inverse, .ground-brand) { --bg: var(--sc-g, var(--ground)); background-color: var(--sc-g, var(--ground)); }
+/* (a step of an architecture's track, section[data-ar-step], paints no ground over its held stage: the stage carries it;
+   clean-9d item 5, r25 Tracewell: the cut painted #path, the day-journey's last hour, over the held picture) */
+html.scn-ground.scn-js :is(section[data-scene], main section, footer)[data-sc-cut]:not(.ground-inverse, .ground-brand, [data-ar-step]) { --bg: var(--sc-g, var(--ground)); background-color: var(--sc-g, var(--ground)); }
 html.scn-ground section[data-scene][data-sc-cut][data-sc-tone="dark"]:not([data-tone], .ground-inverse, .ground-brand) {
   --ink: var(--sc-on-dark); --muted: color-mix(in oklab, var(--sc-on-dark) 72%, transparent); --heading-ink: var(--sc-on-dark);
   --line: color-mix(in oklab, var(--sc-on-dark) 18%, transparent); color: var(--ink);
@@ -161,14 +165,19 @@ section[data-scene="bleed"] .sc-words {
 section[data-scene="bleed"] .sc-words--top { align-self: start; }
 section[data-scene="bleed"] .sc-words--end { justify-self: end; justify-items: end; text-align: end; }
 
+/* the scene box is laid out for the scene layer's own parts (.sc-words, .sc-media, .sc-stage); a section built from a
+   kit part keeps the part's own layout under its data-scene: a close part ([data-part^="close"]) and the starter's
+   close (.wrap > .closing__cta) are left alone by the box rules below, and the dealt hero by the screen and split rules
+   (a hero template that is a scene, object or display, keeps them) (clean-9d item 5; r25 Tracewell: the screen rule
+   centred and shrank the collage hero, the split rule put close-split's one .wrap in its 1.2fr column) */
 /* ------------------------------------------------------------ display: one line of type is the picture */
-section[data-scene="display"] { padding-block: var(--padt, 144px) var(--padb, 144px); overflow: clip; display: grid; gap: clamp(24px, 5vh, 64px); }
+section[data-scene="display"]:where(:not([data-part^="close"], :has(> .wrap > .closing__cta))) { padding-block: var(--padt, 144px) var(--padb, 144px); overflow: clip; display: grid; gap: clamp(24px, 5vh, 64px); }
 section[data-scene="display"] > .sc-stage { display: grid; align-content: center; gap: clamp(24px, 5vh, 64px); }
 section[data-scene="display"] :is(.sc-words, .h-display:not(.sc-travel)) { padding-inline: var(--sc-gut); }
 html.scn-on section[data-scene="display"][data-scrub="pin"] { padding-block: 0; }
 
 /* ------------------------------------------------------------ object: the thing large and alone, small notes beside it */
-section[data-scene="object"] { min-height: var(--sc-vh); overflow: clip; display: grid; place-items: center; padding: var(--padt, 144px) var(--sc-gut) var(--padb, 144px); }
+section[data-scene="object"]:where(:not([data-part^="close"], :has(> .wrap > .closing__cta))) { min-height: var(--sc-vh); overflow: clip; display: grid; place-items: center; padding: var(--padt, 144px) var(--sc-gut) var(--padb, 144px); }
 section[data-scene="object"] > .sc-stage { display: grid; place-items: center; width: 100%; }
 section[data-scene="object"] .sc-media { width: var(--obj, min(68vw, 108vh)); overflow: visible; }
 section[data-scene="object"] .sc-media > :is(img, video, canvas), section[data-scene="object"] .sc-media > picture > img { height: auto; object-fit: contain; }
@@ -176,14 +185,14 @@ section[data-scene="object"] .sc-words { position: absolute; left: var(--sc-gut)
 html.scn-on section[data-scene="object"][data-scrub="pin"] { padding: 0; }
 html.scn-on section[data-scene="object"][data-scrub="pin"] > .sc-stage { padding: var(--padt, 144px) var(--sc-gut) var(--padb, 144px); }
 @media (max-width: 767px) {
-  section[data-scene="object"], section[data-scene="object"] > .sc-stage { min-height: 0; place-items: start; gap: 20px; grid-template-columns: minmax(0, 1fr); }
-  section[data-scene="object"] { padding-block: var(--padt, 88px) var(--padb, 88px); }
+  section[data-scene="object"]:where(:not([data-part^="close"], :has(> .wrap > .closing__cta))), section[data-scene="object"] > .sc-stage { min-height: 0; place-items: start; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  section[data-scene="object"]:where(:not([data-part^="close"], :has(> .wrap > .closing__cta))) { padding-block: var(--padt, 88px) var(--padb, 88px); }
   section[data-scene="object"] .sc-media { width: var(--obj-s, 100%); order: -1; }
   section[data-scene="object"] .sc-words { position: relative; left: auto; top: auto; max-width: none; width: 100%; }
 }
 
 /* ------------------------------------------------------------ screen: the app's own view at 70 to 100% of the width */
-section[data-scene="screen"] { overflow: clip; display: grid; gap: clamp(36px, 7vh, 80px); padding-top: var(--padt, 144px); justify-items: center; }
+section[data-scene="screen"]:where(:not(.hero, [data-part^="close"], :has(> .wrap > .closing__cta))) { overflow: clip; display: grid; gap: clamp(36px, 7vh, 80px); padding-top: var(--padt, 144px); justify-items: center; }
 section[data-scene="screen"] > .sc-words { justify-self: stretch; padding-inline: var(--sc-gut); }
 section[data-scene="screen"] .sc-media {
   width: var(--screen, min(92vw, 1560px)); border-radius: var(--screen-r, 14px) var(--screen-r, 14px) 0 0;
@@ -191,26 +200,26 @@ section[data-scene="screen"] .sc-media {
 }
 section[data-scene="screen"][data-crop] .sc-media { max-height: calc(var(--sc-vh) * .78); }
 @media (max-width: 767px) {
-  section[data-scene="screen"] { padding-top: var(--padt, 88px); }
+  section[data-scene="screen"]:where(:not(.hero, [data-part^="close"], :has(> .wrap > .closing__cta))) { padding-top: var(--padt, 88px); }
   section[data-scene="screen"] .sc-media { width: var(--screen-s, calc(100% - 16px)); }
 }
 
 /* ------------------------------------------------------------ split: picture to the edge, words on the other side */
-section[data-scene="split"] { display: grid; grid-template-columns: minmax(0, var(--split, 1.2fr)) minmax(0, 1fr); min-height: var(--sc-vh); overflow: clip; }
+section[data-scene="split"]:where(:not(.hero, [data-part^="close"], :has(> .wrap > .closing__cta))) { display: grid; grid-template-columns: minmax(0, var(--split, 1.2fr)) minmax(0, 1fr); min-height: var(--sc-vh); overflow: clip; }
 section[data-scene="split"] .sc-media > :is(img, video, canvas, picture) { position: absolute; inset: 0; }
 section[data-scene="split"] .sc-words { align-self: center; padding: var(--padt, 144px) var(--sc-gut) var(--padb, 144px); }
 section[data-scene="split"].sc-flip .sc-media { order: 2; }
-section[data-scene="split"].sc-flip { grid-template-columns: minmax(0, 1fr) minmax(0, var(--split, 1.2fr)); }
+section[data-scene="split"].sc-flip:where(:not(.hero, [data-part^="close"], :has(> .wrap > .closing__cta))) { grid-template-columns: minmax(0, 1fr) minmax(0, var(--split, 1.2fr)); }
 @media (max-width: 767px) {
-  section[data-scene="split"], section[data-scene="split"].sc-flip { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  section[data-scene="split"]:where(:not(.hero, [data-part^="close"], :has(> .wrap > .closing__cta))), section[data-scene="split"].sc-flip:where(:not(.hero, [data-part^="close"], :has(> .wrap > .closing__cta))) { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   section[data-scene="split"] .sc-media { aspect-ratio: var(--ratio-s, 4 / 5); order: 0; }
   section[data-scene="split"] .sc-words { padding-block: 48px 72px; }
 }
 
 /* ------------------------------------------------------------ quiet: a small spread, the pause between big scenes */
-section[data-scene="quiet"] { display: grid; padding: var(--padt, 144px) var(--sc-gut) var(--padb, 144px); }
+section[data-scene="quiet"]:where(:not([data-part^="close"], :has(> .wrap > .closing__cta))) { display: grid; padding: var(--padt, 144px) var(--sc-gut) var(--padb, 144px); }
 section[data-scene="quiet"] .sc-words { width: min(100%, var(--quiet, 52rem)); justify-self: var(--quiet-at, center); }
-@media (max-width: 767px) { section[data-scene="quiet"] { padding-block: var(--padt, 88px) var(--padb, 88px); } }
+@media (max-width: 767px) { section[data-scene="quiet"]:where(:not([data-part^="close"], :has(> .wrap > .closing__cta))) { padding-block: var(--padt, 88px) var(--padb, 88px); } }
 
 /* ------------------------------------------------------------ the ranges (html.scn-on only)
    pin: the scene is a tall track, its .sc-stage holds the screen for --pin screens (data-pin, default 2) */

@@ -318,7 +318,13 @@ export function dealScenes(rows = [], big = {}, o = {}) {
   // scenes that kept a caption-size heading take a statement, from the top of the page down
   const quietH = () => heading.filter((h, i) => h === 'quiet' && !steps.has(i)).length;
   for (let i = 1; i < n && quietH() > Math.floor(n / 2) && st() < 7; i++) if (heading[i] === 'quiet' && (SUBJECT.has(role[i]) || role[i] === 'split')) heading[i] = 'statement';
-  return rows.map((r, i) => ({ id: r.id, role: role[i], heading: steps.has(i) ? heading[stageAt] : heading[i], ...(role[i] === 'bleed' && (i === 0 || i === bleedKeep) ? { bleed: true } : {}), ...(steps.has(i) ? { step: rows[stageAt].id } : {}) }));
+  // the statement size (.h-statement) is one heading's (clean-9d item 5; r25 Kalkhof: four statement headings dealt
+  // while the type line allows the statement size on one to three lines of the page, so the builder sized them all
+  // down): the turn's row where its heading is a statement, else the big piece's, else the first statement after the
+  // hero; every other statement heading is the kit's h2
+  const turnAt = o.turnRow ? rows.findIndex((r) => r.id === o.turnRow) : -1;
+  const sizeAt = [turnAt, bigAt, ...rows.keys()].find((i) => i > 0 && heading[i] === 'statement' && !steps.has(i)) ?? -1;
+  return rows.map((r, i) => ({ id: r.id, role: role[i], heading: steps.has(i) ? heading[stageAt] : heading[i], ...(i === sizeAt ? { size: 'statement' } : {}), ...(role[i] === 'bleed' && (i === 0 || i === bleedKeep) ? { bleed: true } : {}), ...(steps.has(i) ? { step: rows[stageAt].id } : {}) }));
 }
 
 /* the back half keeps the story (fix-38 item 7; r18: "stages end by about frame 9 of 14; menus, pricing, FAQ and forms
@@ -477,7 +483,7 @@ export function typeEventLines(ev = {}, o = {}) {
   const quiet = Number(o.heroPx) > 0 && Number(o.heroPx) <= 64 && !o.nameHero;
   const out = [(quiet
     ? 'one heading size for every section, quiet and practical ones too: the kit’s h2 at the hero headline’s ' + o.heroPx + 'px at 1440 or under, two lines at most; a statement heading at that size too, never larger than the h1 (the hero is quiet and its headline is not the name: heading-scale FAILs an h2 over the h1); the hero headline the largest heading of the page.'
-    : 'one heading size for every section, quiet and practical ones too: the kit’s h2, 56px at 1440 (about 3.3 times the 17px body), two lines at most; at most one statement size above it (.h-statement, 3.5 to 5vw, ' + px(3.5) + ' to ' + px(5) + 'px at 1440) for one to three lines of the page; the hero headline up to 7vw (' + px(7) + 'px) at the size its hero size line allows.') + ' No display moments: no word or figure set at page width (the scale line’s one jump is a statement at the statement size or a picture)'];
+    : 'one heading size for every section, quiet and practical ones too: the kit’s h2, 56px at 1440 (about 3.3 times the 17px body), two lines at most; at most one statement size above it (.h-statement, 3.5 to 5vw, ' + px(3.5) + ' to ' + px(5) + 'px at 1440) on the one heading the sections line marks (.h-statement), two lines at most; every other statement heading at the kit’s h2; the hero headline up to 7vw (' + px(7) + 'px) at the size its hero size line allows.') + ' No display moments: no word or figure set at page width (the scale line’s one jump is a statement at the statement size or a picture)'];
   return out;
 }
 
@@ -780,7 +786,7 @@ export function typeUse(o = {}) {
   const quietHero = Number(o.heroPx) > 0 && Number(o.heroPx) <= 64 && !o.nameHero;
   const short = (one ? d + ' for everything, large and tight in the display and statement roles' : d + ' display / ' + t + ' text') + (o.mono ? ' / ' + o.mono + ' code only' : '');
   return { short, lines: [
-    d + (o.cls ? ' (' + o.cls + (o.weight ? ', ' + o.weight : '') + ')' : '') + (quietHero ? ': the hero headline (about ' + o.heroPx + 'px at 1440, the largest heading of the page), every statement heading at that size or under (never larger than the h1: heading-scale); two lines at most, leading 1.05 to 1.15,' : ': the hero headline (up to 7vw), every statement heading (3.5 to 5vw, two lines at most, leading 1.05 to 1.15),') + ' a display line (5 to 7vw, one line), the wordmark and the large figures.',
+    d + (o.cls ? ' (' + o.cls + (o.weight ? ', ' + o.weight : '') + ')' : '') + (quietHero ? ': the hero headline (about ' + o.heroPx + 'px at 1440, the largest heading of the page), every statement heading at that size or under (never larger than the h1: heading-scale); two lines at most, leading 1.05 to 1.15,' : ': the hero headline (up to 7vw), the statement heading the sections line marks (3.5 to 5vw, two lines at most, leading 1.05 to 1.15),') + ' a display line (5 to 7vw, one line), the wordmark and the large figures.',
     (one ? t + ' again, at reading sizes' : t) + ': leads, body, quiet headings, captions, fields, buttons, the nav.' + (o.mono ? ' ' + o.mono + ': code, commands and data in a product view, never a label or a heading.' : ' No mono on this page.')
       + (one ? ' One family carries both: the headings take the display weight and tracking, the text its regular weight.' : ''),
     // (fix-38 item 6; r18: labels and body "too small to read" on every page; the gate's readable-size WARN measures it)

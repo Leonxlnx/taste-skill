@@ -19,13 +19,21 @@
 //           ground and heading, no library pattern, a step line in the sections line and the grounds line; a stage in one
 //           row has none; the gate's stage-own WARNs a step with data-bleed or a ground of its own (Tracewell's plan had
 //           dealt #queue a screen and #path a bleed on the light ground inside the held day)
+//   item 5  the smaller ones: (a) the time bar's clock in the axis's unit (data-ar-unit ms or s: r25 Tracewell's 2.31 s
+//           read h:m); (b) a step of a track paints no ground over its stage under a cut; (c) the scene box rules leave the
+//           dealt hero and close alone; (d) giant-word-behind fits ten letters, a longer name is not dealt it (r25
+//           Nordlicht's nine against six); (e) the dealt 3D piece named beside no WebGL; (f) product-shown reads a tall
+//           object by its height; (g) picture-cover asks no bleed the plan did not deal; (h) data-ground="--p-inv-bg" on
+//           a hero or a track inverts the ink; (i) the named turn's first row takes the scene (r25 Feld); (j) the closing
+//           form is no text-only row; (k) a scene's fixed hold is one number; (l) one heading takes the statement size
+//           (r25 Kalkhof); (m) the nav part has a slot for the booking panel (r25 Osteria)
 //   TASTE_SKILL_TMP=<dir> node tests/clean9-d.mjs [--only 1,2,3,4,5]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { createStaticServer, listenLocal } from '../skills/taste-skill/scripts/lib/serve.mjs';
 import { studyLib } from '../skills/taste-skill/scripts/study-checks.mjs';
@@ -241,6 +249,117 @@ try {
     assert(W.length === 1 && W[0].check === 'stage-own' && W[0].where === '#path' && /data-bleed and stands on a ground of its own/.test(W[0].msg), 'stage-own WARNs #path: ' + JSON.stringify(W));
     assert.deepEqual(stageOwnChecks(track(' data-ground="--p-inv-bg"', '')), [], 'a step on the track\'s ground passes');
     ok(`item 4: the held stage's own rows (#queue, #path after #trace, "hour two", "hour three") are its steps: quiet, no bleed, the stage's ground (${sc('#trace').ground}) and heading, no pattern; a stage in one row has none; stage-own WARNs a step with a bleed or a ground of its own`);
+  }
+
+  // ---------------------------------------------------------------- item 5: the smaller ones
+  if (want(5)) {
+    const { open } = await browser();
+    const read = (p) => fs.readFileSync(path.join(skill, p), 'utf8');
+    const tokens = ':root { --p-bg: #f6f1e8; --p-surface: #ece3d4; --p-ink: #2a2118; --p-muted: #5d5246; --p-accent: #8a4a2b; --p-accent-ink: #ffffff; --p-inv-bg: #16120e; --p-inv-surface: #241e18; --p-inv-ink: #f3ede4; --p-inv-muted: #c9bfb2; --p-inv-accent: #e0a07a; --p-inv-accent-ink: #16120e; --p-action: #8a4a2b; --p-action-ink: #ffffff; --p-inv-action: #f3ede4; --p-inv-action-ink: #16120e; }';
+    const head = (more = '') => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fixture</title>
+<link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/layout/layout.css"><link rel="stylesheet" href="assets/scene/scene.css"><link rel="stylesheet" href="assets/architecture/architecture.css"><style>${tokens}${more}</style></head>`;
+    // (a) the time bar's clock in the axis's own unit: a trace of 2,310 ms reads in ms, never "0:00" to "2:10"
+    // (b) a step of the track paints no ground over the stage under a cut; a plain section still does
+    // (h) data-ground="--p-inv-bg" on a hero and a track that are no scene takes the opposite ground's ink
+    const day = (unit, to) => `<div class="ar-day" id="trace" data-ar-track data-ar-steps data-ar-from="0" data-ar-to="${to}" data-ar-unit="${unit}" data-ground="--p-inv-bg">
+  <div class="ar-stage ar-day__stage"><figure class="ar-plate" data-ar-state="0"><img src="assets/photos/img/m106905779-1200.webp" alt="" style="width:100%;height:100%;object-fit:cover"></figure><figure class="ar-plate" data-ar-state="1"><img src="assets/photos/img/m108358720-1200.webp" alt="" style="width:100%;height:100%;object-fit:cover"></figure>
+    <div class="ar-day__bar" aria-hidden="true"><div><span>0</span><span>${to}</span><span class="ar-day__hand" data-ar-clock></span></div></div></div>
+  <section class="ar-hour ar-step" id="h0" data-ar-step="0"><div class="ar-hour__text"><h2>Nine spans</h2><p>The request whole.</p></div></section>
+  <section class="ar-hour ar-step" id="h1" data-ar-step="1" data-sc-cut style="--sc-g: rgb(250 250 250)"><div class="ar-hour__text"><h2>The queue</h2><p>It waits 1.42 s.</p></div></section>
+</div>`;
+    const pageA = (unit, to) => head() + `<body><main id="top">
+  <section class="hero" id="hero" data-ground="--p-inv-bg" style="min-height:80vh"><div class="wrap"><h1>Tracewell</h1><p>Where a slow request spends its time.</p></div></section>
+  ${day(unit, to)}
+  <section id="plain" data-sc-cut style="--sc-g: rgb(250 250 250); min-height: 60vh"><div class="wrap"><h2>Two plans</h2></div></section>
+</main><script type="module" src="assets/system.js"></script><script defer src="assets/architecture/architecture.js"></script></body></html>`;
+    const A = await open('item5-a.html', pageA('ms', '2310'));
+    try {
+      const r = await A.ev(`(async () => { document.documentElement.classList.add('scn-ground', 'scn-js');
+        const t = document.querySelector('#trace'), wait = () => new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 250));
+        const out = { clocks: [] };
+        for (const f of [0.25, 0.5, 0.8]) { scrollTo(0, t.offsetTop + (t.offsetHeight - innerHeight) * f); await wait(); out.clocks.push(document.querySelector('[data-ar-clock]').textContent); }
+        out.on = document.documentElement.classList.contains('ar-on');
+        const cs = (s) => getComputedStyle(document.querySelector(s));
+        out.step = cs('#h1').backgroundColor; out.plain = cs('#plain').backgroundColor;
+        out.heroInk = cs('#hero').color; out.trackInk = cs('#trace .ar-hour__text').color;
+        return out; })()`);
+      assert(r.on, 'the architecture runs (html.ar-on)');
+      assert(r.clocks.every((c) => /^\d{1,3}(,\d{3})* ms$/.test(c)) && new Set(r.clocks).size >= 2, 'the clock reads the trace in ms: ' + r.clocks.join(' / '));
+      assert.equal(r.step, 'rgba(0, 0, 0, 0)', 'a step of the track under a cut paints no ground over the stage');
+      assert.equal(r.plain, 'rgb(250, 250, 250)', 'a plain section under a cut still paints its ground');
+      assert.equal(r.heroInk, 'rgb(243, 237, 228)', 'a hero on data-ground="--p-inv-bg" takes the opposite ground\'s ink');
+      assert.equal(r.trackInk, 'rgb(243, 237, 228)', 'the held track on data-ground="--p-inv-bg" takes it too');
+      ok(`item 5 (a, b, h): the time bar reads ${r.clocks.join(', ')}; a step paints no ground over the stage under a cut; a hero and a track on data-ground="--p-inv-bg" take the opposite ink`);
+    } finally { await A.close(); }
+    const S = await open('item5-s.html', pageA('s', '2.31'));
+    try {
+      const c = await S.ev(`(async () => { const t = document.querySelector('#trace'); scrollTo(0, t.offsetTop + (t.offsetHeight - innerHeight) * 0.5); await new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 250)); return document.querySelector('[data-ar-clock]').textContent; })()`);
+      assert(/^\d\.\d\d s$/.test(c), 'data-ar-unit="s" reads seconds with data-ar-to\'s decimals: ' + c);
+    } finally { await S.close(); }
+    // (c) the scene box rules leave the dealt hero and the close alone; a scene of the scene layer keeps them
+    const pageC = head() + `<body><main id="top">
+  <section class="hero hero--collage" id="hero" data-scene="screen"><div class="hero__ground" style="height:200px">collage</div></section>
+  <section id="scene" data-scene="split"><div class="sc-media"></div><div class="sc-words"><h2>A split scene</h2></div></section>
+  <section id="close" data-scene="split"><div class="wrap"><div class="closing__cta"><h2>Try it</h2></div></div></section>
+  <section id="part" data-scene="quiet" data-part="close-single-button"><div class="wrap"><h2>Book</h2></div></section>
+</main></body></html>`;
+    const C = await open('item5-c.html', pageC);
+    try {
+      const r = await C.ev(`(() => { const cs = (s) => getComputedStyle(document.querySelector(s)); return { hero: [cs('#hero').display, cs('#hero').justifyItems, cs('#hero').paddingTop], scene: cs('#scene').display, close: [cs('#close').display, cs('#close').minHeight], part: cs('#part').paddingLeft }; })()`);
+      assert(r.hero[0] !== 'grid' && r.hero[1] !== 'center', 'the hero keeps its own layout under data-scene="screen": ' + JSON.stringify(r.hero));
+      assert.equal(r.scene, 'grid', 'a split scene of the scene layer keeps the box rule');
+      assert(r.close[0] !== 'grid', 'the starter\'s close keeps its own layout under data-scene="split": ' + JSON.stringify(r.close));
+      ok('item 5 (c): the scene box rules leave the dealt hero, the starter\'s close and a close part alone, a scene of the scene layer keeps them');
+    } finally { await C.close(); }
+    // (d) giant-word-behind fits its word to the container: ten letters, a longer name is not dealt it, the line says so
+    const deal = (args) => spawnSync(process.execPath, [path.join(assets, 'layout', 'deal.mjs'), '--type', 'product', '--kind', 'product', '--has', 'object', '--history', path.join(work, 'item5-lh.json'), '--no-record', ...args], { encoding: 'utf8' });
+    const g9 = deal(['--hero', 'giant-word-behind', '--name-chars', '9']);
+    assert.equal(g9.status, 0, g9.stderr);
+    assert(/fitted by its script to the container's width/.test(g9.stdout) && /at most 10 characters/.test(g9.stdout), 'the plan line names the fitted word and ten letters: ' + (/scale: .*/.exec(g9.stdout) || [''])[0].slice(0, 200));
+    let longDealt = 0;
+    for (let k = 0; k < 24; k++) { const r = deal(['--name-chars', '13', '--seed', 'gw-' + k, '--no-recent']); const id = (/^hero: (\S+)/m.exec(r.stdout) || [])[1]; assert(id, 'deal.mjs dealt a hero: ' + r.stdout.slice(0, 200) + r.stderr.slice(0, 200)); if (id === 'giant-word-behind') longDealt++; }
+    assert.equal(longDealt, 0, 'a thirteen-letter name is never dealt giant-word-behind');
+    // (e) a page with no WebGL effects dealt a 3D piece says so in one line (r25 Nordlicht)
+    const nl = path.join(work, 'item5-nordlicht'); fs.mkdirSync(path.join(nl, '.taste-skill'), { recursive: true });
+    fs.copyFileSync('E:/tasteskill-test-255/r25-fable-nordlicht/.taste-skill/sections.txt', path.join(nl, '.taste-skill', 'sections.txt'));
+    const np = spawnSync(process.execPath, [path.join(skill, 'scripts', 'start.mjs'), 'plan', '--no-recent', '--section-plan', '.taste-skill/sections.txt', '--page', 'product', '--trade', 'lamp', '--brief', 'Website for Nordlicht, a small Hamburg company that makes one product: a reading lamp machined from a single block of aluminium, with a warm dimmable LED that lasts 50,000 hours. 290 euros, in three finishes (raw, black, brass); ships within three days across the EU, five-year warranty. Readers should see the lamp, understand its light, and order one.',
+      '--carry', 'words,figures', '--action', 'order', '--last-section', 'form', '--history', '.taste-skill/history.json', '--seed', '43dfd6582ba41dfe'], { cwd: nl, encoding: 'utf8', env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+    assert.equal(np.status, 0, np.stderr);
+    const npj = JSON.parse(fs.readFileSync(path.join(nl, '.taste-skill', 'plan.json'), 'utf8'));
+    const kindLine = (/^ {2}page {9}(.*)$/m.exec(np.stdout) || [])[1] || '';
+    if (['product-turn', 'exploded-assembly', 'thrown-piece', 'terrain-flyover'].includes(npj.big?.id)) assert(/no WebGL effects \(the dealt 3D piece \S+ excepted\)/.test(kindLine) && !/· no WebGL$/.test(kindLine), 'the page line names the dealt 3D piece: ' + kindLine);
+    else assert(/no WebGL$/.test(kindLine), 'no 3D piece, no WebGL: ' + kindLine);
+    // (l) one heading takes the statement size, marked in the sections line
+    const marked = (np.stdout.match(/ statement heading \(\.h-statement\) · /g) || []).length;
+    assert.equal(marked, 1, 'one heading of the sections line takes the statement size');
+    assert.equal(npj.scenes.filter((s) => s.size === 'statement').length, 1, 'plan.json marks one');
+    // (f) product-shown reads a tall object by its height; (g) picture-cover asks a bleed only where the plan deals one
+    const cons = read('scripts/consistency.mjs'), study = await import(pathToFileURL(path.join(skill, 'scripts', 'study-checks.mjs')).href);
+    assert(/frac: Math\.max\(best\.w \/ content, heroH > 0 \? best\.h \/ heroH : 0\)/.test(cons), 'product-shown takes the larger of the width and the height share');
+    const pdir = path.join(work, 'item5-bleeds'); fs.mkdirSync(path.join(pdir, '.taste-skill'), { recursive: true });
+    fs.writeFileSync(path.join(pdir, '.taste-skill', 'plan.json'), JSON.stringify({ scenes: [{ id: '#top', bleed: true }, { id: '#a', role: 'object' }, { id: '#b', role: 'split' }] }));
+    assert.equal(study.planBleeds(path.join(pdir, 'index.html')), 0, 'a plan with no bleed after the hero');
+    assert(/come back full bleed once or twice/.test(study.studyMod.fixes['picture-cover']) && /planBleeds\(ctx\.pageFile\) === 0 \? studyMod\.fixes\['picture-cover'\]\.replace\('come back full bleed once or twice'/.test(read('scripts/study-checks.mjs')), 'picture-cover asks the dealt scenes, not a bleed, where none is dealt');
+    // (i) the turn's row takes the big moment, the first row after the hero too (r25 Feld: #music-school and #buildings)
+    const { sceneRow } = await import(pathToFileURL(path.join(skill, 'scripts', 'library.mjs')).href);
+    const rows4 = [{ id: '#music-school', family: 'steps' }, { id: '#buildings', family: 'case-studies' }, { id: '#first-sketch', family: 'about' }, { id: '#contact', family: 'closing-action' }];
+    assert.equal(sceneRow({ rows: rows4, roles: ['showcase'], prefer: '#music-school' }), '#music-school', 'the named turn on the first row takes the scene');
+    assert.equal(sceneRow({ rows: rows4, roles: ['showcase'] }), '#buildings', 'without a named turn the first row stays free');
+    // (j) the closing form is no text-only row: a type row and the enquiry form pass on five rows
+    const fd = path.join(work, 'item5-feld'); fs.mkdirSync(path.join(fd, '.taste-skill'), { recursive: true });
+    const feldRows = fs.readFileSync('E:/tasteskill-test-255/r25-opus-feld/.taste-skill/sections.txt', 'utf8').split(/\r?\n/).filter(Boolean)
+      .map((r) => r.startsWith('#first-sketch') ? r.replace(/\| shows [^|]+\| stand-in photograph/, '| shows nothing | client brief') : r);
+    fs.writeFileSync(path.join(fd, '.taste-skill', 'sections.txt'), feldRows.join('\n') + '\n');
+    const fp = spawnSync(process.execPath, [path.join(skill, 'scripts', 'start.mjs'), 'plan', '--no-recent', '--section-plan', '.taste-skill/sections.txt', '--page', 'service', '--trade', 'architecture', '--brief', 'Website for Atelier Feld, a four-person architecture studio in Vienna.', '--has', 'photo,pictures:5', '--carry', 'words,list,photos', '--action', 'contact', '--last-section', 'form', '--history', '.taste-skill/history.json', '--seed', '9300a1ba7c800957'], { cwd: fd, encoding: 'utf8', env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+    assert.equal(fp.status, 0, 'two shows-nothing rows of five, one the closing form, plan: ' + fp.stderr.slice(0, 300));
+    // (k) the scene's hold is one number: thumbnail-becomes-the-stage reads no hold option, its meta and the plan say so
+    const tb = JSON.parse(read('assets/scenes/thumbnail-becomes-the-stage/meta.json')), tbjs = read('assets/scenes/thumbnail-becomes-the-stage/classic.js');
+    assert(tb.hold === 1 && tb.holdOption === false && /hold: 1,/.test(tbjs) && !/hold\s+2\s+screens/.test(tbjs) && !/hold 1\.6/.test(tb.phone), 'the scene, its header and its meta say one hold');
+    assert(/sceneMetaOf\(big\.id\)\.holdOption === false \? ' \(fixed by the scene: it reads no hold option\)'/.test(read('scripts/start.mjs')), 'the plan prints the fixed hold, never "up to 3", for it');
+    // (m) the nav part has a slot for the booking panel; the gate reads it there
+    const { BOOK_WHERE } = await import(pathToFileURL(path.join(skill, 'scripts', 'lib', 'hero-sig.mjs')).href);
+    assert(/<details class="nav-book">\s*<summary class="ab__act btn btn--primary">/.test(read('assets/parts/nav-action-block.html')) && /in place of a nav part's own action/.test(BOOK_WHERE.nav), 'nav-action-block carries the booking panel slot');
+    ok('item 5 (d to m): giant-word-behind fits ten letters and a longer name is not dealt it; the 3D piece named beside "no WebGL"; one statement-size heading; product-shown by height; picture-cover asks no bleed the plan did not deal; the turn\'s first row takes the scene; the closing form no text-only row; one hold number; the nav part\'s booking slot');
   }
 } catch (e) { failed = e; }
 finally {

@@ -300,7 +300,7 @@ try {
       const sd = await import('../skills/taste-skill/scripts/scene-deal.mjs');
       const quiet = sd.typeUse({ display: 'Archivo', heroPx: 52 }).lines[0] + ' ' + sd.typeEventLines({}, { heroPx: 52 })[0];
       assert.ok(!/3\.5 to 5vw/.test(quiet) && /never larger than the h1/.test(quiet) && /52px/.test(quiet), 'a quiet 52px hero is still asked statement headings at 3.5 to 5vw: ' + quiet);
-      for (const o of [{ heroPx: 52, nameHero: true }, { heroPx: 100 }, {}]) assert.match(sd.typeUse({ display: 'Archivo', ...o }).lines[0], /every statement heading \(3\.5 to 5vw/);
+      for (const o of [{ heroPx: 52, nameHero: true }, { heroPx: 100 }, {}]) assert.match(sd.typeUse({ display: 'Archivo', ...o }).lines[0], /the statement heading the sections line marks \(3\.5 to 5vw/);   // (clean-9d item 5: the statement size is one heading's)
       const { out } = plan({ ...R24.feld, args: ['--page', 'product', '--trade', 'consumer-product', '--has', 'object,form', '--action', 'order'], brief: 'Website for Nordlicht, a small Hamburg company that makes one product: a reading lamp machined from a single block of aluminium. 290 euros.', rows: [], story: '' }, path.join(work, 'flank'), 'flank', ['--hero', 'object-flank'], true);
       assert.match(out, /^ {2}type use .*every statement heading at that size or under \(never larger than the h1/m, 'the plan with a quiet object-flank hero asks statement headings over its h1');
       done.push('a quiet hero\'s plan asks no heading over its h1');

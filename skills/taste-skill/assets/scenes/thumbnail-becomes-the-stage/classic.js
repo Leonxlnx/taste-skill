@@ -16,7 +16,7 @@
 // DOM (one section; the paper copy may be left out, the script clones it from the ink statement, but include it
 // so the finished composition without script has its heading too):
 //
-// <section class="scene" data-scene="thumbnail-becomes-the-stage" data-options='{"hold":2}'>
+// <section class="scene" data-scene="thumbnail-becomes-the-stage" data-options='{"scrub":true}'>
 //   <div class="scene-stage">
 //     <div class="kh-statement-box">
 //       <h2 class="kh-statement">
@@ -65,8 +65,9 @@
 //   the inspector warns about a list cut short, so do not give it more than 4.
 //
 // Options (data-options JSON), defaults and ranges:
-//   hold       2      screens the stage is held for on desktop and tablet (1.4-2.6)
-//   phoneHold  1.6    screens held on phones under 768px (1.4-2.6)
+//   hold       1      screens the stage is held for on desktop and tablet: fixed, the option is not read (meta.json
+//                     holdOption false; the plan prints the one number)
+//   phoneHold  1      screens held on phones under 768px: fixed, as hold
 //   phone      'same' 'same' runs the scene on phones with phone numbers; 'rest' shows the finished composition
 //   scrub      auto   true (locked to the scrollbar) when Lenis smoothing runs, else 0.5 s of catch-up (0-0.8)
 //   thumb      cols   thumbnail width as a share of the row on desktop and tablet (0.12-0.5). By default the

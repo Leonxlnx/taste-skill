@@ -41,7 +41,7 @@
     & .ab__menu[aria-expanded="true"] path:first-child { transform: translateY(3.500px) rotate(45deg); }
     & .ab__menu[aria-expanded="true"] path:last-child { transform: translateY(-3.500px) rotate(-45deg); }
     & .ab__menu:focus-visible { outline-offset: -4px; }
-    & .ab__act { order: 3; }
+    & :is(.ab__act, .nav-book) { order: 3; }
     & .ab__links { position: fixed; inset: var(--nav) 0 0 0; flex-direction: column; gap: 0; margin: 0; padding: var(--s-6) var(--gut); background: var(--bg); color: var(--ink); }
     & .ab__links:not([data-open]) { display: none; }
     & .ab__links a { height: 64px; font: var(--display-weight) 36px/1 var(--font-display); letter-spacing: var(--display-tracking); }
@@ -79,6 +79,14 @@
   </nav>
   <button class="ab__menu" type="button" data-menu-button aria-expanded="false" aria-controls="ab-links" aria-label="Menu" data-close-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5.500h14"/><path d="M2 12.500h14"/></svg></button>
   <a class="ab__act btn btn--primary" href="#find">Find a cabin<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+  <!-- Booking place nav (the PLAN's booking line): the part's action opens the booking panel under the bar, in place of
+       the link above, its classes on the summary (layout.css .nav-book; the gate reads a form.hero-book in the header).
+       The hero keeps one plain button to the full form.
+  <details class="nav-book">
+    <summary class="ab__act btn btn--primary">Book a table<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></summary>
+    [the form.hero-book of the foot comment in assets/layout/hero-place.html]
+  </details>
+  -->
 </header>
 <main id="top">
   <section class="demo-hero demo-hero--photo ground-inverse" id="hero"><img src="../photos/img/m74176853-2400.webp" alt="Alpine meadow with a lone chalet and blue ranges behind" fetchpriority="high"><div class="wrap"><h1>Nine cabins above the tree line</h1><p>Each sleeps four to eight, with a stove, a sauna and no neighbours.</p></div></section>

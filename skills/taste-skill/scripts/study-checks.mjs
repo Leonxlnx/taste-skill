@@ -593,6 +593,15 @@ export const planPhotos = (pageFile) => {
   }
   return null;
 };
+// the sections after the hero the plan deals a bleed (plan.json scenes[].bleed); null when the plan deals no scenes
+export const planBleeds = (pageFile) => {
+  if (!pageFile) return null;
+  for (const dir of [path.dirname(pageFile), path.dirname(path.dirname(pageFile))]) {
+    let p = null; try { p = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill', 'plan.json'), 'utf8')); } catch { continue; }
+    return Array.isArray(p && p.scenes) && p.scenes.length ? p.scenes.slice(1).filter((s) => s && s.bleed).length : null;
+  }
+  return null;
+};
 const SCENES_MIN = 2, BIG_MIN = 0.5;
 // the plan's big piece (v2.5.5: plan.json big: { id, row, how }); the older big moment ({ kind, row, hold, beat }) is no
 // piece and is skipped, as is a plan without one (an older build)
@@ -1191,7 +1200,9 @@ export const studyMod = {
         const fold = C && C.fold < FOLD_MIN;
         if (C && (fold || C.mean < 0.35)) F.push({ check: 'picture-cover', sev: fold ? 'FAIL' : 'WARN', id: 0, sel: fold ? '(the first screen)' : '(the page)', text: '',
           msg: `pictures cover ${Math.round(C.fold * 100)}% of the first screen and ${Math.round(C.mean * 100)}% over ${C.per.length} screens (${C.pictures} pictures; ${fold ? 'the first screen wants 45% or more' : 'the page wants 35% or more'}; the studied pages: 100% at the fold, 81% over the page)`,
-          fix: studyMod.fixes['picture-cover'] });
+          // (the fix asks a bleed only where the plan deals one: clean-9d item 5, r25 Nordlicht's plan dealt "data-bleed
+          // on no section" and the WARN asked it to come back full bleed)
+          fix: planBleeds(ctx.pageFile) === 0 ? studyMod.fixes['picture-cover'].replace('come back full bleed once or twice', 'come back large in the scenes the plan deals (its object and subject scenes at 8 of the 12 columns or more; the plan deals no bleed after the hero, so none is added)') : studyMod.fixes['picture-cover'] });
       }
       const Wd = await ctx.safe('word-budget', () => tab.eval('window.__st.words()'));
       if (Wd) {

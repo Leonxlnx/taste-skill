@@ -216,8 +216,9 @@ try {
       // fix-37 item 2: the pairing with how each face is used, and the heading roles name the display face and their sizes
       // (clean-1 item 1: calm sizes, the statement 3.5 to 5vw, the hero up to 7vw, no giant display words)
       // (clean-8c item 3: beside a quiet hero that is not the name, the statement stands at the h1's size or under)
+      // (clean-9d item 5: the statement size is the one heading the sections line marks, r25 Kalkhof)
       const quietHero = /^  type use +\S.*the hero headline \(about \d+px at 1440, the largest heading of the page\), every statement heading at that size or under \(never larger than the h1/m.test(out);
-      assert((quietHero ? p.heroScale === 'quiet' : /^  type use +\S.*the hero headline \(up to 7vw\), every statement heading \(3\.5 to 5vw/m.test(out)) && p.typeUse, name + ': the plan prints the type use line');
+      assert((quietHero ? p.heroScale === 'quiet' : /^  type use +\S.*the hero headline \(up to 7vw\), the statement heading the sections line marks \(3\.5 to 5vw/m.test(out)) && p.typeUse, name + ': the plan prints the type use line');
       assert((quietHero ? /headings: D display \(\.h-display\) 5 to 7vw on one line in \S.* S statement \(\.h-statement\) at the h1’s \d+px or under \(the hero is quiet\) in \S/ : /headings: D display \(\.h-display\) 5 to 7vw on one line in \S.* S statement \(\.h-statement\) 3\.5 to 5vw in \S/).test(out), name + ': the heading roles name the display face and their sizes');
       assert(!/ mono | Mono /.test(p.typeUse) || /code only/.test(p.typeUse), name + ': a mono outside code: ' + p.typeUse);
       assert(/Built as dealt: its data-ar-track/.test(out), name + ': the architecture line says built as dealt');

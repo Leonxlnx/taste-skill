@@ -194,11 +194,22 @@ html[data-grade] main :is(img.photo, .pl-photo img, figure img, picture img, img
   --accent: var(--p-accent); --accent-ink: var(--p-accent-ink); --card: var(--p-bg);
   --action: var(--p-action); --action-ink: var(--p-action-ink);
 }
+/* data-ground="--p-inv-bg" on a section or a track that is no scene (the hero, an architecture's track) is the opposite
+   ground as .ground-inverse is: its ink, muted, accent and action (a scene takes its ink from the live ground,
+   scene.css). clean-9d item 5; r25 Nordlicht's hero and held track on the black kept the dark ink until the builder
+   added ground-inverse */
 .ground-inverse {
   --heading-ink: currentColor;
   --bg: var(--p-inv-bg); --surface: var(--p-inv-surface); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted);
   --accent: var(--p-inv-accent); --accent-ink: var(--p-inv-accent-ink); --card: var(--p-inv-surface);
   --action: var(--p-inv-action); --action-ink: var(--p-inv-action-ink);
+}
+:where(main > :is(section, article, [data-ar-track])[data-ground="--p-inv-bg"]:not([data-scene], [data-tone], .ground-base, .ground-surface, .ground-brand)) {
+  --heading-ink: currentColor;
+  --bg: var(--p-inv-bg); --surface: var(--p-inv-surface); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted);
+  --accent: var(--p-inv-accent); --accent-ink: var(--p-inv-accent-ink); --card: var(--p-inv-surface);
+  --action: var(--p-inv-action); --action-ink: var(--p-inv-action-ink);
+  color: var(--ink);
 }
 .ground-brand {
   --heading-ink: currentColor;
@@ -227,6 +238,7 @@ html[data-grade] main :is(img.photo, .pl-photo img, figure img, picture img, img
 }
 [data-matte="colour"] { --ui-matte: var(--ground-bg); }
 .ground-base, .ground-surface, .ground-inverse, .ground-brand { background: var(--bg); color: var(--ink); }
+:where(main > :is(section, article)[data-ground="--p-inv-bg"]:not([data-ar-track], [data-scene], [data-tone], .ground-base, .ground-surface, .ground-brand)) { background-color: var(--p-inv-bg); }
 
 /* ---------------------------------------------------------------- base */
 *, *::before, *::after { box-sizing: border-box; }

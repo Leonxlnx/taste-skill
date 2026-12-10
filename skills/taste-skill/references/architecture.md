@@ -109,7 +109,9 @@ role, no `data-bleed`, no library pattern; the gate's `stage-own` WARNs a step w
 of its own (r25 Tracewell: the plan dealt `#queue` a screen and `#path` a bleed on the light ground).
 `day-journey` is one held stage: the track is pinned a
 screen an hour for three or four hours, the hour's picture (`data-ar-state`) and the ground change while
-it is held, and the bar keeps the time. The stage carries the day's ground: `--ar-day-a`, `-b` and
+it is held, and the bar keeps the time (`data-ar-unit` on the track for an axis that is no time of day:
+`ms` or `s` for a request, `min`; the hand reads it). Its hours paint no ground of their own over the stage, under a
+cut too (scene.css). The stage carries the day's ground: `--ar-day-a`, `-b` and
 `-c` on `.ar-day` (the morning, midday and evening grounds of the palette); an hour takes no
 `data-ground` of its own over it. The kit holds the hue on the way (clean-8b; r24 Osteria f7: cream to
 a dark brown through a dead grey, `#c9c5c1`, the ground mixed with a fifth of the ink): where the
