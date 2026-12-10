@@ -17,6 +17,10 @@
 //           its picture); toggle-pair FAILs January and May side by side (r25 Kalkhof's season pair) and passes them
 //           crossing one at a time; the r25 Kalkhof (f8), Tracewell (f5) and Nordlicht (f10) pages FAIL fragment-screen,
 //           Kalkhof toggle-pair
+//   item 4  every photograph on the page graded or FAILing: r25 Kalkhof's farmhouse was fetched and graded (b* -1.4 to
+//           5.1, inside the warm window) and passed photo-band, its blue sky hidden by the mean; lightOf reads the cold
+//           share (b* under -12), coldOdd names a warm set's odd one out (a set of skies, a blue cloth at 12% and a
+//           neutral page pass), photos.mjs grade says it is outside, and photo-band FAILs it on the r25 page
 //   TASTE_SKILL_TMP=<dir> node tests/clean9-c.mjs [--only 1,2,...]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -243,6 +247,54 @@ try {
         ok('item 3: ' + name + ': ' + F.map((f) => f.check + ' at ' + ((/at ([\d.]+) screens/.exec(f.msg) || [])[1] || f.sel)).join(', '));
       } finally { await t.close(); }
     }
+  }
+  // ---------------------------------------------------------------- item 4: every photograph graded or FAILing
+  if (want(4)) {
+    const band = await import(pathToFileURL(path.join(skill, 'scripts', 'lib', 'photo-band.mjs')).href);
+    const study = await import(pathToFileURL(path.join(skill, 'scripts', 'study-checks.mjs')).href);
+    // a warm frame with a quarter of blue sky: lightOf reads its cold share; its mean stays warm
+    const px = new Uint8Array(48 * 48 * 3);
+    for (let i = 0; i < 48 * 48; i++) { const sky = i < 48 * 12; px.set(sky ? [70, 130, 210] : [200, 160, 120], i * 3); }
+    const m = band.lightOf(px, 3, 48);
+    assert.ok(m.cold >= 0.24 && m.cold <= 0.26, 'a quarter of sky: cold ' + m.cold);
+    const warm = { light: 'day', temp: 'warm' }, L = (cold) => ({ lstar: 55, bstar: 8, white: 0, dark: 0, edge: 0, clear: 0, cold });
+    assert.deepEqual(band.coldOdd([L(0), L(0), L(0.21), L(0.04), L(0)], warm).map((x) => x.i), [2], 'r25 Kalkhof\'s set: the farmhouse is the odd one out');
+    assert.deepEqual(band.coldOdd([L(0), L(0.12), L(0), L(0)], warm), [], 'a blue cloth at 12% (r25 Osteria\'s tagliatelle) stays in');
+    assert.deepEqual(band.coldOdd([L(0.47), L(0.53), L(0.27), L(0.18)], warm), [], 'a set of mountain skies (r20 Chasa) stays in');
+    assert.deepEqual(band.coldOdd([L(0), L(0.38), L(0)], { light: 'day', temp: 'neutral' }), [], 'a neutral page takes a sky');
+    const F = study.bandFindings({ photos: [{ src: 'photo-f90295801-960.webp', sel: 'figure.book__photo', light: L(0.21) }, { src: 'a.webp', light: L(0) }, { src: 'b.webp', light: L(0) }] }, warm);
+    assert.ok(F.length === 1 && F[0].check === 'photo-band' && /cold part, 21%/.test(F[0].msg), 'photo-band on the cold one: ' + F.map((f) => f.msg).join(' | '));
+    ok('item 4: lightOf reads the cold share (' + m.cold + ' for a quarter of sky), coldOdd and photo-band name a warm set\'s odd one out (' + F[0].msg.slice(0, 120) + '); a blue cloth at 12%, a set of skies and a neutral page pass');
+    const dir = r25('r25-opus-kalkhof');
+    if (dir) {
+      // the grade: r25 Kalkhof's originals graded again as one warm daylight set; the farmhouse is said to be outside
+      const { spawnSync } = await import('node:child_process');
+      if (spawnSync('ffmpeg', ['-version'], { stdio: 'ignore' }).status === 0) {
+        const site = path.join(work, 'kalkhof-grade'), img = path.join(site, 'assets', 'img');
+        fs.mkdirSync(path.join(site, '.taste-skill'), { recursive: true }); fs.mkdirSync(img, { recursive: true });
+        fs.writeFileSync(path.join(site, '.taste-skill', 'plan.json'), JSON.stringify({ grade: { id: 'warm', temp: 6, sat: 1, light: 'day' } }));
+        const src = path.join(dir, 'assets', 'img'), orig = path.join(src, 'original');
+        const cred = JSON.parse(fs.readFileSync(path.join(src, 'credits.json'), 'utf8'));
+        const used = new Set(fs.readdirSync(src).filter((n) => /^photo-.*\.webp$/.test(n)));
+        for (const n of used) fs.copyFileSync(fs.existsSync(path.join(orig, n)) ? path.join(orig, n) : path.join(src, n), path.join(img, n));
+        fs.writeFileSync(path.join(img, 'credits.json'), JSON.stringify({ ...cred, photos: cred.photos.filter((c) => used.has(c.file)) }));
+        const r = spawnSync(process.execPath, [path.join(skill, 'scripts', 'photos.mjs'), 'grade', '--out', site], { encoding: 'utf8', env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+        // (grade ends 1 while a photograph stays outside: the gate FAILs it)
+        assert.ok(r.status === 1 && /still outside the page's one light: f90295801/.test(r.stdout), 'grade ends naming the farmhouse: ' + r.status + ' ' + r.stdout + r.stderr);
+        const row = r.stdout.split('\n').find((l) => /f90295801/.test(l)) || '';
+        assert.match(row, /OUTSIDE: .*cold part/, 'grade says the farmhouse is outside: ' + r.stdout);
+        ok('item 4: photos.mjs grade on r25 Kalkhof\'s originals: ' + row.trim().slice(0, 160));
+      } else console.log('skip - item 4: ffmpeg is not on the path');
+      const { page } = await browser();
+      const t = await page(dir);
+      try {
+        await t.ev('(' + study.studyLib.toString() + ')([], false)');
+        const PG = await t.ev('window.__st.grades()');
+        const G = study.bandFindings(PG, study.planBand(path.join(dir, 'index.html')));
+        assert.ok(G.some((f) => f.check === 'photo-band' && /f90295801/.test(f.msg)), 'r25 Kalkhof: photo-band on the farmhouse: ' + G.map((f) => f.msg).join(' | '));
+        ok('item 4: the r25 Kalkhof page: ' + G[0].msg.slice(0, 200));
+      } finally { await t.close(); }
+    } else console.log('skip - item 4: the r25 Kalkhof page is not on this machine');
   }
 } catch (e) { failed = e; }
 finally {
