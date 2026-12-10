@@ -100,7 +100,7 @@ try {
     const sticky = [...document.querySelectorAll('main *')].filter((e) => getComputedStyle(e).position === 'sticky').length;
     return { on: document.documentElement.classList.contains('op-on'), p: +getComputedStyle(h).getPropertyValue('--op-p') || 0, hero: r(h), next: r(n), pic: r(pic), transform: pic ? getComputedStyle(pic).transform : '', clip: pic ? getComputedStyle(pic).clipPath : '',
       land: r(n.querySelector('[data-op-land]')), stage: r(n.querySelector('.op-stage')), sticky, over: document.documentElement.scrollWidth - innerWidth, done: h.hasAttribute('data-op-done'), gone: h.hasAttribute('data-op-gone'),
-      drawn: [...n.querySelectorAll('[data-op-beat="0"]')].map((g) => +getComputedStyle(g).getPropertyValue('--op-d') || 0)[0] ?? null, say: [...n.querySelectorAll('[data-op-say].is-on')].length }; })()`;
+      apart: [...n.querySelectorAll('[data-op-part]')].map((g) => Math.abs(parseFloat((getComputedStyle(g).translate || '0').split(' ')[1] || getComputedStyle(g).translate) || 0)), drawing: n.querySelectorAll('svg path, svg ellipse').length, say: [...n.querySelectorAll('[data-op-say].is-on')].length }; })()`;
 
   for (const id of IDS) {
     const t = await open('demo/' + id + '.html');
@@ -110,11 +110,15 @@ try {
     if (id === 'object-assembles') {
       await t.to(1.3);
       const m = await t.ev(STATE);
-      assert.ok(m.stage[1] === 0 && m.drawn > 0.3 && m.say === 1, id + ': the stage is not held with its first part drawn and one word: ' + JSON.stringify(m));
+      assert.ok(m.stage[1] === 0 && m.say === 1 && a.drawing === 0 && m.apart.length >= 3 && m.apart.some((v) => v > 1), id + ': the stage is not held with the photograph in its parts, apart, and one word: ' + JSON.stringify(m));
       await t.to(5);
       const e = await t.ev(STATE);
       assert.ok(e.stage[1] < 0, id + ': the page does not scroll on after the assembly');
     } else {
+      await t.to(0.32);
+      const early = await t.ev(`(() => { const h = document.querySelector('main > [data-opening]'), w = h.querySelector('.op-leaves'), it = document.querySelector('[data-op-next] :is(.op-intro__text, .op-chapter__text)'); return { gone: h.hasAttribute('data-op-gone'), leaves: w ? +getComputedStyle(w).opacity : 0, waiting: it ? getComputedStyle(it).visibility : 'none' }; })()`);
+      assert.ok(id === 'reel-from-words' ? early.leaves < 0.05 : early.gone, id + ': the hero words are not gone by 0.3 screen: ' + JSON.stringify(early));
+      if (id === 'shrink-into-intro' || id === 'camera-push') assert.equal(early.waiting, 'hidden', id + ': the next words show before the picture has landed');
       await t.to(0.6);
       const m = await t.ev(STATE);
       assert.ok(m.hero[1] === 0 && m.p > 0.2 && m.p < 0.9, id + ': the hero is not held at 0.6 screen: ' + JSON.stringify(m));

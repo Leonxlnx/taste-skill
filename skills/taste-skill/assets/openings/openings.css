@@ -74,8 +74,14 @@ html.op-on main > [data-opening]:is([data-opening="shrink-into-intro"], [data-op
 html.op-on main > [data-opening]:is([data-opening="shrink-into-intro"], [data-opening="camera-push"], [data-opening="reel-from-words"]) + [data-op-next] > .op-stage {
   position: sticky; top: 0; height: 100svh; display: grid; align-content: center;
 }
-/* shrink: the intro lies under the hero; the picture lands in it */
+/* shrink: the intro lies under the hero; the picture lands in it; its words wait hidden until it has landed */
 html.op-on main > [data-opening="shrink-into-intro"] + [data-op-next] { z-index: 1; }
+html.op-on main > [data-opening]:is([data-opening="shrink-into-intro"], [data-opening="camera-push"]) + [data-op-next] :is(.op-intro__text, .op-chapter__text) {
+  opacity: 0; translate: 0 16px; visibility: hidden; transition: opacity 300ms var(--op-ease), translate 300ms var(--op-ease), visibility 0s linear 300ms;
+}
+html.op-on main > [data-opening]:is([data-opening="shrink-into-intro"], [data-opening="camera-push"]) + [data-op-next][data-op-landed] :is(.op-intro__text, .op-chapter__text) {
+  opacity: 1; translate: 0 0; visibility: visible; transition: opacity 800ms var(--op-ease), translate 1000ms var(--op-ease), visibility 0s;
+}
 /* push: the next chapter comes over the pushed picture from 0.7 */
 html.op-on main > [data-opening="camera-push"] + [data-op-next] { z-index: 3; }
 html.op-on main > [data-opening="camera-push"] + [data-op-next] > .op-stage {
@@ -112,14 +118,15 @@ html.op-on [data-op-next] > .op-edge[data-edge="line"] { height: var(--op-edge-h
 [data-op-next] > .op-edge[data-edge="line"] > svg { display: block; width: 100%; height: 100%; fill: currentColor; }
 
 /* ---------------------------------------------------------------- object-assembles: the stage after the hero
-   The product's own outline (an inline svg the builder draws from the product photograph, in its coordinates) and the
-   photograph share one box, about 45% of the width; a short list names a part a beat at the stage's foot. Without the
-   opening the photograph stands with the list under it. */
+   The product photograph in its parts: the same cut-out picture once a part ([data-op-part], each cut by its own
+   clip-path polygon in percent), lying apart over the stage from the first frame and brought together a part a beat;
+   a short list names a part a beat at the stage's foot. Only the photograph, never a drawing beside it. Without the
+   opening the photograph stands whole with the list under it. */
 .op-build { position: relative; display: grid; gap: var(--s-6); }
 .op-build > h2 { margin: 0; }
 .op-build__object { position: relative; margin: 0; width: min(100%, 640px); justify-self: center; }
 .op-build__object > img { display: block; width: 100%; height: auto; }
-.op-build__draw { display: none; }
+.op-build__object > [data-op-part] { display: none; }
 .op-build__says { display: grid; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
 .op-build__says > li { display: grid; gap: var(--s-1); }
 .op-build__says b { font: 500 var(--t-h3)/1.25 var(--font-display); }
@@ -127,13 +134,9 @@ html.op-on [data-op-next] > .op-edge[data-edge="line"] { height: var(--op-edge-h
 html.op-on main > [data-opening="object-assembles"] + [data-op-next] { min-height: calc(var(--op-travel, 280svh) + 100svh); padding-block: 0; }
 html.op-on main > [data-opening="object-assembles"] + [data-op-next] > .op-stage { position: sticky; top: 0; height: 100svh; }
 html.op-on .op-build { height: 100%; grid-template-rows: auto 1fr auto; padding-block: calc(var(--nav) + var(--s-6)) var(--s-8); align-items: center; }
-html.op-on .op-build__object { width: min(46vw, calc((100svh - 2 * var(--nav) - 220px) * var(--op-aspect, 1.16)), 680px); }
-html.op-on .op-build__draw { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--ink); opacity: calc(1 - .9 * var(--op-photo, 0)); }
-html.op-on .op-build__draw :is(path, line, circle, ellipse, rect, polyline) {
-  fill: none; stroke: currentColor; stroke-width: var(--op-stroke, 1.5); vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round;
-  stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--op-d, 0));
-}
-html.op-on .op-build__object > img { opacity: var(--op-photo, 0); }
+html.op-on .op-build__object { overflow: visible; contain: none; width: min(50vw, calc((100svh - 2 * var(--nav) - 220px) * var(--op-aspect, 1.16)), 720px); }
+html.op-on .op-build__object > img:not([data-op-part]) { visibility: hidden; }
+html.op-on .op-build__object > [data-op-part] { display: block; position: absolute; inset: 0; width: 100%; height: 100%; will-change: translate; }
 /* one word a beat: the beat's own word and line come up in place of the last one's */
 html.op-on .op-build__says { position: relative; min-height: 4.5em; }
 html.op-on .op-build__says > [data-op-say] { position: absolute; left: 0; bottom: 0; opacity: 0; translate: 0 20px; transition: opacity 700ms var(--op-ease), translate 1000ms var(--op-ease); }

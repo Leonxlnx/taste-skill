@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- opening: object-assembles (references/motion.md, The opening; assets/openings/index.json). For a physical product only: after the hero the product's own outline is drawn a part a beat (4 to 6 beats of 0.7 screen, one word a beat), the parts come apart and back, and it ends on the product photograph. The outline is the product's, drawn over its photograph in its pixels, never a generic shape (Otto, Rivian).
+<!-- opening: object-assembles (references/motion.md, The opening; assets/openings/index.json). For a physical product only: after the hero its own photograph lies in its parts over the stage and comes together a part a beat (4 to 6 beats of 0.7 screen, one word a beat), ending whole. Only the photograph, cut by polygons: never a drawing or an illustration beside it (Otto, Rivian).
      Lay it on the dealt hero: copy the hero section of its template as the PLAN says, then add what this file marks
      (data-opening on the hero, the assembly section after it), and build the section after it from the second block below. Every [bracket] is
      replaced before the page ships. Without script, under 768px and with reduced motion the hero and the next section
@@ -18,20 +18,19 @@
   <!-- any hero; it keeps its template whole and carries the mark only -->
   <section class="hero hero--[dealt id]" data-opening="object-assembles" [the template's attributes]>[the dealt hero]</section>
 
-  <!-- the stage: the outline in the photograph's own coordinates (viewBox = its pixel size), each part a <g data-op-beat>
-       with pathLength="1" on every stroke; data-op-dx / data-op-dy (in those pixels) and data-op-apart="<beat>" on the
-       parts that come away and back in that beat; one <li data-op-say> a beat -->
+  <!-- the stage: the product photograph in its parts, never a drawing beside it: the same cut-out picture once a part,
+       each cut by a clip-path polygon in percent of the picture; data-op-dx / data-op-dy (percent of the picture) where
+       the part lies at the start, all apart from the first frame so the stage is never bare, and data-op-beat the beat
+       it comes into place; one <li data-op-say> a beat, the last one the product whole -->
   <section data-op-next id="[made]" aria-labelledby="[made]-h">
     <div class="op-stage">
       <div class="wrap op-build">
         <h2 id="[made]-h">[Four parts, one lamp]</h2>
         <figure class="op-build__object" style="--op-aspect: [width / height]">
-          <img src="[the product photograph, cut out]" width="[w]" height="[h]" alt="[...]">
-          <svg class="op-build__draw" viewBox="0 0 [w] [h]" aria-hidden="true">
-            <g data-op-beat="0" data-op-dy="[90]" data-op-apart="[3]">[the first part's strokes]</g>
-            <g data-op-beat="1">[the second part]</g>
-            <g data-op-beat="2" data-op-dx="[70]" data-op-dy="[-50]" data-op-apart="[3]">[the third part]</g>
-          </svg>
+          <img src="[the product photograph, cut out on a transparent ground]" width="[w]" height="[h]" alt="[...]">
+          <img data-op-part data-op-beat="0" data-op-dx="[0]" data-op-dy="[22]" style="clip-path: polygon([the first part])" src="[the same picture]" alt="">
+          <img data-op-part data-op-beat="1" data-op-dx="[-16]" data-op-dy="[-8]" style="clip-path: polygon([the second part])" src="[the same picture]" alt="">
+          <img data-op-part data-op-beat="2" data-op-dx="[14]" data-op-dy="[-18]" style="clip-path: polygon([the third part])" src="[the same picture]" alt="">
         </figure>
         <ol class="op-build__says">
           <li data-op-say><b>[Oak]</b><span>[One line on that part.]</span></li>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pivot: a desk lamp of oak, steel and aluminium · opening demo</title>
-<meta name="description" content="Demo of the object-assembles opening: after the hero the lamp's own outline is drawn part by part, comes apart and back, and ends on its photograph.">
+<meta name="description" content="Demo of the object-assembles opening: after the hero the lamp's own photograph lies in its parts and comes together a part a beat.">
 <script>(d=>{d.classList.add('m-enter');const done=()=>d.classList.add('m-enter-done'),t=setTimeout(done,1200);addEventListener('DOMContentLoaded',()=>{clearTimeout(t);setTimeout(done,100)},{once:true})})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
@@ -50,36 +50,18 @@
     </div></div>
   </section>
 
-  <!-- the opening's other half: the lamp's own outline, drawn in the photograph's coordinates (viewBox = its pixels),
-       a part a beat: data-op-beat on each part, data-op-dx/dy and data-op-apart where a part comes away and back -->
+  <!-- the opening's other half: the lamp's own photograph in its parts, the same cut-out render once a part, each cut by
+       a clip-path polygon in percent; all apart from the first frame (data-op-dx / data-op-dy, percent of the picture),
+       brought together a part a beat (data-op-beat) -->
   <section data-op-next id="made" aria-labelledby="made-h">
     <div class="op-stage">
       <div class="wrap op-build">
         <h2 id="made-h">Four parts, one lamp</h2>
         <figure class="op-build__object" style="--op-aspect: 1.164">
-          <img src="../../layout/img/render-desk-lamp-orange.webp" srcset="../../layout/img/render-desk-lamp-orange-733.webp 733w, ../../layout/img/render-desk-lamp-orange.webp 1466w" sizes="640px" width="1466" height="1259" alt="The Pivot desk lamp, assembled">
-          <svg class="op-build__draw" viewBox="0 0 1466 1259" aria-hidden="true">
-            <g data-op-beat="0" data-op-dy="90" data-op-apart="3">
-              <ellipse cx="279" cy="1003" rx="270" ry="74" pathLength="1"/>
-              <path d="M9 1003 V1058 A270 74 0 0 0 549 1058 V1003" pathLength="1"/>
-            </g>
-            <g data-op-beat="1" data-op-dx="-40" data-op-apart="3">
-              <ellipse cx="281" cy="966" rx="92" ry="23" pathLength="1"/>
-              <circle cx="282" cy="895" r="52" pathLength="1"/>
-              <path d="M232 870 L378 96 M322 866 L468 100" pathLength="1"/>
-              <path d="M300 838 L311 829 L299 803 L321 785 L308 758 L331 740 L318 714 L341 696 L328 670 L351 652 L338 625 L360 607 L348 581 L370 563 L358 537 L380 519 L367 492 L390 474 L377 448 L400 430 L387 404 L410 386 L397 359 L419 341 L407 315 L418 306" pathLength="1"/>
-              <rect x="382" y="18" width="140" height="90" rx="45" pathLength="1"/>
-              <path d="M520 40 L1078 45 M520 80 L1078 84" pathLength="1"/>
-              <rect x="1070" y="22" width="106" height="82" rx="41" pathLength="1"/>
-              <path d="M1132 100 L1150 122 M1166 94 L1186 120" pathLength="1"/>
-            </g>
-            <g data-op-beat="2" data-op-dx="70" data-op-dy="-50" data-op-apart="3">
-              <ellipse cx="1182" cy="130" rx="68" ry="16" pathLength="1"/>
-              <path d="M1114 132 C1036 222 976 398 966 560" pathLength="1"/>
-              <path d="M1250 130 C1330 216 1396 382 1412 546" pathLength="1"/>
-              <ellipse cx="1189" cy="562" rx="224" ry="46" pathLength="1"/>
-            </g>
-          </svg>
+          <img src="../../layout/img/render-desk-lamp-orange.webp" srcset="../../layout/img/render-desk-lamp-orange-733.webp 733w, ../../layout/img/render-desk-lamp-orange.webp 1466w" sizes="720px" width="1466" height="1259" alt="The Pivot desk lamp, assembled">
+          <img data-op-part data-op-beat="0" data-op-dx="0" data-op-dy="22" style="clip-path: polygon(0.0% 72.9%, 12.8% 72.9%, 12.8% 75.3%, 25.4% 75.3%, 25.4% 72.9%, 38.3% 72.9%, 38.3% 75.5%, 100.0% 75.5%, 100.0% 100.0%, 0.0% 100.0%)" src="../../layout/img/render-desk-lamp-orange.webp" width="1466" height="1259" alt="">
+          <img data-op-part data-op-beat="1" data-op-dx="-16" data-op-dy="-8" style="clip-path: polygon(12.1% 75.3%, 26.1% 75.3%, 36.4% 9.4%, 75.2% 9.4%, 81.7% 8.7%, 81.7% 0.0%, 24.0% 0.0%, 12.1% 67.2%)" src="../../layout/img/render-desk-lamp-orange.webp" width="1466" height="1259" alt="">
+          <img data-op-part data-op-beat="2" data-op-dx="14" data-op-dy="-18" style="clip-path: polygon(64.8% 8.3%, 75.2% 8.3%, 75.2% 9.4%, 81.7% 8.7%, 100.0% 8.3%, 100.0% 50.8%, 64.8% 50.8%)" src="../../layout/img/render-desk-lamp-orange.webp" width="1466" height="1259" alt="">
         </figure>
         <ol class="op-build__says">
           <li data-op-say><b>Oak</b><span>The base, turned from one piece, 30 cm across.</span></li>

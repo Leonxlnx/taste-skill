@@ -22,6 +22,7 @@
                                  ([data-op-land]); reel-from-words: from the picture's own frame to the whole screen;
                                  camera-push: the scale about data-op-focus (never past 1.3 screen pixels a file pixel)
      .is-on                      the crossing pictures ([data-op-cross]) and the beats of an assembly ([data-op-say])
+     data-op-landed on the next  the intro's or the chapter's words come in once its picture has landed
    Below 768px, with reduced motion, without script and in a still (HeadlessChrome without data-motion="live") nothing
    is held or moved: the hero and the next section stand as a plain stack, each picture in its place.
 
@@ -118,7 +119,8 @@
       for (const el of [picture, ...crosses, reelMedia]) unplace(el);
       for (const w of words) w.style.removeProperty('translate');
       for (const el of [...crosses, ...says]) el.classList.remove('is-on');
-      for (const p of parts) { p.style.removeProperty('--op-d'); p.style.removeProperty('translate'); }
+      for (const p of parts) p.style.removeProperty('translate');
+      if (next) next.removeAttribute('data-op-landed');
       at = -1;
       return;
     }
@@ -185,13 +187,17 @@
     const p = clamp(s / end);
     hero.style.setProperty('--op-p', p.toFixed(4));
     if (next) next.style.setProperty('--op-p', p.toFixed(4));
-    const fade = span(p, 0, kind === 'sheet-rises' ? 0.45 : 0.3);
+    // the hero's words are gone by 0.3 screen of scroll, before the picture or an edge reaches them
+    const fade = smooth(span(s, 0, 0.3 * m.vh));
     hero.style.setProperty('--op-fade', fade.toFixed(4));
     hero.toggleAttribute('data-op-gone', fade >= 0.98);
     const done = p >= 1;
     if (done !== hero.hasAttribute('data-op-done')) hero.toggleAttribute('data-op-done', done);
     // the push's next chapter arrives from 0.7 and takes the pointer once it is there
     if (next) next.toggleAttribute('data-op-in', kind === 'camera-push' ? p > 0.85 : true);
+    // the intro's words wait hidden until the picture has landed (0.85); the next chapter's words until its picture
+    // fills the stage
+    if (next) next.toggleAttribute('data-op-landed', kind === 'shrink-into-intro' ? p >= 0.85 : kind === 'camera-push' ? p >= 0.97 : true);
     if (nav && bleed) {
       const bar = nav.offsetHeight || 72;
       const photoNext = !!(stage && stage.querySelector('[data-chapter="photo"]'));
@@ -225,15 +231,18 @@
       picture.style.transformOrigin = `${fx}% ${fy}%`;
       picture.style.transform = `scale(${z.toFixed(4)})`;
       // the next chapter opens where the subject opens (data-op-window "x y w h" in percent of the hero: the door, the
-      // laptop's screen): it shows there from 0.5, carried by the camera, and widens to the whole stage from 0.62 to 1
+      // laptop's screen): it shows in that opening from 0.45, carried by the camera, and from 0.55 the opening itself
+      // grows about its own middle, its own shape, until it covers the stage at 0.95: the step through the door
       const win = (picture.getAttribute('data-op-window') || '').trim().split(/\s+/).map(parseFloat);
       if (stage && win.length === 4 && win.every((v) => !isNaN(v))) {
         const W0 = { x: win[0] * m.vw / 100, y: win[1] * m.h / 100, w: win[2] * m.vw / 100, h: win[3] * m.h / 100 };
         const Fx = fx * m.vw / 100, Fy = fy * m.h / 100;
         const W = { x: Fx + z * (W0.x - Fx), y: Fy + z * (W0.y - Fy), w: z * W0.w, h: z * W0.h };
-        const o = smooth(span(p, 0.62, 1));
-        const R = { x: lerp(W.x, 0, o), y: lerp(W.y, 0, o), w: lerp(W.w, m.vw, o), h: lerp(W.h, m.vh, o) };
-        stage.style.opacity = span(p, 0.5, 0.6).toFixed(3);
+        const cx = W.x + W.w / 2, cy = W.y + W.h / 2;
+        const cover = Math.max(2 * Math.max(cx, m.vw - cx) / W.w, 2 * Math.max(cy, m.vh - cy) / W.h);
+        const g = 1 + (cover - 1) * Math.pow(span(p, 0.55, 0.95), 2.2);
+        const R = { x: cx - W.w * g / 2, y: cy - W.h * g / 2, w: W.w * g, h: W.h * g };
+        stage.style.opacity = span(p, 0.45, 0.52).toFixed(3);
         stage.style.clipPath = p >= 1 ? '' : `inset(${R.y.toFixed(1)}px ${(m.vw - R.x - R.w).toFixed(1)}px ${(m.vh - R.y - R.h).toFixed(1)}px ${R.x.toFixed(1)}px)`;
         stage.style.translate = '0 0';
       }
@@ -242,11 +251,11 @@
       const q = smooth(span(p, 0, 0.9));
       const F = m.frame, R = { x: lerp(F.x, 0, q), y: lerp(F.y, 0, q), w: lerp(F.w, m.vw, q), h: lerp(F.h, m.vh, q) };
       if (m.reelBox) place(reelMedia, m.reelBox, R, reelMedia.__opPos || (reelMedia.__opPos = pos(reelMedia)));
-      // each word keeps beside the picture's edge until it has gone data-op-part (18vw) out; then the picture passes
-      // under it
-      const part = Math.min((R.w - F.w) / 2, (parseFloat(hero.getAttribute('data-op-part')) || 18) * m.vw / 100);
+      // each word keeps its gap to the picture's edge and goes ahead of it to the screen's edge and out: the picture
+      // never runs over a word; they fade as they reach the edge
+      const part = (R.w - F.w) / 2;
       words.forEach((w, i) => { w.style.translate = `${((m.sides[i] || 1) * part).toFixed(1)}px 0`; });
-      hero.style.setProperty('--op-out', span(p, 0.84, 0.98).toFixed(4));
+      hero.style.setProperty('--op-out', smooth(span(q, 0.45, 0.7)).toFixed(4));
       // at the end the next section's own film takes over at the same place and time
       const handed = p >= 0.97;
       if (handed !== hero.hasAttribute('data-op-handed')) {
@@ -256,22 +265,20 @@
     }
   }
 
-  /* ---- the assembly: a beat every 0.7 screen, the strokes of the beat's parts drawn by the scroll, the parts that
-     separate apart and back, the photograph at the last beat; one word a beat ---- */
+  /* ---- the assembly: the product photograph in its parts (the same picture, cut a part by a polygon), apart over the
+     stage from the first frame (an exploded view) and brought together a part a beat, 0.7 screen a beat; one word a
+     beat. Never a drawing beside the photograph. ---- */
   function build(s, force) {
-    // it starts as the section comes up (half a screen before it holds), so the stage is never bare, and the
-    // photograph rests for the last half screen of the hold
+    // it starts as the section comes up (half a screen before it holds), and the assembled lamp rests for the last
+    // half screen of the hold
     const into = scrollY - m.nextTop + 0.5 * m.vh, p = clamp(into / m.travel);
     next.style.setProperty('--op-p', p.toFixed(4));
     const x = p * beats;
     for (const el of parts) {
-      const b = +el.getAttribute('data-op-beat'), t = clamp(x - b);
-      el.style.setProperty('--op-d', t.toFixed(4));
+      const t = smooth(clamp(x - +el.getAttribute('data-op-beat')));
       const dx = parseFloat(el.getAttribute('data-op-dx')) || 0, dy = parseFloat(el.getAttribute('data-op-dy')) || 0;
-      if (dx || dy) { const sep = Math.sin(Math.PI * clamp(x - (parseFloat(el.getAttribute('data-op-apart')) || 0))); el.style.translate = `${(dx * sep).toFixed(1)}px ${(dy * sep).toFixed(1)}px`; }
+      el.style.translate = `${(dx * (1 - t)).toFixed(2)}% ${(dy * (1 - t)).toFixed(2)}%`;
     }
-    // the photograph comes in over the last half beat, the drawing giving way under it
-    next.style.setProperty('--op-photo', smooth(clamp((x - (beats - 0.55)) / 0.5)).toFixed(4));
     const i = Math.min(beats - 1, Math.floor(x));
     if (i !== at || force) { at = i; says.forEach((el, n) => el.classList.toggle('is-on', n === i)); }
   }
