@@ -350,7 +350,8 @@ export function dealMove({ brief = '', page = '', client = '', recent = [], fact
     ax = { unit: 'items', points: [] };
     beats = ['each named item of the brief with one fact; one grows to the stage'];
   }
-  move.axis = { unit: ax.unit, text: ax.points.length ? axisText(ax) : 'none: the named items', from: ax.points[0]?.value || '', to: ax.points[ax.points.length - 1]?.value || '', points: ax.points.map((p) => ({ value: String(p.value), ...(p.assumed ? { assumed: true } : {}), ...(p.quote ? { quote: p.quote } : {}) })) };
+  const end = (p) => (p ? p.value + (p.assumed && !/Assumed/.test(p.value) ? ' (Assumed)' : '') : '');
+  move.axis = { unit: ax.unit, text: ax.points.length ? axisText(ax) : 'none: the named items', from: end(ax.points[0]), to: end(ax.points[ax.points.length - 1]), points: ax.points.map((p) => ({ value: String(p.value), ...(p.assumed ? { assumed: true } : {}), ...(p.quote ? { quote: p.quote } : {}) })) };
   if (ax.suspects) Object.assign(move.axis, { suspects: ax.suspects, culprit: ax.culprit });
   if (ax.restated) move.axis.restated = ax.restated;
   move.beats = beats.filter(Boolean).slice(0, 6);

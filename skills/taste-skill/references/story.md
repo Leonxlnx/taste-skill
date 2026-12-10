@@ -31,7 +31,9 @@ A float leads to a clue, or a delayed call changes three teams’ times. Map eve
 copy-lint FAILs notes without the block, an unknown shape, an empty thread or an unmapped required beat [copy-story]. The
 checker WARNs a page that drifts from the planned order [spine-drift], three bare labels in a row
 [label-run], a thread that never comes back [thread-lost], a close that answers nothing in the hero
-[close-unanswered] and grounds that stripe a chaptered page [stripe-grounds].
+[close-unanswered], grounds that stripe a chaptered page [stripe-grounds], a held stage of the move with no readout on
+its beats [held-readout] and hour words on a move whose axis is no time of day [axis-hours]. With a move dealt,
+copy-lint FAILs a Turn line without `axis: <from> → <to>` or with an end that is neither the brief's nor marked Assumed.
 
 ## The turn
 

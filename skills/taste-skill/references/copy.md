@@ -127,7 +127,7 @@ Asks:
 ## Story
 Shape: <id from library/stories.json, and why the brief fits it>
 Thread: <the one record, object, person or time that travels; its name and numbers>
-Turn: <the section where something changes, and what changes>
+Turn: #<the section where something changes> | <its kind> | <what changes> | axis: <from> → <to> (after the plan: its move line's axis, each end the brief's or marked Assumed)
 Bookend: <what the close brings back from the hero, and what it adds>
 Short: <include only when quoting the brief’s request for a small page>
 Spine:

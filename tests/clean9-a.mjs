@@ -291,6 +291,52 @@ try {
     assert.ok(on.moment.kind === 'own' && on.moment.row === '#pass' && !on.scene, 'the signature on the pass routes keeps the held slot against the scene: ' + JSON.stringify(on.moment));
     ok('item 6: a Signature line naming the move\'s fact keeps the held slot (Feld\'s brewery on #music-school in 4 seeds, Steinbock\'s pass routes against ' + off.moment.id + '); one naming something else leaves the dealt scene');
   }
+  // ---------------------------------------------------------------- item 7: the axis on the Turn line, the readout on the stage
+  if (want(7)) {
+    // copy-lint copy-story: with a move dealt, the Turn line carries axis: <from> → <to>, each end the brief's or Assumed
+    const { dir } = plan('lint-osteria', R25[2].inputs, R25[2].seed);
+    const notesFile = path.join(dir, '.taste-skill', 'copy.md');
+    const lint = (turnLine) => {
+      fs.writeFileSync(notesFile, '# Copy notes\n\n## Story\nShape: day-with-it\nThread: the afternoon\nTurn: ' + turnLine + '\nBookend: the door\nSpine:\n- H1: x | beat: arrival | section: #top\n');
+      let out = ''; try { out = execFileSync(process.execPath, [path.join(skill, 'scripts', 'copy-lint.mjs'), notesFile, '--json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); } catch (e) { out = e.stdout; }
+      return JSON.parse(out).files[0].findings.filter((f) => f.id === 'copy-story' && /axis/.test(f.msg));
+    };
+    const none = lint('#pasta | time | the dough to the door');
+    assert.ok(none.length === 1 && none[0].sev === 'FAIL' && /carries no axis: the plan deals the clock move/.test(none[0].msg) && /axis: 14:00 \(Assumed\) → 21:00 \(Assumed\)/.test(none[0].fix), 'no axis: FAIL with the move line\'s axis to copy: ' + JSON.stringify(none));
+    assert.deepEqual(lint('#pasta | time | the dough to the door | axis: 14:00 (Assumed) → 21:00 (Assumed)'), [], 'the move line\'s axis passes');
+    assert.deepEqual(lint('#pasta | time | the dough | axis: the afternoon → 18:00'), [], 'the brief\'s own words and figures pass');
+    const late = lint('#pasta | time | the dough | axis: 18:00 → 23:00');
+    assert.ok(late.length === 1 && late[0].sev === 'FAIL' && /"23:00" is neither in the brief nor marked Assumed/.test(late[0].msg), 'an end the brief never gave, unmarked, FAILs: ' + JSON.stringify(late));
+    fs.rmSync(path.join(dir, '.taste-skill', 'plan.json'));
+    assert.deepEqual(lint('#pasta | time | the dough to the door'), [], 'no plan, no move: no axis asked');
+    // story-check: held-readout and axis-hours on the move's held stage (Tracewell r25's "hour one of a held day")
+    const { storyFindings, storyProbe } = await import(pathToFileURL(path.join(skill, 'scripts', 'story-check.mjs')).href);
+    const trail = { id: 'trail', fact: 'cause', axis: { unit: 'ms', text: '0 ms (Assumed) → 2.01 s (Assumed)' }, readout: 'the suspect\'s figure (ms, queries)' };
+    const clock = { id: 'clock', fact: 'time', axis: { unit: 'hours', text: '14:00 (Assumed) → 18:00 → 21:00 (Assumed)' }, readout: 'the hour' };
+    const page = (text, readout) => ({ h1: 'Find the slow span', sections: [{ id: 'top', sel: 'main > section#top', hero: true, h2: '', text: 'Find the slow span' }, { id: 'trace', sel: 'main > section#trace', h2: 'Where the 2.31 seconds went', text, readout, stageText: '' }] });
+    const ids = (P, plan) => storyFindings(P, { plan }).filter((f) => ['held-readout', 'axis-hours'].includes(f.check)).map((f) => f.check + ':' + f.sev);
+    const r25 = page('Hour one of a held day of 2.31 seconds: the request arrives', false);
+    assert.deepEqual(ids(r25, { story: 'work-path', move: trail, moment: { kind: 'architecture', row: '#trace' } }).sort(), ['axis-hours:WARN', 'held-readout:WARN'], 'r25 Tracewell\'s stage: no readout, hour words on a ms axis');
+    assert.deepEqual(ids(page('Services 180 ms, then the queue: 1.42 s', true), { story: 'work-path', move: trail, moment: { kind: 'own', row: '#trace' } }), [], 'a readout and the axis\'s own units pass');
+    assert.deepEqual(ids(page('In the evening, 18:00: the door opens', true), { story: 'day-with-it', move: clock, moment: { kind: 'architecture', row: '#trace' } }), [], 'hours on a clock pass');
+    assert.deepEqual(ids(r25, { story: 'work-path', moment: { kind: 'architecture', row: '#trace' } }), [], 'a plan without a move is not asked');
+    // the probe reads the readout and the words of the track a section stands in (headless Chrome)
+    const { startChrome, CPU_GL } = await import(pathToFileURL(path.join(skill, 'scripts', 'lib', 'browser.mjs')).href);
+    const b = startChrome({ base: path.join(work, 'chrome'), args: ['--hide-scrollbars', '--mute-audio', ...CPU_GL, '--window-size=1280,800'] });
+    try {
+      await b.ready;
+      const { targetId } = await b.call('Target.createTarget', { url: 'about:blank' });
+      const { sessionId } = await b.call('Target.attachToTarget', { targetId, flatten: true });
+      const S = (m, p = {}) => b.call(m, p, sessionId);
+      await S('Runtime.enable');
+      const html = '<main><section id="top" class="hero"><h1>Find the slow span</h1></section><div data-ar-track><div class="stage"><span data-readout>1.42 s</span> hour one</div><section id="trace"><h2>Where it went</h2><p>Services</p></section></div><section id="plain"><h2>Plain</h2><p>text</p></section></main>';
+      await S('Runtime.evaluate', { expression: 'document.open(); document.write(' + JSON.stringify(html) + '); document.close(); 1', returnByValue: true });
+      const P = (await S('Runtime.evaluate', { expression: '(' + storyProbe.toString() + ')()', returnByValue: true })).result.value;
+      const tr = P.sections.find((s) => s.id === 'trace'), pl = P.sections.find((s) => s.id === 'plain');
+      assert.ok(tr && tr.readout === true && /hour one/.test(tr.stageText) && pl && pl.readout === false && pl.stageText === '', 'the probe: the track\'s readout and words for its section: ' + JSON.stringify([tr, pl]));
+    } finally { try { await b.close(); } catch { b.kill(); } }
+    ok('item 7: copy-lint FAILs a Turn line without the move\'s axis or with an end neither the brief\'s nor Assumed; story-check WARNs held-readout and axis-hours (r25 Tracewell\'s "hour one of a held day"), the probe reads the track\'s readout');
+  }
 } finally {
   fs.rmSync(work, { recursive: true, force: true });
 }

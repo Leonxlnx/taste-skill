@@ -4539,6 +4539,8 @@ const checks = [
   { id: 'close-unanswered', sev: 'WARN', what: 'the close loses the opening audience or action' },
   { id: 'stripe-grounds', sev: 'WARN', what: 'a chapters or two-part-promise page whose ground changes inside a chapter or at every section' },
   { id: 'chapter-nav', sev: 'FAIL', what: 'a chapter-nav or contents-row link that misses its id (FAIL); a bar of under four or over six chapters, a label no chapter head carries (WARN)' },
+  { id: 'held-readout', sev: 'WARN', what: 'the held stage of the plan’s move shows no readout (data-readout, or the day’s clock data-ar-clock) on its beats' },
+  { id: 'axis-hours', sev: 'WARN', what: 'hour words (hour one, a held day, in the evening) on the held stage of a move whose axis is no time of day' },
 ];
 const fixes = {
   'spine-drift': 'build the sections in the spine’s order, or change the spine and say why (references/story.md)',
@@ -4547,9 +4549,11 @@ const fixes = {
   'close-unanswered': 'let the close bring back the hero’s line, field or object with the one fact the page earned',
   'stripe-grounds': 'one ground for each chapter run or half, changing only where one begins',
   'chapter-nav': 'point every link at its chapter’s id; four to six chapters; the link and the chapter head say the same name',
+  'held-readout': 'put the move’s readout in the stage (the hour, the level, the figure: the plan’s move line), marked data-readout, changing at every beat',
+  'axis-hours': 'name each beat in the axis’s own units, as the move line’s readout and beats do; hours only on a clock',
 };
 const summary = [
-  '  story      spine-drift, label-run, thread-lost, close-unanswered, stripe-grounds (WARN), chapter-nav (FAIL: a link',
+  '  story      spine-drift, label-run, thread-lost, close-unanswered, stripe-grounds, held-readout, axis-hours (WARN), chapter-nav (FAIL: a link',
   '             that misses its id), read once at the first width with the plan and the copy notes (references/story.md)',
 ].join('\n');
 const flags = [];
