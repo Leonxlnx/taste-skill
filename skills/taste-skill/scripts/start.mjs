@@ -1822,12 +1822,45 @@ if (cmd === 'deal') {
   // a pinned moment goes)
   const { dealOpening, openingLines } = await import('./openings.mjs');
   const openingFlag = typeof opt('opening') === 'string' ? opt('opening') : null;
-  const openingDeal = openingFlag === 'none' ? { pick: null }
+  let openingDeal = openingFlag === 'none' ? { pick: null }
     : openingFlag ? dealOpening({ force: openingFlag })
     : keep ? (keep.opening?.id ? dealOpening({ force: keep.opening.id }) : { pick: null })
     : dealOpening({ page, hero: hero.id, form, trade, has: [...assets, ...(photoOnPage ? ['photo'] : [])], brief: briefWords, architecture: architecture.pick.id, seed,
         sceneHero: sceneHero || pictureDeal.pick.family === 'three' });
-  const opening = openingDeal.pick ? { id: openingDeal.pick.id, row: (rows[1] || '').split('|')[0].trim() || null } : null;
+  let opening = openingDeal.pick ? { id: openingDeal.pick.id, row: (rows[1] || '').split('|')[0].trim() || null } : null;
+  // the opening and the held stage never share a row (clean-8c item 2; r24 Osteria's day-journey and Feld's chapter-half
+  // were dealt on the row the opening lands on, the builder's Turn line naming the row after the hero: Osteria's builder
+  // moved the turn a row on and its kept plan still printed the old row, Feld's dropped the opening). The opening lands on
+  // the row after the hero (data-op-next); a held architecture or the builder's own stage there takes the next free row
+  // after it (the turn's beat first; no pattern, move or pin on it, not practical, not the close) and shows the turn's
+  // object one step on. A scene or a kit section keeps the row its fit chose, and the page takes no opening, as when no
+  // row is free. A kept plan's stage follows a Turn line moved since, never onto the opening's row
+  {
+    const rowId = (x) => String(x || '').trim().split(/\s/)[0];
+    const landing = opening?.row || '';
+    const ownStage = big && ['architecture', 'own'].includes(big.kind);
+    if (keep && ownStage && turn.from === 'copy.md' && turn.row && rowId(turn.row) !== rowId(big.row) && rowId(turn.row) !== rowId(landing) && contentRows.some(r => rowId(r.id) === rowId(turn.row)))
+      big = { ...big, row: turn.row, beat: turn.beat || big.beat };
+    if (opening && landing && big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) && rowId(big.row) === rowId(landing)) {
+      const last = rowId((rows[rows.length - 1] || '').split('|')[0]);
+      const taken = new Set([...(library.pinned || []).map(rowId), rowId(sceneAt), rowId(signatureRow !== turn.row ? signatureRow : '')]);
+      const at = contentRows.findIndex(r => rowId(r.id) === rowId(landing));
+      const free = ownStage && at >= 0 ? contentRows.slice(at + 1).filter(r => rowId(r.id) !== last && !taken.has(rowId(r.id)) && !['booking', 'closing-action'].includes(r.family) && !['practical', 'close'].includes(rowBeat(rowId(r.id)))) : [];
+      // (a row without a library pattern first; on a row with one the stage takes its place, as an architecture takes a kit section's)
+      const plain = free.filter(r => !library.sections.some(s => rowId(s.row) === rowId(r.id)));
+      const to = plain.find(r => rowBeat(rowId(r.id)) === turn.beat) || free.find(r => rowBeat(rowId(r.id)) === turn.beat) || plain[0] || free[0];
+      if (to) {
+        big = { ...big, row: rowId(to.id) };
+        library.sections = library.sections.filter(s => rowId(s.row) !== big.row);
+        // a scroll detail dealt to that row goes to a row that has none yet (as beside a kit section that holds)
+        for (const m of library.motion.filter(m => rowId(m.on) === big.row)) {
+          const busy = new Set([big.row, rowId(landing), ...library.motion.map(x => rowId(x.on))]);
+          const other = contentRows.find(r => !busy.has(rowId(r.id)) && rowId(r.id) !== last);
+          m.on = other ? other.id + (other.shows ? ' (' + other.shows.split(' ').slice(0, 8).join(' ') + ')' : '') : 'a content section that has no move yet';
+        }
+      } else { openingDeal = { pick: null, held: true, why: 'the held stage stands on ' + landing + ', the row an opening lands on, and no other row is free for it' }; opening = null; }
+    }
+  }
   if (opening) motion.picks = motion.picks.filter(m => !['photo-chapters', 'pinned-chapters'].includes(m.id));
   // a section runs 0.85 to 1.4 screens and the one held stage 2 to 4 (clean-5 item 4): the page's screens and its words
   // follow the section count and that one stage
@@ -1950,8 +1983,9 @@ if (cmd === 'deal') {
     for (const m of library.motion) {
       if (m.kind === 'text-split-reveal') continue;
       if (kept.length >= 1 || storyHeld) continue;
-      // (a kit scene's row takes no move, it carries its own; a pin never stands on a held row: no two pinned stages)
-      const pool = (m.kind === 'colour-turn' ? turns : [...changing, ...owning]).filter(r => r === storyRow && !(r === held && (big?.kind === 'scene' || /pin/.test(m.kind))));
+      // (a kit scene's row takes no move, it carries its own; a pin never stands on a held row: no two pinned stages; the
+      // row the opening lands on is held by the opening)
+      const pool = (m.kind === 'colour-turn' ? turns : [...changing, ...owning]).filter(r => r === storyRow && r !== rowOf(opening?.row) && !(r === held && (big?.kind === 'scene' || /pin/.test(m.kind))));
       const was = rowOf(m.on);
       const row = (pool.includes(was) && !used.has(was) ? was : pool.find(r => !used.has(r))) || '';
       if (!row) continue;
@@ -2040,7 +2074,7 @@ if (cmd === 'deal') {
   // the turn and the motion that shows it (references/story.md, The turn): every motion line below says what it shows
   line('turn', (turn.beat || 'none') + (turn.row ? ' on ' + turn.row : ' (no row of the section plan holds this beat: map it, or write Turn: #<id> | <kind> | <what changes> in copy.md)') + ', shows a ' + (turn.kinds[0] || 'change') + (turn.what ? ': ' + turn.what : '') + ' (' + (turn.from === 'copy.md' ? 'from the Turn line of .taste-skill/copy.md' : 'the shape\'s turn; write Turn: #<id> | <kind> | <what changes> in copy.md to name your own') + '). The big moment shows it with the client\'s own content, and it is the signature.');
   const pad = ' '.repeat(15);
-  architectureLines(architecture, { turnRow: turn.row || '', big: big?.kind || '' }).forEach((l, i) => i ? console.log(pad + l.replace('<skill>', ref)) : line('architecture', l));
+  architectureLines(architecture, { turnRow: turn.row || '', big: big?.kind || '', heldRow: big?.kind === 'architecture' ? big.row || '' : '' }).forEach((l, i) => i ? console.log(pad + l.replace('<skill>', ref)) : line('architecture', l));
   openingLines(openingDeal, { hero: hero.id + (form ? ' (data-form="' + form + '")' : ''), nextRow: opening?.row || '' }).forEach((l, i) => i ? console.log(pad + l.replace('<skill>', ref)) : line('opening', l));
   // the picture idea and the study's numbers (references/picture-idea.md): one picture that carries the hero and comes back
   // (the made grounds in the page's own palette: ground.mjs make wrote limewash-ochre's tokens without --palette; clean-4 item 2, r22 Feld's mauve duotone)

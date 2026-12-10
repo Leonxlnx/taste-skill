@@ -131,15 +131,17 @@ const TRADE_LEANS = {
 const tradeLean = (trade, id) => (TRADE_LEANS[String(trade || '')] || {})[id] || 1;
 const HAND_WORD = { object: 'the object in 3D', photo: 'photographs', ui: 'the product UI', steps: 'steps', range: 'a range', hours: 'hours', parts: 'parts', figures: 'figures', signer: 'someone who signs' };
 
-// the plan lines (start.mjs prints them under "architecture"); turnRow: the id of the turn's section, when known
-export function architectureLines(deal, { turnRow = '', big = '' } = {}) {
+// the plan lines (start.mjs prints them under "architecture"); turnRow: the id of the turn's section, when known; heldRow:
+// the row the stage stands on when the deal moved it off the turn (the opening lands on the turn's row: clean-8c item 2)
+export function architectureLines(deal, { turnRow = '', big = '', heldRow = '' } = {}) {
   const a = deal.pick, out = [];
+  const on = heldRow || turnRow, moved = heldRow && turnRow && heldRow !== turnRow;
   out.push(a.id + ': ' + a.line + ' (' + deal.why + ')');
   if (a.numbers) out.push('numbers: ' + a.numbers);
   if (a.id === 'classic-stack') {
     out.push('pinned: ' + a.pinned + '. Build the sections as dealt.');
   } else {
-    out.push('pinned: ' + a.pinned + (a.holds && turnRow ? ' (the turn: ' + turnRow + ')' : ''));
+    out.push('pinned: ' + a.pinned + (a.holds && on ? (moved ? ' (on ' + on + ': the opening lands on the turn, ' + turnRow + ', so the stage shows it one step on)' : ' (the turn: ' + on + ')') : ''));
     out.push('moves: ' + a.moves);
     out.push('sees: ' + a.sees);
     out.push('needs: ' + a.needs + '. Where the brief gives fewer, find them in the content (states of the view, crops of the photographs, the hours) before you swap.');
@@ -157,7 +159,7 @@ export function architectureLines(deal, { turnRow = '', big = '' } = {}) {
   if (a.id === 'chapter-half') out.push('The panel is a photograph a chapter (the room, the dish, the glass, the work); a chapter without one takes one tone of the page\'s own palette (the ground\'s deeper step, --p-surface, or the brand colour), the same for every such chapter, never a new hue a chapter, so the page keeps one ground plus the panel. A heading crosses the seam (ar-half__cross) only where it holds its contrast on both sides all the way up the screen (a light tone, or a photograph quiet and light along the whole path of the heading); by default the headings stay in the right half.');
   if (a.id === 'indexed-build') out.push('The list carries the words (a number, a name of two or three words, one line that opens when lit); the object is one frame of layers (data-ar-state="<step>" data-ar-keep), photographs of the same thing in one crop and light or the parts of one drawing, never both.');
   if (['day-journey', 'pinned-chapter', 'sideways-chapter', 'snap-chapters'].includes(a.id)) out.push('Its words over each picture: a type-only caption, class sc-caption, over the picture\'s dark area or a soft scrim from its edge, or to the left or right of the picture on the stage ground; never under it (the gate FAILs a caption under a picture, visual-caption), never a filled panel, card or box over the photograph (no background, border or radius on the words).');
-  if (a.id !== 'classic-stack') out.push('Built as dealt: its data-ar-track on ' + (a.holds && turnRow ? turnRow : 'its row') + ' (the gate looks for it). Another one only at plan time, with --architecture <id>, and a line in .taste-skill/copy.md: Swap: <dealt id> to <built id> | <the reason in the content>.');
+  if (a.id !== 'classic-stack') out.push('Built as dealt: its data-ar-track on ' + (a.holds && on ? on : 'its row') + ' (the gate looks for it). Another one only at plan time, with --architecture <id>, and a line in .taste-skill/copy.md: Swap: <dealt id> to <built id> | <the reason in the content>.');
   const rest = deal.pool.filter(p => p.id !== a.id).sort((x, y) => y.weight - x.weight).map(p => p.id);
   if (rest.length) out.push('also fit: ' + rest.join(', ') + ' (your informed choice when the content suits one better: plan again with --architecture <id> and write the Swap line)');
   return out;

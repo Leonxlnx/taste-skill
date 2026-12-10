@@ -104,7 +104,7 @@ export function dealOpening(o) {
 
 // the plan's lines: the first is the opening line, the rest go under it
 export function openingLines(deal, { hero = '', nextRow = '' } = {}) {
-  if (!deal || !deal.pick) return ['none: the hero stands and the held stage below is the page\'s one moment'];
+  if (!deal || !deal.pick) return ['none: ' + (deal && deal.held ? deal.why + ': ' : '') + 'the hero stands and the held stage below is the page\'s one moment'];
   const p = deal.pick;
   return [
     `${p.id}: ${p.line} (${p.from.join(', ')}) · ${p.numbers}`,
