@@ -294,8 +294,9 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
      grounds of little colour (a cream at chroma .006, a brown at .014) pass a grey (.006 at L* 60); so where the mix is a
      mid-tone (OKLab L .35 to .84) of a warm hue (20 to 110 degrees) it keeps --ar-day-floor of chroma at least and its hue
      at 60 to 95 degrees: a taupe, a sand, never a grey and never a rose. A grey page stays grey (its hue is read through
-     the OKLab trick of clean-7 item 1 and its weight is its own chroma); the two ends stay as they are */
-  --ar-day-now: oklch(from oklab(from var(--ar-day-mix) l calc(a * 100) calc(b * 100)) l max(calc(c / 100), calc(var(--ar-day-floor) * clamp(0, (c - .3) / .4, 1) * clamp(0, (h - 10) / 10, 1) * clamp(0, (120 - h) / 10, 1) * clamp(0, (.92 - l) / .08, 1) * clamp(0, (l - .25) / .1, 1))) calc(h + (clamp(60, h, 95) - h) * clamp(0, (c - .3) / .4, 1) * clamp(0, (h - 10) / 10, 1) * clamp(0, (120 - h) / 10, 1) * clamp(0, (.92 - l) / .08, 1) * clamp(0, (l - .25) / .1, 1)));
+     the OKLab trick of clean-7 item 1, the step taken from the read's oklch as backgrounds.css's, and its weight is its
+     own chroma); the two ends stay as they are */
+  --ar-day-now: oklch(from oklch(from oklab(from var(--ar-day-mix) l calc(a * 100) calc(b * 100)) l c h) l max(calc(c / 100), calc(var(--ar-day-floor) * clamp(0, (c - .3) / .4, 1) * clamp(0, (h - 10) / 10, 1) * clamp(0, (120 - h) / 10, 1) * clamp(0, (.92 - l) / .08, 1) * clamp(0, (l - .25) / .1, 1))) calc(h + (clamp(60, h, 95) - h) * clamp(0, (c - .3) / .4, 1) * clamp(0, (h - 10) / 10, 1) * clamp(0, (120 - h) / 10, 1) * clamp(0, (.92 - l) / .08, 1) * clamp(0, (l - .25) / .1, 1)));
   background: var(--ar-day-now); padding-block: 0; position: relative; display: block; }
 .ar-on .ar-day .ar-stage { position: sticky; top: 0; height: var(--ar-vh); width: 100%; min-width: 0; justify-self: stretch; align-self: stretch; display: block; overflow: clip; background: var(--ar-day-now); }
 .ar-on .ar-day .ar-stage > [data-ar-state] { position: absolute; top: calc(var(--ar-top) + 44px + 4vh); bottom: 6vh; aspect-ratio: auto; opacity: 0; scale: 1.04; transition: opacity 600ms var(--ar-ease), scale 900ms var(--ar-ease); }
