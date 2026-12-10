@@ -1,6 +1,6 @@
 {
  "version": 3,
- "generated": "2026-12-07T02:20:52.114Z",
+ "generated": "2026-12-10T07:10:57.075Z",
  "count": 18,
  "dealt": 6,
  "kinds": {
@@ -1268,7 +1268,7 @@
    "reduced": "The statement in ink.",
    "phone": "The full paragraph stays in flow with the same change of ink. Reduced motion holds the final colour.",
    "maxPerPage": 1,
-   "weight": 1,
+   "weight": 1.6,
    "needs": {
     "words": "One existing statement of 12 to 40 words in a lead or statement paragraph (.mo-wh__text on a <p>), never on an h2: an h2 holds 8 words at most.",
     "carry": [

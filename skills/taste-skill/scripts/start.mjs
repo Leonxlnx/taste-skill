@@ -2235,7 +2235,7 @@ if (cmd === 'deal') {
   line('effect', effect || 'none this page');
   line('tools', tools + '. Use only what the section needs.');
 
-  line('hover layer', hover ? hoverLine(hover) : 'Hover motion on every button, linked card, link and picture: a button lifts 2px, a card 4px, a picture grows to 1.045 in its frame, a link draws its line; press .98 (references/motion.md, Hover)');
+  line('hover layer', hover ? hoverLine(hover) : 'Hover motion on every button, linked card, link and picture, in colour and fill over 100 to 400ms: nothing lifts or casts a shadow, a linked picture grows to 1.045 in its frame, a link draws its line; press .97 (references/motion.md, Hover)');
   if (motion.picks.length) line('re-deal', 'to replace one moment, write "<id> (re-dealt for <the old id>)" on the plan comment\'s moments line.');
   line('then', 'record this plan in the comment at the top of <body>, build in index.html from starter.html, then run node ' + ref + '/scripts/type.mjs check index.html (the type: treatments, two-line headlines, faces as loaded)' + (pictureDeal.pick.family === 'drawn' ? ', node ' + ref + '/scripts/svg-quality.mjs index.html (the drawing)' : '') + ' and node ' + ref + '/scripts/gate.mjs index.html');
   // ---- the short plan (clean-1 item 4): the decisions, one line each, read back from the long form and plan.json

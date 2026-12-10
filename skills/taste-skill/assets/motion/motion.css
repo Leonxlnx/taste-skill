@@ -210,7 +210,7 @@ html:root:not([data-motion="off"]) :is(.btn,.tab,.nav__toggle,a.card,.pill,.m-sw
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion="off"]) .btn:active { transform: none; }
   html:root:not([data-motion="off"]) :is(.btn,.tab,.nav__toggle,a.card,.pill,.m-swatch,summary,.press):active {
-    scale: .98; transition-duration: var(--m-press), var(--m-in), var(--m-in), var(--m-in), var(--m-in);
+    scale: .97; transition-duration: var(--m-press), var(--m-in), var(--m-in), var(--m-in), var(--m-in);
   }
   html:not([data-motion="off"]) :is(.faq--fold,[data-own]) details::details-content {
     interpolate-size: allow-keywords; block-size: 0; overflow: clip; opacity: 0;

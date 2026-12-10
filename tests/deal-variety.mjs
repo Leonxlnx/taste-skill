@@ -191,9 +191,9 @@ for (const kind of kindsToRun) {
     // (clean-1 item 2: the quiet fade on every page)
     assert(p.pictureReveal === 'fade' && new RegExp('^  reveal size +data-picture-reveal="' + p.pictureReveal + '" on <html>', 'm').test(printed), kind + '/' + i + ': the plan does not print the dealt picture reveal ' + p.pictureReveal);
     pictureReveals[p.pictureReveal] = (pictureReveals[p.pictureReveal] || 0) + 1;
-    assert(['out', 'soft', 'ease'].includes(p.curve) && new RegExp('^  curve +data-curve="' + p.curve + '" on <html>', 'm').test(printed), kind + '/' + i + ' curve ' + p.curve);
+    assert(['out', 'soft'].includes(p.curve) && new RegExp('^  curve +data-curve="' + p.curve + '" on <html>', 'm').test(printed), kind + '/' + i + ' curve ' + p.curve);
     curves[p.curve] = (curves[p.curve] || 0) + 1;
-    // the hover is dealt: colour and fill, the card lift on about one page in five, no button lift printed (motion-fix item 4)
+    // the hover is dealt: colour and fill, no lift printed (motion-fix item 4; motion-1: none of 14 admired sites lifts)
     assert(['colour', 'lift'].includes(p.hover) && !/a button lifts 2px/.test(printed) && (p.hover === 'lift') === /^  hover layer +data-hovers="lift"/m.test(printed), kind + '/' + i + ' hover ' + p.hover);
     hovers[p.hover] = (hovers[p.hover] || 0) + 1;
     assert.equal(p.reveals, 'rise');
@@ -397,9 +397,12 @@ if (kindsToRun.includes('product') || kindsToRun.includes('tech')) {
   console.log('ok - a page with no --has or --carry is dealt a scene (' + JSON.stringify(bigs) + '): ' + Object.entries(ids).map(([k, n]) => k + ' ' + n).join(', '));
 }
 {
-  const total = Object.values(entrances).reduce((a, b) => a + b, 0), top = Math.max(...Object.values(entrances));
+  // (motion-1: about half the pages are dealt no entrance, still; the moving ones spread as before)
+  const all = Object.values(entrances).reduce((a, b) => a + b, 0), moving = Object.entries(entrances).filter(([k]) => k !== 'still');
+  const total = moving.reduce((a, [, n]) => a + n, 0), top = Math.max(...moving.map(([, n]) => n));
   if (!opt('kind')) {
     assert(Object.keys(entrances).length >= 6, 'fewer than six hero entrances dealt: ' + JSON.stringify(entrances));
+    assert((entrances.still || 0) / all >= 0.3 && (entrances.still || 0) / all <= 0.6, 'no entrance on far from half the pages: ' + JSON.stringify(entrances));
     assert(top / total <= 0.4, 'one hero entrance on more than 40% of the deals: ' + JSON.stringify(entrances));
     assert((entrances.stagger || 0) / total <= 0.15, 'the line-mask stagger on more than 15% of the deals: ' + JSON.stringify(entrances));
   }
@@ -408,8 +411,9 @@ if (kindsToRun.includes('product') || kindsToRun.includes('tech')) {
     assert(Object.keys(headingReveals).length >= 5, 'fewer than five heading reveals dealt: ' + JSON.stringify(headingReveals));
     assert((headingReveals.lines || 0) / hTotal <= 0.25, 'line masks on more than a quarter of the pages: ' + JSON.stringify(headingReveals));
   }
-  if (!opt('kind')) assert(Object.keys(curves).length === 3 && Math.max(...Object.values(curves)) / hTotal <= 0.5, 'the curve is not dealt over three: ' + JSON.stringify(curves));
-  if (!opt('kind')) assert((hovers.lift || 0) / hTotal <= 0.3 && hovers.lift > 0, 'the card lift is on more than 30% of the pages or on none: ' + JSON.stringify(hovers));
+  // (motion-1: one expo-out kin, out or soft; the plain ease and the card lift are no longer dealt)
+  if (!opt('kind')) assert(Object.keys(curves).length === 2 && !curves.ease && Math.max(...Object.values(curves)) / hTotal <= 0.7, 'the curve is not dealt over the two expo-out kin: ' + JSON.stringify(curves));
+  if (!opt('kind')) assert(!hovers.lift, 'the card lift is dealt: ' + JSON.stringify(hovers));
   console.log('ok - the hover is dealt: ' + Object.entries(hovers).map(([k, n]) => k + ' ' + n).join(', '));
   console.log('ok - one curve a page, dealt: ' + Object.entries(curves).map(([k, n]) => k + ' ' + n).join(', '));
   if (!opt('kind')) assert(Object.keys(pictureReveals).length === 1 && pictureReveals.fade, 'the picture reveal is not dealt over both sizes: ' + JSON.stringify(pictureReveals));
