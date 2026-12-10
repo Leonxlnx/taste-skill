@@ -11,6 +11,8 @@
 //   - the gate on a page that hangs its tab, with a 90 s budget: its checker's own deadline (passed by the gate) ends
 //     the check, and the gate lists it as not checked with the checker's line (step and call included);
 //   - a check whose parent has gone while its stdout is a pipe: it stops itself and its Chrome within seconds;
+//   - an older process that names our PID as its parent (a PID given out again) is left running: the tree is walked with
+//     creation times and each PID stopped alone (lib/proc.mjs), never taskkill /T;
 //   - tests/run-check.mjs: a check past its limit is stopped with its whole tree (a grandchild too), sync and async.
 //   node tests/gate-hang.mjs     (TASTE_SKILL_TMP sets the scratch folder, CHROME_PATH the browser)
 import assert from 'node:assert/strict';
@@ -20,6 +22,7 @@ import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { runCheck, runCheckSync, killTree } from './run-check.mjs';
+import { processTable, treeOf, killTree as killVerified } from '../skills/taste-skill/scripts/lib/proc.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKILL = path.join(ROOT, 'skills', 'taste-skill');
@@ -33,34 +36,28 @@ let cases = 0;
 const step = async (name, fn) => { if (only && ++cases !== only) return; try { await fn(); } catch (e) { failed++; console.error('not ok - ' + name + '\n    ' + String(e && e.stack || e).split('\n').slice(0, 8).join('\n    ')); } };
 
 // ---------------------------------------------------------------- the processes a case started, by PID
-// the process table: pid -> { ppid, created } (created: the start time, so a PID the system gave again is never taken
-// for the process that had it; Windows keeps a dead parent's PID in its children's ParentProcessId, and a new process
-// can get that PID: a link from a child older than its parent is no link)
+// the process table: pid -> { ppid, created (ms) }. On Windows the skill's own snapshot (lib/proc.mjs processTable): a
+// dead parent's PID stays in its children's ParentProcessId and is given out again, so the tree is the skill's verified
+// walk (lib/proc.mjs treeOf: a child older than its parent is another process's). Elsewhere ps, where an orphan goes to
+// init and no such link exists
 function procs() {
-  const table = new Map();
-  if (process.platform === 'win32') {
-    const r = spawnSync('powershell', ['-NoProfile', '-Command', 'Get-CimInstance Win32_Process | ForEach-Object { "$($_.ProcessId) $($_.ParentProcessId) $(if ($_.CreationDate) { $_.CreationDate.ToFileTimeUtc() } else { 0 })" }'], { encoding: 'utf8', windowsHide: true, timeout: 30000 });
-    for (const l of String(r.stdout || '').trim().split(/\r?\n/)) { const [p, pp, c] = l.trim().split(/\s+/); if (/^\d+$/.test(p)) table.set(Number(p), { ppid: Number(pp), created: BigInt(/^\d+$/.test(c || '') ? c : 0) }); }
-  } else {
-    const r = spawnSync('ps', ['-A', '-o', 'pid=,ppid='], { encoding: 'utf8', timeout: 30000 });
-    for (const l of String(r.stdout || '').trim().split('\n')) { const [p, pp] = l.trim().split(/\s+/).map(Number); if (p) table.set(p, { ppid: pp, created: 0n }); }
-  }
+  if (process.platform === 'win32') return processTable() || new Map();
+  const table = new Map(), now = Date.now();
+  const r = spawnSync('ps', ['-A', '-o', 'pid=,ppid=,etimes='], { encoding: 'utf8', timeout: 30000 });
+  for (const l of String(r.stdout || '').trim().split('\n')) { const [p, pp, e] = l.trim().split(/\s+/).map(Number); if (p) table.set(p, { ppid: pp, created: now - (e || 0) * 1000 }); }
   return table;
 }
 // every process under root (its children, theirs, ...): pid -> created; direct: its children only
 function tree(root, direct = false) {
-  const table = procs(), kids = new Map();
-  for (const [p, x] of table) { if (!kids.has(x.ppid)) kids.set(x.ppid, []); kids.get(x.ppid).push(p); }
-  const out = new Map(), todo = [root];
-  while (todo.length) {
-    const p = todo.pop(), born = table.get(p)?.created ?? 0n;
-    for (const k of kids.get(p) || []) {
-      const c = table.get(k).created;
-      if (out.has(k) || (born && c && c < born)) continue;   // older than its parent: another process's child
-      out.set(k, c);
-      if (!direct) todo.push(k);
-    }
+  const table = procs(), out = new Map();
+  if (process.platform === 'win32') {
+    for (const { pid, depth } of treeOf(root, table)) if (pid !== root && (!direct || depth === 1)) out.set(pid, table.get(pid).created);
+    return out;
   }
+  const kids = new Map();
+  for (const [p, x] of table) { if (!kids.has(x.ppid)) kids.set(x.ppid, []); kids.get(x.ppid).push(p); }
+  const todo = [root];
+  while (todo.length) { const p = todo.pop(); for (const k of kids.get(p) || []) if (!out.has(k)) { out.set(k, table.get(k).created); if (!direct) todo.push(k); } }
   return out;
 }
 // a process's name and the start of its command line, for the message
@@ -74,7 +71,7 @@ function name(pid, full = false) {
 const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
 // watch a child: the processes under it (pid -> created), read every 3 s while it runs
 function watch(child) {
-  const seen = new Map([[child.pid, procs().get(child.pid)?.created ?? 0n]]);
+  const seen = new Map([[child.pid, procs().get(child.pid)?.created ?? 0]]);
   const look = () => { for (const [p, c] of tree(child.pid)) if (!seen.has(p)) seen.set(p, c); };
   const t = setInterval(look, 3000);
   return { seen, look, stop: () => clearInterval(t) };
@@ -90,7 +87,7 @@ async function leftOver(seen) {
     await new Promise((r) => setTimeout(r, 2000));
   }
   const named = left.map((p) => `${p} ${name(p)}`);
-  for (const p of still()) killTree(p);
+  for (const p of still()) killTree(p, seen.get(p));
   return named;
 }
 // node <args> beside this test, its output collected; resolves { code, out, err, secs }
@@ -152,7 +149,7 @@ await step('the checker\'s Chrome killed mid-check', async () => {
         const chrome = [...tree(child.pid, true).keys()].find((p) => /--remote-debugging-pipe/.test(name(p, true)));
         if (!chrome) return;
         clearInterval(poll);
-        setTimeout(() => { killed = chrome; at = Date.now(); w.look(); killTree(chrome); }, 8000);
+        setTimeout(() => { killed = chrome; at = Date.now(); w.look(); killTree(chrome, w.seen.get(chrome)); }, 8000);
       }, 2000);
     },
   });
@@ -225,7 +222,7 @@ setInterval(() => {}, 1000);
   const parent = spawn(process.execPath, [parentJs], { cwd: TMP, env: { ...process.env, TASTE_SKILL_TMP: TMP }, stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true });
   const pid = await new Promise((resolve) => { let s = ''; parent.stdout.setEncoding('utf8').on('data', (d) => { s += d; const m = s.match(/^(\d+)\s/); if (m) resolve(Number(m[1])); }); setTimeout(() => resolve(0), 30000); });
   assert.ok(pid, 'the parent started no checker');
-  const seen = new Map([[parent.pid, procs().get(parent.pid)?.created ?? 0n], [pid, procs().get(pid)?.created ?? 0n]]);
+  const t = procs(), seen = new Map([[parent.pid, t.get(parent.pid)?.created ?? 0], [pid, t.get(pid)?.created ?? 0]]);
   // its Chrome runs: then the parent alone is stopped (its PID: the checker and its Chrome are left as orphans)
   let chrome = 0;
   for (let i = 0; i < 40 && !chrome; i++) {
@@ -243,6 +240,47 @@ setInterval(() => {}, 1000);
   assert.ok(secs < 30, `the orphaned checker ran ${secs} s after its parent had gone`);
   assert.deepEqual(left, [], 'processes left behind: ' + left.join(', '));
   ok(`a check whose parent has gone (stdout a pipe nobody reads): it stopped itself and its Chrome ${secs.toFixed(1)} s later, no process left (${seen.size} seen)`);
+});
+
+// ---------------------------------------------------------------- 7. an older process naming our PID as its parent
+// Windows keeps a dead parent's PID in its children's ParentProcessId and gives that PID out again: taskkill /T on our
+// Chrome or node would then take another session's orphan too. The skill's walk (lib/proc.mjs treeOf) takes a child only
+// when it was created at or after its parent, and killTree stops those PIDs alone (taskkill /F, never /T). Shown with
+// processes this test starts: an older sleeper is made to name our root as its parent in the snapshot, as the system
+// would show it after a PID was given out again
+await step('an older process naming our PID as its parent', async () => {
+  if (process.platform !== 'win32') { ok('an older process naming our PID as its parent: an orphan goes to init here, so no such link exists (Windows only)'); return; }
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const older = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { stdio: 'ignore', windowsHide: true });
+  await wait(2500);
+  const rootJs = path.join(TMP, 'root.mjs');
+  fs.writeFileSync(rootJs, "import { spawn } from 'node:child_process';\nconst c = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { stdio: 'ignore' });\nconsole.log(c.pid);\nsetInterval(() => {}, 1000);\n");
+  const root = spawn(process.execPath, [rootJs], { stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true });
+  const born = Date.now();
+  const child = await new Promise((resolve) => { let s = ''; root.stdout.setEncoding('utf8').on('data', (d) => { s += d; const m = s.match(/^(\d+)\s/); if (m) resolve(Number(m[1])); }); setTimeout(() => resolve(0), 30000); });
+  try {
+    assert.ok(child, 'the root started no child');
+    const table = processTable();
+    assert.ok(table && table.has(older.pid) && table.has(root.pid) && table.has(child), 'the snapshot holds the three processes');
+    assert.ok(table.get(older.pid).created < table.get(root.pid).created, 'the sleeper is older than the root');
+    // the snapshot as it reads once the older one's parent has died and its PID has gone to our root
+    table.get(older.pid).ppid = root.pid;
+    const walked = treeOf(root.pid, table, born).map((x) => x.pid);
+    // (its child's console host, conhost.exe, is a child of its own too)
+    assert.ok(walked.includes(child) && !walked.includes(older.pid), 'the walk takes the root and its own child, never the older one: ' + JSON.stringify(walked));
+    assert.equal(walked[walked.length - 1], root.pid, 'deepest first, the root last');
+    // a root created after the time it was started is another process that got the PID: nothing is taken
+    assert.deepEqual(treeOf(older.pid, table, table.get(older.pid).created - 10000), [], 'a PID given out again is not ours');
+    killVerified(root.pid, { born, table });
+    await wait(2000);
+    assert.ok(!alive(root.pid) && !alive(child), `the root and its child are stopped (${alive(root.pid)}, ${alive(child)})`);
+    assert.ok(alive(older.pid), 'the older process that named our PID as its parent was stopped');
+    ok(`an older process naming our root's PID as its parent is left running; the root and its own child are stopped (taskkill /F on each, deepest first, never /T)`);
+  } finally {
+    older.kill();
+    if (alive(root.pid)) root.kill();
+    if (child && alive(child)) killTree(child);
+  }
 });
 
 // ---------------------------------------------------------------- 5. run-check stops the whole tree

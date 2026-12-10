@@ -1,7 +1,9 @@
 // Limit a checker and stop only the process tree it starts.
 //
-//   await runCheck(args, cwd, limit, { env, input, stdio })   node <args>; past limit ms its whole tree is stopped (taskkill
-//                                                              /T /F by its PID on Windows, its process group elsewhere)
+//   await runCheck(args, cwd, limit, { env, input, stdio })   node <args>; past limit ms its whole tree is stopped (the
+//                                                              skill's lib/proc.mjs killTree: on Windows a verified walk
+//                                                              of one snapshot and taskkill /F each PID, never /T; its
+//                                                              process group elsewhere)
 //   runCheckSync(args, cwd, limit, { env, input, stdio, encoding, maxBuffer })
 //                                                              the same for a synchronous test: spawnSync of run-tree.mjs,
 //                                                              which runs runCheck and passes the output and status on
@@ -13,15 +15,16 @@
 import { spawn, spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { killTree as killVerified } from '../skills/taste-skill/scripts/lib/proc.mjs';
 
 const RUNNER = path.join(path.dirname(fileURLToPath(import.meta.url)), 'run-tree.mjs');
 const secs = (ms) => `${Math.round(ms / 1000)} s`;
 
-// the whole tree of a process this test started, by its PID: never by name, never one it did not start
-export function killTree(pid) {
-  if (!pid) return;
-  if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true, timeout: 15000 });
-  else { try { process.kill(-pid, 'SIGKILL'); } catch { try { process.kill(pid, 'SIGKILL'); } catch { /* gone */ } } }
+// the whole tree of a process this test started, by its PID: never by name, never one it did not start. born: when it
+// was started (ms); its tree is walked with creation times (lib/proc.mjs), so another session's orphan whose dead
+// parent had the same PID is left alone
+export function killTree(pid, born = 0) {
+  killVerified(pid, { group: process.platform !== 'win32', born });
 }
 
 // what an exit says when the checker did not say it: a code past 2 or a signal is an end from outside
@@ -43,6 +46,7 @@ export function runCheck(args, cwd, limit, { env, input, stdio = 'pipe' } = {}) 
     if (child.stdout) child.stdout.setEncoding('utf8').on('data', chunk => { stdout += chunk; });
     if (child.stderr) child.stderr.setEncoding('utf8').on('data', chunk => { stderr += chunk; });
     if (input != null) { child.stdin.on('error', () => {}); child.stdin.end(input); }
+    const born = Date.now();
     child.on('error', cause => { error = cause; });
     const finish = (status, signal) => {
       if (done) return;
@@ -54,7 +58,7 @@ export function runCheck(args, cwd, limit, { env, input, stdio = 'pipe' } = {}) 
     };
     const timer = setTimeout(() => {
       timedOut = true;
-      killTree(child.pid);
+      killTree(child.pid, born);
       // the child is gone; a handle to its pipes still held somewhere must not hold the test
       letGo = setTimeout(() => { try { child.stdout?.destroy(); child.stderr?.destroy(); } catch { /* gone */ } finish(child.exitCode, child.signalCode); }, 15000);
     }, limit);

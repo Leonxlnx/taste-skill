@@ -11,9 +11,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { serveFolder } from '../skills/taste-skill/scripts/lib/serve.mjs';
+import { killTree } from '../skills/taste-skill/scripts/lib/proc.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ASSETS = path.join(ROOT, 'skills', 'taste-skill', 'assets');
@@ -53,6 +54,7 @@ const served = await serveFolder(SITE, { from: 0, page: path.join(SITE, 'index.h
 const URL_ = served.url(path.join(SITE, 'index.html'));
 
 const child = spawn(chrome, ['--headless=new', '--user-data-dir=' + PROFILE, '--remote-debugging-pipe', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-background-networking', 'about:blank'], { windowsHide: true, stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
+const childBorn = Date.now();
 const pending = new Map();
 let seq = 0, rest = '', sessionId;
 child.stdio[4].setEncoding('utf8');
@@ -69,7 +71,8 @@ const evaluate = async (expression) => { const r = await send('Runtime.evaluate'
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const stop = () => {
   if (child.exitCode !== null || !child.pid) return;
-  if (process.platform === 'win32') spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore', timeout: 15000 });
+  // its tree, walked with creation times (lib/proc.mjs): taskkill /F on each PID, never /T
+  if (process.platform === 'win32') killTree(child.pid, { born: childBorn });
   else child.kill('SIGKILL');
 };
 const guard = setTimeout(stop, 4 * 60 * 1000);

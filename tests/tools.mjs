@@ -6,6 +6,7 @@ import os from 'node:os';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {spawn,spawnSync} from 'node:child_process';
 import { runCheckSync } from './run-check.mjs';
+import { killTree } from '../skills/taste-skill/scripts/lib/proc.mjs';
 const skill=fileURLToPath(new URL('../skills/taste-skill/',import.meta.url)), dir=path.join(skill,'tools');
 const names=['gradient','grain','pattern','shape','shadow','surface','divider','palette','device','grade','chart','frame','scribble','object','typescale','share'];
 const palettes=JSON.parse(fs.readFileSync(path.join(skill,'library/palettes.json')));
@@ -120,6 +121,7 @@ if (process.argv.includes('--static')) process.exit(0);
 const browserProfile=getProfile();
 const chrome=[process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Google/Chrome/Application/chrome.exe','/usr/bin/google-chrome','/usr/bin/chromium'].find(p=>p&&fs.existsSync(p));assert(chrome,'Chrome is required');
 const child=spawn(chrome,['--headless=new','--user-data-dir='+browserProfile,'--remote-debugging-pipe','--no-first-run','--no-default-browser-check','--disable-extensions','--disable-gpu','--use-angle=swiftshader','--enable-unsafe-swiftshader','about:blank'],{windowsHide:true,stdio:['ignore','ignore','ignore','pipe','pipe']});
+const childBorn=Date.now();
 const pending=new Map(),errors=[];let sequence=0,remaining='',sessionId;
 child.stdio[4].setEncoding('utf8');
 child.stdio[4].on('data',chunk=>{
@@ -136,7 +138,8 @@ async function evaluate(expression){const r=await send('Runtime.evaluate',{expre
 const exited=new Promise(r=>child.once('exit',r));
 function stopOwnedBrowser(){
  if(child.exitCode!==null||!child.pid)return;
- if(process.platform==='win32')spawnSync('taskkill',['/PID',String(child.pid),'/T','/F'],{windowsHide:true,stdio:'ignore',timeout:15000});
+ // its tree, walked with creation times (lib/proc.mjs): taskkill /F on each PID, never /T
+ if(process.platform==='win32')killTree(child.pid,{born:childBorn});
  else child.kill('SIGKILL');
 }
 const guard=setTimeout(stopOwnedBrowser,8*60*1000);

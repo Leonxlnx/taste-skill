@@ -83,6 +83,7 @@ export function startChrome(options = {}) {
   ensureDir(profile);
   const flags = [...HEADLESS, ...extra, `--user-data-dir=${profile}`, '--remote-debugging-pipe', 'about:blank'];
   const child = startBrowser(exe, flags, { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
+  const born = Date.now();   // its tree is checked against this when it is stopped (lib/proc.mjs killTree)
   const toChrome = child.stdio[3], fromChrome = child.stdio[4];
   const pending = new Map(), listeners = new Set();
   let id = 0, buf = '', closed = false, closedWhy = '', removed = false, exitCode = null;
@@ -142,7 +143,7 @@ export function startChrome(options = {}) {
   const cleanup = () => { if (!removed) removed = removeDir(profile); };
   // quick: one try at the profile folder, not up to 10 s of them (a deadline that must exit now)
   const kill = (quick = false) => {
-    if (exitCode === null && child.pid) killTree(child.pid);
+    if (exitCode === null && child.pid) killTree(child.pid, { born });
     fail('the browser was stopped');
     if (!quick) cleanup();
     else { try { fs.rmSync(profile, { recursive: true, force: true }); removed = true; } catch { /* still held: left in the profile folder's base */ } }
@@ -153,7 +154,7 @@ export function startChrome(options = {}) {
   const close = async () => {
     if (!closed) await send('Browser.close', {}, undefined, 3000);
     if (exitCode === null) await Promise.race([exited, sleep(5000)]);
-    if (exitCode === null && child.pid) killTree(child.pid);
+    if (exitCode === null && child.pid) killTree(child.pid, { born });
     await Promise.race([exited, sleep(3000)]);
     fail('the browser is closed');
     try { toChrome.destroy(); fromChrome.destroy(); } catch { /* gone */ }

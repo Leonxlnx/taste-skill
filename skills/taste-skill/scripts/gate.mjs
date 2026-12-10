@@ -1022,7 +1022,7 @@ function lintChecks(L, P, kind, html, rendered) {
 // ---------------------------------------------------------------- the browser checks, one at a time, own children only
 function killTree(c) {
   if (!c || c.exitCode !== null || c.signalCode) return;
-  killPid(c.pid, { group: process.platform !== 'win32' });
+  killPid(c.pid, { group: process.platform !== 'win32', born: c.born || 0 });
 }
 // a watchdog per check (lib/watchdog.mjs): it holds a pipe from the gate, and when the gate dies without saying "ok" (a
 // host killed the hook) it kills that check's tree and removes its profile; Windows does not take a killed process's
@@ -1033,9 +1033,10 @@ function run(script, argv, cwd, limit, dirs) {
   return new Promise(res => {
     const ms = Math.max(5000, Math.min(limit, left() - 10000));
     const c = startNode(script, argv, { cwd, stdio: ['ignore', 'pipe', 'pipe'], detached: process.platform !== 'win32' });
+    c.born = Date.now();   // its tree is checked against this when it is stopped (lib/proc.mjs killTree)
     children.add(c);
     let wd = null;
-    try { wd = startNode(WATCHDOG, [String(c.pid), ...dirs], { stdio: ['pipe', 'ignore', 'ignore'], detached: true }); wd.on('error', () => {}); wd.stdin.on('error', () => {}); wd.unref(); } catch { wd = null; }
+    try { wd = startNode(WATCHDOG, [`${c.pid}@${c.born}`, ...dirs], { stdio: ['pipe', 'ignore', 'ignore'], detached: true }); wd.on('error', () => {}); wd.stdin.on('error', () => {}); wd.unref(); } catch { wd = null; }
     const settle = () => { try { wd && wd.stdin.end('ok'); } catch { /* gone */ } };
     let out = '', err = '', timedOut = false;
     c.stdout.on('data', d => { out += d; });
