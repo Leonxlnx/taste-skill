@@ -172,6 +172,28 @@ const NAMED = hostsIn(section('### Hosts that are only named'));
   check(!/['"]\/T['"]/i.test(proc), 'proc.mjs never passes /T to taskkill');
   check(/SNAPSHOT = 'Get-CimInstance Win32_Process[^']*'/.test(proc) && /spawnSync\('powershell', \['-NoProfile', '-NonInteractive', '-Command', SNAPSHOT\]/.test(proc), 'proc.mjs runs powershell only on its own constant snapshot line');
   check(/function ownScript/.test(proc) && /under\(f, SKILL\)/.test(proc), 'proc.mjs starts node only on the skill\'s own scripts');
+  // v2.5.5 security 6: ffmpeg opens a project's photographs (credits.json lists them): every input under
+  // -protocol_whitelist file,pipe, so no input name or file content makes it open a URL, a concat: or a data: segment
+  const ffBad = [];
+  let ffCalls = 0;
+  for (const f of skillCode.filter((x) => !isLib(x, 'proc.mjs'))) {
+    const t = S(f).text;
+    for (const m of t.matchAll(/(?<![\w$.])ffmpeg\s*\(/g)) {
+      ffCalls++;
+      const at = m.index + m[0].length, rest = t.slice(at);
+      if (!/^\s*\[/.test(rest)) { ffBad.push(`${rel(f)}:${lineOf(t, m.index)}: arguments not an array literal`); continue; }
+      let depth = 0, end = 0;
+      for (let i = rest.indexOf('['); i < rest.length; i++) { if (rest[i] === '[') depth++; else if (rest[i] === ']' && --depth === 0) { end = i; break; } }
+      const list = rest.slice(0, end + 1), inputs = (list.match(/'-i'/g) || []).length, guarded = (list.match(/'-protocol_whitelist',\s*'file,pipe',\s*'-i'/g) || []).length;
+      if (!inputs || inputs !== guarded) ffBad.push(`${rel(f)}:${lineOf(t, m.index)}: ${inputs - guarded} of ${inputs} inputs without -protocol_whitelist file,pipe`);
+    }
+  }
+  const ffSpawns = [...S(path.join(LIB, 'proc.mjs')).text.matchAll(/spawnSync\('ffmpeg', ([^,)]+)/g)].map((m) => m[1].trim());
+  check(ffCalls >= 7 && !ffBad.length && ffSpawns.join() === "['-version'],args" && /export function ffmpeg\(args/.test(proc), `every ffmpeg the skill starts opens its inputs under -protocol_whitelist file,pipe (${ffCalls} calls; proc.mjs spawns it only for -version and those calls)`, ffBad.join('\n'));
+  if (spawnSync('ffmpeg', ['-version'], { stdio: 'ignore', windowsHide: true }).status === 0) {
+    const r = spawnSync('ffmpeg', ['-hide_banner', '-v', 'error', '-protocol_whitelist', 'file,pipe', '-i', `concat:${path.join(SKILL, 'SKILL.md')}|${path.join(SKILL, 'SKILL.md')}`, '-f', 'null', '-'], { encoding: 'utf8', windowsHide: true, timeout: 30000 });
+    check(r.status !== 0 && /not on whitelist/.test(r.stderr), 'this ffmpeg refuses a concat: input under -protocol_whitelist file,pipe', r.stderr);
+  } else console.log('skip - ffmpeg is not on the path (the whitelist itself is checked above)');
   const { runNode } = await import(pathToFileURL(path.join(LIB, 'proc.mjs')).href);
   const outside = path.join(os.tmpdir(), 'taste-skill-not-ours.mjs');
   let refused = false; try { runNode(outside, []); } catch { refused = true; }

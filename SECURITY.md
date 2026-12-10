@@ -25,7 +25,7 @@ Every child process is started from `skills/taste-skill/scripts/lib/proc.mjs`; n
 | `node` (the running Node, on the skill's own scripts only) | `gate.mjs` (its checkers, linters and a watchdog per check, `scripts/lib/watchdog.mjs`), `start.mjs plan` (`assets/layout/deal.mjs`, `moments.mjs pick`, `effects.mjs pick`), `assets/backgrounds/check.mjs` (`start.mjs`) | when those scripts run; the gate also from the Stop hook in an armed folder |
 | Chrome, Edge or Chromium, headless (`CHROME_PATH` or the usual install places) | `scripts/lib/browser.mjs`, for `shoot.mjs`, `consistency.mjs`, `perf.mjs`, `effects.mjs shot/perf`, `moments.mjs shoot`, `icons.mjs measure`, `assets/layout/check.mjs` and three maintainer scripts | when a check or a screenshot runs |
 | `taskkill` (Windows only) | `scripts/lib/proc.mjs killTree` | to stop a process tree the skill itself started, by its PID |
-| `ffmpeg`, when it is on the PATH | `photos.mjs fetch`, `photos.mjs grade` | to convert a downloaded photograph to WebP, make a hero's phone crop, and read and write a photograph's pixels for the grade (the originals kept in `assets/img/original/`) |
+| `ffmpeg`, when it is on the PATH | `photos.mjs fetch`, `photos.mjs grade` | to convert a downloaded photograph to WebP, make a hero's phone crop, and read and write a photograph's pixels for the grade (the originals kept in `assets/img/original/`); every input is opened as a file or the pipe only (`-protocol_whitelist file,pipe`), never as a URL |
 
 ## The browser
 

@@ -55,6 +55,7 @@ Pages built on 2.5.4 shared one module: a small heading top left, a lead, boxed 
 - `letter-bar-floods-the-ground` builds its pivot from text nodes: it set the headline's `innerHTML` from its `textContent`, so an escaped `<img onerror>` in the headline ran on the client's site.
 - fx-map's `bake.mjs` writes `<` as `\u003c`, so its JSON is safe pasted inline in a `<script>`: an OpenStreetMap street or station name with `</script>` ended the script element there.
 - The command the gate's polish step tells the agent to run holds the page, URL and root in single quotes: a project folder named `$(...)` or a `build.json` URL with `;` ran in the agent's shell.
+- Every ffmpeg input is opened with `-protocol_whitelist file,pipe`: a photograph a project's `credits.json` lists is read as a file, never as a URL, a `concat:` or a playlist whose segments come from the web or a `data:` URI.
 
 ## 2.5.4 - unreleased
 

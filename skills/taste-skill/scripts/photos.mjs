@@ -1054,6 +1054,8 @@ async function download(url) {
 // into what its words leave, so its crop is 4:5 (a 4:3 one shown that tall is blown up 1.7x)
 const HERO_CROP = { w: 780, h: 975, media: '(max-width: 639px)' }; // PH-28: the phone's crop at twice its width
 const kb = (f) => Math.round(fs.statSync(f).size / 1024);
+// every ffmpeg input here is opened with -protocol_whitelist file,pipe: a file or the pipe, never a URL, a concat: or a
+// playlist's segment (a project's credits.json may list a "photograph" that is anything named .jpg)
 // a JPEG as WebP (smaller at the same look) when ffmpeg is on the path. ffmpeg writes to a file, not to pipe:1: on a
 // pipe it cannot seek back to fill in the RIFF size, so any WebP over its 32 KB write buffer came out with a size of 0
 // and 4 stray bytes, which Chrome and Pillow refuse to decode (#224). The file is in a new folder of its own in the OS
@@ -1064,7 +1066,7 @@ export function toWebp(buf) {
   try { tmp = makeTempDir('taste-skill-webp-'); } catch { return null; } // no temp folder: keep the JPEG
   try {
     const file = path.join(tmp, 'out.webp');
-    const r = ffmpeg(['-loglevel', 'error', '-n', '-i', 'pipe:0', '-c:v', 'libwebp', '-quality', '78', '-compression_level', '6', '-f', 'webp', file], { input: buf });
+    const r = ffmpeg(['-loglevel', 'error', '-n', '-protocol_whitelist', 'file,pipe', '-i', 'pipe:0', '-c:v', 'libwebp', '-quality', '78', '-compression_level', '6', '-f', 'webp', file], { input: buf });
     const out = r.status === 0 && fs.existsSync(file) ? fs.readFileSync(file) : null;
     return out && out.length > 1000 && out.length < buf.length ? out : null;
   } finally {
@@ -1079,7 +1081,7 @@ function cropFile(from, to, focus) {
   const vf = `scale=${w}:${h}:force_original_aspect_ratio=increase:flags=lanczos,crop=${w}:${h}:'(iw-${w})*${fx}':'(ih-${h})*${fy}'`;
   // ffmpeg writes a new file of its own name beside the crop (-n: never over a file), renamed over it: never through a link
   const tmp = path.join(path.dirname(to), `.${path.basename(to)}.${process.pid}.${Math.random().toString(36).slice(2, 10)}.webp`);
-  const r = ffmpeg(['-loglevel', 'error', '-n', '-i', from, '-vf', vf, '-c:v', 'libwebp', '-quality', '74', '-compression_level', '6', tmp]);
+  const r = ffmpeg(['-loglevel', 'error', '-n', '-protocol_whitelist', 'file,pipe', '-i', from, '-vf', vf, '-c:v', 'libwebp', '-quality', '74', '-compression_level', '6', tmp]);
   if (r.status !== 0 || !fs.existsSync(tmp)) { try { fs.rmSync(tmp, { force: true }); } catch { /* none */ } return false; }
   try { moveFile(tmp, to); } catch { try { fs.rmSync(tmp, { force: true }); } catch { /* left */ } return false; }
   return fs.existsSync(to);
@@ -1091,7 +1093,7 @@ const SMALL_STEPS = [300, 600];
 function scaleFile(from, to, w) {
   if (!hasFfmpeg()) return false;
   const tmp = path.join(path.dirname(to), `.${path.basename(to)}.${process.pid}.${Math.random().toString(36).slice(2, 10)}.webp`);
-  const r = ffmpeg(['-loglevel', 'error', '-n', '-i', from, '-vf', `scale=${w}:-2:flags=lanczos`, '-c:v', 'libwebp', '-quality', '76', '-compression_level', '6', tmp]);
+  const r = ffmpeg(['-loglevel', 'error', '-n', '-protocol_whitelist', 'file,pipe', '-i', from, '-vf', `scale=${w}:-2:flags=lanczos`, '-c:v', 'libwebp', '-quality', '76', '-compression_level', '6', tmp]);
   if (r.status !== 0 || !fs.existsSync(tmp)) { try { fs.rmSync(tmp, { force: true }); } catch { /* none */ } return false; }
   try { moveFile(tmp, to); } catch { try { fs.rmSync(tmp, { force: true }); } catch { /* left */ } return false; }
   return fs.existsSync(to);
@@ -1383,7 +1385,7 @@ export function gradeOf(rgb) {
 // a picture file's light (lib/photo-band.mjs lightOf): 48x48 by area with its alpha, so a cut-out on a transparent ground
 // reads as one; null without ffmpeg or a readable file
 export function fileLight(file) {
-  const r = ffmpeg(['-v', 'error', '-i', file, '-vf', 'scale=48:48:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgba', 'pipe:1'], { maxBuffer: 1 << 22 });
+  const r = ffmpeg(['-v', 'error', '-protocol_whitelist', 'file,pipe', '-i', file, '-vf', 'scale=48:48:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgba', 'pipe:1'], { maxBuffer: 1 << 22 });
   return r.status === 0 && r.stdout && r.stdout.length >= 4 ? lightOf(r.stdout, 4) : null;
 }
 function measureCmd() {
@@ -1393,7 +1395,7 @@ function measureCmd() {
     if (!Array.isArray(p.files) || !p.files.length) continue;
     const f = [...p.files].sort((a, b) => a.w - b.w)[0];
     let file; try { file = libFile(f); } catch { failed++; continue; }
-    const r = ffmpeg(['-v', 'error', '-i', file, '-vf', 'scale=16:16:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', 'pipe:1'], { maxBuffer: 1 << 20 });
+    const r = ffmpeg(['-v', 'error', '-protocol_whitelist', 'file,pipe', '-i', file, '-vf', 'scale=16:16:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', 'pipe:1'], { maxBuffer: 1 << 20 });
     const g = r.status === 0 && r.stdout && r.stdout.length >= 3 ? gradeOf(r.stdout) : null;
     const m = g ? fileLight(file) : null;
     if (!g || !m) { failed++; continue; }
@@ -1429,7 +1431,7 @@ function bandFor(out) {
 }
 // a picture file as rgba pixels with its size (ffmpeg writes one PAM frame: its header names the size), or null
 function readPixels(file, w = 0) {
-  const r = ffmpeg(['-v', 'error', '-i', file, ...(w ? ['-vf', `scale=${w}:-2:flags=area`] : []), '-frames:v', '1', '-pix_fmt', 'rgba', '-f', 'image2pipe', '-c:v', 'pam', 'pipe:1'], { maxBuffer: 1 << 28 });
+  const r = ffmpeg(['-v', 'error', '-protocol_whitelist', 'file,pipe', '-i', file, ...(w ? ['-vf', `scale=${w}:-2:flags=area`] : []), '-frames:v', '1', '-pix_fmt', 'rgba', '-f', 'image2pipe', '-c:v', 'pam', 'pipe:1'], { maxBuffer: 1 << 28 });
   if (r.status !== 0 || !r.stdout) return null;
   const buf = r.stdout, end = buf.indexOf('ENDHDR\n');
   if (end < 0) return null;
@@ -1448,7 +1450,7 @@ function writePixels(to, img, maxBytes) {
   for (const q of tries) {
     const codec = ext === '.webp' ? ['-c:v', 'libwebp', '-quality', String(q), '-compression_level', '6'] : ext === '.png' ? ['-c:v', 'png'] : ['-c:v', 'mjpeg', '-q:v', String(q), '-pix_fmt', 'yuvj420p'];
     try { fs.rmSync(tmp, { force: true }); } catch { /* none */ }
-    const r = ffmpeg(['-loglevel', 'error', '-n', '-f', 'rawvideo', '-pix_fmt', opaque ? 'rgb24' : 'rgba', '-s', `${img.w}x${img.h}`, '-i', 'pipe:0', ...codec, tmp], { input });
+    const r = ffmpeg(['-loglevel', 'error', '-n', '-f', 'rawvideo', '-pix_fmt', opaque ? 'rgb24' : 'rgba', '-s', `${img.w}x${img.h}`, '-protocol_whitelist', 'file,pipe', '-i', 'pipe:0', ...codec, tmp], { input });
     if (r.status !== 0 || !fs.existsSync(tmp)) continue;
     if (!maxBytes || fs.statSync(tmp).size <= maxBytes || q === tries.at(-1)) break;
   }
