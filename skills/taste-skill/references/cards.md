@@ -75,7 +75,8 @@ A card holds a picture, and the picture holds the product. That is all:
   the product (in testing: about 3.5 points under Linear).
   A gaming page takes no fragment at all: it shows the game (`sections.md`, Gaming). Its feature cards are open cards for what you do in it, one verb each (sail, salvage, rebuild), each holding an in-engine shot, else the still render of the object that verb uses (`data-product-place="card"`).
 - The product's real UI as live HTML at true size, complete and legible, never a flat picture:
-  13px text, 12px meta, never under 11px; weights 400 and 500. Real data (names, amounts, order
+  13px text, 12px meta, never under 12px at 1440 (as drawn: a window scaled to 0.8 takes 15px to show 12), every word
+  4.5:1 on its own panel, the quiet tier (`--u-soft`) the muted ink itself (the gate's `ui-text`); weights 400 and 500. Real data (names, amounts, order
   numbers, times) and real app marks (`icons.md`). Each fragment keeps its minimum width (chat
   140, checklist 160, slider 215, toggles 230, search 240, terminal-run 280, calendar 280, stat 285,
   cursor 290, files 300, diff-review 280, pipeline-board 280, notify 340, code 365, doc 400, window 456).

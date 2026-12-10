@@ -4,6 +4,11 @@
 //   item 1  a soft photograph is never wide: photo-soft FAILs the library's soft long table (m61911937) shown across the
 //           full width (r26 Osteria f10-11, #private) and passes it at half the width and a sharp frame at full width;
 //           photos.mjs fetch refuses the soft frame with --big or --hero and prints SOFT and data-soft without them
+//   item 2  a window's words read: ui-text FAILs a window's rows dimmed to 2.2:1 while they wait for their beat (r26
+//           Tracewell's trail, #4e4e4c on #141414), an axis label at 11px and a window shown at 0.8 whose 13px text is
+//           drawn at 10.4px, and the r26 Tracewell page; the same window with its waiting rows in a grey that reads
+//           (bars dimmed, words at 4.5:1) passes, and so does the kit's fragment gallery (its quiet tier --u-soft now the
+//           muted ink, the diff's changed figures in the ink, its gutter at 12px)
 //   TASTE_SKILL_TMP=<dir> node tests/clean10-b.mjs [--only 1,2,...]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -124,6 +129,38 @@ try {
     const list = spawnSync(process.execPath, [path.join(skill, 'scripts', 'photos.mjs'), 'list', '--trade', 'bar'], { encoding: 'utf8' });
     assert.match(list.stdout, /m61911937.*soft: never dealt, under 60% of the width at most/);
     ok('item 1: photos.mjs fetch refuses the soft frame with --big and --hero, saves it for a row with SOFT and data-soft; list marks it');
+  }
+  // ---------------------------------------------------------------- item 2: a window's words read
+  if (want(2)) {
+    const { open, page } = await browser();
+    // r26 Tracewell's held window: a trace with its waiting rows dimmed, an axis under it
+    const rows = [['gateway', '12 ms'], ['checkout', '42 ms'], ['orders', '1.42 s'], ['postgres', '410 ms']];
+    const win = (o = {}) => `<div class="tw" data-ui aria-hidden="true" style="background:#141414;color:#ededea;border-radius:12px;padding:24px;width:640px;font:13px/1.4 system-ui;${o.scale ? 'transform:scale(' + o.scale + ');transform-origin:0 0' : ''}">
+      <p style="margin:0 0 12px;font-weight:600">POST /checkout <span style="color:#9a9a95">2.01 s</span></p>
+      ${rows.map(([n, t], i) => `<div style="display:grid;grid-template-columns:140px 1fr 80px;gap:12px;padding:8px 0;${i >= 2 ? 'color:' + (o.dim || '#ededea') : ''}"><b style="font-weight:500">${n}</b><i style="display:block;height:10px;border-radius:2px;background:${i >= 2 && o.barDim ? '#2a2a28' : '#c9d4b8'}"></i><span>${t}</span></div>`).join('')}
+      <div style="display:flex;justify-content:space-between;color:#9a9a95;font-size:${o.axis || 12}px"><span>0</span><span>1.0 s</span><span>2.0 s</span></div></div>`;
+    const sec = (inner) => `<section class="section" id="trail" style="background:#1c1c1c;min-height:900px"><div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center"><div><h2 style="color:#f2f2ef">Follow one slow request</h2><p style="color:#c5c5c5">Gateway, checkout, inventory and payments: 180 ms between them.</p></div>${inner}</div></section>`;
+    const run = async (file, inner) => { const t = await open(file, kitPage(fill('top') + sec(inner) + fill('pricing'), { type: 'software', name: 'Tracewell', navAction: 'Install' })); try { const X = await walk(t); return { X, F: slips(X).filter((f) => f.check === 'ui-text') }; } finally { await t.close(); } };
+    const dim = await run('i2-dim.html', win({ dim: '#4e4e4c' }));
+    assert.equal(dim.F.length, 1, dim.F.map((f) => f.msg).join(' | '));
+    assert.match(dim.F[0].msg, /under 4\.5:1.*"orders" #4e4e4c on #141414 2\.2\d:1/);
+    const axis = await run('i2-axis.html', win({ axis: 11 }));
+    assert.match(axis.F.map((f) => f.msg).join(' | '), /3 lines of text in the window .* drawn under 12px at 1440 \(11px: "0", "1\.0 s", "2\.0 s"\)/);
+    const small = await run('i2-scaled.html', win({ scale: 0.8 }));
+    assert.match(small.F.map((f) => f.msg).join(' | '), /drawn under 12px at 1440 \(9\.6px, 10\.4px/);
+    const good = await run('i2-good.html', win({ dim: '#9a9a95', barDim: true }));
+    assert.deepEqual(good.F.map((f) => f.msg), [], 'the waiting rows in a grey that reads, their bars dimmed');
+    ok('item 2: ui-text FAILs the waiting rows at 2.2:1, an 11px axis and a window shown at 0.8 (13px drawn at 10.4px); the rows in a grey that reads (6.5:1) with their bars dimmed pass');
+    const gallery = await open('assets/ui/index.html');
+    try { const F = slips(await walk(gallery)).filter((f) => f.check === 'ui-text'); assert.deepEqual(F.map((f) => f.msg), [], 'the kit\'s fragment gallery'); }
+    finally { await gallery.close(); }
+    ok('item 2: the kit\'s fragment gallery (assets/ui/index.html, 20 windows) passes ui-text');
+    const dir = r26('r26-opus-tracewell');
+    if (dir) {
+      const t = await page(dir);
+      try { const F = slips(await walk(t)).filter((f) => f.check === 'ui-text'); assert.ok(F.some((f) => /#trail/.test(f.sel) && /2\.2\d:1/.test(f.msg)), 'r26 Tracewell: ' + F.map((f) => f.msg).join(' | ')); ok('item 2: the r26 Tracewell page: ' + F[0].msg.slice(0, 150)); }
+      finally { await t.close(); }
+    } else console.log('skip - item 2: the r26 Tracewell page is not on this machine');
   }
 } catch (e) {
   failed = e;

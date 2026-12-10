@@ -17,7 +17,7 @@
 //            hugs it within 32px, outside it),
 //            device-bezel (FAIL: a phone frame whose screen sits more than 8px and 2.5% of its width inside the frame),
 //            diagram-dense (FAIL: a chart or scale (named so, or mostly figures) with more than 12 labels, or 3 labels or
-//            more under 12px, 11px inside a product view; a drawing (an object, a plan) is no chart, and one inside a
+//            more under 12px, inside a product view too (clean-10b item 2); a drawing (an object, a plan) is no chart, and one inside a
 //            product view is the product's own), mockup-words (FAIL: a phone screen over 70 words, a product window over 150; real screens hold about 45
 //            and 110),
 //            hero-empty-column (FAIL: a split hero at 1440 whose text column stands more than 160px blank above or below its
@@ -350,7 +350,7 @@ export function finishLib(N) {
     C = C.map((e) => ({ e, L: labelsOf(e) })).filter((x) => x.L.length >= 3 && x.L.every((l) => l.words <= 12));
     C = C.filter((x) => !C.some((o) => o !== x && o.e.contains(x.e)));
     return C.map(({ e, L }) => {
-      const inMock = !!e.closest(MOCK), floor = inMock ? N.labelPx - 1 : N.labelPx, small = L.filter((l) => l.px < floor - 0.25), r = e.getBoundingClientRect();
+      const inMock = !!e.closest(MOCK), floor = N.labelPx, small = L.filter((l) => l.px < floor - 0.25), r = e.getBoundingClientRect();
       const numeric = L.filter((l) => /\d/.test(l.t) && l.t.replace(/[\d\s.,:%°+\-−×/]|[a-z]{1,3}|[A-Z]/gu, '').length <= 2).length / L.length;
       const chart = e.matches('[data-chart], [data-scale], .chart, [class*="chart"], [class*="scale"], [class*="axis"], [class*="gauge"], [class*="graph"], [class*="ticks"], [class*="ruler"]') || numeric > 0.5;
       return { sel: sel(e), sec: e.closest(SECTION) ? nameOf(e.closest(SECTION)) : '', inMock, floor, chart, numeric: Math.round(numeric * 100), labels: L.length, small: small.length, minPx: Math.round(Math.min(...L.map((l) => l.px)) * 10) / 10, area: Math.round(r.width * r.height / 1000), like: L.slice(0, 4).map((l) => l.t.slice(0, 18)) };

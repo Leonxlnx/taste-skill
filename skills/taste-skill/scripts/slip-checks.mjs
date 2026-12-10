@@ -5,6 +5,12 @@
 //   slips    photo-soft (FAIL; r26 Osteria f10-11: "a blurred table photo across the full width", the library's long
 //            table m61911937, marked soft since r22): a photograph marked soft (the library's own mark, read from its
 //            file name: photo-<id>-<width>.webp) shown 60% of the screen's width or more at a resting step.
+//            ui-text (FAIL; r26 Tracewell, both critics: "tiny grey-on-black text"): text inside a product window
+//            ([data-ui], .app-frame, [data-app], [data-window], .ui-win, a device's screen) or a held stage's window
+//            under 12px at 1440 as drawn (its font size times the scale the window is drawn at), or under 4.5:1
+//            against its own panel at a resting step where it is seen and its window stands whole (r26: the trail's
+//            rows dimmed to #4e4e4c on #141414, 2.2:1, before their beat): a part waiting for its beat dims to a grey
+//            that still reads.
 // --no-slips skips the block.
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
@@ -152,6 +158,11 @@ export async function slipWalk(N) {
       if (seen < 0.1) continue;
       shownWins.push({ e: w, b: bx, lap: w.closest(COLLAGE), o, sec: sectionOf(w), seen });
       const wr = w.getBoundingClientRect(), scale = w.offsetWidth ? wr.width / w.offsetWidth : 1;
+      // (a phone's screen shown small is a picture of a phone: its words are read for contrast, not size)
+      const phone = wr.height > wr.width * 1.3;
+      // (what a running animation moves is caught mid-way at a resting step: a loop's toast fading in, a day's fill
+      // turning; it is read at the steps where it rests)
+      const moving = new Set(w.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').map((a) => a.effect && a.effect.target).filter(Boolean));
       for (const t of textOf.get(w)) {
         const c = getComputedStyle(t); if (c.visibility === 'hidden' || c.display === 'none') continue;
         const r = t.getBoundingClientRect(); if (r.width < 2 || r.height < 2 || r.bottom <= top || r.top >= H || r.right <= 0 || r.left >= W) continue;
@@ -159,16 +170,22 @@ export async function slipWalk(N) {
         if (!onTop(t, (Math.max(q.left, 0) + Math.min(q.right, W)) / 2, (Math.max(q.top, 0) + Math.min(q.bottom, H)) / 2)) continue;
         // an svg's words: their fill, at the size the drawing is drawn (its viewBox scaled to its box)
         const svg = t instanceof SVGElement ? t.ownerSVGElement || (t.localName === 'svg' ? t : null) : null;
+        // (a drawing, a map of contours and woods, is a picture: its labels are its own; a chart of a few marks is read)
+        const drawing = !!svg && svg.querySelectorAll('path, polygon, polyline, circle, ellipse, rect, line').length > 24;
         const vb = svg && svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width ? svg.getBoundingClientRect().width / svg.viewBox.baseVal.width : 1;
         const fg = col(svg ? c.fill : c.color); if (!fg) continue;
         if (svg) fg[3] *= parseFloat(c.fillOpacity) || 1;
         const own = opacity(t);   // the text's opacity, its window's and every wrapper's
+        if (fg[3] * own < 0.1) continue;   // (words painted another way: a gradient clipped to the text)
+        if (own < N.seen) continue;   // (words waiting at opacity 0 to appear are not on the screen yet)
+        if (moving.size) { let m = false; for (let a = t; a && a !== w.parentElement; a = a.parentElement) if (moving.has(a)) { m = true; break; } if (m) continue; }
         const panel = panelOf(t);
         const px = (parseFloat(c.fontSize) || 16) * (svg ? vb : scale);
-        const k2 = panel ? ratio(over(fg, panel, fg[3] * own), panel) : null;
+        // (an svg's words stand on its own drawn shapes and halos, not on the window's panel: read for size only)
+        const k2 = panel && !svg ? ratio(over(fg, panel, fg[3] * own), panel) : null;
         const words = (t.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40);
         let had = texts.get(t);
-        if (!had) { had = { win: where(w), sel: sel(t), text: words, px: 0, best: null, worst: null, fg: '', panel: '', at }; texts.set(t, had); }
+        if (!had) { had = { win: where(w), sel: sel(t), text: words, px: 0, best: null, worst: null, fg: '', panel: '', at, phone: phone || drawing }; texts.set(t, had); }
         had.px = Math.max(had.px, Math.round(px * 10) / 10);
         if (k2 === null) continue;
         if (had.best === null || k2 > had.best) had.best = k2;
@@ -182,6 +199,15 @@ export async function slipWalk(N) {
       const [a] = pairs[i], [c, kind] = pairs[j];
       if (a.e === c.e || a.e.contains(c.e) || c.e.contains(a.e)) continue;
       if (a.lap && a.lap === c.lap) continue;
+      // (a popover, a menu or a cursor fragment laid on its window, both at full strength in one small holder of their own,
+      // is one composed piece: the kit's ui-cursor over a ui-win; two states crossing over are not at full strength, and two
+      // sections' windows share no holder but the page)
+      if (kind === 'window' && a.o >= 0.95 && c.o >= 0.95 && a.sec === c.sec) {
+        let ca = a.e.parentElement; while (ca && !ca.contains(c.e)) ca = ca.parentElement;
+        const cr = ca && ca !== a.sec && ca !== document.body && ca !== document.documentElement && !ca.matches('main') ? ca.getBoundingClientRect() : null;
+        const ua = (Math.max(a.b.right, c.b.right) - Math.min(a.b.left, c.b.left)) * (Math.max(a.b.bottom, c.b.bottom) - Math.min(a.b.top, c.b.top));
+        if (cr && cr.width * cr.height <= ua * 1.6 + 1) continue;
+      }
       const iw = Math.min(a.b.right, c.b.right) - Math.max(a.b.left, c.b.left), ih = Math.min(a.b.bottom, c.b.bottom) - Math.max(a.b.top, c.b.top);
       // over each other, or (two sections' panels) with under N.air px of air between them, side by side or one above the other
       let how = '';
@@ -208,17 +234,38 @@ export function photoSoftFindings(X, soft = softLibrary(), N = SLIPS) {
     msg: `${p.src} (library ${photoId(p.src)}, marked soft: out of focus at full size) is shown ${Math.round(p.w * 100)}% of the screen's width (${p.px}px) at ${p.at} screens of scroll; a soft frame stays under ${Math.round(N.softWide * 100)}% of the width, a row or half-width picture (r26 Osteria f10-11: "a blurred table photo across the full width")` });
   return F;
 }
+// ui-text: the words of a window too small or too faint on its own panel
+export function uiTextFindings(X, N = SLIPS) {
+  const F = [];
+  if (!X || !Array.isArray(X.texts)) return F;
+  const small = X.texts.filter((t) => t.px < N.uiPx && !t.phone), faint = X.texts.filter((t) => t.worst !== null && t.worst < N.uiText);
+  const byWin = (list) => { const m = new Map(); for (const t of list) m.set(t.win, [...(m.get(t.win) || []), t]); return [...m]; };
+  for (const [win, list] of byWin(small).slice(0, 3)) {
+    const sizes = [...new Set(list.map((t) => t.px))].sort((a, b) => a - b);
+    F.push({ check: 'ui-text', sev: 'FAIL', id: 0, sel: win, text: '', fix: slipMod.fixes['ui-text'],
+      msg: `${list.length} line${list.length > 1 ? 's' : ''} of text in the window ${win} drawn under 12px at ${X.vw || 1440} (${sizes.map((s) => s + 'px').join(', ')}: ${list.slice(0, 4).map((t) => `"${t.text.slice(0, 24)}"`).join(', ')}); a window's words read at 12px or more, as the page's labels do (r26 Tracewell: "tiny grey-on-black text")` });
+  }
+  for (const [win, list] of byWin(faint).slice(0, 3)) {
+    const worst = [...list].sort((a, b) => a.worst - b.worst);
+    F.push({ check: 'ui-text', sev: 'FAIL', id: 0, sel: win, text: '', fix: slipMod.fixes['ui-text'],
+      msg: `${list.length} line${list.length > 1 ? 's' : ''} of text in the window ${win} read${list.length > 1 ? '' : 's'} under 4.5:1 on ${list.length > 1 ? 'their' : 'its'} own panel at a resting step, the window whole on the screen (${worst.slice(0, 4).map((t) => `"${t.text.slice(0, 24)}" ${t.fg} on ${t.panel} ${t.worst.toFixed(2)}:1 at ${t.at}`).join(', ')}); a window's words read at 4.5:1 or more on its panel (r26 Tracewell: "low-contrast grey with tiny UI text")` });
+  }
+  return F;
+}
 // ---------------------------------------------------------------- the block consistency.mjs runs
 export const slipMod = {
   id: 'slips', phase: 'pass', quick: true,
   checks: [
     { id: 'photo-soft', sev: 'FAIL', what: 'a photograph the library marks soft (out of focus at full size; its id read from its file name, photo-<id>-<width>) shown 60% of the screen’s width or more at a resting step, walked a quarter screen a step at 1440' },
+    { id: 'ui-text', sev: 'FAIL', what: 'text inside a product window ([data-ui], .app-frame, [data-app], [data-window], .ui-win, a device) drawn under 12px at 1440 (its font size times the window’s scale), or reading under 4.5:1 on its own panel at a resting step where it is seen and its window stands whole' },
   ],
   fixes: {
     'photo-soft': 'keep a frame marked soft to a row or a half-width picture (under 60% of the width), or take a sharp frame of the subject for the wide place: photos.mjs fetch refuses a soft frame with --hero or --big and pick never deals one (references/photos.md, A soft frame stays small)',
+    'ui-text': 'set every word of a window at 12px or more at 1440 (13 for its body, 12 for headers and axis labels, as references/mockups.md says) and in an ink that reads 4.5:1 on its panel: the kit’s --u-muted and --u-soft hold it on any ground; a row waiting for its beat is dimmed to a grey that still reads, never faded out',
   },
   summary: [
-    '  slips      photo-soft (a frame marked soft shown 60% of the width or more at 1440, FAIL)',
+    '  slips      photo-soft (a frame marked soft shown 60% of the width or more, FAIL), ui-text (the words of a window under',
+    '             12px at 1440 or under 4.5:1 on its own panel, FAIL)',
   ].join('\n'),
   flags: [],
   when: (ctx) => ctx.first && ctx.width >= 1200,
@@ -231,9 +278,9 @@ export const slipMod = {
       if (ua && live.send) await live.send('Emulation.setUserAgentOverride', { userAgent: ua }).catch(() => {});
       await live.goto(ctx.url);
       await ctx.safe('slips settle', async () => { if (ctx.waitReady) await ctx.waitReady(live); await live.eval('(async () => { try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]); } catch {} document.documentElement.style.scrollBehavior = "auto"; await new Promise((r) => setTimeout(r, 1200)); return 1; })()', 30000); });
-      // photo-soft (clean-10b item 1): one walk, a quarter screen a step (it reads the windows too)
+      // photo-soft and ui-text (clean-10b items 1 and 2): one walk, a quarter screen a step (it reads the windows' overlaps too)
       const X = await ctx.safe('photo-soft', () => live.eval('(' + slipWalk.toString() + ')(' + JSON.stringify({ ...SLIPS, window: WINDOW }) + ')', 360000));
-      if (X) F.push(...photoSoftFindings(X));
+      if (X) F.push(...photoSoftFindings(X), ...uiTextFindings(X));
     } finally { await live.close(); }
     return F;
   },

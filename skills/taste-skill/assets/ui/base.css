@@ -1,7 +1,8 @@
 /*
   taste-skill UI fragment kit - shared base.
   Small pieces of real product UI, set on an effect ground inside a card's inset panel.
-  The standard (references/cards.md): true product scale (13px text, 12px meta, never under 11px).
+  The standard (references/cards.md): true product scale (13px text, 12px meta, never under 12px at 1440, every
+  word 4.5:1 on its own panel: the gate's ui-text, scripts/slip-checks.mjs).
   A fragment is a picture of a product's screen, so the page's 13px floor (VI-05) does not apply
   inside .ui; every word the page itself says (titles, lines, labels, captions) keeps 13px or more.
   The rest:
@@ -33,7 +34,9 @@
   --u-fill-2: color-mix(in oklab, var(--u-ink) 7%, var(--u-bg));
   --u-fill-3: color-mix(in oklab, var(--u-ink) 11%, var(--u-bg));
   --u-text-2: color-mix(in oklab, var(--u-ink) 80%, var(--u-bg));
-  --u-soft: color-mix(in oklab, var(--u-muted) 80%, var(--u-bg));
+  /* the quiet text tier: the muted ink itself, which reads 4.5:1 on the fragment's surface (a mix toward the surface
+     read 3.1 to 3.7:1 on the kit's own ground, r26 "tiny grey-on-black"; clean-10b item 2) */
+  --u-soft: var(--u-muted);
   --u-tint: color-mix(in oklab, var(--u-accent) 13%, var(--u-bg));
   --u-tint-2: color-mix(in oklab, var(--u-accent) 24%, var(--u-bg));
   --u-accent-text: color-mix(in oklab, var(--u-accent) 74%, var(--u-ink));
@@ -155,7 +158,8 @@
   width: 24px; height: 24px; border-radius: 50%;
   font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: -0.02em;
   background: color-mix(in oklab, oklch(0.74 0.08 var(--h)) 34%, var(--u-bg));
-  color: color-mix(in oklab, oklch(0.5 0.09 var(--h)) 70%, var(--u-ink));
+  /* the initials lean to the ink, so they read 4.5:1 on their tone on a light or a dark surface (ui-text) */
+  color: color-mix(in oklab, oklch(0.5 0.09 var(--h)) 35%, var(--u-ink));
   box-shadow: inset 0 0 0 1px color-mix(in oklab, oklch(0.6 0.08 var(--h)) 22%, transparent);
 }
 .ui-avatar[data-tone="1"] { --h: 40; }

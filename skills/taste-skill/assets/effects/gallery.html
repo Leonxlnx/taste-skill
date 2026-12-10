@@ -41,7 +41,7 @@
     color-scheme: light;
   }
   html[data-kind="dark"] {
-    --p-bg: #070708; --p-surface: #151517; --p-ink: #f2f2ef; --p-muted: #8f9094; --p-accent: #ff7a3c; --p-accent-ink: #120c08;
+    --p-bg: #070708; --p-surface: #151517; --p-ink: #f2f2ef; --p-muted: #a3a4a8; --p-accent: #ff7a3c; --p-accent-ink: #120c08;
     --p-action: #f2f2ef; --p-action-ink: #070708; --chip: #18181a; --sheet: #111113;
     color-scheme: dark;
   }
@@ -108,7 +108,7 @@
 
   /* the dock: the hero effect's own settings, live (Figma's Texture card), anchored top-right in the frame */
   html[data-kind="light"] { --dock-bg: #ffffff; --dock-ink: #0f0f0e; --dock-muted: #6b6b66; --dock-line: rgb(15 15 14 / .1); --dock-track: rgb(15 15 14 / .12); }
-  html[data-kind="dark"] { --dock-bg: #1a1b1e; --dock-ink: #f2f2ef; --dock-muted: #8f9094; --dock-line: rgb(255 255 255 / .1); --dock-track: rgb(255 255 255 / .14); }
+  html[data-kind="dark"] { --dock-bg: #1a1b1e; --dock-ink: #f2f2ef; --dock-muted: #a3a4a8; --dock-line: rgb(255 255 255 / .1); --dock-track: rgb(255 255 255 / .14); }
   html[data-kind="colour"] { --dock-bg: #ffffff; --dock-ink: #0f0f0e; --dock-muted: #5b5f6e; --dock-line: rgb(0 20 120 / .12); --dock-track: rgb(0 20 120 / .14); }
   .dock { position: absolute; z-index: 5; top: 28px; right: 28px; width: 300px; max-height: calc(100% - 56px); overflow: auto; scrollbar-width: none; padding: 16px 16px 4px; border-radius: 14px;
     background: var(--dock-bg); color: var(--dock-ink); text-align: left; font-size: 13px; line-height: 18px;
@@ -187,7 +187,7 @@
     --action: #0f0f0e; --action-ink: #ffffff; --chip: #e9e8e4; color-scheme: light;
   }
   .cards-band[data-theme="dark"] {
-    --bg: #070708; --card: #151517; --ink: #f2f2ef; --muted: #8f9094; --accent: #ff7a3c; --accent-ink: #120c08; --surface: #151517;
+    --bg: #070708; --card: #151517; --ink: #f2f2ef; --muted: #a3a4a8; --accent: #ff7a3c; --accent-ink: #120c08; --surface: #151517;
     --action: #f2f2ef; --action-ink: #070708; --chip: #18181a; color-scheme: dark;
   }
   .cards-band {
@@ -520,7 +520,7 @@
   const FXP = {
     // a surface a clear step under the paper, so a light effect has a second tone to draw with
     light: { bg: '#f3f3f1', surface: '#dad7cf', ink: '#0f0f0e', muted: '#686863', accent: '#e5531c', accentInk: '#ffffff' },
-    dark: { bg: '#070708', surface: '#151517', ink: '#f2f2ef', muted: '#8f9094', accent: '#ff7a3c', accentInk: '#120c08' },
+    dark: { bg: '#070708', surface: '#151517', ink: '#f2f2ef', muted: '#a3a4a8', accent: '#ff7a3c', accentInk: '#120c08' },
     // on cobalt the effects draw in a deep navy, a sky blue and white, so a ground has depth, not one flat blue
     // (the page's yellow stays for its buttons: most effects drop an accent that far round the wheel)
     colour: { bg: '#0034eb', surface: '#001c96', ink: '#ffffff', muted: '#dfe4f2', accent: '#5cc6ff', accentInk: '#00135c' },
