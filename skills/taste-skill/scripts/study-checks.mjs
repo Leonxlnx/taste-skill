@@ -532,6 +532,19 @@ const planPicture = (pageFile) => {
   for (const dir of [path.dirname(pageFile), path.dirname(path.dirname(pageFile))]) { try { const p = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill', 'plan.json'), 'utf8')); if (p && p.picture) return p.picture; } catch { /* none here */ } }
   return {};
 };
+// the plan's photos line (scene-deal.mjs photoLines: "<n> photographs at most on this page"), read from the plan text
+// next to the page; null when the plan names no count (the client's own photographs, an older plan)
+export const planPhotos = (pageFile) => {
+  if (!pageFile) return null;
+  for (const dir of [path.dirname(pageFile), path.dirname(path.dirname(pageFile))]) {
+    for (const f of ['plan.txt', 'plan-verbose.txt']) {
+      let t = ''; try { t = fs.readFileSync(path.join(dir, '.taste-skill', f), 'utf8'); } catch { continue; }
+      const m = /(\d+) photographs at most on this page/.exec(t);
+      if (m) return +m[1];
+    }
+  }
+  return null;
+};
 const SCENES_MIN = 2, BIG_MIN = 0.5;
 // the plan's big piece (v2.5.5: plan.json big: { id, row, how }); the older big moment ({ kind, row, hold, beat }) is no
 // piece and is skipped, as is a plan without one (an older build)
@@ -642,6 +655,8 @@ export const studyMod = {
     { id: 'void-screen', sev: 'WARN', what: 'a scroll step at 1440 where pictures, canvases and text cover under 15% of the screen and no text reaches 4.5vw' },
     { id: 'forms-twice', sev: 'WARN', what: 'more than one form or booking widget outside the nav, or a practical scene within the first three screens after the hero (not on a tool); the order pad of a shop (choice controls only: radio, select, a count, an add button; no text, email or phone field) is no form scene' },
     { id: 'photo-grade', sev: 'WARN', what: 'three photographs or more whose mean warmth (Lab b*) spans 10 or more, or whose mean chroma spans 14 or more' },
+    { id: 'photo-count', sev: 'WARN', what: 'more photographs on the page than the plan’s photos line allows' },
+    { id: 'photo-radius', sev: 'WARN', what: 'photographs in the grid with more than one corner: square ones beside rounded ones, or two radii (circles, arches and pictures edge to edge aside)' },
     { id: 'caption-box', sev: 'WARN', what: 'captions in a filled panel (a fill over 0.6 alpha) over the photographs or films of composed scenes, on two pictures or more or on the picture of the first screen' },
     { id: 'picture-bleed', sev: 'WARN', what: 'more than two sections after the hero show a picture edge to edge (over 90% of the width and 70% of the height of the 1440 x 900 screen)' },
     { id: 'big-missing', sev: 'FAIL', what: 'the plan deals a big piece (plan.json big: { id, row, how }) and no [data-big="<id>"] covers half the 1440 x 900 screen at its largest moment' },
@@ -657,6 +672,8 @@ export const studyMod = {
     'stage-cut': 'keep every word of a held stage whole at every beat: headings below the nav and the top edge (start the stage under the nav, top: var(--nav)); the peak highlights where it sits (the part lit, the rest dimmed, its number beside it) and never grows past its window or the screen (references/motion.md, The peak)',
     'void-screen': 'let something own that screen: the scene\u2019s picture larger or held, the statement at its size, or less scroll there (a shorter hold, less padding)',
     'forms-twice': 'one form scene a page, after the story has started (not in the first three screens after the hero); the nav action and the close\u2019s button lead to it',
+    'photo-count': 'keep the plan’s count: drop the weakest frame (a soft, dark or repeated one first), or build that scene as a display line or a colour scene on its ground',
+    'photo-radius': 'one corner for every photograph of the page: square (0 to 2px, the default) or the one radius the plan deals (data-pictures on <html>); cards may take one radius of their own',
     'photo-grade': 'choose photographs in one light (the plan\u2019s grade: warm, neutral, cool or mono), set data-grade on <html> so the kit grades every photograph alike, and replace the one far off',
     'caption-box': 'set the caption as type on the picture: over its own dark area or a scrim from its edge (.sc-caption, the scrim of a bleed scene), or beside the picture on the page ground; no filled box, border or radius behind words on a photograph (references/scene.md)',
     'picture-bleed': 'keep pictures at a sensible size: edge to edge only where the plan grants data-bleed (the hero and at most one more section); every other picture sits in the grid in a frame at a steady ratio (4:5, 3:2 or 16:9, references/photos.md)',
@@ -735,6 +752,39 @@ export const studyMod = {
       // photo-grade (fix-40 item 11): the photographs' mean warmth (b*) or colourfulness (chroma) far apart
       const PG = await ctx.safe('photo-grade', () => tab.eval('window.__st.grades()', 120000));
       if (PG) F.push(...gradeFindings(PG));
+      // photo-count and photo-radius (clean-4 item 4; r22 Osteria: the plan said 6 photographs at most and the page showed
+      // 8; rounded photographs stood beside square ones). Photographs: images in main read from a file (no svg, no app
+      // screen, no 3D still or poster, no built or drawn picture), 160 x 120 or larger
+      const PH = await ctx.safe('photo-count', () => tab.eval(`(() => {
+        const sel = (el) => (el.id ? '#' + el.id : el.localName + [...el.classList].slice(0, 2).map((c) => '.' + c).join(''));
+        const files = new Set(), corners = [];
+        for (const im of document.querySelectorAll('main img')) {
+          const src = im.currentSrc || im.src || '';
+          if (!im.naturalWidth || /\\.svg(\\?|#|$)|^data:image\\/svg/i.test(src) || im.closest('[data-ui], [data-three], .three, [aria-hidden="true"], svg') || /^(built|drawn)/.test(im.dataset.source || '') || im.matches('.three-still, .three-poster')) continue;
+          const r = im.getBoundingClientRect(); if (r.width < 160 || r.height < 120) continue;
+          files.add(src.split(/[?#]/)[0].split('/').pop().replace(/-\\d{2,4}(x\\d{2,4})?(?=\\.[a-z0-9]+$)/i, ''));
+          if (r.width >= innerWidth * 0.9) continue;   // edge to edge: square by the screen's edge
+          let rad = parseFloat(getComputedStyle(im).borderTopLeftRadius) || 0;
+          for (let a = im.parentElement, k = 0; a && k < 3; a = a.parentElement, k++) {
+            const b = a.getBoundingClientRect(), c = getComputedStyle(a);
+            if (Math.abs(b.left - r.left) > 4 || Math.abs(b.top - r.top) > 4 || Math.abs(b.right - r.right) > 4) break;
+            if (c.overflowX !== 'visible' || c.overflowY !== 'visible') rad = Math.max(rad, parseFloat(c.borderTopLeftRadius) || 0);
+          }
+          if (rad >= Math.min(r.width, r.height) * 0.4) continue;   // a circle or an arch: a shape of its own
+          corners.push({ sel: sel(im.closest('figure, picture') || im), rad: Math.round(rad) });
+        }
+        return { n: files.size, corners };
+      })()`, 60000));
+      const allowed = planPhotos(ctx.pageFile);
+      if (PH && allowed && PH.n > allowed) F.push({ check: 'photo-count', sev: 'WARN', id: 0, sel: '(the page)', text: '', msg: `the page shows ${PH.n} photographs; the plan's photos line allows ${allowed} at most`, fix: studyMod.fixes['photo-count'] });
+      if (PH && PH.corners.length >= 2) {
+        const square = PH.corners.filter((c) => c.rad <= 2), round = PH.corners.filter((c) => c.rad > 2);
+        const radii = [...new Set(round.map((c) => c.rad))].sort((a, b) => a - b);
+        const mixed = square.length && round.length, many = radii.length > 1 && radii[radii.length - 1] - radii[0] > 2;
+        if (mixed || many) F.push({ check: 'photo-radius', sev: 'WARN', id: 0, sel: (mixed ? [square[0], round[0]] : round.slice(0, 2)).map((c) => c.sel).join(', '), text: '',
+          msg: mixed ? `${square.length} photograph${square.length > 1 ? 's' : ''} square and ${round.length} rounded (${radii.map((x) => x + 'px').join(', ')}) on one page, like ${square[0].sel} and ${round[0].sel}` : `the photographs take ${radii.length} corner radii (${radii.map((x) => x + 'px').join(', ')})`,
+          fix: studyMod.fixes['photo-radius'] });
+      }
       // caption-box (fix-39 item 4): filled caption panels over the photographs of composed scenes, on two pictures or more
       const CB = await ctx.safe('caption-box', () => tab.eval('window.__st.captionBoxes()', 180000));
       if (CB && CB.boxes.length && (CB.pictures >= 2 || CB.boxes.some((b) => b.hero))) F.push({ check: 'caption-box', sev: 'WARN', id: 0, sel: CB.boxes.slice(0, 3).map((b) => b.sel).join(', '), text: '',

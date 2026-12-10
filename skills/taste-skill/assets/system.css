@@ -92,7 +92,7 @@ html[data-density="open"] { --density: 1.2; }
   /* type scale (the only sizes on the page) */
   --t-label: 13px;
   --t-small: 14px;
-  --t-body: 16px;
+  --t-body: 16px;      /* 17 at 1024 and up (clean-refs 9: body 16 to 20px on calm sites, leading 1.3 to 1.6) */
   --t-lead: 18px;      /* 20 at 1024 and up: a lead is never the body size */
   --t-card: 18px;
   --t-h3: 18px;
@@ -143,7 +143,7 @@ html[data-radius] .panel { --p-r: var(--r-md); }
 }
 @media (min-width: 1024px) {
   :root { --gut: 80px; --section: 56px; --section-band: 96px; --card-gap: 24px;
-          --t-lead: 20px; --t-card: 20px; --t-h3: 20px; }
+          --t-body: 17px; --t-lead: 20px; --t-card: 20px; --t-h3: 20px; }
 }
 /* a place (VI-06, ST-96, PH-23): its own h1, a step under the default (72 and 36), the kit's h2 (56 and 32: r10
    Haus Alma measured 44px place h2s, under the contract's 56), titles and the sub-line 20 and 18, the Recipe 3
@@ -162,10 +162,12 @@ html[data-radius] .panel { --p-r: var(--r-md); }
   :root[data-type="place"] :is(h1, .t-h1) { line-height: 1.156; }
 }
 
-/* Inset pictures take the plan's corners independently of controls and the page radius. */
-html[data-pictures="square"] { --picture-radius: 0px; }
+/* Inset pictures take the plan's corners independently of controls and the page radius: square by default (0px,
+   clean-refs 11: 8 of 16 calm sites keep every photograph at 0 to 2px), one radius for all of them with
+   data-pictures="soft"; never rounded and square photographs side by side (the gate's photo-radius WARNs) */
+:root, html[data-pictures="square"] { --picture-radius: 0px; }
 html[data-pictures="soft"] { --picture-radius: var(--s-4); }
-html[data-pictures] :is(.pl-photo, .media, figure:has(> img), figure:has(> picture)) {
+html :is(.pl-photo, .media, figure:has(> img), figure:has(> picture)):not([class*="avatar"], [data-shape]) {
   border-radius: var(--picture-radius); overflow: clip;
 }
 html[data-pictures="soft"] [data-picture-mask] { border-start-start-radius: 28% 38%; overflow: clip; }
@@ -876,9 +878,15 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 @media (prefers-reduced-motion: reduce) { .loop-pause { display: none; } }
 
 /* ---------------------------------------------------------------- navigation */
+/* the header in the ground of the section under it (system.js headerGround, clean-4 kit item 4): its colours ease over;
+   on the brand colour its button is the ground's ink, as every button there */
+.nav[data-ground-nav] { transition: background-color var(--m-state) var(--ease), color var(--m-state) var(--ease); }
+.nav[data-on="brand"] .btn.btn--primary { background: var(--ink); color: var(--bg); border-color: transparent; }
 /* The header: fixed, opaque, no rule under it at rest (the owner, 6 Dec: grey lines under the nav read cheap; its
-   opaque ground already separates it), the same at every depth (no blur, no shadow, no floating pill, never hidden
-   on scroll). Its .wrap is the page's, so the logo starts on the left line
+   opaque ground already separates it), the same form at every depth (no blur, no shadow, no floating pill), in the
+   ground of the section under it (system.js); over a full-bleed hero it is clear and steps aside only while the
+   hero's words pass under it (heroes-a.js); one line of links, six at most, and one action (clean-refs 10).
+   Its .wrap is the page's, so the logo starts on the left line
    and the main button ends on the right one. Plain words, 15px, sentence case; one filled button. */
 .nav {
   position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--nav);

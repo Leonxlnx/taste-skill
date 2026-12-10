@@ -22,7 +22,7 @@
 }
 
 /* ---- shared pieces ---- */
-.ar-plate { position: relative; overflow: clip; border-radius: var(--r-lg); background: var(--surface); aspect-ratio: 4 / 3; margin: 0; display: grid; place-items: center; color: var(--muted); font-size: var(--t-body); text-align: center; }
+.ar-plate { position: relative; overflow: clip; border-radius: var(--picture-radius, 0px); background: var(--surface); aspect-ratio: 4 / 3; margin: 0; display: grid; place-items: center; color: var(--muted); font-size: var(--t-body); text-align: center; }
 .ar-plate > :is(img, video, svg, picture) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ar-plate > picture > img { width: 100%; height: 100%; object-fit: cover; }
 /* a stand-in hero takes the hero's own height, not the plate's ratio */

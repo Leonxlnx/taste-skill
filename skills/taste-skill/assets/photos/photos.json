@@ -32,7 +32,7 @@
   "why": "weak entries: why it is never dealt (kept with its credit for the record; no file is copied)",
   "mood": "one line: the feeling of the frame, for choosing between two of one subject; never copy",
   "light": "one line: the light it was taken in; one deal keeps to one light",
-  "soft": "soft at the edges, a blown or cluttered ground, or an uneven snapshot that passed the full-size review only just: dealt last, after every sharper frame of its subject (never first in a section), never the lead",
+  "soft": "soft or out of focus at full size, a blown or cluttered ground, or an uneven snapshot that passed the full-size review only just: kept with its credit, never dealt (clean-4 item 4, r22 Osteria: the soft long table dealt into a row)",
   "warmth": "its grade, measured from its pixels (photos.mjs measure): (mean red - mean blue) / 255; pick keeps the frames of a page within 0.08 of the first one, so one page holds one colour temperature",
   "luma": "its mean luminance, 0 to 1, measured with warmth (photos.mjs measure)"
  },
@@ -13431,6 +13431,7 @@
   },
   {
    "id": "m61911937",
+   "soft": true,
    "source": "commons",
    "alt": "Long dinner table of glasses and candles in a restaurant",
    "subject": "room",

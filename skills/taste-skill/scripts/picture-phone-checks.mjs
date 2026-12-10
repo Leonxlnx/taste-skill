@@ -229,9 +229,11 @@ export function ppPhoneLib() {
     const r = bar.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
     const L = Math.max(0, r.left + 3), R = Math.min(vw - 1, r.right - 3), T = Math.max(0, r.top + 3), B = Math.min(vh - 1, r.bottom - 3);
     if (R - L < 8 || B - T < 4 || exempt) return null;
+    // (13 by 5 points: a centred dock in a full-width holder that lets the pointer through is hit only where the dock
+    // stands, and 7 by 3 found the text under it by chance of the line positions: at a 17px body, clean-4 kit item 4)
     let hits = 0, what = null;
-    for (let i = 0; i <= 6; i++) for (let j = 0; j <= 2; j++) {
-      const x = L + (R - L) * i / 6, y = T + (B - T) * j / 2;
+    for (let i = 0; i <= 12; i++) for (let j = 0; j <= 4; j++) {
+      const x = L + (R - L) * i / 12, y = T + (B - T) * j / 4;
       const stack = document.elementsFromPoint(x, y);
       if (!stack.length || !bar.contains(stack[0])) continue;
       for (const e of stack) {
