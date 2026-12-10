@@ -15,8 +15,9 @@
 //   item 3  the kit and the deal agree, one rule each: no held stage counts its steps 01, 02 (the architecture
 //           skeletons and demos, the kit's held steps: the beat's own words or hours); the object-flank hero has its
 //           lead and terms; beside a quiet hero (not the name) the plan asks no statement heading over the h1; every
-//           section after the hero takes the page ground unless dealt another (scene.js); a close dealt a ground other
-//           than the page's takes no gradient (r24 Tracewell); an enquiry brief is dealt its form the first time, and the
+//           section after the hero takes the page ground unless dealt another (scene.js); a close dealt the brand colour
+//           or a light ground other than the page's takes no gradient (r24 Tracewell; one on a dark neutral ground keeps
+//           its closing field, itself a dark ground); an enquiry brief is dealt its form the first time, and the
 //           flag given later keeps the deal (r24 Feld); a headline of links needs a lead that names the client (r24 Feld)
 //   item 4  book-place: ten pages in a row took only the nav and the ride, in turn (beside every template but the place
 //           hero only the band, the nav's panel and the ride fit, the band at a fifth, the last page's sits out): no run
@@ -323,22 +324,42 @@ try {
       assert.ok(rgb.length === 3 && rgb.every((c, i) => Math.abs(c - [0xf3, 0xef, 0xe6][i]) <= 3), 'a held stage\'s track without data-ground stands on ' + at + ', not the page ground');
       done.push('a track between a dark and a light scene stands on the page ground');
     }
-    // e. one ground on the close: a close dealt a ground other than the page's takes no gradient (r24 Tracewell: the
-    //    afterlight band on a close in the brand colour)
+    // e. one ground on the close: a close dealt the brand colour, or a light ground other than the page's, takes no
+    //    gradient (r24 Tracewell: the afterlight band on a close in the brand colour); the closing field is a dark ground
+    //    of its own, so a close on a dark neutral ground (the opposite ground of a light page) may keep it (clean-8 fixup 2)
     {
-      let off = 0;
+      const { color } = await import('../skills/taste-skill/assets/effects/fx.js');
+      let off = 0, own = 0, kept = 0;
+      const look = (p, seed) => {
+        const ground = p.scenes.at(-1)?.ground || '--p-bg', hex = p.colour?.hex?.[ground];
+        if (ground === '--p-bg') return;
+        off++;
+        if (ground === '--p-accent' || !hex || !color.isDark(hex)) { own++; assert.notEqual(p.gradient?.slot, 'close', seed + ': the close on ' + ground + ' ' + hex + ' also takes the ' + p.gradient?.preset + ' gradient'); }
+        else if (p.gradient?.slot === 'close') kept++;
+      };
       // (clean-8a keeps the brand colour off a calm page's close unless it is muted, so the case is looked for across
       // the r24 clients and more seeds until two closes stand on a ground of their own)
       const cases = [];
       for (const k of ['tracewell', 'osteria', 'feld']) for (const s of ['0e0635371c64b6cc', 'tw1', 'tw2', 'tw3', 'tw4', 'tw5', 'tw6', 'tw7']) cases.push([k, s]);
       for (const [k, seed] of cases) {
         if (off >= 2) break;
-        const { p } = plan(R24[k], path.join(work, 'close-' + k + '-' + seed), seed);
-        const ground = p.scenes.at(-1)?.ground || '--p-bg';
-        if (ground !== '--p-bg') { off++; assert.notEqual(p.gradient?.slot, 'close', seed + ': the close on ' + ground + ' also takes the ' + p.gradient?.preset + ' gradient'); }
+        look(plan(R24[k], path.join(work, 'close-' + k + '-' + seed), seed).p, seed);
       }
       assert.ok(off >= 1, 'no r24 plan dealt its close a ground of its own');
-      done.push(`${off} closes on a ground of their own, none with a gradient`);
+      // software and tech pages, where the show gradient is dealt (clean-8 fixup 2): tech share-40 closes on its brand
+      // colour #04535e and took the closing field before; a close on the dark opposite ground keeps it (close-ground-5,
+      // and more: the rule took 24 of 34 closing fields in 100 plans, 22 of them on a dark close)
+      const bare = (page, seed, extra = []) => {
+        const dir = path.join(work, 'close-' + seed), dot = path.join(dir, '.taste-skill'); fs.mkdirSync(dot, { recursive: true });
+        execFileSync(process.execPath, [path.join(skill, 'scripts', 'start.mjs'), 'plan', '--page', page, ...extra, '--seed', seed, '--no-record', '--no-recent'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 240000, env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+        return JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8'));
+      };
+      const before = own;
+      look(bare('tech', 'share-40'), 'share-40');
+      assert.ok(own > before, 'tech share-40 no longer closes on a ground of its own: pick another brand-colour close');
+      for (let i = 0; i < 24 && !kept; i++) look(bare(i % 2 ? 'software' : 'tech', 'close-ground-' + i, ['--has', 'ui']), 'close-ground-' + i);
+      assert.ok(kept >= 1, 'no software or tech close on a dark ground keeps its closing field');
+      done.push(`${off} closes on a ground of their own: ${own} on the brand colour or a light one, none with a gradient; ${kept} on a dark one with its closing field`);
     }
     // f. an enquiry brief deals its form the first time; the flag given later keeps the deal (r24 Feld)
     {

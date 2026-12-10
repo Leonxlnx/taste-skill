@@ -1963,8 +1963,13 @@ if (cmd === 'deal') {
   const colourIdea = sd.dealColour({ page, brief: briefWords, seed, big: bigPiece, fit: tradeFit(trade, briefWords), palette: sceneTk ? { bg: sceneTk.bg, accent: sceneTk.accent, tags: palette.tags || [] } : null, temper, closeBrand, scenes, held: big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) ? big.row || '' : '' });
   { const sg = sd.sceneGrounds(scenes, bigPiece, { turnRow: turn.row || '', idea: colourIdea.id, dark: colourIdea.dark, calm: !!colourIdea.calm, closeBrand, held: big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) ? big.row || '' : '' }); scenes.forEach((s, i) => { s.ground = sg[i]; }); }
   // one ground on the close (clean-8c item 3; r24 Tracewell: the close dealt on the brand colour also got the dark
-  // afterlight gradient as its closing band): a close dealt a ground other than the page's takes no gradient
-  if (!keep && gradient?.slot === 'close' && scenes.length > 1 && (scenes.at(-1).ground || '--p-bg') !== '--p-bg') { if (gradient.moving) effect = null; gradient = null; }
+  // afterlight gradient as its closing band): the closing field is a dark ground of its own (placement ground), so a
+  // close dealt the brand colour, or a light ground other than the page's, takes no gradient; a close on the page's
+  // ground or on a dark neutral one (the opposite ground of a light page) keeps it, the field lit on that dark (clean-8
+  // fixup 2: the rule took every close off the page ground, 24 of 34 closing fields in 100 software and tech plans)
+  const closeGround = scenes.at(-1)?.ground || '--p-bg';
+  const closeOwn = closeGround !== '--p-bg' && (closeGround === '--p-accent' || !sceneHex[closeGround] || !color.isDark(sceneHex[closeGround]));
+  if (!keep && gradient?.slot === 'close' && scenes.length > 1 && closeOwn) { if (gradient.moving) effect = null; gradient = null; }
   // the back half keeps the story (fix-38 item 7): a second change past the middle and a close that calls back
   // the held stage's beats (the photo cap grows with them): the thrown piece's glazes, else the items the brief counts
   // ("four glazes", "three rooms"), else a held architecture's three or four states
