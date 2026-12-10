@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { runCheckSync } from './run-check.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 // the machine's recent deals (assets/layout/recent.mjs, on by default) stay out of this test's draws unless it names a file
 process.env.TASTE_SKILL_RECENT ||= 'off';
@@ -37,7 +37,7 @@ const photo = page(`<section class="hero hero--photo"><img class="hero__bg" src=
 const sigOf = name => {
   const file = path.join(temp, name + '.html');
   fs.writeFileSync(file, name === 'split' ? split : photo);
-  const r = spawnSync(process.execPath, [path.join(root, 'assets/layout/check.mjs'), '--url', file, '--sizes', '1440x900', '--json', '--no-stress', '--no-finish', '--profile', profile], { encoding: 'utf8', windowsHide: true, timeout: 180000, maxBuffer: 1 << 26 });
+  const r = runCheckSync([path.join(root, 'assets/layout/check.mjs'), '--url', file, '--sizes', '1440x900', '--json', '--no-stress', '--no-finish', '--profile', profile], undefined, 180000);
   const report = JSON.parse(r.stdout || 'null');
   assert.ok(Array.isArray(report) && report[0]?.hero, name + ': check.mjs gave no hero (' + (r.stderr || '').split('\n')[0] + ')');
   return report[0].hero.sig;
@@ -78,7 +78,7 @@ const main = JSON.parse(fs.readFileSync(path.join(root, 'assets/layout/heroes.js
 for (const h of main) assert.ok(h.sig && h.sig.text && h.sig.media, h.id + ' has no signature: run node assets/layout/sig.mjs');
 const fragments = heroes.filter(h => h.file !== 'heroes.json' && !h.sig).map(h => h.id);
 if (fragments.length) console.log('# fragments without a signature yet (sig.mjs writes them): ' + fragments.join(', '));
-const check = spawnSync(process.execPath, [path.join(root, 'assets/layout/sig.mjs'), '--check', '--profile', profile, '--only', main.map(h => h.id).join(',')], { encoding: 'utf8', windowsHide: true, timeout: 300000 });
+const check = runCheckSync([path.join(root, 'assets/layout/sig.mjs'), '--check', '--profile', profile, '--only', main.map(h => h.id).join(',')], undefined, 300000);
 assert.equal(check.status, 0, 'sig.mjs --check: ' + check.stdout + check.stderr);
 const distinct = new Set(main.filter(h => h.types && Object.values(h.types).some(w => w > 0)).flatMap(h => [h.sig, ...Object.values(h.sigForms || {})]).map(s => s.text + '/' + s.media));
 ok(`every hero in heroes.json carries its demo's signature and sig.mjs --check finds them current (${distinct.size} distinct compositions among the dealt heroes and their forms)`);

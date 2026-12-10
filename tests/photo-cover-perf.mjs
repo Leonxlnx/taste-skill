@@ -11,9 +11,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { runCheck } from './run-check.mjs';
+import { runCheck, runCheckSync } from './run-check.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKILL = path.join(root, 'skills', 'taste-skill');
@@ -54,7 +53,7 @@ const bad = [];
 const test = (ok, what) => { console.log((ok ? 'ok - ' : 'NOT OK - ') + what); if (!ok) bad.push(what); };
 const perf = (file, port) => {
   const out = file.replace(/\.html$/, '.json');
-  const r = spawnSync(process.execPath, [path.join(SKILL, 'scripts/perf.mjs'), file, '--w', '1440', '--runs', '1', '--port', String(port), '--profile', profile + '-perf', '--json', out], { cwd: tmp, encoding: 'utf8', windowsHide: true, timeout: 240000 });
+  const r = runCheckSync([path.join(SKILL, 'scripts/perf.mjs'), file, '--w', '1440', '--runs', '1', '--port', String(port), '--profile', profile + '-perf', '--json', out], tmp, 240000);
   if (![0, 1].includes(r.status)) throw new Error('perf.mjs: ' + r.status + ' ' + r.stderr);
   const res = JSON.parse(fs.readFileSync(out, 'utf8')).results;
   const rows = (Array.isArray(res) ? res : Object.values(res)).flatMap((x) => x.rows || x);

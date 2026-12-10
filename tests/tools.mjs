@@ -5,6 +5,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {spawn,spawnSync} from 'node:child_process';
+import { runCheckSync } from './run-check.mjs';
 const skill=fileURLToPath(new URL('../skills/taste-skill/',import.meta.url)), dir=path.join(skill,'tools');
 const names=['gradient','grain','pattern','shape','shadow','surface','divider','palette','device','grade','chart','frame','scribble','object','typescale','share'];
 const palettes=JSON.parse(fs.readFileSync(path.join(skill,'library/palettes.json')));
@@ -190,4 +191,4 @@ try{
  try{await Promise.race([send('Browser.close',{},undefined).catch(()=>{}),exited]);await exited}
  finally{clearTimeout(shutdown);clearTimeout(guard)}
 }
-const layout=spawnSync(process.execPath,[path.join(skill,'assets/layout/check.mjs'),'--url',path.join(dir,'demo.html'),'--root',skill,'--sizes','1440x900,390x844','--profile',browserProfile],{stdio:'inherit',timeout:580000});assert.equal(layout.status,0,'demo layout');
+const layout=runCheckSync([path.join(skill,'assets/layout/check.mjs'),'--url',path.join(dir,'demo.html'),'--root',skill,'--sizes','1440x900,390x844','--profile',browserProfile],undefined,580000,{stdio:'inherit'});assert.equal(layout.status,0,'demo layout');

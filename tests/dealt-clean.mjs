@@ -7,7 +7,7 @@ process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan print
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import {spawnSync} from 'node:child_process';
+import {runCheckSync} from './run-check.mjs';
 import {fileURLToPath} from 'node:url';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
@@ -170,14 +170,16 @@ for (const j of selected) {
     const temp=path.join(out,j.name+'-kit.json');
     fs.rmSync(temp,{force:true});
     const select=j.page?['--demos','--only',j.page]:['--page',recipe(j)];
-    const r=spawnSync(process.execPath,[path.join(dir,'kit-clean.mjs'),...select,...(j.kind?['--type',j.kind]:[]),'--profile',profile,'--out',path.join(out,'evidence'),'--save',temp],{stdio:'inherit',env:{...process.env,TASTE_SKILL_CHROME_PROFILE:profile},windowsHide:true});
+    // kit-clean runs each check once more when it times out; past 40 minutes for one fixture its whole process tree is
+    // stopped (run-check.mjs) and the fixture is listed as not checked
+    const r=runCheckSync([path.join(dir,'kit-clean.mjs'),...select,...(j.kind?['--type',j.kind]:[]),'--profile',profile,'--out',path.join(out,'evidence'),'--save',temp],process.cwd(),40*60000,{stdio:'inherit',env:{...process.env,TASTE_SKILL_CHROME_PROFILE:profile}});
     // a kit-clean that was stopped (its checker or Chrome ended from outside, exit 143) or wrote no table leaves this
     // fixture not checked: listed and counted (exit 2), and the run goes on to the next one. It threw here, so the
     // run ended in a stack trace after the last table kit-clean printed, and every later fixture went unmeasured.
     let saved=null;
-    try { if (!r.error && fs.existsSync(temp)) saved=json(temp); } catch {}
+    try { if (fs.existsSync(temp)) saved=json(temp); } catch {}
     rows=Array.isArray(saved) && saved.length ? saved : [{page:j.page||j.name,fails:{},held:{},notCheckedAt:[],
-      error:r.error ? 'kit-clean did not run: '+r.error.message : 'kit-clean gave no table (exit '+(r.status ?? r.signal)+')'}];
+      error:r.error ? (r.timedOut || r.status !== null ? 'kit-clean: ' : 'kit-clean did not run: ')+r.error.message : 'kit-clean gave no table (exit '+(r.status ?? r.signal)+')'}];
   }
   fs.writeFileSync(file,JSON.stringify({parts:j.parts,page:j.page||j.name,kind:j.kind,rows},null,2));
   const row=rows[0];

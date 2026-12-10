@@ -10,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { runCheck } from './run-check.mjs';
+import { runCheck, runCheckSync } from './run-check.mjs';
 // the machine's recent deals (assets/layout/recent.mjs, on by default) stay out of this test's draws unless it names a file
 process.env.TASTE_SKILL_RECENT ||= 'off';
 
@@ -545,7 +545,7 @@ if (want('perf-copies') && browser) {
 <section>${img(photos[2])}${img(photos[3])}</section></main></body></html>`;
   fs.writeFileSync(path.join(TMP, 'perf-copies.html'), html);
   const out = path.join(TMP, 'perf-copies.json');
-  const r = node([path.join(SKILL, 'scripts/perf.mjs'), path.join(TMP, 'perf-copies.html'), '--w', '1440', '--runs', '1', '--json', out, '--profile', profile]);
+  const r = runCheckSync([path.join(SKILL, 'scripts/perf.mjs'), path.join(TMP, 'perf-copies.html'), '--w', '1440', '--runs', '1', '--json', out, '--profile', profile], TMP, 120000);
   assert.ok(fs.existsSync(out), 'perf.mjs wrote no result: ' + (r.stderr || r.stdout).slice(-400));
   const res = JSON.parse(fs.readFileSync(out, 'utf8'));
   const rows = JSON.stringify(res);
