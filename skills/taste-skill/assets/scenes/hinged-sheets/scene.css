@@ -23,7 +23,7 @@
   /* the turn shade: the back darkens in its own ink; the paper front greys, cool, like a sheet tipping
      out of the light (an ink-tinted shade on white reads as dusty rose) */
   --hs-shade: color-mix(in srgb, var(--hs-ink) 40%, #000);
-  --hs-shade-paper: color-mix(in oklch, var(--hs-ground-a) 30%, #000);
+  --hs-shade-paper: color-mix(in oklab, var(--hs-ground-a) 30%, #000);   /* OKLab: a cream or stone ground shades to its own dark, never a pinkish one */
   --hs-gap: 28px;
   --n: 3;                                   /* tickets in the row (2-4), from the markup */
   --max-cols: 4;                            /* what the width allows: every ticket at least 296px */

@@ -34,25 +34,34 @@
   /* the tint's lightness is held between these, so a pale lime on a dark page or a navy on a white one
      tints as deeply as a mid blue would */
   --g-L-lo: 0.62; --g-L-hi: 1;
-  --g-hue: oklch(from var(--g-hue-src) clamp(var(--g-L-lo), l, var(--g-L-hi)) c
+  /* A near-neutral keeps its own hue (clean-7 item 1). Chrome reads a colour of OKLCh chroma 0.02 or less (a grey, a
+     cream, a slate, a stone) with its hue as none, and none counts as 0: a pink. So a step that only moves the lightness
+     or scales the chroma is written in OKLab (oklab(from X l a b): the hue is the direction of a and b, kept), and a
+     step that turns the hue, guards it or gives a colour a floor of chroma reads X through
+       oklch(from oklab(from X l calc(a * 100) calc(b * 100)) l c h)
+     (a and b 100 times: every colour but a true grey keeps its hue in OKLCh; the middle step stays, as Chrome reads h
+     as 0 inside clamp(), min() and sign() of an oklch() whose origin is an OKLab colour) and takes c / 100 as its
+     chroma. A floor of chroma is multiplied by min(1, c) there (c is the scaled chroma: 1 at 0.01), so a grey stays
+     grey and never takes the floor at hue 0. */
+  --g-hue: oklch(from oklch(from oklab(from var(--g-hue-src) l calc(a * 100) calc(b * 100)) l c h) clamp(var(--g-L-lo), l, var(--g-L-hi)) calc(c / 100)
     calc(h + clamp(0, (h - 262) * 1000, 1) * clamp(0, (338 - h) * 1000, 1)
       * (250 + clamp(0, (h - 300) * 1000, 1) * 95 - h)));
   /* the neighbour: 30 degrees toward the cooler side (toward the warmer side for a red or a pink, hues under 40
      or over 330, so it never turns rose-violet). Any colour's own hue goes through this:
-     oklch(from X l c calc(h + var(--g-hs))) */
+     oklch(from oklch(from oklab(from X l calc(a * 100) calc(b * 100)) l c h) l calc(c / 100) calc(h + var(--g-hs))) */
   --g-hs: calc(30 - 60 * clamp(0, (h - 40) * 1000, 1) * clamp(0, (330 - h) * 1000, 1));
-  --g-hue-b: oklch(from var(--g-hue) l c calc(h + var(--g-hs)));
+  --g-hue-b: oklch(from oklch(from oklab(from var(--g-hue) l calc(a * 100) calc(b * 100)) l c h) l calc(c / 100) calc(h + var(--g-hs)));
   /* the hue as a pale pool, its lightness fixed: for the second-tone grounds, whose ink is dark whatever the page is */
-  --g-pool: oklch(from var(--g-hue) 0.8 calc(c * 0.6) h);
+  --g-pool: oklab(from var(--g-hue) 0.8 calc(a * 0.6) calc(b * 0.6));
   /* a second, different tone for two-colour fields: the lit ground (sand, sky, sage, painting) */
   --g-hue-2: var(--ground-bg, #d9ccb7);
   /* ...as a tint: its lightness held to the same band as --g-hue, so the contrast headroom (--g-k) counts for it too.
      The soft grounds take it as their SECOND hue (not the accent's 30-degree neighbour), so a blue page is not blue
      throughout: a blue wash with a sand light in the corner, as on Figma's colour fields */
-  --g-hue-t: oklch(from var(--g-hue-2) clamp(var(--g-L-lo), l, var(--g-L-hi)) c h);
+  --g-hue-t: oklab(from var(--g-hue-2) clamp(var(--g-L-lo), l, var(--g-L-hi)) a b);
   /* the accent's own hue with the same guard: the stage uses it on a strong-colour page (data-tint="away"),
      where --g-hue is the page's own colour and a stage in it would be a muddy tan on the same colour */
-  --g-acc: oklch(from var(--p-accent) 0.7 c calc(h + clamp(0, (h - 262) * 1000, 1) * clamp(0, (338 - h) * 1000, 1)
+  --g-acc: oklch(from oklch(from oklab(from var(--p-accent) l calc(a * 100) calc(b * 100)) l c h) 0.7 calc(c / 100) calc(h + clamp(0, (h - 262) * 1000, 1) * clamp(0, (338 - h) * 1000, 1)
     * (250 + clamp(0, (h - 300) * 1000, 1) * 95 - h)));
   /* black when the page ink is light, white when it is dark: the way a shade moves away from the ink */
   --g-away: oklab(from var(--p-ink) calc(1 - round(l)) 0 0);
@@ -157,8 +166,10 @@ html[data-tint="away"] { --g-hue-src: color-mix(in oklab, var(--p-bg) 58%, var(-
   --card: color-mix(in oklab, var(--ground-surface) 70%, white);
   /* the tone's own neighbours, so a field is one family of colour and never two that turn to mud: a richer
      neighbour 30 degrees round the wheel (a peach beside sand, cyan beside sky) and a deeper shade of itself */
-  --t-b: oklch(from var(--bg) l clamp(0, c * 1.6 + 0.022, 0.075) calc(h + var(--g-hs)));
-  --t-c: oklch(from var(--bg) calc(l - 0.032) calc(c * 1.3 + 0.012) h);
+  /* the tone read with its hue kept (:root above): a sky band of chroma 0.019 took hue 0, a pink corner */
+  --t-x: oklch(from oklab(from var(--bg) l calc(a * 100) calc(b * 100)) l c h);
+  --t-b: oklch(from var(--t-x) l clamp(0, c / 100 * 1.6 + 0.022 * min(1, c), 0.075) calc(h + var(--g-hs)));
+  --t-c: oklch(from var(--t-x) calc(l - 0.032) calc(c / 100 * 1.3 + 0.012 * min(1, c)) h);
 }
 
 /* .bg-inset: a hard ground as a rounded panel on the page's grid, its left and right edges on the container's
@@ -344,7 +355,7 @@ main > section.section.bg-horizon:last-of-type { padding-bottom: calc(var(--sect
 /* .bg-tint, with .bg-band or .bg-field: the second tone is a pale tint of the accent's own colour (a mint for a teal accent,
    an azure for a blue one, Figma's flat mint panel) instead of the lit ground, so the band is coloured on a sand page too */
 .bg-tint {
-  --tone: oklch(from var(--g-hue) 0.93 clamp(0.035, c * 0.32, 0.075) h);
+  --tone: oklch(from oklch(from oklab(from var(--g-hue) l calc(a * 100) calc(b * 100)) l c h) 0.93 calc(clamp(0.035, c / 100 * 0.32, 0.075) * min(1, c)) h);
   --tone-ink: color-mix(in oklab, var(--g-light-ink) 58%, black);
   --accent: var(--g-light-accent); --accent-ink: var(--g-light-accent-ink);
   --surface: color-mix(in oklab, var(--tone) 60%, white);
@@ -352,7 +363,7 @@ main > section.section.bg-horizon:last-of-type { padding-bottom: calc(var(--sect
 }
 /* on a dark page a pale tinted slab is the brightest thing there: the tint is a deep tone of the accent's colour with light words */
 html[data-mode="dark"] .bg-tint {
-  --tone: oklch(from var(--g-hue) 0.24 clamp(0.04, c * 0.42, 0.09) h);
+  --tone: oklch(from oklch(from oklab(from var(--g-hue) l calc(a * 100) calc(b * 100)) l c h) 0.24 calc(clamp(0.04, c / 100 * 0.42, 0.09) * min(1, c)) h);
   --tone-ink: color-mix(in oklab, var(--p-ink) 92%, white);
   --muted: color-mix(in oklab, var(--tone-ink) 82%, var(--tone));
   --accent: var(--p-accent); --accent-ink: var(--p-accent-ink);
@@ -382,11 +393,13 @@ html[data-mode="dark"] .bg-tint {
 .bg-stage {
   --st-src: var(--g-hue);
   /* yellows go olive at mid lightness, so around hue 90 the mid and deep tones are lifted (+.12, +.1) */
-  --st-1: oklch(from var(--st-src) calc(0.64 + 0.12 * clamp(0, 1 - max(h - 90, 90 - h) / 45, 1)) clamp(0.07, c * 0.8, 0.14) calc(h - 8 * clamp(0, 1 - max(h - 90, 90 - h) / 45, 1)));
-  --st-2: oklch(from var(--st-src) 0.8 clamp(0.05, c * 0.6, 0.1) calc(h + var(--g-hs)));
-  --st-3: oklch(from var(--st-src) 0.95 0.035 h);
+  /* the source read with its hue kept (:root above); its floors of chroma fade out on a grey (min(1, c)) */
+  --st-x: oklch(from oklab(from var(--st-src) l calc(a * 100) calc(b * 100)) l c h);
+  --st-1: oklch(from var(--st-x) calc(0.64 + 0.12 * clamp(0, 1 - max(h - 90, 90 - h) / 45, 1)) calc(clamp(0.07, c / 100 * 0.8, 0.14) * min(1, c)) calc(h - 8 * clamp(0, 1 - max(h - 90, 90 - h) / 45, 1)));
+  --st-2: oklch(from var(--st-x) 0.8 calc(clamp(0.05, c / 100 * 0.6, 0.1) * min(1, c)) calc(h + var(--g-hs)));
+  --st-3: oklch(from var(--st-x) 0.95 calc(0.035 * min(1, c)) h);
   /* a yellow darkened turns olive: its deep tone leans to amber instead (hue -24 at yellow) */
-  --st-4: oklch(from var(--st-src) calc(0.44 + 0.1 * clamp(0, 1 - max(h - 90, 90 - h) / 45, 1)) clamp(0.05, c * 0.7, 0.12) calc(h - 24 * clamp(0, 1 - max(h - 90, 90 - h) / 45, 1)));
+  --st-4: oklch(from var(--st-x) calc(0.44 + 0.1 * clamp(0, 1 - max(h - 90, 90 - h) / 45, 1)) calc(clamp(0.05, c / 100 * 0.7, 0.12) * min(1, c)) calc(h - 24 * clamp(0, 1 - max(h - 90, 90 - h) / 45, 1)));
   --stage-pad: clamp(20px, 4.5vw, 64px);
   display: grid; place-items: center; padding: var(--stage-pad); border-radius: var(--r-lg);
   background-color: var(--st-1);
@@ -399,7 +412,7 @@ html[data-mode="dark"] .bg-tint {
   background-blend-mode: soft-light, normal, normal, normal, normal;
 }
 html[data-tint="away"] .bg-stage { --st-src: var(--g-acc); }
-html[data-lowchroma] .bg-stage { --st-src: oklch(from var(--ground-accent) l c h); }
+html[data-lowchroma] .bg-stage { --st-src: var(--ground-accent); }
 .bg-stage > * { position: relative; width: min(100%, var(--stage-w, 520px)); }
 
 /* ---------------------------------------------------------------- 13 photo: a full-bleed photograph under a calm scrim */

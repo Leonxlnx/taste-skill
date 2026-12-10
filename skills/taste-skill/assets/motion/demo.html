@@ -54,7 +54,7 @@
   html[data-theme="dark"] .gr::after { opacity: .3; }
 
   /* a small UI surface on a ground (the demo's own fragments) */
-  .mini { --m-bg: oklch(from var(--card, #fff) clamp(calc(l + 0.06), calc((l - 0.5) * 1000), 1) c h);
+  .mini { --m-bg: oklab(from var(--card, #fff) clamp(calc(l + 0.06), calc((l - 0.5) * 1000), 1) a b);   /* OKLab: a cream card stays cream */
           position: absolute; background: var(--m-bg); color: var(--ink); border-radius: 12px; font-size: 13px; line-height: 1.4;
           box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 8%, transparent), 0 12px 32px -14px rgb(0 0 0 / .35); }
   .mini__head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); font-weight: 500; }
@@ -119,7 +119,7 @@
          box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 8%, transparent), 0 2px 6px -3px rgb(0 0 0 / .2); }
   .iss__meta { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
   .iss__meta .ava { margin-left: auto; width: 20px; height: 20px; }
-  .board { --mbg: oklch(from var(--card, #fff) clamp(calc(l + 0.06), calc((l - 0.5) * 1000), 1) c h); }
+  .board { --mbg: oklab(from var(--card, #fff) clamp(calc(l + 0.06), calc((l - 0.5) * 1000), 1) a b); }
   .mover { position: absolute; z-index: 2; width: calc((100% - 24px) / 3 - 20px); left: calc((100% - 24px) / 3 + 12px + 10px); top: 48px;
            animation: move-card var(--m-cycle) var(--m-ease-io) infinite; }
   @keyframes move-card { 0%, 22% { transform: none; box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 8%, transparent), 0 2px 6px -3px rgb(0 0 0 / .2); }

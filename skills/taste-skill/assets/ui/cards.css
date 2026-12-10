@@ -136,7 +136,7 @@
   position: absolute; inset: 0; z-index: 1; max-width: none;
   --ui-font: var(--font-text); --ui-mono: var(--font-mono); --ui-radius: 12px;
   /* the fragment surface: white on a light card, one step lighter than a dark card (--frag overrides) */
-  --fx-bg: var(--frag, oklch(from var(--card) clamp(calc(l + 0.05), calc((l - 0.5) * 1000), 1) calc(c * 0.5) h));
+  --fx-bg: var(--frag, oklab(from var(--card) clamp(calc(l + 0.05), calc((l - 0.5) * 1000), 1) calc(a * 0.5) calc(b * 0.5)));   /* OKLab: a warm-grey card's fragment stays warm, never pinkish */
   --fx-surface: var(--card); --fx-ink: var(--ink); --fx-muted: var(--muted);
   --fx-accent: var(--accent); --fx-accent-ink: var(--accent-ink);
 }

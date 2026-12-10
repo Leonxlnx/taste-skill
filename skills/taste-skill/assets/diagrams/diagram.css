@@ -18,7 +18,8 @@
   --dg-pulse: var(--dg-accent);
   /* the head of the light: the brightest point of the pulse */
   --dg-head: var(--dg-pulse);
-  --dg-node: var(--frag, oklch(from var(--card, var(--bg, #fff)) clamp(calc(l + 0.05), calc((l - 0.5) * 1000), 1) calc(c * 0.5) h));
+  /* in OKLab, so a slate or warm-grey card's node keeps its hue (an oklch step turned it pinkish: clean-7 item 1) */
+  --dg-node: var(--frag, oklab(from var(--card, var(--bg, #fff)) clamp(calc(l + 0.05), calc((l - 0.5) * 1000), 1) calc(a * 0.5) calc(b * 0.5)));
   --dg-border: color-mix(in oklab, var(--dg-ink) 11%, transparent);
   --dg-line: color-mix(in oklab, var(--dg-ink) 18%, transparent);
   --dg-faint: color-mix(in oklab, var(--dg-ink) 10%, transparent);

@@ -55,7 +55,7 @@ ground's mood, roles, pairs, avoids and sections.
 ## Tech: code-drawn grounds, how they look
 
 Calm and specific as a studio photograph: one light, one palette, grain you notice only up close.
-Mix the palette's ground and ink with the second tone (`--tone`) in OKLCH. Keep ground chroma under 0.12. A gradient is built light first:
+Mix the palette's ground and ink with the second tone (`--tone`) in OKLab (`color-mix(in oklab, ...)`, `oklab(from ...)`), never in OKLCH: Chrome reads a grey, cream or slate (chroma 0.02 or less) with its hue as none, which counts as 0, and the mix turns pink. Keep ground chroma under 0.12. A gradient is built light first:
 a radial with four to six stops in one hue, then grain (4 to 10%); every dark gradient gets a static
 dither; never a two-stop linear gradient as decoration (linear only as an edge fade inside a
 visual); a two-tone seam is a hard stop. Grain only inside the one effect: one tile made at load,

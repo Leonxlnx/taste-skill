@@ -205,7 +205,9 @@ html[data-grade] main :is(img.photo, .pl-photo img, figure img, picture img, img
   --bg: var(--p-accent); --ink: var(--p-accent-ink);
   --surface: var(--bg);
   --card: var(--surface); --muted: var(--p-brand-muted, var(--ink));
-  --accent: var(--ink); --accent-ink: oklch(from var(--bg) l min(c, .014) h);
+  /* the ground's own hue at chroma .014 at most, in OKLab (a and b scaled down together): an oklch step reads a colour
+     of chroma .02 or less (a grey, a cream, a stone) with its hue as none, which counts as 0, a pink (clean-7 item 1) */
+  --accent: var(--ink); --accent-ink: oklab(from var(--bg) l calc(a * min(1, .014 / max(hypot(a, b), .0001))) calc(b * min(1, .014 / max(hypot(a, b), .0001))));
   --action: var(--ink); --action-ink: var(--accent-ink);
 }
 /* Deepen the card away from its text. Contrasting supplied ink also works in older browsers. */
@@ -214,7 +216,8 @@ html[data-grade] main :is(img.photo, .pl-photo img, figure img, picture img, img
 }
 .ground-brand .card { --c-text: var(--ink); }
 :root, .ground-base, .ground-surface, .ground-inverse, .ground-brand {
-  --ui-matte: oklch(from color-mix(in oklab, var(--bg) 90%, var(--ink)) l min(c, .018) h);
+  /* chroma .018 at most, in OKLab like .ground-brand's ink: a cream page's matte stays cream, never pinkish */
+  --ui-matte: oklab(from color-mix(in oklab, var(--bg) 90%, var(--ink)) l calc(a * min(1, .018 / max(hypot(a, b), .0001))) calc(b * min(1, .018 / max(hypot(a, b), .0001))));
   --line: color-mix(in oklab, var(--ink) 11%, transparent);
   --line-strong: color-mix(in oklab, var(--ink) 20%, transparent);
   /* effects (fx.js) and UI fragments (assets/ui) take the colours of the ground they sit on */
