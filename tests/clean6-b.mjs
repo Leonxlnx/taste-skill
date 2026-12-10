@@ -11,10 +11,15 @@
 //           that scales the held picture 1.0 to 1.08 passes; the kit's camera on a photograph stops at 1.08.
 //   item 4  inspect.mjs --strip (and --round) writes strip-1440.jpg: the page scrolled by the wheel, a numbered frame
 //           every half screen (inspect.json strip: 1, 2, 3 ... at 0, 0.5, 1 ... screens, 30 at most), named in inspect.md.
+//   item 5  picture-overlap: a photograph pulled over the one of the section before FAILs, two photographs of two
+//           sections touching with no air (r23 Osteria f8, the wine over the room) FAIL, a collage's own overlap and the
+//           same two photographs with the sections' air between them pass; a strip of the hero fixed to the screen after
+//           the hero has left FAILs, the same strip scrolling away with the hero passes.
 //   TASTE_SKILL_TMP=<dir> node tests/clean6-b.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
+import zlib from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
@@ -23,7 +28,7 @@ import { runCheck } from './run-check.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKILL = path.join(ROOT, 'skills', 'taste-skill');
-const { stageBeatsWalk, stageBeatFindings } = await import(pathToFileURL(path.join(SKILL, 'scripts', 'study-checks.mjs')).href);
+const { stageBeatsWalk, stageBeatFindings, pictureOverlapWalk, pictureOverlapFindings } = await import(pathToFileURL(path.join(SKILL, 'scripts', 'study-checks.mjs')).href);
 const ok = (m) => console.log('ok - ' + m);
 const tmpBase = process.env.TASTE_SKILL_TMP || os.tmpdir();
 fs.mkdirSync(tmpBase, { recursive: true });
@@ -32,6 +37,10 @@ for (const f of ['system.css', 'architecture/architecture.css', 'architecture/ar
 
 // a photograph as a file: a flat svg in one tone (a picture the page loads, never a drawing of its own)
 const photo = (tone, w = 1200, h = 900) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="100%" height="100%" fill="${tone}"/><circle cx="${w / 2}" cy="${h / 2}" r="${h / 4}" fill="#fff" opacity=".35"/></svg>`)}`;
+// a raster photograph (picture-overlap reads photographs and films, never an svg): a PNG in two tones, made here
+const crc = (b) => { let c = ~0; for (const x of b) { c ^= x; for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1)); } return ~c >>> 0; };
+const chunk = (t, d) => { const l = Buffer.alloc(4); l.writeUInt32BE(d.length); const td = Buffer.concat([Buffer.from(t), d]); const c = Buffer.alloc(4); c.writeUInt32BE(crc(td)); return Buffer.concat([l, td, c]); };
+const raster = ([r, g, b], w = 160, h = 90) => { const row = Buffer.alloc(1 + w * 3); for (let x = 0; x < w; x++) row.set(x < w / 2 ? [r, g, b] : [r * 0.7, g * 0.7, b * 0.7].map(Math.round), 1 + x * 3); const raw = Buffer.concat(Array.from({ length: h }, () => row)); const ih = Buffer.alloc(13); ih.writeUInt32BE(w); ih.writeUInt32BE(h, 4); ih[8] = 8; ih[9] = 2; return 'data:image/png;base64,' + Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ih), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]).toString('base64'); };
 const head = (css = '') => `<!doctype html><html lang="en" data-type="place"><head><meta charset="utf-8"><title>Lume: a pasta bar in Leipzig</title>
 <link rel="stylesheet" href="system.css"><link rel="stylesheet" href="architecture.css"><style>body{margin:0} .nav{position:fixed;top:0;left:0;right:0;height:72px;background:var(--bg);z-index:9}${css}</style></head>
 <body><header class="nav"><a href="#">Lume</a></header><main>
@@ -60,6 +69,17 @@ fs.writeFileSync(path.join(dir, 'sideways-kit.html'), sideways);
 fs.writeFileSync(path.join(dir, 'box-jump.html'), spine('.ar-on .ar-spine .ar-stage__frame > [data-ar-state="1"], .ar-on .ar-spine .ar-stage__frame > [data-ar-state="2"] { inset: 0 -60% 0 -30% }'));
 fs.writeFileSync(path.join(dir, 'camera-kit.html'), spine('', [0, 1, 2].map((n) => step(n, ['Flour and eggs at two', 'Rolled thin by four', 'Cut before six'][n], 'One line.').replace('data-ar-step="' + n + '"', 'data-ar-step="' + n + '" data-ar-view="50 50 ' + (n + 1) + '"')).join('')).replace('<figure class="ar-plate" data-ar-state="0">', '<div class="ar-cam ar-plate"><img alt="" width="2400" height="1800" src="' + photo('#706050', 2400, 1800) + '"></div><figure class="ar-plate" data-ar-state="0">'));
 fs.writeFileSync(path.join(dir, 'box-camera.html'), spine('.ar-on .ar-spine .ar-stage__frame > [data-ar-state="1"] { scale: 1.04 } .ar-on .ar-spine .ar-stage__frame > [data-ar-state="2"] { scale: 1.08 }'));
+// item 5: two sections with a photograph each; the second pulled up over the first, or the two flush with no air
+const two = (css, extra = '') => head(`.sec{position:relative;padding:96px 0} .sec .wrap{display:block} .pic{margin:0;width:100%;height:520px;overflow:hidden} .pic img{width:100%;height:100%;object-fit:cover;display:block}${css}`) + `
+<section class="sec" id="wine"><div class="wrap"><h2>Wine from 6 euros a glass</h2><figure class="pic"><img alt="Glasses on a laid table" src="${raster([90, 74, 58])}"></figure></div></section>
+<section class="sec" id="room"><div class="wrap"><figure class="pic"><img alt="The dining room" src="${raster([58, 42, 26])}"></figure><h2>Forty of you fit in here</h2></div></section>${extra}` + tail;
+fs.writeFileSync(path.join(dir, 'pics-overlap.html'), two('#room{margin-top:-420px} #room .pic{position:relative;z-index:1}'));
+fs.writeFileSync(path.join(dir, 'pics-touch.html'), two('#wine{padding-bottom:0} #room{padding-top:0}'));
+fs.writeFileSync(path.join(dir, 'pics-air.html'), two(''));
+fs.writeFileSync(path.join(dir, 'pics-collage.html'), two('.ly-collage{position:relative;height:600px} .ly-collage .ly-piece{position:absolute;margin:0;overflow:hidden} .ly-piece img{width:100%;height:100%;object-fit:cover;display:block}', `<section class="sec" id="work"><div class="wrap"><div class="ly-collage"><figure class="ly-piece" style="left:0;top:0;width:60%;height:420px"><img alt="" src="${raster([106, 90, 74])}"></figure><figure class="ly-piece" style="left:45%;top:180px;width:50%;height:400px"><img alt="" src="${raster([74, 58, 42])}"></figure></div></div></section>`));
+const strip = (fixed) => head(`.hero{position:relative} .picks{${fixed ? 'position:fixed;left:80px;bottom:24px' : 'position:absolute;left:80px;bottom:24px'};display:flex;gap:16px;z-index:5} .picks img{width:72px;height:72px;object-fit:cover}`).replace('<div class="wrap"><h1>Pasta made this afternoon</h1></div></section>', `<div class="wrap"><h1>Pasta made this afternoon</h1></div><div class="picks"><button type="button"><img alt="" src="${photo('#b08a5a')}">Tagliatelle</button><button type="button"><img alt="" src="${photo('#a07a4a')}">Pappardelle</button></div></section>`) + `<section class="section" id="next" style="min-height:120vh"><div class="wrap"><h2>Rolled before six</h2></div></section>` + tail;
+fs.writeFileSync(path.join(dir, 'strip-fixed.html'), strip(true));
+fs.writeFileSync(path.join(dir, 'strip-flow.html'), strip(false));
 fs.writeFileSync(path.join(dir, 'beats-small.html'), spine('.ar-on .ar-spine .ar-step p.cap{font-size:16px;margin:0}', [0, 1, 2].map((n) => `<article class="ar-step" data-ar-step="${n}"><p class="cap">${['Flour and eggs at two', 'Rolled thin by four', 'Cut before six'][n]}</p></article>`).join('')));
 
 const server = createStaticServer(dir, { page: path.join(dir, 'beats-kit.html') });
@@ -129,6 +149,27 @@ try {
       assert(z.length === 3 && z[0] === 1 && z[2] > 1 && z[2] <= 1.08, 'the camera on a photograph stops at 1.08 (the steps ask 1, 2 and 3): ' + JSON.stringify(z));
       ok(`the kit's camera on a 2400px photograph, steps asking 1, 2 and 3: --ar-cz ${z.join(', ')}`);
     } finally { await t.close(); }
+  }
+  // item 5: picture-overlap
+  {
+    const laps = async (file) => { const t = await open(file); try { const X = await t.ev('(' + pictureOverlapWalk.toString() + ')()', 180000); return { X, F: pictureOverlapFindings(X) }; } finally { await t.close(); } };
+    const O = await laps('pics-overlap.html');
+    assert(O.F.some((f) => f.check === 'picture-overlap' && f.sev === 'FAIL' && /overlap \d+ x \d+px/.test(f.msg) && /#wine/.test(f.msg) && /#room/.test(f.msg)), 'a photograph pulled over the one before FAILs: ' + say(O.F));
+    ok('two photographs overlapping: ' + O.F[0].msg.slice(0, 110));
+    const T = await laps('pics-touch.html');
+    assert(T.F.some((f) => f.check === 'picture-overlap' && /touch with no air/.test(f.msg)), 'two photographs of two sections flush FAIL (r23 Osteria f8): ' + say(T.F));
+    ok('two photographs touching across sections: ' + T.F[0].msg.slice(0, 110));
+    const A = await laps('pics-air.html');
+    assert.deepEqual(A.F, [], 'the same photographs with the sections\' air between them pass: ' + say(A.F));
+    const C = await laps('pics-collage.html');
+    assert(!C.F.some((f) => /#work/.test(f.msg)), 'a collage\'s own overlap passes: ' + say(C.F));
+    ok(`the sections' air and a collage's overlap: nothing told`);
+    const S = await laps('strip-fixed.html');
+    assert(S.F.some((f) => f.check === 'picture-overlap' && /a fixed or sticky part of the hero/.test(f.msg) && /picks/.test(f.msg)), 'a strip of the hero fixed to the screen after the hero has left FAILs: ' + say(S.F));
+    ok('the hero strip left on the screen: ' + S.F.find((f) => /part of the hero/.test(f.msg)).msg.slice(0, 120));
+    const L = await laps('strip-flow.html');
+    assert(!L.F.some((f) => /part of the hero/.test(f.msg)), 'the strip that scrolls away with the hero passes: ' + say(L.F));
+    ok('the strip that leaves with the hero: nothing told');
   }
   // item 4: the strip of the whole page, by the wheel (inspect.mjs runs its own Chrome)
   {

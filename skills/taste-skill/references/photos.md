@@ -185,6 +185,7 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
 ## Show them
 
 - **At a sensible size.** A picture sits in the grid in a frame at a steady ratio: `<figure data-ratio="4:5">` (people, plates, objects), `"3:2"` (rooms, work, places) or `"16:9"` (a wide view, a film), the picture covering it (system.css). Edge to edge only in a section the plan marks `data-bleed`: the hero and at most one more. Two pictures side by side share one ratio. The gate WARNs `picture-bleed` when more than two sections after the hero show a picture over 90% of the screen's width and 70% of its height.
+- **Each in its own place.** Two photographs of two sections keep the sections' air between them: never flush, never one pulled over the other by a negative margin or a bleed into its neighbour (r23 Osteria: the wine photograph's foot ran onto the dining room's, "a picture over another picture"). One picture over another only in a dealt collage, its crossing piece marked `data-overlap`; the gate's `picture-overlap` FAILs the rest.
 
 - Paste the `<img>` fetch prints. **What a library file is:** WebP, always a 1200 wide, some also a 1600, 1800, 2144
   or 2400 (list them with `list --trade`; the largest is the frame's own pixel width). The older Unsplash and Commons

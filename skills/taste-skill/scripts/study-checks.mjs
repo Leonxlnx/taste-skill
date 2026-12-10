@@ -778,6 +778,92 @@ export function stageBeatFindings(X) {
   return F;
 }
 
+// picture-overlap (clean-6b item 5; r23 Osteria f8: the wine photograph's foot ran onto the room photograph below it, no
+// air between them; f2 and Feld f2: a strip of the hero left on the screen). Runs in the page, motion on, at 1440: the
+// page walked half a screen a step, each step read once its transitions have ended. At each resting step (a) every two
+// photographs or films on the screen (120 x 80 or more as their clipping boxes show them, at 30% opacity or more) that
+// overlap, or that touch with no air between them from two sections; a collage (.ly-collage, [data-overlap],
+// [data-collage], the collage and triptych heroes), a held stage's own pictures (one [data-ar-track]) and an opening move
+// until data-op-done are left alone; (b) a fixed or sticky part of the hero (a strip of thumbnails, a caption bar, a
+// booking bar) still on the screen once the hero has left it (the bar dealt to ride under the nav, .book-ride, aside).
+export async function pictureOverlapWalk() {
+  const H = innerHeight, W = innerWidth;
+  const NAV = 'body > header, header.nav, [role="banner"], body > nav, .nav';
+  const COLLAGE = '.ly-collage, [data-overlap], [data-collage], .hero--collage, .hero--triptych';
+  const OPENING = '[data-opening]:not([data-op-done])';
+  const sel = (el) => (el.id ? '#' + el.id : el.localName + [...el.classList].filter((c) => !/^(is|was)-/.test(c)).slice(0, 2).map((c) => '.' + c).join(''));
+  const where = (el) => { const s = el.closest('main > *, footer, body > section'); const own = el.closest('figure, picture') || el; return (s && s !== own ? sel(s) + ' ' : '') + sel(own); };
+  const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const settle = async () => {
+    await frames(); await new Promise((r) => setTimeout(r, 90)); await frames();
+    const run = document.getAnimations().filter((a) => a.playState === 'running' && a.effect && a.effect.getComputedTiming().iterations !== Infinity && (!a.timeline || a.timeline === document.timeline));
+    await Promise.race([Promise.all(run.map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 1600))]);
+    await frames();
+  };
+  const opacity = (el) => { let o = 1; for (let a = el; a && a.nodeType === 1; a = a.parentElement) { const c = getComputedStyle(a); if (c.visibility === 'hidden' || c.display === 'none') return 0; o *= parseFloat(c.opacity); } return o; };
+  const clipped = (el) => {
+    const r = el.getBoundingClientRect(); let L = r.left, T = r.top, R = r.right, B = r.bottom;
+    for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+      const c = getComputedStyle(a);
+      if (c.overflowX !== 'visible') { const q = a.getBoundingClientRect(); L = Math.max(L, q.left); R = Math.min(R, q.right); }
+      if (c.overflowY !== 'visible') { const q = a.getBoundingClientRect(); T = Math.max(T, q.top); B = Math.min(B, q.bottom); }
+    }
+    return { left: L, top: T, right: R, bottom: B };
+  };
+  const navBottom = () => {
+    let top = 0;
+    for (const b of document.querySelectorAll(NAV)) { const c = getComputedStyle(b), r = b.getBoundingClientRect(); if ((c.position === 'fixed' || c.position === 'sticky') && r.top <= 1 && r.bottom > 0 && r.bottom < H * 0.3 && c.visibility !== 'hidden' && parseFloat(c.opacity) > 0.1) top = Math.max(top, r.bottom); }
+    return top;
+  };
+  const section = (el) => el.closest('main > *, footer, body > section') || document.body;
+  const pics = [...document.querySelectorAll('img, video')].filter((e) => !e.closest('[data-ui], svg, nav, [role="navigation"], dialog, template, [aria-hidden="true"]') && !/^data:image\/svg|\.svg(\?|#|$)/i.test(e.currentSrc || e.src || ''));
+  const hero = (() => { const h = document.querySelector('main .hero, main [class*="hero"]'); return h ? (h.closest('main > *') || h) : document.querySelector('main > section'); })();
+  const heroParts = hero ? [...hero.querySelectorAll('*')].filter((e) => { const p = getComputedStyle(e).position; return (p === 'fixed' || p === 'sticky') && !e.closest('.book-ride, [data-ride], ' + OPENING) && !e.matches(NAV) && !e.closest(NAV); }) : [];
+  const laps = new Map(), strips = new Map();
+  const total = document.documentElement.scrollHeight;
+  for (let y = 0, k = 0; y <= total - H + 2 && k < 60; y += Math.round(H / 2), k++) {
+    scrollTo(0, Math.min(y, total - H)); await settle();
+    const at = Math.round((scrollY / H) * 100) / 100, top = navBottom();
+    const seen = [];
+    for (const e of pics) {
+      if (e.closest(OPENING)) continue;
+      const b = clipped(e), lo = Math.max(b.top, top), hi = Math.min(b.bottom, H);
+      if (Math.min(b.right, W) - Math.max(b.left, 0) < 120 || hi - lo < 80) continue;
+      if (opacity(e) < 0.3) continue;
+      seen.push({ e, b: { left: Math.max(b.left, 0), right: Math.min(b.right, W), top: lo, bottom: hi }, sec: section(e), track: e.closest('[data-ar-track]'), lap: e.closest(COLLAGE) });
+    }
+    for (let i = 0; i < seen.length; i++) for (let j = i + 1; j < seen.length; j++) {
+      const a = seen[i], c = seen[j];
+      if (a.e.contains(c.e) || c.e.contains(a.e)) continue;
+      if ((a.lap && a.lap === c.lap) || (a.track && a.track === c.track)) continue;
+      const w = Math.min(a.b.right, c.b.right) - Math.max(a.b.left, c.b.left), h = Math.min(a.b.bottom, c.b.bottom) - Math.max(a.b.top, c.b.top);
+      let how = '';
+      if (w > 4 && h > 4) how = `overlap ${Math.round(w)} x ${Math.round(h)}px`;
+      else if (a.sec !== c.sec && ((w >= 80 && h > -3) || (h >= 80 && w > -3))) how = 'touch with no air between them';
+      if (!how) continue;
+      const key = where(a.e) + '|' + where(c.e);
+      if (!laps.has(key)) laps.set(key, { a: where(a.e), b: where(c.e), how, at });
+    }
+    if (hero && hero.getBoundingClientRect().bottom <= top + 1) {
+      for (const p of heroParts) {
+        const r = p.getBoundingClientRect(); if (r.width < 40 || r.height < 20 || r.bottom <= top || r.top >= H || opacity(p) < 0.3) continue;
+        if (!strips.has(p)) strips.set(p, { sel: sel(hero) + ' ' + sel(p), at, box: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)] });
+      }
+    }
+  }
+  scrollTo(0, 0); await settle();
+  return { laps: [...laps.values()], strips: [...strips.values()] };
+}
+export function pictureOverlapFindings(X) {
+  const F = [];
+  if (!X) return F;
+  for (const l of X.laps.slice(0, 4)) F.push({ check: 'picture-overlap', sev: 'FAIL', id: 0, sel: l.a + ', ' + l.b, text: '', fix: studyMod.fixes['picture-overlap'],
+    msg: `two photographs ${l.how} at ${l.at} screens of scroll: ${l.a} and ${l.b}; a picture over another picture reads as a collision (a collage, data-overlap, and a held stage's own pictures aside)` });
+  for (const s of X.strips.slice(0, 3)) F.push({ check: 'picture-overlap', sev: 'FAIL', id: 0, sel: s.sel, text: '', fix: studyMod.fixes['picture-overlap-strip'],
+    msg: `${s.sel}, a fixed or sticky part of the hero (${s.box[2]} x ${s.box[3]}px at ${s.box[0]}, ${s.box[1]}), is still on the screen at ${s.at} screens of scroll, after the hero has left it` });
+  return F;
+}
+
 export const studyMod = {
   id: 'study', phase: 'pass',
   checks: [
@@ -791,6 +877,7 @@ export const studyMod = {
     { id: 'stage-cut', sev: 'FAIL', what: 'words inside a held stage cut at a beat at 1440: a heading or display line by the top edge or the nav, any text at its side by a box that clips it or by the edge of the screen (read every quarter screen of the hold)' },
     { id: 'void-screen', sev: 'WARN', what: 'a scroll step at 1440 where pictures, canvases and text cover under 15% of the screen and no text reaches 4.5vw' },
     { id: 'stage-beats', sev: 'FAIL', what: 'a held stage of the architecture walked a quarter screen a step at 1440, motion on: two beats’ words on the screen at 30% opacity or more at one resting step, or the held picture’s box changing width by more than 10% between two resting steps (FAIL); a beat whose largest line is under 22px, or a held picture at the screen’s side edge for the whole hold (WARN)' },
+    { id: 'picture-overlap', sev: 'FAIL', what: 'at 1440, motion on, walked half a screen a step: two photographs or films that overlap, or touch with no air between them from two sections, at a resting step (a collage, data-overlap, a held stage’s own pictures and an opening move aside); a fixed or sticky part of the hero still on the screen after the hero has left it' },
     { id: 'forms-twice', sev: 'WARN', what: 'more than one form or booking widget outside the nav, or a practical scene within the first three screens after the hero (not on a tool); the order pad of a shop (choice controls only: radio, select, a count, an add button; no text, email or phone field) is no form scene' },
     { id: 'photo-grade', sev: 'WARN', what: 'three photographs or more whose mean warmth (Lab b*) spans 10 or more, or whose mean chroma spans 14 or more' },
     { id: 'photo-count', sev: 'WARN', what: 'more photographs on the page than the plan’s photos line allows' },
@@ -811,6 +898,8 @@ export const studyMod = {
     'stage-beats-size': 'set each beat’s own line at the kit’s beat size (--ar-beat, 24px and up, about 32px at 1440: an h3 in the step) and the beat that carries the page’s peak at the statement size (.h-statement); a body line sits under it, never alone',
     'stage-beats-box': 'keep the held picture or window one size and place for the whole hold: the states cross in one frame of one size (absolute, inset 0), a camera moves inside its frame (.ar-cam: a photograph scales 1.0 to 1.08, a drawing may go closer, the frame still), never a frame that jumps from inset to the edge',
     'stage-beats-edge': 'stand the held picture in the grid (6 or 7 of the 12 columns, inside the page’s container): no data-bleed and no bleed off a side on a held stage; a picture over 55% of the screen holds 1.5 screens at most (references/architecture.md)',
+    'picture-overlap': 'give each photograph its own place: air between two pictures of two sections (the section’s padding, never a negative margin or a picture bled into its neighbour), one picture over another only in a dealt collage (data-overlap on the piece that crosses)',
+    'picture-overlap-strip': 'let the hero’s strip (thumbnails, a caption bar, chips) scroll away with the hero: no position fixed or sticky on a part of the hero; a bar that rides under the nav is the dealt .book-ride after the hero, nothing else',
     'stage-beats': 'show one beat at a time: the kit’s held stages keep the step the screen is at and hide the others (opacity 0, crossing in 300ms; architecture.css); a stage of your own does the same with .is-on, never a dimmed next step under the current one (references/architecture.md, One beat at a time)',
     'void-screen': 'let something own that screen: the scene\u2019s picture larger or held, the statement at its size, or less scroll there (a shorter hold, less padding)',
     'forms-twice': 'one form scene a page, after the story has started (not in the first three screens after the hero); the nav action and the close\u2019s button lead to it',
@@ -895,6 +984,10 @@ export const studyMod = {
       // one size and place
       const SB = await ctx.safe('stage-beats', () => tab.eval('(' + stageBeatsWalk.toString() + ')()', 240000));
       if (SB) F.push(...stageBeatFindings(SB));
+      // picture-overlap (clean-6b item 5): two photographs over each other or touching across sections, a strip of the
+      // hero left on the screen
+      const PO = await ctx.safe('picture-overlap', () => tab.eval('(' + pictureOverlapWalk.toString() + ')()', 240000));
+      if (PO) F.push(...pictureOverlapFindings(PO));
       // photo-grade (fix-40 item 11): the photographs' mean warmth (b*) or colourfulness (chroma) far apart
       const PG = await ctx.safe('photo-grade', () => tab.eval('window.__st.grades()', 120000));
       if (PG) F.push(...gradeFindings(PG));
