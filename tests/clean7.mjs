@@ -15,6 +15,11 @@
 //           (the crossing under 0.1 screen), also with an IntersectionObserver that never calls back (the gate's dead-IO
 //           pass: motion.js reads the step at the middle on scroll); the kit's own steps pages pass, a list whose stage
 //           is hidden (the split tiles) is not walked; hidden-content passes a waiting step (and tells it without that rule)
+//   item 3  room in the plan: the short plans of clean-deal's item 4 (the r20 briefs with their own seeds, printed a second
+//           time, as kept) under 7.2 KB each, every rule said once: the kept note in a few words, the grounds line with
+//           its runs, the scene roles and the captions rule whole (left or right of the picture, never under it, never
+//           a box), the big moment pointing at the architecture line, the forms line with its asks, the mark on the nav
+//           line where the deal gives one, and no line the long form's scene roles or the colour idea's sections
 //   TASTE_SKILL_TMP=<dir> node tests/clean7.mjs [--only 1,2,3]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -228,6 +233,36 @@ ${STEPS.map((t, i) => `<article data-step><h3>${t}</h3><p>Step ${i + 1}: one lin
       rows.push(k.split('/').pop().replace(/^sec-/, '') + (X.tracks.length ? ' ' + X.tracks[0].steps + ' steps' : ' not held'));
     }
     ok('item 2: one beat at a time in the motion kit: the waiting steps at .34 ' + two[0].msg.slice(two[0].msg.indexOf('two beats'), two[0].msg.indexOf(':', two[0].msg.indexOf('screens of scroll'))) + ' (FAIL); the kit passes (' + K.X.tracks[0].steps + ' resting steps), walked every 0.05 screen ' + R.n + ' positions with one step at most and all 4 shown, the same with a dead IntersectionObserver; hidden-content passes a waiting step (and without its rule tells ' + hid.bare.length + '); the kit\'s pages: ' + rows.join(', '));
+  }
+
+  // ---------------------------------------------------------------- item 3: room in the plan
+  if (want(3)) {
+    const src = read(path.join(ROOT, 'tests', 'clean-deal.mjs')), i0 = src.indexOf('const R20 = [');
+    const R20 = (0, eval)(src.slice(i0 + 'const R20 = '.length, src.indexOf('];', i0) + 1).replace(/\/\/[^\n]*\n/g, '\n'));
+    assert.ok(R20.length >= 7, 'clean-deal item 4 lists its plans');
+    const rows = [];
+    for (const r of R20) {
+      const dir = path.join(work, 'plan-' + r.name); fs.mkdirSync(path.join(dir, '.taste-skill'), { recursive: true });
+      const args = [...Object.entries(r.inputs).flatMap(([k, v]) => ['--' + k, String(v)]), '--seed', r.seed];
+      const run = (v) => execFileSync(process.execPath, [path.join(skill, 'scripts', 'start.mjs'), 'plan', ...args, '--no-record', '--no-recent', ...(v ? ['--verbose'] : [])], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 240000, env: { ...process.env, TASTE_SKILL_RECENT: 'off' } }).replace(/\r\n/g, '\n');
+      const long = run(true), out = run(false), kb = Buffer.byteLength(out) / 1024, p = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill', 'plan.json'), 'utf8'));
+      const line = (label) => (out.split('\n').find((l) => l.startsWith('  ' + label.padEnd(13))) || '').slice(15);
+      assert.ok(kb < 7.2, r.name + ': the short plan takes ' + kb.toFixed(2) + ' KB (under 7.2)');
+      assert.ok(/^KEPT from plan\.json: every decision below\.$/m.test(out), r.name + ': the kept note in a few words');
+      if (new Set(p.scenes.map((x) => x.ground || '--p-bg')).size > 1) assert.match(line('grounds'), /, in runs, never back and forth: .+ on --p-/, r.name + ': the grounds line names its runs');
+      if (/^ {15}data-scene="<role>"/m.test(long)) {
+        assert.match(line('scene roles'), /data-scene="<role>".*boxed panels only in a practical scene \(references\/picture-idea\.md\)/, r.name + ': the scene roles once');
+        assert.ok(!/bleed: a picture, film, 3D or screen edge to edge/.test(out), r.name + ': the long form\'s role list in the short plan');
+      }
+      if (line('captions')) assert.match(line('captions'), /class sc-caption.*to the left or right of the picture on the (?:page|stage) ground; never under it, never a filled panel, card or box over a photograph\.$/, r.name + ': the captions rule whole: ' + line('captions'));
+      if (/^ {2}big moment +the architecture /m.test(long)) assert.match(line('big moment'), /\(the architecture line above\).*: the page's one held stage and its peak; nothing else pins beside it; build it first, after the hero$/, r.name + ': the big moment points at the architecture line');
+      if (line('forms')) assert.match(line('forms'), /One form on the page.+ is a button or a link to it, never a second form/, r.name + ': the forms line keeps its asks');
+      const mark = /data-mark="([^"]+)"/.exec(long.split('\n').find((l) => l.startsWith('  buttons ')) || '');
+      if (mark) assert.ok(line('nav').includes('mark data-mark="' + mark[1] + '" on the logo'), r.name + ': the mark on the nav line: ' + line('nav'));
+      assert.ok(!/\((?:ink|paper once): section/.test(line('colour')), r.name + ': the colour line lists the sections the section lines name');
+      rows.push(r.name + ' ' + kb.toFixed(2));
+    }
+    ok('item 3: room in the plan: the short plans (kept, as clean-deal item 4 prints them) ' + rows.join(', ') + ' KB, all under 7.2, each rule once');
   }
 } catch (e) { failed = e; }
 finally {

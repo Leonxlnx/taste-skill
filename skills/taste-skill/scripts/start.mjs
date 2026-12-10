@@ -2306,17 +2306,20 @@ if (cmd === 'deal') {
     const out = [];
     const put = (name, value) => { if (value) out.push('  ' + name.padEnd(13) + value); };
     // (the notes before the plan: a kept or replaced deal, a raised section count)
-    for (const l of full.slice(0, Math.max(0, at))) if (/^(?:start:|Raised|KEPT|scene:)/.test(l)) out.push(l);
-    out.push('', '==== PLAN (the decisions; build them as dealt. The long form, with every reason, the studied numbers and the alternatives: the same command with --verbose, which keeps this deal) ====');
+    // (a kept deal's KEPT note lists what the lines below print again: it says so in a few words)
+    for (const l of full.slice(0, Math.max(0, at))) if (/^(?:start:|Raised|KEPT|scene:)/.test(l)) out.push(/^KEPT from plan\.json: /.test(l) ? 'KEPT from plan.json: every decision below.' : l);
+    // (clean-7 item 3: each rule once in the short plan; a line the section lines or another line already say points
+    // there, and the long form and the references keep the rest)
+    out.push('', '==== PLAN (the decisions: build them as dealt; --verbose prints the long form, every reason, number and alternative, and keeps this deal) ====');
     put('page', get('kind')?.first);
     put('story', cut(get('story')?.first, 200));
-    put('turn', cut(get('turn')?.first, 200));
-    put('palette', get('palette')?.first);
+    put('turn', cut(get('turn')?.first, 170));
+    put('palette', String(get('palette')?.first || '').replace(/^[^:]*: (?=node )/, ''));   // (its ids are in the command)
     put('type', plan.typeUse + ': ' + cut(get('type use')?.first.replace(/^[^:]*: /, ''), 200));
     put('sizes', cut(get('type scale')?.first, 240));
-    put('colour', cut(get('colour idea')?.first, 240));
+    put('colour', cut(String(get('colour idea')?.first || '').replace(/ \((?:ink|paper once): (?:[^()]|\([^)]*\))*\)/, ''), 220));   // (which sections: their lines)
     put('grounds', cut(get('grounds')?.first, 480));
-    put('hero', cut(get('hero')?.first, 460));
+    put('hero', cut(String(get('hero')?.first || '').replace(' (dealt: build this one)', '').replace(' (the palette command links it after layout.css)', '').replace(get('hero size') ? / with data-hero-scale="[^"]*"/ : /^$/, ''), 460));   // (the scale: the hero size line)
     put('hero size', cut(get('hero size')?.first, 160));
     put('picture', cut(get('picture')?.first, 220));
     // (clean-2: a place or service dealt without a hero photograph says how to get one, so the short plan keeps it)
@@ -2327,9 +2330,11 @@ if (cmd === 'deal') {
     if (arch && plan.architecture !== 'classic-stack' && (plan.moment?.kind === 'architecture' || archNumbers)) put('architecture', (archNumbers ? plan.architecture + ': ' + cut(archNumbers.replace(/^numbers: /, ''), 190) + (archBuild ? ' · build: ' + (/<skill>\S+\.html/.exec(archBuild) || [''])[0] + ' and the runtime beside it' : '') : cut(arch.first, 160) + (archBuild ? ' · ' + cut(archBuild, 200) : '')));
     { const len = { 'object-assembles': '0.7 screen a beat', 'sheet-rises': '1 to 1.6 screens' }[plan.opening?.id] || '1.5 screens';
       put('opening', plan.opening ? plan.opening.id + ', ' + len + ', hero + ' + (plan.opening.row || 'next section') + ': <skill>/assets/openings/' + plan.opening.id + '.html' : 'none'); }
-    put('big moment', cut(get('big moment')?.first, 260));
+    { const bm = String(get('big moment')?.first || ''), ar = /^(the architecture \S+ \(the architecture line above\)[^:]*: the page's one held stage and its peak)/.exec(bm);
+      put('big moment', ar ? ar[1] + '; nothing else pins beside it; build it first, after the hero' : cut(bm, 260)); }
     put('second', cut(get('second')?.first, 200));
-    put('signature', cut(get('signature')?.first, 220));
+    put('signature', cut(String(get('signature')?.first || '').replace('SKILL.md step 3 asks for it before the deal. Write it now, before any section is built, as one line in', 'write it now, before any section (SKILL.md step 3), as one line in')
+      .replace(/<the one thing a visitor will remember[^>]*>/, '<the one thing a visitor will remember>').replace(/<how: [^>]*>/, '<how>'), 220));
     // each section in one line: its scene role (data-bleed where dealt), heading size, ground, what builds it, its picture
     const H = { display: 'display line', statement: 'statement heading', quiet: 'quiet heading' };
     const shows = (i) => { const b = get('section ' + (i + 1)); return b ? b.first.replace(/^shows\s+/, '').split(' · ')[0] : (plan.shows || [])[i] || ''; };
@@ -2337,7 +2342,7 @@ if (cmd === 'deal') {
     // 'section N' row to the big piece's row)
     const rowKey = (r) => { const t = String(r || '').trim(); return (/^section \d+/i.exec(t) || /^\S+/.exec(t) || [''])[0].toLowerCase(); };
     const rowIs = (r, id) => !!r && rowKey(r) === rowKey(id);
-    put('sections', plan.scenes.length + ': each its role, heading, ground, what builds it and its picture (data-scene, data-ground; data-bleed only where it says so)');
+    put('sections', plan.scenes.length + ', a line each: role · heading · ground · what builds it · its picture (data-bleed only where it says so)');
     plan.scenes.forEach((s, i) => {
       const pat = (plan.patterns?.sections || []).find(p => rowIs(p.row, s.id));
       const build = i === 0 ? 'the hero ' + plan.hero
@@ -2350,26 +2355,29 @@ if (cmd === 'deal') {
       out.push('    ' + String(s.id).padEnd(12) + ' ' + s.role + (s.bleed ? ' (data-bleed)' : '') + ' · ' + (H[s.heading] || s.heading) + ' · ' + (s.ground || '--p-bg') + ' · ' + build + (what ? ' · ' + cut(what, 90) : ''));
     });
     const sc = get('scenes');
-    if (sc) { put('scene roles', cut(sc.more.find(l => /^data-scene=/.test(l)), 420)); put('captions', cut(sc.more.find(l => /^captions: /.test(l))?.replace(/^captions: /, ''), 200)); }
+    if (sc) {
+      put('scene roles', 'data-scene="<role>" and data-ground on each section as its line names them; boxed panels only in a practical scene (references/picture-idea.md)');
+      put('captions', cut('words on a photograph: ' + String(sc.more.find(l => /^captions: /.test(l)) || '').replace(/^captions: [^:]*: /, '').replace(/ \([^)]*\)/g, ''), 300)); }
     const moves = blocks.filter(b => /^move \d/.test(b.label));
     put('motion', moves.length ? moves.map(b => cut(b.first, 200) + (b.more.find(l => /^build: /.test(l)) ? ' · ' + cut(b.more.find(l => /^build: /.test(l)), 200) : '')).join(' | ')
-      : 'one idea: ' + (plan.moment ? 'the held stage' + (plan.moment.row ? ' on ' + rowKey(plan.moment.row) : '') + ' carries the page\'s story' : 'the hero entrance') + '; everything else stays quiet: text rises 16px, pictures fade in (data-picture-reveal="fade"), no parallax, no scale-in');
+      : 'one idea: ' + (plan.moment ? 'the held stage' + (plan.moment.row ? ' on ' + rowKey(plan.moment.row) : '') + ' carries the page\'s story' : 'the hero entrance') + '; everything else stays quiet: text rises 16px, pictures fade in, no parallax, no scale-in');
     const attrs = [];
     for (const l of ['entrance', 'headings', 'reveal size', 'curve', 'action', 'buttons', 'density', 'pictures', 'grade']) { const m = /data-[\w-]+="[^"]*"/.exec(get(l)?.first || '') || /data-[\w-]+="[^"]*"/.exec((get(l)?.more || []).join(' ')); if (m) attrs.push(m[0]); }
     put('attributes', attrs.join(' ') + (attrs.length ? ' (on <html>; data-enter on the hero)' : ''));
-    put('nav', cut((get('nav')?.first || '').split(' · ')[0], 80) + ' · close ' + cut(get('close')?.first, 120) + ' · footer ' + cut((get('footer')?.first || '').split(' · ')[0], 60));
+    { const mk = /data-mark="([^"]+)"/.exec((get('buttons')?.first || '') + ' ' + (get('buttons')?.more || []).join(' '));
+      put('nav', cut((get('nav')?.first || '').split(' · ')[0], 80) + (mk ? ' · mark data-mark="' + mk[1] + '" on the logo' : '') + ' · close ' + cut(get('close')?.first, 120) + ' · footer ' + cut((get('footer')?.first || '').split(' · ')[0], 60)); }
     if (get('booking')) put('booking', cut(get('booking').first, 200));
     // (the forms line keeps its decisions whole: the one form and where it stands, the rows built as part of the story;
     // cutting it at 200 characters dropped "never a second form")
-    { const f = String(get('forms')?.first || ''), one = (/One form on the page[^.]*\./.exec(f) || [''])[0], early = (/\S+(?:, \S+)* stands? before the story has turned[^.]*\./.exec(f) || [''])[0];
-      put('forms', [one, early, 'Forms, menus, prices and FAQ come after the turn, in the page\'s own look.'].filter(Boolean).join(' ')); }
+    { const f = String(get('forms')?.first || ''), one = (/One form on the page[^.]*\./.exec(f) || [''])[0], early = (/(?:section \d+|\S+)(?:, (?:section \d+|\S+))* stands? before the story has turned[^.]*\./.exec(f) || [''])[0];
+      put('forms', [one, early.replace(/ \([^)]*\)\.$/, '.'), 'Forms, menus, prices and FAQ come after the turn, in the page\'s own look.'].filter(Boolean).join(' ')); }
     const ph = blocks.filter(b => b.label === 'photos'), light = ph.find(b => /^one light: /.test(b.first));
-    if (ph.length) put('photos', ph.filter(b => b !== light).slice(1, 3).map(b => cut(b.first.replace(/ Each query holds one of them;[^.]*\./, ''), 210)).join(' '));
+    if (ph.length) put('photos', ph.filter(b => b !== light).slice(1, 3).map(b => cut(b.first.replace(/ Each query holds one of them;[^.]*\./, '').replace(/, one a scene: [^.]*\./, '.'), 210)).join(' '));
     if (light) put('one light', light.first.replace(/^one light: /, ''));
     if (plan.parts?.length) put('parts', plan.parts.map(p => p.id).join(', ') + ' (' + ref + '/assets/motion/parts/<id>/demo.html)');
     put('words', cut(get('words')?.first, 200));
     put('copy first', get('copy first')?.first);
-    put('then', get('then')?.first);
+    put('then', String(get('then')?.first || '').replace(' (the type: treatments, two-line headlines, faces as loaded)', ''));
     console.log(out.join('\n'));
   }
 } else if (cmd === 'types') {
