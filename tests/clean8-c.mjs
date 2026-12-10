@@ -180,14 +180,18 @@ try {
     assert.ok(scale(pushImg[1].tr) > 1.5, 'the img push does not go in: ' + pushImg[1].tr);
     assert.ok(Math.abs(scale(pushPic[1].tr) - scale(pushImg[1].tr)) < 0.01, 'the push does not read its marks from the <picture>: ' + pushPic[1].tr + ' against ' + pushImg[1].tr);
     // a phone: the plain stack, the picture's img fills the bleed hero (it drew at its own size before)
+    // (the hero's entrance settles the picture from a touch larger: read it once its animations have ended)
+    const settle = () => ev('Promise.race([Promise.all(document.getAnimations().map((a) => a.finished.catch(() => 0))), new Promise((r) => setTimeout(r, 4000))]).then(() => new Promise((r) => setTimeout(r, 100)))');
     await size(390, 844);
     for (const id of ['shrink-into-intro', 'sheet-rises']) {
       await open('phone-' + id + '.html', page(id, 'fetch'));
+      await settle();
       const s = await ev(STATE);
       assert.ok(!s.on && s.tr === 'none' && near(s.img, s.box, 1), id + ': at 390 the <picture>\'s img does not fill the hero\'s picture: ' + JSON.stringify(s));
     }
     await size(1440, 900);
     await open('sheet-fetch.html', page('sheet-rises', 'fetch'));
+    await settle();
     const sh = await ev(STATE);
     assert.ok(near(sh.img, sh.box, 1) && sh.img[3] >= 899, 'sheet-rises: the <picture>\'s img does not cover the hero at 1440: ' + JSON.stringify(sh));
     // fetch prints the marks the plan deals (a library frame with a focus: copied, no network)
