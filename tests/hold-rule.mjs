@@ -23,7 +23,7 @@ const skill = read('SKILL.md');
 const r5 = skill.slice(skill.indexOf('5. **One motion idea'), skill.indexOf('6. **One picture language'));
 assert.ok(r5.length > 100, 'SKILL.md: rule 5 not found');
 assert.match(r5, /holds 2 to 4 screens with a new beat about every screen \(3 or 4 beats\)/, 'SKILL.md rule 5: the held stage');
-assert.match(r5, /its picture in the grid \(a held column of 6 to 8 of the 12 columns, or the product window at its own width\), never edge to edge for the whole hold/, 'SKILL.md rule 5: the held picture in the grid');
+assert.match(r5, /its picture in the grid \(a held column of 6 or 7 of the 12 columns, at most 55% of the screen, or the product window at its own width\), never edge to edge for the whole hold \(a picture wider than 55% holds 1\.5 screens at most\)/, 'SKILL.md rule 5: the held picture in the grid');
 assert.match(r5, /the big moment inside it[^.]*over 1 to 3 screens of scroll/, 'SKILL.md rule 5: the big moment inside the held stage');
 assert.match(r5, /A pinned move or scene outside a held stage holds 1 to 3 screens \(`motion\.md`, How long a stage holds\)/, 'SKILL.md rule 5: a pinned move');
 ok('SKILL.md rule 5: the held stage 2 to 4 screens, a beat about every screen, its picture in the grid; the big moment 1 to 3 of those; a pinned move 1 to 3');
@@ -34,7 +34,7 @@ const sec = motion.slice(motion.indexOf('### How long a stage holds'), motion.in
 assert.ok(sec.length > 100, 'motion.md: no "How long a stage holds"');
 assert.match(sec, /\*\*A pinned move or scene\*\*[^\n]*holds 1 to 3 screens/, 'motion.md: a pinned move holds 1 to 3');
 assert.match(sec, /\*\*The dealt architecture's held stage\*\*[^\n]*hold 2 to 4 screens, with a new beat[^\n]*about every screen: 3 or 4 beats/, 'motion.md: the held stage holds 2 to 4');
-assert.match(sec, /a held column of 6 to 8 of the 12 columns or the product window at its own width, never edge to edge for the whole hold/, 'motion.md: the held picture in the grid');
+assert.match(sec, /a held column of 6 or 7 of the 12 columns \(at most 55% of the screen\) or the product window at its own width, never edge to edge for the whole hold: a picture wider than 55% holds 1\.5 screens at most/, 'motion.md: the held picture in the grid');
 assert.match(sec, /never extra on top/, 'motion.md: the big moment inside the held stage');
 assert.match(sec, /Nothing holds past 4 screens/, 'motion.md: the ceiling');
 assert.ok(!/3 screens in all at most/.test(motion), 'motion.md still caps every pin at 3 screens in all');
@@ -45,7 +45,7 @@ ok('references/motion.md: How long a stage holds (1 to 3 for a pinned move, 2 to
 // architecture.md
 const arch = read('references/architecture.md');
 assert.match(arch, /holds 2 to 4\s+screens of scroll with a new beat about every screen \(3 or 4 beats\), while a single pinned move or scene\s+holds 1 to 3/, 'architecture.md: the rule');
-assert.match(arch, /The held picture stands in the grid \(a held column of\s+6 to 8 of the 12 columns, or the product window at its own width\), never edge to edge for the whole hold/, 'architecture.md: the held picture in the grid');
+assert.match(arch, /The held picture stands in the grid \(a held column of\s+6 or 7 of the 12 columns, at most 55% of the screen, or the product window at its own width\), never edge to\s+edge for the whole hold: a picture wider than 55% of the screen holds 1\.5 screens at most/, 'architecture.md: the held picture in the grid');
 // the deal says the same: the big line of a held piece and the plan's big moment line for a held architecture
 const sdeal = read('scripts/scene-deal.mjs'), start = read('scripts/start.mjs');
 assert.match(sdeal, /where it is held, 2 to 4 screens with a new beat about every screen \(3 or 4 beats\)/, 'scene-deal.mjs bigLines: the held piece');

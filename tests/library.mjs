@@ -933,7 +933,9 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
     // scene of a claim (the dot, after: inverse) comes up; the others turn on a change in the product
     fs.writeFileSync(path.join(hb, '.taste-skill/copy.md'), i % 2 ? '# Notes\n\n## Story\nTurn: #call | claim | one place for three teams\n' : '# Notes\n\n## Story\nTurn: #clearance | change | a declaration cleared\n');
     const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--section-plan', '.taste-skill/sections.txt', '--page', 'software', '--trade', 'saas', '--sections', '7', '--has', 'ui,views:4,form', '--carry', 'words,steps',
-      '--action', 'contact', '--last-section', 'form', '--dark', '--seed', 'harbor-' + i, '--no-recent', '--no-record', '--redeal', '--brief', 'Harborline, one place for berth planning, customs paperwork and truck slots at 14 port terminals.'], { cwd: hb, encoding: 'utf8', windowsHide: true, timeout: 60000 });
+      // (--architecture calm: the scene's after-ground is this check's subject; a held architecture takes the scene's
+      // place, and clean-5's new pool moved which of these seeds draw one)
+      '--action', 'contact', '--last-section', 'form', '--dark', '--architecture', 'calm', '--seed', 'harbor-' + i, '--no-recent', '--no-record', '--redeal', '--brief', 'Harborline, one place for berth planning, customs paperwork and truck slots at 14 port terminals.'], { cwd: hb, encoding: 'utf8', windowsHide: true, timeout: 60000 });
     assert.equal(r.status, 0, r.stderr);
     const p = JSON.parse(fs.readFileSync(path.join(hb, '.taste-skill/plan.json'), 'utf8'));
     const meta = p.moment?.kind === 'scene' ? JSON.parse(fs.readFileSync(path.join(root, 'assets/scenes', p.moment.id, 'meta.json'), 'utf8')) : {};

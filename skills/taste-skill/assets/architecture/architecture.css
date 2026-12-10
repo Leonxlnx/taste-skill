@@ -270,10 +270,14 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
   --ar-day-now: color-mix(in oklab, color-mix(in oklab, var(--ar-day-a), var(--ar-day-b) calc(var(--a) * 100%)), var(--ar-day-c) calc(var(--b) * 100%));
   background: var(--ar-day-now); padding-block: 0; position: relative; display: block; }
 .ar-on .ar-day .ar-stage { position: sticky; top: 0; height: var(--ar-vh); width: 100%; min-width: 0; justify-self: stretch; align-self: stretch; display: block; overflow: clip; background: var(--ar-day-now); }
-.ar-on .ar-day .ar-stage > [data-ar-state] { position: absolute; inset: calc(var(--ar-top) + 44px) 0 0 42%; border-radius: 0; aspect-ratio: auto; opacity: 0; scale: 1.04; transition: opacity 600ms var(--ar-ease), scale 900ms var(--ar-ease); }
+.ar-on .ar-day .ar-stage > [data-ar-state] { position: absolute; inset: calc(var(--ar-top) + 44px) 0 0 45%; border-radius: 0; aspect-ratio: auto; opacity: 0; scale: 1.04; transition: opacity 600ms var(--ar-ease), scale 900ms var(--ar-ease); }
 .ar-on .ar-day .ar-stage > [data-ar-state].is-on { opacity: 1; scale: 1; }
-.ar-on .ar-day[data-side="left"] .ar-stage > [data-ar-state] { inset: calc(var(--ar-top) + 44px) 42% 0 0; }
-.ar-on .ar-day[data-bleed] .ar-stage > [data-ar-state] { inset: 0; }
+.ar-on .ar-day[data-side="left"] .ar-stage > [data-ar-state] { inset: calc(var(--ar-top) + 44px) 45% 0 0; }
+/* data-bleed: the hour's picture runs from the top to the foot and out to the edge, still at most 55% of the width
+   (clean-5: a picture over the whole screen holds a screen at most, so a day of three hours never fills it); the
+   hour's words stay beside it on the hour's ground */
+.ar-on .ar-day[data-bleed] .ar-stage > [data-ar-state] { inset: 0 0 0 45%; }
+.ar-on .ar-day[data-bleed][data-side="left"] .ar-stage > [data-ar-state] { inset: 0 45% 0 0; }
 .ar-on .ar-day__bar { display: block; position: absolute; left: 0; right: 0; top: var(--ar-top); z-index: 4; height: 44px; background: var(--ar-day-now); }
 .ar-on .ar-day__bar > div { position: relative; width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; height: 44px; display: flex; justify-content: space-between; align-items: center; font-size: var(--t-body); font-variant-numeric: tabular-nums; color: var(--muted); }
 .ar-on .ar-day__hand { position: absolute; left: calc(var(--ar-p) * 100%); top: 50%; translate: -50% -50%; background: var(--ink); color: var(--bg); padding: 4px 10px; border-radius: 99px; font-weight: 600; white-space: nowrap; }
@@ -282,14 +286,6 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 .ar-on .ar-day .ar-hour:last-child { min-height: calc(var(--ar-vh) * 1.1); }
 .ar-on .ar-day .ar-hour__text { pointer-events: auto; max-width: min(36%, 420px); }
 .ar-on .ar-day[data-side="left"] .ar-hour { justify-items: end; }
-/* on a bleed day the hour's words stand on its picture, type only, over a scrim from their side (fix-39 item 4: r19
-   Chasa's words in a filled panel over every hour's photograph); data-caption="panel" keeps the old panel */
-.ar-on .ar-day[data-bleed] .ar-hour__text { max-width: 400px; }
-.ar-on .ar-day[data-bleed]:not([data-caption="panel"]) .ar-hour__text { --ink: #fff; --muted: rgb(255 255 255 / .86); --heading-ink: currentColor; color: var(--ink); }
-.ar-on .ar-day[data-bleed]:not([data-caption="panel"]) .ar-stage::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
-  background: linear-gradient(to right, rgb(12 10 9 / .7), rgb(12 10 9 / .36) 36%, rgb(12 10 9 / 0) 62%); }
-.ar-on .ar-day[data-bleed][data-side="left"]:not([data-caption="panel"]) .ar-stage::after { background: linear-gradient(to left, rgb(12 10 9 / .7), rgb(12 10 9 / .36) 36%, rgb(12 10 9 / 0) 62%); }
-.ar-on .ar-day[data-bleed][data-caption="panel"] .ar-hour__text { background: var(--ar-day-now); border-radius: var(--r-lg); padding: var(--s-6); }
 
 /* The five moves of the calm sites (clean-5, the clean refs of 10 Dec): a column held beside its items, a stage built
    step by step beside its numbered list, pictures behind statements, a half panel that changes tone per chapter, and a

@@ -3,12 +3,13 @@
   architecture.mjs - how the page is built along the scroll (references/architecture.md, assets/architecture).
 
     node scripts/architecture.mjs deal --page <kind> --story <id> --sections <n> --brief "<words>" [--seed <n>]
-                                       [--has <a,b>] [--turn <kind,kind>] [--big scene|kit|own] [--architecture calm|<id>] [--json]
+                                       [--has <a,b>] [--turn <kind,kind>] [--big scene|kit|own] [--trade <trade>] [--architecture calm|<id>] [--json]
     node scripts/architecture.mjs list [--json]
 
-  deal  Picks one of the nine built architectures for every page of five sections or more: by the kind, the story
-        shape, what the brief has in hand (--has: photographs, the product UI, steps, a range, hours, parts, figures,
-        someone who signs) and the words of the brief each architecture listens for. The pick is random among the
+  deal  Picks one of the built architectures for every page of five sections or more: by the kind, the trade, the
+        story shape, what the brief has in hand (--has: photographs, the product UI, steps, a range, hours, parts,
+        figures, someone who signs) and the words of the brief each architecture listens for. One whose picture holds
+        the whole width ("pool": false in the index: pinned-chapter) is never dealt, only taken by name. The pick is random among the
         fitting ones, weighted by fit, spread by the machine's recent deals and fixed by --seed. The classic stack
         only under five sections or with --architecture calm; --architecture <id> takes that one. --turn weighs the
         held ones by whether they show the turn's kind of change.
@@ -61,7 +62,7 @@ export function inHand(has = [], brief = '') {
 
 /* the deal. opts: page, story, sections, brief, seed, turn (kinds), has (tokens: --has and --carry), recent (ids),
    exclude (ids), calm, force
-   A page of five sections or more always gets one of the nine built architectures (deal-35, r16: the classic stack took
+   A page of five sections or more always gets one of the built architectures (deal-35, r16: the classic stack took
    most deals and the one architecture dealt was swapped for it): chosen by fit (the kind, the story, what the brief has
    in hand, the words of the brief), spread by the machine's recent deals. The classic stack only under five sections or
    with --architecture calm.
@@ -75,6 +76,7 @@ export function dealArchitecture(opts = {}) {
   const small = !!n && n < 5;
   const score = (a, strict) => {
     if ((opts.exclude || []).includes(a.id)) return null;                    // its need is not in hand (start.mjs: zoom-through without a wide photograph)
+    if (a.pool === false) return null;                                       // out of the deal, taken by name only (clean-5: a picture that holds the whole width)
     if (page && !a.kinds.includes(page)) return null;
     if (n && n > a.sections[1]) return null;
     if ((a.not || []).some(x => hand.has(x))) return null;                    // a drawing never beside photographs
@@ -86,7 +88,7 @@ export function dealArchitecture(opts = {}) {
       * (a.holds && turn.length && !a.shows.some(k => turn.includes(k)) ? 0.5 : 1);
     // (the object in 3D as hero and spine: the architectures that hold one object while its qualities pass lead)
     const says = Math.min(4, found.length) + have.length * 1.5 + (have.includes('object') ? 6 : 0);
-    return { a, found, have, weight: a.weight * fit * (says ? 1 + says : 0.3) * (hand.has('object') && !(a.has || []).includes('object') ? 0.12 : 1) };
+    return { a, found, have, weight: a.weight * fit * tradeLean(opts.trade, a.id) * (says ? 1 + says : 0.3) * (hand.has('object') && !(a.has || []).includes('object') ? 0.12 : 1) };
   };
   let pool = [];
   if (!small && !opts.calm) {
@@ -111,12 +113,29 @@ export function dealArchitecture(opts = {}) {
     : 'fits ' + [page, story, n ? n + ' sections' : ''].filter(Boolean).join(', ') + (has.length ? '; the brief has: ' + has.join(', ') : '; the best fit of ' + pool.length);
   return { pick: hit.a, why, found: hit.found, have: hit.have || [], held: !!hit.a.holds, replaces: !!hit.a.holds && (opts.big === 'scene' || opts.big === 'kit'), pool: pool.map(p => ({ id: p.a.id, weight: +p.weight.toFixed(2) })) };
 }
+// the trades each of the calm sites' five moves was made for (clean-5): a restaurant's dishes and chapters, a hotel's
+// rooms and its arrival, a studio's projects and its intro, a product's parts, a pipeline, a service's process
+const TRADE_LEANS = {
+  restaurant: { 'held-column': 1.6, 'chapter-half': 1.8, 'growing-line': 1.6, 'indexed-build': 1.4 },
+  cafe: { 'held-column': 1.4, 'chapter-half': 1.4, 'growing-line': 1.4, 'indexed-build': 1.5 },
+  bakery: { 'indexed-build': 1.8, 'held-column': 1.4, 'growing-line': 1.3 },
+  hotel: { 'backdrop-statements': 2, 'held-column': 1.8, 'chapter-half': 1.3 },
+  studio: { 'backdrop-statements': 1.8, 'held-column': 1.8, 'chapter-half': 1.4, 'growing-line': 1.4 },
+  agency: { 'backdrop-statements': 1.8, 'held-column': 1.8, 'chapter-half': 1.4, 'growing-line': 1.6 },
+  wedding: { 'held-column': 1.8, 'chapter-half': 1.6, 'growing-line': 1.4 },
+  workshop: { 'indexed-build': 1.6, 'held-column': 1.4 },
+  wellness: { 'held-column': 1.4, 'indexed-build': 1.3, 'backdrop-statements': 1.3 },
+  saas: { 'indexed-build': 1.6 }, devtool: { 'indexed-build': 1.6 }, ai: { 'indexed-build': 1.5 }, fintech: { 'indexed-build': 1.4 },
+  hardware: { 'indexed-build': 1.7 }, 'consumer-product': { 'indexed-build': 1.7 },
+};
+const tradeLean = (trade, id) => (TRADE_LEANS[String(trade || '')] || {})[id] || 1;
 const HAND_WORD = { object: 'the object in 3D', photo: 'photographs', ui: 'the product UI', steps: 'steps', range: 'a range', hours: 'hours', parts: 'parts', figures: 'figures', signer: 'someone who signs' };
 
 // the plan lines (start.mjs prints them under "architecture"); turnRow: the id of the turn's section, when known
 export function architectureLines(deal, { turnRow = '', big = '' } = {}) {
   const a = deal.pick, out = [];
   out.push(a.id + ': ' + a.line + ' (' + deal.why + ')');
+  if (a.numbers) out.push('numbers: ' + a.numbers);
   if (a.id === 'classic-stack') {
     out.push('pinned: ' + a.pinned + '. Build the sections as dealt.');
   } else {
@@ -133,6 +152,10 @@ export function architectureLines(deal, { turnRow = '', big = '' } = {}) {
       + (a.id === 'day-journey' ? ' The day is one held stage: the track is a <div data-ar-track> directly in <main> holding the stage and each hour as a real <section> with its h2 (direct children, each a row of the section plan), pinned a screen an hour for three or four hours; the picture of the hour (a data-ar-state each, in the grid beside its caption, never edge to edge for the whole hold) and the ground change while it is held, so the gate check motion-big measures the stage, not the bar.' : '')
       + ' The track element stands directly in <main> as the skeleton has it: a <section> or <article> with data-ar-track is the section itself; a <div data-ar-track> (snap-chapters, day-journey) is a transparent wrapper whose child sections are the page sections, one h2 each. Neither needs data-scene.');
   }
+  if (a.id === 'backdrop-statements') out.push('It is the page\'s opening: its first screen is the hero (the dealt hero\'s h1 says who and what, on the first photograph, with no second headline), and each later screen is one row of the section plan with one statement of at most three lines as its h2. Only the client\'s own photographs, one subject each in one light; the bar is clear over them.');
+  if (a.id === 'growing-line') out.push('The line is laid on the dealt hero: class ar-line and data-ar-track="line" on the hero section, the svg as its first child, data-ar-line-from on the hero\'s picture or under its words and data-ar-line-to on the first real sentence of the next row, about a screen and a half down (a short statement may stand between). The hero keeps its own composition.');
+  if (a.id === 'chapter-half') out.push('The panel\'s tones are the palette\'s, light enough to hold the ink (a tint of the accent, the surface, one pale second colour), so the page keeps one ground plus the panel; a heading crosses the seam (ar-half__cross) only over a flat tone, never a photograph.');
+  if (a.id === 'indexed-build') out.push('The list carries the words (a number, a name of two or three words, one line that opens when lit); the object is one frame of layers (data-ar-state="<step>" data-ar-keep), photographs of the same thing in one crop and light or the parts of one drawing, never both.');
   if (['day-journey', 'pinned-chapter', 'sideways-chapter', 'snap-chapters'].includes(a.id)) out.push('Its words over each picture: a type-only caption, class sc-caption, over the picture\'s dark area or a soft scrim from its edge, or to the left or right of the picture on the stage ground; never under it (the gate FAILs a caption under a picture, visual-caption), never a filled panel, card or box over the photograph (no background, border or radius on the words).');
   if (a.id !== 'classic-stack') out.push('Built as dealt: its data-ar-track on ' + (a.holds && turnRow ? turnRow : 'its row') + ' (the gate looks for it). Another one only at plan time, with --architecture <id>, and a line in .taste-skill/copy.md: Swap: <dealt id> to <built id> | <the reason in the content>.');
   const rest = deal.pool.filter(p => p.id !== a.id).sort((x, y) => y.weight - x.weight).map(p => p.id);
@@ -153,7 +176,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const page = opt('page'), story = opt('story');
     if (!page || !all[0].kinds.includes(page)) { console.error('architecture: deal needs --page <' + all[0].kinds.join('|') + '>'); process.exit(2); }
     if (story && !all[0].stories.includes(story)) { console.error('architecture: --story needs one of ' + all[0].stories.join(', ')); process.exit(2); }
-    const deal = dealArchitecture({ all, page, story, sections: opt('sections'), brief: opt('brief', ''), seed: opt('seed', 1), turn: opt('turn', ''), has: opt('has', ''), big: opt('big'), calm: opt('architecture') === 'calm', force: opt('architecture') });
+    const deal = dealArchitecture({ all, page, story, sections: opt('sections'), brief: opt('brief', ''), seed: opt('seed', 1), turn: opt('turn', ''), has: opt('has', ''), trade: opt('trade', ''), big: opt('big'), calm: opt('architecture') === 'calm', force: opt('architecture') });
     if (json) console.log(JSON.stringify({ id: deal.pick.id, held: deal.held, why: deal.why, found: deal.found, pool: deal.pool, lines: architectureLines(deal, { big: opt('big', '') }) }, null, 1));
     else architectureLines(deal, { big: opt('big', '') }).forEach((l, i) => console.log(i ? '               ' + l : '  architecture ' + l));
   } else {

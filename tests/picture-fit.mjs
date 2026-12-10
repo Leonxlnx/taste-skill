@@ -17,6 +17,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const skill = path.join(root, 'skills', 'taste-skill');
 const pi = await import(pathToFileURL(path.join(skill, 'scripts', 'picture-idea.mjs')).href);
 const hc = await import(pathToFileURL(path.join(skill, 'scripts', 'lib', 'hero-carry.mjs')).href);
+const ARCH = JSON.parse(fs.readFileSync(path.join(skill, 'assets', 'architecture', 'index.json'), 'utf8'));
 const ok = (m) => console.log('ok - ' + m);
 const tmp = process.env.TASTE_SKILL_TMP || os.tmpdir();
 fs.mkdirSync(tmp, { recursive: true });
@@ -104,7 +105,8 @@ try {
       // architecture made for one object; never a stand-in of the same kind of goods)
       assert.equal(p.picture.id, 'three product-turn', 'Brisa (seed ' + seed + '): the object in 3D opens the page, not ' + p.picture.id);
       assert.equal(p.big.id, 'product-turn'); assert.equal(p.big.row, p.scenes[0].id, 'Brisa: the big piece is the hero');
-      assert(['pinned-chapter', 'snap-chapters'].includes(p.architecture), 'Brisa (seed ' + seed + '): ' + p.architecture + ' holds no object');
+      // (the architectures made to hold one object, read from the index: clean-5 took pinned-chapter out of the pool)
+      assert(ARCH.some((a) => a.id === p.architecture && (a.has || []).includes('object')), 'Brisa (seed ' + seed + '): ' + p.architecture + ' holds no object');
       assert(/^  photos +left out: .*the brief names no photographs of the client.s own, so the product itself is modelled in code/m.test(out), 'Brisa: the photos line says use and setting only');
       assert(!hc.WINDOW.includes(p.hero) || p.hero === 'short-rise', 'Brisa (seed ' + seed + '): no window hero, ' + p.hero);
       rows.push('brisa ' + seed.slice(0, 6) + ' ' + p.hero + ' / ' + p.picture.id);

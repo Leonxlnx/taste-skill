@@ -12,7 +12,7 @@ the visitor sees change, what it needs. The same deal alone:
     node scripts/architecture.mjs deal --page <kind> --story <id> --sections <n> --brief "<words>" --seed <n>
     node scripts/architecture.mjs list
 
-Every page of five sections or more gets one of the nine built architectures: the page is an
+Every page of five sections or more gets one of the built architectures: the page is an
 experience, not a stack. The deal weighs each by the kind, the story shape, what the brief has in
 hand (`--has`: photographs, the product UI, steps, a range, hours, parts, figures, someone who
 signs) and the words of the brief it listens for; no one takes more than 30% of a pool of four,
@@ -42,14 +42,18 @@ So: put the motion budget into the one scroll-linked experience, keep entrances 
 the held experience inside the page's length, not as extra length on top: its stage holds 2 to 4
 screens of scroll with a new beat about every screen (3 or 4 beats), while a single pinned move or scene
 holds 1 to 3 (`motion.md`, How long a stage holds). The held picture stands in the grid (a held column of
-6 to 8 of the 12 columns, or the product window at its own width), never edge to edge for the whole hold.
+6 or 7 of the 12 columns, at most 55% of the screen, or the product window at its own width), never edge to
+edge for the whole hold: a picture wider than 55% of the screen holds 1.5 screens at most (the zoom's opening,
+one photograph a screen behind the backdrop's statements). The deal follows: `pinned-chapter`, whose picture
+holds the whole width, is out of the pool (`"pool": false` in the index; `held-column` holds the same states or
+items in a column), and `day-journey` keeps the hour's picture at 55% of the width, `data-bleed` too.
 
 ## The ten
 
 | id | what the visitor sees | needs |
 |---|---|---|
 | `classic-stack` | each section answer the one before; the dealt big moment is the one held stage | nothing |
-| `pinned-chapter` | one picture held in the grid (6 to 8 of the 12 columns); three or four captions pass beside it and it changes state | one thing in three or four states |
+| `pinned-chapter` | out of the deal (its picture holds the whole width): one picture held while three or four captions pass and change it | one thing in three or four states |
 | `sticky-spine` | one object stays beside the sections and goes through the client's process | three or four steps, one object that looks different at each |
 | `built-in-steps` | the product put together part by part, finished at the price | a product of three or four drawn parts |
 | `sideways-chapter` | the work, the range or the rooms pass across, one at a time | three or four items, a wide picture each |

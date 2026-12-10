@@ -32,9 +32,17 @@ Reveals show how a page is built; nobody remembers them. Every page, a quiet one
 Two holds, one rule: a held screen always has something new, and the length follows what it holds.
 
 - **A pinned move or scene** (one gesture, one set of steps: the big moment, a dealt pin-sequence or colour-turn move, a kit section that pins) holds 1 to 3 screens of scroll: one screen for one gesture, a screen a step at most.
-- **The dealt architecture's held stage** (its `data-ar-track`) and the big piece's track hold 2 to 4 screens, with a new beat (a step, a state, a view: the held picture changes and its words with it) about every screen: 3 or 4 beats. The held picture stands in the grid, a held column of 6 to 8 of the 12 columns or the product window at its own width, never edge to edge for the whole hold. The big moment inside it is a stretch of those screens, never extra on top.
+- **The dealt architecture's held stage** (its `data-ar-track`) and the big piece's track hold 2 to 4 screens, with a new beat (a step, a state, a view: the held picture changes and its words with it) about every screen: 3 or 4 beats. The held picture stands in the grid, a held column of 6 or 7 of the 12 columns (at most 55% of the screen) or the product window at its own width, never edge to edge for the whole hold: a picture wider than 55% holds 1.5 screens at most. The big moment inside it is a stretch of those screens, never extra on top.
 - Nothing holds past 4 screens, and no held screen passes without a new beat. One held stage a page: with an architecture that holds, no other move pins.
 - The gate's `motion-hold` reads the same (`gate.md`).
+
+The five held moves of the calm sites (`architecture.md`), each with its numbers:
+
+- **held-column**: a picture in 7 of the 12 columns (about 50% wide, at most 80% of the screen's height) held about 2 screens; three items of about 0.8 screen pass beside it, the picture changing with each (a 500ms fade).
+- **indexed-build**: one screen held for 2.5 of a 3.5-screen section; a numbered list of four or five steps lights a step every 0.6 screen while the object at 40 to 50% of the width takes a layer (600ms, a 24px rise).
+- **backdrop-statements**: up to five photographs over the whole screen behind the opening, one a screen, each fading in over 600ms as its screen arrives; one statement of at most three lines, about 48px, bottom left.
+- **chapter-half**: the left half held 2 to 3 screens, a chapter a screen; the panel takes the next chapter's tone or photograph (600ms) a third of a screen before its words arrive.
+- **growing-line**: one 1.5px line drawn by the scroll from the hero down to the first real sentence over about 1 to 1.5 screens; it holds nothing.
 
 ## The attributes
 

@@ -1763,7 +1763,9 @@ if (cmd === 'deal') {
   const widePhoto = pictureDeal.pick.family === 'photo' && (assets.has('film') || assets.has('photo') && photosSupplied(briefWords));
   const archOpts = { page, story: story.id, sections, brief: briefWords, has: [...assets, ...carry, ...(photoOnPage ? ['photo'] : []), ...(pictureDeal.pick.family === 'three' && pictureDeal.pick.id !== 'three terrain-flyover' ? ['object'] : []),
     // (index-first opens on the list itself: never dealt behind a hero that opens on a picture, an object or a screen; fix-36 item 8)
-    ...(LIST_HEROES.includes(hero.id) ? [] : ['picture-hero'])], seed, turn: turn.kinds, big: big?.kind === 'architecture' ? 'scene' : big?.kind, calm: opt('architecture') === 'calm', recent: keep ? [] : recentIds('architectures'), exclude: widePhoto ? [] : ['zoom-through'] };
+    ...(LIST_HEROES.includes(hero.id) ? [] : ['picture-hero'])], seed, turn: turn.kinds, big: big?.kind === 'architecture' ? 'scene' : big?.kind, calm: opt('architecture') === 'calm', recent: keep ? [] : recentIds('architectures'), trade,
+    // (zoom-through and backdrop-statements open on the client's own photographs over the whole screen: never on stand-ins)
+    exclude: widePhoto ? [] : ['zoom-through', 'backdrop-statements'] };
   let architecture = dealArchitecture({ ...archOpts, force: typeof opt('architecture') === 'string' ? opt('architecture') : null });
   // (a kept plan prints its own architecture: the seed deals it again, and it is taken by name only where that differs)
   if (keep?.architecture && typeof opt('architecture') !== 'string' && architecture.pick.id !== keep.architecture) architecture = dealArchitecture({ ...archOpts, force: keep.architecture });
@@ -2191,7 +2193,7 @@ if (cmd === 'deal') {
   // the peak of rule 5: one big moment a page, named here so nobody has to find it among the lines above
   const bigShows = big?.beat ? ' · shows: ' + big.beat + (big.shows ? ' (a ' + big.shows + ')' : '') + (turn.row && big.row && big.row !== turn.row ? '; the turn is ' + turn.row + ', where this stage may not stand: show the turn\'s object here, one step on' : '') : '';
   line('big moment', (!big ? 'none dealt: build one yourself, a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll (references/motion.md, The peak); the gate\'s motion-big measures it'
-    : big.kind === 'architecture' ? 'the architecture ' + big.id + ' (the architecture line above)' + (big.row ? ', showing the turn on ' + big.row : '') + ': the page\'s one held stage and its peak, held 2 to 4 screens with a new beat about every screen (3 or 4 beats), its picture in the grid (6 to 8 of the 12 columns, or the product window at its own width), never edge to edge for the whole hold; no scene or pinned kit section is built beside it. Build it first, after the hero, from its skeleton with the client\'s own content at each step; the gate\'s motion-big measures it with motion on (references/architecture.md)'
+    : big.kind === 'architecture' ? 'the architecture ' + big.id + ' (the architecture line above)' + (big.row ? ', showing the turn on ' + big.row : '') + ': the page\'s one held stage and its peak, held 2 to 4 screens with a new beat about every screen (3 or 4 beats), its picture in the grid (6 or 7 of the 12 columns, at most 55% of the screen, or the product window at its own width), never edge to edge for the whole hold; no scene or pinned kit section is built beside it. Build it first, after the hero, from its skeleton with the client\'s own content at each step; the gate\'s motion-big measures it with motion on (references/architecture.md)'
     : big.kind === 'own' ? 'your own, on ' + (big.row || 'the section of the ' + big.beat + ' beat') + ': no scene or kit section shows a ' + (turn.kinds.join(' or ') || 'change') + ' with this material, so build the turn yourself as a held or scrubbed stage of about 2 screens that changes at least half the screen, the client\'s own object in its states (references/motion.md, The peak); it is the signature. The gate\'s motion-big measures it'
     : big.kind === 'scene' ? 'the scene ' + big.id + (big.row ? ' on ' + big.row : '') + ', in the ' + big.third + ' third of the page, held for ' + big.hold + ' screen' + (big.hold === 1 ? '' : 's') + ' of scroll (the one scene of a page may hold up to 3: its hold option, where its meta.json lists one). It is the page\'s peak: it changes at least half the screen while it is held. It stands where this line says; build it first, before the other sections after the hero, and finish it to the bar of the studied sites; the gate\'s motion-big measures it with motion on (references/motion.md, The peak; references/scenes.md)'
     : 'the kit section ' + big.id + ' on ' + big.row + ': it holds its stage for about ' + big.hold + ' screens of scroll while at least half the screen changes. It stands on that row; build it first, before the other sections after the hero. Keep its pin, its sizes and its range as the file has them (never cut down to a reveal); the gate\'s motion-big measures it with motion on (references/motion.md, The peak)') + bigShows);
@@ -2251,8 +2253,10 @@ if (cmd === 'deal') {
     put('picture', cut(get('picture')?.first, 220));
     // (clean-2: a place or service dealt without a hero photograph says how to get one, so the short plan keeps it)
     put('hero photo', cut(get('hero photo')?.first, 600));
-    const arch = get('architecture'), archBuild = (arch?.more || []).find(l => /^build: /.test(l));
-    if (plan.moment?.kind === 'architecture' && arch) put('architecture', cut(arch.first, 160) + (archBuild ? ' · ' + cut(archBuild, 200) : ''));
+    const arch = get('architecture'), archBuild = (arch?.more || []).find(l => /^build: /.test(l)), archNumbers = (arch?.more || []).find(l => /^numbers: /.test(l));
+    // (clean-5: every built architecture is printed with its numbers, also one that holds nothing, as growing-line)
+    // (with its numbers the first line is the id and those numbers: the long form keeps the line and why it was dealt)
+    if (arch && plan.architecture !== 'classic-stack' && (plan.moment?.kind === 'architecture' || archNumbers)) put('architecture', (archNumbers ? plan.architecture + ': ' + cut(archNumbers.replace(/^numbers: /, ''), 230) : cut(arch.first, 160)) + (archBuild ? ' · ' + cut(archBuild, 200) : ''));
     put('big moment', cut(get('big moment')?.first, 260));
     put('second', cut(get('second')?.first, 200));
     put('signature', cut(get('signature')?.first, 220));

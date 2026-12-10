@@ -98,7 +98,8 @@ try {
       // (the ones that hold nothing are read from the index: clean-5 adds growing-line beside classic-stack, index-first and long-read)
       const held = !!ARCH.find((a) => a.id === p.architecture)?.holds;
       if (held && (p.scene || p.moment?.kind !== 'architecture' || !/^  scene +none: the architecture/m.test(out))) why('a held architecture ' + p.architecture + ' beside a scene or another big moment (' + p.scene + ', ' + p.moment?.kind + ')');
-      if (p.architecture === 'zoom-through') why('zoom-through without the client\'s own wide photograph');
+      // (clean-5: backdrop-statements opens on photographs over the whole screen too, so only with the client's own)
+      if (['zoom-through', 'backdrop-statements'].includes(p.architecture)) why(p.architecture + ' without the client\'s own wide photograph');
       if (p.close === 'close-type' && p.gradient?.slot === 'close') why('a gradient on close-type');
       if (/^  scene .* as the hero/m.test(out)) why('a scene as the hero beside the picture idea');
     }
