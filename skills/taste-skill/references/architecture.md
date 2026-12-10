@@ -207,6 +207,30 @@ stack. It is off with reduced motion, on touch and coarse pointers, with snap ch
 any scroller of its own and with Ctrl held. Keys, the scrollbar, anchors and find stay the
 browser's and end a running ease. Never add a smooth-scroll library beside it.
 
+## The move pieces
+
+A page's move walks one axis taken from the brief, with its readout on screen (the study of 10 Dec: the
+best pages held a clock 18:00 to 21:00, a dimmer full to low, milliseconds to the culprit). Where no
+architecture carries the dealt move, its piece in `assets/moves` does: a held stage of this kit (a
+`data-ar-track` section whose beats are its `data-ar-step`s), so it rides `architecture.js` (one read of the
+scroll, the smooth wheel, reduced motion) and adds `moves.css` and `moves.js` after it. `moves.js` never
+listens to the scroll: it reads `--ar-x` from the track and writes the readout (`[data-mv-out]`), the piece's
+numbers (`--mv-x`, `--mv-p`, `--mv-v` on `.mv__stage`) and the beat's picture (`data-mv-pic`, named by the
+beat's `data-mv-shows`).
+
+| piece | carries | what the visitor sees | readout |
+|---|---|---|---|
+| `level-stage` | dial | one object held; the scroll sets its level, its room's ground and light follow | the level's word and percent |
+
+Each has a skeleton (`assets/moves/<id>.html`) and a demo with real content (`demo/<id>.html`);
+`assets/moves/index.json` lists what each carries (`carries`), needs and marks. They keep this file's
+rules: the heading stays at the top of the words' column, one beat's words at a time a little under it,
+the view in 7 of the 12 columns, never to the screen's edge; the markup is the end state (the last beat's
+value, picture and readout; a number's `data-final` names it), and below 768px and with reduced motion the
+piece is its heading, its view on that end and its beats in order. Every beat moves the readout and a
+picture or ground of the view, so the stage changes, never only its words. No glow: a level's light is
+its room's ground; a route's map is the line, its stops and a scale, never a page of map.
+
 ## Check
 
 `node tests/architecture.mjs` opens every skeleton: no console error, the keyboard scrolls the

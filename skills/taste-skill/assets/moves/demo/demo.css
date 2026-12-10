@@ -1,0 +1,17 @@
+/* moves/demo/demo.css - the chrome of the move demo pages only: each demo shows one move piece (assets/moves) on a
+   made-up client with the kit's own photographs and renders. A page uses system.css, layout.css, its hero's stylesheet,
+   architecture.css, moves.css and its dealt sections, never this. */
+body { font-size: 17px; line-height: 1.55; }
+h2 { font-size: clamp(30px, 2.8vw, 40px); line-height: 1.12; }
+.dm-section > .wrap { display: grid; gap: var(--s-6); }
+.dm-head { display: grid; gap: var(--s-4); max-width: 640px; }
+.dm-head p { color: var(--muted); max-width: 46ch; }
+.dm-list { display: grid; gap: 0; max-width: 760px; margin: 0; padding: 0; list-style: none; }
+.dm-list > li { display: flex; justify-content: space-between; gap: var(--s-5); padding-block: var(--s-4); }
+.dm-list b { font-weight: 500; }
+.dm-list span { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+@media (min-width: 768px) {
+  .dm-split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .dm-split > .dm-head { grid-column: 1 / 6; }
+  .dm-split > .dm-list { grid-column: 7 / -1; }
+}

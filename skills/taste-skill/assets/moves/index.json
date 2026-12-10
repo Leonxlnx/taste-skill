@@ -1,0 +1,11 @@
+[
+  {
+    "id": "level-stage", "file": "level-stage.html", "demo": "demo/level-stage.html", "carries": ["dial"],
+    "from": ["P04 Boom"],
+    "line": "one object held at about half the width while the scroll sets the level the product sets; the ground of its room, the light on the desk and the object follow the level, and the readout names it",
+    "needs": "a level the product sets in the brief (dimmable, speeds, a heat, a strength) with three or four named steps; the product's own cut-out photograph or render, or one photograph a level in one crop and light",
+    "marks": "section.mv[data-mv=dial][data-ar-track]; .mv-level with --mv-obj-ratio; figure.mv-level__room[role=img] holding .mv-level__obj (the cut-out, or img[data-mv-state] style=\"--i:<beat>\" a level); the readout [data-readout] with [data-mv-out=word] and [data-mv-out=level] (data-final); .mv-level__scale; each beat data-mv-level (a percent) and data-mv-word; the room's grounds --mv-on and --mv-off",
+    "readout": "the beat's word (Full, Half, Low) and the level in percent, moving with the scroll",
+    "numbers": "3 or 4 beats, a screen each; the object in 7 of the 12 columns; the room from its lit ground to its dark one in OKLCh"
+  }
+]
