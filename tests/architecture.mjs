@@ -151,6 +151,15 @@ try {
       if (a.id !== 'zoom-through') assert.ok(held.beats >= 3 && held.beats <= most, a.id + ': ' + held.beats + ' beats in the skeleton (3 to ' + most + ')');
       holds.push(a.id + ' ' + held.screens);
     }
+    // the held picture stands in the grid, never edge to edge (clean-4 item 1; r22 Osteria: near-full-width pasta held
+    // five screens): a state of pinned-chapter or day-journey, a screen into its hold, is 56% of the width and 82% of the
+    // height at most, inside the page's side margins
+    if (['pinned-chapter', 'day-journey'].includes(a.id)) {
+      const pic = await ev(`(async () => { const t = document.querySelector('[data-ar-track]'); scrollTo({ top: t.getBoundingClientRect().top + scrollY + innerHeight, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 800));
+        const s = t.querySelector('[data-ar-state].is-on') || t.querySelector('[data-ar-state]'), r = s.getBoundingClientRect(); return { w: +(r.width / innerWidth).toFixed(2), h: +(r.height / innerHeight).toFixed(2), left: Math.round(r.left), right: Math.round(innerWidth - r.right) }; })()`);
+      assert.ok(pic.w <= 0.56 && pic.h <= 0.82 && pic.left >= 24 && pic.right >= 24, a.id + ': the held picture is not in the grid: ' + JSON.stringify(pic));
+      holds.push(a.id + ' picture ' + Math.round(pic.w * 100) + '% x ' + Math.round(pic.h * 100) + '%');
+    }
     if (a.id === 'snap-chapters') assert.ok(await ev('document.querySelectorAll(".ar-chapter").length') <= 4, 'snap-chapters: more than four chapters');
     for (let i = 1; i <= 8; i++) await scrollTo(Math.round((m.h - 900) * i / 8));
     await scrollTo(0);

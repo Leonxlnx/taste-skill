@@ -299,8 +299,8 @@ main > section.hero.hero--list-hero { display: flex; flex-direction: column; hei
   left: calc(var(--lh-from) * (var(--lh-col) + var(--gutter))); width: calc(4 * var(--lh-col) + 3 * var(--gutter)); aspect-ratio: 3 / 2;
   overflow: hidden; border-radius: var(--r-sm); background: var(--surface); pointer-events: none;
   transform: translateY(var(--lh-y, 0px)); transition: transform 700ms var(--ease); }
-.lh-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 400ms var(--ease); }
-.lh-pic img.is-on { opacity: 1; }
+.lh-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; visibility: hidden; transition: opacity 400ms var(--ease), visibility 0s linear 400ms; }
+.lh-pic img.is-on { opacity: 1; visibility: visible; transition: opacity 400ms var(--ease); }   /* the other rows' pictures wait hidden, not as faded parts (motion-missing read them as an entrance that never ended) */
 @media (min-width: 1024px) and (max-width: 1279px) {
   .lh-name { grid-column: 1 / span 5; }
   .lh-pic { --lh-from: 5; }

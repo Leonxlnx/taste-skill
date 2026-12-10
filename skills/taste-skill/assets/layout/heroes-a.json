@@ -44,8 +44,8 @@
    ],
    "grid": {
     "picture": "full bleed from the top edge to the fold",
-    "h1": "columns 1-8 from the left line, its last baseline 64 above the fold",
-    "foot": "columns 9-12: the lead (three lines, 32ch at most) and 24 under it one filled button whose foot stands on the last baseline of the h1; under 1024 the lead and the button go under the h1 on the left line",
+    "h1": "columns 1-7 from the left line, its last baseline 64 above the fold",
+    "foot": "columns 8-12: the lead (three lines, 32ch at most) and 24 under it one filled button whose foot stands on the last baseline of the h1; under 1024 the lead and the button go under the h1 on the left line",
     "below": "on a phone the picture starts under the opaque header in a portrait crop (--ly-pos-phone); h1, lead and a full-width button stack on its foot"
    },
    "at1440": {

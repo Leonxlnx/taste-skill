@@ -5,8 +5,10 @@
 // (magenta, cobalt, orange). Each page holds a .ground-brand section with no data-ground (system.js deepens it), a
 // .ground-brand practical scene on data-ground="--p-accent" (scene.js, the field's own ink), a quiet scene on
 // data-ground="brand" (scene.js, the scene ink its tone takes) and a display scene with one large line and no body
-// text, which keeps the bright accent. Body text reads 7:1 or more on what it stands on, the deepened ground keeps the
-// accent's hue (OKLCH within 12 degrees) and stays a colour (chroma 0.04 or more).
+// text. Body text reads 7:1 or more on what it stands on, the deepened ground keeps the accent's hue (OKLCH within 12
+// degrees) and stays a colour (chroma 0.04 or more), and the page has one brand ground: the display field takes the
+// same deep tone as the others (clean-4 item 2; r22 Osteria: a bright red field beside a deeper red one; it kept the
+// bright accent).
 //   TASTE_SKILL_TMP=<dir> node tests/brand-field.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -65,15 +67,18 @@ try {
     }; return 1; })()`);
     const acc = await ev(`window.__bf.lch(${JSON.stringify(accent)})`);
     const before = await ev(`window.__bf.contrast('#ffffff', ${JSON.stringify(accent)})`);
+    const seen = {};
     for (const id of ['plain', 'own', 'tone', 'display']) {
       await ev(`(() => { const s = document.getElementById('${id}'); scrollTo({ top: s.offsetTop + s.offsetHeight / 2 - innerHeight / 2, behavior: 'instant' }); return 1; })()`);
       await sleep(700);
       const m = await ev(`(() => { const P = window.__bf, s = document.getElementById('${id}'), t = s.querySelector('p') || s.querySelector('h2');
         const g = P.under(t), c = getComputedStyle(t).color; return { g, c, k: +P.contrast(c, g).toFixed(2), lch: P.lch(g) }; })()`);
       const dh = Math.abs(((m.lch.h - acc.h) + 540) % 360 - 180);
+      seen[id] = m;
       if (id === 'display') {
-        assert.ok(Math.abs(m.lch.L - acc.L) < 0.02, `${name} display: a field with display type alone keeps the accent's tone ${JSON.stringify(m)} vs ${JSON.stringify(acc)}`);
-        ok(`${name} display: the large line keeps the bright ${accent} (${m.g})`);
+        const tones = Object.values(seen).map((x) => x.lch.L);
+        assert.ok(Math.max(...tones) - Math.min(...tones) < 0.02 && dh <= 12, `${name} display: one brand ground a page, the display field takes the others' tone ${JSON.stringify(seen)}`);
+        ok(`${name} display: the large line stands on the page's one brand tone ${m.g} (the accent ${accent})`);
         continue;
       }
       assert.ok(m.k >= 7, `${name} ${id}: body text ${m.c} on ${m.g} reads ${m.k}:1, needs 7:1`);

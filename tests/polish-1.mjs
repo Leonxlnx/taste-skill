@@ -84,8 +84,19 @@ try {
       assert(posMove <= dist * 0.03 && camMove <= dist * 0.03, `${id}: at ${p.t.toFixed(1)} s the camera or an object has moved (${camMove.toFixed(3)}, ${posMove.toFixed(3)} of ${dist.toFixed(2)})`);
     }
     if (id === 'product-turn') {
-      // drag 40% of the width: the bottle turns with the hand; let go and it eases back toward the front
-      const r = await ev(`(() => { const b = document.querySelector('[data-three]').getBoundingClientRect(); return { x: b.left + b.width * 0.3, y: b.top + b.height * 0.5, w: b.width }; })()`);
+      // drag 40% of the width: the bottle turns with the hand; let go and it eases back toward the front. The demo is a
+      // pinned turn of four beats with drag off (three kit 7), so the drag is switched on through the kit's own
+      // override (window.TASTE_THREE.opts, laid over every host's options) and pressed where the host itself is hit,
+      // not a caption over it
+      const { identifier } = await S('Page.addScriptToEvaluateOnNewDocument', { source: 'window.TASTE_THREE = { opts: { drag: true } };' });
+      await S('Page.navigate', { url: `http://127.0.0.1:${port}/assets/three/${id}/demo.html` });
+      await sleep(400);
+      await ev(`new Promise((r) => { const t0 = Date.now(); (function w() { const h = (window.__threeKit || [])[0]; if ((h && h.state === 'live' && h.frames > 3) || Date.now() - t0 > 60000) r(1); else setTimeout(w, 100); })(); })`);
+      await S('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+      const r = await ev(`(() => { const host = document.querySelector('[data-three]'), b = host.getBoundingClientRect(), y = b.top + b.height * 0.5;
+        let x = b.left + b.width * 0.3;
+        for (let f = 0.3; f <= 0.6; f += 0.02) { const at = document.elementFromPoint(b.left + b.width * f, y); if (at && host.contains(at)) { x = b.left + b.width * f; break; } }
+        return { x, y, w: b.width }; })()`);
       const before = (await ev(POSE)).rotY;
       await S('Input.dispatchMouseEvent', { type: 'mousePressed', x: r.x, y: r.y, button: 'left', clickCount: 1 });
       for (let k = 1; k <= 8; k++) { await S('Input.dispatchMouseEvent', { type: 'mouseMoved', x: r.x + (r.w * 0.4 * k) / 8, y: r.y, button: 'left', buttons: 1 }); await sleep(30); }

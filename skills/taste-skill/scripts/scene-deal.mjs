@@ -21,6 +21,7 @@
   statements a page), one or two scenes are quiet, at most two are practical and those near the end, a display line
   stands one to three times on a place, a studio or a game, and no two neighbours share a role.
 */
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import { color } from '../assets/effects/fx.js';
 
 const PARTS = /\b(?:parts?|inside|modular|repairable|repair|assembl\w+|comes apart|exploded|layers?)\b/i;
@@ -434,7 +435,9 @@ export function typeEvents(scenes = [], big = {}, o = {}) {
 export function typeEventLines(ev = {}, o = {}) {
   const px = (vw) => Math.round(vw * 14.4);
   // (clean-1 item 1: calm type, no giant display words; the owner on r20 wants clean pages, the pictures carry the scale)
-  const out = ['section headings in the statement role at 3.5 to 5vw (' + px(3.5) + ' to ' + px(5) + 'px at 1440), two lines at most; the hero headline up to 7vw (' + px(7) + 'px) at the size its hero size line allows; quiet and practical scenes keep small headings. No display moments: no word or figure set at page width'];
+  // (clean-refs 8: the calm sites set every section heading at one size, 1.5 to 3.5 times the body, and a statement
+  // size above it a few times at most)
+  const out = ['one heading size for every section, quiet and practical ones too: the kit’s h2, 56px at 1440 (about 3.3 times the 17px body), two lines at most; at most one statement size above it (.h-statement, 3.5 to 5vw, ' + px(3.5) + ' to ' + px(5) + 'px at 1440) for one to three lines of the page; the hero headline up to 7vw (' + px(7) + 'px) at the size its hero size line allows. No display moments: no word or figure set at page width'];
   return out;
 }
 

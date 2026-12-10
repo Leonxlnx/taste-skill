@@ -92,7 +92,7 @@ html[data-density="open"] { --density: 1.2; }
   /* type scale (the only sizes on the page) */
   --t-label: 13px;
   --t-small: 14px;
-  --t-body: 16px;
+  --t-body: 16px;      /* 17 at 1024 and up (clean-refs 9: body 16 to 20px on calm sites, leading 1.3 to 1.6) */
   --t-lead: 18px;      /* 20 at 1024 and up: a lead is never the body size */
   --t-card: 18px;
   --t-h3: 18px;
@@ -143,7 +143,7 @@ html[data-radius] .panel { --p-r: var(--r-md); }
 }
 @media (min-width: 1024px) {
   :root { --gut: 80px; --section: 56px; --section-band: 96px; --card-gap: 24px;
-          --t-lead: 20px; --t-card: 20px; --t-h3: 20px; }
+          --t-body: 17px; --t-lead: 20px; --t-card: 20px; --t-h3: 20px; }
 }
 /* a place (VI-06, ST-96, PH-23): its own h1, a step under the default (72 and 36), the kit's h2 (56 and 32: r10
    Haus Alma measured 44px place h2s, under the contract's 56), titles and the sub-line 20 and 18, the Recipe 3
@@ -162,10 +162,12 @@ html[data-radius] .panel { --p-r: var(--r-md); }
   :root[data-type="place"] :is(h1, .t-h1) { line-height: 1.156; }
 }
 
-/* Inset pictures take the plan's corners independently of controls and the page radius. */
-html[data-pictures="square"] { --picture-radius: 0px; }
+/* Inset pictures take the plan's corners independently of controls and the page radius: square by default (0px,
+   clean-refs 11: 8 of 16 calm sites keep every photograph at 0 to 2px), one radius for all of them with
+   data-pictures="soft"; never rounded and square photographs side by side (the gate's photo-radius WARNs) */
+:root, html[data-pictures="square"] { --picture-radius: 0px; }
 html[data-pictures="soft"] { --picture-radius: var(--s-4); }
-html[data-pictures] :is(.pl-photo, .media, figure:has(> img), figure:has(> picture)) {
+html :is(.pl-photo, .media, figure:has(> img), figure:has(> picture)):not([class*="avatar"], [data-shape]) {
   border-radius: var(--picture-radius); overflow: clip;
 }
 html[data-pictures="soft"] [data-picture-mask] { border-start-start-radius: 28% 38%; overflow: clip; }
@@ -321,6 +323,9 @@ main > :is(section, .section):not(:where(.own, [data-own])) > :is(.wrap, .contai
 :where(main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap, main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap > :not(.section-head, .section-head--split, .section-head--row, .card, .tile, [data-moment])) > :where(h2, p) + :is(p, h2) { margin-top: var(--head-lead); }
 :where(main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap, main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap > :not(.section-head, .section-head--split, .section-head--row, .card, .tile, [data-moment])) > h2 + :where(:not(p, h2, h3, br)) { margin-top: var(--head-gap); }
 :where(main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap, main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap > :not(.section-head, .section-head--split, .section-head--row, .card, .tile, [data-moment])) > h2 + p + :where(:not(p, h2, h3, address, br)) { margin-top: var(--head-gap); }
+:where(main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap, main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap > :not(.section-head, .section-head--split, .section-head--row, .card, .tile, [data-moment])) > h2 + p + p + :where(:not(p, h2, h3, address, br)) { margin-top: var(--head-gap); }
+/* a link after the head takes that margin as an inline-block (inline, it kept 2px: cramped in the split recipes) */
+:where(main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap, main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap > :not(.section-head, .section-head--split, .section-head--row, .card, .tile, [data-moment])) > :is(h2 + a, h2 + p + a, h2 + p + p + a) { display: inline-block; }
 /* a layer: the photograph or ground of a whole section, under its words, edge to edge */
 main > :is(section, .section):not(:where(.own, [data-own])) > :is(img, video, canvas, picture).layer,
 footer.closing > :is(img, video, canvas, picture).layer {
@@ -409,6 +414,8 @@ main > .colour-half { --photo-start: 50%; }
   display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--s-5);
 }
 :is(.edge-split, .colour-half) .edge-copy > * { margin: 0; }
+/* the heading block (the h2 and its one line) stands 40px over what follows it, the rest of the column 24 apart (cramped) */
+:is(.edge-split, .colour-half) .edge-copy > :is(h2 + :not(p), h2 + p + *) { margin-top: var(--s-4); }
 .edge-copy > ul { list-style: none; padding-inline-start: 0; }
 .edge-copy li + li { margin-top: var(--s-2); }
 .edge-split:nth-child(even of .edge-split) > .edge-photo,
@@ -433,13 +440,13 @@ main > section:has(> .wrap > .near-stack) { container-type: inline-size; }
 .frame--near :is(h2,h3) { margin: 0; color: inherit; }
 .frame--near:nth-child(even) { align-items: start; justify-items: end; }
 .item-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: start;
-  gap: var(--gutter); list-style: none; margin: 0; padding: 0; }
+  gap: var(--card-gap); list-style: none; margin: 0; padding: 0; }   /* (the 12px gutter on a phone read as cramped cards: 20 there) */
 .item-row img { display: block; width: 100%; aspect-ratio: var(--item-ratio, 1); object-fit: cover; object-position: var(--pos, center); }
-.item-row .item-caption { display: grid; gap: var(--s-1); padding-top: var(--s-3); font-size: var(--t-small); }
+.item-row .item-caption { display: grid; gap: var(--s-1); padding-top: var(--s-4); font-size: var(--t-small); }
 .item-caption strong { font-size: 16px; font-weight: 500; }
 .item-caption .fact-line { color: var(--muted); margin: 0; }
 .item-caption .price { font-variant-numeric: tabular-nums; }
-.item-row .ground-brand .item-caption { padding: var(--s-3); }
+.item-row .ground-brand .item-caption { padding: var(--s-4); }
 .item-row.stagger > :nth-child(3n + 1) { --item-ratio: 4 / 5; }
 .item-row.stagger > :nth-child(3n) { --item-ratio: 3 / 4; }
 @media (max-width: 639px) {
@@ -491,6 +498,9 @@ main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.h
 .hero-text.hero-split { height: 100%; align-items: stretch; }
 .hero-split > .hero-copy { align-self: center; }   /* the words centred against the picture (hero-empty-column; held below too) */
 .hero-split > .hero-visual { position: relative; min-height: 0; height: 100%; }
+/* a desktop: the picture at 4:5 in the middle of the hero's height (as tall as the content box, 738px at 1440x900, it
+   left the words 209px of blank above and below: hero-empty-column takes 200 a side) */
+@media (min-width: 1024px) { .hero-split > .hero-visual.frame--photo { height: auto; max-height: 100%; aspect-ratio: 4 / 5; align-self: center; } }
 @media (max-width: 1023px) {
   .hero-text.hero-split { display: flex; flex-direction: column; gap: var(--s-6); }
   .hero-split > .hero-visual { flex: 1 1 0; min-height: 200px; height: auto; }
@@ -530,6 +540,9 @@ main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.h
 /* a phone: open cards (words on the ground, the panel under them) stacked one under another keep 32px
    between a panel's foot and the next card's title, so a title never reads as the panel's caption */
 @media (max-width: 639px) { .grid:has(> .card--open) { row-gap: var(--s-6); } }
+/* a split that stacks (words over its picture or list, under 1024px) keeps 32px between them: the 20 to 24px card gap
+   read as cramped under a heading block (28 at least on a phone) */
+@media (max-width: 1023px) { .grid:is(.grid--top, .grid--middle) { row-gap: var(--s-6); } }
 /* spans: desktop >= 1024. Tablet 640-1023: text cards on span-3 and span-6 go two-up; cards with a
    panel (a visual needs the width; the one exception is a span-6 pair, below)
    and everything else (split text and visuals, span-4 cards, span-5/7/8 blocks) take the full row, so a split stacks and no row is left half empty. Phone < 640: one column. */
@@ -804,7 +817,7 @@ main > .section .split-col > .section-head { margin-bottom: 0; }
 .frame > .frame__fx { position: absolute; inset: 0; z-index: 0; }
 /* on a light page the buttons on a lit ground keep the page's own action colour: one action, one look
    (a dark page keeps the lit ground's ink, which reads on the bright ground) */
-html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) { --action: var(--p-action); --action-ink: var(--p-action-ink); }
+html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement:not([data-ground])) { --action: var(--p-action); --action-ink: var(--p-action-ink); }
 /* a card on a photograph (a booking form over the room): the card holds the page's colours */
 .frame--photo:has(> .card) { padding: clamp(var(--s-5), 5vw, var(--s-8)) clamp(var(--s-4), 4vw, var(--s-7)); }
 .frame--photo > .card { position: relative; z-index: 1; width: min(100%, 480px); }   /* flat: no shadow at rest (ST-97) */
@@ -870,15 +883,24 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
   width: 32px; height: 32px; margin: 0; padding: 0; border-radius: 50%; cursor: pointer;
   border: 1px solid color-mix(in oklab, var(--ink) 16%, transparent); background: var(--bg); color: var(--ink);
   box-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 4px 12px -4px rgb(0 0 0 / .28);
+  transition: border-color var(--m-out) var(--ease);
 }
+/* its hover as assets/ui/base.css's (a page that links only system.css, as motion.js's loops do, had none: motion-missing) */
+.loop-pause:is(:hover, :focus-visible) { transition-duration: var(--m-in); border-color: color-mix(in oklab, var(--ink) 32%, transparent); }
 .loop-pause::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
 .loop-pause svg { width: 14px; height: 14px; fill: currentColor; }
 @media (prefers-reduced-motion: reduce) { .loop-pause { display: none; } }
 
 /* ---------------------------------------------------------------- navigation */
+/* the header in the ground of the section under it (system.js headerGround, clean-4 kit item 4): its colours ease over;
+   on the brand colour its button is the ground's ink, as every button there */
+.nav[data-ground-nav] { transition: background-color var(--m-state) var(--ease), color var(--m-state) var(--ease); }
+.nav[data-on="brand"] .btn.btn--primary { background: var(--ink); color: var(--bg); border-color: transparent; }
 /* The header: fixed, opaque, no rule under it at rest (the owner, 6 Dec: grey lines under the nav read cheap; its
-   opaque ground already separates it), the same at every depth (no blur, no shadow, no floating pill, never hidden
-   on scroll). Its .wrap is the page's, so the logo starts on the left line
+   opaque ground already separates it), the same form at every depth (no blur, no shadow, no floating pill), in the
+   ground of the section under it (system.js); over a full-bleed hero it is clear and steps aside only while the
+   hero's words pass under it (heroes-a.js); one line of links, six at most, and one action (clean-refs 10).
+   Its .wrap is the page's, so the logo starts on the left line
    and the main button ends on the right one. Plain words, 15px, sentence case; one filled button. */
 .nav {
   position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--nav);
@@ -1191,9 +1213,11 @@ html[data-tone="dark"] .footer--dark {
 .footer__nav .socials { margin-left: auto; }
 .footer--visit .footer__legal { margin-top: var(--s-5); border-top: 0; padding-top: 0; }
 /* .footer--statement: the close and the footer in one inset slab on the page's lit ground (sand,
-   sky, sage or painting): one big line, one full-width button, then the columns */
-.footer--statement {
-  margin: 0; border: 0; border-radius: 0; padding-block: var(--s-10) var(--s-6);
+   sky, sage or painting): one big line, one full-width button, then the columns. A closing section with a dealt
+   ground (data-ground: the plan's scenes line deals the close its ground) stands on that ground instead, never a lit
+   slab of its own (clean-4 item 5, r22 Tracewell: a sand slab under a dark close) */
+.footer--statement { margin: 0; border: 0; border-radius: 0; padding-block: var(--s-10) var(--s-6); }
+.footer--statement:not([data-ground]) {
   background: var(--ground-bg); color: var(--ground-ink);
   --bg: var(--ground-bg); --surface: var(--ground-surface); --ink: var(--ground-ink); --muted: var(--ground-muted);
   --action: var(--ground-ink); --action-ink: var(--ground-surface); --accent: var(--ground-accent);
@@ -1202,7 +1226,7 @@ html[data-tone="dark"] .footer--dark {
 /* on a dark page (system.js sets <html data-tone="dark">) the lit grounds are light: the slab is the page's own ground a
    step lighter and its button the page's own action, never a light slab and a recoloured button under a dark page
    (r8: a sand slab and an ink button on a dark game page failed same-action) */
-html[data-tone="dark"] .footer--statement {
+html[data-tone="dark"] .footer--statement:not([data-ground]) {
   --ground-bg: color-mix(in oklab, var(--p-bg) 90%, var(--p-ink)); --ground-surface: color-mix(in oklab, var(--p-bg) 82%, var(--p-ink));
   --ground-ink: var(--p-ink); --ground-muted: var(--p-muted); --ground-accent: var(--p-accent);
   --action: var(--p-action); --action-ink: var(--p-action-ink);
@@ -1756,21 +1780,11 @@ html[data-action="ink"] :is(a, button, input, select, textarea, [role="button"])
   --accent: var(--ink); --accent-ink: var(--bg); --action: var(--ink); --action-ink: var(--bg);
 }
 
-/* A quiet brand band is the brand hue deepened and calmed (oklch lightness at most .38, chroma at most .1), with the
-   inverse ink: a glaze green stays green, never the palette's near-black inverse (r18 Halde: every brand band on a
-   quiet page turned black). Without relative colours it falls back to the inverse field. The action hue stays on
-   controls. */
-html[data-action]:not([data-temper="lively"], [data-temper="loud"]) .ground-brand {
-  --bg: var(--p-inv-bg); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted);
-  --surface: var(--p-inv-surface); --card: var(--surface);
-  --action: var(--ink); --action-ink: var(--bg);
-}
-@supports (color: oklch(from red l c h)) {
-  html[data-action]:not([data-temper="lively"], [data-temper="loud"]) .ground-brand {
-    --bg: oklch(from var(--p-accent) min(l, .38) min(c, .1) h);
-    --surface: oklch(from var(--p-accent) calc(min(l, .38) + .05) min(c, .1) h);
-  }
-}
+/* A brand band is the brand colour itself with its own ink, on a quiet page too (clean-4 item 2; it was deepened and
+   calmed to lightness .38 and chroma .1 on a quiet page, r22 Osteria: the brand red dulled to maroon beside bright red
+   buttons). The button on it is its ink: the fill --p-accent-ink, the label the brand colour (below). Under body text
+   system.js and scene.js deepen it, hue kept, until the text reads 7:1, and every brand ground of the page takes that
+   one tone. */
 :root:not([data-temper="lively"], [data-temper="loud"]) .checks li::before { background: var(--ink); }
 :root:not([data-temper="lively"], [data-temper="loud"]) .chapter-nav a[aria-current="true"] { border-bottom-color: var(--ink); }
 .footer__group { display: grid; align-content: start; }

@@ -400,8 +400,9 @@ main > .hero--headline-photo-strip > .wrap > .hero-text { flex: 1 1 auto; }
    <div class="hero__band" data-media-frame><div class="hero__run"><h1 data-lettering>Caffè Ombra</h1><span aria-hidden="true">Caffè Ombra</span> x 3</div></div></section> */
 main > .hero--marquee-name { height: var(--vh100, 100svh); min-height: 560px; overflow: clip; }
 :root:root main > .hero--marquee-name { padding-block: calc(var(--nav) + var(--s-5)) var(--s-5); }
-/* 15vw, and never more than lets the whole name stand between the lines at rest (--hc-n: its character count) */
-.hero--marquee-name { --hc-w: min(100vw - 2 * var(--gut), var(--container)); --hc-size: min(clamp(64px, 15vw, 230px), calc(var(--hc-w) / (var(--hc-n, 11) * var(--hc-em, .46)))); }
+/* the display scale (100px at 1440, 48 at 390: the hero headline within 7vw, system.md; it was 15vw, a poster), and
+   never more than lets the whole name stand between the lines at rest (--hc-n: its character count) */
+.hero--marquee-name { --hc-w: min(100vw - 2 * var(--gut), var(--container)); --hc-size: min(clamp(48px, calc(48px + (100vw - 390px) * 52 / 1050), 100px), calc(var(--hc-w) / (var(--hc-n, 11) * var(--hc-em, .46)))); }
 .hero--marquee-name > .wrap { height: 100%; }
 main > .hero--marquee-name > .wrap > .hero__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); column-gap: var(--gutter); height: 100%; padding: 0; margin: 0; max-width: none; }
 .hero--marquee-name .hero__media { grid-column: 4 / span 6; grid-row: 1; margin: 0; height: 100%; min-height: 0; border-radius: 0; background: none; }
@@ -409,8 +410,10 @@ main > .hero--marquee-name > .wrap > .hero__in { display: grid; grid-template-co
 :root:root .hero--marquee-name .hero__in > .hero__lead { grid-column: 1 / span 3; grid-row: 1; align-self: start; position: relative; z-index: 2; margin: 26svh 0 0; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.35; color: var(--ink); }
 .hero--marquee-name .hero__side { grid-column: 10 / -1; grid-row: 1; align-self: start; position: relative; z-index: 2; margin-top: 26svh; display: grid; gap: var(--s-4); justify-items: start; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.35; }
 .hero--marquee-name .hero__side > p { margin: 0; }
-.hero--marquee-name .hero__band { position: absolute; z-index: 1; left: 0; right: 0; bottom: 9svh; overflow: clip; }
-.hero--marquee-name .hero__run { display: flex; width: max-content; padding-left: var(--gut); will-change: transform; }
+/* the band fades out at the right edge, so the repeat it cuts there is a run, not a cut word; the run starts on the wrap's left line */
+.hero--marquee-name .hero__band { position: absolute; z-index: 1; left: 0; right: 0; bottom: 9svh; overflow: clip;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - max(var(--gut), (100% - var(--container)) / 2)), transparent); mask-image: linear-gradient(to right, #000 calc(100% - max(var(--gut), (100% - var(--container)) / 2)), transparent); }
+.hero--marquee-name .hero__run { display: flex; width: max-content; padding-left: max(var(--gut), calc((100% - var(--container)) / 2)); will-change: transform; }
 .hero--marquee-name .hero__run > * { flex: none; }
 :root:root .hero.hero.hero--marquee-name h1, .hero--marquee-name .hero__run > span {
   font: var(--display-weight, 500) var(--hc-size)/1.05 var(--font-display); letter-spacing: -.03em; white-space: nowrap; text-wrap: nowrap; width: auto; max-width: none; margin: 0; color: var(--ink);
@@ -425,8 +428,7 @@ main > .hero--marquee-name > .wrap > .hero__in { display: grid; grid-template-co
   .hero--marquee-name .hero__band { bottom: 14svh; }
 }
 @media (max-width: 639px) {
-  /* a phone: the two texts stand above the subject, the subject takes the width, the name fills the width and crosses its lower third */
-  .hero--marquee-name { --hc-size: calc(var(--hc-w) / (var(--hc-n, 11) * var(--hc-em, .46))); }
+  /* a phone: the two texts stand above the subject, the subject takes the width, the name crosses its lower third */
   main > .hero--marquee-name > .wrap > .hero__in { grid-template-rows: auto auto minmax(0, 1fr); row-gap: var(--s-4); }
   :root:root .hero--marquee-name .hero__in > .hero__lead { grid-column: 1 / -1; grid-row: 1; margin-top: var(--s-5); }
   .hero--marquee-name .hero__side { grid-column: 1 / -1; grid-row: 2; margin-top: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); font-size: var(--t-body); }

@@ -26,7 +26,7 @@
 // copy is all stand-ins), is listed under "template stand-ins" and does not fail the run; every other FAIL of the
 // starter (its layout, its sections, its motion) does. A gallery of worked examples (own/index.html, gallery-own-*.html)
 // holds many pages' sections on one, so hairline-heavy's count of sections with ruled rows is listed as held there; its
-// lines on one screen still fail. A hero demo (assets/layout/hero-*.html) models a hero over a stand-in page, so
+// lines on one screen still fail. A hero demo (assets/layout/hero-*.html, wide-view.html) models a hero over a stand-in page, so
 // motion-missing's section reveals and scroll moments are listed as held there; its hero entrance still fails.
 //
 // A checker that runs past nine minutes is stopped with its whole process tree (the checker and the Chrome it started), so no
@@ -100,7 +100,8 @@ const GALLERY = /assets\/own\/(index|gallery-own-[a-z])\.html$/;
 // a hero demo models a hero: the one or two stand-in sections under it give the hero a page to sit on, not a page's
 // motion. motion-missing's two page-level parts (the section reveals, the scroll moments: what a whole page builds) are
 // listed as held there; its hero entrance, the button and card hovers and reduced motion still fail (2.5.4 fix-28)
-const HERO_DEMO = /^assets\/layout\/hero-[^/]+\.html$/;
+// (wide-view.html is the wide hero's demo: the plan's wide variant copies its frame, one hero on a page of nothing else)
+const HERO_DEMO = /^assets\/layout\/(hero-[^/]+|wide-view)\.html$/;
 const PAGE_MOTION = /^the (section reveals|scroll moments)$/;
 
 const rows = [];

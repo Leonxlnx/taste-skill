@@ -755,9 +755,9 @@
     "no still state: the name rests on the left line"
    ],
    "sig": {
-    "text": "over",
+    "text": "left",
     "align": "left",
-    "media": "behind",
+    "media": "above",
     "bleed": false,
     "h1": "display",
     "height": "screen"

@@ -185,7 +185,8 @@ if (want('lit')) {
   assert.ok(lits[0] && lits.every((l) => l === lits[0]), 'the lit ground moved between prints: ' + lits);
   assert.equal(restoried.p.grounds.lit, lits[0], 'plan.json keeps the lit ground with the grounds');
   const place = planRun(['--page', 'place', '--seed', 'lit-2']);
-  // (the lit ground on <html>, not the scenes' data-ground tokens the long plan prints for every page)
+  // (the lit ground on <html>, not the scenes' data-ground="<token>" line the long plan prints for every page, which
+  // mixes the page ground between neighbours)
   assert.ok(!place.p.grounds.lit && !/data-ground="(?:sand|sky|sage)" on <html>/.test(place.out), 'a place page is dealt no lit ground');
   ok('the lit ground is dealt once, kept in plan.json and printed the same on every print and after --story');
 }
@@ -370,7 +371,8 @@ if (want('heading-lines')) {
   assert.match(H[0].msg, /1024px/); assert.match(H[0].msg, /390px \(3 at most\)/);
   assert.match(H[0].fix, /cut it to \d+ words or fewer \(it has 17\), or widen the heading box/);
   const narrow = await rules('heads-narrow', page({ h1w: '9ch', noPin: true }), ['--no-motion', '--rules-widths', '1440']);
-  assert.ok(of(narrow, 'heading-lines').some((x) => /the h1 "Oak kitchens built for homes in Leeds" runs to [34] lines at 1440px/.test(x.msg) && /max-width/.test(x.msg)), 'a box too narrow for 8 words: ' + show(narrow));
+  // (it read 3 or 4 lines when written; the kit's stylesheet now sets it on 5 in the same 9ch box: the FAIL naming the box is what counts)
+  assert.ok(of(narrow, 'heading-lines').some((x) => /the h1 "Oak kitchens built for homes in Leeds" runs to [3-9] lines at 1440px/.test(x.msg) && /max-width/.test(x.msg)), 'a box too narrow for 8 words: ' + show(narrow));
   ok('heading-lines: a 17-word h2 FAILs at 1440, 1024, 768 and 390 in one finding; an 8-word h1 in a 9ch box FAILs and names the box');
 }
 if (want('too-much-text')) {
@@ -380,15 +382,16 @@ if (want('too-much-text')) {
   assert.equal(of(pass, 'too-much-text').length, 0, 'FAQ answers, a [data-list], a table and a form are no running text: ' + show(pass));
   const f = await rules('text-wall', page({ story: `<p>${WORDS(45)}</p><p>${WORDS(30)}</p>`, lead2: WORDS(26), heroLead: WORDS(30), noPin: true }), ['--no-motion', '--rules-widths', '1440']);
   const T = of(f, 'too-much-text');
-  assert.ok(T.some((x) => /#story "How a kitchen is made" holds 75 running words \(60 a section at most\)/.test(x.msg) && /cut "oak oak/.test(x.fix) && /45 words/.test(x.fix)), 'the section, its count and the paragraph to cut first: ' + show(T));
+  // (clean-1 item 6: a section holds 40 running words beside its heading, a lead 18; they were 60 and 22)
+  assert.ok(T.some((x) => /#story "How a kitchen is made" holds 75 running words \(40 beside its heading at most\)/.test(x.msg) && /cut "oak oak/.test(x.fix) && /45 words/.test(x.fix)), 'the section, its count and the paragraph to cut first: ' + show(T));
   assert.ok(T.some((x) => /a paragraph of 45 words in #story/.test(x.msg)), 'the paragraph over 40');
-  assert.ok(T.some((x) => /a lead of 26 words in #work/.test(x.msg)), 'the lead over 22');
+  assert.ok(T.some((x) => /a lead of 26 words in #work/.test(x.msg)), 'the lead over 18');
   assert.ok(T.some((x) => /the hero .* holds 3\d words/.test(x.msg)), 'the hero over 32: ' + show(T));
   const big = await rules('text-page', page({ noPin: true, more: Array.from({ length: 13 }, (_, i) => `<section id="s${i}"><div class="wrap"><h2>Part ${i}</h2><p>${WORDS(38)}</p><p>${WORDS(20)}</p></div></section>`).join('') }), ['--no-motion', '--rules-widths', '1440']);
   assert.ok(of(big, 'too-much-text').some((x) => /the page holds \d+ running words \(650 at most/.test(x.msg)), 'the page over 650: ' + show(big));
   const soft = await rules('text-software', page({ type: 'software', noPin: true, more: Array.from({ length: 13 }, (_, i) => `<section id="s${i}"><div class="wrap"><h2>Part ${i}</h2><p>${WORDS(38)}</p><p>${WORDS(20)}</p></div></section>`).join('') }), ['--no-motion', '--rules-widths', '1440']);
   assert.ok(!of(soft, 'too-much-text').some((x) => /the page holds/.test(x.msg)), 'a software page may hold 800: ' + show(soft));
-  ok('too-much-text: a section over 60, a paragraph over 40, a lead over 22, a hero over 32 and a page over 650 FAIL; lists, tables, forms and FAQ answers do not count');
+  ok('too-much-text: a section over 40, a paragraph over 40, a lead over 18, a hero over 32 and a page over 650 FAIL; lists, tables, forms and FAQ answers do not count');
 }
 if (want('cramped')) {
   const f = await rules('tight', page({ pad: 48, padPhone: 32, head: 12, gap: 8, edge: 6, noPin: true }), ['--no-motion', '--rules-widths', '1440,390']);
@@ -482,7 +485,9 @@ ${body}
   assert.deepEqual(signed.map((x) => x.msg), [], 'one 216px figure in the signature section: ' + show(signed));
   const plain = await scale('figure-plain', box(fig('')));
   assert.ok(plain.some((x) => /the figure "6" is set at 216px, larger than the h1/.test(x.msg)), 'an unmarked 216px figure outside the signature still FAILs: ' + show(plain));
-  const two = await scale('figure-two', box(fig('data-reveal="count"') + fig('data-m-count', '12'), ' data-signature'));
+  // (two figures, both marked, outside the signature: since the composed licence (gate-36) heading-scale reads nothing
+  // inside a data-signature section, so the second figure is told on a plain section)
+  const two = await scale('figure-two', box(fig('data-reveal="count"') + fig('data-m-count', '12')));
   assert.equal(two.length, 1, 'a second display figure FAILs, the first is let go: ' + show(two));
   assert.match(two[0].msg, /the figure "(6|12)" is set at 216px/);
   const sizes = await inPage('place-h2', `<!doctype html><html lang="en" data-type="place"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Place</title><link rel="stylesheet" href="assets/system.css"></head><body><main><section class="section"><div class="wrap"><h1>A place</h1><h2>A place heading</h2></div></section></main></body></html>`,
@@ -547,7 +552,8 @@ ${more}
   const cmp = await rules('cramped-compact', compact(''), ['--no-motion', '--rules-widths', '1440']);
   assert.deepEqual(of(cmp, 'cramped').filter((x) => /is padded/.test(x.msg)).map((x) => x.msg), [], 'the compact density of the kit at 1440: ' + show(of(cmp, 'cramped')));
   const tight = await rules('cramped-compact-tight', compact('<section class="section" id="tight" style="padding-block:80px;background:#e9e4da"><div class="wrap"><h2>Tight</h2><p>Words.</p></div></section>'), ['--no-motion', '--rules-widths', '1440']);
-  assert.ok(of(tight, 'cramped').some((x) => /#tight .* is padded top \d+px and bottom \d+px .*\(91 at least/.test(x.msg)), 'an 80px section on a compact page: ' + show(of(tight, 'cramped')));
+  // (clean-1 item 2: the air is 144 at 1440, compact 130, so the compact floor reads 94; it was 91)
+  assert.ok(of(tight, 'cramped').some((x) => /#tight .* is padded top \d+px and bottom \d+px .*\(94 at least/.test(x.msg)), 'an 80px section on a compact page: ' + show(of(tight, 'cramped')));
   ok('cramped: an .edge-split photograph and a clipped parallax picture pass; a flush picture that does not bleed still FAILs; the compact density passes at 112px, a compact 80px section FAILs');
 }
 
@@ -596,7 +602,8 @@ if (want('form-photo')) {
   const recipe = await run('form-photo', `<div class="wrap grid grid--top"><div class="span-7"><h2 id="book-h">Book a room direct</h2><p class="terms">Rooms from €140 a night, breakfast included.</p>${form}</div><figure class="span-5" style="margin:0;position:relative;min-height:420px"><img src="assets/layout/img/photo-1081.jpg" alt="The house in summer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></figure></div>`);
   assert.deepEqual(recipe.map((x) => x.msg), [], 'form-photo built as the recipe says: ' + show(recipe));
   const alone = await run('form-alone', `<div class="wrap"><h2 id="book-h">Book a room direct</h2>${form.replace('class="form"', 'class="form" style="width:58%;margin-left:auto;padding:48px;background:#eee"')}</div>`);
-  assert.ok(alone.some((x) => /The wide form runs from x \d+ to 1360px/.test(x.msg)), 'a form alone on the right seven columns: ' + show(alone));
+  // (clean-1 item 2: the wrap is 1240 wide, x 100 to 1340; it ran to 1360)
+  assert.ok(alone.some((x) => /The wide form runs from x \d+ to 1340px/.test(x.msg)), 'a form alone on the right seven columns: ' + show(alone));
   ok('form-photo: one split (heading, terms and form on seven columns, the photograph on five) passes the edge check; a form alone on seven columns still FAILs');
 }
 

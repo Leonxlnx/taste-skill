@@ -44,6 +44,15 @@
 [data-own="rail"] .stop { position: relative; z-index: 1; width: var(--s-6); height: var(--s-6); display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--bg); font-variant-numeric: tabular-nums; }
 [data-own="rail"] .duration { color: var(--muted); font-variant-numeric: tabular-nums; }
 [data-own="rail"] .steps li + li h3::before { content: ""; position: absolute; inset: 0 0 auto calc(var(--s-7) + var(--s-5)); border-top: 1px solid var(--line); }
+/* a desktop: the five stops side by side across the wrap, each its number, step, time and what it hands over (in rows
+   the short handovers left most of the width empty: empty-area) */
+@media (min-width: 1024px) {
+  [data-own="rail"] .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gutter); border-bottom: 0; }
+  [data-own="rail"] .steps li { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); padding-block: 0; }
+  [data-own="rail"] .steps li > h3 { margin-top: var(--s-3); }
+  [data-own="rail"] .steps li::before, [data-own="rail"] .steps li::after { inset: calc(var(--s-6) / 2) auto auto calc(var(--s-6) + var(--s-3)); width: calc(100% + var(--gutter) - var(--s-6) - 2 * var(--s-3)); height: 1px; }
+  [data-own="rail"] .steps li + li h3::before { content: none; }
+}
 @media (max-width: 750px) {
   [data-own="rail"] .steps li { grid-template-columns: var(--s-6) 1fr; gap: var(--s-1) var(--s-4); padding-block: var(--s-4); }
   [data-own="rail"] .stop { grid-row: 1 / 4; }
@@ -312,7 +321,7 @@
 [data-own="states"] .card-head { display: flex; justify-content: space-between; align-items: center; margin: 0; }
 [data-own="states"] .when { color: var(--muted); font-size: var(--t-small); }
 [data-own="states"] dl { margin: var(--s-4) 0 0; }
-[data-own="states"] dl > div { display: flex; justify-content: space-between; gap: var(--s-4); padding-block: var(--s-2); border-top: 1px solid var(--line); }
+[data-own="states"] dl > div { display: flex; justify-content: space-between; gap: var(--s-4); padding-block: var(--s-2); }
 [data-own="states"] dt { color: var(--muted); }
 [data-own="states"] dd { margin: 0; text-align: right; }
 [data-own="states"] .state-pill { display: inline-flex; margin: var(--s-4) 0 0; padding: var(--s-1) var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-sm); font-size: var(--t-small); }
@@ -322,7 +331,8 @@
 [data-own="states"] .states[data-live] > li { display: contents; }
 [data-own="states"] .states[data-live] .state-text { grid-column: 1; padding: var(--s-4) 0; border-top: 1px solid var(--line); }
 [data-own="states"] .states[data-live] .state-card { grid-column: 2; grid-row: 1 / span 4; align-self: start; }
-[data-own="states"] .states[data-live] h3 button { all: unset; display: flex; gap: var(--s-3); align-items: baseline; min-height: var(--btn-h); cursor: pointer; }
+[data-own="states"] .states[data-live] h3 button { all: unset; display: flex; gap: var(--s-3); align-items: baseline; min-height: var(--btn-h); cursor: pointer; transition: color var(--m-out) var(--ease); }
+[data-own="states"] .states[data-live] h3 button:hover { color: var(--action); }
 [data-own="states"] .states[data-live] h3 button:focus-visible { outline: 2px solid var(--action); outline-offset: 4px; }
 [data-own="states"] .states[data-live] .state-text.is-on .state-name { color: var(--action); }
 @media (max-width: 899px) {
@@ -387,13 +397,13 @@
 <section class="section own" id="rail" data-own="rail" aria-labelledby="rail-title">
   <div class="wrap">
     <h2 id="rail-title">A bookcase, made to fit</h2>
-    <p class="t-lead measure">Elm &amp; Tenon builds to your room. You approve the drawing before we cut the boards.</p>
+    <p class="t-lead measure">Built to your room, drawing first.</p>
     <ol class="steps" data-assumed>
-      <li><span class="stop" aria-hidden="true">1</span><h3>Measure the room</h3><span class="duration">Half a day</span><p>A measured plan, down to the last alcove.</p></li>
-      <li><span class="stop" aria-hidden="true">2</span><h3>Choose the timber</h3><span class="duration">1 week</span><p>Three oiled samples to try in your own light.</p></li>
-      <li><span class="stop" aria-hidden="true">3</span><h3>Set the shelves</h3><span class="duration">1 week</span><p>A full-size shelf layout to check against your books.</p></li>
-      <li><span class="stop" aria-hidden="true">4</span><h3>Build in the workshop</h3><span class="duration">3 weeks</span><p>A dry-fit photo to sign off before finishing.</p></li>
-      <li><span class="stop" aria-hidden="true">5</span><h3>Fit the bookcase</h3><span class="duration">1 day</span><p>Your fitted shelves and a tin of finishing oil.</p></li>
+      <li><span class="stop" aria-hidden="true">1</span><h3>Measure the room</h3><span class="duration">Half a day</span><p>A measured plan.</p></li>
+      <li><span class="stop" aria-hidden="true">2</span><h3>Choose the timber</h3><span class="duration">1 week</span><p>Oiled samples.</p></li>
+      <li><span class="stop" aria-hidden="true">3</span><h3>Set the shelves</h3><span class="duration">1 week</span><p>A shelf layout.</p></li>
+      <li><span class="stop" aria-hidden="true">4</span><h3>Build in the workshop</h3><span class="duration">3 weeks</span><p>A dry-fit photo.</p></li>
+      <li><span class="stop" aria-hidden="true">5</span><h3>Fit the bookcase</h3><span class="duration">1 day</span><p>Shelves and oil.</p></li>
     </ol>
   </div>
 </section>
@@ -401,7 +411,7 @@
 <section class="section own" id="meter" data-own="meter" aria-labelledby="meter-title">
   <div class="wrap">
     <h2 id="meter-title">A plan for your reading room</h2>
-    <p class="t-lead measure">Leafcounter lends digital reading copies to book clubs. Each reader uses one seat.</p>
+    <p class="t-lead measure">Reading copies for book clubs, one seat a reader.</p>
     <div class="seat-meter" data-assumed>
       <div class="measure-head"><label for="meter-seats">How many readers?</label><output for="meter-seats" class="t-stat" aria-live="polite">24 seats</output></div>
       <input id="meter-seats" type="range" disabled min="5" max="100" value="24" aria-describedby="meter-answer">
@@ -485,14 +495,14 @@
 <section class="section own" id="bars" data-own="bars" aria-labelledby="bars-title">
   <div class="wrap">
     <h2 id="bars-title">Packing a box of six</h2>
-    <p class="t-lead measure">Pith & Parcel tested a fold-in divider against six loose sleeves for its small-batch vinegar bottles.</p>
+    <p class="t-lead measure">A fold-in divider against six loose sleeves.</p>
     <figure class="packing" data-assumed>
       <div class="difference"><strong class="t-h1">45 sec</strong><span>less packing time per box</span></div>
       <div class="times">
         <div class="bar-label"><span>Loose sleeves</span><b>90 seconds</b></div><div class="length" aria-hidden="true"><i></i></div>
         <div class="bar-label"><span>Fold-in divider</span><b>45 seconds</b></div><div class="length" aria-hidden="true"><i></i></div>
       </div>
-      <figcaption>Sample trial · Median time for 20 boxes per method, with the same bottles and packer.</figcaption>
+      <figcaption>Median time for 20 boxes each, one packer.</figcaption>
     </figure>
   </div>
 </section>
@@ -500,7 +510,7 @@
 <section class="section own" id="scale" data-own="scale" aria-labelledby="scale-title">
   <div class="wrap">
     <h2 id="scale-title">From ice water to a rolling boil</h2>
-    <p class="t-lead measure">The Thimble Point kitchen probe reads from 0 to 100 °C. These five familiar temperatures put its range in context.</p>
+    <p class="t-lead measure">The probe reads 0 to 100 °C, from ice water to a boil.</p>
     <figure class="thermometer" data-chart data-assumed aria-label="Thermometer range with five temperature references">
       <div class="ruler"><svg viewBox="0 0 100 15" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100"/><path d="M0 0v13"/><path d="M5 0v5"/><path d="M10 0v5"/><path d="M15 0v5"/><path d="M20 0v5"/><path d="M25 0v13"/><path d="M30 0v5"/><path d="M35 0v5"/><path d="M40 0v5"/><path d="M45 0v5"/><path d="M50 0v13"/><path d="M55 0v5"/><path d="M60 0v5"/><path d="M65 0v5"/><path d="M70 0v5"/><path d="M75 0v13"/><path d="M80 0v5"/><path d="M85 0v5"/><path d="M90 0v5"/><path d="M95 0v5"/><path d="M100 0v13"/></svg></div>
       <ol class="points">
@@ -602,7 +612,7 @@
 <section class="section own" id="configurator" data-own="configurator" aria-labelledby="configurator-title">
   <div class="wrap">
     <h2 id="configurator-title">The folded bookend</h2>
-    <p class="t-lead measure">Wickfold bends each bookend from a single sheet of steel. Pick a height, finish and set for your shelf.</p>
+    <p class="t-lead measure">Bent from one sheet of steel. Pick a height, finish and set.</p>
     <div class="builder" data-assumed>
       <figure class="drawing"><svg viewBox="40 16 340 182" role="img" aria-label="A pair of short teal steel bookends">
         <defs><g id="wf-fold">
@@ -626,7 +636,7 @@
 <section class="section own" id="receipt" data-own="receipt" aria-labelledby="receipt-title">
   <div class="wrap">
     <h2 id="receipt-title">A picnic for four</h2>
-    <p class="t-lead measure">Meadow Fold packs one basket for four people to share on the towpath.</p>
+    <p class="t-lead measure">One basket for four, packed for the towpath.</p>
     <div class="picnic" data-assumed>
       <div class="bill"><div class="bill-head"><h3>Towpath basket</h3><span>Serves 4</span></div>
         <dl class="items">
@@ -639,7 +649,7 @@
       </div>
       <div class="included"><h3>In the basket</h3><ul>
         <li>Four enamel plates and forks</li><li>A chilled flask for the cordial</li><li>A linen cloth for the grass</li>
-      </ul><p>Bring the basket, flask and tableware back to the hatch by 17:00.</p></div>
+      </ul><p>Back to the hatch by 17:00.</p></div>
     </div>
   </div>
 </section>
@@ -647,10 +657,10 @@
 <section class="section own" id="states" data-own="states" aria-labelledby="states-title">
   <div class="wrap">
     <h2 id="states-title">One return, from request to refund</h2>
-    <p class="t-lead measure">Quayline carries a web shop's return through four states without an email from you. The same apron, Tuesday to Thursday.</p>
+    <p class="t-lead measure">A return in four states, no email from you.</p>
     <ol class="states" aria-label="Example return RMA-2291 in four states">
       <li>
-        <div class="state-text"><h3><span class="state-n">1</span> <span class="state-name">Requested</span></h3><p>The customer picks the order and a reason on your returns page. Nothing reaches your inbox.</p></div>
+        <div class="state-text"><h3><span class="state-n">1</span> <span class="state-name">Requested</span></h3><p>Picked on your returns page.</p></div>
         <div class="state-card">
           <p class="card-head"><span class="record">RMA-2291</span><span class="when">Tue 09:12</span></p>
           <dl><div><dt>Item</dt><dd>Linen apron, size M</dd></div><div><dt>Order</dt><dd>40817</dd></div><div><dt>Reason</dt><dd>Too long</dd></div><div><dt>Refund due</dt><dd>38.00&nbsp;€</dd></div></dl>
@@ -658,7 +668,7 @@
         </div>
       </li>
       <li>
-        <div class="state-text"><h3><span class="state-n">2</span> <span class="state-name">Label sent</span></h3><p>Two minutes later the label is in the customer's mail, with a drop-off date.</p></div>
+        <div class="state-text"><h3><span class="state-n">2</span> <span class="state-name">Label sent</span></h3><p>Label sent two minutes later.</p></div>
         <div class="state-card">
           <p class="card-head"><span class="record">RMA-2291</span><span class="when">Tue 09:14</span></p>
           <dl><div><dt>Item</dt><dd>Linen apron, size M</dd></div><div><dt>Tracking</dt><dd>QL 5521 0093</dd></div><div><dt>Drop off by</dt><dd>Friday</dd></div><div><dt>Refund due</dt><dd>38.00&nbsp;€</dd></div></dl>
@@ -666,7 +676,7 @@
         </div>
       </li>
       <li>
-        <div class="state-text"><h3><span class="state-n">3</span> <span class="state-name">Checked in</span></h3><p>You scan the parcel, tick its condition and say where it goes back on the shelf.</p></div>
+        <div class="state-text"><h3><span class="state-n">3</span> <span class="state-name">Checked in</span></h3><p>Scanned and checked in.</p></div>
         <div class="state-card">
           <p class="card-head"><span class="record">RMA-2291</span><span class="when">Thu 16:40</span></p>
           <dl><div><dt>Item</dt><dd>Linen apron, size M</dd></div><div><dt>Condition</dt><dd>Unworn, tags on</dd></div><div><dt>Back to</dt><dd>Shelf B-3</dd></div><div><dt>Refund due</dt><dd>38.00&nbsp;€</dd></div></dl>
@@ -674,7 +684,7 @@
         </div>
       </li>
       <li>
-        <div class="state-text"><h3><span class="state-n">4</span> <span class="state-name">Refunded</span></h3><p>One minute later the money goes back the way it came and the apron counts as stock again.</p></div>
+        <div class="state-text"><h3><span class="state-n">4</span> <span class="state-name">Refunded</span></h3><p>Money back, apron back in stock.</p></div>
         <div class="state-card">
           <p class="card-head"><span class="record">RMA-2291</span><span class="when">Thu 16:41</span></p>
           <dl><div><dt>Item</dt><dd>Linen apron, size M</dd></div><div><dt>Paid back</dt><dd>38.00&nbsp;€ to the original payment</dd></div><div><dt>Stock</dt><dd>4 on shelf B-3</dd></div><div><dt>Time open</dt><dd>2 days, 7 hours</dd></div></dl>
@@ -692,10 +702,8 @@
       <article class="letter" aria-label="A letter from the bindery">
         <p class="letter-date"><time datetime="2027-01-12">12 January 2027</time></p>
         <p>Dear customers,</p>
-        <p>most of you send us a book that has been read to pieces: a cookbook with a broken spine, a hymnal with loose pages, a first edition someone dropped in the bath. We have mended about 900 of them since we opened the workshop in 2009.</p>
-        <p>For fifteen years a spine repair cost 45&nbsp;€. The leather and the linen thread we use now cost twice what they did then, and a good repair still takes a full afternoon. From 1 March a spine repair costs 62&nbsp;€; a new cover stays at 90&nbsp;€.</p>
-        <p>What we cannot do faster: a repair still takes three to four weeks, because the glue needs its days in the press. We would rather tell you that now than in March.</p>
-        <p>Every book already on our bench, or booked before the end of February, is mended at the old price. Thank you for trusting us with the ones you cannot replace.</p>
+        <p>Leather and thread cost twice what they did in 2009, so from 1 March a spine repair costs 62&nbsp;€.</p>
+        <p>Anything booked before March keeps the old price.</p>
         <div class="signature">
           <span class="portrait" aria-hidden="true">IH</span>
           <p><strong>Ines Hollin</strong><span>Bookbinder, Hollin Bindery</span></p>
@@ -716,40 +724,37 @@
 <section class="section own" id="margin-track" data-own="margin-track" aria-labelledby="margin-track-title">
   <div class="wrap">
     <h2 id="margin-track-title">The Pellin field recorder in four parts</h2>
-    <p class="t-lead measure">A pocket recorder for interviews and birdsong, in the order you meet it: what you hear, what you hold, how long it runs, what you take home.</p>
+    <p class="t-lead measure">A pocket recorder, in the order you meet it.</p>
     <div class="track">
       <div class="track__line" aria-hidden="true"><span class="track__fill" data-m-progress></span></div>
       <article class="chapter" id="mt-sound" aria-labelledby="mt-sound-h">
         <p class="chapter-stop"><span>1</span> Sound</p>
         <div class="chapter-body">
           <h3 id="mt-sound-h">Two capsules, crossed. <span class="muted">A room sounds like the room.</span></h3>
-          <p>The pair sits at 90 degrees, so a speaker stays in the middle and the street stays at the side.</p>
           <svg viewBox="0 0 240 64" role="img" aria-label="Level meter at minus 18 dB with peaks at minus 6 dB">
             <g class="lv"><rect x="0" y="10" width="150" height="14" rx="2"/><rect x="0" y="36" width="138" height="14" rx="2"/></g>
             <g class="lv-peak"><rect x="196" y="10" width="3" height="14"/><rect x="188" y="36" width="3" height="14"/></g>
             <path class="lv-scale" d="M0 58H240M60 54v8M120 54v8M180 54v8"/>
           </svg>
-          <p class="chapter-fact">−18&nbsp;dB average, −6&nbsp;dB peaks</p>
+          <p class="chapter-fact">−18&nbsp;dB average</p>
         </div>
       </article>
       <article class="chapter" id="mt-body" aria-labelledby="mt-body-h">
         <p class="chapter-stop"><span>2</span> Body</p>
         <div class="chapter-body">
           <h3 id="mt-body-h">One hand, no menu. <span class="muted">Record is the largest key.</span></h3>
-          <p>Four keys and a dial for the level, all reachable with the thumb that holds it.</p>
           <svg viewBox="0 0 240 64" role="img" aria-label="Front of the recorder: one large record key and three small keys">
             <rect class="body-out" x="20" y="4" width="200" height="56" rx="10"/>
             <circle class="body-rec" cx="64" cy="32" r="14"/>
             <g class="body-key"><rect x="104" y="24" width="22" height="16" rx="3"/><rect x="134" y="24" width="22" height="16" rx="3"/><rect x="164" y="24" width="22" height="16" rx="3"/></g>
           </svg>
-          <p class="chapter-fact">118 × 46 × 21&nbsp;mm, 140&nbsp;g</p>
+          <p class="chapter-fact">118 × 46 × 21&nbsp;mm</p>
         </div>
       </article>
       <article class="chapter" id="mt-battery" aria-labelledby="mt-battery-h">
         <p class="chapter-stop"><span>3</span> Battery</p>
         <div class="chapter-body">
           <h3 id="mt-battery-h">A day out, then a night on the cable.</h3>
-          <p>Two AA cells or the USB-C port; it records while it charges.</p>
           <svg viewBox="0 0 240 64" role="img" aria-label="Battery at 70 percent after five hours">
             <rect class="bat-out" x="4" y="14" width="210" height="36" rx="5"/><rect class="bat-cap" x="216" y="24" width="8" height="16" rx="2"/>
             <rect class="bat-fill" x="10" y="20" width="140" height="24" rx="3"/>
@@ -761,7 +766,6 @@
         <p class="chapter-stop"><span>4</span> Files</p>
         <div class="chapter-body">
           <h3 id="mt-files-h">Files named by place and time.</h3>
-          <p>Each take is saved as a WAV file the moment you stop, named so you can find it a year later.</p>
           <ul class="files" aria-label="Example takes">
             <li><span>marsh-0612-0514.wav</span><span>12:40</span></li>
             <li><span>kitchen-0612-1930.wav</span><span>48:02</span></li>

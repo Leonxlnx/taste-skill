@@ -24,8 +24,8 @@
    "h1": {
     "token": "--hb-h1-statement",
     "size": [
-     112,
-     44
+     100,
+     48
     ],
     "leading": 1,
     "lines": [
@@ -34,21 +34,21 @@
     ],
     "maxChars": 36,
     "maxCharsAt": {
-     "large": 36
+     "display": 36
     }
    },
    "grid": {
-    "h1": "centred on the page axis, at most 9.6em wide (1075px at 1440: columns 2-11), text-wrap balance",
+    "h1": "centred on the page axis, at most 9.6em wide (960px at 1440), text-wrap balance",
     "lead": "one line under the h1, 32px down, at most 44em",
     "actions": "one filled button and a text link with an arrow, centred, 32px under the lead",
     "foot": "three facts (16px check in the accent, 14px muted words) centred on the bottom 120px, or 6-12 real customer logos in one colour",
     "below": "everything stays centred; a phone stacks the button over the link and the facts one under another; a tall tablet ends the hero at 56vw + 360px so the next heading rises into view"
    },
    "at1440": {
-    "hero": "855px tall (95% of the screen at most, so the gate's empty-area stays under half). Content edges at x 80 and 1360.",
-    "h1": "112px on 2 lines. Box 1075 x 224px at x 182, y 239.",
-    "lead": "20px on 1 line at y 495.",
-    "button": "107 x 44px at y 557; the facts row on y 735-855."
+    "hero": "792px tall (88% of the screen at most, so the gate's empty-area stays under half). Content edges at x 100 and 1340.",
+    "h1": "100px (the dealt display scale) on 2 lines, at most 9.6em (960px) wide, centred on the page axis.",
+    "lead": "20px on 1 line at y 451.",
+    "button": "107 x 44px at y 513; the facts row on y 672-792."
    },
    "at390": {
     "hero": "844px tall. Content edges at x 24 and 366.",
@@ -77,7 +77,7 @@
     "an eyebrow or badge above the h1"
    ],
    "scales": [
-    "large"
+    "display"
    ],
    "aligns": [
     "centre"
@@ -87,7 +87,7 @@
     "align": "centre",
     "media": "none",
     "bleed": false,
-    "h1": "large",
+    "h1": "display",
     "height": "screen"
    }
   },

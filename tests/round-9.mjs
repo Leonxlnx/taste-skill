@@ -282,7 +282,8 @@ if (want('close-row')) {
   assert.doesNotMatch(sixth, /pricing/, 'no layout pair on the close row');
   assert.deepEqual(fika.p.pairs.sections[5], ['photo-product']);   // a photographic page: the photograph twin, never the drawn bun
   assert.match(fika.out, new RegExp('^  close        ' + esc(fika.p.close) + ': .*section 6 is this close', 'm'));
-  assert.match(fika.out, new RegExp('^  order .*delivery and return terms at the close ' + (fika.p.close === 'close-split' ? 'as its facts' : 'in its \\.terms line') + '$', 'm'));
+  // (the order line now names the one form scene at the close, then "with the supplied delivery and return terms ...")
+  assert.match(fika.out, new RegExp('^  order .*form scene at the close.*with the supplied delivery and return terms ' + (fika.p.close === 'close-split' ? 'as its facts' : 'in its \\.terms line') + '\\.$', 'm'));
   // a photograph the page does not have yet: still a photographic page, so no drawn stand-in, the photograph pair; this
   // seed's deck close has none, so the close row deals it again and says why
   const stand = closeRun('a photograph of the box of buns', ['--has', 'logo', '--action', 'order'], 'stand');

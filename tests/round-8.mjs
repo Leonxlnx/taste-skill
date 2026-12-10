@@ -469,21 +469,22 @@ if (want('gradient-top')) {
     const r = show({ preset, seed: 3, zone: 'top', palette: { bg: '#ffffff', ink: '#111111', accent: '#2457d6' } });
     assert.equal(r.zone, 'top'); assert.ok(r.ratio >= 4.5, preset + ' top zone ratio ' + r.ratio); assert.match(r.css, /background-position: center top/);
   }
-  let seen = 0;
-  // (8 Dec, wire item 8: the picture idea decides the hero, so a show gradient dealt for the hero gives way to it and the
-  // plan says so; the tool's top zone above stays for a gradient a builder sets behind a headline across)
-  for (let i = 0; i < 24 && seen < 2; i++) {
+  let closing = 0;
+  // (8 Dec, wire item 8: the picture idea decides the hero, so a show gradient dealt for the hero gives way to it; the
+  // tool's top zone above stays for a gradient a builder sets behind a headline across. Since fix-19 a software hero
+  // holding its product window sends a gradient dealt for the hero to the closing band before the picture idea is read
+  // (content-deal.mjs heroTaken), so the plan never prints "gave way" here: no hero gradient, some on the close)
+  for (let i = 0; i < 24; i++) {
     const dir = fs.mkdtempSync(path.join(TMP, 'plan-'));
     fs.mkdirSync(path.join(dir, '.taste-skill'));
     const r = node([path.join(SKILL, 'scripts/start.mjs'), 'plan', '--page', 'software', '--has', 'ui', '--seed', 'gt-' + i, '--no-recent', '--no-record'], dir);
     assert.equal(r.status, 0, r.stderr);
     const p = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill/plan.json'), 'utf8'));
     assert.ok(!(p.gradient && p.gradient.slot === 'hero' && !['effect', 'scene'].includes(p.picture?.family)), 'a hero gradient beside the picture idea ' + p.picture?.id);
-    if (!/gradient \S+ dealt for the hero gave way to the picture idea/.test(r.stdout)) continue;
-    seen++;
+    if (p.gradient?.slot === 'close') closing++;
   }
-  assert.ok(seen > 0, 'no hero show gradient gave way in 24 deals');
-  ok('a show gradient behind a headline across takes the top zone (53%) in the tool; in the plan a hero gradient gives way to the picture idea');
+  assert.ok(closing > 0, 'no show gradient reached the closing band in 24 deals');
+  ok('a show gradient behind a headline across takes the top zone (53%) in the tool; in the plan no hero gradient stands beside the picture idea (' + closing + ' of 24 on the closing band)');
 }
 
 // r13 Seamline (fix-23 item E): the contrast check read the close heading while it sat under the fixed nav (the nav's

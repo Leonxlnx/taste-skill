@@ -653,6 +653,9 @@ main .hero[data-work-window] .hero__grid > :is(.hero__art, .hero__media) {
   .hero[data-work-window] .hero__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
   .hero[data-work-window] .hero__text > * { margin: 0; }
   .hero[data-work-window] .hero__grid { gap: var(--s-6); }
+  /* a work window that peeks: 96px of air under the bar (the hero's 122px clearance left a two-line headline of the
+     template's longest length 386px of the window, under the 396 a 900px screen asks: hero-maxchars) */
+  main > .hero.hero--peek[data-work-window] { --hero-clearance: var(--s-9); }
 }
 
 main > .hero[data-work-window]:not(.hero--peek) { height: var(--vh100, 100svh); }
@@ -914,4 +917,10 @@ html:root .hero.hero[data-hero-scale="display"] h1 { font-size: clamp(48px, calc
 .hero[data-hero-align="centre"] .hero__facts--col > div { display: grid; justify-items: center; gap: var(--s-1); }
 /* a type-only hero set large or display, or centred (its foot stacked), takes the whole first screen, so the next
    section's heading never stands cut at the fold under the larger headline */
-main > .hero:is([data-hero-scale="large"], [data-hero-scale="display"], [data-hero-align="centre"]):not(:has(.hero__media, .hero__bg, .hero__art, .hero__window, .hero__stage, .ly-collage, .hero-visual, .frame--hero)) { min-height: var(--vh100, 100svh); }
+main > .hero:is([data-hero-scale="large"], [data-hero-scale="display"], [data-hero-align="centre"]):not(.hero--word:not([data-hero-align="centre"]), :has(.hero__media, .hero__bg, .hero__art, .hero__window, .hero__stage, .ly-collage, .hero-visual, .frame--hero)) { min-height: var(--vh100, 100svh); }
+/* (the word hero, left, keeps its own short height: one 100px line, its lead and facts; a full screen stood half empty, and
+   the template's longest display headline, 20 characters, stays on one line, so the fold never cuts the next heading)
+   the editorial hero holds its words in the middle of that screen (at the display scale its headline takes one line
+   where the old poster size took two, and the words stood at the top of an empty screen) */
+main > .hero.hero--editorial:is([data-hero-scale="large"], [data-hero-scale="display"]) { display: flex; flex-direction: column; }
+main > .hero.hero--editorial:is([data-hero-scale="large"], [data-hero-scale="display"]) > .wrap { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }

@@ -1,7 +1,7 @@
 <section class="section own" id="annotated-source" data-own="annotated-source" aria-labelledby="annotated-source-title" data-assumed>
   <div class="wrap">
     <h2 id="annotated-source-title">How the packing label is counted</h2>
-    <p class="t-lead measure">Elm Parcel packs six items to a box. The label prints the item count, box count and remaining space.</p>
+    <p class="t-lead measure">Six items a box: the label's three counts.</p>
 <div class="annotation"><div class="listing">
       <div class="file-name">label.py</div>
       <div class="source"><div class="numbers" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
@@ -12,12 +12,12 @@
 <span data-line="5">    return count, boxes, spare</span></code></pre>
         <div class="markers" aria-label="Line annotations"><a class="press" id="parcel-marker-A" href="#parcel-note-A" aria-label="Note A for line 2">A</a><a class="press" id="parcel-marker-B" href="#parcel-note-B" aria-label="Note B for line 3">B</a><a class="press" id="parcel-marker-C" href="#parcel-note-C" aria-label="Note C for line 4">C</a></div>
       </div>
-      <div class="invocation"><p>Run with three entries</p><pre tabindex="0" aria-label="Python invocation"><code>count, boxes, spare = label([4, 5, 2])
+      <div class="invocation"><pre tabindex="0" aria-label="Python invocation"><code>count, boxes, spare = label([4, 5, 2])
 print(f"{count} items, {boxes} boxes, {spare} spare place")</code></pre></div>
-      <div class="printed"><span>Printed label</span><strong>11 items, 2 boxes, 1 spare place</strong></div></div>
-      <ol class="notes"><li><h3 id="parcel-note-A" tabindex="-1"><span>A</span> Count the items</h3><p>Line 2 sums the three entries. Four, five and two items give a total of eleven.</p><a href="#parcel-marker-A">Back to line 2</a></li>
-        <li><h3 id="parcel-note-B" tabindex="-1"><span>B</span> Round up the boxes</h3><p>Line 3 adds five before whole-number division by six. Eleven items need two boxes.</p><a href="#parcel-marker-B">Back to line 3</a></li>
-        <li><h3 id="parcel-note-C" tabindex="-1"><span>C</span> Count the spare places</h3><p>Line 4 subtracts eleven items from twelve available places. One place remains.</p><a href="#parcel-marker-C">Back to line 4</a></li></ol>
+      <div class="printed"><span>Printed label</span><strong>11 items, 2 boxes, 1 spare</strong></div></div>
+      <ol class="notes"><li><h3 id="parcel-note-A" tabindex="-1"><span>A</span> Count the items</h3><p>Four, five and two: eleven.</p><a href="#parcel-marker-A">Line 2</a></li>
+        <li><h3 id="parcel-note-B" tabindex="-1"><span>B</span> Round up the boxes</h3><p>Rounded up: two boxes.</p><a href="#parcel-marker-B">Line 3</a></li>
+        <li><h3 id="parcel-note-C" tabindex="-1"><span>C</span> Count the spare places</h3><p>Twelve places, one spare.</p><a href="#parcel-marker-C">Line 4</a></li></ol>
     </div>
   </div>
 </section>

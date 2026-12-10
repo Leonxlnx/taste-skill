@@ -1,18 +1,17 @@
 <section class="section own" id="system-paths" data-own="system-paths" aria-labelledby="system-paths-title" data-assumed>
   <div class="wrap">
     <h2 id="system-paths-title">Where rainfall readings go</h2>
-    <p class="t-lead measure">Ash Basin checks every station reading before adding it to the daily ledger.</p>
+    <p class="t-lead measure">Checked before the ledger.</p>
 <div class="routing"><figure class="network" aria-label="Both sources feed one validator. Its range check determines the destination.">
-      <div class="node input-0" data-station="N"><small>Station N</small><strong>North gauge</strong></div><div class="node input-1" data-station="S"><small>Station S</small><strong>Volunteer sheet</strong></div>
+      <div class="node input-0" data-station="N"><small>Station N</small><strong>North gauge</strong></div><div class="node input-1" data-station="S"><small>Station S</small><strong>Volunteer</strong></div>
       <svg class="edges incoming" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><path data-station="N" d="M0 50H29Q50 50 50 70V80Q50 100 70 100H100"/><path data-station="S" d="M0 150H29Q50 150 50 130V120Q50 100 70 100H100"/></svg><div class="node validator"><strong>Validator</strong><span>0–200 mm inclusive</span></div><svg class="edges outgoing" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><path data-station="N" d="M0 100H29Q50 100 50 80V70Q50 50 70 50H100"/><path data-station="S" d="M0 100H29Q50 100 50 120V130Q50 150 70 150H100"/></svg>
-      <div class="node end-0" data-station="N"><small>Within range</small><strong>Daily ledger</strong></div><div class="node end-1" data-station="S"><small>Outside range</small><strong>Review tray</strong></div>
-      <figcaption>Each input supplies station, time and rainfall in millimetres.</figcaption></figure>
+      <div class="node end-0" data-station="N"><small>Within range</small><strong>Daily ledger</strong></div><div class="node end-1" data-station="S"><small>Outside range</small><strong>Review tray</strong></div></figure>
       <div class="samples"><fieldset hidden><legend>Trace a sample</legend><div><label class="press"><input type="radio" value="N" checked> Station N</label><label class="press"><input type="radio" value="S"> Station S</label></div></fieldset>
         <ol><li data-station="N"><p class="route-head">Station N <time>08:00</time></p><div class="sample-value">12 mm</div><span>Daily ledger</span></li><li data-station="S"><p class="route-head">Station S <time>08:15</time></p><div class="sample-value">230 mm</div><span>Review tray</span></li></ol>
         <p class="spoken" role="status" aria-live="polite"></p></div>
       <div class="mobile-routes"><article data-station="N"><p class="route-head">Station N <time>08:00</time></p>
         <ol><li><strong>North gauge</strong><span>12 mm</span></li><li><strong>Validator</strong><span>Within range · 0–200 mm inclusive</span></li><li><strong>Daily ledger</strong></li></ol></article><article data-station="S"><p class="route-head">Station S <time>08:15</time></p>
-        <ol><li><strong>Volunteer sheet</strong><span>230 mm</span></li><li><strong>Validator</strong><span>Outside range · 0–200 mm inclusive</span></li><li><strong>Review tray</strong></li></ol></article></div>
+        <ol><li><strong>Volunteer</strong><span>230 mm</span></li><li><strong>Validator</strong><span>Outside range · 0–200 mm inclusive</span></li><li><strong>Review tray</strong></li></ol></article></div>
     </div>
   </div>
 </section>

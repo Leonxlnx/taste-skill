@@ -1289,7 +1289,7 @@
           display: block;
         }
         #main #close .reading-column p {
-          margin-block: 12px 20px;
+          margin-block: 12px 32px;   /* the button 32px under the heading block (cramped: 28 at least) */
         }
       }
 
@@ -1489,8 +1489,7 @@
         <div class="wrap">
           <h2 id="run-waterfall-title">See what held up a build</h2>
           <p class="intro">
-            Trestle lays every job against the same clock. In this run, the
-            browser tests finish last.
+            Every job on one clock; the browser tests finish last.
           </p>
           <figure class="run-stage mock">
             <header>
@@ -1545,8 +1544,7 @@
           <div class="reading-column">
             <h2 id="proof-title">Read the run in plain text</h2>
             <p class="intro">
-              The example log from the main branch of Orchard contains all five jobs and timestamps.
-              Each line carries its original job name.
+              The example log from main: five jobs, each line with its job name.
             </p>
             <div class="stage build-view" data-ui>
               
@@ -1716,8 +1714,7 @@
         <div class="wrap">
           <h2 id="runner-plans-title">Choose the size of your runner</h2>
           <p class="intro">
-            Both runners keep logs for 30 days. Compute time is billed by the
-            minute.
+            Billed by the minute, logs kept 30 days.
           </p>
           <div class="pair">
             <article class="line">
@@ -1725,7 +1722,7 @@
               <p class="big">€0.02 <small>/ min</small></p>
               <hr />
               <p>2 cores · 4 GB memory</p>
-              <p>Unit tests and small builds</p>
+              <p>Unit tests, small builds</p>
               <svg
                 viewBox="0 0 290 80"
                 class="runner-chip"
@@ -1779,7 +1776,7 @@
               <p class="big">€0.08 <small>/ min</small></p>
               <hr />
               <p>8 cores · 16 GB memory</p>
-              <p>Browser suites and parallel builds</p>
+              <p>Browser suites, parallel builds</p>
               <svg
                 viewBox="0 0 290 80"
                 class="runner-chip"

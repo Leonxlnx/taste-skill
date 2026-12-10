@@ -6868,7 +6868,7 @@ function lib(itemContext) {
     const links = rest.filter((e) => !buttonLook(e, true));
     const fam = (e) => { let t = e; for (const d of e.querySelectorAll('*')) if (ownText(d)) { t = d; break; } return CS(t).fontFamily.split(',')[0].replace(/["']/g, '').trim(); };
     const toggle = items.some((e) => e.matches('[aria-expanded]') && /menu/i.test((e.getAttribute('aria-label') || '') + ' ' + full(e)));
-    return { id: idOf(root), sel: sel(root), rect: R(q), left: Math.round(bq.left), width: Math.round(bq.width), fill: bf.a >= 0.5 ? hex(bf) : null, links: links.length, toggle,
+    return { id: idOf(root), sel: sel(root), rect: R(q), left: Math.round(bq.left), width: Math.round(bq.width), fill: bf.a >= 0.5 ? hex(bf) : null, follow: !!root.closest('[data-ground-nav]:not([data-ground-nav="off"])'), links: links.length, toggle,
       fonts: [...new Set(rest.map(fam))], sizes: [...new Set(links.map((e) => Math.round(parseFloat(CS(e).fontSize) || 16)))] };
   }
 
@@ -11588,6 +11588,8 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     // nav-family: one type family and size in the nav's links; one form on every screen
     {
       const sig0 = navSigs.find(Boolean);
+      // one line of links: six at most beside the one action (clean-refs 10: 16 calm sites, none over six)
+      if (sig0 && sig0.links > 6 && !sig0.toggle) F.push({ check: 'nav', sev: 'WARN', id: sig0.id, sel: sig0.sel, text: '', stop: sig0.stop, rects: [sig0.rect], msg: `the nav carries ${sig0.links} links; one line of six at most beside the one action`, fix: 'keep six destinations at most in the bar (the chapters or pages a visitor asks for) and one main action; the rest go to the footer' });
       if (sig0 && sig0.fonts.length > 1) F.push({ check: 'nav-family', sev: 'WARN', id: sig0.id, sel: sig0.sel, text: '', stop: sig0.stop, rects: [sig0.rect], msg: `the nav's links and actions use ${sig0.fonts.length} type families (${sig0.fonts.join(', ')})` });
       if (sig0 && sig0.sizes.length > 1 && Math.max(...sig0.sizes) - Math.min(...sig0.sizes) > 1) F.push({ check: 'nav-family', sev: 'WARN', id: sig0.id, sel: sig0.sel, text: '', stop: sig0.stop, rects: [sig0.rect], msg: `the nav's links come in ${sig0.sizes.length} sizes (${sig0.sizes.join(', ')}px)` });
       const seenSigs = navSigs.filter(Boolean);
@@ -11596,7 +11598,9 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
         if (a.sel !== b.sel) ch.push(`${a.sel.split(' > ').pop()} gives way to ${b.sel.split(' > ').pop()}`);
         else {
           if (Math.abs(a.left - b.left) > 40 || Math.abs(a.width - b.width) > 40) ch.push(`its bar moves from ${a.left}-${a.left + a.width}px to ${b.left}-${b.left + b.width}px`);
-          if ((a.fill || '') !== (b.fill || '') && !(a.fill && b.fill && near(a.fill, b.fill))) ch.push(`its fill changes from ${a.fill || 'none'} to ${b.fill || 'none'}`);
+          // (the kit's header is clear over a full-bleed hero and then solid, and takes the ground of the section under it,
+          // system.js headerGround: neither is a change of form; clean-4 kit item 4)
+          if ((a.fill || '') !== (b.fill || '') && !(a.fill && b.fill && near(a.fill, b.fill)) && !(a.follow && b.follow) && a.fill && b.fill) ch.push(`its fill changes from ${a.fill} to ${b.fill}`);
           if (a.toggle !== b.toggle || Math.abs(a.links - b.links) >= 2) ch.push(`its links change from ${a.links}${a.toggle ? ' and a Menu button' : ''} to ${b.links}${b.toggle ? ' and a Menu button' : ''}`);
         }
         if (ch.length) { F.push({ check: 'nav-family', sev: 'WARN', id: b.id, sel: b.sel, text: '', stop: b.stop, rects: [b.rect], msg: `the nav changes form as the page scrolls: ${ch.join('; ')}` }); break; }

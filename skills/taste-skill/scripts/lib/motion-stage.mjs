@@ -10,7 +10,7 @@
     stageLib            runs in the page: window.__stage.find() and window.__stage.jump(y, ms)
     findStages(tab)     -> [{ sel, y0, y1, screens, rect: { x, y, w, h }, area }], the longest hold first
     filmStage(tab, st)  -> { frames: [{ y, png }], share, cells, changed }   share: 0..1 of the viewport
-    holdBeats(tab, st)  -> { beats: [screens into the hold], longest }   a long hold's beats (motion-hold)
+    holdBeats(tab, st)  -> { beats: [screens into the hold], longest }   a held stage's beats (motion-hold)
     decodePng(buf)      -> { w, h, ch, data }
 
   tab is anything with eval(expression, ms) and send(method, params): the gate's tab, or the close look's session.
@@ -21,6 +21,7 @@ import { inflateSync } from 'node:zlib';
 
 export const HOLD_MIN = 0.95;     // screens of scroll a stage is held for, at least (a screen, less one walk step's slack)
 export const CHANGE_MIN = 0.4;    // the share of the viewport that changes inside it, at least
+export const BEAT_MIN = 0.25;     // a beat of a held stage: the share of the viewport that changes since the last beat
 export const FRAMES = 6;          // frames across a hold
 const COLS = 16, ROWS = 10;       // the cells a frame is compared in
 
@@ -151,6 +152,15 @@ async function frame(tab, y, vw, vh, scale) {
   return r && r.data ? Buffer.from(r.data, 'base64') : null;
 }
 
+// the stage a second after a jump, and what still moves there: two frames 260ms apart once a transition has ended
+async function settled(tab, y, at, vw, vh, scale) {
+  await tab.eval(`window.__stage.jump(${y}, 1100)`, 20000);
+  const a = await frame(tab, at, vw, vh, scale); if (!a) return null;
+  await tab.eval(`window.__stage.jump(${y}, 260)`, 20000);
+  const b = await frame(tab, at, vw, vh, scale); const A = decodePng(a);
+  return { img: A, loop: changedCells(A, b ? decodePng(b) : null) };
+}
+
 export async function findStages(tab, { wait = 110, keep = 14 } = {}) {
   await tab.eval('(' + stageLib.toString() + ')()');
   const r = await tab.eval(`window.__stage.find(${wait}, ${keep})`, 300000);
@@ -167,7 +177,13 @@ export async function filmStage(tab, st, { vw, vh, frames = FRAMES, wait = 420, 
     const at = await tab.eval(`window.__stage.jump(${y}, ${wait})`, 20000);
     const png = await frame(tab, at, vw, vh, scale);
     small.push(png ? decodePng(png) : null);
-    if (i === 0) { await tab.eval(`window.__stage.jump(${y}, 260)`, 20000); const again = await frame(tab, at, vw, vh, scale); loop = changedCells(small[0], again ? decodePng(again) : null); }
+    if (i === 0) {
+      await tab.eval(`window.__stage.jump(${y}, 260)`, 20000); const again = await frame(tab, at, vw, vh, scale); loop = changedCells(small[0], again ? decodePng(again) : null);
+      // a transition still running after the jump (the camera easing to its step's view, a state fading in) is no loop:
+      // a second look a second later keeps only the cells that still move, and the settled frame opens the film
+      // (clean-4 item 5, r22 Feld: the spine's timed camera read as a loop, so its change counted 3% of the screen)
+      if (loop.size) { const s = await settled(tab, y, at, vw, vh, scale); if (s) { small[0] = s.img; loop = s.loop; } }
+    }
     if (full) { const r = await call(tab, 'Page.captureScreenshot', { format: 'jpeg', quality: 70, clip: { x: 0, y: at, width: vw, height: vh, scale: full } }); big.push({ y: at, jpeg: r && r.data ? r.data : null }); }
   }
   const inside = new Set();
@@ -181,11 +197,13 @@ export async function filmStage(tab, st, { vw, vh, frames = FRAMES, wait = 420, 
   return { ys, frames: big, cells: COLS * ROWS, changed: changed.size, share: Math.round((changed.size / (COLS * ROWS)) * 100) / 100 };
 }
 
-// the beats of a long hold (9 Dec, gate-36): an experience (a dealt architecture's track, the big piece) may hold 4 to 8
-// screens when something new arrives at least every 1.5 screens. Frames every quarter screen across the hold; a beat is
-// a frame where the stage has changed by the motion-big measure (CHANGE_MIN of the viewport, loops left out) since the
-// last beat. longest: the most screens of scroll with no beat, from the hold's start, between beats or to its end.
-export async function holdBeats(tab, st, { vw, vh, step = 0.25, wait = 300, scale = 0.125 } = {}) {
+// the beats of a held stage (clean-4 item 1): an experience (a dealt architecture's track, the big piece) holds 2 to 4
+// screens with something new about every screen (it was 4 to 8 with a beat every 1.5; r22 Feld's brewhouse held 5
+// screens for two photos). Frames every quarter screen across the hold; a beat is a frame where a quarter of the
+// viewport has changed inside the stage since the last beat (BEAT_MIN, loops left out: the held picture stands in the
+// grid at 6 to 8 of the 12 columns, and a peak lit in place changes less than the motion-big measure). longest: the
+// most screens of scroll with no beat, from the hold's start, between beats or to its end.
+export async function holdBeats(tab, st, { vw, vh, step = 0.25, wait = 300, scale = 0.125, share: need = BEAT_MIN } = {}) {
   const n = Math.max(2, Math.min(48, Math.round((st.y1 - st.y0) / (vh * step)) + 1));
   const ys = Array.from({ length: n }, (_, i) => Math.round(st.y0 + ((st.y1 - st.y0) * i) / (n - 1)));
   const inside = new Set();
@@ -198,9 +216,13 @@ export async function holdBeats(tab, st, { vw, vh, step = 0.25, wait = 300, scal
   for (const [i, y] of ys.entries()) {
     const at = await tab.eval(`window.__stage.jump(${y}, ${wait})`, 20000);
     const png = await frame(tab, at, vw, vh, scale), img = png ? decodePng(png) : null;
-    if (i === 0) { ref = img; await tab.eval(`window.__stage.jump(${y}, 260)`, 20000); const again = await frame(tab, at, vw, vh, scale); loop = changedCells(img, again ? decodePng(again) : null); continue; }
+    if (i === 0) {
+      ref = img; await tab.eval(`window.__stage.jump(${y}, 260)`, 20000); const again = await frame(tab, at, vw, vh, scale); loop = changedCells(img, again ? decodePng(again) : null);
+      if (loop.size) { const s = await settled(tab, y, at, vw, vh, scale); if (s) { ref = s.img; loop = s.loop; } }
+      continue;
+    }
     const share = [...changedCells(ref, img)].filter((c) => inside.has(c) && !loop.has(c)).length / (COLS * ROWS);
-    if (share >= CHANGE_MIN) { longest = Math.max(longest, (y - refY) / vh); beats.push(Math.round(((y - st.y0) / vh) * 100) / 100); ref = img; refY = y; }
+    if (share >= need) { longest = Math.max(longest, (y - refY) / vh); beats.push(Math.round(((y - st.y0) / vh) * 100) / 100); ref = img; refY = y; }
   }
   longest = Math.max(longest, (st.y1 - refY) / vh);
   return { beats, longest: Math.round(longest * 100) / 100, step };

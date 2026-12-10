@@ -60,7 +60,7 @@
 .made-row { display: flex; flex-wrap: wrap; gap: var(--s-5) var(--s-7); align-items: baseline; }
 .made-row .t-stat { font: var(--display-weight) var(--t-stat)/1 var(--font-display); letter-spacing: var(--display-tracking); }
 .tiles3 .tile__media img { object-position: 50% 55%; }
-@media (max-width: 639px) { .tiles3 .tile__media { aspect-ratio: 3 / 2; } }
+@media (max-width: 639px) { .tiles3 .tile__media { aspect-ratio: 3 / 2; } .grid.tiles3 > .tile.span-4 { grid-column: 1 / -1; } }   /* one a row: two-up on the 12px phone gutter read as cramped cards */
 </style>
 </head>
 <body>
@@ -90,7 +90,7 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--triptych" data-enter="still" aria-labelledby="hero-h">
+  <section class="hero hero--triptych" data-enter="still" aria-labelledby="hero-h" data-hero-scale="quiet">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-7">
         <h1 id="hero-h">Menus and posters for restaurants</h1>
@@ -136,9 +136,9 @@
         <a class="link" href="#made">Browse 240 templates</a>
       </div>
       <div class="grid tiles3">
-        <a class="tile span-4" href="#made"><div class="tile__media"><img src="img/photo-c96.jpg" alt="Pour-over coffee being made on a pale table" loading="lazy"></div><div class="tile__head"><h3>Filter menu, Dalston</h3><span class="tile__price">A5</span></div></a>
-        <a class="tile span-4" href="#made"><div class="tile__media"><img src="img/photo-m61757972.jpg" alt="A woven basket of asparagus, avocados and peppers" loading="lazy"></div><div class="tile__head"><h3>Market screen, Utrecht</h3><span class="tile__price">16:9</span></div></a>
-        <a class="tile span-4" href="#made"><div class="tile__media"><img src="img/photo-beans-hand.jpg" alt="A hand reaching for a heap of roasted coffee beans" loading="lazy"></div><div class="tile__head"><h3>Bean table card, Porto</h3><span class="tile__price">A6</span></div></a>
+        <article class="tile span-4"><div class="tile__media"><img src="img/photo-c96.jpg" alt="Pour-over coffee being made on a pale table" loading="lazy"></div><div class="tile__head"><h3>Filter menu, Dalston</h3><span class="tile__price">A5</span></div></article>
+        <article class="tile span-4"><div class="tile__media"><img src="img/photo-m61757972.jpg" alt="A woven basket of asparagus, avocados and peppers" loading="lazy"></div><div class="tile__head"><h3>Market screen, Utrecht</h3><span class="tile__price">16:9</span></div></article>
+        <article class="tile span-4"><div class="tile__media"><img src="img/photo-beans-hand.jpg" alt="A hand reaching for a heap of roasted coffee beans" loading="lazy"></div><div class="tile__head"><h3>Bean table card, Porto</h3><span class="tile__price">A6</span></div></article>
       </div>
     </div>
   </section>

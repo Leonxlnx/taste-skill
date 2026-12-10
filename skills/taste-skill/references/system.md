@@ -43,7 +43,7 @@ These air values are at regular density. The PLAN sets `data-density` on `html`.
 
 ## Type
 
-Use the dealt pairing. **One calm scale, no giant words** (clean-1): the hero headline is the largest line on the page, up to about 7vw (100px at 1440); section and scene headings and statements sit at 3.5 to 5vw (50 to 72px at 1440), two lines at most; quiet and practical sections smaller still. A display word of 9vw or more is no longer asked for: at most one a page, where the story turns on it. The gate WARNs `type-scale` when no line reaches 3.5vw or when two composed scenes or more set a heading over 7vw. At 1440/390 the headline is 84/40px (dealt 72 to 100 at 1440), the section heading 56/32px, the small heading and item title 20/18px at 500, and the lead 20/18px, never the body size. Body text is 16px. Keep supporting paragraphs in secondary ink at 7–10:1 against their ground. Headings, prices and other decision terms take full ink. Every text role needs at least 4.5:1.
+Use the dealt pairing. **One calm scale, no giant words** (clean-1): the hero headline is the largest line on the page, up to about 7vw (100px at 1440); every section heading takes one size (the kit's h2, 56px at 1440, 1.5 to 3.5 times the body), two lines at most, quiet and practical sections too, and at most one statement size above it (3.5 to 5vw, 50 to 72px at 1440) stands on one to three lines of the page (clean-refs 8). A display word of 9vw or more is no longer asked for: at most one a page, where the story turns on it. The gate WARNs `type-scale` when no line reaches 3.5vw or when two composed scenes or more set a heading over 7vw. At 1440/390 the headline is 84/40px (dealt 72 to 100 at 1440), the section heading 56/32px, the small heading and item title 20/18px at 500, and the lead 20/18px, never the body size. Body text is 17px at 1024 and up (16 on a phone), leading 1.55 (calm sites: 16 to 20px, 1.3 to 1.6); under 14px only notes and UI labels. Keep supporting paragraphs in secondary ink at 7–10:1 against their ground. Headings, prices and other decision terms take full ink. Every text role needs at least 4.5:1.
 
 - The hero has one quieter level of small text at most (one supplied offer term by its action, or an optional dated service notice).
 - Highlight by contrast, never by colour: no marker highlights or coloured bars behind words; colour
@@ -93,8 +93,10 @@ The centred proof and close deal uses `.section-head--center` on the heading or 
 ## Nav
 
 - `header.nav`: `position: fixed`, full width, `--nav` tall, opaque ground, no rule under it,
-  `z-index: 10`, the same at every scroll depth: no blur, transparency,
-  shrink, hide, shadow, colour flip or floating pill. Its `.wrap` puts the logo and main action on the page's edges. Sticky content belongs inside its own section (`compose.md`); the one page-level exception is the `chapter-nav` (Story parts).
+  `z-index: 10`, the same form at every scroll depth: no blur, shrink, shadow or floating pill. Its ground is the
+  ground of the section under it (`system.js`), never a strip of another colour over a section; over a full-bleed hero
+  it is clear and steps aside the moment the hero's words reach it (`heroes-a.js`). One line of links, six at most,
+  and one action (clean-refs 10). Its `.wrap` puts the logo and main action on the page's edges. Sticky content belongs inside its own section (`compose.md`); the one page-level exception is the `chapter-nav` (Story parts).
 - The dealt type is a class (`sections.md`): `nav` (nav-mega, nav-cards), `nav nav--centre`,
   `nav nav--split`; `nav--tone` puts the bar on the inverse ground (tech).
 - Use the client's logo, the mark supplied by `brand-mark`, or the dealt `data-mark` and name. Repeat it in the footer.

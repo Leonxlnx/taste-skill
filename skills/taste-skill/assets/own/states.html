@@ -1,10 +1,10 @@
 <section class="section own" id="states" data-own="states" aria-labelledby="states-title">
   <div class="wrap">
     <h2 id="states-title">One return, from request to refund</h2>
-    <p class="t-lead measure">Quayline carries a web shop's return through four states without an email from you. The same apron, Tuesday to Thursday.</p>
+    <p class="t-lead measure">A return in four states, no email from you.</p>
     <ol class="states" aria-label="Example return RMA-2291 in four states">
       <li>
-        <div class="state-text"><h3><span class="state-n">1</span> <span class="state-name">Requested</span></h3><p>The customer picks the order and a reason on your returns page. Nothing reaches your inbox.</p></div>
+        <div class="state-text"><h3><span class="state-n">1</span> <span class="state-name">Requested</span></h3><p>Picked on your returns page.</p></div>
         <div class="state-card">
           <p class="card-head"><span class="record">RMA-2291</span><span class="when">Tue 09:12</span></p>
           <dl><div><dt>Item</dt><dd>Linen apron, size M</dd></div><div><dt>Order</dt><dd>40817</dd></div><div><dt>Reason</dt><dd>Too long</dd></div><div><dt>Refund due</dt><dd>38.00&nbsp;€</dd></div></dl>
@@ -12,7 +12,7 @@
         </div>
       </li>
       <li>
-        <div class="state-text"><h3><span class="state-n">2</span> <span class="state-name">Label sent</span></h3><p>Two minutes later the label is in the customer's mail, with a drop-off date.</p></div>
+        <div class="state-text"><h3><span class="state-n">2</span> <span class="state-name">Label sent</span></h3><p>Label sent two minutes later.</p></div>
         <div class="state-card">
           <p class="card-head"><span class="record">RMA-2291</span><span class="when">Tue 09:14</span></p>
           <dl><div><dt>Item</dt><dd>Linen apron, size M</dd></div><div><dt>Tracking</dt><dd>QL 5521 0093</dd></div><div><dt>Drop off by</dt><dd>Friday</dd></div><div><dt>Refund due</dt><dd>38.00&nbsp;€</dd></div></dl>
@@ -20,7 +20,7 @@
         </div>
       </li>
       <li>
-        <div class="state-text"><h3><span class="state-n">3</span> <span class="state-name">Checked in</span></h3><p>You scan the parcel, tick its condition and say where it goes back on the shelf.</p></div>
+        <div class="state-text"><h3><span class="state-n">3</span> <span class="state-name">Checked in</span></h3><p>Scanned and checked in.</p></div>
         <div class="state-card">
           <p class="card-head"><span class="record">RMA-2291</span><span class="when">Thu 16:40</span></p>
           <dl><div><dt>Item</dt><dd>Linen apron, size M</dd></div><div><dt>Condition</dt><dd>Unworn, tags on</dd></div><div><dt>Back to</dt><dd>Shelf B-3</dd></div><div><dt>Refund due</dt><dd>38.00&nbsp;€</dd></div></dl>
@@ -28,7 +28,7 @@
         </div>
       </li>
       <li>
-        <div class="state-text"><h3><span class="state-n">4</span> <span class="state-name">Refunded</span></h3><p>One minute later the money goes back the way it came and the apron counts as stock again.</p></div>
+        <div class="state-text"><h3><span class="state-n">4</span> <span class="state-name">Refunded</span></h3><p>Money back, apron back in stock.</p></div>
         <div class="state-card">
           <p class="card-head"><span class="record">RMA-2291</span><span class="when">Thu 16:41</span></p>
           <dl><div><dt>Item</dt><dd>Linen apron, size M</dd></div><div><dt>Paid back</dt><dd>38.00&nbsp;€ to the original payment</dd></div><div><dt>Stock</dt><dd>4 on shelf B-3</dd></div><div><dt>Time open</dt><dd>2 days, 7 hours</dd></div></dl>
@@ -51,7 +51,7 @@
 [data-own="states"] .card-head { display: flex; justify-content: space-between; align-items: center; margin: 0; }
 [data-own="states"] .when { color: var(--muted); font-size: var(--t-small); }
 [data-own="states"] dl { margin: var(--s-4) 0 0; }
-[data-own="states"] dl > div { display: flex; justify-content: space-between; gap: var(--s-4); padding-block: var(--s-2); border-top: 1px solid var(--line); }
+[data-own="states"] dl > div { display: flex; justify-content: space-between; gap: var(--s-4); padding-block: var(--s-2); }
 [data-own="states"] dt { color: var(--muted); }
 [data-own="states"] dd { margin: 0; text-align: right; }
 [data-own="states"] .state-pill { display: inline-flex; margin: var(--s-4) 0 0; padding: var(--s-1) var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-sm); font-size: var(--t-small); }
@@ -61,7 +61,8 @@
 [data-own="states"] .states[data-live] > li { display: contents; }
 [data-own="states"] .states[data-live] .state-text { grid-column: 1; padding: var(--s-4) 0; border-top: 1px solid var(--line); }
 [data-own="states"] .states[data-live] .state-card { grid-column: 2; grid-row: 1 / span 4; align-self: start; }
-[data-own="states"] .states[data-live] h3 button { all: unset; display: flex; gap: var(--s-3); align-items: baseline; min-height: var(--btn-h); cursor: pointer; }
+[data-own="states"] .states[data-live] h3 button { all: unset; display: flex; gap: var(--s-3); align-items: baseline; min-height: var(--btn-h); cursor: pointer; transition: color var(--m-out) var(--ease); }
+[data-own="states"] .states[data-live] h3 button:hover { color: var(--action); }
 [data-own="states"] .states[data-live] h3 button:focus-visible { outline: 2px solid var(--action); outline-offset: 4px; }
 [data-own="states"] .states[data-live] .state-text.is-on .state-name { color: var(--action); }
 @media (max-width: 899px) {

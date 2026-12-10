@@ -42,16 +42,13 @@
   }
   html[data-theme="dark"] .card { --card: #121214; }
 
-  /* the lit ground of a panel, drawn in CSS for this demo (pages use assets/effects): two soft lights
-     and a fine grain */
+  /* the lit ground of a panel, drawn in CSS for this demo (pages use assets/effects): one even light across it and a
+     fine grain (the soft radial lights behind the product views read as a glow: mockup-glow; flat, the panel read as no
+     visual at all: no-visual) */
   .gr { background-color: var(--ground-bg);
-        background-image:
-          radial-gradient(70% 90% at 18% 8%, color-mix(in oklab, var(--ground-surface) 85%, #fff), transparent 62%),
-          radial-gradient(60% 70% at 92% 100%, color-mix(in oklab, var(--ground-accent) 55%, var(--ground-bg)), transparent 70%),
-          radial-gradient(50% 60% at 60% 40%, color-mix(in oklab, var(--ground-bg) 70%, #fff), transparent 70%); }
-  .gr--b { background-image:
-          radial-gradient(80% 80% at 85% 0%, color-mix(in oklab, var(--ground-surface) 85%, #fff), transparent 60%),
-          radial-gradient(70% 80% at 0% 100%, color-mix(in oklab, var(--ground-accent) 50%, var(--ground-bg)), transparent 72%); }
+        background-image: linear-gradient(160deg, color-mix(in oklab, var(--ground-surface) 70%, var(--ground-bg)), var(--ground-bg) 75%); }
+  @media (max-width: 639px) { #stories .grid > .tile.span-4 { grid-column: 1 / -1; } }   /* one a row: two-up on the 12px phone gutter read as cramped cards */
+  #views .stack-5 > .tabs { margin-top: calc(var(--s-5) + var(--s-4)); }   /* the tabs 40px under the heading block (cramped) */
   .gr::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .22; mix-blend-mode: overlay;
                background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   html[data-theme="dark"] .gr::after { opacity: .3; }
@@ -235,7 +232,7 @@
   <section class="hero hero--centred hero--peek" data-enter="still" id="hero">
     <div class="wrap">
       <div class="hero-text"><div class="hero__c">
-        <h1>Plan and ship product work in one place</h1>
+        <h1>Plan and ship work in one place</h1>
         <p class="hero__lead">Issues, cycles and a roadmap for software teams of five to fifty. Free for three people.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#try">Start free</a>
@@ -265,12 +262,12 @@
   <section class="section" id="product">
     <div class="wrap">
       <div class="section-head">
-        <h2>Everything a sprint needs. <span class="muted">Assign, track and close work without a status meeting.</span></h2>
+        <h2>Everything a sprint needs. <span class="muted">No status meeting.</span></h2>
       </div>
       <div class="grid">
         <article class="card card--row span-6">
           <h3>Assign in one click</h3>
-          <p>Pick an owner from the issue itself. They get a note in Slack with a link back.</p>
+          <p>Pick an owner on the issue; they get a Slack note.</p>
           <div class="panel gr" data-m-loop style="--m-still: 0.9">
             <div class="stage stage--fade-b">
               <div class="mini l-assign" style="left:32px; top:40px; width:min(360px, calc(100% - 64px))" aria-hidden="true">
@@ -285,7 +282,7 @@
         </article>
         <article class="card card--row span-6">
           <h3>See what is late</h3>
-          <p>Issues past their date turn orange and the owner hears about it, not the whole team.</p>
+          <p>Late issues turn orange, and only the owner hears.</p>
           <div class="panel gr gr--b" data-m-loop>
             <div class="stage stage--fade-b">
               <div class="mini l-late" style="left:32px; top:40px; width:min(380px, calc(100% - 64px))" aria-hidden="true">
@@ -300,7 +297,7 @@
         </article>
         <article class="card card--row span-6">
           <h3>Cycles that close themselves</h3>
-          <p>Unfinished work moves to the next cycle on Friday night, with a short summary.</p>
+          <p>Unfinished work moves on Friday night, with a summary.</p>
           <div class="panel gr gr--b" data-m-loop>
             <div class="stage stage--fade-b">
               <div class="mini l-cycle" style="left:32px; top:88px; width:min(340px, calc(100% - 64px)); padding:14px" aria-hidden="true">
@@ -317,7 +314,7 @@
         </article>
         <article class="card card--row span-6">
           <h3>You choose what it may do</h3>
-          <p>Automations run only where you switch them on, team by team.</p>
+          <p>Automations run only where you switch them on.</p>
           <div class="panel gr">
             <div class="stage">
               <div class="at-right" style="--ax:32px; --ay:32px" data-ui-loop>
@@ -347,7 +344,7 @@
     <div class="wrap">
       <div class="grid grid--middle">
         <div class="span-5 stack-5">
-          <h2>One project, four ways to look at it</h2>
+          <h2>Four ways to see one project</h2>
           <p class="t-lead">Switch between a board, a list, a timeline and your own inbox. Filters stay where you left them.</p>
           <div class="tabs" role="tablist" aria-label="Views">
             <button class="tab" role="tab" aria-selected="true" aria-controls="v-board" id="t-board">Board</button>
@@ -445,7 +442,7 @@
       <div>
         <div class="section-head">
           <h2>Start with your team</h2>
-          <p class="t-lead">Free for three people. Bring your issues from GitHub or Jira in a few minutes, as our <a href="#faq">import guide</a> shows.</p>
+          <p class="t-lead">Free for three people. Bring your issues from GitHub or Jira in minutes, as the <a href="#faq">import guide</a> shows.</p>
         </div>
         <form class="form" action="mailto:workspace@stackline.example" method="post" enctype="text/plain">
           <label class="field">Work email <input type="email" placeholder="you@company.com" autocomplete="email" name="email" required></label>

@@ -46,7 +46,7 @@ holds 1 to 3 (`motion.md`, How long a stage holds). The held picture stands in t
 edge for the whole hold: a picture wider than 55% of the screen holds 1.5 screens at most (the zoom's opening,
 one photograph a screen behind the backdrop's statements). The deal follows: `pinned-chapter`, whose picture
 holds the whole width, is out of the pool (`"pool": false` in the index; `held-column` holds the same states or
-items in a column), and `day-journey` keeps the hour's picture at 55% of the width, `data-bleed` too.
+items in a column), and `day-journey` keeps the hour's picture in the grid (columns 6 to 12, about 55% of the width), never out to the edge.
 
 ## The ten
 

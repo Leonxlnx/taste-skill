@@ -25,10 +25,10 @@
 }
 .hero--statement .pill { margin-bottom: var(--s-6); }
 @media (min-width: 1024px) and (max-width: 1199px) { #funds.section { padding-top: var(--s-7); } }
-/* the larger section air (128) would leave the next heading on the fold: the hero reaches to 120px above it */
+/* the larger section air (144) would leave the next heading on the fold: the hero reaches to 120px above it */
 @media (min-width: 1200px) { main > .hero--statement { min-height: calc(var(--vh100, 100svh) - 120px); } }
 .funds { position: relative; overflow: hidden; border-radius: var(--r-lg); height: min(512px, var(--ly-fit)); display: grid; place-items: center;
-  background: radial-gradient(70% 70% at 30% 20%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%), var(--ground-bg); }
+  background: var(--ground-bg); }
 .funds .d-card { width: min(420px, calc(100% - 48px)); padding: 20px 22px; }
 .fund { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-top: 1px solid rgb(0 0 0 / .07); font-size: 13.5px; }
 .fund:first-of-type { border-top: 0; }
@@ -69,7 +69,7 @@
     <div class="wrap"><div class="hero-text hero__in">
       <div>
         <h1 id="hero-h">Accounting for charities</h1>
-        <p class="hero__lead">Fundbook tracks each restricted fund on its own, matches bank lines to grants and prints the year-end accounts your trustees sign. From £39 a month.</p>
+        <p class="hero__lead">Bank lines matched to grants and year-end accounts your trustees can sign. From £39 a month.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#funds">Try it free for 60 days</a><a class="btn btn--secondary" href="#funds">See a sample report</a></div>
       </div>
     </div></div>
@@ -81,7 +81,7 @@
         <div class="section-head">
           <h2 id="funds-h">One page per fund.</h2>
           <p class="lead">What came in, what was spent and what is left, by grant.</p>
-          <p>Restricted money stays restricted: Fundbook keeps each grant's spending apart from the day it lands to the day you report it.</p>
+          <p>Restricted money stays restricted: each grant's spending kept apart from the day it lands to the report.</p>
         </div>
         <ul class="checks">
           <li>Bank lines matched to the right grant as they arrive</li>

@@ -68,6 +68,20 @@ export function measureFinish() {
       if (visibleHeight >= 40) occupied[screen] = true;
     }
   }
+  // a ground in the brand colour (a .ground-brand or .ground-accent block, a section on the accent) is the page's one
+  // other ground, dealt by the plan's colour idea, not the accent spread over the page (clean-4 item 2; r22 Feld: the
+  // accent-wide WARN on its three brand screens)
+  {
+    const v = getComputedStyle(document.documentElement).getPropertyValue('--p-accent').trim();
+    const a = v && CSS.supports('color', v) ? rgba(v) : null;
+    for (const el of document.querySelectorAll('.ground-brand, .ground-accent, main > *, main > [data-ar-track] > *, footer')) {
+      const c = rgba(getComputedStyle(el).backgroundColor);
+      const brand = el.matches('.ground-brand, .ground-accent') || (a && c[3] > 200 && Math.abs(c[0] - a[0]) + Math.abs(c[1] - a[1]) + Math.abs(c[2] - a[2]) <= 24);
+      if (!brand) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width && r.height) actionRects.push({left:r.left, right:r.right, top:r.top+scrollY, bottom:r.bottom+scrollY});
+    }
+  }
   const h1 = [...document.querySelectorAll('h1,[role="heading"][aria-level="1"]')].find(painted);
   let lines = 0, fraction = 1;
   if (h1) {

@@ -646,6 +646,10 @@ window.lyCheck = function lyCheck(opts = {}) {
     const r = e.getBoundingClientRect(), ta = getComputedStyle(e).textAlign;
     if (ta === 'center' || centred(r) && Math.abs(r.left - L) > tol) continue;
     if (e.closest('.hero__media, .hero__over') || inBox(e)) continue;   // words inside a picture (the film's frame) or a solid box are not a page line
+    // the dealt hero's own foot (bleed-foot-left: the lead and button on columns 9 to 12, on the claim's last baseline) is
+    // the template's composition, not a page line (clean-4 item 5, r22 Osteria: the dealt hero beside a dealt kit
+    // section FAILed lines)
+    if (e.closest('main > .hero .hero__foot')) continue;
     if (!lefts.some(x => Math.abs(x - r.left) <= 4)) lefts.push(r.left);
   }
   const extra = lefts.filter(x => Math.abs(x - L) > 4);

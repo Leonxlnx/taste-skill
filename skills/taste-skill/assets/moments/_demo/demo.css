@@ -74,3 +74,7 @@ main > .section--hero > .container.demo-split { align-content: center; }
 
 /* The example footer has one utility row below the call. */
 footer.closing:has(.closing__links > .footer__legal:only-child) > .wrap { row-gap: var(--s-5); }
+
+/* the closing line's glyphs reach a few px under its line box (a display face at a tight leading): the band keeps them inside its
+   content box, so the close is padded 144 under its words, not 140 (section-height T-fit read 4px past it) */
+.section.closing .closing__cta { padding-bottom: var(--s-2); }

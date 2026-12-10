@@ -201,3 +201,5 @@ main:has(.mast) {
   }
 }
 
+/* a phone: the proof sits 24px under the words, so a headline of the longest length keeps the hero one screen (844) */
+@media (max-width: 639px) { #workflow .hero__media { margin-top: var(--s-5); } }

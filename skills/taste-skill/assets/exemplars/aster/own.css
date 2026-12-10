@@ -73,7 +73,7 @@ h1 { font-size: clamp(64px, 10.4vw, 176px); line-height: .9; letter-spacing: -.0
 .cap--pour { align-items: end; }
 .cap--pour .cap__text { max-width: none; padding-bottom: clamp(36px, 7svh, 80px); }
 
-html.spine-on .spine { height: 600svh; }
+html.spine-on .spine { height: 500svh; }   /* a hold of 4 screens at most (references/motion.md, How long a stage holds) */
 html.spine-on .spine > .spine__stage.three-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: color-mix(in oklab, var(--night), var(--night-2) calc(var(--pour, 0) * 100%)); }
 html.spine-on .spine__canvas { display: block; position: absolute; inset: 0; z-index: 0; }
 html.spine-on .cap { position: absolute; inset: 0; min-height: 0; z-index: 1; opacity: 0; pointer-events: none; will-change: opacity, transform; }

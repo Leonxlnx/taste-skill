@@ -485,7 +485,8 @@ function pick() {
   const leadOK = (p) => draftLead && !p.moodOnly && !p.soft && (p.subject !== 'room' || roomOK(p, trade, draftPath)) && (p.lead || (LAND.has(p.subject) && named(p) >= 1)) && p.quality >= LEAD_MIN && T.lead.includes(p.subject) && p.orientation === 'landscape' && (!LAND.has(p.subject) || landOK(p));
   const notes = [];
   // eligible: rated 7 or more, no whole figure, not the trade's stock shot, of a subject the trade deals, whatever the place
-  const eligible = (p) => p.trades.includes(trade) && !p.cliche && !p.weak && p.quality >= 7 && p.people !== 'figure'
+  // (a frame marked soft, out of focus at full size, is never dealt: clean-4 item 4, r22 Osteria's long table)
+  const eligible = (p) => p.trades.includes(trade) && !p.cliche && !p.weak && !p.soft && p.quality >= 7 && p.people !== 'figure'
     && (!T.only || T.only.includes(p.subject) || (p.craft && craftNames.includes(p.craft))) && (mono || !p.mono) && !(T.day && p.night)
     && !(p.warm && north) && (shop || !p.shows) && !(p.moodOnly && SLOTTED.has(trade))
     && !(p.house && trade === 'hotel') && (p.files || p.url) && (!commonsOnly || p.source === 'commons')
