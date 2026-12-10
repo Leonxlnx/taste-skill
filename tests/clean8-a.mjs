@@ -25,6 +25,11 @@
 //           tokens agree with the manifests), the plan's hero size line for live-demo says 44px, the demos set the
 //           headline at that size on two lines at most; hero-match FAILs a headline under 36px at 1440 (a composed hero
 //           too, a drawn one not)
+//   item 5  no card in the close, and the page ends once: the close deck of a calm page holds no card close (the creed
+//           card, the quote-card stack and the letter card are held, the drifting-photos card and the game dialog dealt
+//           on a loud page only); the 30 calm plans deal none; r24 Nordlicht's section plan (the order form, then a close
+//           row) ends on #order with no close part and the close row folded into it, while Tracewell's (pricing, then
+//           the close) keeps its close and Feld's (the form is the last row) is the form close as before
 //   TASTE_SKILL_TMP=<dir> node tests/clean8-a.mjs [--only 1,2,3,4,5]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -407,6 +412,41 @@ try {
     }
     await tab.close();
     ok('item 4: the plan says "about 44px at 1440" for live-demo; hero-match FAILs r24 Tracewell\'s 26px headline (composed), passes a drawn one; the demos at 1440: ' + got.join(', '));
+  }
+
+  // ---------------------------------------------------------------- item 5: no card in the close, the page ends once
+  if (want(5)) {
+    const { partsDeck } = await imp('scripts/lib/parts.mjs');
+    const deck = partsDeck(skill), CARDS = ['close-creed-card', 'close-text-left-quote-stack-right', 'sec-close-cta-two-paths-with-letter-card', 'sec-close-cta-drifting-photos-card', 'sec-close-cta-game-dialog-window'];
+    for (const temper of ['quiet', 'lively']) {
+      const calm = deck.filter((e) => e.part === 'close' && (!e.tempers || e.tempers.includes(temper))).map((e) => e.id);
+      for (const id of CARDS) assert.ok(!calm.includes(id), temper + ': the close deck deals ' + id);
+    }
+    const loud = deck.filter((e) => e.part === 'close' && (!e.tempers || e.tempers.includes('loud'))).map((e) => e.id);
+    assert.ok(loud.includes('sec-close-cta-drifting-photos-card') && !loud.includes('close-creed-card'), 'a loud page keeps the drifting-photos card, never the creed card');
+    for (const id of ['close-creed-card', 'close-text-left-quote-stack-right', 'sec-close-cta-two-paths-with-letter-card']) assert.ok((deck.skipped.held || []).includes(id), id + ' is held');
+    const closes = {};
+    for (const { k, i, p } of calmPlans()) { assert.ok(!CARDS.includes(p.close), k + ' ' + i + ': a card close ' + p.close); closes[p.close || 'none'] = (closes[p.close || 'none'] || 0) + 1; }
+    ok('item 5: the calm close deck holds no card (held: creed card, quote stack, letter card; loud only: drifting photos card, game dialog); 30 calm plans close on ' + Object.entries(closes).map(([c, n]) => c + ' ' + n).join(', '));
+    // the r24 Nordlicht section plan: the order form, then a close row
+    const NROWS = ['#top | beat promise | what is this and what does it cost | the lamp lit, the two-part promise, the price and the order button | thread: the lamp, lit, in raw aluminium | ground page | family hero | width wide | shows the lamp drawn whole and lit | client brief',
+      '#block | beat first-half | what is it made of and how does it look | the lamp turned to its three finishes, raw, black and brass, one frame the choice changes | thread: the same lamp in the chosen finish | ground page | family annotated-plate | width content | shows the lamp in each finish | client brief',
+      '#light | beat hinge | what is its light like | the lamp on a desk dimming from full reading light to a low glow over an evening, with a dial | thread: the lamp\'s light from full to low | ground dark | family object-in-use | width wide | shows the lamp lighting a book as it dims | client brief',
+      '#hours | beat second-half | how long does it last | 50,000 hours drawn as 45 years of evenings with the five-year warranty marked on it | thread: the lamp\'s light across 45 years | ground page | family specifications | width content | shows a scale of 45 years with the warranty\'s five | client brief',
+      '#order | beat meeting | how do I get one | the price, the finish choice carried over, delivery and warranty terms, the order form | thread: the lamp in the finish picked | ground page | family price-and-delivery | width content | shows the chosen finish beside the form | client brief',
+      '#close | beat close | what do I do now | the promise back with three days and 50,000 hours, the order button | thread: the lamp, dimmed low | ground page | family closing-action | width reading | shows nothing | client brief'];
+    const nord = 'Website for Nordlicht, a small Hamburg company that makes one product: a reading lamp machined from a single block of aluminium, with a warm dimmable LED that lasts 50,000 hours. 290 euros, in three finishes (raw, black, brass); ships within three days across the EU, five-year warranty. Readers should see the lamp, understand its light, and order one.';
+    const nl = plan('r24-nordlicht', ['--action', 'order', '--brief', nord, '--carry', 'words,figures', '--has', 'form', '--page', 'product', '--trade', 'reading lamp', '--seed', '52c213a0e0a5c0e9'], { rows: NROWS.join('\n') + '\n' });
+    assert.equal(nl.p.close, null, 'r24 Nordlicht: no close part after the form (' + nl.p.close + ')');
+    assert.deepEqual(nl.p.foldedClose, { close: '#close', form: '#order' });
+    assert.equal(nl.p.scenes[nl.p.scenes.length - 1].id, '#order', 'the page ends on the form');
+    assert.match(line(nl.out, 'close'), /a form at the close is the end, nothing with words after it but the footer/);
+    const tw = r24('tracewell');
+    assert.ok(!tw.p.foldedClose && tw.p.close && tw.p.scenes.some((s) => s.id === '#close'), 'r24 Tracewell keeps its close row (pricing is no form): ' + tw.p.close);
+    assert.ok(!CARDS.includes(tw.p.close), 'r24 Tracewell: ' + tw.p.close);
+    const fe = r24('feld');
+    assert.ok(!fe.p.foldedClose && fe.p.close === null && fe.p.scenes[fe.p.scenes.length - 1].id === '#contact', 'r24 Feld: the form is the close, as before');
+    ok('item 5: r24 Nordlicht ends on #order (the #close row folded into it, no creed card after the form); Tracewell keeps its close (' + tw.p.close + ', was the letter card), Feld its form close');
   }
 } catch (e) { failed = e; }
 finally {

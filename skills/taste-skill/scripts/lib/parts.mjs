@@ -3,7 +3,9 @@
 // ({ "parts": [ ... ] }, the fragments in name order; an id already read wins), then the kit's finished close-cta
 // sections (lib/kit-manifest.mjs, manifest form close-cta) as closes. start.mjs plan deals one of each that fits the
 // page, evenly (each entry's weight, 1 unless it says), away from this folder's last ones; the gate reads the built one
-// back (frameMatches, consistency.mjs). A new part joins by its demo file and its entry, nothing else.
+// back (frameMatches, consistency.mjs). A new part joins by its demo file and its entry, nothing else. A kit close-cta
+// section's entry may carry closeHeld (a reason it is never dealt as a close) and closeTempers (the tempers it is dealt
+// to), as a part's held and tempers (clean-8a item 5: the close is no card).
 import fs from 'node:fs';
 import path from 'node:path';
 import { kitManifest, SKILL_DIR } from './kit-manifest.mjs';
@@ -36,7 +38,8 @@ export function partsDeck(skill = SKILL_DIR) {
   for (const f of partsFiles(skill)) { const j = readJson(f); for (const e of Array.isArray(j) ? j : Array.isArray(j?.parts) ? j.parts : []) add(e, path.basename(f)); }
   for (const m of kitManifest(skill)) if (m.form === 'close-cta' && !m.id.startsWith('hero-')) {
     const photos = Number(m.needs?.photos) || 0;
-    add({ id: m.id, part: 'close', file: m.file || 'assets/sections/' + m.id + '.html', kinds: m.kinds, needs: photos ? { pictures: photos } : {}, motion: m.motion || [], summary: m.summary || '', match: '[data-pattern="' + m.id + '"]', kit: true }, 'sections manifest');
+    add({ id: m.id, part: 'close', file: m.file || 'assets/sections/' + m.id + '.html', kinds: m.kinds, needs: photos ? { pictures: photos } : {}, motion: m.motion || [], summary: m.summary || '', match: '[data-pattern="' + m.id + '"]', kit: true,
+      ...(typeof m.closeHeld === 'string' && m.closeHeld ? { held: m.closeHeld } : {}), ...(Array.isArray(m.closeTempers) ? { tempers: m.closeTempers } : {}) }, 'sections manifest');
   }
   return Object.assign(out, { skipped });
 }

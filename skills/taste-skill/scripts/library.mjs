@@ -315,7 +315,7 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
       const before = pool.length;
       // a kit section that holds its stage (manifest big) is the page's peak: never the first row after the hero of a
       // longer page (bigPlace below), never beside a scene or a second one
-      const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id) && subjectOk(m.id, about) && plansOk(m, f, plans) && itemsOk(m, items) && (!pinnedSteps(m, f) || stepsRow(row, content)) && !(m.big && (scene || ri === 0 && rows.length >= 3 || sections.some(s => kits.find(k => k.id === s.id)?.big))) && !(kitPinsAll(m) && besidePin(row.id)));
+      const fit = kits.filter(m => !m.id.startsWith('hero-') && !m.closeHeld && (!Array.isArray(m.closeTempers) || m.closeTempers.includes(temper)) && kitForm(m) === f && !taken.has(m.id) && subjectOk(m.id, about) && plansOk(m, f, plans) && itemsOk(m, items) && (!pinnedSteps(m, f) || stepsRow(row, content)) && !(m.big && (scene || ri === 0 && rows.length >= 3 || sections.some(s => kits.find(k => k.id === s.id)?.big))) && !(kitPinsAll(m) && besidePin(row.id)));
       for (const m of fit) pool.push([{ m, f }, away(m.id, found ? 0.5 : 1)]);
       // (a library pattern that is a kit section which holds its stage comes only as that kit section, with its rules)
       for (const p of L.patterns.sections) {

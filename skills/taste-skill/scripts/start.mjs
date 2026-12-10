@@ -1218,8 +1218,16 @@ if (cmd === 'deal') {
   const defaultSections = path.join(dir,'sections.txt');
   const sectionPlan = opt('section-plan', fs.existsSync(defaultSections) ? defaultSections : undefined);
   if (sectionPlan !== undefined && typeof sectionPlan !== 'string') throw new Error('--section-plan needs a text file with one line per section');
-  const rows = sectionPlan === undefined ? [] : fs.readFileSync(sectionPlan,'utf8').trim().split(/\r?\n/).filter(row => row.trim());
-  if (!opt('sections')) sections = sectionPlan === undefined ? dealRhythm(page, [], [], { rand: rng(seed + ':rhythm') }).sequence.length : rows.length;
+  const planRows = sectionPlan === undefined ? [] : fs.readFileSync(sectionPlan,'utf8').trim().split(/\r?\n/).filter(row => row.trim());
+  // a form at the close is the end (clean-8a item 5; r24 Nordlicht: the order form #order, then a #close row dealt the
+  // creed card, "the page ends twice"): a section plan whose last row is a close and whose row before it holds the
+  // page's form ends on that form; the close row folds into it (its line goes into the form's heading or lead), so
+  // nothing with words stands after the form but the footer
+  const FORM_ROW = /\b(?:order|booking|enquiry|inquiry|contact|reservation|request|sign-?up)?\s*form\b/i, CLOSE_ROW = /\|\s*(?:beat\s+close|family\s+closing-action)\s*(?:\||$)/i;
+  const foldedClose = planRows.length >= 4 && CLOSE_ROW.test(planRows[planRows.length - 1]) && !FORM_ROW.test(planRows[planRows.length - 1].replace(/\|\s*thread:[^|]*/i, ''))
+    && FORM_ROW.test(planRows[planRows.length - 2].replace(/\|\s*thread:[^|]*/i, '')) ? { close: rowName(planRows[planRows.length - 1].split('|')[0].trim()), form: rowName(planRows[planRows.length - 2].split('|')[0].trim()) } : null;
+  const rows = foldedClose ? planRows.slice(0, -1) : planRows;
+  if (!opt('sections') || foldedClose) sections = sectionPlan === undefined ? dealRhythm(page, [], [], { rand: rng(seed + ':rhythm') }).sequence.length : rows.length;
   const story = (keep && !newStory && lib('stories.json').find(s => s.id === keep.story)) || dealStory(frameHistory, { carry: [...carry], action, assets: [...assets], rand: rng(seed + ':story'), forced: forcedStory || notesShape, mappedCount: rows.length });
   const minimum = story.beats.filter(b => b.required).length;
   if (sections < minimum) {
@@ -1310,7 +1318,7 @@ if (cmd === 'deal') {
     ...(action ? ['--action', action] : []), ...(bookingSubject ? ['--booking', bookingSubject] : []),
     // the page's one form: a last section of its own takes it, never also a form hero (r13 Kessler); a close-form dealt
     // after a form hero gives way below
-    ...(!keep && opt('last-section') === 'form' ? ['--last-section', 'form'] : []), ...(opt('no-record') && !keep ? ['--no-record'] : []),
+    ...(!keep && (opt('last-section') === 'form' || foldedClose) ? ['--last-section', 'form'] : []), ...(opt('no-record') && !keep ? ['--no-record'] : []),
     '--seed', String(seed), ...(clientName ? ['--name-chars', String([...clientName].length)] : []),
   ];
   const dealPath = path.join(skill, 'assets/layout/deal.mjs');
@@ -1356,7 +1364,7 @@ if (cmd === 'deal') {
   }
   const variant = keep ? keep.heroVariant || null : dealtHero.variant;
   let peek = keep ? !!keep.heroPeek : dealtHero.peek;
-  const ownFormClose = opt('last-section') === 'form';
+  const ownFormClose = opt('last-section') === 'form' || !!foldedClose;
   // a section plan maps its last row to the close (its subject, its recipe): the big moment is then never a closing
   // scene, which would take that close's place (every page is dealt a scene now, so this met every mapped page)
   const reserveClose = ownFormClose || layout.close === 'close-form' || rows.length > 0;
@@ -2022,7 +2030,7 @@ if (cmd === 'deal') {
   // at 12 to 22vw; plan.json keeps the key with no moments (scene-deal.mjs typeEvents stays for a later opt-in)
   const typeEv = { statement: [3.5, 5], hero: 7, moments: [] };
   const plan = {
-    architecture: architecture.pick.id, opening,
+    architecture: architecture.pick.id, opening, ...(foldedClose ? { foldedClose } : {}),
     ...(photoGrade ? { grade: photoGrade } : {}), typeEvents: typeEv,
     scenes, moment: big,
     picture: { id: pictureDeal.pick.id, family: pictureDeal.pick.family, returns: pictureDeal.returns }, words: wordsDeal, scale: scaleDeal.id, wordmark: { face: wordmarkDeal.face, big: wordmarkDeal.big },
@@ -2187,7 +2195,7 @@ if (cmd === 'deal') {
   // "show an install command only when supplied"; the builder assumed a docker line)
   const installNamed = /\b(?:one|a single|1)[- ](?:line|liner|command)\b[^.]{0,40}\b(?:install|set ?up|start|run)|\b(?:install\w*|set ?up|starts?|runs?)\b[^.]{0,40}\b(?:one|a single|1)[- ](?:line|liner|command)\b/i.test(briefWords) && !briefCommand(briefWords);
   if (installNamed) line('install', 'the brief names an install in one line and does not write the line: show one placeholder command in the copyable box, marked data-assumed on its element (the product name and a plain verb, such as "<name> install"; no registry, image or flag the brief does not give), and list "the install command" first under Client must supply. Everywhere else an install command is shown only when the brief supplies it.');
-  line('close', closeTaken ? 'none: ' + closeTaken + ' is the close. Keep only the footer links row.' : close + (close === 'close-form' ? ' (the full form in the last section of main, starter.html close-form template)' : ': ' + (CLOSE_RECIPE[close] || (PART_DECK.find(e => e.id === close)?.summary || '').replace(/\.$/, '')) + partDemo(close) + ', in the last section of main (use only if the final section has no form or booking panel)' + (closeRow >= 0 ? '; section ' + (closeRow + 1) + ' is this close' : '') + (closeWhy ? ' (dealt for the close row: ' + closeWhy + ')' : '')));
+  line('close', closeTaken ? 'none: ' + closeTaken + ' is the close' + (foldedClose ? ' (' + foldedClose.form + ', its form: the section plan\'s ' + foldedClose.close + ' after it folds into it, its line in the form\'s heading or lead; a form at the close is the end, nothing with words after it but the footer)' : '') + '. Keep only the footer links row.' : close + (close === 'close-form' ? ' (the full form in the last section of main, starter.html close-form template)' : ': ' + (CLOSE_RECIPE[close] || (PART_DECK.find(e => e.id === close)?.summary || '').replace(/\.$/, '')) + partDemo(close) + ', in the last section of main (use only if the final section has no form or booking panel)' + (closeRow >= 0 ? '; section ' + (closeRow + 1) + ' is this close' : '') + (closeWhy ? ' (dealt for the close row: ' + closeWhy + ')' : '')));
   // a close from the kit whose own heading is centred says so as a pattern line does, and the gate's pattern-align takes it
   // (r20 Tracewell: "a centred two-line heading" printed, data-align="centre" FAILed)
   if (!closeTaken && close && !CLOSE_RECIPE[close] && close !== 'close-form' && (await import('./lib/pattern-check.mjs')).patternAlign(close) === 'centre') console.log(pad + 'heading centred: this close’s own alignment wins inside its section. Set data-align="centre" on its <section> beside data-pattern and .section-head--center on its heading block.');

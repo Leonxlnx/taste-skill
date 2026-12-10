@@ -80,7 +80,7 @@ The plan deals the frame so two pages never come out alike. Build it as dealt; p
    | `--has` | material in hand: `photo`, `pictures:<n>`, `ui`, `views:<n>`, `film`, `object`, `setting`, `logo`, `logos:<n>`, `art`, `route`, `names:<n>` (a named list), `steps`, `questions`, `plans:<n>`, `periods:<n>`, `compare`, `command`, `form` |
    | `--carry` | what the copy notes hold: `words`, `list`, `photos`, `steps`, `figures` (a price alone is no figure) |
    | `--action` | `booking` (with `--booking stay\|table\|class`), `order`, `trial`, `visit`, `contact` (a service's intro call), `link` (a store, download or app: never a form) |
-   | `--last-section form` | the page ends with its own form or booking panel |
+   | `--last-section form` | the page ends with its own form or booking panel (a close row after the form's row folds into it: nothing with words after a form but the footer) |
    | `--serif` | only when the client asks for a classic look or its logo is a serif |
    | `--story`, `--architecture`, `--hero <id>` | a story, held stage or hero you chose instead (say why: `Swap:` line for an architecture) |
    | `--motion ask`, `--effect ask` | only when the brief asks for animation, scroll effects or a moving ground |
