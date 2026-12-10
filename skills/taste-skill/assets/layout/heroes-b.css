@@ -461,7 +461,11 @@ main > .hero--centred-scatter { position: relative; height: var(--vh100, 100svh)
    button in the lower right (the price on column 9, the button on the right line). The word is ink on the page's
    ground, the object a transparent render with its floor shadow (never boxed). From 1023 down the picture's box
    covers the stage only; a phone keeps the word across the width (about 130px) with the object over its lower half
-   at the full width, the lead and the buy row under it. */
+   at the full width, the lead and the buy row under it. The name stays readable at every width: the object may cross a
+   letter's edge, never more than a third of any letter; heroes-b.js measures the drawing's own pixels against each letter's
+   ink and moves it along the word (--hb-obj-dx) to a gap between letters or the word's end, scaled down from its foot
+   (--hb-obj-s, to 40% at most) where no gap is wide enough (r23 Nordlicht: the lamp over the whole d, "Norllicht";
+   on a phone over the whole r). */
 main > .hero--giant-word-behind { height: var(--vh100, 100svh); min-height: 640px; padding: var(--nav) 0 0; overflow: clip; }
 .hero--giant-word-behind > .wrap { height: 100%; }
 .hb-giant { container-type: inline-size; height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) auto; column-gap: var(--gutter);
@@ -471,6 +475,7 @@ main > .hero--giant-word-behind { height: var(--vh100, 100svh); min-height: 640p
   white-space: nowrap; color: var(--ink); }
 .hb-giant__obj { grid-column: 1 / -1; grid-row: 1 / 3; z-index: 1; position: relative; min-height: 0; pointer-events: none; }
 .hb-giant__obj > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 68% 100%; }
+.hb-giant__obj > * { translate: var(--hb-obj-dx, 0px) 0; scale: var(--hb-obj-s, 1); transform-origin: 50% 100%; }   /* heroes-b.js place(): off the letters */
 .hero--giant-word-behind .hb-giant__lead { grid-area: l; z-index: 2; align-self: end; margin: 0; max-width: 24em; font-size: var(--t-body); color: var(--ink); }
 .hb-giant__buy { grid-area: b; z-index: 2; align-self: end; display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }   /* the price on column 9, the button on the right line */
 .hb-giant__price { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }

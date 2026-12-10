@@ -4,6 +4,10 @@
 //           bands, pills, dock or display words: tempers ["loud"], look "expressive"); every nav part's behaviour runs
 //           from the starter as delivered (assets/parts/nav.js, no <script data-part> left to copy): its menu opens and
 //           closes at 390, its scroll state turns on at 1440
+//   item 2  the name stays readable: a lamp (an upright, an arm, a foot) put over the d at 1440 and the r at 390 of a
+//           giant-word-behind "Nordlicht": without heroes-b.js the layout check WARNs hero-letter with the letter and its
+//           share; with it the kit moves or scales the lamp until no letter is more than a third hidden, and the check
+//           is quiet (CLEAN6C_SHOTS=<dir> keeps the two placed screens)
 //   TASTE_SKILL_TMP=<dir> node tests/clean6-c.mjs [--only 1,2]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -154,6 +158,54 @@ try {
       done.push(id + (at390.menu ? ' (menu)' : ''));
     }
     ok('item 1: every nav part runs from the starter: ' + done.join(', '));
+  }
+
+  // ---------------------------------------------------------------- item 2: the name stays readable
+  if (want(2)) {
+    const { ev, size, open, site } = await browser();
+    // a lamp drawn as r23 Nordlicht's: an upright, an arm over the word, a foot (transparent around it)
+    fs.writeFileSync(path.join(site, 'lamp.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800"><rect x="60" y="60" width="500" height="44" fill="#9aa0a6"/><rect x="60" y="60" width="90" height="700" fill="#b6bbc0"/><rect x="40" y="740" width="280" height="50" fill="#8d9399"/></svg>');
+    const page = (script) => `<!doctype html><html lang="en" data-type="product"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/layout/layout.css"><link rel="stylesheet" href="assets/layout/heroes-b.css">
+<style>:root{--font-display:Arial,Helvetica,sans-serif;--font-text:Arial,Helvetica,sans-serif}</style></head>
+<body><header class="nav"><div class="wrap nav__bar"><a class="nav__logo" href="#top">Nordlicht</a></div></header>
+<main id="top"><section class="hero hero--giant-word-behind" aria-labelledby="hero-h" data-hero-scale="display"><div class="wrap"><div class="hero-text hb-giant">
+<h1 id="hero-h" class="hb-giant__word" data-hb-fit="560">Nordlicht</h1>
+<div class="hb-giant__obj"><img src="lamp.svg" width="600" height="800" alt="The lamp from the side"></div>
+<p class="hero__lead hb-giant__lead">A reading lamp machined from one block of aluminium.</p>
+<div class="hb-giant__buy"><p class="hb-giant__price">290 €</p><a class="btn btn--primary" href="#next">Order the lamp</a></div></div></div></section>
+<section class="section" id="next"><div class="wrap"><h2>One block, one light</h2></div></section></main>
+${script ? '<script type="module" src="assets/layout/heroes-b.js"></script>' : ''}</body></html>`;
+    // the lamp's upright stood on the d (r23 at 1440), on the r (r23 on a phone)
+    const onLetter = (ch) => `(() => { const h1 = document.querySelector('h1'), n = h1.firstChild, i = n.data.indexOf('${ch}');
+      const rg = document.createRange(); rg.setStart(n, i); rg.setEnd(n, i + 1); const q = rg.getBoundingClientRect();
+      const img = document.querySelector('.hb-giant__obj img'), r = img.getBoundingClientRect(), s = Math.min(r.width / 600, r.height / 800);
+      img.style.objectPosition = ((q.left + q.right) / 2 - 105 * s - r.left).toFixed(1) + 'px 100%'; return true; })()`;
+    const check = fs.readFileSync(path.join(assets, 'layout', 'layout-check.js'), 'utf8');
+    const letterWarn = async () => (await ev(check + '\n;window.lyCheck()')).findings.filter((f) => f.rule === 'hero-letter');
+    const seen = [];
+    for (const [w, h, ch] of [[1440, 900, 'd'], [390, 844, 'r']]) {
+      await size(w, h);
+      // without the kit's script: the check WARNs the hidden letter
+      await open('word-' + w + '.html', page(false));
+      await ev(onLetter(ch)); await sleep(200);
+      const warned = await letterWarn();
+      assert.equal(warned.length, 1, w + ': the lamp over the ' + ch + ' is not WARNed: ' + JSON.stringify(warned));
+      assert.equal(warned[0].sev, 'WARN');
+      assert.match(warned[0].detail, new RegExp('of the "' + ch + '" in "Nordlicht" at ' + w + 'px'), w + ': ' + warned[0].detail);
+      // with it: the lamp is moved or scaled off every letter's two thirds, and the check is quiet
+      await open('word-kit-' + w + '.html', page(true));
+      await ev(onLetter(ch)); await ev('dispatchEvent(new Event("resize"))'); await sleep(900);
+      const placed = await ev(`({ place: document.querySelector('.hb-giant__obj').dataset.hbPlace, dx: getComputedStyle(document.querySelector('.hb-giant__obj')).getPropertyValue('--hb-obj-dx'), s: getComputedStyle(document.querySelector('.hb-giant__obj')).getPropertyValue('--hb-obj-s'), cover: window.lyRules ? null : null })`);
+      assert.ok(['moved', 'scaled'].includes(placed.place), w + ': the kit did not place the lamp: ' + JSON.stringify(placed));
+      if (process.env.CLEAN6C_SHOTS) { const { data } = await chrome.S('Page.captureScreenshot', { format: 'jpeg', quality: 70 }); fs.writeFileSync(path.join(process.env.CLEAN6C_SHOTS, 'word-' + w + '.jpg'), Buffer.from(data, 'base64')); }
+      const after = await letterWarn();
+      assert.deepEqual(after, [], w + ': still WARNed after the kit placed it ' + JSON.stringify(placed) + ': ' + JSON.stringify(after));
+      const sig = await ev('window.lyRules.heroSig(document.querySelector("main > section"))');
+      assert.ok(!(sig.cover > 1 / 3), w + ': the hero signature still reads ' + sig.cover);
+      seen.push(w + ': WARN "' + warned[0].detail.slice(0, 70) + '...", then ' + placed.place + ' (dx ' + String(placed.dx).trim() + ', scale ' + String(placed.s).trim() + ', cover ' + (sig.cover ?? 0) + ')');
+    }
+    ok('item 2: the third-of-a-letter check and the kit\'s placement; ' + seen.join('; '));
   }
 } catch (e) { failed = e; }
 finally {
