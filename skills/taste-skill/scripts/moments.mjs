@@ -402,6 +402,23 @@ export const TYPE_SHARE = 0.2, ONE_SHARE = 0.3;
 // this table. A scene that shows nothing (an empty list) is spectacle: its content ends as it began, or the effect is its
 // subject (look-r13: tiles that fly apart and lock, a list re-set to broken justification); it is held, dealt only by name
 export const TURN_KINDS = ['change', 'steps', 'journey', 'compare', 'scale', 'range', 'claim'];
+// the kinds of fact a brief gives the page's move (clean-9a; library/moves.json, scripts/move-deal.mjs): each with the
+// turn kinds it shows, the moves it makes and the only scenes that may carry it as the page's big moment (none: the
+// move's carrier is an architecture, a piece of assets/moves or the builder's own held stage). none: no fact fits, the
+// range opened
+export const FACT_KINDS = {
+  time: { turn: ['journey', 'steps'], moves: ['clock'], scenes: ['light-flood'] },
+  level: { turn: ['change', 'compare'], moves: ['dial'], scenes: ['instrument-dial-stage'] },
+  quantity: { turn: ['scale'], moves: ['converter'], scenes: ['instrument-dial-stage', 'powers-of-ten-pullback'] },
+  cause: { turn: ['steps', 'change'], moves: ['trail'], scenes: ['window-steps-through-states'] },
+  conversion: { turn: ['change', 'compare'], moves: ['before-after', 'sketch-to-building'], scenes: ['twin-image-scanner', 'scrubbed-transformation-sequence', 'raster-cut'] },
+  process: { turn: ['steps', 'change'], moves: ['build'], scenes: ['scrubbed-transformation-sequence', 'one-figure-reforms', 'fixed-hero-object', 'product-plays-its-story', 'window-steps-through-states'] },
+  choice: { turn: ['compare', 'range'], moves: ['choice'], scenes: ['instrument-dial-stage', 'window-relay-with-stamps'] },
+  comparison: { turn: ['compare'], moves: ['race'], scenes: ['instrument-dial-stage', 'twin-image-scanner'] },
+  place: { turn: ['journey', 'scale'], moves: ['route', 'push-inside'], scenes: ['route-journey', 'through-the-openings', 'depth-card-flythrough', 'shaped-window-over-fixed-world', 'descend-through-weather', 'room-walk-track'] },
+  count: { turn: ['scale', 'claim'], moves: ['years'], scenes: ['instrument-dial-stage'] },
+  none: { turn: ['range'], moves: ['range-opened'], scenes: ['thumbnail-becomes-the-stage', 'sheets-tip-in-and-away', 'window-relay-with-stamps', 'scroll-turned-drum', 'lens-over-thumbnail-stream', 'orbit-to-formation', 'room-walk-track', 'seam-pocket-gathers-the-words'] },
+};
 export const SCENE_SHOWS = {
   'closing-cut-under-the-rise': ['bookend'], 'closing-line-in-a-field-of-words': ['bookend'], 'closing-object-turns': ['bookend'],
   'page-lifts-off-closing-picture': ['bookend'], 'object-lowered-onto-the-last-line': ['bookend'], 'arrive-and-settle-track': ['bookend'],

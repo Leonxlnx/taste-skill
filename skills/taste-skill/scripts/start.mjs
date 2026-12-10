@@ -1421,6 +1421,12 @@ if (cmd === 'deal') {
     const kinds = [...new Set([...(kind ? [kind] : []), ...(t.shows || [])])];
     return { beat: (row && rowBeat(row)) || t.beat || '', row, kinds, what: t.what || '', from: named || kind ? 'copy.md' : 'the shape' };
   })();
+  // the page's one move, from a fact of the brief (clean-9a item 2; scripts/move-deal.mjs, library/moves.json): the
+  // facts typed and quoted, the move scored from them, its axis, readout and beats; dealt before the scenes and the
+  // architecture, which carry it. A kept plan keeps its move; a plan without --brief has none (r25: Osteria's clock and
+  // Tracewell's culprit trail were in the brief, and no step read them)
+  const md = await import('./move-deal.mjs');
+  const move = keep ? keep.move || null : briefWords ? md.dealMove({ brief: briefWords, page, client: clientName }) : null;
   const sceneMetaOf = id => { try { return JSON.parse(fs.readFileSync(path.join(skill, 'assets/scenes', id, 'meta.json'), 'utf8')); } catch { return {}; } };
   const dealMotion = exclude => run(path.join(here, 'moments.mjs'), ['pick', ...common, '--temper', temper, ...(opt('motion') === 'ask' ? ['--motion','ask'] : []), '--scene', 'deal', '--has', has,
     '--carry', [...carry].join(','), '--sections', String(sections), ...(opt('long') ? ['--long'] : []), ...(exclude.length ? ['--exclude', exclude.join(',')] : []), ...(turn.kinds.length ? ['--turn', turn.kinds.join(',')] : []),
@@ -2081,7 +2087,11 @@ if (cmd === 'deal') {
   // no type events (clean-1 item 1, the gate's type-event FAIL goes too): headings in a calm range, no display moments
   // at 12 to 22vw; plan.json keeps the key with no moments (scene-deal.mjs typeEvents stays for a later opt-in)
   const typeEv = { statement: [3.5, 5], hero: 7, moments: [] };
+  // what carries the move: the held architecture, the scene, the kit section, or the builder's own held stage on its row
+  const moveCarrier = !move ? null : big?.kind === 'architecture' ? { kind: 'architecture', id: big.id } : big?.kind === 'scene' ? { kind: 'scene', id: big.id } : big?.kind === 'kit' ? { kind: 'kit', id: big.id } : { kind: 'own', ...(big?.row || turn.row ? { row: big?.row || turn.row } : {}) };
+  if (move) { move.carrier = moveCarrier; move.row = big?.row || turn.row || null; }
   const plan = {
+    ...(move ? { move } : {}),
     architecture: architecture.pick.id, opening, ...(foldedClose ? { foldedClose } : {}),
     ...(photoGrade ? { grade: photoGrade } : {}), typeEvents: typeEv,
     scenes, moment: big,
@@ -2128,6 +2138,7 @@ if (cmd === 'deal') {
   // the turn and the motion that shows it (references/story.md, The turn): every motion line below says what it shows
   line('turn', (turn.beat || 'none') + (turn.row ? ' on ' + turn.row : ' (no row of the section plan holds this beat: map it, or write Turn: #<id> | <kind> | <what changes> in copy.md)') + ', shows a ' + (turn.kinds[0] || 'change') + (turn.what ? ': ' + turn.what : '') + ' (' + (turn.from === 'copy.md' ? 'from the Turn line of .taste-skill/copy.md' : 'the shape\'s turn; write Turn: #<id> | <kind> | <what changes> in copy.md to name your own') + '). The big moment shows it with the client\'s own content, and it is the signature.');
   const pad = ' '.repeat(15);
+  md.moveLines(move, { carrier: move?.carrier, row: move?.row || '' }).forEach((l, i) => i ? console.log(pad + l.split('<skill>').join(ref)) : line('move', l.split('<skill>').join(ref)));
   architectureLines(architecture, { turnRow: turn.row || '', big: big?.kind || '', heldRow: big?.kind === 'architecture' ? big.row || '' : '', calm: calmTemper(temper) }).forEach((l, i) => i ? console.log(pad + l.replace('<skill>', ref)) : line('architecture', l));
   openingLines(openingDeal, { hero: hero.id + (form ? ' (data-form="' + form + '")' : ''), nextRow: opening?.row || '' }).forEach((l, i) => i ? console.log(pad + l.replace('<skill>', ref)) : line('opening', l));
   // the picture idea and the study's numbers (references/picture-idea.md): one picture that carries the hero and comes back
@@ -2395,17 +2406,19 @@ if (cmd === 'deal') {
     const put = (name, value) => { if (value) out.push('  ' + name.padEnd(13) + value); };
     // (the notes before the plan: a kept or replaced deal, a raised section count)
     // (a kept deal's KEPT note lists what the lines below print again: it says so in a few words)
-    for (const l of full.slice(0, Math.max(0, at))) if (/^(?:start:|Raised|KEPT|scene:)/.test(l)) out.push(/^KEPT from plan\.json: /.test(l) ? 'KEPT from plan.json: every decision below.' : l);
+    for (const l of full.slice(0, Math.max(0, at))) if (/^(?:start:|Raised|KEPT|scene:)/.test(l)) out.push(/^KEPT from plan\.json: /.test(l) ? 'KEPT from plan.json: every decision below.' : l.replace(/^start: \S+ holds the deal of (.{16}) \((seed \w+)\) for these inputs: it is kept and printed again\. --redeal deals a new one\.$/, 'start: the deal of $1 ($2) is kept and printed again; --redeal deals a new one.'));
     // (clean-7 item 3: each rule once in the short plan; a line the section lines or another line already say points
     // there, and the long form and the references keep the rest)
     out.push('', '==== PLAN (the decisions: build them as dealt; --verbose prints the long form, every reason, number and alternative, and keeps this deal) ====');
-    put('page', get('kind')?.first);
+    put('page', String(get('kind')?.first || '').replace(/^(\w+) · page type \1 · /, '$1 · '));   // (the page type when it is the kind: once)
     put('story', cut(get('story')?.first, 200));
-    put('turn', cut(get('turn')?.first, 170));
+    // (with a move, its line stands for the turn line: the move is what the turn shows, on the turn's row; clean-9a item 2)
+    if (!plan.move) put('turn', cut(get('turn')?.first, 170));
+    put('move', md.shortMove(plan.move, plan.move?.row ? 'on ' + plan.move.row + ' (the turn)' : 'on the turn (' + (plan.turn?.beat || 'its beat') + ': name its row in the Turn line)').split('<skill>').join(ref));
     put('palette', String(get('palette')?.first || '').replace(/^[^:]*: (?=node )/, ''));   // (its ids are in the command)
     put('type', plan.typeUse + ': ' + cut(get('type use')?.first.replace(/^[^:]*: /, ''), 200));
     put('sizes', cut(get('type scale')?.first, 240));
-    put('colour', cut(String(get('colour idea')?.first || '').replace(/ \((?:ink|paper once): (?:[^()]|\([^)]*\))*\)/, ''), 220));   // (which sections: their lines)
+    put('colour', cut(String(get('colour idea')?.first || '').replace(/ \((?:ink|paper once): (?:[^()]|\([^)]*\))*\)/, '').replace(/ \((?:section \d|#|hero\b)(?:[^()]|\([^)]*\))*? on --p-[\w-]+\)/, ''), 220));   // (which sections: their lines and the grounds line)
     put('grounds', cut(get('grounds')?.first, 480));
     put('hero', cut(String(get('hero')?.first || '').replace(' (dealt: build this one)', '').replace(' (the palette command links it after layout.css)', '').replace(get('hero size') ? / with data-hero-scale="[^"]*"/ : /^$/, ''), 460));   // (the scale: the hero size line)
     put('hero size', cut(get('hero size')?.first, 160));
@@ -2430,7 +2443,7 @@ if (cmd === 'deal') {
     // 'section N' row to the big piece's row)
     const rowKey = (r) => { const t = String(r || '').trim(); return (/^section \d+/i.exec(t) || /^\S+/.exec(t) || [''])[0].toLowerCase(); };
     const rowIs = (r, id) => !!r && rowKey(r) === rowKey(id);
-    put('sections', plan.scenes.length + ', a line each: role · heading · ground · what builds it · its picture (data-bleed only where it says so)');
+    put('sections', plan.scenes.length + ': role · heading · ground · what builds it · its picture (data-bleed only where it says so)');
     plan.scenes.forEach((s, i) => {
       const pat = (plan.patterns?.sections || []).find(p => rowIs(p.row, s.id));
       const build = i === 0 ? 'the hero ' + plan.hero
@@ -2448,7 +2461,7 @@ if (cmd === 'deal') {
       put('captions', cut('words on a photograph: ' + String(sc.more.find(l => /^captions: /.test(l)) || '').replace(/^captions: [^:]*: /, '').replace(/ \([^)]*\)/g, ''), 300)); }
     const moves = blocks.filter(b => /^move \d/.test(b.label));
     put('motion', moves.length ? moves.map(b => cut(b.first, 200) + (b.more.find(l => /^build: /.test(l)) ? ' · ' + cut(b.more.find(l => /^build: /.test(l)), 200) : '')).join(' | ')
-      : 'one idea: ' + (plan.moment ? 'the held stage' + (plan.moment.row ? ' on ' + rowKey(plan.moment.row) : '') + ' carries the page\'s story' : 'the hero entrance') + '; everything else stays quiet: text rises 16px, pictures fade in, no parallax, no scale-in');
+      : 'one idea: ' + (plan.move ? 'the move' : plan.moment ? 'the held stage' + (plan.moment.row ? ' on ' + rowKey(plan.moment.row) : '') + ' carries the page\'s story' : 'the hero entrance') + '; everything else stays quiet: text rises 16px, pictures fade in, no parallax, no scale-in');
     const attrs = [];
     for (const l of ['entrance', 'headings', 'reveal size', 'curve', 'action', 'buttons', 'density', 'pictures', 'grade']) { const m = /data-[\w-]+="[^"]*"/.exec(get(l)?.first || '') || /data-[\w-]+="[^"]*"/.exec((get(l)?.more || []).join(' ')); if (m) attrs.push(m[0]); }
     put('attributes', attrs.join(' ') + (attrs.length ? ' (on <html>; data-enter on the hero)' : ''));
@@ -2460,10 +2473,10 @@ if (cmd === 'deal') {
     { const f = String(get('forms')?.first || ''), one = (/One form on the page[^.]*\./.exec(f) || [''])[0], early = (/(?:section \d+|\S+)(?:, (?:section \d+|\S+))* stands? before the story has turned[^.]*\./.exec(f) || [''])[0];
       put('forms', [one, early.replace(/ \([^)]*\)\.$/, '.'), 'Forms, menus, prices and FAQ come after the turn, in the page\'s own look.'].filter(Boolean).join(' ')); }
     const ph = blocks.filter(b => b.label === 'photos'), light = ph.find(b => /^one light: /.test(b.first));
-    if (ph.length) put('photos', ph.filter(b => b !== light).slice(1, 3).map(b => cut(b.first.replace(/ Each query holds one of them;[^.]*\./, '').replace(/, one a scene: [^.]*\./, '.'), 210)).join(' '));
+    if (ph.length) put('photos', ph.filter(b => b !== light).slice(1, 3).map(b => cut(b.first.replace(/ Each query holds one of them;[^.]*\./, '').replace(/, one a scene: [^.]*\./, '.'), 190)).join(' '));
     if (light) put('one light', light.first.replace(/^one light: /, ''));
     if (plan.parts?.length) put('parts', plan.parts.map(p => p.id).join(', ') + ' (' + ref + '/assets/motion/parts/<id>/demo.html)');
-    put('words', cut(get('words')?.first, 200));
+    put('words', String(get('words')?.first || '').replace(/ over about [\d.]+ screens/, '').replace(/\. Each section runs .*$/, '.'));   // (the screens and a section's length: the page line; the rest in the long form)
     put('copy first', get('copy first')?.first);
     put('then', String(get('then')?.first || '').replace(' (the type: treatments, two-line headlines, faces as loaded)', ''));
     console.log(out.join('\n'));

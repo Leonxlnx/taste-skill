@@ -4,12 +4,19 @@
 // never turned a brief fact into that move.
 //   item 1  library/moves.json: the 13 moves (the shared ids), each with its fact kind, the extractors of that kind, the
 //           readout, the beat template, the axis and its fit to the page kinds; every extractor compiles
+//   item 2  scripts/move-deal.mjs: factsOf types the brief's facts with verbatim quotes; the five r25 briefs deal the
+//           study's section-4 moves (Tracewell trail with the culprit line, Feld sketch-to-building or before-after on the
+//           brewery, Osteria clock on "every afternoon" and "from 18:00", Nordlicht dial then converter, Kalkhof clock
+//           opened by the race); 40 briefs of the test fixtures spread over 9 moves or more, range-opened under 15%;
+//           start.mjs plan prints the move line with the quotes, the axis and the beats (short and long form) and
+//           plan.json keeps it
 //   TASTE_SKILL_TMP=<dir> node tests/clean9-a.mjs [--only 1,2,...]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const skill = path.join(ROOT, 'skills', 'taste-skill');
@@ -19,6 +26,65 @@ const work = fs.mkdtempSync(path.join(tmpBase, 'clean9-a-'));
 const ok = (m) => console.log('ok - ' + m);
 const only = (() => { const i = process.argv.indexOf('--only'); return i < 0 ? null : new Set(String(process.argv[i + 1] || '').split(',')); })();
 const want = (n) => !only || only.has(String(n));
+
+// the five r25 briefs with the inputs and seeds of their own plan.json (E:\tasteskill-test-255\r25-*), no section plan
+const R25 = [
+  { name: 'tracewell', seed: '3c7691a0fc5f74da', inputs: {"action":"link","brief":"Website for Tracewell, an open-source tool that shows where a slow web request spends its time across your services, queues and databases. One line to install, works with OpenTelemetry, runs on your own servers. Free for teams; a hosted version from 20 dollars a month. Developers should see a real trace, understand it in a minute, and try it.","carry":"words,steps","has":"ui,command,plans:2","page":"software","trade":"devtool"} },
+  { name: 'feld', seed: '9300a1ba7c800957', inputs: {"action":"contact","brief":"Website for Atelier Feld, a four-person architecture studio in Vienna. We design and convert small public buildings in timber and reused brick: a village library in the Waldviertel, a timber kindergarten in Graz, a former brewery turned music school in Linz. Eleven competition wins since 2011. Councils and foundations should see the built work, understand how we work with the people who will use a building from the first sketch, and get in touch about a new project.","carry":"words,list,photos","has":"photo,pictures:5","last-section":"form","page":"service","trade":"architecture"} },
+  { name: 'osteria-lume', seed: 'f6c1cce57532594e', inputs: {"action":"booking","booking":"table","brief":"Website for Osteria Lume, our wine bar and pasta kitchen in Leipzig-Plagwitz. Fresh pasta made every afternoon, a short menu that changes weekly (this week: tagliatelle with ragù 16 euros, ravioli with ricotta and lemon 15, pappardelle with mushrooms 17, tiramisu 8), about 120 natural wines (by the glass from 6 euros, bottles from 32), 40 seats and a private room for up to 14. Open Tuesday to Saturday from 18:00. Guests should get hungry, see the room, book a table, and ask about the private room.","carry":"words,list,photos","has":"photo,pictures:8,names:4,form,setting","hero":"place","last-section":"form","page":"place","trade":"restaurant"} },
+  { name: 'nordlicht', seed: '43dfd6582ba41dfe', inputs: {"action":"order","brief":"Website for Nordlicht, a small Hamburg company that makes one product: a reading lamp machined from a single block of aluminium, with a warm dimmable LED that lasts 50,000 hours. 290 euros, in three finishes (raw, black, brass); ships within three days across the EU, five-year warranty. Readers should see the lamp, understand its light, and order one.","carry":"words,figures","last-section":"form","page":"product","trade":"lamp"} },
+  { name: 'kalkhof', seed: 'b6c085497e9fe18d', inputs: {"action":"booking","booking":"stay","brief":"Website for Kalkhof, a farm guesthouse with eight rooms in the Swabian Jura, an hour south of Stuttgart. Breakfast comes from our own farm, the sauna is in the old barn, and we are open all year. Rooms from 120 euros a night for two, breakfast included; a family room sleeps five. Guests should see the place, choose a room and book a stay.","carry":"words,list,photos","has":"photo,pictures:8,names:3,form","last-section":"form","page":"place","trade":"guesthouse"} },
+];
+// forty briefs of the test fixtures (tests/*.mjs), one a client or a variation, with their page kind
+const BRIEFS40 = [
+  ['tracewell', 'software', R25[0].inputs.brief], ['feld', 'service', R25[1].inputs.brief], ['osteria', 'place', R25[2].inputs.brief], ['nordlicht', 'product', R25[3].inputs.brief], ['kalkhof', 'place', R25[4].inputs.brief],
+  ['halde', 'product', 'Website for Halde, handmade stoneware from our studio in Lisbon. Plates, bowls and cups thrown on the wheel and glazed in four colours (white, celadon, amber, black) from local clay and ash. Plates 38 euros, bowls 32, cups 24. We sell online across Europe and supply restaurants with custom sets. Customers should see the pieces and the glazes up close, buy from the collection, and restaurants should be able to ask for a quote.'],
+  ['chasa', 'place', 'Website for Chasa Lunga, a hotel with 16 rooms in a restored 1890s post house at the foot of the Albula pass in Graubünden. Pine-panelled rooms, a sauna that looks down the valley, half board with food from the valley, ski touring and hiking from the door. Rooms from 190 francs a night with breakfast. Guests should feel the valley and the house, see the rooms, and book direct.'],
+  ['saal', 'place', 'Website for Saal 4, a 300-seat concert hall in a former tram depot in Basel. Jazz, contemporary and chamber music five nights a week, a bar in the old repair pit under the stage, tickets from 18 francs, students 10. This month: the Lea Brun Trio, a night of Steve Reich, a Schubert quintet and a late jazz session every Friday. Visitors should see what is on, feel the room and its sound, and buy tickets.'],
+  ['steinbock', 'service', 'Website for Steinbock Guides, a mountain guide service in Pontresina: guided hikes on the ridge trails and the pass routes of the valley.'],
+  ['drei-hoefe', 'place', 'Website for Drei Höfe, a family group of three guesthouses in the Bregenzerwald: Hof Egg in Egg, Hof Bezau in Bezau and Hof Mellau in Mellau. Twenty-four rooms in all, breakfast from the valley, rooms from 140 euros. Guests should see the three houses, choose one and book direct.'],
+  ['brisa', 'product', 'Website for Brisa, a quiet desk fan with a battery that lasts a working day. Brushless motor at 19 dB, four speeds, turns 90 degrees, charges over USB-C, aluminium body in three colours. 129 euros, shipping in March, pre-orders now. People should see the fan, believe how quiet it is, pick a colour and pre-order.'],
+  ['brume', 'product', 'Website for Brume, a refillable steel water bottle that keeps drinks cold for 24 hours. 39 euros.'],
+  ['feuerstelle', 'product', 'Website for Feuerstelle, a Swiss maker of a cast-iron wood-burning stove for small flats: warm in ten minutes, 1,900 francs.'],
+  ['fieldnote', 'software', 'Website for Fieldnote, a notes app for UX researchers. You record or upload interviews, it transcribes them, you tag moments, and it shows which tags come up across all your sessions. Mac app and web, 12 euros a month, teams 10 euros per seat. Researchers should understand the tagging and the pattern view in a minute and download the app.'],
+  ['ledgerly', 'software', 'Website for Ledgerly, bookkeeping software for small shops: connect the bank, sort each receipt in three steps, close the month in an afternoon. 12 euros a month.'],
+  ['rotaro', 'software', 'Website for Rotaro, shift planning software for small care homes: plan next week\'s rota in ten minutes. From 49 euros a month.'],
+  ['tally', 'software', 'Website for Tally, a time tracker for freelancers: start a timer, tag the client, and send the invoice. 9 euros a month.'],
+  ['kelvo', 'tech', 'Website for Kelvo, a battery-powered air-quality sensor for classrooms that reports CO2 and opens a window reminder on the teacher\'s phone. 149 euros.'],
+  ['velo-nord', 'product', 'Website for Velo Nord, a small Copenhagen maker of steel city bikes: one frame in three sizes, built to order, 1,200 euros.'],
+  ['loom', 'product', 'Website for Loom, hand-woven wool blankets and throws from a small weaving studio in the Scottish Borders. Each piece is woven on a wooden loom from local wool and dyed with plants. We sell online across Europe and weave custom pieces for hotels. Customers should see the weave and the colours up close, buy from the collection, and hotels should be able to ask for a quote.'],
+  ['letterwerk', 'product', 'Website for Letterwerk, an independent type foundry in Leipzig. Six typefaces for editorial design, each with a specimen, trial fonts and licences for desktop, web and app. Designers should see the letters large, test a typeface with their own words and buy a licence.'],
+  ['kalkwand', 'place', 'Website for Kalkwand, a bouldering hall in Bremen-Neustadt. 1,200 square metres of walls, new routes every week, a kids area, courses for beginners, and a small cafe with a terrace. Day pass 14 euros, 10-visit card 120, monthly membership 59. Open daily 10 to 23. People should see the walls, know the prices and opening hours, and book a beginner course.'],
+  ['kornhaus', 'place', 'Website for Kornhaus, a sourdough bakery in Bern: three breads a day from a wood-fired oven, open from seven.'],
+  ['badehaus', 'place', 'Website for Badehaus Ost, a small bath house in Rostock with a sauna, a cold pool and a tea room, open daily from ten.'],
+  ['haus-am-deich', 'place', 'Website for Haus am Deich, a guesthouse on the dyke by the tidal flats with eleven rooms and breakfast. Guests should see the rooms and book a stay.'],
+  ['haus-alma', 'place', 'Website for Haus Alma, our 12-room guesthouse in Val Gardena. Rooms from 140 euro a night. We want guests to book direct.'],
+  ['tidewrack', 'gaming', 'Website for Tidewrack, a cozy co-op game about rebuilding a lighthouse island. Four seasons, a map that grows, fishing and trading. Out on PC in spring, wishlist now. Players should see the world and wishlist the game.'],
+  ['muehle', 'place', 'Website for Kulturhaus Mühle, a theatre and festival venue in an old mill: concerts, a museum night, a summer festival.'],
+  ['ronne', 'service', 'Website for Atelier Ronne, a small architecture practice in Aarhus. Timber houses, small apartment buildings, farmhouse renovations. Clients should see the work and get in touch.'],
+  ['feldweg', 'service', 'Website for Feldweg, a landscape architecture studio in Zurich: gardens, courtyards and public squares, from the first walk on site to planting.'],
+  ['grove', 'product', 'Website for Grove Oil, olive oil from one grove in a glass bottle. Buy a bottle or a case.'],
+  ['kino-lux', 'place', 'Website for Kino Lux, a small cinema and culture bar with a film festival every spring.'],
+  ['mara-lind', 'service', 'Website for Mara Lind, a writer and essayist. Three books, a monthly newsletter, readings and commissions. Readers should find the books and subscribe; editors should be able to write to her.'],
+  ['lanternfall', 'gaming', 'Website for Lanternfall, a cosy puzzle game about a lighthouse keeper, out on Steam this spring.'],
+  ['brandt', 'service', 'Website for Brandt & Okafor, a two-partner employment law firm in Hamburg for employees and works councils.'],
+  ['nordlicht-short', 'product', 'Website for Nordlicht, a small Hamburg company that makes one product: a reading lamp machined from a single block of aluminium. 290 euros.'],
+  ['osteria-short', 'place', 'Website for Osteria Lume, a pasta kitchen and wine bar in Leipzig, open from 18:00, 40 seats and a private room.'],
+  ['saal-short', 'place', 'Website for Saal 4, a 300-seat concert hall in a former tram depot in Basel. Jazz and chamber music five nights a week, tickets from 18 francs.'],
+  ['halde-short', 'product', 'Website for Halde, a small stoneware studio in Basel: hand-thrown bowls, plates and cups in four glazes, sold from the studio and online.'],
+  ['feld-short', 'service', 'Website for Atelier Feld, a four-person architecture studio in Vienna: small public buildings in timber and reused brick, a village library, a timber kindergarten, a brewery turned music school.'],
+];
+const clientOf = (brief) => (/Website for ([^,]+),/.exec(brief) || [])[1] || '';
+const plan = (name, inputs, seed, { verbose = false, recent = null, rows = null, notes = null, record = false } = {}) => {
+  const dir = path.join(work, name), dot = path.join(dir, '.taste-skill');
+  fs.mkdirSync(dot, { recursive: true });
+  if (rows) fs.writeFileSync(path.join(dot, 'sections.txt'), rows.join('\n') + '\n');
+  if (notes) fs.writeFileSync(path.join(dot, 'copy.md'), notes);
+  const args = [...Object.entries(inputs).flatMap(([k, v]) => ['--' + k, String(v)]), '--seed', seed, ...(rows ? ['--section-plan', '.taste-skill/sections.txt'] : []), ...(record ? [] : ['--no-record']), ...(recent ? ['--recent', recent] : ['--no-recent']), ...(verbose ? ['--verbose'] : [])];
+  const out = execFileSync(process.execPath, [path.join(skill, 'scripts', 'start.mjs'), 'plan', ...args], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 240000, env: { ...process.env, ...(recent ? { TASTE_SKILL_RECENT: recent } : { TASTE_SKILL_RECENT: 'off' }) } });
+  return { out: out.replace(/\r\n/g, '\n'), p: JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8')), dir };
+};
+const lineOf = (out, label) => (out.split('\n').find((l) => l.startsWith('  ' + label.padEnd(13))) || '').slice(15);
 
 const IDS = ['clock', 'dial', 'converter', 'trail', 'before-after', 'sketch-to-building', 'build', 'choice', 'race', 'route', 'push-inside', 'years', 'range-opened'];
 const KINDS = ['time', 'level', 'quantity', 'cause', 'conversion', 'process', 'choice', 'comparison', 'place', 'count'];
@@ -43,6 +109,56 @@ try {
       for (const p of ['place', 'service', 'product', 'software', 'tech', 'gaming']) assert.ok(m.kinds[p] > 0, m.id + ': no fit for ' + p);
     }
     ok('item 1: library/moves.json holds the 13 moves, each with its fact kind, extractors, readout, beats and axis');
+  }
+  // ---------------------------------------------------------------- item 2: the move deal
+  if (want(2)) {
+    const md = await import(pathToFileURL(path.join(skill, 'scripts', 'move-deal.mjs')).href);
+    const deal = (r) => md.dealMove({ brief: r.inputs.brief, page: r.inputs.page, client: clientOf(r.inputs.brief) });
+    const by = Object.fromEntries(R25.map((r) => [r.name, deal(r)]));
+    for (const r of R25) {
+      const m = by[r.name];
+      for (const q of m.quotes) assert.ok(r.inputs.brief.includes(q), r.name + ': the quote "' + q + '" is not the brief\'s own words');
+      for (const f of md.factsOf(r.inputs.brief)) assert.ok(r.inputs.brief.includes(f.quote) && f.quote.length >= 4, r.name + ': the ' + f.kind + ' fact "' + f.quote + '" is not verbatim');
+      assert.ok(m.axis.text && (m.id === 'range-opened' || / → /.test(m.axis.text)) && m.beats.length >= 2 && m.readout, r.name + ': no axis, beats or readout: ' + JSON.stringify(m.axis));
+    }
+    const tw = by.tracewell;
+    assert.equal(tw.id, 'trail', 'Tracewell deals trail: ' + tw.id);
+    assert.ok(tw.quotes.some((q) => /slow web request spends its time/.test(q)) && tw.axis.unit === 'ms' && tw.beats.some((b) => /^the culprit line: the time went to the queue/.test(b)) && !/hour/.test(tw.axis.text), 'Tracewell: the trail on its ms axis with the culprit line: ' + JSON.stringify(tw.beats));
+    assert.ok(['sketch-to-building', 'before-after'].includes(by.feld.id) && by.feld.quotes.some((q) => /former brewery turned music school/.test(q)) && /brewery|music school/.test(by.feld.axis.text), 'Feld: sketch-to-building or before-after on the brewery: ' + by.feld.id + ' ' + by.feld.axis.text);
+    if (by.feld.id === 'sketch-to-building') assert.ok(by.feld.quotes.some((q) => /from the first sketch/.test(q)), 'Feld: the sketch quoted');
+    const os_ = by['osteria-lume'];
+    assert.equal(os_.id, 'clock', 'Osteria deals the clock: ' + os_.id);
+    assert.ok(os_.quotes.some((q) => /every afternoon/.test(q)) && os_.quotes.some((q) => /from 18:00/.test(q)), 'Osteria: the clock on "every afternoon" and "from 18:00": ' + os_.quotes.join(' | '));
+    assert.match(os_.axis.text, /^14:00 \(Assumed\) → 18:00 → 21:00 \(Assumed\)$/, 'Osteria: the axis 14:00 → 18:00 → 21:00 with the assumed hours marked');
+    assert.equal(by.nordlicht.id, 'dial', 'Nordlicht deals the dial: ' + by.nordlicht.id);
+    assert.ok(by.nordlicht.quotes.some((q) => /dimmable/.test(q)) && by.nordlicht.next?.id === 'converter' && /50,000 hours/.test(by.nordlicht.next.quote), 'Nordlicht: the dial, then the converter on "50,000 hours": ' + JSON.stringify(by.nordlicht.next));
+    const kh = by.kalkhof;
+    assert.equal(kh.id, 'clock', 'Kalkhof deals the clock of a stay: ' + kh.id);
+    assert.ok(kh.opens?.id === 'race' && /an hour south of Stuttgart/.test(kh.opens.quote) && /^the way there: "an hour south of Stuttgart"/.test(kh.beats[0]) && kh.next?.id === 'race', 'Kalkhof: the clock opened by the race: ' + JSON.stringify(kh.beats));
+    assert.ok(kh.quotes.some((q) => /sauna is in the old barn/.test(q)) && kh.quotes.some((q) => /Breakfast comes from our own farm/.test(q)), 'Kalkhof: the stay\'s beats from the brief: ' + kh.quotes.join(' | '));
+    ok('item 2: the r25 briefs deal the study\'s moves: ' + R25.map((r) => r.name + ' ' + by[r.name].id + ' (' + by[r.name].axis.text + ')').join('; '));
+    // forty briefs: nine moves or more, range-opened under 15%
+    const tally = {};
+    for (const [name, page, brief] of BRIEFS40) {
+      const m = md.dealMove({ brief, page, client: clientOf(brief) });
+      tally[m.id] = (tally[m.id] || 0) + 1;
+      for (const q of m.quotes) assert.ok(brief.includes(q), name + ': "' + q + '" is not verbatim');
+    }
+    assert.equal(BRIEFS40.length, 40);
+    assert.ok(Object.keys(tally).length >= 9 && (tally['range-opened'] || 0) / 40 < 0.15, '40 briefs spread over ' + Object.keys(tally).length + ' moves, range-opened ' + (tally['range-opened'] || 0) + ': ' + JSON.stringify(tally));
+    ok('item 2: 40 briefs spread over ' + Object.keys(tally).length + ' moves, range-opened ' + (tally['range-opened'] || 0) + ' of 40: ' + JSON.stringify(tally));
+    // the plan: the move line with the quotes, the axis and the beats; plan.json keeps it
+    for (const r of R25) {
+      const short = plan('r25-' + r.name, r.inputs, r.seed);
+      const m = short.p.move;
+      assert.ok(m && m.id === by[r.name].id || r.name === 'kalkhof', r.name + ': plan.json keeps the move: ' + JSON.stringify(m)?.slice(0, 200));
+      const ml = lineOf(short.out, 'move');
+      assert.ok(ml.startsWith(m.id + ' on ') && m.quotes.every((q) => ml.includes('"' + q + '"')) && ml.includes('axis ' + m.axis.text) && ml.includes('data-readout') && ml.includes('beats: ' + m.beats[0]), r.name + ': the short plan\'s move line: ' + ml);
+      const long = plan('r25-' + r.name, r.inputs, r.seed, { verbose: true });
+      assert.ok(/^ {15}Turn line in copy\.md: Turn: #<row> \| \w+ \| <what changes> \| axis: /m.test(long.out) && lineOf(long.out, 'move').startsWith(m.id + ' on '), r.name + ': the long form\'s move lines');
+      assert.ok(Buffer.byteLength(short.out) / 1024 < 7.5, r.name + ': the short plan ' + (Buffer.byteLength(short.out) / 1024).toFixed(2) + ' KB (under 7.5)');
+    }
+    ok('item 2: start.mjs plan prints the move line with its quotes, axis, readout and beats, the long form the Turn line; plan.json keeps the move');
   }
 } finally {
   fs.rmSync(work, { recursive: true, force: true });
