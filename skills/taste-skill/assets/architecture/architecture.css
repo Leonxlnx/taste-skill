@@ -355,18 +355,19 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 .ar-on .ar-hold[data-side="right"] :is(.ar-hold__head, .ar-hold__items) { grid-column: 1 / 5; }
 
 /* =====================================================================================================
-   11  indexed-build: a held stage of one screen over three to four screens of scroll; a numbered list of four or
-       five steps on the left lights in turn while one object at 40 to 50% of the width gains a layer a step (Tòpas,
+   11  indexed-build: a held stage of one screen over three to four screens of scroll; a list of four or five steps
+       on the left, each named in its own words (its hour or date before it when it has one, never 01, 02), lights in turn while one object at 40 to 50% of the width gains a layer a step (Tòpas,
        Attio). The steps are empty markers that scroll under the stage; the words are in the list.
    ===================================================================================================== */
 .ar-ib__grid { display: grid; gap: var(--s-7); }
 .ar-ib__index { display: grid; gap: var(--s-6); align-content: start; }
 .ar-ib__index h2 { max-width: 14ch; }
-.ar-ib__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); counter-reset: ar-ib; }
-.ar-ib__li { display: grid; grid-template-columns: 3ch minmax(0, 1fr); column-gap: var(--s-4); align-items: baseline; }
+.ar-ib__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+.ar-ib__li { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--s-4); align-items: baseline; }
+.ar-ib__li:has(> .ar-ib__n) { grid-template-columns: 6ch minmax(0, 1fr); }   /* the step's own hour or date (7:30, 1998) */
 .ar-ib__n { font-variant-numeric: tabular-nums; color: var(--muted); }
 .ar-ib__name { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(22px, 1.8vw, 28px); line-height: 1.15; }
-.ar-ib__note { grid-column: 2; max-width: 36ch; color: var(--muted); margin-top: var(--s-2); }
+.ar-ib__note { grid-column: -2; max-width: 36ch; color: var(--muted); margin-top: var(--s-2); }
 .ar-ib__object { position: relative; margin: 0; aspect-ratio: var(--ar-ib-ratio, 4 / 3); overflow: clip; max-width: 760px; }
 /* every layer stacked in one frame: in the stack the finished object shows (the last layer over the rest) */
 .ar-ib__object > [data-ar-state] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }

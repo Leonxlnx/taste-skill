@@ -14,14 +14,16 @@
   --hd-h1-ask: clamp(36px, 2.286vw + 27.09px, 60px);       /* 60 / 36: chooser, the question */
   --hd-h1-map: clamp(36px, 1.905vw + 28.57px, 56px);       /* 56 / 36: map-ground, two lines beside the map */
   --hd-h1-cell: clamp(34px, 1.524vw + 28.06px, 50px);      /* 50 / 34: cell-grid, two lines in the headline cell */
-  --hd-h1-list: clamp(24px, .762vw + 21.03px, 32px);       /* 32 / 24: list-hero, the line that says what the list is */
-  --hd-h1-badge: clamp(24px, .571vw + 21.77px, 30px);      /* 30 / 24: badge-on-field, the one line under the badge */
+  /* (a hero headline you can read, 40px or more at 1440: clean-8a item 4; r24 Tracewell's live-demo note at 26px under
+     a drawn name, "the real headline at body size") */
+  --hd-h1-list: clamp(28px, 1.143vw + 23.54px, 40px);      /* 40 / 28: list-hero, the line that says what the list is */
+  --hd-h1-badge: clamp(28px, 1.143vw + 23.54px, 40px);     /* 40 / 28: badge-on-field, the one line under the badge */
   --hd-h1-slide: clamp(34px, 2.476vw + 24.34px, 60px);     /* 60 / 34: slider-stage, each slide's headline on its picture */
   --hd-h1-wall: clamp(28px, 1.333vw + 22.8px, 42px);       /* 42 / 28: picture-wall, one line in the wall's gap */
-  --hd-h1-doc: clamp(26px, .571vw + 23.77px, 32px);        /* 32 / 26: plain-document, the document's first line */
-  --hd-h1-index: clamp(22px, .381vw + 20.51px, 26px);      /* 26 / 22: index-first, the one line over the work */
+  --hd-h1-doc: clamp(28px, 1.143vw + 23.54px, 40px);       /* 40 / 28: plain-document, the document's first line */
+  --hd-h1-index: clamp(28px, 1.143vw + 23.54px, 40px);     /* 40 / 28: index-first, the one line over the work */
   --hd-h1-news: clamp(24px, 1.524vw + 18.06px, 40px);      /* 40 / 24: news-front, the lead story's headline */
-  --hd-h1-demo: clamp(22px, .381vw + 20.51px, 26px);       /* 26 / 22: live-demo, the corner note over the product */
+  --hd-h1-demo: clamp(28px, 1.524vw + 22.06px, 44px);      /* 44 / 28: live-demo, the note's headline over the product */
   --hd-h1-reel: clamp(34px, 3.619vw + 19.89px, 72px);      /* 72 / 34: horizontal-reel, the first card's sentence */
 }
 /* a hero that sets its own top: under the header by --hd-top, the bottom by --hpadb */
@@ -271,7 +273,7 @@ main:has(> .hero--cell-grid) > :not(.hero) h2:not(:where(.h-display, .h-statemen
    row's picture stands at the top). Under 1024 the picture of the first row stands above the list, full width,
    taking what the screen leaves; the rows shrink to 28px names, 56px tall on a phone. */
 main > section.hero.hero--list-hero { display: flex; flex-direction: column; height: auto; min-height: var(--vh100, 100svh); max-height: none; --hd-top: var(--s-7);
-  --lh-row: min(clamp(56px, 3.048vw + 44.11px, 88px), calc((var(--vh100, 100svh) - 362px) / 6)); }   /* 362: the header, a two-line h1 with its lead, the gaps and the foot */
+  --lh-row: min(clamp(56px, 3.048vw + 44.11px, 88px), calc((var(--vh100, 100svh) - 380px) / 6)); }   /* 380: the header, a two-line h1 of 40px with its lead, the gaps and the foot */
 .hero--list-hero > .wrap { flex: 1 1 auto; height: auto; display: flex; flex-direction: column; }
 .hero--list-hero .lh-body { flex: 1 1 auto; height: auto; display: flex; flex-direction: column; }
 .lh-top { align-items: start; }
@@ -339,7 +341,7 @@ main:has(> .hero--list-hero) > :not(.hero) h2:not(:where(.h-display, .h-statemen
    the ring and one line under it, all lettering straight: never on a curve) is
    centred, 49% of the container wide at 1440 (627px; the ring 418px), the full container on a tablet and a phone,
    never taller than the screen allows; under it one centred line (the h1,
-   30px), a line of hours and place, and one small button. The rings draw once and the lettering fades in after
+   40px), a line of hours and place, and one small button. The rings draw once and the lettering fades in after
    (1.2s, CSS only); reduced motion shows the badge drawn. A phone shows the ring at two thirds of the width, the ribbon across it. */
 main > section.hero.hero--badge-on-field { height: var(--vh100, 100svh); --hd-top: 0px; padding-bottom: 0; overflow: hidden; isolation: isolate;
   --bf-w: min(calc((100vw - 2 * var(--gut)) * .49), calc((var(--vh100, 100svh) - var(--nav) - 300px) * 1.5)); --bf-b: calc(var(--bf-w) / 1.5);
@@ -374,8 +376,8 @@ main > section.hero.hero--badge-on-field { height: var(--vh100, 100svh); --hd-to
   main > section.hero.hero--badge-on-field { --bf-w: min(calc(100vw - 2 * var(--gut)), calc((var(--vh100, 100svh) - var(--nav) - 320px) * 1.5)); }
 }
 @media (max-width: 639px) {
-  main > section.hero.hero--badge-on-field { --bf-w: min(calc(100vw - 2 * var(--gut)), calc((var(--vh100, 100svh) - var(--nav) - 330px) * 1.5));
-    --bf-t: max(var(--s-6), calc((var(--vh100, 100svh) - var(--nav) - var(--bf-b) - 230px) / 2)); }
+  main > section.hero.hero--badge-on-field { --bf-w: min(calc(100vw - 2 * var(--gut)), calc((var(--vh100, 100svh) - var(--nav) - 340px) * 1.5));
+    --bf-t: max(var(--s-6), calc((var(--vh100, 100svh) - var(--nav) - var(--bf-b) - 240px) / 2)); }
   .hero--badge-on-field .bf-say { margin-top: var(--s-6); }
   .hero--badge-on-field .hero__lead { font-size: var(--t-small); max-width: 30ch; }
   .hero--badge-on-field .bf-act .btn { min-width: 200px; }
@@ -500,11 +502,11 @@ main:has(> .hero--picture-wall) > :not(.hero) h2:not(:where(.h-display, .h-state
 
 /* ---------------------------------------------------------------- plain-document
    The page opens as a plain document: no picture. One column on columns 1-6 (628px at 1440) from 64px under the
-   header (the header on the accent ground is the name band): the h1 at 32px, one sentence at 20px with inline links
+   header (the header on the accent ground is the name band): the h1 at 40px, one sentence at 20px with inline links
    (the house keeps a hero to about 32 words, so the studied 40-90 word paragraph and its list move to the next
    section), two buttons, then the first part of the document (a bold line and a code block, or the first lines of
    an article; no h2 in the hero). On columns 8-12, one track apart, the page's contents as a short list with the part in view
-   marked by a 2px accent rule. Type stays between 14 and 32px; the code is the only mono.
+   marked by a 2px accent rule. Type stays between 14 and 40px; the code is the only mono.
    Under 1024 the contents list follows the document in two columns where the screen is tall enough, else it is left
    out (the menu holds the same links); a phone shows its first four in two columns of 44px rows. The space over the
    h1 grows with the screen's height (12%, 64 to 128px), so a tall screen does not end on an empty band. */
@@ -554,7 +556,7 @@ main > section.hero.hero--plain-document { min-height: var(--vh100, 100svh); hei
 main:has(> .hero--plain-document) > :not(.hero) h2:not(:where(.h-display, .h-statement, .h-quiet, [data-scene] *)) { font-size: min(var(--t-h2), calc(var(--hd-h1-doc) * .86)); }
 
 /* ---------------------------------------------------------------- index-first
-   Under the header the work begins at once: one line that says what the studio makes (the h1, 26px, the only
+   Under the header the work begins at once: one line that says what the studio makes (the h1, 40px, the only
    headline, columns 1-9) with one button at the right of columns 10-12, then the grid of work, three pictures across
    the container in one shared ratio, each a link with a two-line caption at 14px (the name, the kind and year). The
    pictures take what the screen leaves (never taller than 1:1.8, never under 240px), so the row ends on the fold.
@@ -591,7 +593,7 @@ main > section.hero.hero--index-first { display: flex; flex-direction: column; m
   .hero--index-first .ix-grid > li:nth-child(n + 2) { display: none; }
   .hero--index-first .ix-pic { flex-basis: 280px; max-height: calc(100cqw * 1.6); }
 }
-.ix-more-h { font-size: var(--hd-h1-index); font-weight: 400; }
+.ix-more-h { font-size: clamp(22px, .381vw + 20.51px, 26px); font-weight: 400; }
 #more .ix-grid { margin-top: var(--head-gap, var(--s-8)); }
 #more .ix-all { margin-top: var(--s-8); }
 @media (max-width: 639px) { #more .ix-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -683,7 +685,7 @@ main:has(> .hero--news-front) > :not(.hero) h2:not(:where(.h-display, .h-stateme
 /* ---------------------------------------------------------------- live-demo
    The product itself is the first screen: a working whiteboard fills the screen under the header, edge to edge (an
    SVG layer of the section with a dot grid, a board already drawn on: a cafe floor plan with a note in the accent).
-   In the top-left corner on the container's line, one note: the h1 (26px, two lines), one line, one button, on a patch
+   In the top-left corner on the container's line, one note 480px wide: the h1 (44px, two lines), one line, one button, on a patch
    of the page ground that clears the dots. At the foot, centred, the product's own toolbar (select, pen, rectangle,
    ellipse, arrow, eraser, two colours, undo); the board works at once (heroes-d.js), with the mouse, a pen, a finger
    or the keys V P R O A E and Ctrl+Z. Without scripts, the drawn board and the note. A phone keeps the note on top,
@@ -713,7 +715,7 @@ main > section.hero.hero--live-demo > .ld-board { position: absolute; inset: var
 .ld-board .ld-obj .ld-label { pointer-events: all; }
 .ld-ui { position: relative; z-index: 1; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding-top: var(--s-6); padding-bottom: var(--s-6); pointer-events: none; }
 .ld-ui > * { pointer-events: auto; }
-.ld-note { width: min(100%, 340px); background: var(--bg); box-shadow: 0 0 0 20px var(--bg); border-radius: 2px; }
+.ld-note { width: min(100%, 480px); background: var(--bg); box-shadow: 0 0 0 20px var(--bg); border-radius: 2px; }
 :root:root .hero.hero.hero--live-demo h1 { margin: 0; font-size: var(--hd-h1-demo); line-height: 1.2; font-weight: 500; max-width: none; text-wrap: balance; }
 .ld-note .hero__lead { margin: var(--s-3) 0 0; font-size: var(--t-body); line-height: 1.5; color: var(--muted); max-width: none; }
 .ld-note .btn-row { margin-top: var(--s-5); }

@@ -63,7 +63,7 @@ items in a column), and `day-journey` keeps the hour's picture in the grid (colu
 | `long-read` | the makers' argument in one column, facts in the margin | someone who signs, 250 to 450 words |
 | `day-journey` | the day as one held stage: a screen an hour for three or four hours, the hour's picture in the grid changes while it is pinned and the ground warms from morning to evening, a bar keeps the hour | hours or seasons in the brief |
 | `held-column` | one picture held in a column at about half the width while three items pass beside it and change it | three items of one kind, a photograph each |
-| `indexed-build` | a numbered list of four or five steps lights in turn while one object beside it gains a layer a step | a process that builds one thing, a picture or part at each step |
+| `indexed-build` | a list of four or five steps, each named in its own words or its hour, lights in turn while one object beside it gains a layer a step | a process that builds one thing, a picture or part at each step |
 | `backdrop-statements` | the opening as three or four photographs, one a screen, each under one short statement | three or four photographs of the client's own work or place |
 | `chapter-half` | a half panel that takes each chapter's photograph while the words scroll beside it | three or four chapters, a photograph each (or one tone of the palette) |
 | `growing-line` | one short line drawn from the hero to the first sentence of the story | a thread the line can be, a first sentence at the top of the next section |
@@ -78,13 +78,14 @@ Steirereck). Each has a demo page with real content in `assets/architecture/demo
 
 - **`held-column`**: a picture held in seven of the twelve columns (about 50% of the width, at most
   80% of the screen's height) for about 2 screens while three items of about 0.8 screen pass beside it.
-- **`indexed-build`**: a section of about 3.5 screens with one held screen: a numbered list of four or
-  five steps lit in turn, a step every 0.6 screen, and one object at 40 to 50% of the width, a layer a step.
+- **`indexed-build`**: a section of about 3.5 screens with one held screen: a list of four or
+  five steps lit in turn (each named in its own words, its hour or date before it when it has one, never 01, 02), a step every 0.6 screen, and one object at 40 to 50% of the width, a layer a step.
 - **`backdrop-statements`**: up to five photographs over the whole screen behind the opening, one a
   screen; one statement of at most three lines at about 48px, bottom left. Nothing holds past a screen.
 - **`chapter-half`**: the left half of the screen held for 2 to 3 screens, a photograph a chapter (the
   room, the dish, the glass); a chapter without one takes one tone of the page's palette (the ground's
-  deeper step or the brand colour), the same for every such chapter, never a new hue a chapter. A heading
+  deeper step, or the brand colour on a loud page only: a calm page's held stage never stands on a colour, the
+  gate's `accent-wide`), the same for every such chapter, never a new hue a chapter. A heading
   crosses the seam only where it holds its contrast on both sides all the way up the screen.
 - **`growing-line`**: one short 2px line in the ink, drawn over the first screen of scroll from the hero
   to the first real sentence at the top of the next section, inside the space the two take (never a

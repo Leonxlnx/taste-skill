@@ -48,7 +48,8 @@ Five lines from round 20, flat and rewritten (same facts, nothing invented):
    on the voice card, 2 to 7 words; the category and the place or buyer go in the lead when the h1
    leaves them out. For a game: its name, genre and release date or status from the brief. A bare
    category label as the h1 ("Yoga studio in Brooklyn") is what this replaces: copy-lint WARNs it unless
-   the voice card chose that form (9 or 12).
+   the voice card chose that form (9 or 12). A headline of links (the doors hero) names neither who nor what: its
+   lead names the client and what it does ("Ofenhaus, a wood-oven bakery in Freiburg"; copy-headline FAILs it, r24 Feld).
 2. **The first screen holds one hard fact:** a number, a place, a price or a date; the brief's, else an
    assumed one marked `data-assumed` (opening hours or the district).
 3. **At most 32 words** with the headline, the lead and the terms. A place's lead is the fact and

@@ -35,6 +35,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { wordBudget } from './lib/study-measure.mjs';
 import { carries } from './lib/hero-carry.mjs';
+import { calmTemper } from './lib/calm-colour.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SKILL = path.resolve(here, '..');
@@ -443,20 +444,37 @@ export function wordmarkWeight(family, want = 600) {
   return [...fw.list].sort((a, b) => Math.abs(a - want) - Math.abs(b - want) || b - a)[0];
 }
 
-/* the wordmark: one treatment for the client's name, in the header and large once */
+/* the wordmark: one treatment for the client's name, in the header, and large once at most (clean-8a item 3; r24
+   Tracewell: the overused swap drew a software page's name in Newsreader 600 and the plan set it large on the hero, so
+   the builder put a huge serif name over the real headline at body size, "upside down" to both critics; Nordlicht: Libre
+   Caslon Display on a sans page; Kalkhof: a large wordmark the hero template has no place for). The name takes the
+   page's own face, the display face of its pairing (an overused face too: the page is set in it, and the move makes
+   the mark), with a quiet move on a calm page (tracking, a pair, a join, a stack). A serif only where the pairing's
+   display face is one and the brief names a serif or the face, or the trade is one where the owner takes a serif mark
+   (SERIF_TRADE: a press, a writer or a type foundry, a law firm or a notary, a winery or a wine merchant, a bookshop);
+   a serif display face anywhere else draws the name in its sans sibling, the pairing's text face. Large only where
+   the hero is the name (its h1 or its picture idea), in the footer where the footer's large wordmark was dealt, on the
+   close where a page-wide word holds the hero, on a loud page's close; else nowhere: in the hero the name never stands
+   larger than the headline, the headline is the hero.
+   o: page, brief, trade, temper, seed, face (the display face), text (the text face), cls (the pairing's class),
+   weight, picture (dealPicture's), heroWordmark (the hero is the name), footer (the footer's large wordmark) */
+export const SERIF_TRADE = /\b(?:type ?foundry|typefaces?|letterpress|publish(?:er|ers|ing)|small press|press|writer|author|poet|novelist|bookshops?|bookstores?|booksellers?|law ?firm|lawyers?|solicitors?|notary|attorneys?|winery|wineries|vineyards?|wine (?:merchant|estate|maker|shop)s?|vintners?)\b/i;
+const SERIF_CLASS = new Set(['serif', 'slab', 'didone', 'blackletter']);
 export function dealWordmark(o = {}) {
-  const page = String(o.page || ''), brief = String(o.brief || '');
-  const idx = readJson('assets/type/index.json', { overused: { faces: [], instead: [] } });
+  const page = String(o.page || ''), brief = String(o.brief || ''), calm = calmTemper(o.temper);
   const face = String(o.face || '');
-  const over = (idx.overused?.faces || []).some((f) => f.toLowerCase() === face.toLowerCase()) && !brief.toLowerCase().includes(face.toLowerCase());
-  const insteadList = idx.overused?.instead || [];
-  const wmFace = over && insteadList.length ? insteadList[Math.floor(rng((o.seed ?? 1) + ":wm-face")() * insteadList.length)] : face || "<display face>";
-  const quiet = ['software', 'tech'].includes(page) || SERIOUS.test(brief);
-  // large once: the hero when the hero or the picture idea is the name, the footer when the footer's large wordmark was
-  // dealt, the close when a page-wide word holds the hero, else the hero or the close by the seed
+  // (the pairing: its class and text face, from the type library when the caller leaves them out)
+  const pair = (readJson('library/type.json', []) || []).find((t) => String(t.display?.family || '').toLowerCase() === face.toLowerCase()) || {};
+  const cls = String(o.cls || pair.class || ''), text = String(o.text || pair.text?.family || '');
+  const serif = SERIF_CLASS.has(cls) || /\bserif\b(?!.*\bsans\b)/i.test(face) && !/\bsans\b/i.test(face);
+  const named = new RegExp('\\bserif\\b', 'i').test(brief) || (!!face && brief.toLowerCase().includes(face.toLowerCase()));
+  const serifOk = named || SERIF_TRADE.test(brief + ' ' + String(o.trade || ''));
+  const sibling = serif && !serifOk && !!text && text.toLowerCase() !== face.toLowerCase();
+  const wmFace = sibling ? text : face || '<display face>';
+  const quiet = calm || ['software', 'tech'].includes(page) || SERIOUS.test(brief);
   const id = o.picture?.pick?.id || '';
-  const big = id === 'type wordmark' || o.heroWordmark ? 'hero' : o.footer ? 'footer' : id === 'type page-word' ? 'close' : rng((o.seed ?? 1) + ':wordmark')() < 0.5 ? 'hero' : 'close';
-  return { face: wmFace, over, quiet, big, weight: wordmarkWeight(wmFace, Number(o.weight) || 600) };
+  const big = id === 'type wordmark' || o.heroWordmark ? 'hero' : o.footer ? 'footer' : id === 'type page-word' || !calm ? 'close' : 'none';
+  return { face: wmFace, sibling, quiet, big, weight: wordmarkWeight(wmFace, Number(o.weight) || 600) };
 }
 
 export function studyLines({ budget, scale, wordmark, name = '<client name>', page = '<kind>', brief = '', heroName = false } = {}) {
@@ -464,7 +482,7 @@ export function studyLines({ budget, scale, wordmark, name = '<client name>', pa
   return {
     words: 'about ' + budget.target + ' words in main over about ' + budget.screens + ' screens (' + budget.lo + ' to ' + budget.hi + '; about 40 a section, nav and footer not counted; the gate WARNs over ' + budget.warn + '). Each section runs 0.85 to 1.4 screens' + (budget.held ? ', the held stage 2 to 4 with a line or two a beat' : '') + '; cut sentences before sections: pictures carry what words would say.',
     scale: scale.line + '. Everywhere else the headings keep one size; this is the one place the page jumps: put data-scale-jump on the element that makes it' + ({ 'edge-word': ' (with the type kit class tt-edge)', 'figure-unit': ' (with tt-figure)', 'statement-text': ' (with tt-statement)' }[scale.id] || '') + ', and the gate\'s heading-scale leaves that one element alone.',
-    wordmark: (wordmark.quiet ? 'a quiet move (tracking, a pair, a join or a stack)' : 'one move the letters allow (a join, a stack, a dip, a drawn form or dot when the brief names it)') + ': node <skill>/scripts/type.mjs wordmark --name "' + name + '" --family "' + wordmark.face + '" --weight ' + wordmark.weight + ' --move auto --page ' + page + ' --brief "' + wholeBrief(brief) + '" --out assets/wordmark.svg. ' + (heroName ? 'The hero\'s h1 is the name: drawn large there, once; the header carries the mark, the links and the action, never the name again (the template\'s rule); nowhere else large.' : 'In the header at nav size, and once large ' + (wordmark.big === 'footer' ? 'in the footer (as the footer line says)' : wordmark.big === 'close' ? 'on the close (as the close line says)' : 'on the ' + wordmark.big + ' (the full column width)') + '; nowhere else large.') + (wordmark.over ? ' (The dealt display face is on the type kit\'s overused list, so the name is drawn in ' + wordmark.face + '.)' : ''),
+    wordmark: (wordmark.quiet ? 'a quiet move (tracking, a pair, a join or a stack)' : 'one move the letters allow (a join, a stack, a dip, a drawn form or dot when the brief names it)') + ', in the page\'s own face: node <skill>/scripts/type.mjs wordmark --name "' + name + '" --family "' + wordmark.face + '" --page-face --weight ' + wordmark.weight + ' --move auto' + (wordmark.quiet ? ' --quiet' : '') + ' --page ' + page + ' --brief "' + wholeBrief(brief) + '" --out assets/wordmark.svg. ' + (heroName ? 'The hero\'s h1 is the name: drawn large there, once; the header carries the mark, the links and the action, never the name again (the template\'s rule); nowhere else large.' : wordmark.big === 'none' ? 'In the header at nav size, and nowhere large: in the hero the name never stands larger than the headline, the headline is the hero.' : 'In the header at nav size, and once large ' + (wordmark.big === 'footer' ? 'in the footer (as the footer line says)' : wordmark.big === 'close' ? 'on the close (as the close line says)' : 'on the ' + wordmark.big + ' (the full column width)') + '; nowhere else large' + (wordmark.big === 'hero' ? '' : ', and in the hero never larger than the headline') + '.') + (wordmark.sibling ? ' (The pairing\'s display face is a serif this page does not call for, so the name is drawn in its sans sibling, ' + wordmark.face + '.)' : ''),
   };
 }
 

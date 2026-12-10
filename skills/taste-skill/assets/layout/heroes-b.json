@@ -426,7 +426,7 @@
    "name": "Object with name left and price right",
    "from": "Shops for one hero product (a lamp, a bike, a ring, a speaker) that stand it full height in the middle with its name at its left and the price and one small button at its right, all on one line at mid height",
    "demo": "hero-object-flank.html",
-   "job": "The product stands full height in the middle (a cut-out or render on the page's ground, 85% of the screen under the bar); its name is the h1 at its left (52px, the kind of thing in grey on the second line) and the price with one small pill at its right, on the same line at mid height. Nothing above or below.",
+   "job": "The product stands full height in the middle (a cut-out or render on the page's ground, 85% of the screen under the bar); its name is the h1 at its left (52px, the kind of thing in grey on the second line) with one lead under it (what it is and where it is made, 18 words at most), and the price with its terms and one small pill at its right, on the same line at mid height. Nothing above or below.",
    "types": {
     "product": 3,
     "software": 0,
@@ -453,8 +453,8 @@
    },
    "grid": {
     "object": "behind the words in a picture box across the container (a wide picture reaches both container lines), from 4% to 97% of the hero's height under the bar; the render contained in it and anchored at its foot, so it is drawn by its height (about 57% of the width at 1440)",
-    "name": "on the left line at mid height, at most 8.5em: the name on line one, the kind of thing in --muted on line two",
-    "buy": "on the right line, the same mid line: the price (16px, its material or finish in 14px under it) and one 36px pill",
+    "name": "on the left line at mid height, at most 8.5em: the name on line one, the kind of thing in --muted on line two, the lead under it at the lead size (26ch at 1440, 20ch to 1279): the hero rule's headline and lead",
+    "buy": "on the right line, the same mid line: the price (16px, its terms in 14px under it: delivery, the finish or the warranty) and one 36px pill",
     "below": "a tablet sets the name and the buy row on the hero's foot; a phone puts the object on top (the space left, at least 260px), the name under it and the price and pill on one row. The h1 is small, so every h2 on the page is 85% of it at most (heroes-b.css sets --t-h2 on a page with this hero: the gate FAILs an h2 as large as the h1)"
    },
    "at1440": {
@@ -478,7 +478,8 @@
     "name and price too small to read as a headline for an unknown brand",
     "a busy lifestyle photograph instead of a studio shot or render",
     "words over the object's busiest part: the name and price stand where the object leaves air",
-    "section headings at the kit's 56px under a 47px name: keep every h2 under the h1"
+    "section headings at the kit's 56px under a 47px name: keep every h2 under the h1",
+    "no lead: the h1 is the name and its kind, so the lead says what it is and where it is made, and the terms stand under the price"
    ],
    "scales": [
     "quiet"

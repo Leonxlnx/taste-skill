@@ -8005,7 +8005,9 @@ function lib(itemContext) {
     const credits = LIBRARY.test(document.body.innerText || '') ? (document.body.innerText.match(new RegExp(LIBRARY.source, 'ig')) || []).slice(0, 6) : [];
     return {
       vw, vh, heads, big, title: document.title || '', description: meta ? meta.getAttribute('content') || '' : '', brand: brandEl ? full(brandEl).slice(0, 40) : '',
-      h1: h1 ? { id: idOf(h1), sel: sel(h1), text: full(h1) || drawnName(h1), doc: doc(h1) } : null, after, heroText: heroText.replace(/\s+/g, ' ').trim().slice(0, 3000),
+      h1: h1 ? { id: idOf(h1), sel: sel(h1), text: full(h1) || drawnName(h1), doc: doc(h1),
+        // a headline of links (the doors hero): two or more links and no words of its own outside them
+        links: h1.querySelectorAll('a').length >= 2 && ![...h1.childNodes].some((n) => n.nodeType === 3 ? n.nodeValue.trim() : n.nodeType === 1 && !n.matches('a') && full(n)) ? h1.querySelectorAll('a').length : 0 } : null, after, heroText: heroText.replace(/\s+/g, ' ').trim().slice(0, 3000),
       heroScale: (h1 && h1.closest('[data-hero-scale]')?.getAttribute('data-hero-scale')) || (hero && hero.getAttribute('data-hero-scale')) || '',
       hero: hero ? { sel: sel(hero), doc: doc(hero) } : null, last: last && last !== hero ? { sel: sel(last), doc: doc(last), text: label(last.querySelector('h1, h2, h3') || last) } : null,
       previewEvidence, offerFindings, ctas, closeLinks, priced: priced.filter((p) => !p.act).map(({ el, act, ...p }) => p), longBare, links, pages, navLinks, credits,
@@ -10075,6 +10077,13 @@ function copyChecks(P) {
       if (!inHero) f('copy-headline', 'FAIL', P.h1, `"${P.h1.text.slice(0, 60)}": neither the h1, the hero notice nor the lead names what is sold (${T.category.slice(0, 4).join(', ')}, from ${T.from})`);
       const who = [...T.audience, ...T.place];
       if (inHero && !KNOWN && who.length && !holdsAny(heroAll, who)) f('copy-headline', 'FAIL', P.h1, `the hero (h1, hero notice and lead) names neither the buyer nor the place (${who.slice(0, 4).join(', ')})`);
+    }
+    // the hero names the client or what it does in its headline or lead (clean-8c item 3; r24 Feld: "Library Kindergarten
+    // Music school", three door links as the h1, "doesn't say who this is"): a headline of links says neither, so the
+    // lead under it names the client (the <title> up to its colon, or the header's wordmark)
+    if (P.h1.links) {
+      const name = [String(P.title || '').split(/[:|\u2013\u2014]|\s-\s/)[0], String(P.brand || '').split(',')[0]].map((x) => x.trim()).filter((x) => x.length >= 2);
+      if (name.length && !holdsAny(`${P.after || ''} ${P.heroText || ''}`, name.map(norm).filter(Boolean))) f('copy-headline', 'FAIL', P.h1, `the h1 is ${P.h1.links} links ("${P.h1.text.slice(0, 48)}"), which say neither who the client is nor what it does, and the lead does not name ${name[0]}: start the lead with the name and what it does ("${name[0]}, ...")`);
     }
     // (a dealt display hero sets the client's name alone at display size, as the hero rule allows only the name or four
     // words there: a one-word h1 that is the name keeps the rule, no WARN; lib/display-name.mjs, clean-6b item 6, r23

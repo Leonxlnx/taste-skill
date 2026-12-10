@@ -9,13 +9,14 @@
 <link rel="stylesheet" href="../motion/motion.css">
 <link rel="stylesheet" href="sections.css">
 <style data-section>
-/* sec-steps-sticky-rolling-numeral: three steps beside one giant numeral that rolls. The h2 opens the section; under it
+/* sec-steps-sticky-rolling-numeral: three steps beside one giant figure that rolls. The h2 opens the section; under it
    the steps run in columns 1 to 6, each a title, two or three lines and one fact. With motion on a desktop columns 8 to
-   12 hold one numeral in the display face at about 280px, sticky in the middle of the screen: as each step crosses the
-   middle its digits roll up to the step's number (700ms, ease-out) and the other steps wait hidden, one at a time
+   12 hold one figure in the display face at about 280px, sticky in the middle of the screen: as each step crosses the
+   middle its digits roll up to the step's own hour, day or year (700ms, ease-out; never a count, 01, 02: SKILL.md,
+   Never; a blank digit is a figure space) and the other steps wait hidden, one at a time
    (data-scroll="steps"). Each step is about two thirds of a screen tall there, so the roll settles before the next.
    Phones, reduced motion, no script and still shots show the three steps side by side (one under the other on a
-   phone), each with its own numeral at 72px above its title. */
+   phone), each with its own hour at 72px above its title. */
 [data-pattern="sec-steps-sticky-rolling-numeral"] {
   & h2 { max-width: 14ch; }
   & .run { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
@@ -43,14 +44,14 @@
 <main>
 <section data-pattern="sec-steps-sticky-rolling-numeral" class="brand-place ground-base">
 <div class="wrap">
-    <h2 data-reveal="lines">How therapy starts here</h2>
+    <h2 data-reveal="lines">One day at the oven</h2>
     <div class="run" data-scroll="steps">
       <ol class="steps" data-reveal="stagger">
-        <li data-step><span class="nr" aria-hidden="true">01</span><h3>A first call</h3><p>Twenty minutes on the phone to hear what brings you, and whether we fit.</p><p class="fact">Free, within a week</p></li>
-        <li data-step><span class="nr" aria-hidden="true">02</span><h3>Three meetings</h3><p>We get to know each other and the question you came with. You can stop after any of them.</p><p class="fact">50 minutes each</p></li>
-        <li data-step><span class="nr" aria-hidden="true">03</span><h3>A plan, written down</h3><p>How often we meet, for how long, and what we look at first. Your insurer gets a copy if you want one.</p><p class="fact">Yours to keep</p></li>
+        <li data-step><span class="nr" aria-hidden="true">4:00</span><h3>The ovens are lit</h3><p>Two bakers shape the sourdough that rested overnight while the stone takes the heat.</p><p class="fact">Rye, spelt and wheat</p></li>
+        <li data-step><span class="nr" aria-hidden="true">7:00</span><h3>The door opens</h3><p>The first loaves are still warm on the racks, and the coffee is on.</p><p class="fact">Monday to Saturday</p></li>
+        <li data-step><span class="nr" aria-hidden="true">12:00</span><h3>The second bake</h3><p>Rolls and the day's cake come out for lunch; what is left at six goes to the food bank.</p><p class="fact">Until 18:00</p></li>
       </ol>
-      <div data-stage aria-hidden="true"><div class="roll"><span class="col">0</span><span class="col"><span class="strip"><span>1</span><span>2</span><span>3</span></span></span></div></div>
+      <div data-stage aria-hidden="true"><div class="roll"><span class="col"><span class="strip"><span>&#8199;</span><span>&#8199;</span><span>1</span></span></span><span class="col"><span class="strip"><span>4</span><span>7</span><span>2</span></span></span></div></div>
     </div>
 </div>
 </section>

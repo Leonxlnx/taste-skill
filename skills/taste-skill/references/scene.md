@@ -77,7 +77,9 @@ and clip-path. Keep a page's own rules to the same.
 
 ## The ground
 
-`data-ground="<hex, colour or --token>"` on a scene names its ground. A plain name works too: a
+`data-ground="<hex, colour or --token>"` on a scene names its ground. Every section after the hero takes the page
+ground unless it names another: a held stage's track or a plain section without `data-scene` or `data-ground` stands on
+`--p-bg`, never on the ground of the scene before it (clean-8c; r24 Kalkhof's track went dark). A plain name works too: a
 palette role (`surface`, `inverse`, `brand`), a tone the palette defines as `--<name>`, or a grounds-kit
 surface (`limewash` paints its flat base). A name the page does not define keeps the page's own
 ground, so check the colour on screen. The script mixes the page's
@@ -100,7 +102,8 @@ A brand or accent field (`data-ground` naming the accent or `brand`, or `.ground
 body text keeps its hue and steps in lightness until that text's ink reads 7:1 (`scene.js`, and
 `system.js` for a `.ground-brand` box with no scene ground); a field with display type alone keeps
 the bright accent. Leave the colour to the kit: no hand-darkened field. On the brand field the
-kit's primary fills with the field's ink and the secondary outlines in it.
+kit's primary fills with the field's ink and the secondary outlines in it, a scene on `data-ground="--p-accent"` too
+(never a lighter tint of the field). On a calm page the brand colour is the ground of one muted scene at most (`grounds.md`).
 
 ## Phones, reduced motion, no script
 

@@ -46,6 +46,8 @@ html.op-on main > [data-opening][data-op-gone] .op-leaves { visibility: hidden; 
 /* ---------------------------------------------------------------- shrink-into-intro */
 html.op-on main > [data-opening="shrink-into-intro"] { background: transparent; }
 html.op-on main > [data-opening="shrink-into-intro"] :is(.hero__bg, [data-op-picture], [data-op-cross]) { will-change: transform, clip-path; }
+/* a <picture class="hero__bg"> shrinks by its img, laid out whole in the picture's box as openings.js places it */
+html.op-on main > [data-opening="shrink-into-intro"] picture:is(.hero__bg, [data-op-picture]) > img { position: absolute; inset: 0; }
 /* the crossing pictures lie over the hero's own, as large; each comes in over 320ms as its 0.3 screen arrives */
 html.op-on main > [data-opening="shrink-into-intro"] [data-op-cross] {
   display: block; position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; max-width: none;

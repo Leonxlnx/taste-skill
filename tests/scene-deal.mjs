@@ -50,7 +50,7 @@ const holds = (scenes, big, what) => {
 };
 
 // fix-37 item 1: every plan holds a colour idea, and its scenes take their grounds from it: at least two scenes after
-// the hero on a ground that is not white, cream or pale grey
+// the hero on a ground that is not white, cream or pale grey (one for colour blocks on a calm page: clean-8a item 1)
 const IDEAS = {};
 const colourHolds = (p, out, what) => {
   assert(p.colour && sd.COLOUR_IDEAS.includes(p.colour.id) && p.colour.why, what + ': plan.json colour { id, why }: ' + JSON.stringify(p.colour));
@@ -62,7 +62,8 @@ const colourHolds = (p, out, what) => {
   const hex = p.colour.hex || {};
   if (Object.keys(hex).length) {
     const strong = p.scenes.slice(1).filter((s) => { assert(hex[s.ground], what + ': no value for ' + s.ground); return !sd.isPale(hex[s.ground]); }).length;
-    assert(strong >= Math.min(2, p.scenes.length - 1), what + ' (' + p.palette + ', ' + p.colour.id + '): ' + strong + ' scenes after the hero on a ground that is not white, cream or pale grey: ' + p.scenes.map((s) => s.ground + ' ' + hex[s.ground]).join(' · '));
+    // (colour blocks on a calm page: one muted scene, clean-8a item 1)
+    assert(strong >= Math.min(p.colour.id === 'colour-blocks' && p.temper !== 'loud' ? 1 : 2, p.scenes.length - 1), what + ' (' + p.palette + ', ' + p.colour.id + '): ' + strong + ' scenes after the hero on a ground that is not white, cream or pale grey: ' + p.scenes.map((s) => s.ground + ' ' + hex[s.ground]).join(' · '));
     if (/all of this dark palette/.test(out)) for (const s of p.scenes) if (s.role === 'practical') assert(sd.isPale(hex[s.ground]) === false, what + ': a pale practical slab on a dark palette');
   }
   IDEAS[p.colour.id] = (IDEAS[p.colour.id] || 0) + 1;
@@ -214,8 +215,10 @@ try {
       else assert(!['kalkwand', 'halde', 'osteria'].includes(name), name + ': a page with photographs without the photos lines');
       // fix-37 item 2: the pairing with how each face is used, and the heading roles name the display face and their sizes
       // (clean-1 item 1: calm sizes, the statement 3.5 to 5vw, the hero up to 7vw, no giant display words)
-      assert(/^  type use +\S.*the hero headline \(up to 7vw\), every statement heading \(3\.5 to 5vw/m.test(out) && p.typeUse, name + ': the plan prints the type use line');
-      assert(/headings: D display \(\.h-display\) 5 to 7vw on one line in \S.* S statement \(\.h-statement\) 3\.5 to 5vw in \S/.test(out), name + ': the heading roles name the display face and their sizes');
+      // (clean-8c item 3: beside a quiet hero that is not the name, the statement stands at the h1's size or under)
+      const quietHero = /^  type use +\S.*the hero headline \(about \d+px at 1440, the largest heading of the page\), every statement heading at that size or under \(never larger than the h1/m.test(out);
+      assert((quietHero ? p.heroScale === 'quiet' : /^  type use +\S.*the hero headline \(up to 7vw\), every statement heading \(3\.5 to 5vw/m.test(out)) && p.typeUse, name + ': the plan prints the type use line');
+      assert((quietHero ? /headings: D display \(\.h-display\) 5 to 7vw on one line in \S.* S statement \(\.h-statement\) at the h1’s \d+px or under \(the hero is quiet\) in \S/ : /headings: D display \(\.h-display\) 5 to 7vw on one line in \S.* S statement \(\.h-statement\) 3\.5 to 5vw in \S/).test(out), name + ': the heading roles name the display face and their sizes');
       assert(!/ mono | Mono /.test(p.typeUse) || /code only/.test(p.typeUse), name + ': a mono outside code: ' + p.typeUse);
       assert(/Built as dealt: its data-ar-track/.test(out), name + ': the architecture line says built as dealt');
       rows.push(name + ' ' + seed.slice(-1) + ': ' + p.hero + ' / ' + p.picture.id + ' / ' + p.architecture + ' / big ' + p.big.id + ' on ' + p.big.row + ' / ' + p.scenes.map((s) => s.role + ':' + s.heading[0]).join(' '));

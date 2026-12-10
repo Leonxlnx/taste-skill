@@ -1843,6 +1843,14 @@ html[data-action="ink"] :is(a, button, input, select, textarea, [role="button"])
     }
   }
 }
+/* A scene on the brand ground (data-ground naming the accent or brand) takes the brand field's pair as .ground-brand does
+   (clean-8a item 1; r24 Tracewell: the dark-ground rule above lifted the accent to a lighter tint of itself on the rust
+   scene.js deepened it to, salmon buttons on rust, "muddy"): the primary fills with the scene's ink and takes the ground
+   for its label (the ink reads 7:1 on a field under body text, 4.5:1 at least on any), the secondary outlines in the ink;
+   never the brand colour or a tint of it on its own ground */
+:root:root:root section[data-scene]:is([data-ground="--p-accent" i], [data-ground="--accent" i], [data-ground="brand" i], [data-ground="accent" i]) .btn.btn--primary:not(:is(.ground-inverse, .ts-gradient, [data-tone="light"]) .btn) { background: var(--ink); color: var(--bg); border-color: transparent; }
+:root:root:root section[data-scene]:is([data-ground="--p-accent" i], [data-ground="--accent" i], [data-ground="brand" i], [data-ground="accent" i]) .btn.btn--primary:not(:is(.ground-inverse, .ts-gradient, [data-tone="light"]) .btn):is(:hover, :active) { background: color-mix(in oklab, var(--ink) 88%, var(--bg)); }
+:root:root:root section[data-scene]:is([data-ground="--p-accent" i], [data-ground="--accent" i], [data-ground="brand" i], [data-ground="accent" i]) .btn.btn--secondary:not(:is(.ground-inverse, .ts-gradient, [data-tone="light"]) .btn) { background: transparent; color: var(--ink); border-color: var(--ink); }
 /* A gradient band is no inverse ground: its button is the pair the gradient tool chose against the band's own pixels
    (--gradient-action: the page's action, else its inverse, else the band's ink, the first at 3:1). Without it, on a
    dark page the page's own action: the show field is dark on every page (r8: a near-black button on a near-black band). */
