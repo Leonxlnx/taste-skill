@@ -1228,7 +1228,22 @@ if (cmd === 'deal') {
   const defaultSections = path.join(dir,'sections.txt');
   const sectionPlan = opt('section-plan', fs.existsSync(defaultSections) ? defaultSections : undefined);
   if (sectionPlan !== undefined && typeof sectionPlan !== 'string') throw new Error('--section-plan needs a text file with one line per section');
-  const planRows = sectionPlan === undefined ? [] : fs.readFileSync(sectionPlan,'utf8').trim().split(/\r?\n/).filter(row => row.trim());
+  const fileRows = sectionPlan === undefined ? [] : fs.readFileSync(sectionPlan,'utf8').trim().split(/\r?\n/).filter(row => row.trim());
+  // the hero row is named (clean-9d item 2; r25 Osteria and Feld: the first line of sections.txt was silently the hero,
+  // and Osteria's first plan, written without one, dealt #pasta the hero): the row whose family is hero is the hero and
+  // stands first; a plan without one is read with the hero added before its first row (#top, showing what that row
+  // shows), and the plan says so (its hero row line, plan.json heroRow). --sections N with N rows counts the hero among
+  // them: the first row is the hero
+  const HERO_ROW = /(?:^|\|)\s*family\s+hero\s*(?=\||$)/i;
+  const heroRow = (() => {
+    const at = fileRows.findIndex(r => HERO_ROW.test(r));
+    if (!fileRows.length || at === 0 || (at < 0 && opt('sections') && Number(opt('sections')) === fileRows.length)) return null;
+    if (at > 0) return { moved: rowName(fileRows[at].split('|')[0].trim()), from: at + 1 };
+    const ids = new Set(fileRows.map(r => r.split('|')[0].trim())), id = ['#top', '#hero', '#intro'].find(x => !ids.has(x)) || '#top';
+    const what = (fileRows[0].match(/(?:^|\|)\s*shows\s+([^|]+?)\s*(?:\||$)/i) || [])[1];
+    return { added: id, before: rowName(fileRows[0].split('|')[0].trim()), row: id + ' | the name, what it is and the main action | family hero | shows ' + (what || 'the subject of the page') + ' | the hero, added by the deal' };
+  })();
+  const planRows = !heroRow ? fileRows : heroRow.added ? [heroRow.row, ...fileRows] : [fileRows[heroRow.from - 1], ...fileRows.filter((r, i) => i !== heroRow.from - 1)];
   // a form at the close is the end (clean-8a item 5; r24 Nordlicht: the order form #order, then a #close row dealt the
   // creed card, "the page ends twice"): a section plan whose last row is a close and whose row before it holds the
   // page's form ends on that form; the close row folds into it (its line goes into the form's heading or lead), so
@@ -2082,7 +2097,7 @@ if (cmd === 'deal') {
   // at 12 to 22vw; plan.json keeps the key with no moments (scene-deal.mjs typeEvents stays for a later opt-in)
   const typeEv = { statement: [3.5, 5], hero: 7, moments: [] };
   const plan = {
-    architecture: architecture.pick.id, opening, ...(foldedClose ? { foldedClose } : {}),
+    architecture: architecture.pick.id, opening, ...(foldedClose ? { foldedClose } : {}), ...(heroRow ? { heroRow: heroRow.added ? { added: heroRow.added, before: heroRow.before } : { moved: heroRow.moved, from: heroRow.from } } : {}),
     ...(photoGrade ? { grade: photoGrade } : {}), typeEvents: typeEv,
     scenes, moment: big,
     picture: { id: pictureDeal.pick.id, family: pictureDeal.pick.family, returns: pictureDeal.returns }, words: wordsDeal, scale: scaleDeal.id, wordmark: { face: wordmarkDeal.face, big: wordmarkDeal.big },
@@ -2113,6 +2128,8 @@ if (cmd === 'deal') {
   else if (earlier) line('redeal', 'this replaces this build\'s own plan of ' + earlier.at.slice(0, 16).replace('T', ' ') + ' (seed ' + earlier.seed + '): hero ' + earlier.hero + (earlier.heroForm ? ' (' + earlier.heroForm + ')' : '') + ' and big moment ' + (earlier.big || 'none') + ' sit out, now ' + awayLine + '. The signature is your idea and stays: keep the Signature line in copy.md, on its section, and fit this deal around it.');
   line('rhythm', rhythm.id + ' (one of the kind\'s ' + rhythm.of + ' orders, dealt): ' + rhythm.usualSections + ' sections (five to seven and the close; fewer when the content is thin' + (sections > 8 ? '; this plan has ' + sections + ': merge or cut rows to eight at most' : '') + '): ' + rhythm.sequence.map((family,i) => family + ' (' + rhythm.widths[i] + ')').join(' → '));
   line('widths', rhythm.rules + (physical ? ' Set data-physical on html. Draw the object with illustrate or use the picture ladder. Give it five of twelve columns or more and 420px height. At 1440px start copy within 200px below navigation when the hero is shorter than the viewport.' : ''));
+  if (heroRow) line('hero row', heroRow.added ? 'sections.txt names no hero row (family hero): read with ' + heroRow.added + ' added as the hero before ' + heroRow.before + ', showing what ' + heroRow.before + ' shows; write the hero row first in sections.txt (' + heroRow.added + ' | beat ... | family hero | shows ...) and plan again'
+    : 'the hero row ' + heroRow.moved + ' (family hero) stood as row ' + heroRow.from + ' of sections.txt: read first, as the hero; move it to the top of sections.txt');
   if (rows.length) line('mapped', rhythm.mapped.map(({subject,family,width}) => subject + ' (' + family + ', ' + width + ')').join(' → '));
 
   // the price row by the number of plans the brief gives (2.5.4 deal-2): one price is never a plan table
@@ -2400,6 +2417,7 @@ if (cmd === 'deal') {
     // there, and the long form and the references keep the rest)
     out.push('', '==== PLAN (the decisions: build them as dealt; --verbose prints the long form, every reason, number and alternative, and keeps this deal) ====');
     put('page', get('kind')?.first);
+    put('hero row', cut(get('hero row')?.first, 260));
     put('story', cut(get('story')?.first, 200));
     put('turn', cut(get('turn')?.first, 170));
     put('palette', String(get('palette')?.first || '').replace(/^[^:]*: (?=node )/, ''));   // (its ids are in the command)

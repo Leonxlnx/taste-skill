@@ -6,11 +6,16 @@
 //           FAILed "no element carries data-big" and painted the hero back with a CSS line); the hero's photograph,
 //           read with the page left scrolled past the opening, covers the screen at scroll 0 and passes; a piece that
 //           shows at no position still FAILs, and a missing one is still missing
+//   item 2  the hero row is named: sections.txt's row with family hero is the hero and stands first; a plan without one
+//           is read with the hero added before its first row (#top, showing what that row shows), and the plan says so
+//           (plan.json heroRow, a hero row line in the short plan); r25 Osteria and Feld found the first line silently
+//           the hero (Osteria's first plan dealt #pasta the hero)
 //   TASTE_SKILL_TMP=<dir> node tests/clean9-d.mjs [--only 1,2,3,4,5]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { createStaticServer, listenLocal } from '../skills/taste-skill/scripts/lib/serve.mjs';
@@ -91,6 +96,49 @@ try {
     const none = await read('big-none.html', demo);
     assert(!none.B.found, 'a page that marks no big piece has none: ' + JSON.stringify(none.B));
     ok(`item 1: big-missing reads the hero from the top with the opening at rest (cover ${a.B.cover} while the page was left past the sheet-rises opening, the hero hidden there); a hidden piece and a missing one still FAIL`);
+  }
+
+  // ---------------------------------------------------------------- item 2: the hero row is named
+  if (want(2)) {
+    // r25 Osteria's rows (its #top row named the hero once the builder added it; written without it, #room was the hero)
+    const hero = '#top | beat arrival | what is this and when is it open | the name, the pasta kitchen and wine bar, Tuesday to Saturday from 18:00 | thread: six o\'clock | ground page | family hero | width bleed | shows the dining room laid for the evening | stand-in photograph';
+    const rest = [
+      '#room | beat stage | what does the room look like | the room with its 40 seats | thread: the evening | ground page | family photo-gallery | width wide | shows the dining room laid with glasses | stand-in photograph',
+      '#pasta | beat stage | is the pasta really fresh | one sheet of ravioli in three states | thread: the afternoon | ground page | family steps | width wide | shows ravioli being filled, sealed and cut | stand-in photographs',
+      '#menu | beat practical | what can I eat | this week\'s four plates with their prices | thread: this week | ground page | family menu | width content | shows a bowl of tagliatelle beside the menu board | client brief',
+      '#wine | beat stage | what is there to drink | about 120 natural wines | thread: after the plate | ground page | family split | width content | shows glasses of wine in low evening light | client brief',
+      '#book | beat close | how do I get a table | the booking form: evening, time, guests, name and email | thread: six o\'clock again | ground page | family visit-hours | width content | shows the booking form | client brief',
+    ];
+    const plan = (name, rows, extra = []) => {
+      const cwd = path.join(work, 'item2-' + name), dot = path.join(cwd, '.taste-skill');
+      fs.mkdirSync(dot, { recursive: true });
+      fs.writeFileSync(path.join(dot, 'sections.txt'), rows.join('\n') + '\n');
+      const r = spawnSync(process.execPath, [path.join(skill, 'scripts', 'start.mjs'), 'plan', '--no-recent', '--section-plan', '.taste-skill/sections.txt', '--page', 'place', '--trade', 'restaurant',
+        '--brief', 'Website for Osteria Lume, our wine bar and pasta kitchen in Leipzig-Plagwitz. Fresh pasta made every afternoon. Open Tuesday to Saturday from 18:00.',
+        '--has', 'photo,pictures:6,form', '--carry', 'words,list,photos', '--action', 'booking', '--history', '.taste-skill/history.json', '--seed', 'c9d-2', ...extra], { cwd, encoding: 'utf8', env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+      assert.equal(r.status, 0, name + ': ' + r.stderr);
+      return { out: r.stdout, p: JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8')) };
+    };
+    const line = (out) => (/^ {2}hero row {5}(.*)$/m.exec(out) || [])[1] || '';
+    const named = plan('named', [hero, ...rest]);
+    assert(!line(named.out) && !named.p.heroRow, 'a plan whose first row is family hero reads it as the hero, no line: ' + line(named.out));
+    assert.equal(named.p.sections, 6);
+    const none = plan('none', rest);
+    assert.deepEqual(none.p.heroRow, { added: '#top', before: '#room' }, 'a plan without a hero row is read with #top added before #room: ' + JSON.stringify(none.p.heroRow));
+    assert.equal(none.p.sections, 6, 'the added hero counts: ' + none.p.sections);
+    assert.equal(none.p.rhythm.mapped[0].family, 'hero');
+    assert.equal(none.p.rhythm.mapped[1].family, 'photo-gallery', 'the first row is no longer the hero');
+    assert.equal(none.p.shows[0], 'the dining room laid with glasses', 'the added hero shows what the first row shows');
+    assert(/names no hero row \(family hero\): read with #top added as the hero before #room/.test(line(none.out)), 'the plan says so: ' + line(none.out));
+    assert(/^ {2}hero row /m.test(none.out.split('==== PLAN')[1] || ''), 'the short plan carries the hero row line');
+    const moved = plan('moved', [rest[0], hero, ...rest.slice(1)]);
+    assert.deepEqual(moved.p.heroRow, { moved: '#top', from: 2 }, 'a hero row further down is read first: ' + JSON.stringify(moved.p.heroRow));
+    assert.equal(moved.p.rhythm.mapped[0].family, 'hero');
+    assert(/stood as row 2 of sections\.txt: read first, as the hero/.test(line(moved.out)), line(moved.out));
+    // (--sections N with N rows counts the hero among them: the first row is the hero, as the plan says)
+    const counted = plan('counted', rest, ['--sections', String(rest.length)]);
+    assert(!counted.p.heroRow && counted.p.sections === rest.length, '--sections counting the rows keeps the first row the hero: ' + JSON.stringify(counted.p.heroRow));
+    ok('item 2: the hero row is the family hero row; a plan without one is read with #top added before #room (plan.json heroRow, a hero row line in the short plan), one further down is read first, --sections N with N rows keeps the first');
   }
 } catch (e) { failed = e; }
 finally {
