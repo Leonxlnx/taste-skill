@@ -341,12 +341,25 @@ function kindOf(html) {
   return /^(software|product|place|service)$/.test(t) ? t : '';
 }
 const fileAt = f => { try { if (fs.statSync(f).isDirectory()) f = path.join(f, 'index.html'); return fs.statSync(f).isFile() ? f : null; } catch { return null; } };
+// build.json is a project file, written by whoever hands the project over: the page and the root it names count only
+// inside the project, by their path and by their real path (a root above it had the checks serve that folder, and the
+// page's own scripts in Chrome read the files there). A --root given on this run's command line is the user's own word
+const realOr = p => { try { return fs.realpathSync.native(p); } catch { return path.resolve(p); } };
+const within = (p, dir) => { const r = path.relative(dir, p); return r === '' || (r !== '..' && !r.startsWith('..' + path.sep) && !path.isAbsolute(r)); };
+const inProjectDir = (p, dir) => within(path.resolve(p), path.resolve(dir)) && within(realOr(p), realOr(dir));
+function markerRoot(dir, m) {
+  if (typeof m.root !== 'string' || !m.root) return null;
+  const r = path.resolve(dir, m.root);
+  if (inProjectDir(r, dir) || (str('root') && path.relative(path.resolve(base, str('root')), r) === '')) return r;
+  if (!HOOK) console.error(`gate: build.json's root ${m.root} is outside the project ${dir}: not served (a --root on the command line serves a folder outside it)`);
+  return null;
+}
 // { url } or { file }, or null
 function findPage(proj, marker) {
   if (isUrl(positional)) return { url: positional };
   if (positional) { const f = fileAt(path.resolve(base, positional)); if (f) return { file: f }; }
   if (isUrl(marker.url)) return { url: marker.url };
-  for (const p of [marker.page, 'index.html']) { if (typeof p !== 'string' || !p) continue; const f = fileAt(path.resolve(proj, p)); if (f) return { file: f }; }
+  for (const p of [marker.page, 'index.html']) { if (typeof p !== 'string' || !p) continue; const f = fileAt(path.resolve(proj, p)); if (f && (p !== marker.page || inProjectDir(f, proj))) return { file: f }; }
   let names = [];
   try { names = fs.readdirSync(proj).filter(n => /\.html?$/i.test(n) && !/^credits/i.test(n)); } catch { /* none */ }
   if (names.length === 1) return { file: path.join(proj, names[0]) };
@@ -409,7 +422,7 @@ function sourceFiles(proj) {
 // a new round, and after a close a reopened build
 function fingerprint(dir, m, P, html) {
   const target = P.url || P.file;
-  const root = typeof m.root === 'string' && m.root ? path.resolve(dir, m.root) : null;
+  const root = markerRoot(dir, m);
   const kind = (html && kindOf(html)) || (KINDS.test(m.kind || '') ? m.kind : '') || '';
   const opts = { kind, root, category: typeof m.category === 'string' ? m.category : '', primary: typeof m.primary === 'string' ? m.primary : '' };
   const walked = P.file ? walk(P.file, root || path.dirname(P.file)) : [];
@@ -1259,7 +1272,7 @@ if (has('fingerprint') && !HOOK) {
   let m = pr.dir ? readJson(path.join(dotOf(dir), 'build.json'), null) || (readJson(path.join(dotOf(dir), 'gate.json'), {}) || {}).marker : c ? c.marker : null;
   m = m && typeof m === 'object' ? { ...m } : {};
   if (!m.root && str('root')) m.root = slash(path.relative(dir, path.resolve(base, str('root')))) || '.';
-  const own = isUrl(m.url) ? { url: m.url } : typeof m.page === 'string' && m.page && fileAt(path.resolve(dir, m.page)) ? { file: fileAt(path.resolve(dir, m.page)) } : null;
+  const own = isUrl(m.url) ? { url: m.url } : typeof m.page === 'string' && m.page && fileAt(path.resolve(dir, m.page)) && inProjectDir(fileAt(path.resolve(dir, m.page)), dir) ? { file: fileAt(path.resolve(dir, m.page)) } : null;
   const named = isUrl(positional) ? { url: positional } : positional && fileAt(path.resolve(base, positional)) ? { file: fileAt(path.resolve(base, positional)) } : null;
   const same = (a, b) => !!(a && b) && (a.url || b.url ? a.url === b.url : process.platform === 'win32' ? a.file.toLowerCase() === b.file.toLowerCase() : a.file === b.file);
   const Pf = named && !same(own, named) ? named : own || findPage(dir, m);

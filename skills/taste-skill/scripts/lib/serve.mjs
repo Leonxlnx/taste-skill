@@ -57,6 +57,14 @@ export function pageRoot(file, rootArg) {
     if (cap ? !inside(path.dirname(root), cap) || root === cap : i >= 3) break;
     root = path.dirname(root);
   }
+  // nor above it by its real path: a link on the way up (site -> .., committed in the project, with the page named
+  // through it) would serve what lies around the project. The root comes back down toward the page until it is inside
+  const rc = cap && realOf(cap);
+  while (rc && root !== path.dirname(page)) {
+    const rr = realOf(root);
+    if (!rr || inside(rr, rc)) break;
+    root = path.join(root, path.relative(root, page).split(path.sep)[0]);
+  }
   return root;
 }
 

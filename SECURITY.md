@@ -38,7 +38,7 @@ A page is served to that browser over http, because Chrome runs no module script
 - it listens on `127.0.0.1` only, on a port in the script's documented range (never 3000), for the length of the run (`effects.mjs serve` and `moments.mjs serve` until you stop them);
 - it answers `GET` and `HEAD` only, and only requests whose `Host` is `127.0.0.1`, `localhost` or `[::1]`;
 - it serves a file only when its real path, after the URL is decoded, `..` is resolved and every symbolic link and junction is followed, is inside the served folder or the skill's own `assets` folder; it serves no hidden file or folder (`.git`, `.env`), except `.well-known` and the hidden folders on the page's own path; it opens the file without following a link where the system allows (`O_NOFOLLOW`) and checks the open file is the regular file it checked;
-- the served folder is the page's folder, lifted only as far as the page's `../` links need and never above its project (the current folder, else the nearest folder holding `.taste-skill`, `.git` or `package.json`), or `--root` when you give one.
+- the served folder is the page's folder, lifted only as far as the page's `../` links need and never above its project (the current folder, else the nearest folder holding `.taste-skill`, `.git` or `package.json`), by its real path too (a link on the way up never lifts it out), or `--root` when you give one. A page or root that a project's `.taste-skill/build.json` names counts only inside the project, so the Stop hook in a cloned project never serves the folders around it.
 
 ## What it fetches, and from where
 

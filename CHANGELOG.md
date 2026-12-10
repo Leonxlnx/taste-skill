@@ -48,6 +48,10 @@ Pages built on 2.5.4 shared one module: a small heading top left, a lead, boxed 
 - New: type-event FAIL (no visible text reaches 9vw), placeholder FAIL (unmarked dashes for figures, TBD, lorem), stage-cut FAIL (a heading cut from above in a pinned stage); WARNs caption-box, motion-dealt, void-screen, forms-twice, photo-grade.
 - 55 new tests.
 
+### Security
+
+- A project's `.taste-skill/build.json` names a page and a root for the checks only inside the project, by real path too, and the local server's folder never lifts out of the project through a link: a cloned project's `root: ".."` had the Stop hook serve the folder around it, and the page's own script read files there in headless Chrome.
+
 ## 2.5.4 - unreleased
 
 - The close owns its ground in the last section of main. Consumer briefs can draw lively plans under the SaaS trade. Hardware plans name physical views. The finish check measures occupied window area and checks each plan for its offer and action.

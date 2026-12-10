@@ -14,6 +14,7 @@
 //   6. eval or new Function appears;
 //   7. the Stop hook does more than exit with no build armed (it must write nothing, block nothing, and leave a linked
 //      .taste-skill/gate.json and its target alone), or runs a gate.mjs that a project's build.json names.
+//   8. a project's build.json page or root, or a link in the project, takes the folder the checks serve out of it.
 //   node tests/security-static.mjs
 import fs from 'node:fs';
 import os from 'node:os';
@@ -274,6 +275,33 @@ try {
   fs.writeFileSync(path.join(proj2, '.taste-skill', 'build.json'), JSON.stringify({ page: null, start: new Date().toISOString(), gate: path.join(fake, 'scripts', 'gate.mjs') }));
   const r2 = hookIn(proj2);
   check(!fs.existsSync(sentinel), 'a gate.mjs named in a project\'s build.json is never run (the hook judges with its own gate)', `exit ${r2.status}; ${r2.stdout} ${r2.stderr}`);
+
+  // ---------------------------------------------------------------- 8. the served folder stays in the project
+  // v2.5.5 security 1: a cloned project's build.json with root ".." (and its page under .ssh/) had the Stop hook's checks
+  // serve the folder around the project, so the page's own script read ../secret.txt and ../.ssh/ in headless Chrome
+  const around = path.join(TMP, 'around'), p3 = path.join(around, 'proj');
+  fs.mkdirSync(path.join(p3, '.taste-skill'), { recursive: true });
+  fs.writeFileSync(path.join(around, 'secret.png'), 'secret');
+  fs.writeFileSync(path.join(around, 'page.html'), '<!doctype html><main><section><h1>Not the project</h1></section></main>');
+  fs.writeFileSync(path.join(p3, 'index.html'), '<!doctype html><link rel="stylesheet" href="../x.css"><main><section><h1>Hi</h1><img src="/secret.png" alt=""></section></main>');
+  for (const [what, marker] of [['root ".."', { root: '..' }], ['root as an absolute path above it', { root: around }], ['page "../page.html"', { page: '../page.html' }]]) {
+    fs.writeFileSync(path.join(p3, '.taste-skill', 'build.json'), JSON.stringify({ start: new Date().toISOString(), page: 'index.html', ...marker }));
+    const r = spawnSync(process.execPath, [GATE, '--fingerprint'], { cwd: p3, encoding: 'utf8', timeout: 60000, env: { ...process.env, TASTE_SKILL_TMP: TMP } });
+    let fp = {}; try { fp = JSON.parse(r.stdout); } catch { /* none */ }
+    check(fp.page === 'index.html' && Array.isArray(fp.files) && !fp.files.some((f) => /secret\.png$/.test(f)), `a build.json ${what} is not taken outside the project (the page and what the checks serve stay in it)`, `exit ${r.status}; ${r.stdout} ${r.stderr}`);
+  }
+  // the same through a link in the project to the folder around it (site -> .., the project's own page named through it):
+  // the served folder's real path stays inside the project
+  if (link(around, path.join(p3, 'site'))) {
+    const { pageRoot, servedFolder } = await import(pathToFileURL(path.join(LIB, 'serve.mjs')).href);
+    const was = process.cwd();
+    process.chdir(p3);
+    try {
+      const pg = path.join(p3, 'site', 'proj', 'index.html'), served = servedFolder(pageRoot(pg), { page: pg }).real;
+      const rel3 = path.relative(fs.realpathSync.native(p3), served);
+      check(rel3 === '' || (!rel3.startsWith('..') && !path.isAbsolute(rel3)), `a page named through a link to the folder around the project is served from inside the project (${served})`);
+    } finally { process.chdir(was); try { fs.rmSync(path.join(p3, 'site')); } catch { /* removed with TMP */ } }
+  } else console.log('skip - no link could be made here (the served-folder link case is checked where links are allowed)');
 } finally {
   try { fs.rmSync(TMP, { recursive: true, force: true }); } catch { /* left in the temp folder */ }
 }
