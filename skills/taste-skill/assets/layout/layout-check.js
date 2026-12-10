@@ -23,6 +23,11 @@
                              The hero, a scene, a moment that holds its stage and a section its layer fills are
                              left out.
     section-air              neighbouring content closer than 72px (56 on a phone), scaled by density.
+    hero-letter              (WARN) a picture, canvas or filled box in front of the hero's headline hides more
+                             than a third of one letter's ink (lyRules.heroLetters; the sig's cover), at every width.
+    close-chip               (WARN, from 1024 up) a small box of its own ground, border or shadow holding words
+                             floats beside the close's headline (the last section of main): the close is words and
+                             the one action, or one picture in the grid.
     hero-fold                the hero does not fill the first screen, runs past it (taller than one
                              screen), or the next section shows on it.
   Elements inside a visual (cards, frames, panels, stages, UI fragments, a collage) are not page edges.
@@ -522,9 +527,119 @@ window.lyRules = (() => {
       px: Math.round(size),
       words: said.trim().split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length,
       second: Math.round(second),
+      // the share of the most hidden letter of the headline under a picture in front of it (heroLetters)
+      ...(() => { const c = heroLetters(hero); return c ? { cover: Math.round(c.share * 100) / 100 } : {}; })(),
     };
   }
-  return {faqAnswers,choiceStatus,isPeek,peek,peekNeed,peekFrame,picks,edgePicture,edgeWords,itemRail,mirrored,booking,bookPlace,colour,air,holdsStage,stickyStage,fullPicture,emptyRun,blankRun,explaining,fact,page,still,counters,changedCounters,heroSig};
+  // The name stays readable (clean-6c item 2; r23 Nordlicht: a lamp stood over the whole d of its giant name, and over
+  // the whole r on a phone): the headline's letter most hidden by a picture, film, canvas or box painted in front of it,
+  // measured on the letter's ink (the face's own ascent and descent) at the resting state, the picture's own pixels
+  // deciding (an <img>'s alpha, a canvas's pixels where it can be read), a filled box by its ground. The nav and the
+  // header are left out. Returns { ch, share, word } or null (no letter covered, or nothing in front of the headline).
+  const alphaCache = new Map();
+  function alphaAt(el, x, y) {
+    try {
+      if (el.tagName === 'IMG') {
+        if (!el.complete || !el.naturalWidth) return 0;
+        const key = el.currentSrc || el.src;
+        let m = alphaCache.get(key);
+        if (m === undefined) {
+          const k = Math.min(1, 400 / Math.max(el.naturalWidth, el.naturalHeight)), w = Math.max(1, Math.round(el.naturalWidth * k)), h = Math.max(1, Math.round(el.naturalHeight * k));
+          const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true });
+          g.drawImage(el, 0, 0, w, h); m = { w, h, d: g.getImageData(0, 0, w, h).data }; alphaCache.set(key, m);
+        }
+        // the picture's layout box (a scale or a move on it, or on a wrapper, maps the point back into that box)
+        const r = el.getBoundingClientRect(), cs = getComputedStyle(el), nw = el.naturalWidth, nh = el.naturalHeight;
+        const bw = el.offsetWidth || r.width, bh = el.offsetHeight || r.height, lx = (x - r.left) * bw / r.width, ly = (y - r.top) * bh / r.height;
+        let sx, sy;
+        if (cs.objectFit === 'fill') { sx = bw / nw; sy = bh / nh; }
+        else { let s = cs.objectFit === 'cover' ? Math.max(bw / nw, bh / nh) : cs.objectFit === 'none' ? 1 : Math.min(bw / nw, bh / nh); if (cs.objectFit === 'scale-down') s = Math.min(1, s); sx = sy = s; }
+        const dw = nw * sx, dh = nh * sy, p = String(cs.objectPosition || '50% 50%').split(/\s+/);
+        const at = (v, free) => /%$/.test(v) ? parseFloat(v) / 100 * free : /px$/.test(v) ? parseFloat(v) : v === 'left' || v === 'top' ? 0 : v === 'right' || v === 'bottom' ? free : free / 2;
+        const ox = at(p[0] || '50%', bw - dw), oy = at(p[1] || '50%', bh - dh);
+        const mx = Math.floor((lx - ox) / dw * m.w), my = Math.floor((ly - oy) / dh * m.h);
+        if (mx < 0 || my < 0 || mx >= m.w || my >= m.h) return 0;
+        return m.d[(my * m.w + mx) * 4 + 3] / 255;
+      }
+      if (el.tagName === 'CANVAS') {
+        const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1 || !el.width || !el.height) return 0;
+        // a small copy of the whole canvas, once; a WebGL canvas that reads back empty (its drawing buffer is not kept)
+        // stands as its poster, the still the kit's three pieces lay under it in the same framing
+        let c = alphaCache.get(el);
+        if (c === undefined) {
+          const w = Math.min(240, el.width), h = Math.max(1, Math.round(el.height * w / el.width));
+          const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d', { willReadFrequently: true });
+          g.drawImage(el, 0, 0, w, h);
+          const d = g.getImageData(0, 0, w, h).data;
+          let any = false; for (let i = 3; i < d.length && !any; i += 4) any = d[i] > 0;
+          c = any ? { w, h, d } : null; alphaCache.set(el, c);
+        }
+        if (!c) { const poster = el.parentElement && el.parentElement.querySelector(':scope > img.three-poster, :scope > img[data-poster]'); return poster ? alphaAt(poster, x, y) : -1; }
+        const mx = Math.floor((x - r.left) / r.width * c.w), my = Math.floor((y - r.top) / r.height * c.h);
+        if (mx < 0 || my < 0 || mx >= c.w || my >= c.h) return 0;
+        return c.d[(my * c.w + mx) * 4 + 3] / 255;
+      }
+      if (el.tagName === 'VIDEO') return 1;
+    } catch { return -1; }   // (a picture that cannot be read: told as not covering)
+    return -1;
+  }
+  // an element nobody sees through to: at least half its opacity left, counting every wrapper up to the hero
+  const seenThrough = (el, hero) => { let o = 1; for (let e = el; e && e !== hero.parentElement; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity) || 0; return o < .5; };
+  function heroLetters(hero) {
+    const h1 = hero && hero.querySelector('h1');
+    if (!h1) return null;
+    const cs = getComputedStyle(h1), ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    const letters = [];
+    const tw = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+      if (n.parentElement.closest('.sr-only, .ly-word > .is-next, .ly-word > .is-out')) continue;
+      for (let i = 0; i < n.data.length; i++) {
+        const ch = n.data[i];
+        if (!/[\p{L}\p{N}]/u.test(ch)) continue;
+        const rg = document.createRange(); rg.setStart(n, i); rg.setEnd(n, i + 1);
+        const q = rg.getBoundingClientRect();
+        if (q.width < 2 || q.height < 2 || q.bottom <= 0 || q.top >= innerHeight || q.right <= 0 || q.left >= innerWidth) continue;
+        const m = ctx.measureText(ch), fa = m.fontBoundingBoxAscent, fd = m.fontBoundingBoxDescent, k = fa + fd > 0 ? q.height / (fa + fd) : 1, base = q.top + fa * k;
+        const t = Number.isFinite(m.actualBoundingBoxAscent) ? Math.max(q.top, base - m.actualBoundingBoxAscent * k) : q.top;
+        const b = Number.isFinite(m.actualBoundingBoxDescent) ? Math.min(q.bottom, Math.max(t + 2, base + m.actualBoundingBoxDescent * k)) : q.bottom;
+        letters.push({ ch, l: q.left, r: q.right, t, b });
+      }
+    }
+    if (!letters.length) return null;
+    // every picture and box in the hero answers the hit test while it is measured (a render with pointer-events: none
+    // is still painted over the letters)
+    const probe = document.createElement('style');
+    probe.textContent = '[data-ly-letters], [data-ly-letters] * { pointer-events: auto !important; }';
+    document.head.append(probe); hero.setAttribute('data-ly-letters', '');
+    let worst = null;
+    try {
+      for (const L of letters) {
+        let hit = 0, n = 0;
+        for (let i = 0; i < 6; i++) for (let j = 0; j < 8; j++) {
+          const x = L.l + (L.r - L.l) * (i + .5) / 6, y = L.t + (L.b - L.t) * (j + .5) / 8;
+          if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
+          n++;
+          for (const el of document.elementsFromPoint(x, y)) {
+            if (el === h1 || h1.contains(el)) break;
+            if (el.closest('header, nav, .nav') || !hero.contains(el) || el.contains(h1) || seenThrough(el, hero)) continue;
+            const a = alphaAt(el, x, y);
+            if (a >= .5) { hit++; break; }
+            if (a >= 0) continue;
+            // an svg shape answers the hit test where it is painted; a box by its own ground
+            if (el instanceof SVGElement && el.tagName !== 'svg') { hit++; break; }
+            const st = getComputedStyle(el), bg = st.backgroundColor, alpha = /rgba?\(([^)]+)\)/.exec(bg);
+            const filled = (alpha && (alpha[1].split(',').length < 4 || parseFloat(alpha[1].split(',')[3]) >= .5)) || /url\(/.test(st.backgroundImage);
+            if (filled && parseFloat(st.opacity) >= .5) { hit++; break; }
+          }
+        }
+        const share = n ? hit / n : 0;
+        if (!worst || share > worst.share) worst = { ch: L.ch, share };
+      }
+    } finally { hero.removeAttribute('data-ly-letters'); probe.remove(); }
+    return worst && worst.share > 0 ? { ...worst, word: h1.textContent.trim().replace(/\s+/g, ' ').slice(0, 40) } : null;
+  }
+  return {faqAnswers,choiceStatus,isPeek,peek,peekNeed,peekFrame,picks,edgePicture,edgeWords,itemRail,mirrored,booking,bookPlace,colour,air,holdsStage,stickyStage,fullPicture,emptyRun,blankRun,explaining,fact,page,still,counters,changedCounters,heroSig,heroLetters};
 })();
 
 window.lyCheck = function lyCheck(opts = {}) {
@@ -807,6 +922,34 @@ window.lyCheck = function lyCheck(opts = {}) {
       // its composition (heroes.json sig; the gate's hero-match compares it at 1440x900 with the dealt hero's)
       sig: window.lyRules.heroSig(hs),
     };
+    // hero-letter (WARN, at every width): a picture in front of the headline hides more than a third of one of its
+    // letters (clean-6c item 2; r23 Nordlicht "Norllicht")
+    const cover = hero.sig && hero.sig.cover > 1 / 3 ? window.lyRules.heroLetters(hs) : null;
+    if (cover) out.push({ rule: 'hero-letter', where: name(hs.querySelector('h1')), sev: 'WARN',
+      detail: `The picture in front of the headline covers ${Math.round(cover.share * 100)}% of the "${cover.ch}" in "${cover.word}" at ${vw}px, so move it to a gap between the letters or the word's end, or scale it down: it may cross a letter's edge, never more than a third of any letter.`,
+      fix: 'giant-word-behind places its object itself (heroes-b.js, data-hb-place: keep that script and the object\'s own picture readable); another hero keeps its picture off the letters (references/layout-v4.md, The name stays readable)' });
+  }
+  // close-chip (WARN, from 1024 up): the close is words and the one action, or one picture in the grid; never a small
+  // chip, card or window floating beside its headline (clean-6c item 3; r23 Tracewell: a trace chip, 500x85, beside
+  // "Your slowest request is next"). A box of its own ground, border or shadow holding words, under 45% of the
+  // container's width and 40% of the screen's height, level with the close's heading and clear of it to one side.
+  const closeSec = [...document.querySelectorAll('main > section, main > div.section')].filter(shown).pop();
+  const closeHead = closeSec && [...closeSec.querySelectorAll('h1, h2')].find(shown);
+  if (closeHead && vw >= 1024 && !closeSec.matches('[data-scene="practical"]') && !closeSec.querySelector('form')) {
+    const hr = closeHead.getBoundingClientRect(), W = R - L;
+    const clear = bg => !bg || bg === 'transparent' || /rgba\([^)]*,\s*0(?:\.0+)?\)$/.test(bg) || /\/\s*0(?:\.0+)?\)$/.test(bg);
+    const ownBox = el => { const c = getComputedStyle(el), p = el.parentElement ? getComputedStyle(el.parentElement).backgroundColor : '';
+      return (!clear(c.backgroundColor) && c.backgroundColor !== p) || c.boxShadow !== 'none' || ['Top', 'Right', 'Bottom', 'Left'].filter(s => parseFloat(c['border' + s + 'Width']) > 0 && c['border' + s + 'Style'] !== 'none').length >= 3; };
+    const chip = [...closeSec.querySelectorAll('div, figure, aside, article, section, li, p, span')].find(el => {
+      if (el.closest('form, nav, footer, .btn, button, .terms') || el.contains(closeHead) || closeHead.contains(el) || !shown(el) || !el.textContent.trim()) return false;
+      const r = el.getBoundingClientRect();
+      if (r.width < 80 || r.height < 28 || r.width > W * .45 || r.height > vh * .4) return false;
+      const beside = r.left >= hr.right - 8 || r.right <= hr.left + 8, level = r.top < hr.bottom + vh * .3 && r.bottom > hr.top - vh * .2;
+      return beside && level && ownBox(el);
+    });
+    if (chip) out.push({ rule: 'close-chip', where: name(chip), sev: 'WARN',
+      detail: `A ${Math.round(chip.getBoundingClientRect().width)}x${Math.round(chip.getBoundingClientRect().height)}px box floats beside the close's headline, so take it out: the close is its words and the one action, or one picture in the grid; the callback to the hero is said in the headline.`,
+      fix: 'the plan\'s close back line (lib/close-callback.mjs): in the headline\'s words, or the close\'s one picture in the grid when the dealt close has a picture slot (references/sections-library.md, close-type)' });
   }
   return {
     vw, vh, L: R1(L), R: R1(R), nav: Math.round(navH), screen: Math.round(screen), hero,

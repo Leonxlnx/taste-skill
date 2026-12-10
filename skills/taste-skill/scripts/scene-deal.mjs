@@ -23,6 +23,7 @@
 */
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import { color } from '../assets/effects/fx.js';
+import { bandLine } from './lib/photo-band.mjs';
 
 const PARTS = /\b(?:parts?|inside|modular|repairable|repair|assembl\w+|comes apart|exploded|layers?)\b/i;
 
@@ -63,7 +64,7 @@ export function glazesOf(brief = '') {
 
 /* o: page, brief, physical, software UI (ui), photoPage, photoRich (the page is carried by photographs of the goods),
       typeBrand, art, picture { id, family }, heroRow, turnRow, afterHero (the first row after the hero), architecture { id, holds },
-      returns (the picture idea's returns) */
+      returns (the picture idea's returns), held (a stage is held after the hero), opening (an opening moves the hero's picture) */
 export function dealBig(o = {}) {
   const page = String(o.page || ''), brief = String(o.brief || ''), pic = o.picture || {};
   let id, why;
@@ -88,7 +89,19 @@ export function dealBig(o = {}) {
   const ar = o.architecture || {};
   const back = (o.returns || []).length ? ' and comes back full bleed on ' + o.returns.join(' and ') : '';
   const glazes = id === 'thrown-piece' ? glazesOf(brief) : null, form = pic.shape || 'bowl';
-  let how = {
+  // one motion idea (clean-6c item 3; r23 Tracewell's plan dealt a hero tilt laid flat on scroll and a demo loop in the
+  // hero window beside its sticky-spine): where the page holds a stage after the hero (o.held: an architecture, a scene,
+  // a kit section or the builder's own held turn) or a dealt opening moves the hero's picture (o.opening), the piece in the
+  // hero takes its entrance only and moves in that stage
+  const still = inHero && !!(ar.holds || o.held || o.opening) && ['screen', 'product-turn', 'exploded-assembly'].includes(id);
+  const stage = o.opening && !ar.holds && !o.held ? 'the opening' : 'the held stage' + (ar.holds && ar.id ? ' (' + ar.id + ')' : '');
+  // (a dealt opening moves the hero's picture itself: the piece is still there but for that opening)
+  const rest = o.opening ? 'stands on its complete result in the hero, moved only by the opening (' + o.opening + ') and its entrance' : '';
+  let how = still ? {
+    'product-turn': (rest || 'stands whole and still in the hero (its entrance only)') + '; it turns in ' + stage + ', a new side each beat, while its qualities are named',
+    'exploded-assembly': (rest || 'stands whole and still in the hero (its entrance only)') + '; it comes apart and back together in ' + stage + ' while its parts are named',
+    screen: (rest || 'stands still in the hero on its complete result (its entrance only)') + '; it steps through its states in ' + stage + ' as the steps are named',
+  }[id] : {
     'thrown-piece': 'it opens on the finished ' + form + ' in the first glaze (a product shot), goes back to the wheel where the wet clay is pulled up, the glaze dip line climbs from the foot, then the glazes change (' + (glazes || []).map((g) => g.name).join(', ') + ') and the stage’s ground takes each glaze’s colour' + (ar.holds && !inHero ? ', as the pinned part of ' + ar.id : ''),
     'product-turn': 'turns with the scroll while its qualities pass beside it' + (ar.id === 'snap-chapters' ? ', a new side at each chapter' : ar.holds && !inHero ? ', as the pinned part of ' + ar.id : ''),
     'exploded-assembly': 'comes apart along its axis and back together with the scroll while its parts are named',
@@ -113,12 +126,15 @@ export function dealBig(o = {}) {
     // or the brand ground; centred's window under the headline only tilted back into depth on the dark ground, never a
     // flat window under a centred headline; short-rise (a tech page's one window hero) tilted or under the object as display
     // type; collage holds every one of them; fix-39 deal item 5)
-    const TT = o.heroId === 'live-demo' ? T.filter((t) => /edge to edge/.test(t[0])) : o.heroId === 'centred' ? T.filter((t) => /tilted/.test(t[0])) : o.heroId === 'short-rise' ? T.filter((t) => /tilted|display type/.test(t[0])) : T;
+    // (a still hero takes no tilt: the tilt is laid flat by the scroll, a second motion idea beside the held stage or the
+    // opening; centred and short-rise then set the product's object as display type over the screen, clean-6c item 3)
+    const TS = still ? T.filter((t) => !/tilted/.test(t[0])).map((t) => [t[0].replace('the screen rising under it to the fold', 'the screen standing under it to the fold'), t[1]]) : T;
+    const TT = o.heroId === 'live-demo' ? TS.filter((t) => /edge to edge/.test(t[0])) : o.heroId === 'centred' ? TS.filter((t) => still ? /display type/.test(t[0]) : /tilted/.test(t[0])) : o.heroId === 'short-rise' ? TS.filter((t) => /tilted|display type/.test(t[0])) : TS;
     const pickT = TT[Math.floor(rng((o.seed ?? 1) + ':screen-hero')() * TT.length)];
     how = how + '; in the hero: ' + pickT[0] + ', never a pale headline over a screenshot';
     heroGround = pickT[1];
   }
-  return { id, row, how, why, role: BIG_ROLE[id], inHero, ...(heroGround ? { heroGround } : {}), ...(glazes ?{ form, glazes, beats: ['finished ' + glazes[0].name, 'throw', 'dip', ...glazes.map((g) => 'glaze ' + g.name)] } : {}) };
+  return { id, row, how, why, role: BIG_ROLE[id], inHero, ...(still ? { still: true } : {}), ...(heroGround ? { heroGround } : {}), ...(glazes ?{ form, glazes, beats: ['finished ' + glazes[0].name, 'throw', 'dip', ...glazes.map((g) => 'glaze ' + g.name)] } : {}) };
 }
 
 const MAKE = {
@@ -322,7 +338,10 @@ export function backHalf(scenes = [], rows = [], big = {}, o = {}) {
   const glaze = big.glazes?.length ? big.glazes[big.glazes.length - 1].name : '';
   const change = (i) => {
     const f = fam(i);
-    if (/menu|dish|kitchen|food/i.test(f) || (/hours|week|menu/i.test(f) && /\b(?:menu|dish|pasta|kitchen)\b/i.test(brief))) return 'the menu fills as the week passes: the days stand in a row and each day’s dishes set in as the scroll reaches it, today’s held largest';
+    // (a second change only where the row's own kind can show it, clean-6c item 3: r23 Osteria's #room, the dining room
+    // with its hours, was dealt "the menu fills as the week passes" because the brief has a menu; the menu line goes to a
+    // row that is the menu or the dishes, the hours line to a row of hours)
+    if (/menu|dish|kitchen|food/i.test(f)) return 'the menu fills as the week passes: the days stand in a row and each day’s dishes set in as the scroll reaches it, today’s held largest';
     // (a price that follows a control only where the brief bills by a unit: clean-4 item 5, r22 Tracewell's "from 20
     // dollars a month" was dealt a slider of seats, events or projects, and Feld's commission a price for an architect)
     const unit = billingUnit(brief);
@@ -342,7 +361,7 @@ export function backHalf(scenes = [], rows = [], big = {}, o = {}) {
     'thrown-piece': 'the piece in its last glaze' + (glaze ? ' (' + glaze + ')' : '') + ' or its poster beside the last line, on that glaze’s colour',
     screen: 'the screen’s last state (the result the page promised), small beside the button or as the ground under it',
     'product-turn': 'the object at rest, front on, beside the last line', 'exploded-assembly': 'the object whole again beside the last line',
-    'photo-bleed': 'the hero’s picture again in its last light, in another crop (never the same frame), inside an element marked data-callback (photo-repeat lets that one return through)', 'scene-map': 'the route’s end point, the place it arrives at',
+    'photo-bleed': 'in words: the hero’s line answered (what it promised, now booked or sent), or the thing itself as a line; never the hero’s photograph again (photo-repeat FAILs any file twice): a photograph of the hero’s subject only when the client supplied a second frame of it', 'scene-map': 'the route’s end point, the place it arrives at',
     wordmark: 'the name at page width under the last line', 'terrain-flyover': 'the route’s end, the camera at rest',
   }[big.id] || 'the opening picture’s last state') + '; never a generic band' };
   return { ...(second ? { second } : {}), callback };
@@ -351,7 +370,10 @@ export function backHalf(scenes = [], rows = [], big = {}, o = {}) {
 // a library pattern stands only where a module belongs: on a practical row, and on a quiet row when its form is a
 // small spread (a statement, a quote, figures in a sentence, a list of prices or questions set as plain lines)
 export const QUIET_FORMS = /^(?:statement|editorial-statement|quote|testimonial|figures|faq|menu-offer|pricing|hours|logos|logo-row)$/;
-export const patternFits = (role, form) => role === 'practical' || (role === 'quiet' && QUIET_FORMS.test(String(form || '')));
+// (a kit section that lays its rows over a full-bleed photograph is no small spread: clean-6c item 3, r23 Osteria's #menu,
+// a quiet row, was dealt sec-menu-offer-folding-cards-over-photo. kit: its manifest entry, when the pattern is one)
+export const bleedsPhoto = (kit) => !!kit && Number(kit.needs?.photos ?? kit.needs?.pictures) > 0 && /\b(?:full[- ]bleed|edge to edge|bleeds?|full[- ]screen|whole screen|across the (?:whole )?screen)\b/i.test(String(kit.summary || '') + ' ' + String(kit.layout || ''));
+export const patternFits = (role, form, kit) => role === 'practical' || (role === 'quiet' && QUIET_FORMS.test(String(form || '')) && !bleedsPhoto(kit));
 
 // what the deal holds, for the tests and the plan's own check
 export function sceneFacts(scenes, big = {}) {
@@ -441,7 +463,7 @@ export function typeEventLines(ev = {}, o = {}) {
   // (clean-1 item 1: calm type, no giant display words; the owner on r20 wants clean pages, the pictures carry the scale)
   // (clean-refs 8: the calm sites set every section heading at one size, 1.5 to 3.5 times the body, and a statement
   // size above it a few times at most)
-  const out = ['one heading size for every section, quiet and practical ones too: the kit’s h2, 56px at 1440 (about 3.3 times the 17px body), two lines at most; at most one statement size above it (.h-statement, 3.5 to 5vw, ' + px(3.5) + ' to ' + px(5) + 'px at 1440) for one to three lines of the page; the hero headline up to 7vw (' + px(7) + 'px) at the size its hero size line allows. No display moments: no word or figure set at page width'];
+  const out = ['one heading size for every section, quiet and practical ones too: the kit’s h2, 56px at 1440 (about 3.3 times the 17px body), two lines at most; at most one statement size above it (.h-statement, 3.5 to 5vw, ' + px(3.5) + ' to ' + px(5) + 'px at 1440) for one to three lines of the page; the hero headline up to 7vw (' + px(7) + 'px) at the size its hero size line allows. No display moments: no word or figure set at page width (the scale line’s one jump is a statement at the statement size or a picture)'];
   return out;
 }
 
@@ -535,10 +557,12 @@ function ideaGrounds(scenes, big, o) {
   const other = heroG || (idea === 'colour-blocks' ? '--p-accent' : '--p-inv-bg');
   let a, b;
   if (o.dark && idea === 'ink-and-paper') {
-    // one paper screen on the ink page, never the practical one
+    // one paper run on the ink page, never the practical one: two screens where a neighbour may take it and two ink
+    // scenes stay after the hero, so no short paper section stands alone between two ink ones (clean-6a item 5)
     const i = [...scenes.keys()].reverse().find((j) => j > 0 && ['display', 'quiet', 'split'].includes(scenes[j].role));
     if (i === undefined) { if (heroG) g[0] = heroG; return g; }
     a = b = i;
+    if (i < n - 1 && n - 3 >= 2) { if (i - 1 > 0 && scenes[i - 1].role !== 'practical') a = i - 1; else if (scenes[i + 1].role !== 'practical') b = i + 1; }
   } else if (idea === 'day-passes') {
     // light to dark once, at the evening, and dark to the close
     a = Math.max(1, Math.ceil((n - 1) * 0.55)); b = n - 1;
@@ -573,7 +597,7 @@ export function colourLines(idea, scenes = [], o = {}) {
   const what = {
     // (clean-4 item 2, r22 Osteria: the brand red dulled to maroon under bright red buttons, two reds fighting)
     'colour-blocks': (named(acc) || 'two neighbouring scenes') + ' in the brand colour itself (--p-accent edge to edge, never a deeper or duller shade of it), every word and the button there in its ink (--p-accent-ink: the button filled in the ink, its label in the brand colour), never the brand colour or a second shade of it on it' + (inv.length ? '; ' + inv.join(', ') + ' on the palette’s opposite ground' : '') + '; every other scene on the page ground',
-    'dark-stage': idea.dark ? 'the page is the stage: every scene on the dark ground or its shade, the pictures and the screen lit on it; no white or pale panel anywhere, prices and forms included'
+    'dark-stage': idea.dark || (scenes.length && inv.length === scenes.length) ? 'the page is the stage: every scene on the dark ground' + (idea.dark ? ' or its shade' : ' (--p-inv-bg, ink --p-inv-ink)') + ', the pictures and the screen lit on it; no white or pale panel anywhere, prices and forms included'
       : 'the experience and the big piece stand on the dark ground (' + (named(inv) || 'the dealt scenes') + ': --p-inv-bg, ink --p-inv-ink), lit from one side; the rest of the page stays on the light ground',
     'day-passes': 'the page turns from light to dark once, ' + (inv.length ? 'at ' + inv[0] + ', ' : '') + 'and stays dark to the close, never back (' + (inv.join(', ') || 'the dealt scenes') + ' on --p-inv-bg); scene.js mixes the turn over the border, pictures graded to their hour',
     'one-field': 'the whole page on the palette’s one strong colour (--p-bg), nav and footer included: no white or cream section and no second ground',
@@ -581,7 +605,7 @@ export function colourLines(idea, scenes = [], o = {}) {
     'glaze-grounds': 'the thrown piece’s stage (' + (inv.join(', ') || 'the dealt scenes') + ', dealt --p-inv-bg) turns its whole screen to a deeper or lighter tone of each glaze in turn (the same hue, so the piece stays visible on it): ' + (idea.glazes || []).map((g) => g.name + ' ' + g.hex + ' on ' + glazeGround(g.hex)).join(', ') + ', the ink switching at the luminance midpoint; the rest of the page stays on the palette’s grounds, so the glazes are the only strong colours and they belong to the goods',
   }[idea.id];
   return [IDEA_NAME[idea.id] + ' (' + idea.why + '): ' + what + '.',
-    'Every scene paints its dealt ground from the grounds line under the scenes: one main ground and at most one other, on one run of neighbouring scenes, so the ground changes twice down the page at most and never section by section, and the held stage keeps one ground through its beats; at least two scenes after the hero stand on a ground that is not white, cream or pale grey. A page that ends with every scene on the page ground has lost its colour idea.'];
+    'Every scene paints its dealt ground from the grounds line under the scenes: one main ground and at most one other, on one run of neighbouring scenes, so the ground changes twice down the page at most and never section by section (a section between two of one ground stands on it), and the held stage keeps one ground through its beats; at least two scenes after the hero stand on a ground that is not white, cream or pale grey. A page that ends with every scene on the page ground has lost its colour idea.'];
 }
 
 /* the ground of every scene, as values the page can paint (fix-36 item 3; r17 Fieldnote: data-ground="sage", a light
@@ -594,8 +618,23 @@ export function colourLines(idea, scenes = [], o = {}) {
 export function sceneGrounds(scenes = [], big = {}, o = {}) {
   // (a screen hero dealt on the dark or the brand ground: dealBig's heroGround; a dark palette is the dark ground already)
   const heroOn = (g) => { if (big.heroGround && scenes.length && o.idea !== 'one-field' && (!o.dark || big.heroGround === '--p-accent')) g[0] = big.heroGround; return g; };
-  if (o.idea) return heroOn(ideaGrounds(scenes, big, o));
-  return sceneGroundsPlain(scenes, big, o);
+  if (o.idea) return groundOnce(heroOn(ideaGrounds(scenes, big, o)), scenes, o.held);
+  return groundOnce(sceneGroundsPlain(scenes, big, o), scenes, o.held);
+}
+/* the ground once (clean-6a item 5; r23 Tracewell: the hero and the trace dark, the install strip white between them,
+   "dark, white, dark" at f2-f3 while the grounds line said "never back and forth"): a section between two sections of
+   one ground takes that ground too, so no short section stands on another ground between them. The held stage keeps its
+   own ground (o.held, its row: a stage on the inverse between two page-ground sections is the page's one turn); the
+   footer is not a scene here. The page ground gives way (r23 Tracewell: every scene on the dark ground); the colour
+   idea's one other ground is never cut down to nothing (ideaGrounds lays it on two scenes) */
+export function groundOnce(g, scenes = [], held = '') {
+  const out = [...g], n = out.length;
+  for (let i = 1; i < n - 1; i++) {
+    if (out[i - 1] !== out[i + 1] || out[i] === out[i - 1] || (held && scenes[i]?.id === held)) continue;
+    if (out[i] !== '--p-bg' && out.filter((t) => t === out[i]).length === 1) continue;
+    out[i] = out[i - 1];
+  }
+  return out;
 }
 function sceneGroundsPlain(scenes = [], big = {}, o = {}) {
   const n = scenes.length, SUBJECT = new Set(['bleed', 'object', 'screen']);
@@ -632,11 +671,14 @@ export function groundsLine(scenes = [], o = {}) {
   const g = scenes.map((s) => s.ground || '--p-bg'), last = scenes[scenes.length - 1];
   const NAME = { '--p-bg': 'the page', '--p-inv-bg': 'the opposite ground', '--p-inv-surface': 'the opposite ground’s shade', '--p-accent': 'the brand colour itself', '--p-surface': 'the tint' };
   const used = [...new Set(g)], main = used.includes('--p-bg') ? '--p-bg' : used[0] || '--p-bg', others = used.filter((t) => t !== main);
-  const changes = g.slice(1).filter((t, i) => t !== g[i]).length;
+  // (the sections that share a ground, run by run: clean-6a item 5, r23 Tracewell's install strip white between two dark
+  // sections while the line said "never back and forth")
+  const runs = [];
+  g.forEach((t, i) => { const r = runs[runs.length - 1]; if (r && r.t === t) r.to = i; else runs.push({ t, from: i, to: i }); });
+  const span = (r) => scenes[r.from].id + (r.to === r.from ? '' : (r.to === r.from + 1 ? ', ' : ' to ') + scenes[r.to].id);
   let out = Math.max(1, used.length) + (others.length ? ' grounds: ' : ' ground: ') + main + ' (' + (NAME[main] || main) + ')' + (others.length ? '' : ', every section on it')
-    + others.map((t) => ', ' + t + ' (' + (NAME[t] || t) + ') on ' + scenes.filter((s) => s.ground === t).map((s) => s.id).join(', ')).join('')
-    + ', as the scenes line deals them (data-ground on each scene)';
-  if (others.length) out += '; the ground changes ' + (changes <= 1 ? 'once' : changes === 2 ? 'twice' : changes + ' times') + ' down the page, never back and forth section by section' + (o.held ? ', and the held stage (' + o.held + ') keeps one ground through its beats' : '');
+    + others.map((t) => ', ' + t + ' (' + (NAME[t] || t) + ')').join('')
+    + (others.length ? ', in runs, never back and forth: ' + runs.map((r) => span(r) + ' on ' + r.t).join(', ') + ' (data-ground on each scene' + (o.held ? '; the held stage ' + o.held + ' on one ground through its beats' : '') + ')' : ', as the scenes line deals them (data-ground on each scene)');
   out += '.';
   if (o.footer === 'footer-statement' && last) out += ' The footer-statement stands on the close’s dealt ground (' + last.id + ' ' + last.ground + '): the closing slab takes that ground, never a lit ground of its own.';
   else if (o.footer === 'footer-dark') out += ' The footer-dark stands on the dark ground under the close.';
@@ -661,18 +703,22 @@ export function photoLines(scenes = [], o = {}) {
   // (and with what the dealt parts take, deal-41 item 7; r20 Osteria: "6 photographs at most" beside a slider hero of three
   // pictures, a sideways chapter of three or more steps and the returns, ten in all): the hero template's pictures
   // (o.hero), the held stage's beats and one for each other photograph scene. o.heldRow: the held stage's row; o.inHand:
-  // the photographs in hand (--has pictures:<n>)
+  // the photographs in hand (--has pictures:<n>); o.band: the page's one light (lib/photo-band.mjs bandOf, clean-6a item 1)
   const three = THREE_OBJECTS.includes(o.big?.id);
   const photoScenes = scenes.filter((s) => ['bleed', 'split'].includes(s.role) || (s.role === 'object' && !three)).map((s) => s.id);
   const others = photoScenes.filter((id) => id !== scenes[0]?.id && id !== String(o.heldRow || '').split(/\s/)[0]).length;
-  const heroPics = Math.max(1, Number(o.hero) || 1), beats = Number(o.beats) || 0, need = heroPics + beats + others;
+  // (the opening's own photographs count too, motion-1 and clean-6a: shrink-into-intro crosses about three on the way on a
+  // place, camera-push opens on a chapter behind the picture; o.opening: its id, o.page: the kind)
+  const crossing = o.opening === 'shrink-into-intro' ? (o.page === 'place' ? 3 : 0) : o.opening === 'camera-push' && ['place', 'service', 'product'].includes(String(o.page || '')) ? 1 : 0;
+  const heroPics = Math.max(1, Number(o.hero) || 1), beats = Number(o.beats) || 0, need = heroPics + beats + others + crossing;
   const subj = photoSubject(o.brief, o.trade), n = scenes.length, max = Math.max(n >= 8 ? 6 : 5, beats + 2, need);
   const where = photoScenes.slice(0, max);
-  const takes = need > Math.max(n >= 8 ? 6 : 5, beats + 2) ? ', as many as the dealt parts take (the hero ' + heroPics + (heroPics > 1 ? ' pictures' : ' picture') + (beats ? ', the held stage ' + beats + ' steps' : '') + ', ' + others + ' other photograph scene' + (others === 1 ? '' : 's') + ')' : '';
+  const takes = need > Math.max(n >= 8 ? 6 : 5, beats + 2) ? ', as many as the dealt parts take (the hero ' + heroPics + (heroPics > 1 ? ' pictures' : ' picture') + (beats ? ', the held stage ' + beats + ' steps' : '') + (crossing ? ', the opening ' + crossing + ' on the way' : '') + ', ' + others + ' other photograph scene' + (others === 1 ? '' : 's') + ')' : '';
   const inHand = Number(o.inHand) > 0 && Number(o.inHand) < max ? ' ' + o.inHand + ' are in hand: find the rest for their own subjects the same way, or build a scene without one (below).' : '';
-  const out = ['subject words for every search: ' + (subj.join(', ') || 'the goods and the place the brief names') + (three ? ' (beside the 3D piece: its use and setting only, the desk, the hand, the room, never the goods)' : '') + '. Each query holds at least one of them; a frame whose own title or tags name another subject is not taken, however good it looks.'];
+  const out = ['subject words for every search: ' + (subj.join(', ') || 'the goods and the place the brief names') + (three ? ' (beside the 3D piece: its use and setting only, the desk, the hand, the room, never the goods)' : '') + '. Each query holds one of them; a frame whose own title or tags name another subject is not taken.'];
   out.push(o.client ? 'the client’s own photographs stand in: ' + (where.join(', ') || 'the hero') + '; a library frame only where they leave a gap, of the same subject and graded to them.'
     : max + ' photographs at most on this page (the brief gives none of the client’s own)' + takes + ', one a scene: ' + (where.join(', ') || 'the hero') + '. Fewer is fine.' + inHand);
+  if (o.band) out.push(bandLine(o.band));
   out.push('A wrong-subject stand-in is worse than no photograph: a scene whose photograph cannot be found for its own subject is built as a display line or a colour scene on its dealt ground (data-scene="display", the line at 5 to 7vw), and the missing photograph is listed under Client must supply.');
   return out;
 }
@@ -696,7 +742,7 @@ export function sceneLines(scenes, o = {}) {
   const prac = scenes.filter((s) => s.role === 'practical');
   const out = [
     scenes.map((s) => s.id + ' ' + s.role + '/' + H[s.heading]).join(' · '),
-    'data-scene="<role>" on each section. bleed: a picture, film, 3D or screen edge to edge (with data-bleed) · display: one line of type is the visual · object: the product or one picture large, alone, in the grid · screen: the app’s own view large, in the grid · split: picture and words share the screen · quiet: a small text spread, the pause · practical: a form, prices, FAQ, hours (the only place boxed panels belong)',
+    'data-scene="<role>" on each section. bleed: a picture, film, 3D or screen edge to edge (data-bleed) · display: one line of type · object: the product or one picture large in the grid · screen: the app’s view large in the grid · split: picture and words side by side · quiet: a small text spread · practical: a form, prices, FAQ, hours (the only boxed panels)',
     'pictures: data-bleed on ' + (scenes.filter((s) => s.bleed).map((s) => s.id).join(' and ') || 'no section') + ' only: ' + (scenes.some((s) => s.bleed) ? 'those show their picture edge to edge; ' : '') + 'every other picture sits in the grid at a steady ratio (4:5, 3:2 or 16:9), never wider than the content width',
     'headings: D display (.h-display) 5 to 7vw on one line' + face + ' · S statement (.h-statement) 3.5 to 5vw' + face + ', two lines at most · q quiet (.h-quiet) caption size, under 2.5vw' + small + ': the picture is the big thing there. ' + quiet + ' of ' + scenes.length + ' headings are quiet (half at most). One dominant thing a scene, a quiet scene under 25 words.',
   ];

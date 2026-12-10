@@ -113,7 +113,7 @@ The plan deals the frame so two pages never come out alike. Build it as dealt; p
 
 ## House rules
 
-1. **Short headlines, no labels.** An h1 or h2 is 2 to 7 words, one idea with rhythm (`copy.md`); the h1 two lines at every width, an h2 two lines (three at 390). Nothing above a heading: no kicker, tag, number or short line; no monospace or capital labels.
+1. **Short headlines, no labels.** An h1 or h2 is 2 to 7 words, one idea with rhythm (`copy.md`); the h1 two lines at most at every width (a one-line hero template keeps it on one line at 1440: the plan's hero size line gives its characters), an h2 two lines (three at 390). Nothing above a heading: no kicker, tag, number or short line; no monospace or capital labels.
 2. **Everything renders, also without script,** at 1440, 1024, 768 and 390: no empty ground, nothing waits hidden, a counter shows its final number.
 3. **The hero in one stack:** headline, lead, action and its terms together, 72 to 100svh; the main action early (where the plan's booking line puts it; a shop's order in the first three sections).
 4. **Calm, even air.** Spacing from the system tokens (at 1440: 144px above and below a quiet or practical section, 56px from heading block to content; 88px at 390). Equal left and right text edges. Grey hairlines rarely: a table of four columns or more, one divider.

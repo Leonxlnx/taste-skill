@@ -44,7 +44,8 @@ try {
   }
   const first = (page, brief, ...more) => JSON.parse(ok('deal', '--page', page, '--brief', brief, '--json', ...more))[0].id;
   assert.notEqual(first('product', 'wheel-thrown stoneware and porcelain from a pottery with a kiln, glazed in four colours'), 'duotone');   // (9 Dec: two tones hide the glazes a pottery sells: its own pots stay in colour)
-  assert.equal(first('service', 'a theatre festival with a printed programme and a museum night'), 'duotone');   // culture keeps the two tones
+  assert.notEqual(first('service', 'a theatre festival with a printed programme and a museum night'), 'duotone');   // (clean-6a item 2: photographs keep their own colour)
+  assert.equal(first('service', 'a theatre festival whose posters are printed in duotone'), 'duotone');   // a brief that asks for it by name
   assert.equal(first('place', 'a guesthouse with rooms full of morning sun'), 'window');
   assert.equal(first('place', 'mountain huts on one hiking trail'), 'topo');
   assert.equal(first('software', 'realtime voice ai models streaming audio'), 'flow');

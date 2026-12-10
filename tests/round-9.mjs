@@ -454,7 +454,11 @@ if (want('ground-line')) {
     const g = p.scenes.map((s) => s.ground), used = [...new Set(g)], main = used.includes('--p-bg') ? '--p-bg' : used[0], others = used.filter((t) => t !== main);
     assert.ok(line.startsWith(used.length + (others.length ? ' grounds: ' + main + ' (' : ' ground: ' + main + ' (')), line);
     if (!others.length) assert.match(line, /\), every section on it, as the scenes line deals them/, line);
-    for (const t of others) assert.ok(line.includes(t + ' (') && line.includes(' on ' + p.scenes.filter((s) => s.ground === t).map((s) => s.id).join(', ')), 'the grounds line names ' + t + ' with its scenes: ' + line);
+    // (clean-6a item 5: each ground with its scenes, run by run: "#top to #room on --p-bg, #private, #book on --p-accent")
+    const runs = []; g.forEach((t, i) => { const r = runs[runs.length - 1]; if (r && r.t === t) r.to = i; else runs.push({ t, from: i, to: i }); });
+    const span = (r) => p.scenes[r.from].id + (r.to === r.from ? '' : (r.to === r.from + 1 ? ', ' : ' to ') + p.scenes[r.to].id);
+    for (const t of others) assert.ok(line.includes(t + ' (') && runs.filter((r) => r.t === t).every((r) => line.includes(span(r) + ' on ' + t)), 'the grounds line names ' + t + ' with its scenes: ' + line);
+    if (others.length) assert.ok(runs.every((r) => line.includes(span(r) + ' on ' + r.t)), 'the grounds line names every run: ' + line);
     if (p.footer === 'footer-statement') assert.match(line, /The footer-statement stands on the close’s dealt ground/, line);
     lines.add(others.length + 1);
   }

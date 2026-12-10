@@ -25,7 +25,7 @@ brief and what is in hand, and seeded: two similar briefs can get different idea
 
 | Family | What it is | Dealt when | Made with |
 |---|---|---|---|
-| photo | the client's photograph full bleed, plain or treated (duotone, halftone, dither), or beside a felt surface (paper, limewash) | photographs are in hand, or the page carries stand-ins anyway; a treatment or surface only when the brief names its words (grounds index) | the photograph; `scripts/ground.mjs make <treatment> --src` |
+| photo | the client's photograph full bleed, plain or treated (halftone, dither; duotone only when the brief asks for it by name), or beside a felt surface (paper, limewash) | photographs are in hand, or the page carries stand-ins anyway; a treatment or surface only when the brief names its words (grounds index); photographs keep their own colour, the brand colour goes to type, buttons and one ground (r23 Feld: a cobalt duotone turned timber and brick into blueprints) | the photograph; `scripts/ground.mjs make <treatment> --src` |
 | ground | a ground of role picture: window, leaves, sky, topo, mark, terrazzo, metal; flow, bars, dots on tech pages | the brief names its material (the shaders too: bars for speed, launches or deploys, flow for data or sound that moves, dots for counting or monitoring); never a surface alone, never a cut ground | `scripts/ground.mjs make <id>` (references/grounds.md) |
 | three | a Three.js piece: product-turn, terrain-flyover, exploded-assembly | a physical product or device without photographs of the client's own: always, first (the object modelled in code is hero and spine; library photographs then show use and setting only, never the same kind of goods, which would be a second, different product). Otherwise only the subjects its index names; one a page; never beside photographs of the same subject | `assets/three/kit.js`, `scripts/three-poster.mjs` (references/three.md) |
 | drawn | a drawn valley scene or a map (town, district); shore and street are not dealt as a hero (at full size they still read as stock) | the brief names the place; never on a page with photographs or supplied art | `tools/draw.mjs make scene|map` (references/drawing.md) |
@@ -91,10 +91,11 @@ short.
 
 ## The scale change
 
-One place where the page jumps: the one picture to the edge (`data-bleed`), a page-wide word (type kit `edge-word`), one true figure at
-page scale (`figure-unit`) or a statement across the width (`statement-text`), always straight after a small text
-spread. Everywhere else the headings keep one size. The element that carries the jump takes `data-scale-jump`
-(and the type kit's class: `tt-edge`, `tt-figure`, `tt-statement`): it is the one size jump the plan deals, so the
+One place where the page jumps: the one picture to the edge (`data-bleed`) or one statement at the statement size (type kit
+`statement-text`, 48px at 1440), always straight after a small text spread. No word or figure is set at page width (the
+type scale line: no display moments); the type kit's `edge-word` and `figure-unit` stand only where a brief asks for them
+by name. Everywhere else the headings keep one size. The element that carries the jump takes `data-scale-jump`
+(and the type kit's class, `tt-statement`): it is the one size jump the plan deals, so the
 gate's heading-scale leaves that one element alone.
 
 ## The big piece and the scenes

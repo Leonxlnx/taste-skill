@@ -80,6 +80,7 @@ import './lib/help.mjs';   // first: --help prints the comment at the top and ex
 import fs from 'node:fs';
 import { dealRhythm } from './page-rhythm.mjs';
 import { briefCommand, partsDeck, partFits, dealPart, closeHasPicture, placeCount, placesFit } from './lib/parts.mjs';
+import { closeCallback } from './lib/close-callback.mjs';
 import { mascotRequest } from './heading-copy.mjs';
 import { suppliedStreet } from './place-address.mjs';
 import path from 'node:path';
@@ -89,6 +90,7 @@ import { writeHistory, TURN_KINDS } from './moments.mjs';
 import { readStory } from './story-check.mjs';
 import { writeJson } from './lib/files.mjs';   // every write here: never through a link (lib/files.mjs)
 import { runNode } from './lib/proc.mjs';
+import { bandOf, bandWords } from './lib/photo-band.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const lib = f => JSON.parse(fs.readFileSync(path.join(here, '..', 'library', f), 'utf8'));
@@ -229,6 +231,21 @@ function readingInk(c) {
   return chroma <= 0.02 ? color.hex(c) : color.fromLch([l, 0.014, hue]);
 }
 
+// a panel on a dark ground (clean-6c item 4): at least this contrast against the ground, reached by mixing the ink in a
+// little at a time while the ink keeps 7:1 on the panel
+const PANEL_DARK = 1.3;
+// (a mid-dark ground whose ink would drop under 7:1 on a lighter panel takes a deeper one: r23 teal-on-paper's #404b4c)
+function stepOff(ground, ink, min) {
+  let s = color.hex(color.mix(ground, ink, 0.07));
+  for (let t = 0.09; t <= 0.4 && color.contrast(s, ground) < min; t += 0.02) {
+    const next = color.hex(color.mix(ground, ink, t));
+    if (color.contrast(next, ink) < 7) break;
+    s = next;
+  }
+  if (color.contrast(s, ground) >= min) return s;
+  for (let t = 0.1; t <= 0.6; t += 0.02) { const deeper = color.hex(color.mix(ground, '#000000', t)); if (color.contrast(deeper, ground) >= min) return deeper; }
+  return s;
+}
 function tokens(p, adjustSurface = true) {
   const bg = color.hex(p.bg), ink = readingInk(p.ink);
   const supplied = color.hex(p.surface || color.mix(bg, ink, 0.05));
@@ -236,10 +253,22 @@ function tokens(p, adjustSurface = true) {
   // the tint ground must read as a second ground: OKLab lightness is steep near black, so a 6% step from #000000 is
   // #010101, the ground itself (r11 Lumen: candy-on-black's tint #010101 on #000000). Below 1.08:1 against the ground
   // it is derived again, stepping on until it reads
-  const SEEN = 1.08;
+  // A panel on a dark ground is a clear step off it, 1.3:1 at least (clean-6c item 4; r23 Tracewell: the slate ground
+  // #262f33 and its shade #333b3f stood 1.2:1 apart, "grey on grey, drab and low in contrast", critic 8; the dark
+  // palettes' own tints 1.08 to 1.16:1)
+  // (a neutral dark ground: a strong colour field, cobalt-field, reads its tint by hue as well and keeps 1.08)
+  const neutralDark = (c) => color.isDark(c) && color.chroma(c) < 0.08;
+  const SEEN = neutralDark(bg) ? PANEL_DARK : 1.08;
   const derived = adjustSurface && (distance < 0.04 || distance > 0.09 || color.contrast(supplied, bg) < SEEN);
   let surface = derived ? color.lighten(bg, color.isDark(bg) ? 0.06 : -0.06) : supplied;
   for (let d = 0.08; derived && color.contrast(surface, bg) < SEEN && d <= 0.3; d += 0.02) surface = color.lighten(bg, color.isDark(bg) ? d : -d);
+  // (the ink keeps 7:1 on a dark ground's panel: where the step would cost it, the furthest step that keeps it, else the
+  // palette's own tint; a dim ink as navy-pink's #c9bdc0)
+  if (derived && neutralDark(bg) && color.contrast(surface, ink) < 7) {
+    let keep = null;
+    for (let d = 0.02; d <= 0.3; d += 0.01) { const s = color.lighten(bg, d); if (color.contrast(s, ink) < 7) break; keep = s; }
+    surface = keep && color.contrast(keep, bg) >= 1.08 ? keep : supplied;
+  }
   const muted = readableMuted([bg, surface], p.muted && readingInk(p.muted));
   const accent = color.hex(p.accent || ink);
   const preferred = readingInk(p.accentInk || bg);
@@ -252,7 +281,8 @@ function tokens(p, adjustSurface = true) {
   const inverseTint = color.mix(invBg, neutralGround, 0.07);
   const invInk = [invBg, inverseTint].every(g => color.contrast(g, neutralGround) >= 7) ? neutralGround : color.readable(invBg, '#ffffff', '#111111');
   const tint = color.mix(invBg, invInk, 0.07);
-  const invSurface = color.contrast(tint, invInk) >= 7 ? tint : color.lighten(invBg, color.isDark(invInk) ? 0.04 : -0.04);
+  // (the opposite ground's shade, the panel on a dark band: a clear step off it, its ink still 7:1 on it)
+  const invSurface = neutralDark(invBg) ? stepOff(invBg, invInk, PANEL_DARK) : color.contrast(tint, invInk) >= 7 ? tint : color.lighten(invBg, color.isDark(invInk) ? 0.04 : -0.04);
   const invMuted = readableMuted([invBg, invSurface]);
   const invAccent = color.contrast(accent, invBg) >= 3 && (color.chroma(invBg) < 0.03 || color.hueDistance(accent, invBg) > 20) ? accent : invInk;
   const inverseLabel = readingInk(invBg);
@@ -914,7 +944,9 @@ function dealLayout(h) {
   const densities = techPage ? 'compact|regular|compact|regular|open' : page === 'product' ? 'open|regular|compact' : 'open|regular|open|regular|compact';
   out.density = pick(`${k}:density`, densities);
   out.align = pick(`${k}:align`, 'left|centred heads on proof and close');
-  out.pictures = pick(`${k}:pictures`, 'square|soft|soft with one shaped mask');
+  // (square or one soft radius for every photograph: the shaped mask, one arched corner on one picture, is retired;
+  // clean-6a item 3, r23 Osteria #private f10 and Feld #contact f9, "random" to both critics)
+  out.pictures = pick(`${k}:pictures`, 'square|soft');
   out.compositions = {};
   const lines = [], used = [];
   const dealt = v => { if (ONCE_A_PAGE.includes(v)) used.push(v); return v; };
@@ -962,7 +994,7 @@ function keptFrame(kept) {
   const type = allTypes.find(t => t.id === kept.type);
   if (!palette || !type) throw new Error('plan.json names a palette or type this skill no longer has (' + kept.palette + ', ' + kept.type + '): deal again with --redeal');
   const layout = { nav: kept.nav, footer: kept.footer, close: kept.close, buttons: kept.buttons, mark: kept.mark, grounds: kept.grounds,
-    density: kept.density, align: kept.align, pictures: kept.pictures, compositions: kept.compositions || {} };
+    density: kept.density, align: kept.align, pictures: String(kept.pictures || 'square').replace(/ with one shaped mask$/, ''), compositions: kept.compositions || {} };
   console.log(`KEPT from plan.json: palette ${palette.id}, type ${type.id}, hero ${kept.hero}${kept.heroForm ? ' (' + kept.heroForm + ')' : ''}, nav ${kept.nav}, footer ${kept.footer}, close ${kept.close || 'none'}, buttons ${kept.buttons}, mark ${kept.mark}, density ${kept.density}`);
   // (the plan's next dealt faces stay the gate's allowed next ones, the faces the library still has)
   return { palette, type, typeNext: (kept.typeNext || []).filter(id => allTypes.some(t => t.id === id)), layout };
@@ -1835,7 +1867,9 @@ if (cmd === 'deal') {
   // (as the brief gave them: the product deal above leaves stand-in photographs out of the section deal)
   const pictureCount = Math.max(0, ...String(opt('has', '') || '').split(',').map(a => a.trim()).map(a => +(/^(?:pictures|photos):(\d+)$/.exec(a) || [])[1] || 0));
   const bigPiece = sd.dealBig({ page, seed, heroId: hero.id, brandOk: (() => { try { return !!palette.accent && color.chroma(palette.accent) >= 0.1 && color.lab(palette.accent)[0] < 0.75; } catch { return false; } })(), brief: briefWords, physical, photoPage: photoOnPage, photoRich: photoOnPage && (photosSupplied(briefWords) || handmadePhotos), typeBrand: pi.typeBrand(briefWords), art: assets.has('art'),
-    picture: pictureDeal.pick, heroRow: sdRows[0]?.id || 'hero', turnRow: turn.row && turn.row !== sdRows[0]?.id ? turn.row : '', afterHero: sdRows[1]?.id || '', architecture: { id: architecture.pick.id, holds: !!architecture.held }, returns: pictureDeal.returns });
+    picture: pictureDeal.pick, heroRow: sdRows[0]?.id || 'hero', turnRow: turn.row && turn.row !== sdRows[0]?.id ? turn.row : '', afterHero: sdRows[1]?.id || '', architecture: { id: architecture.pick.id, holds: !!architecture.held }, returns: pictureDeal.returns,
+    // (one motion idea, clean-6c item 3: a stage held after the hero, or the opening, and the hero's piece takes its entrance only)
+    held: !!big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) && String(big.row || '').split(/\s/)[0] !== String(sdRows[0]?.id || 'hero').split(/\s/)[0], opening: opening?.id || '' });
   // (clean-1 item 1: no second "also" 3D piece beside the big piece; the terrain relief on a place brief is gone, so no
   // route scene is dealt for it)
   const routeAt = -1;
@@ -1847,12 +1881,17 @@ if (cmd === 'deal') {
   const sceneTk = palette.bg ? tokens(palette) : null;
   const sceneHex = sceneTk ? { '--p-bg': sceneTk.bg, '--p-surface': sceneTk.surface, '--p-accent': sceneTk.accent, '--p-inv-bg': sceneTk.invBg, '--p-inv-surface': sceneTk.invSurface } : {};
   const colourIdea = sd.dealColour({ page, brief: briefWords, seed, big: bigPiece, fit: tradeFit(trade, briefWords), palette: sceneTk ? { bg: sceneTk.bg, accent: sceneTk.accent, tags: palette.tags || [] } : null });
-  { const sg = sd.sceneGrounds(scenes, bigPiece, { turnRow: turn.row || '', idea: colourIdea.id, dark: colourIdea.dark }); scenes.forEach((s, i) => { s.ground = sg[i]; }); }
+  { const sg = sd.sceneGrounds(scenes, bigPiece, { turnRow: turn.row || '', idea: colourIdea.id, dark: colourIdea.dark, held: big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) ? big.row || '' : '' }); scenes.forEach((s, i) => { s.ground = sg[i]; }); }
   // the back half keeps the story (fix-38 item 7): a second change past the middle and a close that calls back
   // the held stage's beats (the photo cap grows with them): the thrown piece's glazes, else the items the brief counts
   // ("four glazes", "three rooms"), else a held architecture's three or four states
   const stageBeats = bigPiece.glazes?.length || (() => { const m = /\b(two|three|four|five|six|[2-6])\s+(?:glazes|colou?rs|rooms|courses|steps|dishes|seasons|chapters|routes|walls|models|parts|stages)\b/i.exec(briefWords); return m ? ({ two: 2, three: 3, four: 4, five: 5, six: 6 }[m[1].toLowerCase()] || +m[1]) : 0; })() || (architecture.held ? 4 : 0);
   const storyBack = sd.backHalf(scenes, sdRows, bigPiece, { page, brief: briefWords });
+  // the close is words and the one action, or one picture in the grid: never a small chip or card floating beside its
+  // headline (clean-6c item 3; r23 Tracewell's close back line asked for "the screen's last state, small beside the
+  // button", and the close put a trace chip beside its headline). A close with a picture slot takes the callback as that
+  // one picture; a close without one says it in words (lib/close-callback.mjs)
+  if (storyBack.callback) storyBack.callback = closeCallback(storyBack.callback, { big: bigPiece.id, picture: !!close && close !== 'close-form' && !closeTaken && closeHasPicture(close, PART_DECK) });
   // library patterns stand only where a module belongs (fix-36 item 1; r17 Fieldnote, Kalkwand, Osteria: a pattern on a
   // bleed, display or split row brought the small h2 in .wrap over boxed content back into the scene): on the practical
   // rows, and on a quiet row when the pattern is a small spread (scene-deal.mjs patternFits). Every other row is built
@@ -1863,7 +1902,7 @@ if (cmd === 'deal') {
   if (library?.sections) {
     library.sections = library.sections.filter(s => {
       const role = sceneRole[s.row];
-      if (!role || sd.patternFits(role, s.form) || (big?.kind === 'kit' && big.row === s.row)) return true;
+      if (!role || sd.patternFits(role, s.form, s.kit ? kitSections.find(m => m.id === s.id) : null) || (big?.kind === 'kit' && big.row === s.row)) return true;
       sceneBuilt.push({ row: s.row, role, id: s.id }); return false;
     });
     const bare = contentRows.filter(r => sceneRole[r.id] === 'practical' && !library.sections.some(s => s.row === r.id) && !(signatureRow && r.id.split(/\s/)[0] === signatureRow) && r.id !== big?.row);
@@ -1882,6 +1921,10 @@ if (cmd === 'deal') {
   // back half's "smaller held beat" would be a second pin beside it, so the page keeps one motion idea and that row stays
   // a plain scene (a practical scene that transforms is kept: it changes with the visitor's choice, not a second pin)
   if (heldStage && /^a smaller held beat/.test(storyBack.second?.how || '')) delete storyBack.second;
+  // one motion idea (clean-6c item 3; r23 Tracewell: a demo loop in the hero window and a hero tilt on top of the
+  // sticky-spine): beside a held stage or a dealt opening no product window loops by itself; the window shows its
+  // complete result and the held stage steps through its states (the demo line says still)
+  if ((heldStage || opening) && demo) { demo = null; parts = parts.filter(p => p.id !== 'demo-loop'); }
   // the moves land where their object changes (fix-39 deal item 3; r19: Tracewell's scrub on #install and colour turn on
   // #pricing, Osteria's parallax on #visit were never built, the line let them go): a scrub, a pin, a scale, a parallax or
   // a counter on the scene that changes (the signature, the big piece's or the architecture's held row, the back half's
@@ -1930,19 +1973,23 @@ if (cmd === 'deal') {
     }
   }
   // one grade for the page's photographs (fix-40 deal item 10; the r19 critic: stock in three colour grades): warm for food,
-  // handmade goods, places and care or a warm accent, cool for software, tech and finance or a cool accent, mono when the
+  // handmade goods, places and care, cool for software, tech and finance (never by the accent: clean-6a), mono when the
   // brief asks for black and white or an archive, else neutral. The kit applies it (gate-39, system.css html[data-grade]:
   // photographs only); plan.json grade { id, temp (b* shift), sat }
   const photoGrade = (() => {
     if (!photoOnPage && pictureDeal.pick.family !== 'photo') return null;
     const G = { warm: { temp: 6, sat: 1 }, neutral: { temp: 0, sat: 0.95 }, cool: { temp: -5, sat: 0.92 }, mono: { temp: 0, sat: 0 } };
     const fit = tradeFit(trade, briefWords);
-    let hue = null; try { const [, C, h] = color.lch(palette.accent); if (C >= 0.05) hue = h; } catch { /* art palette */ }
+    // (the subject sets it, never the accent: photographs keep their own colour and the brand colour goes to type,
+    // buttons and one ground; clean-6a item 2, r23 Feld: a cobalt accent graded timber and brick cool, then a duotone)
     const id = /\b(?:black and white|black-and-white|monochrome|b&w|archive|archival|documentary)\b/i.test(briefWords) ? 'mono'
-      : ['food', 'handmade', 'places', 'care'].includes(fit) || (hue !== null && (hue < 110 || hue > 340)) ? 'warm'
-      : ['software', 'tech', 'finance'].includes(fit) || TECH.has(page) || (hue !== null && hue > 180 && hue < 290) ? 'cool' : 'neutral';
-    return { id, ...G[id] };
+      : ['food', 'handmade', 'places', 'care'].includes(fit) ? 'warm'
+      : ['software', 'tech', 'finance'].includes(fit) || TECH.has(page) ? 'cool' : 'neutral';
+    // one light with the grade (clean-6a item 1; r23 Osteria: a nest cut out on studio white beside dim evening rooms):
+    // low light for a place that lives in the evening, daylight otherwise (lib/photo-band.mjs); the photos line names it
+    return { id, ...G[id], light: bandOf({ page, brief: briefWords, trade, grade: id }).light };
   })();
+  const photoBand = photoGrade ? bandOf({ page, brief: briefWords, trade, grade: photoGrade.id }) : null;
   // no type events (clean-1 item 1, the gate's type-event FAIL goes too): headings in a calm range, no display moments
   // at 12 to 22vw; plan.json keeps the key with no moments (scene-deal.mjs typeEvents stays for a later opt-in)
   const typeEv = { statement: [3.5, 5], hero: 7, moments: [] };
@@ -1957,7 +2004,7 @@ if (cmd === 'deal') {
     hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroScale, ...(heroAlign ? { heroAlign } : {}), heroPeek: peek, heroBook: book, ...(book && bookPlace ? { bookPlace } : {}), entrance: entrance.id, motionDeal: keep ? keep.motionDeal : MOTION_DEAL, ...(headingReveal ? { headingReveal } : {}), ...(curve ? { curve } : {}), ...(hover ? { hover } : {}), reveals, nav: layout.nav, footer: layout.footer,
     close, buttons: layout.buttons, mark: layout.mark, grounds: layout.grounds, density: layout.density,
     align: gradient?.slot === 'close' && layout.align !== 'left' ? 'centred heads on proof, left on the closing band' : layout.align, pictures: layout.pictures, compositions: comps, own: sections < 6 ? 1 : 2,
-    ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides, thirds: motion.thirds || {}, big: { id: bigPiece.id, row: bigPiece.row, how: bigPiece.how, role: bigPiece.role, beat: bigPiece.row === turn.row ? turn.beat : big?.beat || turn.beat || null, ...(bigPiece.glazes ? { form: bigPiece.form, glazes: bigPiece.glazes, beats: bigPiece.beats } : {}), ...(bigPiece.also ? { also: bigPiece.also } : {}), ...storyBack },
+    ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides, thirds: motion.thirds || {}, big: { id: bigPiece.id, row: bigPiece.row, how: bigPiece.how, role: bigPiece.role, beat: bigPiece.row === turn.row ? turn.beat : big?.beat || turn.beat || null, ...(bigPiece.still ? { still: true } : {}), ...(bigPiece.glazes ? { form: bigPiece.form, glazes: bigPiece.glazes, beats: bigPiece.beats } : {}), ...(bigPiece.also ? { also: bigPiece.also } : {}), ...storyBack },
     parts, gradient, demo, tools, seed, scene: motion.scene, effect, story: story.id, turn, ...(briefWords ? { brief: briefWords } : {}),
     pairs: { hero: heroPair, views: viewPairs, ...(sectionPairs ? { sections: sectionPairs } : {}) },
     patterns: library,
@@ -2061,7 +2108,7 @@ if (cmd === 'deal') {
       + (earlyRows.length ? earlyRows.join(', ') + ' stand' + (earlyRows.length === 1 ? 's' : '') + ' before the story has turned: build ' + (earlyRows.length === 1 ? 'it' : 'them') + ' as part of the story, no fields and no price cards there (the hours or the prices as one line in the scene, the times on the picture). ' : '')
       + (formRow ? 'One form on the page, ' + rowName(formRow) + ', at the close:' : 'One form on the page at most, in its last practical scene:') + ' every other ask (the nav action, the close\'s button, an enquiry for a private room, a group or a quote) is a button or a link to it, never a second form' + (book ? '; the bar of the booking line is that form\'s short entry, closed in the nav or one thin row, never a block of fields in the story' : '') + '. No booking bar on the hero or right after it when the page ends on its form.');
     sd.typeEventLines(typeEv).forEach((l, i) => i ? console.log(pad + l) : line('type scale', l));
-    if (photoGrade) line('grade', photoGrade.id + (photoGrade.id === 'mono' ? ' (no colour)' : ' (b* ' + (photoGrade.temp > 0 ? '+' : '') + photoGrade.temp + ', saturation ' + photoGrade.sat + ')') + ': every photograph on the page in one grade. Put data-grade="' + photoGrade.id + '" on <html> (system.css applies it to photographs only, never to 3D, screens or drawn work; plan.json grade) and pick the stand-ins near that look: never three grades on one page (the gate WARNs photo-grade).');
+    if (photoGrade) line('grade', photoGrade.id + (photoGrade.id === 'mono' ? ' (no colour)' : ' (b* ' + (photoGrade.temp > 0 ? '+' : '') + photoGrade.temp + ', saturation ' + photoGrade.sat + ')') + ': every photograph on the page in one grade and one light (' + bandWords(photoBand) + ', the photos line). Put data-grade="' + photoGrade.id + '" on <html> (system.css applies it to photographs only, never to 3D, screens or drawn work; plan.json grade) and pick the stand-ins near that look: never three grades on one page (the gate WARNs photo-grade).');
     if (priceRows.length) line('prices', 'the brief names no prices for ' + priceRows.join(', ') + ': they stay the client\'s to fill (references/copy.md: <span data-price="to-fill">€ –</span>, each listed under Client must supply), and the scene still looks finished: the dish, piece or room names large in the display or statement face, each to-fill price small after its name in the text tone; never a price column, a table of dashes or a grid of cards with a dash in each.');
   }
   if (scenes.some(s => s.ground)) sd.groundLines(scenes, { dark: !!(palette.bg && color.isDark(palette.bg)), hex: sceneHex }).forEach(l => console.log(pad + l));
@@ -2102,8 +2149,9 @@ if (cmd === 'deal') {
   const partDemo = id => { const e = PART_DECK.find(x => x.id === id); if (!e) return '';
     return e.kit ? ' · demo ' + ref + '/' + e.file + ': copy the finished kit section as the last section of main, data-pattern="' + e.id + '" on it'
       : e.starter ? ' · demo ' + ref + '/' + e.file + (e.template ? ' (template data-part="' + e.template + '")' : '') + (e.recipe ? ', recipe ' + e.recipe : '')
-      : ' · demo ' + ref + '/' + e.file + ': copy its markup and its <style data-part>, data-part="' + e.id + '" stays on it (' + (e.summary || '').replace(/\.$/, '') + ')'; };
-  line('nav', plan.nav + partDemo(plan.nav) + ': link directly. A panel groups several real destinations.' + (page === 'software' ? ' Put supplied sign-in, docs, status or store routes here and in the footer.' +
+      : ' · demo ' + ref + '/' + e.file + ': copy its markup and its <style data-part>, data-part="' + e.id + '" stays on it' + (e.part === 'nav' ? '; its menu and scroll states run from the starter (assets/parts/nav.js), nothing to copy' : '') + ' (' + (e.summary || '').replace(/\.$/, '') + ')'; };
+  // (clean-6c item 1: the calm sites' bar, 16 of 16; r23 Nordlicht's colour bands "looks like a widget")
+  line('nav', plan.nav + partDemo(plan.nav) + ': link directly, the links as text on the page ground or clear over the hero, six at most and one action. A panel groups several real destinations.' + (page === 'software' ? ' Put supplied sign-in, docs, status or store routes here and in the footer.' +
     (setupStep ? ' Without them, link the setup section as Quickstart in both.'
       : consumerApp ? ' Without them, the route is the download or store link (a reserved address with data-needs while it is missing), never a Quickstart.'
       : ' Without them, link the sections the page has; a Quickstart only for a setup step.') : ''));
@@ -2125,7 +2173,7 @@ if (cmd === 'deal') {
   line('grounds', sd.groundsLine(scenes, { footer: plan.footer, lit: plan.grounds?.lit, held: big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) ? scenes.find(s => s.id === big.row)?.id || '' : '' }));
   line('density', 'data-density="' + plan.density + '" on <html>');
   line('align', plan.align + (plan.align === 'left' ? '' : gradient?.slot === 'close' ? ': use .section-head--center on proof only' : ': use .section-head--center on those headings') + '. Keep headings left on bands with a left text zone. A dealt pattern\'s own heading alignment wins inside its section (its pattern line says so).');
-  line('pictures', plan.pictures + ': set data-pictures="' + (plan.pictures === 'square' ? 'square' : 'soft') + '" on <html>' + (plan.pictures.includes('mask') ? ' and data-picture-mask on one inset picture frame' : ''));
+  line('pictures', plan.pictures + ': set data-pictures="' + (plan.pictures === 'square' ? 'square' : 'soft') + '" on <html>: ' + (plan.pictures === 'square' ? 'every photograph square' : 'every photograph the same soft radius') + ', no shaped corner on any of them');
   for (const [key, v] of Object.entries(comps)) {
     if (key === 'feature' && !assets.has('photo')) continue;
     line('composition', COMP_WHAT[key] + ': ' + (Array.isArray(v) ? v.join(', then ') + ' (no composition twice in a row)' : v) + ' (references/sections-library.md, Compositions)');
@@ -2146,7 +2194,7 @@ if (cmd === 'deal') {
     const sec = (html.match(/<(section|header)\b[^>]*class="[^"]*\bhero\b[\s\S]*?<\/\1>/i) || [''])[0];
     return new Set([...sec.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)].map(m => m[1].replace(/^.*\//, '').replace(/-\d+\.\w+$/, ''))).size || 1;
   } catch { return 1; } })();
-  if (photoOnPage || assets.has('photo') || pictureDeal.pick.family === 'photo') sd.photoLines(scenes, { brief: briefWords, trade, client: photosSupplied(briefWords), big: bigPiece, beats: stageBeats, hero: heroPictures, heldRow: big?.row || '', inHand: pictureCount }).forEach(l => line('photos', l));
+  if (photoOnPage || assets.has('photo') || pictureDeal.pick.family === 'photo') sd.photoLines(scenes, { brief: briefWords, trade, client: photosSupplied(briefWords), big: bigPiece, beats: stageBeats, hero: heroPictures, heldRow: big?.row || '', inHand: pictureCount, band: photoBand, opening: opening?.id || '', page }).forEach(l => line('photos', l));
   line('reveals', reveals === 'rise' ? 'rise · the sections that carry a beat reveal as they enter, about a third to a half and two at least (the gate WARNs one entrance on more than 70% of the sections); the others sit still or carry a scroll detail: ' + (headingReveal ? 'data-reveal="heading" on its h2 (it arrives as the headings line says)' : 'data-reveal="lines" on its h2 (the lines rise from a mask)') + ', "stagger" on a list or grid and "up" on a block (the content follows 60 to 90ms apart), "up" or "stagger" on a picture or product window too (it takes the reveal size line); 600 to 900ms on the page\'s curve (a picture\'s larger reveal 1000ms), travel 16px for text, what arrives together at most 240ms apart, never a bounce; no reveal inside a block that itself reveals, none on an element that carries a data-scroll. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
     : reveals === 'fade' ? 'fade · mark one section content block data-reveal="fade".' : 'none');
   // the library deal: section patterns on their rows and motion moves, each with its blueprint
@@ -2267,7 +2315,7 @@ if (cmd === 'deal') {
     put('type', plan.typeUse + ': ' + cut(get('type use')?.first.replace(/^[^:]*: /, ''), 200));
     put('sizes', cut(get('type scale')?.first, 240));
     put('colour', cut(get('colour idea')?.first, 240));
-    put('grounds', cut(get('grounds')?.first, 440));
+    put('grounds', cut(get('grounds')?.first, 480));
     put('hero', cut(get('hero')?.first, 460));
     put('hero size', cut(get('hero size')?.first, 160));
     put('picture', cut(get('picture')?.first, 220));
@@ -2297,7 +2345,7 @@ if (cmd === 'deal') {
         : rowIs(plan.big?.row, s.id) ? 'the big piece ' + plan.big.id
         : pat ? (pat.kit ? 'kit section ' + ref + '/' + pat.kit : 'pattern ' + pat.id)
         : rowIs(plan.big?.second?.row, s.id) ? 'the second change (above)'
-        : i === plan.scenes.length - 1 && plan.big?.callback ? 'the close, calling back to the hero' : 'the scene layer';
+        : i === plan.scenes.length - 1 && plan.big?.callback ? (plan.big.id === 'photo-bleed' ? 'the close, answering the hero in words, never its photograph again' : 'the close, calling back to the hero') : 'the scene layer';
       const what = shows(i);
       out.push('    ' + String(s.id).padEnd(12) + ' ' + s.role + (s.bleed ? ' (data-bleed)' : '') + ' · ' + (H[s.heading] || s.heading) + ' · ' + (s.ground || '--p-bg') + ' · ' + build + (what ? ' · ' + cut(what, 90) : ''));
     });
@@ -2315,8 +2363,9 @@ if (cmd === 'deal') {
     // cutting it at 200 characters dropped "never a second form")
     { const f = String(get('forms')?.first || ''), one = (/One form on the page[^.]*\./.exec(f) || [''])[0], early = (/\S+(?:, \S+)* stands? before the story has turned[^.]*\./.exec(f) || [''])[0];
       put('forms', [one, early, 'Forms, menus, prices and FAQ come after the turn, in the page\'s own look.'].filter(Boolean).join(' ')); }
-    const ph = blocks.filter(b => b.label === 'photos');
-    if (ph.length) put('photos', ph.slice(1, 3).map(b => cut(b.first, 240)).join(' '));
+    const ph = blocks.filter(b => b.label === 'photos'), light = ph.find(b => /^one light: /.test(b.first));
+    if (ph.length) put('photos', ph.filter(b => b !== light).slice(1, 3).map(b => cut(b.first.replace(/ Each query holds one of them;[^.]*\./, ''), 210)).join(' '));
+    if (light) put('one light', light.first.replace(/^one light: /, ''));
     if (plan.parts?.length) put('parts', plan.parts.map(p => p.id).join(', ') + ' (' + ref + '/assets/motion/parts/<id>/demo.html)');
     put('words', cut(get('words')?.first, 200));
     put('copy first', get('copy first')?.first);

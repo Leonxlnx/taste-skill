@@ -2537,20 +2537,21 @@
   {
    "id": "sec-pricing-two-editions-colour-field",
    "type": "section",
-   "does": "Two edition cards in two tints on a field of the brand colour, the second with a small tag sitting on its top edge: a name, one line, the price in the display face, a button...",
+   "does": "Two editions side by side on the section's own ground, no cards and no tag: each a name, one line, the price in the display face at its own weight, a button and three or four...",
    "keywords": [
+    "compare",
     "form",
     "price",
     "pricing",
     "edition",
     "field",
-    "tint",
-    "brand",
-    "second",
-    "sitting",
-    "edge",
+    "ground",
     "name",
-    "line"
+    "line",
+    "display",
+    "face",
+    "weight",
+    "button"
    ],
    "where": "assets/sections/sec-pricing-two-editions-colour-field.html",
    "fits": [
@@ -10540,6 +10541,11 @@
    "type": "recipe",
    "does": "A final reason to act.",
    "keywords": [
+    "draw",
+    "toggle",
+    "grid",
+    "photo",
+    "ui",
     "price",
     "close",
     "final",
@@ -14681,6 +14687,7 @@
    "type": "own",
    "does": "Configurator: A product with a small set of visible options.",
    "keywords": [
+    "photo",
     "price",
     "configurator",
     "product",

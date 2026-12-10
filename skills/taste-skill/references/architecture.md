@@ -96,7 +96,8 @@ Steirereck). Each has a demo page with real content in `assets/architecture/demo
 type; a page whose hero is a picture, an object or a screen is dealt another architecture.
 
 The track element stands directly in `<main>`. A `<section>` or `<article>` with `data-ar-track` is
-the section itself: one heading, its steps as `<article data-ar-step>` inside. A track that is not a
+the section itself: one heading, its steps as `<article data-ar-step>` inside (the first step carries the section's h2,
+every later step an h3 line at the kit's h3 size or larger, as `sticky-spine`, `built-in-steps` and `pinned-chapter` write it). A track that is not a
 section (`<div data-ar-track>`: `snap-chapters`, `day-journey`) is a transparent wrapper: its child
 `<section>`s are the page's sections, one `h2` each, direct children of the track. Neither the track
 nor the wrapper needs `data-scene`; no other wrapper element goes around the sections of the page.

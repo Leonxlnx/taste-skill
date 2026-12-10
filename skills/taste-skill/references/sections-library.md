@@ -868,7 +868,7 @@ The close is the last section of main. Put its dealt band on the section and ali
 **Copy.** Example, Rotaro: "Plan next week's rota in ten minutes" / "Start free trial" / "Free for
 14 days. No card needed."
 
-**Mistakes.** A second button; the big button anywhere else on the page; a ground behind it.
+**Mistakes.** A second button; the big button anywhere else on the page; a ground behind it; a small chip, card or window floating beside the headline (r23: a trace chip beside the close's headline): a close is words and the one action, or one picture in the grid where the dealt close has a picture slot, and the callback to the hero is said in the headline.
 
 ## close-photo
 

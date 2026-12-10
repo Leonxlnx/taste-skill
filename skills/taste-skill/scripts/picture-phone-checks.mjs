@@ -17,7 +17,10 @@
 //              two sample points or more; a sticky card of a stack lying on another is not told),
 //              phone-cut (FAIL: at 390, a line of text that runs past the screen's right or left edge and shows cut
 //              there; a sideways scroller of cards, chips or pictures, a marquee, a product window and fixed bars are not read, and a
-//              scroller of plain steps or tabs is a row that must reflow)
+//              scroller of plain steps or tabs is a row that must reflow),
+//              option-stack (WARN: at 390, a set of two to six options shown as pictures, each with its choice control
+//              (a finish, a colour, a model), stacked full width one under another so that fewer than two fit a screen;
+//              side by side and small, a swipe row, or one frame the choice changes pass)
 // The h1 at two lines on a phone is heading-lines (rule-checks.mjs). --no-pictures2 and --no-phone2 skip a block.
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 
@@ -316,7 +319,35 @@ export function ppPhoneLib() {
     }
     return out;
   }
-  window.__pq = { coverAt, cutLines, bars };
+  // a set of options shown as pictures (a finish, a colour, a model to choose; clean-6c, the phone sheets: r23 Nordlicht's
+  // three finishes stood full width one under another, a screen of grey card each, before the form): 2 to 6 siblings,
+  // each holding one picture and one choice control (a radio or checkbox, role radio, data-choice, data-product-swatch).
+  // On a phone they stand side by side and small, or ride one swipe row with the chosen one large; the set is told when
+  // its pictures stack full width so that fewer than two of its options fit a screen
+  const PIC = 'img, picture, video, canvas, svg[role="img"]';
+  const CTRL = 'input[type="radio"], input[type="checkbox"], [role="radio"], [data-choice], [data-product-swatch]';
+  function optionStack() {
+    const vh = innerHeight, vw = document.documentElement.clientWidth || innerWidth, out = [], sets = new Set();
+    const rides = (el) => { for (let a = el; a && a !== document.body; a = a.parentElement) { const c = CS(a); if (/auto|scroll/.test(c.overflowX) && a.scrollWidth > a.clientWidth + 2) return true; } return false; };
+    for (const ctl of document.querySelectorAll('main ' + CTRL)) {
+      for (let item = ctl.parentElement; item && item.parentElement && !item.matches('main, main > section, form'); item = item.parentElement) {
+        if (!item.querySelector(PIC)) continue;
+        const set = item.parentElement;
+        const opts = [...set.children].filter((c) => c.querySelector(PIC) && c.querySelector(CTRL));
+        if (opts.length < 2 || opts.length > 6 || sets.has(set)) break;
+        sets.add(set);
+        const boxes = opts.map((o) => [...o.querySelectorAll(PIC)].map((x) => x.getBoundingClientRect()).sort((a, b) => b.width * b.height - a.width * a.height)[0]).filter((r) => r && r.width > 40 && r.height > 40);
+        if (boxes.length < 2 || rides(set)) break;
+        const stacked = boxes.every((b, i) => i === 0 || b.top >= boxes[i - 1].bottom - 4);
+        const wide = Math.min(...boxes.map((b) => b.width)), tall = Math.max(...boxes.map((b) => b.height));
+        const each = (boxes[boxes.length - 1].bottom - boxes[0].top) / boxes.length, perScreen = vh / Math.max(1, each);
+        if (stacked && wide > vw * 0.6 && perScreen < 2) out.push({ sel: sel(set), n: boxes.length, w: Math.round(wide), h: Math.round(tall), per: Math.round(perScreen * 10) / 10, sec: (set.closest('main > section, main > *') || {}).id || '' });
+        break;
+      }
+    }
+    return out;
+  }
+  window.__pq = { coverAt, cutLines, bars, optionStack };
   return 1;
 }
 
@@ -376,14 +407,17 @@ export const phoneFitMod = {
   checks: [
     { id: 'bar-covers', sev: 'FAIL', what: 'a fixed or sticky bar other than the top bar (a dock, a bottom action bar, a floating pill, a riding bar) over running text or a product window at 390 or 1440, at any scroll position walked' },
     { id: 'phone-cut', sev: 'FAIL', what: 'at 390, a line of text that runs past the screen\'s edge and shows cut there (a stepper or a row that does not reflow)' },
+    { id: 'option-stack', sev: 'WARN', what: 'at 390, a set of two to six options shown as pictures (a finish, a colour, a model, each with its choice control) stacked full width, fewer than two of them a screen' },
   ],
   fixes: {
     'bar-covers': 'keep one bar, at the top, that scrolls the page\'s content under it; a bottom bar, dock or pill comes off, or shows only at the page\'s end, or sits beside the content in the margin (1440) with nothing under it',
     'phone-cut': 'reflow the row on a phone: stack the steps, wrap the row, or let it scroll sideways in its own scroller with the next item peeking; never cut its words at the screen\'s edge',
+    'option-stack': 'a choice of three or four on a phone: the pictures side by side and small (a row of thumbnails or swatches), or one swipe row with the chosen one large, or one frame the choice changes (assets/own/configurator.html); never a full-width picture an option, one under another (references/compose.md)',
   },
   summary: [
     '  phone2     bar-covers (a fixed or sticky bar other than the top bar over running text or a product window at 390 or',
-    '             1440 at any scroll position walked, FAIL), phone-cut (at 390 a line of text cut at the screen\'s edge, FAIL)',
+    '             1440 at any scroll position walked, FAIL), phone-cut (at 390 a line of text cut at the screen\'s edge, FAIL),',
+    '             option-stack (at 390 the pictures of an option set stacked full width, under two a screen, WARN)',
   ].join('\n'),
   flags: [],
   when: (ctx) => ctx.first,
@@ -412,6 +446,8 @@ export const phoneFitMod = {
           await tab.eval('scrollTo(0, 0)'); await ctx.sleep(300);
           for (const c of ((await ctx.safe('phone-cut', () => tab.eval('window.__pq.cutLines()', 60000))) || []).slice(0, 4))
             F.push({ check: 'phone-cut', sev: 'FAIL', id: 0, sel: c.sel, text: c.text, msg: `at ${w}px "${c.text}" runs ${c.by}px past the screen's ${c.side} edge and shows cut there${c.sec ? ` (#${c.sec})` : ''}: the row does not reflow on a phone` });
+          for (const c of ((await ctx.safe('option-stack', () => tab.eval('window.__pq.optionStack()'))) || []).slice(0, 3))
+            F.push({ check: 'option-stack', sev: 'WARN', id: 0, sel: c.sel, text: '', msg: `at ${w}px the ${c.n} options of ${c.sel}${c.sec ? ` (#${c.sec})` : ''} stack full width, a ${c.w}x${c.h}px picture each, ${c.per} of them a screen: a choice of three or four stands side by side and small, or rides one swipe row with the chosen one large` });
         }
       } finally { await tab.close(); }
     }

@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// photo-callback (fix-39 item 1): the plan's callback close for a photo-bleed big piece (big.callback) shows the hero's
-// picture again in its last light. consistency.mjs's photo-repeat lets that one return through when it sits inside a
-// [data-callback] element in the page's last screens, in another crop; the same picture without the mark, or in the
-// same crop, is still a repeat (r19 Osteria: the deal asked for the return, the gate failed it as photo-repeat).
+// photo-callback (fix-39 item 1, turned by clean-6a item 4): the plan's callback close for a photo-bleed big piece
+// (big.callback) answers the hero in words or with the object, never with the hero's photograph again. consistency.mjs's
+// photo-repeat FAILs the hero's file shown again in the close, marked data-callback or not, in another crop or the same
+// (r23 Osteria: the nest in the hero, the close and at the page's foot; Feld: the timber hero in the close); a second
+// frame of the same subject, another file the client supplied, passes.
 //   TASTE_SKILL_TMP=<dir> node tests/photo-callback.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -16,6 +17,9 @@ const SKILL = path.join(ROOT, 'skills', 'taste-skill');
 const tmpBase = process.env.TASTE_SKILL_TMP || os.tmpdir();
 const dir = fs.mkdtempSync(path.join(tmpBase, 'photo-callback-'));
 fs.copyFileSync(path.join(SKILL, 'assets', 'exemplars', 'aster', 'img', 'bench-1800.webp'), path.join(dir, 'room.webp'));
+// the client's second frame of the room: another file
+const other = fs.readdirSync(path.join(SKILL, 'assets', 'photos', 'img')).find((x) => /-1200\.webp$/.test(x));
+fs.copyFileSync(path.join(SKILL, 'assets', 'photos', 'img', other), path.join(dir, 'room-late.webp'));
 const ok = (m) => console.log('ok - ' + m);
 
 const page = (close) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,14 +36,17 @@ const page = (close) => `<!doctype html><html lang="en"><head><meta charset="utf
 ${close}
 </main></body></html>`;
 const pages = {
-  // the callback: the hero's picture in a narrow crop, its right side, beside the last line
+  // the hero's picture again in a narrow crop, its right side, beside the last line, marked data-callback: a repeat now
   callback: `<section data-callback><div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center"><h2>Your table is next</h2>
 <img src="room.webp" alt="The dining room, late" style="width:100%;height:520px;object-fit:cover;object-position:85% 50%"></div></section>`,
   // the same picture at the end without the mark: a repeat
   unmarked: `<section><div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center"><h2>Your table is next</h2>
 <img src="room.webp" alt="The dining room, late" style="width:100%;height:520px;object-fit:cover;object-position:85% 50%"></div></section>`,
-  // marked, but the same frame as the hero (full width, same aspect, same position): a repeat
+  // marked, and the same frame as the hero (full width, same aspect, same position): a repeat
   sameframe: `<section data-callback style="position:relative;min-height:100vh;padding:0"><img src="room.webp" alt="The dining room, late" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div class="wrap" style="position:relative;padding-top:50vh;color:#fff"><h2>Your table is next</h2></div></section>`,
+  // the client's second frame of the room in the close: another photograph
+  second: `<section data-callback><div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center"><h2>Your table is next</h2>
+<img src="room-late.webp" alt="The dining room, late" style="width:100%;height:520px;object-fit:cover"></div></section>`,
 };
 for (const [k, close] of Object.entries(pages)) fs.writeFileSync(path.join(dir, k + '.html'), page(close));
 
@@ -52,11 +59,10 @@ const repeats = async (name) => {
 };
 let failed = null;
 try {
-  const cb = await repeats('callback'), un = await repeats('unmarked'), same = await repeats('sameframe');
-  assert.equal(un.length, 1, 'the hero picture again at the end without data-callback is a photo-repeat: ' + JSON.stringify(un));
-  assert.equal(cb.length, 0, 'the hero picture again in another crop inside [data-callback] at the end passes: ' + JSON.stringify(cb));
-  assert.equal(same.length, 1, 'the same frame again inside [data-callback] is still a photo-repeat: ' + JSON.stringify(same));
-  ok('photo-repeat: a marked callback in another crop passes once; unmarked or the same frame is still a repeat');
+  const cb = await repeats('callback'), un = await repeats('unmarked'), same = await repeats('sameframe'), second = await repeats('second');
+  for (const [k, F] of Object.entries({ callback: cb, unmarked: un, sameframe: same })) assert(F.length === 1 && F[0].sev === 'FAIL', k + ': the hero picture again at the end is a photo-repeat FAIL, marked or not, in any crop: ' + JSON.stringify(F));
+  assert.equal(second.length, 0, 'another frame of the room (another file) in the close passes: ' + JSON.stringify(second));
+  ok('photo-repeat: the hero picture again in the close FAILs in another crop, marked data-callback or not, and in the same frame; a second frame of the subject passes');
 } catch (e) { failed = e; }
 try { fs.rmSync(dir, { recursive: true, force: true }); } catch {}
 if (failed) { console.error('not ok - ' + (failed.stack || failed.message)); process.exit(1); }
