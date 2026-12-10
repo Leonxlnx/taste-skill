@@ -225,6 +225,7 @@ beat's `data-mv-shows`).
 | `race` | race | two lanes on one clock, each bar to its own length | both clocks, the difference |
 | `years` | years | an axis of years, the marks landing, the step line growing | the year, the count |
 | `before-after` | before-after, sketch-to-building | one frame in the grid, the new wiped over the old in place | the two states' labels |
+| `trail` | trail | one view of the suspects, each lit with its number and cleared; the cause stays lit | the suspect's name and number |
 
 Each has a skeleton (`assets/moves/<id>.html`) and a demo with real content (`demo/<id>.html`);
 `assets/moves/index.json` lists what each carries (`carries`), needs and marks. They keep this file's

@@ -204,3 +204,50 @@ html:not(.ar-on) .mv__pic > [data-mv-pic]:not(.is-on) { display: none; }
 .ar-on .mv-ba__labels > span { position: absolute; top: var(--s-4); padding: 6px 12px; background: var(--bg); color: var(--ink); border-radius: var(--r-sm); transition: opacity 300ms var(--ar-ease); }
 .ar-on .mv-ba__was { right: var(--s-4); opacity: clamp(0, (1 - var(--mv-v, 1)) * 6 - .4, 1); }
 .ar-on .mv-ba__now { left: var(--s-4); opacity: clamp(0, var(--mv-v, 1) * 6 - .4, 1); }
+
+/* =====================================================================================================
+   6  trail (trail): one view of the suspects held (a request's spans, a bill's lines, a route's legs): each beat lights
+      one with its number in the readout while the others step back; a suspect lit before is cleared (struck, muted);
+      the last beat's stays lit as the cause and the culprit line stands under it. A band behind the rows marks the
+      lit one's time on the axis. The view is built of the product's own rows in HTML, never a picture of them.
+   ===================================================================================================== */
+.mv-trail__win { position: relative; display: grid; gap: var(--s-3); padding: var(--s-5); background: var(--surface); border-radius: var(--r-lg); font-size: var(--t-body); }
+.mv-trail__top { display: flex; justify-content: space-between; gap: var(--s-4); font-variant-numeric: tabular-nums; }
+.mv-trail__top > :last-child { color: var(--muted); }
+/* the axis over the bars' column: the rows' padding, then 32% for the names, 11ch for the numbers */
+.mv-trail__axis { position: relative; height: 24px; margin-left: calc(var(--s-3) + (100% - 2 * var(--s-3)) * .32); margin-right: calc(var(--s-3) + 11ch); color: var(--muted); font-variant-numeric: tabular-nums; }
+.mv-trail__axis > span { position: absolute; left: calc(var(--at) * 100%); translate: calc(var(--at) * -100%) 0; white-space: nowrap; }
+.mv-trail__rows { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; position: relative; }
+.mv-trail__row { display: grid; grid-template-columns: 32% minmax(0, 1fr) 11ch; align-items: center; min-height: 44px; padding-inline: var(--s-3); border-radius: var(--r-sm);
+  transition: background-color 300ms var(--ar-ease), color 300ms var(--ar-ease); }
+.mv-trail__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: var(--s-3); }
+.mv-trail__span { position: relative; height: 16px; }
+.mv-trail__span > i { position: absolute; top: 0; bottom: 0; left: calc(var(--at) * 100%); width: max(3px, calc(var(--len) * 100%)); background: color-mix(in oklab, var(--ink) 40%, var(--surface)); border-radius: 2px; transition: background-color 300ms var(--ar-ease), opacity 300ms var(--ar-ease); }
+.mv-trail__ms { text-align: right; font-variant-numeric: tabular-nums; }
+.mv-trail__cause { display: none; }
+/* the beat's suspect lit: its rows turned over (the ink as their ground, the accent bar); the others step back to the
+   muted ink and faint bars, every word still at its contrast; a suspect lit before is struck through */
+.mv-ready .mv-trail:has(.is-lit, .is-cause) .mv-trail__row:not(.is-lit, .is-cause) { color: var(--muted); }
+.mv-ready .mv-trail:has(.is-lit, .is-cause) .mv-trail__row:not(.is-lit, .is-cause) .mv-trail__span > i { opacity: .35; }
+.mv-trail__row:is(.is-lit, .is-cause) { background: var(--ink); color: var(--bg); }
+.mv-trail__row:is(.is-lit, .is-cause) .mv-trail__span > i { background: var(--accent); }
+.mv-trail__row.is-cleared .mv-trail__name { text-decoration: line-through; text-decoration-thickness: 1px; }
+.mv-trail.is-found .mv-trail__cause { display: block; margin: var(--s-2) 0 0; padding-left: calc(var(--s-3) + (100% - 2 * var(--s-3)) * .32); font-size: var(--t-lead); }
+/* the band: the lit suspect's time on the axis, behind every row, the accent a fifth over the window's ground */
+.mv-trail__body { position: relative; }
+.mv-trail__body > .mv-trail__rows { z-index: 1; }
+.mv-trail__band { position: absolute; top: 0; bottom: 0; --w: calc(100% - 2 * var(--s-3));
+  left: calc(var(--s-3) + var(--w) * .32 + (var(--w) * .68 - 11ch) * var(--at, 0)); width: calc((var(--w) * .68 - 11ch) * var(--len, 0));
+  background: color-mix(in oklab, var(--accent) 20%, var(--surface)); border-radius: var(--r-sm); }
+.ar-on .mv-trail__band { transition: left 250ms var(--ar-ease), width 250ms var(--ar-ease); }
+/* held, the window takes the view's height and its rows share it, so a lit row is a band of the screen */
+.ar-on .mv-trail { grid-template-rows: minmax(0, 1fr) auto; }
+.ar-on .mv-trail__win { min-height: 0; grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.ar-on .mv-trail__body > .mv-trail__rows { height: 100%; grid-auto-rows: minmax(44px, 1fr); }
+/* a phone: the name over its bar and number */
+@media (max-width: 639px) {
+  .mv-trail__row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; padding-block: var(--s-2); }
+  .mv-trail__name { grid-column: 1 / -1; }
+  .mv-trail__axis { margin-left: var(--s-3); margin-right: calc(var(--s-3) + 9ch); }
+  .mv-trail.is-found .mv-trail__cause { padding-left: 0; }
+}

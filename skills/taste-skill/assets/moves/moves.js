@@ -165,6 +165,45 @@
       init(P) { P.view = P.el.querySelector('.mv-ba') || P.stage; },
       draw(P, x) { const p = clamp(along(P.ps, x)); prop(P.stage, '--mv-v', p); mark(P.view, 'is-new', p >= 0.5); },
     },
+    // trail: the suspects of one view ([data-mv-suspect="<k>"] rows, data-mv-name and data-mv-number on the first of each,
+    // its bar's --at and --len on the time axis); each beat lights one (its data-mv-suspect). A suspect lit at an earlier
+    // beat is cleared (.is-cleared); the last beat's suspect is the cause: lit at its beat, found (.is-cause, .is-found
+    // on the view) at the last, where the culprit line shows. The band behind the rows (.mv-trail__band, its --at and
+    // --len) walks the axis to the lit suspect's time; --mv-v is its middle
+    trail: {
+      init(P) {
+        P.view = P.el.querySelector('.mv-trail') || P.stage;
+        P.rows = [...P.view.querySelectorAll('[data-mv-suspect]')];
+        P.sus = P.beats.map((b) => b.getAttribute('data-mv-suspect') || '');
+        P.cause = P.sus[P.n - 1];
+        const mid = {};
+        for (const r of P.rows) {
+          const k = r.getAttribute('data-mv-suspect'), bar = r.querySelector('[style*="--at"]');
+          if (!bar) continue;
+          const a = parseFloat(bar.style.getPropertyValue('--at')) || 0, l = parseFloat(bar.style.getPropertyValue('--len')) || 0;
+          mid[k] = mid[k] ? [Math.min(mid[k][0], a), Math.max(mid[k][1], a + l)] : [a, a + l];
+        }
+        P.ext = P.sus.map((k) => mid[k] || [0, 0]);
+        P.band = P.view.querySelector('.mv-trail__band');
+        P.head = (k) => P.rows.find((r) => r.getAttribute('data-mv-suspect') === k);
+      },
+      draw(P, x) {
+        const at = Math.round(x), lit = P.sus[at], found = at === P.n - 1, before = new Set(P.sus.slice(0, at));
+        for (const r of P.rows) {
+          const k = r.getAttribute('data-mv-suspect');
+          mark(r, 'is-lit', k === lit);
+          mark(r, 'is-cleared', k !== lit && k !== P.cause && before.has(k));
+          mark(r, 'is-cause', found && k === P.cause);
+        }
+        mark(P.view, 'is-found', found);
+        const a = along(P.ext.map((e) => e[0]), x), b = along(P.ext.map((e) => e[1]), x);
+        prop(P.stage, '--mv-v', clamp((a + b) / 2));
+        if (P.band) { prop(P.band, '--at', clamp(a)); prop(P.band, '--len', clamp(b - a)); }
+        const h = P.head(lit);
+        for (const el of P.out('name')) write(el, (h && h.getAttribute('data-mv-name')) || '');
+        for (const el of P.out('number')) write(el, (h && h.getAttribute('data-mv-number')) || '');
+      },
+    },
   };
   KIND['sketch-to-building'] = KIND['before-after'];
 

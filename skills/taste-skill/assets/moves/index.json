@@ -43,5 +43,14 @@
     "marks": "section.mv[data-mv=before-after or sketch-to-building][data-ar-track]; .mv-ba; figure.mv-ba__frame (--mv-ratio) with img.mv-ba__old (a drawing data-source=drawn), img.mv-ba__new, .mv-ba__edge and figcaption.mv-ba__labels[data-readout] (.mv-ba__was, .mv-ba__now); each beat data-mv-p (how far the new has wiped, 0 to 1)",
     "readout": "the two states' labels with their years, each at its side while its picture holds it",
     "numbers": "3 or 4 beats, a screen each; the frame in 7 of the 12 columns at its pictures' ratio, never to the screen's edge"
+  },
+  {
+    "id": "trail", "file": "trail.html", "demo": "demo/trail.html", "carries": ["trail"],
+    "from": ["M01 Family", "P09"],
+    "line": "one view of the suspects held while each beat lights one with its number and clears it; the last stays lit as the cause, the culprit line under it, a band behind the rows marking the lit one's time",
+    "needs": "a cause the product finds in the brief (where a slow request spends its time, which line of the bill went up) and its suspects with a number each, in the product's own rows",
+    "marks": "section.mv[data-mv=trail][data-ar-track] (--mv-step .85 screen); .mv-trail; .mv-trail__win[data-ui] with .mv-trail__top, .mv-trail__axis, .mv-trail__body (span.mv-trail__band style=\"--at; --len\", the cause's, and ol.mv-trail__rows of .mv-trail__row: [data-mv-suspect], data-mv-name and data-mv-number on a suspect's first row, its bar i style=\"--at; --len\"), p.mv-trail__cause; the readout [data-readout] with [data-mv-out=name] and [data-mv-out=number] (data-final); each beat data-mv-suspect, the last naming the cause again",
+    "readout": "the lit suspect's name and number (610 ms, 23 queries, 1.92 s), the cause's share under the rows at the end",
+    "numbers": "3 to 5 beats of 0.85 screen; 5 to 9 rows; the last beat's h3 is the culprit line"
   }
 ]

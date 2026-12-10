@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid" data-curve="out" data-heading-reveal="fade" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spanline: tracing that finds where a slow request spends its time · move demo</title>
+<meta name="description" content="Demo of the trail move piece: one request's trace held while each beat lights a suspect and clears it, the orders queue left lit as the cause.">
+<script>(d=>{d.classList.add('m-enter');const done=()=>d.classList.add('m-enter-done'),t=setTimeout(done,1200);addEventListener('DOMContentLoaded',()=>{clearTimeout(t);setTimeout(done,100)},{once:true})})(document.documentElement)</script>
+<meta name="site-kind" content="software"><meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../system.css">
+<link rel="stylesheet" href="../../motion/motion.css">
+<link rel="stylesheet" href="../../layout/layout.css">
+<link rel="stylesheet" href="../../architecture/architecture.css">
+<link rel="stylesheet" href="../moves.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --p-bg: #f5f6f4; --p-surface: #e7eae6; --p-ink: #151916; --p-muted: #4f5650; --p-accent: #b8461f; --p-accent-ink: #ffffff; --p-action: #151916; --p-action-ink: #f5f6f4;
+          --font-display: "Inter Tight", system-ui, sans-serif; --font-text: "Inter Tight", system-ui, sans-serif; --display-weight: 400; --display-tracking: -0.02em; }
+  /* the hero's window: the endpoints of one service, the slowest first (the product's own list in HTML) */
+  .sl-win { display: grid; align-content: start; background: var(--surface); border-radius: var(--r-lg); padding: var(--s-6); gap: var(--s-4); font-variant-numeric: tabular-nums; }
+  .sl-win__bar { display: flex; justify-content: space-between; gap: var(--s-4); }
+  .sl-win__bar span { color: var(--muted); }
+  .sl-win table { border-collapse: collapse; width: 100%; text-align: left; }
+  .sl-win th, .sl-win td { padding: var(--s-3) var(--s-2); }
+  .sl-win thead th { color: var(--muted); font-weight: 400; }
+  .sl-win tbody tr + tr { border-top: 1px solid var(--line); }
+  .sl-win td:last-child, .sl-win th:last-child { text-align: right; }
+  .sl-win tbody tr:first-child td:last-child { color: color-mix(in oklab, var(--accent) 80%, black); }
+  .sl-code { align-self: stretch; align-content: start; }
+  .sl-code pre { margin: 0; padding: var(--s-5); background: var(--bg); border-radius: var(--r-md); font: 15px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Spanline</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#trace">A trace</a></div>
+      <div class="nav__item"><a class="nav__link" href="#records">What it records</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#start">Start free</a></div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--split hero--peek" data-work-window data-enter="rise" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text">
+        <h1 id="hero-h">Find the slow part of a request</h1>
+        <p class="hero__lead">Request traces for Go, Node and Python. Free to 1 million spans a month.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#start">Start free</a><a class="btn btn--secondary" href="#trace">Follow one trace</a></div>
+      </div>
+      <div class="hero__media" data-ui><div class="app-frame ui sl-win" role="img" aria-label="Spanline's list of a shop's endpoints, the slowest first: checkout at 2.31 seconds">
+        <div class="sl-win__bar"><strong>shop-api</strong><span>Last hour</span></div>
+        <table>
+          <thead><tr><th>Endpoint</th><th>Calls</th><th>p95</th></tr></thead>
+          <tbody>
+            <tr><td>GET /checkout</td><td>1,204</td><td>2.31 s</td></tr>
+            <tr><td>POST /cart</td><td>8,930</td><td>340 ms</td></tr>
+            <tr><td>GET /search</td><td>21,416</td><td>210 ms</td></tr>
+            <tr><td>GET /product/:id</td><td>40,112</td><td>96 ms</td></tr>
+            <tr><td>GET /account</td><td>3,077</td><td>120 ms</td></tr>
+            <tr><td>POST /login</td><td>2,551</td><td>180 ms</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div></div>
+  </section>
+
+  <section class="mv" id="trace" data-own="trail" data-mv="trail" data-ar-track style="--mv-step: calc(var(--ar-vh) * .85)" aria-labelledby="trace-h">
+    <div class="mv__stage">
+      <div class="wrap mv__grid">
+        <div class="mv__head"><h2 id="trace-h">Where did 2.31 seconds go?</h2></div>
+        <div class="mv__view mv-trail">
+          <div class="mv-trail__win" data-ui>
+            <div class="mv-trail__top"><strong>GET /checkout</strong><span>2.31 s · 7 spans</span></div>
+            <div class="mv-trail__axis" aria-hidden="true"><span style="--at: 0">0</span><span style="--at: .4329">1 s</span><span style="--at: .8658">2 s</span></div>
+            <div class="mv-trail__body">
+            <span class="mv-trail__band" style="--at: .1429; --len: .8312" aria-hidden="true"></span>
+            <ol class="mv-trail__rows">
+              <li class="mv-trail__row"><span class="mv-trail__name">gateway</span><span class="mv-trail__span"><i style="--at: 0; --len: 1"></i></span><span class="mv-trail__ms">2,310 ms</span></li>
+              <li class="mv-trail__row" data-mv-suspect="1" data-mv-name="Services" data-mv-number="610 ms"><span class="mv-trail__name">auth-service</span><span class="mv-trail__span"><i style="--at: .0087; --len: .1039"></i></span><span class="mv-trail__ms">240 ms</span></li>
+              <li class="mv-trail__row" data-mv-suspect="2" data-mv-name="Database" data-mv-number="23 queries"><span class="mv-trail__name">postgres, 23 queries</span><span class="mv-trail__span"><i style="--at: .026; --len: .1169"></i></span><span class="mv-trail__ms">270 ms</span></li>
+              <li class="mv-trail__row" data-mv-suspect="1"><span class="mv-trail__name">pricing-service</span><span class="mv-trail__span"><i style="--at: .1126; --len: .1602"></i></span><span class="mv-trail__ms">370 ms</span></li>
+              <li class="mv-trail__row" data-mv-suspect="3" data-mv-name="Queue" data-mv-number="1.92 s"><span class="mv-trail__name">orders-queue, wait</span><span class="mv-trail__span"><i style="--at: .1429; --len: .8312"></i></span><span class="mv-trail__ms">1,920 ms</span></li>
+              <li class="mv-trail__row"><span class="mv-trail__name">inventory-cache</span><span class="mv-trail__span"><i style="--at: .2727; --len: .026"></i></span><span class="mv-trail__ms">60 ms</span></li>
+              <li class="mv-trail__row"><span class="mv-trail__name">render</span><span class="mv-trail__span"><i style="--at: .974; --len: .0216"></i></span><span class="mv-trail__ms">50 ms</span></li>
+            </ol>
+            </div>
+            <p class="mv-trail__cause">83% of the request, waiting</p>
+          </div>
+          <p class="mv__read" data-readout><span class="mv__label" data-mv-out="name">Queue</span><span class="mv__big" data-mv-out="number" data-final="1.92">1.92 s</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="mv__beats">
+      <article class="mv__beat" data-ar-step="0" data-mv-suspect="1"><div class="mv__card"><h3>Services: 610 ms</h3><p>Slow, not the gap.</p></div></article>
+      <article class="mv__beat" data-ar-step="1" data-mv-suspect="2"><div class="mv__card"><h3>Database: 23 queries</h3><p>Fast enough.</p></div></article>
+      <article class="mv__beat" data-ar-step="2" data-mv-suspect="3"><div class="mv__card"><h3>Queue: 1.92 s</h3><p>Orders wait for a worker.</p></div></article>
+      <article class="mv__beat" data-ar-step="3" data-mv-suspect="3"><div class="mv__card"><h3>The gap was the orders queue</h3><p>One more worker: 0.48 s.</p></div></article>
+    </div>
+  </section>
+
+  <section class="section" id="records" aria-labelledby="records-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head"><h2 id="records-h" data-reveal="heading">What it records</h2><p>Every span of a request, kept for 30 days.</p></div>
+        <ul class="rows" data-reveal="stagger">
+          <li><span class="rows__name">Spans<small>Services, queries, queues</small></span><span class="rows__value">all</span></li>
+          <li><span class="rows__name">Languages<small>Go, Node, Python</small></span><span class="rows__value">3</span></li>
+          <li><span class="rows__name">Price<small>Free to 1 million spans a month</small></span><span class="rows__value">from €0</span></li>
+        </ul>
+      </div>
+      <div class="span-6 start-7 app-frame ui sl-win sl-code" data-ui data-reveal="up">
+        <div class="sl-win__bar"><strong>server.js</strong><span>The one line of setup</span></div>
+        <pre><code>import { start } from 'spanline';
+
+start({ service: 'shop-api' });</code></pre>
+        <p>The first trace shows in a minute.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section closing" data-family="closing-action" id="start" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="closing__cta close--type">
+        <div class="section-head"><h2 id="close-h">Your first trace in a minute</h2><p>Free to a million spans a month.</p></div>
+        <a class="btn btn--primary btn--xl" href="mailto:start@spanline.example">Start free</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+  <div class="closing__links">
+    <div class="grid">
+      <div class="span-6 stack-5"><a class="nav__logo" href="#top">Spanline</a></div>
+      <div class="span-3 start-7 footer__col"><h4>Product</h4><ul><li><a href="#trace">A trace</a></li><li><a href="#records">What it records</a></li><li><a href="#start">Start free</a></li></ul></div>
+      <div class="span-3 footer__col"><h4>Company</h4><ul><li>Rotterdam</li><li><a href="mailto:hello@spanline.example">Write to us</a></li><li><a href="#top">Status</a></li></ul></div>
+    </div>
+    <div class="footer__legal"><span>&copy; 2026 Spanline · demo of the move piece trail</span></div>
+  </div>
+</div></footer>
+<script type="module" src="../../system.js"></script>
+<script type="module" src="../../motion/motion.js"></script>
+<script type="module" src="../../layout/layout.js"></script>
+<script defer src="../../architecture/architecture.js"></script>
+<script defer src="../moves.js"></script>
+</body>
+</html>
