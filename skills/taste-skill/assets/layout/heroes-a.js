@@ -8,6 +8,8 @@ const nav = document.querySelector('body > .nav, body > header.nav');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (hero && nav && hero.querySelector(':scope > .hero__bg')) {
+  // a hero over a made ground (a duotone or halftone .hero__bg): its header stays in the page's ink (heroes-a.css)
+  if (hero.querySelector(':scope > .hero__bg:is([data-ground="duotone"], [data-ground="halftone"])')) hero.dataset.heroGround = 'made';
   let solid = null;
   const set = () => {
     const now = hero.getBoundingClientRect().bottom <= nav.offsetHeight + 1;

@@ -36,6 +36,17 @@
   filter: brightness(clamp(.7, var(--ly-exposure, 1), 1));   /* the photograph's exposure, 1 by default; .7 at the lowest, for a frame a touch too bright under white words */
 }
 :is(.hero--bleed-foot-left, .hero--bleed-left-stack, .hero--bleed-centre, .hero--bleed-silent, .hero--bleed-emblem, .hero--bleed-doors, .hero--wordmark-foot, .hero--facts-rail, .hero--caption-bar, .hero--keyart-lockup) > .wrap { position: relative; z-index: 1; }
+/* a made ground under the words (assets/grounds duotone or halftone as the .hero__bg: the photograph pressed into the
+   palette, light where the words stand) keeps the palette's own ink, ground and action, never the white of a dark
+   photograph; the ground is drawn from those tokens (clean-4 item 2, r22 Feld: white words forced onto a light duotone,
+   the duotone drawn from the hero's #141414 and white) */
+:is(.hero--bleed-foot-left, .hero--bleed-left-stack, .hero--bleed-centre, .hero--bleed-silent, .hero--bleed-emblem, .hero--bleed-doors, .hero--wordmark-foot, .hero--facts-rail, .hero--caption-bar, .hero--keyart-lockup):has(> .hero__bg:is([data-ground="duotone"], [data-ground="halftone"])) {
+  --bg: var(--p-bg); --surface: var(--p-surface); --ink: var(--p-ink); --muted: var(--p-muted); --heading-ink: var(--p-heading-ink, var(--p-ink));
+  --accent: var(--p-accent); --action: var(--p-action); --action-ink: var(--p-action-ink);
+  --line: color-mix(in oklab, var(--p-ink) 14%, transparent); --line-strong: color-mix(in oklab, var(--p-ink) 28%, transparent);
+  color: var(--p-ink); background: var(--p-bg);
+}
+:root:root .hero:has(> .hero__bg:is([data-ground="duotone"], [data-ground="halftone"])) :is(.hero__wordmark, p.hero__lead) { color: var(--ink); }
 @media (max-width: 639px) {
   /* a phone: the header is the opaque bar and the picture starts under it */
   :is(.hero--bleed-foot-left, .hero--bleed-left-stack, .hero--bleed-centre, .hero--bleed-silent, .hero--bleed-emblem, .hero--bleed-doors, .hero--wordmark-foot, .hero--facts-rail, .hero--caption-bar, .hero--keyart-lockup) > .hero__bg { top: var(--nav); height: calc(100% - var(--nav)); object-position: var(--ly-pos-phone, var(--ly-pos, 50% 50%)); }
@@ -43,12 +54,15 @@
 
 /* the header over the picture */
 @media (scripting: enabled) and (min-width: 640px) {
-  .nav:has(~ main > :is(.hero--bleed-foot-left, .hero--bleed-left-stack, .hero--bleed-centre, .hero--bleed-silent, .hero--bleed-emblem, .hero--bleed-doors, .hero--wordmark-foot, .hero--facts-rail, .hero--caption-bar, .hero--keyart-lockup):first-child:not([data-header="bar"])):not([data-solid], :hover, :focus-within, :has([aria-expanded="true"])) {
+  .nav:has(~ main > :is(.hero--bleed-foot-left, .hero--bleed-left-stack, .hero--bleed-centre, .hero--bleed-silent, .hero--bleed-emblem, .hero--bleed-doors, .hero--wordmark-foot, .hero--facts-rail, .hero--caption-bar, .hero--keyart-lockup):first-child:not([data-header="bar"], [data-hero-ground="made"])):not([data-solid], :hover, :focus-within, :has([aria-expanded="true"])) {
     background: transparent; color: #fff;
     --ink: #fff; --muted: #fff; --accent: #fff; --action: #fff; --action-ink: #141414;
     --line: rgb(255 255 255 / .34); --line-strong: rgb(255 255 255 / .6);
   }
   .nav:has(~ main > :is(.hero--bleed-foot-left, .hero--bleed-left-stack, .hero--bleed-centre, .hero--bleed-silent, .hero--bleed-emblem, .hero--bleed-doors, .hero--wordmark-foot, .hero--facts-rail, .hero--caption-bar, .hero--keyart-lockup):first-child:not([data-header="bar"])) { transition: background-color 200ms ease-out, color 200ms ease-out; }
+  /* over a made ground in the palette's light (heroes-a.js marks the hero data-hero-ground="made") the header is clear in
+     the page's own ink */
+  .nav:has(~ main > :is(.hero--bleed-foot-left, .hero--bleed-left-stack, .hero--bleed-centre, .hero--bleed-silent, .hero--bleed-emblem, .hero--bleed-doors, .hero--wordmark-foot, .hero--facts-rail, .hero--caption-bar, .hero--keyart-lockup):first-child[data-hero-ground="made"]:not([data-header="bar"])):not([data-solid], :hover, :focus-within, :has([aria-expanded="true"])) { background: transparent; }
 }
 
 /* ---------------------------------------------------------------- hero--bleed-foot-left

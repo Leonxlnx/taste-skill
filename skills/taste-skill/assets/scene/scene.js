@@ -172,6 +172,8 @@
   // a brand or accent field under body text keeps its hue and deepens until the text's ink reaches 7:1 (below)
   const deepAt = [];
   for (const s of stops) if (brandStop(s)) deepAt.push(s);
+  // the grounds that are the brand colour itself (the accent named, a .ground-brand or .ground-accent, or its colour)
+  const sameBrand = stops.filter((s) => /^(--p-accent|--accent|brand|accent)$/i.test((s.el.getAttribute('data-ground') || '').trim()) || s.el.matches('.ground-brand, .ground-accent') || (accentRgb && s.rgb.every((c, i) => Math.abs(c - accentRgb[i]) <= 6)));
   for (const s of stops) s.el.style.setProperty('--sc-g', 'rgb(' + s.rgb.join(' ') + ')');
   if (stops.length) d.classList.add('scn-ground');
 
@@ -198,6 +200,21 @@
     const to = deepen(s.rgb, ink, 7.05);
     // (a scene section paints --sc-g or the live ground; a footer on a .ground-brand paints its own --bg)
     if (to !== s.rgb) { s.rgb = to; s.el.style.setProperty('--sc-g', 'rgb(' + to.join(' ') + ')'); s.el.setAttribute('data-field-deep', ''); if (!s.el.matches(ROLES)) s.el.style.setProperty('--bg', 'rgb(' + to.join(' ') + ')'); }
+  }
+  // one brand ground a page (clean-4 item 2; r22 Osteria: a bright red display field beside a deeper red booking field,
+  // two reds): when a brand field deepens under its body text, every ground of the page that is the brand colour takes
+  // that one tone, the deepest the text needed; it is written on <html> as --p-brand-ground for the kit's .ground-brand
+  // boxes outside the scenes (system.js). A --p-field or --p-brand tone of its own keeps its colour.
+  const toned = deepAt.filter((s) => s.el.hasAttribute('data-field-deep'));
+  if (toned.length) {
+    const far = (s) => (accentRgb ? s.rgb.reduce((t, c, i) => t + Math.abs(c - accentRgb[i]), 0) : 0);
+    const tone = toned.reduce((a, s) => (far(s) > far(a) ? s : a)).rgb;
+    for (const s of sameBrand) {
+      if (s.rgb.join() === tone.join()) continue;
+      s.rgb = tone; s.el.style.setProperty('--sc-g', 'rgb(' + tone.join(' ') + ')'); s.el.setAttribute('data-field-deep', '');
+      if (!s.el.matches(ROLES)) s.el.style.setProperty('--bg', 'rgb(' + tone.join(' ') + ')');
+    }
+    d.style.setProperty('--p-brand-ground', 'rgb(' + tone.join(' ') + ')');
   }
   const mixAt = (a, b, e) => a.map((c, i) => c + (b[i] - c) * e);
   // far grounds cut, close grounds blend (fix-42 item 2, r20 Osteria: its dark brown and white mixed into a flat

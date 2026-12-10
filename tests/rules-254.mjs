@@ -322,6 +322,8 @@ const assets=path.join(skill,'assets');
 if (!variant || ['booking','headings','motion'].includes(variant)) fs.symlinkSync(assets,path.join(tmp,'assets'),'junction');
 if (!variant || variant==='finish') {
   for (const bad of [false,true]) {
+    // (the accent spread as a decorative block behind the headline: a section on the accent is the colour idea's one
+    // other ground and no longer counts, clean-4 kit item 2)
     const file=path.join(tmp, bad?'finish-broken.html':'finish-open.html');
     const visual='<svg role="img" aria-label="Assembly drawing" width="100" height="100"><path d="M0 0h90v90H0z"/></svg>';
     const row='<div style="height:3px;border-top:1px solid #999"></div>';
@@ -330,7 +332,7 @@ if (!variant || variant==='finish') {
     const content=Array.from({length:4},(_,i)=>'<section style="height:100vh">'+
       (i===0?'<h1 style="font:64px/1 sans-serif;width:'+(bad?'260px':'95%')+'">'+text+'</h1>'+link.repeat(bad?4:3)+row.repeat(bad?35:34):'')+
       (!bad||i===0?visual:'')+'</section>').join('');
-    fs.writeFileSync(file,'<!doctype html><meta name="viewport" content="width=device-width"><style>:root{--p-accent:#0055ff}body{margin:0;background:white}h1{margin:0}main{max-width:1280px;margin:auto}section{box-sizing:border-box}'+(bad?'section:first-child{background:#0055ff}':'')+'</style><main>'+content+'</main>');
+    fs.writeFileSync(file,'<!doctype html><meta name="viewport" content="width=device-width"><style>:root{--p-accent:#0055ff}body{margin:0;background:white}h1{margin:0}main{max-width:1280px;margin:auto}section{box-sizing:border-box}'+(bad?'section:first-child h1{background:#0055ff}':'')+'</style><main>'+content+'</main>');
     const report=await run(path.join(skill,'scripts/consistency.mjs'),[file,'--quick','--widths','1440,390','--json','--no-rhythm-expand','--no-sweep','--no-rules','--no-motion','--profile',profile,'--out',path.join(tmp,'still-'+bad)]);
     for (const view of report.widths.filter(v=>[1440,390].includes(v.width))) {
       assert.deepEqual(view.errors,[]);

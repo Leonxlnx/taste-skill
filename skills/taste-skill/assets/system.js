@@ -571,6 +571,9 @@ function brandFields() {
     return null;
   };
   const solid = c => { const v = rgb(c); if (!v) return false; const m = /\/\s*([\d.]+)(%?)\s*\)$/.exec(c) || /^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\s*\)$/.exec(c); return !m || (m[2] ? +m[1] / 100 : +m[1]) >= .5; };
+  // one brand ground a page (clean-4 item 2): the boxes deepened under their body text and the ones that are not take
+  // one tone, the deepest the text needed (scene.js's --p-brand-ground on <html> when the scenes set it first)
+  const boxes = [], tones = [];
   for (const f of document.querySelectorAll('.ground-brand, .ground-accent')) {
     // (a scene's data-ground is scene.js's: it deepens the ground it paints)
     if (f.hasAttribute('data-field-deep') || (f.hasAttribute('data-ground') && document.documentElement.classList.contains('scn-ground'))) continue;
@@ -584,9 +587,21 @@ function brandFields() {
       if (!clear) continue;
       const ink = rgb(cs.color); if (!ink) break;
       const to = deepen(bg, ink, 7.05);
-      if (to) { f.style.setProperty('--bg', hex(to)); f.setAttribute('data-field-deep', ''); }
+      if (to) tones.push(to);
       break;
     }
+    boxes.push(f);
+  }
+  const accent = rgb(getComputedStyle(document.documentElement).getPropertyValue('--p-accent'));
+  const set = rgb(getComputedStyle(document.documentElement).getPropertyValue('--p-brand-ground'));
+  const far = c => (accent ? c.reduce((t, v, i) => t + Math.abs(v - accent[i]), 0) : 0);
+  const tone = set || (tones.length ? tones.reduce((a, c) => (far(c) > far(a) ? c : a)) : null);
+  if (!tone) return;
+  for (const f of boxes) {
+    const bg = rgb(getComputedStyle(f).backgroundColor);
+    // a brand box only: the colour itself (a .ground-accent of another colour keeps its own)
+    if (!bg || (accent && bg.some((v, i) => Math.abs(v - accent[i]) > 6))) continue;
+    f.style.setProperty('--bg', hex(tone)); f.setAttribute('data-field-deep', '');
   }
 }
 
