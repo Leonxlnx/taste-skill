@@ -19,6 +19,10 @@
 //           125%) against what is drawn (a live 3D piece drawn again and read at once): the r26 Nordlicht page FAILs at 390,
 //           its post over the N; the same page with the kit's heroes-b.js keeps every letter under a quarter at 1440 and 390
 //           (the post moved to the gap after the N), and the kit's giant-word-behind demo passes at both widths
+//   item 5  a headline over a busy picture: hero-busy FAILs a hero headline over stripes of light and dark (100 L*) and a
+//           72px statement over them further down, and the r25 Feld page (its hero over the facade, its statement over
+//           the blue van); the same headline over a calm picture, over the stripes under a scrim that calms them, and a
+//           32px heading over them (not a headline) pass, and so does the r26 Osteria hero (its headline on the dark ceiling)
 //   TASTE_SKILL_TMP=<dir> node tests/clean10-b.mjs [--only 1,2,...]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -261,6 +265,45 @@ try {
       assert.deepEqual(r.F, [], `the kit's giant-word-behind demo at ${w}: ` + JSON.stringify(r));
     }
     ok('item 4: the kit\'s giant-word-behind demo passes hero-letter at 1440 and 390');
+  }
+  // ---------------------------------------------------------------- item 5: a headline over a busy picture
+  if (want(5)) {
+    const { open, page } = await browser();
+    const busyRows = async (t) => {
+      const out = [];
+      for (let k = 0, y = 0; k < 40; k++) {
+        const A = await t.ev('(' + sl.headlinesAt.toString() + ')(' + y + ')');
+        if (A.heads.length) { const { data } = await t.send('Page.captureScreenshot', { format: 'jpeg', quality: 92 }); out.push(...await t.ev('(' + sl.groundUnder.toString() + ')(' + JSON.stringify(data) + ', ' + JSON.stringify(A.heads) + ')')); }
+        if (A.y >= A.max) break;
+        y = Math.round((k + 1) * 900 * 0.5);
+      }
+      return out;
+    };
+    const svg = (body) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">${body}</svg>`);
+    const stripes = svg('<rect width="1440" height="900" fill="#f4f1ea"/>' + Array.from({ length: 120 }, (_, i) => `<rect x="${i * 12}" width="6" height="900" fill="#151515"/>`).join(''));
+    const calm = svg('<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23201c"/><stop offset="1" stop-color="#3a342c"/></linearGradient></defs><rect width="1440" height="900" fill="url(#g)"/>');
+    const heroOn = (pic, scrim = '') => `<section class="hero" id="hero" style="position:relative;min-height:100vh;display:grid;place-items:center;overflow:hidden"><img src="${pic}" alt="The room" width="1440" height="900" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">${scrim}<div class="wrap" style="position:relative;text-align:center"><h1 style="color:#fff;font-size:72px;margin:0">Come hungry at six</h1></div></section>`;
+    const statement = (pic, px) => `<section class="section" id="room" style="position:relative;min-height:100vh;display:grid;place-items:center;overflow:hidden"><img src="${pic}" alt="The long table" width="1440" height="900" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div class="wrap" style="position:relative"><h2 style="color:#fff;font-size:${px}px;margin:0">Forty of you fit in here</h2></div></section>`;
+    const run = async (file, body) => { const t = await open(file, kitPage(body + fill('book'))); try { const rows = await busyRows(t); return { rows, F: sl.heroBusyFindings(rows) }; } finally { await t.close(); } };
+    const bad = await run('i5-busy.html', heroOn(stripes) + fill('menu') + statement(stripes, 72));
+    assert.deepEqual(bad.F.map((f) => f.sel).sort(), ['#hero h1', '#room h2'], JSON.stringify(bad.rows));
+    assert.match(bad.F.find((f) => /hero/.test(f.sel)).msg, /spans ([89]\d|100) L\*/);
+    const good = await run('i5-calm.html', heroOn(calm) + fill('menu') + statement(stripes, 32));
+    assert.deepEqual(good.F.map((f) => f.msg), [], 'a calm hero, and a 32px heading is no headline');
+    const scr = await run('i5-scrim.html', heroOn(stripes, '<div style="position:absolute;inset:0;background:rgba(20,18,16,.93)"></div>'));
+    assert.deepEqual(scr.F.map((f) => f.msg), [], 'a scrim that calms the stripes: ' + JSON.stringify(scr.rows));
+    assert.ok(scr.rows.some((r) => r.scrim), 'the scrim is seen');
+    ok(`item 5: hero-busy FAILs a hero headline and a 72px statement over stripes (${bad.rows[0].spread} L*, ${bad.rows[0].detail}), passes them on a calm picture, under a scrim that calms the stripes (${scr.rows[0].spread} L*) and a 32px heading`);
+    for (const [name, want2, label] of [['r25-opus-feld', /#hero|#buildings/, 'FAIL'], ['r26-fable-osteria-lume', null, 'pass']]) {
+      const dir = r26(name);
+      if (!dir) { console.log('skip - item 5: ' + name + ' is not on this machine'); continue; }
+      const t = await page(dir);
+      try {
+        const rows = await busyRows(t), F = sl.heroBusyFindings(rows);
+        if (want2) { assert.ok(F.some((f) => /#hero/.test(f.sel)) && F.some((f) => /#buildings/.test(f.sel)), name + ': ' + JSON.stringify(rows)); ok('item 5: ' + name + ' FAILs: ' + F.map((f) => f.msg.slice(0, 90)).join(' | ')); }
+        else { assert.deepEqual(F.map((f) => f.msg), [], name); ok(`item 5: ${name} passes: its hero headline stands on ${rows[0] ? rows[0].spread + ' L*, ' + rows[0].detail : 'no picture'}`); }
+      } finally { await t.close(); }
+    }
   }
 } catch (e) {
   failed = e;
