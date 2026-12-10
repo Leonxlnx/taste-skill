@@ -22,8 +22,8 @@
   & .wrap > .form { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); border: 0; background: none; padding: 0; align-items: start; }
   & .form > .f2 { grid-column: span 2; }
   & .form > .f3 { grid-column: span 3; }
-  & .form .field :is(input, select) { background: var(--surface); border: 1px solid transparent; transition: border-color var(--m-out) var(--m-ease); }
-  & .form .field :is(input, select):hover { border-color: var(--line-strong); }
+  & .form .field :is(input, select) { background: var(--surface); border: 1px solid var(--field-line); transition: border-color var(--m-out) var(--m-ease); }
+  & .form .field :is(input, select):hover { border-color: color-mix(in oklab, var(--ink) 52%, transparent); }
   & .form .field :is(input, select):focus { border-color: var(--ink); outline: none; }
   & .form .field :is(input, select)[aria-invalid="true"] { border: 2px solid var(--error); }
   & fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: var(--s-2); }

@@ -173,6 +173,10 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   The client's own files: `photos.mjs grade --out <site> assets/img/rooms-1200.jpg ...` (every width of one picture
   gets the same correction). The gate's `photo-band` FAILs a photograph outside the band as graded (b* 3 to 16 warm,
   -4 to 9 neutral, and the light): grade it, or swap one the grade cannot bring in (a dim room on a daylight page).
+  A mean hides a split frame (clean-9c; r25 Kalkhof: a sunlit farmhouse under a blue sky, graded to b* 5.1 and so
+  inside the warm window, "breaks the grade on dark brown"): on a warm page a photograph whose cold part (b* under -12:
+  a blue sky, a blue cloth) is 15% of it or more in a set whose median holds 5% at most is off the grade, which no white
+  balance mends; `grade` says so and `photo-band` FAILs it: swap it for a frame of the same subject without the sky.
 - **The land is only ever the client's own.** Library land is a draft stand-in, dealt only for the region a `--place` or the `--brief` names (as the lead; `--own-land` adds the land sections).
   A photograph's source names its places, the most exact first (Westfjords, Iceland), and a frame is dealt when its
   most exact name is the client's place, or the client's place is a broader one it lies in. `--place Westfjords`

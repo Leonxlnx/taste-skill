@@ -19,7 +19,7 @@
   & .side { grid-column: 1 / span 7; padding: var(--s-8) var(--s-8) var(--s-7); }
   & .side h2 { max-width: 12ch; margin-bottom: var(--s-6); }
   & .form { gap: var(--s-5); border: 0; background: none; padding: 0; }
-  & .form .field :is(input) { background: color-mix(in oklab, var(--bg) 88%, var(--ink)); border: 1px solid transparent; color: var(--ink); }
+  & .form .field :is(input) { background: color-mix(in oklab, var(--bg) 88%, var(--ink)); border: 1px solid var(--field-line); color: var(--ink); }
   & .form .field input:focus { border-color: var(--ink); outline: none; }
   & .form .field input[aria-invalid="true"] { border: 2px solid var(--error); }
   & fieldset { grid-column: 1 / -1; margin: var(--s-2) 0 0; padding: 0; border: 0; display: grid; gap: var(--s-3); }

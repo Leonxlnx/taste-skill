@@ -104,7 +104,7 @@ import { fileURLToPath } from 'node:url';
 import { request } from './lib/net.mjs';
 import { MUSEUM_WORDS as SHARED_MUSEUM } from './lib/photo-subject.mjs';
 import { ffmpeg, hasFfmpeg } from './lib/proc.mjs';
-import { lightOf, outOfBand, parseBand, bandWords, bandArg } from './lib/photo-band.mjs';
+import { lightOf, outOfBand, parseBand, bandWords, bandArg, coldOdd } from './lib/photo-band.mjs';
 import { gradeSet, gradePixels, isIdentity } from './lib/photo-grade.mjs';
 import { writeFile, writeJson, copyFile, moveFile, ensureDir, makeTempDir } from './lib/files.mjs';
 import { recentPath } from '../assets/layout/recent.mjs';
@@ -1502,6 +1502,8 @@ export function gradeFolder(dir, band, cred, extra = []) {
     const m = fileLight(path.join(dir, s.main));
     rows.push({ id: s.id, files: s.files, params: g.params, before: g.before, after: m, why: outOfBand(m, band, true) });
   });
+  // (a cold part no grade brings into a warm set, clean-9c item 4: the gate's photo-band FAILs it, so it is said here)
+  for (const x of coldOdd(rows.map((r) => r.after), band)) rows[x.i].why = [rows[x.i].why, x.why].filter(Boolean).join('; ');
   if (rows.some((r) => !isIdentity(r.params))) writeJson(path.join(orig, 'grade.json'), { band: bandArg(band), note: 'photos.mjs grade: each photograph\'s correction (t white balance, u tint, s colour, g light), solved as one set; the files here are the originals (photos.mjs grade --undo puts them back)', photos: rows.map((r) => ({ id: r.id, files: r.files, params: r.params, before: r.before && { lstar: +r.before.L.toFixed(1), bstar: +r.before.b.toFixed(1), chroma: +r.before.C.toFixed(1) }, after: r.after && { lstar: r.after.lstar, bstar: r.after.bstar } })) });
   return { rows, failed };
 }

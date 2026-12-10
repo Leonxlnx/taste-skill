@@ -85,6 +85,8 @@
 //                     as captions set on the picture (caption-on-media)
 //   heading    0.15   where the heading settles, as a fraction of the stage height from the top (0.1-0.25). The
 //                     statement starts at the same height, so it only slides across to become the heading
+//   settle     centre where the statement settles as the heading: centre stays where it stands, the picture opening
+//                     behind it (one heading in one place, clean-9c); left slides it flush left to the gutter
 //   nav        ''     selector of a fixed nav; it gets the class is-on-dark while the opened picture lies under it,
 //                     until the stage has scrolled past it (style .is-on-dark in the page)
 //
@@ -148,6 +150,10 @@
       phone: opts.phone === 'rest' ? 'rest' : 'same',
       scrub: opts.scrub,
       heading: clamp(num(opts.heading, 0.15), 0.1, 0.25),
+      // (clean-9c item 8; r25 Feld f3-5: the statement centred, then slid flush left over the opened picture, then cut
+      // under the nav, "For readers and children" read as three headings): the statement stays where it stands and the
+      // picture opens behind it, one heading in one place; settle "left" keeps the old slide to the gutter
+      settle: opts.settle === 'left' ? 'left' : 'centre',
       nav: typeof opts.nav === 'string' ? opts.nav : '',
     };
     // a share under the columns is lifted to them by the CSS (max()), so old pages' 0.12-0.24 still work
@@ -168,6 +174,7 @@
       root.style.setProperty('--kh-band-ground', q.length === 3 ? `rgb(${q.join(' ')} / ${a})` : `color-mix(in srgb, var(--kh-night) ${Math.round(band * 100)}%, transparent)`);
     }
     if (opts.heading != null) root.style.setProperty('--kh-head', o.heading * 100 + 'svh'); // the finished composition puts it there too
+    root.setAttribute('data-kh-settle', o.settle);
 
     const stageEl = root.querySelector(':scope > .scene-stage');
     const inkBox = root.querySelector('.kh-statement-box:not(.kh-statement-box--paper)');
@@ -339,7 +346,7 @@
         const L = lines.map((l) => {
           const lo = offset(l.line), ib = inkBounds(l.line), vo = offset(l.inn);
           return {
-            dx: gutter - lo.x, dy: o.heading * H - top0,
+            dx: o.settle === 'left' ? gutter - lo.x : 0, dy: o.heading * H - top0,
             // the inked box at rest (where its glyphs actually paint), in stage pixels
             lx: lo.x + ib.x, ly: lo.y + ib.y, lw: ib.w, lh: ib.h,
             // its paper copy's box at rest (the ::after fills .kh-in)

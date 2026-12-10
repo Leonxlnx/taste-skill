@@ -231,6 +231,9 @@ html[data-grade] main :is(img.photo, .pl-photo img, figure img, picture img, img
   --ui-matte: oklab(from color-mix(in oklab, var(--bg) 90%, var(--ink)) l calc(a * min(1, .018 / max(hypot(a, b), .0001))) calc(b * min(1, .018 / max(hypot(a, b), .0001))));
   --line: color-mix(in oklab, var(--ink) 11%, transparent);
   --line-strong: color-mix(in oklab, var(--ink) 20%, transparent);
+  /* a field's edge, 2:1 or more on the ground it stands on, light or dark or coloured (clean-9c item 1; r25 Osteria: "dim
+     fields" on the olive slab, their edge at 1.7:1): the gate's field-contrast FAILs under it */
+  --field-line: color-mix(in oklab, var(--ink) 36%, transparent);
   /* effects (fx.js) and UI fragments (assets/ui) take the colours of the ground they sit on */
   --fx-bg: var(--bg); --fx-surface: var(--surface); --fx-ink: var(--ink); --fx-muted: var(--muted);
   --fx-accent: var(--accent); --fx-accent-ink: var(--accent-ink);
@@ -910,6 +913,10 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement:no
 /* the header in the ground of the section under it (system.js headerGround, clean-4 kit item 4): its colours ease over;
    on the brand colour its button is the ground's ink, as every button there */
 .nav[data-ground-nav] { transition: background-color var(--m-state) var(--ease), color var(--m-state) var(--ease); }
+/* the header's button steps aside while the same action is on the screen in main (system.js navTwins, clean-9c item 5:
+   one screen never shows one action twice) */
+:is(header, .nav) [data-twin-on] { opacity: 0; visibility: hidden; transition: opacity var(--m-state, 200ms) var(--ease, ease), visibility 0s linear var(--m-state, 200ms); }
+@media (prefers-reduced-motion: reduce) { :is(header, .nav) [data-twin-on] { transition: none; } }
 .nav[data-on="brand"] .btn.btn--primary { background: var(--ink); color: var(--bg); border-color: transparent; }
 /* The header: fixed, opaque, no rule under it at rest (the owner, 6 Dec: grey lines under the nav read cheap; its
    opaque ground already separates it), the same form at every depth (no blur, no shadow, no floating pill), in the
@@ -1587,7 +1594,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 .form > :is(.field--full, .btn-row, p) { grid-column: 1 / -1; }
 .field { display: grid; gap: var(--s-2); font-size: var(--t-small); font-weight: 500; }
 .field :is(input, select, textarea) {
-  width: 100%; height: var(--btn-h); padding: 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-sm);
+  width: 100%; height: var(--btn-h); padding: 0 var(--s-3); border: 1px solid var(--field-line); border-radius: var(--r-sm);
   background: var(--bg); color: var(--ink); font: 400 var(--t-body)/1.4 var(--font-text);
 }
 .field textarea { height: auto; min-height: 120px; padding-block: var(--s-3); resize: vertical; }

@@ -97,7 +97,14 @@ The centred proof and close deal uses `.section-head--center` on the heading or 
   `z-index: 10`, the same form at every scroll depth: no blur, shrink, shadow or floating pill. Its ground is the
   ground of the section under it (`system.js`), never a strip of another colour over a section; over a full-bleed hero
   it is clear and steps aside the moment the hero's words reach it (`heroes-a.js`). One line of links, six at most,
-  and one action (clean-refs 10). Its `.wrap` puts the logo and main action on the page's edges. Sticky content belongs inside its own section (`compose.md`); the one page-level exception is the `chapter-nav` (Story parts).
+  and one action (clean-refs 10). Its button steps aside while the same action is on the screen in main (the same
+  address or the same words: the hero's button, a close's link; `system.js` sets `data-twin-on`, hidden and inert),
+  so one screen shows one action once (clean-9c; r25 Nordlicht f2: "Order the lamp" in the header and at the hero's
+  foot; the gate's `twin-action` WARNs a pair at rest). A control in the bar (a menu button, an icon) fills from the
+  bar's own ink (`color-mix(in oklab, currentColor 10%, transparent)`) or not at all, never from `--surface`: the bar
+  takes the ground and ink of the section under it, and a surface it carries over can be the page's light one under a
+  light ink (clean-9c; r25 Tracewell f2-5: nav-action-stays' menu button a white disc with its icon gone; `system.js`
+  gives the bar a surface of its own ground, and the gate's `nav-blank` FAILs a control under 2:1 on its fill). Its `.wrap` puts the logo and main action on the page's edges. Sticky content belongs inside its own section (`compose.md`); the one page-level exception is the `chapter-nav` (Story parts).
 - The dealt type is a class (`sections.md`): `nav` (nav-mega, nav-cards), `nav nav--centre`,
   `nav nav--split`; `nav--tone` puts the bar on the inverse ground (tech).
 - Use the client's logo, the mark supplied by `brand-mark`, or the dealt `data-mark` and name. Repeat it in the footer.
@@ -176,6 +183,10 @@ One recipe for every form (booking, enquiry, call request, newsletter); `starter
   brief gives one; system.js posts to it. Without one the form's `action` is a `mailto:` on
   `.example` (`hello@brand.example`, `copy.md`): a stand-in, listed in the report as the address
   the client must supply. Keep a message field and its submit group on separate full rows with `.field--full`. Keep the main action’s wording on submit and let it say that an email opens (“Email the booking”, “Book a table by email”, “Write to the studio”); no helper sentence under it.
+- **Where it stands:** on the page ground, a booking or close form too (clean-9c; r25 Osteria f12-13: the booking form
+  on a flat olive slab, "dim fields, tiny button, half a screen of dead green"): never on the brand colour or another
+  coloured block. A field's edge is `--field-line` (the ground's ink at 36%: 2:1 or more on any ground) and its words
+  the ground's ink; on a panel or a dark run its edge and words hold the same [form-slab, field-contrast].
 - **Size:** fields 48px with labels at 14px and 16px text (on the phone too, so the browser never
   enlarges the page), tap targets 44px, six fields at most, one column under 640.
 - **Labels you can see:** every field has a `<label for>` above it, in words that say what goes in

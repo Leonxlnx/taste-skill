@@ -394,13 +394,16 @@ main > .hero--bleed-left-stack { padding: var(--nav) 0 var(--s-8); }
 }
 
 /* ---------------------------------------------------------------- hero--bleed-doors
-   The picture carries two to four large word links and nothing else: the visitor picks a way in.
-   The words are the h1, one centred row on the plain band of the picture (data-calm top, centre,
-   bottom); one small line under them says what the business is, and one button for the main action.
-   On a phone the words wrap on the left line, two lines at most (the h1 rule holds at 390).
+   The picture carries the headline and two to four word links under it: the visitor reads one claim and
+   picks a way in. The headline is a message, never the doors (clean-9c; r25 Feld: "Waldviertel Graz Linz"
+   as the h1, three place names, "not a message"): the h1 a short claim at the large size, the doors one
+   centred row under it at the h3 size, on the plain band of the picture (data-calm top, centre, bottom);
+   one small line under them says what the business is, and one button for the main action.
+   On a phone the doors wrap on the left line.
    <section class="hero hero--bleed-doors" data-calm="centre" data-enter="fade"><img class="hero__bg" ..>
      <div class="wrap"><div class="hero-text"><div class="hero__text" data-enter-copy>
-       <h1 class="hero__doors"><a href="..">Word</a> <a href="..">Word</a> <a href="..">Word</a></h1>
+       <h1>A claim</h1>
+       <p class="hero__doors"><a href="..">Word</a> <a href="..">Word</a> <a href="..">Word</a></p>
        <p class="hero__lead">..</p><div class="btn-row"><a class="btn btn--primary">..</a></div>
      </div></div></div></section> */
 main > .hero--bleed-doors { padding: calc(var(--nav) + var(--s-7)) 0 var(--s-9); }
@@ -409,7 +412,8 @@ main > .hero--bleed-doors { padding: calc(var(--nav) + var(--s-7)) 0 var(--s-9);
 .hero--bleed-doors[data-calm="bottom"] > .wrap > .hero-text { justify-content: flex-end; }
 .hero--bleed-doors .hero__text { display: flex; flex-direction: column; align-items: center; gap: var(--s-6); width: 100%; text-align: center; }
 .hero--bleed-doors .hero__text > * { margin: 0; }
-:root:root .hero.hero--bleed-doors h1 { font-size: var(--lya-h1, var(--lya-large)); line-height: 1.05; max-width: none; width: auto; word-spacing: .6em; }
+:root:root .hero.hero--bleed-doors h1 { font-size: var(--lya-h1, var(--lya-large)); line-height: 1.05; max-width: 14ch; width: auto; text-wrap: balance; }
+.hero--bleed-doors .hero__doors { font: var(--display-weight, 400) clamp(28px, 1.4vw + 18px, 40px)/1.1 var(--font-display); letter-spacing: var(--display-tracking, 0); word-spacing: .6em; color: #fff; }
 .hero__doors > a { color: inherit; text-decoration: underline transparent; text-decoration-thickness: .04em; text-underline-offset: .14em; transition: text-decoration-color 200ms ease-out; }
 .hero__doors > a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 .hero--bleed-doors .btn-row { justify-content: center; }
@@ -419,7 +423,7 @@ main > .hero--bleed-doors { padding: calc(var(--nav) + var(--s-7)) 0 var(--s-9);
   main > .hero--bleed-doors { padding: var(--nav) 0 calc(var(--s-7) + var(--bar, 0px)); }
   :root:root main > .hero.hero--bleed-doors > .wrap > .hero-text { align-items: stretch; justify-content: flex-end; }
   .hero--bleed-doors .hero__text { align-items: flex-start; text-align: left; gap: var(--s-5); }
-  :root:root .hero.hero--bleed-doors h1 { font-size: calc(var(--lya-h1, var(--lya-large)) * 1.1); line-height: 1.08; word-spacing: .3em; }
+  :root:root .hero.hero--bleed-doors h1 { font-size: calc(var(--lya-h1, var(--lya-large)) * 1.1); line-height: 1.08; }
   .hero--bleed-doors .hero__text .btn { width: 100%; height: 52px; }
   .hero--bleed-doors .btn-row { align-self: stretch; }
 }

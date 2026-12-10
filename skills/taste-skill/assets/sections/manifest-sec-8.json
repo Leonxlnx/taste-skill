@@ -290,7 +290,7 @@
       "state:choose",
       "hover:press"
     ],
-    "summary": "An enquiry for several rooms at once: the heading, then one row per room on the 12 columns, each row one label with a tick box, a 3:2 photograph, the name at display size with how many it seats and its price, and two lines; every row lies on a quiet fill, a ticked one on a stronger one. The foot row of the same form counts the ticked rooms without script and holds the email field and the button. At 390 a row is a small square photograph beside the name with the tick box at the right."
+    "summary": "An enquiry for several rooms at once: the heading, then one row per room on the 12 columns, each row one label with a tick box, a 3:2 photograph, the name at display size with how many it seats and its price, and two lines; every row lies on a quiet fill, a ticked one on a stronger one. The foot row of the same form holds the email field and the button (no count of the ticked rooms: the ticks show it). At 390 a row is a small square photograph beside the name with the tick box at the right."
   },
   {
     "id": "sec-visit-map-hours-arc-dot-at-now",

@@ -26,6 +26,8 @@
     the first hidden); the photograph changes at once (MO-07) to the row under the pointer, the
     keyboard focus or a tap; on a phone the photograph sits under the row on show. A place's or a
     service's one moment (references/sections.md).
+  - the header's action: its button steps aside (data-twin-on, hidden and inert) while a link or button in main that
+    does the same (the same address or words) is on the screen under the bar: one screen, one copy of an action.
   - phone action bar: body > nav.actionbar shows (data-bar="shown") once the hero's main button has
     scrolled off the top, on the way up or at the page's end: it steps aside while the visitor scrolls
     down, so it never lies over the text being read (the gate's bar-covers). It hides (data-bar="hidden",
@@ -399,6 +401,30 @@ function actionbar() {
   }, { passive: true });
   bar.addEventListener('focusout', () => setTimeout(update));
   update();
+}
+
+/* ------------------------------------------------------------------ the header's action and its twin
+   One screen never shows one action twice (clean-9c item 5; r25 Nordlicht f2: "Order the lamp" in the header and at the
+   hero's foot, "two order buttons"; Feld r23 "Start a project" twice): the header's button (a .btn in the header bar,
+   never the menu's own panel) steps aside, data-twin-on, while a link or button in main that does what it does (the same
+   address, or the same words) is on the screen under the bar, and comes back once it has gone, as the phone action bar
+   does and as the header over a full-bleed hero steps aside from the hero's words. Stepped aside it is hidden and inert
+   (system.css), never while the focus is in it. Without script it stays. */
+function navTwins() {
+  const nav = document.querySelector('body > header.nav, body > .nav, body > header[data-part]');
+  if (!nav || !('IntersectionObserver' in window)) return;
+  const words = el => (el.textContent || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const acts = [...nav.querySelectorAll('a.btn, button.btn')].filter(a => !a.closest('[data-menu-panel], dialog, details:not([open])') && !a.matches('[data-menu-button], [aria-expanded]'));
+  for (const act of acts) {
+    const w = words(act);
+    const twins = [...document.querySelectorAll('main a[href], main button')].filter(el => !el.closest('[data-ui], [aria-hidden="true"], template') && ((act.tagName === 'A' && el.tagName === 'A' && el.href === act.href && act.getAttribute('href') !== '#') || (w && words(el) === w)));
+    if (!twins.length) continue;
+    const seen = new Set();
+    const update = () => { const on = seen.size > 0 && !act.contains(document.activeElement); act.toggleAttribute('data-twin-on', on); act.inert = on; };
+    const io = new IntersectionObserver(es => { for (const e of es) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); } update(); }, { rootMargin: `-${Math.round(nav.offsetHeight || 72)}px 0px 0px 0px` });
+    twins.forEach(t => io.observe(t));
+    act.addEventListener('focusout', () => setTimeout(update));
+  }
 }
 
 /* ------------------------------------------------------------------ visuals */
@@ -789,6 +815,10 @@ function headerGround() {
     nav.style.setProperty('--bg', `rgb(${ground[0]} ${ground[1]} ${ground[2]})`);
     for (const k of KEYS.slice(1)) { const v = cs.getPropertyValue(k).trim(); if (v) nav.style.setProperty(k, v); else nav.style.removeProperty(k); }
     nav.style.setProperty('--ink', cs.color);
+    // (a section that takes its ground from data-ground keeps the page's --surface: a light tint over a dark ground, so a
+    // control filled with it stood as a blank white disc, r25 Tracewell f2-5; the bar's surface is a tint of its own ground)
+    const sf = rgba(cs.getPropertyValue('--surface').trim() || 'transparent'), lum = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    if (sf[3] < 230 || Math.abs(lum(sf) - lum(ground)) > 60) nav.style.setProperty('--surface', `color-mix(in oklab, rgb(${ground[0]} ${ground[1]} ${ground[2]}) 90%, ${cs.color})`);
     const brand = sec.matches('.ground-brand, .ground-accent') || /^(--p-accent|--accent|brand|accent)$/.test(sec.getAttribute('data-ground') || '');
     if (brand) nav.setAttribute('data-on', 'brand'); else nav.removeAttribute('data-on');
   };
@@ -815,6 +845,7 @@ function init() {
   try { pictures(); } catch (e) { console.warn('system.js: pictures', e); }
   try { guards(); } catch (e) { console.warn('system.js: guards', e); }
   try { headerGround(); } catch (e) { console.warn('system.js: header ground', e); }
+  try { navTwins(); } catch (e) { console.warn('system.js: the header action', e); }
   Promise.all([
     visuals().catch(e => console.warn('system.js: visuals', e)),
     moments().catch(e => console.warn('system.js: moments', e)),

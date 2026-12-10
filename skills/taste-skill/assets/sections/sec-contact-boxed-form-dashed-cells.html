@@ -21,9 +21,9 @@
   & .side h2 { max-width: 12ch; }
   & .side > p { color: var(--muted); font-size: var(--t-lead); max-width: 34ch; }
   & .form { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: var(--s-6); padding: 0; background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--r-lg); overflow: hidden; }
-  & .cell { display: grid; gap: 2px; padding: var(--s-3) var(--s-4) var(--s-1); border-bottom: 1px dashed color-mix(in oklab, var(--ink) 32%, transparent); font-size: var(--t-small); font-weight: 500; transition: background-color var(--m-out) var(--m-ease); }
+  & .cell { display: grid; gap: 2px; padding: var(--s-3) var(--s-4) var(--s-1); border-bottom: 1px dashed var(--field-line); font-size: var(--t-small); font-weight: 500; transition: background-color var(--m-out) var(--m-ease); }
   & .cell:focus-within { background: color-mix(in oklab, var(--bg) 94%, var(--ink)); }
-  & .cell + .cell:nth-child(even) { border-left: 1px dashed color-mix(in oklab, var(--ink) 32%, transparent); }
+  & .cell + .cell:nth-child(even) { border-left: 1px dashed var(--field-line); }
   & .cell label { color: var(--muted); }
   & .form .cell :is(input, select) { height: 44px; border: 0; border-radius: 0; background: none; padding: 0; font: 400 var(--t-body)/1.4 var(--font-text); color: var(--ink); width: 100%; }
   & .form .cell :is(input, select):focus { outline: none; }
