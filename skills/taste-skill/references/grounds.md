@@ -28,7 +28,7 @@ Every ground in `assets/grounds/index.json` names its `role` and the `compositio
 | material | paper (surface), limewash (surface), terrazzo, metal | what the client makes or builds with |
 | light | window, leaves, sky | a room with sun, a garden, open air over the sea at a time of day |
 | place, brand | topo, mark | the land the client works in, the client's own mark |
-| photo | photo, duotone, halftone, dither | the client's real photograph, treated for the text |
+| photo | photo, duotone, halftone, dither | the client's real photograph, treated for the text (photo under light words; duotone and halftone pressed to the palette's light, so the words take the palette's ink: a bleed hero over one keeps it, never white) |
 | shader (tech only, WebGL) | flow (cool or neutral accents only), bars, dots | a product on a screen: data in motion, speed, counting |
 | product (software, devtool, app) | screen | the software itself: the page's own product screen at full bleed |
 

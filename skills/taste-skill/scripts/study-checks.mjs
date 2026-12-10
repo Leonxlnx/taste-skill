@@ -194,8 +194,9 @@ export function studyLib(grounds, typeIdea = false) {
       return { sections: secs.length, rows };
     },
     // fix-40 items 8 to 10, one walk at 1440: the largest text of the page (type-scale), the composed scenes' largest
-    // heading, headings cut by the top edge or the nav inside a held stage at every half screen, void screens (pictures,
-    // canvases and text under 15% of the screen and no text at 4.5vw), and the forms and practical scenes
+    // heading, words cut inside a held stage (headings by the top edge or the nav; any text at its side by a clipping box
+    // or the screen's edge, clean-4 item 3), void screens (pictures, canvases and text under 15% of the screen and no
+    // text at 4.5vw), and the forms and practical scenes
     async fortyPass(kind) {
       const W = innerWidth, H = innerHeight, vw = (px) => +(px / W * 100).toFixed(1);
       const COMPOSED = '[data-scene]:not([data-scene="practical"]), [data-big], [data-ar-track], [data-signature]';
@@ -237,12 +238,37 @@ export function studyLib(grounds, typeIdea = false) {
       const heroEnd = heroSec ? heroSec.getBoundingClientRect().bottom + scrollY : H;
       const practical = after.filter((s) => s.matches('[data-scene="practical"]') || [...s.querySelectorAll('form')].some((f) => !orderPad(f)) || s.querySelector('.hero-book, [data-book], [data-pattern*="pricing"], .pricing, [class*="pricing"]'))
         .map((s) => ({ sel: sel(s), at: +(((s.getBoundingClientRect().top + scrollY) - heroEnd) / H).toFixed(1) }));
-      // the walk: half a screen a step
+      // the walk: half a screen a step, a quarter while a stage is held (so every beat of a pinned or scrubbed stage is read)
       const cuts = new Map(), voids = [];
       const total = document.documentElement.scrollHeight;
       const heads = [...document.querySelectorAll('h1, h2, h3, .h-display, .h-statement')].filter((h) => !h.closest(GHOST));
       const pics = pictures();
-      for (let y = 0, n = 0; y <= total - H && n < 60; y += H * 0.5, n++) {
+      // (c) the held stages and the words in them: a text cut at its side by a box that clips it (overflow hidden or
+      // clip) or by the screen's edge, at a resting beat (the same cut at two steps running; a row passing across the
+      // screen moves between steps). r22 Tracewell: the slow bar grew past its window and "1.62 s" read "62 s"
+      const NAV = 'body > header, header.nav, [role="banner"], body > nav, .nav';
+      const holders = [...document.body.querySelectorAll('*')].filter((a) => { const p = getComputedStyle(a).position; return (p === 'sticky' || p === 'fixed') && !a.matches(NAV) && !a.closest(NAV + ', ' + GHOST); })
+        .map((a) => ({ a, fixed: getComputedStyle(a).position === 'fixed', top: parseFloat(getComputedStyle(a).top) || 0, words: texts.filter((t) => !(t.el instanceof SVGElement) && a.contains(t.el) && !t.el.closest('[data-marquee], .marquee, [class*="marquee"], [data-ticker], [data-loop]')) }))
+        .filter((h) => h.words.length);
+      const sideCut = (el) => {
+        const rg = document.createRange(); let r = null;
+        for (const n of el.childNodes) if (n.nodeType === 3 && /[\p{L}\p{N}]/u.test(n.nodeValue)) { rg.selectNodeContents(n); const q = rg.getBoundingClientRect(); if (q.width && q.height) r = r ? { left: Math.min(r.left, q.left), right: Math.max(r.right, q.right), top: Math.min(r.top, q.top), bottom: Math.max(r.bottom, q.bottom) } : { left: q.left, right: q.right, top: q.top, bottom: q.bottom }; }
+        if (!r || r.bottom <= 0 || r.top >= H || r.right - r.left < 6) return null;
+        if (getComputedStyle(el).textOverflow === 'ellipsis') return null;
+        let L = 0, R = W, by = "the screen's edge";
+        for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+          const c = getComputedStyle(a);
+          if (/auto|scroll/.test(c.overflowX)) return null;           // a row the visitor scrolls sideways
+          if (c.textOverflow === 'ellipsis') return null;
+          if (/hidden|clip/.test(c.overflowX)) { const b = a.getBoundingClientRect(); if (b.left > L) { L = b.left; by = sel(a); } if (b.right < R) { R = b.right; by = sel(a); } }
+        }
+        const left = L - r.left, right = r.right - R;
+        if (left > 2 && r.right > L + 4) return { side: 'left', by: Math.round(left), under: by };
+        if (right > 2 && r.left < R - 4) return { side: 'right', by: Math.round(right), under: by };
+        return null;
+      };
+      const lastCut = new Map();
+      for (let y = 0, n = 0; y <= total - H && n < 90; n++) {
         scrollTo(0, y);
         await new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 140));
         let top = 0;
@@ -272,7 +298,24 @@ export function studyLib(grounds, typeIdea = false) {
           if (t.size >= W * 0.045) bigText = true;
         }
         const cover = grid.reduce((a, v) => a + v, 0) / (G * R);
-        if (cover < 0.15 && !bigText) voids.push({ at: +(y / H).toFixed(1), cover: +cover.toFixed(2) });
+        const half = Math.abs(y / (H * 0.5) - Math.round(y / (H * 0.5))) < 0.01;   // voids are read every half screen only
+        if (half && cover < 0.15 && !bigText) voids.push({ at: +(y / H).toFixed(1), cover: +cover.toFixed(2) });
+        // (c) the words of the stages held at this step, cut at a side
+        let holding = false;
+        for (const h of holders) {
+          const hr = h.a.getBoundingClientRect(); if ((!h.fixed && Math.abs(hr.top - h.top) > 2) || hr.bottom < H * 0.5 || hr.top > H * 0.5) continue;
+          holding = true;
+          for (const t of h.words) {
+            if (!visible(t.el)) continue;
+            const c = sideCut(t.el), k = t.el;
+            const was = lastCut.get(k); lastCut.set(k, c ? { n, by: c.by } : null);
+            if (!c || !was || was.n !== n - 1 || Math.abs(was.by - c.by) > 8) continue;
+            let op = 1; for (let a = t.el; a && a !== document.documentElement; a = a.parentElement) op *= +getComputedStyle(a).opacity; if (op < 0.3) continue;
+            const txt = (t.el.innerText || t.el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50), key = 'side ' + txt;
+            if (!cuts.has(key) || cuts.get(key).by < c.by) cuts.set(key, { text: txt, sel: sel(t.el), by: c.by, side: c.side, under: c.under, at: +(y / H).toFixed(1) });
+          }
+        }
+        y = holding ? y + H * 0.25 : (Math.floor(y / (H * 0.5) + 0.01) + 1) * H * 0.5;
       }
       scrollTo(0, 0);
       return { kind, top: top1 ? { sel: sel(top1.el), vw: vw(top1.size), px: Math.round(top1.size), text: top1.text } : null, scenes, cuts: [...cuts.values()], voids, forms, practical, screens: +(total / H).toFixed(1) };
@@ -489,6 +532,19 @@ const planPicture = (pageFile) => {
   for (const dir of [path.dirname(pageFile), path.dirname(path.dirname(pageFile))]) { try { const p = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill', 'plan.json'), 'utf8')); if (p && p.picture) return p.picture; } catch { /* none here */ } }
   return {};
 };
+// the plan's photos line (scene-deal.mjs photoLines: "<n> photographs at most on this page"), read from the plan text
+// next to the page; null when the plan names no count (the client's own photographs, an older plan)
+export const planPhotos = (pageFile) => {
+  if (!pageFile) return null;
+  for (const dir of [path.dirname(pageFile), path.dirname(path.dirname(pageFile))]) {
+    for (const f of ['plan.txt', 'plan-verbose.txt']) {
+      let t = ''; try { t = fs.readFileSync(path.join(dir, '.taste-skill', f), 'utf8'); } catch { continue; }
+      const m = /(\d+) photographs at most on this page/.exec(t);
+      if (m) return +m[1];
+    }
+  }
+  return null;
+};
 const SCENES_MIN = 2, BIG_MIN = 0.5;
 // the plan's big piece (v2.5.5: plan.json big: { id, row, how }); the older big moment ({ kind, row, hold, beat }) is no
 // piece and is skipped, as is a plan without one (an older build)
@@ -576,7 +632,7 @@ export function fortyFindings(X) {
   if (!X.top || X.top.vw < 3.5) F.push({ check: 'type-scale', sev: 'WARN', id: 0, sel: X.top ? X.top.sel : '(the page)', text: '', msg: `no visible text on the page reaches 3.5vw at 1440, so no headline leads (aria-hidden words and the ghost footer not counted): ${top}`, fix: studyMod.fixes['type-scale'] });
   const loud = X.scenes.filter((s) => s.vw > 7);
   if (loud.length >= 2) F.push({ check: 'type-scale', sev: 'WARN', id: 0, sel: loud.slice(0, 4).map((s) => s.sel).join(', '), text: '', msg: `${loud.length} composed scenes after the hero set a heading or display line over 7vw (${loud.slice(0, 6).map((s) => `${s.sel} ${s.vw}vw`).join(', ')}); giant type in scene after scene reads loud, not clean`, fix: studyMod.fixes['type-scale'] });
-  for (const c of X.cuts.slice(0, 4)) F.push({ check: 'stage-cut', sev: 'FAIL', id: 0, sel: c.sel, text: c.text, msg: `"${c.text}" is cut ${c.by}px under ${c.under} inside a held stage at ${c.at} screens of scroll`, fix: studyMod.fixes['stage-cut'] });
+  for (const c of X.cuts.slice(0, 4)) F.push({ check: 'stage-cut', sev: 'FAIL', id: 0, sel: c.sel, text: c.text, msg: c.side ? `"${c.text}" is cut ${c.by}px at its ${c.side} by ${c.under} inside a held stage at ${c.at} screens of scroll (a resting beat: the same cut two steps running)` : `"${c.text}" is cut ${c.by}px under ${c.under} inside a held stage at ${c.at} screens of scroll`, fix: studyMod.fixes['stage-cut'] });
   if (X.voids.length) F.push({ check: 'void-screen', sev: 'WARN', id: 0, sel: '(the page)', text: '', msg: `${X.voids.length} scroll step${X.voids.length > 1 ? 's' : ''} at 1440 where pictures, canvases and text cover under 15% of the screen and no text reaches 4.5vw: at ${X.voids.slice(0, 6).map((v) => `${v.at} screens (${Math.round(v.cover * 100)}%)`).join(', ')}`, fix: studyMod.fixes['void-screen'] });
   const tool = /\btool\b/i.test(X.kind || '');
   if (X.forms.length > 1) F.push({ check: 'forms-twice', sev: 'WARN', id: 0, sel: X.forms.slice(0, 4).map((f) => f.sel).join(', '), text: '', msg: `${X.forms.length} forms or booking widgets outside the nav: ${X.forms.slice(0, 5).map((f) => `${f.sel} at ${f.y} screens`).join(', ')}; one form scene a page (with the nav action and the close's button)`, fix: studyMod.fixes['forms-twice'] });
@@ -595,10 +651,12 @@ export const studyMod = {
     { id: 'slab', sev: 'WARN', what: 'a section whose own ground, or a wide panel in it, is white or pale and differs from both neighbours\' grounds and every ground of the page (a pale panel dropped into a coloured or cream page)' },
     { id: 'ground-flat', sev: 'FAIL', what: 'the plan has a colour idea (plan.json colourIdea) and fewer than two sections after the hero whose ground shows stand on a ground that is not white, cream or pale grey' },
     { id: 'type-scale', sev: 'WARN', what: 'no visible text on the page reaches 3.5vw at 1440 (no headline leads), or two composed scenes or more after the hero set a heading or display line over 7vw' },
-    { id: 'stage-cut', sev: 'FAIL', what: 'a heading or display line inside a held stage cut by the top edge or the nav at a scroll step at 1440' },
+    { id: 'stage-cut', sev: 'FAIL', what: 'words inside a held stage cut at a beat at 1440: a heading or display line by the top edge or the nav, any text at its side by a box that clips it or by the edge of the screen (read every quarter screen of the hold)' },
     { id: 'void-screen', sev: 'WARN', what: 'a scroll step at 1440 where pictures, canvases and text cover under 15% of the screen and no text reaches 4.5vw' },
     { id: 'forms-twice', sev: 'WARN', what: 'more than one form or booking widget outside the nav, or a practical scene within the first three screens after the hero (not on a tool); the order pad of a shop (choice controls only: radio, select, a count, an add button; no text, email or phone field) is no form scene' },
     { id: 'photo-grade', sev: 'WARN', what: 'three photographs or more whose mean warmth (Lab b*) spans 10 or more, or whose mean chroma spans 14 or more' },
+    { id: 'photo-count', sev: 'WARN', what: 'more photographs on the page than the plan’s photos line allows' },
+    { id: 'photo-radius', sev: 'WARN', what: 'photographs in the grid with more than one corner: square ones beside rounded ones, or two radii (circles, arches and pictures edge to edge aside)' },
     { id: 'caption-box', sev: 'WARN', what: 'captions in a filled panel (a fill over 0.6 alpha) over the photographs or films of composed scenes, on two pictures or more or on the picture of the first screen' },
     { id: 'picture-bleed', sev: 'WARN', what: 'more than two sections after the hero show a picture edge to edge (over 90% of the width and 70% of the height of the 1440 x 900 screen)' },
     { id: 'big-missing', sev: 'FAIL', what: 'the plan deals a big piece (plan.json big: { id, row, how }) and no [data-big="<id>"] covers half the 1440 x 900 screen at its largest moment' },
@@ -611,9 +669,11 @@ export const studyMod = {
     slab: 'let the section stand on the page\'s ground or a ground of the colour idea (data-ground with a palette token): a practical scene takes it by itself (scene.css); a panel is a small step off its ground (var(--surface), var(--card)), never white on cream, dark or brand colour. A page that keeps it says why in the report',
     'ground-flat': 'give two scenes after the hero or more the colour idea\'s grounds (data-ground="<palette token>" from the plan\'s colour idea line: a brand-colour block, a dark stage, a passing day, one field, ink and paper), with the ink that reads on them',
     'type-scale': 'keep one calm scale: the hero headline the largest line, up to about 7vw; section and scene headings at 3.5 to 5vw (two lines at most); quiet and practical sections smaller still. One display word a page at most, where the story turns on it (references/system.md, Type)',
-    'stage-cut': 'keep every heading of a held stage below the nav and the top edge for the whole hold: start the stage under the nav (top: var(--nav)), or move the words down as the stage holds',
+    'stage-cut': 'keep every word of a held stage whole at every beat: headings below the nav and the top edge (start the stage under the nav, top: var(--nav)); the peak highlights where it sits (the part lit, the rest dimmed, its number beside it) and never grows past its window or the screen (references/motion.md, The peak)',
     'void-screen': 'let something own that screen: the scene\u2019s picture larger or held, the statement at its size, or less scroll there (a shorter hold, less padding)',
     'forms-twice': 'one form scene a page, after the story has started (not in the first three screens after the hero); the nav action and the close\u2019s button lead to it',
+    'photo-count': 'keep the plan’s count: drop the weakest frame (a soft, dark or repeated one first), or build that scene as a display line or a colour scene on its ground',
+    'photo-radius': 'one corner for every photograph of the page: square (0 to 2px, the default) or the one radius the plan deals (data-pictures on <html>); cards may take one radius of their own',
     'photo-grade': 'choose photographs in one light (the plan\u2019s grade: warm, neutral, cool or mono), set data-grade on <html> so the kit grades every photograph alike, and replace the one far off',
     'caption-box': 'set the caption as type on the picture: over its own dark area or a scrim from its edge (.sc-caption, the scrim of a bleed scene), or beside the picture on the page ground; no filled box, border or radius behind words on a photograph (references/scene.md)',
     'picture-bleed': 'keep pictures at a sensible size: edge to edge only where the plan grants data-bleed (the hero and at most one more section); every other picture sits in the grid in a frame at a steady ratio (4:5, 3:2 or 16:9, references/photos.md)',
@@ -692,6 +752,39 @@ export const studyMod = {
       // photo-grade (fix-40 item 11): the photographs' mean warmth (b*) or colourfulness (chroma) far apart
       const PG = await ctx.safe('photo-grade', () => tab.eval('window.__st.grades()', 120000));
       if (PG) F.push(...gradeFindings(PG));
+      // photo-count and photo-radius (clean-4 item 4; r22 Osteria: the plan said 6 photographs at most and the page showed
+      // 8; rounded photographs stood beside square ones). Photographs: images in main read from a file (no svg, no app
+      // screen, no 3D still or poster, no built or drawn picture), 160 x 120 or larger
+      const PH = await ctx.safe('photo-count', () => tab.eval(`(() => {
+        const sel = (el) => (el.id ? '#' + el.id : el.localName + [...el.classList].slice(0, 2).map((c) => '.' + c).join(''));
+        const files = new Set(), corners = [];
+        for (const im of document.querySelectorAll('main img')) {
+          const src = im.currentSrc || im.src || '';
+          if (!im.naturalWidth || /\\.svg(\\?|#|$)|^data:image\\/svg/i.test(src) || im.closest('[data-ui], [data-three], .three, [aria-hidden="true"], svg') || /^(built|drawn)/.test(im.dataset.source || '') || im.matches('.three-still, .three-poster')) continue;
+          const r = im.getBoundingClientRect(); if (r.width < 160 || r.height < 120) continue;
+          files.add(src.split(/[?#]/)[0].split('/').pop().replace(/-\\d{2,4}(x\\d{2,4})?(?=\\.[a-z0-9]+$)/i, ''));
+          if (r.width >= innerWidth * 0.9) continue;   // edge to edge: square by the screen's edge
+          let rad = parseFloat(getComputedStyle(im).borderTopLeftRadius) || 0;
+          for (let a = im.parentElement, k = 0; a && k < 3; a = a.parentElement, k++) {
+            const b = a.getBoundingClientRect(), c = getComputedStyle(a);
+            if (Math.abs(b.left - r.left) > 4 || Math.abs(b.top - r.top) > 4 || Math.abs(b.right - r.right) > 4) break;
+            if (c.overflowX !== 'visible' || c.overflowY !== 'visible') rad = Math.max(rad, parseFloat(c.borderTopLeftRadius) || 0);
+          }
+          if (rad >= Math.min(r.width, r.height) * 0.4) continue;   // a circle or an arch: a shape of its own
+          corners.push({ sel: sel(im.closest('figure, picture') || im), rad: Math.round(rad) });
+        }
+        return { n: files.size, corners };
+      })()`, 60000));
+      const allowed = planPhotos(ctx.pageFile);
+      if (PH && allowed && PH.n > allowed) F.push({ check: 'photo-count', sev: 'WARN', id: 0, sel: '(the page)', text: '', msg: `the page shows ${PH.n} photographs; the plan's photos line allows ${allowed} at most`, fix: studyMod.fixes['photo-count'] });
+      if (PH && PH.corners.length >= 2) {
+        const square = PH.corners.filter((c) => c.rad <= 2), round = PH.corners.filter((c) => c.rad > 2);
+        const radii = [...new Set(round.map((c) => c.rad))].sort((a, b) => a - b);
+        const mixed = square.length && round.length, many = radii.length > 1 && radii[radii.length - 1] - radii[0] > 2;
+        if (mixed || many) F.push({ check: 'photo-radius', sev: 'WARN', id: 0, sel: (mixed ? [square[0], round[0]] : round.slice(0, 2)).map((c) => c.sel).join(', '), text: '',
+          msg: mixed ? `${square.length} photograph${square.length > 1 ? 's' : ''} square and ${round.length} rounded (${radii.map((x) => x + 'px').join(', ')}) on one page, like ${square[0].sel} and ${round[0].sel}` : `the photographs take ${radii.length} corner radii (${radii.map((x) => x + 'px').join(', ')})`,
+          fix: studyMod.fixes['photo-radius'] });
+      }
       // caption-box (fix-39 item 4): filled caption panels over the photographs of composed scenes, on two pictures or more
       const CB = await ctx.safe('caption-box', () => tab.eval('window.__st.captionBoxes()', 180000));
       if (CB && CB.boxes.length && (CB.pictures >= 2 || CB.boxes.some((b) => b.hero))) F.push({ check: 'caption-box', sev: 'WARN', id: 0, sel: CB.boxes.slice(0, 3).map((b) => b.sel).join(', '), text: '',

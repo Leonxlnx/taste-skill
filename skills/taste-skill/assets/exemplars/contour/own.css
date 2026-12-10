@@ -103,7 +103,7 @@ h1 { font-size: clamp(46px, 6.9vw, 124px); line-height: .94; }
 .note { color: var(--muted); font-size: 16px; }
 
 /* pinned: one live screen, at full size to the right edge; the words keep the left column */
-html.spine-on .spine { height: 620svh; }
+html.spine-on .spine { height: 500svh; }   /* a hold of 4 screens at most (references/motion.md, How long a stage holds) */
 html.spine-on .spine__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 html.spine-on .win { display: block; position: absolute; right: 0; top: calc(50% - 23.75vw + 30px); width: 76vw; aspect-ratio: 1600 / 1000; border-radius: 14px 0 0 14px; overflow: hidden; box-shadow: 0 40px 90px -40px rgba(16, 32, 28, .4); will-change: transform; transform: translate3d(0, 31svh, 0); background: #e6eae1; }
 html.spine-on .win .board { width: 100%; height: 100%; }

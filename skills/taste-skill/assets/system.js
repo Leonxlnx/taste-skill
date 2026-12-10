@@ -571,6 +571,9 @@ function brandFields() {
     return null;
   };
   const solid = c => { const v = rgb(c); if (!v) return false; const m = /\/\s*([\d.]+)(%?)\s*\)$/.exec(c) || /^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\s*\)$/.exec(c); return !m || (m[2] ? +m[1] / 100 : +m[1]) >= .5; };
+  // one brand ground a page (clean-4 item 2): the boxes deepened under their body text and the ones that are not take
+  // one tone, the deepest the text needed (scene.js's --p-brand-ground on <html> when the scenes set it first)
+  const boxes = [], tones = [];
   for (const f of document.querySelectorAll('.ground-brand, .ground-accent')) {
     // (a scene's data-ground is scene.js's: it deepens the ground it paints)
     if (f.hasAttribute('data-field-deep') || (f.hasAttribute('data-ground') && document.documentElement.classList.contains('scn-ground'))) continue;
@@ -584,9 +587,21 @@ function brandFields() {
       if (!clear) continue;
       const ink = rgb(cs.color); if (!ink) break;
       const to = deepen(bg, ink, 7.05);
-      if (to) { f.style.setProperty('--bg', hex(to)); f.setAttribute('data-field-deep', ''); }
+      if (to) tones.push(to);
       break;
     }
+    boxes.push(f);
+  }
+  const accent = rgb(getComputedStyle(document.documentElement).getPropertyValue('--p-accent'));
+  const set = rgb(getComputedStyle(document.documentElement).getPropertyValue('--p-brand-ground'));
+  const far = c => (accent ? c.reduce((t, v, i) => t + Math.abs(v - accent[i]), 0) : 0);
+  const tone = set || (tones.length ? tones.reduce((a, c) => (far(c) > far(a) ? c : a)) : null);
+  if (!tone) return;
+  for (const f of boxes) {
+    const bg = rgb(getComputedStyle(f).backgroundColor);
+    // a brand box only: the colour itself (a .ground-accent of another colour keeps its own)
+    if (!bg || (accent && bg.some((v, i) => Math.abs(v - accent[i]) > 6))) continue;
+    f.style.setProperty('--bg', hex(tone)); f.setAttribute('data-field-deep', '');
   }
 }
 
@@ -739,6 +754,50 @@ function chapterNav() {
   update();
 }
 
+/* ------------------------------------------------------------------ the header's ground
+   The header stands in the ground of what is under it, so it never sits as a strip of another colour over a section
+   (clean-4 kit item 4; r22: a white bar over plum and brown, a black one over white): over the page's own ground it is
+   the page's bar; over a section on the other ground (an inverse, a brand-colour or a dark scene, the scenes' live
+   ground) it takes that section's ground, ink and action, and data-on="brand" over the brand colour. The clear header
+   over a full-bleed hero is heroes-a.js's. <header data-ground-nav="off"> keeps the page's bar everywhere. */
+function headerGround() {
+  const nav = document.querySelector('body > .nav, body > header.nav');
+  if (!nav || nav.dataset.groundNav === 'off') return;
+  nav.dataset.groundNav = '';
+  const KEYS = ['--bg', '--surface', '--ink', '--muted', '--heading-ink', '--accent', '--accent-ink', '--action', '--action-ink', '--line', '--line-strong'];
+  const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const rgba = c => { probe.clearRect(0, 0, 1, 1); probe.fillStyle = 'rgba(0,0,0,0)'; probe.fillStyle = c; probe.fillRect(0, 0, 1, 1); return [...probe.getImageData(0, 0, 1, 1).data]; };
+  const near = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) <= 12;
+  const hero = document.querySelector('main > .hero:first-child');
+  const bleedHero = hero && hero.querySelector(':scope > .hero__bg') ? hero : null;
+  let last = '', ticking = false;
+  const clear = () => { if (last === '') return; last = ''; for (const k of KEYS) nav.style.removeProperty(k); nav.removeAttribute('data-on'); };
+  const update = () => {
+    ticking = false;
+    const page = rgba(getComputedStyle(document.documentElement).getPropertyValue('--p-bg').trim() || '#fff');
+    const y = Math.min(innerHeight - 1, Math.round(nav.getBoundingClientRect().bottom + 2));
+    const under = document.elementsFromPoint(Math.round(innerWidth / 2), Math.max(0, y)).find(e => !nav.contains(e) && e !== nav);
+    const sec = under && under.closest('main > [data-ar-track] > *, main > *, body > footer, body > section, footer');
+    if (!sec || (bleedHero && bleedHero.contains(sec))) return clear();
+    let ground = null;
+    for (let a = sec; a; a = a.parentElement) { const c = rgba(getComputedStyle(a).backgroundColor); if (c[3] >= 230) { ground = c; break; } }
+    if (!ground) ground = rgba(getComputedStyle(document.documentElement).backgroundColor);
+    if (ground[3] < 230 || near(ground, page)) return clear();
+    const cs = getComputedStyle(sec), key = ground.join() + cs.color;
+    if (key === last) return;
+    last = key;
+    nav.style.setProperty('--bg', `rgb(${ground[0]} ${ground[1]} ${ground[2]})`);
+    for (const k of KEYS.slice(1)) { const v = cs.getPropertyValue(k).trim(); if (v) nav.style.setProperty(k, v); else nav.style.removeProperty(k); }
+    nav.style.setProperty('--ink', cs.color);
+    const brand = sec.matches('.ground-brand, .ground-accent') || /^(--p-accent|--accent|brand|accent)$/.test(sec.getAttribute('data-ground') || '');
+    if (brand) nav.setAttribute('data-on', 'brand'); else nav.removeAttribute('data-on');
+  };
+  const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  update();
+}
+
 function init() {
   try { tone(); } catch (e) { console.warn('system.js: tone', e); }
   try { brandFields(); } catch (e) { console.warn('system.js: brand fields', e); }
@@ -755,6 +814,7 @@ function init() {
   try { actionbar(); } catch (e) { console.warn('system.js: actionbar', e); const b = document.querySelector('body > nav.actionbar'); if (b) { b.dataset.bar = 'always'; b.inert = false; } }
   try { pictures(); } catch (e) { console.warn('system.js: pictures', e); }
   try { guards(); } catch (e) { console.warn('system.js: guards', e); }
+  try { headerGround(); } catch (e) { console.warn('system.js: header ground', e); }
   Promise.all([
     visuals().catch(e => console.warn('system.js: visuals', e)),
     moments().catch(e => console.warn('system.js: moments', e)),

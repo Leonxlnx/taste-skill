@@ -705,10 +705,19 @@
   /* ------------------------------------------------------------ paint */
   const TILE = new Set(['paper', 'limewash']);
   const SHADER = new Set(['flow', 'bars', 'dots']);
+  // a scene's data-ground names a colour of the palette (--p-bg, #fff, surface, inverse: scene.js paints it), never a
+  // ground of this kit: it is left alone, unmarked and unwarned (clean-4 item 5, r22 Feld: a warning for every scene)
+  const known = (id) => TILE.has(id) || SHADER.has(id) || id === 'leaves' || id === 'screen' || !!F[id];
   async function paint(el) {
     const id = el.dataset.ground;
     if (el.dataset.edge) edge(el, el.dataset.edge, +el.dataset.seed || 1);
     if (!id || id === 'cut') return;
+    if (!known(id)) {
+      const token = /^(--|#|rgb|hsl|oklch|oklab|lab|lch|color|var\()/i.test(id) || /^[a-z][a-z-]*$/.test(id) && !!getComputedStyle(document.documentElement).getPropertyValue('--p-' + id.replace(/^p-/, '')).trim()
+        || ['page', 'bg', 'base', 'surface', 'inverse', 'dark', 'light', 'brand', 'accent', 'ink', 'muted', 'tint', 'lit', 'band'].includes(id);
+      if (!token) console.warn('grounds: unknown ground', id);
+      return;
+    }
     // the box the layers sit in (grounds.css .ground: relative, isolated): without it a shader's canvas would sit in the
     // flow at its own pixel size, an opaque block over the content (round 15's dark strip under a WebGL hero)
     el.classList.add('ground');
@@ -746,7 +755,7 @@
       } else if (F[id]) {
         const cv = await F[id](k);
         el.style.backgroundImage = `url(${await toUrl(cv)})`; el.style.backgroundSize = '100% 100%'; el.style.backgroundRepeat = 'no-repeat';
-      } else { console.warn('grounds: unknown ground', id); return; }
+      } else return;
       el.dataset.painted = String(Math.round(performance.now() - t0));
     } catch (e) { console.warn('grounds:', id, e && e.message); }
   }

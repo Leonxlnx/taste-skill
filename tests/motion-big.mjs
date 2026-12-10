@@ -185,17 +185,21 @@ document.querySelector('.panel')?.classList.add('on');
   const faint = await gate('faint', page({ faint: true }));
   assert.ok(of(faint, 'motion-missing').some((x) => /no scroll-driven moment with a range a visitor sees: one at least/.test(x.msg) && /too small to count: /.test(x.msg)), 'a 16px parallax still counts: ' + show(faint));
   ok('motion-missing: a 16px drift on a scroll timeline is told as too small to count; 120px counts');
-  // motion-hold (gate-36 item 1): an architecture's track may hold 4 to 8 screens with a new beat every 1.5 screens; the
-  // same hold outside a track or the big piece WARNs, and so does a track whose beats are too far apart
-  const beats = await gate('track-beats', page({ stage: 'long', track: true, hold: 6, panels: 6 }));
-  assert.deepEqual(of(beats, 'motion-hold'), [], 'a 6-screen track with a beat every screen: ' + show(beats));
-  const sparse = await gate('track-sparse', page({ stage: 'long', track: true, hold: 6, panels: 2 }));
-  assert.equal(of(sparse, 'motion-hold').length, 1, 'a 6-screen track with one change in the middle: ' + show(sparse));
-  assert.match(of(sparse, 'motion-hold')[0].msg, /the architecture track's stage, is held for \d.* screens without a new beat/);
-  const plain = await gate('plain-long', page({ stage: 'long', hold: 6, panels: 6 }));
-  assert.equal(of(plain, 'motion-hold').length, 1, 'a 6-screen hold outside a track: ' + show(plain));
+  // motion-hold (clean-4 item 1; it was 4 to 8 screens with a beat every 1.5): an architecture's track holds 2 to 4
+  // screens with a new beat about every screen; a longer track WARNs, so does a track whose beats are too far apart,
+  // and a hold over 3 outside a track or the big piece
+  const beats = await gate('track-beats', page({ stage: 'long', track: true, hold: 3.5, panels: 4 }));
+  assert.deepEqual(of(beats, 'motion-hold'), [], 'a 3.5-screen track with a beat about every screen: ' + show(beats));
+  const sparse = await gate('track-sparse', page({ stage: 'long', track: true, hold: 3.5, panels: 2 }));
+  assert.equal(of(sparse, 'motion-hold').length, 1, 'a 3.5-screen track with one change in the middle: ' + show(sparse));
+  assert.match(of(sparse, 'motion-hold')[0].msg, /the architecture track's stage, is held for \d.* screens of scroll and goes \d.* screens without a new beat/);
+  const long = await gate('track-long', page({ stage: 'long', track: true, hold: 5, panels: 5 }));
+  assert.equal(of(long, 'motion-hold').length, 1, 'a 5-screen track with a beat every screen: ' + show(long));
+  assert.match(of(long, 'motion-hold')[0].msg, /the architecture track's stage, is held for \d.* screens of scroll; the held stage holds 2 to 4/);
+  const plain = await gate('plain-long', page({ stage: 'long', hold: 3.5, panels: 4 }));
+  assert.equal(of(plain, 'motion-hold').length, 1, 'a 3.5-screen hold outside a track: ' + show(plain));
   assert.match(of(plain, 'motion-hold')[0].msg, /the page's one scene holds 1 to 3/);
-  ok('motion-hold: a 6-screen track with a beat every screen passes, the same track with one change WARNs with its beats, the same hold outside a track WARNs');
+  ok('motion-hold: a 3.5-screen track with a beat about every screen passes; the same track with one change, a 5-screen track and the same hold outside a track WARN');
 }
 
 // ---------------------------------------------------------------- the kit, measured as a visitor sees it

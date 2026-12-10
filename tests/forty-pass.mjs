@@ -3,9 +3,11 @@
 // context in one headless Chrome (server on 5531-5532).
 //   bad:  giant type scene after scene: a 9vw heading on the bleed, a 16vw word on the display scene (type-scale WARN,
 //         clean-1 item 4: the giant-type demand is gone, giant words everywhere WARN); a held stage
-//         whose heading sits half under the fixed nav (stage-cut FAIL); a tall section with one small line (void-screen
+//         whose heading sits half under the fixed nav (stage-cut FAIL) and whose window clips "1.62 s" at its left at every
+//         beat (stage-cut FAIL, clean-4 item 3: r22 Tracewell's slow bar); a tall section with one small line (void-screen
 //         WARN); a booking form right after the hero and another at the end (forms-twice WARN twice).
-//   good: an 84px headline (5.8vw), statements at 4.5vw, the stage's heading below the nav, one form late: none of them;
+//   good: an 84px headline (5.8vw), statements at 4.5vw, the stage's heading below the nav, its window's line whole (a
+//         row the visitor scrolls sideways may cut its words), one form late: none of them;
 //         a shop's order pad right after the hero (piece, glaze, how many, add: choice controls only, fix-42 item 6)
 //         is no form scene: no forms-twice. The same pad with an email field is one again.
 //   flat: nothing reaches 3.5vw (a 40px headline): type-scale WARNs that no headline leads.
@@ -29,6 +31,8 @@ const pic = `<img alt="" width="1440" height="900" style="display:block;width:10
 const css = `body{margin:0;font:18px/1.5 system-ui;color:#222;background:#f4f1ec} header{position:fixed;top:0;left:0;right:0;height:72px;background:#f4f1ec;z-index:9;display:flex;align-items:center;padding:0 64px}
   section{position:relative;min-height:100vh;box-sizing:border-box} .pad{padding:140px 80px} h1{margin:0} h2{margin:0 0 16px} .cap{position:absolute;left:80px;bottom:80px;color:#fff;z-index:1}
   .track{height:300vh;position:relative} .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#222;color:#fff} .stage h2{position:absolute;left:80px}
+  .win{position:absolute;left:640px;top:240px;width:600px;height:400px;overflow:hidden;background:#111} .win p{position:absolute;top:120px;margin:0;white-space:nowrap;font-size:40px}
+  .win .row{position:absolute;left:0;right:0;top:300px;overflow-x:auto;white-space:nowrap;font-size:24px}
   form{display:flex;gap:12px;padding:24px 0} input,button{font:inherit;padding:10px}`;
 const form = (id) => `<form id="${id}" action="#"><label>Date <input name="d"></label><button>Book a table</button></form>`;
 const pad = (email) => `<form id="pad" action="#"><fieldset><legend>Glaze</legend><label><input type="radio" name="g" checked> White</label><label><input type="radio" name="g"> Celadon</label></fieldset><label>Piece <select name="p"><option>Plate</option><option>Bowl</option></select></label><label>How many <input type="number" name="n" value="1" min="1"></label><label>Cups <input type="text" inputmode="numeric" name="c" value="0"></label>${email ? '<label>Email <input type="email" name="e"></label>' : ''}<button type="submit">Add to order</button></form>`;
@@ -37,7 +41,8 @@ const page = (good) => `<!doctype html><html lang="en"><head><meta charset="utf-
   ${good ? `<section class="pad" id="shop"><p style="font-size:${good === 'flat' ? '40px' : '5vw'};margin:0;line-height:1">Plate 38 €</p>${pad(good === 'email')}</section>` : `<section class="pad" data-scene="practical" id="book1"><h2 style="font-size:40px">Book a table</h2>${form('f1')}</section>`}
   <section data-scene="bleed" id="pasta">${pic}<div class="cap"><h2 style="font-size:${good === 'flat' ? '40px' : good ? '4.5vw' : '9vw'}">Rolled at four</h2></div></section>
   <section data-scene="display" id="word" class="pad"><p style="font-size:${good === 'flat' ? '40px' : good ? '5vw' : '16vw'};margin:0;line-height:1">${good ? '18:00' : 'From six'}</p></section>
-  <div class="track" data-ar-track id="room"><div class="stage"><h2 style="top:${good ? 120 : 40}px;font-size:${good === 'flat' ? '40px' : good ? '4.5vw' : '48px'}">The room at night</h2></div></div>
+  <div class="track" data-ar-track id="room"><div class="stage"><h2 style="top:${good ? 120 : 40}px;font-size:${good === 'flat' ? '40px' : good ? '4.5vw' : '48px'}">The room at night</h2>
+    <div class="win"><p id="slow" style="left:${good ? 24 : -60}px">1.62 s SELECT * FROM stock</p>${good ? '<div class="row"><span style="display:inline-block;width:420px">Monday at six</span><span style="display:inline-block;width:420px">Tuesday at seven</span></div>' : ''}</div></div></div>
   <section data-scene="quiet" id="quiet" style="min-height:${good ? 100 : 220}vh" class="pad"><p style="margin-top:${good ? 0 : 60}vh">${good ? `<span style="font-size:${good === 'flat' ? '40px' : '4.6vw'};display:block;line-height:1">Fourteen seats</span>` : ''}A small line.</p>${good ? pic : ''}</section>
   <section class="pad" data-scene="practical" id="book"><h2>Book</h2>${form('f2')}</section>
 </main></body></html>`;
@@ -72,6 +77,7 @@ try {
   assert(!B.some((f) => f.check === 'type-event' || f.sev === 'FAIL' && f.check === 'type-scale'), 'no giant-type FAIL any more (clean-1 item 4): ' + JSON.stringify(B));
   assert(has('type-scale', 'WARN', /2 composed scenes.*over 7vw/), 'giant type in two scenes WARNs type-scale: ' + JSON.stringify(B));
   assert(has('stage-cut', 'FAIL', /The room at night.*under the nav/), 'the held stage heading under the nav FAILs: ' + JSON.stringify(B));
+  assert(has('stage-cut', 'FAIL', /1\.62 s SELECT.*cut 60px at its left by #room \.win|1\.62 s SELECT.*cut 60px at its left by div\.win/), 'the line of the window cut at its left at every beat FAILs: ' + JSON.stringify(B));
   assert(has('void-screen', 'WARN'), 'the tall section with one small line WARNs void-screen: ' + JSON.stringify(B));
   assert(has('forms-twice', 'WARN', /2 forms/) && has('forms-twice', 'WARN', /practical scene starts/), 'two forms, one right after the hero, WARN twice: ' + JSON.stringify(B));
   ok('bad: ' + B.map((f) => `${f.sev} ${f.check}`).join(', '));

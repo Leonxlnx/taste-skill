@@ -61,8 +61,9 @@ const site = (name, ids, viaHistory) => {
 // ---------------------------------------------------------------- 2. no subject more than twice on a page
 {
   const count = (ps) => ps.reduce((m, p) => m.set(p.subject, (m.get(p.subject) || 0) + 1), new Map());
-  // round 13's wine bar: five drinks and three rooms in one deal before
-  const j = pick(['--trade', 'bar', '--draft-lead', '--pictures', '8', '--sections', 'hero,room,pasta,pasta,menu,wine,wine,room,room,table', '--seed', 'am4fiy']);
+  // round 13's wine bar: five drinks and three rooms in one deal before (three wine sections: with the soft long table
+  // left out, clean-4 item 4, two wine sections no longer reach the cap)
+  const j = pick(['--trade', 'bar', '--draft-lead', '--pictures', '8', '--sections', 'hero,room,pasta,pasta,menu,wine,wine,wine,room,room,table', '--seed', 'am4fiy']);
   const c = count(dealt(j));
   assert.ok([...c.values()].every((n) => n <= 2), 'the wine bar: ' + JSON.stringify([...c]));
   assert.ok(j.notes.some((n) => /no subject more than 2 times on a page/.test(n)), 'the note: ' + j.notes.join(' | '));

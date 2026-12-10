@@ -36,6 +36,17 @@
   filter: brightness(clamp(.7, var(--ly-exposure, 1), 1));   /* the photograph's exposure, 1 by default; .7 at the lowest, for a frame a touch too bright under white words */
 }
 :is(.hero--bleed-foot-left, .hero--bleed-left-stack, .hero--bleed-centre, .hero--bleed-silent, .hero--bleed-emblem, .hero--bleed-doors, .hero--wordmark-foot, .hero--facts-rail, .hero--caption-bar, .hero--keyart-lockup) > .wrap { position: relative; z-index: 1; }
+/* a made ground under the words (assets/grounds duotone or halftone as the .hero__bg: the photograph pressed into the
+   palette, light where the words stand) keeps the palette's own ink, ground and action, never the white of a dark
+   photograph; the ground is drawn from those tokens (clean-4 item 2, r22 Feld: white words forced onto a light duotone,
+   the duotone drawn from the hero's #141414 and white) */
+:is(.hero--bleed-foot-left, .hero--bleed-left-stack, .hero--bleed-centre, .hero--bleed-silent, .hero--bleed-emblem, .hero--bleed-doors, .hero--wordmark-foot, .hero--facts-rail, .hero--caption-bar, .hero--keyart-lockup):has(> .hero__bg:is([data-ground="duotone"], [data-ground="halftone"])) {
+  --bg: var(--p-bg); --surface: var(--p-surface); --ink: var(--p-ink); --muted: var(--p-muted); --heading-ink: var(--p-heading-ink, var(--p-ink));
+  --accent: var(--p-accent); --action: var(--p-action); --action-ink: var(--p-action-ink);
+  --line: color-mix(in oklab, var(--p-ink) 14%, transparent); --line-strong: color-mix(in oklab, var(--p-ink) 28%, transparent);
+  color: var(--p-ink); background: var(--p-bg);
+}
+:root:root .hero:has(> .hero__bg:is([data-ground="duotone"], [data-ground="halftone"])) :is(.hero__wordmark, p.hero__lead) { color: var(--ink); }
 @media (max-width: 639px) {
   /* a phone: the header is the opaque bar and the picture starts under it */
   :is(.hero--bleed-foot-left, .hero--bleed-left-stack, .hero--bleed-centre, .hero--bleed-silent, .hero--bleed-emblem, .hero--bleed-doors, .hero--wordmark-foot, .hero--facts-rail, .hero--caption-bar, .hero--keyart-lockup) > .hero__bg { top: var(--nav); height: calc(100% - var(--nav)); object-position: var(--ly-pos-phone, var(--ly-pos, 50% 50%)); }
@@ -43,12 +54,17 @@
 
 /* the header over the picture */
 @media (scripting: enabled) and (min-width: 640px) {
-  .nav:has(~ main > :is(.hero--bleed-foot-left, .hero--bleed-left-stack, .hero--bleed-centre, .hero--bleed-silent, .hero--bleed-emblem, .hero--bleed-doors, .hero--wordmark-foot, .hero--facts-rail, .hero--caption-bar, .hero--keyart-lockup):first-child:not([data-header="bar"])):not([data-solid], :hover, :focus-within, :has([aria-expanded="true"])) {
+  .nav:has(~ main > :is(.hero--bleed-foot-left, .hero--bleed-left-stack, .hero--bleed-centre, .hero--bleed-silent, .hero--bleed-emblem, .hero--bleed-doors, .hero--wordmark-foot, .hero--facts-rail, .hero--caption-bar, .hero--keyart-lockup):first-child:not([data-header="bar"], [data-hero-ground="made"])):not([data-solid], :hover, :focus-within, :has([aria-expanded="true"])) {
     background: transparent; color: #fff;
     --ink: #fff; --muted: #fff; --accent: #fff; --action: #fff; --action-ink: #141414;
     --line: rgb(255 255 255 / .34); --line-strong: rgb(255 255 255 / .6);
   }
   .nav:has(~ main > :is(.hero--bleed-foot-left, .hero--bleed-left-stack, .hero--bleed-centre, .hero--bleed-silent, .hero--bleed-emblem, .hero--bleed-doors, .hero--wordmark-foot, .hero--facts-rail, .hero--caption-bar, .hero--keyart-lockup):first-child:not([data-header="bar"])) { transition: background-color 200ms ease-out, color 200ms ease-out; }
+  /* the hero's words reach the header: it steps aside until the hero has gone (heroes-a.js data-aside) */
+  .nav[data-aside]:not(:focus-within, :has([aria-expanded="true"])) { translate: 0 -100%; visibility: hidden; transition: translate 240ms ease-out, visibility 0s linear 240ms; }
+  /* over a made ground in the palette's light (heroes-a.js marks the hero data-hero-ground="made") the header is clear in
+     the page's own ink */
+  .nav:has(~ main > :is(.hero--bleed-foot-left, .hero--bleed-left-stack, .hero--bleed-centre, .hero--bleed-silent, .hero--bleed-emblem, .hero--bleed-doors, .hero--wordmark-foot, .hero--facts-rail, .hero--caption-bar, .hero--keyart-lockup):first-child[data-hero-ground="made"]:not([data-header="bar"])):not([data-solid], :hover, :focus-within, :has([aria-expanded="true"])) { background: transparent; }
 }
 
 /* ---------------------------------------------------------------- hero--bleed-foot-left
@@ -71,6 +87,11 @@ main > .hero--bleed-foot-left { padding: var(--nav) 0 var(--s-8); }
 .hero--bleed-foot-left .hero__foot { position: absolute; right: 0; bottom: 0; width: calc(5 * var(--col) + 4 * var(--gutter)); }
 .hero--bleed-foot-left .hero__foot > .btn-row { margin-top: var(--s-5); }
 :root:root .hero.hero--bleed-foot-left p.hero__lead { font-size: var(--t-lead); line-height: 1.45; max-width: 32ch; color: #fff; }
+/* the claim keeps its eight columns at every dealt scale (layout.css lifts max-width at large and display; r22 Osteria:
+   the display claim ran under the foot and the two collided) */
+@media (min-width: 1024px) {
+  html:root .hero.hero.hero--bleed-foot-left[data-hero-scale] h1 { max-width: calc(8 * var(--col) + 7 * var(--gutter)); }
+}
 @media (max-width: 1023px) {
   main > .hero--bleed-foot-left { padding-bottom: var(--s-7); }
   :root:root .hero.hero--bleed-foot-left h1 { max-width: none; }
