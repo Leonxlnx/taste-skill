@@ -6,6 +6,8 @@
 // plan.json carries motionDeal: MOTION_DEAL since the entrance is printed as dealt (before it, a dealt fade or rise was
 // printed as data-enter="stagger"; the gate still reads such an old plan that way)
 export const MOTION_DEAL = 2;
+/** the share of pages dealt no hero entrance (data-enter="still"): about half */
+export const NO_ENTRANCE = 0.45;
 
 const draw = (pool, rand) => {
   let ticket = rand() * pool.reduce((sum, e) => sum + (e.weight ?? 1), 0);
@@ -25,6 +27,9 @@ export const besideType = hero => !['photo', 'film', 'place', 'word', 'statement
 export function dealEntrance({ deck, fits, meets, rand, recent = [], sceneHero = false }) {
   const still = deck.find(e => e.default) || deck[0];
   if (sceneHero) return still;
+  // none at all on about half the pages (motion-1; the admired sites: 5 of 14 have no text entrance, Terminal only fades;
+  // the others rise 14 to 32px over 470 to 1000ms, 60 to 130ms apart, as the deck's do)
+  if (rand() < NO_ENTRANCE) return still;
   let pool = deck.filter(e => (e.weight ?? 1) > 0 && !e.retired && fits(e) && (e.needs || []).every(meets));
   const fresh = pool.filter(e => !recent.slice(-2).includes(e.id));
   if (fresh.length >= 4) pool = fresh;
@@ -120,9 +125,11 @@ export function pictureLine(id) {
 export const CURVES = [
   { id: 'out', value: 'cubic-bezier(.16,1,.3,1)', sees: 'a fast start and a long soft landing' },
   { id: 'soft', value: 'cubic-bezier(.22,1,.36,1)', sees: 'a softer start, a calm landing' },
-  { id: 'ease', value: 'cubic-bezier(.25,.1,.25,1)', sees: 'the plain ease: even, unhurried' },
+  // (motion-1: one expo-out curve or its kin, cubic-bezier(.19,1,.22,1), on 9 of 14 admired sites for every move of 700
+  // to 1600ms; the plain ease is kept for older plans and never dealt)
+  { id: 'ease', value: 'cubic-bezier(.25,.1,.25,1)', sees: 'the plain ease: even, unhurried', dealt: false },
 ];
-export const dealCurve = ({ rand, recent = [] }) => draw(CURVES.filter(c => c.id !== recent.at(-1)), rand).id;
+export const dealCurve = ({ rand, recent = [] }) => { const pool = CURVES.filter(c => c.dealt !== false); return draw(pool.filter(c => c.id !== recent.at(-1)).length ? pool.filter(c => c.id !== recent.at(-1)) : pool, rand).id; };
 export function curveLine(id) {
   const c = CURVES.find(c => c.id === id) || CURVES[0];
   return 'data-curve="' + c.id + '" on <html>, as dealt: every reveal, the entrance and the picture settles of this page run on ' + c.value + ' (' + c.sees + '); the kit sets it, write no other curve on a reveal';
@@ -133,8 +140,9 @@ export function curveLine(id) {
 // in colour or fill, 68 move an arrow, 36 draw a line. So colour is the house answer and the card lift is dealt to
 // about one page in five (<html data-hovers="lift">); a button never lifts.
 export const HOVERS = [
-  { id: 'colour', weight: 4, line: 'colour and fill only: a button changes its fill, a linked card its border and heading, a text link draws its line (.m-line), a button arrow (.m-arrow) moves. Nothing lifts, nothing scales; a picture grows (.m-zoom, to 1.045) only where the picture itself is the link' },
-  { id: 'lift', weight: 1, line: 'data-hovers="lift" on <html>: linked cards rise 4px on hover (the kit moves them); buttons answer in colour and fill and never lift; a text link draws its line; a picture grows (.m-zoom) only where it is the link' },
+  { id: 'colour', weight: 4, line: 'colour and fill only: a button changes its fill, a linked card its border and heading, a text link draws its line (.m-line), a button arrow (.m-arrow) moves, over 100 to 400ms. Nothing lifts, nothing casts a shadow; a picture grows (.m-zoom, to 1.045) only where the picture itself is the link' },
+  // (motion-1: nothing lifts on any of the 14 admired sites; kept for older plans, never dealt)
+  { id: 'lift', weight: 0, line: 'data-hovers="lift" on <html>: linked cards rise 4px on hover (the kit moves them); buttons answer in colour and fill and never lift; a text link draws its line; a picture grows (.m-zoom) only where it is the link' },
 ];
-export const dealHover = ({ rand, recent = [] }) => draw(HOVERS.filter(x => x.id !== 'lift' || !recent.slice(-3).includes('lift')), rand).id;
-export const hoverLine = id => (HOVERS.find(x => x.id === id) || HOVERS[0]).line + '; press .98 (references/motion.md, Hover)';
+export const dealHover = ({ rand, recent = [] }) => draw(HOVERS.filter(x => x.weight > 0), rand).id;
+export const hoverLine = id => (HOVERS.find(x => x.id === id) || HOVERS[0]).line + '; press .97 (references/motion.md, Hover)';
