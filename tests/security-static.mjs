@@ -17,6 +17,7 @@
 //   7. the Stop hook does more than exit with no build armed (it must write nothing, block nothing, and leave a linked
 //      .taste-skill/gate.json and its target alone), or runs a gate.mjs that a project's build.json names.
 //   8. a project's build.json page or root, or a link in the project, takes the folder the checks serve out of it.
+//   9. fx-map's bake writes JSON with a "<" in it (pasted inline in a <script>, an OpenStreetMap name could end it).
 //   node tests/security-static.mjs
 import fs from 'node:fs';
 import os from 'node:os';
@@ -334,6 +335,16 @@ try {
       check(rel3 === '' || (!rel3.startsWith('..') && !path.isAbsolute(rel3)), `a page named through a link to the folder around the project is served from inside the project (${served})`);
     } finally { process.chdir(was); try { fs.rmSync(path.join(p3, 'site')); } catch { /* removed with TMP */ } }
   } else console.log('skip - no link could be made here (the served-folder link case is checked where links are allowed)');
+
+  // ---------------------------------------------------------------- 9. data from the web, pasted into a page
+  // v2.5.5 security 4: fx-map's bake wrote OpenStreetMap's street names as they are, and meta.json has the JSON pasted
+  // inline in a <script type="application/json">: a name holding "</script><img onerror=...>" ended the script there
+  const osm = path.join(TMP, 'osm.json'), map = path.join(TMP, 'map.json'), evil = 'Main </script><img src=x onerror=alert(1)>';
+  fs.writeFileSync(osm, JSON.stringify({ elements: [{ type: 'way', id: 1, nodes: [1, 2, 3], tags: { highway: 'residential', name: evil }, geometry: [{ lat: 52.5, lon: 13.39 }, { lat: 52.5, lon: 13.4 }, { lat: 52.5, lon: 13.41 }] }] }));
+  const rb = spawnSync(process.execPath, [path.join(SKILL, 'assets', 'components', 'fx-map', 'bake.mjs'), '--lat', '52.5', '--lon', '13.4', '--in', osm, '--out', map], { cwd: TMP, encoding: 'utf8', timeout: 60000, env: { ...process.env, TASTE_SKILL_TMP: TMP } });
+  let baked = ''; try { baked = fs.readFileSync(map, 'utf8'); } catch { /* not written */ }
+  let names = []; try { names = JSON.parse(baked).labels.map((l) => l.name); } catch { /* not JSON */ }
+  check(baked && !baked.includes('<') && names.includes(evil), 'fx-map bake.mjs writes JSON that is safe inline in a <script> (no "<"), with an OpenStreetMap name kept as it is', `exit ${rb.status}; ${rb.stderr}; ${baked.slice(0, 200)}`);
 } finally {
   try { fs.rmSync(TMP, { recursive: true, force: true }); } catch { /* left in the temp folder */ }
 }

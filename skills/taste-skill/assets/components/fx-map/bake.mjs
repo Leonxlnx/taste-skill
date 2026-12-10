@@ -482,7 +482,10 @@ const data = {
   labels,
   route,
 };
-writeFile(out, JSON.stringify(data));
+// every "<" as \u003c: the same JSON, and safe to paste inline in a <script type="application/json"> as meta.json says (a
+// street or station name from OpenStreetMap, which anyone can edit, holding "</script><img onerror=...>" would end the
+// script element and run on the client's page)
+writeFile(out, JSON.stringify(data).replace(/</g, '\\u003c'));
 const kb = (fs.statSync(out).size / 1024).toFixed(1);
 console.log(`saved ${out} (${kb} KB): ${lines.major.length + lines.street.length + lines.minor.length} street pieces, ${labels.length} names, ` +
   (route ? `${route.min} min walk (${route.m} m) from ${route.from.name} (${route.from.kind})` : 'no route') + (coast.length ? `, coast ${coastal.water.length} sea / ${coastal.islands.length} islands` : ''));
