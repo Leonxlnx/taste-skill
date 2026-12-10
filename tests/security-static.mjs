@@ -161,7 +161,11 @@ const NAMED = hostsIn(section('### Hosts that are only named'));
   check(!cp.length, 'child processes are started only by scripts/lib/proc.mjs', cp.join('\n'));
   const proc = read(path.join(LIB, 'proc.mjs'));
   const starts = [...S(path.join(LIB, 'proc.mjs')).text.matchAll(/\bspawn(?:Sync)?\(\s*([^,]+),/g)].map((m) => m[1].trim());
-  check(starts.length && starts.every((a) => /^(process\.execPath|'taskkill'|'ffmpeg'|exe)$/.test(a)), `proc.mjs starts only node, the browser, taskkill and ffmpeg (${starts.join(', ')})`);
+  check(starts.length && starts.every((a) => /^(process\.execPath|'taskkill'|'ffmpeg'|'powershell'|exe)$/.test(a)), `proc.mjs starts only node, the browser, taskkill, ffmpeg and powershell for its process snapshot (${starts.join(', ')})`);
+  // a tree is stopped by a walk verified with creation times and taskkill /F on each PID: /T follows ParentProcessId
+  // links that a reused PID makes point at another session's orphans
+  check(!/['"]\/T['"]/i.test(proc), 'proc.mjs never passes /T to taskkill');
+  check(/SNAPSHOT = 'Get-CimInstance Win32_Process[^']*'/.test(proc) && /spawnSync\('powershell', \['-NoProfile', '-NonInteractive', '-Command', SNAPSHOT\]/.test(proc), 'proc.mjs runs powershell only on its own constant snapshot line');
   check(/function ownScript/.test(proc) && /under\(f, SKILL\)/.test(proc), 'proc.mjs starts node only on the skill\'s own scripts');
   const { runNode } = await import(pathToFileURL(path.join(LIB, 'proc.mjs')).href);
   const outside = path.join(os.tmpdir(), 'taste-skill-not-ours.mjs');
