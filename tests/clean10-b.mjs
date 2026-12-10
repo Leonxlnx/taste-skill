@@ -14,6 +14,11 @@
 //           in one section and a window over a photograph, and the r26 Tracewell page; the same windows with the section's
 //           padding between them, two windows in a collage, and a popover laid on its window in one holder pass; the
 //           kit's held stage fades a window state out before the next comes in (architecture.css: 240ms, then 240ms)
+//   item 4  the name under the object: hero-letter FAILs (no longer WARNs) a letter that loses more than a third of its
+//           ink, read on the glyph's own inked points (the face's width and the word's scale kept: r26 Nordlicht's Archivo at
+//           125%) against what is drawn (a live 3D piece drawn again and read at once): the r26 Nordlicht page FAILs at 390,
+//           its post over the N; the same page with the kit's heroes-b.js keeps every letter under a quarter at 1440 and 390
+//           (the post moved to the gap after the N), and the kit's giant-word-behind demo passes at both widths
 //   TASTE_SKILL_TMP=<dir> node tests/clean10-b.mjs [--only 1,2,...]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -22,7 +27,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
-import { createStaticServer, listenLocal } from '../skills/taste-skill/scripts/lib/serve.mjs';
+import http from 'node:http';
+import { createStaticServer, staticHandler, listenLocal } from '../skills/taste-skill/scripts/lib/serve.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const skill = path.join(ROOT, 'skills', 'taste-skill');
@@ -207,6 +213,54 @@ try {
       try { const F = slips(await walk(t)).filter((f) => f.check === 'picture-overlap'); assert.ok(F.some((f) => /#trail/.test(f.msg) && /#span/.test(f.msg) && /12px apart/.test(f.msg)), 'r26 Tracewell: ' + F.map((f) => f.msg).join(' | ')); ok('item 3: the r26 Tracewell page: ' + F[0].msg.slice(0, 140)); }
       finally { await t.close(); }
     } else console.log('skip - item 3: the r26 Tracewell page is not on this machine');
+  }
+  // ---------------------------------------------------------------- item 4: the name under the object
+  if (want(4)) {
+    const { b } = await browser();
+    const src = fs.readFileSync(path.join(assets, 'layout', 'layout-check.js'), 'utf8');
+    // the r26 page as built, and as the kit's heroes-b.js places its lamp now (the page served with that one file the kit's)
+    const servePage = async (dir, over = {}) => {
+      const h = staticHandler(dir, { page: path.join(dir, 'index.html') });
+      const s = http.createServer((req, res) => { const p = String(req.url || '').split('?')[0]; if (over[p]) { res.writeHead(200, { 'content-type': 'text/javascript', 'cache-control': 'no-store' }); return res.end(fs.readFileSync(over[p])); } return h(req, res); });
+      const port = await listenLocal(s, 5740 + servers.length * 5, 5744 + servers.length * 5); servers.push(s); return port;
+    };
+    const ua = String((await b.call('Browser.getVersion', {})).userAgent || '').replace(/HeadlessChrome/g, 'Chrome');
+    const look = async (url, w, h) => {
+      const { targetId } = await b.call('Target.createTarget', { url: 'about:blank' });
+      const { sessionId } = await b.call('Target.attachToTarget', { targetId, flatten: true });
+      const S = (m, p = {}) => b.call(m, p, sessionId, 600000);
+      try {
+        await S('Page.enable'); await S('Runtime.enable'); await S('Emulation.setUserAgentOverride', { userAgent: ua });
+        await S('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 700 });
+        await S('Page.navigate', { url });
+        const ev = async (x) => { const r = await S('Runtime.evaluate', { expression: x, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
+        for (let i = 0; i < 150; i++) { await sleep(100); if (await ev('document.readyState === "complete"').catch(() => false)) break; }
+        await ev('(async () => { try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]); } catch {} await new Promise((r) => setTimeout(r, 3500)); return 1; })()');
+        return await ev(src + `;(() => { const hero = document.querySelector('main .hero'), o = document.querySelector('.hb-giant__obj'); const L = window.lyRules.heroLetters(hero); const F = window.lyCheck().findings.filter((f) => f.rule === 'hero-letter'); return { place: o && o.dataset.hbPlace, dx: o && o.style.getPropertyValue('--hb-obj-dx'), letter: L, F: F.map((f) => ({ sev: f.sev || 'FAIL', detail: f.detail })) }; })()`);
+      } finally { await b.call('Target.closeTarget', { targetId }); }
+    };
+    const dir = r26('r26-fable-nordlicht');
+    if (dir) {
+      const asBuilt = await servePage(dir), placed = await servePage(dir, { '/assets/layout/heroes-b.js': path.join(assets, 'layout', 'heroes-b.js') });
+      const phone = await look(`http://127.0.0.1:${asBuilt}/index.html`, 390, 844);
+      assert.equal(phone.F.length, 1, JSON.stringify(phone));
+      assert.equal(phone.F[0].sev, 'FAIL', 'hero-letter FAILs now');
+      assert.match(phone.F[0].detail, /covers (3[4-9]|[4-9]\d)% of the "N" in "Nordlicht" at 390px/);
+      const desk = await look(`http://127.0.0.1:${asBuilt}/index.html`, 1440, 900);
+      ok(`item 4: the r26 Nordlicht page: hero-letter FAILs at 390 (${phone.F[0].detail.slice(0, 70)}...); at 1440 its post hides ${desk.letter ? Math.round(desk.letter.share * 100) + '% of the "' + desk.letter.ch + '"' : 'no letter'}`);
+      for (const [w, h] of [[1440, 900], [390, 844]]) {
+        const r = await look(`http://127.0.0.1:${placed}/index.html`, w, h);
+        assert.deepEqual(r.F, [], `the kit's heroes-b.js at ${w}: ` + JSON.stringify(r));
+        assert.ok(!r.letter || r.letter.share <= 0.26, `every letter keeps three quarters at ${w}: ` + JSON.stringify(r));
+        ok(`item 4: the same page with the kit's heroes-b.js at ${w}: ${r.place} by ${r.dx}, the most hidden letter ${r.letter ? Math.round(r.letter.share * 100) + '% (' + r.letter.ch + ')' : 'none'}`);
+      }
+    } else console.log('skip - item 4: the r26 Nordlicht page is not on this machine');
+    const kitPort = await serve(assets);
+    for (const [w, h] of [[1440, 900], [390, 844]]) {
+      const r = await look(`http://127.0.0.1:${kitPort}/layout/hero-giant-word-behind.html`, w, h);
+      assert.deepEqual(r.F, [], `the kit's giant-word-behind demo at ${w}: ` + JSON.stringify(r));
+    }
+    ok('item 4: the kit\'s giant-word-behind demo passes hero-letter at 1440 and 390');
   }
 } catch (e) {
   failed = e;

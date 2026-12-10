@@ -118,6 +118,10 @@ function fit(word) {
   // again once the object's picture is in and once the entrance has settled (it measures the drawn object)
   for (const img of word.closest('.hb-giant')?.querySelectorAll('.hb-giant__obj img') || []) if (!img.complete) img.addEventListener('load', () => place(word), { once: true });
   setTimeout(() => place(word), 1400);
+  // and once a 3D piece in the object goes live (its own canvas then decides)
+  for (const three of word.closest('.hb-giant')?.querySelectorAll('.hb-giant__obj .three') || []) {
+    new MutationObserver(() => { if (three.dataset.threeState === 'live') place(word); }).observe(three, { attributes: true, attributeFilter: ['data-three-state'] });
+  }
 }
 
 /* giant-word-behind: the name stays readable (clean-6c item 2; r23 Nordlicht: the lamp's upright stood over the whole d,
@@ -125,12 +129,31 @@ function fit(word) {
    cross a letter's edge, never more than a third of any letter's ink. At every width the object is moved along the word
    to the nearest place where every letter keeps two thirds (a gap between letters, or the word's end), and where no
    place is wide enough it is scaled down from its foot until one is (to 40% of its size at most). The drawing's own
-   pixels decide (the alpha of its picture: the render, or a 3D piece's poster), never its box. --hb-obj-dx and
-   --hb-obj-s on .hb-giant__obj move and scale what it holds (heroes-b.css); data-hb-place says what was done (kept,
-   moved, scaled, crowded: no place keeps every letter, the gate's hero-letter WARNs it). Without script, or with a
-   picture the page cannot read (another origin), the object stands where the stylesheet puts it. */
-const COVER = 0.25;   // (a margin under the gate's third: the gate samples more coarsely, and a turning 3D piece is placed by its poster)
+   pixels decide (the alpha of its picture: the render, a live 3D piece's own canvas drawn again and read at once, else
+   its poster), never its box, and each letter is read on its own ink (the glyph drawn in the word's face, 16 x 20
+   points), never its box (clean-10b item 4; r26 Nordlicht: the 8-column box sample read the post over the N's right
+   stem as 25% and kept it there at 390, the gate's 6-column one 50%). --hb-obj-dx and --hb-obj-s on .hb-giant__obj move
+   and scale what it holds (heroes-b.css); data-hb-place says what was done (kept, moved, scaled, crowded: no place keeps
+   every letter, the gate's hero-letter FAILs it). Without script, or with a picture the page cannot read (another
+   origin), the object stands where the stylesheet puts it. The object is placed again once its 3D piece goes live. */
+const COVER = 0.25;   // (a margin under the gate's third: a 3D piece rocks a few degrees at rest)
 const maskCache = new WeakMap();
+// a live 3D piece's canvas (assets/three kit.js: el.__three) drawn again and read in the same task (its WebGL drawing
+// buffer is not kept), as a mask of its box; null when it cannot be read
+function canvasMask(canvas, three) {
+  try {
+    const k = Math.min(1, 320 / Math.max(canvas.width, canvas.height));
+    const w = Math.max(1, Math.round(canvas.width * k)), h = Math.max(1, Math.round(canvas.height * k));
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    three.ctx.renderer.render(three.ctx.scene, three.ctx.camera);
+    x.drawImage(canvas, 0, 0, w, h);
+    const d = x.getImageData(0, 0, w, h).data, a = new Uint8Array(w * h);
+    let any = false;
+    for (let i = 0; i < a.length; i++) { a[i] = d[i * 4 + 3]; if (a[i]) any = true; }
+    return any ? { w, h, a } : null;
+  } catch { return null; }
+}
 function alphaMask(img) {
   const key = img.currentSrc || img.src, hit = maskCache.get(img);
   if (hit && hit.key === key) return hit.mask;
@@ -178,9 +201,38 @@ function inkBoxes(el) {
     const k = fa + fd > 0 ? q.height / (fa + fd) : 1, base = q.top + fa * k;
     const t = Number.isFinite(m.actualBoundingBoxAscent) ? base - m.actualBoundingBoxAscent * k : q.top;
     const b = Number.isFinite(m.actualBoundingBoxDescent) ? base + m.actualBoundingBoxDescent * k : q.bottom;
-    out.push({ ch, l: q.left, r: q.right, t: Math.max(q.top, t), b: Math.min(q.bottom, Math.max(t + 2, b)) });
+    const T = Math.max(q.top, t), B = Math.min(q.bottom, Math.max(t + 2, b));
+    out.push({ ch, l: q.left, r: q.right, t: T, b: B, ink: inkOf(ch, ctx.font, cs, q, base, T, B) });
   }
   return out;
+}
+// the canvas's font-stretch keyword nearest a computed font-stretch (a percentage)
+const STRETCH = [[50, 'ultra-condensed'], [62.5, 'extra-condensed'], [75, 'condensed'], [87.5, 'semi-condensed'], [100, 'normal'], [112.5, 'semi-expanded'], [125, 'expanded'], [150, 'extra-expanded'], [200, 'ultra-expanded']];
+const stretchKey = (v) => { const n = parseFloat(v); return Number.isFinite(n) ? STRETCH.reduce((a, b) => (Math.abs(b[0] - n) < Math.abs(a[0] - n) ? b : a))[1] : 'normal'; };
+// a letter's inked points: the glyph drawn in the word's face into a canvas the size of its box, read on a 16 x 20 grid
+// (the gate's layout-check.js reads them the same way); a glyph the canvas cannot draw keeps its box's 8 x 10 grid
+function inkOf(ch, font, cs, q, base, t, b) {
+  const GX = 16, GY = 20, pts = [], W = Math.max(1, Math.ceil(q.width)), H = Math.max(1, Math.ceil(q.height));
+  try {
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const g = cv.getContext('2d', { willReadFrequently: true });
+    g.font = font; try { g.fontStretch = stretchKey(cs.fontStretch); } catch { /* an older canvas */ }
+    g.textBaseline = 'alphabetic'; g.fillStyle = '#000';
+    // drawn at the size and width the word is drawn: its scale from the face's ascent, its width from the letter's advance
+    // on the screen (a fitted, stretched or entering word: r26 Nordlicht's Archivo at 125% width)
+    const m = g.measureText(ch), ky = (base - q.top) / Math.max(1, m.fontBoundingBoxAscent || (base - q.top));
+    const adv = q.width - (parseFloat(cs.letterSpacing) || 0) * ky, kx = m.width > 0 && adv > 0 ? adv / m.width : ky;
+    g.setTransform(kx, 0, 0, ky, 0, 0); g.fillText(ch, 0, m.fontBoundingBoxAscent || (base - q.top) / ky);
+    const d = g.getImageData(0, 0, W, H).data;
+    for (let i = 0; i < GX; i++) for (let j = 0; j < GY; j++) {
+      const x = q.left + (q.right - q.left) * (i + .5) / GX, y = t + (b - t) * (j + .5) / GY;
+      const px = Math.min(W - 1, Math.floor(x - q.left)), py = Math.min(H - 1, Math.max(0, Math.floor(y - q.top)));
+      if (d[(py * W + px) * 4 + 3] >= 128) pts.push([x, y]);
+    }
+  } catch { /* no canvas */ }
+  if (pts.length >= 6) return pts;
+  for (let i = 0; i < 8; i++) for (let j = 0; j < 10; j++) pts.push([q.left + (q.right - q.left) * (i + .5) / 8, t + (b - t) * (j + .5) / 10]);
+  return pts;
 }
 // the share of each letter the object covers when it is moved by dx and scaled by s about its foot (o: the holder's
 // bottom centre); the worst letter
@@ -188,8 +240,7 @@ function worstCover(letters, mask, D, o, dx, s) {
   let worst = { share: 0, ch: '' };
   for (const L of letters) {
     let hit = 0, n = 0;
-    for (let i = 0; i < 8; i++) for (let j = 0; j < 10; j++) {
-      const x = L.l + (L.r - L.l) * (i + .5) / 8, y = L.t + (L.b - L.t) * (j + .5) / 10;
+    for (const [x, y] of L.ink) {
       // the point in the untransformed picture
       const ux = o.x + (x - dx - o.x) / s, uy = o.y + (y - o.y) / s;
       n++;
@@ -205,14 +256,20 @@ function worstCover(letters, mask, D, o, dx, s) {
 function place(word) {
   const stage = word.closest('.hb-giant'), obj = stage?.querySelector('.hb-giant__obj');
   if (!obj) return;
+  // what is drawn: a live 3D piece's own canvas, else the picture (the render, or the 3D piece's poster)
+  const three = obj.querySelector('.three'), canvas = three && three.__three && three.dataset.threeState === 'live' ? three.querySelector(':scope > canvas') : null;
   const img = [...obj.querySelectorAll('img')].find(i => i.complete && i.naturalWidth > 0 && i.getClientRects().length);
-  if (!img) return;
-  const holder = [...obj.children].find(c => c === img || c.contains(img));
+  const drawn = canvas && canvas.getClientRects().length ? canvas : img;
+  if (!drawn) return;
+  const holder = [...obj.children].find(c => c === drawn || c.contains(drawn));
   if (!holder) return;
   obj.style.setProperty('--hb-obj-dx', '0px'); obj.style.setProperty('--hb-obj-s', '1');
-  const mask = alphaMask(img);
+  let mask = drawn === canvas ? canvasMask(canvas, three.__three) : alphaMask(img), D = null;
+  if (mask && drawn === canvas) { const r = canvas.getBoundingClientRect(); D = { l: r.left, t: r.top, w: r.width, h: r.height }; }
+  else if (drawn === canvas && img) { mask = alphaMask(img); }
   if (!mask) { obj.dataset.hbPlace = 'kept'; return; }
-  const D = drawnRect(img), hb = holder.getBoundingClientRect(), box = stage.getBoundingClientRect();
+  if (!D) D = drawnRect(img);
+  const hb = holder.getBoundingClientRect(), box = stage.getBoundingClientRect();
   const o = { x: hb.left + hb.width / 2, y: hb.bottom };
   const letters = inkBoxes(word);
   if (!letters.length || D.w < 1 || D.h < 1) return;

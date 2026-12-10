@@ -5,7 +5,7 @@
 //           from the starter as delivered (assets/parts/nav.js, no <script data-part> left to copy): its menu opens and
 //           closes at 390, its scroll state turns on at 1440
 //   item 2  the name stays readable: a lamp (an upright, an arm, a foot) put over the d at 1440 and the r at 390 of a
-//           giant-word-behind "Nordlicht": without heroes-b.js the layout check WARNs hero-letter with the letter and its
+//           giant-word-behind "Nordlicht": without heroes-b.js the layout check FAILs (WARNed until clean-10b) hero-letter with the letter and its
 //           share; with it the kit moves or scales the lamp until no letter is more than a third hidden, and the check
 //           is quiet (CLEAN6C_SHOTS=<dir> keeps the two placed screens)
 //   item 3  the kit's contradictions: sticky-spine and built-in-steps carry one h2 and h3 step lines; no hero tilt or
@@ -225,7 +225,7 @@ ${script ? '<script type="module" src="assets/layout/heroes-b.js"></script>' : '
       await ev(onLetter(ch)); await sleep(200);
       const warned = await letterWarn();
       assert.equal(warned.length, 1, w + ': the lamp over the ' + ch + ' is not WARNed: ' + JSON.stringify(warned));
-      assert.equal(warned[0].sev, 'WARN');
+      assert.equal(warned[0].sev, undefined, 'hero-letter FAILs (a WARN until clean-10b item 4)');
       assert.match(warned[0].detail, new RegExp('of the "' + ch + '" in "Nordlicht" at ' + w + 'px'), w + ': ' + warned[0].detail);
       // with it: the lamp is moved or scaled off every letter's two thirds, and the check is quiet
       await open('word-kit-' + w + '.html', page(true));
@@ -237,7 +237,7 @@ ${script ? '<script type="module" src="assets/layout/heroes-b.js"></script>' : '
       assert.deepEqual(after, [], w + ': still WARNed after the kit placed it ' + JSON.stringify(placed) + ': ' + JSON.stringify(after));
       const sig = await ev('window.lyRules.heroSig(document.querySelector("main > section"))');
       assert.ok(!(sig.cover > 1 / 3), w + ': the hero signature still reads ' + sig.cover);
-      seen.push(w + ': WARN "' + warned[0].detail.slice(0, 70) + '...", then ' + placed.place + ' (dx ' + String(placed.dx).trim() + ', scale ' + String(placed.s).trim() + ', cover ' + (sig.cover ?? 0) + ')');
+      seen.push(w + ': FAIL "' + warned[0].detail.slice(0, 70) + '...", then ' + placed.place + ' (dx ' + String(placed.dx).trim() + ', scale ' + String(placed.s).trim() + ', cover ' + (sig.cover ?? 0) + ')');
     }
     ok('item 2: the third-of-a-letter check and the kit\'s placement; ' + seen.join('; '));
   }
