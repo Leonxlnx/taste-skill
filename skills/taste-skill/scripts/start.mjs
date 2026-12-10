@@ -1949,7 +1949,7 @@ if (cmd === 'deal') {
   writeHistory(path.join(dir, 'plan.json'), plan, 2);
 
   const ref = '<skill>';
-  console.log('\n==== PLAN (build the frame as dealt: palette, type, hero, entrance, nav, footer, close, buttons, mark, density. Use the dealt grounds (their count and kinds; the order is a suggestion). Section forms come from the content.) ====');
+  console.log('\n==== PLAN (build the frame as dealt: palette, type, hero, entrance, nav, footer, close, buttons, mark, density. Paint each scene on the ground the scenes line deals it (the grounds line says the same). Section forms come from the content.) ====');
   const line = (name, value) => console.log('  ' + name.padEnd(13) + value);
   if (artNote) line('art', artNote);
   line('kind', page + ' · page type ' + pageType + (trade ? ' · trade ' + trade : '') + ' · ' + sections + ' sections · ' + FIT[page].tones.join('/') + ' · ' + (techPage ? 'WebGL available' : 'no WebGL'));
@@ -2099,7 +2099,9 @@ if (cmd === 'deal') {
   // footer--statement, the <footer> stays plain (r11 Tempo: the statement was built on both)
   line('footer', plan.footer + partDemo(plan.footer) + (plan.footer === 'footer-statement' ? ' (the closing section, the last of main, carries class="footer--statement": the lit slab with the close\'s line and button; the <footer class="footer"> after it holds the links on its own ground, with no statement of its own)' : plan.footer === 'footer-columns' ? ' (<footer class="footer">)' : PART_DECK.find(e => e.id === plan.footer)?.starter ? ' (<footer class="footer ' + plan.footer.replace('footer-', 'footer--') + '">)' : '') + (footerWordmark ? ' with data-wordmark="large"' : '') + ': group supplied product parts, page sections, company routes and legal links by task. Set the name, links and supplied legal line in a row for sparse destinations. A column heading needs at least three links.' + (plan.footer === 'footer-statement' ? ' One statement a page: the close.' : ' Put a statement or gradient ground on the closing section, leaving the links on their own ground.'));
   line('buttons', 'data-buttons="' + plan.buttons + '" on <html>' + (expressive ? ' (an expressive family, expressive.css; name its source, else take solid)' : '') + (plan.buttons === 'arrow' ? ' (keep the main button text-only)' : '') + ' · mark data-mark="' + plan.mark + '" (or the client\'s logo)' + (plan.mark === 'wordmark' ? ': the name alone, no mark' : ': ' + (plan.mark === 'initial' ? '<span class="mark mark--initial" aria-hidden="true">(the name\'s first letter)</span>' : '<span class="mark" data-mark="' + plan.mark + '" aria-hidden="true"></span>') + (NAME_H1.includes(hero.id) ? ' alone in the nav\'s .nav__logo or a nav part\'s name link, the link\'s aria-label the name, no name text: the hero\'s h1 is the name' : ' before the name in the nav\'s .nav__logo, or in a nav part\'s name link')));
-  line('grounds', groundLine(plan.grounds, plan.footer) + (plan.grounds?.lit ? ' Use data-ground="' + plan.grounds.lit + '" on <html>.' : ''));
+  // the grounds line reads the scenes' grounds (clean-4 item 5; r22 Tracewell: "1 ground (page) ... the footer-statement on
+  // the lit ground, data-ground=sand" against a dark close in the scenes line); plan.json grounds keeps the frame's deal
+  line('grounds', sd.groundsLine(scenes, { footer: plan.footer, lit: plan.grounds?.lit, held: big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) ? scenes.find(s => s.id === big.row)?.id || '' : '' }));
   line('density', 'data-density="' + plan.density + '" on <html>');
   line('align', plan.align + (plan.align === 'left' ? '' : gradient?.slot === 'close' ? ': use .section-head--center on proof only' : ': use .section-head--center on those headings') + '. Keep headings left on bands with a left text zone. A dealt pattern\'s own heading alignment wins inside its section (its pattern line says so).');
   line('pictures', plan.pictures + ': set data-pictures="' + (plan.pictures === 'square' ? 'square' : 'soft') + '" on <html>' + (plan.pictures.includes('mask') ? ' and data-picture-mask on one inset picture frame' : ''));
@@ -2243,6 +2245,7 @@ if (cmd === 'deal') {
     put('type', plan.typeUse + ': ' + cut(get('type use')?.first.replace(/^[^:]*: /, ''), 200));
     put('sizes', cut(get('type scale')?.first, 240));
     put('colour', cut(get('colour idea')?.first, 240));
+    put('grounds', cut(get('grounds')?.first, 440));
     put('hero', cut(get('hero')?.first, 460));
     put('hero size', cut(get('hero size')?.first, 160));
     put('picture', cut(get('picture')?.first, 220));

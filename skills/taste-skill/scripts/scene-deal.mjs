@@ -296,6 +296,18 @@ export function dealScenes(rows = [], big = {}, o = {}) {
    chosen glaze), else a smaller held beat of the big piece; and a close that calls back to the big piece (its last
    state, its colour, its object). rows: the dealt rows ({ id, family, shows }); returns { second: { row, how }, callback: { row, how } }
    (plan.json big.second and big.callback) */
+// the unit a brief bills by ("9 euros per seat", "$0.20 per GB", "25 euros a guest", "/user"): { one, many }, else null.
+// A period alone ("20 dollars a month", "per year") is no unit to slide.
+const UNITS = { seat: 'seats', user: 'users', member: 'members', editor: 'editors', developer: 'developers', host: 'hosts', node: 'nodes', server: 'servers', gb: 'GB', tb: 'TB', request: 'requests', event: 'events', span: 'spans', trace: 'traces', project: 'projects', site: 'sites', workspace: 'workspaces', device: 'devices', location: 'locations', person: 'people', guest: 'guests', night: 'nights', kg: 'kg', box: 'boxes', bag: 'bags', class: 'classes', lesson: 'lessons', session: 'sessions', ticket: 'tickets' };
+const UNIT_RE = '(seat|user|member|editor|developer|host|node|server|gb|tb|request|event|span|trace|project|site|workspace|device|location|person|guest|night|kg|box|bag|class|lesson|session|ticket)(?:e?s)?';
+export function billingUnit(brief = '') {
+  const t = String(brief);
+  const m = new RegExp('\\bper\\s+(?:active\\s+)?' + UNIT_RE + '\\b', 'i').exec(t) || new RegExp('\\d\\s*/\\s*' + UNIT_RE + '\\b', 'i').exec(t)
+    || new RegExp('(?:\\d[\\d.,]*\\s*(?:€|\\$|£|eur(?:os?)?|dollars?|pounds?|francs?|chf|kr)|(?:€|\\$|£)\\s*\\d[\\d.,]*)\\s*(?:a|an|each|for each|for every)\\s+(?:active\\s+)?' + UNIT_RE + '\\b', 'i').exec(t);
+  if (!m) return null;
+  const one = m[1].toLowerCase();
+  return { one: one === 'gb' || one === 'tb' ? one.toUpperCase() : one, many: UNITS[one] };
+}
 export function backHalf(scenes = [], rows = [], big = {}, o = {}) {
   const n = scenes.length; if (n < 4) return {};
   const brief = String(o.brief || ''), page = String(o.page || '');
@@ -306,7 +318,10 @@ export function backHalf(scenes = [], rows = [], big = {}, o = {}) {
   const change = (i) => {
     const f = fam(i);
     if (/menu|dish|kitchen|food/i.test(f) || (/hours|week|menu/i.test(f) && /\b(?:menu|dish|pasta|kitchen)\b/i.test(brief))) return 'the menu fills as the week passes: the days stand in a row and each day’s dishes set in as the scroll reaches it, today’s held largest';
-    if (/pricing|plans?|price/i.test(f)) return page === 'software' || page === 'tech' ? 'the price follows a slider of the one thing it is billed by (seats, events, projects): the figure at display size changes as the handle moves, the plan names beside it' : 'the price follows the choice: the figure at display size changes as the quantity or the set is chosen';
+    // (a price that follows a control only where the brief bills by a unit: clean-4 item 5, r22 Tracewell's "from 20
+    // dollars a month" was dealt a slider of seats, events or projects, and Feld's commission a price for an architect)
+    const unit = billingUnit(brief);
+    if (/pricing|plans?|price/i.test(f) && unit) return page === 'software' || page === 'tech' ? 'the price follows a slider of ' + unit.many + ' (the brief bills by the ' + unit.one + '): the figure at display size changes as the handle moves, the plan names beside it' : 'the price follows the choice: the figure at display size changes as the number of ' + unit.many + ' is chosen';
     if (/booking|form|quote|contact|order|set/i.test(f)) return big.id === 'thrown-piece' ? 'the set sheet assembles in the chosen glaze: as plates, bowls and cups are chosen they stack into the set, drawn in ' + (glaze || 'the chosen glaze') + ', the count and the price at display size' : /\b(?:table|book|booking|seats?)\b/i.test(brief) ? 'the booking fills in as it is chosen: the evening, the time and the seats set in as one large sentence, the button finishing it' : 'the form builds the answer as it is filled: the choices set in as one large sentence above the button';
     if (/faq|questions/i.test(f)) return 'the questions open one at a time at statement size, the answer replacing the last one, never a boxed accordion of small rows';
     if (/hours|timetable|event|visit/i.test(f)) return 'the hours as one large line that changes with the day: today held, the week passing under it';
@@ -597,8 +612,27 @@ export function groundLines(scenes, o = {}) {
   const NAME = { '--p-bg': 'the page', '--p-surface': 'its tint', '--p-inv-bg': 'the palette’s opposite ground, ' + (o.dark ? 'light on this dark page' : 'dark on this light page') + ', ink --p-inv-ink', '--p-inv-surface': 'the opposite ground’s shade, ink --p-inv-ink', '--p-accent': 'the brand colour, ink --p-accent-ink' };
   return [
     'grounds: ' + scenes.map((s) => s.id + ' ' + s.ground).join(' · '),
-    'data-ground="<token>" on each scene, as dealt (assets/scene/scene.js mixes the page ground between neighbours): ' + used.map((t) => t + (hex[t] ? ' ' + hex[t] : '') + ' (' + NAME[t] + ')').join(', ') + '. ' + used.length + ' grounds, all of this ' + (o.dark ? 'dark' : 'light') + ' palette; a hex only when it is a mix of these tokens. Never a ground name from another system on a scene: not the lit grounds of <html> (sand, sage, sky), not a grounds-kit surface (limewash, window, leaves: that name belongs on the .ground element ground.mjs makes, inside the scene). Leave data-tone off so the ink follows; a practical scene stands on its dealt ground like every other scene, its form or prices set straight on it. These are the grounds line’s kinds written for scenes; where the two differ, the scenes win.',
+    'data-ground="<token>" on each scene, as dealt (assets/scene/scene.js mixes the page ground between neighbours): ' + used.map((t) => t + (hex[t] ? ' ' + hex[t] : '') + ' (' + NAME[t] + ')').join(', ') + '. ' + used.length + ' grounds, all of this ' + (o.dark ? 'dark' : 'light') + ' palette; a hex only when it is a mix of these tokens. Never a ground name from another system on a scene: not the lit grounds of <html> (sand, sage, sky), not a grounds-kit surface (limewash, window, leaves: that name belongs on the .ground element ground.mjs makes, inside the scene). Leave data-tone off so the ink follows; a practical scene stands on its dealt ground like every other scene, its form or prices set straight on it. The grounds line below says the same.',
   ];
+}
+/* the plan's grounds line, read from the scenes' grounds (clean-4 item 5; r22 Tracewell: the grounds line put the
+   footer-statement's closing slab on the sand lit ground while the scenes line dealt a dark close, and its order of
+   tints and bands was a second deal beside the scenes'). o: footer (the dealt footer), lit (plan.json grounds.lit),
+   held (the held stage's row) */
+export function groundsLine(scenes = [], o = {}) {
+  const g = scenes.map((s) => s.ground || '--p-bg'), last = scenes[scenes.length - 1];
+  const NAME = { '--p-bg': 'the page', '--p-inv-bg': 'the opposite ground', '--p-inv-surface': 'the opposite ground’s shade', '--p-accent': 'the brand colour itself', '--p-surface': 'the tint' };
+  const used = [...new Set(g)], main = used.includes('--p-bg') ? '--p-bg' : used[0] || '--p-bg', others = used.filter((t) => t !== main);
+  const changes = g.slice(1).filter((t, i) => t !== g[i]).length;
+  let out = Math.max(1, used.length) + (others.length ? ' grounds: ' : ' ground: ') + main + ' (' + (NAME[main] || main) + ')' + (others.length ? '' : ', every section on it')
+    + others.map((t) => ', ' + t + ' (' + (NAME[t] || t) + ') on ' + scenes.filter((s) => s.ground === t).map((s) => s.id).join(', ')).join('')
+    + ', as the scenes line deals them (data-ground on each scene)';
+  if (others.length) out += '; the ground changes ' + (changes <= 1 ? 'once' : changes === 2 ? 'twice' : changes + ' times') + ' down the page, never back and forth section by section' + (o.held ? ', and the held stage (' + o.held + ') keeps one ground through its beats' : '');
+  out += '.';
+  if (o.footer === 'footer-statement' && last) out += ' The footer-statement stands on the close’s dealt ground (' + last.id + ' ' + last.ground + '): the closing slab takes that ground, never a lit ground of its own.';
+  else if (o.footer === 'footer-dark') out += ' The footer-dark stands on the dark ground under the close.';
+  if (o.lit) out += ' Use data-ground="' + o.lit + '" on <html>: the lit ground of the UI frames (a panel, a frame’s band), never a section’s ground.';
+  return out;
 }
 
 /* photographs: fewer and right (fix-37 item 4; r17 Halde: glazes shown by a honey pot, eggs and a mug on gingham).
