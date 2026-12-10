@@ -4667,7 +4667,7 @@ let browserNow = null;
 const HEAVY = (() => { try { return !!PAGE_FILE && /data-three\b|three\.module|getContext\(\s*['"]webgl/.test(readFileSync(PAGE_FILE, 'utf8')); } catch { return false; } })();
 const DL = deadline({ name: 'consistency', page: PAGE_FILE || url, ms: deadlineMs(DEADLINE, process.env.TASTE_SKILL_CHECK_DEADLINE, (quick ? (HEAVY ? 8 : 6) : 20) * 60000),
   hint: 'a page that hangs its tab (a script that never yields) is the usual cause; on a very busy machine run it again, or give it longer with --deadline <seconds> (TASTE_SKILL_CHECK_DEADLINE)',
-  stop: () => browserNow?.kill() });
+  stop: () => browserNow?.kill(true) });
 // the crops and the report are written beside the page or in --out, never through a link (lib/files.mjs)
 if (PAGE_FILE) trustRoot(dirname(PAGE_FILE));
 ensureDir(outDir);

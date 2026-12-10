@@ -140,10 +140,12 @@ export function startChrome(options = {}) {
   };
   const on = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
   const cleanup = () => { if (!removed) removed = removeDir(profile); };
-  const kill = () => {
+  // quick: one try at the profile folder, not up to 10 s of them (a deadline that must exit now)
+  const kill = (quick = false) => {
     if (exitCode === null && child.pid) killTree(child.pid);
     fail('the browser was stopped');
-    cleanup();
+    if (!quick) cleanup();
+    else { try { fs.rmSync(profile, { recursive: true, force: true }); removed = true; } catch { /* still held: left in the profile folder's base */ } }
   };
   const onExit = () => kill();
   process.once('exit', onExit);

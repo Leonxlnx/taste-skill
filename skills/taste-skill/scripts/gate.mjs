@@ -1102,13 +1102,13 @@ async function browserChecks(target, proj, opts, gateDir) {
     // minutes there, never more than leaves the layout check its minute (v2.5.5: the Aster exemplar's kettle)
     let heavy = false; try { heavy = !isUrl(target) && /data-three\b|three\.module|getContext\(\s*['"]webgl/.test(fs.readFileSync(path.resolve(proj, target), 'utf8')); } catch { /* a dev server: the plain limit */ }
     const cLimit = heavy ? Math.max(420000, Math.min(480000, left() - 75000)) : 420000;
-    // the checker's own deadline ends a hung check 15 s before run() would kill it, with the page, the step and the browser
-    // call it waited for in its message
-    argv.push('--deadline', String(Math.max(20, Math.round((Math.max(5000, Math.min(cLimit, left() - 10000)) - 15000) / 1000))));
+    // the checker's own deadline ends a hung check 45 s before run() would kill it (time to start node, stop its Chrome
+    // and say so on a busy machine), with the page, the step and the browser call it waited for in its message
+    argv.push('--deadline', String(Math.max(20, Math.round((Math.max(5000, Math.min(cLimit, left() - 10000)) - 45000) / 1000))));
     const r = await step(`consistency.mjs at ${widths} and the 320 pass`, heavy ? 'about 3-8 minutes with WebGL' : 'about 1-3 minutes', () => run(path.join(here, 'consistency.mjs'), argv, proj, cLimit, exactProfile ? [] : [prof]));
     rmProfile(prof); res.seconds.consistency = Math.round((Date.now() - t) / 1000);
     const rep = parseJson(r.out) || readJson(path.join(out, 'report.json'), null);
-    if (r.timedOut) res.crashed.push('consistency.mjs timed out');
+    if (r.timedOut) res.crashed.push(`consistency.mjs timed out${errLine(r.err)}`);
     else if (!rep || !Array.isArray(rep.widths)) res.crashed.push(`consistency.mjs gave no report (exit ${r.code}${errLine(r.err)})`);
     else {
       if (r.code === 2 || (rep.notCheckedAt || []).length) res.crashed.push(`consistency.mjs could not walk ${(rep.notCheckedAt || []).join(', ') || 'every width'}`);
@@ -1493,7 +1493,7 @@ else if (state.fp === FP && state.found && Array.isArray(state.found.crashed) &&
   if (HOOK && state.errorTold === FP && !(state.found.fails || []).length) allow('the checks crashed on this unchanged page and the agent was told; stop allowed');
   found = state.found; reused = true;
 } else {
-  progress(`checking ${relPage}${kind ? ` (${kind})` : ''}: about 2-4 minutes on a CPU Chrome, 9.5 at most; keep this command in the foreground until its GATE: line`);
+  progress(`checking ${relPage}${kind ? ` (${kind})` : ''}: about 2-4 minutes on a CPU Chrome, ${PAST.replace('the checks ran past ', '')} at most; keep this command in the foreground until its GATE: line`);
   try {
     const rendered = path.join(gateDir, 'consistency', 'rendered.html'), none = { fails: [], warns: [], crashed: [] };
     const stat = [...await safely('static', () => staticChecks(P.file, html, projDir, files), [], true), ...await safely('photo-credit', () => creditChecks(P.file, html), [])];
