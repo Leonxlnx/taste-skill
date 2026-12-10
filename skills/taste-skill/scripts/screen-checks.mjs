@@ -17,6 +17,8 @@
 //            step, that shows only cut pieces of two sections or more with no heading and no picture whole on it.
 //            toggle-pair (FAIL; r25 Kalkhof f8-9): a toggle between photographs that shows two of them at once, or the
 //            one it shows dimmed.
+//            twin-action (WARN; r25 Nordlicht f2): two buttons that do one thing (the same address or words) on one
+//            screen at rest.
 // --no-screens skips the block.
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 
@@ -332,6 +334,48 @@ export function togglePairFindings(X) {
   return F;
 }
 
+// twin-action (clean-9c item 5; r25 Nordlicht f2: "Order the lamp" in the header and at the hero's foot on one screen,
+// "two order buttons"; Feld r23: "Start a project" twice). Runs in the page at 1440, motion on: the page walked half a
+// screen a step from the top, each step read at rest. An action is a button or a link drawn as one (a .btn, a
+// [role="button"], a button element; a menu toggle, a pressed toggle and a form's own field controls aside), seen: half
+// of it or more on the screen, at 30% opacity or more, not inert. Two of them that do one thing (the same address, or
+// the same words) on one resting screen are a pair; the first screen of each pair is returned.
+export async function twinWalk() {
+  const H = innerHeight, W = innerWidth;
+  const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const settle = async () => {
+    await frames(); await new Promise((r) => setTimeout(r, 120)); await frames();
+    const run = document.getAnimations().filter((a) => a.playState === 'running' && a.effect && a.effect.getComputedTiming().iterations !== Infinity && (!a.timeline || a.timeline === document.timeline));
+    await Promise.race([Promise.all(run.map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 1600))]);
+    await frames();
+  };
+  const opacity = (el) => { let o = 1; for (let a = el; a && a.nodeType === 1; a = a.parentElement) { const c = getComputedStyle(a); if (c.visibility === 'hidden' || c.display === 'none') return 0; o *= parseFloat(c.opacity); } return o; };
+  const where = (el) => (el.closest('body > header, header.nav, .nav, [role="banner"]') ? 'the header' : (() => { const s = el.closest('main > *, footer, body > nav'); return s ? (s.id ? '#' + s.id : s.localName + (s.classList[0] ? '.' + s.classList[0] : '')) : el.localName; })());
+  const words = (el) => (el.textContent || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim();
+  const acts = [...document.querySelectorAll('a.btn, button.btn, a[role="button"], button, input[type="submit"]')].filter((el) => !el.closest('[data-ui], [aria-hidden="true"], template, [data-menu-panel], dialog') && !el.matches('[aria-expanded], [aria-pressed], [role="tab"], [data-menu-button], [aria-controls]') && words(el).length >= 2);
+  const key = (el) => ({ href: el.tagName === 'A' && el.getAttribute('href') && el.getAttribute('href') !== '#' ? el.href : '', w: words(el).toLowerCase() });
+  const max = Math.max(0, document.documentElement.scrollHeight - H), pairs = new Map();
+  for (let k = 0; k < 80; k++) {
+    const y = Math.min(max, Math.round(k * H / 2));
+    scrollTo(0, y); await settle();
+    const on = acts.filter((el) => { if (el.inert || el.closest('[inert]') || opacity(el) < 0.3) return false; const r = el.getBoundingClientRect(); if (r.width < 8 || r.height < 8) return false; const v = Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0)) * Math.max(0, Math.min(r.right, W) - Math.max(r.left, 0)); return v >= r.width * r.height * 0.5; });
+    for (let i = 0; i < on.length; i++) for (let j = i + 1; j < on.length; j++) {
+      const a = key(on[i]), b = key(on[j]);
+      if (!((a.href && a.href === b.href) || (a.w && a.w === b.w))) continue;
+      if (on[i].contains(on[j]) || on[j].contains(on[i])) continue;
+      const id = a.w + '|' + where(on[i]) + '|' + where(on[j]);
+      if (!pairs.has(id)) pairs.set(id, { text: words(on[i]).slice(0, 40), other: words(on[j]).slice(0, 40), a: where(on[i]), b: where(on[j]), at: Math.round((scrollY / H) * 100) / 100, same: a.w === b.w ? 'words' : 'address' });
+    }
+    if (y >= max) break;
+  }
+  scrollTo(0, 0); await settle();
+  return { pairs: [...pairs.values()] };
+}
+export function twinFindings(X) {
+  return ((X && X.pairs) || []).slice(0, 3).map((p) => ({ check: 'twin-action', sev: 'WARN', id: 0, sel: p.a + ', ' + p.b, text: p.text, fix: screenMod.fixes['twin-action'],
+    msg: `"${p.text}" in ${p.a} and ${p.same === 'words' ? '"' + p.other + '"' : 'the same address ("' + p.other + '")'} in ${p.b} on one screen at ${p.at} screens of scroll, at rest: one screen shows one action once (r25 Nordlicht f2: "Order the lamp" in the header and at the hero's foot)` }));
+}
+
 // ---------------------------------------------------------------- colour helpers (node side)
 const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
 export const relLum = (c) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
@@ -390,6 +434,7 @@ export const screenMod = {
     { id: 'block-empty', sev: 'FAIL', what: 'a section after the hero (or a box in it 40% of the screen wide and 60% tall) on a coloured ground that is not the page’s own, its words, fields and pictures filling under 43% of it by the box they span (its width in the page’s text column)' },
     { id: 'fragment-screen', sev: 'FAIL', what: 'at 1440, motion on, walked a quarter screen a step from half a screen down: a resting step that shows two sections or more, every one cut by the screen’s top or foot, with no heading whole on it (an h1 to h4 or a line of 28px or more) and no picture whole' },
     { id: 'toggle-pair', sev: 'FAIL', what: 'a toggle between photographs (two to four buttons over a box of two photographs or more) that shows two of them at once, each a tenth of the box or more, or the one it shows dimmed (opacity under .95, brightness under .9), at rest or with any of its buttons pressed' },
+    { id: 'twin-action', sev: 'WARN', what: 'two buttons or button-like links that do one thing (the same address or the same words) on one screen at rest, walked half a screen a step at 1440 from the top (the kit’s header steps its button aside while the hero’s is on the screen)' },
     { id: 'field-contrast', sev: 'FAIL', what: 'on a ground other than the page’s own, a form field or its submit button whose edge reads under 2:1 on that ground, or its words or label under 4.5:1 on its fill' },
   ],
   fixes: {
@@ -397,12 +442,14 @@ export const screenMod = {
     'block-empty': 'give the block content that fills it (a picture beside the words in the grid, the object large, a row of three cells) and trim its padding, or set the section on the page ground: a coloured block is never a field of dead colour around a few lines',
     'fragment-screen': 'give every resting screen one whole thing to hold: the next section’s heading comes in as the last one’s content leaves (its words level with its picture’s top, never under it; less padding between the two), a held stage’s first beat’s words come in with its stage, a stub of a card or a picture left under the nav is cut or the section shortened (references/motion.md, Words on every screen)',
     'toggle-pair': 'show one photograph at a time at full strength: the other waits at opacity 0 in the same frame and crosses in on the toggle (300 to 600ms), never two side by side or one dimmed under the other (references/compose.md, season-pair)',
+    'twin-action': 'show an action once a screen: the kit’s header steps its button aside while the same action is on the screen in main (system.js, data-twin-on); a header of your own does the same, or the hero’s second copy goes (references/system.md, Nav)',
     'field-contrast': 'keep the kit\'s field and button on every ground: the field\'s border var(--field-line) and its words in the ground\'s ink (system.css), the button the ground\'s own pair (filled in the ink, its label in the ground); a field filled with the ground\'s own colour keeps a border that reads 2:1',
   },
   summary: [
     '  screens    form-slab (a form on a coloured ground that is not the page\'s), block-empty (a coloured block whose content',
     '             fills under 43% of it), field-contrast (a field or its button under 2:1 off the page ground), fragment-screen (a',
-    '             resting step of cut pieces with no heading or picture whole), toggle-pair (two photographs of a toggle at once), each FAIL',
+    '             resting step of cut pieces with no heading or picture whole), toggle-pair (two photographs of a toggle at once), each FAIL;',
+    '             twin-action (one action twice on one screen at rest, WARN)',
   ].join('\n'),
   flags: [],
   when: (ctx) => ctx.first && ctx.width >= 1200,
@@ -422,6 +469,9 @@ export const screenMod = {
       if (FW) F.push(...fragmentFindings(FW));
       const TP = await ctx.safe('toggle-pair', () => live.eval('(' + togglePairProbe.toString() + ')()', 120000));
       if (TP) F.push(...togglePairFindings(TP));
+      // twin-action (clean-9c item 5): one action twice on one screen at rest
+      const TW = await ctx.safe('twin-action', () => live.eval('(' + twinWalk.toString() + ')()', 240000));
+      if (TW) F.push(...twinFindings(TW));
     } finally { await live.close(); }
     return F;
   },

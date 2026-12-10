@@ -97,7 +97,10 @@ The centred proof and close deal uses `.section-head--center` on the heading or 
   `z-index: 10`, the same form at every scroll depth: no blur, shrink, shadow or floating pill. Its ground is the
   ground of the section under it (`system.js`), never a strip of another colour over a section; over a full-bleed hero
   it is clear and steps aside the moment the hero's words reach it (`heroes-a.js`). One line of links, six at most,
-  and one action (clean-refs 10). Its `.wrap` puts the logo and main action on the page's edges. Sticky content belongs inside its own section (`compose.md`); the one page-level exception is the `chapter-nav` (Story parts).
+  and one action (clean-refs 10). Its button steps aside while the same action is on the screen in main (the same
+  address or the same words: the hero's button, a close's link; `system.js` sets `data-twin-on`, hidden and inert),
+  so one screen shows one action once (clean-9c; r25 Nordlicht f2: "Order the lamp" in the header and at the hero's
+  foot; the gate's `twin-action` WARNs a pair at rest). Its `.wrap` puts the logo and main action on the page's edges. Sticky content belongs inside its own section (`compose.md`); the one page-level exception is the `chapter-nav` (Story parts).
 - The dealt type is a class (`sections.md`): `nav` (nav-mega, nav-cards), `nav nav--centre`,
   `nav nav--split`; `nav--tone` puts the bar on the inverse ground (tech).
 - Use the client's logo, the mark supplied by `brand-mark`, or the dealt `data-mark` and name. Repeat it in the footer.

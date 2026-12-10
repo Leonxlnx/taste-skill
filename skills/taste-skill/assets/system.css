@@ -901,6 +901,10 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement:no
 /* the header in the ground of the section under it (system.js headerGround, clean-4 kit item 4): its colours ease over;
    on the brand colour its button is the ground's ink, as every button there */
 .nav[data-ground-nav] { transition: background-color var(--m-state) var(--ease), color var(--m-state) var(--ease); }
+/* the header's button steps aside while the same action is on the screen in main (system.js navTwins, clean-9c item 5:
+   one screen never shows one action twice) */
+:is(header, .nav) [data-twin-on] { opacity: 0; visibility: hidden; transition: opacity var(--m-state, 200ms) var(--ease, ease), visibility 0s linear var(--m-state, 200ms); }
+@media (prefers-reduced-motion: reduce) { :is(header, .nav) [data-twin-on] { transition: none; } }
 .nav[data-on="brand"] .btn.btn--primary { background: var(--ink); color: var(--bg); border-color: transparent; }
 /* The header: fixed, opaque, no rule under it at rest (the owner, 6 Dec: grey lines under the nav read cheap; its
    opaque ground already separates it), the same form at every depth (no blur, no shadow, no floating pill), in the

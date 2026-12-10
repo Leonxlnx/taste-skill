@@ -21,6 +21,9 @@
 //           5.1, inside the warm window) and passed photo-band, its blue sky hidden by the mean; lightOf reads the cold
 //           share (b* under -12), coldOdd names a warm set's odd one out (a set of skies, a blue cloth at 12% and a
 //           neutral page pass), photos.mjs grade says it is outside, and photo-band FAILs it on the r25 page
+//   item 5  one action once a screen: the kit's header button steps aside (data-twin-on, hidden and inert) while the
+//           hero's same action is on the screen and comes back once it has gone; twin-action WARNs the same page whose
+//           header keeps its button (r25 Nordlicht f2) and passes the kit's; the r25 Nordlicht page WARNs
 //   TASTE_SKILL_TMP=<dir> node tests/clean9-c.mjs [--only 1,2,...]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -295,6 +298,32 @@ try {
         ok('item 4: the r25 Kalkhof page: ' + G[0].msg.slice(0, 200));
       } finally { await t.close(); }
     } else console.log('skip - item 4: the r25 Kalkhof page is not on this machine');
+  }
+  // ---------------------------------------------------------------- item 5: one action once a screen
+  if (want(5)) {
+    const { open, page } = await browser();
+    const lamp = (extra = '') => kitPage(`<section class="hero" id="hero" style="min-height:100vh;display:grid;align-content:end;padding-bottom:64px"><div class="wrap"><h1>Nordlicht</h1><p>A reading lamp machined from one block of aluminium, in Hamburg.</p><div class="btn-row"><a class="btn btn--primary" href="#order">Order the lamp</a></div></div></section>` + fill('light') + fill('hours') + `<section class="section" id="order"><div class="wrap"><h2>The whole block for 290 euros</h2><p>Raw, black or brass.</p></div></section>`, { type: 'product', navAction: 'Order the lamp', css: extra, tail: '<script type="module" src="assets/system.js"></script>' }).replace('href="#book">Order the lamp', 'href="#order">Order the lamp');
+    const t = await open('i5-kit.html', lamp());
+    let top, later, W;
+    try {
+      const st = () => t.ev(`(() => { const b = document.querySelector('header .btn'); const c = getComputedStyle(b); return { twin: b.hasAttribute('data-twin-on'), inert: b.inert, vis: c.visibility, op: +c.opacity }; })()`);
+      await sleep(600); top = await st();
+      await t.ev('scrollTo(0, innerHeight * 1.6)'); await sleep(900); later = await st();
+      await t.ev('scrollTo(0, 0)'); await sleep(600);
+      W = sc.twinFindings(await probe(t, 'twinWalk'));
+    } finally { await t.close(); }
+    assert.ok(top.twin && top.inert && top.vis === 'hidden', 'the header\'s button steps aside over the hero\'s: ' + JSON.stringify(top));
+    assert.ok(!later.twin && !later.inert && later.vis === 'visible' && later.op > 0.9, 'and comes back once it has gone: ' + JSON.stringify(later));
+    assert.deepEqual(W.map((f) => f.msg), [], 'the kit\'s header and hero');
+    const t2 = await open('i5-keep.html', lamp(':is(header, .nav) [data-twin-on] { opacity: 1 !important; visibility: visible !important; }').replace(/data-twin-on/g, 'data-twin-on'));
+    let W2; try { await t2.ev('document.querySelectorAll("header .btn").forEach((b) => { b.inert = false; })'); W2 = sc.twinFindings(await probe(t2, 'twinWalk')); } finally { await t2.close(); }
+    assert.ok(W2.some((f) => f.check === 'twin-action' && /Order the lamp/.test(f.msg) && /the header/.test(f.msg)), 'a header that keeps its button: ' + W2.map((f) => f.msg).join(' | '));
+    ok('item 5: the kit\'s header button steps aside over the hero\'s "Order the lamp" and comes back past it; twin-action passes it and WARNs a header that keeps its button (' + W2[0].msg.slice(0, 90) + ')');
+    const dir = r25('r25-fable-nordlicht');
+    if (dir) {
+      const t3 = await page(dir);
+      try { const F = sc.twinFindings(await probe(t3, 'twinWalk')); assert.ok(F.some((f) => /Order the lamp/.test(f.msg)), 'r25 Nordlicht: ' + F.map((f) => f.msg).join(' | ')); ok('item 5: the r25 Nordlicht page: ' + F[0].msg.slice(0, 120)); } finally { await t3.close(); }
+    } else console.log('skip - item 5: the r25 Nordlicht page is not on this machine');
   }
 } catch (e) { failed = e; }
 finally {
