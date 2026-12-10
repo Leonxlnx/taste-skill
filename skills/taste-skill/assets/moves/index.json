@@ -1,0 +1,65 @@
+[
+  {
+    "id": "level-stage", "file": "level-stage.html", "demo": "demo/level-stage.html", "carries": ["dial"],
+    "from": ["P04 Boom"],
+    "line": "one object held at about half the width while the scroll sets the level the product sets; its light (inside the shade, the beam, the pool on the desk) grows and fades with the level, the room's ground more softly, and the readout names it",
+    "needs": "a level the product sets in the brief (dimmable, speeds, a heat, a strength) with three or four named steps; the product's own cut-out photograph or render, or one photograph a level in one crop and light",
+    "marks": "section.mv[data-mv=dial][data-ar-track]; .mv-level with --mv-obj-ratio; figure.mv-level__room[role=img] holding .mv-level__obj (the cut-out with span.mv-level__light and span.mv-level__rim placed by --mv-rim-x, -y, -w, -h and --mv-desk-y, or img[data-mv-state] style=\"--i:<beat>\" a level); the readout [data-readout] with [data-mv-out=word] and [data-mv-out=level] (data-final); .mv-level__scale; each beat data-mv-level (a percent) and data-mv-word; the room's grounds --mv-on and --mv-off",
+    "readout": "the beat's word (Full, Half, Low) and the level in percent, moving with the scroll",
+    "numbers": "3 or 4 beats, a screen each; the object in 7 of the 12 columns; the room from its lit ground to its dark one in OKLCh"
+  },
+  {
+    "id": "converter", "file": "converter.html", "demo": "demo/converter.html", "carries": ["converter"],
+    "from": ["M06 Cowboy"],
+    "line": "the brief's figure restated in the reader's units: the count climbs to the figure while one block a big unit fills, and a slider for the reader's own rate recomputes the line",
+    "needs": "a figure with its unit in the brief (50,000 hours, 40,000 km, a 1 kg bag) and the reader's rate of using it (hours an evening, km a day, cups a day: the brief's or Assumed)",
+    "marks": "section.mv[data-mv=converter][data-mv-figure][data-mv-per][data-ar-track]; .mv-conv; the readout [data-readout] with [data-mv-out=count] and [data-mv-out=years] (data-final) and the unit [data-mv-out=unit] (data-one, data-many); .mv-conv__scale; label.mv-conv__set with input[type=range][data-mv-rate] and [data-mv-out=rate]; each beat data-mv-p (0 then 1); one picture a beat at most (data-mv-pic, data-mv-shows)",
+    "readout": "the figure counted up in its unit, the big units beside it, the reader's rate",
+    "numbers": "3 beats, a screen each: the figure, the figure in the reader's units, the slider; at most 60 blocks, 20 a row"
+  },
+  {
+    "id": "race", "file": "race.html", "demo": "demo/race.html", "carries": ["race"],
+    "from": ["P04 Boom"],
+    "line": "two lanes on one clock, side by side: the scroll runs the clock, each bar fills to its own length while its clock reads the time, the first lane in lights and the difference is the label",
+    "needs": "a time or a distance compared in the brief (an hour south of the city, four minutes against forty) and the other lane's figure (the brief's or Assumed)",
+    "marks": "section.mv[data-mv=race][data-ar-track]; .mv-race; .mv-race__lanes[data-readout] with two .mv-race__lane[data-mv-lane][data-mv-from][data-mv-mins], each with .mv-race__name, [data-mv-out=clock] and .mv-race__track; .mv-race__diff with [data-mv-out=diff]; each beat data-mv-t (minutes gone); one picture a beat at most (data-mv-pic, data-mv-shows)",
+    "readout": "each lane's clock (9:00 to 10:05) and the difference (3 h 05) once the first lane is in",
+    "numbers": "3 beats, a screen each: the start, the first lane in, the second in; the longest lane the whole width"
+  },
+  {
+    "id": "years", "file": "years.html", "demo": "demo/years.html", "carries": ["years"],
+    "from": ["P04 Boom"],
+    "line": "a scrubbed axis of years: the dated marks land as the scroll reaches their year, the step line and its area grow, the year and the count climb",
+    "needs": "a dated count in the brief (eleven wins since 2011, open every winter since 1974) and the marks' years (the brief's or Assumed), three to twenty",
+    "marks": "section.mv[data-mv=years][data-ar-track]; .mv-years[data-mv-from][data-mv-to]; the readout [data-readout] with [data-mv-out=year] and [data-mv-out=count] (data-final) and the count's unit [data-mv-out=unit] (data-one, data-many); .mv-years__chart with svg.mv-years__plot (paths .mv-years__area, .mv-years__line), ol.mv-years__marks of li[data-mv-year] with their words in a span, .mv-years__axis; each beat data-mv-y (the year reached); one picture a beat at most",
+    "readout": "the year the axis has reached and the count of marks so far",
+    "numbers": "3 or 4 beats, a screen each: the first year, one between, the last; the chart 96 to 170px tall under the picture"
+  },
+  {
+    "id": "before-after", "file": "before-after.html", "demo": "demo/before-after.html", "carries": ["before-after", "sketch-to-building"],
+    "from": ["M03 Terminal", "M14 Otto"],
+    "line": "one frame in the grid holds the old state and the new in the same framing; the scroll wipes the new over the old in place, the edge a line, each side's label at its corner",
+    "needs": "a conversion in the brief (former brewery turned music school) or a building from its first sketch, and two pictures of one framing: the before and the after, or the drawing and the photograph",
+    "marks": "section.mv[data-mv=before-after or sketch-to-building][data-ar-track]; .mv-ba; figure.mv-ba__frame (--mv-ratio) with img.mv-ba__old (a drawing data-source=drawn), img.mv-ba__new, .mv-ba__edge and figcaption.mv-ba__labels[data-readout] (.mv-ba__was, .mv-ba__now); each beat data-mv-p (how far the new has wiped, 0 to 1)",
+    "readout": "the two states' labels with their years, each at its side while its picture holds it",
+    "numbers": "3 or 4 beats, a screen each; the frame in 7 of the 12 columns at its pictures' ratio, never to the screen's edge"
+  },
+  {
+    "id": "trail", "file": "trail.html", "demo": "demo/trail.html", "carries": ["trail"],
+    "from": ["M01 Family", "P09"],
+    "line": "one view of the suspects held while each beat lights one with its number and clears it; the last stays lit as the cause, the culprit line under it, a band behind the rows marking the lit one's time",
+    "needs": "a cause the product finds in the brief (where a slow request spends its time, which line of the bill went up) and its suspects with a number each, in the product's own rows",
+    "marks": "section.mv[data-mv=trail][data-ar-track] (--mv-step .85 screen); .mv-trail; .mv-trail__win[data-ui] with .mv-trail__top, .mv-trail__axis, .mv-trail__body (span.mv-trail__band style=\"--at; --len\", the cause's, and ol.mv-trail__rows of .mv-trail__row: [data-mv-suspect], data-mv-name and data-mv-number on a suspect's first row, its bar i style=\"--at; --len\"), p.mv-trail__cause; the readout [data-readout] with [data-mv-out=name] and [data-mv-out=number] (data-final); each beat data-mv-suspect, the last naming the cause again",
+    "readout": "the lit suspect's name and number (610 ms, 23 queries, 1.92 s), the cause's share under the rows at the end",
+    "numbers": "3 to 5 beats of 0.85 screen; 5 to 9 rows; the last beat's h3 is the culprit line"
+  },
+  {
+    "id": "route-inset", "file": "route-inset.html", "demo": "demo/route-inset.html", "carries": ["route"],
+    "from": ["P04 Boom", "M13 ERA"],
+    "line": "a small map inset beside the photographs: the line draws itself from stop to stop with the scroll, its head riding it, a stop lit once it is reached; the photograph is the stop's",
+    "needs": "a path in the brief (three to five stops in order, a distance or a day each) and a photograph a stop",
+    "marks": "section.mv[data-mv=route][data-ar-track] (--mv-step .85 screen); .mv-route; .mv__pic with img[data-mv-pic] a stop; .mv-route__foot with figure.mv-route__map (svg 320 x 240: path.mv-route__way, path.mv-route__line[data-mv-route][pathLength=1], g.mv-route__stop[data-mv-stop][data-mv-name] each with circle and text, circle.mv-route__head[data-mv-head], the scale) and the readout [data-readout] with [data-mv-out=km] (data-final) and [data-mv-out=stop]; each beat data-mv-stop, data-mv-km, data-mv-shows",
+    "readout": "the distance walked and the stop reached",
+    "numbers": "3 to 5 beats of 0.85 screen; the map at most 360px wide (30% of the screen's height held), never the page's ground"
+  }
+]

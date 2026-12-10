@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-type="product" data-radius="sharp" data-buttons="solid" data-curve="out" data-heading-reveal="fade" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brask: a dimmable desk lamp of oak and steel from Aarhus · move demo</title>
+<meta name="description" content="Demo of the level-stage move piece: the Brask lamp held while the scroll dims it from full to low, its room and the readout following.">
+<script>(d=>{d.classList.add('m-enter');const done=()=>d.classList.add('m-enter-done'),t=setTimeout(done,1200);addEventListener('DOMContentLoaded',()=>{clearTimeout(t);setTimeout(done,100)},{once:true})})(document.documentElement)</script>
+<meta name="site-kind" content="other"><meta name="page-type" content="product">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../system.css">
+<link rel="stylesheet" href="../../motion/motion.css">
+<link rel="stylesheet" href="../../layout/layout.css">
+<link rel="stylesheet" href="../../layout/heroes-b.css">
+<link rel="stylesheet" href="../../architecture/architecture.css">
+<link rel="stylesheet" href="../moves.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --p-bg: #f3f1ec; --p-surface: #e7e3db; --p-ink: #1d1b19; --p-muted: #5a554f; --p-accent: #c2541c; --p-accent-ink: #ffffff; --p-action: #1d1b19; --p-action-ink: #f3f1ec;
+          --p-inv-bg: #1d1b19; --p-inv-surface: #2a2724; --p-inv-ink: #f3f1ec; --p-inv-muted: #b8b2a9; --p-inv-accent: #f3f1ec; --p-inv-accent-ink: #1d1b19; --p-inv-action: #f3f1ec; --p-inv-action-ink: #1d1b19;
+          --font-display: "Instrument Sans", system-ui, sans-serif; --font-text: "Instrument Sans", system-ui, sans-serif; --display-weight: 400; --display-tracking: -0.02em; }
+  /* the hero's line stays clear of the lamp's arm */
+  :root:root .hero--object-flank .hb-flank__name .hero__lead { max-width: 17ch; }
+  /* the lamp's room: lit, a warm paper; dark, a brown near black */
+  .mv-level { --mv-on: #f0e6d3; --mv-off: #2a1d14; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Brask</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#light">The light</a></div>
+      <div class="nav__item"><a class="nav__link" href="#made">The lamp</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#order">Order the lamp</a></div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--object-flank" data-enter="fade" data-hero-scale="quiet" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hb-flank">
+        <div class="hb-flank__obj" data-enter-media>
+          <img src="../../layout/img/render-desk-lamp-orange.webp" srcset="../../layout/img/render-desk-lamp-orange-733.webp 733w, ../../layout/img/render-desk-lamp-orange.webp 1466w" sizes="(max-width: 639px) 100vw, 62vw" width="1466" height="1259" alt="The Brask desk lamp in ember orange, on its oak base" fetchpriority="high" decoding="async" data-subject="desk lamp">
+        </div>
+        <div class="hb-flank__name" data-enter-copy>
+          <h1 id="hero-h">Brask <span class="muted">desk lamp</span></h1>
+          <p class="hero__lead">Oak and steel from Aarhus, dimmable to a reading glow.</p>
+        </div>
+        <div class="hb-flank__buy">
+          <div class="hb-flank__price">€290<small>Ships in five days</small></div>
+          <a class="btn btn--primary" href="#order">Order the lamp</a>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="mv" id="light" data-own="level-stage" data-mv="dial" data-ar-track aria-labelledby="light-h">
+    <div class="mv__stage">
+      <div class="wrap mv__grid">
+        <div class="mv__head">
+          <h2 id="light-h">One lamp, three evenings</h2>
+        </div>
+        <div class="mv__view mv-level" style="--mv-obj-ratio: 1.164">
+          <figure class="mv-level__room" role="img" aria-label="The Brask lamp in its room, the light at the level the readout names">
+            <div class="mv-level__obj">
+              <img src="../../layout/img/render-desk-lamp-orange.webp" srcset="../../layout/img/render-desk-lamp-orange-733.webp 733w, ../../layout/img/render-desk-lamp-orange.webp 1466w" sizes="(max-width: 767px) 90vw, 46vw" width="1466" height="1259" alt="The Brask lamp in ember orange on its oak base" loading="lazy">
+              <span class="mv-level__light" aria-hidden="true"></span><span class="mv-level__rim" aria-hidden="true"></span>
+            </div>
+          </figure>
+          <p class="mv__read mv-level__read" data-readout><b class="mv__big" data-mv-out="word">Low</b><span class="mv__big"><span data-mv-out="level" data-final="15">15</span><span class="mv__unit"> %</span></span></p>
+          <div class="mv-level__scale" aria-hidden="true">
+            <span style="--at: .15">Low</span><span style="--at: .5">Half</span><span style="--at: 1">Full</span><i class="mv-level__knob"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mv__beats">
+      <article class="mv__beat" data-ar-step="0" data-mv-level="100" data-mv-word="Full"><div class="mv__card"><h3>Full, for the drawing board</h3><p>800 lumens: a plan read to the last line.</p></div></article>
+      <article class="mv__beat" data-ar-step="1" data-mv-level="50" data-mv-word="Half"><div class="mv__card"><h3>Half, for the call</h3><p>Your face lit, the screen not washed out.</p></div></article>
+      <article class="mv__beat" data-ar-step="2" data-mv-level="15" data-mv-word="Low"><div class="mv__card"><h3>Low, for the last page</h3><p>Light on the book and nothing more.</p></div></article>
+    </div>
+  </section>
+
+  <section class="section" id="made" aria-labelledby="made-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head"><h2 id="made-h" data-reveal="heading">Made by four in Aarhus</h2></div>
+        <ul class="rows" data-reveal="stagger">
+          <li><span class="rows__name">Height<small>The arm at full reach</small></span><span class="rows__value">48 cm</span></li>
+          <li><span class="rows__name">Light<small>Warm white at every level</small></span><span class="rows__value">800 lm</span></li>
+          <li><span class="rows__name">Dimmer<small>A ring in the base, stepless</small></span><span class="rows__value">10 to 100%</span></li>
+          <li><span class="rows__name">Base<small>Oiled oak</small></span><span class="rows__value">1.9 kg</span></li>
+        </ul>
+      </div>
+      <figure class="pl-photo span-6 start-7" data-reveal="up"><img src="../../photos/img/m61681452-1200.webp" alt="A hand plane resting on an oak board among curled shavings" loading="lazy" width="1200" height="800"></figure>
+    </div>
+  </section>
+
+  <section class="section closing" data-family="closing-action" id="order" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="closing__cta close--type">
+        <div class="section-head"><h2 id="close-h">Light down to the last page</h2><p>€290, sent from Aarhus in five working days.</p></div>
+        <a class="btn btn--primary btn--xl" href="mailto:order@brask.example">Order the lamp</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+  <div class="closing__links">
+    <div class="grid">
+      <div class="span-6 stack-5"><a class="nav__logo" href="#top">Brask</a></div>
+      <div class="span-3 start-7 footer__col"><h4>The lamp</h4><ul><li><a href="#light">The light</a></li><li><a href="#made">How it is made</a></li></ul></div>
+      <div class="span-3 footer__col"><h4>Workshop</h4><ul><li>Aarhus, Denmark</li><li><a href="mailto:hello@brask.example">Write to us</a></li></ul></div>
+    </div>
+    <div class="footer__legal"><span>&copy; 2026 Brask · demo of the move piece level-stage</span><details class="credits"><summary>Photograph by fireskystudios.com (CC0)</summary><p>The hand plane by fireskystudios.com, via Wikimedia Commons. The lamp is the kit's render.</p></details></div>
+  </div>
+</div></footer>
+<script type="module" src="../../system.js"></script>
+<script type="module" src="../../motion/motion.js"></script>
+<script type="module" src="../../layout/layout.js"></script>
+<script defer src="../../architecture/architecture.js"></script>
+<script defer src="../moves.js"></script>
+</body>
+</html>

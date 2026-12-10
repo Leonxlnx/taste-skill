@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- move piece: level-stage, carries the move dial (references/architecture.md, The move pieces; assets/moves/index.json).
+     For a level the product sets ("dimmable", "three speeds", "from a whisper to full"): one object held at about half the
+     width while the scroll sets the level; its light (inside the shade, the beam, the pool on the desk) follows the level
+     between the dealt states, the room more softly, and the readout names it (the beat's word and a percent). P04 Boom: the shock cone folds
+     as Mach passes 1, the gauge beside it.
+     Lay it on its row as one section; every [bracket] is replaced before the page ships. Without script, under 768px
+     and with reduced motion it is the heading, the object on the last level and the beats in order. Demo with real
+     content: demo/level-stage.html. -->
+<html lang="[en]" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<!-- the block start.mjs css prints (fonts, system.css, layout.css, the hero's stylesheet), then: -->
+<link rel="stylesheet" href="../architecture/architecture.css">
+<link rel="stylesheet" href="moves.css">
+</head>
+<body>
+<header class="nav">[the dealt nav]</header>
+<main id="top">
+  <section class="hero hero--[dealt id]" [the template's attributes]>[the dealt hero]</section>
+
+  <!-- THE LEVEL STAGE: three or four beats, a screen of scroll each. Each beat names its level (data-mv-level, a
+       percent, from the brief or marked Assumed in copy.md) and its word (data-mv-word), one direction: the brightest
+       first and the quietest last, or the other way round. The level changes the light itself: the inside of the shade,
+       the beam and the pool on the desk (the lamp's own white, added to what lies under it) grow and fade with it; the
+       room's ground follows more softly. The object: the product's own cut-out photograph or render (--mv-obj-ratio its
+       width / height) with its light laid on it (--mv-rim-x, -y, -w, -h the opening of the shade, --mv-desk-y where the
+       light lands, in percent of the object's box), or one photograph a level (img data-mv-state style="--i:<beat>"
+       each, one frame and crop; then no light is laid on). The room is one picture (role="img", its label names the
+       object and the level); its grounds --mv-on (lit) and --mv-off (dark) on .mv-level, one hue. The scale marks each
+       beat's level (style="--at: <level / 100>"). The markup carries the last beat's readout (data-final). -->
+  <section class="mv" id="[level]" data-own="level-stage" data-mv="dial" data-ar-track aria-labelledby="[level]-h">
+    <div class="mv__stage">
+      <div class="wrap mv__grid">
+        <div class="mv__head">
+          <h2 id="[level]-h">[The level, in a few words]</h2>
+          <p>[One line: what sets it, plainly.]</p>
+        </div>
+        <div class="mv__view mv-level" style="--mv-obj-ratio: [width / height]">
+          <figure class="mv-level__room" role="img" aria-label="[The object in its room, at the level the readout names]">
+            <div class="mv-level__obj">
+              <img src="[the product, cut out]" width="[w]" height="[h]" alt="[The object]" loading="lazy">
+              <span class="mv-level__light" aria-hidden="true"></span><span class="mv-level__rim" aria-hidden="true"></span>
+            </div>
+          </figure>
+          <p class="mv__read mv-level__read" data-readout><b class="mv__big" data-mv-out="word">[Low]</b><span class="mv__big"><span data-mv-out="level" data-final="[15]">[15]</span><span class="mv__unit"> %</span></span></p>
+          <div class="mv-level__scale" aria-hidden="true">
+            <span style="--at: [0.15]">[Low]</span><span style="--at: [0.5]">[Half]</span><span style="--at: [1]">[Full]</span><i class="mv-level__knob"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mv__beats">
+      <article class="mv__beat" data-ar-step="0" data-mv-level="[100]" data-mv-word="[Full]"><div class="mv__card"><h3>[Full, for what it is for]</h3><p>[One line with the fact at that level.]</p></div></article>
+      <article class="mv__beat" data-ar-step="1" data-mv-level="[50]" data-mv-word="[Half]"><div class="mv__card"><h3>[Half, for ...]</h3><p>[...]</p></div></article>
+      <article class="mv__beat" data-ar-step="2" data-mv-level="[15]" data-mv-word="[Low]"><div class="mv__card"><h3>[Low, for ...]</h3><p>[...]</p></div></article>
+    </div>
+  </section>
+
+  <!-- the dealt sections follow, plain: the level stage is the page's one held stage -->
+</main>
+<footer>[the dealt footer]</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="../architecture/architecture.js"></script>
+<script defer src="moves.js"></script>
+</body>
+</html>

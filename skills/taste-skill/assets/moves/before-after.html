@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- move piece: before-after, carries the moves before-after and sketch-to-building (references/architecture.md, The move
+     pieces; assets/moves/index.json). For a conversion in the brief ("a former brewery turned music school") or a
+     building from its first sketch: one frame in the grid (never to the screen's edge) holds the old state and the new
+     in the same framing; the scroll wipes the new over the old in place, the edge a line, each side's label at its
+     corner, the beat lines beside. M03 Terminal: the yard to its digital twin; M14 Otto: the outline to the render.
+     Lay it on its row as one section; every [bracket] is replaced before the page ships. Without script, under 768px
+     and with reduced motion the two pictures stand one above the other, each with its label, the beats in order. Demo
+     with real content: demo/before-after.html. -->
+<html lang="[en]" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<!-- the block start.mjs css prints (fonts, system.css, layout.css, the hero's stylesheet), then: -->
+<link rel="stylesheet" href="../architecture/architecture.css">
+<link rel="stylesheet" href="moves.css">
+</head>
+<body>
+<header class="nav">[the dealt nav]</header>
+<main id="top">
+  <section class="hero hero--[dealt id]" [the template's attributes]>[the dealt hero]</section>
+
+  <!-- THE WIPE: three or four beats, a screen of scroll each; each names how far the new has wiped over the old
+       (data-mv-p: 0 the old whole, 1 the new whole; the beats between at the part they speak of). The two pictures: the
+       same framing, registered (the client's before and after from one camera place, or the first drawing and the
+       photograph of what was built; a drawing takes data-source="drawn"), --mv-ratio their width / height. The labels
+       name each state with its year. sketch-to-building: data-mv="sketch-to-building" and the drawing first. -->
+  <section class="mv" id="[change]" data-own="before-after" data-mv="before-after" data-ar-track aria-labelledby="[change]-h">
+    <div class="mv__stage">
+      <div class="wrap mv__grid">
+        <div class="mv__head"><h2 id="[change]-h">[What it was, what it is]</h2></div>
+        <div class="mv__view mv-ba">
+          <figure class="mv-ba__frame" style="--mv-ratio: [3 / 2]">
+            <img class="mv-ba__old" src="[the old state]" alt="[...]" width="[w]" height="[h]" loading="lazy">
+            <img class="mv-ba__new" src="[the new state, the same framing]" alt="[...]" width="[w]" height="[h]" loading="lazy">
+            <span class="mv-ba__edge" aria-hidden="true"></span>
+            <figcaption class="mv-ba__labels" data-readout><span class="mv-ba__was">[A brewhouse, 1891]</span><span class="mv-ba__now">[A music school, 2024]</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+    <div class="mv__beats">
+      <article class="mv__beat" data-ar-step="0" data-mv-p="0"><div class="mv__card"><h3>[What it was]</h3><p>[...]</p></div></article>
+      <article class="mv__beat" data-ar-step="1" data-mv-p="[0.5]"><div class="mv__card"><h3>[What was kept]</h3><p>[...]</p></div></article>
+      <article class="mv__beat" data-ar-step="2" data-mv-p="1"><div class="mv__card"><h3>[What it is now]</h3><p>[...]</p></div></article>
+    </div>
+  </section>
+
+  <!-- the dealt sections follow, plain: the wipe is the page's one held stage -->
+</main>
+<footer>[the dealt footer]</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="../architecture/architecture.js"></script>
+<script defer src="moves.js"></script>
+</body>
+</html>

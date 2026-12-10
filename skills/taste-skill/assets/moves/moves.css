@@ -1,0 +1,279 @@
+/* taste-skill moves.css - the pieces that carry a page's move (assets/moves, references/architecture.md "The move pieces").
+
+   A move walks one axis taken from the brief with its readout on screen: a level the product sets (dial), a figure in the
+   reader's own units (converter), two clocks side by side (race), the years of a dated count (years), the old state wiped
+   to the new in one frame (before-after, sketch-to-building), suspects cleared one by one to the cause (trail), a line
+   over a small map beside the photographs (route). Each piece is a held stage of the architecture kit: a [data-ar-track]
+   section whose beats are its [data-ar-step]s, so it rides architecture.js (one read of the scroll a frame, the smooth
+   wheel, reduced motion) and needs architecture.css loaded before this file. moves.js writes the readout and the numbers
+   (--mv-x, --mv-p, --mv-v on .mv__stage); it never listens to the scroll.
+
+   The stack first: without .ar-on (under 768px, reduced motion, before or without script) a piece is its heading, its
+   view on the end state (the last beat's value, picture and readout) and its beats in order, every word in the flow.
+   With .ar-on the stage holds one screen while the beats pass: the heading stays at the top of the words' column, the
+   beat the screen is at stands a little under it (one beat's words at a time, crossing in 300ms), the view (the object,
+   the frame, the instrument and its readout) holds 7 of the 12 columns beside them, never out to the screen's edge. */
+
+.mv { --mv-w: min(100% - 2 * var(--gut), var(--container)); --mv-col: calc((var(--mv-w) - 11 * var(--gutter)) / 12);
+  --mv-line: color-mix(in oklab, var(--ink) 16%, transparent); --mv-faint: color-mix(in oklab, var(--ink) 7%, transparent);
+  --mv-big: clamp(40px, 4.2vw, 64px); --mv-card-top: calc(var(--ar-top) + (var(--ar-vh) - var(--ar-top)) * .42);
+  padding-block: var(--section-band, var(--s-9)); }
+.mv__grid { display: grid; gap: var(--s-6); }
+.mv__head { display: grid; gap: var(--s-4); align-content: start; }
+.mv__head h2 { max-width: 15ch; }
+.mv__head p { max-width: 38ch; color: var(--muted); }
+.mv__view { position: relative; display: grid; gap: var(--s-4); align-content: start; min-width: 0; }
+.mv__beats { width: var(--mv-w); margin: var(--s-7) auto 0; display: grid; gap: var(--s-6); }
+.mv__card { display: grid; gap: var(--s-3); align-content: start; }
+.mv__card h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: var(--ar-beat); line-height: 1.12; max-width: 18ch; }
+.mv__card p { max-width: 40ch; }
+
+/* the readout: the number or word the axis is at, in the display face, tabular, beside its unit in the muted ink */
+.mv__read { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2) var(--s-5); margin: 0; font-variant-numeric: tabular-nums; }
+.mv__big { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--mv-big); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mv__unit { color: var(--muted); font-size: var(--t-lead); white-space: nowrap; }
+.mv__label { color: var(--muted); font-size: var(--t-body); }
+
+/* the held picture: one frame, the beat's picture crossing in (500ms); a piece without one leaves it out */
+.mv__pic { position: relative; margin: 0; overflow: clip; aspect-ratio: var(--mv-ratio, 4 / 3); border-radius: var(--r-photo, var(--picture-radius, 0px)); background: var(--surface); }
+.mv__pic > [data-mv-pic] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-fit: cover; opacity: 0; transition: opacity 500ms var(--ar-ease); }
+.mv__pic > [data-mv-pic] > img { width: 100%; height: 100%; object-fit: cover; }
+.mv__pic > [data-mv-pic].is-on { opacity: 1; }
+/* in the stack the end picture alone, the others out of the flow (no picture waits hidden on a phone or without script) */
+html:not(.ar-on) .mv__pic > [data-mv-pic]:not(.is-on) { display: none; }
+
+@media (min-width: 768px) {
+  /* the wide stack (reduced motion): the heading beside the view on its end state, the beats in a row under them */
+  .mv__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .mv__head { grid-column: 1 / 6; }
+  .mv__view { grid-column: 6 / -1; }
+  .mv__beats { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); column-gap: var(--gutter); }
+}
+
+/* ---- the held stage ---- */
+.ar-on .mv { padding-block: 0; position: relative; display: block; }
+.ar-on .mv__stage { position: sticky; top: 0; height: var(--ar-vh); overflow: clip; padding-top: var(--ar-top); box-sizing: border-box; }
+.ar-on .mv__grid { height: 100%; grid-template-rows: auto minmax(0, 1fr); align-items: stretch; padding-block: var(--s-6) var(--s-7); box-sizing: border-box; }
+.ar-on .mv__head { grid-column: 1 / 5; grid-row: 1; }
+.ar-on .mv__view { grid-column: 6 / -1; grid-row: 1 / -1; height: 100%; grid-template-rows: minmax(0, 1fr); align-content: stretch; }
+.ar-on .mv__pic { aspect-ratio: auto; min-height: 0; }
+/* the view on the left, the words on the right */
+.ar-on .mv[data-side="left"] .mv__head { grid-column: 9 / -1; }
+.ar-on .mv[data-side="left"] .mv__view { grid-column: 1 / 8; }
+/* the beats scroll over the held stage: empty but for their words, each a screen (or --mv-step) of scroll; a beat's
+   words stand at --mv-card-top in its own box and stick there while it passes, so they arrive where they will rest */
+.ar-on .mv__beats { position: relative; z-index: 1; width: auto; margin: calc(-1 * var(--ar-vh)) 0 0; display: block; pointer-events: none; }
+/* (the first and the last beat are a whole screen, so the stage is held from the first beat's rest to the last's; a beat
+   between them shorter than a screen, --mv-step, starts its words higher by half the difference, so at rest, its middle
+   at the screen's middle, they stand where every beat's stand) */
+.ar-on .mv__beat { min-height: var(--mv-step, var(--ar-vh)); padding-top: calc(var(--mv-card-top) - (var(--ar-vh) - var(--mv-step, var(--ar-vh))) / 2); box-sizing: border-box; }
+.ar-on .mv__beat:is(:first-child, :last-child) { min-height: var(--ar-vh); padding-top: var(--mv-card-top); }
+.ar-on .mv__card { position: sticky; top: var(--mv-card-top); width: calc(4 * var(--mv-col) + 3 * var(--gutter)); margin-left: calc((100% - var(--mv-w)) / 2); pointer-events: auto; transition: opacity 300ms var(--ar-ease); }
+.ar-on .mv[data-side="left"] .mv__card { margin-left: calc((100% - var(--mv-w)) / 2 + 8 * (var(--mv-col) + var(--gutter))); }
+.ar-on .mv__card p { font-size: var(--t-lead); line-height: 1.5; }
+/* the last beat is a whole screen and its words do not stick: the stage holds until they reach their place, then both
+   leave together (a sticky last line would hang on over the next section) */
+.ar-on .mv__beat:last-child .mv__card { position: relative; top: auto; }
+/* one beat at a time (references/architecture.md): the others wait at opacity 0 in the flow, where find and the keys reach them */
+.ar-on .mv__beat:not(.is-on, :focus-within) .mv__card { opacity: 0; }
+
+/* =====================================================================================================
+   1  level-stage (dial): one object held at about half the width; the scroll sets the level the product sets, and its
+      light follows it between the dealt states: the light inside the shade, the beam and the pool it throws on the
+      desk grow and fade with the level, the room around it a little with them; the readout names the level in the
+      beat's word and in percent. --mv-v is the level, 0 to 1.
+   ===================================================================================================== */
+.mv-level { --mv-on: color-mix(in oklab, var(--bg) 70%, #f3e6cf); --mv-off: #2a1d14; --mv-lit: rgb(255 248 236); }
+/* the room: an evening room whose ground moves softly with the level, from a lamp-lit taupe (--mv-on mixed into
+   --mv-off, at most 55%) to the dark one; mixed in OKLCh so a warm pair passes a taupe, never a grey (one hue) */
+.mv-level__room { --mv-room: color-mix(in oklch, var(--mv-on) calc(var(--mv-v, 1) * 55%), var(--mv-off));
+  position: relative; margin: 0; overflow: clip; aspect-ratio: 5 / 4; container-type: size; display: grid; place-items: center; border-radius: var(--r-photo, var(--picture-radius, 0px));
+  background: var(--mv-room); }
+/* the object in its own box at its picture's ratio (--mv-obj-ratio, width / height) */
+.mv-level__obj { position: relative; width: min(84%, 84cqh * var(--mv-obj-ratio, 1)); aspect-ratio: var(--mv-obj-ratio, 1); }
+.mv-level__obj > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* a cut-out object is lit by its own lamp and the room: darker as both go down, never black (a level's own
+   photograph, [data-mv-state], keeps its pixels) */
+.mv-level__obj > img:not([data-mv-state]) { filter: brightness(calc(.7 + var(--mv-v, 1) * .3)); }
+/* the level's own photographs (the client's lamp lit at full, half and low, one frame): each crosses with its
+   neighbours by the beat, style="--i:<beat>"; with them the drawn light below is left out */
+.mv-level__obj > img[data-mv-state] { opacity: clamp(0, 1 - max(var(--mv-x, 0) - var(--i, 0), var(--i, 0) - var(--mv-x, 0)), 1); }
+/* the light, laid on a cut-out where its picture says (in percent of the object's box): --mv-rim-x, -y, -w the
+   opening of the shade, --mv-desk-y where its light lands. The beam and the pool are the lamp's own warm white, added
+   to what lies under them (screen), as bright and as wide as the level; the inside of the shade dims with it (a
+   multiply), so at low it is a small warm light, not a white disc. No coloured glow: the light is white, the room
+   gives it its colour */
+.mv-level__light { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; filter: blur(10px);   /* soft edges: light, never a drawn cone */
+  --x: var(--mv-rim-x, 81%); --y: var(--mv-rim-y, 44.6%); --w: var(--mv-rim-w, 30.6%); --d: var(--mv-desk-y, 88%); }
+.mv-level__light::before { content: ""; position: absolute; left: calc(var(--x) - var(--w) * (.62 + var(--mv-v, 1) * .5)); width: calc(var(--w) * (1.24 + var(--mv-v, 1))); top: var(--y); height: calc(var(--d) - var(--y));
+  clip-path: polygon(calc(50% - 50% / (1.24 + var(--mv-v, 1))) 0, calc(50% + 50% / (1.24 + var(--mv-v, 1))) 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom, rgb(from var(--mv-lit) r g b / calc(var(--mv-v, 1) * .42)), rgb(from var(--mv-lit) r g b / calc(var(--mv-v, 1) * .1))); }
+.mv-level__light::after { content: ""; position: absolute; left: var(--x); top: var(--d); width: calc(var(--w) * (1.1 + var(--mv-v, 1) * 1.4)); aspect-ratio: 4 / 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(from var(--mv-lit) r g b / calc(.12 + var(--mv-v, 1) * .7)), rgb(from var(--mv-lit) r g b / 0)); }
+.mv-level__rim { position: absolute; left: var(--mv-rim-x, 81%); top: var(--mv-rim-y, 44.6%); width: var(--mv-rim-w, 30.6%); height: var(--mv-rim-h, 6.8%); translate: -50% -50%; border-radius: 50%;
+  background: #6b4a2c; mix-blend-mode: multiply; opacity: calc((1 - var(--mv-v, 1)) * .9); pointer-events: none; }
+.mv-level__obj:has(> img[data-mv-state]) > :is(.mv-level__light, .mv-level__rim) { display: none; }
+/* the readout: the level's word, its percent, and the dimmer's scale with the beats' levels marked */
+.mv-level__read .mv__big:first-child { min-width: 4ch; }
+.mv-level__scale { position: relative; height: 32px; margin: 0 0 var(--s-4); }
+.mv-level__scale::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--mv-line); }
+.mv-level__scale::after { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: calc(var(--mv-v, 1) * 100%); background: var(--ink); }
+/* a level's word under its place on the scale (style="--at: <level 0 to 1>"), drawn in from the ends so it never runs off */
+.mv-level__scale > span { position: absolute; top: 12px; left: calc(var(--at) * 100%); translate: calc(var(--at) * -100%) 0; color: var(--muted); font-size: var(--t-body); white-space: nowrap; }
+.mv-level__knob { position: absolute; top: 1px; left: calc(var(--mv-v, 1) * 100%); width: 14px; height: 14px; translate: -50% -50%; border-radius: 50%; background: var(--ink); }
+.ar-on .mv-level { grid-template-rows: minmax(0, 1fr) auto auto; }
+.ar-on .mv-level__room { aspect-ratio: auto; min-height: 0; }
+
+/* =====================================================================================================
+   2  converter (converter): the brief's figure restated in the reader's units: the count climbs to the figure as the
+      scroll walks the axis while one block a big unit (a year of evenings, of rides) fills; a slider takes the
+      reader's own rate (data-mv-rate) and the line and the blocks follow it. --mv-v is the share of the figure.
+   ===================================================================================================== */
+.mv-conv__scale { display: grid; grid-template-columns: repeat(var(--n, 12), minmax(0, 1fr)); gap: 6px; margin: 0; }
+.mv-conv__scale > i { position: relative; display: block; height: 36px; background: var(--mv-faint); overflow: hidden; }
+.mv-conv__scale > i::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform-origin: 0 50%; scale: var(--f, 1) 1; }
+.mv-conv__line { font-size: var(--t-lead); max-width: 44ch; }
+.mv-conv__set { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-4); font-size: var(--t-body); }
+.mv-conv__set > span:first-child { color: var(--muted); }
+.mv-conv__set input { width: 100%; height: 44px; accent-color: var(--ink); margin: 0; }   /* a thumb's target on a phone */
+.mv-conv__set output { font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 9ch; text-align: right; }
+.ar-on .mv-conv { grid-template-rows: minmax(0, 1fr) auto auto auto; }
+
+/* =====================================================================================================
+   3  race (race): two lanes on one clock, side by side: each bar runs to its own length (the longest lane the whole
+      width) while its clock reads the time; the first lane in lights, and the difference stands as the label.
+   ===================================================================================================== */
+.mv-race__lanes { display: grid; gap: var(--s-5); margin: 0; }
+.mv-race__lane { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s-2) var(--s-4); }
+.mv-race__name { font-size: var(--t-body); color: var(--muted); }
+.mv-race__lane.is-done .mv-race__name { color: var(--ink); }
+.mv-race__clock { font-size: clamp(32px, 3vw, 48px); }
+.mv-race__track { grid-column: 1 / -1; position: relative; height: 14px; background: var(--mv-faint); }
+.mv-race__track > i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--len, 1) * var(--f, 1) * 100%); background: var(--mv-line); }
+.mv-race__lane.is-done .mv-race__track > i, .mv-race__lane:not(.is-done) .mv-race__track > i { background: var(--ink); }
+/* the lane's end: a mark where it arrives */
+.mv-race__track::after { content: ""; position: absolute; top: -6px; bottom: -6px; left: calc(var(--len, 1) * 100%); width: 2px; translate: -2px 0; background: var(--ink); }
+.mv-race__lane:not(.is-done) .mv-race__track > i { opacity: .55; }
+.mv-race__diff { font-size: var(--t-lead); opacity: 1; transition: opacity 300ms var(--ar-ease); }
+.mv-race__diff > :first-child { font-variant-numeric: tabular-nums; }
+.mv-ready .mv-race:not(.is-diff) .mv-race__diff { opacity: 0; }
+.ar-on .mv-race { grid-template-rows: minmax(0, 1fr) auto; }
+
+/* =====================================================================================================
+   4  years (years): a scrubbed axis of years; the dated marks land on it as the scroll reaches their year, the step
+      line and its area grow with them, and the readout climbs: the year and the count. moves.js builds the chart from
+      the marks; without script they read as a list. --mv-v is the share of the axis reached.
+   ===================================================================================================== */
+.mv-years__chart { position: relative; display: grid; gap: var(--s-3); }
+.mv-years__plot { display: none; }
+.mv-years__marks { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); }
+.mv-years__marks > li::before { content: attr(data-mv-year) "  "; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mv-years__axis { display: none; }
+/* the chart, once moves.js has placed the marks */
+.mv-ready .mv-years__plot { display: block; width: 100%; height: clamp(96px, 16vh, 170px); overflow: visible; clip-path: inset(-8px calc((1 - var(--mv-v, 1)) * 100%) -8px 0); }
+.mv-years__area { fill: var(--mv-faint); }
+.mv-years__line { fill: none; stroke: var(--ink); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.mv-ready .mv-years__marks { position: absolute; left: 0; right: 0; top: 0; height: clamp(96px, 16vh, 170px); display: block; pointer-events: none; }
+.mv-ready .mv-years__marks > li { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--h) * 100%); width: 10px; height: 10px; translate: -50% 50%; border-radius: 50%; background: var(--ink);
+  opacity: 0; scale: .4; transition: opacity 300ms var(--ar-ease), scale 300ms var(--ar-ease); }
+.mv-ready .mv-years__marks > li::before { content: none; }
+.mv-ready .mv-years__marks > li.is-in { opacity: 1; scale: 1; }
+.mv-ready .mv-years__axis { display: block; position: relative; height: 24px; border-top: 1px solid var(--mv-line); }
+.mv-years__axis > span { position: absolute; top: 6px; left: calc(var(--x) * 100%); translate: -50% 0; font-size: var(--t-body); color: var(--muted); font-variant-numeric: tabular-nums; }
+.mv-years__axis > span:first-child { translate: -12% 0; }
+.mv-years__axis > span:last-child { translate: -88% 0; }
+.mv-years__axis > .is-tick { top: -1px; width: 1px; height: 6px; background: var(--mv-line); translate: 0 0; }
+.ar-on .mv-years { grid-template-rows: minmax(0, 1fr) auto auto; }
+
+/* =====================================================================================================
+   5  before-after (before-after, sketch-to-building): the old picture and the new one in one frame in the grid (never
+      to the screen's edge); the scroll wipes the new over the old from the left, the edge a line, each side's label
+      at its corner while its picture holds it. In the stack the two pictures stand one above the other, each labelled.
+   ===================================================================================================== */
+.mv-ba__frame { position: relative; margin: 0; display: grid; gap: var(--s-3); grid-template-areas: "old" "was" "new" "now"; }
+.mv-ba__frame > img { grid-area: old; width: 100%; aspect-ratio: var(--mv-ratio, 3 / 2); height: auto; object-fit: cover; display: block; border-radius: var(--r-photo, var(--picture-radius, 0px)); }
+.mv-ba__frame > .mv-ba__new { grid-area: new; }
+.mv-ba__labels { display: contents; }
+.mv-ba__labels > span { font-size: var(--t-body); }
+.mv-ba__was { grid-area: was; } .mv-ba__now { grid-area: now; }
+.mv-ba__edge { display: none; }
+/* held, the frame takes the view's whole box (7 of the 12 columns, the stage's height under the bar): the two pictures
+   cropped alike from their middles, so the wipe changes most of the screen */
+.ar-on .mv-ba { grid-template-rows: minmax(0, 1fr); }
+.ar-on .mv-ba__frame { display: block; overflow: clip; width: 100%; height: 100%; border-radius: var(--r-photo, var(--picture-radius, 0px)); }
+.ar-on .mv-ba__frame > img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; border-radius: 0; }
+.ar-on .mv-ba__new { clip-path: inset(0 calc((1 - var(--mv-v, 1)) * 100%) 0 0); }
+.ar-on .mv-ba__edge { display: block; position: absolute; top: 0; bottom: 0; left: calc(var(--mv-v, 1) * 100%); width: 2px; translate: -1px 0; background: var(--bg); opacity: calc(min(var(--mv-v, 1), 1 - var(--mv-v, 1)) * 40); }
+.ar-on .mv-ba__labels > span { position: absolute; top: var(--s-4); padding: 6px 12px; background: var(--bg); color: var(--ink); border-radius: var(--r-sm); transition: opacity 300ms var(--ar-ease); }
+.ar-on .mv-ba__was { right: var(--s-4); opacity: clamp(0, (1 - var(--mv-v, 1)) * 6 - .4, 1); }
+.ar-on .mv-ba__now { left: var(--s-4); opacity: clamp(0, var(--mv-v, 1) * 6 - .4, 1); }
+
+/* =====================================================================================================
+   6  trail (trail): one view of the suspects held (a request's spans, a bill's lines, a route's legs): each beat lights
+      one with its number in the readout while the others step back; a suspect lit before is cleared (struck, muted);
+      the last beat's stays lit as the cause and the culprit line stands under it. A band behind the rows marks the
+      lit one's time on the axis. The view is built of the product's own rows in HTML, never a picture of them.
+   ===================================================================================================== */
+.mv-trail__win { position: relative; display: grid; gap: var(--s-3); padding: var(--s-5); background: var(--surface); border-radius: var(--r-lg); font-size: var(--t-body); }
+.mv-trail__top { display: flex; justify-content: space-between; gap: var(--s-4); font-variant-numeric: tabular-nums; }
+.mv-trail__top > :last-child { color: var(--muted); }
+/* the axis over the bars' column: the rows' padding, then 32% for the names, 11ch for the numbers */
+.mv-trail__axis { position: relative; height: 24px; margin-left: calc(var(--s-3) + (100% - 2 * var(--s-3)) * .32); margin-right: calc(var(--s-3) + 11ch); color: var(--muted); font-variant-numeric: tabular-nums; }
+.mv-trail__axis > span { position: absolute; left: calc(var(--at) * 100%); translate: calc(var(--at) * -100%) 0; white-space: nowrap; }
+.mv-trail__rows { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; position: relative; }
+.mv-trail__row { display: grid; grid-template-columns: 32% minmax(0, 1fr) 11ch; align-items: center; min-height: 44px; padding-inline: var(--s-3); border-radius: var(--r-sm);
+  transition: background-color 300ms var(--ar-ease), color 300ms var(--ar-ease); }
+.mv-trail__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: var(--s-3); }
+.mv-trail__span { position: relative; height: 16px; }
+.mv-trail__span > i { position: absolute; top: 0; bottom: 0; left: calc(var(--at) * 100%); width: max(3px, calc(var(--len) * 100%)); background: color-mix(in oklab, var(--ink) 40%, var(--surface)); border-radius: 2px; transition: background-color 300ms var(--ar-ease), opacity 300ms var(--ar-ease); }
+.mv-trail__ms { text-align: right; font-variant-numeric: tabular-nums; }
+.mv-trail__cause { display: none; }
+/* the beat's suspect lit: its rows turned over (the ink as their ground, the accent bar); the others step back to the
+   muted ink and faint bars, every word still at its contrast; a suspect lit before is struck through */
+.mv-ready .mv-trail:has(.is-lit, .is-cause) .mv-trail__row:not(.is-lit, .is-cause) { color: var(--muted); }
+.mv-ready .mv-trail:has(.is-lit, .is-cause) .mv-trail__row:not(.is-lit, .is-cause) .mv-trail__span > i { opacity: .35; }
+.mv-trail__row:is(.is-lit, .is-cause) { background: var(--ink); color: var(--bg); }
+.mv-trail__row:is(.is-lit, .is-cause) .mv-trail__span > i { background: var(--accent); }
+.mv-trail__row.is-cleared .mv-trail__name { text-decoration: line-through; text-decoration-thickness: 1px; }
+.mv-trail.is-found .mv-trail__cause { display: block; margin: var(--s-2) 0 0; padding-left: calc(var(--s-3) + (100% - 2 * var(--s-3)) * .32); font-size: var(--t-lead); }
+/* the band: the lit suspect's time on the axis, behind every row, the accent a fifth over the window's ground */
+.mv-trail__body { position: relative; }
+.mv-trail__body > .mv-trail__rows { z-index: 1; }
+.mv-trail__band { position: absolute; top: 0; bottom: 0; --w: calc(100% - 2 * var(--s-3));
+  left: calc(var(--s-3) + var(--w) * .32 + (var(--w) * .68 - 11ch) * var(--at, 0)); width: calc((var(--w) * .68 - 11ch) * var(--len, 0));
+  background: color-mix(in oklab, var(--accent) 20%, var(--surface)); border-radius: var(--r-sm); }
+.ar-on .mv-trail__band { transition: left 250ms var(--ar-ease), width 250ms var(--ar-ease); }
+/* held, the window takes the view's height and its rows share it, so a lit row is a band of the screen */
+.ar-on .mv-trail { grid-template-rows: minmax(0, 1fr) auto; }
+.ar-on .mv-trail__win { min-height: 0; grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.ar-on .mv-trail__body > .mv-trail__rows { height: 100%; grid-auto-rows: minmax(44px, 1fr); }
+/* a phone: the name over its bar and number */
+@media (max-width: 639px) {
+  .mv-trail__row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; padding-block: var(--s-2); }
+  .mv-trail__name { grid-column: 1 / -1; }
+  .mv-trail__axis { margin-left: var(--s-3); margin-right: calc(var(--s-3) + 9ch); }
+  .mv-trail.is-found .mv-trail__cause { padding-left: 0; }
+}
+
+/* =====================================================================================================
+   7  route (route): a small map inset beside the photographs, never the page's ground: the line draws itself from
+      stop to stop with the scroll (--mv-v), its head riding it; a stop lights once the line reaches it, the photograph
+      is the stop's, and the readout gives the distance and the stop.
+   ===================================================================================================== */
+.mv-route__foot { display: grid; gap: var(--s-5); align-items: end; }
+.mv-route__map { margin: 0; background: var(--surface); border-radius: var(--r-md); aspect-ratio: 4 / 3; max-width: 360px; overflow: hidden; }
+.mv-route__map svg { display: block; width: 100%; height: 100%; }
+.mv-route__way { fill: none; stroke: var(--mv-line); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; }
+.mv-route__line { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--mv-v, 1)); }
+.mv-route__stop circle { fill: var(--surface); stroke: var(--ink); stroke-width: 2; transition: fill 300ms var(--ar-ease); }
+.mv-route__stop text { fill: var(--muted); font-family: var(--font-text); font-size: 14px; transition: fill 300ms var(--ar-ease); }
+.mv-route__stop.is-on circle { fill: var(--ink); }
+.mv-route__stop.is-on text { fill: var(--ink); }
+.mv-route__head { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.mv-route__scale { stroke: var(--muted); stroke-width: 1.5; }
+.mv-route__scale-label { fill: var(--muted); font-family: var(--font-text); font-size: 12px; }
+/* the readout beside the map: the distance, the stop's name under it */
+.mv-route__foot > .mv__read { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: var(--s-2); }
+@media (min-width: 768px) { .mv-route__foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.ar-on .mv-route { grid-template-rows: minmax(0, 1fr) auto; }
+.ar-on .mv-route__map { max-width: none; height: min(30vh, 260px); aspect-ratio: 4 / 3; }
