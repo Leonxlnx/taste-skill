@@ -413,11 +413,20 @@ export function motionLib() {
   const dist = (a, b) => Math.max(...a.map((x, i) => Math.abs(x - b[i])));
   // the tracked parts: everything in the sections but the inside of an svg, four thousand at most
   const track = [];
-  for (const s of secs) for (const e of [s, ...s.querySelectorAll('*')]) {
-    if (e.closest('svg') && e.localName !== 'svg') continue;
-    if (/^(script|style|template|source|br|wbr|option|meta|link)$/.test(e.localName)) continue;
+  const add = (e, s) => {
+    if (e.closest('svg') && e.localName !== 'svg') return;
+    if (/^(script|style|template|source|br|wbr|option|meta|link)$/.test(e.localName)) return;
     track.push({ e, s });
-    if (track.length > 4000) break;
+  };
+  for (const s of secs) for (const e of [s, ...s.querySelectorAll('*')]) { add(e, s); if (track.length > 4000) break; }
+  // an architecture's track of sections (day-journey, backdrop-statements, chapter-half, snap-chapters: a <div
+  // data-ar-track> in <main>) holds its stage beside its sections, a child of the track that is no section: its parts are
+  // tracked with the track's first section, so the held stage is that section's move (clean-9d item 3; r25 Kalkhof: the
+  // held day went unseen, motion-missing FAILed "no scroll-driven moment", and the builder rebuilt it as one section)
+  for (const w of document.querySelectorAll('main > [data-ar-track]:not(section):not(article)')) {
+    const first = secs.find((s) => s.parentElement === w);
+    if (!first) continue;
+    for (const c of w.children) if (!secs.includes(c) && !c.matches('section, article, script, style, template')) for (const e of [c, ...c.querySelectorAll('*')]) { if (track.length > 4400) break; add(e, first); }
   }
   const S = { steps: [], loops: new WeakSet() };
   const loopsNow = () => { for (const a of document.getAnimations()) { const t = a.effect && a.effect.target; if (t instanceof Element && a.effect.getComputedTiming().iterations === Infinity) S.loops.add(t); } };

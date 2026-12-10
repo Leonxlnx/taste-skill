@@ -10,6 +10,10 @@
 //           is read with the hero added before its first row (#top, showing what that row shows), and the plan says so
 //           (plan.json heroRow, a hero row line in the short plan); r25 Osteria and Feld found the first line silently
 //           the hero (Osteria's first plan dealt #pasta the hero)
+//   item 3  the scroll-motion check sees every architecture's held stage as delivered: the stage of a track of sections
+//           (day-journey, backdrop-statements, chapter-half, snap-chapters: a <div> in the track beside its sections) is
+//           tracked with the track's first section, so motion-missing counts the held day as the scroll moment (r25
+//           Kalkhof FAILed "no scroll-driven moment" and rebuilt the day as one section); the hours as a plain stack still FAIL
 //   TASTE_SKILL_TMP=<dir> node tests/clean9-d.mjs [--only 1,2,3,4,5]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -20,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { createStaticServer, listenLocal } from '../skills/taste-skill/scripts/lib/serve.mjs';
 import { studyLib } from '../skills/taste-skill/scripts/study-checks.mjs';
+import { runCheck } from './run-check.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const skill = path.join(ROOT, 'skills', 'taste-skill');
@@ -139,6 +144,49 @@ try {
     const counted = plan('counted', rest, ['--sections', String(rest.length)]);
     assert(!counted.p.heroRow && counted.p.sections === rest.length, '--sections counting the rows keeps the first row the hero: ' + JSON.stringify(counted.p.heroRow));
     ok('item 2: the hero row is the family hero row; a plan without one is read with #top added before #room (plan.json heroRow, a hero row line in the short plan), one further down is read first, --sections N with N rows keeps the first');
+  }
+
+  // ---------------------------------------------------------------- item 3: the held stage of a track of sections
+  if (want(3)) {
+    // r25 Kalkhof's day, from the kit's day-journey skeleton: a still hero, the held day (its stage a <div> in the track
+    // beside the hour sections, as the skeleton builds it), then a plain section; no other move on the page
+    const { site } = await browser();
+    const pic = (id, i) => `<figure class="ar-plate" data-ar-state="${i}"><img src="assets/photos/img/${id}-1200.webp" alt="" width="1200" height="800" style="width:100%;height:100%;object-fit:cover"></figure>`;
+    const ids = ['m106905779', 'm108358720', 'm111881197'];
+    const hours = [['7:30', 'Breakfast from the farm', 'Eggs, bread and the farm\'s own butter until ten.'], ['12:00', 'The Jura at noon', 'Three marked walks start at the gate, the longest four hours.'], ['17:00', 'The sauna in the barn', 'The old barn holds a sauna for eight, warm from five.']];
+    const page = (track) => `<!doctype html><html lang="en" data-type="place" data-architecture="day-journey"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkhof: a farm guesthouse in the Swabian Jura</title><link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/layout/layout.css"><link rel="stylesheet" href="assets/architecture/architecture.css">
+<style>:root { --p-bg: #f6f1e8; --p-surface: #ece3d4; --p-ink: #2a2118; --p-muted: #5d5246; --p-accent: #8a4a2b; --p-accent-ink: #fff; } .plain { min-height: 80vh; padding: 128px 0; }</style></head><body>
+<main id="top">
+  <section class="hero" data-enter="still" style="min-height:90vh;padding:160px 0 96px"><div class="wrap"><h1>Stuttgart is behind you</h1><p class="t-lead">Eight rooms on a farm in the Swabian Jura, from 120 euros with breakfast.</p></div></section>
+  ${track}
+  <section class="plain" id="visit"><div class="wrap"><h2>An hour south of Stuttgart</h2><p>Check-in from 15:00, check-out by 11:00, parking in the yard.</p></div></section>
+  <section class="plain" id="book"><div class="wrap"><h2>Book a night on the farm</h2><p>Write to us with your dates.</p></div></section>
+</main>
+<footer class="footer"><div class="wrap"><p>Kalkhof</p></div></footer>
+<script type="module" src="assets/system.js"></script><script defer src="assets/architecture/architecture.js"></script></body></html>`;
+    const day = `<div class="ar-day" id="stay" data-ar-track data-ar-steps data-ar-from="7" data-ar-to="17">
+    <div class="ar-stage ar-day__stage">${ids.map(pic).join('')}
+      <div class="ar-day__bar" aria-hidden="true"><div><span>7:30</span><span>12:00</span><span>17:00</span><span class="ar-day__hand" data-ar-clock></span></div></div>
+    </div>
+    ${hours.map(([t, h, p], i) => `<section class="ar-hour ar-step" id="hour-${i}" data-ar-step="${i}" aria-labelledby="hour-${i}-h"><div class="ar-hour__text"><h2 id="hour-${i}-h"><span class="ar-hour__time">${t}</span> ${h}</h2><p>${p}</p></div></section>`).join('\n    ')}
+  </div>`;
+    const cdir = path.join(site);
+    const motion = async (name, html) => {
+      fs.writeFileSync(path.join(cdir, name + '.html'), html);
+      const r = await runCheck([path.join(skill, 'scripts', 'consistency.mjs'), path.join(cdir, name + '.html'), '--quick', '--type', 'place', '--widths', '1440', '--json', '--no-sweep', '--no-narrow', '--profile', path.join(work, 'profile-' + name), '--out', path.join(work, 'out-' + name),
+        '--no-address', '--no-motion-hooks', '--no-area', '--no-story', '--no-choices', '--no-rules', '--no-study', '--no-phone2', '--no-pictures2', '--no-visuals', '--no-rhythm', '--no-basics', '--no-motion-rules', '--no-finish'], cdir, 600000);
+      if (r.timedOut || ![0, 1].includes(r.status)) throw new Error(name + ': ' + String(r.error || r.stderr).slice(0, 600));
+      const rep = JSON.parse(r.stdout.slice(r.stdout.indexOf('{')));
+      return rep.widths.flatMap((w) => w.findings).filter((f) => f.check === 'motion-missing');
+    };
+    const held = await motion('day-held', page(day));
+    const moments = held.filter((f) => /the scroll moments/.test(f.sel || '') || /no scroll-driven moment/.test(f.msg || ''));
+    assert.deepEqual(moments.map((f) => f.msg), [], 'the held day (its stage a div beside the hour sections) is a scroll moment');
+    // the same hours with no stage held: still no moment (the check still FAILs a page with nothing that moves on scroll)
+    const flat = await motion('day-flat', page(`<div id="stay">${hours.map(([t, h, p], i) => `<section class="plain" id="hour-${i}"><div class="wrap"><h2>${t} ${h}</h2><p>${p}</p>${pic(ids[i], i).replace(' data-ar-state="' + i + '"', '')}</div></section>`).join('')}</div>`));
+    assert(flat.some((f) => /no scroll-driven moment/.test(f.msg || '')), 'the same hours as a plain stack have no scroll moment: ' + JSON.stringify(flat.map((f) => f.msg)));
+    ok('item 3: motion-missing sees the day-journey\'s held stage (a <div> in the track beside its hour sections) as the scroll moment; the hours as a plain stack still FAIL');
   }
 } catch (e) { failed = e; }
 finally {
