@@ -321,6 +321,9 @@ main > :is(section, .section):not(:where(.own, [data-own])) > :is(.wrap, .contai
 :where(main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap, main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap > :not(.section-head, .section-head--split, .section-head--row, .card, .tile, [data-moment])) > :where(h2, p) + :is(p, h2) { margin-top: var(--head-lead); }
 :where(main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap, main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap > :not(.section-head, .section-head--split, .section-head--row, .card, .tile, [data-moment])) > h2 + :where(:not(p, h2, h3, br)) { margin-top: var(--head-gap); }
 :where(main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap, main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap > :not(.section-head, .section-head--split, .section-head--row, .card, .tile, [data-moment])) > h2 + p + :where(:not(p, h2, h3, address, br)) { margin-top: var(--head-gap); }
+:where(main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap, main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap > :not(.section-head, .section-head--split, .section-head--row, .card, .tile, [data-moment])) > h2 + p + p + :where(:not(p, h2, h3, address, br)) { margin-top: var(--head-gap); }
+/* a link after the head takes that margin as an inline-block (inline, it kept 2px: cramped in the split recipes) */
+:where(main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap, main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap > :not(.section-head, .section-head--split, .section-head--row, .card, .tile, [data-moment])) > :is(h2 + a, h2 + p + a, h2 + p + p + a) { display: inline-block; }
 /* a layer: the photograph or ground of a whole section, under its words, edge to edge */
 main > :is(section, .section):not(:where(.own, [data-own])) > :is(img, video, canvas, picture).layer,
 footer.closing > :is(img, video, canvas, picture).layer {
@@ -409,6 +412,8 @@ main > .colour-half { --photo-start: 50%; }
   display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--s-5);
 }
 :is(.edge-split, .colour-half) .edge-copy > * { margin: 0; }
+/* the heading block (the h2 and its one line) stands 40px over what follows it, the rest of the column 24 apart (cramped) */
+:is(.edge-split, .colour-half) .edge-copy > :is(h2 + :not(p), h2 + p + *) { margin-top: var(--s-4); }
 .edge-copy > ul { list-style: none; padding-inline-start: 0; }
 .edge-copy li + li { margin-top: var(--s-2); }
 .edge-split:nth-child(even of .edge-split) > .edge-photo,
@@ -433,13 +438,13 @@ main > section:has(> .wrap > .near-stack) { container-type: inline-size; }
 .frame--near :is(h2,h3) { margin: 0; color: inherit; }
 .frame--near:nth-child(even) { align-items: start; justify-items: end; }
 .item-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: start;
-  gap: var(--gutter); list-style: none; margin: 0; padding: 0; }
+  gap: var(--card-gap); list-style: none; margin: 0; padding: 0; }   /* (the 12px gutter on a phone read as cramped cards: 20 there) */
 .item-row img { display: block; width: 100%; aspect-ratio: var(--item-ratio, 1); object-fit: cover; object-position: var(--pos, center); }
-.item-row .item-caption { display: grid; gap: var(--s-1); padding-top: var(--s-3); font-size: var(--t-small); }
+.item-row .item-caption { display: grid; gap: var(--s-1); padding-top: var(--s-4); font-size: var(--t-small); }
 .item-caption strong { font-size: 16px; font-weight: 500; }
 .item-caption .fact-line { color: var(--muted); margin: 0; }
 .item-caption .price { font-variant-numeric: tabular-nums; }
-.item-row .ground-brand .item-caption { padding: var(--s-3); }
+.item-row .ground-brand .item-caption { padding: var(--s-4); }
 .item-row.stagger > :nth-child(3n + 1) { --item-ratio: 4 / 5; }
 .item-row.stagger > :nth-child(3n) { --item-ratio: 3 / 4; }
 @media (max-width: 639px) {
@@ -491,6 +496,9 @@ main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.h
 .hero-text.hero-split { height: 100%; align-items: stretch; }
 .hero-split > .hero-copy { align-self: center; }   /* the words centred against the picture (hero-empty-column; held below too) */
 .hero-split > .hero-visual { position: relative; min-height: 0; height: 100%; }
+/* a desktop: the picture at 4:5 in the middle of the hero's height (as tall as the content box, 738px at 1440x900, it
+   left the words 209px of blank above and below: hero-empty-column takes 200 a side) */
+@media (min-width: 1024px) { .hero-split > .hero-visual.frame--photo { height: auto; max-height: 100%; aspect-ratio: 4 / 5; align-self: center; } }
 @media (max-width: 1023px) {
   .hero-text.hero-split { display: flex; flex-direction: column; gap: var(--s-6); }
   .hero-split > .hero-visual { flex: 1 1 0; min-height: 200px; height: auto; }
@@ -530,6 +538,9 @@ main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.h
 /* a phone: open cards (words on the ground, the panel under them) stacked one under another keep 32px
    between a panel's foot and the next card's title, so a title never reads as the panel's caption */
 @media (max-width: 639px) { .grid:has(> .card--open) { row-gap: var(--s-6); } }
+/* a split that stacks (words over its picture or list, under 1024px) keeps 32px between them: the 20 to 24px card gap
+   read as cramped under a heading block (28 at least on a phone) */
+@media (max-width: 1023px) { .grid:is(.grid--top, .grid--middle) { row-gap: var(--s-6); } }
 /* spans: desktop >= 1024. Tablet 640-1023: text cards on span-3 and span-6 go two-up; cards with a
    panel (a visual needs the width; the one exception is a span-6 pair, below)
    and everything else (split text and visuals, span-4 cards, span-5/7/8 blocks) take the full row, so a split stacks and no row is left half empty. Phone < 640: one column. */
@@ -870,7 +881,10 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
   width: 32px; height: 32px; margin: 0; padding: 0; border-radius: 50%; cursor: pointer;
   border: 1px solid color-mix(in oklab, var(--ink) 16%, transparent); background: var(--bg); color: var(--ink);
   box-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 4px 12px -4px rgb(0 0 0 / .28);
+  transition: border-color var(--m-out) var(--ease);
 }
+/* its hover as assets/ui/base.css's (a page that links only system.css, as motion.js's loops do, had none: motion-missing) */
+.loop-pause:is(:hover, :focus-visible) { transition-duration: var(--m-in); border-color: color-mix(in oklab, var(--ink) 32%, transparent); }
 .loop-pause::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
 .loop-pause svg { width: 14px; height: 14px; fill: currentColor; }
 @media (prefers-reduced-motion: reduce) { .loop-pause { display: none; } }

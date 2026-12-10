@@ -6,7 +6,7 @@
   them on a flat ground or a calm part of the picture.
 */
 :root {
-  --hb-h1-statement: calc(var(--ly-scale) * clamp(44px, 6.476vw + 18.74px, 112px));   /* 112 / 44: centred-statement */
+  --hb-h1-statement: calc(var(--ly-scale) * clamp(48px, calc(48px + (100vw - 390px) * 52 / 1050), 100px));   /* 100 / 48: centred-statement at the display scale, its one dealt scale; it was 112, past the 7vw cap (dealt as large, so hero-match failed a copy) */
   --hb-h1-halves: clamp(44px, calc(44px + (100vw - 390px) * 52 / 1050), 96px);          /* the dealt large size (layout.css), capped by its column: split-halves */
   --hb-h1-object: calc(var(--ly-scale) * clamp(40px, 3.048vw + 28.11px, 72px));        /* 72 / 40: object-then-words */
   --hb-h1-prompt: calc(var(--ly-scale) * clamp(38px, 2.857vw + 26.86px, 68px));        /* 68 / 38: prompt-centre */
@@ -36,10 +36,10 @@
 .hb-link:hover svg { translate: 3px 0; }
 
 /* ------------------------------------------------------------ centred-statement
-   Only words on a plain ground: the headline at 112px on two lines in the optical centre (its middle 47% down
+   Only words on a plain ground: the headline at 100px (the display scale) on two lines in the optical centre (its middle 47% down
    the screen), one line under it, one button and a text link; a row of three short facts on the bottom 120px,
-   in the flow under the words. A phone keeps it centred at 44px on up to three lines. */
-:root main > .hero.hero.hero--centred-statement { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), calc(var(--vh100, 100svh) * .95)); min-height: 560px; padding: var(--nav) 0 0; }   /* a tall tablet: the next heading rises into the fold; at most 95% of the screen, so the gate's empty-area stays under half */
+   in the flow under the words. A phone keeps it centred at 48px on two lines. */
+:root main > .hero.hero.hero--centred-statement { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), calc(var(--vh100, 100svh) * .88)); min-height: 560px; padding: var(--nav) 0 0; }   /* a tall tablet: the next heading rises into the fold; at most 88% of the screen, so the gate's empty-area stays under half (95% left the 100px headline 52% empty) */
 .hero--centred-statement > .wrap { height: 100%; }
 .hero--centred-statement .hero__in { height: 100%; }
 .hb-stmt { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; padding-top: var(--s-6); }
@@ -72,7 +72,7 @@
    photograph first (40% of a tablet's screen, 32% of a phone's), then the field, the hero as tall as that. On a
    desktop the hero is 95% of the screen, so the half photograph ends over the hero's content line, 24px above the fold. */
 :root main > .hero.hero.hero--split-halves { height: calc(var(--vh100, 100svh) * .95); min-height: 600px; padding: var(--nav) 0 0;   /* (0,4,1): above layout.css's full screen for a large hero without a .hero__media; the half picture must end 24px over the fold (SR-1 T4) */
-  --hb-field: color-mix(in oklab, var(--p-accent) 14%, var(--p-bg)); background: var(--hb-field); }
+  --hb-field: color-mix(in oklab, var(--p-accent) 14%, var(--p-bg)); background: var(--hb-field); --bg: var(--hb-field); }   /* --bg: the local ground system.css takes the lead's reading ink from (on the page's own ground it read 6.6:1 here) */
 main > .hero--split-halves > .edge-photo { top: var(--nav); height: auto; bottom: 0; overflow: hidden; }
 .hb-halves__pic img { width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
 main > .hero--split-halves > .wrap { height: 100%; }
@@ -179,7 +179,7 @@ main > .hero--prompt-centre > .wrap { flex: 1 1 auto; justify-content: center; }
 .hb-works b { font-weight: 500; color: var(--ink); margin-left: var(--s-5); }
 @media (max-width: 1199px) { .hb-ask { width: 100%; } }
 @media (max-height: 800px) { main > .hero--prompt-centre { --hb-pb: calc(var(--vh100, 100svh) * .2); } }
-@media (min-width: 640px) and (max-aspect-ratio: 4/5) { main > .hero--prompt-centre { --hb-pt: calc(var(--vh100, 100svh) * .2); --hb-pb: calc(var(--vh100, 100svh) * .2); min-height: calc(var(--vh100, 100svh) * .75); } }
+@media (min-width: 640px) and (max-aspect-ratio: 4/5) { main > .hero--prompt-centre { --hb-pt: calc(var(--vh100, 100svh) * .2); --hb-pb: calc(var(--vh100, 100svh) * .2); min-height: calc(var(--vh100, 100svh) * .7); } }   /* (.75 cut the next heading at the fold of 768x1024: 1005 to 1050) */
 @media (max-width: 639px) {
   main > .hero--prompt-centre { --hb-pb: calc(var(--vh100, 100svh) * .2); }
   .hb-ask { margin-top: var(--s-6); }

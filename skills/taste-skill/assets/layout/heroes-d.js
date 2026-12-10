@@ -23,7 +23,8 @@
       if (i === on) return;
       on = i;
       rows.forEach((r, k) => r.toggleAttribute('data-on', k === i));
-      pics.forEach((p, k) => p.classList.toggle('is-on', k === (i % pics.length)));
+      // the waiting pictures wait hidden from the reader too (aria-hidden, as the markup starts them)
+      pics.forEach((p, k) => { const shown = k === i % pics.length; p.classList.toggle('is-on', shown); if (shown) p.removeAttribute('aria-hidden'); else p.setAttribute('aria-hidden', 'true'); });
       place();
     };
     rows.forEach((r, i) => { r.addEventListener('pointerenter', () => set(i)); r.addEventListener('focus', () => set(i)); });

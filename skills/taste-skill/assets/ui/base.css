@@ -248,7 +248,8 @@ button.ui-pause.ui-pause, button.loop-pause {
   border: 1px solid color-mix(in oklab, var(--ink, #111) 16%, transparent);
   background: var(--bg, #fff); color: var(--ink, #111);
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 4px 12px -4px rgb(0 0 0 / 0.28);
-  opacity: 0.88; transition: opacity var(--m-out, 150ms) var(--u-ease), border-color var(--m-out, 150ms) var(--u-ease);
+  /* (--u-ease is set inside .ui only: a pause button on a loop outside a fragment, motion.js's, read it unset and lost its hover) */
+  opacity: 0.88; transition: opacity var(--m-out, 150ms) var(--u-ease, var(--ease, ease-out)), border-color var(--m-out, 150ms) var(--u-ease, var(--ease, ease-out));
   -webkit-tap-highlight-color: transparent;
 }
 button.ui-pause.ui-pause--title { bottom: auto; box-shadow: none; opacity: 1; }

@@ -52,7 +52,7 @@ const starter=text(path.join(assets,'starter.html'));
 const base=text(path.join(assets,'layout/hero-split.html'))
   .replace(/((?:src|href)=")\.\.\//g,'$1assets/').replace(/((?:src|href)=")(img\/|layout\.css|layout\.js)/g,'$1assets/layout/$2');
 const photos=json(path.join(assets,'layout/img/credits.json')).photos.filter(p=>/coffee|latte|cappuccino|dripper/i.test(p.alt));
-const titles={'split-7-5':'The morning service','split-5-7':'Coffee for an evening reception','split-6-6':'Visit the roastery',mirrored:'From Leith to the venue','list-tall':'Coffee bar packages','bleed-panel':'Coffee services','offset-pair':'Coffee menu','three-up':'Three ways to brew',wall:'Coffee bar gallery',story:'About the roastery',row:'Service options',side:'Bar hire', 'street-large':'Visit the Leith roastery','form-photo':'Book a tasting','form-band':'Booking dates'};
+const titles={'split-7-5':'The morning service','split-5-7':'Coffee after the dinner','split-6-6':'Visit the roastery',mirrored:'From Leith to the venue','list-tall':'Coffee bar packages','bleed-panel':'Coffee services','offset-pair':'Coffee menu','three-up':'Three ways to brew',wall:'Coffee bar gallery',story:'About the roastery',row:'Service options',side:'Bar hire', 'street-large':'Visit the Leith roastery','form-photo':'Book a tasting','form-band':'Booking dates'};
 let imageCount;
 const pic=(classes='')=>{
   const i=imageCount++%photos.length;
@@ -62,7 +62,8 @@ const strip=s=>s.replace(/<!--[\s\S]*?-->/g,'');
 function template(name) {
   const body=starter.match(new RegExp('<template data-part="'+name+'">([\\s\\S]*?)</template>'))?.[1];
   if (!body) throw Error('Missing starter template '+name);
-  const translate={'Name':'Saltmarsh','Company':'Saltmarsh','Main action':'Ask for a date','section id':'packages','Street':'Commercial Street','district':'Leith','street%20district%20city':'Commercial%20Street%20Leith','Europe/Berlin':'Europe/London','Mon to Fri':'Mon to Fri','8 to 18':'8 to 18','Sat':'Sat','9 to 16':'9 to 16','sources used':'Wikimedia Commons','hello@brand.example':'book@saltmarsh.example','what it shows':'Rosetta latte art in a white cup on a grey slate table','client | library | shoot':'library','what it is of':'coffee','Label':'Service','Fact':'Four hours','Request a table':'Ask for a date'};
+  // (the booking form's button is named in the fixture's words: its stand-in label ran 25px past a 320px screen, off-viewport)
+  const translate={'Name':'Saltmarsh','Company':'Saltmarsh','Main action':'Ask for a date','section id':'packages','Street':'Commercial Street','district':'Leith','street%20district%20city':'Commercial%20Street%20Leith','Europe/Berlin':'Europe/London','Mon to Fri':'Mon to Fri','8 to 18':'8 to 18','Sat':'Sat','9 to 16':'9 to 16','sources used':'Wikimedia Commons','hello@brand.example':'book@saltmarsh.example','what it shows':'Rosetta latte art in a white cup on a grey slate table','client | library | shoot':'library','what it is of':'coffee','Label':'Service','Fact':'Four hours','Request a table':'Ask for a date','Email the request: what the button sends':'Ask for a date','Your table request is in. We reply within a day.':'Your date request is in. We reply within a day.'};
   return strip(body).replace(/src="\[[^"]+\]"/g,'src="assets/layout/img/photo-c7.jpg"').replace(/\[([^\]]+)\]/g,(_,key)=>{
     if (key.startsWith('Something new')) return 'From the first cup to closing';
     if (key.startsWith('One line')) return 'Four hours of service from £480.';
@@ -79,7 +80,7 @@ function composition(id) {
   if (!titles[id]) throw Error('No composition fixture for '+id);
   if (id==='bleed-panel') return section(pic('layer')+'<div class="wrap"><div class="comp-panel">'+head+lead+'<a class="link" href="#book">Ask for a date</a></div></div>','comp-bleed');
   if (id==='row' || id==='side') {
-    const items=['Morning bar, £480','Evening reception, £390','Full-day service, £860'].map(t=>'<article class="span-4">'+figure('tile__media')+'<h3>'+t+'</h3><a class="link" href="#book">Ask for a date</a></article>').join('');
+    const items=['Morning bar, £480','Evening reception, £390','Full-day service, £860'].map(t=>'<article class="tile span-4">'+figure('tile__media')+'<h3>'+t+'</h3><a class="link" href="#book">Ask for a date</a></article>').join('');
     return id==='row' ? section('<div class="wrap"><div class="section-head">'+head+'</div><div class="grid">'+items+'</div></div>') :
       section('<div class="wrap grid grid--top"><div class="span-6 split-col">'+head+lead+'<a class="link split-col__end" href="#book">Ask for a date</a></div><div class="span-6">'+rows+'</div></div>');
   }
@@ -97,7 +98,7 @@ function composition(id) {
   return section('<div class="wrap grid grid--top '+(id==='mirrored'?'grid--mirror':'')+'"><div class="span-'+n+'">'+head+
     (id==='street-large'?'<p class="type-moment">Commercial Street</p>':lead)+(id==='list-tall' ? rows :
       id==='split-7-5' ? '<p>Choose a service length and guest count.</p>'+rows :
-      id==='mirrored' ? '<p>We load the cart in Leith and set up on site before the first guests arrive.</p><p><strong>At the venue</strong><br>Allow one clear doorway and power beside the bar.</p>' :
+      id==='mirrored' ? '<p>We load the cart in Leith and set up before guests arrive.</p><p><strong>At the venue</strong><br>Allow one clear doorway and power beside the bar.</p>' :
       id==='split-5-7' ? '<p><strong>Evening reception · £390</strong><br>Three hours of espresso service after dinner.</p>' :
       id==='story' ? '<p>We roast the beans in Leith before each service and bring the grinder to the venue. The baristas dial in the espresso before guests arrive.</p>' :
       id==='street-large' ? '<p>Leith, Edinburgh<br>Monday to Friday, 8 to 18. Saturday, 9 to 16.</p>' :

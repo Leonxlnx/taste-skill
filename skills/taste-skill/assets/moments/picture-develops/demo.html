@@ -13,11 +13,11 @@
 <link rel="stylesheet" href="../../layout/layout.css">
 <link rel="stylesheet" href="moment.css">
 <style>
-  :root { --p-bg: #ffffff; --p-surface: #f4f4f2; --p-ink: #111111; --p-muted: #6b6b6b; --p-accent: #c8102e; --p-accent-ink: #ffffff; --p-action: #111111; --p-action-ink: #ffffff;
+  :root { --p-bg: #ffffff; --p-surface: #f4f4f2; --p-ink: #111111; --p-muted: #555555; --p-accent: #c8102e; --p-accent-ink: #ffffff; --p-action: #111111; --p-action-ink: #ffffff;
           --font-display: "Schibsted Grotesk", system-ui, sans-serif; --font-text: "Hanken Grotesk", system-ui, sans-serif; --display-weight: 400; }
   @media (min-width: 1024px) { #prints .grid > .start-7 { grid-column: 7 / -1; grid-row: 1; } #prints .grid > .photo-frame { grid-column: 1 / 7; grid-row: 1; } }
   .photo-frame { aspect-ratio: 3 / 2; border-radius: var(--r-lg); margin: 0; }
-  .facts { display: grid; gap: var(--s-3); margin-top: var(--s-5); }
+  .facts { display: grid; gap: var(--s-3); margin-top: var(--head-gap); }
   .facts div { display: grid; grid-template-columns: 120px 1fr; gap: var(--s-4); padding: var(--s-3) 0; border-top: 1px solid var(--line); }
   .facts span { color: var(--muted); }
 </style>
@@ -30,7 +30,7 @@
 </div></header>
 <main id="top">
   <section class="hero hero--split"><div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-6"><h1>Offset and letterpress printing for small runs</h1><p class="hero__lead">Books, posters, packaging and stationery from 50 copies, printed in our own shop in Rotterdam and shipped within ten days.</p><div class="btn-row"><a class="btn btn--primary" href="mailto:studio@kiln.example">Get a print quote</a><a class="btn btn--secondary" href="#prints">See the paper stock</a></div></div>
+      <div class="hero__text span-6"><h1>Printing for small runs</h1><p class="hero__lead">Books, posters and packaging from 50 copies, printed in Rotterdam and shipped in ten days.</p><div class="btn-row"><a class="btn btn--primary" href="mailto:studio@kiln.example">Get a print quote</a><a class="btn btn--secondary" href="#prints">See the paper stock</a></div></div>
       <div class="hero__media span-6 start-7"><img src="../_demo/photo-855.jpg" alt="A painted wall in morning light" width="1800" height="1200"></div>
     </div></div></section>
   <section id="prints" class="section">

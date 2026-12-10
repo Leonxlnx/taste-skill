@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="../../layout/layout.css">
 <link rel="stylesheet" href="moment.css">
 <style>
-  :root { --p-bg: #0b1016; --p-surface: #141b24; --p-ink: #eef2f6; --p-muted: #8e99a6; --p-accent: #6cc3ff; --p-accent-ink: #0b1016; --p-action: #eef2f6; --p-action-ink: #0b1016;
+  :root { --p-bg: #0b1016; --p-surface: #141b24; --p-ink: #eef2f6; --p-muted: #9aa4b0; --p-accent: #6cc3ff; --p-accent-ink: #0b1016; --p-action: #eef2f6; --p-action-ink: #0b1016;
           --font-display: "Schibsted Grotesk", system-ui, sans-serif; --font-text: "Hanken Grotesk", system-ui, sans-serif; --display-weight: 400; }
   .demo-study { display: flex; flex-direction: column; background: var(--surface); }
   .study-bar, .study-settings > div { display: flex; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) var(--s-4); }
@@ -33,7 +33,7 @@
   <div class="nav__actions"><a class="btn btn--primary btn--sm" href="#study">Open the study</a></div>
 </div></header>
 <main id="top">
-  <section class="hero hero--split"><div class="wrap"><div class="hero-text grid hero__grid"><div class="hero__text span-6"><h1>Give a still photograph motion</h1><p class="hero__lead">Northbound Studio previews a coastal photograph in the browser. Move the pointer to displace the water at a strength of 0.8.</p><div class="btn-row"><a class="btn btn--primary" href="#study">Open the study</a><a class="btn btn--secondary" href="#notes">Field notes</a></div></div><div class="hero__media span-6 start-7 demo-study" data-ui><div class="study-bar"><strong>Coastal study</strong><span>Preview</span></div><figure class="hero-photo" id="study" data-moment="liquid-hover" data-moment-opts='{"strength": 0.8}'>
+  <section class="hero hero--split"><div class="wrap"><div class="hero-text grid hero__grid"><div class="hero__text span-6"><h1>A photograph that moves</h1><p class="hero__lead">A coastal photograph in the browser: move the pointer and the water moves.</p><div class="btn-row"><a class="btn btn--primary" href="#study">Open the study</a><a class="btn btn--secondary" href="#notes">Field notes</a></div></div><div class="hero__media span-6 start-7 demo-study" data-ui><div class="study-bar"><strong>Coastal study</strong><span>Preview</span></div><figure class="hero-photo" id="study" data-moment="liquid-hover" data-moment-opts='{"strength": 0.8}'>
         <img src="../_demo/photo-702.jpg" alt="The cliffs and the beach at the end of the pass" width="1800" height="1200">
       </figure><dl class="study-settings"><div><dt>Strength</dt><dd>0.8</dd></div><div><dt>Input</dt><dd>Pointer movement</dd></div></dl></div></div></div></section>
   <section id="notes" class="section"><div class="wrap grid grid--top"><div class="span-6"><h2>Coastal field notes</h2><p>The study follows the waterline beneath the cliff. The foreground moves with the pointer while the original photograph remains visible on a phone.</p></div><figure class="span-6 pl-photo"><img src="../_demo/photo-1049.jpg" alt="An island off the coast at low tide" width="1800" height="1200"></figure></div></section>

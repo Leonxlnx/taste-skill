@@ -53,8 +53,9 @@
 
 /* ---------------------------------------------------------------- hero--bleed-foot-left
    The picture owns the screen; the claim sits on the bottom-left edge like the line on a poster, at
-   132px on two lines (columns 1-8); the lead and one button stand on columns 9-12, on the claim's last
-   baseline, so the foot is filled from line to line and the upper two thirds stay the picture's.
+   the dealt scale on two lines (columns 1-7); the lead and one button stand on columns 8-12 (a split line of the
+   wrap), on the claim's last baseline, so the foot is filled from line to line and the upper two thirds stay the
+   picture's. (The dealt scale's max-width: none would run a 100px headline on one line under the foot.)
    <section class="hero hero--bleed-foot-left" data-enter="fade"><img class="hero__bg" ..>
      <div class="wrap"><div class="hero-text"><div class="hero__text" data-enter-copy>
        <h1>..</h1>
@@ -64,9 +65,10 @@ main > .hero--bleed-foot-left { padding: var(--nav) 0 var(--s-8); }
 .hero--bleed-foot-left > .wrap > .hero-text { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
 .hero--bleed-foot-left .hero__text { position: relative; --col: calc((100% - 11 * var(--gutter)) / 12); }
 .hero--bleed-foot-left .hero__text > *, .hero--bleed-foot-left .hero__foot > * { margin: 0; }
-:root:root .hero.hero--bleed-foot-left h1 { font-size: var(--lya-h1, var(--lya-display)); line-height: .96; max-width: calc(8 * var(--col) + 7 * var(--gutter)); width: auto; letter-spacing: var(--display-tracking-xl, -0.02em); text-box: trim-both cap alphabetic; }
-/* the lead and the button: columns 9-12, their foot on the claim's last baseline */
-.hero--bleed-foot-left .hero__foot { position: absolute; right: 0; bottom: 0; width: calc(4 * var(--col) + 3 * var(--gutter)); }
+:root:root .hero.hero--bleed-foot-left h1 { font-size: var(--lya-h1, var(--lya-display)); line-height: .96; max-width: calc(7 * var(--col) + 6 * var(--gutter)); width: auto; letter-spacing: var(--display-tracking-xl, -0.02em); text-box: trim-both cap alphabetic; }
+@media (min-width: 1024px) { html:root .hero.hero.hero--bleed-foot-left[data-hero-scale] h1 { max-width: calc(7 * var(--col) + 6 * var(--gutter)); } }
+/* the lead and the button: columns 8-12, their foot on the claim's last baseline */
+.hero--bleed-foot-left .hero__foot { position: absolute; right: 0; bottom: 0; width: calc(5 * var(--col) + 4 * var(--gutter)); }
 .hero--bleed-foot-left .hero__foot > .btn-row { margin-top: var(--s-5); }
 :root:root .hero.hero--bleed-foot-left p.hero__lead { font-size: var(--t-lead); line-height: 1.45; max-width: 32ch; color: #fff; }
 @media (max-width: 1023px) {
