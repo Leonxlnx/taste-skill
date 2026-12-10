@@ -222,6 +222,7 @@ beat's `data-mv-shows`).
 |---|---|---|---|
 | `level-stage` | dial | one object held; the scroll sets its level, its room's ground and light follow | the level's word and percent |
 | `converter` | converter | the figure counted up, one block a big unit filling; a slider for the reader's rate | the count, the big units, the rate |
+| `race` | race | two lanes on one clock, each bar to its own length | both clocks, the difference |
 
 Each has a skeleton (`assets/moves/<id>.html`) and a demo with real content (`demo/<id>.html`);
 `assets/moves/index.json` lists what each carries (`carries`), needs and marks. They keep this file's

@@ -85,6 +85,31 @@
         (P.blocks || []).forEach((b, i) => prop(b, '--f', clamp(p * P.big - i)));
       },
     },
+    // race: two lanes ([data-mv-lane], each data-mv-from "9:00" and data-mv-mins, its length) run on one clock: each beat
+    // names the minutes gone (data-mv-t). A lane's bar fills to its own end (--f; --len its length against the longest)
+    // and its clock reads its time ([data-mv-out="clock"]); .is-done when it has arrived; the difference
+    // ([data-mv-out="diff"], "3 h 05") is the label, shown (.is-diff on the view) once the first lane is in
+    race: {
+      init(P) {
+        P.view = P.el.querySelector('.mv-race') || P.stage;
+        P.lanes = [...P.el.querySelectorAll('[data-mv-lane]')].map((l) => ({ el: l, from: mins(l.getAttribute('data-mv-from')), m: num(l, 'data-mv-mins', 60), clock: l.querySelector('[data-mv-out="clock"]') }));
+        P.max = Math.max(1, ...P.lanes.map((l) => l.m)); P.min = Math.min(...P.lanes.map((l) => l.m));
+        for (const l of P.lanes) prop(l.el, '--len', l.m / P.max);
+        P.ts = P.beats.map((b, i) => num(b, 'data-mv-t', P.ps[i] * P.max));
+        for (const el of P.out('diff')) write(el, span(P.max - P.min));
+      },
+      draw(P, x) {
+        const t = along(P.ts, x);
+        prop(P.stage, '--mv-v', clamp(t / P.max));
+        for (const l of P.lanes) {
+          const gone = Math.min(t, l.m);
+          prop(l.el, '--f', clamp(gone / l.m));
+          if (l.clock) write(l.clock, clock(l.from + gone));
+          mark(l.el, 'is-done', t >= l.m - 0.5);
+        }
+        mark(P.view, 'is-diff', P.lanes.length > 1 && t >= P.min - 0.5);
+      },
+    },
   };
 
   /* ---- one piece ---- */

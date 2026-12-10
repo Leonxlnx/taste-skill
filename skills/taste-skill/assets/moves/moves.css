@@ -119,3 +119,23 @@ html:not(.ar-on) .mv__pic > [data-mv-pic]:not(.is-on) { display: none; }
 .mv-conv__set input { width: 100%; height: 44px; accent-color: var(--ink); margin: 0; }   /* a thumb's target on a phone */
 .mv-conv__set output { font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 9ch; text-align: right; }
 .ar-on .mv-conv { grid-template-rows: minmax(0, 1fr) auto auto auto; }
+
+/* =====================================================================================================
+   3  race (race): two lanes on one clock, side by side: each bar runs to its own length (the longest lane the whole
+      width) while its clock reads the time; the first lane in lights, and the difference stands as the label.
+   ===================================================================================================== */
+.mv-race__lanes { display: grid; gap: var(--s-5); margin: 0; }
+.mv-race__lane { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s-2) var(--s-4); }
+.mv-race__name { font-size: var(--t-body); color: var(--muted); }
+.mv-race__lane.is-done .mv-race__name { color: var(--ink); }
+.mv-race__clock { font-size: clamp(32px, 3vw, 48px); }
+.mv-race__track { grid-column: 1 / -1; position: relative; height: 14px; background: var(--mv-faint); }
+.mv-race__track > i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--len, 1) * var(--f, 1) * 100%); background: var(--mv-line); }
+.mv-race__lane.is-done .mv-race__track > i, .mv-race__lane:not(.is-done) .mv-race__track > i { background: var(--ink); }
+/* the lane's end: a mark where it arrives */
+.mv-race__track::after { content: ""; position: absolute; top: -6px; bottom: -6px; left: calc(var(--len, 1) * 100%); width: 2px; translate: -2px 0; background: var(--ink); }
+.mv-race__lane:not(.is-done) .mv-race__track > i { opacity: .55; }
+.mv-race__diff { font-size: var(--t-lead); opacity: 1; transition: opacity 300ms var(--ar-ease); }
+.mv-race__diff > :first-child { font-variant-numeric: tabular-nums; }
+.mv-ready .mv-race:not(.is-diff) .mv-race__diff { opacity: 0; }
+.ar-on .mv-race { grid-template-rows: minmax(0, 1fr) auto; }

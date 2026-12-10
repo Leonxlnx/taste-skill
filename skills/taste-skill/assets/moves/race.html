@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- move piece: race, carries the move race (references/architecture.md, The move pieces; assets/moves/index.json).
+     For a time or a distance the brief compares ("an hour south of Stuttgart", "ready in four minutes, not forty"): two
+     lanes on one clock, side by side; the scroll runs the clock, each bar fills to its own length while its clock reads
+     the time, and the difference is the label once the first lane is in. P04 Boom: "3h 30m" against "6h 30m".
+     Lay it on its row as one section; every [bracket] is replaced before the page ships. Without script, under 768px
+     and with reduced motion it is the heading, both lanes arrived with the difference, the beats in order. Demo with
+     real content: demo/race.html. -->
+<html lang="[en]" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<!-- the block start.mjs css prints (fonts, system.css, layout.css, the hero's stylesheet), then: -->
+<link rel="stylesheet" href="../architecture/architecture.css">
+<link rel="stylesheet" href="moves.css">
+</head>
+<body>
+<header class="nav">[the dealt nav]</header>
+<main id="top">
+  <section class="hero hero--[dealt id]" [the template's attributes]>[the dealt hero]</section>
+
+  <!-- THE RACE: three beats, a screen of scroll each, on one clock: each beat names the minutes gone (data-mv-t): the
+       start (0), the first lane in (its data-mv-mins), the second in (its data-mv-mins). Each lane: data-mv-from (its
+       clock at the start, "9:00") and data-mv-mins (how long it takes, from the brief or Assumed in copy.md); the
+       client's lane first. The difference ([data-mv-out="diff"]) is written by the script from the two lengths. One
+       picture a beat at most (data-mv-pic, named by data-mv-shows): the way, then the arrival. The markup carries the
+       end: both clocks arrived. -->
+  <section class="mv" id="[race]" data-own="race" data-mv="race" data-ar-track aria-labelledby="[race]-h">
+    <div class="mv__stage">
+      <div class="wrap mv__grid">
+        <div class="mv__head"><h2 id="[race]-h">[The comparison, in a few words]</h2></div>
+        <div class="mv__view mv-race">
+          <figure class="mv__pic">
+            <img data-mv-pic="0" src="[the way]" alt="[...]" width="[w]" height="[h]" loading="lazy">
+            <img data-mv-pic="1" class="is-on" src="[the arrival]" alt="[...]" width="[w]" height="[h]" loading="lazy">
+          </figure>
+          <div class="mv-race__lanes" data-readout>
+            <div class="mv-race__lane" data-mv-lane data-mv-from="[9:00]" data-mv-mins="[65]"><span class="mv-race__name">[From to the client]</span><span class="mv__big mv-race__clock" data-mv-out="clock">[10:05]</span><span class="mv-race__track"><i></i></span></div>
+            <div class="mv-race__lane" data-mv-lane data-mv-from="[9:00]" data-mv-mins="[250]"><span class="mv-race__name">[From to the other]</span><span class="mv__big mv-race__clock" data-mv-out="clock">[13:10]</span><span class="mv-race__track"><i></i></span></div>
+            <p class="mv-race__diff"><span data-mv-out="diff">[3 h 05]</span> [sooner, plainly]</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mv__beats">
+      <article class="mv__beat" data-ar-step="0" data-mv-t="0" data-mv-shows="0"><div class="mv__card"><h3>[The start: the hour]</h3><p>[...]</p></div></article>
+      <article class="mv__beat" data-ar-step="1" data-mv-t="[65]" data-mv-shows="1"><div class="mv__card"><h3>[The client's lane in: the hour]</h3><p>[...]</p></div></article>
+      <article class="mv__beat" data-ar-step="2" data-mv-t="[250]"><div class="mv__card"><h3>[The other in: the hour]</h3><p>[...]</p></div></article>
+    </div>
+  </section>
+
+  <!-- the dealt sections follow, plain: the race is the page's one held stage -->
+</main>
+<footer>[the dealt footer]</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="../architecture/architecture.js"></script>
+<script defer src="moves.js"></script>
+</body>
+</html>

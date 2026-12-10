@@ -16,5 +16,14 @@
     "marks": "section.mv[data-mv=converter][data-mv-figure][data-mv-per][data-ar-track]; .mv-conv; the readout [data-readout] with [data-mv-out=count] and [data-mv-out=years] (data-final); .mv-conv__scale; label.mv-conv__set with input[type=range][data-mv-rate] and [data-mv-out=rate]; each beat data-mv-p (0 then 1); one picture a beat at most (data-mv-pic, data-mv-shows)",
     "readout": "the figure counted up in its unit, the big units beside it, the reader's rate",
     "numbers": "3 beats, a screen each: the figure, the figure in the reader's units, the slider; at most 60 blocks, 20 a row"
+  },
+  {
+    "id": "race", "file": "race.html", "demo": "demo/race.html", "carries": ["race"],
+    "from": ["P04 Boom"],
+    "line": "two lanes on one clock, side by side: the scroll runs the clock, each bar fills to its own length while its clock reads the time, the first lane in lights and the difference is the label",
+    "needs": "a time or a distance compared in the brief (an hour south of the city, four minutes against forty) and the other lane's figure (the brief's or Assumed)",
+    "marks": "section.mv[data-mv=race][data-ar-track]; .mv-race; .mv-race__lanes[data-readout] with two .mv-race__lane[data-mv-lane][data-mv-from][data-mv-mins], each with .mv-race__name, [data-mv-out=clock] and .mv-race__track; .mv-race__diff with [data-mv-out=diff]; each beat data-mv-t (minutes gone); one picture a beat at most (data-mv-pic, data-mv-shows)",
+    "readout": "each lane's clock (9:00 to 10:05) and the difference (3 h 05) once the first lane is in",
+    "numbers": "3 beats, a screen each: the start, the first lane in, the second in; the longest lane the whole width"
   }
 ]
