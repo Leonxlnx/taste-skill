@@ -9594,7 +9594,10 @@ function lib(itemContext) {
           const slot = best.el.closest('.hero--split .hero__media, .hero-split > .hero-visual');
           if (slot) content = slot.clientWidth;
           const bb = best.el.getBoundingClientRect();
-          out.heroProduct = { tag: best.el.tagName.toLowerCase(), how: best.how, w: Math.round(best.w), h: Math.round(best.h), content: Math.round(content), frac: best.w / content, boxW: Math.round(best.boxW), id: idOf(best.el), sel: sel(best.el), text: label(best.el).slice(0, 40), doc: D({ left: best.left, top: best.top, width: best.w, height: best.h }), more: [D(bb, best.el)] };
+          // (a tall, slim object is read by its height: the larger of its share of the slot's width and of the hero's
+          // height, the first screen's at most; clean-9d item 5, r25 Nordlicht's slim lamp FAILed at 32.5% of the width)
+          const heroH = Math.round(Math.min(hero.getBoundingClientRect().height, innerHeight));
+          out.heroProduct = { tag: best.el.tagName.toLowerCase(), how: best.how, w: Math.round(best.w), h: Math.round(best.h), content: Math.round(content), heroH, tall: heroH > 0 && best.h / heroH > best.w / content, frac: Math.max(best.w / content, heroH > 0 ? best.h / heroH : 0), boxW: Math.round(best.boxW), id: idOf(best.el), sel: sel(best.el), text: label(best.el).slice(0, 40), doc: D({ left: best.left, top: best.top, width: best.w, height: best.h }), more: [D(bb, best.el)] };
         }
       } }
     // words a screen (a tech page is read in a glance: the words outside the UI mocks, per section, over the screens it takes)
@@ -10318,11 +10321,11 @@ function moreFindings(M, PG, first, later, vw, vh, T) {
     push('product-shown','FAIL',M.hero,'The hero shows 0 product views and needs at least 1, so add a picture of the product.',{fix:'show the product in a client picture, live view or drawing'});
   }
   // A product hero shows the product at the size the judges read it: the drawn bounds of its picture (the subject, not the frame round it)
-  // under 60% of the container's content width FAILs, 60-80% WARNs (at a desktop width: 1440 and 1024, where the stage is a wide box)
+  // under 60% of the container's content width (or, for a tall object, of the hero's height) FAILs, 60-80% WARNs (at a desktop width: 1440 and 1024, where the stage is a wide box)
   if (vw >= 1000 && !heroBare && TYPE === 'product' && M.heroProduct && M.heroProduct.frac < 0.8) {
     const h = M.heroProduct, fail = h.frac < 0.6;
     const amount = h.how === 'estimate' ? 'is estimated to fill' : 'fills';
-    push('product-shown', fail ? 'FAIL' : 'WARN', h, `The product ${amount} ${h.w}px of its ${h.content}px slot (${Math.floor(h.frac * 1000) / 10}%) against a ${fail ? 60 : 80}% minimum, so crop the picture to fill the slot.`, { more: h.more, fix: 'crop the product picture to fill its assigned slot' });
+    push('product-shown', fail ? 'FAIL' : 'WARN', h, `The product ${amount} ${h.tall ? h.h + 'px of the hero\'s ' + h.heroH + 'px height' : h.w + 'px of its ' + h.content + 'px slot'} (${Math.floor(h.frac * 1000) / 10}%; read by its width or, for a tall object, its height) against a ${fail ? 60 : 80}% minimum, so crop the picture to fill the slot.`, { more: h.more, fix: 'crop the product picture to fill its assigned slot' });
   }
   if (first && !heroBare && TYPE === 'product' && T && T.category && T.category.length) {
     // any word of the category names the product ("roasted coffee beans": coffee, beans), not only its last; a miss is a

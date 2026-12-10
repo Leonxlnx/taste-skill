@@ -428,7 +428,11 @@ export function sceneRow({ rows, content = {}, roles = [], avoid = [], prefer = 
   const off = avoid.length ? new RegExp('\\b(?:' + avoid.map(w => String(w).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')).join('|') + ')\\b') : null;
   const order = bigOrder(rows).filter(r => !off || !off.test(words(r)));
   if (!order.length) return null;
-  const turnRow = prefer ? order.find(r => String(r.id).split(/\s/)[0] === prefer) : null;
+  // (the turn's row is taken where the notes name it, the first row after the hero too: the turn and the big moment
+  // stand on one row; clean-9d item 5, r25 Feld's Turn named #music-school, the first row, and the scene went to
+  // #buildings. A dealt opening that lands on that row takes the next one, start.mjs)
+  const first = rows[0] && String(rows[0].id).split(/\s/)[0] === prefer && !closeRow(rows[0]) && !(off && off.test(words(rows[0]))) ? rows[0] : null;
+  const turnRow = prefer ? order.find(r => String(r.id).split(/\s/)[0] === prefer) || first : null;
   if (turnRow) return turnRow.id;
   const forms = r => rowForms(r, content);
   const free = r => { const f = forms(r); return !f.length || !f.every(x => BOUND_FORMS.has(x)); };

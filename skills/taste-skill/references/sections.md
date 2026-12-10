@@ -24,7 +24,7 @@ Before planning, name what the visitor needs to know before acting and which sup
 | Makers, merchants or founders who grow with it | `reader-rise` |
 | Real figures, standards or named customers | `claim-proofs` |
 
-Keep the kind and frame in the working plan. Only the section rows go into `sections.txt`. Give each section a row with its id, idea, content, form and picture. Include every item the brief names. Mark the hosts for dealt motion and effects. A long menu or list of rooms grows to fit.
+Keep the kind and frame in the working plan. Only the section rows go into `sections.txt`. Give each section a row with its id, idea, content, form and picture. The hero is the first row, named by `family hero`; the deal reads a file without one with the hero added before its first row (`#top`, showing what that row shows) and prints a `hero row` line, so the first section never becomes the hero by its place. Include every item the brief names. Mark the hosts for dealt motion and effects. A long menu or list of rooms grows to fit.
 
 **Match each ask to an element.** Write `- <ask> -> #<id> : <outcome>` under `Asks:` in the copy notes, using `play` for media, `go` for an external destination, `send` for a form, `file` for a download or `show` for content, including a local area map. The gate checks what the visitor gets at that id.
 

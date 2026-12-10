@@ -79,3 +79,27 @@ export function motionDealtChecks(html, dot) {
     msg: `the plan deals the move ${m.id} (${m.kind || 'a move'}${m.on ? ` on ${String(m.on).slice(0, 70)}` : ''}) and no element carries data-move="${m.id}"`,
     fix: `build the move on the element whose object changes at that beat and mark it data-move="${m.id}" (references/motion.md); a move left out is named in .taste-skill/report.md with its id and the reason` }));
 }
+
+// stage-own (clean-9d item 4, a WARN): a step of a held stage built as a track of sections (the day-journey's hours, the
+// backdrop's screens, the chapter-half's chapters: <section data-ar-step> in a <div data-ar-track>) with a data-bleed,
+// or a data-ground other than its track's: the stage carries its steps' picture and ground, and the plan deals those
+// rows as the stage's steps (r25 Tracewell's plan dealt #queue a screen and #path a bleed on the light ground inside the
+// held day; the builder named the contradiction)
+export function stageOwnChecks(html) {
+  const src = strip(html), out = [];
+  let track = null;
+  for (const m of src.matchAll(/<(div|section)\b[^>]*>/gi)) {
+    const tag = m[0];
+    if (/^<div\b/i.test(tag) && attr(tag, 'data-ar-track') !== null) { track = { ground: (attr(tag, 'data-ground') || '').trim() }; continue; }
+    if (!track || !/^<section\b/i.test(tag) || attr(tag, 'data-ar-step') === null) continue;
+    const cls = (attr(tag, 'class') || '').split(/\s+/);
+    if (!cls.some((c) => /^(?:ar-hour|ar-backdrop__screen|ar-half__chapter)$/.test(c))) continue;
+    const bleed = attr(tag, 'data-bleed') !== null, ground = (attr(tag, 'data-ground') || '').trim(), own = ground && ground !== track.ground;
+    if (!bleed && !own) continue;
+    const id = attr(tag, 'id'), where = id ? '#' + id : 'section.' + cls.find((c) => /^ar-/.test(c));
+    out.push({ check: 'stage-own', where, widths: [], from: 'gate',
+      msg: `${where}, a step of the held stage, ${bleed ? 'carries data-bleed' : ''}${bleed && own ? ' and ' : ''}${own ? `stands on a ground of its own (data-ground="${ground}"${track.ground ? `, the track's "${track.ground}"` : ''})` : ''}: the stage carries its steps' picture and ground`,
+      fix: 'take the data-bleed and the data-ground off the step: its picture is a state of the stage (data-ar-state) and its ground the stage\'s; the plan deals the stage\'s rows as its steps (references/architecture.md)' });
+  }
+  return out;
+}

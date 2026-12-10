@@ -29,7 +29,7 @@ scene holds), `.sc-media` (the picture, film, canvas or app view), `.sc-words` (
 
 ## Heading roles
 
-One heading size for every section (the kit's h2, quiet and practical scenes too), plus at most one statement size used on one to three lines of the page (clean-refs 8: the calm sites set 60 to 100% of their headings at one size, 1.5 to 3.5 times the body). `.h-display` (a display line, one line at 5 to 7vw, default 6vw; line-height .9; one a page at most, where the story turns), `.h-statement` (a calm 3.5 to 5vw, default 4.6vw,
+One heading size for every section (the kit's h2, quiet and practical scenes too), plus one statement size on the one heading the plan's sections line marks (`(.h-statement)`: two lines at most; every other statement heading at the kit's h2; clean-refs 8: the calm sites set 60 to 100% of their headings at one size, 1.5 to 3.5 times the body). `.h-display` (a display line, one line at 5 to 7vw, default 6vw; line-height .9; one a page at most, where the story turns), `.h-statement` (a calm 3.5 to 5vw, default 4.6vw,
 two lines, line-height 1), `.h-quiet` (2 to 3vw). All use the page's display face; the negative
 tracking grows with the size and `--h-track` scales it for the face. `--h-size` sets a size for
 wide screens (a statement under 3.5vw is lifted to it, one over 5vw held to it; `--h-floor` moves the floor), `--h-size-s`

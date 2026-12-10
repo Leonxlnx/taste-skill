@@ -174,7 +174,8 @@ function rng(seed) {
 }
 
 /* rows: [{ id, family, shows, form }] hero first; big: dealBig's; o: page, physical, picture { id, family, comp }, heroSplit,
-   returns (the picture idea's returns), turnRow, seed
+   returns (the picture idea's returns), turnRow, seed, stage ({ row, steps }: the held stage's row and the rows after it
+   that are its steps)
    returns [{ id, role, heading }] */
 export function dealScenes(rows = [], big = {}, o = {}) {
   const n = rows.length, page = String(o.page || ''), pic = o.picture || {};
@@ -192,6 +193,14 @@ export function dealScenes(rows = [], big = {}, o = {}) {
   // or a split beside a bleed hero (no two neighbours share a role), its heading a statement
   const routeAt = o.routeRow ? rows.findIndex((r) => r.id === o.routeRow) : -1;
   if (routeAt > 0 && routeAt !== bigAt) { role[routeAt] = role[routeAt - 1] === 'bleed' ? 'split' : 'bleed'; locked[routeAt] = true; }
+  // the held stage's own rows (clean-9d item 4; r25 Tracewell wrote the day-journey's hours as rows #trace, #queue and
+  // #path, and the plan dealt #queue a screen of its own and #path a bleed on the light ground, both against the stage's
+  // rules): the rows after the held row that are its steps (o.stage.steps) are the stage, no scene of their own: a quiet
+  // scene (no picture role, no bleed) with the held row's heading, its ground the stage's (sceneGrounds)
+  const stageAt = o.stage && o.stage.row ? rows.findIndex((r) => r.id === o.stage.row) : -1;
+  const steps = new Set(stageAt > 0 ? (o.stage.steps || []).map((id) => rows.findIndex((r) => r.id === id)).filter((i) => i > stageAt && i < n - 1 && i !== bigAt) : []);
+  for (const i of steps) { role[i] = 'quiet'; locked[i] = true; }
+  const inStage = (i) => steps.has(i) || (steps.size > 0 && i === stageAt);
   // the close's layout and its scene role agree (fix-36 item 4; r17 Tracewell: the close dealt split with a close
   // layout that has no picture): a close without a picture slot is a quiet scene, its large line and the button
   const closeAt = o.closePlain && n > 2 && bigAt !== n - 1 && !rows[n - 1].form ? n - 1 : -1;
@@ -247,7 +256,7 @@ export function dealScenes(rows = [], big = {}, o = {}) {
   }
   // the measured pages (16 studied): one or two quiet scenes on every page, a display line one to three times on a
   // place, a studio or a game and optional elsewhere (the object or the screen carries the scale there)
-  const count = (x) => role.filter((y, i) => i > 0 && y === x).length;
+  const count = (x) => role.filter((y, i) => i > 0 && y === x && !steps.has(i)).length;
   const open = (i, x) => i > 0 && !locked[i] && role[i - 1] !== x && role[i + 1] !== x && (x !== 'display' || wordyAt(i));
   const swap = (from, to, back) => { const order = rows.map((r, i) => i).filter((i) => role[i] === from && open(i, to)); const i = back ? order.pop() : order.shift(); if (i === undefined) return false; role[i] = to; return true; };
   for (let g = 0; g < 8 && count('quiet') > 2; g++) if (!swap('quiet', 'split') && !(placeish && count('display') < 3 && swap('quiet', 'display')) && !subjectRoles.some((x) => swap('quiet', x))) break;
@@ -267,7 +276,7 @@ export function dealScenes(rows = [], big = {}, o = {}) {
     if (!done) break;
   }
   // neighbours never share a role
-  for (let i = 1; i < n; i++) if (role[i] === role[i - 1]) {
+  for (let i = 1; i < n; i++) if (role[i] === role[i - 1] && !(inStage(i) && inStage(i - 1))) {
     const j = locked[i] && !locked[i - 1] ? i - 1 : i;
     const around = [role[j - 1], role[j + 1]];
     const pool = (SUBJECT.has(role[j]) ? [...subjectRoles, 'split'] : ['split', 'quiet', 'display', ...subjectRoles]).filter((x) => !around.includes(x) && (x !== 'display' || wordyAt(j)));
@@ -307,9 +316,15 @@ export function dealScenes(rows = [], big = {}, o = {}) {
   if (routeAt > 0 && routeAt !== bigAt) heading[routeAt] = 'statement';
   // at most half the headings are quiet (fix-37 item 2; r17: the display face stood once, in the hero): the subject
   // scenes that kept a caption-size heading take a statement, from the top of the page down
-  const quietH = () => heading.filter((h) => h === 'quiet').length;
+  const quietH = () => heading.filter((h, i) => h === 'quiet' && !steps.has(i)).length;
   for (let i = 1; i < n && quietH() > Math.floor(n / 2) && st() < 7; i++) if (heading[i] === 'quiet' && (SUBJECT.has(role[i]) || role[i] === 'split')) heading[i] = 'statement';
-  return rows.map((r, i) => ({ id: r.id, role: role[i], heading: heading[i], ...(role[i] === 'bleed' && (i === 0 || i === bleedKeep) ? { bleed: true } : {}) }));
+  // the statement size (.h-statement) is one heading's (clean-9d item 5; r25 Kalkhof: four statement headings dealt
+  // while the type line allows the statement size on one to three lines of the page, so the builder sized them all
+  // down): the turn's row where its heading is a statement, else the big piece's, else the first statement after the
+  // hero; every other statement heading is the kit's h2
+  const turnAt = o.turnRow ? rows.findIndex((r) => r.id === o.turnRow) : -1;
+  const sizeAt = [turnAt, bigAt, ...rows.keys()].find((i) => i > 0 && heading[i] === 'statement' && !steps.has(i)) ?? -1;
+  return rows.map((r, i) => ({ id: r.id, role: role[i], heading: steps.has(i) ? heading[stageAt] : heading[i], ...(i === sizeAt ? { size: 'statement' } : {}), ...(role[i] === 'bleed' && (i === 0 || i === bleedKeep) ? { bleed: true } : {}), ...(steps.has(i) ? { step: rows[stageAt].id } : {}) }));
 }
 
 /* the back half keeps the story (fix-38 item 7; r18: "stages end by about frame 9 of 14; menus, pricing, FAQ and forms
@@ -468,7 +483,7 @@ export function typeEventLines(ev = {}, o = {}) {
   const quiet = Number(o.heroPx) > 0 && Number(o.heroPx) <= 64 && !o.nameHero;
   const out = [(quiet
     ? 'one heading size for every section, quiet and practical ones too: the kit’s h2 at the hero headline’s ' + o.heroPx + 'px at 1440 or under, two lines at most; a statement heading at that size too, never larger than the h1 (the hero is quiet and its headline is not the name: heading-scale FAILs an h2 over the h1); the hero headline the largest heading of the page.'
-    : 'one heading size for every section, quiet and practical ones too: the kit’s h2, 56px at 1440 (about 3.3 times the 17px body), two lines at most; at most one statement size above it (.h-statement, 3.5 to 5vw, ' + px(3.5) + ' to ' + px(5) + 'px at 1440) for one to three lines of the page; the hero headline up to 7vw (' + px(7) + 'px) at the size its hero size line allows.') + ' No display moments: no word or figure set at page width (the scale line’s one jump is a statement at the statement size or a picture)'];
+    : 'one heading size for every section, quiet and practical ones too: the kit’s h2, 56px at 1440 (about 3.3 times the 17px body), two lines at most; at most one statement size above it (.h-statement, 3.5 to 5vw, ' + px(3.5) + ' to ' + px(5) + 'px at 1440) on the one heading the sections line marks (.h-statement), two lines at most; every other statement heading at the kit’s h2; the hero headline up to 7vw (' + px(7) + 'px) at the size its hero size line allows.') + ' No display moments: no word or figure set at page width (the scale line’s one jump is a statement at the statement size or a picture)'];
   return out;
 }
 
@@ -655,8 +670,10 @@ export function colourLines(idea, scenes = [], o = {}) {
 export function sceneGrounds(scenes = [], big = {}, o = {}) {
   // (a screen hero dealt on the dark or the brand ground: dealBig's heroGround; a dark palette is the dark ground already)
   const heroOn = (g) => { if (big.heroGround && scenes.length && o.idea !== 'one-field' && (!o.dark || big.heroGround === '--p-accent')) g[0] = big.heroGround; return g; };
-  if (o.idea) return groundOnce(heroOn(ideaGrounds(scenes, big, o)), scenes, o.held);
-  return groundOnce(sceneGroundsPlain(scenes, big, o), scenes, o.held);
+  // (the held stage's steps, the scenes dealt as its rows, stand on the held row's ground: clean-9d item 4)
+  const stage = (g) => { const h = scenes.findIndex((sc) => sc.id === o.held); scenes.forEach((sc, i) => { if (h > 0 && sc.step === o.held) g[i] = g[h]; }); return g; };
+  if (o.idea) return stage(groundOnce(stage(heroOn(ideaGrounds(scenes, big, o))), scenes, o.held));
+  return stage(groundOnce(stage(sceneGroundsPlain(scenes, big, o)), scenes, o.held));
 }
 /* the ground once (clean-6a item 5; r23 Tracewell: the hero and the trace dark, the install strip white between them,
    "dark, white, dark" at f2-f3 while the grounds line said "never back and forth"): a section between two sections of
@@ -715,7 +732,7 @@ export function groundsLine(scenes = [], o = {}) {
   const span = (r) => scenes[r.from].id + (r.to === r.from ? '' : (r.to === r.from + 1 ? ', ' : ' to ') + scenes[r.to].id);
   let out = Math.max(1, used.length) + (others.length ? ' grounds: ' : ' ground: ') + main + ' (' + (NAME[main] || main) + ')' + (others.length ? '' : ', every section on it')
     + others.map((t) => ', ' + t + ' (' + (NAME[t] || t) + ')').join('')
-    + (others.length ? ', in runs, never back and forth: ' + runs.map((r) => span(r) + ' on ' + r.t).join(', ') + ' (data-ground on every section, a track too' + (o.held ? '; the held stage ' + o.held + ' on one ground through its beats' : '') + ')' : ', as the scenes line deals them (data-ground on each scene)');
+    + (others.length ? ', in runs, never back and forth: ' + runs.map((r) => span(r) + ' on ' + r.t).join(', ') + ' (data-ground on every section, a track too' + (o.held ? '; the held stage ' + o.held + (scenes.some((s) => s.step === o.held) ? ' and its steps ' + scenes.filter((s) => s.step === o.held).map((s) => s.id).join(', ') : '') + ' on one ground through its beats' : '') + ')' : ', as the scenes line deals them (data-ground on each scene)');
   out += '.';
   if (o.footer === 'footer-statement' && last) out += ' The footer-statement stands on the close’s dealt ground (' + last.id + ' ' + last.ground + '): the closing slab takes that ground, never a lit ground of its own.';
   else if (o.footer === 'footer-dark') out += ' The footer-dark stands on the dark ground under the close.';
@@ -769,7 +786,7 @@ export function typeUse(o = {}) {
   const quietHero = Number(o.heroPx) > 0 && Number(o.heroPx) <= 64 && !o.nameHero;
   const short = (one ? d + ' for everything, large and tight in the display and statement roles' : d + ' display / ' + t + ' text') + (o.mono ? ' / ' + o.mono + ' code only' : '');
   return { short, lines: [
-    d + (o.cls ? ' (' + o.cls + (o.weight ? ', ' + o.weight : '') + ')' : '') + (quietHero ? ': the hero headline (about ' + o.heroPx + 'px at 1440, the largest heading of the page), every statement heading at that size or under (never larger than the h1: heading-scale); two lines at most, leading 1.05 to 1.15,' : ': the hero headline (up to 7vw), every statement heading (3.5 to 5vw, two lines at most, leading 1.05 to 1.15),') + ' a display line (5 to 7vw, one line), the wordmark and the large figures.',
+    d + (o.cls ? ' (' + o.cls + (o.weight ? ', ' + o.weight : '') + ')' : '') + (quietHero ? ': the hero headline (about ' + o.heroPx + 'px at 1440, the largest heading of the page), every statement heading at that size or under (never larger than the h1: heading-scale); two lines at most, leading 1.05 to 1.15,' : ': the hero headline (up to 7vw), the statement heading the sections line marks (3.5 to 5vw, two lines at most, leading 1.05 to 1.15),') + ' a display line (5 to 7vw, one line), the wordmark and the large figures.',
     (one ? t + ' again, at reading sizes' : t) + ': leads, body, quiet headings, captions, fields, buttons, the nav.' + (o.mono ? ' ' + o.mono + ': code, commands and data in a product view, never a label or a heading.' : ' No mono on this page.')
       + (one ? ' One family carries both: the headings take the display weight and tracking, the text its regular weight.' : ''),
     // (fix-38 item 6; r18: labels and body "too small to read" on every page; the gate's readable-size WARN measures it)

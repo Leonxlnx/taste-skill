@@ -1232,7 +1232,22 @@ if (cmd === 'deal') {
   const defaultSections = path.join(dir,'sections.txt');
   const sectionPlan = opt('section-plan', fs.existsSync(defaultSections) ? defaultSections : undefined);
   if (sectionPlan !== undefined && typeof sectionPlan !== 'string') throw new Error('--section-plan needs a text file with one line per section');
-  const planRows = sectionPlan === undefined ? [] : fs.readFileSync(sectionPlan,'utf8').trim().split(/\r?\n/).filter(row => row.trim());
+  const fileRows = sectionPlan === undefined ? [] : fs.readFileSync(sectionPlan,'utf8').trim().split(/\r?\n/).filter(row => row.trim());
+  // the hero row is named (clean-9d item 2; r25 Osteria and Feld: the first line of sections.txt was silently the hero,
+  // and Osteria's first plan, written without one, dealt #pasta the hero): the row whose family is hero is the hero and
+  // stands first; a plan without one is read with the hero added before its first row (#top, showing what that row
+  // shows), and the plan says so (its hero row line, plan.json heroRow). --sections N with N rows counts the hero among
+  // them: the first row is the hero
+  const HERO_ROW = /(?:^|\|)\s*family\s+hero\s*(?=\||$)/i;
+  const heroRow = (() => {
+    const at = fileRows.findIndex(r => HERO_ROW.test(r));
+    if (!fileRows.length || at === 0 || (at < 0 && opt('sections') && Number(opt('sections')) === fileRows.length)) return null;
+    if (at > 0) return { moved: rowName(fileRows[at].split('|')[0].trim()), from: at + 1 };
+    const ids = new Set(fileRows.map(r => r.split('|')[0].trim())), id = ['#top', '#hero', '#intro'].find(x => !ids.has(x)) || '#top';
+    const what = (fileRows[0].match(/(?:^|\|)\s*shows\s+([^|]+?)\s*(?:\||$)/i) || [])[1];
+    return { added: id, before: rowName(fileRows[0].split('|')[0].trim()), row: id + ' | the name, what it is and the main action | family hero | shows ' + (what || 'the subject of the page') + ' | the hero, added by the deal' };
+  })();
+  const planRows = !heroRow ? fileRows : heroRow.added ? [heroRow.row, ...fileRows] : [fileRows[heroRow.from - 1], ...fileRows.filter((r, i) => i !== heroRow.from - 1)];
   // a form at the close is the end (clean-8a item 5; r24 Nordlicht: the order form #order, then a #close row dealt the
   // creed card, "the page ends twice"): a section plan whose last row is a close and whose row before it holds the
   // page's form ends on that form; the close row folds into it (its line goes into the form's heading or lead), so
@@ -1263,7 +1278,11 @@ if (cmd === 'deal') {
     if (rows.length !== sections || shows.some(subject => !subject)) throw new Error('Each of the '+sections+' section lines needs shows followed by its subject.');
     const reaction = rows.findIndex((row,i) => i > 0 && i < rows.length-1 && !/^nothing\.?$/i.test(shows[i]));
     if (reaction >= 0) reactionSection = rows[reaction].split('|')[0].trim() + ' showing ' + shows[reaction];
-    if (!expressive && shows.filter(subject => /^nothing[.]?$/i.test(subject)).length * 4 > sections) throw new Error('More than a quarter of the section plan shows nothing. Show the subject or merge a section.');
+    // (the closing form is no text-only section, as the gate's text-only reads it; a type row that carries a figure, a
+    // list or the move's readout names it after shows and counts as pictured: clean-9d item 5, r25 Feld's builder gave
+    // #first-sketch a stand-in photograph to stay under a quarter beside its enquiry form)
+    const closeForm = (i) => i === rows.length - 1 && FORM_ROW.test(rows[i].replace(/\|\s*thread:[^|]*/i, ''));
+    if (!expressive && shows.filter((subject, i) => /^nothing[.]?$/i.test(subject) && !closeForm(i)).length * 4 > sections) throw new Error('More than a quarter of the section plan shows nothing (the closing form not counted). Show the subject, name the figure, list or readout a type section carries after shows, or merge a section.');
   }
   const physical = page === 'product' || trade === 'hardware' || ['hardware','device','technical-product'].includes(pageArg) || page === 'tech' && (assets.has('object') || /\b(?:hardware|camera|sensor|keyboard|device|headphones|drone)\b/i.test(briefWords));
   // the order of sections is dealt: one of the kind's three or four, from the seed, away from this folder's last ones. A
@@ -1443,6 +1462,19 @@ if (cmd === 'deal') {
   const move = keep ? keep.move || null : briefWords ? md.dealMove({ brief: briefWords, page, client: clientName, recent: recentIds('moves') }) : null;
   // (the scenes that may carry it: its fact kind's, ranked by the kinds its fact shows first; clean-9a item 4)
   const moveFact = move?.fact ? FACT_KINDS[move.fact] : null;
+  // the held stage's own rows (clean-9d item 4; r25 Tracewell wrote the day-journey's hours as rows, "#trace ... hour one
+  // of the held stage", "#queue ... hour two", "#path ... hour three", and the plan dealt #queue a screen of its own and
+  // #path a bleed on the light ground, against the stage's rules): the rows right after the turn's row whose words name
+  // them its steps (hour, step, beat, state, stop or screen two to six; "of the stage"; a stage field) are that stage's.
+  // No library pattern stands on them, and where the turn holds the page's stage they take no scene, picture or ground
+  // of their own (scene-deal.mjs dealScenes and sceneGrounds: a quiet scene on the stage's ground)
+  const STEP_ROW = /\b(?:hour|step|beat|state|stop|screen|chapter|moment)\s+(?:two|three|four|five|six|[2-6])\b|\b(?:of|in) the (?:held )?stage\b|(?:^|\|)\s*stage\b/i;
+  const stageSteps = (() => {
+    const ids = rows.map(r => r.split('|')[0].trim().split(/\s/)[0]), at = turn.row ? ids.indexOf(turn.row) : -1, out = [];
+    if (at < 0 || !rows.length) return out;
+    for (let i = at + 1; i < rows.length - 1 && STEP_ROW.test(rows[i].split('|').slice(1).join('|')); i++) out.push(ids[i]);
+    return out;
+  })();
   const sceneMetaOf = id => { try { return JSON.parse(fs.readFileSync(path.join(skill, 'assets/scenes', id, 'meta.json'), 'utf8')); } catch { return {}; } };
   const dealMotion = exclude => run(path.join(here, 'moments.mjs'), ['pick', ...common, '--temper', temper, ...(opt('motion') === 'ask' ? ['--motion','ask'] : []), '--scene', 'deal', '--has', has,
     '--carry', [...carry].join(','), '--sections', String(sections), ...(opt('long') ? ['--long'] : []), ...(exclude.length ? ['--exclude', exclude.join(',')] : []), ...(turn.kinds.length || moveFact ? ['--turn', [...new Set([...(moveFact?.turn || []), ...turn.kinds])].join(',')] : []),
@@ -1620,7 +1652,7 @@ if (cmd === 'deal') {
   // no library pattern on the row the plan names for the turn (story-motion's big moment, built by the builder there when
   // no scene holds it) nor on the builder's signature row: those rows are the builder's own (fix-31; r14 Haus am Deich: a
   // pattern dealt onto the signature row). The scene's row was already kept off
-  const ownRows = new Set([sceneAt, turn.row].filter(Boolean));
+  const ownRows = new Set([sceneAt, turn.row, ...stageSteps].filter(Boolean));
   const patternRows = contentRows.filter(r => !ownRows.has(r.id) && !(signatureRow && r.id.split(/\s/)[0] === signatureRow));
   const library = keep?.patterns || dealLibrary({ kind: page, rows: patternRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), last: [...(Array.isArray(h.patternsLast) ? h.patternsLast : []), ...(earlier?.big && earlier.bigKind !== 'scene' ? [earlier.big] : []), ...recentIds('patterns')], manifest: kitSections, secondGround, scene: !!motion.scene, order: contentRows.map(r => r.id), sceneRow: sceneAt });
   // the page's one big moment (SKILL.md rule 5, the peak): the dealt scene, else a kit section that holds its stage
@@ -1889,7 +1921,8 @@ if (cmd === 'deal') {
   // piece of assets/moves that carries it, else a scene its fact kind allows (moments.mjs FACT_KINDS), else the builder's
   // own held stage on the turn. A scene or kit section dealt by the turn's kind that does not carry the move gives its
   // place to it (r25 Feld: a range scene held the kindergarten while the brewery, the brief's fact, shrank)
-  if (move?.fact && !keep && !architecture.carries) {
+  // (a held architecture taken with --architecture <id>, the builder's swap, keeps its stage)
+  if (move?.fact && !keep && !architecture.carries && !architecture.held) {
     const carriers = md.carriersOf(move.id), piece = carriers.pieces[0] || null;
     const sceneCarries = big?.kind === 'scene' && carriers.scenes.includes(big.id);
     if (!big || piece || !sceneCarries) {
@@ -2006,7 +2039,10 @@ if (cmd === 'deal') {
   // (clean-1 item 1: no second "also" 3D piece beside the big piece; the terrain relief on a place brief is gone, so no
   // route scene is dealt for it)
   const routeAt = -1;
-  const scenes = sd.dealScenes(sdRows, bigPiece, { page, physical, picture: pictureDeal.pick, routeRow: routeAt > 0 ? sdRows[routeAt].id : '', heldRow: big && big.kind === 'architecture' && big.row ? big.row : '', heroSplit: /split|halves|diptych|beside|flank/.test(hero.id), heroQuiet: /quiet|small|compact/.test(String(heroScale || '')), returns: pictureDeal.returns, turnRow: turn.row || '', seed,
+  // (the held stage's steps: the rows after its row that name themselves its steps, where the turn's row holds it)
+  const heldSteps = big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) && big.row && big.row === turn.row ? stageSteps.filter(id => sdRows.some(r => r.id === id)) : [];
+  if (big && heldSteps.length) big.steps = heldSteps; else if (big) delete big.steps;
+  const scenes = sd.dealScenes(sdRows, bigPiece, { page, physical, picture: pictureDeal.pick, routeRow: routeAt > 0 ? sdRows[routeAt].id : '', heldRow: big && big.kind === 'architecture' && big.row ? big.row : '', stage: heldSteps.length ? { row: big.row, steps: heldSteps } : null, heroSplit: /split|halves|diptych|beside|flank/.test(hero.id), heroQuiet: /quiet|small|compact/.test(String(heroScale || '')), returns: pictureDeal.returns, turnRow: turn.row || '', seed,
     // (the section plan's last row is the close: a dealt close layout without a picture slot makes it a quiet scene)
     closePlain: rows.length > 0 && !!close && close !== 'close-form' && !closeTaken && !closeHasPicture(close, PART_DECK) });
   // the ground of each scene as a palette token the page can paint (fix-36 item 3)
@@ -2142,7 +2178,7 @@ if (cmd === 'deal') {
   if (move) { move.carrier = moveCarrier; move.row = big?.row || turn.row || null; }
   const plan = {
     ...(move ? { move } : {}),
-    architecture: architecture.pick.id, opening, ...(foldedClose ? { foldedClose } : {}),
+    architecture: architecture.pick.id, opening, ...(foldedClose ? { foldedClose } : {}), ...(heroRow ? { heroRow: heroRow.added ? { added: heroRow.added, before: heroRow.before } : { moved: heroRow.moved, from: heroRow.from } } : {}),
     ...(photoGrade ? { grade: photoGrade } : {}), typeEvents: typeEv,
     scenes, moment: big,
     picture: { id: pictureDeal.pick.id, family: pictureDeal.pick.family, returns: pictureDeal.returns }, words: wordsDeal, scale: scaleDeal.id, wordmark: { face: wordmarkDeal.face, big: wordmarkDeal.big },
@@ -2167,12 +2203,16 @@ if (cmd === 'deal') {
   console.log('\n==== PLAN (build the frame as dealt: palette, type, hero, entrance, nav, footer, close, buttons, mark, density. Paint each scene on the ground the scenes line deals it (the grounds line says the same). Section forms come from the content.) ====');
   const line = (name, value) => console.log('  ' + name.padEnd(13) + value);
   if (artNote) line('art', artNote);
-  line('kind', page + ' · page type ' + pageType + (trade ? ' · trade ' + trade : '') + ' · ' + sections + ' sections, about ' + wordsDeal.screens + ' screens (0.85 to 1.4 a section' + (wordsDeal.held ? ', the held stage 2 to 4' : '') + ') · ' + FIT[page].tones.join('/') + ' · ' + (techPage ? 'WebGL available' : 'no WebGL'));
+  // (a page with no WebGL effects may still be dealt a live 3D piece: the line names it, never a bare "no WebGL" beside
+  // it; clean-9d item 5, r25 Nordlicht's plan said no WebGL and dealt a product-turn)
+  line('kind', page + ' · page type ' + pageType + (trade ? ' · trade ' + trade : '') + ' · ' + sections + ' sections, about ' + wordsDeal.screens + ' screens (0.85 to 1.4 a section' + (wordsDeal.held ? ', the held stage 2 to 4' : '') + ') · ' + FIT[page].tones.join('/') + ' · ' + (techPage ? 'WebGL available' : [...sd.THREE_OBJECTS, 'terrain-flyover'].includes(bigPiece?.id) ? 'no WebGL effects (the dealt 3D piece ' + bigPiece.id + ' excepted)' : 'no WebGL'));
   const awayLine = earlier ? (hero.id === earlier.hero && (form || null) === earlier.heroForm ? 'the hero is the same (the only one this material takes)' : 'hero ' + hero.id + (form ? ' (' + form + ')' : '')) + ', big moment ' + (big?.id || 'none') + (big?.id && big.id === earlier.big ? ' (the only one that fits)' : '') : '';
   if (earlier?.otherPage) line('earlier', 'this folder held the plan of ' + earlier.at.slice(0, 16).replace('T', ' ') + ' (seed ' + earlier.seed + ')' + (earlier.built ? ', built (the gate ran on it)' : '') + ': hero ' + earlier.hero + (earlier.heroForm ? ' (' + earlier.heroForm + ')' : '') + ', signature ' + (earlier.signature ? '"' + earlier.signature.slice(0, 100) + '"' : 'not recorded') + ', big moment ' + (earlier.big || 'none') + '. This deal stays away from them: ' + awayLine + '; write a signature of its own.');
   else if (earlier) line('redeal', 'this replaces this build\'s own plan of ' + earlier.at.slice(0, 16).replace('T', ' ') + ' (seed ' + earlier.seed + '): hero ' + earlier.hero + (earlier.heroForm ? ' (' + earlier.heroForm + ')' : '') + ' and big moment ' + (earlier.big || 'none') + ' sit out, now ' + awayLine + '. The signature is your idea and stays: keep the Signature line in copy.md, on its section, and fit this deal around it.');
   line('rhythm', rhythm.id + ' (one of the kind\'s ' + rhythm.of + ' orders, dealt): ' + rhythm.usualSections + ' sections (five to seven and the close; fewer when the content is thin' + (sections > 8 ? '; this plan has ' + sections + ': merge or cut rows to eight at most' : '') + '): ' + rhythm.sequence.map((family,i) => family + ' (' + rhythm.widths[i] + ')').join(' → '));
   line('widths', rhythm.rules + (physical ? ' Set data-physical on html. Draw the object with illustrate or use the picture ladder. Give it five of twelve columns or more and 420px height. At 1440px start copy within 200px below navigation when the hero is shorter than the viewport.' : ''));
+  if (heroRow) line('hero row', heroRow.added ? 'sections.txt names no hero row (family hero): read with ' + heroRow.added + ' added as the hero before ' + heroRow.before + ', showing what ' + heroRow.before + ' shows; write the hero row first in sections.txt (' + heroRow.added + ' | beat ... | family hero | shows ...) and plan again'
+    : 'the hero row ' + heroRow.moved + ' (family hero) stood as row ' + heroRow.from + ' of sections.txt: read first, as the hero; move it to the top of sections.txt');
   if (rows.length) line('mapped', rhythm.mapped.map(({subject,family,width}) => subject + ' (' + family + ', ' + width + ')').join(' → '));
 
   // the price row by the number of plans the brief gives (2.5.4 deal-2): one price is never a plan table
@@ -2413,7 +2453,7 @@ if (cmd === 'deal') {
     : big.kind === 'architecture' ? 'the architecture ' + big.id + ' (the architecture line above)' + (big.row ? ', showing the turn on ' + big.row : '') + ': the page\'s one held stage and its peak, held 2 to 4 screens with a new beat about every screen (3 or 4 beats), its picture in the grid (6 or 7 of the 12 columns, at most 55% of the screen, or the product window at its own width), never edge to edge for the whole hold; no scene or pinned kit section is built beside it. Build it first, after the hero, from its skeleton with the client\'s own content at each step; the gate\'s motion-big measures it with motion on (references/architecture.md)'
     : big.kind === 'own' && move?.fact ? 'your own, on ' + (big.row || 'the section of the ' + big.beat + ' beat') + ': the ' + move.id + ' move (the move line) as a held stage of 2 to 4 screens that walks its axis, a beat a screen, the readout on screen at every beat' + (big.piece ? ', built from <skill>/assets/moves/' + ((md.readPieces().find(x => x.id === big.piece) || {}).file || big.piece) + ' (its demo shows it whole)' : ', the client\'s own object in its states (references/motion.md, The peak)') + '; it is the signature. The gate\'s motion-big measures it'
     : big.kind === 'own' ? 'your own, on ' + (big.row || 'the section of the ' + big.beat + ' beat') + ': no scene or kit section shows a ' + (turn.kinds.join(' or ') || 'change') + ' with this material, so build the turn yourself as a held or scrubbed stage of about 2 screens that changes at least half the screen, the client\'s own object in its states (references/motion.md, The peak); it is the signature. The gate\'s motion-big measures it'
-    : big.kind === 'scene' ? 'the scene ' + big.id + (big.row ? ' on ' + big.row : '') + ', in the ' + big.third + ' third of the page, held for ' + big.hold + ' screen' + (big.hold === 1 ? '' : 's') + ' of scroll (the one scene of a page may hold up to 3: its hold option, where its meta.json lists one). It is the page\'s peak: it changes at least half the screen while it is held. It stands where this line says; build it first, before the other sections after the hero, and finish it to the bar of the studied sites; the gate\'s motion-big measures it with motion on (references/motion.md, The peak; references/scenes.md)'
+    : big.kind === 'scene' ? 'the scene ' + big.id + (big.row ? ' on ' + big.row : '') + ', in the ' + big.third + ' third of the page, held for ' + big.hold + ' screen' + (big.hold === 1 ? '' : 's') + ' of scroll' + (sceneMetaOf(big.id).holdOption === false ? ' (fixed by the scene: it reads no hold option)' : ' (the one scene of a page may hold up to 3: its hold option, where its meta.json lists one)') + '. It is the page\'s peak: it changes at least half the screen while it is held. It stands where this line says; build it first, before the other sections after the hero, and finish it to the bar of the studied sites; the gate\'s motion-big measures it with motion on (references/motion.md, The peak; references/scenes.md)'
     : 'the kit section ' + big.id + ' on ' + big.row + ': it holds its stage for about ' + big.hold + ' screens of scroll while at least half the screen changes. It stands on that row; build it first, before the other sections after the hero. Keep its pin, its sizes and its range as the file has them (never cut down to a reveal); the gate\'s motion-big measures it with motion on (references/motion.md, The peak)') + bigShows + (big ? openingNote : ''));
   line('parts', 'Copy matching static markup and its local stylesheet and script (references/interactions.md).');
   for (const part of parts) line('  ' + part.id, ref + '/' + part.path + ' · ' + part.needs);
@@ -2462,6 +2502,7 @@ if (cmd === 'deal') {
     // there, and the long form and the references keep the rest)
     out.push('', '==== PLAN (the decisions: build them as dealt; --verbose prints the long form, every reason, number and alternative, and keeps this deal) ====');
     put('page', String(get('kind')?.first || '').replace(/^(\w+) · page type \1 · /, '$1 · '));   // (the page type when it is the kind: once)
+    put('hero row', cut(get('hero row')?.first, 260));
     put('story', cut(get('story')?.first, 200));
     // (with a move, its line stands for the turn line: the move is what the turn shows, on the turn's row; clean-9a item 2)
     if (!plan.move) put('turn', cut(get('turn')?.first, 170));
@@ -2499,12 +2540,13 @@ if (cmd === 'deal') {
       const pat = (plan.patterns?.sections || []).find(p => rowIs(p.row, s.id));
       const build = i === 0 ? 'the hero ' + plan.hero
         : rowIs(plan.moment?.row, s.id) ? 'the held stage: ' + (plan.moment.kind === 'own' ? 'your own' : plan.moment.kind + ' ' + plan.moment.id)
+        : (plan.moment?.steps || []).some(r => rowIs(r, s.id)) ? 'a step of the held stage on ' + rowKey(plan.moment.row) + ', its picture and ground the stage\'s'
         : rowIs(plan.big?.row, s.id) ? 'the big piece ' + plan.big.id
         : pat ? (pat.kit ? 'kit section ' + ref + '/' + pat.kit : 'pattern ' + pat.id)
         : rowIs(plan.big?.second?.row, s.id) ? 'the second change (above)'
         : i === plan.scenes.length - 1 && plan.big?.callback ? (plan.big.id === 'photo-bleed' ? 'the close, answering the hero in words, never its photograph again' : 'the close, calling back to the hero') : 'the scene layer';
       const what = shows(i);
-      out.push('    ' + String(s.id).padEnd(12) + ' ' + s.role + (s.bleed ? ' (data-bleed)' : '') + ' · ' + (H[s.heading] || s.heading) + ' · ' + (s.ground || '--p-bg') + ' · ' + build + (what ? ' · ' + cut(what, 90) : ''));
+      out.push('    ' + String(s.id).padEnd(12) + ' ' + s.role + (s.bleed ? ' (data-bleed)' : '') + ' · ' + (H[s.heading] || s.heading) + (s.size === 'statement' ? ' (.h-statement)' : '') + ' · ' + (s.ground || '--p-bg') + ' · ' + build + (what ? ' · ' + cut(what, 90) : ''));
     });
     const sc = get('scenes');
     if (sc) {

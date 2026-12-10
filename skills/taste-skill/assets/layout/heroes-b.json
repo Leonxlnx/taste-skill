@@ -809,7 +809,7 @@
    "from": "Hardware, vehicles, devices, games and events that set one short product or model name across the whole screen and stand the product in front of it, covering part of the letters, with a small line and one action in the lower corners",
    "demo": "hero-giant-word-behind.html",
    "face": "character",
-   "job": "The product's short name (one to six letters) is the h1, as wide as the container, a little under the middle; the product stands in front of it (its drawn width about 62% of the container), its base on the hero's foot, the letters showing through its gaps and on both sides; it may cross a letter's edge, never more than a third of any letter, at every width (heroes-b.js moves it to a gap or the word's end and scales it from its foot where it must). One small line says what it is (lower left, one line); the price and one button sit in the lower right.",
+   "job": "The product's short name (one to ten letters; heroes-b.js fits it to the container, the fewer the letters the taller) is the h1, as wide as the container, a little under the middle; the product stands in front of it (its drawn width about 62% of the container), its base on the hero's foot, the letters showing through its gaps and on both sides; it may cross a letter's edge, never more than a third of any letter, at every width (heroes-b.js moves it to a gap or the word's end and scales it from its foot where it must). One small line says what it is (lower left, one line); the price and one button sit in the lower right.",
    "types": {
     "product": 3,
     "gaming": 2,
@@ -828,13 +828,14 @@
      140
     ],
     "leading": 0.8,
+    "fit": "container",
     "lines": [
      1,
      1
     ],
-    "maxChars": 6,
+    "maxChars": 10,
     "maxCharsAt": {
-     "display": 6
+     "display": 10
     }
    },
    "grid": {

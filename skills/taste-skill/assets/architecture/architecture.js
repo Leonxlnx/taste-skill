@@ -180,7 +180,13 @@
       const clock = t.el.querySelector('[data-ar-clock]');
       if (clock) {
         const from = parseFloat(t.el.getAttribute('data-ar-from') || '0'), to = parseFloat(t.el.getAttribute('data-ar-to') || '24');
-        const h = from + (to - from) * p, mm = Math.floor((h % 1) * 6) * 10, txt = Math.floor(h) + ':' + String(mm).padStart(2, '0');
+        // the axis's own unit (clean-9d item 5; r25 Tracewell's request of 2.31 s read "0:00" to "2:10" in hours):
+        // data-ar-unit="h" (the default, 7:30), "min" (45 min), "s" (1.42 s, the decimals data-ar-to is written with) or
+        // "ms" (1,420 ms); data-ar-from and data-ar-to in that unit
+        const unit = t.el.getAttribute('data-ar-unit') || 'h', v = from + (to - from) * p;
+        const dec = Math.min(3, ((t.el.getAttribute('data-ar-to') || '').split('.')[1] || '').length);
+        const txt = unit === 'ms' ? Math.round(v).toLocaleString('en') + ' ms' : unit === 's' ? v.toFixed(dec) + ' s' : unit === 'min' ? Math.round(v) + ' min'
+          : Math.floor(v) + ':' + String(Math.floor((v % 1) * 6) * 10).padStart(2, '0');
         if (clock.textContent !== txt) clock.textContent = txt;
         // the hand clears the hour labels: a label under it (8px of air) steps back (clean-8b item 3)
         const hr = clock.getBoundingClientRect();

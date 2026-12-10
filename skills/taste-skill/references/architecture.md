@@ -111,9 +111,16 @@ every later step an h3 line at the kit's h3 size or larger, as `sticky-spine`, `
 section (`<div data-ar-track>`: `snap-chapters`, `day-journey`) is a transparent wrapper: its child
 `<section>`s are the page's sections, one `h2` each, direct children of the track. Neither the track
 nor the wrapper needs `data-scene`; no other wrapper element goes around the sections of the page.
+Its sections are the stage's steps, one row each in the section plan: the stage's row, then a row a step right after it
+whose words name it the stage's (hour two, screen three, chapter four, or a `stage` field). The plan deals those
+rows as the stage, never scenes of their own: a quiet scene on the stage's ground with the stage's heading, no picture
+role, no `data-bleed`, no library pattern; the gate's `stage-own` WARNs a step with a `data-bleed` or a `data-ground`
+of its own (r25 Tracewell: the plan dealt `#queue` a screen and `#path` a bleed on the light ground).
 `day-journey` is one held stage: the track is pinned a
 screen an hour for three or four hours, the hour's picture (`data-ar-state`) and the ground change while
-it is held, and the bar keeps the time. The stage carries the day's ground: `--ar-day-a`, `-b` and
+it is held, and the bar keeps the time (`data-ar-unit` on the track for an axis that is no time of day:
+`ms` or `s` for a request, `min`; the hand reads it). Its hours paint no ground of their own over the stage, under a
+cut too (scene.css). The stage carries the day's ground: `--ar-day-a`, `-b` and
 `-c` on `.ar-day` (the morning, midday and evening grounds of the palette); an hour takes no
 `data-ground` of its own over it. The kit holds the hue on the way (clean-8b; r24 Osteria f7: cream to
 a dark brown through a dead grey, `#c9c5c1`, the ground mixed with a fifth of the ink): where the

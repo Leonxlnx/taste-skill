@@ -147,7 +147,7 @@ export const BOOK_WHERE = {
   foot: "on the hero's foot, inside its .wrap after .hero-text",
   words: "in the hero's words column, under the lead (.hero__text)",
   section: 'in a short band right after the hero (main > section.book-after)',
-  nav: "in the nav's panel, opened by its main button (details.nav-book in .nav__actions)",
+  nav: "in the nav's panel, opened by its main button (details.nav-book in .nav__actions, or in place of a nav part's own action)",
   ride: 'on a compact bar right after the hero that rides under the nav (div.book-ride, sticky)',
 };
 export function bookMatch(plan, built) {

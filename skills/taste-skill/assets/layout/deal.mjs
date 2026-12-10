@@ -121,7 +121,10 @@ const BIG_FORMS = ['bleed', 'foot'];
 const nameChars = Number(opt('name-chars')) || 0;
 // a template whose h1 is the client's name takes it only when the name fits its limit at one of its scales (r15 Atelier
 // Ronne: a nine-character hero dealt to a thirteen-character name)
-const nameFits = h => !nameChars || !NAME_H1.includes(h.id) || scalesOf(h).some(sc => (maxCharsAt(h, sc) || 99) >= nameChars);
+// (a template that fits its word to the container, h1.fit, sets the name there too: giant-word-behind's six-letter limit
+// stood beside r25 Nordlicht's nine, while its script set any word across the container: its limit is now the fitted
+// word's, ten letters, and a longer name is not dealt it; clean-9d item 5)
+const nameFits = h => !nameChars || !(NAME_H1.includes(h.id) || h.h1?.fit) || scalesOf(h).some(sc => (maxCharsAt(h, sc) || 99) >= nameChars);
 
 // an even draw, away from the recent ones while others are left (the least recent of them when none is)
 function draw(list, weight, recent) {
@@ -254,7 +257,7 @@ const BOOK_PLACES = [
   { id: 'foot', often: true, how: "a one-row bar docked on the hero's foot: form.hero-book in the hero's .wrap right after .hero-text (the foot comment in assets/layout/hero-place.html)" },
   { id: 'words', how: "the day, time and party fields in the hero's words column, in place of its button row: form.hero-book inside .hero__text, under the lead (the words comment in hero-place.html)", fits: form => !['bleed', 'foot'].includes(form) },
   { id: 'section', often: true, how: 'a short booking band right after the hero: main > section.book-after with an h2 of a few words and the one-row form.hero-book, before the first content section (the section comment in hero-place.html)' },
-  { id: 'nav', how: "the nav's main button opens the booking panel: details.nav-book in .nav__actions, its summary the button (the booking words), the form.hero-book its panel; the hero keeps one plain button to the full form (the nav comment in hero-place.html)" },
+  { id: 'nav', how: "the nav's main button opens the booking panel: details.nav-book in .nav__actions or in a nav part's action place, its summary the button (the booking words), the form.hero-book its panel (the part's booking comment); the hero keeps one plain button to the full form (the nav comment in hero-place.html)" },
   { id: 'ride', how: 'a compact bar that rides under the nav once the visitor scrolls past the hero: div.book-ride right after the hero holding the form.hero-book; on phones leave it out (display: none under 640px): the hero button already leads to the booking, and a second one under the nav repeats it (the ride comment in hero-place.html)' },
 ];
 // foot and words stand inside the place hero's own words block (.hero__text); any other template on a booking page takes
@@ -337,7 +340,7 @@ const px1440 = ownSize ? hero.h1.size[0] : { quiet: 64, large: 84, display: 100 
 const nameHero = NAME_H1.includes(hero.id), shout = px1440 >= 80;
 // (a display size holds four words: about 30 characters at most, the name's own length on a name hero)
 const charsAt = shout && !nameHero ? Math.min(maxChars, 30) : maxChars;
-const scaleLine = scale + ' (data-hero-scale="' + scale + '" on the hero)' + ': ' + (ownSize ? "the template's own size, about " + hero.h1.size[0] + 'px at 1440 and ' + hero.h1.size[1] + 'px at 390' + (/^fitted/.test(String(hero.h1.token)) ? ', fitted to the headline by its script' : '') + ', set by its stylesheet' : SCALES[scale]) + '; at most ' + charsAt + ' characters' + ((hero.h1?.lines || [2])[0] === 1 ? ': one line at 1440 at this size (the template sets it on one line), and two lines at most at every narrower width, as house rule 1 holds every h1' : ', so it stays on two lines' + (scale === 'display' ? ' down to 1280' : '') + ', two lines at most at every width (house rule 1)')
+const scaleLine = scale + ' (data-hero-scale="' + scale + '" on the hero)' + ': ' + (hero.h1?.fit === 'container' ? "fitted by its script to the container's width at every width, the fewer the letters the taller (about 560px for four letters at 1440, 250px for nine)" : ownSize ? "the template's own size, about " + hero.h1.size[0] + 'px at 1440 and ' + hero.h1.size[1] + 'px at 390' + (/^fitted/.test(String(hero.h1.token)) ? ', fitted to the headline by its script' : '') + ', set by its stylesheet' : SCALES[scale]) + '; at most ' + charsAt + ' characters' + ((hero.h1?.lines || [2])[0] === 1 ? ': one line at 1440 at this size (the template sets it on one line), and two lines at most at every narrower width, as house rule 1 holds every h1' : ', so it stays on two lines' + (scale === 'display' ? ' down to 1280' : '') + ', two lines at most at every width (house rule 1)')
   + (shout ? '. A display size is for ' + (nameHero ? 'the name alone' : 'the client\'s name or a headline of four words or fewer') + ', alone in the hero: no second headline beside it (the lead at the lead size, a wordmark not as large); a headline of five words or more takes data-hero-scale="quiet" instead (40 to 64px), and the gate holds it there (hero-match)'
     : '. A headline of five words or more stays at this size or under it (40 to 64px), never larger; 80px and up only for a name or four words');
 const alignLine = !align ? null : align + (alignsOf(hero).length > 1 ? ' (data-hero-align="' + ALIGN_ATTR[align] + '" on the hero; the template takes ' + alignsOf(hero).join(' or ') + ')' : " (the template's only alignment)");
