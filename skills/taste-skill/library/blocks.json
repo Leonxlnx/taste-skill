@@ -4366,13 +4366,12 @@
   {
    "id": "sec-steps-sticky-rolling-numeral",
    "type": "section",
-   "does": "Three steps run down the left columns while one giant numeral stays in the middle of the screen on the right and rolls to each step's number as it passes.",
+   "does": "Three steps run down the left columns while one giant figure stays in the middle of the screen on the right and rolls to each step's own hour, day or year as it passes (never a...",
    "keywords": [
     "sticky",
     "scrub",
     "steps",
     "count",
-    "type",
     "ui",
     "step",
     "rolling",
@@ -4380,10 +4379,10 @@
     "left",
     "column",
     "giant",
+    "figure",
     "stay",
     "middle",
-    "screen",
-    "right"
+    "screen"
    ],
    "where": "assets/sections/sec-steps-sticky-rolling-numeral.html",
    "fits": [
@@ -4686,7 +4685,7 @@
   {
    "id": "sec-steps-pinned-rail-photo-words",
    "type": "section",
-   "does": "A centred heading over a held stage in three parts: a thin rail of four numbers at the left edge, one photograph on an offset tinted block in the middle, and the step's title...",
+   "does": "A centred heading over a held stage in three parts: a thin rail of the four steps' short names at the left edge (never numbers), one photograph on an offset tinted block in the...",
    "keywords": [
     "pin",
     "sticky",
@@ -4702,7 +4701,7 @@
     "held",
     "stage",
     "thin",
-    "number"
+    "short"
    ],
    "where": "assets/sections/sec-steps-pinned-rail-photo-words.html",
    "fits": [
