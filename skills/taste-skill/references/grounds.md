@@ -55,6 +55,13 @@ sage, painting), not a ground: `grounds.js` never paints the root or the body.
 
 Attributes: `data-src` and `data-focus` (photo grounds), `data-time` and `data-horizon` (sky), `data-mark` (a path in a 100 x 100 box) or `data-initials` (mark), `data-motion="sway"` (leaves), `data-plant="none"` (window without the pot plant), `data-edge` with `--gr-next` and `data-change="wipe"` with `--gr-prev` (changes). Tones: `--gr-a` base, `--gr-b` second tone, `--gr-c` third, `--gr-ink` detail; each ground sets its own defaults from `--bg`, `--surface`, `--ink`, `--muted`, `--accent` in `grounds.css`. Light grounds (`palette: light`) go on a light band of a dark page.
 
+A treated photograph (`photo`, `duotone`, `halftone`, `dither`) is the ground's own box: `data-src` names the file, `role="img"` and an `aria-label` say what it shows, and the same photograph as an `<img>` inside `<noscript>` stands for a page without script. Never an `<img>` under the painted ground: the canvas covers it, and the gate's `empty-visual` FAILs a picture that shows nothing (r23 Feld: its duotone painted over the hero's `<img>`, and the builder found this form only after two rounds).
+```html
+<div class="hero__bg" data-ground="duotone" data-quiet="none" data-src="assets/img/hall.webp" role="img" aria-label="The hall in timber, the morning light on its floor">
+  <noscript><img src="assets/img/hall.webp" alt="The hall in timber, the morning light on its floor"></noscript>
+</div>
+```
+
 ## The product screen (`screen`)
 
 The software pages that read as finished carry the product itself at full bleed: the real app, large, cut by the edge of the screen. `screen` sets the page's own product screen that way; it paints nothing.

@@ -329,7 +329,7 @@ export function studyLib(grounds, typeIdea = false) {
         const k = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116); const fx = k(X), fy = k(Y), fz = k(Z); return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)]; };
       const seen = new Set();
       for (const img of document.querySelectorAll('main img')) {
-        if (img.closest(WINDOW + ', [role="img"]:not(picture), .three, [data-three], [data-drawn], svg') || /^(built|drawn|render)/i.test(img.getAttribute('data-source') || '') || img.classList.contains('three-still') || img.classList.contains('three-poster')) continue;
+        if (img.closest(WINDOW + ', [role="img"]:not(picture), .three, [data-three], [data-drawn], svg') || /^(built|drawn|render|illustration)/i.test(img.getAttribute('data-source') || '') || img.classList.contains('three-still') || img.classList.contains('three-poster')) continue;
         const src = img.currentSrc || img.src; if (!src || /\.svg(\?|$)|^data:image\/svg/i.test(src) || seen.has(src.replace(/-\d+(x\d+)?(\.\w+)$/, '$2'))) continue;
         const r = img.getBoundingClientRect(); if (r.width * r.height < 200 * 150 && img.naturalWidth * img.naturalHeight < 400 * 300) continue;
         try { if (!img.complete) await img.decode(); } catch { continue; }
@@ -999,7 +999,7 @@ export const studyMod = {
         const files = new Set(), corners = [];
         for (const im of document.querySelectorAll('main img')) {
           const src = im.currentSrc || im.src || '';
-          if (!im.naturalWidth || /\\.svg(\\?|#|$)|^data:image\\/svg/i.test(src) || im.closest('[data-ui], [data-three], .three, [aria-hidden="true"], svg') || /^(built|drawn)/.test(im.dataset.source || '') || im.matches('.three-still, .three-poster')) continue;
+          if (!im.naturalWidth || /\\.svg(\\?|#|$)|^data:image\\/svg/i.test(src) || im.closest('[data-ui], [data-three], .three, [aria-hidden="true"], svg') || /^(built|drawn|render|illustration)/.test(im.dataset.source || '') || im.matches('.three-still, .three-poster')) continue;
           const r = im.getBoundingClientRect(); if (r.width < 160 || r.height < 120) continue;
           files.add(src.split(/[?#]/)[0].split('/').pop().replace(/-\\d{2,4}(x\\d{2,4})?(?=\\.[a-z0-9]+$)/i, ''));
           if (r.width >= innerWidth * 0.9) continue;   // edge to edge: square by the screen's edge

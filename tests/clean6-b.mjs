@@ -15,6 +15,13 @@
 //           sections touching with no air (r23 Osteria f8, the wine over the room) FAIL, a collage's own overlap and the
 //           same two photographs with the sections' air between them pass; a strip of the hero fixed to the screen after
 //           the hero has left FAILs, the same strip scrolling away with the hero passes.
+//   item 6  the gate's contradictions: motion-missing counts a held stage on a page over eight screens (rule-checks.mjs
+//           on a ten-screen page whose one moment is the kit's spine); motion-big passes the kit's held column as
+//           delivered (its demo, 39.6% of the screen) and bigVerdict judges a dealt track's stage by its own area;
+//           script-twice reads a comment as text (lib/script-tags.mjs); a render is no photograph (photo-set in
+//           consistency.mjs, subject-repeat in layout-check.js) and a dealt display hero that is the name keeps
+//           copy-headline quiet (lib/display-name.mjs), their twins as photographs and a large hero still told; the dealt
+//           opening is built (lib/opening-drift.mjs); the held stage's row takes no data-bleed (scene-deal.mjs).
 //   TASTE_SKILL_TMP=<dir> node tests/clean6-b.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -80,6 +87,15 @@ fs.writeFileSync(path.join(dir, 'pics-collage.html'), two('.ly-collage{position:
 const strip = (fixed) => head(`.hero{position:relative} .picks{${fixed ? 'position:fixed;left:80px;bottom:24px' : 'position:absolute;left:80px;bottom:24px'};display:flex;gap:16px;z-index:5} .picks img{width:72px;height:72px;object-fit:cover}`).replace('<div class="wrap"><h1>Pasta made this afternoon</h1></div></section>', `<div class="wrap"><h1>Pasta made this afternoon</h1></div><div class="picks"><button type="button"><img alt="" src="${photo('#b08a5a')}">Tagliatelle</button><button type="button"><img alt="" src="${photo('#a07a4a')}">Pappardelle</button></div></section>`) + `<section class="section" id="next" style="min-height:120vh"><div class="wrap"><h2>Rolled before six</h2></div></section>` + tail;
 fs.writeFileSync(path.join(dir, 'strip-fixed.html'), strip(true));
 fs.writeFileSync(path.join(dir, 'strip-flow.html'), strip(false));
+// item 6: a page of ten screens whose one scroll moment is the kit's spine; renders and a display name; their twins
+fs.writeFileSync(path.join(dir, 'long-spine.html'), spine('', null).replace('<section class="section" id="after"', '<section class="section" id="filler" style="min-height:700vh"><div class="wrap"><h2>The menu, the wine and the room</h2><p>A long plain part.</p></div></section><section class="section" id="after"'));
+const renders = (made, scale) => `<!doctype html><html lang="en" data-type="product"><head><meta charset="utf-8"><title>Nordlicht: a reading lamp from Hamburg</title><style>body{margin:0;font:18px/1.5 system-ui;background:#f2efe9;color:#222} header{height:72px;display:flex;align-items:center;padding:0 80px} section{padding:96px 80px;min-height:80vh;box-sizing:border-box} h1{font-size:120px;margin:0;line-height:1} figure{margin:24px 0 0;width:520px;height:390px} figure img{width:100%;height:100%;object-fit:cover;display:block} .row{display:flex;gap:40px}</style></head>
+<body><header><a class="nav__logo" href="#top" aria-label="Nordlicht, to the top">Nordlicht</a></header><main>
+<section class="hero" id="top" data-hero-scale="${scale}"><h1>Nordlicht</h1><p>An aluminium reading lamp, machined in Hamburg, 290 euros.</p><figure><img alt="The lamp, raw finish" data-source="${made ? 'render' : 'library-101'}" data-subject="reading lamp, raw finish" src="${raster([232, 228, 220], 320, 240)}"></figure></section>
+<section id="light"><h2>Turn it down as the evening goes</h2><div class="row"><figure><img alt="The lamp at full light" data-source="${made ? 'render' : 'library-102'}" data-subject="reading lamp, raw finish" src="${raster([40, 34, 30], 320, 240)}"></figure><figure><img alt="The lamp turned low" data-source="${made ? 'render' : 'library-103'}" data-subject="reading lamp, raw finish" src="${raster([120, 70, 30], 320, 240)}"></figure></div></section>
+<section id="order"><h2>Order the lamp</h2><p>290 euros, sent from Hamburg in two days.</p></section></main></body></html>`;
+fs.writeFileSync(path.join(dir, 'renders-made.html'), renders(true, 'display'));
+fs.writeFileSync(path.join(dir, 'renders-photo.html'), renders(false, 'large'));
 fs.writeFileSync(path.join(dir, 'beats-small.html'), spine('.ar-on .ar-spine .ar-step p.cap{font-size:16px;margin:0}', [0, 1, 2].map((n) => `<article class="ar-step" data-ar-step="${n}"><p class="cap">${['Flour and eggs at two', 'Rolled thin by four', 'Cut before six'][n]}</p></article>`).join('')));
 
 const server = createStaticServer(dir, { page: path.join(dir, 'beats-kit.html') });
@@ -170,6 +186,92 @@ try {
     const L = await laps('strip-flow.html');
     assert(!L.F.some((f) => /part of the hero/.test(f.msg)), 'the strip that scrolls away with the hero passes: ' + say(L.F));
     ok('the strip that leaves with the hero: nothing told');
+  }
+  // item 6: the gate's contradictions the r23 builders hit
+  {
+    const lib = (f) => import(pathToFileURL(path.join(SKILL, 'scripts', f)).href);
+    const { motionRuleMod } = await lib('rule-checks.mjs');
+    const { bigVerdict, bigEnough } = await lib('lib/motion-stage.mjs');
+    const { scriptTags } = await lib('lib/script-tags.mjs');
+    const { openingDrift } = await lib('lib/opening-drift.mjs');
+    const { displayName } = await lib('lib/display-name.mjs');
+    const { dealScenes } = await lib('scene-deal.mjs');
+    // the motion block of rule-checks.mjs in a stand-in for consistency.mjs's module context, at 1440
+    const motion = async (url) => {
+      const errors = [];
+      const openTab = async ({ width = 1440, height = 900, mobile = false } = {}) => {
+        const { targetId } = await chrome.call('Target.createTarget', { url: 'about:blank' });
+        const { sessionId } = await chrome.call('Target.attachToTarget', { targetId, flatten: true });
+        const S = (m, p, t = 300000) => chrome.call(m, p, sessionId, t);
+        await S('Page.enable'); await S('Runtime.enable');
+        await S('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+        const ev = async (expression, t = 300000) => { const r = await S('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, t); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
+        return { send: (m, p, t) => S(m, p, t), eval: ev, async goto(u) { await S('Page.navigate', { url: u }); for (let i = 0; i < 150 && (await ev('document.readyState')) !== 'complete'; i++) await new Promise((x) => setTimeout(x, 100)); }, close: () => chrome.call('Target.closeTarget', { targetId }) };
+      };
+      const F = await motionRuleMod.run({ cdp: { send: (m, p) => chrome.call(m, p) }, url, width: 1440, first: true, openTab, waitReady: async (t) => { await t.eval('new Promise((r) => setTimeout(r, 1200))'); }, safe: async (n, fn) => { try { return await fn(); } catch (e) { errors.push(n + ': ' + e.message); return null; } } });
+      assert.deepEqual(errors, [], 'the motion block ran: ' + errors.join(' | '));
+      return F;
+    };
+    const M = await motion(`http://127.0.0.1:${port}/long-spine.html`);
+    assert(!M.some((f) => f.check === 'motion-missing' && /scroll moments/.test(f.sel)), 'a page of ten screens whose one moment is a held stage counts it: ' + say(M));
+    ok('motion-missing on a ten-screen page: the held spine counts as its scroll moment');
+    const kit = createStaticServer(path.join(SKILL, 'assets'), { page: path.join(SKILL, 'assets', 'architecture', 'demo', 'held-column.html') });
+    const kport = await listenLocal(kit, 5582, 5590);
+    try {
+      const D = await motion(`http://127.0.0.1:${kport}/architecture/demo/held-column.html`);
+      assert(!D.some((f) => f.check === 'motion-big'), 'the kit\'s held column passes motion-big as delivered: ' + say(D));
+      ok('motion-big: the kit\'s held-column demo passes as delivered');
+    } finally { kit.close(); }
+    const st = (share, area, track) => ({ share, area, track, sel: 'x', screens: 2 });
+    assert(bigEnough(st(0.39, 0.396, true)) && !bigEnough(st(0.39, 0.396, false)) && !bigEnough(st(0.2, 0.396, true)) && !bigEnough(st(0.25, 0.26, true)) && bigEnough(st(0.45, 0.5, false)), 'bigEnough: a dealt track\'s stage by its own area, else 40% of the screen');
+    assert(bigVerdict([st(0.3, 0.6, false), st(0.38, 0.4, true)]).pass && !bigVerdict([st(0.3, 0.6, false)]).pass, 'bigVerdict passes the page on one stage');
+    ok('bigEnough and bigVerdict: 39% of a 39.6% track passes, the same off a track or 20% of it does not');
+    // script-twice reads comments as text
+    const page = '<!-- PLAN ... starter: <script type="module" src="assets/layout/heroes-a.js"></script> --><body><script type="module" src="assets/layout/heroes-a.js"></script><script src="assets/architecture/architecture.js" defer></script></body>';
+    const tags = scriptTags(page), key = (k) => tags.filter((t) => t.key === k).length;
+    assert(key('assets/layout/heroes-a.js') === 1 && key('assets/architecture/architecture.js') === 1, 'a <script> line in a comment is no second load: ' + JSON.stringify(tags));
+    assert.equal(scriptTags(page.replace('<!--', '').replace('-->', '')).filter((t) => t.key === 'assets/layout/heroes-a.js').length, 2, 'two real loads are two');
+    ok('script-twice: the plan\'s <script> line in a comment is text; two real loads are still two');
+    // the dealt opening
+    const plan = { opening: { id: 'sheet-rises', row: '#pasta' } };
+    assert(/no element with data-opening="sheet-rises"/.test((openingDrift('<section class="hero"></section>', plan)[0] || {}).msg || ''), 'a dealt opening missing FAILs deal-drift');
+    assert(/loads no openings\.js/.test((openingDrift('<section class="hero" data-opening="sheet-rises"></section>', plan)[0] || {}).msg || ''), 'an opening without its runtime FAILs');
+    assert.deepEqual(openingDrift('<section class="hero" data-opening="sheet-rises"></section><script defer src="assets/openings/openings.js"></script>', plan), [], 'the opening laid and its runtime loaded passes');
+    assert.deepEqual(openingDrift('<section class="hero"></section>', { opening: null }), [], 'a plan without an opening asks for none');
+    ok('deal-drift: the dealt opening missing, or without openings.js, FAILs; built, it passes');
+    // the held stage's row takes no data-bleed
+    const rows = ['#top', '#install', '#trace', '#span', '#pricing', '#close'].map((id) => ({ id }));
+    // (the big piece's own row takes the bleed first: here a photo-bleed big piece set on the held stage's row)
+    const big = { id: 'photo-bleed', row: '#trace', role: 'bleed' };
+    let bled = 0;
+    for (let seed = 1; seed <= 60; seed++) {
+      const was = dealScenes(rows, big, { page: 'software', picture: { family: 'screen' }, seed }).find((x) => x.id === '#trace');
+      if (was.bleed) bled++;
+      const t = dealScenes(rows, big, { page: 'software', picture: { family: 'screen' }, seed, heldRow: '#trace' }).find((x) => x.id === '#trace');
+      assert(!t.bleed && t.role !== 'bleed', 'the held stage\'s row takes no bleed (seed ' + seed + '): ' + JSON.stringify(t));
+    }
+    assert.equal(bled, 60, 'without the held row the deal bleeds #trace, the big piece\'s row');
+    ok(`scene-deal: the held stage's row takes no data-bleed on 60 seeds (without heldRow ${bled} of them bled it)`);
+    // a render is no photograph, and a dealt display hero that is the name
+    assert(displayName({ h1: { text: 'Nordlicht' }, heroScale: 'display', title: 'Nordlicht: a reading lamp from Hamburg', brand: '' }) && !displayName({ h1: { text: 'Nordlicht' }, heroScale: 'large', title: 'Nordlicht: a lamp' }) && !displayName({ h1: { text: 'Lamp' }, heroScale: 'display', title: 'Nordlicht: a lamp', brand: 'Nordlicht, to the top' }), 'displayName: the dealt display hero that is the name');
+    const cons = async (name) => {
+      const r = await runCheck([path.join(SKILL, 'scripts', 'consistency.mjs'), path.join(dir, name + '.html'), '--quick', '--type', 'product', '--widths', '1440', '--json', '--no-sweep', '--no-narrow', '--profile', path.join(dir, 'cprofile'), '--out', path.join(dir, 'c-' + name), '--no-address', '--no-motion-hooks', '--no-story', '--no-choices', '--no-rules', '--no-study', '--no-phone2', '--port', '5591'], dir, 480000);
+      if (r.timedOut || ![0, 1].includes(r.status)) throw new Error(name + ': ' + (r.error || r.stderr).toString().slice(0, 600));
+      return JSON.parse(r.stdout.slice(r.stdout.indexOf('{'))).widths.flatMap((w) => w.findings);
+    };
+    const lay = async (name) => {
+      const r = await runCheck([path.join(SKILL, 'assets', 'layout', 'check.mjs'), '--url', path.join(dir, name + '.html'), '--profile', path.join(dir, 'lprofile'), '--sizes', '1440x900', '--json', '--no-stress'], dir, 300000);
+      if (r.timedOut || ![0, 1].includes(r.status)) throw new Error(name + ' (layout): ' + (r.error || r.stderr).toString().slice(0, 600));
+      return r.stdout;
+    };
+    const made = await cons('renders-made'), photo = await cons('renders-photo');
+    const oneWord = (F) => F.some((f) => f.check === 'copy-headline' && /the h1 has 1 word/.test(f.msg));
+    assert(!made.some((f) => f.check === 'photo-set') && !oneWord(made), 'renders are no photographs and the display name keeps copy-headline quiet: ' + JSON.stringify(made.filter((f) => ['photo-set', 'copy-headline'].includes(f.check))));
+    assert(photo.some((f) => f.check === 'photo-set') && oneWord(photo), 'the same pictures as photographs are graded, and a one-word h1 at the large scale WARNs: ' + JSON.stringify(photo.filter((f) => ['photo-set', 'copy-headline'].includes(f.check))));
+    ok('photo-set and copy-headline: renders and the dealt display name told nothing; as photographs at the large scale, both told');
+    const lm = await lay('renders-made'), lp = await lay('renders-photo');
+    assert(!/subject-repeat/.test(lm) && /subject-repeat/.test(lp), 'subject-repeat leaves renders out and still reads photographs: ' + lm.slice(0, 300) + ' | ' + lp.slice(0, 300));
+    ok('subject-repeat: three renders of one lamp told nothing, the same as photographs told');
   }
   // item 4: the strip of the whole page, by the wheel (inspect.mjs runs its own Chrome)
   {

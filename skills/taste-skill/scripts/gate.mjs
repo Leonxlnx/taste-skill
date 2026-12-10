@@ -45,7 +45,9 @@
   comment): the deal that counts is the whole deal the plan comment's moments part matches, else the latest whole
   deal; a moment of it missing with no moment dealt after it standing in, a moment the plan names missing, a dealt
   scene missing, or a place hero dealt bleed, split or name built as band, FAILs, naming the history.json line and the
-  page line that decided it; another hero form, close or composition WARNs; the fix names the file to copy from.
+  page line that decided it, and so does a dealt opening move (plan.json opening) with no data-opening of its id on the
+  page or no openings.js (lib/opening-drift.mjs); another hero form, close or composition WARNs; the fix names the file
+  to copy from.
   hero-match: the built hero's composition at 1440x900 (check.mjs's hero signature: where the words stand, where the
   picture stands, the headline's size band and alignment) against the dealt hero's in plan.json (its heroes.json sig, the
   form's for a place form or an across headline, turned to the dealt scale and alignment): a composition other than the
@@ -160,6 +162,8 @@ import { writeJson as writeJsonSafe, writeNew, moveFile, copyFile, keepTimes, en
 import { fileURLToPath } from 'node:url';
 import { licence } from './lib/composed.mjs';
 import { deadlineMs } from './lib/deadline.mjs';
+import { scriptTags } from './lib/script-tags.mjs';
+import { openingDrift } from './lib/opening-drift.mjs';
 
 const SELF = fileURLToPath(import.meta.url);
 const here = path.dirname(SELF);
@@ -530,8 +534,9 @@ function staticChecks(page, html, proj, files) {
   // a script loaded twice, or a module loaded as a classic script (the bakery's second <script src="assets/system.js"
   // defer>: an import.meta SyntaxError on every load)
   if (html && page) {
-    const tags = [...html.matchAll(/<script\b([^>]*)>/gi)].map(m => ({ src: (m[1].match(/\bsrc\s*=\s*["']([^"']+)["']/i) || [])[1], mod: /\btype\s*=\s*["']?module/i.test(m[1]) }))
-      .filter(t => t.src && !/^(https?:)?\/\//i.test(t.src)).map(t => ({ ...t, key: t.src.replace(/^\.\//, '').split(/[?#]/)[0] }));
+    // (lib/script-tags.mjs: a comment is text, never a tag; the plan copied into the page's comment names the starter's
+    // <script> lines, and r23 Feld and Osteria FAILed script-twice on it, clean-6b item 6)
+    const tags = scriptTags(html);
     const told = new Set();
     for (const { src, key } of tags) {
       const all = tags.filter(t => t.key === key);
@@ -875,6 +880,7 @@ async function dealDrift(html, dot, kind, page, frame, source) {
       if (type && !builds(type) && next) warns.push({check:'deal-drift',where:'type ' + machine.type,msg:'The page sets ' + next.id + ', the next face the plan dealt, in place of ' + machine.type + ': fine when the first did not fit (its headline left the screen, it could not set the words); name why in the report.',fix:'keep ' + next.id + ' and say in the report why ' + machine.type + ' did not fit'});
       else if (type && !builds(type)) record('type',machine.type,[frame.display,frame.text].join(', '));
     }
+    fails.push(...openingDrift(live, machine));
     return { fails, warns };
   }
   let mo;
@@ -959,9 +965,9 @@ async function dealDrift(html, dot, kind, page, frame, source) {
       if (c && !/<section\b[^>]*\sdata-own(?:[\s=>])/i.test(live) && COMP_MARK[c] && !COMP_MARK[c][0].test(live)) fails.push({ check: 'deal-drift', where: `composition ${key} ${c}`, msg: `The plan requires one ${c} composition for ${key} and the page has none, so build the section with ${COMP_MARK[c][1]}.`, fix: `build it: ${COMP_MARK[c][1]}; a part the brief cannot fill: deal again (start.mjs plan --has), or waive it with the reason` });
     }
   }
+  fails.push(...openingDrift(live, machine));
   return { fails, warns };
 }
-
 // ---------------------------------------------------------------- the copy: copy-lint.mjs on the words the page shows
 // a FAIL blocks like any other (copy-slop-word, copy-stock-phrase, copy-residue, copy-withheld, a device past twice its budget);
 // a WARN is listed and never blocks. A page file with sections is linted as written; a dev server's page, or a built

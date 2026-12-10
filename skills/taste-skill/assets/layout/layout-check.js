@@ -981,6 +981,9 @@ window.lyFinish = async function lyFinish(opts = {}) {
     const stem = u => String(u || '').split(/[?#]/)[0].split('/').pop().replace(/[-_@](\d{2,4}w?|\d+x\d+|\dx)(?=\.\w+$)/i, '').replace(/\.\w+$/, '');
     const by = new Map();
     for (const i of document.images) {
+      // (a render, a built still or a drawing is no photograph: r23 Nordlicht's code-made lamp renders, one subject in
+      // three states, were told as one subject photographed twice; clean-6b item 6)
+      if (/^(built|drawn|render|illustration)/i.test(i.getAttribute('data-source') || '') || i.closest('[data-source^="render"]')) continue;
       const sub = (i.getAttribute('data-subject') || '').trim().toLowerCase(); if (!sub || /^(product|stand-in|detail|client|photo|picture|image|illustration|person|people)$/.test(sub)) continue;
       const r = i.getBoundingClientRect(); if (r.width < 120 || r.height < 80) continue;
       if (!by.has(sub)) by.set(sub, new Map());

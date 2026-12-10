@@ -60,7 +60,7 @@ import { serveFolder, pageRoot } from './lib/serve.mjs';
 import { writeFile, ensureDir, copyFile } from './lib/files.mjs';
 import { runNode } from './lib/proc.mjs';
 import { FRAME_SHARE } from './craft-checks.mjs';
-import { findStages, filmStage, stageLib, CHANGE_MIN, FRAMES } from './lib/motion-stage.mjs';
+import { bigMoments, bigEnough, bigVerdict, stageLib, BIG, CHANGE_MIN, FRAMES } from './lib/motion-stage.mjs';
 
 const SELF = fileURLToPath(import.meta.url);
 const HERE = path.dirname(SELF);
@@ -296,7 +296,7 @@ async function main() {
   // the same, as data (a test or a script reads it)
   writeFile(path.join(out, 'inspect.json'), JSON.stringify({ page: pageName, at: new Date().toISOString(), seconds: Math.round((Date.now() - T0) / 1000), film: { stages: film.stages.map(({ files, ...s }) => ({ ...s, frames: files.length })), parts: film.parts.map(({ files, ...p }) => ({ ...p, frames: files.length })) }, strip: strip.map(({ file, ...f }) => f), views: views.map((v) => ({ width: v.W, found: v.found, sections: v.sections.map(({ files, ...s }) => s), visuals: v.visuals.map((x) => ({ ...x, px: x.px ? (({ groundRGB, ...p }) => p)(x.px) : null, hints: hintLines(x) })) })) }, null, 1) + '\n');
   const crops = views.flatMap((v) => v.visuals.map((x) => x.file));
-  { const big = film.stages.filter((s) => s.share >= CHANGE_MIN);
+  { const big = film.stages.filter((s) => s.big);
     console.log(`filmed: ${film.stages.length} held stage${film.stages.length === 1 ? '' : 's'}${film.stages.length ? ' (' + film.stages.map((s) => `${s.id} ${Math.round(s.share * 100)}% over ${s.screens} screens`).join(', ') + ')' : ''}, ${film.parts.length} other scroll part${film.parts.length === 1 ? '' : 's'}${big.length ? '' : '; no big moment: no stage is held for a screen of scroll while ' + Math.round(CHANGE_MIN * 100) + '% of the screen changes (references/motion.md, The peak)'}`); }
   console.log(`inspect: ${views.map((v) => `${v.visuals.length} visual${v.visuals.length === 1 ? '' : 's'} at ${v.W}`).join(', ')}; ${views[0].sections.length} sections at 1440 (${Math.round((Date.now() - T0) / 1000)} s)`);
   console.log(`open: ${sheets.map((f) => relOut(f)).join(', ')}, then each crop at full size; the hints are in ${relOut('inspect.md')}`);
@@ -867,12 +867,13 @@ async function filmMoments(B, url, tmp) {
   await ev(`new Promise(r => { const t = performance.now(), kit = !!document.querySelector('script[src*="system.js"]'); (function w() { if (document.documentElement.dataset.ready || performance.now() - t > (kit ? 6000 : 1200)) r(1); else setTimeout(w, 50); })(); })`);
   await ev('document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 4000))]).then(() => 1) : 1');
   const tab = { eval: (x) => ev(x), send: (m, p) => S(m, p) };
-  const found = await findStages(tab);
+  // (the gate's own measure: lib/motion-stage.mjs bigMoments with the same BIG, and its bigEnough judges each stage, so the
+  // close look and motion-big never disagree on the big moment; clean-6b item 6)
+  const found = await bigMoments(tab, { ...BIG, full: 1 / 3 });
   const stages = [];
-  for (const [i, st] of found.stages.slice(0, 5).entries()) {
-    const f = await filmStage(tab, st, { vw: found.vw, vh: found.vh, full: 1 / 3 });
-    const files = f.frames.map((fr, k) => { if (!fr.jpeg) return null; const p = path.join(tmp, `f${i + 1}-${k}.jpg`); writeFile(p, Buffer.from(fr.jpeg, 'base64')); return p; }).filter(Boolean);
-    stages.push({ id: 'F' + (i + 1), sel: st.sel, y0: st.y0, y1: st.y1, screens: st.screens, area: st.area, share: f.share, files, cut: await stageCut(ev, st) });
+  for (const [i, st] of found.stages.entries()) {
+    const files = (st.frames || []).map((fr, k) => { if (!fr.jpeg) return null; const p = path.join(tmp, `f${i + 1}-${k}.jpg`); writeFile(p, Buffer.from(fr.jpeg, 'base64')); return p; }).filter(Boolean);
+    stages.push({ id: 'F' + (i + 1), sel: st.sel, y0: st.y0, y1: st.y1, screens: st.screens, area: st.area, track: st.track, share: st.share, big: bigEnough(st), files, cut: await stageCut(ev, st) });
   }
   // the other scroll parts: each as it crosses the screen, from its top at the lower edge to its bottom at the upper
   await ev('(' + stageLib.toString() + ')()');
@@ -921,7 +922,7 @@ async function drawFilm(B, film, out, tmp, page) {
   if (!film.stages.length && !film.parts.length) return;
   const day = new Date().toISOString().slice(0, 16).replace('T', ' ');
   const row = (x, label) => `<div class="s"><p class="l"><b>${x.id}</b>${esc(x.sel)} ${esc(label)}</p><div class="f">${x.files.map((f) => `<img src="${esc(B.url(f))}" width="480" height="300">`).join('')}</div></div>`;
-  const body = [...film.stages.map((s) => row(s, `held for ${s.screens} screen${s.screens === 1 ? '' : 's'} of scroll, ${Math.round(s.share * 100)}% of the screen changes inside it${s.share >= CHANGE_MIN ? '' : ' (under ' + Math.round(CHANGE_MIN * 100) + '%: no big moment)'}`)),
+  const body = [...film.stages.map((s) => row(s, `held for ${s.screens} screen${s.screens === 1 ? '' : 's'} of scroll, ${Math.round(s.share * 100)}% of the screen changes inside it${s.big ? '' : ' (under ' + Math.round(CHANGE_MIN * 100) + '%: no big moment)'}`)),
     ...film.parts.map((p) => row(p, 'as it crosses the screen'))].join('');
   const style = 'body{margin:0;background:#2b2b2b;color:#ededed;font:14px/1.35 "Segoe UI",system-ui,Arial,sans-serif;padding:20px;width:1476px}h1{font-size:16px;font-weight:600;margin:0 0 14px}.s{margin:0 0 22px}.l{margin:0 0 6px}.l b{display:inline-block;background:#ededed;color:#111;padding:1px 7px;margin-right:8px}.f{display:grid;grid-template-columns:repeat(3,480px);gap:12px}.f img{display:block;background:#444}';
   await sheet(B, `<!doctype html><meta charset="utf-8"><style>${style}</style><h1>Filmed with motion on at 1440: ${esc(page)}, ${day}. Six frames, in scroll order, across each held stage (F) and each other scroll part (P)</h1>${body}`, 1516, path.join(out, 'moments-1440.jpg'), tmp, 'moments');
@@ -1116,10 +1117,10 @@ function writeNotes(views, o) {
     else if (!f.stages.length && !f.parts.length) L.push('Nothing on the page is held on screen or follows the scroll: there is no strip. Every page takes one big moment (' + q + 'references/motion.md' + q + ').', '');
     else {
       L.push('Open ' + q + 'moments-1440.jpg' + q + ': six frames in scroll order across each part. Look at the move, not at one still: does half the screen change, do the frames differ from each other, is every frame a finished composition with whole words?', '');
-      for (const s of f.stages) L.push('- ' + s.id + ': ' + q + s.sel + q + ' is held for ' + s.screens + ' screen' + (s.screens === 1 ? '' : 's') + ' of scroll (from ' + s.y0 + ' to ' + s.y1 + 'px); ' + pc(s.share) + ' of the screen changes inside it' + (s.share >= CHANGE_MIN ? '.' : ' (' + pc(CHANGE_MIN) + ' at least for a big moment' + (s.area < CHANGE_MIN ? '; the stage covers ' + pc(s.area) + ' of the screen' : '') + ').'));
+      for (const s of f.stages) L.push('- ' + s.id + ': ' + q + s.sel + q + ' is held for ' + s.screens + ' screen' + (s.screens === 1 ? '' : 's') + ' of scroll (from ' + s.y0 + ' to ' + s.y1 + 'px); ' + pc(s.share) + ' of the screen changes inside it' + (s.big ? (s.share < CHANGE_MIN ? ' (the architecture\'s held stage, ' + pc(s.area) + ' of the screen, changes over most of it: a big moment as delivered).' : '.') : ' (' + pc(CHANGE_MIN) + ' at least for a big moment' + (s.area < CHANGE_MIN ? '; the stage covers ' + pc(s.area) + ' of the screen' : '') + ').'));
       for (const s of f.stages) for (const c of s.cut || []) L.push('- ' + s.id + ' cut: the ' + c.tag + ' "' + c.text + '" sits ' + c.by + 'px under ' + c.under + ' at frame ' + (c.at + 1) + ' of the hold: give the stage the nav\'s height on top (' + q + '--ar-top' + q + ' / ' + q + '--nav' + q + ') or start the words lower.');
       for (const p of f.parts) L.push('- ' + p.id + ': ' + q + p.sel + q + ', as it crosses the screen (from ' + p.y0 + ' to ' + p.y1 + 'px).');
-      if (!f.stages.some((s) => s.share >= CHANGE_MIN)) L.push('', 'No big moment: no stage is held for a screen of scroll or more while ' + pc(CHANGE_MIN) + ' of the screen changes inside it. Build the big moment the plan dealt, as dealt; the motion-big check of the gate FAILs the page without one.');
+      if (!bigVerdict(f.stages).pass) L.push('', 'No big moment: no stage is held for a screen of scroll or more while ' + pc(CHANGE_MIN) + ' of the screen changes inside it. Build the big moment the plan dealt, as dealt; the motion-big check of the gate FAILs the page without one.');
       L.push('');
     }
   }

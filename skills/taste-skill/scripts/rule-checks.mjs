@@ -363,7 +363,7 @@ export const LOAD_WATCH = `(() => {
   };
 })();`;
 
-import { bigMoments, holdBeats, CHANGE_MIN } from './lib/motion-stage.mjs';
+import { bigMoments, holdBeats, bigVerdict, BIG, CHANGE_MIN } from './lib/motion-stage.mjs';
 
 export function motionLib() {
   if (window.__rm) return 1;
@@ -430,12 +430,23 @@ export function motionLib() {
   // timer alone can fire before one on a busy machine
   const pause = (ms) => new Promise((r) => { const t = setTimeout(() => r(), ms + 400); requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(t); setTimeout(r, ms); })); });
   // one scroll step: read at once and again after the wait, so a reveal that runs in between is caught
-  async function walk(stepPx, wait) {
+  // the scroll ranges of the held stages: an architecture's track, a kit scene's stage, and the box a sticky part is held
+  // in (taller than a screen and a half), from its top a screen below the screen's top to its end
+  function heldRanges() {
+    const H = innerHeight, out = [];
+    const add = (e) => { const r = e.getBoundingClientRect(); if (r.height > H * 1.4) out.push([r.top + scrollY - H, r.bottom + scrollY - H * 0.5]); };
+    for (const e of document.querySelectorAll('[data-ar-track], [data-big-scene]')) add(e);
+    let n = 0;
+    for (const e of document.querySelectorAll('main *')) { if (++n > 6000) break; if (getComputedStyle(e).position === 'sticky' && e.parentElement && !e.closest('header, nav')) add(e.parentElement); }
+    return out;
+  }
+  async function walk(stepPx, wait, fine = stepPx) {
     document.documentElement.style.scrollBehavior = 'auto';
     if (document.body) document.body.style.scrollBehavior = 'auto';
     const max = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
     scrollTo(0, 0); await pause(wait);
-    for (let y = 0; S.steps.length < 140; y += stepPx) {
+    const held = heldRanges(), inHeld = (y) => held.some(([a, b]) => y >= a && y <= b);
+    for (let y = 0; S.steps.length < 140; y += inHeld(y) ? Math.min(stepPx, fine) : stepPx) {
       scrollTo(0, Math.min(y, max())); await pause(60);
       const a = read(); await pause(wait); const b = read();
       S.steps.push({ y: scrollY, a, b });
@@ -717,10 +728,13 @@ export const motionRuleMod = {
       await ctx.waitReady(tab);
       await tab.eval('(' + motionLib.toString() + ')()');
       // (a third of a screen a step; half a screen on a page over eight screens: a long pinned WebGL track on a CPU Chrome
-      // takes seconds a frame, and a reveal or a drift still shows across half a screen)
+      // takes seconds a frame, and a reveal or a drift still shows across half a screen. Inside a held stage the step stays
+      // a third of a screen on every page: the stage is counted by its own scroll, never by the page's length (clean-6b
+      // item 6; r23 Feld's sticky spine passed only while the page ran under eight screens, its r1 copy made 1.4 screens
+      // longer FAILed "too small to count: #library"))
       const long = ((await tab.eval('document.documentElement.scrollHeight / innerHeight').catch(() => 0)) || 0) > 8;
-      const wait = 380, stepPx = Math.round(HEIGHT(w) * (long ? 0.5 : 0.34));
-      await ctx.safe('motion walk', () => tab.eval(`window.__rm.walk(${stepPx}, ${wait})`, 300000));
+      const wait = 380, fine = Math.round(HEIGHT(w) * 0.34), stepPx = long ? Math.round(HEIGHT(w) * 0.5) : fine;
+      await ctx.safe('motion walk', () => tab.eval(`window.__rm.walk(${stepPx}, ${wait}, ${fine})`, 300000));
       const A = await ctx.safe('motion analyse', () => tab.eval(`window.__rm.analyse(${wait})`, 300000));
       if (A) {
         const rows = A.rows, none = rows.filter((r) => !r.reveal);
@@ -745,7 +759,7 @@ export const motionRuleMod = {
         // three sections or more); a page that asks for no motion (data-motion="off") is not read.
         const whole = await tab.eval('document.querySelectorAll("main > section, main > [role=region], main > article, main > [data-ar-track]:not(section):not(article) > section").length >= 4 && document.documentElement.dataset.motion !== "off"').catch(() => false);
         if (w >= 1000 && whole) {
-          const B = await ctx.safe('motion big', () => bigMoments({ eval: (x, ms) => tab.eval(x, ms), send: (m, p, ms) => tab.send(m, p, ms) }, { max: 4, keep: 6, enough: Math.max(CHANGE_MIN, 0.5) }));
+          const B = await ctx.safe('motion big', () => bigMoments({ eval: (x, ms) => tab.eval(x, ms), send: (m, p, ms) => tab.send(m, p, ms) }, { ...BIG, enough: Math.max(CHANGE_MIN, 0.5) }));
           if (B) {
             // motion-hold: a held stage that stops changing reads as a stuck page (references/scenes.md; motion-audit-2:
             // four scenes held 3.25 to 8.6); a route or a walk through rooms takes what its stops need. A pinned move or the
@@ -768,9 +782,11 @@ export const motionRuleMod = {
               F.push({ check: 'motion-hold', sev: 'WARN', id: 0, sel: s.sel, text: '', msg: at.own ? `${s.sel}, ${at.own}'s stage, is held for ${s.screens} screens of scroll; the held stage holds 2 to 4` : `${s.sel} is held for ${s.screens} screens of scroll; a pinned move or the page's one scene holds 1 to 3`, fix: at.own ? 'shorten the hold to 4 screens at most (a track of 500svh at most), 3 or 4 beats with a new beat about every screen (references/motion.md, How long a stage holds)' : 'set the hold of the scene or move within its meta range, 3 at most, or give it fewer chapters; a longer hold belongs to the dealt architecture track or the big piece (references/motion.md, How long a stage holds)' });
               break;
             }
-            const best = [...B.stages].sort((a, b) => b.share - a.share)[0];
+            // (one judgement with the close look: lib/motion-stage.mjs bigVerdict; a dealt architecture's held stage that
+            // changes most of its own area passes as delivered, clean-6b item 6)
+            const V = bigVerdict(B.stages), best = V.best;
             const pct = (x) => Math.round(x * 100) + '%';
-            if (!best || best.share < CHANGE_MIN) F.push({ check: 'motion-big', sev: 'FAIL', id: 0, sel: best ? best.sel : '(the page)', text: '',
+            if (!V.pass) F.push({ check: 'motion-big', sev: 'FAIL', id: 0, sel: best ? best.sel : '(the page)', text: '',
               msg: best ? `the page has no big moment: its largest held stage, ${best.sel}, stays for ${best.screens} screen${best.screens === 1 ? '' : 's'} of scroll while ${pct(best.share)} of the screen changes inside it (${pct(CHANGE_MIN)} at least${best.area < CHANGE_MIN ? `; the stage itself covers ${pct(best.area)} of the screen` : ''})`
                 : 'the page has no big moment: nothing is held on screen for a screen of scroll or more while it changes (reveals, parallax and small scrubs pass by with the page)',
               fix: `build the big moment the plan dealt, as dealt (its big moment line: the scene, or the kit section with its pin, sizes and range kept): a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll${best && best.area < CHANGE_MIN ? '; give the stage the whole screen, or at least half of it' : ''} (references/motion.md, The peak; assets/scenes/, assets/sections/)` });

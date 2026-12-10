@@ -338,6 +338,7 @@ import { studyMod } from './study-checks.mjs';
 import { COMPOSED, composedProbe, licence } from './lib/composed.mjs';
 import { frameMatches } from './lib/parts.mjs';
 import { deadline, deadlineMs } from './lib/deadline.mjs';
+import { displayName } from './lib/display-name.mjs';
 
 const motionAudit = readFileSync(new URL('../assets/layout/motion-audit.js', import.meta.url), 'utf8');
 const layoutRules = readFileSync(new URL('../assets/layout/layout-check.js', import.meta.url), 'utf8');
@@ -6776,7 +6777,10 @@ function lib(itemContext) {
       }
       if (LIBRARY.test(src)) out.credits.push({ id: idOf(el), sel: sel(el), name, host: (src.match(LIBRARY) || [''])[0] });
       const v = clipRect(el, r);
-      if (v.width * v.height >= 0.7 * r.width * r.height && v.top >= 0 && v.bottom <= vh && el.tagName === 'IMG') out.photos.push({ id: idOf(el), sel: sel(el), name, rect: R(v) });
+      // (photo-set grades photographs: a render, a built still or a drawing is none, clean-6b item 6; r23 Nordlicht's
+      // code-made lamp renders were graded as photographs)
+      const made = /^(built|drawn|render|illustration)/i.test(el.getAttribute('data-source') || '') || !!el.closest('[data-source^="render"], .three-still, .three-poster');
+      if (v.width * v.height >= 0.7 * r.width * r.height && v.top >= 0 && v.bottom <= vh && el.tagName === 'IMG' && !made) out.photos.push({ id: idOf(el), sel: sel(el), name, rect: R(v) });
     }
   }
 
@@ -8002,6 +8006,7 @@ function lib(itemContext) {
     return {
       vw, vh, heads, big, title: document.title || '', description: meta ? meta.getAttribute('content') || '' : '', brand: brandEl ? full(brandEl).slice(0, 40) : '',
       h1: h1 ? { id: idOf(h1), sel: sel(h1), text: full(h1) || drawnName(h1), doc: doc(h1) } : null, after, heroText: heroText.replace(/\s+/g, ' ').trim().slice(0, 3000),
+      heroScale: (h1 && h1.closest('[data-hero-scale]')?.getAttribute('data-hero-scale')) || (hero && hero.getAttribute('data-hero-scale')) || '',
       hero: hero ? { sel: sel(hero), doc: doc(hero) } : null, last: last && last !== hero ? { sel: sel(last), doc: doc(last), text: label(last.querySelector('h1, h2, h3') || last) } : null,
       previewEvidence, offerFindings, ctas, closeLinks, priced: priced.filter((p) => !p.act).map(({ el, act, ...p }) => p), longBare, links, pages, navLinks, credits,
       cardFam, outranked, twoLooks, linkLooks: [...linkLooks].map(([look, items]) => ({ look, n: items.length, first: items[0] })),
@@ -8567,7 +8572,10 @@ function lib(itemContext) {
       const tag = el.tagName;
       if (tag === 'IMG' || tag === 'VIDEO') {
         if (tag === 'IMG' && !el.complete) continue; // still loading: judged on a later screen, or told as not loaded
-        push(el, r, 'img', tag === 'IMG' ? { broken: !!el.getAttribute('src') && !el.naturalWidth && !/\.svg(\?|#|$)|^data:image\/svg/i.test(el.currentSrc || el.getAttribute('src')), src: (el.currentSrc || el.getAttribute('src') || '').split('/').pop().slice(0, 60) } : {});
+        // (a photo ground of the grounds kit, duotone, halftone, dither or photo, painted over or around the picture: the
+        // message names the kit's form of a treated photograph, clean-6b item 6; r23 Feld's duotone over its <img>)
+        const treated = [...document.querySelectorAll('[data-ground="duotone"], [data-ground="halftone"], [data-ground="dither"], [data-ground="photo"]')].find((g) => { if (g.contains(el)) return true; const q = g.getBoundingClientRect(); return Math.max(0, Math.min(q.right, r.right) - Math.max(q.left, r.left)) * Math.max(0, Math.min(q.bottom, r.bottom) - Math.max(q.top, r.top)) >= 0.8 * r.width * r.height; });
+        push(el, r, 'img', tag === 'IMG' ? { broken: !!el.getAttribute('src') && !el.naturalWidth && !/\.svg(\?|#|$)|^data:image\/svg/i.test(el.currentSrc || el.getAttribute('src')), src: (el.currentSrc || el.getAttribute('src') || '').split('/').pop().slice(0, 60), treated: treated ? treated.getAttribute('data-ground') : '' } : {});
         continue;
       }
       if (tag === 'CANVAS') { if (!el.closest('[data-fx], [data-fx-mounted]')) push(el, r, 'canvas', { refused: glRefused(el) }); continue; }
@@ -10068,7 +10076,10 @@ function copyChecks(P) {
       const who = [...T.audience, ...T.place];
       if (inHero && !KNOWN && who.length && !holdsAny(heroAll, who)) f('copy-headline', 'FAIL', P.h1, `the hero (h1, hero notice and lead) names neither the buyer nor the place (${who.slice(0, 4).join(', ')})`);
     }
-    if (n < 2 || n > 9) f('copy-headline', 'WARN', P.h1, `the h1 has ${n} word${n === 1 ? '' : 's'} (2 to 9 read at a glance)`);
+    // (a dealt display hero sets the client's name alone at display size, as the hero rule allows only the name or four
+    // words there: a one-word h1 that is the name keeps the rule, no WARN; lib/display-name.mjs, clean-6b item 6, r23
+    // Nordlicht could not clear it)
+    if ((n < 2 || n > 9) && !(n < 2 && displayName(P))) f('copy-headline', 'WARN', P.h1, `the h1 has ${n} word${n === 1 ? '' : 's'} (2 to 9 read at a glance)`);
   }
   // 2. one hard fact on the first screen
   // (the platforms a product runs on, a game's genre, or a place named after in, at, near or from count as the fact too)
@@ -11194,7 +11205,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
           if (!empty) { if (v.kind === 'canvas' && f && !f.hid) drewOnce.add(v.id); return; }
           const what = { img: 'picture', canvas: 'canvas', fx: `effect ground${v.fx ? ` (${v.fx})` : ''}`, bg: 'background picture', frame: 'frame' }[v.kind] || 'visual';
           const why = v.broken ? `its image ${v.src} did not load` : v.why || (v.refused ? 'the checker held the page to 4 live WebGL contexts and refused this one, and its fallback is empty too' : '');
-          F.push({ check: 'empty-visual', sev: 'FAIL', id: v.id, sel: v.sel, text: v.fx || v.src || '', stop: k, rects: [v.rect], msg: f && f.hid ? `the ${what} shows nothing here: with it hidden the screen looks the same (${v.kind === 'img' ? 'the picture is there but invisible: faded out, clipped or covered' : 'it draws nothing over its ground'}), so the visitor sees only the ground behind it${why ? `; ${why}` : ''}` : `the ${what} shows nothing here: ${f && f.n ? `${Math.round(f.share * 100)}% of it is one colour (${f.mode})` : 'no picture'}${why ? `; ${why}` : ''}` });
+          F.push({ check: 'empty-visual', sev: 'FAIL', id: v.id, sel: v.sel, text: v.fx || v.src || '', stop: k, rects: [v.rect], msg: f && f.hid ? `the ${what} shows nothing here: with it hidden the screen looks the same (${v.kind === 'img' ? 'the picture is there but invisible: faded out, clipped or covered' : 'it draws nothing over its ground'}), so the visitor sees only the ground behind it${why ? `; ${why}` : ''}${v.treated ? `; the ${v.treated} ground paints over it: a treated photograph is the ground's own box (data-ground="${v.treated}" data-src="<the file>" role="img" aria-label="<what it shows>"), its <img> only inside <noscript> for a page without script, never an <img> under the painted ground (references/grounds.md)` : ''}` : `the ${what} shows nothing here: ${f && f.n ? `${Math.round(f.share * 100)}% of it is one colour (${f.mode})` : 'no picture'}${why ? `; ${why}` : ''}` });
         });
       }
       // fade-cut: lines of a mock drawn far fainter than their colour says (a mask or a gradient over the mock's edge),

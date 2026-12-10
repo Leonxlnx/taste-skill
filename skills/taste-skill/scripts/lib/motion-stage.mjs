@@ -11,6 +11,11 @@
     findStages(tab)     -> [{ sel, y0, y1, screens, rect: { x, y, w, h }, area }], the longest hold first
     filmStage(tab, st)  -> { frames: [{ y, png }], share, cells, changed }   share: 0..1 of the viewport
     holdBeats(tab, st)  -> { beats: [screens into the hold], longest }   a held stage's beats (motion-hold)
+    bigMoments(tab, o)  -> { vw, vh, stages }   every stage held a screen or more, filmed: the gate's motion-big and the
+                           close look (inspect.mjs) both call it with BIG, so both measure the same stages the same way
+    bigEnough(st), bigVerdict(stages) -> the one judgement both use: a big moment changes CHANGE_MIN of the screen, or is
+                           a dealt architecture's held stage ([data-ar-track]) of KIT_AREA of the screen or more that
+                           changes KIT_SHARE of its own area (the kit's held column covers 39.6%: it passes as delivered)
     decodePng(buf)      -> { w, h, ch, data }
 
   tab is anything with eval(expression, ms) and send(method, params): the gate's tab, or the close look's session.
@@ -23,6 +28,8 @@ export const HOLD_MIN = 0.95;     // screens of scroll a stage is held for, at l
 export const CHANGE_MIN = 0.4;    // the share of the viewport that changes inside it, at least
 export const BEAT_MIN = 0.25;     // a beat of a held stage: the share of the viewport that changes since the last beat
 export const FRAMES = 6;          // frames across a hold
+export const BIG = { max: 5, keep: 6 };   // the stages bigMoments films (the gate's motion-big and the close look alike)
+export const KIT_AREA = 0.3, KIT_SHARE = 0.85;   // a dealt architecture's held stage: its share of the screen, the part of it that changes
 const COLS = 16, ROWS = 10;       // the cells a frame is compared in
 
 export function stageLib() {
@@ -96,7 +103,7 @@ export function stageLib() {
     }
     out.sort((a, b) => a.y0 - b.y0);
     await jump(0, 60);
-    return { vw, vh, height: document.documentElement.scrollHeight, stages: out.map(({ r, y0, y1 }) => ({ sel: path(r.e), y0, y1, screens: Math.round(((y1 - y0) / vh) * 100) / 100,
+    return { vw, vh, height: document.documentElement.scrollHeight, stages: out.map(({ r, y0, y1 }) => ({ sel: path(r.e), y0, y1, screens: Math.round(((y1 - y0) / vh) * 100) / 100, track: !!r.e.closest('[data-ar-track]'),
       rect: { x: Math.round(r.rect.x), y: Math.round(r.rect.y), w: Math.round(r.rect.w), h: Math.round(r.rect.h) }, area: Math.round(((r.rect.w * r.rect.h) / (vw * vh)) * 100) / 100 })) };
   }
   window.__stage = { find, jump };
@@ -226,6 +233,21 @@ export async function holdBeats(tab, st, { vw, vh, step = 0.25, wait = 300, scal
   }
   longest = Math.max(longest, (st.y1 - refY) / vh);
   return { beats, longest: Math.round(longest * 100) / 100, step };
+}
+
+// the judgement of a filmed stage (clean-6b item 6; r23 Feld r1 and Nordlicht: the kit's sticky spine and held column
+// cover 39% and 39.6% of the screen and change all of it, and motion-big FAILed them at 40%: a dealt kit piece passes
+// its own gate as delivered). A big moment changes CHANGE_MIN of the screen, or it is the held stage of an architecture
+// track that covers KIT_AREA of the screen or more and changes KIT_SHARE of its own area
+export function bigEnough(st) {
+  if (!st || st.notFilmed) return false;
+  return st.share >= CHANGE_MIN || (!!st.track && st.area >= KIT_AREA && st.share >= st.area * KIT_SHARE);
+}
+// the page's verdict: pass, and the stage it names (the one that passes, else the largest share)
+export function bigVerdict(stages = []) {
+  const filmed = stages.filter((s) => !s.notFilmed);
+  const pass = filmed.find(bigEnough) || null;
+  return { pass: !!pass, best: pass || [...filmed].sort((a, b) => b.share - a.share)[0] || null };
 }
 
 // the page's biggest moment: every stage held a screen or more, filmed; the best share first. opts.enough (a share):

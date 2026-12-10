@@ -259,8 +259,12 @@ export function dealScenes(rows = [], big = {}, o = {}) {
   // data-bleed (clean-1 item 2; owner on r20: pictures too large): the hero and at most one other section show a picture
   // edge to edge, the big piece's row first, else the first bleed after the hero; every other bleed scene is a picture in
   // the grid at a steady ratio (an object scene, else a split, else a quiet spread, never its neighbour's role)
+  // (the held stage of a dealt architecture, o.heldRow, never runs edge to edge: its picture stands in the grid for the
+  // whole hold, so it takes no data-bleed and no bleed role: clean-6b item 6, r23 Tracewell's plan put data-bleed on
+  // #trace, the held stage, and the builder bled its window off the right edge)
+  const heldAt = o.heldRow ? rows.findIndex((r) => r.id === o.heldRow) : -1;
   const bleedAt = role.map((x, i) => (i > 0 && x === 'bleed' ? i : -1)).filter((i) => i > 0);
-  const bleedKeep = bleedAt.includes(bigAt) ? bigAt : bleedAt[0] ?? -1;
+  const bleedKeep = bleedAt.includes(bigAt) && bigAt !== heldAt ? bigAt : bleedAt.find((i) => i !== heldAt) ?? -1;
   for (const i of bleedAt) if (i !== bleedKeep) role[i] = ['object', 'split', 'quiet'].find((x) => x !== role[i - 1] && x !== role[i + 1]) || 'object';
   // (the gate's two owning scenes still hold: a split or a spare quiet scene takes an object or a display line)
   if (n >= 5) for (let g = 0; g < 6 && owning() < OWNING_MIN; g++) {
