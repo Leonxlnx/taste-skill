@@ -224,6 +224,7 @@ beat's `data-mv-shows`).
 | `converter` | converter | the figure counted up, one block a big unit filling; a slider for the reader's rate | the count, the big units, the rate |
 | `race` | race | two lanes on one clock, each bar to its own length | both clocks, the difference |
 | `years` | years | an axis of years, the marks landing, the step line growing | the year, the count |
+| `before-after` | before-after, sketch-to-building | one frame in the grid, the new wiped over the old in place | the two states' labels |
 
 Each has a skeleton (`assets/moves/<id>.html`) and a demo with real content (`demo/<id>.html`);
 `assets/moves/index.json` lists what each carries (`carries`), needs and marks. They keep this file's

@@ -34,5 +34,14 @@
     "marks": "section.mv[data-mv=years][data-ar-track]; .mv-years[data-mv-from][data-mv-to]; the readout [data-readout] with [data-mv-out=year] and [data-mv-out=count] (data-final) and the count's unit [data-mv-out=unit] (data-one, data-many); .mv-years__chart with svg.mv-years__plot (paths .mv-years__area, .mv-years__line), ol.mv-years__marks of li[data-mv-year] with their words in a span, .mv-years__axis; each beat data-mv-y (the year reached); one picture a beat at most",
     "readout": "the year the axis has reached and the count of marks so far",
     "numbers": "3 or 4 beats, a screen each: the first year, one between, the last; the chart 96 to 170px tall under the picture"
+  },
+  {
+    "id": "before-after", "file": "before-after.html", "demo": "demo/before-after.html", "carries": ["before-after", "sketch-to-building"],
+    "from": ["M03 Terminal", "M14 Otto"],
+    "line": "one frame in the grid holds the old state and the new in the same framing; the scroll wipes the new over the old in place, the edge a line, each side's label at its corner",
+    "needs": "a conversion in the brief (former brewery turned music school) or a building from its first sketch, and two pictures of one framing: the before and the after, or the drawing and the photograph",
+    "marks": "section.mv[data-mv=before-after or sketch-to-building][data-ar-track]; .mv-ba; figure.mv-ba__frame (--mv-ratio) with img.mv-ba__old (a drawing data-source=drawn), img.mv-ba__new, .mv-ba__edge and figcaption.mv-ba__labels[data-readout] (.mv-ba__was, .mv-ba__now); each beat data-mv-p (how far the new has wiped, 0 to 1)",
+    "readout": "the two states' labels with their years, each at its side while its picture holds it",
+    "numbers": "3 or 4 beats, a screen each; the frame in 7 of the 12 columns at its pictures' ratio, never to the screen's edge"
   }
 ]

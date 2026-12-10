@@ -181,3 +181,26 @@ html:not(.ar-on) .mv__pic > [data-mv-pic]:not(.is-on) { display: none; }
 .mv-years__axis > span:last-child { translate: -88% 0; }
 .mv-years__axis > .is-tick { top: -1px; width: 1px; height: 6px; background: var(--mv-line); translate: 0 0; }
 .ar-on .mv-years { grid-template-rows: minmax(0, 1fr) auto auto; }
+
+/* =====================================================================================================
+   5  before-after (before-after, sketch-to-building): the old picture and the new one in one frame in the grid (never
+      to the screen's edge); the scroll wipes the new over the old from the left, the edge a line, each side's label
+      at its corner while its picture holds it. In the stack the two pictures stand one above the other, each labelled.
+   ===================================================================================================== */
+.mv-ba__frame { position: relative; margin: 0; display: grid; gap: var(--s-3); grid-template-areas: "old" "was" "new" "now"; }
+.mv-ba__frame > img { grid-area: old; width: 100%; aspect-ratio: var(--mv-ratio, 3 / 2); height: auto; object-fit: cover; display: block; border-radius: var(--r-photo, var(--picture-radius, 0px)); }
+.mv-ba__frame > .mv-ba__new { grid-area: new; }
+.mv-ba__labels { display: contents; }
+.mv-ba__labels > span { font-size: var(--t-body); }
+.mv-ba__was { grid-area: was; } .mv-ba__now { grid-area: now; }
+.mv-ba__edge { display: none; }
+/* held, the frame takes the view's whole box (7 of the 12 columns, the stage's height under the bar): the two pictures
+   cropped alike from their middles, so the wipe changes most of the screen */
+.ar-on .mv-ba { grid-template-rows: minmax(0, 1fr); }
+.ar-on .mv-ba__frame { display: block; overflow: clip; width: 100%; height: 100%; border-radius: var(--r-photo, var(--picture-radius, 0px)); }
+.ar-on .mv-ba__frame > img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; border-radius: 0; }
+.ar-on .mv-ba__new { clip-path: inset(0 calc((1 - var(--mv-v, 1)) * 100%) 0 0); }
+.ar-on .mv-ba__edge { display: block; position: absolute; top: 0; bottom: 0; left: calc(var(--mv-v, 1) * 100%); width: 2px; translate: -1px 0; background: var(--bg); opacity: calc(min(var(--mv-v, 1), 1 - var(--mv-v, 1)) * 40); }
+.ar-on .mv-ba__labels > span { position: absolute; top: var(--s-4); padding: 6px 12px; background: var(--bg); color: var(--ink); border-radius: var(--r-sm); transition: opacity 300ms var(--ar-ease); }
+.ar-on .mv-ba__was { right: var(--s-4); opacity: clamp(0, (1 - var(--mv-v, 1)) * 6 - .4, 1); }
+.ar-on .mv-ba__now { left: var(--s-4); opacity: clamp(0, var(--mv-v, 1) * 6 - .4, 1); }

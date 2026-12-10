@@ -159,7 +159,14 @@
         units(P, n);
       },
     },
+    // before-after (and sketch-to-building): the old picture and the new one in one frame; each beat names how far the
+    // new has wiped over the old (data-mv-p, 0 to 1), --mv-v
+    'before-after': {
+      init(P) { P.view = P.el.querySelector('.mv-ba') || P.stage; },
+      draw(P, x) { const p = clamp(along(P.ps, x)); prop(P.stage, '--mv-v', p); mark(P.view, 'is-new', p >= 0.5); },
+    },
   };
+  KIND['sketch-to-building'] = KIND['before-after'];
 
   /* ---- one piece ---- */
   const pieces = [];
