@@ -78,14 +78,17 @@ const ids = (o) => pi.pictureCandidates(o).map((c) => c.id);
   assert.equal(pi.wordBudget(10).screens, 11, 'ten sections of about 1.1 screens');
   assert.equal(pi.wordBudget(10).target, 320, 'eight sections\' words at most (the studied pages: about 290)');
   assert.equal(pi.wordBudget(4).target, 160, 'four sections, 160 words');
+  // (clean-8a item 3: the name in the page's own face, a serif display face's sans sibling where the page does not call
+  // for a serif; no swap to another face because the page's is overused)
   const wm = pi.dealWordmark({ page: 'place', brief: 'osteria', face: 'Fraunces', seed: 1 });
-  assert(wm.over && wm.face !== 'Fraunces', 'an overused display face is swapped for the wordmark');
+  assert(wm.sibling && wm.face === 'Figtree', 'a serif display face on a page that does not call for one draws the name in its sans sibling: ' + JSON.stringify(wm));
   assert.equal(pi.dealWordmark({ page: 'place', brief: 'set in Fraunces', face: 'Fraunces', seed: 1 }).face, 'Fraunces', 'a face the brief names stays');
+  assert.equal(pi.dealWordmark({ page: 'software', brief: 'a trace tool', face: 'Onest', seed: 1 }).face, 'Onest', 'an overused face is still the page\'s own');
   assert(pi.dealWordmark({ page: 'software', face: 'Geist', seed: 1 }).quiet, 'software takes a quiet wordmark move');
   const cs = pi.capShares([10, 1, 1, 1, 1]);
   assert(cs[0] / cs.reduce((s, w) => s + w, 0) <= 0.3 + 1e-9, 'capShares holds the cap');
   assert.deepEqual(pi.capShares([5, 1]), [5, 1], 'a pool of two is left as it is');
-  ok('moments by page size, seeded, word budget 280 (260 to 340, WARN past 350) for seven screens, the wordmark avoids overused faces, the cap holds');
+  ok('moments by page size, seeded, word budget 280 (260 to 340, WARN past 350) for seven screens, the wordmark in the page’s own face, the cap holds');
 }
 
 // ---------------------------------------------------------------- the spread: 40 seeded deals in each of nine kinds

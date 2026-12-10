@@ -13,7 +13,7 @@ Tool: `scripts/type.mjs` (`wordmark`, `moves`, `features`, `treatments`, `make`,
 
 ## The drawn wordmark (first)
 
-`node scripts/type.mjs wordmark --name "<name>" --family "<display face>" --weight <w> --out assets/wordmark.svg`
+`node scripts/type.mjs wordmark --name "<name>" --family "<display face>" --page-face --weight <w> --out assets/wordmark.svg`
 reads the face as TrueType (Google Fonts or `--font file.ttf`) and writes the name as outlines: real kerning from the
 face, then one move of your own. The SVG's viewBox is the ink, so at `width: 100%` the name meets both column edges
 with no script; the paths are `currentColor`, a drawn form is `var(--wm-mark)` (the ink or the accent).
@@ -38,11 +38,17 @@ name (post, glaze, lamp). The dot of an i goes to about one name in four (a fixe
 says the form itself (Lume: a lamp); otherwise another move wins. A cut is tested letter by letter: within 0.6 stem of
 the band no bowl may close and no arch leave its stem, within 0.35 stem no stroke may end, and the band may cross no
 bar; a cut of the whole name stays inside the x-height. Bold faces and names with e, s or a rarely pass: take a dip.
-The faces our pages overuse (Inter, Poppins, Montserrat, Fraunces, Figtree and more: `assets/type/index.json`
-`overused`) are refused for a wordmark unless the brief names the face.
+The name is drawn in the page's own face (`--page-face`: the plan's wordmark line passes it), the pairing's display
+face, so the mark and the page are one voice (r24 Tracewell: a software page's name drawn in Newsreader, Nordlicht's in
+Libre Caslon Display, both serif marks on sans pages). A serif only where the pairing's display face is one and the
+brief names a serif, or the trade takes one (a press, a writer, a type foundry, a law firm, a winery, a bookshop); a
+serif display face anywhere else draws the name in its sans sibling, the pairing's text face. On a calm page the move is
+a quiet one (`--quiet`: tracking, a join, a lockup, an alternate, a cut). Without `--page-face`, the faces our pages
+overuse (`assets/type/index.json` `overused`) are refused unless the brief names the face.
 
-Place it once: the hero's name at full column width, or a page-wide word at the close after a small text spread
-(the scale change is the point). Markup: `<h1 class="tt-wordmark"><svg role="img" aria-label="Name">...</svg></h1>`.
+Place it once at most: the hero's name at full column width where the hero is the name (its h1 or the picture idea),
+or a page-wide word at the close after a small text spread (the scale change is the point). In a hero with a headline
+the name never stands larger than the headline: the headline is the hero (the gate's `hero-match`). Markup: `<h1 class="tt-wordmark"><svg role="img" aria-label="Name">...</svg></h1>`.
 Never two moves on one name, a form that says nothing about the client, or the name as plain default text at 400.
 Where the name must stay selectable text, `.tt-fit` (type.js) fits live text to the width instead.
 

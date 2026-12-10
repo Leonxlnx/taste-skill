@@ -432,7 +432,8 @@ window.lyRules = (() => {
   //   bleed   true when that picture runs edge to edge (a band above or below, or a full-bleed photograph behind)
   //   h1      the headline's size band at 1440: quiet under 80px, large 80 to 94px, display from 95px
   //   words   how many words the headline says; second the largest other line of text in the hero (px), for the hero
-  //           rule (clean-5 item 3): 80px and up only for a name or four words, never beside a second headline
+  //           rule (clean-5 item 3): 80px and up only for a name or four words, never beside a second headline; mark
+  //           the height of a drawn wordmark beside the headline (px), never as large as the headline (clean-8a item 3)
   //   height  short (under 90% of the screen), screen, or tall (past the fold: a peek window)
   //   scene   true when a scene holds the hero (its composition is the scene's)
   // An effect ground ([data-fx]) is a ground, never the picture; a CSS gradient is no picture either.
@@ -517,6 +518,20 @@ window.lyRules = (() => {
       if (q.bottom <= 0 || q.top >= vh) continue;
       second = Math.max(second, parseFloat(getComputedStyle(e).fontSize) || 0);
     }
+    // a drawn wordmark beside the headline (clean-8a item 3; r24 Tracewell: the name drawn huge over the real headline
+    // at body size, "upside down"): the tallest mark of the name outside the h1 on the first screen, an svg or img that
+    // is the name (a wordmark class or attribute, or its label or alt the nav logo's name), its height in px
+    let mark = 0;
+    const logo = document.querySelector('.nav__logo, header a[aria-label], [data-part^="nav"] a[aria-label]');
+    const brand = ((logo && (logo.getAttribute('aria-label') || logo.textContent)) || '').split(',')[0].trim().toLowerCase();
+    for (const e of hero.querySelectorAll('svg, img, [data-wordmark], .tt-wordmark')) {
+      if (h1.contains(e) || e.contains(h1) || e.closest('nav, .nav, .btn, button, [data-ui], .app-frame, .hero__window') || !seen(e)) continue;
+      const label = (e.getAttribute('aria-label') || e.getAttribute('alt') || '').trim().toLowerCase();
+      if (!(e.matches('[data-wordmark], .tt-wordmark, svg.tt-wordmark-svg, img[src*="wordmark"]') || (brand && label === brand))) continue;
+      const q = e.getBoundingClientRect();
+      if (q.bottom <= 0 || q.top >= vh || q.width < 40) continue;
+      mark = Math.max(mark, q.height);
+    }
     return {
       text, align, media: place, bleed: !!media && media.full.r - media.full.l >= vw * .97,
       h1: size < 80 ? 'quiet' : size < 95 ? 'large' : 'display',
@@ -527,6 +542,7 @@ window.lyRules = (() => {
       px: Math.round(size),
       words: said.trim().split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length,
       second: Math.round(second),
+      ...(mark ? { mark: Math.round(mark) } : {}),
       // the share of the most hidden letter of the headline under a picture in front of it (heroLetters)
       ...(() => { const c = heroLetters(hero); return c ? { cover: Math.round(c.share * 100) / 100 } : {}; })(),
     };

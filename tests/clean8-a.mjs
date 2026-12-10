@@ -14,6 +14,12 @@
 //           grade warm, or a brief naming warm light) takes a warm or neutral accent; r24 Nordlicht's white-mint-tiles
 //           (#00db62) is neon, its own inputs over 12 seeds deal neither a neon nor a cool accent; 30 product and place
 //           plans the same (the commit shows them before and after); swap-palette passes the neon palettes by
+//   item 3  the wordmark in the page's face: the 30 calm plans draw the name in the pairing's display face (its sans
+//           sibling where a serif display face meets a page that does not call for one), with a quiet move, the
+//           command carrying --page-face and --quiet, and never large on the hero unless the hero is the name; the r24
+//           Tracewell and Kalkhof inputs (Newsreader, Gloock before) take their page's sans; dealWordmark keeps a serif
+//           for a winery or a law firm; type.mjs takes an overused face with --page-face, refuses it without, and keeps
+//           --quiet to quiet moves; hero-match FAILs a drawn name at 0.8 of the headline or taller, a composed hero too
 //   TASTE_SKILL_TMP=<dir> node tests/clean8-a.mjs [--only 1,2,3,4,5]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -274,6 +280,79 @@ try {
     }
     assert.ok(took.length >= 2, 'swap-palette swapped ' + took.length + ' times');
     ok('item 2: swap-palette on a calm plan (' + sw.p.palette + ' first, then ' + took.join(', ') + ') passes the neon palettes by');
+  }
+
+  // ---------------------------------------------------------------- item 3: the wordmark in the page's face
+  if (want(3)) {
+    const pi = await imp('scripts/picture-idea.mjs');
+    const types = JSON.parse(fs.readFileSync(path.join(skill, 'library', 'type.json'), 'utf8'));
+    const SERIF = ['serif', 'slab', 'didone', 'blackletter'];
+    const NAME_HEROES = /wordmark|masthead|title-page|marquee-name|side-spine|giant-left-type/;
+    const faces = {};
+    for (const { k, i, p, out } of calmPlans()) {
+      const who = k + ' ' + i, t = types.find((x) => x.id === p.type), wm = p.wordmark || {};
+      assert.ok(t, who + ': the type ' + p.type);
+      if (!SERIF.includes(t.class)) assert.equal(wm.face, t.display.family, who + ': a sans page (' + p.type + ') draws its name in ' + wm.face);
+      else assert.ok([t.display.family, t.text.family].includes(wm.face), who + ': a serif pairing draws the name in ' + wm.face);
+      const l = line(out, 'wordmark');
+      assert.match(l, /--page-face/, who + ': the wordmark command names the page\'s face: ' + l);
+      assert.match(l, /^a quiet move/, who + ': a quiet move on a calm page');
+      assert.match(l, / --quiet /, who + ': --quiet');
+      if (wm.big === 'hero') assert.ok(NAME_HEROES.test(p.hero) || p.picture?.id === 'type wordmark', who + ': the name large on the hero ' + p.hero + ', which has a headline');
+      else assert.match(l, /in the hero never larger than the headline|the headline is the hero/, who + ': ' + l);
+      faces[t.class] = (faces[t.class] || 0) + 1;
+    }
+    ok('item 3: 30 calm plans draw the name in the page\'s own face (' + Object.entries(faces).map(([c, n]) => c + ' ' + n).join(', ') + '), a quiet move, never large on a hero with a headline');
+    const tw = r24('tracewell'), kh = plan('r24-kalkhof', ['--action', 'booking', '--booking', 'stay', '--brief', 'Website for Kalkhof, a farm guesthouse with eight rooms in the Swabian Jura, an hour south of Stuttgart. Breakfast comes from our own farm, the sauna is in the old barn, and we are open all year. Rooms from 120 euros a night for two, breakfast included; a family room sleeps five. Guests should see the place, choose a room and book a stay.', '--carry', 'words,list,photos', '--has', 'photo,pictures:10', '--last-section', 'form', '--page', 'place', '--trade', 'guesthouse', '--seed', 'a09ffbb3de09fd43']);
+    for (const [n, r] of [['Tracewell', tw], ['Kalkhof', kh]]) {
+      const t = types.find((x) => x.id === r.p.type);
+      assert.ok(!['Newsreader', 'Gloock', 'Libre Caslon Display', 'Instrument Serif', 'Young Serif', 'Bodoni Moda'].includes(r.p.wordmark.face) || SERIF.includes(t.class), n + ': a serif mark ' + r.p.wordmark.face + ' on ' + r.p.type);
+      assert.notEqual(r.p.wordmark.big, 'hero', n + ': the name large on the hero');
+    }
+    ok('item 3: the r24 inputs: Tracewell ' + tw.p.wordmark.face + ' (' + tw.p.type + '; r24 Newsreader 600, large on the hero), Kalkhof ' + kh.p.wordmark.face + ' (' + kh.p.type + '; Gloock before)');
+    const dw = (o) => pi.dealWordmark({ seed: 1, temper: 'quiet', ...o });
+    assert.equal(dw({ page: 'place', brief: 'a wine bar', face: 'Fraunces', trade: 'restaurant' }).face, 'Figtree', 'a restaurant\'s serif pairing: its sans sibling');
+    assert.equal(dw({ page: 'place', brief: 'a family winery on the Mosel', face: 'Fraunces' }).face, 'Fraunces', 'a winery keeps a serif');
+    assert.equal(dw({ page: 'service', brief: 'a two-partner employment law firm', face: 'Newsreader', trade: 'law' }).face, 'Newsreader', 'a law firm keeps a serif');
+    assert.equal(dw({ page: 'software', brief: 'a trace tool', face: 'Onest' }).big, 'none', 'a calm page without a name hero: nowhere large');
+    assert.equal(dw({ page: 'software', brief: 'a trace tool', face: 'Onest', temper: 'loud' }).big, 'close', 'a loud page: the close');
+    assert.equal(dw({ page: 'service', brief: 'x', face: 'Onest', heroWordmark: true }).big, 'hero', 'a name hero: the hero');
+    ok('item 3: dealWordmark: a serif only for a winery or a law firm (a restaurant takes Figtree), large nowhere on a calm page without a name hero, the close on a loud one');
+    // type.mjs: --page-face takes the page's own (overused) face; --quiet keeps the move quiet
+    const T = await imp('scripts/type.mjs');
+    let refused = '';
+    try { execFileSync(process.execPath, [path.join(skill, 'scripts', 'type.mjs'), 'wordmark', '--name', 'Tracewell', '--family', 'Onest', '--weight', '600'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 60000 }); } catch (e) { refused = String(e.stderr || e.message); }
+    assert.match(refused, /Onest is on the overused list/, 'without --page-face the overused face is refused');
+    const sys = ['C:/Windows/Fonts/arial.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf', '/Library/Fonts/Arial.ttf', '/System/Library/Fonts/Supplemental/Arial.ttf'].find((f) => fs.existsSync(f));
+    if (sys) {
+      const { readFont } = await imp('scripts/lib/font.mjs');
+      const font = readFont(fs.readFileSync(sys));
+      const loud = T.pickMove(font, { name: 'Osteria Lume', brief: 'pasta', page: 'place', weight: 700 }), quiet = T.pickMove(font, { name: 'Osteria Lume', brief: 'pasta', page: 'place', weight: 700, quiet: true });
+      assert.equal(loud.move, 'dot'); assert.ok(!['dot', 'mark', 'dip'].includes(quiet.move), '--quiet: ' + quiet.move);
+      assert.ok(!['dot', 'mark', 'dip'].includes(T.pickMove(font, { name: 'Kiln Glaze', brief: 'pots glazed and dipped', page: 'product', weight: 700, quiet: true }).move), '--quiet keeps the dip out');
+      ok('item 3: type.mjs refuses Onest without --page-face; --quiet gives Osteria Lume ' + quiet.move + ' (the dot without it)');
+    } else ok('item 3: type.mjs refuses Onest without --page-face (no system face for the move part)');
+    // hero-match: a drawn name beside the headline
+    const hs = await imp('scripts/lib/hero-sig.mjs');
+    const tracewellHero = { text: 'left', align: 'left', media: 'behind', h1: 'quiet', px: 26, words: 7, second: 16, mark: 61 };
+    assert.deepEqual(hs.heroRule(tracewellHero, { composed: true }).map((f) => f.where), ['hero wordmark'], 'r24 Tracewell\'s hero: the name drawn 61px over a 26px headline');
+    assert.deepEqual(hs.heroRule({ ...tracewellHero, px: 56, mark: 24 }), [], 'a nav-size mark beside a 56px headline passes');
+    // the layout check measures the mark in the browser
+    const C = await browser();
+    const vars = '--p-bg: #18191b; --p-ink: #eff0f1; --bg: var(--p-bg); --ink: var(--p-ink);';
+    const wmSvg = '<svg viewBox="0 0 400 72" role="img" aria-label="Tracewell" class="tw-wm" style="display:block;width:340px;height:auto"><text x="0" y="60" font-size="64" fill="currentColor">Tracewell</text></svg>';
+    fs.writeFileSync(path.join(C.site, 'wm-hero.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tracewell</title><link rel="stylesheet" href="assets/system.css"><style>:root{${vars}}</style></head><body>
+      <header class="nav"><div class="wrap"><a class="nav__logo" href="#top" aria-label="Tracewell, to the top">Tracewell</a></div></header>
+      <main><section class="hero" id="top"><div class="wrap"><div class="hero-text"><p class="tw-name">${wmSvg}</p><h1 style="font-size:26px">Find the span that made it slow</h1><p class="hero__lead">Open-source tracing across services, queues and databases.</p></div></div></section></main></body></html>`);
+    const tab = await C.openTab();
+    await tab.goto(C.url('wm-hero.html'));
+    const sig = await tab.eval(`(async () => { const s = document.createElement('script'); s.src = 'assets/layout/layout-check.js'; document.head.append(s); await new Promise((r) => { s.onload = r; s.onerror = r; }); return window.__ly && window.__ly.heroSig ? window.__ly.heroSig(document.querySelector('.hero')) : (window.lyRules && window.lyRules.heroSig ? window.lyRules.heroSig(document.querySelector('.hero')) : null); })()`);
+    await tab.close();
+    if (sig) {
+      assert.ok(sig.mark >= 60 && sig.px === 26, 'the layout check reads the drawn name: ' + JSON.stringify(sig));
+      assert.ok(hs.heroRule(sig).some((f) => f.where === 'hero wordmark'));
+      ok('item 3: the layout check reads the hero\'s drawn name (' + sig.mark + 'px beside a ' + sig.px + 'px headline) and hero-match FAILs it');
+    } else ok('item 3: hero-match FAILs the drawn name over the headline (the layout check\'s heroSig is not exposed to a page: measured by check.mjs)');
   }
 } catch (e) { failed = e; }
 finally {

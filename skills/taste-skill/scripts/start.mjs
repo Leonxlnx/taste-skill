@@ -1663,7 +1663,7 @@ if (cmd === 'deal') {
   // (the words and the screens a page runs: wordBudget again once the held stage is known, below the architecture)
   let wordsDeal = pi.wordBudget(sections);
   const scaleDeal = pi.dealScale({ page, brief: briefWords, seed, picture: pictureDeal });
-  const wordmarkDeal = pi.dealWordmark({ page, brief: briefWords, seed, face: type?.display?.family || '', weight: type?.display?.[page] || (type?.display?.w || [])[1] || 600, picture: pictureDeal, heroWordmark: /wordmark|masthead|title-page/.test(hero.id) || NAME_H1.includes(hero.id), footer: footerWordmark });
+  const wordmarkDeal = pi.dealWordmark({ page, brief: briefWords, trade, temper, seed, face: type?.display?.family || '', text: type?.text?.family || '', cls: type?.class || '', weight: type?.display?.[page] || (type?.display?.w || [])[1] || 600, picture: pictureDeal, heroWordmark: /wordmark|masthead|title-page/.test(hero.id) || NAME_H1.includes(hero.id), footer: footerWordmark });
   // (a kept plan keeps where its name stands large: the rules below ran when it was dealt)
   if (keep?.wordmark?.big) wordmarkDeal.big = keep.wordmark.big;
   // the name large once: a footer wordmark only when the deal put the large one there
@@ -1868,7 +1868,7 @@ if (cmd === 'deal') {
     else if (close === 'close-word' && (expressive || footerWordmark)) wordmarkDeal.big = 'close';
     else if (footerWordmark) wordmarkDeal.big = 'footer';
   }
-  if (close === 'close-word' && wordmarkDeal.big !== 'close') CLOSE_RECIPE['close-word'] = 'the h2 and the button on one row, without the name line: the name is large once a page, and here that is ' + (wordmarkDeal.big === 'hero' ? 'the hero' : 'the footer') + ', so leave out .close__word; no picture (starter.html: template close-word)';
+  if (close === 'close-word' && wordmarkDeal.big !== 'close') CLOSE_RECIPE['close-word'] = 'the h2 and the button on one row, without the name line: ' + (wordmarkDeal.big === 'none' ? 'the name stands large nowhere on this page (the headline is the hero)' : 'the name is large once a page, and here that is ' + (wordmarkDeal.big === 'hero' ? 'the hero' : 'the footer')) + ', so leave out .close__word; no picture (starter.html: template close-word)';
   // close-type is the h2, a line and the button on the page's own ground: no gradient there (r15 Fieldnote; read after
   // every close swap above)
   if (!keep && gradient?.slot === 'close' && close === 'close-type') { if (gradient.moving) effect = null; gradient = null; }
