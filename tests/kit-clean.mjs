@@ -91,6 +91,19 @@ const dropSite = (site) => {
 // the checker, stopped with its process tree when it runs past the time (spawnSync's timeout would end node alone on
 // Windows, leaving its Chrome running)
 const LIMIT = 9 * 60 * 1000;
+// a check that timed out (run-check's limit, or the checker's own deadline: "consistency: timed out after ...", "check:
+// timed out after ...") is run once more on a busy machine; timed out twice, the page is listed as not checked
+const timedOut = (r) => r.timedOut || /^(consistency|check): timed out after/m.test(r.stderr || '');
+async function checkTwice(args, limit, profile, exact) {
+  let r = await runCheck(args, ROOT, limit);
+  if (!timedOut(r)) return r;
+  process.stderr.write('timed out, once more ... ');
+  for (let k = 0; k < 20 && !exact && existsSync(profile); k++) { try { rmSync(profile, { recursive: true, force: true }); } catch { spawnSync(process.execPath, ['-e', 'setTimeout(()=>{},250)']); } }
+  mkdirSync(profile, { recursive: true });
+  r = await runCheck(args, ROOT, limit);
+  if (timedOut(r)) r.twice = `timed out twice: ${(r.stderr || '').trim().split('\n').filter((l) => /timed out/.test(l)).pop() || (r.error && r.error.message) || 'no answer'}`;
+  return r;
+}
 
 // the checks a template stand-in can trip (its words, links and files), and the copy checks
 // heading-lines: a stand-in heading ("[Something new: a fact or a reason, never the button]") is an instruction, not
@@ -123,12 +136,12 @@ for (const [i, page] of todo.entries()) {
     symlinkSync(join(SKILL, 'assets'), join(site, 'assets'), 'junction');
     target = join(site, 'index.html');
   }
-  const r = await runCheck([CHECK, target, ...(kind ? ['--type',kind] : []), '--quick', '--widths', '1440,390', '--json', '--profile', profile, '--out', out], ROOT, LIMIT);
+  const r = await checkTwice([CHECK, target, ...(kind ? ['--type',kind] : []), '--quick', '--widths', '1440,390', '--json', '--profile', profile, '--out', out], LIMIT, profile, exactProfile);
   for (let k = 0; k < 20 && !exactProfile && existsSync(profile); k++) { try { rmSync(profile, { recursive: true, force: true }); } catch { spawnSync(process.execPath, ['-e', 'setTimeout(()=>{},250)']); } }
   let report = null;
-  if (!r.timedOut) try { report = JSON.parse(r.stdout.slice(r.stdout.indexOf('{'))); } catch {}
+  if (!timedOut(r)) try { report = JSON.parse(r.stdout.slice(r.stdout.indexOf('{'))); } catch {}
   const row = { page: name, code: r.status, secs: Math.round((Date.now() - t0) / 1000), fails: {}, held: {}, warns: 0, notCheckedAt: [], error: '' };
-  if (!report) row.error = (r.error && r.error.message) || (r.stderr || '').trim().split('\n').pop() || 'no report';
+  if (!report) row.error = r.twice || (r.error && r.error.message) || (r.stderr || '').trim().split('\n').pop() || 'no report';
   else {
     const all = [...report.widths.flatMap((w) => w.findings.map((f) => ({ ...f, at: w.width }))), ...((report.sweep && report.sweep.findings) || []).map((f) => ({ ...f, at: f.width })), ...((report.narrow && report.narrow.findings) || []).map((f) => ({ ...f, at: f.width }))];
     for (const f of all) {
@@ -153,12 +166,12 @@ for (const [i, page] of todo.entries()) {
   if (LAYOUT && !row.error) {
     const lprof = exactProfile || join(PROFILE, slug + '-layout');
     mkdirSync(lprof, { recursive: true });
-    const l = await runCheck([LAYOUT, '--kit-demo', '--url', target, '--profile', lprof, '--sizes', '1440x900,390x844', '--json'], ROOT, Math.max(1, LIMIT-(Date.now()-t0)));
+    const l = await checkTwice([LAYOUT, '--kit-demo', '--url', target, '--profile', lprof, '--sizes', '1440x900,390x844', '--json'], LIMIT, lprof, exactProfile);
     for (let k = 0; k < 20 && !exactProfile && existsSync(lprof); k++) { try { rmSync(lprof, { recursive: true, force: true }); } catch { spawnSync(process.execPath, ['-e', 'setTimeout(()=>{},250)']); } }
     let rep = null;
-    if (!l.timedOut && l.status !== 2) try { rep = JSON.parse(l.stdout.slice(l.stdout.indexOf('['))); } catch {}
+    if (!timedOut(l) && l.status !== 2) try { rep = JSON.parse(l.stdout.slice(l.stdout.indexOf('['))); } catch {}
     if (Array.isArray(rep)) writeFileSync(join(out, 'layout.json'), JSON.stringify(rep, null, 2) + '\n');
-    if (!Array.isArray(rep) || rep.length !== 2) row.error = `check.mjs: ${(l.error && l.error.message) || (l.stderr || '').trim().split('\n').pop() || `exit ${l.status}`}`;
+    if (!Array.isArray(rep) || rep.length !== 2) row.error = `check.mjs: ${l.twice || (l.error && l.error.message) || (l.stderr || '').trim().split('\n').pop() || `exit ${l.status}`}`;
     else for (const sz of rep) for (const f of sz.findings || []) {
       // a finding marked WARN is listed by the gate and never blocks (2.5.2 finish checks), so it never fails the run
       if (f.sev === 'WARN') { row.warns++; continue; }

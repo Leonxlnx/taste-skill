@@ -117,7 +117,10 @@ let browser;
 try { browser = startChrome({ exe: chrome, base: profile, args: ['--disable-extensions', '--hide-scrollbars', '--mute-audio', ...CPU_GL, `--window-size=${w0},${h0}`] }); }
 catch (e) { console.error('check: ' + e.message); server?.close(); process.exit(2); }
 const kill = () => browser.kill();
-const guard = setTimeout(() => { console.error('check: timed out'); kill(); process.exit(2); }, 240000);
+// the whole check has 4 minutes: past them it says the page and the step it was on, stops its Chrome by PID (the whole
+// tree) and exits 2, never waiting on a page that does not answer
+let at = 'starting Chrome';
+const guard = setTimeout(() => { console.error(`check: timed out after 240 s on ${target} at ${at}: the page stopped answering (a script that never yields, a frozen or crashed tab, or a very busy machine); its Chrome was stopped`); kill(); process.exit(2); }, 240000);
 
 let failed = false;
 const report = [];
@@ -128,7 +131,7 @@ try {
   const send = browser.send;
   const { result: { targetId } } = await send('Target.createTarget', { url: 'about:blank' });
   const { result: { sessionId } } = await send('Target.attachToTarget', { targetId, flatten: true });
-  const S = async (m, p) => { const r = await send(m, p, sessionId); if (r.error) throw new Error(`${m}: ${r.error.message}`); return r.result; };
+  const S = async (m, p) => { const r = await send(m, p, sessionId); if (r.error) throw new Error(browser.named(m, r.error)); return r.result; };
   const ev = async x => { const r = await S('Runtime.evaluate', { expression: x, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
   // console-error: an uncaught error, a console.error, or a file that failed to load (a script, a module, a picture)
   const errors = [];
@@ -145,6 +148,7 @@ try {
   const opened = nav => { if (nav && nav.errorText && !/ERR_ABORTED/.test(nav.errorText)) throw new Error(`could not open ${url}: ${nav.errorText}`); };
   const snap = async file => { const { data } = await S('Page.captureScreenshot', { format: 'png' }); writeFile(file, Buffer.from(data, 'base64')); };
   for (const [W, H] of sizes) {
+    at = `${W}x${H}, opening the page`;
     await S('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: W < 600 });
     let still = [], resting = {};
     if (opt('still')) {
@@ -161,8 +165,9 @@ try {
     await Promise.race([loaded, sleep(20000)]);
     const specimen = partFixture(target);
     if (!specimen) await ev(`new Promise(r => { const t = performance.now(); (function w() { if (document.documentElement.dataset.ready || performance.now() - t > 5000) r(); else setTimeout(w, 50); })(); })`);
-    await ev('document.fonts ? document.fonts.ready.then(() => 1) : 1');
+    await ev('document.fonts ? Promise.race([document.fonts.ready.then(() => 1), new Promise((r) => setTimeout(r, 5000, 0))]) : 1');
     await sleep(900);
+    at = `${W}x${H}, the layout rules`;
     const res = specimen ? {sections:[],findings:await ev('('+inspectParts.toString()+')()')} : await ev(src + '\n;window.lyCheck()');
     res.findings.push(...still);
     res.size = `${W}x${H}`;
@@ -183,6 +188,7 @@ try {
         scrollTo({top:0, behavior:'instant'});
         await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
       })()`);
+      at = `${W}x${H}, the finish checks`;
       try { res.findings.push(...await ev(`window.lyFinish(${JSON.stringify({ catalogue })})`)); } catch (e) { res.findings.push({ rule: 'finish-check', where: 'page', detail: `the finish checks could not run: ${e.message.split('\n')[0]}`, fix: 'fix the page error it names' }); }
       await ev('scrollTo(0, 0)'); await sleep(300);
     }
@@ -254,6 +260,7 @@ try {
     // consistency.mjs FAILs it on every page; here it stays the kit demo's FAIL and a page's WARN)
     const limit = h && (W >= 700 ? 2 : W <= 420 ? Math.min(3, h.h1.lines[1]) : null);
     if (limit && lines > limit) res.findings.push({ sev:kitDemo ? 'FAIL' : 'WARN', rule:'hero-lines', where:'section.hero h1', detail:'“'+authored+'” wraps to '+lines+' lines at '+W+'px against a limit of '+limit+', so widen the headline column.' });
+    at = `${W}x${H}, the hero stress test`;
     if (!opt('no-stress')) {
       // an h1 set as lettering is the name itself (references/expressive.md): no test headline stands in for it
       const lettering = await ev(`!!document.querySelector('main > section h1[data-lettering], main > section h1 > [data-lettering]')`);

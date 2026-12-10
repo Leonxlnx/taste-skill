@@ -7,7 +7,10 @@
 //     [--products "Kettle One,Kettle Two"] [--primary "Order a kettle"] [--known-brand] [--page tech|gaming|software|product|place|service]
 //     [--tech-subject] [--address-allow "Weserstraße 58|+354 555 0142"] [--rhythm-widths 1440,768,390]
 //     [--out dir] [--root dir] [--port 5200] [--json] [--quick] [--stops] [--no-sweep] [--no-slow] [--no-reduced] [--no-hidden] [--no-gl-fallback]
-//     [--no-visuals] [--no-address] [--no-rhythm] [--no-rhythm-expand] [--no-motion-hooks]
+//     [--no-visuals] [--no-address] [--no-rhythm] [--no-rhythm-expand] [--no-motion-hooks] [--deadline <seconds>]
+// --deadline: the whole check's time (else $TASTE_SKILL_CHECK_DEADLINE, in seconds; by default 6 minutes with --quick, 8
+// with --quick on a page that asks for WebGL, 20 without --quick). Past it the checker says the page, the step and the
+// browser call it was waiting for, stops its Chrome by PID and exits 2 (lib/deadline.mjs): it never waits for ever.
 // --profile: the Chrome profile, a folder of its own in the OS temp folder or the project's .taste-skill folder, never
 // outside the project; a relative one that leads out of the current folder (../prof) is replaced, with a warning, by
 // .taste-skill/chrome-consistency.
@@ -334,6 +337,7 @@ import { pictureLangMod, phoneFitMod } from './picture-phone-checks.mjs';
 import { studyMod } from './study-checks.mjs';
 import { COMPOSED, composedProbe, licence } from './lib/composed.mjs';
 import { frameMatches } from './lib/parts.mjs';
+import { deadline, deadlineMs } from './lib/deadline.mjs';
 
 const motionAudit = readFileSync(new URL('../assets/layout/motion-audit.js', import.meta.url), 'utf8');
 const layoutRules = readFileSync(new URL('../assets/layout/layout-check.js', import.meta.url), 'utf8');
@@ -4601,6 +4605,7 @@ const inProject = (p, name) => {
 };
 const PROFILE = inProject(opt('profile', process.env.TASTE_SKILL_TMP ? join(process.env.TASTE_SKILL_TMP, 'chrome', 'consistency') : join(tmpdir(), 'taste-skill-consistency-chrome')), 'consistency');
 const PORT = Number(opt('port', '5200'));
+const DEADLINE = opt('deadline', null);
 const asJson = has('json');
 const quick = has('quick');
 const keepStops = has('stops');
@@ -4623,7 +4628,7 @@ const PAGE_FLAG = opt('page', ''), TYPE_ONLY = opt('type', ''), TYPE_FLAG = PAGE
 const target = argv[0];
 const specimen = partFixture(target);
 if (!target) {
-  console.error('usage: node consistency.mjs <url or file> [--widths 1440,1024,820,768,390] [--profile dir in the OS temp folder or .taste-skill] [--category ..] [--audience ..] [--place ..] [--products ..] [--primary ..] [--known-brand] [--page tech|gaming|software|product|place|service] [--tech-subject] [--address-allow "a|b"] [--rhythm-widths 1440,768,390] [--out dir] [--root dir] [--port 5200] [--json] [--quick] [--stops] [--no-sweep] [--no-slow] [--no-reduced] [--no-hidden] [--no-gl-fallback] [--no-visuals] [--no-address] [--no-rhythm] [--no-rhythm-expand] [--no-motion-hooks]');
+  console.error('usage: node consistency.mjs <url or file> [--widths 1440,1024,820,768,390] [--profile dir in the OS temp folder or .taste-skill] [--category ..] [--audience ..] [--place ..] [--products ..] [--primary ..] [--known-brand] [--page tech|gaming|software|product|place|service] [--tech-subject] [--address-allow "a|b"] [--rhythm-widths 1440,768,390] [--out dir] [--root dir] [--port 5200] [--json] [--quick] [--stops] [--no-sweep] [--no-slow] [--no-reduced] [--no-hidden] [--no-gl-fallback] [--no-visuals] [--no-address] [--no-rhythm] [--no-rhythm-expand] [--no-motion-hooks] [--deadline seconds]');
   process.exit(2);
 }
 // a tablet is held upright: 820 (an iPad Air) is 1180 tall, 834 is 1194, 768 is 1024 (the judge's tablet: a full walk, not only the sweep's first screen)
@@ -4655,6 +4660,14 @@ else {
   // index.html keeps .taste-skill/consistency; about.html gets .taste-skill/consistency-about, so it never wipes index's crops
   outDir = resolve(OUT || join(dirname(file), '.taste-skill', basename(file) === 'index.html' ? 'consistency' : 'consistency-' + slug(basename(file, extname(file)))));
 }
+// the whole check's deadline (lib/deadline.mjs): past it the checker names the page, the step and the browser call it was
+// waiting for, stops its Chrome by PID and exits 2. A page with WebGL draws on the CPU and gets 8 minutes under --quick
+// (as the gate gives it)
+let browserNow = null;
+const HEAVY = (() => { try { return !!PAGE_FILE && /data-three\b|three\.module|getContext\(\s*['"]webgl/.test(readFileSync(PAGE_FILE, 'utf8')); } catch { return false; } })();
+const DL = deadline({ name: 'consistency', page: PAGE_FILE || url, ms: deadlineMs(DEADLINE, process.env.TASTE_SKILL_CHECK_DEADLINE, (quick ? (HEAVY ? 8 : 6) : 20) * 60000),
+  hint: 'a page that hangs its tab (a script that never yields) is the usual cause; on a very busy machine run it again, or give it longer with --deadline <seconds> (TASTE_SKILL_CHECK_DEADLINE)',
+  stop: () => browserNow?.kill() });
 // the crops and the report are written beside the page or in --out, never through a link (lib/files.mjs)
 if (PAGE_FILE) trustRoot(dirname(PAGE_FILE));
 ensureDir(outDir);
@@ -4664,7 +4677,8 @@ for (const f of readdirSync(outDir)) if (/^(sweep-)?\d{3,4}-.+\.jpg$/.test(f)) u
 // lib/browser.mjs: the DevTools protocol over a pipe to this process only (--remote-debugging-pipe, no debugging port),
 // a fresh profile folder under --profile for the run, removed when Chrome has exited
 async function launch() {
-  const b = startChrome({ base: PROFILE, startMs: 60000, args: [
+  DL.step('starting Chrome');
+  const b = browserNow = startChrome({ base: PROFILE, startMs: 60000, args: [
     '--mute-audio', '--hide-scrollbars', '--disable-background-timer-throttling', '--disable-renderer-backgrounding',
     '--disable-backgrounding-occluded-windows', '--disable-features=Translate,MediaRouter', '--force-color-profile=srgb',
     '--autoplay-policy=no-user-gesture-required', ...CPU_GL, '--disk-cache-size=16777216', '--window-size=1440,900'] });
@@ -4684,7 +4698,9 @@ class CDP {
   }
   get closed() { return this.b.closed; }
   async send(method, params = {}, sessionId, ms = 30000) {
-    const m = await this.b.send(method, params, sessionId, ms);
+    const k = DL.call(method, method === 'Runtime.evaluate' ? params.expression : '');
+    let m;
+    try { m = await this.b.send(method, params, sessionId, ms); } finally { DL.answered(k); }
     if (m.error) throw new Error(this.b.named(method, m.error));
     return m.result;
   }
@@ -10886,7 +10902,8 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
   const btnSeen = new Set(); // buttons already read against their ground (button-contrast)
   let frame = null, restingProbe = null, previewEvidence = {}, composed = null;
   let vw = width, vh = height, docWidth = width, stops = 0, held = [], PG = null, copy = null, secCount = 0, heroNav = false;
-  let tm0 = Date.now(); const TM = (n) => { if (process.env.CC_TIMING) { console.error(`  [${width}] ${n}: ${((Date.now() - tm0) / 1000).toFixed(1)} s`); } tm0 = Date.now(); };
+  let tm0 = Date.now(); const TM = (n) => { if (process.env.CC_TIMING) { console.error(`  [${width}] ${n}: ${((Date.now() - tm0) / 1000).toFixed(1)} s`); } tm0 = Date.now(); DL.step(`${width}px, after ${n}`); };
+  DL.step(`${width}px, loading the page`);
   const safe = async (name, fn) => { try { return await fn(); } catch (e) { lose(errors, name, e); return null; } };
   // a box in page coordinates, put on the measured screen that shows the most of it
   const place = (d) => {
@@ -12171,6 +12188,7 @@ async function runSweep(cdp, helper, main) {
   for (const w of SWEEP) {
     if (WIDTHS.some((x) => Math.abs(x.w - w) <= 8)) continue;
     widths.push(w);
+    DL.step(`the first screen at ${w}px (the sweep)`);
     const r = await sweepWidth(cdp, w);
     errors.push(...r.errors.map((e) => `${w}: ${e}`));
     for (const l of r.errors.lost || []) lostAt.push({ w, l });
@@ -12202,10 +12220,12 @@ for (const M of MODULES) if (modOff(M)) report.notChecked = [...(report.notCheck
 let code = 0, cdp = null;
 try {
   cdp = await CDP.connect(chrome);
+  DL.step('opening the helper tab');
   const helper = await Tab.open(cdp, { width: 400, height: 300 });
   await helper.eval(`(${helperLib.toString()})()`);
   for (const [i, w] of WIDTHS.entries()) {
     if (specimen) {
+      DL.step(`${w.w}px, the part specimen`);
       const height = w.h || HEIGHTS[w.w] || (w.w < 700 ? 844 : 900);
       const tab = await Tab.open(cdp,{width:w.w,height,mobile:w.w < 700,net:true});
       try {
@@ -12233,6 +12253,7 @@ try {
     report.widths.push(r);
     // gl-fallback: once, at the first width, on a page that asks for WebGL
     if (i === 0 && report.widths[0].glAsked && !noGlFail) {
+      DL.step(`${w.w}px, the WebGL fallback pass`);
       const t9 = Date.now(); const g = await glFallbackPass(cdp, helper, w); if (process.env.CC_TIMING) console.error(`  [${w.w}] gl-fallback pass: ${((Date.now() - t9) / 1000).toFixed(1)} s`);
       report.widths[0].findings.push(...g.F.map(clean)); takeErrors(report.widths[0].errors, g.errors);
       report.glFallback = { hosts: g.hosts, asked: g.asked, empty: g.F.length };
@@ -12240,6 +12261,7 @@ try {
     // reduced motion: once, at the first width (skipped with --quick or --no-reduced)
     if (i === 0 && noReduced && !quick) report.notChecked = [...(report.notChecked || []), 'reduced-motion (--no-reduced)'];
     if (i === 0 && !quick && !noReduced && report.widths[0].screens > 0) {
+      DL.step(`${w.w}px, the reduced-motion pass`);
       const g = await reducedPass(cdp, helper, w);
       report.widths[0].findings.push(...g.F.map(clean)); takeErrors(report.widths[0].errors, g.errors);
       report.reduced = { screens: g.read, notRead: g.missed };
@@ -12250,6 +12272,7 @@ try {
     // back (skipped with --quick or --no-hidden)
     if (i === 0 && noHidden && !quick) report.notChecked = [...(report.notChecked || []), 'hidden-content (--no-hidden)'];
     if (i === 0 && !quick && !noHidden && r.screens > 0) {
+      DL.step(`${w.w}px, the hidden-content pass`);
       const g = await deadIoPass(cdp, helper, w, r.restingProbe);
       r.findings.push(...g.F.map(clean)); takeErrors(r.errors, g.errors);
       report.hidden = { screens: g.read };
@@ -12257,12 +12280,14 @@ try {
     // --quick (the gate's mode) still reads what stays hidden: once, at the first width, with scripts switched off and
     // under reduced motion (motion.md: without script and under reduced motion nothing stays hidden); about one page load each
     if (i === 0 && quick && !noHidden && r.screens > 0) {
+      DL.step(`${w.w}px, the hidden-content walk (scripts off, reduced motion)`);
       const t9 = Date.now(); const a = await hiddenWalk(cdp, helper, w, 'nojs', new Set(), r.restingProbe); if (process.env.CC_TIMING) console.error(`  [${w.w}] hidden walk (no script): ${((Date.now() - t9) / 1000).toFixed(1)} s`);
       const b = noReduced ? { F: [], errors: [], read: 0 } : await hiddenWalk(cdp, helper, w, 'reduced', new Set(a.F.map((f) => f.sel)));
       r.findings.push(...a.F.map(clean), ...b.F.map(clean)); takeErrors(r.errors, a.errors); takeErrors(r.errors, b.errors);
       report.hidden = { screens: a.read + b.read, quick: true };
     }
     if (i > 0 && r.restingProbe && !noHidden) {
+      DL.step(`${w.w}px, the hidden-content walk (still)`);
       const a=await hiddenWalk(cdp,helper,w,'still',new Set(),r.restingProbe);
       r.findings.push(...a.F.map(clean)); takeErrors(r.errors,a.errors);
     }
@@ -12275,6 +12300,7 @@ try {
         notChecked: (ids, why) => { report.notChecked = [...(report.notChecked || []), ...ids.map((c) => `${c} (${why})`)]; },
         openTab: (o = {}) => Tab.open(cdp, { width: w.w, height: ph, mobile: mob, ...o }), loadLib: (tab) => tab.eval(browserLib), crop: (shot, f, name) => cropTo(helper, shot, f, w.w, ph, name), log: (...a) => { if (process.env.CC_TIMING) console.error(`  [${w.w}] ${M.id}:`, ...a); } };
       if (M.when ? !M.when(pctx) : i !== 0) continue;
+      DL.step(`${w.w}px, the ${M.id} block`);
       const t9 = Date.now(); let got = (await pctx.safe(M.id, () => M.run(pctx))) || []; if (process.env.CC_TIMING) console.error(`  [${w.w}] ${M.id} block: ${((Date.now() - t9) / 1000).toFixed(1)} s`);
       // a hero taller or shorter than the screen (SR-1 T1) is the fault: its rows past the content line (T4) follow from it
       if (got.some((f) => f.check === 'hero-screen' && f.rule === 'SR-1 T1')) got = got.filter((f) => !(f.check === 'hero-screen' && f.rule === 'SR-1 T4'));
@@ -12282,6 +12308,7 @@ try {
     }
     // a phone over a slow mobile line: once, at the first phone width (skipped with --quick or --no-slow)
     if (w.w < 700 && !quick && !noSlow && !report.slow && r.screens > 0) {
+      DL.step(`${w.w}px, the slow-line pass`);
       const g = await slowPass(cdp, helper);
       r.findings.push(...g.F.map(clean)); takeErrors(r.errors, g.errors);
       report.slow = { stops: g.stops, late: g.F.length };
@@ -12292,16 +12319,18 @@ try {
   // a probe that timed out or threw at a width: the checks it feeds read WARN there ("partly measured"), never PASS
   for (const r of report.widths) if (r.screens > 0) r.findings.push(...lostFindings(r.errors.lost, r.findings));
   { const t9 = Date.now(); if (!specimen && !noSweep) report.sweep = await runSweep(cdp, helper, report.widths); if (process.env.CC_TIMING) console.error(`  sweep: ${((Date.now() - t9) / 1000).toFixed(1)} s`); }
-  if (!specimen && NARROW) report.narrow = await narrowPass(cdp, helper, NARROW);
+  if (!specimen && NARROW) { DL.step(`the ${NARROW}px pass`); report.narrow = await narrowPass(cdp, helper, NARROW); }
   else if (!has('no-narrow')) report.notChecked = [...(report.notChecked || []), 'off-viewport at 320 (no phone width in --widths)'];
   if (!WIDTHS.some((w) => w.w <= 600)) report.notChecked = [...(report.notChecked || []), 'collide (a phone width: --widths with 390)', 'tap-size (a phone width: --widths with 390)'];
 } catch (e) {
   console.error('consistency: ' + e.message); code = 2;
 } finally {
+  DL.step('closing Chrome');
   try { await cdp?.send('Browser.close', {}, undefined, 3000); } catch {}
   await chrome.close();
   server?.close();
 }
+DL.step('writing the report');
 // widths that could not be walked: the page is not checked there (exit 2, said first and last)
 const missed = [...report.widths.filter((w) => w.failed).map((w) => w.width), ...WIDTHS.slice(report.widths.length).map((w) => w.w)];
 if (missed.length) { report.notCheckedAt = missed; if (!code) code = 2; }
