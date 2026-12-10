@@ -9,14 +9,18 @@ import { fileURLToPath } from 'node:url';
 const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const readJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return null; } };
 
-/* words: about 40 a screen in main (nav and footer not counted); the screens a page of n sections aims at.
-   The studied pages say about 290 words over 7.5 screens; round 14 said 447 over 9.4. A screen a section, 4 to 8: a
-   held stage adds scroll, not words. */
-export function wordBudget(sections) {
+/* words: about 40 a section in main (nav and footer not counted), eight sections' worth at most; the screens a page of
+   n sections runs. The studied pages say about 290 words over 7.5 screens; round 14 said 447 over 9.4. A section runs
+   0.85 to 1.4 screens, about 1.1 (clean-5 item 4, the calm sites: Snøhetta 0.85, Cursor 1.0, Linear, Whitney and Koto
+   1.1, Resend 1.25, Mugaritz 1.3); the one held stage is the exception, 2 to 4 screens (about 3, clean-4): it adds
+   scroll, not words. held: the page has a held stage (its row is one of the n). */
+export const SECTION_SCREENS = [0.85, 1.4], HELD_SCREENS = [2, 4];
+export function wordBudget(sections, { held = false } = {}) {
   const n = Math.max(3, Number(sections) || 7);
-  const screens = Math.max(4, Math.min(8, n));
-  const target = Math.round(screens * 40 / 10) * 10;
-  return { screens, target, lo: Math.round(screens * 37 / 10) * 10, hi: Math.round(screens * 48.5 / 10) * 10, warn: Math.round(target * 1.25) };
+  const plain = held ? n - 1 : n;
+  const screens = Math.round((plain * 1.1 + (held ? 3 : 0)) * 2) / 2;
+  const target = Math.round(Math.max(4, Math.min(8, n)) * 40 / 10) * 10;
+  return { screens, target, lo: Math.round(target * 0.925 / 10) * 10, hi: Math.round(target * 1.2125 / 10) * 10, warn: Math.round(target * 1.25), held: !!held };
 }
 
 // the architectures that hold the screen (assets/architecture/index.json "holds": true)

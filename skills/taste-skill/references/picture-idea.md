@@ -11,6 +11,9 @@ Measured with one crawler on the strongest studied pages and on our own test pag
 - A picture, scene or canvas covers a median 81% of the screen over the whole page and 100% at the fold. Our pages:
   24%, with most screens on a light ground and photographs in boxes.
 - About 290 words over 7.5 screens. Ours: 447 over 9.4, built from one module at one scale.
+- A section runs 0.85 to 1.4 screens (the calm sites of 10 Dec: Snøhetta 0.85, Cursor 1.0, Linear, Whitney and Koto
+  1.1, Resend 1.25, Mugaritz 1.3); only the page's one held stage runs longer, 2 to 4 screens. The plan's kind and
+  words lines count the page's screens so: about 1.1 a section, about 3 for the held stage, about 40 words a section.
 - The scale changes hard between sections: a full-bleed picture, then a small text spread, then a page-wide word.
 - Almost every page owns one graphic thing no font gives: a drawn wordmark, lettering, an illustration hand, a pattern.
 

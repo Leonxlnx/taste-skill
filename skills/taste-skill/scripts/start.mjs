@@ -1601,7 +1601,8 @@ if (cmd === 'deal') {
   let gaveWay = '';
   if (!keep && !['scene', 'effect'].includes(pictureFamily) && gradient && gradient.slot !== 'close') { gaveWay = (gradient.moving ? 'the moving field ' : 'the gradient ') + (gradient.preset || gradient.tier); if (gradient.moving) effect = null; gradient = null; }
   if (!keep && !['scene', 'effect'].includes(pictureFamily) && effect && page !== 'gaming') { gaveWay = gaveWay || 'the effect ' + effect; effect = null; }
-  const wordsDeal = pi.wordBudget(sections);
+  // (the words and the screens a page runs: wordBudget again once the held stage is known, below the architecture)
+  let wordsDeal = pi.wordBudget(sections);
   const scaleDeal = pi.dealScale({ page, brief: briefWords, seed, picture: pictureDeal });
   const wordmarkDeal = pi.dealWordmark({ page, brief: briefWords, seed, face: type?.display?.family || '', weight: type?.display?.[page] || (type?.display?.w || [])[1] || 600, picture: pictureDeal, heroWordmark: /wordmark|masthead|title-page/.test(hero.id) || NAME_H1.includes(hero.id), footer: footerWordmark });
   // (a kept plan keeps where its name stands large: the rules below ran when it was dealt)
@@ -1782,6 +1783,9 @@ if (cmd === 'deal') {
     big = { kind: 'architecture', id: architecture.pick.id, row: turn.row || null, hold: 2, beat: turn.beat, shows: turn.kinds[0] || '' };
     motion.scene = null;
   }
+  // a section runs 0.85 to 1.4 screens and the one held stage 2 to 4 (clean-5 item 4): the page's screens and its words
+  // follow the section count and that one stage
+  wordsDeal = pi.wordBudget(sections, { held: !!big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) });
   // where the name stands large, one place a page: the hero (its h1 or its picture idea is the name), else a footer part
   // that draws it, else close-word's name line (a quiet page shows it with the footer's data-wordmark="large", system.css),
   // else the footer's large wordmark; close-word leaves its name line out anywhere else
@@ -1954,7 +1958,7 @@ if (cmd === 'deal') {
   console.log('\n==== PLAN (build the frame as dealt: palette, type, hero, entrance, nav, footer, close, buttons, mark, density. Paint each scene on the ground the scenes line deals it (the grounds line says the same). Section forms come from the content.) ====');
   const line = (name, value) => console.log('  ' + name.padEnd(13) + value);
   if (artNote) line('art', artNote);
-  line('kind', page + ' · page type ' + pageType + (trade ? ' · trade ' + trade : '') + ' · ' + sections + ' sections · ' + FIT[page].tones.join('/') + ' · ' + (techPage ? 'WebGL available' : 'no WebGL'));
+  line('kind', page + ' · page type ' + pageType + (trade ? ' · trade ' + trade : '') + ' · ' + sections + ' sections, about ' + wordsDeal.screens + ' screens (0.85 to 1.4 a section' + (wordsDeal.held ? ', the held stage 2 to 4' : '') + ') · ' + FIT[page].tones.join('/') + ' · ' + (techPage ? 'WebGL available' : 'no WebGL'));
   const awayLine = earlier ? (hero.id === earlier.hero && (form || null) === earlier.heroForm ? 'the hero is the same (the only one this material takes)' : 'hero ' + hero.id + (form ? ' (' + form + ')' : '')) + ', big moment ' + (big?.id || 'none') + (big?.id && big.id === earlier.big ? ' (the only one that fits)' : '') : '';
   if (earlier?.otherPage) line('earlier', 'this folder held the plan of ' + earlier.at.slice(0, 16).replace('T', ' ') + ' (seed ' + earlier.seed + ')' + (earlier.built ? ', built (the gate ran on it)' : '') + ': hero ' + earlier.hero + (earlier.heroForm ? ' (' + earlier.heroForm + ')' : '') + ', signature ' + (earlier.signature ? '"' + earlier.signature.slice(0, 100) + '"' : 'not recorded') + ', big moment ' + (earlier.big || 'none') + '. This deal stays away from them: ' + awayLine + '; write a signature of its own.');
   else if (earlier) line('redeal', 'this replaces this build\'s own plan of ' + earlier.at.slice(0, 16).replace('T', ' ') + ' (seed ' + earlier.seed + '): hero ' + earlier.hero + (earlier.heroForm ? ' (' + earlier.heroForm + ')' : '') + ' and big moment ' + (earlier.big || 'none') + ' sit out, now ' + awayLine + '. The signature is your idea and stays: keep the Signature line in copy.md, on its section, and fit this deal around it.');
@@ -2256,7 +2260,7 @@ if (cmd === 'deal') {
     const arch = get('architecture'), archBuild = (arch?.more || []).find(l => /^build: /.test(l)), archNumbers = (arch?.more || []).find(l => /^numbers: /.test(l));
     // (clean-5: every built architecture is printed with its numbers, also one that holds nothing, as growing-line)
     // (with its numbers the first line is the id and those numbers: the long form keeps the line and why it was dealt)
-    if (arch && plan.architecture !== 'classic-stack' && (plan.moment?.kind === 'architecture' || archNumbers)) put('architecture', (archNumbers ? plan.architecture + ': ' + cut(archNumbers.replace(/^numbers: /, ''), 230) : cut(arch.first, 160)) + (archBuild ? ' · ' + cut(archBuild, 200) : ''));
+    if (arch && plan.architecture !== 'classic-stack' && (plan.moment?.kind === 'architecture' || archNumbers)) put('architecture', (archNumbers ? plan.architecture + ': ' + cut(archNumbers.replace(/^numbers: /, ''), 190) + (archBuild ? ' · build: ' + (/<skill>\S+\.html/.exec(archBuild) || [''])[0] + ' and the runtime beside it' : '') : cut(arch.first, 160) + (archBuild ? ' · ' + cut(archBuild, 200) : '')));
     put('big moment', cut(get('big moment')?.first, 260));
     put('second', cut(get('second')?.first, 200));
     put('signature', cut(get('signature')?.first, 220));

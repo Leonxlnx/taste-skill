@@ -70,8 +70,12 @@ const ids = (o) => pi.pictureCandidates(o).map((c) => c.id);
   assert.equal(big.returns.length, 2, 'a page of nine comes back twice');
   assert.equal(pi.dealPicture({ page: 'place', brief: 'bakery', sections: 7, seed: 'x' }).pick.id, pi.dealPicture({ page: 'place', brief: 'bakery', sections: 7, seed: 'x' }).pick.id, 'the same seed, the same idea');
   const b = pi.wordBudget(7);
-  assert.equal(b.screens, 7); assert.equal(b.target, 280); assert.equal(b.lo, 260); assert.equal(b.hi, 340); assert.equal(b.warn, 350);
-  assert.equal(pi.wordBudget(10).screens, 8, 'eight screens at most (the studied pages: 7.5)');
+  // (clean-5 item 4: a section runs 0.85 to 1.4 screens, about 1.1; the held stage 2 to 4, about 3)
+  assert.equal(b.screens, 7.5); assert.equal(b.target, 280); assert.equal(b.lo, 260); assert.equal(b.hi, 340); assert.equal(b.warn, 350);
+  assert.equal(pi.wordBudget(7, { held: true }).screens, 9.5, 'six sections and a held stage of three screens');
+  assert.equal(pi.wordBudget(7, { held: true }).target, 280, 'the held stage adds scroll, not words');
+  assert.equal(pi.wordBudget(10).screens, 11, 'ten sections of about 1.1 screens');
+  assert.equal(pi.wordBudget(10).target, 320, 'eight sections\' words at most (the studied pages: about 290)');
   assert.equal(pi.wordBudget(4).target, 160, 'four sections, 160 words');
   const wm = pi.dealWordmark({ page: 'place', brief: 'osteria', face: 'Fraunces', seed: 1 });
   assert(wm.over && wm.face !== 'Fraunces', 'an overused display face is swapped for the wordmark');
