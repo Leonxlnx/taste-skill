@@ -91,10 +91,11 @@ short.
 
 ## The scale change
 
-One place where the page jumps: the one picture to the edge (`data-bleed`), a page-wide word (type kit `edge-word`), one true figure at
-page scale (`figure-unit`) or a statement across the width (`statement-text`), always straight after a small text
-spread. Everywhere else the headings keep one size. The element that carries the jump takes `data-scale-jump`
-(and the type kit's class: `tt-edge`, `tt-figure`, `tt-statement`): it is the one size jump the plan deals, so the
+One place where the page jumps: the one picture to the edge (`data-bleed`) or one statement at the statement size (type kit
+`statement-text`, 48px at 1440), always straight after a small text spread. No word or figure is set at page width (the
+type scale line: no display moments); the type kit's `edge-word` and `figure-unit` stand only where a brief asks for them
+by name. Everywhere else the headings keep one size. The element that carries the jump takes `data-scale-jump`
+(and the type kit's class, `tt-statement`): it is the one size jump the plan deals, so the
 gate's heading-scale leaves that one element alone.
 
 ## The big piece and the scenes

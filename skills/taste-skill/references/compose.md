@@ -27,7 +27,7 @@ At 1440 a headline-across window spans the content width. In a split give it at 
    thing that is a surface (a window, a ticket, a card). No decoration that carries no fact.
 6. **Build it with the kit's tokens** and this client's content: real names, plausible numbers
    rounded as a person would write them, units. Changing one item preserves every other item’s selection.
-   On a phone keep the chosen result in the same view as its control, with the picture directly under its picker.
+   On a phone keep the chosen result in the same view as its control, with the picture directly under its picker. A choice of three or four shown as pictures (finishes, colours, models) stands side by side and small (a row of thumbnails or swatches), rides one swipe row with the chosen one large, or is one frame the choice changes; never one full-width picture an option, stacked down the phone a screen each (the phone check's `option-stack`). The same choice in the order form is a row of labels or swatches, never the pictures again.
 7. **Check the phone first** (390): one column, the dominant element still dominant, controls 44
    px tall. Then read it without script, try touch and keyboard, then the desktop edges and air.
 

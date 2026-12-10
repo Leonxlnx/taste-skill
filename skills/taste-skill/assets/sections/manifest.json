@@ -2036,12 +2036,11 @@
    "action": "one per plan"
   },
   "motion": [
-   "hover:lift",
    "reveal:heading",
    "reveal:stagger",
    "reveal:up"
   ],
-  "summary": "Two edition cards in two tints on a field of the brand colour, the second with a small tag sitting on its top edge: a name, one line, the price in the display face, a button and three or four points."
+  "summary": "Two editions side by side on the section's own ground, no cards and no tag: each a name, one line, the price in the display face at its own weight, a button and three or four points; the edition most take carries the primary button, the other the secondary, and one line under them says what both share."
  },
  {
   "id": "sec-comparison-raised-card-zebra-rows",
