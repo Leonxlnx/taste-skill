@@ -7,5 +7,14 @@
     "marks": "section.mv[data-mv=dial][data-ar-track]; .mv-level with --mv-obj-ratio; figure.mv-level__room[role=img] holding .mv-level__obj (the cut-out, or img[data-mv-state] style=\"--i:<beat>\" a level); the readout [data-readout] with [data-mv-out=word] and [data-mv-out=level] (data-final); .mv-level__scale; each beat data-mv-level (a percent) and data-mv-word; the room's grounds --mv-on and --mv-off",
     "readout": "the beat's word (Full, Half, Low) and the level in percent, moving with the scroll",
     "numbers": "3 or 4 beats, a screen each; the object in 7 of the 12 columns; the room from its lit ground to its dark one in OKLCh"
+  },
+  {
+    "id": "converter", "file": "converter.html", "demo": "demo/converter.html", "carries": ["converter"],
+    "from": ["M06 Cowboy"],
+    "line": "the brief's figure restated in the reader's units: the count climbs to the figure while one block a big unit fills, and a slider for the reader's own rate recomputes the line",
+    "needs": "a figure with its unit in the brief (50,000 hours, 40,000 km, a 1 kg bag) and the reader's rate of using it (hours an evening, km a day, cups a day: the brief's or Assumed)",
+    "marks": "section.mv[data-mv=converter][data-mv-figure][data-mv-per][data-ar-track]; .mv-conv; the readout [data-readout] with [data-mv-out=count] and [data-mv-out=years] (data-final); .mv-conv__scale; label.mv-conv__set with input[type=range][data-mv-rate] and [data-mv-out=rate]; each beat data-mv-p (0 then 1); one picture a beat at most (data-mv-pic, data-mv-shows)",
+    "readout": "the figure counted up in its unit, the big units beside it, the reader's rate",
+    "numbers": "3 beats, a screen each: the figure, the figure in the reader's units, the slider; at most 60 blocks, 20 a row"
   }
 ]

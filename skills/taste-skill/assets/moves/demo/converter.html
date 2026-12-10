@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-type="product" data-radius="sharp" data-buttons="solid" data-curve="out" data-heading-reveal="fade" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kern: leather saddles from Biel, rated for 40,000 km · move demo</title>
+<meta name="description" content="Demo of the converter move piece: the saddle's 40,000 km counted out in years of the reader's own ride, with a slider for their distance.">
+<script>(d=>{d.classList.add('m-enter');const done=()=>d.classList.add('m-enter-done'),t=setTimeout(done,1200);addEventListener('DOMContentLoaded',()=>{clearTimeout(t);setTimeout(done,100)},{once:true})})(document.documentElement)</script>
+<meta name="site-kind" content="other"><meta name="page-type" content="product">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../system.css">
+<link rel="stylesheet" href="../../motion/motion.css">
+<link rel="stylesheet" href="../../layout/layout.css">
+<link rel="stylesheet" href="../../architecture/architecture.css">
+<link rel="stylesheet" href="../moves.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --p-bg: #f5f2ec; --p-surface: #ebe4d8; --p-ink: #211b16; --p-muted: #5e544a; --p-accent: #8a4b23; --p-accent-ink: #ffffff; --p-action: #211b16; --p-action-ink: #f5f2ec;
+          --p-inv-bg: #1d1b19; --p-inv-surface: #2a2724; --p-inv-ink: #f3f1ec; --p-inv-muted: #b8b2a9; --p-inv-accent: #f3f1ec; --p-inv-accent-ink: #1d1b19; --p-inv-action: #f3f1ec; --p-inv-action-ink: #1d1b19;
+          --font-display: "Instrument Sans", system-ui, sans-serif; --font-text: "Instrument Sans", system-ui, sans-serif; --display-weight: 400; --display-tracking: -0.02em; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Kern</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#distance">The distance</a></div>
+      <div class="nav__item"><a class="nav__link" href="#made">The saddle</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#order">Order a saddle</a></div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--product" data-enter="still" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">A saddle for years</h1>
+          <p class="hero__lead">Leather saddles from Biel, rated for 40,000 km. From CHF 180.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="#order">Order a saddle</a><a class="btn btn--secondary" href="#distance">How far it goes</a></div>
+      </div>
+      <div class="hero__stage">
+        <img src="../../photos/img/m61737233-1800.webp" srcset="../../photos/img/m61737233-1200.webp 1200w, ../../photos/img/m61737233-1800.webp 1800w" sizes="100vw" width="1800" height="1200" alt="A Kern saddle in brown leather on its steel rails above weathered wood" style="--ly-pos: 30% 45%" fetchpriority="high" data-subject="leather saddle">
+      </div>
+    </div></div>
+  </section>
+
+  <section class="mv" id="distance" data-own="converter" data-mv="converter" data-mv-figure="40000" data-mv-per="365" data-ar-track aria-labelledby="distance-h">
+    <div class="mv__stage">
+      <div class="wrap mv__grid">
+        <div class="mv__head"><h2 id="distance-h">How far is 40,000 km?</h2></div>
+        <div class="mv__view mv-conv">
+          <figure class="mv__pic">
+            <img data-mv-pic="0" src="../../photos/img/m61734816-1800.webp" srcset="../../photos/img/m61734816-1200.webp 1200w, ../../photos/img/m61734816-1800.webp 1800w" sizes="(max-width: 767px) 90vw, 50vw" alt="The spokes and hub of a bicycle wheel against warm light" width="1800" height="1200" loading="lazy">
+            <img data-mv-pic="1" class="is-on" src="../../photos/img/m62104435-1800.webp" srcset="../../photos/img/m62104435-1200.webp 1200w, ../../photos/img/m62104435-1800.webp 1800w" sizes="(max-width: 767px) 90vw, 50vw" alt="A gravel path through a misty moor" width="1800" height="1200" loading="lazy">
+          </figure>
+          <p class="mv__read" data-readout>
+            <span><span class="mv__big" data-mv-out="count" data-final="40,000">40,000</span><span class="mv__unit"> km</span></span>
+            <span><span class="mv__big" data-mv-out="years" data-final="11">11</span><span class="mv__unit"> years of your ride</span></span>
+          </p>
+          <div class="mv-conv__scale" style="--n: 11" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <label class="mv-conv__set"><span>Your ride</span><input type="range" min="2" max="40" step="1" value="10" data-mv-rate><output><span data-mv-out="rate" data-final="10">10</span> km a day</output></label>
+        </div>
+      </div>
+    </div>
+    <div class="mv__beats">
+      <article class="mv__beat" data-ar-step="0" data-mv-p="0" data-mv-shows="0"><div class="mv__card"><h3>Rated for 40,000 km</h3><p>On our test rig in Biel, a rider's weight on every turn.</p></div></article>
+      <article class="mv__beat" data-ar-step="1" data-mv-p="1" data-mv-shows="1"><div class="mv__card"><h3>Eleven years of your ride to work</h3><p>At 10 km a day, every day.</p></div></article>
+      <article class="mv__beat" data-ar-step="2" data-mv-p="1"><div class="mv__card"><h3>Set your own ride</h3><p>Move the slider; the years follow.</p></div></article>
+    </div>
+  </section>
+
+  <section class="section" id="made" aria-labelledby="made-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head"><h2 id="made-h" data-reveal="heading">Cut and riveted in Biel</h2></div>
+        <ul class="rows" data-reveal="stagger">
+          <li><span class="rows__name">Leather<small>Vegetable tanned, 5 mm</small></span><span class="rows__value">420 g</span></li>
+          <li><span class="rows__name">Rails<small>Chromed steel, standard clamp</small></span><span class="rows__value">7 mm</span></li>
+          <li><span class="rows__name">Width<small>Narrow for the road, wide for the town</small></span><span class="rows__value">152 or 172 mm</span></li>
+          <li><span class="rows__name">Price<small>Black or brown</small></span><span class="rows__value">CHF 180</span></li>
+        </ul>
+      </div>
+      <figure class="pl-photo span-6 start-7" data-reveal="up"><img src="../../photos/img/m61735297-1200.webp" alt="The drop handlebar of a steel bicycle wrapped in brown leather tape" loading="lazy" width="1200" height="800"></figure>
+    </div>
+  </section>
+
+  <section class="section closing" data-family="closing-action" id="order" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="closing__cta close--type">
+        <div class="section-head"><h2 id="close-h">Ride it for eleven years</h2><p>CHF 180, sent from Biel in three working days.</p></div>
+        <a class="btn btn--primary btn--xl" href="mailto:order@kern.example">Order a saddle</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+  <div class="closing__links">
+    <div class="grid">
+      <div class="span-6 stack-5"><a class="nav__logo" href="#top">Kern</a></div>
+      <div class="span-3 start-7 footer__col"><h4>Saddles</h4><ul><li><a href="#distance">How far they go</a></li><li><a href="#made">How they are made</a></li></ul></div>
+      <div class="span-3 footer__col"><h4>Workshop</h4><ul><li>Biel, Switzerland</li><li><a href="mailto:hello@kern.example">Write to us</a></li></ul></div>
+    </div>
+    <div class="footer__legal"><span>&copy; 2026 Kern · demo of the move piece converter</span><details class="credits"><summary>Photographs by Alex Read, Pietro De Grandi, Daniel Chen and Brina Blum (CC0)</summary><p>Saddle by Alex Read, wheel by Pietro De Grandi, moor path by Daniel Chen, handlebar by Brina Blum; all via Wikimedia Commons.</p></details></div>
+  </div>
+</div></footer>
+<script type="module" src="../../system.js"></script>
+<script type="module" src="../../motion/motion.js"></script>
+<script type="module" src="../../layout/layout.js"></script>
+<script defer src="../../architecture/architecture.js"></script>
+<script defer src="../moves.js"></script>
+</body>
+</html>

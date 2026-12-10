@@ -51,6 +51,40 @@
         for (const el of P.out('word')) write(el, P.words[Math.round(x)] || '');
       },
     },
+    // converter: the brief's figure (data-mv-figure on the section, 40000) in the reader's units: at their rate (the
+    // slider input[data-mv-rate], or data-mv-rate on the section: 10 a day) and data-mv-per of those to the big unit
+    // (365 days a year) it lasts figure / (rate * per) big units, "11 years". The count ("count") and the big units
+    // ("years") climb together along the axis (--mv-p, --mv-v) and one block a big unit fills with them
+    // (.mv-conv__scale, --f on each block, --n the blocks a row); the slider recomputes the line and the blocks
+    converter: {
+      init(P) {
+        P.fig = num(P.el, 'data-mv-figure', 0); P.per = num(P.el, 'data-mv-per', 1);
+        P.input = P.el.querySelector('input[data-mv-rate]');
+        P.scale = P.el.querySelector('.mv-conv__scale');
+        const set = () => {
+          const rate = Math.max(1e-6, P.input ? +P.input.value : num(P.el, 'data-mv-rate', 1));
+          P.rate = rate; P.big = P.fig / (rate * P.per);
+          const n = Math.max(1, Math.min(60, Math.ceil(P.big - 1e-9)));
+          if (P.scale && (!P.blocks || P.blocks.length !== n)) {
+            P.blocks = Array.from({ length: n }, () => document.createElement('i'));
+            P.scale.replaceChildren(...P.blocks);
+            prop(P.scale, '--n', String(Math.min(n, 20)));
+          }
+        };
+        set();
+        if (P.input) P.input.addEventListener('input', () => { set(); draw(P, true); });
+      },
+      draw(P, x) {
+        const p = clamp(along(P.ps, x));
+        prop(P.stage, '--mv-v', p);
+        const big = (v) => (P.big >= 10 ? whole(v) : (Math.round(v * 10) / 10).toLocaleString(lang));
+        for (const el of P.out('count')) write(el, whole(P.fig * p));
+        // the big units climb with the count; their end (and the rate's) is the number the markup rests on, data-final
+        for (const el of P.out('years')) { write(el, big(P.big * p)); el.setAttribute('data-final', big(P.big)); }
+        for (const el of P.out('rate')) { write(el, whole(P.rate)); el.setAttribute('data-final', whole(P.rate)); }
+        (P.blocks || []).forEach((b, i) => prop(b, '--f', clamp(p * P.big - i)));
+      },
+    },
   };
 
   /* ---- one piece ---- */
