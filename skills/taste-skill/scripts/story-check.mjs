@@ -3,7 +3,8 @@
 //
 //   readStory(text)            the ## Story block of the copy notes: { shape, thread, turn, bookend, spine: [{ kind, head, join, beat }] }
 //   findBeside(file, name)     .taste-skill/<name> beside the page, one or two folders up, or the .taste-skill folder it sits in
-//   storyFindings(P, { plan, notes })  the WARNs spine-drift, label-run, thread-lost, close-unanswered, stripe-grounds and the
+//   storyFindings(P, { plan, notes })  the WARNs spine-drift, label-run, thread-lost, close-unanswered, stripe-grounds,
+//                              held-readout and axis-hours (the plan's move: clean-9a item 7) and the
 //                              chapter-nav check (FAIL for a link that misses its id, WARN for labels, counts)
 //     P: { h1, lead, heroText, sections: [{ id, sel, h2, text, ground, chapter }], close: { h2, text } | null,
 //          navs: [{ kind: 'chapter-nav' | 'contents-row', sel, links: [{ href, text, ok }] }] }
@@ -100,6 +101,9 @@ function stateFacts(text, name) {
   }
   return facts;
 }
+// the words of an hour of a day (axis-hours): "hour one", "a held day", "in the evening", "7 pm" (a trace's own
+// timestamps, 14:15:02, are no such word)
+const HOUR_WORDS = /\b(?:hour (?:one|two|three|four|five|six|\d+)|(?:first|second|third|last) hour|o'clock|a (?:held |whole |working )?day\b|(?:in the |this |every )(?:morning|afternoon|evening|night)|at (?:dawn|dusk|noon|midnight|night)|\d{1,2}\s?(?:am|pm|a\.m\.|p\.m\.))/i;
 const roles = [/player|wishlist|steam|play the game/i,/press kit|journalist|press assets/i,/buy|order|checkout|shopper/i,/operator|director|demo/i,/guest|book a (?:room|stay|table)/i];
 const actions = [/wishlist/i,/demo/i,/\b(order|buy|checkout)\b/i,/\b(book|reserve)\b/i,/contact|enquir/i,/download|press kit/i,/sign up|start a trial/i,/play the game|watch the trailer/i];
 
@@ -172,6 +176,17 @@ export function storyFindings(P, { plan = null, notes = null } = {}) {
     if (inside.length) push('stripe-grounds', 'WARN', inside[0], `the ground changes inside the chapter "${inside[0].chapter}"`, 'keep one ground for each chapter or half; change it where the next one begins');
     else if (best >= 4) push('stripe-grounds', 'WARN', body[0], `on a ${shape || 'chaptered'} page the ground changes at every section, ${best} sections in a row: stripes, not chapters`, 'give each chapter run or half one ground (the plan\'s chapters grounds) and change it only where a chapter or half begins');
   }
+  // the move's held stage (clean-9a item 7; plan.json move and moment): held-readout, a stage whose beats show no readout
+  // (data-readout, or the day's clock data-ar-clock) while the move walks an axis; axis-hours, hour words on a stage whose
+  // axis is no time of day (r25 Tracewell: "hour one of a held day of 2.31 seconds" on a trace in ms)
+  const mv = plan && plan.move, heldRow = String(plan?.moment?.row || '').trim().split(/\s/)[0].replace(/^#/, '');
+  if (mv && mv.fact && heldRow) {
+    const sec = (P.sections || []).find((s) => s.id === heldRow);
+    if (sec && sec.readout === false) push('held-readout', 'WARN', sec, `the held stage #${heldRow} shows no readout: the ${mv.id} move walks ${mv.axis?.text || 'its axis'}, and each beat needs its reading on screen (${mv.readout || 'the axis value'})`, 'put the readout in the stage, marked data-readout (the hour, the level, the figure: the move line names it), and change it at every beat');
+    const time = mv.id === 'clock' || ['hours', 'days', 'seasons', 'two clocks'].includes(mv.axis?.unit);
+    const hit = sec && !time ? HOUR_WORDS.exec(tidy(sec.stageText || sec.text || '')) : null;
+    if (hit) push('axis-hours', 'WARN', sec, `"${hit[0]}" on the held stage of the ${mv.id} move, whose axis is no time of day (${mv.axis?.text || mv.axis?.unit})`, 'name each beat in the axis\'s own units, as the move line\'s readout and beats do; hours only on a clock');
+  }
   // chapter-nav: every link lands on its id (FAIL); the labels are the chapter names, four to six chapters (WARN)
   // a chapter's name is its h2 (or the section's data-chapter): no label above the h2 names it (SKILL.md, Never).
   // The labels are checked where the page names its chapters (data-chapter), as the chapter heads were before
@@ -200,7 +215,10 @@ export function storyProbe() {
   const ground = (el) => { const m = (el.className || '').toString().match(/\bground-(surface|inverse|brand)\b/); return m ? m[0] : bg(el); };
   const sections = [...main.querySelectorAll(':scope > section, :scope > .section, :scope > [data-ar-track]:not(section):not(article) > section')].map((s) => {
     const h2 = s.querySelector('h2');
-    return { id: s.id || '', sel: sel(s), hero: s === hero, action: txt(s.querySelector('.btn--primary, [type="submit"], a.btn')), h2: h2 ? txt(h2) : '', text: txt(s).slice(0, 6000), ground: ground(s), chapter: s.getAttribute('data-chapter') || '' };
+    // (the held stage's readout and words: the section's own, or its track's when it stands in a held track)
+    const track = s.closest('[data-ar-track]'), rd = '[data-readout], [data-ar-clock]';
+    return { id: s.id || '', sel: sel(s), hero: s === hero, action: txt(s.querySelector('.btn--primary, [type="submit"], a.btn')), h2: h2 ? txt(h2) : '', text: txt(s).slice(0, 6000), ground: ground(s), chapter: s.getAttribute('data-chapter') || '',
+      readout: !!(s.querySelector(rd) || (track && track.querySelector(rd))), stageText: track && track !== s ? txt(track).slice(0, 6000) : '' };
   });
   const action = el => txt(el?.querySelector('.btn--primary,[type="submit"],a.btn'));
   const last = main.querySelector(':scope > section:last-of-type');

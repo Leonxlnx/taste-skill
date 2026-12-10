@@ -3,7 +3,7 @@
   architecture.mjs - how the page is built along the scroll (references/architecture.md, assets/architecture).
 
     node scripts/architecture.mjs deal --page <kind> --story <id> --sections <n> --brief "<words>" [--seed <n>]
-                                       [--has <a,b>] [--turn <kind,kind>] [--big scene|kit|own] [--trade <trade>] [--architecture calm|<id>] [--json]
+                                       [--has <a,b>] [--turn <kind,kind>] [--big scene|kit|own] [--trade <trade>] [--architecture calm|<id>] [--move <id>] [--json]
     node scripts/architecture.mjs list [--json]
 
   deal  Picks one of the built architectures for every page of five sections or more: by the kind, the trade, the
@@ -12,7 +12,8 @@
         the whole width ("pool": false in the index: pinned-chapter) is never dealt, only taken by name. The pick is random among the
         fitting ones, weighted by fit, spread by the machine's recent deals and fixed by --seed. The classic stack
         only under five sections or with --architecture calm; --architecture <id> takes that one. --turn weighs the
-        held ones by whether they show the turn's kind of change.
+        held ones by whether they show the turn's kind of change. --move <id> (start.mjs plan passes the dealt move,
+        scripts/move-deal.mjs) keeps only the architectures whose carries names it; none, the classic stack.
         Prints the plan lines: what is pinned, what moves, what the visitor sees change, what it needs.
   list  Every architecture with what it fits.
 
@@ -61,7 +62,11 @@ export function inHand(has = [], brief = '') {
 }
 
 /* the deal. opts: page, story, sections, brief, seed, turn (kinds), has (tokens: --has and --carry), recent (ids),
-   exclude (ids), calm, force
+   exclude (ids), calm, force, move (the dealt move, scripts/move-deal.mjs: its id, or { id, fact })
+   With a move (clean-9a item 3; r25 Tracewell drew day-journey, "the best fit of 6", for a trace): only the
+   architectures whose carries list names it; the move's fact speaks for them as a cue; no recency spread on the carrier
+   (the variety is in the moves); a held one that finds no cue leaves the pool (it stood at x0.3); none left, the
+   classic stack, the move built as the builder's own held stage (or a piece of assets/moves).
    A page of five sections or more always gets one of the built architectures (deal-35, r16: the classic stack took
    most deals and the one architecture dealt was swapped for it): chosen by fit (the kind, the story, what the brief has
    in hand, the words of the brief), spread by the machine's recent deals. The classic stack only under five sections or
@@ -74,20 +79,26 @@ export function dealArchitecture(opts = {}) {
   const classic = all.find(a => a.id === 'classic-stack');
   const hand = inHand(opts.has, brief);
   const small = !!n && n < 5;
+  const moveId = typeof opts.move === 'string' ? opts.move : opts.move?.id || null;
+  const factCue = moveId && (typeof opts.move === 'string' ? moveId !== 'range-opened' : !!opts.move.fact) ? 1 : 0;
   const score = (a, strict) => {
     if ((opts.exclude || []).includes(a.id)) return null;                    // its need is not in hand (start.mjs: zoom-through without a wide photograph)
     if (a.pool === false) return null;                                       // out of the deal, taken by name only (clean-5: a picture that holds the whole width)
+    if (moveId && !(a.carries || []).includes(moveId)) return null;          // only the carriers of the dealt move (clean-9a item 3)
     if (page && !a.kinds.includes(page)) return null;
     if (n && n > a.sections[1]) return null;
     if ((a.not || []).some(x => hand.has(x))) return null;                    // a drawing never beside photographs
     const found = cuesFound(a, brief), have = (a.has || []).filter(x => hand.has(x));
-    if (strict && a.load >= 3 && found.length + have.length < 2) return null; // the heaviest need two things in the brief
+    if (strict && a.load >= 3 && found.length + have.length + factCue < 2) return null; // the heaviest need two things in the brief
     // the kind and the story it lists first are the ones it was made for; a story it does not list, a turn it does not
     // show and a brief that names nothing for it count against it without ruling it out
     const fit = (a.kinds[0] === page ? 1.5 : 1) * (!story ? 1 : a.stories.indexOf(story) === 0 ? 1.5 : a.stories.includes(story) ? 1 : 0.4)
       * (a.holds && turn.length && !a.shows.some(k => turn.includes(k)) ? 0.5 : 1);
     // (the object in 3D as hero and spine: the architectures that hold one object while its qualities pass lead)
-    const says = Math.min(4, found.length) + have.length * 1.5 + (have.includes('object') ? 6 : 0);
+    // (the move's fact is a cue for its carriers: the brief names what they hold)
+    const says = Math.min(4, found.length) + have.length * 1.5 + (have.includes('object') ? 6 : 0) + factCue * 1.5;
+    // (with a move, a held one that the brief names nothing for leaves the pool: no generic held stage, clean-9a)
+    if (moveId && a.holds && !says) return null;
     return { a, found, have, weight: a.weight * fit * tradeLean(opts.trade, a.id) * (says ? 1 + says : 0.3) * (hand.has('object') && !(a.has || []).includes('object') ? 0.12 : 1) };
   };
   let pool = [];
@@ -99,9 +110,11 @@ export function dealArchitecture(opts = {}) {
   if (hand.has('object') && pool.some(p => p.have.includes('object'))) pool = pool.filter(p => p.have.includes('object'));
   if (!pool.length) pool.push({ a: classic, found: [], have: [], weight: 1 });
   // no architecture takes more than 30% of a pool of four or more (38% of three) (picture-idea.mjs capShares): the best fit stays the
-  // most likely, and similar briefs still get different builds
-  const capped = capShares(recentBehind(pool.map((p) => p.weight), pool.map((p) => p.a.id), opts.recent));
-  pool.forEach((p, i) => { p.weight = capped[i]; });
+  // most likely, and similar briefs still get different builds. Not on the carriers of a move: the move is the variety
+  if (!moveId) {
+    const capped = capShares(recentBehind(pool.map((p) => p.weight), pool.map((p) => p.a.id), opts.recent));
+    pool.forEach((p, i) => { p.weight = capped[i]; });
+  }
   const total = pool.reduce((s, p) => s + p.weight, 0);
   let ticket = rng((opts.seed ?? 1) + ':architecture')() * total;
   const forced = opts.force && opts.force !== 'calm' ? all.find(a => a.id === opts.force) : null;
@@ -109,9 +122,9 @@ export function dealArchitecture(opts = {}) {
   const hit = forced ? (pool.find(p => p.a === forced) || { a: forced, found: cuesFound(forced, brief), have: [], weight: 0 }) : pool.find(p => (ticket -= p.weight) < 0) || pool[pool.length - 1];
   const has = [...(hit.have || []).map(x => HAND_WORD[x] || x), ...hit.found].slice(0, 5);
   const why = forced ? 'chosen with --architecture' : hit.a === classic
-    ? (opts.calm ? 'chosen with --architecture calm' : small ? 'a page of ' + n + ' sections is too short for a built scroll experience' : 'no built architecture is made for a ' + (page || 'page of this kind'))
-    : 'fits ' + [page, story, n ? n + ' sections' : ''].filter(Boolean).join(', ') + (has.length ? '; the brief has: ' + has.join(', ') : '; the best fit of ' + pool.length);
-  return { pick: hit.a, why, found: hit.found, have: hit.have || [], held: !!hit.a.holds, replaces: !!hit.a.holds && (opts.big === 'scene' || opts.big === 'kit'), pool: pool.map(p => ({ id: p.a.id, weight: +p.weight.toFixed(2) })) };
+    ? (opts.calm ? 'chosen with --architecture calm' : small ? 'a page of ' + n + ' sections is too short for a built scroll experience' : moveId ? 'no built architecture carries the ' + moveId + ' move on a ' + (page || 'page') + ' like this one: the move is built as the page\'s own held stage (the move line)' : 'no built architecture is made for a ' + (page || 'page of this kind'))
+    : 'fits ' + [page, story, n ? n + ' sections' : ''].filter(Boolean).join(', ') + (moveId ? '; it carries the ' + moveId + ' move' : '') + (has.length ? '; the brief has: ' + has.join(', ') : moveId ? '' : '; the best fit of ' + pool.length);
+  return { pick: hit.a, why, found: hit.found, have: hit.have || [], held: !!hit.a.holds, carries: !!moveId && (hit.a.carries || []).includes(moveId), replaces: !!hit.a.holds && (opts.big === 'scene' || opts.big === 'kit'), pool: pool.map(p => ({ id: p.a.id, weight: +p.weight.toFixed(2) })) };
 }
 // the trades each of the calm sites' five moves was made for (clean-5): a restaurant's dishes and chapters, a hotel's
 // rooms and its arrival, a studio's projects and its intro, a product's parts, a pipeline, a service's process
@@ -178,7 +191,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const page = opt('page'), story = opt('story');
     if (!page || !all[0].kinds.includes(page)) { console.error('architecture: deal needs --page <' + all[0].kinds.join('|') + '>'); process.exit(2); }
     if (story && !all[0].stories.includes(story)) { console.error('architecture: --story needs one of ' + all[0].stories.join(', ')); process.exit(2); }
-    const deal = dealArchitecture({ all, page, story, sections: opt('sections'), brief: opt('brief', ''), seed: opt('seed', 1), turn: opt('turn', ''), has: opt('has', ''), trade: opt('trade', ''), big: opt('big'), calm: opt('architecture') === 'calm', force: opt('architecture') });
+    const deal = dealArchitecture({ all, page, story, sections: opt('sections'), brief: opt('brief', ''), seed: opt('seed', 1), turn: opt('turn', ''), has: opt('has', ''), trade: opt('trade', ''), big: opt('big'), calm: opt('architecture') === 'calm', force: opt('architecture'), move: opt('move') || null });
     if (json) console.log(JSON.stringify({ id: deal.pick.id, held: deal.held, why: deal.why, found: deal.found, pool: deal.pool, lines: architectureLines(deal, { big: opt('big', '') }) }, null, 1));
     else architectureLines(deal, { big: opt('big', '') }).forEach((l, i) => console.log(i ? '               ' + l : '  architecture ' + l));
   } else {

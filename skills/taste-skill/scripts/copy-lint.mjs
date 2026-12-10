@@ -39,7 +39,8 @@
                         an enemy written as "none". A .md named copy.md is checked the same way. The skill's own
                         files (the starter) are never asked for notes.
     copy-story          FAIL: the notes hold no ## Story block, its Shape is no id of library/stories.json, or its
-                        Thread is empty (the message prints the block to fill in). WARN: the Spine's headings are not
+                        Thread is empty (the message prints the block to fill in), or (a plan with a move) its Turn line
+                        carries no axis: <from> → <to>, or an end that is neither the brief's nor marked Assumed. WARN: the Spine's headings are not
                         the draft's H2 lines in number and order, or a heading joins the one before by "also", "and"
                         or no word (references/story.md).
     ask-outcome         One line per mapped ask. A disclosed preview warns. A control that cannot deliver fails.
@@ -63,7 +64,7 @@ import './lib/help.mjs';   // first: --help prints the comment at the top and ex
 import fs from 'node:fs';
 import {assessAsk, inferOutcome, outcomes, remedy} from './ask-outcome.mjs';
 import { headingSubjects, copyTerms, headingFindings, itemContext, mascotRequest } from './heading-copy.mjs';
-import { readStory } from './story-check.mjs';
+import { readStory, numbersOf, contentWords as storyWords } from './story-check.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -422,7 +423,7 @@ function readNotes(t) {
   }
   return f;
 }
-function notesFindings(t, where, page, brief, dealtShape) {
+function notesFindings(t, where, page, brief, dealtShape, move = null) {
   const f = readNotes(t), out = [];
   const val = (re) => { const k = Object.keys(f).find((x) => re.test(x)); return k === undefined ? '' : f[k]; };
   const missing = NOTE_FIELDS.filter(([, re]) => noValue(val(re))).map(([n]) => n);
@@ -434,7 +435,7 @@ function notesFindings(t, where, page, brief, dealtShape) {
   if (!lines.some((l) => /^#{1,3}\s*(the\s+)?fact sheet\b/i.test(l))) nope.push('"## Fact sheet"');
   if (!lines.some((l) => DRAFT_START.test(l))) nope.push('"## Draft"');
   if (nope.length) out.push(['WARN', nope, `${where}: the ${nope.join(' and the ')} part${nope.length > 1 ? 's are' : ' is'} missing`,'the notes hold the fact sheet, the voice card, then the draft (copy the block in references/copy.md)']);
-  out.push(...storyFindings(t, where, page, brief, dealtShape));
+  out.push(...storyFindings(t, where, page, brief, dealtShape, move));
   return { out, f, val };
 }
 // the ## Story block (references/story.md, copy.md The copy notes): the shape, the thread, the turn, the bookend and the
@@ -444,7 +445,7 @@ function notesFindings(t, where, page, brief, dealtShape) {
 const STORY_BLOCK = `## Story
 Shape: <id from library/stories.json, and why the brief fits it>
 Thread: <the one record, object, person or time that travels; its name and numbers>
-Turn: <the section where something changes, and what changes>
+Turn: #<the section where something changes> | <its kind> | <what changes> | axis: <from> → <to> (the plan's move line)
 Bookend: <what the close brings back from the hero, and what it adds>
 Spine:
 - H1: <hero line> | beat: <id> | section: #<the hero section's id, or main's>
@@ -461,7 +462,7 @@ function draftH2s(t) {
   let rest = lines.slice(d + 1); const e = rest.findIndex((l) => DRAFT_END.test(l.trim())); if (e >= 0) rest = rest.slice(0, e);
   return rest.map((l) => l.trim().replace(/^[-*]\s+/, '').match(/^h2\s*:\s*(.*)$/i)).filter(Boolean).map((m) => m[1].trim());
 }
-function storyFindings(t, where, page, brief, dealtShape) {
+function storyFindings(t, where, page, brief, dealtShape, move = null) {
   const out = [], S = readStory(t);
   const fill = `copy this block into the notes before the draft and fill it from the brief (references/story.md):\n${STORY_BLOCK.split('\n').map((l) => '         ' + l).join('\n')}`;
   if (!S) { out.push(['FAIL', ['## Story'], `${where}: no ## Story block: the page's shape, thread, turn, bookend and spine come before the draft`, fill, 'copy-story']); return out; }
@@ -469,6 +470,21 @@ function storyFindings(t, where, page, brief, dealtShape) {
   if (noValue(S.shape) || !storyIds().includes(id)) out.push(['FAIL', [S.shape || 'Shape:'], `${where}: Shape "${clip(S.shape || '', 40)}" is no shape of library/stories.json (${storyIds().join(', ')})`, 'write the dealt shape\'s id, or another from library/stories.json, and why the brief fits it', 'copy-story']);
   if (noValue(S.thread) || /^(none|n\/a|nothing|no)\b/i.test(S.thread)) out.push(['FAIL', ['Thread:'], `${where}: the story has no thread: name the one record, object, person or time that comes back in three sections`, 'Thread: a name and its numbers from the brief (an incident at 14:15, a booking for two nights, the 9 g camera); without one the shape is a list with a label on it', 'copy-story']);
   if (dealtShape && dealtShape !== id) out.push(['FAIL',[id],'The notes name '+id+' and the plan deals '+dealtShape+'.','Deal again with --story or map the planned shape.', 'copy-story']);
+  // the move's axis on the Turn line (clean-9a item 7; r25: the moves that scored walked an axis from the brief, 18:00 to
+  // 21:00; Tracewell's "hour one of a held day of 2.31 seconds" walked one the brief never gave): with a move dealt
+  // (plan.json move), the Turn line ends | axis: <from> → <to>, each end the brief's own (its figures, its words) or
+  // marked Assumed
+  if (move && move.id !== 'range-opened' && move.axis) {
+    const m = /\baxis\s*:\s*(.+?)\s*(?:→|->|–>|—>|\bto\b)\s*(.+?)\s*(?:\||$)/i.exec(S.turn || '');
+    const want = `Turn: ${(/^#[\w-]+/.exec(S.turn || '') || ['#' + String(move.row || '<row>').replace(/^#/, '')])[0]} | ${move.fact} | <what changes> | axis: ${move.axis.from} → ${move.axis.to}`;
+    if (!m) out.push(['FAIL', [S.turn ? 'Turn: ' + clip(S.turn, 50) : 'Turn:'], `${where}: the Turn line carries no axis: the plan deals the ${move.id} move, which walks ${move.axis.text}`, `end the Turn line with the move's axis, each end the brief's own or marked Assumed: ${want}`, 'copy-story']);
+    else {
+      const briefNums = new Set(numbersOf(brief)), briefWords = new Set(storyWords(brief));
+      const own = (v) => { const n = numbersOf(v), w = storyWords(v.replace(/\([^)]*\)/g, ' ')); return n.length ? n.every((x) => briefNums.has(x)) : w.some((x) => briefWords.has(x)); };
+      const bad = [m[1], m[2]].map((v) => v.trim()).filter((v) => !/\bassumed\b/i.test(v) && !(brief && own(v)));
+      if (bad.length && brief) out.push(['FAIL', bad, `${where}: the Turn line's axis ${bad.map((v) => '"' + clip(v, 30) + '"').join(' and ')} ${bad.length > 1 ? 'are' : 'is'} neither in the brief nor marked Assumed`, `take each end from the brief, or mark it: "${clip(bad[0], 20)} (Assumed)"; the move line names them: ${move.axis.text}`, 'copy-story']);
+    }
+  }
   const shape = shapes.find(s => s.id === (dealtShape || id));
   if (shape) {
     const used = new Set();
@@ -1030,12 +1046,13 @@ function lintRead(R, isHtml) {
       return /^(?=.*[A-Z])[A-Z\d\s-]{2,36}$/.test(words);
     }
   }
-  let brief = '', dealtShape = '';
+  let brief = '', dealtShape = '', move = null;
   if (nf) {
     try {
       const plan = JSON.parse(fs.readFileSync(path.join(path.dirname(nf),'plan.json'),'utf8'));
       brief = plan.brief || '';
       dealtShape = plan.story || '';
+      move = plan.move || null;
     } catch {}
   }
   const sourceNotes = nf && fs.existsSync(nf) ? fs.readFileSync(nf,'utf8') : '';
@@ -1043,11 +1060,11 @@ function lintRead(R, isHtml) {
   for (const {h, sev, msg} of headingFindings(R.headings.map(h => ({...h, full:h.text, foot:h.footer})), vocabulary)) {
     add(sev, 'copy-headings', [h.full], msg, sev === 'WARN' ? 'name the subject if the heading is unclear' : '');
   }
-  if (!isHtml && /^copy\.md$/i.test(path.basename(R.file || ''))) notes = notesFindings(R.raw, path.basename(R.file), page, brief, dealtShape);
+  if (!isHtml && /^copy\.md$/i.test(path.basename(R.file || ''))) notes = notesFindings(R.raw, path.basename(R.file), page, brief, dealtShape, move);
   else if (isHtml && !insideSkill) {
     const nf = findNotes(R.file);
     if (!nf) add('FAIL', 'copy-notes', ['.taste-skill/copy.md'], 'no copy notes: .taste-skill/copy.md is missing beside the page (or one or two folders up)', 'before the page, copy the block in references/copy.md (The copy notes) to .taste-skill/copy.md and fill the fact sheet, the voice card and the draft');
-    else { let t = ''; try { t = fs.readFileSync(nf, 'utf8'); } catch { /* unreadable reads as empty */ } const rel = path.relative(process.cwd(), nf); notes = notesFindings(t, rel && !rel.startsWith('..') && !path.isAbsolute(rel) ? rel : nf, page, brief, dealtShape); }
+    else { let t = ''; try { t = fs.readFileSync(nf, 'utf8'); } catch { /* unreadable reads as empty */ } const rel = path.relative(process.cwd(), nf); notes = notesFindings(t, rel && !rel.startsWith('..') && !path.isAbsolute(rel) ? rel : nf, page, brief, dealtShape, move); }
   }
   if ((isHtml && !insideSkill) || (!isHtml && /^copy\.md$/i.test(path.basename(R.file || '')))) {
     if (isHtml && page && mascotRequest(brief)) {

@@ -10,6 +10,7 @@
                                   [--sections N] [--carry words,list,photos,steps,figures] [--count 1|2] [--seed S] [--effects a,b] [--contexts n]
                                   [--exclude a,b] [--kind text,scroll] [--fits hero,section] [--photo|--no-photo] [--json]
                                   [--turn change,steps]  the kinds of change the page's turn shows, its own first (story.md)
+                                  [--allow a,b]  the only scenes that may be dealt (the page's move: its fact kind's FACT_KINDS scenes)
     node scripts/moments.mjs scene --page <kind> --history .taste-skill/history.json [--tone t] [--has ...] [--seed S] [--json]
                                   deal the page's one scene by fit (every page whose material a scene fits gets one)
     node scripts/moments.mjs check <page.html> [--page tech] [--scene <id>] [--effects a,b] [--contexts n]
@@ -50,6 +51,8 @@
   range, claim: SCENE_SHOWS below, or a meta's own `shows`): only the best rank is dealt from, the history and the weights
   choose inside it, and a scene that shows none of the kinds is not dealt. A scene that shows nothing is spectacle and
   is held (scenes.md, Held). The scene line and the JSON (sceneShows) name the kind it shows.
+  --allow keeps the deal to the scenes that carry the page's move (start.mjs plan passes the dealt move's fact kind's
+  scenes, FACT_KINDS below: a clock has light-flood, a trail window-steps-through-states, a place the journeys; none, no scene).
 
   scene reads every assets/scenes/<id>/meta.json at run time (a scene without tones is read by its
   `types`; on tech, software and gaming its `types` still name which of the three it suits), leaves
@@ -402,6 +405,23 @@ export const TYPE_SHARE = 0.2, ONE_SHARE = 0.3;
 // this table. A scene that shows nothing (an empty list) is spectacle: its content ends as it began, or the effect is its
 // subject (look-r13: tiles that fly apart and lock, a list re-set to broken justification); it is held, dealt only by name
 export const TURN_KINDS = ['change', 'steps', 'journey', 'compare', 'scale', 'range', 'claim'];
+// the kinds of fact a brief gives the page's move (clean-9a; library/moves.json, scripts/move-deal.mjs): each with the
+// turn kinds it shows, the moves it makes and the only scenes that may carry it as the page's big moment (none: the
+// move's carrier is an architecture, a piece of assets/moves or the builder's own held stage). none: no fact fits, the
+// range opened
+export const FACT_KINDS = {
+  time: { turn: ['journey', 'steps'], moves: ['clock'], scenes: ['light-flood'] },
+  level: { turn: ['change', 'compare'], moves: ['dial'], scenes: ['instrument-dial-stage'] },
+  quantity: { turn: ['scale'], moves: ['converter'], scenes: ['instrument-dial-stage', 'powers-of-ten-pullback'] },
+  cause: { turn: ['steps', 'change'], moves: ['trail'], scenes: ['window-steps-through-states'] },
+  conversion: { turn: ['change', 'compare'], moves: ['before-after', 'sketch-to-building'], scenes: ['twin-image-scanner', 'scrubbed-transformation-sequence'] },
+  process: { turn: ['steps', 'change'], moves: ['build'], scenes: ['scrubbed-transformation-sequence', 'one-figure-reforms', 'fixed-hero-object', 'product-plays-its-story', 'window-steps-through-states'] },
+  choice: { turn: ['compare', 'range'], moves: ['choice'], scenes: ['instrument-dial-stage', 'window-relay-with-stamps'] },
+  comparison: { turn: ['compare'], moves: ['race'], scenes: ['instrument-dial-stage', 'twin-image-scanner'] },
+  place: { turn: ['journey', 'scale'], moves: ['route', 'push-inside'], scenes: ['route-journey', 'through-the-openings', 'depth-card-flythrough', 'shaped-window-over-fixed-world', 'descend-through-weather', 'room-walk-track'] },
+  count: { turn: ['scale', 'claim'], moves: ['years'], scenes: ['instrument-dial-stage'] },
+  none: { turn: ['range'], moves: ['range-opened'], scenes: ['thumbnail-becomes-the-stage', 'sheets-tip-in-and-away', 'window-relay-with-stamps', 'scroll-turned-drum', 'lens-over-thumbnail-stream', 'orbit-to-formation', 'room-walk-track', 'seam-pocket-gathers-the-words'] },
+};
 export const SCENE_SHOWS = {
   'closing-cut-under-the-rise': ['bookend'], 'closing-line-in-a-field-of-words': ['bookend'], 'closing-object-turns': ['bookend'],
   'page-lifts-off-closing-picture': ['bookend'], 'object-lowered-onto-the-last-line': ['bookend'], 'arrive-and-settle-track': ['bookend'],
@@ -600,7 +620,9 @@ function sceneFor(a, page, tone, hist, accepts) {
     // build planned a minute before in another folder waits behind the fresh ones (r13: one scene on two of four pages)
     history: [...recentIds('bigs'), ...(hist.scenes || []).map(s => s.id)], exclude: list(a.exclude) || [], has: hasFor(page, a.has),
     carry: carryFor(page, a.carry), keepClose: !!a['keep-close'] || a.action === 'booking' || a.action === 'order', keepHero: !!a['keep-hero'] || a.action === 'booking',
-    room: BUDGET - (list(a.effects) || []).length - (+a.contexts || 0), turn: (list(a.turn) || []).filter(k => TURN_KINDS.includes(k)) });
+    room: BUDGET - (list(a.effects) || []).length - (+a.contexts || 0), turn: (list(a.turn) || []).filter(k => TURN_KINDS.includes(k)),
+    // (--allow: the only scenes that may carry the page's move, its fact kind's FACT_KINDS scenes; clean-9a item 4)
+    ...(list(a.allow) ? { accepts: s => list(a.allow).includes(s.id) && (!accepts || accepts(s)) } : accepts ? { accepts } : {}) });
   out.notes.forEach(n => console.error(n));
   if (out.scene) hist.scenes = [...(hist.scenes || []), { id: out.scene.id, at: new Date().toISOString(), seed: out.seed }].slice(-200);
   return out;
