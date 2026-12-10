@@ -107,5 +107,5 @@ export function bandLine(band) {
   if (!band) return '';
   const low = band.light === 'low', cold = band.temp === 'neutral' ? ', no golden or blue frame' : '';
   return 'one light: ' + bandWords(band) + ': every photograph ' + (low ? 'dim (lamplight, dusk); no daylight frame, no cut-out on studio white' + cold : 'in daylight; no dim evening room' + cold)
-    + ' (pick --band ' + bandArg(band) + '; fetch grades each into it, photos.mjs grade --out . for the client’s own).';
+    + ' (pick --band ' + bandArg(band) + '; fetch grades them into it).';
 }

@@ -178,7 +178,7 @@ try {
       ok('photo-band FAILs one photograph outside the graded window (the r24 sauna at b* 33, the eggs at -1), the fix names photos.mjs grade; the graded set passes');
 
       // the plan's one light line names the grade
-      assert(/fetch grades each into it, photos\.mjs grade --out \. for the client/.test(band.bandLine(warmDay)), band.bandLine(warmDay));
+      assert(/; fetch grades them into it\)\.$/.test(band.bandLine(warmDay)), band.bandLine(warmDay));
       ok('the plan\'s one light line names the grade step');
     }
   }
