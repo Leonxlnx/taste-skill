@@ -98,7 +98,7 @@ a design studio's "work", the same oven twice in a row.
   fails. Change the picture, never the heading to fit it.
 - **A product page:** never another model of the product, never the opposite of a feature (a cable
   on a wireless page, a full-size bike on a folding-bike page), never a colour the brief does not
-  sell. Every colour the swatches offer is a picture the swatch shows.
+  sell. Every colour the swatches offer is a picture the swatch shows: one frame the swatch changes, or small pictures side by side; never a full-width picture a colour, stacked down a phone.
 - **Rooms.** Show the whole room or building. A detail belongs beside the whole. For work, show the client's finished work. For a workshop, show the process. For a menu, show the named dish as served.
 - **Products.** Match each product in the copy notes to a supplied or built picture. Keep the name in the alt or `data-subject` when it describes the picture. Use a library or search frame only for the subject it truly shows.
 - **Missing files.** A room can have its bed, view, size and price in a list. A studio can show a dimensioned plan. A game can use a scene built from the brief. Record any client file still due (`sections-library.md`, client-slots).

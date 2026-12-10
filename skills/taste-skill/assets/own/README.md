@@ -24,7 +24,7 @@ Rebuild the three galleries and the section library links from the repository ro
 | [Fee comparison](fee-comparison.html) | Two offers with comparable fixed and unit costs. | Change the integer-cent tariffs, permitted quantities and static reference totals. |
 | [Receipt](receipt.html) | A fixed offer with itemised costs and included equipment. | Use supplied items, prices and terms. A priced offer links to its enquiry or purchase action. |
 | [Booking bar](booking-bar.html) | A small stay with a calculable price before enquiry. | Set the dates, rates, capacity, supplement and client’s form address. The demo opens an email draft. |
-| [Configurator](configurator.html) | A product with a small set of visible options. | Change the drawing, radio values, finish tokens and price table, including the resting state. |
+| [Configurator](configurator.html) | A product with a small set of visible options. | Change the drawing, radio values, finish tokens and price table, including the resting state. With a photograph an option, keep one frame whose picture the radio changes; the options stay a row of labels or swatches at every width, never a picture card an option. |
 | [Edition outlets](edition-outlets.html) | Editions on several platforms, with gaps in availability. | Update the pack drawings, edition prices, contents and one summary link per valid combination. |
 
 ## The product at work

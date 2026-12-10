@@ -19,7 +19,9 @@
 //           ground (--p-surface of a dark palette, --p-inv-surface) stand 1.3:1 or more off it, the ink and the muted
 //           text AA on the ground and the panel (Tracewell's slate #262f33 among them); the scene layer's practical
 //           panel takes the same step on a dark scene and keeps its ground's hue (slate stays blue-grey, cream warm)
-//   TASTE_SKILL_TMP=<dir> node tests/clean6-c.mjs [--only 1,2,3,4]
+//   phone   an option set shown as pictures (three finishes, a radio each): stacked full width at 390 the phone check's
+//           option-stack tells it; side by side and a swipe row pass
+//   TASTE_SKILL_TMP=<dir> node tests/clean6-c.mjs [--only 1,2,3,4,phone]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -414,6 +416,33 @@ ${['#262f33', '#0a0a0a', '#18191b', '#f3efe6'].map((g, i) => `<section data-scen
       rows.push('scene ' + bg + ' -> ' + panel + ' ' + step.toFixed(2));
     });
     ok('item 4: dark panels a clear step off their ground, text AA on both (' + list.length + ' software and tech palettes): ' + rows.join(', '));
+  }
+
+  // ---------------------------------------------------------------- phone: an option set shown as pictures
+  if (want('phone')) {
+    const { ppPhoneLib } = await import('../skills/taste-skill/scripts/picture-phone-checks.mjs');
+    const { ev, size, open, site } = await browser();
+    await size(390, 844);
+    // a grey stand-in picture, 960x1200 like r23 Nordlicht's finishes
+    fs.writeFileSync(path.join(site, 'finish.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1200" viewBox="0 0 960 1200"><rect width="960" height="1200" fill="#cfd6d4"/><rect x="380" y="200" width="80" height="800" fill="#8a9096"/></svg>');
+    const card = (n, i) => `<div class="opt"><figure style="margin:0"><img src="finish.svg" width="960" height="1200" alt="The lamp in ${n}" style="display:block;width:100%;height:auto"></figure><label><input type="radio" name="finish" value="${n}" data-choice="finish"${i ? '' : ' checked'}> ${n}</label></div>`;
+    const set = (css) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="assets/system.css"><style>${css}</style></head><body>
+<main><section class="section" id="finishes"><div class="wrap"><h2>Raw, black or brass</h2><fieldset class="row" style="border:0;padding:0;margin:0;min-width:0">${['Raw', 'Black', 'Brass'].map(card).join('')}</fieldset></div></section></main></body></html>`;
+    const cases = [
+      ['stacked', '.row{display:grid;grid-template-columns:1fr;gap:24px}', 1],
+      ['side by side', '.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}', 0],
+      ['a swipe row', '.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.opt{flex:0 0 72%;scroll-snap-align:start}', 0],
+    ];
+    const seen = [];
+    for (const [name, css, want] of cases) {
+      await open('options-' + name.replace(/\s/g, '-') + '.html', set(css));
+      const got = await ev('(' + ppPhoneLib.toString() + ')(), window.__pq.optionStack()');
+      assert.equal(got.length, want, name + ': ' + JSON.stringify(got));
+      if (got.length) assert.ok(got[0].n === 3 && got[0].per < 2, name + ': ' + JSON.stringify(got[0]));
+      seen.push(name + (got.length ? ' WARNs (' + got[0].n + ' options, ' + got[0].w + 'x' + got[0].h + 'px each, ' + got[0].per + ' a screen)' : ' passes'));
+    }
+    assert.match(read(path.join(skill, 'references', 'compose.md')), /A choice of three or four shown as pictures/, 'compose.md says the option rule');
+    ok('phone: option-stack at 390: ' + seen.join('; '));
   }
 } catch (e) { failed = e; }
 finally {

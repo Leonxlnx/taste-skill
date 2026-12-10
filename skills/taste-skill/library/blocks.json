@@ -14687,6 +14687,7 @@
    "type": "own",
    "does": "Configurator: A product with a small set of visible options.",
    "keywords": [
+    "photo",
     "price",
     "configurator",
     "product",
