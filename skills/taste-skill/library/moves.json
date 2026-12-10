@@ -1,0 +1,569 @@
+{
+ "about": "The page's one move, taken from a fact of the brief (clean-9a; research dec10 story-moves.md). scripts/move-deal.mjs reads each fact kind's extractors (case-insensitive regex sources; w is the fact's weight, sub its sub-type), scores every move from the facts it uses (uses: the sub-types; needs: one of these must be found) times its fit to the page kind (kinds), and deals the best; range-opened only when no fact fits. The carriers are not listed here: each architecture (assets/architecture/index.json) and each piece of assets/moves/index.json names the moves it carries in its carries list.",
+ "facts": {
+  "time": [
+   {
+    "sub": "hour",
+    "re": "\\b\\d{1,2}:\\d\\d\\b",
+    "w": 3
+   },
+   {
+    "sub": "hour",
+    "re": "\\bopen(?:s|ed)?\\b[^.;]{0,32}?\\bfrom\\s+(?:\\d{1,2}(?:\\s*(?:am|pm))?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon)\\b(?![:.]\\d)(?!\\s*(?:euros?|francs?|dollars?|%|seats?|rooms?))",
+    "w": 3
+   },
+   {
+    "sub": "hour",
+    "re": "\\bopen(?:s)?\\s+(?:daily\\s+|every day\\s+)?\\d{1,2}\\s*(?:to|-|–)\\s*\\d{1,2}\\b(?!\\s*(?:euros?|francs?|dollars?|%|seats?|rooms?|people|guests))",
+    "w": 3
+   },
+   {
+    "sub": "hour",
+    "re": "\\b\\d{1,2}\\s*(?:am|pm|a\\.m\\.|p\\.m\\.)",
+    "w": 3
+   },
+   {
+    "sub": "daypart",
+    "re": "\\b(?:every|each|in the|this|one|by)\\s+(?:morning|afternoon|evening|night)\\b|\\bovernight\\b|\\b(?:at|by)\\s+(?:dawn|dusk|sunrise|sunset)\\b|\\ba working day\\b",
+    "w": 1.5
+   },
+   {
+    "sub": "meal",
+    "re": "\\b(?:breakfast|brunch|lunch|dinner|supper|half board)\\b",
+    "w": 2
+   },
+   {
+    "sub": "stay",
+    "re": "\\b(?:a|per|each)\\s+night\\b(?!\\s+(?:of|at|in)\\b)|\\bbook a stay\\b|\\bfor a stay\\b",
+    "w": 2
+   },
+   {
+    "sub": "days",
+    "re": "\\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)s?\\s+(?:to|-|–|through)\\s+(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\\b|\\bevery\\s+(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\\b|\\b(?:five|six|seven|four|three|\\d)\\s+(?:nights|days|evenings)\\s+a\\s+week\\b|\\bopen daily\\b|\\bopen every day\\b",
+    "w": 1
+   },
+   {
+    "sub": "season",
+    "re": "\\bfour seasons\\b|\\bevery\\s+(?:spring|summer|autumn|winter)\\b|\\b(?:spring|summer|autumn|winter)\\s+festival\\b|\\bseasonal\\b",
+    "w": 1.2
+   },
+   {
+    "sub": "season",
+    "re": "\\bopen all year\\b|\\ball year round\\b",
+    "w": 0.4
+   }
+  ],
+  "level": [
+   {
+    "sub": "dim",
+    "re": "\\b(?:dimmable|dims|dimmer|dimming)\\b",
+    "w": 3.5
+   },
+   {
+    "sub": "steps",
+    "re": "\\b(?:two|three|four|five|six|\\d)\\s+(?:speeds|settings|levels|modes|strengths|intensities|roast levels)\\b",
+    "w": 3
+   },
+   {
+    "sub": "measure",
+    "re": "\\b(?:reports?|measures?|tracks?|monitors?)\\s+(?:the\\s+)?(?:CO2|humidity|temperature|noise|air quality|pressure|heart rate)\\b",
+    "w": 3
+   },
+   {
+    "sub": "range",
+    "re": "\\bfrom\\s+(?:light|mild|soft|low|cool)\\s+to\\s+(?:dark|strong|hot|high|full|warm)\\b",
+    "w": 3
+   },
+   {
+    "sub": "adjust",
+    "re": "\\b(?:adjustable|brightness|colour temperature)\\b",
+    "w": 1.5
+   }
+  ],
+  "quantity": [
+   {
+    "sub": "big",
+    "re": "\\b\\d{1,3}(?:[,.]\\d{3})+\\s*(?:hours?|h|km|kilomet(?:re|er)s?|miles?|square met(?:re|er)s?|m²|sq m|lit(?:re|er)s?|kg|tonnes?|kWh|mAh)\\b",
+    "w": 3
+   },
+   {
+    "sub": "figure",
+    "re": "\\b\\d+(?:\\.\\d+)?\\s*(?:hours?|km|kilomet(?:re|er)s?|miles?|square met(?:re|er)s?|m²|sq m|lit(?:re|er)s?|ml|kg|g|grams?|dB|watts?|W|kWh|°C|mAh)\\b(?!-)",
+    "w": 2
+   }
+  ],
+  "cause": [
+   {
+    "sub": "shows-where",
+    "re": "\\b(?:shows?|finds?|tells? you|traces?)\\s+(?:you\\s+)?(?:where|why|which|what)\\b[^.;]{3,140}",
+    "w": 2
+   },
+   {
+    "sub": "cause-word",
+    "re": "\\b(?:root cause|bottlenecks?|culprit|slow (?:requests?|queries|pages?|builds?)|find (?:the|what) (?:is )?(?:slow|wrong|broken))\\b",
+    "w": 1.5
+   }
+  ],
+  "conversion": [
+   {
+    "sub": "turned",
+    "re": "\\b(?:a |an |the )?former\\s+[a-z][\\w-]*(?:\\s+(?!turned|converted|now|became|in\\b|at\\b|on\\b)[a-z][\\w-]*){0,2}\\s+(?:turned|converted)\\s+(?:into\\s+)?(?:a |an )?[a-z][\\w-]*(?:\\s+(?!in\\b|at\\b|on\\b|for\\b|with\\b|and\\b|near\\b)[a-z][\\w-]*){0,2}",
+    "w": 4
+   },
+   {
+    "sub": "turned",
+    "re": "\\b(?:a |an |the )?[a-z][\\w-]*\\s+turned\\s+(?:into\\s+)?(?:a |an )?[a-z][\\w-]*(?:\\s+(?!in\\b|at\\b|on\\b|for\\b|with\\b|and\\b|near\\b)[a-z][\\w-]*){0,2}",
+    "w": 3.5
+   },
+   {
+    "sub": "former",
+    "re": "\\b(?:in |from )?(?:a |an |the )former\\s+[a-z][\\w-]*(?:\\s+(?!in\\b|at\\b|on\\b|turned\\b|and\\b)[a-z][\\w-]*)?",
+    "w": 3
+   },
+   {
+    "sub": "restored",
+    "re": "\\b(?:restored|renovated|converted|rebuilt)\\s+(?:\\d{4}s?\\s+)?[a-z][\\w-]*(?:\\s+(?!in\\b|at\\b|on\\b|and\\b)[a-z][\\w-]*)?",
+    "w": 2.5
+   },
+   {
+    "sub": "renovation",
+    "re": "\\b(?:\\w+\\s+)?(?:renovations?|conversions?)\\b|\\bwe (?:design and )?convert\\b|\\bdesign and convert\\b",
+    "w": 2
+   },
+   {
+    "sub": "old",
+    "re": "\\bin (?:the|an|our) old\\s+[a-z][\\w-]*(?:\\s+(?!under\\b|by\\b|in\\b|and\\b)[a-z][\\w-]*)?",
+    "w": 1.5
+   },
+   {
+    "sub": "sketch",
+    "re": "\\bfrom the first (?:sketch|drawing)\\b",
+    "w": 3.5
+   },
+   {
+    "sub": "sketch",
+    "re": "\\b(?:sketch(?:es)?|drawings?)\\b",
+    "w": 1.5
+   }
+  ],
+  "process": [
+   {
+    "sub": "making",
+    "re": "\\b(?:hand-woven|hand-thrown|woven|thrown|baked|machined|roasted|brewed|distilled|fermented|carved|forged|sewn|knitted|glazed|dyed|milled|made|built)\\b(?!-)(?:\\s+(?:by hand|to order|every \\w+|each \\w+|daily|on (?:a |the )?[\\w-]+(?: (?!and\\b)[\\w-]+)?|from (?:a |an |the |one |local |our )?[\\w-]+(?: (?!and\\b)[\\w-]+){0,3}|in (?:a |the )?[\\w-]+(?: [\\w-]+)?))?",
+    "w": 2
+   },
+   {
+    "sub": "steps",
+    "re": "\\b(?:in (?:two|three|four|five|\\d) steps|step by step)\\b",
+    "w": 2.5
+   },
+   {
+    "sub": "from-to",
+    "re": "\\bfrom the first (?:walk|visit|meeting|conversation|call)[^.;,]{0,30}?\\s+to\\s+[\\w-]+(?: [\\w-]+)?",
+    "w": 2.5
+   }
+  ],
+  "choice": [
+   {
+    "sub": "options",
+    "re": "\\b(?:two|three|four|five|six|seven|eight|\\d)\\s+(?:finishes|colou?rs|glazes|sizes|models|versions|flavours|editions|options|typefaces|fonts|passes|blends|cuts|formats|styles|materials|fabrics)\\b(?:\\s*\\([^)]{3,80}\\))?",
+    "w": 2.5
+   },
+   {
+    "sub": "either",
+    "re": "\\b(?:a|one)\\s+[a-z]+\\s+or\\s+(?:a|one)\\s+[a-z]+\\b",
+    "w": 1.5
+   }
+  ],
+  "comparison": [
+   {
+    "sub": "distance",
+    "re": "\\b(?:a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|half an|\\d+(?:\\.\\d+)?)\\s*(?:hours?|minutes?|mins?|km|kilomet(?:re|er)s?|miles?)\\s+(?:south|north|east|west|outside|away|by (?:train|car|bike))(?:\\s+(?:of|from))?(?:\\s+[A-Z][\\w-]+)?",
+    "w": 3
+   },
+   {
+    "sub": "speed",
+    "re": "\\b(?:[a-z]+\\s+){1,4}(?:in|within)\\s+(?:a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|half an|\\d+(?:\\.\\d+)?)\\s+(?:minutes?|seconds?|hours?|afternoon|morning|days?|weeks?)\\b",
+    "w": 2
+   },
+   {
+    "sub": "than",
+    "re": "\\b(?:faster|quicker|cheaper|lighter|quieter|warmer|longer)\\s+than\\b[^.;,]{0,30}",
+    "w": 2.5
+   }
+  ],
+  "place": [
+   {
+    "sub": "route",
+    "re": "\\b(?:routes?|trails?|ridge|pass routes|passes|tours?|touring|hikes?|hiking|journeys?|itinerar(?:y|ies))\\b",
+    "w": 1.5
+   },
+   {
+    "sub": "inside",
+    "re": "\\b(?:see|feel|step into|walk into|look inside)\\s+(?:the|our|its)\\s+(?:room|rooms|house|hall|studio|kitchen|workshop|space|interior|barn)\\b|\\binside\\b",
+    "w": 1.5
+   }
+  ],
+  "count": [
+   {
+    "sub": "since",
+    "re": "\\b(?:[\\w-]+\\s+){0,4}since\\s+(?:1[89]\\d\\d|20\\d\\d)\\b",
+    "w": 3
+   },
+   {
+    "sub": "founded",
+    "re": "\\b(?:founded|established|opened|started|built)\\s+(?:in\\s+)?(?:1[89]\\d\\d|20\\d\\d)\\b",
+    "w": 3
+   },
+   {
+    "sub": "decade",
+    "re": "\\b1[89]\\d0s\\b",
+    "w": 1.5
+   },
+   {
+    "sub": "years",
+    "re": "\\b(?:\\d+|two|three|four|five|ten|twenty|thirty|forty|fifty|a hundred)\\s+years\\b(?!\\s+(?:of\\s+)?(?:warranty|guarantee))",
+    "w": 2
+   },
+   {
+    "sub": "generation",
+    "re": "\\b(?:second|third|fourth|fifth) generation\\b",
+    "w": 2.5
+   }
+  ]
+ },
+ "moves": [
+  {
+   "id": "clock",
+   "fact": "time",
+   "uses": [
+    "hour",
+    "daypart",
+    "meal",
+    "stay",
+    "days",
+    "season"
+   ],
+   "opens": [
+    "race"
+   ],
+   "line": "one held stage walks the day: the hand follows the scroll, a picture an hour, the ground from day to dusk",
+   "brief": "hours: \"from 18:00\", \"every afternoon\", \"breakfast\", \"a night\"",
+   "axis": "the time of day (or the days, the seasons)",
+   "readout": "the hour, on screen at every step and moving with the scroll (a clock pill or the time bar)",
+   "beats": "<hour> <what happens then, in the brief's words>",
+   "example": "\"14:00 The dough is rolled\" · \"18:00 The door opens\" · \"21:00 Tiramisu\"",
+   "reference": "P08 Salt House: the day; ground dawn peach to navy, hour stamps",
+   "kit": "day-journey, day-passes, day-bar",
+   "kinds": {
+    "place": 1.3,
+    "service": 1,
+    "product": 0.8,
+    "software": 0.7,
+    "tech": 0.8,
+    "gaming": 0.9
+   }
+  },
+  {
+   "id": "dial",
+   "fact": "level",
+   "uses": [
+    "dim",
+    "steps",
+    "measure",
+    "range",
+    "adjust"
+   ],
+   "line": "one object held at 40 to 50% of the width; the scroll sets its level, its light and the ground follow",
+   "brief": "a level the product sets: \"dimmable\", \"four speeds\", \"reports CO2\"",
+   "axis": "the level",
+   "readout": "the level as a word or a percent (\"Full\", \"Half\", \"Low\"), on screen at every step",
+   "beats": "<level>, <what it is for>",
+   "example": "\"Full, for the first chapter\" · \"Half\" · \"Low, for the last page\"",
+   "reference": "P04 Boom: speed; the shock cone folds as Mach passes 1 (scrub)",
+   "kit": "held-column, data-m-progress; a level stage",
+   "kinds": {
+    "place": 0.8,
+    "service": 0.7,
+    "product": 1.3,
+    "software": 0.9,
+    "tech": 1.3,
+    "gaming": 0.9
+   }
+  },
+  {
+   "id": "converter",
+   "fact": "quantity",
+   "uses": [
+    "big",
+    "figure"
+   ],
+   "line": "the brief's figure restated in the reader's units on a scale that fills as you scroll; a slider for the reader's own input",
+   "brief": "a figure with a unit: \"50,000 hours\", \"1,200 square metres\"",
+   "axis": "the figure, from nothing to the brief's value",
+   "readout": "the figure and its restatement, counting with the scroll",
+   "beats": "<the figure> · <the figure in the reader's units> · <set your own>",
+   "example": "\"50,000 hours is 34 years of evenings\" · \"Set your evening\"",
+   "reference": "M06 Cowboy: kilometres on an odometer",
+   "kit": "scale.html (static); a converter piece",
+   "kinds": {
+    "place": 0.8,
+    "service": 0.8,
+    "product": 1.1,
+    "software": 1,
+    "tech": 1.2,
+    "gaming": 0.8
+   }
+  },
+  {
+   "id": "trail",
+   "fact": "cause",
+   "uses": [
+    "shows-where",
+    "cause-word"
+   ],
+   "line": "one view held; each beat lights a suspect with its number and clears it; the last stays lit as the cause, with the culprit line",
+   "brief": "a cause found: \"shows where a slow web request spends its time\"",
+   "axis": "the request's time, in ms",
+   "readout": "the suspect's figure (ms, queries), on screen at every step",
+   "beats": "<suspect>: <its figure> ... the culprit line",
+   "example": "\"Services: 610 ms\" · \"Database: 23 queries\" · \"Queue: 1.92 s\" · \"The gap was the orders queue\"",
+   "reference": "M01 Family: a payment analysed to \"safe\"; P09 one card, three steps",
+   "kit": "sticky-spine, window-steps-through-states, run-waterfall",
+   "kinds": {
+    "place": 0.6,
+    "service": 0.9,
+    "product": 0.8,
+    "software": 1.3,
+    "tech": 1.2,
+    "gaming": 0.8
+   }
+  },
+  {
+   "id": "before-after",
+   "fact": "conversion",
+   "uses": [
+    "turned",
+    "former",
+    "restored",
+    "renovation",
+    "old"
+   ],
+   "line": "one frame in the grid (never full bleed); the scroll wipes the old state to the new in place",
+   "brief": "a conversion: \"former brewery turned music school\"",
+   "axis": "the old state to the new",
+   "readout": "the state's name (\"Then: a brewhouse\", \"Now: a music school\"), on screen at every step",
+   "beats": "<the old state> · <what was kept> · <what is new> · <the new use>",
+   "example": "\"A brewhouse\" · \"We kept the brick\" · \"Timber inside\" · \"Now it teaches music\"",
+   "reference": "M03 Terminal: the yard to its digital twin; P01 the shell goes clear",
+   "kit": "twin-image-scanner (scene), the compare part; a before-after piece",
+   "kinds": {
+    "place": 1.1,
+    "service": 1.2,
+    "product": 0.9,
+    "software": 0.9,
+    "tech": 0.9,
+    "gaming": 0.9
+   }
+  },
+  {
+   "id": "sketch-to-building",
+   "fact": "conversion",
+   "uses": [
+    "sketch",
+    "turned",
+    "former",
+    "restored",
+    "renovation"
+   ],
+   "needs": [
+    "sketch"
+   ],
+   "line": "one frame in the grid: the drawing scans into the photograph of the same framing as you scroll",
+   "brief": "\"from the first sketch\", with the building it became",
+   "axis": "the first sketch to the building",
+   "readout": "the stage's name (\"Sketch\", \"Built\", \"In use\"), on screen at every step",
+   "beats": "<the sketch> · <who drew it with you> · <built> · <in use>",
+   "example": "\"Drawn with its readers\" · \"Built in timber\" · \"Read in now\"",
+   "reference": "M14 Otto: outline to render, \"FOUR FORMS · ONE OBJECT\"",
+   "kit": "twin-image-scanner; a before-after piece",
+   "kinds": {
+    "place": 1,
+    "service": 1.3,
+    "product": 0.9,
+    "software": 0.8,
+    "tech": 0.8,
+    "gaming": 0.8
+   }
+  },
+  {
+   "id": "build",
+   "fact": "process",
+   "uses": [
+    "making",
+    "steps",
+    "from-to"
+   ],
+   "line": "the object at 40 to 50% of the width gains a layer at each step beside a list that lights the step",
+   "brief": "making: \"made every afternoon\", \"thrown on the wheel and glazed\"",
+   "axis": "the steps of the making, raw to finished",
+   "readout": "the step lit in the list, its name and number (\"2 of 4\"), at every step",
+   "beats": "<step>: <what it adds>",
+   "example": "\"Flour and eggs\" · \"Rolled thin\" · \"Filled\" · \"Cut\"",
+   "reference": "C10 Tòpas: a pincho built, pan to pic",
+   "kit": "indexed-build, built-in-steps, object-assembles",
+   "kinds": {
+    "place": 1,
+    "service": 1,
+    "product": 1.2,
+    "software": 1,
+    "tech": 1.1,
+    "gaming": 0.8
+   }
+  },
+  {
+   "id": "choice",
+   "fact": "choice",
+   "uses": [
+    "options",
+    "either"
+   ],
+   "line": "one frame; each option shows its result in place; the pick goes into the order",
+   "brief": "options with results: \"three finishes (raw, black, brass)\"",
+   "axis": "the options, one at a time",
+   "readout": "the option's name and its price, on screen at every step",
+   "beats": "<option> ... <yours, the price>",
+   "example": "\"Raw\" · \"Black\" · \"Brass\" · \"Yours, 290 euros\"",
+   "reference": "P02 Polaroid: six modes, each mode's print stacks",
+   "kit": "configurator, switcher",
+   "kinds": {
+    "place": 0.9,
+    "service": 0.8,
+    "product": 1,
+    "software": 0.9,
+    "tech": 1,
+    "gaming": 0.8
+   }
+  },
+  {
+   "id": "race",
+   "fact": "comparison",
+   "uses": [
+    "distance",
+    "speed",
+    "than"
+   ],
+   "line": "two clocks or bars scrubbed side by side; the difference is the label",
+   "brief": "time or distance compared: \"an hour south of Stuttgart\", \"in ten minutes\"",
+   "axis": "the two times, side by side",
+   "readout": "both clocks or bars and the difference (\"an hour\"), moving with the scroll",
+   "beats": "<the one> · <the other> · <the difference>",
+   "example": "\"Stuttgart 9:00\" · \"Kalkhof 10:00\"",
+   "reference": "P04 Boom: routes, \"3h 30m\" against \"6h 30m\"",
+   "kit": "bars.html (static); a race piece",
+   "kinds": {
+    "place": 1.1,
+    "service": 0.9,
+    "product": 1,
+    "software": 1,
+    "tech": 1,
+    "gaming": 0.8
+   }
+  },
+  {
+   "id": "route",
+   "fact": "place",
+   "uses": [
+    "places",
+    "route"
+   ],
+   "line": "a drawn line travels a small map inset beside the photographs (never a full-page map); each stop lights with its fact",
+   "brief": "a path or named places: \"Waldviertel, Graz, Linz\", \"the ridge trails\"",
+   "axis": "the stops in order",
+   "readout": "the stop's name and its fact, at every step",
+   "beats": "<stop>: <its fact>",
+   "example": "\"Waldviertel: a village library\" · \"Graz: a kindergarten\" · \"Linz: a music school\"",
+   "reference": "P04 globe; M13 ERA location stage",
+   "kit": "route-journey (never beside photographs); a route inset piece",
+   "kinds": {
+    "place": 1.1,
+    "service": 1.1,
+    "product": 0.8,
+    "software": 0.8,
+    "tech": 0.8,
+    "gaming": 1
+   }
+  },
+  {
+   "id": "push-inside",
+   "fact": "place",
+   "uses": [
+    "inside"
+   ],
+   "line": "the camera pushes into the subject; its inside becomes the ground of the next screen",
+   "brief": "the inside is the offer: \"see the room\", the app",
+   "axis": "outside to inside",
+   "readout": "the name of where you are (\"The street\", \"The room\"), at every step",
+   "beats": "<outside> · <inside>",
+   "example": "the headline, then the inside's heading",
+   "reference": "M02 Mercury: desk, laptop, app; P07 Jesko: window, sky",
+   "kit": "camera-push, zoom-through",
+   "kinds": {
+    "place": 1,
+    "service": 0.8,
+    "product": 0.8,
+    "software": 0.9,
+    "tech": 0.8,
+    "gaming": 0.8
+   }
+  },
+  {
+   "id": "years",
+   "fact": "count",
+   "uses": [
+    "since",
+    "founded",
+    "decade",
+    "years",
+    "generation"
+   ],
+   "line": "a year axis scrubbed by the scroll; the marks land as you pass them and the counter climbs",
+   "brief": "a dated count: \"eleven wins since 2011\"",
+   "axis": "the years, the first to now",
+   "readout": "the year and the count, climbing with the scroll",
+   "beats": "<the first year> · <the count now>",
+   "example": "\"2011\" · \"Eleven\"",
+   "reference": "P04 Boom: a year counter 1919 to 2010 on a step chart",
+   "kit": "a years piece",
+   "kinds": {
+    "place": 0.9,
+    "service": 1,
+    "product": 0.9,
+    "software": 0.8,
+    "tech": 0.8,
+    "gaming": 0.8
+   }
+  },
+  {
+   "id": "range-opened",
+   "fact": null,
+   "uses": [],
+   "line": "an index of the named items; one item grows to the stage (the fallback, never the peak)",
+   "brief": "named items, no axis",
+   "axis": "none: the items",
+   "readout": "the item's name and its fact",
+   "beats": "<name>: <a fact>",
+   "example": "names, a fact each",
+   "reference": "M10 PDA: the building shrinks into its index",
+   "kit": "thumbnail-becomes-the-stage",
+   "kinds": {
+    "place": 1,
+    "service": 1,
+    "product": 1,
+    "software": 1,
+    "tech": 1,
+    "gaming": 1
+   }
+  }
+ ]
+}
