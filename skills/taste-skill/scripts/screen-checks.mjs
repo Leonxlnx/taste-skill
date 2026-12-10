@@ -440,9 +440,14 @@ export async function labelReachProbe(GAP = 72) {
   const words = (el) => (el.textContent || '').replace(/\s+/g, ' ').trim();
   const lists = [...document.querySelectorAll('main ul, main ol')].filter((l) => {
     const items = [...l.children].filter((c) => c.matches('li'));
-    if (items.length < 3 || items.length > 12 || l.closest('nav, [data-ui], form')) return false;
+    if (items.length < 3 || items.length > 12 || l.closest('nav, [data-ui], form') || l.matches('[data-axis]')) return false;
     if (!items.every((i) => { const w = words(i).split(' ').filter(Boolean).length; return w >= 1 && w <= 6; })) return false;
-    return items.filter((i) => getComputedStyle(i).position === 'absolute' || /--[xy]\s*:/.test(i.getAttribute('style') || '')).length >= 3;
+    if (items.filter((i) => getComputedStyle(i).position === 'absolute' || /--[xy]\s*:/.test(i.getAttribute('style') || '')).length < 3) return false;
+    // marks laid along one axis (a year axis, a route's stops in a row) name points on a line, not the parts of a picture:
+    // their centres share one row (within an item's own height); a column of names beside a picture is still a parts view
+    const rs = items.map((i) => i.getBoundingClientRect()), cy = rs.map((r) => r.top + r.height / 2), cx = rs.map((r) => r.left + r.width / 2);
+    const span = (a) => Math.max(...a) - Math.min(...a), hMax = Math.max(...rs.map((r) => r.height)), wMax = Math.max(...rs.map((r) => r.width));
+    return !(span(cy) <= hMax * 1.5);
   });
   const leader = (li) => {
     if (li.querySelector('svg line, svg path, svg polyline, hr, [class*="leader"], [class*="line"]')) return true;

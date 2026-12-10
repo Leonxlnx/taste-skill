@@ -286,7 +286,9 @@ try {
       '#pass | beat stage | where do the pass routes go | the pass routes over the valley | family wide-product-view | width wide | shows a pass route | stand-in',
       '#book | beat close | how do I book | the enquiry form | family closing-action | width content | shows the form | brief'];
     const off = plan('sig-st-off', ST, 's6a', { rows: STROWS, notes: notes('#ridge | journey | the ridge trails walked', '#valley | the valley floor in winter, the villages under snow | a quiet band') }).p;
-    assert.equal(off.moment.kind, 'scene', 'a signature that names no fact of the move leaves the scene: ' + JSON.stringify(off.moment));
+    // (with a piece of assets/moves that carries the move, the move holds the stage on its own: clean-9b's pieces merged;
+    // without one, the scene dealt by the turn's kind keeps it)
+    assert.ok(off.moment.kind === 'scene' || (off.moment.kind === 'own' && off.moment.piece), 'a signature that names no fact of the move leaves the scene, or the move’s own piece: ' + JSON.stringify(off.moment));
     const on = plan('sig-st-on', ST, 's6a', { rows: STROWS, notes: notes('#ridge | journey | the ridge trails walked', '#pass | the pass routes walked over the valley, stop by stop | a held route') }).p;
     assert.ok(on.moment.kind === 'own' && on.moment.row === '#pass' && !on.scene, 'the signature on the pass routes keeps the held slot against the scene: ' + JSON.stringify(on.moment));
     ok('item 6: a Signature line naming the move\'s fact keeps the held slot (Feld\'s brewery on #music-school in 4 seeds, Steinbock\'s pass routes against ' + off.moment.id + '); one naming something else leaves the dealt scene');
