@@ -86,7 +86,7 @@ import { suppliedStreet } from './place-address.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { color } from '../assets/effects/fx.js';
-import { writeHistory, TURN_KINDS } from './moments.mjs';
+import { writeHistory, TURN_KINDS, FACT_KINDS } from './moments.mjs';
 import { readStory } from './story-check.mjs';
 import { writeJson } from './lib/files.mjs';   // every write here: never through a link (lib/files.mjs)
 import { runNode } from './lib/proc.mjs';
@@ -824,7 +824,11 @@ const SIGNER = [
   new RegExp(`${NAME}\\s+(?:and|&)\\s+${NAME}\\s+(?:run|own|founded|started|opened|make|bake|brew|built)\\b`, 'u'),
 ];
 const namesSigner = words => SIGNER.some(re => re.test(String(words || '')));
-function dealStory(h, { carry, action: act, assets, rand, forced, mappedCount }) {
+// a shape whose turn needs a kind of fact (stories.json turn.needs: day-with-it walks hours) is dealt only when the brief
+// gives that fact (clean-9a item 4; r25: day-with-it was the Shape of 3 of 5 notes, the lamp's included, and the plan
+// dealt its day to a brief with no hour in it). facts: the fact kinds of the brief, null without a brief
+const turnNeeds = (s, facts) => !facts || !s?.turn?.needs || facts.has(s.turn.needs);
+function dealStory(h, { carry, action: act, assets, rand, forced, mappedCount, facts = null }) {
   const all = lib('stories.json');
   h.stories = Array.isArray(h.stories) ? h.stories : [];
   let story;
@@ -833,7 +837,7 @@ function dealStory(h, { carry, action: act, assets, rand, forced, mappedCount })
     if (!story) throw new Error('--story needs one of ' + all.map(s => s.id).join(', '));
   } else {
     const signer = namesSigner(briefWords);
-    const eligible = all.filter(s => s.kinds.includes(page) && (s.id !== 'letter' || signer));
+    const eligible = all.filter(s => s.kinds.includes(page) && (s.id !== 'letter' || signer) && turnNeeds(s, facts));
     const withinRows = eligible.filter(s => s.beats.filter(b => b.required).length <= mappedCount);
     const fits = withinRows.length ? withinRows : eligible;
     const recent = h.stories.slice(-Math.min(3, fits.length - 1));
@@ -1238,7 +1242,14 @@ if (cmd === 'deal') {
     && FORM_ROW.test(planRows[planRows.length - 2].replace(/\|\s*thread:[^|]*/i, '')) ? { close: rowName(planRows[planRows.length - 1].split('|')[0].trim()), form: rowName(planRows[planRows.length - 2].split('|')[0].trim()) } : null;
   const rows = foldedClose ? planRows.slice(0, -1) : planRows;
   if (!opt('sections') || foldedClose) sections = sectionPlan === undefined ? dealRhythm(page, [], [], { rand: rng(seed + ':rhythm') }).sequence.length : rows.length;
-  const story = (keep && !newStory && lib('stories.json').find(s => s.id === keep.story)) || dealStory(frameHistory, { carry: [...carry], action, assets: [...assets], rand: rng(seed + ':story'), forced: forcedStory || notesShape, mappedCount: rows.length });
+  // the brief's facts (scripts/move-deal.mjs): the kinds a shape's turn may need, and below the page's move. Hours are
+  // any time fact but a season ("open all year" is no hour of a day)
+  const md = await import('./move-deal.mjs');
+  const briefFacts = briefWords ? md.factsOf(briefWords) : null;
+  const factKinds = briefFacts ? new Set(briefFacts.filter(f => !(f.kind === 'time' && f.sub === 'season')).map(f => f.kind)) : null;
+  const notesFits = notesShape && turnNeeds(lib('stories.json').find(s => s.id === notesShape), factKinds);
+  if (notesShape && !notesFits && !forcedStory && !keep) console.log('start: the Shape line of copy.md names ' + notesShape + ', whose turn walks hours, and the brief names none (no time, meal or night): another shape is dealt. Write its id in the Shape line, or plan with --story ' + notesShape + ' if the client gave you hours.');
+  const story = (keep && !newStory && lib('stories.json').find(s => s.id === keep.story)) || dealStory(frameHistory, { carry: [...carry], action, assets: [...assets], rand: rng(seed + ':story'), forced: forcedStory || (notesFits ? notesShape : null), mappedCount: rows.length, facts: factKinds });
   const minimum = story.beats.filter(b => b.required).length;
   if (sections < minimum) {
     console.log('Raised --sections from ' + sections + ' to ' + minimum + ' for the required beats of ' + story.id + '.');
@@ -1414,7 +1425,9 @@ if (cmd === 'deal') {
     const said = String(notesStory?.turn || '');
     const fields = said.split('|').map(x => x.trim().toLowerCase());
     const named = (/^#([\w-]+)/.exec(said.trim()) || [])[1];
-    const kind = fields.slice(1).map(f => (/^([a-z]+)/.exec(f) || [])[1]).find(k => TURN_KINDS.includes(k)) || null;
+    // (a fact kind names the kind of change its fact shows: "Turn: #stay | time | ..." is a journey; clean-9a item 4)
+    const said1 = fields.slice(1).map(f => (/^([a-z]+)/.exec(f) || [])[1]).find(k => TURN_KINDS.includes(k) || (k !== 'none' && FACT_KINDS[k]));
+    const kind = said1 ? (TURN_KINDS.includes(said1) ? said1 : FACT_KINDS[said1].turn[0]) : null;
     const ids = contentRows.map(r => r.id.split(/\s/)[0]);
     let row = named && ids.includes('#' + named) ? '#' + named : null;
     if (!row && t.beat) { const m = ids.filter(id => rowBeat(id) === t.beat); row = (m.length > 1 && m[0] === ids[0] ? m[1] : m[0]) || null; }
@@ -1425,11 +1438,13 @@ if (cmd === 'deal') {
   // facts typed and quoted, the move scored from them, its axis, readout and beats; dealt before the scenes and the
   // architecture, which carry it. A kept plan keeps its move; a plan without --brief has none (r25: Osteria's clock and
   // Tracewell's culprit trail were in the brief, and no step read them)
-  const md = await import('./move-deal.mjs');
   const move = keep ? keep.move || null : briefWords ? md.dealMove({ brief: briefWords, page, client: clientName }) : null;
+  // (the scenes that may carry it: its fact kind's, ranked by the kinds its fact shows first; clean-9a item 4)
+  const moveFact = move?.fact ? FACT_KINDS[move.fact] : null;
   const sceneMetaOf = id => { try { return JSON.parse(fs.readFileSync(path.join(skill, 'assets/scenes', id, 'meta.json'), 'utf8')); } catch { return {}; } };
   const dealMotion = exclude => run(path.join(here, 'moments.mjs'), ['pick', ...common, '--temper', temper, ...(opt('motion') === 'ask' ? ['--motion','ask'] : []), '--scene', 'deal', '--has', has,
-    '--carry', [...carry].join(','), '--sections', String(sections), ...(opt('long') ? ['--long'] : []), ...(exclude.length ? ['--exclude', exclude.join(',')] : []), ...(turn.kinds.length ? ['--turn', turn.kinds.join(',')] : []),
+    '--carry', [...carry].join(','), '--sections', String(sections), ...(opt('long') ? ['--long'] : []), ...(exclude.length ? ['--exclude', exclude.join(',')] : []), ...(turn.kinds.length || moveFact ? ['--turn', [...new Set([...(moveFact?.turn || []), ...turn.kinds])].join(',')] : []),
+    ...(moveFact ? ['--allow', moveFact.scenes.join(',')] : []),
     // (the picture idea dealt first carries the hero: a scene stands on a content row, never as the hero; fix-32a)
     '--keep-hero', ...(reserveClose ? ['--keep-close'] : []), ...(action ? ['--action', action] : [])]);
   // the dealt scene's own row (library.mjs sceneRow): in the middle of the page, never the first row after the hero of a
@@ -1914,7 +1929,9 @@ if (cmd === 'deal') {
       const free = ownStage && at >= 0 ? contentRows.slice(at + 1).filter(r => rowId(r.id) !== last && !taken.has(rowId(r.id)) && !['booking', 'closing-action'].includes(r.family) && !['practical', 'close'].includes(rowBeat(rowId(r.id)))) : [];
       // (a row without a library pattern first; on a row with one the stage takes its place, as an architecture takes a kit section's)
       const plain = free.filter(r => !library.sections.some(s => rowId(s.row) === rowId(r.id)));
-      const to = plain.find(r => rowBeat(rowId(r.id)) === turn.beat) || free.find(r => rowBeat(rowId(r.id)) === turn.beat) || plain[0] || free[0];
+      // (the row that names the move's fact first: r24 Feld's #first-sketch for the sketch to building, clean-9a item 4)
+      const named = move ? free.map(r => [r, md.namesMove(move, r.text)]).filter(([, k]) => k > 0).sort((a, b) => b[1] - a[1])[0]?.[0] : null;
+      const to = named || plain.find(r => rowBeat(rowId(r.id)) === turn.beat) || free.find(r => rowBeat(rowId(r.id)) === turn.beat) || plain[0] || free[0];
       if (to) {
         big = { ...big, row: rowId(to.id) };
         library.sections = library.sections.filter(s => rowId(s.row) !== big.row);

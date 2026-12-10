@@ -208,6 +208,41 @@ try {
     assert.ok(r.feld.architecture === 'classic-stack' && r.feld.moment.kind === 'own', 'Feld\'s sketch to building is its own held stage: ' + r.feld.architecture + ' ' + JSON.stringify(r.feld.moment));
     ok('item 3: carries in the index; the carriers only, no recency on them, a held one with no cue out; no plan of 45 deals a carrier that does not carry its move: ' + JSON.stringify(seen));
   }
+  // ---------------------------------------------------------------- item 4: the fact kinds, the shapes, the turn
+  if (want(4)) {
+    const { FACT_KINDS, TURN_KINDS, readScenes } = await import(pathToFileURL(path.join(skill, 'scripts', 'moments.mjs')).href);
+    const live = new Set(readScenes().filter((s) => !s.retired && (s.weight ?? 1) > 0).map((s) => s.id));
+    assert.deepEqual(Object.keys(FACT_KINDS).filter((k) => k !== 'none').sort(), [...KINDS].sort(), 'FACT_KINDS names the ten fact kinds (and none)');
+    const lib = JSON.parse(fs.readFileSync(path.join(skill, 'library', 'moves.json'), 'utf8'));
+    for (const [k, v] of Object.entries(FACT_KINDS)) {
+      assert.ok(v.turn.length && v.turn.every((t) => TURN_KINDS.includes(t)), k + ': the turn kinds it shows');
+      assert.ok(v.scenes.length && v.scenes.every((s) => live.has(s)), k + ': its scenes are live scenes: ' + v.scenes.filter((s) => !live.has(s)).join(', '));
+      assert.deepEqual(v.moves, lib.moves.filter((m) => (m.fact || 'none') === k).map((m) => m.id), k + ': its moves are the moves of that fact kind');
+    }
+    const stories = JSON.parse(fs.readFileSync(path.join(skill, 'library', 'stories.json'), 'utf8'));
+    for (const s of stories) assert.ok(s.turn.facts?.length && s.turn.facts.every((f) => KINDS.includes(f)), s.id + ': its turn names the fact kinds it carries');
+    assert.equal(stories.find((s) => s.id === 'day-with-it').turn.needs, 'time', 'day-with-it needs hours in the brief');
+    const story = fs.readFileSync(path.join(skill, 'references', 'story.md'), 'utf8');
+    for (const k of KINDS) assert.ok(new RegExp('^\\| `' + k + '` \\|', 'm').test(story), 'story.md, The turn: the fact kind ' + k + ' and its scenes');
+    // day-with-it only with hours: the Shape line asks for it on the lamp (r25 Nordlicht's notes) and on the osteria
+    const notes = (shape, turnLine) => `# Copy notes\n\n## Story\nShape: ${shape}\nThread: the lamp at dusk\nTurn: ${turnLine}\nBookend: the lamp off\nSpine:\n- H1: Light to read by | beat: arrival | section: #top\n`;
+    const lamp = plan('day-lamp', R25[3].inputs, R25[3].seed, { notes: notes('day-with-it, an evening with the lamp', '#light | level | the light from full to low | axis: Full (Assumed) → Low (Assumed)'), verbose: true });
+    assert.notEqual(lamp.p.story, 'day-with-it', 'the lamp is dealt no day: ' + lamp.p.story);
+    assert.match(lamp.out, /^start: the Shape line of copy\.md names day-with-it, whose turn walks hours, and the brief names none/m, 'the plan says why the notes\' day was not taken');
+    assert.equal(lamp.p.turn.kinds[0], 'change', 'a level in the Turn line is a change: ' + JSON.stringify(lamp.p.turn));
+    const ost = plan('day-osteria', R25[2].inputs, R25[2].seed, { notes: notes('day-with-it, the afternoon to the last table', '#pasta | time | the dough at 14:00 to the room at 18:00 | axis: 14:00 (Assumed) → 21:00 (Assumed)') });
+    assert.equal(ost.p.story, 'day-with-it', 'the osteria, whose brief has its hours, keeps its day');
+    for (let i = 0; i < 16; i++) {
+      const p = plan('nohours-' + i, { brief: 'Website for Kelvo, a battery-powered air-quality sensor for classrooms that reports CO2 and opens a window reminder on the teacher\'s phone. 149 euros.', page: 'tech', action: 'order' }, 'nh-' + i).p;
+      assert.notEqual(p.story, 'day-with-it', 'a brief without hours is dealt no day (seed nh-' + i + ')');
+    }
+    // the scene deal: with a fact move only the scenes of its fact kind
+    for (const [name, page, brief] of BRIEFS40.slice(5, 25)) {
+      const p = plan('sc-' + name, { brief, page }, 'sc-' + name).p;
+      if (p.scene && p.move?.fact) assert.ok(FACT_KINDS[p.move.fact].scenes.includes(p.scene), name + ': the scene ' + p.scene + ' carries no ' + p.move.fact + ' move');
+    }
+    ok('item 4: FACT_KINDS (ten kinds, their turn kinds, moves and live scenes), the shapes\' fact kinds, story.md\'s table; day-with-it only with hours (the lamp\'s notes asked for it: ' + lamp.p.story + '); the scene deal keeps to the move\'s scenes');
+  }
 } finally {
   fs.rmSync(work, { recursive: true, force: true });
 }

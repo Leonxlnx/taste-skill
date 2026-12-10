@@ -19,7 +19,12 @@
         "scale",
         "claim"
       ],
-      "what": "how the claim works, on the reader's own case"
+      "what": "how the claim works, on the reader's own case",
+      "facts": [
+        "quantity",
+        "cause",
+        "process"
+      ]
     },
     "beats": [
       {
@@ -75,7 +80,12 @@
         "change",
         "compare"
       ],
-      "what": "the same object before and after"
+      "what": "the same object before and after",
+      "facts": [
+        "conversion",
+        "cause",
+        "comparison"
+      ]
     },
     "beats": [
       {
@@ -130,7 +140,12 @@
         "change",
         "steps"
       ],
-      "what": "the step where the product does the work, its object changing state"
+      "what": "the step where the product does the work, its object changing state",
+      "facts": [
+        "process",
+        "cause",
+        "time"
+      ]
     },
     "beats": [
       {
@@ -187,7 +202,12 @@
         "compare",
         "steps"
       ],
-      "what": "inside the object: the part behind what the chapters showed"
+      "what": "inside the object: the part behind what the chapters showed",
+      "facts": [
+        "level",
+        "quantity",
+        "choice"
+      ]
     },
     "beats": [
       {
@@ -245,7 +265,12 @@
         "steps",
         "change"
       ],
-      "what": "the day or the visit passing, one stop after another"
+      "what": "the day or the visit passing, one stop after another",
+      "facts": [
+        "time",
+        "place"
+      ],
+      "needs": "time"
     },
     "beats": [
       {
@@ -292,7 +317,11 @@
         "compare",
         "change"
       ],
-      "what": "the one thing both halves share, shown for each"
+      "what": "the one thing both halves share, shown for each",
+      "facts": [
+        "comparison",
+        "choice"
+      ]
     },
     "beats": [
       {
@@ -349,7 +378,11 @@
         "change",
         "compare"
       ],
-      "what": "what the news changes, before and after"
+      "what": "what the news changes, before and after",
+      "facts": [
+        "count",
+        "conversion"
+      ]
     },
     "beats": [
       {
@@ -400,7 +433,12 @@
         "compare",
         "change"
       ],
-      "what": "the old against the new, with the number that differs"
+      "what": "the old against the new, with the number that differs",
+      "facts": [
+        "conversion",
+        "comparison",
+        "count"
+      ]
     },
     "beats": [
       {
@@ -461,7 +499,11 @@
         "range",
         "scale"
       ],
-      "what": "one item opened out of the range"
+      "what": "one item opened out of the range",
+      "facts": [
+        "choice",
+        "place"
+      ]
     },
     "beats": [
       {
@@ -511,7 +553,11 @@
         "compare",
         "change"
       ],
-      "what": "the reader's pick answered in the same view"
+      "what": "the reader's pick answered in the same view",
+      "facts": [
+        "choice",
+        "comparison"
+      ]
     },
     "beats": [
       {
@@ -566,7 +612,11 @@
         "scale",
         "change"
       ],
-      "what": "the reader's work growing with the tools"
+      "what": "the reader's work growing with the tools",
+      "facts": [
+        "process",
+        "count"
+      ]
     },
     "beats": [
       {

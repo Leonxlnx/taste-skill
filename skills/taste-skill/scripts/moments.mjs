@@ -10,6 +10,7 @@
                                   [--sections N] [--carry words,list,photos,steps,figures] [--count 1|2] [--seed S] [--effects a,b] [--contexts n]
                                   [--exclude a,b] [--kind text,scroll] [--fits hero,section] [--photo|--no-photo] [--json]
                                   [--turn change,steps]  the kinds of change the page's turn shows, its own first (story.md)
+                                  [--allow a,b]  the only scenes that may be dealt (the page's move: its fact kind's FACT_KINDS scenes)
     node scripts/moments.mjs scene --page <kind> --history .taste-skill/history.json [--tone t] [--has ...] [--seed S] [--json]
                                   deal the page's one scene by fit (every page whose material a scene fits gets one)
     node scripts/moments.mjs check <page.html> [--page tech] [--scene <id>] [--effects a,b] [--contexts n]
@@ -50,6 +51,8 @@
   range, claim: SCENE_SHOWS below, or a meta's own `shows`): only the best rank is dealt from, the history and the weights
   choose inside it, and a scene that shows none of the kinds is not dealt. A scene that shows nothing is spectacle and
   is held (scenes.md, Held). The scene line and the JSON (sceneShows) name the kind it shows.
+  --allow keeps the deal to the scenes that carry the page's move (start.mjs plan passes the dealt move's fact kind's
+  scenes, FACT_KINDS below: a clock has light-flood, a trail window-steps-through-states, a place the journeys; none, no scene).
 
   scene reads every assets/scenes/<id>/meta.json at run time (a scene without tones is read by its
   `types`; on tech, software and gaming its `types` still name which of the three it suits), leaves
@@ -617,7 +620,9 @@ function sceneFor(a, page, tone, hist, accepts) {
     // build planned a minute before in another folder waits behind the fresh ones (r13: one scene on two of four pages)
     history: [...recentIds('bigs'), ...(hist.scenes || []).map(s => s.id)], exclude: list(a.exclude) || [], has: hasFor(page, a.has),
     carry: carryFor(page, a.carry), keepClose: !!a['keep-close'] || a.action === 'booking' || a.action === 'order', keepHero: !!a['keep-hero'] || a.action === 'booking',
-    room: BUDGET - (list(a.effects) || []).length - (+a.contexts || 0), turn: (list(a.turn) || []).filter(k => TURN_KINDS.includes(k)) });
+    room: BUDGET - (list(a.effects) || []).length - (+a.contexts || 0), turn: (list(a.turn) || []).filter(k => TURN_KINDS.includes(k)),
+    // (--allow: the only scenes that may carry the page's move, its fact kind's FACT_KINDS scenes; clean-9a item 4)
+    ...(list(a.allow) ? { accepts: s => list(a.allow).includes(s.id) && (!accepts || accepts(s)) } : accepts ? { accepts } : {}) });
   out.notes.forEach(n => console.error(n));
   if (out.scene) hist.scenes = [...(hist.scenes || []), { id: out.scene.id, at: new Date().toISOString(), seed: out.seed }].slice(-200);
   return out;

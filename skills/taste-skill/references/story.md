@@ -62,6 +62,33 @@ equals) and stands it on the turn's row. Where no scene or kit section shows tha
 big moment is your own: the turn built as a held stage of about two screens, the client's own object in its states.
 Write the Signature line on the turn's section; a signature elsewhere stays small.
 
+### The move: the turn made from a fact of the brief
+
+The pages that score walk one axis taken from the brief with a readout on screen: a clock from 18:00 to 21:00, a
+dimmer at full, half and low, milliseconds to the culprit. With `--brief` the plan reads the brief's facts
+(`scripts/move-deal.mjs`, `library/moves.json`), deals the move its strongest fact makes and prints the `move` line:
+the move, the brief's own words quoted, the axis (each value the brief's, or marked Assumed), the readout and the
+beats. The move is what the turn shows; its carrier (an architecture whose `carries` names it, a piece of
+`assets/moves`, a scene its fact allows, or your own held stage) holds it on the turn's row. Write the Turn line with
+its fact kind and the axis: `Turn: #<id> | <kind> | <what changes> | axis: <from> → <to>`.
+
+| Fact kind | The brief says | Move | Scenes it allows |
+|---|---|---|---|
+| `time` | "from 18:00", "every afternoon", "breakfast", "a night" | clock | `light-flood` |
+| `level` | "dimmable", "four speeds", "reports CO2" | dial | `instrument-dial-stage` |
+| `quantity` | a figure with a unit: "50,000 hours", "1,200 square metres" | converter | `instrument-dial-stage`, `powers-of-ten-pullback` |
+| `cause` | "shows where a slow request spends its time" | trail | `window-steps-through-states` |
+| `conversion` | "former brewery turned music school", "restored", "from the first sketch" | before-after, sketch-to-building | `twin-image-scanner`, `scrubbed-transformation-sequence` |
+| `process` | making verbs: "made every afternoon", "thrown and glazed"; a run of steps | build | `scrubbed-transformation-sequence`, `one-figure-reforms`, `fixed-hero-object`, `product-plays-its-story`, `window-steps-through-states` |
+| `choice` | "three finishes (raw, black, brass)", a priced list | choice | `instrument-dial-stage`, `window-relay-with-stamps` |
+| `comparison` | "an hour south of Stuttgart", "in ten minutes" | race | `instrument-dial-stage`, `twin-image-scanner` |
+| `place` | named places, routes, "see the room" | route, push-inside | `route-journey`, `through-the-openings`, `depth-card-flythrough`, `shaped-window-over-fixed-world`, `descend-through-weather`, `room-walk-track` |
+| `count` | "eleven wins since 2011", "1890s" | years | `instrument-dial-stage` |
+
+No fact fits: the range opened (an index, one item grown to the stage), the fallback, never the peak. A scene that
+carries none of the move's fact is not dealt as the big moment. `day-with-it` walks hours: it is dealt, and taken from
+the Shape line, only when the brief gives a time (an hour, a part of the day, a meal, a night); a lamp has no day.
+
 Every other motion says what it shows: the plan prints `shows: <beat>` on the entrance, each move and the big moment.
 A move that shows nothing of its row's beat is left out. The thread may be the one object that moves: the slot, the
 letter, the bowl, in the hero, at the turn and in the close. The gate WARNs a big moment that names no beat [big-beat]

@@ -358,7 +358,18 @@ export function dealMove({ brief = '', page = '', client = '', recent = [], fact
   const nx = ranked.find((r) => r.id !== move.id);
   if (nx) move.next = { id: nx.id, quote: nx.facts.slice().sort((a, b) => b.w - a.w)[0].quote };
   move.facts = all.map((f) => f.kind + ': "' + f.quote + '"').slice(0, 12);
+  move.terms = termsOf(used.map((f) => f.text));
   return move;
+}
+// the words that name a move's fact (its facts' own words: "brewery", "sketch", "18:00", "afternoon", "dimmable"), and
+// how many of them a text (a section row, a Signature line) names
+const STOP = new Set('the a an and or of to in on for with from by at as is are be it its this that your our you we they their every each first former turned made open opens from one two three four five six seven eight nine ten eleven twelve hour hours across into over under about after before just new now own very can will has have'.split(' '));
+const stemW = (w) => w.length > 4 ? w.replace(/(?:ies)$/, 'y').replace(/(?:es|s)$/, '') : w;
+export const termsOf = (texts) => [...new Set(texts.join(' ').toLowerCase().replace(/[‘’']/g, '').split(/[^\p{L}\p{N}:]+/u).filter((w) => (w.length >= 4 || /^\d{1,2}:\d\d$/.test(w)) && !STOP.has(w)).map(stemW))];
+export function namesMove(move, text) {
+  if (!move?.terms?.length) return 0;
+  const words = new Set(String(text || '').toLowerCase().replace(/[‘’']/g, '').split(/[^\p{L}\p{N}:]+/u).map(stemW));
+  return move.terms.filter((t) => words.has(t)).length;
 }
 
 // ---------------------------------------------------------------- the carriers
