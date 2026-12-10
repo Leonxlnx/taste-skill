@@ -327,12 +327,17 @@ try {
     //    afterlight band on a close in the brand colour)
     {
       let off = 0;
-      for (const seed of ['0e0635371c64b6cc', 'tw1', 'tw2', 'tw3']) {
-        const { p } = plan(R24.tracewell, path.join(work, 'close-' + seed), seed);
+      // (clean-8a keeps the brand colour off a calm page's close unless it is muted, so the case is looked for across
+      // the r24 clients and more seeds until two closes stand on a ground of their own)
+      const cases = [];
+      for (const k of ['tracewell', 'osteria', 'feld']) for (const s of ['0e0635371c64b6cc', 'tw1', 'tw2', 'tw3', 'tw4', 'tw5', 'tw6', 'tw7']) cases.push([k, s]);
+      for (const [k, seed] of cases) {
+        if (off >= 2) break;
+        const { p } = plan(R24[k], path.join(work, 'close-' + k + '-' + seed), seed);
         const ground = p.scenes.at(-1)?.ground || '--p-bg';
         if (ground !== '--p-bg') { off++; assert.notEqual(p.gradient?.slot, 'close', seed + ': the close on ' + ground + ' also takes the ' + p.gradient?.preset + ' gradient'); }
       }
-      assert.ok(off >= 1, 'no Tracewell plan dealt its close a ground of its own');
+      assert.ok(off >= 1, 'no r24 plan dealt its close a ground of its own');
       done.push(`${off} closes on a ground of their own, none with a gradient`);
     }
     // f. an enquiry brief deals its form the first time; the flag given later keeps the deal (r24 Feld)
