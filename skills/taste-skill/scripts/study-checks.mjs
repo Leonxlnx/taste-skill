@@ -641,6 +641,127 @@ export function fortyFindings(X) {
   return F;
 }
 
+// stage-beats (clean-6b items 1 to 3; r23: Tracewell f5 showed the next step's heading at .38 under the one the screen
+// was at, Nordlicht's and Feld's held columns the same at .62 and .78, Feld's captions 20px beside a picture that fills
+// the stage). Runs in the page, motion on, at 1440: every held stage of the kit's architectures ([data-ar-track]; the
+// zoom, whose change is its box, and the growing line left out) walked a quarter screen a step while its track covers
+// the screen, each step read once its transitions have ended (a resting step). Its beats are its [data-ar-step]s with
+// words, or a sideways row's panels. It returns, per track: the resting steps where two beats' words show at 30%
+// opacity or more on the screen (under the nav, inside every box that clips them), each beat's largest line, the held
+// picture's box at each step (the largest picture of a sticky or fixed holder stuck at its place, as its clipping boxes
+// show it) and whether it reaches a side of the screen at every step. An opening move ([data-opening], until its
+// data-op-done) is left alone: its words and pictures cross by design.
+export async function stageBeatsWalk() {
+  const H = innerHeight, W = innerWidth;
+  const NAV = 'body > header, header.nav, [role="banner"], body > nav, .nav';
+  const SKIP = '[aria-hidden="true"], [data-ui], svg, .sr-only, .visually-hidden, script, style, noscript, template, [data-opening]:not([data-op-done])';
+  const sel = (el) => (el.id ? '#' + el.id : el.localName + [...el.classList].filter((c) => !/^(is|was)-/.test(c)).slice(0, 2).map((c) => '.' + c).join(''));
+  const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const settle = async () => {
+    await frames(); await new Promise((r) => setTimeout(r, 90)); await frames();
+    const run = document.getAnimations().filter((a) => a.playState === 'running' && a.effect && a.effect.getComputedTiming().iterations !== Infinity && (!a.timeline || a.timeline === document.timeline));
+    await Promise.race([Promise.all(run.map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 1600))]);
+    await frames();
+  };
+  const opacity = (el) => { let o = 1; for (let a = el; a && a.nodeType === 1; a = a.parentElement) { const c = getComputedStyle(a); if (c.visibility === 'hidden' || c.display === 'none') return 0; o *= parseFloat(c.opacity); } return o; };
+  // the box an element is seen in: its own, cut by every ancestor that clips (overflow other than visible)
+  const clipped = (el, r) => {
+    let L = r.left, T = r.top, R = r.right, B = r.bottom;
+    for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+      const c = getComputedStyle(a);
+      if (c.overflowX === 'visible' && c.overflowY === 'visible') continue;
+      const q = a.getBoundingClientRect();
+      if (c.overflowX !== 'visible') { L = Math.max(L, q.left); R = Math.min(R, q.right); }
+      if (c.overflowY !== 'visible') { T = Math.max(T, q.top); B = Math.min(B, q.bottom); }
+    }
+    return { left: L, top: T, right: R, bottom: B, width: Math.max(0, R - L), height: Math.max(0, B - T) };
+  };
+  const navBottom = () => {
+    let top = 0;
+    for (const b of document.querySelectorAll(NAV)) { const c = getComputedStyle(b), r = b.getBoundingClientRect(); if ((c.position === 'fixed' || c.position === 'sticky') && r.top <= 1 && r.bottom > 0 && r.bottom < H * 0.3 && c.visibility !== 'hidden' && parseFloat(c.opacity) > 0.1) top = Math.max(top, r.bottom); }
+    return top;
+  };
+  // the words of a beat that a visitor sees at this scroll position: text lines on the screen under the nav, inside the
+  // boxes that clip them, at 30% opacity or more
+  const seenWords = (beat, top) => {
+    const tw = document.createTreeWalker(beat, NodeFilter.SHOW_TEXT), rg = document.createRange();
+    let op = 0, text = '';
+    for (let n; (n = tw.nextNode());) {
+      if (!/[\p{L}\p{N}]/u.test(n.nodeValue)) continue;
+      const el = n.parentElement; if (!el || el.closest(SKIP) || el.matches('.ar-plate')) continue;
+      rg.selectNodeContents(n);
+      for (const q of rg.getClientRects()) {
+        if (q.width < 3 || q.height < 3) continue;
+        const c = clipped(el, q), lo = Math.max(c.top, top), hi = Math.min(c.bottom, H);
+        if (hi - lo < q.height * 0.5 || Math.min(c.right, W) - Math.max(c.left, 0) < 6) continue;
+        const o = opacity(el); if (o < 0.3) continue;
+        if (o > op) op = o;
+        if (text.length < 40) text = (text + ' ' + n.nodeValue.trim().replace(/\s+/g, ' ')).trim();
+        break;
+      }
+    }
+    return op ? { op: Math.round(op * 100) / 100, text: text.slice(0, 40) } : null;
+  };
+  // the largest line of a beat (its words' font size), read once
+  const largest = (beat) => { let px = 0, text = ''; const tw = document.createTreeWalker(beat, NodeFilter.SHOW_TEXT); for (let n; (n = tw.nextNode());) { if (!/[\p{L}\p{N}]/u.test(n.nodeValue)) continue; const el = n.parentElement; if (!el || el.closest(SKIP) || el.matches('.ar-plate')) continue; const f = parseFloat(getComputedStyle(el).fontSize) || 0; if (f > px) { px = f; text = n.nodeValue.trim().replace(/\s+/g, ' ').slice(0, 40); } } return { px: Math.round(px * 10) / 10, text }; };
+  const PIC = 'img, video, canvas, picture, [data-ui], [role="img"], [data-ar-state], .ar-cam';
+  const heldPicture = (track) => {
+    let best = null;
+    for (const h of track.querySelectorAll('*')) {
+      const c = getComputedStyle(h); if (c.position !== 'sticky' && c.position !== 'fixed') continue;
+      if (h.matches(NAV) || h.closest(NAV) || h.closest('[data-opening]:not([data-op-done])')) continue;
+      const hr = h.getBoundingClientRect(); if (hr.height < H * 0.35) continue;
+      if (c.position === 'sticky' && Math.abs(hr.top - (parseFloat(c.top) || 0)) > 2) continue;   // held: stuck at its place
+      for (const p of h.querySelectorAll(PIC)) {
+        if (p.closest('[data-opening]:not([data-op-done])') || opacity(p) < 0.3) continue;
+        const b = clipped(p, p.getBoundingClientRect()); const a = b.width * Math.max(0, Math.min(b.bottom, H) - Math.max(b.top, 0));
+        if (a < W * H * 0.06) continue;
+        if (!best || a > best.a) best = { a, sel: sel(h) + ' ' + sel(p), x: Math.round(b.left), r: Math.round(b.right), w: Math.round(b.width), h: Math.round(b.height) };
+      }
+    }
+    return best;
+  };
+  const out = [];
+  const tracks = [...document.querySelectorAll('[data-ar-track]')].filter((t) => !t.parentElement.closest('[data-ar-track]') && !t.matches('.ar-zoom, [data-ar-two], [data-ar-track="line"], [data-opening]:not([data-op-done])'));
+  for (const t of tracks) {
+    const sideways = t.getAttribute('data-ar-track') === 'sideways';
+    const row = sideways ? (t.querySelector('.ar-sideways__row') || [...t.querySelectorAll('*')].find((e) => /auto|scroll/.test(getComputedStyle(e).overflowX) && e.children.length > 1)) : null;
+    const beats = (sideways ? (row ? [...row.children] : []) : [...t.querySelectorAll('[data-ar-step]')].filter((s) => !s.parentElement.closest('[data-ar-step]')))
+      .filter((b) => !b.closest('[data-opening]:not([data-op-done])') && largest(b).px > 0);
+    const r0 = t.getBoundingClientRect(), y0 = Math.max(0, Math.round(r0.top + scrollY)), y1 = Math.round(r0.bottom + scrollY - H);
+    if (y1 - y0 < H * 0.5) continue;   // shorter than a screen and a half: nothing is held
+    // (the half panel and the backdrop hold a picture to the screen's edge by design: their edge is not read)
+    const T = { sel: sel(t), kind: t.getAttribute('data-ar-track') || t.getAttribute('data-own') || '', beats: beats.length, steps: 0, two: [], sizes: beats.map((b) => largest(b)), boxes: [], edge: 0, held: 0, flush: t.matches('.ar-half, .ar-backdrop') };
+    for (let y = y0, k = 0; y <= y1 + 2 && k < 48; y += Math.round(H / 4), k++) {
+      scrollTo(0, Math.min(y, y1)); await settle();
+      const at = Math.round((scrollY / H) * 100) / 100, top = navBottom();
+      T.steps++;
+      const seen = beats.map((b, i) => ({ i, w: seenWords(b, top) })).filter((x) => x.w);
+      if (seen.length >= 2) T.two.push({ at, beats: seen.map((x) => ({ n: x.i, op: x.w.op, text: x.w.text })) });
+      if (!sideways) {
+        const p = heldPicture(t);
+        if (p) { T.held++; T.boxes.push({ at, ...p }); if (p.x <= 1 || p.r >= W - 1) T.edge++; }
+      }
+    }
+    out.push(T);
+  }
+  scrollTo(0, 0); await settle();
+  return { vw: W, vh: H, tracks: out };
+}
+
+// the findings of stageBeatsWalk: two beats at once (FAIL)
+export function stageBeatFindings(X) {
+  const F = [], fix = (k) => studyMod.fixes[k];
+  for (const t of (X && X.tracks) || []) {
+    if (t.two.length) {
+      const a = t.two[0];
+      F.push({ check: 'stage-beats', sev: 'FAIL', id: 0, sel: t.sel, text: a.beats[0].text, fix: fix('stage-beats'),
+        msg: `${t.sel}: two beats' words on the screen at once at ${t.two.length} of ${t.steps} resting steps of the held stage, first at ${a.at} screens of scroll: ${a.beats.map((b) => `"${b.text}" (opacity ${b.op})`).join(' and ')}; one beat at a time, the outgoing beat's words gone before the incoming beat's appear (both above 30% at no resting step)` });
+    }
+  }
+  return F;
+}
+
 export const studyMod = {
   id: 'study', phase: 'pass',
   checks: [
@@ -653,6 +774,7 @@ export const studyMod = {
     { id: 'type-scale', sev: 'WARN', what: 'no visible text on the page reaches 3.5vw at 1440 (no headline leads), or two composed scenes or more after the hero set a heading or display line over 7vw' },
     { id: 'stage-cut', sev: 'FAIL', what: 'words inside a held stage cut at a beat at 1440: a heading or display line by the top edge or the nav, any text at its side by a box that clips it or by the edge of the screen (read every quarter screen of the hold)' },
     { id: 'void-screen', sev: 'WARN', what: 'a scroll step at 1440 where pictures, canvases and text cover under 15% of the screen and no text reaches 4.5vw' },
+    { id: 'stage-beats', sev: 'FAIL', what: 'a held stage of the architecture walked a quarter screen a step at 1440, motion on: two beats’ words on the screen at 30% opacity or more at one resting step' },
     { id: 'forms-twice', sev: 'WARN', what: 'more than one form or booking widget outside the nav, or a practical scene within the first three screens after the hero (not on a tool); the order pad of a shop (choice controls only: radio, select, a count, an add button; no text, email or phone field) is no form scene' },
     { id: 'photo-grade', sev: 'WARN', what: 'three photographs or more whose mean warmth (Lab b*) spans 10 or more, or whose mean chroma spans 14 or more' },
     { id: 'photo-count', sev: 'WARN', what: 'more photographs on the page than the plan’s photos line allows' },
@@ -670,6 +792,7 @@ export const studyMod = {
     'ground-flat': 'give two scenes after the hero or more the colour idea\'s grounds (data-ground="<palette token>" from the plan\'s colour idea line: a brand-colour block, a dark stage, a passing day, one field, ink and paper), with the ink that reads on them',
     'type-scale': 'keep one calm scale: the hero headline the largest line, up to about 7vw; section and scene headings at 3.5 to 5vw (two lines at most); quiet and practical sections smaller still. One display word a page at most, where the story turns on it (references/system.md, Type)',
     'stage-cut': 'keep every word of a held stage whole at every beat: headings below the nav and the top edge (start the stage under the nav, top: var(--nav)); the peak highlights where it sits (the part lit, the rest dimmed, its number beside it) and never grows past its window or the screen (references/motion.md, The peak)',
+    'stage-beats': 'show one beat at a time: the kit’s held stages keep the step the screen is at and hide the others (opacity 0, crossing in 300ms; architecture.css); a stage of your own does the same with .is-on, never a dimmed next step under the current one (references/architecture.md, One beat at a time)',
     'void-screen': 'let something own that screen: the scene\u2019s picture larger or held, the statement at its size, or less scroll there (a shorter hold, less padding)',
     'forms-twice': 'one form scene a page, after the story has started (not in the first three screens after the hero); the nav action and the close\u2019s button lead to it',
     'photo-count': 'keep the plan’s count: drop the weakest frame (a soft, dark or repeated one first), or build that scene as a display line or a colour scene on its ground',
@@ -749,6 +872,10 @@ export const studyMod = {
       // stage-cut (FAIL), void-screen (WARN), forms-twice (WARN)
       const X = await ctx.safe('type-scale', () => tab.eval('window.__st.fortyPass(' + JSON.stringify(ctx.type || '') + ')', 240000));
       if (X) F.push(...fortyFindings(X));
+      // stage-beats (clean-6b items 1 to 3): one beat at a time on a held stage, its lines at a readable size, its picture
+      // one size and place
+      const SB = await ctx.safe('stage-beats', () => tab.eval('(' + stageBeatsWalk.toString() + ')()', 240000));
+      if (SB) F.push(...stageBeatFindings(SB));
       // photo-grade (fix-40 item 11): the photographs' mean warmth (b*) or colourfulness (chroma) far apart
       const PG = await ctx.safe('photo-grade', () => tab.eval('window.__st.grades()', 120000));
       if (PG) F.push(...gradeFindings(PG));

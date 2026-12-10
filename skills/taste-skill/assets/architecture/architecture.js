@@ -39,6 +39,8 @@
     t.el.setAttribute('data-ar-at', String(i));
     for (const s of t.steps) { const n = +s.getAttribute('data-ar-step'); s.classList.toggle('is-on', n === i); s.classList.toggle('was-on', n < i); }
     for (const s of t.states) { const n = +s.getAttribute('data-ar-state'); s.classList.toggle('is-on', n === i); s.classList.toggle('was-on', n < i); }
+    // the sideways row's panels: the one at the middle carries the words (one beat at a time, clean-6b item 1)
+    if (t.kind === 'sideways' && t.panels) t.panels.forEach((el, n) => { el.classList.toggle('is-on', n === i); el.classList.toggle('was-on', n < i); });
     const count = t.el.querySelector('[data-ar-count]');
     if (count) count.textContent = (i + 1) + ' / ' + (t.kind === 'sideways' ? t.panels.length : t.steps.length);
     if (t.cam) {
@@ -77,7 +79,7 @@
         t.el.setAttribute('data-ar-at', 'all');
         t.el.style.removeProperty('--ar-x'); t.el.style.removeProperty('--ar-p'); t.el.style.removeProperty('--ar-len');
         t.el.removeAttribute('data-ar-in'); t.el.removeAttribute('data-ar-under-nav'); t.el.removeAttribute('data-ar-done'); t.inside = t.under = undefined;
-        for (const s of [...t.steps, ...t.states]) s.classList.remove('is-on', 'was-on');
+        for (const s of [...t.steps, ...t.states, ...(t.panels || [])]) s.classList.remove('is-on', 'was-on');
       }
       if (t.kind === 'index') setAt(t, 0);
     }

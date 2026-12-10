@@ -68,6 +68,8 @@
    of its own across the width (no [data-ar-state]: a product window at its own width) keeps the card on the ground */
 .ar-on .ar-pinned:not(:has(.ar-stage > [data-ar-state])) .ar-step__card { background: var(--bg); border-radius: var(--r-lg); padding: var(--s-6); }
 .ar-pinned[data-side="right"] .ar-step { justify-items: end; }
+.ar-on .ar-pinned .ar-step__card { transition: opacity 300ms var(--ar-ease); }
+.ar-on .ar-pinned .ar-step:not(.is-on, :focus-within) .ar-step__card { opacity: 0; }
 .ar-step__card { display: grid; gap: var(--s-4); }
 
 /* =====================================================================================================
@@ -105,9 +107,13 @@
   transition: transform 900ms var(--ar-ease); }
 .ar-on .ar-stage__frame > .ar-cam > :is(svg, img) { width: 100%; height: 100%; object-fit: cover; }
 .ar-on .ar-stage__frame > [data-ar-state]:not(.is-on) { pointer-events: none; }
-/* a step the screen is not at steps back a little, so the eye stays with the one that matches the picture */
+/* one beat at a time (clean-6b item 1; r23 Tracewell f5: the next step's heading at .38 under the one the screen was at,
+   Nordlicht and Feld the same at .62 and .78): the step the screen is at is the stage's only words, the others wait at
+   opacity 0 in the flow (find and the keys still reach them: a step that holds the focus shows) and cross in 300ms, so
+   no resting step shows two beats. The same holds for every held stage of the kit (pinned-chapter, the day, the held
+   column, the half, the snap chapters and the sideways panels below); the gate's stage-beats reads it */
 .ar-on :is(.ar-spine, .ar-build) .ar-step { transition: opacity 300ms var(--ar-ease); }
-.ar-on :is(.ar-spine, .ar-build) .ar-step:not(.is-on) { opacity: .38; }
+.ar-on :is(.ar-spine, .ar-build) .ar-step:not(.is-on, :focus-within) { opacity: 0; }
 /* parts of one drawing: style="--i:<step>" on each. A part comes in while the screen moves from the step before to
    its own; --ar-q is its own 0 to 1. In the stack every part is in (--ar-x starts at 99). */
 .ar-part { --ar-q: clamp(0, var(--ar-x) - var(--i, 0) + 1, 1); opacity: clamp(0, var(--ar-q) * 2.5, 1); translate: 0 calc((1 - var(--ar-q)) * var(--ar-from, -56px)); }
@@ -139,7 +145,9 @@ svg .ar-part { transform-box: fill-box; }
 .ar-on .ar-sideways__row::-webkit-scrollbar { display: none; }
 .ar-on .ar-panel { flex: 0 0 min(64vw, 880px); grid-template-rows: auto auto; }
 .ar-on .ar-panel > .ar-plate { aspect-ratio: auto; height: min(56vh, 560px); }
-.ar-on .ar-panel__text { display: flex; justify-content: space-between; gap: var(--s-6); align-items: start; }
+.ar-on .ar-panel__text { display: flex; justify-content: space-between; gap: var(--s-6); align-items: start; transition: opacity 300ms var(--ar-ease); }
+/* the panel at the middle of the row carries the words; the one peeking in beside it shows its picture only */
+.ar-on .ar-sideways .ar-panel:not(.is-on, :focus-within) .ar-panel__text { opacity: 0; }
 
 /* =====================================================================================================
    5  zoom-through: the hero's picture grows to the whole screen and the next section starts inside it
@@ -180,7 +188,8 @@ svg .ar-part { transform-box: fill-box; }
 html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 .ar-on .ar-chapter { min-height: var(--ar-vh); padding-block: calc(var(--ar-top) + var(--s-6)) var(--s-7); display: grid; align-items: center; scroll-snap-align: start; }
 .ar-on .ar-chapter > .wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
-.ar-on .ar-chapter__text { grid-column: 1 / 6; grid-row: 1; }
+.ar-on .ar-chapter__text { grid-column: 1 / 6; grid-row: 1; transition: opacity 300ms var(--ar-ease); }
+.ar-on .ar-snap .ar-chapter:not(.is-on, :focus-within) .ar-chapter__text { opacity: 0; }
 .ar-on .ar-chapter > .wrap > .ar-plate { grid-column: 7 / -1; grid-row: 1; aspect-ratio: auto; height: min(68vh, 640px); }
 .ar-on .ar-chapter[data-side="left"] .ar-chapter__text { grid-column: 8 / -1; }
 .ar-on .ar-chapter[data-side="left"] > .wrap > .ar-plate { grid-column: 1 / 7; }
@@ -282,7 +291,8 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 .ar-on .ar-day .ar-hour { position: relative; z-index: 1; min-height: var(--ar-vh); padding-block: 0; align-content: center; justify-items: start; pointer-events: none; background: none; }
 .ar-on .ar-day .ar-stage + .ar-hour { margin-top: calc(-1 * var(--ar-vh)); }
 .ar-on .ar-day .ar-hour:last-child { min-height: calc(var(--ar-vh) * 1.1); }
-.ar-on .ar-day .ar-hour__text { pointer-events: auto; max-width: min(36%, 420px); }
+.ar-on .ar-day .ar-hour__text { pointer-events: auto; max-width: min(36%, 420px); transition: opacity 300ms var(--ar-ease); }
+.ar-on .ar-day .ar-hour:not(.is-on, :focus-within) .ar-hour__text { opacity: 0; }
 .ar-on .ar-day[data-side="left"] .ar-hour { justify-items: end; }
 
 /* The five moves of the calm sites (clean-5, the clean refs of 10 Dec): a column held beside its items, a stage built
@@ -317,7 +327,7 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 .ar-on .ar-hold__items { grid-column: 9 / -1; grid-row: 2; gap: 0; }
 .ar-on .ar-hold__item { min-height: calc(var(--ar-vh) * .8); align-content: center; transition: opacity 300ms var(--ar-ease); }
 .ar-on .ar-hold__item:last-child { min-height: calc(var(--ar-vh) * .9); }
-.ar-on .ar-hold__item:not(.is-on) { opacity: .4; }
+.ar-on .ar-hold__item:not(.is-on, :focus-within) { opacity: 0; }
 /* the picture on the right, the items on the left */
 .ar-on .ar-hold[data-side="right"] .ar-hold__pic { grid-column: 6 / -1; }
 .ar-on .ar-hold[data-side="right"] :is(.ar-hold__head, .ar-hold__items) { grid-column: 1 / 5; }
@@ -418,6 +428,8 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 .ar-on .ar-half__cross { margin-left: calc(-1 * min(26vw, 380px)); max-width: min(56vw, 840px); font-size: clamp(40px, 4.2vw, 64px); line-height: 1.05; transition: opacity 300ms var(--ar-ease); }
 /* it crosses only beside its own picture: while another chapter's photograph holds the panel it steps back */
 .ar-on .ar-half__chapter:not(.is-on) .ar-half__cross { opacity: 0; }
+.ar-on .ar-half__chapter > .wrap { transition: opacity 300ms var(--ar-ease); }
+.ar-on .ar-half__chapter:not(.is-on, :focus-within) > .wrap { opacity: 0; }
 
 /* =====================================================================================================
    14  growing-line: one short drawn line that joins the hero to the first real sentence of the next section, drawn

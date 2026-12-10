@@ -133,6 +133,18 @@ first step. Use at least two of these on a `sticky-spine` or `built-in-steps` st
 On `pinned-chapter` each caption has its own full state. On `zoom-through` the change is the
 opening itself.
 
+## One beat at a time
+
+A held stage shows the words of one beat: the step the screen is at. The kit's held stages
+(`sticky-spine`, `built-in-steps`, `pinned-chapter`, `held-column`, `day-journey`, `chapter-half`,
+`snap-chapters`, and the panel at the middle of a `sideways-chapter` row) keep the other beats at
+opacity 0 in the flow, where find and the keys still reach them, and cross in 300ms: the outgoing
+beat's words are gone before the incoming beat's appear, so no resting step shows two. Never raise
+the waiting beats to keep them in view (r23: Tracewell's next heading stood at .38 under the one the
+screen was at; Nordlicht and Feld raised the waiting steps to .62 and .78 and showed two beats at
+once). A stage of your own does the same with `.is-on`. The gate's `stage-beats` walks every held
+stage a quarter screen a step and FAILs two beats' words at 30% opacity or more at one resting step.
+
 ## Limits
 
 - One built scroll experience per page; every other section is a plain stack. When the picked

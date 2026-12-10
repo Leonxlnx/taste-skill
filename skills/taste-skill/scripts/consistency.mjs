@@ -10648,6 +10648,10 @@ function hiddenProbe() {
     if (pic && (r.width < 120 || r.height < 80)) continue;
     if (r.width < 4 || r.height < 4 || r.bottom < 30 || r.top > H - 30 || r.right < 0 || r.left > W) continue;
     if (el.closest(EX) || window.lyRules.choiceStatus(el)) continue;
+    // a beat of a held stage waiting its turn (clean-6b item 1: the kit shows one beat at a time, the others at opacity 0
+    // until the screen reaches them; the gate's stage-beats holds it): its track has a beat on, and this one shows there
+    const wait = el.closest('[data-ar-track] [data-ar-step]:not(.is-on), [data-ar-track] .ar-panel:not(.is-on)');
+    if (wait && wait.closest('[data-ar-track]').querySelector('[data-ar-step].is-on, .ar-panel.is-on')) continue;
     const det = el.closest('details:not([open])'); if (det && !el.closest('summary')) continue;
     const tp = el.closest('[role=tabpanel]'); if (tp && (tp.hidden || tp.getAttribute('aria-hidden') === 'true')) continue;
     let why = '', op = 1, popup = false, grad = false, tx = 0, ty = 0;
