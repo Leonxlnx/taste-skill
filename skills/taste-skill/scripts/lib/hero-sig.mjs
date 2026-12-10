@@ -85,10 +85,27 @@ export const describe = s => s ? [TEXT[s.text] || s.text, MEDIA[s.media] || s.me
 // A composed hero (lib/composed.mjs: a [data-scene], the big piece or the signature in the hero, opts.composed) is the
 // builder's scene: only a hero dealt with a picture and built with none still FAILs.
 export const groundBehind = (plan) => !!(plan && plan.picture && plan.picture.id && plan.picture.family && plan.picture.family !== 'type');
+// The hero rule (clean-5 item 3; the clean refs, 7): a headline of five words or more sits at 40 to 64px, a display
+// size (80px and up at 1440) only for the name or four words at most and never beside a second headline (another line
+// of 40px or more in the hero). Held on every built hero with a measured headline, dealt or not; a long headline built
+// at the quiet size where the plan dealt large or display is the rule, not a mismatch.
+export const LONG_HEADLINE = 5, DISPLAY_PX = 80, SECOND_PX = 40;
+export function heroRule(built) {
+  if (!built || built.scene || !built.px) return [];
+  const out = [];
+  if (built.px >= DISPLAY_PX && (built.words || 0) >= LONG_HEADLINE) out.push({ check: 'hero-match', where: 'hero headline size',
+    msg: 'The hero headline says ' + built.words + ' words at ' + built.px + 'px, so set it at 40 to 64px (data-hero-scale="quiet"): 80px and up is for the client\'s name or a headline of four words or fewer.',
+    fix: 'cut the headline to four words or fewer to keep the display size, or set data-hero-scale="quiet" on the hero (references/layout-v4.md, the hero rule)' });
+  if (built.px >= DISPLAY_PX && (built.second || 0) >= SECOND_PX) out.push({ check: 'hero-match', where: 'hero second headline',
+    msg: 'The hero sets its headline at ' + built.px + 'px beside a second line at ' + built.second + 'px, so keep one display element: the other line at the lead size, or the headline at 40 to 64px.',
+    fix: 'one display element a hero: a name or a short headline large, everything beside it at the lead size (references/layout-v4.md, the hero rule)' });
+  return out;
+}
 export function heroMatch(plan, built, heroes, opts = {}) {
   if (!plan || !built || built.scene) return [];
+  const rule = opts.composed ? [] : heroRule(built);
   const want = expectedSig(plan, heroes);
-  if (!want) return [];
+  if (!want) return rule;
   const { hero, form, sig } = want;
   const parts = [];
   const overGround = sig.media === 'none' && built.media === 'behind' && groundBehind(plan);
@@ -98,13 +115,15 @@ export function heroMatch(plan, built, heroes, opts = {}) {
     if (built.text !== sig.text && !(overGround && built.text === 'over')) parts.push(['words', TEXT[built.text] || built.text, TEXT[sig.text] || sig.text]);
     if (built.media !== sig.media && !overGround) parts.push(['picture', MEDIA[built.media] || built.media, MEDIA[sig.media] || sig.media]);
   }
-  if (opts.composed) { /* the scene's own type */ } else if (sig.h1 && built.h1 !== sig.h1) parts.push(['headline', 'a ' + built.h1 + ' headline' + (built.px ? ' (' + built.px + 'px)' : ''), 'a ' + sig.h1 + ' one (data-hero-scale="' + sig.h1 + '")']);
+  // (a headline of five words or more built at the quiet size where large or display was dealt keeps the hero rule)
+  const longQuiet = built.h1 === 'quiet' && (built.words || 0) >= LONG_HEADLINE && ['large', 'display'].includes(sig.h1);
+  if (opts.composed) { /* the scene's own type */ } else if (sig.h1 && built.h1 !== sig.h1 && !longQuiet) parts.push(['headline', 'a ' + built.h1 + ' headline' + (built.px ? ' (' + built.px + 'px)' : ''), 'a ' + sig.h1 + ' one (data-hero-scale="' + sig.h1 + '")']);
   if (!opts.composed && plan.heroAlign && sig.text !== 'over' && built.align !== sig.align) parts.push(['alignment', 'lines aligned ' + built.align, 'lines aligned ' + sig.align + ' (data-hero-align="' + sig.align + '")']);
-  if (!parts.length) return [];
+  if (!parts.length) return rule;
   const label = hero.id + (form && !form.startsWith('align-') ? ' (' + (hero.id === 'place' ? 'data-form="' + form + '"' : 'data-headline="' + (form === 'beside' ? 'split' : form) + '"') + ')' : '');
   const msg = 'The hero at 1440 shows ' + parts.map(p => p[1]).join(', ') + ' and the plan dealt ' + label + ' with ' + parts.map(p => p[2]).join(', ') + ', so build the dealt composition: ' + describe(sig) + '.';
   return [{ check: 'hero-match', where: 'hero ' + label, msg,
-    fix: 'copy the hero section of <skill>/assets/layout/' + hero.demo + ' with the attributes the PLAN\'s hero lines print, and keep its composition (' + describe(sig) + '); a hero the brief prescribes is planned with start.mjs plan --hero <id>, never built in place of the dealt one' }];
+    fix: 'copy the hero section of <skill>/assets/layout/' + hero.demo + ' with the attributes the PLAN\'s hero lines print, and keep its composition (' + describe(sig) + '); a hero the brief prescribes is planned with start.mjs plan --hero <id>, never built in place of the dealt one' }, ...rule];
 }
 
 // The booking bar's place (deal.mjs BOOK_PLACES, plan.json bookPlace) against where the built page's bar stands at

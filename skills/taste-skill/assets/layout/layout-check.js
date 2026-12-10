@@ -425,7 +425,9 @@ window.lyRules = (() => {
   //   media   the largest picture or window on the first screen (5% of it or more): none, right or left of the words,
   //           below or above them, or behind them (the words over it)
   //   bleed   true when that picture runs edge to edge (a band above or below, or a full-bleed photograph behind)
-  //   h1      the headline's size band at 1440: quiet under 80px, large to 118px, display from 119px
+  //   h1      the headline's size band at 1440: quiet under 80px, large 80 to 94px, display from 95px
+  //   words   how many words the headline says; second the largest other line of text in the hero (px), for the hero
+  //           rule (clean-5 item 3): 80px and up only for a name or four words, never beside a second headline
   //   height  short (under 90% of the screen), screen, or tall (past the fold: a peek window)
   //   scene   true when a scene holds the hero (its composition is the scene's)
   // An effect ground ([data-fx]) is a ground, never the picture; a CSS gradient is no picture either.
@@ -441,9 +443,11 @@ window.lyRules = (() => {
     const seen = e => { if (!e || !e.getClientRects().length) return false; const c = getComputedStyle(e); return c.visibility !== 'hidden' && c.display !== 'none'; };
     // the h1 as its lines of ink (a wide h1 box with short left-aligned lines is still left)
     const lines = [];
+    let said = '';
     const tw = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
     for (let n = tw.nextNode(); n; n = tw.nextNode()) {
       if (!n.textContent.trim() || n.parentElement.closest('.ly-word > .is-next, .ly-word > .is-out, .sr-only')) continue;
+      said += ' ' + n.textContent;
       const rg = document.createRange(); rg.selectNodeContents(n);
       for (const q of rg.getClientRects()) {
         if (q.width < 2) continue;
@@ -499,6 +503,15 @@ window.lyRules = (() => {
     }
     const size = parseFloat(getComputedStyle(h1).fontSize);
     const ratio = (hr.b - hr.t) / vh;
+    // the largest other text in the hero on the first screen: a second headline, a large wordmark set in type
+    let second = 0;
+    for (const e of hero.querySelectorAll('h2, h3, p, span, a, div, strong, em, figcaption')) {
+      if (h1.contains(e) || e.contains(h1) || e.closest('nav, .nav, .btn, button, .hero-book, [data-fx], svg') || !seen(e)) continue;
+      if (![...e.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim().length > 1)) continue;
+      const q = e.getBoundingClientRect();
+      if (q.bottom <= 0 || q.top >= vh) continue;
+      second = Math.max(second, parseFloat(getComputedStyle(e).fontSize) || 0);
+    }
     return {
       text, align, media: place, bleed: !!media && media.full.r - media.full.l >= vw * .97,
       h1: size < 80 ? 'quiet' : size < 95 ? 'large' : 'display',
@@ -507,6 +520,8 @@ window.lyRules = (() => {
       // where the booking bar stands (bookPlace), for the gate's book-match; absent with no bar
       ...(() => { const b = bookPlace(hero); return b.length ? { book: b } : {}; })(),
       px: Math.round(size),
+      words: said.trim().split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length,
+      second: Math.round(second),
     };
   }
   return {faqAnswers,choiceStatus,isPeek,peek,peekNeed,peekFrame,picks,edgePicture,edgeWords,itemRail,mirrored,booking,bookPlace,colour,air,holdsStage,stickyStage,fullPicture,emptyRun,blankRun,explaining,fact,page,still,counters,changedCounters,heroSig};

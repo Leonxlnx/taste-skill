@@ -10964,7 +10964,10 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       const h1 = lv(1), h2 = lv(2), h3 = lv(3).filter((x) => !x.card), h3all = lv(3);
       const top = h1.length ? Math.max(...h1.map((x) => x.fs)) : null;
       if (!h1.length) later.push({ check: 'heading-scale', sev: 'WARN', id: 0, sel: '(the page)', text: '', msg: 'the page has no visible h1', doc: null });
-      if (top) for (const x of h2.filter((x) => x.fs >= top - 0.5 && x.hrole !== 'display').slice(0, 3)) later.push({ check: 'heading-scale', sev: 'FAIL', id: x.id, sel: x.sel, text: x.text, msg: `an h2 at ${x.fs}px, as large as the h1 (${top}px) or larger`, doc: x.doc });
+      // (clean-5 item 3, the hero rule: a hero headline of five words or more sits at 40 to 64px, and the one section
+      // heading size may stand at it, as on the calm sites (Olson Kundig 48/48, TE 53/53); an h2 larger than the h1, or
+      // as large as a display-size h1 (80px and up), still FAILs)
+      if (top) for (const x of h2.filter((x) => (x.fs > top + 0.5 || (top >= 80 && x.fs >= top - 0.5)) && x.hrole !== 'display').slice(0, 3)) later.push({ check: 'heading-scale', sev: 'FAIL', id: x.id, sel: x.sel, text: x.text, msg: x.fs > top + 0.5 ? `an h2 at ${x.fs}px, larger than the h1 (${top}px)` : `an h2 at ${x.fs}px, as large as the h1 (${top}px) or larger`, doc: x.doc });
       if (h2.length) { const m2 = Math.min(...h2.map((x) => x.fs)); for (const x of h3all.filter((x) => x.fs >= m2 - 0.5).slice(0, 3)) later.push({ check: 'heading-scale', sev: 'FAIL', id: x.id, sel: x.sel, text: x.text, msg: `an h3 at ${x.fs}px, as large as the smallest h2 (${m2}px) or larger`, doc: x.doc }); }
       // (the scene layer sizes h2s by heading role, display, statement and quiet, each a size of its own: the sizes are
       // ranked within one role, r19 Tracewell's quiet 37px and statement 80px h2s are three roles, not four sizes of one level)

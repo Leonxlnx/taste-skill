@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 process.env.TASTE_SKILL_RECENT ||= 'off';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../skills/taste-skill');
-const { loadHeroes, heroMatch, expectedSig } = await import(pathToFileURL(path.join(root, 'scripts/lib/hero-sig.mjs')).href);
+const { loadHeroes, heroMatch, expectedSig, heroRule } = await import(pathToFileURL(path.join(root, 'scripts/lib/hero-sig.mjs')).href);
 const temp = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'hero-match-'));
 const profile = process.env.TASTE_SKILL_CHROME_PROFILE || path.join(temp, 'chrome');
 const ok = msg => console.log('ok - ' + msg);
@@ -62,9 +62,19 @@ assert.deepEqual([right.text, right.media, right.bleed], ['over', 'behind', true
 assert.deepEqual(heroMatch(plan, right, heroes), [], 'the right build passes');
 ok('the full-bleed photograph built as dealt passes');
 
-// the dealt scale and alignment are held too: the same right build against a deal of a large headline FAILs
-const large = heroMatch({ ...plan, heroScale: 'large' }, right, heroes);
+// the dealt scale and alignment are held too: the same right build with a short headline against a deal of a large
+// one FAILs; its seven-word headline at 64px keeps the hero rule (clean-5 item 3: five words or more sit at 40 to 64px)
+assert.equal(right.words, 7, 'the headline counts its words: ' + JSON.stringify(right));
+const large = heroMatch({ ...plan, heroScale: 'large' }, { ...right, words: 3 }, heroes);
 assert.equal(large.length, 1); assert.match(large[0].msg, /a quiet headline \(64px\)/);
+assert.deepEqual(heroMatch({ ...plan, heroScale: 'display' }, right, heroes), [], 'a long headline built quiet where display was dealt');
+// the hero rule on every hero: a long headline at a display size, a display headline beside a second one
+const shout = heroMatch(plan, { ...right, h1: 'display', px: 100 }, heroes);
+assert.ok(shout.some((f) => /says 7 words at 100px, so set it at 40 to 64px/.test(f.msg)), 'seven words at 100px: ' + JSON.stringify(shout));
+assert.deepEqual(heroRule({ px: 100, words: 3, second: 20 }), [], 'a short headline alone at 100px');
+assert.match(heroRule({ px: 120, words: 2, second: 56 })[0].msg, /beside a second line at 56px/);
+assert.deepEqual(heroRule({ px: 56, words: 9, second: 48 }), [], 'a long headline at 56px beside a 48px line');
+ok('the hero rule: five words or more at 80px and up FAIL, a display headline beside a second line of 40px FAILs, a long headline built quiet matches a dealt large or display scale');
 // a place form and an across headline take their form's signature; a scene in the hero is the scene's
 assert.equal(expectedSig({ hero: 'place', heroForm: 'bleed' }, heroes).sig.text, 'over');
 assert.equal(expectedSig({ hero: 'place', heroForm: 'split' }, heroes).sig.media, 'right');

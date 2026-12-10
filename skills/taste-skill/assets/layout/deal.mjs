@@ -265,6 +265,10 @@ const dealBookPlace = (form, recent, heroId = 'place') => draw(BOOK_PLACES.filte
 // lib/hero-sig.mjs), evenly and away from the last page's, independently of the hero: the builder never picks its
 // favourite size. The hero carries them as data-hero-scale and data-hero-align (layout.css); --scale and --align print the given one (a kept deal).
 const SCALES = { quiet: 'the quiet size the template sets (64px at 1440, 36px at 390)', large: '84px at 1440, 42px at 390', display: '100px at 1440 (7vw, the largest a headline goes), 48px at 390' };
+// The hero rule (clean-5 item 3; the clean refs, 7: headlines of five words or more sit at 26 to 65px, 80px and up only
+// for a name or four words at most, never beside a second headline): a display size (80px and up at 1440) is for the
+// client's name or a headline of four words or fewer, alone in the hero; a headline of five words or more takes the
+// quiet size, 40 to 64px. The gate's hero-match holds both.
 // (a template with no aligns keeps its own fixed alignment: nothing is dealt or printed for it)
 const ALIGN_ATTR = { left: 'left', centre: 'centre', right: 'right' };
 const dealAxis = (list, given, recent) => typeof given === 'string' && list.includes(given) ? given : draw(list.map(id => ({ id })), even, recent).id;
@@ -318,7 +322,13 @@ const maxChars = scale === 'display' && hero.h1?.maxCharsAt?.display == null ? M
 // the line names that size, not the kit's
 const KIT_PX = { quiet: [64, 36], large: [96, 44], display: [140, 52] };
 const ownSize = hero.file !== 'heroes.json' && scalesOf(hero).length === 1 && Array.isArray(hero.h1?.size) && Math.abs(hero.h1.size[0] - KIT_PX[scale][0]) > 8;
-const scaleLine = scale + ' (data-hero-scale="' + scale + '" on the hero)' + ': ' + (ownSize ? "the template's own size, about " + hero.h1.size[0] + 'px at 1440 and ' + hero.h1.size[1] + 'px at 390' + (/^fitted/.test(String(hero.h1.token)) ? ', fitted to the headline by its script' : '') + ', set by its stylesheet' : SCALES[scale]) + '; at most ' + maxChars + ' characters, so it stays on ' + ((hero.h1?.lines || [2])[0] === 1 ? 'one line' : 'two lines') + (scale === 'display' ? ' down to 1280' : '');
+const px1440 = ownSize ? hero.h1.size[0] : { quiet: 64, large: 84, display: 100 }[scale];
+const nameHero = NAME_H1.includes(hero.id), shout = px1440 >= 80;
+// (a display size holds four words: about 30 characters at most, the name's own length on a name hero)
+const charsAt = shout && !nameHero ? Math.min(maxChars, 30) : maxChars;
+const scaleLine = scale + ' (data-hero-scale="' + scale + '" on the hero)' + ': ' + (ownSize ? "the template's own size, about " + hero.h1.size[0] + 'px at 1440 and ' + hero.h1.size[1] + 'px at 390' + (/^fitted/.test(String(hero.h1.token)) ? ', fitted to the headline by its script' : '') + ', set by its stylesheet' : SCALES[scale]) + '; at most ' + charsAt + ' characters, so it stays on ' + ((hero.h1?.lines || [2])[0] === 1 ? 'one line' : 'two lines') + (scale === 'display' ? ' down to 1280' : '')
+  + (shout ? '. A display size is for ' + (nameHero ? 'the name alone' : 'the client\'s name or a headline of four words or fewer') + ', alone in the hero: no second headline beside it (the lead at the lead size, a wordmark not as large); a headline of five words or more takes data-hero-scale="quiet" instead (40 to 64px), and the gate holds it there (hero-match)'
+    : '. A headline of five words or more stays at this size or under it (40 to 64px), never larger; 80px and up only for a name or four words');
 const alignLine = !align ? null : align + (alignsOf(hero).length > 1 ? ' (data-hero-align="' + ALIGN_ATTR[align] + '" on the hero; the template takes ' + alignsOf(hero).join(' or ') + ')' : " (the template's only alignment)");
 
 const window = !!hero.window && has.has('ui') && tech;
@@ -356,7 +366,7 @@ if (histFile && !opt('hero') && !opt('no-record')) {
 // named on the plan's hero line
 const files = heroGroupFiles(hero, here);
 if (opt('json')) {
-  console.log(JSON.stringify({ type, kind: gaming ? 'gaming' : undefined, has: [...has], hero, files, variant, peek, book, bookPlace: bookPlace ? bookPlace.id : undefined, peekLine, bookLine, form: placeForm ? placeForm.id : undefined, scale, align, maxChars, scaleLine, alignLine }, null, 1));
+  console.log(JSON.stringify({ type, kind: gaming ? 'gaming' : undefined, has: [...has], hero, files, variant, peek, book, bookPlace: bookPlace ? bookPlace.id : undefined, peekLine, bookLine, form: placeForm ? placeForm.id : undefined, scale, align, maxChars: charsAt, scaleLine, alignLine }, null, 1));
 } else {
   const s = h => (typeof h === 'object' ? Object.entries(h).map(([k, v]) => `    ${k}: ${v}`).join('\n') : h);
   const axis = hero.id === 'word' || hero.id === 'editorial' ? ' This hero needs a face with a wght or wdth axis.' : '';
