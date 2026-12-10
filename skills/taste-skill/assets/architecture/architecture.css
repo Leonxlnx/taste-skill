@@ -14,7 +14,11 @@
 @property --ar-x { syntax: '<number>'; inherits: true; initial-value: 99; }
 @keyframes ar-p { from { --ar-p: 0; } to { --ar-p: 1; } }
 
-:root { --ar-vh: var(--vh100, 100vh); --ar-top: var(--nav, 72px); --ar-ease: cubic-bezier(.3, 0, .1, 1); }
+:root { --ar-vh: var(--vh100, 100vh); --ar-top: var(--nav, 72px); --ar-ease: cubic-bezier(.3, 0, .1, 1);
+  /* a beat's own line on a held stage (clean-6b item 2; r23 Feld's 20px captions beside a picture that fills the stage
+     read as labels): 24px at least, about 32px at 1440; the beat that carries the page's peak takes the statement size
+     (.h-statement); a body line sits under the beat's line, never alone */
+  --ar-beat: clamp(24px, 2.2vw, 34px); }
 
 @supports (animation-timeline: view()) {
   html.ar-on:not([data-ar-js]) [data-ar-track=""] { animation: ar-p linear both; animation-timeline: view(); animation-range: contain 0% contain 100%; }
@@ -29,7 +33,7 @@
 .hero-split > .ar-plate { aspect-ratio: auto; min-width: 0; }
 .ar-step { display: grid; gap: var(--s-4); align-content: start; }
 .ar-step :is(h2, h3) { max-width: 18ch; }
-.ar-step h3 { font-size: var(--t-h2); line-height: 1.08; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); }
+.ar-step h3 { font-size: var(--ar-beat); line-height: 1.12; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); }
 .ar-step p { max-width: 44ch; font-size: var(--t-body); }
 /* a step stands alone on its screen: its sentence is set at the lead size, never under the body size */
 .ar-on .ar-step p, .ar-on .ar-zoom__next p, .ar-on .ar-hour__text p, .ar-on .ar-chapter__text p { font-size: var(--t-lead); line-height: 1.5; }
@@ -135,7 +139,7 @@ svg .ar-part { transform-box: fill-box; }
 .ar-sideways__count { display: none; font-variant-numeric: tabular-nums; color: var(--muted); }
 .ar-sideways__row { display: grid; gap: var(--s-8); width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
 .ar-panel { display: grid; gap: var(--s-4); align-content: start; }
-.ar-panel h3 { font-size: var(--t-h3); }
+.ar-panel h3 { font-size: var(--ar-beat); line-height: 1.15; }
 .ar-panel p { max-width: 44ch; }
 .ar-on .ar-sideways { padding-block: 0; height: calc(var(--ar-vh) + var(--ar-len, 0px)); }
 .ar-on .ar-sideways__pin { position: sticky; top: 0; height: var(--ar-vh); display: flex; flex-direction: column; justify-content: safe center; padding-top: var(--ar-top); overflow: clip; box-sizing: border-box; }
@@ -274,6 +278,7 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 .ar-hour > .ar-plate { margin-top: var(--s-3); }
 .ar-hour__text { display: grid; gap: var(--s-4); }
 .ar-hour__text :is(h2, h3) { max-width: 16ch; }
+.ar-hour__text h3 { font-size: var(--ar-beat); line-height: 1.12; }
 .ar-hour__text p { max-width: 42ch; }
 .ar-hour__time { color: var(--accent); font-variant-numeric: tabular-nums; }
 /* the held stage: the section is pinned one screen an hour; the ground of the whole screen is the hour's, the
@@ -309,7 +314,7 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 .ar-hold__head p { max-width: 40ch; }
 .ar-hold__items { display: grid; gap: var(--s-8); }
 .ar-hold__item { display: grid; gap: var(--s-3); align-content: start; }
-.ar-hold__item h3 { font-size: clamp(22px, 1.7vw, 26px); line-height: 1.2; max-width: 22ch; }
+.ar-hold__item h3 { font-size: var(--ar-beat); line-height: 1.15; max-width: 22ch; }
 .ar-hold__item p { max-width: 40ch; }
 .ar-hold__fact { color: var(--muted); font-variant-numeric: tabular-nums; }
 /* in the stack the picture moved into its item stands above the item's words */

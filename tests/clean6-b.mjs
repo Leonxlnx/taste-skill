@@ -5,6 +5,8 @@
 //   item 1  stage-beats: a sticky spine whose waiting steps a page raised to .5 (r23 Nordlicht .62, Feld .78) shows two
 //           beats at one resting step: FAIL; the kit as it ships (the waiting steps at 0, one beat at a time): no FAIL;
 //           a sideways row: the panel at the middle carries the words, the one peeking in shows its picture only.
+//   item 2  the beat's line: a step whose only words are a 16px caption WARNs stage-beats; the kit's h3 (--ar-beat,
+//           about 32px at 1440) does not.
 //   TASTE_SKILL_TMP=<dir> node tests/clean6-b.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -50,6 +52,7 @@ const sideways = head() + `
 fs.writeFileSync(path.join(dir, 'beats-raised.html'), spine('.ar-on .ar-spine .ar-step:not(.is-on){opacity:.5}'));
 fs.writeFileSync(path.join(dir, 'beats-kit.html'), spine());
 fs.writeFileSync(path.join(dir, 'sideways-kit.html'), sideways);
+fs.writeFileSync(path.join(dir, 'beats-small.html'), spine('.ar-on .ar-spine .ar-step p.cap{font-size:16px;margin:0}', [0, 1, 2].map((n) => `<article class="ar-step" data-ar-step="${n}"><p class="cap">${['Flour and eggs at two', 'Rolled thin by four', 'Cut before six'][n]}</p></article>`).join('')));
 
 const server = createStaticServer(dir, { page: path.join(dir, 'beats-kit.html') });
 const port = await listenLocal(server, 5571, 5580);
@@ -89,6 +92,17 @@ try {
     const W = await beats('sideways-kit.html');
     assert(W.X.tracks.length === 1 && W.X.tracks[0].beats === 4 && W.X.tracks[0].two.length === 0, 'the sideways row shows the words of the panel at the middle only: ' + JSON.stringify(W.X.tracks));
     ok(`the kit's sideways row: its 4 panels read, one panel's words at each of ${W.X.tracks[0].steps} resting steps`);
+  }
+  // item 2: a beat's line at a size that reads
+  {
+    const { X, F } = await beats('beats-small.html');
+    const w = F.filter((f) => f.check === 'stage-beats' && f.sev === 'WARN' && /under 22px/.test(f.msg));
+    assert(w.length === 1 && /3 of its 3 beats/.test(w[0].msg) && /"Flour and eggs at two" 16px/.test(w[0].msg), 'a 16px caption alone WARNs: ' + say(F) + JSON.stringify(X.tracks.map((t) => t.sizes)));
+    ok('a 16px caption alone: ' + w[0].msg.slice(0, 120));
+    const K = await beats('beats-kit.html');
+    const px = K.X.tracks[0].sizes.map((s) => s.px);
+    assert(!K.F.some((f) => /under 22px/.test(f.msg)) && px.slice(1).every((p) => p >= 30 && p <= 34), 'the kit\'s step h3 stands at the beat size, about 32px at 1440: ' + JSON.stringify(px));
+    ok(`the kit's beat lines: ${px.join(', ')}px`);
   }
 } catch (e) { failed = e; }
 finally { try { await chrome.close(); } catch {} server.close(); fs.rmSync(dir, { recursive: true, force: true }); }

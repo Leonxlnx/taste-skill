@@ -145,6 +145,12 @@ screen was at; Nordlicht and Feld raised the waiting steps to .62 and .78 and sh
 once). A stage of your own does the same with `.is-on`. The gate's `stage-beats` walks every held
 stage a quarter screen a step and FAILs two beats' words at 30% opacity or more at one resting step.
 
+A beat's words are read across the room: its own line is an `h3` at the kit's beat size
+(`--ar-beat`, 24px at least, about 32px at 1440), and the beat that carries the page's peak takes
+the statement size (`class="h-statement"`). A body line sits under it, never alone (r23: Feld's
+20px captions and Nordlicht's 24px ones beside a picture that filled the stage read as labels to
+both critics). `stage-beats` WARNs a beat whose largest line is under 22px at 1440.
+
 ## Limits
 
 - One built scroll experience per page; every other section is a plain stack. When the picked
@@ -158,7 +164,7 @@ stage a quarter screen a step and FAILs two beats' words at 30% opacity or more 
 - Below 768px and with `prefers-reduced-motion` every architecture is a readable stack in the
   same order: states move into their steps, every part of a drawing is in, the camera is off.
 - Text beside or over the stage is never under the body size; a step's sentence is set at the
-  lead size.
+  lead size, under the step's own line at the beat size (One beat at a time).
 - Photographs or drawings, never both on one page: a drawn stage means drawn pictures in the
   filler sections too.
 
