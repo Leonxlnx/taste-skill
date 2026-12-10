@@ -109,8 +109,8 @@ const dir = fs.mkdtempSync(path.join(tmpBase, 'kit-waivers-'));
     assert.deepEqual(errors, [], 'the study block ran: ' + errors.join(' | '));
     assert(!F.some((f) => f.check === 'scene-flat'), 'the four hours over the held stage picture own the screen: ' + JSON.stringify(F.filter((f) => f.check === 'scene-flat').map((f) => f.msg)));
     const G = await run('small.html');
-    assert(G.some((f) => f.check === 'scene-flat' && f.sev === 'FAIL'), 'the same hours over a small stage picture still FAIL: ' + JSON.stringify(G.map((f) => f.check)));
-    ok('scene-flat: the day-journey stage\'s picture is credited to the four hour sections in its track; a small stage picture still FAILs');
+    assert(G.some((f) => f.check === 'scene-flat' && f.sev === 'WARN'), 'the same hours over a small stage picture still WARN: ' + JSON.stringify(G.map((f) => f.check)));
+    ok('scene-flat: the day-journey stage\'s picture is credited to the four hour sections in its track; a small stage picture still WARNs');
   } catch (e) { failed = e; }
   finally { try { await chrome.close(); } catch {} server.close(); }
   if (failed) { fs.rmSync(dir, { recursive: true, force: true }); console.error('not ok - ' + (failed.stack || failed.message)); process.exit(1); }

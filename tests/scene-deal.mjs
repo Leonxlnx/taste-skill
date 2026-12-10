@@ -30,11 +30,11 @@ const holds = (scenes, big, what) => {
   const f = sd.sceneFacts(scenes, big);
   for (const s of scenes) { assert(ROLES.includes(s.role), what + ': role ' + s.role); assert(HEADS.includes(s.heading), what + ': heading ' + s.heading); assert(s.id, what + ': a scene without id'); }
   // (clean-1 item 2: data-bleed on the hero and one more, so two subject scenes after the hero at least, was three; the
-  // gate's three owning scenes below still hold)
+  // gate's two owning scenes below still hold)
   if (scenes.length >= 5) assert(f.subjects >= 2, what + ': ' + f.subjects + ' bleed, object or screen scenes after the hero (two at least): ' + scenes.map((s) => s.role).join(' '));
   assert(scenes.slice(1).filter((s) => s.role === 'bleed').length <= 1 && scenes.filter((s) => s.bleed).length <= 2, what + ': data-bleed on the hero and one more at most: ' + scenes.map((s) => s.role + (s.bleed ? '+' : '')).join(' '));
   // fix-38 item 8: the gate's scene-flat count, the hero's big piece not counted
-  if (scenes.length >= 5) assert(f.owning >= 3, what + ': ' + f.owning + ' owning scenes after the hero (the gate wants three): ' + scenes.map((s) => s.role).join(' '));
+  if (scenes.length >= 5) assert(f.owning >= 2, what + ': ' + f.owning + ' owning scenes after the hero (the gate warns under two): ' + scenes.map((s) => s.role).join(' '));
   if (scenes.length >= 4) assert(f.loud >= 2, what + ': ' + f.loud + ' display or statement headings after the hero: ' + scenes.map((s) => s.heading).join(' '));
   assert(f.practical <= 2, what + ': ' + f.practical + ' practical scenes');
   assert.equal(f.practicalEarly, 0, what + ': a practical scene before the last three rows');
@@ -75,7 +75,10 @@ try {
       const picture = page === 'software' ? { id: 'screen', family: 'screen' } : s % 3 === 0 ? { id: 'ground window', family: 'ground' } : { id: 'photo', family: 'photo' };
       const big = sd.dealBig({ page, brief: 'a thing', physical: page === 'product', photoPage: picture.family === 'photo', picture, heroRow: '#r0', turnRow: '#r' + (2 + s % 3), afterHero: '#r1' });
       assert(sd.BIG_IDS.includes(big.id) && big.row && big.how, 'a big piece with id, row and how');
-      holds(sd.dealScenes(rows, big, { page, physical: page === 'product', picture, seed: page + n + s, turnRow: '#r' + (2 + s % 3) }), big, page + ' ' + n + ' rows seed ' + s);
+      const dealt = sd.dealScenes(rows, big, { page, physical: page === 'product', picture, seed: page + n + s, turnRow: '#r' + (2 + s % 3) });
+      holds(dealt, big, page + ' ' + n + ' rows seed ' + s);
+      // (r22 Atelier Feld: the row showing the built work was dealt a display line) a display line only on a row of words
+      for (const [i, sc] of dealt.entries()) if (i > 0 && sc.role === 'display') assert(/^(?:editorial-statement|statement|manifesto|quote|testimonial|pull-quote|letter|story|about|closing-action|close|cta)$/.test(rows[i].family) || rows[i].shows === 'nothing', page + ' ' + n + ' rows seed ' + s + ': ' + rows[i].id + ' (' + rows[i].family + ', shows ' + rows[i].shows + ') dealt a display line');
       k++;
     }
     const id = (o) => sd.dealBig({ heroRow: '#hero', turnRow: '#turn', ...o }).id;

@@ -14,10 +14,10 @@
 //           word-budget (WARN): the words in the page outside the nav, the footer and the site header over the
 //           plan's budget by more than 25% (plan.json "words"; without a plan, 40 a screen over the page's sections).
 //           (a product window's words are the product's: counted apart and named in the message)
-//           scene-flat (FAIL): on a page of five sections or more, fewer than three sections after the hero where one thing
-//           owns the screen: a picture, film, canvas, product view or painting ground over 60% of 1440 x 900 at some scroll
-//           position (a stage that grows or pins is measured as it scrolls), or one page-wide line of type (8vw or more,
-//           60% of the width). boxed-flood (WARN): more than half the sections after the hero are two or more panels or
+//           scene-flat (WARN): on a page of five sections or more, fewer than two sections after the hero where one thing
+//           holds the screen: a picture, film, canvas, product view or painting ground over 35% of 1440 x 900 at some scroll
+//           position (a stage that grows or pins is measured as it scrolls), or one display line (5vw or more, half the
+//           width). boxed-flood (WARN): more than half the sections after the hero are two or more panels or
 //           cards (own fill, border or shadow) holding 30% of the section on a ground with no picture.
 //           big-missing (FAIL): plan.json big { id, row, how } and no [data-big="<id>"] covers half the screen at its largest.
 //           slab (WARN, kit-37): a section whose own ground, or one wide panel in it, is white or pale and differs from both
@@ -125,8 +125,10 @@ export function studyLib(grounds, typeIdea = false) {
     },
     // scene-flat and boxed-flood (v2.5.5, scene grammar): per section after the hero, the largest share of the 1440 x 900
     // screen one thing covers at any scroll position (a picture, a canvas, a video, a product view, a ground that paints
-    // its box), and whether a page-wide line of type owns it (one line of 8vw or more, 60% of the screen's width or
-    // more); then whether the section is a run of boxed panels or cards on a flat ground
+    // its box), and whether a display line owns it (one line of 5vw or more over half the screen's width: the plan's
+    // display role, 5 to 7vw); then whether the section is a run of boxed panels or cards on a flat ground. A picture
+    // holds the screen from 35% of it (a picture in the grid at 8 of 12 columns, about 830 x 560 at 1440): the clean
+    // pass (owner on r20: pictures not too large) keeps pictures in the grid, never a poster on every screen
     async scenes() {
       const secs = this.sections();
       const hero = document.querySelector('main .hero, main [class*="hero"]');
@@ -141,18 +143,18 @@ export function studyLib(grounds, typeIdea = false) {
         // section inside the track (fix-39 item 3a, r19 Chasa waived it)
         const trk = s.parentElement && s.parentElement.closest('[data-ar-track]');
         const els = all.filter((e) => s.contains(e) || e.contains(s) || (trk && trk.contains(e) && !secs.some((o) => o !== s && (o.contains(e) || e.contains(o)))));
-        // a page-wide line of type: a heading or display line set at 8vw or more whose one line spans 60% of the screen
+        // a display line: a heading set at 5vw or more whose one line spans half the screen
         let type = 0, typeSel = '';
         for (const t of s.querySelectorAll('h1, h2, h3, p, span, div, figure, strong, em, b, i')) {
           if (!shown(t) || ![...t.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim())) continue;
           const fs = parseFloat(getComputedStyle(t).fontSize) || 0;
-          if (fs < W * 0.08) continue;
+          if (fs < W * 0.05) continue;
           const r = t.getBoundingClientRect(), share = Math.min(r.width, W) / W;
-          if (share >= 0.6 && share > type) { type = share; typeSel = sel(t); }
+          if (share >= 0.5 && share > type) { type = share; typeSel = sel(t); }
         }
         for (const svg of s.querySelectorAll('h1 svg, h2 svg, .tt-wordmark svg, svg.tt-wordmark-svg, [data-wordmark] svg')) {
           if (!shown(svg)) continue; const r = svg.getBoundingClientRect(), share = Math.min(r.width, W) / W;
-          if (share >= 0.6 && r.height >= W * 0.08 && share > type) { type = share; typeSel = sel(svg); }
+          if (share >= 0.5 && r.height >= W * 0.05 && share > type) { type = share; typeSel = sel(svg); }
         }
         // the largest share of the screen one picture covers, over the section's scroll range (a stage that grows
         // as it is scrolled, a pinned one, a picture in flow)
@@ -163,7 +165,7 @@ export function studyLib(grounds, typeIdea = false) {
           // (eight steps at most a section, and none once one thing owns the screen: a pinned WebGL track on a CPU
           // Chrome draws slowly)
           const steps = Math.min(8, Math.max(1, Math.ceil((to - from) / (H * 0.5))));
-          for (let k = 0; k <= steps && best < 0.6; k++) {
+          for (let k = 0; k <= steps && best < 0.35; k++) {
             scrollTo(0, from + (to - from) * k / steps);
             // (a scrubbed stage eases toward the scroll position: a few frames for it to arrive)
             await new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 140));
@@ -185,8 +187,8 @@ export function studyLib(grounds, typeIdea = false) {
           if (boxed && !boxes.some((o) => o.contains(b))) boxes.push(b);
         }
         const boxArea = boxes.reduce((t, b) => { const r = b.getBoundingClientRect(); return t + r.width * r.height; }, 0);
-        const boxedFlat = boxes.length >= 2 && boxArea >= 0.3 * sr.width * sr.height && best < 0.6 && !bgPicture(s);
-        rows.push({ sel: sel(s), scene: s.getAttribute('data-scene') || '', picture: +best.toFixed(2), pictureSel: bestSel, type: +type.toFixed(2), typeSel, boxes: boxes.length, boxed: boxedFlat, dominant: best >= 0.6 || type >= 0.6 });
+        const boxedFlat = boxes.length >= 2 && boxArea >= 0.3 * sr.width * sr.height && best < 0.35 && !bgPicture(s);
+        rows.push({ sel: sel(s), scene: s.getAttribute('data-scene') || '', picture: +best.toFixed(2), pictureSel: bestSel, type: +type.toFixed(2), typeSel, boxes: boxes.length, boxed: boxedFlat, dominant: best >= 0.35 || type >= 0.5 });
       }
       scrollTo(0, 0);
       return { sections: secs.length, rows };
@@ -487,7 +489,7 @@ const planPicture = (pageFile) => {
   for (const dir of [path.dirname(pageFile), path.dirname(path.dirname(pageFile))]) { try { const p = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill', 'plan.json'), 'utf8')); if (p && p.picture) return p.picture; } catch { /* none here */ } }
   return {};
 };
-const SCENES_MIN = 3, BIG_MIN = 0.5;
+const SCENES_MIN = 2, BIG_MIN = 0.5;
 // the plan's big piece (v2.5.5: plan.json big: { id, row, how }); the older big moment ({ kind, row, hold, beat }) is no
 // piece and is skipped, as is a plan without one (an older build)
 export const planBig = (pageFile) => {
@@ -588,7 +590,7 @@ export const studyMod = {
   checks: [
     { id: 'picture-cover', sev: 'FAIL', what: 'a place, product, service or portfolio page under a picture for less than 45% of the first screen at 1440 (FAIL) or 35% of all screens (WARN); the studied pages: 100% and 81%' },
     { id: 'word-budget', sev: 'WARN', what: 'more words outside the nav and footer than the plan\'s budget plus 25% (about 40 a screen)' },
-    { id: 'scene-flat', sev: 'FAIL', what: 'a page of five sections or more where fewer than three sections after the hero have one thing that owns the screen (a picture, film, canvas or product view over 60% of 1440 x 900 at some scroll position, or a page-wide line of type)' },
+    { id: 'scene-flat', sev: 'WARN', what: 'a page of five sections or more where fewer than two sections after the hero have one thing that holds the screen (a picture, film, canvas or product view over 35% of 1440 x 900 at some scroll position, or a display line of 5vw over half the width)' },
     { id: 'boxed-flood', sev: 'WARN', what: 'more than half the sections after the hero are boxed panels or cards on a flat ground' },
     { id: 'slab', sev: 'WARN', what: 'a section whose own ground, or a wide panel in it, is white or pale and differs from both neighbours\' grounds and every ground of the page (a pale panel dropped into a coloured or cream page)' },
     { id: 'ground-flat', sev: 'FAIL', what: 'the plan has a colour idea (plan.json colourIdea) and fewer than two sections after the hero whose ground shows stand on a ground that is not white, cream or pale grey' },
@@ -604,7 +606,7 @@ export const studyMod = {
   fixes: {
     'picture-cover': 'let the plan\'s picture idea fill the hero and come back full bleed once or twice (references/picture-idea.md); a framed photo on a pale ground is not a picture moment. The drawn word of a dealt type idea counts as picture; a first screen that stays type-led without one waives the FAIL with its reason; a page that keeps the page-wide WARN says why in the report',
     'word-budget': 'cut sentences before sections until the page sits near the plan\'s words line; a picture says what a paragraph would. A page that keeps it says why in the report',
-    'scene-flat': 'build the plan\'s scenes: let one thing own the screen in three sections after the hero or more (a full-bleed photograph or film, the product or object large, the app\'s screen at full size, one page-wide line of type), with the words few beside it; boxed panels only where the page is practical (a form, prices, questions, hours)',
+    'scene-flat': 'build the plan\'s scenes: in two sections after the hero let one thing hold the screen (a photograph in the grid at 8 of 12 columns or wider, the product or the app\'s screen large, or the plan\'s display line), with few words beside it; boxed panels only where the page is practical (a form, prices, questions, hours)',
     'boxed-flood': 'keep panels and cards to the practical scenes (a form, prices, questions, hours): build the other sections as scenes, one picture or line of type owning each',
     slab: 'let the section stand on the page\'s ground or a ground of the colour idea (data-ground with a palette token): a practical scene takes it by itself (scene.css); a panel is a small step off its ground (var(--surface), var(--card)), never white on cream, dark or brand colour. A page that keeps it says why in the report',
     'ground-flat': 'give two scenes after the hero or more the colour idea\'s grounds (data-ground="<palette token>" from the plan\'s colour idea line: a brand-colour block, a dark stage, a passing day, one field, ink and paper), with the ink that reads on them',
@@ -620,7 +622,7 @@ export const studyMod = {
   summary: [
     '  study      picture-cover (a place, product, service or portfolio page under a picture for less than 45% of the',
     '             fold: FAIL; 35% of all screens: WARN; a dealt type idea\'s drawn word counts), word-budget (words over the plan\'s budget by more than 25%, WARN),',
-    '             scene-flat (fewer than three sections after the hero where one thing owns the screen: FAIL), boxed-flood (WARN),',
+    '             scene-flat (fewer than two sections after the hero where one thing holds the screen: WARN), boxed-flood (WARN),',
     '             big-missing (the plan\'s big piece missing or under half the screen: FAIL), slab (a pale panel off the page\'s',
     '             grounds: WARN), ground-flat (a colour idea in the plan and fewer than two grounds after the hero not pale: FAIL)',
   ].join('\n'),
@@ -666,15 +668,15 @@ export const studyMod = {
       await ctx.safe('scene settle', async () => { if (ctx.waitReady) await ctx.waitReady(live); await live.eval('(async () => { try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]); } catch {} document.documentElement.style.scrollBehavior = "auto"; await new Promise((r) => setTimeout(r, 1200)); return 1; })()', 30000); });
       await live.eval('(' + studyLib.toString() + ')(' + JSON.stringify(pictureGrounds()) + ', ' + JSON.stringify(planPicture(ctx.pageFile).family === 'type') + ')');
       const tab = live;
-      // scene-flat (v2.5.5): on a page of five sections or more, fewer than three sections after the hero where one thing
-      // owns the screen (60% of 1440 x 900 at some scroll position, or a page-wide line of type) FAILs; boxed-flood WARNs
+      // scene-flat (v2.5.5, a WARN since the r22 clean pass): on a page of five sections or more, fewer than two sections
+      // after the hero where one thing holds the screen (35% of 1440 x 900 at some scroll position, or a display line); boxed-flood WARNs
       // when more than half the sections after the hero are boxed panels or cards on a flat ground
       const S = await ctx.safe('scene-flat', () => tab.eval('window.__st.scenes()', 180000));
       if (S && S.sections >= 5) {
         const dom = S.rows.filter((r) => r.dominant), boxed = S.rows.filter((r) => r.boxed);
         const list = (rows) => rows.slice(0, 6).map((r) => `${r.sel} ${Math.round(Math.max(r.picture, r.type) * 100)}%`).join(', ');
-        if (dom.length < SCENES_MIN) F.push({ check: 'scene-flat', sev: 'FAIL', id: 0, sel: '(the page)', text: '',
-          msg: `${dom.length} of the ${S.rows.length} sections after the hero ${dom.length === 1 ? 'has' : 'have'} one thing that owns the screen (a picture, film, canvas or product view over 60% of 1440 x 900 at some scroll position, or a page-wide line of type)${dom.length ? ': ' + list(dom) : ''}; ${SCENES_MIN} at least on a page of five sections or more. The largest in the others: ${list(S.rows.filter((r) => !r.dominant))}`,
+        if (dom.length < SCENES_MIN) F.push({ check: 'scene-flat', sev: 'WARN', id: 0, sel: '(the page)', text: '',
+          msg: `${dom.length} of the ${S.rows.length} sections after the hero ${dom.length === 1 ? 'has' : 'have'} one thing that holds the screen (a picture, film, canvas or product view over 35% of 1440 x 900 at some scroll position, or a display line of 5vw over half the width)${dom.length ? ': ' + list(dom) : ''}; ${SCENES_MIN} at least on a page of five sections or more. The largest in the others: ${list(S.rows.filter((r) => !r.dominant))}`,
           fix: studyMod.fixes['scene-flat'] });
         if (boxed.length * 2 > S.rows.length) F.push({ check: 'boxed-flood', sev: 'WARN', id: 0, sel: boxed.map((r) => r.sel).slice(0, 4).join(', '), text: '',
           msg: `${boxed.length} of the ${S.rows.length} sections after the hero are panels or cards on a flat ground (${boxed.slice(0, 5).map((r) => `${r.sel}: ${r.boxes} boxes`).join(', ')}); boxes belong to the practical scenes (a form, prices, questions, hours)`,

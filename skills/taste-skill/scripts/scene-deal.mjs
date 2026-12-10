@@ -146,6 +146,8 @@ const PRACTICAL = /^(?:pricing|plans?|faq|questions|booking|form|contact|closing
 const PRACTICAL_RANK = (r, i, n) => (/(?:form|booking|contact)/.test(r.family) || r.form ? 4 : /pricing|plans?/.test(r.family) ? 3 : /hours|event-list|timetable|visit/.test(r.family) ? 2 : 1) + (i === n - 1 ? 0.5 : 0);
 const WORDY = /^(?:editorial-statement|statement|manifesto|quote|testimonial|pull-quote|letter|story|about|closing-action|close|cta)$/;
 const nothing = (s) => !s || /^nothing\.?$/i.test(String(s).trim());
+// sections after the hero where one thing owns the screen (the gate's scene-flat count; a WARN under it)
+export const OWNING_MIN = 2;
 
 function rng(seed) {
   let h = 2166136261;
@@ -215,39 +217,42 @@ export function dealScenes(rows = [], big = {}, o = {}) {
   }
   // the rest: a display line where the row is words, a split where it shows something, a quiet spread between big ones
   const placeish = ['place', 'service', 'gaming'].includes(page);
+  // (r22 Atelier Feld: the row that showed "the three buildings inside" was dealt a display line and the built work never
+  // appeared: a row that shows something, its work, rooms, dishes or product, is never a display line; display is for a
+  // row of words)
+  const wordyAt = (i) => WORDY.test(rows[i]?.family || '') || (known && nothing(rows[i]?.shows));
   for (const i of free()) {
     const r = rows[i], around = [role[i - 1], role[i + 1]];
-    const wordy = WORDY.test(r.family || '') || (known && nothing(r.shows));
-    const pref = wordy ? (placeish ? ['display', 'quiet', 'split'] : ['quiet', 'split', 'display']) : SUBJECT.has(role[i - 1]) ? ['quiet', 'split', 'display'] : ['split', 'quiet', 'display'];
+    const wordy = wordyAt(i);
+    const pref = wordy ? (placeish ? ['display', 'quiet', 'split'] : ['quiet', 'split', 'display']) : SUBJECT.has(role[i - 1]) ? ['quiet', 'split', 'object'] : ['split', 'quiet', 'object'];
     role[i] = pref.find((x) => !around.includes(x)) || pref[0];
   }
   // the measured pages (16 studied): one or two quiet scenes on every page, a display line one to three times on a
   // place, a studio or a game and optional elsewhere (the object or the screen carries the scale there)
   const count = (x) => role.filter((y, i) => i > 0 && y === x).length;
-  const open = (i, x) => i > 0 && !locked[i] && role[i - 1] !== x && role[i + 1] !== x;
+  const open = (i, x) => i > 0 && !locked[i] && role[i - 1] !== x && role[i + 1] !== x && (x !== 'display' || wordyAt(i));
   const swap = (from, to, back) => { const order = rows.map((r, i) => i).filter((i) => role[i] === from && open(i, to)); const i = back ? order.pop() : order.shift(); if (i === undefined) return false; role[i] = to; return true; };
   for (let g = 0; g < 8 && count('quiet') > 2; g++) if (!swap('quiet', 'split') && !(placeish && count('display') < 3 && swap('quiet', 'display')) && !subjectRoles.some((x) => swap('quiet', x))) break;
   for (let g = 0; g < 8 && count('display') > (placeish ? 3 : 1); g++) if (!swap('display', 'split') && !(count('quiet') < 2 && swap('display', 'quiet')) && !subjectRoles.some((x) => swap('display', x))) break;
   if (!count('quiet')) swap('split', 'quiet', true) || swap('display', 'quiet', true);
   if (placeish && n >= 6 && !count('display')) (count('quiet') > 1 && swap('quiet', 'display', true)) || swap('split', 'display', true);
-  // the gate's count (fix-38 item 8; r18 builders: the deal gave two owning scenes after the hero, the gate's scene-flat
-  // wants three): on a page of five sections or more, three sections after the hero where one thing owns the screen (a
+  // the gate's count (fix-38 item 8, two since the r22 clean pass: the gate's scene-flat WARNs under two): on a page of five sections or more, three sections after the hero where one thing owns the screen (a
   // bleed, an object, a screen or a page-wide display line); the big piece in the hero does not count there. A split or
   // a spare quiet scene (on a page of five, the only one: the gate wins) takes the owning role its neighbours leave
   const owning = () => role.filter((x, i) => i > 0 && (SUBJECT.has(x) || x === 'display')).length;
-  if (n >= 5) for (let g = 0; g < 6 && owning() < 3; g++) {
+  if (n >= 5) for (let g = 0; g < 6 && owning() < OWNING_MIN; g++) {
     const quietN = role.filter((x, i) => i > 0 && x === 'quiet').length;
     const cand = rows.map((r, i) => i).filter((i) => i > 0 && !locked[i] && (role[i] === 'split' || (role[i] === 'quiet' && (quietN > 1 || n === 5))))
       .sort((a, b) => (role[a] === 'split' ? 0 : 1) - (role[b] === 'split' ? 0 : 1) || want(b) - want(a));
     let done = false;
-    for (const i of cand) { const to = [...subjectRoles, 'display'].find((x) => x !== role[i - 1] && x !== role[i + 1]); if (to) { role[i] = to; done = true; break; } }
+    for (const i of cand) { const to = [...subjectRoles, ...(wordyAt(i) ? ['display'] : [])].find((x) => x !== role[i - 1] && x !== role[i + 1]); if (to) { role[i] = to; done = true; break; } }
     if (!done) break;
   }
   // neighbours never share a role
   for (let i = 1; i < n; i++) if (role[i] === role[i - 1]) {
     const j = locked[i] && !locked[i - 1] ? i - 1 : i;
     const around = [role[j - 1], role[j + 1]];
-    const pool = (SUBJECT.has(role[j]) ? [...subjectRoles, 'split'] : ['split', 'quiet', 'display', ...subjectRoles]).filter((x) => !around.includes(x));
+    const pool = (SUBJECT.has(role[j]) ? [...subjectRoles, 'split'] : ['split', 'quiet', 'display', ...subjectRoles]).filter((x) => !around.includes(x) && (x !== 'display' || wordyAt(j)));
     if (pool.length) role[j] = pool[0];
   }
   // data-bleed (clean-1 item 2; owner on r20: pictures too large): the hero and at most one other section show a picture
@@ -256,12 +261,13 @@ export function dealScenes(rows = [], big = {}, o = {}) {
   const bleedAt = role.map((x, i) => (i > 0 && x === 'bleed' ? i : -1)).filter((i) => i > 0);
   const bleedKeep = bleedAt.includes(bigAt) ? bigAt : bleedAt[0] ?? -1;
   for (const i of bleedAt) if (i !== bleedKeep) role[i] = ['object', 'split', 'quiet'].find((x) => x !== role[i - 1] && x !== role[i + 1]) || 'object';
-  // (the gate's three owning scenes still hold: a split or a spare quiet scene takes an object or a display line)
-  if (n >= 5) for (let g = 0; g < 6 && owning() < 3; g++) {
+  // (the gate's two owning scenes still hold: a split or a spare quiet scene takes an object or a display line)
+  if (n >= 5) for (let g = 0; g < 6 && owning() < OWNING_MIN; g++) {
     const quietN = role.filter((x, i) => i > 0 && x === 'quiet').length;
-    const i = rows.map((r, j) => j).find((j) => j > 0 && !locked[j] && (role[j] === 'split' || (role[j] === 'quiet' && quietN > 1)) && ['object', 'display'].some((x) => x !== role[j - 1] && x !== role[j + 1]));
+    const roles = (j) => ['object', ...(wordyAt(j) ? ['display'] : [])].filter((x) => x !== role[j - 1] && x !== role[j + 1]);
+    const i = rows.map((r, j) => j).find((j) => j > 0 && !locked[j] && (role[j] === 'split' || (role[j] === 'quiet' && quietN > 1)) && roles(j).length);
     if (i === undefined) break;
-    role[i] = ['object', 'display'].find((x) => x !== role[i - 1] && x !== role[i + 1]);
+    role[i] = roles(i)[0];
   }
   // headings: display where the line is the visual; statements where a chapter turns (three to six a page: the big
   // piece, the splits, every other subject scene); on the other scenes, about half, the heading is caption size (quiet)
