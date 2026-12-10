@@ -9,6 +9,11 @@
 //           and a loud page; in the browser a scene on data-ground="--p-accent" fills its primary with the ink and the
 //           ground for its label (4.5:1, no tint of the ground's hue), and the study run FAILs accent-wide on a page of
 //           two orange sections and passes a page with one moss block
+//   item 2  no neon accent, and the palette sits with the pictures: the 30 calm plans take no neon accent (a mint, lime or
+//           cyan past chroma .17 at lightness .6 or .12 at .8, a magenta past .17), and a page whose light is warm (its
+//           grade warm, or a brief naming warm light) takes a warm or neutral accent; r24 Nordlicht's white-mint-tiles
+//           (#00db62) is neon, its own inputs over 12 seeds deal neither a neon nor a cool accent; 30 product and place
+//           plans the same (the commit shows them before and after); swap-palette passes the neon palettes by
 //   TASTE_SKILL_TMP=<dir> node tests/clean8-a.mjs [--only 1,2,3,4,5]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -218,6 +223,57 @@ try {
     assert.ok(F1.length >= 2 && F1.every((f) => f.sev === 'FAIL'), 'two orange sections: ' + JSON.stringify(F1.map((f) => f.msg)));
     assert.deepEqual(F2, [], 'one moss block: ' + JSON.stringify(F2.map((f) => f.msg)));
     ok('item 1: the study run FAILs accent-wide on two orange sections (' + F1.map((f) => f.msg.slice(0, 90)).join('; ') + ') and passes one moss block');
+  }
+
+  // ---------------------------------------------------------------- item 2: no neon accent, the palette sits with the pictures
+  if (want(2)) {
+    const WARM_FIT = ['restaurant', 'bakery', 'cafe', 'guesthouse', 'hotel', 'wellness'];
+    const warmPage = (brief, trade, p) => p.grade?.id === 'warm' || cc.WARM_LIGHT.test(brief) || WARM_FIT.includes(trade) || /stoneware|hand-thrown|handmade/i.test(brief);
+    const check = (who, brief, trade, p) => {
+      const acc = p.colour?.hex?.['--p-accent'];
+      assert.ok(acc, who + ': the accent');
+      assert.ok(!cc.neonAccent(acc), who + ': a neon accent ' + acc + ' (' + p.palette + ')');
+      const warm = warmPage(brief, trade, p);
+      if (warm) assert.notEqual(cc.accentTemp(acc), 'cool', who + ': a cool accent ' + acc + ' (' + p.palette + ') on a page in warm light');
+      return { warm, acc, palette: p.palette, temp: cc.accentTemp(acc) };
+    };
+    const seen = [];
+    for (const { k, i, p } of calmPlans()) seen.push(check(k + ' ' + i, CALM[k][0], CALM[k][2], p));
+    ok('item 2: 30 calm plans, no neon accent; ' + seen.filter((x) => x.warm).length + ' in warm light take ' + [...new Set(seen.filter((x) => x.warm).map((x) => x.temp))].join(' or ') + ' accents (' + [...new Set(seen.filter((x) => x.warm).map((x) => x.palette))].join(', ') + ')');
+    assert.ok(cc.neonAccent('#00db62') && cc.accentTemp('#00db62') === 'cool', 'white-mint-tiles\' #00db62 is a neon, cool accent');
+    for (const [hex, neon] of [['#6ef8c4', true], ['#dafa9c', true], ['#d10a6d', true], ['#068645', false], ['#ff6742', false], ['#4f6238', false], ['#0a3bd1', false]]) assert.equal(cc.neonAccent(hex), neon, hex);
+    // the r24 Nordlicht inputs (a warm dimmable LED, a lamp lit in amber) over 12 seeds, and 30 product and place plans
+    const nord = 'Website for Nordlicht, a small Hamburg company that makes one product: a reading lamp machined from a single block of aluminium, with a warm dimmable LED that lasts 50,000 hours. 290 euros, in three finishes (raw, black, brass); ships within three days across the EU, five-year warranty. Readers should see the lamp, understand its light, and order one.';
+    const nl = [];
+    for (let i = 0; i < 12; i++) { const { p } = plan('nord-' + i, ['--brief', nord, '--page', 'product', '--trade', 'reading lamp', '--has', 'form', '--carry', 'words,figures', '--action', 'order', '--seed', 'c8a-nord-' + i], { verbose: false }); const c = check('nordlicht ' + i, nord, 'reading lamp', p); assert.ok(c.warm, 'the lamp\'s warm LED is warm light'); nl.push(c.palette + ' ' + c.acc); }
+    ok('item 2: the r24 Nordlicht inputs over 12 seeds: ' + [...new Set(nl)].join(', ') + ' (r24 dealt white-mint-tiles #00db62)');
+    const PP = [
+      ['Website for Halde, a small stoneware studio in Basel: hand-thrown bowls, plates and cups in four glazes, sold from the studio and online.', 'product', 'studio', 'photo,pictures:6', 'order'],
+      ['Website for Velo Nord, a small Copenhagen maker of steel city bikes: one frame in three sizes, built to order, 1,200 euros.', 'product', 'bike', 'photo,pictures:6', 'order'],
+      ['Website for Feuerstelle, a Swiss maker of a cast-iron wood-burning stove for small flats: warm in ten minutes, 1,900 francs.', 'product', 'consumer-product', 'object', 'order'],
+      ['Website for Kornhaus, a sourdough bakery in Bern: three breads a day from a wood-fired oven, open from seven.', 'place', 'bakery', 'photo,pictures:6', 'visit'],
+      ['Website for Badehaus Ost, a small bath house in Rostock with a sauna, a cold pool and a tea room, open daily from ten.', 'place', 'wellness', 'photo,pictures:6', 'booking'],
+      ['Website for Saal 4, a 300-seat concert hall in a former tram depot in Basel. Jazz and chamber music five nights a week, tickets from 18 francs.', 'place', '', 'photo,pictures:6', 'booking'],
+    ];
+    const pp = { neon: 0, warm: 0, cool: 0 };
+    for (let i = 0; i < 30; i++) {
+      const [brief, page, trade, has, action] = PP[i % PP.length];
+      const { p } = plan('pp-' + i, ['--brief', brief, '--page', page, ...(trade ? ['--trade', trade] : []), '--has', has, '--action', action, '--seed', 'c8a-pp-' + i], { verbose: false });
+      const c = check('product/place ' + i, brief, trade, p);
+      if (c.warm) pp.warm++;
+    }
+    ok('item 2: 30 product and place plans, no neon accent, ' + pp.warm + ' in warm light with a warm or neutral accent');
+    // swap-palette on a calm plan passes the neon palettes by
+    const sw = plan('swap', ['--brief', nord, '--page', 'product', '--trade', 'reading lamp', '--has', 'form', '--action', 'order', '--seed', 'c8a-swap'], { verbose: false });
+    const dir = path.join(work, 'swap'), took = [];
+    for (let n = 0; n < 6; n++) {
+      let r; try { r = execFileSync(process.execPath, [path.join(skill, 'scripts', 'start.mjs'), 'swap-palette', '--history', '.taste-skill/history.json'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); } catch { break; }
+      const q = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill', 'plan.json'), 'utf8'));
+      assert.ok(!cc.neonAccent(q.colour.hex['--p-accent']), 'swap-palette took ' + q.palette + ' ' + q.colour.hex['--p-accent']);
+      took.push(q.palette);
+    }
+    assert.ok(took.length >= 2, 'swap-palette swapped ' + took.length + ' times');
+    ok('item 2: swap-palette on a calm plan (' + sw.p.palette + ' first, then ' + took.join(', ') + ') passes the neon palettes by');
   }
 } catch (e) { failed = e; }
 finally {

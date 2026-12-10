@@ -152,7 +152,7 @@ Read a reference when the step needs it, not before. The scripts' sources are no
 
 ## Never
 
-- Purple or violet the page invents, a beige ground under a mustard accent, glowing orbs, shockwave rings, decorative particles, long thin decorative lines.
+- Purple or violet the page invents, a beige ground under a mustard accent, a neon accent (a glowing mint, lime or magenta) or a cool one beside warm photographs on a calm page, the brand colour under more than one section of it, glowing orbs, shockwave rings, decorative particles, long thin decorative lines.
 - 01/02/03 counters, a row of big numbers as filler, check-icon lists, em dashes or stock lines in copy (`copy-tells.md`).
 - Rotating words, background loops, a bounce, scroll-jacking (a pin is not), content hidden until a script runs.
 - A stand-in photograph of the wrong subject, stock passed off as the client's own, a fake success message.

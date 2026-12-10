@@ -91,7 +91,7 @@ import { readStory } from './story-check.mjs';
 import { writeJson } from './lib/files.mjs';   // every write here: never through a link (lib/files.mjs)
 import { runNode } from './lib/proc.mjs';
 import { bandOf, bandWords } from './lib/photo-band.mjs';
-import { calmTemper, mutedBlock, coloured as colouredGround } from './lib/calm-colour.mjs';
+import { calmTemper, mutedBlock, coloured as colouredGround, neonAccent, accentFits, WARM_LIGHT } from './lib/calm-colour.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const lib = f => JSON.parse(fs.readFileSync(path.join(here, '..', 'library', f), 'utf8'));
@@ -184,6 +184,13 @@ const TRADE_FIT = { cafe: 'food', bakery: 'food', restaurant: 'food', hotel: 'pl
   studio: 'creative', workshop: 'handmade', wedding: 'culture', retail: 'retail', law: 'professional', agency: 'creative', saas: 'software',
   devtool: 'software', ai: 'software', fintech: 'finance', game: 'games', hardware: 'tech', 'consumer-product': 'retail' };
 const HANDMADE_WORDS = /hand-?made|hand ?thrown|thrown on the wheel|\bwheel-thrown|stoneware|earthenware|porcelain|ceramic|potter|\bkiln|glaze|weav(?:e|er|ing)|woodwork|joiner|furniture maker|leather ?work|blacksmith|letterpress|bookbind|hand-?knit|quilt|hand-?dyed|hand-?poured/i;
+// the page's light (clean-8a item 2): the one grade its photographs take and the warmth its accent sits with. Mono for
+// black and white or an archive; warm for food, handmade goods, places and care, or a brief that names warm light (a
+// warm LED, lamplight, candles, a fire, a sauna: lib/calm-colour.mjs WARM_LIGHT; r24 Nordlicht's lamp lit in amber);
+// cool for software, tech and finance; else neutral (the subject sets it, never the accent: clean-6a item 2)
+const gradeIdOf = (brief, fit, pg) => /\b(?:black and white|black-and-white|monochrome|b&w|archive|archival|documentary)\b/i.test(String(brief || '')) ? 'mono'
+  : ['food', 'handmade', 'places', 'care'].includes(fit) || WARM_LIGHT.test(String(brief || '')) ? 'warm'
+  : ['software', 'tech', 'finance'].includes(fit) || TECH.has(pg) ? 'cool' : 'neutral';
 export const tradeFit = (t, brief) => (!t || ['studio', 'workshop', 'consumer-product', 'retail'].includes(t)) && HANDMADE_WORDS.test(String(brief || '')) ? 'handmade' : TRADE_FIT[t] || '';
 const tradeArg = opt('trade');
 let trade = '';
@@ -1029,6 +1036,14 @@ function dealFrame(h, artPalette = false, heroFace = null) {
     // never beige; no loud accent for a calm trade on a quiet page (fix-32a; each only while palettes are left)
     { const nb = pals.filter(p => !beigePalette(p)); if (nb.length) pals = nb; }
     if (!expressive && calmTrade()) { const nl = pals.filter(p => !loudAccent(p.accent)); if (nl.length) pals = nl; }
+    // no neon accent on a calm page, and the accent sits with the page's light: warm photographs or renders take a warm
+    // or neutral accent (clean-8a item 2, lib/calm-colour.mjs; r24 Nordlicht: white-mint-tiles' #00db62 on every button
+    // and a card beside a lamp lit in amber, "cheap and app-like"); each only while palettes are left
+    if (calmTemper(temper)) {
+      const nn = pals.filter(p => !neonAccent(p.accent)); if (nn.length) pals = nn;
+      const warmth = gradeIdOf(opt('brief'), tradeFit(trade, opt('brief')), page);
+      const wa = pals.filter(p => accentFits(p.accent, warmth)); if (wa.length) pals = wa;
+    }
     // the palettes made for the trade first, away from this folder's last ones and (with TASTE_SKILL_RECENT) the trade's
     // last six in the shared file; topped up from the rest of the kind only when fewer than three are made for it
     // (the earth palettes stay for food and handmade goods on any kind: a ceramics studio is a product page)
@@ -1996,9 +2011,8 @@ if (cmd === 'deal') {
     const fit = tradeFit(trade, briefWords);
     // (the subject sets it, never the accent: photographs keep their own colour and the brand colour goes to type,
     // buttons and one ground; clean-6a item 2, r23 Feld: a cobalt accent graded timber and brick cool, then a duotone)
-    const id = /\b(?:black and white|black-and-white|monochrome|b&w|archive|archival|documentary)\b/i.test(briefWords) ? 'mono'
-      : ['food', 'handmade', 'places', 'care'].includes(fit) ? 'warm'
-      : ['software', 'tech', 'finance'].includes(fit) || TECH.has(page) ? 'cool' : 'neutral';
+    // (one rule with the palette deal, gradeIdOf: a brief that names warm light grades warm too; clean-8a item 2)
+    const id = gradeIdOf(briefWords, fit, page);
     // one light with the grade (clean-6a item 1; r23 Osteria: a nest cut out on studio white beside dim evening rooms):
     // low light for a place that lives in the evening, daylight otherwise (lib/photo-band.mjs); the photos line names it
     return { id, ...G[id], light: bandOf({ page, brief: briefWords, trade, grade: id }).light };
@@ -2485,8 +2499,10 @@ if (cmd === 'deal') {
   // the next ones: same darkness, the kind's grounds (a place: light and quiet), never beige, violet or a poster
   // palette on a quiet page, fitting the trade's family and the colour idea; made for the trade first
   const ok = p => p.id !== plan.palette && !swaps.some(s => s.from === p.id) && color.isDark(p.bg) === darkFrom && violetFree(p) && !beigePalette(p)
-    && (plan.temper !== 'quiet' || paletteOk(p)) && (plan.kind !== 'place' || placeGround(p)) && (!fam || (p.fits || []).includes(fam))
-    && (!blockIdea || sd.blockSuits(fam, plan.colour.id === 'one-field' ? p.bg : p.accent));
+    && (plan.temper !== 'quiet' || paletteOk(p)) && (plan.temper === 'loud' || !neonAccent(p.accent)) && (plan.kind !== 'place' || placeGround(p)) && (!fam || (p.fits || []).includes(fam))
+    && (!blockIdea || sd.blockSuits(fam, plan.colour.id === 'one-field' ? p.bg : p.accent))
+    // (calm colour blocks keep a muted brand colour: clean-8a item 1)
+    && (plan.colour?.id !== 'colour-blocks' || plan.temper === 'loud' || mutedBlock(p.accent));
   const next = all.filter(ok).sort((a, b) => ((b.trades || []).includes(plan.trade) - (a.trades || []).includes(plan.trade)));
   const to = want ? all.find(p => p.id === want) : next[0];
   if (!to) { console.error(want ? `start: no palette "${want}" in library/palettes.json` : 'start: no other palette fits this kind, trade and colour idea; name one: swap-palette <id>'); process.exit(2); }
