@@ -649,12 +649,12 @@ export function fortyFindings(X) {
 // words, or a sideways row's panels. It returns, per track: the resting steps where two beats' words show at 30%
 // opacity or more on the screen (under the nav, inside every box that clips them), each beat's largest line, the held
 // picture's box at each step (the largest picture of a sticky or fixed holder stuck at its place, as its clipping boxes
-// show it) and whether it reaches a side of the screen at every step. An opening move ([data-opening], until its
-// data-op-done) is left alone: its words and pictures cross by design.
+// show it) and whether it reaches a side of the screen at every step. An opening move ([data-opening] and the section it lays
+// on, [data-op-next]) is left alone: its words and pictures cross by design and rest stacked once it is done.
 export async function stageBeatsWalk() {
   const H = innerHeight, W = innerWidth;
   const NAV = 'body > header, header.nav, [role="banner"], body > nav, .nav';
-  const SKIP = '[aria-hidden="true"], [data-ui], svg, .sr-only, .visually-hidden, script, style, noscript, template, [data-opening]:not([data-op-done])';
+  const SKIP = '[aria-hidden="true"], [data-ui], svg, .sr-only, .visually-hidden, script, style, noscript, template, [data-opening], [data-op-next]';
   const sel = (el) => (el.id ? '#' + el.id : el.localName + [...el.classList].filter((c) => !/^(is|was)-/.test(c)).slice(0, 2).map((c) => '.' + c).join(''));
   const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   const settle = async () => {
@@ -709,11 +709,11 @@ export async function stageBeatsWalk() {
     let best = null;
     for (const h of track.querySelectorAll('*')) {
       const c = getComputedStyle(h); if (c.position !== 'sticky' && c.position !== 'fixed') continue;
-      if (h.matches(NAV) || h.closest(NAV) || h.closest('[data-opening]:not([data-op-done])')) continue;
+      if (h.matches(NAV) || h.closest(NAV) || h.closest('[data-opening], [data-op-next]')) continue;
       const hr = h.getBoundingClientRect(); if (hr.height < H * 0.35) continue;
       if (c.position === 'sticky' && Math.abs(hr.top - (parseFloat(c.top) || 0)) > 2) continue;   // held: stuck at its place
       for (const p of h.querySelectorAll(PIC)) {
-        if (p.closest('[data-opening]:not([data-op-done])') || opacity(p) < 0.3) continue;
+        if (p.closest('[data-opening], [data-op-next]') || opacity(p) < 0.3) continue;
         const b = clipped(p, p.getBoundingClientRect()); const a = b.width * Math.max(0, Math.min(b.bottom, H) - Math.max(b.top, 0));
         if (a < W * H * 0.06) continue;
         if (!best || a > best.a) best = { a, sel: sel(h) + ' ' + sel(p), x: Math.round(b.left), r: Math.round(b.right), w: Math.round(b.width), h: Math.round(b.height) };
@@ -722,12 +722,12 @@ export async function stageBeatsWalk() {
     return best;
   };
   const out = [];
-  const tracks = [...document.querySelectorAll('[data-ar-track]')].filter((t) => !t.parentElement.closest('[data-ar-track]') && !t.matches('.ar-zoom, [data-ar-two], [data-ar-track="line"], [data-opening]:not([data-op-done])'));
+  const tracks = [...document.querySelectorAll('[data-ar-track]')].filter((t) => !t.parentElement.closest('[data-ar-track]') && !t.matches('.ar-zoom, [data-ar-two], [data-ar-track="line"], [data-opening], [data-op-next]'));
   for (const t of tracks) {
     const sideways = t.getAttribute('data-ar-track') === 'sideways';
     const row = sideways ? (t.querySelector('.ar-sideways__row') || [...t.querySelectorAll('*')].find((e) => /auto|scroll/.test(getComputedStyle(e).overflowX) && e.children.length > 1)) : null;
     const beats = (sideways ? (row ? [...row.children] : []) : [...t.querySelectorAll('[data-ar-step]')].filter((s) => !s.parentElement.closest('[data-ar-step]')))
-      .filter((b) => !b.closest('[data-opening]:not([data-op-done])') && largest(b).px > 0);
+      .filter((b) => !b.closest('[data-opening], [data-op-next]') && largest(b).px > 0);
     const r0 = t.getBoundingClientRect(), y0 = Math.max(0, Math.round(r0.top + scrollY)), y1 = Math.round(r0.bottom + scrollY - H);
     if (y1 - y0 < H * 0.5) continue;   // shorter than a screen and a half: nothing is held
     // (the half panel and the backdrop hold a picture to the screen's edge by design: their edge is not read)
@@ -784,13 +784,13 @@ export function stageBeatFindings(X) {
 // photographs or films on the screen (120 x 80 or more as their clipping boxes show them, at 30% opacity or more) that
 // overlap, or that touch with no air between them from two sections; a collage (.ly-collage, [data-overlap],
 // [data-collage], the collage and triptych heroes), a held stage's own pictures (one [data-ar-track]) and an opening move
-// until data-op-done are left alone; (b) a fixed or sticky part of the hero (a strip of thumbnails, a caption bar, a
+// (the hero's [data-opening] and its [data-op-next]) are left alone; (b) a fixed or sticky part of the hero (a strip of thumbnails, a caption bar, a
 // booking bar) still on the screen once the hero has left it (the bar dealt to ride under the nav, .book-ride, aside).
 export async function pictureOverlapWalk() {
   const H = innerHeight, W = innerWidth;
   const NAV = 'body > header, header.nav, [role="banner"], body > nav, .nav';
   const COLLAGE = '.ly-collage, [data-overlap], [data-collage], .hero--collage, .hero--triptych';
-  const OPENING = '[data-opening]:not([data-op-done])';
+  const OPENING = '[data-opening], [data-op-next]';
   const sel = (el) => (el.id ? '#' + el.id : el.localName + [...el.classList].filter((c) => !/^(is|was)-/.test(c)).slice(0, 2).map((c) => '.' + c).join(''));
   const where = (el) => { const s = el.closest('main > *, footer, body > section'); const own = el.closest('figure, picture') || el; return (s && s !== own ? sel(s) + ' ' : '') + sel(own); };
   const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));

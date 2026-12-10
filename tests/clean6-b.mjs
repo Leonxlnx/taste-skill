@@ -22,6 +22,8 @@
 //           consistency.mjs, subject-repeat in layout-check.js) and a dealt display hero that is the name keeps
 //           copy-headline quiet (lib/display-name.mjs), their twins as photographs and a large hero still told; the dealt
 //           opening is built (lib/opening-drift.mjs); the held stage's row takes no data-bleed (scene-deal.mjs).
+//   item 7  an opening move (motion-1's demos) is left alone by stage-beats and picture-overlap: its pictures cross by
+//           design and rest stacked once it is done, the hero's [data-opening] and its [data-op-next] alike.
 //   TASTE_SKILL_TMP=<dir> node tests/clean6-b.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -272,6 +274,31 @@ try {
     const lm = await lay('renders-made'), lp = await lay('renders-photo');
     assert(!/subject-repeat/.test(lm) && /subject-repeat/.test(lp), 'subject-repeat leaves renders out and still reads photographs: ' + lm.slice(0, 300) + ' | ' + lp.slice(0, 300));
     ok('subject-repeat: three renders of one lamp told nothing, the same as photographs told');
+  }
+  // item 7: the opening moves' demos, played and done, tell neither walk anything
+  {
+    const kit = createStaticServer(path.join(SKILL, 'assets'), { page: path.join(SKILL, 'assets', 'openings', 'demo', 'shrink-into-intro.html') });
+    const kport = await listenLocal(kit, 5592, 5599);
+    try {
+      for (const id of ['shrink-into-intro', 'camera-push', 'object-assembles']) {
+        const { targetId } = await chrome.call('Target.createTarget', { url: 'about:blank' });
+        const { sessionId } = await chrome.call('Target.attachToTarget', { targetId, flatten: true });
+        const S = (m, p, t = 180000) => chrome.call(m, p, sessionId, t);
+        try {
+          await S('Page.enable'); await S('Runtime.enable');
+          await S('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+          await S('Emulation.setUserAgentOverride', { userAgent: ua });
+          await S('Page.navigate', { url: `http://127.0.0.1:${kport}/openings/demo/${id}.html` });
+          const ev = async (expression) => { const r = await S('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
+          for (let i = 0; i < 100 && (await ev('document.readyState')) !== 'complete'; i++) await new Promise((x) => setTimeout(x, 100));
+          await ev('new Promise((r) => setTimeout(r, 600))');
+          const O = pictureOverlapFindings(await ev('(' + pictureOverlapWalk.toString() + ')()'));
+          const B = stageBeatFindings(await ev('(' + stageBeatsWalk.toString() + ')()'));
+          assert.deepEqual([...O, ...B].map((f) => f.msg), [], `the ${id} demo: its opening's pictures and words are left alone`);
+        } finally { await chrome.call('Target.closeTarget', { targetId }); }
+      }
+      ok('the opening demos (shrink-into-intro, camera-push, object-assembles): picture-overlap and stage-beats tell nothing');
+    } finally { kit.close(); }
   }
   // item 4: the strip of the whole page, by the wheel (inspect.mjs runs its own Chrome)
   {
