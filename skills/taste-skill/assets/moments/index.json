@@ -1,8 +1,8 @@
 {
  "version": 3,
- "generated": "2026-12-10T07:10:57.075Z",
+ "generated": "2026-12-10T07:10:57.710Z",
  "count": 18,
- "dealt": 6,
+ "dealt": 5,
  "kinds": {
   "transition": 4,
   "text": 4,
@@ -750,7 +750,7 @@
    "phone": "The plain photograph, no canvas, no WebGL context.",
    "pointerOnly": true,
    "maxPerPage": 1,
-   "weight": 1,
+   "weight": 0,
    "needs": {
     "photo": true,
     "picture": "The game or creative tool's own picture is the product."
@@ -799,11 +799,8 @@
     }
    },
    "counts": false,
-   "pages": [
-    "tech",
-    "gaming",
-    "software"
-   ]
+   "retired": "Not dealt (motion-1, 10 Dec): no calm admired site ripples its pictures (0 of 14); card pictures zoom 1.02 to 1.06 on hover instead (.m-zoom). The folder stays for reference.",
+   "pages": []
   },
   {
    "tempers": [
@@ -1067,7 +1064,7 @@
    "reduced": "The photograph stands.",
    "phone": "The film look runs on a phone too (one picture, a filter and a transform, once); the print look shows the photograph.",
    "maxPerPage": 1,
-   "weight": 1,
+   "weight": 0,
    "needs": {
     "photo": true,
     "picture": "one photograph with a clear subject, half the container wide or more: the section's subject, not a thumbnail"
@@ -1091,13 +1088,8 @@
     }
    },
    "phoneRuns": true,
-   "pages": [
-    "tech",
-    "software",
-    "place",
-    "product",
-    "service"
-   ]
+   "retired": "Not dealt (motion-1, 10 Dec): no admired site develops a photograph (0 of 14), a film effect that carries no beat of the story. The folder stays for reference.",
+   "pages": []
   },
   {
    "tempers": [

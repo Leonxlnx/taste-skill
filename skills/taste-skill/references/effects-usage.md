@@ -5,7 +5,7 @@ A software, tech or game plan may name one show field in the hero or closing ban
 Who gets effects, how many, how they are dealt and where they sit. An effect is anything a shader,
 canvas, WebGL, a print pass or a scroll drive makes: effect grounds (`data-fx`, `assets/effects`),
 the WebGL creative parts (`effects-creative.md`), objects and prints (`effects-objects.md`), big
-scenes (`scenes.md`), the WebGL moment (`liquid-hover`; the other moments are not effects,
+scenes (`scenes.md`), the WebGL moment (`liquid-hover`, no longer dealt; the other moments are not effects,
 `moments.md`), a film or 3D hero and timed loops. `cards.md` wins on
 any card detail; `motion.md` holds every timing.
 
