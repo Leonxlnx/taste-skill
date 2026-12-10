@@ -15,7 +15,7 @@ They load the kit by relative path, so serve the skill folder over HTTP and open
 The product in 3D is the spine. Big piece `product-turn`; one pinned stage, then a stack.
 Scenes: object (pinned), bleed, quiet, bleed, display, object (the order), display.
 
-- Track 600svh, stage sticky 100svh: five views at progress 0, 0.20, 0.38, 0.55, 0.70. Each rests 0.03 either
+- Track 500svh (a hold of 4 screens), stage sticky 100svh: five views at progress 0, 0.20, 0.38, 0.55, 0.70. Each rests 0.03 either
   side of its key, cubic in-out between, with a slow drift so a held view is never frozen.
 - Progress eased with `1 - exp(-dt * 7)`. Captions scrub with it: in over 0.05, out over 0.04, 48px of travel.
 - Hand-over: the last fifth of the track; the next scene slides up over the stage.
@@ -27,7 +27,7 @@ Scenes: object (pinned), bleed, quiet, bleed, display, object (the order), displ
 The app's own screen is pinned through four states. Big piece `screen`; pinned chapter.
 Scenes: screen (pinned), bleed, split, practical, display.
 
-- Track 620svh; the screen is 76vw wide to the right edge. Beats: dock to 0.09, draw to 0.24, profile 0.26 to
+- Track 500svh (a hold of 4 screens); the screen is 76vw wide to the right edge. Beats: dock to 0.09, draw to 0.24, profile 0.26 to
   0.42, wind 0.445 to 0.635, send after; the photograph covers the stage from 0.81.
 - Only the map moves, under a camera (1 to 1.3). The app's panels stay put.
 - Progress eased with `1 - exp(-dt * 8)`; captions in over 0.035, out over 0.03. 192 words.
