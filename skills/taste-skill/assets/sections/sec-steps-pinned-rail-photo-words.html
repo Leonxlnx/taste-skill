@@ -9,19 +9,18 @@
 <link rel="stylesheet" href="../motion/motion.css">
 <link rel="stylesheet" href="sections.css">
 <style data-section>
-/* sec-steps-pinned-rail-photo-words: a held viewer of four steps. A centred h2, then one stage in three parts: a numbered
-   rail in columns 1 and 2, a photograph laid on a flat accent card offset 24px down and right in columns 3 to 8, and
+/* sec-steps-pinned-rail-photo-words: a held viewer of four steps. A centred h2, then one stage in three parts: a rail
+   of the steps' own short names in columns 1 and 2 (never 01, 02: SKILL.md, Never), a photograph laid on a flat accent card offset 24px down and right in columns 3 to 8, and
    the step's title and one line in columns 9 to 12. With motion on a desktop the stage holds in the middle of the
    screen for about three screens while the page scrolls: as each step's stretch crosses the middle the photograph and
-   the words cross-fade to that step and its number on the rail turns full ink (data-scroll="steps"; the steps are
+   the words cross-fade to that step and its name on the rail turns full ink (data-scroll="steps"; the steps are
    spacers, their pictures move into the stage). Phones, reduced motion, no script and still shots show the four steps
-   one under the other, each its number, photograph and words in one row (stacked on a phone). */
+   one under the other, each its photograph and words in one row (stacked on a phone). */
 [data-pattern="sec-steps-pinned-rail-photo-words"] {
   & h2 { max-width: 16ch; margin-inline: auto; text-align: center; }
   & .list { display: grid; gap: var(--s-9); margin: 0; padding: 0; list-style: none; }
   & [data-step] { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
-  & [data-step] > .nr { grid-column: 1 / span 2; align-self: start; font-family: var(--font-display); font-size: clamp(28px, 2.4vw, 36px); font-weight: var(--display-weight); line-height: 1; color: var(--muted); font-variant-numeric: tabular-nums; }
-  & [data-step-media] { grid-column: 3 / -1; }
+  & [data-step-media] { grid-column: 1 / -1; }
   & .view { display: grid; grid-template-columns: 5fr 4fr; column-gap: var(--gutter); align-items: center; }
   & .view figure { position: relative; margin: 0 24px 24px 0; aspect-ratio: 13 / 10; }
   & .view figure::before { content: ""; position: absolute; inset: 24px -24px -24px 24px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--accent) 22%, var(--bg)); }
@@ -33,13 +32,12 @@
   /* the held stage */
   & .viewer.m-steps-on .list { gap: 0; }
   & .viewer.m-steps-on [data-step] { min-height: 78vh; }
-  & .viewer.m-steps-on [data-step] > .nr { display: none; }
   & .viewer.m-steps-on [data-step] { opacity: 1; }
   & [data-stage] { position: sticky; top: calc(50vh - 240px); height: 480px; margin-bottom: -480px; z-index: 1;
     grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
   & [data-stage] .m-view { grid-area: 1 / 3 / 2 / -1; }
   & [data-stage] .rail { grid-area: 1 / 1 / 2 / 3; align-self: center; display: grid; gap: var(--s-4); margin: 0; padding: 0 0 0 var(--s-5); list-style: none; border-left: 2px solid var(--line); }
-  & .rail li { position: relative; font-size: var(--t-lead); font-weight: 500; font-variant-numeric: tabular-nums; color: color-mix(in oklab, var(--ink) 36%, transparent); transition: color 400ms var(--m-soft-ease); }
+  & .rail li { position: relative; font-size: var(--t-lead); font-weight: 500; color: color-mix(in oklab, var(--ink) 36%, transparent); transition: color 400ms var(--m-soft-ease); }
   & .rail li::before { content: ""; position: absolute; left: calc(-1 * var(--s-5) - 2px); top: 0; bottom: 0; width: 2px; background: transparent; transition: background-color 400ms var(--m-soft-ease); }
   & .viewer:has([data-step]:nth-child(1).is-active) .rail li:nth-child(1), & .viewer:has([data-step]:nth-child(2).is-active) .rail li:nth-child(2),
     & .viewer:has([data-step]:nth-child(3).is-active) .rail li:nth-child(3), & .viewer:has([data-step]:nth-child(4).is-active) .rail li:nth-child(4) { color: var(--ink); }
@@ -50,7 +48,7 @@
   [data-pattern="sec-steps-pinned-rail-photo-words"] {
     & .list { gap: var(--s-8); }
     & [data-step] { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
-    & :is([data-step] > .nr, [data-step-media]) { grid-column: 1; }
+    & [data-step-media] { grid-column: 1; }
     & .view { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); }
     & .view figure { margin: 0 16px 16px 0; }
     & .view figure::before { inset: 16px -16px -16px 16px; }
@@ -64,12 +62,12 @@
 <div class="wrap">
     <h2 data-reveal="lines">From first visit to the keys</h2>
     <div class="viewer" data-scroll="steps">
-      <div data-stage aria-hidden="true"><ol class="rail"><li>01</li><li>02</li><li>03</li><li>04</li></ol></div>
+      <div data-stage aria-hidden="true"><ol class="rail"><li>Your table</li><li>Three plans</li><li>Builders</li><li>The keys</li></ol></div>
       <ol class="list" data-reveal="stagger">
-        <li data-step><span class="nr" aria-hidden="true">01</span><div data-step-media><div class="view"><figure><img src="../photos/img/m61754292-1200.webp" alt="Wooden dining table by a curtained window" loading="lazy"></figure><div><h3>We meet at your table</h3><p>An evening at home, to hear how you live and what is missing.</p><p class="fact">Two hours, free</p></div></div></div></li>
-        <li data-step><span class="nr" aria-hidden="true">02</span><div data-step-media><div class="view"><figure><img src="../photos/img/m61739578-1200.webp" alt="White desk with a lamp, a laptop and drawings" loading="lazy"></figure><div><h3>Three plans to choose from</h3><p>Each drawn to scale, each with its cost and its building time.</p><p class="fact">After six weeks</p></div></div></div></li>
-        <li data-step><span class="nr" aria-hidden="true">03</span><div data-step-media><div class="view"><figure><img src="../photos/img/m61681532-1200.webp" alt="Hands marking a board on a workshop floor" loading="lazy"></figure><div><h3>Builders we know</h3><p>We tender to three firms we have built with before and stay on site weekly.</p><p class="fact">Every Tuesday morning</p></div></div></div></li>
-        <li data-step><span class="nr" aria-hidden="true">04</span><div data-step-media><div class="view"><figure><img src="../photos/img/m58833482-1200.webp" alt="Long white living room with two grey sofas and factory windows" loading="lazy"></figure><div><h3>The keys, and a year of care</h3><p>We come back after twelve months and fix what settled.</p><p class="fact">Fourteen months on average</p></div></div></div></li>
+        <li data-step><div data-step-media><div class="view"><figure><img src="../photos/img/m61754292-1200.webp" alt="Wooden dining table by a curtained window" loading="lazy"></figure><div><h3>We meet at your table</h3><p>An evening at home, to hear how you live and what is missing.</p><p class="fact">Two hours, free</p></div></div></div></li>
+        <li data-step><div data-step-media><div class="view"><figure><img src="../photos/img/m61739578-1200.webp" alt="White desk with a lamp, a laptop and drawings" loading="lazy"></figure><div><h3>Three plans to choose from</h3><p>Each drawn to scale, each with its cost and its building time.</p><p class="fact">After six weeks</p></div></div></div></li>
+        <li data-step><div data-step-media><div class="view"><figure><img src="../photos/img/m61681532-1200.webp" alt="Hands marking a board on a workshop floor" loading="lazy"></figure><div><h3>Builders we know</h3><p>We tender to three firms we have built with before and stay on site weekly.</p><p class="fact">Every Tuesday morning</p></div></div></div></li>
+        <li data-step><div data-step-media><div class="view"><figure><img src="../photos/img/m58833482-1200.webp" alt="Long white living room with two grey sofas and factory windows" loading="lazy"></figure><div><h3>The keys, and a year of care</h3><p>We come back after twelve months and fix what settled.</p><p class="fact">Fourteen months on average</p></div></div></div></li>
       </ol>
     </div>
 </div>

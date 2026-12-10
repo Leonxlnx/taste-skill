@@ -366,7 +366,7 @@ if (histFile && !opt('hero') && !opt('no-record')) {
 // named on the plan's hero line
 const files = heroGroupFiles(hero, here);
 if (opt('json')) {
-  console.log(JSON.stringify({ type, kind: gaming ? 'gaming' : undefined, has: [...has], hero, files, variant, peek, book, bookPlace: bookPlace ? bookPlace.id : undefined, peekLine, bookLine, form: placeForm ? placeForm.id : undefined, scale, align, maxChars: charsAt, scaleLine, alignLine }, null, 1));
+  console.log(JSON.stringify({ type, kind: gaming ? 'gaming' : undefined, has: [...has], hero, files, variant, peek, book, bookPlace: bookPlace ? bookPlace.id : undefined, peekLine, bookLine, form: placeForm ? placeForm.id : undefined, scale, align, maxChars: charsAt, heroPx: px1440, nameHero, scaleLine, alignLine }, null, 1));
 } else {
   const s = h => (typeof h === 'object' ? Object.entries(h).map(([k, v]) => `    ${k}: ${v}`).join('\n') : h);
   const axis = hero.id === 'word' || hero.id === 'editorial' ? ' This hero needs a face with a wght or wdth axis.' : '';

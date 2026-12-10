@@ -463,7 +463,11 @@ export function typeEventLines(ev = {}, o = {}) {
   // (clean-1 item 1: calm type, no giant display words; the owner on r20 wants clean pages, the pictures carry the scale)
   // (clean-refs 8: the calm sites set every section heading at one size, 1.5 to 3.5 times the body, and a statement
   // size above it a few times at most)
-  const out = ['one heading size for every section, quiet and practical ones too: the kit’s h2, 56px at 1440 (about 3.3 times the 17px body), two lines at most; at most one statement size above it (.h-statement, 3.5 to 5vw, ' + px(3.5) + ' to ' + px(5) + 'px at 1440) for one to three lines of the page; the hero headline up to 7vw (' + px(7) + 'px) at the size its hero size line allows. No display moments: no word or figure set at page width (the scale line’s one jump is a statement at the statement size or a picture)'];
+  // (beside a quiet hero whose headline is not the name, o.heroPx: no heading over the h1, clean-5's hero rule; clean-8c item 3)
+  const quiet = Number(o.heroPx) > 0 && Number(o.heroPx) <= 64 && !o.nameHero;
+  const out = [(quiet
+    ? 'one heading size for every section, quiet and practical ones too: the kit’s h2 at the hero headline’s ' + o.heroPx + 'px at 1440 or under, two lines at most; a statement heading at that size too, never larger than the h1 (the hero is quiet and its headline is not the name: heading-scale FAILs an h2 over the h1); the hero headline the largest heading of the page.'
+    : 'one heading size for every section, quiet and practical ones too: the kit’s h2, 56px at 1440 (about 3.3 times the 17px body), two lines at most; at most one statement size above it (.h-statement, 3.5 to 5vw, ' + px(3.5) + ' to ' + px(5) + 'px at 1440) for one to three lines of the page; the hero headline up to 7vw (' + px(7) + 'px) at the size its hero size line allows.') + ' No display moments: no word or figure set at page width (the scale line’s one jump is a statement at the statement size or a picture)'];
   return out;
 }
 
@@ -678,7 +682,7 @@ export function groundsLine(scenes = [], o = {}) {
   const span = (r) => scenes[r.from].id + (r.to === r.from ? '' : (r.to === r.from + 1 ? ', ' : ' to ') + scenes[r.to].id);
   let out = Math.max(1, used.length) + (others.length ? ' grounds: ' : ' ground: ') + main + ' (' + (NAME[main] || main) + ')' + (others.length ? '' : ', every section on it')
     + others.map((t) => ', ' + t + ' (' + (NAME[t] || t) + ')').join('')
-    + (others.length ? ', in runs, never back and forth: ' + runs.map((r) => span(r) + ' on ' + r.t).join(', ') + ' (data-ground on each scene' + (o.held ? '; the held stage ' + o.held + ' on one ground through its beats' : '') + ')' : ', as the scenes line deals them (data-ground on each scene)');
+    + (others.length ? ', in runs, never back and forth: ' + runs.map((r) => span(r) + ' on ' + r.t).join(', ') + ' (data-ground on every section, a track too' + (o.held ? '; the held stage ' + o.held + ' on one ground through its beats' : '') + ')' : ', as the scenes line deals them (data-ground on each scene)');
   out += '.';
   if (o.footer === 'footer-statement' && last) out += ' The footer-statement stands on the close’s dealt ground (' + last.id + ' ' + last.ground + '): the closing slab takes that ground, never a lit ground of its own.';
   else if (o.footer === 'footer-dark') out += ' The footer-dark stands on the dark ground under the close.';
@@ -723,12 +727,16 @@ export function photoLines(scenes = [], o = {}) {
   return out;
 }
 
-/* the pairing with how each face is used (fix-37 item 2). o: display, text, mono (family names), cls, weight */
+/* the pairing with how each face is used (fix-37 item 2). o: display, text, mono (family names), cls, weight; heroPx,
+   nameHero: the dealt hero's headline size at 1440 and whether that headline is the name. Beside a quiet hero (64px or
+   less) whose headline is not the name, a statement heading stands at the headline's size or under, never larger (clean-5's
+   hero rule, the gate's heading-scale; clean-8c item 3: r24 Nordlicht's plan asked 3.5 to 5vw beside a 52px h1) */
 export function typeUse(o = {}) {
   const d = o.display || 'the display face', t = o.text || d, one = d === t;
+  const quietHero = Number(o.heroPx) > 0 && Number(o.heroPx) <= 64 && !o.nameHero;
   const short = (one ? d + ' for everything, large and tight in the display and statement roles' : d + ' display / ' + t + ' text') + (o.mono ? ' / ' + o.mono + ' code only' : '');
   return { short, lines: [
-    d + (o.cls ? ' (' + o.cls + (o.weight ? ', ' + o.weight : '') + ')' : '') + ': the hero headline (up to 7vw), every statement heading (3.5 to 5vw, two lines at most, leading 1.05 to 1.15), a display line (5 to 7vw, one line), the wordmark and the large figures.',
+    d + (o.cls ? ' (' + o.cls + (o.weight ? ', ' + o.weight : '') + ')' : '') + (quietHero ? ': the hero headline (about ' + o.heroPx + 'px at 1440, the largest heading of the page), every statement heading at that size or under (never larger than the h1: heading-scale), two lines at most, leading 1.05 to 1.15,' : ': the hero headline (up to 7vw), every statement heading (3.5 to 5vw, two lines at most, leading 1.05 to 1.15),') + ' a display line (5 to 7vw, one line), the wordmark and the large figures.',
     (one ? t + ' again, at reading sizes' : t) + ': leads, body, quiet headings, captions, fields, buttons, the nav.' + (o.mono ? ' ' + o.mono + ': code, commands and data in a product view, never a label or a heading.' : ' No mono on this page.')
       + (one ? ' One family carries both: the headings take the display weight and tracking, the text its regular weight.' : ''),
     // (fix-38 item 6; r18: labels and body "too small to read" on every page; the gate's readable-size WARN measures it)
@@ -744,7 +752,7 @@ export function sceneLines(scenes, o = {}) {
     scenes.map((s) => s.id + ' ' + s.role + '/' + H[s.heading]).join(' · '),
     'data-scene="<role>" on each section. bleed: a picture, film, 3D or screen edge to edge (data-bleed) · display: one line of type · object: the product or one picture large in the grid · screen: the app’s view large in the grid · split: picture and words side by side · quiet: a small text spread · practical: a form, prices, FAQ, hours (the only boxed panels)',
     'pictures: data-bleed on ' + (scenes.filter((s) => s.bleed).map((s) => s.id).join(' and ') || 'no section') + ' only: ' + (scenes.some((s) => s.bleed) ? 'those show their picture edge to edge; ' : '') + 'every other picture sits in the grid at a steady ratio (4:5, 3:2 or 16:9), never wider than the content width',
-    'headings: D display (.h-display) 5 to 7vw on one line' + face + ' · S statement (.h-statement) 3.5 to 5vw' + face + ', two lines at most · q quiet (.h-quiet) caption size, under 2.5vw' + small + ': the picture is the big thing there. ' + quiet + ' of ' + scenes.length + ' headings are quiet (half at most). One dominant thing a scene, a quiet scene under 25 words.',
+    'headings: D display (.h-display) 5 to 7vw on one line' + face + ' · S statement (.h-statement) ' + (Number(o.heroPx) > 0 && Number(o.heroPx) <= 64 && !o.nameHero ? 'at the h1’s ' + o.heroPx + 'px or under (the hero is quiet)' : '3.5 to 5vw') + face + ', two lines at most · q quiet (.h-quiet) caption size, under 2.5vw' + small + ': the picture is the big thing there. ' + quiet + ' of ' + scenes.length + ' headings are quiet (half at most). One dominant thing a scene, a quiet scene under 25 words.',
   ];
   out.push('captions: words on a photograph (a bleed or split scene, the photo-bleed hero, each statement of backdrop-statements, each panel of sideways-chapter): a type-only caption, class sc-caption, over the picture\'s own dark area or a soft scrim from its edge, or to the left or right of the picture on the page ground; never under it (the gate FAILs a caption under a picture, visual-caption), never a filled panel, card or box over a photograph (no background, border or radius on the words).');
   if (prac.length) out.push('practical (' + prac.map((s) => s.id + (s.ground ? ' on ' + s.ground : '')).join(', ') + '): a scene like the others, on its dealt ground (the page’s or the colour idea’s), never a white or pale panel laid on a cream, coloured or dark page. The heading in the statement role' + face + '; the form or the prices at the scene’s scale: fields set straight on the ground in the page’s type (a rule under each or a tint of the ground, the label in the text face, inputs 18px or more), prices as large figures in a row or a plain list, one button. ' + (prac.length > 1 ? 'The two practical rows stand near the end of the page; ' : 'It stands near the end of the page; ') + 'prices, hours or a short form earlier on the page are set as plain lines inside a split or a quiet scene, never a third panel.');

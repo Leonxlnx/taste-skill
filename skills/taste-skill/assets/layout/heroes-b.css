@@ -213,8 +213,9 @@ main > .hero--object-stage { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px
 
 /* ------------------------------------------------------------ object-flank
    The product stands full height in the middle (a cut-out or render, 85% of the screen under the bar, about 57%
-   of the width); its name sits at its left and the price with one small pill at its right, both on one line at
-   mid height. Nothing above or below. A phone puts the object on top (58% of the screen), the name under it and
+   of the width); its name sits at its left with one lead under it (what it is, where it is made: the hero rule's
+   headline, lead, action and terms, clean-8c item 3; r24 Nordlicht added the lead the template had no slot for), and
+   the price, its terms and one small pill at its right, both on one line at mid height. Nothing above or below. A phone puts the object on top (58% of the screen), the name under it and
    the price and pill on one row. */
 main > .hero--object-flank { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), var(--vh100, 100svh)); min-height: 600px; padding: var(--nav) 0 0; overflow: hidden; }
 .hero--object-flank > .wrap { height: 100%; }
@@ -227,10 +228,12 @@ main > .hero--object-flank { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px
 .hb-flank__name { align-self: center; }
 :root .hero.hero--object-flank h1 { font-size: var(--hb-h1-flank); line-height: 1.06; width: auto; max-width: 8.5em; letter-spacing: -0.02em; font-weight: 500; }
 .hb-flank__name h1 .muted { display: block; color: var(--muted); font-weight: 400; }
+:root .hero--object-flank .hb-flank__name .hero__lead { margin-top: var(--s-4); max-width: 26ch; font-size: var(--t-lead); line-height: 1.4; color: var(--muted); }
 .hb-flank__buy { display: flex; align-items: center; gap: var(--s-4); justify-self: end; }
 .hb-flank__price { display: grid; text-align: right; font-size: var(--t-body); font-weight: 500; font-variant-numeric: tabular-nums; }
-.hb-flank__price small { font-size: var(--t-small); font-weight: 400; color: var(--muted); }
+.hb-flank__price small { max-width: 16ch; font-size: var(--t-small); font-weight: 400; color: var(--muted); }
 .hero--object-flank .btn { padding-inline: var(--s-5); }   /* the kit button height: one button height a page (button-styles) */
+@media (max-width: 1279px) { :root .hero--object-flank .hb-flank__name .hero__lead { max-width: 20ch; } }
 @media (max-width: 1023px) {
   .hb-flank__obj { top: 10%; bottom: 14%; }
   .hb-flank { align-items: end; padding-bottom: var(--s-7); }
@@ -242,6 +245,8 @@ main > .hero--object-flank { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px
   .hb-flank__obj { position: relative; z-index: 0; inset: auto; width: 100%; height: 100%; grid-row: 1; }
   .hb-flank__obj img { position: absolute; inset: 0; object-position: 50% 62%; }
   :root .hero.hero--object-flank h1 { max-width: none; }
+  :root .hero--object-flank .hb-flank__name .hero__lead { max-width: none; }
+  .hb-flank__price small { max-width: none; }
   .hb-flank__buy { justify-self: stretch; justify-content: space-between; }
   .hb-flank__price { text-align: left; }
 }

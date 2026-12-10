@@ -44,6 +44,8 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const ROLES = '[data-scene="bleed"], [data-scene="display"], [data-scene="object"], [data-scene="screen"], [data-scene="split"], [data-scene="quiet"], [data-scene="practical"]';
+  // the page's own sections: main's children and the sections a track wraps (day-journey, snap-chapters)
+  const SECTIONS = 'main > section, main > article, main > div > section';
 
   /* ---- what the page holds ---- */
   const scrubs = $$('[data-scrub]').filter((el) => el.closest(ROLES)).map((el) => {
@@ -168,7 +170,13 @@
     }
     return rgb;
   }
-  const stops = $$('[data-ground]').filter((el) => el !== d && el.matches(ROLES + ', footer')).map((el) => ({ el, rgb: toRgb(el.getAttribute('data-ground'), el) })).filter((s) => s.rgb);
+  // every section takes the page ground unless dealt another (clean-8c item 3; r24 Kalkhof: a held stage's track and the
+  // sections without data-scene kept the dark ground of the scene before them): the stops are the scenes with a
+  // data-ground and every section of main after the hero (a track, a plain section), at its own data-ground or the page's
+  const hero = $$('main > :is(section, div, article)')[0];
+  const own = (el) => el !== hero && !el.contains(hero) && el.matches(SECTIONS);
+  const stops = $$('[data-ground], ' + SECTIONS + ', footer').filter((el) => el !== d && (el.hasAttribute('data-ground') ? el.matches(ROLES + ', ' + SECTIONS + ', footer') : own(el)))
+    .map((el) => ({ el, rgb: toRgb(el.getAttribute('data-ground') || '--p-bg', el) })).filter((s) => s.rgb);
   // a brand or accent field under body text keeps its hue and deepens until the text's ink reaches 7:1 (below)
   const deepAt = [];
   for (const s of stops) if (brandStop(s)) deepAt.push(s);
@@ -227,7 +235,7 @@
   if (far.some(Boolean)) {
     const cutSeg = new Set(); far.forEach((f, j) => { if (f) { cutSeg.add(j - 1); cutSeg.add(j); } });
     let si = -1;
-    for (const el of $$(ROLES + ', footer[data-ground]')) {
+    for (const el of $$(ROLES + ', ' + SECTIONS + ', footer[data-ground]').filter((x) => x.matches(ROLES + ', footer') || stops.some((s) => s.el === x))) {
       if (si + 1 < stops.length && stops[si + 1].el === el) si++;
       const k = Math.max(0, si); if (!cutSeg.has(k)) continue;
       const rgb = stops[k].rgb;

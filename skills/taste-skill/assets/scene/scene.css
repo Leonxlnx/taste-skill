@@ -56,7 +56,7 @@ html.scn-ground section[data-scene][data-tone][data-ground] { --bg: var(--sc-g, 
 /* far grounds cut (scene.js, data-sc-cut): two neighbouring grounds more than 30 apart in L* never cross-fade through
    a mid-grey; the scenes on both sides of the border paint their own ground, so the change travels with the section
    edge (the new ground wipes in from the bottom), and each takes the ink its own ground reads with (data-sc-tone) */
-html.scn-ground.scn-js :is(section[data-scene], footer)[data-sc-cut]:not(.ground-inverse, .ground-brand) { --bg: var(--sc-g, var(--ground)); background-color: var(--sc-g, var(--ground)); }
+html.scn-ground.scn-js :is(section[data-scene], main section, footer)[data-sc-cut]:not(.ground-inverse, .ground-brand) { --bg: var(--sc-g, var(--ground)); background-color: var(--sc-g, var(--ground)); }
 html.scn-ground section[data-scene][data-sc-cut][data-sc-tone="dark"]:not([data-tone], .ground-inverse, .ground-brand) {
   --ink: var(--sc-on-dark); --muted: color-mix(in oklab, var(--sc-on-dark) 72%, transparent); --heading-ink: var(--sc-on-dark);
   --line: color-mix(in oklab, var(--sc-on-dark) 18%, transparent); color: var(--ink);

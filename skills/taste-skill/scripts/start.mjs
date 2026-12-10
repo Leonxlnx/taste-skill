@@ -732,6 +732,15 @@ function armedPrimary() {
 const actionArg = opt('action');
 const inferredPrimary = actionArg === undefined && ['plan', 'deal'].includes(cmd) ? armedPrimary() : '';
 const action = actionArg !== undefined ? actionArg : linkLabel(inferredPrimary) ? 'link' : undefined;
+// an enquiry brief deals its form the first time (clean-8c item 3; r24 Feld: "get in touch about a new project", action
+// contact, was dealt no form, and --last-section form, given after, changed the inputs and dealt the whole page again):
+// a contact action, or a brief that asks the visitor to get in touch, enquire or ask for a quote, with no booking and no
+// order, closes on its form unless --last-section names another end. plan.json records it as an input, so the flag given
+// later keeps the deal
+const ENQUIRY = /\b(get in touch|enquir\w*|inquir\w*|request (?:a |an )?(?:quote|proposal|estimate|consultation)|ask (?:us )?for a (?:quote|proposal)|start a project)\b/i;
+const lastSectionArg = opt('last-section');
+const lastSection = lastSectionArg !== undefined ? lastSectionArg
+  : ['plan', 'deal'].includes(cmd) && opt('booking') === undefined && !['booking', 'order', 'trial', 'visit'].includes(action) && (action === 'contact' || ENQUIRY.test(briefWords)) ? 'form' : undefined;
 // the inputs of a plan run, as plan.json records them: every flag but the ones that name no part of the deal (the
 // history file, --no-record, --redeal), the seed only when given, and the action the run resolved. --story is no input
 // of the frame: a run that changes only the story keeps every other dealt part (r9 Fika: --story day-with-it dealt a new
@@ -747,6 +756,7 @@ function planInputs() {
   }
   if (typeof opt('seed') === 'string') out.seed = opt('seed');
   out.action = action ?? null;
+  if (lastSection !== undefined) out['last-section'] = lastSection;
   return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a < b ? -1 : 1));
 }
 const bookingSubject = opt('booking');
@@ -1291,7 +1301,7 @@ if (cmd === 'deal') {
     ...(action ? ['--action', action] : []), ...(bookingSubject ? ['--booking', bookingSubject] : []),
     // the page's one form: a last section of its own takes it, never also a form hero (r13 Kessler); a close-form dealt
     // after a form hero gives way below
-    ...(!keep && opt('last-section') === 'form' ? ['--last-section', 'form'] : []), ...(opt('no-record') && !keep ? ['--no-record'] : []),
+    ...(!keep && lastSection === 'form' ? ['--last-section', 'form'] : []), ...(opt('no-record') && !keep ? ['--no-record'] : []),
     '--seed', String(seed), ...(clientName ? ['--name-chars', String([...clientName].length)] : []),
   ];
   const dealPath = path.join(skill, 'assets/layout/deal.mjs');
@@ -1337,7 +1347,7 @@ if (cmd === 'deal') {
   }
   const variant = keep ? keep.heroVariant || null : dealtHero.variant;
   let peek = keep ? !!keep.heroPeek : dealtHero.peek;
-  const ownFormClose = opt('last-section') === 'form';
+  const ownFormClose = lastSection === 'form';
   // a section plan maps its last row to the close (its subject, its recipe): the big moment is then never a closing
   // scene, which would take that close's place (every page is dealt a scene now, so this met every mapped page)
   const reserveClose = ownFormClose || layout.close === 'close-form' || rows.length > 0;
@@ -1915,6 +1925,9 @@ if (cmd === 'deal') {
   const sceneHex = sceneTk ? { '--p-bg': sceneTk.bg, '--p-surface': sceneTk.surface, '--p-accent': sceneTk.accent, '--p-inv-bg': sceneTk.invBg, '--p-inv-surface': sceneTk.invSurface } : {};
   const colourIdea = sd.dealColour({ page, brief: briefWords, seed, big: bigPiece, fit: tradeFit(trade, briefWords), palette: sceneTk ? { bg: sceneTk.bg, accent: sceneTk.accent, tags: palette.tags || [] } : null });
   { const sg = sd.sceneGrounds(scenes, bigPiece, { turnRow: turn.row || '', idea: colourIdea.id, dark: colourIdea.dark, held: big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) ? big.row || '' : '' }); scenes.forEach((s, i) => { s.ground = sg[i]; }); }
+  // one ground on the close (clean-8c item 3; r24 Tracewell: the close dealt on the brand colour also got the dark
+  // afterlight gradient as its closing band): a close dealt a ground other than the page's takes no gradient
+  if (!keep && gradient?.slot === 'close' && scenes.length > 1 && (scenes.at(-1).ground || '--p-bg') !== '--p-bg') { if (gradient.moving) effect = null; gradient = null; }
   // the back half keeps the story (fix-38 item 7): a second change past the middle and a close that calls back
   // the held stage's beats (the photo cap grows with them): the thrown piece's glazes, else the items the brief counts
   // ("four glazes", "three rooms"), else a held architecture's three or four states
@@ -2099,7 +2112,7 @@ if (cmd === 'deal') {
   if (artPalette) line('palette','art, type ' + type.id + ': take the grounds, ink and action colour from the artwork (the game world you draw, or the client’s). Run node '+ref+'/scripts/start.mjs brand --page '+page+' --type '+type.id+typeForce+' --temper '+temper+' --bg "<art ground>" --surface "<second ground>" --ink "<reading ink>" --accent "<action colour>"');
   else line('palette', palette.id + ', type ' + type.id + ': node ' + ref + '/scripts/start.mjs css --page ' + page + ' --palette ' + palette.id + ' --type ' + type.id + typeForce + ' --radius ' + (placePage ? 'sharp' : 'soft') + (expressive ? ' --temper ' + temper : '') + ' --action-colour ' + actionColour + ' --history ' + histFile.split(path.sep).join('/'));
   // how each face of the pairing is used (fix-37 item 2)
-  const typeUse = sd.typeUse({ display: type.display?.family, text: type.text?.family, mono: monoOf(type)?.family, cls: placePage ? GROUPS[type.place] : type.class, weight: weightOf(type) || 400 });
+  const typeUse = sd.typeUse({ display: type.display?.family, text: type.text?.family, mono: monoOf(type)?.family, cls: placePage ? GROUPS[type.place] : type.class, weight: weightOf(type) || 400, heroPx: heroScale === 'quiet' ? dealtHero.heroPx : 0, nameHero: !!dealtHero.nameHero || !!heroIsName });
   typeUse.lines.forEach((l, i) => i ? console.log(pad + l) : line('type use', l));
   sd.colourLines(colourIdea, scenes).forEach((l, i) => i ? console.log(pad + l) : line('colour idea', l));
   const heroPairLine = heroPair ? ' · pair ' + heroPair + ' for its visual' : '';
@@ -2119,7 +2132,7 @@ if (cmd === 'deal') {
   if (gaveWay) console.log(pad + gaveWay + ' dealt for the hero gave way to the picture idea (one picture a hero)');
   line('wordmark', studyL.wordmark.split('<skill>').join(ref));
   sd.bigLines(bigPiece, { turnRow: turn.row || '', photoPage: photoOnPage, architecture: { id: architecture.pick.id, holds: !!architecture.held } }).forEach((l, i) => i ? console.log(pad + l.split('<skill>').join(ref)) : line('big', l.split('<skill>').join(ref)));
-  sd.sceneLines(scenes, { display: type.display?.family, text: type.text?.family }).forEach((l, i) => i ? console.log(pad + l) : line('scenes', l));
+  sd.sceneLines(scenes, { display: type.display?.family, text: type.text?.family, heroPx: heroScale === 'quiet' ? dealtHero.heroPx : 0, nameHero: !!dealtHero.nameHero || !!heroIsName }).forEach((l, i) => i ? console.log(pad + l) : line('scenes', l));
   // a menu, shop or price list whose brief names no price (fix-39 deal item 4, as the orchestrator turned it: prices come
   // only from the brief, references/copy.md; r19 Osteria's menu was a pale grid of "€ –" cells): the price stays the
   // client's to fill and the scene is still finished, its names large and the to-fill price small after each name
@@ -2141,7 +2154,7 @@ if (cmd === 'deal') {
     line('forms', 'the story runs first: forms, menus, prices and FAQ come after its turn' + (turn.row ? ' (' + turn.row + ')' : '') + ', one practical scene each at most, in the page\'s own look (its type, its ground, its spacing; never a template block or a pale panel). '
       + (earlyRows.length ? earlyRows.join(', ') + ' stand' + (earlyRows.length === 1 ? 's' : '') + ' before the story has turned: build ' + (earlyRows.length === 1 ? 'it' : 'them') + ' as part of the story, no fields and no price cards there (the hours or the prices as one line in the scene, the times on the picture). ' : '')
       + (formRow ? 'One form on the page, ' + rowName(formRow) + ', at the close:' : 'One form on the page at most, in its last practical scene:') + ' every other ask (the nav action, the close\'s button, an enquiry for a private room, a group or a quote) is a button or a link to it, never a second form' + (book ? '; the bar of the booking line is that form\'s short entry, closed in the nav or one thin row, never a block of fields in the story' : '') + '. No booking bar on the hero or right after it when the page ends on its form.');
-    sd.typeEventLines(typeEv).forEach((l, i) => i ? console.log(pad + l) : line('type scale', l));
+    sd.typeEventLines(typeEv, { heroPx: heroScale === 'quiet' ? dealtHero.heroPx : 0, nameHero: !!dealtHero.nameHero || !!heroIsName }).forEach((l, i) => i ? console.log(pad + l) : line('type scale', l));
     if (photoGrade) line('grade', photoGrade.id + (photoGrade.id === 'mono' ? ' (no colour)' : ' (b* ' + (photoGrade.temp > 0 ? '+' : '') + photoGrade.temp + ', saturation ' + photoGrade.sat + ')') + ': every photograph on the page in one grade and one light (' + bandWords(photoBand) + ', the photos line). Put data-grade="' + photoGrade.id + '" on <html> (system.css applies it to photographs only, never to 3D, screens or drawn work; plan.json grade) and pick the stand-ins near that look: never three grades on one page (the gate WARNs photo-grade).');
     if (priceRows.length) line('prices', 'the brief names no prices for ' + priceRows.join(', ') + ': they stay the client\'s to fill (references/copy.md: <span data-price="to-fill">€ –</span>, each listed under Client must supply), and the scene still looks finished: the dish, piece or room names large in the display or statement face, each to-fill price small after its name in the text tone; never a price column, a table of dashes or a grid of cards with a dash in each.');
   }

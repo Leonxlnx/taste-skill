@@ -12,6 +12,15 @@
 //           that is not practical or the close, and the architecture line names it; a kept plan prints the same and its
 //           stage follows a Turn line moved since, never onto the opening's row; with no row free, no opening (the line
 //           says why); the gate's deal-drift FAILs a held stage on, in or round the section the opening lands on
+//   item 3  the kit and the deal agree, one rule each: no held stage counts its steps 01, 02 (the architecture
+//           skeletons and demos, the kit's held steps: the beat's own words or hours); the object-flank hero has its
+//           lead and terms; beside a quiet hero (not the name) the plan asks no statement heading over the h1; every
+//           section after the hero takes the page ground unless dealt another (scene.js); a close dealt a ground other
+//           than the page's takes no gradient (r24 Tracewell); an enquiry brief is dealt its form the first time, and the
+//           flag given later keeps the deal (r24 Feld); a headline of links needs a lead that names the client (r24 Feld)
+//   item 4  book-place: ten pages in a row took only the nav and the ride, in turn (beside every template but the place
+//           hero only the band, the nav's panel and the ride fit, the band at a fifth, the last page's sits out): no run
+//           of ten on two places in 1491 now, the fifth shares as they were, a seeded row takes three places or more
 //   TASTE_SKILL_TMP=<dir> node tests/clean8-c.mjs [--only 1,2,3,4]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -22,6 +31,7 @@ import { fileURLToPath } from 'node:url';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { createStaticServer, listenLocal } from '../skills/taste-skill/scripts/lib/serve.mjs';
 import { R20 } from './r20-briefs.mjs';
+import { runCheck } from './run-check.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const skill = path.join(ROOT, 'skills', 'taste-skill');
@@ -64,6 +74,54 @@ const browser = async () => {
   const to = (screens) => ev(`(async () => { const y = Math.round(${screens} * innerHeight), from = scrollY; for (let i = 1; i <= 8; i++) { scrollTo(0, from + (y - from) * i / 8); await new Promise(r => requestAnimationFrame(() => r())); } await new Promise(r => setTimeout(r, 400)); })()`);
   chrome = { b, S, ev, size, open, to, site, port };
   return chrome;
+};
+
+// the r24 briefs of item 2 and 3, as their builders planned them (inputs, section plans, the Turn line), and a planner
+const R24 = {
+  feld: { args: ['--page', 'service', '--trade', 'architecture', '--has', 'photo,pictures:6', '--carry', 'words,list,photos', '--action', 'contact', '--last-section', 'form'],
+    brief: 'Website for Atelier Feld, a four-person architecture studio in Vienna. We design and convert small public buildings in timber and reused brick: a village library in the Waldviertel, a timber kindergarten in Graz, a former brewery turned music school in Linz. Eleven competition wins since 2011. Councils and foundations should see the built work, understand how we work with the people who will use a building from the first sketch, and get in touch about a new project.',
+    rows: ['#top | beat range | what is this studio and what has it built | headline, lead naming four architects in Vienna and the three kinds of building, one fact: eleven competition wins since 2011 | thread: the three buildings named | ground page | family hero | width bleed | shows a small public building in timber | stand-in',
+      '#linz | beat example | what does a conversion by this studio look like | the former brewery in Linz opened out of the three buildings: brick halls kept, timber rooms inside, the music school open | thread: the third building opened | ground page | family case-studies | width wide | shows the brewery\'s brick hall converted into a music school | stand-in',
+      '#work | beat remainder | what else have they built | the village library in the Waldviertel and the timber kindergarten in Graz, one fact line each | thread: the other two buildings | ground page | family photo-gallery | width content | shows the timber library and the timber kindergarten | stand-in',
+      '#first-sketch | beat buying | how do they work with the people who will use the building | who sat at the first sketch of each of the three buildings: readers and librarian, teachers and children, music teachers and pupils | thread: all three buildings again, with their users | ground alt | family team | width content | shows the first sketch on the table with its users | brief',
+      '#studio | beat buying | are four people enough for a public building | four architects in one Vienna studio, eleven competition wins since 2011, small buildings only | thread: none | ground page | family about | width reading | shows the studio\'s drawing table | stand-in',
+      '#contact | beat close | how does a project start | the enquiry form: who you are, the building, the town, who will use it | thread: the visitor\'s own first sketch | ground page | family closing-action | width content | shows the enquiry form | brief'],
+    story: 'Turn: #linz | range | the brewery in Linz opened out of the three: brick halls kept, timber rooms inside, a music school' },
+  osteria: { args: ['--page', 'place', '--trade', 'restaurant', '--has', 'photo,pictures:8,names:4,form', '--carry', 'words,list,photos', '--action', 'booking', '--booking', 'table', '--last-section', 'form'],
+    brief: R20.osteria.brief,
+    rows: ['#top | beat arrival | what is this and when can I come | the name, pasta kitchen and wine bar, Leipzig-Plagwitz, Tuesday to Saturday from 18:00, Book a table | thread: the hour, six | ground page | family hero | width wide | shows a plate of fresh pasta on a wooden table | stand-in photograph',
+      '#afternoon | beat stage | why is the pasta worth coming for | made every afternoon: the ravioli filled, then cut and floured, then the laid table at 18:00 | thread: the afternoon turning into 18:00 | ground page | family steps | width wide | shows ravioli being filled, cut ravioli, the laid table in the evening | stand-in photographs',
+      '#menu | beat practical | what can I eat this week and what does it cost | this week\'s four lines with prices: tagliatelle with ragù 16, ravioli with ricotta and lemon 15, pappardelle with mushrooms 17, tiramisu 8 | thread: this week | ground page | family menu | width content | shows the menu as a board in type beside a plate of pasta with ragù | client brief',
+      '#wine | beat stage | what is there to drink | about 120 natural wines, by the glass from 6 euros, bottles from 32 | thread: the glass poured after the plate is ordered | ground page | family split | width content | shows wine glasses on a table in evening light | stand-in photograph',
+      '#room | beat stage | what does the room look like | one room with 40 seats in Leipzig-Plagwitz, See the area | thread: the room at 18:00 | ground page | family photo-gallery | width wide | shows a restaurant room with laid tables in the evening | stand-in photographs',
+      '#private | beat stage | can we come as a group | the private room for up to 14, an enquiry form: evening, guests, email, occasion | thread: one evening for fourteen | ground page | family split | width content | shows a long table laid with glasses and candles | stand-in photograph',
+      '#book | beat close | how do I get a table | Tuesday to Saturday from 18:00, closed Sunday and Monday, the booking form: day, time, guests, name, email | thread: six, the hour again | ground page | family closing-action | width reading | shows a laid table waiting in the evening | stand-in photograph'],
+    story: 'Turn: #afternoon | journey | the afternoon turning into 18:00' },
+  tracewell: { args: ['--page', 'software', '--trade', 'devtool', '--has', 'ui,command,plans:2', '--carry', 'words', '--action', 'link'],
+    brief: 'Website for Tracewell, an open-source tool that shows where a slow web request spends its time across your services, queues and databases. One line to install, works with OpenTelemetry, runs on your own servers. Free for teams; a hosted version from 20 dollars a month. Developers should see a real trace, understand it in a minute, and try it.',
+    rows: ['#top | beat central-view | what is this and does it fit my stack | the Tracewell trace window: recent slow requests with POST /checkout selected and its span waterfall | thread: POST /checkout at 2.31 s, selected | ground page | family hero | width wide | shows the Tracewell trace window with POST /checkout selected | client brief',
+      '#install | beat first-step | how do I start, and does it read what my services already send | the one install line, the OpenTelemetry endpoint it listens on, the first trace arriving | thread: POST /checkout arrives as the first trace | ground page | family code-panel | width reading | shows the install line beside its terminal output | client brief',
+      '#trace | beat next-step | where did the 2.31 seconds go | the request\'s spans across four services, the queue and the database, in three beats | thread: POST /checkout split into its spans | ground page | family wide-product-view | width wide | shows the trace waterfall of POST /checkout sorted into services, queue and database | client brief',
+      '#span | beat result | which part do I fix | the slow database span opened: its statement, the service that sent it, rows and duration | thread: the database span of POST /checkout | ground page | family split | width content | shows the span detail panel with the SQL statement | client brief',
+      '#pricing | beat price | what does it cost, and where does it run | two plans: self-hosted free for teams on your servers, hosted from $20 a month | thread: none | ground page | family pricing | width content | shows the two plans, each with where its traces are stored | client brief',
+      '#close | beat close | what do I do now | the main action and its terms | thread: the next slow request, already traced | ground page | family closing-action | width reading | shows nothing | client brief'],
+    story: ['Shape: work-path; the brief is a product used in a sequence: install in one line, see a real trace, understand it in a minute.',
+      'Thread: one slow request, POST /checkout at 2.31 s (example data): selected in the hero window, arriving as the first trace after the install, opened hop by hop at the turn, read down to its query in #span, and named again in the close.',
+      'Turn: #trace | change | the request\'s one 2.31 s bar fills with its spans hop by hop (services, the queue, the database) until one query is lit as the slow part',
+      'Bookend: the close brings back the hero\'s slow request: the next one arrives already traced, on a server you run.',
+      'Spine:', '- H1: Find the span that made it slow | beat: central-view | section: #top', '- One line, then your first trace | beat: first-step | section: #install | joins the previous by: so',
+      '- Follow it hop by hop | beat: next-step | section: #trace | joins the previous by: then', '- The slow part, down to the query | beat: result | section: #span | joins the previous by: until',
+      '- Free for teams on your own servers | beat: price | section: #pricing | joins the previous by: so', '- Close: Your next slow request, already traced | beat: close | section: #close', '',
+      'Signature: #trace | the one 2.31 s bar of a slow request splitting into its spans and settling into services, queue and database as you scroll | a held stage built in HTML: the trace window pinned in the grid, its bars scrubbed by scroll position through three beats'].join('\n') },
+};
+const rowId = (x) => String(x || '').trim().split(/\s/)[0];
+const beatOf = (c, id) => (/\|\s*beat\s+([\w-]+)/.exec(c.rows.find((r) => rowId(r) === id) || '') || [])[1] || '';
+const plan = (c, dir, seed, extra = [], verbose = false) => {
+  const dot = path.join(dir, '.taste-skill'); fs.mkdirSync(dot, { recursive: true });
+  if (c.rows.length) fs.writeFileSync(path.join(dot, 'sections.txt'), c.rows.join('\n') + '\n');
+  if (c.story && !fs.existsSync(path.join(dot, 'copy.md'))) fs.writeFileSync(path.join(dot, 'copy.md'), '# Copy notes\n\n## Story\n' + c.story + '\n');
+  const out = execFileSync(process.execPath, [path.join(skill, 'scripts', 'start.mjs'), 'plan', '--brief', c.brief, ...c.args, ...(c.rows.length ? ['--section-plan', '.taste-skill/sections.txt'] : []), '--seed', seed, '--no-record', '--no-recent', ...extra], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 240000, env: { ...process.env, TASTE_SKILL_RECENT: 'off', TASTE_SKILL_PLAN: verbose ? 'verbose' : '' } }).replace(/\r\n/g, '\n');
+  return { out, p: JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8')) };
 };
 
 try {
@@ -154,37 +212,7 @@ try {
 
   // ---------------------------------------------------------------- item 2: the opening and the held stage on two rows
   if (want(2)) {
-    const R24 = {
-      feld: { args: ['--page', 'service', '--trade', 'architecture', '--has', 'photo,pictures:6', '--carry', 'words,list,photos', '--action', 'contact', '--last-section', 'form'],
-        brief: 'Website for Atelier Feld, a four-person architecture studio in Vienna. We design and convert small public buildings in timber and reused brick: a village library in the Waldviertel, a timber kindergarten in Graz, a former brewery turned music school in Linz. Eleven competition wins since 2011. Councils and foundations should see the built work, understand how we work with the people who will use a building from the first sketch, and get in touch about a new project.',
-        rows: ['#top | beat range | what is this studio and what has it built | headline, lead naming four architects in Vienna and the three kinds of building, one fact: eleven competition wins since 2011 | thread: the three buildings named | ground page | family hero | width bleed | shows a small public building in timber | stand-in',
-          '#linz | beat example | what does a conversion by this studio look like | the former brewery in Linz opened out of the three buildings: brick halls kept, timber rooms inside, the music school open | thread: the third building opened | ground page | family case-studies | width wide | shows the brewery\'s brick hall converted into a music school | stand-in',
-          '#work | beat remainder | what else have they built | the village library in the Waldviertel and the timber kindergarten in Graz, one fact line each | thread: the other two buildings | ground page | family photo-gallery | width content | shows the timber library and the timber kindergarten | stand-in',
-          '#first-sketch | beat buying | how do they work with the people who will use the building | who sat at the first sketch of each of the three buildings: readers and librarian, teachers and children, music teachers and pupils | thread: all three buildings again, with their users | ground alt | family team | width content | shows the first sketch on the table with its users | brief',
-          '#studio | beat buying | are four people enough for a public building | four architects in one Vienna studio, eleven competition wins since 2011, small buildings only | thread: none | ground page | family about | width reading | shows the studio\'s drawing table | stand-in',
-          '#contact | beat close | how does a project start | the enquiry form: who you are, the building, the town, who will use it | thread: the visitor\'s own first sketch | ground page | family closing-action | width content | shows the enquiry form | brief'],
-        story: 'Turn: #linz | range | the brewery in Linz opened out of the three: brick halls kept, timber rooms inside, a music school' },
-      osteria: { args: ['--page', 'place', '--trade', 'restaurant', '--has', 'photo,pictures:8,names:4,form', '--carry', 'words,list,photos', '--action', 'booking', '--booking', 'table', '--last-section', 'form'],
-        brief: R20.osteria.brief,
-        rows: ['#top | beat arrival | what is this and when can I come | the name, pasta kitchen and wine bar, Leipzig-Plagwitz, Tuesday to Saturday from 18:00, Book a table | thread: the hour, six | ground page | family hero | width wide | shows a plate of fresh pasta on a wooden table | stand-in photograph',
-          '#afternoon | beat stage | why is the pasta worth coming for | made every afternoon: the ravioli filled, then cut and floured, then the laid table at 18:00 | thread: the afternoon turning into 18:00 | ground page | family steps | width wide | shows ravioli being filled, cut ravioli, the laid table in the evening | stand-in photographs',
-          '#menu | beat practical | what can I eat this week and what does it cost | this week\'s four lines with prices: tagliatelle with ragù 16, ravioli with ricotta and lemon 15, pappardelle with mushrooms 17, tiramisu 8 | thread: this week | ground page | family menu | width content | shows the menu as a board in type beside a plate of pasta with ragù | client brief',
-          '#wine | beat stage | what is there to drink | about 120 natural wines, by the glass from 6 euros, bottles from 32 | thread: the glass poured after the plate is ordered | ground page | family split | width content | shows wine glasses on a table in evening light | stand-in photograph',
-          '#room | beat stage | what does the room look like | one room with 40 seats in Leipzig-Plagwitz, See the area | thread: the room at 18:00 | ground page | family photo-gallery | width wide | shows a restaurant room with laid tables in the evening | stand-in photographs',
-          '#private | beat stage | can we come as a group | the private room for up to 14, an enquiry form: evening, guests, email, occasion | thread: one evening for fourteen | ground page | family split | width content | shows a long table laid with glasses and candles | stand-in photograph',
-          '#book | beat close | how do I get a table | Tuesday to Saturday from 18:00, closed Sunday and Monday, the booking form: day, time, guests, name, email | thread: six, the hour again | ground page | family closing-action | width reading | shows a laid table waiting in the evening | stand-in photograph'],
-        story: 'Turn: #afternoon | journey | the afternoon turning into 18:00' },
-    };
-    const cases = { ...R24, chasa: R20.chasa, saal: R20.saal, osteria20: R20.osteria };
-    const rowId = (x) => String(x || '').trim().split(/\s/)[0];
-    const beatOf = (c, id) => (/\|\s*beat\s+([\w-]+)/.exec(c.rows.find((r) => rowId(r) === id) || '') || [])[1] || '';
-    const plan = (c, dir, seed, extra = [], verbose = false) => {
-      const dot = path.join(dir, '.taste-skill'); fs.mkdirSync(dot, { recursive: true });
-      fs.writeFileSync(path.join(dot, 'sections.txt'), c.rows.join('\n') + '\n');
-      if (c.story && !fs.existsSync(path.join(dot, 'copy.md'))) fs.writeFileSync(path.join(dot, 'copy.md'), '# Copy notes\n\n## Story\n' + c.story + '\n');
-      const out = execFileSync(process.execPath, [path.join(skill, 'scripts', 'start.mjs'), 'plan', '--brief', c.brief, ...c.args, '--section-plan', '.taste-skill/sections.txt', '--seed', seed, '--no-record', '--no-recent', ...extra], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 240000, env: { ...process.env, TASTE_SKILL_RECENT: 'off', TASTE_SKILL_PLAN: verbose ? 'verbose' : '' } }).replace(/\r\n/g, '\n');
-      return { out, p: JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8')) };
-    };
+    const cases = { feld: R24.feld, osteria: R24.osteria, chasa: R20.chasa, saal: R20.saal, osteria20: R20.osteria };
     let n = 0, dealt = 0, moved = 0, sample = null;
     for (const [name, c] of Object.entries(cases)) for (let i = 0; i < 6; i++) {
       const dir = path.join(work, 'rows', name + '-' + i), { p } = plan(c, dir, name + '-s' + i);
@@ -235,6 +263,108 @@ try {
       assert.match(fails(body)[0] || '', /lands on #afternoon \(data-op-next\) and a held stage/, 'a held stage ' + what + ' passes the gate');
     ok(`item 2: ${n} plans, ${dealt} with an opening, none on the held stage's row; ${moved} whose Turn line names the opening's row hold the stage on a later row (the architecture line names it, a kept plan keeps it and follows a moved Turn line, never onto the opening's row); no free row, no opening; deal-drift FAILs a stage on, in or round the landing`);
   }
+
+  // ---------------------------------------------------------------- item 3: the kit and the deal agree, one rule each
+  if (want(3)) {
+    const done = [];
+    // a. no held stage counts its steps: the architecture skeletons and demos, and every kit section that holds its
+    //    steps (data-scroll="steps" beside a [data-stage]), read without comments, styles and scripts
+    {
+      const visible = (f) => read(f).replace(/<!--[\s\S]*?-->/g, '').replace(/<(style|script)\b[\s\S]*?<\/\1>/g, '');
+      const arch = path.join(assets, 'architecture');
+      const files = [...fs.readdirSync(arch).filter((f) => f.endsWith('.html')).map((f) => path.join(arch, f)), ...fs.readdirSync(path.join(arch, 'demo')).filter((f) => f.endsWith('.html')).map((f) => path.join(arch, 'demo', f)),
+        ...fs.readdirSync(path.join(assets, 'sections')).filter((f) => f.endsWith('.html')).map((f) => path.join(assets, 'sections', f)).filter((f) => { const s = visible(f); return /data-scroll="steps"/.test(s) && /data-stage/.test(s); })];
+      const counted = files.filter((f) => />\s*0\d\s*</.test(visible(f))).map((f) => path.relative(assets, f));
+      assert.deepEqual(counted, [], 'a held stage counts its steps 01, 02: ' + counted.join(', '));
+      const { architectureLines, readArchitectures } = await import('../skills/taste-skill/scripts/architecture.mjs');
+      const ib = readArchitectures().find((a) => a.id === 'indexed-build');
+      const lines = architectureLines({ pick: ib, why: 'test', pool: [] }, { turnRow: '#day', big: 'architecture' }).join(' ');
+      assert.ok(!/a number, a name/.test(lines) && /never 01, 02/.test(lines) && !/numbered list/.test(read(path.join(skill, 'references', 'architecture.md'))), 'the indexed-build line or architecture.md still asks a numbered list');
+      done.push(`no held stage of ${files.length} counts 01, 02`);
+    }
+    // b. the object-flank hero: a lead under the name and the terms under the price, as the hero rule asks
+    {
+      const t = read(path.join(assets, 'layout', 'hero-object-flank.html'));
+      assert.match(t, /<div class="hb-flank__name"[^>]*>\s*<h1[\s\S]*?<\/h1>\s*<p class="hero__lead">[^<]{20,}<\/p>/, 'object-flank has no lead under its name');
+      const h = JSON.parse(read(path.join(assets, 'layout', 'heroes-b.json'))).heroes.find((x) => x.id === 'object-flank');
+      assert.ok(/lead/.test(h.job) && /lead/.test(h.grid.name) && /terms/.test(h.grid.buy), 'heroes-b.json object-flank: no lead slot or terms in its job and grid');
+      done.push('object-flank takes a lead and terms');
+    }
+    // c. beside a quiet hero whose headline is not the name, no statement heading over the h1
+    {
+      const sd = await import('../skills/taste-skill/scripts/scene-deal.mjs');
+      const quiet = sd.typeUse({ display: 'Archivo', heroPx: 52 }).lines[0] + ' ' + sd.typeEventLines({}, { heroPx: 52 })[0];
+      assert.ok(!/3\.5 to 5vw/.test(quiet) && /never larger than the h1/.test(quiet) && /52px/.test(quiet), 'a quiet 52px hero is still asked statement headings at 3.5 to 5vw: ' + quiet);
+      for (const o of [{ heroPx: 52, nameHero: true }, { heroPx: 100 }, {}]) assert.match(sd.typeUse({ display: 'Archivo', ...o }).lines[0], /every statement heading \(3\.5 to 5vw/);
+      const { out } = plan({ ...R24.feld, args: ['--page', 'product', '--trade', 'consumer-product', '--has', 'object,form', '--action', 'order'], brief: 'Website for Nordlicht, a small Hamburg company that makes one product: a reading lamp machined from a single block of aluminium. 290 euros.', rows: [], story: '' }, path.join(work, 'flank'), 'flank', ['--hero', 'object-flank'], true);
+      assert.match(out, /^ {2}type use .*every statement heading at that size or under \(never larger than the h1/m, 'the plan with a quiet object-flank hero asks statement headings over its h1');
+      done.push('a quiet hero\'s plan asks no heading over its h1');
+    }
+    // d. every section after the hero takes the page ground unless dealt another (r24 Kalkhof): a held stage's track
+    //    between a dark scene and a light one stands on the page ground, not the dark one before it
+    {
+      const { size, open, ev } = await browser();
+      await size(1440, 900);
+      const tall = (h) => `style="height:${h}vh"`;
+      await open('grounds.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Grounds</title><style>:root{--p-bg:#f3efe6;--bg:#f3efe6;--p-inv-bg:#1c1b19;--p-ink:#1a1a1a;--ink:#1a1a1a}body{margin:0;font:18px/1.5 sans-serif}section{box-sizing:border-box;padding:40px}</style>
+        <link rel="stylesheet" href="assets/scene/scene.css"></head><body><main>
+        <section class="hero" ${tall(100)}><h1>Grounds</h1></section>
+        <section id="dark" data-scene="split" data-ground="--p-inv-bg" ${tall(120)}><h2>Dark</h2></section>
+        <section id="day" data-ar-track ${tall(260)}><h2>The day</h2></section>
+        <section id="light" data-scene="quiet" data-ground="--p-bg" ${tall(120)}><h2>Light</h2></section>
+        </main><script src="assets/scene/scene.js"></script></body></html>`);
+      const at = await ev(`(async () => { const t = document.getElementById('day'), y = t.getBoundingClientRect().top + scrollY + t.offsetHeight / 2 - innerHeight / 2; scrollTo(0, y); for (let i = 0; i < 6; i++) await new Promise(r => requestAnimationFrame(() => r())); await new Promise(r => setTimeout(r, 300));
+        return getComputedStyle(document.body).backgroundColor; })()`);
+      const rgb = (at.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+      assert.ok(rgb.length === 3 && rgb.every((c, i) => Math.abs(c - [0xf3, 0xef, 0xe6][i]) <= 3), 'a held stage\'s track without data-ground stands on ' + at + ', not the page ground');
+      done.push('a track between a dark and a light scene stands on the page ground');
+    }
+    // e. one ground on the close: a close dealt a ground other than the page's takes no gradient (r24 Tracewell: the
+    //    afterlight band on a close in the brand colour)
+    {
+      let off = 0;
+      for (const seed of ['0e0635371c64b6cc', 'tw1', 'tw2', 'tw3']) {
+        const { p } = plan(R24.tracewell, path.join(work, 'close-' + seed), seed);
+        const ground = p.scenes.at(-1)?.ground || '--p-bg';
+        if (ground !== '--p-bg') { off++; assert.notEqual(p.gradient?.slot, 'close', seed + ': the close on ' + ground + ' also takes the ' + p.gradient?.preset + ' gradient'); }
+      }
+      assert.ok(off >= 1, 'no Tracewell plan dealt its close a ground of its own');
+      done.push(`${off} closes on a ground of their own, none with a gradient`);
+    }
+    // f. an enquiry brief deals its form the first time; the flag given later keeps the deal (r24 Feld)
+    {
+      const feld = { ...R24.feld, args: R24.feld.args.filter((a, i, all) => a !== '--last-section' && all[i - 1] !== '--last-section') };
+      const dir = path.join(work, 'enquiry');
+      const first = plan(feld, dir, 'enq', [], true);
+      assert.equal(first.p.deal.inputs['last-section'], 'form', 'the enquiry brief is not dealt its form the first time');
+      assert.match(first.out, /^ {2}close +none: the final form section is the close/m);
+      const again = plan(feld, dir, 'enq', ['--last-section', 'form']);
+      assert.ok(/^KEPT from plan\.json/m.test(again.out) && again.p.palette === first.p.palette && again.p.hero === first.p.hero, 'the flag given later deals the page again');
+      done.push('an enquiry brief closes on its form at once, the flag later keeps the deal');
+    }
+    // g. a headline of links names neither who nor what: its lead names the client (r24 Feld)
+    {
+      const OTHERS = ['--no-visuals', '--no-address', '--no-rhythm', '--no-motion-hooks', '--no-area', '--no-basics', '--no-story', '--no-choices', '--no-rules'];
+      const site = (await browser()).site;
+      const hero = (h1, lead) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Atelier Feld: architects in Vienna</title></head><body>
+        <header class="nav"><a class="nav__logo" href="#top">Atelier Feld</a></header><main id="top"><section class="hero" data-hero-scale="quiet"><h1>${h1}</h1><p class="hero__lead">${lead}</p><a class="btn" href="#contact">Start a project</a></section>
+        <section id="linz"><h2>Linz kept its old brewery</h2><p>A former brewery in Linz, now a music school, eleven competition wins since 2011.</p></section><section id="contact"><h2>Bring the people who will use it</h2><p>Write to us about the building.</p></section></main></body></html>`;
+      const headline = async (name, html) => {
+        fs.writeFileSync(path.join(site, name + '.html'), html);
+        const r = await runCheck([path.join(skill, 'scripts/consistency.mjs'), path.join(site, name + '.html'), '--quick', '--widths', '1440', '--json', '--no-sweep', '--no-narrow', '--category', 'architects', '--profile', path.join(work, 'cc-profile'), '--out', path.join(work, 'cc-' + name), ...OTHERS], work, 480000);
+        if (r.timedOut || ![0, 1].includes(r.status)) throw new Error(name + ': ' + (r.error || r.stderr));
+        return JSON.parse(r.stdout.slice(r.stdout.indexOf('{'))).widths.flatMap((w) => w.findings).filter((x) => x.check === 'copy-headline' && /links/.test(x.msg || ''));
+      };
+      const doors = '<a href="#waldviertel">Library</a> <a href="#graz">Kindergarten</a> <a href="#linz">Music school</a>';
+      const bad = await headline('doors-no-name', hero(doors, 'Four architects in Vienna, designing and converting small public buildings in timber and reused brick.'));
+      assert.ok(bad.length === 1 && bad[0].sev === 'FAIL' && /does not name Atelier Feld/.test(bad[0].msg), 'a doors h1 whose lead does not name the client passes: ' + JSON.stringify(bad));
+      assert.deepEqual(await headline('doors-name', hero(doors, 'Atelier Feld: four architects in Vienna who design and convert small public buildings in timber.')), [], 'a doors h1 whose lead names the client FAILs');
+      assert.deepEqual(await headline('claim', hero('Small public buildings in timber', 'Four architects in Vienna who design and convert them with the people who use them.')), [], 'a headline that says what it does FAILs');
+      done.push('a doors h1 FAILs copy-headline until its lead names the client');
+    }
+    ok('item 3: ' + done.join('; '));
+  }
+
 } catch (e) { failed = e; }
 finally {
   try { await chrome?.b.close(); } catch {}

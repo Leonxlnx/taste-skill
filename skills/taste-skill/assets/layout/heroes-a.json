@@ -734,7 +734,7 @@
    "name": "Picture with two to four doors",
    "from": "Restaurants, makers and studios whose first screen is a full-bleed picture carrying nothing but two to four large word links: the visitor picks a way in",
    "demo": "hero-bleed-doors.html",
-   "job": "The picture fills the screen. Two to four word links, one word each, stand in one centred row at 96px (the h1); one small line under them says what the business is, and one button holds the main action.",
+   "job": "The picture fills the screen. Two to four word links, one word each, stand in one centred row at 96px (the h1); one small line under them names the client and says what the business is (the doors say neither: \"Ofenhaus, a wood-oven bakery in Freiburg\"), and one button holds the main action.",
    "types": {
     "place": 3,
     "service": 2,
@@ -799,7 +799,7 @@
    "mistakes": [
     "more than four doors",
     "doors with vague names (Discover, Explore, More)",
-    "no line saying what the business is",
+    "a lead without the client's name or what the business is: the doors name neither (the gate's copy-headline FAILs it)",
     "a door of two or three words: the row breaks",
     "a second button",
     "a picture with one clear subject: the words cover it"

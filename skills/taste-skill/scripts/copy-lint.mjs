@@ -940,7 +940,7 @@ function lintRead(R, isHtml) {
   endRun();
   if (strips.length) add('WARN', 'copy-stat-strip', strips, `stat strip x${strips.length}`, 'a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out');
   const numbered = R.lines.filter((l) => /^0\d\.?$/.test(l.text)).length;
-  if (numbered >= 6) add('WARN', 'copy-numbered', numbered, `${numbered} step numbers`, 'number only steps that happen in order');
+  if (numbered >= 6) add('WARN', 'copy-numbered', numbered, `${numbered} step numbers`, 'name each step in its own words, or by its hour or date; never 01, 02 counters (SKILL.md, Never)');
 
 
   // ---- people and names, mocks included

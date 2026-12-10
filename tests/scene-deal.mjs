@@ -214,8 +214,10 @@ try {
       else assert(!['kalkwand', 'halde', 'osteria'].includes(name), name + ': a page with photographs without the photos lines');
       // fix-37 item 2: the pairing with how each face is used, and the heading roles name the display face and their sizes
       // (clean-1 item 1: calm sizes, the statement 3.5 to 5vw, the hero up to 7vw, no giant display words)
-      assert(/^  type use +\S.*the hero headline \(up to 7vw\), every statement heading \(3\.5 to 5vw/m.test(out) && p.typeUse, name + ': the plan prints the type use line');
-      assert(/headings: D display \(\.h-display\) 5 to 7vw on one line in \S.* S statement \(\.h-statement\) 3\.5 to 5vw in \S/.test(out), name + ': the heading roles name the display face and their sizes');
+      // (clean-8c item 3: beside a quiet hero that is not the name, the statement stands at the h1's size or under)
+      const quietHero = /^  type use +\S.*the hero headline \(about \d+px at 1440, the largest heading of the page\), every statement heading at that size or under \(never larger than the h1/m.test(out);
+      assert((quietHero ? p.heroScale === 'quiet' : /^  type use +\S.*the hero headline \(up to 7vw\), every statement heading \(3\.5 to 5vw/m.test(out)) && p.typeUse, name + ': the plan prints the type use line');
+      assert((quietHero ? /headings: D display \(\.h-display\) 5 to 7vw on one line in \S.* S statement \(\.h-statement\) at the h1’s \d+px or under \(the hero is quiet\) in \S/ : /headings: D display \(\.h-display\) 5 to 7vw on one line in \S.* S statement \(\.h-statement\) 3\.5 to 5vw in \S/).test(out), name + ': the heading roles name the display face and their sizes');
       assert(!/ mono | Mono /.test(p.typeUse) || /code only/.test(p.typeUse), name + ': a mono outside code: ' + p.typeUse);
       assert(/Built as dealt: its data-ar-track/.test(out), name + ': the architecture line says built as dealt');
       rows.push(name + ' ' + seed.slice(-1) + ': ' + p.hero + ' / ' + p.picture.id + ' / ' + p.architecture + ' / big ' + p.big.id + ' on ' + p.big.row + ' / ' + p.scenes.map((s) => s.role + ':' + s.heading[0]).join(' '));

@@ -216,7 +216,7 @@
   ],
   "form": "steps",
   "needs": {
-   "steps": "3 steps, a title, two lines and one fact each"
+   "steps": "3 steps, each at its own hour, day or year (the figure rolls to it; never a count), a title, two lines and one fact each"
   },
   "motion": [
    "reveal:lines",
@@ -224,7 +224,7 @@
    "scroll:steps",
    "scroll:sticky"
   ],
-  "summary": "Three steps run down the left columns while one giant numeral stays in the middle of the screen on the right and rolls to each step's number as it passes; without motion and on a phone each step carries its own numeral."
+  "summary": "Three steps run down the left columns while one giant figure stays in the middle of the screen on the right and rolls to each step's own hour, day or year as it passes (never a count, 01, 02); without motion and on a phone each step carries its own."
  },
  {
   "id": "sec-product-view-window-cut-by-edge",
@@ -467,7 +467,7 @@
   ],
   "form": "steps",
   "needs": {
-   "steps": "4 steps, a title of 3-6 words, one sentence and one short fact each",
+   "steps": "4 steps, a title of 3-6 words and a short name of one or two words for the rail, one sentence and one short fact each",
    "photos": "4 photographs at 4:3, one per step",
    "demoPhotos": [
     "assets/photos/img/m61754292-1200.webp",
@@ -483,7 +483,7 @@
    "scroll:sticky",
    "state:crossfade"
   ],
-  "summary": "A centred heading over a held stage in three parts: a thin rail of four numbers at the left edge, one photograph on an offset tinted block in the middle, and the step's title, one sentence and one fact beside it; the photograph and the words change as each step passes and the rail marks where you are."
+  "summary": "A centred heading over a held stage in three parts: a thin rail of the four steps' short names at the left edge (never numbers), one photograph on an offset tinted block in the middle, and the step's title, one sentence and one fact beside it; the photograph and the words change as each step passes and the rail marks where you are."
  },
  {
   "id": "sec-photo-story-fixed-photo-card-over",
