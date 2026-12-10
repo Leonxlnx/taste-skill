@@ -12,8 +12,12 @@
 //   try { await b.ready; const { targetId } = await b.call('Target.createTarget', { url: 'about:blank' }); ... }
 //   finally { await b.close(); }
 //
-//   b.send(method, params, sessionId)       the raw answer { id, result } or { id, error }
+//   b.send(method, params, sessionId, ms)   the raw answer { id, result } or { id, error }; no answer in ms (default
+//                                           CALL_MS, 3 minutes) is { error: { timeout } }: no call ever waits for ever
 //   b.call(method, params, sessionId, ms)   the result; an error answer or no answer in ms (default 30 s) rejects
+// Every error names the method. When the pipe closes or Chrome exits (it crashed, or something killed it), every call
+// still waiting gets its error at once ("Runtime.evaluate: the browser exited"), and every later call too; the same for
+// one tab whose renderer crashed or that was closed (a crashed tab's calls are otherwise never answered).
 //   b.on(fn)                                every event ({ method, params, sessionId }); returns a function that stops it
 //   b.kill()                                stops it now (sync), for a guard timer or an exit handler
 import fs from 'node:fs';
@@ -44,8 +48,13 @@ export function findBrowser() {
 export const HEADLESS = ['--headless=new', '--no-first-run', '--no-default-browser-check'];
 export const CPU_GL = ['--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 
+// the longest any one call may wait for its answer when the caller names no time: no call of any script takes that long,
+// and one that does has lost its answer (a hung tab, a renderer that died without saying so, a lost reply)
+export const CALL_MS = 180000;
+
 let runs = 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const secs = (ms) => (ms >= 60000 && ms % 60000 === 0 ? `${ms / 60000} min` : `${Math.round(ms / 1000)} s`);
 function removeDir(dir) {
   for (let i = 0; i < 40; i++) {
     try { fs.rmSync(dir, { recursive: true, force: true }); } catch { /* still held */ }
@@ -76,12 +85,21 @@ export function startChrome(options = {}) {
   const child = startBrowser(exe, flags, { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
   const toChrome = child.stdio[3], fromChrome = child.stdio[4];
   const pending = new Map(), listeners = new Set();
-  let id = 0, buf = '', closed = false, removed = false, exitCode = null;
+  let id = 0, buf = '', closed = false, closedWhy = '', removed = false, exitCode = null;
+  // the pipe closed or Chrome exited: every call still waiting is answered with the reason now, never left to its timer
   const fail = (why) => {
     if (closed) return;
-    closed = true;
-    for (const p of pending.values()) { clearTimeout(p.t); p.resolve({ id: p.id, error: { message: why } }); }
+    closed = true; closedWhy = why;
+    for (const p of pending.values()) { clearTimeout(p.t); p.resolve({ id: p.id, error: { message: `${p.method}: ${why}`, closed: true } }); }
     pending.clear();
+  };
+  // a tab whose renderer crashed never answers again (Chrome sends Inspector.targetCrashed and leaves its calls
+  // unanswered), and a closed tab's session is gone: their calls are answered with the reason now, and every later one
+  const gone = new Map();
+  const lose = (sid, why) => {
+    if (gone.has(sid)) return;
+    gone.set(sid, why);
+    for (const p of [...pending.values()]) if (p.sid === sid) { pending.delete(p.id); clearTimeout(p.t); p.resolve({ id: p.id, error: { message: `${p.method}: ${why}`, closed: true } }); }
   };
   fromChrome.setEncoding('utf8');
   fromChrome.on('data', (chunk) => {
@@ -90,8 +108,10 @@ export function startChrome(options = {}) {
     for (const raw of parts) {
       if (!raw) continue;
       let m; try { m = JSON.parse(raw); } catch { continue; }
-      if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); clearTimeout(p.t); p.resolve(m); }
-      else if (m.method) for (const fn of [...listeners]) { try { fn(m); } catch { /* a listener's own fault */ } }
+      if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); clearTimeout(p.t); p.resolve(m); continue; }
+      if (m.method === 'Inspector.targetCrashed' && m.sessionId) lose(m.sessionId, 'the tab crashed (its renderer died)');
+      else if (m.method === 'Target.detachedFromTarget' && m.params && m.params.sessionId) lose(m.params.sessionId, 'the tab was closed');
+      if (m.method) for (const fn of [...listeners]) { try { fn(m); } catch { /* a listener's own fault */ } }
     }
   });
   fromChrome.on('error', () => fail('the browser pipe failed'));
@@ -100,18 +120,22 @@ export function startChrome(options = {}) {
   child.on('error', (e) => fail('the browser did not start: ' + e.message));
   const exited = new Promise((r) => child.once('exit', (c) => { exitCode = c ?? -1; fail('the browser exited'); r(); }));
 
-  // the raw answer; never rejects (an error answer, a closed pipe or ms without an answer is { error })
-  const send = (method, params = {}, sessionId, ms = 0) => new Promise((resolve) => {
-    if (closed) return resolve({ id: 0, error: { message: 'the browser is closed' } });
-    const i = ++id;
-    const t = ms > 0 ? setTimeout(() => { pending.delete(i); resolve({ id: i, error: { message: 'CDP timeout: ' + method, timeout: true } }); }, ms) : null;
-    pending.set(i, { id: i, resolve, t });
+  // the raw answer; never rejects (an error answer, a closed pipe or ms without an answer is { error }). ms 0 or none is
+  // CALL_MS: every call has a time
+  const send = (method, params = {}, sessionId, ms = CALL_MS) => new Promise((resolve) => {
+    if (closed) return resolve({ id: 0, error: { message: `${method}: ${closedWhy || 'the browser is closed'}`, closed: true } });
+    if (sessionId && gone.has(sessionId)) return resolve({ id: 0, error: { message: `${method}: ${gone.get(sessionId)}`, closed: true } });
+    const i = ++id, lim = ms > 0 ? ms : CALL_MS;
+    const t = setTimeout(() => { pending.delete(i); resolve({ id: i, error: { message: `CDP timeout: ${method} had no answer in ${secs(lim)}`, timeout: true } }); }, lim);
+    pending.set(i, { id: i, method, sid: sessionId, resolve, t });
     try { toChrome.write(JSON.stringify(sessionId ? { id: i, method, params, sessionId } : { id: i, method, params }) + '\0'); }
-    catch (e) { pending.delete(i); clearTimeout(t); resolve({ id: i, error: { message: e.message } }); }
+    catch (e) { pending.delete(i); clearTimeout(t); resolve({ id: i, error: { message: `${method}: ${e.message}`, closed: true } }); }
   });
+  // an error message that already names its method (a timeout, a closed browser) is kept as it is
+  const named = (method, err) => (err.timeout || err.closed ? err.message : `${method}: ${err.message}`);
   const call = async (method, params = {}, sessionId, ms = 30000) => {
     const m = await send(method, params, sessionId, ms);
-    if (m.error) { const e = new Error(m.error.timeout ? m.error.message : `${method}: ${m.error.message}`); e.cdp = m.error; throw e; }
+    if (m.error) { const e = new Error(named(method, m.error)); e.cdp = m.error; throw e; }
     return m.result;
   };
   const on = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
@@ -141,5 +165,5 @@ export function startChrome(options = {}) {
     return m.result;
   })();
   ready.catch(() => { /* the caller awaits it */ });
-  return { pid: child.pid, child, profile, exe, ready, send, call, on, close, kill, get closed() { return closed; } };
+  return { pid: child.pid, child, profile, exe, ready, send, call, named, on, close, kill, get closed() { return closed; }, get pending() { return pending.size; } };
 }

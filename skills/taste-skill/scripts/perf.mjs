@@ -248,7 +248,7 @@ async function measure(chrome, url, W, H, nogl = false, smooth = false) {
   await Promise.race([loaded, sleep(25000)]);
   // ready: the page's own data-ready flag, or every visible effect near the viewport mounted (or showing its fallback), at most 10 s
   const waiting0 = await E(SETTLE(300, 10000));
-  await E('document.fonts ? document.fonts.ready.then(() => 1) : 1');
+  await E('document.fonts ? Promise.race([document.fonts.ready.then(() => 1), new Promise((r) => setTimeout(r, 5000, 0))]) : 1');
   await sleep(400);
   const atLoad = await E(SNAP);
   const loadReqs = reqs.size;

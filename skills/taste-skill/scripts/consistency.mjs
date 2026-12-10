@@ -4685,7 +4685,7 @@ class CDP {
   get closed() { return this.b.closed; }
   async send(method, params = {}, sessionId, ms = 30000) {
     const m = await this.b.send(method, params, sessionId, ms);
-    if (m.error) throw new Error(m.error.message);
+    if (m.error) throw new Error(this.b.named(method, m.error));
     return m.result;
   }
   on(sid, method, fn) { const k = (sid || '') + '|' + method; if (!this.listeners.has(k)) this.listeners.set(k, new Set()); this.listeners.get(k).add(fn); return () => this.listeners.get(k).delete(fn); }
@@ -4829,6 +4829,9 @@ const IO_HOOK = `(() => {
   window.IntersectionObserver = W;
 })();`;
 
+// the page's fonts, waited for 5 s at most: a page promise the checker awaits always races a timer of its own (a font
+// request that never answers keeps document.fonts.ready pending for minutes)
+const FONTS_READY = 'document.fonts ? Promise.race([document.fonts.ready.then(() => 1), new Promise((r) => setTimeout(r, 5000, 0))]) : 1';
 class Tab {
   static async open(cdp, { width, height, mobile = false, net = false }) {
     const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank', newWindow: true });
@@ -10398,7 +10401,7 @@ async function glFallbackPass(cdp, helper, { w: width, h }) {
   const F = [], errors = [], seen = new Set(); let hosts = 0, asked = 0, n = 0;
   try {
     await tab.goto(url);
-    await tab.eval('document.fonts ? document.fonts.ready.then(() => 1) : 1', 15000).catch(() => {});
+    await tab.eval(FONTS_READY, 15000).catch(() => {});
     await waitReady(tab);
     await sleep(1200);
     await tab.eval(browserLib);
@@ -10456,7 +10459,7 @@ async function slowPass(cdp, helper) {
     await tab.send('Network.setCacheDisabled', { cacheDisabled: true }).catch(() => {});
     await tab.send('Network.emulateNetworkConditions', { offline: false, latency: 400, downloadThroughput: Math.round(1.6e6 / 8), uploadThroughput: Math.round(0.75e6 / 8), connectionType: 'cellular4g' }).catch(() => {});
     await tab.goto(url, 90000);
-    await tab.eval('document.fonts ? document.fonts.ready.then(() => 1) : 1', 15000).catch(() => {});
+    await tab.eval(FONTS_READY, 15000).catch(() => {});
     await sleep(600);
     await tab.eval(`window.__ccslow = { seen: new Map() }; 1`);
     const probe = `(() => {
@@ -10540,7 +10543,7 @@ async function reducedPass(cdp, helper, { w: width, h }) {
   try {
     await tab.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     await tab.goto(url);
-    await tab.eval('document.fonts ? document.fonts.ready.then(() => 1) : 1', 15000).catch(() => {});
+    await tab.eval(FONTS_READY, 15000).catch(() => {});
     await waitReady(tab);
     await sleep(1500);
     await tab.eval(browserLib);
@@ -10687,7 +10690,7 @@ async function hiddenWalk(cdp, helper, { w: width, h }, how, skip = new Set(), f
     else if (how === 'reduced') await tab.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     else await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: 'window.IntersectionObserver = class { constructor() {} observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } }; window.IntersectionObserverEntry = window.IntersectionObserverEntry || function () {};' }).catch(() => {});
     await tab.goto(url);
-    await tab.eval('document.fonts ? document.fonts.ready.then(() => 1) : 1', 15000).catch(() => {});
+    await tab.eval(FONTS_READY, 15000).catch(() => {});
     if (how==='still') {
       const findings = await tab.eval(layoutRules+'\n;window.lyRules.still('+JSON.stringify(finals || {})+')');
       return {F:findings.map(browserFinding),errors,read:1};
@@ -10895,7 +10898,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
   };
   try {
     await tab.goto(url);
-    await tab.eval('document.fonts ? document.fonts.ready.then(() => 1) : 1', 15000).catch(() => {});
+    await tab.eval(FONTS_READY, 15000).catch(() => {});
     await waitReady(tab);
     await sleep(1800);
     await tab.eval(browserLib);
@@ -12051,7 +12054,7 @@ async function sweepWidth(cdp, w) {
   const F = [], errors = []; let shot = null, vw = w, vh = height;
   try {
     await tab.goto(url);
-    await tab.eval('document.fonts ? document.fonts.ready.then(() => 1) : 1', 15000).catch(() => {});
+    await tab.eval(FONTS_READY, 15000).catch(() => {});
     await waitReady(tab);
     await sleep(1500);
     await tab.eval(browserLib);
@@ -12121,7 +12124,7 @@ async function narrowPass(cdp, helper, w) {
   let n = 0;
   try {
     await tab.goto(url);
-    await tab.eval('document.fonts ? document.fonts.ready.then(() => 1) : 1', 15000).catch(() => {});
+    await tab.eval(FONTS_READY, 15000).catch(() => {});
     await waitReady(tab);
     await sleep(1200);
     const H = await tab.eval('document.scrollingElement.scrollHeight');
@@ -12209,7 +12212,7 @@ try {
         const errors = [];
         cdp.on(tab.sid,'Runtime.exceptionThrown',e => errors.push(e.exceptionDetails.exception?.description || e.exceptionDetails.text));
         await tab.goto(url);
-        await tab.eval('document.fonts.ready.then(()=>true)');
+        await tab.eval(FONTS_READY, 15000).catch(() => {});
         await sleep(550);
         const observations = await tab.eval('('+inspectParts.toString()+')().concat(window.readMotionAudit())');
         const findings = observations.map(f=>({check:f.rule,sel:f.where,msg:f.detail,sev:f.sev}));

@@ -331,7 +331,7 @@ try {
   await S('Page.navigate', { url });
   await Promise.race([loaded, sleep(20000)]);
   await ev(`new Promise(r => { const t = performance.now(); (function w() { if (document.documentElement.dataset.ready || performance.now() - t > 6000) r(); else setTimeout(w, 50); })(); })`);
-  await ev('document.fonts ? document.fonts.ready.then(() => 1) : 1');
+  await ev('document.fonts ? Promise.race([document.fonts.ready.then(() => 1), new Promise((r) => setTimeout(r, 5000, 0))]) : 1');
   await sleep(600);
   // no smooth scrolling and no snapping while shooting: every screen lands where it is asked to
   await ev(`(() => { const s = document.createElement('style'); s.id = '__shoot-scroll'; s.textContent = 'html, body, html * { scroll-behavior: auto !important; scroll-snap-type: none !important; }'; document.head.appendChild(s); return 1; })()`);
