@@ -131,6 +131,10 @@ line names it). Build that one as one of these, which the gate reads as a pictur
 - `.edge-split > .edge-photo` or `.colour-half > .edge-photo`: the picture to the screen edge, words on the other half
   (`data-scene="split"`).
 
+Each carries its own line (clean-8b; r24 Kalkhof f9: a grey stub and a hill, no words): a statement or a caption at
+16px or more that is on the screen with the picture, never a photograph alone for a screen; the gate's
+`wordless-screen` FAILs two half-screen steps in a row with no line of 16px or more (references/motion.md).
+
 ## The wordmark
 
 The client's name drawn with `type.mjs wordmark --move auto`, in the header at nav size and once large on the hero, the

@@ -10,8 +10,11 @@
                                 on stays .was-on: the layers of an indexed build stay in)
      --ar-cx --ar-cy --ar-cz    where the stage's camera (.ar-cam) stands, from the step's data-ar-view="x y zoom"
      data-ar-under-nav          on a track while it runs under the bar (a clear bar over a backdrop)
-     data-ar-lead="<0 to .5>"   on a track: its next step is taken that much earlier (chapter-half .3: the panel takes the
-                                next chapter's tone before that chapter's words reach it)
+     data-ar-lead="<0 to .5>"   on a track: its next state is taken that much earlier (chapter-half .3: the panel takes the
+                                next chapter's tone before that chapter's words reach it); the steps, the words, switch at
+                                the middle of the screen, the next beat's words crossing in as the last leave (clean-8b
+                                item 2; r24 Feld f3: with the lead on the words too, the last chapter's words went while
+                                the next one's were still under the fold, an empty half between two beats)
      the growing line           a track data-ar-track="line" (growing-line): its svg.ar-line__svg path is laid from
                                 [data-ar-line-from] ("<x%> <y%>" of that element, default its foot's middle) to
                                 above the first line of [data-ar-line-to], and --ar-p runs 0 to 1 from the top of the
@@ -33,11 +36,12 @@
   }));
   let on = null, queued = false;
 
-  const setAt = (t, i) => {
-    if (t.at === i) return;
-    t.at = i;
+  // i: the state the track is at; w: the step whose words show (the same, unless the track leads its states)
+  const setAt = (t, i, w = i) => {
+    if (t.at === i && t.atw === w) return;
+    t.at = i; t.atw = w;
     t.el.setAttribute('data-ar-at', String(i));
-    for (const s of t.steps) { const n = +s.getAttribute('data-ar-step'); s.classList.toggle('is-on', n === i); s.classList.toggle('was-on', n < i); }
+    for (const s of t.steps) { const n = +s.getAttribute('data-ar-step'); s.classList.toggle('is-on', n === w); s.classList.toggle('was-on', n < w); }
     for (const s of t.states) { const n = +s.getAttribute('data-ar-state'); s.classList.toggle('is-on', n === i); s.classList.toggle('was-on', n < i); }
     // the sideways row's panels: the one at the middle carries the words (one beat at a time, clean-6b item 1)
     if (t.kind === 'sideways' && t.panels) t.panels.forEach((el, n) => { el.classList.toggle('is-on', n === i); el.classList.toggle('was-on', n < i); });
@@ -169,7 +173,7 @@
         else if (mid >= c[c.length - 1]) x = c.length - 1 + clamp((mid - c[c.length - 1]) / vh, 0, 2);
         else { let i = 0; while (mid > c[i + 1]) i++; x = i + (mid - c[i]) / (c[i + 1] - c[i]); }
         t.el.style.setProperty('--ar-x', x.toFixed(3));
-        setAt(t, clamp(Math.round(x + t.lead), 0, c.length - 1));
+        setAt(t, clamp(Math.round(x + t.lead), 0, c.length - 1), clamp(Math.round(x), 0, c.length - 1));
       } else if (t.el.hasAttribute('data-ar-two')) {
         setAt(t, p > .5 ? 1 : 0);
       }

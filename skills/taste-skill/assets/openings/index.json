@@ -6,7 +6,7 @@
       "id": "shrink-into-intro", "file": "shrink-into-intro.html", "demo": "demo/shrink-into-intro.html",
       "from": ["Vineyard Hotel", "PDA Architecture"],
       "line": "the full-screen hero photograph shrinks into the intro's picture beside its heading",
-      "numbers": "1.5 screens; the words gone by 0.3 screen; the picture lands at about half the width (columns 6 to 12) by 0.85, the intro's words coming in only then; 3 to 5 photographs cross on the way, one every 0.3 screen, for a place, one alone for a studio",
+      "numbers": "1.5 screens; the words gone by 0.3 screen; the picture lands at about half the width (columns 6 to 12) by 0.85; the intro's heading comes in by 0.5, beside the picture still travelling, its other words once it has landed; 3 to 5 photographs cross on the way, one every 0.3 screen, for a place, one alone for a studio",
       "kinds": ["place", "service"], "trades": ["hotel", "restaurant", "cafe", "wellness", "studio", "agency", "workshop"],
       "needs": "photographs of the place or the work: the arrival, 2 to 4 on the way, the intro's own picture",
       "hero": "bleed", "has": ["photo"]
@@ -15,7 +15,7 @@
       "id": "camera-push", "file": "camera-push.html", "demo": "demo/camera-push.html",
       "from": ["Mercury", "ERA Residence"],
       "line": "the camera goes into the hero picture's subject and the next chapter opens where it opens",
-      "numbers": "1.5 screens; scale 1 to 1.6-2 about the subject (never past 1.3 screen pixels a file pixel); the words gone by 0.3 screen; the next chapter shows in the subject's own opening from 0.45 and that opening grows about its middle to cover the stage by 0.95, its words coming in after",
+      "numbers": "1.5 screens; scale 1 to 1.6-2 about the subject (never past 1.3 screen pixels a file pixel); the words gone by 0.3 screen; the next chapter shows in the subject's own opening from 0.3 and that opening grows about its middle to cover the stage by 0.5, its heading with it; the chapter holds for the rest",
       "kinds": ["software", "tech", "product", "place"],
       "needs": "a picture with a subject to go into (the desk and its laptop, the facade and its door, the product window) and the chapter behind it (the product's own view, the room)",
       "hero": "picture", "has": ["ui", "photo", "product"]

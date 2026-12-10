@@ -777,13 +777,15 @@ export async function stageBeatsWalk() {
     const r0 = t.getBoundingClientRect(), y0 = Math.max(0, Math.round(r0.top + scrollY)), y1 = Math.round(r0.bottom + scrollY - H);
     if (y1 - y0 < H * 0.5) continue;   // shorter than a screen and a half: nothing is held
     // (the half panel and the backdrop hold a picture to the screen's edge by design: their edge is not read)
-    const T = { sel: sel(t), kind: steps ? 'steps' : t.getAttribute('data-ar-track') || t.getAttribute('data-own') || '', beats: beats.length, steps: 0, two: [], sizes: beats.map((b) => largest(b)), boxes: [], edge: 0, held: 0, flush: t.matches('.ar-half, .ar-backdrop') };
+    const T = { sel: sel(t), kind: steps ? 'steps' : t.getAttribute('data-ar-track') || t.getAttribute('data-own') || '', beats: beats.length, steps: 0, two: [], sizes: beats.map((b) => largest(b)), boxes: [], edge: 0, held: 0, flush: t.matches('.ar-half, .ar-backdrop'), shown: [], empty: [] };
     for (let y = y0, k = 0; y <= y1 + 2 && k < 48; y += Math.round(H / 4), k++) {
       scrollTo(0, Math.min(y, y1)); await settle();
       const at = Math.round((scrollY / H) * 100) / 100, top = navBottom();
       T.steps++;
       const seen = beats.map((b, i) => ({ i, w: seenWords(b, top) })).filter((x) => x.w);
       if (seen.length >= 2) T.two.push({ at, beats: seen.map((x) => ({ n: x.i, op: x.w.op, text: x.w.text })) });
+      // (clean-8b item 2) the resting steps that show a beat's words, and the ones that show none
+      if (seen.length) T.shown.push(k); else T.empty.push({ k, at });
       if (!sideways) {
         const p = heldPicture(t);
         if (p) { T.held++; T.boxes.push({ at, ...p }); if (p.x <= 1 || p.r >= W - 1) T.edge++; }
@@ -818,9 +820,103 @@ export function stageBeatFindings(X) {
         break;
       }
     }
+    // wordless-screen (clean-8b item 2; r24 Feld f3: chapter-half's panel held a photograph beside an empty crimson half
+    // between two chapters): a resting step of the hold, between the first and the last that show a beat, with no
+    // beat's words on the screen
+    const shown = t.shown || [], gap = (t.empty || []).filter((e) => shown.length && e.k > shown[0] && e.k < shown.at(-1));
+    if (gap.length) F.push({ check: 'wordless-screen', sev: 'FAIL', id: 0, sel: t.sel, text: '', fix: fix('wordless-screen'),
+      msg: `${t.sel}: no beat's words on the screen at ${gap.length} resting step${gap.length > 1 ? 's' : ''} of the held stage between two beats (at ${gap.slice(0, 4).map((e) => e.at).join(', ')} screens of scroll, walked a quarter screen a step): the next beat's words cross in as the last leave, never a half or a ground left empty (r24 Feld f3)` });
     if (!t.flush && t.held >= 3 && t.edge === t.held) F.push({ check: 'stage-beats', sev: 'WARN', id: 0, sel: t.sel, text: '', fix: fix('stage-beats-edge'),
       msg: `${t.sel}: the held picture runs to the side of the screen at every resting step of its hold (${t.boxes[0].sel}, ${t.boxes[0].x} to ${t.boxes[0].r} of ${X.vw}px): a held picture stands in the grid, never edge to edge for the whole hold` });
   }
+  return F;
+}
+
+// wordless-screen (clean-8b item 2; r24: the critics counted every frame with no words as dead: Kalkhof f9 a grey stub
+// and a hill, Osteria f2 the opening mid-move with the ravioli alone (the intro's words waited for 0.85 of the move), Feld
+// f3 an empty crimson half between two beats). Runs in the page, motion on, at 1440: the page walked half a screen a step
+// from half a screen down (the hero's first screen is the hero's), each step read once its transitions have ended. A step
+// has words when a line of text of 16px or more is on the screen under the nav, at 30% opacity or more, inside every box
+// that clips it and under no picture; a held stage's beat ([data-ar-step], [data-step], an opening's [data-op-say]) counts
+// its own words at any size. The nav, aria-hidden words and scripts never count. Returns each step: where, whether it has
+// words, its first line, and the section at the screen's middle
+export async function wordlessWalk() {
+  const H = innerHeight, W = innerWidth, MIN = 16;
+  const NAV = 'body > header, header.nav, [role="banner"], body > nav, .nav';
+  const SKIP = '[aria-hidden="true"], svg, .sr-only, .visually-hidden, script, style, noscript, template, title';
+  const BEAT = '[data-ar-step], [data-step], [data-op-say]';
+  const MEDIA = 'img, video, canvas, picture';
+  const sel = (el) => (el.id ? '#' + el.id : el.localName + [...el.classList].filter((c) => !/^(is|was|m)-/.test(c)).slice(0, 2).map((c) => '.' + c).join(''));
+  const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const settle = async () => {
+    await frames(); await new Promise((r) => setTimeout(r, 90)); await frames();
+    const run = document.getAnimations().filter((a) => a.playState === 'running' && a.effect && a.effect.getComputedTiming().iterations !== Infinity && (!a.timeline || a.timeline === document.timeline));
+    await Promise.race([Promise.all(run.map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 1600))]);
+    await frames();
+  };
+  const opacity = (el) => { let o = 1; for (let a = el; a && a.nodeType === 1; a = a.parentElement) { const c = getComputedStyle(a); if (c.visibility === 'hidden' || c.display === 'none') return 0; o *= parseFloat(c.opacity); } return o; };
+  const clipped = (el, r) => {
+    let L = r.left, T = r.top, R = r.right, B = r.bottom;
+    for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+      const c = getComputedStyle(a);
+      if (c.clipPath && c.clipPath !== 'none') { const q = a.getBoundingClientRect(); const m = /^inset\(([-\d.]+)px(?: ([-\d.]+)px)?(?: ([-\d.]+)px)?(?: ([-\d.]+)px)?/.exec(c.clipPath); if (m) { const t = +m[1], rr = m[2] === undefined ? t : +m[2], b = m[3] === undefined ? t : +m[3], l = m[4] === undefined ? rr : +m[4]; L = Math.max(L, q.left + l); R = Math.min(R, q.right - rr); T = Math.max(T, q.top + t); B = Math.min(B, q.bottom - b); } }
+      if (c.overflowX === 'visible' && c.overflowY === 'visible') continue;
+      const q = a.getBoundingClientRect();
+      if (c.overflowX !== 'visible') { L = Math.max(L, q.left); R = Math.min(R, q.right); }
+      if (c.overflowY !== 'visible') { T = Math.max(T, q.top); B = Math.min(B, q.bottom); }
+    }
+    return { left: L, top: T, right: R, bottom: B };
+  };
+  const navBottom = () => {
+    let top = 0;
+    for (const b of document.querySelectorAll(NAV)) { const c = getComputedStyle(b), r = b.getBoundingClientRect(); if ((c.position === 'fixed' || c.position === 'sticky') && r.top <= 1 && r.bottom > 0 && r.bottom < H * 0.3 && c.visibility !== 'hidden' && parseFloat(c.opacity) > 0.1) top = Math.max(top, r.bottom); }
+    return top;
+  };
+  // a picture over the line's middle (a held picture, a photograph of the next section laid over it): the line is not read
+  const under = (el, x, y) => { for (const h of document.elementsFromPoint(x, y)) { if (h === el || h.contains(el) || el.contains(h)) return false; if (h.matches(MEDIA) && opacity(h) > 0.5) return true; } return false; };
+  const words = (top) => {
+    const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), rg = document.createRange();
+    for (let n; (n = tw.nextNode());) {
+      if (!/[\p{L}\p{N}]{2}/u.test(n.nodeValue)) continue;
+      const el = n.parentElement; if (!el || el.closest(SKIP) || el.closest(NAV)) continue;
+      const px = parseFloat(getComputedStyle(el).fontSize) || 0;
+      if (px < MIN && !el.closest(BEAT)) continue;
+      rg.selectNodeContents(n);
+      for (const q of rg.getClientRects()) {
+        if (q.width < 6 || q.height < 6 || q.bottom <= top || q.top >= H || q.right <= 0 || q.left >= W) continue;
+        const c = clipped(el, q), lo = Math.max(c.top, top, 0), hi = Math.min(c.bottom, H);
+        if (hi - lo < q.height * 0.5 || Math.min(c.right, W) - Math.max(c.left, 0) < 6) continue;
+        if (opacity(el) < 0.3) break;
+        const x = Math.min(W - 1, Math.max(0, (Math.max(c.left, 0) + Math.min(c.right, W)) / 2)), y = (lo + hi) / 2;
+        if (under(el, x, y)) continue;
+        return { text: n.nodeValue.trim().replace(/\s+/g, ' ').slice(0, 40), px: Math.round(px) };
+      }
+    }
+    return null;
+  };
+  const middle = () => { const hit = document.elementsFromPoint(W / 2, H / 2).find((e) => e.closest('main > *, body > section')); const s = hit && (hit.closest('main > *') || hit.closest('body > section')); return s ? sel(s) : ''; };
+  const max = Math.max(0, document.documentElement.scrollHeight - H), steps = [];
+  for (let k = 1; k < 80; k++) {
+    const y = Math.min(max, Math.round(k * H / 2));
+    scrollTo(0, y); await settle();
+    const w = words(navBottom());
+    steps.push({ at: Math.round((scrollY / H) * 100) / 100, words: !!w, text: w ? w.text : '', px: w ? w.px : 0, sec: middle() });
+    if (y >= max) break;
+  }
+  scrollTo(0, 0); await settle();
+  return { vh: H, steps };
+}
+// two steps in a row with no words: a FAIL for each run (the first four), naming the sections and what the screen shows
+export function wordlessFindings(X) {
+  const F = [];
+  if (!X || !Array.isArray(X.steps)) return F;
+  const runs = [];
+  let cur = null;
+  for (const s of X.steps) {
+    if (!s.words) { if (!cur) runs.push(cur = []); cur.push(s); } else cur = null;
+  }
+  for (const r of runs.filter((x) => x.length >= 2).slice(0, 4)) F.push({ check: 'wordless-screen', sev: 'FAIL', id: 0, sel: [...new Set(r.map((s) => s.sec).filter(Boolean))].slice(0, 3).join(', ') || '(the page)', text: '', fix: studyMod.fixes['wordless-screen'],
+    msg: `${r.length} steps in a row with no line of text of 16px or more on the screen, from ${r[0].at} to ${r.at(-1).at} screens of scroll (walked half a screen a step at 1440, motion on${r[0].sec ? '; ' + [...new Set(r.map((s) => s.sec).filter(Boolean))].join(', ') + ' at the middle' : ''}): a screen with a picture and no words reads as dead (r24 Kalkhof f9, Osteria f2, Feld f3)` });
   return F;
 }
 
@@ -923,6 +1019,7 @@ export const studyMod = {
     { id: 'stage-cut', sev: 'FAIL', what: 'words inside a held stage cut at a beat at 1440: a heading or display line by the top edge or the nav, any text at its side by a box that clips it or by the edge of the screen (read every quarter screen of the hold)' },
     { id: 'void-screen', sev: 'WARN', what: 'a scroll step at 1440 where pictures, canvases and text cover under 15% of the screen and no text reaches 4.5vw' },
     { id: 'stage-beats', sev: 'FAIL', what: 'a held stage of the architecture or of the motion kit (data-scroll="steps") walked a quarter screen a step at 1440, motion on: two beats’ words on the screen at 30% opacity or more at one resting step, or the held picture’s box changing width by more than 10% between two resting steps (FAIL); a beat whose largest line is under 22px, or a held picture at the screen’s side edge for the whole hold (WARN)' },
+    { id: 'wordless-screen', sev: 'FAIL', what: 'at 1440, motion on, walked half a screen a step from half a screen down: two steps in a row with no line of text of 16px or more on the screen (under the nav, 30% opacity or more, under no picture; a held stage’s beat counts its own words at any size)' },
     { id: 'picture-overlap', sev: 'FAIL', what: 'at 1440, motion on, walked half a screen a step: two photographs or films that overlap, or touch with no air between them from two sections, at a resting step (a collage, data-overlap, a held stage’s own pictures and an opening move aside); a fixed or sticky part of the hero still on the screen after the hero has left it' },
     { id: 'forms-twice', sev: 'WARN', what: 'more than one form or booking widget outside the nav, or a practical scene within the first three screens after the hero (not on a tool); the order pad of a shop (choice controls only: radio, select, a count, an add button; no text, email or phone field) is no form scene' },
     { id: 'photo-grade', sev: 'WARN', what: 'three photographs or more whose mean warmth (Lab b*) spans 10 or more, or whose mean chroma spans 14 or more' },
@@ -945,6 +1042,7 @@ export const studyMod = {
     'stage-beats-size': 'set each beat’s own line at the kit’s beat size (--ar-beat, 24px and up, about 32px at 1440: an h3 in the step) and the beat that carries the page’s peak at the statement size (.h-statement); a body line sits under it, never alone',
     'stage-beats-box': 'keep the held picture or window one size and place for the whole hold: the states cross in one frame of one size (absolute, inset 0), a camera moves inside its frame (.ar-cam: a photograph scales 1.0 to 1.08, a drawing may go closer, the frame still), never a frame that jumps from inset to the edge',
     'stage-beats-edge': 'stand the held picture in the grid (6 or 7 of the 12 columns, inside the page’s container): no data-bleed and no bleed off a side on a held stage; a picture over 55% of the screen holds 1.5 screens at most (references/architecture.md)',
+    'wordless-screen': 'give every screen its line: an opening brings the landing section’s heading in by half its move (openings.js does); a held stage crosses the next beat’s words in as the last leave (never a half or a ground left empty between beats); a full-bleed photograph carries its own line (a statement, a caption at 16px or more); a stub of a picture with nothing beside it is cut, or its section shortened (references/motion.md, Words on every screen)',
     'picture-overlap': 'give each photograph its own place: air between two pictures of two sections (the section’s padding, never a negative margin or a picture bled into its neighbour), one picture over another only in a dealt collage (data-overlap on the piece that crosses)',
     'picture-overlap-strip': 'let the hero’s strip (thumbnails, a caption bar, chips) scroll away with the hero: no position fixed or sticky on a part of the hero; a bar that rides under the nav is the dealt .book-ride after the hero, nothing else',
     'stage-beats': 'show one beat at a time: the kit’s held stages keep the step the screen is at and hide the others (opacity 0, crossing in 300ms; architecture.css, and motion.css for data-scroll="steps": take out a rule that raises the waiting [data-step]s); a stage of your own does the same with .is-on, never a dimmed next step under the current one (references/architecture.md, One beat at a time)',
@@ -1032,6 +1130,9 @@ export const studyMod = {
       // one size and place
       const SB = await ctx.safe('stage-beats', () => tab.eval('(' + stageBeatsWalk.toString() + ')()', 240000));
       if (SB) F.push(...stageBeatFindings(SB));
+      // wordless-screen (clean-8b item 2): two half-screen steps in a row with no line of 16px or more on the screen
+      const WS = await ctx.safe('wordless-screen', () => tab.eval('(' + wordlessWalk.toString() + ')()', 240000));
+      if (WS) F.push(...wordlessFindings(WS));
       // picture-overlap (clean-6b item 5): two photographs over each other or touching across sections, a strip of the
       // hero left on the screen
       const PO = await ctx.safe('picture-overlap', () => tab.eval('(' + pictureOverlapWalk.toString() + ')()', 240000));

@@ -8,9 +8,10 @@
    next section with its own picture in its place.
 
      shrink-into-intro   (Vineyard, PDA) the full-screen photograph shrinks to the intro's picture, 3 to 5 photographs
-                         crossing on the way for a place, one for a studio; the intro's heading waits beside it
+                         crossing on the way for a place, one for a studio; the intro's heading comes in beside it
+                         by half the move, its other words once it has landed
      camera-push         (Mercury, ERA) the picture goes in about its subject 1 to 1.6-2; the words leave by 0.3; the next
-                         chapter (its picture, the product's own view) arrives from 0.7
+                         chapter (its picture, the product's own view) arrives from 0.3, whole with its heading by 0.5
      reel-from-words     (Exo Ape, Rejouice) the picture between or under the words of the line opens to the whole screen
                          while the words part 30 to 40vw; the next section's film plays at that size
      sheet-rises         (Tengile, Terminal, White Desert) the picture holds while the next section rises over it with a
@@ -74,18 +75,25 @@ html.op-on main > [data-opening]:is([data-opening="shrink-into-intro"], [data-op
 html.op-on main > [data-opening]:is([data-opening="shrink-into-intro"], [data-opening="camera-push"], [data-opening="reel-from-words"]) + [data-op-next] > .op-stage {
   position: sticky; top: 0; height: 100svh; display: grid; align-content: center;
 }
-/* shrink: the intro lies under the hero; the picture lands in it; its words wait hidden until it has landed */
+/* shrink: the intro lies under the hero; the picture lands in it. Its heading comes in by half the move, beside the
+   picture still travelling (data-op-heading: no screen of the opening without words, clean-8b item 2); its other words
+   wait hidden until the picture has landed (data-op-landed). The push's chapter brings its words with its cover (0.5) */
 html.op-on main > [data-opening="shrink-into-intro"] + [data-op-next] { z-index: 1; }
 html.op-on main > [data-opening]:is([data-opening="shrink-into-intro"], [data-opening="camera-push"]) + [data-op-next] :is(.op-intro__text, .op-chapter__text) {
+  visibility: hidden; transition: visibility 0s linear 300ms;
+}
+html.op-on main > [data-opening]:is([data-opening="shrink-into-intro"], [data-opening="camera-push"]) + [data-op-next] :is(.op-intro__text, .op-chapter__text) > * {
   opacity: 0; translate: 0 16px; visibility: hidden; transition: opacity 300ms var(--op-ease), translate 300ms var(--op-ease), visibility 0s linear 300ms;
 }
-html.op-on main > [data-opening]:is([data-opening="shrink-into-intro"], [data-opening="camera-push"]) + [data-op-next][data-op-landed] :is(.op-intro__text, .op-chapter__text) {
+html.op-on main > [data-opening]:is([data-opening="shrink-into-intro"], [data-opening="camera-push"]) + [data-op-next][data-op-heading] :is(.op-intro__text, .op-chapter__text) { visibility: visible; transition: visibility 0s; }
+html.op-on main > [data-opening]:is([data-opening="shrink-into-intro"], [data-opening="camera-push"]) + [data-op-next][data-op-heading] :is(.op-intro__text, .op-chapter__text) > :is(h1, h2, h3, .op-heading),
+html.op-on main > [data-opening]:is([data-opening="shrink-into-intro"], [data-opening="camera-push"]) + [data-op-next][data-op-landed] :is(.op-intro__text, .op-chapter__text) > * {
   opacity: 1; translate: 0 0; visibility: visible; transition: opacity 800ms var(--op-ease), translate 1000ms var(--op-ease), visibility 0s;
 }
-/* push: the next chapter comes over the pushed picture from 0.7 */
+/* push: the next chapter comes over the pushed picture from 0.3, whole by 0.5 */
 html.op-on main > [data-opening="camera-push"] + [data-op-next] { z-index: 3; }
 html.op-on main > [data-opening="camera-push"] + [data-op-next] > .op-stage {
-  --op-arrive: clamp(0, calc((var(--op-p, 0) - .7) / .26), 1);
+  --op-arrive: clamp(0, calc((var(--op-p, 0) - .3) / .2), 1);
   opacity: var(--op-arrive); background: var(--bg); pointer-events: none;
 }
 html.op-on main > [data-opening="camera-push"] + [data-op-next] > .op-stage:not(:has(> [data-chapter="photo"])) { translate: 0 calc((1 - var(--op-arrive)) * 32px); }

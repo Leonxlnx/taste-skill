@@ -146,6 +146,14 @@ screen was at; Nordlicht and Feld raised the waiting steps to .62 and .78 and sh
 once). A stage of your own does the same with `.is-on`. The gate's `stage-beats` walks every held
 stage a quarter screen a step and FAILs two beats' words at 30% opacity or more at one resting step.
 
+And never none: the next beat's words cross in as the last leave, so no resting step between two
+beats shows a picture or a ground alone (clean-8b; r24 Feld f3: chapter-half's panel took the next
+photograph beside an empty crimson half, its words gone while the next chapter's were still under the
+fold). `chapter-half` holds each chapter's words a third of the way down the screen while it passes
+and switches them at the middle of the screen (its `data-ar-lead` moves the panel only);
+`backdrop-statements` keeps the next statement at the foot of the screen as its screen comes up. The
+gate FAILs a resting step of a hold with no beat's words between two beats (`wordless-screen`).
+
 A beat's words are read across the room: its own line is an `h3` at the kit's beat size
 (`--ar-beat`, 24px at least, about 32px at 1440), and the beat that carries the page's peak takes
 the statement size (`class="h-statement"`). A body line sits under it, never alone (r23: Feld's

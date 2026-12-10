@@ -58,9 +58,10 @@ const flat = page(`<section class="hero"><h1>Glazed in clay</h1><p>${words(30)}<
 // picture-led: the hero is a picture, a full-bleed band and a grounds-kit ground return, a page-wide word, few words
 const full = page(`<section class="hero bleed" style="position:relative">${pic(1440, 900, 'width:100%;height:100vh;object-fit:cover')}<h1 style="position:absolute;left:80px;bottom:120px;color:#fff">Glazed in clay</h1></section>`
   + `<section class="short"><h2>Four glazes</h2><p>${words(30)}</p></section>`
-  + `<section class="bleed">${pic(1440, 900)}</section>`
+  // (each full-bleed band carries its own line: clean-8b item 2, wordless-screen)
+  + `<section class="bleed" style="position:relative">${pic(1440, 900)}<p style="position:absolute;left:80px;bottom:80px;color:#fff;font-size:28px;margin:0">The kiln at six</p></section>`
   + `<section class="ground" data-ground="topo"><h2>Made in Lisbon</h2><p>${words(25)}</p></section>`
-  + `<section class="bleed">${pic(1440, 900)}</section>`
+  + `<section class="bleed" style="position:relative">${pic(1440, 900)}<p style="position:absolute;left:80px;bottom:80px;color:#fff;font-size:28px;margin:0">Ash glaze, fired twice</p></section>`
   + `<section class="short"><p class="word">Stoneware</p></section>`
   + `<section class="short"><h2>Order a set</h2><p>${words(20)}</p></section>`);
 const tmpBase = process.env.TASTE_SKILL_TMP || os.tmpdir();

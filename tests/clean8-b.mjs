@@ -8,6 +8,12 @@
 //           white keeps its white on a low-light page (and stays outside it); the gate's photo-band FAILs one
 //           photograph outside the graded window (the r24 Kalkhof sauna and eggs passed the old band); the plan's
 //           one light line names the grade
+//   item 2  words on every screen: wordless-screen (walked half a screen a step at 1440, motion on) FAILs a stub-and-hill
+//           fixture (a stub of a picture, then a hill photograph whose line stands only at its foot) and the kit's
+//           shrink opening with its heading held back until the picture lands (r24 Osteria f2), and passes a clean page
+//           and the kit's openings as they ship (the landing heading by half the move); a held stage whose words leave
+//           before the next beat's arrive FAILs (r24 Feld f3), the kit's chapter-half and backdrop-statements pass;
+//           the opening's heading is in by half the move and its other words wait for the landing
 //   TASTE_SKILL_TMP=<dir> node tests/clean8-b.mjs [--only 1,2,3,4]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -15,6 +21,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
+import { createStaticServer, listenLocal } from '../skills/taste-skill/scripts/lib/serve.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const skill = path.join(ROOT, 'skills', 'taste-skill');
@@ -28,6 +36,38 @@ const want = (n) => !only || only.has(String(n));
 const env = { ...process.env, TASTE_SKILL_RECENT: 'off' };
 const node = (script, args, opts = {}) => spawnSync(process.execPath, [path.join(skill, 'scripts', script), ...args], { cwd: work, encoding: 'utf8', env, ...opts });
 const hasFfmpeg = (() => { try { return spawnSync('ffmpeg', ['-version'], { stdio: 'ignore' }).status === 0; } catch { return false; } })();
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// one Chrome told it is Chrome (the kit's motion keeps still for a headless browser, as the gate's live tab), on a site
+// folder whose assets are the skill's own (a junction)
+let chrome = null, server = null;
+const browser = async () => {
+  if (chrome) return chrome;
+  const site = path.join(work, 'site');
+  fs.mkdirSync(site, { recursive: true });
+  fs.symlinkSync(assets, path.join(site, 'assets'), process.platform === 'win32' ? 'junction' : 'dir');
+  server = createStaticServer(site, { page: path.join(site, 'index.html') });
+  const port = await listenLocal(server, 5621, 5629);
+  const b = startChrome({ base: path.join(work, 'chrome'), args: ['--hide-scrollbars', '--mute-audio', ...CPU_GL, '--window-size=1440,900'] });
+  await b.ready;
+  const ua = String((await b.call('Browser.getVersion', {})).userAgent || '').replace(/HeadlessChrome/g, 'Chrome');
+  const open = async (file, html) => {
+    if (html) fs.writeFileSync(path.join(site, file), html);
+    const { targetId } = await b.call('Target.createTarget', { url: 'about:blank' });
+    const { sessionId } = await b.call('Target.attachToTarget', { targetId, flatten: true });
+    const S = (m, p = {}) => b.call(m, p, sessionId, 300000);
+    await S('Page.enable'); await S('Runtime.enable');
+    await S('Emulation.setUserAgentOverride', { userAgent: ua });
+    await S('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    await S('Page.navigate', { url: 'http://127.0.0.1:' + port + '/' + file });
+    const ev = async (x) => { const r = await S('Runtime.evaluate', { expression: x, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
+    for (let i = 0; i < 100; i++) { await sleep(100); if (await ev('document.readyState === "complete"').catch(() => false)) break; }
+    await ev('(async () => { try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]); } catch {} document.documentElement.style.scrollBehavior = "auto"; await new Promise((r) => setTimeout(r, 1200)); return 1; })()');
+    return { ev, close: () => b.call('Target.closeTarget', { targetId }) };
+  };
+  chrome = { b, open, site };
+  return chrome;
+};
 
 let failed = null;
 try {
@@ -130,6 +170,87 @@ try {
       ok('the plan\'s one light line names the grade step');
     }
   }
+  // ---------------------------------------------------------------- item 2: words on every screen
+  if (want(2)) {
+    const study = await import(pathToFileURL(path.join(skill, 'scripts', 'study-checks.mjs')).href);
+    const { open } = await browser();
+    const run = async (file, html, fn = 'wordless') => {
+      const t = await open(file, html);
+      try {
+        if (fn === 'wordless') { const X = await t.ev('(' + study.wordlessWalk.toString() + ')()'); return { X, F: study.wordlessFindings(X) }; }
+        const X = await t.ev('(' + study.stageBeatsWalk.toString() + ')()'); return { X, F: study.stageBeatFindings(X) };
+      } finally { await t.close(); }
+    };
+    const say = (F) => F.map((f) => `${f.sev} ${f.check}: ${f.msg}`).join(' | ');
+    const steps = (X) => X.steps.map((s) => s.at + (s.words ? '+' : '-')).join(' ');
+    const shell = (body, css = '') => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kalkhof: farm rooms in the Swabian Jura</title><style>body{margin:0;font:18px/1.5 system-ui;background:#f4efe6;color:#1d1c1a} .nav{position:fixed;top:0;left:0;right:0;height:64px;display:flex;gap:24px;align-items:center;padding:0 48px;background:#f4efe6;z-index:5;font-size:14px} main>section{box-sizing:border-box;position:relative} h1{font-size:64px;margin:0} h2{font-size:44px;margin:0} img{display:block}${css}</style></head><body><header class="nav"><a href="#top">Kalkhof</a><a href="#rooms">Rooms</a><a href="#book">Book a stay</a></header><main id="top">${body}</main></body></html>`;
+    const pic = (id) => 'assets/photos/img/' + id + '-1200.webp';
+    // a clean page: every section's words on the screen with its picture
+    const clean = shell(`<section style="min-height:100vh;padding:160px 64px"><h1>Wake up where breakfast grows</h1><p>Eight farm rooms in the Swabian Jura.</p></section>
+${['Rooms from 120 a night', 'Eggs at 7:30, the sauna at 16:00', 'Open when the Jura is white', 'An hour south of Stuttgart'].map((h, i) => `<section style="min-height:100vh;padding:120px 64px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center"><div><h2>${h}</h2><p>One line of what happens there, at reading size.</p></div><img src="${pic('m62122014')}" alt="" style="width:100%;height:520px;object-fit:cover"></section>`).join('\n')}`);
+    const C = await run('clean.html', clean);
+    assert.deepEqual(C.F, [], 'a clean page passes: ' + steps(C.X) + ' ' + say(C.F));
+    // the stub and the hill (r24 Kalkhof f9): a stub of a picture over a dark ground, then a hill photograph a screen and
+    // a half tall whose line stands only at its foot
+    const stub = shell(`<section style="min-height:100vh;padding:160px 64px"><h1>Wake up where breakfast grows</h1><p>Eight farm rooms in the Swabian Jura.</p></section>
+<section style="min-height:100vh;padding:120px 64px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;background:#2b2c27;color:#fff"><img src="${pic('m62047006')}" alt="" style="width:100%;height:600px;object-fit:cover"><div><h2>Open when the Jura is white</h2><p>We are open every week of the year.</p></div></section>
+<section style="height:60vh;background:#2b2c27"><img src="${pic('m62122014')}" alt="" style="width:40%;height:30vh;object-fit:cover"></section>
+<section style="height:150vh"><img src="${pic('m61908700')}" alt="" style="width:100%;height:100%;object-fit:cover"><div style="position:absolute;left:64px;bottom:48px;color:#fff"><h2>An hour south of Stuttgart</h2></div></section>
+<section style="min-height:100vh;padding:120px 64px"><h2>Pick the morning you wake up here</h2><p>From 120 a night for two with breakfast.</p></section>`);
+    const St = await run('stub.html', stub);
+    const sf = St.F.filter((f) => f.check === 'wordless-screen');
+    assert(sf.length === 1 && sf[0].sev === 'FAIL' && /steps in a row with no line of text of 16px or more/.test(sf[0].msg), 'the stub and the hill FAIL wordless-screen: ' + steps(St.X) + ' ' + say(St.F));
+    ok(`wordless-screen: a clean page passes (${steps(C.X)}); the stub and the hill FAIL (${steps(St.X)}): ${sf[0].msg.slice(0, 110)}`);
+
+    // the openings: the kit as it ships brings the landing heading in by half the move; held back to the landing (the
+    // r24 timing, 0.85) the shrink FAILs
+    const demo = (id) => fs.readFileSync(path.join(assets, 'openings', 'demo', id + '.html'), 'utf8').replace(/(href|src|srcset)="([^"]*)"/g, (m, a, v) => a + '="' + v.split(', ').map((u) => u.replace(/^\.\.\/\.\.\//, 'assets/').replace(/^\.\.\//, 'assets/openings/').replace(/^demo\.css/, 'assets/openings/demo/demo.css')).join(', ') + '"');
+    const late = demo('shrink-into-intro').replace('</head>', '<style>html.op-on [data-op-next]:not([data-op-landed]) :is(.op-intro__text, .op-chapter__text) > * { visibility: hidden !important; opacity: 0 !important; }</style></head>');
+    const L = await run('late.html', late);
+    assert(L.F.some((f) => f.check === 'wordless-screen' && f.sev === 'FAIL'), 'the shrink with its words held to the landing FAILs: ' + steps(L.X) + ' ' + say(L.F));
+    const shown = {};
+    for (const id of ['shrink-into-intro', 'camera-push', 'reel-from-words', 'sheet-rises', 'object-assembles']) {
+      const R = await run(id + '.html', demo(id));
+      assert.deepEqual(R.F, [], `the ${id} demo passes wordless-screen: ${steps(R.X)} ${say(R.F)}`);
+      shown[id] = steps(R.X);
+    }
+    // the heading in by half the move, its other words only once the picture has landed (and none by 0.32 screen)
+    const t = await open('shrink-into-intro.html');
+    try {
+      const at = (screens) => t.ev(`(async () => { scrollTo(0, Math.round(${screens} * innerHeight)); await new Promise((r) => setTimeout(r, 1300)); const n = document.querySelector('[data-op-next]'), h = n.querySelector('.op-intro__text > h2'), p = n.querySelector('.op-intro__text > p'), v = (e) => getComputedStyle(e).visibility === 'visible' && +getComputedStyle(e).opacity > 0.9; return { p: +getComputedStyle(n).getPropertyValue('--op-p'), heading: v(h), text: v(p), box: getComputedStyle(n.querySelector('.op-intro__text')).visibility }; })()`);
+      const a = await at(0.32), b = await at(0.8), c = await at(1.35);
+      assert(!a.heading && !a.text && a.box === 'hidden', 'nothing of the intro by 0.32 screen: ' + JSON.stringify(a));
+      assert(b.p >= 0.5 && b.p < 0.85 && b.heading && !b.text, 'the heading by half the move, the picture still travelling, the rest waiting: ' + JSON.stringify(b));
+      assert(c.p >= 0.85 && c.heading && c.text, 'the other words once the picture has landed: ' + JSON.stringify(c));
+    } finally { await t.close(); }
+    ok(`the openings: the shrink held to its landing (r24) FAILs (${steps(L.X)}); as shipped every opening passes (${Object.entries(shown).map(([k, v]) => k + ' ' + v).join('; ')}); the intro's heading by half the move, its other words once landed`);
+
+    // held stages: a hold whose words leave before the next beat's arrive (sections taller than the screen, words at
+    // their middle) FAILs in stage-beats' walk; the kit's chapter-half and backdrop-statements pass
+    const gap = shell(`<section style="min-height:100vh;padding:160px 64px"><h1>Four architects in Vienna</h1><p>Small public buildings in timber and reused brick.</p></section>
+<div data-ar-track data-ar-steps id="chapters" style="position:relative">
+  <div style="position:sticky;top:0;height:100vh;width:50%;overflow:clip"><img src="${pic('m62122014')}" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+  ${['Linz kept its old brewery', 'Timber cut to the old walls', 'A room for every instrument'].map((h, i) => `<section data-ar-step="${i}" class="gapstep" style="min-height:170vh;display:grid;align-items:center;margin-left:50%;padding:0 64px${i === 0 ? ';margin-top:-100vh' : ''}"><div class="wrap"><h2>${h}</h2><p>One line of what the chapter says.</p></div></section>`).join('')}
+</div>
+<section style="min-height:100vh;padding:120px 64px"><h2>Bring the people who will use it</h2></section>
+<script type="module" src="assets/system.js"></script><script defer src="assets/architecture/architecture.js"></script>`, ' .ar-on .gapstep:not(.is-on) > .wrap{opacity:0} .gapstep > .wrap{transition:opacity 300ms}');
+    const G = await run('gap.html', gap, 'beats');
+    const gf = G.F.filter((f) => f.check === 'wordless-screen');
+    assert(gf.length === 1 && gf[0].sev === 'FAIL' && /no beat's words on the screen at \d+ resting step/.test(gf[0].msg), 'a hold with an empty step between beats FAILs: ' + say(G.F) + ' ' + JSON.stringify(G.X.tracks.map((x) => [x.shown, x.empty])));
+    const kitDemo = (id) => fs.readFileSync(path.join(assets, 'architecture', 'demo', id + '.html'), 'utf8').replace(/(href|src|srcset)="([^"]*)"/g, (m, a, v) => a + '="' + v.split(', ').map((u) => u.replace(/^\.\.\/\.\.\//, 'assets/').replace(/^\.\.\//, 'assets/architecture/').replace(/^demo\.css/, 'assets/architecture/demo/demo.css')).join(', ') + '"');
+    const held = {};
+    for (const id of ['chapter-half', 'backdrop-statements', 'held-column']) {
+      const K = await run('ar-' + id + '.html', kitDemo(id), 'beats');
+      const T = K.X.tracks[0];
+      assert(T && T.empty.filter((e) => e.k > T.shown[0] && e.k < T.shown.at(-1)).length === 0 && !K.F.some((f) => f.sev === 'FAIL'), `the kit's ${id} shows a beat's words at every resting step of its hold: ${say(K.F)} ${JSON.stringify(T)}`);
+      held[id] = T.shown.length + ' of ' + T.steps;
+    }
+    ok(`held stages: words that leave before the next beat's arrive FAIL (${gf[0].msg.slice(0, 90)}); the kit's ${Object.entries(held).map(([k, v]) => k + ' ' + v).join(', ')} resting steps with a beat's words`);
+  }
 } catch (e) { failed = e; }
+finally {
+  try { await chrome?.b.close(); } catch {}
+  try { server?.close(); } catch {}
+}
 if (failed) { console.error(failed); process.exitCode = 1; }
 else console.log('clean8-b: all passed');

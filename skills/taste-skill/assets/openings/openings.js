@@ -22,7 +22,10 @@
                                  ([data-op-land]); reel-from-words: from the picture's own frame to the whole screen;
                                  camera-push: the scale about data-op-focus (never past 1.3 screen pixels a file pixel)
      .is-on                      the crossing pictures ([data-op-cross]) and the beats of an assembly ([data-op-say])
-     data-op-landed on the next  the intro's or the chapter's words come in once its picture has landed
+     data-op-heading on the next the landing section's heading comes in by half the move, the picture still travelling,
+                                 so no screen of the opening is without words (clean-8b item 2; r24 Osteria f2: the
+                                 ravioli alone on the screen while the intro's words waited for 0.85)
+     data-op-landed on the next  the rest of the intro's or the chapter's words come in once its picture has landed
    Below 768px, with reduced motion, without script and in a still (HeadlessChrome without data-motion="live") nothing
    is held or moved: the hero and the next section stand as a plain stack, each picture in its place.
 
@@ -193,15 +196,17 @@
     hero.toggleAttribute('data-op-gone', fade >= 0.98);
     const done = p >= 1;
     if (done !== hero.hasAttribute('data-op-done')) hero.toggleAttribute('data-op-done', done);
-    // the push's next chapter arrives from 0.7 and takes the pointer once it is there
-    if (next) next.toggleAttribute('data-op-in', kind === 'camera-push' ? p > 0.85 : true);
-    // the intro's words wait hidden until the picture has landed (0.85); the next chapter's words until its picture
-    // fills the stage
-    if (next) next.toggleAttribute('data-op-landed', kind === 'shrink-into-intro' ? p >= 0.85 : kind === 'camera-push' ? p >= 0.97 : true);
+    // the push's next chapter arrives from 0.3 and takes the pointer once it is there
+    if (next) next.toggleAttribute('data-op-in', kind === 'camera-push' ? p > 0.45 : true);
+    // the landing section's heading comes in by half the move (clean-8b item 2): the intro's beside the travelling
+    // picture, the next chapter's once its opening covers the stage (0.5); the intro's other words wait until the
+    // picture has landed (0.85)
+    if (next) next.toggleAttribute('data-op-heading', kind === 'shrink-into-intro' || kind === 'camera-push' ? p >= 0.5 : true);
+    if (next) next.toggleAttribute('data-op-landed', kind === 'shrink-into-intro' ? p >= 0.85 : kind === 'camera-push' ? p >= 0.5 : true);
     if (nav && bleed) {
       const bar = nav.offsetHeight || 72;
       const photoNext = !!(stage && stage.querySelector('[data-chapter="photo"]'));
-      const solid = kind === 'shrink-into-intro' ? p > 0.18 : kind === 'camera-push' ? (photoNext ? null : p > 0.8) : kind === 'sheet-rises' ? s >= m.h + m.gap - bar - 0.55 * m.edge : null;
+      const solid = kind === 'shrink-into-intro' ? p > 0.18 : kind === 'camera-push' ? (photoNext ? null : p > 0.5) : kind === 'sheet-rises' ? s >= m.h + m.gap - bar - 0.55 * m.edge : null;
       if (solid !== null && solid !== nav.hasAttribute('data-solid')) nav.toggleAttribute('data-solid', solid);
     }
 
@@ -227,12 +232,13 @@
       }
       const f = (picture.getAttribute('data-op-focus') || '50 50').trim().split(/\s+/).map(parseFloat);
       const fx = isNaN(f[0]) ? 50 : f[0], fy = isNaN(f[1]) ? 50 : f[1];
-      const z = 1 + (zoom - 1) * smooth(span(p, 0, 0.8));
+      const z = 1 + (zoom - 1) * smooth(span(p, 0, 0.5));
       picture.style.transformOrigin = `${fx}% ${fy}%`;
       picture.style.transform = `scale(${z.toFixed(4)})`;
       // the next chapter opens where the subject opens (data-op-window "x y w h" in percent of the hero: the door, the
-      // laptop's screen): it shows in that opening from 0.45, carried by the camera, and from 0.55 the opening itself
-      // grows about its own middle, its own shape, until it covers the stage at 0.95: the step through the door
+      // laptop's screen): it shows in that opening from 0.3, carried by the camera, and from 0.35 the opening itself
+      // grows about its own middle, its own shape, until it covers the stage at 0.5, the chapter's heading with it
+      // (clean-8b item 2: words by half the move); the chapter then holds for the rest: the step through the door
       const win = (picture.getAttribute('data-op-window') || '').trim().split(/\s+/).map(parseFloat);
       if (stage && win.length === 4 && win.every((v) => !isNaN(v))) {
         const W0 = { x: win[0] * m.vw / 100, y: win[1] * m.h / 100, w: win[2] * m.vw / 100, h: win[3] * m.h / 100 };
@@ -240,9 +246,9 @@
         const W = { x: Fx + z * (W0.x - Fx), y: Fy + z * (W0.y - Fy), w: z * W0.w, h: z * W0.h };
         const cx = W.x + W.w / 2, cy = W.y + W.h / 2;
         const cover = Math.max(2 * Math.max(cx, m.vw - cx) / W.w, 2 * Math.max(cy, m.vh - cy) / W.h);
-        const g = 1 + (cover - 1) * Math.pow(span(p, 0.55, 0.95), 2.2);
+        const g = 1 + (cover - 1) * Math.pow(span(p, 0.35, 0.5), 2.2);
         const R = { x: cx - W.w * g / 2, y: cy - W.h * g / 2, w: W.w * g, h: W.h * g };
-        stage.style.opacity = span(p, 0.45, 0.52).toFixed(3);
+        stage.style.opacity = span(p, 0.3, 0.36).toFixed(3);
         stage.style.clipPath = p >= 1 ? '' : `inset(${R.y.toFixed(1)}px ${(m.vw - R.x - R.w).toFixed(1)}px ${(m.vh - R.y - R.h).toFixed(1)}px ${R.x.toFixed(1)}px)`;
         stage.style.translate = '0 0';
       }

@@ -399,8 +399,10 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 .ar-on .ar-backdrop__stage + .ar-backdrop__screen { margin-top: calc(-1 * var(--ar-vh)); }
 .ar-on .ar-backdrop__screen { position: relative; z-index: 1; min-height: var(--ar-vh); padding: var(--ar-top) 0 clamp(48px, 9vh, 96px); display: grid; align-content: end;
   color: #fff; --ink: #fff; --muted: rgb(255 255 255 / .86); --heading-ink: #fff; }
-/* a statement leaves as the next screen arrives, so it never runs on under the bar or over the next photograph */
-.ar-on .ar-backdrop__screen > .wrap { transition: opacity 400ms var(--ar-ease); }
+/* a statement leaves as the next screen arrives, so it never runs on under the bar or over the next photograph; the next
+   statement waits at the foot of the screen as its screen comes up (sticky), so it crosses in where the last one leaves
+   and no photograph stands alone between two statements (clean-8b item 2, the gate's wordless-screen) */
+.ar-on .ar-backdrop__screen > .wrap { position: sticky; bottom: clamp(48px, 9vh, 96px); transition: opacity 400ms var(--ar-ease); }
 .ar-on .ar-backdrop__screen:not(.is-on) > .wrap { opacity: 0; }
 /* the bar over the pictures is clear: no ground of its own, white words, until the pictures have passed under it */
 .ar-on body:has(.ar-backdrop[data-ar-under-nav]) .nav { background: transparent; --ink: #fff; --muted: rgb(255 255 255 / .86); color: #fff; }
@@ -426,8 +428,11 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 .ar-on .ar-half__panel > [data-ar-state] > :is(img, video) { width: 100%; height: 100%; object-fit: cover; object-position: var(--ar-focus, 50% 50%); }
 .ar-on .ar-half__panel > [data-ar-state].is-on { opacity: 1; }
 .ar-on .ar-half__panel + .ar-half__chapter { margin-top: calc(-1 * var(--ar-vh)); }
-.ar-on .ar-half__chapter { position: relative; z-index: 1; min-height: var(--ar-vh); padding: calc(var(--ar-top) + var(--s-8)) 0 var(--s-8); display: grid; align-items: center; }
-.ar-on .ar-half__chapter > .wrap { width: auto; margin: 0 max(var(--gut), (100vw - var(--container)) / 2) 0 calc(50% + var(--s-8)); }
+.ar-on .ar-half__chapter { position: relative; z-index: 1; min-height: var(--ar-vh); padding: calc(var(--ar-top) + var(--s-8)) 0 var(--s-8); display: grid; align-items: start; }
+/* the words hold beside the panel: each chapter's words stand a third of the way down the screen while their chapter
+   passes, and the next chapter's rise to the same place as these leave; they switch at the middle of the screen (the
+   panel leads by data-ar-lead), so the half is never empty between two beats (clean-8b item 2; r24 Feld f3) */
+.ar-on .ar-half__chapter > .wrap { position: sticky; top: calc(var(--ar-top) + (var(--ar-vh) - var(--ar-top)) * .3); width: auto; margin: 0 max(var(--gut), (100vw - var(--container)) / 2) 0 calc(50% + var(--s-8)); }
 /* a heading that crosses the seam: it starts in the panel and runs on over the page ground, only where it holds its
    contrast on both sides (a photograph's quiet light area, a light tone of the palette) */
 .ar-on .ar-half__cross { margin-left: calc(-1 * min(26vw, 380px)); max-width: min(56vw, 840px); font-size: clamp(40px, 4.2vw, 64px); line-height: 1.05; transition: opacity 300ms var(--ar-ease); }
