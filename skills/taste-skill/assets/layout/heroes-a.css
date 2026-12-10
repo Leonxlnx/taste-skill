@@ -82,16 +82,13 @@ main > .hero--bleed-foot-left { padding: var(--nav) 0 var(--s-8); }
 .hero--bleed-foot-left .hero__text { position: relative; --col: calc((100% - 11 * var(--gutter)) / 12); }
 .hero--bleed-foot-left .hero__text > *, .hero--bleed-foot-left .hero__foot > * { margin: 0; }
 :root:root .hero.hero--bleed-foot-left h1 { font-size: var(--lya-h1, var(--lya-display)); line-height: .96; max-width: calc(7 * var(--col) + 6 * var(--gutter)); width: auto; letter-spacing: var(--display-tracking-xl, -0.02em); text-box: trim-both cap alphabetic; }
+/* the claim keeps columns 1-7 at every dealt scale (layout.css lifts max-width at large and display; r22 Osteria: the
+   display claim ran under the foot, which holds columns 8-12) */
 @media (min-width: 1024px) { html:root .hero.hero.hero--bleed-foot-left[data-hero-scale] h1 { max-width: calc(7 * var(--col) + 6 * var(--gutter)); } }
 /* the lead and the button: columns 8-12, their foot on the claim's last baseline */
 .hero--bleed-foot-left .hero__foot { position: absolute; right: 0; bottom: 0; width: calc(5 * var(--col) + 4 * var(--gutter)); }
 .hero--bleed-foot-left .hero__foot > .btn-row { margin-top: var(--s-5); }
 :root:root .hero.hero--bleed-foot-left p.hero__lead { font-size: var(--t-lead); line-height: 1.45; max-width: 32ch; color: #fff; }
-/* the claim keeps its eight columns at every dealt scale (layout.css lifts max-width at large and display; r22 Osteria:
-   the display claim ran under the foot and the two collided) */
-@media (min-width: 1024px) {
-  html:root .hero.hero.hero--bleed-foot-left[data-hero-scale] h1 { max-width: calc(8 * var(--col) + 7 * var(--gutter)); }
-}
 @media (max-width: 1023px) {
   main > .hero--bleed-foot-left { padding-bottom: var(--s-7); }
   :root:root .hero.hero--bleed-foot-left h1 { max-width: none; }

@@ -4,7 +4,7 @@
 //   - the header over a full-bleed hero is clear at the top, steps aside (data-aside) once the hero's words reach it,
 //     and past the hero stands in the ground of the section under it: the inverse ground over an inverse section, the
 //     page's ground over the page's (r22 Osteria f2: links on the headline; r22: white strips over plum, black over white);
-//   - the bleed-foot-left claim keeps its eight columns at display scale and never runs under the foot (r22 Osteria);
+//   - the bleed-foot-left claim keeps columns 1-7 at display scale (the foot holds 8-12) and never runs under the foot (r22 Osteria);
 //   - a duotone .hero__bg keeps the palette's ink on the hero, never white (r22 Feld);
 //   - body text 17px at 1440, photographs square by default and 16px with data-pictures="soft" (clean-refs 9, 11);
 //   - the brand band is the brand colour itself on a quiet page with data-action (r22 Osteria: maroon), its button the

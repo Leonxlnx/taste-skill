@@ -84,8 +84,9 @@ const { dealBig, MOVE_ATTRS } = await lib('library.mjs');
   assert.match(bare.out, /carries the page's own main claim/);
   const quiet = twice('--page', 'place', '--has', 'photo', '--carry', 'words,photos', '--sections', '6', '--seed', 'quiet-place');
   assert.equal(quiet.p.temper, 'quiet');
-  assert.deepEqual([quiet.p.moment.kind, quiet.p.moment.id], ['scene', quiet.p.scene], 'a quiet place page is dealt a scene');
-  assert.match(quiet.out, /^  big moment   the scene /m);
+  // (clean-5 item 2: a place with its own photographs may be dealt one of the calm held architectures instead, its one held stage)
+  assert.ok((quiet.p.moment.kind === 'scene' && quiet.p.moment.id === quiet.p.scene) || quiet.p.moment.kind === 'architecture', 'a quiet place page is dealt a scene or a held architecture: ' + JSON.stringify(quiet.p.moment));
+  assert.match(quiet.out, /^  big moment   the (scene|architecture) /m);
   if (quiet.p.moment.fetch) assert.match(quiet.out, new RegExp('Fetch ' + quiet.p.moment.fetch + ' photographs for this scene'));
   for (const { out } of [bare, quiet]) {
     const lines = out.split('\n');
