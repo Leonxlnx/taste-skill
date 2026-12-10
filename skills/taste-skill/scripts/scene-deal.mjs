@@ -131,7 +131,7 @@ const MAKE = {
   wordmark: 'node <skill>/scripts/type.mjs wordmark, set at the full page width (references/type-elements.md)',
 };
 export function bigLines(big, o = {}) {
-  const out = [big.id + ' on ' + big.row + ' (' + big.why + '): ' + big.how + (big.inHero && !['product-turn', 'thrown-piece', 'screen'].includes(big.id) ? '' : '; where it is held, 4 to 8 screens with one new beat a screen, never a full screen with nothing new') + '. Mark it data-big="' + big.id + '"; it covers at least half of the 1440x900 screen where it stands and is the largest thing on the page.'];
+  const out = [big.id + ' on ' + big.row + ' (' + big.why + '): ' + big.how + (big.inHero && !['product-turn', 'thrown-piece', 'screen'].includes(big.id) ? '' : '; where it is held, 2 to 4 screens with a new beat about every screen (3 or 4 beats), the piece in the grid (6 to 8 of the 12 columns, or the window at its own width), never edge to edge for the whole hold') + '. Mark it data-big="' + big.id + '"; it covers at least half of the 1440x900 screen where it stands and is the largest thing on the page.'];
   out.push('make: ' + MAKE[big.id]);
   if (big.glazes) out.push('beats: ' + big.beats.join(' · ') + '; glazes ' + big.glazes.map((g) => g.name + ' ' + g.hex).join(', ') + ' (the brief\'s, else the kit\'s presets): at each glaze beat the stage\'s ground takes a deeper or lighter tone of that glaze edge to edge (' + big.glazes.map((g) => g.name + ' on ' + glazeGround(g.hex)).join(', ') + ': the same hue, so the piece stays visible on it, never the glaze\'s own colour behind the piece) and the ink switches at the luminance midpoint; the section\'s data-ground stays the dealt token');
   if (big.glazes) out.push('mount: <div class="three" data-three="thrown-piece" data-three-poster="poster.webp" data-three-opts=\'' + JSON.stringify({ shape: big.form || 'bowl', glazes: big.glazes }) + '\'></div> (the plan\'s form and glazes as they are: piece.js reads { name, hex })');
@@ -296,6 +296,18 @@ export function dealScenes(rows = [], big = {}, o = {}) {
    chosen glaze), else a smaller held beat of the big piece; and a close that calls back to the big piece (its last
    state, its colour, its object). rows: the dealt rows ({ id, family, shows }); returns { second: { row, how }, callback: { row, how } }
    (plan.json big.second and big.callback) */
+// the unit a brief bills by ("9 euros per seat", "$0.20 per GB", "25 euros a guest", "/user"): { one, many }, else null.
+// A period alone ("20 dollars a month", "per year") is no unit to slide.
+const UNITS = { seat: 'seats', user: 'users', member: 'members', editor: 'editors', developer: 'developers', host: 'hosts', node: 'nodes', server: 'servers', gb: 'GB', tb: 'TB', request: 'requests', event: 'events', span: 'spans', trace: 'traces', project: 'projects', site: 'sites', workspace: 'workspaces', device: 'devices', location: 'locations', person: 'people', guest: 'guests', night: 'nights', kg: 'kg', box: 'boxes', bag: 'bags', class: 'classes', lesson: 'lessons', session: 'sessions', ticket: 'tickets' };
+const UNIT_RE = '(seat|user|member|editor|developer|host|node|server|gb|tb|request|event|span|trace|project|site|workspace|device|location|person|guest|night|kg|box|bag|class|lesson|session|ticket)(?:e?s)?';
+export function billingUnit(brief = '') {
+  const t = String(brief);
+  const m = new RegExp('\\bper\\s+(?:active\\s+)?' + UNIT_RE + '\\b', 'i').exec(t) || new RegExp('\\d\\s*/\\s*' + UNIT_RE + '\\b', 'i').exec(t)
+    || new RegExp('(?:\\d[\\d.,]*\\s*(?:€|\\$|£|eur(?:os?)?|dollars?|pounds?|francs?|chf|kr)|(?:€|\\$|£)\\s*\\d[\\d.,]*)\\s*(?:a|an|each|for each|for every)\\s+(?:active\\s+)?' + UNIT_RE + '\\b', 'i').exec(t);
+  if (!m) return null;
+  const one = m[1].toLowerCase();
+  return { one: one === 'gb' || one === 'tb' ? one.toUpperCase() : one, many: UNITS[one] };
+}
 export function backHalf(scenes = [], rows = [], big = {}, o = {}) {
   const n = scenes.length; if (n < 4) return {};
   const brief = String(o.brief || ''), page = String(o.page || '');
@@ -306,7 +318,10 @@ export function backHalf(scenes = [], rows = [], big = {}, o = {}) {
   const change = (i) => {
     const f = fam(i);
     if (/menu|dish|kitchen|food/i.test(f) || (/hours|week|menu/i.test(f) && /\b(?:menu|dish|pasta|kitchen)\b/i.test(brief))) return 'the menu fills as the week passes: the days stand in a row and each day’s dishes set in as the scroll reaches it, today’s held largest';
-    if (/pricing|plans?|price/i.test(f)) return page === 'software' || page === 'tech' ? 'the price follows a slider of the one thing it is billed by (seats, events, projects): the figure at display size changes as the handle moves, the plan names beside it' : 'the price follows the choice: the figure at display size changes as the quantity or the set is chosen';
+    // (a price that follows a control only where the brief bills by a unit: clean-4 item 5, r22 Tracewell's "from 20
+    // dollars a month" was dealt a slider of seats, events or projects, and Feld's commission a price for an architect)
+    const unit = billingUnit(brief);
+    if (/pricing|plans?|price/i.test(f) && unit) return page === 'software' || page === 'tech' ? 'the price follows a slider of ' + unit.many + ' (the brief bills by the ' + unit.one + '): the figure at display size changes as the handle moves, the plan names beside it' : 'the price follows the choice: the figure at display size changes as the number of ' + unit.many + ' is chosen';
     if (/booking|form|quote|contact|order|set/i.test(f)) return big.id === 'thrown-piece' ? 'the set sheet assembles in the chosen glaze: as plates, bowls and cups are chosen they stack into the set, drawn in ' + (glaze || 'the chosen glaze') + ', the count and the price at display size' : /\b(?:table|book|booking|seats?)\b/i.test(brief) ? 'the booking fills in as it is chosen: the evening, the time and the seats set in as one large sentence, the button finishing it' : 'the form builds the answer as it is filled: the choices set in as one large sentence above the button';
     if (/faq|questions/i.test(f)) return 'the questions open one at a time at statement size, the answer replacing the last one, never a boxed accordion of small rows';
     if (/hours|timetable|event|visit/i.test(f)) return 'the hours as one large line that changes with the day: today held, the week passing under it';
@@ -474,6 +489,12 @@ export function dealColour(o = {}) {
     if (w['one-field'] && !blockSuits(o.fit, pal.bg)) { delete w['one-field']; if (!Object.keys(w).length) w = { 'ink-and-paper': 1 }; }
     if (w['ink-and-paper']) w['ink-and-paper'] *= ac < 0.1 ? 0.3 : tags.includes('mono-accent') ? 1.5 : 1;
   }
+  // a hero on its own ground (dealBig's heroGround: a screen hero on the dark or the brand ground) is the page's one other
+  // ground (clean-4 item 2: two grounds a page): a brand-ground hero takes colour blocks, a dark-ground hero never does
+  const hg = o.big?.heroGround, before = { ...w };
+  if (hg === '--p-accent') for (const k of ['ink-and-paper', 'day-passes', ...(dark ? [] : ['dark-stage'])]) delete w[k];
+  if (hg === '--p-inv-bg' && !dark) delete w['colour-blocks'];
+  if (!Object.values(w).some((x) => x > 0)) w = before;
   const list = Object.entries(w).filter(([, n]) => n > 0), tot = list.reduce((n, [, x]) => n + x, 0);
   let r = rand() * tot, id = list[0][0];
   for (const [k, n] of list) { r -= n; if (r <= 0) { id = k; break; } }
@@ -482,74 +503,78 @@ export function dealColour(o = {}) {
     : id === 'colour-blocks' ? 'the brand colour carries whole screens' : 'two grounds only, so the one accent reads large';
   return { id, why, dark };
 }
-/* the scenes' grounds under a colour idea. Tokens only: --p-bg, --p-surface, --p-accent, --p-inv-bg, --p-inv-surface.
-   Coloured grounds go to scenes that show their ground first (display, quiet, split, practical, object, screen: a
-   bleed scene's picture covers it). o: idea (the id), dark (the palette is dark), turnRow */
+/* the scenes' grounds under a colour idea. Tokens only: --p-bg, --p-accent, --p-inv-bg. One main ground (the page's)
+   and at most one other for whole scenes (the opposite ground, or the brand colour itself under colour blocks), laid on
+   one run of neighbouring scenes: the ground changes twice down the page at most, never section by section, and the
+   held stage (the turn) keeps one ground through its beats (clean-4 item 2; r22: Tracewell black, white, black, white;
+   Feld a plum ground beside an aubergine one; Osteria oxblood beside red; the tints under display lines and splits were
+   a third ground). The run takes scenes that show their ground (a bleed scene's picture covers it) until two of them
+   do. A hero on its own ground (a screen hero on the dark or the brand ground, the big piece in the hero of a dark
+   stage) is that one other ground: the run meets it or runs on to the close. o: idea (the id), dark (the palette is
+   dark), turnRow */
 function ideaGrounds(scenes, big, o) {
-  const n = scenes.length, g = new Array(n).fill('--p-bg'), SUBJECT = new Set(['bleed', 'object', 'screen']);
-  if (n < 2) return g;
+  const n = scenes.length, g = new Array(n).fill('--p-bg'), SUBJECT = new Set(['bleed', 'object', 'screen']), idea = o.idea;
+  // the field everywhere (one field), or a dark page that is itself the stage: one ground
+  if (n < 2 || idea === 'one-field' || (o.dark && ['dark-stage', 'day-passes', 'glaze-grounds'].includes(idea))) return g;
   const at = (id) => scenes.findIndex((s, i) => i > 0 && s.id === id);
   const subject = scenes.map((s, i) => i).filter((i) => i > 0 && SUBJECT.has(scenes[i].role));
   let turn = at(o.turnRow); if (turn < 0) turn = at(big.row); if (turn < 0) turn = subject.find((i) => i >= n / 3 && i < n - 1) ?? subject.find((i) => i < n - 1) ?? subject[0] ?? Math.min(n - 1, Math.max(1, Math.floor(n / 2)));
   const shows = (i) => scenes[i].role !== 'bleed';
-  // k scenes after the hero for a coloured ground, by role order, apart from one another and from `taken`
-  const pick = (k, order, taken = []) => {
-    const out = [];
-    const free = (i, gap) => !taken.includes(i) && !out.includes(i) && (!gap || ![...taken, ...out].some((j) => Math.abs(j - i) === 1));
-    for (const gap of [true, false]) for (const role of order) for (let i = n - 1; i > 0 && out.length < (gap ? k : Math.min(k, 2)); i--) if (scenes[i].role === role && free(i, gap)) out.push(i);
-    return out;
-  };
-  const tints = (skip) => { let tint = false; for (let i = 1; i < n; i++) { if (skip.includes(i) || g[i] !== '--p-bg') continue; const r = scenes[i].role;
-    if (r === 'display' || r === 'split') { if (!tint && g[i - 1] !== '--p-surface') g[i] = '--p-surface'; tint = !tint; } } };
-  const idea = o.idea;
-  if (idea === 'one-field') { tints([]); return g; }                       // the field everywhere, its own shade under the display lines
-  if (idea === 'day-passes' && !o.dark) {
-    for (let i = 1; i < n; i++) { const f = i / (n - 1); g[i] = f < 0.3 ? '--p-bg' : f < 0.55 ? '--p-surface' : f < 0.8 ? '--p-inv-surface' : '--p-inv-bg'; }
-    if (n > 2) { g[n - 1] = '--p-inv-bg'; if (!['--p-inv-surface', '--p-inv-bg'].includes(g[n - 2])) g[n - 2] = '--p-inv-surface'; }
-    return g;
-  }
-  // (glaze-grounds: the stage's tokens are a dark stage's; the glaze colours are painted inside the thrown piece's stage)
-  if (idea === 'dark-stage' || idea === 'day-passes' || idea === 'glaze-grounds') {
-    if (o.dark) { tints([]); return g; }                                   // the page is the stage: no light slab on it
-    const heroBig = big.row && scenes[0].id === big.row && big.role !== 'bleed';
-    if (heroBig) g[0] = '--p-inv-bg';
-    g[turn] = '--p-inv-bg';
-    // the stage is the experience: the scene after the turn stays on it (the one before, at the end of the page)
+  const count = (a, b) => { let k = 0; for (let i = a; i <= b; i++) if (shows(i)) k++; return k; };
+  const heroBig = big.row && scenes[0].id === big.row && big.role !== 'bleed';
+  const heroG = big.heroGround && (!o.dark || big.heroGround === '--p-accent') ? big.heroGround
+    : !o.dark && heroBig && ['dark-stage', 'glaze-grounds'].includes(idea) ? '--p-inv-bg' : null;
+  // (dealColour gives a hero on its own ground the colour idea of that ground; a call that pairs them otherwise keeps two grounds)
+  const other = heroG || (idea === 'colour-blocks' ? '--p-accent' : '--p-inv-bg');
+  let a, b;
+  if (o.dark && idea === 'ink-and-paper') {
+    // one paper screen on the ink page, never the practical one
+    const i = [...scenes.keys()].reverse().find((j) => j > 0 && ['display', 'quiet', 'split'].includes(scenes[j].role));
+    if (i === undefined) { if (heroG) g[0] = heroG; return g; }
+    a = b = i;
+  } else if (idea === 'day-passes') {
+    // light to dark once, at the evening, and dark to the close
+    a = Math.max(1, Math.ceil((n - 1) * 0.55)); b = n - 1;
+    while (count(a, b) < 2 && a > 1) a--;
+  } else if (idea === 'colour-blocks') {
+    // two neighbouring scenes that show their ground, where the colour reads best: a display line, a quiet spread, the
+    // prices or the form before an object or a screen; the later pair on a tie
+    const W = { display: 2, quiet: 2, practical: 2, split: 2, object: 1, screen: 1, bleed: 0 };
+    let best = -1;
+    for (let i = 1; i + 1 < n; i++) { const s = count(i, i + 1) * 10 + (W[scenes[i].role] || 0) + (W[scenes[i + 1].role] || 0); if (s >= best) { best = s; a = i; b = i + 1; } }
+    if (a === undefined) a = b = n - 1;
+  } else {
+    // a dark stage, glaze grounds, ink and paper: the turn and the scene after it (before it when that one is the practical
+    // one), grown along the page until two scenes of the run show their ground
+    a = b = turn;
     const next = turn + 1 < n && scenes[turn + 1].role !== 'practical' ? turn + 1 : turn - 1 > 0 ? turn - 1 : turn + 1 < n ? turn + 1 : -1;
-    if (next > 0) g[next] = '--p-inv-bg';
-    const stage = [turn, next].filter((i) => i > 0);
-    if (stage.filter(shows).length < 2 && !heroBig) for (const i of pick(1, ['quiet', 'display', 'split', 'practical', 'object', 'screen'], stage)) g[i] = '--p-inv-bg';   // (the close, most often: the stage returns)
-    tints(stage);
-    return g;
+    if (next > 0) { a = Math.min(a, next); b = Math.max(b, next); }
+    while (count(a, b) < 2 && (b + 1 < n || a > 1)) { if (b + 1 < n) b++; else a--; }
   }
-  if (idea === 'colour-blocks') {
-    if (!o.dark) g[turn] = '--p-inv-bg';
-    const blocks = pick(n >= 7 ? 3 : 2, ['display', 'quiet', 'practical', 'split', 'object', 'screen', 'bleed'], [turn]);
-    for (const i of blocks) g[i] = '--p-accent';
-    tints([turn, ...blocks]);
-    return g;
-  }
-  // ink-and-paper: two grounds, no tint
-  if (o.dark) { for (const i of pick(1, ['display', 'quiet', 'split'], [])) g[i] = '--p-inv-bg'; return g; }   // one paper screen on the ink page, never the practical one
-  g[turn] = '--p-inv-bg';
-  for (const i of pick(n >= 8 ? 2 : 1, ['display', 'quiet', 'practical', 'split', 'object', 'screen', 'bleed'], [turn])) g[i] = '--p-inv-bg';
+  // the hero on the other ground: the run meets it or runs on to the close, whichever is nearer (the close on a tie)
+  if (heroG && a > 1 && b < n - 1) { if (n - 1 - b <= a - 1) b = n - 1; else a = 1; }
+  for (let i = a; i <= b; i++) g[i] = other;
+  if (heroG) g[0] = heroG;
   return g;
 }
 const IDEA_NAME = { 'colour-blocks': 'colour blocks', 'dark-stage': 'dark stage', 'day-passes': 'day passes', 'one-field': 'one field', 'ink-and-paper': 'ink and paper', 'glaze-grounds': 'glaze grounds' };
 export function colourLines(idea, scenes = [], o = {}) {
   const on = (t) => scenes.filter((s) => s.ground === t).map((s) => s.id);
   const acc = on('--p-accent'), inv = scenes.filter((s) => ['--p-inv-bg', '--p-inv-surface'].includes(s.ground)).map((s) => s.id);
+  // a hero on the other ground apart from the run is named apart: "the hero #top and #trace, #span" (clean-4 item 2)
+  const named = (ids) => ids.length > 1 && ids[0] === scenes[0]?.id && ids[1] !== scenes[1]?.id ? 'the hero ' + ids[0] + ' and ' + ids.slice(1).join(', ') : ids.join(', ');
   const what = {
-    'colour-blocks': 'whole screens in the brand colour: ' + (acc.join(', ') || 'the dealt scenes') + ' on --p-accent edge to edge with every word in --p-accent-ink (buttons there in the ink, never accent on accent)' + (inv.length ? '; ' + inv.join(', ') + ' on the palette’s opposite ground' : ''),
+    // (clean-4 item 2, r22 Osteria: the brand red dulled to maroon under bright red buttons, two reds fighting)
+    'colour-blocks': (named(acc) || 'two neighbouring scenes') + ' in the brand colour itself (--p-accent edge to edge, never a deeper or duller shade of it), every word and the button there in its ink (--p-accent-ink: the button filled in the ink, its label in the brand colour), never the brand colour or a second shade of it on it' + (inv.length ? '; ' + inv.join(', ') + ' on the palette’s opposite ground' : '') + '; every other scene on the page ground',
     'dark-stage': idea.dark ? 'the page is the stage: every scene on the dark ground or its shade, the pictures and the screen lit on it; no white or pale panel anywhere, prices and forms included'
-      : 'the experience and the big piece stand on the dark ground (' + (inv.join(', ') || 'the dealt scenes') + ': --p-inv-bg, ink --p-inv-ink), lit from one side; the rest of the page stays light, so the page goes dark once and comes back',
-    'day-passes': 'the grounds move from light to dark with the story, one step a scene and never back: ' + scenes.map((s) => s.ground.replace('--p-', '')).filter((x, i, a) => x !== a[i - 1]).join(' to ') + '; a mix of two neighbouring tokens between steps is fine, pictures graded to their hour',
-    'one-field': 'the whole page on the palette’s one strong colour (--p-bg), nav and footer included: no white or cream section, its shade (--p-surface) under the display lines only',
-    'ink-and-paper': 'two grounds only, near-black and paper, each a whole screen (' + (idea.dark ? 'paper once: ' : 'ink: ') + (inv.join(', ') || 'the dealt scenes') + '), no grey tint between; the one accent used large once or twice (a display line, a figure, the key part of the big piece in --p-accent), never only as a small label',
+      : 'the experience and the big piece stand on the dark ground (' + (named(inv) || 'the dealt scenes') + ': --p-inv-bg, ink --p-inv-ink), lit from one side; the rest of the page stays on the light ground',
+    'day-passes': 'the page turns from light to dark once, ' + (inv.length ? 'at ' + inv[0] + ', ' : '') + 'and stays dark to the close, never back (' + (inv.join(', ') || 'the dealt scenes') + ' on --p-inv-bg); scene.js mixes the turn over the border, pictures graded to their hour',
+    'one-field': 'the whole page on the palette’s one strong colour (--p-bg), nav and footer included: no white or cream section and no second ground',
+    'ink-and-paper': 'two grounds only, near-black and paper, each a whole screen (' + (idea.dark ? 'paper once: ' : 'ink: ') + (named(inv) || 'the dealt scenes') + '), no grey tint between; the one accent used large once or twice (a display line, a figure, the key part of the big piece in --p-accent), never only as a small label',
     'glaze-grounds': 'the thrown piece’s stage (' + (inv.join(', ') || 'the dealt scenes') + ', dealt --p-inv-bg) turns its whole screen to a deeper or lighter tone of each glaze in turn (the same hue, so the piece stays visible on it): ' + (idea.glazes || []).map((g) => g.name + ' ' + g.hex + ' on ' + glazeGround(g.hex)).join(', ') + ', the ink switching at the luminance midpoint; the rest of the page stays on the palette’s grounds, so the glazes are the only strong colours and they belong to the goods',
   }[idea.id];
   return [IDEA_NAME[idea.id] + ' (' + idea.why + '): ' + what + '.',
-    'Every scene paints its dealt ground from the grounds line under the scenes; at least two scenes after the hero stand on a ground that is not white, cream or pale grey. A page that ends with every scene on the page ground has lost its colour idea.'];
+    'Every scene paints its dealt ground from the grounds line under the scenes: one main ground and at most one other, on one run of neighbouring scenes, so the ground changes twice down the page at most and never section by section, and the held stage keeps one ground through its beats; at least two scenes after the hero stand on a ground that is not white, cream or pale grey. A page that ends with every scene on the page ground has lost its colour idea.'];
 }
 
 /* the ground of every scene, as values the page can paint (fix-36 item 3; r17 Fieldnote: data-ground="sage", a light
@@ -589,8 +614,27 @@ export function groundLines(scenes, o = {}) {
   const NAME = { '--p-bg': 'the page', '--p-surface': 'its tint', '--p-inv-bg': 'the palette’s opposite ground, ' + (o.dark ? 'light on this dark page' : 'dark on this light page') + ', ink --p-inv-ink', '--p-inv-surface': 'the opposite ground’s shade, ink --p-inv-ink', '--p-accent': 'the brand colour, ink --p-accent-ink' };
   return [
     'grounds: ' + scenes.map((s) => s.id + ' ' + s.ground).join(' · '),
-    'data-ground="<token>" on each scene, as dealt (assets/scene/scene.js mixes the page ground between neighbours): ' + used.map((t) => t + (hex[t] ? ' ' + hex[t] : '') + ' (' + NAME[t] + ')').join(', ') + '. ' + used.length + ' grounds, all of this ' + (o.dark ? 'dark' : 'light') + ' palette; a hex only when it is a mix of these tokens. Never a ground name from another system on a scene: not the lit grounds of <html> (sand, sage, sky), not a grounds-kit surface (limewash, window, leaves: that name belongs on the .ground element ground.mjs makes, inside the scene). Leave data-tone off so the ink follows; a practical scene stands on its dealt ground like every other scene, its form or prices set straight on it. These are the grounds line’s kinds written for scenes; where the two differ, the scenes win.',
+    'data-ground="<token>" on each scene, as dealt (assets/scene/scene.js mixes the page ground between neighbours): ' + used.map((t) => t + (hex[t] ? ' ' + hex[t] : '') + ' (' + NAME[t] + ')').join(', ') + '. ' + used.length + ' grounds, all of this ' + (o.dark ? 'dark' : 'light') + ' palette; a hex only when it is a mix of these tokens. Never a ground name from another system on a scene: not the lit grounds of <html> (sand, sage, sky), not a grounds-kit surface (limewash, window, leaves: that name belongs on the .ground element ground.mjs makes, inside the scene). Leave data-tone off so the ink follows; a practical scene stands on its dealt ground like every other scene, its form or prices set straight on it. The grounds line below says the same.',
   ];
+}
+/* the plan's grounds line, read from the scenes' grounds (clean-4 item 5; r22 Tracewell: the grounds line put the
+   footer-statement's closing slab on the sand lit ground while the scenes line dealt a dark close, and its order of
+   tints and bands was a second deal beside the scenes'). o: footer (the dealt footer), lit (plan.json grounds.lit),
+   held (the held stage's row) */
+export function groundsLine(scenes = [], o = {}) {
+  const g = scenes.map((s) => s.ground || '--p-bg'), last = scenes[scenes.length - 1];
+  const NAME = { '--p-bg': 'the page', '--p-inv-bg': 'the opposite ground', '--p-inv-surface': 'the opposite ground’s shade', '--p-accent': 'the brand colour itself', '--p-surface': 'the tint' };
+  const used = [...new Set(g)], main = used.includes('--p-bg') ? '--p-bg' : used[0] || '--p-bg', others = used.filter((t) => t !== main);
+  const changes = g.slice(1).filter((t, i) => t !== g[i]).length;
+  let out = Math.max(1, used.length) + (others.length ? ' grounds: ' : ' ground: ') + main + ' (' + (NAME[main] || main) + ')' + (others.length ? '' : ', every section on it')
+    + others.map((t) => ', ' + t + ' (' + (NAME[t] || t) + ') on ' + scenes.filter((s) => s.ground === t).map((s) => s.id).join(', ')).join('')
+    + ', as the scenes line deals them (data-ground on each scene)';
+  if (others.length) out += '; the ground changes ' + (changes <= 1 ? 'once' : changes === 2 ? 'twice' : changes + ' times') + ' down the page, never back and forth section by section' + (o.held ? ', and the held stage (' + o.held + ') keeps one ground through its beats' : '');
+  out += '.';
+  if (o.footer === 'footer-statement' && last) out += ' The footer-statement stands on the close’s dealt ground (' + last.id + ' ' + last.ground + '): the closing slab takes that ground, never a lit ground of its own.';
+  else if (o.footer === 'footer-dark') out += ' The footer-dark stands on the dark ground under the close.';
+  if (o.lit) out += ' Use data-ground="' + o.lit + '" on <html>: the lit ground of the UI frames (a panel, a frame’s band), never a section’s ground.';
+  return out;
 }
 
 /* photographs: fewer and right (fix-37 item 4; r17 Halde: glazes shown by a honey pot, eggs and a mug on gingham).

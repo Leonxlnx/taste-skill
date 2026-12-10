@@ -48,8 +48,15 @@ ok('software screen heroes rotate over ' + seen.size + ' treatments on the dark 
 {
   const scenes = [{ id: '#top', role: 'screen' }, { id: '#read', role: 'split' }, { id: '#found', role: 'quiet' }, { id: '#otel', role: 'screen' }, { id: '#pricing', role: 'practical' }, { id: '#faq', role: 'practical' }, { id: '#close', role: 'quiet' }];
   const rows = [{ family: 'hero' }, { family: 'split' }, { family: 'editorial-statement' }, { family: 'wide-product-view' }, { family: 'pricing' }, { family: 'faq' }, { family: 'closing-action' }];
-  const b = sd.backHalf(scenes, rows, { id: 'screen', row: '#top' }, { page: 'software', brief: 'a trace viewer' });
-  assert.equal(b.second.row, '#pricing'); assert(/price follows a slider/.test(b.second.how), b.second.how);
+  const b = sd.backHalf(scenes, rows, { id: 'screen', row: '#top' }, { page: 'software', brief: 'a trace viewer, 9 dollars per seat a month' });
+  assert.equal(b.second.row, '#pricing'); assert(/price follows a slider of seats \(the brief bills by the seat\)/.test(b.second.how), b.second.how);
+  // clean-4 item 5 (r22 Tracewell, "a hosted version from 20 dollars a month"): no billing unit in the brief, no price slider
+  for (const brief of ['a trace viewer', 'free for teams; a hosted version from 20 dollars a month']) {
+    const nb = sd.backHalf(scenes, rows, { id: 'screen', row: '#top' }, { page: 'software', brief });
+    assert(!/price follows/.test(nb.second?.how || ''), brief + ': ' + JSON.stringify(nb.second));
+  }
+  assert.deepEqual([sd.billingUnit('from $12/user'), sd.billingUnit('25 euros a guest'), sd.billingUnit('$0.20 per GB'), sd.billingUnit('20 dollars a month'), sd.billingUnit('a private room for up to 14')],
+    [{ one: 'user', many: 'users' }, { one: 'guest', many: 'guests' }, { one: 'GB', many: 'GB' }, null, null]);
   assert.equal(b.callback.row, '#close'); assert(/calls back to screen: the screen’s last state/.test(b.callback.how), b.callback.how);
   const halde = sd.backHalf([{ id: '#hero', role: 'object' }, { id: '#glazes', role: 'bleed' }, { id: '#collection', role: 'object' }, { id: '#clay', role: 'quiet' }, { id: '#restaurants', role: 'practical' }, { id: '#close', role: 'quiet' }],
     [{ family: 'hero' }, { family: 'photo-gallery' }, { family: 'product-shelf' }, { family: 'editorial-statement' }, { family: 'booking', shows: 'the quote form for a restaurant set' }, { family: 'closing-action' }],
@@ -58,6 +65,6 @@ ok('software screen heroes rotate over ' + seen.size + ' treatments on the dark 
   assert(/last glaze \(black\)/.test(halde.callback.how), halde.callback.how);
   const short = sd.backHalf([{ id: 'a', role: 'bleed' }, { id: 'b', role: 'quiet' }, { id: 'c', role: 'split' }, { id: 'd', role: 'object' }, { id: 'e', role: 'quiet' }], [], { id: 'photo-bleed', row: 'a' }, { page: 'place' });
   assert(short.second && /smaller held beat/.test(short.second.how) && short.callback.row === 'e', JSON.stringify(short));
-  ok('the back half: a transforming practical scene or a smaller held beat, and a close that calls back');
+  ok('the back half: a transforming practical scene (a price slider only where the brief bills by a unit) or a smaller held beat, and a close that calls back');
 }
 console.log('hero-subject-deal: all passed');

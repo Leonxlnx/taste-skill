@@ -245,9 +245,10 @@ for (const kind of kindsToRun) {
     for (const key of ['hero', 'nav', 'footer', 'align', 'pictures']) assert(fields[key].startsWith(p[key]));
     assert(fields.palette.startsWith(p.palette + ', type ' + p.type + ':'));
     assert(fields.density.includes('data-density="' + p.density + '"'));
-    const groundCount = new Set(p.grounds.bySection).size;
-    assert(fields.grounds.startsWith(groundCount + (groundCount === 1 ? ' ground (' : ' grounds (')));
-    for (const g of new Set(p.grounds.bySection)) assert(fields.grounds.includes(({ 'ground-surface':'tint','ground-inverse':'dark','ground-brand':'brand' })[g] || 'page'));
+    // (clean-4 item 5: the grounds line reads the scenes' grounds, the frame's own deal stays in plan.json grounds)
+    const sceneGrounds = new Set(p.scenes.map(s => s.ground)), groundCount = sceneGrounds.size;
+    assert(fields.grounds.startsWith(groundCount + (groundCount === 1 ? ' ground: --p-' : ' grounds: --p-')), fields.grounds);
+    for (const g of sceneGrounds) assert(fields.grounds.includes(g), g + ' not in the grounds line: ' + fields.grounds);
     assert(!p.ideas.includes('meter') || carry.includes('figures'));
     assert(!p.ideas.includes('week-strip') || carry.includes('steps'));
     assert.notEqual(p.hero, 'triptych'); // no three distinct subjects declared

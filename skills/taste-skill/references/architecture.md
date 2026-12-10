@@ -39,24 +39,25 @@ scale hard from section to section: a picture over the whole screen, then a smal
 then one figure as wide as the page.
 
 So: put the motion budget into the one scroll-linked experience, keep entrances small, and count
-the held experience inside the page's length, not as extra length on top: its stage holds 4 to 8
-screens of scroll with a new beat at least every 1.5 screens, while a single pinned move or scene
-holds 1 to 3 (`motion.md`, How long a stage holds).
+the held experience inside the page's length, not as extra length on top: its stage holds 2 to 4
+screens of scroll with a new beat about every screen (3 or 4 beats), while a single pinned move or scene
+holds 1 to 3 (`motion.md`, How long a stage holds). The held picture stands in the grid (a held column of
+6 to 8 of the 12 columns, or the product window at its own width), never edge to edge for the whole hold.
 
 ## The ten
 
 | id | what the visitor sees | needs |
 |---|---|---|
 | `classic-stack` | each section answer the one before; the dealt big moment is the one held stage | nothing |
-| `pinned-chapter` | one full picture holds the screen; three or four captions pass over it and it changes state | one thing in three or four states |
-| `sticky-spine` | one object stays beside the sections and goes through the client's process | three to five steps, one object that looks different at each |
-| `built-in-steps` | the product put together part by part, finished at the price | a product of three to five drawn parts |
-| `sideways-chapter` | the work, the range or the rooms pass across at full size | three to six items, a wide picture each |
+| `pinned-chapter` | one picture held in the grid (6 to 8 of the 12 columns); three or four captions pass beside it and it changes state | one thing in three or four states |
+| `sticky-spine` | one object stays beside the sections and goes through the client's process | three or four steps, one object that looks different at each |
+| `built-in-steps` | the product put together part by part, finished at the price | a product of three or four drawn parts |
+| `sideways-chapter` | the work, the range or the rooms pass across, one at a time | three or four items, a wide picture each |
 | `zoom-through` | the hero's picture opens to the whole screen and the next section starts inside it | one strong wide photograph, calm lower third |
-| `snap-chapters` | one quality of the object per screen, each with its figure | four to six qualities, a picture each |
+| `snap-chapters` | one quality of the object per screen, each with its figure | three or four qualities, a picture each |
 | `index-first` | the whole range as a large list, then each item opened | three to eight named items |
 | `long-read` | the makers' argument in one column, facts in the margin | someone who signs, 250 to 450 words |
-| `day-journey` | the day as one held stage: a screen an hour, the ground of the whole screen and the hour's picture change while it is pinned, a bar keeps the hour | hours or seasons in the brief |
+| `day-journey` | the day as one held stage: a screen an hour for three or four hours, the hour's picture in the grid changes while it is pinned and the ground warms from morning to evening, a bar keeps the hour | hours or seasons in the brief |
 
 Each has a skeleton in `assets/architecture/<id>.html`; `architecture.css` and `architecture.js`
 beside it are the one runtime. `assets/architecture/index.json` holds the fits the deal reads.
@@ -72,7 +73,7 @@ section (`<div data-ar-track>`: `snap-chapters`, `day-journey`) is a transparent
 `<section>`s are the page's sections, one `h2` each, direct children of the track. Neither the track
 nor the wrapper needs `data-scene`; no other wrapper element goes around the sections of the page.
 `day-journey` is one held stage: the track is pinned a
-screen an hour, the ground of the whole screen and the hour's picture (`data-ar-state`) change while
+screen an hour for three or four hours, the hour's picture (`data-ar-state`) and the ground change while
 it is held, and the bar keeps the time.
 
 Copy the part that is the architecture: the section with `data-own` and `data-ar-track`, and the

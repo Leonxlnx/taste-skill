@@ -26,13 +26,13 @@ Picture-led screens (picture, object, app view or scene covers half the viewport
 
 ## One experience carries the page
 
-Pick one and tie it to the client's subject. Hold it for 4 to 8 screens with one new beat per screen; a pin with nothing new for a full screen is too long.
+Pick one and tie it to the client's subject. Hold it for 2 to 4 screens with one new beat per screen (3 or 4 beats), its picture in the grid, never edge to edge for the whole hold; a pin with nothing new for a full screen is too long.
 
 - **Turn and open.** The product is pinned; scroll turns it, moves in on a detail, opens it. A caption names each stop and swaps sides. Drive a 3D model or a prepared image sequence from the scroll position.
 - **Go inside.** The hero shows the thing from outside (a window, a laptop, a doorway); the scroll pushes through it (scale 1 to 3 or more over 1.5 to 2 screens) and what was inside becomes the ground of the next scenes.
 - **States of the screen.** The app view is pinned at full size; a short list of 3 or 4 steps sits beside it; each step swaps the view's state. One step per screen of scroll.
-- **Sideways chapter.** A pinned strip of 4 to 7 panels of different widths (film, pictures, one sentence) travels left as the page scrolls; 4 to 8 screens. For rooms, a range, a timeline.
-- **The ground tells time.** The ground colour follows the story: morning to night, surface to depth, cold to warm. Three or four grounds a page, each change at a chapter turn, scrubbed over about half a screen.
+- **Sideways chapter.** A pinned strip of 3 or 4 panels of different widths (film, pictures, one sentence) travels left as the page scrolls; 2 to 4 screens. For rooms, a range, a timeline.
+- **The ground tells time.** The ground colour follows the story: morning to night, surface to depth, cold to warm. One main ground and at most one other, changing at a chapter turn, scrubbed over about half a screen; never back and forth section by section.
 - **A drawn explanation.** A diagram or map that changes shape with the scroll while a figure counts beside it. Pinned 3 to 4 screens.
 - **A stack.** Items of equal rank (prints, cards, plans) arrive one over the last on a pinned stage, each a little rotated, one per screen.
 
