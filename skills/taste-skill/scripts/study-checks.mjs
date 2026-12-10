@@ -527,31 +527,47 @@ export function studyLib(grounds, typeIdea = false) {
         temper: document.documentElement.getAttribute('data-temper') || '', bg: pb && rgba(pb)[3] > .9 ? lab(rgba(pb)) : null };
     },
     // big-missing: the largest share of the 1440 x 900 screen the plan's big piece ([data-big="<id>"]) covers at any
-    // scroll position, in flow or pinned: its pictures, canvas, video or product view, or, for a wordmark, its drawn word
+    // scroll position, in flow or pinned: its pictures, canvas, video or product view, or, for a wordmark, its drawn word.
+    // (clean-9d item 1: read from the top of the page down with the page's motion running, the piece and its parts taken
+    // again at each position where they show. An opening may hide the hero once it has played (sheet-rises rests the hero
+    // under the risen sheet at visibility hidden): r25 Osteria and Kalkhof FAILed "no element carries data-big" because
+    // the walks before this one left the page scrolled past the opening, and both painted the hero back with a CSS line.
+    // The first position is the top of the page, the opening at rest, so no builder defeats the opening to pass)
     async bigCover(id) {
-      const roots = [...document.querySelectorAll('[data-big]')].filter((e) => e.getAttribute('data-big') === id && shown(e));
-      if (!roots.length) return { found: false, marked: [...document.querySelectorAll('[data-big]')].map((e) => e.getAttribute('data-big')) };
-      const W = innerWidth, H = innerHeight, all = pictures();
-      const parts = [];
-      for (const r of roots) {
-        const own = all.filter((e) => r.contains(e) || e === r || e.contains(r));
-        if (own.length) parts.push(...own.filter((e) => r.contains(e) || e === r));
-        if (r.matches('img, picture, video, canvas, svg, iframe, [data-three], [data-ui], .app-frame') || /wordmark/.test(id)) parts.push(r);
-        for (const w of r.querySelectorAll('.tt-wordmark svg, svg.tt-wordmark-svg, [data-wordmark] svg, h1 svg, .tt-edge')) parts.push(w);
-        if (!parts.length && own.length) parts.push(...own);
-      }
-      const rs = roots.map((e) => e.getBoundingClientRect());
+      const marked = () => [...document.querySelectorAll('[data-big]')].filter((e) => e.getAttribute('data-big') === id);
+      if (!marked().length) return { found: false, marked: [...document.querySelectorAll('[data-big]')].map((e) => e.getAttribute('data-big')) };
+      const settle = () => new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 140));
+      scrollTo(0, 0);
+      await settle();
+      // (a box is laid out under visibility hidden too: where the piece stands is read whether it shows now or not)
+      const laid = marked().filter((e) => { const b = e.getBoundingClientRect(); return b.width > 2 && b.height > 2; });
+      if (!laid.length) return { found: true, cover: 0, parts: 0, seen: false };
+      const H = innerHeight;
+      const partsNow = () => {
+        const roots = marked().filter(shown), all = pictures(), parts = [];
+        for (const r of roots) {
+          const own = all.filter((e) => r.contains(e) || e === r || e.contains(r));
+          if (own.length) parts.push(...own.filter((e) => r.contains(e) || e === r));
+          if (r.matches('img, picture, video, canvas, svg, iframe, [data-three], [data-ui], .app-frame') || /wordmark/.test(id)) parts.push(r);
+          for (const w of r.querySelectorAll('.tt-wordmark svg, svg.tt-wordmark-svg, [data-wordmark] svg, h1 svg, .tt-edge')) parts.push(w);
+          if (!parts.length && own.length) parts.push(...own);
+        }
+        return parts;
+      };
+      const rs = laid.map((e) => e.getBoundingClientRect());
       const top = Math.min(...rs.map((r) => r.top)) + scrollY, bottom = Math.max(...rs.map((r) => r.bottom)) + scrollY;
       const from = Math.max(0, top - H), to = Math.max(from, Math.min(document.documentElement.scrollHeight - H, bottom));
       const steps = Math.min(20, Math.max(1, Math.ceil((to - from) / (H * 0.25))));
-      let best = 0;
+      let best = 0, most = 0;
       for (let k = 0; k <= steps && best < 0.95; k++) {
         scrollTo(0, from + (to - from) * k / steps);
-        await new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 140));
-        best = Math.max(best, await coverAt(scrollY, parts));
+        await settle();
+        const parts = partsNow();
+        most = Math.max(most, parts.length);
+        if (parts.length) best = Math.max(best, await coverAt(scrollY, parts));
       }
       scrollTo(0, 0);
-      return { found: true, cover: +best.toFixed(2), parts: parts.length };
+      return { found: true, cover: +best.toFixed(2), parts: most, seen: most > 0 };
     },
   };
   return 1;
@@ -1297,7 +1313,9 @@ export const studyMod = {
       if (big) {
         const B = await ctx.safe('big-missing', () => tab.eval('window.__st.bigCover(' + JSON.stringify(big.id) + ')', 180000));
         if (B && (!B.found || B.cover < BIG_MIN)) F.push({ check: 'big-missing', sev: 'FAIL', id: 0, sel: B.found ? `[data-big="${big.id}"]` : '(the page)', text: '',
-          msg: B.found
+          msg: B.found && B.seen === false
+            ? `the big piece [data-big="${big.id}"] is on the page but shows at no scroll position from the top of the page down (hidden, or no picture, canvas, film or product view in it); the plan's big piece (${big.how}) wants half the screen or more at its largest moment`
+            : B.found
             ? `the big piece [data-big="${big.id}"] covers ${Math.round(B.cover * 100)}% of the 1440 x 900 screen at its largest; the plan's big piece (${big.how}) wants half the screen or more at its largest moment`
             : `the plan deals the big piece ${big.id}${big.row ? ' on ' + big.row : ''} (${big.how}) and no element carries data-big="${big.id}"${B.marked && B.marked.length ? ` (the page marks ${B.marked.map((x) => `data-big="${x}"`).join(', ')})` : ''}`,
           fix: studyMod.fixes['big-missing'] });
