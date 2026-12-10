@@ -2150,7 +2150,7 @@ if (cmd === 'deal') {
     const sec = (html.match(/<(section|header)\b[^>]*class="[^"]*\bhero\b[\s\S]*?<\/\1>/i) || [''])[0];
     return new Set([...sec.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)].map(m => m[1].replace(/^.*\//, '').replace(/-\d+\.\w+$/, ''))).size || 1;
   } catch { return 1; } })();
-  if (photoOnPage || assets.has('photo') || pictureDeal.pick.family === 'photo') sd.photoLines(scenes, { brief: briefWords, trade, client: photosSupplied(briefWords), big: bigPiece, beats: stageBeats, hero: heroPictures, heldRow: big?.row || '', inHand: pictureCount, band: photoBand }).forEach(l => line('photos', l));
+  if (photoOnPage || assets.has('photo') || pictureDeal.pick.family === 'photo') sd.photoLines(scenes, { brief: briefWords, trade, client: photosSupplied(briefWords), big: bigPiece, beats: stageBeats, hero: heroPictures, heldRow: big?.row || '', inHand: pictureCount, band: photoBand, opening: opening?.id || '', page }).forEach(l => line('photos', l));
   line('reveals', reveals === 'rise' ? 'rise · the sections that carry a beat reveal as they enter, about a third to a half and two at least (the gate WARNs one entrance on more than 70% of the sections); the others sit still or carry a scroll detail: ' + (headingReveal ? 'data-reveal="heading" on its h2 (it arrives as the headings line says)' : 'data-reveal="lines" on its h2 (the lines rise from a mask)') + ', "stagger" on a list or grid and "up" on a block (the content follows 60 to 90ms apart), "up" or "stagger" on a picture or product window too (it takes the reveal size line); 600 to 900ms on the page\'s curve (a picture\'s larger reveal 1000ms), travel 16px for text, what arrives together at most 240ms apart, never a bounce; no reveal inside a block that itself reveals, none on an element that carries a data-scroll. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
     : reveals === 'fade' ? 'fade · mark one section content block data-reveal="fade".' : 'none');
   // the library deal: section patterns on their rows and motion moves, each with its blueprint
@@ -2320,7 +2320,7 @@ if (cmd === 'deal') {
     { const f = String(get('forms')?.first || ''), one = (/One form on the page[^.]*\./.exec(f) || [''])[0], early = (/\S+(?:, \S+)* stands? before the story has turned[^.]*\./.exec(f) || [''])[0];
       put('forms', [one, early, 'Forms, menus, prices and FAQ come after the turn, in the page\'s own look.'].filter(Boolean).join(' ')); }
     const ph = blocks.filter(b => b.label === 'photos'), light = ph.find(b => /^one light: /.test(b.first));
-    if (ph.length) put('photos', ph.filter(b => b !== light).slice(1, 3).map(b => cut(b.first, 210)).join(' '));
+    if (ph.length) put('photos', ph.filter(b => b !== light).slice(1, 3).map(b => cut(b.first.replace(/ Each query holds one of them;[^.]*\./, ''), 210)).join(' '));
     if (light) put('one light', light.first.replace(/^one light: /, ''));
     if (plan.parts?.length) put('parts', plan.parts.map(p => p.id).join(', ') + ' (' + ref + '/assets/motion/parts/<id>/demo.html)');
     put('words', cut(get('words')?.first, 200));

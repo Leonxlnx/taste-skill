@@ -90,7 +90,7 @@ export function outOfBand(m, band) {
 // the plan's photos line for the band (scene-deal.mjs photoLines prints it)
 export function bandLine(band) {
   if (!band) return '';
-  const low = band.light === 'low', cold = band.temp === 'warm' ? ', no cold blue frame' : band.temp === 'neutral' ? ', no golden or blue frame' : '';
+  const low = band.light === 'low', cold = band.temp === 'neutral' ? ', no golden or blue frame' : '';
   return 'one light: ' + bandWords(band) + ': every photograph ' + (low ? 'dim (lamplight, dusk); no daylight frame, no cut-out on studio white' + cold : 'in daylight; no dim evening room' + cold)
-    + ' (pick --band ' + bandArg(band) + '; gate: photo-band).';
+    + ' (pick --band ' + bandArg(band) + ').';
 }

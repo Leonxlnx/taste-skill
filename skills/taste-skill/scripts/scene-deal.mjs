@@ -662,10 +662,13 @@ export function photoLines(scenes = [], o = {}) {
   const three = THREE_OBJECTS.includes(o.big?.id);
   const photoScenes = scenes.filter((s) => ['bleed', 'split'].includes(s.role) || (s.role === 'object' && !three)).map((s) => s.id);
   const others = photoScenes.filter((id) => id !== scenes[0]?.id && id !== String(o.heldRow || '').split(/\s/)[0]).length;
-  const heroPics = Math.max(1, Number(o.hero) || 1), beats = Number(o.beats) || 0, need = heroPics + beats + others;
+  // (the opening's own photographs count too, motion-1 and clean-6a: shrink-into-intro crosses about three on the way on a
+  // place, camera-push opens on a chapter behind the picture; o.opening: its id, o.page: the kind)
+  const crossing = o.opening === 'shrink-into-intro' ? (o.page === 'place' ? 3 : 0) : o.opening === 'camera-push' && ['place', 'service', 'product'].includes(String(o.page || '')) ? 1 : 0;
+  const heroPics = Math.max(1, Number(o.hero) || 1), beats = Number(o.beats) || 0, need = heroPics + beats + others + crossing;
   const subj = photoSubject(o.brief, o.trade), n = scenes.length, max = Math.max(n >= 8 ? 6 : 5, beats + 2, need);
   const where = photoScenes.slice(0, max);
-  const takes = need > Math.max(n >= 8 ? 6 : 5, beats + 2) ? ', as many as the dealt parts take (the hero ' + heroPics + (heroPics > 1 ? ' pictures' : ' picture') + (beats ? ', the held stage ' + beats + ' steps' : '') + ', ' + others + ' other photograph scene' + (others === 1 ? '' : 's') + ')' : '';
+  const takes = need > Math.max(n >= 8 ? 6 : 5, beats + 2) ? ', as many as the dealt parts take (the hero ' + heroPics + (heroPics > 1 ? ' pictures' : ' picture') + (beats ? ', the held stage ' + beats + ' steps' : '') + (crossing ? ', the opening ' + crossing + ' on the way' : '') + ', ' + others + ' other photograph scene' + (others === 1 ? '' : 's') + ')' : '';
   const inHand = Number(o.inHand) > 0 && Number(o.inHand) < max ? ' ' + o.inHand + ' are in hand: find the rest for their own subjects the same way, or build a scene without one (below).' : '';
   const out = ['subject words for every search: ' + (subj.join(', ') || 'the goods and the place the brief names') + (three ? ' (beside the 3D piece: its use and setting only, the desk, the hand, the room, never the goods)' : '') + '. Each query holds one of them; a frame whose own title or tags name another subject is not taken.'];
   out.push(o.client ? 'the client’s own photographs stand in: ' + (where.join(', ') || 'the hero') + '; a library frame only where they leave a gap, of the same subject and graded to them.'
@@ -694,7 +697,7 @@ export function sceneLines(scenes, o = {}) {
   const prac = scenes.filter((s) => s.role === 'practical');
   const out = [
     scenes.map((s) => s.id + ' ' + s.role + '/' + H[s.heading]).join(' · '),
-    'data-scene="<role>" on each section. bleed: a picture, film, 3D or screen edge to edge (with data-bleed) · display: one line of type is the visual · object: the product or one picture large, alone, in the grid · screen: the app’s own view large, in the grid · split: picture and words share the screen · quiet: a small text spread, the pause · practical: a form, prices, FAQ, hours (the only place boxed panels belong)',
+    'data-scene="<role>" on each section. bleed: a picture, film, 3D or screen edge to edge (data-bleed) · display: one line of type · object: the product or one picture large in the grid · screen: the app’s view large in the grid · split: picture and words side by side · quiet: a small text spread · practical: a form, prices, FAQ, hours (the only boxed panels)',
     'pictures: data-bleed on ' + (scenes.filter((s) => s.bleed).map((s) => s.id).join(' and ') || 'no section') + ' only: ' + (scenes.some((s) => s.bleed) ? 'those show their picture edge to edge; ' : '') + 'every other picture sits in the grid at a steady ratio (4:5, 3:2 or 16:9), never wider than the content width',
     'headings: D display (.h-display) 5 to 7vw on one line' + face + ' · S statement (.h-statement) 3.5 to 5vw' + face + ', two lines at most · q quiet (.h-quiet) caption size, under 2.5vw' + small + ': the picture is the big thing there. ' + quiet + ' of ' + scenes.length + ' headings are quiet (half at most). One dominant thing a scene, a quiet scene under 25 words.',
   ];

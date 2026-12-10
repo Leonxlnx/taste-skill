@@ -332,12 +332,16 @@ export function studyLib(grounds, typeIdea = false) {
       for (const img of document.querySelectorAll('main img')) {
         if (img.closest(WINDOW + ', [role="img"]:not(picture), .three, [data-three], [data-drawn], svg') || /^(built|drawn|render)/i.test(img.getAttribute('data-source') || '') || img.classList.contains('three-still') || img.classList.contains('three-poster')) continue;
         const src = img.currentSrc || img.src; if (!src || /\.svg(\?|$)|^data:image\/svg/i.test(src) || seen.has(src.replace(/-\d+(x\d+)?(\.\w+)$/, '$2'))) continue;
-        const r = img.getBoundingClientRect(); if (r.width * r.height < 200 * 150 && img.naturalWidth * img.naturalHeight < 400 * 300) continue;
-        try { if (!img.complete) await img.decode(); } catch { continue; }
-        if (!img.naturalWidth) continue;
+        // a picture not loaded yet (lazy, or hidden until its turn: an opening's crossing photograph, a slide) is read from its
+        // file all the same, through a copy that loads now (2.5 s at most), so the opening's photographs count in the grade
+        // and the one light (clean-6a, after motion-1)
+        let pic = img;
+        if (!img.complete || !img.naturalWidth) pic = await new Promise((res) => { const c = new Image(), t = setTimeout(() => res(null), 2500); c.onload = () => { clearTimeout(t); res(c); }; c.onerror = () => { clearTimeout(t); res(null); }; c.src = src; });
+        if (!pic || !pic.naturalWidth) continue;
+        const r = img.getBoundingClientRect(); if (r.width * r.height < 200 * 150 && pic.naturalWidth * pic.naturalHeight < 400 * 300) continue;
         seen.add(src.replace(/-\d+(x\d+)?(\.\w+)$/, '$2'));
-        const w = 64, h = Math.max(1, Math.round(64 * img.naturalHeight / img.naturalWidth)), cv = Object.assign(document.createElement('canvas'), { width: w, height: h }), cx = cv.getContext('2d', { willReadFrequently: true });
-        try { cx.drawImage(img, 0, 0, w, h); const d = cx.getImageData(0, 0, w, h).data; let L = 0, A = 0, Bb = 0, C = 0, n = 0;
+        const w = 64, h = Math.max(1, Math.round(64 * pic.naturalHeight / pic.naturalWidth)), cv = Object.assign(document.createElement('canvas'), { width: w, height: h }), cx = cv.getContext('2d', { willReadFrequently: true });
+        try { cx.drawImage(pic, 0, 0, w, h); const d = cx.getImageData(0, 0, w, h).data; let L = 0, A = 0, Bb = 0, C = 0, n = 0;
           // its light for photo-band (clean-6a item 1, lib/photo-band.mjs lightOf): the opaque pixels' mean L* and b*, the
           // shares near white (L* 88+, chroma under 10) and near black (L* under 25), and the share it leaves transparent
           let oL = 0, oB = 0, on = 0, white = 0, dark = 0, clear = 0, ring = 0, ringWhite = 0;
@@ -791,10 +795,12 @@ export const studyMod = {
         const files = new Set(), corners = [];
         for (const im of document.querySelectorAll('main img')) {
           const src = im.currentSrc || im.src || '';
-          if (!im.naturalWidth || /\\.svg(\\?|#|$)|^data:image\\/svg/i.test(src) || im.closest('[data-ui], [data-three], .three, [aria-hidden="true"], svg') || /^(built|drawn)/.test(im.dataset.source || '') || im.matches('.three-still, .three-poster')) continue;
-          const r = im.getBoundingClientRect(); if (r.width < 160 || r.height < 120) continue;
+          // (an opening's crossing photographs count though they wait hidden for their turn: motion-1, clean-6a)
+          const cross = im.matches('[data-op-cross]');
+          if ((!im.naturalWidth && !cross) || /\\.svg(\\?|#|$)|^data:image\\/svg/i.test(src) || im.closest('[data-ui], [data-three], .three, [aria-hidden="true"], svg') || /^(built|drawn)/.test(im.dataset.source || '') || im.matches('.three-still, .three-poster')) continue;
+          const r = im.getBoundingClientRect(); if ((r.width < 160 || r.height < 120) && !cross) continue;
           files.add(src.split(/[?#]/)[0].split('/').pop().replace(/-\\d{2,4}(x\\d{2,4})?(?=\\.[a-z0-9]+$)/i, ''));
-          if (r.width >= innerWidth * 0.9) continue;   // edge to edge: square by the screen's edge
+          if (cross || r.width >= innerWidth * 0.9) continue;   // edge to edge: square by the screen's edge
           let rad = parseFloat(getComputedStyle(im).borderTopLeftRadius) || 0;
           for (let a = im.parentElement, k = 0; a && k < 3; a = a.parentElement, k++) {
             const b = a.getBoundingClientRect(), c = getComputedStyle(a);

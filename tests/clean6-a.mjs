@@ -134,6 +134,36 @@ for (const [k, c] of Object.entries(R23)) r23[k] = plan('r23-' + k, argsOf(c), c
   assert.equal(r.status, 0, r.stderr + r.stdout);
   assert(/OUTSIDE the page's one light \(low light/.test(r.stdout) && /cut-out on studio white/.test(r.stdout), 'fetch names the frame outside the band:\n' + r.stdout);
   ok(`fetch: ${white.id} (on studio white) fetched into the low-light plan's folder is named outside its one light`);
+
+  // the opening's photographs count (motion-1's shrink-into-intro crosses photographs that wait hidden, lazy, until their
+  // turn): the gate's grades() reads them from their files, so a crossing frame on studio white is outside the low band
+  const dir = path.join(work, 'opening-band'); fs.mkdirSync(dir, { recursive: true });
+  const lowFrames = LIB.photos.filter((p) => p.files && !p.weak && band.lightClass(p) === 'low').slice(0, 2);
+  for (const [i, p] of [...lowFrames, white].entries()) fs.copyFileSync(path.join(SKILL, 'assets', 'photos', p.files[0].file), path.join(dir, 'p' + i + '.webp'));
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Opening</title><style>body{margin:0} [data-op-cross]{display:none} section{min-height:100vh} img{display:block;width:720px;height:480px;object-fit:cover}</style></head><body><main>
+<section class="hero" data-opening="shrink-into-intro"><img class="hero__bg" src="p0.webp" alt="The room"><img data-op-cross src="p2.webp" alt="" loading="lazy"><img data-op-cross src="p1.webp" alt="" loading="lazy"></section>
+<section data-op-next><figure data-op-land><img src="p1.webp" alt="The bar" loading="lazy"></figure></section></main></body></html>`);
+  const { startChrome, CPU_GL } = await import(pathToFileURL(path.join(SKILL, 'scripts', 'lib', 'browser.mjs')).href);
+  const { createStaticServer, listenLocal } = await import(pathToFileURL(path.join(SKILL, 'scripts', 'lib', 'serve.mjs')).href);
+  const server = createStaticServer(dir, { page: path.join(dir, 'index.html') });
+  const port = await listenLocal(server, 5541, 5542);
+  const chrome = startChrome({ base: path.join(dir, 'chrome'), args: ['--hide-scrollbars', ...CPU_GL, '--window-size=1440,900'] });
+  let PG = null;
+  try {
+    await chrome.ready;
+    const { targetId } = await chrome.call('Target.createTarget', { url: 'about:blank' });
+    const { sessionId } = await chrome.call('Target.attachToTarget', { targetId, flatten: true });
+    const S = (m, p) => chrome.call(m, p, sessionId, 60000);
+    await S('Page.enable'); await S('Runtime.enable');
+    await S('Page.navigate', { url: `http://127.0.0.1:${port}/index.html` });
+    for (let i = 0; i < 50; i++) { const r = await S('Runtime.evaluate', { expression: 'document.readyState', returnByValue: true }); if (r.result.value === 'complete') break; await new Promise((x) => setTimeout(x, 100)); }
+    await S('Runtime.evaluate', { expression: '(' + study.studyLib.toString() + ')([], false)', returnByValue: true });
+    PG = (await S('Runtime.evaluate', { expression: 'window.__st.grades()', awaitPromise: true, returnByValue: true })).result.value;
+  } finally { try { await chrome.close(); } catch { /* gone */ } server.close(); }
+  assert.equal(PG.photos.length, 3, 'the hero, the crossing frame on white and the landing picture are read: ' + JSON.stringify(PG.photos));
+  const crossing = study.bandFindings(PG, { light: 'low', temp: null });
+  assert(crossing.length === 1 && crossing[0].sev === 'WARN' && /p2\.webp/.test(crossing[0].msg), 'the hidden crossing frame on studio white is outside the low band: ' + JSON.stringify(crossing));
+  ok('the opening counts: a crossing photograph that waits hidden and lazy is read from its file, and one on studio white is outside the low band');
 }
 
 console.log('clean6-a: all passed');
