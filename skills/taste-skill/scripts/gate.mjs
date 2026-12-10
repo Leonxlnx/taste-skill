@@ -1529,6 +1529,8 @@ else if (state.fp === FP && state.found && Array.isArray(state.found.crashed) &&
     sig.push(...await safely('idea', async () => (await import('./lib/idea.mjs')).ideaGateChecks(dot, SKILL, html || renderedHtml), []));   // lib/idea.mjs: idea-missing, idea-generic (the words and what is built)
     // a dealt move with no data-move="<id>" on the page and no word in the report (lib/scene-checks.mjs): motion-dealt, WARN
     const mv = await safely('motion-dealt', async () => (await import('./lib/scene-checks.mjs')).motionDealtChecks((html || '') + ' ' + (renderedHtml || ''), dot), []);
+    // a step of a held stage with a picture or a ground of its own (lib/scene-checks.mjs): stage-own, WARN
+    mv.push(...await safely('stage-own', async () => (await import('./lib/scene-checks.mjs')).stageOwnChecks(html || renderedHtml), []));
     const headingMessages = new Set(b.fails.filter(f => f.check === 'copy-headings').map(f => f.msg));
     const sourceFails = c.fails.filter(f => f.check !== 'copy-headings' || !headingMessages.has(f.msg));
     const covered = new Set((c.asks || []).flatMap(a=>a.playControls || []));

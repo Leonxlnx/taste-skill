@@ -1436,6 +1436,19 @@ if (cmd === 'deal') {
     const kinds = [...new Set([...(kind ? [kind] : []), ...(t.shows || [])])];
     return { beat: (row && rowBeat(row)) || t.beat || '', row, kinds, what: t.what || '', from: named || kind ? 'copy.md' : 'the shape' };
   })();
+  // the held stage's own rows (clean-9d item 4; r25 Tracewell wrote the day-journey's hours as rows, "#trace ... hour one
+  // of the held stage", "#queue ... hour two", "#path ... hour three", and the plan dealt #queue a screen of its own and
+  // #path a bleed on the light ground, against the stage's rules): the rows right after the turn's row whose words name
+  // them its steps (hour, step, beat, state, stop or screen two to six; "of the stage"; a stage field) are that stage's.
+  // No library pattern stands on them, and where the turn holds the page's stage they take no scene, picture or ground
+  // of their own (scene-deal.mjs dealScenes and sceneGrounds: a quiet scene on the stage's ground)
+  const STEP_ROW = /\b(?:hour|step|beat|state|stop|screen|chapter|moment)\s+(?:two|three|four|five|six|[2-6])\b|\b(?:of|in) the (?:held )?stage\b|(?:^|\|)\s*stage\b/i;
+  const stageSteps = (() => {
+    const ids = rows.map(r => r.split('|')[0].trim().split(/\s/)[0]), at = turn.row ? ids.indexOf(turn.row) : -1, out = [];
+    if (at < 0 || !rows.length) return out;
+    for (let i = at + 1; i < rows.length - 1 && STEP_ROW.test(rows[i].split('|').slice(1).join('|')); i++) out.push(ids[i]);
+    return out;
+  })();
   const sceneMetaOf = id => { try { return JSON.parse(fs.readFileSync(path.join(skill, 'assets/scenes', id, 'meta.json'), 'utf8')); } catch { return {}; } };
   const dealMotion = exclude => run(path.join(here, 'moments.mjs'), ['pick', ...common, '--temper', temper, ...(opt('motion') === 'ask' ? ['--motion','ask'] : []), '--scene', 'deal', '--has', has,
     '--carry', [...carry].join(','), '--sections', String(sections), ...(opt('long') ? ['--long'] : []), ...(exclude.length ? ['--exclude', exclude.join(',')] : []), ...(turn.kinds.length ? ['--turn', turn.kinds.join(',')] : []),
@@ -1612,7 +1625,7 @@ if (cmd === 'deal') {
   // no library pattern on the row the plan names for the turn (story-motion's big moment, built by the builder there when
   // no scene holds it) nor on the builder's signature row: those rows are the builder's own (fix-31; r14 Haus am Deich: a
   // pattern dealt onto the signature row). The scene's row was already kept off
-  const ownRows = new Set([sceneAt, turn.row].filter(Boolean));
+  const ownRows = new Set([sceneAt, turn.row, ...stageSteps].filter(Boolean));
   const patternRows = contentRows.filter(r => !ownRows.has(r.id) && !(signatureRow && r.id.split(/\s/)[0] === signatureRow));
   const library = keep?.patterns || dealLibrary({ kind: page, rows: patternRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), last: [...(Array.isArray(h.patternsLast) ? h.patternsLast : []), ...(earlier?.big && earlier.bigKind !== 'scene' ? [earlier.big] : []), ...recentIds('patterns')], manifest: kitSections, secondGround, scene: !!motion.scene, order: contentRows.map(r => r.id), sceneRow: sceneAt });
   // the page's one big moment (SKILL.md rule 5, the peak): the dealt scene, else a kit section that holds its stage
@@ -1966,7 +1979,10 @@ if (cmd === 'deal') {
   // (clean-1 item 1: no second "also" 3D piece beside the big piece; the terrain relief on a place brief is gone, so no
   // route scene is dealt for it)
   const routeAt = -1;
-  const scenes = sd.dealScenes(sdRows, bigPiece, { page, physical, picture: pictureDeal.pick, routeRow: routeAt > 0 ? sdRows[routeAt].id : '', heldRow: big && big.kind === 'architecture' && big.row ? big.row : '', heroSplit: /split|halves|diptych|beside|flank/.test(hero.id), heroQuiet: /quiet|small|compact/.test(String(heroScale || '')), returns: pictureDeal.returns, turnRow: turn.row || '', seed,
+  // (the held stage's steps: the rows after its row that name themselves its steps, where the turn's row holds it)
+  const heldSteps = big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) && big.row && big.row === turn.row ? stageSteps.filter(id => sdRows.some(r => r.id === id)) : [];
+  if (big && heldSteps.length) big.steps = heldSteps; else if (big) delete big.steps;
+  const scenes = sd.dealScenes(sdRows, bigPiece, { page, physical, picture: pictureDeal.pick, routeRow: routeAt > 0 ? sdRows[routeAt].id : '', heldRow: big && big.kind === 'architecture' && big.row ? big.row : '', stage: heldSteps.length ? { row: big.row, steps: heldSteps } : null, heroSplit: /split|halves|diptych|beside|flank/.test(hero.id), heroQuiet: /quiet|small|compact/.test(String(heroScale || '')), returns: pictureDeal.returns, turnRow: turn.row || '', seed,
     // (the section plan's last row is the close: a dealt close layout without a picture slot makes it a quiet scene)
     closePlain: rows.length > 0 && !!close && close !== 'close-form' && !closeTaken && !closeHasPicture(close, PART_DECK) });
   // the ground of each scene as a palette token the page can paint (fix-36 item 3)
@@ -2453,6 +2469,7 @@ if (cmd === 'deal') {
       const pat = (plan.patterns?.sections || []).find(p => rowIs(p.row, s.id));
       const build = i === 0 ? 'the hero ' + plan.hero
         : rowIs(plan.moment?.row, s.id) ? 'the held stage: ' + (plan.moment.kind === 'own' ? 'your own' : plan.moment.kind + ' ' + plan.moment.id)
+        : (plan.moment?.steps || []).some(r => rowIs(r, s.id)) ? 'a step of the held stage on ' + rowKey(plan.moment.row) + ', its picture and ground the stage\'s'
         : rowIs(plan.big?.row, s.id) ? 'the big piece ' + plan.big.id
         : pat ? (pat.kit ? 'kit section ' + ref + '/' + pat.kit : 'pattern ' + pat.id)
         : rowIs(plan.big?.second?.row, s.id) ? 'the second change (above)'

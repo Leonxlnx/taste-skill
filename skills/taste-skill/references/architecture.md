@@ -102,6 +102,11 @@ every later step an h3 line at the kit's h3 size or larger, as `sticky-spine`, `
 section (`<div data-ar-track>`: `snap-chapters`, `day-journey`) is a transparent wrapper: its child
 `<section>`s are the page's sections, one `h2` each, direct children of the track. Neither the track
 nor the wrapper needs `data-scene`; no other wrapper element goes around the sections of the page.
+Its sections are the stage's steps, one row each in the section plan: the stage's row, then a row a step right after it
+whose words name it the stage's (hour two, screen three, chapter four, or a `stage` field). The plan deals those
+rows as the stage, never scenes of their own: a quiet scene on the stage's ground with the stage's heading, no picture
+role, no `data-bleed`, no library pattern; the gate's `stage-own` WARNs a step with a `data-bleed` or a `data-ground`
+of its own (r25 Tracewell: the plan dealt `#queue` a screen and `#path` a bleed on the light ground).
 `day-journey` is one held stage: the track is pinned a
 screen an hour for three or four hours, the hour's picture (`data-ar-state`) and the ground change while
 it is held, and the bar keeps the time. The stage carries the day's ground: `--ar-day-a`, `-b` and

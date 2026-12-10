@@ -14,6 +14,11 @@
 //           (day-journey, backdrop-statements, chapter-half, snap-chapters: a <div> in the track beside its sections) is
 //           tracked with the track's first section, so motion-missing counts the held day as the scroll moment (r25
 //           Kalkhof FAILed "no scroll-driven moment" and rebuilt the day as one section); the hours as a plain stack still FAIL
+//   item 4  the held stage's own rows: the rows right after the held row that name themselves its steps (r25 Tracewell's
+//           "hour two", "hour three") are the stage's: plan.json moment.steps, a quiet scene with no bleed on the stage's
+//           ground and heading, no library pattern, a step line in the sections line and the grounds line; a stage in one
+//           row has none; the gate's stage-own WARNs a step with data-bleed or a ground of its own (Tracewell's plan had
+//           dealt #queue a screen and #path a bleed on the light ground inside the held day)
 //   TASTE_SKILL_TMP=<dir> node tests/clean9-d.mjs [--only 1,2,3,4,5]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -187,6 +192,55 @@ try {
     const flat = await motion('day-flat', page(`<div id="stay">${hours.map(([t, h, p], i) => `<section class="plain" id="hour-${i}"><div class="wrap"><h2>${t} ${h}</h2><p>${p}</p>${pic(ids[i], i).replace(' data-ar-state="' + i + '"', '')}</div></section>`).join('')}</div>`));
     assert(flat.some((f) => /no scroll-driven moment/.test(f.msg || '')), 'the same hours as a plain stack have no scroll moment: ' + JSON.stringify(flat.map((f) => f.msg)));
     ok('item 3: motion-missing sees the day-journey\'s held stage (a <div> in the track beside its hour sections) as the scroll moment; the hours as a plain stack still FAIL');
+  }
+
+  // ---------------------------------------------------------------- item 4: the held stage's own rows
+  if (want(4)) {
+    // r25 Tracewell's section plan and turn: the day-journey's hours written as rows #trace, #queue, #path
+    const rows = [
+      '#top | beat central-view | what is this | the headline, the install action and the trace view with POST /checkout at 2.31 s | thread: POST /checkout | ground page | family hero | width wide | shows the Tracewell trace view with the slow request | client brief',
+      '#install | beat first-step | how do I try it today | the one-line install command | thread: none yet | ground page | family code-panel | width content | shows the terminal with the install | client brief',
+      '#network | beat next-step | where does my data go | the OpenTelemetry endpoint and the path to your disk | thread: the first trace | ground page | family security | width content | shows a drawn path diagram of the data | client brief',
+      '#trace | beat next-step | where did the 2.31 seconds go | hour one of the held stage at 0 ms: the POST /checkout trace whole, nine spans | thread: POST /checkout opened | ground page | family wide-product-view | width wide | shows the trace waterfall whole | client brief',
+      '#queue | beat next-step | which part was slow | hour two at 310 ms: the charge waits 1.42 s in the payments queue | thread: its slow span selected | ground page | family wide-product-view | width wide | shows the queue span\'s detail panel | client brief',
+      '#path | beat result | what do I fix | hour three at 2,310 ms: the critical path view, the queue wait on top | thread: read to its end | ground page | family wide-product-view | width wide | shows the critical path breakdown | client brief',
+      '#pricing | beat price | what does it cost | two plans: self-hosted, free for teams; hosted, from $20 a month | thread: none | ground page | family pricing | width content | shows the two plans and their prices | client brief',
+      '#close | beat close | what do I do now | the install command again with the main action | thread: your own slowest request | ground page | family closing-action | width reading | shows the install command beside the critical path view | client brief',
+    ];
+    const notes = '# Copy notes\n\nName: Tracewell\n\n## Story\nShape: work-path\nThread: POST /checkout, first seen slow\nTurn: #trace | steps | the same POST /checkout trace steps through its own clock, from nine spans at 0 ms to the 1.42 s queue wait to the critical path at 2,310 ms\nBookend: your own slowest request\n\nSignature: #trace | the trace read on its own clock | the product\'s trace view as the held stage\n';
+    const plan = (name, sectionRows) => {
+      const cwd = path.join(work, 'item4-' + name), dot = path.join(cwd, '.taste-skill');
+      fs.mkdirSync(dot, { recursive: true });
+      fs.writeFileSync(path.join(dot, 'sections.txt'), sectionRows.join('\n') + '\n');
+      fs.writeFileSync(path.join(dot, 'copy.md'), notes);
+      const r = spawnSync(process.execPath, [path.join(skill, 'scripts', 'start.mjs'), 'plan', '--no-recent', '--section-plan', '.taste-skill/sections.txt', '--page', 'software', '--trade', 'devtool',
+        '--brief', 'Website for Tracewell, an open-source tool that shows where a slow web request spends its time across your services, queues and databases. One line to install, works with OpenTelemetry, runs on your own servers. Free for teams; a hosted version from 20 dollars a month.',
+        '--has', 'ui,command,plans:2', '--carry', 'words,steps', '--action', 'link', '--history', '.taste-skill/history.json', '--seed', '3c7691a0fc5f74da', '--architecture', 'day-journey'], { cwd, encoding: 'utf8', env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+      assert.equal(r.status, 0, name + ': ' + r.stderr);
+      return { out: r.stdout, p: JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8')) };
+    };
+    const { out, p } = plan('hours', rows);
+    assert.equal(p.moment?.kind, 'architecture'); assert.equal(p.moment?.row, '#trace');
+    assert.deepEqual(p.moment.steps, ['#queue', '#path'], 'the rows after the held row that name themselves its hours are its steps, #pricing is not: ' + JSON.stringify(p.moment.steps));
+    const sc = (id) => p.scenes.find((s) => s.id === id);
+    for (const id of ['#queue', '#path']) {
+      assert(sc(id).role === 'quiet' && !sc(id).bleed, id + ' takes no picture role and no bleed of its own: ' + JSON.stringify(sc(id)));
+      assert.equal(sc(id).ground, sc('#trace').ground, id + ' stands on the stage\'s ground');
+      assert.equal(sc(id).heading, sc('#trace').heading, id + ' takes the stage\'s heading');
+      assert(!(p.patterns?.sections || []).some((x) => String(x.row).split(/\s/)[0] === id), id + ' takes no library pattern');
+    }
+    assert(/#queue {7}quiet · [a-z]+ heading · \S+ · a step of the held stage on #trace/.test(out), 'the sections line names the step: ' + (/#queue .*/.exec(out) || [''])[0]);
+    assert(/the held stage #trace and its steps #queue, #path on one ground/.test(out), 'the grounds line keeps the stage on one ground');
+    // the stage in one row (r25 Kalkhof's #stay): no steps, the rows after it are scenes of their own
+    const one = plan('one-row', [...rows.slice(0, 4).map((r, i) => i === 3 ? r.replace('hour one of the held stage at 0 ms: ', '') : r), rows[6], rows[7]]);
+    assert(!one.p.moment?.steps, 'a stage written in one row has no steps: ' + JSON.stringify(one.p.moment));
+    // the gate: stage-own WARNs a step with a bleed or a ground of its own, never one on the track's ground
+    const { stageOwnChecks } = await import('../skills/taste-skill/scripts/lib/scene-checks.mjs');
+    const track = (a, b) => `<main><div class="ar-day" data-ar-track data-ar-steps data-ground="--p-inv-bg"><div class="ar-stage ar-day__stage"></div><section class="ar-hour ar-step" id="trace" data-ar-step="0" data-ground="--p-inv-bg"></section><section class="ar-hour ar-step" id="queue" data-ar-step="1"${a}></section><section class="ar-hour ar-step" id="path" data-ar-step="2"${b}></section></div><section id="pricing" data-ground="--p-bg" data-bleed></section></main>`;
+    const W = stageOwnChecks(track(' data-scene="screen"', ' data-scene="bleed" data-bleed data-ground="--p-bg"'));
+    assert(W.length === 1 && W[0].check === 'stage-own' && W[0].where === '#path' && /data-bleed and stands on a ground of its own/.test(W[0].msg), 'stage-own WARNs #path: ' + JSON.stringify(W));
+    assert.deepEqual(stageOwnChecks(track(' data-ground="--p-inv-bg"', '')), [], 'a step on the track\'s ground passes');
+    ok(`item 4: the held stage's own rows (#queue, #path after #trace, "hour two", "hour three") are its steps: quiet, no bleed, the stage's ground (${sc('#trace').ground}) and heading, no pattern; a stage in one row has none; stage-own WARNs a step with a bleed or a ground of its own`);
   }
 } catch (e) { failed = e; }
 finally {
