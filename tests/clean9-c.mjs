@@ -27,6 +27,9 @@
 //   item 6  the stray white circle: nav-blank FAILs nav-action-stays' menu button filled with the page's light surface
 //           under a header on a dark section (r25 Tracewell f2-5) and the r25 page; the part as it ships (a tint of its own
 //           ink) passes, and so does the old fill now that system.js gives the header a surface of its own ground
+//   item 7  the parts named within reach: label-reach FAILs a column of part names beside a lamp's picture, 159px and more
+//           from the lamp read from the picture's pixels (r25 Nordlicht f8, and the r25 page), passes the same labels on
+//           their parts and the far ones with a leader drawn to them; the mostly empty f10 is fragment-screen's (item 3)
 //   TASTE_SKILL_TMP=<dir> node tests/clean9-c.mjs [--only 1,2,...]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -354,6 +357,33 @@ try {
       const t = await page(dir);
       try { const F = sc.navBlankFindings(await probe(t, 'navBlankWalk')); assert.ok(F.some((f) => /menu-btn/.test(f.msg)), 'r25 Tracewell: ' + F.map((f) => f.msg).join(' | ')); ok('item 6: the r25 Tracewell page: ' + F[0].msg.slice(0, 130)); } finally { await t.close(); }
     } else console.log('skip - item 6: the r25 Tracewell page is not on this machine');
+  }
+  // ---------------------------------------------------------------- item 7: the parts named within reach
+  if (want(7)) {
+    const { open, page } = await browser();
+    // a lamp drawn on a soft grey sweep, 1200 x 800: its shade, stem and foot between x 520 and 700
+    const lampSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><defs><radialGradient id="g" cx=".5" cy=".45" r=".8"><stop offset="0" stop-color="#eeedea"/><stop offset="1" stop-color="#cfcdc8"/></radialGradient></defs><rect width="1200" height="800" fill="url(#g)"/><path d="M520 150h180l40 90H480z" fill="#8a8c90"/><rect x="600" y="240" width="20" height="420" fill="#9a9ca0"/><ellipse cx="610" cy="680" rx="110" ry="24" fill="#7d7f84"/></svg>`;
+    const src = 'data:image/svg+xml,' + encodeURIComponent(lampSvg);
+    const view = (labels, css = '') => kitPage(hero + `<section class="section" id="block"><div class="wrap" style="display:grid;grid-template-columns:repeat(12,1fr);gap:24px"><h2 style="grid-column:1/-1">One piece of aluminium carries it all</h2><figure style="grid-column:1/10;margin:0;position:relative"><img src="${src}" alt="The lamp from the side" width="1200" height="800" style="width:100%;height:auto;display:block">${labels.inFigure || ''}</figure>${labels.beside || ''}</div></section>` + fill('order'), { type: 'product', css });
+    const names = [['Shade', 22], ['Warm LED, 50,000 hours', 31], ['Stem', 56], ['Foot, with the dimmer', 86]];
+    const column = { beside: `<ul class="notes" style="grid-column:10/-1;position:relative;list-style:none;margin:0;padding:0">${names.map(([n, y]) => `<li style="--y:${y}%;position:absolute;left:0;top:var(--y);translate:0 -50%">${n}</li>`).join('')}</ul>` };
+    const onParts = { inFigure: `<ul class="notes" style="position:absolute;inset:0;list-style:none;margin:0;padding:0">${names.map(([n, y], i) => `<li style="--x:${[63, 53, 53, 63][i]}%;--y:${y}%;position:absolute;left:var(--x);top:var(--y);translate:0 -50%">${n}</li>`).join('')}</ul>` };
+    const lead = '.notes li::before { content: ""; position: absolute; right: calc(100% + 8px); top: 50%; width: 240px; height: 1px; background: currentColor; }';
+    const run = async (file, html) => { const t = await open(file, html); try { const X = await probe(t, 'labelReachProbe', String(sc.SCREENS.reach)); return { X, F: sc.labelReachFindings(X) }; } finally { await t.close(); } };
+    const bad = await run('i7-column.html', view(column));
+    assert.ok(bad.F.some((f) => f.check === 'label-reach') && bad.X.views[0].object.read, 'the column of names beside the lamp: ' + JSON.stringify(bad.X.views[0] || null));
+    const o = bad.X.views[0].object;
+    assert.ok(o.right - o.left < 400, 'the lamp is read from its contours, not the sweep: ' + JSON.stringify(o));
+    const good = await run('i7-on.html', view(onParts));
+    assert.deepEqual(good.F.map((f) => f.msg), [], 'the labels on their parts');
+    const led = await run('i7-lead.html', view(column, lead));
+    assert.deepEqual(led.F.map((f) => f.msg), [], 'the far labels with a leader');
+    ok('item 7: label-reach FAILs the column beside the lamp (' + bad.F[0].msg.slice(0, 120) + '); the labels on their parts and the far ones with leaders pass');
+    const dir = r25('r25-fable-nordlicht');
+    if (dir) {
+      const t = await page(dir);
+      try { const F = sc.labelReachFindings(await probe(t, 'labelReachProbe', String(sc.SCREENS.reach))); assert.ok(F.some((f) => f.check === 'label-reach' && /nl-plate__notes/.test(f.sel)), 'r25 Nordlicht: ' + F.map((f) => f.msg).join(' | ')); ok('item 7: the r25 Nordlicht page: ' + F[0].msg.slice(0, 140)); } finally { await t.close(); }
+    } else console.log('skip - item 7: the r25 Nordlicht page is not on this machine');
   }
 } catch (e) { failed = e; }
 finally {

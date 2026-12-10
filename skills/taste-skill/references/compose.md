@@ -118,7 +118,7 @@ Use seeds from `library/ideas.json` as prompts, never as parts to paste.
 - `setup-by-environment` List the supported environments together. Offer a selector only for distinct instructions and results supplied in the brief.
 - `core-view` The product's central view built large, with three callouts pinned to real parts of it.
 - `switcher` One frame; three to five use cases as click tabs that change what the frame shows.
-- `anatomy` The product in the middle, thin leader lines to labelled parts round it.
+- `anatomy` The product in the middle, thin leader lines to labelled parts round it: each label on its part or within 72px of the object, or a 1px leader from the label to a dot on the part (`assets/craft/pairs/callout.html`); never a column of names beside the picture (clean-9c; r25 Nordlicht f8: "part labels far from the lamp", 160px and more; the gate's `label-reach` FAILs a label out of reach with no leader, the object read from the picture's pixels).
 - `divider` Two states under one draggable divider, or side by side: before and after, with and without.
 - `spec-sheet` A datasheet: a dimension drawing on one side, a ruled table with aligned units on the other.
 - `scale` One measured range as a horizontal scale with reference points the reader knows.

@@ -20,12 +20,14 @@
 //            twin-action (WARN; r25 Nordlicht f2): two buttons that do one thing (the same address or words) on one
 //            screen at rest.
 //            nav-blank (FAIL; r25 Tracewell f2-5): a header control whose icon or label reads under 2:1 on its own fill.
+//            label-reach (FAIL; r25 Nordlicht f8): a parts-named view whose labels stand far from their parts (read from
+//            the picture's pixels) with no leader line.
 // --no-screens skips the block.
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 
 // the numbers (calibrated on the round 25 pages: Osteria's #book is 60% empty by its content's box, r24 Tracewell's close
 // 84%, Feld's crimson 66% and 82%; the kit's close parts made for the brand ground 52% and 55%)
-export const SCREENS = { coloured: 0.06, pageDist: 0.03, emptyMax: 0.57, fieldEdge: 2, text: 4.5, boxW: 0.4, boxH: 0.6, step: 0.25 };
+export const SCREENS = { coloured: 0.06, pageDist: 0.03, emptyMax: 0.57, fieldEdge: 2, text: 4.5, boxW: 0.4, boxH: 0.6, step: 0.25, reach: 72 };
 
 // ---------------------------------------------------------------- shared in-page helpers (copied into each probe: a
 // probe is serialised with toString, so nothing from module scope reaches the page)
@@ -421,6 +423,89 @@ export function navBlankFindings(X) {
     msg: `the header's ${b.icon ? 'icon button' : 'control'} ${b.sel}${b.label ? ' "' + b.label + '"' : ''} reads ${b.ratio}:1 on its own fill at ${b.at} screens of scroll (${hex(b.ink)} on ${hex(b.fill)}): a blank disc beside the nav's button (r25 Tracewell f2-5: the menu button filled with the page's light surface under the dark header's light ink)` }));
 }
 
+// label-reach (clean-9c item 7; r25 Nordlicht f8: "Shade", "Warm LED, 50,000 hours", "Stem", "Foot, with the dimmer"
+// in a column beside the lamp's photograph, 160 to 450px from the parts they name, "the part labels float far from the
+// lamp", "leaderless anatomy labels"). Runs in the page at 1440: a parts-named view is a list of three or more short
+// labels (six words at most) laid over or beside one picture (absolutely placed, or set with an inline --x or --y)
+// in a section that holds it. The object in the picture is read from its pixels (the box of what differs from the
+// colour of its edges; the picture's box when it cannot be read). A label within reach stands on the object's box or
+// within GAP px of it, or carries a leader (a line drawn from it: an svg line or path, a rule or a border of 16px or
+// more, a ::before or ::after of that length). Returns each view with its labels' gaps.
+export async function labelReachProbe(GAP = 72) {
+  const H = innerHeight;
+  const sel = (el) => (el.id ? '#' + el.id : el.localName + [...el.classList].filter((c) => !/^(is|was|m)-/.test(c)).slice(0, 2).map((c) => '.' + c).join(''));
+  const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const settle = async () => { await frames(); await new Promise((r) => setTimeout(r, 900)); await frames(); };
+  const words = (el) => (el.textContent || '').replace(/\s+/g, ' ').trim();
+  const lists = [...document.querySelectorAll('main ul, main ol')].filter((l) => {
+    const items = [...l.children].filter((c) => c.matches('li'));
+    if (items.length < 3 || items.length > 12 || l.closest('nav, [data-ui], form')) return false;
+    if (!items.every((i) => { const w = words(i).split(' ').filter(Boolean).length; return w >= 1 && w <= 6; })) return false;
+    return items.filter((i) => getComputedStyle(i).position === 'absolute' || /--[xy]\s*:/.test(i.getAttribute('style') || '')).length >= 3;
+  });
+  const leader = (li) => {
+    if (li.querySelector('svg line, svg path, svg polyline, hr, [class*="leader"], [class*="line"]')) return true;
+    for (const el of [li, ...li.querySelectorAll('*')]) for (const pseudo of ['::before', '::after']) {
+      const c = getComputedStyle(el, pseudo); if (!c || c.content === 'none' || c.content === 'normal') continue;
+      const w = parseFloat(c.width) || 0, h = parseFloat(c.height) || 0, bw = Math.max(parseFloat(c.borderTopWidth) || 0, parseFloat(c.borderLeftWidth) || 0);
+      const painted = !/rgba\(0, 0, 0, 0\)|transparent/.test(c.backgroundColor) || bw > 0;
+      if (painted && Math.max(w, h) >= 16) return true;
+    }
+    const c = getComputedStyle(li); return ['Top', 'Left', 'Right', 'Bottom'].some((k) => (parseFloat(c['border' + k + 'Width']) || 0) >= 1 && c['border' + k + 'Style'] !== 'none') && li.getBoundingClientRect().width >= 16 && false;
+  };
+  // the object in a picture: the box of the pixels that differ from the colour of its edges, in page px
+  const objectBox = (img) => {
+    const r = img.getBoundingClientRect();
+    try {
+      const nw = img.naturalWidth, nh = img.naturalHeight; if (!nw || !nh) return { ...r.toJSON(), read: false };
+      const N = 96, cv = document.createElement('canvas'), w = N, h = Math.max(1, Math.round(N * nh / nw)); cv.width = w; cv.height = h;
+      const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(img, 0, 0, w, h); const d = cx.getImageData(0, 0, w, h).data;
+      // (its edges, not its colour: a silver lamp on a grey sweep differs from the sweep by its contours; a soft vignette
+      // has none): the pixels whose luminance steps by EDGE or more to a neighbour, the box of the middle 96% of them
+      const Y = new Float32Array(w * h); for (let i = 0; i < w * h; i++) Y[i] = d[i * 4 + 3] < 128 ? -1 : 0.2126 * d[i * 4] + 0.7152 * d[i * 4 + 1] + 0.0722 * d[i * 4 + 2];
+      const xs = [], ys = [], EDGE = 28;
+      for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; if (Y[i] < 0) continue; const g = Math.abs(Y[i + 1] - Y[i - 1]) + Math.abs(Y[i + w] - Y[i - w]); if (g >= EDGE) { xs.push(x); ys.push(y); } }
+      if (xs.length < 12) return { ...r.toJSON(), read: false };
+      xs.sort((a, b) => a - b); ys.sort((a, b) => a - b);
+      const q = (v, f) => v[Math.min(v.length - 1, Math.max(0, Math.round(f * (v.length - 1))))];
+      const x0 = q(xs, 0.02), x1 = q(xs, 0.98), y0 = q(ys, 0.02), y1 = q(ys, 0.98);
+      if (x1 < 0) return { ...r.toJSON(), read: false };
+      // the file's box laid on the shown one (object-fit cover or contain, its position)
+      const c = getComputedStyle(img), fit = c.objectFit, [px, py] = (c.objectPosition || '50% 50%').split(' ').map((v) => (v.endsWith('%') ? parseFloat(v) / 100 : 0.5));
+      const s = fit === 'contain' ? Math.min(r.width / nw, r.height / nh) : fit === 'cover' ? Math.max(r.width / nw, r.height / nh) : null;
+      const map = (fx, fy) => s ? [r.left + (r.width - nw * s) * px + fx * nw * s, r.top + (r.height - nh * s) * py + fy * nh * s] : [r.left + fx * r.width, r.top + fy * r.height];
+      const [L, T] = map(x0 / w, y0 / h), [R, B] = map((x1 + 1) / w, (y1 + 1) / h);
+      return { left: Math.max(r.left, L), top: Math.max(r.top, T), right: Math.min(r.right, R), bottom: Math.min(r.bottom, B), read: true };
+    } catch { return { ...r.toJSON(), read: false }; }
+  };
+  const out = [];
+  for (const l of lists) {
+    const sec = l.closest('main > *') || l.parentElement;
+    const r0 = l.getBoundingClientRect(); scrollTo(0, Math.max(0, Math.round(r0.top + scrollY + r0.height / 2 - H / 2))); await settle();
+    const pics = [...sec.querySelectorAll('img')].filter((m) => { const r = m.getBoundingClientRect(); return r.width >= 200 && r.height >= 150; });
+    const lr = l.getBoundingClientRect();
+    const pic = pics.sort((a, b) => { const d = (m) => { const r = m.getBoundingClientRect(); return Math.max(0, r.top - lr.bottom, lr.top - r.bottom); }; return d(a) - d(b); })[0];
+    if (!pic) continue;
+    const ob = objectBox(pic);
+    const labels = [...l.children].filter((c) => c.matches('li')).map((li) => {
+      const r = li.getBoundingClientRect(), dx = Math.max(0, ob.left - r.right, r.left - ob.right), dy = Math.max(0, ob.top - r.bottom, r.top - ob.bottom);
+      return { text: words(li).slice(0, 40), gap: Math.round(Math.hypot(dx, dy)), leader: leader(li) };
+    });
+    out.push({ sel: sel(sec) + ' ' + sel(l), picture: sel(pic.closest('figure') || pic), object: { left: Math.round(ob.left), right: Math.round(ob.right), top: Math.round(ob.top), bottom: Math.round(ob.bottom), read: ob.read }, labels });
+  }
+  scrollTo(0, 0); await settle();
+  return { gap: GAP, views: out };
+}
+export function labelReachFindings(X) {
+  const F = [];
+  for (const v of (X && X.views) || []) {
+    const far = v.labels.filter((l) => !l.leader && l.gap > X.gap);
+    if (far.length) F.push({ check: 'label-reach', sev: 'FAIL', id: 0, sel: v.sel, text: far[0].text, fix: screenMod.fixes['label-reach'],
+      msg: `${v.sel} names the parts of ${v.picture} with ${far.length} of its ${v.labels.length} labels out of reach, no leader to their part: ${far.slice(0, 4).map((l) => `"${l.text}" ${l.gap}px from the ${v.object.read ? 'object' : 'picture'}`).join(', ')} (the ${v.object.read ? 'object read from the picture\u2019s pixels' : 'picture'} spans x ${v.object.left} to ${v.object.right}); each label stands on its part or within ${X.gap}px of it, or a leader runs to it (r25 Nordlicht f8: the anatomy labels far from the lamp)` });
+  }
+  return F;
+}
+
 // ---------------------------------------------------------------- colour helpers (node side)
 const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
 export const relLum = (c) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
@@ -481,6 +566,7 @@ export const screenMod = {
     { id: 'toggle-pair', sev: 'FAIL', what: 'a toggle between photographs (two to four buttons over a box of two photographs or more) that shows two of them at once, each a tenth of the box or more, or the one it shows dimmed (opacity under .95, brightness under .9), at rest or with any of its buttons pressed' },
     { id: 'twin-action', sev: 'WARN', what: 'two buttons or button-like links that do one thing (the same address or the same words) on one screen at rest, walked half a screen a step at 1440 from the top (the kit’s header steps its button aside while the hero’s is on the screen)' },
     { id: 'nav-blank', sev: 'FAIL', what: 'a control of the header (a button or link with a fill of its own) whose icon or label reads under 2:1 on that fill at a resting step, walked half a screen a step at 1440' },
+    { id: 'label-reach', sev: 'FAIL', what: 'a parts-named view (three or more short labels laid over or beside one picture) whose label stands more than 72px from the object it names (read from the picture’s pixels) with no leader line to it' },
     { id: 'field-contrast', sev: 'FAIL', what: 'on a ground other than the page’s own, a form field or its submit button whose edge reads under 2:1 on that ground, or its words or label under 4.5:1 on its fill' },
   ],
   fixes: {
@@ -490,13 +576,15 @@ export const screenMod = {
     'toggle-pair': 'show one photograph at a time at full strength: the other waits at opacity 0 in the same frame and crosses in on the toggle (300 to 600ms), never two side by side or one dimmed under the other (references/compose.md, season-pair)',
     'twin-action': 'show an action once a screen: the kit’s header steps its button aside while the same action is on the screen in main (system.js, data-twin-on); a header of your own does the same, or the hero’s second copy goes (references/system.md, Nav)',
     'nav-blank': 'fill a header control from the bar’s own ground and ink (a tint of its ink over the bar, color-mix(in oklab, currentColor 10%, transparent), or none), never from a --surface the section under it may not set; the kit’s parts do, and system.js gives the header a surface of its own ground (assets/parts/nav-action-stays.html)',
+    'label-reach': 'set each label on its part or beside it, within 72px of the object, or draw a leader from the label to the part (a 1px line ending in a dot on the part: assets/craft pairs/callout.html); never a column of names far from the picture (references/compose.md, parts named)',
     'field-contrast': 'keep the kit\'s field and button on every ground: the field\'s border var(--field-line) and its words in the ground\'s ink (system.css), the button the ground\'s own pair (filled in the ink, its label in the ground); a field filled with the ground\'s own colour keeps a border that reads 2:1',
   },
   summary: [
     '  screens    form-slab (a form on a coloured ground that is not the page\'s), block-empty (a coloured block whose content',
     '             fills under 43% of it), field-contrast (a field or its button under 2:1 off the page ground), fragment-screen (a',
     '             resting step of cut pieces with no heading or picture whole), toggle-pair (two photographs of a toggle at once), each FAIL;',
-    '             twin-action (one action twice on one screen at rest, WARN), nav-blank (a header control blank on its fill, FAIL)',
+    '             twin-action (one action twice on one screen at rest, WARN), nav-blank (a header control blank on its fill, FAIL),',
+    '             label-reach (a part’s label far from its part with no leader, FAIL)',
   ].join('\n'),
   flags: [],
   when: (ctx) => ctx.first && ctx.width >= 1200,
@@ -519,6 +607,9 @@ export const screenMod = {
       // nav-blank (clean-9c item 6): a header control whose icon or label vanishes on its own fill
       const NB = await ctx.safe('nav-blank', () => live.eval('(' + navBlankWalk.toString() + ')()', 240000));
       if (NB) F.push(...navBlankFindings(NB));
+      // label-reach (clean-9c item 7): a parts-named view whose labels stand far from their parts with no leader
+      const LR = await ctx.safe('label-reach', () => live.eval('(' + labelReachProbe.toString() + ')(' + SCREENS.reach + ')', 120000));
+      if (LR) F.push(...labelReachFindings(LR));
       // twin-action (clean-9c item 5): one action twice on one screen at rest
       const TW = await ctx.safe('twin-action', () => live.eval('(' + twinWalk.toString() + ')()', 240000));
       if (TW) F.push(...twinFindings(TW));

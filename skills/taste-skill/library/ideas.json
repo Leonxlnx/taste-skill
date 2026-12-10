@@ -8,7 +8,7 @@
   {"id":"menu-board","shape":"offer","line":"A list in two sizes like a board: categories in display type, items with leaders, one special set apart.","kinds":["gaming","product","service","place"]},
   {"id":"core-view","shape":"product","line":"The product's central view built large, with three callouts pinned to real parts of it.","kinds":["software","gaming","tech"]},
   {"id":"switcher","shape":"product","line":"One frame; three to five use cases as click tabs that change what the frame shows.","kinds":["software","gaming","tech","product","service"]},
-  {"id":"anatomy","shape":"product","line":"The product in the middle, thin leader lines to labelled parts round it.","kinds":["software","gaming","tech","product"]},
+  {"id":"anatomy","shape":"product","line":"The product in the middle, thin leader lines to labelled parts round it, each label within reach of its part.","kinds":["software","gaming","tech","product"]},
   {"id":"divider","shape":"product","line":"Two states under one draggable divider, or side by side: before and after, with and without.","kinds":["software","gaming","tech","product","service","place"]},
   {"id":"spec-sheet","shape":"product","line":"A datasheet: a dimension drawing on one side, a ruled table with aligned units on the other.","kinds":["gaming","tech","product"]},
   {"id":"scale","shape":"product","line":"One measured range as a horizontal scale with reference points the reader knows.","kinds":["software","gaming","tech","product","service"]},
