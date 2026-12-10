@@ -186,7 +186,7 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
 ## Place them
 
 - Give each photograph a job. Show the whole, then the construction detail at a different scale. For six or more photographs read `subskills/image-direction/SKILL.md`.
-- Line the main frame up with the wrap or take it full bleed as the section ground. Try an overlap within the picture area or one shaped mask per page when it follows the subject. Keep one light and grade across the set. When photo-set finds mixed looks, compare the whole set using tools/grade.mjs and check the result again. Use the PLAN's corner treatment.
+- Line the main frame up with the wrap or take it full bleed as the section ground. Try an overlap within the picture area; no shaped mask or arched corner (retired: r23's arch on one picture read as random), every photograph square or the one soft radius. Keep one light and grade across the set. When photo-set finds mixed looks, compare the whole set using tools/grade.mjs and check the result again. Use the PLAN's corner treatment.
 - **Rooms** show the whole room or building, with a detail only beside a whole view. A menu or price list can stand on type.
 - **Words on a photograph** can sit on a calm part on every page kind. Check text contrast at desktop, tablet and phone crops. When the subject moves under the words, change the crop, use a solid panel or move the words onto the page ground. The place hero’s foot form allows a bottom scrim up to 35% on the lowest 40% of the picture. Keep other crops clear.
 - Give a full-bleed photograph carrying words a phone crop in `<picture>`. Check that the visitor can still recognise the subject at 390.

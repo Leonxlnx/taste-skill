@@ -80,7 +80,7 @@ The centred proof and close deal uses `.section-head--center` on the heading or 
 
 - `<html data-radius>`: `sharp` 4/6/8, `soft` 8/12/16 (default), `round` 10/16/24. `--r-lg` cards
   and frames, `--r-md` panels, `--r-sm` controls, `--r-btn` buttons; software windows one radius
-  (12 to 20) with a 1px line. Set the PLAN's `data-pictures="square|soft"` on html. For a shaped mask, mark one inset picture frame `data-picture-mask`. Full-bleed grounds reach the edges.
+  (12 to 20) with a 1px line. Set the PLAN's `data-pictures="square|soft"` on html: every photograph square, or every one the same soft radius on all four corners (the shaped mask, `data-picture-mask`, is retired). Full-bleed grounds reach the edges.
 - `.btn.btn--primary` and `.btn.btn--secondary`, 44px high (48 on a place, with
   `data-buttons="block"` and in the phone bar; the nav's button is the same `--btn-h`, never
   smaller), label 15px, 20px side padding, at most two in a `.btn-row`, full width on a phone.

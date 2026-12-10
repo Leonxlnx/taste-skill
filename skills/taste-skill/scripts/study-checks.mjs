@@ -690,7 +690,7 @@ export const studyMod = {
     { id: 'photo-grade', sev: 'WARN', what: 'three photographs or more whose mean warmth (Lab b*) spans 10 or more, or whose mean chroma spans 14 or more' },
     { id: 'photo-band', sev: 'FAIL', what: 'photographs outside the plan’s one light (plan.json grade light: daylight or low light, warm or neutral), measured in their files: one WARNs, two or more FAIL; a cut-out on a transparent ground is not judged' },
     { id: 'photo-count', sev: 'WARN', what: 'more photographs on the page than the plan’s photos line allows' },
-    { id: 'photo-radius', sev: 'WARN', what: 'photographs in the grid with more than one corner: square ones beside rounded ones, or two radii (circles, arches and pictures edge to edge aside)' },
+    { id: 'photo-radius', sev: 'WARN', what: 'photographs in the grid with more than one corner: square ones beside rounded ones, two radii, or a shaped corner on one picture (an arch, one corner rounded; circles and pictures edge to edge aside)' },
     { id: 'caption-box', sev: 'WARN', what: 'captions in a filled panel (a fill over 0.6 alpha) over the photographs or films of composed scenes, on two pictures or more or on the picture of the first screen' },
     { id: 'picture-bleed', sev: 'WARN', what: 'more than two sections after the hero show a picture edge to edge (over 90% of the width and 70% of the height of the 1440 x 900 screen)' },
     { id: 'big-missing', sev: 'FAIL', what: 'the plan deals a big piece (plan.json big: { id, row, how }) and no [data-big="<id>"] covers half the 1440 x 900 screen at its largest moment' },
@@ -707,7 +707,7 @@ export const studyMod = {
     'void-screen': 'let something own that screen: the scene\u2019s picture larger or held, the statement at its size, or less scroll there (a shorter hold, less padding)',
     'forms-twice': 'one form scene a page, after the story has started (not in the first three screens after the hero); the nav action and the close\u2019s button lead to it',
     'photo-count': 'keep the plan’s count: drop the weakest frame (a soft, dark or repeated one first), or build that scene as a display line or a colour scene on its ground',
-    'photo-radius': 'one corner for every photograph of the page: square (0 to 2px, the default) or the one radius the plan deals (data-pictures on <html>); cards may take one radius of their own',
+    'photo-radius': 'one corner for every photograph of the page: square (0 to 2px, the default) or the one radius the plan deals (data-pictures on <html>), the same on all four corners (no arch, no data-picture-mask: retired); cards may take one radius of their own',
     'photo-band': 'keep every photograph in the plan’s one light (its photos line): replace the frame outside it with one of the same subject in that light, or leave it out; a cut-out on studio white beside low-light photographs is cut out onto the page ground (a transparent WebP or PNG) or dropped (references/photos.md, One light)',
     'photo-grade': 'choose photographs in one light (the plan\u2019s grade: warm, neutral, cool or mono), set data-grade on <html> so the kit grades every photograph alike, and replace the one far off',
     'caption-box': 'set the caption as type on the picture: over its own dark area or a scrim from its edge (.sc-caption, the scrim of a bleed scene), or beside the picture on the page ground; no filled box, border or radius behind words on a photograph (references/scene.md)',
@@ -792,7 +792,7 @@ export const studyMod = {
       // screen, no 3D still or poster, no built or drawn picture), 160 x 120 or larger
       const PH = await ctx.safe('photo-count', () => tab.eval(`(() => {
         const sel = (el) => (el.id ? '#' + el.id : el.localName + [...el.classList].slice(0, 2).map((c) => '.' + c).join(''));
-        const files = new Set(), corners = [];
+        const files = new Set(), corners = [], odd = [];
         for (const im of document.querySelectorAll('main img')) {
           const src = im.currentSrc || im.src || '';
           // (an opening's crossing photographs count though they wait hidden for their turn: motion-1, clean-6a)
@@ -801,19 +801,33 @@ export const studyMod = {
           const r = im.getBoundingClientRect(); if ((r.width < 160 || r.height < 120) && !cross) continue;
           files.add(src.split(/[?#]/)[0].split('/').pop().replace(/-\\d{2,4}(x\\d{2,4})?(?=\\.[a-z0-9]+$)/i, ''));
           if (cross || r.width >= innerWidth * 0.9) continue;   // edge to edge: square by the screen's edge
-          let rad = parseFloat(getComputedStyle(im).borderTopLeftRadius) || 0;
+          // its four corners, each [x, y] in px (a percentage of its box), the picture's own and its clipping frames' at
+          // the most: one shaped corner (the retired data-picture-mask, border-start-start-radius 28% 38%) reads as one
+          const four = (el) => ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRightRadius', 'borderBottomLeftRadius'].map((p) => {
+            const v = String(getComputedStyle(el)[p] || '0').split(' '), f = (x, d) => (String(x).endsWith('%') ? parseFloat(x) / 100 * d : parseFloat(x) || 0);
+            return [f(v[0], r.width), f(v[1] === undefined ? v[0] : v[1], r.height)];
+          });
+          let cs = four(im);
           for (let a = im.parentElement, k = 0; a && k < 3; a = a.parentElement, k++) {
             const b = a.getBoundingClientRect(), c = getComputedStyle(a);
             if (Math.abs(b.left - r.left) > 4 || Math.abs(b.top - r.top) > 4 || Math.abs(b.right - r.right) > 4) break;
-            if (c.overflowX !== 'visible' || c.overflowY !== 'visible') rad = Math.max(rad, parseFloat(c.borderTopLeftRadius) || 0);
+            if (c.overflowX !== 'visible' || c.overflowY !== 'visible') { const o = four(a); cs = cs.map((q, i) => [Math.max(q[0], o[i][0]), Math.max(q[1], o[i][1])]); }
           }
-          if (rad >= Math.min(r.width, r.height) * 0.4) continue;   // a circle or an arch: a shape of its own
-          corners.push({ sel: sel(im.closest('figure, picture') || im), rad: Math.round(rad) });
+          const flat = cs.flat(), lo = Math.min(...flat), hi = Math.max(...flat), rad = hi;
+          if (lo >= Math.min(r.width, r.height) * 0.4) continue;   // a circle or an oval: a shape of its own, all four corners
+          const at = sel(im.closest('figure, picture') || im);
+          if (hi - lo > 2) { odd.push({ sel: at, corners: cs.map((q) => Math.round(q[0]) + (Math.abs(q[0] - q[1]) > 2 ? 'x' + Math.round(q[1]) : '')) }); continue; }
+          corners.push({ sel: at, rad: Math.round(rad) });
         }
-        return { n: files.size, corners };
+        return { n: files.size, corners, odd };
       })()`, 60000));
       const allowed = planPhotos(ctx.pageFile);
       if (PH && allowed && PH.n > allowed) F.push({ check: 'photo-count', sev: 'WARN', id: 0, sel: '(the page)', text: '', msg: `the page shows ${PH.n} photographs; the plan's photos line allows ${allowed} at most`, fix: studyMod.fixes['photo-count'] });
+      // (clean-6a item 3: a photograph whose corners differ, one corner rounded or arched against square ones, is an odd
+      // shape no calm site uses; r23 Osteria #private and Feld #contact, "random" to both critics)
+      if (PH && PH.odd && PH.odd.length) F.push({ check: 'photo-radius', sev: 'WARN', id: 0, sel: PH.odd.slice(0, 3).map((c) => c.sel).join(', '), text: '',
+        msg: `${PH.odd.length} photograph${PH.odd.length > 1 ? 's' : ''} with a shaped corner, its four corners unlike (${PH.odd.slice(0, 3).map((c) => c.sel + ' ' + c.corners.map((x) => x + 'px').join(' / ')).join('; ')}): an arch or one rounded corner on one picture`,
+        fix: studyMod.fixes['photo-radius'] });
       if (PH && PH.corners.length >= 2) {
         const square = PH.corners.filter((c) => c.rad <= 2), round = PH.corners.filter((c) => c.rad > 2);
         const radii = [...new Set(round.map((c) => c.rad))].sort((a, b) => a - b);

@@ -198,4 +198,71 @@ for (const [k, c] of Object.entries(R23)) r23[k] = plan('r23-' + k, argsOf(c), c
   ok(`no duotone dealt on ${n} plans with the old cue words (grades ${JSON.stringify(grades)}); a brief that names it gets it; r23 Feld plain, grade ${r23.feld.p.grade.id}`);
 }
 
+// ---------------------------------------------------------------- item 3: the picture mask retired
+{
+  const pics = {};
+  for (let i = 0; i < 40; i++) {
+    const [page, brief] = [['place', 'Website for Osteria Lume, a pasta kitchen and wine bar in Leipzig, open from 18:00.'], ['service', 'Website for Atelier Nord, an architecture studio in Basel.'], ['product', 'Website for Halde, handmade stoneware bowls and cups from Lisbon.'], ['place', 'Website for Chasa Lunga, a hotel with 16 rooms in the Albula valley.']][i % 4];
+    const r = plan('mask-' + i, ['--brief', brief, '--page', page, '--has', 'photo', '--action', page === 'product' ? 'order' : 'contact', '--seed', 'clean6a-mask-' + i, '--verbose']);
+    assert(['square', 'soft'].includes(r.p.pictures), `${i}: pictures ${r.p.pictures}`);
+    assert(!/data-picture-mask|shaped mask/.test(r.out), `${i}: the plan names the mask`);
+    pics[r.p.pictures] = (pics[r.p.pictures] || 0) + 1;
+  }
+  // a kept plan from before (r23 Osteria and Feld: "soft with one shaped mask") prints soft
+  const kept = r23.feld.dir, pj = path.join(kept, '.taste-skill', 'plan.json'), p = JSON.parse(fs.readFileSync(pj, 'utf8'));
+  fs.writeFileSync(pj, JSON.stringify({ ...p, pictures: 'soft with one shaped mask' }, null, 1));
+  const again = execFileSync(process.execPath, [path.join(SKILL, 'scripts', 'start.mjs'), 'plan', ...argsOf(R23.feld), '--section-plan', '.taste-skill/sections.txt', '--no-record', '--no-recent', '--verbose'], { cwd: kept, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 240000, env });
+  assert(/is kept and printed again/.test(again) && !/data-picture-mask|shaped mask/.test(again) && /pictures +soft: set data-pictures="soft"/.test(again), 'a kept plan with the mask prints soft:\n' + again.split('\n').filter((l) => /pictures/.test(l)).join('\n'));
+  assert.equal(JSON.parse(fs.readFileSync(pj, 'utf8')).pictures, 'soft', 'the kept plan.json is written soft');
+  const css = fs.readFileSync(path.join(SKILL, 'assets', 'system.css'), 'utf8');
+  assert(!/\[data-picture-mask\]/.test(css), 'system.css holds no picture mask');
+  ok(`no mask dealt on 40 plans (${JSON.stringify(pics)}); a kept plan with the mask prints soft; system.css holds no [data-picture-mask]`);
+}
+
+// ---------------------------------------------------------------- the study gate on two pages: photo-band and photo-radius
+{
+  const { startChrome, CPU_GL } = await import(pathToFileURL(path.join(SKILL, 'scripts', 'lib', 'browser.mjs')).href);
+  const { createStaticServer, listenLocal } = await import(pathToFileURL(path.join(SKILL, 'scripts', 'lib', 'serve.mjs')).href);
+  const dir = path.join(work, 'study'); fs.mkdirSync(path.join(dir, 'band', '.taste-skill'), { recursive: true });
+  const lows = LIB.photos.filter((p) => p.files && !p.weak && band.lightClass(p) === 'low').slice(0, 3);
+  const whites = LIB.photos.filter((p) => p.files && !p.weak && band.onWhite(p)).slice(0, 2);
+  [...lows, ...whites].forEach((p, i) => { fs.copyFileSync(path.join(SKILL, 'assets', 'photos', p.files[0].file), path.join(dir, 'p' + i + '.webp')); fs.copyFileSync(path.join(SKILL, 'assets', 'photos', p.files[0].file), path.join(dir, 'band', 'p' + i + '.webp')); });
+  const pageOf = (figs) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Osteria: dinner from six</title><style>body{margin:0;font:18px/1.5 system-ui;background:#f3efe8} main>section{min-height:100vh;padding:120px 64px;box-sizing:border-box} h1{font-size:72px} figure{margin:0 0 48px;width:640px;height:420px;overflow:clip} figure img{width:100%;height:100%;object-fit:cover;display:block}</style></head><body><main>
+<section class="hero"><h1>Dinner from six</h1><figure><img src="p0.webp" alt="The room"></figure></section>
+<section><h2>The kitchen</h2>${figs}</section></main></body></html>`;
+  fs.writeFileSync(path.join(dir, 'arch.html'), pageOf('<figure><img src="p1.webp" alt="The bar"></figure><figure style="border-start-start-radius:28% 38%"><img src="p2.webp" alt="A long table"></figure>'));
+  fs.writeFileSync(path.join(dir, 'band', 'index.html'), pageOf('<figure><img src="p1.webp" alt="The bar"></figure><figure><img src="p3.webp" alt="Pasta on white"></figure><figure><img src="p4.webp" alt="A bowl on white"></figure>'));
+  fs.writeFileSync(path.join(dir, 'band', '.taste-skill', 'plan.json'), JSON.stringify({ grade: { id: 'warm', temp: 6, sat: 1, light: 'low' } }));
+  const server = createStaticServer(dir, { page: path.join(dir, 'arch.html') });
+  const port = await listenLocal(server, 5543, 5549);
+  const chrome = startChrome({ base: path.join(dir, 'chrome'), args: ['--hide-scrollbars', ...CPU_GL, '--window-size=1440,900'] });
+  const errors = [];
+  let A, Bd;
+  try {
+    await chrome.ready;
+    const openTab = async ({ width = 1440, height = 900, mobile = false } = {}) => {
+      const { targetId } = await chrome.call('Target.createTarget', { url: 'about:blank' });
+      const { sessionId } = await chrome.call('Target.attachToTarget', { targetId, flatten: true });
+      const S = (m, p, t = 90000) => chrome.call(m, p, sessionId, t);
+      await S('Page.enable'); await S('Runtime.enable');
+      await S('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+      return {
+        async goto(url) { await S('Page.navigate', { url }); for (let i = 0; i < 100; i++) { const r = await S('Runtime.evaluate', { expression: 'document.readyState', returnByValue: true }); if (r.result.value === 'complete') break; await new Promise((x) => setTimeout(x, 100)); } },
+        async eval(expression, t = 90000) { const r = await S('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, t); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; },
+        async close() { await chrome.call('Target.closeTarget', { targetId }); },
+      };
+    };
+    const run = (file) => study.studyMod.run({ url: `http://127.0.0.1:${port}/${file}`, pageFile: path.join(dir, file), type: 'place', first: true, openTab, waitReady: async () => {}, safe: async (n, fn) => { try { return await fn(); } catch (e) { errors.push(n + ': ' + e.message); return null; } } });
+    A = await run('arch.html');
+    Bd = await run('band/index.html');
+  } finally { try { await chrome.close(); } catch { /* gone */ } server.close(); }
+  assert(!errors.some((e) => /photo-count|photo-grade/.test(e)), 'the photo probes ran: ' + errors.join('; '));
+  const arch = A.filter((f) => f.check === 'photo-radius');
+  assert(arch.some((f) => /shaped corner/.test(f.msg)), 'an arched corner on one picture WARNs photo-radius: ' + JSON.stringify(arch));
+  const bandF = Bd.filter((f) => f.check === 'photo-band');
+  assert(bandF.length === 1 && bandF[0].sev === 'FAIL' && /2 photographs outside the plan's one light \(low light, warm\)/.test(bandF[0].msg), 'two cut-outs on studio white beside low-light rooms FAIL photo-band: ' + JSON.stringify(bandF));
+  assert(!A.some((f) => f.check === 'photo-band'), 'a page whose plan has no band is not judged');
+  ok('the study gate: an arched corner on one picture WARNs photo-radius (a shaped corner); two cut-outs on studio white beside low-light rooms FAIL photo-band, read with the plan beside the page');
+}
+
 console.log('clean6-a: all passed');

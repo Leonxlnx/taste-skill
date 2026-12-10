@@ -915,7 +915,9 @@ function dealLayout(h) {
   const densities = techPage ? 'compact|regular|compact|regular|open' : page === 'product' ? 'open|regular|compact' : 'open|regular|open|regular|compact';
   out.density = pick(`${k}:density`, densities);
   out.align = pick(`${k}:align`, 'left|centred heads on proof and close');
-  out.pictures = pick(`${k}:pictures`, 'square|soft|soft with one shaped mask');
+  // (square or one soft radius for every photograph: the shaped mask, one arched corner on one picture, is retired;
+  // clean-6a item 3, r23 Osteria #private f10 and Feld #contact f9, "random" to both critics)
+  out.pictures = pick(`${k}:pictures`, 'square|soft');
   out.compositions = {};
   const lines = [], used = [];
   const dealt = v => { if (ONCE_A_PAGE.includes(v)) used.push(v); return v; };
@@ -963,7 +965,7 @@ function keptFrame(kept) {
   const type = allTypes.find(t => t.id === kept.type);
   if (!palette || !type) throw new Error('plan.json names a palette or type this skill no longer has (' + kept.palette + ', ' + kept.type + '): deal again with --redeal');
   const layout = { nav: kept.nav, footer: kept.footer, close: kept.close, buttons: kept.buttons, mark: kept.mark, grounds: kept.grounds,
-    density: kept.density, align: kept.align, pictures: kept.pictures, compositions: kept.compositions || {} };
+    density: kept.density, align: kept.align, pictures: String(kept.pictures || 'square').replace(/ with one shaped mask$/, ''), compositions: kept.compositions || {} };
   console.log(`KEPT from plan.json: palette ${palette.id}, type ${type.id}, hero ${kept.hero}${kept.heroForm ? ' (' + kept.heroForm + ')' : ''}, nav ${kept.nav}, footer ${kept.footer}, close ${kept.close || 'none'}, buttons ${kept.buttons}, mark ${kept.mark}, density ${kept.density}`);
   // (the plan's next dealt faces stay the gate's allowed next ones, the faces the library still has)
   return { palette, type, typeNext: (kept.typeNext || []).filter(id => allTypes.some(t => t.id === id)), layout };
@@ -2130,7 +2132,7 @@ if (cmd === 'deal') {
   line('grounds', sd.groundsLine(scenes, { footer: plan.footer, lit: plan.grounds?.lit, held: big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) ? scenes.find(s => s.id === big.row)?.id || '' : '' }));
   line('density', 'data-density="' + plan.density + '" on <html>');
   line('align', plan.align + (plan.align === 'left' ? '' : gradient?.slot === 'close' ? ': use .section-head--center on proof only' : ': use .section-head--center on those headings') + '. Keep headings left on bands with a left text zone. A dealt pattern\'s own heading alignment wins inside its section (its pattern line says so).');
-  line('pictures', plan.pictures + ': set data-pictures="' + (plan.pictures === 'square' ? 'square' : 'soft') + '" on <html>' + (plan.pictures.includes('mask') ? ' and data-picture-mask on one inset picture frame' : ''));
+  line('pictures', plan.pictures + ': set data-pictures="' + (plan.pictures === 'square' ? 'square' : 'soft') + '" on <html>: ' + (plan.pictures === 'square' ? 'every photograph square' : 'every photograph the same soft radius') + ', no shaped corner on any of them');
   for (const [key, v] of Object.entries(comps)) {
     if (key === 'feature' && !assets.has('photo')) continue;
     line('composition', COMP_WHAT[key] + ': ' + (Array.isArray(v) ? v.join(', then ') + ' (no composition twice in a row)' : v) + ' (references/sections-library.md, Compositions)');

@@ -164,13 +164,13 @@ html[data-radius] .panel { --p-r: var(--r-md); }
 
 /* Inset pictures take the plan's corners independently of controls and the page radius: square by default (0px,
    clean-refs 11: 8 of 16 calm sites keep every photograph at 0 to 2px), one radius for all of them with
-   data-pictures="soft"; never rounded and square photographs side by side (the gate's photo-radius WARNs) */
+   data-pictures="soft"; never rounded and square photographs side by side, never one shaped corner (the shaped mask is
+   retired: clean-6a, r23 Osteria and Feld's arched corner; the gate's photo-radius WARNs both) */
 :root, html[data-pictures="square"] { --picture-radius: 0px; }
 html[data-pictures="soft"] { --picture-radius: var(--s-4); }
 html :is(.pl-photo, .media, figure:has(> img), figure:has(> picture)):not([class*="avatar"], [data-shape]) {
   border-radius: var(--picture-radius); overflow: clip;
 }
-html[data-pictures="soft"] [data-picture-mask] { border-start-start-radius: 28% 38%; overflow: clip; }
 
 /* One grade for the page's photographs (fix-40 item 11): the plan names it (plan.json grade), the builder sets
    <html data-grade="warm|neutral|cool|mono">. A filter on photographs only: never a built still, a 3D poster or
