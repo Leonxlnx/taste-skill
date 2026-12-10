@@ -9,7 +9,8 @@
                                        [--weight <w>] [--physical] [--mapped-view] [--json]
 
   deal  One picture idea carries the hero and comes back in one or two full-bleed moments later on the page:
-          photo   the client's own photograph, plain or treated by the grounds kit (photo, duotone, halftone, dither),
+          photo   the client's own photograph, plain or treated by the grounds kit (photo, halftone, dither; duotone only
+                  when the brief asks for it by name),
                   or beside a felt surface (paper, limewash); needs photographs in hand (or stand-ins, --photo-page)
           ground  a ground of role picture from the grounds kit (window, leaves, sky, topo, mark, terrazzo, metal, and
                   the tech shaders flow, bars, dots) in a composition its index.json allows
@@ -160,6 +161,9 @@ export function pictureCandidates(o = {}) {
     out.push({ id: 'photo', family: 'photo', weight: (page === 'place' ? 4 : 3) * (photo ? 1 : 0.6), why: photo ? 'the client\'s photographs are in hand' : 'the page carries photographs (stand-ins until the client sends theirs)', ground: null, comp: 'full-bleed' });
     for (const id of ['duotone', 'halftone', 'dither']) {
       const x = g(id); if (!x || !(x.kinds || []).includes(page) && !(page === 'gaming' && (x.kinds || []).includes('tech'))) continue;
+      // (duotone only for a brief that asks for it by name: photographs keep their own colour and the brand colour goes to
+      // type, buttons and one ground; clean-6a item 2, r23 Feld: a cobalt duotone on "studio" and "foundation" made a
+      // timber and brick practice look like blueprints, both critics; assets/grounds/index.json gives it its names as words)
       const hits = w.hits(x.words);
       // (every treatment only on its cue, duotone too: two tones hide the colours a fan is sold in and make food grey;
       // r16 Brisa, a desk fan in three colours, was dealt a duotone hero with no word of the brief for it; fix-33a)

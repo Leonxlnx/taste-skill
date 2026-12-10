@@ -166,4 +166,36 @@ for (const [k, c] of Object.entries(R23)) r23[k] = plan('r23-' + k, argsOf(c), c
   ok('the opening counts: a crossing photograph that waits hidden and lazy is read from its file, and one on studio white is outside the low band');
 }
 
+// ---------------------------------------------------------------- item 2: no duotone on photographs
+{
+  // 30 plans whose briefs carry the old cue words (studio, foundation, school, festival, museum, theatre, agency,
+  // magazine, label, conference, culture) and photographs: none is dealt a duotone, and the grade follows the subject
+  const CUE = [
+    ['service', 'agency', 'Website for Atelier Nord, a three-person architecture studio in Basel: schools and a foundation\'s library in timber.'],
+    ['service', 'studio', 'Website for Halle 7, a design studio and agency for museums and theatres in Leipzig.'],
+    ['place', '', 'Website for Kulturhaus Mühle, a theatre and festival venue in an old mill: concerts, a museum night, a summer festival.'],
+    ['service', '', 'Website for the Grünwald Foundation, a nonprofit that funds music schools in rural Austria; its annual report and a conference.'],
+    ['place', '', 'Website for Kino Lux, a small cinema and culture bar with a film festival every spring.'],
+    ['product', '', 'Website for Pressed, a record label and magazine from Hamburg: vinyl, posters and a quarterly print magazine.'],
+  ];
+  let n = 0; const grades = {};
+  for (let i = 0; i < 30; i++) {
+    const [page, trade, brief] = CUE[i % CUE.length];
+    const r = plan('duo-' + i, ['--brief', brief, '--page', page, ...(trade ? ['--trade', trade] : []), '--has', i % 2 ? 'photo' : 'photo,pictures:6', '--action', page === 'product' ? 'order' : 'contact', '--seed', 'clean6a-duo-' + i, '--verbose']);
+    assert.notEqual(r.p.picture?.id, 'photo duotone', `${i}: ${brief.slice(0, 50)} dealt a duotone`);
+    assert(!/make duotone/.test(r.out), `${i}: the plan makes a duotone ground`);
+    if (r.p.grade) grades[r.p.grade.id] = (grades[r.p.grade.id] || 0) + 1;
+    n++;
+  }
+  // the picture deal takes it only for a brief that asks for it by name
+  const pi = await import(pathToFileURL(path.join(SKILL, 'scripts', 'picture-idea.mjs')).href);
+  const ids = (o) => pi.pictureCandidates(o).map((c) => c.id);
+  assert(!ids({ page: 'service', brief: CUE[0][2], has: ['photo'] }).includes('photo duotone'), 'no duotone for an architecture studio');
+  assert(ids({ page: 'service', brief: 'a theatre festival whose posters are printed in duotone', has: ['photo'] }).includes('photo duotone'), 'a brief that names it gets it');
+  // the r23 Feld plan: a photograph plain, and a grade from its subject, never from the cobalt accent
+  assert.equal(r23.feld.p.picture.id, 'photo', 'r23 Feld: the photograph plain: ' + r23.feld.p.picture.id);
+  assert.notEqual(r23.feld.p.grade.id, 'cool', 'r23 Feld: no cool grade from the accent');
+  ok(`no duotone dealt on ${n} plans with the old cue words (grades ${JSON.stringify(grades)}); a brief that names it gets it; r23 Feld plain, grade ${r23.feld.p.grade.id}`);
+}
+
 console.log('clean6-a: all passed');

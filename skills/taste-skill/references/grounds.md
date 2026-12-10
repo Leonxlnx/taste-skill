@@ -28,11 +28,11 @@ Every ground in `assets/grounds/index.json` names its `role` and the `compositio
 | material | paper (surface), limewash (surface), terrazzo, metal | what the client makes or builds with |
 | light | window, leaves, sky | a room with sun, a garden, open air over the sea at a time of day |
 | place, brand | topo, mark | the land the client works in, the client's own mark |
-| photo | photo, duotone, halftone, dither | the client's real photograph, treated for the text (photo under light words; duotone and halftone pressed to the palette's light, so the words take the palette's ink: a bleed hero over one keeps it, never white) |
+| photo | photo, duotone, halftone, dither | the client's real photograph, treated for the text (photo under light words; duotone and halftone pressed to the palette's light, so the words take the palette's ink: a bleed hero over one keeps it, never white). Duotone is dealt only when the brief asks for it by name: photographs keep their own colour |
 | shader (tech only, WebGL) | flow (cool or neutral accents only), bars, dots | a product on a screen: data in motion, speed, counting |
 | product (software, devtool, app) | screen | the software itself: the page's own product screen at full bleed |
 
-Cut after a look at full size: linen (a grid at small scale), stone (read as cloth), studio sweep (an empty backdrop without its object), a two-tone colour field (a plain diagonal gradient), the mark as a repeated pattern (wallpaper), a stoneware glaze (its runs read as a curtain, the drip line as a cartoon), a perforated sheet (a dot grid or a halftone fade at 1440). A photograph of the cloth, the stone, the pot or the wall does those better: a pottery gets `duotone` or `photo` of its own pots, a climbing hall its own wall.
+Cut after a look at full size: linen (a grid at small scale), stone (read as cloth), studio sweep (an empty backdrop without its object), a two-tone colour field (a plain diagonal gradient), the mark as a repeated pattern (wallpaper), a stoneware glaze (its runs read as a curtain, the drip line as a cartoon), a perforated sheet (a dot grid or a halftone fade at 1440). A photograph of the cloth, the stone, the pot or the wall does those better: a pottery gets `photo` of its own pots, a climbing hall its own wall.
 
 ## Use
 

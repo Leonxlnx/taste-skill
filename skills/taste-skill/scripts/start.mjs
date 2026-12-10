@@ -1931,17 +1931,18 @@ if (cmd === 'deal') {
     }
   }
   // one grade for the page's photographs (fix-40 deal item 10; the r19 critic: stock in three colour grades): warm for food,
-  // handmade goods, places and care or a warm accent, cool for software, tech and finance or a cool accent, mono when the
+  // handmade goods, places and care, cool for software, tech and finance (never by the accent: clean-6a), mono when the
   // brief asks for black and white or an archive, else neutral. The kit applies it (gate-39, system.css html[data-grade]:
   // photographs only); plan.json grade { id, temp (b* shift), sat }
   const photoGrade = (() => {
     if (!photoOnPage && pictureDeal.pick.family !== 'photo') return null;
     const G = { warm: { temp: 6, sat: 1 }, neutral: { temp: 0, sat: 0.95 }, cool: { temp: -5, sat: 0.92 }, mono: { temp: 0, sat: 0 } };
     const fit = tradeFit(trade, briefWords);
-    let hue = null; try { const [, C, h] = color.lch(palette.accent); if (C >= 0.05) hue = h; } catch { /* art palette */ }
+    // (the subject sets it, never the accent: photographs keep their own colour and the brand colour goes to type,
+    // buttons and one ground; clean-6a item 2, r23 Feld: a cobalt accent graded timber and brick cool, then a duotone)
     const id = /\b(?:black and white|black-and-white|monochrome|b&w|archive|archival|documentary)\b/i.test(briefWords) ? 'mono'
-      : ['food', 'handmade', 'places', 'care'].includes(fit) || (hue !== null && (hue < 110 || hue > 340)) ? 'warm'
-      : ['software', 'tech', 'finance'].includes(fit) || TECH.has(page) || (hue !== null && hue > 180 && hue < 290) ? 'cool' : 'neutral';
+      : ['food', 'handmade', 'places', 'care'].includes(fit) ? 'warm'
+      : ['software', 'tech', 'finance'].includes(fit) || TECH.has(page) ? 'cool' : 'neutral';
     // one light with the grade (clean-6a item 1; r23 Osteria: a nest cut out on studio white beside dim evening rooms):
     // low light for a place that lives in the evening, daylight otherwise (lib/photo-band.mjs); the photos line names it
     return { id, ...G[id], light: bandOf({ page, brief: briefWords, trade, grade: id }).light };
