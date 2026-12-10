@@ -40,6 +40,33 @@ const IDS = ['shrink-into-intro', 'camera-push', 'reel-from-words', 'sheet-rises
   ok(`index.json: ${IDS.length} openings, a skeleton and a demo each with the kit's own pictures, motion.md names each`);
 }
 
+// ---- the deal (scripts/openings.mjs): about half the pages, by the kind, what the client has and the dealt hero
+{
+  const { dealOpening, openingCandidates, openingLines } = await import('../skills/taste-skill/scripts/openings.mjs');
+  const ids = (o) => openingCandidates(o).map((c) => c.id).sort();
+  assert.deepEqual(ids({ page: 'place', hero: 'bleed-foot-left', has: ['photo'] }), ['sheet-rises', 'shrink-into-intro']);
+  assert.deepEqual(ids({ page: 'place', hero: 'split-halves', has: ['photo'] }), [], 'a split hero takes no shrink or sheet');
+  assert.deepEqual(ids({ page: 'service', hero: 'masthead', has: ['photo'], trade: 'studio' }), ['reel-from-words']);
+  assert.deepEqual(ids({ page: 'software', hero: 'centred', has: ['ui'] }), ['camera-push']);
+  assert.deepEqual(ids({ page: 'software', hero: 'centred-statement', has: ['ui'] }), [], 'a hero with no picture is not pushed into');
+  assert.ok(ids({ page: 'product', hero: 'object-flank', has: ['product'], brief: 'a lamp machined from a single block of aluminium' }).includes('object-assembles'));
+  assert.ok(!ids({ page: 'product', hero: 'object-flank', has: ['product'], brief: 'a warm reading lamp' }).includes('object-assembles'), 'the assembly only when the brief names the parts');
+  assert.deepEqual(ids({ page: 'place', hero: 'bleed-centre', has: ['photo'], sceneHero: true }), [], 'beside a scene in the hero');
+  assert.deepEqual(ids({ page: 'place', hero: 'bleed-centre', has: ['photo'], architecture: 'zoom-through' }), [], 'beside zoom-through');
+  const o = { page: 'place', hero: 'bleed-centre', has: ['photo'], seed: 'x1' };
+  assert.equal(dealOpening(o).pick?.id, dealOpening(o).pick?.id, 'the same seed gives another opening');
+  let dealt = 0, n = 0;
+  for (const [page, hero, has, brief] of [['place', 'bleed-centre', ['photo'], ''], ['place', 'split-halves', ['photo'], ''], ['service', 'masthead', ['photo'], ''], ['software', 'centred', ['ui'], ''], ['software', 'prompt-centre', ['ui'], ''], ['product', 'object-flank', ['product'], 'made of oak and steel'], ['product', 'masthead', ['photo'], '']])
+    for (let i = 0; i < 80; i++) { n++; if (dealOpening({ page, hero, has, brief, trade: page === 'service' ? 'studio' : '', seed: page + hero + i }).pick) dealt++; }
+  assert.ok(dealt / n > 0.35 && dealt / n < 0.7, 'about half the pages take an opening: ' + Math.round(dealt * 100 / n) + '%');
+  assert.match(openingLines({ pick: null })[0], /^none/);
+  assert.match(openingLines(dealOpening({ force: 'camera-push' }), { hero: 'centred' }).join(' '), /data-opening="camera-push".*openings\/camera-push\.html/);
+  const ref = fs.readFileSync(path.join(skill, 'references', 'motion.md'), 'utf8');
+  assert.ok(/about half the pages/.test(ref) && /at most one held stage after it/.test(ref), 'motion.md says the deal and the one held stage');
+  ok(`the deal: seeded, ${Math.round(dealt * 100 / n)}% of a mixed set of pages, by kind, material and hero; none beside a scene in the hero or an architecture that opens it`);
+}
+if (process.argv.includes('--no-browser')) process.exit(0);
+
 // ---- in the browser
 const tmp = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'openings-'));
 const b = startChrome({ base: tmp, args: ['--hide-scrollbars', '--mute-audio', '--allow-file-access-from-files', ...CPU_GL] });
