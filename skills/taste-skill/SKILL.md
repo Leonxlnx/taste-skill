@@ -126,7 +126,7 @@ The plan deals the frame so two pages never come out alike. Build it as dealt; p
 
 ## Where to look
 
-Read a reference when the step needs it, not before.
+Read a reference when the step needs it, not before. The scripts' sources are not references: every check prints what it measured and how to fix it, and `gate.md` explains each id; read a script only when a message is unclear, and say so in your report.
 
 | When you need | Read |
 |---|---|
