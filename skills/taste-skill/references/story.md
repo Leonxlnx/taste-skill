@@ -70,7 +70,9 @@ dimmer at full, half and low, milliseconds to the culprit. With `--brief` the pl
 the move, the brief's own words quoted, the axis (each value the brief's, or marked Assumed), the readout and the
 beats. The move is what the turn shows; its carrier (an architecture whose `carries` names it, a piece of
 `assets/moves`, a scene its fact allows, or your own held stage) holds it on the turn's row. Write the Turn line with
-its fact kind and the axis: `Turn: #<id> | <kind> | <what changes> | axis: <from> → <to>`.
+its fact kind and the axis: `Turn: #<id> | <kind> | <what changes> | axis: <from> → <to>`. A Signature line that names
+the move's fact (the brewery, the 18:00, the dimmer) keeps the held stage on its own row: a scene dealt by the turn's
+kind on another row gives its place, and the page takes no opening onto that row.
 
 | Fact kind | The brief says | Move | Scenes it allows |
 |---|---|---|---|

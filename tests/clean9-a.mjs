@@ -262,6 +262,35 @@ try {
     assert.equal(plan('round-kalkhof-off', R25[4].inputs, R25[4].seed).p.move.id, 'clock', 'with --no-recent the strongest fact');
     ok('item 5: recent.mjs keeps the move (' + state.moves.join(', ') + '); Kalkhof after Osteria\'s clock takes the race on "an hour south of Stuttgart", after its own page the clock again');
   }
+  // ---------------------------------------------------------------- item 6: the signature that names the move's fact keeps the held slot
+  if (want(6)) {
+    const notes = (turn, sig) => `# Copy notes\n\n## Story\nShape: catalogue-argued\nThread: the users\nTurn: ${turn}\nBookend: the users\nSpine:\n- H1: x | beat: range | section: #top\n\n${sig ? 'Signature: ' + sig + '\n' : ''}`;
+    // r25 Feld's section plan; the turn on the range, the signature on the brewery
+    const FELD = ['#top | beat range | what is this studio and what has it built | the three built buildings named as an index under the lead | thread: the users of each building | ground page | family hero | width wide | shows a timber-clad public building | stand-in photograph',
+      '#music-school | beat example | what does one of their conversions look like | the former brewery in Linz opened: what stood there, the brick halls kept, a music school inside | thread: the pupils and teachers | ground page | family steps | width wide | shows the brick brewery building | stand-in photograph',
+      '#buildings | beat remainder | what else have they built | the village library in the Waldviertel and the timber kindergarten in Graz, one fact each | thread: the readers and the children | ground page | family case-studies | width content | shows a library reading room and a timber-clad building | stand-in photographs',
+      '#first-sketch | beat buying | how do they work with the people who will use the building | who sits at the first sketch for each kind of building | thread: the users at the table | ground page | family about | width content | shows an old brick building as found | stand-in photograph',
+      '#contact | beat close | how do we start a project | a short enquiry form | thread: bring the users | ground page | family closing-action | width content | shows nothing | client brief'];
+    for (const s of ['a', 'b', 'c', 'd']) {
+      const r = plan('sig-feld-' + s, R25[1].inputs, 'sig-feld-' + s, { rows: FELD, verbose: true, notes: notes('#buildings | range | the library and the kindergarten opened', '#music-school | the Linz brewery opened: its brick gable grows into the music school it became | a held frame in the grid') });
+      assert.equal(r.p.moment.row, '#music-school', 'Feld ' + s + ': the signature on the brewery keeps the held slot: ' + JSON.stringify(r.p.moment));
+      assert.ok(r.p.moment.kind === 'own' && !r.p.scene && r.p.opening?.row !== '#music-school', 'Feld ' + s + ': its own stage of the move, no scene, no opening on its row');
+      assert.match(lineOf(r.out, 'signature'), /It names the move's fact: it is the page's one held stage, the sketch-to-building move \(the move line\) on #music-school\./, 'Feld ' + s + ': the signature line says so');
+      assert.ok(!/stands off the turn/.test(lineOf(r.out, 'signature')), 'Feld ' + s + ': no "keep this one small"');
+    }
+    // a scene dealt by the turn's kind on another row gives its place; a signature that names something else leaves it
+    const ST = { brief: 'Website for Steinbock Guides, a mountain guide service in Pontresina: guided hikes on the ridge trails and the pass routes of the valley.', page: 'service', has: 'photo,pictures:6', carry: 'words,photos', action: 'contact' };
+    const STROWS = ['#top | beat arrival | who guides | the guides | family hero | width wide | shows a guide on a ridge | stand-in',
+      '#ridge | beat stage | which hikes | the ridge trails, one a day | family photo-gallery | width wide | shows the ridge trail at dawn | stand-in',
+      '#valley | beat stage | what is the valley like | the valley floor and its villages | family split | width content | shows the valley | stand-in',
+      '#pass | beat stage | where do the pass routes go | the pass routes over the valley | family wide-product-view | width wide | shows a pass route | stand-in',
+      '#book | beat close | how do I book | the enquiry form | family closing-action | width content | shows the form | brief'];
+    const off = plan('sig-st-off', ST, 's6a', { rows: STROWS, notes: notes('#ridge | journey | the ridge trails walked', '#valley | the valley floor in winter, the villages under snow | a quiet band') }).p;
+    assert.equal(off.moment.kind, 'scene', 'a signature that names no fact of the move leaves the scene: ' + JSON.stringify(off.moment));
+    const on = plan('sig-st-on', ST, 's6a', { rows: STROWS, notes: notes('#ridge | journey | the ridge trails walked', '#pass | the pass routes walked over the valley, stop by stop | a held route') }).p;
+    assert.ok(on.moment.kind === 'own' && on.moment.row === '#pass' && !on.scene, 'the signature on the pass routes keeps the held slot against the scene: ' + JSON.stringify(on.moment));
+    ok('item 6: a Signature line naming the move\'s fact keeps the held slot (Feld\'s brewery on #music-school in 4 seeds, Steinbock\'s pass routes against ' + off.moment.id + '); one naming something else leaves the dealt scene');
+  }
 } finally {
   fs.rmSync(work, { recursive: true, force: true });
 }

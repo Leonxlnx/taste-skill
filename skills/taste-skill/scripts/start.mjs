@@ -1898,6 +1898,19 @@ if (cmd === 'deal') {
       big = { kind: 'own', row: turn.row || null, hold: 2, beat: turn.beat, shows: turn.kinds[0] || '', ...(piece ? { piece: piece.id } : {}) };
     }
   }
+  // a Signature line that names the move's fact keeps the held slot (clean-9a item 6; r25 Feld: "#music-school | the Linz
+  // brewery held on the screen ...", while a range scene dealt by the turn's kind held the kindergarten on #buildings and
+  // the plan told the signature to stay small; the brewery shrank to a postage stamp): a scene or kit section dealt on
+  // another row gives its place, the builder's own stage of the move (or its piece) on the signature's row; the
+  // builder's own stage moves there. A held architecture stays on the turn: the signature line asks for it there
+  const sigNames = !!move && !keep && !!signatureRow && md.namesMove(move, signatureLine) > 0 && contentRows.some(r => r.id.split(/\s/)[0] === signatureRow);
+  if (sigNames && big && ['scene', 'kit', 'own'].includes(big.kind) && String(big.row || '').split(/\s/)[0] !== signatureRow) {
+    if (big.kind === 'kit') library.sections = library.sections.filter(s => s.id !== big.id);
+    if (big.kind === 'scene') motion.scene = null;
+    const piece = big.piece || (move.fact ? md.carriersOf(move.id).pieces[0]?.id : null);
+    big = { kind: 'own', row: signatureRow, hold: 2, beat: rowBeat(signatureRow) || turn.beat, shows: turn.kinds[0] || '', ...(piece ? { piece } : {}) };
+    library.sections = library.sections.filter(s => s.row.split(/\s/)[0] !== signatureRow);
+  }
   // the opening move at the top (motion-1; references/motion.md, The opening; scripts/openings.mjs): about half the pages,
   // by the kind, what the client has and the dealt hero it lays on; none beside a scene or a 3D object in the hero, nor
   // with an architecture that opens the hero itself. A kept plan keeps its own; --opening <id|none> changes this line
@@ -1924,6 +1937,8 @@ if (cmd === 'deal') {
     const ownStage = big && ['architecture', 'own'].includes(big.kind);
     if (keep && ownStage && turn.from === 'copy.md' && turn.row && rowId(turn.row) !== rowId(big.row) && rowId(turn.row) !== rowId(landing) && contentRows.some(r => rowId(r.id) === rowId(turn.row)))
       big = { ...big, row: turn.row, beat: turn.beat || big.beat };
+    // (the signature that names the move's fact keeps its row: the page takes no opening, as beside a scene; clean-9a item 6)
+    if (opening && landing && sigNames && big && rowId(big.row) === rowId(landing) && rowId(landing) === signatureRow) { openingDeal = { pick: null, held: true, why: 'the Signature line names the move\'s fact on ' + landing + ', the row an opening lands on: the stage stays there' }; opening = null; }
     if (opening && landing && big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) && rowId(big.row) === rowId(landing)) {
       const last = rowId((rows[rows.length - 1] || '').split('|')[0]);
       const taken = new Set([...(library.pinned || []).map(rowId), rowId(sceneAt), rowId(signatureRow !== turn.row ? signatureRow : '')]);
@@ -2192,7 +2207,7 @@ if (cmd === 'deal') {
   // (r8: the order of steps let a builder write it after the deal, while the plan said "before the build")
   // copy.md still holding an earlier page's signature asks for a new one (item 7); the build's own re-deal never does
   if (earlier?.otherPage && earlier.signature && signatureOwn && signatureOwn === earlier.signature) line('signature', 'copy.md still holds the earlier plan\'s signature ("' + signatureOwn.slice(0, 100) + '"): write a new Signature line for this page, on another section and another move, before the build.');
-  else line('signature', (signatureLine && !/<[^>]+>/.test(signatureLine) ? 'from .taste-skill/copy.md: ' + signatureLine.trim().slice(0, 140) + '. Build that section first.' + (big?.kind === 'architecture' ? ' The architecture ' + big.id + ' is the page\'s one held stage: make this signature that experience (what its pinned part shows' + (big.row ? ', on ' + big.row : '') + '), or keep the signature small (what moves stays under a third of the screen, nothing pinned) and say why in the report.' : '') + (big?.kind !== 'architecture' && turn.row && signatureRow && signatureRow !== turn.row ? ' It stands off the turn (' + turn.row + '): the page\'s one big moment is the turn, so move the Signature line to ' + turn.row + ' and make it that moment, or keep this one small (what moves stays under a third of the screen) and say why in the report.' : '') : 'not written yet: SKILL.md step 3 asks for it before the deal. Write it now, before any section is built, as one line in .taste-skill/copy.md: Signature: #<section id> | <the one thing a visitor will remember, from the brief and your own idea, not from a list> | <how: the craft moves and tools it takes>.') + ' Mark that section data-signature. It may bend this frame (its own layout, ground, scale, or motion within references/motion.md) and is finished to the bar of its pair before anything else is polished.');
+  else line('signature', (signatureLine && !/<[^>]+>/.test(signatureLine) ? 'from .taste-skill/copy.md: ' + signatureLine.trim().slice(0, 140) + '. Build that section first.' + (sigNames && String(big?.row || '').split(/\s/)[0] === signatureRow ? ' It names the move\'s fact: it is the page\'s one held stage, the ' + move.id + ' move (the move line) on ' + signatureRow + '.' : '') + (big?.kind === 'architecture' ? ' The architecture ' + big.id + ' is the page\'s one held stage: make this signature that experience (what its pinned part shows' + (big.row ? ', on ' + big.row : '') + '), or keep the signature small (what moves stays under a third of the screen, nothing pinned) and say why in the report.' : '') + (big?.kind !== 'architecture' && !sigNames && turn.row && signatureRow && signatureRow !== turn.row ? ' It stands off the turn (' + turn.row + '): the page\'s one big moment is the turn, so move the Signature line to ' + turn.row + ' and make it that moment, or keep this one small (what moves stays under a third of the screen) and say why in the report.' : '') : 'not written yet: SKILL.md step 3 asks for it before the deal. Write it now, before any section is built, as one line in .taste-skill/copy.md: Signature: #<section id> | <the one thing a visitor will remember, from the brief and your own idea, not from a list> | <how: the craft moves and tools it takes>.') + ' Mark that section data-signature. It may bend this frame (its own layout, ground, scale, or motion within references/motion.md) and is finished to the bar of its pair before anything else is polished.');
   line('copy first', '.taste-skill/copy.md from references/copy.md. Lint it with node ' + ref + '/scripts/copy-lint.mjs .taste-skill/copy.md');
   // a face of another kind's list (a type-led hero on a kind with no face of character) is given to css with --force
   const typeForce = suits(type, page) ? '' : ' --force';
