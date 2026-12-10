@@ -1009,7 +1009,7 @@ function list() {
   const T = lib.trades[trade];
   console.log(`${trade}: ${ps.length} photographs. ${T.for}.\nshow: ${T.show}\nnever: ${T.never}\n`);
   for (const p of ps.sort((a, b) => a.subject.localeCompare(b.subject) || (b.lead - a.lead))) {
-    const flags = [leadable(p, T) ? 'lead (a place page, or --draft-lead)' : '', dealable(p, T) && LAND_SUBJECTS.has(p.subject) ? 'land: only when the --brief or --place names its region' : '', dealable(p, T) && !isDetailIn(p, trade) && !LAND_SUBJECTS.has(p.subject) ? 'not a detail: only as a --draft-lead lead' : '', p.cliche ? 'stock shot, never dealt' : '', p.weak ? 'weak, never dealt' : '',
+    const flags = [leadable(p, T) ? 'lead (a place page, or --draft-lead)' : '', dealable(p, T) && LAND_SUBJECTS.has(p.subject) ? 'land: only when the --brief or --place names its region' : '', dealable(p, T) && !isDetailIn(p, trade) && !LAND_SUBJECTS.has(p.subject) ? 'not a detail: only as a --draft-lead lead' : '', p.cliche ? 'stock shot, never dealt' : '', p.weak ? 'weak, never dealt' : '', p.soft ? 'soft: never dealt, under 60% of the width at most' : '',
       p.quality < 7 ? `rated ${p.quality}, never dealt` : '', p.people === 'figure' ? 'a figure in it, never dealt' : '', T.only && !T.only.includes(p.subject) ? 'not dealt to this trade' : '', p.needsSetting ? 'only with a --setting that names its terrain' : '', p.mono ? 'b/w' : '', p.night ? 'night' : '', p.warm ? 'warm coast' : '', p.shows ? `shows a ${p.shows} (--shop)` : '', p.where ? 'where: ' + p.where.join(', ') : '', p.moodOnly ? 'mood only: never the client\'s premises or product' : '', p.craft ? 'craft: ' + p.craft : '', PD(p) ? 'Public Domain Mark' : '', p.files ? 'files on disk' : '', p.why ? p.why : '', p.people && p.people !== 'figure' ? 'people: ' + p.people : ''].filter(Boolean).join(', ');
     console.log(`${p.id.padEnd(10)} ${p.subject.padEnd(9)} ${p.orientation.padEnd(9)} ${p.tone.padEnd(5)} ${p.alt}${flags ? `  [${flags}]` : ''}`);
   }
@@ -1173,6 +1173,9 @@ async function fetchCmd() {
     const p = byId.get(id) || found.get(id);
     if (!p) { failed.push(id + (found.refused.has(id) ? ': refused, its .taste-skill/found.json entry is not one photos.mjs search writes (' + found.refused.get(id) + ')' : /^f\d+$/.test(id) ? ': not in .taste-skill/found.json (run photos.mjs search with the same --out first)' : ': not in the library')); continue; }
     if (p.weak) { failed.push(id + ': never dealt' + (p.why ? ' (' + p.why + ')' : '')); continue; }
+    // a frame marked soft (out of focus at full size) is never a picture 60% of the width or more: never the hero or a
+    // full-width band (clean-10b item 1; r26 Osteria: the soft long table m61911937 fetched by id and shown full bleed)
+    if (p.soft && (hero.has(id) || bigger.has(id))) { failed.push(id + ': refused, marked soft (out of focus at full size): never the hero or a full-width band (--' + (hero.has(id) ? 'hero' : 'big') + '); a row or half-width picture at most, under 60% of the width (the gate FAILs one shown wider: photo-soft)'); continue; }
     const H = LINK_HOSTS[p.source];
     if (!H || !okUrl(p.page, H.page) || (p.licenceUrl && !okUrl(p.licenceUrl, H.licence))) { failed.push(id + ': refused, its page or licence link is not an http(s) link on its source\'s own host'); continue; }
     const isHero = hero.has(id);
@@ -1234,7 +1237,7 @@ async function fetchCmd() {
     srcW = dimensions?.[0] || srcW;
     const srcset = files.map((f) => rel + '/' + f.file + ' ' + f.w + 'w').join(', ');
     const style = [p.focus ? 'object-position: ' + p.focus : '', lqip && p.lqip ? 'background: center / cover url(' + p.lqip + ')' : ''].filter(Boolean).join('; ');
-    tags.push('<img src="' + rel + '/' + srcName + '" srcset="' + srcset + '" sizes="' + sizesFor(p, isHero && (crop ? 'crop' : 'whole')) + '" width="' + srcW + '" height="' + h + '" alt="' + escH(p.alt) + '"' + (isHero ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"' + (isHero && !crop ? ' data-phone-fill' : '') + ' data-source="' + (p.standIn ? 'stand-in' : 'library-057') + '" data-subject="' + escH(p.subject) + '"' + (style ? ' style="' + style + '"' : '') + '>' + (p.wide ? '  <!-- wide: style="--ratio: 66.7%" on its frame -->' : ''));
+    tags.push('<img src="' + rel + '/' + srcName + '" srcset="' + srcset + '" sizes="' + sizesFor(p, isHero && (crop ? 'crop' : 'whole')) + '" width="' + srcW + '" height="' + h + '" alt="' + escH(p.alt) + '"' + (isHero ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"' + (isHero && !crop ? ' data-phone-fill' : '') + ' data-source="' + (p.standIn ? 'stand-in' : 'library-057') + '" data-subject="' + escH(p.subject) + '"' + (p.soft ? ' data-soft' : '') + (style ? ' style="' + style + '"' : '') + '>' + (p.wide ? '  <!-- wide: style="--ratio: 66.7%" on its frame -->' : ''));
     const marks = isHero ? heroMarks(out, p) : { attrs: '', note: '' };
     if (crop) { const i = tags.length - 1; tags[i] = '<picture' + marks.attrs + ' data-phone-fill><source media="' + HERO_CROP.media + '" srcset="' + rel + '/' + crop.file + ' ' + HERO_CROP.w + 'w" sizes="100vw">' + tags[i] + '</picture>'; }
     else if (marks.attrs) tags[tags.length - 1] = tags[tags.length - 1].replace(/^<img /, '<img' + marks.attrs + ' ');
@@ -1250,6 +1253,7 @@ async function fetchCmd() {
     if (isHero && !crop) console.log('  no phone crop: ffmpeg is not on the path (the phone sizes term on the img fetches a file that covers a 4:5 box at 390 until a 780x975 crop exists)');
     if (!isHero && !p.files && p.source === 'commons' && !hasFfmpeg()) console.log('  JPEG: ffmpeg is not on the path, so no WebP (PH-27 asks for WebP or AVIF)');
     if (p.standIn) console.log('  a live search result: a STAND-IN for the client\'s own photograph; list it in the build report, write its alt text new');
+    if (p.soft) console.log('  SOFT: out of focus at full size: a row or half-width picture only, under 60% of the screen width (never a bleed, a held stage grown to the width or the hero); the gate FAILs it shown wider (photo-soft)');
     if (band && hasFfmpeg() && !grading) { const why = outOfBand(fileLight(fileIn(dir, srcName)), band); if (why) { offBand.push(id); console.log('  OUTSIDE the page\'s one light (' + bandWords(band) + '): ' + why + '; take a frame in the page\'s light, or leave it out'); } }
     saved.push(id);
   }

@@ -145,6 +145,11 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   marks every frame `close: yes` or `close: no`. A snapshot (someone's parked car, garden chairs, a flat grey sky) never
   opens or closes a page. A trade with no such frame deals no hero: the hero is the client's own photograph, type or
   the product's UI, never a row picture blown up. A live search result opens or closes a page only when it is that good.
+- **A soft frame stays small.** A frame marked `soft` (out of focus at full size: the long table m61911937, the rusty
+  chain) is never a picture 60% of the screen's width or more: no hero, no bleed, no band, no held stage grown to the
+  width. `pick` never deals one, `fetch` refuses it with `--hero` or `--big` and prints `SOFT` and `data-soft` on its tag
+  otherwise, and the gate's `photo-soft` FAILs one shown that wide (r26 Osteria f10-11: the soft long table across the
+  full width at #private, "a blurred table photo"). A live search result looked at full size and found soft is left out.
 - **No subject more than twice on a page.** `pick` counts the frames already fetched into the page's folder
   (`assets/img/credits.json`, found by `--out` or beside `.taste-skill/history.json`) with the ones it deals, and never
   deals a third of one subject or a frame already on the page: six glasses of wine are one picture shown six times.
