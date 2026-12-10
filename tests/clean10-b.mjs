@@ -9,6 +9,11 @@
 //           drawn at 10.4px, and the r26 Tracewell page; the same window with its waiting rows in a grey that reads
 //           (bars dimmed, words at 4.5:1) passes, and so does the kit's fragment gallery (its quiet tier --u-soft now the
 //           muted ink, the diff's changed figures in the ink, its gutter at 12px)
+//   item 3  panels never collide: picture-overlap FAILs two sections' windows 12px apart, one above the other (r26
+//           Tracewell f8: the trail's last window over the span window of a padless bleed section), a window over another
+//           in one section and a window over a photograph, and the r26 Tracewell page; the same windows with the section's
+//           padding between them, two windows in a collage, and a popover laid on its window in one holder pass; the
+//           kit's held stage fades a window state out before the next comes in (architecture.css: 240ms, then 240ms)
 //   TASTE_SKILL_TMP=<dir> node tests/clean10-b.mjs [--only 1,2,...]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -161,6 +166,47 @@ try {
       try { const F = slips(await walk(t)).filter((f) => f.check === 'ui-text'); assert.ok(F.some((f) => /#trail/.test(f.sel) && /2\.2\d:1/.test(f.msg)), 'r26 Tracewell: ' + F.map((f) => f.msg).join(' | ')); ok('item 2: the r26 Tracewell page: ' + F[0].msg.slice(0, 150)); }
       finally { await t.close(); }
     } else console.log('skip - item 2: the r26 Tracewell page is not on this machine');
+  }
+  // ---------------------------------------------------------------- item 3: panels never collide
+  if (want(3)) {
+    const { open, page } = await browser();
+    const W = (label, css = '') => `<div class="tw" data-ui aria-hidden="true" style="background:#141414;color:#ededea;border-radius:12px;padding:24px;height:360px;font:14px/1.5 system-ui;${css}"><p style="margin:0">${label}</p><p style="margin:8px 0 0;color:#b9b9b5">orders · queue wait 1.42 s</p></div>`;
+    const sec = (id, inner, pad) => `<section class="section" id="${id}" style="padding-block:${pad}"><div class="wrap">${inner}</div></section>`;
+    const run = async (file, body) => { const t = await open(file, kitPage(fill('top') + body + fill('pricing'), { type: 'software', name: 'Tracewell', navAction: 'Install' })); try { const X = await walk(t); return { X, F: slips(X).filter((f) => f.check === 'picture-overlap') }; } finally { await t.close(); } };
+    // r26 Tracewell f8: the held stage's last window ends at its section's foot, the span window starts at the next one's top
+    const near = await run('i3-near.html', sec('trail', W('The time went to the queue'), '96px 0') + sec('span', W('orders · queue wait'), '12px 96px'));
+    assert.equal(near.F.length, 1, near.F.map((f) => f.msg).join(' | '));
+    assert.match(near.F[0].msg, /#trail div\.tw and the window #span div\.tw 12px apart, one above the other/);
+    const air = await run('i3-air.html', sec('trail', W('The time went to the queue'), '96px') + sec('span', W('orders · queue wait'), '96px'));
+    assert.deepEqual(air.F.map((f) => f.msg), [], 'the section\'s padding between the two windows');
+    const over = await run('i3-over.html', sec('trail', W('POST /checkout') + W('orders', 'margin:-200px 0 0 240px;position:relative'), '96px'));
+    assert.match(over.F.map((f) => f.msg).join(' | '), /#trail div\.tw and the window #trail div\.tw over each other/);
+    const lap = await run('i3-collage.html', sec('trail', `<div class="ly-collage">${W('POST /checkout')}${W('orders', 'margin:-200px 0 0 240px;position:relative')}</div>`, '96px'));
+    assert.deepEqual(lap.F.map((f) => f.msg), [], 'two windows in a collage');
+    const pic = libPhoto('m61755721');
+    const onPhoto = await run('i3-photo.html', sec('trail', `<img src="${pic}" alt="A long table" width="1200" height="800" style="display:block;width:100%;height:auto">` + W('orders', 'margin:-300px 120px 0;position:relative'), '96px'));
+    assert.match(onPhoto.F.map((f) => f.msg).join(' | '), /#trail div\.tw and the photograph #trail img over each other/);
+    const pop = await run('i3-popover.html', sec('trail', `<div style="position:relative;width:640px">${W('POST /checkout')}<div class="ui-menu" data-ui style="position:absolute;left:300px;top:200px;width:300px;height:180px;background:#232323;color:#ededea;border-radius:10px;padding:12px;font:14px system-ui">Open the queue span</div></div>`, '96px'));
+    assert.deepEqual(pop.F.map((f) => f.msg), [], 'a popover laid on its window in one holder');
+    ok('item 3: picture-overlap FAILs two sections\' windows 12px apart, a window over a window and a window over a photograph; the section\'s padding between them, a collage and a popover on its window pass');
+    // the kit's held stage: a window state fades out before the next comes in
+    const stage = await open('i3-stage.html', `<!doctype html><html lang="en" data-type="software" data-architecture="sticky-spine"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>stage</title><link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/architecture/architecture.css"></head><body><main id="top">${fill('top')}
+<section class="ar-spine" id="trail" data-ar-track data-ar-steps><div class="wrap"><div class="ar-stage"><div class="ar-stage__frame"><div class="ar-cam ar-plate">${W('The waterfall')}</div><figure class="ar-plate" data-ar-state="1">${W('The queue')}</figure><figure class="ar-plate" data-ar-state="2"><img src="${pic}" alt="A long table" width="1200" height="800"></figure></div></div>
+<div class="ar-spine__steps"><article class="ar-step" data-ar-step="0"><h2>Follow one slow request</h2><p>Gateway and checkout.</p></article><article class="ar-step" data-ar-step="1"><h3>The queue: 1.42 s</h3><p>It waited.</p></article><article class="ar-step" data-ar-step="2"><h3>The room</h3><p>A photograph.</p></article></div></div></section>${fill('pricing')}</main><script defer src="assets/architecture/architecture.js"></script></body></html>`);
+    try {
+      const T = await stage.ev(`(() => { const st = (el) => { const c = getComputedStyle(el); return c.transitionDuration + ' ' + c.transitionDelay; }; const win = document.querySelector('[data-ar-state="1"]'), photo = document.querySelector('[data-ar-state="2"]'); const off = st(win); win.classList.add('is-on'); const on = st(win); photo.classList.add('is-on'); return { ar: document.documentElement.classList.contains('ar-on'), off, on, photo: st(photo) }; })()`);
+      assert.ok(T.ar, 'the stage is held (ar-on)');
+      assert.match(T.off, /^0\.24s 0s$/, 'a window state leaves at once in 240ms: ' + T.off);
+      assert.match(T.on, /^0\.24s 0\.24s$/, 'the next window state comes in after it: ' + T.on);
+      assert.match(T.photo, /^0\.4s 0s$/, 'a photograph state still crosses over in 400ms: ' + T.photo);
+    } finally { await stage.close(); }
+    ok('item 3: the kit\'s held stage fades a window state out in 240ms before the next one comes in 240ms later; a photograph state still crosses over');
+    const dir = r26('r26-opus-tracewell');
+    if (dir) {
+      const t = await page(dir);
+      try { const F = slips(await walk(t)).filter((f) => f.check === 'picture-overlap'); assert.ok(F.some((f) => /#trail/.test(f.msg) && /#span/.test(f.msg) && /12px apart/.test(f.msg)), 'r26 Tracewell: ' + F.map((f) => f.msg).join(' | ')); ok('item 3: the r26 Tracewell page: ' + F[0].msg.slice(0, 140)); }
+      finally { await t.close(); }
+    } else console.log('skip - item 3: the r26 Tracewell page is not on this machine');
   }
 } catch (e) {
   failed = e;

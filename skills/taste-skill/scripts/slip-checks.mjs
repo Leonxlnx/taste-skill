@@ -11,6 +11,13 @@
 //            against its own panel at a resting step where it is seen and its window stands whole (r26: the trail's
 //            rows dimmed to #4e4e4c on #141414, 2.2:1, before their beat): a part waiting for its beat dims to a grey
 //            that still reads.
+//            picture-overlap, for windows (FAIL; r26 Tracewell f8 "chart over span panel", the held stage's last window
+//            12px above the span window): two product windows, or a window and a photograph, over each other at a
+//            resting step (walked a quarter screen a step), or of two sections with under 40px of air between them,
+//            both seen (20% opacity or more, on top at a tenth of their points): a held stage lets one panel leave
+//            before the next arrives. A collage (.ly-collage, data-overlap), a window and the pictures inside it, a
+//            window nested in another, a state covered whole by the next one and a popover placed absolutely on its
+//            window in one small holder (the kit's ui-cursor on a ui-win) are left alone.
 // --no-slips skips the block.
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
@@ -199,14 +206,19 @@ export async function slipWalk(N) {
       const [a] = pairs[i], [c, kind] = pairs[j];
       if (a.e === c.e || a.e.contains(c.e) || c.e.contains(a.e)) continue;
       if (a.lap && a.lap === c.lap) continue;
-      // (a popover, a menu or a cursor fragment laid on its window, both at full strength in one small holder of their own,
+      // (a popover, a menu or a cursor fragment laid on its window, placed absolutely, both at full strength in one small
+      // holder of their own,
       // is one composed piece: the kit's ui-cursor over a ui-win; two states crossing over are not at full strength, and two
       // sections' windows share no holder but the page)
       if (kind === 'window' && a.o >= 0.95 && c.o >= 0.95 && a.sec === c.sec) {
         let ca = a.e.parentElement; while (ca && !ca.contains(c.e)) ca = ca.parentElement;
         const cr = ca && ca !== a.sec && ca !== document.body && ca !== document.documentElement && !ca.matches('main') ? ca.getBoundingClientRect() : null;
-        const ua = (Math.max(a.b.right, c.b.right) - Math.min(a.b.left, c.b.left)) * (Math.max(a.b.bottom, c.b.bottom) - Math.min(a.b.top, c.b.top));
-        if (cr && cr.width * cr.height <= ua * 1.6 + 1) continue;
+        const ra = a.e.getBoundingClientRect(), rc = c.e.getBoundingClientRect();   // (their whole boxes, the screen's edges aside)
+        const ua = (Math.max(ra.right, rc.right) - Math.min(ra.left, rc.left)) * (Math.max(ra.bottom, rc.bottom) - Math.min(ra.top, rc.top));
+        // (the one laid on the other placed absolutely in that holder, never a held stage's state: a negative margin or a
+        // state left on is a collision)
+        const laid = (e) => { for (let x = e; x && x !== ca; x = x.parentElement) { if (x.hasAttribute('data-ar-state')) return false; if (getComputedStyle(x).position === 'absolute') return true; } return false; };
+        if (cr && cr.width * cr.height <= ua * 1.6 + 1 && (laid(a.e) || laid(c.e))) continue;
       }
       const iw = Math.min(a.b.right, c.b.right) - Math.max(a.b.left, c.b.left), ih = Math.min(a.b.bottom, c.b.bottom) - Math.max(a.b.top, c.b.top);
       // over each other, or (two sections' panels) with under N.air px of air between them, side by side or one above the other
@@ -252,20 +264,32 @@ export function uiTextFindings(X, N = SLIPS) {
   }
   return F;
 }
+// picture-overlap, for windows: two windows, or a window and a photograph, over each other at a resting step
+export function windowOverlapFindings(X) {
+  const F = [];
+  if (!X || !Array.isArray(X.laps)) return F;
+  for (const l of X.laps.slice(0, 4)) F.push({ check: 'picture-overlap', sev: 'FAIL', id: 0, sel: l.a + ', ' + l.b, text: '', fix: slipMod.fixes['picture-overlap-window'],
+    msg: `the window ${l.a} and the ${l.kind} ${l.b} ${l.how}, seen at ${l.oa} and ${l.ob}, at ${l.at} screens of scroll, a resting step walked a quarter screen a step: two panels colliding in a hand-over (r26 Tracewell f3, f8 "chart over span panel", f9)` });
+  return F;
+}
+
 // ---------------------------------------------------------------- the block consistency.mjs runs
 export const slipMod = {
   id: 'slips', phase: 'pass', quick: true,
   checks: [
     { id: 'photo-soft', sev: 'FAIL', what: 'a photograph the library marks soft (out of focus at full size; its id read from its file name, photo-<id>-<width>) shown 60% of the screen’s width or more at a resting step, walked a quarter screen a step at 1440' },
     { id: 'ui-text', sev: 'FAIL', what: 'text inside a product window ([data-ui], .app-frame, [data-app], [data-window], .ui-win, a device) drawn under 12px at 1440 (its font size times the window’s scale), or reading under 4.5:1 on its own panel at a resting step where it is seen and its window stands whole' },
+    { id: 'picture-overlap', sev: 'FAIL', what: 'for windows: two product windows, or a window and a photograph, over each other at a resting step walked a quarter screen a step at 1440, or of two sections with under 40px of air between them (a collage, a window’s own pictures and a state covered whole by the next aside)' },
   ],
   fixes: {
     'photo-soft': 'keep a frame marked soft to a row or a half-width picture (under 60% of the width), or take a sharp frame of the subject for the wide place: photos.mjs fetch refuses a soft frame with --hero or --big and pick never deals one (references/photos.md, A soft frame stays small)',
     'ui-text': 'set every word of a window at 12px or more at 1440 (13 for its body, 12 for headers and axis labels, as references/mockups.md says) and in an ink that reads 4.5:1 on its panel: the kit’s --u-muted and --u-soft hold it on any ground; a row waiting for its beat is dimmed to a grey that still reads, never faded out',
+    'picture-overlap-window': 'let one panel leave before the next arrives: the kit’s held stages fade the outgoing state out before the incoming one in (architecture.css), a section’s window starts below the held stage’s foot (air between them, never a negative margin), and a window never stands over a photograph outside a dealt collage (references/motion.md, Panels hand over one at a time; architecture.md)',
   },
   summary: [
-    '  slips      photo-soft (a frame marked soft shown 60% of the width or more, FAIL), ui-text (the words of a window under',
-    '             12px at 1440 or under 4.5:1 on its own panel, FAIL)',
+    '  slips      photo-soft (a frame marked soft shown 60% of the width or more, FAIL), ui-text (a window\'s words under',
+    '             12px at 1440 or under 4.5:1 on its own panel, FAIL), picture-overlap for windows (two windows, or a window',
+    '             and a photograph, over each other at a resting step, a quarter screen a step: FAIL)',
   ].join('\n'),
   flags: [],
   when: (ctx) => ctx.first && ctx.width >= 1200,
@@ -278,9 +302,9 @@ export const slipMod = {
       if (ua && live.send) await live.send('Emulation.setUserAgentOverride', { userAgent: ua }).catch(() => {});
       await live.goto(ctx.url);
       await ctx.safe('slips settle', async () => { if (ctx.waitReady) await ctx.waitReady(live); await live.eval('(async () => { try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]); } catch {} document.documentElement.style.scrollBehavior = "auto"; await new Promise((r) => setTimeout(r, 1200)); return 1; })()', 30000); });
-      // photo-soft and ui-text (clean-10b items 1 and 2): one walk, a quarter screen a step (it reads the windows' overlaps too)
+      // photo-soft, ui-text and picture-overlap for windows (clean-10b items 1 to 3): one walk, a quarter screen a step
       const X = await ctx.safe('photo-soft', () => live.eval('(' + slipWalk.toString() + ')(' + JSON.stringify({ ...SLIPS, window: WINDOW }) + ')', 360000));
-      if (X) F.push(...photoSoftFindings(X), ...uiTextFindings(X));
+      if (X) F.push(...photoSoftFindings(X), ...uiTextFindings(X), ...windowOverlapFindings(X));
     } finally { await live.close(); }
     return F;
   },

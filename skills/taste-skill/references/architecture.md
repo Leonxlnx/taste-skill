@@ -111,6 +111,11 @@ every later step an h3 line at the kit's h3 size or larger, as `sticky-spine`, `
 section (`<div data-ar-track>`: `snap-chapters`, `day-journey`) is a transparent wrapper: its child
 `<section>`s are the page's sections, one `h2` each, direct children of the track. Neither the track
 nor the wrapper needs `data-scene`; no other wrapper element goes around the sections of the page.
+Panels hand over one at a time: a state that is a product window fades out before the next comes in (`architecture.css`,
+240ms out, then 240ms in), and the section after the track keeps its top padding, so its window starts 40px or more
+below the stage's last panel; two windows, or a window and a photograph, over each other or closer than that at a
+resting step FAIL the gate's `picture-overlap` (r26 Tracewell f8: the trail's last window 12px over the span window
+of a padless bleed section, "chart over span panel").
 Its sections are the stage's steps, one row each in the section plan: the stage's row, then a row a step right after it
 whose words name it the stage's (hour two, screen three, chapter four, or a `stage` field). The plan deals those
 rows as the stage, never scenes of their own: a quiet scene on the stage's ground with the stage's heading, no picture
