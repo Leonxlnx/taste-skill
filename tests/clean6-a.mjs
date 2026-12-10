@@ -3,9 +3,18 @@
 // photographs in two grades (Osteria's tagliatelle nest cut out on studio white beside dim evening rooms), a cobalt
 // duotone that turned Feld's timber and brick into blueprints, an arched corner on one picture (Osteria #private, Feld
 // #contact), the hero's photograph again in the close and the footer (Osteria's nest three times, Feld's timber), and
-// Tracewell's ground going dark, white, dark. No browser except the photo-repeat fixture (consistency.mjs).
+// Tracewell's ground going dark, white, dark. Headless Chrome for the gate's probes (grades(), the study module,
+// consistency.mjs's photo-repeat).
 //   item 1  the band kept on three plans (plan.json grade light, the one light line), pick --band deals nothing outside
-//           it, fetch names a frame outside the plan's band, the gate's photo-band WARNs one and FAILs two
+//           it, fetch names a frame outside the plan's band, the gate's photo-band WARNs one and FAILs two, an opening's
+//           hidden crossing photograph is read from its file
+//   item 2  no duotone dealt on 30 plans with the old cue words; a brief that names it gets it; r23 Feld plain, graded
+//           by its subject
+//   item 3  no mask dealt on 40 plans, a kept plan with it prints soft, no mask rule in system.css; photo-radius WARNs an
+//           arched corner (and the study module FAILs photo-band on a fixture with the plan beside it)
+//   item 4  the photo-bleed callback in words; photo-repeat FAILs the hero's file in the footer and a crossing photograph
+//           shown again, the landing passes
+//   item 5  the r23 Tracewell plan's #install on the hero's ground, 36 plans with no short section flipped, the runs named
 //   TASTE_SKILL_TMP=<dir> node tests/clean6-a.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
