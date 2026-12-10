@@ -21,8 +21,13 @@ const text = f => fs.readFileSync(f,'utf8');
 const json = f => JSON.parse(text(f));
 const dealer = text(path.join(skill,'scripts/start.mjs'));
 const comps = [...new Set([...dealer.match(/const COMPS = \{([\s\S]*?)\n\};/)[1].matchAll(/:\s*'([^']+)'/g)].flatMap(m=>m[1].split('|')))];
-const framePool = prefix => [...new Set((dealer.match(new RegExp('^  '+prefix+': \\{[\\s\\S]+?\\},','m'))?.[0] || '').match(new RegExp(prefix+'-[a-z]+','g')))];
+// the nav, footer and close the dealer deals are decks read from the parts manifests since deal-2 (lib/parts.mjs
+// partsDeck); the frames a recipe builds here are the starter's own (the kit parts stand on their own demo pages). The
+// old inline pools in start.mjs are gone: reading them gave no nav, no footer and one recipe of close-form alone
+const {partsDeck} = await import(new URL('../skills/taste-skill/scripts/lib/parts.mjs', import.meta.url).href);
+const framePool = part => partsDeck().filter(e => e.part === part && e.starter).map(e => e.id);
 const navs = framePool('nav'), footers = framePool('footer'), closes = [...new Set([...framePool('close'),'close-form'])];
+if (!navs.length || !footers.length || closes.length < 2) throw Error('dealt-clean: the parts deck holds no starter nav, footer or close');
 const heroes = json(path.join(assets,'layout/heroes.json')).heroes.map(h=>h.id);
 const moments = json(path.join(assets,'moments/index.json')).moments.filter(m=>m.weight>0);
 const jobs = [
@@ -157,7 +162,7 @@ for (const j of selected) {
   const file=path.join(out,j.name+'.json');
   if (args.includes('--resume') && fs.existsSync(file)) {
     const row=json(file).rows[0];
-    if (!row.error && !row.notCheckedAt?.length) { if (Object.keys(row.fails).length) result=1; continue; }
+    if (!row.error && !row.notCheckedAt?.length) { if (Object.keys(row.fails).length && !result) result=1; continue; }
   }
   let rows=cached.has(j.page)?[cached.get(j.page)]:null;
   if (!rows) {
@@ -165,8 +170,13 @@ for (const j of selected) {
     fs.rmSync(temp,{force:true});
     const select=j.page?['--demos','--only',j.page]:['--page',recipe(j)];
     const r=spawnSync(process.execPath,[path.join(dir,'kit-clean.mjs'),...select,...(j.kind?['--type',j.kind]:[]),'--profile',profile,'--out',path.join(out,'evidence'),'--save',temp],{stdio:'inherit',env:{...process.env,TASTE_SKILL_CHROME_PROFILE:profile},windowsHide:true});
-    if (r.error || !fs.existsSync(temp)) throw Error(String(r.error||'no kit-clean result for '+j.name));
-    rows=json(temp);
+    // a kit-clean that was stopped (its checker or Chrome ended from outside, exit 143) or wrote no table leaves this
+    // fixture not checked: listed and counted (exit 2), and the run goes on to the next one. It threw here, so the
+    // run ended in a stack trace after the last table kit-clean printed, and every later fixture went unmeasured.
+    let saved=null;
+    try { if (!r.error && fs.existsSync(temp)) saved=json(temp); } catch {}
+    rows=Array.isArray(saved) && saved.length ? saved : [{page:j.page||j.name,fails:{},held:{},notCheckedAt:[],
+      error:r.error ? 'kit-clean did not run: '+r.error.message : 'kit-clean gave no table (exit '+(r.status ?? r.signal)+')'}];
   }
   fs.writeFileSync(file,JSON.stringify({parts:j.parts,page:j.page||j.name,kind:j.kind,rows},null,2));
   const row=rows[0];
@@ -174,4 +184,6 @@ for (const j of selected) {
   if (row.error || row.notCheckedAt?.length) result=2;
   else if (Object.keys(row.fails).length && !result) result=1;
 }
+const told=selected.map(j=>{ try { return json(path.join(out,j.name+'.json')).rows[0]; } catch { return null; } });
+console.log(`\ndealt-clean: ${selected.length} fixtures: ${told.filter(r=>r && !r.error && !r.notCheckedAt?.length && !Object.keys(r.fails).length).length} clean, ${told.filter(r=>r && !r.error && !r.notCheckedAt?.length && Object.keys(r.fails).length).length} with a FAIL, ${told.filter(r=>!r || r.error || r.notCheckedAt?.length).length} not checked`);
 process.exitCode=result;
