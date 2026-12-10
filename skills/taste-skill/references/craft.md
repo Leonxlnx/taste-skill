@@ -1,6 +1,6 @@
 # Craft: from a good idea to a finished picture
 
-An idea is not a picture yet: a pocket microscope as eleven flat shapes or a phone with three rows has the idea and is not finished. This file holds the moves that finish a visual, each with a number to check. The same names appear under the pairs in `assets/craft/index.html`, where every idea is shown twice, as first built and finished. Read the pair of your kind before you draw.
+An idea is not a picture yet: a pocket microscope as eleven flat shapes or a phone with three rows has the idea and is not finished. This file holds the moves that finish a visual, each with a number to check; `assets/craft/index.html` shows every idea twice under the same names, as first built and finished. Read the pair of your kind before you draw.
 
 Your idea stays yours. These moves say how to execute it.
 
@@ -114,34 +114,14 @@ Pairs: `assets/craft/pairs/photo-hero.html`, `photo-set.html`, `photo-menu.html`
 - **The picture proves a fact.** Put each photograph beside the statement it shows: the road beside the directions, the drink on its row of the menu, the vegetables beside the box's list. Write one or two of the facts onto the thing itself with a ring and a hairline. If the picture could be swapped for another with no change of text, it proves nothing.
 - **One series.** People are shown in one frame, one scale (the head, or the working hand, the same width and on one line in each), one ground tone and one grade, with the name on a shared baseline. Circles cropped at the centre of unrelated pictures are not a team. A library face never stands for the client's people; hands at work can, until the portraits arrive.
 
-## A finish checklist
-
-Ask these of every visual in a 2x close-up.
-
-1. Filled black, is it recognisable?
-2. Where is the light, and does every part agree?
-3. Does each main form have three tones?
-4. Is there a contact shadow where it touches the ground?
-5. Do gradients follow the form?
-6. Can you name the material of each part?
-7. Is there detail at three scales, and are there calm areas?
-8. How many line weights, and what is each for?
-9. Does the subject fill most of its frame, or leave it?
-10. Does something overlap something?
-11. Is exactly one thing the focal point, and one colour the focal colour?
-12. Does a screen have navigation, five to eight rows, one selected state, and the few words of `mockups.md`?
-13. Are rows apart by space, every border 1 px at 8 to 16% ink, and all radii nested?
-14. Is every label on the thing it names?
-15. Is the largest size six times the smallest?
-
 ## How to look at your own work
 
 1. Render at device pixel ratio 2 and crop each visual to itself (`scripts/inspect.mjs index.html --round`). Judge the crop, not the page.
    Then judge what lies between the crops: `strip-1440.jpg` is the whole page scrolled by the wheel, a numbered frame
-   every half screen, where the sections hand over and the hero leaves (r23: the critics' breaks were all there, in
-   frames the moments never film). Fix every frame that shows two beats of a held stage at once, a stub of a picture or
+   every half screen, where the sections hand over and the hero leaves (r23: every break the critics found was there,
+   in frames the moments never film). Fix every frame that shows two beats of a held stage at once, a stub of a picture or
    window from the section before (under a quarter of it left, with nothing to read), a picture over another picture, a
    strip of thumbnails or chips appearing from nowhere, or a headline cut by the screen's edge at rest, and write each
    fix under **Changed** in `polish.md` with its frame number (`strip 7: ...`).
-2. Answer the finish questions for its kind (`references/craft-checklist.json`) and set the crop beside the finished half of its pair at the same size.
+2. Answer the finish questions for its kind (`references/craft-checklist.json`; `inspect.md` lists them, each a move above) and set the crop beside the finished half of its pair at the same size.
 3. Write down what reads cheaper, in measurable terms (tones, shadows, size in frame, rows, weights), fix those only and look again. After five rounds, draw less: a smaller idea executed fully beats a large one left crude.
