@@ -65,7 +65,11 @@
 .ar-on .ar-pinned .ar-stage > [data-ar-state] { position: absolute; top: calc(var(--ar-top) + 5vh); bottom: 7vh; aspect-ratio: auto; opacity: 0; transition: opacity 500ms var(--ar-ease); }
 .ar-on .ar-pinned .ar-stage > [data-ar-state].is-on { opacity: 1; }
 .ar-on .ar-pinned__steps { position: relative; z-index: 1; margin-top: calc(-1 * var(--ar-vh)); gap: 0; pointer-events: none; }
-.ar-on .ar-pinned .ar-step { min-height: var(--ar-vh); align-content: center; justify-items: start; }
+.ar-on .ar-pinned .ar-step { min-height: var(--ar-vh); align-content: start; justify-items: start; }
+/* the caption holds a third of the way down the screen while its step passes, and the next one rises to the same place
+   as it leaves: no resting step between two beats without a beat's words (clean-8b item 2, wordless-screen; the kit's
+   template left 2.5 screens of its hold empty) */
+.ar-on .ar-pinned .ar-step__card { position: sticky; top: calc(var(--ar-top) + (var(--ar-vh) - var(--ar-top)) * .3); }
 .ar-on .ar-pinned .ar-step:last-child { min-height: calc(var(--ar-vh) * 1.1); }
 .ar-on .ar-pinned .ar-step__card { pointer-events: auto; color: var(--ink); max-width: 400px; display: grid; gap: var(--s-3); }
 /* the captions pass beside the picture on the page's ground, type only (no panel, no scrim); a stage that holds a view
@@ -271,7 +275,7 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 /* =====================================================================================================
    9  day-journey: the page is a day (or a season, a route in time); a bar keeps the hour and the ground moves with it
    ===================================================================================================== */
-.ar-day { --ar-day-a: color-mix(in oklab, var(--p-bg) 90%, var(--p-accent)); --ar-day-b: var(--p-bg); --ar-day-c: var(--p-surface); padding-block: var(--s-9); }
+.ar-day { --ar-day-a: color-mix(in oklab, var(--p-bg) 90%, var(--p-accent)); --ar-day-b: var(--p-bg); --ar-day-c: var(--p-surface); --ar-day-floor: .022; padding-block: var(--s-9); }
 .ar-day__bar { display: none; }
 .ar-day .ar-stage, .ar-day > .ar-hour { width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
 .ar-hour { display: grid; gap: var(--s-5); padding-block: var(--s-7); }
@@ -285,7 +289,13 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
    hour's picture stands in the grid under the bar (columns 6 to 12, never out to the edge), the caption passes on the
    other side */
 .ar-on .ar-day { --a: clamp(0, var(--ar-p) * 2, 1); --b: clamp(0, var(--ar-p) * 2 - 1, 1);
-  --ar-day-now: color-mix(in oklab, color-mix(in oklab, var(--ar-day-a), var(--ar-day-b) calc(var(--a) * 100%)), var(--ar-day-c) calc(var(--b) * 100%));
+  --ar-day-mix: color-mix(in oklab, color-mix(in oklab, var(--ar-day-a), var(--ar-day-b) calc(var(--a) * 100%)), var(--ar-day-c) calc(var(--b) * 100%));
+  /* the hue holds (clean-8b item 3; r24 Osteria f7: cream to dark brown through a dead grey). Mixed in OKLab, two warm
+     grounds of little colour (a cream at chroma .006, a brown at .014) pass a grey (.006 at L* 60); so where the mix is a
+     mid-tone (OKLab L .35 to .84) of a warm hue (20 to 110 degrees) it keeps --ar-day-floor of chroma at least and its hue
+     at 60 to 95 degrees: a taupe, a sand, never a grey and never a rose. A grey page stays grey (its hue is read through
+     the OKLab trick of clean-7 item 1 and its weight is its own chroma); the two ends stay as they are */
+  --ar-day-now: oklch(from oklab(from var(--ar-day-mix) l calc(a * 100) calc(b * 100)) l max(calc(c / 100), calc(var(--ar-day-floor) * clamp(0, (c - .3) / .4, 1) * clamp(0, (h - 10) / 10, 1) * clamp(0, (120 - h) / 10, 1) * clamp(0, (.92 - l) / .08, 1) * clamp(0, (l - .25) / .1, 1))) calc(h + (clamp(60, h, 95) - h) * clamp(0, (c - .3) / .4, 1) * clamp(0, (h - 10) / 10, 1) * clamp(0, (120 - h) / 10, 1) * clamp(0, (.92 - l) / .08, 1) * clamp(0, (l - .25) / .1, 1)));
   background: var(--ar-day-now); padding-block: 0; position: relative; display: block; }
 .ar-on .ar-day .ar-stage { position: sticky; top: 0; height: var(--ar-vh); width: 100%; min-width: 0; justify-self: stretch; align-self: stretch; display: block; overflow: clip; background: var(--ar-day-now); }
 .ar-on .ar-day .ar-stage > [data-ar-state] { position: absolute; top: calc(var(--ar-top) + 44px + 4vh); bottom: 6vh; aspect-ratio: auto; opacity: 0; scale: 1.04; transition: opacity 600ms var(--ar-ease), scale 900ms var(--ar-ease); }
@@ -293,7 +303,14 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 .ar-on .ar-day__bar { display: block; position: absolute; left: 0; right: 0; top: var(--ar-top); z-index: 4; height: 44px; background: var(--ar-day-now); }
 .ar-on .ar-day__bar > div { position: relative; width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; height: 44px; display: flex; justify-content: space-between; align-items: center; font-size: var(--t-body); font-variant-numeric: tabular-nums; color: var(--muted); }
 .ar-on .ar-day__hand { position: absolute; left: calc(var(--ar-p) * 100%); top: 50%; translate: -50% -50%; background: var(--ink); color: var(--bg); padding: 4px 10px; border-radius: 99px; font-weight: 600; white-space: nowrap; }
-.ar-on .ar-day .ar-hour { position: relative; z-index: 1; min-height: var(--ar-vh); padding-block: 0; align-content: center; justify-items: start; pointer-events: none; background: none; }
+/* the hand clears the hour labels: a label it passes over steps back while it is there (architecture.js sets
+   data-ar-under), so the pill never sits on a tick's own time (clean-8b item 3; r24 Osteria 18:00 and 21:00) */
+.ar-on .ar-day__bar span:not(.ar-day__hand) { transition: opacity 150ms var(--ar-ease); }
+.ar-on .ar-day__bar span[data-ar-under]:not(.ar-day__hand) { opacity: 0; }
+.ar-on .ar-day .ar-hour { position: relative; z-index: 1; min-height: var(--ar-vh); padding-block: 0; align-content: start; justify-items: start; pointer-events: none; background: none; }
+/* the hour's caption holds a third of the way down under the bar while its hour passes, the next one rising to the same
+   place as it leaves (clean-8b item 2: never a resting step without an hour's words) */
+.ar-on .ar-day .ar-hour__text { position: sticky; top: calc(var(--ar-top) + 44px + (var(--ar-vh) - var(--ar-top) - 44px) * .3); }
 .ar-on .ar-day .ar-stage + .ar-hour { margin-top: calc(-1 * var(--ar-vh)); }
 .ar-on .ar-day .ar-hour:last-child { min-height: calc(var(--ar-vh) * 1.1); }
 .ar-on .ar-day .ar-hour__text { pointer-events: auto; max-width: min(36%, 420px); transition: opacity 300ms var(--ar-ease); }

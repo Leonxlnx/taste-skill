@@ -182,6 +182,13 @@
         const from = parseFloat(t.el.getAttribute('data-ar-from') || '0'), to = parseFloat(t.el.getAttribute('data-ar-to') || '24');
         const h = from + (to - from) * p, mm = Math.floor((h % 1) * 6) * 10, txt = Math.floor(h) + ':' + String(mm).padStart(2, '0');
         if (clock.textContent !== txt) clock.textContent = txt;
+        // the hand clears the hour labels: a label under it (8px of air) steps back (clean-8b item 3)
+        const hr = clock.getBoundingClientRect();
+        for (const s of clock.parentElement.children) {
+          if (s === clock) continue;
+          const q = s.getBoundingClientRect(), under = q.right > hr.left - 8 && q.left < hr.right + 8;
+          if (under !== s.hasAttribute('data-ar-under')) s.toggleAttribute('data-ar-under', under);
+        }
       }
     }
   }

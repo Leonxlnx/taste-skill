@@ -14,6 +14,10 @@
 //           and the kit's openings as they ship (the landing heading by half the move); a held stage whose words leave
 //           before the next beat's arrive FAILs (r24 Feld f3), the kit's chapter-half and backdrop-statements pass;
 //           the opening's heading is in by half the move and its other words wait for the landing
+//   item 3  the fade through grey: the kit's day-journey ground path between two warm grounds (r24 Osteria's cream, its
+//           surface and its dark brown; a sand and an espresso; a cream and a terracotta brown) keeps chroma .02 or
+//           more and a hue of 55 to 100 degrees at every mid-tone, its ends as set; a grey page stays grey; ground-grey
+//           FAILs the old OKLab path (r24 f7's grey) and passes the kit's; the clock's hand clears the hour labels
 //   TASTE_SKILL_TMP=<dir> node tests/clean8-b.mjs [--only 1,2,3,4]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -246,6 +250,65 @@ ${['Rooms from 120 a night', 'Eggs at 7:30, the sauna at 16:00', 'Open when the 
       held[id] = T.shown.length + ' of ' + T.steps;
     }
     ok(`held stages: words that leave before the next beat's arrive FAIL (${gf[0].msg.slice(0, 90)}); the kit's ${Object.entries(held).map(([k, v]) => k + ' ' + v).join(', ')} resting steps with a beat's words`);
+  }
+  // ---------------------------------------------------------------- item 3: the fade through grey
+  if (want(3)) {
+    const study = await import(pathToFileURL(path.join(skill, 'scripts', 'study-checks.mjs')).href);
+    const { open } = await browser();
+    const PATHS = [['r24 Osteria', '#f4f2ee', '#e0deda', '#261e1b'], ['sand to espresso', '#f3ece0', '#e6dccb', '#2a1f17'], ['cream to terracotta brown', '#faf5ee', '#efe4d4', '#3a2418'], ['grey', '#f2f2f2', '#cccccc', '#141414']];
+    const N = 21;
+    // (each swatch is an .ar-day of its own at its own --ar-p: the path's custom properties are computed where they are set)
+    const rows = PATHS.map(([n, a, b, c]) => `<p class="row" data-n="${n}">${Array.from({ length: N }, (_, i) => `<span class="ar-day" style="--ar-p:${(i / (N - 1)).toFixed(3)};--ar-day-a:${a};--ar-day-b:${b};--ar-day-c:${c}"></span>`).join('')}</p>`).join('');
+    const sw = `<!doctype html><html lang="en" class="ar-on"><head><meta charset="utf-8"><title>day path</title><link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/architecture/architecture.css"><style>.row{display:flex;margin:0} .row>.ar-day{display:block!important;width:40px;height:40px;padding:0!important}</style></head><body>${rows}</body></html>`;
+    const t = await open('day-path.html', sw);
+    let P;
+    try {
+      // each swatch's ground as sRGB (a 1px canvas reads any colour the browser computes)
+      P = await t.ev(`[...document.querySelectorAll('.row')].map((r) => ({ n: r.dataset.n, g: [...r.children].map((e) => { const cv = document.createElement('canvas'); cv.width = cv.height = 1; const x = cv.getContext('2d'); x.fillStyle = getComputedStyle(e).backgroundColor; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data].slice(0, 3); }) }))`);
+    } finally { await t.close(); }
+    const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const out = [];
+    for (const [k, [n, a, , c]] of PATHS.entries()) {
+      const g = P[k].g.map((rgb) => ({ rgb, ...study.oklchOf(rgb) }));
+      const near = (x, y) => x.every((v, i) => Math.abs(v - y[i]) <= 2);
+      assert(near(g[0].rgb, hex(a)) && near(g.at(-1).rgb, hex(c)), `${n}: the path keeps its ends (${g[0].rgb} ${g.at(-1).rgb})`);
+      const mid = g.filter((q) => q.l >= 0.35 && q.l <= 0.82);
+      if (n === 'grey') { assert(g.every((q) => q.c < 0.004), 'a grey path stays grey: ' + g.map((q) => q.c.toFixed(4)).join(' ')); continue; }
+      assert(mid.length >= 4, n + ': the path has mid-tones');
+      const low = mid.filter((q) => q.c < 0.02 || q.h < 55 || q.h > 100);
+      assert.equal(low.length, 0, `${n}: a mid-tone under the chroma floor or off the warm hue: ${low.map((q) => `L ${q.l.toFixed(2)} C ${q.c.toFixed(3)} h ${q.h.toFixed(0)}`).join('; ')}`);
+      out.push(`${n} C ${Math.min(...mid.map((q) => q.c)).toFixed(3)} to ${Math.max(...mid.map((q) => q.c)).toFixed(3)} at L .35 to .82`);
+    }
+    ok('the day-journey path holds the hue between two warm grounds: ' + out.join('; ') + '; a grey path stays grey');
+
+    // ground-grey and the clock's hand on a held evening (r24 Osteria's palette and hours): the kit's path passes, the
+    // old OKLab mix FAILs; the hand never sits on a label it leaves visible
+    const pal = '--p-bg:#f4f2ee;--p-surface:#e0deda;--p-ink:#261e1b;--p-muted:#454545;--p-accent:#456f3a;--p-accent-ink:#fff;--p-action:#261e1b;--p-action-ink:#fff;--p-inv-bg:#261e1b;--p-inv-surface:#3d3532;--p-inv-ink:#f4f2ee;--p-inv-muted:#c8c8c8;--p-inv-action:#f4f2ee;--p-inv-action-ink:#261e1b';
+    const pics = ['m61755721', 'm61732695', 'm61911937', 'm62125591'], hours = [['18:00', 'A short menu, new every week'], ['19:00', 'About 120 natural wines'], ['20:00', 'The whole room seats forty'], ['21:00', 'Bring fourteen and shut the door']];
+    const evening = (extra) => `<!doctype html><html lang="en" data-architecture="day-journey"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Osteria Lume: an evening</title><link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/layout/layout.css"><link rel="stylesheet" href="assets/architecture/architecture.css"><style>:root{${pal};--font-display:system-ui;--font-text:system-ui} .ar-day{--ar-day-a:var(--p-bg);--ar-day-b:var(--p-surface);--ar-day-c:var(--p-inv-bg)} ${extra}</style></head><body>
+<header class="nav"><div class="wrap nav__bar"><a class="nav__logo" href="#top">Osteria Lume</a></div></header><main id="top"><section class="hero" style="min-height:100vh;padding:160px 64px"><h1>Come hungry at six</h1><p>Pasta kitchen and wine bar in Leipzig.</p></section>
+<div class="ar-day" id="evening" data-ar-track data-ar-steps data-ar-from="18" data-ar-to="21"><div class="ar-stage ar-day__stage">${pics.map((p, i) => `<figure class="ar-plate" data-ar-state="${i}"><img src="assets/photos/img/${p}-1200.webp" alt=""></figure>`).join('')}<div class="ar-day__bar" aria-hidden="true"><div>${hours.map(([h]) => `<span>${h}</span>`).join('')}<span class="ar-day__hand" data-ar-clock></span></div></div></div>${hours.map(([h, w], i) => `<section class="ar-hour ar-step" id="h${i}" data-ar-step="${i}"><div class="ar-hour__text"><h2><span class="ar-hour__time">${h}</span> ${w}</h2><p>One or two sentences with a fact.</p></div></section>`).join('')}</div>
+<section style="min-height:100vh;padding:120px 64px;background:#261e1b;color:#f4f2ee"><h2>Pick an evening</h2></section></main><script type="module" src="assets/system.js"></script><script defer src="assets/architecture/architecture.js"></script></body></html>`;
+    const walk = async (file, html) => { const w = await open(file, html); try { const X = await w.ev('(' + study.stageBeatsWalk.toString() + ')()'); return { X, F: study.stageBeatFindings(X) }; } finally { await w.close(); } };
+    const K = await walk('evening.html', evening(''));
+    assert(!K.F.some((f) => f.sev === 'FAIL'), 'the kit\'s held evening passes stage-beats, wordless-screen and ground-grey: ' + K.F.map((f) => f.check + ': ' + f.msg).join(' | '));
+    const O = await walk('evening-old.html', evening('.ar-on .ar-day{--ar-day-now:var(--ar-day-mix)}'));
+    const gg = O.F.filter((f) => f.check === 'ground-grey');
+    assert(gg.length === 1 && gg[0].sev === 'FAIL' && /neutral grey between warm grounds/.test(gg[0].msg), 'the old OKLab path FAILs ground-grey: ' + O.F.map((f) => f.check + ': ' + f.msg).join(' | '));
+    // the hand: at every quarter screen of the hold no label it covers (8px of air) is visible
+    const h = await open('evening-hand.html', evening(''));
+    let hits;
+    try {
+      hits = await h.ev(`(async () => { const tr = document.querySelector('#evening'), y0 = tr.getBoundingClientRect().top + scrollY, y1 = y0 + tr.offsetHeight - innerHeight, out = [];
+        for (let y = y0; y <= y1; y += innerHeight / 4) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 450));
+          const hand = document.querySelector('[data-ar-clock]').getBoundingClientRect(), at = +(scrollY / innerHeight).toFixed(2);
+          for (const s of document.querySelectorAll('.ar-day__bar span:not(.ar-day__hand)')) { const q = s.getBoundingClientRect(), op = +getComputedStyle(s).opacity; if (op > 0.3 && q.right > hand.left - 2 && q.left < hand.right + 2) out.push(at + ' ' + s.textContent); }
+          out.push(at + ':ok'); }
+        return out; })()`);
+    } finally { await h.close(); }
+    const clash = hits.filter((x) => !/:ok$/.test(x));
+    assert(clash.length === 0 && hits.length >= 8, 'the hand clears the hour labels: ' + JSON.stringify(hits));
+    ok(`the held evening: the kit's path passes ground-grey (${K.X.tracks[0].grounds.length} resting steps), the old OKLab mix FAILs it (${gg[0].msg.slice(0, 90)}); the hand clears the labels at ${hits.length} resting steps`);
   }
 } catch (e) { failed = e; }
 finally {

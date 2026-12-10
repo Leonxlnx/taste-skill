@@ -103,7 +103,15 @@ section (`<div data-ar-track>`: `snap-chapters`, `day-journey`) is a transparent
 nor the wrapper needs `data-scene`; no other wrapper element goes around the sections of the page.
 `day-journey` is one held stage: the track is pinned a
 screen an hour for three or four hours, the hour's picture (`data-ar-state`) and the ground change while
-it is held, and the bar keeps the time.
+it is held, and the bar keeps the time. The stage carries the day's ground: `--ar-day-a`, `-b` and
+`-c` on `.ar-day` (the morning, midday and evening grounds of the palette); an hour takes no
+`data-ground` of its own over it. The kit holds the hue on the way (clean-8b; r24 Osteria f7: cream to
+a dark brown through a dead grey, `#c9c5c1`, the ground mixed with a fifth of the ink): where the
+mix is a warm mid-tone it keeps `--ar-day-floor` (.022) of chroma and a hue of 60 to 95 degrees, a
+taupe or a sand, never a grey; a grey page stays grey. Never set a grey (the ground mixed with the
+ink) as one of the three. The hand of the bar clears the hour labels: a label it passes over steps
+back. The gate's `ground-grey` FAILs a hold that starts on a warm ground and stands on a neutral grey
+mid-tone.
 
 Copy the part that is the architecture: the section with `data-own` and `data-ar-track`, and the
 runtime. Everything marked `data-ar-filler` (the stand-in hero, the sections after the

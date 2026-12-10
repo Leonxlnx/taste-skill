@@ -777,7 +777,7 @@ export async function stageBeatsWalk() {
     const r0 = t.getBoundingClientRect(), y0 = Math.max(0, Math.round(r0.top + scrollY)), y1 = Math.round(r0.bottom + scrollY - H);
     if (y1 - y0 < H * 0.5) continue;   // shorter than a screen and a half: nothing is held
     // (the half panel and the backdrop hold a picture to the screen's edge by design: their edge is not read)
-    const T = { sel: sel(t), kind: steps ? 'steps' : t.getAttribute('data-ar-track') || t.getAttribute('data-own') || '', beats: beats.length, steps: 0, two: [], sizes: beats.map((b) => largest(b)), boxes: [], edge: 0, held: 0, flush: t.matches('.ar-half, .ar-backdrop'), shown: [], empty: [] };
+    const T = { sel: sel(t), kind: steps ? 'steps' : t.getAttribute('data-ar-track') || t.getAttribute('data-own') || '', beats: beats.length, steps: 0, two: [], sizes: beats.map((b) => largest(b)), boxes: [], edge: 0, held: 0, flush: t.matches('.ar-half, .ar-backdrop'), shown: [], empty: [], grounds: [] };
     for (let y = y0, k = 0; y <= y1 + 2 && k < 48; y += Math.round(H / 4), k++) {
       scrollTo(0, Math.min(y, y1)); await settle();
       const at = Math.round((scrollY / H) * 100) / 100, top = navBottom();
@@ -786,6 +786,10 @@ export async function stageBeatsWalk() {
       if (seen.length >= 2) T.two.push({ at, beats: seen.map((x) => ({ n: x.i, op: x.w.op, text: x.w.text })) });
       // (clean-8b item 2) the resting steps that show a beat's words, and the ones that show none
       if (seen.length) T.shown.push(k); else T.empty.push({ k, at });
+      // (clean-8b item 3) the ground the stage stands on at this step, as sRGB: its own fill or the first under it
+      { const st = t.querySelector('.ar-stage, [data-stage]') || t; let g = '';
+        for (let a = st; a; a = a.parentElement) { const c = getComputedStyle(a).backgroundColor; if (c && !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(c) && !/\/ 0\)$/.test(c)) { g = c; break; } }
+        if (g) { const cv = document.createElement('canvas'); cv.width = cv.height = 1; const x = cv.getContext('2d'); x.fillStyle = '#000'; x.fillStyle = g; x.fillRect(0, 0, 1, 1); const d = x.getImageData(0, 0, 1, 1).data; T.grounds.push({ at, rgb: [d[0], d[1], d[2]] }); } }
       if (!sideways) {
         const p = heldPicture(t);
         if (p) { T.held++; T.boxes.push({ at, ...p }); if (p.x <= 1 || p.r >= W - 1) T.edge++; }
@@ -797,6 +801,18 @@ export async function stageBeatsWalk() {
   return { vw: W, vh: H, tracks: out };
 }
 
+// sRGB 0..255 as OKLCh { l, c, h } (h in degrees); a warm ground: a hue of 20 to 110 degrees with some colour (a cream,
+// a sand, a brown); a grey: chroma under GREY_C (clean-8b item 3)
+export function oklchOf([r, g, b]) {
+  const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+  const R = lin(r), G = lin(g), B = lin(b);
+  const l = Math.cbrt(0.4122214708 * R + 0.5363325363 * G + 0.0514459929 * B), m = Math.cbrt(0.2119034982 * R + 0.6806995451 * G + 0.1073969566 * B), s = Math.cbrt(0.0883024619 * R + 0.2817188376 * G + 0.6299787005 * B);
+  const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, Bb = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+  const h = (Math.atan2(Bb, A) * 180) / Math.PI;
+  return { l: L, c: Math.hypot(A, Bb), h: h < 0 ? h + 360 : h };
+}
+export const GREY_C = 0.012;
+export const warmGround = (q) => !!q && q.c >= 0.004 && q.h >= 20 && q.h <= 110;
 const BEAT_MIN_PX = 22;   // a beat's largest line at 1440: the kit sets it at --ar-beat (24px and up, about 32 at 1440)
 const BOX_JUMP = 0.1;     // a held picture's width between two resting steps: a camera scales 1.0 to 1.08 at most
 // the findings of stageBeatsWalk: two beats at once (FAIL), a beat whose largest line is under 22px (WARN), a held
@@ -826,6 +842,15 @@ export function stageBeatFindings(X) {
     const shown = t.shown || [], gap = (t.empty || []).filter((e) => shown.length && e.k > shown[0] && e.k < shown.at(-1));
     if (gap.length) F.push({ check: 'wordless-screen', sev: 'FAIL', id: 0, sel: t.sel, text: '', fix: fix('wordless-screen'),
       msg: `${t.sel}: no beat's words on the screen at ${gap.length} resting step${gap.length > 1 ? 's' : ''} of the held stage between two beats (at ${gap.slice(0, 4).map((e) => e.at).join(', ')} screens of scroll, walked a quarter screen a step): the next beat's words cross in as the last leave, never a half or a ground left empty (r24 Feld f3)` });
+    // ground-grey (clean-8b item 3; r24 Osteria f7: the held evening went from cream to a dark brown through a dead grey,
+    // #c9c5c1, the page ground mixed with a fifth of the ink): the hold starts on a warm ground and a resting step stands
+    // on a mid-tone grey (OKLab L .35 to .84, chroma under .012)
+    const G = (t.grounds || []).map((g) => ({ ...g, ...oklchOf(g.rgb) }));
+    if (G.length >= 2 && warmGround(G[0])) {
+      const grey = G.filter((g) => g.l >= 0.35 && g.l <= 0.84 && g.c < GREY_C);
+      if (grey.length) F.push({ check: 'ground-grey', sev: 'FAIL', id: 0, sel: t.sel, text: '', fix: fix('ground-grey'),
+        msg: `${t.sel}: the held stage's ground passes a neutral grey between warm grounds: rgb(${grey[0].rgb.join(' ')}) (OKLCH ${grey[0].l.toFixed(2)} ${grey[0].c.toFixed(3)}) at ${grey.slice(0, 4).map((g) => g.at).join(', ')} screens of scroll, after rgb(${G[0].rgb.join(' ')}); a warm path keeps its hue through a taupe or a sand (r24 Osteria f7)` });
+    }
     if (!t.flush && t.held >= 3 && t.edge === t.held) F.push({ check: 'stage-beats', sev: 'WARN', id: 0, sel: t.sel, text: '', fix: fix('stage-beats-edge'),
       msg: `${t.sel}: the held picture runs to the side of the screen at every resting step of its hold (${t.boxes[0].sel}, ${t.boxes[0].x} to ${t.boxes[0].r} of ${X.vw}px): a held picture stands in the grid, never edge to edge for the whole hold` });
   }
@@ -1019,6 +1044,7 @@ export const studyMod = {
     { id: 'stage-cut', sev: 'FAIL', what: 'words inside a held stage cut at a beat at 1440: a heading or display line by the top edge or the nav, any text at its side by a box that clips it or by the edge of the screen (read every quarter screen of the hold)' },
     { id: 'void-screen', sev: 'WARN', what: 'a scroll step at 1440 where pictures, canvases and text cover under 15% of the screen and no text reaches 4.5vw' },
     { id: 'stage-beats', sev: 'FAIL', what: 'a held stage of the architecture or of the motion kit (data-scroll="steps") walked a quarter screen a step at 1440, motion on: two beats’ words on the screen at 30% opacity or more at one resting step, or the held picture’s box changing width by more than 10% between two resting steps (FAIL); a beat whose largest line is under 22px, or a held picture at the screen’s side edge for the whole hold (WARN)' },
+    { id: 'ground-grey', sev: 'FAIL', what: 'a held stage that starts on a warm ground (a cream, a sand, a brown: a hue of 20 to 110 degrees) and stands on a neutral grey mid-tone at a resting step (OKLab L .35 to .84, chroma under .012), walked a quarter screen a step at 1440, motion on' },
     { id: 'wordless-screen', sev: 'FAIL', what: 'at 1440, motion on, walked half a screen a step from half a screen down: two steps in a row with no line of text of 16px or more on the screen (under the nav, 30% opacity or more, under no picture; a held stage’s beat counts its own words at any size)' },
     { id: 'picture-overlap', sev: 'FAIL', what: 'at 1440, motion on, walked half a screen a step: two photographs or films that overlap, or touch with no air between them from two sections, at a resting step (a collage, data-overlap, a held stage’s own pictures and an opening move aside); a fixed or sticky part of the hero still on the screen after the hero has left it' },
     { id: 'forms-twice', sev: 'WARN', what: 'more than one form or booking widget outside the nav, or a practical scene within the first three screens after the hero (not on a tool); the order pad of a shop (choice controls only: radio, select, a count, an add button; no text, email or phone field) is no form scene' },
@@ -1042,6 +1068,7 @@ export const studyMod = {
     'stage-beats-size': 'set each beat’s own line at the kit’s beat size (--ar-beat, 24px and up, about 32px at 1440: an h3 in the step) and the beat that carries the page’s peak at the statement size (.h-statement); a body line sits under it, never alone',
     'stage-beats-box': 'keep the held picture or window one size and place for the whole hold: the states cross in one frame of one size (absolute, inset 0), a camera moves inside its frame (.ar-cam: a photograph scales 1.0 to 1.08, a drawing may go closer, the frame still), never a frame that jumps from inset to the edge',
     'stage-beats-edge': 'stand the held picture in the grid (6 or 7 of the 12 columns, inside the page’s container): no data-bleed and no bleed off a side on a held stage; a picture over 55% of the screen holds 1.5 screens at most (references/architecture.md)',
+    'ground-grey': 'keep the hue on the way from day to dusk: set the hold’s grounds on the stage (day-journey: --ar-day-a, -b and -c, the morning, midday and evening grounds of the palette; the kit holds the hue between them, a taupe or a sand at the middle) and never a grey of the ground mixed with the ink; an hour takes no data-ground of its own over the stage (references/architecture.md, day-journey)',
     'wordless-screen': 'give every screen its line: an opening brings the landing section’s heading in by half its move (openings.js does); a held stage crosses the next beat’s words in as the last leave (never a half or a ground left empty between beats); a full-bleed photograph carries its own line (a statement, a caption at 16px or more); a stub of a picture with nothing beside it is cut, or its section shortened (references/motion.md, Words on every screen)',
     'picture-overlap': 'give each photograph its own place: air between two pictures of two sections (the section’s padding, never a negative margin or a picture bled into its neighbour), one picture over another only in a dealt collage (data-overlap on the piece that crosses)',
     'picture-overlap-strip': 'let the hero’s strip (thumbnails, a caption bar, chips) scroll away with the hero: no position fixed or sticky on a part of the hero; a bar that rides under the nav is the dealt .book-ride after the hero, nothing else',
