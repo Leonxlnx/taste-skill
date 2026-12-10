@@ -139,8 +139,11 @@
   - after --done (the user ended the build) every stop is allowed;
   - it allows when builds are active in two or more folders below (an orchestrator, not a builder), when the
     build has been idle for 24 hours, in a session other than the one it first held, and when it cannot record;
-  - stdin is read for 2 seconds at most; the whole run stops at 9.5 minutes. Each check runs with a watchdog that
-    kills that check (and its Chrome) if the gate itself is killed; nothing else is ever killed.
+  - stdin is read for 2 seconds at most; the whole run stops at 9.5 minutes ($TASTE_SKILL_GATE_BUDGET, in seconds, sets
+    another budget; a hook's is never over 9.5) and says the page and the step it was on. consistency.mjs gets its own
+    deadline (--deadline) a little under the time the gate gives it, so a check that hangs names its step and the
+    browser call it waited for. Each check runs with a watchdog that kills that check (and its Chrome) if the gate
+    itself is killed; nothing else is ever killed.
   Every hook call on an armed build, an allowed one too, leaves one entry in that build's gate.json history:
   {"mode": "hook", "host", "decision": "allow" or "block", "reason"} (with the round's status and FAIL count when it ran
   the checks). With no build armed nothing is written anywhere. An entry alone keeps the file's time, so the 24-hour
@@ -156,6 +159,7 @@ import { runNode, startNode, killTree as killPid } from './lib/proc.mjs';
 import { writeJson as writeJsonSafe, writeNew, moveFile, copyFile, keepTimes, ensureDir, trustRoot } from './lib/files.mjs';
 import { fileURLToPath } from 'node:url';
 import { licence } from './lib/composed.mjs';
+import { deadlineMs } from './lib/deadline.mjs';
 
 const SELF = fileURLToPath(import.meta.url);
 const here = path.dirname(SELF);
@@ -175,7 +179,9 @@ const HOOK = opt('hook', null);
 const MODES = { claude: 'block', codex: 'block', antigravity: 'continue' };
 if (HOOK !== null && !MODES[HOOK]) { console.error('gate: --hook takes claude, codex or antigravity'); process.exit(HOOK === true ? 2 : 0); }
 const QUICK = has('quick'), START = has('start');
-const T0 = Date.now(), BUDGET = 570000; // 9.5 min: under the 10 min a hook may take
+// 9.5 min: under the 10 min a hook may take; $TASTE_SKILL_GATE_BUDGET (seconds) sets another, never over 9.5 for a hook
+const T0 = Date.now(), BUDGET = (() => { const ms = deadlineMs(null, process.env.TASTE_SKILL_GATE_BUDGET, 570000); return HOOK ? Math.min(ms, 570000) : ms; })();
+const PAST = `the checks ran past ${BUDGET % 60000 ? (BUDGET / 60000).toFixed(1) : BUDGET / 60000} minutes`;
 const MAX_WAIVERS = 5, TOP = 8, IDLE = 2, EXTRA = 4, RECENT = 30, DAY = 864e5;
 const KINDS = /^(tech|software|gaming|product|place|service)$/;
 
@@ -1057,7 +1063,7 @@ const rmProfile = d => { if (d === exactProfile) return; for (let i = 0; i < 20;
 const parseJson = t => { try { return JSON.parse(t); } catch { const i = t.indexOf('{'), j = t.indexOf('['); const k = [i, j].filter(x => x >= 0).sort((a, b) => a - b)[0]; try { return k >= 0 ? JSON.parse(t.slice(k)) : null; } catch { return null; } } };
 
 // the line of a child's stderr that says what went wrong: Node's own "XError: ..." line before a quoted source line
-const errLine = t => { const l = String(t || '').split('\n').map(x => x.trim()).filter(Boolean); const e = l.find(x => /^\w*Error\b:/.test(x)) || l.find(x => /could not|did not|no such|timed out|not found/i.test(x)) || l[0]; return e ? ': ' + e.slice(0, 160) : ''; };
+const errLine = t => { const l = String(t || '').split('\n').map(x => x.trim()).filter(Boolean); const e = l.find(x => /^\w*Error\b:/.test(x)) || l.find(x => /could not|did not|no such|timed out|not found/i.test(x)) || l[0]; return e ? ': ' + e.slice(0, /timed out after/.test(e) ? 260 : 160) : ''; };
 const LAYOUT_FIX = {
   'bleed-one-side': 'bleed the visual to both edges or keep it on the .wrap lines', spill: 'keep it inside the .wrap; nothing past the right edge',
   'edge-left': 'start it on the .wrap left line', 'edge-right': 'end it on the .wrap right line', 'one-sided': 'let the row reach both .wrap edges',
@@ -1096,10 +1102,13 @@ async function browserChecks(target, proj, opts, gateDir) {
     // minutes there, never more than leaves the layout check its minute (v2.5.5: the Aster exemplar's kettle)
     let heavy = false; try { heavy = !isUrl(target) && /data-three\b|three\.module|getContext\(\s*['"]webgl/.test(fs.readFileSync(path.resolve(proj, target), 'utf8')); } catch { /* a dev server: the plain limit */ }
     const cLimit = heavy ? Math.max(420000, Math.min(480000, left() - 75000)) : 420000;
+    // the checker's own deadline ends a hung check 45 s before run() would kill it (time to start node, stop its Chrome
+    // and say so on a busy machine), with the page, the step and the browser call it waited for in its message
+    argv.push('--deadline', String(Math.max(20, Math.round((Math.max(5000, Math.min(cLimit, left() - 10000)) - 45000) / 1000))));
     const r = await step(`consistency.mjs at ${widths} and the 320 pass`, heavy ? 'about 3-8 minutes with WebGL' : 'about 1-3 minutes', () => run(path.join(here, 'consistency.mjs'), argv, proj, cLimit, exactProfile ? [] : [prof]));
     rmProfile(prof); res.seconds.consistency = Math.round((Date.now() - t) / 1000);
     const rep = parseJson(r.out) || readJson(path.join(out, 'report.json'), null);
-    if (r.timedOut) res.crashed.push('consistency.mjs timed out');
+    if (r.timedOut) res.crashed.push(`consistency.mjs timed out${errLine(r.err)}`);
     else if (!rep || !Array.isArray(rep.widths)) res.crashed.push(`consistency.mjs gave no report (exit ${r.code}${errLine(r.err)})`);
     else {
       if (r.code === 2 || (rep.notCheckedAt || []).length) res.crashed.push(`consistency.mjs could not walk ${(rep.notCheckedAt || []).join(', ') || 'every width'}`);
@@ -1399,11 +1408,14 @@ const print = HOOK ? () => {} : (...a) => console.log(...a);
 // seconds since the start, written at once: a shell that sees nothing for two minutes may move the command to the
 // background. Never in hook mode: its stdout is its JSON alone
 const progress = HOOK ? () => {} : s => { const l = `gate: [${Math.round((Date.now() - T0) / 1000)} s] ${s}\n`; try { fs.writeSync(1, l); } catch { process.stdout.write(l); } };
+// the step the run is on, for the budget's message
+let current = 'reading the page';
 async function step(what, about, fn) {
   const t = Date.now(), secs = () => Math.round((Date.now() - t) / 1000);
   progress(`${what}${about ? ` (${about})` : ''} ...`);
+  current = what;
   const beat = HOOK ? null : setInterval(() => progress(`${what}: still running (${secs()} s)`), 30000);
-  try { return await fn(); } finally { clearInterval(beat); progress(`${what}: done in ${secs()} s`); }
+  try { return await fn(); } finally { clearInterval(beat); current = `after ${what}`; progress(`${what}: done in ${secs()} s`); }
 }
 const HOW = `${GATE} --start <page.html> (a framework build: --start http://localhost:<port>/ with its dev server running, or --start dist/index.html --root dist after a build), then ${GATE}`;
 const P = findPage(projDir, marker);
@@ -1443,19 +1455,20 @@ const errorReason = (what, k) => `tasteskill gate: the checks could not run (${w
 // timeout counts its round as any other run does
 const guard = setTimeout(() => {
   for (const c of children) killTree(c);
-  state.errors = (state.errors || 0) + 1; state.note = 'the checks ran past 9.5 minutes';
+  const where = `${P && (P.file ? slash(path.relative(projDir, P.file)) : P.url) || 'the page'}, at ${current}`;
+  state.errors = (state.errors || 0) + 1; state.note = `${PAST} (${where})`;
   // stored as this page's crashed result, so a stop on the same page counts it toward "crashed twice" and is not run again
-  state.fp = FP; state.found = { fails: [], warns: [], crashed: ['the checks ran past 9.5 minutes'], seconds: {} };
+  state.fp = FP; state.found = { fails: [], warns: [], crashed: [`${PAST} (${where})`], seconds: {} };
   if (!QUICK && state.status !== 'open' && state.roundKey !== ROUND_KEY) {
     if (!early) state.round = (state.round || 0) + 1;
     Object.assign(state, { roundKey: ROUND_KEY, roundFree: early, idle: 0, idleFree: false, blockKey: null });
   }
   if (!QUICK) state.status = 'error';
-  if (HOOK && state.errorTold !== FP) { state.errorTold = FP; block(errorReason('the checks ran past 9.5 minutes', early ? 0 : state.round)); }
+  if (HOOK && state.errorTold !== FP) { state.errorTold = FP; block(errorReason(`${PAST} on ${where}`, early ? 0 : state.round)); }
   try { save(); } catch { /* best effort */ }
   if (HOOK) allow('checks timed out; stop allowed');
-  console.log(`gate: the checks ran past 9.5 minutes (round ${state.round || 0} of ${MAX}): make the page lighter where it hangs (a heavy script, a huge image, a loop that never ends), then run it again`);
-  console.log('GATE: ERROR (the checks ran past 9.5 minutes)'); process.exit(2);
+  console.log(`gate: ${PAST} on ${where} (round ${state.round || 0} of ${MAX}); its checks and their Chromes were stopped: make the page lighter where it hangs (a heavy script, a huge image, a loop that never ends), then run it again`);
+  console.log(`GATE: ERROR (${PAST})`); process.exit(2);
 }, BUDGET);
 
 // one check that throws never ends the run (2.5.3: a bracket in copy.md's Products line broke photo-product's regular
@@ -1480,7 +1493,7 @@ else if (state.fp === FP && state.found && Array.isArray(state.found.crashed) &&
   if (HOOK && state.errorTold === FP && !(state.found.fails || []).length) allow('the checks crashed on this unchanged page and the agent was told; stop allowed');
   found = state.found; reused = true;
 } else {
-  progress(`checking ${relPage}${kind ? ` (${kind})` : ''}: about 2-4 minutes on a CPU Chrome, 9.5 at most; keep this command in the foreground until its GATE: line`);
+  progress(`checking ${relPage}${kind ? ` (${kind})` : ''}: about 2-4 minutes on a CPU Chrome, ${PAST.replace('the checks ran past ', '')} at most; keep this command in the foreground until its GATE: line`);
   try {
     const rendered = path.join(gateDir, 'consistency', 'rendered.html'), none = { fails: [], warns: [], crashed: [] };
     const stat = [...await safely('static', () => staticChecks(P.file, html, projDir, files), [], true), ...await safely('photo-credit', () => creditChecks(P.file, html), [])];

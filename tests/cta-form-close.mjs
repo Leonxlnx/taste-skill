@@ -14,7 +14,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { runCheckSync } from './run-check.mjs';
 import { fileURLToPath } from 'node:url';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { serveFolder } from '../skills/taste-skill/scripts/lib/serve.mjs';
@@ -78,8 +78,8 @@ let failed = null;
 if (!failed) {
   try {
     const run = (file) => {
-      const r = spawnSync(process.execPath, [path.join(SKILL, 'scripts', 'consistency.mjs'), path.join(TMP, file), '--widths', '1440', '--profile', path.join(TMP, 'prof-' + file), '--port', '5531', '--quick', '--no-sweep', '--no-slow', '--no-reduced', '--no-hidden', '--no-gl-fallback', '--no-rhythm', '--no-address', '--no-visuals', '--no-motion-hooks', '--json'],
-        { encoding: 'utf8', timeout: 280000, env: { ...process.env, TASTE_SKILL_TMP: TMP } });
+      const r = runCheckSync([path.join(SKILL, 'scripts', 'consistency.mjs'), path.join(TMP, file), '--widths', '1440', '--profile', path.join(TMP, 'prof-' + file), '--port', '5531', '--quick', '--no-sweep', '--no-slow', '--no-reduced', '--no-hidden', '--no-gl-fallback', '--no-rhythm', '--no-address', '--no-visuals', '--no-motion-hooks', '--json'],
+        undefined, 280000, { env: { ...process.env, TASTE_SKILL_TMP: TMP } });
       let j; try { j = JSON.parse(r.stdout); } catch { throw new Error(`consistency.mjs ${file}: no JSON (exit ${r.status}) ${String(r.stderr).slice(-600)}`); }
       return (j.widths || []).flatMap((w) => w.findings || []).filter((f) => f.check === 'cta');
     };

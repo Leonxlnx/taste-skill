@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { runCheckSync } from './run-check.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../skills/taste-skill');
@@ -106,7 +107,7 @@ const builds = {
 const measure = name => {
   const file = path.join(temp, name + '.html');
   fs.writeFileSync(file, builds[name]);
-  const r = spawnSync(process.execPath, [path.join(root, 'assets/layout/check.mjs'), '--url', file, '--sizes', '1440x900', '--json', '--no-stress', '--no-finish', '--profile', profile], { encoding: 'utf8', windowsHide: true, timeout: 180000, maxBuffer: 1 << 26 });
+  const r = runCheckSync([path.join(root, 'assets/layout/check.mjs'), '--url', file, '--sizes', '1440x900', '--json', '--no-stress', '--no-finish', '--profile', profile], undefined, 180000);
   const report = JSON.parse(r.stdout || 'null');
   assert.ok(Array.isArray(report) && report[0]?.hero?.sig, name + ': check.mjs gave no hero signature (' + (r.stderr || '').split('\n')[0] + ')');
   return report[0].hero.sig;

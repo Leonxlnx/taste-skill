@@ -794,7 +794,7 @@ async function cmdShoot(a) {
           await S('Page.navigate', { url });
           await Promise.race([waitLoad, sleep(15000)]);
           await ev(`new Promise(r => { const t = performance.now(); (function w() { if (document.documentElement.dataset.momentsReady != null || performance.now() - t > 6000) r(); else setTimeout(w, 30); })(); })`);
-          await ev('document.fonts ? document.fonts.ready.then(() => 1) : 1');
+          await ev('document.fonts ? Promise.race([document.fonts.ready.then(() => 1), new Promise((r) => setTimeout(r, 5000, 0))]) : 1');
           // the state: a scroll position relative to the moment's box, then a pointer path, then a wait
           await ev(`(async () => {
             const st = ${JSON.stringify(spec)};

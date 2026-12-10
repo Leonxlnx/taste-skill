@@ -12,7 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { runCheck } from './run-check.mjs';
+import { runCheck, runCheckSync } from './run-check.mjs';
 // the machine's recent deals (assets/layout/recent.mjs, on by default) stay out of this test's draws unless it names a file
 process.env.TASTE_SKILL_RECENT ||= 'off';
 
@@ -801,7 +801,7 @@ if (browser && want('photo-weight')) {
     const file = path.join(site, name + '.html');
     fs.writeFileSync(file, html);
     const out = path.join(site, name + '.json');
-    const r = node([path.join(SKILL, 'scripts/perf.mjs'), file, '--w', '1440', '--runs', '1', '--port', '5760', '--json', out], site);
+    const r = runCheckSync([path.join(SKILL, 'scripts/perf.mjs'), file, '--w', '1440', '--runs', '1', '--port', '5760', '--json', out], site, 120000);
     assert.ok([0, 1].includes(r.status), name + ': ' + r.stderr);
     const res = JSON.parse(fs.readFileSync(out, 'utf8')).results;
     return (Array.isArray(res) ? res : Object.values(res)).flatMap((x) => x.rows || x).find((x) => /^oversized images/.test(x.name));

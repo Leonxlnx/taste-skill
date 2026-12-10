@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { runCheckSync } from './run-check.mjs';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -28,7 +28,7 @@ const file = path.join(TMP, 'index.html');
 fs.writeFileSync(file, page);
 let failed = null;
 try {
-  const r = spawnSync(process.execPath, [path.join(skill, 'scripts', 'consistency.mjs'), file, '--widths', '1440,390', '--page', 'place', '--quick', '--json', '--no-sweep', '--no-slow', '--no-reduced', '--no-hidden', '--no-gl-fallback', '--no-visuals', '--no-address', '--no-rhythm', '--no-motion-hooks', '--profile', path.join(TMP, 'chrome'), '--out', path.join(TMP, 'out')], { encoding: 'utf8', timeout: 480000, maxBuffer: 1 << 26 });
+  const r = runCheckSync([path.join(skill, 'scripts', 'consistency.mjs'), file, '--widths', '1440,390', '--page', 'place', '--quick', '--json', '--no-sweep', '--no-slow', '--no-reduced', '--no-hidden', '--no-gl-fallback', '--no-visuals', '--no-address', '--no-rhythm', '--no-motion-hooks', '--profile', path.join(TMP, 'chrome'), '--out', path.join(TMP, 'out')], undefined, 480000);
   assert.ok(r.stdout && r.stdout.trim().startsWith('{'), 'consistency.mjs gave no JSON: ' + String(r.stderr).slice(-400));
   const all = JSON.stringify(JSON.parse(r.stdout));
   const of = (k) => (all.match(new RegExp('\\{[^{}]*"check":"' + k + '"[^{}]*\\}', 'g')) || []).map((s) => JSON.parse(s));

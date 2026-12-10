@@ -308,7 +308,7 @@ async function withPages(files, W, H, fn) {
         await S('Page.navigate', { url: srv.url(page) });
         await Promise.race([loaded, sleep(20000)]); subs.delete(onLoad); dbg('loaded ' + path.basename(page));
         await ev(`new Promise(r => { const t0 = Date.now(); (function w() { if (!document.querySelector('[data-ground],[data-edge]') || document.documentElement.dataset.grounds === 'ready' || Date.now() - t0 > 12000) r(); else setTimeout(w, 50); })(); })`);
-        await ev('document.fonts ? document.fonts.ready.then(() => 1) : 1');
+        await ev('document.fonts ? Promise.race([document.fonts.ready.then(() => 1), new Promise((r) => setTimeout(r, 5000, 0))]) : 1');
         await sleep(400);
         results.push(await fn(page, { S, ev, logs }));
       } finally {

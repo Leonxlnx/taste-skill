@@ -684,7 +684,7 @@ async function renderWidth(B, url, W, VH, letter, out, tmp, withSections) {
   // the kit's system.js sets data-ready once its parts are drawn (up to 6 s, as shoot.mjs waits); a page without it is
   // given a moment
   await ev(`new Promise(r => { const t = performance.now(), kit = !!document.querySelector('script[src*="system.js"]'); (function w() { if (document.documentElement.dataset.ready || performance.now() - t > (kit ? 6000 : 400)) r(1); else setTimeout(w, 50); })(); })`);
-  await ev('document.fonts ? document.fonts.ready.then(() => 1) : 1');
+  await ev('document.fonts ? Promise.race([document.fonts.ready.then(() => 1), new Promise((r) => setTimeout(r, 5000, 0))]) : 1');
   await ev(`(() => { const s = document.createElement('style'); s.textContent = 'html, body, html * { scroll-behavior: auto !important; scroll-snap-type: none !important; }'; document.head.appendChild(s); return 1; })()`);
   // one pass down the page, so lazy pictures load and reveals fire, then back to the top
   const sh0 = await ev('document.scrollingElement.scrollHeight');

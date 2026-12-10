@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { spawnSync } from 'node:child_process';
+import { runCheckSync } from './run-check.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -107,7 +107,7 @@ fs.writeFileSync(page, PAGE());
 
 const node = (script, args, opts = {}) => {
   const t = Date.now();
-  const r = spawnSync(process.execPath, [script, ...args], { cwd: P, encoding: 'utf8', timeout: 180000, input: opts.input ?? '', env: { ...process.env, TASTE_SKILL_TMP: TMP, TASTE_SKILL_GATE_HANDOFF: '', ...opts.env } });
+  const r = runCheckSync([script, ...args], P, 180000, { input: opts.input ?? '', env: { ...process.env, TASTE_SKILL_TMP: TMP, TASTE_SKILL_GATE_HANDOFF: '', ...opts.env } });
   const out = (r.stdout || '') + (r.stderr || '');
   return { code: r.status, out, last: (r.stdout || '').trim().split('\n').pop() || '', stdout: r.stdout || '', seconds: (Date.now() - t) / 1000 };
 };
