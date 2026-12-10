@@ -30,11 +30,11 @@ const holds = (scenes, big, what) => {
   const f = sd.sceneFacts(scenes, big);
   for (const s of scenes) { assert(ROLES.includes(s.role), what + ': role ' + s.role); assert(HEADS.includes(s.heading), what + ': heading ' + s.heading); assert(s.id, what + ': a scene without id'); }
   // (clean-1 item 2: data-bleed on the hero and one more, so two subject scenes after the hero at least, was three; the
-  // gate's three owning scenes below still hold)
+  // gate's two owning scenes below still hold)
   if (scenes.length >= 5) assert(f.subjects >= 2, what + ': ' + f.subjects + ' bleed, object or screen scenes after the hero (two at least): ' + scenes.map((s) => s.role).join(' '));
   assert(scenes.slice(1).filter((s) => s.role === 'bleed').length <= 1 && scenes.filter((s) => s.bleed).length <= 2, what + ': data-bleed on the hero and one more at most: ' + scenes.map((s) => s.role + (s.bleed ? '+' : '')).join(' '));
   // fix-38 item 8: the gate's scene-flat count, the hero's big piece not counted
-  if (scenes.length >= 5) assert(f.owning >= 3, what + ': ' + f.owning + ' owning scenes after the hero (the gate wants three): ' + scenes.map((s) => s.role).join(' '));
+  if (scenes.length >= 5) assert(f.owning >= 2, what + ': ' + f.owning + ' owning scenes after the hero (the gate warns under two): ' + scenes.map((s) => s.role).join(' '));
   if (scenes.length >= 4) assert(f.loud >= 2, what + ': ' + f.loud + ' display or statement headings after the hero: ' + scenes.map((s) => s.heading).join(' '));
   assert(f.practical <= 2, what + ': ' + f.practical + ' practical scenes');
   assert.equal(f.practicalEarly, 0, what + ': a practical scene before the last three rows');
@@ -56,6 +56,9 @@ const colourHolds = (p, out, what) => {
   assert(p.colour && sd.COLOUR_IDEAS.includes(p.colour.id) && p.colour.why, what + ': plan.json colour { id, why }: ' + JSON.stringify(p.colour));
   assert(/^  colour idea +(?:colour blocks|dark stage|day passes|one field|ink and paper|glaze grounds) \(/m.test(out), what + ': the plan prints the colour idea line');
   assert.deepEqual(p.colour.grounds, p.scenes.map((s) => s.ground), what + ': the colour idea and the scenes name the same grounds');
+  // clean-4 item 2: one main ground and at most one other (the hero's own ground counted), the ground changing twice at most
+  { const g = p.scenes.map((s) => s.ground);
+    assert(new Set(g).size <= 2 && g.slice(1).filter((t, i) => t !== g[i]).length <= 2, what + ' (' + p.colour.id + '): ' + g.join(' ')); }
   const hex = p.colour.hex || {};
   if (Object.keys(hex).length) {
     const strong = p.scenes.slice(1).filter((s) => { assert(hex[s.ground], what + ': no value for ' + s.ground); return !sd.isPale(hex[s.ground]); }).length;
@@ -75,7 +78,10 @@ try {
       const picture = page === 'software' ? { id: 'screen', family: 'screen' } : s % 3 === 0 ? { id: 'ground window', family: 'ground' } : { id: 'photo', family: 'photo' };
       const big = sd.dealBig({ page, brief: 'a thing', physical: page === 'product', photoPage: picture.family === 'photo', picture, heroRow: '#r0', turnRow: '#r' + (2 + s % 3), afterHero: '#r1' });
       assert(sd.BIG_IDS.includes(big.id) && big.row && big.how, 'a big piece with id, row and how');
-      holds(sd.dealScenes(rows, big, { page, physical: page === 'product', picture, seed: page + n + s, turnRow: '#r' + (2 + s % 3) }), big, page + ' ' + n + ' rows seed ' + s);
+      const dealt = sd.dealScenes(rows, big, { page, physical: page === 'product', picture, seed: page + n + s, turnRow: '#r' + (2 + s % 3) });
+      holds(dealt, big, page + ' ' + n + ' rows seed ' + s);
+      // (r22 Atelier Feld: the row showing the built work was dealt a display line) a display line only on a row of words
+      for (const [i, sc] of dealt.entries()) if (i > 0 && sc.role === 'display') assert(/^(?:editorial-statement|statement|manifesto|quote|testimonial|pull-quote|letter|story|about|closing-action|close|cta)$/.test(rows[i].family) || rows[i].shows === 'nothing', page + ' ' + n + ' rows seed ' + s + ': ' + rows[i].id + ' (' + rows[i].family + ', shows ' + rows[i].shows + ') dealt a display line');
       k++;
     }
     const id = (o) => sd.dealBig({ heroRow: '#hero', turnRow: '#turn', ...o }).id;
@@ -118,7 +124,7 @@ try {
     const LIGHT = { '--p-bg': '#fcfcfc', '--p-surface': '#e8e8e8', '--p-accent': '#0a42d1', '--p-inv-bg': '#26251e', '--p-inv-surface': '#33322a' };
     const DARK = { '--p-bg': '#0f0f0f', '--p-surface': '#1a1a1a', '--p-accent': '#dafa9c', '--p-inv-bg': '#ffffff', '--p-inv-surface': '#ebebeb' };
     const FAM = ['feature', 'pricing', 'photo-gallery', 'editorial-statement', 'split', 'faq', 'testimonial', 'steps', 'story'];
-    let k = 0;
+    let k = 0; const CHANGES = [0, 0, 0];
     for (const idea of sd.COLOUR_IDEAS) for (const dark of [false, true]) for (let n = 4; n <= 10; n++) for (let s = 0; s < 6; s++) {
       if (idea === 'one-field' && !dark) continue;                       // (dealt only on a palette whose ground is a strong colour)
       const rows = Array.from({ length: n }, (_, i) => ({ id: '#r' + i, family: i === 0 ? 'hero' : i === n - 1 ? 'closing-action' : FAM[(i * 5 + s * 3 + n) % FAM.length], shows: (i + s) % 4 === 0 ? 'nothing' : 'the subject', form: i === n - 1 && s % 2 === 0 }));
@@ -132,7 +138,15 @@ try {
       if (dark) scenes.forEach((x, i) => { if (x.role === 'practical') assert.notEqual(g[i], '--p-inv-bg', idea + ': a light practical slab on a dark page'); });
       if (idea === 'day-passes' && !dark) { const R = ['--p-bg', '--p-surface', '--p-inv-surface', '--p-inv-bg']; for (let i = 2; i < n; i++) assert(R.indexOf(g[i]) >= R.indexOf(g[i - 1]), 'day passes goes back: ' + g.join(' ')); }
       if (idea === 'ink-and-paper') assert(!g.includes('--p-surface') && !g.includes('--p-accent'), 'ink and paper holds two grounds: ' + g.join(' '));
-      if (idea === 'colour-blocks') assert(g.filter((t) => t === '--p-accent').length >= 2 && g.filter((t) => t === '--p-accent').length <= 3, 'colour blocks: ' + g.join(' '));
+      // (a screen hero dealt on the dark ground makes the dark ground the page's one other ground; dealColour never deals
+      // colour blocks beside it)
+      if (idea === 'colour-blocks' && !(big.heroGround === '--p-inv-bg' && !dark)) assert.equal(g.filter((t) => t === '--p-accent').length, 2, 'colour blocks: two neighbouring scenes in the brand colour: ' + g.join(' '));
+      // clean-4 item 2 (r22: Tracewell black, white, black, white; Feld plum beside aubergine): one main ground and at most
+      // one other, on one run, so the ground changes twice down the page at most; no tint as a third ground
+      assert(new Set(g).size <= 2, idea + (dark ? ' dark' : ' light') + ': ' + new Set(g).size + ' grounds: ' + g.join(' '));
+      assert(g.slice(1).filter((t, i) => t !== g[i]).length <= 2, idea + (dark ? ' dark' : ' light') + ': the ground changes ' + g.slice(1).filter((t, i) => t !== g[i]).length + ' times: ' + g.join(' '));
+      assert(!g.includes('--p-surface') && !g.includes('--p-inv-surface'), idea + ': a tint as a ground of its own: ' + g.join(' '));
+      CHANGES[g.slice(1).filter((t, i) => t !== g[i]).length]++;
       k++;
     }
     assert(sd.isPale('#ffffff') && sd.isPale('#f7f2e9') && sd.isPale('#e3e5e6') && !sd.isPale('#26251e') && !sd.isPale('#0a42d1') && !sd.isPale('#ffd249') && !sd.isPale('#c3edce'));
@@ -143,7 +157,7 @@ try {
     for (let i = 0; i < 30; i++) assert.notEqual(idea({ seed: 'g' + i, page: 'service', palette: { bg: '#ffffff', accent: '#111111', tags: [] } }), 'colour-blocks', 'colour blocks in a black accent');
     let days = 0; for (let i = 0; i < 40; i++) if (idea({ seed: 'p' + i, page: 'place', brief: 'Open Tuesday to Saturday from 18:00', palette: { bg: '#fcfcfc', accent: '#08809f', tags: [] } }) === 'day-passes') days++;
     assert(days >= 10 && days < 40, 'day passes on ' + days + ' of 40 places with hours');
-    ok('fix-37: ' + k + ' row sets under the five colour ideas, light and dark: two strong grounds or more after the hero, no light practical slab on a dark page; the idea by palette, kind and brief');
+    ok('fix-37: ' + k + ' row sets under the five colour ideas, light and dark: two strong grounds or more after the hero, no light practical slab on a dark page; the idea by palette, kind and brief; clean-4: two grounds at most, the ground changing 0/1/2 times on ' + CHANGES.join('/') + ' of them');
   }
   // ---------------------------------------------------------------- the r16 briefs, a game and a type foundry through start.mjs plan
   {

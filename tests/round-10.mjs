@@ -174,7 +174,8 @@ if (want('lit')) {
   // the lit ground (data-ground) is dealt once and kept: every print of a kept deal and a --story run name the same one
   // (r10 Moss, Harborline: it changed on every print and when the story alone was dealt again)
   const first = planRun(['--page', 'software', '--has', 'ui', '--carry', 'steps', '--seed', 'lit-1']);
-  const litOf = (out) => (out.match(/^  grounds +.* Use data-ground="(sand|sky|sage)" on <html>\./m) || [])[1];
+  // (clean-4 item 5: the lit ground of the UI frames only, never a section's ground)
+  const litOf = (out) => (out.match(/^  grounds +.* Use data-ground="(sand|sky|sage)" on <html>: the lit ground of the UI frames/m) || [])[1];
   const lits = [litOf(first.out)];
   for (let i = 0; i < 5; i++) lits.push(litOf(planRun(['--page', 'software', '--has', 'ui', '--carry', 'steps', '--seed', 'lit-1'], first.dir).out));
   const other = first.p.story === 'work-path' ? 'problem-turn' : 'work-path';
@@ -184,8 +185,9 @@ if (want('lit')) {
   assert.ok(lits[0] && lits.every((l) => l === lits[0]), 'the lit ground moved between prints: ' + lits);
   assert.equal(restoried.p.grounds.lit, lits[0], 'plan.json keeps the lit ground with the grounds');
   const place = planRun(['--page', 'place', '--seed', 'lit-2']);
-  // (the scenes' own data-ground="<token>" line, which mixes the page ground between neighbours, is not the lit ground)
-  assert.ok(!place.p.grounds.lit && !/data-ground="(?:sand|sky|sage)"/.test(place.out), 'a place page is dealt no lit ground');
+  // (the lit ground on <html>, not the scenes' data-ground="<token>" line the long plan prints for every page, which
+  // mixes the page ground between neighbours)
+  assert.ok(!place.p.grounds.lit && !/data-ground="(?:sand|sky|sage)" on <html>/.test(place.out), 'a place page is dealt no lit ground');
   ok('the lit ground is dealt once, kept in plan.json and printed the same on every print and after --story');
 }
 
@@ -200,7 +202,8 @@ if (want('grounds')) {
     assert.equal(p.temper, 'quiet');
     const all = new Set([...p.grounds.bySection, ...(FOOT[p.footer] ? [FOOT[p.footer]] : [])]);
     assert.ok(all.size <= 2, `${kind}/${i}: ${[...all].join(', ')} with ${p.footer}: three grounds on a quiet page`);
-    if (FOOT[p.footer]) { footers++; assert.match(out, new RegExp(`^  grounds +.*The ${p.footer} stands on the (dark|lit) ground`, 'm')); }
+    // (clean-4 item 5: the footer-statement's slab takes the close's dealt ground, never a lit ground of its own)
+    if (FOOT[p.footer]) { footers++; assert.match(out, new RegExp(`^  grounds +.*The ${p.footer} stands on the (dark ground|close’s dealt ground \\(.+? --p-[a-z-]+\\): the closing slab takes that ground)`, 'm')); }
     for (const m of p.patterns.motion.filter((x) => x.kind === 'colour-turn')) {
       turns++;
       assert.ok(new Set(p.grounds.bySection).size > 1, `${kind}/${i}: a colour turn on a page whose sections stand on one ground`);

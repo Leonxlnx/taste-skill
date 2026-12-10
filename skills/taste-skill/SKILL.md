@@ -117,7 +117,7 @@ The plan deals the frame so two pages never come out alike. Build it as dealt; p
 2. **Everything renders, also without script,** at 1440, 1024, 768 and 390: no empty ground, nothing waits hidden, a counter shows its final number.
 3. **The hero in one stack:** headline, lead, action and its terms together, 72 to 100svh; the main action early (where the plan's booking line puts it; a shop's order in the first three sections).
 4. **Calm, even air.** Spacing from the system tokens (at 1440: 144px above and below a quiet or practical section, 56px from heading block to content; 88px at 390). Equal left and right text edges. Grey hairlines rarely: a table of four columns or more, one divider.
-5. **One motion idea that tells the story** (`motion.md`): the held stage where the story turns, every change scrubbed by the scroll. It holds 4 to 8 screens with a new beat at least every 1.5 screens; the big moment inside it changes half the screen over 1 to 3 screens of scroll. A pinned move or scene outside a held stage holds 1 to 3 screens (`motion.md`, How long a stage holds). Everything else stays quiet: the hero's dealt entrance, text rising 16px, pictures fading in; no parallax, drift or scale-in on a picture unless the plan deals that move (`data-move`). Reduced motion and touch: nothing pinned, everything in place.
+5. **One motion idea that tells the story** (`motion.md`): the held stage where the story turns, every change scrubbed by the scroll. It holds 2 to 4 screens with a new beat about every screen (3 or 4 beats), its picture in the grid (a held column of 6 to 8 of the 12 columns, or the product window at its own width), never edge to edge for the whole hold; the big moment inside it changes half the screen over 1 to 3 screens of scroll. A pinned move or scene outside a held stage holds 1 to 3 screens (`motion.md`, How long a stage holds). Everything else stays quiet: the hero's dealt entrance, text rising 16px, pictures fading in; no parallax, drift or scale-in on a picture unless the plan deals that move (`data-move`). Reduced motion and touch: nothing pinned, everything in place.
 6. **One picture language.** Photographs (the client's, or credited stand-ins of the right subject, rated 8 or more for the hero) or drawings in one style made in code, never both on one page; never a generated image. No caption that explains or labels a picture (a scene's own words over it are type only, `sc-caption`); one `.fact-line` of facts at most (name, place, size, year, price).
 7. **Logos in their own colours, icons in one.** A real product's logo from `icons.mjs` with `data-logo`, never a drawn look-alike; every other icon in one colour, from one set, at one stroke width.
 8. **Product screens look like the real app** (`mockups.md`): about 45 words on a phone screen, 110 in a window, icons in one colour, a thin frame or none, nothing floating around the device, no glow, one small "Example" on the first window only. At 1440 a hero window at least 880 × 480px, a phone as the view at least 300 × 600px, its screen filled.
@@ -126,7 +126,7 @@ The plan deals the frame so two pages never come out alike. Build it as dealt; p
 
 ## Where to look
 
-Read a reference when the step needs it, not before.
+Read a reference when the step needs it, not before. The scripts' sources are not references: every check prints what it measured and how to fix it, and `gate.md` explains each id; read a script only when a message is unclear, and say so in your report.
 
 | When you need | Read |
 |---|---|

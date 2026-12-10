@@ -1949,7 +1949,7 @@ if (cmd === 'deal') {
   writeHistory(path.join(dir, 'plan.json'), plan, 2);
 
   const ref = '<skill>';
-  console.log('\n==== PLAN (build the frame as dealt: palette, type, hero, entrance, nav, footer, close, buttons, mark, density. Use the dealt grounds (their count and kinds; the order is a suggestion). Section forms come from the content.) ====');
+  console.log('\n==== PLAN (build the frame as dealt: palette, type, hero, entrance, nav, footer, close, buttons, mark, density. Paint each scene on the ground the scenes line deals it (the grounds line says the same). Section forms come from the content.) ====');
   const line = (name, value) => console.log('  ' + name.padEnd(13) + value);
   if (artNote) line('art', artNote);
   line('kind', page + ' · page type ' + pageType + (trade ? ' · trade ' + trade : '') + ' · ' + sections + ' sections · ' + FIT[page].tones.join('/') + ' · ' + (techPage ? 'WebGL available' : 'no WebGL'));
@@ -1975,7 +1975,8 @@ if (cmd === 'deal') {
   const pad = ' '.repeat(15);
   architectureLines(architecture, { turnRow: turn.row || '', big: big?.kind || '' }).forEach((l, i) => i ? console.log(pad + l.replace('<skill>', ref)) : line('architecture', l));
   // the picture idea and the study's numbers (references/picture-idea.md): one picture that carries the hero and comes back
-  const piOpts = { name: clientName || '<client name>', face: wordmarkDeal.face, weight: wordmarkDeal.weight, page, brief: briefWords };
+  // (the made grounds in the page's own palette: ground.mjs make wrote limewash-ochre's tokens without --palette; clean-4 item 2, r22 Feld's mauve duotone)
+  const piOpts = { name: clientName || '<client name>', face: wordmarkDeal.face, weight: wordmarkDeal.weight, page, brief: briefWords, palette: palette.id && palette.id !== 'art' && lib('palettes.json').some(x => x.id === palette.id) ? palette.id : null };
   const studyL = pi.studyLines({ budget: wordsDeal, scale: scaleDeal, wordmark: wordmarkDeal, name: piOpts.name, page, brief: briefWords, heroName: NAME_H1.includes(hero.id) });
   for (const k of ['words', 'scale']) line(k, studyL[k].split('<skill>').join(ref));
   console.log(pad + 'minimum ' + minimum + ' sections; map every required beat to its section id.');
@@ -2065,7 +2066,10 @@ if (cmd === 'deal') {
   if (pictureReveal) line('reveal size', pictureLine(pictureReveal));
   if (curve) line('curve', curveLine(curve));
   line('headline', headline + (split && headline === 'across' ? ': add data-headline="across" to stack the picture below the full-width copy.' : form === 'bleed' && headline === 'split' ? ': add data-headline="split" for a seven-column panel.' : split && headline === 'split' ? ': keep seven copy columns and five picture columns. Omit data-work-window from the side-by-side template.' : ''));
-  line('action', actionColour + ': set data-action="' + actionColour + '" on html.');
+  // on the brand colour the button is that ground's ink, never a second shade of the same hue (clean-4 item 2; r22 Osteria:
+  // bright red buttons on a ground the kit had dulled from the same red to maroon)
+  const brandRows = scenes.filter(s => s.ground === '--p-accent').map(s => s.id);
+  line('action', actionColour + ': set data-action="' + actionColour + '" on html.' + (brandRows.length ? ' On the brand-colour scenes (' + brandRows.join(', ') + ', the brand colour itself) the button is the ground\'s ink: filled in --p-accent-ink, its label in --p-accent; never the brand colour or a second shade of it there.' : ''));
   if (shows) shows.forEach((subject,i) => line('section ' + (i+1), 'shows  ' + subject + (i === closeRow ? ' · the close, ' + close + (closeShows ? ': the subject in its picture slot' : '') : '') + (sectionPairs[i].length ? ' · pair ' + sectionPairs[i].join(', ') : '')));
   console.log(pad + 'A pair is a finished piece of the same kind: ' + ref + '/assets/craft/pairs/<id>.html. Open it before you draw; references/craft.md names its moves.');
   // a Quickstart only for a developer tool or software with a setup step; a consumer app's route is its download or
@@ -2095,7 +2099,9 @@ if (cmd === 'deal') {
   // footer--statement, the <footer> stays plain (r11 Tempo: the statement was built on both)
   line('footer', plan.footer + partDemo(plan.footer) + (plan.footer === 'footer-statement' ? ' (the closing section, the last of main, carries class="footer--statement": the lit slab with the close\'s line and button; the <footer class="footer"> after it holds the links on its own ground, with no statement of its own)' : plan.footer === 'footer-columns' ? ' (<footer class="footer">)' : PART_DECK.find(e => e.id === plan.footer)?.starter ? ' (<footer class="footer ' + plan.footer.replace('footer-', 'footer--') + '">)' : '') + (footerWordmark ? ' with data-wordmark="large"' : '') + ': group supplied product parts, page sections, company routes and legal links by task. Set the name, links and supplied legal line in a row for sparse destinations. A column heading needs at least three links.' + (plan.footer === 'footer-statement' ? ' One statement a page: the close.' : ' Put a statement or gradient ground on the closing section, leaving the links on their own ground.'));
   line('buttons', 'data-buttons="' + plan.buttons + '" on <html>' + (expressive ? ' (an expressive family, expressive.css; name its source, else take solid)' : '') + (plan.buttons === 'arrow' ? ' (keep the main button text-only)' : '') + ' · mark data-mark="' + plan.mark + '" (or the client\'s logo)' + (plan.mark === 'wordmark' ? ': the name alone, no mark' : ': ' + (plan.mark === 'initial' ? '<span class="mark mark--initial" aria-hidden="true">(the name\'s first letter)</span>' : '<span class="mark" data-mark="' + plan.mark + '" aria-hidden="true"></span>') + (NAME_H1.includes(hero.id) ? ' alone in the nav\'s .nav__logo or a nav part\'s name link, the link\'s aria-label the name, no name text: the hero\'s h1 is the name' : ' before the name in the nav\'s .nav__logo, or in a nav part\'s name link')));
-  line('grounds', groundLine(plan.grounds, plan.footer) + (plan.grounds?.lit ? ' Use data-ground="' + plan.grounds.lit + '" on <html>.' : ''));
+  // the grounds line reads the scenes' grounds (clean-4 item 5; r22 Tracewell: "1 ground (page) ... the footer-statement on
+  // the lit ground, data-ground=sand" against a dark close in the scenes line); plan.json grounds keeps the frame's deal
+  line('grounds', sd.groundsLine(scenes, { footer: plan.footer, lit: plan.grounds?.lit, held: big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) ? scenes.find(s => s.id === big.row)?.id || '' : '' }));
   line('density', 'data-density="' + plan.density + '" on <html>');
   line('align', plan.align + (plan.align === 'left' ? '' : gradient?.slot === 'close' ? ': use .section-head--center on proof only' : ': use .section-head--center on those headings') + '. Keep headings left on bands with a left text zone. A dealt pattern\'s own heading alignment wins inside its section (its pattern line says so).');
   line('pictures', plan.pictures + ': set data-pictures="' + (plan.pictures === 'square' ? 'square' : 'soft') + '" on <html>' + (plan.pictures.includes('mask') ? ' and data-picture-mask on one inset picture frame' : ''));
@@ -2185,7 +2191,7 @@ if (cmd === 'deal') {
   // the peak of rule 5: one big moment a page, named here so nobody has to find it among the lines above
   const bigShows = big?.beat ? ' · shows: ' + big.beat + (big.shows ? ' (a ' + big.shows + ')' : '') + (turn.row && big.row && big.row !== turn.row ? '; the turn is ' + turn.row + ', where this stage may not stand: show the turn\'s object here, one step on' : '') : '';
   line('big moment', (!big ? 'none dealt: build one yourself, a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll (references/motion.md, The peak); the gate\'s motion-big measures it'
-    : big.kind === 'architecture' ? 'the architecture ' + big.id + ' (the architecture line above)' + (big.row ? ', showing the turn on ' + big.row : '') + ': the page\'s one held stage and its peak; no scene or pinned kit section is built beside it. Build it first, after the hero, from its skeleton with the client\'s own content at each step; the gate\'s motion-big measures it with motion on (references/architecture.md)'
+    : big.kind === 'architecture' ? 'the architecture ' + big.id + ' (the architecture line above)' + (big.row ? ', showing the turn on ' + big.row : '') + ': the page\'s one held stage and its peak, held 2 to 4 screens with a new beat about every screen (3 or 4 beats), its picture in the grid (6 to 8 of the 12 columns, or the product window at its own width), never edge to edge for the whole hold; no scene or pinned kit section is built beside it. Build it first, after the hero, from its skeleton with the client\'s own content at each step; the gate\'s motion-big measures it with motion on (references/architecture.md)'
     : big.kind === 'own' ? 'your own, on ' + (big.row || 'the section of the ' + big.beat + ' beat') + ': no scene or kit section shows a ' + (turn.kinds.join(' or ') || 'change') + ' with this material, so build the turn yourself as a held or scrubbed stage of about 2 screens that changes at least half the screen, the client\'s own object in its states (references/motion.md, The peak); it is the signature. The gate\'s motion-big measures it'
     : big.kind === 'scene' ? 'the scene ' + big.id + (big.row ? ' on ' + big.row : '') + ', in the ' + big.third + ' third of the page, held for ' + big.hold + ' screen' + (big.hold === 1 ? '' : 's') + ' of scroll (the one scene of a page may hold up to 3: its hold option, where its meta.json lists one). It is the page\'s peak: it changes at least half the screen while it is held. It stands where this line says; build it first, before the other sections after the hero, and finish it to the bar of the studied sites; the gate\'s motion-big measures it with motion on (references/motion.md, The peak; references/scenes.md)'
     : 'the kit section ' + big.id + ' on ' + big.row + ': it holds its stage for about ' + big.hold + ' screens of scroll while at least half the screen changes. It stands on that row; build it first, before the other sections after the hero. Keep its pin, its sizes and its range as the file has them (never cut down to a reveal); the gate\'s motion-big measures it with motion on (references/motion.md, The peak)') + bigShows);
@@ -2239,6 +2245,7 @@ if (cmd === 'deal') {
     put('type', plan.typeUse + ': ' + cut(get('type use')?.first.replace(/^[^:]*: /, ''), 200));
     put('sizes', cut(get('type scale')?.first, 240));
     put('colour', cut(get('colour idea')?.first, 240));
+    put('grounds', cut(get('grounds')?.first, 440));
     put('hero', cut(get('hero')?.first, 460));
     put('hero size', cut(get('hero size')?.first, 160));
     put('picture', cut(get('picture')?.first, 220));

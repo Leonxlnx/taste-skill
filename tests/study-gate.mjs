@@ -123,7 +123,7 @@ try {
   const pc = F1.find((f) => f.check === 'picture-cover');
   assert(pc.sev === 'FAIL' && pc.sel === '(the first screen)' && /first screen wants 45%/.test(pc.msg) && /waives the FAIL with its reason/.test(pc.fix), 'a boxed photo on a pale first screen FAILs picture-cover, waivable with a reason: ' + JSON.stringify(pc));
   assert(F1.filter((f) => f.check === 'word-budget').every((f) => f.sev === 'WARN' && /say[s]? why in the report/.test(f.fix)), 'word-budget is a WARN that asks for the reason in the report');
-  assert(F1.find((f) => f.check === 'scene-flat').sev === 'FAIL' && /0 of the 5 sections after the hero/.test(F1.find((f) => f.check === 'scene-flat').msg), 'scene-flat FAILs a page of five sections where nothing owns the screen: ' + JSON.stringify(F1.find((f) => f.check === 'scene-flat')));
+  assert(F1.find((f) => f.check === 'scene-flat').sev === 'WARN' && /0 of the 5 sections after the hero/.test(F1.find((f) => f.check === 'scene-flat').msg), 'scene-flat WARNs a page of five sections where nothing holds the screen: ' + JSON.stringify(F1.find((f) => f.check === 'scene-flat')));
   assert.notEqual(studyMod.quick, false, 'the block runs under --quick: the gate calls the checker with --quick');
   const cover = F1.find((f) => f.check === 'picture-cover').msg;
   ok('the flat boxed page: ' + F1.map((f) => f.check + ' (' + f.msg.slice(0, 90) + ')').join('; '));

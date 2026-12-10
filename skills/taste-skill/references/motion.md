@@ -32,8 +32,8 @@ Reveals show how a page is built; nobody remembers them. Every page, a quiet one
 Two holds, one rule: a held screen always has something new, and the length follows what it holds.
 
 - **A pinned move or scene** (one gesture, one set of steps: the big moment, a dealt pin-sequence or colour-turn move, a kit section that pins) holds 1 to 3 screens of scroll: one screen for one gesture, a screen a step at most.
-- **The dealt architecture's held stage** (its `data-ar-track`) and the big piece's track hold 4 to 8 screens, with a new beat (a step, a state, a view: 40% of the screen changing) at least every 1.5 screens, about one a screen. The big moment inside it is a stretch of those screens, never extra on top.
-- Nothing holds past 8 screens, and no held screen passes without a new beat. One held stage a page: with an architecture that holds, no other move pins.
+- **The dealt architecture's held stage** (its `data-ar-track`) and the big piece's track hold 2 to 4 screens, with a new beat (a step, a state, a view: the held picture changes and its words with it) about every screen: 3 or 4 beats. The held picture stands in the grid, a held column of 6 to 8 of the 12 columns or the product window at its own width, never edge to edge for the whole hold. The big moment inside it is a stretch of those screens, never extra on top.
+- Nothing holds past 4 screens, and no held screen passes without a new beat. One held stage a page: with an architecture that holds, no other move pins.
 - The gate's `motion-hold` reads the same (`gate.md`).
 
 ## The attributes
@@ -136,4 +136,4 @@ A loop belongs inside the product window or media frame it explains. A loop over
 
 ## Never
 
-A bounce or an overshoot, a loop on a background, heading or whole card, a motion that shows no beat of the story (the plan's `shows:`), scroll hijacking, a pin longer than one screen per step, a pinned move or scene over 3 screens or a held architecture stage over 8 (How long a stage holds), motion that hides words a visitor stopped on, a page with no big moment. Choose each motion part by its content in `interactions.md`.
+A bounce or an overshoot, a loop on a background, heading or whole card, a motion that shows no beat of the story (the plan's `shows:`), scroll hijacking, a pin longer than one screen per step, a pinned move or scene over 3 screens or a held architecture stage over 4 (How long a stage holds), motion that hides words a visitor stopped on, a page with no big moment. Choose each motion part by its content in `interactions.md`.

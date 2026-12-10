@@ -104,10 +104,10 @@ ${boxed('menu')}
   };
   const F = await run('flat', flat), S = await run('scenes', scenes);
   const show = (L) => JSON.stringify(L.map((f) => `${f.sev} ${f.check} ${f.msg.slice(0, 160)}`), null, 1);
-  assert(F.some((f) => f.check === 'scene-flat' && f.sev === 'FAIL'), 'the boxed page FAILs scene-flat: ' + show(F));
+  assert(F.some((f) => f.check === 'scene-flat' && f.sev === 'WARN'), 'the boxed page WARNs scene-flat (a WARN since the r22 clean pass): ' + show(F));
   assert(F.some((f) => f.check === 'boxed-flood' && f.sev === 'WARN'), 'and WARNs boxed-flood: ' + show(F));
   assert(F.some((f) => f.check === 'big-missing' && f.sev === 'FAIL' && /covers \d+%/.test(f.msg)), 'its small big piece FAILs big-missing: ' + show(F));
   assert.deepEqual(S.map((f) => f.check), [], 'the page built as scenes passes: ' + show(S));
-  ok('scene-flat FAILs a boxed page and boxed-flood WARNs it, big-missing FAILs a big piece under half the screen; the page built as scenes passes');
+  ok('scene-flat WARNs a boxed page and boxed-flood WARNs it, big-missing FAILs a big piece under half the screen; the page built as scenes passes');
 }
 fs.rmSync(tmp, { recursive: true, force: true });

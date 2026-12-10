@@ -129,6 +129,7 @@ try {
     }
     return { on: d.classList.contains('ar-on'), over: d.scrollWidth - innerWidth, small: [...new Set(small)], h: d.scrollHeight, at: (document.querySelector('[data-ar-steps]') || d).getAttribute('data-ar-at') }; })()`;
 
+  const holds = [];
   for (const a of files) {
     const url = pathToFileURL(path.join(dir, a.file)).href;
     // 1440: the architecture is on, no error on the way down, the keyboard scrolls
@@ -138,6 +139,17 @@ try {
     assert.ok(m.over <= 1, a.id + ': ' + m.over + 'px sideways overflow at 1440px');
     assert.deepEqual(m.small, [], a.id + ': text under 16px at 1440px');
     assert.ok(m.h > 1800, a.id + ': the page is only ' + m.h + 'px tall');
+    // the held stage holds 2 to 4 screens, about a screen a beat (clean-4 item 1; r22: 5 screens for two photos): the
+    // distance the stage stays stuck in its track; the zoom is one gesture (1 to 3), snap chapters pin nothing
+    const held = await ev(`(() => { const t = document.querySelector('[data-ar-track]'); const s = [...t.querySelectorAll('*')].find((el) => getComputedStyle(el).position === 'sticky' && !el.matches('.ar-index__preview')); if (!s) return null;
+      return { screens: +((s.parentElement.getBoundingClientRect().height - s.getBoundingClientRect().height) / innerHeight).toFixed(2), beats: t.querySelectorAll('[data-ar-step], .ar-panel').length }; })()`);
+    if (a.holds && held) {
+      const [lo, hi] = a.id === 'zoom-through' ? [1, 3] : [2, 4];
+      assert.ok(held.screens >= lo - 0.1 && held.screens <= hi, a.id + ': the stage holds ' + held.screens + ' screens (' + lo + ' to ' + hi + ')');
+      if (a.id !== 'zoom-through') assert.ok(held.beats >= 3 && held.beats <= 4, a.id + ': ' + held.beats + ' beats in the skeleton (3 or 4)');
+      holds.push(a.id + ' ' + held.screens);
+    }
+    if (a.id === 'snap-chapters') assert.ok(await ev('document.querySelectorAll(".ar-chapter").length') <= 4, 'snap-chapters: more than four chapters');
     for (let i = 1; i <= 8; i++) await scrollTo(Math.round((m.h - 900) * i / 8));
     await scrollTo(0);
     await key('PageDown', 'PageDown', 34); await sleep(500);
@@ -167,6 +179,7 @@ try {
     assert.deepEqual(logs, [], a.id + ': errors at 390px');
     ok(a.id + ': no error, keys scroll, on at 1440px, a stack with reduced motion and at 390px, no text under 16px');
   }
+  ok('the held stages hold 2 to 4 screens at 1440x900 (the zoom 1 to 3), 3 or 4 beats: ' + holds.join(', '));
 
   // the camera and the second state of the spine's stage
   {
