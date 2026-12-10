@@ -160,6 +160,54 @@ try {
     }
     ok('item 2: start.mjs plan prints the move line with its quotes, axis, readout and beats, the long form the Turn line; plan.json keeps the move');
   }
+  // ---------------------------------------------------------------- item 3: the carriers
+  if (want(3)) {
+    const md = await import(pathToFileURL(path.join(skill, 'scripts', 'move-deal.mjs')).href);
+    const { dealArchitecture, readArchitectures } = await import(pathToFileURL(path.join(skill, 'scripts', 'architecture.mjs')).href);
+    const { FACT_KINDS } = await import(pathToFileURL(path.join(skill, 'scripts', 'moments.mjs')).href);
+    const archs = readArchitectures(), byId = Object.fromEntries(archs.map((a) => [a.id, a]));
+    for (const a of archs) assert.ok(Array.isArray(a.carries) && a.carries.every((m) => IDS.includes(m)), a.id + ': carries lists move ids only: ' + JSON.stringify(a.carries));
+    assert.deepEqual([byId['day-journey'].carries, byId['sticky-spine'].carries.includes('trail'), byId['held-column'].carries.includes('dial'), byId['indexed-build'].carries, byId['zoom-through'].carries], [['clock'], true, true, ['build'], ['push-inside']], 'the study\'s catalogue: day-journey the clock, sticky-spine the trail, held-column the dial, indexed-build the build, zoom-through the push inside');
+    // the deal: carriers only, no recency on them, a held one with no cue out of the pool, none left the classic stack
+    const A = (o) => dealArchitecture({ sections: 7, seed: 's', ...o });
+    for (let i = 0; i < 12; i++) {
+      const clock = A({ page: 'place', story: 'day-with-it', brief: R25[2].inputs.brief, has: 'photo', move: { id: 'clock', fact: 'time' }, seed: 'c' + i, recent: ['day-journey', 'day-journey', 'day-journey'] });
+      assert.equal(clock.pick.id, 'day-journey', 'the clock is carried by day-journey whatever the recent deals: ' + clock.pick.id);
+      const trail = A({ page: 'software', story: 'work-path', brief: R25[0].inputs.brief, has: 'ui', move: { id: 'trail', fact: 'cause' }, seed: 't' + i });
+      assert.ok(trail.pick.carries.includes('trail'), 'the trail on a carrier: ' + trail.pick.id);
+      const conv = A({ page: 'product', story: 'chapters', brief: R25[3].inputs.brief, move: { id: 'converter', fact: 'quantity' }, seed: 'v' + i });
+      assert.ok(conv.pick.id === 'classic-stack' && /no built architecture carries the converter move/.test(conv.why), 'no architecture carries the converter: the classic stack, the move built as own: ' + conv.pick.id + ' ' + conv.why);
+    }
+    // (a range opened on a tech page with nothing the held column needs: it leaves the pool, no x0.3; none left: the classic stack)
+    const bare = A({ page: 'tech', story: 'chapters', brief: 'Website for Relay, an API gateway for small teams.', has: '', move: { id: 'range-opened', fact: null }, seed: 'r' });
+    assert.ok(bare.pick.id === 'classic-stack' && !bare.pool.some((p) => byId[p.id].holds), 'no held architecture stays in the pool at x0.3: ' + JSON.stringify(bare.pool));
+    const before = dealArchitecture({ sections: 7, seed: 'r', page: 'tech', story: 'chapters', brief: 'Website for Relay, an API gateway for small teams.', has: '' });
+    assert.ok(before.pool.some((p) => byId[p.id].holds), 'without a move the deal keeps its old pool (a held one at x0.3): ' + JSON.stringify(before.pool));
+    // a piece of Part B's kit carries the move once merged (assets/moves/index.json); a missing folder is no error
+    assert.deepEqual(md.readPieces(path.join(work, 'nowhere', 'index.json')), [], 'no assets/moves folder: no pieces, no error');
+    const fake = [{ id: 'level-stage', file: 'level-stage.html', demo: 'level-stage.html', carries: ['dial'] }, { id: 'race', file: 'race.html', carries: ['race'] }];
+    assert.deepEqual(md.carriersOf('race', { pieces: fake }).pieces.map((p) => p.id), ['race'], 'a piece whose carries names the move carries it');
+    assert.deepEqual(md.carriersOf('clock', { pieces: fake }).architectures, ['day-journey'], 'the clock\'s architectures from the index');
+    // the plans: no carrier that does not carry its move (40 briefs; the r25 five with their own inputs)
+    const seen = {};
+    const check = (tag, p) => {
+      const m = p.move; if (!m) return;
+      const a = byId[p.architecture];
+      assert.ok(a.carries.includes(m.id) || p.architecture === 'classic-stack', tag + ': the architecture ' + p.architecture + ' does not carry ' + m.id);
+      if (a.holds) assert.equal(m.carrier.kind, 'architecture', tag + ': the held architecture carries the move');
+      if (p.moment?.kind === 'scene' && m.fact) assert.ok(FACT_KINDS[m.fact].scenes.includes(p.moment.id), tag + ': the scene ' + p.moment.id + ' does not carry a ' + m.fact + ' move');
+      if (p.moment?.kind === 'kit' && m.fact) assert.fail(tag + ': a kit section ' + p.moment.id + ' holds the stage of the ' + m.id + ' move');
+      if (p.architecture === 'classic-stack' && m.fact) assert.ok(['own', 'piece', 'scene'].includes(m.carrier.kind) && ['own', 'scene'].includes(p.moment?.kind), tag + ': the classic stack builds the move as own, a piece or its scene: ' + JSON.stringify(m.carrier));
+      seen[p.architecture] = (seen[p.architecture] || 0) + 1;
+    };
+    for (const [name, page, brief] of BRIEFS40) check(name, plan('b40-' + name, { brief, page }, 'b40-' + name).p);
+    const r = Object.fromEntries(R25.map((x) => [x.name, plan('r25c-' + x.name, x.inputs, x.seed).p]));
+    for (const [k, p] of Object.entries(r)) check('r25 ' + k, p);
+    assert.equal(r.tracewell.architecture === 'day-journey', false, 'Tracewell is never dealt a held day again');
+    assert.ok(['day-journey'].includes(r['osteria-lume'].architecture) && r['osteria-lume'].move.carrier.kind === 'architecture', 'Osteria\'s clock in day-journey: ' + r['osteria-lume'].architecture);
+    assert.ok(r.feld.architecture === 'classic-stack' && r.feld.moment.kind === 'own', 'Feld\'s sketch to building is its own held stage: ' + r.feld.architecture + ' ' + JSON.stringify(r.feld.moment));
+    ok('item 3: carries in the index; the carriers only, no recency on them, a held one with no cue out; no plan of 45 deals a carrier that does not carry its move: ' + JSON.stringify(seen));
+  }
 } finally {
   fs.rmSync(work, { recursive: true, force: true });
 }

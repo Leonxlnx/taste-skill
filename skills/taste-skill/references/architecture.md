@@ -20,6 +20,15 @@ the machine's last deals stand behind, and `--seed` fixes the pick. The classic 
 five sections or with `--architecture calm`. A drawing built in steps is never dealt beside
 photographs.
 
+With a brief the plan deals the page's move first (the `move` line, `scripts/move-deal.mjs`, story.md
+The turn), and only the architectures whose `carries` list in `index.json` names that move are in the
+pool: `day-journey` the clock, `held-column` the dial, a choice or the range opened, `sticky-spine`
+the trail or a build, `indexed-build` and `built-in-steps` a build, `zoom-through` the push inside,
+`sideways-chapter`, `index-first` and `chapter-half` the range opened. The move's fact is a cue for
+them, no recency spreads them (the moves differ), and a held one the brief names nothing for leaves
+the pool. None left: the classic stack, and the move is the page's own held stage on the turn, built
+from a piece of `assets/moves` whose `carries` names it when there is one.
+
 Build it as dealt: its `data-ar-track` stands on its row and the gate looks for it. The `also fit`
 line is your informed choice, at plan time only: plan again with `--architecture <id>` (it changes
 this line alone; the rest of a kept plan stays) and write the reason into `.taste-skill/copy.md`:

@@ -362,18 +362,17 @@ export function dealMove({ brief = '', page = '', client = '', recent = [], fact
 }
 
 // ---------------------------------------------------------------- the carriers
-export function readPieces() {
-  const file = path.join(skill, 'assets', 'moves', 'index.json');
+export function readPieces(file = path.join(skill, 'assets', 'moves', 'index.json')) {
   try { const x = JSON.parse(fs.readFileSync(file, 'utf8')); return (Array.isArray(x) ? x : x.pieces || x.moves || []).filter((p) => p && p.id && Array.isArray(p.carries)); } catch { return []; }   // (no kit of moves yet: none)
 }
-export function carriersOf(id, { architectures = null } = {}) {
+export function carriersOf(id, { architectures = null, pieces = null } = {}) {
   const lib = readMoves(), m = lib.moves.find((x) => x.id === id);
   let archs = architectures;
   if (!archs) try { archs = JSON.parse(fs.readFileSync(path.join(skill, 'assets', 'architecture', 'index.json'), 'utf8')); } catch { archs = []; }
   const kind = m?.fact ? FACT_KINDS[m.fact] : FACT_KINDS.none;
   return {
     architectures: archs.filter((a) => (a.carries || []).includes(id)).map((a) => a.id),
-    pieces: readPieces().filter((p) => p.carries.includes(id)),
+    pieces: (pieces || readPieces()).filter((p) => p && Array.isArray(p.carries) && p.carries.includes(id)),
     scenes: kind ? kind.scenes.slice() : [],
   };
 }

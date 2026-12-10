@@ -411,7 +411,7 @@ export const FACT_KINDS = {
   level: { turn: ['change', 'compare'], moves: ['dial'], scenes: ['instrument-dial-stage'] },
   quantity: { turn: ['scale'], moves: ['converter'], scenes: ['instrument-dial-stage', 'powers-of-ten-pullback'] },
   cause: { turn: ['steps', 'change'], moves: ['trail'], scenes: ['window-steps-through-states'] },
-  conversion: { turn: ['change', 'compare'], moves: ['before-after', 'sketch-to-building'], scenes: ['twin-image-scanner', 'scrubbed-transformation-sequence', 'raster-cut'] },
+  conversion: { turn: ['change', 'compare'], moves: ['before-after', 'sketch-to-building'], scenes: ['twin-image-scanner', 'scrubbed-transformation-sequence'] },
   process: { turn: ['steps', 'change'], moves: ['build'], scenes: ['scrubbed-transformation-sequence', 'one-figure-reforms', 'fixed-hero-object', 'product-plays-its-story', 'window-steps-through-states'] },
   choice: { turn: ['compare', 'range'], moves: ['choice'], scenes: ['instrument-dial-stage', 'window-relay-with-stamps'] },
   comparison: { turn: ['compare'], moves: ['race'], scenes: ['instrument-dial-stage', 'twin-image-scanner'] },

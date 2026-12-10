@@ -1849,7 +1849,9 @@ if (cmd === 'deal') {
     // (index-first opens on the list itself: never dealt behind a hero that opens on a picture, an object or a screen; fix-36 item 8)
     ...(LIST_HEROES.includes(hero.id) ? [] : ['picture-hero'])], seed, turn: turn.kinds, big: big?.kind === 'architecture' ? 'scene' : big?.kind, calm: opt('architecture') === 'calm', recent: keep ? [] : recentIds('architectures'), trade,
     // (zoom-through and backdrop-statements open on the client's own photographs over the whole screen: never on stand-ins)
-    exclude: widePhoto ? [] : ['zoom-through', 'backdrop-statements'] };
+    exclude: widePhoto ? [] : ['zoom-through', 'backdrop-statements'],
+    // (only the architectures that carry the dealt move: clean-9a item 3)
+    ...(move ? { move } : {}) };
   let architecture = dealArchitecture({ ...archOpts, force: typeof opt('architecture') === 'string' ? opt('architecture') : null });
   // (a kept plan prints its own architecture: the seed deals it again, and it is taken by name only where that differs)
   if (keep?.architecture && typeof opt('architecture') !== 'string' && architecture.pick.id !== keep.architecture) architecture = dealArchitecture({ ...archOpts, force: keep.architecture });
@@ -1865,6 +1867,19 @@ if (cmd === 'deal') {
     if (big?.kind === 'kit') library.sections = library.sections.filter(s => s.id !== big.id);
     big = { kind: 'architecture', id: architecture.pick.id, row: turn.row || null, hold: 2, beat: turn.beat, shows: turn.kinds[0] || '' };
     motion.scene = null;
+  }
+  // the move's carrier (clean-9a item 3): the architecture that carries it (a held one is the big moment above), else a
+  // piece of assets/moves that carries it, else a scene its fact kind allows (moments.mjs FACT_KINDS), else the builder's
+  // own held stage on the turn. A scene or kit section dealt by the turn's kind that does not carry the move gives its
+  // place to it (r25 Feld: a range scene held the kindergarten while the brewery, the brief's fact, shrank)
+  if (move?.fact && !keep && !architecture.carries) {
+    const carriers = md.carriersOf(move.id), piece = carriers.pieces[0] || null;
+    const sceneCarries = big?.kind === 'scene' && carriers.scenes.includes(big.id);
+    if (!big || piece || !sceneCarries) {
+      if (big?.kind === 'kit') library.sections = library.sections.filter(s => s.id !== big.id);
+      if (big?.kind === 'scene') motion.scene = null;
+      big = { kind: 'own', row: turn.row || null, hold: 2, beat: turn.beat, shows: turn.kinds[0] || '', ...(piece ? { piece: piece.id } : {}) };
+    }
   }
   // the opening move at the top (motion-1; references/motion.md, The opening; scripts/openings.mjs): about half the pages,
   // by the kind, what the client has and the dealt hero it lays on; none beside a scene or a 3D object in the hero, nor
@@ -2088,7 +2103,8 @@ if (cmd === 'deal') {
   // at 12 to 22vw; plan.json keeps the key with no moments (scene-deal.mjs typeEvents stays for a later opt-in)
   const typeEv = { statement: [3.5, 5], hero: 7, moments: [] };
   // what carries the move: the held architecture, the scene, the kit section, or the builder's own held stage on its row
-  const moveCarrier = !move ? null : big?.kind === 'architecture' ? { kind: 'architecture', id: big.id } : big?.kind === 'scene' ? { kind: 'scene', id: big.id } : big?.kind === 'kit' ? { kind: 'kit', id: big.id } : { kind: 'own', ...(big?.row || turn.row ? { row: big?.row || turn.row } : {}) };
+  const moveCarrier = !move ? null : architecture.carries || big?.kind === 'architecture' ? { kind: 'architecture', id: architecture.pick.id } : big?.kind === 'scene' ? { kind: 'scene', id: big.id } : big?.kind === 'kit' ? { kind: 'kit', id: big.id }
+    : big?.piece ? { kind: 'piece', id: big.piece, file: (md.readPieces().find(x => x.id === big.piece) || {}).file || big.piece } : { kind: 'own', ...(big?.row || turn.row ? { row: big?.row || turn.row } : {}) };
   if (move) { move.carrier = moveCarrier; move.row = big?.row || turn.row || null; }
   const plan = {
     ...(move ? { move } : {}),
@@ -2355,12 +2371,13 @@ if (cmd === 'deal') {
   line('scene', motion.scene ? motion.scene + ' ' + (sceneHero ? 'as the hero' : sceneClose ? 'at the close' : sceneOn ? 'on ' + sceneOn + rowShows(sceneOn) + ', that section itself (no pattern or move is dealt there)' : 'in the matching content section') + ': ' + ref + '/assets/scenes/' + motion.scene + '/demo.html. Link scenes.css and ' + motion.scene + '/scene.css and load scenes.js.'
     + (big?.fetch ? ' Fetch ' + big.fetch + ' photographs for this scene (photos.mjs): the page\'s --has photo was counted as stand-ins.' : '')
     + (big?.words ? ' Nothing in --has or --carry fits a picture or list scene, so this type scene carries the page\'s own main claim: its words are that claim, 3 to 6 words, never filler.' : '')
-    + (big?.after ? ' The section after it, ' + big.after.row + ', stands on the inverse ground (' + (palette.bg && color.isDark(palette.bg) ? 'light on this dark page' : 'dark on this light page') + ', --p-inv-bg): the scene\'s column becomes that ground, so keep it there whatever the grounds line suggests.' : '') : big?.kind === 'architecture' ? 'none: the architecture ' + big.id + ' is the page\'s one held stage (the big moment line)' : 'none fits this page\'s material');
+    + (big?.after ? ' The section after it, ' + big.after.row + ', stands on the inverse ground (' + (palette.bg && color.isDark(palette.bg) ? 'light on this dark page' : 'dark on this light page') + ', --p-inv-bg): the scene\'s column becomes that ground, so keep it there whatever the grounds line suggests.' : '') : big?.kind === 'architecture' ? 'none: the architecture ' + big.id + ' is the page\'s one held stage (the big moment line)' : move?.fact && big?.kind === 'own' ? 'none: the ' + move.id + ' move is the page\'s one held stage (the move line)' : 'none fits this page\'s material');
   // the peak of rule 5: one big moment a page, named here so nobody has to find it among the lines above
   const bigShows = big?.beat ? ' · shows: ' + big.beat + (big.shows ? ' (a ' + big.shows + ')' : '') + (turn.row && big.row && big.row !== turn.row ? '; the turn is ' + turn.row + ', where this stage may not stand: show the turn\'s object here, one step on' : '') : '';
   const openingNote = opening ? ' The opening ' + opening.id + ' moves first, on the hero picture itself (1 to 1.6 screens, or 0.7 a beat for an assembly): this stage is the one held stage after it (2 to 4 screens), and nothing else pins.' : ' No opening on this page: the hero stands and this held stage is the one moment of the page.';
   line('big moment', (!big ? 'none dealt: build one yourself, a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll (references/motion.md, The peak); the gate\'s motion-big measures it'
     : big.kind === 'architecture' ? 'the architecture ' + big.id + ' (the architecture line above)' + (big.row ? ', showing the turn on ' + big.row : '') + ': the page\'s one held stage and its peak, held 2 to 4 screens with a new beat about every screen (3 or 4 beats), its picture in the grid (6 or 7 of the 12 columns, at most 55% of the screen, or the product window at its own width), never edge to edge for the whole hold; no scene or pinned kit section is built beside it. Build it first, after the hero, from its skeleton with the client\'s own content at each step; the gate\'s motion-big measures it with motion on (references/architecture.md)'
+    : big.kind === 'own' && move?.fact ? 'your own, on ' + (big.row || 'the section of the ' + big.beat + ' beat') + ': the ' + move.id + ' move (the move line) as a held stage of 2 to 4 screens that walks its axis, a beat a screen, the readout on screen at every beat' + (big.piece ? ', built from <skill>/assets/moves/' + ((md.readPieces().find(x => x.id === big.piece) || {}).file || big.piece) + ' (its demo shows it whole)' : ', the client\'s own object in its states (references/motion.md, The peak)') + '; it is the signature. The gate\'s motion-big measures it'
     : big.kind === 'own' ? 'your own, on ' + (big.row || 'the section of the ' + big.beat + ' beat') + ': no scene or kit section shows a ' + (turn.kinds.join(' or ') || 'change') + ' with this material, so build the turn yourself as a held or scrubbed stage of about 2 screens that changes at least half the screen, the client\'s own object in its states (references/motion.md, The peak); it is the signature. The gate\'s motion-big measures it'
     : big.kind === 'scene' ? 'the scene ' + big.id + (big.row ? ' on ' + big.row : '') + ', in the ' + big.third + ' third of the page, held for ' + big.hold + ' screen' + (big.hold === 1 ? '' : 's') + ' of scroll (the one scene of a page may hold up to 3: its hold option, where its meta.json lists one). It is the page\'s peak: it changes at least half the screen while it is held. It stands where this line says; build it first, before the other sections after the hero, and finish it to the bar of the studied sites; the gate\'s motion-big measures it with motion on (references/motion.md, The peak; references/scenes.md)'
     : 'the kit section ' + big.id + ' on ' + big.row + ': it holds its stage for about ' + big.hold + ' screens of scroll while at least half the screen changes. It stands on that row; build it first, before the other sections after the hero. Keep its pin, its sizes and its range as the file has them (never cut down to a reveal); the gate\'s motion-big measures it with motion on (references/motion.md, The peak)') + bigShows + (big ? openingNote : ''));
@@ -2414,7 +2431,7 @@ if (cmd === 'deal') {
     put('story', cut(get('story')?.first, 200));
     // (with a move, its line stands for the turn line: the move is what the turn shows, on the turn's row; clean-9a item 2)
     if (!plan.move) put('turn', cut(get('turn')?.first, 170));
-    put('move', md.shortMove(plan.move, plan.move?.row ? 'on ' + plan.move.row + ' (the turn)' : 'on the turn (' + (plan.turn?.beat || 'its beat') + ': name its row in the Turn line)').split('<skill>').join(ref));
+    put('move', md.shortMove(plan.move, plan.move?.row ? 'on ' + plan.move.row + (String(plan.move.row).split(' ')[0] === String(plan.turn?.row || '').split(' ')[0] ? ' (the turn)' : '') : 'on the turn (' + (plan.turn?.beat || 'its beat') + ': name its row in the Turn line)').split('<skill>').join(ref));
     put('palette', String(get('palette')?.first || '').replace(/^[^:]*: (?=node )/, ''));   // (its ids are in the command)
     put('type', plan.typeUse + ': ' + cut(get('type use')?.first.replace(/^[^:]*: /, ''), 200));
     put('sizes', cut(get('type scale')?.first, 240));
