@@ -20,6 +20,11 @@
 //           Tracewell and Kalkhof inputs (Newsreader, Gloock before) take their page's sans; dealWordmark keeps a serif
 //           for a winery or a law firm; type.mjs takes an overused face with --page-face, refuses it without, and keeps
 //           --quiet to quiet moves; hero-match FAILs a drawn name at 0.8 of the headline or taller, a composed hero too
+//   item 4  a hero headline you can read: every hero template that takes the quiet scale sets its headline at 40px or
+//           more at 1440 there (live-demo 44, index-first, list-hero, badge-on-field, plain-document 40; the kit's
+//           tokens agree with the manifests), the plan's hero size line for live-demo says 44px, the demos set the
+//           headline at that size on two lines at most; hero-match FAILs a headline under 36px at 1440 (a composed hero
+//           too, a drawn one not)
 //   TASTE_SKILL_TMP=<dir> node tests/clean8-a.mjs [--only 1,2,3,4,5]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -353,6 +358,55 @@ try {
       assert.ok(hs.heroRule(sig).some((f) => f.where === 'hero wordmark'));
       ok('item 3: the layout check reads the hero\'s drawn name (' + sig.mark + 'px beside a ' + sig.px + 'px headline) and hero-match FAILs it');
     } else ok('item 3: hero-match FAILs the drawn name over the headline (the layout check\'s heroSig is not exposed to a page: measured by check.mjs)');
+  }
+
+  // ---------------------------------------------------------------- item 4: a hero headline you can read
+  if (want(4)) {
+    const hs = await imp('scripts/lib/hero-sig.mjs');
+    const { heroes } = hs.loadHeroes(path.join(assets, 'layout'));
+    const KIT_QUIET = 64, low = [], seen = [];
+    for (const h of heroes) {
+      const scales = hs.scalesOf(h);
+      if (!scales.includes('quiet')) continue;
+      // (deal.mjs: a group template with one scale and a size of its own keeps it; else the kit's quiet size)
+      const own = h.file !== 'heroes.json' && scales.length === 1 && Array.isArray(h.h1?.size) && Math.abs(h.h1.size[0] - KIT_QUIET) > 8;
+      const px = own ? h.h1.size[0] : KIT_QUIET;
+      if (px < 40) low.push(h.id + ' ' + px);
+      seen.push(h.id);
+    }
+    assert.deepEqual(low, [], 'hero templates under 40px at the quiet scale: ' + low.join(', '));
+    // the kit's tokens agree with the manifest (heroes-d.css: the clamp's top is the 1440 size)
+    const css = fs.readFileSync(path.join(assets, 'layout', 'heroes-d.css'), 'utf8');
+    for (const [id, tok, px] of [['live-demo', '--hd-h1-demo', 44], ['index-first', '--hd-h1-index', 40], ['list-hero', '--hd-h1-list', 40], ['badge-on-field', '--hd-h1-badge', 40], ['plain-document', '--hd-h1-doc', 40]]) {
+      const decl = css.split(/\r?\n/).find((l) => l.trim().startsWith(tok + ':')) || '', nums = (decl.split('clamp(')[1] || '').split(')')[0].match(/[0-9.]+/g) || [];
+      const m = nums.length === 4 ? [decl, nums[0], nums[3]] : null;
+      assert.ok(m && +m[2] === px, id + ': ' + tok + ' tops at ' + (m && m[2]) + 'px');
+      assert.deepEqual(heroes.find((h) => h.id === id).h1.size, [px, +m[1]], id + ': the manifest names the token\'s sizes');
+    }
+    ok('item 4: ' + seen.length + ' hero templates take the quiet scale, every one at 40px or more at 1440 (live-demo 44, index-first, list-hero, badge-on-field, plain-document 40; were 26, 26, 32, 30, 32)');
+    // the plan's hero size line
+    const { out } = plan('live-demo', ['--brief', CALM.trace[0], '--page', 'software', '--trade', 'devtool', '--has', 'ui,command', '--action', 'link', '--hero', 'live-demo', '--seed', 'c8a-ld'], { verbose: false });
+    assert.match(line(out, 'hero size'), /about 44px at 1440/, 'the hero size line: ' + line(out, 'hero size'));
+    // hero-match on measured heroes
+    const tw = { text: 'left', align: 'left', media: 'behind', h1: 'quiet', px: 26, words: 7, second: 16 };
+    assert.deepEqual(hs.heroRule(tw, { composed: true }).map((f) => f.where), ['hero headline small'], 'r24 Tracewell\'s 26px note, a composed hero');
+    assert.deepEqual(hs.heroRule({ ...tw, px: 44 }), [], 'live-demo at 44px passes');
+    assert.deepEqual(hs.heroRule({ ...tw, px: 16, drawn: true }), [], 'a drawn headline is measured by its drawing');
+    // the demos in Chrome at 1440: the headline at its size, two lines at most, no hero-match rule
+    const C = await browser(), tab = await C.openTab(), got = [];
+    for (const id of ['live-demo', 'index-first', 'list-hero', 'badge-on-field', 'plain-document']) {
+      await tab.goto(C.url('assets/layout/hero-' + id + '.html'));
+      await new Promise((r) => setTimeout(r, 400));
+      const sig = await tab.eval(`(async () => { await (document.fonts ? document.fonts.ready : 0); if (!window.lyRules) { const s = document.createElement('script'); s.src = '/assets/layout/layout-check.js'; document.head.append(s); await new Promise((r) => { s.onload = r; s.onerror = r; }); }
+        const h = document.querySelector('.hero'), h1 = h.querySelector('h1'), rs = [...h1.getClientRects()]; const sig = window.lyRules.heroSig(h);
+        const r = document.createRange(); r.selectNodeContents(h1); const tops = new Set([...r.getClientRects()].filter((q) => q.width > 2).map((q) => Math.round(q.top))); return { ...sig, lines: tops.size }; })()`);
+      assert.ok(sig.px >= 40, id + ': the headline at ' + sig.px + 'px');
+      assert.ok(sig.lines <= 2, id + ': ' + sig.lines + ' lines');
+      assert.deepEqual(hs.heroRule(sig).filter((f) => /small|wordmark/.test(f.where)), [], id);
+      got.push(id + ' ' + sig.px + 'px/' + sig.lines);
+    }
+    await tab.close();
+    ok('item 4: the plan says "about 44px at 1440" for live-demo; hero-match FAILs r24 Tracewell\'s 26px headline (composed), passes a drawn one; the demos at 1440: ' + got.join(', '));
   }
 } catch (e) { failed = e; }
 finally {

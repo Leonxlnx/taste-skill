@@ -543,6 +543,8 @@ window.lyRules = (() => {
       words: said.trim().split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length,
       second: Math.round(second),
       ...(mark ? { mark: Math.round(mark) } : {}),
+      // the headline is drawn (an svg, img or canvas in the h1) or shows no line of its own: its font size says nothing
+      ...(h1.querySelector('svg, img, canvas') || !lines.length ? { drawn: true } : {}),
       // the share of the most hidden letter of the headline under a picture in front of it (heroLetters)
       ...(() => { const c = heroLetters(hero); return c ? { cover: Math.round(c.share * 100) / 100 } : {}; })(),
     };
