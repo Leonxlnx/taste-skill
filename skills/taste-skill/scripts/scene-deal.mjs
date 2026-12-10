@@ -542,7 +542,7 @@ export function dealColour(o = {}) {
   if (calm && has && !mutedBlock(pal.accent)) { delete w['colour-blocks']; if (!Object.values(w).some((x) => x > 0)) w = dark ? { 'dark-stage': 1 } : { 'ink-and-paper': 1 }; }
   // (a calm page whose dealt close stands on the brand ground itself: that close is the page's one block, so the colour
   // idea is colour blocks and no other ground joins it; start.mjs deals such a close only in a muted brand colour)
-  if (calm && o.closeBrand && has && mutedBlock(pal.accent) && !(Array.isArray(o.scenes) && o.scenes.length && calmBlockAt(o.scenes, { held: o.held }) < 0)) w = { 'colour-blocks': 1 };
+  if (calm && o.closeBrand && has && mutedBlock(pal.accent) && !(Array.isArray(o.scenes) && o.scenes.length && calmBlockAt(o.scenes, { held: o.held, closeBrand: true }) < 0)) w = { 'colour-blocks': 1 };
   const list = Object.entries(w).filter(([, n]) => n > 0), tot = list.reduce((n, [, x]) => n + x, 0);
   let r = rand() * tot, id = list[0][0];
   for (const [k, n] of list) { r -= n; if (r <= 0) { id = k; break; } }
@@ -592,12 +592,13 @@ function ideaGrounds(scenes, big, o) {
     if (at >= 0) g[at] = '--p-accent';
     return g;
   } else if (idea === 'colour-blocks') {
-    // two neighbouring scenes that show their ground, where the colour reads best: a display line, a quiet spread, the
-    // prices or the form before an object or a screen; the later pair on a tie
-    const W = { display: 2, quiet: 2, practical: 2, split: 2, object: 1, screen: 1, bleed: 0 };
+    // two neighbouring scenes that show their ground, where the colour reads best: a display line, a quiet spread or a
+    // split before an object or a screen; the later pair on a tie. Never a practical scene (clean-9c item 1; r25 Osteria:
+    // the booking form on the brand colour, "half a screen of dead green"): a form or the prices stand on the page ground
+    const W = { display: 2, quiet: 2, split: 2, object: 1, screen: 1, bleed: 0 };
     let best = -1;
-    for (let i = 1; i + 1 < n; i++) { const s = count(i, i + 1) * 10 + (W[scenes[i].role] || 0) + (W[scenes[i + 1].role] || 0); if (s >= best) { best = s; a = i; b = i + 1; } }
-    if (a === undefined) a = b = n - 1;
+    for (let i = 1; i + 1 < n; i++) { if (scenes[i].role === 'practical' || scenes[i + 1].role === 'practical') continue; const s = count(i, i + 1) * 10 + (W[scenes[i].role] || 0) + (W[scenes[i + 1].role] || 0); if (s >= best) { best = s; a = i; b = i + 1; } }
+    if (a === undefined) { const i = [...scenes.keys()].reverse().find((j) => j > 0 && scenes[j].role !== 'practical'); a = b = i ?? n - 1; }
   } else {
     // a dark stage, glaze grounds, ink and paper: the turn and the scene after it (before it when that one is the practical
     // one), grown along the page until two scenes of the run show their ground
@@ -613,15 +614,22 @@ function ideaGrounds(scenes, big, o) {
   return g;
 }
 /* the one block of a calm page's colour blocks (clean-8a item 1; r24 Tracewell: #pricing and #close in safety orange, "a
-   dead lower half"): one scene of about 1.2 screens at most, the page's end, as the clean refs set their second ground
-   (TE's black finale, Casa Momo's cream end; a block between two sections of the page ground is the back and forth of
-   clean-6a item 5): the last scene, when it shows its ground and is no held stage (2 to 4 screens); a hero on the brand
-   ground is the block itself. -1: no place for one (the deal takes another colour idea). o: held, heroBrand */
+   dead lower half"): one scene of about 1.2 screens at most, near the page's end, as the clean refs set their second
+   ground (TE's black finale, Casa Momo's cream end); a hero on the brand ground is the block itself. Only a scene whose
+   content fills its block (clean-9c item 1; r25 Osteria f12-13: the booking form on a flat olive slab, "half a screen of
+   dead green"): a split (a picture beside the words) or an object scene, never a form, prices or a lone line (a practical,
+   quiet or display scene), a bleed or the held stage: the last scene when it is one, else the latest one in the back half.
+   A dealt close part made for the brand ground (o.closeBrand) is the block on the last scene. -1: no place for one (the
+   deal takes another colour idea). o: held, heroBrand, closeBrand */
+export const BLOCK_FILLS = new Set(['split', 'object']);
 export function calmBlockAt(scenes = [], o = {}) {
   if (o.heroBrand) return 0;
   const n = scenes.length, last = scenes[n - 1];
-  if (n < 2 || !last || last.role === 'bleed' || (o.held && last.id === o.held)) return -1;
-  return n - 1;
+  if (n < 2 || !last) return -1;
+  const fits = (s) => !!s && BLOCK_FILLS.has(s.role) && !(o.held && s.id === o.held);
+  if (o.closeBrand && last.role !== 'bleed' && !(o.held && last.id === o.held)) return n - 1;
+  for (let i = n - 1; i >= Math.max(1, Math.ceil(n / 2)); i--) if (fits(scenes[i])) return i;
+  return -1;
 }
 const IDEA_NAME = { 'colour-blocks': 'colour blocks', 'dark-stage': 'dark stage', 'day-passes': 'day passes', 'one-field': 'one field', 'ink-and-paper': 'ink and paper', 'glaze-grounds': 'glaze grounds' };
 export function colourLines(idea, scenes = [], o = {}) {
@@ -631,8 +639,8 @@ export function colourLines(idea, scenes = [], o = {}) {
   const named = (ids) => ids.length > 1 && ids[0] === scenes[0]?.id && ids[1] !== scenes[1]?.id ? 'the hero ' + ids[0] + ' and ' + ids.slice(1).join(', ') : ids.join(', ');
   const what = {
     // (clean-4 item 2, r22 Osteria: the brand red dulled to maroon under bright red buttons, two reds fighting)
-    'colour-blocks': idea.calm ? (named(acc) || 'one scene') + ' in the brand colour itself, muted, the page’s end (--p-accent edge to edge, about ' + BLOCK.screens + ' screens at most; never a second section, the held stage or its half), every word and the button there in its ink (--p-accent-ink: the button filled in the ink at 4.5:1 or more, its label in the brand colour, never a lighter tint of it); every other scene on the page ground'
-      : (named(acc) || 'two neighbouring scenes') + ' in the brand colour itself (--p-accent edge to edge, never a deeper or duller shade of it), every word and the button there in its ink (--p-accent-ink: the button filled in the ink, its label in the brand colour), never the brand colour or a second shade of it on it' + (inv.length ? '; ' + inv.join(', ') + ' on the palette’s opposite ground' : '') + '; every other scene on the page ground',
+    'colour-blocks': idea.calm ? (named(acc) || 'one scene') + ' in the brand colour itself, muted, filled by its content (--p-accent edge to edge, about ' + BLOCK.screens + ' screens at most; never a form, a second section, the held stage or its half), every word and the button there in its ink (--p-accent-ink: the button filled in the ink at 4.5:1 or more, its label in the brand colour, never a lighter tint of it); every other scene on the page ground'
+      : (named(acc) || 'two neighbouring scenes') + ' in the brand colour itself (--p-accent edge to edge, never a deeper or duller shade of it, never under a form), every word and the button there in its ink (--p-accent-ink: the button filled in the ink, its label in the brand colour), never the brand colour or a second shade of it on it' + (inv.length ? '; ' + inv.join(', ') + ' on the palette’s opposite ground' : '') + '; every other scene on the page ground',
     'dark-stage': idea.dark || (scenes.length && inv.length === scenes.length) ? 'the page is the stage: every scene on the dark ground' + (idea.dark ? ' or its shade' : ' (--p-inv-bg, ink --p-inv-ink)') + ', the pictures and the screen lit on it; no white or pale panel anywhere, prices and forms included'
       : 'the experience and the big piece stand on the dark ground (' + (named(inv) || 'the dealt scenes') + ': --p-inv-bg, ink --p-inv-ink), lit from one side; the rest of the page stays on the light ground',
     'day-passes': 'the page turns from light to dark once, ' + (inv.length ? 'at ' + inv[0] + ', ' : '') + 'and stays dark to the close, never back (' + (inv.join(', ') || 'the dealt scenes') + ' on --p-inv-bg); scene.js mixes the turn over the border, pictures graded to their hour',

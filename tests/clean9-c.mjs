@@ -1,0 +1,159 @@
+#!/usr/bin/env node
+// clean9-c (clean-9 Part C, 10 Dec, from round 25): the finish. Each item's fault on a fixture (and on the r25 page, read
+// from E:\tasteskill-test-255 when it is there) FAILs or WARNs, the fixed case passes.
+//   item 1  a form never stands on a coloured slab: form-slab FAILs a booking form on the brand colour, block-empty a
+//           coloured block whose content fills under 60% of it, field-contrast a field whose edge reads under 2:1 off
+//           the page ground (r25 Osteria f12-13: the olive slab, its fields at 1.7:1, 60% dead field); the same form on
+//           the page ground and a coloured block filled by a picture beside the words pass, as does the kit's field
+//           (--field-line) on a dark panel; the deal puts a calm page's one block on a scene its content fills (a split
+//           or an object, never a practical, quiet or display scene) and a loud page's pair never on a practical scene
+//   TASTE_SKILL_TMP=<dir> node tests/clean9-c.mjs [--only 1,2,...]
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
+import { createStaticServer, listenLocal } from '../skills/taste-skill/scripts/lib/serve.mjs';
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const skill = path.join(ROOT, 'skills', 'taste-skill');
+const assets = path.join(skill, 'assets');
+const tmpBase = process.env.TASTE_SKILL_TMP || os.tmpdir();
+fs.mkdirSync(tmpBase, { recursive: true });
+const work = fs.mkdtempSync(path.join(tmpBase, 'clean9c-'));
+const ok = (m) => console.log('ok - ' + m);
+const only = (() => { const i = process.argv.indexOf('--only'); return i < 0 ? null : new Set(String(process.argv[i + 1] || '').split(',')); })();
+const want = (n) => !only || only.has(String(n));
+const R25 = process.env.R25_PAGES || 'E:/tasteskill-test-255';
+const r25 = (name) => { const d = path.join(R25, name); return fs.existsSync(path.join(d, 'index.html')) ? d : null; };
+const sc = await import(pathToFileURL(path.join(skill, 'scripts', 'screen-checks.mjs')).href);
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// one Chrome told it is Chrome (the kit's motion runs, as in the gate's live tab); a site folder whose assets are the
+// skill's own (a junction), and the r25 pages served read-only from their own folders
+let chrome = null;
+const servers = [];
+const serve = async (dir) => { const s = createStaticServer(dir, { page: path.join(dir, 'index.html') }); const port = await listenLocal(s, 5660 + servers.length * 3, 5662 + servers.length * 3); servers.push(s); return port; };
+const browser = async () => {
+  if (chrome) return chrome;
+  const site = path.join(work, 'site');
+  fs.mkdirSync(site, { recursive: true });
+  fs.symlinkSync(assets, path.join(site, 'assets'), process.platform === 'win32' ? 'junction' : 'dir');
+  const port = await serve(site);
+  const b = startChrome({ base: path.join(work, 'chrome'), args: ['--hide-scrollbars', '--mute-audio', ...CPU_GL, '--window-size=1440,900'] });
+  await b.ready;
+  const ua = String((await b.call('Browser.getVersion', {})).userAgent || '').replace(/HeadlessChrome/g, 'Chrome');
+  const tab = async (url, o = {}) => {
+    const { targetId } = await b.call('Target.createTarget', { url: 'about:blank' });
+    const { sessionId } = await b.call('Target.attachToTarget', { targetId, flatten: true });
+    const S = (m, p = {}) => b.call(m, p, sessionId, 600000);
+    await S('Page.enable'); await S('Runtime.enable');
+    await S('Emulation.setUserAgentOverride', { userAgent: ua });
+    await S('Emulation.setDeviceMetricsOverride', { width: o.w || 1440, height: o.h || 900, deviceScaleFactor: 1, mobile: (o.w || 1440) < 700 });
+    if (o.reduced) await S('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    await S('Page.navigate', { url });
+    const ev = async (x) => { const r = await S('Runtime.evaluate', { expression: x, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
+    for (let i = 0; i < 150; i++) { await sleep(100); if (await ev('document.readyState === "complete"').catch(() => false)) break; }
+    await ev('(async () => { try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]); } catch {} document.documentElement.style.scrollBehavior = "auto"; await new Promise((r) => setTimeout(r, 1200)); return 1; })()');
+    return { ev, send: S, close: () => b.call('Target.closeTarget', { targetId }) };
+  };
+  const open = (file, html, o) => { if (html) fs.writeFileSync(path.join(site, file), html); return tab('http://127.0.0.1:' + port + '/' + file, o); };
+  const page = async (dir, o) => tab('http://127.0.0.1:' + (await serve(dir)) + '/index.html', o);
+  chrome = { b, open, page, site };
+  return chrome;
+};
+// a probe of screen-checks.mjs run in a page, and its findings
+const probe = async (t, name, arg = '') => t.ev('(' + sc[name].toString() + ')(' + arg + ')');
+const N = JSON.stringify(sc.SCREENS);
+const checks = (F) => F.map((f) => f.check);
+
+// a kit page: the palette of r25 Osteria (cream, olive brand colour), system.css, the sections given
+const kitPage = (body, o = {}) => `<!doctype html><html lang="en" data-type="${o.type || 'place'}"${o.attrs || ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>fixture</title>
+<style>:root {
+  --p-bg: #f7f5ef; --p-surface: #e3e1db; --p-ink: #3d4038; --p-muted: #424242;
+  --p-accent: #3e5004; --p-accent-ink: #ffffff; --p-action: #3e5004; --p-action-ink: #ffffff;
+  --p-inv-bg: #3d4038; --p-inv-surface: #4f524a; --p-inv-ink: #f7f5ef; --p-inv-muted: #f5f5f5;
+  --p-inv-accent: #f7f5ef; --p-inv-accent-ink: #111111; --p-inv-action: #f7f5ef; --p-inv-action-ink: #111111;
+  --font-display: system-ui, sans-serif; --font-text: system-ui, sans-serif; } ${o.css || ''}</style>
+<link rel="stylesheet" href="assets/system.css">${o.head || ''}</head><body>
+<header class="nav"><div class="wrap nav__inner" style="display:flex;justify-content:space-between;align-items:center;height:72px"><a class="nav__logo" href="#top">Osteria Lume</a><nav class="nav__links" style="display:flex;gap:24px"><a href="#room">The room</a><a href="#menu">Menu</a></nav><a class="btn btn--primary" href="#book">${o.navAction || 'Book a table'}</a></div></header>
+<main id="top">${body}</main><footer class="footer"><div class="wrap"><p>Leipzig-Plagwitz</p></div></footer>${o.tail || ''}</body></html>`;
+const hero = `<section class="hero" id="hero" style="min-height:100vh;display:grid;align-content:center"><div class="wrap"><h1>Come hungry at six</h1><p>Fresh pasta every afternoon, wine from small growers.</p></div></section>`;
+const fill = (id, h = 900) => `<section class="section" id="${id}" style="min-height:${h}px"><div class="wrap"><h2>The room seats forty</h2><p>Long tables, low light, one cook at the pass and the pasta made by hand each afternoon.</p></div></section>`;
+const bookForm = `<form class="form" action="mailto:book@osteria.example" method="post">
+  <div class="field"><label for="f-date">Evening</label><input id="f-date" name="date" type="date"></div>
+  <div class="field"><label for="f-time">Time</label><select id="f-time" name="time"><option>18:00</option><option>19:00</option></select></div>
+  <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name"></div>
+  <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+  <div class="btn-row"><button class="btn btn--primary" type="submit">Book a table by email</button></div></form>`;
+// r25 Osteria's close: the booking form on the brand colour, the section padded far past its form
+const slabClose = `<section class="section closing ground-brand" id="book" style="padding-block:170px 190px"><div class="wrap"><div style="max-width:820px;margin-inline:auto"><h2 style="text-align:center">Six o'clock, Tuesday to Saturday</h2><p style="text-align:center">Pick an evening and a time.</p>${bookForm}</div></div></section>`;
+const pageClose = `<section class="section closing" id="book"><div class="wrap"><h2>Six o'clock, Tuesday to Saturday</h2><p>Pick an evening and a time.</p>${bookForm}</div></section>`;
+const photo = (w, h) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="#7a6a58"/><circle cx="${w / 2}" cy="${h / 2}" r="${h / 3}" fill="#b89a74"/></svg>`)}`;
+// a coloured block its content fills: a picture beside the words in the grid
+const splitBlock = `<section class="section ground-brand" id="wine" style="padding-block:96px"><div class="wrap" style="display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center"><div style="grid-column:1/span 5"><h2>120 natural wines, give or take</h2><p>From growers we visit, poured by the glass.</p></div><img src="${photo(1400, 1000)}" alt="Glasses of wine in low light" style="grid-column:6/-1;width:100%;aspect-ratio:7/5;object-fit:cover" width="1400" height="1000"></div></section>`;
+
+let failed = null;
+try {
+  // ---------------------------------------------------------------- item 1: a form never stands on a coloured slab
+  if (want(1)) {
+    const { open, page } = await browser();
+    const run = async (file, html) => { const t = await open(file, html); try { const X = await probe(t, 'formGroundProbe', N); return { X, F: sc.formGroundFindings(X) }; } finally { await t.close(); } };
+    const bad = await run('i1-slab.html', kitPage(hero + fill('room') + fill('menu') + slabClose));
+    assert.deepEqual([...new Set(checks(bad.F))].sort(), ['block-empty', 'form-slab'], 'the booking form on the olive slab: ' + bad.F.map((f) => f.check + ': ' + f.msg).join(' | '));
+    const blk = bad.X.blocks.find((b) => b.sel === '#book');
+    assert.ok(blk && blk.fill < 0.6, '#book fills ' + (blk && blk.fill));
+    // (the kit's own field on the slab holds its edge: --field-line; a field drawn in the old hairline does not)
+    assert.ok(!bad.F.some((f) => f.check === 'field-contrast'), 'the kit\'s field on the slab holds 2:1: ' + bad.F.filter((f) => f.check === 'field-contrast').map((f) => f.msg).join(' | '));
+    const dim = await run('i1-dim.html', kitPage(hero + fill('room') + slabClose, { css: '.field :is(input, select) { border-color: color-mix(in oklab, var(--ink) 20%, transparent) !important; }' }));
+    assert.ok(dim.F.some((f) => f.check === 'field-contrast' && /1\.\d\d:1/.test(f.msg)), 'a field in the old 20% hairline on the slab: ' + dim.F.map((f) => f.msg).join(' | '));
+    const good = await run('i1-good.html', kitPage(hero + fill('room') + splitBlock + fill('menu') + pageClose));
+    assert.deepEqual(good.F.map((f) => f.check + ': ' + f.msg), [], 'the form on the page ground and a filled block');
+    assert.ok(good.X.blocks.some((b) => b.sel === '#wine' && b.fill >= 0.6), 'the split block fills 60% or more: ' + JSON.stringify(good.X.blocks.find((b) => b.sel === '#wine')));
+    // the kit's field on a dark panel (a ground other than the page's) holds 2:1 and 4.5:1
+    const panel = await run('i1-panel.html', kitPage(hero + fill('room') + `<section class="section" id="book"><div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:24px"><div class="ground-inverse" style="padding:48px"><h2>Write to us</h2>${bookForm}</div><img src="${photo(1200, 900)}" alt="The room" style="width:100%" width="1200" height="900"></div></section>`));
+    assert.deepEqual(panel.F.filter((f) => f.check === 'field-contrast').map((f) => f.msg), [], 'the kit\'s field on the dark panel');
+    ok('item 1: form-slab and block-empty FAIL the booking form on the olive slab (' + Math.round((1 - blk.fill) * 100) + '% dead field), field-contrast a field in the old hairline there; the kit\'s field holds 2:1 on the slab and a dark panel; the form on the page ground and a block filled by a picture beside the words pass');
+    const dir = r25('r25-fable-osteria-lume');
+    if (dir) {
+      const t = await page(dir);
+      try {
+        const X = await probe(t, 'formGroundProbe', N), F = sc.formGroundFindings(X);
+        for (const c of ['form-slab', 'block-empty', 'field-contrast']) assert.ok(F.some((f) => f.check === c && /#book|close__form/.test(f.sel)), 'r25 Osteria: ' + c + ' on #book: ' + F.map((f) => f.check + ' ' + f.sel).join(', '));
+        ok('item 1: the r25 Osteria page: ' + F.map((f) => f.check).filter((c, i, a) => a.indexOf(c) === i).join(', ') + ' on #book');
+      } finally { await t.close(); }
+    } else console.log('skip - item 1: the r25 Osteria page is not on this machine');
+
+    // the deal: a calm page's one block on a scene its content fills; a loud page's pair off the practical scenes
+    const sd = await import(pathToFileURL(path.join(skill, 'scripts', 'scene-deal.mjs')).href);
+    const S = (roles) => roles.map((role, i) => ({ id: '#s' + i, role }));
+    assert.equal(sd.calmBlockAt(S(['bleed', 'split', 'quiet', 'split', 'bleed', 'practical'])), 3, 'Osteria\'s shape: the block on the last split before the form close, never the form');
+    assert.equal(sd.calmBlockAt(S(['bleed', 'quiet', 'display', 'quiet', 'practical'])), -1, 'no scene that a block fills: no colour blocks');
+    assert.equal(sd.calmBlockAt(S(['bleed', 'split', 'quiet', 'object'])), 3, 'an object scene at the end takes it');
+    assert.equal(sd.calmBlockAt(S(['bleed', 'split', 'quiet', 'split', 'object']), { held: '#s4' }), 3, 'never the held stage');
+    assert.equal(sd.calmBlockAt(S(['bleed', 'split', 'quiet', 'practical']), { closeBrand: true }), 3, 'a close part made for the brand ground is the block');
+    const FAM = ['feature', 'pricing', 'photo-gallery', 'editorial-statement', 'split', 'faq', 'testimonial', 'steps', 'story'];
+    let calmN = 0, loudN = 0;
+    for (let n = 5; n <= 9; n++) for (let s = 0; s < 8; s++) {
+      const rows = Array.from({ length: n }, (_, i) => ({ id: '#r' + i, family: i === 0 ? 'hero' : i === n - 1 ? 'closing-action' : FAM[(i * 5 + s * 3 + n) % FAM.length], shows: 'the subject', form: i === n - 1 }));
+      const picture = { id: 'photo', family: 'photo' }, page2 = 'place';
+      const big = sd.dealBig({ page: page2, picture, photoPage: true, heroRow: '#r0', afterHero: '#r1' });
+      const scenes = sd.dealScenes(rows, big, { page: page2, picture, seed: 'c9' + n + s });
+      for (const calm of [true, false]) {
+        const g = sd.sceneGrounds(scenes, big, { idea: 'colour-blocks', dark: false, calm });
+        scenes.forEach((x, i) => { if (g[i] === '--p-accent') assert.notEqual(x.role, 'practical', (calm ? 'calm' : 'loud') + ': the brand colour under the practical ' + x.id + ': ' + scenes.map((y, j) => y.role + ' ' + g[j]).join(' · ')); });
+        if (calm) { const at = g.indexOf('--p-accent'); if (at > 0) { assert.ok(sd.BLOCK_FILLS.has(scenes[at].role), 'calm: the block on a ' + scenes[at].role); calmN++; } }
+        else if (g.includes('--p-accent')) loudN++;
+      }
+    }
+    assert.ok(calmN > 0 && loudN > 0, 'blocks dealt: calm ' + calmN + ', loud ' + loudN);
+    ok('item 1: the deal: a calm page\'s block on a split or an object scene (' + calmN + ' of 40 row sets), never a form, prices or a lone line; a loud page\'s pair never on a practical scene (' + loudN + ')');
+  }
+} catch (e) { failed = e; }
+finally {
+  try { await chrome?.b.close(); } catch {}
+  for (const s of servers) { try { s.close(); } catch {} }
+}
+if (failed) { console.error(failed); process.exitCode = 1; }
+else console.log('clean9-c: all passed');

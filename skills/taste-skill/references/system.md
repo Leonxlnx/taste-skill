@@ -176,6 +176,10 @@ One recipe for every form (booking, enquiry, call request, newsletter); `starter
   brief gives one; system.js posts to it. Without one the form's `action` is a `mailto:` on
   `.example` (`hello@brand.example`, `copy.md`): a stand-in, listed in the report as the address
   the client must supply. Keep a message field and its submit group on separate full rows with `.field--full`. Keep the main action’s wording on submit and let it say that an email opens (“Email the booking”, “Book a table by email”, “Write to the studio”); no helper sentence under it.
+- **Where it stands:** on the page ground, a booking or close form too (clean-9c; r25 Osteria f12-13: the booking form
+  on a flat olive slab, "dim fields, tiny button, half a screen of dead green"): never on the brand colour or another
+  coloured block. A field's edge is `--field-line` (the ground's ink at 36%: 2:1 or more on any ground) and its words
+  the ground's ink; on a panel or a dark run its edge and words hold the same [form-slab, field-contrast].
 - **Size:** fields 48px with labels at 14px and 16px text (on the phone too, so the browser never
   enlarges the page), tap targets 44px, six fields at most, one column under 640.
 - **Labels you can see:** every field has a `<label for>` above it, in words that say what goes in

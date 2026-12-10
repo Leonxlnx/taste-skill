@@ -335,6 +335,7 @@ import { rulesMod, motionRuleMod } from './rule-checks.mjs';
 import { finishMod } from './finish-checks.mjs';
 import { pictureLangMod, phoneFitMod } from './picture-phone-checks.mjs';
 import { studyMod } from './study-checks.mjs';
+import { screenMod } from './screen-checks.mjs';
 import { COMPOSED, composedProbe, licence } from './lib/composed.mjs';
 import { frameMatches } from './lib/parts.mjs';
 import { deadline, deadlineMs } from './lib/deadline.mjs';
@@ -4570,6 +4571,7 @@ async function run(ctx) {
 const MODULES = [visualMod, addressMod, rhythmMod, motionMod, areaMod, basicsMod, storyMod, choiceMod, rulesMod, motionRuleMod, finishMod];
 MODULES.push(pictureLangMod, phoneFitMod);   // round 13's pictures and phone (picture-phone-checks.mjs)
 MODULES.push(studyMod);   // the study's measures: picture cover, words, scale (study-checks.mjs), each WARN
+MODULES.push(screenMod);   // the finish of round 25: a form on a slab, hand-overs, twin actions, labels (screen-checks.mjs)
 
 const OUT = opt('out', null);
 // the page's own file when a local page is checked (the story block reads the plan and the copy notes beside it)
