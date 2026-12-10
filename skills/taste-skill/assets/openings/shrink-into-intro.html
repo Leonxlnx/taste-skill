@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- opening: shrink-into-intro (references/motion.md, The opening; assets/openings/index.json). The full-screen hero photograph shrinks into the intro's picture (about half the width) over 1.5 screens; 3 to 5 photographs cross on the way, one every 0.3 screen, for a place, one alone for a studio; the intro's heading waits beside where it lands. Place, hotel, studio (Vineyard, PDA).
+     Lay it on the dealt hero: copy the hero section of its template as the PLAN says, then add what this file marks
+     (data-opening on the hero, the crossing photographs as img[data-op-cross] beside .hero__bg, the last one the intro's own picture), and build the section after it from the second block below. Every [bracket] is
+     replaced before the page ships. Without script, under 768px and with reduced motion the hero and the next section
+     stand as a plain stack, each picture in its place. Demo with real content: demo/shrink-into-intro.html. -->
+<html lang="[en]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<!-- the block start.mjs css prints (fonts, system.css, layout.css, the hero's stylesheet), then: -->
+<link rel="stylesheet" href="openings.css">
+</head>
+<body>
+<header class="nav">[the dealt nav]</header>
+<main id="top">
+  <!-- a hero whose photograph fills it (img.hero__bg: the bleed heroes, the place hero's bleed form, the photo hero) -->
+  <section class="hero hero--[dealt id]" data-opening="shrink-into-intro" [the template's attributes]>
+    <img class="hero__bg" src="[the arrival: the land, the street, the building]" alt="[...]" fetchpriority="high">
+    <img data-op-cross src="[on the way: the road, the door]" alt="" loading="lazy">
+    <img data-op-cross src="[the intro's own picture, the same file as below]" alt="" loading="lazy">
+    [the template's .wrap with the hero's words]
+  </section>
+
+  <!-- the intro, held under the hero while the picture lands on [data-op-land] -->
+  <section class="section" data-op-next id="[intro]" aria-labelledby="[intro]-h">
+    <div class="op-stage">
+      <div class="wrap op-intro">
+        <div class="op-intro__text">
+          <h2 id="[intro]-h">[The intro's heading, 2 to 7 words]</h2>
+          <p>[One or two sentences: what the place is, one hard fact.]</p>
+          <a class="link" href="#[next]">[Where to go next]</a>
+        </div>
+        <figure class="op-intro__pic" data-op-land><img src="[the intro's picture]" alt="[...]"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- the dealt sections follow, plain: no other pinned piece on a page with an opening (one held stage after it at most) -->
+</main>
+<footer>[the dealt footer]</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="openings.js"></script>
+</body>
+</html>

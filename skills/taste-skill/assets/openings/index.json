@@ -1,0 +1,51 @@
+{
+  "about": "The opening moves (references/motion.md, The opening): one move on the subject at the top of the page, laid on the dealt hero and the section after it. 11 of 14 admired sites move the hero's own picture within the first two screens (research dec10 motion-refs). scripts/openings.mjs deals one on about half the pages, by the kind, what the client has and the dealt hero; start.mjs prints it on the plan's opening line.",
+  "runtime": ["openings.css", "openings.js"],
+  "openings": [
+    {
+      "id": "shrink-into-intro", "file": "shrink-into-intro.html", "demo": "demo/shrink-into-intro.html",
+      "from": ["Vineyard Hotel", "PDA Architecture"],
+      "line": "the full-screen hero photograph shrinks into the intro's picture beside its heading",
+      "numbers": "1.5 screens; the picture lands at about half the width (columns 6 to 12) by 0.85; 3 to 5 photographs cross on the way, one every 0.3 screen, for a place, one alone for a studio; the words leave by 0.3",
+      "kinds": ["place", "service"], "trades": ["hotel", "restaurant", "cafe", "wellness", "studio", "agency", "workshop"],
+      "needs": "photographs of the place or the work: the arrival, 2 to 4 on the way, the intro's own picture",
+      "hero": "bleed", "has": ["photo"]
+    },
+    {
+      "id": "camera-push", "file": "camera-push.html", "demo": "demo/camera-push.html",
+      "from": ["Mercury", "ERA Residence"],
+      "line": "the camera goes into the hero picture's subject and the next chapter opens where it opens",
+      "numbers": "1.5 screens; scale 1 to 1.6-2 about the subject (never past 1.3 screen pixels a file pixel); the words leave by 0.3; the next chapter shows in the subject's window from 0.5 and fills the stage by 1",
+      "kinds": ["software", "tech", "product", "place"],
+      "needs": "a picture with a subject to go into (the desk and its laptop, the facade and its door, the product window) and the chapter behind it (the product's own view, the room)",
+      "hero": "picture", "has": ["ui", "photo", "product"]
+    },
+    {
+      "id": "reel-from-words", "file": "reel-from-words.html", "demo": "demo/reel-from-words.html",
+      "from": ["Exo Ape", "Rejouice"],
+      "line": "the work between two words of the headline opens to the whole screen as the words part",
+      "numbers": "1.5 screens; the reel at about a quarter size between the words (or under them) to the whole screen; the words part 30 to 40vw, beside its edges, and leave at the end; the film plays at that size",
+      "kinds": ["service", "place"], "trades": ["studio", "agency", "venue"],
+      "needs": "the work as a film or one strong photograph; a headline of the name or two to four words",
+      "hero": "words", "has": ["photo", "film"]
+    },
+    {
+      "id": "sheet-rises", "file": "sheet-rises.html", "demo": "demo/sheet-rises.html",
+      "from": ["Tengile MalaMala", "Terminal Industries", "White Desert"],
+      "line": "the hero picture holds while the next section rises over it with a shaped edge",
+      "numbers": "1 to 1.6 screens (the hero's screen and a 0.3 screen gap); the edge a fog of the next section's ground (55vh), a straight edge with one notch (32px), or the subject's own line; the words leave by 0.45",
+      "kinds": ["place", "product", "tech"],
+      "needs": "one full-screen photograph of the land, the building or the product in its setting",
+      "hero": "bleed", "has": ["photo", "product"]
+    },
+    {
+      "id": "object-assembles", "file": "object-assembles.html", "demo": "demo/object-assembles.html",
+      "from": ["Otto Objects", "Rivian R2"],
+      "line": "the product's own outline drawn a part a beat, apart and back, ending on its photograph",
+      "numbers": "4 to 6 beats of 0.7 screen (2.8 to 4.2 screens), one word a beat; the object at about 45% of the width; the photograph over the last half beat",
+      "kinds": ["product", "tech"],
+      "needs": "a physical product whose parts the brief names, and its photograph cut out; the builder draws its outline over that photograph",
+      "hero": "any", "has": ["product", "object"]
+    }
+  ]
+}

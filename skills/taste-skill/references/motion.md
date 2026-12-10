@@ -14,6 +14,18 @@ One grammar a page: the entrance and every reveal take the one dealt curve and t
 
 Reveal timing (the studied sites' median: 800ms, 14px, 78ms apart; the hero entrance 950ms, the middle half 525 to 1950ms): the hero entrance is in by about 900ms; a reveal takes 600 to 900ms on the page's curve (a picture's quiet fade 600ms), stagger 60 to 90ms, travel 16px for text and 14px for a picture, and what arrives on a screen together is at most 240ms apart in all, so nothing waits invisible. The curve is dealt once a page (the plan's `curve` line, `<html data-curve="out | soft | ease">`: `cubic-bezier(.16,1,.3,1)`, `(.22,1,.36,1)` or the plain `(.25,.1,.25,1)`) and the kit sets `--m-out-ease` from it. One move on one element: no `data-reveal` inside a block that itself carries `up` or `stagger` (the travel adds up), and none on an element with a `data-scroll`. Never a bounce. Transform, clip and opacity only. This timing is for reveals. A dealt move keeps the range of its attribute, and the big moment its own.
 
+## The opening: one move on the subject at the top
+
+11 of 14 admired sites move the hero's own picture within the first two screens (median 1.5 screens, 3 to 5 beats); the plan deals an opening on about half the pages (its `opening` line), by the kind and what the client has. A page with an opening keeps at most one held stage after it (2 to 4 screens, as now) and no other pinned piece; a page without one keeps the held stage as its one moment.
+
+- **`shrink-into-intro`** (Vineyard, PDA; place, hotel, studio): the full-screen photograph shrinks to the intro's picture (about half the width) over 1.5 screens, 3 to 5 photographs crossing every 0.3 screen for a place, one for a studio; the intro's heading waits beside it.
+- **`camera-push`** (Mercury, ERA; software, product, place): the picture goes in about its subject 1 to 1.6-2 over 1.5 screens, the words leave by 0.3, the next chapter (the room, the product's view) opens where the subject opens from 0.5 and fills the stage by 1.
+- **`reel-from-words`** (Exo Ape, Rejouice; studio, venue): the work at a quarter size between two words of the headline opens to the whole screen over 1.5 screens while the words part 30 to 40vw; it plays at that size.
+- **`sheet-rises`** (Tengile, Terminal, White Desert; place, hotel, product): the picture holds while the next section rises over it, 1 to 1.6 screens, its top edge a fog of its ground, a straight edge with a notch, or the subject's own line.
+- **`object-assembles`** (Otto, Rivian; a physical product whose parts the brief names): after the hero, the product's own outline drawn a part a beat, 4 to 6 beats of 0.7 screen with one word a beat, the parts apart and back, ending on its photograph.
+
+Lay it on the dealt hero: `data-opening="<id>"` on the hero section, `data-op-next` on the section after it, the marks its skeleton shows (`assets/openings/<id>.html`, a demo beside each in `demo/`); link `openings.css`, load `openings.js` with defer. One scroll listener writes `--op-p`; the hero is held at the top and the first screen reads complete before any scroll. Under 768px, with reduced motion, without script and in a still the hero and the next section stand as a plain stack, each picture in its place. The hero rule still holds: display sizes only for a name or four words.
+
 ## The peak: one big moment a page
 
 Reveals show how a page is built; nobody remembers them. Every page, a quiet one too, has **one big moment: a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll (one screen for a scene of one gesture, 1.5 to 3 for one of steps or chapters: the hold its `meta.json` gives), built from the dealt scene or kit section, finished to the bar of the studied sites.**
