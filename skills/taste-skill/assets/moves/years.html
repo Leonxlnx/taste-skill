@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- move piece: years, carries the move years (references/architecture.md, The move pieces; assets/moves/index.json).
+     For a dated count in the brief ("eleven wins since 2011", "open every winter since 1974", "twelve vintages"): a
+     scrubbed axis of years; the marks land on it as the scroll reaches their year, the step line and its area grow
+     with them, the year and the count climb. P04 Boom: the year counter 1919 to 2010 over a step chart.
+     Lay it on its row as one section; every [bracket] is replaced before the page ships. Without script the marks read
+     as a list under the readout; under 768px and with reduced motion the chart stands whole. Demo with real content:
+     demo/years.html. -->
+<html lang="[en]" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<!-- the block start.mjs css prints (fonts, system.css, layout.css, the hero's stylesheet), then: -->
+<link rel="stylesheet" href="../architecture/architecture.css">
+<link rel="stylesheet" href="moves.css">
+</head>
+<body>
+<header class="nav">[the dealt nav]</header>
+<main id="top">
+  <section class="hero hero--[dealt id]" [the template's attributes]>[the dealt hero]</section>
+
+  <!-- THE YEARS: three or four beats, a screen of scroll each; each names the year the axis has reached (data-mv-y): the
+       first mark's year, one between, the last. The axis: data-mv-from and data-mv-to on .mv-years (the first and the
+       last year). One <li data-mv-year> a mark, its words in a <span> (a prize, a vintage, an opening: the brief's, or
+       Assumed in copy.md); moves.js builds the chart and the axis from them and keeps the words for a screen reader. One
+       picture a beat at most (data-mv-pic, named by data-mv-shows). The readout's numbers are the end's (data-final). -->
+  <section class="mv" id="[years]" data-own="years" data-mv="years" data-ar-track aria-labelledby="[years]-h">
+    <div class="mv__stage">
+      <div class="wrap mv__grid">
+        <div class="mv__head"><h2 id="[years]-h">[The count and its start, plainly]</h2></div>
+        <div class="mv__view mv-years" data-mv-from="[2011]" data-mv-to="[2025]">
+          <figure class="mv__pic">
+            <img data-mv-pic="0" src="[the first]" alt="[...]" width="[w]" height="[h]" loading="lazy">
+            <img data-mv-pic="1" class="is-on" src="[the last]" alt="[...]" width="[w]" height="[h]" loading="lazy">
+          </figure>
+          <p class="mv__read" data-readout><span class="mv__big" data-mv-out="year" data-final="[2025]">[2025]</span><span><span class="mv__big" data-mv-out="count" data-final="[11]">[11]</span><span class="mv__unit" data-mv-out="unit" data-one="[ prize]" data-many="[ prizes]">[ prizes]</span></span></p>
+          <div class="mv-years__chart">
+            <svg class="mv-years__plot" viewBox="0 0 [15] 1" preserveAspectRatio="none" aria-hidden="true"><path class="mv-years__area" d=""/><path class="mv-years__line" d=""/></svg>
+            <ol class="mv-years__marks" aria-label="[The prizes]">
+              <li data-mv-year="[2011]"><span>[What, where]</span></li>
+              <li data-mv-year="[2014]"><span>[...]</span></li>
+              <li data-mv-year="[2025]"><span>[...]</span></li>
+            </ol>
+            <div class="mv-years__axis" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mv__beats">
+      <article class="mv__beat" data-ar-step="0" data-mv-y="[2011]" data-mv-shows="0"><div class="mv__card"><h3>[2011: the first, what for]</h3><p>[...]</p></div></article>
+      <article class="mv__beat" data-ar-step="1" data-mv-y="[2018]"><div class="mv__card"><h3>[Six by 2018]</h3><p>[...]</p></div></article>
+      <article class="mv__beat" data-ar-step="2" data-mv-y="[2025]" data-mv-shows="1"><div class="mv__card"><h3>[Eleven]</h3><p>[...]</p></div></article>
+    </div>
+  </section>
+
+  <!-- the dealt sections follow, plain: the years are the page's one held stage -->
+</main>
+<footer>[the dealt footer]</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="../architecture/architecture.js"></script>
+<script defer src="moves.js"></script>
+</body>
+</html>

@@ -113,6 +113,52 @@
         mark(P.view, 'is-diff', P.lanes.length > 1 && t >= P.min - 0.5);
       },
     },
+    // years: an axis of years (data-mv-from, data-mv-to on .mv-years) and the dated marks on it ([data-mv-year], a prize,
+    // a vintage, an opening); each beat names the year the axis has reached (data-mv-y); the count's unit is one or many. The chart is built here: a slot
+    // a year, each mark a dot at its year and its rank (--x, --h), the step line and its area; the scroll reveals them to
+    // the year (--mv-v), a mark lands (.is-in) when its year is reached, the year and the count climb
+    years: {
+      init(P) {
+        const v = P.view = P.el.querySelector('.mv-years') || P.stage;
+        P.y0 = num(v, 'data-mv-from', 2000); P.y1 = Math.max(P.y0, num(v, 'data-mv-to', P.y0 + 10));
+        const N = P.y1 - P.y0 + 1;
+        P.marks = [...v.querySelectorAll('[data-mv-year]')].map((el) => ({ el, y: num(el, 'data-mv-year', P.y0) })).sort((a, b) => a.y - b.y);
+        // a mark's words stay for a screen reader once the chart draws it (without script the list shows them)
+        for (const m of P.marks) for (const w of m.el.children) w.classList.add('sr-only');
+        const total = Math.max(1, P.marks.length);
+        P.marks.forEach((m, k) => { prop(m.el, '--x', (m.y - P.y0 + 0.5) / N); prop(m.el, '--h', (k + 1) / total); });
+        P.ys = P.beats.map((b, i) => num(b, 'data-mv-y', P.y0 + P.ps[i] * (P.y1 - P.y0)));
+        const svg = v.querySelector('.mv-years__plot');
+        if (svg) {
+          let lvl = 0, d = 'M0 1';
+          for (let s = 0; s < N; s++) { const c = P.marks.filter((m) => m.y === P.y0 + s).length; if (c) { lvl += c; d += ` H${s} V${+(1 - lvl / total).toFixed(4)}`; } }
+          d += ` H${N}`;
+          svg.setAttribute('viewBox', `0 0 ${N} 1`);
+          const area = svg.querySelector('.mv-years__area'), line = svg.querySelector('.mv-years__line');
+          if (area) area.setAttribute('d', d + ' V1 H0 Z');
+          if (line) line.setAttribute('d', d);
+        }
+        const axis = v.querySelector('.mv-years__axis');
+        if (axis && !axis.children.length) {
+          const every = N <= 8 ? 1 : N <= 16 ? 2 : N <= 40 ? 5 : 10;
+          for (let s = 0; s < N; s++) {
+            const y = P.y0 + s, t = document.createElement('span');
+            t.style.setProperty('--x', String((s + 0.5) / N));
+            if (s === 0 || s === N - 1 || (y % every === 0 && s > 1 && s < N - 2)) t.textContent = String(y); else t.className = 'is-tick';
+            axis.append(t);
+          }
+        }
+      },
+      draw(P, x) {
+        const y = along(P.ys, x), Y = Math.floor(y + 1e-6);
+        prop(P.stage, '--mv-v', clamp((y - P.y0 + 1) / (P.y1 - P.y0 + 1)));
+        let n = 0;
+        for (const m of P.marks) { const inn = m.y <= Y; if (inn) n++; mark(m.el, 'is-in', inn); }
+        for (const el of P.out('year')) write(el, String(Y));
+        for (const el of P.out('count')) write(el, whole(n));
+        units(P, n);
+      },
+    },
   };
 
   /* ---- one piece ---- */

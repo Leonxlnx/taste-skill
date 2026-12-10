@@ -220,9 +220,10 @@ beat's `data-mv-shows`).
 
 | piece | carries | what the visitor sees | readout |
 |---|---|---|---|
-| `level-stage` | dial | one object held; the scroll sets its level, its room's ground and light follow | the level's word and percent |
+| `level-stage` | dial | one object held; the scroll sets its level, its own light follows, its room softly | the level's word and percent |
 | `converter` | converter | the figure counted up, one block a big unit filling; a slider for the reader's rate | the count, the big units, the rate |
 | `race` | race | two lanes on one clock, each bar to its own length | both clocks, the difference |
+| `years` | years | an axis of years, the marks landing, the step line growing | the year, the count |
 
 Each has a skeleton (`assets/moves/<id>.html`) and a demo with real content (`demo/<id>.html`);
 `assets/moves/index.json` lists what each carries (`carries`), needs and marks. They keep this file's
@@ -230,8 +231,9 @@ rules: the heading stays at the top of the words' column, one beat's words at a 
 the view in 7 of the 12 columns, never to the screen's edge; the markup is the end state (the last beat's
 value, picture and readout; a number's `data-final` names it), and below 768px and with reduced motion the
 piece is its heading, its view on that end and its beats in order. Every beat moves the readout and a
-picture or ground of the view, so the stage changes, never only its words. No glow: a level's light is
-its room's ground; a route's map is the line, its stops and a scale, never a page of map.
+picture or ground of the view, so the stage changes, never only its words. A level changes the
+product's own light (the lamp's beam and pool in its own white, never a coloured glow), its room only
+softly; a route's map is the line, its stops and a scale, never a page of map.
 
 ## Check
 

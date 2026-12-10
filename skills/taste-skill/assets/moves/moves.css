@@ -155,3 +155,29 @@ html:not(.ar-on) .mv__pic > [data-mv-pic]:not(.is-on) { display: none; }
 .mv-race__diff > :first-child { font-variant-numeric: tabular-nums; }
 .mv-ready .mv-race:not(.is-diff) .mv-race__diff { opacity: 0; }
 .ar-on .mv-race { grid-template-rows: minmax(0, 1fr) auto; }
+
+/* =====================================================================================================
+   4  years (years): a scrubbed axis of years; the dated marks land on it as the scroll reaches their year, the step
+      line and its area grow with them, and the readout climbs: the year and the count. moves.js builds the chart from
+      the marks; without script they read as a list. --mv-v is the share of the axis reached.
+   ===================================================================================================== */
+.mv-years__chart { position: relative; display: grid; gap: var(--s-3); }
+.mv-years__plot { display: none; }
+.mv-years__marks { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); }
+.mv-years__marks > li::before { content: attr(data-mv-year) "  "; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mv-years__axis { display: none; }
+/* the chart, once moves.js has placed the marks */
+.mv-ready .mv-years__plot { display: block; width: 100%; height: clamp(96px, 16vh, 170px); overflow: visible; clip-path: inset(-8px calc((1 - var(--mv-v, 1)) * 100%) -8px 0); }
+.mv-years__area { fill: var(--mv-faint); }
+.mv-years__line { fill: none; stroke: var(--ink); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.mv-ready .mv-years__marks { position: absolute; left: 0; right: 0; top: 0; height: clamp(96px, 16vh, 170px); display: block; pointer-events: none; }
+.mv-ready .mv-years__marks > li { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--h) * 100%); width: 10px; height: 10px; translate: -50% 50%; border-radius: 50%; background: var(--ink);
+  opacity: 0; scale: .4; transition: opacity 300ms var(--ar-ease), scale 300ms var(--ar-ease); }
+.mv-ready .mv-years__marks > li::before { content: none; }
+.mv-ready .mv-years__marks > li.is-in { opacity: 1; scale: 1; }
+.mv-ready .mv-years__axis { display: block; position: relative; height: 24px; border-top: 1px solid var(--mv-line); }
+.mv-years__axis > span { position: absolute; top: 6px; left: calc(var(--x) * 100%); translate: -50% 0; font-size: var(--t-body); color: var(--muted); font-variant-numeric: tabular-nums; }
+.mv-years__axis > span:first-child { translate: -12% 0; }
+.mv-years__axis > span:last-child { translate: -88% 0; }
+.mv-years__axis > .is-tick { top: -1px; width: 1px; height: 6px; background: var(--mv-line); translate: 0 0; }
+.ar-on .mv-years { grid-template-rows: minmax(0, 1fr) auto auto; }
