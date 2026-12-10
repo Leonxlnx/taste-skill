@@ -9,31 +9,31 @@
     "numbers": "3 or 4 beats, a screen each; the object in 7 of the 12 columns; the room from its lit ground to its dark one in OKLCh"
   },
   {
-    "id": "converter", "file": "converter.html", "demo": "demo/converter.html", "carries": ["converter"],
+    "id": "converter", "file": "converter.html", "demo": "demo/converter.html", "demoUi": "demo/converter-ui.html", "forms": ["type", "ui"], "carries": ["converter"],
     "from": ["M06 Cowboy"],
-    "line": "the brief's figure restated in the reader's units: the count climbs to the figure while one block a big unit fills, and a slider for the reader's own rate recomputes the line",
+    "line": "the brief's figure restated in the reader's units: the count climbs to the figure and the big units with it. The type form (every page that is not software): the figure and its restatement in the display face at the statement size, the reader's rate in a line of words under one thin rule, a later beat restating it at another rate. The ui form (a software page): one block a big unit filling and a slider for the reader's rate, in the product's window",
     "needs": "a figure with its unit in the brief (50,000 hours, 40,000 km, a 1 kg bag) and the reader's rate of using it (hours an evening, km a day, cups a day: the brief's or Assumed)",
-    "marks": "section.mv[data-mv=converter][data-mv-figure][data-mv-per][data-ar-track]; .mv-conv; the readout [data-readout] with [data-mv-out=count] and [data-mv-out=years] (data-final) and the unit [data-mv-out=unit] (data-one, data-many); .mv-conv__scale; label.mv-conv__set with input[type=range][data-mv-rate] and [data-mv-out=rate]; each beat data-mv-p (0 then 1); one picture a beat at most (data-mv-pic, data-mv-shows)",
+    "marks": "section.mv[data-mv=converter][data-mv-form=type or ui][data-mv-figure][data-mv-per][data-mv-rate][data-ar-track]; .mv-conv; the readout [data-readout] with [data-mv-out=count] and [data-mv-out=years] (data-final) and the unit [data-mv-out=unit] (data-one, data-many); the type form: the readout div.mv__type holding p.mv__read and p.mv__words with [data-mv-out=rate], each beat's rate data-mv-rate; the ui form: .mv-conv__scale and label.mv-conv__set with input[type=range][data-mv-rate] and [data-mv-out=rate] in div.mv__win[data-ui]; each beat data-mv-p (0 then 1); one picture a beat at most (data-mv-pic, data-mv-shows)",
     "readout": "the figure counted up in its unit, the big units beside it, the reader's rate",
-    "numbers": "3 beats, a screen each: the figure, the figure in the reader's units, the slider; at most 60 blocks, 20 a row"
+    "numbers": "3 beats, a screen each: the figure, the figure in the reader's units, another rate (ui: the slider); ui: at most 60 blocks, 20 a row"
   },
   {
-    "id": "race", "file": "race.html", "demo": "demo/race.html", "carries": ["race"],
+    "id": "race", "file": "race.html", "demo": "demo/race.html", "demoUi": "demo/race-ui.html", "forms": ["type", "ui"], "carries": ["race"],
     "from": ["P04 Boom"],
-    "line": "two lanes on one clock, side by side: the scroll runs the clock, each bar fills to its own length while its clock reads the time, the first lane in lights and the difference is the label",
+    "line": "two lanes on one clock, side by side: the scroll runs the clock, each lane's clock reads its time, the first in takes full ink and the difference is the label. The type form (every page that is not software): the two times in the display face at the statement size, each over its line of words, the difference in words, one thin rule. The ui form (a software page): each lane a bar filling to its own length, in the product's window",
     "needs": "a time or a distance compared in the brief (an hour south of the city, four minutes against forty) and the other lane's figure (the brief's or Assumed)",
-    "marks": "section.mv[data-mv=race][data-ar-track]; .mv-race; .mv-race__lanes[data-readout] with two .mv-race__lane[data-mv-lane][data-mv-from][data-mv-mins], each with .mv-race__name, [data-mv-out=clock] and .mv-race__track; .mv-race__diff with [data-mv-out=diff]; each beat data-mv-t (minutes gone); one picture a beat at most (data-mv-pic, data-mv-shows)",
+    "marks": "section.mv[data-mv=race][data-mv-form=type or ui][data-ar-track]; .mv-race; .mv-race__lanes[data-readout] (the type form: also .mv__type) with two .mv-race__lane[data-mv-lane][data-mv-from][data-mv-mins], each with .mv-race__name and [data-mv-out=clock] (the ui form: and .mv-race__track, in div.mv__win[data-ui]); .mv-race__diff with [data-mv-out=diff]; each beat data-mv-t (minutes gone); one picture a beat at most (data-mv-pic, data-mv-shows)",
     "readout": "each lane's clock (9:00 to 10:05) and the difference (3 h 05) once the first lane is in",
-    "numbers": "3 beats, a screen each: the start, the first lane in, the second in; the longest lane the whole width"
+    "numbers": "3 beats, a screen each: the start, the first lane in, the second in; the times at --mv-big (60px at 1440); ui: the longest lane the whole width"
   },
   {
-    "id": "years", "file": "years.html", "demo": "demo/years.html", "carries": ["years"],
+    "id": "years", "file": "years.html", "demo": "demo/years.html", "demoUi": "demo/years-ui.html", "forms": ["type", "ui"], "carries": ["years"],
     "from": ["P04 Boom"],
-    "line": "a scrubbed axis of years: the dated marks land as the scroll reaches their year, the step line and its area grow, the year and the count climb",
+    "line": "the years of a dated count walked by the scroll: the year and the count climb as it passes each dated mark. The type form (every page that is not software): the year and the count in the display face at the statement size, the mark just reached in a line of words under one thin rule. The ui form (a software page): the marks landing on an axis of years, the step line and its area growing, in the product's window",
     "needs": "a dated count in the brief (eleven wins since 2011, open every winter since 1974) and the marks' years (the brief's or Assumed), three to twenty",
-    "marks": "section.mv[data-mv=years][data-ar-track]; .mv-years[data-mv-from][data-mv-to]; the readout [data-readout] with [data-mv-out=year] and [data-mv-out=count] (data-final) and the count's unit [data-mv-out=unit] (data-one, data-many); .mv-years__chart with svg.mv-years__plot (paths .mv-years__area, .mv-years__line), ol.mv-years__marks of li[data-mv-year] with their words in a span, .mv-years__axis; each beat data-mv-y (the year reached); one picture a beat at most",
+    "marks": "section.mv[data-mv=years][data-mv-form=type or ui][data-ar-track]; .mv-years[data-mv-from][data-mv-to]; the readout [data-readout] with [data-mv-out=year] and [data-mv-out=count] (data-final) and the count's unit [data-mv-out=unit] (data-one, data-many); ol.mv-years__marks of li[data-mv-year] with their words in a span; the type form: the readout div.mv__type with p.mv__read and p.mv__words[data-mv-out=mark]; the ui form: .mv-years__chart with svg.mv-years__plot (paths .mv-years__area, .mv-years__line), the list and .mv-years__axis, in div.mv__win[data-ui]; each beat data-mv-y (the year reached); one picture a beat at most",
     "readout": "the year the axis has reached and the count of marks so far",
-    "numbers": "3 or 4 beats, a screen each: the first year, one between, the last; the chart 96 to 170px tall under the picture"
+    "numbers": "3 or 4 beats, a screen each: the first year, one between, the last; ui: the chart 96 to 170px tall"
   },
   {
     "id": "before-after", "file": "before-after.html", "demo": "demo/before-after.html", "carries": ["before-after", "sketch-to-building"],
@@ -54,11 +54,11 @@
     "numbers": "3 to 5 beats of 0.85 screen; 5 to 9 rows; the last beat's h3 is the culprit line"
   },
   {
-    "id": "route-inset", "file": "route-inset.html", "demo": "demo/route-inset.html", "carries": ["route"],
+    "id": "route-inset", "file": "route-inset.html", "demo": "demo/route-inset.html", "demoUi": "demo/route-ui.html", "forms": ["type", "ui"], "carries": ["route"],
     "from": ["P04 Boom", "M13 ERA"],
-    "line": "a small map inset beside the photographs: the line draws itself from stop to stop with the scroll, its head riding it, a stop lit once it is reached; the photograph is the stop's",
+    "line": "a path walked stop by stop with the scroll, the photograph the stop's. The type form (every page that is not software): no map, the distance and the stop reached in the display face at the statement size, the way in a line of words under one thin rule. The ui form (a software page): a small map inset whose line draws itself from stop to stop, its head riding it, a stop lit once it is reached, in the product's window",
     "needs": "a path in the brief (three to five stops in order, a distance or a day each) and a photograph a stop",
-    "marks": "section.mv[data-mv=route][data-ar-track] (--mv-step .85 screen); .mv-route; .mv__pic with img[data-mv-pic] a stop; .mv-route__foot with figure.mv-route__map (svg 320 x 240: path.mv-route__way, path.mv-route__line[data-mv-route][pathLength=1], g.mv-route__stop[data-mv-stop][data-mv-name] each with circle and text, circle.mv-route__head[data-mv-head], the scale) and the readout [data-readout] with [data-mv-out=km] (data-final) and [data-mv-out=stop]; each beat data-mv-stop, data-mv-km, data-mv-shows",
+    "marks": "section.mv[data-mv=route][data-mv-form=type or ui][data-ar-track] (--mv-step .85 screen); .mv-route; .mv__pic with img[data-mv-pic] a stop; the type form: the readout div.mv__type with p.mv__read ([data-mv-out=km] data-final, [data-mv-out=stop]) and p.mv__words, each beat data-mv-name; the ui form: .mv-route__foot with figure.mv-route__map (svg 320 x 240: path.mv-route__way, path.mv-route__line[data-mv-route][pathLength=1], g.mv-route__stop[data-mv-stop][data-mv-name] each with circle and text, circle.mv-route__head[data-mv-head], the scale) and the readout [data-readout] with [data-mv-out=km] (data-final) and [data-mv-out=stop]; each beat data-mv-stop, data-mv-km, data-mv-shows",
     "readout": "the distance walked and the stop reached",
     "numbers": "3 to 5 beats of 0.85 screen; the map at most 360px wide (30% of the screen's height held), never the page's ground"
   }

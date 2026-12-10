@@ -13,7 +13,9 @@
    and the live line (system.js fills [data-open-now] from the dl.hours and its data-tz: "Open now, until 22:00" or
    "Closed, opens Wednesday at 17:00"). Columns 8 to 12: the street, the phone and the directions button. Under both,
    the week as seven columns on a quiet fill, day over time; system.js marks today, which takes the ink ground. On a
-   phone the week is the kit's ruled list (system.css), days left, times right. Without script every row reads plain. */
+   phone the week is the kit's ruled list (system.css), days left, times right. Without script every row reads plain.
+   Only for hours that differ by day: a place open the same hours every day says them in one sentence instead, never
+   seven columns that each say Open (r26 Kalkhof: "filler"). */
 [data-pattern="sec-visit-map-open-now-week-strip"] {
   & :is(h2 + *, h2 + p + *) { margin-top: 0; }
   & .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: end; margin-bottom: var(--head-gap); }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hüttenweg: four days from hut to hut in the Prättigau · move demo</title>
-<meta name="description" content="Demo of the route-inset move piece: a small map beside the photographs, the line drawn from hut to hut as the scroll walks the four days.">
+<meta name="description" content="Demo of the route-inset move piece in its type form: the distance and the hut reached in the display face beside the photographs, a hut a beat as the scroll walks the four days.">
 <script>(d=>{d.classList.add('m-enter');const done=()=>d.classList.add('m-enter-done'),t=setTimeout(done,1200);addEventListener('DOMContentLoaded',()=>{clearTimeout(t);setTimeout(done,100)},{once:true})})(document.documentElement)</script>
 <meta name="site-kind" content="other"><meta name="page-type" content="place">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +49,7 @@
     </div></div>
   </section>
 
-  <section class="mv" id="route" data-own="route-inset" data-mv="route" data-ar-track style="--mv-step: calc(var(--ar-vh) * .85)" aria-labelledby="route-h">
+  <section class="mv" id="route" data-own="route-inset" data-mv="route" data-mv-form="type" data-ar-track style="--mv-step: calc(var(--ar-vh) * .85)" aria-labelledby="route-h">
     <div class="mv__stage">
       <div class="wrap mv__grid">
         <div class="mv__head"><h2 id="route-h">Four huts, 41 km</h2></div>
@@ -60,29 +60,18 @@
             <img data-mv-pic="2" src="../../photos/img/m62229696-1800.webp" srcset="../../photos/img/m62229696-1200.webp 1200w, ../../photos/img/m62229696-1800.webp 1800w" sizes="(max-width: 767px) 90vw, 50vw" alt="The hut at Seealp on a meadow of crocuses under dark cloud" width="1800" height="1200" loading="lazy">
             <img data-mv-pic="3" class="is-on" src="../../photos/img/m61699422-1800.webp" srcset="../../photos/img/m61699422-1200.webp 1200w, ../../photos/img/m61699422-1800.webp 1800w" sizes="(max-width: 767px) 90vw, 50vw" alt="The meadow above Ennetberg with firs and a long valley of blue ridges" width="1800" height="1200" loading="lazy">
           </figure>
-          <div class="mv-route__foot">
-            <figure class="mv-route__map">
-              <svg viewBox="0 0 320 240" role="img" aria-label="A map of the walk: Talboden, Gratalp, Seealp and Ennetberg, from the south-west to the north-east">
-                <path class="mv-route__way" d="M44 196 C70 176 92 140 116 120 S172 166 206 152 S252 96 276 62"/>
-                <path class="mv-route__line" data-mv-route pathLength="1" d="M44 196 C70 176 92 140 116 120 S172 166 206 152 S252 96 276 62"/>
-                <g class="mv-route__stop is-on" data-mv-stop="0" data-mv-name="Talboden"><circle cx="44" cy="196" r="5"/><text x="56" y="212">Talboden</text></g>
-                <g class="mv-route__stop is-on" data-mv-stop="1" data-mv-name="Gratalp"><circle cx="116" cy="120" r="5"/><text x="80" y="104">Gratalp</text></g>
-                <g class="mv-route__stop is-on" data-mv-stop="2" data-mv-name="Seealp"><circle cx="206" cy="152" r="5"/><text x="176" y="180">Seealp</text></g>
-                <g class="mv-route__stop is-on" data-mv-stop="3" data-mv-name="Ennetberg"><circle cx="276" cy="62" r="5"/><text x="228" y="44">Ennetberg</text></g>
-                <circle class="mv-route__head" data-mv-head r="6" cx="276" cy="62"/>
-                <path class="mv-route__scale" d="M244 222 h40"/><text class="mv-route__scale-label" x="284" y="214" text-anchor="end">5 km</text>
-              </svg>
-            </figure>
-            <p class="mv__read" data-readout><span><span class="mv__big" data-mv-out="km" data-final="41">41</span><span class="mv__unit"> km</span></span><span class="mv__label" data-mv-out="stop">Ennetberg</span></p>
+          <div class="mv__type" data-readout>
+            <p class="mv__read"><span><span class="mv__big" data-mv-out="km" data-final="41">41</span><span class="mv__unit"> km</span></span><span class="mv__big" data-mv-out="stop">Ennetberg</span></p>
+            <p class="mv__words">From Talboden to Ennetberg, a hut a night</p>
           </div>
         </div>
       </div>
     </div>
     <div class="mv__beats">
-      <article class="mv__beat" data-ar-step="0" data-mv-stop="0" data-mv-km="0" data-mv-shows="0"><div class="mv__card"><h3>Day one from Talboden</h3><p>The bus stops at the church.</p></div></article>
-      <article class="mv__beat" data-ar-step="1" data-mv-stop="1" data-mv-km="14" data-mv-shows="1"><div class="mv__card"><h3>Gratalp, 14 km</h3><p>Dinner at seven, bunks under the roof.</p></div></article>
-      <article class="mv__beat" data-ar-step="2" data-mv-stop="2" data-mv-km="27" data-mv-shows="2"><div class="mv__card"><h3>Seealp, 27 km</h3><p>The lake stays cold until July.</p></div></article>
-      <article class="mv__beat" data-ar-step="3" data-mv-stop="3" data-mv-km="41" data-mv-shows="3"><div class="mv__card"><h3>Ennetberg, 41 km</h3><p>The last hut, and the bus back down.</p></div></article>
+      <article class="mv__beat" data-ar-step="0" data-mv-stop="0" data-mv-name="Talboden" data-mv-km="0" data-mv-shows="0"><div class="mv__card"><h3>Day one from Talboden</h3><p>The bus stops at the church.</p></div></article>
+      <article class="mv__beat" data-ar-step="1" data-mv-stop="1" data-mv-name="Gratalp" data-mv-km="14" data-mv-shows="1"><div class="mv__card"><h3>Gratalp, 14 km</h3><p>Dinner at seven, bunks under the roof.</p></div></article>
+      <article class="mv__beat" data-ar-step="2" data-mv-stop="2" data-mv-name="Seealp" data-mv-km="27" data-mv-shows="2"><div class="mv__card"><h3>Seealp, 27 km</h3><p>The lake stays cold until July.</p></div></article>
+      <article class="mv__beat" data-ar-step="3" data-mv-stop="3" data-mv-name="Ennetberg" data-mv-km="41" data-mv-shows="3"><div class="mv__card"><h3>Ennetberg, 41 km</h3><p>The last hut, and the bus back down.</p></div></article>
     </div>
   </section>
 

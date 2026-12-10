@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kern: leather saddles from Biel, rated for 40,000 km · move demo</title>
-<meta name="description" content="Demo of the converter move piece: the saddle's 40,000 km counted out in years of the reader's own ride, with a slider for their distance.">
+<meta name="description" content="Demo of the converter move piece in its type form: the saddle's 40,000 km counted out in years of riding, at 10 km a day and then at 20.">
 <script>(d=>{d.classList.add('m-enter');const done=()=>d.classList.add('m-enter-done'),t=setTimeout(done,1200);addEventListener('DOMContentLoaded',()=>{clearTimeout(t);setTimeout(done,100)},{once:true})})(document.documentElement)</script>
 <meta name="site-kind" content="other"><meta name="page-type" content="product">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +49,7 @@
     </div></div>
   </section>
 
-  <section class="mv" id="distance" data-own="converter" data-mv="converter" data-mv-figure="40000" data-mv-per="365" data-ar-track aria-labelledby="distance-h">
+  <section class="mv" id="distance" data-own="converter" data-mv="converter" data-mv-form="type" data-mv-figure="40000" data-mv-per="365" data-mv-rate="10" data-ar-track aria-labelledby="distance-h">
     <div class="mv__stage">
       <div class="wrap mv__grid">
         <div class="mv__head"><h2 id="distance-h">How far is 40,000 km?</h2></div>
@@ -58,19 +58,18 @@
             <img data-mv-pic="0" src="../../photos/img/m61734816-1800.webp" srcset="../../photos/img/m61734816-1200.webp 1200w, ../../photos/img/m61734816-1800.webp 1800w" sizes="(max-width: 767px) 90vw, 50vw" alt="The spokes and hub of a bicycle wheel against warm light" width="1800" height="1200" loading="lazy">
             <img data-mv-pic="1" class="is-on" src="../../photos/img/m62104435-1800.webp" srcset="../../photos/img/m62104435-1200.webp 1200w, ../../photos/img/m62104435-1800.webp 1800w" sizes="(max-width: 767px) 90vw, 50vw" alt="A gravel path through a misty moor" width="1800" height="1200" loading="lazy">
           </figure>
-          <p class="mv__read" data-readout>
-            <span><span class="mv__big" data-mv-out="count" data-final="40,000">40,000</span><span class="mv__unit"> km</span></span>
-            <span><span class="mv__big" data-mv-out="years" data-final="11">11</span><span class="mv__unit" data-mv-out="unit" data-one=" year of your ride" data-many=" years of your ride"> years of your ride</span></span>
-          </p>
-          <div class="mv-conv__scale" style="--n: 11" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <label class="mv-conv__set"><span>Your ride</span><input type="range" min="2" max="40" step="1" value="10" data-mv-rate><output><span data-mv-out="rate" data-final="10">10</span> km a day</output></label>
+          <div class="mv__type" data-readout>
+            <p class="mv__read"><span><span class="mv__big" data-mv-out="count" data-final="40,000">40,000</span><span class="mv__unit"> km</span></span>
+              <span><span class="mv__big" data-mv-out="years" data-final="5.5">5.5</span><span class="mv__unit" data-mv-out="unit" data-one=" year of riding" data-many=" years of riding"> years of riding</span></span></p>
+            <p class="mv__words">at <span data-mv-out="rate" data-final="20">20</span> km a day</p>
+          </div>
         </div>
       </div>
     </div>
     <div class="mv__beats">
-      <article class="mv__beat" data-ar-step="0" data-mv-p="0" data-mv-shows="0"><div class="mv__card"><h3>Rated for 40,000 km</h3><p>On our test rig in Biel, a rider's weight on every turn.</p></div></article>
-      <article class="mv__beat" data-ar-step="1" data-mv-p="1" data-mv-shows="1"><div class="mv__card"><h3>Eleven years of your ride to work</h3><p>At 10 km a day, every day.</p></div></article>
-      <article class="mv__beat" data-ar-step="2" data-mv-p="1"><div class="mv__card"><h3>Set your own ride</h3><p>Move the slider; the years follow.</p></div></article>
+      <article class="mv__beat" data-ar-step="0" data-mv-p="0" data-mv-rate="10" data-mv-shows="0"><div class="mv__card"><h3>Rated for 40,000 km</h3><p>Tested in Biel, a rider's weight on every turn.</p></div></article>
+      <article class="mv__beat" data-ar-step="1" data-mv-p="1" data-mv-rate="10" data-mv-shows="1"><div class="mv__card"><h3>Eleven years of your ride to work</h3><p>At 10 km a day, every day.</p></div></article>
+      <article class="mv__beat" data-ar-step="2" data-mv-p="1" data-mv-rate="20"><div class="mv__card"><h3>Five and a half at 20 km</h3><p>The long way round, still on the same leather.</p></div></article>
     </div>
   </section>
 

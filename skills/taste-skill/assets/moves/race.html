@@ -1,11 +1,15 @@
 <!doctype html>
 <!-- move piece: race, carries the move race (references/architecture.md, The move pieces; assets/moves/index.json).
      For a time or a distance the brief compares ("an hour south of Stuttgart", "ready in four minutes, not forty"): two
-     lanes on one clock, side by side; the scroll runs the clock, each bar fills to its own length while its clock reads
-     the time, and the difference is the label once the first lane is in. P04 Boom: "3h 30m" against "6h 30m".
+     lanes on one clock, side by side; the scroll runs the clock, each lane's clock reads its time, and the difference
+     is the label once the first lane is in. P04 Boom: "3h 30m" against "6h 30m".
+     Two forms (data-mv-form, the plan's move line names it): "type" on every page that is not software, the two times
+     in the display face at the statement size, each over its line of words, the difference in words under them, one
+     thin rule (r26 Kalkhof's bars on a farm guesthouse read as "dashboard UI on a farm site"); "ui" on a software page,
+     the lanes as the product's own bars in its window (demo/race-ui.html).
      Lay it on its row as one section; every [bracket] is replaced before the page ships. Without script, under 768px
-     and with reduced motion it is the heading, both lanes arrived with the difference, the beats in order. Demo with
-     real content: demo/race.html. -->
+     and with reduced motion it is the heading, both lanes arrived with the difference, the beats in order. Demos with
+     real content: demo/race.html (type), demo/race-ui.html (ui). -->
 <html lang="[en]" data-ar-smooth>
 <head>
 <meta charset="utf-8">
@@ -26,7 +30,7 @@
        client's lane first. The difference ([data-mv-out="diff"]) is written by the script from the two lengths. One
        picture a beat at most (data-mv-pic, named by data-mv-shows): the way, then the arrival. The markup carries the
        end: both clocks arrived. -->
-  <section class="mv" id="[race]" data-own="race" data-mv="race" data-ar-track aria-labelledby="[race]-h">
+  <section class="mv" id="[race]" data-own="race" data-mv="race" data-mv-form="[type]" data-ar-track aria-labelledby="[race]-h">
     <div class="mv__stage">
       <div class="wrap mv__grid">
         <div class="mv__head"><h2 id="[race]-h">[The comparison, in a few words]</h2></div>
@@ -35,9 +39,12 @@
             <img data-mv-pic="0" src="[the way]" alt="[...]" width="[w]" height="[h]" loading="lazy">
             <img data-mv-pic="1" class="is-on" src="[the arrival]" alt="[...]" width="[w]" height="[h]" loading="lazy">
           </figure>
-          <div class="mv-race__lanes" data-readout>
-            <div class="mv-race__lane" data-mv-lane data-mv-from="[9:00]" data-mv-mins="[65]"><span class="mv-race__name">[From to the client]</span><span class="mv__big mv-race__clock" data-mv-out="clock">[10:05]</span><span class="mv-race__track"><i></i></span></div>
-            <div class="mv-race__lane" data-mv-lane data-mv-from="[9:00]" data-mv-mins="[250]"><span class="mv-race__name">[From to the other]</span><span class="mv__big mv-race__clock" data-mv-out="clock">[13:10]</span><span class="mv-race__track"><i></i></span></div>
+          <!-- the type form: the lanes' words and times, nothing drawn. The ui form (a software page) adds
+               <span class="mv-race__track"><i></i></span> after each clock and sets the lanes in the product's window
+               (<div class="mv__win" data-ui> with a .mv__win-top line) in place of the picture -->
+          <div class="mv-race__lanes mv__type" data-readout>
+            <div class="mv-race__lane" data-mv-lane data-mv-from="[9:00]" data-mv-mins="[65]"><span class="mv-race__name">[From to the client]</span><span class="mv__big mv-race__clock" data-mv-out="clock">[10:05]</span></div>
+            <div class="mv-race__lane" data-mv-lane data-mv-from="[9:00]" data-mv-mins="[250]"><span class="mv-race__name">[From to the other]</span><span class="mv__big mv-race__clock" data-mv-out="clock">[13:10]</span></div>
             <p class="mv-race__diff"><span data-mv-out="diff">[3 h 05]</span> [sooner, plainly]</p>
           </div>
         </div>

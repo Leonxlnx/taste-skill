@@ -1290,7 +1290,7 @@
    "reveal:stagger",
    "state:open-now"
   ],
-  "summary": "Opening hours as a week strip of seven columns with today marked, under a live line that says whether the place is open now and until when, beside the street and a directions link."
+  "summary": "Opening hours as a week strip of seven columns with today marked, under a live line that says whether the place is open now and until when, beside the street and a directions link. Only for hours that differ by day: hours that are the same every day are one sentence, never seven columns that each say Open."
  },
  {
   "id": "sec-visit-map-shop-stacks-on-brand-ground",

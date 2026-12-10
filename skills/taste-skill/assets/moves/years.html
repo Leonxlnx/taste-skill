@@ -3,9 +3,12 @@
      For a dated count in the brief ("eleven wins since 2011", "open every winter since 1974", "twelve vintages"): a
      scrubbed axis of years; the marks land on it as the scroll reaches their year, the step line and its area grow
      with them, the year and the count climb. P04 Boom: the year counter 1919 to 2010 over a step chart.
+     Two forms (data-mv-form, the plan's move line names it): "type" on every page that is not software, the year and
+     the count in the display face at the statement size, the mark just reached in a line of words under one thin rule,
+     no chart; "ui" on a software page, the step chart, its dots and axis in the product's window (demo/years-ui.html).
      Lay it on its row as one section; every [bracket] is replaced before the page ships. Without script the marks read
-     as a list under the readout; under 768px and with reduced motion the chart stands whole. Demo with real content:
-     demo/years.html. -->
+     as a list under the readout; under 768px and with reduced motion the chart stands whole. Demos with real content:
+     demo/years.html (type), demo/years-ui.html (ui). -->
 <html lang="[en]" data-ar-smooth>
 <head>
 <meta charset="utf-8">
@@ -25,7 +28,7 @@
        last year). One <li data-mv-year> a mark, its words in a <span> (a prize, a vintage, an opening: the brief's, or
        Assumed in copy.md); moves.js builds the chart and the axis from them and keeps the words for a screen reader. One
        picture a beat at most (data-mv-pic, named by data-mv-shows). The readout's numbers are the end's (data-final). -->
-  <section class="mv" id="[years]" data-own="years" data-mv="years" data-ar-track aria-labelledby="[years]-h">
+  <section class="mv" id="[years]" data-own="years" data-mv="years" data-mv-form="[type]" data-ar-track aria-labelledby="[years]-h">
     <div class="mv__stage">
       <div class="wrap mv__grid">
         <div class="mv__head"><h2 id="[years]-h">[The count and its start, plainly]</h2></div>
@@ -34,16 +37,21 @@
             <img data-mv-pic="0" src="[the first]" alt="[...]" width="[w]" height="[h]" loading="lazy">
             <img data-mv-pic="1" class="is-on" src="[the last]" alt="[...]" width="[w]" height="[h]" loading="lazy">
           </figure>
-          <p class="mv__read" data-readout><span class="mv__big" data-mv-out="year" data-final="[2025]">[2025]</span><span><span class="mv__big" data-mv-out="count" data-final="[11]">[11]</span><span class="mv__unit" data-mv-out="unit" data-one="[ prize]" data-many="[ prizes]">[ prizes]</span></span></p>
-          <div class="mv-years__chart">
-            <svg class="mv-years__plot" viewBox="0 0 [15] 1" preserveAspectRatio="none" aria-hidden="true"><path class="mv-years__area" d=""/><path class="mv-years__line" d=""/></svg>
-            <ol class="mv-years__marks" data-axis aria-label="[The prizes]">
-              <li data-mv-year="[2011]"><span>[What, where]</span></li>
-              <li data-mv-year="[2014]"><span>[...]</span></li>
-              <li data-mv-year="[2025]"><span>[...]</span></li>
-            </ol>
-            <div class="mv-years__axis" aria-hidden="true"></div>
+          <!-- the type form; the list of marks is the readout's source and a screen reader's, never drawn. The ui form
+               (a software page) keeps <p class="mv__read" data-readout> alone and sets, in the product's window
+               (<div class="mv__win" data-ui>), the list inside <div class="mv-years__chart"> after <svg
+               class="mv-years__plot" viewBox="0 0 [15] 1" preserveAspectRatio="none" aria-hidden="true"><path
+               class="mv-years__area" d=""/><path class="mv-years__line" d=""/></svg> and before <div
+               class="mv-years__axis" aria-hidden="true"></div> -->
+          <div class="mv__type" data-readout>
+            <p class="mv__read"><span class="mv__big" data-mv-out="year" data-final="[2025]">[2025]</span><span><span class="mv__big" data-mv-out="count" data-final="[11]">[11]</span><span class="mv__unit" data-mv-out="unit" data-one="[ prize]" data-many="[ prizes]">[ prizes]</span></span></p>
+            <p class="mv__words" data-mv-out="mark">[the last mark's words]</p>
           </div>
+          <ol class="mv-years__marks" aria-label="[The prizes]">
+            <li data-mv-year="[2011]"><span>[What, where]</span></li>
+            <li data-mv-year="[2014]"><span>[...]</span></li>
+            <li data-mv-year="[2025]"><span>[...]</span></li>
+          </ol>
         </div>
       </div>
     </div>

@@ -146,7 +146,7 @@ Use seeds from `library/ideas.json` as prompts, never as parts to paste.
 - `edge-split` Keep words on five wrap columns and take the photograph from the next column to the screen edge. Alternate sides on a repeat.
 - `colour-half` Set a heading, short list and action on one brand-colour half with a photograph filling the other. Use the secondary ground only where the ground deal puts it.
 - `shopfronts` Show each front in a portrait photograph with the street and one fact underneath.
-- `day-bar` Opening hours as a bar of the day with the open stretches filled.
+- `day-bar` Opening hours as a bar of the day with the open stretches filled, only where the days differ; a week that reads the same every day is one sentence, never a tile a day.
 - `neighbourhood` A small drawn map: a few streets, water or a park, the place and two landmarks. No map tiles.
 - `postcard` Address and hours set like the back of a postcard beside its picture side.
 - `season-pair` Two seasons or two times of day as a toggle over one picture area: one photograph at a time at full strength, the other crossing in on the toggle, never both side by side or one dimmed (clean-9c; r25 Kalkhof: January and May butted, then dimmed; the gate's `toggle-pair`).

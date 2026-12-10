@@ -16,7 +16,7 @@
 
 .mv { --mv-w: min(100% - 2 * var(--gut), var(--container)); --mv-col: calc((var(--mv-w) - 11 * var(--gutter)) / 12);
   --mv-line: color-mix(in oklab, var(--ink) 16%, transparent); --mv-faint: color-mix(in oklab, var(--ink) 7%, transparent);
-  --mv-big: clamp(40px, 4.2vw, 64px); --mv-card-top: calc(var(--ar-top) + (var(--ar-vh) - var(--ar-top)) * .42);
+  --mv-big: clamp(32px, 4.2vw, 64px); --mv-card-top: calc(var(--ar-top) + (var(--ar-vh) - var(--ar-top)) * .42);
   padding-block: var(--section-band, var(--s-9)); }
 .mv__grid { display: grid; gap: var(--s-6); }
 .mv__head { display: grid; gap: var(--s-4); align-content: start; }
@@ -33,6 +33,23 @@
 .mv__big { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--mv-big); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mv__unit { color: var(--muted); font-size: var(--t-lead); white-space: nowrap; }
 .mv__label { color: var(--muted); font-size: var(--t-body); }
+
+/* the two forms of a readout (data-mv-form on the section; the plan's move line names it). The type form, the default,
+   is for every page that is not software (a place, a service, a product, a game): the readout is type, the figures in
+   the display face at the statement size (--mv-big, 60px at 1440, 32 on a phone: under the h1) each with its line of words in the text face, under
+   one thin rule, and nothing else: P04 Boom's route figures ("0h 00m" over "6h 30m"), P08 Salt House's hour stamps,
+   M06 Cowboy's odometer. The UI form (data-mv-form="ui") is a software page's: the product's own instrument, lanes,
+   blocks, a slider, a chart or a map inset, set in a window of the product (.mv__win). r26 Kalkhof's race in the UI
+   form on a farm guesthouse read as "dashboard UI on a farm site": a piece in the type form leaves its instrument out of
+   the markup, and one left in is not drawn */
+.mv__type { display: grid; gap: var(--s-3) var(--gutter); margin: 0; padding-top: var(--s-4); border-top: 1px solid var(--mv-line); }
+.mv__type > .mv__read { justify-content: flex-start; column-gap: var(--s-7); }
+.mv__words { margin: 0; color: var(--muted); font-size: var(--t-lead); line-height: 1.4; max-width: 44ch; }
+.mv:not([data-mv-form="ui"]) :is(.mv-race__track, .mv-conv__scale, .mv-conv__set, .mv-years__plot, .mv-years__axis, .mv-route__map) { display: none; }
+/* the UI form's window: the instrument on the product's own panel, its words at the body size */
+.mv__win { display: grid; gap: var(--s-5); align-content: start; padding: var(--s-6); background: var(--surface); border-radius: var(--r-lg); font-size: var(--t-body); }
+.mv__win-top { display: flex; justify-content: space-between; gap: var(--s-4); font-variant-numeric: tabular-nums; }
+.mv__win-top > :last-child { color: var(--muted); }
 
 /* the held picture: one frame, the beat's picture crossing in (500ms); a piece without one leaves it out */
 .mv__pic { position: relative; margin: 0; overflow: clip; aspect-ratio: var(--mv-ratio, 4 / 3); border-radius: var(--r-photo, var(--picture-radius, 0px)); background: var(--surface); }
@@ -138,6 +155,10 @@ html:not(.ar-on) .mv__pic > [data-mv-pic]:not(.is-on) { display: none; }
 .mv-conv__set input { width: 100%; height: 44px; accent-color: var(--ink); margin: 0; }   /* a thumb's target on a phone */
 .mv-conv__set output { font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 9ch; text-align: right; }
 .ar-on .mv-conv { grid-template-rows: minmax(0, 1fr) auto auto auto; }
+/* the type form: the figure counted up and its restatement in the display face, the reader's rate in the line of words
+   under them (a later beat may name another rate, data-mv-rate on the beat: the line restated as the scroll passes it,
+   never a slider) */
+.ar-on .mv:not([data-mv-form="ui"]) .mv-conv { grid-template-rows: minmax(0, 1fr) auto; }
 
 /* =====================================================================================================
    3  race (race): two lanes on one clock, side by side: each bar runs to its own length (the longest lane the whole
@@ -158,6 +179,15 @@ html:not(.ar-on) .mv__pic > [data-mv-pic]:not(.is-on) { display: none; }
 .mv-race__diff > :first-child { font-variant-numeric: tabular-nums; }
 .mv-ready .mv-race:not(.is-diff) .mv-race__diff { opacity: 0; }
 .ar-on .mv-race { grid-template-rows: minmax(0, 1fr) auto; }
+/* the type form: the two times side by side in the display face, each over its line of words (the clock first in the
+   markup's lane order is set above its name); a time still on the road in the muted ink, the first in at full ink, the
+   difference in words under them */
+.mv:not([data-mv-form="ui"]) .mv-race__lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--gutter); }
+.mv:not([data-mv-form="ui"]) .mv-race__lane { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); }
+.mv:not([data-mv-form="ui"]) .mv-race__clock { order: -1; font-size: var(--mv-big); }
+.mv:not([data-mv-form="ui"]) :is(.mv-race__name, .mv-race__lane.is-done .mv-race__name) { font-size: var(--t-lead); color: var(--muted); }
+.mv.mv-ready:not([data-mv-form="ui"]) .mv-race__lane:not(.is-done) .mv-race__clock { color: var(--muted); }
+.mv:not([data-mv-form="ui"]) .mv-race__diff { grid-column: 1 / -1; }
 
 /* =====================================================================================================
    4  years (years): a scrubbed axis of years; the dated marks land on it as the scroll reaches their year, the step
@@ -170,10 +200,10 @@ html:not(.ar-on) .mv__pic > [data-mv-pic]:not(.is-on) { display: none; }
 .mv-years__marks > li::before { content: attr(data-mv-year) "  "; color: var(--muted); font-variant-numeric: tabular-nums; }
 .mv-years__axis { display: none; }
 /* the chart, once moves.js has placed the marks */
-.mv-ready .mv-years__plot { display: block; width: 100%; height: clamp(96px, 16vh, 170px); overflow: visible; clip-path: inset(-8px calc((1 - var(--mv-v, 1)) * 100%) -8px 0); }
+.mv-ready .mv-years__plot { display: block; width: 100%; height: var(--mv-chart-h, clamp(96px, 16vh, 170px)); overflow: visible; clip-path: inset(-8px calc((1 - var(--mv-v, 1)) * 100%) -8px 0); }
 .mv-years__area { fill: var(--mv-faint); }
 .mv-years__line { fill: none; stroke: var(--ink); stroke-width: 2px; vector-effect: non-scaling-stroke; }
-.mv-ready .mv-years__marks { position: absolute; left: 0; right: 0; top: 0; height: clamp(96px, 16vh, 170px); display: block; pointer-events: none; }
+.mv-ready .mv-years__marks { position: absolute; left: 0; right: 0; top: 0; height: var(--mv-chart-h, clamp(96px, 16vh, 170px)); display: block; pointer-events: none; }
 .mv-ready .mv-years__marks > li { position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--h) * 100%); width: 10px; height: 10px; translate: -50% 50%; border-radius: 50%; background: var(--ink);
   opacity: 0; scale: .4; transition: opacity 300ms var(--ar-ease), scale 300ms var(--ar-ease); }
 .mv-ready .mv-years__marks > li::before { content: none; }
@@ -184,6 +214,10 @@ html:not(.ar-on) .mv__pic > [data-mv-pic]:not(.is-on) { display: none; }
 .mv-years__axis > span:last-child { translate: -88% 0; }
 .mv-years__axis > .is-tick { top: -1px; width: 1px; height: 6px; background: var(--mv-line); translate: 0 0; }
 .ar-on .mv-years { grid-template-rows: minmax(0, 1fr) auto auto; }
+/* the type form: the year and the count in the display face, the mark just reached in the line of words
+   ([data-mv-out="mark"]); the marks' list is the readout's source and a screen reader's, never drawn */
+.mv:not([data-mv-form="ui"]) .mv-years__marks { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ar-on .mv:not([data-mv-form="ui"]) .mv-years { grid-template-rows: minmax(0, 1fr) auto; }
 
 /* =====================================================================================================
    5  before-after (before-after, sketch-to-building): the old picture and the new one in one frame in the grid (never
@@ -277,3 +311,27 @@ html:not(.ar-on) .mv__pic > [data-mv-pic]:not(.is-on) { display: none; }
 @media (min-width: 768px) { .mv-route__foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .ar-on .mv-route { grid-template-rows: minmax(0, 1fr) auto; }
 .ar-on .mv-route__map { max-width: none; height: min(30vh, 260px); aspect-ratio: 4 / 3; }
+/* the type form: the distance and the stop reached in the display face, the way in the line of words; no map (the
+   stops are the beats', data-mv-name on each) */
+
+/* the UI form without a picture (a software page): the product's window takes the view's whole height, its top line at
+   the top, the instrument in the middle and the readout's last line at the foot (an empty band above and under a
+   small window read as a hole in the section) */
+.ar-on :is(.mv-race, .mv-conv, .mv-years, .mv-route):not(:has(> .mv__pic)) { grid-template-rows: minmax(0, 1fr); }
+.ar-on :is(.mv-race, .mv-conv, .mv-years, .mv-route):not(:has(> .mv__pic)) > .mv__win { min-height: 0; grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
+/* (and its instrument grows into it: the race's lanes share the height, the blocks, the chart and the map take the rest) */
+.ar-on .mv-race:not(:has(> .mv__pic)) .mv-race__lanes { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto; }
+.ar-on .mv-race:not(:has(> .mv__pic)) .mv-race__lane { grid-template-rows: auto minmax(0, 1fr); align-items: stretch; }
+.ar-on .mv-race:not(:has(> .mv__pic)) .mv-race__name { align-self: end; }
+.ar-on .mv-race:not(:has(> .mv__pic)) .mv-race__track { height: auto; min-height: 14px; margin-block: var(--s-3) var(--s-4); }
+.ar-on .mv-conv:not(:has(> .mv__pic)) > .mv__win { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.ar-on .mv-conv:not(:has(> .mv__pic)) .mv-conv__scale { grid-auto-rows: minmax(0, 1fr); align-content: stretch; }
+.ar-on .mv-conv:not(:has(> .mv__pic)) .mv-conv__scale > i { height: auto; }
+.ar-on .mv-years:not(:has(> .mv__pic)) > .mv__win { grid-template-rows: auto auto minmax(0, 1fr); }
+.ar-on .mv-years:not(:has(> .mv__pic)) .mv-years__chart { --mv-chart-h: 36vh; align-self: end; }
+.ar-on .mv-route:not(:has(> .mv__pic)) > .mv__win > .mv-route__foot { align-items: stretch; min-height: 0; }
+/* (a route without photographs: the map takes the window's width beside its readout, on the page's ground) */
+@media (min-width: 768px) { .mv-route:not(:has(> .mv__pic)) .mv-route__foot { grid-template-columns: minmax(0, 1fr) auto; } }
+.ar-on .mv-route:not(:has(> .mv__pic)) .mv-route__map { width: 100%; height: 100%; aspect-ratio: auto; }
+.ar-on .mv-route:not(:has(> .mv__pic)) .mv-route__foot > .mv__read { align-self: end; }
+.mv__win .mv-route__map { background: var(--bg); }

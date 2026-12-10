@@ -241,12 +241,12 @@ beat's `data-mv-shows`).
 | piece | carries | what the visitor sees | readout |
 |---|---|---|---|
 | `level-stage` | dial | one object held; the scroll sets its level, its own light follows, its room softly | the level's word and percent |
-| `converter` | converter | the figure counted up, one block a big unit filling; a slider for the reader's rate | the count, the big units, the rate |
-| `race` | race | two lanes on one clock, each bar to its own length | both clocks, the difference |
-| `years` | years | an axis of years, the marks landing, the step line growing | the year, the count |
+| `converter` | converter | the figure counted up and restated in the reader's units (ui: one block a big unit filling, a slider for the reader's rate) | the count, the big units, the rate |
+| `race` | race | two times on one clock, the first in taking full ink (ui: each lane a bar to its own length) | both clocks, the difference |
+| `years` | years | the year and the count climbing past the dated marks (ui: the marks landing on an axis, the step line growing) | the year, the count, the mark reached |
 | `before-after` | before-after, sketch-to-building | one frame in the grid, the new wiped over the old in place | the two states' labels |
 | `trail` | trail | one view of the suspects, each lit with its number and cleared; the cause stays lit | the suspect's name and number |
-| `route-inset` | route | a small map beside the photographs, the line drawn stop to stop | the distance, the stop |
+| `route-inset` | route | a stop a beat beside its photograph (ui: a small map, the line drawn stop to stop) | the distance, the stop |
 
 Each has a skeleton (`assets/moves/<id>.html`) and a demo with real content (`demo/<id>.html`);
 `assets/moves/index.json` lists what each carries (`carries`), needs and marks. They keep this file's
@@ -257,6 +257,21 @@ piece is its heading, its view on that end and its beats in order. Every beat mo
 picture or ground of the view, so the stage changes, never only its words. A level changes the
 product's own light (the lamp's beam and pool in its own white, never a coloured glow), its room only
 softly; a route's map is the line, its stops and a scale, never a page of map.
+
+**Two forms: the brand's own look, not a dashboard** (clean-10a; r26 Kalkhof: the race as two progress bars and
+a week of seven "Open" tiles on a farm guesthouse, "dashboard UI on a farm site", "filler"). The race, the
+converter, the years and the route each have a type form and a ui form, chosen by `data-mv-form` on the section
+and named by the plan's move line. On every page that is not software (a place, a service, a product, a game;
+`data-mv-form="type"`, the pieces' default) the readout is type: the figures in the display face at the statement
+size (`--mv-big`, 60px at 1440, 32 on a phone, never over the h1), each with its line of words in the text face (`.mv__words`), one
+thin rule at most (`.mv__type`), beside the beat's photograph. No bar, block, chip, dot, slider styled as a
+control, tile or chart: P04 Boom's route figures ("0h 00m" over "6h 30m", the route named above them), P08 Salt
+House's hour stamps over its headings, M06 Cowboy's odometer, calm figures with a line of words. Where the ui form
+lets the reader set a rate, the type form lets a beat name another one (`data-mv-rate` on the beat: the line is
+restated as the scroll passes it). A software page (`data-mv-form="ui"`) keeps the product's own instrument, the
+lanes, the blocks and the slider, the step chart, the map inset, set in the product's window (`.mv__win[data-ui]`), which takes the view's height with its instrument grown into it; the window alone changes about a third of the screen, so a software page adds a picture a beat of its product's screens where it has them (motion-big asks 40%).
+Each has both demos: `demo/<id>.html` the type form on a place, a service or a product, `demo/<id>-ui.html` the ui
+form on a software page (`index.json` `demoUi`).
 
 ## Check
 
