@@ -25,7 +25,7 @@ Every child process is started from `skills/taste-skill/scripts/lib/proc.mjs`; n
 | `node` (the running Node, on the skill's own scripts only) | `gate.mjs` (its checkers, linters and a watchdog per check, `scripts/lib/watchdog.mjs`), `start.mjs plan` (`assets/layout/deal.mjs`, `moments.mjs pick`, `effects.mjs pick`), `assets/backgrounds/check.mjs` (`start.mjs`) | when those scripts run; the gate also from the Stop hook in an armed folder |
 | Chrome, Edge or Chromium, headless (`CHROME_PATH` or the usual install places) | `scripts/lib/browser.mjs`, for `shoot.mjs`, `consistency.mjs`, `perf.mjs`, `effects.mjs shot/perf`, `moments.mjs shoot`, `icons.mjs measure`, `assets/layout/check.mjs` and three maintainer scripts | when a check or a screenshot runs |
 | `taskkill` (Windows only) | `scripts/lib/proc.mjs killTree` | to stop a process tree the skill itself started, by its PID |
-| `ffmpeg`, when it is on the PATH | `photos.mjs fetch` | to convert a downloaded photograph to WebP and make a hero's phone crop |
+| `ffmpeg`, when it is on the PATH | `photos.mjs fetch`, `photos.mjs grade` | to convert a downloaded photograph to WebP, make a hero's phone crop, and read and write a photograph's pixels for the grade (the originals kept in `assets/img/original/`) |
 
 ## The browser
 
@@ -84,7 +84,7 @@ These appear in links, credits and namespaces; nothing is requested from them: `
 
 ## What it writes, and where
 
-- **The project**: the page and its assets when you ask for them (`photos.mjs fetch`, `icons.mjs fetch`, `tools/share.mjs --icons`), and the skill's own state in `.taste-skill/` (`build.json`, `gate.json`, `gate-blocks.json`, the copy notes and plan, `history.json`, check reports and crops, `perf.json`).
+- **The project**: the page and its assets when you ask for them (`photos.mjs fetch` and `grade`, `icons.mjs fetch`, `tools/share.mjs --icons`), and the skill's own state in `.taste-skill/` (`build.json`, `gate.json`, `gate-blocks.json`, the copy notes and plan, `history.json`, check reports and crops, `perf.json`).
 - **Outputs you name**: `--out`, `--json`, `--save`, `--tiles` paths.
 - **The OS temp folder** (or `$TASTE_SKILL_TMP`): browser profiles (removed after each run), the icon download cache (used only when it is the user's own folder), and reports of a check run on a URL.
 - **The skill's own folder**: `.taste-skill/recent.json` inside the skill (where the installer's link points), the ids of the recent deals shared across projects on this machine (palette, pairing, hero, big moment, section patterns, photographs), so two builds do not start from the same deal; never a project's name, path or words. `--no-recent` leaves it out for one run, `TASTE_SKILL_RECENT=off` turns it off, `TASTE_SKILL_RECENT=<file>` or `--recent <file>` names another file. When it cannot be written the deal goes on without it.

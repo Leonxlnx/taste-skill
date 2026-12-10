@@ -13,7 +13,9 @@
     node <skill>/scripts/photos.mjs search "yoga studio interior" [--trade wellness] [--count 12] [--min 1600] [--orientation landscape|portrait] [--out .]
     node <skill>/scripts/photos.mjs search --trade hotel          a live search of Wikimedia Commons (CC0 and public-domain JPEGs only), by
                                                                   the trade's own search words when no words are given; writes .taste-skill/found.json
-    node <skill>/scripts/photos.mjs fetch 326,m61713103,f12345 --out <site folder> [--hero 326] [--big id] [--lqip] [--dir assets/img]
+    node <skill>/scripts/photos.mjs fetch 326,m61713103,f12345 --out <site folder> [--hero 326] [--big id] [--lqip] [--dir assets/img] [--no-grade]
+    node <skill>/scripts/photos.mjs grade --out <site folder> [--band day,warm] [--dir assets/img] [file ...] [--undo]
+                                    every photograph of the folder into the plan's one light (fetch runs it on what it writes)
     node <skill>/scripts/photos.mjs credits --out <site folder> [--adapted c141] [--write] [--text]    the ONE footer line and the credits list for the photographs the pages use
     node <skill>/scripts/photos.mjs measure [--write]               (the library's upkeep) each frame on disk's grade and light: its warmth, luminance,
                                                                   mean L* and b*, near-white and near-black shares, read from its pixels with ffmpeg;
@@ -72,7 +74,17 @@
   780x975 (4:5) crop for the phone (a <picture>, needs ffmpeg) and sizes="100vw"; without ffmpeg its phone sizes term
   covers a 4:5 box instead. Either way it carries data-phone-fill, so a place hero's photograph may grow on a phone into
   what its words leave (assets/layout/layout.css). The hero's 2x at 1440 (2880 wide) is not
-  in the library. Node 22+, no packages (ffmpeg only for the crops and WebP).
+  in the library. Node 22+, no packages (ffmpeg only for the crops, WebP and the grade).
+  grade (clean-8b; fetch runs it by default on the folder it writes, --no-grade leaves the files as they come) brings every
+  photograph of the folder into the plan's one light (plan.json grade beside --out, or --band; lib/photo-grade.mjs),
+  solved as one set: white balance toward the band's warmth, a frame far more colourful than the set calmed toward it,
+  the tone toward its light, one soft shoulder on the highlights; a correction, never a look laid over them. Every
+  width and the phone crop of a photograph get the same correction. The originals stay in <dir>/original (with
+  grade.json; a second grade starts from them; --undo puts them back). The photographs are the ones credits.json lists
+  (fetch's) and the files named after it (the client's own: photos.mjs grade --out . assets/img/room-1200.jpg). It
+  prints each photograph's L* and b* before and after, and the ones still outside the band (the gate FAILs them:
+  photo-band); a frame the grade cannot bring in (a dim room on a daylight page, a cut-out on studio white beside
+  low-light photographs) is swapped or cut out onto the page ground.
   credits prints TWO things: the ONE footer line ("Photographs via Unsplash and Wikimedia Commons", a link to credits.html) and the
   credits list block (photographers, licences (the Public Domain Mark's own page for a public-domain file) and source pages),
   which belongs on its own page: --write makes credits.html in the site's legal-page shell. Never one link per photograph in the
@@ -91,6 +103,7 @@ import { request } from './lib/net.mjs';
 import { MUSEUM_WORDS as SHARED_MUSEUM } from './lib/photo-subject.mjs';
 import { ffmpeg, hasFfmpeg } from './lib/proc.mjs';
 import { lightOf, outOfBand, parseBand, bandWords, bandArg } from './lib/photo-band.mjs';
+import { gradeSet, gradePixels, isIdentity } from './lib/photo-grade.mjs';
 import { writeFile, writeJson, copyFile, moveFile, ensureDir, makeTempDir } from './lib/files.mjs';
 import { recentPath } from '../assets/layout/recent.mjs';
 
@@ -105,7 +118,7 @@ const byId = new Map(lib.photos.map((p) => [p.id, p]));
 
 const argv = process.argv.slice(2);
 const cmd = argv[0];
-const FLAGS = ['shop', 'mono', 'json', 'product-without-photos', 'detail-only', 'draft-lead', 'no-client-photos', 'own-land', 'commons-only', 'lqip', 'text', 'places', 'write', 'no-recent'];
+const FLAGS = ['shop', 'mono', 'json', 'product-without-photos', 'detail-only', 'draft-lead', 'no-client-photos', 'own-land', 'commons-only', 'lqip', 'text', 'places', 'write', 'no-recent', 'no-grade', 'undo'];
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : (!FLAGS.includes(k) && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : true); };
 const positional = () => { const out = []; for (let i = 1; i < argv.length; i++) { if (argv[i].startsWith('--')) { if (argv[i + 1] && !argv[i + 1].startsWith('--') && !FLAGS.includes(argv[i].slice(2))) i++; continue; } out.push(argv[i]); } return out; };
 const die = (m) => { console.error('photos: ' + m); process.exit(1); };
@@ -711,7 +724,7 @@ function pick() {
 
   if (capped2.size) notes.push(`no subject more than ${SUBJECT_MAX} times on a page${earlier.length ? ` (the ${earlier.length} frame${earlier.length === 1 ? '' : 's'} already fetched into ${slash(path.join(root, 'assets/img'))} counted)` : ''}: ${[...capped2].map((x) => `"${x}"`).join(', ')} took none; give ${capped2.size > 1 ? 'those sections' : 'that section'} another subject, the client's own photograph or type`);
   const warm = ps.filter((p) => typeof p.warmth === 'number').map((p) => p.warmth);
-  if (warm.length >= 2 && Math.max(...warm) - Math.min(...warm) > GRADE_SPAN * 2) notes.push(`these frames differ in colour temperature (warmth ${Math.min(...warm).toFixed(2)} to ${Math.max(...warm).toFixed(2)}): the page holds one grade; grade the set to one light (tools/grade.mjs) or leave the odd one out`);
+  if (warm.length >= 2 && Math.max(...warm) - Math.min(...warm) > GRADE_SPAN * 2) notes.push(`these frames differ in colour temperature (warmth ${Math.min(...warm).toFixed(2)} to ${Math.max(...warm).toFixed(2)}): the page holds one grade; fetch grades the set into the plan’s one light (photos.mjs grade), or leave the odd one out`);
   if (ps.length) notes.push(`the hero and the close take only a frame rated ${LEAD_MIN} or more and never one marked soft: ${ps.filter(closeOK).length ? ps.filter(closeOK).map((p) => p.id).join(', ') + (ps.filter(closeOK).length === 1 ? ' is' : ' are') + ' one' : 'none of these is one, so the close is type, the product or the client\'s own photograph'}${ps.some(closeOK) ? ' (close: yes below)' : ''}`);
   const leadId = got.find((c) => c.slot === 'lead')?.p.id || null;
   const deal = { trade, ...(draftPath ? { draft: true } : {}), lead: leadId, ids: ps.map((p) => p.id), ...(sections.length ? { sections } : {}), seed, at: new Date().toISOString() };
@@ -1133,11 +1146,8 @@ async function fetchCmd() {
   const found = readFound(out, '.');
   // the page's one light (clean-6a item 1): --band, else the plan beside --out (plan.json grade { id, light }); each
   // saved frame is measured and named when it falls outside it
-  const band = (() => {
-    const b = opt('band'); if (b && b !== true) return parseBand(b);
-    try { const g = JSON.parse(fs.readFileSync(path.join(out, '.taste-skill', 'plan.json'), 'utf8')).grade; if (g && g.light) return { light: g.light, temp: g.id === 'warm' ? 'warm' : g.id === 'mono' ? null : 'neutral' }; } catch { /* no plan */ }
-    return null;
-  })();
+  const band = bandFor(out);
+  const grading = !!band && !opt('no-grade') && hasFfmpeg();
   const offBand = [];
   for (const id of ids) {
     const p = byId.get(id) || found.get(id);
@@ -1217,10 +1227,18 @@ async function fetchCmd() {
     if (isHero && !crop) console.log('  no phone crop: ffmpeg is not on the path (the phone sizes term on the img fetches a file that covers a 4:5 box at 390 until a 780x975 crop exists)');
     if (!isHero && !p.files && p.source === 'commons' && !hasFfmpeg()) console.log('  JPEG: ffmpeg is not on the path, so no WebP (PH-27 asks for WebP or AVIF)');
     if (p.standIn) console.log('  a live search result: a STAND-IN for the client\'s own photograph; list it in the build report, write its alt text new');
-    if (band && hasFfmpeg()) { const why = outOfBand(fileLight(fileIn(dir, srcName)), band); if (why) { offBand.push(id); console.log('  OUTSIDE the page\'s one light (' + bandWords(band) + '): ' + why + '; take a frame in the page\'s light, or leave it out'); } }
+    if (band && hasFfmpeg() && !grading) { const why = outOfBand(fileLight(fileIn(dir, srcName)), band); if (why) { offBand.push(id); console.log('  OUTSIDE the page\'s one light (' + bandWords(band) + '): ' + why + '; take a frame in the page\'s light, or leave it out'); } }
     saved.push(id);
   }
   writeJson(credFile, cred);
+  // the grade (clean-8b item 1): every photograph of the folder, these and the ones fetched before, into the page's one
+  // light, solved as one set; the originals kept in <dir>/original. Then each saved frame is judged as graded
+  if (grading && saved.length) {
+    const g = gradeFolder(dir, band, cred);
+    console.log('\n' + gradeReport(g, band, dir, out));
+    for (const r of g.rows.filter((x) => saved.includes(x.id) && x.why)) { offBand.push(r.id); console.log('  OUTSIDE the page\'s one light (' + bandWords(band) + ') after the grade: ' + r.id + ': ' + r.why + '; take a frame in the page\'s light, or leave it out'); }
+  } else if (band && saved.length && !opt('no-grade')) console.log('\nnot graded: ffmpeg is not on the path (photos.mjs grade brings the photographs into the page\'s one light once it is)');
+  else if (!band && saved.length) console.log('\nnot graded: no plan.json grade beside --out and no --band (photos.mjs grade --out <site folder> --band day,warm grades them into one light)');
   // the shared recent file: the next build on this machine puts these frames behind the fresh ones
   const recentLog = readRecent();
   if (recentLog && saved.length) { recentLog.fetched = [...(Array.isArray(recentLog.fetched) ? recentLog.fetched.filter((x) => !saved.includes(x)) : []), ...saved].slice(-120); writeRecent(recentLog); }
@@ -1234,7 +1252,7 @@ async function fetchCmd() {
   }
   if (tags.length) console.log('\nthe <img> for each (the hero is sized 100vw, as Recipe 3 shows it full width, with a 780x975 phone crop in a <picture>; keep data-phone-fill on the hero picture or img; any other picture carries sizes="auto, ..." and a 300, 600 and 1200 file, so its own box picks the file (keep it lazy; a picture a scene grows to the full screen keeps the list after auto); the hero eager, the rest lazy, none hidden or faded in; a photograph in a nav menu, a tab, a carousel or a sideways-scrolling row keeps loading="lazy" too: system.js turns every lazy picture eager once the page has loaded (without system.js, load that row eagerly with fetchpriority="low"; references/photos.md); data-source and data-subject stay on every picture):\n' + tags.join('\n'));
   console.log('\n' + slash(credFile) + '\nonce the page\'s markup uses these files (credits reads the page for them, so not before): node ' + cmdPath(path.join(HERE, 'photos.mjs')) + ' credits --out ' + cmdPath(out) + (rel !== 'assets/img' ? ' --dir ' + rel : '') + ' prints the footer credits for the photographs it uses');
-  if (offBand.length) console.log('\noutside the page\'s one light (' + bandWords(band) + '): ' + offBand.join(', ') + ': the gate WARNs one such photograph on the page and FAILs two (photo-band)');
+  if (offBand.length) console.log('\noutside the page\'s one light (' + bandWords(band) + '): ' + offBand.join(', ') + ': the gate FAILs a photograph outside it (photo-band)' + (grading ? '; the grade could not bring it in' : ''));
   if (failed.length) { console.log('\nnot saved:\n' + failed.join('\n')); process.exitCode = 1; }
 }
 // the footer holds ONE line that links the credits page; the list of photographers, licences and source pages is a block of its own
@@ -1371,6 +1389,127 @@ function measureCmd() {
   console.log(`measured ${done} frames${failed ? `, ${failed} could not be read` : ''}${opt('write') ? ': written to photos.json' : ' (--write keeps them in photos.json)'}`);
 }
 
+// ------------------------------------------------------------------ grade (clean-8b item 1)
+// every photograph of the page into the plan's one light (lib/photo-grade.mjs: white balance toward the band's warmth,
+// a colourful frame calmed toward the set, the tone toward its light, one shoulder): solved as one set from each
+// photograph's small copy, then the same correction written into each of its files (every width, the phone crop). The
+// originals stay in <dir>/original (a second grade starts from them, so grading twice is grading once; --undo puts them
+// back), and <dir>/original/grade.json keeps what was done. r24: Osteria's builder did this by hand with ffmpeg and that
+// page's pictures scored best; Kalkhof's stayed in two grades (an orange sauna beside cold white eggs)
+const ORIGINAL = 'original';
+const PICTURE_EXT = /\.(webp|jpe?g|png)$/i;
+// the page's one light: --band, else the plan beside the site folder (plan.json grade { id, light })
+function bandFor(out) {
+  const b = opt('band'); if (b && b !== true) return parseBand(b);
+  try { const g = JSON.parse(fs.readFileSync(path.join(out, '.taste-skill', 'plan.json'), 'utf8')).grade; if (g && g.light) return { light: g.light, temp: g.id === 'warm' ? 'warm' : g.id === 'mono' ? null : 'neutral' }; } catch { /* no plan */ }
+  return null;
+}
+// a picture file as rgba pixels with its size (ffmpeg writes one PAM frame: its header names the size), or null
+function readPixels(file, w = 0) {
+  const r = ffmpeg(['-v', 'error', '-i', file, ...(w ? ['-vf', `scale=${w}:-2:flags=area`] : []), '-frames:v', '1', '-pix_fmt', 'rgba', '-f', 'image2pipe', '-c:v', 'pam', 'pipe:1'], { maxBuffer: 1 << 28 });
+  if (r.status !== 0 || !r.stdout) return null;
+  const buf = r.stdout, end = buf.indexOf('ENDHDR\n');
+  if (end < 0) return null;
+  const head = buf.subarray(0, end).toString('latin1'), W = +(/WIDTH (\d+)/.exec(head) || [])[1], H = +(/HEIGHT (\d+)/.exec(head) || [])[1];
+  const px = buf.subarray(end + 7);
+  return W && H && px.length >= W * H * 4 ? { w: W, h: H, px: px.subarray(0, W * H * 4) } : null;
+}
+// pixels written as the file's own kind (WebP, JPEG or PNG), through a new file beside it renamed over it; an opaque
+// picture loses its alpha channel. Kept within a tenth over the original's weight (a lower WebP or JPEG quality)
+function writePixels(to, img, maxBytes) {
+  const ext = path.extname(to).toLowerCase(), opaque = (() => { for (let i = 3; i < img.px.length; i += 4) if (img.px[i] < 255) return false; return true; })();
+  let input = img.px;
+  if (opaque) { input = Buffer.alloc(img.w * img.h * 3); for (let i = 0, j = 0; i < img.px.length; i += 4, j += 3) { input[j] = img.px[i]; input[j + 1] = img.px[i + 1]; input[j + 2] = img.px[i + 2]; } }
+  const tmp = path.join(path.dirname(to), `.${path.basename(to)}.${process.pid}.${Math.random().toString(36).slice(2, 10)}${ext}`);
+  const tries = ext === '.png' ? [null] : ext === '.webp' ? [80, 74, 68, 60] : [2, 3, 5, 7];
+  for (const q of tries) {
+    const codec = ext === '.webp' ? ['-c:v', 'libwebp', '-quality', String(q), '-compression_level', '6'] : ext === '.png' ? ['-c:v', 'png'] : ['-c:v', 'mjpeg', '-q:v', String(q), '-pix_fmt', 'yuvj420p'];
+    try { fs.rmSync(tmp, { force: true }); } catch { /* none */ }
+    const r = ffmpeg(['-loglevel', 'error', '-n', '-f', 'rawvideo', '-pix_fmt', opaque ? 'rgb24' : 'rgba', '-s', `${img.w}x${img.h}`, '-i', 'pipe:0', ...codec, tmp], { input });
+    if (r.status !== 0 || !fs.existsSync(tmp)) continue;
+    if (!maxBytes || fs.statSync(tmp).size <= maxBytes || q === tries.at(-1)) break;
+  }
+  if (!fs.existsSync(tmp)) return false;
+  try { moveFile(tmp, to); } catch { try { fs.rmSync(tmp, { force: true }); } catch { /* left */ } return false; }
+  return true;
+}
+// the photographs of a folder, each with its files: the ones credits.json lists (fetch writes it), and any picture file
+// named on the command line (the client's own: its widths grouped by name, photo-12-600.webp with photo-12-1200.webp)
+function photoSets(dir, cred, extra = []) {
+  const sets = new Map(), stem = (n) => n.replace(/-\d{2,4}(x\d{2,4})?(?=\.\w+$)/, '').replace(PICTURE_EXT, '');
+  for (const c of (cred && Array.isArray(cred.photos) ? cred.photos : [])) {
+    // (with any other width or crop of it made by hand beside them: photo-<id>-1152x1440.webp)
+    const pre = 'photo-' + String(c.id), own = (n) => n.startsWith(pre) && /^(-\d{2,4}(x\d{2,4})?)?\.(webp|jpe?g|png)$/i.test(n.slice(pre.length));
+    const listed = (Array.isArray(c.files) ? c.files : [c.file]).filter((n) => SAFE_NAME.test(String(n)) && PICTURE_EXT.test(n) && fs.existsSync(path.join(dir, n)));
+    const files = [...new Set([...listed, ...fs.readdirSync(dir).filter((n) => own(n) && SAFE_NAME.test(n))])];
+    if (files.length) sets.set(String(c.id), { id: String(c.id), files, main: SAFE_NAME.test(String(c.file)) && files.includes(c.file) ? c.file : files.at(-1) });
+  }
+  for (const f of extra) {
+    const n = path.basename(f);
+    if (path.resolve(path.dirname(f)) !== path.resolve(dir) || !SAFE_NAME.test(n) || !PICTURE_EXT.test(n)) throw new Error('grade takes picture files inside ' + slash(dir) + ' (WebP, JPEG or PNG): ' + f);
+    if (!fs.existsSync(path.join(dir, n))) throw new Error('no such file: ' + slash(path.join(dir, n)));
+    const k = stem(n), s = [...sets.values()].find((x) => x.files.includes(n)) || sets.get(k) || { id: k, files: [], main: n };
+    if (!s.files.includes(n)) s.files.push(n);
+    s.main = s.files.map((x) => ({ x, w: (readSizeOf(path.join(dir, x)) || [0])[0] })).sort((a, b) => b.w - a.w)[0].x;
+    sets.set(s.id, s);
+  }
+  return [...sets.values()];
+}
+const readSizeOf = (f) => { try { return imageSize(fs.readFileSync(f)); } catch { return null; } };
+// grade a folder's photographs as one set; returns { rows: [{ id, files, params, before, after, why }], failed }
+export function gradeFolder(dir, band, cred, extra = []) {
+  const orig = path.join(dir, ORIGINAL), sets = photoSets(dir, cred, extra), rows = [], failed = [];
+  const from = (n) => (fs.existsSync(path.join(orig, n)) ? path.join(orig, n) : path.join(dir, n));
+  const samples = sets.map((s) => { const img = readPixels(from(s.main), 64); return img ? { px: img.px, channels: 4, w: img.w } : null; });
+  const ok = sets.map((s, i) => (samples[i] ? i : -1)).filter((i) => i >= 0);
+  sets.forEach((s, i) => { if (!samples[i]) failed.push(s.id + ': could not be read'); });
+  const solved = gradeSet(ok.map((i) => samples[i]), band);
+  ok.forEach((i, k) => {
+    const s = sets[i], g = solved[k];
+    if (!isIdentity(g.params)) {
+      ensureDir(orig);
+      for (const n of s.files) {
+        if (!fs.existsSync(path.join(orig, n))) copyFile(path.join(dir, n), fileIn(orig, n));
+        const img = readPixels(path.join(orig, n));
+        if (!img) { failed.push(s.id + ': ' + n + ' could not be read'); continue; }
+        img.px = gradePixels(img.px, 4, g.params);
+        if (!writePixels(fileIn(dir, n), img, Math.round(fs.statSync(path.join(orig, n)).size * 1.1))) failed.push(s.id + ': ' + n + ' could not be written');
+      }
+    } else for (const n of s.files) if (fs.existsSync(path.join(orig, n))) copyFile(path.join(orig, n), fileIn(dir, n)); // inside the band as it came: its original back
+    const m = fileLight(path.join(dir, s.main));
+    rows.push({ id: s.id, files: s.files, params: g.params, before: g.before, after: m, why: outOfBand(m, band, true) });
+  });
+  if (rows.some((r) => !isIdentity(r.params))) writeJson(path.join(orig, 'grade.json'), { band: bandArg(band), note: 'photos.mjs grade: each photograph\'s correction (t white balance, u tint, s colour, g light), solved as one set; the files here are the originals (photos.mjs grade --undo puts them back)', photos: rows.map((r) => ({ id: r.id, files: r.files, params: r.params, before: r.before && { lstar: +r.before.L.toFixed(1), bstar: +r.before.b.toFixed(1), chroma: +r.before.C.toFixed(1) }, after: r.after && { lstar: r.after.lstar, bstar: r.after.bstar } })) });
+  return { rows, failed };
+}
+function gradeReport(g, band, dir, out) {
+  const changed = g.rows.filter((r) => !isIdentity(r.params)), f1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
+  const lines = g.rows.map((r) => '  ' + r.id.padEnd(12) + (isIdentity(r.params) ? 'as it came  ' : 'graded      ') + (r.before ? 'L* ' + f1(r.before.L) + ' b* ' + f1(r.before.b) : '') + (r.after ? '  ->  L* ' + r.after.lstar + ' b* ' + r.after.bstar : '') + (r.why ? '  OUTSIDE: ' + r.why : ''));
+  return 'graded into the page\'s one light (' + bandWords(band) + '): ' + changed.length + ' of ' + g.rows.length + ' photograph' + (g.rows.length === 1 ? '' : 's') + ' corrected (white balance, colour, light; never a look laid over them), the originals in ' + slash(path.join(dir, ORIGINAL)) + '/ (node ' + cmdPath(path.join(HERE, 'photos.mjs')) + ' grade --out ' + cmdPath(out) + ' --undo puts them back; --no-grade on fetch leaves them as they come)\n' + lines.join('\n') + (g.failed.length ? '\n  not graded: ' + g.failed.join('; ') : '');
+}
+function gradeCmd() {
+  const out = opt('out');
+  if (!out || out === true) die('usage: photos.mjs grade --out <site folder> [--band day,warm] [--dir assets/img] [file ...] [--undo]');
+  const rel = String(opt('dir', 'assets/img')).replace(/\\/g, '/').replace(/\/$/, ''), dir = path.join(out, rel), orig = path.join(dir, ORIGINAL);
+  if (!fs.existsSync(dir)) die('no picture folder ' + slash(dir));
+  if (!hasFfmpeg()) die('grade needs ffmpeg on the path');
+  if (opt('undo')) {
+    const names = fs.existsSync(orig) ? fs.readdirSync(orig).filter((n) => SAFE_NAME.test(n) && PICTURE_EXT.test(n)) : [];
+    for (const n of names) moveFile(path.join(orig, n), fileIn(dir, n));
+    try { fs.rmSync(path.join(orig, 'grade.json'), { force: true }); fs.rmdirSync(orig); } catch { /* something else in it */ }
+    console.log('put back ' + names.length + ' original file' + (names.length === 1 ? '' : 's') + ' into ' + slash(dir));
+    return;
+  }
+  const band = bandFor(out);
+  if (!band) die('grade needs the page\'s one light: --band day,warm (or low,neutral; day,mono for black and white), or a plan.json grade beside --out');
+  let cred = null; try { cred = JSON.parse(fs.readFileSync(path.join(dir, 'credits.json'), 'utf8')); } catch { /* the client's own photographs only */ }
+  let g; try { g = gradeFolder(dir, band, cred, positional().map((f) => path.resolve(f))); } catch (e) { die(e.message); }
+  if (!g.rows.length) die('no photographs to grade in ' + slash(dir) + ': fetch lists its own in credits.json; name the client\'s files: photos.mjs grade --out <site> assets/img/rooms-1200.jpg ...');
+  console.log(gradeReport(g, band, dir, out));
+  const off = g.rows.filter((r) => r.why);
+  if (off.length) { console.log('\nstill outside the page\'s one light: ' + off.map((r) => r.id).join(', ') + ': the gate FAILs a photograph outside it (photo-band): swap it for one in the page\'s light, or cut a studio-white product out onto the page ground'); process.exitCode = 1; }
+}
+
 // the commands run only when this file is the script (as in moments.mjs), so tests/photos-webp.mjs can import toWebp
 const realOf = (p) => { try { return fs.realpathSync(p).toLowerCase(); } catch { return path.resolve(p).toLowerCase(); } };
 const isMain = process.argv[1] && realOf(process.argv[1]) === realOf(fileURLToPath(import.meta.url));
@@ -1381,5 +1520,6 @@ if (isMain) {
   else if (cmd === 'search') await searchCmd();
   else if (cmd === 'credits') creditsCmd();
   else if (cmd === 'measure') measureCmd();
+  else if (cmd === 'grade') gradeCmd();
   else { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('*/')[0].replace(/^#!.*\n\/\*\n?/, '')); process.exitCode = cmd ? 1 : 0; }
 }

@@ -635,12 +635,14 @@ export function gradeFindings(PG) {
 
 // photo-band (clean-6a item 1; r23 Osteria: a tagliatelle nest cut out on studio white beside dim evening rooms, "two
 // grades" to both critics): each photograph outside the plan's one light (plan.json grade { id, light }; lib/photo-band.mjs):
-// a WARN for one, a FAIL for two or more. A cut-out on a transparent ground stands in the page's light and is not judged
+// a FAIL for one, now that photos.mjs grades every photograph into it (clean-8b item 1; r24 Kalkhof: an orange sauna at
+// b* 33 beside cold white eggs at -1, both inside the old band; the grade's window holds a warm page at b* 3 to 16). A
+// cut-out on a transparent ground stands in the page's light and is not judged
 export function bandFindings(PG, band) {
   if (!PG || !band) return [];
-  const off = (PG.photos || []).map((p) => ({ p, why: outOfBand(p.light, band) })).filter((x) => x.why);
+  const off = (PG.photos || []).map((p) => ({ p, why: outOfBand(p.light, band, true) })).filter((x) => x.why);
   if (!off.length) return [];
-  return [{ check: 'photo-band', sev: off.length >= 2 ? 'FAIL' : 'WARN', id: 0, sel: off.slice(0, 3).map((x) => x.p.sel || x.p.src).join(', '), text: '',
+  return [{ check: 'photo-band', sev: 'FAIL', id: 0, sel: off.slice(0, 3).map((x) => x.p.sel || x.p.src).join(', '), text: '',
     msg: `${off.length} photograph${off.length > 1 ? 's' : ''} outside the plan's one light (${bandWords(band)}), measured in their files: ${off.slice(0, 4).map((x) => `${x.p.src}: ${x.why}`).join('; ')}`, fix: studyMod.fixes['photo-band'] }];
 }
 // the plan's one light (start.mjs writes plan.json grade { id, temp, sat, light }); null on a plan without it
@@ -924,7 +926,7 @@ export const studyMod = {
     { id: 'picture-overlap', sev: 'FAIL', what: 'at 1440, motion on, walked half a screen a step: two photographs or films that overlap, or touch with no air between them from two sections, at a resting step (a collage, data-overlap, a held stage’s own pictures and an opening move aside); a fixed or sticky part of the hero still on the screen after the hero has left it' },
     { id: 'forms-twice', sev: 'WARN', what: 'more than one form or booking widget outside the nav, or a practical scene within the first three screens after the hero (not on a tool); the order pad of a shop (choice controls only: radio, select, a count, an add button; no text, email or phone field) is no form scene' },
     { id: 'photo-grade', sev: 'WARN', what: 'three photographs or more whose mean warmth (Lab b*) spans 10 or more, or whose mean chroma spans 14 or more' },
-    { id: 'photo-band', sev: 'FAIL', what: 'photographs outside the plan’s one light (plan.json grade light: daylight or low light, warm or neutral), measured in their files: one WARNs, two or more FAIL; a cut-out on a transparent ground is not judged' },
+    { id: 'photo-band', sev: 'FAIL', what: 'a photograph outside the plan’s one light (plan.json grade light: daylight or low light; the grade’s warmth: b* 3 to 16 on a warm page, -4 to 9 on a neutral one), measured in its file; a cut-out on a transparent ground is not judged' },
     { id: 'photo-count', sev: 'WARN', what: 'more photographs on the page than the plan’s photos line allows' },
     { id: 'photo-radius', sev: 'WARN', what: 'photographs in the grid with more than one corner: square ones beside rounded ones, two radii, or a shaped corner on one picture (an arch, one corner rounded; circles and pictures edge to edge aside)' },
     { id: 'caption-box', sev: 'WARN', what: 'captions in a filled panel (a fill over 0.6 alpha) over the photographs or films of composed scenes, on two pictures or more or on the picture of the first screen' },
@@ -950,7 +952,7 @@ export const studyMod = {
     'forms-twice': 'one form scene a page, after the story has started (not in the first three screens after the hero); the nav action and the close\u2019s button lead to it',
     'photo-count': 'keep the plan’s count: drop the weakest frame (a soft, dark or repeated one first), or build that scene as a display line or a colour scene on its ground',
     'photo-radius': 'one corner for every photograph of the page: square (0 to 2px, the default) or the one radius the plan deals (data-pictures on <html>), the same on all four corners (no arch, no data-picture-mask: retired); cards may take one radius of their own',
-    'photo-band': 'keep every photograph in the plan’s one light (its photos line): replace the frame outside it with one of the same subject in that light, or leave it out; a cut-out on studio white beside low-light photographs is cut out onto the page ground (a transparent WebP or PNG) or dropped (references/photos.md, One light)',
+    'photo-band': 'grade the page’s photographs into the plan’s one light: node <skill>/scripts/photos.mjs grade --out <site folder> (fetch does it by default; name the client’s own files after it); a frame the grade cannot bring in (a dim room on a daylight page, a cut-out on studio white beside low-light photographs) is replaced with one of the same subject in that light, cut out onto the page ground (a transparent WebP or PNG) or left out (references/photos.md, One light)',
     'photo-grade': 'choose photographs in one light (the plan\u2019s grade: warm, neutral, cool or mono), set data-grade on <html> so the kit grades every photograph alike, and replace the one far off',
     'caption-box': 'set the caption as type on the picture: over its own dark area or a scrim from its edge (.sc-caption, the scrim of a bleed scene), or beside the picture on the page ground; no filled box, border or radius behind words on a photograph (references/scene.md)',
     'picture-bleed': 'keep pictures at a sensible size: edge to edge only where the plan grants data-bleed (the hero and at most one more section); every other picture sits in the grid in a frame at a steady ratio (4:5, 3:2 or 16:9, references/photos.md)',

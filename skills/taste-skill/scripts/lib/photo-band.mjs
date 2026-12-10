@@ -11,6 +11,15 @@
 // the band's edges, read off the library (246 frames on disk) and the r23 pages: a dim evening room L* 32 to 37, a
 // kitchen detail 51 to 66, the nest on studio white L* 90 with 80% near-white
 export const LIGHT = { day: 68, white: 0.3, low: 38, dark: 0.45, warmB: -4, neutralB: [-10, 16], clear: 0.15 };
+// the grade's windows (clean-8b item 1, lib/photo-grade.mjs): photos.mjs grade brings each photograph's mean b* into
+// its temperature's window (a third of the way to the middle first), its a* into a wide one, its mean L* into the
+// light's; the gate's photo-band reads the temperature windows GRADE.slack wider. Nine b* wide, so a graded set spans
+// under photo-grade's 10
+export const GRADE = {
+  warm: { b: [5, 14], a: [-10, 12] }, neutral: { b: [-2, 7], a: [-10, 10] },
+  light: { day: [46, 86], low: [20, 66] },
+  chroma: { floor: 14, over: 1.5, least: 0.62 }, pull: 1 / 3, t: 0.3, u: 0.15, gamma: [0.72, 1.4], slack: 2,
+};
 
 export function labOf(r, g, b) {
   const f = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
@@ -77,20 +86,26 @@ export function parseBand(v) {
   return { light: light === 'daylight' ? 'day' : light || '', temp: temp || null };
 }
 // why a measured picture falls outside the band ('' inside it): a cut-out on the page ground never does (it stands in the
-// page's light); a frame with no measure is not judged
-export function outOfBand(m, band) {
+// page's light); a frame with no measure is not judged. graded: the page's photographs as the gate reads them, after
+// photos.mjs grade (clean-8b item 1): the temperature held to the grade's window (GRADE.slack wider), not only kept
+// from the far side
+export function outOfBand(m, band, graded = false) {
   if (!m || !band || typeof m.lstar !== 'number' || cutOut(m)) return '';
   const why = [], cls = lightClass(m);
+  if (graded && band.temp && GRADE[band.temp] && typeof m.bstar === 'number') {
+    const [lo, hi] = GRADE[band.temp].b.map((x, i) => x + (i ? GRADE.slack : -GRADE.slack));
+    if (m.bstar < lo || m.bstar > hi) why.push(`${m.bstar > hi ? (band.temp === 'warm' ? 'too golden' : 'golden') : (band.temp === 'warm' ? 'cold' : 'blue')} (b* ${m.bstar}, the ${band.temp} grade holds ${lo} to ${hi})`);
+  }
   if (band.light === 'low' && cls === 'day') why.push(onWhite(m) ? `a cut-out on studio white (${Math.round(m.white * 100)}% near-white) beside low-light photographs` : `daylight (L* ${m.lstar}) beside low-light photographs`);
   if (band.light === 'day' && cls === 'low') why.push(`low light (L* ${m.lstar}${m.dark >= LIGHT.dark ? ', ' + Math.round(m.dark * 100) + '% near-black' : ''}) beside daylight photographs`);
-  if (typeof m.bstar === 'number' && band.temp === 'warm' && m.bstar < LIGHT.warmB) why.push(`cold (b* ${m.bstar}) on a warm page`);
-  if (typeof m.bstar === 'number' && band.temp === 'neutral' && (m.bstar > LIGHT.neutralB[1] || m.bstar < LIGHT.neutralB[0])) why.push(`${m.bstar > 0 ? 'golden' : 'blue'} (b* ${m.bstar}) on a neutral page`);
+  if (!graded && typeof m.bstar === 'number' && band.temp === 'warm' && m.bstar < LIGHT.warmB) why.push(`cold (b* ${m.bstar}) on a warm page`);
+  if (!graded && typeof m.bstar === 'number' && band.temp === 'neutral' && (m.bstar > LIGHT.neutralB[1] || m.bstar < LIGHT.neutralB[0])) why.push(`${m.bstar > 0 ? 'golden' : 'blue'} (b* ${m.bstar}) on a neutral page`);
   return why.join('; ');
 }
-// the plan's photos line for the band (scene-deal.mjs photoLines prints it)
+// the plan's photos line for the band (scene-deal.mjs photoLines prints it): it names the grade step (clean-8b item 1)
 export function bandLine(band) {
   if (!band) return '';
   const low = band.light === 'low', cold = band.temp === 'neutral' ? ', no golden or blue frame' : '';
   return 'one light: ' + bandWords(band) + ': every photograph ' + (low ? 'dim (lamplight, dusk); no daylight frame, no cut-out on studio white' + cold : 'in daylight; no dim evening room' + cold)
-    + ' (pick --band ' + bandArg(band) + ').';
+    + ' (pick --band ' + bandArg(band) + '; fetch grades each into it, photos.mjs grade --out . for the client’s own).';
 }

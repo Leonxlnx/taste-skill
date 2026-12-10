@@ -6,7 +6,7 @@
 // Tracewell's ground going dark, white, dark. Headless Chrome for the gate's probes (grades(), the study module,
 // consistency.mjs's photo-repeat).
 //   item 1  the band kept on three plans (plan.json grade light, the one light line), pick --band deals nothing outside
-//           it, fetch names a frame outside the plan's band, the gate's photo-band WARNs one and FAILs two, an opening's
+//           it, fetch names a frame outside the plan's band, the gate's photo-band FAILs one (clean-8b) and two, an opening's
 //           hidden crossing photograph is read from its file
 //   item 2  no duotone dealt on 30 plans with the old cue words; a brief that names it gets it; r23 Feld plain, graded
 //           by its subject
@@ -124,18 +124,23 @@ for (const [k, c] of Object.entries(R23)) r23[k] = plan('r23-' + k, argsOf(c), c
   const cut = ph('nest-cut.webp', { lstar: 74, bstar: 30, white: 0.05, dark: 0, edge: 0, clear: 0.55 });
   const ricotta = ph('ricotta.webp', { lstar: 65.7, bstar: 35.2, white: 0, dark: 0.08, edge: 0, clear: 0 });
   const low = { light: 'low', temp: 'warm' }, day = { light: 'day', temp: 'neutral' };
-  const one = study.bandFindings({ photos: [room(1), room(2), ricotta, nest] }, low);
-  assert(one.length === 1 && one[0].check === 'photo-band' && one[0].sev === 'WARN' && /nest\.webp: a cut-out on studio white/.test(one[0].msg), 'one photograph outside the band WARNs: ' + JSON.stringify(one));
+  // (clean-8b item 1: one photograph outside the band FAILs now that photos.mjs grades the page into it, and the warmth
+  // is held to the grade's window: the r23 ricotta at b* 35.2 is too golden as it came, at 14 as graded it passes)
+  const graded = ph('ricotta-graded.webp', { ...ricotta.light, bstar: 14.1 });
+  const one = study.bandFindings({ photos: [room(1), room(2), graded, nest] }, low);
+  assert(one.length === 1 && one[0].check === 'photo-band' && one[0].sev === 'FAIL' && /1 photograph outside/.test(one[0].msg) && /nest\.webp: a cut-out on studio white/.test(one[0].msg), 'one photograph outside the band FAILs: ' + JSON.stringify(one));
   const two = study.bandFindings({ photos: [room(1), room(2), nest, nest2] }, low);
   assert(two.length === 1 && two[0].sev === 'FAIL' && /2 photographs/.test(two[0].msg), 'two outside FAIL: ' + JSON.stringify(two));
-  assert.deepEqual(study.bandFindings({ photos: [room(1), room(2), ricotta, cut] }, low), [], 'a cut-out on a transparent ground and a mid frame pass');
+  assert.deepEqual(study.bandFindings({ photos: [room(1), room(2), graded, cut] }, low), [], 'a cut-out on a transparent ground and a mid frame pass');
+  const gold = study.bandFindings({ photos: [room(1), room(2), ricotta] }, low);
+  assert(gold.length === 1 && gold[0].sev === 'FAIL' && /ricotta\.webp: too golden/.test(gold[0].msg), 'the ungraded ricotta at b* 35 FAILs: ' + JSON.stringify(gold));
   const dark = study.bandFindings({ photos: [room(1), room(2), ph('bench.webp', { lstar: 61, bstar: 4, white: 0.02, dark: 0.05, edge: 0.02, clear: 0 })] }, day);
   assert(dark.length === 1 && dark[0].sev === 'FAIL' && /low light/.test(dark[0].msg), 'two dim rooms on a daylight page FAIL: ' + JSON.stringify(dark));
   assert.deepEqual(study.bandFindings({ photos: [room(1), nest] }, null), [], 'a plan without a band is not judged');
   // the plan's band as the gate reads it, beside the page
   const page = path.join(r23.osteria.dir, 'index.html'); fs.writeFileSync(page, '<!doctype html>');
   assert.deepEqual(study.planBand(page), { light: 'low', temp: r23.osteria.p.grade.id === 'warm' ? 'warm' : 'neutral' }, 'planBand reads plan.json grade');
-  ok('photo-band: a cut-out on studio white beside low-light rooms WARNs, two FAIL, dim rooms on a daylight page FAIL; a transparent cut-out and a mid frame pass; the band read from plan.json');
+  ok('photo-band: a cut-out on studio white beside low-light rooms FAILs (clean-8b: one is enough), two FAIL, dim rooms on a daylight page FAIL, an ungraded golden frame FAILs; a transparent cut-out and a graded mid frame pass; the band read from plan.json');
 
   // fetch names a frame outside the plan's band (a library frame on studio white into the low-light Osteria folder)
   const white = LIB.photos.find((p) => p.files && band.onWhite(p) && !p.weak);
@@ -171,7 +176,7 @@ for (const [k, c] of Object.entries(R23)) r23[k] = plan('r23-' + k, argsOf(c), c
   } finally { try { await chrome.close(); } catch { /* gone */ } server.close(); }
   assert.equal(PG.photos.length, 3, 'the hero, the crossing frame on white and the landing picture are read: ' + JSON.stringify(PG.photos));
   const crossing = study.bandFindings(PG, { light: 'low', temp: null });
-  assert(crossing.length === 1 && crossing[0].sev === 'WARN' && /p2\.webp/.test(crossing[0].msg), 'the hidden crossing frame on studio white is outside the low band: ' + JSON.stringify(crossing));
+  assert(crossing.length === 1 && crossing[0].sev === 'FAIL' && /p2\.webp/.test(crossing[0].msg), 'the hidden crossing frame on studio white is outside the low band: ' + JSON.stringify(crossing));
   ok('the opening counts: a crossing photograph that waits hidden and lazy is read from its file, and one on studio white is outside the low band');
 }
 
@@ -269,7 +274,9 @@ for (const [k, c] of Object.entries(R23)) r23[k] = plan('r23-' + k, argsOf(c), c
   const arch = A.filter((f) => f.check === 'photo-radius');
   assert(arch.some((f) => /shaped corner/.test(f.msg)), 'an arched corner on one picture WARNs photo-radius: ' + JSON.stringify(arch));
   const bandF = Bd.filter((f) => f.check === 'photo-band');
-  assert(bandF.length === 1 && bandF[0].sev === 'FAIL' && /2 photographs outside the plan's one light \(low light, warm\)/.test(bandF[0].msg), 'two cut-outs on studio white beside low-light rooms FAIL photo-band: ' + JSON.stringify(bandF));
+  // (clean-8b item 1: the library's low frames as they come are cooler than the warm grade's window, so they count too;
+  // the two cut-outs are named as such)
+  assert(bandF.length === 1 && bandF[0].sev === 'FAIL' && /photographs outside the plan's one light \(low light, warm\)/.test(bandF[0].msg) && /p3\.webp: a cut-out on studio white/.test(bandF[0].msg) && /p4\.webp: [^;]*;? ?a cut-out on studio white/.test(bandF[0].msg), 'two cut-outs on studio white beside low-light rooms FAIL photo-band: ' + JSON.stringify(bandF));
   assert(!A.some((f) => f.check === 'photo-band'), 'a page whose plan has no band is not judged');
   ok('the study gate: an arched corner on one picture WARNs photo-radius (a shaped corner); two cut-outs on studio white beside low-light rooms FAIL photo-band, read with the plan beside the page');
 }

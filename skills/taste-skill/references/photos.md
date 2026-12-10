@@ -149,18 +149,29 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   deals a third of one subject or a frame already on the page: six glasses of wine are one picture shown six times.
 - **One grade a page.** Every library frame on disk carries a measured `warmth` ((mean red - mean blue) / 255) and `luma`
   (`photos.mjs measure`). `pick` keeps a page's frames within 0.08 of its first frame's warmth where the library allows
-  and says when the set spans more; leave the odd one out or bring the set to one light with `tools/grade.mjs`. A blue
-  sky never sits on a clay palette; a search result joins the page only in its light.
+  and says when the set spans more; `fetch` then grades the set into one light (below). A blue sky never sits on a
+  clay palette; a search result joins the page only in its light.
 - **One light a page** (clean-6a; r23 Osteria: a tagliatelle nest cut out on studio white beside dim evening rooms, "two
   grades" to both critics). The plan deals one band, `plan.json grade { id, light }`, named on its `one light` line:
   daylight or low light (a place that lives in the evening: a wine bar, a dinner kitchen, a hall with nights a week),
   warm or neutral (none on mono). `photos.mjs measure` keeps each frame's mean L*, b*, near-white and near-black shares
   and the white of its outer ring (`lib/photo-band.mjs`): daylight is L* 68 or more or a cut-out on studio white, low
-  light under 38 or 45% near-black, the rest fits either; a warm band takes nothing under b* -4, a neutral one -10 to 16.
-  `pick --band low,warm` leaves a frame outside the band out, `fetch` names a search result outside the band of the plan
-  beside `--out`, and the gate's `photo-band` WARNs one photograph outside it and FAILs two. A cut-out on white is the
-  product's own shot: it sits only beside photographs of the same light; on a low-light page it stands on the page
-  ground with its white taken out (a transparent WebP or PNG), which the gate does not judge, or it is left out.
+  light under 38 or 45% near-black, the rest fits either. `pick --band low,warm` leaves a frame outside the band out (a
+  warm band takes nothing under b* -4, a neutral one -10 to 16). A cut-out on white is the product's own shot: it sits
+  only beside photographs of the same light; on a low-light page it stands on the page ground with its white taken out
+  (a transparent WebP or PNG), which the gate does not judge, or it is left out.
+- **One grade, made by the skill** (clean-8b; r24: Osteria's builder regraded its stand-ins by hand with ffmpeg and
+  scored best for its pictures, Kalkhof's stayed in two grades: an orange sauna at b* 33 beside cold white eggs at -1).
+  `fetch` grades every photograph of the folder into the plan's band by default (`--no-grade` leaves them as they
+  come), solved as one set (`lib/photo-grade.mjs`): white balance toward the band's warmth (mean b* 5 to 14 on a warm
+  page, -2 to 7 on a neutral one, a third of the way to the middle), a frame far more colourful than the set calmed
+  toward it (never under 0.62 of its colour), the tone toward the band's light (mean L* 46 or more in daylight, 66 or
+  less in low light; never on a cut-out on studio white), one soft shoulder on the highlights. A correction a printer
+  makes to a set of prints, never a look: the subject keeps its colour, a white stays white. The originals stay in
+  `assets/img/original/` with `grade.json` (what each one got); `photos.mjs grade --out <site> --undo` puts them back.
+  The client's own files: `photos.mjs grade --out <site> assets/img/rooms-1200.jpg ...` (every width of one picture
+  gets the same correction). The gate's `photo-band` FAILs a photograph outside the band as graded (b* 3 to 16 warm,
+  -4 to 9 neutral, and the light): grade it, or swap one the grade cannot bring in (a dim room on a daylight page).
 - **The land is only ever the client's own.** Library land is a draft stand-in, dealt only for the region a `--place` or the `--brief` names (as the lead; `--own-land` adds the land sections).
   A photograph's source names its places, the most exact first (Westfjords, Iceland), and a frame is dealt when its
   most exact name is the client's place, or the client's place is a broader one it lies in. `--place Westfjords`
@@ -186,7 +197,7 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
 ## Place them
 
 - Give each photograph a job. Show the whole, then the construction detail at a different scale. For six or more photographs read `subskills/image-direction/SKILL.md`.
-- Line the main frame up with the wrap or take it full bleed as the section ground. Try an overlap within the picture area; no shaped mask or arched corner (retired: r23's arch on one picture read as random), every photograph square or the one soft radius. Keep one light and grade across the set. When photo-set finds mixed looks, compare the whole set using tools/grade.mjs and check the result again. Use the PLAN's corner treatment.
+- Line the main frame up with the wrap or take it full bleed as the section ground. Try an overlap within the picture area; no shaped mask or arched corner (retired: r23's arch on one picture read as random), every photograph square or the one soft radius. Keep one light and grade across the set. When photo-set finds mixed looks, grade the whole set with photos.mjs grade and check the result again. Use the PLAN's corner treatment.
 - **One photograph once.** Every photograph file appears once on the page, in any crop, the footer and an opening's crossing photographs included (`photo-repeat` FAILs a second showing). A close calls back to the hero in words (its line answered) or with the object itself; the hero's photograph returns only as another frame of the same subject the client supplied (r23 Osteria: the stand-in nest in the hero, the close and at the page's foot read as filler).
 - **Rooms** show the whole room or building, with a detail only beside a whole view. A menu or price list can stand on type.
 - **Words on a photograph** can sit on a calm part on every page kind. Check text contrast at desktop, tablet and phone crops. When the subject moves under the words, change the crop, use a solid panel or move the words onto the page ground. The place hero’s foot form allows a bottom scrim up to 35% on the lowest 40% of the picture. Keep other crops clear.
@@ -225,7 +236,7 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
 - A photograph in a menu, a tab panel, a carousel or a sideways row keeps `loading="lazy"` in the source like every picture below the fold: the kit's `system.js` turns every lazy picture eager once the page has loaded and the browser is idle, so a row that moves sideways (where the browser's own lazy loading may never fire) has its files before it is reached, and perf still reads the source as lazy. Without `system.js`, load such a row's pictures eagerly with `fetchpriority="low"`. Only a kit scene's own stage pictures load eagerly in the source (the scene's script needs them), and perf counts a copy of one file once. Set `object-position` to keep the subject in the phone crop.
 - **Show the complete photograph.** Keep individual photos free of blur and of masks or zooms of your own: the hero's dealt entrance (a settle from 1.06 to 1.08), the quiet picture fade every other photograph takes (14px, 600ms; `motion.md`) and the plan's one dealt picture move or scene that holds it are the only moves a photograph takes. Shoot 1440,
   1024, 768 and 390 and look for any empty frame (a grey, blank or half-loaded frame counts): an empty ground is a fault.
-- Keep decorative halftone, dither, duotone, grain, glitch and canvas effects on non-photo grounds. The one exception is a treatment the plan deals as the picture idea (halftone or dither on its cue words: a press, a developer tool; duotone only when the brief asks for it by name), applied to every photograph alike; the deal never gives one to handmade goods or food, whose colours are what is sold. Photographs keep their own colour: the brand colour goes to type, buttons and one ground, never over a photograph, and the plan's grade follows the subject, never the accent (r23 Feld: a cobalt duotone turned a timber and brick practice into blueprints). Use a corrective grade only to bring a mismatched photo set to a common light and warmth.
+- Keep decorative halftone, dither, duotone, grain, glitch and canvas effects on non-photo grounds. The one exception is a treatment the plan deals as the picture idea (halftone or dither on its cue words: a press, a developer tool; duotone only when the brief asks for it by name), applied to every photograph alike; the deal never gives one to handmade goods or food, whose colours are what is sold. Photographs keep their own colour: the brand colour goes to type, buttons and one ground, never over a photograph, and the plan's grade follows the subject, never the accent (r23 Feld: a cobalt duotone turned a timber and brick practice into blueprints). Use a corrective grade only to bring a mismatched photo set to a common light and warmth (photos.mjs grade, which fetch runs).
 - Keep the linked picture still and change its border or title underline (`motion.md`). Apply the corners from the PLAN.
 
 ## Credits and words (PH-38, CO-22)

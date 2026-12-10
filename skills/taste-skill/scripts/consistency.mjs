@@ -9966,7 +9966,7 @@ const FIX = {
   cta: 'add the action: a button in the hero, one on every priced item, one in the closing section',
   links: 'point every link at a real section, page or file',
   forms: 'give the form an action that sends the request (an endpoint, or a mailto) and confirm it on the page',
-  'photo-set': 'compare the photographs under one grade with tools/grade.mjs, then recheck light, colour and warmth',
+  'photo-set': 'grade the photographs into the plan’s one light with photos.mjs grade --out <site folder> (fetch runs it), then recheck light, colour and warmth',
   'photo-upscale': 'use a source at least as wide as the picture is shown (twice that for sharp screens)',
   'photo-crop': 'check the subject at this width; give the picture a phone crop in <picture> or a frame closer to its shape',
   'photo-sharp': 'offer a file at least twice as wide as the picture is shown on a phone (a larger srcset entry, or a phone crop in <picture> at twice its width)',
