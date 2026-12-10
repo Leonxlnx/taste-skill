@@ -91,6 +91,7 @@ import { readStory } from './story-check.mjs';
 import { writeJson } from './lib/files.mjs';   // every write here: never through a link (lib/files.mjs)
 import { runNode } from './lib/proc.mjs';
 import { bandOf, bandWords } from './lib/photo-band.mjs';
+import { calmTemper, mutedBlock, coloured as colouredGround } from './lib/calm-colour.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const lib = f => JSON.parse(fs.readFileSync(path.join(here, '..', 'library', f), 'utf8'));
@@ -273,10 +274,13 @@ function tokens(p, adjustSurface = true) {
   const accent = color.hex(p.accent || ink);
   const preferred = readingInk(p.accentInk || bg);
   const accentInk = color.contrast(accent, preferred) >= 4.5 ? preferred : buttonInk(accent, '#ffffff', '#111111');
-  // the one inverse band: a dark field of the palette when there is one, else the ink
+  // the one inverse band: a dark field of the palette when there is one, else the ink. On a calm page a near-neutral one
+  // (clean-8a item 1, lib/calm-colour.mjs; r24 Feld: oxblood-grey's field #7d0c14 made ink and paper six crimson frames):
+  // a field in a colour is the brand colour as a ground, which stands on one section at most, so the ink takes its place
   const dark = color.isDark(bg);
-  const field = (p.fields || []).map(f => f.bg).find(c => dark ? !color.isDark(c) : color.lab(c)[0] < 0.4);
-  const invBg = color.hex(field || ink);
+  const calmField = c => !calmTemper(temper) || !colouredGround(c);
+  const field = (p.fields || []).map(f => f.bg).find(c => (dark ? !color.isDark(c) : color.lab(c)[0] < 0.4) && calmField(c));
+  const invBg = color.hex(field || (calmField(ink) ? ink : color.adjust(ink, { c: 0.3 })));
   const neutralGround = readingInk(bg);
   const inverseTint = color.mix(invBg, neutralGround, 0.07);
   const invInk = [invBg, inverseTint].every(g => color.contrast(g, neutralGround) >= 7) ? neutralGround : color.readable(invBg, '#ffffff', '#111111');
@@ -1493,6 +1497,14 @@ if (cmd === 'deal') {
     if (alt) { close = alt.id; closeWhy = `${was} turns its band to a colour and the closing band carries the dealt gradient: one ground a band`; }
     else { if (gradient.moving) effect = null; gradient = null; }
   }
+  // a close on its own band of the brand colour (data-scroll="turn", .ground-brand) on a calm page whose brand colour is
+  // not muted: the brand colour as a ground is one muted section at most (clean-8a item 1, lib/calm-colour.mjs; r24
+  // Tracewell's safety orange under #pricing and #close), so the close is dealt again among those on the page's ground
+  if (!keep && calmTemper(temper) && close && turnsColour(close) && palette.accent && !mutedBlock(palette.accent)) {
+    const was = close, want = pictured(close);
+    const alt = dealPart(PART_DECK.filter(e => e.part === 'close' && !e.composition && e.kinds.includes(page) && (!e.tempers || e.tempers.includes(temper)) && !turnsColour(e.id) && pictured(e.id) === want && (want || !Object.keys(e.needs || {}).length)), { rand: rng(seed + ':close-calm'), recent: frameHistory.layout?.[page + ':close'] || [] });
+    if (alt) { close = alt.id; closeWhy = `${was} stands on the brand colour ${palette.accent}, too strong for a calm page's ground`; }
+  }
   // a gradient never takes the place of a close's photographs: a close with a picture slot keeps its pictures on the
   // page's ground and the closing gradient goes (fix-27, look-r13 K)
   if (!keep && gradient?.slot === 'close' && close && pictured(close)) { if (gradient.moving) effect = null; gradient = null; }
@@ -1866,7 +1878,7 @@ if (cmd === 'deal') {
     : rhythm.sequence.map((f, i, all) => ({ id: i === 0 ? 'hero' : 'section ' + (i + 1) + ' (' + f + ')', family: f, shows: '', form: i === all.length - 1 && (ownFormClose || close === 'close-form') }));
   // (as the brief gave them: the product deal above leaves stand-in photographs out of the section deal)
   const pictureCount = Math.max(0, ...String(opt('has', '') || '').split(',').map(a => a.trim()).map(a => +(/^(?:pictures|photos):(\d+)$/.exec(a) || [])[1] || 0));
-  const bigPiece = sd.dealBig({ page, seed, heroId: hero.id, brandOk: (() => { try { return !!palette.accent && color.chroma(palette.accent) >= 0.1 && color.lab(palette.accent)[0] < 0.75; } catch { return false; } })(), brief: briefWords, physical, photoPage: photoOnPage, photoRich: photoOnPage && (photosSupplied(briefWords) || handmadePhotos), typeBrand: pi.typeBrand(briefWords), art: assets.has('art'),
+  const bigPiece = sd.dealBig({ page, seed, heroId: hero.id, brandOk: (() => { try { return !!palette.accent && (calmTemper(temper) ? mutedBlock(palette.accent) : color.chroma(palette.accent) >= 0.1 && color.lab(palette.accent)[0] < 0.75); } catch { return false; } })(), brief: briefWords, physical, photoPage: photoOnPage, photoRich: photoOnPage && (photosSupplied(briefWords) || handmadePhotos), typeBrand: pi.typeBrand(briefWords), art: assets.has('art'),
     picture: pictureDeal.pick, heroRow: sdRows[0]?.id || 'hero', turnRow: turn.row && turn.row !== sdRows[0]?.id ? turn.row : '', afterHero: sdRows[1]?.id || '', architecture: { id: architecture.pick.id, holds: !!architecture.held }, returns: pictureDeal.returns,
     // (one motion idea, clean-6c item 3: a stage held after the hero, or the opening, and the hero's piece takes its entrance only)
     held: !!big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) && String(big.row || '').split(/\s/)[0] !== String(sdRows[0]?.id || 'hero').split(/\s/)[0], opening: opening?.id || '' });
@@ -1880,8 +1892,10 @@ if (cmd === 'deal') {
   // the colour idea (fix-37 item 1): one a plan, by palette, kind and brief; the scenes take their grounds from it
   const sceneTk = palette.bg ? tokens(palette) : null;
   const sceneHex = sceneTk ? { '--p-bg': sceneTk.bg, '--p-surface': sceneTk.surface, '--p-accent': sceneTk.accent, '--p-inv-bg': sceneTk.invBg, '--p-inv-surface': sceneTk.invSurface } : {};
-  const colourIdea = sd.dealColour({ page, brief: briefWords, seed, big: bigPiece, fit: tradeFit(trade, briefWords), palette: sceneTk ? { bg: sceneTk.bg, accent: sceneTk.accent, tags: palette.tags || [] } : null });
-  { const sg = sd.sceneGrounds(scenes, bigPiece, { turnRow: turn.row || '', idea: colourIdea.id, dark: colourIdea.dark, held: big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) ? big.row || '' : '' }); scenes.forEach((s, i) => { s.ground = sg[i]; }); }
+  // (a close part that stands on the brand ground itself is the calm page's one block: clean-8a item 1)
+  const closeBrand = !!close && !closeTaken && turnsColour(close);
+  const colourIdea = sd.dealColour({ page, brief: briefWords, seed, big: bigPiece, fit: tradeFit(trade, briefWords), palette: sceneTk ? { bg: sceneTk.bg, accent: sceneTk.accent, tags: palette.tags || [] } : null, temper, closeBrand, scenes, held: big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) ? big.row || '' : '' });
+  { const sg = sd.sceneGrounds(scenes, bigPiece, { turnRow: turn.row || '', idea: colourIdea.id, dark: colourIdea.dark, calm: !!colourIdea.calm, closeBrand, held: big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) ? big.row || '' : '' }); scenes.forEach((s, i) => { s.ground = sg[i]; }); }
   // the back half keeps the story (fix-38 item 7): a second change past the middle and a close that calls back
   // the held stage's beats (the photo cap grows with them): the thrown piece's glazes, else the items the brief counts
   // ("four glazes", "three rooms"), else a held architecture's three or four states

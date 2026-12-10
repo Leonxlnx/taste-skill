@@ -100,7 +100,8 @@ A brand or accent field (`data-ground` naming the accent or `brand`, or `.ground
 body text keeps its hue and steps in lightness until that text's ink reads 7:1 (`scene.js`, and
 `system.js` for a `.ground-brand` box with no scene ground); a field with display type alone keeps
 the bright accent. Leave the colour to the kit: no hand-darkened field. On the brand field the
-kit's primary fills with the field's ink and the secondary outlines in it.
+kit's primary fills with the field's ink and the secondary outlines in it, a scene on `data-ground="--p-accent"` too
+(never a lighter tint of the field). On a calm page the brand colour is the ground of one muted scene at most (`grounds.md`).
 
 ## Phones, reduced motion, no script
 

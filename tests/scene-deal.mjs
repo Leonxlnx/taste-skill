@@ -50,7 +50,7 @@ const holds = (scenes, big, what) => {
 };
 
 // fix-37 item 1: every plan holds a colour idea, and its scenes take their grounds from it: at least two scenes after
-// the hero on a ground that is not white, cream or pale grey
+// the hero on a ground that is not white, cream or pale grey (one for colour blocks on a calm page: clean-8a item 1)
 const IDEAS = {};
 const colourHolds = (p, out, what) => {
   assert(p.colour && sd.COLOUR_IDEAS.includes(p.colour.id) && p.colour.why, what + ': plan.json colour { id, why }: ' + JSON.stringify(p.colour));
@@ -62,7 +62,8 @@ const colourHolds = (p, out, what) => {
   const hex = p.colour.hex || {};
   if (Object.keys(hex).length) {
     const strong = p.scenes.slice(1).filter((s) => { assert(hex[s.ground], what + ': no value for ' + s.ground); return !sd.isPale(hex[s.ground]); }).length;
-    assert(strong >= Math.min(2, p.scenes.length - 1), what + ' (' + p.palette + ', ' + p.colour.id + '): ' + strong + ' scenes after the hero on a ground that is not white, cream or pale grey: ' + p.scenes.map((s) => s.ground + ' ' + hex[s.ground]).join(' · '));
+    // (colour blocks on a calm page: one muted scene, clean-8a item 1)
+    assert(strong >= Math.min(p.colour.id === 'colour-blocks' && p.temper !== 'loud' ? 1 : 2, p.scenes.length - 1), what + ' (' + p.palette + ', ' + p.colour.id + '): ' + strong + ' scenes after the hero on a ground that is not white, cream or pale grey: ' + p.scenes.map((s) => s.ground + ' ' + hex[s.ground]).join(' · '));
     if (/all of this dark palette/.test(out)) for (const s of p.scenes) if (s.role === 'practical') assert(sd.isPale(hex[s.ground]) === false, what + ': a pale practical slab on a dark palette');
   }
   IDEAS[p.colour.id] = (IDEAS[p.colour.id] || 0) + 1;

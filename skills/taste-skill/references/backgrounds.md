@@ -7,7 +7,7 @@ The PLAN names the page ground and any band or chapters. Quiet pages use at most
 - **Page.** `--bg` is the base. Use the ground from the dealt palette or the client's own colours.
 - **Tint.** `.ground-surface` uses a tint in the same hue family, four to nine OKLCH lightness points from the page. `start.mjs css` derives it if needed.
 - **Inverse.** `.ground-inverse` uses the palette's contrasting ground and ink. Follow the section map in the PLAN.
-- **Brand.** `.ground-brand` uses the brand colour. Keep the ink legible. On a place, check every word on this ground reaches 7:1.
+- **Brand.** `.ground-brand` uses the brand colour. Keep the ink legible. On a place, check every word on this ground reaches 7:1. On a calm page it is one muted section at most, as the colour idea line deals it (`grounds.md`, the rule; the gate's `accent-wide`).
 - Grounds change in big blocks at the section edge: never on `.wrap` or a wrapper, no border-top or
   rule between sections, no band inside a section (a box of 80% of its width or more with its own
   ground holding the heading), no inset coloured box standing in for a ground. A frame holding a

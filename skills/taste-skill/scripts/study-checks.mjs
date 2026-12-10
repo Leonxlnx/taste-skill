@@ -494,7 +494,26 @@ export function studyLib(grounds, typeIdea = false) {
           const L = lab(o); if (L[0] < .86 || Math.hypot(L[1], L[2]) >= .05) continue;
           if (!panels.some((p) => p.el.contains(b))) panels.push({ el: b, c: o });
         }
+        // accent-wide (clean-8a item 1): the coloured fields in it (a box with its own fill in a colour, OKLCH chroma .06 or
+        // more, 40% of the screen wide and 60% of its height or more: a held stage's half, a colour panel), and the main
+        // buttons on its ground (their fill and label), to read a colour block on a calm page
+        const fields = [];
+        for (const b of s.querySelectorAll('div, article, aside, figure, section')) {
+          if (b === s || b.closest(OUTSIDE) || !shown(b)) continue;
+          const r = b.getBoundingClientRect(); if (r.width < W * .4 || r.height < H * .6) continue;
+          const o = own(b); if (!o) continue;
+          const L = lab(o); if (Math.hypot(L[1], L[2]) < .06) continue;
+          if (!fields.some((f) => f.el.contains(b))) fields.push({ el: b, c: o, w: r.width / W });
+        }
+        const btns = [];
+        for (const b of s.querySelectorAll('a.btn, button.btn, .btn--primary, input[type="submit"]')) {
+          if (btns.length >= 3 || !shown(b) || b.closest('nav, header, footer, ' + WINDOW)) continue;
+          const c = getComputedStyle(b), f = rgba(c.backgroundColor); if (f[3] < .9) continue;
+          btns.push({ sel: sel(b), bg: hex(f), lab: lab(f), ink: hex(rgba(c.color)), inkLab: lab(rgba(c.color)) });
+        }
         rows.push({ el: s, sel: sel(s), scene: s.getAttribute('data-scene') || '', hero: s === heroSec, ground: hex(g), lab: lab(g), from, covered: +covered.toFixed(2),
+          h: +(sr0.height / H).toFixed(2), held: !!(s.matches('[data-ar-track], [data-scroll="steps"]') || s.querySelector('[data-ar-track], [data-scroll="steps"], [data-stage]')),
+          fields: fields.slice(0, 2).map((f) => ({ sel: sel(f.el), c: hex(f.c), lab: lab(f.c), w: +f.w.toFixed(2) })), btns,
           panels: panels.slice(0, 3).map((p) => ({ sel: sel(p.el), c: hex(p.c), lab: lab(p.c) })) });
       }
       // the page's grounds: the page's own (--p-bg, the body at the top) and every data-ground scene.js resolved (--sc-g)
@@ -504,7 +523,8 @@ export function studyLib(grounds, typeIdea = false) {
       const pb = getComputedStyle(document.documentElement).getPropertyValue('--p-bg').trim(); if (pb) { const v = rgba(pb); if (v[3] > .9) page.push(v); }
       { const v = behind(document.body); page.push(v); }
       for (const el of document.querySelectorAll('[data-ground]')) { if (el === document.documentElement) continue; const v = getComputedStyle(el).getPropertyValue('--sc-g').trim(); if (v) { const c = rgba(v); if (c[3] > .9) page.push(c); } }
-      return { rows: rows.map(({ el, ...r }) => r), page: [...new Set(page.map(hex))].map((h) => ({ c: h, lab: lab([1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))) })) };
+      return { rows: rows.map(({ el, ...r }) => r), page: [...new Set(page.map(hex))].map((h) => ({ c: h, lab: lab([1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))) })),
+        temper: document.documentElement.getAttribute('data-temper') || '', bg: pb && rgba(pb)[3] > .9 ? lab(rgba(pb)) : null };
     },
     // big-missing: the largest share of the 1440 x 900 screen the plan's big piece ([data-big="<id>"]) covers at any
     // scroll position, in flow or pinned: its pictures, canvas, video or product view, or, for a wordmark, its drawn word
@@ -614,9 +634,52 @@ export function groundFindings(G, colour) {
     const after = rows.filter((r, i) => !r.hero && i > rows.findIndex((x) => x.hero));
     const shown = after.filter((r) => r.covered < 0.7);
     const strong = shown.filter((r) => !pale(r.lab));
-    if (shown.length >= 2 && strong.length < GROUNDS_MIN) F.push({ check: 'ground-flat', sev: 'FAIL', id: 0, sel: '(the page)', text: '',
-      msg: `the plan's colour idea is ${colour} and ${strong.length ? `only ${strong.length} of the ${shown.length} sections after the hero whose ground shows (${strong.map((r) => r.sel + ' ' + r.ground).join(', ')}) stands` : `all ${shown.length} sections after the hero whose ground shows stand on white, cream or pale grey`}${strong.length ? ' on a ground that is not white, cream or pale grey' : ''} (${[...new Set(shown.filter((r) => pale(r.lab)).map((r) => r.ground))].slice(0, 5).join(', ')}${strong.length ? ' on the rest' : ''}): the page holds no colour idea; ${GROUNDS_MIN} at least, as the deal gives them`,
+    // (colour blocks on a calm page are one muted section in the brand colour, clean-8a item 1: one section on a colour
+    // holds the idea; a near-black close alone still does not)
+    const one = /^colou?r[- ]blocks$/i.test(String(colour)) && G.temper !== 'loud' && shown.some((r) => !pale(r.lab) && Math.hypot(r.lab[1], r.lab[2]) >= BLOCK_READ.coloured);
+    if (shown.length >= 2 && strong.length < GROUNDS_MIN && !one) F.push({ check: 'ground-flat', sev: 'FAIL', id: 0, sel: '(the page)', text: '',
+      msg: `the plan's colour idea is ${colour} and ${strong.length ? `only ${strong.length} of the ${shown.length} sections after the hero whose ground shows (${strong.map((r) => r.sel + ' ' + r.ground).join(', ')}) stands` : `all ${shown.length} sections after the hero whose ground shows stand on white, cream or pale grey`}${strong.length ? ' on a ground that is not white, cream or pale grey' : ''} (${[...new Set(shown.filter((r) => pale(r.lab)).map((r) => r.ground))].slice(0, 5).join(', ')}${strong.length ? ' on the rest' : ''}): the page holds no colour idea; ${GROUNDS_MIN} at least, as the deal gives them (one in a colour for colour blocks on a calm page)`,
       fix: studyMod.fixes['ground-flat'] });
+  }
+  return F;
+}
+// accent-wide (FAIL; clean-8a item 1, lib/calm-colour.mjs; r24 Tracewell: #pricing and #close in safety orange, salmon
+// buttons on the rust scene.js deepened it to, "a dead lower half"; Feld: six crimson frames, its held stage's half
+// oxblood): on a calm page (no data-temper="loud") a ground in a colour (OKLCH chroma .06 or more, not the page's own) is
+// the brand colour as a ground: one section of about 1.2 screens at most (1.3 read), muted (chroma .12 at most read, at
+// lightness .26 to .82), never on a held stage or its half; its main button reads 4.5:1 and is no lighter tint of the
+// ground's own hue. A coloured box 40% of the screen wide and 60% of it tall in a section is a block of that section.
+// The glaze grounds of a thrown piece (the plan's colour idea) are the goods' own colours on its stage, not a block
+export const BLOCK_READ = { coloured: 0.06, screens: 1.3, cMax: 0.12, lMin: 0.26, lMax: 0.82 };
+const relLumHex = (h) => { const v = [1, 3, 5].map((i) => parseInt(String(h).slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+const ratioHex = (a, b) => { const x = relLumHex(a), y = relLumHex(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+export function blockFindings(G, colour = '') {
+  const F = [];
+  if (!G || !Array.isArray(G.rows) || G.temper === 'loud' || /glaze/i.test(String(colour))) return F;
+  const main = G.bg || (G.page && G.page[0] && G.page[0].lab) || null;
+  const C = (l) => Math.hypot(l[1], l[2]), hue = (l) => (Math.atan2(l[2], l[1]) * 180 / Math.PI + 360) % 360;
+  const tinted = (l) => Array.isArray(l) && C(l) >= BLOCK_READ.coloured && !(main && dist(l, main) < 0.03);
+  const blocks = [];
+  for (const r of G.rows) {
+    if (r.covered < 0.7 && tinted(r.lab)) blocks.push({ sel: r.sel, c: r.ground, lab: r.lab, h: r.h || 0, held: !!r.held, btns: r.btns || [] });
+    else for (const f of r.fields || []) if (tinted(f.lab)) blocks.push({ sel: r.sel + ' ' + f.sel, c: f.c, lab: f.lab, h: r.h || 0, held: !!r.held, half: true, btns: [] });
+  }
+  if (!blocks.length) return F;
+  const fix = studyMod.fixes['accent-wide'], name = (b) => b.sel + ' ' + b.c;
+  const screens = blocks.reduce((t, b) => t + b.h, 0);
+  if (blocks.length > 1 || screens > BLOCK_READ.screens) F.push({ check: 'accent-wide', sev: 'FAIL', id: 0, sel: blocks.map((b) => b.sel).slice(0, 4).join(', '), text: '', fix,
+    msg: `a calm page stands ${blocks.length > 1 ? blocks.length + ' sections' : 'a section'} on a colour (${blocks.map(name).join(', ')}) over ${screens.toFixed(1)} screens: the brand colour as a ground takes one section of about 1.2 screens at most (never the pricing and the close together)` });
+  for (const b of blocks) {
+    const c = C(b.lab), L = b.lab[0];
+    if (c > BLOCK_READ.cMax || L < BLOCK_READ.lMin || L > BLOCK_READ.lMax) F.push({ check: 'accent-wide', sev: 'FAIL', id: 0, sel: b.sel, text: '', fix,
+      msg: `${name(b)} is too strong a colour for a calm page's ground (OKLCH chroma ${c.toFixed(3)}, lightness ${L.toFixed(2)}; a muted ground keeps chroma .11 at most, lightness .28 to .80): the saturated accent stays on the buttons, the links and one figure` });
+    if (b.held || b.half || b.h >= 1.8) F.push({ check: 'accent-wide', sev: 'FAIL', id: 0, sel: b.sel, text: '', fix,
+      msg: `${name(b)} puts a colour on ${b.half ? 'half of the screen' : 'a section'}${b.held || b.h >= 1.8 ? ' of a held stage (' + b.h.toFixed(1) + ' screens)' : ''}: never the brand colour as a ground on a held stage or its half; its chapters take a photograph or a tone of the page's own ground` });
+    for (const t of b.btns) {
+      const r = ratioHex(t.bg, t.ink), tint = C(t.lab) >= 0.05 && c >= 0.05 && Math.min(Math.abs(hue(t.lab) - hue(b.lab)), 360 - Math.abs(hue(t.lab) - hue(b.lab))) < 25 && t.lab[0] > L + 0.05;
+      if (r < 4.5 || tint) F.push({ check: 'accent-wide', sev: 'FAIL', id: 0, sel: t.sel, text: '', fix,
+        msg: `the button ${t.sel} on ${name(b)} ${tint ? 'is a lighter tint of the ground\'s own hue (' + t.bg + ')' : ''}${tint && r < 4.5 ? ' and ' : ''}${r < 4.5 ? 'reads ' + r.toFixed(2) + ':1 (' + t.ink + ' on ' + t.bg + ')' : ''}: on a colour the button fills with the ground's ink and takes the ground for its label, 4.5:1 or more` });
+    }
   }
   return F;
 }
@@ -916,7 +979,8 @@ export const studyMod = {
     { id: 'scene-flat', sev: 'WARN', what: 'a page of five sections or more where fewer than two sections after the hero have one thing that holds the screen (a picture, film, canvas or product view over 35% of 1440 x 900 at some scroll position, or a display line of 5vw over half the width)' },
     { id: 'boxed-flood', sev: 'WARN', what: 'more than half the sections after the hero are boxed panels or cards on a flat ground' },
     { id: 'slab', sev: 'WARN', what: 'a section whose own ground, or a wide panel in it, is white or pale and differs from both neighbours\' grounds and every ground of the page (a pale panel dropped into a coloured or cream page)' },
-    { id: 'ground-flat', sev: 'FAIL', what: 'the plan has a colour idea (plan.json colourIdea) and fewer than two sections after the hero whose ground shows stand on a ground that is not white, cream or pale grey' },
+    { id: 'ground-flat', sev: 'FAIL', what: 'the plan has a colour idea (plan.json colourIdea) and fewer than two sections after the hero whose ground shows stand on a ground that is not white, cream or pale grey (one for colour blocks)' },
+    { id: 'accent-wide', sev: 'FAIL', what: 'on a calm page (not loud) a ground in a colour (OKLCH chroma .06 or more, not the page\'s own) on more than one section or 1.3 screens, a saturated one (chroma over .12), one on a held stage or its half, or a button on it under 4.5:1 or a lighter tint of its hue (the pixel share of the accent stays a WARN of the finish check)' },
     { id: 'type-scale', sev: 'WARN', what: 'no visible text on the page reaches 3.5vw at 1440 (no headline leads), or two composed scenes or more after the hero set a heading or display line over 7vw' },
     { id: 'stage-cut', sev: 'FAIL', what: 'words inside a held stage cut at a beat at 1440: a heading or display line by the top edge or the nav, any text at its side by a box that clips it or by the edge of the screen (read every quarter screen of the hold)' },
     { id: 'void-screen', sev: 'WARN', what: 'a scroll step at 1440 where pictures, canvases and text cover under 15% of the screen and no text reaches 4.5vw' },
@@ -937,7 +1001,8 @@ export const studyMod = {
     'scene-flat': 'build the plan\'s scenes: in two sections after the hero let one thing hold the screen (a photograph in the grid at 8 of 12 columns or wider, the product or the app\'s screen large, or the plan\'s display line), with few words beside it; boxed panels only where the page is practical (a form, prices, questions, hours)',
     'boxed-flood': 'keep panels and cards to the practical scenes (a form, prices, questions, hours): build the other sections as scenes, one picture or line of type owning each',
     slab: 'let the section stand on the page\'s ground or a ground of the colour idea (data-ground with a palette token): a practical scene takes it by itself (scene.css); a panel is a small step off its ground (var(--surface), var(--card)), never white on cream, dark or brand colour. A page that keeps it says why in the report',
-    'ground-flat': 'give two scenes after the hero or more the colour idea\'s grounds (data-ground="<palette token>" from the plan\'s colour idea line: a brand-colour block, a dark stage, a passing day, one field, ink and paper), with the ink that reads on them',
+    'ground-flat': 'give two scenes after the hero or more the colour idea\'s grounds (data-ground="<palette token>" from the plan\'s colour idea line: a brand-colour block, a dark stage, a passing day, one field, ink and paper), with the ink that reads on them; colour blocks on a calm page take one scene',
+    'accent-wide': 'keep the brand colour as a ground to the one scene the plan\'s colour idea deals it (about 1.2 screens, a muted colour), every other section on the page\'s ground or the idea\'s near-neutral one; a saturated accent goes on the buttons, the links and one figure, never under a section; on a colour the button is the kit\'s brand pair (filled with the ink, the ground for its label: system.css does it for a scene on data-ground="--p-accent")',
     'type-scale': 'keep one calm scale: the hero headline the largest line, up to about 7vw; section and scene headings at 3.5 to 5vw (two lines at most); quiet and practical sections smaller still. One display word a page at most, where the story turns on it (references/system.md, Type)',
     'stage-cut': 'keep every word of a held stage whole at every beat: headings below the nav and the top edge (start the stage under the nav, top: var(--nav)); the peak highlights where it sits (the part lit, the rest dimmed, its number beside it) and never grows past its window or the screen (references/motion.md, The peak)',
     'stage-beats-size': 'set each beat’s own line at the kit’s beat size (--ar-beat, 24px and up, about 32px at 1440: an h3 in the step) and the beat that carries the page’s peak at the statement size (.h-statement); a body line sits under it, never alone',
@@ -1021,7 +1086,7 @@ export const studyMod = {
       }
       // slab and ground-flat (kit-37): the grounds the sections stand on, with the page's scene.js mixing them
       const G = await ctx.safe('grounds', () => tab.eval('window.__st.grounds()', 180000));
-      if (G) F.push(...groundFindings(G, planColour(ctx.pageFile)));
+      if (G) { const idea = planColour(ctx.pageFile); F.push(...groundFindings(G, idea), ...blockFindings(G, idea)); }
       // type-scale (WARN: no line at 3.5vw, or two composed scenes or more with a heading over 7vw; clean-1 item 4),
       // stage-cut (FAIL), void-screen (WARN), forms-twice (WARN)
       const X = await ctx.safe('type-scale', () => tab.eval('window.__st.fortyPass(' + JSON.stringify(ctx.type || '') + ')', 240000));
