@@ -103,7 +103,7 @@
 //              whose UI sits at another place in its panel than the others', empty-visual also FAILs an effect ground
 //              behind its UI card that reads one flat colour while other grounds of the same effect draw
 //   pictures   photo-weight (on the phone, a photograph 3x or more wider than drawn, no srcset: its frame shows empty
-//              until it arrives, WARN), photo-repeat (one picture shown twice, at every width, WARN: compared by content, so a srcset's width variants and a renamed copy count as one), busy-ground also WARNs detail
+//              until it arrives, WARN), photo-repeat (one picture shown twice, at every width, in any crop, the footer and an opening's crossing photographs included, FAIL on every page since clean-6a: compared by content, so a srcset's width variants and a renamed copy count as one), busy-ground also WARNs detail
 //              (|dL*| between neighbouring pixels) or a shadow or bright patch (the 5-95% spread) under words on a photo
 //   chrome     nav's lopsided check reads a text link by its letters (padding is not seen), fold-cut WARNs the
 //              hero's own button cut by the fold, button-contrast (a filled button with no outline under 1.3:1 against the
@@ -8873,27 +8873,23 @@ function lib(itemContext) {
         for (let k = 0; k < 1024; k++) { const d = Math.max(Math.abs(a.px[k * 4] - b.px[k * 4]), Math.abs(a.px[k * 4 + 1] - b.px[k * 4 + 1]), Math.abs(a.px[k * 4 + 2] - b.px[k * 4 + 2])); sum += d; if (d > 40) strong++; }
         return strong <= 6 && sum / 1024 <= 8;
       };
-      const items = [];
+      // (one photograph once, clean-6a item 4; r23 Osteria: the hero's nest again in the close and at the page's foot, Feld's
+      // timber hero again in the close: any crop, the footer included, a callback too. A picture of 120 x 80 or more; a
+      // slide's thumbnail in its picker (a button or tab) is a control. An opening's crossing photographs count where
+      // they cross, the hero, though they wait hidden for their turn; the one that lands on the next section's picture
+      // ([data-op-land], the same file) is that picture arriving, not a second showing)
+      const items = [], landing = [...document.querySelectorAll('[data-op-land] img')].map((x) => files(x));
       for (const i of document.images) {
-        if (inDrawn(i) || inFixed(i) || !visible(i)) continue;
-        const r = i.getBoundingClientRect(); if (r.width < 160 || r.height < 100) continue;
+        const cross = i.matches('[data-op-cross]'), host = cross ? i.closest('[data-opening]') : null;
+        if (inDrawn(i) || inFixed(i) || (!cross && !visible(i)) || i.closest('button, [role="tab"], [role="option"]')) continue;
+        const r = (host || i).getBoundingClientRect(); if (!cross && (r.width < 120 || r.height < 80)) continue;
         const f = (i.currentSrc || i.getAttribute('src') || ''); if (!f || /\.svg([?#]|$)/i.test(f) || /^data:/i.test(f)) continue;
-        items.push({ i, files: files(i), sig: sigOf(i), name: f.split(/[?#]/)[0].split('/').pop(), top: Math.round(r.top + scrollY) });
+        const fs_ = files(i); if (cross && landing.some((L) => [...fs_].some((x) => L.has(x)))) continue;
+        items.push({ i, files: fs_, sig: sigOf(i), name: f.split(/[?#]/)[0].split('/').pop(), top: Math.round(r.top + scrollY) });
       }
       const groups = [];
       for (const it of items) { const g = groups.filter((q) => q.some((o) => same(o, it))); if (!g.length) groups.push([it]); else { g[0].push(it); for (const h of g.slice(1)) { g[0].push(...h); groups.splice(groups.indexOf(h), 1); } } }
-      // the plan's callback close (big.callback, photo-bleed: the hero's picture again in its last light) may show a hero
-      // picture once more: inside a [data-callback] element in the page's last screens, in another crop (aspect, object
-      // position or size); one such return a page, the same frame twice is still a repeat (r19 Osteria: the deal asked, the gate failed it)
-      let callbackUsed = false;
-      const cropOf = (o) => { const r = o.i.getBoundingClientRect(); return { ar: r.width / Math.max(1, r.height), pos: getComputedStyle(o.i).objectPosition, w: r.width }; };
-      const endTop = document.documentElement.scrollHeight - innerHeight * 2.5;
-      for (let list of groups) {
-        if (!callbackUsed && list.length >= 2) {
-          const first = [...list].sort((p, q) => p.top - q.top)[0], cb = list.find((o) => o !== first && o.i.closest('[data-callback]') && o.top >= endTop);
-          if (cb && first.top < innerHeight) { const A = cropOf(first), B = cropOf(cb);
-            if (Math.abs(A.ar / B.ar - 1) > 0.1 || A.pos !== B.pos || Math.abs(A.w / Math.max(1, B.w) - 1) > 0.25) { callbackUsed = true; list = list.filter((o) => o !== cb); } }
-        }
+      for (const list of groups) {
         // apart on the page (a crossfade's two copies, a loop's duplicate, sit at one place)
         const tops = list.map((o) => o.top);
         if (list.length >= 2 && Math.max(...tops) - Math.min(...tops) > innerHeight * 0.5 && !list.some((o) => o.i.closest('[class*="marquee"], [class*="ticker"], [aria-hidden="true"]'))) {
@@ -10194,7 +10190,7 @@ function extrasFindings(X, PG, AU, first, later, vw) {
   for (const p of (X.fragPlaces || []).slice(0, 2)) if (vw >= 700) push('ui-centre', 'WARN', p, `in a group of ${p.n} cards, the UI of ${p.odd} sits ${Math.abs(p.off)}% of its panel's width to the ${p.off > 0 ? 'right' : 'left'} of where the others sit (${p.med === 0 ? 'the middle' : `${p.med}% off the middle`}): one card group, two placements`, { more: p.more, fix: 'place the UI the same way in every card of the group: all centred, or all pinned to the same edge' });
   if (first && X.progress && X.progress.length) { const p = X.progress[0]; push('progress-bar', 'WARN', p, `${X.progress.length > 1 ? `${X.progress.length} progress or meter bars` : 'a progress or meter bar'} on the page${p.fixed ? ' (fixed to the screen)' : ''}, like the one in "${p.text.slice(0, 30)}": the house rules have no drag or progress bars`, { more: X.progress.slice(1).map((x) => x.doc) }); }
   // on a product page one view twice is a fault (the same side view in two sections reads as a page with few pictures), not a hint; elsewhere a WARN
-  for (const p of (X.repeats || []).slice(0, 3)) push('photo-repeat', TYPE === 'product' ? 'FAIL' : 'WARN', p, `the photograph ${p.text} is shown ${p.n} times on the page: a picture the visitor has already seen`, { more: p.more, fix: TYPE === 'product' ? 'show each view of the product once: the hero side, the product section three-quarter, the use scene, the parts as close-ups or the exploded view, the order rear-quarter' : 'show each photograph once: a different picture of what this section names, or none' });
+  for (const p of (X.repeats || []).slice(0, 3)) push('photo-repeat', 'FAIL', p, `the photograph ${p.text} is shown ${p.n} times on the page: a picture the visitor has already seen`, { more: p.more, fix: TYPE === 'product' ? 'show each view of the product once: the hero side, the product section three-quarter, the use scene, the parts as close-ups or the exploded view, the order rear-quarter' : 'show each photograph once, in any crop, the footer included: a different picture of what this section names, or none; a close calls back to the hero in words or with the object itself, and a hero photograph returns only as another frame the client supplied (clean-6a)' });
   // the same VIEW in another colour is the same picture (product pages only): a recoloured side view is still the side view; WARN, FAIL when the
   // two sit in neighbouring sections (or the same colour twice)
   if (TYPE === 'product') for (const p of (X.viewRepeats || []).slice(0, 3)) push('photo-repeat', p.adjacent || p.sameColour ? 'FAIL' : 'WARN', p, `the ${p.text} view of the product is shown ${p.n} times (${p.where.join(', ')})${p.colours.length ? ` in ${p.colours.join(', ')}` : ''}: another colour is not another picture${p.adjacent ? ', and two of them sit in neighbouring sections' : ''}`, { more: p.more, fix: 'give every picture of the product its own view: the hero side, the product section three-quarter, the use scene, the parts as close-ups or the exploded view, the order rear-quarter; the product whole in three sections at most' });

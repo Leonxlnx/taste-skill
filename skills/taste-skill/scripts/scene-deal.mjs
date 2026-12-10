@@ -339,7 +339,7 @@ export function backHalf(scenes = [], rows = [], big = {}, o = {}) {
     'thrown-piece': 'the piece in its last glaze' + (glaze ? ' (' + glaze + ')' : '') + ' or its poster beside the last line, on that glaze’s colour',
     screen: 'the screen’s last state (the result the page promised), small beside the button or as the ground under it',
     'product-turn': 'the object at rest, front on, beside the last line', 'exploded-assembly': 'the object whole again beside the last line',
-    'photo-bleed': 'the hero’s picture again in its last light, in another crop (never the same frame), inside an element marked data-callback (photo-repeat lets that one return through)', 'scene-map': 'the route’s end point, the place it arrives at',
+    'photo-bleed': 'in words: the hero’s line answered (what it promised, now booked or sent), or the thing itself as a line; never the hero’s photograph again (photo-repeat FAILs any file twice): a photograph of the hero’s subject only when the client supplied a second frame of it', 'scene-map': 'the route’s end point, the place it arrives at',
     wordmark: 'the name at page width under the last line', 'terrain-flyover': 'the route’s end, the camera at rest',
   }[big.id] || 'the opening picture’s last state') + '; never a generic band' };
   return { ...(second ? { second } : {}), callback };

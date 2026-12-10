@@ -265,4 +265,59 @@ for (const [k, c] of Object.entries(R23)) r23[k] = plan('r23-' + k, argsOf(c), c
   ok('the study gate: an arched corner on one picture WARNs photo-radius (a shaped corner); two cut-outs on studio white beside low-light rooms FAIL photo-band, read with the plan beside the page');
 }
 
+// ---------------------------------------------------------------- item 4: one photograph once
+{
+  // the deal: a photo-bleed close answers the hero in words, never its photograph again
+  const sd = await import(pathToFileURL(path.join(SKILL, 'scripts', 'scene-deal.mjs')).href);
+  const scenes = ['#top', '#a', '#b', '#c', '#d', '#close'].map((id, i) => ({ id, role: i === 0 ? 'bleed' : i === 5 ? 'practical' : ['object', 'quiet', 'split', 'bleed'][i - 1] }));
+  const cb = sd.backHalf(scenes, scenes.map((s) => ({ family: '' })), { id: 'photo-bleed', row: '#top' }, { page: 'place', brief: 'a wine bar' }).callback;
+  assert(cb && /in words/.test(cb.how) && /never the hero’s photograph again/.test(cb.how) && !/data-callback|last light|another crop/.test(cb.how), 'the photo-bleed callback is in words: ' + JSON.stringify(cb));
+  let bleeds = 0;
+  for (const r of [r23.osteria, r23.feld]) {
+    if (r.p.big?.id !== 'photo-bleed') continue;
+    bleeds++;
+    assert(/never the hero’s photograph again/.test(r.p.big.callback.how), 'plan.json big.callback: ' + r.p.big.callback.how);
+    assert(/the close, answering the hero in words, never its photograph again/.test(r.out), 'the short plan\'s close row says it');
+  }
+  assert(bleeds >= 1, 'an r23 plan deals photo-bleed');
+
+  // the gate: photo-repeat FAILs the same file in the footer, and in an opening's crossing photographs (the one that lands
+  // on the next section's picture is that picture arriving)
+  const { runCheck } = await import(pathToFileURL(path.join(ROOT, 'tests', 'run-check.mjs')).href);
+  const dir = path.join(work, 'repeat'); fs.mkdirSync(dir, { recursive: true });
+  const files = LIB.photos.filter((p) => p.files && !p.weak).slice(0, 4);
+  files.forEach((p, i) => fs.copyFileSync(path.join(SKILL, 'assets', 'photos', p.files[0].file), path.join(dir, 'p' + i + '.webp')));
+  const page = (top, body, foot = '') => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Osteria: dinner from six</title><style>
+  body{margin:0;font:18px/1.5 system-ui;color:#1d1a17;background:#f3efe8} .wrap{max-width:1200px;margin:0 auto;padding:0 64px}
+  main>section{padding:120px 0;min-height:90vh;box-sizing:border-box} h1{font-size:72px;margin:0 0 24px} h2{font-size:48px;margin:0 0 24px}
+  .hero{position:relative;min-height:100vh;padding:0} .hero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover} .hero .wrap{position:relative;padding-top:50vh;color:#fff}
+  [data-op-cross]{display:none} figure{margin:0} figure img{width:560px;height:380px;object-fit:cover;display:block} footer{padding:64px} footer img{width:240px;height:160px;object-fit:cover}
+</style></head><body><main>
+<section class="hero"${top}><img class="hero__bg" src="p0.webp" alt="The dining room in the evening"></section>
+${body}
+<section><div class="wrap"><h2>A short menu</h2><p>Four plates and a sweet, changed every week.</p></div></section>
+<section><div class="wrap"><h2>Natural wines</h2><p>About a hundred and twenty bottles, opened by the glass.</p></div></section>
+</main><footer><p>Osteria, Leipzig</p>${foot}</footer></body></html>`;
+  const intro = `<section data-op-next><div class="wrap"><h2>Pasta every afternoon</h2><figure data-op-land><img src="p1.webp" alt="Hands in dough"></figure></div></section>
+<section><div class="wrap"><h2>The bar</h2><figure><img src="p2.webp" alt="The bar"></figure></div></section>`;
+  const pages = {
+    footer: page('', intro.replace(' data-op-next', '').replace(' data-op-land', ''), '<img src="p0.webp" alt="The room again">'),
+    landing: page(' data-opening="shrink-into-intro"', intro.replace('<section data-op-next>', '<section data-op-next>'), '').replace('alt="The dining room in the evening">', 'alt="The dining room in the evening"><img data-op-cross src="p3.webp" alt="" loading="lazy"><img data-op-cross src="p1.webp" alt="" loading="lazy">'),
+    crossing: page(' data-opening="shrink-into-intro"', intro, '').replace('alt="The dining room in the evening">', 'alt="The dining room in the evening"><img data-op-cross src="p2.webp" alt="" loading="lazy"><img data-op-cross src="p1.webp" alt="" loading="lazy">'),
+  };
+  for (const [k, html] of Object.entries(pages)) fs.writeFileSync(path.join(dir, k + '.html'), html);
+  const OTHERS = ['--no-address', '--no-motion-hooks', '--no-area', '--no-basics', '--no-story', '--no-choices', '--no-rules', '--no-study', '--no-phone2'];
+  const repeats = async (name) => {
+    const r = await runCheck([path.join(SKILL, 'scripts', 'consistency.mjs'), path.join(dir, name + '.html'), '--quick', '--type', 'place', '--widths', '1440', '--json', '--no-sweep', '--no-narrow', '--profile', path.join(dir, 'profile'), '--out', path.join(dir, name), ...OTHERS], dir, 480000);
+    if (r.timedOut || ![0, 1].includes(r.status)) throw new Error(name + ': ' + (r.error || r.stderr).toString().slice(0, 600));
+    const rep = JSON.parse(r.stdout.slice(r.stdout.indexOf('{')));
+    return rep.widths.flatMap((w) => w.findings).filter((f) => f.check === 'photo-repeat');
+  };
+  const foot = await repeats('footer'), land = await repeats('landing'), cross = await repeats('crossing');
+  assert(foot.length === 1 && foot[0].sev === 'FAIL' && /p0/.test(foot[0].text || foot[0].msg), 'the hero\'s file again in the footer FAILs photo-repeat: ' + JSON.stringify(foot));
+  assert.equal(land.length, 0, 'an opening whose last crossing photograph lands on the intro\'s picture passes: ' + JSON.stringify(land));
+  assert(cross.length === 1 && cross[0].sev === 'FAIL' && /p2/.test(cross[0].text || cross[0].msg), 'a crossing photograph shown again in a later section FAILs: ' + JSON.stringify(cross));
+  ok('one photograph once: the photo-bleed close answers the hero in words (scene-deal, the r23 plans, the short plan\'s close row); photo-repeat FAILs the hero\'s file in the footer and a crossing photograph shown again later, the landing passes');
+}
+
 console.log('clean6-a: all passed');

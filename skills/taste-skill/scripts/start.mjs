@@ -2304,7 +2304,7 @@ if (cmd === 'deal') {
         : rowIs(plan.big?.row, s.id) ? 'the big piece ' + plan.big.id
         : pat ? (pat.kit ? 'kit section ' + ref + '/' + pat.kit : 'pattern ' + pat.id)
         : rowIs(plan.big?.second?.row, s.id) ? 'the second change (above)'
-        : i === plan.scenes.length - 1 && plan.big?.callback ? 'the close, calling back to the hero' : 'the scene layer';
+        : i === plan.scenes.length - 1 && plan.big?.callback ? (plan.big.id === 'photo-bleed' ? 'the close, answering the hero in words, never its photograph again' : 'the close, calling back to the hero') : 'the scene layer';
       const what = shows(i);
       out.push('    ' + String(s.id).padEnd(12) + ' ' + s.role + (s.bleed ? ' (data-bleed)' : '') + ' · ' + (H[s.heading] || s.heading) + ' · ' + (s.ground || '--p-bg') + ' · ' + build + (what ? ' · ' + cut(what, 90) : ''));
     });
