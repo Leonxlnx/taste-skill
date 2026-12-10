@@ -9,6 +9,8 @@
 //           about 32px at 1440) does not.
 //   item 3  the stage holds still: a window whose box jumps from inset to wide between beats FAILs stage-beats; a camera
 //           that scales the held picture 1.0 to 1.08 passes; the kit's camera on a photograph stops at 1.08.
+//   item 4  inspect.mjs --strip (and --round) writes strip-1440.jpg: the page scrolled by the wheel, a numbered frame
+//           every half screen (inspect.json strip: 1, 2, 3 ... at 0, 0.5, 1 ... screens, 30 at most), named in inspect.md.
 //   TASTE_SKILL_TMP=<dir> node tests/clean6-b.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -17,6 +19,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { createStaticServer, listenLocal } from '../skills/taste-skill/scripts/lib/serve.mjs';
+import { runCheck } from './run-check.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKILL = path.join(ROOT, 'skills', 'taste-skill');
@@ -126,6 +129,21 @@ try {
       assert(z.length === 3 && z[0] === 1 && z[2] > 1 && z[2] <= 1.08, 'the camera on a photograph stops at 1.08 (the steps ask 1, 2 and 3): ' + JSON.stringify(z));
       ok(`the kit's camera on a 2400px photograph, steps asking 1, 2 and 3: --ar-cz ${z.join(', ')}`);
     } finally { await t.close(); }
+  }
+  // item 4: the strip of the whole page, by the wheel (inspect.mjs runs its own Chrome)
+  {
+    const site = path.join(dir, 'strip-site'); fs.mkdirSync(site, { recursive: true });
+    fs.writeFileSync(path.join(site, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lume: a pasta bar in Leipzig</title><style>body{margin:0;font:18px/1.5 system-ui} section{min-height:100vh;padding:120px 80px;box-sizing:border-box} section:nth-child(even){background:#e9e2d6}</style></head><body><main>${[1, 2, 3, 4].map((n) => `<section id="s${n}"><h2>Section ${n}</h2><p>One line of what happens there.</p></section>`).join('')}</main></body></html>`);
+    const out = path.join(dir, 'strip-out');
+    const r = await runCheck([path.join(SKILL, 'scripts', 'inspect.mjs'), path.join(site, 'index.html'), '--strip', '--out', out, '--profile', path.join(dir, 'inspect-profile'), '--port', '5581'], site, 420000);
+    assert.equal(r.status, 0, 'inspect.mjs --strip ran: ' + (r.error || '') + r.stderr.slice(-600) + r.stdout.slice(-400));
+    assert(fs.existsSync(path.join(out, 'strip-1440.jpg')) && fs.statSync(path.join(out, 'strip-1440.jpg')).size > 5000, 'strip-1440.jpg is written');
+    const J = JSON.parse(fs.readFileSync(path.join(out, 'inspect.json'), 'utf8'));
+    const S = J.strip || [];
+    assert(S.length >= 6 && S.length <= 30 && S.every((f, i) => f.n === i + 1) && S[0].screens === 0 && S.every((f, i) => !i || (f.screens - S[i - 1].screens > 0.3 && f.screens - S[i - 1].screens <= 0.62)), 'a numbered frame every half screen: ' + JSON.stringify(S));
+    const md = fs.readFileSync(path.join(out, 'inspect.md'), 'utf8');
+    assert(/## The strip at 1440/.test(md) && /two beats at once/.test(md) && /frame number/.test(md), 'inspect.md names the strip and what to fix in it');
+    ok(`inspect.mjs --strip: strip-1440.jpg, ${S.length} frames numbered 1 to ${S.length} at ${S.map((f) => f.screens).join(', ')} screens`);
   }
 } catch (e) { failed = e; }
 finally { try { await chrome.close(); } catch {} server.close(); if (!process.env.CLEAN6B_KEEP) fs.rmSync(dir, { recursive: true, force: true }); }

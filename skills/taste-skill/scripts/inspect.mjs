@@ -3,7 +3,7 @@
   taste-skill inspect.mjs - the close look: every visual on the page cut out at 2x, with what can be measured in it.
 
     node <skill>/scripts/inspect.mjs <page.html | folder | http://localhost:5173/> [--out .taste-skill/inspect] [--round]
-         [--root <dir>] [--profile <chrome dir>] [--port 5300]
+         [--strip] [--root <dir>] [--profile <chrome dir>] [--port 5300]
 
   The gate measures rules on the whole page, and a whole-page screenshot shrinks every drawing until a crude one looks
   acceptable. This renders the page in one headless Chrome at 1440x900 and at 390x844, both at device pixel ratio 2, and
@@ -21,6 +21,9 @@
     moments-1440.jpg                    the filmed strip: with motion on, six frames across every stage the page holds
                                         on screen (F1..: how long it is held and how much of the screen changes in it)
                                         and across every other scroll part ([data-scroll], [data-moment]) as it passes
+    strip-1440.jpg                      with --round (or --strip): the whole page scrolled by real wheel input (100px
+                                        ticks) with motion on, a frame every half screen, numbered, 30 at most: the
+                                        hand-overs between sections and the hero's exit, where the moments do not look
     inspect.md                          per visual: id, file, selector, kind, size and measured hints, then the finish
                                         questions of references/craft-checklist.json for the kinds on the page
     inspect.json                        the same, as data
@@ -160,7 +163,7 @@ export function appendRound(dot, r) {
     'and crops it names. Open them, then write under **Changed** one line per visual you changed (its id and what you\n' +
     'changed), rebuild, and run inspect.mjs --round again. The gate reads this file once every other check passes.\n';
   const body = `\n## Round ${n}, ${r.at}\n\nPage: ${r.page}\nFingerprint: ${r.fp || 'unknown'}\nSheets: ${r.sheets.join(', ')}\nCrops: ${r.crops.join(', ') || 'none'}\nNotes: ${r.notes}\n\n` +
-    '**Changed**\n<!-- one line per visual you changed after looking, for example:\n- D3, the incident timeline: nine events in two lanes, the failed request selected in the accent -->\n';
+    '**Changed**\n<!-- one line per visual you changed after looking, for example:\n- D3, the incident timeline: nine events in two lanes, the failed request selected in the accent\n- strip 7, the hand-over into the menu: the room photograph\'s foot cut where the next heading starts, so one picture at a time -->\n';
   writeFile(file, (rec.text ? rec.text.replace(/\s*$/, '\n') : head) + body);
   // the snapshot of this round's page, for the stale test (the last three rounds kept)
   const sf = path.join(dot, SNAP_FILE);
@@ -223,7 +226,7 @@ async function main() {
     return 1;
   }
   for (const k of VALUED) if (opt(k) === true) { console.error(`inspect: --${k} needs a value`); return 1; }
-  const T0 = Date.now(), ROUND = args.includes('--round'), rootArg = opt('root', null);
+  const T0 = Date.now(), ROUND = args.includes('--round'), STRIP_ON = ROUND || args.includes('--strip'), rootArg = opt('root', null);
   const isUrl = /^https?:\/\//i.test(target);
   let file = null;
   if (isUrl) {
@@ -250,7 +253,7 @@ async function main() {
     return 1;
   }
   ensureDir(out);
-  for (const f of fs.readdirSync(out)) if (/^([dm]\d{2,}\.png|visuals-\d+\.jpg|sections-\d+\.jpg|moments-\d+\.jpg|inspect\.(md|json)|_sheet-[\w-]+\.html)$/.test(f)) fs.rmSync(path.join(out, f), { force: true });
+  for (const f of fs.readdirSync(out)) if (/^([dm]\d{2,}\.png|visuals-\d+\.jpg|sections-\d+\.jpg|moments-\d+\.jpg|strip-\d+\.jpg|inspect\.(md|json)|_sheet-[\w-]+\.html)$/.test(f)) fs.rmSync(path.join(out, f), { force: true });
   const tmp = path.join(out, '_tmp'); fs.rmSync(tmp, { recursive: true, force: true }); ensureDir(tmp);
 
   // --profile is the folder the run's profile goes in (lib/browser.mjs makes a fresh one there and removes it at close)
@@ -265,7 +268,7 @@ async function main() {
   let browser;
   try { browser = await openChrome(profile, 1440, 900, held); } catch (e) { clearTimeout(guard); served.close(); console.error('inspect: ' + e.message); return 1; }
   const views = [];
-  let failed = null, film = { stages: [], parts: [] };
+  let failed = null, film = { stages: [], parts: [] }, strip = [];
   try {
     for (const [W, VH, letter] of [[1440, 900, 'd'], [390, 844, 'm']]) {
       dbg('width', W);
@@ -273,7 +276,9 @@ async function main() {
     }
     // the filmed strip, last: the page once more as a visitor's browser sees it, motion on
     film = await filmMoments(browser, served.url, tmp).catch((e) => { dbg('film', e.message); return { stages: [], parts: [], error: e.message.split('\n')[0] }; });
-    await makeSheets(browser, views, out, tmp, isUrl ? target : slash(path.relative(projDir, file)), Number(opt('port', 5300)), film);
+    // the strip of the whole page, by the wheel (clean-6b item 4): with --round or --strip
+    if (STRIP_ON) strip = await filmStrip(browser, served.url, tmp).catch((e) => { dbg('strip', e.message); return []; });
+    await makeSheets(browser, views, out, tmp, isUrl ? target : slash(path.relative(projDir, file)), Number(opt('port', 5300)), film, strip);
   } catch (e) { failed = e; } finally {
     clearTimeout(guard);
     await browser.close();
@@ -285,11 +290,11 @@ async function main() {
   const pageName = isUrl ? target : slash(path.relative(projDir, file)) || path.basename(file);
   const checklist = readChecklist();
   const relOut = (f) => slash(path.relative(projDir, path.join(out, f))) || f;
-  const sheets = ['visuals-1440.jpg', 'visuals-390.jpg', ...(views[0].sections.length ? ['sections-1440.jpg'] : []), 'moments-1440.jpg'].filter((f) => fs.existsSync(path.join(out, f)));
-  const md = writeNotes(views, { page: pageName, sheets, checklist, seconds: Math.round((Date.now() - T0) / 1000), film });
+  const sheets = ['visuals-1440.jpg', 'visuals-390.jpg', ...(views[0].sections.length ? ['sections-1440.jpg'] : []), 'moments-1440.jpg', 'strip-1440.jpg'].filter((f) => fs.existsSync(path.join(out, f)));
+  const md = writeNotes(views, { page: pageName, sheets, checklist, seconds: Math.round((Date.now() - T0) / 1000), film, strip });
   writeFile(path.join(out, 'inspect.md'), md);
   // the same, as data (a test or a script reads it)
-  writeFile(path.join(out, 'inspect.json'), JSON.stringify({ page: pageName, at: new Date().toISOString(), seconds: Math.round((Date.now() - T0) / 1000), film: { stages: film.stages.map(({ files, ...s }) => ({ ...s, frames: files.length })), parts: film.parts.map(({ files, ...p }) => ({ ...p, frames: files.length })) }, views: views.map((v) => ({ width: v.W, found: v.found, sections: v.sections.map(({ files, ...s }) => s), visuals: v.visuals.map((x) => ({ ...x, px: x.px ? (({ groundRGB, ...p }) => p)(x.px) : null, hints: hintLines(x) })) })) }, null, 1) + '\n');
+  writeFile(path.join(out, 'inspect.json'), JSON.stringify({ page: pageName, at: new Date().toISOString(), seconds: Math.round((Date.now() - T0) / 1000), film: { stages: film.stages.map(({ files, ...s }) => ({ ...s, frames: files.length })), parts: film.parts.map(({ files, ...p }) => ({ ...p, frames: files.length })) }, strip: strip.map(({ file, ...f }) => f), views: views.map((v) => ({ width: v.W, found: v.found, sections: v.sections.map(({ files, ...s }) => s), visuals: v.visuals.map((x) => ({ ...x, px: x.px ? (({ groundRGB, ...p }) => p)(x.px) : null, hints: hintLines(x) })) })) }, null, 1) + '\n');
   const crops = views.flatMap((v) => v.visuals.map((x) => x.file));
   { const big = film.stages.filter((s) => s.share >= CHANGE_MIN);
     console.log(`filmed: ${film.stages.length} held stage${film.stages.length === 1 ? '' : 's'}${film.stages.length ? ' (' + film.stages.map((s) => `${s.id} ${Math.round(s.share * 100)}% over ${s.screens} screens`).join(', ') + ')' : ''}, ${film.parts.length} other scroll part${film.parts.length === 1 ? '' : 's'}${big.length ? '' : '; no big moment: no stage is held for a screen of scroll while ' + Math.round(CHANGE_MIN * 100) + '% of the screen changes (references/motion.md, The peak)'}`); }
@@ -835,9 +840,13 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const KIND = { svg: 'svg', raster: 'raster', canvas: 'canvas', 'product-view': 'product view', diagram: 'diagram', figure: 'figure' };
 // the sheets are pages in <out>/_tmp with the crops of <out> as pictures, served from <out> by lib/serve.mjs (no script
 // in them, no file:// page in the browser)
-async function makeSheets(B, views, out, tmp, page, from = 5300, film = null) {
+async function makeSheets(B, views, out, tmp, page, from = 5300, film = null, strip = []) {
   const srv = await serveFolder(out, { from, to: from >= 5300 && from <= 5399 ? 5399 : from + 9 });
-  try { await drawSheets({ ...B, url: srv.url }, views, out, tmp, page); if (film) await drawFilm({ ...B, url: srv.url }, film, out, tmp, page); } finally { await srv.close(); }
+  try {
+    await drawSheets({ ...B, url: srv.url }, views, out, tmp, page);
+    if (film) await drawFilm({ ...B, url: srv.url }, film, out, tmp, page);
+    if (strip && strip.length) await drawStrip({ ...B, url: srv.url }, strip, out, tmp, page);
+  } finally { await srv.close(); }
 }
 /* ---------------------------------------------------------------- the filmed strip (motion on) */
 // The stills above show every part at rest. This opens the page once more at 1440 as a visitor's browser (the kit's
@@ -957,6 +966,65 @@ async function sheet(B, html, W, file, tmp, name) {
   writeFile(file, Buffer.from(data, 'base64'));
 }
 
+/* ---------------------------------------------------------------- the strip (clean-6b item 4) */
+// The moments above film only the held stages; the breaks the r23 critics found sit between sections and in the hero's
+// exit (a stub of the window from the section before, two beats at once, a thumbnail strip appearing from nowhere, a
+// photograph over another). With --round (or --strip) this scrolls the whole page at 1440 as a visitor does: real
+// mouse-wheel input in 100px ticks (the kit's smooth wheel, the pins and the scrubs follow it as they follow a hand;
+// scrollTo only where the wheel moves nothing), a frame every half screen once the page has settled, numbered, 30 at
+// most: strip-1440.jpg.
+export const STRIP = { step: 0.5, tick: 100, max: 30 };
+async function filmStrip(B, url, tmp) {
+  const { S, ev } = B, W = 1440, VH = 900;
+  const ua = String((await S('Browser.getVersion')).userAgent || '').replace(/HeadlessChrome/g, 'Chrome');
+  await S('Emulation.setDeviceMetricsOverride', { width: W, height: VH, deviceScaleFactor: 1, mobile: false });
+  if (ua) await S('Emulation.setUserAgentOverride', { userAgent: ua });
+  await S('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] }).catch(() => {});
+  let off = null;
+  const loaded = new Promise((r) => { off = B.on((m) => { if (m.method === 'Page.loadEventFired') r(); }); });
+  await S('Page.navigate', { url });
+  await Promise.race([loaded, sleep(20000)]);
+  if (typeof off === 'function') off();
+  await ev(`new Promise(r => { const t = performance.now(), kit = !!document.querySelector('script[src*="system.js"]'); (function w() { if (document.documentElement.dataset.ready || performance.now() - t > (kit ? 6000 : 1200)) r(1); else setTimeout(w, 50); })(); })`);
+  await ev('document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 4000))]).then(() => 1) : 1');
+  await sleep(800);
+  const pos = () => ev('Math.round(scrollY)');
+  const bottom = () => ev('Math.max(0, document.documentElement.scrollHeight - innerHeight)');
+  const frames = [];
+  let target = 0;
+  for (let k = 0; k < STRIP.max; k++) {
+    if (k) {
+      const end = await bottom();
+      target = Math.min(end, target + Math.round(VH * STRIP.step));
+      const from = await pos();
+      // the ticks a hand would give, until the page stands at the next half screen (a smooth wheel eases each one over
+      // a few frames, so the position is read again between ticks)
+      for (let t = 0; t < 30; t++) {
+        const now = await pos(); if (now >= target - 4) break;
+        await S('Input.dispatchMouseEvent', { type: 'mouseWheel', x: W / 2, y: VH / 2, deltaX: 0, deltaY: Math.min(STRIP.tick, Math.max(20, target - now)) });
+        await sleep(90);
+      }
+      if ((await pos()) <= from + 2 && target > from + 2) await ev(`(scrollTo(0, ${target}), 1)`);   // a page the wheel does not move
+    }
+    await sleep(650);
+    await ev(call(settleIn, 160));
+    const at = await pos();
+    const r = await S('Page.captureScreenshot', { format: 'jpeg', quality: 72, clip: { x: 0, y: at, width: W, height: VH, scale: 1 / 3 } });
+    const file = path.join(tmp, `strip-${String(k + 1).padStart(2, '0')}.jpg`);
+    writeFile(file, Buffer.from(r.data, 'base64'));
+    frames.push({ n: k + 1, y: at, screens: Math.round((at / VH) * 100) / 100, file });
+    if (at >= (await bottom()) - 4) break;
+  }
+  return frames;
+}
+async function drawStrip(B, frames, out, tmp, page) {
+  if (!frames.length) return;
+  const day = new Date().toISOString().slice(0, 16).replace('T', ' ');
+  const cells = frames.map((f) => `<div class="c"><p class="l"><b>${f.n}</b>${f.screens} screens</p><img src="${esc(B.url(f.file))}" width="480" height="300"></div>`).join('');
+  const style = 'body{margin:0;background:#2b2b2b;color:#ededed;font:14px/1.35 "Segoe UI",system-ui,Arial,sans-serif;padding:20px;width:1476px}h1{font-size:16px;font-weight:600;margin:0 0 14px}.g{display:grid;grid-template-columns:repeat(3,480px);gap:14px 12px}.l{margin:0 0 6px}.l b{display:inline-block;background:#ededed;color:#111;padding:1px 7px;margin-right:8px;font-size:15px}.c img{display:block;background:#444}';
+  await sheet(B, `<!doctype html><meta charset="utf-8"><style>${style}</style><h1>The whole page at 1440, scrolled by the wheel: ${esc(page)}, ${day}. ${frames.length} frames, one every half screen, numbered in scroll order</h1><div class="g">${cells}</div>`, 1516, path.join(out, 'strip-1440.jpg'), tmp, 'strip');
+}
+
 /* ---------------------------------------------------------------- inspect.md: what was measured, in words */
 const pct = (x) => (x >= 0.995 ? '100%' : x < 0.01 && x > 0 ? '<1%' : Math.round(x * 100) + '%');
 function hintLines(v, sameHand) {
@@ -1054,6 +1122,11 @@ function writeNotes(views, o) {
       if (!f.stages.some((s) => s.share >= CHANGE_MIN)) L.push('', 'No big moment: no stage is held for a screen of scroll or more while ' + pc(CHANGE_MIN) + ' of the screen changes inside it. Build the big moment the plan dealt, as dealt; the motion-big check of the gate FAILs the page without one.');
       L.push('');
     }
+  }
+  // the strip: the whole page by the wheel, the hand-overs the moments do not film
+  if (o.strip && o.strip.length) {
+    const q = String.fromCharCode(96);
+    L.push('## The strip at 1440', '', 'Open ' + q + 'strip-1440.jpg' + q + ': ' + o.strip.length + ' frames of the whole page scrolled by the wheel, one every half screen, numbered (' + o.strip.map((f) => f.n + ' at ' + f.screens).join(', ') + ' screens). Fix every frame that shows two beats at once, a stub of a picture or window from the section before (under a quarter of it left, with nothing to read), a picture over another picture, a strip of thumbnails or chips appearing from nowhere, or a headline cut by the screen\'s edge at rest; write each fix under **Changed** in polish.md with its frame number (strip 7: ...).', '');
   }
   L.push('## Finish questions', '', 'Ask them of each visual in its crop, at full size (`references/craft-checklist.json`; the ids are named under each visual):', '');
   for (const q of qs) L.push(`- **${q.id}** (${q.kinds.map((k) => (k === '*' ? 'every visual' : KIND[k] || k)).join(', ')}): ${q.question}`);
