@@ -54,6 +54,7 @@ Pages built on 2.5.4 shared one module: a small heading top left, a lead, boxed 
 - The local server serves a hidden name only on the page's own folder path: a page in `sub/.env/` read the project's own `.env`, and one in `x/.ssh/` every `.ssh` below the served folder.
 - `letter-bar-floods-the-ground` builds its pivot from text nodes: it set the headline's `innerHTML` from its `textContent`, so an escaped `<img onerror>` in the headline ran on the client's site.
 - fx-map's `bake.mjs` writes `<` as `\u003c`, so its JSON is safe pasted inline in a `<script>`: an OpenStreetMap street or station name with `</script>` ended the script element there.
+- The command the gate's polish step tells the agent to run holds the page, URL and root in single quotes: a project folder named `$(...)` or a `build.json` URL with `;` ran in the agent's shell.
 
 ## 2.5.4 - unreleased
 

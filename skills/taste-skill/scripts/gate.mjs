@@ -1647,11 +1647,17 @@ if (QUICK) {
 // polish-once, polish-stale. It is apart from the checks: never a round, never waived, never closes the build, so a build
 // whose checks pass at its last round still gets its look. A hook stop after a polish block on the unchanged page and
 // record is allowed (a question to the user); the hook's block cap holds as for every block.
+// a page path, URL or root as one word of the command the agent is told to run: plain characters in double quotes, any
+// other in single quotes (literal in bash and PowerShell: a $( ), a backtick or a ; from a project's folder names or its
+// build.json url is never run); one holding a single quote or a line break is not printed as a word to run
+const shellWord = s => /^[\w\-.,:/\\@%+=~]+$/.test(s) ? `"${s}"` : /['\r\n]/.test(s) ? null : `'${s}'`;
 async function polishStep() {
   let mod;
   try { mod = await import(new URL('./inspect.mjs', import.meta.url).href); } catch (e) { return { warn: `inspect.mjs could not be loaded (${String(e && e.message).split('\n')[0].slice(0, 120)}), so the polish step did not run` }; }
   const rel = f => slash(path.relative(base, f)) || f, page = P.url || rel(P.file), out = path.join(dot, 'inspect');
-  const run = `node "${path.join(here, 'inspect.mjs')}" ${P.url ? page : `"${page}"`}${root && P.file ? ` --root "${rel(root)}"` : ''} --round`;
+  const words = [shellWord(page), ...(root && P.file ? [shellWord(rel(root))] : [])];
+  const run = words.includes(null) ? `node "${path.join(here, 'inspect.mjs')}" <the page> --round (its path holds a quote: put it in the command yourself)`
+    : `node "${path.join(here, 'inspect.mjs')}" ${words[0]}${words.length > 1 ? ` --root ${words[1]}` : ''} --round`;
   const open = ['visuals-1440.jpg', 'visuals-390.jpg', 'sections-1440.jpg', 'inspect.md'].map(f => rel(path.join(out, f)));
   return mod.polishVerdict({ dot, fp: PAGE_FP, current: () => mod.snapshotOf(files, projDir, P.file || null), run, open, record: rel(path.join(dot, 'polish.md')) });
 }
