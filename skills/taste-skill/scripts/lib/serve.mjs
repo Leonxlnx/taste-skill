@@ -75,8 +75,12 @@ export function servedFolder(root, { page = null, extraRoots = [] } = {}) {
   const roots = [real, ...[KIT, ...extraRoots].map((d) => d && realOf(d)).filter(Boolean)];
   const dots = new Set(['.well-known']);
   if (page) for (const s of path.relative(lex, path.resolve(page)).split(path.sep)) if (s.startsWith('.') && s !== '..' && s !== '.') dots.add(s);
-  return { lex, real, roots, dots };
+  // the folders on the page's own path, in order: a hidden name is served only there (a page in sub/.env/ never opens the
+  // project's own .env, nor one in x/.ssh/ any other .ssh)
+  const pageDirs = page ? path.relative(lex, path.dirname(path.resolve(page))).split(path.sep).filter(Boolean) : [];
+  return { lex, real, roots, dots, pageDirs };
 }
+const sameName = (a, b) => (WIN ? String(a).toLowerCase() === String(b).toLowerCase() : a === b);
 
 // the real file a URL path names inside the served folder, or { status } (400 a bad path, 403 outside, 404 none)
 export function locate(folder, urlPath) {
@@ -87,6 +91,8 @@ export function locate(folder, urlPath) {
   if (segs.some((s) => s.startsWith('.') && s !== '..' && !folder.dots.has(s))) return { status: 404 };
   const lexical = path.resolve(folder.lex, ...segs);
   if (!inside(lexical, folder.lex)) return { status: 403 };
+  const rs = path.relative(folder.lex, lexical).split(path.sep);
+  if (rs.some((s, i) => s.startsWith('.') && s !== '.well-known' && !rs.slice(0, i + 1).every((x, j) => sameName(x, (folder.pageDirs || [])[j])))) return { status: 404 };
   let real = realOf(lexical);
   if (!real) return { status: 404 };
   if (!folder.roots.some((r) => inside(real, r))) return { status: 403 };

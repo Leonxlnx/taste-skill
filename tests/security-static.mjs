@@ -3,6 +3,7 @@
 //   1. a local server lacks the root check: http(s).createServer outside scripts/lib/serve.mjs, a listen() on anything
 //      but 127.0.0.1, or the server serving a file through a link out of its folder, from a sibling folder whose name
 //      starts like the root's, through encoded "..", a hidden file, or answering a method other than GET and HEAD;
+//      or serving a hidden name off the page's own folder path (a page in sub/.env/ reading the project's .env);
 //   2. a Chrome launch opens a TCP debugging port bound to anything but 127.0.0.1 (anywhere in skills/ or tests/), or
 //      a browser is started outside scripts/lib/browser.mjs;
 //   3. a script writes a file without the link check: a write function of node:fs used outside scripts/lib/files.mjs,
@@ -221,6 +222,19 @@ try {
     check((await ask('/index.html', 'POST')).status === 405, 'a POST is refused (405)');
     check((await ask('/index.html', 'GET', 'attacker.example')).status === 403, 'a request for another host name is refused (403)');
   } finally { await srv.close(); }
+  // v2.5.5 security 2: a hidden name on the page's own path was served anywhere in the folder, so a page in sub/.env/
+  // read the project's own .env, and one in x/.ssh/ every .ssh below the served folder
+  fs.writeFileSync(path.join(site, '.env'), 'API_KEY=hidden');
+  fs.mkdirSync(path.join(site, 'home', '.ssh'), { recursive: true }); fs.writeFileSync(path.join(site, 'home', '.ssh', 'id'), 'hidden');
+  fs.mkdirSync(path.join(site, 'sub', '.env', '.ssh'), { recursive: true });
+  const deep = path.join(site, 'sub', '.env', '.ssh', 'index.html');
+  fs.writeFileSync(deep, '<!doctype html><title>deep</title>'); fs.writeFileSync(path.join(path.dirname(deep), 'own.css'), 'p{}');
+  const srv2 = await serveFolder(site, { from: 0, page: deep });
+  const at = (p) => new Promise((res) => { const r = http.request({ host: '127.0.0.1', port: srv2.port, path: p, headers: { host: `127.0.0.1:${srv2.port}` } }, (x) => { let b = ''; x.on('data', (d) => b += d); x.on('end', () => res({ status: x.statusCode, body: b })); }); r.on('error', (e) => res({ status: 0, body: e.message })); r.end(); });
+  try {
+    check((await at('/sub/.env/.ssh/index.html')).status === 200 && (await at('/sub/.env/.ssh/own.css')).status === 200, 'a page under hidden folders and the files beside it are served');
+    for (const p of ['/.env', '/home/.ssh/id', '/sub/../.env']) { const r = await at(p); check(r.status !== 200 && !/hidden/.test(r.body), `${p} is refused to a page in sub/.env/.ssh/ (${r.status})`); }
+  } finally { await srv2.close(); }
 
   const { writeFile, LinkError } = await import(pathToFileURL(path.join(LIB, 'files.mjs')).href);
   const proj = path.join(TMP, 'proj'), outside = path.join(TMP, 'outside');
