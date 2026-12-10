@@ -2076,7 +2076,7 @@ if (cmd === 'deal') {
   // the turn and the motion that shows it (references/story.md, The turn): every motion line below says what it shows
   line('turn', (turn.beat || 'none') + (turn.row ? ' on ' + turn.row : ' (no row of the section plan holds this beat: map it, or write Turn: #<id> | <kind> | <what changes> in copy.md)') + ', shows a ' + (turn.kinds[0] || 'change') + (turn.what ? ': ' + turn.what : '') + ' (' + (turn.from === 'copy.md' ? 'from the Turn line of .taste-skill/copy.md' : 'the shape\'s turn; write Turn: #<id> | <kind> | <what changes> in copy.md to name your own') + '). The big moment shows it with the client\'s own content, and it is the signature.');
   const pad = ' '.repeat(15);
-  architectureLines(architecture, { turnRow: turn.row || '', big: big?.kind || '' }).forEach((l, i) => i ? console.log(pad + l.replace('<skill>', ref)) : line('architecture', l));
+  architectureLines(architecture, { turnRow: turn.row || '', big: big?.kind || '', calm: calmTemper(temper) }).forEach((l, i) => i ? console.log(pad + l.replace('<skill>', ref)) : line('architecture', l));
   openingLines(openingDeal, { hero: hero.id + (form ? ' (data-form="' + form + '")' : ''), nextRow: opening?.row || '' }).forEach((l, i) => i ? console.log(pad + l.replace('<skill>', ref)) : line('opening', l));
   // the picture idea and the study's numbers (references/picture-idea.md): one picture that carries the hero and comes back
   // (the made grounds in the page's own palette: ground.mjs make wrote limewash-ochre's tokens without --palette; clean-4 item 2, r22 Feld's mauve duotone)

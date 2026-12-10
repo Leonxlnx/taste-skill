@@ -30,6 +30,7 @@
 //           on a loud page only); the 30 calm plans deal none; r24 Nordlicht's section plan (the order form, then a close
 //           row) ends on #order with no close part and the close row folded into it, while Tracewell's (pricing, then
 //           the close) keeps its close and Feld's (the form is the last row) is the form close as before
+//   About 75 s (about 100 plans dealt, headless Chrome for the kit's pair, the study run and the hero demos).
 //   TASTE_SKILL_TMP=<dir> node tests/clean8-a.mjs [--only 1,2,3,4,5]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -345,7 +346,9 @@ try {
     // hero-match: a drawn name beside the headline
     const hs = await imp('scripts/lib/hero-sig.mjs');
     const tracewellHero = { text: 'left', align: 'left', media: 'behind', h1: 'quiet', px: 26, words: 7, second: 16, mark: 61 };
-    assert.deepEqual(hs.heroRule(tracewellHero, { composed: true }).map((f) => f.where), ['hero wordmark'], 'r24 Tracewell\'s hero: the name drawn 61px over a 26px headline');
+    // (its 26px headline is item 4's FAIL too)
+    assert.ok(hs.heroRule(tracewellHero, { composed: true }).some((f) => f.where === 'hero wordmark'), 'r24 Tracewell\'s hero: the name drawn 61px over a 26px headline');
+    assert.deepEqual(hs.heroRule({ ...tracewellHero, px: 48 }, { composed: true }).map((f) => f.where), ['hero wordmark'], 'the name drawn 61px over a 48px headline');
     assert.deepEqual(hs.heroRule({ ...tracewellHero, px: 56, mark: 24 }), [], 'a nav-size mark beside a 56px headline passes');
     // the layout check measures the mark in the browser
     const C = await browser();
