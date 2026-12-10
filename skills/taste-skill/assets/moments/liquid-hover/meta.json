@@ -21,7 +21,7 @@
   "phone": "The plain photograph, no canvas, no WebGL context.",
   "pointerOnly": true,
   "maxPerPage": 1,
-  "weight": 1,
+  "weight": 0,
   "needs": {
     "photo": true,
     "picture": "The game or creative tool's own picture is the product."
@@ -69,5 +69,6 @@
       "wait": 6000
     }
   },
-  "counts": false
+  "counts": false,
+  "retired": "Not dealt (motion-1, 10 Dec): no calm admired site ripples its pictures (0 of 14); card pictures zoom 1.02 to 1.06 on hover instead (.m-zoom). The folder stays for reference."
 }

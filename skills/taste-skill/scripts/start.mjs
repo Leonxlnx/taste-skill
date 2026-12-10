@@ -707,7 +707,7 @@ const action = actionArg !== undefined ? actionArg : linkLabel(inferredPrimary) 
 // of the frame: a run that changes only the story keeps every other dealt part (r9 Fika: --story day-with-it dealt a new
 // palette and hero form too). --architecture and --picture are the same: each changes its own line (fix-32a; r15
 // Kalkwand: --architecture classic-stack dealt the whole plan again)
-const NOT_INPUTS = ['history', 'no-record', 'redeal', 'json', 'seed', 'story', 'architecture', 'picture', 'verbose'];
+const NOT_INPUTS = ['history', 'no-record', 'redeal', 'json', 'seed', 'story', 'architecture', 'picture', 'verbose', 'opening'];
 function planInputs() {
   const out = {}, rest = args.slice(1);
   for (let i = 0; i < rest.length; i++) {
@@ -1783,6 +1783,20 @@ if (cmd === 'deal') {
     big = { kind: 'architecture', id: architecture.pick.id, row: turn.row || null, hold: 2, beat: turn.beat, shows: turn.kinds[0] || '' };
     motion.scene = null;
   }
+  // the opening move at the top (motion-1; references/motion.md, The opening; scripts/openings.mjs): about half the pages,
+  // by the kind, what the client has and the dealt hero it lays on; none beside a scene or a 3D object in the hero, nor
+  // with an architecture that opens the hero itself. A kept plan keeps its own; --opening <id|none> changes this line
+  // alone. With one, the page keeps at most one held stage after it and no other pinned piece (the moves below unpin,
+  // a pinned moment goes)
+  const { dealOpening, openingLines } = await import('./openings.mjs');
+  const openingFlag = typeof opt('opening') === 'string' ? opt('opening') : null;
+  const openingDeal = openingFlag === 'none' ? { pick: null }
+    : openingFlag ? dealOpening({ force: openingFlag })
+    : keep ? (keep.opening?.id ? dealOpening({ force: keep.opening.id }) : { pick: null })
+    : dealOpening({ page, hero: hero.id, form, trade, has: [...assets, ...(photoOnPage ? ['photo'] : [])], brief: briefWords, architecture: architecture.pick.id, seed,
+        sceneHero: sceneHero || pictureDeal.pick.family === 'three' });
+  const opening = openingDeal.pick ? { id: openingDeal.pick.id, row: (rows[1] || '').split('|')[0].trim() || null } : null;
+  if (opening) motion.picks = motion.picks.filter(m => !['photo-chapters', 'pinned-chapters'].includes(m.id));
   // a section runs 0.85 to 1.4 screens and the one held stage 2 to 4 (clean-5 item 4): the page's screens and its words
   // follow the section count and that one stage
   wordsDeal = pi.wordBudget(sections, { held: !!big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) });
@@ -1905,7 +1919,7 @@ if (cmd === 'deal') {
     // whose line says none pinned): beside the page's held stage a move that pins by its kind is dealt again as one that
     // does not (library.mjs unpinnedMove: a scrub, a scale or a parallax on the same row), else built in place; a move whose
     // studied numbers say pinned prints them without the pin (patternLines, held)
-    if (heldStage) {
+    if (heldStage || opening) {
       const freed = new Set();
       library.motion = library.motion.map(m => {
         if (!PIN_MOVES.includes(m.kind)) return m;
@@ -1933,7 +1947,7 @@ if (cmd === 'deal') {
   // at 12 to 22vw; plan.json keeps the key with no moments (scene-deal.mjs typeEvents stays for a later opt-in)
   const typeEv = { statement: [3.5, 5], hero: 7, moments: [] };
   const plan = {
-    architecture: architecture.pick.id,
+    architecture: architecture.pick.id, opening,
     ...(photoGrade ? { grade: photoGrade } : {}), typeEvents: typeEv,
     scenes, moment: big,
     picture: { id: pictureDeal.pick.id, family: pictureDeal.pick.family, returns: pictureDeal.returns }, words: wordsDeal, scale: scaleDeal.id, wordmark: { face: wordmarkDeal.face, big: wordmarkDeal.big },
@@ -1980,6 +1994,7 @@ if (cmd === 'deal') {
   line('turn', (turn.beat || 'none') + (turn.row ? ' on ' + turn.row : ' (no row of the section plan holds this beat: map it, or write Turn: #<id> | <kind> | <what changes> in copy.md)') + ', shows a ' + (turn.kinds[0] || 'change') + (turn.what ? ': ' + turn.what : '') + ' (' + (turn.from === 'copy.md' ? 'from the Turn line of .taste-skill/copy.md' : 'the shape\'s turn; write Turn: #<id> | <kind> | <what changes> in copy.md to name your own') + '). The big moment shows it with the client\'s own content, and it is the signature.');
   const pad = ' '.repeat(15);
   architectureLines(architecture, { turnRow: turn.row || '', big: big?.kind || '' }).forEach((l, i) => i ? console.log(pad + l.replace('<skill>', ref)) : line('architecture', l));
+  openingLines(openingDeal, { hero: hero.id + (form ? ' (data-form="' + form + '")' : ''), nextRow: opening?.row || '' }).forEach((l, i) => i ? console.log(pad + l.replace('<skill>', ref)) : line('opening', l));
   // the picture idea and the study's numbers (references/picture-idea.md): one picture that carries the hero and comes back
   // (the made grounds in the page's own palette: ground.mjs make wrote limewash-ochre's tokens without --palette; clean-4 item 2, r22 Feld's mauve duotone)
   const piOpts = { name: clientName || '<client name>', face: wordmarkDeal.face, weight: wordmarkDeal.weight, page, brief: briefWords, palette: palette.id && palette.id !== 'art' && lib('palettes.json').some(x => x.id === palette.id) ? palette.id : null };
@@ -2197,11 +2212,12 @@ if (cmd === 'deal') {
     + (big?.after ? ' The section after it, ' + big.after.row + ', stands on the inverse ground (' + (palette.bg && color.isDark(palette.bg) ? 'light on this dark page' : 'dark on this light page') + ', --p-inv-bg): the scene\'s column becomes that ground, so keep it there whatever the grounds line suggests.' : '') : big?.kind === 'architecture' ? 'none: the architecture ' + big.id + ' is the page\'s one held stage (the big moment line)' : 'none fits this page\'s material');
   // the peak of rule 5: one big moment a page, named here so nobody has to find it among the lines above
   const bigShows = big?.beat ? ' · shows: ' + big.beat + (big.shows ? ' (a ' + big.shows + ')' : '') + (turn.row && big.row && big.row !== turn.row ? '; the turn is ' + turn.row + ', where this stage may not stand: show the turn\'s object here, one step on' : '') : '';
+  const openingNote = opening ? ' The opening ' + opening.id + ' moves first, on the hero picture itself (1 to 1.6 screens, or 0.7 a beat for an assembly): this stage is the one held stage after it (2 to 4 screens), and nothing else pins.' : ' No opening on this page: the hero stands and this held stage is the one moment of the page.';
   line('big moment', (!big ? 'none dealt: build one yourself, a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll (references/motion.md, The peak); the gate\'s motion-big measures it'
     : big.kind === 'architecture' ? 'the architecture ' + big.id + ' (the architecture line above)' + (big.row ? ', showing the turn on ' + big.row : '') + ': the page\'s one held stage and its peak, held 2 to 4 screens with a new beat about every screen (3 or 4 beats), its picture in the grid (6 or 7 of the 12 columns, at most 55% of the screen, or the product window at its own width), never edge to edge for the whole hold; no scene or pinned kit section is built beside it. Build it first, after the hero, from its skeleton with the client\'s own content at each step; the gate\'s motion-big measures it with motion on (references/architecture.md)'
     : big.kind === 'own' ? 'your own, on ' + (big.row || 'the section of the ' + big.beat + ' beat') + ': no scene or kit section shows a ' + (turn.kinds.join(' or ') || 'change') + ' with this material, so build the turn yourself as a held or scrubbed stage of about 2 screens that changes at least half the screen, the client\'s own object in its states (references/motion.md, The peak); it is the signature. The gate\'s motion-big measures it'
     : big.kind === 'scene' ? 'the scene ' + big.id + (big.row ? ' on ' + big.row : '') + ', in the ' + big.third + ' third of the page, held for ' + big.hold + ' screen' + (big.hold === 1 ? '' : 's') + ' of scroll (the one scene of a page may hold up to 3: its hold option, where its meta.json lists one). It is the page\'s peak: it changes at least half the screen while it is held. It stands where this line says; build it first, before the other sections after the hero, and finish it to the bar of the studied sites; the gate\'s motion-big measures it with motion on (references/motion.md, The peak; references/scenes.md)'
-    : 'the kit section ' + big.id + ' on ' + big.row + ': it holds its stage for about ' + big.hold + ' screens of scroll while at least half the screen changes. It stands on that row; build it first, before the other sections after the hero. Keep its pin, its sizes and its range as the file has them (never cut down to a reveal); the gate\'s motion-big measures it with motion on (references/motion.md, The peak)') + bigShows);
+    : 'the kit section ' + big.id + ' on ' + big.row + ': it holds its stage for about ' + big.hold + ' screens of scroll while at least half the screen changes. It stands on that row; build it first, before the other sections after the hero. Keep its pin, its sizes and its range as the file has them (never cut down to a reveal); the gate\'s motion-big measures it with motion on (references/motion.md, The peak)') + bigShows + (big ? openingNote : ''));
   line('parts', 'Copy matching static markup and its local stylesheet and script (references/interactions.md).');
   for (const part of parts) line('  ' + part.id, ref + '/' + part.path + ' · ' + part.needs);
   if (parts.some(p => ['feature-tabs','logo-row','video-inview'].includes(p.id))) line('playback', 'When two frames can share a viewport or more than two play automatically, set data-playback="manual" on extra tabs, film or logo rows.');
@@ -2220,7 +2236,7 @@ if (cmd === 'deal') {
   line('effect', effect || 'none this page');
   line('tools', tools + '. Use only what the section needs.');
 
-  line('hover layer', hover ? hoverLine(hover) : 'Hover motion on every button, linked card, link and picture: a button lifts 2px, a card 4px, a picture grows to 1.045 in its frame, a link draws its line; press .98 (references/motion.md, Hover)');
+  line('hover layer', hover ? hoverLine(hover) : 'Hover motion on every button, linked card, link and picture, in colour and fill over 100 to 400ms: nothing lifts or casts a shadow, a linked picture grows to 1.045 in its frame, a link draws its line; press .97 (references/motion.md, Hover)');
   if (motion.picks.length) line('re-deal', 'to replace one moment, write "<id> (re-dealt for <the old id>)" on the plan comment\'s moments line.');
   line('then', 'record this plan in the comment at the top of <body>, build in index.html from starter.html, then run node ' + ref + '/scripts/type.mjs check index.html (the type: treatments, two-line headlines, faces as loaded)' + (pictureDeal.pick.family === 'drawn' ? ', node ' + ref + '/scripts/svg-quality.mjs index.html (the drawing)' : '') + ' and node ' + ref + '/scripts/gate.mjs index.html');
   // ---- the short plan (clean-1 item 4): the decisions, one line each, read back from the long form and plan.json
@@ -2262,6 +2278,8 @@ if (cmd === 'deal') {
     // (clean-5: every built architecture is printed with its numbers, also one that holds nothing, as growing-line)
     // (with its numbers the first line is the id and those numbers: the long form keeps the line and why it was dealt)
     if (arch && plan.architecture !== 'classic-stack' && (plan.moment?.kind === 'architecture' || archNumbers)) put('architecture', (archNumbers ? plan.architecture + ': ' + cut(archNumbers.replace(/^numbers: /, ''), 190) + (archBuild ? ' · build: ' + (/<skill>\S+\.html/.exec(archBuild) || [''])[0] + ' and the runtime beside it' : '') : cut(arch.first, 160) + (archBuild ? ' · ' + cut(archBuild, 200) : '')));
+    { const len = { 'object-assembles': '0.7 screen a beat', 'sheet-rises': '1 to 1.6 screens' }[plan.opening?.id] || '1.5 screens';
+      put('opening', plan.opening ? plan.opening.id + ', ' + len + ', hero + ' + (plan.opening.row || 'next section') + ': <skill>/assets/openings/' + plan.opening.id + '.html' : 'none'); }
     put('big moment', cut(get('big moment')?.first, 260));
     put('second', cut(get('second')?.first, 200));
     put('signature', cut(get('signature')?.first, 220));

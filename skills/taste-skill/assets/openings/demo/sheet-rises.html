@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-type="place" data-radius="sharp" data-buttons="solid" data-curve="out">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alp Sura: a winter hut at 2,100 metres above Davos · opening demo</title>
+<meta name="description" content="Demo of the sheet-rises opening: the snowy pasture holds while the next section rises over it, its straight top edge notched in the middle.">
+<script>(d=>{d.classList.add('m-enter');const done=()=>d.classList.add('m-enter-done'),t=setTimeout(done,1200);addEventListener('DOMContentLoaded',()=>{clearTimeout(t);setTimeout(done,100)},{once:true})})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../system.css">
+<link rel="stylesheet" href="../../motion/motion.css">
+<link rel="stylesheet" href="../../layout/layout.css">
+<link rel="stylesheet" href="../../layout/heroes-a.css">
+<link rel="stylesheet" href="../openings.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --p-bg: #f5f6f4; --p-surface: #e8ebe8; --p-ink: #1a1e1e; --p-muted: #59605f; --p-accent: #1a1e1e; --p-accent-ink: #f5f6f4; --p-action: #1a1e1e; --p-action-ink: #f5f6f4;
+          --font-display: "Instrument Sans", system-ui, sans-serif; --font-text: "Instrument Sans", system-ui, sans-serif; --display-weight: 400; --display-tracking: -0.02em; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Alp Sura</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#way">The way up</a></div>
+      <div class="nav__item"><a class="nav__link" href="#beds">Beds</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#book">Book a bed</a></div>
+  </div>
+</header>
+<main id="top">
+  <!-- the dealt hero (hero-bleed-centre), with the opening laid on it: the pasture holds while the next section rises -->
+  <section class="hero hero--bleed-centre" data-opening="sheet-rises" data-calm="centre" data-enter="fade" data-hero-scale="display" aria-labelledby="hero-h">
+    <img class="hero__bg" src="../../photos/img/m61895696-2400.webp" srcset="../../photos/img/m61895696-1200.webp 1200w, ../../photos/img/m61895696-2400.webp 2400w" sizes="100vw" width="2400" height="1600" alt="A snowy pasture with two huts below dark firs and a long range of peaks" style="--ly-pos: 50% 70%" fetchpriority="high">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text" data-enter-copy>
+        <h1 id="hero-h">Alp Sura</h1>
+        <p class="hero__lead">Eleven beds at 2,100 metres above Davos, open from December to April.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#book">Book a bed</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- the opening's other half: the section that rises over the held picture, its straight top edge with one notch -->
+  <section class="section dm-section" data-op-next id="way" aria-labelledby="way-h">
+    <div class="op-edge" data-edge="notch" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="dm-head"><h2 id="way-h">Two hours on skins from the lift</h2><p>From the top of the Schatzalp lift the track climbs through the firs to the pasture. We carry your bag up on the snow scooter.</p></div>
+      <div class="dm-cols">
+        <div><h3>On skis</h3><p>Two hours, 480 metres up, marked with poles all the way.</p></div>
+        <div><h3>On snowshoes</h3><p>Two and a half hours on the summer path, tracked every morning.</p></div>
+        <div><h3>By scooter</h3><p>Twenty minutes, for guests who cannot walk up; ask when you book.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dm-section" id="beds" aria-labelledby="beds-h">
+    <div class="wrap">
+      <div class="dm-head"><h2 id="beds-h">Eleven beds in three rooms</h2><p>Half board, with soup at noon and dinner at seven.</p></div>
+      <ul class="dm-list">
+        <li><b>The room under the roof</b><span>5 beds · 95 CHF</span></li>
+        <li><b>The stove room</b><span>4 beds · 105 CHF</span></li>
+        <li><b>The corner room for two</b><span>2 beds · 140 CHF</span></li>
+      </ul>
+      <div class="btn-row" id="book"><a class="btn btn--primary" href="#top">Book a bed</a><a class="link" href="#top">hut@alpsura.ch</a></div>
+    </div>
+  </section>
+</main>
+<footer class="dm-foot"><div class="wrap"><span>Alp Sura · demo of the opening sheet-rises</span><span>Photograph: Wikimedia Commons (CC0)</span></div></footer>
+<script type="module" src="../../system.js"></script>
+<script type="module" src="../../motion/motion.js"></script>
+<script type="module" src="../../layout/heroes-a.js"></script>
+<script defer src="../openings.js"></script>
+</body>
+</html>

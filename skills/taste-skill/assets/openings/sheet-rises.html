@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- opening: sheet-rises (references/motion.md, The opening; assets/openings/index.json). The hero picture holds while the next section rises over it with a shaped top edge, about 1 to 1.6 screens: a straight edge with a notch, the subject's own line (a horizon, a roofline), or a fog of its own ground where that ground is close to the sky. Place, hotel, product (Tengile, Terminal, White Desert).
+     Lay it on the dealt hero: copy the hero section of its template as the PLAN says, then add what this file marks
+     (data-opening on the hero, the edge as the first child of the next section), and build the section after it from the second block below. Every [bracket] is
+     replaced before the page ships. Without script, under 768px and with reduced motion the hero and the next section
+     stand as a plain stack, each picture in its place. Demo with real content: demo/sheet-rises.html. -->
+<html lang="[en]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<!-- the block start.mjs css prints (fonts, system.css, layout.css, the hero's stylesheet), then: -->
+<link rel="stylesheet" href="openings.css">
+</head>
+<body>
+<header class="nav">[the dealt nav]</header>
+<main id="top">
+  <!-- a hero whose photograph fills it (img.hero__bg); data-op-gap on it: the bare picture's hold before the sheet, in
+       screens (0.3) -->
+  <section class="hero hero--[dealt id]" data-opening="sheet-rises" [the template's attributes]>
+    <img class="hero__bg" src="[the land, the building]" alt="[...]">
+    [the template's .wrap with the hero's words]
+  </section>
+
+  <!-- the section that rises, on its own opaque ground; its edge: data-edge="notch" (a straight edge with one notch, the
+       default) or "line" with the subject's own outline as an svg (viewBox 0 0 1440 96, preserveAspectRatio="none", the
+       shape filled); "fog" only where the next ground is close in tone to the photograph's sky (white over snow and
+       cloud), else it reads as a muddy wash -->
+  <section class="section" data-op-next id="[next]" aria-labelledby="[next]-h">
+    <div class="op-edge" data-edge="notch" aria-hidden="true"></div>
+    <div class="wrap">[the dealt section's content: its h2 and what it holds]</div>
+  </section>
+
+  <!-- the dealt sections follow, plain: no other pinned piece on a page with an opening (one held stage after it at most) -->
+</main>
+<footer>[the dealt footer]</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="openings.js"></script>
+</body>
+</html>

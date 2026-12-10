@@ -12,14 +12,15 @@ node <skill>/scripts/moments.mjs pick --page service --motion ask --sections 7 -
 | --- | --- | --- |
 | `photo-chapters` | A picture story | Three or four related photographs, each with a title and two lines. The steps scroll past a sticky photograph half the screen wide. On a phone each photograph flows above its words. |
 | `pinned-chapters` | A process or product explanation | Two steps or short descriptions flow beside their frames. The frame, half the screen wide, sticks on desktop. Phones show each step with its frame. |
-| `picture-develops` | An existing section’s main picture | One clear subject from the carried photographs, at least half the container wide. Use the film look. |
 | `window-parallax` | A wide picture already in the section | A photograph with room above and below its subject for a small crop. |
 | `closing-lift` | The close | A closing photograph, line and action. Light text needs a calm, dark lower third. Use a solid reading band if the crop is bright. |
 | `word-highlight` | The lead or statement paragraph of the main claim, or the close's lead | `--carry words` and a statement of 12–40 words in a paragraph under a short h2. Mark the paragraph `.mo-wh__text`; never an h2, which holds 8 words at most. |
 
-Headings reveal by line on every page (house rule 5); a loud page may give one heading the larger `lines-rise`. Use `liquid-hover` for a game or creative tool whose picture is the product.
+Headings reveal by line on every page (house rule 5); a loud page may give one heading the larger `lines-rise`.
 
 By name in the brief only: `giant-type-pass`, `letters-assemble`, `iris-opens`, `line-carries-colour`, `liquid-type`, `cursor-spotlight`, `counter-rolls`, `headline-arrives`.
+
+Not dealt (motion-1, the admired sites: 0 of 14 do either): `picture-develops` (a film effect with no beat of the story) and `liquid-hover` (no calm site ripples its pictures; a linked card's picture zooms 1.02 to 1.06 instead). Their folders stay for reference, marked retired like `iris-opens`.
 
 Three states with fewer than 25 words each use buttons beside one frame. Use `data-compact` for longer captions that still show one small change. Mark the changing detail `data-step-detail` to keep it visible on phones.
 
@@ -27,7 +28,7 @@ Three states with fewer than 25 words each use buttons beside one frame. Use `da
 
 Follow the section or inline host in the plan’s demo. Give its `data-moment` element the ID and its `data-moment-opts` the demo’s JSON options. Link `assets/moments/<id>/moment.css` in the head. The starter’s `system.js` loads the modules. Outside the starter, load `assets/moments/moments.js` once as a module. Keep all words and pictures in the HTML.
 
-Quiet pages exclude `word-highlight`, `picture-develops` and `closing-lift`. Keep rotating words retired at every temper. An eligible text moment uses the existing heading at its section’s scale. Only the page’s main claim may stand alone, once, with thin air. Keep a normal footer after a closing moment. Keep moments out of cards.
+Quiet pages exclude `word-highlight` and `closing-lift`. Keep rotating words retired at every temper. An eligible text moment uses the existing heading at its section’s scale. Only the page’s main claim may stand alone, once, with thin air. Keep a normal footer after a closing moment. Keep moments out of cards.
 
 ## Check every set piece
 
