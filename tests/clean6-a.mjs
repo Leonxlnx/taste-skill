@@ -320,4 +320,46 @@ ${body}
   ok('one photograph once: the photo-bleed close answers the hero in words (scene-deal, the r23 plans, the short plan\'s close row); photo-repeat FAILs the hero\'s file in the footer and a crossing photograph shown again later, the landing passes');
 }
 
+// ---------------------------------------------------------------- item 5: the ground once
+{
+  // a short section between two of one ground on another ground (dark, white, dark), the held stage's own ground aside
+  const flips = (p) => {
+    const g = p.scenes.map((s) => s.ground), held = p.moment && ['architecture', 'scene', 'kit', 'own'].includes(p.moment.kind) ? p.moment.row : '';
+    return p.scenes.filter((s, i) => i > 0 && i < g.length - 1 && g[i - 1] === g[i + 1] && g[i] !== g[i - 1] && s.id !== held).map((s) => s.id);
+  };
+  // r23 Tracewell: the hero and the trace dark, the install strip between them dark too, and the grounds line says so
+  const tw = r23.tracewell;
+  assert.deepEqual(flips(tw.p), [], 'r23 Tracewell: ' + tw.p.scenes.map((s) => s.id + ' ' + s.ground).join(' · '));
+  const install = tw.p.scenes.find((s) => s.id === '#install');
+  assert(install && install.ground === tw.p.scenes[0].ground, '#install takes the hero\'s ground: ' + JSON.stringify(install));
+  const gl = tw.out.split('\n').find((l) => /^  grounds /.test(l)) || '';
+  const used = new Set(tw.p.scenes.map((s) => s.ground));
+  assert(used.size === 1 ? /^  grounds +1 ground: --p-inv-bg .*every section on it/.test(gl) : / to /.test(gl), 'the grounds line names the run: ' + gl);
+  // the deal over 36 plans of the six kinds: no short section flips, and a page of two grounds names its runs
+  const B = [
+    ['software', 'devtool', 'ui', 'Website for Tracewell, an open-source tool that shows where a slow web request spends its time. One line to install. Free for teams; hosted from 20 dollars a month.'],
+    ['software', 'saas', 'ui,views:4', 'Website for Ledgerly, bookkeeping software for small shops: connect the bank, sort each receipt in three steps. 12 euros a month.'],
+    ['place', 'restaurant', 'photo', 'Website for Osteria Lume, a pasta kitchen and wine bar in Leipzig, open from 18:00, 40 seats and a private room.'],
+    ['service', 'studio', 'photo', 'Website for Atelier Feld, an architecture studio in Vienna: libraries and schools in timber and reused brick.'],
+    ['product', '', '', 'Website for Nordlicht, a reading lamp machined from one block of aluminium, 290 euros, three finishes.'],
+    ['tech', 'hardware', '', 'Website for Kelvo, a battery-powered air-quality sensor for classrooms. 149 euros.'],
+  ];
+  let n = 0, two = 0;
+  for (let i = 0; i < 36; i++) {
+    const [page, trade, has, brief] = B[i % B.length];
+    const r = plan('ground-' + i, ['--brief', brief, '--page', page, ...(trade ? ['--trade', trade] : []), ...(has ? ['--has', has] : []), '--action', page === 'product' || page === 'tech' ? 'order' : page === 'software' ? 'link' : 'contact', '--seed', 'clean6a-ground-' + i]);
+    assert.deepEqual(flips(r.p), [], `${i} ${page}: a short section between two of one ground on another: ` + r.p.scenes.map((s) => s.id + ' ' + s.ground).join(' · '));
+    const line = r.out.split('\n').find((l) => /^  grounds /.test(l)) || '';
+    if (new Set(r.p.scenes.map((s) => s.ground)).size > 1) { two++; assert(/, in runs, never back and forth: .+ on --p-[a-z-]+, .+ on --p-/.test(line), `${i}: the grounds line names the runs: ` + line); }
+    assert(Buffer.byteLength(r.out) <= 8192, `${i}: the plan stays under 8 KB (${Buffer.byteLength(r.out)})`);
+    n++;
+  }
+  // the held stage keeps its own ground between two page-ground sections
+  const sd = await import(pathToFileURL(path.join(SKILL, 'scripts', 'scene-deal.mjs')).href);
+  const sc = ['#top', '#a', '#stage', '#b', '#close'].map((id) => ({ id, role: 'quiet' }));
+  assert.deepEqual(sd.groundOnce(['--p-bg', '--p-bg', '--p-inv-bg', '--p-bg', '--p-bg'], sc, '#stage'), ['--p-bg', '--p-bg', '--p-inv-bg', '--p-bg', '--p-bg'], 'the held stage on its own inverse stays');
+  assert.deepEqual(sd.groundOnce(['--p-inv-bg', '--p-bg', '--p-inv-bg', '--p-inv-bg', '--p-inv-bg'], sc, '#stage'), Array(5).fill('--p-inv-bg'), 'the white strip between two dark sections goes dark');
+  ok(`the ground once: r23 Tracewell's #install on the hero's ground (${install.ground}), the grounds line names it; ${n} plans over six kinds with no short section flipped, ${two} of two grounds naming their runs; the held stage keeps its own ground`);
+}
+
 console.log('clean6-a: all passed');

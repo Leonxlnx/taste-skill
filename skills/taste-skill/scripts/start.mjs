@@ -1850,7 +1850,7 @@ if (cmd === 'deal') {
   const sceneTk = palette.bg ? tokens(palette) : null;
   const sceneHex = sceneTk ? { '--p-bg': sceneTk.bg, '--p-surface': sceneTk.surface, '--p-accent': sceneTk.accent, '--p-inv-bg': sceneTk.invBg, '--p-inv-surface': sceneTk.invSurface } : {};
   const colourIdea = sd.dealColour({ page, brief: briefWords, seed, big: bigPiece, fit: tradeFit(trade, briefWords), palette: sceneTk ? { bg: sceneTk.bg, accent: sceneTk.accent, tags: palette.tags || [] } : null });
-  { const sg = sd.sceneGrounds(scenes, bigPiece, { turnRow: turn.row || '', idea: colourIdea.id, dark: colourIdea.dark }); scenes.forEach((s, i) => { s.ground = sg[i]; }); }
+  { const sg = sd.sceneGrounds(scenes, bigPiece, { turnRow: turn.row || '', idea: colourIdea.id, dark: colourIdea.dark, held: big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) ? big.row || '' : '' }); scenes.forEach((s, i) => { s.ground = sg[i]; }); }
   // the back half keeps the story (fix-38 item 7): a second change past the middle and a close that calls back
   // the held stage's beats (the photo cap grows with them): the thrown piece's glazes, else the items the brief counts
   // ("four glazes", "three rooms"), else a held architecture's three or four states
@@ -2274,7 +2274,7 @@ if (cmd === 'deal') {
     put('type', plan.typeUse + ': ' + cut(get('type use')?.first.replace(/^[^:]*: /, ''), 200));
     put('sizes', cut(get('type scale')?.first, 240));
     put('colour', cut(get('colour idea')?.first, 240));
-    put('grounds', cut(get('grounds')?.first, 440));
+    put('grounds', cut(get('grounds')?.first, 480));
     put('hero', cut(get('hero')?.first, 460));
     put('hero size', cut(get('hero size')?.first, 160));
     put('picture', cut(get('picture')?.first, 220));

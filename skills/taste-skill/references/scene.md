@@ -88,7 +88,9 @@ cuts at the section edge, which travels with the scroll, so the new ground wipes
 bottom; the scenes on both sides paint their own ground with the ink that reads on it
 (`data-sc-cut`, `data-sc-tone`). One main ground and at most one other for whole scenes (the opposite ground, or
 the brand colour itself), on one run of neighbouring scenes: never back and forth section by section, and the held
-stage keeps one ground through its beats (the plan's grounds line). A scene without `data-tone`
+stage keeps one ground through its beats (the plan's grounds line, which names the runs). A short section between two
+sections of one ground stands on that ground too (r23 Tracewell: the install strip white between the dark hero and the
+dark trace, dark, white, dark); only the held stage keeps an inverse of its own between them, and the footer is apart. A scene without `data-tone`
 follows the live ground: the ink changes where the ground reads equally with both inks, so a
 light-to-dark mix bottoms out near 4:1 for a few percent of a screen and every settled ground
 reads in full. A scene with `data-tone="dark|light"` keeps that ink and so keeps its own ground

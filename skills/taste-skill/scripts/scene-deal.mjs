@@ -532,10 +532,12 @@ function ideaGrounds(scenes, big, o) {
   const other = heroG || (idea === 'colour-blocks' ? '--p-accent' : '--p-inv-bg');
   let a, b;
   if (o.dark && idea === 'ink-and-paper') {
-    // one paper screen on the ink page, never the practical one
+    // one paper run on the ink page, never the practical one: two screens where a neighbour may take it and two ink
+    // scenes stay after the hero, so no short paper section stands alone between two ink ones (clean-6a item 5)
     const i = [...scenes.keys()].reverse().find((j) => j > 0 && ['display', 'quiet', 'split'].includes(scenes[j].role));
     if (i === undefined) { if (heroG) g[0] = heroG; return g; }
     a = b = i;
+    if (i < n - 1 && n - 3 >= 2) { if (i - 1 > 0 && scenes[i - 1].role !== 'practical') a = i - 1; else if (scenes[i + 1].role !== 'practical') b = i + 1; }
   } else if (idea === 'day-passes') {
     // light to dark once, at the evening, and dark to the close
     a = Math.max(1, Math.ceil((n - 1) * 0.55)); b = n - 1;
@@ -570,7 +572,7 @@ export function colourLines(idea, scenes = [], o = {}) {
   const what = {
     // (clean-4 item 2, r22 Osteria: the brand red dulled to maroon under bright red buttons, two reds fighting)
     'colour-blocks': (named(acc) || 'two neighbouring scenes') + ' in the brand colour itself (--p-accent edge to edge, never a deeper or duller shade of it), every word and the button there in its ink (--p-accent-ink: the button filled in the ink, its label in the brand colour), never the brand colour or a second shade of it on it' + (inv.length ? '; ' + inv.join(', ') + ' on the palette’s opposite ground' : '') + '; every other scene on the page ground',
-    'dark-stage': idea.dark ? 'the page is the stage: every scene on the dark ground or its shade, the pictures and the screen lit on it; no white or pale panel anywhere, prices and forms included'
+    'dark-stage': idea.dark || (scenes.length && inv.length === scenes.length) ? 'the page is the stage: every scene on the dark ground' + (idea.dark ? ' or its shade' : ' (--p-inv-bg, ink --p-inv-ink)') + ', the pictures and the screen lit on it; no white or pale panel anywhere, prices and forms included'
       : 'the experience and the big piece stand on the dark ground (' + (named(inv) || 'the dealt scenes') + ': --p-inv-bg, ink --p-inv-ink), lit from one side; the rest of the page stays on the light ground',
     'day-passes': 'the page turns from light to dark once, ' + (inv.length ? 'at ' + inv[0] + ', ' : '') + 'and stays dark to the close, never back (' + (inv.join(', ') || 'the dealt scenes') + ' on --p-inv-bg); scene.js mixes the turn over the border, pictures graded to their hour',
     'one-field': 'the whole page on the palette’s one strong colour (--p-bg), nav and footer included: no white or cream section and no second ground',
@@ -578,7 +580,7 @@ export function colourLines(idea, scenes = [], o = {}) {
     'glaze-grounds': 'the thrown piece’s stage (' + (inv.join(', ') || 'the dealt scenes') + ', dealt --p-inv-bg) turns its whole screen to a deeper or lighter tone of each glaze in turn (the same hue, so the piece stays visible on it): ' + (idea.glazes || []).map((g) => g.name + ' ' + g.hex + ' on ' + glazeGround(g.hex)).join(', ') + ', the ink switching at the luminance midpoint; the rest of the page stays on the palette’s grounds, so the glazes are the only strong colours and they belong to the goods',
   }[idea.id];
   return [IDEA_NAME[idea.id] + ' (' + idea.why + '): ' + what + '.',
-    'Every scene paints its dealt ground from the grounds line under the scenes: one main ground and at most one other, on one run of neighbouring scenes, so the ground changes twice down the page at most and never section by section, and the held stage keeps one ground through its beats; at least two scenes after the hero stand on a ground that is not white, cream or pale grey. A page that ends with every scene on the page ground has lost its colour idea.'];
+    'Every scene paints its dealt ground from the grounds line under the scenes: one main ground and at most one other, on one run of neighbouring scenes, so the ground changes twice down the page at most and never section by section (a section between two of one ground stands on it), and the held stage keeps one ground through its beats; at least two scenes after the hero stand on a ground that is not white, cream or pale grey. A page that ends with every scene on the page ground has lost its colour idea.'];
 }
 
 /* the ground of every scene, as values the page can paint (fix-36 item 3; r17 Fieldnote: data-ground="sage", a light
@@ -591,8 +593,23 @@ export function colourLines(idea, scenes = [], o = {}) {
 export function sceneGrounds(scenes = [], big = {}, o = {}) {
   // (a screen hero dealt on the dark or the brand ground: dealBig's heroGround; a dark palette is the dark ground already)
   const heroOn = (g) => { if (big.heroGround && scenes.length && o.idea !== 'one-field' && (!o.dark || big.heroGround === '--p-accent')) g[0] = big.heroGround; return g; };
-  if (o.idea) return heroOn(ideaGrounds(scenes, big, o));
-  return sceneGroundsPlain(scenes, big, o);
+  if (o.idea) return groundOnce(heroOn(ideaGrounds(scenes, big, o)), scenes, o.held);
+  return groundOnce(sceneGroundsPlain(scenes, big, o), scenes, o.held);
+}
+/* the ground once (clean-6a item 5; r23 Tracewell: the hero and the trace dark, the install strip white between them,
+   "dark, white, dark" at f2-f3 while the grounds line said "never back and forth"): a section between two sections of
+   one ground takes that ground too, so no short section stands on another ground between them. The held stage keeps its
+   own ground (o.held, its row: a stage on the inverse between two page-ground sections is the page's one turn); the
+   footer is not a scene here. The page ground gives way (r23 Tracewell: every scene on the dark ground); the colour
+   idea's one other ground is never cut down to nothing (ideaGrounds lays it on two scenes) */
+export function groundOnce(g, scenes = [], held = '') {
+  const out = [...g], n = out.length;
+  for (let i = 1; i < n - 1; i++) {
+    if (out[i - 1] !== out[i + 1] || out[i] === out[i - 1] || (held && scenes[i]?.id === held)) continue;
+    if (out[i] !== '--p-bg' && out.filter((t) => t === out[i]).length === 1) continue;
+    out[i] = out[i - 1];
+  }
+  return out;
 }
 function sceneGroundsPlain(scenes = [], big = {}, o = {}) {
   const n = scenes.length, SUBJECT = new Set(['bleed', 'object', 'screen']);
@@ -629,11 +646,14 @@ export function groundsLine(scenes = [], o = {}) {
   const g = scenes.map((s) => s.ground || '--p-bg'), last = scenes[scenes.length - 1];
   const NAME = { '--p-bg': 'the page', '--p-inv-bg': 'the opposite ground', '--p-inv-surface': 'the opposite ground’s shade', '--p-accent': 'the brand colour itself', '--p-surface': 'the tint' };
   const used = [...new Set(g)], main = used.includes('--p-bg') ? '--p-bg' : used[0] || '--p-bg', others = used.filter((t) => t !== main);
-  const changes = g.slice(1).filter((t, i) => t !== g[i]).length;
+  // (the sections that share a ground, run by run: clean-6a item 5, r23 Tracewell's install strip white between two dark
+  // sections while the line said "never back and forth")
+  const runs = [];
+  g.forEach((t, i) => { const r = runs[runs.length - 1]; if (r && r.t === t) r.to = i; else runs.push({ t, from: i, to: i }); });
+  const span = (r) => scenes[r.from].id + (r.to === r.from ? '' : (r.to === r.from + 1 ? ', ' : ' to ') + scenes[r.to].id);
   let out = Math.max(1, used.length) + (others.length ? ' grounds: ' : ' ground: ') + main + ' (' + (NAME[main] || main) + ')' + (others.length ? '' : ', every section on it')
-    + others.map((t) => ', ' + t + ' (' + (NAME[t] || t) + ') on ' + scenes.filter((s) => s.ground === t).map((s) => s.id).join(', ')).join('')
-    + ', as the scenes line deals them (data-ground on each scene)';
-  if (others.length) out += '; the ground changes ' + (changes <= 1 ? 'once' : changes === 2 ? 'twice' : changes + ' times') + ' down the page, never back and forth section by section' + (o.held ? ', and the held stage (' + o.held + ') keeps one ground through its beats' : '');
+    + others.map((t) => ', ' + t + ' (' + (NAME[t] || t) + ')').join('')
+    + (others.length ? ', in runs, never back and forth: ' + runs.map((r) => span(r) + ' on ' + r.t).join(', ') + ' (data-ground on each scene' + (o.held ? '; the held stage ' + o.held + ' on one ground through its beats' : '') + ')' : ', as the scenes line deals them (data-ground on each scene)');
   out += '.';
   if (o.footer === 'footer-statement' && last) out += ' The footer-statement stands on the close’s dealt ground (' + last.id + ' ' + last.ground + '): the closing slab takes that ground, never a lit ground of its own.';
   else if (o.footer === 'footer-dark') out += ' The footer-dark stands on the dark ground under the close.';
