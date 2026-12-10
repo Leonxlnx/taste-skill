@@ -28,14 +28,14 @@ checks open differ.
 
 ## The scripts, after hydration
 
-system.js, motion.js, layout.js (and `diagrams/mount.js`, `objects/_print-core/auto.js` or `scenes/scenes.js`
+parts/nav.js (a dealt nav part's menu), system.js, motion.js, layout.js (and `diagrams/mount.js`, `objects/_print-core/auto.js` or `scenes/scenes.js`
 when the page has one) start once, when they load, on the DOM that is there. Load them after the framework
 has rendered and hydrated the page, from the root layout, as module scripts in the starter's order:
 
 ```jsx
 'use client'; // Next.js App Router; a Vite React app needs no directive
 import { useEffect } from 'react';
-const KIT = ['/assets/system.js', '/assets/motion/motion.js', '/assets/layout/layout.js'];   // then the hero's own script when the PLAN names one (/assets/layout/heroes-<g>.js)
+const KIT = ['/assets/parts/nav.js', '/assets/system.js', '/assets/motion/motion.js', '/assets/layout/layout.js'];   // then the hero's own script when the PLAN names one (/assets/layout/heroes-<g>.js)
 export default function Kit() {
   useEffect(() => {
     for (const src of KIT) {

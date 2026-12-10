@@ -2087,8 +2087,9 @@ if (cmd === 'deal') {
   const partDemo = id => { const e = PART_DECK.find(x => x.id === id); if (!e) return '';
     return e.kit ? ' · demo ' + ref + '/' + e.file + ': copy the finished kit section as the last section of main, data-pattern="' + e.id + '" on it'
       : e.starter ? ' · demo ' + ref + '/' + e.file + (e.template ? ' (template data-part="' + e.template + '")' : '') + (e.recipe ? ', recipe ' + e.recipe : '')
-      : ' · demo ' + ref + '/' + e.file + ': copy its markup and its <style data-part>, data-part="' + e.id + '" stays on it (' + (e.summary || '').replace(/\.$/, '') + ')'; };
-  line('nav', plan.nav + partDemo(plan.nav) + ': link directly. A panel groups several real destinations.' + (page === 'software' ? ' Put supplied sign-in, docs, status or store routes here and in the footer.' +
+      : ' · demo ' + ref + '/' + e.file + ': copy its markup and its <style data-part>, data-part="' + e.id + '" stays on it' + (e.part === 'nav' ? '; its menu and scroll states run from the starter (assets/parts/nav.js), nothing to copy' : '') + ' (' + (e.summary || '').replace(/\.$/, '') + ')'; };
+  // (clean-6c item 1: the calm sites' bar, 16 of 16; r23 Nordlicht's colour bands "looks like a widget")
+  line('nav', plan.nav + partDemo(plan.nav) + ': link directly, the links as text on the page ground or clear over the hero, six at most and one action. A panel groups several real destinations.' + (page === 'software' ? ' Put supplied sign-in, docs, status or store routes here and in the footer.' +
     (setupStep ? ' Without them, link the setup section as Quickstart in both.'
       : consumerApp ? ' Without them, the route is the download or store link (a reserved address with data-needs while it is missing), never a Quickstart.'
       : ' Without them, link the sections the page has; a Quickstart only for a setup step.') : ''));

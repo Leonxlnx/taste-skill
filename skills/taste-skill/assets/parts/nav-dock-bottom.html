@@ -150,77 +150,8 @@ body:has([data-part="nav-dock-bottom"]) { padding-bottom: 88px; }
   <section class="demo-next ground-surface" id="guides"><div class="wrap"><h2>Brew guides for five methods</h2><p>Ratios, grind and timing for filter, press, moka, espresso and cold brew.</p></div></section>
   <section class="demo-next" id="visit"><div class="wrap"><h2>The bar at the roastery</h2><p>Salamander Yard, Leith. Tuesday to Sunday, 8 to 17.</p></div></section>
 </main>
-<script data-part>
-/* the part's behaviour. The menu button opens its panel: aria-expanded, the focus kept inside, Escape and a tap on a
-   link close it, the page behind does not scroll. The scroll states are attributes on the header: data-scrolled once
-   the page has moved (or, with data-solid-after="#id", once that section has passed under the bar), data-hidden while
-   scrolling down on a header that carries data-hide-on-scroll (the dock comes back on the way up, near the top, at
-   the page's end, with the menu open or the focus in it). */
-(() => {
-  const root = document.querySelector('[data-part="nav-dock-bottom"]');
-  if (!root) return;
-  const btn = root.querySelector('[data-menu-button]'), panel = root.querySelector('[data-menu-panel]');
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let open = false;
-  const setOpen = (on, focusBack = true) => {
-    if (!btn || !panel || on === open) return;
-    open = on;
-    btn.setAttribute('aria-expanded', String(on));
-    btn.setAttribute('aria-label', on ? btn.dataset.closeLabel || 'Close menu' : btn.dataset.openLabel || 'Menu');
-    root.toggleAttribute('data-menu-open', on);
-    document.documentElement.style.overflow = on ? 'hidden' : '';
-    const frames = [{ opacity: 0, transform: `translateY(${root.dataset.menuFrom === 'below' ? 12 : -12}px)` }, { opacity: 1, transform: 'none' }];
-    if (on) {
-      panel.setAttribute('data-open', '');
-      if (!still.matches) panel.animate(frames, { duration: 180, easing: 'cubic-bezier(.4,0,.2,1)' });
-      panel.querySelector('a[href], button, input')?.focus({ preventScroll: true });
-    } else {
-      const done = () => { if (!open) panel.removeAttribute('data-open'); };
-      if (still.matches) done(); else panel.animate(frames, { duration: 150, easing: 'cubic-bezier(.4,0,.2,1)', direction: 'reverse' }).finished.then(done, done);
-      if (focusBack) btn.focus({ preventScroll: true });
-    }
-  };
-  if (btn && panel) {
-    btn.dataset.openLabel = btn.getAttribute('aria-label') || 'Menu';
-    btn.addEventListener('click', () => setOpen(!open));
-    panel.addEventListener('click', e => { if (e.target.closest('a[href]')) setOpen(false, false); });
-    document.addEventListener('keydown', e => {
-      if (!open) return;
-      if (e.key === 'Escape') { e.preventDefault(); setOpen(false); return; }
-      if (e.key !== 'Tab') return;
-      const stops = [btn, ...panel.querySelectorAll('a[href], button:not([disabled]), input, select')].filter(el => el.offsetWidth);
-      const first = stops[0], last = stops.at(-1);
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    });
-    const wide = root.dataset.menuUntil ? matchMedia(`(min-width: ${root.dataset.menuUntil}px)`) : null;
-    wide?.addEventListener('change', e => { if (e.matches) setOpen(false, false); });
-  }
-  const after = root.dataset.solidAfter ? document.querySelector(root.dataset.solidAfter) : null;
-  let last = scrollY, queued = false;
-  const read = () => {
-    queued = false;
-    const y = scrollY;
-    root.toggleAttribute('data-scrolled', after ? after.getBoundingClientRect().bottom <= root.offsetHeight : y > (Number(root.dataset.scrolledAt) || 8));
-    if (root.hasAttribute('data-hide-on-scroll')) {
-      const end = y + innerHeight >= document.documentElement.scrollHeight - 8;
-      if (y < 160 || y < last - 4 || end || open || root.contains(document.activeElement)) root.removeAttribute('data-hidden');
-      else if (y > last + 4) root.setAttribute('data-hidden', '');
-    }
-    last = y;
-  };
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(read); } }, { passive: true });
-  addEventListener('resize', read);
-  read();
-})();
-/* the dock marks the link of the section on view */
-(() => {
-  const links = [...document.querySelectorAll('[data-part="nav-dock-bottom"] .dock__links a[href^="#"]')];
-  const byId = new Map(links.map(a => [a.hash.slice(1), a]));
-  const seen = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) for (const a of links) a.toggleAttribute('aria-current', a === byId.get(e.target.id)); else byId.get(e.target.id)?.removeAttribute('aria-current'); }, { rootMargin: '-45% 0px -45% 0px' });
-  for (const id of byId.keys()) { const s = document.getElementById(id); if (s) seen.observe(s); }
-})();
-</script>
+<!-- its behaviour (the menu, the scroll states and its own extras): assets/parts/nav.js, which the starter loads; nothing to copy -->
+<script src="../parts/nav.js"></script>
 <script type="module" src="../motion/motion.js"></script>
 </body>
 </html>
