@@ -35,6 +35,21 @@ const FOOD = new Set('honey egg eggs coffee cappuccino espresso latte tea soup s
 const FOOD_PLACE = new Set('cafe bar restaurant kitchen bakery bistro deli osteria trattoria brasserie pub canteen menu food eat eating drink drinks catering'.split(' '));
 const STOP = new Set('the and for with from our your their this that these those into onto over under beside near page website site studio shop store online europe customers customer should see buy sell sells sold make makes made handmade hand small large local custom sets set pieces piece collection quote restaurants restaurant ask able also each every one two three four five colours colors colour color up close across thrown glazed photo photograph picture image unsplash commons file jpg jpeg png webp wikimedia stand-in'.split(' '));
 
+// the common German and French words for the trades' subjects (clean-8b item 4; r24 Kalkhof: its hero, Commons'
+// "Bauernhaus Riedern 3", a farmhouse on a farm guesthouse's page, FAILed until the builder waived it), read without
+// accents as words() reads them; a German compound is read by its parts (Bauern+haus, Obst+garten)
+const FOREIGN = {
+  // German
+  bauernhaus: 'farmhouse farm house', bauernhof: 'farm farmhouse', bauern: 'farm', hof: 'farm', gutshof: 'farm estate', haus: 'house', hauser: 'house', fachwerkhaus: 'house timber', fachwerk: 'timber', scheune: 'barn', stall: 'barn stable', zimmer: 'room', schlafzimmer: 'bedroom room', gastezimmer: 'room', gastzimmer: 'room', gasthof: 'inn guesthouse', gasthaus: 'inn guesthouse', pension: 'guesthouse', ferienwohnung: 'apartment', bett: 'bed', betten: 'bed', fruhstuck: 'breakfast', ei: 'egg', eier: 'egg', brot: 'bread', brotchen: 'bread', backerei: 'bakery bread', backstube: 'bakery bread', kaffee: 'coffee', kuchen: 'cake', torte: 'cake', wein: 'wine', weingut: 'winery wine vineyard', weinberg: 'vineyard wine', bier: 'beer', brauerei: 'brewery', kuche: 'kitchen', obstgarten: 'orchard', obstwiese: 'orchard', streuobstwiese: 'orchard meadow', apfelbaum: 'apple tree', apfel: 'apple', baum: 'tree', baume: 'tree', garten: 'garden', wiese: 'meadow', wald: 'forest', berg: 'mountain', berge: 'mountain', see: 'lake', fluss: 'river', dorf: 'village', schnee: 'snow', sauna: 'sauna', bad: 'bath', tisch: 'table', stuhl: 'chair', lampe: 'lamp', leuchte: 'lamp', keramik: 'ceramic', topferei: 'pottery', topfer: 'potter', schale: 'bowl', schussel: 'bowl', tasse: 'cup', becher: 'cup', teller: 'plate', vase: 'vase', krug: 'jug', fahrrad: 'bicycle', rad: 'bicycle', werkstatt: 'workshop', holz: 'wood timber', ziegel: 'brick', backstein: 'brick', bibliothek: 'library', bucherei: 'library', schule: 'school', musikschule: 'music school', kirche: 'church', laden: 'shop', markt: 'market', blume: 'flower', blumen: 'flower', nudeln: 'pasta noodle', alb: 'jura', schwabisch: 'swabian', schwabische: 'swabian', schwabischen: 'swabian',
+  // French
+  ferme: 'farm', fermes: 'farm', maison: 'house', grange: 'barn', chambre: 'room bedroom', chambres: 'room', auberge: 'inn guesthouse', gite: 'guesthouse', lit: 'bed', oeuf: 'egg', oeufs: 'egg', pain: 'bread', boulangerie: 'bakery bread', gateau: 'cake', vin: 'wine', vignoble: 'vineyard wine', vigne: 'vineyard', biere: 'beer', brasserie: 'brewery', cuisine: 'kitchen', verger: 'orchard', pommier: 'apple tree', pomme: 'apple', arbre: 'tree', arbres: 'tree', jardin: 'garden', foret: 'forest', montagne: 'mountain', lac: 'lake', riviere: 'river', neige: 'snow', bain: 'bath', bains: 'bath', chaise: 'chair', ceramique: 'ceramic', poterie: 'pottery', potier: 'potter', bol: 'bowl', assiette: 'plate', velo: 'bicycle', bois: 'wood timber', brique: 'brick', bibliotheque: 'library', ecole: 'school', eglise: 'church', marche: 'market', fleur: 'flower', fleurs: 'flower', pates: 'pasta',
+};
+// a title in German or French: its function words, or a word read above
+const FOREIGN_WORDS = /^(der|die|das|dem|den|des|und|mit|auf|im|am|vom|zum|zur|bei|von|nach|aus|le|la|les|du|et|avec|sur|dans|au|aux|pres|une|un)$/;
+const foreignOf = (w) => FOREIGN[w] || (w.length >= 7 && (() => { for (let i = 3; i <= w.length - 3; i++) { const a = w.slice(0, i), b = w.slice(i); if (FOREIGN[b] && (FOREIGN[a] || b.length >= 4)) return [FOREIGN[a] || '', FOREIGN[b]].join(' ').trim(); } return ''; })()) || '';
+export const translated = (t) => words(t).map(foreignOf).filter(Boolean).join(' ');
+const ENGLISH_TOO = new Set('see bad rad lit pension sauna vase pain hof bol marche'.split(' '));
+export const foreignTitle = (t) => words(t).some((w) => FOREIGN_WORDS.test(w) || (!ENGLISH_TOO.has(w) && !!foreignOf(w))) || /[äöüßéèêàçœ]/i.test(String(t || ''));
 const stem = (w) => w.toLowerCase().replace(/ies$/, 'y').replace(/(s|x|sh|ch)es$/, '$1').replace(/([^s])s$/, '$1');
 const words = (t) => (String(t || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[_%]/g, ' ').match(/\p{L}[\p{L}'-]*/gu) || []).map((w) => w.replace(/['-]+$/, '')).filter(Boolean);
 const family = (w) => { const s = stem(w); const f = FAMILIES.find((x) => x.split(' ').some((y) => stem(y) === s)); return f ? 'fam:' + f.split(' ')[0] : s; };
@@ -96,14 +111,18 @@ export function photoSubjectChecks(html, pageDir, { category = '', notes = '', b
     if (living) { const w = museumWords(p); if (w) museum.push({ file: im.src.split('/').pop(), w, said: String(p.alt || '').slice(0, 60) }); }
     const title = decodeURIComponent(String(p.page || '').split('/').pop() || '').replace(/^File:/i, '').replace(/\.(jpe?g|png|webp|tiff?)$/i, '');
     const said0 = [p.alt, /^[A-Za-z0-9_-]{8,14}$/.test(title) ? '' : title].join(' ');
-    const own = keys(said0);
+    // (a German or French title is read in English too: clean-8b item 4)
+    const own = new Set([...keys(said0), ...keys(translated(said0))]);
     if (!own.size) continue;
     const shared = [...own].filter((k) => subject.has(k));
     const food = sellsFood ? [] : [...new Set(words(said0).filter((w) => FOOD.has(w) || FOOD.has(stem(w))).map(stem))];
     if (shared.length && !food.length) continue;
     const at = spans.find((s) => im.at >= s.a && im.at < s.b);
     const said = String(p.alt || title).slice(0, 80);
-    out.push({ check: 'photo-off-subject', sev: at ? 'FAIL' : 'WARN', where: `img ${im.src.split('/').pop()}${at ? ' in ' + at.what : ''}`,
+    // a title in another language whose words this list does not read is not judged on them alone: a WARN, never a
+    // FAIL in the hero (clean-8b item 4)
+    const foreign = !food.length && foreignTitle(said0);
+    out.push({ check: 'photo-off-subject', sev: at && !foreign ? 'FAIL' : 'WARN', where: `img ${im.src.split('/').pop()}${at ? ' in ' + at.what : ''}`,
       msg: food.length ? `its source calls it "${said}": a picture of ${food.join(', ')}, on a page that sells ${category || 'no food'}` : `its source calls it "${said}": nothing of what the page is about (${(named.length ? named : [...subject].map((k) => k.replace(/^fam:/, ''))).slice(0, 5).join(', ')})`,
       fix: 'show the client\'s own subject: their photograph, a library frame of that subject (photos.mjs search with the product\'s noun), or a drawing or 3D of it; never a stand-in of another subject under an alt written for this one (house rule 6)' });
   }

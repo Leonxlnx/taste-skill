@@ -18,6 +18,13 @@
 //           surface and its dark brown; a sand and an espresso; a cream and a terracotta brown) keeps chroma .02 or
 //           more and a hue of 55 to 100 degrees at every mid-tone, its ends as set; a grey page stays grey; ground-grey
 //           FAILs the old OKLab path (r24 f7's grey) and passes the kit's; the clock's hand clears the hour labels
+//   item 4  the gate's mismeasures: motion-big counts a cut-out render's own pixels (a held column of transparent lamp
+//           renders lit, dimmed and low passes, the same render held still does not; r24 Nordlicht); the subject check
+//           reads German and French titles (r24 Kalkhof's hero "Bauernhaus Riedern 3" on a farm guesthouse passes) and
+//           WARNs, never FAILs, a hero title in another language it cannot read, an English off-subject hero still
+//           FAILs; a console's "$" prompt is no price placeholder (r24 Tracewell) while a "$" alone in a price still is;
+//           one rule lifts the primary on a dark page, in the nav and the dark sections alike (r24 Tracewell's #ff6742
+//           kept everywhere, a deep accent lifted everywhere): no button-styles FAIL
 //   TASTE_SKILL_TMP=<dir> node tests/clean8-b.mjs [--only 1,2,3,4]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -27,6 +34,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { createStaticServer, listenLocal } from '../skills/taste-skill/scripts/lib/serve.mjs';
+import { runCheck } from './run-check.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const skill = path.join(ROOT, 'skills', 'taste-skill');
@@ -67,7 +75,7 @@ const browser = async () => {
     const ev = async (x) => { const r = await S('Runtime.evaluate', { expression: x, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
     for (let i = 0; i < 100; i++) { await sleep(100); if (await ev('document.readyState === "complete"').catch(() => false)) break; }
     await ev('(async () => { try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]); } catch {} document.documentElement.style.scrollBehavior = "auto"; await new Promise((r) => setTimeout(r, 1200)); return 1; })()');
-    return { ev, close: () => b.call('Target.closeTarget', { targetId }) };
+    return { ev, send: S, close: () => b.call('Target.closeTarget', { targetId }) };
   };
   chrome = { b, open, site };
   return chrome;
@@ -309,6 +317,81 @@ ${['Rooms from 120 a night', 'Eggs at 7:30, the sauna at 16:00', 'Open when the 
     const clash = hits.filter((x) => !/:ok$/.test(x));
     assert(clash.length === 0 && hits.length >= 8, 'the hand clears the hour labels: ' + JSON.stringify(hits));
     ok(`the held evening: the kit's path passes ground-grey (${K.X.tracks[0].grounds.length} resting steps), the old OKLab mix FAILs it (${gg[0].msg.slice(0, 90)}); the hand clears the labels at ${hits.length} resting steps`);
+  }
+  // ---------------------------------------------------------------- item 4: the gate's mismeasures
+  if (want(4)) {
+    const M = await import(pathToFileURL(path.join(skill, 'scripts', 'lib', 'motion-stage.mjs')).href);
+    const subj = await import(pathToFileURL(path.join(skill, 'scripts', 'lib', 'photo-subject.mjs')).href);
+    const { open, site } = await browser();
+    // (a) a held column of transparent lamp renders (a cut-out: the lamp's shade, stem and foot on no ground), only the
+    // lamp's own pixels change: lit, half, low. Drawn here as PNGs (zlib), 600 x 600
+    const zlib = await import('node:zlib');
+    const png = (w, h, px) => { const crcT = new Int32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c; });
+      const crc = (buf) => { let c = -1; for (const x of buf) c = crcT[(c ^ x) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; };
+      const chunk = (t, d) => { const len = Buffer.alloc(4); len.writeUInt32BE(d.length); const td = Buffer.concat([Buffer.from(t), d]); const c = Buffer.alloc(4); c.writeUInt32BE(crc(td)); return Buffer.concat([len, td, c]); };
+      const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 6;
+      const raw = Buffer.alloc(h * (w * 4 + 1)); for (let y = 0; y < h; y++) px.copy(raw, y * (w * 4 + 1) + 1, y * w * 4, (y + 1) * w * 4);
+      return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]); };
+    const lamp = (lvl) => { const W = 600, px = Buffer.alloc(W * W * 4);
+      const put = (x0, y0, x1, y1, c, ell) => { for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { if (ell && ((x - (x0 + x1) / 2) / ((x1 - x0) / 2)) ** 2 + ((y - (y0 + y1) / 2) / ((y1 - y0) / 2)) ** 2 > 1) continue; const i = (y * W + x) * 4; px[i] = c[0]; px[i + 1] = c[1]; px[i + 2] = c[2]; px[i + 3] = 255; } };
+      const glow = [Math.round(255 * (0.35 + 0.65 * lvl)), Math.round(214 * (0.3 + 0.7 * lvl)), Math.round(150 * (0.25 + 0.75 * lvl))];
+      put(292, 190, 308, 530, [168, 170, 172]); put(220, 520, 380, 555, [150, 152, 154], true); put(190, 150, 410, 210, [185, 187, 189]);
+      put(220, 200, 380, 220, glow); put(235, 522, 365, 550, glow, true); return png(W, W, px); };
+    [1, 0.55, 0.2].forEach((l, i) => fs.writeFileSync(path.join(site, `lamp-${i}.png`), lamp(l)));
+    const held = (still) => fs.readFileSync(path.join(assets, 'architecture', 'demo', 'held-column.html'), 'utf8')
+      .replace(/(href|src|srcset)="([^"]*)"/g, (m, a, v) => a + '="' + v.split(', ').map((u) => u.replace(/^\.\.\/\.\.\//, 'assets/').replace(/^\.\.\//, 'assets/architecture/').replace(/^demo\.css/, 'assets/architecture/demo/demo.css')).join(', ') + '"')
+      .replace(/(<figure class="ar-plate" data-ar-state="(\d)">)<img [^>]*>/g, (m, f, n) => `${f}<img src="lamp-${still ? 0 : n}.png" alt="The lamp at one light level" width="600" height="600" data-source="render" style="object-fit:contain">`)
+      .replace('<section class="ar-hold" id="rooms"', '<section class="ar-hold ground-inverse" id="rooms"');
+    const big = async (file, html) => { const t = await open(file, html); try { const X = await M.bigMoments({ eval: t.ev, send: t.send }, { max: 3 }); return X.stages; } finally { await t.close(); } };
+    const lit = await big('lamp.html', held(false)), still = await big('lamp-still.html', held(true));
+    const L = lit.find((s) => s.track), S = still.find((s) => s.track);
+    assert(L && L.render && L.render.boxes >= 1 && M.bigEnough(L), 'the lamp renders lit, half and low make the big moment by their own pixels: ' + JSON.stringify(lit.map((s) => ({ sel: s.sel, area: s.area, share: s.share, render: s.render }))));
+    assert(S && !M.bigEnough(S) && S.share < 0.1, 'the same render held still is no big moment: ' + JSON.stringify(still.map((s) => ({ sel: s.sel, share: s.share, render: s.render }))));
+    ok(`motion-big: the transparent lamp renders count by their own pixels (${Math.round(L.render.own * 100)}% of them change: share ${L.share} of a stage of ${L.area}); held still, ${S.share}`);
+
+    // (b) the subject check reads German and French titles (r24 Kalkhof's hero)
+    const sdir = path.join(work, 'subject'); fs.mkdirSync(path.join(sdir, 'assets', 'img'), { recursive: true });
+    const cred = (id, title) => ({ id, file: `photo-${id}.webp`, files: [`photo-${id}.webp`], alt: title.replace(/_/g, ' '), page: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(title)}.jpg`, source: 'Wikimedia Commons' });
+    const subjPage = (id) => `<!doctype html><html lang="en"><head><title>Kalkhof: farm rooms in the Swabian Jura</title></head><body><main><section class="hero"><img src="assets/img/photo-${id}.webp" alt="The farmhouse"><h1>Wake up where breakfast grows</h1></section></main></body></html>`;
+    fs.writeFileSync(path.join(sdir, 'assets', 'img', 'credits.json'), JSON.stringify({ photos: [cred('f91058092', 'Bauernhaus_Riedern_3'), cred('f1', 'Fahrrad_am_Bahnhof_Ulm'), cred('f2', 'A_red_bicycle_by_the_station')] }));
+    const notes = 'What it is: A farm guesthouse with eight rooms in the Swabian Jura, an hour south of Stuttgart.\nProducts: the farmhouse and its rooms with their beds, breakfast at the table (eggs, bread), the sauna in the old barn, the orchard.';
+    const sev = (id) => subj.photoSubjectChecks(subjPage(id), sdir, { category: 'farm guesthouse stays', notes }).filter((f) => f.check === 'photo-off-subject').map((f) => f.sev);
+    assert.deepEqual(sev('f91058092'), [], 'Bauernhaus (a farmhouse) is the farm guesthouse\'s subject');
+    assert.deepEqual(sev('f1'), ['WARN'], 'a German title it cannot match WARNs in the hero, never FAILs');
+    assert.deepEqual(sev('f2'), ['FAIL'], 'an English title of another subject in the hero still FAILs');
+    ok(`photo-off-subject: "${subj.translated('Bauernhaus Riedern 3')}" read from "Bauernhaus Riedern 3" (no finding), a German title of another subject WARNs, an English one FAILs`);
+
+    // (c) and (d) through consistency.mjs at 1440: a dark page with a console's "$" prompt, a price stub "$", the nav's
+    // primary and a dark scene's primary: the prompt is no placeholder, the stub is; one primary look in the nav and the
+    // scene (the orange kept, a deep accent lifted in both)
+    const cdir = path.join(work, 'cons'); fs.mkdirSync(cdir, { recursive: true });
+    fs.symlinkSync(assets, path.join(cdir, 'assets'), process.platform === 'win32' ? 'junction' : 'dir');
+    const darkPage = (accent) => `<!doctype html><html lang="en" data-type="software" data-tone="dark" data-buttons="solid"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tracewell: request tracing for small teams</title>
+<link rel="stylesheet" href="assets/system.css"><style>:root{--p-bg:#18191b;--p-surface:#303133;--p-ink:#eff0f1;--p-muted:#c1c1c1;--p-accent:${accent};--p-accent-ink:#000;--p-action:${accent};--p-action-ink:#000;--p-inv-bg:#eff0f1;--p-inv-surface:#dedfe0;--p-inv-ink:#18191b;--p-inv-muted:#3f3f3f;--p-inv-accent:#18191b;--p-inv-accent-ink:#fff;--p-inv-action:#18191b;--p-inv-action-ink:#fff;--font-display:system-ui;--font-text:system-ui;--font-mono:ui-monospace,Consolas,monospace}
+body{background:var(--p-bg);color:var(--p-ink)} main>section{min-height:70vh;padding:120px 0} .con{display:flex;gap:16px;align-items:center;padding:20px;background:var(--p-surface)} .con__sig{font:500 20px/1 var(--font-mono)} .con code{font:500 22px/1.2 var(--font-mono)}</style></head><body>
+<header class="nav"><div class="wrap nav__bar"><a class="nav__logo" href="#top">Tracewell</a><nav class="nav__links" aria-label="Main"><div class="nav__item"><a class="nav__link" href="#install">Install</a></div></nav><div class="nav__actions"><a class="btn btn--primary" href="#install">Install Tracewell</a></div></div></header>
+<main id="top"><section class="hero" data-scene="quiet" data-tone="dark"><div class="wrap"><h1>Find the span that made it slow</h1><p>Open-source request tracing for teams of two to twenty.</p><a class="btn btn--primary" href="#install">Install Tracewell</a></div></section>
+<section id="install" data-scene="quiet" data-tone="dark"><div class="wrap"><h2>One line installs it</h2><div class="tw-console con"><span class="con__sig" aria-hidden="true">$</span><code>npx tracewell init</code></div><p class="price-stub">$</p></div></section></main></body></html>`;
+    const cons = async (name, html) => {
+      fs.writeFileSync(path.join(cdir, name + '.html'), html);
+      const r = await runCheck([path.join(skill, 'scripts', 'consistency.mjs'), path.join(cdir, name + '.html'), '--quick', '--type', 'software', '--widths', '1440', '--json', '--no-sweep', '--no-narrow', '--profile', path.join(cdir, 'profile-' + name), '--out', path.join(cdir, 'out-' + name), '--no-address', '--no-motion-hooks', '--no-area', '--no-story', '--no-choices', '--no-rules', '--no-study', '--no-phone2'], cdir, 480000);
+      if (r.timedOut || ![0, 1].includes(r.status)) throw new Error(name + ': ' + String(r.error || r.stderr).slice(0, 600));
+      const rep = JSON.parse(r.stdout.slice(r.stdout.indexOf('{')));
+      return rep.widths.flatMap((w) => w.findings);
+    };
+    const t = await open('btn.html', darkPage('#1b34b0').replace(/assets\//g, 'assets/'));
+    let fills;
+    try { fills = await t.ev(`[...document.querySelectorAll('.btn--primary')].map((b) => getComputedStyle(b).backgroundColor)`); } finally { await t.close(); }
+    assert(fills.length === 2 && new Set(fills).size === 1 && fills[0].startsWith('oklab(0.87'), 'a deep accent on a dark page is lifted in the nav and the scenes alike: ' + JSON.stringify(fills));
+    const F1 = await cons('orange', darkPage('#ff6742'));
+    const ph = F1.filter((f) => f.check === 'placeholder');
+    assert(ph.length >= 1 && ph.every((f) => !/con__sig|tw-console/.test(f.sel || '')) && ph.some((f) => /price-stub/.test(f.sel || '')), 'the console\'s "$" is no placeholder, the price stub is: ' + JSON.stringify(ph.map((f) => [f.sel, f.msg])));
+    const bs1 = F1.filter((f) => ['button-styles', 'same-action'].includes(f.check) && f.sev === 'FAIL');
+    assert.deepEqual(bs1.map((f) => f.msg), [], 'the orange primary keeps one look in the nav and the dark scenes');
+    const F2 = await cons('deep', darkPage('#1b34b0').replace('<p class="price-stub">$</p>', ''));
+    const bs2 = F2.filter((f) => ['button-styles', 'same-action'].includes(f.check) && f.sev === 'FAIL');
+    assert.deepEqual(bs2.map((f) => f.msg), [], 'a deep accent lifted in the nav and the dark scenes alike keeps one look');
+    ok(`placeholder: the console's "$" passes, a "$" alone in a price FAILs; button-styles: the orange kept and a deep accent lifted (${fills[0]}) in the nav and the dark scenes alike, no FAIL`);
   }
 } catch (e) { failed = e; }
 finally {

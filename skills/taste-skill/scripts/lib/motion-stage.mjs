@@ -106,7 +106,23 @@ export function stageLib() {
     return { vw, vh, height: document.documentElement.scrollHeight, stages: out.map(({ r, y0, y1 }) => ({ sel: path(r.e), y0, y1, screens: Math.round(((y1 - y0) / vh) * 100) / 100, track: !!r.e.closest('[data-ar-track]'),
       rect: { x: Math.round(r.rect.x), y: Math.round(r.rect.y), w: Math.round(r.rect.w), h: Math.round(r.rect.h) }, area: Math.round(((r.rect.w * r.rect.h) / (vw * vh)) * 100) / 100 })) };
   }
-  window.__stage = { find, jump };
+  // the cut-outs a stage shows (clean-8b item 4; r24 Nordlicht: the lamp's renders on a transparent ground changed only
+  // the lamp's own pixels, 3% of the screen, and motion-big FAILed until the builder put a lit room behind it): each
+  // picture inside the stage whose file leaves 15% of its pixels transparent, its box on the screen
+  function renders(r) {
+    const out = [];
+    for (const im of document.querySelectorAll('img')) {
+      const q = im.getBoundingClientRect();
+      if (q.width < 60 || q.height < 60 || q.right <= r.x || q.left >= r.x + r.w || q.bottom <= r.y || q.top >= r.y + r.h || !im.naturalWidth) continue;
+      let clear = 0;
+      try { const c = document.createElement('canvas'); c.width = c.height = 24; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, 24, 24); const d = x.getImageData(0, 0, 24, 24).data; for (let i = 3; i < d.length; i += 4) if (d[i] < 250) clear++; } catch { continue; }
+      if (clear / 576 < 0.15) continue;
+      const box = { x: Math.max(r.x, q.left), y: Math.max(r.y, q.top), w: Math.min(r.x + r.w, q.right) - Math.max(r.x, q.left), h: Math.min(r.y + r.h, q.bottom) - Math.max(r.y, q.top) };
+      if (!out.some((b) => Math.abs(b.x - box.x) < 2 && Math.abs(b.y - box.y) < 2 && Math.abs(b.w - box.w) < 2 && Math.abs(b.h - box.h) < 2)) out.push(box);
+    }
+    return out;
+  }
+  window.__stage = { find, jump, renders };
   return 1;
 }
 
@@ -151,6 +167,38 @@ export function changedCells(A, B) {
     if (d >= (x1 - x0) * (y1 - y0) * 0.06) out.add(r * COLS + c);
   }
   return out;
+}
+
+// a cut-out's own pixels (clean-8b item 4): inside each render box, the pixels that are not the stage's ground in either
+// frame; when RENDER_OWN of them changed between the two frames, every cell whose middle lies in its box counts as
+// changed (the render is the stage's picture: a lamp lit and dimmed changes the picture, though most of its box is the
+// ground behind it). The ground: the colour at the box's corners in the first frame
+export const RENDER_OWN = 0.2;
+export function renderCells(A, B, boxes, scale, vw, vh) {
+  const out = new Set(), info = [];
+  if (!A || !B || A.w !== B.w || A.h !== B.h || !boxes || !boxes.length) return { cells: out, info };
+  const px = (I, x, y) => { const i = (y * I.w + x) * I.ch; return [I.data[i], I.data[i + 1], I.data[i + 2]]; };
+  const far = (p, q) => Math.abs(p[0] - q[0]) > 28 || Math.abs(p[1] - q[1]) > 28 || Math.abs(p[2] - q[2]) > 28;
+  for (const b of boxes) {
+    const x0 = Math.max(0, Math.floor(b.x * scale)), y0 = Math.max(0, Math.floor(b.y * scale)), x1 = Math.min(A.w, Math.ceil((b.x + b.w) * scale)), y1 = Math.min(A.h, Math.ceil((b.y + b.h) * scale));
+    if (x1 - x0 < 4 || y1 - y0 < 4) continue;
+    const corners = [px(A, x0, y0), px(A, x1 - 1, y0), px(A, x0, y1 - 1), px(A, x1 - 1, y1 - 1)];
+    const ground = [0, 1, 2].map((k) => corners.map((c) => c[k]).sort((m, n) => m - n)[1]);
+    let own = 0, changed = 0;
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+      const p = px(A, x, y), q = px(B, x, y);
+      if (!far(p, ground) && !far(q, ground)) continue;
+      own++; if (far(p, q)) changed++;
+    }
+    const share = own >= 12 ? changed / own : 0;
+    info.push({ own, changed, share: Math.round(share * 100) / 100 });
+    if (share < RENDER_OWN) continue;
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      const cx = ((c + 0.5) / COLS) * vw, cy = ((r + 0.5) / ROWS) * vh;
+      if (cx >= b.x && cx <= b.x + b.w && cy >= b.y && cy <= b.y + b.h) out.add(r * COLS + c);
+    }
+  }
+  return { cells: out, info };
 }
 
 const call = async (tab, method, params) => { const r = await tab.send(method, params, 45000); return r && r.result ? r.result : r; };
@@ -201,7 +249,16 @@ export async function filmStage(tab, st, { vw, vh, frames = FRAMES, wait = 420, 
   const changed = new Set();
   for (let i = 1; i < small.length; i++) for (const c of changedCells(small[i - 1], small[i])) if (inside.has(c) && !loop.has(c)) changed.add(c);
   for (const c of changedCells(small[0], small[small.length - 1])) if (inside.has(c) && !loop.has(c)) changed.add(c);
-  return { ys, frames: big, cells: COLS * ROWS, changed: changed.size, share: Math.round((changed.size / (COLS * ROWS)) * 100) / 100 };
+  // a cut-out render held on the stage counts by its own pixels (clean-8b item 4)
+  let render = null;
+  const boxes = await tab.eval(`window.__stage.renders(${JSON.stringify(st.rect)})`, 20000).catch(() => null);
+  if (Array.isArray(boxes) && boxes.length) {
+    const pairs = [...small.slice(1).map((f, i) => [small[i], f]), [small[0], small[small.length - 1]]];
+    let best = 0;
+    for (const [a, b] of pairs) { const R = renderCells(a, b, boxes, scale, vw, vh); for (const c of R.cells) if (inside.has(c) && !loop.has(c)) changed.add(c); for (const x of R.info) best = Math.max(best, x.share); }
+    render = { boxes: boxes.length, own: best };
+  }
+  return { ys, frames: big, cells: COLS * ROWS, changed: changed.size, share: Math.round((changed.size / (COLS * ROWS)) * 100) / 100, ...(render ? { render } : {}) };
 }
 
 // the beats of a held stage (clean-4 item 1): an experience (a dealt architecture's track, the big piece) holds 2 to 4
@@ -220,15 +277,20 @@ export async function holdBeats(tab, st, { vw, vh, step = 0.25, wait = 300, scal
   }
   let ref = null, refY = st.y0, loop = new Set(), longest = 0;
   const beats = [];
+  // (a cut-out render counts by its own pixels here too: clean-8b item 4)
+  let boxes = null;
   for (const [i, y] of ys.entries()) {
     const at = await tab.eval(`window.__stage.jump(${y}, ${wait})`, 20000);
     const png = await frame(tab, at, vw, vh, scale), img = png ? decodePng(png) : null;
     if (i === 0) {
+      boxes = await tab.eval(`window.__stage.renders(${JSON.stringify(st.rect)})`, 20000).catch(() => null);
       ref = img; await tab.eval(`window.__stage.jump(${y}, 260)`, 20000); const again = await frame(tab, at, vw, vh, scale); loop = changedCells(img, again ? decodePng(again) : null);
       if (loop.size) { const s = await settled(tab, y, at, vw, vh, scale); if (s) { ref = s.img; loop = s.loop; } }
       continue;
     }
-    const share = [...changedCells(ref, img)].filter((c) => inside.has(c) && !loop.has(c)).length / (COLS * ROWS);
+    const cells = new Set([...changedCells(ref, img)].filter((c) => inside.has(c) && !loop.has(c)));
+    if (boxes && boxes.length) for (const c of renderCells(ref, img, boxes, scale, vw, vh).cells) if (inside.has(c) && !loop.has(c)) cells.add(c);
+    const share = cells.size / (COLS * ROWS);
     if (share >= need) { longest = Math.max(longest, (y - refY) / vh); beats.push(Math.round(((y - st.y0) / vh) * 100) / 100); ref = img; refY = y; }
   }
   longest = Math.max(longest, (st.y1 - refY) / vh);
@@ -260,7 +322,7 @@ export async function bigMoments(tab, opts = {}) {
   for (const st of found.stages.slice(0, opts.max || 5)) {
     if (done) { out.push({ ...st, share: 0, frames: [], notFilmed: true }); continue; }
     const film = await filmStage(tab, st, { vw: found.vw, vh: found.vh, full: opts.full || 0 });
-    out.push({ ...st, share: film.share, frames: film.frames });
+    out.push({ ...st, share: film.share, frames: film.frames, ...(film.render ? { render: film.render } : {}) });
     if (opts.enough && film.share >= opts.enough) done = true;
   }
   return { vw: found.vw, vh: found.vh, stages: out };

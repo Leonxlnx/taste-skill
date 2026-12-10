@@ -8143,9 +8143,13 @@ function lib(itemContext) {
   // its cell; lorem; a {name} in single braces; a number of zeros (000-000)
   const PH_MONEY = /(?:[€$£¥₹]|\b(?:CHF|EUR|USD|GBP|SEK|NOK|DKK|Fr\.))\s*[–—-]+(?!\s*\d)|^\s*(?:[€$£¥₹]|CHF|EUR|USD|GBP)\s*$/u;
   const PH_MORE = /\blorem\b|\{[a-z][a-z_ ]{1,30}\}|(?<![\d-])0{3}[-.\s]0{3,4}(?![\d-])/i;
-  function placeholderIn(t) {
+  // a console's prompt is no price (clean-8b item 4; r24 Tracewell: the "$" before its install command, a flex item of
+  // its own, FAILed as a currency sign alone): a line set in the mono face, inside a console, terminal or shell part, or
+  // a sign beside a <code>, is read without the money pattern
+  const codeLike = (b) => !!b && (/\b(mono|courier|consolas|menlo|monaco)/i.test(CS(b).fontFamily || '') || !!b.closest('[class*="console"], [class*="terminal"], [class*="shell"], [class*="prompt"], [class*="cli-"]') || !!(b.nextElementSibling && b.nextElementSibling.matches('code, kbd, samp')) || !!b.querySelector(':scope > code, :scope > kbd, :scope > samp'));
+  function placeholderIn(t, code = false) {
     for (const m of t.matchAll(/\[([^\]\n]{2,48})\]/g)) { const x = m[1].trim(); if (/\p{L}/u.test(x) && PH_WORD.test(x)) return m[0]; }
-    { const a = t.match(PH_MONEY) || t.match(PH_MORE); if (a) return a[0].trim(); }
+    { const a = (code ? null : t.match(PH_MONEY)) || t.match(PH_MORE); if (a) return a[0].trim(); }
     const prose = /\b(preview|draft|demo|sample form|not sent)\b/i.test(t) ? t.replace(/\bplaceholder\b/gi,'') : t;
     const a = prose.match(PH_TEXT) || t.match(PH_CAPS); return a ? a[0] : null;
   }
@@ -8210,7 +8214,7 @@ function lib(itemContext) {
       // (a price the client must supply, marked <span data-price="to-fill">€ –</span> as copy.md asks, is price-to-fill's:
       // its words are read without it; the orchestrator's change to fix-39 item 5)
       const tp = b.closest('[data-price="to-fill"]') ? '' : b.querySelector('[data-price="to-fill"]') ? (() => { const c = b.cloneNode(true); c.querySelectorAll('[data-price="to-fill"]').forEach((x) => x.remove()); return String(c.textContent || '').replace(/\s+/g, ' ').trim(); })() : t;
-      const ph = tp && placeholderIn(tp); if (ph) out.placeholders.push(Object.assign(it(), { what: ph }));
+      const ph = tp && placeholderIn(tp, codeLike(b)); if (ph) out.placeholders.push(Object.assign(it(), { what: ph }));
       if (SAMPLE.test(t) && !workingExampleLabel(b, t, labelledObjects)) out.samples.push(it());
       // (a licence credit that names its source "... Free Stock Photos" is a credit, not a note about the page)
       const nw = NOTE.test(t) && t.length <= 400 ? (t.match(NOTE) || [''])[0] : null;

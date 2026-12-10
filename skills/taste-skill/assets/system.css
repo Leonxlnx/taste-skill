@@ -1819,22 +1819,27 @@ html[data-action="ink"] :is(a, button, input, select, textarea, [role="button"])
    the words are light on a dark photograph or ground, the primary keeps its hue and rises to OKLab lightness .87 at
    least, and its label is a near-black of that hue: the label reads 9:1 or more on the fill, and the fill 3:1 or more
    on any ground where white words reach 4.5:1. The ink action is that light ink already; a deep accent takes its
-   light tint there. A ground of its own inside (inverse, brand, gradient, light tone) keeps its own pair. */
+   light tint there. A ground of its own inside (inverse, brand, gradient, light tone) keeps its own pair.
+   One rule for the nav and the sections (clean-8b item 4; r24 Tracewell: the orange #ff6742, OKLab L .70, rose to a salmon
+   #ff9f79 in the dark scenes and kept its own colour in the nav: two primaries on one screen, button-styles FAILed): an
+   action light enough to read on the dark ground (L .66 or more: its fill 3:1 there, the near-black label 4.5:1 on it)
+   keeps its own colour everywhere; a darker one (the ink, a deep accent) rises to .87 in the dark scenes and in the nav
+   over a dark page alike. */
 @supports (color: oklch(from red l c h)) {
-  :root :is(.hero--place[data-form="foot"] .hero__text, section[data-scene][data-tone="dark"], html[data-ground-tone="dark"] section[data-scene]:not([data-tone], .ground-inverse, .ground-brand)) .btn.btn--primary:not(:is(.ground-inverse, .ground-brand, .ts-gradient, [data-tone="light"]) .btn) {
-    background: oklab(from var(--action) max(l, .87) a b); color: oklab(from var(--action) .2 clamp(-.03, a, .03) clamp(-.03, b, .03)); border-color: transparent;
+  :root :is(.hero--place[data-form="foot"] .hero__text, section[data-scene][data-tone="dark"], html[data-ground-tone="dark"] section[data-scene]:not([data-tone], .ground-inverse, .ground-brand), html:is([data-tone="dark"], [data-ground-tone="dark"]) .nav:not(.ground-inverse, .ground-brand, [data-tone="light"])) .btn.btn--primary:not(:is(.ground-inverse, .ground-brand, .ts-gradient, [data-tone="light"]) .btn) {
+    background: oklab(from var(--action) calc(max(l, .87) - (max(l, .87) - l) * sign(max(0, l - .66))) a b); color: oklab(from var(--action) .2 clamp(-.03, a, .03) clamp(-.03, b, .03)); border-color: transparent;
   }
-  :root :is(.hero--place[data-form="foot"] .hero__text, section[data-scene][data-tone="dark"], html[data-ground-tone="dark"] section[data-scene]:not([data-tone], .ground-inverse, .ground-brand)) .btn.btn--primary:not(:is(.ground-inverse, .ground-brand, .ts-gradient, [data-tone="light"]) .btn):hover {
-    background: oklab(from var(--action) min(.97, max(l, .87) + .05) a b);
+  :root :is(.hero--place[data-form="foot"] .hero__text, section[data-scene][data-tone="dark"], html[data-ground-tone="dark"] section[data-scene]:not([data-tone], .ground-inverse, .ground-brand), html:is([data-tone="dark"], [data-ground-tone="dark"]) .nav:not(.ground-inverse, .ground-brand, [data-tone="light"])) .btn.btn--primary:not(:is(.ground-inverse, .ground-brand, .ts-gradient, [data-tone="light"]) .btn):hover {
+    background: oklab(from var(--action) min(.97, calc(max(l, .87) - (max(l, .87) - l) * sign(max(0, l - .66))) + .05) a b);
   }
   @media (min-width: 640px) {
     :root .hero--place[data-form="bleed"]:not([data-box="panel"], [data-tone="light"]) .hero__text .btn.btn--primary {
-      background: oklab(from var(--action) max(l, .87) a b); color: oklab(from var(--action) .2 clamp(-.03, a, .03) clamp(-.03, b, .03)); border-color: transparent;
+      background: oklab(from var(--action) calc(max(l, .87) - (max(l, .87) - l) * sign(max(0, l - .66))) a b); color: oklab(from var(--action) .2 clamp(-.03, a, .03) clamp(-.03, b, .03)); border-color: transparent;
     }
   }
   @media (min-width: 1024px) {
     :root:not([data-type="place"]) .hero--photo[data-box="none"][data-tone="dark"] .btn.btn--primary {
-      background: oklab(from var(--action) max(l, .87) a b); color: oklab(from var(--action) .2 clamp(-.03, a, .03) clamp(-.03, b, .03)); border-color: transparent;
+      background: oklab(from var(--action) calc(max(l, .87) - (max(l, .87) - l) * sign(max(0, l - .66))) a b); color: oklab(from var(--action) .2 clamp(-.03, a, .03) clamp(-.03, b, .03)); border-color: transparent;
     }
   }
 }
