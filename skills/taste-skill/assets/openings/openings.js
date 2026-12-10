@@ -8,7 +8,7 @@
 
      <section class="hero hero--..." data-opening="shrink-into-intro | camera-push | reel-from-words | sheet-rises |
                                                    object-assembles" [data-op-length="1.5"]>
-       the dealt hero: its picture (img.hero__bg, or the element marked data-op-picture), its words
+       the dealt hero: its picture (img.hero__bg, picture.hero__bg, or the element marked data-op-picture), its words
      </section>
      <section data-op-next> ... <div class="op-stage"> ... </div> </section>   the section after it, the opening's other half
 
@@ -44,7 +44,12 @@
   const LEN = { 'shrink-into-intro': 1.5, 'camera-push': 1.5, 'reel-from-words': 1.5, 'sheet-rises': 1, 'object-assembles': 0.7 };
   const holds = kind !== 'object-assembles';
   const stage = next && next.querySelector('.op-stage');
-  const picture = hero.querySelector('[data-op-picture]') || hero.querySelector(':scope > .hero__bg, :scope > picture.hero__bg > img');
+  // the hero's picture: the element marked data-op-picture, else its .hero__bg. A <picture> (the hero as photos.mjs fetch
+  // prints it, with its phone crop) moves by its img, laid out in the picture's box; its data-op-* stand on either
+  const marked = hero.querySelector('[data-op-picture]') || hero.querySelector(':scope > .hero__bg');
+  const picture = marked && marked.tagName === 'PICTURE' ? marked.querySelector(':scope > img') || marked : marked;
+  const holder = picture && picture.parentElement.tagName === 'PICTURE' ? picture.parentElement : null;
+  const opAttr = (k) => (picture && picture.getAttribute(k)) || (holder && holder.getAttribute(k)) || null;
   const media = (el) => el && (el.matches('img, video') ? el : el.querySelector('img, video'));
   const crosses = [...hero.querySelectorAll('[data-op-cross]')];
   const land = next && next.querySelector('[data-op-land]');
@@ -103,6 +108,13 @@
     Object.assign(el.style, { inset: 'auto', left: (P.x - dx).toFixed(2) + 'px', top: (P.y - dy).toFixed(2) + 'px', width: w.toFixed(2) + 'px', height: h.toFixed(2) + 'px', maxWidth: 'none', maxHeight: 'none' });
     return P;
   }
+  // where a moving picture's containing block stands in the hero: the hero itself, or the <picture> whose img it is
+  const inHero = (el) => {
+    const c = el.offsetParent;
+    if (!c || c === hero || !hero.contains(c)) return [0, 0];
+    const a = c.getBoundingClientRect(), h = hero.getBoundingClientRect();
+    return [a.left - h.left, a.top - h.top];
+  };
 
   /* ---- the stack and the opening ---- */
   function mode() {
@@ -155,7 +167,7 @@
       m.land = { x: l.left - s.left, y: l.top - s.top, w: l.width, h: l.height, o: pos(media(land) || land) };
       // the pictures that shrink, laid out whole over the hero
       for (const el of [picture, ...crosses]) unplace(el);
-      m.boxes = new Map([picture, ...crosses].filter(Boolean).map((el) => [el, fit(el, { x: 0, y: 0, w: m.vw, h: m.h })]));
+      m.boxes = new Map([picture, ...crosses].filter(Boolean).map((el) => [el, fit(el, { x: 0, y: 0, w: m.vw, h: m.h }, ...inHero(el))]));
     }
     if (reel) {
       const s = hero.getBoundingClientRect(), f = reel.getBoundingClientRect();
@@ -170,7 +182,7 @@
     const keep = [picture, reel, ...crosses, ...words].filter(Boolean);
     (function walk(el) {
       for (const c of el.children) {
-        if (keep.includes(c) || ['SCRIPT', 'TEMPLATE', 'STYLE'].includes(c.tagName)) continue;
+        if (keep.includes(c) || ['SCRIPT', 'TEMPLATE', 'STYLE', 'SOURCE'].includes(c.tagName)) continue;
         if (keep.some((k) => c.contains(k))) walk(c); else c.classList.add('op-leaves');
       }
     })(hero);
@@ -219,13 +231,13 @@
       crosses.forEach((el, i) => el.classList.toggle('is-on', i < n));
     } else if (kind === 'camera-push' && picture) {
       // the camera goes in about the subject; a photograph never past 1.3 screen pixels a file pixel (photo-upscale)
-      let zoom = parseFloat(picture.getAttribute('data-op-zoom')) || 1.8;
+      let zoom = parseFloat(opAttr('data-op-zoom')) || 1.8;
       const img = media(picture);
       if (img && img.tagName === 'IMG' && img.naturalWidth) {
         const [fw, fh] = filePx(img), fill = Math.max(img.offsetWidth / fw, img.offsetHeight / fh);
         zoom = Math.max(1, Math.min(zoom, 1.3 / fill));
       }
-      const f = (picture.getAttribute('data-op-focus') || '50 50').trim().split(/\s+/).map(parseFloat);
+      const f = (opAttr('data-op-focus') || '50 50').trim().split(/\s+/).map(parseFloat);
       const fx = isNaN(f[0]) ? 50 : f[0], fy = isNaN(f[1]) ? 50 : f[1];
       const z = 1 + (zoom - 1) * smooth(span(p, 0, 0.8));
       picture.style.transformOrigin = `${fx}% ${fy}%`;
@@ -233,7 +245,7 @@
       // the next chapter opens where the subject opens (data-op-window "x y w h" in percent of the hero: the door, the
       // laptop's screen): it shows in that opening from 0.45, carried by the camera, and from 0.55 the opening itself
       // grows about its own middle, its own shape, until it covers the stage at 0.95: the step through the door
-      const win = (picture.getAttribute('data-op-window') || '').trim().split(/\s+/).map(parseFloat);
+      const win = (opAttr('data-op-window') || '').trim().split(/\s+/).map(parseFloat);
       if (stage && win.length === 4 && win.every((v) => !isNaN(v))) {
         const W0 = { x: win[0] * m.vw / 100, y: win[1] * m.h / 100, w: win[2] * m.vw / 100, h: win[3] * m.h / 100 };
         const Fx = fx * m.vw / 100, Fy = fy * m.h / 100;

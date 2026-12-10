@@ -71,7 +71,9 @@
   card row or a thumbnail strip passes perf.mjs's oversized check without re-encoding. A --hero also gets a
   780x975 (4:5) crop for the phone (a <picture>, needs ffmpeg) and sizes="100vw"; without ffmpeg its phone sizes term
   covers a 4:5 box instead. Either way it carries data-phone-fill, so a place hero's photograph may grow on a phone into
-  what its words leave (assets/layout/layout.css). The hero's 2x at 1440 (2880 wide) is not
+  what its words leave (assets/layout/layout.css). With the plan beside --out (.taste-skill/plan.json) the hero carries
+  class="hero__bg" where the dealt hero's photograph fills it, and data-op-picture where the plan deals an opening that
+  moves it (openings.js moves a <picture> by its img). The hero's 2x at 1440 (2880 wide) is not
   in the library. Node 22+, no packages (ffmpeg only for the crops and WebP).
   credits prints TWO things: the ONE footer line ("Photographs via Unsplash and Wikimedia Commons", a link to credits.html) and the
   credits list block (photographers, licences (the Public Domain Mark's own page for a public-domain file) and source pages),
@@ -93,6 +95,7 @@ import { ffmpeg, hasFfmpeg } from './lib/proc.mjs';
 import { lightOf, outOfBand, parseBand, bandWords, bandArg } from './lib/photo-band.mjs';
 import { writeFile, writeJson, copyFile, moveFile, ensureDir, makeTempDir } from './lib/files.mjs';
 import { recentPath } from '../assets/layout/recent.mjs';
+import { BLEED_HEROES } from './openings.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 // a path printed in a command: absolute, forward slashes, quoted when it holds a space (the same in Git Bash, PowerShell and cmd)
@@ -1089,6 +1092,23 @@ function sizesFor(p, hero) {
   if (p.orientation === 'landscape' && !p.wide) return `auto, (max-width: 639px) ${Math.round(r * 125)}vw, (max-width: 1023px) 100vw, 50vw`;
   return 'auto, (max-width: 1023px) 100vw, 50vw';
 }
+// the hero's marks from the plan beside --out (plan.json hero, heroForm, opening): class="hero__bg" where the dealt hero's
+// photograph fills it, and where an opening is dealt that moves or holds the hero's picture (assets/openings) its marks:
+// data-op-picture (openings.js moves a <picture> by its img; clean-8c item 1, r24 Kalkhof and Osteria) and, for the
+// camera push, data-op-focus at the photograph's focus
+function heroMarks(out, p) {
+  let plan = null;
+  try { plan = JSON.parse(fs.readFileSync(path.join(out, '.taste-skill', 'plan.json'), 'utf8')); } catch { return { attrs: '', note: '' }; }
+  const bleed = BLEED_HEROES.includes(plan.hero) || (plan.hero === 'place' && plan.heroForm === 'bleed');
+  const op = plan.opening && plan.opening.id;
+  const moves = ['shrink-into-intro', 'camera-push', 'sheet-rises'].includes(op);
+  const focus = op === 'camera-push' && p && p.focus ? String(p.focus).split(/\s+/).map((v) => parseFloat(v)).filter((v) => !isNaN(v)) : [];
+  const attrs = (bleed ? ' class="hero__bg"' : '') + (moves ? ' data-op-picture' : '') + (focus.length === 2 ? ' data-op-focus="' + focus.join(' ') + '"' : '');
+  const next = op && plan.opening.row ? ' and data-op-next on ' + plan.opening.row : '';
+  const note = !op ? '' : moves ? `  <!-- the opening ${op} (the plan's opening line): data-opening="${op}" on the hero's section${next}; this picture is the one it ${op === 'sheet-rises' ? 'holds' : 'moves'}${op === 'shrink-into-intro' ? '; the photographs on the way: img[data-op-cross] beside it, alt=""' : ''} -->`
+    : `  <!-- the opening ${op} (the plan's opening line): ${op === 'reel-from-words' ? "this picture goes in the headline's [data-op-reel]" : "it builds on the product's cut-out, not this picture"} -->`;
+  return { attrs, note, bleed };
+}
 const LIB_DIR = path.join(HERE, '..', 'assets', 'photos');
 // a file fetch copies or writes: a plain name (letters, digits, dot, dash, underscore) that resolves inside its folder, never a path
 const SAFE_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,159}$/;
@@ -1205,10 +1225,13 @@ async function fetchCmd() {
     const srcset = files.map((f) => rel + '/' + f.file + ' ' + f.w + 'w').join(', ');
     const style = [p.focus ? 'object-position: ' + p.focus : '', lqip && p.lqip ? 'background: center / cover url(' + p.lqip + ')' : ''].filter(Boolean).join('; ');
     tags.push('<img src="' + rel + '/' + srcName + '" srcset="' + srcset + '" sizes="' + sizesFor(p, isHero && (crop ? 'crop' : 'whole')) + '" width="' + srcW + '" height="' + h + '" alt="' + escH(p.alt) + '"' + (isHero ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"' + (isHero && !crop ? ' data-phone-fill' : '') + ' data-source="' + (p.standIn ? 'stand-in' : 'library-057') + '" data-subject="' + escH(p.subject) + '"' + (style ? ' style="' + style + '"' : '') + '>' + (p.wide ? '  <!-- wide: style="--ratio: 66.7%" on its frame -->' : ''));
-    if (crop) { const i = tags.length - 1; tags[i] = '<picture data-phone-fill><source media="' + HERO_CROP.media + '" srcset="' + rel + '/' + crop.file + ' ' + HERO_CROP.w + 'w" sizes="100vw">' + tags[i] + '</picture>'; }
-    // where the hero's tag goes: a full-bleed photograph (hero--place, hero--photo) is the section's one layer
-    if (isHero) tags[tags.length - 1] += crop ? '  <!-- full-bleed (hero--place, hero--photo): <picture class="hero__bg">, a direct child of the section beside its .wrap; in a frame (.hero__media): as printed -->'
-      : '  <!-- full-bleed (hero--place, hero--photo): <img class="hero__bg">, a direct child of the section beside its .wrap; in a frame (.hero__media): as printed -->';
+    const marks = isHero ? heroMarks(out, p) : { attrs: '', note: '' };
+    if (crop) { const i = tags.length - 1; tags[i] = '<picture' + marks.attrs + ' data-phone-fill><source media="' + HERO_CROP.media + '" srcset="' + rel + '/' + crop.file + ' ' + HERO_CROP.w + 'w" sizes="100vw">' + tags[i] + '</picture>'; }
+    else if (marks.attrs) tags[tags.length - 1] = tags[tags.length - 1].replace(/^<img /, '<img' + marks.attrs + ' ');
+    // where the hero's tag goes: a full-bleed photograph (hero--place, hero--photo, the bleed heroes) is the section's one layer
+    if (isHero && marks.bleed) tags[tags.length - 1] += "  <!-- the dealt hero's photograph layer: a direct child of the section beside its .wrap -->" + marks.note;
+    else if (isHero) tags[tags.length - 1] += (crop ? '  <!-- full-bleed (hero--place, hero--photo): <picture class="hero__bg">, a direct child of the section beside its .wrap; in a frame (.hero__media): as printed -->'
+      : '  <!-- full-bleed (hero--place, hero--photo): <img class="hero__bg">, a direct child of the section beside its .wrap; in a frame (.hero__media): as printed -->') + marks.note;
     console.log('saved ' + files.map((f) => f.file + ' (' + f.kb + ' KB)').join(', ') + '  ' + p.orientation + ' ' + p.ratio + '  ' + p.alt);
     if (dropped.length) console.log('  left out (over the ' + capKb + ' KB ' + (isHero ? 'hero' : 'image') + ' cap): ' + dropped.map((f) => f.w + 'w ' + f.kb + ' KB').join(', '));
     const over = files.filter((f) => f.kb > capKb);
