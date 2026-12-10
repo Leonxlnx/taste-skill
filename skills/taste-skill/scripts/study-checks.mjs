@@ -750,7 +750,9 @@ export async function stageBeatsWalk() {
 }
 
 const BEAT_MIN_PX = 22;   // a beat's largest line at 1440: the kit sets it at --ar-beat (24px and up, about 32 at 1440)
-// the findings of stageBeatsWalk: two beats at once (FAIL), a beat whose largest line is under 22px (WARN)
+const BOX_JUMP = 0.1;     // a held picture's width between two resting steps: a camera scales 1.0 to 1.08 at most
+// the findings of stageBeatsWalk: two beats at once (FAIL), a beat whose largest line is under 22px (WARN), a held
+// picture whose box jumps (FAIL), a held picture at the screen's side edge at every resting step of its hold (WARN)
 export function stageBeatFindings(X) {
   const F = [], fix = (k) => studyMod.fixes[k];
   for (const t of (X && X.tracks) || []) {
@@ -762,6 +764,16 @@ export function stageBeatFindings(X) {
     const small = t.sizes.map((s, i) => ({ ...s, i })).filter((s) => s.px > 0 && s.px < BEAT_MIN_PX);
     if (small.length) F.push({ check: 'stage-beats', sev: 'WARN', id: 0, sel: t.sel, text: small[0].text, fix: fix('stage-beats-size'),
       msg: `${t.sel}: ${small.length} of its ${t.beats} beats set their largest line under ${BEAT_MIN_PX}px at 1440 (${small.slice(0, 4).map((s) => `"${s.text}" ${s.px}px`).join(', ')}): a caption beside a picture that holds the stage reads as a label` });
+    for (let i = 1; i < t.boxes.length; i++) {
+      const a = t.boxes[i - 1], b = t.boxes[i], lo = Math.min(a.w, b.w), hi = Math.max(a.w, b.w);
+      if (lo > 0 && hi / lo - 1 > BOX_JUMP) {
+        F.push({ check: 'stage-beats', sev: 'FAIL', id: 0, sel: t.sel, text: '', fix: fix('stage-beats-box'),
+          msg: `${t.sel}: the held picture's box changes from ${a.w}px wide (${a.x} to ${a.r}) to ${b.w}px (${b.x} to ${b.r}) between the resting steps at ${a.at} and ${b.at} screens (${Math.round((hi / lo - 1) * 100)}%; a camera scales 1.0 to 1.08 inside its frame, the frame keeps its size and place)` });
+        break;
+      }
+    }
+    if (!t.flush && t.held >= 3 && t.edge === t.held) F.push({ check: 'stage-beats', sev: 'WARN', id: 0, sel: t.sel, text: '', fix: fix('stage-beats-edge'),
+      msg: `${t.sel}: the held picture runs to the side of the screen at every resting step of its hold (${t.boxes[0].sel}, ${t.boxes[0].x} to ${t.boxes[0].r} of ${X.vw}px): a held picture stands in the grid, never edge to edge for the whole hold` });
   }
   return F;
 }
@@ -778,7 +790,7 @@ export const studyMod = {
     { id: 'type-scale', sev: 'WARN', what: 'no visible text on the page reaches 3.5vw at 1440 (no headline leads), or two composed scenes or more after the hero set a heading or display line over 7vw' },
     { id: 'stage-cut', sev: 'FAIL', what: 'words inside a held stage cut at a beat at 1440: a heading or display line by the top edge or the nav, any text at its side by a box that clips it or by the edge of the screen (read every quarter screen of the hold)' },
     { id: 'void-screen', sev: 'WARN', what: 'a scroll step at 1440 where pictures, canvases and text cover under 15% of the screen and no text reaches 4.5vw' },
-    { id: 'stage-beats', sev: 'FAIL', what: 'a held stage of the architecture walked a quarter screen a step at 1440, motion on: two beats’ words on the screen at 30% opacity or more at one resting step (FAIL); a beat whose largest line is under 22px (WARN)' },
+    { id: 'stage-beats', sev: 'FAIL', what: 'a held stage of the architecture walked a quarter screen a step at 1440, motion on: two beats’ words on the screen at 30% opacity or more at one resting step, or the held picture’s box changing width by more than 10% between two resting steps (FAIL); a beat whose largest line is under 22px, or a held picture at the screen’s side edge for the whole hold (WARN)' },
     { id: 'forms-twice', sev: 'WARN', what: 'more than one form or booking widget outside the nav, or a practical scene within the first three screens after the hero (not on a tool); the order pad of a shop (choice controls only: radio, select, a count, an add button; no text, email or phone field) is no form scene' },
     { id: 'photo-grade', sev: 'WARN', what: 'three photographs or more whose mean warmth (Lab b*) spans 10 or more, or whose mean chroma spans 14 or more' },
     { id: 'photo-count', sev: 'WARN', what: 'more photographs on the page than the plan’s photos line allows' },
@@ -797,6 +809,8 @@ export const studyMod = {
     'type-scale': 'keep one calm scale: the hero headline the largest line, up to about 7vw; section and scene headings at 3.5 to 5vw (two lines at most); quiet and practical sections smaller still. One display word a page at most, where the story turns on it (references/system.md, Type)',
     'stage-cut': 'keep every word of a held stage whole at every beat: headings below the nav and the top edge (start the stage under the nav, top: var(--nav)); the peak highlights where it sits (the part lit, the rest dimmed, its number beside it) and never grows past its window or the screen (references/motion.md, The peak)',
     'stage-beats-size': 'set each beat’s own line at the kit’s beat size (--ar-beat, 24px and up, about 32px at 1440: an h3 in the step) and the beat that carries the page’s peak at the statement size (.h-statement); a body line sits under it, never alone',
+    'stage-beats-box': 'keep the held picture or window one size and place for the whole hold: the states cross in one frame of one size (absolute, inset 0), a camera moves inside its frame (.ar-cam: a photograph scales 1.0 to 1.08, a drawing may go closer, the frame still), never a frame that jumps from inset to the edge',
+    'stage-beats-edge': 'stand the held picture in the grid (6 or 7 of the 12 columns, inside the page’s container): no data-bleed and no bleed off a side on a held stage; a picture over 55% of the screen holds 1.5 screens at most (references/architecture.md)',
     'stage-beats': 'show one beat at a time: the kit’s held stages keep the step the screen is at and hide the others (opacity 0, crossing in 300ms; architecture.css); a stage of your own does the same with .is-on, never a dimmed next step under the current one (references/architecture.md, One beat at a time)',
     'void-screen': 'let something own that screen: the scene\u2019s picture larger or held, the statement at its size, or less scroll there (a shorter hold, less padding)',
     'forms-twice': 'one form scene a page, after the story has started (not in the first three screens after the hero); the nav action and the close\u2019s button lead to it',

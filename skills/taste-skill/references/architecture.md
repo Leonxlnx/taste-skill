@@ -151,6 +151,18 @@ the statement size (`class="h-statement"`). A body line sits under it, never alo
 20px captions and Nordlicht's 24px ones beside a picture that filled the stage read as labels to
 both critics). `stage-beats` WARNs a beat whose largest line is under 22px at 1440.
 
+## The stage holds still
+
+While a stage is held its picture or window keeps one size and place: the states cross in one
+frame of one size, and the camera moves inside that frame (a photograph scales 1.0 to 1.08, a
+drawing may go closer; the frame stays). Never a frame that jumps from inset to the screen's edge
+between beats, and never a held picture bled off a side for the whole hold: no `data-bleed` on a
+held stage (r23 Tracewell: the window ran off the right edge for the whole hold while every other
+window of the page stood inset, and both critics saw it jump). `stage-beats` FAILs a held picture
+whose box changes width by more than 10% between two resting steps and WARNs one that touches a
+side of the screen at every resting step (the half panel and the backdrop, edge to edge by design,
+aside).
+
 ## Limits
 
 - One built scroll experience per page; every other section is a plain stack. When the picked

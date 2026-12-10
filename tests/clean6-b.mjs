@@ -7,6 +7,8 @@
 //           a sideways row: the panel at the middle carries the words, the one peeking in shows its picture only.
 //   item 2  the beat's line: a step whose only words are a 16px caption WARNs stage-beats; the kit's h3 (--ar-beat,
 //           about 32px at 1440) does not.
+//   item 3  the stage holds still: a window whose box jumps from inset to wide between beats FAILs stage-beats; a camera
+//           that scales the held picture 1.0 to 1.08 passes; the kit's camera on a photograph stops at 1.08.
 //   TASTE_SKILL_TMP=<dir> node tests/clean6-b.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -35,7 +37,7 @@ const tail = `<section class="section" id="after" style="min-height:100vh"><div 
 </main><script defer src="architecture.js"></script></body></html>`;
 const step = (n, line, body, tag = 'h3') => `<article class="ar-step" data-ar-step="${n}"><${tag}>${line}</${tag}><p>${body}</p></article>`;
 const spine = (css = '', steps = null) => head(css) + `
-<section class="ar-spine" id="story" data-ar-track data-ar-steps aria-labelledby="story-h"><div class="wrap">
+<section class="ar-spine" id="story" data-own="sticky-spine" data-ar-track data-ar-steps aria-labelledby="story-h"><div class="wrap">
   <div class="ar-stage"><div class="ar-stage__frame">
     <figure class="ar-plate" data-ar-state="0"><img alt="Flour on the board" src="${photo('#b08a5a')}"></figure>
     <figure class="ar-plate" data-ar-state="1"><img alt="The sheet rolled thin" src="${photo('#a07a4a')}"></figure>
@@ -44,7 +46,7 @@ const spine = (css = '', steps = null) => head(css) + `
   <div class="ar-spine__steps">${steps || [step(0, 'Flour and eggs at two', 'The dough rests for an hour.', 'h2 id="story-h"'), step(1, 'Rolled thin by four', 'One sheet a table, by hand.'), step(2, 'Cut before six', 'Ravioli, floured and set aside.')].join('')}</div>
 </div></section>` + tail;
 const sideways = head() + `
-<section class="ar-sideways" id="work" data-ar-track="sideways" aria-labelledby="work-h"><div class="ar-sideways__pin">
+<section class="ar-sideways" id="work" data-own="sideways-chapter" data-ar-track="sideways" aria-labelledby="work-h"><div class="ar-sideways__pin">
   <div class="wrap ar-sideways__head"><h2 id="work-h">The afternoon, by the hour</h2></div>
   <div class="ar-sideways__row" role="group" aria-labelledby="work-h" tabindex="0">
     ${['Two o\'clock', 'Four o\'clock', 'Before six', 'From six'].map((t, i) => `<article class="ar-panel"><figure class="ar-plate"><img alt="" src="${photo(['#b08a5a', '#8a6a4a', '#6a5a4a', '#4a3a2a'][i])}"></figure><div class="ar-panel__text"><h3>${t}</h3><p>One line of what happens then.</p></div></article>`).join('')}
@@ -52,6 +54,9 @@ const sideways = head() + `
 fs.writeFileSync(path.join(dir, 'beats-raised.html'), spine('.ar-on .ar-spine .ar-step:not(.is-on){opacity:.5}'));
 fs.writeFileSync(path.join(dir, 'beats-kit.html'), spine());
 fs.writeFileSync(path.join(dir, 'sideways-kit.html'), sideways);
+fs.writeFileSync(path.join(dir, 'box-jump.html'), spine('.ar-on .ar-spine .ar-stage__frame > [data-ar-state="1"], .ar-on .ar-spine .ar-stage__frame > [data-ar-state="2"] { inset: 0 -60% 0 -30% }'));
+fs.writeFileSync(path.join(dir, 'camera-kit.html'), spine('', [0, 1, 2].map((n) => step(n, ['Flour and eggs at two', 'Rolled thin by four', 'Cut before six'][n], 'One line.').replace('data-ar-step="' + n + '"', 'data-ar-step="' + n + '" data-ar-view="50 50 ' + (n + 1) + '"')).join('')).replace('<figure class="ar-plate" data-ar-state="0">', '<div class="ar-cam ar-plate"><img alt="" width="2400" height="1800" src="' + photo('#706050', 2400, 1800) + '"></div><figure class="ar-plate" data-ar-state="0">'));
+fs.writeFileSync(path.join(dir, 'box-camera.html'), spine('.ar-on .ar-spine .ar-stage__frame > [data-ar-state="1"] { scale: 1.04 } .ar-on .ar-spine .ar-stage__frame > [data-ar-state="2"] { scale: 1.08 }'));
 fs.writeFileSync(path.join(dir, 'beats-small.html'), spine('.ar-on .ar-spine .ar-step p.cap{font-size:16px;margin:0}', [0, 1, 2].map((n) => `<article class="ar-step" data-ar-step="${n}"><p class="cap">${['Flour and eggs at two', 'Rolled thin by four', 'Cut before six'][n]}</p></article>`).join('')));
 
 const server = createStaticServer(dir, { page: path.join(dir, 'beats-kit.html') });
@@ -104,7 +109,25 @@ try {
     assert(!K.F.some((f) => /under 22px/.test(f.msg)) && px.slice(1).every((p) => p >= 30 && p <= 34), 'the kit\'s step h3 stands at the beat size, about 32px at 1440: ' + JSON.stringify(px));
     ok(`the kit's beat lines: ${px.join(', ')}px`);
   }
+  // item 3: the held picture keeps one size and place
+  {
+    const { X, F } = await beats('box-jump.html');
+    const j = F.filter((f) => f.check === 'stage-beats' && f.sev === 'FAIL' && /held picture's box changes/.test(f.msg));
+    assert.equal(j.length, 1, 'a window that jumps from inset to wide between beats FAILs: ' + say(F) + ' ' + JSON.stringify(X.tracks[0].boxes.map((b) => b.w)));
+    ok('the jumping window: ' + j[0].msg.slice(0, 150));
+    const C = await beats('box-camera.html');
+    const w = [...new Set(C.X.tracks[0].boxes.map((b) => b.w))];
+    assert(!C.F.some((f) => /box changes/.test(f.msg)) && w.length >= 2 && Math.max(...w) / Math.min(...w) > 1.05, 'a camera of 1.0 to 1.08 passes (its widths ' + w.join(', ') + '): ' + say(C.F));
+    ok(`a camera inside 1.08: the held picture ${w.join(', ')}px wide, no FAIL`);
+    // the kit's camera on a photograph stops at 1.08, a drawing goes as close as its step asks
+    const t = await open('camera-kit.html');
+    try {
+      const z = await t.ev(`(async () => { const tr = document.querySelector('#story'), out = []; for (const k of [0, 1, 2]) { const s = tr.querySelector('[data-ar-step="' + k + '"]').getBoundingClientRect(); scrollTo(0, s.top + scrollY + s.height / 2 - innerHeight / 2); await new Promise((r) => setTimeout(r, 500)); out.push(+getComputedStyle(tr).getPropertyValue('--ar-cz')); } return out; })()`);
+      assert(z.length === 3 && z[0] === 1 && z[2] > 1 && z[2] <= 1.08, 'the camera on a photograph stops at 1.08 (the steps ask 1, 2 and 3): ' + JSON.stringify(z));
+      ok(`the kit's camera on a 2400px photograph, steps asking 1, 2 and 3: --ar-cz ${z.join(', ')}`);
+    } finally { await t.close(); }
+  }
 } catch (e) { failed = e; }
-finally { try { await chrome.close(); } catch {} server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
+finally { try { await chrome.close(); } catch {} server.close(); if (!process.env.CLEAN6B_KEEP) fs.rmSync(dir, { recursive: true, force: true }); }
 if (failed) { console.error('not ok - ' + (failed.stack || failed.message)); process.exit(1); }
 console.log('clean6-b: all passed');
