@@ -255,10 +255,19 @@ function tokens(p, adjustSurface = true) {
   // A panel on a dark ground is a clear step off it, 1.3:1 at least (clean-6c item 4; r23 Tracewell: the slate ground
   // #262f33 and its shade #333b3f stood 1.2:1 apart, "grey on grey, drab and low in contrast", critic 8; the dark
   // palettes' own tints 1.08 to 1.16:1)
-  const SEEN = color.isDark(bg) ? PANEL_DARK : 1.08;
+  // (a neutral dark ground: a strong colour field, cobalt-field, reads its tint by hue as well and keeps 1.08)
+  const neutralDark = (c) => color.isDark(c) && color.chroma(c) < 0.08;
+  const SEEN = neutralDark(bg) ? PANEL_DARK : 1.08;
   const derived = adjustSurface && (distance < 0.04 || distance > 0.09 || color.contrast(supplied, bg) < SEEN);
   let surface = derived ? color.lighten(bg, color.isDark(bg) ? 0.06 : -0.06) : supplied;
   for (let d = 0.08; derived && color.contrast(surface, bg) < SEEN && d <= 0.3; d += 0.02) surface = color.lighten(bg, color.isDark(bg) ? d : -d);
+  // (the ink keeps 7:1 on a dark ground's panel: where the step would cost it, the furthest step that keeps it, else the
+  // palette's own tint; a dim ink as navy-pink's #c9bdc0)
+  if (derived && neutralDark(bg) && color.contrast(surface, ink) < 7) {
+    let keep = null;
+    for (let d = 0.02; d <= 0.3; d += 0.01) { const s = color.lighten(bg, d); if (color.contrast(s, ink) < 7) break; keep = s; }
+    surface = keep && color.contrast(keep, bg) >= 1.08 ? keep : supplied;
+  }
   const muted = readableMuted([bg, surface], p.muted && readingInk(p.muted));
   const accent = color.hex(p.accent || ink);
   const preferred = readingInk(p.accentInk || bg);
@@ -272,7 +281,7 @@ function tokens(p, adjustSurface = true) {
   const invInk = [invBg, inverseTint].every(g => color.contrast(g, neutralGround) >= 7) ? neutralGround : color.readable(invBg, '#ffffff', '#111111');
   const tint = color.mix(invBg, invInk, 0.07);
   // (the opposite ground's shade, the panel on a dark band: a clear step off it, its ink still 7:1 on it)
-  const invSurface = color.isDark(invBg) ? stepOff(invBg, invInk, PANEL_DARK) : color.contrast(tint, invInk) >= 7 ? tint : color.lighten(invBg, color.isDark(invInk) ? 0.04 : -0.04);
+  const invSurface = neutralDark(invBg) ? stepOff(invBg, invInk, PANEL_DARK) : color.contrast(tint, invInk) >= 7 ? tint : color.lighten(invBg, color.isDark(invInk) ? 0.04 : -0.04);
   const invMuted = readableMuted([invBg, invSurface]);
   const invAccent = color.contrast(accent, invBg) >= 3 && (color.chroma(invBg) < 0.03 || color.hueDistance(accent, invBg) > 20) ? accent : invInk;
   const inverseLabel = readingInk(invBg);

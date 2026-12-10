@@ -393,7 +393,7 @@ ${chip ? '<div class="span-5 start-8" style="align-self:center"><div style="back
         // the body and muted text at AA or better on the ground and on its panel
         for (const ground of [t[g], t[s]]) for (const text of [t[ink], t[muted]]) assert.ok(k(text, ground) >= 4.5, at + ': ' + text + ' on ' + ground + ' at ' + k(text, ground).toFixed(2));
         // a panel on a dark ground a clear step off it
-        if (color.isDark(t[g])) { assert.ok(k(t[s], t[g]) >= 1.3, at + ': the panel ' + t[s] + ' on ' + t[g] + ' at ' + k(t[s], t[g]).toFixed(2) + ' (1.3 at least)'); rows.push(p.id + (g === 'bg' ? '' : ' inv') + ' ' + k(t[s], t[g]).toFixed(2)); }
+        if (color.isDark(t[g]) && color.chroma(t[g]) < 0.08) { assert.ok(k(t[s], t[g]) >= 1.3, at + ': the panel ' + t[s] + ' on ' + t[g] + ' at ' + k(t[s], t[g]).toFixed(2) + ' (1.3 at least)'); rows.push(p.id + (g === 'bg' ? '' : ' inv') + ' ' + k(t[s], t[g]).toFixed(2)); }
       }
       if (p.id === 'cool-white-slate') assert.ok(k(t['inv-surface'], t['inv-bg']) >= 1.3 && t['inv-bg'] === '#262f33', 'Tracewell\'s slate: ' + at);
     }

@@ -58,15 +58,17 @@ for (const p of palettes) {
   // the tint reads as a second ground (1.08:1 at least: r11 Lumen got #010101 on #000000), 4 to 9% of OKLab lightness
   // from the ground, further only where a 6% step does not read (near black)
   const step6 = color.lighten(bg, color.isDark(bg) ? 0.06 : -0.06);
-  const steep = color.contrast(step6, bg) < 1.08;
+  // (clean-6c item 4: a panel on a neutral dark ground is a clear step off it, 1.3:1 at least, so its tint goes on)
+  const neutralDark = color.isDark(bg) && color.chroma(bg) < 0.08;
+  const steep = color.contrast(step6, bg) < (neutralDark ? 1.3 : 1.08);
   assert(color.contrast(surface, bg) >= 1.08, p.id + ': the tint ' + surface + ' does not read on ' + bg);
   assert(difference >= 0.04 && (difference <= 0.09 || steep), p.id + ': ' + difference);
   low = Math.min(low, difference);
   high = Math.max(high, difference);
-  if (before < 0.04 || before > 0.09 || color.contrast(original, p.bg) < 1.08) {
+  if (before < 0.04 || before > 0.09 || color.contrast(original, p.bg) < (neutralDark ? 1.3 : 1.08)) {
     derived++;
     assert(css.includes('Surface tint derived'), p.id);
-    if (!steep) assert.equal(surface, step6);
+    if (!steep && !(neutralDark && color.contrast(step6, token('ink')) < 7)) assert.equal(surface, step6);
   } else {
     assert(!css.includes('Surface tint derived'), p.id);
     assert.equal(surface, color.hex(original));
