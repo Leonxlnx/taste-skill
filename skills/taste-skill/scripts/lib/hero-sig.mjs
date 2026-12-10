@@ -89,10 +89,24 @@ export const groundBehind = (plan) => !!(plan && plan.picture && plan.picture.id
 // size (80px and up at 1440) only for the name or four words at most and never beside a second headline (another line
 // of 40px or more in the hero). Held on every built hero with a measured headline, dealt or not; a long headline built
 // at the quiet size where the plan dealt large or display is the rule, not a mismatch.
-export const LONG_HEADLINE = 5, DISPLAY_PX = 80, SECOND_PX = 40;
-export function heroRule(built) {
+export const LONG_HEADLINE = 5, DISPLAY_PX = 80, SECOND_PX = 40, MARK_SHARE = 0.8, SMALL_PX = 36;
+export function heroRule(built, o = {}) {
   if (!built || built.scene || !built.px) return [];
   const out = [];
+  // (clean-8a item 3; r24 Tracewell: the name drawn huge over the real headline set at body size, "upside down" to both
+  // critics): a drawn wordmark beside the headline stands smaller than it, its height under 0.8 of the headline's size.
+  // Held on a composed hero too: it is the hero's type, not its composition
+  if ((built.mark || 0) >= MARK_SHARE * built.px) out.push({ check: 'hero-match', where: 'hero wordmark',
+    msg: 'The hero draws the name ' + built.mark + 'px tall beside a headline at ' + built.px + 'px, so the headline is the hero: the name in the header at nav size, or smaller than the headline (under ' + Math.round(MARK_SHARE * built.px) + 'px).',
+    fix: 'set the wordmark at nav size in the header and let the headline be the largest line of the hero (40 to 64px at 1440); the name stands large only where the hero is the name (references/type-elements.md)' });
+  // (clean-8a item 4; r24 Tracewell: live-demo's own headline at 26px, the plan's hero size line "about 26px at 1440"):
+  // a hero headline you can read, 36px or more at 1440 (every template sets 40 to 64px at the quiet scale), a composed
+  // hero too; a drawn headline (an svg or img in the h1) is measured by its drawing, not its font size
+  if (built.px < SMALL_PX && !built.drawn) out.push({ check: 'hero-match', where: 'hero headline small',
+    msg: 'The hero headline stands at ' + built.px + 'px at 1440, so set it at 40 to 64px: the headline is the hero, never a note at body size.',
+    fix: 'keep the template\'s own headline size (data-hero-scale="quiet": 40 to 64px at 1440) and give its words the room (two lines at most); a corner note under a product is still the hero\'s headline (references/layout-v4.md, the hero rule)' });
+  // (the display-size rules hold the hero's own type; a composed hero's scene sets its own: lib/composed.mjs)
+  if (o.composed) return out;
   if (built.px >= DISPLAY_PX && (built.words || 0) >= LONG_HEADLINE) out.push({ check: 'hero-match', where: 'hero headline size',
     msg: 'The hero headline says ' + built.words + ' words at ' + built.px + 'px, so set it at 40 to 64px (data-hero-scale="quiet"): 80px and up is for the client\'s name or a headline of four words or fewer.',
     fix: 'cut the headline to four words or fewer to keep the display size, or set data-hero-scale="quiet" on the hero (references/layout-v4.md, the hero rule)' });
@@ -103,7 +117,7 @@ export function heroRule(built) {
 }
 export function heroMatch(plan, built, heroes, opts = {}) {
   if (!plan || !built || built.scene) return [];
-  const rule = opts.composed ? [] : heroRule(built);
+  const rule = heroRule(built, { composed: !!opts.composed });
   const want = expectedSig(plan, heroes);
   if (!want) return rule;
   const { hero, form, sig } = want;

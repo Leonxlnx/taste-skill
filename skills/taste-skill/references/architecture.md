@@ -84,7 +84,8 @@ Steirereck). Each has a demo page with real content in `assets/architecture/demo
   screen; one statement of at most three lines at about 48px, bottom left. Nothing holds past a screen.
 - **`chapter-half`**: the left half of the screen held for 2 to 3 screens, a photograph a chapter (the
   room, the dish, the glass); a chapter without one takes one tone of the page's palette (the ground's
-  deeper step or the brand colour), the same for every such chapter, never a new hue a chapter. A heading
+  deeper step, or the brand colour on a loud page only: a calm page's held stage never stands on a colour, the
+  gate's `accent-wide`), the same for every such chapter, never a new hue a chapter. A heading
   crosses the seam only where it holds its contrast on both sides all the way up the screen.
 - **`growing-line`**: one short 2px line in the ink, drawn over the first screen of scroll from the hero
   to the first real sentence at the top of the next section, inside the space the two take (never a

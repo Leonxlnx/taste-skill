@@ -43,6 +43,7 @@
   {
    "id": "close-creed-card",
    "part": "close",
+   "held": "clean-8a item 5: a card in the brand colour with six lines after the order form (r24 Nordlicht: \"the page ends twice\", \"exactly the generic AI flourish this client rejects\"); the close is words and its one action on the section's ground, never a card",
    "file": "assets/parts/close-creed-card.html",
    "kinds": [
     "product",
@@ -219,6 +220,7 @@
   {
    "id": "close-text-left-quote-stack-right",
    "part": "close",
+   "held": "clean-8a item 5: a stack of turning quote cards beside the close's heading, a card where the page ends and a carousel the clean refs never show; quotes belong in a section before the close",
    "file": "assets/parts/close-text-left-quote-stack-right.html",
    "kinds": [
     "software",

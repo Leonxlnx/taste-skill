@@ -871,6 +871,9 @@
  {
   "id": "sec-close-cta-drifting-photos-card",
   "file": "assets/sections/sec-close-cta-drifting-photos-card.html",
+  "closeTempers": [
+   "loud"
+  ],
   "kinds": [
    "place",
    "service",
@@ -901,6 +904,7 @@
  {
   "id": "sec-close-cta-two-paths-with-letter-card",
   "file": "assets/sections/sec-close-cta-two-paths-with-letter-card.html",
+  "closeHeld": "clean-8a item 5: a newsletter card with a second form beside the close (r24 Tracewell's builder took it out: the plan said no card beside the close's heading); one form a page, and the close is no card",
   "kinds": [
    "software",
    "tech",
@@ -1005,6 +1009,9 @@
  {
   "id": "sec-close-cta-game-dialog-window",
   "file": "assets/sections/sec-close-cta-game-dialog-window.html",
+  "closeTempers": [
+   "loud"
+  ],
   "kinds": [
    "gaming"
   ],

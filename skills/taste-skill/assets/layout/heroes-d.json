@@ -325,31 +325,31 @@
    "h1": {
     "token": "--hd-h1-list",
     "size": [
-     32,
-     24
+     40,
+     28
     ],
     "leading": 1.12,
     "lines": [
-     1,
+     2,
      2
     ],
-    "maxChars": 64
+    "maxChars": 48
    },
    "grid": {
-    "top": "columns 1-6: the h1 (one line at 1440, two at 1024 and on a phone) and a one-line lead at 16px; columns 7-12: one button, flush right, its top level with the h1",
+    "top": "columns 1-6: the h1 (two lines at most) and a one-line lead at 16px; columns 7-12: one button, flush right, its top level with the h1",
     "list": "four to eight rows across the container under 64px of air, the list centred in what the screen leaves: each row a link of 88px (67 at 1024x768, 56 on a phone; never more than (screen height - 362px) / 6, which leaves room for a two-line h1), the name in the display face at 64px (28 on a phone) on columns 1-6 on one line, the place and the year at 16px on columns 11-12, one hairline between rows",
     "picture": "columns 7-10 (6-9 at 1024-1279), 3:2, radius --r-sm, over the hairlines: beside the row in use, kept inside the list; all pictures share the format",
     "below": "under 1024: the h1, the lead and the button, then the first row's picture full width taking what the screen leaves (160px at least), then the rows (the name on columns 1-8, the place and year right; a phone drops the place)"
    },
    "at1440": {
     "hero": "900px tall. Content edges at x 80 and 1360.",
-    "h1": "32px on 1 line. Box 628 × 36px at x 80, y 120.",
+    "h1": "40px on 2 lines. Box 628 × 90px at x 80, y 120.",
     "lead": "16px. Box 448 wide, 1 line.",
     "picture": "411 × 274px at x 732, y 279. Six rows of 88px from y 279, the names at 64px."
    },
    "at390": {
     "hero": "844px tall. Content edges at x 24 and 366.",
-    "h1": "24px on 2 lines. Box 342 × 54px at x 24, y 80.",
+    "h1": "28px on 2 lines. Box 342 × 63px at x 24, y 80.",
     "lead": "16px. Box 342 wide, 1 line.",
     "picture": "342 × 225px at x 24, y 254. Six rows of 56px from y 491, the names at 28px."
    },
@@ -401,15 +401,15 @@
    "h1": {
     "token": "--hd-h1-badge",
     "size": [
-     30,
-     24
+     40,
+     28
     ],
     "leading": 1.15,
     "lines": [
      2,
      2
     ],
-    "maxChars": 56
+    "maxChars": 40
    },
    "grid": {
     "field": "the hero and the header on the accent ground (.ground-brand), edge to edge, one screen; fine rays from the ring's centre (0.3 degrees of line every 3 degrees at 9% of the ink) fading out by 70% of the radius, stopped by the ring's own disc",
@@ -419,13 +419,13 @@
    },
    "at1440": {
     "hero": "900px tall. Content edges at x 80 and 1360.",
-    "h1": "30px on 1 line. Box 662 × 35px at x 389, y 643.",
+    "h1": "40px on 1 line. Box 736 × 46px at x 352, y 643.",
     "lead": "16px. Box 662 wide, 1 line.",
     "badge": "627 × 418px at x 406, y 177. The ring 418px across, its centre at y 386."
    },
    "at390": {
     "hero": "844px tall. Content edges at x 24 and 366.",
-    "h1": "24px on 2 lines. Box 342 × 55px at x 24, y 481.",
+    "h1": "28px on 2 lines. Box 342 × 64px at x 24, y 481.",
     "lead": "14px. Box 269 wide, 2 lines.",
     "badge": "342 × 228px at x 24, y 221. The ring 228px across; the ribbon runs the container."
    },
@@ -630,8 +630,8 @@
    "h1": {
     "token": "--hd-h1-doc",
     "size": [
-     32,
-     26
+     40,
+     28
     ],
     "leading": 1.2,
     "lines": [
@@ -642,18 +642,18 @@
    },
    "grid": {
     "band": "the header on the accent ground (.ground-brand) is the name band, 72px",
-    "document": "columns 1-6 (628px; 1-7 at 1024-1279), from 12% of the screen's height under the band (64-128px): the h1 at 32px, one sentence at 20px with inline links in the accent, two buttons, then a bold line and the first part of the document (a code block of three to six lines, or the first paragraph of an article) 64px down",
+    "document": "columns 1-6 (628px; 1-7 at 1024-1279), from 12% of the screen's height under the band (64-128px): the h1 at 40px, one sentence at 20px with inline links in the accent, two buttons, then a bold line and the first part of the document (a code block of three to six lines, or the first paragraph of an article) 64px down",
     "contents": "columns 8-12, one track apart, level with the h1: a small name and the page's parts as a list of links, the part in view marked by a 2px accent rule to its left",
     "below": "a tablet sets the contents in two columns under the document (left out on a short tablet); a phone keeps its first four in two columns of 44px rows"
    },
    "at1440": {
     "hero": "900px tall. Content edges at x 80 and 1360.",
-    "h1": "32px on 2 lines. Box 628 × 77px at x 80, y 180.",
+    "h1": "40px on 2 lines. Box 628 × 96px at x 80, y 180.",
     "lead": "20px. Box 628 wide, 2 lines."
    },
    "at390": {
     "hero": "844px tall. Content edges at x 24 and 366.",
-    "h1": "26px on 2 lines. Box 342 × 62px at x 24, y 88.",
+    "h1": "28px on 2 lines. Box 342 × 67px at x 24, y 88.",
     "lead": "16px. Box 342 wide, 3 lines."
    },
    "moment": "none: a document does not move; links and buttons have their states only",
@@ -779,31 +779,31 @@
    "h1": {
     "token": "--hd-h1-demo",
     "size": [
-     26,
-     22
+     44,
+     28
     ],
     "leading": 1.2,
     "lines": [
      2,
      2
     ],
-    "maxChars": 44
+    "maxChars": 40
    },
    "grid": {
     "product": "the working product edge to edge from under the header to the foot of the screen: an SVG layer of the section (a dot grid, a board already drawn on), its viewBox following its pixel size; the drawing is fitted right of the note on a desktop, under it on a tablet, at 0.66 from the left line on a phone (it runs off the right edge, as a canvas does)",
-    "note": "top-left on the container's line, 340px wide: the h1 (26px, two lines), one line at 16px, one button, on a patch of the page ground that clears the dots (no card, no shadow)",
+    "note": "top-left on the container's line, 480px wide: the h1 (44px, two lines), one line at 16px, one button, on a patch of the page ground that clears the dots (no card, no shadow)",
     "tools": "the product's own toolbar centred at the foot: 44px tools (select, pen, rectangle, ellipse, arrow, eraser), two colours, undo; the chosen tool filled with the accent; four tools on a phone",
     "below": "the next section says what it costs and what a team gets, in three short facts and one button"
    },
    "at1440": {
     "hero": "900px tall. Content edges at x 80 and 1360.",
-    "h1": "26px on 2 lines. Box 340 × 62px at x 80, y 104.",
+    "h1": "44px on 2 lines. Box 480 × 106px at x 80, y 104.",
     "lead": "16px. Box 340 wide, 1 line.",
     "product": "The board 1440 × 828px from y 72 (edge to edge); the plan 829 × 596px at x 512, y 146; the toolbar 442 × 52px centred at y 816."
    },
    "at390": {
     "hero": "844px tall. Content edges at x 24 and 366.",
-    "h1": "22px on 2 lines. Box 342 × 53px at x 24, y 80.",
+    "h1": "28px on 2 lines. Box 342 × 67px at x 24, y 80.",
     "lead": "16px. Box 342 wide, 1 line.",
     "product": "The board 390 × 788px from y 56; the plan at 0.66 from x 24, y 331 (it runs off the right edge); the toolbar 330 × 52px centred at y 768, four tools."
    },
@@ -854,15 +854,15 @@
    "h1": {
     "token": "--hd-h1-index",
     "size": [
-     26,
-     22
+     40,
+     28
     ],
     "leading": 1.25,
     "lines": [
      1,
      2
     ],
-    "maxChars": 60
+    "maxChars": 44
    },
    "grid": {
     "head": "a 12-column row 32px under the header: the h1 on columns 1-9 (one line at 1440), one button flush right on columns 10-12",
@@ -871,12 +871,12 @@
    },
    "at1440": {
     "hero": "900px tall. Content edges at x 80 and 1360.",
-    "h1": "26px on 1 line. Box 780 × 33px at x 80, y 110.",
+    "h1": "40px on 1 line. Box 790 × 50px at x 80, y 110.",
     "work": "Three pictures 411 × 643px from x 80, y 180, 24px apart; captions 14px on two lines under them; the row ends 24px above the fold."
    },
    "at390": {
     "hero": "844px tall. Content edges at x 24 and 366.",
-    "h1": "22px on 2 lines. Box 342 × 55px at x 24, y 80.",
+    "h1": "28px on 2 lines. Box 342 × 70px at x 24, y 80.",
     "work": "One picture 342 × 547px at x 24, y 219; its caption under it, 24px above the fold."
    },
    "moment": "none: the captions underline on hover and focus",

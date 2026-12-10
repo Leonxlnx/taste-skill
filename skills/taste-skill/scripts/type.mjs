@@ -27,7 +27,9 @@
           --cut        a band cut out of the name ("all@0.45": 45% of the x-height; "all@auto") or of one letter
                        ("l@0.5"); refused where a letter would be hard to read, with the heights that work
         Forms, dots and the dip take the colour var(--wm-mark) (default the ink); the name is in currentColor.
-        A face on the overused list (assets/type/index.json) is refused unless --brief names it.
+        A face on the overused list (assets/type/index.json) is refused unless --brief names it or --page-face says it
+        is the page's own face (the plan dealt the pairing; clean-8a item 3). --quiet keeps --move auto to the quiet
+        moves (tracking, a join, a lockup, an alternate, a cut): a calm page's name.
     node scripts/type.mjs moves --name "<name>" --family "<face>" --weight <w> [--brief "<words>"] [--page <kind>]
         the moves that fit this name in this face, ranked, and the one --move auto takes (and why)
     node scripts/type.mjs features --family "Gloock" [--weight 400] | --font file.ttf
@@ -391,9 +393,10 @@ const SERIOUS = ['law', 'legal', 'notary', 'bank', 'finance', 'insurance', 'tax'
 const hash = (s) => { let h = 2166136261; for (const c of String(s).toLowerCase()) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
 export const dotTurn = (name) => hash(name) % 4 === 0;
 
-export function pickMove(font, { name, brief = '', page = '', weight = 400 } = {}) {
+export function pickMove(font, { name, brief = '', page = '', weight = 400, quiet = false } = {}) {
   const chars = [...String(name)], words = `${brief} ${name}`.toLowerCase(), stem = stemOf(font);
-  const serious = ['software', 'tech'].includes(page) || SERIOUS.some((w) => new RegExp(`\\b${w}`).test(words));
+  // (a calm page's name stays quiet too: --quiet, clean-8a item 3)
+  const serious = !!quiet || ['software', 'tech'].includes(page) || SERIOUS.some((w) => new RegExp(`\\b${w}`).test(words));
   const track = weight >= 700 ? '-0.03' : weight >= 500 ? '-0.02' : '-0.01';
   const cue = (on, extra = () => true) => FORM_CUES.filter((f) => f.on === on && extra(f)).map((f) => ({ f, hit: f.cues.find((c) => words.includes(c)) })).filter((x) => x.hit);
   const cands = [];
@@ -438,7 +441,7 @@ export function pickMove(font, { name, brief = '', page = '', weight = 400 } = {
   // the dot: when the name itself says the form (Lume, a lamp), on its one-in-four turn, or when nothing else fits
   const others = cands.filter((c) => c.move !== 'dot'), lower = String(name).toLowerCase();
   const nameSays = (c) => FORM_CUES.some((f) => f.on === 'dot' && c.args.dot.endsWith('=' + f.form) && f.cues.some((w) => lower.includes(w)));
-  const allowed = cands.filter((c) => c.move !== 'dot' || nameSays(c) || dotTurn(name) || !others.length);
+  const allowed = cands.filter((c) => (c.move !== 'dot' || nameSays(c) || dotTurn(name) || !others.length) && (!quiet || c.quiet));
   allowed.sort((p, q) => q.score - p.score);
   const pick = allowed[0] || null;
   return {
@@ -629,10 +632,10 @@ async function main(argv) {
   const a = parseArgs(argv);
   const cmd = a._[0];
   if (cmd === 'wordmark' || cmd === 'moves') {
-    if (a.family && !a.font) { const o = overused(a.family, a.brief); if (o) throw new Error(o); }
+    if (a.family && !a.font && !a['page-face']) { const o = overused(a.family, a.brief); if (o) throw new Error(o); }
     const font = await loadFont(a);
     if (cmd === 'moves' || a.move === 'auto') {
-      const m = pickMove(font, { name: a.name, brief: a.brief || '', page: a.page || '', weight: +(a.weight || 400) });
+      const m = pickMove(font, { name: a.name, brief: a.brief || '', page: a.page || '', weight: +(a.weight || 400), quiet: !!a.quiet });
       if (cmd === 'moves') {
         console.log(`${a.name}: ${m.move} (${m.why})${m.serious ? '; a serious client: quiet moves only' : ''}\n  flags: ${Object.entries(m.args).map(([k, v]) => `--${k} "${v}"`).join(' ')}`);
         for (const c of m.ranked) console.log(`  ${String(c.score).padEnd(4)} ${c.move.padEnd(5)} ${Object.entries(c.args).map(([k, v]) => `--${k} "${v}"`).join(' ')}  ${c.why}${c.held ? ` (held: ${c.held})` : ''}`);
