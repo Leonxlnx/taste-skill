@@ -86,7 +86,7 @@ html:not(.ar-on) .mv__pic > [data-mv-pic]:not(.is-on) { display: none; }
 .mv-level { --mv-on: color-mix(in oklab, var(--bg) 70%, #f3e6cf); --mv-off: #2a1d14; --mv-lit: rgb(255 248 236); }
 /* the room: an evening room whose ground moves softly with the level, from a lamp-lit taupe (--mv-on mixed into
    --mv-off, at most 55%) to the dark one; mixed in OKLCh so a warm pair passes a taupe, never a grey (one hue) */
-.mv-level__room { --mv-room: color-mix(in oklch, var(--mv-on) calc(var(--mv-v, 1) * 55%), var(--mv-off));
+.mv-level__room { --mv-room: color-mix(in oklab, var(--mv-on) calc(var(--mv-v, 1) * 55%), var(--mv-off));
   position: relative; margin: 0; overflow: clip; aspect-ratio: 5 / 4; container-type: size; display: grid; place-items: center; border-radius: var(--r-photo, var(--picture-radius, 0px));
   background: var(--mv-room); }
 /* the object in its own box at its picture's ratio (--mv-obj-ratio, width / height) */
