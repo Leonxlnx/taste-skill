@@ -876,6 +876,21 @@ export function oklchOf([r, g, b]) {
 }
 export const GREY_C = 0.012;
 export const warmGround = (q) => !!q && q.c >= 0.004 && q.h >= 20 && q.h <= 110;
+// ground-grey on a dark stage (clean-9c item 2; r25 Tracewell f8-9: a request's 2.31 seconds drifted from near-black
+// rgb(38 37 30) to an olive-brown rgb(58 55 44) before the white pricing, "keep one ground"): the dusk path belongs to a
+// light place page; a hold that starts on a dark ground (OKLab L under DRIFT.dark) keeps it, and a resting step whose
+// ground lies more than DRIFT.far (OKLab) from the first FAILs
+export const DRIFT = { dark: 0.5, far: 0.03 };
+const okDist = (p, q) => Math.hypot(p.l - q.l, p.c * Math.cos(p.h * Math.PI / 180) - q.c * Math.cos(q.h * Math.PI / 180), p.c * Math.sin(p.h * Math.PI / 180) - q.c * Math.sin(q.h * Math.PI / 180));
+export function groundDriftFindings(t) {
+  const G = ((t && t.grounds) || []).map((g) => ({ ...g, ...oklchOf(g.rgb) }));
+  if (G.length < 2 || G[0].l >= DRIFT.dark) return [];
+  const far = G.map((g) => ({ ...g, d: okDist(g, G[0]) })).filter((g) => g.d > DRIFT.far);
+  if (!far.length) return [];
+  const most = far.reduce((m, g) => (g.d > m.d ? g : m));
+  return [{ check: 'ground-grey', sev: 'FAIL', id: 0, sel: t.sel, text: '', fix: studyMod.fixes['ground-drift'],
+    msg: `${t.sel}: the held stage starts on a dark ground, rgb(${G[0].rgb.join(' ')}), and drifts to rgb(${most.rgb.join(' ')}) at ${most.at} screens of scroll (OKLab ${most.d.toFixed(3)} from it; ${far.length} of ${G.length} resting steps past ${DRIFT.far}): on a dark page the ground holds through the stage, the dusk path is a light place page's (r25 Tracewell f8-9: near-black to olive-brown)` }];
+}
 const BEAT_MIN_PX = 22;   // a beat's largest line at 1440: the kit sets it at --ar-beat (24px and up, about 32 at 1440)
 const BOX_JUMP = 0.1;     // a held picture's width between two resting steps: a camera scales 1.0 to 1.08 at most
 // the findings of stageBeatsWalk: two beats at once (FAIL), a beat whose largest line is under 22px (WARN), a held
@@ -914,6 +929,7 @@ export function stageBeatFindings(X) {
       if (grey.length) F.push({ check: 'ground-grey', sev: 'FAIL', id: 0, sel: t.sel, text: '', fix: fix('ground-grey'),
         msg: `${t.sel}: the held stage's ground passes a neutral grey between warm grounds: rgb(${grey[0].rgb.join(' ')}) (OKLCH ${grey[0].l.toFixed(2)} ${grey[0].c.toFixed(3)}) at ${grey.slice(0, 4).map((g) => g.at).join(', ')} screens of scroll, after rgb(${G[0].rgb.join(' ')}); a warm path keeps its hue through a taupe or a sand (r24 Osteria f7)` });
     }
+    F.push(...groundDriftFindings(t));
     if (!t.flush && t.held >= 3 && t.edge === t.held) F.push({ check: 'stage-beats', sev: 'WARN', id: 0, sel: t.sel, text: '', fix: fix('stage-beats-edge'),
       msg: `${t.sel}: the held picture runs to the side of the screen at every resting step of its hold (${t.boxes[0].sel}, ${t.boxes[0].x} to ${t.boxes[0].r} of ${X.vw}px): a held picture stands in the grid, never edge to edge for the whole hold` });
   }
@@ -1108,7 +1124,7 @@ export const studyMod = {
     { id: 'stage-cut', sev: 'FAIL', what: 'words inside a held stage cut at a beat at 1440: a heading or display line by the top edge or the nav, any text at its side by a box that clips it or by the edge of the screen (read every quarter screen of the hold)' },
     { id: 'void-screen', sev: 'WARN', what: 'a scroll step at 1440 where pictures, canvases and text cover under 15% of the screen and no text reaches 4.5vw' },
     { id: 'stage-beats', sev: 'FAIL', what: 'a held stage of the architecture or of the motion kit (data-scroll="steps") walked a quarter screen a step at 1440, motion on: two beats’ words on the screen at 30% opacity or more at one resting step, or the held picture’s box changing width by more than 10% between two resting steps (FAIL); a beat whose largest line is under 22px, or a held picture at the screen’s side edge for the whole hold (WARN)' },
-    { id: 'ground-grey', sev: 'FAIL', what: 'a held stage that starts on a warm ground (a cream, a sand, a brown: a hue of 20 to 110 degrees) and stands on a neutral grey mid-tone at a resting step (OKLab L .35 to .84, chroma under .012), walked a quarter screen a step at 1440, motion on' },
+    { id: 'ground-grey', sev: 'FAIL', what: 'a held stage that starts on a warm ground (a cream, a sand, a brown: a hue of 20 to 110 degrees) and stands on a neutral grey mid-tone at a resting step (OKLab L .35 to .84, chroma under .012), or one that starts on a dark ground (OKLab L under .5) and drifts from it by more than .03 at a resting step, walked a quarter screen a step at 1440, motion on' },
     { id: 'wordless-screen', sev: 'FAIL', what: 'at 1440, motion on, walked half a screen a step from half a screen down: two steps in a row with no line of text of 16px or more on the screen (under the nav, 30% opacity or more, under no picture; a held stage’s beat counts its own words at any size)' },
     { id: 'picture-overlap', sev: 'FAIL', what: 'at 1440, motion on, walked half a screen a step: two photographs or films that overlap, or touch with no air between them from two sections, at a resting step (a collage, data-overlap, a held stage’s own pictures and an opening move aside); a fixed or sticky part of the hero still on the screen after the hero has left it' },
     { id: 'forms-twice', sev: 'WARN', what: 'more than one form or booking widget outside the nav, or a practical scene within the first three screens after the hero (not on a tool); the order pad of a shop (choice controls only: radio, select, a count, an add button; no text, email or phone field) is no form scene' },
@@ -1133,6 +1149,7 @@ export const studyMod = {
     'stage-beats-size': 'set each beat’s own line at the kit’s beat size (--ar-beat, 24px and up, about 32px at 1440: an h3 in the step) and the beat that carries the page’s peak at the statement size (.h-statement); a body line sits under it, never alone',
     'stage-beats-box': 'keep the held picture or window one size and place for the whole hold: the states cross in one frame of one size (absolute, inset 0), a camera moves inside its frame (.ar-cam: a photograph scales 1.0 to 1.08, a drawing may go closer, the frame still), never a frame that jumps from inset to the edge',
     'stage-beats-edge': 'stand the held picture in the grid (6 or 7 of the 12 columns, inside the page’s container): no data-bleed and no bleed off a side on a held stage; a picture over 55% of the screen holds 1.5 screens at most (references/architecture.md)',
+    'ground-drift': 'hold one ground through a held stage on a dark page: the kit holds day-journey at its first ground there (architecture.js sets data-ar-hold on a dark stage or a page that is no place); never set --ar-day-b and -c to a lighter or warmer tone of a dark ground (references/architecture.md, day-journey)',
     'ground-grey': 'keep the hue on the way from day to dusk: set the hold’s grounds on the stage (day-journey: --ar-day-a, -b and -c, the morning, midday and evening grounds of the palette; the kit holds the hue between them, a taupe or a sand at the middle) and never a grey of the ground mixed with the ink; an hour takes no data-ground of its own over the stage (references/architecture.md, day-journey)',
     'wordless-screen': 'give every screen its line: an opening brings the landing section’s heading in by half its move (openings.js does); a held stage crosses the next beat’s words in as the last leave (never a half or a ground left empty between beats); a full-bleed photograph carries its own line (a statement, a caption at 16px or more); a stub of a picture with nothing beside it is cut, or its section shortened (references/motion.md, Words on every screen)',
     'picture-overlap': 'give each photograph its own place: air between two pictures of two sections (the section’s padding, never a negative margin or a picture bled into its neighbour), one picture over another only in a dealt collage (data-overlap on the piece that crosses)',

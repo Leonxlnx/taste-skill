@@ -244,6 +244,24 @@
     for (const ev of ['keydown', 'pointerdown', 'touchstart', 'hashchange']) addEventListener(ev, stop, { passive: true });
   }
 
+  /* ---- the day's ground (day-journey): the path from the morning ground to the evening one is a light place page's
+     dusk; on a dark stage (its first ground dark: a dark page, the opposite ground of a light one) or a page that is no
+     place (html data-type other than place) the ground holds, data-ar-hold on the track (clean-9c item 2; r25 Tracewell f8-9: a request's 2.31 seconds
+     drifted from near-black to olive-brown before the white pricing). A track that carries data-ar-hold or
+     data-ar-path="on" keeps what it says ---- */
+  for (const t of tracks) {
+    if (!t.el.matches('.ar-day') || t.el.hasAttribute('data-ar-hold') || t.el.getAttribute('data-ar-path') === 'on') continue;
+    const probe = document.createElement('i');
+    probe.style.cssText = 'position:absolute;width:1px;height:1px;background:var(--ar-day-a)';
+    t.el.appendChild(probe);
+    const m = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/.exec(getComputedStyle(probe).backgroundColor);
+    probe.remove();
+    const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+    const lum = m ? 0.2126 * lin(+m[1]) + 0.7152 * lin(+m[2]) + 0.0722 * lin(+m[3]) : 1;
+    const type = d.getAttribute('data-type');
+    if (lum < 0.36 || (type && type !== 'place')) t.el.setAttribute('data-ar-hold', '');
+  }
+
   mq.addEventListener('change', mode);
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', () => { clearTimeout(measure.t); measure.t = setTimeout(measure, 120); });

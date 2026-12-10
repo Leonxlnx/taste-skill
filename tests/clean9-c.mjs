@@ -7,6 +7,10 @@
 //           the page ground and a coloured block filled by a picture beside the words pass, as does the kit's field
 //           (--field-line) on a dark panel; the deal puts a calm page's one block on a scene its content fills (a split
 //           or an object, never a practical, quiet or display scene) and a loud page's pair never on a practical scene
+//   item 2  on a dark page the held stage's ground holds: the kit's day-journey on a dark stage (r25 Tracewell's
+//           near-black request clock) and on a page that is no place keeps its first ground through the hold
+//           (data-ar-hold), a light place page's evening still runs its warm path; ground-grey FAILs the dark stage
+//           that drifts (the r25 path: near-black to an olive-brown) and the r25 Tracewell page itself
 //   TASTE_SKILL_TMP=<dir> node tests/clean9-c.mjs [--only 1,2,...]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -149,6 +153,46 @@ try {
     }
     assert.ok(calmN > 0 && loudN > 0, 'blocks dealt: calm ' + calmN + ', loud ' + loudN);
     ok('item 1: the deal: a calm page\'s block on a split or an object scene (' + calmN + ' of 40 row sets), never a form, prices or a lone line; a loud page\'s pair never on a practical scene (' + loudN + ')');
+  }
+  // ---------------------------------------------------------------- item 2: on a dark page the held stage's ground holds
+  if (want(2)) {
+    const { open, page } = await browser();
+    const study = await import(pathToFileURL(path.join(skill, 'scripts', 'study-checks.mjs')).href);
+    // r25 Tracewell's palette: a light page whose request clock stands on the near-black opposite ground
+    const pal = '--p-bg:#fcfcfc;--p-surface:#f0f0f0;--p-ink:#26251e;--p-muted:#555;--p-accent:#0a42d1;--p-accent-ink:#fff;--p-action:#0a42d1;--p-action-ink:#fff;--p-inv-bg:#26251e;--p-inv-surface:#3a382e;--p-inv-ink:#fcfcfc;--p-inv-muted:#c8c8c8;--p-inv-action:#fcfcfc;--p-inv-action-ink:#26251e';
+    const beats = [['0 s', 'One checkout, nine spans'], ['1.42 s', '1.42 seconds in the queue'], ['2.31 s', 'The wait goes to the top']];
+    const stage = (type, own, attrs = '') => `<!doctype html><html lang="en" data-type="${type}" data-architecture="day-journey"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tracewell: a request</title><link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/layout/layout.css"><link rel="stylesheet" href="assets/architecture/architecture.css"><style>:root{${pal};--font-display:system-ui;--font-text:system-ui} ${own}</style></head><body>
+<header class="nav"><div class="wrap nav__bar"><a class="nav__logo" href="#top">Tracewell</a></div></header><main id="top"><section class="hero ground-inverse" style="min-height:100vh;padding:160px 64px"><h1>Find the span that made it slow</h1></section>
+<div class="ar-day ground-inverse" id="day" data-ar-track data-ar-steps data-ar-from="0" data-ar-to="2.31" data-ground="--p-inv-bg"${attrs}><div class="ar-stage ar-day__stage">${beats.map((b, i) => `<figure class="ar-plate" data-ar-state="${i}" style="background:var(--p-inv-surface)"><p style="padding:40px">${b[0]}</p></figure>`).join('')}<div class="ar-day__bar" aria-hidden="true"><div>${beats.map(([h]) => `<span>${h}</span>`).join('')}<span class="ar-day__hand" data-ar-clock></span></div></div></div>${beats.map(([h, w], i) => `<section class="ar-hour ar-step" id="b${i}" data-ar-step="${i}"><div class="ar-hour__text"><h2>${w}</h2><p>One or two sentences with a fact.</p></div></section>`).join('')}</div>
+<section style="min-height:100vh;padding:120px 64px"><h2>Free to self-host</h2></section></main><script type="module" src="assets/system.js"></script><script defer src="assets/architecture/architecture.js"></script></body></html>`;
+    const walk = async (file, html) => { const w = await open(file, html); try { const hold = await w.ev('document.querySelector("#day").hasAttribute("data-ar-hold")'); const X = await w.ev('(' + study.stageBeatsWalk.toString() + ')()'); return { hold, X, F: study.stageBeatFindings(X) }; } finally { await w.close(); } };
+    // the builder's r25 path: the stage's grounds set from the near-black to a lighter, warmer tone of it
+    const r25path = '.ar-day{--ar-day-a:var(--p-inv-bg);--ar-day-b:color-mix(in oklab, var(--p-inv-bg) 72%, var(--p-inv-surface));--ar-day-c:var(--p-inv-surface)}';
+    const kit = await walk('i2-kit.html', stage('software', r25path));
+    assert.ok(kit.hold, 'the kit holds a dark stage: data-ar-hold');
+    assert.deepEqual(kit.F.filter((f) => f.check === 'ground-grey').map((f) => f.msg), [], 'the held dark stage keeps its ground');
+    const g = kit.X.tracks[0].grounds.map((x) => x.rgb.join(','));
+    assert.equal(new Set(g).size, 1, 'one ground at every resting step: ' + g.join(' '));
+    const drift = await walk('i2-drift.html', stage('software', r25path, ' data-ar-path="on"'));
+    assert.ok(!drift.hold && drift.F.some((f) => f.check === 'ground-grey' && f.sev === 'FAIL' && /starts on a dark ground/.test(f.msg)), 'the r25 path on a dark stage FAILs ground-grey: ' + drift.F.map((f) => f.check + ': ' + f.msg).join(' | '));
+    // a light place page's evening keeps its path; a light software page holds
+    const light = '.ar-day{--ar-day-a:var(--p-bg);--ar-day-b:var(--p-surface);--ar-day-c:color-mix(in oklab, var(--p-bg) 60%, var(--p-inv-bg))}';
+    const lightStage = (type) => stage(type, light).replace(/ class="ar-day ground-inverse"/, ' class="ar-day"').replace(' data-ground="--p-inv-bg"', '');
+    const place = await walk('i2-place.html', lightStage('place'));
+    assert.ok(!place.hold, 'a light place page runs its dusk path');
+    assert.ok(new Set(place.X.tracks[0].grounds.map((x) => x.rgb.join(','))).size > 1 && !place.F.some((f) => f.check === 'ground-grey'), 'the light place path moves and passes: ' + place.F.map((f) => f.msg).join(' | '));
+    const soft = await walk('i2-soft.html', lightStage('software'));
+    assert.ok(soft.hold, 'a page that is no place holds its ground');
+    ok('item 2: the kit holds a dark stage\'s ground (' + g[0] + ' at ' + g.length + ' resting steps) and a software page\'s; a light place page keeps its dusk path; ground-grey FAILs the r25 near-black to olive-brown path (' + drift.F.find((f) => f.check === 'ground-grey').msg.slice(0, 120) + ')');
+    const dir = r25('r25-opus-tracewell');
+    if (dir) {
+      const t = await page(dir);
+      try {
+        const X = await t.ev('(' + study.stageBeatsWalk.toString() + ')()'), F = study.stageBeatFindings(X).filter((f) => f.check === 'ground-grey');
+        assert.ok(F.some((f) => f.sev === 'FAIL' && /#day/.test(f.sel)), 'r25 Tracewell: ground-grey on #day: ' + study.stageBeatFindings(X).map((f) => f.check + ' ' + f.msg).join(' | '));
+        ok('item 2: the r25 Tracewell page: ' + F[0].msg.slice(0, 150));
+      } finally { await t.close(); }
+    } else console.log('skip - item 2: the r25 Tracewell page is not on this machine');
   }
 } catch (e) { failed = e; }
 finally {

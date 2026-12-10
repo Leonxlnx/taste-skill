@@ -110,7 +110,11 @@ it is held, and the bar keeps the time. The stage carries the day's ground: `--a
 a dark brown through a dead grey, `#c9c5c1`, the ground mixed with a fifth of the ink): where the
 mix is a warm mid-tone it keeps `--ar-day-floor` (.022) of chroma and a hue of 60 to 95 degrees, a
 taupe or a sand, never a grey; a grey page stays grey. Never set a grey (the ground mixed with the
-ink) as one of the three. The hand of the bar clears the hour labels: a label it passes over steps
+ink) as one of the three. The path is a light place page's dusk (clean-9c; r25 Tracewell f8-9: a
+request's 2.31 seconds drifted from near-black to an olive-brown before the white pricing): on a dark
+stage (its first ground dark, a dark page or the opposite ground of a light one) or a page that is no
+place, the ground holds at `--ar-day-a` through the whole hold (`architecture.js` sets `data-ar-hold`;
+`data-ar-path="on"` asks for the path), and `ground-grey` FAILs a hold that starts dark and drifts. The hand of the bar clears the hour labels: a label it passes over steps
 back. The gate's `ground-grey` FAILs a hold that starts on a warm ground and stands on a neutral grey
 mid-tone.
 
