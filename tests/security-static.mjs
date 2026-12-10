@@ -144,6 +144,35 @@ const NAMED = hostsIn(section('### Hosts that are only named'));
   const missing = [...lib].filter((h) => !SENT.has(h)), extra = [...SENT].filter((h) => !lib.has(h));
   check(!missing.length && !extra.length, 'scripts/lib/net.mjs fetches from exactly the hosts SECURITY.md lists', `not in SECURITY.md: ${missing.join(', ')}; not in net.mjs: ${extra.join(', ')}`);
   check(!net.allowedHost('https://example.org/x') && !net.allowedHost('http://picsum.photos/id/1/10/10') && net.allowedHost('https://picsum.photos/id/1/10/10'), 'net.mjs refuses a host off its list and plain http');
+  // v2.5.5 security 7: a request had no time and no size of its own (icons.mjs, type.mjs and bake.mjs passed none): a host
+  // that stalled held the script, one that sent without end filled its memory. Run against a stub of fetch, no network
+  const realFetch = globalThis.fetch;
+  const zeros = (bytes) => new ReadableStream({ pull(c) { if (bytes <= 0) return c.close(); const n = Math.min(65536, bytes); bytes -= n; c.enqueue(new Uint8Array(n)); } });
+  const fails = async (fn) => { try { await fn(); return ''; } catch (e) { return String(e && e.message); } };
+  try {
+    check(net.TIMEOUT_MS >= 10000 && net.TIMEOUT_MS <= 180000 && net.MAX_BYTES >= 8 * 2 ** 20 && net.MAX_BYTES <= 128 * 2 ** 20, `net.mjs has a default time (${net.TIMEOUT_MS / 1000} s) and size (${net.MAX_BYTES / 2 ** 20} MiB) for every request`);
+    let seen = null;
+    globalThis.fetch = async (u, init) => { seen = init; return new Response(zeros((net.MAX_BYTES || 32 * 2 ** 20) + 1)); };
+    let err = await fails(async () => (await net.request('https://picsum.photos/id/1/10/10')).arrayBuffer());
+    check(seen && seen.signal instanceof AbortSignal && /^net: picsum\.photos sent .*over the \d+-byte cap/.test(err), 'a request with no signal of its own gets the default time, and a body past the default size stops it with a net: error', err);
+    globalThis.fetch = async () => new Response('x', { headers: { 'content-length': String(2 ** 31) } });
+    err = await fails(() => net.request('https://fonts.gstatic.com/s/x.ttf'));
+    check(/^net: fonts\.gstatic\.com sent .*over the/.test(err), 'a content-length over the size is refused before its body is read', err);
+    globalThis.fetch = async () => new Response(zeros(3e6));
+    const whole = await (await net.request('https://upload.wikimedia.org/x.jpg', { maxBytes: 4e6 })).arrayBuffer();
+    err = await fails(async () => (await net.request('https://upload.wikimedia.org/x.jpg', { maxBytes: 1e6 })).arrayBuffer());
+    check(whole.byteLength === 3e6 && /over the 1000000-byte cap/.test(err), 'the caller sets another size (init.maxBytes): under it the body arrives whole, past it the read stops', err);
+    // a stub that never answers holds no socket, and AbortSignal.timeout's timer keeps no process alive: a timer of the
+    // test's own does, as a real connection would
+    globalThis.fetch = (u, init) => { const hold = setTimeout(() => {}, 10000); return new Promise((res, rej) => init.signal.addEventListener('abort', () => { clearTimeout(hold); rej(init.signal.reason); })); };
+    const t0 = Date.now();
+    err = await fails(() => net.request('https://commons.wikimedia.org/w/api.php', { timeoutMs: 300 }));
+    const ms = Date.now() - t0;
+    check(ms < 5000 && /^net: commons\.wikimedia\.org did not answer within/.test(err), `a host that never answers stops at the caller's time (init.timeoutMs) with a net: error (${ms} ms)`, err);
+    const own = AbortSignal.timeout(200);
+    err = await fails(() => net.request('https://commons.wikimedia.org/w/api.php', { signal: own }));
+    check(err && !/^net:/.test(err), 'a caller\'s own signal is kept, and its timeout stays its own error (photos.mjs retries on it)', err);
+  } finally { globalThis.fetch = realFetch; }
   const known = new Set([...SENT, ...LOADED, ...NAMED]);
   const unknown = [];
   for (const f of skillFiles.filter((x) => /\.(mjs|cjs|js|css|html)$/.test(x) && !/lab-bundle\.js$/.test(x))) {

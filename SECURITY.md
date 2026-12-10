@@ -42,7 +42,7 @@ A page is served to that browser over http, because Chrome runs no module script
 
 ## What it fetches, and from where
 
-Every request the scripts send goes through `skills/taste-skill/scripts/lib/net.mjs`, which refuses any host not in this table, and checks every redirect.
+Every request the scripts send goes through `skills/taste-skill/scripts/lib/net.mjs`, which refuses any host not in this table, checks every redirect, and gives each request a time (60 s) and a body size (32 MiB) unless the script names others (`bake.mjs`: 180 s and 128 MiB for one Overpass query).
 
 ### Requests the scripts send
 

@@ -63,6 +63,8 @@ async function overpass() {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json', 'User-Agent': 'taste-skill fx-map bake (one static map per site)' },
       body: 'data=' + encodeURIComponent(QUERY),
+      // the query may run 120 s on the server ([timeout:120]); a dense city's streets with their geometry run to tens of MiB
+      timeoutMs: 180000, maxBytes: 128 * 1024 * 1024,
     });
     if (r.ok) {
       const j = await r.json();

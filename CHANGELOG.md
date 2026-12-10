@@ -56,6 +56,7 @@ Pages built on 2.5.4 shared one module: a small heading top left, a lead, boxed 
 - fx-map's `bake.mjs` writes `<` as `\u003c`, so its JSON is safe pasted inline in a `<script>`: an OpenStreetMap street or station name with `</script>` ended the script element there.
 - The command the gate's polish step tells the agent to run holds the page, URL and root in single quotes: a project folder named `$(...)` or a `build.json` URL with `;` ran in the agent's shell.
 - Every ffmpeg input is opened with `-protocol_whitelist file,pipe`: a photograph a project's `credits.json` lists is read as a file, never as a URL, a `concat:` or a playlist whose segments come from the web or a `data:` URI.
+- Every request `scripts/lib/net.mjs` sends has a time (60 s, redirects and body included) and a size (32 MiB of body, counted as it arrives); a caller sets others (`timeoutMs`, `maxBytes`; `bake.mjs` gives Overpass 180 s and 128 MiB): a host that stalled held `icons.mjs`, `type.mjs` and `bake.mjs`, and one that sent without end filled their memory.
 
 ## 2.5.4 - unreleased
 
