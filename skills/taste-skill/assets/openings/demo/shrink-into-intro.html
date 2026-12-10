@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-type="place" data-radius="sharp" data-buttons="solid" data-curve="out">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fjord House: six rooms at the end of Dýrafjörður · opening demo</title>
+<meta name="description" content="Demo of the shrink-into-intro opening: the hero photograph shrinks into the intro's picture while three more photographs cross on the way.">
+<script>(d=>{d.classList.add('m-enter');const done=()=>d.classList.add('m-enter-done'),t=setTimeout(done,1200);addEventListener('DOMContentLoaded',()=>{clearTimeout(t);setTimeout(done,100)},{once:true})})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../system.css">
+<link rel="stylesheet" href="../../motion/motion.css">
+<link rel="stylesheet" href="../../layout/layout.css">
+<link rel="stylesheet" href="../../layout/heroes-a.css">
+<link rel="stylesheet" href="../openings.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --p-bg: #f4f2ee; --p-surface: #e9e6df; --p-ink: #1c1d1b; --p-muted: #5e605b; --p-accent: #1c1d1b; --p-accent-ink: #f4f2ee; --p-action: #1c1d1b; --p-action-ink: #f4f2ee;
+          --font-display: "Instrument Sans", system-ui, sans-serif; --font-text: "Instrument Sans", system-ui, sans-serif; --display-weight: 400; --display-tracking: -0.02em; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Fjord House</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#rooms">Rooms</a></div>
+      <div class="nav__item"><a class="nav__link" href="#road">Getting here</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#book">Book a room</a></div>
+  </div>
+</header>
+<main id="top">
+  <!-- the dealt hero (hero-bleed-foot-left), with the opening laid on it: data-opening, and the photographs that cross on
+       the way, from the valley to the room the picture lands on -->
+  <section class="hero hero--bleed-foot-left" data-opening="shrink-into-intro" data-enter="fade" data-hero-scale="quiet" aria-labelledby="hero-h">
+    <img class="hero__bg" src="../../photos/img/m111881197-2400.webp" srcset="../../photos/img/m111881197-1200.webp 1200w, ../../photos/img/m111881197-2400.webp 2400w" sizes="100vw" width="2400" height="1234" alt="The valley falling to a grey fjord between rust and moss slopes" style="--ly-pos: 50% 40%" fetchpriority="high">
+    <img data-op-cross src="../../photos/img/m108358720-2400.webp" srcset="../../photos/img/m108358720-1200.webp 1200w, ../../photos/img/m108358720-2400.webp 2400w" sizes="100vw" width="2400" height="1314" alt="" loading="lazy" style="--ly-pos: 40% 60%">
+    <img data-op-cross src="../../photos/img/m62222857-2400.webp" srcset="../../photos/img/m62222857-1200.webp 1200w, ../../photos/img/m62222857-2400.webp 2400w" sizes="100vw" width="2400" height="1655" alt="" loading="lazy" style="--ly-pos: 62% 55%">
+    <img data-op-cross src="../../photos/img/m62126290-2400.webp" srcset="../../photos/img/m62126290-1200.webp 1200w, ../../photos/img/m62126290-2400.webp 2400w" sizes="100vw" width="2400" height="1600" alt="" loading="lazy">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text" data-enter-copy>
+        <h1 id="hero-h">Six rooms at the end of the fjord</h1>
+        <div class="hero__foot">
+          <p class="hero__lead">A guesthouse in Dýrafjörður, in the Westfjords. Open from May to September.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#book">Book a room</a></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- the opening's other half: the intro, held under the hero; the picture lands on [data-op-land] -->
+  <section class="section" data-op-next id="house" aria-labelledby="house-h">
+    <div class="op-stage">
+      <div class="wrap op-intro">
+        <div class="op-intro__text">
+          <h2 id="house-h">A house by the water</h2>
+          <p>One long table, a stove and six rooms facing the fjord. The road ends at our door; the next village is forty minutes away.</p>
+          <a class="link" href="#rooms">See the rooms</a>
+        </div>
+        <figure class="op-intro__pic" data-op-land><img src="../../photos/img/m62126290-1800.webp" srcset="../../photos/img/m62126290-1200.webp 1200w, ../../photos/img/m62126290-1800.webp 1800w" sizes="50vw" width="1800" height="1200" alt="The timber-lined sitting room, low sofas facing a wall of windows on the water" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dm-section" id="rooms" aria-labelledby="rooms-h">
+    <div class="wrap">
+      <div class="dm-head"><h2 id="rooms-h">Six rooms, two floors</h2><p>Every room has its own bathroom and a window on the fjord. Breakfast is in the price.</p></div>
+      <ul class="dm-list">
+        <li><b>Double, ground floor</b><span>3 rooms · 190 €</span></li>
+        <li><b>Twin under the roof</b><span>2 rooms · 170 €</span></li>
+        <li><b>The corner room</b><span>1 room · 230 €</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section dm-section" id="road" aria-labelledby="road-h">
+    <div class="wrap">
+      <div class="dm-head"><h2 id="road-h">Getting here</h2><p>Five hours by car from Reykjavík, or a flight to Ísafjörður and fifty minutes on the coast road. We meet the evening flight.</p></div>
+      <div class="btn-row" id="book"><a class="btn btn--primary" href="#top">Book a room</a><a class="link" href="#top">stay@fjordhouse.is</a></div>
+    </div>
+  </section>
+</main>
+<footer class="dm-foot"><div class="wrap"><span>Fjord House · demo of the opening shrink-into-intro</span><span>Photographs: Barry Marsh (Public Domain Mark), Cem Sagisman, Simon Rae (CC0, Wikimedia Commons)</span></div></footer>
+<script type="module" src="../../system.js"></script>
+<script type="module" src="../../motion/motion.js"></script>
+<script type="module" src="../../layout/heroes-a.js"></script>
+<script defer src="../openings.js"></script>
+</body>
+</html>

@@ -21,7 +21,7 @@
   "reduced": "The photograph stands.",
   "phone": "The film look runs on a phone too (one picture, a filter and a transform, once); the print look shows the photograph.",
   "maxPerPage": 1,
-  "weight": 1,
+  "weight": 0,
   "needs": {
     "photo": true,
     "picture": "one photograph with a clear subject, half the container wide or more: the section's subject, not a thumbnail"
@@ -44,5 +44,6 @@
       "wait": 2600
     }
   },
-  "phoneRuns": true
+  "phoneRuns": true,
+  "retired": "Not dealt (motion-1, 10 Dec): no admired site develops a photograph (0 of 14), a film effect that carries no beat of the story. The folder stays for reference."
 }

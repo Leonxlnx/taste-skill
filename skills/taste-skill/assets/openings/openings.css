@@ -1,0 +1,187 @@
+/* taste-skill openings.css - the five opening moves (references/motion.md, The opening; assets/openings/index.json).
+
+   One move on the subject at the top of the page, as the admired sites make it (motion-refs, 10 Dec): the hero's own
+   picture moves within the first one or two screens of scroll, in three to five beats, and everything after it is calm.
+   It is laid on the dealt hero (data-opening on its <section>) and the section after it (data-op-next): the hero keeps
+   its template, so the first screen reads complete before any scroll, and nothing here moves until openings.js sets
+   html.op-on (768px and wider, no reduced motion, not a still). Without it each page is a plain stack: the hero, then the
+   next section with its own picture in its place.
+
+     shrink-into-intro   (Vineyard, PDA) the full-screen photograph shrinks to the intro's picture, 3 to 5 photographs
+                         crossing on the way for a place, one for a studio; the intro's heading waits beside it
+     camera-push         (Mercury, ERA) the picture goes in about its subject 1 to 1.6-2; the words leave by 0.3; the next
+                         chapter (its picture, the product's own view) arrives from 0.7
+     reel-from-words     (Exo Ape, Rejouice) the picture between or under the words of the line opens to the whole screen
+                         while the words part 30 to 40vw; the next section's film plays at that size
+     sheet-rises         (Tengile, Terminal, White Desert) the picture holds while the next section rises over it with a
+                         shaped top edge: fog, a straight edge with a notch, or the subject's own line
+     object-assembles    (Otto, Rivian) the section after the hero holds the product's drawn outline: 4 to 6 beats of 0.7
+                         screen, one word a beat, the strokes drawn, the parts apart and back, the photograph at the end
+
+   One curve for every timed move here: expo-out, 700 to 1600ms (motion-refs, 9 of 14). The scroll-scrubbed parts take
+   the scroll's own pace. */
+:root { --op-ease: cubic-bezier(.19, 1, .22, 1); }
+
+/* ---------------------------------------------------------------- the stack (no opening: phones, reduced motion, still) */
+main > [data-opening] [data-op-cross] { display: none; }
+[data-op-next] .op-edge { display: none; }
+/* the reel in the line: a small picture between the words where the opening runs; on a phone the line stands alone and
+   the next section shows the film */
+[data-op-reel] { display: inline-block; position: relative; vertical-align: middle; width: var(--op-reel-w, 3.2em); aspect-ratio: 16 / 10; margin: 0 .18em; overflow: clip; }
+[data-op-reel] > :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 767px), (prefers-reduced-motion: reduce) { [data-op-reel] { display: none; } }
+html:not(.op-on) [data-op-word] { margin: 0; }
+
+/* ---------------------------------------------------------------- the held hero (every opening but the assembly) */
+html.op-on main > [data-opening]:not([data-opening="object-assembles"]) { position: sticky; top: 0; z-index: 2; pointer-events: none; }
+html.op-on main > [data-opening]:not([data-opening="object-assembles"]) :is(a, button, input, select, textarea, summary, label, [tabindex]) { pointer-events: auto; }
+/* at the end it scrolls on with the next section, where the held stage let it go */
+html.op-on main > [data-opening][data-op-done]:not([data-opening="sheet-rises"], [data-opening="object-assembles"]) { position: relative; translate: 0 var(--op-travel); }
+/* what leaves: the hero's words and anything else that is not the moving picture, by 0.3 of the way, a short lift as
+   they go; once gone they take no pointer and no focus */
+html.op-on main > [data-opening] .op-leaves { opacity: calc(1 - var(--op-fade, 0)); translate: 0 calc(var(--op-fade, 0) * -40px); }
+html.op-on main > [data-opening][data-op-gone] .op-leaves { visibility: hidden; }
+
+/* ---------------------------------------------------------------- shrink-into-intro */
+html.op-on main > [data-opening="shrink-into-intro"] { background: transparent; }
+html.op-on main > [data-opening="shrink-into-intro"] :is(.hero__bg, [data-op-picture], [data-op-cross]) { will-change: transform, clip-path; }
+/* the crossing pictures lie over the hero's own, as large; each comes in over 320ms as its 0.3 screen arrives */
+html.op-on main > [data-opening="shrink-into-intro"] [data-op-cross] {
+  display: block; position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; max-width: none;
+  object-fit: cover; object-position: var(--ly-pos, 50% 50%); opacity: 0; transition: opacity 320ms var(--op-ease);
+}
+html.op-on main > [data-opening="shrink-into-intro"] [data-op-cross].is-on { opacity: 1; }
+
+/* ---------------------------------------------------------------- camera-push */
+html.op-on main > [data-opening="camera-push"] :is(.hero__bg, [data-op-picture]) { will-change: transform; }
+/* a framed picture (a product window) grows past its frame and over the page */
+html.op-on main > [data-opening="camera-push"] { overflow: clip; }
+
+/* ---------------------------------------------------------------- reel-from-words */
+html.op-on main > [data-opening="reel-from-words"] [data-op-reel] { overflow: visible; }
+html.op-on main > [data-opening="reel-from-words"] :is([data-op-reel], [data-op-picture]) > :is(img, video),
+html.op-on main > [data-opening="reel-from-words"] :is(img, video)[data-op-picture] {
+  position: absolute; z-index: 0; object-fit: cover; will-change: transform, clip-path;   /* openings.js lays it out whole over the screen */
+}
+html.op-on main > [data-opening="reel-from-words"] [data-op-word] { position: relative; z-index: 1; display: inline-block; opacity: calc(1 - var(--op-out, 0)); }
+html.op-on main > [data-opening="reel-from-words"][data-op-handed] :is([data-op-reel], [data-op-picture]) :is(img, video),
+html.op-on main > [data-opening="reel-from-words"][data-op-handed] :is(img, video)[data-op-picture] { visibility: hidden; }
+
+/* ---------------------------------------------------------------- the next section, held under or over the hero */
+html.op-on main > [data-opening]:is([data-opening="shrink-into-intro"], [data-opening="camera-push"], [data-opening="reel-from-words"]) + [data-op-next] {
+  position: relative; margin-top: calc(-1 * var(--op-hero-h, 100svh)); min-height: calc(var(--op-travel, 150svh) + 100svh); padding-block: 0;
+}
+html.op-on main > [data-opening]:is([data-opening="shrink-into-intro"], [data-opening="camera-push"], [data-opening="reel-from-words"]) + [data-op-next] > .op-stage {
+  position: sticky; top: 0; height: 100svh; display: grid; align-content: center;
+}
+/* shrink: the intro lies under the hero; the picture lands in it; its words wait hidden until it has landed */
+html.op-on main > [data-opening="shrink-into-intro"] + [data-op-next] { z-index: 1; }
+html.op-on main > [data-opening]:is([data-opening="shrink-into-intro"], [data-opening="camera-push"]) + [data-op-next] :is(.op-intro__text, .op-chapter__text) {
+  opacity: 0; translate: 0 16px; visibility: hidden; transition: opacity 300ms var(--op-ease), translate 300ms var(--op-ease), visibility 0s linear 300ms;
+}
+html.op-on main > [data-opening]:is([data-opening="shrink-into-intro"], [data-opening="camera-push"]) + [data-op-next][data-op-landed] :is(.op-intro__text, .op-chapter__text) {
+  opacity: 1; translate: 0 0; visibility: visible; transition: opacity 800ms var(--op-ease), translate 1000ms var(--op-ease), visibility 0s;
+}
+/* push: the next chapter comes over the pushed picture from 0.7 */
+html.op-on main > [data-opening="camera-push"] + [data-op-next] { z-index: 3; }
+html.op-on main > [data-opening="camera-push"] + [data-op-next] > .op-stage {
+  --op-arrive: clamp(0, calc((var(--op-p, 0) - .7) / .26), 1);
+  opacity: var(--op-arrive); background: var(--bg); pointer-events: none;
+}
+html.op-on main > [data-opening="camera-push"] + [data-op-next] > .op-stage:not(:has(> [data-chapter="photo"])) { translate: 0 calc((1 - var(--op-arrive)) * 32px); }
+/* the room behind the door settles as it arrives, the step through it */
+html.op-on main > [data-opening="camera-push"] + [data-op-next] .op-chapter__pic > img { scale: calc(1.08 - .08 * var(--op-arrive)); }
+html.op-on main > [data-opening="camera-push"] + [data-op-next][data-op-in] > .op-stage { pointer-events: auto; }
+/* reel: the film the reel became, shown the moment the reel fills the screen */
+html.op-on main > [data-opening="reel-from-words"] + [data-op-next] { z-index: 3; background: transparent; }
+html.op-on main > [data-opening="reel-from-words"] + [data-op-next] > .op-stage { visibility: hidden; }
+html.op-on main > [data-opening="reel-from-words"][data-op-handed] + [data-op-next] > .op-stage { visibility: visible; }
+
+/* ---------------------------------------------------------------- sheet-rises */
+html.op-on main > [data-opening="sheet-rises"] { margin-bottom: var(--op-gap, 0px); }
+html.op-on main > [data-opening="sheet-rises"][data-op-done] { visibility: hidden; }
+html.op-on main > [data-opening="sheet-rises"] + [data-op-next] { position: relative; z-index: 3; background: var(--bg); }
+/* everything after the sheet covers the held picture too (a sheet shorter than the screen would show it below) */
+html.op-on main > [data-opening="sheet-rises"] ~ :not([data-op-next]) { position: relative; z-index: 3; background-color: var(--bg); }
+html.op-on [data-op-next] > .op-edge { display: block; position: absolute; left: 0; right: 0; bottom: 100%; pointer-events: none; color: var(--bg); }
+/* fog: a soft rise of the next section's own ground, half a screen tall (White Desert) */
+html.op-on [data-op-next] > .op-edge[data-edge="fog"] {
+  height: 55vh; background: linear-gradient(to bottom, transparent 0%, color-mix(in oklab, var(--bg) 18%, transparent) 30%, color-mix(in oklab, var(--bg) 62%, transparent) 62%, color-mix(in oklab, var(--bg) 92%, transparent) 88%, var(--bg) 100%);
+}
+/* a straight edge with one notch in its middle (Terminal): 32px high, the notch 440px wide with 45-degree shoulders */
+html.op-on [data-op-next] > .op-edge[data-edge="notch"] {
+  height: 32px; background: var(--bg);
+  clip-path: polygon(0 100%, calc(50% - 252px) 100%, calc(50% - 220px) 0, calc(50% + 220px) 0, calc(50% + 252px) 100%, 100% 100%);
+}
+/* the subject's own line (a horizon, a roofline): an inline svg of it, filled in the next section's ground */
+html.op-on [data-op-next] > .op-edge[data-edge="line"] { height: var(--op-edge-h, 96px); }
+[data-op-next] > .op-edge[data-edge="line"] > svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+
+/* ---------------------------------------------------------------- object-assembles: the stage after the hero
+   The product photograph in its parts: the same cut-out picture once a part ([data-op-part], each cut by its own
+   clip-path polygon in percent), lying apart over the stage from the first frame and brought together a part a beat;
+   a short list names a part a beat at the stage's foot. Only the photograph, never a drawing beside it. Without the
+   opening the photograph stands whole with the list under it. */
+.op-build { position: relative; display: grid; gap: var(--s-6); }
+.op-build > h2 { margin: 0; }
+.op-build__object { position: relative; margin: 0; width: min(100%, 640px); justify-self: center; }
+.op-build__object > img { display: block; width: 100%; height: auto; }
+.op-build__object > [data-op-part] { display: none; }
+.op-build__says { display: grid; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+.op-build__says > li { display: grid; gap: var(--s-1); }
+.op-build__says b { font: 500 var(--t-h3)/1.25 var(--font-display); }
+.op-build__says span { color: var(--muted); max-width: 40ch; }
+html.op-on main > [data-opening="object-assembles"] + [data-op-next] { min-height: calc(var(--op-travel, 280svh) + 100svh); padding-block: 0; }
+html.op-on main > [data-opening="object-assembles"] + [data-op-next] > .op-stage { position: sticky; top: 0; height: 100svh; }
+html.op-on .op-build { height: 100%; grid-template-rows: auto 1fr auto; padding-block: calc(var(--nav) + var(--s-6)) var(--s-8); align-items: center; }
+html.op-on .op-build__object { overflow: visible; contain: none; width: min(50vw, calc((100svh - 2 * var(--nav) - 220px) * var(--op-aspect, 1.16)), 720px); }
+html.op-on .op-build__object > img:not([data-op-part]) { visibility: hidden; }
+html.op-on .op-build__object > [data-op-part] { display: block; position: absolute; inset: 0; width: 100%; height: 100%; will-change: translate; }
+/* one word a beat: the beat's own word and line come up in place of the last one's */
+html.op-on .op-build__says { position: relative; min-height: 4.5em; }
+html.op-on .op-build__says > [data-op-say] { position: absolute; left: 0; bottom: 0; opacity: 0; translate: 0 20px; transition: opacity 700ms var(--op-ease), translate 1000ms var(--op-ease); }
+html.op-on .op-build__says > [data-op-say].is-on { opacity: 1; translate: 0 0; }
+
+/* ---------------------------------------------------------------- the opening's other half: the next section's parts */
+/* shrink-into-intro: the intro's words on columns 1 to 4, its picture (where the hero's lands) on 6 to 12, about half
+   the width and two thirds of the screen's height, their feet on one line */
+.op-intro { display: grid; gap: var(--s-6); }
+.op-intro__text { display: grid; gap: var(--s-4); align-content: end; }
+.op-intro__text > * { margin: 0; }
+.op-intro__text p { color: var(--muted); max-width: 38ch; }
+.op-intro__pic { margin: 0; overflow: clip; aspect-ratio: 4 / 3; }
+.op-intro__pic > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 768px) {
+  .op-intro { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+  .op-intro__text { grid-column: 1 / span 4; }
+  .op-intro__pic { grid-column: 6 / -1; aspect-ratio: auto; height: min(64svh, 600px); }
+}
+
+/* camera-push: the next chapter the camera arrives at. A photograph over the whole stage with one statement of one to
+   three lines at the foot (the room behind the door), or the product's own view on columns 6 to 12 beside its words on
+   1 to 4 (the app the desk turned into) */
+.op-chapter { position: relative; display: grid; gap: var(--s-6); }
+.op-chapter__text { display: grid; gap: var(--s-4); align-content: end; }
+.op-chapter__text > * { margin: 0; }
+.op-chapter__text p { max-width: 40ch; }
+.op-chapter[data-chapter="photo"] { min-height: min(100svh, 900px); color: #fff; --ink: #fff; --muted: rgb(255 255 255 / .86); --heading-ink: #fff; --line: rgb(255 255 255 / .4); align-content: end; padding-block: var(--s-8); }
+.op-chapter[data-chapter="photo"] > .op-chapter__pic { position: absolute; inset: 0; z-index: -1; margin: 0; }
+.op-chapter[data-chapter="photo"] > .op-chapter__pic > img { width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
+.op-chapter[data-chapter="photo"] { isolation: isolate; }
+.op-chapter[data-chapter="photo"] .op-chapter__text { position: relative; }
+.op-chapter[data-chapter="view"] .op-chapter__view { margin: 0; }
+@media (min-width: 768px) {
+  .op-chapter[data-chapter="view"] { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+  .op-chapter[data-chapter="view"] .op-chapter__text { grid-column: 1 / span 4; }
+  .op-chapter[data-chapter="view"] .op-chapter__view { grid-column: 6 / -1; }
+}
+html.op-on main > [data-opening="camera-push"] + [data-op-next] > .op-stage > .op-chapter[data-chapter="photo"] { position: absolute; inset: 0; min-height: 0; }
+
+/* reel-from-words: the film or picture the reel became, over the whole stage, its caption at the foot in one line: the
+   work's name, a fact and a link (a film longer than five seconds keeps its pause button in this frame) */
+.op-full { position: relative; margin: 0; height: min(100svh, 960px); overflow: clip; color: #fff; --ink: #fff; --muted: rgb(255 255 255 / .86); --heading-ink: #fff; --line: rgb(255 255 255 / .5); }
+.op-full > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
+.op-full > figcaption { position: absolute; left: 0; right: 0; bottom: var(--s-7); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-3) var(--s-6); }
+.op-full > figcaption > * { margin: 0; }
+.op-full > figcaption h2 { font-size: var(--t-h3); line-height: 1.3; font-weight: 500; }
+html.op-on main > [data-opening="reel-from-words"] + [data-op-next] > .op-stage > .op-full { position: absolute; inset: 0; height: auto; }

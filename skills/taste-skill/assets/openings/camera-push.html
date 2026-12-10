@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- opening: camera-push (references/motion.md, The opening; assets/openings/index.json). The hero picture goes in about its subject, 1 to 1.6-2, over 1.5 screens; the words leave by 0.3; the next chapter opens where the subject opens (the door, the laptop's screen) from 0.5 and fills the stage by 1. Software (company to app: the desk into the product's view, or the product window itself), product, place (the facade into the room) (Mercury, ERA).
+     Lay it on the dealt hero: copy the hero section of its template as the PLAN says, then add what this file marks
+     (data-opening on the hero, data-op-focus, data-op-zoom and data-op-window on the picture), and build the section after it from the second block below. Every [bracket] is
+     replaced before the page ships. Without script, under 768px and with reduced motion the hero and the next section
+     stand as a plain stack, each picture in its place. Demo with real content: demo/camera-push.html. -->
+<html lang="[en]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<!-- the block start.mjs css prints (fonts, system.css, layout.css, the hero's stylesheet), then: -->
+<link rel="stylesheet" href="openings.css">
+</head>
+<body>
+<header class="nav">[the dealt nav]</header>
+<main id="top">
+  <!-- any hero with a picture: its img.hero__bg, or the element marked data-op-picture (a product window); data-op-focus
+       "x y" where the subject stands in the hero in percent, data-op-zoom 1.6 to 2 (never past 1.3 screen pixels a file
+       pixel: the runtime holds it there), data-op-window "x y w h" in percent of the hero where the next chapter opens -->
+  <section class="hero hero--[dealt id]" data-opening="camera-push" [the template's attributes]>
+    <img class="hero__bg" data-op-focus="[57 65]" data-op-zoom="[2]" data-op-window="[54 51 6 29]" src="[the place or the desk]" alt="[...]">
+    [the template's .wrap with the hero's words]
+  </section>
+
+  <!-- the next chapter the camera arrives at: a photograph over the whole stage with one statement (data-chapter="photo"),
+       or the product's own view beside its words (data-chapter="view") -->
+  <section data-op-next id="[chapter]" aria-labelledby="[chapter]-h">
+    <div class="op-stage">
+      <div class="op-chapter" data-chapter="photo">
+        <figure class="op-chapter__pic"><img src="[what is behind the door]" alt="[...]"></figure>
+        <div class="wrap"><div class="op-chapter__text"><h2 id="[chapter]-h">[One statement, 1 to 3 lines]</h2><p>[One sentence.]</p></div></div>
+      </div>
+      <!-- or: <div class="wrap op-chapter" data-chapter="view"><div class="op-chapter__text">h2, p</div><figure class="op-chapter__view">[the product's window]</figure></div> -->
+    </div>
+  </section>
+
+  <!-- the dealt sections follow, plain: no other pinned piece on a page with an opening (one held stage after it at most) -->
+</main>
+<footer>[the dealt footer]</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="openings.js"></script>
+</body>
+</html>

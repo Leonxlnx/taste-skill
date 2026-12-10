@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- opening: reel-from-words (references/motion.md, The opening; assets/openings/index.json). A picture or a film at a quarter size between two words of the hero line (or under them) opens to the whole screen over 1.5 screens while the words part 30 to 40vw; the next section shows it at that size and scrolls on. Studio, venue (Exo Ape, Rejouice).
+     Lay it on the dealt hero: copy the hero section of its template as the PLAN says, then add what this file marks
+     (data-opening on the hero, the reel frame in the headline and the two halves of the headline as [data-op-word]), and build the section after it from the second block below. Every [bracket] is
+     replaced before the page ships. Without script, under 768px and with reduced motion the hero and the next section
+     stand as a plain stack, each picture in its place. Demo with real content: demo/reel-from-words.html. -->
+<html lang="[en]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<!-- the block start.mjs css prints (fonts, system.css, layout.css, the hero's stylesheet), then: -->
+<link rel="stylesheet" href="openings.css">
+</head>
+<body>
+<header class="nav">[the dealt nav]</header>
+<main id="top">
+  <!-- a headline of the name or two to four words: its halves as [data-op-word], the picture between them as the reel
+       (a hero's own picture under the words may be the reel instead: data-op-reel on its frame) -->
+  <section class="hero hero--[dealt id]" data-opening="reel-from-words" [the template's attributes]>
+    [the template's .wrap ...]
+      <h1 id="hero-h"><span data-op-word>[Word]</span> <span class="op-reel" data-op-reel><img src="[the work]" alt=""></span> <span data-op-word>[word]</span></h1>
+      [the lead and the action]
+  </section>
+
+  <!-- the reel at the whole screen: the same picture, or the film (a film longer than five seconds keeps a pause button) -->
+  <section data-op-next id="[work]" aria-labelledby="[work]-h">
+    <div class="op-stage">
+      <figure class="op-full" data-op-full>
+        <img src="[the same picture, large]" alt="[...]">
+        <figcaption class="wrap"><h2 id="[work]-h">[The work's name]</h2><span>[One fact]</span><a class="link" href="#[more]">[See the project]</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- the dealt sections follow, plain: no other pinned piece on a page with an opening (one held stage after it at most) -->
+</main>
+<footer>[the dealt footer]</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="openings.js"></script>
+</body>
+</html>

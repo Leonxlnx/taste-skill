@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-type="product" data-radius="sharp" data-buttons="solid" data-curve="out">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pivot: a desk lamp of oak, steel and aluminium · opening demo</title>
+<meta name="description" content="Demo of the object-assembles opening: after the hero the lamp's own photograph lies in its parts and comes together a part a beat.">
+<script>(d=>{d.classList.add('m-enter');const done=()=>d.classList.add('m-enter-done'),t=setTimeout(done,1200);addEventListener('DOMContentLoaded',()=>{clearTimeout(t);setTimeout(done,100)},{once:true})})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../system.css">
+<link rel="stylesheet" href="../../motion/motion.css">
+<link rel="stylesheet" href="../../layout/layout.css">
+<link rel="stylesheet" href="../../layout/heroes-b.css">
+<link rel="stylesheet" href="../openings.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --p-bg: #f4f3f0; --p-surface: #e9e7e2; --p-ink: #1c1c1a; --p-muted: #5f5e59; --p-accent: #1c1c1a; --p-accent-ink: #f4f3f0; --p-action: #1c1c1a; --p-action-ink: #f4f3f0;
+          --font-display: "Instrument Sans", system-ui, sans-serif; --font-text: "Instrument Sans", system-ui, sans-serif; --display-weight: 400; --display-tracking: -0.02em; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Pivot</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#made">How it is made</a></div>
+      <div class="nav__item"><a class="nav__link" href="#order">Order</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#order">Add to bag</a></div>
+  </div>
+</header>
+<main id="top">
+  <!-- the dealt hero (hero-object-flank), marked as the opening's: the assembly is the next section -->
+  <section class="hero hero--object-flank" data-opening="object-assembles" data-enter="fade" data-hero-scale="quiet" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hb-flank">
+        <div class="hb-flank__obj" data-enter-media>
+          <img src="../../layout/img/render-desk-lamp-orange.webp" srcset="../../layout/img/render-desk-lamp-orange-733.webp 733w, ../../layout/img/render-desk-lamp-orange.webp 1466w" sizes="(max-width: 639px) 100vw, 62vw" width="1466" height="1259" alt="The Pivot desk lamp in ember orange, on its oak base" fetchpriority="high">
+        </div>
+        <div class="hb-flank__name" data-enter-copy>
+          <h1 id="hero-h">Pivot <span class="muted">desk lamp</span></h1>
+        </div>
+        <div class="hb-flank__buy">
+          <div class="hb-flank__price">€240<small>Oak, steel, aluminium</small></div>
+          <a class="btn btn--primary" href="#order">Add to bag</a>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- the opening's other half: the lamp's own photograph in its parts, the same cut-out render once a part, each cut by
+       a clip-path polygon in percent; all apart from the first frame (data-op-dx / data-op-dy, percent of the picture),
+       brought together a part a beat (data-op-beat) -->
+  <section data-op-next id="made" aria-labelledby="made-h">
+    <div class="op-stage">
+      <div class="wrap op-build">
+        <h2 id="made-h">Four parts, one lamp</h2>
+        <figure class="op-build__object" style="--op-aspect: 1.164">
+          <img src="../../layout/img/render-desk-lamp-orange.webp" srcset="../../layout/img/render-desk-lamp-orange-733.webp 733w, ../../layout/img/render-desk-lamp-orange.webp 1466w" sizes="720px" width="1466" height="1259" alt="The Pivot desk lamp, assembled">
+          <img data-op-part data-op-beat="0" data-op-dx="0" data-op-dy="22" style="clip-path: polygon(0.0% 72.9%, 12.8% 72.9%, 12.8% 75.3%, 25.4% 75.3%, 25.4% 72.9%, 38.3% 72.9%, 38.3% 75.5%, 100.0% 75.5%, 100.0% 100.0%, 0.0% 100.0%)" src="../../layout/img/render-desk-lamp-orange.webp" width="1466" height="1259" alt="">
+          <img data-op-part data-op-beat="1" data-op-dx="-16" data-op-dy="-8" style="clip-path: polygon(12.1% 75.3%, 26.1% 75.3%, 36.4% 9.4%, 75.2% 9.4%, 81.7% 8.7%, 81.7% 0.0%, 24.0% 0.0%, 12.1% 67.2%)" src="../../layout/img/render-desk-lamp-orange.webp" width="1466" height="1259" alt="">
+          <img data-op-part data-op-beat="2" data-op-dx="14" data-op-dy="-18" style="clip-path: polygon(64.8% 8.3%, 75.2% 8.3%, 75.2% 9.4%, 81.7% 8.7%, 100.0% 8.3%, 100.0% 50.8%, 64.8% 50.8%)" src="../../layout/img/render-desk-lamp-orange.webp" width="1466" height="1259" alt="">
+        </figure>
+        <ol class="op-build__says">
+          <li data-op-say><b>Oak</b><span>The base, turned from one piece, 30 cm across.</span></li>
+          <li data-op-say><b>Steel</b><span>Two arms on a spring, set once and they stay.</span></li>
+          <li data-op-say><b>Aluminium</b><span>The shade, spun by hand and enamelled.</span></li>
+          <li data-op-say><b>One lamp</b><span>Four parts and four screws; it comes flat in its box.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dm-section" id="order" aria-labelledby="order-h">
+    <div class="wrap">
+      <div class="dm-head"><h2 id="order-h">€240, sent in two days</h2><p>Three colours of shade: ember, sage and white. Free returns for thirty days.</p></div>
+      <div class="btn-row"><a class="btn btn--primary" href="#top">Add to bag</a><a class="link" href="#top">See the three colours</a></div>
+    </div>
+  </section>
+</main>
+<footer class="dm-foot"><div class="wrap"><span>Pivot · demo of the opening object-assembles</span><span>Render: the kit's own (assets/layout/img)</span></div></footer>
+<script type="module" src="../../system.js"></script>
+<script type="module" src="../../motion/motion.js"></script>
+<script defer src="../openings.js"></script>
+</body>
+</html>

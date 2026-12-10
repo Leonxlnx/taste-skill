@@ -663,7 +663,7 @@ html[data-buttons="arrow"] .btn:is([download], [data-external])::after {
 }
 html[data-buttons="pill"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.5 2.5 8 6l-3.5 3.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-@media (prefers-reduced-motion: no-preference) { .btn:active { scale: .98; transition-duration: var(--m-press); } }
+@media (prefers-reduced-motion: no-preference) { .btn:active { scale: .97; transition-duration: var(--m-press); } }
 .btn--arrow::after { content: "\2192"; }
 /* the drawn arrow stays in place on hover, the last child of
    a primary button, a pill or a link: <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">

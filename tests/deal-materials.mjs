@@ -106,7 +106,8 @@ assert(withMaterial('--contexts', '4').picks.every(p => !p.webgl));
   const seen = {};
   for (const page of ['place', 'service', 'product']) for (let i = 0; i < 12; i++) for (const p of JSON.parse(cli('scripts/moments.mjs', 'pick', '--page', page, '--temper', 'lively', '--carry', 'photos', '--json', '--seed', 'wp-' + page + '-' + i)).picks) seen[p.id] = (seen[p.id] || 0) + 1;
   const total = Object.values(seen).reduce((a, b) => a + b, 0);
-  assert((seen['window-parallax'] || 0) / total <= 0.25 && Object.keys(seen).length >= 3, 'the window parallax still leads the moments of a lively photo page: ' + JSON.stringify(seen));
+  // (motion-1: picture-develops is retired, so a lively photo page without words to light draws from two)
+  assert((seen['window-parallax'] || 0) / total <= 0.25 && Object.keys(seen).length >= 2 && !seen['picture-develops'] && !seen['liquid-hover'], 'the window parallax still leads the moments of a lively photo page: ' + JSON.stringify(seen));
 }
 assert.deepEqual(JSON.parse(cli('scripts/effects.mjs', 'pick', '--page', 'product', '--tech-subject', '--palette', 'light', '--slots', 'hero', '--json')).picks, []);
 // the even deal (deal-1 item 1): "models aren't random", so whatever the deal leaves to taste comes out as the favourite.
