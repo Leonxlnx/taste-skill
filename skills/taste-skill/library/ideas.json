@@ -25,7 +25,7 @@
   {"id":"day-bar","shape":"place","line":"Print matching hours once. Use a day bar when the available hours differ.","kinds":["service","place"]},
   {"id":"neighbourhood","shape":"place","line":"A small drawn map: a few streets, water or a park, the place and two landmarks. No map tiles.","kinds":["gaming","service","place"]},
   {"id":"postcard","shape":"place","line":"Address and hours set like the back of a postcard beside its picture side.","kinds":["service","place"]},
-  {"id":"season-pair","shape":"place","line":"Two seasons or two times of day as a toggle over one picture area.","kinds":["gaming","product","place"]},
+  {"id":"season-pair","shape":"place","line":"Two seasons or two times of day as a toggle over one picture area, one photograph at a time at full strength.","kinds":["gaming","product","place"]},
   {"id":"roster","shape":"people","line":"The people as a ruled list with roles and one line each; small equal portraits or initials.","kinds":["software","gaming","tech","product","service","place"]},
   {"id":"flat-lay","shape":"people","line":"The tools and materials of the trade laid out as a flat lay: real icons, swatches, samples.","kinds":["gaming","tech","product","service","place"]},
   {"id":"margin-facts","shape":"story","line":"A reading column with facts pulled large into the margin.","kinds":["software","gaming","tech","product","service","place"]},

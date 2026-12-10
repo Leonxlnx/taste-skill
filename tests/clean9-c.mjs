@@ -2,7 +2,7 @@
 // clean9-c (clean-9 Part C, 10 Dec, from round 25): the finish. Each item's fault on a fixture (and on the r25 page, read
 // from E:\tasteskill-test-255 when it is there) FAILs or WARNs, the fixed case passes.
 //   item 1  a form never stands on a coloured slab: form-slab FAILs a booking form on the brand colour, block-empty a
-//           coloured block whose content's box fills under 45% of it, field-contrast a field whose edge reads under 2:1 off
+//           coloured block whose content's box fills under 43% of it, field-contrast a field whose edge reads under 2:1 off
 //           the page ground (r25 Osteria f12-13: the olive slab, its fields at 1.7:1, 60% dead field); the same form on
 //           the page ground and a coloured block filled by a picture beside the words pass, as does the kit's field
 //           (--field-line) on a dark panel; the deal puts a calm page's one block on a scene its content fills (a split
@@ -11,6 +11,12 @@
 //           near-black request clock) and on a page that is no place keeps its first ground through the hold
 //           (data-ar-hold), a light place page's evening still runs its warm path; ground-grey FAILs the dark stage
 //           that drifts (the r25 path: near-black to an olive-brown) and the r25 Tracewell page itself
+//   item 3  no hand-over of fragments: fragment-screen (walked a quarter screen a step) FAILs a step that shows only cut
+//           pieces of two sections with no heading or picture whole (a section whose picture comes before its words), the
+//           same page with the words first passes, as does the kit's place page (its brew counter's words now come in with
+//           its picture); toggle-pair FAILs January and May side by side (r25 Kalkhof's season pair) and passes them
+//           crossing one at a time; the r25 Kalkhof (f8), Tracewell (f5) and Nordlicht (f10) pages FAIL fragment-screen,
+//           Kalkhof toggle-pair
 //   TASTE_SKILL_TMP=<dir> node tests/clean9-c.mjs [--only 1,2,...]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -194,6 +200,49 @@ try {
         ok('item 2: the r25 Tracewell page: ' + F[0].msg.slice(0, 150));
       } finally { await t.close(); }
     } else console.log('skip - item 2: the r25 Tracewell page is not on this machine');
+  }
+  // ---------------------------------------------------------------- item 3: no hand-over of fragments
+  if (want(3)) {
+    const { open, page } = await browser();
+    const walk = async (t) => sc.fragmentFindings(await probe(t, 'fragmentWalk', String(sc.SCREENS.step)));
+    // a tall photograph after its heading, then a section whose picture stands above its words
+    const tall = `<section class="section" id="cups" style="padding-block:96px"><div class="wrap"><h2>Three cups a morning</h2><img src="${photo(1240, 1100)}" alt="Cups on a table" style="width:100%;height:1100px;object-fit:cover" width="1240" height="1100"></div></section>`;
+    const late = (first) => `<section class="section" id="pour" style="padding-block:120px"><div class="wrap" style="display:grid;gap:32px">${first ? '<h2>The morning pour</h2><p>The first filter batch at eight.</p>' : ''}<img src="${photo(1240, 900)}" alt="A pour-over" style="width:100%;height:900px;object-fit:cover" width="1240" height="900">${first ? '' : '<h2>The morning pour</h2><p>The first filter batch at eight.</p>'}</div></section>`;
+    const t1 = await open('i3-late.html', kitPage(hero + tall + late(false) + fill('menu')));
+    let bad; try { bad = await walk(t1); } finally { await t1.close(); }
+    assert.ok(bad.some((f) => f.check === 'fragment-screen' && /#cups/.test(f.msg) && /#pour/.test(f.msg)), 'the picture before its words: ' + bad.map((f) => f.msg).join(' | '));
+    const t2 = await open('i3-first.html', kitPage(hero + tall + late(true) + fill('menu')));
+    let good; try { good = await walk(t2); } finally { await t2.close(); }
+    assert.deepEqual(good.map((f) => f.msg), [], 'the words first');
+    ok('item 3: fragment-screen FAILs ' + bad[0].msg.slice(0, 110) + '; the same page with the words first passes');
+    // r25 Kalkhof's season pair: two photographs side by side over the screen, the one picked at seven tenths
+    const pair = (cross) => `<section class="year" id="year" style="position:relative;height:100vh;overflow:hidden"><figure style="position:absolute;inset:0;margin:0;display:flex">
+      <img class="season--jan" src="assets/photos/img/m61755721-1200.webp" alt="Snow on the Jura in January" width="1280" height="960" style="height:100%;min-width:0;object-fit:cover;${cross ? 'position:absolute;inset:0;width:100%;transition:opacity 400ms;opacity:var(--jan,1)' : 'flex:calc(.3 + .4 * var(--p, 1)) 1 0%'}">
+      <img class="season--may" src="assets/photos/img/m61732695-1200.webp" alt="Rapeseed in May" width="1280" height="956" style="height:100%;min-width:0;object-fit:cover;${cross ? 'position:absolute;inset:0;width:100%;transition:opacity 400ms;opacity:calc(1 - var(--jan,1))' : 'flex:calc(.3 + .4 * (1 - var(--p, 1))) 1 0%'}"></figure>
+      <div class="wrap" style="position:relative;padding-top:200px;color:#fff"><h2>We don't close for winter</h2><div role="group" aria-label="Show the land in"><button type="button" aria-pressed="true" data-v="1">January</button> <button type="button" aria-pressed="false" data-v="0">May</button></div></div></section>`;
+    const js = (v) => `<script>for (const b of document.querySelectorAll('[data-v]')) b.addEventListener('click', () => { for (const o of document.querySelectorAll('[data-v]')) o.setAttribute('aria-pressed', String(o === b)); document.querySelector('#year').style.setProperty('${v}', b.dataset.v); });</script>`;
+    const t3 = await open('i3-pair.html', kitPage(hero + pair(false) + fill('visit'), { tail: js('--p') }));
+    let P; try { P = sc.togglePairFindings(await probe(t3, 'togglePairProbe')); } finally { await t3.close(); }
+    assert.ok(P.some((f) => f.check === 'toggle-pair' && /2 of its photographs at once/.test(f.msg)), 'the season pair side by side: ' + P.map((f) => f.msg).join(' | '));
+    const t4 = await open('i3-cross.html', kitPage(hero + pair(true) + fill('visit'), { tail: js('--jan') }));
+    let Q; try { Q = sc.togglePairFindings(await probe(t4, 'togglePairProbe')); } finally { await t4.close(); }
+    assert.deepEqual(Q.map((f) => f.msg), [], 'one season at a time');
+    ok('item 3: toggle-pair FAILs January and May side by side (' + P[0].msg.slice(0, 90) + '), passes them crossing one at a time');
+    // the kit's place page: its brew counter's words come in with its picture
+    const tk = await open('assets/pages/place.html');
+    let K; try { K = await walk(tk); } finally { await tk.close(); }
+    assert.deepEqual(K.map((f) => f.msg), [], 'the kit\'s place page');
+    ok('item 3: the kit\'s place page passes fragment-screen');
+    for (const [name, want3] of [['r25-opus-kalkhof', ['fragment-screen', 'toggle-pair']], ['r25-opus-tracewell', ['fragment-screen']], ['r25-fable-nordlicht', ['fragment-screen']]]) {
+      const dir = r25(name);
+      if (!dir) { console.log('skip - item 3: ' + name + ' is not on this machine'); continue; }
+      const t = await page(dir);
+      try {
+        const F = [...await walk(t), ...sc.togglePairFindings(await probe(t, 'togglePairProbe'))];
+        for (const c of want3) assert.ok(F.some((f) => f.check === c), name + ': ' + c + ': ' + F.map((f) => f.check + ' ' + f.msg).join(' | '));
+        ok('item 3: ' + name + ': ' + F.map((f) => f.check + ' at ' + ((/at ([\d.]+) screens/.exec(f.msg) || [])[1] || f.sel)).join(', '));
+      } finally { await t.close(); }
+    }
   }
 } catch (e) { failed = e; }
 finally {

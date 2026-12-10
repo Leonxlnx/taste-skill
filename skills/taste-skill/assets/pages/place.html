@@ -546,7 +546,10 @@
           height: var(--vh100, 100svh);
           overflow: clip;
           display: grid;
-          align-items: center;
+          /* the words level with the window's top edge, so they come in with the picture (clean-9c item 3: a hand-over
+             with the picture alone under the cut cups of the section before) */
+          align-content: start;
+          padding-top: calc(var(--vh100, 100svh) * 0.14 + 8px);
           --q: min(1, calc(var(--m-p, 0) / 0.7));
           --open: calc(1 - var(--q));
         }

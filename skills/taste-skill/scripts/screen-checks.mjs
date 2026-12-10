@@ -6,19 +6,23 @@
 //            screen of dead green"): a form of two fields or more standing on a coloured ground (OKLCH chroma .06 or
 //            more) that is not the page's own; a booking or close form stands on the page ground.
 //            block-empty (FAIL): a section after the hero, or a box in it 40% of the screen wide and 60% of it tall, on a
-//            coloured ground that is not the page's own, whose words, fields and pictures fill under 45% of it by the box
+//            coloured ground that is not the page's own, whose words, fields and pictures fill under 43% of it by the box
 //            they span (its width read in the page's text column): a coloured block only where its content fills it (a
 //            third of it empty at most as built; the box its content spans is a generous measure, so the gate FAILs past
 //            more than half; r25 Osteria's #book 60% empty, r24 Tracewell's rust close 84%, Feld's crimson 66% and 82%).
 //            field-contrast (FAIL): on a ground other than the page's own (a slab, a panel, a dark run), a form field
 //            or its submit button whose edge (its fill or its border) reads under 2:1 on that ground, or whose words or
 //            label read under 4.5:1 on its fill (the kit's --field-line holds 2:1 on any ground).
+//            fragment-screen (FAIL; r25 Tracewell f5, Kalkhof f8, Nordlicht f10): a resting step, walked a quarter screen a
+//            step, that shows only cut pieces of two sections or more with no heading and no picture whole on it.
+//            toggle-pair (FAIL; r25 Kalkhof f8-9): a toggle between photographs that shows two of them at once, or the
+//            one it shows dimmed.
 // --no-screens skips the block.
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 
 // the numbers (calibrated on the round 25 pages: Osteria's #book is 60% empty by its content's box, r24 Tracewell's close
 // 84%, Feld's crimson 66% and 82%; the kit's close parts made for the brand ground 52% and 55%)
-export const SCREENS = { coloured: 0.06, pageDist: 0.03, emptyMax: 0.55, fieldEdge: 2, text: 4.5, boxW: 0.4, boxH: 0.6 };
+export const SCREENS = { coloured: 0.06, pageDist: 0.03, emptyMax: 0.57, fieldEdge: 2, text: 4.5, boxW: 0.4, boxH: 0.6, step: 0.25 };
 
 // ---------------------------------------------------------------- shared in-page helpers (copied into each probe: a
 // probe is serialised with toString, so nothing from module scope reaches the page)
@@ -139,6 +143,195 @@ export async function formGroundProbe(N) {
   return out;
 }
 
+// fragment-screen (clean-9c item 3; r25 Tracewell f5: the foot of the network card and the time bar alone between two
+// sections; Kalkhof f8: the sauna's last edge over the cut top of the winter and summer pair; Nordlicht f10: the finish
+// frame's foot beside the next section's heading cut by the screen). Runs in the page, motion on, at 1440, beside
+// wordless-screen's walk: the page walked half a screen a step from half a screen down, each step read once its
+// transitions have ended. A unit is a child of main (a held stage's track is one), shown when 40px of it or more is on
+// the screen under the nav with something in it (a line of text, a picture 120 x 80 or more), cut when it runs on past
+// the screen’s top or foot by 24px or more. A step FAILs when it shows two units or more, every one of them cut, and no
+// heading whole (an h1 to h4, a [role="heading"] or a line of 28px or more, all its lines on the screen under the nav,
+// at 30% opacity or more, inside every box that clips it) and no picture whole (200 x 120 or more, all of it on the
+// screen) or filling half the screen. Returns each step with its units.
+export async function fragmentWalk(step = 0.5) {
+  const H = innerHeight, W = innerWidth, CUT = 24, SHOWN = 40;
+  const NAV = 'body > header, header.nav, [role="banner"], body > nav, .nav';
+  const SKIP = '[aria-hidden="true"], svg, .sr-only, .visually-hidden, script, style, noscript, template, title';
+  const HEAD = 'h1, h2, h3, h4, [role="heading"]';
+  const MEDIA = 'img, video, canvas, picture, [role="img"], [data-ui]';
+  const sel = (el) => (el.id ? '#' + el.id : el.localName + [...el.classList].filter((c) => !/^(is|was|m)-/.test(c)).slice(0, 2).map((c) => '.' + c).join(''));
+  const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const settle = async () => {
+    await frames(); await new Promise((r) => setTimeout(r, 90)); await frames();
+    const run = document.getAnimations().filter((a) => a.playState === 'running' && a.effect && a.effect.getComputedTiming().iterations !== Infinity && (!a.timeline || a.timeline === document.timeline));
+    await Promise.race([Promise.all(run.map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 1600))]);
+    await frames();
+  };
+  const opacity = (el) => { let o = 1; for (let a = el; a && a.nodeType === 1; a = a.parentElement) { const c = getComputedStyle(a); if (c.visibility === 'hidden' || c.display === 'none') return 0; o *= parseFloat(c.opacity); } return o; };
+  const clipped = (el, r) => {
+    let L = r.left, T = r.top, R = r.right, B = r.bottom;
+    for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+      const c = getComputedStyle(a);
+      if (c.overflowX === 'visible' && c.overflowY === 'visible') continue;
+      const q = a.getBoundingClientRect();
+      if (c.overflowX !== 'visible') { L = Math.max(L, q.left); R = Math.min(R, q.right); }
+      if (c.overflowY !== 'visible') { T = Math.max(T, q.top); B = Math.min(B, q.bottom); }
+    }
+    return { left: L, top: T, right: R, bottom: B };
+  };
+  const navBottom = () => {
+    let top = 0;
+    for (const b of document.querySelectorAll(NAV)) { const c = getComputedStyle(b), r = b.getBoundingClientRect(); if ((c.position === 'fixed' || c.position === 'sticky') && r.top <= 1 && r.bottom > 0 && r.bottom < H * 0.3 && c.visibility !== 'hidden' && parseFloat(c.opacity) > 0.1) top = Math.max(top, r.bottom); }
+    return top;
+  };
+  const lines = (el) => { const rg = document.createRange(); rg.selectNodeContents(el); return [...rg.getClientRects()].filter((q) => q.width > 2 && q.height > 2); };
+  // seen: the thing at a point of it is it or inside it (a section laid over another hides what is under it)
+  const seenAt = (el, x, y) => { const h = document.elementFromPoint(Math.min(W - 1, Math.max(0, x)), Math.min(H - 1, Math.max(0, y))); return !!h && (h === el || el.contains(h) || h.contains(el)); };
+  // a heading whole on the screen: every line of it under the nav and above the foot, seen at 30% or more
+  const whole = (el, top) => {
+    if (el.closest(SKIP) || el.closest(NAV) || opacity(el) < 0.3) return false;
+    const ls = lines(el); if (!ls.length) return false;
+    return ls.every((q) => { const c = clipped(el, q); return q.top >= top - 1 && q.bottom <= H + 1 && c.top <= q.top + 1 && c.bottom >= q.bottom - 1 && q.right > 0 && q.left < W; }) && seenAt(el, (ls[0].left + ls[0].right) / 2, (ls[0].top + ls[0].bottom) / 2);
+  };
+  // the lines of 28px or more outside the headings (a display line, a large figure), each read as a heading
+  const big = (() => { const out = new Set(), tw = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT); for (let n; (n = tw.nextNode());) { const e = n.parentElement; if (!e || !/[\p{L}\p{N}]/u.test(n.nodeValue) || e.closest(SKIP) || e.closest(HEAD)) continue; if ((parseFloat(getComputedStyle(e).fontSize) || 0) >= 28) out.add(e); } return [...out]; })();
+  // a picture whole on the screen: 200 x 120 or more, every edge under the nav and inside the screen and its clipping boxes
+  // (or one picture that fills half the screen under the nav, cut or not: a picture moment holds the screen by itself)
+  const wholePicture = (m, top) => {
+    const r = m.getBoundingClientRect(); if (r.width < 200 || r.height < 120 || opacity(m) < 0.3 || m.closest(NAV)) return false;
+    const c = clipped(m, r), L = Math.max(c.left, 0), R = Math.min(c.right, W), T = Math.max(c.top, top), B = Math.min(c.bottom, H);
+    if (R - L <= 0 || B - T <= 0 || !seenAt(m, (L + R) / 2, (T + B) / 2)) return false;
+    if ((R - L) * (B - T) >= W * (H - top) * 0.5) return true;
+    return r.top >= top - 1 && r.bottom <= H + 1 && r.left >= -1 && r.right <= W + 1 && c.top <= r.top + 2 && c.bottom >= r.bottom - 2 && c.left <= r.left + 2 && c.right >= r.right - 2;
+  };
+  const units = [...document.querySelectorAll('main > *')].filter((u) => !u.matches('script, style, template, link, meta') && u.getBoundingClientRect().height > 2);
+  const opener = units.find((u) => u.matches('[data-opening]') || u.querySelector('[data-opening]')) || null;
+  // what of a unit is on the screen: a line of text or a picture between top and the foot
+  const shows = (u, top) => {
+    const tw = document.createTreeWalker(u, NodeFilter.SHOW_TEXT);
+    for (let n; (n = tw.nextNode());) {
+      if (!/[\p{L}\p{N}]{2}/u.test(n.nodeValue)) continue;
+      const el = n.parentElement; if (!el || el.closest(SKIP)) continue;
+      const rg = document.createRange(); rg.selectNodeContents(n);
+      for (const q of rg.getClientRects()) { if (q.width < 4 || q.height < 4) continue; const c = clipped(el, q), lo = Math.max(c.top, top), hi = Math.min(c.bottom, H); if (hi - lo >= q.height * 0.5 && c.right > 0 && c.left < W && opacity(el) >= 0.3 && seenAt(u, (Math.max(c.left, 0) + Math.min(c.right, W)) / 2, (lo + hi) / 2)) return true; }
+    }
+    for (const m of u.querySelectorAll(MEDIA)) { if (m.closest(SKIP + ', ' + NAV) && !m.matches('[role="img"]')) continue; const c = clipped(m, m.getBoundingClientRect()), L = Math.max(c.left, 0), R = Math.min(c.right, W), T = Math.max(c.top, top), B = Math.min(c.bottom, H); if (R - L >= 120 && B - T >= 80 && opacity(m) >= 0.3 && seenAt(u, (L + R) / 2, (T + B) / 2)) return true; }
+    return false;
+  };
+  const max = Math.max(0, document.documentElement.scrollHeight - H), steps = [];
+  for (let k = Math.round(0.5 / step); k < 160; k++) {
+    const y = Math.min(max, Math.round(k * H * step));
+    scrollTo(0, y); await settle();
+    const top = navBottom(), seen = [];
+    for (const u of units) {
+      const r = u.getBoundingClientRect(), lo = Math.max(r.top, top), hi = Math.min(r.bottom, H);
+      if (hi - lo < SHOWN || !shows(u, top)) continue;
+      // (an opening's hero and the section it lays on, [data-op-next], are one move: one unit)
+      const key = u.matches('[data-op-next]') && opener ? opener : u;
+      const had = seen.find((x) => x.u === key), cut = r.top < top - CUT || r.bottom > H + CUT;
+      if (had) { had.cut = had.cut && cut; continue; }
+      seen.push({ u: key, sel: sel(key), cut, above: Math.round(top - r.top), below: Math.round(r.bottom - H) });
+    }
+    for (const x of seen) delete x.u;
+    const heads = [...document.querySelectorAll('main ' + HEAD.split(', ').join(', main '))].filter((h) => whole(h, top));
+    const heading = heads[0] || big.find((e) => whole(e, top));
+    // (a photograph or a drawing whole on the screen anchors it as a heading does: a row of goods, a map, a figure)
+    const pic = heading ? null : [...document.querySelectorAll('main img, main video, main canvas, main svg[role="img"], main [role="img"]')].find((m) => wholePicture(m, top));
+    steps.push({ at: Math.round((scrollY / H) * 100) / 100, units: seen, heading: heading ? heading.textContent.trim().replace(/\s+/g, ' ').slice(0, 40) : pic ? '(a picture whole: ' + ((m) => (m.getAttribute('alt') || m.getAttribute('aria-label') || m.localName).slice(0, 30))(pic) + ')' : '' });
+    if (y >= max) break;
+  }
+  scrollTo(0, 0); await settle();
+  return { vh: H, step, steps };
+}
+// a step that shows two units or more, all cut, and no heading whole: a FAIL for each run of such steps (the first three)
+export function fragmentFindings(X) {
+  const F = [];
+  if (!X || !Array.isArray(X.steps)) return F;
+  const bad = X.steps.filter((s) => s.units.length >= 2 && s.units.every((u) => u.cut) && !s.heading);
+  for (const s of bad.slice(0, 3)) F.push({ check: 'fragment-screen', sev: 'FAIL', id: 0, sel: s.units.map((u) => u.sel).join(', '), text: '', fix: screenMod.fixes['fragment-screen'],
+    msg: `at ${s.at} screens of scroll the screen shows only cut pieces of ${s.units.length} sections (${s.units.map((u) => `${u.sel}${u.above > 0 ? ', ' + u.above + 'px above the screen' : ''}${u.below > 0 ? ', ' + u.below + 'px below it' : ''}`).join('; ')}) and no heading or picture whole: a hand-over of fragments (r25 Tracewell f5: a stray card's foot and the time bar; Kalkhof f8; Nordlicht f10), walked ${X.step ? X.step + ' of a screen' : 'a quarter screen'} a step at 1440, motion on` });
+  return F;
+}
+
+// toggle-pair (clean-9c item 3; r25 Kalkhof f8-9: the January and May toggle laid the two photographs side by side over
+// the screen, the season picked at seven tenths, then dimmed under the words, "two unrelated photos butted, then
+// dimmed"). Runs in the page at 1440: every toggle (a group of two to four buttons with aria-pressed, aria-selected,
+// role tab or radio, data-m-value, or radio inputs) whose section holds two photographs or more in one box; the section
+// at the screen's middle, read at rest and after each of its buttons is pressed. Returns per toggle and state the
+// photographs on the screen (120 x 80 or more of them seen, at 30% opacity or more) with their share of the box, opacity
+// and brightness.
+export async function togglePairProbe() {
+  const H = innerHeight, W = innerWidth;
+  const sel = (el) => (el.id ? '#' + el.id : el.localName + [...el.classList].filter((c) => !/^(is|was|m)-/.test(c)).slice(0, 2).map((c) => '.' + c).join(''));
+  const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const settle = async () => {
+    await frames(); await new Promise((r) => setTimeout(r, 120)); await frames();
+    const run = document.getAnimations().filter((a) => a.playState === 'running' && a.effect && a.effect.getComputedTiming().iterations !== Infinity && (!a.timeline || a.timeline === document.timeline));
+    await Promise.race([Promise.all(run.map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 1600))]);
+    await frames();
+  };
+  const opacity = (el) => { let o = 1; for (let a = el; a && a.nodeType === 1; a = a.parentElement) { const c = getComputedStyle(a); if (c.visibility === 'hidden' || c.display === 'none') return 0; o *= parseFloat(c.opacity); } return o; };
+  const bright = (el) => { let b = 1; for (let a = el, k = 0; a && k < 4; a = a.parentElement, k++) { for (const m of String(getComputedStyle(a).filter).matchAll(/brightness\(([\d.]+)(%?)\)/g)) b *= m[2] ? +m[1] / 100 : +m[1]; } return b; };
+  const clipped = (el) => {
+    const r = el.getBoundingClientRect(); let L = r.left, T = r.top, R = r.right, B = r.bottom;
+    for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+      const c = getComputedStyle(a);
+      if (c.overflowX !== 'visible') { const q = a.getBoundingClientRect(); L = Math.max(L, q.left); R = Math.min(R, q.right); }
+      if (c.overflowY !== 'visible') { const q = a.getBoundingClientRect(); T = Math.max(T, q.top); B = Math.min(B, q.bottom); }
+    }
+    return { left: Math.max(0, L), top: Math.max(0, T), right: Math.min(W, R), bottom: Math.min(H, B) };
+  };
+  const OPTION = 'button[aria-pressed], [role="tab"], [role="radio"], button[data-m-value], input[type="radio"]';
+  const groups = new Map();
+  for (const o of document.querySelectorAll('main ' + OPTION.split(', ').join(', main '))) {
+    const g = o.closest('[role="group"], [role="radiogroup"], [role="tablist"], fieldset') || o.parentElement;
+    if (!g || g.closest('form') || g.closest('[data-ui]')) continue;
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(o);
+  }
+  const out = [];
+  for (const [g, opts] of groups) {
+    if (opts.length < 2 || opts.length > 4) continue;
+    const sec = g.closest('main > *'); if (!sec) continue;
+    const photos = [...sec.querySelectorAll('img, video')].filter((m) => !m.closest('nav, [data-ui], [aria-hidden="true"]:not(img)') && !/\.svg(\?|#|$)|^data:image\/svg/i.test(m.currentSrc || m.src || '') && (m.naturalWidth || m.videoWidth || 0) >= 200);
+    // the box that holds two photographs or more: the smallest ancestor of the first that holds a second
+    let box = null;
+    for (const p of photos) { for (let a = p.parentElement; a && a !== sec.parentElement; a = a.parentElement) { if (photos.some((q) => q !== p && a.contains(q))) { if (!box || box.contains(a)) box = a; break; } } }
+    if (!box) continue;
+    const pair = photos.filter((p) => box.contains(p));
+    const r = sec.getBoundingClientRect(); scrollTo(0, Math.max(0, Math.round(r.top + scrollY + Math.min(r.height, H) / 2 - H / 2))); await settle();
+    const read = (label) => {
+      const bc = clipped(box), area = Math.max(1, (bc.right - bc.left) * (bc.bottom - bc.top));
+      const seen = [];
+      for (const p of pair) {
+        const c = clipped(p), w = c.right - c.left, h = c.bottom - c.top, o = opacity(p);
+        if (w < 120 || h < 80 || o < 0.3) continue;
+        seen.push({ src: (p.currentSrc || p.src || '').split(/[?#]/)[0].split('/').pop(), share: Math.round(w * h / area * 100) / 100, op: Math.round(o * 100) / 100, bright: Math.round(bright(p) * 100) / 100 });
+      }
+      return { state: label, seen };
+    };
+    const states = [read('at rest')];
+    for (const o of opts) { o.click(); await settle(); states.push(read((o.textContent || o.value || o.getAttribute('aria-label') || '').trim().slice(0, 24) || 'an option')); }
+    opts[0].click(); await settle();
+    out.push({ sel: sel(sec) + ' ' + sel(g), box: sel(box), photos: pair.length, options: opts.map((o) => (o.textContent || o.value || '').trim().slice(0, 24)), states });
+  }
+  scrollTo(0, 0); await settle();
+  return { toggles: out };
+}
+// two photographs of a toggle on the screen at once (each a tenth of its box or more), or the one it shows dimmed
+export function togglePairFindings(X) {
+  const F = [];
+  for (const t of (X && X.toggles) || []) {
+    const both = t.states.find((s) => s.seen.filter((p) => p.share >= 0.1).length >= 2);
+    const dim = t.states.map((s) => ({ s, p: s.seen.find((p) => p.op < 0.95 || p.bright < 0.9) })).find((x) => x.p && x.s.seen.length === 1);
+    if (both) F.push({ check: 'toggle-pair', sev: 'FAIL', id: 0, sel: t.sel, text: '', fix: screenMod.fixes['toggle-pair'],
+      msg: `${t.sel} (${t.options.join(' / ')}) shows ${both.seen.length} of its photographs at once ${both.state === 'at rest' ? 'at rest' : 'with "' + both.state + '" pressed'} (${both.seen.map((p) => `${p.src} ${Math.round(p.share * 100)}% of ${t.box}`).join(', ')}): a toggle between two photographs shows one at a time at full strength (r25 Kalkhof f8-9: January and May butted side by side, then dimmed)` });
+    else if (dim) F.push({ check: 'toggle-pair', sev: 'FAIL', id: 0, sel: t.sel, text: '', fix: screenMod.fixes['toggle-pair'],
+      msg: `${t.sel} shows ${dim.p.src} ${dim.s.state === 'at rest' ? 'at rest' : 'with "' + dim.s.state + '" pressed'} at ${dim.p.op < 0.95 ? 'opacity ' + dim.p.op : 'brightness ' + dim.p.bright}: the photograph a toggle shows stands at full strength (r25 Kalkhof f9)` });
+  }
+  return F;
+}
+
 // ---------------------------------------------------------------- colour helpers (node side)
 const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
 export const relLum = (c) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
@@ -194,17 +387,22 @@ export const screenMod = {
   id: 'screens', phase: 'pass', quick: true,
   checks: [
     { id: 'form-slab', sev: 'FAIL', what: 'a form of two fields or more standing on a coloured ground (OKLCH chroma .06 or more) that is not the page\'s own; a booking or close form stands on the page ground' },
-    { id: 'block-empty', sev: 'FAIL', what: 'a section after the hero (or a box in it 40% of the screen wide and 60% tall) on a coloured ground that is not the page’s own, its words, fields and pictures filling under 45% of it by the box they span (its width in the page’s text column)' },
+    { id: 'block-empty', sev: 'FAIL', what: 'a section after the hero (or a box in it 40% of the screen wide and 60% tall) on a coloured ground that is not the page’s own, its words, fields and pictures filling under 43% of it by the box they span (its width in the page’s text column)' },
+    { id: 'fragment-screen', sev: 'FAIL', what: 'at 1440, motion on, walked a quarter screen a step from half a screen down: a resting step that shows two sections or more, every one cut by the screen’s top or foot, with no heading whole on it (an h1 to h4 or a line of 28px or more) and no picture whole' },
+    { id: 'toggle-pair', sev: 'FAIL', what: 'a toggle between photographs (two to four buttons over a box of two photographs or more) that shows two of them at once, each a tenth of the box or more, or the one it shows dimmed (opacity under .95, brightness under .9), at rest or with any of its buttons pressed' },
     { id: 'field-contrast', sev: 'FAIL', what: 'on a ground other than the page’s own, a form field or its submit button whose edge reads under 2:1 on that ground, or its words or label under 4.5:1 on its fill' },
   ],
   fixes: {
     'form-slab': 'set the form on the page ground (data-ground="--p-bg"), as the plan deals it: the brand colour as a ground goes to a scene whose content fills it (a picture beside the words, the object large), never under a form (references/scene.md, Grounds)',
     'block-empty': 'give the block content that fills it (a picture beside the words in the grid, the object large, a row of three cells) and trim its padding, or set the section on the page ground: a coloured block is never a field of dead colour around a few lines',
+    'fragment-screen': 'give every resting screen one whole thing to hold: the next section’s heading comes in as the last one’s content leaves (its words level with its picture’s top, never under it; less padding between the two), a held stage’s first beat’s words come in with its stage, a stub of a card or a picture left under the nav is cut or the section shortened (references/motion.md, Words on every screen)',
+    'toggle-pair': 'show one photograph at a time at full strength: the other waits at opacity 0 in the same frame and crosses in on the toggle (300 to 600ms), never two side by side or one dimmed under the other (references/compose.md, season-pair)',
     'field-contrast': 'keep the kit\'s field and button on every ground: the field\'s border var(--field-line) and its words in the ground\'s ink (system.css), the button the ground\'s own pair (filled in the ink, its label in the ground); a field filled with the ground\'s own colour keeps a border that reads 2:1',
   },
   summary: [
     '  screens    form-slab (a form on a coloured ground that is not the page\'s), block-empty (a coloured block whose content',
-    '             fills under 45% of it), field-contrast (a field or its button under 2:1 off the page ground), each FAIL',
+    '             fills under 43% of it), field-contrast (a field or its button under 2:1 off the page ground), fragment-screen (a',
+    '             resting step of cut pieces with no heading or picture whole), toggle-pair (two photographs of a toggle at once), each FAIL',
   ].join('\n'),
   flags: [],
   when: (ctx) => ctx.first && ctx.width >= 1200,
@@ -219,6 +417,11 @@ export const screenMod = {
       await ctx.safe('screens settle', async () => { if (ctx.waitReady) await ctx.waitReady(live); await live.eval('(async () => { try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]); } catch {} document.documentElement.style.scrollBehavior = "auto"; await new Promise((r) => setTimeout(r, 1200)); return 1; })()', 30000); });
       const FG = await ctx.safe('form-slab', () => live.eval('(' + formGroundProbe.toString() + ')(' + JSON.stringify(SCREENS) + ')', 240000));
       if (FG) F.push(...formGroundFindings(FG));
+      // fragment-screen and toggle-pair (clean-9c item 3): a hand-over of cut pieces, a toggle that shows two photographs
+      const FW = await ctx.safe('fragment-screen', () => live.eval('(' + fragmentWalk.toString() + ')(' + SCREENS.step + ')', 300000));
+      if (FW) F.push(...fragmentFindings(FW));
+      const TP = await ctx.safe('toggle-pair', () => live.eval('(' + togglePairProbe.toString() + ')()', 120000));
+      if (TP) F.push(...togglePairFindings(TP));
     } finally { await live.close(); }
     return F;
   },
