@@ -100,7 +100,11 @@ The centred proof and close deal uses `.section-head--center` on the heading or 
   and one action (clean-refs 10). Its button steps aside while the same action is on the screen in main (the same
   address or the same words: the hero's button, a close's link; `system.js` sets `data-twin-on`, hidden and inert),
   so one screen shows one action once (clean-9c; r25 Nordlicht f2: "Order the lamp" in the header and at the hero's
-  foot; the gate's `twin-action` WARNs a pair at rest). Its `.wrap` puts the logo and main action on the page's edges. Sticky content belongs inside its own section (`compose.md`); the one page-level exception is the `chapter-nav` (Story parts).
+  foot; the gate's `twin-action` WARNs a pair at rest). A control in the bar (a menu button, an icon) fills from the
+  bar's own ink (`color-mix(in oklab, currentColor 10%, transparent)`) or not at all, never from `--surface`: the bar
+  takes the ground and ink of the section under it, and a surface it carries over can be the page's light one under a
+  light ink (clean-9c; r25 Tracewell f2-5: nav-action-stays' menu button a white disc with its icon gone; `system.js`
+  gives the bar a surface of its own ground, and the gate's `nav-blank` FAILs a control under 2:1 on its fill). Its `.wrap` puts the logo and main action on the page's edges. Sticky content belongs inside its own section (`compose.md`); the one page-level exception is the `chapter-nav` (Story parts).
 - The dealt type is a class (`sections.md`): `nav` (nav-mega, nav-cards), `nav nav--centre`,
   `nav nav--split`; `nav--tone` puts the bar on the inverse ground (tech).
 - Use the client's logo, the mark supplied by `brand-mark`, or the dealt `data-mark` and name. Repeat it in the footer.

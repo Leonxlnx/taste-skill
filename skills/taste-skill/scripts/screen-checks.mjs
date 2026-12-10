@@ -19,6 +19,7 @@
 //            one it shows dimmed.
 //            twin-action (WARN; r25 Nordlicht f2): two buttons that do one thing (the same address or words) on one
 //            screen at rest.
+//            nav-blank (FAIL; r25 Tracewell f2-5): a header control whose icon or label reads under 2:1 on its own fill.
 // --no-screens skips the block.
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 
@@ -376,6 +377,50 @@ export function twinFindings(X) {
     msg: `"${p.text}" in ${p.a} and ${p.same === 'words' ? '"' + p.other + '"' : 'the same address ("' + p.other + '")'} in ${p.b} on one screen at ${p.at} screens of scroll, at rest: one screen shows one action once (r25 Nordlicht f2: "Order the lamp" in the header and at the hero's foot)` }));
 }
 
+// nav-blank (clean-9c item 6; r25 Tracewell f2-5: the nav-action-stays part's menu button, filled with the page's light
+// --surface while the header took the dark ground and the light ink of the section under it, a white disc with its
+// icon gone, "a stray white circle beside the nav button"). Runs in the page at 1440, motion on, walked half a screen a
+// step from the top: each control of the header (a button or a link with a fill of its own, 30% opacity or more) whose
+// icon (its svg's stroke or fill) or label reads under 2:1 on that fill. Returns the first step of each.
+export async function navBlankWalk() {
+  const H = innerHeight;
+  const NAV = 'body > header, header.nav, body > .nav, [role="banner"]';
+  const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const settle = async () => { await frames(); await new Promise((r) => setTimeout(r, 300)); await frames(); };
+  const opacity = (el) => { let o = 1; for (let a = el; a && a.nodeType === 1; a = a.parentElement) { const c = getComputedStyle(a); if (c.visibility === 'hidden' || c.display === 'none') return 0; o *= parseFloat(c.opacity); } return o; };
+  const cv = document.createElement('canvas'); cv.width = cv.height = 1; const cx = cv.getContext('2d', { willReadFrequently: true });
+  const col = (s) => { if (!s || s === 'none' || s === 'transparent') return null; const m = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+)(%?))?\s*\)/.exec(s); if (m) return [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : m[5] ? +m[4] / 100 : +m[4]]; cx.clearRect(0, 0, 1, 1); cx.fillStyle = 'rgba(0,0,0,0)'; cx.fillStyle = s; cx.fillRect(0, 0, 1, 1); const d = cx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  const over = (t, u) => [0, 1, 2].map((i) => Math.round(t[i] * t[3] + u[i] * (1 - t[3])));
+  const groundOf = (el) => { const layers = []; for (let a = el; a; a = a.parentElement) { const b = col(getComputedStyle(a).backgroundColor); if (b && b[3] > 0.02) { layers.push(b); if (b[3] >= 0.98) break; } } let g = [255, 255, 255]; for (let i = layers.length - 1; i >= 0; i--) g = over(layers[i], g); return g; };
+  const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const header = document.querySelector(NAV); if (!header) return { blanks: [] };
+  const max = Math.max(0, document.documentElement.scrollHeight - H), found = new Map();
+  for (let k = 0; k < 80; k++) {
+    const y = Math.min(max, Math.round(k * H / 2)); scrollTo(0, y); await settle();
+    for (const el of header.querySelectorAll('button, a')) {
+      const r = el.getBoundingClientRect(); if (r.width < 16 || r.height < 16 || r.bottom <= 0 || r.top >= H || opacity(el) < 0.3 || el.closest('[data-menu-panel], dialog')) continue;
+      const own = col(getComputedStyle(el).backgroundColor); if (!own || own[3] < 0.3) continue;
+      const fill = over(own, groundOf(el.parentElement || header));
+      const svg = el.querySelector('svg'), label = (el.textContent || '').trim();
+      let ink = null;
+      if (label) ink = col(getComputedStyle(el).color);
+      else if (svg) { const p = svg.querySelector('path, line, circle, rect, polyline') || svg; const c = getComputedStyle(p); const st = c.stroke && c.stroke !== 'none' ? col(c.stroke) : null; ink = st && st[3] > 0 ? st : col(c.fill); }
+      if (!ink) continue;
+      const rt = ratio(over(ink, fill), fill);
+      const key = (el.id ? '#' + el.id : el.localName + [...el.classList].slice(0, 2).map((c) => '.' + c).join(''));
+      if (rt < 2 && !found.has(key)) found.set(key, { sel: key, at: Math.round((scrollY / H) * 100) / 100, fill, ink: over(ink, fill).slice(0, 3), ratio: Math.round(rt * 100) / 100, label: label.slice(0, 30), icon: !label && !!svg });
+    }
+    if (y >= max) break;
+  }
+  scrollTo(0, 0); await settle();
+  return { blanks: [...found.values()] };
+}
+export function navBlankFindings(X) {
+  return ((X && X.blanks) || []).slice(0, 3).map((b) => ({ check: 'nav-blank', sev: 'FAIL', id: 0, sel: 'the header ' + b.sel, text: b.label, fix: screenMod.fixes['nav-blank'],
+    msg: `the header's ${b.icon ? 'icon button' : 'control'} ${b.sel}${b.label ? ' "' + b.label + '"' : ''} reads ${b.ratio}:1 on its own fill at ${b.at} screens of scroll (${hex(b.ink)} on ${hex(b.fill)}): a blank disc beside the nav's button (r25 Tracewell f2-5: the menu button filled with the page's light surface under the dark header's light ink)` }));
+}
+
 // ---------------------------------------------------------------- colour helpers (node side)
 const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
 export const relLum = (c) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
@@ -435,6 +480,7 @@ export const screenMod = {
     { id: 'fragment-screen', sev: 'FAIL', what: 'at 1440, motion on, walked a quarter screen a step from half a screen down: a resting step that shows two sections or more, every one cut by the screen’s top or foot, with no heading whole on it (an h1 to h4 or a line of 28px or more) and no picture whole' },
     { id: 'toggle-pair', sev: 'FAIL', what: 'a toggle between photographs (two to four buttons over a box of two photographs or more) that shows two of them at once, each a tenth of the box or more, or the one it shows dimmed (opacity under .95, brightness under .9), at rest or with any of its buttons pressed' },
     { id: 'twin-action', sev: 'WARN', what: 'two buttons or button-like links that do one thing (the same address or the same words) on one screen at rest, walked half a screen a step at 1440 from the top (the kit’s header steps its button aside while the hero’s is on the screen)' },
+    { id: 'nav-blank', sev: 'FAIL', what: 'a control of the header (a button or link with a fill of its own) whose icon or label reads under 2:1 on that fill at a resting step, walked half a screen a step at 1440' },
     { id: 'field-contrast', sev: 'FAIL', what: 'on a ground other than the page’s own, a form field or its submit button whose edge reads under 2:1 on that ground, or its words or label under 4.5:1 on its fill' },
   ],
   fixes: {
@@ -443,13 +489,14 @@ export const screenMod = {
     'fragment-screen': 'give every resting screen one whole thing to hold: the next section’s heading comes in as the last one’s content leaves (its words level with its picture’s top, never under it; less padding between the two), a held stage’s first beat’s words come in with its stage, a stub of a card or a picture left under the nav is cut or the section shortened (references/motion.md, Words on every screen)',
     'toggle-pair': 'show one photograph at a time at full strength: the other waits at opacity 0 in the same frame and crosses in on the toggle (300 to 600ms), never two side by side or one dimmed under the other (references/compose.md, season-pair)',
     'twin-action': 'show an action once a screen: the kit’s header steps its button aside while the same action is on the screen in main (system.js, data-twin-on); a header of your own does the same, or the hero’s second copy goes (references/system.md, Nav)',
+    'nav-blank': 'fill a header control from the bar’s own ground and ink (a tint of its ink over the bar, color-mix(in oklab, currentColor 10%, transparent), or none), never from a --surface the section under it may not set; the kit’s parts do, and system.js gives the header a surface of its own ground (assets/parts/nav-action-stays.html)',
     'field-contrast': 'keep the kit\'s field and button on every ground: the field\'s border var(--field-line) and its words in the ground\'s ink (system.css), the button the ground\'s own pair (filled in the ink, its label in the ground); a field filled with the ground\'s own colour keeps a border that reads 2:1',
   },
   summary: [
     '  screens    form-slab (a form on a coloured ground that is not the page\'s), block-empty (a coloured block whose content',
     '             fills under 43% of it), field-contrast (a field or its button under 2:1 off the page ground), fragment-screen (a',
     '             resting step of cut pieces with no heading or picture whole), toggle-pair (two photographs of a toggle at once), each FAIL;',
-    '             twin-action (one action twice on one screen at rest, WARN)',
+    '             twin-action (one action twice on one screen at rest, WARN), nav-blank (a header control blank on its fill, FAIL)',
   ].join('\n'),
   flags: [],
   when: (ctx) => ctx.first && ctx.width >= 1200,
@@ -469,6 +516,9 @@ export const screenMod = {
       if (FW) F.push(...fragmentFindings(FW));
       const TP = await ctx.safe('toggle-pair', () => live.eval('(' + togglePairProbe.toString() + ')()', 120000));
       if (TP) F.push(...togglePairFindings(TP));
+      // nav-blank (clean-9c item 6): a header control whose icon or label vanishes on its own fill
+      const NB = await ctx.safe('nav-blank', () => live.eval('(' + navBlankWalk.toString() + ')()', 240000));
+      if (NB) F.push(...navBlankFindings(NB));
       // twin-action (clean-9c item 5): one action twice on one screen at rest
       const TW = await ctx.safe('twin-action', () => live.eval('(' + twinWalk.toString() + ')()', 240000));
       if (TW) F.push(...twinFindings(TW));

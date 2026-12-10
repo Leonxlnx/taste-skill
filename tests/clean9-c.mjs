@@ -24,6 +24,9 @@
 //   item 5  one action once a screen: the kit's header button steps aside (data-twin-on, hidden and inert) while the
 //           hero's same action is on the screen and comes back once it has gone; twin-action WARNs the same page whose
 //           header keeps its button (r25 Nordlicht f2) and passes the kit's; the r25 Nordlicht page WARNs
+//   item 6  the stray white circle: nav-blank FAILs nav-action-stays' menu button filled with the page's light surface
+//           under a header on a dark section (r25 Tracewell f2-5) and the r25 page; the part as it ships (a tint of its own
+//           ink) passes, and so does the old fill now that system.js gives the header a surface of its own ground
 //   TASTE_SKILL_TMP=<dir> node tests/clean9-c.mjs [--only 1,2,...]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -324,6 +327,33 @@ try {
       const t3 = await page(dir);
       try { const F = sc.twinFindings(await probe(t3, 'twinWalk')); assert.ok(F.some((f) => /Order the lamp/.test(f.msg)), 'r25 Nordlicht: ' + F.map((f) => f.msg).join(' | ')); ok('item 5: the r25 Nordlicht page: ' + F[0].msg.slice(0, 120)); } finally { await t3.close(); }
     } else console.log('skip - item 5: the r25 Nordlicht page is not on this machine');
+  }
+  // ---------------------------------------------------------------- item 6: the stray white circle
+  if (want(6)) {
+    const { open, page } = await browser();
+    const part = fs.readFileSync(path.join(assets, 'parts', 'nav-action-stays.html'), 'utf8');
+    const style = (part.match(/<style data-part>[\s\S]*?<\/style>/) || [''])[0], header = (part.match(/<header class="nav" data-part="nav-action-stays"[\s\S]*?<\/header>/) || [''])[0];
+    assert.ok(style && header, 'the part\'s style and header');
+    // a light page whose first sections stand on the dark opposite ground (r25 Tracewell), the part's header over them
+    const dark = (id) => `<section class="section" id="${id}" style="min-height:900px;background:#26251e;color:#fcfcfc"><div class="wrap"><h2>One command, then it listens</h2><p>Run it on the server that will keep your traces.</p><a class="btn btn--primary" href="#close">Install Tracewell</a></div></section>`;
+    const pg = (css = '', sys = true) => kitPage(dark('hero') + dark('install') + dark('network') + fill('pricing'), { type: 'software', head: style + (css ? '<style>' + css + '</style>' : ''), tail: '<script src="assets/parts/nav.js"></script>' + (sys ? '<script type="module" src="assets/system.js"></script>' : '') })
+      .replace(/<header class="nav">[\s\S]*?<\/header>/, header.replace(/href="#[^"]*"/g, 'href="#close"'));
+    const run = async (file, html) => { const t = await open(file, html); try { return sc.navBlankFindings(await probe(t, 'navBlankWalk')); } finally { await t.close(); } };
+    const oldFill = '[data-part="nav-action-stays"] .menu-btn { background: var(--surface) !important; }';
+    // (the header as r25's headerGround left it over a dark section: its ground and ink taken, the page's light --surface kept)
+    const r25bar = 'header.nav[data-part] { --bg: #26251e; --ink: #fcfcfc; color: #fcfcfc; }';
+    const bad = await run('i6-old.html', pg(oldFill + r25bar, false));
+    assert.ok(bad.some((f) => f.check === 'nav-blank' && /menu-btn/.test(f.msg)), 'the old fill under a header on a dark section: ' + bad.map((f) => f.msg).join(' | '));
+    const kit = await run('i6-kit.html', pg(r25bar, false));
+    assert.deepEqual(kit.map((f) => f.msg), [], 'the part as it ships');
+    const kit2 = await run('i6-old-sys.html', pg(oldFill, true));
+    assert.deepEqual(kit2.map((f) => f.msg), [], 'the old fill with system.js giving the header its own surface');
+    ok('item 6: nav-blank FAILs the menu button filled with the page\'s light surface (' + bad[0].msg.slice(0, 110) + '); the part as it ships and the old fill under system.js pass');
+    const dir = r25('r25-opus-tracewell');
+    if (dir) {
+      const t = await page(dir);
+      try { const F = sc.navBlankFindings(await probe(t, 'navBlankWalk')); assert.ok(F.some((f) => /menu-btn/.test(f.msg)), 'r25 Tracewell: ' + F.map((f) => f.msg).join(' | ')); ok('item 6: the r25 Tracewell page: ' + F[0].msg.slice(0, 130)); } finally { await t.close(); }
+    } else console.log('skip - item 6: the r25 Tracewell page is not on this machine');
   }
 } catch (e) { failed = e; }
 finally {

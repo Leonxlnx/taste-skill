@@ -815,6 +815,10 @@ function headerGround() {
     nav.style.setProperty('--bg', `rgb(${ground[0]} ${ground[1]} ${ground[2]})`);
     for (const k of KEYS.slice(1)) { const v = cs.getPropertyValue(k).trim(); if (v) nav.style.setProperty(k, v); else nav.style.removeProperty(k); }
     nav.style.setProperty('--ink', cs.color);
+    // (a section that takes its ground from data-ground keeps the page's --surface: a light tint over a dark ground, so a
+    // control filled with it stood as a blank white disc, r25 Tracewell f2-5; the bar's surface is a tint of its own ground)
+    const sf = rgba(cs.getPropertyValue('--surface').trim() || 'transparent'), lum = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    if (sf[3] < 230 || Math.abs(lum(sf) - lum(ground)) > 60) nav.style.setProperty('--surface', `color-mix(in oklab, rgb(${ground[0]} ${ground[1]} ${ground[2]}) 90%, ${cs.color})`);
     const brand = sec.matches('.ground-brand, .ground-accent') || /^(--p-accent|--accent|brand|accent)$/.test(sec.getAttribute('data-ground') || '');
     if (brand) nav.setAttribute('data-on', 'brand'); else nav.removeAttribute('data-on');
   };

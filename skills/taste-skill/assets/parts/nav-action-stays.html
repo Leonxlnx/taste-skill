@@ -28,7 +28,7 @@
   & .as__row a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--m-state) var(--m-ease); }
   & .as__row a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
   & .as__stay { position: relative; margin-left: auto; display: flex; align-items: center; gap: var(--s-2); }
-  & .menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 1px solid transparent; border-radius: 50%; background: var(--surface); color: inherit; cursor: pointer; transition: opacity 200ms var(--m-ease), visibility 0s; }
+  & .menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 1px solid transparent; border-radius: 50%; background: color-mix(in oklab, currentColor 10%, transparent); color: inherit; cursor: pointer; transition: opacity 200ms var(--m-ease), visibility 0s; }
   & .menu-btn svg { width: 18px; height: 18px; overflow: visible; }
   & .menu-btn path { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transform-origin: 9px 9px; transition: transform var(--m-state) var(--m-ease); }
   & .menu-btn[aria-expanded="true"] path:first-child { transform: translateY(3.5px) rotate(45deg); }
