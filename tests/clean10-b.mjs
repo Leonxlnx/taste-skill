@@ -23,6 +23,11 @@
 //           72px statement over them further down, and the r25 Feld page (its hero over the facade, its statement over
 //           the blue van); the same headline over a calm picture, over the stripes under a scrim that calms them, and a
 //           32px heading over them (not a headline) pass, and so does the r26 Osteria hero (its headline on the dark ceiling)
+//   item 6  every named project gets its picture: namedItems reads r26 Feld's three buildings from its brief (and a
+//           list of rooms, never a menu or a concert programme); named-pictures FAILs one picture for three named
+//           buildings, a stamp beside a large one, and the r26 Feld (two never pictured) and r25 Feld (a stamp beside a
+//           bleed) pages, and passes three pictures of one size; photos.mjs search reads a project whole ("music school
+//           building") and leaves out a file whose title names only a material ("Brick wall - Arlington, MA - 01")
 //   TASTE_SKILL_TMP=<dir> node tests/clean10-b.mjs [--only 1,2,...]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -304,6 +309,45 @@ try {
         else { assert.deepEqual(F.map((f) => f.msg), [], name); ok(`item 5: ${name} passes: its hero headline stands on ${rows[0] ? rows[0].spread + ' L*, ' + rows[0].detail : 'no picture'}`); }
       } finally { await t.close(); }
     }
+  }
+  // ---------------------------------------------------------------- item 6: every named project gets its picture
+  if (want(6)) {
+    const { open, page } = await browser();
+    const { namedItems } = await import(pathToFileURL(path.join(skill, 'scripts', 'lib', 'named-items.mjs')).href);
+    const brief = 'Website for Atelier Feld, a four-person architecture studio in Vienna. We design and convert small public buildings in timber and reused brick: a village library in the Waldviertel, a timber kindergarten in Graz, a former brewery turned music school in Linz. Eleven competition wins since 2011.';
+    const items = namedItems(brief);
+    assert.deepEqual(items.map((it) => it.keys), [['library', 'waldviertel'], ['kindergarten', 'graz'], ['brewery', 'music school', 'school', 'linz']]);
+    assert.deepEqual(namedItems('Eight rooms: the Barn Room, the Hay Loft and the Old Stable.').map((it) => it.keys), [['barn room'], ['hay loft', 'loft'], ['stable']]);
+    assert.deepEqual(namedItems('A short menu (this week: tagliatelle with ragu 16 euros, ravioli 15, tiramisu 8).'), []);
+    assert.deepEqual(namedItems('Our programme: the Lea Brun Trio, a night of Steve Reich, a Schubert quintet.'), []);
+    ok('item 6: namedItems reads the three buildings of r26 Feld\'s brief and a list of rooms, never a menu or a programme');
+    const pic = libPhoto('m61755721');
+    const card = (name, place, w) => `<figure style="margin:0;width:${w}"><img src="${pic}" alt="The ${name} from the street" width="1200" height="800" style="display:block;width:100%;height:auto"><figcaption>${name}, ${place}</figcaption></figure>`;
+    const row = (cards) => `<section class="section" id="work"><div class="wrap"><h2>Open to readers, children and musicians</h2><div style="display:flex;gap:24px;align-items:flex-start">${cards}</div></div></section>`;
+    const index = `<section class="section" id="index"><div class="wrap"><ul><li>Village library, Waldviertel</li><li>Kindergarten in timber, Graz</li><li>Music school in a former brewery, Linz</li></ul></div></section>`;
+    const run = async (file, body) => { const t = await open(file, kitPage(fill('top') + body + fill('contact'), { type: 'service', name: 'Atelier Feld' })); try { const X = await t.ev('(' + sl.namedPicturesProbe.toString() + ')(' + JSON.stringify(items) + ', ' + JSON.stringify(sl.WINDOW) + ')'); return { X, F: sl.namedPictureFindings(X, items) }; } finally { await t.close(); } };
+    const one = await run('i6-one.html', index + row(card('Music school in a former brewery', 'Linz', '40%')));
+    assert.equal(one.F.length, 1, JSON.stringify(one));
+    assert.match(one.F[0].msg, /2 never get a picture of their own: "village library in the Waldviertel", "timber kindergarten in Graz"/);
+    const jump = await run('i6-jump.html', index + row(card('Village library', 'Waldviertel', '12%') + card('Kindergarten in timber', 'Graz', '60%') + card('Music school in a former brewery', 'Linz', '25%')));
+    assert.match(jump.F.map((f) => f.msg).join(' | '), /not one size: "timber kindergarten in Graz" at \d+ x \d+px beside "village library in the Waldviertel"/);
+    const even = await run('i6-even.html', index + row(card('Village library', 'Waldviertel', '32%') + card('Kindergarten in timber', 'Graz', '32%') + card('Music school in a former brewery', 'Linz', '32%')));
+    assert.deepEqual(even.F.map((f) => f.msg), [], 'three pictures of one size');
+    ok('item 6: named-pictures FAILs one picture for three named buildings and a stamp beside a large one, passes three of one size');
+    for (const [name, re] of [['r26-opus-feld', /2 never get a picture/], ['r25-opus-feld', /not one size/]]) {
+      const dir = r26(name);
+      if (!dir) { console.log('skip - item 6: ' + name + ' is not on this machine'); continue; }
+      const t = await page(dir);
+      try { const X = await t.ev('(' + sl.namedPicturesProbe.toString() + ')(' + JSON.stringify(items) + ', ' + JSON.stringify(sl.WINDOW) + ')'), F = sl.namedPictureFindings(X, items); assert.ok(F.some((f) => re.test(f.msg)), name + ': ' + JSON.stringify(X)); ok('item 6: ' + name + ': ' + F.map((f) => f.msg.slice(0, 120)).join(' | ')); }
+      finally { await t.close(); }
+    }
+    // the search: a project whole, never a material standing in for it (no network: the helpers search uses)
+    const ph = await import(pathToFileURL(path.join(skill, 'scripts', 'photos.mjs')).href);
+    assert.equal(ph.wholeQuery('music school'), 'music school building');
+    assert.equal(ph.wholeQuery('library interior'), 'library interior');
+    assert.ok(ph.partOnly('Brick wall - Arlington, MA - 01'), 'a brick wall is a material');
+    assert.ok(!ph.partOnly('Old brewery building in Linz') && !ph.partOnly('Kindergarten Graz') && !ph.partOnly('Timber facade of a school'), 'a building is whole');
+    ok('item 6: photos.mjs search reads "music school" as "music school building" and leaves out "Brick wall - Arlington, MA - 01"');
   }
 } catch (e) {
   failed = e;

@@ -150,6 +150,16 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   width. `pick` never deals one, `fetch` refuses it with `--hero` or `--big` and prints `SOFT` and `data-soft` on its tag
   otherwise, and the gate's `photo-soft` FAILs one shown that wide (r26 Osteria f10-11: the soft long table across the
   full width at #private, "a blurred table photo"). A live search result looked at full size and found soft is left out.
+- **Named projects.** When the brief names two to four projects, rooms or buildings in one list ("small public
+  buildings: a village library in the Waldviertel, a timber kindergarten in Graz, a former brewery turned music school in
+  Linz") and the page names them, each gets a photograph of its own at one size for all (one row, or one held stage
+  whose steps are the projects), its name in the picture's alt and `data-subject`; a stamp beside a bleed is two sizes.
+  Each picture shows the whole of it: the building from outside or the room as a room, never a wall, a window or a
+  material standing in for it. `photos.mjs search` searches a named project or a kind of building whole ("music school
+  building") and leaves out files whose titles name only a part or a material; a project with no photograph of its own
+  is listed for the client to shoot, and the page leaves it out rather than show a wall. The gate's `named-pictures` FAILs
+  a named project with no picture, or their pictures in more than one size (r26 Feld: two of the three never got one,
+  the music school a brick-wall close-up; r25 Feld: a stamp of the brewery beside a full-bleed kindergarten).
 - **No subject more than twice on a page.** `pick` counts the frames already fetched into the page's folder
   (`assets/img/credits.json`, found by `--out` or beside `.taste-skill/history.json`) with the ones it deals, and never
   deals a third of one subject or a frame already on the page: six glasses of wine are one picture shown six times.

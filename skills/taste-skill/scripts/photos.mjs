@@ -53,6 +53,10 @@
   (1600), and keeps them in .taste-skill/found.json under --out, so fetch and credits treat them as library frames. With
   no words it runs the trade's own search words (TERMS below: yoga and studio interiors, bike workshop benches and whole
   bikes, hotel buildings and rooms, weddings, a game's setting...). Every result is a candidate: look at it full size.
+  A search for a project the brief names in its list (plan.json brief: a library, a kindergarten, a brewery turned
+  music school; or any words with --whole) looks for all of it ("music school building") and leaves out a file whose
+  title names only a part or a material (a wall, bricks, a window, a texture); words that name only a material while the
+  brief names projects are told to search each project whole (clean-10b item 6, r26 Feld's "brick wall").
   Recent photographs: pick and fetch keep the frame ids of every build on this machine in one small file, the skill's
   own <skill>/.taste-skill/recent.json (the deal's recent ids live there too: assets/layout/recent.mjs), and pick and
   search put a frame another build used lately behind the fresh ones, so two cafes built in two folders do not show
@@ -106,6 +110,7 @@ import { MUSEUM_WORDS as SHARED_MUSEUM } from './lib/photo-subject.mjs';
 import { ffmpeg, hasFfmpeg } from './lib/proc.mjs';
 import { lightOf, outOfBand, parseBand, bandWords, bandArg, coldOdd } from './lib/photo-band.mjs';
 import { gradeSet, gradePixels, isIdentity } from './lib/photo-grade.mjs';
+import { namedItems, itemsIn } from './lib/named-items.mjs';
 import { writeFile, writeJson, copyFile, moveFile, ensureDir, makeTempDir } from './lib/files.mjs';
 import { recentPath } from '../assets/layout/recent.mjs';
 import { BLEED_HEROES } from './openings.mjs';
@@ -121,7 +126,7 @@ const byId = new Map(lib.photos.map((p) => [p.id, p]));
 
 const argv = process.argv.slice(2);
 const cmd = argv[0];
-const FLAGS = ['shop', 'mono', 'json', 'product-without-photos', 'detail-only', 'draft-lead', 'no-client-photos', 'own-land', 'commons-only', 'lqip', 'text', 'places', 'write', 'no-recent', 'no-grade', 'undo'];
+const FLAGS = ['shop', 'mono', 'json', 'product-without-photos', 'detail-only', 'draft-lead', 'no-client-photos', 'own-land', 'commons-only', 'lqip', 'text', 'places', 'write', 'no-recent', 'no-grade', 'undo', 'whole'];
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : (!FLAGS.includes(k) && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : true); };
 const positional = () => { const out = []; for (let i = 1; i < argv.length; i++) { if (argv[i].startsWith('--')) { if (argv[i + 1] && !argv[i + 1].startsWith('--') && !FLAGS.includes(argv[i].slice(2))) i++; continue; } out.push(argv[i]); } return out; };
 const die = (m) => { console.error('photos: ' + m); process.exit(1); };
@@ -858,6 +863,14 @@ export const inUse = (words) => IN_USE.test(String(words || ''));
 export const searchText = (q, trade, maker = false) => q + ' filetype:bitmap -painting -paintings -drawing -engraving -illustration -lithograph -poster -map' +
   (homeRoom(q, trade) ? ' -people -woman -man -portrait -restaurant -cafe -bar -hotel -store -shop -showroom -ikea' : '') +
   (maker ? ' -museum -dynasty -antique -accession -century' : '');
+// a named project is the whole of it (clean-10b item 6; r26 Feld: the music school in a former brewery was searched as
+// "brick wall" and showed a wall close-up, "a generic brick wall"): the kind of building or place a search names, the
+// words that make the search look for all of it, and a result whose title names only a part or a material
+export const BUILDING_KIND = /\b(?:library|libraries|kindergarten|nursery|school|brewery|museum|church|chapel|town hall|hall|house|villa|barn|pavilion|station|tower|bridge|theat(?:re|er)|cinema|gallery|hotel|guesthouse|inn|cabin|cottage|office|factory|mill|warehouse|market|gym(?:nasium)?|clinic|hospital|studio|workshop|restaurant|cafe|bakery|shop|store|farm(?:house)?|stable|kiosk|bath(?:house)?|pool|centre|center)s?\b/i;
+const WHOLE_WORDS = /\b(?:building|exterior|facade|façade|outside|front|interior|room)\b/i;
+export const PART_ONLY = /\b(?:wall|walls|brick|bricks|brickwork|masonry|texture|pattern|detail|close-?up|macro|window|door|cladding|plank|planks|beam|beams|joist|timber|lumber|wood ?grain|tiles?|shingles?|bolt|joint|stone|concrete|plaster|render)\b/i;
+export const wholeQuery = (q) => (WHOLE_WORDS.test(q) ? q : q + ' building');
+export const partOnly = (title) => PART_ONLY.test(title) && !BUILDING_KIND.test(title) && !/\bbuilding\b/i.test(title);
 const DRAWN = `rather than a photograph of the wrong room, build the section type-led (or around the product's UI) and list the photograph to shoot under Client must supply; never a drawing in a photograph's place (house rule 6)`;
 const stripHtml = (s) => String(s || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 async function searchCmd() {
@@ -870,6 +883,10 @@ async function searchCmd() {
   const briefSays = [brief, typeof opt('brief') === 'string' ? opt('brief') : ''].join(' ').trim();
   let against = 0, museum = 0, offCraftN = 0;
   const maker = makerBrief([briefSays, tradeWord].join(' '));
+  // a search for a project the brief names (or --whole) looks for all of it, never a part or a material (clean-10b item 6;
+  // a yoga studio, a cafe or a hotel room keeps its words)
+  const named = namedItems(brief), forProject = (q) => (!!opt('whole') || named.some((it) => itemsIn(q, [it]).length > 0)) && !partOnly(q);
+  let parts = 0;
   const queries = words ? [words] : termsFor(trade);
   if (!queries.length) die(tradeWord ? `no search words for "${tradeWord}": name the subject, e.g. photos.mjs search "${tradeWord} interior" (a game: its setting in plain words, "flooded coastal town at dusk")` : 'usage: photos.mjs search "<what the photograph shows>" [--trade <trade>] [--count 12] [--min 1600] [--orientation landscape|portrait] [--out .]');
   const count = Math.max(1, Math.min(60, parseInt(opt('count', 12), 10) || 12));
@@ -883,7 +900,7 @@ async function searchCmd() {
     const u = 'https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({
       action: 'query', format: 'json', formatversion: '2', generator: 'search', gsrnamespace: '6', gsrlimit: '50',
       // photographs only: paintings, prints and drawings of the subject are left out by their categories' words
-      gsrsearch: searchText(q, trade, maker),
+      gsrsearch: searchText(forProject(q) ? wholeQuery(q) : q, trade, maker),
       prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|ObjectName|Restrictions|Categories|DateTimeOriginal|Credit',
     });
     let data = null, err = '';
@@ -907,6 +924,7 @@ async function searchCmd() {
       if (seen.has(id) || ii.mime !== 'image/jpeg' || ii.width < min || !LICENCE_OK.test(licence) || /\b(nc|nd)\b/i.test(licence)) continue;
       if (/personality|trademark|insignia/i.test(val('Restrictions')) || NOT_A_PHOTO.test(title)) continue;
       if (homeRoom(q, trade) && offRoom(title + ' | ' + val('ObjectName'), val('Categories'))) { offRooms++; continue; }
+      if (forProject(q) && partOnly(title + ' ' + val('ObjectName'))) { parts++; continue; }
       // a file whose title or categories take the other side of the brief's words (a modern stoneware shop, a museum's
       // antique bowl; fresh pasta, a jar of dried) is never a candidate (fix-31, r14 Halde and Osteria)
       if (briefSays && contradicts(briefSays, norm(title + ' ' + val('ObjectName') + ' ' + val('Categories')).replace(/-/g, ' '))) { against++; continue; }
@@ -957,6 +975,8 @@ ${against} left out: the title or categories contradict the brief's words (antiq
   if (offCraftN) console.log(`\n${offCraftN} left out: the title and categories name no pottery (stoneware, ceramic, glaze, clay)`);
   if (museum) console.log(`\n${museum} left out: museum catalogue pieces (museum, dynasty, period, accession, century or an old year in the title, categories or credit), never a living maker's stand-in`);
   if (offRooms) console.log(`\n${offRooms} left out: the title or categories name a restaurant, cafe, bar, hotel, shop, brand or a person, not a room of a home`);
+  if (queries.some(forProject)) console.log(`\na named project or building is searched whole (${queries.filter(forProject).map((q) => `"${wholeQuery(q)}"`).join(', ')}): its picture shows all of it, from outside or as the room it is${parts ? `; ${parts} left out, a part or a material only (a wall, bricks, a window, a texture)` : ''}`);
+  if (named.length && queries.some(partOnly)) console.log(`\nthe brief names ${named.length} projects (${named.map((it) => it.name).join('; ')}): search each as a whole building ("${wholeQuery(named[0].name.replace(/^(?:a|an|the|our)\s+/i, '').split(/\s+in\s+/)[0])}"), never a wall or a material as its picture; a material close-up is a detail beside the building's own photograph at most`);
   if (!keep.length) { console.log(`nothing fits: other words (the subject plainly, "bicycle workshop", "hotel room"), --min 1200, or leave the slot to the client's own photograph or type`); if (rooms) console.log(DRAWN); return; }
   console.log(`\n- candidates only: open each page and look at the file full size. Keep a frame only when it shows the subject sharp, in plain colour, with no readable name, logo or sign of another business, no face shown as the client's staff or guests, no landmark passed off as the client's place; one light and grade across the set (references/photos.md, Live search)
 - every frame used is a STAND-IN: list it in the build report with the client's photograph to shoot in its place; nothing on the page says so (no caption); write its alt text new, the file's title names someone else's place

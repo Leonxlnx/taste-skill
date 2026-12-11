@@ -24,11 +24,16 @@
 //            over a ground that, shot with the words hidden and any scrim in place, spans 25 L* or more (5th to 95th
 //            percentile) and changes by 1.5 L* or more from one pixel to the next along its rows. A scrim counts where it
 //            calms the ground: the measure is taken through it.
+//            named-pictures (FAIL; r26 Feld: "two of the three projects never get a picture", the music school a
+//            brick-wall close-up; r25 Feld: "image sizes jump from a stamp to full bleed"): the brief names two to four
+//            projects, rooms or buildings in one list (lib/named-items.mjs) and the page names two or more of them, and
+//            one has no photograph of its own, or their pictures differ in size by more than 2.25 times the area.
 // --no-slips skips the block.
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { namedItems } from './lib/named-items.mjs';
 
 // the numbers: a photograph 60% of the screen's width is a wide picture (r26 Osteria's long table ran 100%); window
 // text 12px at 1440 and 4.5:1 on its panel (references/mockups.md, the body text's rule for labels); two panels each
@@ -36,7 +41,7 @@ import { fileURLToPath } from 'node:url';
 // when it spans 25 L* or more (5th to 95th percentile) and changes by 1.5 L* or more from one pixel to the next (r25 Feld:
 // the hero over its timber facade 44 and 2.7, the statement over the blue van 34 and 2.7; the calm grounds of r22 to
 // r26's photo heroes and statements under 25 L* or under 1.5 of detail: r22 Osteria 33 and 0.7, r25 Kalkhof 21 and 3.4)
-export const SLIPS = { softWide: 0.6, uiPx: 11.75, uiText: 4.5, seen: 0.2, air: 40, step: 0.25, busySpread: 25, busyDetail: 1.5 };
+export const SLIPS = { softWide: 0.6, uiPx: 11.75, uiText: 4.5, seen: 0.2, air: 40, step: 0.25, busySpread: 25, busyDetail: 1.5, namedSpan: 2.25 };
 export const WINDOW = '[data-ui], .app-frame, [data-app], [data-window], .ui-win, .device, [data-device]';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -50,6 +55,15 @@ export function softLibrary(file = path.join(HERE, '..', 'assets', 'photos', 'ph
 }
 // a picture file's library id: photo-<id>.webp, photo-<id>-1200.webp, photo-<id>-780x975.webp (photos.mjs fetch names them)
 export const photoId = (src) => { const m = /(?:^|\/)photo-([a-z]?\d{3,})(?:-\d{2,4}(?:x\d{2,4})?)?\.(?:webp|jpe?g|png|avif)(?:[?#].*)?$/i.exec(String(src || '')); return m ? m[1] : ''; };
+
+// the brief beside the page (.taste-skill/plan.json brief, in its folder or the one above)
+export function planBrief(pageFile) {
+  if (!pageFile) return '';
+  for (const dir of [path.dirname(pageFile), path.dirname(path.dirname(pageFile))]) {
+    try { const p = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill', 'plan.json'), 'utf8')); if (p && typeof p.brief === 'string') return p.brief; } catch { /* none here */ }
+  }
+  return '';
+}
 
 // ---------------------------------------------------------------- the walk (runs in the page, serialised with toString)
 // From the top to the foot a quarter screen a step at 1440, each step read once its transitions have ended. Returns the
@@ -325,6 +339,32 @@ export async function groundUnder(shot, heads) {
   }).filter(Boolean);
 }
 
+// named-pictures (clean-10b item 6): every project, room or building the brief names gets a picture, one size for
+// all. namedPicturesProbe runs in the page at rest at the top with the brief's items (lib/named-items.mjs: their words):
+// which items the page names in its words, and each photograph's item: its own words first (alt, data-subject, title,
+// its figure's caption), else the words of the smallest box around it that names an item (up to its section); a
+// picture whose words name two items or more belongs to none. Each with its box as drawn (the screen's size at most).
+export function namedPicturesProbe(items, WIN) {
+  const norm = (t) => ' ' + String(t || '').toLowerCase().replace(/[^\p{L}\p{N}' -]+/gu, ' ').replace(/\s+/g, ' ') + ' ';
+  const names = (t) => { const x = norm(t); return items.map((it, i) => (it.keys.some((k) => x.includes(' ' + k + ' ')) ? i : -1)).filter((i) => i >= 0); };
+  const sel = (el) => (el.id ? '#' + el.id : el.localName + [...el.classList].filter((c) => !/^(is|was|m)-/.test(c)).slice(0, 2).map((c) => '.' + c).join(''));
+  const main = document.querySelector('main') || document.body;
+  const named = names(main.innerText || main.textContent || '');
+  const pics = [];
+  for (const img of main.querySelectorAll('img, video')) {
+    if (img.closest(WIN) || /^(built|drawn|render|illustration)/i.test(img.getAttribute('data-source') || '') || img.matches('.three-poster, .three-still') || /^data:image\/svg|\.svg(\?|#|$)/i.test(img.currentSrc || img.src || '')) continue;
+    const r = img.getBoundingClientRect(), w = Math.min(r.width, innerWidth), h = Math.min(r.height, innerHeight);
+    if (w < 40 || h < 40) continue;
+    const fig = img.closest('figure');
+    let got = names([img.getAttribute('alt'), img.getAttribute('data-subject'), img.getAttribute('title'), fig && fig.querySelector('figcaption') ? fig.querySelector('figcaption').textContent : ''].join(' '));
+    if (!got.length) for (let a = img.parentElement; a && a !== main; a = a.parentElement) { got = names(a.innerText || ''); if (got.length || a.matches('main > *')) break; }
+    if (got.length !== 1) continue;
+    const s = img.closest('main > *');
+    pics.push({ sel: (s && s !== img ? sel(s) + ' ' : '') + sel(fig || img), item: got[0], w: Math.round(w), h: Math.round(h) });
+  }
+  return { named, pics };
+}
+
 // ---------------------------------------------------------------- the findings (in Node)
 // photo-soft: a photograph marked soft in the library, shown 60% of the screen wide or more
 export function photoSoftFindings(X, soft = softLibrary(), N = SLIPS) {
@@ -375,6 +415,26 @@ export function heroBusyFindings(rows, N = SLIPS) {
   return F;
 }
 
+// named-pictures: an item the page names with no picture of its own, or the items' pictures in more than one size
+// (all of them: one size, the largest under 2.25 times the area of the smallest, 1.5 times a side)
+export function namedPictureFindings(X, items, N = SLIPS) {
+  const F = [];
+  if (!X || !Array.isArray(items) || items.length < 2 || !Array.isArray(X.named) || X.named.length < 2) return F;
+  const best = items.map((it, i) => X.pics.filter((p) => p.item === i).sort((a, b) => b.w * b.h - a.w * a.h)[0] || null);
+  const missing = X.named.filter((i) => !best[i]);
+  const list = (ix) => ix.map((i) => `"${items[i].name.replace(/^(?:a|an|the|our)\s+/i, '')}"`).join(', ');
+  if (missing.length) F.push({ check: 'named-pictures', sev: 'FAIL', id: 0, sel: '(the page)', text: '', fix: slipMod.fixes['named-pictures'],
+    msg: `the brief names ${items.length} (${list(items.map((_, i) => i))}) and the page names ${X.named.length} of them, but ${missing.length === 1 ? 'one never gets' : missing.length + ' never get'} a picture of ${missing.length === 1 ? 'its' : 'their'} own: ${list(missing)} (r26 Feld: "two of the three projects never get a picture")` });
+  // (every picture of a named item: a stamp in one section and a bleed in another are two sizes)
+  const shown = X.pics.filter((p) => X.named.includes(p.item));
+  if (shown.length >= 2) {
+    const area = (p) => p.w * p.h, big = shown.reduce((a, b) => (area(b) > area(a) ? b : a)), small = shown.reduce((a, b) => (area(b) < area(a) ? b : a));
+    if (area(big) > area(small) * N.namedSpan) F.push({ check: 'named-pictures', sev: 'FAIL', id: 0, sel: big.sel + ', ' + small.sel, text: '', fix: slipMod.fixes['named-pictures'],
+      msg: `the named projects' pictures are not one size: ${list([big.item])} at ${big.w} x ${big.h}px beside ${list([small.item])} at ${small.w} x ${small.h}px (${(area(big) / area(small)).toFixed(1)} times the area; one size for each, within ${N.namedSpan} times; r25 Feld: "image sizes jump from a stamp to full bleed")` });
+  }
+  return F;
+}
+
 // ---------------------------------------------------------------- the block consistency.mjs runs
 export const slipMod = {
   id: 'slips', phase: 'pass', quick: true,
@@ -382,12 +442,14 @@ export const slipMod = {
     { id: 'photo-soft', sev: 'FAIL', what: 'a photograph the library marks soft (out of focus at full size; its id read from its file name, photo-<id>-<width>) shown 60% of the screen’s width or more at a resting step, walked a quarter screen a step at 1440' },
     { id: 'ui-text', sev: 'FAIL', what: 'text inside a product window ([data-ui], .app-frame, [data-app], [data-window], .ui-win, a device) drawn under 12px at 1440 (its font size times the window’s scale), or reading under 4.5:1 on its own panel at a resting step where it is seen and its window stands whole' },
     { id: 'hero-busy', sev: 'FAIL', what: 'the hero’s headline, or a heading of 48px or more laid on a photograph, whole on the screen at a resting step (walked half a screen a step at 1440) over a ground that, read with the words hidden and any scrim in place, spans 25 L* or more from its 5th to its 95th percentile and changes by 1.5 L* or more from one pixel to the next' },
+    { id: 'named-pictures', sev: 'FAIL', what: 'the brief names two to four projects, rooms or buildings in one list (plan.json brief, lib/named-items.mjs) and the page names two or more of them: one with no photograph of its own (its alt, data-subject or caption, else the smallest box around it, naming it alone), or their pictures in more than one size (the largest over 2.25 times the area of the smallest)' },
     { id: 'picture-overlap', sev: 'FAIL', what: 'for windows: two product windows, or a window and a photograph, over each other at a resting step walked a quarter screen a step at 1440, or of two sections with under 40px of air between them (a collage, a window’s own pictures and a state covered whole by the next aside)' },
   ],
   fixes: {
     'photo-soft': 'keep a frame marked soft to a row or a half-width picture (under 60% of the width), or take a sharp frame of the subject for the wide place: photos.mjs fetch refuses a soft frame with --hero or --big and pick never deals one (references/photos.md, A soft frame stays small)',
     'ui-text': 'set every word of a window at 12px or more at 1440 (13 for its body, 12 for headers and axis labels, as references/mockups.md says) and in an ink that reads 4.5:1 on its panel: the kit’s --u-muted and --u-soft hold it on any ground; a row waiting for its beat is dimmed to a grey that still reads, never faded out',
     'hero-busy': 'set the headline on a calm part of its picture (crop the photograph so a wall, a sky, a shade or a dark field lies under the words: object-position, the data-side of the template), choose a calmer frame, or lay the scrim of the template under the words until the ground under them calms below 25 L* of spread; never a box behind the words (references/photos.md, Words on a photograph)',
+    'named-pictures': 'give each project, room or building the brief names a photograph of the whole of it (the building from outside, the room as a room; photos.mjs search "<its kind> building" never a wall or a material) at one size for all, in one row or one held stage, its name in its alt and data-subject; a project with no photograph is left out of the page or shown with the client\'s own (references/photos.md, Named projects)',
     'picture-overlap-window': 'let one panel leave before the next arrives: the kit’s held stages fade the outgoing state out before the incoming one in (architecture.css), a section’s window starts below the held stage’s foot (air between them, never a negative margin), and a window never stands over a photograph outside a dealt collage (references/motion.md, Panels hand over one at a time; architecture.md)',
   },
   summary: [
@@ -395,7 +457,8 @@ export const slipMod = {
     '             12px at 1440 or under 4.5:1 on its own panel, FAIL), picture-overlap for windows (two windows, or a window',
     '             and a photograph, over each other at a resting step, a quarter screen a step: FAIL), hero-busy (the',
     '             headline of the hero or a 48px statement over a busy part of its picture: 25 L* of spread and 1.5 L* of',
-    '             detail under its lines, FAIL)',
+    '             detail under its lines, FAIL), named-pictures (a project the brief names with no picture of',
+    '             its own, or the named projects\' pictures in more than one size, FAIL)',
   ].join('\n'),
   flags: [],
   when: (ctx) => ctx.first && ctx.width >= 1200,
@@ -427,6 +490,12 @@ export const slipMod = {
         return out;
       });
       if (rows) F.push(...heroBusyFindings(rows));
+      // named-pictures (clean-10b item 6): each project or room the brief names gets a picture, one size for all
+      const items = namedItems(planBrief(ctx.pageFile));
+      if (items.length >= 2) {
+        const NP = await ctx.safe('named-pictures', async () => { await live.eval('(async () => { scrollTo(0, 0); await new Promise((r) => setTimeout(r, 600)); return 1; })()', 10000); return live.eval('(' + namedPicturesProbe.toString() + ')(' + JSON.stringify(items) + ', ' + JSON.stringify(WINDOW) + ')', 30000); });
+        if (NP) F.push(...namedPictureFindings(NP, items));
+      }
     } finally { await live.close(); }
     return F;
   },
