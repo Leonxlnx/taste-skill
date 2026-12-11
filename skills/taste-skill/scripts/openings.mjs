@@ -108,7 +108,7 @@ export function dealOpening(o) {
 // lay a fog (motion-1's options)
 export const EDGE_WORDS = {
   straight: 'its top edge straight: data-edge="straight" on the .op-edge (the default; no notch, no line, no fog on a quiet or lively page)',
-  shaped: 'its top edge straight (data-edge="straight"), or on this loud page a notch (data-edge="notch"), the subject's own line (data-edge="line") or a fog of its ground where that ground is close to the sky (data-edge="fog")',
+  shaped: 'its top edge straight (data-edge="straight"), or on this loud page a notch (data-edge="notch"), the subject’s own line (data-edge="line") or a fog of its ground where that ground is close to the sky (data-edge="fog")',
 };
 export const edgeOf = (temper = 'quiet') => (temper === 'loud' ? 'shaped' : 'straight');
 export function openingLines(deal, { hero = '', nextRow = '', temper = 'quiet' } = {}) {
