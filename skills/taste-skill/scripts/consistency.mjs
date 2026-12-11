@@ -5471,7 +5471,7 @@ function lib(itemContext) {
   // or h2 in a display face drawn for them (start.mjs prints --display-case) at 24px and up on a lively or loud page;
   // a heading at 700 or more only in an expressive face at its own weight there; an expressive h1 160px at most, and
   // two [data-lettering] words a page at most (references/expressive.md)
-  let letteringTold = false, verticalTold = false;
+  let letteringTold = false, verticalTold = false, edgeTold = false;
   function checkTypeTemper(view, first, out) {
     const root = CS(document.documentElement), exp = EXPRESSIVE();
     const cls = root.getPropertyValue('--display-class').trim(), capsFace = root.getPropertyValue('--display-case').trim() === 'uppercase';
@@ -5509,6 +5509,12 @@ function lib(itemContext) {
     if (!verticalTold && TEMPER() !== 'loud') {
       const V = [...document.querySelectorAll('h1, h2, h3, [data-lettering], .hero__name, [data-wordmark]')].find((e) => { const q = e.getBoundingClientRect(); return q.width > 2 && q.height > 2 && /^(vertical|sideways)/.test(getComputedStyle(e).writingMode) && (e.textContent || '').trim().length > 1; });
       if (V) { verticalTold = true; add(out, 'tilt', 'FAIL', V, `"${(V.textContent || '').trim().slice(0, 30)}" is set vertically (writing-mode ${getComputedStyle(V).writingMode}): a quiet or lively page names the client horizontally, in the page's face; a name turned on a band is a loud page's hero (side-spine, references/layout-v4.md)`, [V.getBoundingClientRect()]); }
+    }
+    // the sheet's top edge (clean-11a item 2; r27 Kalkhof: a trapezoid notch "cut into" the hero photograph, both
+    // critics): straight on a quiet or lively page; a notch, a line or a fog is a loud page's
+    if (!edgeTold && TEMPER() !== 'loud') {
+      const E = [...document.querySelectorAll('[data-op-next] > .op-edge[data-edge]')].find((e) => !/^(straight)?$/.test(e.getAttribute('data-edge') || ''));
+      if (E) { edgeTold = true; add(out, 'temper', 'FAIL', E, `the sheet rises with data-edge="${E.getAttribute('data-edge')}": a quiet or lively page keeps the sheet's top edge straight (data-edge="straight"); a notch, a line or a fog is a loud page's (references/motion.md, sheet-rises)`, [E.parentElement.getBoundingClientRect()]); }
     }
   }
 

@@ -1960,6 +1960,8 @@ if (cmd === 'deal') {
     : dealOpening({ page, hero: hero.id, form, trade, has: [...assets, ...(photoOnPage ? ['photo'] : [])], brief: briefWords, architecture: architecture.pick.id, seed,
         sceneHero: sceneHero || pictureDeal.pick.family === 'three' });
   let opening = openingDeal.pick ? { id: openingDeal.pick.id, row: (rows[1] || '').split('|')[0].trim() || null } : null;
+  // (the sheet's top edge: straight on a quiet or lively page, clean-11a item 2; openings.mjs edgeOf)
+  if (opening?.id === 'sheet-rises') { const { edgeOf } = await import('./openings.mjs'); opening.edge = edgeOf(temper); }
   // the opening and the held stage never share a row (clean-8c item 2; r24 Osteria's day-journey and Feld's chapter-half
   // were dealt on the row the opening lands on, the builder's Turn line naming the row after the hero: Osteria's builder
   // moved the turn a row on and its kept plan still printed the old row, Feld's dropped the opening). The opening lands on
@@ -2236,7 +2238,7 @@ if (cmd === 'deal') {
   const pad = ' '.repeat(15);
   md.moveLines(move, { carrier: move?.carrier, row: move?.row || '' }).forEach((l, i) => i ? console.log(pad + l.split('<skill>').join(ref)) : line('move', l.split('<skill>').join(ref)));
   architectureLines(architecture, { turnRow: turn.row || '', big: big?.kind || '', heldRow: big?.kind === 'architecture' ? big.row || '' : '', calm: calmTemper(temper) }).forEach((l, i) => i ? console.log(pad + l.replace('<skill>', ref)) : line('architecture', l));
-  openingLines(openingDeal, { hero: hero.id + (form ? ' (data-form="' + form + '")' : ''), nextRow: opening?.row || '' }).forEach((l, i) => i ? console.log(pad + l.replace('<skill>', ref)) : line('opening', l));
+  openingLines(openingDeal, { hero: hero.id + (form ? ' (data-form="' + form + '")' : ''), nextRow: opening?.row || '', temper }).forEach((l, i) => i ? console.log(pad + l.replace('<skill>', ref)) : line('opening', l));
   // the picture idea and the study's numbers (references/picture-idea.md): one picture that carries the hero and comes back
   // (the made grounds in the page's own palette: ground.mjs make wrote limewash-ochre's tokens without --palette; clean-4 item 2, r22 Feld's mauve duotone)
   const piOpts = { name: clientName || '<client name>', face: wordmarkDeal.face, weight: wordmarkDeal.weight, page, brief: briefWords, palette: palette.id && palette.id !== 'art' && lib('palettes.json').some(x => x.id === palette.id) ? palette.id : null };
@@ -2528,7 +2530,7 @@ if (cmd === 'deal') {
     // (with its numbers the first line is the id and those numbers: the long form keeps the line and why it was dealt)
     if (arch && plan.architecture !== 'classic-stack' && (plan.moment?.kind === 'architecture' || archNumbers)) put('architecture', (archNumbers ? plan.architecture + ': ' + cut(archNumbers.replace(/^numbers: /, ''), 190) + (archBuild ? ' · build: ' + (/<skill>\S+\.html/.exec(archBuild) || [''])[0] + ' and the runtime beside it' : '') : cut(arch.first, 160) + (archBuild ? ' · ' + cut(archBuild, 200) : '')));
     { const len = { 'object-assembles': '0.7 screen a beat', 'sheet-rises': '1 to 1.6 screens' }[plan.opening?.id] || '1.5 screens';
-      put('opening', plan.opening ? plan.opening.id + ', ' + len + ', hero + ' + (plan.opening.row || 'next section') + ': <skill>/assets/openings/' + plan.opening.id + '.html' : 'none'); }
+      put('opening', plan.opening ? plan.opening.id + ', ' + len + ', hero + ' + (plan.opening.row || 'next section') + ': <skill>/assets/openings/' + plan.opening.id + '.html' + (plan.opening.id === 'sheet-rises' ? (plan.opening.edge === 'shaped' ? ' · its top edge straight, or on this loud page a notch, the subject\'s line or a fog (data-edge)' : ' · its top edge straight (data-edge="straight"): no notch on a quiet or lively page') : '') : 'none'); }
     { const bm = String(get('big moment')?.first || ''), ar = /^(the architecture \S+ \(the architecture line above\)[^:]*: the page's one held stage and its peak)/.exec(bm);
       put('big moment', ar ? ar[1] + '; nothing else pins beside it; build it first, after the hero' : cut(bm, 260)); }
     put('second', cut(get('second')?.first, 200));

@@ -118,7 +118,10 @@ html.op-on [data-op-next] > .op-edge { display: block; position: absolute; left:
 html.op-on [data-op-next] > .op-edge[data-edge="fog"] {
   height: 55vh; background: linear-gradient(to bottom, transparent 0%, color-mix(in oklab, var(--bg) 18%, transparent) 30%, color-mix(in oklab, var(--bg) 62%, transparent) 62%, color-mix(in oklab, var(--bg) 92%, transparent) 88%, var(--bg) 100%);
 }
-/* a straight edge with one notch in its middle (Terminal): 32px high, the notch 440px wide with 45-degree shoulders */
+/* a straight edge (the default, and the only edge on a quiet or lively page: clean-11a item 2, r27 Kalkhof's notch "cut
+   into" the photograph, both critics): the sheet's own top, nothing drawn above it */
+html.op-on [data-op-next] > .op-edge[data-edge="straight"] { display: none; }
+/* a straight edge with one notch in its middle (Terminal), a loud page only: 32px high, the notch 440px wide with 45-degree shoulders */
 html.op-on [data-op-next] > .op-edge[data-edge="notch"] {
   height: 32px; background: var(--bg);
   clip-path: polygon(0 100%, calc(50% - 252px) 100%, calc(50% - 220px) 0, calc(50% + 220px) 0, calc(50% + 252px) 100%, 100% 100%);

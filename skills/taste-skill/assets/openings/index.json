@@ -33,7 +33,7 @@
       "id": "sheet-rises", "file": "sheet-rises.html", "demo": "demo/sheet-rises.html",
       "from": ["Tengile MalaMala", "Terminal Industries", "White Desert"],
       "line": "the hero picture holds while the next section rises over it with a shaped edge",
-      "numbers": "1 to 1.6 screens (the hero's screen and a 0.3 screen gap); the edge straight with one notch (32px) by default, the subject's own line, or a fog of the next ground (55vh) only where that ground is close in tone to the sky; the words gone by 0.3 screen, before the edge reaches them",
+      "numbers": "1 to 1.6 screens (the hero's screen and a 0.3 screen gap); the edge straight (data-edge=\"straight\"), the only edge on a quiet or lively page; on a loud page a notch (32px), the subject's own line, or a fog of the next ground (55vh) only where that ground is close in tone to the sky; the words gone by 0.3 screen, before the edge reaches them",
       "kinds": ["place", "product", "tech"],
       "needs": "one full-screen photograph of the land, the building or the product in its setting",
       "hero": "bleed", "has": ["photo", "product"]

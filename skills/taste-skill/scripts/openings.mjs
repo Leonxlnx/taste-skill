@@ -103,13 +103,21 @@ export function dealOpening(o) {
 }
 
 // the plan's lines: the first is the opening line, the rest go under it
-export function openingLines(deal, { hero = '', nextRow = '' } = {}) {
+// the sheet's top edge (clean-11a item 2; r27 Kalkhof: a trapezoid notch "cut into" the hero photograph, both critics):
+// straight on a quiet or lively page, the only edge there; a loud page may cut the notch, follow the subject's own line or
+// lay a fog (motion-1's options)
+export const EDGE_WORDS = {
+  straight: 'its top edge straight: data-edge="straight" on the .op-edge (the default; no notch, no line, no fog on a quiet or lively page)',
+  shaped: 'its top edge straight (data-edge="straight"), or on this loud page a notch (data-edge="notch"), the subject's own line (data-edge="line") or a fog of its ground where that ground is close to the sky (data-edge="fog")',
+};
+export const edgeOf = (temper = 'quiet') => (temper === 'loud' ? 'shaped' : 'straight');
+export function openingLines(deal, { hero = '', nextRow = '', temper = 'quiet' } = {}) {
   if (!deal || !deal.pick) return ['none: ' + (deal && deal.held ? deal.why + ': ' : '') + 'the hero stands and the held stage below is the page\'s one moment'];
   const p = deal.pick;
   return [
     `${p.id}: ${p.line} (${p.from.join(', ')}) · ${p.numbers}`,
     `laid on the dealt hero ${hero} (data-opening="${p.id}" on its section) and the section after it${nextRow ? ' (' + nextRow + ', data-op-next)' : ' (data-op-next)'}; the first screen is the hero as dealt, complete before any scroll`,
-    `build: <skill>/assets/openings/${p.file} (the skeleton) and ${p.demo} (a demo), openings.css and openings.js (defer); needs ${p.needs}`,
+    `build: <skill>/assets/openings/${p.file} (the skeleton) and ${p.demo} (a demo), openings.css and openings.js (defer); needs ${p.needs}${p.id === 'sheet-rises' ? '; the sheet rises with ' + EDGE_WORDS[edgeOf(temper)] : ''}`,
     'after it at most one held stage (the big moment below, 2 to 4 screens) and no other pinned piece; phones, reduced motion and stills show the plain stack',
   ];
 }
