@@ -282,6 +282,9 @@ export async function headlinesAt(y) {
     for (const h1 of heads) {
       let o = 1; for (let a = h1; a && a.nodeType === 1; a = a.parentElement) { const c = getComputedStyle(a); if (c.visibility === 'hidden' || c.display === 'none') o = 0; o *= parseFloat(c.opacity); }
       if (o < 0.5) continue;
+      // (a heading kept for screen readers only, a box of a pixel or clipped away, shows nothing)
+      const hb = h1.getBoundingClientRect(), hc = getComputedStyle(h1);
+      if (hb.width <= 2 || hb.height <= 2 || h1.closest('.sr-only, .visually-hidden') || /rect\(0(px)?,? 0/.test(hc.clip) || /inset\(50%/.test(hc.clipPath)) continue;
       const rg = document.createRange(); rg.selectNodeContents(h1);
       const seen = new Set(), all = [...rg.getClientRects()].filter((q) => q.width > 8 && q.height > 8);
       // whole on the screen, under the top bar's 72px
@@ -295,7 +298,10 @@ export async function headlinesAt(y) {
         for (const el of document.elementsFromPoint(x, yy)) {
           if (el === h1 || h1.contains(el)) continue;
           const c = getComputedStyle(el);
-          if (/^(img|video|canvas|picture)$/.test(el.localName) || (/url\(/.test(c.backgroundImage) && !el.contains(h1))) { if (parseFloat(c.opacity) > 0.3 && !el.closest('[data-ui], .app-frame')) under++; break; }
+          // (a photograph: an img, a picture, a film or a picture ground; a canvas is a drawing or an effect, often the
+          // heading itself drawn again)
+          if (el.localName === 'canvas') break;
+          if (/^(img|video|picture)$/.test(el.localName) || (/url\(/.test(c.backgroundImage) && !el.contains(h1))) { if (parseFloat(c.opacity) > 0.3 && !el.closest('[data-ui], .app-frame')) under++; break; }
           const m = /rgba?\(([^)]+)\)/.exec(c.backgroundColor), al = m ? (m[1].split(',').length > 3 ? parseFloat(m[1].split(',')[3]) : 1) : 0;
           // (a layer between the words and the picture: a gradient or a fill of 30% or more, the template's scrim)
           if (/gradient\(/.test(c.backgroundImage) || (al >= 0.3 && al < 0.98)) scrim = true;

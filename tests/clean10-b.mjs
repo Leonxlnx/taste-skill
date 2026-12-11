@@ -28,6 +28,9 @@
 //           buildings, a stamp beside a large one, and the r26 Feld (two never pictured) and r25 Feld (a stamp beside a
 //           bleed) pages, and passes three pictures of one size; photos.mjs search reads a project whole ("music school
 //           building") and leaves out a file whose title names only a material ("Brick wall - Arlington, MA - 01")
+//   item 7  this suite, with clean9-c, clean8-b, clean6-b, clean6-c item 2, photos-pick, photos-search, photo-grade,
+//           hero-match, forty-pass, study-gate, finish-rules and architecture; the kit's 28 pages with windows, its 49
+//           photo heroes and its 49 scene demos walked clean by the slips probes (through-the-openings' veil added)
 //   TASTE_SKILL_TMP=<dir> node tests/clean10-b.mjs [--only 1,2,...]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

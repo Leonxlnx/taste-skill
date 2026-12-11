@@ -53,6 +53,15 @@
 }
 [data-big-scene="through-the-openings"] .tto-world { position: absolute; inset: 0; }
 [data-big-scene="through-the-openings"] .tto-world picture { display: block; width: 100%; height: 100%; }
+/* the headline stands on a calm field (clean-10b item 5, hero-busy: on the demo's cloister it stood over a grey sky, the
+   roofline and two trees, 42 L* of spread): the scene's own veil runs from the photograph's top edge in the page ground,
+   strongest under the headline's lines and gone by two thirds down, so the place shows whole under it */
+[data-big-scene="through-the-openings"] .tto-world::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--ground, #f3f1ea) 86%, transparent) 0,
+    color-mix(in oklab, var(--ground, #f3f1ea) 74%, transparent) calc(var(--tto-title-top, clamp(32px, 9svh, 104px)) + 2.1 * var(--tto-size)),
+    transparent 66%);
+}
 [data-big-scene="through-the-openings"] .tto-media {
   display: block;
   width: 100%;
