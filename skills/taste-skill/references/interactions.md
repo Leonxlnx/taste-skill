@@ -23,6 +23,13 @@ Keep motion small and short, inside a frame or in answer to a visitor. Set `data
 | [menu-sheet](../assets/motion/parts/menu-sheet/demo.html) | The mobile header | A short list of working destinations | A second menu covering an open one |
 | [form-states](../assets/motion/parts/form-states/demo.html) | A real form | Validation, a persistence operation and its outcome | Showing success before saving |
 
+No toys. A count the visitor picks (guests, seats, a party, tickets, nights) is a select or a number field
+with its label in the booking or enquiry form, never a slider beside the story (clean-11a item 6; r27
+Osteria's private-room guest slider, "a toy", "cut the seat slider"). The section says the figure in
+words ("The private room seats up to 14") and its one button opens the form with the choice set. The
+gate's `count-slider` FAILs a range input outside a form whose label or section names a count, on any
+page but a software page's own instrument (its price by seats).
+
 ## How to script a demo loop
 
 Write the finished product state in HTML. Put `data-part="demo-loop"` on the window, keep its authored `.part-frame` inside, and load its local part.js once. The starter mounts its own navigation and forms through system.js. Pick three to five visible changes from the fact sheet. For a time tracker, start the menu-bar timer, tag the entry to its client, then show the invoice. In the demo template set `data-cycle="11000"`. At 1000 ms use `status` on the timer, at 3800 ms use `type` on the client field and at 7200 ms use `row` on the invoice. Use a local `data-target` for each. Hold the result through the end. A `row` or `toast` changes in place, never through a fade: give it `data-start` (its words before the step) and the step swaps them; one without `data-start` is hidden until its step and wipes in at full colour. Put the pause control inside that window.
