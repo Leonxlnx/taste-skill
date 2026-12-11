@@ -677,6 +677,104 @@ export function heroRepeatFindings(X) {
   return F;
 }
 
+// edge-scrap (clean-11b item 9; r27 Osteria f7 and f9: the menu split's photograph entering at the screen's foot and
+// leaving under the nav with its words not yet come or already gone, the other half of the screen dark and empty;
+// f11 the room's photograph cut in half under the nav over a void; Tracewell f2: the hero window's foot under the nav
+// beside an empty half; Kalkhof f10: the orchard's last strip, "photo scraps at section edges", "open on slivers of the
+// last panel over voids"). Runs in the page at 1440, motion on, walked an eighth of a screen a step from half a screen
+// down, each step read at rest. A scrap is a picture or a window (img, picture, video, canvas, [data-ui]; 200 x 120 or
+// more) cut by the screen's top (under the nav) or its foot, of which a strip of 24px or more shows, at most 45% of its
+// height and 45% of the screen's, while its own section (the child of main that holds it) shows no line of words on
+// the screen and the band beside it and the 120px past its cut edge hold no words of any section: a piece of a
+// section whose words have gone, or not come, standing over a void (the hero's own picture leaving is hero-repeat's).
+// Returns the first step of each scrap.
+export async function edgeScrapWalk(step = 0.125) {
+  const H = innerHeight, W = innerWidth, MIN = 24, BAND = 120;
+  const NAV = 'body > header, header.nav, [role="banner"], body > nav, .nav';
+  const SKIP = '[aria-hidden="true"]:not([data-ui]), .sr-only, .visually-hidden, script, style, noscript, template, title';
+  const sel = (el) => (el.id ? '#' + el.id : el.localName + [...el.classList].filter((c) => !/^(is|was|m)-/.test(c)).slice(0, 2).map((c) => '.' + c).join(''));
+  const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const settle = async () => {
+    await frames(); await new Promise((r) => setTimeout(r, 90)); await frames();
+    const run = document.getAnimations().filter((a) => a.playState === 'running' && a.effect && a.effect.getComputedTiming().iterations !== Infinity && (!a.timeline || a.timeline === document.timeline));
+    await Promise.race([Promise.all(run.map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 1600))]);
+    await frames();
+  };
+  const opacity = (el) => { let o = 1; for (let a = el; a && a.nodeType === 1; a = a.parentElement) { const c = getComputedStyle(a); if (c.visibility === 'hidden' || c.display === 'none') return 0; o *= parseFloat(c.opacity); } return o; };
+  const clipped = (el, r) => {
+    let L = r.left, T = r.top, R = r.right, B = r.bottom;
+    for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+      const c = getComputedStyle(a);
+      if (c.overflowX === 'visible' && c.overflowY === 'visible') continue;
+      const q = a.getBoundingClientRect();
+      if (c.overflowX !== 'visible') { L = Math.max(L, q.left); R = Math.min(R, q.right); }
+      if (c.overflowY !== 'visible') { T = Math.max(T, q.top); B = Math.min(B, q.bottom); }
+    }
+    return { left: L, top: T, right: R, bottom: B };
+  };
+  const navBottom = () => {
+    let top = 0;
+    for (const b of document.querySelectorAll(NAV)) { const c = getComputedStyle(b), r = b.getBoundingClientRect(); if ((c.position === 'fixed' || c.position === 'sticky') && r.top <= 1 && r.bottom > 0 && r.bottom < H * 0.3 && c.visibility !== 'hidden' && parseFloat(c.opacity) > 0.1) top = Math.max(top, r.bottom); }
+    return top;
+  };
+  const seenAt = (el, x, y) => { const h = document.elementFromPoint(Math.min(W - 1, Math.max(0, x)), Math.min(H - 1, Math.max(0, y))); return !!h && (h === el || el.contains(h) || h.contains(el)); };
+  const units = [...document.querySelectorAll('main > *')].filter((u) => !u.matches('script, style, template, link, meta') && u.getBoundingClientRect().height > 2);
+  // (the hero leaving is hero-repeat's: its words go with its picture)
+  const hero = units[0] || null;
+  // the lines of words on the screen (under the nav, half of the line or more, at 30% opacity, seen), with their unit
+  const wordLines = (top) => {
+    const out = [];
+    for (const u of units) {
+      const ur = u.getBoundingClientRect(); if (ur.bottom <= top || ur.top >= H) continue;
+      const tw = document.createTreeWalker(u, NodeFilter.SHOW_TEXT);
+      for (let n; (n = tw.nextNode());) {
+        if (!/[\p{L}\p{N}]{2}/u.test(n.nodeValue)) continue;
+        const el = n.parentElement; if (!el || el.closest(SKIP) || el.closest('[data-ui]')) continue;
+        const rg = document.createRange(); rg.selectNodeContents(n);
+        for (const q of rg.getClientRects()) {
+          if (q.width < 4 || q.height < 4) continue;
+          const c = clipped(el, q), lo = Math.max(c.top, top), hi = Math.min(c.bottom, H);
+          if (hi - lo < q.height * 0.5 || c.right <= 0 || c.left >= W || opacity(el) < 0.3) continue;
+          if (!seenAt(el, (Math.max(c.left, 0) + Math.min(c.right, W)) / 2, (lo + hi) / 2)) continue;
+          out.push({ u, left: c.left, right: c.right, top: lo, bottom: hi });
+        }
+      }
+    }
+    return out;
+  };
+  const media = [...document.querySelectorAll('main img, main picture, main video, main canvas, main [data-ui]')].filter((m) => !(m.matches('img') && m.parentElement && m.parentElement.matches('picture')) && !m.closest(NAV) && !(m.parentElement && m.parentElement.closest('[data-ui]')));
+  const max = Math.max(0, document.documentElement.scrollHeight - H), found = new Map();
+  for (let k = Math.round(0.5 / step); k < 400; k++) {
+    const y = Math.min(max, Math.round(k * H * step));
+    scrollTo(0, y); await settle();
+    const top = navBottom(), words = wordLines(top);
+    for (const m of media) {
+      const r = m.getBoundingClientRect(); if (r.width < 200 || r.height < 120 || opacity(m) < 0.3) continue;
+      const c = clipped(m, r), L = Math.max(c.left, 0), R = Math.min(c.right, W), T = Math.max(c.top, top), B = Math.min(c.bottom, H);
+      if (R - L < 120 || B - T < MIN) continue;
+      const side = c.top < top - 2 ? 'top' : c.bottom > H + 2 ? 'foot' : '';
+      if (!side) continue;
+      const strip = B - T;
+      if (strip > r.height * 0.45 || strip > H * 0.45) continue;
+      if (!seenAt(m, (L + R) / 2, (T + B) / 2)) continue;
+      const unit = units.find((u) => u.contains(m)); if (!unit || unit === hero) continue;
+      // its own section's words on the screen: none; beside it and past its cut edge: none of any section's
+      if (words.some((w) => w.u === unit)) continue;
+      const zT = side === 'top' ? T : Math.max(top, T - BAND), zB = side === 'top' ? Math.min(H, B + BAND) : B;
+      if (words.some((w) => w.bottom > zT && w.top < zB)) continue;
+      const key = sel(unit) + ' ' + sel(m) + ' ' + side;
+      if (!found.has(key)) found.set(key, { unit: sel(unit), sel: sel(m), side, at: Math.round((scrollY / H) * 100) / 100, strip: Math.round(strip), of: Math.round(r.height), across: Math.round((R - L) / W * 100) / 100 });
+    }
+    if (y >= max) break;
+  }
+  scrollTo(0, 0); await settle();
+  return { step, scraps: [...found.values()] };
+}
+export function edgeScrapFindings(X) {
+  return ((X && X.scraps) || []).slice(0, 3).map((s) => ({ check: 'edge-scrap', sev: 'FAIL', id: 0, sel: s.unit + ' ' + s.sel, text: '', fix: screenMod.fixes['edge-scrap'],
+    msg: `at ${s.at} screens of scroll ${s.unit}'s ${s.sel} shows only a strip of ${s.strip}px of its ${s.of} at the screen's ${s.side === 'top' ? 'top, under the nav' : 'foot'} (${Math.round(s.across * 100)}% of the width), with none of its section's words on the screen and nothing beside it: a scrap of a picture over a void (r27 Osteria f7, f9 and f11, Tracewell f2, Kalkhof f10: "photo scraps at section edges")` }));
+}
+
 // ---------------------------------------------------------------- the block consistency.mjs runs
 export const screenMod = {
   id: 'screens', phase: 'pass', quick: true,
@@ -690,6 +788,7 @@ export const screenMod = {
     { id: 'label-reach', sev: 'FAIL', what: 'a parts-named view (three or more short labels laid over or beside one picture) whose label stands more than 72px from the object it names (read from the picture’s pixels) with no leader line to it' },
     { id: 'heading-slide', sev: 'WARN', what: 'a heading seen whole at two resting steps in a row (half a screen a step at 1440, motion on) whose first line slid 48px or more across the screen while staying at its height: the same words read as a second heading' },
     { id: 'field-contrast', sev: 'FAIL', what: 'on a ground other than the page’s own, a form field or its submit button whose edge reads under 2:1 on that ground, or its words or label under 4.5:1 on its fill' },
+    { id: 'edge-scrap', sev: 'FAIL', what: 'walked an eighth of a screen a step from half a screen down at 1440, motion on: a picture or a window after the hero cut by the screen’s top or foot showing a strip of 24px to 45% of its height (and of the screen), with none of its section’s words on the screen and no words beside it or 120px past its cut edge' },
     { id: 'hero-repeat', sev: 'FAIL', what: 'walked an eighth of a screen a step to a screen and a half at 1440, motion on: the hero’s headline seen whole from half a screen of scroll on while the hero’s picture shows under 15% of the screen (a band of the first screen’s words outliving their picture), or its words seen twice on one screen' },
   ],
   fixes: {
@@ -702,6 +801,7 @@ export const screenMod = {
     'label-reach': 'set each label on its part or beside it, within 72px of the object, or draw a leader from the label to the part (a 1px line ending in a dot on the part: assets/craft pairs/callout.html); never a column of names far from the picture (references/compose.md, parts named)',
     'heading-slide': 'keep a heading in one place: a statement that becomes a picture’s heading stays where it stands while the picture opens behind it (the thumbnail scene does so by default; its settle "left" option slides it), never centred, then flush left, then cut under the nav',
     'field-contrast': 'keep the kit\'s field and button on every ground: the field\'s border var(--field-line) and its words in the ground\'s ink (system.css), the button the ground\'s own pair (filled in the ink, its label in the ground); a field filled with the ground\'s own colour keeps a border that reads 2:1',
+    'edge-scrap': 'keep a picture’s words beside it while it comes and goes: the kit’s split scene sets its words level with the picture’s top and carries them beside it under the nav to its foot (assets/scene/scene.css); a section that ends on a picture ends on its foot, with the next section’s words close under it; a held stage’s last state leaves with its words (references/motion.md, Words on every screen)',
     'hero-repeat': 'let the hero\'s words leave with its picture: the kit\'s caption-bar strip fades out while the hero\'s middle third leaves (assets/layout/heroes-a.css, caption-leave); a strip or a headline of your own under the picture does the same, or stands on the picture; never a copy of the headline in a header or a sticky bar',
   },
   summary: [
@@ -742,6 +842,9 @@ export const screenMod = {
       // twin-action (clean-9c item 5): one action twice on one screen at rest
       const TW = await ctx.safe('twin-action', () => live.eval('(' + twinWalk.toString() + ')()', 240000));
       if (TW) F.push(...twinFindings(TW));
+      // edge-scrap (clean-11b item 9): a strip of a picture at a screen edge with its words gone, over a void
+      const ES = await ctx.safe('edge-scrap', () => live.eval('(' + edgeScrapWalk.toString() + ')()', 300000));
+      if (ES) F.push(...edgeScrapFindings(ES));
       // hero-repeat (clean-11b item 7): the hero's headline left as a band once its picture has gone, or said twice
       const HR = await ctx.safe('hero-repeat', () => live.eval('(' + heroRepeatWalk.toString() + ')()', 120000));
       if (HR) F.push(...heroRepeatFindings(HR));

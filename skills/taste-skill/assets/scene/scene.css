@@ -208,6 +208,13 @@ section[data-scene="screen"][data-crop] .sc-media { max-height: calc(var(--sc-vh
 section[data-scene="split"]:where(:not(.hero, [data-part^="close"], :has(> .wrap > .closing__cta))) { display: grid; grid-template-columns: minmax(0, var(--split, 1.2fr)) minmax(0, 1fr); min-height: var(--sc-vh); overflow: clip; }
 section[data-scene="split"] .sc-media > :is(img, video, canvas, picture) { position: absolute; inset: 0; }
 section[data-scene="split"] .sc-words { align-self: center; padding: var(--padt, 144px) var(--sc-gut) var(--padb, 144px); }
+/* the words travel beside the picture (clean-11b item 9; r27 Osteria f7 and f9: the menu split's photograph came in at
+   the screen's foot and left under the nav with its centred words not yet come or already gone, a scrap over half a
+   dark screen): from 900px wide they stand level with the picture's top as it comes in, stay beside it while it
+   passes (sticky under the nav) and leave with its foot */
+@media (min-width: 900px) {
+  section[data-scene="split"]:where(:not(.hero, [data-part^="close"], :has(> .wrap > .closing__cta))) > .sc-words { align-self: start; position: sticky; top: var(--nav, 72px); padding-block: var(--s-6); }
+}
 section[data-scene="split"].sc-flip .sc-media { order: 2; }
 section[data-scene="split"].sc-flip:where(:not(.hero, [data-part^="close"], :has(> .wrap > .closing__cta))) { grid-template-columns: minmax(0, 1fr) minmax(0, var(--split, 1.2fr)); }
 @media (max-width: 767px) {
