@@ -232,8 +232,15 @@ try {
     const src = fs.readFileSync(path.join(assets, 'layout', 'layout-check.js'), 'utf8');
     // the r26 page as built, and as the kit's heroes-b.js places its lamp now (the page served with that one file the kit's)
     const servePage = async (dir, over = {}) => {
-      const h = staticHandler(dir, { page: path.join(dir, 'index.html') });
-      const s = http.createServer((req, res) => { const p = String(req.url || '').split('?')[0]; if (over[p]) { res.writeHead(200, { 'content-type': 'text/javascript', 'cache-control': 'no-store' }); return res.end(fs.readFileSync(over[p])); } return h(req, res); });
+      // (a file the kit has changed since the page was built is laid over a copy of the page, so the test serves it
+      // through scripts/lib/serve.mjs like every other local server: security-static)
+      let root = dir;
+      if (Object.keys(over).length) {
+        root = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'c10b-page-'));
+        fs.cpSync(dir, root, { recursive: true, filter: (f) => !/[\/]\.taste-skill([\/]|$)/.test(f) });
+        for (const [url, file] of Object.entries(over)) { const to = path.join(root, ...url.split('/').filter(Boolean)); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(file, to); }
+      }
+      const s = createStaticServer(root, { page: path.join(root, 'index.html') });
       const port = await listenLocal(s, 5740 + servers.length * 5, 5744 + servers.length * 5); servers.push(s); return port;
     };
     const ua = String((await b.call('Browser.getVersion', {})).userAgent || '').replace(/HeadlessChrome/g, 'Chrome');
