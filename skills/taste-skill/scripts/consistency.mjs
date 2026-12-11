@@ -5529,6 +5529,12 @@ function lib(itemContext) {
         if (![...e.childNodes].some((n) => n.nodeType === 3 && /\d/.test(n.textContent))) return false;
         const full = String(e.textContent || '').replace(/\s+/g, ' ').trim();
         if (!BARE.test(full) && !(/^\d{4}$/.test(full) && !YEAR.test(full))) return false;
+        // (its unit in the next element on the figure's own line counts as with it: the moves kit's readout sets
+        // <span><span class="mv__big">40,000</span><span class="mv__unit"> km</span></span>)
+        { const sib = e.nextElementSibling || e.previousElementSibling, fr = e.getBoundingClientRect();
+          const st = sib ? String(sib.textContent || '').replace(/\s+/g, ' ').trim() : '', sr = sib ? sib.getBoundingClientRect() : null;
+          // (on the figure's own line: the sibling's middle within the figure's height, and close beside it)
+          if (st && st.length <= 30 && /[A-Za-zÀ-ɏ€$£%]/.test(st) && sr && sr.width > 0 && Math.abs((sr.top + sr.bottom) / 2 - (fr.top + fr.bottom) / 2) <= fr.height / 2 && sr.left - fr.right <= 48 && sr.left >= fr.left) return false; }
         const q = e.getBoundingClientRect(); if (q.width < 2 || q.height < 2) return false;
         const c = getComputedStyle(e); if (c.visibility === 'hidden' || +c.opacity < 0.05) return false;
         return parseFloat(c.fontSize) >= thr;
