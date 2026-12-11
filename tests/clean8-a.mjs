@@ -386,7 +386,7 @@ try {
     assert.deepEqual(low, [], 'hero templates under 40px at the quiet scale: ' + low.join(', '));
     // the kit's tokens agree with the manifest (heroes-d.css: the clamp's top is the 1440 size)
     const css = fs.readFileSync(path.join(assets, 'layout', 'heroes-d.css'), 'utf8');
-    for (const [id, tok, px] of [['live-demo', '--hd-h1-demo', 44], ['index-first', '--hd-h1-index', 40], ['list-hero', '--hd-h1-list', 40], ['badge-on-field', '--hd-h1-badge', 40], ['plain-document', '--hd-h1-doc', 40]]) {
+    for (const [id, tok, px] of [['live-demo', '--hd-h1-demo', 64], ['index-first', '--hd-h1-index', 40], ['list-hero', '--hd-h1-list', 40], ['badge-on-field', '--hd-h1-badge', 40], ['plain-document', '--hd-h1-doc', 40]]) {
       const decl = css.split(/\r?\n/).find((l) => l.trim().startsWith(tok + ':')) || '', nums = (decl.split('clamp(')[1] || '').split(')')[0].match(/[0-9.]+/g) || [];
       const m = nums.length === 4 ? [decl, nums[0], nums[3]] : null;
       assert.ok(m && +m[2] === px, id + ': ' + tok + ' tops at ' + (m && m[2]) + 'px');
@@ -395,7 +395,7 @@ try {
     ok('item 4: ' + seen.length + ' hero templates take the quiet scale, every one at 40px or more at 1440 (live-demo 44, index-first, list-hero, badge-on-field, plain-document 40; were 26, 26, 32, 30, 32)');
     // the plan's hero size line
     const { out } = plan('live-demo', ['--brief', CALM.trace[0], '--page', 'software', '--trade', 'devtool', '--has', 'ui,command', '--action', 'link', '--hero', 'live-demo', '--seed', 'c8a-ld'], { verbose: false });
-    assert.match(line(out, 'hero size'), /about 44px at 1440/, 'the hero size line: ' + line(out, 'hero size'));
+    assert.match(line(out, 'hero size'), /64px at 1440/, 'the hero size line (clean-11a item 4: live-demo at the kit\'s 64px): ' + line(out, 'hero size'));
     // hero-match on measured heroes
     const tw = { text: 'left', align: 'left', media: 'behind', h1: 'quiet', px: 26, words: 7, second: 16 };
     assert.deepEqual(hs.heroRule(tw, { composed: true }).map((f) => f.where), ['hero headline small'], 'r24 Tracewell\'s 26px note, a composed hero');

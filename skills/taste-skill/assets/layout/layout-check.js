@@ -541,6 +541,9 @@ window.lyRules = (() => {
       // where the booking bar stands (bookPlace), for the gate's book-match; absent with no bar
       ...(() => { const b = bookPlace(hero); return b.length ? { book: b } : {}; })(),
       px: Math.round(size),
+      // the picture's or window's share of the screen's width beside the words (clean-11a item 4: a software hero keeps its
+      // window to about 60% of the width)
+      ...(media ? { mediaW: Math.round((media.q.r - media.q.l) / vw * 100) / 100 } : {}),
       words: said.trim().split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length,
       second: Math.round(second),
       ...(mark ? { mark: Math.round(mark) } : {}),

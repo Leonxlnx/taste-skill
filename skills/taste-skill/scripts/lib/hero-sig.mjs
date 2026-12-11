@@ -115,9 +115,27 @@ export function heroRule(built, o = {}) {
     fix: 'one display element a hero: a name or a short headline large, everything beside it at the lead size (references/layout-v4.md, the hero rule)' });
   return out;
 }
+// A software hero's headline leads (clean-11a item 4; r27 Tracewell: live-demo's headline at 44px beside a trace window
+// over half the screen, "the hero headline is h3 scale beside a huge dashboard", "double the headline sizes"): a hero that
+// sets the product's window beside the words (live-demo, collage, split, triptych) sets its headline at 56 to 64px at
+// 1440 and keeps the window to about 60% of the width (62% at most)
+export const WINDOW_HEROES = ['live-demo', 'collage', 'split', 'triptych'], WINDOW_H1_PX = 56, WINDOW_SHARE = 0.62;
+export function windowRule(plan, built) {
+  if (!plan || !built || built.scene || !built.px || built.drawn) return [];
+  const soft = plan.kind === 'software' || plan.pageType === 'software' || (plan.kind === 'tech' && /\bui\b/.test(String(plan.has || '')));
+  if (!soft || !WINDOW_HEROES.includes(plan.hero)) return [];
+  const out = [];
+  if (built.px < WINDOW_H1_PX) out.push({ check: 'hero-match', where: 'hero headline beside the window',
+    msg: 'The ' + plan.hero + ' headline stands at ' + built.px + 'px beside the product window at 1440, so set it at 56 to 64px: the headline leads, the window shows.',
+    fix: 'keep the template\'s headline size (data-hero-scale="quiet": 64px at 1440; live-demo\'s note 640px wide) and the window to about 60% of the width (references/layout-v4.md, the hero rule)' });
+  if (['left', 'right'].includes(built.media) && (built.mediaW || 0) > WINDOW_SHARE) out.push({ check: 'hero-match', where: 'hero window share',
+    msg: 'The window beside the ' + plan.hero + ' headline takes ' + Math.round(built.mediaW * 100) + '% of the width at 1440, so keep it to about 60%: the words need their columns.',
+    fix: 'start the window after the words\' columns (live-demo: its --tw-l past the 640px note), or let it run off the right edge from there (references/layout-v4.md, the hero rule)' });
+  return out;
+}
 export function heroMatch(plan, built, heroes, opts = {}) {
   if (!plan || !built || built.scene) return [];
-  const rule = heroRule(built, { composed: !!opts.composed });
+  const rule = [...heroRule(built, { composed: !!opts.composed }), ...windowRule(plan, built)];
   const want = expectedSig(plan, heroes);
   if (!want) return rule;
   const { hero, form, sig } = want;

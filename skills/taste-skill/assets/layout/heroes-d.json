@@ -780,19 +780,19 @@
    "h1": {
     "token": "--hd-h1-demo",
     "size": [
-     44,
-     28
+     64,
+     34
     ],
     "leading": 1.2,
     "lines": [
      2,
      2
     ],
-    "maxChars": 40
+    "maxChars": 36
    },
    "grid": {
     "product": "the working product edge to edge from under the header to the foot of the screen: an SVG layer of the section (a dot grid, a board already drawn on), its viewBox following its pixel size; the drawing is fitted right of the note on a desktop, under it on a tablet, at 0.66 from the left line on a phone (it runs off the right edge, as a canvas does)",
-    "note": "top-left on the container's line, 480px wide: the h1 (44px, two lines), one line at 16px, one button, on a patch of the page ground that clears the dots (no card, no shadow)",
+    "note": "top-left on the container's line, 640px wide: the h1 (64px, two lines: clean-11a item 4, r27 Tracewell's 44px headline read as h3 beside the window), one line at 16px, one button, on a patch of the page ground that clears the dots (no card, no shadow)",
     "tools": "the product's own toolbar centred at the foot: 44px tools (select, pen, rectangle, ellipse, arrow, eraser), two colours, undo; the chosen tool filled with the accent; four tools on a phone",
     "below": "the next section says what it costs and what a team gets, in three short facts and one button"
    },

@@ -23,7 +23,7 @@
   --hd-h1-doc: clamp(28px, 1.143vw + 23.54px, 40px);       /* 40 / 28: plain-document, the document's first line */
   --hd-h1-index: clamp(28px, 1.143vw + 23.54px, 40px);     /* 40 / 28: index-first, the one line over the work */
   --hd-h1-news: clamp(24px, 1.524vw + 18.06px, 40px);      /* 40 / 24: news-front, the lead story's headline */
-  --hd-h1-demo: clamp(28px, 1.524vw + 22.06px, 44px);      /* 44 / 28: live-demo, the note's headline over the product */
+  --hd-h1-demo: clamp(34px, 2.857vw + 22.86px, 64px);      /* 64 / 34: live-demo, the note's headline over the product (clean-11a item 4: r27 Tracewell's 44px read "h3 scale" beside the window) */
   --hd-h1-reel: clamp(34px, 3.619vw + 19.89px, 72px);      /* 72 / 34: horizontal-reel, the first card's sentence */
 }
 /* a hero that sets its own top: under the header by --hd-top, the bottom by --hpadb */
@@ -715,7 +715,7 @@ main > section.hero.hero--live-demo > .ld-board { position: absolute; inset: var
 .ld-board .ld-obj .ld-label { pointer-events: all; }
 .ld-ui { position: relative; z-index: 1; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding-top: var(--s-6); padding-bottom: var(--s-6); pointer-events: none; }
 .ld-ui > * { pointer-events: auto; }
-.ld-note { width: min(100%, 480px); background: var(--bg); box-shadow: 0 0 0 20px var(--bg); border-radius: 2px; }
+.ld-note { width: min(100%, 640px); background: var(--bg); box-shadow: 0 0 0 20px var(--bg); border-radius: 2px; }
 :root:root .hero.hero.hero--live-demo h1 { margin: 0; font-size: var(--hd-h1-demo); line-height: 1.2; font-weight: 500; max-width: none; text-wrap: balance; }
 .ld-note .hero__lead { margin: var(--s-3) 0 0; font-size: var(--t-body); line-height: 1.5; color: var(--muted); max-width: none; }
 .ld-note .btn-row { margin-top: var(--s-5); }
