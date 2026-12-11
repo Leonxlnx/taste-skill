@@ -392,7 +392,7 @@ try {
       assert.ok(m && +m[2] === px, id + ': ' + tok + ' tops at ' + (m && m[2]) + 'px');
       assert.deepEqual(heroes.find((h) => h.id === id).h1.size, [px, +m[1]], id + ': the manifest names the token\'s sizes');
     }
-    ok('item 4: ' + seen.length + ' hero templates take the quiet scale, every one at 40px or more at 1440 (live-demo 44, index-first, list-hero, badge-on-field, plain-document 40; were 26, 26, 32, 30, 32)');
+    ok('item 4: ' + seen.length + ' hero templates take the quiet scale, every one at 40px or more at 1440 (live-demo 64 since clean-11a item 4, index-first, list-hero, badge-on-field, plain-document 40; were 26, 26, 32, 30, 32)');
     // the plan's hero size line
     const { out } = plan('live-demo', ['--brief', CALM.trace[0], '--page', 'software', '--trade', 'devtool', '--has', 'ui,command', '--action', 'link', '--hero', 'live-demo', '--seed', 'c8a-ld'], { verbose: false });
     assert.match(line(out, 'hero size'), /64px at 1440/, 'the hero size line (clean-11a item 4: live-demo at the kit\'s 64px): ' + line(out, 'hero size'));
@@ -415,7 +415,7 @@ try {
       got.push(id + ' ' + sig.px + 'px/' + sig.lines);
     }
     await tab.close();
-    ok('item 4: the plan says "about 44px at 1440" for live-demo; hero-match FAILs r24 Tracewell\'s 26px headline (composed), passes a drawn one; the demos at 1440: ' + got.join(', '));
+    ok('item 4: the plan says "64px at 1440" for live-demo; hero-match FAILs r24 Tracewell\'s 26px headline (composed), passes a drawn one; the demos at 1440: ' + got.join(', '));
   }
 
   // ---------------------------------------------------------------- item 5: no card in the close, the page ends once
