@@ -1102,6 +1102,10 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement:no
 .nav--tone { --bg: var(--p-inv-bg); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted); --accent: var(--p-inv-accent); --accent-ink: var(--p-inv-accent-ink);
              --action: var(--p-inv-action); --action-ink: var(--p-inv-action-ink); --card: var(--p-inv-surface);
              --line: color-mix(in oklab, var(--p-inv-ink) 14%, transparent); --line-strong: color-mix(in oklab, var(--p-inv-ink) 26%, transparent); }
+/* past the hero, over a section on the page's own ground, the toned bar takes the page's bar (system.js headerGround) */
+.nav--tone[data-on="page"] { --bg: var(--p-bg); --ink: var(--p-ink); --muted: var(--p-muted); --accent: var(--p-accent); --accent-ink: var(--p-accent-ink);
+             --action: var(--p-action); --action-ink: var(--p-action-ink); --card: var(--p-surface);
+             --line: color-mix(in oklab, var(--p-ink) 11%, transparent); --line-strong: color-mix(in oklab, var(--p-ink) 26%, transparent); }
 .nav--tone .nav__menu { --bg: var(--p-bg); --ink: var(--p-ink); --muted: var(--p-muted); --action: var(--p-action); --line: color-mix(in oklab, var(--p-ink) 11%, transparent); }
 /* the older float type is the plain bar now (a floating, frosted pill is not a header) */
 

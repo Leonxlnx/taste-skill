@@ -798,17 +798,23 @@ function headerGround() {
   const bleedHero = hero && hero.querySelector(':scope > .hero__bg') ? hero : null;
   let last = '', ticking = false;
   const clear = () => { if (last === '') return; last = ''; for (const k of KEYS) nav.style.removeProperty(k); nav.removeAttribute('data-on'); };
+  // (a toned bar, .nav--tone, is the inverse ground's band; once the hero has gone, over a section on the page's own
+  // ground it takes the page's bar, so it never stands as a black strip over white sections: clean-11b item 8, r27
+  // Nordlicht f8-9, "the switch from black to white clips headings under the nav")
+  const tone = nav.classList.contains('nav--tone');
+  const onPage = (on) => { if (!tone) return; if (on) nav.setAttribute('data-on', 'page'); else if (nav.getAttribute('data-on') === 'page') nav.removeAttribute('data-on'); };
   const update = () => {
     ticking = false;
     const page = rgba(getComputedStyle(document.documentElement).getPropertyValue('--p-bg').trim() || '#fff');
     const y = Math.min(innerHeight - 1, Math.round(nav.getBoundingClientRect().bottom + 2));
     const under = document.elementsFromPoint(Math.round(innerWidth / 2), Math.max(0, y)).find(e => !nav.contains(e) && e !== nav);
     const sec = under && under.closest('main > [data-ar-track] > *, main > *, body > footer, body > section, footer');
-    if (!sec || (bleedHero && bleedHero.contains(sec))) return clear();
+    if (!sec || (bleedHero && bleedHero.contains(sec))) { onPage(false); return clear(); }
     let ground = null;
     for (let a = sec; a; a = a.parentElement) { const c = rgba(getComputedStyle(a).backgroundColor); if (c[3] >= 230) { ground = c; break; } }
     if (!ground) ground = rgba(getComputedStyle(document.documentElement).backgroundColor);
-    if (ground[3] < 230 || near(ground, page)) return clear();
+    if (ground[3] < 230 || near(ground, page)) { clear(); onPage(!!hero && !hero.contains(sec) && ground[3] >= 230); return; }
+    onPage(false);
     const cs = getComputedStyle(sec), key = ground.join() + cs.color;
     if (key === last) return;
     last = key;

@@ -735,6 +735,21 @@ export function bandFindings(PG, band) {
   return [{ check: 'photo-band', sev: 'FAIL', id: 0, sel: off.slice(0, 3).map((x) => x.p.sel || x.p.src).join(', '), text: '',
     msg: `${off.length} photograph${off.length > 1 ? 's' : ''} outside the plan's one light (${bandWords(band)}), measured in their files: ${off.slice(0, 4).map((x) => `${x.p.src}: ${x.why}`).join('; ')}`, fix: studyMod.fixes['photo-band'] }];
 }
+// photo-band, ungraded (clean-11b item 10; r27 Kalkhof: "snapshots in three grades" although the grade step ran): on a
+// page whose photographs were graded (assets/img/original/grade.json, photos.mjs grade), a photograph on the page that
+// is not in the graded set (added outside fetch, a stand-in from the kit's library, a frame copied in by hand) stands
+// in its own light: a FAIL for it. A page with no grade record is not judged here
+export function ungradedFindings(PG, pageFile) {
+  if (!PG || !pageFile) return [];
+  let rec = null;
+  for (const dir of [path.dirname(pageFile), path.dirname(path.dirname(pageFile))]) { try { rec = JSON.parse(fs.readFileSync(path.join(dir, 'assets', 'img', 'original', 'grade.json'), 'utf8')); break; } catch { /* none here */ } }
+  if (!rec || !Array.isArray(rec.photos)) return [];
+  const graded = new Set(rec.photos.flatMap((p) => (Array.isArray(p.files) ? p.files : [])).map((n) => String(n).toLowerCase()));
+  const off = (PG.photos || []).filter((p) => p.src && !graded.has(String(p.src).toLowerCase()));
+  if (!off.length) return [];
+  return [{ check: 'photo-band', sev: 'FAIL', id: 0, sel: off.slice(0, 3).map((p) => p.sel || p.src).join(', '), text: '',
+    msg: `${off.length} photograph${off.length > 1 ? 's' : ''} on the page not through the grade (${off.slice(0, 4).map((p) => p.src + ' b* ' + p.b).join(', ')}; assets/img/original/grade.json grades ${graded.size} files): every photograph passes through photos.mjs grade (fetch runs it), a winter frame too, graded into the page's light`, fix: studyMod.fixes['photo-band'] }];
+}
 // the plan's one light (start.mjs writes plan.json grade { id, temp, sat, light }); null on a plan without it
 export const planBand = (pageFile) => {
   if (!pageFile) return null;
@@ -1277,7 +1292,7 @@ export const studyMod = {
       if (PO) F.push(...pictureOverlapFindings(PO));
       // photo-grade (fix-40 item 11): the photographs' mean warmth (b*) or colourfulness (chroma) far apart
       const PG = await ctx.safe('photo-grade', () => tab.eval('window.__st.grades()', 120000));
-      if (PG) F.push(...gradeFindings(PG), ...bandFindings(PG, planBand(ctx.pageFile)));
+      if (PG) F.push(...gradeFindings(PG), ...bandFindings(PG, planBand(ctx.pageFile)), ...ungradedFindings(PG, ctx.pageFile));
       // photo-count and photo-radius (clean-4 item 4; r22 Osteria: the plan said 6 photographs at most and the page showed
       // 8; rounded photographs stood beside square ones). Photographs: images in main read from a file (no svg, no app
       // screen, no 3D still or poster, no built or drawn picture), 160 x 120 or larger
