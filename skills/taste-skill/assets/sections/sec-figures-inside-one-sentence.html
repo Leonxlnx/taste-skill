@@ -9,15 +9,16 @@
 <link rel="stylesheet" href="../motion/motion.css">
 <link rel="stylesheet" href="sections.css">
 <style data-section>
-/* sec-figures-inside-one-sentence: one sentence at display size across ten columns, with the figures standing inside it: the
-   words in the secondary ink, each figure in full ink at a heavier weight with tabular numerals, so the eye lands on
-   three numbers and the sentence joins them. Under it, 48px lower, one line naming where the figures come from and a
-   link. No boxes, no row of stats. The sentence lights up word by word as it rises (data-scroll="words"); the source
-   line follows (data-reveal="up"). On a phone the sentence is 32px and wraps freely. One sentence of 12 to 20 words
-   holding two to four figures; a figure never breaks from its unit. */
+/* sec-figures-inside-one-sentence: one sentence at display size across ten columns, with the figures standing inside it:
+   every word at full ink, each figure at a heavier weight with tabular numerals, so the eye lands on three numbers and
+   the sentence joins them. Under it, 48px lower, one line naming where the figures come from and a link. No boxes, no
+   row of stats. The sentence and the source line rise in (data-reveal="up"); the words never light up as they are
+   read (r26 Osteria f8: a grey-to-white word reveal on an empty dark screen, "the stock AI trick"). On a phone the
+   sentence is 32px and wraps freely. One sentence of 12 to 20 words holding two to four figures; a figure never
+   breaks from its unit. */
 [data-pattern="sec-figures-inside-one-sentence"] {
   & .lay { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7); }
-  & .say { grid-column: 1 / span 10; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(32px, 5vw, 72px); line-height: 1.08; color: color-mix(in oklab, var(--ink) 62%, var(--bg)); text-wrap: balance; }
+  & .say { grid-column: 1 / span 10; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(32px, 5vw, 72px); line-height: 1.08; color: var(--ink); text-wrap: balance; }
   & .say b { font-weight: calc(var(--display-weight) + 140); color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
   & .src { grid-column: 1 / span 6; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align-items: baseline; color: var(--muted); }
 }
@@ -29,7 +30,7 @@
 <section data-pattern="sec-figures-inside-one-sentence" class="brand-product ground-surface">
   <div class="wrap"><div class="lay">
     <h2 class="sr-only">Halde in figures</h2>
-    <p class="say" data-scroll="words">Since <b>2014</b> we have roasted <b>412 tonnes</b> of coffee from <b>23 farms</b>, and paid every one of them above the fair-trade price.</p>
+    <p class="say" data-reveal="up">Since <b>2014</b> we have roasted <b>412 tonnes</b> of coffee from <b>23 farms</b>, and paid every one of them above the fair-trade price.</p>
     <p class="src" data-reveal="up"><span>From our 2026 sourcing report.</span><a class="m-line" href="#report">Read the report</a></p>
   </div></div>
 </section>

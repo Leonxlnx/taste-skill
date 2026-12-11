@@ -99,7 +99,10 @@ const withMaterial = (...flags) => pick('--temper','lively','--carry', 'words,ph
 assert.equal(withMaterial('--sections', '6').picks.length, 1);
 assert.equal(withMaterial('--sections', '7').picks.length, 1);
 assert.equal(withMaterial('--long').picks.length, 1);
-assert.equal(withMaterial('--count', '3').picks.length, 2);
+// (two moments at most; word-highlight is dealt to a loud page only since clean-10a item 3, so a lively page with these
+// materials has one that fits and a loud one two)
+assert.equal(withMaterial('--count', '3').picks.length, 1);
+assert.equal(pick('--temper', 'loud', '--carry', 'words,photos,steps', '--count', '3').picks.length, 2);
 assert.equal(withMaterial('--count', '1', '--sections', '9').picks.length, 1);
 assert(withMaterial('--contexts', '4').picks.every(p => !p.webgl));
 // the window parallax is the kit's data-scroll="parallax" again, dealt as a move on half the pages: as a moment it weighs

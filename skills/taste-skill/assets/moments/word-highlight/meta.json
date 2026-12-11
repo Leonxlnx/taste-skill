@@ -1,5 +1,5 @@
 {
-  "tempers": ["lively", "loud"],
+  "tempers": ["loud"],
   "kinds": ["place", "service", "product", "tech", "software", "gaming"],
   "id": "word-highlight",
   "name": "Statement lights up",

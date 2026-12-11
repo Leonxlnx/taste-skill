@@ -28,7 +28,7 @@ Three states with fewer than 25 words each use buttons beside one frame. Use `da
 
 Follow the section or inline host in the plan’s demo. Give its `data-moment` element the ID and its `data-moment-opts` the demo’s JSON options. Link `assets/moments/<id>/moment.css` in the head. The starter’s `system.js` loads the modules. Outside the starter, load `assets/moments/moments.js` once as a module. Keep all words and pictures in the HTML.
 
-Quiet pages exclude `word-highlight` and `closing-lift`. Keep rotating words retired at every temper. An eligible text moment uses the existing heading at its section’s scale. Only the page’s main claim may stand alone, once, with thin air. Keep a normal footer after a closing moment. Keep moments out of cards.
+Quiet pages exclude `word-highlight` and `closing-lift`; `word-highlight` is dealt to a loud page only, never to a quiet or lively one (clean-10a: r26 Osteria's grey-to-white word reveal on an empty dark frame, "the stock AI trick"), and a kit section whose words light as they are read (manifest motion `scroll:words`) is dealt the same way. Keep rotating words retired at every temper. An eligible text moment uses the existing heading at its section’s scale. Only the page’s main claim may stand alone, once, with thin air. Keep a normal footer after a closing moment. Keep moments out of cards.
 
 ## Check every set piece
 
