@@ -324,6 +324,18 @@ main > .hero--caption-bar[data-field="inverse"] {
 .hero__bar > * { margin: 0; }
 .hero__bar > .btn { flex: none; }
 :root:root .hero.hero--caption-bar h1 { font-size: var(--lya-h1, var(--ly-h1)); line-height: 1.04; max-width: none; width: auto; text-wrap: balance; color: var(--heading-ink); }
+/* the strip leaves with its picture (clean-11b item 7; r27 Osteria f2: the photograph scrolled away, the header tucked
+   up, and the strip stood alone at the top of the screen over the held clock, "the hero headline repeats as a sticky
+   band"; it never stuck, it was the last of the hero to leave): its words fade out while the hero's middle third leaves
+   the screen (exit 35% to 60% of the hero's own view timeline), so no band of the first screen's words outlives its
+   picture. Without scroll timelines, or with reduced motion, the strip scrolls as built. */
+@supports (animation-timeline: view()) {
+  @media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+    main > .hero--caption-bar { view-timeline: --caption-hero block; }
+    main > .hero--caption-bar > .wrap > .hero-text { animation: caption-leave linear both; animation-timeline: --caption-hero; animation-range: exit 35% exit 60%; }
+  }
+}
+@keyframes caption-leave { to { opacity: 0; visibility: hidden; } }
 @media (max-width: 1099px) {
   /* two lines of headline */
   main > .hero--caption-bar { --strip: 168px; }

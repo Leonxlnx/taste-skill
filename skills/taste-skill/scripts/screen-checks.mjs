@@ -599,6 +599,84 @@ export function formGroundFindings(X, N = SCREENS) {
   return F;
 }
 
+// hero-repeat (clean-11b item 7; r27 Osteria f2: the caption-bar hero's strip, the last of the hero to leave, stood
+// alone at the top of the screen once its photograph had scrolled away and the header had tucked up, right over the
+// held clock's bar, "the hero headline repeats as a sticky band over the timeline"). Runs in the page at 1440, motion
+// on, walked an eighth of a screen a step from the top to a screen and a half, each step read at rest. The hero is
+// main's first child; its headline its h1. A step FAILs when the headline is seen whole (every line on the screen, at
+// 30% opacity or more, not covered) from half a screen of scroll on while the hero's picture shows under 15% of the
+// screen (a hero with a picture of 40% of the first screen or more): the first screen's words outliving their picture
+// as a band; or when its words are seen twice on one screen (a copy of the headline in a header or a sticky bar beside
+// the hero's own). Returns the first step of each.
+export async function heroRepeatWalk() {
+  const H = innerHeight, W = innerWidth;
+  const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const settle = async () => {
+    await frames(); await new Promise((r) => setTimeout(r, 120)); await frames();
+    const run = document.getAnimations().filter((a) => a.playState === 'running' && a.effect && a.effect.getComputedTiming().iterations !== Infinity && (!a.timeline || a.timeline === document.timeline));
+    await Promise.race([Promise.all(run.map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 1600))]);
+    await frames();
+  };
+  const sel = (el) => (el.id ? '#' + el.id : el.localName + [...el.classList].filter((c) => !/^(is|was|m)-/.test(c)).slice(0, 2).map((c) => '.' + c).join(''));
+  const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const opacity = (el) => { let o = 1; for (let a = el; a && a.nodeType === 1; a = a.parentElement) { const c = getComputedStyle(a); if (c.visibility === 'hidden' || c.display === 'none') return 0; o *= parseFloat(c.opacity); } return o; };
+  const lines = (el) => { const rg = document.createRange(); rg.selectNodeContents(el); return [...rg.getClientRects()].filter((q) => q.width > 2 && q.height > 2); };
+  const whole = (el) => {
+    if (opacity(el) < 0.3) return null;
+    const ls = lines(el); if (!ls.length) return null;
+    if (!ls.every((q) => q.top >= -1 && q.bottom <= H + 1 && q.right > 0 && q.left < W)) return null;
+    const q = ls[0], h = document.elementFromPoint(Math.min(W - 1, Math.max(0, (q.left + q.right) / 2)), Math.min(H - 1, Math.max(0, (q.top + q.bottom) / 2)));
+    if (!h || !(h === el || el.contains(h) || h.contains(el))) return null;
+    return { top: Math.round(Math.min(...ls.map((x) => x.top))), bottom: Math.round(Math.max(...ls.map((x) => x.bottom))) };
+  };
+  const hero = document.querySelector('main > :first-child');
+  const h1 = hero && hero.querySelector('h1');
+  if (!h1 || !norm(h1.textContent)) return { steps: [] };
+  const words = norm(h1.textContent);
+  // the hero's picture: what its photographs, films and canvases cover on the screen (their union, read on a grid)
+  const media = [...hero.querySelectorAll('img, picture, video, canvas, [role="img"]')].filter((m) => !m.closest('[aria-hidden="true"]:not(img)') || m.matches('img'));
+  const cover = () => {
+    const G = 36, R = 24, grid = new Uint8Array(G * R);
+    for (const m of media) {
+      if (opacity(m) < 0.3) continue;
+      const r = m.getBoundingClientRect(); if (r.width < 40 || r.height < 40) continue;
+      const x0 = Math.max(0, Math.floor(r.left / W * G)), x1 = Math.min(G, Math.ceil(r.right / W * G)), y0 = Math.max(0, Math.floor(r.top / H * R)), y1 = Math.min(R, Math.ceil(r.bottom / H * R));
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) grid[y * G + x] = 1;
+    }
+    return grid.reduce((a, v) => a + v, 0) / (G * R);
+  };
+  // copies of the headline's words elsewhere on the page (a header, a sticky bar, a section of its own)
+  const copies = [...document.querySelectorAll('body *')].filter((e) => e !== h1 && !hero.contains(e) && !e.closest('script, style, template, noscript, [aria-hidden="true"], .sr-only, .visually-hidden') && norm(e.textContent) === words && ![...e.children].some((c) => norm(c.textContent) === words));
+  scrollTo(0, 0); await settle();
+  const pictured = cover() >= 0.4;
+  const max = Math.max(0, document.documentElement.scrollHeight - H), steps = [];
+  let band = null, twice = null;
+  for (let k = 0; k <= 12; k++) {
+    const y = Math.min(max, Math.round(k * H / 8));
+    scrollTo(0, y); await settle();
+    const w = whole(h1);
+    if (w) {
+      const share = cover();
+      if (!band && pictured && y >= H * 0.5 - 1 && share < 0.15) band = { at: Math.round((scrollY / H) * 100) / 100, top: w.top, bottom: w.bottom, share: Math.round(share * 100) / 100 };
+      const other = copies.find((c) => whole(c));
+      if (!twice && other) twice = { at: Math.round((scrollY / H) * 100) / 100, other: sel(other), where: other.closest('header, nav, footer, main > *') ? sel(other.closest('header, nav, footer, main > *')) : sel(other) };
+    }
+    steps.push({ at: Math.round((scrollY / H) * 100) / 100, whole: !!w });
+    if (y >= max) break;
+  }
+  scrollTo(0, 0); await settle();
+  return { hero: sel(hero), text: h1.textContent.replace(/\s+/g, ' ').trim().slice(0, 60), pictured, band, twice, steps };
+}
+export function heroRepeatFindings(X) {
+  const F = [];
+  if (!X) return F;
+  if (X.band) F.push({ check: 'hero-repeat', sev: 'FAIL', id: 0, sel: X.hero + ' h1', text: X.text, fix: screenMod.fixes['hero-repeat'],
+    msg: `the hero's headline "${X.text}" stands whole at ${X.band.top} to ${X.band.bottom}px at ${X.band.at} screens of scroll while its picture shows on ${Math.round(X.band.share * 100)}% of the screen: the first screen's words left as a band once their picture has gone (r27 Osteria f2: the caption strip over the held clock, "the hero headline repeats as a sticky band")` });
+  if (X.twice) F.push({ check: 'hero-repeat', sev: 'FAIL', id: 0, sel: X.hero + ' h1, ' + X.twice.other, text: X.text, fix: screenMod.fixes['hero-repeat'],
+    msg: `the hero's headline "${X.text}" is seen twice on one screen at ${X.twice.at} screens of scroll (in the hero and in ${X.twice.where}): a headline is said once` });
+  return F;
+}
+
 // ---------------------------------------------------------------- the block consistency.mjs runs
 export const screenMod = {
   id: 'screens', phase: 'pass', quick: true,
@@ -612,6 +690,7 @@ export const screenMod = {
     { id: 'label-reach', sev: 'FAIL', what: 'a parts-named view (three or more short labels laid over or beside one picture) whose label stands more than 72px from the object it names (read from the picture’s pixels) with no leader line to it' },
     { id: 'heading-slide', sev: 'WARN', what: 'a heading seen whole at two resting steps in a row (half a screen a step at 1440, motion on) whose first line slid 48px or more across the screen while staying at its height: the same words read as a second heading' },
     { id: 'field-contrast', sev: 'FAIL', what: 'on a ground other than the page’s own, a form field or its submit button whose edge reads under 2:1 on that ground, or its words or label under 4.5:1 on its fill' },
+    { id: 'hero-repeat', sev: 'FAIL', what: 'walked an eighth of a screen a step to a screen and a half at 1440, motion on: the hero’s headline seen whole from half a screen of scroll on while the hero’s picture shows under 15% of the screen (a band of the first screen’s words outliving their picture), or its words seen twice on one screen' },
   ],
   fixes: {
     'form-slab': 'set the form on the page ground (data-ground="--p-bg"), as the plan deals it: the brand colour as a ground goes to a scene whose content fills it (a picture beside the words, the object large), never under a form (references/scene.md, Grounds)',
@@ -623,6 +702,7 @@ export const screenMod = {
     'label-reach': 'set each label on its part or beside it, within 72px of the object, or draw a leader from the label to the part (a 1px line ending in a dot on the part: assets/craft pairs/callout.html); never a column of names far from the picture (references/compose.md, parts named)',
     'heading-slide': 'keep a heading in one place: a statement that becomes a picture’s heading stays where it stands while the picture opens behind it (the thumbnail scene does so by default; its settle "left" option slides it), never centred, then flush left, then cut under the nav',
     'field-contrast': 'keep the kit\'s field and button on every ground: the field\'s border var(--field-line) and its words in the ground\'s ink (system.css), the button the ground\'s own pair (filled in the ink, its label in the ground); a field filled with the ground\'s own colour keeps a border that reads 2:1',
+    'hero-repeat': 'let the hero\'s words leave with its picture: the kit\'s caption-bar strip fades out while the hero\'s middle third leaves (assets/layout/heroes-a.css, caption-leave); a strip or a headline of your own under the picture does the same, or stands on the picture; never a copy of the headline in a header or a sticky bar',
   },
   summary: [
     '  screens    form-slab (a form on a coloured ground that is not the page\'s), block-empty (a coloured block whose content',
@@ -662,6 +742,9 @@ export const screenMod = {
       // twin-action (clean-9c item 5): one action twice on one screen at rest
       const TW = await ctx.safe('twin-action', () => live.eval('(' + twinWalk.toString() + ')()', 240000));
       if (TW) F.push(...twinFindings(TW));
+      // hero-repeat (clean-11b item 7): the hero's headline left as a band once its picture has gone, or said twice
+      const HR = await ctx.safe('hero-repeat', () => live.eval('(' + heroRepeatWalk.toString() + ')()', 120000));
+      if (HR) F.push(...heroRepeatFindings(HR));
     } finally { await live.close(); }
     return F;
   },
