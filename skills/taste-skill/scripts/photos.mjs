@@ -13,6 +13,10 @@
     node <skill>/scripts/photos.mjs search "yoga studio interior" [--trade wellness] [--count 12] [--min 1600] [--orientation landscape|portrait] [--out .]
     node <skill>/scripts/photos.mjs search --trade hotel          a live search of Wikimedia Commons (CC0 and public-domain JPEGs only), by
                                                                   the trade's own search words when no words are given; writes .taste-skill/found.json
+    node <skill>/scripts/photos.mjs pair "Toppila brewery Oulu" [--out .]   a before-after's pair: searches Commons for the building (as
+                                                                  search does) and names two frames of it, one source, one landmark
+                                                                  name, one orientation; says when it finds none (the move then
+                                                                  takes its type form: clean-11a item 3). With no words it reads found.json
     node <skill>/scripts/photos.mjs fetch 326,m61713103,f12345 --out <site folder> [--hero 326] [--big id] [--lqip] [--dir assets/img] [--no-grade]
     node <skill>/scripts/photos.mjs grade --out <site folder> [--band day,warm] [--dir assets/img] [file ...] [--undo]
                                     every photograph of the folder into the plan's one light (fetch runs it on what it writes)
@@ -1561,6 +1565,23 @@ function gradeCmd() {
   if (off.length) { console.log('\nstill outside the page\'s one light: ' + off.map((r) => r.id).join(', ') + ': the gate FAILs a photograph outside it (photo-band): swap it for one in the page\'s light, or cut a studio-white product out onto the page ground'); process.exitCode = 1; }
 }
 
+// a before-after's pair (clean-11a item 3; r27 Feld wiped between two different breweries): the search's frames of one
+// building, one source, one landmark name, one orientation (lib/photo-pair.mjs); none: the move's type form
+async function pairCmd() {
+  const out = typeof opt('out') === 'string' ? opt('out') : '.';
+  if (positional().length) { argv.splice(1, 0, '--whole'); await searchCmd(); }
+  const { pairsOf } = await import('./lib/photo-pair.mjs');
+  const frames = [...readFound(out).values()];
+  const pairs = pairsOf(frames);
+  if (!pairs.length) {
+    console.log('\npair: no two frames of one building among the ' + frames.length + ' found (one source, one landmark name, one orientation). The before-after takes its type form: one photograph of it now and "Then: ..." "Now: ..." as two lines beside it, no wipe (references/architecture.md, the move pieces). Two frames the client hands over are planned with --has pair.');
+    return;
+  }
+  console.log('\npair: ' + pairs.length + ' pair' + (pairs.length === 1 ? '' : 's') + ' of one building; look at both full size and keep one only when they show the same side from about the same place:');
+  for (const p of pairs.slice(0, 8)) console.log('  ' + p.a.id + ' + ' + p.b.id + '  (' + p.name + ')  ' + p.a.alt + ' | ' + p.b.alt);
+  console.log('fetch both (photos.mjs fetch ' + pairs[0].a.id + ',' + pairs[0].b.id + ' --out ' + out + ') and plan again with --has pair: the wipe (data-mv-form="pair")');
+}
+
 // the commands run only when this file is the script (as in moments.mjs), so tests/photos-webp.mjs can import toWebp
 const realOf = (p) => { try { return fs.realpathSync(p).toLowerCase(); } catch { return path.resolve(p).toLowerCase(); } };
 const isMain = process.argv[1] && realOf(process.argv[1]) === realOf(fileURLToPath(import.meta.url));
@@ -1572,5 +1593,6 @@ if (isMain) {
   else if (cmd === 'credits') creditsCmd();
   else if (cmd === 'measure') measureCmd();
   else if (cmd === 'grade') gradeCmd();
+  else if (cmd === 'pair') await pairCmd();
   else { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('*/')[0].replace(/^#!.*\n\/\*\n?/, '')); process.exitCode = cmd ? 1 : 0; }
 }

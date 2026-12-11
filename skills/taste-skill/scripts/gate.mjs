@@ -57,6 +57,8 @@
   place, or bars in two places, FAILs.
   photo-credit: every photograph of assets/img/credits.json the page uses has its line on the credits page the
   footer's credits link opens, that line names every source, and no author is a Commons category.
+  pair-subject (WARN, lib/photo-pair.mjs): a before-after wipe whose two frames name different subjects in credits.json
+  (clean-11a item 3; r27 Feld: two different breweries); its type form (data-mv-form="type") holds one photograph.
   photo-product (WARN): a heading names a product of the fact sheet (copy.md Products, else What it is) and its
   section's photographs (alt, data-subject) show none of it.
   scroll-many (WARN, lib/study-measure.mjs): an architecture that holds the screen or a pinned three piece beside another
@@ -1526,6 +1528,8 @@ else if (state.fp === FP && state.found && Array.isArray(state.found.crashed) &&
     dd.warns.push(...await safely('story-motion', async () => (await import('./lib/story-motion.mjs')).storyMotionChecks(html || renderedHtml, dot), []));
     // one big scroll experience a page (lib/study-measure.mjs): scroll-many, an architecture or a pinned three piece beside another held stage
     dd.warns.push(...await safely('study', async () => (await import('./lib/study-measure.mjs')).studyStaticChecks(html || renderedHtml), []));
+    // a before-after wipe between two subjects (lib/photo-pair.mjs; clean-11a item 3, r27 Feld's two breweries): pair-subject
+    dd.warns.push(...await safely('pair-subject', async () => (await import('./lib/photo-pair.mjs')).pairChecks(P.file, html || renderedHtml), []));
     // the hero as dealt: its composition at 1440 against the dealt hero's signature (lib/hero-sig.mjs)
     // (a composed hero, lib/composed.mjs, is the builder's scene: only a dealt picture built as none FAILs there)
     const hm = await safely('hero-match', () => heroMatchChecks(dot, b.heroSig, 'hero', { composed: !!(b.composed && b.composed.hero) }), []);

@@ -241,6 +241,13 @@ html:not(.ar-on) .mv__pic > [data-mv-pic]:not(.is-on) { display: none; }
 .ar-on .mv-ba__labels > span { position: absolute; top: var(--s-4); padding: 6px 12px; background: var(--bg); color: var(--ink); border-radius: var(--r-sm); transition: opacity 300ms var(--ar-ease); }
 .ar-on .mv-ba__was { right: var(--s-4); opacity: clamp(0, (1 - var(--mv-v, 1)) * 6 - .4, 1); }
 .ar-on .mv-ba__now { left: var(--s-4); opacity: clamp(0, var(--mv-v, 1) * 6 - .4, 1); }
+/* the type form (clean-11a item 3; r27 Feld wiped between two different breweries, "reads broken"): no pair of one
+   subject in hand, so one photograph of it now and the two states as two lines of type beside it, in the head column;
+   no old frame, no wipe edge, no label on the photograph */
+[data-mv="before-after"][data-mv-form="type"] :is(.mv-ba__old, .mv-ba__edge, .mv-ba__labels) { display: none !important; }
+[data-mv="before-after"][data-mv-form="type"] .mv-ba__new { clip-path: none; }
+.mv-ba__lines { margin: var(--s-5) 0 0; display: grid; gap: var(--s-2); font: var(--display-weight, 400) clamp(24px, 2.2vw, 36px)/1.15 var(--font-display); letter-spacing: var(--display-tracking, 0); color: var(--ink); }
+.mv-ba__lines > span { display: block; }
 
 /* =====================================================================================================
    6  trail (trail): one view of the suspects held (a request's spans, a bill's lines, a route's legs): each beat lights

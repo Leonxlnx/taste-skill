@@ -274,7 +274,7 @@ const axisText = (ax) => ax.points.map((p) => p.value + (p.assumed && !/Assumed/
 // instrument (data-mv-form="ui")
 const hasOf = (has) => new Set((Array.isArray(has) ? has : String(has || '').split(',')).map((x) => String(x).trim().split(':')[0]).filter(Boolean));
 export const formOf = (page = '', has = '') => (page === 'software' || (page === 'tech' && hasOf(has).has('ui')) ? 'ui' : 'type');
-export const FORM_WORDS = { type: 'in its type form (data-mv-form="type": the figures in the display face at the statement size, each with its line of words, one thin rule at most)', ui: 'in its ui form (data-mv-form="ui": the product\'s own instrument in its window)' };
+export const FORM_WORDS = { pair: 'in its wipe form (data-mv-form="pair": the two frames of one subject, one framing, the new wiped over the old)', type: 'in its type form (data-mv-form="type": the figures in the display face at the statement size, each with its line of words, one thin rule at most)', ui: 'in its ui form (data-mv-form="ui": the product\'s own instrument in its window)' };
 
 // ---------------------------------------------------------------- the sketch
 // a drawing in hand (clean-10a item 2; r26 Feld's "first sketch" was crude rectangles traced from the stand-in
@@ -285,6 +285,16 @@ export const FORM_WORDS = { type: 'in its type form (data-mv-form="type": the fi
 const DRAWING_NOUN = String.raw`(?:drawings?|sketch(?:es|book)?|plans?|elevations?)`;
 const DRAWING_SUPPLIED = new RegExp(String.raw`\b(?:suppl(?:y|ies|ied)|provid(?:e|es|ed)|attach(?:ed|es)?|sends?|sent|shar(?:e|es|ed)|hands? over|handed over|we have|we've kept|they have|their(?: own)?|our(?: own)?|client'?s|original|archived?|scans? of)\b[^.;]{0,24}\b${DRAWING_NOUN}\b|\b${DRAWING_NOUN}\b[^.;]{0,24}\b(?:supplied|provided|attached|in hand|we have|we kept|scanned|from the archive)\b`, 'i');
 export const drawingInHand = (brief = '', has = '') => { const h = hasOf(has); return h.has('drawing') || h.has('drawings') || h.has('sketch') || DRAWING_SUPPLIED.test(String(brief || '')); };
+
+// ---------------------------------------------------------------- the pair
+// a before-after wipes only between two frames of one subject (clean-11a item 3; r27 Feld's wipe ran between two
+// different brick breweries, Toppila in Oulu and the Engelhardt brewery in Halle, as stand-ins for one in Linz: "the same
+// tower twice under stacked Then/Now chips, reads broken", "two near-identical brewery shots, hard seam"): the client's
+// two frames (named in the brief as theirs, or --has pair) or two library frames of the same building, one source, one
+// landmark name and one viewpoint, found with photos.mjs pair "<the building>" and planned with --has pair. Without a
+// pair the move takes its type form: "Then: <the old>. Now: <the new>." as two lines beside one photograph, no wipe, no chips
+const PAIR_SUPPLIED = /\b(?:before and after|then and now|old and new|historic|archive|archival|old)\s+(?:photo(?:graph)?s|pictures|shots|images)\b[^.;]{0,40}\b(?:supplied|provided|attached|in hand|we have|we kept|of (?:it|the building))\b|\b(?:our|their|the client'?s)\s+(?:own\s+)?(?:before and after|then and now)\s+(?:photo(?:graph)?s|pictures|shots)\b/i;
+export const pairInHand = (brief = '', has = '') => { const h = hasOf(has); return h.has('pair') || h.has('then-now') || PAIR_SUPPLIED.test(String(brief || '')); };
 
 // ---------------------------------------------------------------- the deal
 export function scoreMoves(facts, page = '') {
@@ -316,8 +326,11 @@ export function dealMove({ brief = '', page = '', client = '', recent = [], fact
   const entry = lib.moves.find((m) => m.id === (pick ? pick.id : 'range-opened'));
   const used = pick ? pick.facts.slice().sort((a, b) => b.w - a.w) : [];
   const quotes = [...new Set(used.map((f) => f.quote))].slice(0, 3);
-  const form = formOf(page, has), words = form === 'type' && entry.typeForm ? entry.typeForm : {};
+  // (before-after: the wipe with a pair in hand, else its type form whatever the page; clean-11a item 3)
+  const paired = entry.id === 'before-after' ? pairInHand(t, has) : null;
+  const form = paired === null ? formOf(page, has) : paired ? 'pair' : 'type', words = form === 'type' && entry.typeForm ? entry.typeForm : {};
   const move = { id: entry.id, fact: entry.fact, why, score: pick ? pick.score : 0, quotes, line: words.line || entry.line, readout: words.readout || entry.readout, form };
+  if (paired === false) move.pair = 'no pair in hand (two frames of one building, one source, one landmark name, one viewpoint), so no wipe: the two states as two lines beside one photograph of it now. photos.mjs pair "<the building and its town>" looks for two library frames of it; with two frames the client hands over, or a pair it finds, plan again with --has pair';
   if (noSketch) move.sketch = 'no drawing in hand, so no sketch-to-building (a sketch is never traced from a photograph): ' + (entry.id === 'before-after' ? 'before-after on two photographs of one subject' : 'the brief\'s next fact');
   const conv = ['before-after', 'sketch-to-building'].includes(entry.id) ? conversionOf(used, t, client) : null;
   let ax = null, beats = [];
@@ -346,7 +359,8 @@ export function dealMove({ brief = '', page = '', client = '', recent = [], fact
     beats = [...ax.suspects.map((s, i) => cap(s) + ': ' + ax.figures[i] + ' (Assumed)'), 'the culprit line: the time went to the ' + ax.sing(ax.culprit) + (ax.assumedSuspects ? ' (Assumed)' : '')];
   } else if (conv && entry.id === 'before-after') {
     ax = { unit: 'states', points: [{ value: conv.from, quote: conv.fact.quote }, { value: conv.to, quote: conv.fact.quote, assumed: /Assumed/.test(conv.to) }] };
-    beats = [cap(conv.from) + ' (a photograph of it then)', conv.kept ? cap(conv.kept) + ' (kept)' : 'what was kept (Assumed)', 'what is new (Assumed)', 'Now ' + conv.to + ' (a photograph of it now, one framing)'];
+    beats = paired === false ? ['Then: ' + conv.from + '. Now: ' + conv.to + '. (two lines beside one photograph of it now)', conv.kept ? cap(conv.kept) + ' (kept)' : 'what was kept (Assumed)', 'what is new (Assumed)']
+      : [cap(conv.from) + ' (a photograph of it then)', conv.kept ? cap(conv.kept) + ' (kept)' : 'what was kept (Assumed)', 'what is new (Assumed)', 'Now ' + conv.to + ' (a photograph of it now, one framing)'];
   } else if (entry.id === 'sketch-to-building') {
     const sk = used.find((f) => f.sub === 'sketch');
     const people = (/\bwith the (?:people|users|readers|children|teachers|neighbours) who [^,.;]+/i.exec(t) || [])[0];
@@ -423,7 +437,8 @@ export function carriersOf(id, { architectures = null, pieces = null } = {}) {
 const formed = (move) => (move && move.form && readMoves().moves.find((m) => m.id === move.id)?.typeForm ? move.form : '');
 export function carrierWords(c, form = '') {
   if (!c) return 'your own held stage';
-  const f = form && (c.kind === 'piece' || c.kind === 'own') ? ' ' + FORM_WORDS[form] : '';
+  const own = form === 'type' ? readMoves().moves.find((m) => m.typeForm?.words && (c.file || c.id || '').replace(/\.html$/, '') === m.id)?.typeForm.words : '';
+  const f = form && (c.kind === 'piece' || c.kind === 'own') ? ' ' + (own || FORM_WORDS[form]) : '';
   return c.kind === 'architecture' ? 'the architecture ' + c.id + ' (its line below)' : c.kind === 'scene' ? 'the scene ' + c.id + ' (the scene line)' : c.kind === 'kit' ? 'the kit section ' + c.id + ' (the big moment line)' : c.kind === 'piece' ? 'the piece <skill>/assets/moves/' + (c.file || c.id) + f : 'your own held stage' + (c.row ? ' on ' + c.row : '') + f;
 }
 export function moveLines(move, { carrier = null, row = '' } = {}) {
@@ -434,6 +449,7 @@ export function moveLines(move, { carrier = null, row = '' } = {}) {
   if (move.opens) out.push('opened by the race: "' + move.opens.quote + '" is the first beat, the way there, before the first hour');
   if (move.next) out.push('next: ' + move.next.id + ' on "' + move.next.quote + '" (the fact the brief takes when its first move was just dealt to another client\'s page)');
   if (/next fact/.test(move.why)) out.push('why: ' + move.why);
+  if (move.pair) out.push(move.pair);
   if (move.sketch) out.push(move.sketch + '. A drawing the client hands over, or a real library drawing of the right kind, is planned with --has drawing');
   return out;
 }

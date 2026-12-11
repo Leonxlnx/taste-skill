@@ -362,6 +362,11 @@
    "example": "\"A brewhouse\" · \"We kept the brick\" · \"Timber inside\" · \"Now it teaches music\"",
    "reference": "M03 Terminal: the yard to its digital twin; P01 the shell goes clear",
    "kit": "twin-image-scanner (scene), the compare part; a before-after piece",
+ "typeForm": {
+  "line": "one photograph of the building as it is now in the grid, and beside it the two states as two lines of type at the statement size (\"Then: a brewhouse.\" \"Now: a music school.\"): no wipe and nothing laid on the photograph (clean-11a item 3: no pair of one subject in hand)",
+  "readout": "the two lines, \"Then: <the old>.\" and \"Now: <the new>.\", on screen at every step",
+  "words": "in its type form (data-mv-form=\"type\": one photograph of it now, the two states as two lines of type beside it, .mv-ba__lines; no old frame, no wipe, no label on the photograph)"
+ },
    "kinds": {
     "place": 1.1,
     "service": 1.2,

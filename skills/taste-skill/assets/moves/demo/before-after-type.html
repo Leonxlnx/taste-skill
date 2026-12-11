@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="sharp" data-buttons="solid" data-curve="out" data-heading-reveal="fade" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sagebrush Walks: guided walks through South Pass City, Wyoming · move demo</title>
+<meta name="description" content="Demo of the before-after piece in its type form: one photograph of the building now, the two states as two lines beside it, no wipe.">
+<script>(d=>{d.classList.add('m-enter');const done=()=>d.classList.add('m-enter-done'),t=setTimeout(done,1200);addEventListener('DOMContentLoaded',()=>{clearTimeout(t);setTimeout(done,100)},{once:true})})(document.documentElement)</script>
+<meta name="site-kind" content="other"><meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../system.css">
+<link rel="stylesheet" href="../../motion/motion.css">
+<link rel="stylesheet" href="../../layout/layout.css">
+<link rel="stylesheet" href="../../architecture/architecture.css">
+<link rel="stylesheet" href="../moves.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --p-bg: #f3f2ef; --p-surface: #e4e2dd; --p-ink: #1b1b1a; --p-muted: #555552; --p-accent: #5a4a36; --p-accent-ink: #ffffff; --p-action: #1b1b1a; --p-action-ink: #f3f2ef;
+          --p-inv-bg: #1d1c1a; --p-inv-surface: #2a2926; --p-inv-ink: #f3f2ef; --p-inv-muted: #b6b3ad; --p-inv-accent: #f3f2ef; --p-inv-accent-ink: #1d1c1a; --p-inv-action: #f3f2ef; --p-inv-action-ink: #1d1c1a;
+          --font-display: "Instrument Sans", system-ui, sans-serif; --font-text: "Instrument Sans", system-ui, sans-serif; --display-weight: 400; --display-tracking: -0.02em; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Sagebrush Walks</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#jail">The jail</a></div>
+      <div class="nav__item"><a class="nav__link" href="#walk">The walk</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#book">Book a walk</a></div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--product" data-enter="still" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">Walk the old town</h1>
+          <p class="hero__lead">Two hours on Grant Street, South Pass City, with a guide. From $25.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="#book">Book a walk</a><a class="btn btn--secondary" href="#jail">The jail</a></div>
+      </div>
+      <div class="hero__stage">
+        <img src="img/habs-wyo50-cells-1800.webp" srcset="img/habs-wyo50-cells-1200.webp 1200w, img/habs-wyo50-cells-1800.webp 1800w" sizes="100vw" width="1800" height="1200" alt="Inside the jail on Grant Street: the jailer's room, two plank cell doors with barred vents standing open" style="--ly-pos: 50% 60%" fetchpriority="high" data-subject="building">
+      </div>
+    </div></div>
+  </section>
+
+  <!-- the move from a real drawing of the right kind: the survey's measured south elevation and its photograph of the
+       same front, cropped to one framing (the drawing is never traced from the photograph) -->
+  <section class="mv" id="jail" data-own="before-after" data-mv="before-after" data-mv-form="type" data-ar-track aria-labelledby="jail-h">
+    <div class="mv__stage">
+      <div class="wrap mv__grid">
+        <div class="mv__head"><h2 id="jail-h">The county jail of 1870</h2><p class="mv-ba__lines" data-readout><span>Then: the county jail.</span> <span>Now: part of the town&rsquo;s preserve.</span></p></div>
+        <div class="mv__view mv-ba">
+          <figure class="mv-ba__frame" style="--mv-ratio: 3 / 2">
+            <img class="mv-ba__new" src="img/habs-wyo50-photo-1800.webp" srcset="img/habs-wyo50-photo-1200.webp 1200w, img/habs-wyo50-photo-1800.webp 1800w" sizes="(max-width: 767px) 90vw, 50vw" alt="The same south front photographed: the log walls, the barred windows and the open door, a sign above it" width="1800" height="1200" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </div>
+    <div class="mv__beats">
+      <article class="mv__beat" data-ar-step="0" data-mv-p="0"><div class="mv__card"><h3>Drawn log by log</h3><p>The building survey measured the front in 1973.</p></div></article>
+      <article class="mv__beat" data-ar-step="1" data-mv-p=".5"><div class="mv__card"><h3>Two barred windows, one door</h3><p>Nine feet of logs to the eaves.</p></div></article>
+      <article class="mv__beat" data-ar-step="2" data-mv-p="1"><div class="mv__card"><h3>Still on Grant Street</h3><p>Part of the town's preserve since 1967.</p></div></article>
+    </div>
+  </section>
+
+  <section class="section" id="walk" aria-labelledby="walk-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head"><h2 id="walk-h" data-reveal="heading">The walk</h2></div>
+        <ul class="rows" data-reveal="stagger">
+          <li><span class="rows__name">Meeting point<small>Outside the jail on Grant Street</small></span><span class="rows__value">10:00</span></li>
+          <li><span class="rows__name">Length<small>Flat streets, a stop inside the jail</small></span><span class="rows__value">2 hours</span></li>
+          <li><span class="rows__name">Price<small>Children under twelve walk free</small></span><span class="rows__value">$25</span></li>
+        </ul>
+      </div>
+      <figure class="pl-photo span-6 start-7" data-reveal="up"><img src="img/habs-wyo50-southeast-1200.webp" alt="The log jail on Grant Street seen from the south-east, its barred front windows and open door, sagebrush behind" loading="lazy" width="1200" height="800"></figure>
+    </div>
+  </section>
+
+  <section class="section closing" data-family="closing-action" id="book" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="closing__cta close--type">
+        <div class="section-head"><h2 id="close-h">Walk it with us</h2><p>Every morning from June to September.</p></div>
+        <a class="btn btn--primary btn--xl" href="mailto:walks@sagebrush.example">Book a walk</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+  <div class="closing__links">
+    <div class="grid">
+      <div class="span-6 stack-5"><a class="nav__logo" href="#top">Sagebrush Walks</a></div>
+      <div class="span-3 start-7 footer__col"><h4>Walks</h4><ul><li><a href="#jail">The jail</a></li><li><a href="#walk">The walk</a></li></ul></div>
+      <div class="span-3 footer__col"><h4>Contact</h4><ul><li>South Pass City, Wyoming</li><li><a href="mailto:walks@sagebrush.example">Write to us</a></li></ul></div>
+    </div>
+    <div class="footer__legal"><span>&copy; 2026 Sagebrush Walks · demo of the move piece before-after</span><details class="credits"><summary>The drawing and the photographs: Historic American Buildings Survey (public domain)</summary><p>Sweetwater County Jail, Grant Street, South Pass City, HABS WYO-50, Library of Congress via Wikimedia Commons: the measured drawing by Rick DuFlocq, 1973; the photographs by Jack Boucher, 1974. Public domain.</p></details></div>
+  </div>
+</div></footer>
+<script type="module" src="../../system.js"></script>
+<script type="module" src="../../motion/motion.js"></script>
+<script type="module" src="../../layout/layout.js"></script>
+<script defer src="../../architecture/architecture.js"></script>
+<script defer src="../moves.js"></script>
+</body>
+</html>

@@ -269,7 +269,14 @@ The sketch-to-building move needs a real drawing: the client's, or a library dra
 elevation or the architect's own sketch of that building, found and credited, as the demo's survey drawing of the
 Sweetwater County Jail); the plan takes it with `--has drawing`. A sketch is never traced from a photograph, never
 drawn in code over a stand-in: with no drawing in hand the deal takes before-after on two photographs of one
-subject (then and now, one framing) or the brief's next fact, and the move line says so. A product modelled in code
+subject (then and now, one framing) or the brief's next fact, and the move line says so. The before-after wipes
+only with a pair (clean-11a item 3; r27 Feld wiped between two different brick breweries, "the same tower twice under
+stacked Then/Now chips, reads broken"): the client's two frames, or two library frames of the same building (one
+source, one landmark name, one viewpoint) that `photos.mjs pair "<the building and its town>"` finds, planned with
+`--has pair` (`data-mv-form="pair"`). Without a pair the deal gives its type form (`data-mv-form="type"`,
+`demo/before-after-type.html`): one photograph of it now and "Then: a brewhouse." "Now: a music school." as two lines
+beside it, no wipe, no label on the photograph; `photos.mjs pair` says when it finds none, and the gate's
+`pair-subject` WARNs a wipe whose two frames name different subjects in credits.json. A product modelled in code
 (`product-turn`, `exploded-assembly`, a cut-out on the level stage) meets a stated bar before it ships: it reads as
 the brief's object at 1440 and 390 (its form, its material, its light), checked in the close look against the kit's
 craft pairs (`references/craft.md`); one that does not is replaced by a photographed stand-in of the category, never

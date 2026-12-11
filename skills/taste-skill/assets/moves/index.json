@@ -36,13 +36,14 @@
     "numbers": "3 or 4 beats, a screen each: the first year, one between, the last; ui: the chart 96 to 170px tall"
   },
   {
-    "id": "before-after", "file": "before-after.html", "demo": "demo/before-after.html", "carries": ["before-after", "sketch-to-building"],
+    "id": "before-after", "file": "before-after.html", "demo": "demo/before-after.html", "forms": ["pair", "type"], "demoType": "demo/before-after-type.html", "carries": ["before-after", "sketch-to-building"],
     "from": ["M03 Terminal", "M14 Otto"],
     "line": "one frame in the grid holds the old state and the new in the same framing; the scroll wipes the new over the old in place, the edge a line, each side's label at its corner",
     "needs": "a conversion in the brief (former brewery turned music school) or a building from its first sketch, and two pictures of one framing: two photographs of one subject, then and now, or a real drawing (the client's, or a library drawing of the right kind, credited) and the photograph; a drawing is never traced from a photograph",
     "marks": "section.mv[data-mv=before-after or sketch-to-building][data-ar-track]; .mv-ba; figure.mv-ba__frame (--mv-ratio) with img.mv-ba__old (the client's drawing data-source=drawn, a library drawing data-source=library-drawing), img.mv-ba__new, .mv-ba__edge and figcaption.mv-ba__labels[data-readout] (.mv-ba__was, .mv-ba__now); each beat data-mv-p (how far the new has wiped, 0 to 1)",
     "readout": "the two states' labels with their years, each at its side while its picture holds it",
-    "numbers": "3 or 4 beats, a screen each; the frame in 7 of the 12 columns at its pictures' ratio, never to the screen's edge"
+    "numbers": "3 or 4 beats, a screen each; the frame in 7 of the 12 columns at its pictures' ratio, never to the screen's edge",
+    "pair": "the wipe (data-mv-form=\"pair\") only with two frames of one subject: the client's, or two library frames of one building (one source, one landmark name, one viewpoint) from photos.mjs pair; without one the type form (data-mv-form=\"type\", demoType): one photograph of it now, \"Then: ...\" and \"Now: ...\" as two lines beside it, no wipe, no label on the photograph (clean-11a item 3, r27 Feld)"
   },
   {
     "id": "trail", "file": "trail.html", "demo": "demo/trail.html", "carries": ["trail"],
