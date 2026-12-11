@@ -25,7 +25,7 @@ export const COLD = { b: -12, share: 0.15, set: 0.05 };
 export const GRADE = {
   warm: { b: [5, 14], a: [-10, 12] }, neutral: { b: [-2, 7], a: [-10, 10] },
   light: { day: [46, 86], low: [20, 66] },
-  chroma: { floor: 14, over: 1.5, least: 0.62 }, pull: 1 / 3, t: 0.3, u: 0.15, gamma: [0.72, 1.4], slack: 2,
+  chroma: { floor: 14, over: 1.5, least: 0.62 }, pull: 1 / 3, inset: 2, t: 0.3, u: 0.15, gamma: [0.72, 1.4], slack: 2,
 };
 
 export function labOf(r, g, b) {

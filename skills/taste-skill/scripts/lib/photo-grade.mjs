@@ -4,8 +4,10 @@
 // of the page into the plan's one light (plan.json grade, lib/photo-band.mjs GRADE): the same correction a printer makes
 // to a set of prints, never a look laid over them:
 //   - white balance: one gain on red and one on blue in linear light (a cold room warmed, a golden one cooled), solved
-//     so the photograph's mean b* (warm over 0) lands in the band's window, pulled a third of the way to its middle;
-//     at most about 10 b* of it, so a white stays white;
+//     so every photograph's mean b* (warm over 0) lands on one b* for the whole set: the set's own median, held 2 inside
+//     the band's window (clean-11b item 10; r27 Kalkhof: each frame only pulled into the warm window, a third of the way
+//     to its middle, left a winter hill and a white bedroom at b* 5 to 7 beside a field, a sauna and an orchard at 13
+//     to 15, "snapshots in three grades"); at most about 10 b* of it, so a white stays white;
 //   - colour: a photograph far more colourful than the set (an orange sauna, a yellow pasta sheet) is calmed toward the
 //     set's own chroma (at most to 0.72 of it), a grey one left as it is: the subject keeps its colour;
 //   - light: a gamma on luminance (hue and chroma kept) moves a dim frame up into daylight, a bright one down into low
@@ -83,18 +85,21 @@ export function gradeSet(samples, band) {
   const W = band && band.temp ? GRADE[band.temp] : null, Lw = GRADE.light[band && band.light === 'low' ? 'low' : 'day'];
   const before = samples.map((s) => measurePixels(s.px, s.channels));
   const Cmed = median(before.filter(Boolean).map((m) => m.C));
+  const cHi = Math.max(GRADE.chroma.floor, Cmed * GRADE.chroma.over);
+  const calm = (m) => (band && band.temp && m.C > cHi ? clamp(cHi / m.C, GRADE.chroma.least, 1) : 1);
+  // the set's one b*: the median of the photographs as their colour is calmed, held GRADE.inset inside the window
+  const setB = W ? clamp(median(samples.map((s, i) => (before[i] ? measurePixels(gradePixels(s.px, s.channels, { ...IDENTITY, s: calm(before[i]) }), s.channels).b : null)).filter((x) => x !== null)), W.b[0] + GRADE.inset, W.b[1] - GRADE.inset) : null;
   return samples.map((s, i) => {
     const m = before[i];
     if (!m) return { params: IDENTITY, before: null, target: null, after: null };
     const p = { ...IDENTITY };
     // colour: a photograph much more colourful than the set is calmed toward it (the subject keeps its colour)
-    const cHi = Math.max(GRADE.chroma.floor, Cmed * GRADE.chroma.over);
-    if (band && band.temp && m.C > cHi) p.s = clamp(cHi / m.C, GRADE.chroma.least, 1);
+    p.s = calm(m);
     const target = {};
-    // white balance: mean b* into the window, a third of the way to its middle first
+    // white balance: mean b* onto the set's one b*
     if (W) {
-      const b0 = measurePixels(gradePixels(s.px, s.channels, p), s.channels).b, mid = (W.b[0] + W.b[1]) / 2;
-      target.b = clamp(b0 + (mid - b0) * GRADE.pull, W.b[0], W.b[1]);
+      const b0 = measurePixels(gradePixels(s.px, s.channels, p), s.channels).b;
+      target.b = setB;
       if (Math.abs(target.b - b0) > 0.3) p.t = bisect(s.px, s.channels, p, 't', -GRADE.t, GRADE.t, (x) => x.b, target.b, true);
       // a tint only past its window (a green or magenta cast), a little
       const a0 = measurePixels(gradePixels(s.px, s.channels, p), s.channels).a;
