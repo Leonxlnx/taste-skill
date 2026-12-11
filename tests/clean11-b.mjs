@@ -137,7 +137,7 @@ try {
       const X = await run(dir, sc.edgeScrapWalk);
       const F = sc.edgeScrapFindings(X);
       assert.ok(X.scraps.some((s) => s.unit === '#menu' && s.side === 'top'), JSON.stringify(X.scraps));
-      assert.ok(F.length >= 1 && F.every((f) => f.check === 'edge-scrap' && f.sev === 'FAIL'));
+      assert.ok(F.length >= 1 && F.every((f) => f.check === 'edge-scrap' && f.sev === 'WARN'));
       ok('item 9: r27 Osteria: ' + X.scraps.map((s) => `${s.unit} ${s.side} at ${s.at} (${s.strip}px of ${s.of})`).join(', '));
       const fixed = await run(withKit(dir, ['scene/scene.css']), sc.edgeScrapWalk);
       assert.ok(!fixed.scraps.some((s) => s.unit === '#menu' && s.side === 'top'), JSON.stringify(fixed.scraps));

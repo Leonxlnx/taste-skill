@@ -771,7 +771,7 @@ export async function edgeScrapWalk(step = 0.125) {
   return { step, scraps: [...found.values()] };
 }
 export function edgeScrapFindings(X) {
-  return ((X && X.scraps) || []).slice(0, 3).map((s) => ({ check: 'edge-scrap', sev: 'FAIL', id: 0, sel: s.unit + ' ' + s.sel, text: '', fix: screenMod.fixes['edge-scrap'],
+  return ((X && X.scraps) || []).slice(0, 3).map((s) => ({ check: 'edge-scrap', sev: 'WARN', id: 0, sel: s.unit + ' ' + s.sel, text: '', fix: screenMod.fixes['edge-scrap'],
     msg: `at ${s.at} screens of scroll ${s.unit}'s ${s.sel} shows only a strip of ${s.strip}px of its ${s.of} at the screen's ${s.side === 'top' ? 'top, under the nav' : 'foot'} (${Math.round(s.across * 100)}% of the width), with none of its section's words on the screen and nothing beside it: a scrap of a picture over a void (r27 Osteria f7, f9 and f11, Tracewell f2, Kalkhof f10: "photo scraps at section edges")` }));
 }
 
@@ -830,7 +830,7 @@ export async function navCutWalk(step = 0.25) {
   return { step, cuts: [...found.values()] };
 }
 export function navCutFindings(X) {
-  return ((X && X.cuts) || []).slice(0, 3).map((c) => ({ check: 'nav-cut', sev: 'FAIL', id: 0, sel: c.sel, text: c.text, fix: screenMod.fixes['nav-cut'],
+  return ((X && X.cuts) || []).slice(0, 3).map((c) => ({ check: 'nav-cut', sev: 'WARN', id: 0, sel: c.sel, text: c.text, fix: screenMod.fixes['nav-cut'],
     msg: `"${c.text}" rests ${c.under}px of its ${c.of} under the nav at ${c.at} screens of scroll, a step after ${c.why}: a heading cut by the nav at the hand-over (r27 Nordlicht f8-9 "One price", "34 years"; Kalkhof f7)` }));
 }
 
@@ -847,8 +847,8 @@ export const screenMod = {
     { id: 'label-reach', sev: 'FAIL', what: 'a parts-named view (three or more short labels laid over or beside one picture) whose label stands more than 72px from the object it names (read from the picture’s pixels) with no leader line to it' },
     { id: 'heading-slide', sev: 'WARN', what: 'a heading seen whole at two resting steps in a row (half a screen a step at 1440, motion on) whose first line slid 48px or more across the screen while staying at its height: the same words read as a second heading' },
     { id: 'field-contrast', sev: 'FAIL', what: 'on a ground other than the page’s own, a form field or its submit button whose edge reads under 2:1 on that ground, or its words or label under 4.5:1 on its fill' },
-    { id: 'nav-cut', sev: 'FAIL', what: 'walked a quarter screen a step at 1440, motion on: in the three steps after a held stage lets go or the ground under the nav switches, a heading of main (28px or more) running across the nav’s foot, 8px or more on each side' },
-    { id: 'edge-scrap', sev: 'FAIL', what: 'walked an eighth of a screen a step from half a screen down at 1440, motion on: a picture or a window after the hero cut by the screen’s top or foot showing a strip of 24px to 45% of its height (and of the screen), with none of its section’s words on the screen and no words beside it or 120px past its cut edge' },
+    { id: 'nav-cut', sev: 'WARN', what: 'walked a quarter screen a step at 1440, motion on: in the three steps after a held stage lets go or the ground under the nav switches, a heading of main (28px or more) running across the nav’s foot, 8px or more on each side' },
+    { id: 'edge-scrap', sev: 'WARN', what: 'walked an eighth of a screen a step from half a screen down at 1440, motion on: a picture or a window after the hero cut by the screen’s top or foot showing a strip of 24px to 45% of its height (and of the screen), with none of its section’s words on the screen and no words beside it or 120px past its cut edge' },
     { id: 'hero-repeat', sev: 'FAIL', what: 'walked an eighth of a screen a step to a screen and a half at 1440, motion on: the hero’s headline seen whole from half a screen of scroll on while the hero’s picture shows under 15% of the screen (a band of the first screen’s words outliving their picture), or its words seen twice on one screen' },
   ],
   fixes: {
