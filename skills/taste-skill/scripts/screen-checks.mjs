@@ -775,6 +775,65 @@ export function edgeScrapFindings(X) {
     msg: `at ${s.at} screens of scroll ${s.unit}'s ${s.sel} shows only a strip of ${s.strip}px of its ${s.of} at the screen's ${s.side === 'top' ? 'top, under the nav' : 'foot'} (${Math.round(s.across * 100)}% of the width), with none of its section's words on the screen and nothing beside it: a scrap of a picture over a void (r27 Osteria f7, f9 and f11, Tracewell f2, Kalkhof f10: "photo scraps at section edges")` }));
 }
 
+// nav-cut (clean-11b item 8; r27 Nordlicht f8-9: "One price" and "34 years" cut under the nav as the page switched
+// from black to white, the toned bar staying black over the white sections; Kalkhof f7: "Rooms from 120 € a night"
+// under the nav the step after the race let go). Runs in the page at 1440, motion on, walked a quarter screen a step
+// from the top, each step read at rest. A hand-over is a step where a held stage (a sticky or fixed holder stuck at its
+// top, half a screen tall or more) was held at the step before and is no more, or where the ground under the nav (the
+// section there's own, else the page's) changes; the three steps after it are read. A step FAILs when a heading of
+// main outside any held stage (an h1 to h3, a statement, a [role="heading"], 28px or more), at 30% opacity or more,
+// runs across the nav's foot: 8px or more of it under the nav and 8px or more below it. Returns the first of each.
+export async function navCutWalk(step = 0.25) {
+  const H = innerHeight;
+  const NAV = 'body > header, header.nav, [role="banner"], body > nav, .nav';
+  const sel = (el) => (el.id ? '#' + el.id : el.localName + [...el.classList].filter((c) => !/^(is|was|m)-/.test(c)).slice(0, 2).map((c) => '.' + c).join(''));
+  const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const settle = async () => {
+    await frames(); await new Promise((r) => setTimeout(r, 90)); await frames();
+    const run = document.getAnimations().filter((a) => a.playState === 'running' && a.effect && a.effect.getComputedTiming().iterations !== Infinity && (!a.timeline || a.timeline === document.timeline));
+    await Promise.race([Promise.all(run.map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 1600))]);
+    await frames();
+  };
+  const opacity = (el) => { let o = 1; for (let a = el; a && a.nodeType === 1; a = a.parentElement) { const c = getComputedStyle(a); if (c.visibility === 'hidden' || c.display === 'none') return 0; o *= parseFloat(c.opacity); } return o; };
+  const nav = () => { for (const b of document.querySelectorAll(NAV)) { const c = getComputedStyle(b), r = b.getBoundingClientRect(); if ((c.position === 'fixed' || c.position === 'sticky') && r.top <= 1 && r.bottom > 0 && r.bottom < H * 0.3 && c.visibility !== 'hidden' && parseFloat(c.opacity) > 0.1) return { el: b, bottom: r.bottom }; } return null; };
+  const holders = [...document.querySelectorAll('main *')].filter((a) => { const p = getComputedStyle(a).position; return (p === 'sticky' || p === 'fixed') && a.getBoundingClientRect().height >= H * 0.5; }).map((a) => ({ a, fixed: getComputedStyle(a).position === 'fixed', top: parseFloat(getComputedStyle(a).top) || 0 }));
+  const held = () => holders.some((h) => { const r = h.a.getBoundingClientRect(); return h.fixed ? r.bottom > 0 && r.top < H : Math.abs(r.top - h.top) <= 2 && r.bottom >= H * 0.5; });
+  const groundAt = (y) => {
+    const n = nav(); const under = document.elementsFromPoint(Math.round(innerWidth / 2), Math.min(H - 1, Math.round(y))).find((e) => !(n && n.el.contains(e)));
+    for (let a = under; a; a = a.parentElement) { const c = getComputedStyle(a).backgroundColor; const m = /rgba?\(([^)]+)\)/.exec(c); if (m) { const v = m[1].split(/[ ,/]+/).map(Number); if ((v[3] ?? 1) > 0.9) return v.slice(0, 3).join(','); } }
+    return '';
+  };
+  const heads = [...document.querySelectorAll('main h1, main h2, main h3, main .h-statement, main .h-display, main [role="heading"]')].filter((h) => !holders.some((x) => x.a.contains(h)) && !h.closest('[aria-hidden="true"], .sr-only, .visually-hidden') && (parseFloat(getComputedStyle(h).fontSize) || 0) >= 28);
+  const max = Math.max(0, document.documentElement.scrollHeight - H), found = new Map();
+  let wasHeld = false, ground = null, left = 0, why = '';
+  for (let k = 0; k < 400; k++) {
+    const y = Math.min(max, Math.round(k * H * step));
+    scrollTo(0, y); await settle();
+    const n = nav(), isHeld = held(), g = n ? groundAt(n.bottom + 4) : '';
+    if (wasHeld && !isHeld) { left = 4; why = 'a held stage let go'; }
+    else if (ground !== null && g && g !== ground && k > 1) { left = 4; why = 'the ground switched under the nav'; }
+    wasHeld = isHeld; if (g) ground = g;
+    if (left > 0 && n) {
+      for (const h of heads) {
+        if (opacity(h) < 0.3) continue;
+        const r = h.getBoundingClientRect(); if (r.width < 8) continue;
+        if (r.top < n.bottom - 8 && r.bottom > n.bottom + 8) {
+          const text = (h.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 50);
+          if (!found.has(text)) found.set(text, { text, sel: sel(h), at: Math.round((scrollY / H) * 100) / 100, under: Math.round(n.bottom - r.top), of: Math.round(r.height), why });
+        }
+      }
+    }
+    left = Math.max(0, left - 1);
+    if (y >= max) break;
+  }
+  scrollTo(0, 0); await settle();
+  return { step, cuts: [...found.values()] };
+}
+export function navCutFindings(X) {
+  return ((X && X.cuts) || []).slice(0, 3).map((c) => ({ check: 'nav-cut', sev: 'FAIL', id: 0, sel: c.sel, text: c.text, fix: screenMod.fixes['nav-cut'],
+    msg: `"${c.text}" rests ${c.under}px of its ${c.of} under the nav at ${c.at} screens of scroll, a step after ${c.why}: a heading cut by the nav at the hand-over (r27 Nordlicht f8-9 "One price", "34 years"; Kalkhof f7)` }));
+}
+
 // ---------------------------------------------------------------- the block consistency.mjs runs
 export const screenMod = {
   id: 'screens', phase: 'pass', quick: true,
@@ -788,6 +847,7 @@ export const screenMod = {
     { id: 'label-reach', sev: 'FAIL', what: 'a parts-named view (three or more short labels laid over or beside one picture) whose label stands more than 72px from the object it names (read from the picture’s pixels) with no leader line to it' },
     { id: 'heading-slide', sev: 'WARN', what: 'a heading seen whole at two resting steps in a row (half a screen a step at 1440, motion on) whose first line slid 48px or more across the screen while staying at its height: the same words read as a second heading' },
     { id: 'field-contrast', sev: 'FAIL', what: 'on a ground other than the page’s own, a form field or its submit button whose edge reads under 2:1 on that ground, or its words or label under 4.5:1 on its fill' },
+    { id: 'nav-cut', sev: 'FAIL', what: 'walked a quarter screen a step at 1440, motion on: in the three steps after a held stage lets go or the ground under the nav switches, a heading of main (28px or more) running across the nav’s foot, 8px or more on each side' },
     { id: 'edge-scrap', sev: 'FAIL', what: 'walked an eighth of a screen a step from half a screen down at 1440, motion on: a picture or a window after the hero cut by the screen’s top or foot showing a strip of 24px to 45% of its height (and of the screen), with none of its section’s words on the screen and no words beside it or 120px past its cut edge' },
     { id: 'hero-repeat', sev: 'FAIL', what: 'walked an eighth of a screen a step to a screen and a half at 1440, motion on: the hero’s headline seen whole from half a screen of scroll on while the hero’s picture shows under 15% of the screen (a band of the first screen’s words outliving their picture), or its words seen twice on one screen' },
   ],
@@ -801,6 +861,7 @@ export const screenMod = {
     'label-reach': 'set each label on its part or beside it, within 72px of the object, or draw a leader from the label to the part (a 1px line ending in a dot on the part: assets/craft pairs/callout.html); never a column of names far from the picture (references/compose.md, parts named)',
     'heading-slide': 'keep a heading in one place: a statement that becomes a picture’s heading stays where it stands while the picture opens behind it (the thumbnail scene does so by default; its settle "left" option slides it), never centred, then flush left, then cut under the nav',
     'field-contrast': 'keep the kit\'s field and button on every ground: the field\'s border var(--field-line) and its words in the ground\'s ink (system.css), the button the ground\'s own pair (filled in the ink, its label in the ground); a field filled with the ground\'s own colour keeps a border that reads 2:1',
+    'nav-cut': 'land the hand-over on a whole heading: the section after a held stage or a ground switch starts its heading level with its content\'s top, close under its own top (less padding over it, a picture beside it, never a tall picture over it), so the steps after the release show it whole or not yet; a toned bar takes the page\'s ground past the hero (system.js headerGround, .nav--tone[data-on="page"])',
     'edge-scrap': 'keep a picture’s words beside it while it comes and goes: the kit’s split scene sets its words level with the picture’s top and carries them beside it under the nav to its foot (assets/scene/scene.css); a section that ends on a picture ends on its foot, with the next section’s words close under it; a held stage’s last state leaves with its words (references/motion.md, Words on every screen)',
     'hero-repeat': 'let the hero\'s words leave with its picture: the kit\'s caption-bar strip fades out while the hero\'s middle third leaves (assets/layout/heroes-a.css, caption-leave); a strip or a headline of your own under the picture does the same, or stands on the picture; never a copy of the headline in a header or a sticky bar',
   },
@@ -842,6 +903,9 @@ export const screenMod = {
       // twin-action (clean-9c item 5): one action twice on one screen at rest
       const TW = await ctx.safe('twin-action', () => live.eval('(' + twinWalk.toString() + ')()', 240000));
       if (TW) F.push(...twinFindings(TW));
+      // nav-cut (clean-11b item 8): a heading under the nav right after a held stage lets go or the ground switches
+      const NC = await ctx.safe('nav-cut', () => live.eval('(' + navCutWalk.toString() + ')()', 300000));
+      if (NC) F.push(...navCutFindings(NC));
       // edge-scrap (clean-11b item 9): a strip of a picture at a screen edge with its words gone, over a void
       const ES = await ctx.safe('edge-scrap', () => live.eval('(' + edgeScrapWalk.toString() + ')()', 300000));
       if (ES) F.push(...edgeScrapFindings(ES));
