@@ -145,6 +145,21 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   marks every frame `close: yes` or `close: no`. A snapshot (someone's parked car, garden chairs, a flat grey sky) never
   opens or closes a page. A trade with no such frame deals no hero: the hero is the client's own photograph, type or
   the product's UI, never a row picture blown up. A live search result opens or closes a page only when it is that good.
+- **A soft frame stays small.** A frame marked `soft` (out of focus at full size: the long table m61911937, the rusty
+  chain) is never a picture 60% of the screen's width or more: no hero, no bleed, no band, no held stage grown to the
+  width. `pick` never deals one, `fetch` refuses it with `--hero` or `--big` and prints `SOFT` and `data-soft` on its tag
+  otherwise, and the gate's `photo-soft` FAILs one shown that wide (r26 Osteria f10-11: the soft long table across the
+  full width at #private, "a blurred table photo"). A live search result looked at full size and found soft is left out.
+- **Named projects.** When the brief names two to four projects, rooms or buildings in one list ("small public
+  buildings: a village library in the Waldviertel, a timber kindergarten in Graz, a former brewery turned music school in
+  Linz") and the page names them, each gets a photograph of its own at one size for all (one row, or one held stage
+  whose steps are the projects), its name in the picture's alt and `data-subject`; a stamp beside a bleed is two sizes.
+  Each picture shows the whole of it: the building from outside or the room as a room, never a wall, a window or a
+  material standing in for it. `photos.mjs search` searches a named project or a kind of building whole ("music school
+  building") and leaves out files whose titles name only a part or a material; a project with no photograph of its own
+  is listed for the client to shoot, and the page leaves it out rather than show a wall. The gate's `named-pictures` FAILs
+  a named project with no picture, or their pictures in more than one size (r26 Feld: two of the three never got one,
+  the music school a brick-wall close-up; r25 Feld: a stamp of the brewery beside a full-bleed kindergarten).
 - **No subject more than twice on a page.** `pick` counts the frames already fetched into the page's folder
   (`assets/img/credits.json`, found by `--out` or beside `.taste-skill/history.json`) with the ones it deals, and never
   deals a third of one subject or a frame already on the page: six glasses of wine are one picture shown six times.
@@ -205,7 +220,7 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
 - Line the main frame up with the wrap or take it full bleed as the section ground. Try an overlap within the picture area; no shaped mask or arched corner (retired: r23's arch on one picture read as random), every photograph square or the one soft radius. Keep one light and grade across the set. When photo-set finds mixed looks, grade the whole set with photos.mjs grade and check the result again. Use the PLAN's corner treatment.
 - **One photograph once.** Every photograph file appears once on the page, in any crop, the footer and an opening's crossing photographs included (`photo-repeat` FAILs a second showing). A close calls back to the hero in words (its line answered) or with the object itself; the hero's photograph returns only as another frame of the same subject the client supplied (r23 Osteria: the stand-in nest in the hero, the close and at the page's foot read as filler).
 - **Rooms** show the whole room or building, with a detail only beside a whole view. A menu or price list can stand on type.
-- **Words on a photograph** can sit on a calm part on every page kind. Check text contrast at desktop, tablet and phone crops. When the subject moves under the words, change the crop, use a solid panel or move the words onto the page ground. The place hero’s foot form allows a bottom scrim up to 35% on the lowest 40% of the picture. Keep other crops clear.
+- **Words on a photograph** can sit on a calm part on every page kind. Check text contrast at desktop, tablet and phone crops. When the subject moves under the words, change the crop, use a solid panel or move the words onto the page ground. The place hero’s foot form allows a bottom scrim up to 35% on the lowest 40% of the picture. Keep other crops clear. **Calm, in numbers:** under the hero's headline, and under any heading of 48px or more laid on a photograph, the picture (read with the words hidden, any scrim in place) spans under 25 L* from its 5th to its 95th percentile, or changes by under 1.5 L* on average from one pixel to the next: a wall, a sky, a shade, a dark ceiling. A ground that does both, a bright sky beside dark timber, a van under a poster-size line, is busy, and the gate's `hero-busy` FAILs it (r25 Feld: the hero over its facade, 44 L* and 2.7; the statement over the blue van, 34 and 2.7). A scrim counts where it calms the ground under the words below that, measured through it (a scene's copy of the words hidden too); a scene's shade that leaves it busy does not.
 - Give a full-bleed photograph carrying words a phone crop in `<picture>`. Check that the visitor can still recognise the subject at 390.
 - Keep a cut-out of the client's own product on one ground. A supplier image belongs with the item actually sold.
 

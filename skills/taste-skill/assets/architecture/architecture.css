@@ -491,3 +491,11 @@ main > section.ar-line__next > .wrap.wrap { display: grid; gap: var(--s-5); }
 @media (max-width: 767px) {
   .ar-step :is(h2, h3), .ar-hour__text :is(h2, h3), .ar-chapter__text :is(h1, h2) { max-width: none; }
 }
+
+/* panels hand over one at a time (clean-10b item 3; r26 Tracewell: the trail's windows crossed over in one frame, and
+   its last window stood 12px over the span window, "chart over span panel"): a state that is a product window fades
+   out before the next one comes in, never two half-seen windows in one frame (photographs still cross over); the
+   section after a held stage keeps its own top padding, so a window there starts below the stage's last panel with
+   air (the gate's picture-overlap FAILs two sections' windows under 40px apart) */
+.ar-on [data-ar-track] [data-ar-state]:is([data-ui], .app-frame, .ui, :has(> [data-ui], > .app-frame, > .ui)) { transition-duration: 240ms; transition-delay: 0ms; }
+.ar-on [data-ar-track] [data-ar-state].is-on:is([data-ui], .app-frame, .ui, :has(> [data-ui], > .app-frame, > .ui)) { transition-delay: 240ms; }

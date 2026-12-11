@@ -23,8 +23,9 @@
                              The hero, a scene, a moment that holds its stage and a section its layer fills are
                              left out.
     section-air              neighbouring content closer than 72px (56 on a phone), scaled by density.
-    hero-letter              (WARN) a picture, canvas or filled box in front of the hero's headline hides more
-                             than a third of one letter's ink (lyRules.heroLetters; the sig's cover), at every width.
+    hero-letter              a picture, canvas or filled box in front of the hero's headline hides more than a
+                             third of one letter's ink (lyRules.heroLetters, read on the glyph's own inked points;
+                             the sig's cover), at every width.
     close-chip               (WARN, from 1024 up) a small box of its own ground, border or shadow holding words
                              floats beside the close's headline (the last section of main): the close is words and
                              the one action, or one picture in the grid.
@@ -551,9 +552,12 @@ window.lyRules = (() => {
   }
   // The name stays readable (clean-6c item 2; r23 Nordlicht: a lamp stood over the whole d of its giant name, and over
   // the whole r on a phone): the headline's letter most hidden by a picture, film, canvas or box painted in front of it,
-  // measured on the letter's ink (the face's own ascent and descent) at the resting state, the picture's own pixels
-  // deciding (an <img>'s alpha, a canvas's pixels where it can be read), a filled box by its ground. The nav and the
-  // header are left out. Returns { ch, share, word } or null (no letter covered, or nothing in front of the headline).
+  // measured on the letter's own ink at the resting state (clean-10b item 4: the glyph drawn in the headline's face, its
+  // inked points read on a 16 x 20 grid, so a post across the N's right stem counts as the stem it hides, never as the
+  // empty corner of the letter's box: r26 Nordlicht, the 6-column box sample read 50% of the N and heroes-b.js's 8-column
+  // one 25%), the picture's own pixels deciding (an <img>'s alpha, a canvas's pixels where it can be read, a 3D piece
+  // drawn again and read at once), a filled box by its ground. The nav and the header are left out. Returns
+  // { ch, share, word } or null (no letter covered, or nothing in front of the headline).
   const alphaCache = new Map();
   function alphaAt(el, x, y) {
     try {
@@ -588,8 +592,12 @@ window.lyRules = (() => {
           const w = Math.min(240, el.width), h = Math.max(1, Math.round(el.height * w / el.width));
           const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d', { willReadFrequently: true });
           g.drawImage(el, 0, 0, w, h);
-          const d = g.getImageData(0, 0, w, h).data;
+          let d = g.getImageData(0, 0, w, h).data;
           let any = false; for (let i = 3; i < d.length && !any; i += 4) any = d[i] > 0;
+          // (a WebGL canvas keeps no drawing buffer: the kit's 3D piece draws its frame again and it is read in the same
+          // task, so the letters are measured against what is drawn, never a poster of another framing)
+          const three = !any && el.closest('.three')?.__three;
+          if (three && three.ctx && three.ctx.renderer) { try { three.ctx.renderer.render(three.ctx.scene, three.ctx.camera); g.clearRect(0, 0, w, h); g.drawImage(el, 0, 0, w, h); d = g.getImageData(0, 0, w, h).data; for (let i = 3; i < d.length && !any; i += 4) any = d[i] > 0; } catch { /* the poster stands */ } }
           c = any ? { w, h, d } : null; alphaCache.set(el, c);
         }
         if (!c) { const poster = el.parentElement && el.parentElement.querySelector(':scope > img.three-poster, :scope > img[data-poster]'); return poster ? alphaAt(poster, x, y) : -1; }
@@ -603,6 +611,35 @@ window.lyRules = (() => {
   }
   // an element nobody sees through to: at least half its opacity left, counting every wrapper up to the hero
   const seenThrough = (el, hero) => { let o = 1; for (let e = el; e && e !== hero.parentElement; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity) || 0; return o < .5; };
+  // the canvas's font-stretch keyword nearest a computed font-stretch (a percentage)
+  const STRETCH = [[50, 'ultra-condensed'], [62.5, 'extra-condensed'], [75, 'condensed'], [87.5, 'semi-condensed'], [100, 'normal'], [112.5, 'semi-expanded'], [125, 'expanded'], [150, 'extra-expanded'], [200, 'ultra-expanded']];
+  const stretchKey = (v) => { const n = parseFloat(v); return Number.isFinite(n) ? STRETCH.reduce((a, b) => (Math.abs(b[0] - n) < Math.abs(a[0] - n) ? b : a))[1] : 'normal'; };
+  // a letter's inked points on the screen: the glyph drawn in the headline's own face at its size into a canvas the size
+  // of its box, read on a 16 x 20 grid (a glyph the canvas cannot draw: the box's 8 x 10 grid, as before)
+  function inkPoints(ch, cs, q, base, t, b) {
+    const GX = 16, GY = 20, pts = [], W = Math.max(1, Math.ceil(q.width)), H = Math.max(1, Math.ceil(q.height));
+    try {
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const g = cv.getContext('2d', { willReadFrequently: true });
+      g.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      try { g.fontStretch = stretchKey(cs.fontStretch); } catch { /* an older canvas */ }
+      g.textBaseline = 'alphabetic'; g.fillStyle = '#000';
+      // drawn at the size and width the headline is drawn: its scale from the face's ascent, its width from the letter's
+      // advance on the screen (a fitted, stretched or entering word: r26 Nordlicht's Archivo at 125% width)
+      const m = g.measureText(ch), ky = (base - q.top) / Math.max(1, m.fontBoundingBoxAscent || (base - q.top));
+      const adv = q.width - (parseFloat(cs.letterSpacing) || 0) * ky, kx = m.width > 0 && adv > 0 ? adv / m.width : ky;
+      g.setTransform(kx, 0, 0, ky, 0, 0); g.fillText(ch, 0, m.fontBoundingBoxAscent || (base - q.top) / ky);
+      const d = g.getImageData(0, 0, W, H).data;
+      for (let i = 0; i < GX; i++) for (let j = 0; j < GY; j++) {
+        const x = q.left + (q.right - q.left) * (i + .5) / GX, y = t + (b - t) * (j + .5) / GY;
+        const px = Math.min(W - 1, Math.floor(x - q.left)), py = Math.min(H - 1, Math.max(0, Math.floor(y - q.top)));
+        if (d[(py * W + px) * 4 + 3] >= 128) pts.push([x, y]);
+      }
+    } catch { /* no canvas */ }
+    if (pts.length >= 6) return pts;
+    for (let i = 0; i < 8; i++) for (let j = 0; j < 10; j++) pts.push([q.left + (q.right - q.left) * (i + .5) / 8, t + (b - t) * (j + .5) / 10]);
+    return pts;
+  }
   function heroLetters(hero) {
     const h1 = hero && hero.querySelector('h1');
     if (!h1) return null;
@@ -621,7 +658,7 @@ window.lyRules = (() => {
         const m = ctx.measureText(ch), fa = m.fontBoundingBoxAscent, fd = m.fontBoundingBoxDescent, k = fa + fd > 0 ? q.height / (fa + fd) : 1, base = q.top + fa * k;
         const t = Number.isFinite(m.actualBoundingBoxAscent) ? Math.max(q.top, base - m.actualBoundingBoxAscent * k) : q.top;
         const b = Number.isFinite(m.actualBoundingBoxDescent) ? Math.min(q.bottom, Math.max(t + 2, base + m.actualBoundingBoxDescent * k)) : q.bottom;
-        letters.push({ ch, l: q.left, r: q.right, t, b });
+        letters.push({ ch, l: q.left, r: q.right, t, b, ink: inkPoints(ch, cs, q, base, t, b) });
       }
     }
     if (!letters.length) return null;
@@ -634,8 +671,7 @@ window.lyRules = (() => {
     try {
       for (const L of letters) {
         let hit = 0, n = 0;
-        for (let i = 0; i < 6; i++) for (let j = 0; j < 8; j++) {
-          const x = L.l + (L.r - L.l) * (i + .5) / 6, y = L.t + (L.b - L.t) * (j + .5) / 8;
+        for (const [x, y] of L.ink) {
           if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
           n++;
           for (const el of document.elementsFromPoint(x, y)) {
@@ -940,10 +976,11 @@ window.lyCheck = function lyCheck(opts = {}) {
       // its composition (heroes.json sig; the gate's hero-match compares it at 1440x900 with the dealt hero's)
       sig: window.lyRules.heroSig(hs),
     };
-    // hero-letter (WARN, at every width): a picture in front of the headline hides more than a third of one of its
-    // letters (clean-6c item 2; r23 Nordlicht "Norllicht")
+    // hero-letter (FAIL since clean-10b item 4, at every width): a picture in front of the headline hides more than a
+    // third of one of its letters' ink (clean-6c item 2; r23 Nordlicht "Norllicht"; r26 Nordlicht's post over the N at
+    // 390 and the o at 1440, WARNed two rounds running)
     const cover = hero.sig && hero.sig.cover > 1 / 3 ? window.lyRules.heroLetters(hs) : null;
-    if (cover) out.push({ rule: 'hero-letter', where: name(hs.querySelector('h1')), sev: 'WARN',
+    if (cover) out.push({ rule: 'hero-letter', where: name(hs.querySelector('h1')),
       detail: `The picture in front of the headline covers ${Math.round(cover.share * 100)}% of the "${cover.ch}" in "${cover.word}" at ${vw}px, so move it to a gap between the letters or the word's end, or scale it down: it may cross a letter's edge, never more than a third of any letter.`,
       fix: 'giant-word-behind places its object itself (heroes-b.js, data-hb-place: keep that script and the object\'s own picture readable); another hero keeps its picture off the letters (references/layout-v4.md, The name stays readable)' });
   }
