@@ -230,7 +230,9 @@ try {
   if (want(2)) {
     const deal = (brief, page, has = '') => md.dealMove({ brief, page, client: clientOf(brief), has });
     const feld = deal(FELD.inputs.brief, 'service', FELD.inputs.has);
-    assert.ok(feld.id === 'before-after' && /two photographs of one subject/.test(feld.sketch || '') && /two photographs of one subject/.test(feld.line), 'r26 Feld without a drawing: before-after on two photographs of one subject, never a traced sketch: ' + feld.id + ' | ' + feld.line + ' | ' + feld.sketch);
+    // (clean-11a item 3: with no pair of one subject in hand the before-after takes its type form; with --has pair the wipe)
+    assert.ok(feld.id === 'before-after' && /two photographs of one subject/.test(feld.sketch || '') && /its type form/.test(feld.sketch || '') && feld.form === 'type' && /two lines of type/.test(feld.line), 'r26 Feld without a drawing or a pair: before-after in its type form, never a traced sketch: ' + feld.id + ' | ' + feld.line + ' | ' + feld.sketch);
+    assert.ok(/two photographs of one subject/.test(deal(FELD.inputs.brief, 'service', FELD.inputs.has + ',pair').line), 'Feld with a pair: the wipe on two photographs of one subject');
     assert.equal(deal(FELD.inputs.brief, 'service', 'photo,pictures:5,drawing').id, 'sketch-to-building', 'Feld with its drawing in hand (--has drawing): sketch-to-building');
     assert.equal(deal(FELD.inputs.brief + ' Our first sketches of each building are attached.', 'service').id, 'sketch-to-building', 'Feld whose brief hands over its sketches: sketch-to-building');
     assert.ok(/the client's own drawing/.test(deal(FELD.inputs.brief, 'service', 'drawing').line), 'the sketch-to-building line names the client\'s own drawing');
@@ -241,7 +243,7 @@ try {
     assert.equal(n, 0, 'no brief of the fixtures deals sketch-to-building without a drawing');
     // the plan: Feld's move line and the long form's note
     const short = plan('feld', FELD.inputs, FELD.seed), long = plan('feld-long', FELD.inputs, FELD.seed, { verbose: true });
-    assert.ok(short.p.move.id === 'before-after' && /two photographs of one subject/.test(lineOf(short.out, 'move')), 'r26 Feld\'s plan: before-after on two photographs: ' + lineOf(short.out, 'move'));
+    assert.ok(short.p.move.id === 'before-after' && /two lines of type/.test(lineOf(short.out, 'move')), 'r26 Feld\'s plan: before-after in its type form (no pair in hand, clean-11a item 3): ' + lineOf(short.out, 'move'));
     assert.match(long.out, /no drawing in hand, so no sketch-to-building \(a sketch is never traced from a photograph\)/, 'the long plan says why');
     // the kit and the docs: the bar a made picture meets
     const flat = (t) => t.replace(/\s+/g, ' ');

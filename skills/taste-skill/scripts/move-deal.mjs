@@ -331,7 +331,7 @@ export function dealMove({ brief = '', page = '', client = '', recent = [], fact
   const form = paired === null ? formOf(page, has) : paired ? 'pair' : 'type', words = form === 'type' && entry.typeForm ? entry.typeForm : {};
   const move = { id: entry.id, fact: entry.fact, why, score: pick ? pick.score : 0, quotes, line: words.line || entry.line, readout: words.readout || entry.readout, form };
   if (paired === false) move.pair = 'no pair in hand (two frames of one building, one source, one landmark name, one viewpoint), so no wipe: the two states as two lines beside one photograph of it now. photos.mjs pair "<the building and its town>" looks for two library frames of it; with two frames the client hands over, or a pair it finds, plan again with --has pair';
-  if (noSketch) move.sketch = 'no drawing in hand, so no sketch-to-building (a sketch is never traced from a photograph): ' + (entry.id === 'before-after' ? 'before-after on two photographs of one subject' : 'the brief\'s next fact');
+  if (noSketch) move.sketch = 'no drawing in hand, so no sketch-to-building (a sketch is never traced from a photograph): ' + (entry.id === 'before-after' ? (paired ? 'before-after on two photographs of one subject' : 'before-after in its type form, as no pair of one subject is in hand (two photographs of one subject make the wipe)') : 'the brief\'s next fact');
   const conv = ['before-after', 'sketch-to-building'].includes(entry.id) ? conversionOf(used, t, client) : null;
   let ax = null, beats = [];
   if (entry.id === 'clock') {
