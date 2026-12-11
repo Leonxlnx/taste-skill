@@ -71,7 +71,7 @@ try {
   test(!found.some((x) => /tall-1200/.test(x.msg)), `photo-upscale: the 1200 in the tall box is clear, as perf reads it (${found.map((x) => x.msg).join('; ')})`);
   test(found.some((x) => /soft-600/.test(x.msg) && x.sev === 'FAIL'), `photo-upscale: the 600 in the tall box FAILs, as perf warns it (${found.map((x) => x.msg).join('; ')})`);
 } finally {
-  fs.rmSync(tmp, { recursive: true, force: true });
+  try { fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 400 }); } catch { /* Chrome still holds a profile file: cleanup is best effort */ }
 }
 if (bad.length) { console.log(`\n${bad.length} failed`); process.exit(1); }
 console.log('\nphoto-upscale and perf agree on cover-cropped pictures');

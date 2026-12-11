@@ -113,7 +113,7 @@ const dir = fs.mkdtempSync(path.join(tmpBase, 'kit-waivers-'));
     ok('scene-flat: the day-journey stage\'s picture is credited to the four hour sections in its track; a small stage picture still WARNs');
   } catch (e) { failed = e; }
   finally { try { await chrome.close(); } catch {} server.close(); }
-  if (failed) { fs.rmSync(dir, { recursive: true, force: true }); console.error('not ok - ' + (failed.stack || failed.message)); process.exit(1); }
+  if (failed) { try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 400 }); } catch { /* best effort */ } console.error('not ok - ' + (failed.stack || failed.message)); process.exit(1); }
 }
-fs.rmSync(dir, { recursive: true, force: true });
+try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 400 }); } catch { /* Chrome still holds a profile file (DIPS): cleanup is best effort */ }
 console.log('kit-waivers: all passed');

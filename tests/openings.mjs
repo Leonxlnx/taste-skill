@@ -151,4 +151,4 @@ try {
     }
     ok(id + ': held and moved at 1440, scrolls on after; the plain stack at 390px, with reduced motion and in a still');
   }
-} finally { await b.close(); fs.rmSync(tmp, { recursive: true, force: true }); }
+} finally { await b.close(); try { fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 400 }); } catch { /* Chrome still holds a profile file: cleanup is best effort */ } }
