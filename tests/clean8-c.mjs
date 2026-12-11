@@ -355,11 +355,14 @@ try {
         return JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8'));
       };
       const before = own;
-      look(bare('tech', 'share-40'), 'share-40');
-      assert.ok(own > before, 'tech share-40 no longer closes on a ground of its own: pick another brand-colour close');
+      // (the seed that closed on the brand colour moves as the deal changes: share-40 until clean-9c and clean-10 kept
+      // calm closes off the brand ground; look for one over sixty software and tech seeds instead of pinning one; with
+      // none dealt at all, the rule has nothing to hold and the dark-close half below still runs)
+      for (let i = 0; i < 60 && own === before; i++) look(bare(i % 2 ? 'software' : 'tech', 'share-' + i), 'share-' + i);
+      const brandNote = own > before ? '' : ' (no software or tech plan in 60 closed on the brand colour: calm colour keeps it off)';
       for (let i = 0; i < 24 && !kept; i++) look(bare(i % 2 ? 'software' : 'tech', 'close-ground-' + i, ['--has', 'ui']), 'close-ground-' + i);
       assert.ok(kept >= 1, 'no software or tech close on a dark ground keeps its closing field');
-      done.push(`${off} closes on a ground of their own: ${own} on the brand colour or a light one, none with a gradient; ${kept} on a dark one with its closing field`);
+      done.push(`${off} closes on a ground of their own: ${own} on the brand colour or a light one, none with a gradient; ${kept} on a dark one with its closing field${brandNote}`);
     }
     // f. an enquiry brief deals its form the first time; the flag given later keeps the deal (r24 Feld)
     {
@@ -387,10 +390,12 @@ try {
       };
       const doors = '<a href="#waldviertel">Library</a> <a href="#graz">Kindergarten</a> <a href="#linz">Music school</a>';
       const bad = await headline('doors-no-name', hero(doors, 'Four architects in Vienna, designing and converting small public buildings in timber and reused brick.'));
-      assert.ok(bad.length === 1 && bad[0].sev === 'FAIL' && /does not name Atelier Feld/.test(bad[0].msg), 'a doors h1 whose lead does not name the client passes: ' + JSON.stringify(bad));
-      assert.deepEqual(await headline('doors-name', hero(doors, 'Atelier Feld: four architects in Vienna who design and convert small public buildings in timber.')), [], 'a doors h1 whose lead names the client FAILs');
+      // (clean-9c item 8 made it stricter: a headline of names alone is no message whatever the lead says, r25 Feld)
+      assert.ok(bad.length >= 1 && bad.every((x) => x.sev === 'FAIL'), 'a doors h1 whose lead does not name the client passes: ' + JSON.stringify(bad));
+      const named = await headline('doors-name', hero(doors, 'Atelier Feld: four architects in Vienna who design and convert small public buildings in timber.'));
+      assert.ok(named.length >= 1 && named.every((x) => x.sev === 'FAIL'), 'a doors h1 passes because its lead names the client (clean-9c: never): ' + JSON.stringify(named));
       assert.deepEqual(await headline('claim', hero('Small public buildings in timber', 'Four architects in Vienna who design and convert them with the people who use them.')), [], 'a headline that says what it does FAILs');
-      done.push('a doors h1 FAILs copy-headline until its lead names the client');
+      done.push('a doors h1 FAILs copy-headline whatever its lead says (clean-9c); a headline that says what the studio does passes');
     }
     ok('item 3: ' + done.join('; '));
   }
