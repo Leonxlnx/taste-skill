@@ -275,7 +275,7 @@ try {
       const r = plan('sig-feld-' + s, R25[1].inputs, 'sig-feld-' + s, { rows: FELD, verbose: true, notes: notes('#buildings | range | the library and the kindergarten opened', '#music-school | the Linz brewery opened: its brick gable grows into the music school it became | a held frame in the grid') });
       assert.equal(r.p.moment.row, '#music-school', 'Feld ' + s + ': the signature on the brewery keeps the held slot: ' + JSON.stringify(r.p.moment));
       assert.ok(r.p.moment.kind === 'own' && !r.p.scene && r.p.opening?.row !== '#music-school', 'Feld ' + s + ': its own stage of the move, no scene, no opening on its row');
-      assert.match(lineOf(r.out, 'signature'), /It names the move's fact: it is the page's one held stage, the sketch-to-building move \(the move line\) on #music-school\./, 'Feld ' + s + ': the signature line says so');
+      assert.match(lineOf(r.out, 'signature'), /It names the move's fact: it is the page's one held stage, the (?:sketch-to-building|before-after) move \(the move line\) on #music-school\./, 'Feld ' + s + ': the signature line says so');
       assert.ok(!/stands off the turn/.test(lineOf(r.out, 'signature')), 'Feld ' + s + ': no "keep this one small"');
     }
     // a scene dealt by the turn's kind on another row gives its place; a signature that names something else leaves it

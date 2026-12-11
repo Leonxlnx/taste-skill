@@ -258,6 +258,18 @@ picture or ground of the view, so the stage changes, never only its words. A lev
 product's own light (the lamp's beam and pool in its own white, never a coloured glow), its room only
 softly; a route's map is the line, its stops and a scale, never a page of map.
 
+**Made pictures meet a bar** (clean-10a; r26 Feld: the "first sketch" was crude rectangles traced from the stand-in
+photograph; r26 Nordlicht: the lamp modelled in code "looks like a bent pipe", where r25's modelled lamp scored 7.5).
+The sketch-to-building move needs a real drawing: the client's, or a library drawing of the right kind (a measured
+elevation or the architect's own sketch of that building, found and credited, as the demo's survey drawing of the
+Sweetwater County Jail); the plan takes it with `--has drawing`. A sketch is never traced from a photograph, never
+drawn in code over a stand-in: with no drawing in hand the deal takes before-after on two photographs of one
+subject (then and now, one framing) or the brief's next fact, and the move line says so. A product modelled in code
+(`product-turn`, `exploded-assembly`, a cut-out on the level stage) meets a stated bar before it ships: it reads as
+the brief's object at 1440 and 390 (its form, its material, its light), checked in the close look against the kit's
+craft pairs (`references/craft.md`); one that does not is replaced by a photographed stand-in of the category, never
+shipped as it is.
+
 **Two forms: the brand's own look, not a dashboard** (clean-10a; r26 Kalkhof: the race as two progress bars and
 a week of seven "Open" tiles on a farm guesthouse, "dashboard UI on a farm site", "filler"). The race, the
 converter, the years and the route each have a type form and a ui form, chosen by `data-mv-form` on the section

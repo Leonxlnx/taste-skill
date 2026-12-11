@@ -354,7 +354,7 @@
     "renovation",
     "old"
    ],
-   "line": "one frame in the grid (never full bleed); the scroll wipes the old state to the new in place",
+   "line": "one frame in the grid (never full bleed): two photographs of one subject in one framing, then and now; the scroll wipes the old state to the new in place",
    "brief": "a conversion: \"former brewery turned music school\"",
    "axis": "the old state to the new",
    "readout": "the state's name (\"Then: a brewhouse\", \"Now: a music school\"), on screen at every step",
@@ -384,7 +384,7 @@
    "needs": [
     "sketch"
    ],
-   "line": "one frame in the grid: the drawing scans into the photograph of the same framing as you scroll",
+   "line": "one frame in the grid: the client's own drawing (or a real library drawing of the right kind, never one traced from a photograph) scans into the photograph of the same framing as you scroll",
    "brief": "\"from the first sketch\", with the building it became",
    "axis": "the first sketch to the building",
    "readout": "the stage's name (\"Sketch\", \"Built\", \"In use\"), on screen at every step",
