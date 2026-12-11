@@ -5471,7 +5471,7 @@ function lib(itemContext) {
   // or h2 in a display face drawn for them (start.mjs prints --display-case) at 24px and up on a lively or loud page;
   // a heading at 700 or more only in an expressive face at its own weight there; an expressive h1 160px at most, and
   // two [data-lettering] words a page at most (references/expressive.md)
-  let letteringTold = false, verticalTold = false, edgeTold = false;
+  let letteringTold = false, verticalTold = false, edgeTold = false, figureTold = false, sliderTold = false;
   function checkTypeTemper(view, first, out) {
     const root = CS(document.documentElement), exp = EXPRESSIVE();
     const cls = root.getPropertyValue('--display-class').trim(), capsFace = root.getPropertyValue('--display-case').trim() === 'uppercase';
@@ -5515,6 +5515,40 @@ function lib(itemContext) {
     if (!edgeTold && TEMPER() !== 'loud') {
       const E = [...document.querySelectorAll('[data-op-next] > .op-edge[data-edge]')].find((e) => !/^(straight)?$/.test(e.getAttribute('data-edge') || ''));
       if (E) { edgeTold = true; add(out, 'temper', 'FAIL', E, `the sheet rises with data-edge="${E.getAttribute('data-edge')}": a quiet or lively page keeps the sheet's top edge straight (data-edge="straight"); a notch, a line or a fog is a loud page's (references/motion.md, sheet-rises)`, [E.parentElement.getBoundingClientRect()]); }
+    }
+    // a large figure carries its unit (clean-11a item 5; r27 Nordlicht's "50,000" in display type, its "hours the LED is
+    // rated for" a small caption apart: "50,000 has no visible unit"): a figure of four digits or more (a year alone aside)
+    // at the statement size or larger holds its unit in its own element ("50,000 hours", the unit beside it or on its
+    // own line inside it); a currency sign is a unit
+    if (!figureTold) {
+      const thr = Math.max(32, Math.min(48, innerWidth * 0.033));
+      const BARE = /^[+\u2212-]?\d{1,3}(?:[,.\u202f\u00a0 \u2009']\d{3})+(?:[.,]\d+)?$|^[+\u2212-]?\d{5,}(?:[.,]\d+)?$|^[+\u2212-]?\d{4}[.,]\d+$/;
+      const YEAR = /^(?:1[0-9]|20)\d\d$/;
+      const B = [...document.querySelectorAll('main *, body > section *')].find((e) => {
+        if (e.closest('nav, header, footer, [aria-hidden="true"], svg, [data-ui], .app-frame, .hero__window, script, style')) return false;
+        if (![...e.childNodes].some((n) => n.nodeType === 3 && /\d/.test(n.textContent))) return false;
+        const full = String(e.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!BARE.test(full) && !(/^\d{4}$/.test(full) && !YEAR.test(full))) return false;
+        const q = e.getBoundingClientRect(); if (q.width < 2 || q.height < 2) return false;
+        const c = getComputedStyle(e); if (c.visibility === 'hidden' || +c.opacity < 0.05) return false;
+        return parseFloat(c.fontSize) >= thr;
+      });
+      if (B) { figureTold = true; add(out, 'figure-unit', 'FAIL', B, `"${String(B.textContent || '').trim().slice(0, 20)}" stands at ${Math.round(parseFloat(getComputedStyle(B).fontSize))}px with no unit in its element: write the unit with it ("50,000 hours"), beside the figure or on its own line inside the same element`, [B.getBoundingClientRect()]); }
+    }
+    // no toys (clean-11a item 6; r27 Osteria's guest slider for the private room, "a toy", "cut the seat slider"): a count
+    // the visitor picks (guests, seats, people, a party, tickets, nights) is a select or a number field in the form, never a
+    // slider outside it; a software page's own instrument (its pricing by seats, a product window) is not held here
+    if (!sliderTold) {
+      const kind = String((document.querySelector('meta[name="page-type"]') || {}).content || document.documentElement.getAttribute('data-type') || '').toLowerCase();
+      const COUNT = /\b(?:guests?|seats?|people|persons?|party|covers|adults?|children|kids|tickets?|nights?|rooms?|how many|group size|head ?count)\b/i;
+      const S2 = kind === 'software' ? null : [...document.querySelectorAll('input[type="range"]')].find((e) => {
+        if (e.closest('form, [data-ui], .app-frame, .hero__window, [aria-hidden="true"]')) return false;
+        const q = e.getBoundingClientRect(); if (q.width < 2 || q.height < 2) return false;
+        const lab = [...(e.labels || [])].map((l) => l.textContent).join(' ');
+        const box = e.closest('section, div');
+        return COUNT.test([lab, e.name, e.id, e.getAttribute('aria-label'), e.getAttribute('data-choice'), box ? box.textContent.slice(0, 400) : ''].join(' '));
+      });
+      if (S2) { sliderTold = true; add(out, 'count-slider', 'FAIL', S2, `a count picked on a slider outside the form (${(e => e.name || e.id || 'range')(S2)}): a count the visitor picks is a select or a number field in the booking or enquiry form, never a slider beside the story (references/interactions.md)`, [S2.getBoundingClientRect()]); }
     }
   }
 
@@ -10034,6 +10068,8 @@ const FIX = {
   flush: 'give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)',
   'credit-wall': 'one short credit line in the footer (or the credits on an imprint page): never a block of names',
   'unit-break': 'keep a number with its unit: a no-break space (&nbsp;) between them',
+  'count-slider': 'take the slider out: the count goes into the form as a select (2 to 14) or a number field with its label, and the section says the figure in words ("The private room seats up to 14")',
+  'figure-unit': 'write the unit in the figure\'s own element, beside it or on its own line under it at a size read with it ("50,000 hours"): a large number alone says nothing (references/copy.md, figures)',
   'effects-fit': 'take the WebGL effects off this page: a place, shop, service or plain product page takes none (effects.mjs pick deals none there, the quiet treatments are WebGL too); its motion is the entrance, the reveals, the dealt moments and a scene dealt by fit; shader grounds are for tech, software, AI and gaming pages; the plan\'s big piece marked data-big (a product turned in code, a drawn scene), and its second piece marked data-also="<id>" as plan.json big.also names it, are the page\'s pictures on any kind, never an effect',
   'tab-wrap': 'fit the tabs on one line at this width (shorter labels, a scrolling row), or let them stack evenly',
   'fade-cut': 'fit the mock\'s rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased',
