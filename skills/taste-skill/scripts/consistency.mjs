@@ -5471,7 +5471,7 @@ function lib(itemContext) {
   // or h2 in a display face drawn for them (start.mjs prints --display-case) at 24px and up on a lively or loud page;
   // a heading at 700 or more only in an expressive face at its own weight there; an expressive h1 160px at most, and
   // two [data-lettering] words a page at most (references/expressive.md)
-  let letteringTold = false;
+  let letteringTold = false, verticalTold = false;
   function checkTypeTemper(view, first, out) {
     const root = CS(document.documentElement), exp = EXPRESSIVE();
     const cls = root.getPropertyValue('--display-class').trim(), capsFace = root.getPropertyValue('--display-case').trim() === 'uppercase';
@@ -5503,6 +5503,12 @@ function lib(itemContext) {
       const L = [...document.querySelectorAll('[data-lettering]')].filter((e) => { const q = e.getBoundingClientRect(); return q.width > 2 && q.height > 2; });
       if (L.length && !exp) { letteringTold = true; add(out, 'display-type', 'WARN', L[0], `lettering ([data-lettering]) on a quiet page: the name set as lettering is a lively or loud page's move`, [L[0].getBoundingClientRect()]); }
       else if (L.length > 2) { letteringTold = true; add(out, 'display-type', 'FAIL', L[2], `${L.length} off-scale lettering words ([data-lettering]): two a page at most, the hero and the close`, L.map((e) => e.getBoundingClientRect())); }
+    }
+    // a name or heading set vertically (clean-11a item 1; r27 Kalkhof's side-spine, the name turned a quarter on an
+    // accent band, "gimmicky", "no rotated wordmark"): a quiet or lively page names the client horizontally
+    if (!verticalTold && TEMPER() !== 'loud') {
+      const V = [...document.querySelectorAll('h1, h2, h3, [data-lettering], .hero__name, [data-wordmark]')].find((e) => { const q = e.getBoundingClientRect(); return q.width > 2 && q.height > 2 && /^(vertical|sideways)/.test(getComputedStyle(e).writingMode) && (e.textContent || '').trim().length > 1; });
+      if (V) { verticalTold = true; add(out, 'tilt', 'FAIL', V, `"${(V.textContent || '').trim().slice(0, 30)}" is set vertically (writing-mode ${getComputedStyle(V).writingMode}): a quiet or lively page names the client horizontally, in the page's face; a name turned on a band is a loud page's hero (side-spine, references/layout-v4.md)`, [V.getBoundingClientRect()]); }
     }
   }
 

@@ -383,6 +383,7 @@
   {
    "id": "badge-on-field",
    "name": "A drawn badge on a flat field",
+   "loud": "a loud page only (clean-11a item 1): the name set on a drawn ribbon or band in an emblem; a quiet or lively page names the client horizontally, in the page's face",
    "from": "Restaurant, bar, maker and studio sites whose first screen is one drawn emblem alone in the middle of a flat colour, with the place or one line under it and little else",
    "demo": "hero-badge-on-field.html",
    "job": "Let the business's own mark carry the first screen: one emblem drawn for it (a ring, a small scene of the place, the name on a ribbon), centred on the brand colour edge to edge, then one line that says what and where, the hours and one small button. It reads as a sign over a door, not as a page of offers.",

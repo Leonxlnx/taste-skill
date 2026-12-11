@@ -189,9 +189,16 @@ const PICTURES = { 'picture-wall': 12, 'centred-scatter': 10, 'index-first': 6, 
 // (a need met by other material, a game's drawn setting or a UI, takes no photographs)
 const enoughPictures = h => !(PICTURES[h.id] > 1) || inHand >= PICTURES[h.id]
   || h.needs.every(n => n.split('|').some(k => k !== 'photo' && has.has(k) && PICTURE.includes(k)));
+// A quiet or lively page names the client horizontally, in the page's face, and sets no offer in a card on the
+// photograph (clean-11a item 1; r27 Kalkhof's side-spine: the name turned a quarter on an accent band beside the
+// photograph and a dark offer card floating on it, "gimmicky" to both critics): a hero whose entry is marked loud (the
+// spine, the badge's ribbon, the rolling name, the photo hero's solid box) is dealt on a loud page only. A lively or
+// loud game's world variant of the photo hero (its world drawn edge to edge, no photograph) keeps its place.
+const temperGiven = typeof opt('temper') === 'string' ? opt('temper') : null;
+const loudOnly = h => !!temperGiven && temperGiven !== 'loud' && !!h.loud && !(h.id === 'photo' && worldView);
 function fitting() {
   // (a template its entry marks held, with the reason, stays out of the deal until it passes the gate on a page)
-  const all = heroes.filter(h => !h.held && (h.types[weightKey] || 0) > 0 && needsMet(h) && (h.id !== 'triptych' || separateSubjects)
+  const all = heroes.filter(h => !h.held && !loudOnly(h) && (h.types[weightKey] || 0) > 0 && needsMet(h) && (h.id !== 'triptych' || separateSubjects)
     && (!productShown || showsPicture(h)) && enoughPictures(h) && nameFits(h) && (!ideaHeroes || ideaHeroes.ids.includes(h.id)));
   const led = gaming && (has.has('art') || drawnWorld) ? all.filter(artLed) : [];
   const pool = led.length ? led : all;

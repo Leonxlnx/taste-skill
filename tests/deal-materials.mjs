@@ -145,10 +145,12 @@ assert.deepEqual(JSON.parse(cli('scripts/effects.mjs', 'pick', '--page', 'produc
   const PICTURE = ['photo', 'ui', 'film', 'object', 'art', 'setting'];
   const MANY = { 'picture-wall': 12, 'centred-scatter': 10, 'index-first': 6, 'centred-tile-arc': 5, 'horizontal-reel': 5,
     'slider-stage': 4, 'list-hero': 4, 'news-front': 4, 'headline-photo-strip': 3, 'banner-stack': 3, triptych: 3, diptych: 2, 'split-halves': 2 };
-  const fitIds = (key, has, carry = [], { kind } = {}) => {
+  const fitIds = (key, has, carry = [], { kind, calm = false, world = false } = {}) => {
     const h = new Set([...has, 'ground']);
     const inHand = h.has('photo') ? 4 : 0;
-    return all.filter(x => !x.held && (x.types[key] || 0) > 0 && x.needs.every(n => n.split('|').some(k => h.has(k))) && !(x.avoid || []).some(k => h.has(k))
+    // (clean-11a item 1: a hero marked loud, its name turned or drawn as a band or its offer in a card on the photograph, is
+    // dealt on a loud page only; a lively game's world variant of the photo hero keeps its place)
+    return all.filter(x => !x.held && !(calm && x.loud && !(world && x.id === 'photo')) && (x.types[key] || 0) > 0 && x.needs.every(n => n.split('|').some(k => h.has(k))) && !(x.avoid || []).some(k => h.has(k))
       && (x.carry || []).every(c => carry.includes(c)) && x.id !== 'triptych'
       && (kind !== 'product' || x.needs.some(n => n.split('|').some(k => PICTURE.includes(k))))
       && (!(MANY[x.id] > 1) || inHand >= MANY[x.id] || x.needs.every(n => n.split('|').some(k => k !== 'photo' && h.has(k) && PICTURE.includes(k))))).map(x => x.id);
@@ -177,20 +179,20 @@ assert.deepEqual(JSON.parse(cli('scripts/effects.mjs', 'pick', '--page', 'produc
     assert.ok(six.includes('centred-tile-arc') && !six.includes('centred-scatter') && six.includes('photo'), 'six pictures: ' + six.join(', '));
   }
   for (const temper of ['quiet', 'lively']) {
-    evenOver('software with its UI (' + temper + ')', stats('--type', 'software', '--kind', 'software', '--has', 'ui', '--temper', temper), fitIds('software', ['ui']));
-    evenOver('a service with photographs and a film (' + temper + ')', stats('--type', 'service', '--kind', 'service', '--has', 'photo,film', '--temper', temper), fitIds('service', ['photo', 'film']));
+    evenOver('software with its UI (' + temper + ')', stats('--type', 'software', '--kind', 'software', '--has', 'ui', '--temper', temper), fitIds('software', ['ui'], [], { calm: true }));
+    evenOver('a service with photographs and a film (' + temper + ')', stats('--type', 'service', '--kind', 'service', '--has', 'photo,film', '--temper', temper), fitIds('service', ['photo', 'film'], [], { calm: true }));
     // (a lively game draws its world: the drawing meets a need for art and the game opens on it, a template whose picture
     // the art fills; its photo hero is the world drawn edge to edge and keeps a full share: fix-27)
     const artLed = id => all.find(x => x.id === id).needs.some(n => n.split('|').some(k => k === 'art' || k === 'setting'));
     const gameOut = stats('--type', 'software', '--kind', 'gaming', '--has', 'setting', '--illustrate', '--temper', temper);
-    if (temper === 'quiet') evenOver('a quiet game with its setting', gameOut, fitIds('gaming', ['setting']));
+    if (temper === 'quiet') evenOver('a quiet game with its setting', gameOut, fitIds('gaming', ['setting'], [], { calm: true }));
     else {
-      const ids = fitIds('gaming', ['setting', 'art']).filter(artLed).filter(id => id !== 'product');   // (the product hero needs the product itself)
+      const ids = fitIds('gaming', ['setting', 'art'], [], { calm: true, world: true }).filter(artLed).filter(id => id !== 'product');   // (the product hero needs the product itself)
       assert.deepEqual(fitting(gameOut), [...ids].sort(), 'a lively game with its setting: the fitting heroes are the art-led ones');
       even('a lively game with its setting', shares(gameOut, 'heroes'), ids, oftenIds.filter(id => id !== 'photo'));
     }
     // a place deals the place hero among every template that takes a place; its five forms are even when it is dealt
-    evenOver('a place with photographs and a priced list (' + temper + ')', stats('--type', 'place', '--kind', 'place', '--has', 'photo', '--carry', 'list,photos', '--temper', temper), fitIds('place', ['photo'], ['list', 'photos']));
+    evenOver('a place with photographs and a priced list (' + temper + ')', stats('--type', 'place', '--kind', 'place', '--has', 'photo', '--carry', 'list,photos', '--temper', temper), fitIds('place', ['photo'], ['list', 'photos'], { calm: true }));
     even('the place forms (' + temper + ')', shares(stats('--type', 'place', '--kind', 'place', '--has', 'photo', '--hero', 'place', '--temper', temper), 'place forms'), ['band', 'bleed', 'split', 'name', 'foot'], ['bleed']);
   }
   // a hero that carries a list is dealt only when the copy notes hold one

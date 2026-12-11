@@ -89,6 +89,15 @@ and credit line (which names photographers, against `copy.md` Credits) never com
 `hero-place.html`'s latte close-up is a demo, never the place hero. `word` and `statement` are
 dealt only without a strong photograph.
 
+On a quiet or lively page the hero names the client horizontally, in the page's face, and no
+offer sits in a card on the photograph (clean-11a item 1; r27 Kalkhof's `side-spine`, the name
+turned a quarter on an accent band beside the photograph and a dark offer card floating on it,
+"gimmicky" to both critics). The heroes marked `loud` in their entry are dealt on a loud page
+only: `side-spine` (the name turned on a band, the offer box), `badge-on-field` (the name on a
+drawn ribbon), `marquee-name` (the name as a rolling band; held besides) and `photo` (its words in
+a solid box on the photograph; a game's world variant keeps it). `--hero` still prints any of
+them, and the gate's `tilt` FAILs a name set vertically (`writing-mode`) on a quiet page.
+
 | id | composition at 1440 | at 390 | its motion |
 |---|---|---|---|
 | `split` | text span-7; the picture span-5 start-8, top-aligned with the h1, ending on the right line; one opaque float card on its lower left | text, then the picture (at least 240 tall) | the status dot stays still |

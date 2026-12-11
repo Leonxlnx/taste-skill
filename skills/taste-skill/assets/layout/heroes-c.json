@@ -685,6 +685,7 @@
   {
    "id": "marquee-name",
    "name": "Name as a rolling band",
+   "loud": "a loud page only (clean-11a item 1): the name drawn as a band across the subject; a quiet or lively page names the client horizontally, in the page's face (and the template is held out of every deal besides)",
    "from": "bars, studios, makers and one-person practices whose subject stands alone on a flat field while the name crosses the lower third of the screen as one endless line of 200px type",
    "demo": "hero-marquee-name.html",
    "job": "One subject stands in the middle of a flat field: a cut-out, or a photograph whose own ground is the page's colour (data-melt fades its edges into the field), six columns of the container grid wide, from under the header to the fold. The name crosses the lower third in front of it as one endless line of very large type, a dash between repeats. Two small texts stand at mid height: what and where at the left, one fact and one button at the right. The h1 is the first name in the band and the repeats are aria-hidden; --hc-n is the name's character count, so the whole name stands between the lines at rest.",
@@ -853,6 +854,7 @@
   {
    "id": "side-spine",
    "name": "Vertical spine on one edge",
+   "loud": "a loud page only (clean-11a item 1; r27 Kalkhof, \"gimmicky\" to both critics, \"no rotated wordmark\"): the name turned a quarter on a coloured band and the offer in a solid box floating on the photograph; a quiet or lively page names the client horizontally, in the page's face, and keeps the words off a card on the photograph",
    "from": "races, festivals, games and studios whose short name stands turned a quarter in a coloured column on one edge while one picture fills the screen, with a small offer box in the opposite lower corner",
    "demo": "hero-side-spine.html",
    "face": "character",

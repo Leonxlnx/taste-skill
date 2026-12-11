@@ -4,6 +4,7 @@
  "twoLineCharsAbout": "A headline of up to this many characters stands on at most two lines at 1440 (layout-v4.md, Quiet sizes): check.mjs holds every hero to it, and each hero set at the quiet h1 size (--ly-h1: split, product, film, centred) takes it as its maxChars. A hero set larger (photo, editorial, word, triptych) caps lower; place, collage and statement allow more on three lines.",
  "fields": {
   "types": "The page types the hero suits: a weight above 0 says it suits that type (a game reads the gaming weights), 0 or none that it does not. deal.mjs deals every hero that suits the type and whose needs --has meets at one weight, away from the last 6 deals: a weight is never a preference. A place with a photograph takes the place hero in one of its five forms, without one the statement hero.",
+  "loud": "A hero dealt on a loud page only, with the reason (clean-11a item 1): its name turned or drawn as a band, or its offer in a card on the photograph. deal.mjs leaves it out of a quiet or lively page's deal (start.mjs passes the plan's --temper); --hero still prints it.",
   "needs": "Material the hero uses. A vertical bar means either. photo is a photograph of the subject, art its artwork, ui its screen, film actual footage, object a cut-out or render, setting a game world to illustrate, and ground a flat field.",
   "h1": "The CSS token, quiet desktop and phone sizes, leading, line limits and the longest headline tested at the quiet size (maxChars). maxCharsAt: the longest headline on two lines at a larger scale where it is not maxChars divided by the size step (1.5 large, 2.2 display).",
   "grid": "where each block stands on the 12 columns at 1440 (from 1024 up); below 1024 everything stacks in the order given",
@@ -241,6 +242,7 @@
   {
    "id": "photo",
    "name": "Full-bleed photograph, the words on its calm side",
+   "loud": "a loud page only (clean-11a item 1; r27 Kalkhof's dark offer card on the photograph, \"floating\", \"gimmicky\"): its words stand in a solid box on the photograph (layout.css 2); a quiet or lively page sets its words straight on a photograph's calm side (bleed-left-stack, bleed-foot-left, the place hero's bleed form) or beside it. A lively or loud game's world variant (the world drawn edge to edge, no photograph) keeps it",
    "often": "one of the four forms on nearly every page (a full-bleed photograph with the words on a card or its calm side): dealt at a fifth of a share, and kept out while another often hero is recent",
    "from": "Aman, Ace Hotel, Le Labo, Cowboy, x.ai's film section",
    "demo": "hero-photo.html",
