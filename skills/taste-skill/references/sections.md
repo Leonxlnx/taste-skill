@@ -168,7 +168,7 @@ In `street-large`, use the supplied street as the visit heading. With only a dis
   street wakes up", not "Bakery in Leith"; the kind and the street go in the sub-line), 48 characters at most; sub-line "Sourdough, rye and cardamom buns from 7:30,
   Tuesday to Sunday." (80 at most). For a stay, table or class, the booking button belongs to the `.hero-book` bar in its dealt place (`layout-v4.md`).
 - **Visit** (`data-place="visit"`, `id="visit"`) near the top:
-  put the address, routes and opening hours where visitors can find them. Give directions to a supplied street, an area link for a district, and a call link only for a supplied phone. Print matching opening hours together. Use a day bar only when days differ. `[data-open-now]` requires supplied hours. Mark assumed hours `data-assumed` and leave them as text.
+  put the address, routes and opening hours where visitors can find them. Give directions to a supplied street, an area link for a district, and a call link only for a supplied phone. Print matching opening hours together. Use a day bar only when days differ: days that all read the same are one sentence ("Open every day of the year, in from 15:00, breakfast from 7:30"), never a week of seven tiles each saying Open (r26 Kalkhof: "filler", both critics). `[data-open-now]` requires supplied hours. Mark assumed hours `data-assumed` and leave them as text.
 - **Map** only when the brief gives the street: `fx-map` baked still (`effects-creative.md`) in the
   photograph's frame, the pin on the street line; never an embed, a contour or a dot pattern.
 - **The offer** opens with a head row: the h2 on the left line, one line, 40 characters at most

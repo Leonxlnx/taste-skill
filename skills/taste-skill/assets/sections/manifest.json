@@ -376,7 +376,7 @@
    "reveal:heading",
    "scroll:words"
   ],
-  "summary": "A short centred heading on its own screen; the screen holds while the lead under it lights up word by word."
+  "summary": "A short centred heading on its own screen; the screen holds while the lead under it lights up word by word. Dealt to a loud page only (its words light as they are read)."
  },
  {
   "id": "sec-pinned-giant-word-sequence",
@@ -1290,7 +1290,7 @@
    "reveal:stagger",
    "state:open-now"
   ],
-  "summary": "Opening hours as a week strip of seven columns with today marked, under a live line that says whether the place is open now and until when, beside the street and a directions link."
+  "summary": "Opening hours as a week strip of seven columns with today marked, under a live line that says whether the place is open now and until when, beside the street and a directions link. Only for hours that differ by day: hours that are the same every day are one sentence, never seven columns that each say Open."
  },
  {
   "id": "sec-visit-map-shop-stacks-on-brand-ground",

@@ -11,7 +11,10 @@ the page stays flat.
   filling about 85% of the frame's height; or pinned on the turn's row as the plan's big piece (`data-big="product-turn"`),
   turning while its qualities pass beside it. The kit models a bottle, a can, a jar and a vase; another object is
   modelled in code on the same piece (a lathe profile, a tube along a curve, an extrusion), with the piece's light and
-  materials, correct proportions and clean edges, or the page takes `photo-bleed`.
+  materials, correct proportions and clean edges, or the page takes `photo-bleed`. The bar before it ships (clean-10a;
+  r26 Nordlicht's lamp "looks like a bent pipe", r25's modelled lamp scored 7.5): it reads as the brief's object at
+  1440 and 390 (its form, its material, its light), checked in the close look against the kit's craft pairs
+  (`references/craft.md`); one that does not is replaced by a photographed stand-in of the category.
 - A place crossed by a real route (a walk, a race, a valley, an estate): `terrain-flyover` as the hero, pinned in a
   track of about 260svh; two to four places on the route named in HTML (`data-three-at`).
 - A device whose inside is the argument (repair, make, parts): `exploded-assembly` pinned in a track of about

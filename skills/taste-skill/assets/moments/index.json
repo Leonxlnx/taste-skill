@@ -1,6 +1,6 @@
 {
  "version": 3,
- "generated": "2026-12-10T07:10:57.710Z",
+ "generated": "2026-12-10T23:18:50.689Z",
  "count": 18,
  "dealt": 5,
  "kinds": {
@@ -1228,7 +1228,6 @@
   },
   {
    "tempers": [
-    "lively",
     "loud"
    ],
    "kinds": [

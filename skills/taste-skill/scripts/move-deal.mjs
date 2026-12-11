@@ -10,7 +10,9 @@
   deal   Scores every move of library/moves.json from the facts it uses, times its fit to the page kind, and deals the
          best (range-opened only when no fact fits): the move, the quoted facts, the axis with each end from the brief
          or marked Assumed, the readout and the beats. A brief whose best move was dealt to the last page of another
-         client on this machine (the recent deals, assets/layout/recent.mjs) takes its next fact.
+         client on this machine (the recent deals, assets/layout/recent.mjs) takes its next fact. The move's form:
+         type on every page that is not software (the readout in the display face with a line of words, no instrument
+         drawn), ui on a software page (the product's own instrument); formOf, and the move's line says which.
 
   start.mjs plan deals it before the architecture and prints the move line; plan.json keeps it as move. The carriers
   (carriersOf): the architectures of assets/architecture/index.json and the pieces of assets/moves/index.json whose
@@ -245,7 +247,7 @@ function raceAxis(facts, client) {
     const mins = /hour/i.test(d) ? 60 * (numOf(d.split(/\s+/)[0]) || 1) : /min/i.test(d) ? numOf(d.split(/\s+/)[0]) || 30 : 60;
     return { unit: 'two clocks', other, duration: d, points: [{ value: other + ' 9:00', assumed: true, quote: f.quote }, { value: (client || 'here') + ' ' + hm(540 + mins), assumed: true, quote: f.quote }] };
   }
-  return { unit: 'two bars', other: 'the usual way (Assumed)', duration: d, points: [{ value: 'the usual way: ' + (/minute|second/i.test(d) ? 'an hour' : /afternoon|morning|hour/i.test(d) ? 'a week' : 'twice as long') + ' (Assumed)', assumed: true }, { value: (client || 'with it') + ': ' + (d || 'the brief\'s time'), quote: f.quote }] };
+  return { unit: 'two times', other: 'the usual way (Assumed)', duration: d, points: [{ value: 'the usual way: ' + (/minute|second/i.test(d) ? 'an hour' : /afternoon|morning|hour/i.test(d) ? 'a week' : 'twice as long') + ' (Assumed)', assumed: true }, { value: (client || 'with it') + ': ' + (d || 'the brief\'s time'), quote: f.quote }] };
 }
 function routeAxis(facts, t) {
   const p = facts.find((x) => x.sub === 'places');
@@ -264,6 +266,26 @@ function yearsAxis(facts) {
 }
 const axisText = (ax) => ax.points.map((p) => p.value + (p.assumed && !/Assumed/.test(p.value) ? ' (Assumed)' : '')).join(' → ');
 
+// ---------------------------------------------------------------- the form
+// the readout's form (clean-10a item 1; r26 Kalkhof's race as two progress bars on a farm guesthouse, "dashboard UI on a
+// farm site", and its week of seven "Open" tiles): on a page that is not software the readout is type, the figures in
+// the display face at the statement size with a line of words, one thin rule at most (data-mv-form="type", the
+// pieces' default); a software page, or a tech page whose brief hands over the product's UI, keeps the product's own
+// instrument (data-mv-form="ui")
+const hasOf = (has) => new Set((Array.isArray(has) ? has : String(has || '').split(',')).map((x) => String(x).trim().split(':')[0]).filter(Boolean));
+export const formOf = (page = '', has = '') => (page === 'software' || (page === 'tech' && hasOf(has).has('ui')) ? 'ui' : 'type');
+export const FORM_WORDS = { type: 'in its type form (data-mv-form="type": the figures in the display face at the statement size, each with its line of words, one thin rule at most)', ui: 'in its ui form (data-mv-form="ui": the product\'s own instrument in its window)' };
+
+// ---------------------------------------------------------------- the sketch
+// a drawing in hand (clean-10a item 2; r26 Feld's "first sketch" was crude rectangles traced from the stand-in
+// photograph): the client's drawings or sketches named as theirs or supplied in the brief, or --has drawing (or sketch;
+// a library drawing of the right kind, a real one the builder found, is planned the same way). Without one
+// sketch-to-building is never dealt: the conversion goes to before-after on two photographs of one subject, else the
+// brief's next fact
+const DRAWING_NOUN = String.raw`(?:drawings?|sketch(?:es|book)?|plans?|elevations?)`;
+const DRAWING_SUPPLIED = new RegExp(String.raw`\b(?:suppl(?:y|ies|ied)|provid(?:e|es|ed)|attach(?:ed|es)?|sends?|sent|shar(?:e|es|ed)|hands? over|handed over|we have|we've kept|they have|their(?: own)?|our(?: own)?|client'?s|original|archived?|scans? of)\b[^.;]{0,24}\b${DRAWING_NOUN}\b|\b${DRAWING_NOUN}\b[^.;]{0,24}\b(?:supplied|provided|attached|in hand|we have|we kept|scanned|from the archive)\b`, 'i');
+export const drawingInHand = (brief = '', has = '') => { const h = hasOf(has); return h.has('drawing') || h.has('drawings') || h.has('sketch') || DRAWING_SUPPLIED.test(String(brief || '')); };
+
 // ---------------------------------------------------------------- the deal
 export function scoreMoves(facts, page = '') {
   const lib = readMoves();
@@ -276,11 +298,15 @@ export function scoreMoves(facts, page = '') {
 }
 // the recent deals' move entries: "<move>|<client>|<axis>" (ids and figures only, never the client's words)
 export const moveKey = (move, client, brief) => [move.id, clientHash(client, brief), (move.axis?.points || []).map((p) => String(p.value).replace(/[^\d:.,]/g, '')).filter(Boolean).join('>') || move.axis?.unit || ''].join('|');
-export function dealMove({ brief = '', page = '', client = '', recent = [], facts = null } = {}) {
+export function dealMove({ brief = '', page = '', client = '', recent = [], facts = null, has = '' } = {}) {
   const t = String(brief || '');
   const all = facts || factsOf(t, { client });
-  const ranked = scoreMoves(all, page);
+  let ranked = scoreMoves(all, page);
   const lib = readMoves();
+  // (no drawing in hand: a sketch is never traced from a photograph, so sketch-to-building leaves the ranking; its
+  // conversion, when the brief has one, is before-after's on two photographs of one subject)
+  const noSketch = !drawingInHand(t, has) && ranked.some((r) => r.id === 'sketch-to-building');
+  if (noSketch) ranked = ranked.filter((r) => r.id !== 'sketch-to-building');
   const me = clientHash(client, t);
   // two briefs, two moves (clean-9a item 5): the last move dealt on this machine to another client's page
   const last = [...recent].reverse().map((r) => String(r).split('|')).find((r) => r[0]);
@@ -290,7 +316,9 @@ export function dealMove({ brief = '', page = '', client = '', recent = [], fact
   const entry = lib.moves.find((m) => m.id === (pick ? pick.id : 'range-opened'));
   const used = pick ? pick.facts.slice().sort((a, b) => b.w - a.w) : [];
   const quotes = [...new Set(used.map((f) => f.quote))].slice(0, 3);
-  const move = { id: entry.id, fact: entry.fact, why, score: pick ? pick.score : 0, quotes, line: entry.line, readout: entry.readout };
+  const form = formOf(page, has), words = form === 'type' && entry.typeForm ? entry.typeForm : {};
+  const move = { id: entry.id, fact: entry.fact, why, score: pick ? pick.score : 0, quotes, line: words.line || entry.line, readout: words.readout || entry.readout, form };
+  if (noSketch) move.sketch = 'no drawing in hand, so no sketch-to-building (a sketch is never traced from a photograph): ' + (entry.id === 'before-after' ? 'before-after on two photographs of one subject' : 'the brief\'s next fact');
   const conv = ['before-after', 'sketch-to-building'].includes(entry.id) ? conversionOf(used, t, client) : null;
   let ax = null, beats = [];
   if (entry.id === 'clock') {
@@ -312,13 +340,13 @@ export function dealMove({ brief = '', page = '', client = '', recent = [], fact
     beats = ax.points.map((p, i) => p.value + (i === 0 ? ': "' + f.quote + '"' : ''));
   } else if (entry.id === 'converter') {
     ax = quantityAxis(used);
-    beats = [ax.figure, ax.figure + ' is ' + ax.restated, 'set your own: a slider for the reader\'s figure recomputes the line'];
+    beats = [ax.figure, ax.figure + ' is ' + ax.restated, form === 'type' && words.last ? words.last : 'set your own: a slider for the reader\'s figure recomputes the line'];
   } else if (entry.id === 'trail') {
     ax = trailAxis(used);
     beats = [...ax.suspects.map((s, i) => cap(s) + ': ' + ax.figures[i] + ' (Assumed)'), 'the culprit line: the time went to the ' + ax.sing(ax.culprit) + (ax.assumedSuspects ? ' (Assumed)' : '')];
   } else if (conv && entry.id === 'before-after') {
     ax = { unit: 'states', points: [{ value: conv.from, quote: conv.fact.quote }, { value: conv.to, quote: conv.fact.quote, assumed: /Assumed/.test(conv.to) }] };
-    beats = [cap(conv.from), conv.kept ? cap(conv.kept) + ' (kept)' : 'what was kept (Assumed)', 'what is new (Assumed)', 'Now ' + conv.to];
+    beats = [cap(conv.from) + ' (a photograph of it then)', conv.kept ? cap(conv.kept) + ' (kept)' : 'what was kept (Assumed)', 'what is new (Assumed)', 'Now ' + conv.to + ' (a photograph of it now, one framing)'];
   } else if (entry.id === 'sketch-to-building') {
     const sk = used.find((f) => f.sub === 'sketch');
     const people = (/\bwith the (?:people|users|readers|children|teachers|neighbours) who [^,.;]+/i.exec(t) || [])[0];
@@ -391,18 +419,22 @@ export function carriersOf(id, { architectures = null, pieces = null } = {}) {
 
 // ---------------------------------------------------------------- the plan's lines
 // carrier: { kind: 'architecture' | 'scene' | 'piece' | 'own', id, file, row }
-export function carrierWords(c) {
+// (the form is named for a move whose piece has two, moves.json typeForm: race, converter, years, route)
+const formed = (move) => (move && move.form && readMoves().moves.find((m) => m.id === move.id)?.typeForm ? move.form : '');
+export function carrierWords(c, form = '') {
   if (!c) return 'your own held stage';
-  return c.kind === 'architecture' ? 'the architecture ' + c.id + ' (its line below)' : c.kind === 'scene' ? 'the scene ' + c.id + ' (the scene line)' : c.kind === 'kit' ? 'the kit section ' + c.id + ' (the big moment line)' : c.kind === 'piece' ? 'the piece <skill>/assets/moves/' + (c.file || c.id) : 'your own held stage' + (c.row ? ' on ' + c.row : '');
+  const f = form && (c.kind === 'piece' || c.kind === 'own') ? ' ' + FORM_WORDS[form] : '';
+  return c.kind === 'architecture' ? 'the architecture ' + c.id + ' (its line below)' : c.kind === 'scene' ? 'the scene ' + c.id + ' (the scene line)' : c.kind === 'kit' ? 'the kit section ' + c.id + ' (the big moment line)' : c.kind === 'piece' ? 'the piece <skill>/assets/moves/' + (c.file || c.id) + f : 'your own held stage' + (c.row ? ' on ' + c.row : '') + f;
 }
 export function moveLines(move, { carrier = null, row = '' } = {}) {
   if (!move) return [];
   const q = move.quotes.map((x) => '"' + x + '"').join(' and ');
-  const out = [move.id + (q ? ' on ' + q : ' (no fact of the brief fits a move)') + ': ' + move.line + (row ? ', on ' + row : '') + ' · axis ' + move.axis.text + ' · readout: ' + move.readout + ', marked data-readout · beats: ' + move.beats.join(' · ') + ' · built with ' + carrierWords(carrier)];
+  const out = [move.id + (q ? ' on ' + q : ' (no fact of the brief fits a move)') + ': ' + move.line + (row ? ', on ' + row : '') + ' · axis ' + move.axis.text + ' · readout: ' + move.readout + ', marked data-readout · beats: ' + move.beats.join(' · ') + ' · built with ' + carrierWords(carrier, formed(move))];
   if (move.id !== 'range-opened') out.push('Turn line in copy.md: Turn: #<row> | ' + move.fact + ' | <what changes> | axis: ' + move.axis.from + ' → ' + move.axis.to + ' (each end the brief\'s own or marked Assumed; copy-lint FAILs one that is neither). The page shows the readout at every beat and no hour words on an axis that is no time of day (story-check)');
   if (move.opens) out.push('opened by the race: "' + move.opens.quote + '" is the first beat, the way there, before the first hour');
   if (move.next) out.push('next: ' + move.next.id + ' on "' + move.next.quote + '" (the fact the brief takes when its first move was just dealt to another client\'s page)');
   if (/next fact/.test(move.why)) out.push('why: ' + move.why);
+  if (move.sketch) out.push(move.sketch + '. A drawing the client hands over, or a real library drawing of the right kind, is planned with --has drawing');
   return out;
 }
 
@@ -414,7 +446,7 @@ export function shortMove(move, where = '') {
   if (!move) return '';
   const q = move.quotes.map((x) => '"' + x + '"').join(', ');
   const c = move.carrier || {};
-  return move.id + (q ? ' on ' + q : '') + (where ? ', ' + where : '') + ': ' + (c.kind === 'architecture' ? 'built in the architecture ' + c.id : move.line + ', built with ' + carrierWords(c)) + ' · axis ' + move.axis.text + ' · readout (data-readout): ' + move.readout.replace(/, on screen\b.*$/, '') + ' · beats: ' + move.beats.map((b) => b.replace(/\(Assumed: [^)]*\)/, '(Assumed)')).join(' · ');
+  return move.id + (q ? ' on ' + q : '') + (where ? ', ' + where : '') + ': ' + (c.kind === 'architecture' ? 'built in the architecture ' + c.id : move.line + ', built with ' + carrierWords(c, formed(move))) + ' · axis ' + move.axis.text + ' · readout (data-readout): ' + move.readout.replace(/, on screen\b.*$/, '') + ' · beats: ' + move.beats.map((b) => b.replace(/\(Assumed: [^)]*\)/, '(Assumed)')).join(' · ') + (move.made ? ' · ' + move.made : '');
 }
 
 // ---------------------------------------------------------------- the command

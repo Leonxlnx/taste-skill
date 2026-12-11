@@ -100,7 +100,7 @@ Load `assets/motion/motion.css` after the component styles and `motion.js` as a 
 | `data-scroll="wipe"` | a section on its own ground | The section opens over the page as a circle growing from its top edge (`data-wipe="side"`: an edge crossing from the left, `data-wipe="up"`: a straight edge rising from its foot). |
 | `data-scroll="sequence"` | a block holding `[data-seq-stage]` with two to six `[data-seq]` frames | The stage is pinned and each frame wipes up over the last, one screen of scroll a frame. |
 | `data-scroll="scrub"` | any block | It gets `--m-p` from 0 to 1 as it crosses the screen; write the transform in your CSS. `data-range` picks `cover` (default), `enter`, `exit` or `contain`. |
-| `data-scroll="words"` | a statement (or its `[data-words]` child) | Its words light up in reading order as it rises, from 20% to full. |
+| `data-scroll="words"` | a statement (or its `[data-words]` child), on a loud page only | Its words light up in reading order as it rises, from 20% to full. A quiet or lively page shows a statement at full ink (r26 Osteria: the grey-to-white reveal read as "the stock AI trick"). |
 | `data-scroll="marquee"` | a block holding `[data-marquee-track]` | The row drifts sideways, one screen in 25s (display type over 4vw: 40s; `data-speed` sets px a second by hand) and stops under the pointer. |
 | `data-scroll="drift"` | a picture frame with its own height or aspect-ratio, holding one picture, marked `data-move` | The picture moves 5% of its height inside its frame as the frame crosses the screen (scaled 1.06, no edge shows). Without `data-move` it stands still. |
 | `data-scroll="settle"` | a display heading | It comes up its last 32px into place while it enters the lower half; it never fades. |

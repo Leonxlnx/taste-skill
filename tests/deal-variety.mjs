@@ -118,7 +118,7 @@ for (const kind of kindsToRun) {
     assert.equal(p.own, p.sections < 6 ? 1 : 2);
     // The retired no-material effects used to fill every slot. Check the actual remaining pool.
     const eligible = moments.filter(m => !m.retired && m.weight > 0 && m.counts !== false && !m.pointerOnly
-      && fitsKind(m, kind) && needsMet(m, hasFor(kind, assets.join(',')), new Set(carry)).length === 0
+      && fitsKind(m, kind, { temper: p.temper }) && needsMet(m, hasFor(kind, assets.join(',')), new Set(carry)).length === 0   // (the page's temper: word-highlight is a loud page's only, clean-10a item 3)
       && !(action !== 'contact' && m.fits.every(f => f === 'closing')));
     // a quiet page takes no moment; a lively one takes one, beside a scene one at most and in another third
     if (p.temper === 'quiet') assert.equal(p.moments.length, 0, kind + '/' + i + ' moment count');

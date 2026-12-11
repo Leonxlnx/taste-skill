@@ -9129,7 +9129,8 @@ function lib(itemContext) {
       if (SKIP.has(e.tagName) || isSvgPart(e) || !ownText(e) || inDrawn(e) || inFixed(e) || e.closest('header nav, nav, ' + INTER)) continue;
       const t = full(e); if (t.length > 16 || !/\d/.test(t) || !visible(e)) continue;
       const fs = parseFloat(CS(e).fontSize) || 16; if (fs < 24) continue;
-      out.figures.push({ ownData: !!e.closest('section[data-own] figure'), id: idOf(e), sel: sel(e), text: t, fs: Math.round(fs * 10) / 10, head: !!e.closest(HEADS), foot: !!e.closest('footer'), sec: secIndex(e), doc: doc(e),
+      // (a move's readout is that stage's own figures, set at the statement size in its type form: clean-10a item 1)
+      out.figures.push({ ownData: !!e.closest('section[data-own] figure, [data-mv][data-ar-track] [data-readout]'), id: idOf(e), sel: sel(e), text: t, fs: Math.round(fs * 10) / 10, head: !!e.closest(HEADS), foot: !!e.closest('footer'), sec: secIndex(e), doc: doc(e),
         // the kit marks a figure with data-reveal="count", data-m-count or .t-stat (motion.md, system.css)
         marked: !!e.closest('[data-reveal="count"], [data-m-count], .t-stat'), sig: !!e.closest('[data-signature]') });
     }

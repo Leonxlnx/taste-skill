@@ -318,10 +318,9 @@
       "link": 1
     },
     "motion": [
-      "reveal:up",
-      "scroll:words"
+      "reveal:up"
     ],
-    "summary": "One sentence at display size across the wrap with the figures standing inside it: the words in the secondary ink, each figure and its unit in full ink, so the eye lands on three numbers and the sentence joins them; one line naming the source and a link under it. The sentence lights up word by word as it rises. No boxes, no row of stats."
+    "summary": "One sentence at display size across the wrap with the figures standing inside it: every word at full ink, each figure and its unit at a heavier weight, so the eye lands on three numbers and the sentence joins them; one line naming the source and a link under it. The sentence rises in; its words never light up as they are read. No boxes, no row of stats."
   },
   {
     "id": "sec-figures-label-rows-one-figure-column",

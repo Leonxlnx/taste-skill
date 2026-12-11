@@ -13,6 +13,8 @@
 //                wider than the screen); without script the markup is that end (its readout the same words, a number's
 //                data-final its own)
 //   the gate     tests/kit-clean.mjs (consistency.mjs --quick and the layout check at 1440 and 390) passes every demo
+//   two forms    (clean-10a) a piece with a type form and a ui form names its software demo in demoUi; both demos are
+//                walked the same way, the type demo gated
 //   TASTE_SKILL_TMP=<dir> node tests/clean9-b.mjs [--only level-stage,trail] [--no-kit]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -43,14 +45,14 @@ const ref = read(path.join(skill, 'references', 'architecture.md'));
 for (const p of index) {
   for (const k of ['id', 'file', 'demo', 'carries', 'needs', 'marks']) assert.ok(p[k] && (!Array.isArray(p[k]) || p[k].length), p.id + ' lacks ' + k);
   for (const m of p.carries) assert.ok(MOVES.includes(m), `${p.id} carries "${m}", no move of the study`);
-  const s = read(path.join(dir, p.file)), d = read(path.join(dir, p.demo));
-  for (const [name, src] of [[p.file, s], [p.demo, d]]) {
+  const s = read(path.join(dir, p.file)), d = read(path.join(dir, p.demo)), du = p.demoUi ? read(path.join(dir, p.demoUi)) : null;
+  for (const [name, src] of [[p.file, s], [p.demo, d], ...(du ? [[p.demoUi, du]] : [])]) {
     assert.match(src, /<section class="mv"[^>]*data-mv="[a-z-]+"[^>]*data-ar-track/, name + ': no held track of a move');
     assert.ok(p.carries.includes(src.match(/data-mv="([a-z-]+)"/)[1]), `${name}: its data-mv is not a move ${p.id} carries`);
     assert.match(src, /architecture\.js"><\/script>\s*<script defer src="[./]*moves\.js">/, name + ': moves.js after architecture.js');
     assert.match(src, /data-readout/, name + ': no readout');
   }
-  for (const m of d.matchAll(/\s(?:src|srcset)="([^"]+)"/g)) for (const u of m[1].split(',').map((c) => c.trim().split(/\s+/)[0]).filter((u) => /\.(webp|jpg|png)$/.test(u))) assert.ok(fs.existsSync(path.join(dir, 'demo', u)), p.demo + ': ' + u + ' is missing');
+  for (const [name, src] of [[p.demo, d], ...(du ? [[p.demoUi, du]] : [])]) for (const m of src.matchAll(/\s(?:src|srcset)="([^"]+)"/g)) for (const u of m[1].split(',').map((c) => c.trim().split(/\s+/)[0]).filter((u) => /\.(webp|jpg|png)$/.test(u))) assert.ok(fs.existsSync(path.join(dir, 'demo', u)), name + ': ' + u + ' is missing');
   assert.ok(ref.includes('`' + p.id + '`'), 'architecture.md does not name ' + p.id);
 }
 const covered = new Set(index.flatMap((p) => p.carries));
@@ -63,7 +65,8 @@ ok(`index.json: ${index.length} pieces carrying ${[...covered].join(', ')}; skel
 
 // ---------------------------------------------------------------- the demos in a browser
 let chrome = null, server = null, failed = null;
-const todo = index.filter((p) => !only || only.has(p.id));
+// (each demo of a piece: the type form's, and the ui form's where it has one)
+const todo = index.filter((p) => !only || only.has(p.id)).flatMap((p) => [p, ...(p.demoUi ? [{ ...p, demo: p.demoUi, ui: true }] : [])]);
 try {
   server = createStaticServer(skill, { page: path.join(dir, 'demo', 'level-stage.html') });
   const port = await listenLocal(server, 5661, 5669);
@@ -135,7 +138,7 @@ try {
       assert.ok(!E.wide, `${p.demo} (${k}): wider than the screen`);
       for (const [f, txt] of E.finals) assert.equal(parseFloat(String(txt).replace(/[^\d.]/g, '')), parseFloat(f.replace(/[^\d.]/g, '')), `${p.demo} (${k}): data-final ${f} against "${txt}"`);
     }
-    ok(`${p.id}: ${walk.beats.length} beats at rest, one beat's words at a time, the readout from "${first.read || first.labels}" to "${last.read || last.labels}"; the phone, reduced motion and no script on the end`);
+    ok(`${p.id}${p.ui ? ' (ui)' : ''}: ${walk.beats.length} beats at rest, one beat's words at a time, the readout from "${first.read || first.labels}" to "${last.read || last.labels}"; the phone, reduced motion and no script on the end`);
   }
 } catch (e) { failed = e; }
 finally {
@@ -144,14 +147,16 @@ finally {
 }
 
 // ---------------------------------------------------------------- the gate on every demo
+// (the type form's demos and the pieces' only demos; a ui demo is walked above and gated as a software page builds it,
+// with the product's screens: its window alone changes a third of the screen, under motion-big's 40%)
 if (!failed && !process.argv.includes('--no-kit')) {
   try {
-    for (const p of todo) {
-      const out = path.join(work, 'kit-' + p.id);
+    for (const p of todo.filter((x) => !x.ui)) {
+      const out = path.join(work, 'kit-' + p.id + (p.ui ? '-ui' : ''));
       const r = await runCheck([path.join(ROOT, 'tests', 'kit-clean.mjs'), '--page', path.join(dir, p.demo), '--profile', path.join(out, 'profile'), '--out', path.join(out, 'out')], ROOT, 12 * 60000);
       const said = (r.stdout + r.stderr).trim().split('\n').filter((l) => /FAIL|clean|not checked|layout /.test(l)).slice(-4).join('\n');
       assert.ok(r.status === 0 && /1 clean, 0 with a FAIL/.test(r.stdout + r.stderr), `${p.demo} does not pass kit-clean:\n${said || r.error}`);
-      ok(`${p.id}: kit-clean passes the demo (consistency.mjs --quick and the layout check, 1440 and 390)`);
+      ok(`${p.id}${p.ui ? ' (ui)' : ''}: kit-clean passes the demo (consistency.mjs --quick and the layout check, 1440 and 390)`);
     }
   } catch (e) { failed = e; }
 }

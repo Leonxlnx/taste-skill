@@ -57,34 +57,42 @@
     // slider input[data-mv-rate], or data-mv-rate on the section: 10 a day) and data-mv-per of those to the big unit
     // (365 days a year) it lasts figure / (rate * per) big units, "11 years". The count ("count") and the big units
     // ("years") climb together along the axis (--mv-p, --mv-v) and one block a big unit fills with them
-    // (.mv-conv__scale, --f on each block, --n the blocks a row); the slider recomputes the line and the blocks
+    // (.mv-conv__scale, --f on each block, --n the blocks a row); the slider recomputes the line and the blocks. In the
+    // type form there is no slider: a beat may name another rate (data-mv-rate on the beat), and the rate glides to it
+    // between the beats, the big units with it
     converter: {
       init(P) {
         P.fig = num(P.el, 'data-mv-figure', 0); P.per = num(P.el, 'data-mv-per', 1);
         P.input = P.el.querySelector('input[data-mv-rate]');
         P.scale = P.el.querySelector('.mv-conv__scale');
-        const set = () => {
-          const rate = Math.max(1e-6, P.input ? +P.input.value : num(P.el, 'data-mv-rate', 1));
+        const base = num(P.el, 'data-mv-rate', 1);
+        let r = base; P.rates = P.beats.map((b) => (r = num(b, 'data-mv-rate', r)));
+        P.byBeat = !P.input && P.beats.some((b) => b.hasAttribute('data-mv-rate'));
+        const set = (x = P.n - 1) => {
+          const rate = Math.max(1e-6, P.input ? +P.input.value : P.byBeat ? along(P.rates, x) : base);
           P.rate = rate; P.big = P.fig / (rate * P.per);
           const n = Math.max(1, Math.min(60, Math.ceil(P.big - 1e-9)));
           if (P.scale && (!P.blocks || P.blocks.length !== n)) {
             P.blocks = Array.from({ length: n }, () => document.createElement('i'));
             P.scale.replaceChildren(...P.blocks);
-            prop(P.scale, '--n', String(Math.min(n, 20)));
+            prop(P.scale, '--n', String(num(P.scale, 'data-mv-cols', Math.min(n, 20))));   // (data-mv-cols: a week's 7, a year's 12)
           }
         };
-        set();
+        P.set = set; set();
         if (P.input) P.input.addEventListener('input', () => { set(); draw(P, true); });
       },
       draw(P, x) {
+        if (P.byBeat) P.set(x);
         const p = clamp(along(P.ps, x));
         prop(P.stage, '--mv-v', p);
-        const big = (v) => (P.big >= 10 ? whole(v) : (Math.round(v * 10) / 10).toLocaleString(lang));
+        const big = (v, ref = P.big) => (ref >= 10 ? whole(v) : (Math.round(v * 10) / 10).toLocaleString(lang));
         for (const el of P.out('count')) write(el, whole(P.fig * p));
         // the big units climb with the count; their end (and the rate's) is the number the markup rests on, data-final
-        for (const el of P.out('years')) { write(el, big(P.big * p)); el.setAttribute('data-final', big(P.big)); }
+        // (by the beats, the end is the last beat's rate)
+        const endBig = P.byBeat ? P.fig / (Math.max(1e-6, P.rates[P.n - 1]) * P.per) : P.big;
+        for (const el of P.out('years')) { write(el, big(P.big * p)); el.setAttribute('data-final', big(endBig, endBig)); }
         units(P, +big(P.big * p).replace(/[^\d.]/g, ''));
-        for (const el of P.out('rate')) { write(el, whole(P.rate)); el.setAttribute('data-final', whole(P.rate)); }
+        for (const el of P.out('rate')) { write(el, whole(P.rate)); el.setAttribute('data-final', whole(P.byBeat ? P.rates[P.n - 1] : P.rate)); }
         (P.blocks || []).forEach((b, i) => prop(b, '--f', clamp(p * P.big - i)));
       },
     },
@@ -152,8 +160,10 @@
       draw(P, x) {
         const y = along(P.ys, x), Y = Math.floor(y + 1e-6);
         prop(P.stage, '--mv-v', clamp((y - P.y0 + 1) / (P.y1 - P.y0 + 1)));
-        let n = 0;
-        for (const m of P.marks) { const inn = m.y <= Y; if (inn) n++; mark(m.el, 'is-in', inn); }
+        let n = 0, at = null;
+        for (const m of P.marks) { const inn = m.y <= Y; if (inn) { n++; at = m; } mark(m.el, 'is-in', inn); }
+        // the type form's line of words: the mark just reached ([data-mv-out="mark"])
+        for (const el of P.out('mark')) write(el, at ? at.el.textContent.replace(/\s+/g, ' ').trim() : '');
         for (const el of P.out('year')) write(el, String(Y));
         for (const el of P.out('count')) write(el, whole(n));
         units(P, n);
@@ -213,20 +223,27 @@
         P.path = P.el.querySelector('[data-mv-route]'); P.head = P.el.querySelector('[data-mv-head]');
         const L = P.path && P.path.getTotalLength ? P.path.getTotalLength() : 0;
         P.L = L;
+        P.kms = P.beats.map((b) => num(b, 'data-mv-km', NaN));
         P.stops = [...P.el.querySelectorAll('[data-mv-stop]:not([data-ar-step])')].map((g) => {
           const c = g.querySelector('circle'), cx = num(c, 'cx', 0), cy = num(c, 'cy', 0);
           let best = 0, bd = Infinity;
           for (let i = 0; L && i <= 400; i++) { const q = P.path.getPointAtLength((L * i) / 400), dd = (q.x - cx) ** 2 + (q.y - cy) ** 2; if (dd < bd) { bd = dd; best = i / 400; } }
           return { el: g, k: g.getAttribute('data-mv-stop'), f: best, name: g.getAttribute('data-mv-name') || g.textContent.trim() };
         });
+        // the type form has no map: its stops are the beats' (data-mv-stop, data-mv-name), placed by their distance
+        // (data-mv-km against the last), else in turn
+        if (!P.stops.length) {
+          const far = Math.max(0, ...P.kms.filter(Number.isFinite));
+          P.stops = P.beats.map((b, i) => ({ el: null, k: b.getAttribute('data-mv-stop') || String(i), name: b.getAttribute('data-mv-name') || '',
+            f: far > 0 && Number.isFinite(P.kms[i]) ? P.kms[i] / far : P.ps[i] }));
+        }
         P.fs = P.beats.map((b, i) => { const s = P.stops.find((q) => q.k === b.getAttribute('data-mv-stop')); return s ? s.f : P.ps[i]; });
-        P.kms = P.beats.map((b) => num(b, 'data-mv-km', NaN));
       },
       draw(P, x) {
         const f = clamp(along(P.fs, x));
         prop(P.stage, '--mv-v', f);
         let last = null;
-        for (const s of P.stops) { const on = s.f <= f + 0.004; mark(s.el, 'is-on', on); if (on && (!last || s.f >= last.f)) last = s; }
+        for (const s of P.stops) { const on = s.f <= f + 0.004; if (s.el) mark(s.el, 'is-on', on); if (on && (!last || s.f >= last.f)) last = s; }
         if (P.head && P.L) { const q = P.path.getPointAtLength(P.L * f); P.head.setAttribute('cx', q.x.toFixed(1)); P.head.setAttribute('cy', q.y.toFixed(1)); }
         if (P.kms.every(Number.isFinite)) for (const el of P.out('km')) write(el, whole(along(P.kms, x)));
         for (const el of P.out('stop')) write(el, last ? last.name : '');

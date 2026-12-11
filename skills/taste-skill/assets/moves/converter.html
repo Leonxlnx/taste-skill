@@ -2,10 +2,15 @@
 <!-- move piece: converter, carries the move converter (references/architecture.md, The move pieces; assets/moves/index.json).
      For a figure with its unit in the brief ("50,000 hours", "rated for 40,000 km", "a 1 kg bag"): the figure restated
      in the reader's own units on a scale that fills as the scroll walks it ("50,000 hours is 34 years of evenings"),
-     and a slider for the reader's own rate that recomputes the line. M06 Cowboy: kilometres on an odometer.
+     and the reader's own rate. M06 Cowboy: kilometres on an odometer.
+     Two forms (data-mv-form, the plan's move line names it): "type" on every page that is not software, the figure
+     and its restatement in the display face at the statement size, the rate in a line of words under one thin rule; a
+     later beat may name another rate (data-mv-rate on the beat) and the line is restated as the scroll passes it, never
+     a slider or a row of blocks; "ui" on a software page, one block a big unit filling and a slider for the reader's
+     rate in the product's window (demo/converter-ui.html).
      Lay it on its row as one section; every [bracket] is replaced before the page ships. Without script, under 768px
-     and with reduced motion it is the heading, the figure and its line at the end, the beats in order. Demo with real
-     content: demo/converter.html. -->
+     and with reduced motion it is the heading, the figure and its line at the end, the beats in order. Demos with real
+     content: demo/converter.html (type), demo/converter-ui.html (ui). -->
 <html lang="[en]" data-ar-smooth>
 <head>
 <meta charset="utf-8">
@@ -22,12 +27,12 @@
 
   <!-- THE CONVERTER: three beats, a screen of scroll each: the figure as the brief gives it (data-mv-p="0": the count at
        0, the blocks empty), the figure in the reader's units (data-mv-p="1": the count at the figure, every block full),
-       the reader's own rate (the slider). On the section: data-mv-figure (the brief's number, plain digits),
-       data-mv-per (the reader's units in one big unit: 365 days a year, 7 a week). The slider's min, max and value are
-       the reader's rate (the brief's or Assumed in copy.md); without one, data-mv-rate="[n]" on the section. One
+       the reader's rate again (the type form: another rate, data-mv-rate on its beat; the ui form: the slider). On the
+       section: data-mv-figure (the brief's number, plain digits), data-mv-per (the reader's units in one big unit: 365
+       days a year, 7 a week) and data-mv-rate (the reader's rate, the brief's or Assumed in copy.md). One
        picture a beat at most (data-mv-pic, named by the beat's data-mv-shows): the product, then where it is used. The
-       numbers in the markup are the end's (data-final the same): the figure, the big units at the value's rate. -->
-  <section class="mv" id="[figure]" data-own="converter" data-mv="converter" data-mv-figure="[40000]" data-mv-per="[365]" data-ar-track aria-labelledby="[figure]-h">
+       numbers in the markup are the end's (data-final the same): the figure, the big units at the last beat's rate. -->
+  <section class="mv" id="[figure]" data-own="converter" data-mv="converter" data-mv-form="[type]" data-mv-figure="[40000]" data-mv-per="[365]" data-mv-rate="[10]" data-ar-track aria-labelledby="[figure]-h">
     <div class="mv__stage">
       <div class="wrap mv__grid">
         <div class="mv__head"><h2 id="[figure]-h">[The figure, in a few words]</h2></div>
@@ -36,19 +41,23 @@
             <img data-mv-pic="0" src="[the product]" alt="[...]" width="[w]" height="[h]" loading="lazy">
             <img data-mv-pic="1" class="is-on" src="[where it is used]" alt="[...]" width="[w]" height="[h]" loading="lazy">
           </figure>
-          <p class="mv__read" data-readout>
-            <span><span class="mv__big" data-mv-out="count" data-final="[40,000]">[40,000]</span><span class="mv__unit"> [km]</span></span>
-            <span><span class="mv__big" data-mv-out="years" data-final="[11]">[11]</span><span class="mv__unit" data-mv-out="unit" data-one="[ year of your ride]" data-many="[ years of your ride]">[ years of your ride]</span></span>
-          </p>
-          <div class="mv-conv__scale" style="--n: [11]" aria-hidden="true">[one <i></i> a big unit]</div>
-          <label class="mv-conv__set"><span>[Your ride]</span><input type="range" min="[2]" max="[40]" step="1" value="[10]" data-mv-rate><output><span data-mv-out="rate" data-final="[10]">[10]</span> [km a day]</output></label>
+          <!-- the type form. The ui form (a software page) keeps <p class="mv__read" data-readout> alone and adds, in the
+               product's window (<div class="mv__win" data-ui>), <div class="mv-conv__scale" style="--n: [11]"
+               aria-hidden="true">[one <i></i> a big unit]</div> and <label class="mv-conv__set"><span>[Your ride]</span>
+               <input type="range" min="[2]" max="[40]" step="1" value="[10]" data-mv-rate><output><span
+               data-mv-out="rate" data-final="[10]">[10]</span> [km a day]</output></label> -->
+          <div class="mv__type" data-readout>
+            <p class="mv__read"><span><span class="mv__big" data-mv-out="count" data-final="[40,000]">[40,000]</span><span class="mv__unit"> [km]</span></span>
+              <span><span class="mv__big" data-mv-out="years" data-final="[5.5]">[5.5]</span><span class="mv__unit" data-mv-out="unit" data-one="[ year of riding]" data-many="[ years of riding]">[ years of riding]</span></span></p>
+            <p class="mv__words">[at] <span data-mv-out="rate" data-final="[20]">[20]</span> [km a day, every day]</p>
+          </div>
         </div>
       </div>
     </div>
     <div class="mv__beats">
-      <article class="mv__beat" data-ar-step="0" data-mv-p="0" data-mv-shows="0"><div class="mv__card"><h3>[The figure as the brief gives it]</h3><p>[...]</p></div></article>
-      <article class="mv__beat" data-ar-step="1" data-mv-p="1" data-mv-shows="1"><div class="mv__card"><h3>[The figure in the reader's units]</h3><p>[At the rate, plainly.]</p></div></article>
-      <article class="mv__beat" data-ar-step="2" data-mv-p="1"><div class="mv__card"><h3>[Set your own]</h3><p>[...]</p></div></article>
+      <article class="mv__beat" data-ar-step="0" data-mv-p="0" data-mv-rate="[10]" data-mv-shows="0"><div class="mv__card"><h3>[The figure as the brief gives it]</h3><p>[...]</p></div></article>
+      <article class="mv__beat" data-ar-step="1" data-mv-p="1" data-mv-rate="[10]" data-mv-shows="1"><div class="mv__card"><h3>[The figure in the reader's units]</h3><p>[At the rate, plainly.]</p></div></article>
+      <article class="mv__beat" data-ar-step="2" data-mv-p="1" data-mv-rate="[20]"><div class="mv__card"><h3>[At another rate; the ui form: Set your own]</h3><p>[...]</p></div></article>
     </div>
   </section>
 

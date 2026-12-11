@@ -5466,10 +5466,9 @@
   {
    "id": "sec-figures-inside-one-sentence",
    "type": "section",
-   "does": "One sentence at display size across the wrap with the figures standing inside it: the words in the secondary ink, each figure and its unit in full ink, so the eye lands on...",
+   "does": "One sentence at display size across the wrap with the figures standing inside it: every word at full ink, each figure and its unit at a heavier weight, so the eye lands on...",
    "keywords": [
-    "scrub",
-    "words",
+    "reveal",
     "type",
     "figure",
     "inside",
@@ -5480,7 +5479,7 @@
     "wrap",
     "standing",
     "word",
-    "secondary"
+    "full"
    ],
    "where": "assets/sections/sec-figures-inside-one-sentence.html",
    "fits": [
@@ -13936,17 +13935,19 @@
    "does": "Its words light up in reading order as it rises, from 20% to full.",
    "keywords": [
     "words",
+    "reveal",
     "word",
     "light",
     "statement",
     "data",
     "child",
+    "loud",
     "reading",
     "order",
     "rise",
     "full"
    ],
-   "where": "data-scroll=\"words\" on a statement (or its [data-words] child)",
+   "where": "data-scroll=\"words\" on a statement (or its [data-words] child), on a loud page only",
    "fits": [
     "software",
     "gaming",

@@ -1,5 +1,5 @@
 {
- "about": "The page's one move, taken from a fact of the brief (clean-9a; research dec10 story-moves.md). scripts/move-deal.mjs reads each fact kind's extractors (case-insensitive regex sources; w is the fact's weight, sub its sub-type), scores every move from the facts it uses (uses: the sub-types; needs: one of these must be found) times its fit to the page kind (kinds), and deals the best; range-opened only when no fact fits. The carriers are not listed here: each architecture (assets/architecture/index.json) and each piece of assets/moves/index.json names the moves it carries in its carries list.",
+ "about": "The page's one move, taken from a fact of the brief (clean-9a; research dec10 story-moves.md). A move whose piece has two forms (race, converter, years, route) carries its type form's words in typeForm: on every page that is not software the readout is type (the figures in the display face at the statement size with a line of words, one thin rule at most), and move-deal.mjs deals that form and its words (clean-10a; r26 Kalkhof's race in bars on a farm guesthouse). scripts/move-deal.mjs reads each fact kind's extractors (case-insensitive regex sources; w is the fact's weight, sub its sub-type), scores every move from the facts it uses (uses: the sub-types; needs: one of these must be found) times its fit to the page kind (kinds), and deals the best; range-opened only when no fact fits. The carriers are not listed here: each architecture (assets/architecture/index.json) and each piece of assets/moves/index.json names the moves it carries in its carries list.",
  "facts": {
   "time": [
    {
@@ -250,7 +250,7 @@
    "line": "one held stage walks the day: the hand follows the scroll, a picture an hour, the ground from day to dusk",
    "brief": "hours: \"from 18:00\", \"every afternoon\", \"breakfast\", \"a night\"",
    "axis": "the time of day (or the days, the seasons)",
-   "readout": "the hour, on screen at every step and moving with the scroll (a clock pill or the time bar)",
+   "readout": "the hour in figures (14:00), on screen at every step and moving with the scroll",
    "beats": "<hour> <what happens then, in the brief's words>",
    "example": "\"14:00 The dough is rolled\" · \"18:00 The door opens\" · \"21:00 Tiramisu\"",
    "reference": "P08 Salt House: the day; ground dawn peach to navy, hour stamps",
@@ -299,6 +299,11 @@
     "figure"
    ],
    "line": "the brief's figure restated in the reader's units on a scale that fills as you scroll; a slider for the reader's own input",
+   "typeForm": {
+    "line": "the brief's figure counted up in the display face at the statement size and restated in the reader's units, their rate in a line of words; a later beat restates it at another rate",
+    "readout": "the figure and its restatement in figures, counting with the scroll",
+    "last": "at another rate: the line restated (Assumed)"
+   },
    "brief": "a figure with a unit: \"50,000 hours\", \"1,200 square metres\"",
    "axis": "the figure, from nothing to the brief's value",
    "readout": "the figure and its restatement, counting with the scroll",
@@ -349,7 +354,7 @@
     "renovation",
     "old"
    ],
-   "line": "one frame in the grid (never full bleed); the scroll wipes the old state to the new in place",
+   "line": "one frame in the grid (never full bleed): two photographs of one subject in one framing, then and now; the scroll wipes the old state to the new in place",
    "brief": "a conversion: \"former brewery turned music school\"",
    "axis": "the old state to the new",
    "readout": "the state's name (\"Then: a brewhouse\", \"Now: a music school\"), on screen at every step",
@@ -379,7 +384,7 @@
    "needs": [
     "sketch"
    ],
-   "line": "one frame in the grid: the drawing scans into the photograph of the same framing as you scroll",
+   "line": "one frame in the grid: the client's own drawing (or a real library drawing of the right kind, never one traced from a photograph) scans into the photograph of the same framing as you scroll",
    "brief": "\"from the first sketch\", with the building it became",
    "axis": "the first sketch to the building",
    "readout": "the stage's name (\"Sketch\", \"Built\", \"In use\"), on screen at every step",
@@ -454,6 +459,10 @@
     "than"
    ],
    "line": "two clocks or bars scrubbed side by side; the difference is the label",
+   "typeForm": {
+    "line": "the two times side by side in the display face at the statement size, each over its line of words; the scroll runs the clock and the difference is said in words",
+    "readout": "both times in figures and the difference in words (\"an hour\"), moving with the scroll"
+   },
    "brief": "time or distance compared: \"an hour south of Stuttgart\", \"in ten minutes\"",
    "axis": "the two times, side by side",
    "readout": "both clocks or bars and the difference (\"an hour\"), moving with the scroll",
@@ -478,6 +487,9 @@
     "route"
    ],
    "line": "a drawn line travels a small map inset beside the photographs (never a full-page map); each stop lights with its fact",
+   "typeForm": {
+    "line": "the distance and the stop reached in the display face at the statement size beside the stop's photograph, the way in a line of words; a stop a beat"
+   },
    "brief": "a path or named places: \"Waldviertel, Graz, Linz\", \"the ridge trails\"",
    "axis": "the stops in order",
    "readout": "the stop's name and its fact, at every step",
@@ -528,6 +540,9 @@
     "generation"
    ],
    "line": "a year axis scrubbed by the scroll; the marks land as you pass them and the counter climbs",
+   "typeForm": {
+    "line": "the year and the count climb in the display face at the statement size as the scroll passes each dated mark, the mark just reached in a line of words"
+   },
    "brief": "a dated count: \"eleven wins since 2011\"",
    "axis": "the years, the first to now",
    "readout": "the year and the count, climbing with the scroll",

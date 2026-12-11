@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid" data-curve="out" data-heading-reveal="fade" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tessel: an open-source time-series database · move demo</title>
+<meta name="description" content="Demo of the years move piece in its UI form on a software page: twelve major releases since 2014 landing on an axis of years in the product&#39;s window, the step line growing, the year and the count climbing.">
+<script>(d=>{d.classList.add('m-enter');const done=()=>d.classList.add('m-enter-done'),t=setTimeout(done,1200);addEventListener('DOMContentLoaded',()=>{clearTimeout(t);setTimeout(done,100)},{once:true})})(document.documentElement)</script>
+<meta name="site-kind" content="software"><meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../system.css">
+<link rel="stylesheet" href="../../motion/motion.css">
+<link rel="stylesheet" href="../../layout/layout.css">
+<link rel="stylesheet" href="../../architecture/architecture.css">
+<link rel="stylesheet" href="../moves.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --p-bg: #f3f5f4; --p-surface: #e1e6e3; --p-ink: #121715; --p-muted: #4a524e; --p-accent: #2d6a4f; --p-accent-ink: #ffffff; --p-action: #121715; --p-action-ink: #f3f5f4;
+          --font-display: "Inter Tight", system-ui, sans-serif; --font-text: "Inter Tight", system-ui, sans-serif; --font-mono: ui-monospace, "SF Mono", Consolas, monospace; --display-weight: 400; --display-tracking: -0.02em; }
+  /* the hero's window: the product's own list in HTML */
+  .dm-win { display: grid; align-content: start; background: var(--surface); border-radius: var(--r-lg); padding: var(--s-6); gap: var(--s-4); font-variant-numeric: tabular-nums; }
+  .dm-win__bar { display: flex; justify-content: space-between; gap: var(--s-4); }
+  .dm-win__bar span { color: var(--muted); }
+  .dm-win table { border-collapse: collapse; width: 100%; text-align: left; }
+  .dm-win th, .dm-win td { padding: var(--s-3) var(--s-2); }
+  .dm-win thead th { color: var(--muted); font-weight: 400; }
+  .dm-win tbody tr + tr { border-top: 1px solid var(--line); }
+  .dm-win td:last-child, .dm-win th:last-child { text-align: right; }
+  .dm-code { align-self: stretch; align-content: start; }
+  .dm-code pre { margin: 0; padding: var(--s-5); background: var(--bg); border-radius: var(--r-md); font: 15px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Tessel</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#releases">Releases</a></div>
+      <div class="nav__item"><a class="nav__link" href="#more">Install</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#start">Download</a></div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--split hero--peek" data-work-window data-enter="rise" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text">
+        <h1 id="hero-h">A year of data on one disk</h1>
+        <p class="hero__lead">An open-source time-series database for sensors and services. Apache 2.0, a cloud edition from €90 a month.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#start">Download</a><a class="btn btn--secondary" href="#releases">Twelve releases</a></div>
+      </div>
+      <div class="hero__media" data-ui><div class="app-frame ui dm-win" role="img" aria-label="Tessel&#39;s list of the measurements in one database, with their points and the disk they take">
+        <div class="dm-win__bar"><strong>plant-7</strong><span>Measurements</span></div>
+        <table>
+          <thead><tr><th>Measurement</th><th>Points</th><th>Disk</th></tr></thead>
+          <tbody>
+            <tr><td>temperature</td><td>412 M</td><td>1.9 GB</td></tr>
+            <tr><td>pressure</td><td>398 M</td><td>1.7 GB</td></tr>
+            <tr><td>flow</td><td>120 M</td><td>0.6 GB</td></tr>
+            <tr><td>power</td><td>88 M</td><td>0.4 GB</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div></div>
+  </section>
+
+  <section class="mv" id="releases" data-own="years" data-mv="years" data-mv-form="ui" data-ar-track aria-labelledby="releases-h">
+    <div class="mv__stage">
+      <div class="wrap mv__grid">
+        <div class="mv__head"><h2 id="releases-h">Twelve releases since 2014</h2></div>
+        <div class="mv__view mv-years" data-mv-from="2014" data-mv-to="2025">
+          <div class="mv__win" data-ui>
+            <div class="mv__win-top"><strong>Major releases</strong><span>2014 to 2025</span></div>
+            <p class="mv__read" data-readout><span class="mv__big" data-mv-out="year" data-final="2025">2025</span><span><span class="mv__big" data-mv-out="count" data-final="12">12</span><span class="mv__unit" data-mv-out="unit" data-one=" release" data-many=" releases"> releases</span></span></p>
+            <div class="mv-years__chart">
+              <svg class="mv-years__plot" viewBox="0 0 12 1" preserveAspectRatio="none" aria-hidden="true"><path class="mv-years__area" d=""/><path class="mv-years__line" d=""/></svg>
+              <ol class="mv-years__marks" data-axis aria-label="The major releases">
+                <li data-mv-year="2014"><span>1.0, one weather station</span></li>
+                <li data-mv-year="2015"><span>2.0, a second node</span></li>
+                <li data-mv-year="2017"><span>3.0, compression</span></li>
+                <li data-mv-year="2017"><span>4.0, a query language</span></li>
+                <li data-mv-year="2018"><span>5.0, clustering</span></li>
+                <li data-mv-year="2019"><span>6.0, backups</span></li>
+                <li data-mv-year="2021"><span>7.0, a cloud edition</span></li>
+                <li data-mv-year="2022"><span>8.0, tiered storage</span></li>
+                <li data-mv-year="2023"><span>9.0, streaming reads</span></li>
+                <li data-mv-year="2024"><span>10.0, a new engine</span></li>
+                <li data-mv-year="2025"><span>11.0, a year on one disk</span></li>
+                <li data-mv-year="2025"><span>12.0, the archive tier</span></li>
+              </ol>
+              <div class="mv-years__axis" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mv__beats">
+      <article class="mv__beat" data-ar-step="0" data-mv-y="2014"><div class="mv__card"><h3>2014: 1.0, a weekend project</h3><p>Written for one weather station in Delft.</p></div></article>
+      <article class="mv__beat" data-ar-step="1" data-mv-y="2019"><div class="mv__card"><h3>Six by 2019</h3><p>Clustering, then backups.</p></div></article>
+      <article class="mv__beat" data-ar-step="2" data-mv-y="2025"><div class="mv__card"><h3>Twelve</h3><p>12.0 keeps a year of points on one disk.</p></div></article>
+    </div>
+  </section>
+
+  <section class="section" id="more" aria-labelledby="more-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head"><h2 id="more-h" data-reveal="heading">What one node holds</h2><p>A year of points from a plant&#39;s sensors.</p></div>
+        <ul class="rows" data-reveal="stagger">
+          <li><span class="rows__name">Points<small>Written a second, one node</small></span><span class="rows__value">400,000</span></li>
+          <li><span class="rows__name">Query<small>The last day, any measurement</small></span><span class="rows__value">40 ms</span></li>
+          <li><span class="rows__name">Licence<small>Apache 2.0; cloud from €90</small></span><span class="rows__value">open</span></li>
+        </ul>
+      </div>
+      <div class="span-6 start-7 app-frame ui dm-win dm-code" data-ui data-reveal="up">
+        <div class="dm-win__bar"><strong>shell</strong><span>The one line to install</span></div>
+        <pre><code>docker run -p 8086:8086 tessel/tessel</code></pre>
+        <p>Write the first point a minute later.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section closing" data-family="closing-action" id="start" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="closing__cta close--type">
+        <div class="section-head"><h2 id="close-h">Run it on one disk</h2><p>Free and open; the cloud edition from €90 a month.</p></div>
+        <a class="btn btn--primary btn--xl" href="mailto:start@tessel.example">Download</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+  <div class="closing__links">
+    <div class="grid">
+      <div class="span-6 stack-5"><a class="nav__logo" href="#top">Tessel</a></div>
+      <div class="span-3 start-7 footer__col"><h4>Product</h4><ul><li><a href="#releases">Releases</a></li><li><a href="#more">Install</a></li><li><a href="#start">Download</a></li></ul></div>
+      <div class="span-3 footer__col"><h4>Company</h4><ul><li>Delft</li><li><a href="mailto:hello@tessel.example">Write to us</a></li><li><a href="#top">Status</a></li></ul></div>
+    </div>
+    <div class="footer__legal"><span>&copy; 2026 Tessel · demo of the move piece years in its UI form</span></div>
+  </div>
+</div></footer>
+<script type="module" src="../../system.js"></script>
+<script type="module" src="../../motion/motion.js"></script>
+<script type="module" src="../../layout/layout.js"></script>
+<script defer src="../../architecture/architecture.js"></script>
+<script defer src="../moves.js"></script>
+</body>
+</html>

@@ -364,7 +364,9 @@ export function backHalf(scenes = [], rows = [], big = {}, o = {}) {
     if (/pricing|plans?|price/i.test(f) && unit) return page === 'software' || page === 'tech' ? 'the price follows a slider of ' + unit.many + ' (the brief bills by the ' + unit.one + '): the figure at display size changes as the handle moves, the plan names beside it' : 'the price follows the choice: the figure at display size changes as the number of ' + unit.many + ' is chosen';
     if (/booking|form|quote|contact|order|set/i.test(f)) return big.id === 'thrown-piece' ? 'the set sheet assembles in the chosen glaze: as plates, bowls and cups are chosen they stack into the set, drawn in ' + (glaze || 'the chosen glaze') + ', the count and the price at display size' : /\b(?:table|book|booking|seats?)\b/i.test(brief) ? 'the booking fills in as it is chosen: the evening, the time and the seats set in as one large sentence, the button finishing it' : 'the form builds the answer as it is filled: the choices set in as one large sentence above the button';
     if (/faq|questions/i.test(f)) return 'the questions open one at a time at statement size, the answer replacing the last one, never a boxed accordion of small rows';
-    if (/hours|timetable|event|visit/i.test(f)) return 'the hours as one large line that changes with the day: today held, the week passing under it';
+    // (r26 Kalkhof built "the week passing under it" as seven tiles each saying Open, "filler": days that read alike are
+    // one phrase of the sentence; clean-10a item 1)
+    if (/hours|timetable|event|visit/i.test(f)) return 'the hours as one sentence at the statement size, today named in it ("Open every day of the year, in from 15:00"): days that read alike are one phrase, and a week is laid out day by day only where the days differ';
     return '';
   };
   let second = null;
