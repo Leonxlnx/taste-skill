@@ -139,6 +139,18 @@ try {
   for (let i = 0; i < 29; i++) fs.writeFileSync(path.join(many, i + '.svg'), svg);
   assert.equal(collectAssets(many).images.length, 24);
   assert.equal(collectAssets(many).omitted, 5);
+  const faces = path.join(root, 'faces');
+  fs.mkdirSync(faces);
+  const face = new URL('../skills/taste-skill/assets/exemplars/aster/fonts/hanken.woff2', import.meta.url);
+  const fontName = "Personal 'type' archive.WOFF2";
+  fs.copyFileSync(face, path.join(faces, fontName));
+  for (const name of ['.hidden.ttf', '.other.otf', '.more.woff']) fs.writeFileSync(path.join(faces, name), 'hidden');
+  assert.deepEqual(collectAssets(faces).fonts.map(f => f.name), [fontName]);
+  fs.copyFileSync(face, path.join(many, '00.woff2'));
+  const mixed = collectAssets(many);
+  assert.equal(mixed.fonts.length, 1);
+  assert.equal(mixed.images.length, 23);
+  assert.equal(mixed.omitted, 6);
   if (!process.argv.includes('--no-browser')) {
     // Look at live resources, not elapsed time. Busy hosts can take seconds to start
     // or close Chrome, but an exited browser must not leave a timer keeping Node alive.
@@ -163,6 +175,28 @@ try {
     assert.match(partial, /2 images, 1 unreadable, 2 skipped/);
     assert.equal(fs.readFileSync(path.join(source, labels[0]), 'utf8'), svg);
     console.log('ok - supplied work preview, hidden items, count and size caps, malformed input');
+    const type = await run(['--assets', 'faces', '--name', 'type'], 0);
+    assert.match(type, /1 fonts? .*0 unreadable, 0 skipped/);
+    assert(!type.includes('Personal'), 'font names stay in the local preview');
+    const fontProof = name => JSON.parse(fs.readFileSync(path.join(base, name, 'fonts.json')));
+    const [font] = fontProof('type');
+    assert.equal(font.name, fontName);
+    assert.equal(font.ok, true);
+    assert.equal(font.fallback, false);
+    assert.match(font.title, /Hanken/);
+    assert.deepEqual(font.axes.map(a => [a.tag, a.minValue, a.defaultValue, a.maxValue]), [['wght', 100, 400, 900]]);
+    assert(!JSON.stringify(font).includes(root));
+    const proofFile = name => fs.readFileSync(path.join(base, name, 'sources.jpg'));
+    assert.equal(proofFile('type').readUInt16BE(), 0xffd8);
+    assert(proofFile('type').length > 5000);
+    fs.writeFileSync(path.join(faces, 'flat.svg'), svg);
+    fs.writeFileSync(path.join(faces, 'broken.ttf'), 'bad font');
+    const both = await run(['--assets', 'faces', '--name', 'both'], 1);
+    assert.match(both, /1 images?, 1 fonts? .*1 unreadable, 0 skipped/);
+    assert.deepEqual(fontProof('both').map(f => f.ok), [true, false]);
+    assert(proofFile('both').length > proofFile('type').length);
+    assert.deepEqual(fs.readFileSync(path.join(faces, fontName)), fs.readFileSync(face));
+    console.log('ok - native font specimens, variation axes, mixed media and unreadable faces');
     write('edition.html', '<main><div style="height:1240px">Earlier</div>' +
       '<section id="pair" style="min-height:180svh"><h1>Prints</h1></section></main>' +
       '<script>if(location.search!=="?edition=sample"||location.hash!=="#pair")throw Error("wrong entry")</script>');

@@ -18,7 +18,7 @@ Respect the brief, language, identity, stack, components, accessibility and exis
 
 ## Find the idea
 
-Inspect the material first. `<skill>` is this folder. With supplied images run `node "<skill>/scripts/look.mjs" --assets images` and open `.taste-skill/look/sources.jpg`.
+Inspect the material first. `<skill>` is this folder. For supplied images or fonts run `node "<skill>/scripts/look.mjs" --assets <folder>`. Open `.taste-skill/look/sources.jpg` and see `fonts.json` beside it for variable axes.
 
 Which detail changes the visitor’s decision? For ambitious work with browsing, follow three excellent peers from promise to proof. Keep the study private.
 

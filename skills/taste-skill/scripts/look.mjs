@@ -6,8 +6,9 @@
     node <skill>/scripts/look.mjs http://localhost:5173/ [--against path/to/report.json]
     node <skill>/scripts/look.mjs --assets images [--name first]
   --assets previews supplied files in .taste-skill/look[/name]/sources.jpg. No project server.
-  One directory, up to 24 JPG, PNG, GIF, WebP, AVIF or SVG files, 12 MiB each, 48 MiB total.
-  The sheet shows filenames, rendered dimensions and uncropped artwork. Skip hidden files and links.
+  Up to 24 JPG, PNG, GIF, WebP, AVIF, SVG, TTF, OTF, WOFF or WOFF2 files directly inside one
+  folder. No hidden files or links. 12 MiB each, 48 MiB total. Shows filenames, uncropped art,
+  dimensions and Latin type samples. fonts.json lists browser-reported variation axes if supplied.
   Files are served from their own folder, or --root, on 127.0.0.1:5460–5479. A project page
   can execute scripts and load its own network resources. Use only a build you trust.
   Opens fresh 1440, 390, 1024, 768 and 320 views. 320 also requests reduced motion.
@@ -282,7 +283,7 @@ async function run(options) {
     await browser.call('Browser.setDownloadBehavior', { behavior: 'deny' });
     if (files) {
       clock.step('source material');
-      await proof.proofAssets(await openTab(browser), files, out);
+      await proof.proofAssets(await openTab(browser), files, out, browser);
       return;
     }
     const tabFor = async (context) => {
