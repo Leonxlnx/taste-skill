@@ -93,8 +93,8 @@
     {
       "id": "before-after",
       "cues": ["converts", "convert", "transform", "compress", "generate", "translate", "import", "migrate", "rewrite", "transcribe", "transcript", "dictation", "export", "übersetzen", "umwandeln", "transcription", "translation", "format conversion", "transforms", "migration"],
-      "join": "Keep a recognizable fragment of the input in exactly the same place in the result. Let everything it affects change around it.",
-      "idea": "Keep the source within reach while the product works on it. Let one recognizable fragment survive the change so people can judge the transformation themselves.",
+      "join": "Hold one input fragment in place. Let everything it affects change around it.",
+      "idea": "Keep the source within reach as the tool works. Preserve a recognizable fragment so people can judge the transformation.",
       "test": "Does the output preserve the source's actual content? Label examples and show the cost or limitation of the change."
     },
     {
@@ -108,13 +108,13 @@
       "id": "command",
       "cues": ["keyboard", "command", "terminal", "cli", "command line", "shortcut", "hotkey", "launcher", "tastatur", "befehl", "command palette", "shortcuts", "commands"],
       "join": "Use the shortest real command as a shortcut through this moment. Show its specific effect in place.",
-      "idea": "Build the pitch around one action someone could try now. Let an input change the actual view immediately, and use that result to explain the advantage.",
+      "idea": "Build the pitch around one action someone can try now. Change the view on input. Let the result explain the advantage.",
       "test": "Support pointer and keyboard. Copy only a verified command, and never run an install or modify someone's device as part of a demo."
     },
     {
       "id": "search",
       "cues": ["search", "query", "lookup", "catalog", "knowledge", "archive", "suche", "durchsuchen", "filters", "searchable", "retrieval", "indexing"],
-      "join": "Keep a distinctive search term present from entry through its exact occurrence in a result. The match can become the next title.",
+      "join": "Keep one term visible from query to exact match. Let it become the next title.",
       "idea": "Open in the middle of a good search. Keep a distinctive word visible from the query through the match into the original item. Give the relevant fragment room to breathe.",
       "test": "Try a query the example cannot answer. Keep the question intact and show an honest way back."
     },
@@ -122,8 +122,8 @@
       "id": "canvas",
       "cues": ["canvas", "prototype", "draw", "editor", "storyboard", "video editing", "design tool", "diagram", "sketch", "schneiden", "zeichnen", "prototyping", "drawing", "editing"],
       "join": "Let an edit to the underlying artifact move the boundary between the example and its explanation.",
-      "idea": "Treat the work surface as the composition. Let one tool change a real selection and carry that edit into the finished output. Crop secondary chrome before shrinking the work.",
-      "test": "The selected object, handle, cursor and final result should agree. Make the same edit understandable without a hovering pointer."
+      "idea": "Compose on the work surface. Edit a real selection and carry the change into the output. Crop secondary chrome before shrinking the work.",
+      "test": "Do the selection, handle, cursor and result agree? Make the edit understandable without hover."
     },
     {
       "id": "trigger",

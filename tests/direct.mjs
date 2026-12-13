@@ -206,7 +206,61 @@ for (const media of ['work', 'photo', 'ui']) {
 for (const media of [undefined, 'data', 'type', 'film', 'model'])
   assert(!proofFrames.has(direct('dashboard', 'audit versions and approve', { media }).study));
 
-assert(longest < 900, 'direction grew to ' + longest + ' bytes');
+// Color can vary with the point of view. Keep interface and data surfaces neutral,
+// and leave product treatments to the physical material. Compare sets because a
+// different media input deliberately changes the order of the same scenes.
+for (const kind of Object.keys(directions)) {
+  const studies = (media) => Array.from({ length: 10 }, (_, variant) => {
+    const d = direct(kind, 'Untitled', { media, variant, seed: 35 });
+    const note = printDirection(d);
+    longest = Math.max(longest, Buffer.byteLength(note));
+    assert(note.startsWith(d.study + '\n'));
+    return d.study;
+  });
+  const plain = studies('ui');
+  assert.equal(new Set(plain).size, 10);
+  assert.deepEqual(new Set(studies('data')), new Set(plain));
+  const noTreatment = kind === 'product' || kind === 'dashboard';
+  const treated = studies('photo');
+  assert.equal(new Set(treated).size, 10);
+  for (const media of [undefined, 'work', 'type', 'model', 'film'])
+    assert.deepEqual(new Set(studies(media)), new Set(treated));
+  if (noTreatment) assert.deepEqual(new Set(treated), new Set(plain));
+  else {
+    const paints = plain.map(scene => {
+      const match = treated.filter(row => row.startsWith(scene + ' '));
+      assert.equal(match.length, 1, 'one paired treatment for ' + scene);
+      return match[0].slice(scene.length + 1);
+    });
+    assert.equal(new Set(paints).size, 10);
+  }
+}
+
+// Check a conservative upper bound too. Use the three longest cue labels on
+// each idea, then allow any second fact, medium, frame and invention prompt.
+const bySize = (a, b) => Buffer.byteLength(b) - Buffer.byteLength(a);
+let bound = 0;
+for (const [kind, rows] of Object.entries(directions)) {
+  const studies = kind === 'dashboard' ? [...reportFrames.keys(), ...proofFrames.keys()] : [];
+  const details = [];
+  for (const media of [undefined, 'photo', 'film', 'work', 'model', 'ui', 'data', 'type']) {
+    for (let variant = 0; variant < 18; variant++) {
+      const d = direct(kind, 'Untitled', { media, variant });
+      studies.push(d.study);
+      details.push(d.prompt || d.material || '');
+    }
+  }
+  const study = studies.sort(bySize)[0];
+  const material = details.sort(bySize)[0];
+  const link = { text: rows.map(r => r.join || '').sort(bySize)[0] };
+  for (const row of rows) {
+    const cues = row.cues.slice().sort(bySize).slice(0, 3);
+    const note = printDirection({ ...row, cues, study, link, material });
+    bound = Math.max(bound, Buffer.byteLength(note));
+  }
+}
+assert(longest <= bound);
+assert(bound < 900, 'direction could reach ' + bound + ' bytes');
 assert.equal(direct('dashboard', 'weatherproof shelter').cues.length, 0, 'match whole words');
 const cmd = run('dashboard', 'support tickets confidential-customer-name', '--json', '--variant', '0');
 assert.equal(cmd.status, 0, cmd.stderr);
@@ -221,4 +275,4 @@ for (const args of [['site', 'a', '--seed', '0x1'], ['site', 'a', '--seed', '429
   assert.equal(result.stdout, '');
 }
 assert.equal(run('--help').status, 0);
-console.log('ok - ' + briefs.length + ' jobs, ' + ids.size + ' reachable experiments, eight distributions, 36 sample prompts, at most ' + longest + ' bytes in sampled directions');
+console.log('ok - ' + briefs.length + ' jobs, ' + ids.size + ' reachable experiments, eight distributions, 36 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');

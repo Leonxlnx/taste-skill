@@ -20,6 +20,9 @@ export const directions = JSON.parse(readFileSync(new URL('../library/directions
 
 // A second, independent choice makes the same problem lead to different compositions.
 // Only one experiment reaches the builder. The material and brief can overrule it.
+// Pair one lighting or surface decision with the composition that motivates it.
+// Keep the original ranking key stable when refining the visual suggestion.
+const framing = (scene, surface) => ({ scene, surface });
 const studies = {
   product: [
     "Put the viewer where the product does its work, looking back at it. Build the opening around what that position lets a person notice. Give the object a clear silhouette from there.",
@@ -34,52 +37,92 @@ const studies = {
     "Use a visible construction detail to organize the opening. Make the finished item emerge from a physical relationship between two views. Be clear about any illustrative process."
   ],
   software: [
-    "Put the viewer inside the user's predicament. Extend that scene to the edges. Give the words a place in it. Enter the tool through the detail that needs attention.",
-    "Give the entire opening to the live workspace. Make its first useful instruction the title. Spend any space vacated by that instruction on the visitor's result.",
-    "Align the original and the change on a single edge that runs through the first view. Let a person move the boundary without losing the point of comparison.",
-    "Build the main gesture into an oversized, legible line of type. Let using it open up the product where the sentence was. Include a direct keyboard route.",
-    "Fill the first view with actual instances of the work. Break the pattern in exactly one place. Expand that exception into a working view at the same spot.",
-    "Make the thing a user sends a colleague the largest shape on the page. Put the pitch in its margins. Draw an exact part back into the tool that made it.",
-    "Extend the lines of a live record across the whole composition. Fit the explanation and action into its natural gaps. Let the record set the type scale.",
-    "Give two possible actions opposite ends of one continuous scene. Put the evidence for choosing between them in the middle. Reframe the scene around the selection.",
-    "Let one event travel all the way across the opening. Pause it where the outcome becomes uncertain. Give the visitor control of time on that same path.",
-    "Turn the hardest relationship to explain into a spatial one. Make the visitor travel from one part of it to another. Keep a direct route and a useful still view."
+    framing("Put the viewer inside the user's predicament. Extend that scene to the edges. Give the words a place in it. Enter the tool through the detail that needs attention.",
+      'Carry the light of that moment right through the header.'),
+    framing("Give the entire opening to the live workspace. Make its first useful instruction the title. Spend any space vacated by that instruction on the visitor's result.",
+      'Let the tool set the background and type weight through the header.'),
+    framing("Align the original and the change on a single edge that runs through the first view. Let a person move the boundary without losing the point of comparison.",
+      'Carry both sides through the header, each in a different light.'),
+    framing("Build the main gesture into an oversized, legible line of type. Let using it open up the product where the sentence was. Include a direct keyboard route.",
+      'Cut the words out of a wall of color taken from the example.'),
+    framing("Fill the first view with actual instances of the work. Break the pattern in exactly one place. Expand that exception into a working view at the same spot.",
+      'Use one ink on white. Save color for the exception.'),
+    framing("Make the thing a user sends a colleague the largest shape on the page. Put the pitch in its margins. Draw an exact part back into the tool that made it.",
+      'Extend its surface into the margins. Match the type to it.'),
+    framing("Extend the lines of a live record across the whole composition. Fit the explanation and action into its natural gaps. Let the record set the type scale.",
+      'Set type and rules in one dark ink on a tint of that hue.'),
+    framing("Give two possible actions opposite ends of one continuous scene. Put the evidence for choosing between them in the middle. Reframe the scene around the selection.",
+      'Start in deep shadow from edge to edge. Let the active side light up the work.'),
+    framing("Let one event travel all the way across the opening. Pause it where the outcome becomes uncertain. Give the visitor control of time on that same path.",
+      'Use a strong color. Keep the brightest spot for that event.'),
+    framing("Turn the hardest relationship to explain into a spatial one. Make the visitor travel from one part of it to another. Keep a direct route and a useful still view.",
+      'Give near and far different light. Put navigation in one plane.')
   ],
   portfolio: [
-    'Build the transition around a shared shape in two actual works. Give each piece its own resting composition.',
-    'Let the tallest, widest and quietest pieces each set a different viewing distance. Do not normalize the work into tiles.',
-    'Use the sequence of credits as a second way to navigate the work. Keep both readings on the same selection.',
-    'Design the pause between two projects as carefully as the opening. Let scale, color or silence signal the change of authorial intent.',
-    'Break a tight field of information with one generous view. Return to the exact place you left in the field.',
-    'Find one alignment in a finished work that can extend outside its frame. Release that alignment for the next project.',
-    'Use one conspicuous alignment to link two unlike views. Let that comparison explain the range.',
-    'Allow one work to fill a screen before the maker speaks. Keep identification and contact easy to find.',
-    'Design the cut from the final detail of one work into the first encounter with its neighbor. Remove redundant intertitles.',
-    'Make the native proportions of the medium govern the reading direction. On a phone preserve the work before the gesture.'
+    framing('Build the transition around a shared shape in two actual works. Give each piece its own resting composition.',
+      'Carry a hue from inside the first work through the top edge, then into its neighbor.'),
+    framing('Let the tallest, widest and quietest pieces each set a different viewing distance. Do not normalize the work into tiles.',
+      'Use the deepest tone in the work as a common ground, right out to the corners.'),
+    framing('Use the sequence of credits as a second way to navigate the work. Keep both readings on the same selection.',
+      'Set the credits in a bold color that also occupies one large area at the top.'),
+    framing('Design the pause between two projects as carefully as the opening. Let scale, color or silence signal the change of authorial intent.',
+      'Start with the cool darkness of a theater. Let the work supply the light.'),
+    framing('Break a tight field of information with one generous view. Return to the exact place you left in the field.',
+      'Use clean white space like an unprinted margin. Give the work room to interrupt it.'),
+    framing('Find one alignment in a finished work that can extend outside its frame. Release that alignment for the next project.',
+      'Take one area of color in the work all the way through the top edge of the page.'),
+    framing('Use one conspicuous alignment to link two unlike views. Let that comparison explain the range.',
+      'Keep the first two grounds the same lightness. Change their temperature with the work.'),
+    framing('Allow one work to fill a screen before the maker speaks. Keep identification and contact easy to find.',
+      'Let the first piece set all four edges. Fit the navigation into that view.'),
+    framing('Design the cut from the final detail of one work into the first encounter with its neighbor. Remove redundant intertitles.',
+      'Use the color of the final detail across the opening to complete the circuit.'),
+    framing('Make the native proportions of the medium govern the reading direction. On a phone preserve the work before the gesture.',
+      'Use the actual viewing conditions of this work to set the light across the whole screen.')
   ],
   place: [
-    'Give the visitor a fixed point of view. Let a shift in the scene reveal a practical choice.',
-    'Let one small, recognizable detail grow into a view of its surroundings. Keep arrival information easy to find.',
-    'Use the real order of a visit as the reading direction. Give the moment worth the trip a sudden change in scale.',
-    'Take the dimensions of something visitors handle as a starting proportion. Echo that proportion once at a different scale.',
-    'Contrast the scale of a single guest with the scale of a gathering. Keep both views grounded in the same place.',
-    'Let the light in the strongest available material set the tone. Carry that light into the practical part of the page.',
-    'Set the most useful list as carefully as a printed piece someone would take home. Let a detail interrupt it where a decision happens.',
-    'Use a threshold to change the composition. Make the visitor feel where they have arrived before giving the next instruction.',
-    'Try placing practical information directly in the path toward the main attraction. Remove the repeated summary at the end.',
-    'Use the difference between near and far as the transition. Give the visitor a direct path to the detail they came for.'
+    framing('Give the visitor a fixed point of view. Let a shift in the scene reveal a practical choice.',
+      'Compose the view from the very top of the window, including the space behind navigation.'),
+    framing('Let one small, recognizable detail grow into a view of its surroundings. Keep arrival information easy to find.',
+      'Let a deep tone from that detail fill the screen. Bring in daylight with the wider view.'),
+    framing('Use the real order of a visit as the reading direction. Give the moment worth the trip a sudden change in scale.',
+      'Start in the light of arrival and let it move with the actual time of the visit.'),
+    framing('Take the dimensions of something visitors handle as a starting proportion. Echo that proportion once at a different scale.',
+      'Take a strong color from that object right to the top of the page.'),
+    framing('Contrast the scale of a single guest with the scale of a gathering. Keep both views grounded in the same place.',
+      'Use the darker part of the room or landscape to give figures their scale.'),
+    framing('Let the light in the strongest available material set the tone. Carry that light into the practical part of the page.',
+      'Set the name and navigation inside the same light as the scene.'),
+    framing('Set the most useful list as carefully as a printed piece someone would take home. Let a detail interrupt it where a decision happens.',
+      'Let a strong local pigment fill the opening. Set the list in a single contrasting ink.'),
+    framing('Use a threshold to change the composition. Make the visitor feel where they have arrived before giving the next instruction.',
+      'Compose the edge of the opening in shadow. Put the destination in the light.'),
+    framing('Try placing practical information directly in the path toward the main attraction. Remove the repeated summary at the end.',
+      'Use one ink against clear daylight. Leave the strongest color to the place itself.'),
+    framing('Use the difference between near and far as the transition. Give the visitor a direct path to the detail they came for.',
+      'Carry the distant atmosphere up to the top edge. Keep detail and contrast for the near view.')
   ],
   site: [
-    'Use a real unit in the subject to organize space. When the unit changes, let the composition change with it.',
-    'Start with the most telling fragment, then reveal the context that gives it a different meaning.',
-    'Let a specific sentence do the work of navigation. Make its actionable words lead to real destinations.',
-    'Design the change between one dense passage and one very quiet view. Save that contrast for the most important decision.',
-    'Use an edge in the subject to divide the composition. Carry it across one transition and dissolve it when it stops helping.',
-    'Give two related facts unequal space. Let the smaller one change how the visitor reads the larger one.',
-    'Find an existing artifact of this work. Use its reading order as raw material for a new composition.',
-    'Start at the point of consequence and let someone work backwards to the cause. Keep the primary action close to the evidence.',
-    'Create a sense of scale by holding one meaningful element steady as its surroundings change.',
-    'Turn the hardest question into an interaction with a visible answer. Make the resting state informative on its own.'
+    framing('Use a real unit in the subject to organize space. When the unit changes, let the composition change with it.',
+      'Use the full strength of one pigment from the subject across the opening.'),
+    framing('Start with the most telling fragment, then reveal the context that gives it a different meaning.',
+      'Extend the fragment right through the top edge. Use its darkest area for reversed type.'),
+    framing('Let a specific sentence do the work of navigation. Make its actionable words lead to real destinations.',
+      'Turn the screen into a two-color print. Let the louder color take more space.'),
+    framing('Design the change between one dense passage and one very quiet view. Save that contrast for the most important decision.',
+      'Use pure white in the quiet area and a rich color behind the dense passage.'),
+    framing('Use an edge in the subject to divide the composition. Carry it across one transition and dissolve it when it stops helping.',
+      'Carry that division up through the header. Each side brings its own light.'),
+    framing('Give two related facts unequal space. Let the smaller one change how the visitor reads the larger one.',
+      'Put a small bright shape in a much larger dark field. Let the eye find it.'),
+    framing('Find an existing artifact of this work. Use its reading order as raw material for a new composition.',
+      'Extend its actual surface behind the name and controls. Respect its color.'),
+    framing('Start at the point of consequence and let someone work backwards to the cause. Keep the primary action close to the evidence.',
+      'Show the result at the top edge. Set the title in the light left around it.'),
+    framing('Create a sense of scale by holding one meaningful element steady as its surroundings change.',
+      'Set the foreground in the deepest color of the subject. Soften what lies beyond it.'),
+    framing('Turn the hardest question into an interaction with a visible answer. Make the resting state informative on its own.',
+      'Fill the opening with a color from the subject. Let a change of value carry the answer.')
   ],
   dashboard: [
     'Lay out the surface for the longest realistic value first. Align the fields a person compares repeatedly.',
@@ -177,7 +220,7 @@ function invention(kind, seed, variant) {
   const source = ranked(choices, 'source\n' + seed, s => s)[variant % choices.length];
   return kind === 'product'
     ? 'For a fictional design only, commit to this silhouette and setting. Show use without the obvious prop. ' + source
-    : 'If free to invent a demo, draw the headline from inside this scene. Use its language for the benefit. ' + source;
+    : 'If free to invent a demo, name the benefit in a headline only this scene could give you. ' + source;
 }
 
 const material = {
@@ -227,9 +270,11 @@ export function direct(kind, brief, { media, variant = 0, seed: frameSeed = 0 } 
     / (revisions?|revised|versions|before and after|versionen|überarbeitung|entwürfe) /.test(facts);
   const modes = visualRevision ? revisions :
     choice.id === 'investigate' && media === 'data' ? readings : studies[kind];
-  const frames = ranked(modes, 'view\n' + project, (s) => s);
+  const frames = ranked(modes, 'view\n' + project, (s) => s.scene || s);
   const prompt = !media && invention(kind, project, variant);
-  const study = frames[variant % frames.length];
+  const frame = frames[variant % frames.length];
+  const study = typeof frame === 'string' ? frame :
+    (media === 'data' || media === 'ui') ? frame.scene : frame.scene + ' ' + frame.surface;
   return {
     kind, id: choice.id, cues: choice.hits.slice(0, 3), idea: choice.idea,
     ...(other && { link: { id: other.id, text: other.join } }),
