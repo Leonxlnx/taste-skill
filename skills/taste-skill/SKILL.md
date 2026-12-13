@@ -33,7 +33,7 @@ Treat the result as a sketch. Keep its useful relationship. Change the staging i
 ## Build the whole experience
 
 * **Sites.** Make the offer and a next step clear in one glance at a still frame. Let one subject dominate. Name what the visitor can do. Save the lesson, annotations and controls for the point of use.
-* **Full websites and landing pages.** Follow the questions a real prospect still has. Give at least four distinct answers beyond the opening when material permits. Vary their size, pace and arrangement. Give the middle a discovery worth scrolling for. Resolve the last doubt by the action. Skip filler.
+* **Full websites and landing pages.** Build at least eight substantive sections including the opening. Navigation, footer, separators and repeated items never count. Follow the questions this visitor still has. Give each answer its own content and scale. Give the middle a discovery worth scrolling for. Resolve the last doubt by the action. Use real detail before adding copy. Respect explicit shorter scopes.
 * **Portfolios.** Let the work set the identity. Edit the order to express an opinion. Preserve proportions, selection, credits, contact and a route back from detail.
 * **Dashboards.** Start inside the task. Give the hardest comparison room. Align units and label scope. Make filters, totals, details and empty states agree. Preserve focus and context on return. Skip decorative metrics and scroll effects.
 
@@ -57,4 +57,4 @@ Use trusted local HTML or a loopback URL. For `dist/index.html` add `--root dist
 
 Open the listed previews in `.taste-skill/look/`. Check small type and suspect crops at full size. Fix breakage. Weigh hints in context. Test the main action and keyboard return. On offline HTML without live actions, combine up to three `--task steps.json` files with `--strip` for stills or `--motion 0:1600` for scroll playback. Try `[["tap","#edit"],["see","dialog[open]"],["key","Escape"],["see","#edit:focus"]]`.
 
-Scan the whole page at thumbnail size. Which part could another brand reuse unchanged? Compare the weakest crop and transition to a peer at equal scale when available. Redesign the least specific part. Recheck with `--quick` or target `--at 320`. Compare prior work with `--against path/to/report.json`. Judge originality yourself. Report results, checks and missing inputs.
+Check the whole page with `--strip` for depth and repeated layouts. Which part could another brand reuse unchanged? Compare the weakest crop and transition to a peer at equal scale when available. Redesign the least specific part. Recheck with `--quick` or target `--at 320`. Compare prior work with `--against path/to/report.json`. Judge originality yourself. Report results, checks and missing inputs.
