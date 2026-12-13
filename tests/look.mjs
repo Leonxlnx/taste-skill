@@ -64,6 +64,9 @@ try {
     write('bad.html', '<main><section><div style="font:12px monospace">AN EXHIBITION</div>' +
       '<h1 style="font-family:Georgia">Shaping the future<br>of digital<br>design</h1><a href="#missing">Look</a>' +
       '<img src="absent.png"><button></button></section><section><span>01</span>' +
+      '<div style="font:12px Arial">The illustrated calendar</div>' +
+      '<p id="display" style="margin:15px 0;font:52px Georgia">One <em>day.</em></p>' +
+      '<h2 style="font:54px Arial"><span id="lead" style="display:block;font:10px Arial">About</span>Our studio</h2>' +
       '<p style="color:#174073">Low contrast</p></section><section>Details</section></main>' +
       '<script>if(innerWidth===390)throw Error("project-private-error")</script>' +
       '<style>@media(max-width:350px){main{width:351px}}</style>');
@@ -75,11 +78,29 @@ try {
     const widths = code => bad.views.filter(v => v.findings.some(f => f.code === code)).map(v => v.width);
     for (const code of ['image', 'resource', 'fragment', 'name', 'alt', 'eyebrow', 'ordinal', 'serif', 'mono-label', 'generic-copy', 'headline', 'contrast'])
       assert(widths(code).length, code + ' missing');
+    const includes = (code, where) => bad.views[0].findings.some(f => f.code === code && f.where === where);
+    assert(includes('italic', '#display') && includes('serif', '#display'), 'recognize an unmarked display paragraph');
+    assert(includes('eyebrow', '#lead'), 'pre-title inside a heading');
     assert.deepEqual(widths('overflow'), [320]);
     assert.deepEqual(widths('exception'), [390]);
     assert(!JSON.stringify(bad).includes('project-private-error'), 'no exception messages in report');
     images('bad');
     console.log('ok - adverse page, all widths including phone-only exception and narrow overflow (' + bad.elapsedMs + ' ms)');
+
+    write('type.html', '<main><h1 style="font:12px Arial">Illustration Studio</h1>' +
+      '<p id="display" style="margin:12px 0;font:56px/1 Arial">Open <em>late</em></p>' +
+      '<time>01</time><data>02</data><output><span>03</span></output><p>24</p>' +
+      '<h2 style="font:32px Arial"><span style="display:block">One</span><span style="display:block">Two</span></h2>' +
+      '<button style="font-size:52px">Preview <i>work</i></button></main>');
+    await run(['type.html', '--quick', '--name', 'type'], 0);
+    for (const view of read('type').views) {
+      const by = code => view.findings.filter(f => f.code === code);
+      assert.equal(by('eyebrow').length, 1);
+      assert.deepEqual(by('italic').map(f => f.where), ['#display']);
+      assert.deepEqual([...by('ordinal'), ...by('headline')], [], 'preserve data and two-line type');
+      assert(view.shape.heading[3] > 4, 'use the display line for composition');
+    }
+    console.log('ok - size and position override misleading markup, data and controls left alone');
 
     write('good.html', '<main><section><h1>Binding requests</h1><button aria-label="Filter by owner">Filter</button>' +
       '<a href="#work">Current work</a></section><section id="work"><h2>Case binding</h2>' +

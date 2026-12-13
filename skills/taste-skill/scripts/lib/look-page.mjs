@@ -138,37 +138,68 @@ export function inspectPage({ width, kind }) {
   }
 
   // Taste is advisory. Measure visible patterns, never infer visual quality from a pass count.
+  // A pre-title is sometimes the only h1, with the real display line in a paragraph.
+  // Read the hierarchy people see. Leave data, buttons and navigation out of this heuristic.
+  const typeSize = el => parseFloat(css(el).fontSize);
+  const display = [...headings];
+  const data = 'table,time,nav,form,pre,code,output,data,meter,kbd,[role="grid"],[role="listbox"],[role="timer"],[role="spinbutton"]';
+  const label = (el, h) => {
+    if (!el || el.closest(data + ',button,a,address') || el.matches('header') || el.querySelector('a,button,input,time,img,svg') || !visible(el)) return;
+    if (rect(el).right <= rect(h).left || rect(el).left >= rect(h).right || !/\p{L}/u.test(text(el))) return;
+    if (typeSize(el) <= 0.72 * typeSize(h) && rect(el).height < 46 && text(el).length < 65)
+      review('eyebrow', el, 'Small label above a heading. Remove the pre-title and put any useful fact where it changes a decision.');
+  };
+  if (!ui) {
+    const min = Math.max(32, typeSize(document.body || page) * 1.7);
+    for (const el of list('p,div,span,strong').slice(0, 900)) {
+      if (display.length >= headings.length + 20) break;
+      if (el.children.length > 10 || el.closest(data + ',button,a,h1,h2,h3,[role="heading"],[role="button"],[aria-hidden="true"]') ||
+          !visible(el) || typeSize(el) < min || el.querySelector('button,p,div,h1,h2,h3,img,video,canvas')) continue;
+      const s = text(el);
+      if (s.length > 160 || !/\p{L}{2}/u.test(s) || display.some(parent => parent.contains(el))) continue;
+      display.push(el);
+    }
+  }
   const lineCount = (el) => {
     const range = document.createRange();
-    range.selectNodeContents(el);
     const ys = [];
-    const size = parseFloat(css(el).fontSize);
-    for (const r of range.getClientRects()) {
-      if (r.height > size * 0.35 && r.width >= 1 && !ys.some(y => Math.abs(r.top - y) < size * 0.55)) ys.push(r.top);
+    const size = typeSize(el);
+    // A wrapping span contributes an extra box of its own. Count visible lines of ink only.
+    const tree = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let node = tree.nextNode(); node; node = tree.nextNode()) {
+      if (!node.data.trim()) continue;
+      range.selectNodeContents(node);
+      for (const r of range.getClientRects()) {
+        if (r.height > size * 0.55 && r.width >= 1 && !ys.some(y => Math.abs(r.top - y) < size * 0.55)) ys.push(r.top);
+      }
     }
     return ys.length;
   };
   if (!ui) {
-    for (const h of headings.slice(0, 40)) {
+    for (const h of display.slice(0, 60)) {
       if (h.closest('nav,[role="dialog"],dialog,[role="navigation"]')) continue;
       const lines = lineCount(h);
       if (lines > 2) review('headline', h, lines + ' lines. Shorten the thought or recompose at this width before shrinking the type.');
       let before = h.previousElementSibling;
       while (before && !visible(before)) before = before.previousElementSibling;
-      if (before && !before.matches('nav,header,time,address,button,a') && !before.querySelector('a,button,input,time,img,svg') &&
-          rect(before).bottom <= rect(h).top + 8 && rect(h).top - rect(before).bottom < 60 && rect(before).height < 46 &&
-          parseFloat(css(before).fontSize) <= 0.72 * parseFloat(css(h).fontSize) && text(before).length > 0 && text(before).length < 65)
-        review('eyebrow', before, 'Small label above a heading. Remove the pre-title and put any useful fact where it changes a decision.');
+      if (before && rect(before).bottom <= rect(h).top + 8 && rect(h).top - rect(before).bottom < 60) label(before, h);
+      const lead = h.firstElementChild;
+      if (lead && rect(lead).top < rect(h).top + 12 && rect(lead).bottom < rect(h).bottom - typeSize(h) * 0.5 &&
+          text(h).startsWith(text(lead)) && ['block', 'flex', 'grid'].includes(css(lead).display)) label(lead, h);
+      const accents = list('em,i,span,strong,b', h).filter(el => visible(el) && !el.closest('[aria-hidden="true"]'));
+      if (css(h).fontStyle === 'normal' && accents.some(el =>
+          /^(italic|oblique)/.test(css(el).fontStyle) && typeSize(el) >= typeSize(h) * 0.8 && text(el) && text(el) !== text(h)))
+        review('italic', h, 'A word in the display line switches to italics. Check the brief requires this emphasis.');
       const family = css(h).fontFamily.split(',')[0].replace(/['"]/g, '');
       const serif = /^(serif|ui-serif|Georgia|Times( New Roman)?|Garamond|EB Garamond|TimesNewRoman|Baskerville|Newsreader|Playfair Display|Bodoni Moda|DM Serif Display|Source Serif.*|Fraunces|Cormorant.*|Instrument Serif)$/i;
-      if (serif.test(family) || list('em,i,span', h).some(s => serif.test(css(s).fontFamily.split(',')[0].replace(/['"]/g, ''))))
+      if (serif.test(family) || accents.some(s => serif.test(css(s).fontFamily.split(',')[0].replace(/['"]/g, ''))))
         review('serif', h, 'Verify the brand or brief calls for this serif. Remove an ornamental font swap.');
     }
     for (const el of rendered('h1,h2,h3,p,strong,span,small,em,div').slice(0, 800)) {
       if ((el.children.length > 1 && !el.matches('h1,h2,p')) ||
-          el.closest('table,time,nav,form,pre,code,[role="grid"],[role="listbox"]')) continue;
+          el.closest(data)) continue;
       const s = text(el);
-      if (/^(?:0[1-9]|[1-9]\d)\s*[./—-]?$/.test(s) && !el.matches('div:has(> *)') && !el.closest('button,a'))
+      if (/^0[1-9]\s*[./—-]?$/.test(s) && !el.children.length && !el.closest('button,a,[aria-valuenow]'))
         review('ordinal', el, 'Is this a usable value? Remove decorative section numbering.');
       if (el.matches('h1,h2,p') && /(?:unlock (?:the|your) (?:future|full|power|potential)|designed (?:for|with) (?:the future|you in mind)|shaping the future|elevate your|where \w+ meets \w+|reimagine (?:what|your)|game.changing|seamlessly (?:connect|integrate)|supercharge your)/i.test(s))
         review('generic-copy', el, 'Replace the broad pitch with a detail a customer can verify.');
@@ -200,7 +231,7 @@ export function inspectPage({ width, kind }) {
   const bytes = resources.reduce((s, r) => s + r.encodedBodySize, nav?.encodedBodySize || 0);
   if (bytes > 4000000) review('weight', null, (bytes / 1e6).toFixed(1) + ' MB of measurable resources. Check the first screen and defer secondary media.');
   const firstView = el => rect(el).top < height && rect(el).bottom > 0 && rect(el).right > 0 && rect(el).left < innerWidth;
-  const title = headings.find(firstView);
+  const title = ui ? headings.find(firstView) : display.filter(firstView).sort((a, b) => typeSize(b) - typeSize(a))[0];
   const area = (el) => {
     const r = rect(el);
     return Math.max(0, Math.min(height, r.bottom) - Math.max(0, r.top)) * Math.max(0, Math.min(innerWidth, r.right) - Math.max(0, r.left));
