@@ -5,7 +5,7 @@
     node <skill>/scripts/direct.mjs dashboard "Compare wait times and resolve support tickets"
   kind: product, software (its marketing site), portfolio, place, site, dashboard (the actual tool).
   media: photo, film, work, model, ui, data, type. Omit when nothing has been provided.
-  Use your own short paraphrase of positive facts in English. German cues work too. No private text or shell syntax.
+  Use a short paraphrase of positive facts in English. German cues work too. Omit names, private text and shell syntax.
   Change --variant only for a different concept. The brief and variant reproduce the same starting point.
 */
 import './lib/help.mjs';
@@ -119,20 +119,34 @@ export function direct(kind, brief, { media, variant = 0 } = {}) {
   if (!Number.isSafeInteger(variant) || variant < 0) throw new Error('--variant takes a non-negative integer.');
   if (typeof brief !== 'string' || brief.length > 2000 || !normalize(brief)) throw new Error('Give a brief summary of the actual job (up to 2000 characters).');
   const facts = ' ' + normalize(brief) + ' ';
-  const seed = [kind, facts, media || ''].join('\n');
   const options = directions[kind].map((row) => ({
     ...row, hits: row.cues.filter((cue) => facts.includes(' ' + cue + ' '))
   })).filter((row) => !row.cues.length || row.hits.length);
-  const choice = ranked(options, seed, (row) => row.id)
-    .sort((a, b) => Math.min(3, b.hits.length) - Math.min(3, a.hits.length))[variant % options.length];
+  // A brand rename, word order or repeated term should not redraw a recognized problem.
+  // Keep the full paraphrase as entropy only when no material facts matched.
+  const signals = [...new Set(options.flatMap(row => row.hits))].sort();
+  const seed = [kind, signals.length ? signals.join('|') : facts, media || ''].join('\n');
+  const order = ranked(options, seed, row => row.id)
+    .sort((a, b) => Math.min(3, b.hits.length) - Math.min(3, a.hits.length));
+  const choice = order[variant % order.length];
+  // One decision must explain two independent facts. "Hotel" also matches an interior,
+  // but cannot carry a second idea by itself. A bare fallback doesn't imply capabilities.
+  const other = choice.hits.length && order.find(row => row.id !== choice.id &&
+    row.hits.some(hit => !choice.hits.some(h => (' ' + h + ' ').includes(' ' + hit + ' ') ||
+      (' ' + hit + ' ').includes(' ' + h + ' '))));
   const frames = ranked(studies[kind], 'view\n' + seed, (s) => s);
   const study = frames[variant % frames.length];
-  return { kind, id: choice.id, cues: choice.hits.slice(0, 3), idea: choice.idea, study, ...(media && { material: material[media] }), test: choice.test };
+  return {
+    kind, id: choice.id, cues: choice.hits.slice(0, 3), idea: choice.idea,
+    ...(other && { link: { id: other.id, text: other.join } }),
+    study, ...(media && { material: material[media] }), test: choice.test
+  };
 }
 
-export function printDirection({ cues, idea, study, material, test }) {
+export function printDirection({ cues, idea, link, study, material, test }) {
   return [
     (cues.length ? '[' + cues.join(' · ') + '] ' : '') + idea,
+    link && link.text,
     study,
     material,
     test

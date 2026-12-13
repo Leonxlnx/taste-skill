@@ -49,6 +49,28 @@ for (const [kind, brief, id] of briefs) {
   assert(!printDirection(d).includes('undefined'));
 }
 
+// A second fact changes the work itself. Merely renaming or rephrasing a recognized
+// brief doesn't. No adjacent discipline is manufactured from a single ambiguous noun.
+for (const [kind, a, b] of [
+  ['product', 'machined single block', 'dimmable lamp'],
+  ['software', 'trace latency', 'incident history'],
+  ['portfolio', 'architects buildings', 'retrospective archive'],
+  ['place', 'guesthouse accommodation', 'river trail'],
+  ['site', 'consulting service', 'research study'],
+  ['dashboard', 'calendar reservations', 'contacts']
+]) {
+  const idea = direct(kind, 'Lino ' + a + ' ' + b);
+  assert(idea.link?.text && idea.link.id !== idea.id, 'join two facts ' + kind);
+  assert.deepEqual(idea, direct(kind, b + ' ' + a + ' ' + b + ' Weide'));
+  assert.notDeepEqual(idea, direct(kind, 'Lino ' + a));
+  assert.notDeepEqual(idea, direct(kind, 'Lino ' + a + ' ' + b, { media: 'film' }));
+  assert(printDirection(idea).includes(idea.link.text));
+}
+assert(!direct('place', 'hotel').link);
+assert(!direct('product', 'lamp lamp lamp').link);
+assert(!direct('software', 'command line').link);
+assert(!direct('site', 'anything').link);
+
 // Equal opportunity among equally plausible directions, even with no recognizable cues.
 // Brands cannot silently manufacture capabilities. Ties must not resolve in file order.
 let longest = 0;
@@ -69,6 +91,7 @@ for (const [kind, rows] of Object.entries(directions)) {
     assert(!ids.has(row.id), 'duplicate direction id ' + row.id);
     ids.add(row.id);
     assert.equal(new Set(row.cues).size, row.cues.length, row.id);
+    assert.equal(Boolean(row.join), row.cues.length > 0, 'secondary use of ' + row.id);
     // Each entry must actually be reachable by its own supplied facts.
     const facts = row.cues.join(', ') || 'Untitled';
     const eligible = rows.filter(r => !r.cues.length || r.cues.some(c => (' ' + facts.replaceAll(',', '') + ' ').includes(' ' + c + ' ')));
@@ -76,6 +99,7 @@ for (const [kind, rows] of Object.entries(directions)) {
     for (let variant = 0; variant < eligible.length; variant++) {
       const d = direct(kind, facts, { variant, media: 'photo' });
       assert(!taken.has(d.id), 'repeated early ' + d.id);
+      if (d.link) assert(d.link.id !== d.id && d.link.text && d.cues.length);
       taken.add(d.id);
       const note = printDirection(d);
       assert(note.includes(d.material) && note.includes(d.idea) && note.includes(d.test));
