@@ -1,12 +1,12 @@
 # 2.6 field notes
 
-Twenty-eight independent builds across eight briefs surfaced different problems. A strong prompt without the skill produced the preferred first lamp page. A 2.6 build made a software demo more informative and another made a printed book easier to inspect on a phone. An interactive dashboard took longer with the skill. None of these observations predicts a success rate.
+Thirty independent builds across nine briefs surfaced different problems. A strong prompt without the skill produced the preferred first lamp page. A 2.6 build made a software demo more informative and another made a printed book easier to inspect on a phone. An interactive dashboard took longer with the skill. None of these observations predicts a success rate.
 
 ## What was compared
 
-Fresh builders worked from the same material for each brief, using local HTML, CSS and JavaScript. No templates in the control, no network, image generation, third-party motion packages or live transactions. The control explicitly asked for art direction, an original interaction, responsive working controls, a browser inspection and a revision. The other builders followed the named version. The first two briefs had no product or brand assets. The next four supplied a day of bookings, five original print works, a course with seven winter photographs, and two weeks of readership data. The seventh used four unmodified Hiroshige prints with credits from the [Cleveland Museum of Art](https://www.clevelandart.org/open-access). The eighth supplied Andy Clymer’s three [Tilt](https://fonts.withgoogle.com/tilt) fonts, a catalog and the license.
+Fresh builders worked from the same material for each brief, using local HTML, CSS and JavaScript. No templates in the control, no network, image generation, third-party motion packages or live transactions. The control explicitly asked for art direction, an original interaction, responsive working controls, a browser inspection and a revision. The other builders followed the named version. The first two briefs had no product or brand assets. The next four supplied a day of bookings, five original print works, a course with seven winter photographs, and two weeks of readership data. The seventh used four unmodified Hiroshige prints with credits from the [Cleveland Museum of Art](https://www.clevelandart.org/open-access). The eighth supplied Andy Clymer’s three [Tilt](https://fonts.withgoogle.com/tilt) fonts, a catalog and the license. The print review desk used four sample jobs, nine SVG proofs and the previous revisions’ feedback.
 
-The [review procedure](compare.md) used 1440 × 900 and 390 × 844 captures, detail crops, scroll sheets and the results of operating a common workflow. Independent model reviewers saw anonymized stills and three reference sheets per comparison for the lamp, tracing, print and workshop briefs. We checked their visual identifiers against the keys. The readership review used anonymous stills and an editorial analytics reference. The scheduling, museum and type comparisons report task observations. No human panel, hardware touch testing or production services were involved.
+The [review procedure](compare.md) used 1440 × 900 and 390 × 844 captures, detail crops, scroll sheets and the results of operating a common workflow. Independent model reviewers saw anonymized stills and three reference sheets per comparison for the lamp, tracing, print and workshop briefs. We checked their visual identifiers against the keys. The readership review used anonymous stills and an editorial analytics reference. The scheduling, museum, type and proofing comparisons report task observations. No human panel, hardware touch testing or production services were involved.
 
 ### Approximate elapsed minutes, including implementation and checks
 
@@ -20,10 +20,15 @@ The [review procedure](compare.md) used 1440 × 900 and 390 × 844 captures, det
 | Editorial analytics | — | 36 | 37, 28 |
 | Online exhibition | — | 59 | 57 |
 | Variable type feature | — | 48 | 47 |
+| Print review desk | — | 67 | 32 |
 
-The earlier version used the full kit at `6043aa2b`. The first four candidates on each marketing brief used portable snapshots at `612a4f21`, `0767795a`, `3375167c` and `517da75b`. The next lamp used `53a635fe`. The latest lamp, tracer and exhibition used `19a1ad16`. The board used `1a27a862` and the portfolio used `3375167c`. The workshop used `9db3ec78` and the reading reports used `53a635fe` and `19a1ad16`. The type feature used `ef6627c5`.
+The earlier version used the full kit at `6043aa2b`. The first four candidates on each marketing brief used portable snapshots at `612a4f21`, `0767795a`, `3375167c` and `517da75b`. The next lamp used `53a635fe`. The latest lamp, tracer and exhibition used `19a1ad16`. The board used `1a27a862` and the portfolio used `3375167c`. The workshop used `9db3ec78` and the reading reports used `53a635fe` and `19a1ad16`. The type feature used `ef6627c5` and the proofing desk used `31549d9b`.
 
 The times come from the builders' own logs. The computer was shared, process priority and the number of checks varied, and the 100-minute ceiling affected the older runs. The lamp's second gate round timed out with oversized media. The tracer passed its second round with warnings. Treat these as individual runs. The table cannot isolate a speed advantage or estimate cost.
+
+### Size of the saved page
+
+For each brief, count `index.html` plus each local stylesheet and script linked directly from it, once per file. Sum the first 2.6 run for each brief and the matching strong prompt. Using `o200k_base` with LF line endings, we counted 152,675 tokens for 2.6 and 209,991 for the strong prompt. Taking the largest 2.6 run per brief instead gives 165,916. The measure includes inline data and misses assets loaded indirectly. It excludes abandoned code, revision history, context and tool calls. It cannot tell us the cost or total token use of a session.
 
 ## What changed a decision
 
@@ -47,7 +52,11 @@ In each build we followed a hand reaching for a hat, enlarged the print, opened 
 
 We tried a diagonal drag and opened the CSS for `Grüße & 20%` at the two opposite limits. The font, text and rotations survived reopening a local link in both builds at 1440, 390 and 320 px. At these extreme angles the letters themselves overlap. We checked the files inside the downloads against the originals and used a stand-in for the clipboard. One author had written a separate font reader which failed on mixed encodings. The asset preview now asks the browser for the axes and draws each one against the same sample.
 
+**Proofing.** The poster changed two dates but left the performer’s name as Karin after the editor asked for Kairn. Both builds showed the same letters in the same part of each version. The control measured nearby type to frame the pair. The first 2.6 build used crops specific to the job. At 320 px on the control, moving quickly from an approval to an earlier version of a different proof left a temporary confirmation over most of the new comment. Its side-by-side pass comparison stacked into two complete tickets. The 2.6 build showed the gate change clearly with a smaller combined view.
+
 ## Following up on repetition
+
+The proofing desks both gave 264 px of a 1440 px window to the job queue. Each displayed one matched pair of details at a time. The layout comparison raised a similarity hint. In a separate 40-minute run at `3ae4252f`, we fixed the direction to give each comment its own pair. The opening showed three pairs at 1440 px and two at both 390 and 320 px. That made the spelling issue visible before touching anything. The queue moved behind a button and the phone needed a second view to see the whole poster. All three kept a draft on the right proof after switching jobs, retained a change request across reload, undid it, approved the corrected pass and moved to the next unresolved sleeve. The experiment measures visibility and workflow, with no human reading-time test.
 
 The next two lamps both opened on a brushed metal edge. Scrolling carried the chosen finish into a complete lamp. One let the visitor rotate it. The other showed how the number of hours spent reading each evening changed the estimated years of use. A disc on a straight post finally broke the recurring bent arm. Both lamps still stood over a book on a dark desk and started at 74% and 72% brightness.
 
