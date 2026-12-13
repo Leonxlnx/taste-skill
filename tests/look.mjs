@@ -164,7 +164,7 @@ try {
   assert.equal(omitted, 2);
   assert.deepEqual(sources.map(im => im.name).sort(), labels.sort());
   for (const args of [['--assets', 'demo.html'], ['--assets', 'art', 'demo.html'], ['--assets', 'art', '--task', 'demo.json'],
-    ['--assets', 'art', '--name', '../outside'], ['--assets', 'art', '--at', '320'], ['--assets', 'art', '--json']]) await run(args, 2);
+    ['--assets', 'art', '--name', '../outside'], ['--assets', 'art', '--at', '320'], ['--assets', 'art', '--full'], ['--assets', 'art', '--json']]) await run(args, 2);
   const many = path.join(source, 'batch');
   fs.mkdirSync(many);
   for (let i = 0; i < 29; i++) fs.writeFileSync(path.join(many, i + '.svg'), svg);
@@ -513,6 +513,30 @@ try {
     assert(!held.views[1].shape.tones);
     console.log('ok - scroll strip distinguishes a held picture from motion inside the same box');
 
+    // Everything below the opening is subject to the same visual review.
+    const copy = '<p>A workshop for families choosing when to visit the centre.</p>';
+    const part = (n) => '<section><h2>Session ' + n + '</h2>' + copy + '</section>';
+    const band = '<section><h1>Study visits</h1>' + copy + '</section>';
+    write('depth.html', '<nav>' + part(1) + '</nav><main>' + band +
+      '<form>' + [1, 2, 3].map(part).join('') + '</form>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr">' + [4, 5].map(part).join('') + '</div>' +
+      '<section hidden>Hidden</section><dialog>' + part(6) + '</dialog>' +
+      '<section aria-hidden="true">Ghost</section><section></section>' +
+      '</main><footer>' + part(7) + '</footer><style>section{min-height:180px;padding:12px}</style>');
+    const short = await run(['depth.html', '--full', '--at', '1440', '--name', 'short'], 0);
+    const limited = read('short').views[0];
+    assert.match(short, /REVIEW depth/);
+    assert.equal(limited.shape.bands.length, 3);
+    assert(limited.findings.some(f => f.level === 'review' && f.code === 'depth'));
+    assert(!JSON.stringify(limited).includes('Study visits'));
+    write('depth-full.html', '<main><div><section>' + band + Array.from({ length: 7 }, (_, i) => part(i)).join('') +
+      '</section></div></main><style>section{min-height:224px;padding:8px}</style>');
+    const fullNote = await run(['depth-full.html', '--full', '--quick', '--name', 'full'], 0);
+    assert(!fullNote.includes('REVIEW depth'));
+    assert(read('full').views.every(v => v.shape.bands.length === 8 && v.frames.length > 1));
+    assert(!held.views.some(v => v.shape.bands), 'ordinary strips keep their current scope');
+    console.log('ok - page depth groups a form and side-by-side sections, skips overlays, footer and empty wrappers');
+
     write('good.html', '<main><section><h1>Binding requests</h1><button aria-label="Filter by owner">Filter</button>' +
       '<a href="#work">Current work</a></section><section id="work"><h2>Case binding</h2>' +
       '<table><tr><th>Title</th><th>Copies</th></tr><tr><td>Ash</td><td>01</td></tr></table></section>' +
@@ -524,6 +548,7 @@ try {
     assert.deepEqual(good.views.map(v => v.width), [1440, 390]);
     assert(good.views.every(v => v.controls >= 3 && v.samples > 0 && v.frames.length > 1));
     assert.deepEqual(good.views.flatMap(v => v.findings), []);
+    assert(good.views.every(v => !v.shape.bands));
     assert.equal(good.overview, 'overview.jpg');
     images('good', ['desktop','phone','overview']);
     await run([...args, '--strip', '--against', path.join(base, 'good/report.json')], 0);

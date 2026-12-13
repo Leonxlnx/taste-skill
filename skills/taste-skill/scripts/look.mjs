@@ -16,6 +16,8 @@
   Opens fresh 1440, 390, 1024, 768 and 320 views. 320 also requests reduced motion.
   --quick uses 1440 and 390 for a revision. --at 320 checks just that preset, including tasks.
   Or use --at 820x1180 (width 280–1920, height 320–1440). Widths below 600 emulate touch.
+  --full adds --strip and estimates page depth for full websites and landing pages.
+  Review the section starts in views[].shape.bands against the sheet. Forms count once.
   --strip takes more scroll samples. Review headings lost over imagery and pinned visuals
   with little visible change. Stills cannot show playback. --wait 800 adds milliseconds
   before sampling each view (0 to 5000). A large visible aria-busy region gets up to
@@ -63,12 +65,13 @@ const local = (url) => ['http:', 'https:'].includes(url.protocol) &&
 function options() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
     root: { type: 'string' }, name: { type: 'string' }, kind: { type: 'string', default: 'site' },
-    quick: { type: 'boolean' }, strip: { type: 'boolean' }, wait: { type: 'string', default: '0' },
+    quick: { type: 'boolean' }, full: { type: 'boolean' }, strip: { type: 'boolean' }, wait: { type: 'string', default: '0' },
     at: { type: 'string' }, motion: { type: 'string' },
     json: { type: 'boolean' }, against: { type: 'string' }, task: { type: 'string', multiple: true }, assets: { type: 'string' }
   } });
   if (values.name !== undefined && !/^[a-z0-9][a-z0-9_-]{0,47}$/i.test(values.name))
     throw Error('--name takes a short folder name with letters, digits, - or _.');
+  if (values.full) values.strip = true;
   if (values.assets !== undefined) {
     if (!values.assets || positionals.length || values.motion !== undefined || values.strip || values.quick || values.at !== undefined || values.root !== undefined ||
         values.against !== undefined || values.task !== undefined || values.json || values.wait !== '0' || values.kind !== 'site')
@@ -326,7 +329,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock) {
     const ready = await run(settle, options.wait);
     if (ready.url !== new URL(url).origin) throw Error('The local project redirected to a different origin.');
     clock.step(width + 'px inspection');
-    const view = await run(inspectPage, { width, kind: options.kind });
+    const view = await run(inspectPage, { width, kind: options.kind, full: !!options.full && !task && shots });
     if (ready.busy) view.findings.push({ level: 'review', code: 'busy', where: 'page', what: 'A large visible region still reports aria-busy. Check the finished view with --wait or inspect the loading state.' });
     if (ready.fontsPending) view.findings.push({ level: 'review', code: 'font', where: 'page', what: 'Fonts were still loading. Check the capture against the final type.' });
     view.inspectMs = Date.now() - started;

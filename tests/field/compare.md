@@ -16,6 +16,10 @@ Keep every build, including timeouts and broken ones. Log builder minutes separa
 
 ## Look before you vote
 
+For complete websites and landing pages, run `look.mjs index.html --kind site --full` with the actual kind. List the decisions or discoveries in page order as you inspect the strip. Look for at least eight independent sections including the opening, unless the brief asks for a shorter format. Count a purchase form once even if it has separate fields for size, date and gift options. Count a gallery once even if its thumbnails stack on a phone. Do not count the header, footer or dialogs.
+
+The optional depth hint estimates vertical starts from visible groups and headings. See `views[].shape.bands` for their approximate positions in pixels. A long pinned sequence, a layout without headings, horizontal pages or content loaded on scroll need direct inspection. The tool cannot decide whether a section earns its place. Keep this length criterion out of task screens.
+
 Capture the same 1440 × 900 and 390 × 844 entry views, one close crop of the main subject, and the same task at rest and after a choice. On a scrolling page take a strip through the transitions or a recording at normal speed. On a dashboard exercise a filter, a selection and the return to work. Test 320px, keyboard and reduced motion separately.
 
 Shuffle the submissions. Hide the build method, filenames and timings. Keep the brief. Place the anonymous work beside three references with the same design problem. Show references at the same scale. Identify the reference set so nobody has to guess which brand is famous. Judge only what you can actually see or operate.

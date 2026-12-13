@@ -1,6 +1,6 @@
 // Serialized into a Chrome isolated world by look.mjs. Return geometry and small closed-vocabulary
 // findings. No project copy, data values, URLs or browser code become commands or report paths.
-export function inspectPage({ width, kind }) {
+export function inspectPage({ width, kind, full = false }) {
   const page = document.scrollingElement || document.documentElement;
   const height = innerHeight;
   const findings = [];
@@ -231,6 +231,53 @@ export function inspectPage({ width, kind }) {
     if (!actions.length) review('static', null, 'No visible controls detected. Verify the main task can actually be completed.');
   }
 
+  // A full page needs distinct destinations in the scroll. Approximate their
+  // positions from the rendered layout, never by counting section tags. A
+  // row of cards, one purchase form or a group of disclosures reads together.
+  // Keep the result advisory. A visual sequence may have no headings at all.
+  const bands = [];
+  if (full && !ui) {
+    const skip = 'nav,footer,dialog,[role="navigation"],[role="contentinfo"],[role="dialog"],[aria-hidden="true"],[hidden]';
+    const group = 'form,[role="form"],ul,ol,[role="list"],[role="tabpanel"]';
+    const scope = 'article,section,[role="region"]';
+    const blocks = new Set();
+    const markers = list(scope + ',form,h1,h2,[role="heading"][aria-level="2"],main > figure,main > video').slice(0, 480);
+    for (const el of markers) {
+      if (!visible(el) || el.closest(skip)) continue;
+      const owner = el.closest(group);
+      const region = el.closest(scope);
+      let block = owner || region || el;
+      if (!owner && el === region && el.querySelector(scope + ',form')) {
+        // Ignore a large wrapper. Its own heading still counts if it introduces content.
+        continue;
+      }
+      if (!owner && el.matches('h1,h2,[role="heading"]')) {
+        if (el.closest('details, summary, table, [role="tablist"]')) continue;
+        if (!text(el)) continue;
+        if (!region || region.querySelector(scope + ',form')) {
+          const parent = el.parentElement;
+          block = parent && !parent.matches('main,body,[role="main"]') && parent.querySelectorAll('h1,h2').length === 1 ? parent : el;
+        }
+      }
+      if (visible(block) && !block.closest(skip)) blocks.add(block);
+    }
+    const starts = [];
+    for (const el of blocks) {
+      const r = rect(el);
+      if (r.right <= 0 || r.left >= innerWidth || r.top + scrollY < -height || css(el).position === 'fixed') continue;
+      const lead = el.matches('h1,h2,[role="heading"]');
+      if (!lead && (r.height < 96 || r.width < width * .26)) continue;
+      if (!lead && !el.matches('video') && !text(el) && !el.querySelector('img,video,canvas,figure,[role="img"],input,svg') &&
+          !css(el).backgroundImage.includes('url(')) continue;
+      starts.push(Math.max(0, Math.round(r.top + scrollY)));
+    }
+    for (const top of starts.sort((a, b) => a - b)) {
+      if (!bands.length || top - bands.at(-1) >= Math.min(140, height * .18)) bands.push(top);
+    }
+    if (bands.length < 8)
+      review('depth', null, 'Fewer than eight likely sections. Count distinct answers in the scroll. A form, gallery or comparison counts once. Develop missing content without padding.');
+  }
+
   const nav = performance.getEntriesByType('navigation')[0];
   const resources = performance.getEntriesByType('resource');
   const bytes = resources.reduce((s, r) => s + r.encodedBodySize, nav?.encodedBodySize || 0);
@@ -253,6 +300,7 @@ export function inspectPage({ width, kind }) {
   const sections = rendered('main > section, body > section, main > article');
   const headline = title && text(title);
   const shape = {
+    ...(full && !ui && { bands: bands.slice(0, 40) }),
     heading: box(title),
     ...(headline && /[?？]$/.test(headline) ? { question: true, numbered: /\p{Nd}/u.test(headline) } : {}),
     media: visual && area(visual) > 0.04 * height * innerWidth ? box(visual) : null,
