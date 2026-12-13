@@ -348,7 +348,7 @@
     },
     {
       "id": "calendar",
-      "cues": ["festival", "events", "exhibition", "performances", "program", "programme", "concert", "talks", "schedule", "workshops", "conference", "veranstaltungen", "programm", "ausstellung"],
+      "cues": ["festival", "events", "exhibition", "performances", "program", "programme", "concert", "talks", "schedule", "workshops", "conference", "event dates", "dates", "termine", "veranstaltungen", "programm", "ausstellung"],
       "join": "Keep one event and its time identifiable when the visitor switches between the whole programme and that occasion.",
       "idea": "Treat the programme as an invitation. Let one actual event occupy disproportionate space while the neighboring times remain easy to scan. Use the same event to connect the work to a visit.",
       "test": "On a phone, find an event and its day, local time, room and ticket path without decoding a poster. Avoid implying live availability."
@@ -362,7 +362,7 @@
     },
     {
       "id": "route",
-      "cues": ["trail", "walk", "route", "hiking", "train", "trip", "station", "island", "park", "river", "landscape", "wandern", "ausflug", "weg"],
+      "cues": ["trail", "walk", "route", "hiking", "train", "trip", "station", "island", "park", "river", "tour route", "wandern", "ausflug", "weg"],
       "join": "Let one real turn on the way there determine the reveal. Preserve a practical route for visitors who already know the place.",
       "idea": "Use the journey to measure the page. Put one real decision at each meaningful change of location. Let a distant view turn into a navigable place without inventing geography.",
       "test": "Try to plan a visit using only a phone. Make landmarks, order and the actual destination available without the map."
@@ -376,7 +376,7 @@
     },
     {
       "id": "membership",
-      "cues": ["membership", "class", "classes", "training", "course", "lesson", "fitness", "club", "kurse", "verein", "yoga", "training session", "memberships"],
+      "cues": ["membership", "class", "classes", "training", "course", "lesson", "lessons", "school", "schule", "kurs", "learn", "lernen", "fitness", "club", "kurse", "verein", "yoga", "training session", "memberships"],
       "join": "Put the first thing a newcomer will do in the same frame as the practical choice that gets them there.",
       "idea": "Frame a first visit from a newcomer's point of view. Place one concrete moment of participation beside what someone needs to know to join it.",
       "test": "Distinguish a single visit from a recurring commitment. Can a first-timer find a suitable session without learning insider terminology?"

@@ -35,6 +35,9 @@ const briefs = [
   ['place', 'Guesthouse with eight rooms, overnight stay includes breakfast', 'stay'],
   ['place', 'A cafe serving lunch from a seasonal menu', 'menu'],
   ['place', 'Exhibition with workshops and talks', 'calendar'],
+  ['place', 'Mountain landscape photography school with hands-on lessons', 'membership'],
+  ['place', 'Workshops in landscape photography with dates', 'calendar'],
+  ['place', 'Station on a hiking trail', 'route'],
   ['site', 'Research journal with results, findings and data from a survey', 'research'],
   ['site', 'Job listings in a searchable directory', 'collection-index'],
   ['site', 'A print magazine with long essays and interviews', 'reading'],
@@ -119,11 +122,17 @@ for (const [kind, brief] of [
   ['place', 'farm guesthouse and overnight stay'],
   ['site', 'science museum research and exhibitions']
 ]) {
-  const counts = new Map();
-  const { study: first, ...fixed } = direct(kind, brief);
+  const counts = new Map(), prompts = new Map();
+  const { study: first, prompt: source, ...fixed } = direct(kind, brief);
   for (let seed = 0; seed < 180; seed++) {
     const d = direct(kind, brief, { seed });
-    const { study, ...facts } = d;
+    const { study, prompt, ...facts } = d;
+    const note = printDirection(d);
+    longest = Math.max(longest, Buffer.byteLength(note));
+    if (kind === 'product' || kind === 'software') {
+      assert(prompt && note.includes(prompt));
+      prompts.set(prompt, (prompts.get(prompt) || 0) + 1);
+    } else assert(!prompt, 'no invented work in ' + kind);
     assert.deepEqual(facts, fixed);
     assert.deepEqual(d, direct(kind, brief, { seed }));
     assert(printDirection(d).startsWith(study));
@@ -132,6 +141,17 @@ for (const [kind, brief] of [
   assert.equal(counts.size, 10, 'all framing studies reachable for ' + kind);
   assert(Math.max(...counts.values()) < 36, 'over-represented framing for ' + kind);
   assert(first);
+  if (source) {
+    assert.equal(prompts.size, 18, 'all starter prompts reachable for ' + kind);
+    assert(Math.max(...prompts.values()) < 24, 'over-represented starter for ' + kind);
+    const variants = new Set(Array.from({ length: 18 }, (_, variant) => direct(kind, brief, { variant }).prompt));
+    assert.equal(variants.size, 18);
+    for (const media of ['photo', 'film', 'work', 'model', 'ui', 'data', 'type']) {
+      const shown = direct(kind, brief, { media });
+      assert(!shown.prompt, 'never suggest an invented source alongside supplied material');
+      for (const suggestion of prompts.keys()) assert(!printDirection(shown).includes(suggestion));
+    }
+  }
 }
 assert(longest < 900, 'direction grew to ' + longest + ' bytes');
 assert.equal(direct('dashboard', 'weatherproof shelter').cues.length, 0, 'match whole words');
@@ -148,4 +168,4 @@ for (const args of [['site', 'a', '--seed', '0x1'], ['site', 'a', '--seed', '429
   assert.equal(result.stdout, '');
 }
 assert.equal(run('--help').status, 0);
-console.log('ok - ' + briefs.length + ' jobs, ' + ids.size + ' reachable experiments, six distributions, at most ' + longest + ' bytes in sampled directions');
+console.log('ok - ' + briefs.length + ' jobs, ' + ids.size + ' reachable experiments, six distributions, 36 sample prompts, at most ' + longest + ' bytes in sampled directions');

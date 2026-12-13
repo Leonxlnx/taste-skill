@@ -171,7 +171,7 @@ node "<skill>/scripts/direct.mjs" dashboard "Recording studio room bookings, ses
 node "<skill>/scripts/direct.mjs" place "Recording studio rooms for private hire and rehearsal sessions"
 ```
 
-The direction connects two independent facts when it recognizes a useful pair. For instance, session timing and room capacity can shape the same booking decision. Omit names and private details. The first line proposes how to frame the opening. The working directory varies that line so that different projects with similar briefs can start differently. It keeps no history. Repeat from the same directory to reproduce the suggestion, use the same `--seed 17` in different folders to compare, or add `--variant 1` for an alternative. The builder can discard an idea that misses the point. New builds use the project’s own markup, assets and styling.
+The direction connects two independent facts when it recognizes a useful pair. For instance, session timing and room capacity can shape the same booking decision. Omit names and private details. The first line proposes how to frame the opening. The working directory varies the framing. For a product with an unspecified form or a software demo with no sample data, it can also suggest one starting point for invention. Supplying `--media` skips that suggestion. No history is stored. Repeat from the same directory to reproduce the suggestion, use the same `--seed 17` in different folders to compare, or add `--variant 1` for an alternative. The builder can discard an idea that misses the point. New builds use the project’s own markup, assets and styling.
 
 **Check the work.** Run this from the project directory on a built HTML page or replace the filename with a loopback development URL.
 

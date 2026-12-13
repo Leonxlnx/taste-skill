@@ -7,7 +7,8 @@
   media: photo, film, work, model, ui, data, type. Omit when nothing has been provided.
   Use a short paraphrase of positive facts in English. German cues work too. Omit names, private text and shell syntax.
   The same facts and variant reproduce the direction within a project. The working folder varies
-  only the framing study. Pass --seed 17 (any unsigned 32-bit integer) to repeat it across folders.
+  the framing and, when needed, a starting point for invention. Pass --seed 17 (any unsigned
+  32-bit integer) to repeat the experiment across folders.
 */
 import './lib/help.mjs';
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
@@ -94,6 +95,61 @@ const studies = {
   ]
 };
 
+// With no reference material a model tends to draw the same silhouette or invent the
+// same customer every time. Offer one physical relationship or one plausible workload.
+// These prompts never define the product, its customer or a supplied design.
+const sources = {
+  product: [
+    'the counterweight on a scale',
+    'the hollow under a stone arch',
+    'the lip of a pouring vessel',
+    'the steadying feet of a survey tripod',
+    'the way a keel steadies a boat',
+    'a sail held taut between sparse supports',
+    'the concave face of an acoustic shell',
+    'the nested halves of a spectacle case',
+    'the overhang of a station roof',
+    'a finger pad worn into the handle of a tool',
+    'the channel between two rails',
+    'the vanishing edge of a wing',
+    'the unequal sides of a book held open',
+    'a reed held in a mouthpiece',
+    'the weight gathered at the bottom of a vase',
+    'the section through a single stair tread',
+    'the rolled rim of a metal tray',
+    'the seam where two sheets of paper overlap'
+  ],
+  software: [
+    'an editor checking subtitles against speech',
+    'a passenger tracking the last connecting train',
+    'a fabric buyer comparing two dye lots',
+    'a mountain guide downloading an offline map',
+    'a teacher returning marked assignments',
+    'a group finding adjacent seats in a theater',
+    'a rider locating a bike with enough range',
+    'a designer inspecting a variable font',
+    'a team restoring an earlier drawing',
+    'a photographer selecting a contact sheet',
+    'a sound engineer lining up two takes',
+    'a broadcaster adding an instant replay',
+    'a technician opening a wind farm forecast',
+    'a curator searching faded manuscript scans',
+    'a dispatcher rerouting a collection',
+    'a library patron reserving the last copy',
+    'a studio rendering a new camera angle',
+    'a cook scaling a recipe for a full house'
+  ]
+};
+
+function invention(kind, seed, variant) {
+  const choices = sources[kind];
+  if (!choices) return;
+  const source = ranked(choices, 'source\n' + seed, s => s)[variant % choices.length];
+  return kind === 'product'
+    ? 'If inventing the form, borrow the structural logic of ' + source + '. Change the silhouette. Leave the analogy unnamed.'
+    : 'For an open-ended fictional demo, try ' + source + '. Derive the example values from that task. Keep any given use case.';
+}
+
 const material = {
   photo: 'Inspect the source at the final crop. Keep one light and grade, preserve the subject on a phone and credit the actual source.',
   film: 'Choose a deliberate poster and end frame. Make the story readable paused, on reduced motion and when playback fails.',
@@ -136,21 +192,23 @@ export function direct(kind, brief, { media, variant = 0, seed: frameSeed = 0 } 
   const other = choice.hits.length && order.find(row => row.id !== choice.id &&
     row.hits.some(hit => !choice.hits.some(h => (' ' + h + ' ').includes(' ' + hit + ' ') ||
       (' ' + hit + ' ').includes(' ' + h + ' '))));
-  const frames = ranked(studies[kind], 'view\n' + seed + '\n' + frameSeed, (s) => s);
+  const project = seed + '\n' + frameSeed;
+  const frames = ranked(studies[kind], 'view\n' + project, (s) => s);
+  const prompt = !media && invention(kind, project, variant);
   const study = frames[variant % frames.length];
   return {
     kind, id: choice.id, cues: choice.hits.slice(0, 3), idea: choice.idea,
     ...(other && { link: { id: other.id, text: other.join } }),
-    study, ...(media && { material: material[media] }), test: choice.test
+    study, ...(prompt && { prompt }), ...(media && { material: material[media] }), test: choice.test
   };
 }
 
-export function printDirection({ cues, idea, link, study, material, test }) {
+export function printDirection({ cues, idea, link, study, prompt, material, test }) {
   return [
     study,
     (cues.length ? '[' + cues.join(' · ') + '] ' : '') + idea,
     link && link.text,
-    material,
+    prompt || material,
     test
   ].filter(Boolean).join('\n');
 }
