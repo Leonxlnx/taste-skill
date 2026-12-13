@@ -20,8 +20,12 @@
   See .taste-skill/look[/name]/story.jpg, report.json and each opening image (view.image).
   A local file may include a query or #route. Scroll samples start where the link lands.
   --against compares layout at matching sizes, light, accent and headline questions with a previous report.
+  --motion 0:1600 records a scroll between absolute document positions in CSS px. Either
+  direction. Up to three viewport heights. Desktop wheel and phone swipes, or use --at.
+  Review the animated WebP files named in views[].motion.file and timed samples in story.jpg
+  (in motion.jpg when combined with --strip). Only for trusted offline HTML without live actions.
   --task path.json captures a workflow on desktop and phone. Repeat for up to three independent
-  workflows in one browser. Each starts in a fresh context. Add --strip to save scroll views too.
+  workflows in one browser. Each starts in a fresh context. Add --strip or --motion for scroll views.
   story.jpg holds the scroll views when requested or the first task otherwise. Each additional
   sheet is task-N.jpg, numbered by argument order. Use the filenames in the current report.
   Only for a trusted, fully offline HTML fixture with no live actions. Do not use a server URL.
@@ -56,13 +60,13 @@ function options() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
     root: { type: 'string' }, name: { type: 'string' }, kind: { type: 'string', default: 'site' },
     quick: { type: 'boolean' }, strip: { type: 'boolean' }, wait: { type: 'string', default: '0' },
-    at: { type: 'string' },
+    at: { type: 'string' }, motion: { type: 'string' },
     json: { type: 'boolean' }, against: { type: 'string' }, task: { type: 'string', multiple: true }, assets: { type: 'string' }
   } });
   if (values.name !== undefined && !/^[a-z0-9][a-z0-9_-]{0,47}$/i.test(values.name))
     throw Error('--name takes a short folder name with letters, digits, - or _.');
   if (values.assets !== undefined) {
-    if (!values.assets || positionals.length || values.strip || values.quick || values.at !== undefined || values.root !== undefined ||
+    if (!values.assets || positionals.length || values.motion !== undefined || values.strip || values.quick || values.at !== undefined || values.root !== undefined ||
         values.against !== undefined || values.task !== undefined || values.json || values.wait !== '0' || values.kind !== 'site')
       throw Error('Use --assets folder with only an optional --name.');
     return { assets: values.assets, name: values.name };
@@ -79,6 +83,13 @@ function options() {
     values.at = [w, h];
   }
   if (!/^\d+$/.test(values.wait) || Number(values.wait) > 5000) throw Error('--wait takes 0 to 5000 milliseconds.');
+  if (values.motion !== undefined) {
+    if (/^[a-z][\w+.-]*:\/\//i.test(positionals[0])) throw Error('Use --motion on a local HTML file.');
+    const range = values.motion.split(':').map(Number);
+    if (!/^\d{1,6}:\d{1,6}$/.test(values.motion) || Math.abs(range[1] - range[0]) < 32)
+      throw Error('Use --motion 0:1600 with two positions between 0 and 999999, at least 32px apart.');
+    values.motion = range;
+  }
   if (values.task !== undefined) {
     if (/^[a-z][\w+.-]*:\/\//i.test(positionals[0])) throw Error('Use --task on a local HTML file.');
     if (values.task.length > 3) throw Error('Use at most three --task files per run.');
@@ -277,7 +288,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock) {
   const events = observe(browser, tab);
   let requests;
   try {
-    if (options.task) requests = await localRequests(browser, tab, url);
+    if (options.task || options.motion) requests = await localRequests(browser, tab, url);
     await Promise.all([
       call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile }),
       call('Emulation.setTouchEmulationEnabled', { enabled: mobile }),
@@ -303,7 +314,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock) {
       photos[image] = Buffer.from(data, 'base64');
     } else {
       const start = ready.offset;
-      const points = task ? [0] : positions(height, Math.max(0, view.scroll - start), mobile, options.strip);
+      const points = task || (options.motion && !options.strip) ? [0] : positions(height, Math.max(0, view.scroll - start), mobile, options.strip);
       view.frames = [];
       const checkInk = !!options.strip && !task;
       const track = checkInk && options.kind !== 'dashboard' && points.length >= 3;
@@ -315,6 +326,20 @@ async function measure(browser, tab, url, size, options, pass, photos, clock) {
         if (point === 0 && pass.name === 'story') photos[image] = Buffer.from(data, 'base64');
         frames.push({ width, height, y, data, hold, ink, ...(task && { step: 0 }) });
         view.frames.push(y);
+        // Record before other scroll positions have triggered a one-time entrance.
+        if (options.motion && !task && !point) {
+          clock.step(width + 'px motion');
+          const { record, samples } = await import('./lib/look-motion.mjs');
+          const clip = await record({ browser, tab, run, move, view, range: options.motion, name: image });
+          if (clip) {
+            pass.clips.push(clip);
+            const same = Math.abs(clip.frames[0].y - y) < 3;
+            const selected = samples(clip.frames, (mobile ? 6 : 9) - (same || options.strip ? 0 : 1));
+            if (same && !options.strip) frames.pop();
+            (options.strip ? pass.timed : frames).push(...selected);
+            view.motion.samples = selected.map(f => [f.ms, f.y]);
+          }
+        }
       }
       if (task) {
         const capture = async (step, failed) => {
@@ -326,7 +351,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock) {
     }
     if (requests?.blocked()) view.findings.push({
       level: 'review', code: 'offline', where: 'browser',
-      what: 'Blocked nonlocal requests or writes during the task. Use a self-contained prototype with local data.'
+      what: 'Blocked nonlocal requests or writes during input. Use a self-contained prototype with local data.'
     });
     view.findings.push(...events.findings);
     view.elapsedMs = Date.now() - started;
@@ -344,9 +369,9 @@ async function run(options) {
   const proof = options.assets && await import('./lib/look-assets.mjs');
   const files = proof && proof.collectAssets(options.assets);
   const service = files ? {} : await serve(options);
-  const views = [], photos = {};
+  const views = [], photos = {}, playback = new Map();
   const passes = (options.task || []).map((task, index) => ({ task, index: index + 1, frames: [] }));
-  if (!passes.length || options.strip) passes.unshift({ frames: [] });
+  if (!passes.length || options.strip || options.motion) passes.unshift({ frames: [], clips: [], timed: [] });
   passes.forEach((pass, i) => { pass.name = i ? 'task-' + pass.index : 'story'; });
   let browser, readyMs, sampledMs;
   const clock = deadline({ name: 'look', page: 'the local view', ms: 120000, stop: () => browser?.kill(true) });
@@ -367,7 +392,7 @@ async function run(options) {
     };
     // A repeat navigation to a fragment can keep the same document. Start
     // those links fresh so every width sees the actual restored selection.
-    const shared = options.task || service.url.includes('#') ? null : await tabFor();
+    const shared = options.task || options.motion || service.url.includes('#') ? null : await tabFor();
     readyMs = Date.now() - start;
     for (const size of options.at ? [options.at] : options.quick ? sizes.slice(0, 2) : sizes) {
       const workflows = [];
@@ -420,6 +445,18 @@ async function run(options) {
       pass.frames.length = 0;
       contact ||= result;
     }
+    if (passes[0].clips?.length) {
+      const { encode } = await import('./lib/look-motion.mjs');
+      for (const clip of passes[0].clips) {
+        clock.step(clip.file + ' playback');
+        playback.set(clip.file, await encode(empty, clip.frames));
+        clip.frames.length = 0;
+      }
+      if (passes[0].timed.length) {
+        const { jpeg } = await empty.evaluate(sheet, passes[0].timed);
+        photos.motion = Buffer.from(jpeg, 'base64');
+      }
+    }
     if (contact.opening) Object.assign(views[0].shape, lightPattern(Buffer.from(contact.opening, 'base64')));
     for (const view of views) {
       const samples = contact.samples.filter(f => f.width === view.width);
@@ -445,9 +482,11 @@ async function run(options) {
   }
   const similarity = options.previous ? compareLayouts(views, options.previous.views) : undefined;
   const report = { format: 'taste-look/1', kind: options.kind, views, similarity, readyMs, sampledMs, elapsedMs: Date.now() - start };
+  if (playback.size) report.motionSheet = photos.motion ? 'motion.jpg' : 'story.jpg';
   if (options.task) report.taskSheets = passes.filter(p => p.task).map(p => p.name + '.jpg');
   const { message, broken } = summarize(report, out);
   for (const [name, data] of Object.entries(photos)) writeFile(path.join(out, name + '.jpg'), data);
+  for (const [file, data] of playback) writeFile(path.join(out, file), data);
   writeJson(path.join(out, 'report.json'), report);
   console.log(options.json ? JSON.stringify(report) : message);
   if (broken) process.exitCode = 1;

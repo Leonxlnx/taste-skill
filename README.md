@@ -188,7 +188,20 @@ The full check also saves the opening at each remaining size as `1024x768.jpg`, 
 
 To check a saved state, quote the local filename with its query or fragment. For example, `node "<skill>/scripts/look.mjs" "index.html#pair/rain/wind/marks" --name pair` opens that pair directly in a site that implements this route. Check that the selected work and controls agree. Scroll samples begin where the link lands. Keep private data out of addresses and workflow files.
 
-For motion, `--strip` takes more scroll samples. On storytelling pages it also flags a large pinned visual whose pixels barely change across several samples. Check the indicated scroll range during playback. Intentional holds are fine. It can miss subtle changes, short sequences and scenes driven by custom scroll containers.
+### Watch the transition
+
+`--strip` takes closer stills. It can flag lettering that disappears over an image and a large pinned visual that barely changes. An intentional pause can be fine. Check the indicated range in motion.
+
+For trusted local HTML with no live actions or network dependencies, record a short scroll in either direction. For example, watch the approach to a close-up and the way back on a phone.
+
+```bash
+node "<skill>/scripts/look.mjs" index.html --quick --motion 0:1600 --name approach
+node "<skill>/scripts/look.mjs" index.html --at 390 --motion 1600:0 --name return
+```
+
+Open the [animated WebP](https://developers.google.com/speed/webp/docs/riff_container#animation) files named in `views[].motion.file` and the timed samples in `story.jpg`. Add `--strip` to keep the full stills sequence in `story.jpg` and save timed samples as `motion.jpg`. These files stay local. No video encoder or extra install is needed.
+
+Offsets are absolute document positions in CSS pixels, at least 32 px apart. The browser tries a wheel gesture or touch swipes up to three screens. Review the measured start and end. A swallowed swipe, nested scroller or short page can prevent playback. Each clip keeps the timing of the sampled browser frames and pauses briefly before repeating. The computer, headless renderer and recorder can all affect timing. Verify smoothness on the intended device.
 
 Exit 1 identifies observed breakage and exit 2 an incomplete run. Review hints call for judgment. Inspect the work and try the primary task yourself. A screenshot cannot prove a workflow, a contrast sample cannot certify accessibility, and different geometry cannot guarantee originality. See the [comparison method](tests/field/compare.md) and [pilot results](tests/field/pilot.md), including where the strong prompt won.
 
@@ -217,7 +230,7 @@ To check several independent paths in one browser launch, repeat `--task` up to 
 node "<skill>/scripts/look.mjs" index.html --strip --task steps.json --task undo.json --name review
 ```
 
-This saves the scroll sheet as `story.jpg` and the two workflows as `task-1.jpg` and `task-2.jpg`. Without `--strip` the first task occupies `story.jpg`. Use the filenames in `report.json` under `taskSheets` for the current run. Each workflow gets fresh storage on each device. A failed step ends that path. The other paths still run.
+This saves the scroll sheet as `story.jpg` and the two workflows as `task-1.jpg` and `task-2.jpg`. Without `--strip` or `--motion` the first task occupies `story.jpg`. Use the filenames in `report.json` under `taskSheets` for the current run. Each workflow gets fresh storage on each device. A failed step ends that path. The other paths still run.
 
 - `tap` clicks or taps the center of one visible target, scrolling it into view if needed. For a hidden radio, tap its visible label. To place a pin, try `["tap","#art",20,70]` at 20% across and 70% down the artwork.
 - `["drag","#art",80,50,20,50]` moves left across that surface with a mouse on desktop and touch on the phone. Coordinates are whole percentages of the full target measured from its top left. Keep the gesture visible and at least eight pixels long. Check its effect with `see`.

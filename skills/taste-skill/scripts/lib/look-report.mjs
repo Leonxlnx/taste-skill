@@ -92,7 +92,8 @@ export async function sheet(frames) {
         samples.push(sample);
       }
       g.fillStyle = '#f6f7f8';
-      const caption = frame.step === undefined ? '↓ ' + frame.y + 'px' :
+      const caption = frame.ms !== undefined ? frame.ms + 'ms   ' + frame.y + 'px' :
+        frame.step === undefined ? '↓ ' + frame.y + 'px' :
         (frame.step === 0 ? 'Start' : (frame.failed ? 'Check step ' : 'Step ') + frame.step);
       g.fillText(frame.width + 'px     ' + caption, x, row.top + 16);
     }
@@ -244,7 +245,7 @@ export function summarize(report, out) {
   const byCode = new Map();
   for (const { width, findings } of report.views) {
     for (const f of findings) {
-      const key = f.level + ' ' + f.code + (['task', 'hold', 'ink'].includes(f.code) ? ' ' + f.where + ' ' + f.what : '');
+      const key = f.level + ' ' + f.code + (['task', 'hold', 'ink', 'motion'].includes(f.code) ? ' ' + f.where + ' ' + f.what : '');
       if (!byCode.has(key)) byCode.set(key, { ...f, widths: new Set() });
       byCode.get(key).widths.add(width);
     }
@@ -263,6 +264,8 @@ export function summarize(report, out) {
     'Looked at ' + report.views.map(v => v.width).join(', ') + 'px in ' + (report.elapsedMs / 1000).toFixed(1) +
       's. Open ' + out.replaceAll('\\', '/') + '/story.jpg.' + (images.length ? ' Detail in ' + images.join(', ') + '.' : ''),
     ...tasks,
+    ...report.views.filter(v => v.motion?.file).map(({ motion: m }) =>
+      'Watch ' + m.file + ' (' + m.start + ' to ' + m.end + 'px). Timed samples in ' + report.motionSheet + '.'),
     ...lines.slice(0, 8).map(f => f.level.toUpperCase() + ' ' + f.code + ' ' + [...f.widths].join('/') + ' ' + f.where + ' — ' + f.what),
     lines.length > 8 && 'Also in report.json — ' + lines.slice(8).map(f => f.code).join(', ') + '.',
     report.similarity?.inspect && 'REVIEW ' + (report.similarity.reason || 'Similar opening or rhythm.') + ' Compare both sheets. Does this job justify the same composition?',

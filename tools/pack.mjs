@@ -23,7 +23,7 @@ if (!name || !/^\d+\.\d+\.\d+$/.test(version)) throw Error('Check the skill name
 for (const file of [
   'library/directions.json',
   'scripts/direct.mjs', 'scripts/look.mjs',
-  ...['browser', 'deadline', 'files', 'help', 'look-assets', 'look-page', 'look-report', 'look-task', 'proc', 'serve'].map(s => 'scripts/lib/' + s + '.mjs')
+  ...['browser', 'deadline', 'files', 'help', 'look-assets', 'look-motion', 'look-page', 'look-report', 'look-task', 'proc', 'serve'].map(s => 'scripts/lib/' + s + '.mjs')
 ]) entries.set(file, skill(file));
 
 // ZIP32, one top-level folder, LF text, no platform-specific timestamps or external attributes.
