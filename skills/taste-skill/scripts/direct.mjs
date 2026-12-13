@@ -161,8 +161,8 @@ function invention(kind, seed, variant) {
   if (!choices) return;
   const source = ranked(choices, 'source\n' + seed, s => s)[variant % choices.length];
   return kind === 'product'
-    ? 'For an unspecified fictional product only, build the whole silhouette from this premise. ' + source
-    : 'If free to invent the demo, derive its values and words from this incident. ' + source;
+    ? 'For a fictional design only, commit to this silhouette and setting. Show use without the obvious prop. ' + source
+    : 'If free to invent a demo, draw the headline from inside this scene. Use its language for the benefit. ' + source;
 }
 
 const material = {

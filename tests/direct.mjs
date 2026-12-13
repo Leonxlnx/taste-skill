@@ -133,6 +133,7 @@ for (const [kind, brief] of [
     longest = Math.max(longest, Buffer.byteLength(note));
     if (kind === 'product' || kind === 'software') {
       assert(prompt && note.includes(prompt));
+      assert.match(prompt, kind === 'product' ? /fictional design only/ : /free to invent a demo/);
       prompts.set(prompt, (prompts.get(prompt) || 0) + 1);
     } else assert(!prompt, 'no invented work in ' + kind);
     assert.deepEqual(facts, fixed);
