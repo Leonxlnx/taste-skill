@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /*
   One design experiment for a fresh brief. Local and read-only. Node 22+.
-    node <skill>/scripts/direct.mjs <kind> "<short factual summary>" [--media photo] [--variant 1] [--json]
+    node <skill>/scripts/direct.mjs <kind> "<short factual summary>" [--media photo] [--variant 1] [--seed 17] [--json]
     node <skill>/scripts/direct.mjs dashboard "Compare wait times and resolve support tickets"
   kind: product, software (its marketing site), portfolio, place, site, dashboard (the actual tool).
   media: photo, film, work, model, ui, data, type. Omit when nothing has been provided.
   Use a short paraphrase of positive facts in English. German cues work too. Omit names, private text and shell syntax.
-  Change --variant only for a different concept. The brief and variant reproduce the same starting point.
+  The same facts and variant reproduce the direction within a project. The working folder varies
+  only the framing study. Pass --seed 17 (any unsigned 32-bit integer) to repeat it across folders.
 */
 import './lib/help.mjs';
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
@@ -17,31 +18,31 @@ import { fileURLToPath } from 'node:url';
 export const directions = JSON.parse(readFileSync(new URL('../library/directions.json', import.meta.url), 'utf8'));
 
 // A second, independent choice makes the same problem lead to different compositions.
-// No page order or aesthetic is encoded. Only one experiment reaches the builder.
+// Only one experiment reaches the builder. The material and brief can overrule it.
 const studies = {
   product: [
-    'Design from the receiving end. Show the imprint of use before zooming out to its cause.',
-    'Use a very close material study as the transition. Keep one recognizable edge fixed as scale changes.',
-    'Light the whole scene from one believable source. Use the shadow to explain the form where the outline cannot.',
-    'Let the product intrude on the grid. Fit type to a real void in its silhouette and check the smallest width separately.',
-    'Keep the camera still while a physical change reorganizes the rest of the frame. A visitor can interrupt and reverse it.',
-    'Compose a view for a specialist and a view for a first encounter. Find the detail that connects them.',
-    'Make one edge of the product the alignment for the decision beside it. Lose the container around both.',
-    'Use a single material at two distances. The second view should make the first one easier to judge.',
-    'Start with the item as used. Find a point of contact that can guide the next change of scale.',
-    'Reserve the strongest tonal difference for the exact part that does the work. Test the silhouette in grayscale.'
+    "Put the viewer where the product does its work, looking back at it. Build the opening around what that position lets a person notice. Give the object a clear silhouette from there.",
+    "Open much too close for a catalog photograph. Let a precise material detail take up most of the view. Carry that same edge into the whole object in one continuous change of scale.",
+    "Treat the opening as a plan view from directly above. Design a composition that reads at this angle alone, then change elevation when the visitor investigates.",
+    "Design around the empty shape inside or around the object. Place the most important live information in that space and let a real property determine its boundary.",
+    "Choose a bright, almost weightless setting for the first view. Use contact, reflection and a hard silhouette to make the mass convincing. Bring the surroundings into focus through use.",
+    "Compose the opening across one uninterrupted field. Let an edge of the object pass through a large, legible piece of typography. Preserve the word and the silhouette at phone width.",
+    "Give the opening two simultaneous viewing distances on the same object. Register one feature across both views and let the visitor move the point of inspection.",
+    "Start with the object's effect at full scale, extending to the edges of the screen. Reveal the source by following that effect backwards, with a direct route to see and buy it.",
+    "Build an opening a person can operate through the object itself. Keep context and action near the relevant part. Give the familiar buying controls their own place once the visitor is ready.",
+    "Use a visible construction detail to organize the opening. Make the finished item emerge from a physical relationship between two views. Be clear about any illustrative process."
   ],
   software: [
-    'Move an active selection out of a crowded context into reading distance. Keep its label in register.',
-    'Start with the finished artifact at full size. Reopen just the tool that made its distinctive detail.',
-    'Turn the most recognizable product gesture into navigation through the explanation. Keep a direct route past the demo.',
-    'Use the actual geometry of a record as the grid for the surrounding page. Delete the decorative browser frame.',
-    'Keep one input fixed as its consequences change. The person trying it should never have to hunt down the result.',
-    'Open mid-task. Let the visitor reverse a concrete operation and recover the original state.',
-    'Put a difficult, plausible example in the product. Give the part that resolves it more space than the product chrome.',
-    'Find the shortest path from question to answer. Use the change of focus along that path to set the tempo.',
-    'Carry a distinctive output fragment across the boundary of the demo and use it to start the next explanation.',
-    'Treat the first screen as a useful example someone could keep. Put the pitch in a supporting role.'
+    "Open on the consequence a user sees outside the tool. A precise incident leads back into its evidence. Design the way in so it becomes clear why someone would open the product.",
+    "Give the visitor the tool at working scale from the first frame. Make the explanation part of the task. Reclaim space for the result when they act.",
+    "Start in the middle of a consequential change. Make the fixed reference and the moving difference easy to distinguish in one view. Give the user a way to restore it.",
+    "Make the primary gesture do double duty as the way into the page. Keep a direct route to the product. Give the gesture a precise keyboard equivalent.",
+    "Start at a scale where a pattern is visible. Allow one anomalous element to unfold into the actual record in place. Keep its original position legible.",
+    "Build the opening around the artifact someone would send to a colleague. Compose it at reading size and trace one distinctive part back into the product.",
+    "Use the exact geometry of a record as the grid for the page itself. Place the live explanation where someone would pause to read that record.",
+    "Open on a small, answerable choice with its evidence already visible. Let the visitor's choice change the weight and scale of the composition.",
+    "Make the first view behave like a live demonstration in progress. Stop at an interesting instant that reads as a complete picture. Give the visitor control of time.",
+    "Find a spatial analogy for the hardest relationship to explain. Commit to its geometry across the entire opening. Keep quantities and states truthful even at the smallest size."
   ],
   portfolio: [
     'Build the transition around a shared shape in two actual works. Give each piece its own resting composition.',
@@ -113,10 +114,11 @@ function ranked(items, seed, key) {
 
 // Only content that fits enters the draw. A match earns priority over a general question.
 // Seeded ties avoid a first-item advantage. A new variant exhausts the relevant set before reuse.
-export function direct(kind, brief, { media, variant = 0 } = {}) {
+export function direct(kind, brief, { media, variant = 0, seed: frameSeed = 0 } = {}) {
   if (!Object.hasOwn(directions, kind)) throw new Error('Choose product, software, portfolio, place, site or dashboard.');
   if (media !== undefined && !Object.hasOwn(material, media)) throw new Error('Use photo, film, work, model, ui, data or type for --media.');
   if (!Number.isSafeInteger(variant) || variant < 0) throw new Error('--variant takes a non-negative integer.');
+  if (!Number.isInteger(frameSeed) || frameSeed < 0 || frameSeed > 0xffffffff) throw new Error('--seed takes an unsigned 32-bit integer.');
   if (typeof brief !== 'string' || brief.length > 2000 || !normalize(brief)) throw new Error('Give a brief summary of the actual job (up to 2000 characters).');
   const facts = ' ' + normalize(brief) + ' ';
   const options = directions[kind].map((row) => ({
@@ -134,7 +136,7 @@ export function direct(kind, brief, { media, variant = 0 } = {}) {
   const other = choice.hits.length && order.find(row => row.id !== choice.id &&
     row.hits.some(hit => !choice.hits.some(h => (' ' + h + ' ').includes(' ' + hit + ' ') ||
       (' ' + hit + ' ').includes(' ' + h + ' '))));
-  const frames = ranked(studies[kind], 'view\n' + seed, (s) => s);
+  const frames = ranked(studies[kind], 'view\n' + seed + '\n' + frameSeed, (s) => s);
   const study = frames[variant % frames.length];
   return {
     kind, id: choice.id, cues: choice.hits.slice(0, 3), idea: choice.idea,
@@ -145,9 +147,9 @@ export function direct(kind, brief, { media, variant = 0 } = {}) {
 
 export function printDirection({ cues, idea, link, study, material, test }) {
   return [
+    study,
     (cues.length ? '[' + cues.join(' · ') + '] ' : '') + idea,
     link && link.text,
-    study,
     material,
     test
   ].filter(Boolean).join('\n');
@@ -157,11 +159,15 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) &&
     realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   try {
     const { values, positionals } = parseArgs({
-      allowPositionals: true, options: { media: { type: 'string' }, variant: { type: 'string' }, json: { type: 'boolean' } }
+      allowPositionals: true, options: { media: { type: 'string' }, variant: { type: 'string' }, seed: { type: 'string' }, json: { type: 'boolean' } }
     });
     if (positionals.length !== 2) throw new Error('Usage: direct.mjs <kind> "<short factual summary>" [--media type] [--variant 1]');
     if (values.variant !== undefined && !/^\d+$/.test(values.variant)) throw new Error('--variant takes a non-negative integer.');
-    const result = direct(...positionals, { media: values.media, variant: Number(values.variant || 0) });
+    if (values.seed !== undefined && !/^\d+$/.test(values.seed)) throw new Error('--seed takes an unsigned 32-bit integer.');
+    // Different projects often ask for the same product. Vary the point of view without
+    // history files, changing brand facts, or printing or storing a local path.
+    const seed = values.seed === undefined ? hash(process.cwd()) : Number(values.seed);
+    const result = direct(...positionals, { media: values.media, variant: Number(values.variant || 0), seed });
     console.log(values.json ? JSON.stringify(result) : printDirection(result));
   } catch (error) {
     console.error('direct: ' + (error.code?.startsWith('ERR_PARSE_ARGS') ? 'Check the options with --help.' : error.message));

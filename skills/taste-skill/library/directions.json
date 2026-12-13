@@ -87,7 +87,7 @@
       "id": "time-cost",
       "cues": ["latency", "slow", "delay", "bottleneck", "trace", "tracing", "debugging", "profiling", "queue", "wartezeit", "langsam", "queues", "spans", "span", "slowest", "traces", "debug", "profiling tool", "opentelemetry", "latenz"],
       "join": "Leave the interval the person waits visibly uncompressed. Fit the explanation inside the time it refers to.",
-      "idea": "Use the delay itself as a measure of space. From the total time, move into the segment responsible, then into its cause. Reuse the same request and time origin throughout.",
+      "idea": "Show what the wait interrupts. Keep one request and time origin from first sign to responsible span. Make it possible to see which change would actually help.",
       "test": "Do the units and durations reconcile? The longest bar need not be the bottleneck when work overlaps."
     },
     {

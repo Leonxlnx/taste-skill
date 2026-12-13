@@ -28,11 +28,11 @@ node "<skill>/scripts/direct.mjs" <kind> "<subject, distinctive facts, desired a
 
 Use `dashboard` for the working tool, `software` for its marketing page, `portfolio` for a body of work, `product` for physical goods, `place` for visits, `site` otherwise. Add `--media photo|film|work|model|ui|data|type` only for material in hand.
 
-Invent **one event that makes two facts visible together**. Use the suggestion if it fits. Without Node, derive it from what visibly changes in use. If your opening still matches the prediction even mirrored or recolored, change the viewpoint and what the visitor does. Keep familiar controls. For a requested alternative change the organizing idea with `--variant 1`.
+Make the first instruction visible **in the opening frame**. Use it to change the composition itself. Folding it into a later section or secondary button leaves the default intact. If it conflicts with the brief, or without Node, invent a stronger experiment from two facts that interact. Keep familiar controls. Use `--variant 1` for another concept.
 
 ## Compose the experience
 
-* **Websites and landing pages.** Build the defining image or interaction first. Let the subject determine the space for type. A dedicated site needs a reason to explore beyond the purchase panel. Move from immediate recognition to a detail someone could only discover here. Keep a direct path to act. Cut any section that merely restates a claim.
+* **Websites and landing pages.** Build the defining image or interaction first. Let the subject determine the space for type. Resist separating the pitch and artwork into two predictable halves. Give visitors a reason to explore beyond the purchase panel. Move from immediate recognition to a detail someone could only discover here. Keep a direct path to act. Cut any section that merely restates a claim.
 * **Portfolios.** Let the work establish the identity and the project order express an opinion. Preserve native proportions. Move between range and detail without losing the selection, credits or route back. Keep contact within reach.
 * **Dashboards.** Start inside the task with a meaningful selection. Derive density from the decisions and comparisons, with aligned units and one legible scope. Make filters, totals, details and empty states agree. Preserve focus and context after an action. Skip decorative metrics and scroll effects.
 
@@ -43,7 +43,7 @@ For story motion, compose two strong resting views. Carry a recognizable detail 
 - Choose a sans with character. Serif only for a supplied identity or explicit direction. No italic accent word, eyebrow, uppercase mono label or decorative 01/02/03. Set display lines by eye, at most two even on a phone. Contrast dense and quiet areas.
 - Remove stock claims, repeated card trios, ornamental dividers, floating badges, glow and unrequested violet or neon. Keep interface icons one color. Preserve real status and data distinctions.
 - Give photographs one light and grade. Never mix them with hand-drawn illustration. Use suitable licensed material or supplied work. Use original code for diagrams, models and illustrations. No generated pictures. For missing assets design an honest fallback. Never pass a stand-in off as client work.
-- Write the shortest specific copy that preserves the facts. Name actions by their real outcome, including in prototypes. Label sample data. Never invent testimonials, partners, results or successful submissions.
+- Write the shortest specific copy that preserves the facts. Name actions by their real outcome, including in prototypes. Label sample data. Never invent endorsements, results, working install commands or successful submissions.
 
 ## Inspect and revise
 
@@ -55,4 +55,4 @@ Use a trusted local build or its loopback URL. For a framework export add `--roo
 
 Open `.taste-skill/look/story.jpg`, `desktop.jpg` and `phone.jpg`. Fix breakage. Check review hints in context. Test the main action, keyboard return and the narrowest view. Does the user's choice survive? For an offline HTML prototype with no live actions, `--quick --task steps.json` captures the workflow on desktop and phone. Use a short JSON array like `[["tap","#edit"],["see","dialog[open]"],["key","Escape"],["see","#edit:focus"]]`.
 
-Cover the name. Which part could only belong here? Compare the weakest crop and transition with a strong real reference at the same scale when available. Change the biggest weak decision, then recheck (`--quick` for desktop and phone, `--strip` for more scroll frames). A clean report says nothing about originality. Report the working result, verification and outstanding client inputs briefly.
+Mirror the opening. Does it match your prediction? Cover the name. Which part could only belong here? Compare the weakest crop and transition with a strong real reference at the same scale when available. Change the biggest weak decision, then recheck (`--quick` for desktop and phone, `--strip` for more scroll frames). A clean report says nothing about originality. Report the working result, verification and outstanding client inputs briefly.

@@ -109,13 +109,39 @@ for (const [kind, rows] of Object.entries(directions)) {
     assert(taken.has(row.id), 'unreachable ' + row.id);
   }
 }
+// Identical product briefs are a useful stress test. Frame variation must survive a
+// highly specific cue, without changing the product, its relationships or its proof.
+for (const [kind, brief] of [
+  ['product', 'machined reading lamp with a dimmer and three finishes'],
+  ['software', 'trace time spent in a queue on a slow request'],
+  ['dashboard', 'room calendar and reservations with a conflict'],
+  ['portfolio', 'artist retrospective and photography archive'],
+  ['place', 'farm guesthouse and overnight stay'],
+  ['site', 'science museum research and exhibitions']
+]) {
+  const counts = new Map();
+  const { study: first, ...fixed } = direct(kind, brief);
+  for (let seed = 0; seed < 180; seed++) {
+    const d = direct(kind, brief, { seed });
+    const { study, ...facts } = d;
+    assert.deepEqual(facts, fixed);
+    assert.deepEqual(d, direct(kind, brief, { seed }));
+    assert(printDirection(d).startsWith(study));
+    counts.set(study, (counts.get(study) || 0) + 1);
+  }
+  assert.equal(counts.size, 10, 'all framing studies reachable for ' + kind);
+  assert(Math.max(...counts.values()) < 36, 'over-represented framing for ' + kind);
+  assert(first);
+}
 assert(longest < 900, 'direction grew to ' + longest + ' bytes');
 assert.equal(direct('dashboard', 'weatherproof shelter').cues.length, 0, 'match whole words');
 const cmd = run('dashboard', 'support tickets confidential-customer-name', '--json', '--variant', '0');
 assert.equal(cmd.status, 0, cmd.stderr);
 assert(!cmd.stdout.includes('confidential-customer-name'));
 assert.equal(JSON.parse(cmd.stdout).id, 'triage');
-for (const args of [['constructor', 'test'], ['site', '??'], ['product', 'lamp', '--variant', '-1'],
+assert.deepEqual(JSON.parse(run('site', 'summer conference', '--seed', '17', '--json').stdout),
+  direct('site', 'summer conference', { seed: 17 }));
+for (const args of [['site', 'a', '--seed', '0x1'], ['site', 'a', '--seed', '4294967296'], ['constructor', 'test'], ['site', '??'], ['product', 'lamp', '--variant', '-1'],
   ['software', 'archive', '--media', '__proto__'], ['site', 'x', '--extra']]) {
   const result = run(...args);
   assert.equal(result.status, 2, args.join(' '));
