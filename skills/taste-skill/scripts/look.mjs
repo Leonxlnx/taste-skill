@@ -16,7 +16,8 @@
   Or use --at 820x1180 (width 280–1920, height 320–1440). Widths below 600 emulate touch.
   --strip takes more scroll samples. Review headings lost over imagery and pinned visuals
   with little visible change. Stills cannot show playback. --wait 800 adds milliseconds
-  before sampling each view (0 to 5000). --json prints the report.
+  before sampling each view (0 to 5000). A large visible aria-busy region gets up to
+  1.4s more to finish. --json prints the report.
   See .taste-skill/look[/name]/story.jpg, report.json and each opening image (view.image).
   A local file may include a query or #route. Scroll samples start where the link lands.
   --against compares layout at matching sizes, light, accent and headline questions with a previous report.
@@ -187,8 +188,26 @@ async function settle(wait) {
   const animations = document.getAnimations().filter(a => a.playState === 'running' && a.timeline === document.timeline);
   const left = animations.map(a => a.effect?.getComputedTiming().endTime - a.currentTime).filter(Number.isFinite);
   await sleep(Math.min(1100, Math.max(50, ...left)) + wait);
+  // A large local model can finish decoding after load. Avoid capturing a
+  // loader as the product. Tiny badges and work below the fold need no delay.
+  const loading = () => {
+    for (const el of document.querySelectorAll('[aria-busy="true" i]')) {
+      const r = el.getBoundingClientRect();
+      const w = Math.min(innerWidth, r.right) - Math.max(0, r.left);
+      const h = Math.min(innerHeight, r.bottom) - Math.max(0, r.top);
+      if (w <= 0 || h <= 0 || w * h < innerWidth * innerHeight * 0.12) continue;
+      if (el.checkVisibility?.({ checkOpacity: true, checkVisibilityCSS: true }) !== false) return true;
+    }
+    return false;
+  };
+  const end = performance.now() + 1400;
+  let busy = loading();
+  while (busy && performance.now() < end) {
+    await sleep(60);
+    busy = loading();
+  }
   await frame();
-  return { url: location.origin, offset: Math.max(0, Math.round(scrollY)), fontsPending: document.fonts.status === 'loading' };
+  return { busy, url: location.origin, offset: Math.max(0, Math.round(scrollY)), fontsPending: document.fonts.status === 'loading' };
 }
 
 async function move({ to, track, checkInk, entry }) {
@@ -305,6 +324,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock) {
     if (ready.url !== new URL(url).origin) throw Error('The local project redirected to a different origin.');
     clock.step(width + 'px inspection');
     const view = await run(inspectPage, { width, kind: options.kind });
+    if (ready.busy) view.findings.push({ level: 'review', code: 'busy', where: 'page', what: 'A large visible region still reports aria-busy. Check the finished view with --wait or inspect the loading state.' });
     if (ready.fontsPending) view.findings.push({ level: 'review', code: 'font', where: 'page', what: 'Fonts were still loading. Check the capture against the final type.' });
     view.inspectMs = Date.now() - started;
     if (pass.name === 'story') view.image = image + '.jpg';

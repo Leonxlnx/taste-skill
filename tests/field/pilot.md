@@ -1,12 +1,12 @@
 # 2.6 field notes
 
-Thirty-two independent builds across ten briefs surfaced different problems. A strong prompt without the skill produced the preferred first lamp page. A 2.6 build made a software demo more informative and another made a printed book easier to inspect on a phone. An interactive dashboard took longer with the skill. None of these observations predicts a success rate.
+Thirty-four independent builds across eleven briefs surfaced different problems. A strong prompt without the skill produced the preferred first lamp page. A 2.6 build made a software demo more informative and another made a printed book easier to inspect on a phone. An interactive dashboard took longer with the skill. None of these observations predicts a success rate.
 
 ## What was compared
 
-Fresh builders worked from the same material for each brief, using local HTML, CSS and JavaScript. No templates in the control, no network, image generation, third-party motion packages or live transactions. The control explicitly asked for art direction, an original interaction, responsive working controls, a browser inspection and a revision. The other builders followed the named version. The first two briefs had no product or brand assets. The next four supplied a day of bookings, five original print works, a course with seven winter photographs, and two weeks of readership data. The seventh used four unmodified Hiroshige prints with credits from the [Cleveland Museum of Art](https://www.clevelandart.org/open-access). The eighth supplied Andy Clymer’s three [Tilt](https://fonts.withgoogle.com/tilt) fonts, a catalog and the license. The print review desk used four sample jobs, nine SVG proofs and the previous revisions’ feedback. The sound portfolio used four original stereo studies, each with a matching isolated layer, cue times and fictional credits.
+Fresh builders worked from the same material for each brief, using local HTML, CSS and JavaScript. No templates in the control, no network, image generation, third-party motion packages or live transactions. The control explicitly asked for art direction, an original interaction, responsive working controls, a browser inspection and a revision. The other builders followed the named version. The first two briefs had no product or brand assets. The next four supplied a day of bookings, five original print works, a course with seven winter photographs, and two weeks of readership data. The seventh used four unmodified Hiroshige prints with credits from the [Cleveland Museum of Art](https://www.clevelandart.org/open-access). The eighth supplied Andy Clymer’s three [Tilt](https://fonts.withgoogle.com/tilt) fonts, a catalog and the license. The print review desk used four sample jobs, nine SVG proofs and the previous revisions’ feedback. The sound portfolio used four original stereo studies, each with a matching isolated layer, cue times and fictional credits. Both shops used [Materials Variants Shoe](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe) © 2021 Shopify, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), a local viewer library and fictional stock for 27 variants.
 
-The [review procedure](compare.md) used 1440 × 900 and 390 × 844 captures, detail crops, scroll sheets and the results of operating a common workflow. Independent model reviewers saw anonymized stills and three reference sheets per comparison for the lamp, tracing, print and workshop briefs. We checked their visual identifiers against the keys. The readership review used anonymous stills and an editorial analytics reference. The scheduling, museum, type, proofing and sound comparisons report task observations. No human panel, hardware touch testing or production services were involved.
+The [review procedure](compare.md) used 1440 × 900 and 390 × 844 captures, detail crops, scroll sheets and the results of operating a common workflow. Independent model reviewers saw anonymized stills and three reference sheets per comparison for the lamp, tracing, print and workshop briefs. We checked their visual identifiers against the keys. The readership review used anonymous stills and an editorial analytics reference. The scheduling, museum, type, proofing, sound and retail comparisons report task observations. No human panel, hardware touch testing or production services were involved.
 
 ### Approximate elapsed minutes, including implementation and checks
 
@@ -22,16 +22,19 @@ The [review procedure](compare.md) used 1440 × 900 and 390 × 844 captures, det
 | Variable type feature | — | 48 | 47 |
 | Print review desk | — | 67 | 32 |
 | Sound portfolio | — | 43 | 46 |
+| Single shoe shop | — | 42 | 34 |
 
-The earlier version used the full kit at `6043aa2b`. The first four candidates on each marketing brief used portable snapshots at `612a4f21`, `0767795a`, `3375167c` and `517da75b`. The next lamp used `53a635fe`. The latest lamp, tracer and exhibition used `19a1ad16`. The board used `1a27a862` and the portfolio used `3375167c`. The workshop used `9db3ec78` and the reading reports used `53a635fe` and `19a1ad16`. The type feature used `ef6627c5` and the proofing desk used `31549d9b`. The sound portfolio used `81ce5644`.
+The earlier version used the full kit at `6043aa2b`. The first four candidates on each marketing brief used portable snapshots at `612a4f21`, `0767795a`, `3375167c` and `517da75b`. The next lamp used `53a635fe`. The latest lamp, tracer and exhibition used `19a1ad16`. The board used `1a27a862` and the portfolio used `3375167c`. The workshop used `9db3ec78` and the reading reports used `53a635fe` and `19a1ad16`. The type feature used `ef6627c5` and the proofing desk used `31549d9b`. The sound portfolio used `81ce5644` and the shoe shop used `dc0d9f39`.
 
 The times come from the builders' own logs. The computer was shared, process priority and the number of checks varied, and the 100-minute ceiling affected the older runs. The lamp's second gate round timed out with oversized media. The tracer passed its second round with warnings. Treat these as individual runs. The table cannot isolate a speed advantage or estimate cost.
 
 ### Size of the saved page
 
-For each brief, count `index.html`, linked stylesheets and scripts including their static JavaScript imports. Count each file once. Summed over the first 2.6 run for each brief and the matching strong prompt, `o200k_base` with LF line endings gives 167,597 tokens for 2.6 and 233,584 for the strong prompt. Taking the largest 2.6 run per brief gives 180,838.
+For each brief, count `index.html`, linked stylesheets and scripts including their static JavaScript imports. Count each file once. Summed over the first 2.6 run for each of the first ten briefs and the matching strong prompt, `o200k_base` with LF line endings gives 167,597 tokens for 2.6 and 233,584 for the strong prompt. Taking the largest 2.6 run per brief gives 180,838.
 
 Packaging matters. The control sound portfolio bundled 6,230 tokens of generated data into JavaScript. The other loaded its measurements from JSON, which this method excludes. The first nine pairs alone totalled 152,675 and 209,991 respectively. These counts omit separate assets, abandoned code, revision history, context and tool calls. They cannot establish the cost or total token use of a session.
+
+The shops came with three large, identical scripts including the encoded model. We checked their contents and excluded them from a separate count. The rest of the linked code totalled 16,773 tokens for 2.6 and 19,017 for the control. This excludes the prepared still images in the 2.6 build.
 
 ## What changed a decision
 
@@ -58,6 +61,10 @@ We tried a diagonal drag and opened the CSS for `Grüße & 20%` at the two oppos
 **Proofing.** The poster changed two dates but left the performer’s name as Karin after the editor asked for Kairn. Both builds showed the same letters in the same part of each version. The control measured nearby type to frame the pair. The first 2.6 build used crops specific to the job. At 320 px on the control, moving quickly from an approval to an earlier version of a different proof left a temporary confirmation over most of the new comment. Its side-by-side pass comparison stacked into two complete tickets. The 2.6 build showed the gate change clearly with a smaller combined view.
 
 **Sound.** Both opened on the same piece, with a large blue stereo print to the right of a title on cream. Both used the same invitation to discuss a space. The control gave each piece a distinct color and a direct Play control. It used the familiar counter and italic serif. The 2.6 page drew both channels in different colors and kept the mix visible while the selected layer played. At all three widths, we checked the two channel buffers against each file, followed the gains during playback and reopened a shared moment in a fresh document. Both returned paused on the isolated voice at 7.79 seconds. The layout comparison missed how close the compositions were. Neither opening made much of where the music would be heard.
+
+**Retail.** Both teams tilted the brand name, set LOOP behind a floating sneaker, split the controls off to the right and used red against cream. The control added a lens and a guided tour. The 2.6 builder slipped the two pull tabs into the two O’s. Both spots lined up on the phone as well. The control kept free rotation when WebGL was unavailable. The 2.6 builder used a set of stills and showed the selected pair from above in the bag, with an editable size.
+
+We opened both pages from disk. Changing from Beach to Street cancelled the unavailable EU 42. The last Midnight 42 and two Beach 42s came to €414. We checked the stock limits against the supplied file, looked for an image change after touch and keyboard movement, reloaded, removed both lines and verified the size was available again. We repeated this at 1440, 390 and 320 px with WebGL enabled and disabled.
 
 ## Following up on repetition
 
@@ -108,6 +115,8 @@ Two problems survived that decision. An audio player and a perfume bottle both g
 ## Checking time
 
 On the seat search, we ran a scroll capture and three offline tasks on desktop and phone. All 104 task steps passed. Four separate launches took 43.2 and 41.1 seconds. One launch with fresh storage per workflow took 40.4 and 37.2 seconds. These were two runs per method, in ABBA order on the shared machine. The difference measures those commands only. Building and revising the page took much longer.
+
+In two desktop and phone strip runs, the first pictures of the control shop showed only the loading message and lettering. A large area still had `aria-busy="true"`. We now give it up to 1.4 seconds to finish and flag it for review if still busy. Both new runs captured the shoe in the opening. The earlier pair took 12.6 and 12.7 seconds. The new pair took 15.1 and 15.7. Small, hidden and offscreen busy regions are excluded. Pages without a comparable loading signal can still need `--wait`.
 
 ## Keep testing the weaknesses
 

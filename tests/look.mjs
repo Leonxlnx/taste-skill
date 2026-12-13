@@ -245,6 +245,20 @@ try {
     await run(['map.html#plan.html', '--quick', '--name', 'literal'], 0);
     console.log('ok - fresh local routes, initial anchor offset, literal hash in filename');
 
+    write('loading.html', '<main aria-busy="true" style="height:86vh">Preparing the model</main>' +
+      '<div aria-busy="true" style="height:8px">Updating</div>' +
+      '<div aria-busy="true" style="position:fixed;inset:0;opacity:0"></div>' +
+      '<div aria-busy="true" hidden style="height:90vh"></div>' +
+      '<div aria-busy="true" style="margin-top:110vh;height:90vh"></div>' +
+      '<script>if(innerWidth>600)setTimeout(()=>{const m=document.querySelector("main");' +
+      'm.innerHTML="<h1>Inspect the shoe</h1>";m.setAttribute("aria-busy","false")},480)</script>');
+    const loadNote = await run(['loading.html', '--quick', '--name', 'loading'], 0);
+    const [settled, pending] = read('loading').views;
+    assert(settled.shape.heading && !settled.findings.some(f => f.code === 'busy'));
+    assert(pending.findings.some(f => f.code === 'busy' && f.level === 'review'));
+    assert.match(loadNote, /busy 390/);
+    console.log('ok - delay the visible busy view, ignore hidden, small and offscreen work and report a stuck loader');
+
     write('bad.html', '<main><section><div style="font:12px monospace">AN EXHIBITION</div>' +
       '<h1 style="font-family:Georgia">Shaping the future<br>of digital<br>design</h1><a href="#missing">Look</a>' +
       '<img src="absent.png"><button></button></section><section><span>01</span>' +
