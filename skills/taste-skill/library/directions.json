@@ -261,7 +261,7 @@
       "cues": ["analytics", "conversion", "retention", "engagement", "audience", "traffic", "usage", "anomalies", "anomaly", "metrics", "sources", "trend", "insights", "completion rate", "completion rates", "readership", "readers", "traffic sources", "audience growth", "funnel", "funnel analysis", "conversion rate", "conversion rates", "besucher", "analyse", "abschlussrate"],
       "join": "Put the selected interval or outlier in register with its source records. Preserve the scope when going deeper.",
       "idea": "Make the result and the evidence behind it visible together. Separate a change in volume or mix from a change in rate. Keep the same scope as the reader moves into a record and back.",
-      "test": "Check axes, denominators, prior period and empty results. Keep labels with values on a phone. Avoid causal claims from a breakdown."
+      "test": "Check axes, denominators, prior period and empty results. Keep units and labels with values on a phone. Separate association from cause."
     },
     {
       "id": "resource",

@@ -164,11 +164,15 @@ for (let seed = 0; seed < 180; seed++) {
   assert(!d.prompt);
   assert.match(d.idea, /volume or mix/);
   assert.match(d.material, /finding/);
+  assert.match(d.material, /scale/);
   assert.match(d.test, /denominator/);
   reportFrames.set(d.study, (reportFrames.get(d.study) || 0) + 1);
   longest = Math.max(longest, Buffer.byteLength(printDirection(d)));
 }
 assert.equal(reportFrames.size, 10);
+const trace = [...reportFrames.keys()].find(frame => frame.includes('subset'));
+assert.match(trace, /one continuous count scale/);
+assert.match(trace, /percentages separately/);
 assert(Math.max(...reportFrames.values()) < 36);
 for (const brief of ['live incidents and logs', 'schedule bookings', 'desk', 'campaign approvals']) {
   for (let seed = 0; seed < 30; seed++) {

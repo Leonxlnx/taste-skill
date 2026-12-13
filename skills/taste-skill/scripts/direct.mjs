@@ -106,7 +106,7 @@ const readings = [
   'Use aligned miniature plots for the groups that behave differently. Match their scales. Let one date selection cross every plot.',
   'Start with the change in the total. Show which groups contribute to it on opposite sides of a common baseline. Only stack additive quantities.',
   'Build the overview from paired records for the two periods. Let each pair share a label and its own route into the underlying records.',
-  'Trace a change from the whole to a single record across one continuous reading path. Mark the size of each subset relative to its immediate parent.',
+  'Trace the whole down to a single record on one continuous count scale. Every subset must fit inside its parent. Label step percentages separately.',
   'Order groups by their effect on the result. Draw the evidence directly into those rows. Keep the selected row still while it explains its contribution.'
 ];
 
@@ -171,7 +171,7 @@ const material = {
   work: 'Keep native proportions and attribution. Do not replace missing work with an invented commission.',
   model: 'Use the real silhouette and plausible scale. Ground the object with contact, reflection and a convincing still fallback.',
   ui: 'Use the real interface vocabulary. Preserve the selected item, its content and the state of adjacent controls as the view changes.',
-  data: 'Calculate first. Put the finding and its decisive comparison in the opening. Check boundaries and totals against the source.',
+  data: 'Calculate first. Put the finding and its decisive comparison in the opening. Share a scale for like quantities. Verify bounds and totals.',
   type: 'Make the wording and its spatial arrangement the material. Change scale at a real shift in meaning and compose narrow lines separately.'
 };
 
