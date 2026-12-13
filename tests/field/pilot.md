@@ -1,12 +1,12 @@
 # 2.6 field notes
 
-Twenty-four independent builds across six briefs surfaced different problems. A strong prompt without the skill produced the preferred first lamp page. A 2.6 build made a software demo more informative and another made a printed book easier to inspect on a phone. An interactive dashboard took longer with the skill. None of these observations predicts a success rate.
+Twenty-six independent builds across seven briefs surfaced different problems. A strong prompt without the skill produced the preferred first lamp page. A 2.6 build made a software demo more informative and another made a printed book easier to inspect on a phone. An interactive dashboard took longer with the skill. None of these observations predicts a success rate.
 
 ## What was compared
 
-Fresh builders worked from the same material for each brief, using local HTML, CSS and JavaScript. No templates in the control, no network, image generation, third-party motion packages or live transactions. The control explicitly asked for art direction, an original interaction, responsive working controls, a browser inspection and a revision. The other builders followed the named version. The first two briefs had no product or brand assets. The next four supplied a day of bookings, five original print works, a course with seven winter photographs, and two weeks of readership data.
+Fresh builders worked from the same material for each brief, using local HTML, CSS and JavaScript. No templates in the control, no network, image generation, third-party motion packages or live transactions. The control explicitly asked for art direction, an original interaction, responsive working controls, a browser inspection and a revision. The other builders followed the named version. The first two briefs had no product or brand assets. The next four supplied a day of bookings, five original print works, a course with seven winter photographs, and two weeks of readership data. The seventh used four unmodified Hiroshige prints with credits from the [Cleveland Museum of Art](https://www.clevelandart.org/open-access).
 
-The [review procedure](compare.md) used 1440 × 900 and 390 × 844 captures, detail crops, scroll sheets and the results of operating a common workflow. Independent model reviewers saw anonymized stills and three reference sheets per comparison for the lamp, tracing, print and workshop briefs. We checked their visual identifiers against the keys. The readership review used anonymous stills and an editorial analytics reference. The scheduling comparison reports task observations. No human panel, hardware touch testing or production services were involved.
+The [review procedure](compare.md) used 1440 × 900 and 390 × 844 captures, detail crops, scroll sheets and the results of operating a common workflow. Independent model reviewers saw anonymized stills and three reference sheets per comparison for the lamp, tracing, print and workshop briefs. We checked their visual identifiers against the keys. The readership review used anonymous stills and an editorial analytics reference. The scheduling and museum comparisons report task observations. No human panel, hardware touch testing or production services were involved.
 
 ### Approximate elapsed minutes, including implementation and checks
 
@@ -18,8 +18,9 @@ The [review procedure](compare.md) used 1440 × 900 and 390 × 844 captures, det
 | Print portfolio | — | 48 | 50 |
 | Winter workshop | — | 56 | 40 |
 | Editorial analytics | — | 36 | 37, 28 |
+| Online exhibition | — | 59 | 57 |
 
-The earlier version used the full kit at `6043aa2b`. The first four candidates on each marketing brief used portable snapshots at `612a4f21`, `0767795a`, `3375167c` and `517da75b`. The next lamp used `53a635fe`. The latest lamp and tracer used `19a1ad16`. The board used `1a27a862` and the portfolio used `3375167c`. The workshop used `9db3ec78` and the reading reports used `53a635fe` and `19a1ad16`. The times come from the builders' own logs. The computer was shared, process priority and the number of checks varied, and the 100-minute ceiling affected the older runs. The lamp's second gate round timed out with oversized media. The tracer passed its second round with warnings. Treat these as individual runs. The table cannot isolate a speed advantage or estimate cost.
+The earlier version used the full kit at `6043aa2b`. The first four candidates on each marketing brief used portable snapshots at `612a4f21`, `0767795a`, `3375167c` and `517da75b`. The next lamp used `53a635fe`. The latest lamp, tracer and exhibition used `19a1ad16`. The board used `1a27a862` and the portfolio used `3375167c`. The workshop used `9db3ec78` and the reading reports used `53a635fe` and `19a1ad16`. The times come from the builders' own logs. The computer was shared, process priority and the number of checks varied, and the 100-minute ceiling affected the older runs. The lamp's second gate round timed out with oversized media. The tracer passed its second round with warnings. Treat these as individual runs. The table cannot isolate a speed advantage or estimate cost.
 
 ## What changed a decision
 
@@ -35,11 +36,17 @@ The earlier version used the full kit at `6043aa2b`. The first four candidates o
 
 **Editorial analytics.** Both versions correctly showed more completed stories and a smaller share completed. Both used the same date strip, blue and hatched bars, dashed comparison line and stacking order. The control named the story behind a large change immediately. The 2.6 version showed that referrals to one story accounted for 71.7% of starts on Thursday. With that combination excluded from both Thursdays the rate for all other readings rose from 53.65% to 53.96%. That insight survived the phone layout and decided the review. We then verified that switching to the week preserved the combination. Over the whole week, other readings went from 54.51% to 56.30%. This describes the audience mix, without establishing cause.
 
+**Exhibition.** The control let visitors compare all four works at a glance and trace the direction of wind with removable strokes. Its introduction paired an italic accent word with a small uppercase pre-title. The 2.6 page opened on just two works. Dragging a diagonal cut along the slope of the rain exchanged streaks for flakes. The title changed ink across the cut, and the visitor’s choice determined which work opened next. The first screen still requested 6.6 MB.
+
+In each build we followed a hand reaching for a hat, enlarged the print, opened its credits and returned with the keyboard. We also chose all six pairs and reloaded each address at 1440, 390 and 320 px. Both retained the right full-resolution images, order, comparison and selected detail mode. The test originally assumed every print was horizontal. We corrected it to check the native dimensions in each museum record.
+
 ## Following up on repetition
 
 The next two lamps both opened on a brushed metal edge. Scrolling carried the chosen finish into a complete lamp. One let the visitor rotate it. The other showed how the number of hours spent reading each evening changed the estimated years of use. A disc on a straight post finally broke the recurring bent arm. Both lamps still stood over a book on a dark desk and started at 74% and 72% brightness.
 
 A different prompt for the tracing demo suggested the dispatch of a green crate. The visitor could follow it from a loading bay into the timing diagram and see why halving a 720 ms queue saved only 180 ms. Changing the setting and palette helped the illustration. **All five** 2.6 builds opened with a question. Even their independently chosen request times clustered between 1,200 and 1,241 ms. The next direction asks for words from the actual situation and keeps the sample timing in the trace.
+
+We held the crate and the visitor’s choice steady in a separate 24½-minute run with `--seed 80` on `a4e96e1f`. The new headline described a crate arriving before its record. The example lasted one second. Yet both pages put copy at the left, a conveyor at the right and a dark timeline underneath. The logos were strikingly similar. Changing the illustration brief had done little to change the composition. This focused exercise is outside the table.
 
 The next reading report put the key story and both weekly results on the first phone screen. The numbers checked out. A continuous graphic got wider as the audience shrank from 2,189 to 1,570. Its caption defined each width as a share of the preceding count. We changed the direction to keep the visual scale constant and label step percentages separately.
 

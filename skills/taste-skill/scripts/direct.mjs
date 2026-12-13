@@ -34,16 +34,16 @@ const studies = {
     "Use a visible construction detail to organize the opening. Make the finished item emerge from a physical relationship between two views. Be clear about any illustrative process."
   ],
   software: [
-    "Open on the consequence a user sees outside the tool. A precise incident leads back into its evidence. Design the way in so it becomes clear why someone would open the product.",
-    "Give the visitor the tool at working scale from the first frame. Make the explanation part of the task. Reclaim space for the result when they act.",
-    "Start in the middle of a consequential change. Make the fixed reference and the moving difference easy to distinguish in one view. Give the user a way to restore it.",
-    "Make the primary gesture do double duty as the way into the page. Keep a direct route to the product. Give the gesture a precise keyboard equivalent.",
-    "Start at a scale where a pattern is visible. Allow one anomalous element to unfold into the actual record in place. Keep its original position legible.",
-    "Build the opening around the artifact someone would send to a colleague. Compose it at reading size and trace one distinctive part back into the product.",
-    "Use the exact geometry of a record as the grid for the page itself. Place the live explanation where someone would pause to read that record.",
-    "Open on a small, answerable choice with its evidence already visible. Let the visitor's choice change the weight and scale of the composition.",
-    "Make the first view behave like a live demonstration in progress. Stop at an interesting instant that reads as a complete picture. Give the visitor control of time.",
-    "Find a spatial analogy for the hardest relationship to explain. Commit to its geometry across the entire opening. Keep quantities and states truthful even at the smallest size."
+    "Put the viewer inside the user's predicament. Extend that scene to the edges. Give the words a place in it. Enter the tool through the detail that needs attention.",
+    "Give the entire opening to the live workspace. Make its first useful instruction the title. Spend any space vacated by that instruction on the visitor's result.",
+    "Align the original and the change on a single edge that runs through the first view. Let a person move the boundary without losing the point of comparison.",
+    "Build the main gesture into an oversized, legible line of type. Let using it open up the product where the sentence was. Include a direct keyboard route.",
+    "Fill the first view with actual instances of the work. Break the pattern in exactly one place. Expand that exception into a working view at the same spot.",
+    "Make the thing a user sends a colleague the largest shape on the page. Put the pitch in its margins. Draw an exact part back into the tool that made it.",
+    "Extend the lines of a live record across the whole composition. Fit the explanation and action into its natural gaps. Let the record set the type scale.",
+    "Give two possible actions opposite ends of one continuous scene. Put the evidence for choosing between them in the middle. Reframe the scene around the selection.",
+    "Let one event travel all the way across the opening. Pause it where the outcome becomes uncertain. Give the visitor control of time on that same path.",
+    "Turn the hardest relationship to explain into a spatial one. Make the visitor travel from one part of it to another. Keep a direct route and a useful still view."
   ],
   portfolio: [
     'Build the transition around a shared shape in two actual works. Give each piece its own resting composition.',
