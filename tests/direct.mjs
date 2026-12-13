@@ -23,6 +23,8 @@ const briefs = [
   ['portfolio', 'Editorial illustration commissions for magazines', 'sequence'],
   ['portfolio', 'Art director showing commercial branding and identity work', 'commission'],
   ['portfolio', 'Motion reel with short films', 'reel'],
+  ['portfolio', 'Sound designer for public spaces with four original recordings', 'listening'],
+  ['portfolio', 'Komponistin für Hörspiel und Musik', 'listening'],
   ['portfolio', 'Typeface foundry with two fonts', 'specimen'],
   ['portfolio', 'UX product designer with case studies about interaction', 'evidence'],
   ['dashboard', 'Investigate traffic sources and conversion for a particular week', 'investigate'],

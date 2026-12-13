@@ -188,6 +188,13 @@
       "test": "A real job deserves its own evidence. Missing project photography calls for supplied plans or an honest typographic register, never a lookalike building."
     },
     {
+      "id": "listening",
+      "cues": ["audio", "music", "sound", "sound design", "sound designer", "composer", "field recordings", "recordings", "podcasts", "klang", "musik", "sounddesign", "komponist", "komponistin", "hörspiel"],
+      "join": "Let a moment you can actually hear change what the visitor sees. Carry its position into the work.",
+      "idea": "Make the place or object the sound was made for recognizable before Play. Let a particular event in the recording change it. Keep the waveform on the seek control.",
+      "test": "Start silent. Verify the audible event and its visible cue agree after seeking. Preserve position across layer changes."
+    },
+    {
       "id": "reel",
       "cues": ["reel", "film", "animation", "motion", "moving image", "shorts", "cinematography", "video", "regie", "filmmaker", "filmmakers", "film director", "animator", "showreel", "films", "directing"],
       "join": "Use the composition at a real cut to decide where the viewer lands after playback. Give a paused frame equal care.",
