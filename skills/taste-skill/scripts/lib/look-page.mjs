@@ -251,9 +251,10 @@ export function inspectPage({ width, kind }) {
     return [r.left / innerWidth, r.top / height, r.width / innerWidth, r.height / height].map(v => Math.round(100 * v));
   };
   const sections = rendered('main > section, body > section, main > article');
+  const headline = title && text(title);
   const shape = {
     heading: box(title),
-    ...(title && /[?？]$/.test(text(title)) ? { question: true } : {}),
+    ...(headline && /[?？]$/.test(headline) ? { question: true, numbered: /\p{Nd}/u.test(headline) } : {}),
     media: visual && area(visual) > 0.04 * height * innerWidth ? box(visual) : null,
     action: box(action),
     rhythm: sections.slice(0, 6).map(el => Math.round(100 * rect(el).height / height))

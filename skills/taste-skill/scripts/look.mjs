@@ -14,7 +14,7 @@
   for large pinned images with little visible change. These are stills, not playback. --wait 800
   sets extra milliseconds before sampling each view (0 to 5000). --json prints the report.
   Writes .taste-skill/look[/name]/{desktop,phone,story}.jpg and report.json in the working directory.
-  --against compares geometry, light and accent with a previous report. Inspect any resemblance.
+  --against compares layout, light, accent and headline questions with a previous report.
   --task path.json captures a workflow on desktop and phone. Repeat for up to three independent
   workflows in one browser. Each starts in a fresh context. Add --strip to save scroll views too.
   story.jpg holds the scroll views when requested or the first task otherwise. Each additional

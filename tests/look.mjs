@@ -70,6 +70,17 @@ const plain = Array(24).fill(30);
 const repeated = compareLayouts(demo(false, { question: true }), demo(false, { question: true, tones: plain }));
 assert(repeated.inspect && /question/.test(repeated.reason));
 assert(!compareLayouts(layout, demo(false, { question: true, tones: plain })).inspect, 'shared color alone');
+const question = { question: true, numbered: true };
+const repaint = demo(false, { ...question, accent: 5, heading: [7, 18, 38, 17] });
+assert.match(compareLayouts(demo(false, question), repaint).reason, /numerical question/);
+assert(!compareLayouts(demo(false, { question: true }), repaint).inspect, 'one number and a new palette');
+assert(!compareLayouts(demo(true, question), repaint).inspect, 'a different anchor and palette');
+const report = { heading: [5, 13, 52, 8], media: [28, 60, 66, 17], rhythm: [21, 42, 48], accent: 8 };
+const peer = { heading: [5, 13, 38, 6], media: [28, 55, 67, 18], rhythm: [18, 42, 43], accent: 8 };
+const checkGrid = diff => compareLayouts([{ width: 1440, shape: report }], [{ width: 1440, shape: { ...peer, ...diff } }]);
+assert.match(checkGrid({}).reason, /alignment/);
+for (const diff of [{ heading: [14, 14, 38, 6] }, { media: null }, { accent: null }, { rhythm: [40, 42, 43] }])
+  assert(!checkGrid(diff).inspect, 'avoid treating common grid parts as proof');
 const message = summarize({ views: [], similarity: mirrored, elapsedMs: 200 }, 'out');
 assert(!message.broken && message.message.includes('Mirrored') && !message.message.includes('No findings'));
 
@@ -179,7 +190,7 @@ try {
     console.log('ok - adverse page, all widths including phone-only exception and narrow overflow (' + bad.elapsedMs + ' ms)');
 
     write('type.html', '<main><h1 id="studio" style="font:12px Arial">Illustration Studio</h1>' +
-      '<p id="display" style="margin:12px 0;font:56px/1 Arial">Open <em>late</em>?</p>' +
+      '<p id="display" style="margin:12px 0;font:56px/1 Arial">Open <em>at 9</em>?</p>' +
       '<div style="font:72px Arial">1,203 ms</div>' +
       '<time>01</time><data>02</data><output><span>03</span></output><p>24</p>' +
       '<h2 style="font:32px Arial"><span style="display:block">One</span><span style="display:block">Two</span></h2>' +
@@ -195,7 +206,7 @@ try {
         'include icon plus text, skip artwork, controls and SVG titles');
       assert.deepEqual(by('italic').map(f => f.where), ['#display']);
       assert.deepEqual([...by('ordinal'), ...by('headline')], [], 'preserve data and two-line type');
-      assert(view.shape.heading[3] > 4 && view.shape.question, 'use the display line for composition, skip big readouts');
+      assert(view.shape.heading[3] > 4 && view.shape.question && view.shape.numbered, 'use the display line for composition, skip big readouts');
     }
     console.log('ok - size and position override misleading markup, data and controls left alone');
 

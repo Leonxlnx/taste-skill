@@ -133,14 +133,22 @@ export function lightPattern(bytes) {
 function opening(a, b) {
   // Check only strong combinations. Shared CTA positions, white backgrounds or
   // a brand color on their own are common across very different pages.
-  if (!Number.isInteger(a.accent) || a.accent !== b.accent) return;
+  const sameAccent = Number.isInteger(a.accent) && a.accent === b.accent;
   const valid = (row, len) => Array.isArray(row) && row.length === len && row.every(Number.isFinite);
   if (!valid(a.heading, 4) || !valid(b.heading, 4)) return;
   const sameTitle = flipped => {
     const [x, y, w] = b.heading;
     return alike(a.heading.slice(0, 3), [flipped ? 100 - x - w : x, y, w], 11, 3);
   };
-  if (a.question && b.question && sameTitle(false)) return 'Similar headline question, position and accent color.';
+  if (a.question === true && b.question === true && sameTitle(false)) {
+    if (a.numbered === true && b.numbered === true) return 'Both openings ask a numerical question in the same position.';
+    if (sameAccent) return 'Similar headline question, position and accent color.';
+  }
+  if (!sameAccent) return;
+  // Copy length can move the far edge while the opening stays on the same grid.
+  if (alike(a.heading.slice(0, 2), b.heading.slice(0, 2), 4, 2) &&
+      Math.abs(a.heading[3] - b.heading[3]) <= 4 && alike(a.media, b.media, 7) && alike(a.rhythm, b.rhythm, 12, 3))
+    return 'Similar title alignment, main visual, accent and section rhythm.';
   if (!valid(a.tones, 24) || !valid(b.tones, 24)) return;
   const mean = vals => vals.reduce((x, y) => x + y, 0) / vals.length;
   const norm = vals => {

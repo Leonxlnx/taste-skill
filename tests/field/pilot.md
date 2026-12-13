@@ -1,6 +1,6 @@
 # 2.6 field notes
 
-Twenty independent builds across six briefs surfaced different problems. A strong prompt without the skill produced the preferred first lamp page. A 2.6 build made a software demo more informative and another made a printed book easier to inspect on a phone. An interactive dashboard took longer with the skill. None of these observations predicts a success rate.
+Twenty-four independent builds across six briefs surfaced different problems. A strong prompt without the skill produced the preferred first lamp page. A 2.6 build made a software demo more informative and another made a printed book easier to inspect on a phone. An interactive dashboard took longer with the skill. None of these observations predicts a success rate.
 
 ## What was compared
 
@@ -12,18 +12,18 @@ The [review procedure](compare.md) used 1440 × 900 and 390 × 844 captures, det
 
 | Brief | 2.5.5 | Strong prompt | 2.6 runs, in order |
 | --- | ---: | ---: | --- |
-| Reading lamp | 98 | 27½ | 27½, 23, 52, 39 |
-| Request tracer | 100 | 33 | 30, 35, 28, 59 |
+| Reading lamp | 98 | 27½ | 27½, 23, 52, 39, 35, 38 |
+| Request tracer | 100 | 33 | 30, 35, 28, 59, 42 |
 | Rehearsal room board | — | 27 | 43 |
 | Print portfolio | — | 48 | 50 |
 | Winter workshop | — | 56 | 40 |
-| Editorial analytics | — | 36 | 37 |
+| Editorial analytics | — | 36 | 37, 28 |
 
-The earlier version used the full kit at `6043aa2b`. The two marketing briefs ran on portable snapshots at `612a4f21`, `0767795a`, `3375167c` and `517da75b`. The board used `1a27a862` and the portfolio used `3375167c`. The workshop used `9db3ec78` and the reading report used `53a635fe`. The numbers come from the builders' own logs. The computer was shared, process priority and the number of checks varied, and the 100-minute ceiling affected the older runs. The lamp's second gate round timed out with oversized media. The tracer passed its second round with warnings. Treat these as individual runs. The table cannot isolate a speed advantage or estimate cost.
+The earlier version used the full kit at `6043aa2b`. The first four candidates on each marketing brief used portable snapshots at `612a4f21`, `0767795a`, `3375167c` and `517da75b`. The next lamp used `53a635fe`. The latest lamp and tracer used `19a1ad16`. The board used `1a27a862` and the portfolio used `3375167c`. The workshop used `9db3ec78` and the reading reports used `53a635fe` and `19a1ad16`. The times come from the builders' own logs. The computer was shared, process priority and the number of checks varied, and the 100-minute ceiling affected the older runs. The lamp's second gate round timed out with oversized media. The tracer passed its second round with warnings. Treat these as individual runs. The table cannot isolate a speed advantage or estimate cost.
 
 ## What changed a decision
 
-**Light.** The control's illuminated bend and purchase summary made a coherent product. The first 2.6 version showed the effect of dimming on paper clearly, but its silhouette was a mirror of the control. A second attempt kept the same desk, book and initial brightness. A later one used daylight and put the product between the two words of its title. The curved arm and starting brightness survived again. The initial blind preference covers those first three conditions. A second review compared the control to the last two attempts. It preferred the daylight version for showing the metal and the light on the paper at different scales. The last version framed the controls in a bent arm. All three used a similar lamp, desk and book. Three independent builders even wrote about the last ferry in the book.
+**Light.** The control's illuminated bend and purchase summary made a coherent product. The first 2.6 version showed the effect of dimming on paper clearly, but its silhouette was a mirror of the control. A second attempt kept the same desk, book and initial brightness. A later one used daylight and put the product between the two words of its title. The curved arm and starting brightness survived again. The initial blind preference covers those first three conditions. A second review compared the control to the third and fourth candidates. It preferred the daylight version for showing the metal and the light on the paper at different scales. The fourth framed the controls in a bent arm. All three used a similar lamp, desk and book. Three independent builders even wrote about the last ferry in the book.
 
 **Latency.** The most helpful build let a developer remove a 780 ms wait and discover that the request improved by only 740 ms because another operation now finished last. Three builds used a very similar question for the headline. Two used an orange waveform. A later attempt let the visitor shorten three different operations and see which one made no difference. It offered a local trial and omitted an unverified setup command. The first four builds went to blind review. The strong prompt also produced a useful interactive timeline. A second reviewer preferred the three-operation demo over the strong prompt, the first 2.6 build and a theater seat search. The seats made for the strongest opening. Even these very different demos shared a black question, an orange highlight and a pale background.
 
@@ -35,7 +35,15 @@ The earlier version used the full kit at `6043aa2b`. The two marketing briefs ra
 
 **Editorial analytics.** Both versions correctly showed more completed stories and a smaller share completed. Both used the same date strip, blue and hatched bars, dashed comparison line and stacking order. The control named the story behind a large change immediately. The 2.6 version showed that referrals to one story accounted for 71.7% of starts on Thursday. With that combination excluded from both Thursdays the rate for all other readings rose from 53.65% to 53.96%. That insight survived the phone layout and decided the review. We then verified that switching to the week preserved the combination. Over the whole week, other readings went from 54.51% to 56.30%. This describes the audience mix, without establishing cause.
 
-**Movement.** Four follow-up browser recordings tested what the stills implied. Shortening a noncritical operation in the tracer moved a branch without moving the finish. The next selection changed which branch finished last. The daylight lamp simply scrolled off the screen to make way for a different picture of the same book. The stills shared a prop. The movement taught us little. The next lamp carried the chosen metal into a large view of the machined edge. The seat search moved four individual seats into their place in the trace. Shortening a 720 ms price lookup saved nothing. Halving the 640 ms seat queue saved 320 ms.
+## Following up on repetition
+
+The next two lamps both opened on a brushed metal edge. Scrolling carried the chosen finish into a complete lamp. One let the visitor rotate it. The other showed how the number of hours spent reading each evening changed the estimated years of use. A disc on a straight post finally broke the recurring bent arm. Both lamps still stood over a book on a dark desk and started at 74% and 72% brightness.
+
+A different prompt for the tracing demo suggested the dispatch of a green crate. The visitor could follow it from a loading bay into the timing diagram and see why halving a 720 ms queue saved only 180 ms. Changing the setting and palette helped the illustration. **All five** 2.6 builds opened with a question. Even their independently chosen request times clustered between 1,200 and 1,241 ms. The next direction asks for words from the actual situation and keeps the sample timing in the trace.
+
+The next reading report put the key story and both weekly results on the first phone screen. The numbers checked out. A continuous graphic got wider as the audience shrank from 2,189 to 1,570. Its caption defined each width as a share of the preceding count. We changed the direction to keep the visual scale constant and label step percentages separately.
+
+**Movement.** Browser recordings tested what the stills implied. Shortening a noncritical operation in the tracer moved a branch without moving the finish. The next selection changed which branch finished last. The daylight lamp simply scrolled off the screen to make way for a different picture of the same book. The stills shared a prop. The movement taught us little. The next lamp carried the chosen metal into a large view of the machined edge. The seat search moved four individual seats into their place in the trace. Shortening a 720 ms price lookup saved nothing. Halving the 640 ms seat queue saved 320 ms.
 
 ## Checking time
 
