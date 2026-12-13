@@ -17,6 +17,34 @@ export async function sheet(frames) {
   tile.width = 32;
   tile.height = 24;
   const pixels = tile.getContext('2d', { willReadFrequently: true });
+  // A solid CSS ancestor may be covered by a photograph, a canvas or a moving layer.
+  // Look for nearly flat patches where the heading should have ink. This is a visual
+  // review hint. A contrast audit needs the actual foreground and background colors.
+  const checking = frames.some(f => f.ink?.length);
+  const patch = document.createElement('canvas');
+  patch.width = 52;
+  patch.height = 24;
+  const probe = checking && patch.getContext('2d', { willReadFrequently: true });
+  const linear = checking && Array.from({ length: 256 }, (_, v) => {
+    const s = v / 255;
+    return s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4;
+  });
+  const levels = checking && new Float32Array(32 * 18);
+  const flat = (image, [x, y, w, h]) => {
+    probe.drawImage(image, x * image.width, y * image.height, w * image.width, h * image.height, 0, 0, 52, 24);
+    const rgb = probe.getImageData(0, 0, 52, 24).data;
+    // Either end of a word can cross a light edge. Exclude the empty top and
+    // bottom of the line box. A few dark specks in a photo cannot rescue a word.
+    for (const start of [0, 20]) {
+      let n = 0;
+      for (let j = 3; j < 21; j++) for (let i = (j * 52 + start) * 4, stop = i + 128; i < stop; i += 4)
+        levels[n++] = linear[rgb[i]] * .2126 + linear[rgb[i + 1]] * .7152 + linear[rgb[i + 2]] * .0722;
+      levels.sort();
+      const cut = Math.floor(levels.length * .05);
+      if ((levels[levels.length - 1 - cut] + .05) / (levels[cut] + .05) < 1.68) return true;
+    }
+    return false;
+  };
   let top = gap, opening;
   const preview = document.createElement('canvas');
   preview.width = 60;
@@ -52,8 +80,10 @@ export async function sheet(frames) {
         ctx.drawImage(image, 0, 0, 60, 40);
         opening = btoa(String.fromCharCode(...ctx.getImageData(0, 0, 60, 40).data));
       }
-      if (frame.hold !== undefined) {
+      if (frame.hold !== undefined || frame.ink?.length) {
         const sample = { width: frame.width, y: frame.y, box: frame.hold };
+        const box = frame.ink?.find(r => flat(image, r));
+        if (box) sample.faint = [Math.round(frame.width * (box[0] + box[2] / 2)), Math.round(frame.height * (box[1] + box[3] / 2))];
         if (sample.box) {
           const [l, t, w, h] = sample.box;
           pixels.drawImage(image, l * image.width, t * image.height, w * image.width, h * image.height, 0, 0, 32, 24);
@@ -214,7 +244,7 @@ export function summarize(report, out) {
   const byCode = new Map();
   for (const { width, findings } of report.views) {
     for (const f of findings) {
-      const key = f.level + ' ' + f.code + (['task', 'hold'].includes(f.code) ? ' ' + f.where + ' ' + f.what : '');
+      const key = f.level + ' ' + f.code + (['task', 'hold', 'ink'].includes(f.code) ? ' ' + f.where + ' ' + f.what : '');
       if (!byCode.has(key)) byCode.set(key, { ...f, widths: new Set() });
       byCode.get(key).widths.add(width);
     }

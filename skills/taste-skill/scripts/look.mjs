@@ -14,9 +14,9 @@
   Opens fresh 1440, 390, 1024, 768 and 320 views. 320 also requests reduced motion.
   --quick uses 1440 and 390 for a revision. --at 320 checks just that preset, including tasks.
   Or use --at 820x1180 (width 280–1920, height 320–1440). Widths below 600 emulate touch.
-  --strip takes more scroll samples and checks
-  for large pinned images with little visible change. These are stills, not playback. --wait 800
-  sets extra milliseconds before sampling each view (0 to 5000). --json prints the report.
+  --strip takes more scroll samples. Review headings lost over imagery and pinned visuals
+  with little visible change. Stills cannot show playback. --wait 800 adds milliseconds
+  before sampling each view (0 to 5000). --json prints the report.
   See .taste-skill/look[/name]/story.jpg, report.json and each opening image (view.image).
   A local file may include a query or #route. Scroll samples start where the link lands.
   --against compares layout at matching sizes, light, accent and headline questions with a previous report.
@@ -180,7 +180,7 @@ async function settle(wait) {
   return { url: location.origin, offset: Math.max(0, Math.round(scrollY)), fontsPending: document.fonts.status === 'loading' };
 }
 
-async function move({ to, track }) {
+async function move({ to, track, checkInk, entry }) {
   if (to || window.scrollY) {
     window.scrollTo({ top: to, left: 0, behavior: 'instant' });
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
@@ -193,7 +193,58 @@ async function move({ to, track }) {
     await sleep(110);
   }
   const y = Math.round(window.scrollY);
-  if (!track) return { y };
+  // Use glyph runs instead of the full width of a block. Return positions only.
+  // Ignore clipped edges and transient fades, which often cross the camera on purpose.
+  const ink = [];
+  if (checkInk) {
+    const range = document.createRange();
+    let budget = 160;
+    const visible = el => {
+      for (let p = el; p; p = p.parentElement) {
+        const s = getComputedStyle(p);
+        if (+s.opacity < 0.94 || s.visibility !== 'visible' || s.mixBlendMode !== 'normal' ||
+            p.matches('svg,[aria-hidden="true"],[inert]')) return false;
+        // A hidden name can still have a full-size Range next to its visible logo.
+        if (s.clip !== 'auto' || s.clipPath !== 'none' ||
+            (p.clientHeight <= 2 && ['hidden', 'clip'].includes(s.overflowY))) return false;
+      }
+      return true;
+    };
+    // A heading passing behind ordinary sticky navigation is expected. Check
+    // the initial frame even there, especially on deep links.
+    const underBar = (el, x, y) => {
+      if (entry || (y > innerHeight / 4 && y < innerHeight * .75)) return false;
+      for (let p = document.elementFromPoint(x, y); p && !p.contains(el); p = p.parentElement) {
+        if (!['sticky', 'fixed'].includes(getComputedStyle(p).position)) continue;
+        const r = p.getBoundingClientRect();
+        if (r.height <= innerHeight / 4 && r.width >= innerWidth * .6 &&
+            (r.top <= 4 || r.bottom >= innerHeight - 4)) return true;
+      }
+      return false;
+    };
+    const headings = document.querySelectorAll('h1,h2,h3,[role="heading"]');
+    for (let i = 0; i < Math.min(headings.length, 80) && budget > 0 && ink.length < 16; i++) {
+      const el = headings[i], box = el.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > innerHeight || box.height < 22 || box.width < 24) continue;
+      const tree = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let n = tree.nextNode(); n && budget-- > 0 && ink.length < 16; n = tree.nextNode()) {
+        if (!n.data.trim() || !visible(n.parentElement)) continue;
+        for (const part of n.data.slice(0, 180).matchAll(/[\p{L}\p{M}]{3,5}/gu)) {
+          if (budget-- <= 0) break;
+          range.setStart(n, part.index);
+          range.setEnd(n, part.index + part[0].length);
+          const rects = range.getClientRects();
+          if (rects.length !== 1) continue;
+          const { left, top, width, height, bottom, right } = rects[0];
+          if (left < 0 || top < 0 || right > innerWidth || bottom > innerHeight || height < 22 || width < 24) continue;
+          if (underBar(el, left + width / 2, top + height / 2)) continue;
+          ink.push([left / innerWidth, top / innerHeight, width / innerWidth, height / innerHeight]);
+          if (ink.length === 16) break;
+        }
+      }
+    }
+  }
+  if (!track) return { y, ink };
   let best = 0.14, hold = null;
   const visuals = document.querySelectorAll('img,video,canvas,svg,iframe,[role="img"],figure');
   for (let i = 0; i < Math.min(visuals.length, 450); i++) {
@@ -211,7 +262,7 @@ async function move({ to, track }) {
       break;
     }
   }
-  return { y, hold };
+  return { y, hold, ink };
 }
 
 async function measure(browser, tab, url, size, options, pass, photos, clock) {
@@ -254,14 +305,15 @@ async function measure(browser, tab, url, size, options, pass, photos, clock) {
       const start = ready.offset;
       const points = task ? [0] : positions(height, Math.max(0, view.scroll - start), mobile, options.strip);
       view.frames = [];
-      const track = !!options.strip && options.kind !== 'dashboard' && points.length >= 3;
+      const checkInk = !!options.strip && !task;
+      const track = checkInk && options.kind !== 'dashboard' && points.length >= 3;
       for (const point of points) {
         clock.step(width + 'px frame at ' + point);
-        const { y, hold } = point || track ? await run(move, { to: start + point, track }) : { y: start };
+        const { y, hold, ink } = point || checkInk ? await run(move, { to: start + point, track, checkInk, entry: point === 0 }) : { y: start };
         const scaled = point && !mobile ? { clip: { x: 0, y, width, height, scale: 0.4 } } : {};
         const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: point === 0 ? 90 : 78, ...scaled });
         if (point === 0 && pass.name === 'story') photos[image] = Buffer.from(data, 'base64');
-        frames.push({ width, height, y, data, hold, ...(task && { step: 0 }) });
+        frames.push({ width, height, y, data, hold, ink, ...(task && { step: 0 }) });
         view.frames.push(y);
       }
       if (task) {
@@ -371,6 +423,12 @@ async function run(options) {
     if (contact.opening) Object.assign(views[0].shape, lightPattern(Buffer.from(contact.opening, 'base64')));
     for (const view of views) {
       const samples = contact.samples.filter(f => f.width === view.width);
+      for (const { y, faint } of samples.filter(f => f.faint).slice(0, 3)) {
+        view.findings.push({
+          level: 'review', code: 'ink', where: 'scroll ' + y + 'px, near ' + faint.join(', ') + 'px',
+          what: 'Part of a heading nearly disappears in this frame. Check the lettering against the image and any overlapping layer.'
+        });
+      }
       for (const { from, to } of quietHolds(samples, view.height)) {
         view.findings.push({
           level: 'review', code: 'hold', where: from + '–' + to + 'px',

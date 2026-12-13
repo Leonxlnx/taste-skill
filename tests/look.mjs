@@ -292,6 +292,31 @@ try {
     }
     console.log('ok - size and position override misleading markup, data and controls left alone');
 
+    write('ink.html', '<style>main{background:#102042;color:#fff;height:300svh}h2{font:600 44px/1.1 Arial;margin:0;position:relative}' +
+      '.scene{height:100svh;display:grid;align-items:center;padding:0 6vw;position:relative}canvas{position:absolute;width:100%;height:100%}' +
+      '.ghost{position:fixed;inset:1em;opacity:.1;color:white}.obscured{position:fixed;top:15px;color:#102042;opacity:0}</style>' +
+      '<header style="position:fixed;top:0;left:0;right:0;height:100px;background:#102042;z-index:3"></header>' +
+      '<h2 style="position:absolute;top:calc(50svh + 26px);color:white">Passage</h2>' +
+      '<main><div class="scene"><h2>Clean edges</h2></div><div class="scene"><canvas></canvas><h2><span>Privateheading</span></h2></div>' +
+      '<div class="scene"><h2>Clear again</h2></div><h2 class="ghost">Transient</h2><h2 class="obscured">Hidden</h2>' +
+      '<h2 style="position:fixed;top:14px"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Clipped</span>' +
+      '<svg aria-hidden="true" width="94" height="46"><circle cx="75" cy="21" r="13" fill="#fffffd"/></svg></h2></main>' +
+      '<script>const c=document.querySelector("canvas"),g=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;' +
+      'g.fillStyle="#182634";g.fillRect(0,0,c.width,c.height);' +
+      'if(innerWidth>600){const start=document.createRange(),word=document.querySelector("h2 span").firstChild;' +
+      'start.setStart(word,0);start.setEnd(word,5);const r=start.getBoundingClientRect();' +
+      'g.fillStyle="#f5f2e8";g.fillRect(0,0,r.x+.79*r.width,c.height);' +
+      'g.fillStyle="#6a5a46";g.fillRect(r.x+6,0,1,c.height)}</script>');
+    await run(['ink.html', '--quick', '--strip', '--name', 'ink'], 0);
+    const rendered = read('ink');
+    const weak = rendered.views.flatMap(v => v.findings.filter(f => f.code === 'ink').map(f => [v.width, f]));
+    assert.equal(weak.length, 1, 'faded and readable headings must stay quiet');
+    assert.equal(weak[0][0], 1440, 'only a pale canvas behind the white letters');
+    assert.equal(weak[0][1].level, 'review');
+    assert.match(weak[0][1].where, /900px/);
+    assert(!JSON.stringify(rendered).includes('Privateheading'), 'no heading text in reports');
+    console.log('ok - find the lost heading on a canvas halfway down the page');
+
     write('pinned.html', '<main style="height:410svh">' +
       '<div style="position:sticky;top:0;width:58%;height:100svh">' +
       '<div id="art" role="img" aria-label="striped fabric" style="height:100%;background:repeating-linear-gradient(45deg,#162b38 0 64px,#f6a335 65px 129px)"></div></div>' +

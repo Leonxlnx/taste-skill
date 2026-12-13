@@ -93,6 +93,10 @@ A separate 36-minute test pinned this revised experiment with `--seed 9` on `9b8
 
 **Movement.** Browser recordings tested what the stills implied. Shortening a noncritical operation in the tracer moved a branch without moving the finish. The next selection changed which branch finished last. The daylight lamp simply scrolled off the screen to make way for a different picture of the same book. The stills shared a prop. The movement taught us little. The next lamp carried the chosen metal into a large view of the machined edge. The seat search moved four individual seats into their place in the trace. Shortening a 720 ms price lookup saved nothing. Halving the 640 ms seat queue saved 320 ms.
 
+**Text over the product.** In a separate directed study we built one continuous 3D view of a reading lamp. The page put a white heading over the brightest part of a printed map. A check of the underlying CSS colors missed it. Changing the angle of the camera gave the heading a dark area inside the arch and left the map key readable at the next stop.
+
+The optional `--strip` check now looks at the existing pictures where the heading letters should be. It flagged the failed view 900 px down and stayed quiet after the change. Replaying 42 previous builds also exposed two ways this could give bad advice. A name clipped beside a hand-drawn logo still had measurable text, and ordinary headings scrolled behind a pinned toolbar. We now skip those cases while keeping the entry view in scope. This is a prompt to inspect a particular frame. It can miss text and does not establish accessible contrast.
+
 ## Checking time
 
 On the seat search, we ran a scroll capture and three offline tasks on desktop and phone. All 104 task steps passed. Four separate launches took 43.2 and 41.1 seconds. One launch with fresh storage per workflow took 40.4 and 37.2 seconds. These were two runs per method, in ABBA order on the shared machine. The difference measures those commands only. Building and revising the page took much longer.
