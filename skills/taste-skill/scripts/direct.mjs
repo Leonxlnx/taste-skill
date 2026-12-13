@@ -320,12 +320,16 @@ export function direct(kind, brief, { media, invent = false, variant = 0, seed: 
   const frames = ranked(modes, 'view\n' + project, (s) => s.scene || s);
   const prompt = invent && invention(kind, project, variant);
   const frame = frames[variant % frames.length];
+  // Alternate illustrative studies are for missing source material only.
+  const examples = !media && choice.studies;
+  const example = examples && ranked(examples, 'scale\n' + project, s => s.key)[variant % examples.length];
   const study = typeof frame === 'string' ? frame :
     (media === 'data' || media === 'ui') ? frame.scene : frame.scene + ' ' + frame.surface;
   return {
-    kind, id: choice.id, cues: choice.hits.slice(0, 3), idea: choice.idea,
+    kind, id: choice.id, cues: choice.hits.slice(0, 3), idea: example?.idea || choice.idea,
     ...(other && { link: { id: other.id, text: other.join } }),
-    study, ...(prompt && { prompt }), ...(media && { material: material[media] }), test: choice.test
+    study: example?.study || study, ...(prompt && { prompt }), ...(media && { material: material[media] }),
+    test: example?.test || choice.test
   };
 }
 

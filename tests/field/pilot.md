@@ -116,6 +116,14 @@ The first builder recovered from the wrong suggestion. Each setting lined up wit
 
 Muting one documentary’s ordinary comments changed 17 events and 24 deliveries to 12 and 19. All three approval requests still reached both channels. In each build we changed defaults to match existing exceptions, reloaded and reversed the defaults. The exceptions held. We then let one channel inherit its default and checked the other stayed fixed. We compared the destinations and source of each rule with the input data, tried the existing project filter, and checked a warning with storage blocked. We used local files at 1440, 390 and 320 px.
 
+**Whose work is it?** Four more builders received a Viennese architecture practice, three public buildings and no images or plans. The brief described a music school conversion. In the first run the tool suggested listening. The builder made a folding poster with original sound for each building. It took 25 minutes. The sound and folds belonged together, but a council still couldn't see a space.
+
+With the same summary and seed, the revised direction prioritized the architects’ craft. The second builder made a section through a library (36 minutes). Choosing the readers’ version lowered the sill into a seat and changed the drawing of the people using it. A third, unprompted run with the revised skill (38 minutes) painted a red sky and let the visitor pick a building by its future occupants. Both chose a pitched roof, a bicycle, the window bench, a low coat peg and a door pull.
+
+We changed only the last instruction from the second run. The fourth builder followed a reader into an open model (61 minutes). Moving the bench on a plan made the route longer. This was the most expensive study. It changed the point of view, yet the bench and coat peg survived. All three architectural versions put the studio at top left, links at top right and the building name at bottom left.
+
+The tool now varies the architectural question when no material is supplied. For the same opening instruction with a section or a model, use `portfolio "Architecture studio, public buildings, music school conversion, first sketch"` with `--seed 13` or `--seed 36`. Supplied work skips these illustrative studies. None of the proposals establishes what the architects actually built.
+
 ## When to invent material
 
 A missing photograph tells us little about design freedom. In an earlier routing check the tool paired a folding bicycle with an hourglass and a vector editor with a bakery scaling a recipe. The facts about the hinge were still there, competing with an unrelated instruction. At `f3e55df6` we made invention opt in. Give the subject as a positive statement. Add `--invent` only for an open product shape or an open choice of customer for a software demo. Use the original commit to replay the earlier studies, which could supply that extra instruction automatically. A seed alone cannot reproduce a different release.

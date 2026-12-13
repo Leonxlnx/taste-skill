@@ -195,7 +195,41 @@
       "makers": ["architect", "architects", "architekt", "architekten", "architekturbüro", "architektin", "architektinnen", "architectural practice", "architectural studio", "architectural models", "architectural drawings", "landscape design"],
       "join": "Use a real threshold in the built work to change viewing distance. Keep the path into the space legible.",
       "idea": "Connect a building to its use. From the scale of the site to a threshold to a small detail someone touches, hold onto the same project and the problem it solved.",
-      "test": "Without plans or images, draw a section through one activity at human scale. Label it a study. Never pass it off as the client's actual building."
+      "test": "Can the visitor trace the same space across views? Keep source proportions, project credits and the distinction between plans and built work.",
+      "studies": [
+        {
+          "key": "section",
+          "test": "Without plans or images, draw a section through one activity at human scale. Label it a study. Never pass it off as the client's actual building."
+        },
+        {
+          "key": "route",
+          "test": "Without plans or images, look down into a sunlit, open-top scale model. Trace one person’s route. Label it a study of use, never the actual building."
+        },
+        {
+          "key": "meeting",
+          "study": "Open on simultaneous views of one space from opposite sides. Put the project names along the join. Let the visitor move that edge.",
+          "idea": "Give two people conflicting needs in the same room. Show the decision that lets both use it. Look at its consequences from each side.",
+          "test": "Without images, draw from both eye heights in the same light. Label the views as studies, never records of the actual building."
+        },
+        {
+          "key": "light",
+          "study": "Show the same space at two times. Use a moving edge of light to reveal who gets to use it and when.",
+          "idea": "Build the identity around one change in the daily life of this place. Follow the people who make that change happen.",
+          "test": "Without plans or images, draw a study of changing occupancy from one fixed viewpoint. Mark it as illustrative. Avoid claims about actual daylight."
+        },
+        {
+          "key": "joint",
+          "study": "Begin close enough to see the join between two materials. Let that line divide the page and open out into a whole project.",
+          "idea": "Follow a construction decision from one small joint to its effect on a person using the space. Show why it matters at both distances.",
+          "test": "Without plans or images, draw a detail study that can be taken apart. Label it a proposal. Never imply this is the actual construction."
+        },
+        {
+          "key": "arrival",
+          "study": "Enter at the eye level of a first visitor. Let an opening frame the project name, then pass through it into a room.",
+          "idea": "Give that visitor a specific reason to be here. Make the way they find the right place reveal the architect’s hand.",
+          "test": "Without plans or images, suggest depth with a succession of openings in one material. Label it a wayfinding study, never the actual site."
+        }
+      ]
     },
     {
       "id": "listening",

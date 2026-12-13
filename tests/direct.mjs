@@ -70,11 +70,44 @@ for (const [kind, brief, id] of briefs) {
 
 // A building for musicians is still an architect's work. A film, portrait
 // or piece of music about buildings can be someone else's.
-const feld = direct('portfolio', 'Architecture studio, public buildings, music school conversion, first sketch', { seed: 13 });
+const studio = 'Architecture studio, public buildings, music school conversion, first sketch';
+const feld = direct('portfolio', studio, { seed: 13 });
 assert.equal(feld.id, 'built');
 assert.equal(feld.link.id, 'process');
 assert.match(feld.test, /Label it a study/);
 assert.match(feld.study, /fill a screen/);
+const model = direct('portfolio', studio, { seed: 36 });
+assert.equal(model.study, feld.study);
+assert.equal(model.idea, feld.idea);
+assert.match(model.test, /open-top scale model/);
+assert.match(direct('portfolio', studio, { seed: 3 }).study, /opposite sides/);
+
+// Exercise the use of space when the studio has no material. One choice
+// and one label per brief. Real projects retain their own evidence.
+const built = directions.portfolio.find(row => row.id === 'built');
+const viewpoints = new Map(built.studies.map(entry => [entry.test, 0]));
+assert.equal(viewpoints.size, built.studies.length);
+for (let seed = 0; seed < 180; seed++) {
+  const d = direct('portfolio', studio, { seed });
+  const entry = built.studies.find(s => s.test === d.test);
+  assert(entry && /stud(y|ies)/i.test(d.test));
+  assert.equal(d.idea, entry.idea || built.idea);
+  if (entry.study) assert.equal(d.study, entry.study);
+  const note = printDirection(d);
+  assert.equal(built.studies.filter(s => note.includes(s.test)).length, 1);
+  assert.deepEqual(d, direct('portfolio', studio, { seed }));
+  viewpoints.set(d.test, viewpoints.get(d.test) + 1);
+}
+assert(Math.min(...viewpoints.values()) > 12 && Math.max(...viewpoints.values()) < 50);
+for (const media of ['work', 'photo', 'model', 'film', 'type', 'ui', 'data']) {
+  for (let seed = 0; seed < 36; seed++) {
+    const d = direct('portfolio', studio, { media, seed });
+    assert.equal(d.id, 'built');
+    assert.equal(d.test, built.test);
+    assert.equal(d.idea, built.idea);
+    assert(!built.studies.some(s => s.test === d.test || s.study === d.study));
+  }
+}
 const portfolios = [
   ['Photographer with portraits of architects in their buildings', 'photo', 'contact-sheet'],
   ['Architekturbüro für Musik und Tanz, Film und Theater', undefined, 'built'],
@@ -348,8 +381,10 @@ for (const [kind, rows] of Object.entries(directions)) {
   const link = { text: rows.map(r => r.join || '').sort(bySize)[0] };
   for (const row of rows) {
     const cues = [...row.cues, ...(row.makers || [])].sort(bySize).slice(0, 3);
-    const note = printDirection({ ...row, cues, study, link, material });
-    bound = Math.max(bound, Buffer.byteLength(note));
+    for (const example of [null, ...(row.studies || [])]) {
+      const note = printDirection({ ...row, cues, study, link, material, ...example });
+      bound = Math.max(bound, Buffer.byteLength(note));
+    }
   }
 }
 assert(longest <= bound);
@@ -384,4 +419,4 @@ for (const args of [['site', 'a', '--seed', '0x1'], ['site', 'a', '--seed', '429
   assert.equal(result.stdout, '');
 }
 assert.equal(run('--help').status, 0);
-console.log('ok - ' + (briefs.length + portfolios.length) + ' jobs, ' + ids.size + ' reachable experiments, nine distributions, 36 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');
+console.log('ok - ' + (briefs.length + portfolios.length) + ' jobs, ' + ids.size + ' reachable experiments, ten distributions, 36 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');
