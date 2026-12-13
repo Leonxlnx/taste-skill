@@ -60,7 +60,9 @@
 
 <p align="center"><sub><a href="https://github.com/sponsors/Leonxlnx">Become a sponsor</a></sub></p>
 
-**Taste Skill** (`tasteskill 2.5.4`) is an Agent Skill that makes coding agents build professional company websites instead of assembling a generic landing page. Every build uses plain copy, one design system, one section per screen, equal left and right edges, real photographs (licensed stand-ins when the client has none), real brand icons and real product UI, a hero entrance and one or two dealt moments on every page, quiet micro-interactions, and shader effects and scroll scenes kept strictly for tech, gaming and software pages, all verified in a real browser by a checker and a finish gate that enforce the rules.
+**Taste Skill 2.6** is an experimental frontend design skill for websites, product and landing pages, portfolios and web dashboards. It works in the project’s own stack. A short local command draws one design experiment from the brief. The agent builds the idea and checks the result in a browser.
+
+**Trying this branch?** [Read the 2.6 skill](skills/taste-skill/SKILL.md) or [build the compact package](#try-26). The examples below predate 2.6.
 
 Pages built from a single brief in earlier v2 runs:
 
@@ -77,7 +79,21 @@ Pages built from a single brief in earlier v2 runs:
 
 The photographs are real, found in open archives and credited by the skill ([credits](examples/v2/CREDITS.md)). Watch the [launch film](https://github.com/Leonxlnx/taste-skill/releases/tag/v2.0.0).
 
+## Try 2.6
+
+```bash
+git clone --branch v2.6 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
+cd taste-26
+node tools/pack.mjs
+```
+
+For a new project, unpack the resulting `.taste-skill/design-taste-frontend-2.6.0.zip` and point your agent at its `SKILL.md`. This small build contains the current instructions, direction library, local browser review and license. No global installation, account, API key or package install is required. The full clone also contains the earlier kit, assets, sub-skills and Claude Stop hook. You can point an agent directly at `skills/taste-skill/SKILL.md` there. Existing 2.5 kit builds should use the full clone.
+
+The scripts use **Node 22+** and **Chrome, Edge or Chromium**. Set `CHROME_PATH` for a nonstandard browser location. The checked page runs its own scripts and may load network assets. Only check trusted local projects. Keep screenshots private when a page contains private information. See [SECURITY.md](SECURITY.md).
+
 ## Install
+
+The ordinary install commands below follow the repository’s published configuration. Use the branch instructions above for this preview.
 
 ```bash
 npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"
@@ -85,7 +101,6 @@ npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-fro
 
 That installs the skill with the [`npx skills`](https://github.com/vercel-labs/agent-skills) CLI.
 
-The skill runs its scripts with **Node 22+** and an installed **Chrome, Edge or Chromium** (set `CHROME_PATH` if it is in a non-standard place). Optional: **ffmpeg** on the PATH, for WebP output and the phone crop of a hero photograph in `photos.mjs`. It installs nothing and needs no API keys. Bundled Wikimedia Commons photographs work offline. The scripts use the network only when you ask them to fetch more photographs or icons; the browser checks load whatever the checked page references (fonts, a library from a CDN), also when the finish gate runs as the Claude Code Stop hook. [SECURITY.md](SECURITY.md) lists every request, process and file.
 
 <details>
 <summary>Claude Code plugin</summary>
@@ -97,7 +112,7 @@ Run these inside Claude Code. The skill is namespaced under `taste-skill:`, so i
 /plugin install taste-skill@taste-skill
 ```
 
-`/plugin update` upgrades it later. On claude.ai, add the repository as a marketplace under **Customize > Plugins > Manage marketplaces** (`https://github.com/Leonxlnx/taste-skill`) and install taste-skill from it. Uploading the repository's zip does not work there: claude.ai takes at most 30 MB and 200 files, and the skill is about 40 MB in over 2,000 files.
+`/plugin update` upgrades it later. On claude.ai, add the repository as a marketplace under **Customize > Plugins > Manage marketplaces** (`https://github.com/Leonxlnx/taste-skill`) and install taste-skill from it. The compact package excludes the full kit’s templates, asset library and hook.
 
 </details>
 
@@ -124,7 +139,7 @@ pi install git:github.com/Leonxlnx/taste-skill
 
 Start a new Pi session or run `/reload` in an open session. Use `/skill:design-taste-frontend` to invoke the skill explicitly.
 
-Pi does not run the Claude Code stop hook. Run `scripts/gate.mjs` directly as described in the skill instructions to validate your page.
+For the 2.6 preview, run the browser check directly. The Claude hook applies only to builds using the full kit.
 
 </details>
 
@@ -137,21 +152,36 @@ Pi does not run the Claude Code stop hook. Run `scripts/gate.mjs` directly as de
 
 Already have the skill? Run the install command again; the install name did not change. Looking for one of the older skills? See [Moved skills](#moved-skills).
 
-## How 2.5 works
+## How 2.6 works
 
-Use it by asking your agent to build or redesign a company site; the agent loads the skill, copies `assets/` into the project, starts from `assets/starter.html` and runs the checker before it hands the page over. Every build starts by classifying the client's business (`software`, `gaming`, `tech`, `product`, `service` or `place`) and planning the page screen by screen before writing markup:
+**Give it the job and material.** For example, a studio needs to allocate two recording rooms without double-booking. The operator must be able to move a session and recover from a conflict. That calls for a working dashboard. A website selling the same studio’s services has a different purpose and needs a different design.
 
-1. **Deal tokens and layout.** `scripts/start.mjs` deals a palette made for the trade and a Google Fonts pairing for the page kind (`library/palettes.json`, `library/type.json`), and `assets/layout/deal.mjs` deals a hero layout (`split`, `centred`, `product`, `photo`, `place`, `collage`, `editorial`, `word`, `film`, `statement` or `triptych`).
-2. **Start from one system.** `assets/starter.html`, `assets/system.css` and `assets/layout/layout.css` give the hero the whole first screen and every other section the height of its content with the same generous air between them (`1440x900`: 256px), equal left and right content edges, a fixed navigation bar and a closing footer (`footer.closing`).
-3. **Show real product UI and real photographs.** Software and tech pages populate lit feature cards (`assets/ui/cards.css`) with rewritten HTML UI fragments (`assets/ui/`) and node-and-line diagrams (`assets/diagrams/`), with real brand and interface SVGs resolved locally by `scripts/icons.mjs`. Place, shop, hospitality and non-technical product pages lead with curated photographs (`scripts/photos.mjs`, `assets/photos/`), typography and flat colour, crediting sources in one expandable footer line with no captions under images.
-4. **Keep effects for tech and gaming pages.** Shader grounds (`scripts/effects.mjs`), scroll scenes (`assets/scenes/`) and procedural 3D prints (`assets/objects/`) are dealt only on `software`, `tech` and `gaming` pages within a four-context WebGL cap, with static fallbacks for phones and reduced motion. Every page gets a hero entrance and one or two moments from `scripts/moments.mjs`; cafes, hotels, shops, studios and services get only the photo- and type-led ones, and zero WebGL.
-5. **Check in a real browser over HTTP.** `scripts/consistency.mjs`, `assets/layout/check.mjs`, `scripts/perf.mjs` and `scripts/shoot.mjs` render the built page in headless Chrome across `1440`, `1024`, `768` and `390`, catching empty visuals, broken shaders, contrast drops, misaligned columns, section-height drift, placeholder text, invented street numbers and slow-network image gaps before the build ships. `scripts/gate.mjs` then holds the finish until no fixable FAIL is left, three rounds at most.
+**Explore one direction.** From your project, with `<skill>` replaced by the path to the skill folder, run the appropriate command.
 
-Details of what changed from `2.1.x` are in the [changelog](CHANGELOG.md).
+```bash
+node "<skill>/scripts/direct.mjs" dashboard "Recording studio room bookings, sessions and schedule conflicts"
+node "<skill>/scripts/direct.mjs" place "Recording studio rooms for private hire and rehearsal sessions"
+```
 
-## The tools
+The same facts reproduce the same starting point. Add `--variant 1` for a second experiment. Keep a better original idea when it better serves the brief. New builds use the project’s own markup, assets and styling. There is no prescribed number of sections, starter page or mandatory asset copy.
 
-Everything is a plain Node 22+ script in the skill folder; none installs anything.
+**Check the work.** Run this from the project directory on a built HTML page or replace the filename with a loopback development URL.
+
+```bash
+node "<skill>/scripts/look.mjs" index.html --kind dashboard
+```
+
+Open `.taste-skill/look/story.jpg` for the desktop and phone sequence, `desktop.jpg` and `phone.jpg` for detail, and `report.json` for individual findings. The browser samples 1440, 390, 1024, 768 and 320 CSS pixels. The last view requests reduced motion. A quick revision can use `--quick` for desktop and phone. For more scroll samples use `--strip`. Save an earlier run with `--name first`, then use `--against .taste-skill/look/first/report.json` to compare composition.
+
+Exit 1 identifies observed breakage and exit 2 an incomplete run. Review hints call for judgment. Inspect the work and try the primary task yourself. A screenshot cannot prove a workflow, a contrast sample cannot certify accessibility, and different geometry cannot guarantee originality. [See the comparison method](tests/field/compare.md).
+
+## Earlier kit builds
+
+The [2.5 workflow](skills/taste-skill/references/kit.md) remains available for an active kit build or an explicit kit request. It uses a dealt plan, shared assets and its own finish gate.
+
+## Optional full-kit tools
+
+These are available in the full repository. The default 2.6 workflow above can run without them.
 
 | Tool | What it does |
 | --- | --- |
@@ -164,7 +194,7 @@ Everything is a plain Node 22+ script in the skill folder; none installs anythin
 | `scripts/consistency.mjs` | The checker: renders the page in headless Chrome over HTTP at `1440`, `1024`, `820`, `768` and `390` and prints PASS, WARN or FAIL per rule. |
 | `scripts/perf.mjs`, `scripts/shoot.mjs` | Page weight and speed, and full-page and per-section screenshots. |
 
-First run, from the project folder (a deal also arms the finish gate there): `node scripts/start.mjs deal --page software` (kinds: `software`, `gaming`, `tech`, `product`, `service`, `place`). Check a built page with `node scripts/consistency.mjs <url or file> --page <kind>`.
+For the full sequence and its additional checks, follow the [kit guide](skills/taste-skill/references/kit.md).
 
 ## Moved skills
 
@@ -186,16 +216,16 @@ npx skills add https://github.com/Leonxlnx/taste-skill-classics --skill "high-en
 ## Common Questions
 
 **What does the skill need?**  
-Node 22 or newer and Chrome, Edge or Chromium; ffmpeg is optional (WebP photographs and the phone crop of a hero photograph). It installs nothing and uses no API keys. Bundled Commons photographs are stored locally. The skill's own scripts use the network only when you ask them to download more photographs (Wikimedia Commons, Lorem Picsum) or brand icons (jsDelivr). Checking a page is different: headless Chrome loads everything the page references, such as its Google Fonts and, on a page with a classic scene, the GSAP library from jsDelivr. That also happens when the finish gate runs automatically as the Claude Code Stop hook on a build armed in that folder; in a folder with no armed build the hook does nothing. [SECURITY.md](SECURITY.md) lists every request, process and file.
+Node 22 or newer and Chrome, Edge or Chromium. In the full kit, ffmpeg is optional for WebP output and photo crops. The local browser loads whatever the page references. The full Claude hook checks only an armed kit build. See [SECURITY.md](SECURITY.md).
 
 **Where do the pictures come from, and can I use them?**  
-From the skill's vetted photograph library (`assets/photos/photos.json`, including bundled Wikimedia Commons WebP sets and Unsplash photographs) dealt by `scripts/photos.mjs`. Library frames are used for trade and material details (or marked explicitly as draft stand-ins when the client has no photographs yet), never passed off as the client's own room, staff or product, and credited in one expandable footer line (`photos.mjs credits`).
+Start with the client’s material. Use licensed, clearly identified stand-ins only when they depict the right subject. The full kit offers a [photograph guide](skills/taste-skill/references/photos.md) and credit tooling. Never present someone else’s work as a client project.
 
 **Does it work with React, Vue, Svelte, plain HTML?**  
-An empty folder gets a static page from `assets/starter.html`. An existing React, Vue, Svelte, Astro or Tailwind project is built in its own stack, with the kit served from its public folder; a Next.js brief is built as a static export. The browser checks run on the served or built page.
+Yes. Keep the existing stack and design system. Point the browser check at the local development URL or a static export. A new empty folder can use plain HTML, CSS and JavaScript.
 
 **When does a page get shaders or scroll effects?**  
-Shaders only on `software`, `tech` (technical hardware) and `gaming` pages, and always within a four-context WebGL budget with static phone and reduced-motion fallbacks. Places, shops, cafes, hotels, studios, services and everyday physical products stay calm: photographs, sharp typography and flat colour, with a hero entrance and one or two photo- or type-led moments in their own sections.
+Use movement to clarify a change in the actual subject, and check its resting states and reduced-motion behavior. A dashboard usually needs clear feedback during a task. A portfolio might use an ambitious transition from an overview into one work.
 
 ## Support the project
 

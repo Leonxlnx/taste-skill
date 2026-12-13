@@ -1,0 +1,57 @@
+#!/usr/bin/env node
+// Maintainer build. No install or network. Write one portable skill zip in the current folder's
+// ignored .taste-skill directory. An allowlist keeps private studies and optional kits out.
+import { readFileSync } from 'node:fs';
+import { crc32, deflateRawSync } from 'node:zlib';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { writeFile } from '../skills/taste-skill/scripts/lib/files.mjs';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const read = file => readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n');
+const version = JSON.parse(read('.codex-plugin/plugin.json')).version;
+const skill = file => read('skills/taste-skill/' + file);
+const entries = new Map([
+  ['SKILL.md', skill('SKILL.md')
+    .replace(/^hooks:\n[\s\S]*?(?=^---$)/m, '')
+    .replace(/ For an existing 2\.5 kit build .*?\(references\/kit\.md\) instead\./, '')],
+  ['LICENSE', read('LICENSE')]
+]);
+if (/^hooks:|references\/kit\.md/m.test(entries.get('SKILL.md'))) throw Error('Check the portable instructions.');
+const name = entries.get('SKILL.md').match(/^name: ([a-z0-9-]+)$/m)?.[1];
+if (!name || !/^\d+\.\d+\.\d+$/.test(version)) throw Error('Check the skill name and package version.');
+for (const file of [
+  'library/directions.json',
+  'scripts/direct.mjs', 'scripts/look.mjs',
+  ...['browser', 'deadline', 'files', 'help', 'look-page', 'look-report', 'proc', 'serve'].map(s => 'scripts/lib/' + s + '.mjs')
+]) entries.set(file, skill(file));
+
+// ZIP32, one top-level folder, LF text, no platform-specific timestamps or external attributes.
+// Fixed 1980-01-01. Small inputs permit a single write through the skill's checked file API.
+const u16 = n => { const b = Buffer.alloc(2); b.writeUInt16LE(n); return b; };
+const u32 = n => { const b = Buffer.alloc(4); b.writeUInt32LE(n); return b; };
+const local = [], central = [];
+let offset = 0, bytes = 0;
+for (const [file, text] of entries) {
+  const raw = Buffer.from(text);
+  const zipped = deflateRawSync(raw, { level: 9 });
+  const filename = Buffer.from(name + '/' + file);
+  const meta = [
+    u16(20), u16(0x800), u16(8), u16(0), u16(33), u32(crc32(raw)),
+    u32(zipped.length), u32(raw.length), u16(filename.length), u16(0)
+  ];
+  const record = Buffer.concat([u32(0x04034b50), ...meta, filename, zipped]);
+  local.push(record);
+  central.push(Buffer.concat([
+    u32(0x02014b50), u16(20), ...meta, u16(0), u16(0), u16(0), u32(0), u32(offset), filename
+  ]));
+  offset += record.length;
+  bytes += raw.length;
+}
+const index = Buffer.concat(central);
+const archive = Buffer.concat([
+  ...local, index, u32(0x06054b50), u16(0), u16(0), u16(entries.size), u16(entries.size), u32(index.length), u32(offset), u16(0)
+]);
+const file = path.join('.taste-skill', name + '-' + version + '.zip');
+writeFile(file, archive);
+console.log(file + ' (' + entries.size + ' files, ' + bytes + ' bytes, ' + archive.length + ' compressed)');
