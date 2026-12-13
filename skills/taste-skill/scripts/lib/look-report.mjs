@@ -168,20 +168,45 @@ function opening(a, b) {
   }
 }
 
+// Compare the relation between the title and the visual at two sizes. A different
+// line break or a change of paint can leave this entire composition intact.
+function responsiveOpening([a, b], [c, d]) {
+  if (![a, b, c, d].every(shape => [shape?.heading, shape?.media].every(box =>
+    Array.isArray(box) && box.length === 4 && box.every(Number.isFinite) && box[2] > 0 && box[3] > 0))) return;
+  const center = ([x, y, w, h]) => [x + w / 2, y + h / 2];
+  const stacked = ({ heading: [, y, , h], media: [left, top, width, height] }) =>
+    left <= 10 && left + width >= 90 && height >= 16 && top >= y + h - 2;
+  if (!stacked(c) || !stacked(d) || !alike(center(c.media), center(d.media), 6, 2) ||
+      Math.abs(c.media[3] - d.media[3]) > 7 || Math.abs(c.heading[1] - d.heading[1]) > 6) return;
+  const side = ({ heading: [x, , w], media: [left, , width] }) =>
+    x + w <= left + 2 ? 'left' : left + width <= x + 2 ? 'right' : null;
+  if (side(a) && side(a) === side(b) && Math.min(a.media[2], b.media[2]) >= 40 &&
+      alike(a.media, b.media, 7) && alike(center(a.heading), center(b.heading), 6, 2))
+    return 'Same title and visual split on desktop, with the picture in the same position on a phone.';
+  if (stacked(a) && stacked(b) && Math.min(a.heading[2], b.heading[2]) >= 60 && alike(a.heading, b.heading, 8) &&
+      Math.abs(a.media[3] - b.media[3]) < 10 && Math.abs(a.media[1] - b.media[1]) < 18)
+    return 'A large title over a wide visual recurs at both sizes. Compare how the scene unfolds.';
+}
+
 // Compare observable relationships. Never count two missing observations as evidence of similarity.
 // No promise about the quality of a design. A shared product system will quite properly match itself.
 export function compareLayouts(views, previous) {
   const matches = [];
-  let reason;
+  let reason, desktop, phone;
   for (const { width, height, shape: a } of views) {
     const b = previous.find(v => v?.width === width && v.height === height)?.shape;
     if (!b) continue;
-    if (width === 1440) reason = opening(a, b);
+    if (width === 1440) {
+      desktop = [a, b];
+      reason = opening(a, b);
+    }
+    if (width === 390) phone = [a, b];
     const matchesAtWidth = ['heading', 'media', 'action'].filter(k => alike(a[k], b[k], 7));
     if (alike(a.rhythm, b.rhythm, 12, 3)) matchesAtWidth.push('rhythm');
     if (matchesAtWidth.length >= 2 && (matchesAtWidth.includes('media') || matchesAtWidth.includes('rhythm')))
       matches.push({ width, features: matchesAtWidth });
   }
+  if (!reason && desktop && phone) reason = responsiveOpening(desktop, phone);
   return { matches, ...(reason && { reason }), inspect: !!reason || matches.some(m => m.width === 1440 && m.features.length >= 3) || matches.length >= 2 };
 }
 

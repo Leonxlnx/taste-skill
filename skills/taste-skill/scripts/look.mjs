@@ -19,7 +19,7 @@
   sets extra milliseconds before sampling each view (0 to 5000). --json prints the report.
   See .taste-skill/look[/name]/story.jpg, report.json and each opening image (view.image).
   A local file may include a query or #route. Scroll samples start where the link lands.
-  --against compares layout, light, accent and headline questions with a previous report.
+  --against compares layout at matching sizes, light, accent and headline questions with a previous report.
   --task path.json captures a workflow on desktop and phone. Repeat for up to three independent
   workflows in one browser. Each starts in a fresh context. Add --strip to save scroll views too.
   story.jpg holds the scroll views when requested or the first task otherwise. Each additional

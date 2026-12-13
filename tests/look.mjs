@@ -81,6 +81,31 @@ const checkGrid = diff => compareLayouts([{ width: 1440, shape: report }], [{ wi
 assert.match(checkGrid({}).reason, /alignment/);
 for (const diff of [{ heading: [14, 14, 38, 6] }, { media: null }, { accent: null }, { rhythm: [40, 42, 43] }])
   assert(!checkGrid(diff).inspect, 'avoid treating common grid parts as proof');
+// Compare how a subject and title move together between matched viewports.
+// The first two desktop titles break on different lines. Neither page has a dominant hue.
+const duo = (d, p, height = 844) => [
+  { width: 1440, height: 900, shape: d }, { width: 390, height, shape: p }
+];
+const leftTitle = { heading: [5, 28, 33, 11], media: [41, 18, 54, 43] };
+const newType = { heading: [5, 19, 28, 25], media: [36, 16, 59, 40] };
+const compact = { heading: [4, 20, 90, 8], media: [5, 29, 90, 21] };
+const short = { heading: [5, 15, 66, 6], media: [6, 31, 88, 23] };
+const originalPair = duo(leftTitle, compact);
+const comparePair = (d, p, height) => compareLayouts(originalPair, duo(d, p, height));
+assert.match(comparePair(newType, short).reason, /split/);
+assert.match(compareLayouts(duo(newType, short).reverse(), originalPair).reason, /split/);
+assert(!comparePair(newType, short, 740).inspect, 'different phone heights');
+assert(!comparePair(newType, { ...short, media: [5, 0, 90, 40] }).inspect, 'subject above title');
+assert(!comparePair({ ...newType, media: [4, 55, 92, 40] }, short).inspect, 'different use of desktop');
+for (const media of [true, null, [], [5, 29, 89], [5, 29, 89, '20'], [5, 29, 0, 21]]) {
+  assert(!comparePair(newType, { ...short, media }).inspect, 'missing or malformed photo');
+}
+const broad = { heading: [5, 16, 90, 10], media: [0, 30, 100, 40], accent: 1 };
+const dark = { heading: [2, 13, 96, 12], media: [6, 40, 88, 44], accent: 6 };
+const below = { heading: [5, 10, 90, 10], media: [0, 34, 100, 22] };
+const cropped = { heading: [4, 12, 92, 11], media: [-40, 32, 180, 23] };
+assert.match(compareLayouts(duo(broad, below), duo(dark, cropped)).reason, /wide visual/);
+assert(!compareLayouts(duo(broad, below), duo(dark, { ...cropped, media: [5, 61, 90, 22] })).inspect);
 const message = summarize({ views: [], similarity: mirrored, elapsedMs: 200 }, 'out');
 assert(!message.broken && message.message.includes('Mirrored') && !message.message.includes('No findings'));
 
