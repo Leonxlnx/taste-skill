@@ -102,15 +102,20 @@ try {
     images('bad');
     console.log('ok - adverse page, all widths including phone-only exception and narrow overflow (' + bad.elapsedMs + ' ms)');
 
-    write('type.html', '<main><h1 style="font:12px Arial">Illustration Studio</h1>' +
+    write('type.html', '<main><h1 id="studio" style="font:12px Arial">Illustration Studio</h1>' +
       '<p id="display" style="margin:12px 0;font:56px/1 Arial">Open <em>late</em></p>' +
       '<time>01</time><data>02</data><output><span>03</span></output><p>24</p>' +
       '<h2 style="font:32px Arial"><span style="display:block">One</span><span style="display:block">Two</span></h2>' +
+      '<div id="kicker" style="font-size:13px"><svg width="16" height="16" aria-hidden="true"></svg>Open source</div><h2>Features</h2>' +
+      '<div style="font-size:13px"><svg width="110" height="22"></svg>Studio</div><h2>People</h2>' +
+      '<div role="button" style="font-size:13px">Filters</div><h2>Collection</h2>' +
+      '<div style="font-size:13px"><svg width="20" height="20"><title>Star</title></svg></div><h2>Work</h2>' +
       '<button style="font-size:52px">Preview <i>work</i></button></main>');
     await run(['type.html', '--quick', '--name', 'type'], 0);
     for (const view of read('type').views) {
       const by = code => view.findings.filter(f => f.code === code);
-      assert.equal(by('eyebrow').length, 1);
+      assert.deepEqual(by('eyebrow').map(f => f.where).sort(), ['#kicker', '#studio'],
+        'include icon plus text, skip artwork, controls and SVG titles');
       assert.deepEqual(by('italic').map(f => f.where), ['#display']);
       assert.deepEqual([...by('ordinal'), ...by('headline')], [], 'preserve data and two-line type');
       assert(view.shape.heading[3] > 4, 'use the display line for composition');
