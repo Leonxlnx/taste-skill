@@ -1,0 +1,8 @@
+/* @fontsource-variable/public-sans 5.3.1, public-sans-latin-wght-normal.woff2. See OFL.txt. */
+@font-face {
+  font-family: "Public Sans";
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("./latin.woff2") format("woff2");
+}

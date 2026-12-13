@@ -87,7 +87,7 @@ cd taste-26
 node tools/pack.mjs
 ```
 
-For a new project, unpack the resulting `.taste-skill/design-taste-frontend-2.6.0.zip` and point your agent at its `SKILL.md`. This small build contains the current instructions, direction library, local browser review and license. No global installation, account, API key or package install is required. The full clone also contains the earlier kit, assets, sub-skills and Claude Stop hook. You can point an agent directly at `skills/taste-skill/SKILL.md` there. Existing 2.5 kit builds should use the full clone.
+For a new project, unpack the resulting `.taste-skill/design-taste-frontend-2.6.0.zip` and point your agent at its `SKILL.md`. This small build contains the current instructions, direction library, local browser review, optional fonts and licenses. No global installation, account, API key or package install is required. The full clone also contains the earlier kit, assets, sub-skills and Claude Stop hook. You can point an agent directly at `skills/taste-skill/SKILL.md` there. Existing 2.5 kit builds should use the full clone.
 
 The scripts use **Node 22+** and **Chrome, Edge or Chromium**. Set `CHROME_PATH` for a nonstandard browser location. The checked page runs its own scripts and may load network assets. Only check trusted local projects. Keep screenshots private when a page contains private information. See [SECURITY.md](SECURITY.md).
 
@@ -179,6 +179,10 @@ node "<skill>/scripts/direct.mjs" place "Recording studio rooms for private hire
 
 The direction connects two independent facts when it recognizes a useful pair. For instance, session timing and room capacity can shape the same booking decision. Omit names and private details. The first line proposes how to frame the opening.
 
+**Try a typeface on your own words.** For a new identity using Latin text, add `--type` to the same direction command. It suggests one local variable font and starting weights for the headline and navigation. Copy the named folder from the skill into the project with its `OFL.txt`. Load its `font.css` and set `font-family` to the suggested name with a suitable fallback. The CSS declares the face and leaves your components alone. Check actual characters, numbers, line breaks and navigation labels. Keep supplied fonts. With `--media type` the extra suggestion is silent.
+
+The optional faces are [Figtree](https://fontsource.org/fonts/figtree), [Instrument Sans](https://fontsource.org/fonts/instrument-sans), [Public Sans](https://fontsource.org/fonts/public-sans) and [Familjen Grotesk](https://fontsource.org/fonts/familjen-grotesk). Each folder contains the unmodified normal Latin weight file from its `@fontsource-variable` package at 5.3.1 plus its copyright and [SIL Open Font License](https://openfontlicense.org/open-font-license-official-text/). A project using one file adds 19–31 kB of font data. There is no font service request.
+
 Add `--media` for material you have. If a fictional product’s shape is entirely up to you, or a software demo could follow a customer in any field, `--invent` gives one concrete starting point. These options are mutually exclusive. Leave both out when the subject is set but no asset is available. A folding bicycle still needs to fold.
 
 The working directory varies the framing. No history is stored. Repeat from the same directory to reproduce the suggestion, use the same `--seed 17` in different folders to compare, or add `--variant 1` for an alternative. The builder can discard an idea that misses the point. New builds use the project’s own markup, assets and styling.
@@ -196,6 +200,10 @@ The full check also saves the opening at each remaining size as `1024x768.jpg`, 
 For a local HTML file, the preview server supports single byte ranges for video and audio. You can scrub directly to a moment in the file. Check playback on the deployment host too, as file delivery and codec support vary.
 
 To check a saved state, quote the local filename with its query or fragment. For example, `node "<skill>/scripts/look.mjs" "index.html#pair/rain/wind/marks" --name pair` opens that pair directly in a site that implements this route. Check that the selected work and controls agree. Scroll samples begin where the link lands. Keep private data out of addresses and workflow files.
+
+### Review the whole page
+
+For a complete website or landing page, add `--full` to the browser check. It includes the closer scroll samples and estimates where sections start on the sampled views. Compare `views[].shape.bands` with the actual page. Develop at least eight distinct sections including the opening unless the brief sets a smaller scope. A gallery, purchase form or plan comparison counts once. Keep navigation, footer and dialogs out of the count. The estimate can miss scenes that share one viewport or appear on scroll, so judge the sequence visually. Dashboard tasks have no length target.
 
 ### Watch the transition
 

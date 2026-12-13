@@ -57,6 +57,23 @@ try {
   assert(!/^hooks:|references\/kit\.md/m.test(prompt));
   assert(prompt.length < 7000);
   assert(entries.has(name + '/LICENSE'));
+  const choices = new Set();
+  for (let n = 0; n < 4; n++) {
+    const { type } = JSON.parse(run(fn('direct'), 'site', 'concert', '--json', '--type', '--variant', String(n)));
+    assert.match(type.folder, /^assets\/fonts\/[a-z-]+$/);
+    choices.add(type.family);
+    const folder = path.join(skill, type.folder);
+    for (const file of ['font.css', 'OFL.txt', 'latin.woff2']) assert(entries.has([name, type.folder, file].join('/')));
+    const face = fs.readFileSync(path.join(folder, 'latin.woff2'));
+    assert.deepEqual(face, fs.readFileSync(path.join(repo, 'skills/taste-skill', type.folder, 'latin.woff2')));
+    assert.equal(face.toString('ascii', 0, 4), 'wOF2');
+    const css = fs.readFileSync(path.join(folder, 'font.css'), 'utf8');
+    assert(css.includes('font-family: "' + type.family + '"') && css.includes('./latin.woff2'));
+    assert(!css.includes('http'));
+    const license = fs.readFileSync(path.join(folder, 'OFL.txt'), 'utf8');
+    assert(license.includes('Copyright') && license.includes('SIL OPEN FONT LICENSE Version 1.1'));
+  }
+  assert.equal(choices.size, 4);
   assert(entries.has(name + '/scripts/lib/look-assets.mjs'));
   assert(entries.has(name + '/scripts/lib/look-motion.mjs'));
   for (const [, ref] of prompt.matchAll(/\]\(([^)]+)\)/g)) assert(entries.has(name + '/' + ref), ref);

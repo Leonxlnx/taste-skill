@@ -461,5 +461,27 @@ for (const args of [['site', 'a', '--seed', '0x1'], ['site', 'a', '--seed', '429
   assert.equal(result.status, 2, args.join(' '));
   assert.equal(result.stdout, '');
 }
+// Type guidance must leave the experiment intact and yield to supplied type.
+const families = new Set();
+for (const [kind, size] of [['site', 4], ['portfolio', 4], ['dashboard', 3]]) {
+  const byVariant = new Set();
+  for (let variant = 0; variant < size; variant++) {
+    const row = direct(kind, 'a print workshop', { type: true, variant });
+    const { type, ...base } = row;
+    assert.deepEqual(base, direct(kind, 'a print workshop', { variant }));
+    byVariant.add(type.family);
+    families.add(type.folder);
+    const line = printDirection(row).split('\n').filter(l => l.includes('assets/fonts/'));
+    assert.equal(line.length, 1);
+    assert(line[0].includes(type.family));
+    assert(bound + Buffer.byteLength(line[0]) + 1 <= 1024);
+  }
+  assert.equal(byVariant.size, size);
+}
+assert.equal(families.size, 4);
+assert(!direct('portfolio', 'a designer', { type: true, media: 'type' }).type);
+assert.throws(() => direct('site', 'a venue', { type: 'unknown' }));
+const face = JSON.parse(run('product', 'a bowl', '--type', '--seed', '18', '--json').stdout);
+assert.deepEqual(face, direct('product', 'a bowl', { seed: 18, type: true }));
 assert.equal(run('--help').status, 0);
 console.log('ok - ' + (briefs.length + portfolios.length) + ' jobs, ' + ids.size + ' reachable experiments, ten distributions, 36 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');

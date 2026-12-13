@@ -1,0 +1,8 @@
+/* @fontsource-variable/instrument-sans 5.3.1, instrument-sans-latin-wght-normal.woff2. See OFL.txt. */
+@font-face {
+  font-family: "Instrument Sans";
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("./latin.woff2") format("woff2");
+}

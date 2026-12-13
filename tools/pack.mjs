@@ -26,14 +26,22 @@ for (const file of [
   ...['browser', 'deadline', 'files', 'help', 'look-assets', 'look-motion', 'look-page', 'look-report', 'look-task', 'proc', 'serve'].map(s => 'scripts/lib/' + s + '.mjs')
 ]) entries.set(file, skill(file));
 
+// Keep each local font with its notice. Preserve WOFF2 bytes exactly.
+for (const slug of ['figtree', 'familjen-grotesk', 'instrument-sans', 'public-sans']) {
+  const folder = 'assets/fonts/' + slug + '/';
+  for (const file of ['font.css', 'OFL.txt']) entries.set(folder + file, skill(folder + file));
+  const file = folder + 'latin.woff2';
+  entries.set(file, readFileSync(path.join(root, 'skills/taste-skill', file)));
+}
+
 // ZIP32, one top-level folder, LF text, no platform-specific timestamps or external attributes.
 // Fixed 1980-01-01. Small inputs permit a single write through the skill's checked file API.
 const u16 = n => { const b = Buffer.alloc(2); b.writeUInt16LE(n); return b; };
 const u32 = n => { const b = Buffer.alloc(4); b.writeUInt32LE(n); return b; };
 const local = [], central = [];
 let offset = 0, bytes = 0;
-for (const [file, text] of entries) {
-  const raw = Buffer.from(text);
+for (const [file, value] of entries) {
+  const raw = Buffer.from(value);
   const zipped = deflateRawSync(raw, { level: 9 });
   const filename = Buffer.from(name + '/' + file);
   const meta = [

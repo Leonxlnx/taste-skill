@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 /*
   One design experiment for a fresh brief. Local and read-only. Node 22+.
-    node <skill>/scripts/direct.mjs <kind> "<short factual summary>" [--media photo | --invent] [--variant 1] [--seed 17] [--json]
+    node <skill>/scripts/direct.mjs <kind> "<short factual summary>" [--media photo | --invent] [--type] [--variant 1] [--seed 17] [--json]
     node <skill>/scripts/direct.mjs dashboard "Compare wait times and resolve support tickets"
   kind: product, software (its marketing site), portfolio, place, site, dashboard (the actual tool).
   media: photo, film, work, model, ui, data, type. Omit when nothing has been provided.
   With no supplied material add --invent only when the shape of the product is open
   or a software demo could follow a customer in any field. Omit for all other work.
+  For an open Latin type choice, --type suggests a bundled variable face.
+  Copy the whole folder into your project, keep OFL.txt and link font.css.
+  Set font-family by name with language-appropriate fallbacks. Omitted with --media type.
   Use a short paraphrase of positive facts in English. German cues work too. Omit names, private text and shell syntax.
   The same facts and variant reproduce the direction within a project. The working folder varies
   the framing and, when needed, a starting point for invention. Pass --seed 17 (any unsigned
@@ -283,11 +286,27 @@ function portfolioOrder(rows, media) {
     .sort((a, b) => weight(b) - weight(a));
 }
 
+// An optional type trial never changes the subject or the framing. Keep
+// the compact face for display work. Try another eligible face before reuse.
+const typeTrials = [
+  ['Figtree', 'figtree', 'Try 560 for headings and 480 for the menu. Keep the round letters open.'],
+  ['Instrument Sans', 'instrument-sans', 'Try 520 for headings and 470 for links. Check the gaps around capitals.'],
+  ['Public Sans', 'public-sans', 'Try 630 for headings and 500 for the menu. Keep short labels at normal spacing.'],
+  ['Familjen Grotesk', 'familjen-grotesk', 'Try 500 for compact headlines. Check the spacing at menu size separately.']
+];
+function typeTrial(kind, media, project, variant) {
+  const dense = kind === 'dashboard' || media === 'data' || media === 'ui';
+  const pool = dense ? typeTrials.slice(0, 3) : typeTrials;
+  const [family, folder, note] = ranked(pool, 'type\n' + project, a => a[1])[variant % pool.length];
+  return { family, folder: 'assets/fonts/' + folder, note };
+}
+
 // Only content that fits enters the draw. A match earns priority over a general question.
 // Seeded ties avoid a first-item advantage. A new variant exhausts the relevant set before reuse.
-export function direct(kind, brief, { media, invent = false, variant = 0, seed: frameSeed = 0 } = {}) {
+export function direct(kind, brief, { media, invent = false, type = false, variant = 0, seed: frameSeed = 0 } = {}) {
   if (!Object.hasOwn(directions, kind)) throw new Error('Choose product, software, portfolio, place, site or dashboard.');
   if (media !== undefined && !Object.hasOwn(material, media)) throw new Error('Use photo, film, work, model, ui, data or type for --media.');
+  if (typeof type !== 'boolean') throw new Error('Use --type only for an open type choice.');
   if (typeof invent !== 'boolean' || (invent && (media || !Object.hasOwn(sources, kind))))
     throw new Error('Use --invent only with product or software and without --media.');
   if (!Number.isSafeInteger(variant) || variant < 0) throw new Error('--variant takes a non-negative integer.');
@@ -341,16 +360,18 @@ export function direct(kind, brief, { media, invent = false, variant = 0, seed: 
     ...(other && { link: { id: other.id, text: other.join } }),
     study: example?.study || study, ...(prompt && { prompt }),
     ...(media && { material: media === 'film' && frame.clip ? frame.clip : material[media] }),
+    ...(type && media !== 'type' && { type: typeTrial(kind, media, project, variant) }),
     test: example?.test || choice.test
   };
 }
 
-export function printDirection({ cues, idea, link, study, prompt, material, test }) {
+export function printDirection({ cues, idea, link, study, prompt, material, test, type }) {
   return [
     study,
     (cues.length ? '[' + cues.join(' · ') + '] ' : '') + idea,
     link && link.text,
     prompt || material,
+    type && type.family + ' in ' + type.folder + '. ' + type.note,
     test
   ].filter(Boolean).join('\n');
 }
@@ -359,7 +380,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) &&
     realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   try {
     const { values, positionals } = parseArgs({
-      allowPositionals: true, options: { media: { type: 'string' }, invent: { type: 'boolean' }, variant: { type: 'string' }, seed: { type: 'string' }, json: { type: 'boolean' } }
+      allowPositionals: true, options: { media: { type: 'string' }, invent: { type: 'boolean' }, type: { type: 'boolean' }, variant: { type: 'string' }, seed: { type: 'string' }, json: { type: 'boolean' } }
     });
     if (positionals.length !== 2) throw new Error('Usage: direct.mjs <kind> "<short factual summary>" [--media type | --invent] [--variant 1]');
     if (values.variant !== undefined && !/^\d+$/.test(values.variant)) throw new Error('--variant takes a non-negative integer.');
@@ -367,7 +388,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) &&
     // Different projects often ask for the same product. Vary the point of view without
     // history files, changing brand facts, or printing or storing a local path.
     const seed = values.seed === undefined ? hash(process.cwd()) : Number(values.seed);
-    const result = direct(...positionals, { media: values.media, invent: values.invent, variant: Number(values.variant || 0), seed });
+    const result = direct(...positionals, { media: values.media, invent: values.invent, type: values.type, variant: Number(values.variant || 0), seed });
     console.log(values.json ? JSON.stringify(result) : printDirection(result));
   } catch (error) {
     console.error('direct: ' + (error.code?.startsWith('ERR_PARSE_ARGS') ? 'Check the options with --help.' : error.message));

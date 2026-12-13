@@ -28,6 +28,8 @@ node "<skill>/scripts/direct.mjs" <kind> "<subject, distinctive facts, desired a
 
 Use `dashboard` for tools, `software` for their marketing, `portfolio` for work, `product` for goods, `place` for visits, `site` otherwise. With material add `--media photo|film|work|model|ui|data|type`. Without it, add `--invent` only for an open product shape or an industry-neutral software demo.
 
+When free to choose a Latin font, add `--type`. For the suggested face copy its folder including `OFL.txt`, link `font.css` and use the named family. Check language coverage.
+
 Treat the result as a sketch. Keep its useful relationship. Change the staging if it crowds the opening or needs missing assets. Without Node derive it from two interacting facts. `--variant 1` explores another idea.
 
 ## Build the whole experience
