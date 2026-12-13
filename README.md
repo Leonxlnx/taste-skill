@@ -183,7 +183,7 @@ Open `.taste-skill/look/story.jpg` for the desktop and phone sequence, `desktop.
 
 For motion, `--strip` takes more scroll samples. On storytelling pages it also flags a large pinned visual whose pixels barely change across several samples. Check the indicated scroll range during playback. Intentional holds are fine. It can miss subtle changes, short sequences and scenes driven by custom scroll containers.
 
-Exit 1 identifies observed breakage and exit 2 an incomplete run. Review hints call for judgment. Inspect the work and try the primary task yourself. A screenshot cannot prove a workflow, a contrast sample cannot certify accessibility, and different geometry cannot guarantee originality. [See the comparison method](tests/field/compare.md).
+Exit 1 identifies observed breakage and exit 2 an incomplete run. Review hints call for judgment. Inspect the work and try the primary task yourself. A screenshot cannot prove a workflow, a contrast sample cannot certify accessibility, and different geometry cannot guarantee originality. See the [comparison method](tests/field/compare.md) and [pilot results](tests/field/pilot.md), including where the strong prompt won.
 
 ### Try a local interaction
 
