@@ -163,6 +163,23 @@ try {
     assert.match(partial, /2 images, 1 unreadable, 2 skipped/);
     assert.equal(fs.readFileSync(path.join(source, labels[0]), 'utf8'), svg);
     console.log('ok - supplied work preview, hidden items, count and size caps, malformed input');
+    write('edition.html', '<main><div style="height:1240px">Earlier</div>' +
+      '<section id="pair" style="min-height:180svh"><h1>Prints</h1></section></main>' +
+      '<script>if(location.search!=="?edition=sample"||location.hash!=="#pair")throw Error("wrong entry")</script>');
+    const route = await run(['edition.html?edition=sample#pair', '--strip', '--name', 'selection', '--json'], 0);
+    assert(!route.includes('edition=sample'), 'route details stay out of reports');
+    const restored = read('selection').views;
+    assert.equal(restored.length, 5);
+    for (const v of restored.slice(0, 2)) {
+      assert.equal(v.frames[0], 1240);
+      assert.equal(v.frames.at(-1), v.scroll);
+      assert(v.frames.every(y => y >= 1240), 'skip the introduction before the linked section');
+    }
+    images('selection');
+    write('map.html#plan.html', '<h1>Literal filename</h1>');
+    await run(['map.html#plan.html', '--quick', '--name', 'literal'], 0);
+    console.log('ok - fresh local routes, initial anchor offset, literal hash in filename');
+
     write('bad.html', '<main><section><div style="font:12px monospace">AN EXHIBITION</div>' +
       '<h1 style="font-family:Georgia">Shaping the future<br>of digital<br>design</h1><a href="#missing">Look</a>' +
       '<img src="absent.png"><button></button></section><section><span>01</span>' +

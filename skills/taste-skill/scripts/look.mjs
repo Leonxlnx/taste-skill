@@ -2,6 +2,7 @@
 /*
   Look at a trusted local page in one temporary headless browser. Node 22+, Chrome/Edge/Chromium.
     node <skill>/scripts/look.mjs index.html [--kind dashboard] [--root dist] [--name first]
+    node <skill>/scripts/look.mjs "index.html?view=pair#work" --name pair
     node <skill>/scripts/look.mjs http://localhost:5173/ [--against path/to/report.json]
     node <skill>/scripts/look.mjs --assets images [--name first]
   --assets previews supplied files in .taste-skill/look[/name]/sources.jpg. No project server.
@@ -14,6 +15,7 @@
   for large pinned images with little visible change. These are stills, not playback. --wait 800
   sets extra milliseconds before sampling each view (0 to 5000). --json prints the report.
   Writes .taste-skill/look[/name]/{desktop,phone,story}.jpg and report.json in the working directory.
+  A local file may include a query or #route. Scroll samples start where the link lands.
   --against compares layout, light, accent and headline questions with a previous report.
   --task path.json captures a workflow on desktop and phone. Repeat for up to three independent
   workflows in one browser. Each starts in a fresh context. Add --strip to save scroll views too.
@@ -27,7 +29,7 @@
   Exit 1 for observed breakage or a failed step, 2 for an incomplete run, 0 otherwise. No taste score.
 */
 import './lib/help.mjs';
-import { readFileSync, statSync, realpathSync } from 'node:fs';
+import { existsSync, readFileSync, statSync, realpathSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { setTimeout as pause } from 'node:timers/promises';
@@ -83,7 +85,11 @@ async function serve({ target, root }) {
     if (!local(url) || root !== undefined) throw Error('Use a localhost or loopback URL without --root.');
     return { url: url.href };
   }
-  const file = path.resolve(target);
+  // A literal filename wins. Only attach the URL suffix after checking and
+  // encoding the HTML path. A fragment may itself contain slashes and '?'.
+  const route = /\.html?([?#][^\r\n]*)$/i.exec(target)?.[1];
+  const suffix = route && !existsSync(target) ? route : '';
+  const file = path.resolve(target.slice(0, target.length - suffix.length));
   const dir = path.resolve(root || path.dirname(file));
   const inside = (parent, child) => {
     const rel = path.relative(parent, child);
@@ -93,7 +99,7 @@ async function serve({ target, root }) {
   if (!inside(dir, file) || !inside(realpathSync(dir), realpathSync(file)) || realpathSync(dir) === path.parse(realpathSync(dir)).root)
     throw Error('Serve the build folder containing the page. A drive root or a link outside the folder is not allowed.');
   const server = await serveFolder(dir, { from: 5460, to: 5479, page: file });
-  return { url: server.url(file), close: server.close };
+  return { url: server.url(file) + suffix, close: server.close };
 }
 
 async function openTab(browser, browserContextId) {
@@ -155,7 +161,7 @@ async function settle(wait) {
   const left = animations.map(a => a.effect?.getComputedTiming().endTime - a.currentTime).filter(Number.isFinite);
   await sleep(Math.min(1100, Math.max(50, ...left)) + wait);
   await frame();
-  return { url: location.origin, fontsPending: document.fonts.status === 'loading' };
+  return { url: location.origin, offset: Math.max(0, Math.round(scrollY)), fontsPending: document.fonts.status === 'loading' };
 }
 
 async function move({ to, track }) {
@@ -223,12 +229,13 @@ async function measure(browser, tab, url, size, options, pass, photos, clock) {
     if (ready.fontsPending) view.findings.push({ level: 'review', code: 'font', where: 'page', what: 'Fonts were still loading. Check the capture against the final type.' });
     view.inspectMs = Date.now() - started;
     if (shots) {
-      const points = task ? [0] : positions(height, view.scroll, mobile, options.strip);
+      const start = ready.offset;
+      const points = task ? [0] : positions(height, Math.max(0, view.scroll - start), mobile, options.strip);
       view.frames = [];
       const track = !!options.strip && options.kind !== 'dashboard' && points.length >= 3;
       for (const point of points) {
         clock.step(width + 'px frame at ' + point);
-        const { y, hold } = point || track ? await run(move, { to: point, track }) : { y: 0 };
+        const { y, hold } = point || track ? await run(move, { to: start + point, track }) : { y: start };
         const scaled = point && !mobile ? { clip: { x: 0, y, width, height, scale: 0.4 } } : {};
         const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: point === 0 ? 90 : 78, ...scaled });
         if (point === 0 && pass.name === 'story') photos[mobile ? 'phone' : 'desktop'] = Buffer.from(data, 'base64');
@@ -284,7 +291,9 @@ async function run(options) {
       await tab.call('Page.setLifecycleEventsEnabled', { enabled: true });
       return tab;
     };
-    const shared = options.task ? null : await tabFor();
+    // A repeat navigation to a fragment can keep the same document. Start
+    // those links fresh so every width sees the actual restored selection.
+    const shared = options.task || service.url.includes('#') ? null : await tabFor();
     readyMs = Date.now() - start;
     for (const size of options.quick ? sizes.slice(0, 2) : sizes) {
       const workflows = [];
@@ -294,7 +303,7 @@ async function run(options) {
       for (const pass of (size[0] === 1440 || size[0] === 390) ? passes : [passes[0]]) {
         let context;
         try {
-          if (options.task) {
+          if (!shared) {
             context = (await browser.call('Target.createBrowserContext')).browserContextId;
             await browser.call('Browser.setDownloadBehavior', { behavior: 'deny', browserContextId: context });
           }

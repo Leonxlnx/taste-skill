@@ -108,6 +108,12 @@ try {
         assert(image.length > 3000);
       }
     };
+    fs.writeFileSync(path.join(root, 'route.html'), page.replace('Waiting', 'Pair').replace('</script>',
+      'if(location.hash==="#pair/a/b") q("#queue").textContent="Reopened";</script>'));
+    const deepLink = another('pair', [['see','#queue','Reopened'],['tap','#open'],['see','dialog[open]']]);
+    const opened = await test(['route.html#pair/a/b', '--quick', ...deepLink, '--json'], 0);
+    assert.deepEqual(JSON.parse(opened.stdout).views.map(v=>v.task.completed), [3,3]);
+    assert(!opened.stdout.includes('pair/a/b'));
     const pick = another('pick', [['tap','label:has(#choice)'],['see','#picked','Warm']]);
     const hidden = another('hidden', [['tap','#choice'],['see','#picked','Warm']]);
     write(valid);
