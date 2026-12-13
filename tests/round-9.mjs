@@ -11,6 +11,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { runCheck } from './run-check.mjs';
+import { gateFixture } from './fixture-gate.mjs';
 // the machine's recent deals (assets/layout/recent.mjs, on by default) stay out of this test's draws unless it names a file
 process.env.TASTE_SKILL_RECENT ||= 'off';
 
@@ -382,14 +383,22 @@ if (want('share-fresh')) {
   fs.writeFileSync(path.join(dir, '.taste-skill', 'copy.md'), '# Copy notes\n\n## Fact sheet\nWhat it is: a test.\nProducts: none\n');
   fs.writeFileSync(path.join(dir, 'stub.json'), JSON.stringify({ consistency: 'ok' }));
   fs.writeFileSync(path.join(dir, 'share.jpg'), 'jpeg');
-  const gate = (args) => spawnSync(process.execPath, [path.join(SKILL, 'scripts/gate.mjs'), ...args], { cwd: dir, encoding: 'utf8', timeout: 120000,
-    env: { ...process.env, GATE_STUB: path.join(dir, 'stub.json'), TASTE_SKILL_TMP: TMP, TASTE_SKILL_GATE_HANDOFF: '' } });
+  // GATE_STUB is read by the fixture checkers alone. Launching the installed gate for
+  // --no-browser used to start Chrome and sometimes time out before writing gate.json.
+  const scripts = path.join(SKILL, 'scripts');
+  const checker = browser ? path.join(scripts, 'gate.mjs') : gateFixture(scripts, path.join(TMP, 'share-skill'));
+  const gate = async (args) => {
+    const r = await runCheck([checker, ...args], dir, browser ? 600000 : 120000, {
+      env: { ...process.env, GATE_STUB: path.join(dir, 'stub.json'), TASTE_SKILL_TMP: TMP, TASTE_SKILL_GATE_HANDOFF: '' }
+    });
+    assert.ok(!r.timedOut && [0, 1].includes(r.status), 'share-fresh gate failed: ' + (r.error || r.stderr || r.stdout));
+  };
   const shareFails = () => ((JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill', 'gate.json'), 'utf8')).found || {}).fails || []).filter((f) => f.check === 'share-image');
   const now = Date.now() / 1000;
-  gate(['--start', 'index.html']);
+  await gate(['--start', 'index.html']);
   fs.utimesSync(path.join(dir, 'share.jpg'), now - 600, now - 600);   // the hero's tile, ten minutes before the last edit
   fs.utimesSync(path.join(dir, 'index.html'), now, now);
-  gate([]);
+  await gate([]);
   const stale = shareFails();
   assert.equal(stale.length, 1, 'a card older than the page FAILs: ' + JSON.stringify(stale));
   assert.match(stale[0].msg, /share\.jpg is older than the page's last edit \(10 min before it\)/);
@@ -397,7 +406,7 @@ if (want('share-fresh')) {
   fs.utimesSync(path.join(dir, 'share.jpg'), now + 2, now + 2);   // copied again after the last edit
   fs.appendFileSync(path.join(dir, 'index.html'), '<!-- a new round -->\n');
   fs.utimesSync(path.join(dir, 'index.html'), now + 1, now + 1);
-  gate([]);
+  await gate([]);
   assert.deepEqual(shareFails(), [], 'a card made after the last edit passes');
   ok('share-image: a card older than the page FAILs with the exact shoot and copy; one made after the last edit passes');
 }
@@ -500,5 +509,6 @@ if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }
 }
-if (!fs.existsSync(path.join(TMP, 'assets'))) fs.rmSync(TMP, { recursive: true, force: true, maxRetries: 3 });
+// A gate watchdog can still have the scratch directory open briefly on Windows.
+if (!fs.existsSync(path.join(TMP, 'assets'))) await fs.promises.rm(TMP, { recursive: true, force: true, maxRetries: 8, retryDelay: 200 });
 console.log('round-9: all passed');
