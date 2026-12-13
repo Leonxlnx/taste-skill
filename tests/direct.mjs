@@ -40,6 +40,13 @@ const briefs = [
   ['dashboard', 'Korrektur mehrerer Versionen', 'review'],
   ['dashboard', 'Compare orders and inventory against stock', 'reconcile'],
   ['dashboard', 'Observability, live incidents, uptime monitoring, logs', 'live'],
+  ['dashboard', 'Notification settings, exceptions per project in a film review app', 'preferences'],
+  ['dashboard', 'Email preferences in a large support inbox of feedback and tickets', 'preferences'],
+  ['dashboard', 'Dashboard settings page for monitoring alerts', 'preferences'],
+  ['dashboard', 'Access the default project notifications per channel with overrides', 'preferences'],
+  ['dashboard', 'Benachrichtigungseinstellungen für Projekte', 'preferences'],
+  ['dashboard', 'Filter contacts by their dietary preferences', 'relationships'],
+  ['dashboard', 'Real time monitoring with alerts per project and sensor exceptions', 'live'],
   ['dashboard', 'Map tracking fleet dispatch and routes', 'map'],
   ['place', 'Guesthouse with eight rooms, overnight stay includes breakfast', 'stay'],
   ['place', 'A cafe serving lunch from a seasonal menu', 'menu'],
@@ -60,6 +67,16 @@ for (const [kind, brief, id] of briefs) {
   assert(d.cues.length > 0);
   assert(!printDirection(d).includes('undefined'));
 }
+
+// The material cue must not change the subject or expose a list of options.
+const reading = direct('product', 'dimmable reading lamp machined from a single block of aluminium in three finishes',
+  { invent: true, seed: 3 });
+assert.equal(reading.id, 'consequence');
+assert.equal(reading.link.id, 'cut');
+assert.match(reading.idea, /read or distinguish/);
+assert.match(reading.test, /high power/);
+assert.match(reading.prompt, /low bridge/);
+assert.match(reading.study, /uninterrupted field/);
 
 // A second fact changes the work itself. Merely renaming or rephrasing a recognized
 // brief doesn't. No adjacent discipline is manufactured from a single ambiguous noun.
@@ -108,7 +125,9 @@ for (const [kind, rows] of Object.entries(directions)) {
     const facts = row.cues.join(', ') || 'Untitled';
     const eligible = rows.filter(r => !r.cues.length || r.cues.some(c => (' ' + facts.replaceAll(',', '') + ' ').includes(' ' + c + ' ')));
     const taken = new Set();
-    for (let variant = 0; variant < eligible.length; variant++) {
+    // A named settings screen keeps its job. Exercise its alternate studies below.
+    const distinct = row.id === 'preferences' ? 1 : eligible.length;
+    for (let variant = 0; variant < distinct; variant++) {
       const d = direct(kind, facts, { variant, media: 'photo' });
       assert(!taken.has(d.id), 'repeated early ' + d.id);
       if (d.link) assert(d.link.id !== d.id && d.link.text && d.cues.length);
@@ -213,6 +232,35 @@ for (const media of ['work', 'photo', 'ui']) {
 for (const media of [undefined, 'data', 'type', 'film', 'model'])
   assert(!proofFrames.has(direct('dashboard', 'audit versions and approve', { media }).study));
 
+// The subject of a setting does not imply a second task. Let a variant
+// explore an arrangement inside that screen, including after a brand rename.
+const settingFrames = new Map();
+const prefs = 'notification settings for each project in the review inbox, defaults and exceptions';
+for (let seed = 0; seed < 180; seed++) {
+  const d = direct('dashboard', prefs, { media: 'ui', seed });
+  assert.equal(d.id, 'preferences');
+  assert.match(d.idea, /where it came from/);
+  assert.match(d.test, /change one twice/);
+  assert(!d.link && !d.prompt && !proofFrames.has(d.study) && !reportFrames.has(d.study));
+  settingFrames.set(d.study, (settingFrames.get(d.study) || 0) + 1);
+  longest = Math.max(longest, Buffer.byteLength(printDirection(d)));
+}
+assert.equal(settingFrames.size, 10);
+assert(Math.max(...settingFrames.values()) < 36);
+assert.deepEqual(new Set(Array.from({ length: 10 }, (_, variant) =>
+  direct('dashboard', 'Weide ' + prefs, { media: 'ui', variant }).study)), new Set(settingFrames.keys()));
+for (const name of ['account settings', 'customer settings page', 'settings for a calendar', 'workspace preferences']) {
+  const d = direct('dashboard', name);
+  assert.equal(d.id, 'preferences');
+  assert(!d.link && !settingFrames.has(d.study));
+}
+for (const name of ['inbox for notifications', 'live monitoring and alerts', 'support queue with link to settings',
+  'review artwork revisions and compare versions', 'crm contacts and customers']) {
+  const d = direct('dashboard', name);
+  assert(d.id !== 'preferences' && !settingFrames.has(d.study));
+}
+assert(!settingFrames.has(direct('software', prefs).study));
+
 // Color can vary with the point of view. Keep interface and data surfaces neutral,
 // and leave product treatments to the physical material. Compare sets because a
 // different media input deliberately changes the order of the same scenes.
@@ -248,7 +296,7 @@ for (const kind of Object.keys(directions)) {
 const bySize = (a, b) => Buffer.byteLength(b) - Buffer.byteLength(a);
 let bound = 0;
 for (const [kind, rows] of Object.entries(directions)) {
-  const studies = kind === 'dashboard' ? [...reportFrames.keys(), ...proofFrames.keys()] : [];
+  const studies = kind === 'dashboard' ? [...reportFrames.keys(), ...proofFrames.keys(), ...settingFrames.keys()] : [];
   const details = [];
   for (const media of [undefined, 'photo', 'film', 'work', 'model', 'ui', 'data', 'type']) {
     for (let variant = 0; variant < 18; variant++) {
@@ -299,4 +347,4 @@ for (const args of [['site', 'a', '--seed', '0x1'], ['site', 'a', '--seed', '429
   assert.equal(result.stdout, '');
 }
 assert.equal(run('--help').status, 0);
-console.log('ok - ' + briefs.length + ' jobs, ' + ids.size + ' reachable experiments, eight distributions, 36 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');
+console.log('ok - ' + briefs.length + ' jobs, ' + ids.size + ' reachable experiments, nine distributions, 36 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');

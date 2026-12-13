@@ -4,8 +4,8 @@
       "id": "consequence",
       "cues": ["lamp", "dimmer", "dimmable", "shadows", "torch", "flashlight", "lighting", "projector", "leuchte", "lampe", "licht", "lights", "reading light", "light source", "brightness", "dimming", "lampen", "beleuchtung"],
       "join": "Trace the edge of the light across two surfaces. Which property of the object becomes clear at that edge?",
-      "idea": "Show what the light lands on. Treat spill, falloff and the unlit surroundings as part of the product. Let a person adjust the light on the same scene.",
-      "test": "Hide the readout. Could a viewer still tell low from high by looking at the receiving surface?"
+      "idea": "Give the light a job. Light a particular detail someone needs to read or distinguish. Move close enough to test it. Let the visitor adjust the light there.",
+      "test": "Hide the readout. What can you make out on the surface at high power that you missed at low power? Check the falloff."
     },
     {
       "id": "cut",
@@ -325,6 +325,13 @@
       "join": "Keep the right contact and the last meaningful exchange in view while choosing what happens next.",
       "idea": "Use the last interaction to explain what to do next. Make the relationship between organization, person and activity readable without repeating the profile on every surface.",
       "test": "Switch records while filtered. Check the timeline, action target, notes and return path still agree."
+    },
+    {
+      "id": "preferences",
+      "cues": ["settings", "settings page", "settings panel", "settings screen", "settings for", "account settings", "project settings", "alert settings", "notification settings", "notification preferences", "account preferences", "email preferences", "workspace preferences", "user preferences", "personal preferences", "notification rules", "alert preferences", "notification defaults", "alert rules", "alert overrides", "einstellungen", "einstellungen für", "benachrichtigungseinstellungen"],
+      "join": "Show which setting governs the outcome and whose preference it is.",
+      "idea": "Put the scope beside the control. Show the effective value and where it came from. If a local rule can replace a default, let the user follow that default again.",
+      "test": "Are saved and unavailable choices clear on return? If defaults apply, change one twice. Check every exception, including one that matched it."
     },
     {
       "id": "scope",

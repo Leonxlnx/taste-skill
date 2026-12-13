@@ -155,6 +155,21 @@ const readings = [
   'Order groups by their effect on the result. Draw the evidence directly into those rows. Keep the selected row still while it explains its contribution.'
 ];
 
+// In a settings screen, a domain noun often describes what is being
+// configured. It need not suggest a second task such as triaging tickets.
+const rules = [
+  'Start with one real consequence. Place the control that explains it beside it. Show which other cases would change.',
+  'Use a single reading line from the broad rule through its exceptions to one concrete outcome. Keep that order on a phone.',
+  'Set the common choice once. Let each exception in a compact list take a person straight to its control.',
+  'Start inside the scope the person wants to change. Align its choices with the wider rules so the differences can be seen at a glance.',
+  'Build the overview from actual affected items. Let a person trace one result to the rule behind it and return to the same item.',
+  'Keep a real example in one stable position while the visitor edits its rules. Make the effect of each change visible from the control.',
+  'Let related choices share a reading edge. At the point they diverge, name the affected scope and show a consequence close by.',
+  'Organize the surface by the recipient of each change. Keep the global choice in reach while inspecting a narrower one.',
+  'Lay out the most easily confused pair of rules together. Use a single case they treat differently to clarify the distinction.',
+  'Use the exceptions as a way to move around a longer form. Keep each exception next to its current effect and route back to the default.'
+];
+
 // The same three panes appeared even when only a few letters needed checking.
 // These experiments need actual visual revisions. A single approval may have none.
 const revisions = [
@@ -253,25 +268,37 @@ export function direct(kind, brief, { media, invent = false, variant = 0, seed: 
   if (!Number.isInteger(frameSeed) || frameSeed < 0 || frameSeed > 0xffffffff) throw new Error('--seed takes an unsigned 32-bit integer.');
   if (typeof brief !== 'string' || brief.length > 2000 || !normalize(brief)) throw new Error('Give a brief summary of the actual job (up to 2000 characters).');
   const facts = ' ' + normalize(brief) + ' ';
-  const options = directions[kind].map((row) => ({
-    ...row, hits: row.cues.filter((cue) => facts.includes(' ' + cue + ' '))
-  })).filter((row) => !row.cues.length || row.hits.length);
+  // Mentions of notifications alone can describe a feed. When the task
+  // changes defaults, recognize that as configuration without requiring "settings".
+  const inherits = kind === 'dashboard' && / (defaults?|overrides?|overridden|inherited|inheritance|standardwerte?) /.test(facts);
+  const scoped = inherits || (kind === 'dashboard' && / (exceptions?|per project|per channel|ausnahmen?) /.test(facts));
+  const options = directions[kind].map((row) => {
+    const terms = row.id === 'preferences' && scoped ? [...row.cues, 'notifications', 'notification'] : row.cues;
+    const hits = terms.filter(cue => facts.includes(' ' + cue + ' '));
+    if (row.id === 'preferences' && inherits && facts.includes(' alerts ')) hits.push('alerts');
+    return { ...row, hits };
+  }).filter((row) => !row.cues.length || row.hits.length);
   // A brand rename, word order or repeated term should not redraw a recognized problem.
   // Keep the full paraphrase as entropy only when no material facts matched.
   const signals = [...new Set(options.flatMap(row => row.hits))].sort();
   const seed = [kind, signals.length ? signals.join('|') : facts, media || ''].join('\n');
+  // A user can configure a review app without starting a review. When the
+  // request names a settings screen, keep that task across alternate layouts.
+  const settings = options.find(row => row.id === 'preferences' &&
+    row.hits.some(h => h !== 'settings' && h !== 'einstellungen'));
   const order = ranked(options, seed, row => row.id)
     .sort((a, b) => Math.min(3, b.hits.length) - Math.min(3, a.hits.length));
-  const choice = order[variant % order.length];
+  const choice = settings || order[variant % order.length];
   // One decision must explain two independent facts. "Hotel" also matches an interior,
   // but cannot carry a second idea by itself. A bare fallback doesn't imply capabilities.
-  const other = choice.hits.length && order.find(row => row.id !== choice.id &&
+  const other = choice.id !== 'preferences' && choice.hits.length && order.find(row => row.id !== choice.id &&
     row.hits.some(hit => !choice.hits.some(h => (' ' + h + ' ').includes(' ' + hit + ' ') ||
       (' ' + hit + ' ').includes(' ' + h + ' '))));
   const project = seed + '\n' + frameSeed;
   const visualRevision = choice.id === 'review' && ['work', 'photo', 'ui'].includes(media) &&
     / (revisions?|revised|versions|before and after|versionen|überarbeitung|entwürfe) /.test(facts);
-  const modes = visualRevision ? revisions :
+  const scopedRules = choice.id === 'preferences' && scoped;
+  const modes = scopedRules ? rules : visualRevision ? revisions :
     choice.id === 'investigate' && media === 'data' ? readings : studies[kind];
   const frames = ranked(modes, 'view\n' + project, (s) => s.scene || s);
   const prompt = invent && invention(kind, project, variant);
