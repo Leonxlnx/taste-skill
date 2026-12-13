@@ -217,7 +217,8 @@ node "<skill>/scripts/look.mjs" index.html --strip --task steps.json --task undo
 
 This saves the scroll sheet as `story.jpg` and the two workflows as `task-1.jpg` and `task-2.jpg`. Without `--strip` the first task occupies `story.jpg`. Use the filenames in `report.json` under `taskSheets` for the current run. Each workflow gets fresh storage on each device. A failed step ends that path. The other paths still run.
 
-- `tap` clicks or taps the center of one visible target, scrolling it into view if needed. For a hidden radio, tap its visible label.
+- `tap` clicks or taps the center of one visible target, scrolling it into view if needed. For a hidden radio, tap its visible label. To place a pin, try `["tap","#art",20,70]` at 20% across and 70% down the artwork.
+- `["drag","#art",80,50,20,50]` moves left across that surface with a mouse on desktop and touch on the phone. Coordinates are whole percentages of the full target measured from its top left. Keep the gesture visible and at least eight pixels long. Check its effect with `see`.
 - `see` checks a CSS selector in the viewport. An optional third string checks case-sensitive text. Use a narrow selector to distinguish a changed value from its old label.
 - `key` sends Tab, Shift+Tab, Enter, Escape, Space, Home, End or an arrow key such as ArrowDown.
 - `type` inserts sample text in a focused search field, text input or textarea.

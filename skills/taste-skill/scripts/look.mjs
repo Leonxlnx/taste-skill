@@ -24,8 +24,10 @@
   sheet is task-N.jpg, numbered by argument order. Use the filenames in the current report.
   Only for a trusted, fully offline HTML fixture with no live actions. Do not use a server URL.
   Example: [["tap","#details"],["see","dialog[open]","Shipping"],["key","Escape"],["see","#details:focus"]]
-  tap one visible CSS target (the label for a hidden radio). see a selector, optionally with a text fragment. type inserts sample text
-  in a focused plain text field. key supports Tab, Shift+Tab, Enter, Escape, Space, Home, End and arrows
+  tap one visible CSS target (the label for a hidden radio). ["tap","#map",20,70] sets x,y
+  as whole percentages from the top left. ["drag","#map",80,50,20,50] moves from one x,y pair
+  to another inside that target. see a selector, optionally with a text fragment. type inserts sample
+  text in a focused plain text field. key supports Tab, Shift+Tab, Enter, Escape, Space, Home, End and arrows
   (ArrowRight etc.). End with see. Up to 24 steps and 8 checkpoints. Never include private data.
   Exit 1 for observed breakage or a failed step, 2 for an incomplete run, 0 otherwise. No taste score.
 */

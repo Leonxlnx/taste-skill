@@ -28,6 +28,9 @@ try {
   for (const bad of [false, null, {}, [], [null], [['tap']], [['key', 'constructor']], [['tap', ' ']],
     [['click', 'h1']], [['see', '#title', false]], [['see', 'x'.repeat(241)]],
     [['type', 'word'], ['tap', '#end']], [['see', 'h1'], ['key', 'Enter']],
+    ...[['tap', '#target', 10], ['tap', '#target', 0, '10'], ['drag', 'x', 30, 40, 30, 40],
+      ['drag', 'x', -1, 0, 40, 22], ['drag', 'x', 101, 80, 20, 15], ['drag', 'x', 0, 0, 10.1, 99],
+      ['drag', 'x', 10, 20], ['drag', 'x', null, 50, 20, 70], ['type', 10]].map(op => [op, ['see', '#ok']]),
     Array(9).fill(['see', '#thing']), Array(25).fill(['key', 'Tab'])]) {
     write(bad);
     assert.throws(() => readTask(file), /step|checkpoint/i);
@@ -114,6 +117,34 @@ try {
     const opened = await test(['route.html#pair/a/b', '--quick', ...deepLink, '--json'], 0);
     assert.deepEqual(JSON.parse(opened.stdout).views.map(v=>v.task.completed), [3,3]);
     assert(!opened.stdout.includes('pair/a/b'));
+    // The positions refer to the full surface at each responsive size. Use actual
+    // pointer input. A touch task dispatched with mouse events won't pass.
+    const board = page.replace('</html>',
+      '<style>#art,#wall{display:block;position:relative;touch-action:none;width:80vw;height:160px;background:#eda}' +
+      '#wall button{position:absolute;inset:30% 40%}</style>' +
+      '<div style="height:140vh"></div><div id="art"></div><p id="mark">Empty</p>' +
+      '<form id="wall"><button>Send</button></form><script>' +
+      'const art=q("#art"), mark=q("#mark");let moved=0;let start;' +
+      'art.onpointerdown=e=>{start=e; moved=0; art.setPointerCapture(e.pointerId)};' +
+      'art.onpointermove=e=>{if(e.buttons===1)moved++};' +
+      'art.onpointerup=e=>{const box=art.getBoundingClientRect();' +
+      'if(e.pointerType!==(innerWidth<600?"touch":"mouse"))return;' +
+      'if(moved>1 && (start.x-e.x)/box.width>.59 && (start.y-e.y)/box.height>.49)mark.textContent="Turned";' +
+      'if(!moved&&(e.x-box.left)/box.width<.12&&(e.y-box.top)/box.height>.88)mark.textContent="Near corner"};' +
+      '</script></html>');
+    fs.writeFileSync(path.join(root, 'art.html'), board);
+    const gesture = another('turn', [['tap','#art',10,90],['see','#mark','Near corner'],
+      ['drag','#art',85,80,20,20],['see','#mark','Turned']]);
+    const throughSubmit = another('submit', [['drag','#wall',10,50,90,50],['see','#mark']]);
+    const moved = await test(['art.html', '--quick', ...gesture, ...throughSubmit, '--json'], 1);
+    for (const view of JSON.parse(moved.stdout).views) {
+      assert.deepEqual(view.tasks.map(t => t.completed), [4,0]);
+      const failed = view.findings.filter(f => f.level === 'fix');
+      assert.equal(failed.length, 1);
+      assert.match(failed[0].what, /submissions/);
+    }
+    assert(!moved.stdout.includes('Near corner'));
+    console.log('ok - relative taps and diagonal drags on desktop and phone, blocked path through submit');
     const pick = another('pick', [['tap','label:has(#choice)'],['see','#picked','Warm']]);
     const hidden = another('hidden', [['tap','#choice'],['see','#picked','Warm']]);
     write(valid);

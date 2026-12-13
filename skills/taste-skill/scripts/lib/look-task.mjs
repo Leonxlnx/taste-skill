@@ -18,12 +18,20 @@ export function readTask(file) {
   catch { throw Error('Invalid task JSON. Use an array of steps.'); }
   if (!Array.isArray(steps) || !steps.length || steps.length > 24) throw Error('Use 1–24 steps.');
   let checks = 0;
+  const text = v => typeof v === 'string' && v.trim() && v.length <= 240 && !v.includes('\0');
+  const percent = v => Number.isInteger(v) && v >= 0 && v <= 100;
   for (const [i, row] of steps.entries()) {
     const bad = () => Error('Invalid task step ' + (i + 1) + '. See --help.');
-    if (!Array.isArray(row) || !row.every(v => typeof v === 'string' && v.trim() && v.length <= 240 && !v.includes('\0'))) throw bad();
-    const [op, value] = row;
-    if (row.length !== 2 && !(op === 'see' && row.length === 3)) throw bad();
-    if (!['tap', 'key', 'type', 'see'].includes(op) || (op === 'key' && !Object.hasOwn(keys, value))) throw bad();
+    if (!Array.isArray(row) || !text(row[1])) throw bad();
+    const [op, value, ...args] = row;
+    if (op === 'drag' || op === 'tap') {
+      if (op === 'tap' && !args.length) continue;
+      if (args.length !== (op === 'tap' ? 2 : 4) || !args.every(percent)) throw bad();
+      if (op === 'drag' && args[0] === args[2] && args[1] === args[3]) throw bad();
+      continue;
+    }
+    if (args.length && !(op === 'see' && args.length === 1 && text(args[0]))) throw bad();
+    if (!['key', 'type', 'see'].includes(op) || (op === 'key' && !Object.hasOwn(keys, value))) throw bad();
     if (op === 'see') checks++;
   }
   if (checks < 1 || checks > 8) throw Error('Include 1–8 visible checkpoints with see.');
@@ -131,13 +139,31 @@ async function locate({ step, center }) {
     }
   }
   const r = target.getBoundingClientRect();
-  const x = (Math.max(0, r.left) + Math.min(innerWidth, r.right)) / 2;
-  const y = (Math.max(0, r.top) + Math.min(innerHeight, r.bottom)) / 2;
-  const hit = document.elementFromPoint(x, y);
-  if (!hit || !target.contains(hit)) return reason(styled(target) ? labelHint : 'Target center is covered or outside the view.');
-  if (blocked(hit) || blocked(hit.closest('label')?.control) || blocked(hit.closest('button,input')))
-    return reason('Use a local control. Links, files, password fields and submissions are excluded.');
-  return { x, y };
+  // Explicit positions use the entire target, including any part below the fold.
+  // Never silently move a requested point onto a different part of a picture.
+  const at = (size, pct) => Math.min(size - 0.5, Math.max(0.5, size * pct / 100));
+  const relative = (x, y) => ({ x: r.left + at(r.width, x), y: r.top + at(r.height, y) });
+  const start = step.length > 2 ? relative(step[2], step[3]) : {
+    x: (Math.max(0, r.left) + Math.min(innerWidth, r.right)) / 2,
+    y: (Math.max(0, r.top) + Math.min(innerHeight, r.bottom)) / 2
+  };
+  const path = [start];
+  if (op === 'drag') {
+    const end = relative(step[4], step[5]);
+    if (Math.hypot(end.x - start.x, end.y - start.y) < 8) return reason('Drag at least eight pixels.');
+    for (let i = 1; i <= 8; i++) path.push({
+      x: start.x + (end.x - start.x) * i / 8,
+      y: start.y + (end.y - start.y) * i / 8
+    });
+  }
+  for (const { x, y } of path) {
+    const hit = document.elementFromPoint(x, y);
+    if (!hit || !target.contains(hit)) return reason(styled(target) ? labelHint : 'Target point is covered or outside the view.');
+    if (blocked(hit) || blocked(hit.closest('label')?.control) || blocked(hit.closest('button,input')))
+      return reason('Use a local control. Links, files, password fields and submissions are excluded.');
+    if (hit.closest('iframe,:disabled,[inert],[aria-disabled="true"]')) return reason('The control is unavailable.');
+  }
+  return { path };
 }
 
 // Check the state the viewer actually lands on. Framework updates and RAF-driven
@@ -176,16 +202,25 @@ async function press(call, name) {
   await call('Input.dispatchKeyEvent', { type: 'keyUp', ...event });
 }
 
-async function tap(call, { x, y }, mobile) {
-  if (mobile) {
-    await call('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
-    await call('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  } else {
-    await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
-    const details = { x, y, button: 'left', clickCount: 1 };
-    await call('Input.dispatchMouseEvent', { type: 'mousePressed', ...details });
-    await call('Input.dispatchMouseEvent', { type: 'mouseReleased', ...details });
+async function pointer(call, path, mobile) {
+  const touch = (type, point) => call('Input.dispatchTouchEvent', { type, touchPoints: point ? [point] : [] });
+  const mouse = (type, point, extra = {}) => call('Input.dispatchMouseEvent', { type, ...point, ...extra });
+  const down = { button: 'left', clickCount: 1 };
+  if (mobile) await touch('touchStart', path[0]);
+  else {
+    await mouse('mouseMoved', path[0]);
+    await mouse('mousePressed', path[0], down);
   }
+  for (const point of path.slice(1)) {
+    await pause(22);
+    if (mobile) await touch('touchMove', point);
+    else await mouse('mouseMoved', point, { button: 'left', buttons: 1 });
+  }
+  // Finish a deliberate drag at rest. With an immediate lift a range could
+  // reach its endpoint yet Chromium dropped the next tap's click on touch.
+  if (mobile && path.length > 1) await pause(225);
+  if (mobile) await touch('touchEnd');
+  else await mouse('mouseReleased', path.at(-1), down);
 }
 
 export async function tryTask({ call, run, mobile, steps, capture, clock, view }) {
@@ -198,7 +233,7 @@ export async function tryTask({ call, run, mobile, steps, capture, clock, view }
     const end = Date.now() + 2200;
     let target = await run(locate, { step, center: true });
     while (target.error && !target.error.startsWith('Invalid') &&
-        (op === 'see' || op === 'tap') && Date.now() < end) {
+        (op === 'see' || op === 'tap' || op === 'drag') && Date.now() < end) {
       await pause(100);
       target = await run(locate, { step, center: true });
     }
@@ -211,7 +246,7 @@ export async function tryTask({ call, run, mobile, steps, capture, clock, view }
       await capture(at, true);
       break;
     }
-    if (op === 'tap') await tap(call, target, mobile);
+    if (op === 'tap' || op === 'drag') await pointer(call, target.path, mobile);
     if (op === 'key') await press(call, arg);
     if (op === 'type') await call('Input.insertText', { text: arg });
     if (op === 'see') {
