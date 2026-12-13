@@ -57,6 +57,7 @@ try {
   assert(!/^hooks:|references\/kit\.md/m.test(prompt));
   assert(prompt.length < 7000);
   assert(entries.has(name + '/LICENSE'));
+  assert(entries.has(name + '/scripts/lib/look-assets.mjs'));
   for (const [, ref] of prompt.matchAll(/\]\(([^)]+)\)/g)) assert(entries.has(name + '/' + ref), ref);
   for (const [, ref] of prompt.matchAll(/<skill>\/([\w./-]+\.(?:mjs|md|json))/g)) assert(entries.has(name + '/' + ref), ref);
   assert.equal(JSON.parse(run(fn('direct'), 'dashboard', 'investigate traffic sources', '--json')).id, 'investigate');

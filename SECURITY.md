@@ -18,7 +18,9 @@ Everything else runs only when the agent or you call a script.
 
 The default 2.6 workflow does not arm a build. `direct.mjs` reads a short, non-sensitive description from the command line and uses the local direction library. It has no project writes or network calls. As with other command arguments, a shell may retain the argument in history.
 
-`look.mjs` opens a trusted local HTML build (served from the page folder or the specified build root on 127.0.0.1, ports 5460–5479) or a supplied loopback development URL. The page can load its own network resources. Use trusted pages only. The checker samples rendered content and scroll positions, without clicking controls or submitting forms. Screenshots can contain private information. It writes them and a JSON report to `.taste-skill/look/` or a named subfolder there. With `--against`, it reads the supplied JSON report for geometry comparison.
+`look.mjs` opens a trusted local HTML build (served from the page folder or the specified build root on 127.0.0.1, ports 5460–5479) or a supplied loopback development URL. The page can load its own network resources. Use trusted pages only. The checker samples rendered content and scroll positions, without clicking controls or submitting forms. Screenshots can contain private information. It writes them and a JSON report to `.taste-skill/look/` or a named subfolder there. With `--against`, it reads the supplied JSON report for layout, tone and color comparison.
+
+`look.mjs --assets` reads up to 24 image files directly inside the named directory and renders them as images in a blank offline browser tab. It starts no project server. It skips hidden names, links and images over 12 MiB, and caps the total at 48 MiB. The local `sources.jpg` preview includes filenames. Treat it as private whenever the inputs are private.
 
 ## What it runs
 

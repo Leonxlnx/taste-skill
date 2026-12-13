@@ -3,6 +3,10 @@
   Look at a trusted local page in one temporary headless browser. Node 22+, Chrome/Edge/Chromium.
     node <skill>/scripts/look.mjs index.html [--kind dashboard] [--root dist] [--name first]
     node <skill>/scripts/look.mjs http://localhost:5173/ [--against path/to/report.json]
+    node <skill>/scripts/look.mjs --assets images [--name first]
+  --assets previews supplied files in .taste-skill/look[/name]/sources.jpg. No project server.
+  One directory, up to 24 JPG, PNG, GIF, WebP, AVIF or SVG files, 12 MiB each, 48 MiB total.
+  The sheet shows filenames, rendered dimensions and uncropped artwork. Skip hidden files and links.
   Files are served from their own folder, or --root, on 127.0.0.1:5460–5479. A project page
   can execute scripts and load its own network resources. Use only a build you trust.
   Opens fresh 1440, 390, 1024, 768 and 320 views. 320 also requests reduced motion.
@@ -41,11 +45,17 @@ function options() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
     root: { type: 'string' }, name: { type: 'string' }, kind: { type: 'string', default: 'site' },
     quick: { type: 'boolean' }, strip: { type: 'boolean' }, wait: { type: 'string', default: '0' },
-    json: { type: 'boolean' }, against: { type: 'string' }, task: { type: 'string' }
+    json: { type: 'boolean' }, against: { type: 'string' }, task: { type: 'string' }, assets: { type: 'string' }
   } });
-  if (positionals.length !== 1 || !positionals[0]) throw Error('Name one built HTML file or local development URL. Try --help.');
   if (values.name !== undefined && !/^[a-z0-9][a-z0-9_-]{0,47}$/i.test(values.name))
     throw Error('--name takes a short folder name with letters, digits, - or _.');
+  if (values.assets !== undefined) {
+    if (!values.assets || positionals.length || values.strip || values.quick || values.root !== undefined ||
+        values.against !== undefined || values.task !== undefined || values.json || values.wait !== '0' || values.kind !== 'site')
+      throw Error('Use --assets folder with only an optional --name.');
+    return { assets: values.assets, name: values.name };
+  }
+  if (positionals.length !== 1 || !positionals[0]) throw Error('Name one built HTML file or local development URL. Try --help.');
   if (!kinds.includes(values.kind)) throw Error('Unknown --kind. Use ' + kinds.join(', ') + '.');
   if (!/^\d+$/.test(values.wait) || Number(values.wait) > 5000) throw Error('--wait takes 0 to 5000 milliseconds.');
   if (values.task !== undefined) {
@@ -245,7 +255,9 @@ async function run(options) {
   const start = Date.now();
   const out = path.join('.taste-skill', 'look', options.name || '');
   ensureDir(out);
-  const service = await serve(options);
+  const proof = options.assets && await import('./lib/look-assets.mjs');
+  const files = proof && proof.collectAssets(options.assets);
+  const service = files ? {} : await serve(options);
   const views = [], frames = [], photos = {};
   let browser, readyMs, sampledMs;
   const clock = deadline({ name: 'look', page: 'the local view', ms: 120000, stop: () => browser?.kill(true) });
@@ -253,6 +265,11 @@ async function run(options) {
     browser = startChrome({ args: [...CPU_GL, '--mute-audio', '--hide-scrollbars', '--disable-extensions', '--disable-background-networking'] });
     await browser.ready;
     await browser.call('Browser.setDownloadBehavior', { behavior: 'deny' });
+    if (files) {
+      clock.step('source material');
+      await proof.proofAssets(await openTab(browser), files, out);
+      return;
+    }
     const tabFor = async (context) => {
       const tab = await openTab(browser, context);
       await Promise.all([tab.call('Page.enable'), tab.call('Runtime.enable'), tab.call('Network.enable')]);

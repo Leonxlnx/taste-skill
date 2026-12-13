@@ -18,9 +18,11 @@ Work in the project's stack. Preserve the user's brief, existing identity, compo
 
 ## Find the idea
 
-Inspect the material. What must this visitor decide? Which detail could change their mind? Predict the first design another model would make **for this exact subject**, down to its setting, framing, headline and gesture. Keep this private.
+Inspect the material. `<skill>` is this folder. For supplied images, `node "<skill>/scripts/look.mjs" --assets images` makes one local preview. Open `.taste-skill/look/sources.jpg` before laying out the page.
 
-For a new composition, run once with Node 22+. `<skill>` is this folder. Paraphrase positive facts in English. Omit names, private details and shell syntax. Write the interface in the user's language.
+What must this visitor decide? Which detail could change their mind? Predict the first design another model would make **for this exact subject**, down to its setting, framing, headline and gesture. Keep this private.
+
+For a new composition, run once with Node 22+. Paraphrase positive facts in English. Omit names, private details and shell syntax. Write the interface in the user's language.
 
 ```sh
 node "<skill>/scripts/direct.mjs" <kind> "<subject, distinctive facts, desired action>"

@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runCheck } from './run-check.mjs';
+import { collectAssets } from '../skills/taste-skill/scripts/lib/look-assets.mjs';
 import { positions, quietHolds, lightPattern, compareLayouts, summarize } from '../skills/taste-skill/scripts/lib/look-report.mjs';
 
 for (const length of [0, 1, 200, 1200, 4300, 50000, 1e7]) {
@@ -108,7 +109,36 @@ try {
   ]) await run(args, 2);
   assert(!fs.existsSync(path.join(root, 'elsewhere')));
   console.log('ok - bounded frames, measured similarity, CLI validation, no remote entry or unsafe report paths');
+  const source = path.join(root, 'art');
+  fs.mkdirSync(source);
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="72" height="144"><circle cx="36" cy="72" r="32" fill="#534"/></svg>';
+  const labels = ['arête.SVG', "a 'quoted' and quite unusually long local image name to fit in the sheet.svg"];
+  for (const name of [...labels, '.hidden.svg', 'not-an-image.md']) fs.writeFileSync(path.join(source, name), svg);
+  fs.mkdirSync(path.join(source, 'other.svg'));
+  fs.writeFileSync(path.join(source, 'large.jpg'), '');
+  fs.truncateSync(path.join(source, 'large.jpg'), 12 * 1024 * 1024 + 1);
+  const { images: sources, omitted } = collectAssets(source);
+  assert.equal(omitted, 2);
+  assert.deepEqual(sources.map(im => im.name).sort(), labels.sort());
+  for (const args of [['--assets', 'demo.html'], ['--assets', 'art', 'demo.html'], ['--assets', 'art', '--task', 'demo.json'],
+    ['--assets', 'art', '--name', '../outside'], ['--assets', 'art', '--json']]) await run(args, 2);
+  const many = path.join(source, 'batch');
+  fs.mkdirSync(many);
+  for (let i = 0; i < 29; i++) fs.writeFileSync(path.join(many, i + '.svg'), svg);
+  assert.equal(collectAssets(many).images.length, 24);
+  assert.equal(collectAssets(many).omitted, 5);
   if (!process.argv.includes('--no-browser')) {
+    const preview = await run(['--assets', 'art', '--name', 'art'], 0);
+    assert.match(preview, /2 images, 0 unreadable, 2 skipped/);
+    const jpeg = fs.readFileSync(path.join(base, 'art/sources.jpg'));
+    assert.equal(jpeg.readUInt16BE(), 0xffd8);
+    assert(jpeg.length > 2000);
+    assert(!preview.includes('quoted'), 'image names stay in the local preview');
+    fs.writeFileSync(path.join(source, 'failed.png'), 'corrupt image');
+    const partial = await run(['--assets', 'art', '--name', 'partial'], 1);
+    assert.match(partial, /2 images, 1 unreadable, 2 skipped/);
+    assert.equal(fs.readFileSync(path.join(source, labels[0]), 'utf8'), svg);
+    console.log('ok - supplied work preview, hidden items, count and size caps, malformed input');
     write('bad.html', '<main><section><div style="font:12px monospace">AN EXHIBITION</div>' +
       '<h1 style="font-family:Georgia">Shaping the future<br>of digital<br>design</h1><a href="#missing">Look</a>' +
       '<img src="absent.png"><button></button></section><section><span>01</span>' +

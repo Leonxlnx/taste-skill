@@ -156,7 +156,15 @@ Already have the skill? Run the install command again; the install name did not 
 
 **Give it the job and material.** For example, a studio needs to allocate two recording rooms without double-booking. The operator must be able to move a session and recover from a conflict. That calls for a working dashboard. A website selling the same studio’s services has a different purpose and needs a different design.
 
-**Explore one direction.** From your project, with `<skill>` replaced by the path to the skill folder, run the appropriate command.
+**Inspect supplied images.** From your project, replace `<skill>` with the path to the skill folder. If the project includes a folder of images, you can review the available material before you lay out the page.
+
+```bash
+node "<skill>/scripts/look.mjs" --assets images
+```
+
+Open `.taste-skill/look/sources.jpg` to see the uncropped work with filenames and dimensions. Check the extremes of shape and scale, choose the sequence and identify details that deserve a closer view. The preview takes up to 24 files directly in that folder, 12 MiB each and 48 MiB in total. Keep private previews local.
+
+**Explore one direction.** Run the appropriate command.
 
 ```bash
 node "<skill>/scripts/direct.mjs" dashboard "Recording studio room bookings, sessions and schedule conflicts"
