@@ -12,7 +12,11 @@ export async function sheet(frames) {
   const canvas = document.createElement('canvas');
   const g = canvas.getContext('2d');
   const gap = 8, label = 23;
-  const rows = [];
+  const rows = [], samples = [];
+  const tile = document.createElement('canvas');
+  tile.width = 32;
+  tile.height = 24;
+  const pixels = tile.getContext('2d', { willReadFrequently: true });
   let top = gap;
   for (const phone of [false, true]) {
     const group = frames.filter(f => (f.width < 600) === phone);
@@ -37,16 +41,64 @@ export async function sheet(frames) {
       image.src = 'data:image/jpeg;base64,' + frame.data;
       await image.decode();
       g.drawImage(image, x, row.top + label, row.w, row.h);
+      if (frame.hold !== undefined) {
+        const sample = { width: frame.width, y: frame.y, box: frame.hold };
+        if (sample.box) {
+          const [l, t, w, h] = sample.box;
+          pixels.drawImage(image, l * image.width, t * image.height, w * image.width, h * image.height, 0, 0, 32, 24);
+          sample.grid = btoa(String.fromCharCode(...pixels.getImageData(0, 0, 32, 24).data));
+        }
+        samples.push(sample);
+      }
       g.fillStyle = '#f6f7f8';
       g.fillText(frame.width + 'px     ↓ ' + frame.y + 'px', x, row.top + 16);
     }
   }
-  return canvas.toDataURL('image/jpeg', 0.9).split(',')[1];
+  return { jpeg: canvas.toDataURL('image/jpeg', 0.9).split(',')[1], samples };
 }
 
 const alike = (a, b, delta, min = 4) => Array.isArray(a) && Array.isArray(b) &&
   a.length === b.length && a.length >= min && a.length <= 6 &&
   a.every((v, i) => Number.isFinite(v) && Number.isFinite(b[i]) && Math.abs(v - b[i]) <= delta);
+
+// Compare the visible pixels inside a large pinned subject. Captions scrolling beside it are
+// intentionally outside the sample. Ignore blank fields, repeated positions and discontinuities.
+// Compare to the first sample as well as the last to retain slow accumulated movement.
+export function quietHolds(samples, height) {
+  function similar(a, b) {
+    if (!alike(a.box, b.box, 0.018)) return false;
+    const left = Buffer.from(a.grid, 'base64'), right = Buffer.from(b.grid, 'base64');
+    let sum = 0, large = 0, lo = 255, hi = 0;
+    for (let i = 0; i < left.length; i += 4) {
+      const d = Math.max(Math.abs(left[i] - right[i]), Math.abs(left[i+1] - right[i+1]), Math.abs(left[i+2] - right[i+2]));
+      const l = (left[i] + left[i+1] + left[i+2]) / 3;
+      lo = Math.min(lo, l);
+      hi = Math.max(hi, l);
+      sum += d;
+      if (d >= 20) large++;
+    }
+    const n = left.length / 4;
+    return hi - lo > 32 && sum < 5 * n && large < 0.04 * n;
+  }
+  const spans = [];
+  let first, previous, count = 0;
+  const flush = () => {
+    if (count >= 3 && previous.y - first.y >= 1.2 * height) spans.push({ from: first.y, to: previous.y });
+    first = previous = null;
+    count = 0;
+  };
+  for (const sample of samples) {
+    if (!sample.box) { flush(); continue; }
+    if (previous && sample.y === previous.y) continue;
+    if (previous && (sample.y < previous.y || sample.y - previous.y > height * 1.5 ||
+        !similar(first, sample) || (first !== previous && !similar(previous, sample)))) flush();
+    if (!first) first = sample;
+    previous = sample;
+    count++;
+  }
+  flush();
+  return spans;
+}
 
 // Compare observable relationships. Never count two missing observations as evidence of similarity.
 // No promise about the quality of a design. A shared product system will quite properly match itself.

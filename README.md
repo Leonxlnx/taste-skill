@@ -163,7 +163,7 @@ node "<skill>/scripts/direct.mjs" dashboard "Recording studio room bookings, ses
 node "<skill>/scripts/direct.mjs" place "Recording studio rooms for private hire and rehearsal sessions"
 ```
 
-The same facts reproduce the same starting point. Add `--variant 1` for a second experiment. Keep a better original idea when it better serves the brief. New builds use the project’s own markup, assets and styling. There is no prescribed number of sections, starter page or mandatory asset copy.
+The direction connects two independent facts when it recognizes a useful pair. For instance, session timing and room capacity can shape the same booking decision. Omit names and private details. Repeat the command to reproduce the starting point or add `--variant 1` for an alternative. The builder can discard a suggestion that misses the point. New builds use the project’s own markup, assets and styling.
 
 **Check the work.** Run this from the project directory on a built HTML page or replace the filename with a loopback development URL.
 
@@ -171,7 +171,9 @@ The same facts reproduce the same starting point. Add `--variant 1` for a second
 node "<skill>/scripts/look.mjs" index.html --kind dashboard
 ```
 
-Open `.taste-skill/look/story.jpg` for the desktop and phone sequence, `desktop.jpg` and `phone.jpg` for detail, and `report.json` for individual findings. The browser samples 1440, 390, 1024, 768 and 320 CSS pixels. The last view requests reduced motion. A quick revision can use `--quick` for desktop and phone. For more scroll samples use `--strip`. Save an earlier run with `--name first`, then use `--against .taste-skill/look/first/report.json` to compare composition.
+Open `.taste-skill/look/story.jpg` for the desktop and phone sequence, `desktop.jpg` and `phone.jpg` for detail, and `report.json` for individual findings. The browser samples 1440, 390, 1024, 768 and 320 CSS pixels. The last view requests reduced motion. A quick revision can use `--quick` for desktop and phone. Save an earlier run with `--name first`, then use `--against .taste-skill/look/first/report.json` to compare composition.
+
+For motion, `--strip` takes more scroll samples. On storytelling pages it also flags a large pinned visual whose pixels barely change across several samples. Check the indicated scroll range during playback. Intentional holds are fine. It can miss subtle changes, short sequences and scenes driven by custom scroll containers.
 
 Exit 1 identifies observed breakage and exit 2 an incomplete run. Review hints call for judgment. Inspect the work and try the primary task yourself. A screenshot cannot prove a workflow, a contrast sample cannot certify accessibility, and different geometry cannot guarantee originality. [See the comparison method](tests/field/compare.md).
 

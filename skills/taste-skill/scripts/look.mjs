@@ -6,7 +6,8 @@
   Files are served from their own folder, or --root, on 127.0.0.1:5460–5479. A project page
   can execute scripts and load its own network resources. Use only a build you trust.
   Opens fresh 1440, 390, 1024, 768 and 320 views. 320 also requests reduced motion.
-  --quick uses 1440 and 390 for a revision. --strip takes more scroll samples. --wait 800
+  --quick uses 1440 and 390 for a revision. --strip takes more scroll samples and checks
+  for large pinned images with little visible change. These are stills, not playback. --wait 800
   sets extra milliseconds before sampling each view (0 to 5000). --json prints the report.
   Writes .taste-skill/look[/name]/{desktop,phone,story}.jpg and report.json in the working directory.
   --against compares geometry with a previous look report. Similarity is a prompt to inspect.
@@ -22,7 +23,7 @@ import { serveFolder } from './lib/serve.mjs';
 import { ensureDir, writeFile, writeJson } from './lib/files.mjs';
 import { deadline } from './lib/deadline.mjs';
 import { inspectPage } from './lib/look-page.mjs';
-import { sheet, positions, compareLayouts, summarize } from './lib/look-report.mjs';
+import { sheet, positions, quietHolds, compareLayouts, summarize } from './lib/look-report.mjs';
 
 const sizes = [[1440, 900], [390, 844], [1024, 768], [768, 1024], [320, 720]];
 const kinds = ['product', 'software', 'portfolio', 'place', 'site', 'dashboard'];
@@ -132,17 +133,38 @@ async function settle(wait) {
   return { url: location.origin, fontsPending: document.fonts.status === 'loading' };
 }
 
-async function move(to) {
-  window.scrollTo({ top: to, left: 0, behavior: 'instant' });
-  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-  const items = Array.from(document.images).filter(img => {
-    const r = img.getBoundingClientRect();
-    return r.top < innerHeight && r.bottom > 0 && !img.complete;
-  });
-  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-  if (items.length) await Promise.race([Promise.allSettled(items.map(img => img.decode())), sleep(900)]);
-  await sleep(110);
-  return Math.round(window.scrollY);
+async function move({ to, track }) {
+  if (to || window.scrollY) {
+    window.scrollTo({ top: to, left: 0, behavior: 'instant' });
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const items = Array.from(document.images).filter(img => {
+      const r = img.getBoundingClientRect();
+      return r.top < innerHeight && r.bottom > 0 && !img.complete;
+    });
+    const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+    if (items.length) await Promise.race([Promise.allSettled(items.map(img => img.decode())), sleep(900)]);
+    await sleep(110);
+  }
+  const y = Math.round(window.scrollY);
+  if (!track) return { y };
+  let best = 0.14, hold = null;
+  const visuals = document.querySelectorAll('img,video,canvas,svg,iframe,[role="img"],figure');
+  for (let i = 0; i < Math.min(visuals.length, 450); i++) {
+    const el = visuals[i];
+    const r = el.getBoundingClientRect();
+    const l = Math.max(0, r.left), t = Math.max(0, r.top);
+    const w = Math.min(innerWidth, r.right) - l, h = Math.min(innerHeight, r.bottom) - t;
+    const area = (w / innerWidth) * (h / innerHeight);
+    if (w <= 0 || h <= 0 || area <= best || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) ||
+        el.closest('nav,dialog,[role="navigation"]')) continue;
+    for (let p = el; p && p !== document.body; p = p.parentElement) {
+      if (!['sticky', 'fixed'].includes(getComputedStyle(p).position)) continue;
+      hold = [l / innerWidth, t / innerHeight, w / innerWidth, h / innerHeight];
+      best = area;
+      break;
+    }
+  }
+  return { y, hold };
 }
 
 async function measure(browser, tab, url, size, options, frames, photos, clock) {
@@ -175,13 +197,14 @@ async function measure(browser, tab, url, size, options, frames, photos, clock) 
     if (shots) {
       const points = positions(height, view.scroll, mobile, options.strip);
       view.frames = [];
+      const track = !!options.strip && options.kind !== 'dashboard' && points.length >= 3;
       for (const point of points) {
         clock.step(width + 'px frame at ' + point);
-        const y = point === 0 ? 0 : await run(move, point);
+        const { y, hold } = point || track ? await run(move, { to: point, track }) : { y: 0 };
         const scaled = point && !mobile ? { clip: { x: 0, y, width, height, scale: 0.4 } } : {};
         const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: point === 0 ? 90 : 78, ...scaled });
         if (point === 0) photos[mobile ? 'phone' : 'desktop'] = Buffer.from(data, 'base64');
-        frames.push({ width, height, y, data });
+        frames.push({ width, height, y, data, hold });
         view.frames.push(y);
       }
     }
@@ -217,7 +240,16 @@ async function run(options) {
     // Build the sheet in a new empty document, never in the inspected project.
     const empty = await openTab(browser);
     const contact = await empty.evaluate(sheet, frames);
-    photos.story = Buffer.from(contact, 'base64');
+    photos.story = Buffer.from(contact.jpeg, 'base64');
+    for (const view of views) {
+      const samples = contact.samples.filter(f => f.width === view.width);
+      for (const { from, to } of quietHolds(samples, view.height)) {
+        view.findings.push({
+          level: 'review', code: 'hold', where: from + '–' + to + 'px',
+          what: 'Pinned visual barely changed in the sampled frames. Watch the actual scroll. Develop the subject or release it sooner if the wait adds nothing.'
+        });
+      }
+    }
   } finally {
     try { if (browser) await browser.close(); }
     finally {

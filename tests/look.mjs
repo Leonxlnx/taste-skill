@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runCheck } from './run-check.mjs';
-import { positions, compareLayouts, summarize } from '../skills/taste-skill/scripts/lib/look-report.mjs';
+import { positions, quietHolds, compareLayouts, summarize } from '../skills/taste-skill/scripts/lib/look-report.mjs';
 
 for (const length of [0, 1, 200, 1200, 4300, 50000, 1e7]) {
   for (const phone of [true, false]) for (const strip of [true, false]) {
@@ -16,6 +16,21 @@ for (const length of [0, 1, 200, 1200, 4300, 50000, 1e7]) {
     assert(points.length <= (strip ? 21 : 9));
   }
 }
+
+// Distinguish a long visually unchanging hold from a blank, a changed subject or slow
+// movement. These are tiny synthetic RGB samples, never project content.
+const grid = (shift = 0, span = 130) => Buffer.from(Array.from({ length: 64 }, (_, n) =>
+  [30 + shift + (n % 2) * span, 70 + shift, 112 + shift, 255]).flat()).toString('base64');
+const hold = [0, 400, 800, 1200, 1600].map(y => ({ y, box: [0, 0, 1, 0.6], grid: grid() }));
+const spans = points => quietHolds(points, 1000);
+assert.deepEqual(spans(hold), [{ from: 0, to: 1600 }]);
+assert.deepEqual(spans(hold.slice(0, 3)), []);
+assert.deepEqual(spans(hold.map(f => ({ ...f, grid: grid(0, 1) }))), [], 'uniform field');
+assert.deepEqual(spans(hold.map((f, i) => ({ ...f, grid: grid(i * 3) }))), [], 'slow change adds up');
+assert.deepEqual(spans(hold.map((f, i) => i === 2 ? { ...f, box: null } : f)), [], 'hold released');
+assert.deepEqual(spans(hold.map((f, i) => i === 2 ? { ...f, box: [0.2, 0, 0.8, 0.6] } : f)), [], 'camera moved');
+assert.deepEqual(spans(hold.map((f, i) => ({ ...f, y: i * 2300 }))), [], 'large unsampled gap');
+assert.deepEqual(spans([hold[0], hold[0], hold[3]]), [], 'snap position repeated');
 
 const twin = [{ width: 1440, shape: { media: [0, 0, 100, 91], heading: [3, 60, 75, 12], action: [3, 85, 15, 5] } }];
 assert(compareLayouts(twin, twin).inspect, 'same composition');
@@ -101,6 +116,18 @@ try {
       assert(view.shape.heading[3] > 4, 'use the display line for composition');
     }
     console.log('ok - size and position override misleading markup, data and controls left alone');
+
+    write('pinned.html', '<main style="height:410svh">' +
+      '<div style="position:sticky;top:0;width:58%;height:100svh">' +
+      '<div id="art" role="img" aria-label="striped fabric" style="height:100%;background:repeating-linear-gradient(45deg,#162b38 0 64px,#f6a335 65px 129px)"></div></div>' +
+      '<p style="padding-left:70%">New caption</p><p style="padding-left:70%;margin-top:110vh">One more</p></main>' +
+      '<script>if(innerWidth<600)addEventListener("scroll",()=>document.getElementById("art").style.backgroundPositionY=(scrollY/11)+"px")</script>');
+    await run(['pinned.html', '--quick', '--strip', '--name', 'pinned'], 0);
+    const held = read('pinned');
+    assert.deepEqual(held.views.filter(v=>v.findings.some(f=>f.code==='hold')).map(v=>v.width), [1440],
+      'only the stationary visual merits review, even when adjacent captions move');
+    assert(!JSON.stringify(held).includes('"grid":'), 'pixel samples stay out of reports');
+    console.log('ok - scroll strip distinguishes a held picture from motion inside the same box');
 
     write('good.html', '<main><section><h1>Binding requests</h1><button aria-label="Filter by owner">Filter</button>' +
       '<a href="#work">Current work</a></section><section id="work"><h2>Case binding</h2>' +
