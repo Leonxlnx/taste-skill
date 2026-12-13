@@ -16,40 +16,36 @@ hooks:
 
 Respect the brief, language, identity, stack, components, accessibility and existing behavior. Keep small edits local. For critique, inspect first and lead with the highest-impact fix. For an existing 2.5 kit build with an armed gate or an explicit kit request, follow [the kit workflow](references/kit.md) instead.
 
-## Find the idea
+## Decide what leads
 
-Inspect the material first. `<skill>` is this folder. For supplied images, clips or fonts run `node "<skill>/scripts/look.mjs" --assets <folder>`. Open `.taste-skill/look/sources.jpg` and see `fonts.json` beside it for variable axes.
+Inspect the material. `<skill>` is this folder. For supplied images, clips or fonts run `node "<skill>/scripts/look.mjs" --assets <folder>`. Check `.taste-skill/look/sources.jpg` and `fonts.json` beside it. With browsing on ambitious jobs, follow three excellent peers past the opening. Notice where each spends space. Keep the study private.
 
-Which detail changes the visitor’s decision? For ambitious work with browsing, follow three excellent peers from promise to proof. Keep the study private.
-
-For a new composition run once with Node 22+. Use positive facts in English. For portfolios describe the maker’s craft. Omit names, private details and shell syntax.
+For a new composition run once with Node 22+. Use positive facts in English. Describe a maker by their craft. Omit names, private details and shell syntax.
 
 ```sh
 node "<skill>/scripts/direct.mjs" <kind> "<subject, distinctive facts, desired action>"
 ```
 
-Choose `dashboard` for tools, `software` for their marketing, `portfolio` for a body of work, `product` for goods, `place` for visits, `site` otherwise. For supplied material add `--media photo|film|work|model|ui|data|type`. Without it, add `--invent` only if a product’s shape is open or a software demo could follow a customer in any field.
+Use `dashboard` for tools, `software` for their marketing, `portfolio` for work, `product` for goods, `place` for visits, `site` otherwise. With material add `--media photo|film|work|model|ui|data|type`. Without it, add `--invent` only for an open product shape or an industry-neutral software demo.
 
-Show the first instruction **in the opening frame**. If it misses or Node is absent, derive a better experiment from two interacting facts. `--variant 1` explores another idea.
+Treat the result as a sketch. Keep its useful relationship. Change the staging if it crowds the opening or needs missing assets. Without Node derive it from two interacting facts. `--variant 1` explores another idea.
 
-Set aside the obvious prop, headline and color pairing. Build around the proposed shape or incident when given. Test the idea at thumbnail size.
+## Build the whole experience
 
-## Compose the experience
-
-Spend custom code on what only this project needs. Use familiar controls. Drive the picture, labels and result from one state.
-
-* **Sites and landing pages.** Design the payoff first. Build the opening around what visitors will discover. Let the subject carve out space for type. Keep a direct path to act.
+* **Sites.** Make the offer and a next step clear in one glance at a still frame. Let one subject dominate. Name what the visitor can do. Save the lesson, annotations and controls for the point of use.
+* **Full websites and landing pages.** Follow the questions a real prospect still has. Give at least four distinct answers beyond the opening when material permits. Vary their size, pace and arrangement. Give the middle a discovery worth scrolling for. Resolve the last doubt by the action. Skip filler.
 * **Portfolios.** Let the work set the identity. Edit the order to express an opinion. Preserve proportions, selection, credits, contact and a route back from detail.
 * **Dashboards.** Start inside the task. Give the hardest comparison room. Align units and label scope. Make filters, totals, details and empty states agree. Preserve focus and context on return. Skip decorative metrics and scroll effects.
 
-For stories, **build the transition**. Follow a recognizable detail through a change of scale or role. Compose the halfway view. Carry the visitor’s choice into a later discovery. A pin must develop as you scroll. Keep touch controls beside their effect. Respect native scroll, keyboard and reduced motion.
+Start with the simplest convincing composition. Spend custom code where it changes understanding. Animate a meaningful change. Keep a familiar detail in view across the transition. A pinned scene must develop. Design the halfway view and the reduced-motion version. Preserve native scroll, touch and keyboard use. Drive controls, picture and results from one state.
 
-## Cut the tells
+## Edit
 
-- Give the name distinctive lettering. If the symbol could mark any competitor, drop it. Take color from material. Choose a distinctive sans. Serif only for a supplied identity or explicit direction. No italic accent word, eyebrow, uppercase mono label or decorative 01/02/03. Set display lines by eye, two at most even on a phone. Contrast dense and quiet areas.
-- Remove stock claims, repeated card trios, ornamental dividers, floating badges, glow and unrequested violet or neon. Keep interface icons one color. Preserve real status and data distinctions.
-- Use supplied or licensed photographs with one light and grade. Never mix photos with hand-drawn illustration. Use original code for diagrams, models and illustrations. No generated pictures. Identify stand-ins.
-- Lead with a specific finding. Name actions by their real outcome. Label samples. Never invent endorsements, results, install commands or successful submissions.
+- Set the actual name and menu at final size. Choose a well-cut sans that suits these words. Keep small text comfortably spaced. Skip improvised wordmarks and giant echoes of the product name. Serif only for a supplied identity or explicit direction. Two headline lines at most, even on a phone.
+- Compose with space before drawing lines. Keep arrows for directions that need them. Remove redundant routes, captions and symbols. Skip italic accent words, eyebrows, uppercase mono labels, decorative 01/02/03, repeated card trios, floating badges and glow.
+- Take color from material. Avoid unrequested violet or neon. Keep interface icons one color. Preserve real status and data distinctions.
+- Use supplied or licensed photographs with one light and grade. Never mix photos with hand-drawn illustration. No generated pictures. Identify stand-ins.
+- Name actions by their real outcome. Label samples. Never invent endorsements, results, install commands or successful submissions.
 
 ## Inspect and revise
 
@@ -61,4 +57,4 @@ Use trusted local HTML or a loopback URL. For `dist/index.html` add `--root dist
 
 Open the listed previews in `.taste-skill/look/`. Check small type and suspect crops at full size. Fix breakage. Weigh hints in context. Test the main action and keyboard return. On offline HTML without live actions, combine up to three `--task steps.json` files with `--strip` for stills or `--motion 0:1600` for scroll playback. Try `[["tap","#edit"],["see","dialog[open]"],["key","Escape"],["see","#edit:focus"]]`.
 
-Cover the name. Could another brand reuse the picture, words and gesture? Compare the weakest crop and transition to a peer at equal scale when available. Redesign the least specific part. Recheck with `--quick` or target `--at 320`. Compare prior work with `--against path/to/report.json`. Judge originality yourself. Report results, checks and missing inputs.
+Scan the whole page at thumbnail size. Which part could another brand reuse unchanged? Compare the weakest crop and transition to a peer at equal scale when available. Redesign the least specific part. Recheck with `--quick` or target `--at 320`. Compare prior work with `--against path/to/report.json`. Judge originality yourself. Report results, checks and missing inputs.
