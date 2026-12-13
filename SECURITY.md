@@ -16,6 +16,10 @@ One thing runs without being called: in Claude Code, the skill's frontmatter (`s
 
 Everything else runs only when the agent or you call a script.
 
+The default 2.6 workflow does not arm a build. `direct.mjs` reads a short, non-sensitive description from the command line and uses the local direction library. It has no project writes or network calls. As with other command arguments, a shell may retain the argument in history.
+
+`look.mjs` opens a trusted local HTML build (served from the page folder or the specified build root on 127.0.0.1, ports 5460–5479) or a supplied loopback development URL. The page can load its own network resources. Use trusted pages only. The checker samples rendered content and scroll positions, without clicking controls or submitting forms. Screenshots can contain private information. It writes them and a JSON report to `.taste-skill/look/` or a named subfolder there. With `--against`, it reads the supplied JSON report for geometry comparison.
+
 ## What it runs
 
 Every child process is started from `skills/taste-skill/scripts/lib/proc.mjs`; no script runs a shell.
@@ -23,7 +27,7 @@ Every child process is started from `skills/taste-skill/scripts/lib/proc.mjs`; n
 | Program | Started by | When |
 |---|---|---|
 | `node` (the running Node, on the skill's own scripts only) | `gate.mjs` (its checkers, linters and a watchdog per check, `scripts/lib/watchdog.mjs`), `start.mjs plan` (`assets/layout/deal.mjs`, `moments.mjs pick`, `effects.mjs pick`), `assets/backgrounds/check.mjs` (`start.mjs`) | when those scripts run; the gate also from the Stop hook in an armed folder |
-| Chrome, Edge or Chromium, headless (`CHROME_PATH` or the usual install places) | `scripts/lib/browser.mjs`, for `shoot.mjs`, `consistency.mjs`, `perf.mjs`, `effects.mjs shot/perf`, `moments.mjs shoot`, `icons.mjs measure`, `assets/layout/check.mjs` and three maintainer scripts | when a check or a screenshot runs |
+| Chrome, Edge or Chromium, headless (`CHROME_PATH` or the usual install places) | `scripts/lib/browser.mjs`, for `look.mjs`, `shoot.mjs`, `consistency.mjs`, `perf.mjs`, `effects.mjs shot/perf`, `moments.mjs shoot`, `icons.mjs measure`, `assets/layout/check.mjs` and three maintainer scripts | when a check or a screenshot runs |
 | `taskkill` (Windows only) | `scripts/lib/proc.mjs killTree` | to stop a process tree the skill itself started, by its PID |
 | `ffmpeg`, when it is on the PATH | `photos.mjs fetch`, `photos.mjs grade` | to convert a downloaded photograph to WebP, make a hero's phone crop, and read and write a photograph's pixels for the grade (the originals kept in `assets/img/original/`); every input is opened as a file or the pipe only (`-protocol_whitelist file,pipe`), never as a URL |
 

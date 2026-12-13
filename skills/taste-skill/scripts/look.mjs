@@ -1,0 +1,243 @@
+#!/usr/bin/env node
+/*
+  Look at a trusted local page in one temporary headless browser. Node 22+, Chrome/Edge/Chromium.
+    node <skill>/scripts/look.mjs index.html [--kind dashboard] [--root dist] [--name first]
+    node <skill>/scripts/look.mjs http://localhost:5173/ [--against path/to/report.json]
+  Files are served from their own folder, or --root, on 127.0.0.1:5460–5479. A project page
+  can execute scripts and load its own network resources. Use only a build you trust.
+  Opens fresh 1440, 390, 1024, 768 and 320 views. 320 also requests reduced motion.
+  --quick uses 1440 and 390 for a revision. --strip takes more scroll samples. --wait 800
+  sets extra milliseconds before sampling each view (0 to 5000). --json prints the report.
+  Writes .taste-skill/look[/name]/{desktop,phone,story}.jpg and report.json in the working directory.
+  --against compares geometry with a previous look report. Similarity is a prompt to inspect.
+  Exit 1 for observed breakage, 2 for an incomplete run, 0 otherwise. No taste score.
+*/
+import './lib/help.mjs';
+import { readFileSync, statSync, realpathSync } from 'node:fs';
+import path from 'node:path';
+import { parseArgs } from 'node:util';
+import { setTimeout as pause } from 'node:timers/promises';
+import { startChrome, CPU_GL } from './lib/browser.mjs';
+import { serveFolder } from './lib/serve.mjs';
+import { ensureDir, writeFile, writeJson } from './lib/files.mjs';
+import { deadline } from './lib/deadline.mjs';
+import { inspectPage } from './lib/look-page.mjs';
+import { sheet, positions, compareLayouts, summarize } from './lib/look-report.mjs';
+
+const sizes = [[1440, 900], [390, 844], [1024, 768], [768, 1024], [320, 720]];
+const kinds = ['product', 'software', 'portfolio', 'place', 'site', 'dashboard'];
+const local = (url) => ['http:', 'https:'].includes(url.protocol) &&
+  ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) && !url.username && !url.password;
+
+function options() {
+  const { values, positionals } = parseArgs({ allowPositionals: true, options: {
+    root: { type: 'string' }, name: { type: 'string' }, kind: { type: 'string', default: 'site' },
+    quick: { type: 'boolean' }, strip: { type: 'boolean' }, wait: { type: 'string', default: '0' },
+    json: { type: 'boolean' }, against: { type: 'string' }
+  } });
+  if (positionals.length !== 1 || !positionals[0]) throw Error('Name one built HTML file or local development URL. Try --help.');
+  if (values.name !== undefined && !/^[a-z0-9][a-z0-9_-]{0,47}$/i.test(values.name))
+    throw Error('--name takes a short folder name with letters, digits, - or _.');
+  if (!kinds.includes(values.kind)) throw Error('Unknown --kind. Use ' + kinds.join(', ') + '.');
+  if (!/^\d+$/.test(values.wait) || Number(values.wait) > 5000) throw Error('--wait takes 0 to 5000 milliseconds.');
+  let previous;
+  if (values.against !== undefined) {
+    const file = values.against;
+    const info = statSync(file);
+    if (!info.isFile() || info.size > 2e6 || !file.endsWith('.json')) throw Error('Give --against a look report.json under 2 MB.');
+    previous = JSON.parse(readFileSync(file, 'utf8'));
+    if (previous?.format !== 'taste-look/1' || !Array.isArray(previous.views)) throw Error('Expected a look report.');
+  }
+  return { ...values, wait: Number(values.wait), target: positionals[0], previous };
+}
+
+async function serve({ target, root }) {
+  if (/^[a-z][\w+.-]*:\/\//i.test(target)) {
+    const url = new URL(target);
+    if (!local(url) || root !== undefined) throw Error('Use a localhost or loopback URL without --root.');
+    return { url: url.href };
+  }
+  const file = path.resolve(target);
+  const dir = path.resolve(root || path.dirname(file));
+  const inside = (parent, child) => {
+    const rel = path.relative(parent, child);
+    return rel && !path.isAbsolute(rel) && rel !== '..' && !rel.startsWith('..' + path.sep);
+  };
+  if (!/\.html?$/i.test(file) || !statSync(file).isFile()) throw Error('Give a built .html file or local URL.');
+  if (!inside(dir, file) || !inside(realpathSync(dir), realpathSync(file)) || realpathSync(dir) === path.parse(realpathSync(dir)).root)
+    throw Error('Serve the build folder containing the page. A drive root or a link outside the folder is not allowed.');
+  const server = await serveFolder(dir, { from: 5460, to: 5479, page: file });
+  return { url: server.url(file), close: server.close };
+}
+
+async function openTab(browser) {
+  const { targetId } = await browser.call('Target.createTarget', { url: 'about:blank' });
+  const { sessionId } = await browser.call('Target.attachToTarget', { targetId, flatten: true });
+  const call = (method, params = {}) => browser.call(method, params, sessionId);
+  const evaluate = async (fn, arg, contextId) => {
+    const { result, exceptionDetails } = await call('Runtime.evaluate', {
+      expression: '(' + fn.toString() + ')(' + (JSON.stringify(arg) ?? '') + ')',
+      awaitPromise: true, returnByValue: true, contextId
+    });
+    if (exceptionDetails) throw Error('Measurement failed in ' + fn.name + ' (' + exceptionDetails.text + ').');
+    return result.value;
+  };
+  const close = () => browser.call('Target.closeTarget', { targetId });
+  return { call, evaluate, close, sessionId };
+}
+
+function observe(browser, tab) {
+  const findings = [];
+  const loads = new Set();
+  const add = (level, code, what) => {
+    if (findings.length < 20 && !findings.some(f => f.what === what))
+      findings.push({ level, code, where: 'browser', what });
+  };
+  const stop = browser.on(({ method, params, sessionId }) => {
+    if (sessionId !== tab.sessionId) return;
+    if (method === 'Page.lifecycleEvent' && params.name === 'load') loads.add(params.loaderId);
+    if (method === 'Page.javascriptDialogOpening') {
+      add('review', 'dialog', 'A script opened a blocking dialog on arrival.');
+      tab.call('Page.handleJavaScriptDialog', { accept: false }).catch(() => {});
+    }
+    if (method === 'Runtime.exceptionThrown') {
+      const exc = params.exceptionDetails;
+      add('fix', 'exception', 'Uncaught script error at line ' + (exc.lineNumber + 1) + '. Inspect the browser console.');
+    }
+    if (method === 'Runtime.consoleAPICalled' && params.type === 'error')
+      add('review', 'console', 'The page logged an error. Inspect the console.');
+    if (method === 'Network.responseReceived' && params.response.status >= 400) {
+      const type = params.type;
+      if (type === 'Other' && /\/favicon\.ico(?:\?|$)/.test(params.response.url)) return;
+      const required = ['Document', 'Stylesheet', 'Script', 'Font', 'Image'].includes(type);
+      add(required ? 'fix' : 'review', 'resource', type + ' returned HTTP ' + params.response.status + '. Check the network panel.');
+    }
+    if (method === 'Network.loadingFailed' && !params.canceled && ['Document', 'Stylesheet', 'Script', 'Font', 'Image'].includes(params.type))
+      add('review', 'network', params.type + ' request failed. Check connectivity and the fallback.');
+  });
+  return { stop, findings, loaded: (id) => loads.has(id) };
+}
+
+// Run the probe in an isolated world. The page supplies data and geometry, never JS to this script.
+async function settle(wait) {
+  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
+  await Promise.race([document.fonts.ready, sleep(1800)]);
+  await frame();
+  await frame();
+  const animations = document.getAnimations().filter(a => a.playState === 'running' && a.timeline === document.timeline);
+  const left = animations.map(a => a.effect?.getComputedTiming().endTime - a.currentTime).filter(Number.isFinite);
+  await sleep(Math.min(1100, Math.max(50, ...left)) + wait);
+  await frame();
+  return { url: location.origin, fontsPending: document.fonts.status === 'loading' };
+}
+
+async function move(to) {
+  window.scrollTo({ top: to, left: 0, behavior: 'instant' });
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  const items = Array.from(document.images).filter(img => {
+    const r = img.getBoundingClientRect();
+    return r.top < innerHeight && r.bottom > 0 && !img.complete;
+  });
+  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+  if (items.length) await Promise.race([Promise.allSettled(items.map(img => img.decode())), sleep(900)]);
+  await sleep(110);
+  return Math.round(window.scrollY);
+}
+
+async function measure(browser, tab, url, size, options, frames, photos, clock) {
+  const started = Date.now();
+  const [width, height] = size;
+  const mobile = width < 600;
+  const shots = width === 1440 || width === 390;
+  clock.step(width + 'px load');
+  const { call, evaluate } = tab;
+  const events = observe(browser, tab);
+  try {
+    await Promise.all([
+      call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile }),
+      call('Emulation.setTouchEmulationEnabled', { enabled: mobile }),
+      call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: width === 320 ? 'reduce' : 'no-preference' }] })
+    ]);
+    const result = await call('Page.navigate', { url });
+    if (result.errorText) throw Error('Navigation failed at ' + width + 'px. Check the local page or server.');
+    const end = Date.now() + 12000;
+    while (!events.loaded(result.loaderId) && Date.now() < end) await pause(40);
+    if (!events.loaded(result.loaderId)) throw Error('Page load did not finish in 12s at ' + width + 'px. Check stalled resources.');
+    const { executionContextId } = await call('Page.createIsolatedWorld', { frameId: result.frameId, worldName: 'taste.look' });
+    const run = (fn, arg) => evaluate(fn, arg, executionContextId);
+    const ready = await run(settle, options.wait);
+    if (ready.url !== new URL(url).origin) throw Error('The local project redirected to a different origin.');
+    clock.step(width + 'px inspection');
+    const view = await run(inspectPage, { width, kind: options.kind });
+    if (ready.fontsPending) view.findings.push({ level: 'review', code: 'font', where: 'page', what: 'Fonts were still loading. Check the capture against the final type.' });
+    view.inspectMs = Date.now() - started;
+    if (shots) {
+      const points = positions(height, view.scroll, mobile, options.strip);
+      view.frames = [];
+      for (const point of points) {
+        clock.step(width + 'px frame at ' + point);
+        const y = point === 0 ? 0 : await run(move, point);
+        const scaled = point && !mobile ? { clip: { x: 0, y, width, height, scale: 0.4 } } : {};
+        const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: point === 0 ? 90 : 78, ...scaled });
+        if (point === 0) photos[mobile ? 'phone' : 'desktop'] = Buffer.from(data, 'base64');
+        frames.push({ width, height, y, data });
+        view.frames.push(y);
+      }
+    }
+    view.findings.push(...events.findings);
+    view.elapsedMs = Date.now() - started;
+    return view;
+  } finally {
+    events.stop();
+  }
+}
+
+async function run(options) {
+  const start = Date.now();
+  const out = path.join('.taste-skill', 'look', options.name || '');
+  ensureDir(out);
+  const service = await serve(options);
+  const views = [], frames = [], photos = {};
+  let browser, readyMs, sampledMs;
+  const clock = deadline({ name: 'look', page: 'the local view', ms: 120000, stop: () => browser?.kill(true) });
+  try {
+    browser = startChrome({ args: [...CPU_GL, '--mute-audio', '--hide-scrollbars', '--disable-extensions', '--disable-background-networking'] });
+    await browser.ready;
+    await browser.call('Browser.setDownloadBehavior', { behavior: 'deny' });
+    const tab = await openTab(browser);
+    await Promise.all([tab.call('Page.enable'), tab.call('Runtime.enable'), tab.call('Network.enable')]);
+    await tab.call('Page.setLifecycleEventsEnabled', { enabled: true });
+    readyMs = Date.now() - start;
+    for (const size of options.quick ? sizes.slice(0, 2) : sizes)
+      views.push(await measure(browser, tab, service.url, size, options, frames, photos, clock));
+    sampledMs = Date.now() - start;
+    await tab.close();
+    clock.step('contact sheet');
+    // Build the sheet in a new empty document, never in the inspected project.
+    const empty = await openTab(browser);
+    const contact = await empty.evaluate(sheet, frames);
+    photos.story = Buffer.from(contact, 'base64');
+  } finally {
+    try { if (browser) await browser.close(); }
+    finally {
+      if (service.close) await service.close();
+      clock.clear();
+    }
+  }
+  const similarity = options.previous ? compareLayouts(views, options.previous.views) : undefined;
+  const report = { format: 'taste-look/1', kind: options.kind, views, similarity, readyMs, sampledMs, elapsedMs: Date.now() - start };
+  const { message, broken } = summarize(report, out);
+  for (const [name, data] of Object.entries(photos)) writeFile(path.join(out, name + '.jpg'), data);
+  writeJson(path.join(out, 'report.json'), report);
+  console.log(options.json ? JSON.stringify(report) : message);
+  if (broken) process.exitCode = 1;
+}
+
+try {
+  await run(options());
+} catch (error) {
+  const why = error.code?.startsWith('ERR_PARSE_ARGS') ? 'Check options with --help.' : error.message;
+  console.error('look: incomplete. ' + why.replace(/[\x00-\x1f\x7f]/g, ' ').slice(0, 300));
+  process.exitCode = 2;
+}

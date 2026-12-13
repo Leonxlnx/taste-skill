@@ -1,0 +1,229 @@
+// Serialized into a Chrome isolated world by look.mjs. Return geometry and small closed-vocabulary
+// findings. No project copy, data values, URLs or browser code become commands or report paths.
+export function inspectPage({ width, kind }) {
+  const page = document.scrollingElement || document.documentElement;
+  const height = innerHeight;
+  const findings = [];
+  const memo = new WeakMap();
+  const css = (el) => getComputedStyle(el);
+  const rect = (el) => el.getBoundingClientRect();
+  const visible = (el) => {
+    if (!el) return false;
+    if (!memo.has(el)) {
+      const { width, height } = rect(el);
+      memo.set(el, width > 1 && height > 1 && el.checkVisibility({ visibilityProperty: true }));
+    }
+    return memo.get(el);
+  };
+  const clean = (s) => s.replace(/\s+/g, ' ').trim();
+  const text = (el) => clean(el.innerText || el.textContent || '');
+  const locationOf = (el) => {
+    if (!el) return 'page';
+    const parts = [];
+    for (let at = el; at && at !== document.body && parts.length < 4; at = at.parentElement) {
+      const tag = at.localName;
+      if (at.id && /^[a-z][\w-]{0,40}$/i.test(at.id) && document.getElementById(at.id) === at) {
+        parts.unshift('#' + at.id);
+        break;
+      }
+      let n = 1;
+      for (let sib = at.previousElementSibling; sib; sib = sib.previousElementSibling) if (sib.localName === tag) n++;
+      parts.unshift(tag + ':nth-of-type(' + n + ')');
+    }
+    return parts.join(' > ') || 'body';
+  };
+  const counts = {};
+  const note = (level, code, el, what) => {
+    counts[code] = (counts[code] || 0) + 1;
+    if (counts[code] <= 4) findings.push({ level, code, where: locationOf(el), what });
+  };
+  const fail = (id, el, why) => note('fix', id, el, why);
+  const review = (id, el, why) => note('review', id, el, why);
+  const list = (sel, node = document) => Array.from(node.querySelectorAll(sel));
+  const rendered = (sel) => list(sel).filter(visible);
+  const interactive = 'button,a[href],input:not([type="hidden"]),textarea,select,summary,[role="button"],[role="link"],[role="switch"],[role="tab"]';
+  const actions = rendered(interactive);
+  const headings = rendered('h1,h2,[role="heading"]');
+  const media = rendered('img,video,canvas,svg,picture,iframe,[role="img"]');
+  const controls = 'button,input,textarea,select,summary,[role="button"],[role="switch"]';
+  const ui = kind === 'dashboard';
+
+  if (innerWidth > width + 1 && page.scrollWidth <= page.clientWidth + 2)
+    fail('viewport', null, 'Layout is ' + innerWidth + 'px at ' + width + 'px. Check the viewport meta tag and fixed widths.');
+  if (page.scrollWidth > page.clientWidth + 2) {
+    // An inner horizontal scroller is fine. Report the first outer box crossing the canvas.
+    const over = list('body *').slice(0, 3000).find(el => {
+      const r = rect(el);
+      return r.right > innerWidth + 2 && r.width > 1 && visible(el) &&
+        (!el.parentElement || rect(el.parentElement).right <= innerWidth + 2);
+    });
+    fail('overflow', over, 'Document is ' + (page.scrollWidth - page.clientWidth) + 'px too wide. Fix the offending box before clipping the page.');
+  }
+  if (!document.body || (!clean(document.body.innerText) && !actions.length && !media.length))
+    review('empty', null, 'No visible text, controls or media detected. Check loading and the first paint.');
+  if (!document.title.trim()) review('title', null, 'Give this view a useful browser title.');
+  if (!document.documentElement.lang) review('language', null, 'Identify the document language.');
+  for (const img of rendered('img')) {
+    if (img.complete && !img.naturalWidth && (img.currentSrc || img.hasAttribute('src')))
+      fail('image', img, 'Image could not be decoded. Check source, path and format.');
+    if (!img.hasAttribute('alt') && !img.closest('[aria-hidden="true"],[role="presentation"],[role="none"]') && !img.ariaLabel && !img.hasAttribute('aria-labelledby'))
+      review('alt', img, 'Describe the useful detail or set alt="" for decoration.');
+  }
+  const ids = new Set();
+  for (const el of list('[id]')) {
+    if (el.id && ids.has(el.id)) review('duplicate-id', el, 'This id is repeated. Check labels, fragment links and controls.');
+    ids.add(el.id);
+  }
+  for (const a of rendered('a[href]')) {
+    const href = a.getAttribute('href').trim();
+    if (/^#(?![!/?])[^:]+$/.test(href) && !/^#top$/i.test(href)) {
+      let target = href.slice(1);
+      try { target = decodeURIComponent(target); } catch { /* malformed fragment */ }
+      if (!ids.has(target) && !document.getElementsByName(target).length)
+        review('fragment', a, 'No matching target for this link. Verify the destination or client-side route.');
+    } else if (href === '#' || !href || /^javascript:/i.test(href))
+      review('placeholder', a, 'Check this control leads somewhere. Use a button for an in-page action.');
+  }
+  for (const el of actions.slice(0, 800)) {
+    if (el.closest('[inert],[aria-hidden="true"]')) continue;
+    const labelBy = el.getAttribute('aria-labelledby')?.split(/\s+/).some(id => {
+      const other = document.getElementById(id);
+      return other && text(other);
+    });
+    if (!(text(el) || el.title?.trim() || el.ariaLabel?.trim() || labelBy || el.alt ||
+      (el.labels && Array.from(el.labels).some(text)) || el.querySelector('img[alt]:not([alt=""]),svg title,[aria-label]') ||
+      el.matches('input[type="submit"],input[type="reset"],input[type="button"][value]')))
+      review('name', el, 'Check the accessible name. Label the control in its own context.');
+    if (!el.matches(':disabled,[aria-disabled="true"]') && el.matches(controls) &&
+        el.tabIndex < 0 && !el.closest('[role="toolbar"],[role="menu"],[role="tablist"],[role="grid"],[role="radiogroup"]'))
+      review('keyboard', el, 'Check this control is reachable by keyboard.');
+    if (width <= 390 && el.matches(controls) && Math.min(rect(el).width, rect(el).height) < 24 &&
+        !el.matches(':disabled,[type="radio"],[type="checkbox"]'))
+      review('touch', el, 'Small hit area. Check spacing and the actual touch target.');
+  }
+
+  // Inspect ordinary text against the nearest opaque ancestor. Sibling images and pseudo-elements
+  // can obscure that surface, so even a measured case needs a visual check.
+  const rgb = (raw) => /^rgb\(\d+, \d+, \d+\)$/.test(raw) ? raw.match(/\d+/g).map(Number) : null;
+  const luminance = (c) => c.reduce((sum, val, i) => {
+    const s = val / 255;
+    return sum + [0.2126, 0.7152, 0.0722][i] * (s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4);
+  }, 0);
+  const contrast = (el) => {
+    const style = css(el);
+    const foreground = rgb(style.color);
+    if (!foreground || style.textShadow !== 'none' || el.closest(':disabled,[aria-disabled="true"],svg,[aria-hidden="true"]')) return;
+    let background;
+    for (let p = el; p; p = p.parentElement) {
+      const s = css(p);
+      if (s.opacity !== '1' || s.filter !== 'none' || s.mixBlendMode !== 'normal' || s.backgroundImage !== 'none') return;
+      if (s.backgroundColor === 'rgba(0, 0, 0, 0)') continue;
+      background = rgb(s.backgroundColor);
+      if (!background) return;
+      break;
+    }
+    if (!background) return;
+    const a = luminance(foreground), b = luminance(background);
+    const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    const minimum = parseFloat(style.fontSize) >= (Number(style.fontWeight) >= 700 ? 56 / 3 : 24) ? 3 : 4.5;
+    if (ratio < minimum)
+      review('contrast', el, 'Computed colors give ' + ratio.toFixed(2) + ':1 against the nearest solid surface. Inspect actual pixels, aim for ' + minimum + ':1.');
+    return true;
+  };
+  let samples = 0;
+  for (const el of list('h1,h2,h3,a,p,li,button,label,td,th,span,div,small,strong,summary').slice(0, 900)) {
+    if (!Array.from(el.childNodes).some(n => n.nodeType === 3 && n.data.trim()) || !visible(el)) continue;
+    if (contrast(el)) samples++;
+    if (samples >= 240) break;
+  }
+
+  // Taste is advisory. Measure visible patterns, never infer visual quality from a pass count.
+  const lineCount = (el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const ys = [];
+    const size = parseFloat(css(el).fontSize);
+    for (const r of range.getClientRects()) {
+      if (r.height > size * 0.35 && r.width >= 1 && !ys.some(y => Math.abs(r.top - y) < size * 0.55)) ys.push(r.top);
+    }
+    return ys.length;
+  };
+  if (!ui) {
+    for (const h of headings.slice(0, 40)) {
+      if (h.closest('nav,[role="dialog"],dialog,[role="navigation"]')) continue;
+      const lines = lineCount(h);
+      if (lines > 2) review('headline', h, lines + ' lines. Shorten the thought or recompose at this width before shrinking the type.');
+      let before = h.previousElementSibling;
+      while (before && !visible(before)) before = before.previousElementSibling;
+      if (before && !before.matches('nav,header,time,address,button,a') && !before.querySelector('a,button,input,time,img,svg') &&
+          rect(before).bottom <= rect(h).top + 8 && rect(h).top - rect(before).bottom < 60 && rect(before).height < 46 &&
+          parseFloat(css(before).fontSize) <= 0.72 * parseFloat(css(h).fontSize) && text(before).length > 0 && text(before).length < 65)
+        review('eyebrow', before, 'Small label above a heading. Remove the pre-title and put any useful fact where it changes a decision.');
+      const family = css(h).fontFamily.split(',')[0].replace(/['"]/g, '');
+      const serif = /^(serif|ui-serif|Georgia|Times( New Roman)?|Garamond|EB Garamond|TimesNewRoman|Baskerville|Newsreader|Playfair Display|Bodoni Moda|DM Serif Display|Source Serif.*|Fraunces|Cormorant.*|Instrument Serif)$/i;
+      if (serif.test(family) || list('em,i,span', h).some(s => serif.test(css(s).fontFamily.split(',')[0].replace(/['"]/g, ''))))
+        review('serif', h, 'Verify the brand or brief calls for this serif. Remove an ornamental font swap.');
+    }
+    for (const el of rendered('h1,h2,h3,p,strong,span,small,em,div').slice(0, 800)) {
+      if ((el.children.length > 1 && !el.matches('h1,h2,p')) ||
+          el.closest('table,time,nav,form,pre,code,[role="grid"],[role="listbox"]')) continue;
+      const s = text(el);
+      if (/^(?:0[1-9]|[1-9]\d)\s*[./—-]?$/.test(s) && !el.matches('div:has(> *)') && !el.closest('button,a'))
+        review('ordinal', el, 'Is this a usable value? Remove decorative section numbering.');
+      if (el.matches('h1,h2,p') && /(?:unlock (?:the|your) (?:future|full|power|potential)|designed (?:for|with) (?:the future|you in mind)|shaping the future|elevate your|where \w+ meets \w+|reimagine (?:what|your)|game.changing|seamlessly (?:connect|integrate)|supercharge your)/i.test(s))
+        review('generic-copy', el, 'Replace the broad pitch with a detail a customer can verify.');
+      if (s.length > 1 && s.length < 48 && /[A-Z]{3}/.test(s) && s === s.toUpperCase() &&
+          /mono|consolas|courier/i.test(css(el).fontFamily))
+        review('mono-label', el, 'An uppercase monospace label competes with the content. Use ordinary case and the main type family.');
+    }
+    for (const wrap of list('section,div,ul').slice(0, 600)) {
+      if (wrap.children.length !== 3 || !visible(wrap) || wrap.closest('nav,header,form,footer,article,[role="listbox"]')) continue;
+      const group = Array.from(wrap.children);
+      if (!group.every(el => visible(el) && el.querySelector('h2,h3,h4') && el.querySelector('p') && !el.querySelector('img,video,canvas'))) continue;
+      const first = rect(group[0]);
+      if (group.every(el => Math.abs(rect(el).width - first.width) < 4 && Math.abs(rect(el).height - first.height) < 12))
+        review('triplet', wrap, 'Three equal text blocks. Is the information truly parallel? Consider showing the actual comparison, work or process.');
+    }
+  } else {
+    const scopes = rendered('table,[role="table"],[role="grid"],[role="listbox"]');
+    for (const grid of scopes) {
+      if (grid.matches('table') && grid.rows.length > 1 && !grid.querySelector('th,[role="columnheader"]'))
+        review('table', grid, 'Make the column meanings available to a reader or screen reader.');
+      if (grid.scrollWidth > width + 10 && width <= 390)
+        review('narrow-data', grid, 'Check the row identifier stays with its action and that a person can reach the rest of the data.');
+    }
+    if (!actions.length) review('static', null, 'No visible controls detected. Verify the main task can actually be completed.');
+  }
+
+  const nav = performance.getEntriesByType('navigation')[0];
+  const resources = performance.getEntriesByType('resource');
+  const bytes = resources.reduce((s, r) => s + r.encodedBodySize, nav?.encodedBodySize || 0);
+  if (bytes > 4000000) review('weight', null, (bytes / 1e6).toFixed(1) + ' MB of measurable resources. Check the first screen and defer secondary media.');
+  const firstView = el => rect(el).top < height && rect(el).bottom > 0 && rect(el).right > 0 && rect(el).left < innerWidth;
+  const title = headings.find(firstView);
+  const area = (el) => {
+    const r = rect(el);
+    return Math.max(0, Math.min(height, r.bottom) - Math.max(0, r.top)) * Math.max(0, Math.min(innerWidth, r.right) - Math.max(0, r.left));
+  };
+  const largest = (els) => els.filter(firstView).sort((a, b) => area(b) - area(a))[0];
+  const visual = largest([...media, ...list('main,header,section,figure,div').slice(0, 400)
+    .filter(el => visible(el) && css(el).backgroundImage.includes('url('))]);
+  const action = largest(actions.filter(el => !el.closest('nav,[role="navigation"]')));
+  const box = (el) => {
+    if (!el) return null;
+    const r = rect(el);
+    return [r.left / innerWidth, r.top / height, r.width / innerWidth, r.height / height].map(v => Math.round(100 * v));
+  };
+  const sections = rendered('main > section, body > section, main > article');
+  const shape = {
+    heading: box(title),
+    media: visual && area(visual) > 0.04 * height * innerWidth ? box(visual) : null,
+    action: box(action),
+    rhythm: sections.slice(0, 6).map(el => Math.round(100 * rect(el).height / height))
+  };
+  return {
+    height, width, reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+    scroll: Math.max(0, page.scrollHeight - page.clientHeight), firstBytes: bytes,
+    samples, shape, controls: actions.length, findings, counts
+  };
+}

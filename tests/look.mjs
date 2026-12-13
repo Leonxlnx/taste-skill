@@ -1,0 +1,104 @@
+// node tests/look.mjs [--no-browser] — use only a private folder and the skill's browser.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { runCheck } from './run-check.mjs';
+import { positions, compareLayouts, summarize } from '../skills/taste-skill/scripts/lib/look-report.mjs';
+
+for (const length of [0, 1, 200, 1200, 4300, 50000, 1e7]) {
+  for (const phone of [true, false]) for (const strip of [true, false]) {
+    const points = positions(880, length, phone, strip);
+    assert.equal(points[0], 0);
+    assert.equal(points.at(-1), length);
+    assert(points.slice(1).every((v, i) => v > points[i]));
+    assert(points.length <= (strip ? 21 : 9));
+  }
+}
+
+const twin = [{ width: 1440, shape: { media: [0, 0, 100, 91], heading: [3, 60, 75, 12], action: [3, 85, 15, 5] } }];
+assert(compareLayouts(twin, twin).inspect, 'same composition');
+assert(!compareLayouts(twin, [{ width: 1440, shape: { ...twin[0].shape, media: [55, 20, 45, 80] } }]).inspect);
+const sparse = [{ width: 1440, shape: { heading: [0, 0, 25, 30], media: null, action: null, rhythm: [] } }];
+assert(!compareLayouts(sparse, sparse).inspect, 'missing evidence cannot prove repetition');
+assert(!compareLayouts(twin, [{ width: 1440, shape: { heading: 'xyz', media: true } }]).inspect);
+const summary = summarize({ views: [320, 390].map(width => ({ width, findings:
+  [{ level: 'review', code: 'eyebrow', where: 'h1', what: 'sample' }] })), elapsedMs: 200 }, 'out');
+assert(!summary.broken);
+assert.equal(summary.message.match(/eyebrow/g).length, 1);
+assert.match(summary.message, /320\/390/);
+
+const script = fileURLToPath(new URL('../skills/taste-skill/scripts/look.mjs', import.meta.url));
+const root = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'taste-look-'));
+const run = async (args, wanted) => {
+  const r = await runCheck([script, ...args], root, 165000);
+  assert.equal(r.status, wanted, [args.join(' '), r.stderr, r.error, r.stdout].join('\n'));
+  return r.stdout;
+};
+const base = path.join(root, '.taste-skill', 'look');
+const title = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Comparison</title>';
+const css = '<style>body{margin:0;font:18px Arial;background:#fff;color:#161616}h1{font-size:clamp(23px,5vw,62px);margin:0}section{padding:42px 4vw;min-height:80svh}button,input{padding:14px}section:nth-child(2){background:#173975;color:#fff}</style>';
+const write = (name, body) => fs.writeFileSync(path.join(root, name), title + css + body);
+const read = (name) => JSON.parse(fs.readFileSync(path.join(base, name, 'report.json')));
+const images = (name) => {
+  for (const f of ['story', 'desktop', 'phone']) {
+    const jpeg = fs.readFileSync(path.join(base, name, f + '.jpg'));
+    assert.equal(jpeg.readUInt16BE(), 0xffd8);
+    assert(jpeg.length > 2000, f + ' should have content');
+  }
+};
+try {
+  assert.match(await run(['--help'], 0), /look.mjs/);
+  assert(!fs.existsSync(base));
+  write('demo.html', '<h1>Test</h1>');
+  for (const args of [
+    ['https://outside.example/'], ['http://localhost@outside.example/'], ['data:text/html,test'],
+    ['demo.html', '--name', '../elsewhere'], ['demo.html', '--wait', 'NaN'],
+    ['demo.html', '--root', 'other'], ['demo.html', '--against', 'demo.html'],
+    ['demo.html', '--kind', 'missing'], ['demo.html', 'extra']
+  ]) await run(args, 2);
+  assert(!fs.existsSync(path.join(root, 'elsewhere')));
+  console.log('ok - bounded frames, measured similarity, CLI validation, no remote entry or unsafe report paths');
+  if (!process.argv.includes('--no-browser')) {
+    write('bad.html', '<main><section><div style="font:12px monospace">AN EXHIBITION</div>' +
+      '<h1 style="font-family:Georgia">Shaping the future<br>of digital<br>design</h1><a href="#missing">Look</a>' +
+      '<img src="absent.png"><button></button></section><section><span>01</span>' +
+      '<p style="color:#174073">Low contrast</p></section><section>Details</section></main>' +
+      '<script>if(innerWidth===390)throw Error("project-private-error")</script>' +
+      '<style>@media(max-width:350px){main{width:351px}}</style>');
+    await run(['bad.html', '--name', 'bad'], 1);
+    const bad = read('bad');
+    assert.deepEqual(bad.views.map(v => v.width), [1440, 390, 1024, 768, 320]);
+    assert(bad.views.at(-1).reduced);
+    assert(!bad.views[0].reduced);
+    const widths = code => bad.views.filter(v => v.findings.some(f => f.code === code)).map(v => v.width);
+    for (const code of ['image', 'resource', 'fragment', 'name', 'alt', 'eyebrow', 'ordinal', 'serif', 'mono-label', 'generic-copy', 'headline', 'contrast'])
+      assert(widths(code).length, code + ' missing');
+    assert.deepEqual(widths('overflow'), [320]);
+    assert.deepEqual(widths('exception'), [390]);
+    assert(!JSON.stringify(bad).includes('project-private-error'), 'no exception messages in report');
+    images('bad');
+    console.log('ok - adverse page, all widths including phone-only exception and narrow overflow (' + bad.elapsedMs + ' ms)');
+
+    write('good.html', '<main><section><h1>Binding requests</h1><button aria-label="Filter by owner">Filter</button>' +
+      '<a href="#work">Current work</a></section><section id="work"><h2>Case binding</h2>' +
+      '<table><tr><th>Title</th><th>Copies</th></tr><tr><td>Ash</td><td>01</td></tr></table></section>' +
+      '<section><h2>Details</h2><label>Cut width <input></label></section></main>');
+    const args = ['good.html', '--kind', 'dashboard', '--quick', '--name', 'good'];
+    const json = await run([...args, '--json'], 0);
+    const good = read('good');
+    assert.deepEqual(JSON.parse(json), good);
+    assert.deepEqual(good.views.map(v => v.width), [1440, 390]);
+    assert(good.views.every(v => v.controls >= 3 && v.samples > 0 && v.frames.length > 1));
+    assert.deepEqual(good.views.flatMap(v => v.findings), []);
+    images('good');
+    await run([...args, '--strip', '--against', path.join(base, 'good/report.json')], 0);
+    const revised = read('good');
+    assert(revised.similarity.inspect);
+    assert(revised.views[0].frames.length > good.views[0].frames.length);
+    console.log('ok - dashboard, strip sampling, fresh geometry comparison (' + good.elapsedMs + ' ms quick)');
+  }
+} finally {
+  fs.rmSync(root, { recursive: true, force: true, maxRetries: 4, retryDelay: 100 });
+}
