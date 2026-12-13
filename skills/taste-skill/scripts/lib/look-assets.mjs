@@ -52,11 +52,12 @@ function init({ count, films }) {
   window.proof = { canvas, columns, w, h, g, stills, rowHeight };
 }
 
-async function draw({ i, src, label }) {
+async function draw({ i, type, label }) {
   const { columns, w, h, g } = window.proof;
   const left = (i % columns) * w, top = Math.floor(i / columns) * (h + 48);
   const img = new Image();
-  img.src = src;
+  const url = window.assetURL('image/' + type);
+  img.src = url;
   let dims = 'Unreadable', ok = false;
   try {
     await img.decode();
@@ -68,6 +69,7 @@ async function draw({ i, src, label }) {
       ok = true;
     }
   } catch { /* Leave a labeled gap. */ }
+  finally { URL.revokeObjectURL(url); }
   g.font = '600 16px system-ui, sans-serif';
   g.fillStyle = '#181a1d';
   g.textAlign = 'left';
@@ -86,7 +88,7 @@ async function draw({ i, src, label }) {
 
 // Seek while paused. A time on the proof is a requested position in seconds,
 // not an assertion about a particular frame number or exact cut.
-async function drawFilm({ i, name, type, data }) {
+async function drawFilm({ i, name, type }) {
   const { g, stills, rowHeight } = window.proof;
   const top = stills + i * rowHeight;
   const video = document.createElement('video');
@@ -106,9 +108,7 @@ async function drawFilm({ i, name, type, data }) {
   const result = { name, ok: false };
   let url;
   try {
-    const raw = atob(data), bytes = new Uint8Array(raw.length);
-    for (let k = 0; k < raw.length; k++) bytes[k] = raw.charCodeAt(k);
-    url = URL.createObjectURL(new Blob([bytes], { type: 'video/' + type }));
+    url = window.assetURL('video/' + type);
     const loaded = wait('loadeddata');
     video.src = url;
     await loaded;
@@ -191,11 +191,8 @@ async function drawFilm({ i, name, type, data }) {
 // Load the actual web font, including compressed WOFF2. Chromium already
 // decodes this format, checks the file and reports supported variation axes.
 // Blob URLs keep font bytes out of the protocol's font metadata.
-async function loadFace({ family, data, type }) {
-  const raw = atob(data);
-  const bytes = new Uint8Array(raw.length);
-  for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
-  const url = URL.createObjectURL(new Blob([bytes], { type: 'font/' + type }));
+async function loadFace({ family, type }) {
+  const url = window.assetURL('font/' + type);
   try {
     const face = new FontFace(family, 'url("' + url + '")');
     document.fonts.add(face);
@@ -267,8 +264,7 @@ function typeset(rows) {
   }
 }
 
-async function proofFonts(tab, browser, fonts, out) {
-  await tab.call('DOM.enable');
+async function proofFonts(tab, browser, fonts, out, select) {
   await tab.call('CSS.enable');
   const loaded = new Map(), rows = [];
   const stop = browser.on(({ sessionId, method, params }) => {
@@ -278,8 +274,8 @@ async function proofFonts(tab, browser, fonts, out) {
   try {
     for (const [i, file] of fonts.entries()) {
       const family = 'ProofFace' + i;
-      const data = fs.readFileSync(file.file).toString('base64');
-      const ok = await tab.evaluate(loadFace, { family, data, type: file.type });
+      await select(file);
+      const ok = await tab.evaluate(loadFace, { family, type: file.type });
       const font = loaded.get(family);
       const axes = (font?.fontVariationAxes || []).filter(a => /^[A-Za-z0-9 ]{4}$/.test(a.tag))
         .map(a => ({ ...a, name: labelFor(a.name) }));
@@ -314,20 +310,37 @@ export async function proofAssets(tab, { images, films, fonts, omitted }, out, b
   await tab.call('Network.emulateNetworkConditions', {
     offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0
   });
+  // Use native file handles in this isolated, offline blank document. This
+  // avoids serializing up to 48 MiB as JavaScript strings through the pipe.
+  await tab.call('DOM.enable');
+  await tab.evaluate(() => {
+    if (location.href !== 'about:blank' || document.body.childElementCount) throw Error('Expected a blank preview');
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.hidden = true;
+    document.body.append(input);
+    window.assetURL = type => {
+      const file = input.files[0];
+      return URL.createObjectURL(file.slice(0, file.size, type));
+    };
+  });
+  const { root } = await tab.call('DOM.getDocument', { depth: 0 });
+  const { nodeId } = await tab.call('DOM.querySelector', { nodeId: root.nodeId, selector: 'input' });
+  const select = ({ file }) => tab.call('DOM.setFileInputFiles', { nodeId, files: [file] });
   if (images.length || films.length) await tab.evaluate(init, { count: images.length, films: films.length });
   let failed = 0;
   for (const [i, image] of images.entries()) {
     const label = labelFor(image.name);
-    const src = 'data:image/' + image.type + ';base64,' + fs.readFileSync(image.file).toString('base64');
-    if (!await tab.evaluate(draw, { i, label, src })) failed++;
+    await select(image);
+    if (!await tab.evaluate(draw, { i, label, type: image.type })) failed++;
   }
   const clips = [];
   for (const [i, film] of films.entries()) {
-    const data = fs.readFileSync(film.file).toString('base64');
-    clips.push(await tab.evaluate(drawFilm, { i, name: labelFor(film.name), type: film.type, data }));
+    await select(film);
+    clips.push(await tab.evaluate(drawFilm, { i, name: labelFor(film.name), type: film.type }));
   }
   if (clips.length) writeJson(path.join(out, 'films.json'), clips);
-  const type = fonts.length ? await proofFonts(tab, browser, fonts, out) : null;
+  const type = fonts.length ? await proofFonts(tab, browser, fonts, out, select) : null;
   const bytes = type?.data ?? await tab.evaluate(() => window.proof.canvas.toDataURL('image/jpeg', 0.92).split(',')[1]);
   const file = path.join(out, 'sources.jpg');
   writeFile(file, Buffer.from(bytes, 'base64'));

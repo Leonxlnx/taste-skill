@@ -130,6 +130,22 @@ On the seat search, we ran a scroll capture and three offline tasks on desktop a
 
 In two desktop and phone strip runs, the first pictures of the control shop showed only the loading message and lettering. A large area still had `aria-busy="true"`. We now give it up to 1.4 seconds to finish and flag it for review if still busy. Both new runs captured the shoe in the opening. The earlier pair took 12.6 and 12.7 seconds. The new pair took 15.1 and 15.7. Small, hidden and offscreen busy regions are excluded. Pages without a comparable loading signal can still need `--wait`.
 
+### Reading local media
+
+Five equally spaced film stills missed Earth crossing the Sun in a twenty-second shot from [NASA’s Goddard Space Flight Center](https://svs.gsfc.nasa.gov/14126). A second shot opened on almost a minute of black. The preview now samples nine times and keeps both ends. It fills three places between them by comparing pictures and time. When the image goes dark and returns, it takes one extra look at the approach to darkness. In the first clip this showed part of the Sun at 5.83 seconds and the full obstruction at 7.49. A short cut can still go unseen.
+
+Passing the local files to an offline blank tab removed a full copy as encoded text. We exercised five folders twice each way on the shared Windows machine. The samples alternated ABBA and BAAB. The table shows peak resident memory in the **Node process only**, in MiB, from `process.resourceUsage()`. Browser memory and model context are separate.
+
+| Source folder | Encoded bytes at `71dd3678` | Native files |
+| --- | ---: | ---: |
+| Four large prints | 233.8–275.9 | 69.3 |
+| Three variable fonts | 80.1–80.3 | 67.0 |
+| Three WebM clips | 201.8–202.8 | 65.8–65.9 |
+| Seven smaller WebP photos | 78.6–78.9 | 68.5 |
+| Two MP4 clips, one WebM clip and a font | 108.0–108.2 | 66.0–66.3 |
+
+The sheets and metadata matched across all four runs per folder. The four-print preview took 4.7 and 6.4 seconds with encoded bytes and 1.9 seconds both times with local files. Results were mixed on video. The three WebM previews ranged from 16.6 to 36.2 seconds with encoded bytes and 28.3 to 35.0 seconds with local files. Allow for decoding and machine load when planning work with footage.
+
 ## Keep testing the weaknesses
 
 * Compare the opening with peers even when the subject makes the usual setting feel inevitable. Include the headline formula, example data, light and silhouette. A mirror can survive a layout check.
