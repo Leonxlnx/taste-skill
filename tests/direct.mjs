@@ -68,6 +68,41 @@ for (const [kind, brief, id] of briefs) {
   assert(!printDirection(d).includes('undefined'));
 }
 
+// A building for musicians is still an architect's work. A film, portrait
+// or piece of music about buildings can be someone else's.
+const feld = direct('portfolio', 'Architecture studio, public buildings, music school conversion, first sketch', { seed: 13 });
+assert.equal(feld.id, 'built');
+assert.equal(feld.link.id, 'process');
+assert.match(feld.test, /Label it a study/);
+assert.match(feld.study, /fill a screen/);
+const portfolios = [
+  ['Photographer with portraits of architects in their buildings', 'photo', 'contact-sheet'],
+  ['Architekturbüro für Musik und Tanz, Film und Theater', undefined, 'built'],
+  ['Film editor showing a recent project for an architectural photographer', 'film', 'reel'],
+  ['Documentary filmmaker with a film on branding and visual identity', 'film', 'reel'],
+  ['Brand designer for a film festival and a music school', 'work', 'commission'],
+  ['UX designer for music software and film apps', 'ui', 'evidence'],
+  ['Type designer making bespoke families for architects and photographers', 'type', 'specimen'],
+  ['Illustrator of theatre posters and musicians', 'work', 'sequence'],
+  ['Composer of music for film and performance', 'film', 'listening'],
+  ['Architecture studio with a film museum and music school', undefined, 'built']
+];
+for (const [brief, media, job] of portfolios) {
+  const d = direct('portfolio', brief, { media });
+  assert.equal(d.id, job, brief + ' selected ' + d.id);
+}
+for (const brief of ['Architecture studio with a film museum and music school',
+  'Art direction and lettering for film and music festivals', 'Developer, software for film and music']) {
+  for (let variant = 0; variant < 9; variant++) {
+    const d = direct('portfolio', brief, { variant });
+    assert(![d.id, d.link?.id].some(id => ['reel', 'listening'].includes(id)), 'invented playback for ' + brief);
+  }
+}
+const songs = direct('portfolio', 'Archive of music');
+assert([songs.id, songs.link?.id].includes('listening'));
+assert.equal(direct('portfolio', 'Architects with field recordings and photographs of a public space').link.id, 'listening');
+assert.equal(direct('portfolio', 'Architects with film and music', { media: 'film' }).link.id, 'reel');
+
 // The material cue must not change the subject or expose a list of options.
 const reading = direct('product', 'dimmable reading lamp machined from a single block of aluminium in three finishes',
   { invent: true, seed: 3 });
@@ -119,7 +154,9 @@ for (const [kind, rows] of Object.entries(directions)) {
   for (const row of rows) {
     assert(!ids.has(row.id), 'duplicate direction id ' + row.id);
     ids.add(row.id);
-    assert.equal(new Set(row.cues).size, row.cues.length, row.id);
+    const terms = [...row.cues, ...(row.makers || [])];
+    assert.equal(new Set(terms).size, terms.length, row.id);
+    for (const term of row.makers || []) assert.equal(direct(kind, term).id, row.id, term);
     assert.equal(Boolean(row.join), row.cues.length > 0, 'secondary use of ' + row.id);
     // Each entry must actually be reachable by its own supplied facts.
     const facts = row.cues.join(', ') || 'Untitled';
@@ -310,7 +347,7 @@ for (const [kind, rows] of Object.entries(directions)) {
   const material = details.sort(bySize)[0];
   const link = { text: rows.map(r => r.join || '').sort(bySize)[0] };
   for (const row of rows) {
-    const cues = row.cues.slice().sort(bySize).slice(0, 3);
+    const cues = [...row.cues, ...(row.makers || [])].sort(bySize).slice(0, 3);
     const note = printDirection({ ...row, cues, study, link, material });
     bound = Math.max(bound, Buffer.byteLength(note));
   }
@@ -347,4 +384,4 @@ for (const args of [['site', 'a', '--seed', '0x1'], ['site', 'a', '--seed', '429
   assert.equal(result.stdout, '');
 }
 assert.equal(run('--help').status, 0);
-console.log('ok - ' + briefs.length + ' jobs, ' + ids.size + ' reachable experiments, nine distributions, 36 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');
+console.log('ok - ' + (briefs.length + portfolios.length) + ' jobs, ' + ids.size + ' reachable experiments, nine distributions, 36 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');

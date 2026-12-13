@@ -175,35 +175,40 @@
   "portfolio": [
     {
       "id": "commission",
-      "cues": ["commissions", "commissioned", "commercial", "campaigns", "identity", "branding", "auftrag", "kunden", "art direction", "brand identity", "client work", "client projects", "studio work"],
+      "cues": ["commissions", "commissioned", "commercial", "campaigns", "identity", "branding", "auftrag", "kunden", "brand identity", "client work", "client projects", "studio work", "visual identity"],
+      "makers": ["art director", "graphic designer", "graphic designers", "exhibition design", "art direction", "brand designer", "visual identity designer"],
       "join": "Match one detail of the work to its position in the finished commission. Show what belonged to this maker there.",
       "idea": "Lead with a piece of work in the place it was made for. Trace one decision back to the commission, then show that decision surviving a much smaller application.",
       "test": "Can a prospect tell what the maker actually did, who else was involved and how to ask for a similar engagement?"
     },
     {
       "id": "contact-sheet",
-      "cues": ["photograph", "photographs", "photography", "photographer", "portrait", "documentary", "prints", "fotograf", "fotografie", "photographers", "portraits", "photos", "fotografin"],
+      "cues": ["photograph", "photographs", "portrait", "documentary", "prints", "portraits", "photos"],
+      "makers": ["photographer", "photographers", "photography", "fotograf", "fotografin", "fotografie", "architekturfotograf", "architekturfotografin"],
       "join": "Let the native crop of a particular photograph determine the cut to the next view. Keep the whole image within reach.",
       "idea": "Use the edit itself as the identity. Make a deliberate jump between one sustained photograph and a group the visitor can compare. Give portrait and landscape work their own edges.",
       "test": "At the smallest width, inspect the subject of every crop. Returning from a photograph should restore its place in the sequence."
     },
     {
       "id": "built",
-      "cues": ["architects", "architect", "architecture", "landscape design", "buildings", "interiors", "public space", "architects office", "architektur", "gebäude"],
+      "cues": ["architecture", "buildings", "interiors", "public space", "architects office", "architektur", "gebäude"],
+      "makers": ["architect", "architects", "architekt", "architekten", "architekturbüro", "architektin", "architektinnen", "architectural practice", "architectural studio", "architectural models", "architectural drawings", "landscape design"],
       "join": "Use a real threshold in the built work to change viewing distance. Keep the path into the space legible.",
       "idea": "Connect a building to its use. From the scale of the site to a threshold to a small detail someone touches, hold onto the same project and the problem it solved.",
-      "test": "A real job deserves its own evidence. Missing project photography calls for supplied plans or an honest typographic register, never a lookalike building."
+      "test": "Without plans or images, draw a section through one activity at human scale. Label it a study. Never pass it off as the client's actual building."
     },
     {
       "id": "listening",
-      "cues": ["audio", "music", "sound", "sound design", "sound designer", "composer", "field recordings", "recordings", "podcasts", "klang", "musik", "sounddesign", "komponist", "komponistin", "hörspiel"],
+      "cues": ["audio", "music", "sound", "field recordings", "recordings", "podcasts", "klang", "musik", "hörspiel", "songs"],
+      "makers": ["composer", "sound designer", "sound design", "sounddesign", "komponist", "komponistin", "music producer", "musician"],
       "join": "Let a moment you can actually hear change what the visitor sees. Carry its position into the work.",
       "idea": "Make the place or object the sound was made for recognizable before Play. Let a particular event in the recording change it. Keep the waveform on the seek control.",
       "test": "Start silent. Verify the audible event and its visible cue agree after seeking. Preserve position across layer changes."
     },
     {
       "id": "reel",
-      "cues": ["reel", "film", "animation", "motion", "moving image", "shorts", "cinematography", "video", "regie", "filmmaker", "filmmakers", "film director", "animator", "showreel", "films", "directing"],
+      "cues": ["reel", "film", "animation", "motion", "moving image", "shorts", "video", "films", "directing", "short film", "short films", "documentary film", "documentary films"],
+      "makers": ["film director", "filmmaker", "filmmakers", "animator", "showreel", "cinematography", "regie", "music videos", "film production", "film editor", "motion designer"],
       "join": "Use the composition at a real cut to decide where the viewer lands after playback. Give a paused frame equal care.",
       "idea": "Use the strongest frame as the way into a sequence. Let one cut establish the rhythm of navigation, while a viewer can pause, scrub and step directly to an individual credit.",
       "test": "A paused poster needs to carry the composition too. Playback is optional, sound starts on request, and the next work remains reachable."
@@ -224,21 +229,24 @@
     },
     {
       "id": "specimen",
-      "cues": ["typeface", "typography", "letterforms", "font", "lettering", "type design", "foundry", "fonts", "schrift", "typografie"],
+      "cues": ["typeface", "typography", "letterforms", "font", "foundry", "fonts", "schrift", "typografie"],
+      "makers": ["lettering", "type design", "type designer", "type foundry", "schriftgestalter"],
       "join": "Let one character at reading size and at drawing size share a baseline. Find the detail legible only at the larger scale.",
       "idea": "Let one distinctive letter shape establish the viewing distance. Move between that construction and a believable use at reading size, keeping the text itself useful.",
       "test": "Try a long name, punctuation and a missing glyph. Any live specimen should also work with touch and the keyboard."
     },
     {
       "id": "sequence",
-      "cues": ["publishing", "book", "editorial", "magazines", "magazine", "print", "illustration", "zine", "editions", "publishing house", "verlag", "buch"],
+      "cues": ["publishing", "book", "editorial", "magazines", "magazine", "print", "illustration", "zine", "editions", "publishing house", "verlag", "buch", "posters", "album covers"],
+      "makers": ["illustrator", "illustrators", "illustratorin"],
       "join": "Take a cue from where the eye leaves the edge of the work. Put the next piece exactly where that eye will look.",
       "idea": "Find a meaningful pair of works. Use a shared edge, gesture or subject to make the jump between them feel authored, then let a single work occupy the whole field.",
       "test": "Keep credits attached to the right piece even when the pair becomes a sequence on a phone."
     },
     {
       "id": "evidence",
-      "cues": ["product designer", "ux", "user experience", "interface", "interaction", "software", "product design", "produktdesign", "app design", "ui ux", "user research", "ui design", "case studies"],
+      "cues": ["ux", "user experience", "interface", "interaction", "software", "produktdesign", "app design", "ui ux", "user research", "ui design", "case studies"],
+      "makers": ["product designer", "ux designer", "developer", "product design", "produktdesigner", "produktdesignerin"],
       "join": "Retain a recognizable item from the original problem through to the changed result. Show which decision belongs to this designer.",
       "idea": "Put a real decision and its consequence close enough to compare. Center the interaction that changed, with just enough surrounding product to make the choice intelligible.",
       "test": "What part belonged to the designer? Prefer an annotated choice or observed outcome over an unsupported success metric."

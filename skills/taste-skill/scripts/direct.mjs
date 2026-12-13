@@ -257,6 +257,21 @@ function ranked(items, seed, key) {
     .sort((a, b) => a.rank - b.rank).map(({ item }) => item);
 }
 
+// A music school may be an architect's client. Distinguish the trade from
+// the subject. Keep explicit recordings and supplied film in contention.
+function portfolioOrder(rows, media) {
+  const subject = new Set(['music', 'musik', 'film', 'films']);
+  const hasWork = rows.some(row => row.makers && row.hits.some(h => !subject.has(h)));
+  const medium = { film: 'reel', photo: 'contact-sheet', type: 'specimen', ui: 'evidence' }[media];
+  // A named practitioner outranks even three subject matches with supplied media.
+  const weight = row => Math.min(row.hits.length, 3) +
+    (row.hits.some(h => row.makers?.includes(h)) ? 5 : 0) +
+    (row.id === medium ? 2 : 0);
+  return rows.filter(row => !hasWork || !row.hits.length || row.id === medium ||
+    row.hits.some(h => !subject.has(h)))
+    .sort((a, b) => weight(b) - weight(a));
+}
+
 // Only content that fits enters the draw. A match earns priority over a general question.
 // Seeded ties avoid a first-item advantage. A new variant exhausts the relevant set before reuse.
 export function direct(kind, brief, { media, invent = false, variant = 0, seed: frameSeed = 0 } = {}) {
@@ -273,7 +288,8 @@ export function direct(kind, brief, { media, invent = false, variant = 0, seed: 
   const inherits = kind === 'dashboard' && / (defaults?|overrides?|overridden|inherited|inheritance|standardwerte?) /.test(facts);
   const scoped = inherits || (kind === 'dashboard' && / (exceptions?|per project|per channel|ausnahmen?) /.test(facts));
   const options = directions[kind].map((row) => {
-    const terms = row.id === 'preferences' && scoped ? [...row.cues, 'notifications', 'notification'] : row.cues;
+    const terms = row.id === 'preferences' && scoped ? [...row.cues, 'notifications', 'notification'] :
+      row.makers ? [...row.makers, ...row.cues] : row.cues;
     const hits = terms.filter(cue => facts.includes(' ' + cue + ' '));
     if (row.id === 'preferences' && inherits && facts.includes(' alerts ')) hits.push('alerts');
     return { ...row, hits };
@@ -286,8 +302,9 @@ export function direct(kind, brief, { media, invent = false, variant = 0, seed: 
   // request names a settings screen, keep that task across alternate layouts.
   const settings = options.find(row => row.id === 'preferences' &&
     row.hits.some(h => h !== 'settings' && h !== 'einstellungen'));
-  const order = ranked(options, seed, row => row.id)
-    .sort((a, b) => Math.min(3, b.hits.length) - Math.min(3, a.hits.length));
+  const sorted = ranked(options, seed, row => row.id);
+  const order = kind === 'portfolio' ? portfolioOrder(sorted, media) :
+    sorted.sort((a, b) => Math.min(3, b.hits.length) - Math.min(3, a.hits.length));
   const choice = settings || order[variant % order.length];
   // One decision must explain two independent facts. "Hotel" also matches an interior,
   // but cannot carry a second idea by itself. A bare fallback doesn't imply capabilities.

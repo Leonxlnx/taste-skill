@@ -22,7 +22,7 @@ Inspect the material first. `<skill>` is this folder. For supplied images or fon
 
 Which detail changes the visitor’s decision? For ambitious work with browsing, follow three excellent peers from promise to proof. Keep the study private.
 
-For a new composition run once with Node 22+. Use positive facts in English. Omit names, private details and shell syntax.
+For a new composition run once with Node 22+. Use positive facts in English. For portfolios describe the maker’s craft. Omit names, private details and shell syntax.
 
 ```sh
 node "<skill>/scripts/direct.mjs" <kind> "<subject, distinctive facts, desired action>"
