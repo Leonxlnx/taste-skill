@@ -1,30 +1,31 @@
 # 2.6 field notes
 
-Five briefs surfaced different problems. A strong prompt without the skill produced the preferred first lamp page. A 2.6 build made a software demo more informative and another made a printed book easier to inspect on a phone. An interactive dashboard took longer with the skill. None of these observations predicts a success rate.
+Twenty independent builds across six briefs surfaced different problems. A strong prompt without the skill produced the preferred first lamp page. A 2.6 build made a software demo more informative and another made a printed book easier to inspect on a phone. An interactive dashboard took longer with the skill. None of these observations predicts a success rate.
 
 ## What was compared
 
-Fresh builders worked from the same material for each brief, using local HTML, CSS and JavaScript. No templates in the control, no network, image generation, third-party motion packages or live transactions. The control explicitly asked for art direction, an original interaction, responsive working controls, a browser inspection and a revision. The other builders followed the named version. The first two briefs had no product or brand assets. The next three supplied one day of bookings, five original print works and a workshop with seven winter photographs, respectively.
+Fresh builders worked from the same material for each brief, using local HTML, CSS and JavaScript. No templates in the control, no network, image generation, third-party motion packages or live transactions. The control explicitly asked for art direction, an original interaction, responsive working controls, a browser inspection and a revision. The other builders followed the named version. The first two briefs had no product or brand assets. The next four supplied a day of bookings, five original print works, a course with seven winter photographs, and two weeks of readership data.
 
-The [review procedure](compare.md) used 1440 × 900 and 390 × 844 captures, detail crops, scroll sheets and the results of operating a common workflow. Independent model reviewers saw anonymized stills and three reference sheets per comparison for the lamp, tracing, print and workshop briefs. We checked their visual identifiers against the keys. The scheduling comparison here reports task observations. No human panel, hardware touch testing or production services were involved.
+The [review procedure](compare.md) used 1440 × 900 and 390 × 844 captures, detail crops, scroll sheets and the results of operating a common workflow. Independent model reviewers saw anonymized stills and three reference sheets per comparison for the lamp, tracing, print and workshop briefs. We checked their visual identifiers against the keys. The readership review used anonymous stills and an editorial analytics reference. The scheduling comparison reports task observations. No human panel, hardware touch testing or production services were involved.
 
 ### Approximate elapsed minutes, including implementation and checks
 
 | Brief | 2.5.5 | Strong prompt | 2.6 runs, in order |
 | --- | ---: | ---: | --- |
-| Reading lamp | 98 | 27½ | 27½, 23, 52 |
-| Request tracer | 100 | 33 | 30, 35, 28 |
+| Reading lamp | 98 | 27½ | 27½, 23, 52, 39 |
+| Request tracer | 100 | 33 | 30, 35, 28, 59 |
 | Rehearsal room board | — | 27 | 43 |
 | Print portfolio | — | 48 | 50 |
 | Winter workshop | — | 56 | 40 |
+| Editorial analytics | — | 36 | 37 |
 
-The earlier version used the full kit at `6043aa2b`. The two marketing briefs ran on portable snapshots at `612a4f21`, `0767795a` and `3375167c`. The board used `1a27a862` and the portfolio used `3375167c`. The workshop used `9db3ec78`. The numbers come from the builders' own logs. The computer was shared, process priority and the number of checks varied, and the 100-minute ceiling affected the older runs. The lamp's second gate round timed out with oversized media. The tracer passed its second round with warnings. Treat these as individual runs. The table cannot isolate a speed advantage or estimate cost.
+The earlier version used the full kit at `6043aa2b`. The two marketing briefs ran on portable snapshots at `612a4f21`, `0767795a`, `3375167c` and `517da75b`. The board used `1a27a862` and the portfolio used `3375167c`. The workshop used `9db3ec78` and the reading report used `53a635fe`. The numbers come from the builders' own logs. The computer was shared, process priority and the number of checks varied, and the 100-minute ceiling affected the older runs. The lamp's second gate round timed out with oversized media. The tracer passed its second round with warnings. Treat these as individual runs. The table cannot isolate a speed advantage or estimate cost.
 
 ## What changed a decision
 
-**Light.** The control's illuminated bend and purchase summary made a coherent product. The first 2.6 version showed the effect of dimming on paper clearly, but its silhouette was a mirror of the control. A second attempt kept the same desk, book and initial brightness. A later one used daylight and put the product between the two words of its title. The curved arm and starting brightness survived again. The blind preference above covers the first three conditions only.
+**Light.** The control's illuminated bend and purchase summary made a coherent product. The first 2.6 version showed the effect of dimming on paper clearly, but its silhouette was a mirror of the control. A second attempt kept the same desk, book and initial brightness. A later one used daylight and put the product between the two words of its title. The curved arm and starting brightness survived again. The initial blind preference covers those first three conditions. A second review compared the control to the last two attempts. It preferred the daylight version for showing the metal and the light on the paper at different scales. The last version framed the controls in a bent arm. All three used a similar lamp, desk and book. Three independent builders even wrote about the last ferry in the book.
 
-**Latency.** The most helpful build let a developer remove a 780 ms wait and discover that the request improved by only 740 ms because another operation now finished last. Three builds used a very similar question for the headline. Two used an orange waveform. A later attempt let the visitor shorten three different operations and see which one made no difference. It offered a local trial and omitted an unverified setup command. The first four builds went to blind review. The strong prompt also produced a useful interactive timeline.
+**Latency.** The most helpful build let a developer remove a 780 ms wait and discover that the request improved by only 740 ms because another operation now finished last. Three builds used a very similar question for the headline. Two used an orange waveform. A later attempt let the visitor shorten three different operations and see which one made no difference. It offered a local trial and omitted an unverified setup command. The first four builds went to blind review. The strong prompt also produced a useful interactive timeline. A second reviewer preferred the three-operation demo over the strong prompt, the first 2.6 build and a theater seat search. The seats made for the strongest opening. Even these very different demos shared a black question, an orange highlight and a pale background.
 
 **Scheduling.** With a mixed-case name search and a room filter active, try an occupied slot, then a 90-minute gap between two bookings. Undo and try to put six people in a room for four. Both versions handled the changes at three widths. At 320 px a persistent confirmation in the control covered the next booking until dismissed. The 2.6 version reserved space for the result and kept a full-day overview. The detailed schedule switched to a list on narrow screens.
 
@@ -32,7 +33,13 @@ The earlier version used the full kit at `6043aa2b`. The two marketing briefs ra
 
 **Workshop.** A German photography school needed to teach a lesson before the visitor chose a date. Both builds put brackets around the same hut and almost identical orange suns above a mountain mark. The control slipped the headline behind a ridge and presented a clear inquiry summary. On narrow screens its final sticky photo covered the exposure adjustment after zooming until we scrolled back. The 2.6 version paired an enlargement of the hut with the wider scene. Following one detail at both scales on a phone decided the review. Both handled a sold-out date, a group too large for one date and a correction from three people to two. Neither brought the visitor’s crop back for the critique at the end of the day.
 
-**Movement.** Two follow-up browser recordings tested what the stills implied. Shortening a noncritical operation in the tracer moved a branch without moving the finish. The next selection changed which branch finished last. The daylight lamp simply scrolled off the screen to make way for a different picture of the same book. The stills shared a prop. The movement taught us little.
+**Editorial analytics.** Both versions correctly showed more completed stories and a smaller share completed. Both used the same date strip, blue and hatched bars, dashed comparison line and stacking order. The control named the story behind a large change immediately. The 2.6 version showed that referrals to one story accounted for 71.7% of starts on Thursday. With that combination excluded from both Thursdays the rate for all other readings rose from 53.65% to 53.96%. That insight survived the phone layout and decided the review. We then verified that switching to the week preserved the combination. Over the whole week, other readings went from 54.51% to 56.30%. This describes the audience mix, without establishing cause.
+
+**Movement.** Four follow-up browser recordings tested what the stills implied. Shortening a noncritical operation in the tracer moved a branch without moving the finish. The next selection changed which branch finished last. The daylight lamp simply scrolled off the screen to make way for a different picture of the same book. The stills shared a prop. The movement taught us little. The next lamp carried the chosen metal into a large view of the machined edge. The seat search moved four individual seats into their place in the trace. Shortening a 720 ms price lookup saved nothing. Halving the 640 ms seat queue saved 320 ms.
+
+## Checking time
+
+On the seat search, we ran a scroll capture and three offline tasks on desktop and phone. All 104 task steps passed. Four separate launches took 43.2 and 41.1 seconds. One launch with fresh storage per workflow took 40.4 and 37.2 seconds. These were two runs per method, in ABBA order on the shared machine. The difference measures those commands only. Building and revising the page took much longer.
 
 ## Keep testing the weaknesses
 

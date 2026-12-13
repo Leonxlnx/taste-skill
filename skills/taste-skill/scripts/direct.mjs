@@ -95,49 +95,64 @@ const studies = {
   ]
 };
 
-// With no reference material a model tends to draw the same silhouette or invent the
-// same customer every time. Offer one physical relationship or one plausible workload.
-// These prompts never define the product, its customer or a supplied design.
+// A generic instruction about stable scroll position didn't change the opening of a
+// reporting tool. Keep the interaction constraints. Give the data a spatial argument.
+const readings = [
+  'Organize the first view as aligned rows, one per interval. Put the change on a shared zero line and the record that explains it at the end of the row.',
+  'Start with the total and its most influential part side by side. Let the reader take that part out and see both periods recomputed against the original.',
+  'Let the time series take a narrow edge. Give the most space to the breakdown of the current selection. Keep the whole interval available alongside it.',
+  'Place two labelled positions on one scale for each group. Make the distance and direction of change readable before the exact figures. Keep the unit in sight.',
+  'Open on a single group in detail inside the full distribution. Pick the one that changes the conclusion most. Keep its weight in the total visible.',
+  'Use aligned miniature plots for the groups that behave differently. Match their scales. Let one date selection cross every plot.',
+  'Start with the change in the total. Show which groups contribute to it on opposite sides of a common baseline. Only stack additive quantities.',
+  'Build the overview from paired records for the two periods. Let each pair share a label and its own route into the underlying records.',
+  'Trace a change from the whole to a single record across one continuous reading path. Mark the size of each subset relative to its immediate parent.',
+  'Order groups by their effect on the result. Draw the evidence directly into those rows. Keep the selected row still while it explains its contribution.'
+];
+
+// With no supplied reference, repeating the category noun invites the same stock object.
+// Change the physical premise or the actual workload. Its materials can supply color when
+// the identity is open. No invented inputs accompany a supplied asset or dataset.
 const sources = {
   product: [
-    'Balance two unequal masses on a single narrow point of contact.',
-    'Carve a closed opening through the largest mass. Show what fits inside.',
-    'Give the working edge a flared lip. Make it dominate the profile.',
-    'Let three small points of support free up space directly underneath.',
-    'Gather most of the weight into one deep, tapered keel.',
-    'Span two supports with the thinnest credible working surface.',
-    'Hollow a shallow bowl out of a continuous solid. Use both faces.',
-    'Nest one contour inside a second until only a narrow reveal remains.',
-    'Turn the working face on a diagonal through a thick wedge.',
-    'Build outward from a deep recess fitted to a fingertip.',
-    'Separate two long parallel ribs just enough for the working part.',
-    'Let a broad face taper almost to a line in profile. Show both.',
-    'Join two unequal planes along a low ridge. Give each side a job.',
-    'Leave one precise slit through an otherwise closed cylinder.',
-    'Concentrate the mass near the ground in a low, broad dome.',
-    'Let a single offset step separate where the object rests from where it works.',
-    'Work from a circular rim undercut far enough to catch a sharp shadow.',
-    'Overlap two flattened volumes so one corner projects past the other.'
+    'Two unequal masses balanced on a narrow waist. Trace the outline against a chalk wall at noon.',
+    'A single thick ring with a generous opening. Frame a close texture through the hole.',
+    'A flared trumpet tapering to a low foot. Try a sweep of reflected sky along the throat.',
+    'A tripod with the weight set low between its feet. Show the space it leaves on pale concrete.',
+    'A deep hull tapering to a keel. Let the long edge cast its shadow across a warm red surface.',
+    'A low bridge on two broad piers. Give the gap the same care as the solid in blue evening light.',
+    'A shallow bowl cut from a disc. Let the concave side pick up light from a sunlit wall.',
+    'Two shells nested like a seed. Try the pale green bounce of light through frosted glass.',
+    'A deep wedge resting on its broadest face. Give the diagonal edge a crisp shadow on linen.',
+    'A rounded pebble with a deep thumbprint. Compare its size to something the user handles.',
+    'Two parallel fins with the working surface between them. Let a slice of daylight pass through.',
+    'A single broad blade almost invisible in profile. Catch warm reflections from its surroundings.',
+    'Two unequal planes meeting like an open roof. Let low sunlight rake the ridge.',
+    'An upright drum cut by one decisive slit. Try a dark blue reflection wrapping the curve.',
+    'A wide, low dome cut flat on one side. Show its weight on a surface of smoked oak.',
+    'A staircase cut from a solid prism. Let light from one window mark every step.',
+    'An hourglass with a sharply undercut rim. Compose its reflection on a dark lacquer surface.',
+    'Two thin ellipses touching off center. Try one warm and one cool reflection from the room.'
   ],
   software: [
-    'an editor checking subtitles against speech',
-    'a passenger tracking the last connecting train',
-    'a fabric buyer comparing two dye lots',
-    'a mountain guide downloading an offline map',
-    'a teacher returning marked assignments',
-    'a group finding adjacent seats in a theater',
-    'a rider locating a bike with enough range',
-    'a designer inspecting a variable font',
-    'a team restoring an earlier drawing',
-    'a photographer selecting a contact sheet',
-    'a sound engineer lining up two takes',
-    'a broadcaster adding an instant replay',
-    'a technician opening a wind farm forecast',
-    'a curator searching faded manuscript scans',
-    'a dispatcher rerouting a collection',
-    'a library patron reserving the last copy',
-    'a studio rendering a new camera angle',
-    'a cook scaling a recipe for a full house'
+    'A subtitler fitting a sentence into the last frames of a black and white film. Let the cue become the headline.',
+    'A passenger tracking a delayed connection. Borrow the rhythm and strong yellow field of a departure board.',
+    'A fabric buyer matching a cobalt swatch to a second dye lot. Let a change in the weave reveal the result.',
+    'A guide retrieving a contour map before losing signal. Carry the red route from the map into the evidence.',
+    'A teacher returning a corrected score. Let the graphite lines and one mark in green ink carry the change.',
+    'A family finding adjacent matinee seats. Use the actual row in a dark auditorium as the point of reference.',
+    'A rider looking for enough battery range. Map the exact trip in the green of a painted cycle lane.',
+    'A designer inspecting a variable typeface. Give a single changing word the scale of a street poster.',
+    'A team recovering a drawing. Use the difference between faded blueprint and new linework to identify the edit.',
+    'A photographer finding one negative on a contact sheet. Use the edge of the negative as the selection.',
+    'An engineer lining up two takes. Let one missing beat and a red recording light define the composition.',
+    'A broadcaster cueing a replay. Set the opening at the exact moment the ball crosses the white line on the court.',
+    'A technician loading a wind forecast. Set the evidence against the range of grays of a coastal sky.',
+    'A curator finding a faded inscription. Register the surviving letters with the modern transcription.',
+    'A dispatcher rerouting a collection. Follow a distinctive green crate from its new bay to the record.',
+    'A library reader reserving the last copy. Build the first view from the title on a red cloth spine.',
+    'A studio rendering another angle. Use the same polished steel object to make the difference self-evident.',
+    'A baker scaling a recipe for a full house. Let the actual rows of loaves change with the order.'
   ]
 };
 
@@ -146,8 +161,8 @@ function invention(kind, seed, variant) {
   if (!choices) return;
   const source = ranked(choices, 'source\n' + seed, s => s)[variant % choices.length];
   return kind === 'product'
-    ? 'For an unspecified fictional form only. ' + source + ' Check the silhouette at thumbnail size.'
-    : 'If free to invent a demo, try ' + source + '. Let the task determine the sample values and the words on the page.';
+    ? 'For an unspecified fictional product only, build the whole silhouette from this premise. ' + source
+    : 'If free to invent the demo, derive its values and words from this incident. ' + source;
 }
 
 const material = {
@@ -156,7 +171,7 @@ const material = {
   work: 'Keep native proportions and attribution. Do not replace missing work with an invented commission.',
   model: 'Use the real silhouette and plausible scale. Ground the object with contact, reflection and a convincing still fallback.',
   ui: 'Use the real interface vocabulary. Preserve the selected item, its content and the state of adjacent controls as the view changes.',
-  data: 'Calculate the answer first. Find a comparison that changes the interpretation. Check boundaries and totals against the source.',
+  data: 'Calculate first. Put the finding and its decisive comparison in the opening. Check boundaries and totals against the source.',
   type: 'Make the wording and its spatial arrangement the material. Change scale at a real shift in meaning and compose narrow lines separately.'
 };
 
@@ -193,7 +208,8 @@ export function direct(kind, brief, { media, variant = 0, seed: frameSeed = 0 } 
     row.hits.some(hit => !choice.hits.some(h => (' ' + h + ' ').includes(' ' + hit + ' ') ||
       (' ' + hit + ' ').includes(' ' + h + ' '))));
   const project = seed + '\n' + frameSeed;
-  const frames = ranked(studies[kind], 'view\n' + project, (s) => s);
+  const modes = choice.id === 'investigate' && media === 'data' ? readings : studies[kind];
+  const frames = ranked(modes, 'view\n' + project, (s) => s);
   const prompt = !media && invention(kind, project, variant);
   const study = frames[variant % frames.length];
   return {

@@ -26,6 +26,8 @@ const briefs = [
   ['portfolio', 'Typeface foundry with two fonts', 'specimen'],
   ['portfolio', 'UX product designer with case studies about interaction', 'evidence'],
   ['dashboard', 'Investigate traffic sources and conversion for a particular week', 'investigate'],
+  ['dashboard', 'Compare readership volume and completion rates across two weeks', 'investigate'],
+  ['dashboard', 'Leser und Abschlussrate der letzten Woche', 'investigate'],
   ['dashboard', 'Review and resolve incoming support tickets in a queue', 'triage'],
   ['dashboard', 'Schedule bookings on a team calendar', 'resource'],
   ['dashboard', 'Review approval requests with feedback on proofs', 'review'],
@@ -153,6 +155,28 @@ for (const [kind, brief] of [
     }
   }
 }
+// A factual dataset changes the requested way of seeing the evidence. A live incident,
+// a scheduling conflict and an unknown dataset keep their own working surfaces.
+const reportFrames = new Map();
+for (let seed = 0; seed < 180; seed++) {
+  const d = direct('dashboard', 'audience traffic readership and analytics', { seed, media: 'data' });
+  assert.equal(d.id, 'investigate');
+  assert(!d.prompt);
+  assert.match(d.idea, /volume or mix/);
+  assert.match(d.material, /finding/);
+  assert.match(d.test, /denominator/);
+  reportFrames.set(d.study, (reportFrames.get(d.study) || 0) + 1);
+  longest = Math.max(longest, Buffer.byteLength(printDirection(d)));
+}
+assert.equal(reportFrames.size, 10);
+assert(Math.max(...reportFrames.values()) < 36);
+for (const brief of ['live incidents and logs', 'schedule bookings', 'desk', 'campaign approvals']) {
+  for (let seed = 0; seed < 30; seed++) {
+    const d = direct('dashboard', brief, { seed, media: 'data' });
+    assert(!reportFrames.has(d.study), 'unrelated workflow received a reporting layout');
+  }
+}
+assert(!reportFrames.has(direct('dashboard', 'audience traffic analytics').study));
 assert(longest < 900, 'direction grew to ' + longest + ' bytes');
 assert.equal(direct('dashboard', 'weatherproof shelter').cues.length, 0, 'match whole words');
 const cmd = run('dashboard', 'support tickets confidential-customer-name', '--json', '--variant', '0');
@@ -168,4 +192,4 @@ for (const args of [['site', 'a', '--seed', '0x1'], ['site', 'a', '--seed', '429
   assert.equal(result.stdout, '');
 }
 assert.equal(run('--help').status, 0);
-console.log('ok - ' + briefs.length + ' jobs, ' + ids.size + ' reachable experiments, six distributions, 36 sample prompts, at most ' + longest + ' bytes in sampled directions');
+console.log('ok - ' + briefs.length + ' jobs, ' + ids.size + ' reachable experiments, seven distributions, 36 sample prompts, at most ' + longest + ' bytes in sampled directions');

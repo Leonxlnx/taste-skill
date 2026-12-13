@@ -14,15 +14,15 @@ hooks:
 
 # Taste Skill 2.6
 
-Work in the project's stack. Preserve the user's brief, existing identity, components, accessibility and functioning paths. A small edit stays small. For a critique, inspect the actual design and give the highest-impact fix first. For an existing 2.5 kit build with an armed gate or an explicit kit request, follow [the kit workflow](references/kit.md) instead.
+Respect the brief, language, identity, stack, components, accessibility and working paths. Keep small edits local. For critique, inspect the design and lead with the highest-impact fix. For an existing 2.5 kit build with an armed gate or an explicit kit request, follow [the kit workflow](references/kit.md) instead.
 
 ## Find the idea
 
-Inspect the material. `<skill>` is this folder. For supplied images, `node "<skill>/scripts/look.mjs" --assets images` makes one local preview. Open `.taste-skill/look/sources.jpg` before laying out the page.
+Inspect the material first. `<skill>` means this folder. For supplied images run `node "<skill>/scripts/look.mjs" --assets images` and open `.taste-skill/look/sources.jpg`.
 
-Which detail could change this visitor’s decision? For ambitious work with browsing, inspect three excellent peers. Follow their path from promise to proof. Find something only this project can show. Keep the study private.
+Which detail changes the visitor’s decision? For ambitious work with browsing, follow three excellent peers from promise to proof. Find something only this project can show. Keep the study private.
 
-For a new composition, run once with Node 22+. Paraphrase positive facts in English. Omit names, private details and shell syntax. Write the interface in the user's language.
+For a new composition run once with Node 22+. Give positive facts in English. Omit names, private details and shell syntax.
 
 ```sh
 node "<skill>/scripts/direct.mjs" <kind> "<subject, distinctive facts, desired action>"
@@ -30,22 +30,24 @@ node "<skill>/scripts/direct.mjs" <kind> "<subject, distinctive facts, desired a
 
 Use `dashboard` for the working tool, `software` for its marketing page, `portfolio` for a body of work, `product` for physical goods, `place` for visits, `site` otherwise. Add `--media photo|film|work|model|ui|data|type` only for material in hand.
 
-Make the first instruction visible **in the opening frame**. If it misses or Node is absent, invent a stronger experiment from two facts that interact. Keep familiar controls. `--variant 1` explores another idea.
+Make the first instruction visible **in the opening frame**. If it misses or Node is absent, build a stronger experiment from two facts that interact. `--variant 1` explores another idea.
+
+Set aside the predictable picture, headline formula and color pairing. Keep familiar controls. When free to invent, let the proposed shape or incident determine the entire scene. The idea should survive at thumbnail size.
 
 ## Compose the experience
 
-* **Websites and landing pages.** Design the payoff first. What will visitors discover after the opening? Build the defining image or interaction around that moment. Let the subject carve out space for type. Keep a direct path to act. Cut repeated claims.
-* **Portfolios.** Let the work establish the identity and the project order express an opinion. Preserve native proportions. Move between range and detail without losing the selection, credits or route back. Keep contact within reach.
-* **Dashboards.** Start inside the task. Give the hardest comparison the most room. Align units and make scope explicit. Make filters, totals, details and empty states agree. Preserve focus and context through a change and back. Skip decorative metrics and scroll effects.
+* **Websites and landing pages.** Design the payoff first. Build the defining image or interaction around what visitors discover after the opening. Let the subject carve out space for type. Keep a direct path to act.
+* **Portfolios.** Let the work set the identity. Edit the order to express an opinion. Preserve native proportions, selection, credits, contact and a route back from detail.
+* **Dashboards.** Start inside the task. Give the hardest comparison the most room. Align units and label scope. Make filters, totals, details and empty states agree. Preserve focus and context through a change and back. Skip decorative metrics and scroll effects.
 
 For a story, **build the transition**. Choreograph a recognizable detail through a change of scale or role. Compose the halfway view. Carry the visitor’s choice into a later discovery beyond a summary. A pin must develop as you scroll. Keep touch controls beside their effect. Respect native scroll, keyboard and reduced motion.
 
 ## Cut the tells
 
-- Derive a new identity from a distinctive working detail. Skip the category pictogram. Let the material suggest color. Choose a sans with character. Serif only for a supplied identity or explicit direction. No italic accent word, eyebrow, uppercase mono label or decorative 01/02/03. Set display lines by eye, at most two even on a phone. Contrast dense and quiet areas.
+- Build identity from a working detail. Skip category pictograms. Take color from material. Choose a distinctive sans. Serif only for a supplied identity or explicit direction. No italic accent word, eyebrow, uppercase mono label or decorative 01/02/03. Set display lines by eye, two at most even on a phone. Contrast dense and quiet areas.
 - Remove stock claims, repeated card trios, ornamental dividers, floating badges, glow and unrequested violet or neon. Keep interface icons one color. Preserve real status and data distinctions.
-- Give photographs one light and grade. Never mix them with hand-drawn illustration. Use suitable licensed material or supplied work. Use original code for diagrams, models and illustrations. No generated pictures. For missing assets design an honest fallback. Never pass a stand-in off as client work.
-- Write from the evidence. Replace a stock slogan or teaser question with the specific finding. Keep the facts. Name actions by their real outcome, including in prototypes. Label sample data. Never invent endorsements, results, working install commands or successful submissions.
+- Use supplied or licensed photographs with one light and grade. Never mix photos with hand-drawn illustration. Use original code for diagrams, models and illustrations. No generated pictures. Identify missing assets and stand-ins honestly.
+- Lead with a specific finding. Name actions by their real outcome, including in prototypes. Label sample data. Never invent endorsements, results, install commands or successful submissions.
 
 ## Inspect and revise
 
@@ -57,4 +59,4 @@ Use a trusted local build or loopback URL. For `dist/index.html` add `--root dis
 
 Open `.taste-skill/look/story.jpg`, `desktop.jpg` and `phone.jpg`. Fix breakage. Weigh hints in context. Test the main action, keyboard return and narrowest view. On offline HTML prototypes without live actions, add `--task steps.json` for desktop and phone. Combine up to three tasks and `--strip` in one launch. Try `[["tap","#edit"],["see","dialog[open]"],["key","Escape"],["see","#edit:focus"]]`.
 
-Cover the name. Could a competitor reuse the picture, words and gesture? Compare the weakest crop and transition with an available peer at equal scale. Redesign the least specific part, then recheck (`--quick` for desktop and phone, `--strip` for more scroll frames). A clean report says nothing about originality. Report the working result, verification and outstanding client inputs briefly.
+Cover the name. Could a competitor reuse the picture, words and gesture? Compare the weakest crop and transition to a peer at equal scale when available. Redesign the least specific part. Recheck with `--quick` for desktop and phone or `--strip` for more scroll frames. A clean report cannot judge originality. Briefly report what works, verification and outstanding inputs.
