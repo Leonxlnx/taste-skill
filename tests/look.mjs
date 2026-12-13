@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { setTimeout as pause } from 'node:timers/promises';
+import { serveFolder } from '../skills/taste-skill/scripts/lib/serve.mjs';
 import { runCheck } from './run-check.mjs';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { collectAssets } from '../skills/taste-skill/scripts/lib/look-assets.mjs';
@@ -203,6 +205,43 @@ try {
   const filmName = "Studio's private clip.WebM";
   fs.writeFileSync(path.join(films, filmName), flash);
   fs.writeFileSync(path.join(films, '.hidden.mp4'), flash);
+  // Only serve the requested bytes. The browser also probes with a trailing
+  // open range. A full response can play fine and still break every seek.
+  const movie = path.join(films, filmName);
+  const local = await serveFolder(root, { from: 5460, to: 5479 });
+  try {
+    const n = flash.length;
+    const get = async (range, status, expected, span = null, opts = {}) => {
+      const { method, file = movie, headers } = opts;
+      const res = await fetch(local.url(file), { method, headers: { ...(range && { range }), ...headers } });
+      assert.equal(res.status, status, range);
+      assert.equal(res.headers.get('content-range'), span);
+      if (expected) {
+        assert.equal(res.headers.get('accept-ranges'), 'bytes');
+        assert.equal(Number(res.headers.get('content-length')), method === 'HEAD' ? n : expected.length);
+        assert.deepEqual(Buffer.from(await res.arrayBuffer()), expected);
+      } else await res.arrayBuffer();
+    };
+    await get(null, 200, flash);
+    await get('bytes=0-', 206, flash, 'bytes 0-' + (n - 1) + '/' + n);
+    await get('bytes=0-0', 206, flash.subarray(0, 1), 'bytes 0-0/' + n);
+    await get('bytes=8-24', 206, flash.subarray(8, 25), 'bytes 8-24/' + n);
+    await get('bytes=-3', 206, flash.subarray(-3), 'bytes ' + (n - 3) + '-' + (n - 1) + '/' + n);
+    await get('bytes=21-99999999999999999999', 206, flash.subarray(21), 'bytes 21-' + (n - 1) + '/' + n);
+    for (const range of ['bytes=-0', 'bytes=' + n + '-', 'bytes=99999999999999999999-'])
+      await get(range, 416, Buffer.alloc(0), 'bytes */' + n);
+    for (const range of ['frames=1-3', 'bytes=8-2', 'bytes=-', 'bytes=1-3,6-8'])
+      await get(range, 200, flash);
+    await get('bytes=0-9', 200, Buffer.alloc(0), null, { method: 'HEAD' });
+    await get('bytes=0-9', 200, flash, null, { headers: { 'if-range': '"earlier"' } });
+    await get('bytes=0-9', 404, null, null, { file: path.join(films, '.hidden.mp4') });
+    const audio = path.join(root, 'sample.wav');
+    fs.writeFileSync(audio, '0123456789');
+    await get('BYTES=8-', 206, Buffer.from('89'), 'bytes 8-9/10', { file: audio });
+    fs.truncateSync(audio, 0);
+    await get('bytes=0-', 416, Buffer.alloc(0), 'bytes */0', { file: audio });
+    console.log('ok - single ranges for video and audio, suffix, bounds, invalid and hidden media');
+  } finally { await local.close(); }
   assert.deepEqual(collectAssets(films).films.map(f => f.name), [filmName]);
   const full = path.join(films, 'more');
   fs.mkdirSync(full);
@@ -276,6 +315,43 @@ try {
       assert.equal(rgb.length, ink.length);
       assert(rgb.every((v, i) => Math.abs(v - ink[i]) < 10), 'wrong opening colors ' + rgb);
       console.log('ok - overview shows desktop, phone and narrow reduced motion together in order');
+
+      // Seek the same fixture in a page without converting it to a Blob first.
+      const server = await serveFolder(root, { from: 5460, to: 5479 });
+      try {
+        const call = (method, params) => browser.call(method, params, sessionId);
+        await call('Page.enable', {});
+        let loaded = false;
+        const stop = browser.on(e => { if (e.sessionId === sessionId && e.method === 'Page.loadEventFired') loaded = true; });
+        await call('Page.navigate', { url: server.url(path.join(root, 'demo.html')) });
+        const deadline = Date.now() + 12000;
+        while (!loaded && Date.now() < deadline) await pause(40);
+        stop();
+        assert(loaded);
+        const seek = async url => {
+          const video = document.createElement('video');
+          const when = (event, act) => new Promise((resolve, reject) => {
+            video.addEventListener(event, resolve, { once: true });
+            video.onerror = () => reject(Error(video.error.message));
+            act();
+          });
+          await when('loadedmetadata', () => { video.src = url; video.load(); });
+          const g = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+          const out = [];
+          for (const t of [3.1, 7.1, 1.1]) {
+            await when('seeked', () => { video.currentTime = t; });
+            g.drawImage(video, 0, 0);
+            out.push(g.getImageData(5, 5, 1, 1).data[0]);
+          }
+          return out;
+        };
+        const expression = '(' + seek.toString() + ')(' + JSON.stringify(server.url(movie)) + ')';
+        const reply = await call('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+        const values = reply.result.value;
+        assert(values?.length === 3 && values.every((p, i) => Math.abs(p - [255,147,21][i]) < 8),
+          'unexpected video seek colors ' + (reply.exceptionDetails?.text || values));
+        console.log('ok - actual served film pixels after forward and backward seeks');
+      } finally { await server.close(); }
     } finally { await browser.close(); }
     assert.equal(browser.pending, 0);
     assert(!fs.existsSync(browser.profile));

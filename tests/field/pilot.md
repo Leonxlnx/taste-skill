@@ -130,6 +130,8 @@ On the seat search, we ran a scroll capture and three offline tasks on desktop a
 
 In two desktop and phone strip runs, the first pictures of the control shop showed only the loading message and lettering. A large area still had `aria-busy="true"`. We now give it up to 1.4 seconds to finish and flag it for review if still busy. Both new runs captured the shoe in the opening. The earlier pair took 12.6 and 12.7 seconds. The new pair took 15.1 and 15.7. Small, hidden and offscreen busy regions are excluded. Pages without a comparable loading signal can still need `--wait`.
 
+The opening review now places 1440, 390 and the 320 px reduced-motion view side by side. The combined sheet has 981,504 pixels, compared with 1,855,560 across the full-size images. This counts image area only. Actual model usage depends on the client and whether the builder reopens a detail. We alternated versions on three pages, twice per version. The extra sheet took time to assemble, and overall check times overlapped in all three pairs. Keep the originals for small type, focus and clipping.
+
 ### Reading local media
 
 Five equally spaced film stills missed Earth crossing the Sun in a twenty-second shot from [NASA’s Goddard Space Flight Center](https://svs.gsfc.nasa.gov/14126). A second shot opened on almost a minute of black. The preview now samples nine times and keeps both ends. It fills three places between them by comparing pictures and time. When the image goes dark and returns, it takes one extra look at the approach to darkness. In the first clip this showed part of the Sun at 5.83 seconds and the full obstruction at 7.49. A short cut can still go unseen.
@@ -145,6 +147,12 @@ Passing the local files to an offline blank tab removed a full copy as encoded t
 | Two MP4 clips, one WebM clip and a font | 108.0–108.2 | 66.0–66.3 |
 
 The sheets and metadata matched across all four runs per folder. The four-print preview took 4.7 and 6.4 seconds with encoded bytes and 1.9 seconds both times with local files. Results were mixed on video. The three WebM previews ranged from 16.6 to 36.2 seconds with encoded bytes and 28.3 to 35.0 seconds with local files. Allow for decoding and machine load when planning work with footage.
+
+### Seeking in a page
+
+Both planetarium prototypes worked around the preview server by fetching the entire recording into memory before seeking. On a plain video element the old server returned the first frame at every one of 14 positions across three local WebM files from the [SDO toolkit](https://svs.gsfc.nasa.gov/14126). A request for 129 seconds landed at 0.014. A page could pass its layout checks with the wrong picture.
+
+The server now answers single byte requests for local video and audio. All 14 positions matched the in-memory reference, both when seeking from metadata and when starting with a decoded frame. We compared the clock and a hash of the decoded picture at 128 × 72. A small synthetic film in `tests/look.mjs` checks the pixels in both directions. The three source recordings stay out of the repository.
 
 ## Keep testing the weaknesses
 

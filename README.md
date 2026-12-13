@@ -193,6 +193,8 @@ Open `.taste-skill/look/overview.jpg` to see the desktop, phone and narrow openi
 
 The full check also saves the opening at each remaining size as `1024x768.jpg`, `768x1024.jpg` and `320x720.jpg`. Use the filenames in `views[].image` from the current report. To inspect just one size and run any tasks there, replace `--quick` with `--at 320` or specify an exact size like `--at 820x1180`. Use a preset width listed above or a width of 280–1920 and a height of 320–1440. Widths under 600 use touch input. A width of 320 also requests reduced motion.
 
+For a local HTML file, the preview server supports single byte ranges for video and audio. You can scrub directly to a moment in the file. Check playback on the deployment host too, as file delivery and codec support vary.
+
 To check a saved state, quote the local filename with its query or fragment. For example, `node "<skill>/scripts/look.mjs" "index.html#pair/rain/wind/marks" --name pair` opens that pair directly in a site that implements this route. Check that the selected work and controls agree. Scroll samples begin where the link lands. Keep private data out of addresses and workflow files.
 
 ### Watch the transition

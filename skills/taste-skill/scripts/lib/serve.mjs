@@ -30,6 +30,7 @@ export const MIME = {
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
   '.avif': 'image/avif', '.gif': 'image/gif', '.ico': 'image/x-icon', '.woff': 'font/woff', '.woff2': 'font/woff2',
   '.ttf': 'font/ttf', '.otf': 'font/otf', '.mp4': 'video/mp4', '.webm': 'video/webm', '.glb': 'model/gltf-binary',
+  '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.flac': 'audio/flac',
   '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.glsl': 'text/plain; charset=utf-8',
   '.frag': 'text/plain; charset=utf-8', '.vert': 'text/plain; charset=utf-8',
 };
@@ -120,6 +121,18 @@ function openChecked(file) {
   } catch (e) { fs.closeSync(fd); throw e; }
 }
 
+// Chrome uses one inclusive byte range to seek media. Ignore unsupported or
+// malformed requests and send the full file. Distinguish an unreachable range.
+function mediaRange(header, size) {
+  const match = /^bytes=(\d*)-(\d*)$/i.exec(header);
+  if (!match || (!match[1] && !match[2])) return;
+  const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
+  const last = match[1] && match[2] ? Number(match[2]) : Infinity;
+  if (last < start) return;
+  if (start >= size) return null;
+  return { start, end: Math.min(last, size - 1) };
+}
+
 // the request handler for one folder. options: page (its hidden folders are served), extraRoots, gzip (compress text
 // files for a client that asks: perf.mjs measures transfer sizes as a server would send them)
 export function staticHandler(root, options = {}) {
@@ -147,9 +160,22 @@ export function staticHandler(root, options = {}) {
       res.writeHead(200, { ...head, 'content-encoding': 'gzip', 'content-length': body.length });
       return res.end(req.method === 'HEAD' ? undefined : body);
     }
-    res.writeHead(200, { ...head, 'content-length': o.size });
+    let range;
+    if (/^(audio|video)\//.test(head['content-type'])) {
+      head['accept-ranges'] = 'bytes';
+      // No validators here to establish a match for If-Range.
+      if (req.method === 'GET' && req.headers.range && req.headers['if-range'] === undefined)
+        range = mediaRange(req.headers.range, o.size);
+      if (range === null) {
+        fs.closeSync(o.fd);
+        res.writeHead(416, { ...head, 'content-range': 'bytes */' + o.size, 'content-length': 0 });
+        return res.end();
+      }
+    }
+    if (range) head['content-range'] = `bytes ${range.start}-${range.end}/${o.size}`;
+    res.writeHead(range ? 206 : 200, { ...head, 'content-length': range ? range.end - range.start + 1 : o.size });
     if (req.method === 'HEAD') { fs.closeSync(o.fd); return res.end(); }
-    const stream = fs.createReadStream(hit.file, { fd: o.fd, autoClose: true });
+    const stream = fs.createReadStream(hit.file, { fd: o.fd, autoClose: true, ...range });
     stream.on('error', () => res.destroy());
     res.on('close', () => stream.destroy());
     stream.pipe(res);
