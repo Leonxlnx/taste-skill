@@ -51,7 +51,9 @@ export async function sheet(frames) {
         samples.push(sample);
       }
       g.fillStyle = '#f6f7f8';
-      g.fillText(frame.width + 'px     ↓ ' + frame.y + 'px', x, row.top + 16);
+      const caption = frame.step === undefined ? '↓ ' + frame.y + 'px' :
+        (frame.step === 0 ? 'Start' : (frame.failed ? 'Check step ' : 'Step ') + frame.step);
+      g.fillText(frame.width + 'px     ' + caption, x, row.top + 16);
     }
   }
   return { jpeg: canvas.toDataURL('image/jpeg', 0.9).split(',')[1], samples };
@@ -119,19 +121,21 @@ export function summarize(report, out) {
   const byCode = new Map();
   for (const { width, findings } of report.views) {
     for (const f of findings) {
-      const key = f.level + ' ' + f.code;
+      const key = f.level + ' ' + f.code + (['task', 'hold'].includes(f.code) ? ' ' + f.where + ' ' + f.what : '');
       if (!byCode.has(key)) byCode.set(key, { ...f, widths: new Set() });
       byCode.get(key).widths.add(width);
     }
   }
   const lines = [...byCode.values()].sort((a, b) => a.level.localeCompare(b.level));
   const broken = lines.some(f => f.level === 'fix');
+  const tasks = report.views.filter(v => v.task).map(v => v.width + 'px ' + v.task.completed + '/' + v.task.steps);
   const message = [
     'Looked at ' + report.views.map(v => v.width).join(', ') + 'px in ' + (report.elapsedMs / 1000).toFixed(1) + 's. Open ' + out.replaceAll('\\', '/') + '/story.jpg, desktop.jpg and phone.jpg.',
+    tasks.length && 'Task steps completed — ' + tasks.join(', ') + '. Review each checkpoint in the sheet.',
     ...lines.slice(0, 8).map(f => f.level.toUpperCase() + ' ' + f.code + ' ' + [...f.widths].join('/') + ' ' + f.where + ' — ' + f.what),
     lines.length > 8 && 'Also in report.json — ' + lines.slice(8).map(f => f.code).join(', ') + '.',
     report.similarity?.inspect && 'REVIEW Similar opening or rhythm. Compare both sheets. Does this job justify the same composition?',
-    !lines.length && 'No findings in these samples. Inspect the work and try the main action.'
+    !lines.length && !tasks.length && 'No findings in these samples. Inspect the work and try the main action.'
   ].filter(Boolean).join('\n');
   return { message, broken };
 }

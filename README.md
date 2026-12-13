@@ -177,6 +177,32 @@ For motion, `--strip` takes more scroll samples. On storytelling pages it also f
 
 Exit 1 identifies observed breakage and exit 2 an incomplete run. Review hints call for judgment. Inspect the work and try the primary task yourself. A screenshot cannot prove a workflow, a contrast sample cannot certify accessibility, and different geometry cannot guarantee originality. [See the comparison method](tests/field/compare.md).
 
+### Try a local interaction
+
+For a self-contained HTML prototype, a short task can replace the scroll strip. Give the same interaction to a desktop pointer and a phone touch screen. Each starts with separate browser storage. Save a JSON array in `steps.json` using your own selectors and sample text.
+
+```json
+[
+  ["tap", "#edit"],
+  ["see", "dialog[open]", "Change selection"],
+  ["key", "Escape"],
+  ["see", "#edit:focus"]
+]
+```
+
+```bash
+node "<skill>/scripts/look.mjs" index.html --quick --task steps.json --name edit
+```
+
+Open `.taste-skill/look/edit/story.jpg`. It includes the opening, each visible checkpoint and the first unmet step for each width. Check whether the image, wording, price or record changed as expected. A failed step returns exit 1. Check the selector too.
+
+- `tap` clicks or taps the center of one visible target, scrolling it into view if needed.
+- `see` checks a CSS selector in the viewport. An optional third string checks case-sensitive text. Use a narrow selector to distinguish a changed value from its old label.
+- `key` sends Tab, Shift+Tab, Enter, Escape, Space, Home, End or an arrow key such as ArrowDown.
+- `type` inserts sample text in a focused search field, text input or textarea.
+
+Use at most 24 steps and 8 checkpoints. End with `see`. Use only trusted static files with local assets, synthetic data and no live actions. This mode rejects server URLs and restricts requests from the test tab to the static preview. Pages can still run scripts. Keep secrets, live submissions and downloads out of the test. For a live development app, use its existing test environment.
+
 ## Earlier kit builds
 
 The [2.5 workflow](skills/taste-skill/references/kit.md) remains available for an active kit build or an explicit kit request. It uses a dealt plan, shared assets and its own finish gate.

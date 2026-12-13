@@ -1,0 +1,220 @@
+// Optional visual interaction checks for a trusted, self-contained static prototype.
+// No JavaScript, URLs, filenames, delays or commands in the step language. Selector and
+// text arguments cross into the page as JSON values. Keep them out of terminal output.
+import { readFileSync, statSync } from 'node:fs';
+import { setTimeout as pause } from 'node:timers/promises';
+
+const keys = {
+  Tab: 9, 'Shift+Tab': 9, Enter: 13, Escape: 27, Space: 32, Home: 36, End: 35,
+  ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40
+};
+
+export function readTask(file) {
+  if (!file.endsWith('.json')) throw Error('--task expects a JSON file.');
+  const info = statSync(file);
+  if (!info.isFile() || info.size > 16384) throw Error('Use a regular JSON task file up to 16 KiB.');
+  let steps;
+  try { steps = JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, '')); }
+  catch { throw Error('Invalid task JSON. Use an array of steps.'); }
+  if (!Array.isArray(steps) || !steps.length || steps.length > 24) throw Error('Use 1–24 steps.');
+  let checks = 0;
+  for (const [i, row] of steps.entries()) {
+    const bad = () => Error('Invalid task step ' + (i + 1) + '. See --help.');
+    if (!Array.isArray(row) || !row.every(v => typeof v === 'string' && v.trim() && v.length <= 240 && !v.includes('\0'))) throw bad();
+    const [op, value] = row;
+    if (row.length !== 2 && !(op === 'see' && row.length === 3)) throw bad();
+    if (!['tap', 'key', 'type', 'see'].includes(op) || (op === 'key' && !Object.hasOwn(keys, value))) throw bad();
+    if (op === 'see') checks++;
+  }
+  if (checks < 1 || checks > 8) throw Error('Include 1–8 visible checkpoints with see.');
+  if (steps.at(-1)[0] !== 'see') throw Error('End the task with a visible checkpoint using see.');
+  return steps;
+}
+
+// Additional guard for local fixtures. Only the skill's static service should receive
+// browser requests during the task. This is not a sandbox for running untrusted code.
+export async function localRequests(browser, tab, url) {
+  const origin = new URL(url).origin;
+  let blocked = 0;
+  const stop = browser.on(({ method, params, sessionId }) => {
+    if (sessionId !== tab.sessionId || method !== 'Fetch.requestPaused') return;
+    const { request, requestId } = params;
+    let allow = false;
+    try {
+      const target = new URL(request.url);
+      allow = ['GET', 'HEAD'].includes(request.method) &&
+        (target.origin === origin || target.protocol === 'data:');
+    } catch { /* malformed URL */ }
+    if (!allow) blocked++;
+    const action = allow ? 'Fetch.continueRequest' : 'Fetch.failRequest';
+    tab.call(action, allow ? { requestId } : { requestId, errorReason: 'BlockedByClient' }).catch(() => {});
+  });
+  await tab.call('Network.setBypassServiceWorker', { bypass: true });
+  await tab.call('Fetch.enable');
+  return { stop, blocked: () => blocked };
+}
+
+// Serialized into the isolated world. No project values are returned, only coordinates
+// and short diagnostics. A successful "see" requires actual viewport intersection.
+async function locate({ step, center }) {
+  const [op, query, expected] = step;
+  const active = document.activeElement;
+  const reason = error => ({ error });
+  const blocked = el => {
+    const link = el?.closest('a[href],area[href]');
+    return (link && (!link.getAttribute('href').startsWith('#') || link.hasAttribute('download') ||
+      (link.target && link.target !== '_self'))) ||
+      el?.closest('[formaction],input[type="file"],input[type="password"],input[type="image"]') ||
+      (el?.form && el.form.method !== 'dialog' && el.type === 'submit');
+  };
+  if (op === 'key') {
+    if ((query === 'Enter' || query === 'Space') && (blocked(active) ||
+        (query === 'Enter' && active?.form && active.form.method !== 'dialog' && active.matches('input:not([type="button"])'))))
+      return reason('Cannot activate a link, file, password or submit control.');
+    return {};
+  }
+  if (op === 'type') {
+    if (!active?.matches('textarea,input:not([type]),input[type="text"],input[type="search"]') ||
+        active.disabled || active.readOnly) return reason('Tap an editable plain text or search field before typing.');
+    return {};
+  }
+  let matches;
+  try { matches = document.querySelectorAll(query); }
+  catch { return reason('Invalid CSS selector.'); }
+  const visible = el => {
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  };
+  const clean = s => s.replace(/\s+/g, ' ').trim();
+  // A match in a hidden accordion, offscreen panel or behind a modal isn't evidence.
+  const exposed = (el, rect) => {
+    const l = Math.max(0, rect.left), r = Math.min(innerWidth, rect.right);
+    const t = Math.max(0, rect.top), b = Math.min(innerHeight, rect.bottom);
+    if (r <= l || b <= t) return false;
+    const front = document.elementFromPoint((l + r) / 2, (t + b) / 2);
+    return !!front && (el.contains(front) || (getComputedStyle(el).pointerEvents === 'none' && front.contains(el)));
+  };
+  const renderedText = el => {
+    const tree = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const range = document.createRange(), parts = [];
+    for (let n = tree.nextNode(); n; n = tree.nextNode()) {
+      if (!n.data.trim()) { parts.push(' '); continue; }
+      range.selectNodeContents(n);
+      const parent = n.parentElement;
+      if (parent.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+          [...range.getClientRects()].some(r => exposed(parent, r))) parts.push(n.data);
+    }
+    return clean(parts.join(''));
+  };
+  let target;
+  for (const el of matches) {
+    if (!visible(el)) continue;
+    if (op === 'see') {
+      if (expected ? !renderedText(el).includes(clean(expected)) : !exposed(el, el.getBoundingClientRect())) continue;
+      return {};
+    }
+    if (target) return reason('Multiple visible targets. Narrow the selector.');
+    target = el;
+  }
+  if (op === 'see') return reason('Expected element or text is missing from this view.');
+  if (!target) return reason('No visible target. Check the selector and responsive state.');
+  if (blocked(target) || blocked(target.control)) return reason('Use a local control. Links, files, password fields and submissions are excluded.');
+  if (target.matches(':disabled,[aria-disabled="true"]') || target.closest('[inert]')) return reason('The control is unavailable.');
+  if (center) {
+    const r = target.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth) {
+      target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }
+  }
+  const r = target.getBoundingClientRect();
+  const x = (Math.max(0, r.left) + Math.min(innerWidth, r.right)) / 2;
+  const y = (Math.max(0, r.top) + Math.min(innerHeight, r.bottom)) / 2;
+  const hit = document.elementFromPoint(x, y);
+  if (!hit || !target.contains(hit)) return reason('Target center is covered or outside the view.');
+  if (blocked(hit) || blocked(hit.closest('label')?.control) || blocked(hit.closest('button,input')))
+    return reason('Use a local control. Links, files, password fields and submissions are excluded.');
+  return { x, y };
+}
+
+// Check the state the viewer actually lands on. Framework updates and RAF-driven
+// counters can continue after the expected text first appears. Bound the wait on live pages.
+async function rest() {
+  await new Promise(resolve => {
+    let quiet;
+    const finish = () => {
+      observer.disconnect();
+      clearTimeout(limit);
+      clearTimeout(quiet);
+      resolve();
+    };
+    const reset = () => {
+      clearTimeout(quiet);
+      quiet = setTimeout(() => {
+        const moving = document.getAnimations().some(a => a.playState === 'running' &&
+          a.timeline === document.timeline && Number.isFinite(a.effect?.getComputedTiming().endTime));
+        if (moving) reset();
+        else finish();
+      }, 120);
+    };
+    const observer = new MutationObserver(reset);
+    observer.observe(document.documentElement, { attributes: true, childList: true, characterData: true, subtree: true });
+    const limit = setTimeout(finish, 1250);
+    reset();
+  });
+}
+
+async function press(call, name) {
+  const code = name === 'Shift+Tab' ? 'Tab' : name;
+  const text = code === 'Enter' ? '\r' : code === 'Space' ? ' ' : '';
+  const key = code === 'Space' ? ' ' : code;
+  const event = { code, key, windowsVirtualKeyCode: keys[name], modifiers: name === 'Shift+Tab' ? 8 : 0 };
+  await call('Input.dispatchKeyEvent', { type: 'keyDown', ...event, text });
+  await call('Input.dispatchKeyEvent', { type: 'keyUp', ...event });
+}
+
+async function tap(call, { x, y }, mobile) {
+  if (mobile) {
+    await call('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    await call('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  } else {
+    await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+    const details = { x, y, button: 'left', clickCount: 1 };
+    await call('Input.dispatchMouseEvent', { type: 'mousePressed', ...details });
+    await call('Input.dispatchMouseEvent', { type: 'mouseReleased', ...details });
+  }
+}
+
+export async function tryTask({ call, run, mobile, steps, capture, clock, view }) {
+  const task = { steps: steps.length, completed: 0, checkpoints: [] };
+  view.task = task;
+  for (const [i, step] of steps.entries()) {
+    const [op, arg] = step;
+    const at = i + 1;
+    clock.step(view.width + 'px task step ' + at);
+    const end = Date.now() + 2200;
+    let target = await run(locate, { step, center: true });
+    while (target.error && !target.error.startsWith('Invalid') &&
+        (op === 'see' || op === 'tap') && Date.now() < end) {
+      await pause(100);
+      target = await run(locate, { step, center: true });
+    }
+    if (op === 'see' && !target.error) {
+      await run(rest);
+      target = await run(locate, { step, center: false });
+    }
+    if (target.error) {
+      view.findings.push({ level: 'fix', code: 'task', where: 'step ' + at + ' (' + op + ')', what: target.error });
+      await capture(at, true);
+      break;
+    }
+    if (op === 'tap') await tap(call, target, mobile);
+    if (op === 'key') await press(call, arg);
+    if (op === 'type') await call('Input.insertText', { text: arg });
+    if (op === 'see') {
+      task.checkpoints.push(at);
+      await capture(at, false);
+    } else await pause(120);
+    task.completed = at;
+  }
+}

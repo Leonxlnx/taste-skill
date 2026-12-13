@@ -11,7 +11,13 @@
   sets extra milliseconds before sampling each view (0 to 5000). --json prints the report.
   Writes .taste-skill/look[/name]/{desktop,phone,story}.jpg and report.json in the working directory.
   --against compares geometry with a previous look report. Similarity is a prompt to inspect.
-  Exit 1 for observed breakage, 2 for an incomplete run, 0 otherwise. No taste score.
+  --task path.json replaces the scroll strip with desktop clicks, phone taps and visible checkpoints.
+  Only for a trusted, fully offline HTML fixture with no live actions. Do not use a server URL.
+  Example: [["tap","#details"],["see","dialog[open]","Shipping"],["key","Escape"],["see","#details:focus"]]
+  tap one visible CSS target. see a selector, optionally with a text fragment. type inserts sample text
+  in a focused plain text field. key supports Tab, Shift+Tab, Enter, Escape, Space, Home, End and arrows
+  (ArrowRight etc.). End with see. Up to 24 steps and 8 checkpoints. Never include private data.
+  Exit 1 for observed breakage or a failed step, 2 for an incomplete run, 0 otherwise. No taste score.
 */
 import './lib/help.mjs';
 import { readFileSync, statSync, realpathSync } from 'node:fs';
@@ -23,6 +29,7 @@ import { serveFolder } from './lib/serve.mjs';
 import { ensureDir, writeFile, writeJson } from './lib/files.mjs';
 import { deadline } from './lib/deadline.mjs';
 import { inspectPage } from './lib/look-page.mjs';
+import { readTask, localRequests, tryTask } from './lib/look-task.mjs';
 import { sheet, positions, quietHolds, compareLayouts, summarize } from './lib/look-report.mjs';
 
 const sizes = [[1440, 900], [390, 844], [1024, 768], [768, 1024], [320, 720]];
@@ -34,13 +41,17 @@ function options() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
     root: { type: 'string' }, name: { type: 'string' }, kind: { type: 'string', default: 'site' },
     quick: { type: 'boolean' }, strip: { type: 'boolean' }, wait: { type: 'string', default: '0' },
-    json: { type: 'boolean' }, against: { type: 'string' }
+    json: { type: 'boolean' }, against: { type: 'string' }, task: { type: 'string' }
   } });
   if (positionals.length !== 1 || !positionals[0]) throw Error('Name one built HTML file or local development URL. Try --help.');
   if (values.name !== undefined && !/^[a-z0-9][a-z0-9_-]{0,47}$/i.test(values.name))
     throw Error('--name takes a short folder name with letters, digits, - or _.');
   if (!kinds.includes(values.kind)) throw Error('Unknown --kind. Use ' + kinds.join(', ') + '.');
   if (!/^\d+$/.test(values.wait) || Number(values.wait) > 5000) throw Error('--wait takes 0 to 5000 milliseconds.');
+  if (values.task !== undefined) {
+    if (values.strip || /^[a-z][\w+.-]*:\/\//i.test(positionals[0])) throw Error('Use --task on a local HTML file without --strip.');
+    values.task = readTask(values.task);
+  }
   let previous;
   if (values.against !== undefined) {
     const file = values.against;
@@ -71,8 +82,8 @@ async function serve({ target, root }) {
   return { url: server.url(file), close: server.close };
 }
 
-async function openTab(browser) {
-  const { targetId } = await browser.call('Target.createTarget', { url: 'about:blank' });
+async function openTab(browser, browserContextId) {
+  const { targetId } = await browser.call('Target.createTarget', { url: 'about:blank', browserContextId });
   const { sessionId } = await browser.call('Target.attachToTarget', { targetId, flatten: true });
   const call = (method, params = {}) => browser.call(method, params, sessionId);
   const evaluate = async (fn, arg, contextId) => {
@@ -175,7 +186,9 @@ async function measure(browser, tab, url, size, options, frames, photos, clock) 
   clock.step(width + 'px load');
   const { call, evaluate } = tab;
   const events = observe(browser, tab);
+  let requests;
   try {
+    if (options.task) requests = await localRequests(browser, tab, url);
     await Promise.all([
       call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile }),
       call('Emulation.setTouchEmulationEnabled', { enabled: mobile }),
@@ -195,7 +208,7 @@ async function measure(browser, tab, url, size, options, frames, photos, clock) 
     if (ready.fontsPending) view.findings.push({ level: 'review', code: 'font', where: 'page', what: 'Fonts were still loading. Check the capture against the final type.' });
     view.inspectMs = Date.now() - started;
     if (shots) {
-      const points = positions(height, view.scroll, mobile, options.strip);
+      const points = options.task ? [0] : positions(height, view.scroll, mobile, options.strip);
       view.frames = [];
       const track = !!options.strip && options.kind !== 'dashboard' && points.length >= 3;
       for (const point of points) {
@@ -204,14 +217,26 @@ async function measure(browser, tab, url, size, options, frames, photos, clock) 
         const scaled = point && !mobile ? { clip: { x: 0, y, width, height, scale: 0.4 } } : {};
         const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: point === 0 ? 90 : 78, ...scaled });
         if (point === 0) photos[mobile ? 'phone' : 'desktop'] = Buffer.from(data, 'base64');
-        frames.push({ width, height, y, data, hold });
+        frames.push({ width, height, y, data, hold, ...(options.task && { step: 0 }) });
         view.frames.push(y);
       }
+      if (options.task) {
+        const capture = async (step, failed) => {
+          const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: 82 });
+          frames.push({ width, height, step, failed, data });
+        };
+        await tryTask({ call, run, mobile, steps: options.task, capture, clock, view });
+      }
     }
+    if (requests?.blocked()) view.findings.push({
+      level: 'review', code: 'offline', where: 'browser',
+      what: 'Blocked nonlocal requests or writes during the task. Use a self-contained prototype with local data.'
+    });
     view.findings.push(...events.findings);
     view.elapsedMs = Date.now() - started;
     return view;
   } finally {
+    requests?.stop();
     events.stop();
   }
 }
@@ -228,14 +253,30 @@ async function run(options) {
     browser = startChrome({ args: [...CPU_GL, '--mute-audio', '--hide-scrollbars', '--disable-extensions', '--disable-background-networking'] });
     await browser.ready;
     await browser.call('Browser.setDownloadBehavior', { behavior: 'deny' });
-    const tab = await openTab(browser);
-    await Promise.all([tab.call('Page.enable'), tab.call('Runtime.enable'), tab.call('Network.enable')]);
-    await tab.call('Page.setLifecycleEventsEnabled', { enabled: true });
+    const tabFor = async (context) => {
+      const tab = await openTab(browser, context);
+      await Promise.all([tab.call('Page.enable'), tab.call('Runtime.enable'), tab.call('Network.enable')]);
+      await tab.call('Page.setLifecycleEventsEnabled', { enabled: true });
+      return tab;
+    };
+    const shared = options.task ? null : await tabFor();
     readyMs = Date.now() - start;
-    for (const size of options.quick ? sizes.slice(0, 2) : sizes)
-      views.push(await measure(browser, tab, service.url, size, options, frames, photos, clock));
+    for (const size of options.quick ? sizes.slice(0, 2) : sizes) {
+      // A choice stored by the desktop task must not be waiting in the phone's cart.
+      let context;
+      try {
+        if (options.task) {
+          context = (await browser.call('Target.createBrowserContext')).browserContextId;
+          await browser.call('Browser.setDownloadBehavior', { behavior: 'deny', browserContextId: context });
+        }
+        const tab = shared || await tabFor(context);
+        views.push(await measure(browser, tab, service.url, size, options, frames, photos, clock));
+      } finally {
+        if (context) await browser.call('Target.disposeBrowserContext', { browserContextId: context });
+      }
+    }
     sampledMs = Date.now() - start;
-    await tab.close();
+    if (shared) await shared.close();
     clock.step('contact sheet');
     // Build the sheet in a new empty document, never in the inspected project.
     const empty = await openTab(browser);

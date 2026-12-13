@@ -53,6 +53,6 @@ node "<skill>/scripts/look.mjs" index.html --kind <kind>
 
 Use a trusted local build or its loopback URL. For a framework export add `--root dist` with `dist/index.html`. This opens one temporary headless Chrome, Edge or Chromium. If unavailable, use the project's preview tools and say what remains unverified.
 
-Open `.taste-skill/look/story.jpg`, `desktop.jpg` and `phone.jpg`. Fix breakage. Check review hints in context. Try the main action through its outcome, keyboard return and the narrowest view yourself. Does the user's choice survive?
+Open `.taste-skill/look/story.jpg`, `desktop.jpg` and `phone.jpg`. Fix breakage. Check review hints in context. Test the main action, keyboard return and the narrowest view. Does the user's choice survive? For an offline HTML prototype with no live actions, `--quick --task steps.json` captures the workflow on desktop and phone. Use a short JSON array like `[["tap","#edit"],["see","dialog[open]"],["key","Escape"],["see","#edit:focus"]]`.
 
 Cover the name. Which part could only belong here? Compare the weakest crop and transition with a strong real reference at the same scale when available. Change the biggest weak decision, then recheck (`--quick` for desktop and phone, `--strip` for more scroll frames). A clean report says nothing about originality. Report the working result, verification and outstanding client inputs briefly.
