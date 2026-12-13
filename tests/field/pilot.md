@@ -77,7 +77,15 @@ The same surface kept appearing across unrelated work. For each of the nine brie
 
 We tried a 29-minute dispatch build with the same seed and story, adding a direction to start in shadow and light up the active side. The crate moved from the edge to the center of the belt. The screen changed from near white to near black. Each bay lit up as the visitor tested it. Caching alone still saved nothing. Adding a worker instead saved 500 ms. The five spans survived export and reimport at 1440, 390 and 320 px. The centered headline and three-bar symbol were back.
 
+A winter photography workshop offered another way to check the light. We repeated the hut and valley direction with the same seven images and `--seed 7`. In 30 minutes the new build took the dark timber through the top of the page and let a crop from the first lesson become the working surface for exposure. We followed that crop through a change in party size and a corrected draft. At 320 px a visitor still had to scroll to see the price and action.
+
 We replayed all 465 pairs of 31 saved desktop and phone reports. The earlier comparison suggested 12 pairs to inspect. Checking the relationship of the title to the picture on **both** screens added four. It found all three pairings of the last three dispatch openings and the matching sound portfolios. This used existing geometry with no additional rendering. We developed the comparison on these examples. They tell us what changed here, with no estimate of accuracy on other sites.
+
+Two further sound portfolios took 41 and 40 minutes with the same eight source files, facts, `--media work` and `--seed 3`. The first (`162d81d1`) connected adjacent sound prints through color. The second (`18ddbe75`) asked the builder to show the place or object behind the sound. Changing the facts recognized by the tool also changed its composition cue. This test cannot isolate the effect of one sentence.
+
+The ferry ramps lit in pitch order, the shuttle paused, a sunbeam crossed the glass and a clock chimed. We checked all four event states on seek, the layers during playback, selection through a collaborator, a copied link and its exact return. In both builds we compared decoded samples against both channels of every recording at 1440, 390 and 320 px. That checks the signal and the interface. A listening review is still needed.
+
+All four builders opened on the same ferry project, the first item in the supplied file. The new comparison raised no hint for the two fresh builds against each other, or the third against the second. The first screen of each still put the title at left and the large illustration at right on desktop, with the player underneath. Layout hints miss editorial repetition.
 
 The next reading report put the key story and both weekly results on the first phone screen. The numbers checked out. A continuous graphic got wider as the audience shrank from 2,189 to 1,570. Its caption defined each width as a share of the preceding count. We changed the direction to keep the visual scale constant and label step percentages separately.
 
