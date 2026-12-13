@@ -87,7 +87,7 @@
       "id": "time-cost",
       "cues": ["latency", "slow", "delay", "bottleneck", "trace", "tracing", "debugging", "profiling", "queue", "wartezeit", "langsam", "queues", "spans", "span", "slowest", "traces", "debug", "profiling tool", "opentelemetry", "latenz"],
       "join": "Leave the interval the person waits visibly uncompressed. Fit the explanation inside the time it refers to.",
-      "idea": "Lead with what the wait interrupts. Put example timings in the trace. Keep one time origin through the responsible span. Let people see which change helps.",
+      "idea": "Write a declarative headline about the job that stalls. Keep sample timings inside the trace on one clock. Let people discover which change helps.",
       "test": "Do the units and durations reconcile? The longest bar need not be the bottleneck when work overlaps."
     },
     {
@@ -300,7 +300,7 @@
     },
     {
       "id": "review",
-      "cues": ["review", "approve", "proof", "audit", "approval", "feedback", "moderation", "revision", "freigabe", "prüfung", "approvals", "reviewing", "proofs", "moderate", "versions"],
+      "cues": ["review", "approve", "proof", "audit", "approval", "feedback", "moderation", "revision", "freigabe", "prüfung", "approvals", "reviewing", "proofs", "moderate", "versions", "revisions", "versionen", "korrektur", "überarbeitung"],
       "join": "Let a reviewer return from a consequential difference to the whole item without losing selection or feedback.",
       "idea": "Place the decisive difference exactly where the reviewer is looking. Give the artifact more room than its metadata. Keep version, author, pending decision and recovery within reach.",
       "test": "Select a second item. Can an action meant for the previous one be submitted by mistake? Do comments remain attached to the right version?"

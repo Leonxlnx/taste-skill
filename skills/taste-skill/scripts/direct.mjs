@@ -110,6 +110,21 @@ const readings = [
   'Order groups by their effect on the result. Draw the evidence directly into those rows. Keep the selected row still while it explains its contribution.'
 ];
 
+// The same three panes appeared even when only a few letters needed checking.
+// These experiments need actual visual revisions. A single approval may have none.
+const revisions = [
+  'Make a working list of the requested changes. In every row put the note beside readable earlier and current details at equal scale. Open the full work in place.',
+  'Enlarge one disputed detail until it fills the workspace. Let the whole work beside it serve as a navigator. Keep that point fixed when exchanging versions.',
+  'Align two versions under one movable boundary. Start at the change that needs attention. Let the reviewer see either side on its own without dragging.',
+  'Place full versions on opposite sides of a shared margin. Use that space for the active note and point to both locations. Link the zoom and pan.',
+  'Give the current work the full width with its controls along one edge. Hold a key to see the previous state in place. Offer a persistent switch too.',
+  'Lead with the entire sequence of revisions. A shared point of inspection should reveal its history across every version. Make the current decision unambiguous.',
+  'Let the shape of the work decide which edge can hold feedback. Turn a tall pair into a stack for wide work. Preserve the same point and scale.',
+  'Give the whole pair a compact band across the top. Extend the changed area into a shared close-up below it. Let each region update the other.',
+  'Lay the active work out like a proof with notes in the nearest free margins. Keep the notes off the artwork. Reveal the matching old detail where each note sits.',
+  'Use two synchronized reading scales. Label the current version and frame the selected region. Let the comparison grow from that location without hiding the selection.'
+];
+
 // With no supplied reference, repeating the category noun invites the same stock object.
 // Change the physical premise or the actual workload. Its materials can supply color when
 // the identity is open. No invented inputs accompany a supplied asset or dataset.
@@ -208,7 +223,10 @@ export function direct(kind, brief, { media, variant = 0, seed: frameSeed = 0 } 
     row.hits.some(hit => !choice.hits.some(h => (' ' + h + ' ').includes(' ' + hit + ' ') ||
       (' ' + hit + ' ').includes(' ' + h + ' '))));
   const project = seed + '\n' + frameSeed;
-  const modes = choice.id === 'investigate' && media === 'data' ? readings : studies[kind];
+  const visualRevision = choice.id === 'review' && ['work', 'photo', 'ui'].includes(media) &&
+    / (revisions?|revised|versions|before and after|versionen|überarbeitung|entwürfe) /.test(facts);
+  const modes = visualRevision ? revisions :
+    choice.id === 'investigate' && media === 'data' ? readings : studies[kind];
   const frames = ranked(modes, 'view\n' + project, (s) => s);
   const prompt = !media && invention(kind, project, variant);
   const study = frames[variant % frames.length];

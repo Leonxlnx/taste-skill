@@ -46,7 +46,7 @@ For stories, **build the transition**. Follow a recognizable detail through a ch
 
 ## Cut the tells
 
-- Build identity from a working detail. Skip category pictograms. Take color from material. Choose a distinctive sans. Serif only for a supplied identity or explicit direction. No italic accent word, eyebrow, uppercase mono label or decorative 01/02/03. Set display lines by eye, two at most even on a phone. Contrast dense and quiet areas.
+- Give the name distinctive lettering. If the symbol could mark any competitor, drop it. Take color from material. Choose a distinctive sans. Serif only for a supplied identity or explicit direction. No italic accent word, eyebrow, uppercase mono label or decorative 01/02/03. Set display lines by eye, two at most even on a phone. Contrast dense and quiet areas.
 - Remove stock claims, repeated card trios, ornamental dividers, floating badges, glow and unrequested violet or neon. Keep interface icons one color. Preserve real status and data distinctions.
 - Use supplied or licensed photographs with one light and grade. Never mix photos with hand-drawn illustration. Use original code for diagrams, models and illustrations. No generated pictures. Identify stand-ins.
 - Lead with a specific finding. Name actions by their real outcome. Label samples. Never invent endorsements, results, install commands or successful submissions.

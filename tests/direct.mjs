@@ -31,6 +31,8 @@ const briefs = [
   ['dashboard', 'Review and resolve incoming support tickets in a queue', 'triage'],
   ['dashboard', 'Schedule bookings on a team calendar', 'resource'],
   ['dashboard', 'Review approval requests with feedback on proofs', 'review'],
+  ['dashboard', 'Compare artwork revisions', 'review'],
+  ['dashboard', 'Korrektur mehrerer Versionen', 'review'],
   ['dashboard', 'Compare orders and inventory against stock', 'reconcile'],
   ['dashboard', 'Observability, live incidents, uptime monitoring, logs', 'live'],
   ['dashboard', 'Map tracking fleet dispatch and routes', 'map'],
@@ -182,6 +184,28 @@ for (const brief of ['live incidents and logs', 'schedule bookings', 'desk', 'ca
   }
 }
 assert(!reportFrames.has(direct('dashboard', 'audience traffic analytics').study));
+// Activate comparisons only with visual material and evidence of multiple versions.
+const proofFrames = new Map();
+for (let seed = 0; seed < 180; seed++) {
+  const d = direct('dashboard', 'review artwork revisions and compare versions', { seed, media: 'work' });
+  assert.equal(d.id, 'review');
+  assert.match(d.test, /right version/);
+  assert(!d.prompt && !reportFrames.has(d.study));
+  proofFrames.set(d.study, (proofFrames.get(d.study) || 0) + 1);
+  longest = Math.max(longest, Buffer.byteLength(printDirection(d)));
+}
+assert.equal(proofFrames.size, 10);
+assert(Math.max(...proofFrames.values()) < 36);
+assert.equal(new Set(Array.from({ length: 10 }, (_, variant) =>
+  direct('dashboard', 'review artwork revisions and compare versions', { variant, media: 'work' }).study)).size, 10);
+for (const media of ['work', 'photo', 'ui']) {
+  assert(proofFrames.has(direct('dashboard', 'Korrektur mehrerer Versionen', { media }).study));
+  assert(!proofFrames.has(direct('dashboard', 'review a single proof', { media }).study));
+  assert(!proofFrames.has(direct('software', 'feedback on revisions', { media }).study));
+}
+for (const media of [undefined, 'data', 'type', 'film', 'model'])
+  assert(!proofFrames.has(direct('dashboard', 'audit versions and approve', { media }).study));
+
 assert(longest < 900, 'direction grew to ' + longest + ' bytes');
 assert.equal(direct('dashboard', 'weatherproof shelter').cues.length, 0, 'match whole words');
 const cmd = run('dashboard', 'support tickets confidential-customer-name', '--json', '--variant', '0');
@@ -197,4 +221,4 @@ for (const args of [['site', 'a', '--seed', '0x1'], ['site', 'a', '--seed', '429
   assert.equal(result.stdout, '');
 }
 assert.equal(run('--help').status, 0);
-console.log('ok - ' + briefs.length + ' jobs, ' + ids.size + ' reachable experiments, seven distributions, 36 sample prompts, at most ' + longest + ' bytes in sampled directions');
+console.log('ok - ' + briefs.length + ' jobs, ' + ids.size + ' reachable experiments, eight distributions, 36 sample prompts, at most ' + longest + ' bytes in sampled directions');
