@@ -43,6 +43,8 @@ A different prompt for the tracing demo suggested the dispatch of a green crate.
 
 The next reading report put the key story and both weekly results on the first phone screen. The numbers checked out. A continuous graphic got wider as the audience shrank from 2,189 to 1,570. Its caption defined each width as a share of the preceding count. We changed the direction to keep the visual scale constant and label step percentages separately.
 
+A separate 36-minute test pinned this revised experiment with `--seed 9` on `9b819d38` and the same data. The builder saw no previous designs or judgments. The new view used paired bars. We measured starts and finishes in the weekly view, the alternate metric and the Thursday selection. All plotted lengths matched the labelled count axis to within one CSS pixel at 1440, 390 and 320 px. The opening still shared its colors, headline structure and date controls with the preceding design. The comparison tool missed that resemblance. This targeted check is outside the table.
+
 **Movement.** Browser recordings tested what the stills implied. Shortening a noncritical operation in the tracer moved a branch without moving the finish. The next selection changed which branch finished last. The daylight lamp simply scrolled off the screen to make way for a different picture of the same book. The stills shared a prop. The movement taught us little. The next lamp carried the chosen metal into a large view of the machined edge. The seat search moved four individual seats into their place in the trace. Shortening a 720 ms price lookup saved nothing. Halving the 640 ms seat queue saved 320 ms.
 
 ## Checking time

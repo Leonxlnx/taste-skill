@@ -172,7 +172,7 @@ const material = {
   model: 'Use the real silhouette and plausible scale. Ground the object with contact, reflection and a convincing still fallback.',
   ui: 'Use the real interface vocabulary. Preserve the selected item, its content and the state of adjacent controls as the view changes.',
   data: 'Calculate first. Put the finding and its decisive comparison in the opening. Share a scale for like quantities. Verify bounds and totals.',
-  type: 'Make the wording and its spatial arrangement the material. Change scale at a real shift in meaning and compose narrow lines separately.'
+  type: 'Build around an actual letterform. Compose narrow lines separately. For variable fonts, verify axis tags and extremes in the file.'
 };
 
 const hash = (value) => createHash('sha256').update(value).digest().readUInt32BE();
