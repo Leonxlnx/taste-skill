@@ -94,7 +94,7 @@
       "id": "time-cost",
       "cues": ["latency", "slow", "delay", "bottleneck", "trace", "tracing", "debugging", "profiling", "queue", "wartezeit", "langsam", "queues", "spans", "span", "slowest", "traces", "debug", "profiling tool", "opentelemetry", "latenz"],
       "join": "Leave the interval the person waits visibly uncompressed. Fit the explanation inside the time it refers to.",
-      "idea": "Write a declarative headline about the job that stalls. Keep sample timings inside the trace on one clock. Let people discover which change helps.",
+      "idea": "Tell developers what they can diagnose. Show one stall first. Keep timings inside the sample on one clock. Let people discover which change helps.",
       "test": "Do the units and durations reconcile? The longest bar need not be the bottleneck when work overlaps."
     },
     {

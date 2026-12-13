@@ -146,6 +146,24 @@ assert.match(reading.test, /high power/);
 assert.match(reading.prompt, /low bridge/);
 assert.match(reading.study, /uninterrupted field/);
 
+// A marketing page must still explain a real stall before asking a visitor to debug it.
+// Try the vocabulary from a short independent build, including the control-heavy framing.
+const tracer = 'Open source distributed tracing, slow web requests across services queues and databases, OpenTelemetry';
+const intros = new Set();
+for (let seed = 0; seed < 180; seed++) {
+  const d = direct('software', tracer, { seed });
+  assert.equal(d.id, 'time-cost');
+  assert.match(d.idea, /diagnose/);
+  assert.match(d.test, /overlap/);
+  assert.doesNotMatch(d.study, /extend the lines|type and rules|entire opening to the live workspace/i);
+  intros.add(d.study);
+}
+assert.equal(intros.size, 10);
+const productViews = Array.from({ length: 10 }, (_, variant) =>
+  direct('product', 'running shoe', { variant, media: 'model' }).study);
+assert.equal(new Set(productViews).size, 10);
+assert(!productViews.some(s => s.includes('pass through a large')));
+
 // A second fact changes the work itself. Merely renaming or rephrasing a recognized
 // brief doesn't. No adjacent discipline is manufactured from a single ambiguous noun.
 for (const [kind, a, b] of [
