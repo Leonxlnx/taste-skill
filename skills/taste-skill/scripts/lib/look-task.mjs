@@ -117,7 +117,10 @@ async function locate({ step, center }) {
     target = el;
   }
   if (op === 'see') return reason('Expected element or text is missing from this view.');
-  if (!target) return reason('No visible target. Check the selector and responsive state.');
+  const labelHint = 'Tap the visible label for this radio or checkbox, for example label:has(#choice).';
+  const styled = el => el?.matches('input[type="radio"],input[type="checkbox"]') && el.labels?.length;
+  if (!target) return reason(matches.length === 1 && styled(matches[0]) ? labelHint :
+    'No visible target. Check the selector and responsive state.');
   if (blocked(target) || blocked(target.control)) return reason('Use a local control. Links, files, password fields and submissions are excluded.');
   if (target.matches(':disabled,[aria-disabled="true"]') || target.closest('[inert]')) return reason('The control is unavailable.');
   if (center) {
@@ -131,7 +134,7 @@ async function locate({ step, center }) {
   const x = (Math.max(0, r.left) + Math.min(innerWidth, r.right)) / 2;
   const y = (Math.max(0, r.top) + Math.min(innerHeight, r.bottom)) / 2;
   const hit = document.elementFromPoint(x, y);
-  if (!hit || !target.contains(hit)) return reason('Target center is covered or outside the view.');
+  if (!hit || !target.contains(hit)) return reason(styled(target) ? labelHint : 'Target center is covered or outside the view.');
   if (blocked(hit) || blocked(hit.closest('label')?.control) || blocked(hit.closest('button,input')))
     return reason('Use a local control. Links, files, password fields and submissions are excluded.');
   return { x, y };

@@ -204,12 +204,20 @@ node "<skill>/scripts/look.mjs" index.html --quick --task steps.json --name edit
 
 Open `.taste-skill/look/edit/story.jpg`. It includes the opening, each visible checkpoint and the first unmet step for each width. Check whether the image, wording, price or record changed as expected. A failed step returns exit 1. Check the selector too.
 
-- `tap` clicks or taps the center of one visible target, scrolling it into view if needed.
+To check several independent paths in one browser launch, repeat `--task` up to three times. Add `--strip` for the scroll study in the same run.
+
+```bash
+node "<skill>/scripts/look.mjs" index.html --strip --task steps.json --task undo.json --name review
+```
+
+This saves the scroll sheet as `story.jpg` and the two workflows as `task-1.jpg` and `task-2.jpg`. Without `--strip` the first task occupies `story.jpg`. Use the filenames in `report.json` under `taskSheets` for the current run. Each workflow gets fresh storage on each device. A failed step ends that path. The other paths still run.
+
+- `tap` clicks or taps the center of one visible target, scrolling it into view if needed. For a hidden radio, tap its visible label.
 - `see` checks a CSS selector in the viewport. An optional third string checks case-sensitive text. Use a narrow selector to distinguish a changed value from its old label.
 - `key` sends Tab, Shift+Tab, Enter, Escape, Space, Home, End or an arrow key such as ArrowDown.
 - `type` inserts sample text in a focused search field, text input or textarea.
 
-Use at most 24 steps and 8 checkpoints. End with `see`. Use only trusted static files with local assets, synthetic data and no live actions. This mode rejects server URLs and restricts requests from the test tab to the static preview. Pages can still run scripts. Keep secrets, live submissions and downloads out of the test. For a live development app, use its existing test environment.
+Use at most 24 steps and 8 checkpoints per task. End with `see`. Use only trusted static files with local assets, synthetic data and no live actions. This mode rejects server URLs and restricts requests from the test tab to the static preview. Pages can still run scripts. Keep secrets, live submissions and downloads out of the test. For a live development app, use its existing test environment.
 
 ## Earlier kit builds
 

@@ -186,10 +186,16 @@ export function summarize(report, out) {
   }
   const lines = [...byCode.values()].sort((a, b) => a.level.localeCompare(b.level));
   const broken = lines.some(f => f.level === 'fix');
-  const tasks = report.views.filter(v => v.task).map(v => v.width + 'px ' + v.task.completed + '/' + v.task.steps);
+  const tasks = (report.taskSheets || []).map((file, i) => {
+    const counts = report.views.flatMap(v => {
+      const t = v.tasks ? v.tasks[i] : v.task;
+      return t ? [v.width + 'px ' + t.completed + '/' + t.steps] : [];
+    });
+    return 'Task ' + (i + 1) + ' — ' + counts.join(', ') + '. Review ' + file + '.';
+  });
   const message = [
     'Looked at ' + report.views.map(v => v.width).join(', ') + 'px in ' + (report.elapsedMs / 1000).toFixed(1) + 's. Open ' + out.replaceAll('\\', '/') + '/story.jpg, desktop.jpg and phone.jpg.',
-    tasks.length && 'Task steps completed — ' + tasks.join(', ') + '. Review each checkpoint in the sheet.',
+    ...tasks,
     ...lines.slice(0, 8).map(f => f.level.toUpperCase() + ' ' + f.code + ' ' + [...f.widths].join('/') + ' ' + f.where + ' — ' + f.what),
     lines.length > 8 && 'Also in report.json — ' + lines.slice(8).map(f => f.code).join(', ') + '.',
     report.similarity?.inspect && 'REVIEW ' + (report.similarity.reason || 'Similar opening or rhythm.') + ' Compare both sheets. Does this job justify the same composition?',

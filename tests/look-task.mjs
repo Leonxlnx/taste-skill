@@ -38,11 +38,16 @@ try {
   assert.throws(() => readTask(file), /Invalid task JSON/);
   write(valid);
   assert.deepEqual(readTask(file), valid);
-  for (const args of [['http://127.0.0.1:5532'], ['index.html', '--strip']]) {
-    const result = await test([...args, '--task', file], 2);
+  for (const extra of [[], ['--strip', '--task', file]]) {
+    const result = await test(['http://127.0.0.1:5532', '--task', file, ...extra], 2);
     assert.match(result.stderr, /local HTML file/);
   }
-  console.log('ok - bounded step format and checkpoints, URL and scroll option rejected');
+  const plan = ['--task', file];
+  const tooMany = await test(['index.html', ...plan, ...plan, ...plan, ...plan], 2);
+  assert.match(tooMany.stderr, /at most three/);
+  const later = await test(['index.html', ...plan, '--task', 'bad.txt'], 2);
+  assert.match(later.stderr, /JSON file/);
+  console.log('ok - bounded tasks and checkpoints, offline files only, validate the full batch before launch');
   if (!process.argv.includes('--no-browser')) {
     const page = '<!doctype html><html lang="en"><title>Materials</title>' +
       '<meta name="viewport" content="width=device-width, initial-scale=1">' +
@@ -50,6 +55,7 @@ try {
       '#hidden{display:block;margin-top:100px}#off{position:absolute;top:200vh}</style>' +
       '<label>Filter <input type="search" id="filter"></label><p id="count"></p>' +
       '<button id="open">Show material</button><dialog><p>Oak panel</p><button>Close</button></dialog>' +
+      '<label><input id="choice" type="radio" hidden>Warm finish</label><span id="picked"></span>' +
       '<p id="queue">Waiting</p><div id="cut"><span id="hidden">lost detail</span></div>' +
       '<button id="start">Start</button><form><button id="order">Order</button></form><p id="off">lost detail</p>' +
       '<script>const q=s=>document.querySelector(s);' +
@@ -57,6 +63,7 @@ try {
       'localStorage.setItem("arrived","true");' +
       'q("#filter").oninput=e=>q("#count").textContent=e.target.value;' +
       'q("#open").onclick=()=>q("dialog").showModal();' +
+      'q("#choice").onchange=()=>q("#picked").textContent="Warm";' +
       'q("#start").onclick=()=>{ q("#queue").textContent="Transient";setTimeout(()=>q("#queue").textContent="Done",190) };' +
       '</script></html>';
     fs.writeFileSync(path.join(root, 'index.html'), page);
@@ -89,6 +96,44 @@ try {
     }
     console.log('ok - reject submit, transient confirmation, clipped content and a control behind a modal');
 
+    const another = (name, steps) => {
+      const fixture = path.join(root, name + '.json');
+      fs.writeFileSync(fixture, JSON.stringify(steps));
+      return ['--task', fixture];
+    };
+    const sheets = files => {
+      for (const name of files) {
+        const image = fs.readFileSync(path.join(root, '.taste-skill', 'look', name));
+        assert.equal(image.readUInt16BE(), 0xffd8);
+        assert(image.length > 3000);
+      }
+    };
+    const pick = another('pick', [['tap','label:has(#choice)'],['see','#picked','Warm']]);
+    const hidden = another('hidden', [['tap','#choice'],['see','#picked','Warm']]);
+    write(valid);
+    const batch = await test(['index.html', '--quick', ...plan, ...hidden, ...pick, '--json'], 1);
+    const report = JSON.parse(batch.stdout);
+    assert.deepEqual(report.taskSheets, ['story.jpg', 'task-2.jpg', 'task-3.jpg']);
+    sheets(report.taskSheets);
+    assert(!batch.stdout.includes(prompt) && !batch.stdout.includes('Warm finish'));
+    for (const view of report.views) {
+      assert(!view.task);
+      assert.deepEqual(view.tasks.map(t => t.completed), [9,0,2]);
+      assert.deepEqual(view.tasks[2].checkpoints, [2]);
+      const broken = view.findings.filter(f => f.level === 'fix');
+      assert.equal(broken.length, 1);
+      assert.match(broken[0].where, /task 2 step 1/);
+      assert.match(broken[0].what, /visible label/);
+    }
+    const combo = await test(['index.html', '--strip', ...pick, '--json'], 0);
+    const proof = JSON.parse(combo.stdout);
+    assert.deepEqual(proof.taskSheets, ['task-1.jpg']);
+    sheets(['story.jpg', ...proof.taskSheets]);
+    assert.deepEqual(proof.views.map(v => v.task?.completed), [2,2,undefined,undefined,undefined]);
+    assert(proof.views.slice(0,2).every(v => v.frames.length > 1));
+    assert(proof.views.every(v => !v.findings.some(f => f.level === 'fix')));
+    console.log('ok - fresh state per workflow, numbered sheets, failure isolation and preserved scroll views');
+
     // Sentinel receiving zero requests matters as much as the client's blocked-request notice.
     let hits = 0;
     const other = createStaticServer(root);
@@ -106,6 +151,10 @@ try {
       fs.writeFileSync(path.join(root, 'index.html'), blocked);
       const offline = await task([['tap','#probe'],['see','#queue','Blocked']], 0);
       assert(offline.every(view => view.findings.some(f => f.code === 'offline')));
+      const together = await test(['index.html', '--strip', '--quick', ...pick, ...plan], 0);
+      assert.match(together.stdout, /Task 1 .*task-1\.jpg/);
+      assert.match(together.stdout, /Task 2 .*task-2\.jpg/);
+      assert.match(together.stdout, /REVIEW offline/);
       assert.equal(hits, 0);
     } finally { await new Promise(resolve => other.close(resolve)); }
     console.log('ok - request guard blocks writes and a second local origin');

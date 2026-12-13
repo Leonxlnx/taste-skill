@@ -15,10 +15,13 @@
   sets extra milliseconds before sampling each view (0 to 5000). --json prints the report.
   Writes .taste-skill/look[/name]/{desktop,phone,story}.jpg and report.json in the working directory.
   --against compares geometry, light and accent with a previous report. Inspect any resemblance.
-  --task path.json replaces the scroll strip with desktop clicks, phone taps and visible checkpoints.
+  --task path.json captures a workflow on desktop and phone. Repeat for up to three independent
+  workflows in one browser. Each starts in a fresh context. Add --strip to save scroll views too.
+  story.jpg holds the scroll views when requested or the first task otherwise. Each additional
+  sheet is task-N.jpg, numbered by argument order. Use the filenames in the current report.
   Only for a trusted, fully offline HTML fixture with no live actions. Do not use a server URL.
   Example: [["tap","#details"],["see","dialog[open]","Shipping"],["key","Escape"],["see","#details:focus"]]
-  tap one visible CSS target. see a selector, optionally with a text fragment. type inserts sample text
+  tap one visible CSS target (the label for a hidden radio). see a selector, optionally with a text fragment. type inserts sample text
   in a focused plain text field. key supports Tab, Shift+Tab, Enter, Escape, Space, Home, End and arrows
   (ArrowRight etc.). End with see. Up to 24 steps and 8 checkpoints. Never include private data.
   Exit 1 for observed breakage or a failed step, 2 for an incomplete run, 0 otherwise. No taste score.
@@ -45,7 +48,7 @@ function options() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
     root: { type: 'string' }, name: { type: 'string' }, kind: { type: 'string', default: 'site' },
     quick: { type: 'boolean' }, strip: { type: 'boolean' }, wait: { type: 'string', default: '0' },
-    json: { type: 'boolean' }, against: { type: 'string' }, task: { type: 'string' }, assets: { type: 'string' }
+    json: { type: 'boolean' }, against: { type: 'string' }, task: { type: 'string', multiple: true }, assets: { type: 'string' }
   } });
   if (values.name !== undefined && !/^[a-z0-9][a-z0-9_-]{0,47}$/i.test(values.name))
     throw Error('--name takes a short folder name with letters, digits, - or _.');
@@ -59,8 +62,9 @@ function options() {
   if (!kinds.includes(values.kind)) throw Error('Unknown --kind. Use ' + kinds.join(', ') + '.');
   if (!/^\d+$/.test(values.wait) || Number(values.wait) > 5000) throw Error('--wait takes 0 to 5000 milliseconds.');
   if (values.task !== undefined) {
-    if (values.strip || /^[a-z][\w+.-]*:\/\//i.test(positionals[0])) throw Error('Use --task on a local HTML file without --strip.');
-    values.task = readTask(values.task);
+    if (/^[a-z][\w+.-]*:\/\//i.test(positionals[0])) throw Error('Use --task on a local HTML file.');
+    if (values.task.length > 3) throw Error('Use at most three --task files per run.');
+    values.task = values.task.map(readTask);
   }
   let previous;
   if (values.against !== undefined) {
@@ -188,7 +192,8 @@ async function move({ to, track }) {
   return { y, hold };
 }
 
-async function measure(browser, tab, url, size, options, frames, photos, clock) {
+async function measure(browser, tab, url, size, options, pass, photos, clock) {
+  const { task, frames } = pass;
   const started = Date.now();
   const [width, height] = size;
   const mobile = width < 600;
@@ -218,7 +223,7 @@ async function measure(browser, tab, url, size, options, frames, photos, clock) 
     if (ready.fontsPending) view.findings.push({ level: 'review', code: 'font', where: 'page', what: 'Fonts were still loading. Check the capture against the final type.' });
     view.inspectMs = Date.now() - started;
     if (shots) {
-      const points = options.task ? [0] : positions(height, view.scroll, mobile, options.strip);
+      const points = task ? [0] : positions(height, view.scroll, mobile, options.strip);
       view.frames = [];
       const track = !!options.strip && options.kind !== 'dashboard' && points.length >= 3;
       for (const point of points) {
@@ -226,16 +231,16 @@ async function measure(browser, tab, url, size, options, frames, photos, clock) 
         const { y, hold } = point || track ? await run(move, { to: point, track }) : { y: 0 };
         const scaled = point && !mobile ? { clip: { x: 0, y, width, height, scale: 0.4 } } : {};
         const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: point === 0 ? 90 : 78, ...scaled });
-        if (point === 0) photos[mobile ? 'phone' : 'desktop'] = Buffer.from(data, 'base64');
-        frames.push({ width, height, y, data, hold, ...(options.task && { step: 0 }) });
+        if (point === 0 && pass.name === 'story') photos[mobile ? 'phone' : 'desktop'] = Buffer.from(data, 'base64');
+        frames.push({ width, height, y, data, hold, ...(task && { step: 0 }) });
         view.frames.push(y);
       }
-      if (options.task) {
+      if (task) {
         const capture = async (step, failed) => {
           const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: 82 });
           frames.push({ width, height, step, failed, data });
         };
-        await tryTask({ call, run, mobile, steps: options.task, capture, clock, view });
+        await tryTask({ call, run, mobile, steps: task, capture, clock, view });
       }
     }
     if (requests?.blocked()) view.findings.push({
@@ -258,7 +263,10 @@ async function run(options) {
   const proof = options.assets && await import('./lib/look-assets.mjs');
   const files = proof && proof.collectAssets(options.assets);
   const service = files ? {} : await serve(options);
-  const views = [], frames = [], photos = {};
+  const views = [], photos = {};
+  const passes = (options.task || []).map((task, index) => ({ task, index: index + 1, frames: [] }));
+  if (!passes.length || options.strip) passes.unshift({ frames: [] });
+  passes.forEach((pass, i) => { pass.name = i ? 'task-' + pass.index : 'story'; });
   let browser, readyMs, sampledMs;
   const clock = deadline({ name: 'look', page: 'the local view', ms: 120000, stop: () => browser?.kill(true) });
   try {
@@ -279,26 +287,56 @@ async function run(options) {
     const shared = options.task ? null : await tabFor();
     readyMs = Date.now() - start;
     for (const size of options.quick ? sizes.slice(0, 2) : sizes) {
-      // A choice stored by the desktop task must not be waiting in the phone's cart.
-      let context;
-      try {
-        if (options.task) {
-          context = (await browser.call('Target.createBrowserContext')).browserContextId;
-          await browser.call('Browser.setDownloadBehavior', { behavior: 'deny', browserContextId: context });
+      const workflows = [];
+      let view;
+      // Only desktop and phone run the workflows. Never carry cookies, cart or storage
+      // between actions, viewports or scroll proof. Reuse Chrome, not a document.
+      for (const pass of (size[0] === 1440 || size[0] === 390) ? passes : [passes[0]]) {
+        let context;
+        try {
+          if (options.task) {
+            context = (await browser.call('Target.createBrowserContext')).browserContextId;
+            await browser.call('Browser.setDownloadBehavior', { behavior: 'deny', browserContextId: context });
+          }
+          const tab = shared || await tabFor(context);
+          const sample = await measure(browser, tab, service.url, size, options, pass, photos, clock);
+          if (sample.task) {
+            workflows.push(sample.task);
+            if (options.task.length > 1) for (const f of sample.findings) {
+              if (f.code === 'task') f.where = 'task ' + pass.index + ' ' + f.where;
+            }
+          }
+          if (!view) view = sample;
+          else {
+            view.elapsedMs += sample.elapsedMs;
+            view.inspectMs += sample.inspectMs;
+            for (const f of sample.findings) {
+              if (!view.findings.some(g => g.code === f.code && g.where === f.where && g.what === f.what)) view.findings.push(f);
+            }
+          }
+        } finally {
+          if (context) await browser.call('Target.disposeBrowserContext', { browserContextId: context });
         }
-        const tab = shared || await tabFor(context);
-        views.push(await measure(browser, tab, service.url, size, options, frames, photos, clock));
-      } finally {
-        if (context) await browser.call('Target.disposeBrowserContext', { browserContextId: context });
       }
+      if (workflows.length === 1) view.task = workflows[0];
+      if (workflows.length > 1) {
+        delete view.task;
+        view.tasks = workflows;
+      }
+      views.push(view);
     }
     sampledMs = Date.now() - start;
     if (shared) await shared.close();
-    clock.step('contact sheet');
-    // Build the sheet in a new empty document, never in the inspected project.
+    // Build the sheets in an empty document, never in the inspected project.
     const empty = await openTab(browser);
-    const contact = await empty.evaluate(sheet, frames);
-    photos.story = Buffer.from(contact.jpeg, 'base64');
+    let contact;
+    for (const pass of passes) {
+      clock.step(pass.name + ' sheet');
+      const result = await empty.evaluate(sheet, pass.frames);
+      photos[pass.name] = Buffer.from(result.jpeg, 'base64');
+      pass.frames.length = 0;
+      contact ||= result;
+    }
     if (contact.opening) Object.assign(views[0].shape, lightPattern(Buffer.from(contact.opening, 'base64')));
     for (const view of views) {
       const samples = contact.samples.filter(f => f.width === view.width);
@@ -318,6 +356,7 @@ async function run(options) {
   }
   const similarity = options.previous ? compareLayouts(views, options.previous.views) : undefined;
   const report = { format: 'taste-look/1', kind: options.kind, views, similarity, readyMs, sampledMs, elapsedMs: Date.now() - start };
+  if (options.task) report.taskSheets = passes.filter(p => p.task).map(p => p.name + '.jpg');
   const { message, broken } = summarize(report, out);
   for (const [name, data] of Object.entries(photos)) writeFile(path.join(out, name + '.jpg'), data);
   writeJson(path.join(out, 'report.json'), report);
