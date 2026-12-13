@@ -5,7 +5,7 @@
 // holds 2 to 4 with a new beat about every screen (3 or 4 beats), its picture in the grid, the big moment a stretch of
 // those screens, never extra (clean-4 item 1, r22: Feld's brewhouse held 5 screens for two photos, Osteria 5 screens of
 // pasta at nearly full width; it was 4 to 8 with a beat every 1.5). The gate's motion-hold reads the same (clean-4 kit).
-// Static: SKILL.md rule 5, references/motion.md (How long a stage holds and Never), references/architecture.md,
+// Static: references/kit.md rule 5, references/motion.md (How long a stage holds and Never), references/architecture.md,
 // references/gate.md and the gate's motion-hold check (its text and its thresholds) say the same.
 //   node tests/hold-rule.mjs
 import assert from 'node:assert/strict';
@@ -18,15 +18,15 @@ const SK = path.join(root, 'skills', 'taste-skill');
 const read = (p) => fs.readFileSync(path.join(SK, p), 'utf8').replace(/\r\n/g, '\n');
 const ok = (m) => console.log('ok - ' + m);
 
-// SKILL.md, house rule 5 (clean-2: the short SKILL.md states the numbers in one rule; motion.md below holds the full text)
-const skill = read('SKILL.md');
+// references/kit.md, house rule 5 (clean-2: the short references/kit.md states the numbers in one rule; motion.md below holds the full text)
+const skill = read('references/kit.md');
 const r5 = skill.slice(skill.indexOf('5. **One motion idea'), skill.indexOf('6. **One picture language'));
-assert.ok(r5.length > 100, 'SKILL.md: rule 5 not found');
-assert.match(r5, /holds 2 to 4 screens with a new beat about every screen \(3 or 4 beats\)/, 'SKILL.md rule 5: the held stage');
-assert.match(r5, /its picture in the grid \(a held column of 6 or 7 of the 12 columns, at most 55% of the screen, or the product window at its own width\), never edge to edge for the whole hold \(a picture wider than 55% holds 1\.5 screens at most\)/, 'SKILL.md rule 5: the held picture in the grid');
-assert.match(r5, /the big moment inside it[^.]*over 1 to 3 screens of scroll/, 'SKILL.md rule 5: the big moment inside the held stage');
-assert.match(r5, /A pinned move or scene outside a held stage holds 1 to 3 screens \(`motion\.md`, How long a stage holds\)/, 'SKILL.md rule 5: a pinned move');
-ok('SKILL.md rule 5: the held stage 2 to 4 screens, a beat about every screen, its picture in the grid; the big moment 1 to 3 of those; a pinned move 1 to 3');
+assert.ok(r5.length > 100, 'references/kit.md: rule 5 not found');
+assert.match(r5, /holds 2 to 4 screens with a new beat about every screen \(3 or 4 beats\)/, 'references/kit.md rule 5: the held stage');
+assert.match(r5, /its picture in the grid \(a held column of 6 or 7 of the 12 columns, at most 55% of the screen, or the product window at its own width\), never edge to edge for the whole hold \(a picture wider than 55% holds 1\.5 screens at most\)/, 'references/kit.md rule 5: the held picture in the grid');
+assert.match(r5, /the big moment inside it[^.]*over 1 to 3 screens of scroll/, 'references/kit.md rule 5: the big moment inside the held stage');
+assert.match(r5, /A pinned move or scene outside a held stage holds 1 to 3 screens \(`motion\.md`, How long a stage holds\)/, 'references/kit.md rule 5: a pinned move');
+ok('references/kit.md rule 5: the held stage 2 to 4 screens, a beat about every screen, its picture in the grid; the big moment 1 to 3 of those; a pinned move 1 to 3');
 
 // motion.md
 const motion = read('references/motion.md');
@@ -50,7 +50,7 @@ assert.match(arch, /The held picture stands in the grid \(a held column of\s+6 o
 const sdeal = read('scripts/scene-deal.mjs'), start = read('scripts/start.mjs');
 assert.match(sdeal, /where it is held, 2 to 4 screens with a new beat about every screen \(3 or 4 beats\)/, 'scene-deal.mjs bigLines: the held piece');
 assert.match(start, /held 2 to 4 screens with a new beat about every screen \(3 or 4 beats\), its picture in the grid/, 'start.mjs: the big moment line of a held architecture');
-for (const [file, text] of [['SKILL.md', skill], ['references/architecture.md', arch], ['scripts/scene-deal.mjs', sdeal], ['scripts/start.mjs', start]]) assert.ok(!/4 to 8 screens|every 1\.5 screens/.test(text), file + ' still says 4 to 8 screens or a beat every 1.5');
+for (const [file, text] of [['references/kit.md', skill], ['references/architecture.md', arch], ['scripts/scene-deal.mjs', sdeal], ['scripts/start.mjs', start]]) assert.ok(!/4 to 8 screens|every 1\.5 screens/.test(text), file + ' still says 4 to 8 screens or a beat every 1.5');
 ok('references/architecture.md and the deal (scene-deal.mjs, start.mjs): the held stage 2 to 4 screens, its picture in the grid, a single pinned move 1 to 3');
 
 // gate.md and the check

@@ -44,7 +44,7 @@ const files = all.filter((a) => a.file);
   for (const a of all) assert.ok(ref.includes('`' + a.id + '`'), 'architecture.md does not name ' + a.id);
   assert.ok(ref.includes('data-ar-filler') && ref.includes('data-ar-view') && ref.includes('data-ar-smooth'));
   assert.ok(!/https?:\/\//.test(ref), 'a URL in architecture.md');
-  assert.ok(fs.readFileSync(path.join(skill, 'SKILL.md'), 'utf8').includes('architecture.md'), 'SKILL.md does not point to architecture.md');
+  assert.ok(fs.readFileSync(path.join(skill, 'references/kit.md'), 'utf8').includes('architecture.md'), 'references/kit.md does not point to architecture.md');
   ok(`index.json: ${all.length} architectures, ${files.length} skeletons on disk, fillers marked, the reference names each`);
 }
 

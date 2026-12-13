@@ -93,7 +93,7 @@ ok(ix.overused.faces.includes('Inter') && ix.overused.instead.length >= 6, 'over
 // 4. the reference and its pointers
 const ref = fs.readFileSync(path.join(skill, 'references', 'type-elements.md'), 'utf8');
 ok(ref.includes('type.mjs wordmark') && !/—/.test(ref), 'type-elements.md explains the wordmark');
-ok(fs.readFileSync(path.join(skill, 'SKILL.md'), 'utf8').includes('type-elements.md'), 'SKILL.md points to it');
+ok(fs.readFileSync(path.join(skill, 'references/kit.md'), 'utf8').includes('type-elements.md'), 'references/kit.md points to it');
 ok(T.googleCss('Bricolage Grotesque', { weight: 800, opsz: 96 }).endsWith('family=Bricolage+Grotesque:opsz,wght@96,800'), 'Google Fonts axes in order');
 // 5. check: a page in headless Chrome (skipped without a browser or a system face)
 const { findBrowser } = await import(pathToFileURL(path.join(skill, 'scripts', 'lib', 'browser.mjs')).href);

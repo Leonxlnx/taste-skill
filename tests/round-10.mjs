@@ -282,8 +282,8 @@ if (want('art')) {
     assert.match(artLine(brief), /^the client's own artwork, named in the brief as supplied files/, brief);
   }
   assert.match(artLine('A habit app; the client supplies its illustrations of the pebble mascot', 'software'), /^the client's own artwork/);
-  assert.match(fs.readFileSync(path.join(SKILL, 'SKILL.md'), 'utf8'), /files the client supplied, never a style the brief names/);
-  ok('--has art holds only for art the brief says the client supplies; a style it names (pixel art, line art, 16-bit art) is left out, and the plan and SKILL.md say so');
+  assert.match(fs.readFileSync(path.join(SKILL, 'references/kit.md'), 'utf8'), /files the client supplied, never a style the brief names/);
+  ok('--has art holds only for art the brief says the client supplies; a style it names (pixel art, line art, 16-bit art) is left out, and the plan and references/kit.md say so');
 }
 
 // ---------------------------------------------------------------- weights 400 and 500 in the kit (fix-16b, item 5)

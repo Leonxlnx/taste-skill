@@ -223,14 +223,14 @@ if (want('dealt-layouts') && browser) {
 // ---------------------------------------------------------------- 2: a phone as the product view
 // r8 Pebble (a phone-only app): its phone in the hero was told view-thin against the 880 x 480 hero-window rule, which
 // a phone cannot meet. A portrait view now has its own minimum (PHONE_VIEW, 300 x 600 at 1440, its screen filled), in
-// the check and in compose.md, craft.md and SKILL.md. The craft pair's finished phone passes; its crude phone is told.
+// the check and in compose.md, craft.md and references/kit.md. The craft pair's finished phone passes; its crude phone is told.
 if (want('phone-view')) {
   const { PHONE_VIEW } = await import('../skills/taste-skill/scripts/craft-checks.mjs');
   assert.deepEqual(PHONE_VIEW, { w: 300, h: 600 });
-  for (const [file, re] of [['references/compose.md', /300 × 600px at 1440 with its screen filled/], ['SKILL.md', /a phone as the view at least 300 × 600px, its screen filled/], ['references/craft.md', /A phone is at least 300 × 600 px at 1440, its screen filled/]]) {
+  for (const [file, re] of [['references/compose.md', /300 × 600px at 1440 with its screen filled/], ['references/kit.md', /a phone as the view at least 300 × 600px, its screen filled/], ['references/craft.md', /A phone is at least 300 × 600 px at 1440, its screen filled/]]) {
     assert.match(fs.readFileSync(path.join(SKILL, file), 'utf8'), re, file + ' gives the phone view its minimum');
   }
-  ok('one phone-view minimum: PHONE_VIEW, compose.md, craft.md and SKILL.md say 300 x 600 at 1440');
+  ok('one phone-view minimum: PHONE_VIEW, compose.md, craft.md and references/kit.md say 300 x 600 at 1440');
   if (browser) {
     const pair = fs.readFileSync(path.join(SKILL, 'assets/craft/pairs/phone-app.html'), 'utf8');
     const styles = [...pair.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
@@ -265,8 +265,8 @@ if (want('phone-view')) {
 if (want('control-progress')) {
   const motionMd = fs.readFileSync(path.join(SKILL, 'references/motion.md'), 'utf8');
   assert.match(motionMd, /data-m-progress="#wall-slider"/);
-  assert.match(fs.readFileSync(path.join(SKILL, 'SKILL.md'), 'utf8'), /Show the result of the visitor’s action with `data-m-progress`/);
-  ok('motion.md documents the control-driven progress; SKILL.md\'s signature line names it');
+  assert.match(fs.readFileSync(path.join(SKILL, 'references/kit.md'), 'utf8'), /Show the result of the visitor’s action with `data-m-progress`/);
+  ok('motion.md documents the control-driven progress; references/kit.md\'s signature line names it');
   if (browser) {
     const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Kestrel: the wall, twice</title><link rel="stylesheet" href="assets/system.css"></head><body><main>
 <section data-own="wall" id="wall"><div class="wrap"><h2>One wall, twice</h2>
@@ -359,7 +359,7 @@ if (want('has-art')) {
   const named = plan('A habit app for iPhone and Android; the client supplies its illustrations of the pebble mascot');
   assert.equal(named.p.palette, 'art', 'artwork the brief names is planned on');
   assert.match(named.out, /^  art +the client's own artwork, named in the brief/m);
-  assert.match(fs.readFileSync(path.join(SKILL, 'SKILL.md'), 'utf8'), /`art` is the client's own artwork in hand, named in the brief, never art you will draw/);
+  assert.match(fs.readFileSync(path.join(SKILL, 'references/kit.md'), 'utf8'), /`art` is the client's own artwork in hand, named in the brief, never art you will draw/);
   ok('--has art is planned only when the brief names the client\'s artwork, and the plan says what it means');
 }
 

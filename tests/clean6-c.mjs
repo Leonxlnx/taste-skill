@@ -314,7 +314,7 @@ ${script ? '<script type="module" src="assets/layout/heroes-b.js"></script>' : '
       assert.ok(!a.mistakes.some((m) => /^a lead or small print/.test(m)) && a.mistakes.some((m) => /a lead of more than one line/.test(m)), 'caption-bar: its mistakes still forbid the lead its job asks for');
       const out = execFileSync(process.execPath, [path.join(assets, 'layout', 'deal.mjs'), '--type', 'service', '--has', 'photo', '--hero', 'caption-bar'], { cwd: work, encoding: 'utf8', env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
       assert.match(out, /at most 30 characters: one line at 1440 at this size \(the template sets it on one line\), and two lines at most at every narrower width/, 'the hero size line of a one-line template');
-      assert.match(read(path.join(skill, 'SKILL.md')), /the h1 two lines at most at every width \(a one-line hero template keeps it on one line at 1440/, 'SKILL.md house rule 1 says both');
+      assert.match(read(path.join(skill, 'references/kit.md')), /the h1 two lines at most at every width \(a one-line hero template keeps it on one line at 1440/, 'references/kit.md house rule 1 says both');
       ok('item 3d, 3f: caption-bar keeps its one-line lead; the hero size line and house rule 1 say one line at 1440 and two at most');
     }
 

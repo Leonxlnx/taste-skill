@@ -108,12 +108,12 @@ const { dealBig, MOVE_ATTRS } = await lib('library.mjs');
   const off = dealt.filter((s) => !holdOk(s)).map((s) => s.id + ' ' + s.hold);
   assert.deepEqual(off, [], 'dealt scenes whose hold is outside the rule: ' + off.join(', '));
   assert.ok(!holdOk({ id: 'x', hold: 0.8 }) && !holdOk({ id: 'x', hold: 4 }) && holdOk({ id: 'x', hold: 1 }));
-  for (const f of ['SKILL.md', 'references/motion.md', 'scripts/rule-checks.mjs', 'scripts/start.mjs']) {
+  for (const f of ['references/kit.md', 'references/motion.md', 'scripts/rule-checks.mjs', 'scripts/start.mjs']) {
     const t = fs.readFileSync(path.join(SKILL, f), 'utf8');
     assert.ok(/over 1 to 3 screens of scroll/.test(t) && !/over 1\.5 to 3 screens/.test(t), f + ' states another hold than 1 to 3 screens');
   }
   assert.match(fs.readFileSync(path.join(SKILL, 'references/scenes.md'), 'utf8'), /one scene holds 1 to 3 screens of scroll in all/);
-  ok(dealt.length + ' dealt scenes hold 1 to 3 screens (a route or a room walk longer), and SKILL.md, motion.md, scenes.md, the gate and the plan state that rule');
+  ok(dealt.length + ' dealt scenes hold 1 to 3 screens (a route or a room walk longer), and references/kit.md, motion.md, scenes.md, the gate and the plan state that rule');
 }
 
 if (!browser) { console.log('motion-big: the browser part was left out (--no-browser)'); process.exit(0); }

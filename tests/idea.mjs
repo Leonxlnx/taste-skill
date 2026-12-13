@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The idea check (SKILL.md step 3): idea-check.mjs on a section plan and its notes, and the gate's two findings from
+// The idea check (references/kit.md step 3): idea-check.mjs on a section plan and its notes, and the gate's two findings from
 // lib/idea.mjs, each both ways.
 //  1. a generic row (a split beside a photograph, a testimonial slider, a FAQ, a closing band) is called generic with its
 //     share of the studied sites and alternatives that exist; an own row is called own with the blocks that build it
@@ -180,7 +180,7 @@ const known = new Set([...lib.moves.map(m => m.id), ...lib.blocks.map(b => b.id)
   const gate = fs.readFileSync(path.join(SKILL, 'scripts/gate.mjs'), 'utf8');
   assert.match(gate, /ideaGateChecks\(dot, SKILL, html \|\| renderedHtml\)/, 'gate.mjs does not run the idea check on the page');
   assert.match(gate, /'idea\.md','idea\.json'/, 'the gate fingerprint does not cover idea.md and idea.json');
-  for (const f of ['SKILL.md', 'references/gate.md']) assert.match(fs.readFileSync(path.join(SKILL, f), 'utf8'), /idea-missing/, f + ' does not name idea-missing');
+  for (const f of ['references/kit.md', 'references/gate.md']) assert.match(fs.readFileSync(path.join(SKILL, f), 'utf8'), /idea-missing/, f + ' does not name idea-missing');
   ok('the row, signature and idea parsers; gate.mjs runs the check and fingerprints idea.md and idea.json');
 }
 
@@ -235,13 +235,13 @@ const known = new Set([...lib.moves.map(m => m.id), ...lib.blocks.map(b => b.id)
   ok('what is built: icon cards, photo cards, a zigzag, a logo row, a quote slider, a price table and a closing band are read from the page; a row called own and built as one FAILs idea-generic unless an Unlike line keeps it');
 }
 // fix-21 item 4: the count blocks say what the gate then holds them to (r12 Ostra: idea-check offered data-m-count for a
-// price, the gate FAILed it as count-text), and --carry photos has one definition in SKILL.md and scenes.md
+// price, the gate FAILed it as count-text), and --carry photos has one definition in references/kit.md and scenes.md
 {
   const blocks = JSON.parse(fs.readFileSync(path.join(SKILL, 'library/blocks.json'), 'utf8'));
   const list = Array.isArray(blocks) ? blocks : blocks.blocks;
   for (const id of ['attr:data-m-count', 'attr:data-reveal=count']) assert.match(list.find(b => b.id === id)?.does || '', /never a year or a price/, id + ' does not say a price never counts');
   const same = /`photos` for photographs that carry the page[\s\S]{0,12}the client's own, or the verified stand-ins `--has photo` lists/;
-  for (const f of ['SKILL.md', 'references/scenes.md']) assert.match(fs.readFileSync(path.join(SKILL, f), 'utf8'), same, f + ' defines --carry photos another way');
-  ok('the count blocks say a year or a price never counts; --carry photos is defined once, the same in SKILL.md and scenes.md');
+  for (const f of ['references/kit.md', 'references/scenes.md']) assert.match(fs.readFileSync(path.join(SKILL, f), 'utf8'), same, f + ' defines --carry photos another way');
+  ok('the count blocks say a year or a price never counts; --carry photos is defined once, the same in references/kit.md and scenes.md');
 }
 fs.rmSync(TMP, { recursive: true, force: true });
