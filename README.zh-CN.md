@@ -60,7 +60,7 @@
 
 <p align="center"><sub><a href="https://github.com/sponsors/Leonxlnx">成为赞助者</a></sub></p>
 
-**Taste Skill**（`tasteskill 2.5.4`）是一个 Agent Skill，它让编码智能体做出专业公司网站，而不是拼凑一个千篇一律的落地页。每次构建都使用朴素的文案、一套设计系统、每屏一个板块、左右对等的边距、真实的照片（客户没有照片时使用有授权的替代照片）、真实的品牌图标和真实的产品界面，每个页面都有一段首屏入场动画和一两个分配好的动效时刻，配以克制的微交互；着色器效果和滚动场景只用于科技、游戏和软件类页面。所有这些都由检查器和收尾关卡在真实浏览器中验证，并强制执行这些规则。
+**Taste Skill 2.6** 是一个实验版本，适用于网站、落地页、产品页、作品集和网页仪表板。智能体根据需求提出设计思路，在项目现有的技术栈中实现，并在浏览器中检查效果。[智能体使用说明](skills/taste-skill/SKILL.md)
 
 以下页面来自早期 v2 运行，每个都由一份简短的需求生成：
 
@@ -77,7 +77,19 @@
 
 这些照片都是真实的，来自开放档案库，并由该 skill 标注了出处（[图片来源](examples/v2/CREDITS.md)）。观看[发布短片](https://github.com/Leonxlnx/taste-skill/releases/tag/v2.0.0)。
 
+## 试用 2.6
+
+```bash
+git clone --branch v2.6 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
+cd taste-26
+node tools/pack.mjs
+```
+
+解压 `.taste-skill/design-taste-frontend-2.6.0.zip`，告诉智能体解压后 `SKILL.md` 的位置。新项目只需要这个精简包。继续维护使用 2.5 工具包的项目时，请使用完整仓库和[工具包指南](skills/taste-skill/references/kit.md)。
+
 ## 安装
+
+下方的常规安装命令适用于已发布的版本。试用 2.6 时，请按照上面的步骤获取 `v2.6` 分支。
 
 ```bash
 npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"
@@ -85,7 +97,7 @@ npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-fro
 
 这会通过 [`npx skills`](https://github.com/vercel-labs/agent-skills) CLI 安装该 skill。
 
-该 skill 的脚本需要 **Node 22+** 和已安装的 **Chrome、Edge 或 Chromium**（如果浏览器不在默认位置，请设置 `CHROME_PATH`）。可选：PATH 中的 **ffmpeg**，用于 `photos.mjs` 输出 WebP 以及裁切首屏照片的手机版本。它不会安装任何东西，也不需要 API 密钥。自带的 Wikimedia Commons 照片可离线使用。脚本只有在你让它获取更多照片或图标时才会联网；浏览器检查会加载被检查页面引用的一切（字体、CDN 上的库），在最终检查作为 Claude Code 的 Stop 钩子运行时也是如此。[SECURITY.md](SECURITY.md) 列出了所有请求、进程和文件。
+脚本需要 **Node 22 或更高版本**以及 **Chrome、Edge 或 Chromium**。可通过 `CHROME_PATH` 指定浏览器路径。浏览器会执行页面脚本，也可能加载外部资源。请只检查可信的本地项目，妥善保管包含隐私的截图。[安全说明](SECURITY.md)
 
 <details>
 <summary>Claude Code 插件</summary>
@@ -124,7 +136,7 @@ pi install git:github.com/Leonxlnx/taste-skill
 
 新开一个 Pi 会话，或在已打开的会话中运行 `/reload`。用 `/skill:design-taste-frontend` 显式调用该 skill。
 
-Pi 不会运行 Claude Code 的 Stop hook。请按照 skill 说明直接运行 `scripts/gate.mjs` 来检查页面。
+使用 2.6 预览版时，请直接运行 `scripts/look.mjs`。Claude Code 的 Stop 钩子仅用于完整工具包。
 
 </details>
 
@@ -137,21 +149,25 @@ Pi 不会运行 Claude Code 的 Stop hook。请按照 skill 说明直接运行 `
 
 已经装过这个 skill？再运行一次安装命令即可，安装名没有变。想找旧版的其他 skill？见[已迁移的 skill](#已迁移的-skill)。
 
-## 2.5 如何工作
+## 2.6 的工作方式
 
-使用方式是让你的智能体构建或重新设计一个公司网站；智能体会加载该 skill，把 `assets/` 复制到项目中，从 `assets/starter.html` 开始，并在交付页面之前运行检查器。每次构建都先对客户的业务分类（`software`、`gaming`、`tech`、`product`、`service` 或 `place`），并在编写标记之前按屏规划页面：
+先说明用户需要完成的任务。例如，录音棚内部的预约管理界面用 `dashboard`，对外介绍场地租赁的页面用 `place`。其他类型包括 `product`、`software`、`portfolio` 和 `site`。在项目目录中将 `<skill>` 替换为技能目录的路径，按需运行命令。
 
-1. **分配设计变量与布局。** `scripts/start.mjs` 会分配一套适合该行业的配色，以及一组适合该页面类型的 Google Fonts 字体搭配（`library/palettes.json`、`library/type.json`），`assets/layout/deal.mjs` 则分配一种首屏布局（`split`, `centred`, `product`, `photo`, `place`, `collage`, `editorial`, `word`, `film`, `statement` 或 `triptych`）。
-2. **从一套系统起步。** `assets/starter.html`、`assets/system.css` 和 `assets/layout/layout.css` 让首屏完整留给主视觉，其余每个板块按内容定高、板块之间留出同样宽裕的间距（`1440x900` 下为 256px），内容左右边距对等、固定导航栏，以及收尾页脚（`footer.closing`）。
-3. **展示真实的产品界面和真实的照片。** 软件和科技页面用重写过的 HTML 界面片段（`assets/ui/`）和节点连线图（`assets/diagrams/`）填充带光效的功能卡片（`assets/ui/cards.css`），真实的品牌和界面 SVG 由 `scripts/icons.mjs` 在本地解析。场所、商店、酒店餐饮和非技术类产品页面以精选照片（`scripts/photos.mjs`、`assets/photos/`）、字体排印和纯色为主，出处统一写在一行可展开的页脚里，图片下方不加说明文字。
-4. **效果只留给科技和游戏页面。** 着色器背景（`scripts/effects.mjs`）、滚动场景（`assets/scenes/`）和程序化 3D 物件（`assets/objects/`）只会分配给 `software`、`tech` 和 `gaming` 页面，且不超过四个 WebGL 上下文，手机端和减少动态效果的设置下使用静态替代。每个页面都有一段首屏入场动画，以及来自 `scripts/moments.mjs` 的一两个动效时刻；咖啡馆、酒店、商店、工作室和服务类页面只分到以照片和字体为主的那些，完全不使用 WebGL。
-5. **通过 HTTP 在真实浏览器中检查。** `scripts/consistency.mjs`、`assets/layout/check.mjs`、`scripts/perf.mjs` 和 `scripts/shoot.mjs` 会在无头 Chrome 中以 `1440`、`1024`、`768` 和 `390` 的宽度渲染构建好的页面，在交付之前找出空白的视觉元素、损坏的着色器、对比度下降、列没有对齐、板块高度漂移、占位文字、编造的街道门牌号，以及慢速网络下的图片缺口。随后 `scripts/gate.mjs` 会一直拦住收尾，直到不再有可修复的 FAIL，最多三轮。
+```bash
+node "<skill>/scripts/look.mjs" --assets images
+node "<skill>/scripts/direct.mjs" dashboard "Studio room bookings and schedule conflicts" --media data
+node "<skill>/scripts/look.mjs" index.html --kind dashboard
+```
 
-相对 `2.1.x` 的改动详见[更新日志](CHANGELOG.md)。
+`direct.mjs` 会给出一个首屏设计思路。请用英文概括关键信息，省略姓名和隐私信息。如有现成作品，可加上 `--media work`。如有数据集，可加上 `--media data`。用 `--variant 1` 尝试另一个思路。在不同目录中使用相同的 `--seed 17` 可以复现建议。
 
-## 工具
+排版前先查看 `.taste-skill/look/` 中的 `sources.jpg`。完成后查看同一目录里的 `story.jpg`、`desktop.jpg`、`phone.jpg` 和 `report.json`。`--quick` 检查桌面和手机视图，`--strip` 会截取更多滚动位置。对于不会执行真实操作的离线 HTML 原型，可以为每条流程指定一次 `--task steps.json`，一次最多检查三条流程。[流程示例](README.md#try-a-local-interaction) · [测试结果](tests/field/pilot.md)
 
-所有工具都是 skill 文件夹里的普通 Node 22+ 脚本，都不会安装任何东西。
+## 完整工具包中的可选工具
+
+以下工具供原有工具包流程使用。精简包使用 `direct.mjs` 和 `look.mjs`。
+
+[2.5 如何工作](skills/taste-skill/references/kit.md) · [Changelog](CHANGELOG.md)
 
 | 工具 | 作用 |
 | --- | --- |
@@ -186,16 +202,16 @@ npx skills add https://github.com/Leonxlnx/taste-skill-classics --skill "high-en
 ## 常见问题
 
 **这个 skill 需要什么？**  
-Node 22 或更新版本，以及 Chrome、Edge 或 Chromium；ffmpeg 可选（用于 WebP 照片和首屏照片的手机裁切）。它不会安装任何东西，也不使用 API 密钥。自带的 Commons 照片存放在本地。该 skill 自己的脚本只有在你让它下载更多照片（Wikimedia Commons、Lorem Picsum）或品牌图标（jsDelivr）时才会联网。检查页面则不同：无头 Chrome 会加载页面引用的一切，例如页面的 Google Fonts，以及带经典场景的页面从 jsDelivr 加载的 GSAP 库。当该文件夹中有已启动的构建、最终检查作为 Claude Code 的 Stop 钩子自动运行时也是如此；在没有已启动构建的文件夹中，钩子什么也不做。[SECURITY.md](SECURITY.md) 列出了所有请求、进程和文件。
+脚本需要 **Node 22 或更高版本**以及 **Chrome、Edge 或 Chromium**。可通过 `CHROME_PATH` 指定浏览器路径。浏览器会执行页面脚本，也可能加载外部资源。请只检查可信的本地项目，妥善保管包含隐私的截图。[安全说明](SECURITY.md)
 
 **图片从哪里来？我可以使用吗？**  
-来自该 skill 经过筛选的照片库（`assets/photos/photos.json`，包含自带的 Wikimedia Commons WebP 图集和 Unsplash 照片），由 `scripts/photos.mjs` 分配。库中的照片用于行业和材质的细节（客户还没有照片时，会明确标注为草稿替代图），绝不冒充客户自己的场地、员工或产品，并在一行可展开的页脚中标注出处（`photos.mjs credits`）。
+优先使用客户提供的素材或授权范围符合用途的图片。明确标出占位素材。完整工具包包含[摄影指南](skills/taste-skill/references/photos.md)和署名工具。
 
 **它能用于 React、Vue、Svelte 和纯 HTML 吗？**  
-空文件夹会从 `assets/starter.html` 得到一个静态页面。已有的 React、Vue、Svelte、Astro 或 Tailwind 项目会在它自己的技术栈中构建，工具包放在其 public 文件夹中提供；Next.js 的需求则构建为静态导出。浏览器检查针对已提供或已构建的页面运行。
+可以。保留现有技术栈，用本地开发地址或静态导出文件检查效果。新项目可以直接使用 HTML、CSS 和 JavaScript。
 
 **页面什么时候会用到着色器或滚动效果？**  
-着色器只用于 `software`、`tech`（技术硬件）和 `gaming` 页面，并且始终控制在四个 WebGL 上下文以内，手机端和减少动态效果的设置下使用静态替代。场所、商店、咖啡馆、酒店、工作室、服务类以及日常实物产品保持平静：照片、清晰的字体排印和纯色，外加一段首屏入场动画，以及在各自板块中以照片或字体为主的一两个动效时刻。
+当动效有助于看清主体的变化时再使用。也要检查静止画面以及系统开启减少动态效果后的表现。仪表板通常更需要在操作后立即给出反馈。
 
 ## 支持本项目
 

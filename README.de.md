@@ -60,7 +60,7 @@
 
 <p align="center"><sub><a href="https://github.com/sponsors/Leonxlnx">Sponsor werden</a></sub></p>
 
-**Taste Skill** (`tasteskill 2.5.4`) ist ein Agent Skill, mit dem Coding-Agenten professionelle Firmenwebsites bauen, statt eine generische Landingpage zusammenzusetzen. Jeder Build verwendet schlichte Texte, ein einziges Designsystem, einen Abschnitt pro Bildschirm, gleich große Ränder links und rechts, echte Fotografien (lizenzierte Platzhalter, wenn der Kunde keine hat), echte Markenicons und echte Produkt-UI, einen Hero-Auftritt und ein bis zwei gezielt gesetzte Momente auf jeder Seite, dezente Mikrointeraktionen sowie Shader-Effekte und Scroll-Szenen, die streng Tech-, Gaming- und Software-Seiten vorbehalten sind. Alles wird in einem echten Browser von einem Checker und einem Finish-Gate geprüft, die die Regeln durchsetzen.
+**Taste Skill 2.6** ist eine experimentelle Version für Websites, Landingpages, Produktseiten, Portfolios und Web-Dashboards. Der Agent entwickelt aus dem Briefing eine Gestaltungsidee, setzt sie im vorhandenen Projekt um und prüft das Ergebnis im Browser. [Anleitung für den Agenten](skills/taste-skill/SKILL.md)
 
 Seiten, die in früheren v2-Läufen aus einem einzigen Briefing entstanden sind:
 
@@ -77,7 +77,19 @@ Seiten, die in früheren v2-Läufen aus einem einzigen Briefing entstanden sind:
 
 Die Fotografien sind echt, stammen aus offenen Archiven und werden vom Skill mit Quellenangabe versehen ([Bildnachweise](examples/v2/CREDITS.md)). Sieh dir den [Launch-Film](https://github.com/Leonxlnx/taste-skill/releases/tag/v2.0.0) an.
 
+## Version 2.6 ausprobieren
+
+```bash
+git clone --branch v2.6 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
+cd taste-26
+node tools/pack.mjs
+```
+
+Entpacke `.taste-skill/design-taste-frontend-2.6.0.zip` und verweise deinen Agenten auf die enthaltene `SKILL.md`. Für ein neues Projekt reicht dieses Paket. Wer schon mit dem 2.5-Kit arbeitet, nutzt den vollständigen Klon und die [Anleitung fürs Kit](skills/taste-skill/references/kit.md).
+
 ## Installation
+
+Die üblichen Installationsbefehle beziehen sich auf die veröffentlichte Version. Nutze für die Vorschau den Branch `v2.6` wie oben beschrieben.
 
 ```bash
 npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"
@@ -85,7 +97,7 @@ npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-fro
 
 Damit wird der Skill mit der CLI [`npx skills`](https://github.com/vercel-labs/agent-skills) installiert.
 
-Der Skill führt seine Skripte mit **Node 22+** und einem installierten **Chrome, Edge oder Chromium** aus (setze `CHROME_PATH`, wenn der Browser an einem nicht üblichen Ort liegt). Optional: **ffmpeg** im PATH, für die WebP-Ausgabe und den Smartphone-Ausschnitt einer Hero-Fotografie in `photos.mjs`. Der Skill installiert nichts und braucht keine API-Schlüssel. Mitgelieferte Fotografien von Wikimedia Commons funktionieren offline. Die Skripte nutzen das Netzwerk nur, wenn du sie weitere Fotografien oder Icons holen lässt; die Browser-Prüfungen laden alles, worauf die geprüfte Seite verweist (Schriften, eine Bibliothek von einem CDN), auch wenn das Finish-Gate als Stop-Hook von Claude Code läuft. [SECURITY.md](SECURITY.md) listet jede Anfrage, jeden Prozess und jede Datei.
+Die Skripte brauchen **Node 22+** und **Chrome, Edge oder Chromium**. Setze bei Bedarf `CHROME_PATH`. Der Browser führt den Code der Seite aus und kann externe Ressourcen laden. Prüfe nur vertrauenswürdige lokale Projekte und behalte private Aufnahmen für dich. [Sicherheit](SECURITY.md)
 
 <details>
 <summary>Claude-Code-Plugin</summary>
@@ -124,7 +136,7 @@ pi install git:github.com/Leonxlnx/taste-skill
 
 Starte eine neue Pi-Sitzung oder führe in einer offenen Sitzung `/reload` aus. Mit `/skill:design-taste-frontend` rufst du den Skill ausdrücklich auf.
 
-Pi führt den Stop-Hook von Claude Code nicht aus. Führe `scripts/gate.mjs` direkt aus, wie es in den Anweisungen des Skills steht, um deine Seite zu prüfen.
+Für die Vorschau führst du `scripts/look.mjs` direkt aus. Der Stop-Hook von Claude Code gehört zum vollständigen Kit.
 
 </details>
 
@@ -137,21 +149,25 @@ Pi führt den Stop-Hook von Claude Code nicht aus. Führe `scripts/gate.mjs` dir
 
 Du hast den Skill schon? Führe den Installationsbefehl einfach erneut aus; der Installationsname hat sich nicht geändert. Du suchst einen der älteren Skills? Siehe [Verschobene Skills](#verschobene-skills).
 
-## So funktioniert 2.5
+## So funktioniert 2.6
 
-Du nutzt ihn, indem du deinen Agenten bittest, eine Firmenwebsite zu bauen oder neu zu gestalten; der Agent lädt den Skill, kopiert `assets/` ins Projekt, beginnt mit `assets/starter.html` und führt den Checker aus, bevor er die Seite übergibt. Jeder Build beginnt damit, das Geschäft des Kunden einzuordnen (`software`, `gaming`, `tech`, `product`, `service` oder `place`) und die Seite Bildschirm für Bildschirm zu planen, bevor Markup geschrieben wird:
+Beschreibe, was jemand auf der Seite tun soll. Ein Tonstudio braucht für seinen Belegungsplan ein `dashboard`, für die Vermietung der Räume eine Seite vom Typ `place`. Weitere Typen sind `product`, `software`, `portfolio` und `site`. Führe die passenden Befehle im Projektordner aus. Ersetze `<skill>` durch den Pfad zum Skill.
 
-1. **Tokens und Layout austeilen.** `scripts/start.mjs` teilt eine zur Branche passende Palette und eine Google-Fonts-Kombination für die Seitenart aus (`library/palettes.json`, `library/type.json`), und `assets/layout/deal.mjs` teilt ein Hero-Layout aus (`split`, `centred`, `product`, `photo`, `place`, `collage`, `editorial`, `word`, `film`, `statement` oder `triptych`).
-2. **Mit einem System beginnen.** `assets/starter.html`, `assets/system.css` und `assets/layout/layout.css` geben dem Hero den ganzen ersten Bildschirm und jedem anderen Abschnitt die Höhe seines Inhalts mit gleich viel großzügigem Abstand dazwischen (`1440x900`: 256px), gleiche Inhaltsränder links und rechts, eine feste Navigationsleiste und einen Abschluss-Footer (`footer.closing`).
-3. **Echte Produkt-UI und echte Fotografien zeigen.** Software- und Tech-Seiten füllen beleuchtete Feature-Karten (`assets/ui/cards.css`) mit neu geschriebenen HTML-UI-Fragmenten (`assets/ui/`) und Knoten-Linien-Diagrammen (`assets/diagrams/`), mit echten Marken- und Oberflächen-SVGs, die `scripts/icons.mjs` lokal auflöst. Seiten für Orte, Shops, Gastgewerbe und nicht technische Produkte setzen auf kuratierte Fotografien (`scripts/photos.mjs`, `assets/photos/`), Typografie und flache Farbe und nennen die Quellen in einer einzigen aufklappbaren Footer-Zeile, ohne Bildunterschriften unter den Bildern.
-4. **Effekte für Tech- und Gaming-Seiten aufheben.** Shader-Hintergründe (`scripts/effects.mjs`), Scroll-Szenen (`assets/scenes/`) und prozedurale 3D-Drucke (`assets/objects/`) werden nur auf `software`-, `tech`- und `gaming`-Seiten ausgeteilt, innerhalb einer Obergrenze von vier WebGL-Kontexten, mit statischen Fallbacks für Smartphones und reduzierte Bewegung. Jede Seite bekommt einen Hero-Auftritt und ein bis zwei Momente aus `scripts/moments.mjs`; Cafés, Hotels, Shops, Studios und Dienstleister bekommen nur die foto- und typografiegeführten, und kein WebGL.
-5. **In einem echten Browser über HTTP prüfen.** `scripts/consistency.mjs`, `assets/layout/check.mjs`, `scripts/perf.mjs` und `scripts/shoot.mjs` rendern die gebaute Seite in Headless Chrome bei `1440`, `1024`, `768` und `390` und finden leere Visuals, defekte Shader, Kontrastverluste, versetzte Spalten, abweichende Abschnittshöhen, Platzhaltertexte, erfundene Hausnummern und Bildlücken bei langsamer Verbindung, bevor der Build ausgeliefert wird. `scripts/gate.mjs` hält den Abschluss dann zurück, bis kein behebbares FAIL mehr übrig ist, höchstens drei Runden lang.
+```bash
+node "<skill>/scripts/look.mjs" --assets images
+node "<skill>/scripts/direct.mjs" dashboard "Studio room bookings and schedule conflicts" --media data
+node "<skill>/scripts/look.mjs" index.html --kind dashboard
+```
 
-Was sich gegenüber `2.1.x` geändert hat, steht im [Changelog](CHANGELOG.md).
+`direct.mjs` schlägt eine Idee für den Einstieg vor. Gib nur die relevanten Fakten auf Englisch an und lass vertrauliche Angaben weg. Mit `--media work` verweist du auf vorhandene Arbeiten, mit `--media data` auf echte Eingabedaten. Für eine andere Idee gibt es `--variant 1`. Mit `--seed 17` lässt sich ein Vorschlag in einem anderen Ordner wiederholen.
 
-## Die Werkzeuge
+Öffne in `.taste-skill/look/` die Vorschau `sources.jpg` vor dem Entwurf. Prüfe danach `story.jpg`, `desktop.jpg`, `phone.jpg` und `report.json`. `--quick` prüft Desktop und Smartphone, `--strip` zeigt mehr Scrollpositionen. Für lokale HTML-Prototypen ohne Netzwerkzugriff oder echte Transaktionen kannst du bis zu drei Abläufe mit je einem `--task steps.json` prüfen. [Beispiel für einen Ablauf](README.md#try-a-local-interaction) · [Testberichte](tests/field/pilot.md)
 
-Alles sind schlichte Node-22+-Skripte im Skill-Ordner; keines installiert etwas.
+## Optionale Werkzeuge im vollständigen Kit
+
+Diese Werkzeuge gehören zum früheren Arbeitsablauf. Das kompakte Paket nutzt `direct.mjs` und `look.mjs`.
+
+[So funktioniert 2.5](skills/taste-skill/references/kit.md) · [Changelog](CHANGELOG.md)
 
 | Werkzeug | Was es tut |
 | --- | --- |
@@ -186,16 +202,16 @@ npx skills add https://github.com/Leonxlnx/taste-skill-classics --skill "high-en
 ## Häufige Fragen
 
 **Was braucht der Skill?**  
-Node 22 oder neuer sowie Chrome, Edge oder Chromium; ffmpeg ist optional (WebP-Fotografien und der Smartphone-Ausschnitt einer Hero-Fotografie). Er installiert nichts und verwendet keine API-Schlüssel. Mitgelieferte Commons-Fotografien liegen lokal. Die eigenen Skripte des Skills nutzen das Netzwerk nur, wenn du sie weitere Fotografien (Wikimedia Commons, Lorem Picsum) oder Markenicons (jsDelivr) herunterladen lässt. Beim Prüfen einer Seite ist es anders: Das headless Chrome lädt alles, worauf die Seite verweist, etwa ihre Google Fonts und, auf einer Seite mit einer klassischen Szene, die Bibliothek GSAP von jsDelivr. Das geschieht auch, wenn das Finish-Gate automatisch als Stop-Hook von Claude Code läuft, sofern in diesem Ordner ein Build scharf geschaltet ist; in einem Ordner ohne scharf geschalteten Build tut der Hook nichts. [SECURITY.md](SECURITY.md) listet jede Anfrage, jeden Prozess und jede Datei.
+Die Skripte brauchen **Node 22+** und **Chrome, Edge oder Chromium**. Setze bei Bedarf `CHROME_PATH`. Der Browser führt den Code der Seite aus und kann externe Ressourcen laden. Prüfe nur vertrauenswürdige lokale Projekte und behalte private Aufnahmen für dich. [Sicherheit](SECURITY.md)
 
 **Woher stammen die Bilder, und darf ich sie verwenden?**  
-Aus der geprüften Fotobibliothek des Skills (`assets/photos/photos.json`, darunter mitgelieferte WebP-Sets von Wikimedia Commons und Unsplash-Fotografien), die `scripts/photos.mjs` austeilt. Bilder aus der Bibliothek werden für Details zu Branche und Material verwendet (oder ausdrücklich als Platzhalter im Entwurf gekennzeichnet, wenn der Kunde noch keine Fotografien hat), nie als der eigene Raum, das eigene Personal oder das eigene Produkt des Kunden ausgegeben und in einer einzigen aufklappbaren Footer-Zeile mit Quelle genannt (`photos.mjs credits`).
+Verwende das Material des Kunden oder geeignete Bilder mit geklärten Nutzungsrechten. Kennzeichne Platzhalter. Das vollständige Kit enthält einen [Fotoleitfaden](skills/taste-skill/references/photos.md) und Werkzeuge für Bildnachweise.
 
 **Funktioniert er mit React, Vue, Svelte, reinem HTML?**  
-Ein leerer Ordner bekommt aus `assets/starter.html` eine statische Seite. Ein bestehendes React-, Vue-, Svelte-, Astro- oder Tailwind-Projekt wird im eigenen Stack gebaut, wobei das Kit aus dessen Public-Ordner ausgeliefert wird; ein Next.js-Briefing wird als statischer Export gebaut. Die Browserprüfungen laufen auf der ausgelieferten oder gebauten Seite.
+Ja. Behalte den vorhandenen Stack bei und prüfe eine lokale Entwicklungsadresse oder den statischen Export. In einem leeren Ordner reichen HTML, CSS und JavaScript.
 
 **Wann bekommt eine Seite Shader oder Scroll-Effekte?**  
-Shader gibt es nur auf `software`-, `tech`- (technische Hardware) und `gaming`-Seiten, immer innerhalb eines Budgets von vier WebGL-Kontexten und mit statischen Fallbacks für Smartphones und reduzierte Bewegung. Orte, Shops, Cafés, Hotels, Studios, Dienstleister und physische Alltagsprodukte bleiben ruhig: Fotografien, scharfe Typografie und flache Farbe, mit einem Hero-Auftritt und ein bis zwei foto- oder typografiegeführten Momenten in ihren eigenen Abschnitten.
+Wenn Bewegung eine Veränderung am eigentlichen Motiv sichtbar macht. Prüfe auch die ruhenden Ansichten und den Modus für reduzierte Bewegung. Bei einem Dashboard zählt meistens die direkte Rückmeldung auf eine Aktion.
 
 ## Das Projekt unterstützen
 

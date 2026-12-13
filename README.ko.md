@@ -60,7 +60,7 @@
 
 <p align="center"><sub><a href="https://github.com/sponsors/Leonxlnx">후원하기</a></sub></p>
 
-**Taste Skill** (`tasteskill 2.5.4`)은 코딩 에이전트가 흔한 랜딩 페이지 대신 전문적인 기업 웹사이트를 만들도록 돕는 에이전트 스킬입니다. 모든 작업에 쉬운 문구, 하나의 디자인 시스템, 화면당 하나의 섹션, 좌우가 맞춰진 콘텐츠 경계, 실제 사진(고객에게 사진이 없으면 사용 허가를 받은 대체 사진), 실제 브랜드 아이콘, 실제 제품 UI를 사용합니다. 모든 페이지에 히어로 진입 연출과 한두 개의 모먼트를 배정하고, 미세한 인터랙션은 절제합니다. 셰이더 효과와 스크롤 장면은 기술·게임·소프트웨어 페이지에만 사용합니다. 검사 도구와 마무리 게이트가 이 규칙들을 실제 브라우저에서 확인하고 강제합니다.
+**Taste Skill 2.6**은 웹사이트, 랜딩 페이지, 제품 페이지, 포트폴리오, 웹 대시보드 제작을 위한 실험 버전입니다. 에이전트가 요청을 바탕으로 디자인 방향을 정하고 기존 프로젝트 환경에서 구현한 뒤 브라우저로 결과를 확인합니다. [에이전트용 안내](skills/taste-skill/SKILL.md)
 
 이전 v2 실행에서 하나의 작업 요청서로 만든 페이지입니다.
 
@@ -77,7 +77,19 @@
 
 사진은 공개 아카이브에서 찾은 실제 사진이며, 스킬이 출처를 표기합니다([사진 출처](examples/v2/CREDITS.md)). [출시 영상](https://github.com/Leonxlnx/taste-skill/releases/tag/v2.0.0)도 확인해 보세요.
 
+## 2.6 미리 사용해 보기
+
+```bash
+git clone --branch v2.6 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
+cd taste-26
+node tools/pack.mjs
+```
+
+`.taste-skill/design-taste-frontend-2.6.0.zip`의 압축을 풀고 에이전트에 `SKILL.md` 파일의 위치를 알려 주세요. 새 프로젝트는 이 패키지만으로 시작할 수 있습니다. 기존 2.5 키트 프로젝트를 이어서 작업할 때는 저장소 전체를 복제하고 [키트 안내](skills/taste-skill/references/kit.md)를 참고하세요.
+
 ## 설치
+
+아래의 일반 설치 명령은 정식 배포 버전용입니다. 2.6을 미리 사용하려면 위의 절차에 따라 `v2.6` 브랜치를 받으세요.
 
 ```bash
 npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"
@@ -85,7 +97,7 @@ npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-fro
 
 [`npx skills`](https://github.com/vercel-labs/agent-skills) CLI로 스킬을 설치합니다.
 
-스크립트를 실행하려면 **Node 22 이상**과 **Chrome, Edge 또는 Chromium**이 설치되어 있어야 합니다. 브라우저가 일반적인 경로에 없으면 `CHROME_PATH`를 설정하세요. 선택 사항으로, PATH에 **ffmpeg**가 있으면 `photos.mjs`에서 WebP 출력과 히어로 이미지(페이지 첫 화면의 대표 이미지)의 모바일용 자르기를 사용할 수 있습니다. 스킬 자체는 별도 프로그램을 설치하지 않으며 API 키도 필요하지 않습니다. 함께 제공되는 Wikimedia Commons 사진은 오프라인에서도 사용할 수 있습니다. 스크립트는 사진이나 아이콘을 추가로 가져오라고 요청할 때만 네트워크를 사용합니다. 브라우저 검사는 검사하는 페이지가 참조하는 모든 것(글꼴, CDN의 라이브러리)을 불러오며, 마무리 게이트가 Claude Code의 Stop 훅으로 실행될 때도 마찬가지입니다. 모든 요청, 프로세스, 파일은 [SECURITY.md](SECURITY.md)에 정리되어 있습니다.
+스크립트를 실행하려면 **Node 22 이상**과 **Chrome, Edge 또는 Chromium**이 필요합니다. 필요하면 `CHROME_PATH`를 지정하세요. 브라우저는 페이지의 스크립트를 실행하고 외부 리소스를 불러올 수 있습니다. 신뢰할 수 있는 로컬 프로젝트만 검사하고 비공개 화면은 외부에 공유하지 마세요. [보안 안내](SECURITY.md)
 
 <details>
 <summary>Claude Code 플러그인</summary>
@@ -124,7 +136,7 @@ pi install git:github.com/Leonxlnx/taste-skill
 
 새 Pi 세션을 시작하거나, 열려 있는 세션에서 `/reload`를 실행하세요. 스킬을 직접 호출하려면 `/skill:design-taste-frontend`를 사용하세요.
 
-Pi는 Claude Code의 Stop 훅을 실행하지 않습니다. 페이지를 검사하려면 스킬 안내에 적힌 대로 `scripts/gate.mjs`를 직접 실행하세요.
+2.6 미리 보기에서는 `scripts/look.mjs`를 직접 실행하세요. Claude Code의 Stop 훅은 전체 키트에 포함됩니다.
 
 </details>
 
@@ -137,21 +149,25 @@ Pi는 Claude Code의 Stop 훅을 실행하지 않습니다. 페이지를 검사�
 
 이미 설치했다면 설치 명령을 다시 실행하세요. 설치 이름은 바뀌지 않았습니다. 이전 스킬을 찾고 있다면 [이전된 스킬](#moved-skills)을 확인하세요.
 
-## 2.5의 동작 방식
+## 2.6 작동 방식
 
-에이전트에게 기업 사이트를 만들거나 새로 디자인해 달라고 요청하세요. 에이전트는 스킬을 로드하고 `assets/`를 프로젝트에 복사한 뒤, `assets/starter.html`에서 작업을 시작합니다. 페이지를 전달하기 전에 검사 도구를 실행합니다. 모든 작업은 고객의 업종을 분류하고(`software`, `gaming`, `tech`, `product`, `service`, `place`), 마크업을 작성하기 전에 화면별 구성을 계획하는 것으로 시작합니다.
+사용자가 무엇을 할 수 있어야 하는지 적어 주세요. 예를 들어 녹음실의 예약 관리 화면은 `dashboard`, 대관 안내 페이지는 `place`에 해당합니다. 그 밖에 `product`, `software`, `portfolio`, `site`를 선택할 수 있습니다. 프로젝트 폴더에서 `<skill>`을 스킬 폴더 경로로 바꾼 뒤 필요한 명령을 실행하세요.
 
-1. **디자인 토큰과 레이아웃을 무작위로 선택합니다.** `scripts/start.mjs`가 페이지 유형에 맞는 팔레트와 Google Fonts 글꼴 조합을 선택합니다(`library/palettes.json`, `library/type.json`). `assets/layout/deal.mjs`는 히어로 레이아웃을 선택합니다(`split`, `centred`, `product`, `photo`, `place`, `collage`, `editorial`, `word`, `film`, `statement`, `triptych`).
-2. **하나의 디자인 시스템에서 시작합니다.** `assets/starter.html`, `assets/system.css`, `assets/layout/layout.css`가 히어로에는 첫 화면 전체를, 나머지 섹션에는 콘텐츠 높이와 섹션 사이의 같은 넉넉한 여백(`1440x900`에서 256px)을 주고, 좌우가 맞춰진 콘텐츠 경계, 고정 내비게이션 바, 마무리 푸터(`footer.closing`)를 적용합니다.
-3. **실제 제품 UI와 실제 사진을 보여 줍니다.** 소프트웨어·기술 페이지는 조명 효과가 있는 기능 소개 카드(`assets/ui/cards.css`)에 수정한 HTML UI 조각(`assets/ui/`)과 노드·연결선 다이어그램(`assets/diagrams/`)을 넣습니다. 실제 브랜드·인터페이스 SVG는 `scripts/icons.mjs`로 찾아 로컬 파일로 저장합니다. 장소·상점·숙박 및 접객업·비기술 제품 페이지는 선별한 사진(`scripts/photos.mjs`, `assets/photos/`), 타이포그래피, 단색을 중심으로 구성합니다. 이미지 아래에 캡션을 붙이지 않고, 푸터의 펼칠 수 있는 한 줄에 출처를 모아 표기합니다.
-4. **시각 효과는 기술·게임 페이지에만 사용합니다.** 셰이더 배경(`scripts/effects.mjs`), 스크롤 장면(`assets/scenes/`), 절차적으로 생성한 3D 출력물(`assets/objects/`)은 `software`, `tech`, `gaming` 페이지에만 배정합니다. WebGL 컨텍스트는 최대 네 개로 제한하며, 모바일과 모션 줄이기 설정에서는 정적인 대체 화면을 제공합니다. 모든 페이지에는 히어로 진입 연출과 `scripts/moments.mjs`의 모먼트 한두 개가 배정됩니다. 카페·호텔·상점·스튜디오·서비스 페이지는 사진과 타이포그래피 중심의 모먼트만 받고, WebGL은 전혀 사용하지 않습니다.
-5. **실제 브라우저에서 HTTP로 검사합니다.** `scripts/consistency.mjs`, `assets/layout/check.mjs`, `scripts/perf.mjs`, `scripts/shoot.mjs`가 완성된 페이지를 헤드리스 Chrome에서 `1440`, `1024`, `768`, `390` 너비로 렌더링합니다. 공개 전에 비어 있는 시각 요소, 작동하지 않는 셰이더, 낮아진 대비, 열 정렬 오류, 섹션 높이 불일치, 임시 문구, 지어낸 번지, 느린 네트워크에서 이미지가 빠지는 문제를 찾아냅니다. 이어서 `scripts/gate.mjs`가 수정할 수 있는 FAIL이 하나도 남지 않을 때까지 마무리를 보류하며, 최대 세 차례 반복합니다.
+```bash
+node "<skill>/scripts/look.mjs" --assets images
+node "<skill>/scripts/direct.mjs" dashboard "Studio room bookings and schedule conflicts" --media data
+node "<skill>/scripts/look.mjs" index.html --kind dashboard
+```
 
-`2.1.x`에서 달라진 내용은 [변경 기록](CHANGELOG.md)을 확인하세요.
+`direct.mjs`는 첫 화면의 디자인 방향을 하나 제안합니다. 개인 정보나 기밀 정보를 제외한 핵심 사실만 영어로 입력하세요. 작업물이 있으면 `--media work`, 데이터가 있으면 `--media data`를 붙입니다. 다른 방향을 보려면 `--variant 1`을 사용하세요. 서로 다른 폴더에서 제안을 재현하려면 양쪽에 같은 값으로 `--seed 17`을 지정하세요.
 
-## 도구
+레이아웃을 잡기 전에 `.taste-skill/look/`의 `sources.jpg`에서 이미지를 살펴보세요. 구현 후 같은 폴더의 `story.jpg`, `desktop.jpg`, `phone.jpg`, `report.json`을 확인하세요. `--quick`은 데스크톱과 휴대폰 화면을 검사하고, `--strip`은 더 많은 스크롤 위치를 캡처합니다. 실제 작업을 처리하지 않는 오프라인 HTML 프로토타입에서는 작업 흐름마다 `--task steps.json`을 한 번씩 지정해 최대 세 가지 흐름을 함께 검사할 수 있습니다. [작업 예시](README.md#try-a-local-interaction) · [테스트 결과](tests/field/pilot.md)
 
-모두 스킬 폴더 안의 일반 Node 22 이상용 스크립트이며, 별도 프로그램을 설치하지 않습니다.
+## 전체 키트의 선택 도구
+
+아래 도구는 기존 키트 작업에 사용합니다. 경량 패키지에서는 `direct.mjs`와 `look.mjs`를 사용합니다.
+
+[2.5의 동작 방식](skills/taste-skill/references/kit.md) · [Changelog](CHANGELOG.md)
 
 | 도구 | 기능 |
 | --- | --- |
@@ -188,16 +204,16 @@ npx skills add https://github.com/Leonxlnx/taste-skill-classics --skill "high-en
 ## 자주 묻는 질문
 
 **무엇이 필요한가요?**  
-Node 22 이상과 Chrome, Edge 또는 Chromium이 필요합니다. ffmpeg는 선택 사항으로, 사진의 WebP 변환과 히어로 이미지의 모바일용 자르기에 사용합니다. 스킬 자체는 별도 프로그램을 설치하지 않으며 API 키도 사용하지 않습니다. 함께 제공되는 Commons 사진은 로컬에 저장됩니다. 스킬의 스크립트는 사진(Wikimedia Commons, Lorem Picsum)이나 브랜드 아이콘(jsDelivr)을 추가로 내려받으라고 요청할 때만 네트워크를 사용합니다. 페이지를 검사할 때는 다릅니다. 헤드리스 Chrome이 페이지가 참조하는 모든 것을 불러옵니다. 예를 들어 페이지의 Google Fonts, 그리고 클래식 장면이 있는 페이지라면 jsDelivr의 GSAP 라이브러리입니다. 해당 폴더에 빌드가 준비(arm)되어 있으면 마무리 게이트가 Claude Code의 Stop 훅으로 자동 실행될 때도 마찬가지입니다. 빌드가 준비되지 않은 폴더에서는 훅이 아무것도 하지 않습니다. 모든 요청, 프로세스, 파일은 [SECURITY.md](SECURITY.md)에 정리되어 있습니다.
+스크립트를 실행하려면 **Node 22 이상**과 **Chrome, Edge 또는 Chromium**이 필요합니다. 필요하면 `CHROME_PATH`를 지정하세요. 브라우저는 페이지의 스크립트를 실행하고 외부 리소스를 불러올 수 있습니다. 신뢰할 수 있는 로컬 프로젝트만 검사하고 비공개 화면은 외부에 공유하지 마세요. [보안 안내](SECURITY.md)
 
 **사진은 어디서 가져오며, 사용해도 되나요?**  
-검토를 거친 스킬의 사진 라이브러리(`assets/photos/photos.json`)에서 `scripts/photos.mjs`가 선택합니다. 라이브러리에는 함께 제공되는 Wikimedia Commons WebP 사진 모음과 Unsplash 사진이 포함됩니다. 이 사진은 업종이나 소재의 세부 모습을 보여 주는 데 사용하며, 고객 사진이 아직 없을 때는 초안용 대체 사진임을 명확히 표시합니다. 고객의 실제 공간·직원·제품 사진인 것처럼 제시하지 않습니다. 출처는 푸터의 펼칠 수 있는 한 줄에 표기합니다(`photos.mjs credits`).
+클라이언트가 제공한 이미지 또는 용도에 맞는 라이선스가 있는 자료를 우선 사용하세요. 임시 이미지는 구분해서 표시하세요. 전체 키트에는 [사진 안내](skills/taste-skill/references/photos.md)와 출처 표기 도구가 포함됩니다.
 
 **React, Vue, Svelte, 일반 HTML에서도 사용할 수 있나요?**  
-빈 폴더에서는 `assets/starter.html`로 정적 페이지를 만듭니다. 기존 React, Vue, Svelte, Astro, Tailwind 프로젝트는 해당 프로젝트의 스택으로 만들고, 키트는 public 폴더에서 제공합니다. Next.js 요청은 정적 내보내기(static export)로 만듭니다. 브라우저 검사는 서빙되거나 빌드된 페이지에서 실행합니다.
+네. 기존 프로젝트의 기술 스택을 유지하고 로컬 개발 주소 또는 정적 빌드 결과물을 검사합니다. 빈 폴더에서는 HTML, CSS, JavaScript로 시작할 수 있습니다.
 
 **어떤 페이지에 셰이더나 스크롤 효과를 사용하나요?**  
-`software`, `tech`(기술 하드웨어), `gaming` 페이지에만 사용합니다. 항상 WebGL 컨텍스트 네 개 이내로 제한하며, 모바일과 모션 줄이기 설정에서는 정적인 대체 화면을 제공합니다. 장소·상점·카페·호텔·스튜디오·서비스·일반 실물 제품 페이지는 사진, 선명한 타이포그래피, 단색으로 차분하게 구성하고, 각 섹션에 히어로 진입 연출과 사진 또는 타이포그래피 중심의 모먼트 한두 개를 넣습니다.
+대상의 변화를 이해하는 데 움직임이 도움이 될 때 사용합니다. 정지 상태와 동작 줄이기 설정도 확인하세요. 대시보드에서는 대개 사용자 조작에 즉시 반응하는 것이 더 중요합니다.
 
 ## 프로젝트 후원
 
