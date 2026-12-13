@@ -56,6 +56,13 @@ try {
   assert.match(prompt, /^---\nname: design-taste-frontend\n/);
   assert(!/^hooks:|references\/kit\.md/m.test(prompt));
   assert(prompt.length < 7000);
+  assert(prompt.includes('](references/writing.md)'));
+  const writing = fs.readFileSync(path.join(skill, 'references/writing.md'), 'utf8');
+  const source = fs.readFileSync(path.join(repo, 'skills/taste-copywriting/SKILL.md'), 'utf8').replace(/\r\n/g, '\n');
+  assert.match(source, /^---\nname: taste-copywriting\n/);
+  assert.match(writing, /^# Taste Copywriting\n/);
+  assert.equal(writing, source.slice(source.indexOf('# Taste Copywriting\n')));
+  assert(writing.length < 3200);
   assert(entries.has(name + '/LICENSE'));
   const choices = new Set();
   for (let n = 0; n < 4; n++) {

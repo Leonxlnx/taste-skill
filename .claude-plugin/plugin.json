@@ -10,5 +10,5 @@
   "repository": "https://github.com/Leonxlnx/taste-skill",
   "license": "MIT",
   "keywords": ["skills", "frontend", "design", "taste", "ui", "websites"],
-  "skills": ["./skills/taste-skill"]
+  "skills": ["./skills/taste-skill", "./skills/taste-copywriting"]
 }

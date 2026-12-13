@@ -87,7 +87,7 @@ cd taste-26
 node tools/pack.mjs
 ```
 
-For a new project, unpack the resulting `.taste-skill/design-taste-frontend-2.6.0.zip` and point your agent at its `SKILL.md`. This small build contains the current instructions, direction library, local browser review, optional fonts and licenses. No global installation, account, API key or package install is required. The full clone also contains the earlier kit, assets, sub-skills and Claude Stop hook. You can point an agent directly at `skills/taste-skill/SKILL.md` there. Existing 2.5 kit builds should use the full clone.
+For a new project, unpack the resulting `.taste-skill/design-taste-frontend-2.6.0.zip` and point your agent at its `SKILL.md`. This small build contains the current instructions, writing guide, direction library, local browser review, optional fonts and licenses. No global installation, account, API key or package install is required. The full clone also contains the earlier kit, assets, sub-skills and Claude Stop hook. You can point an agent directly at `skills/taste-skill/SKILL.md` there. Existing 2.5 kit builds should use the full clone.
 
 The scripts use **Node 22+** and **Chrome, Edge or Chromium**. Set `CHROME_PATH` for a nonstandard browser location. The checked page runs its own scripts and may load network assets. Only check trusted local projects. Keep screenshots private when a page contains private information. See [SECURITY.md](SECURITY.md).
 
@@ -155,6 +155,8 @@ Already have the skill? Run the install command again; the install name did not 
 ## How 2.6 works
 
 **Give it the job and material.** For example, a studio needs to allocate two recording rooms without double-booking. The operator must be able to move a session and recover from a conflict. That calls for a working dashboard. A website selling the same studio’s services has a different purpose and needs a different design.
+
+**Write the first sentence before the layout.** [Taste Copywriting](skills/taste-copywriting/SKILL.md) works on its own for web copy, navigation and product states. The design skill uses it when you write or change copy. In the compact build, the same guide is in `references/writing.md`. A standalone installation of just `design-taste-frontend` retains the short writing instructions in its main file.
 
 **Inspect supplied images, fonts and clips.** From your project, replace `<skill>` with the path to the skill folder. Point the command at your material before laying out the page.
 
@@ -280,7 +282,7 @@ For the full sequence and its additional checks, follow the [kit guide](skills/t
 
 ## Moved skills
 
-This repo holds one skill, `design-taste-frontend`. The others moved to repos of their own and kept their install names:
+This branch includes `design-taste-frontend` and `taste-copywriting`. The older specialist skills now live in separate repositories and keep their original install names.
 
 | Install name | Where it lives now |
 | --- | --- |

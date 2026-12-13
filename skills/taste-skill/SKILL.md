@@ -16,6 +16,8 @@ hooks:
 
 Respect the brief, language, identity, stack, components, accessibility and existing behavior. Keep small edits local. For critique, inspect first and lead with the highest-impact fix. For an existing 2.5 kit build with an armed gate or an explicit kit request, follow [the kit workflow](references/kit.md) instead.
 
+**Write before layout.** Say what this is in a sentence you would use in conversation. Use everyday English around B2 or natural local phrasing. Lead with the answer. Save wordplay for a brief that asks for it. Name each action by what happens next. For new or revised copy, use [Taste Copywriting](../taste-copywriting/SKILL.md) when available.
+
 ## Decide what leads
 
 Inspect the material. `<skill>` is this folder. For supplied images, clips or fonts run `node "<skill>/scripts/look.mjs" --assets <folder>`. Check `.taste-skill/look/sources.jpg` and `fonts.json` beside it. With browsing on ambitious jobs, follow three excellent peers past the opening. Notice where each spends space. Keep the study private.
@@ -34,7 +36,7 @@ Treat the result as a sketch. Keep its useful relationship. Change the staging i
 
 ## Build the whole experience
 
-* **Sites.** Make the offer and a next step clear in one glance at a still frame. Let one subject dominate. Name what the visitor can do. Save the lesson, annotations and controls for the point of use.
+* **Sites.** Make the offer and a next step clear in one glance at a still frame. Let one subject dominate. Save the lesson, annotations and controls for the point of use.
 * **Full websites and landing pages.** Build **at least eight distinct sections** down the page, including the opening. Count a form, gallery or comparison once. Exclude navigation, footer, dialogs and decorative breaks. Follow the questions this visitor still has. Give each answer its own content and scale. Give the middle a discovery worth scrolling for. Resolve the last doubt by the action. Use real detail before adding copy. Respect explicit shorter scopes.
 * **Portfolios.** Let the work set the identity. Edit the order to express an opinion. Preserve proportions, selection, credits, contact and a route back from detail.
 * **Dashboards.** Start inside the task. Give the hardest comparison room. Align units and label scope. Make filters, totals, details and empty states agree. Preserve focus and context on return. Skip decorative metrics and scroll effects.
@@ -47,7 +49,7 @@ Start with the simplest convincing composition. Spend custom code where it chang
 - Compose with space before drawing lines. Keep arrows for directions that need them. Remove redundant routes, captions and symbols. Skip italic accent words, eyebrows, uppercase mono labels, decorative 01/02/03, repeated card trios, floating badges and glow.
 - Take color from material. Avoid unrequested violet or neon. Keep interface icons one color. Preserve real status and data distinctions.
 - Use supplied or licensed photographs with one light and grade. Never mix photos with hand-drawn illustration. No generated pictures. Identify stand-ins.
-- Name actions by their real outcome. Label samples. Never invent endorsements, results, install commands or successful submissions.
+- Label samples. Never invent endorsements, results, install commands or successful submissions.
 
 ## Inspect and revise
 

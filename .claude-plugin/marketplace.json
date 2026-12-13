@@ -11,7 +11,7 @@
       "description": "Taste Skill 2.6 helps agents design and review original websites, landing pages, portfolios and working web dashboards. It gives one design experiment drawn from the brief, then checks the result in a local browser. Existing kit builds retain their full workflow.",
       "version": "2.6.0",
       "source": "./",
-      "skills": ["./skills/taste-skill"],
+      "skills": ["./skills/taste-skill", "./skills/taste-copywriting"],
       "author": {
         "name": "leonxlnx",
         "email": "hello@tasteskill.dev"

@@ -13,8 +13,10 @@ const version = JSON.parse(read('.codex-plugin/plugin.json')).version;
 const skill = file => read('skills/taste-skill/' + file);
 const entries = new Map([
   ['SKILL.md', skill('SKILL.md')
+    .replace('../taste-copywriting/SKILL.md', 'references/writing.md')
     .replace(/^hooks:\n[\s\S]*?(?=^---$)/m, '')
     .replace(/ For an existing 2\.5 kit build .*?\(references\/kit\.md\) instead\./, '')],
+  ['references/writing.md', read('skills/taste-copywriting/SKILL.md').replace(/^---\n[\s\S]*?\n---\n+/, '')],
   ['LICENSE', read('LICENSE')]
 ]);
 if (/^hooks:|references\/kit\.md/m.test(entries.get('SKILL.md'))) throw Error('Check the portable instructions.');
