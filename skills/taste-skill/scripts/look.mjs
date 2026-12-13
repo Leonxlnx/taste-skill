@@ -20,7 +20,8 @@
   with little visible change. Stills cannot show playback. --wait 800 adds milliseconds
   before sampling each view (0 to 5000). A large visible aria-busy region gets up to
   1.4s more to finish. --json prints the report.
-  See .taste-skill/look[/name]/story.jpg, report.json and each opening image (view.image).
+  In .taste-skill/look[/name]/ see overview.jpg for the main sizes together, story.jpg for
+  the sequence and report.json for the full-size files (views[].image). --at omits the overview.
   A local file may include a query or #route. Scroll samples start where the link lands.
   --against compares layout at matching sizes, light, accent and headline questions with a previous report.
   --motion 0:1600 records a scroll between absolute document positions in CSS px. Either
@@ -51,7 +52,7 @@ import { ensureDir, writeFile, writeJson } from './lib/files.mjs';
 import { deadline } from './lib/deadline.mjs';
 import { inspectPage } from './lib/look-page.mjs';
 import { readTask, localRequests, tryTask } from './lib/look-task.mjs';
-import { sheet, positions, quietHolds, lightPattern, compareLayouts, summarize } from './lib/look-report.mjs';
+import { sheet, overview, positions, quietHolds, lightPattern, compareLayouts, summarize } from './lib/look-report.mjs';
 
 const sizes = [[1440, 900], [390, 844], [1024, 768], [768, 1024], [320, 720]];
 const sequence = (options, width) => !!options.at || width === 1440 || width === 390;
@@ -459,6 +460,13 @@ async function run(options) {
     if (shared) await shared.close();
     // Build the sheets in an empty document, never in the inspected project.
     const empty = await openTab(browser);
+    if (!options.at) {
+      const first = views.filter(v => [1440, 390, 320].includes(v.width))
+        .map(({ width, height, image, reduced }) => ({
+          width, height, reduced, data: photos[image.slice(0, -4)].toString('base64')
+        }));
+      photos.overview = Buffer.from(await empty.evaluate(overview, first), 'base64');
+    }
     let contact;
     for (const pass of passes) {
       clock.step(pass.name + ' sheet');
@@ -504,6 +512,7 @@ async function run(options) {
   }
   const similarity = options.previous ? compareLayouts(views, options.previous.views) : undefined;
   const report = { format: 'taste-look/1', kind: options.kind, views, similarity, readyMs, sampledMs, elapsedMs: Date.now() - start };
+  if (photos.overview) report.overview = 'overview.jpg';
   if (playback.size) report.motionSheet = photos.motion ? 'motion.jpg' : 'story.jpg';
   if (options.task) report.taskSheets = passes.filter(p => p.task).map(p => p.name + '.jpg');
   const { message, broken } = summarize(report, out);

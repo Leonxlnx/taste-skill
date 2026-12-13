@@ -7,6 +7,32 @@ export function positions(height, scroll, phone, strip) {
   return Array.from({ length: count }, (_, n) => Math.round(n * scroll / (count - 1)));
 }
 
+// The three common openings fit across a single 1536 px sheet. Keep the
+// individual files for type, focus, clipping and small controls.
+export async function overview(images) {
+  const height = 600, gap = 8, label = 23;
+  const canvas = document.createElement('canvas');
+  const fit = im => Math.round(height * im.width / im.height);
+  canvas.width = images.reduce((w, im) => w + fit(im) + gap, gap);
+  canvas.height = height + label + 2 * gap;
+  const g = canvas.getContext('2d');
+  g.fillStyle = '#171819';
+  g.fillRect(0, 0, canvas.width, canvas.height);
+  g.fillStyle = '#f6f7f8';
+  g.font = '13px system-ui, sans-serif';
+  g.imageSmoothingQuality = 'high';
+  let x = gap;
+  for (const im of images) {
+    const image = new Image();
+    image.src = 'data:image/jpeg;base64,' + im.data;
+    await image.decode();
+    g.fillText(im.width + ' × ' + im.height + (im.reduced ? '   Reduced motion' : ''), x, gap + 16);
+    g.drawImage(image, x, gap + label, fit(im), height);
+    x += fit(im) + gap;
+  }
+  return canvas.toDataURL('image/jpeg', 0.94).split(',')[1];
+}
+
 // Serialized into about:blank. Only the script's captures and their measured positions arrive here.
 export async function sheet(frames) {
   const canvas = document.createElement('canvas');
@@ -259,10 +285,11 @@ export function summarize(report, out) {
     });
     return 'Task ' + (i + 1) + ' — ' + counts.join(', ') + '. Review ' + file + '.';
   });
-  const images = report.views.map(v => v.image).filter(Boolean);
+  const first = report.overview || report.views[0]?.image || 'story.jpg';
+  const story = report.views.some(v => v.frames?.length > 1) && !report.taskSheets?.includes('story.jpg');
   const message = [
     'Looked at ' + report.views.map(v => v.width).join(', ') + 'px in ' + (report.elapsedMs / 1000).toFixed(1) +
-      's. Open ' + out.replaceAll('\\', '/') + '/story.jpg.' + (images.length ? ' Detail in ' + images.join(', ') + '.' : ''),
+      's. Open ' + out.replaceAll('\\', '/') + '/' + first + (story && first !== 'story.jpg' ? ' and story.jpg.' : '.'),
     ...tasks,
     ...report.views.filter(v => v.motion?.file).map(({ motion: m }) =>
       'Watch ' + m.file + ' (' + m.start + ' to ' + m.end + 'px). Timed samples in ' + report.motionSheet + '.'),

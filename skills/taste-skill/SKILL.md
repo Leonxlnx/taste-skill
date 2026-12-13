@@ -59,6 +59,6 @@ node "<skill>/scripts/look.mjs" index.html --kind <kind>
 
 Use trusted local HTML or a loopback URL. For `dist/index.html` add `--root dist`. See `--help`. Without Chromium, Chrome or Edge, use project preview tools.
 
-Open `.taste-skill/look/story.jpg`, `desktop.jpg`, `phone.jpg` and `320x720.jpg`. Fix breakage. Weigh hints in context. Test the main action and keyboard return. On offline HTML without live actions, combine up to three `--task steps.json` files with `--strip` for stills or `--motion 0:1600` for scroll playback. Try `[["tap","#edit"],["see","dialog[open]"],["key","Escape"],["see","#edit:focus"]]`.
+Open the listed previews in `.taste-skill/look/`. Check small type and suspect crops at full size. Fix breakage. Weigh hints in context. Test the main action and keyboard return. On offline HTML without live actions, combine up to three `--task steps.json` files with `--strip` for stills or `--motion 0:1600` for scroll playback. Try `[["tap","#edit"],["see","dialog[open]"],["key","Escape"],["see","#edit:focus"]]`.
 
 Cover the name. Could another brand reuse the picture, words and gesture? Compare the weakest crop and transition to a peer at equal scale when available. Redesign the least specific part. Recheck with `--quick` or target `--at 320`. Compare prior work with `--against path/to/report.json`. Judge originality yourself. Report results, checks and missing inputs.

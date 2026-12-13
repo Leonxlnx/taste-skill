@@ -225,6 +225,16 @@ try {
     assert(film.times.includes(3), 'even samples at 0, 2, 4, 6 and the end miss the flash');
     assert.deepEqual(fs.readFileSync(path.join(films, filmName)), flash);
 
+    write('range.html', '<style>body{background:#d02010;min-height:100vh}' +
+      '@media(max-width:600px){body{background:#109520}}' +
+      '@media(max-width:350px) and (prefers-reduced-motion:reduce){body{background:#1535ee}}</style>' +
+      '<main><h1>Swatches</h1></main>');
+    const range = await run(['range.html', '--name', 'range'], 0);
+    assert.match(range, /overview\.jpg/);
+    assert(!range.includes('story.jpg'), 'a short page only needs the opening');
+    assert.equal(read('range').overview, 'overview.jpg');
+    images('range', ['desktop','phone','1024x768','768x1024','320x720','overview']);
+
     // Look at live resources, not elapsed time. Busy hosts can take seconds to start
     // or close Chrome, but an exited browser must not leave a timer keeping Node alive.
     const timers = () => process.getActiveResourcesInfo().filter(item => item === 'Timeout').length;
@@ -235,7 +245,7 @@ try {
       // The row of stills must show the footage at the advertised positions.
       const { targetId } = await browser.call('Target.createTarget', { url: 'about:blank' });
       const { sessionId } = await browser.call('Target.attachToTarget', { targetId, flatten: true });
-      const pixels = async data => {
+      const pixels = async (data, points) => {
         const image = new Image();
         image.src = 'data:image/jpeg;base64,' + data;
         await image.decode();
@@ -244,16 +254,28 @@ try {
         canvas.height = image.height;
         const g = canvas.getContext('2d', { willReadFrequently: true });
         g.drawImage(image, 0, 0);
+        if (points) return [image.width, image.height, ...points.flatMap(x =>
+          Array.from(g.getImageData(x, 331, 1, 1).data).slice(0, 3))];
         return Array.from({ length: 5 }, (_, i) =>
           g.getImageData((i + 0.5) * image.width / 5, image.height / 2, 1, 1).data[0]);
       };
-      const sheet = fs.readFileSync(path.join(base, 'film/sources.jpg')).toString('base64');
-      const expression = '(' + pixels.toString() + ')("' + sheet + '")';
-      const answer = await browser.call('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, sessionId);
-      const samples = answer.result.value;
+      const sample = async (file, points = null) => {
+        const jpg = fs.readFileSync(path.join(base, file)).toString('base64');
+        const expression = '(' + pixels.toString() + ')("' + jpg + '",' + JSON.stringify(points) + ')';
+        const answer = await browser.call('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, sessionId);
+        return answer.result.value;
+      };
+      const samples = await sample('film/sources.jpg');
       assert(samples.every((v, i) => Math.abs(v - (film.times[i] === 3 ? 255 : Math.floor(film.times[i]) * 21)) < 8),
         'wrong sampled pixels ' + samples + ' at ' + film.times);
       console.log('ok - silent film preview, opening and end, short flash and actual pixels');
+
+      const [width, height, ...rgb] = await sample('range/overview.jpg', [488,1115,1394]);
+      assert.deepEqual([width,height], [1536,639]);
+      const ink = [208,32,16, 16,149,32, 21,53,238];
+      assert.equal(rgb.length, ink.length);
+      assert(rgb.every((v, i) => Math.abs(v - ink[i]) < 10), 'wrong opening colors ' + rgb);
+      console.log('ok - overview shows desktop, phone and narrow reduced motion together in order');
     } finally { await browser.close(); }
     assert.equal(browser.pending, 0);
     assert(!fs.existsSync(browser.profile));
@@ -426,7 +448,8 @@ try {
     assert.deepEqual(good.views.map(v => v.width), [1440, 390]);
     assert(good.views.every(v => v.controls >= 3 && v.samples > 0 && v.frames.length > 1));
     assert.deepEqual(good.views.flatMap(v => v.findings), []);
-    images('good');
+    assert.equal(good.overview, 'overview.jpg');
+    images('good', ['desktop','phone','overview']);
     await run([...args, '--strip', '--against', path.join(base, 'good/report.json')], 0);
     const revised = read('good');
     assert(revised.similarity.inspect);
@@ -434,7 +457,10 @@ try {
     console.log('ok - dashboard, strip sampling, fresh geometry comparison (' + good.elapsedMs + ' ms quick)');
     const tablet = await run(['good.html', '--at', '820x1180', '--kind', 'dashboard', '--strip', '--name', 'tablet'], 0);
     assert.match(tablet, /820x1180\.jpg/);
-    assert(!/desktop\.jpg|phone\.jpg/.test(tablet));
+    assert.match(tablet, /story\.jpg/);
+    assert(!/desktop\.jpg|phone\.jpg|overview\.jpg/.test(tablet));
+    assert(!read('tablet').overview);
+    assert(!fs.existsSync(path.join(base, 'tablet/overview.jpg')));
     const custom = read('tablet').views;
     assert.equal(custom.length, 1);
     assert.deepEqual([custom[0].width, custom[0].height, custom[0].image], [820,1180,'820x1180.jpg']);
