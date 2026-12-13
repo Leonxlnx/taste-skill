@@ -144,6 +144,15 @@ try {
       assert.match(failed[0].what, /submissions/);
     }
     assert(!moved.stdout.includes('Near corner'));
+    const tiny = await test(['art.html', '--at', '320', '--strip', ...gesture, '--json'], 0);
+    const focused = JSON.parse(tiny.stdout);
+    assert.equal(focused.views.length, 1);
+    const [narrow] = focused.views;
+    assert.deepEqual([narrow.width,narrow.height,narrow.reduced,narrow.task.completed], [320,720,true,4]);
+    assert.equal(narrow.image, '320x720.jpg');
+    assert(narrow.frames.length > 1);
+    assert.deepEqual(focused.taskSheets, ['task-1.jpg']);
+    sheets([narrow.image, 'story.jpg', ...focused.taskSheets]);
     console.log('ok - relative taps and diagonal drags on desktop and phone, blocked path through submit');
     const pick = another('pick', [['tap','label:has(#choice)'],['see','#picked','Warm']]);
     const hidden = another('hidden', [['tap','#choice'],['see','#picked','Warm']]);

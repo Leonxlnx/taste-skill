@@ -102,8 +102,8 @@ const title = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="
 const css = '<style>body{margin:0;font:18px Arial;background:#fff;color:#161616}h1{font-size:clamp(23px,5vw,62px);margin:0}section{padding:42px 4vw;min-height:80svh}button,input{padding:14px}section:nth-child(2){background:#173975;color:#fff}</style>';
 const write = (name, body) => fs.writeFileSync(path.join(root, name), title + css + body);
 const read = (name) => JSON.parse(fs.readFileSync(path.join(base, name, 'report.json')));
-const images = (name) => {
-  for (const f of ['story', 'desktop', 'phone']) {
+const images = (name, names = ['desktop', 'phone']) => {
+  for (const f of ['story', ...names]) {
     const jpeg = fs.readFileSync(path.join(base, name, f + '.jpg'));
     assert.equal(jpeg.readUInt16BE(), 0xffd8);
     assert(jpeg.length > 2000, f + ' should have content');
@@ -117,7 +117,11 @@ try {
     ['https://outside.example/'], ['http://localhost@outside.example/'], ['data:text/html,test'],
     ['demo.html', '--name', '../elsewhere'], ['demo.html', '--wait', 'NaN'],
     ['demo.html', '--root', 'other'], ['demo.html', '--against', 'demo.html'],
-    ['demo.html', '--kind', 'missing'], ['demo.html', 'extra']
+    ['demo.html', '--kind', 'missing'], ['demo.html', 'extra'],
+    ['demo.html', '--at', '1280'], ['demo.html', '--at', '390', '--quick'],
+    ['demo.html', '--at', '300x900/..'], ['demo.html', '--at', '0123x800'],
+    ['demo.html', '--at', '279x580'], ['demo.html', '--at', '720x319'],
+    ['demo.html', '--at', '1921x900'], ['demo.html', '--at', '375x1441']
   ]) await run(args, 2);
   assert(!fs.existsSync(path.join(root, 'elsewhere')));
   console.log('ok - bounded frames, measured similarity, CLI validation, no remote entry or unsafe report paths');
@@ -133,7 +137,7 @@ try {
   assert.equal(omitted, 2);
   assert.deepEqual(sources.map(im => im.name).sort(), labels.sort());
   for (const args of [['--assets', 'demo.html'], ['--assets', 'art', 'demo.html'], ['--assets', 'art', '--task', 'demo.json'],
-    ['--assets', 'art', '--name', '../outside'], ['--assets', 'art', '--json']]) await run(args, 2);
+    ['--assets', 'art', '--name', '../outside'], ['--assets', 'art', '--at', '320'], ['--assets', 'art', '--json']]) await run(args, 2);
   const many = path.join(source, 'batch');
   fs.mkdirSync(many);
   for (let i = 0; i < 29; i++) fs.writeFileSync(path.join(many, i + '.svg'), svg);
@@ -209,7 +213,9 @@ try {
       assert.equal(v.frames.at(-1), v.scroll);
       assert(v.frames.every(y => y >= 1240), 'skip the introduction before the linked section');
     }
-    images('selection');
+    const names = ['desktop', 'phone', '1024x768', '768x1024', '320x720'];
+    assert.deepEqual(restored.map(v => v.image), names.map(n => n + '.jpg'));
+    images('selection', names);
     write('map.html#plan.html', '<h1>Literal filename</h1>');
     await run(['map.html#plan.html', '--quick', '--name', 'literal'], 0);
     console.log('ok - fresh local routes, initial anchor offset, literal hash in filename');
@@ -292,6 +298,16 @@ try {
     assert(revised.similarity.inspect);
     assert(revised.views[0].frames.length > good.views[0].frames.length);
     console.log('ok - dashboard, strip sampling, fresh geometry comparison (' + good.elapsedMs + ' ms quick)');
+    const tablet = await run(['good.html', '--at', '820x1180', '--kind', 'dashboard', '--strip', '--name', 'tablet'], 0);
+    assert.match(tablet, /820x1180\.jpg/);
+    assert(!/desktop\.jpg|phone\.jpg/.test(tablet));
+    const custom = read('tablet').views;
+    assert.equal(custom.length, 1);
+    assert.deepEqual([custom[0].width, custom[0].height, custom[0].image], [820,1180,'820x1180.jpg']);
+    assert(custom[0].frames.length > 1 && !custom[0].reduced);
+    assert(!compareLayouts(custom,[{ ...custom[0], height: 900 }]).matches.length);
+    images('tablet', ['820x1180']);
+    console.log('ok - single tablet scroll and extra opening captures without a wrapper');
   }
 } finally {
   fs.rmSync(root, { recursive: true, force: true, maxRetries: 4, retryDelay: 100 });

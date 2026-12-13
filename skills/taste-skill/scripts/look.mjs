@@ -12,10 +12,12 @@
   Files are served from their own folder, or --root, on 127.0.0.1:5460–5479. A project page
   can execute scripts and load its own network resources. Use only a build you trust.
   Opens fresh 1440, 390, 1024, 768 and 320 views. 320 also requests reduced motion.
-  --quick uses 1440 and 390 for a revision. --strip takes more scroll samples and checks
+  --quick uses 1440 and 390 for a revision. --at 320 checks just that preset, including tasks.
+  Or use --at 820x1180 (width 280–1920, height 320–1440). Widths below 600 emulate touch.
+  --strip takes more scroll samples and checks
   for large pinned images with little visible change. These are stills, not playback. --wait 800
   sets extra milliseconds before sampling each view (0 to 5000). --json prints the report.
-  Writes .taste-skill/look[/name]/{desktop,phone,story}.jpg and report.json in the working directory.
+  See .taste-skill/look[/name]/story.jpg, report.json and each opening image (view.image).
   A local file may include a query or #route. Scroll samples start where the link lands.
   --against compares layout, light, accent and headline questions with a previous report.
   --task path.json captures a workflow on desktop and phone. Repeat for up to three independent
@@ -45,6 +47,7 @@ import { readTask, localRequests, tryTask } from './lib/look-task.mjs';
 import { sheet, positions, quietHolds, lightPattern, compareLayouts, summarize } from './lib/look-report.mjs';
 
 const sizes = [[1440, 900], [390, 844], [1024, 768], [768, 1024], [320, 720]];
+const sequence = (options, width) => !!options.at || width === 1440 || width === 390;
 const kinds = ['product', 'software', 'portfolio', 'place', 'site', 'dashboard'];
 const local = (url) => ['http:', 'https:'].includes(url.protocol) &&
   ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) && !url.username && !url.password;
@@ -53,18 +56,28 @@ function options() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
     root: { type: 'string' }, name: { type: 'string' }, kind: { type: 'string', default: 'site' },
     quick: { type: 'boolean' }, strip: { type: 'boolean' }, wait: { type: 'string', default: '0' },
+    at: { type: 'string' },
     json: { type: 'boolean' }, against: { type: 'string' }, task: { type: 'string', multiple: true }, assets: { type: 'string' }
   } });
   if (values.name !== undefined && !/^[a-z0-9][a-z0-9_-]{0,47}$/i.test(values.name))
     throw Error('--name takes a short folder name with letters, digits, - or _.');
   if (values.assets !== undefined) {
-    if (!values.assets || positionals.length || values.strip || values.quick || values.root !== undefined ||
+    if (!values.assets || positionals.length || values.strip || values.quick || values.at !== undefined || values.root !== undefined ||
         values.against !== undefined || values.task !== undefined || values.json || values.wait !== '0' || values.kind !== 'site')
       throw Error('Use --assets folder with only an optional --name.');
     return { assets: values.assets, name: values.name };
   }
   if (positionals.length !== 1 || !positionals[0]) throw Error('Name one built HTML file or local development URL. Try --help.');
   if (!kinds.includes(values.kind)) throw Error('Unknown --kind. Use ' + kinds.join(', ') + '.');
+  if (values.at !== undefined) {
+    if (values.quick) throw Error('Choose --at for one size or --quick for two.');
+    const preset = sizes.find(([w]) => String(w) === values.at);
+    if (!preset && !/^[1-9]\d{2,3}x[1-9]\d{2,3}$/.test(values.at))
+      throw Error('Choose one preset width (1440, 390, 1024, 768, 320) or a size such as --at 820x1180.');
+    const [w, h] = preset || values.at.split('x').map(Number);
+    if (w < 280 || w > 1920 || h < 320 || h > 1440) throw Error('--at takes width 280–1920 and height 320–1440.');
+    values.at = [w, h];
+  }
   if (!/^\d+$/.test(values.wait) || Number(values.wait) > 5000) throw Error('--wait takes 0 to 5000 milliseconds.');
   if (values.task !== undefined) {
     if (/^[a-z][\w+.-]*:\/\//i.test(positionals[0])) throw Error('Use --task on a local HTML file.');
@@ -206,7 +219,8 @@ async function measure(browser, tab, url, size, options, pass, photos, clock) {
   const started = Date.now();
   const [width, height] = size;
   const mobile = width < 600;
-  const shots = width === 1440 || width === 390;
+  const shots = sequence(options, width);
+  const image = shots && !options.at ? (mobile ? 'phone' : 'desktop') : width + 'x' + height;
   clock.step(width + 'px load');
   const { call, evaluate } = tab;
   const events = observe(browser, tab);
@@ -231,7 +245,12 @@ async function measure(browser, tab, url, size, options, pass, photos, clock) {
     const view = await run(inspectPage, { width, kind: options.kind });
     if (ready.fontsPending) view.findings.push({ level: 'review', code: 'font', where: 'page', what: 'Fonts were still loading. Check the capture against the final type.' });
     view.inspectMs = Date.now() - started;
-    if (shots) {
+    if (pass.name === 'story') view.image = image + '.jpg';
+    if (!shots) {
+      // The page is already laid out. Save the opening without an extra project or reload.
+      const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: 90 });
+      photos[image] = Buffer.from(data, 'base64');
+    } else {
       const start = ready.offset;
       const points = task ? [0] : positions(height, Math.max(0, view.scroll - start), mobile, options.strip);
       view.frames = [];
@@ -241,7 +260,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock) {
         const { y, hold } = point || track ? await run(move, { to: start + point, track }) : { y: start };
         const scaled = point && !mobile ? { clip: { x: 0, y, width, height, scale: 0.4 } } : {};
         const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: point === 0 ? 90 : 78, ...scaled });
-        if (point === 0 && pass.name === 'story') photos[mobile ? 'phone' : 'desktop'] = Buffer.from(data, 'base64');
+        if (point === 0 && pass.name === 'story') photos[image] = Buffer.from(data, 'base64');
         frames.push({ width, height, y, data, hold, ...(task && { step: 0 }) });
         view.frames.push(y);
       }
@@ -298,12 +317,12 @@ async function run(options) {
     // those links fresh so every width sees the actual restored selection.
     const shared = options.task || service.url.includes('#') ? null : await tabFor();
     readyMs = Date.now() - start;
-    for (const size of options.quick ? sizes.slice(0, 2) : sizes) {
+    for (const size of options.at ? [options.at] : options.quick ? sizes.slice(0, 2) : sizes) {
       const workflows = [];
       let view;
-      // Only desktop and phone run the workflows. Never carry cookies, cart or storage
+      // Only the two primary sizes or --at run workflows. Never carry cookies, cart or storage
       // between actions, viewports or scroll proof. Reuse Chrome, not a document.
-      for (const pass of (size[0] === 1440 || size[0] === 390) ? passes : [passes[0]]) {
+      for (const pass of sequence(options, size[0]) ? passes : [passes[0]]) {
         let context;
         try {
           if (!shared) {

@@ -59,6 +59,6 @@ node "<skill>/scripts/look.mjs" index.html --kind <kind>
 
 Use a trusted local build or loopback URL. For `dist/index.html` add `--root dist`. Requires Chrome, Edge or Chromium. Otherwise use project preview tools. Use `--help` for options.
 
-Open `.taste-skill/look/story.jpg`, `desktop.jpg` and `phone.jpg`. Fix breakage. Weigh hints in context. Test the main action, keyboard return and narrowest view. On offline HTML without live actions, combine up to three `--task steps.json` files and `--strip` for scroll frames in one launch. Try `[["tap","#edit"],["see","dialog[open]"],["key","Escape"],["see","#edit:focus"]]`.
+Open `.taste-skill/look/story.jpg`, `desktop.jpg`, `phone.jpg` and `320x720.jpg`. Fix breakage. Weigh hints in context. Test the main action and keyboard return. On offline HTML without live actions, combine up to three `--task steps.json` files and `--strip` for scroll frames in one launch. Try `[["tap","#edit"],["see","dialog[open]"],["key","Escape"],["see","#edit:focus"]]`.
 
-Cover the name. Could another brand reuse the picture, words and gesture? Compare the weakest crop and transition to a peer at equal scale when available. Redesign the least specific part. Recheck with `--quick` for desktop and phone. Compare prior work with `--against path/to/report.json`. Judge originality yourself. Briefly report what works, verification and outstanding inputs.
+Cover the name. Could another brand reuse the picture, words and gesture? Compare the weakest crop and transition to a peer at equal scale when available. Redesign the least specific part. Recheck with `--quick` or target `--at 320`. Compare prior work with `--against path/to/report.json`. Judge originality yourself. Briefly report what works, verification and outstanding inputs.

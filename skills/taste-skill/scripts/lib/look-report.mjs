@@ -23,7 +23,9 @@ export async function sheet(frames) {
   preview.height = 40;
   for (const phone of [false, true]) {
     const group = frames.filter(f => (f.width < 600) === phone);
-    const columns = phone ? 6 : 3;
+    if (!group.length) continue;
+    const lines = Math.ceil(group.length / (phone ? 6 : 3));
+    const columns = Math.ceil(group.length / lines);
     const w = phone ? 222 : 452;
     const h = Math.round(w * group[0].height / group[0].width);
     for (let i = 0; i < group.length; i += columns) {
@@ -31,7 +33,7 @@ export async function sheet(frames) {
       top += label + h + gap;
     }
   }
-  canvas.width = 3 * 452 + 4 * gap;
+  canvas.width = Math.max(...rows.map(row => gap + row.items.length * (row.w + gap)));
   canvas.height = top;
   g.fillStyle = '#171819';
   g.fillRect(0, 0, canvas.width, canvas.height);
@@ -171,8 +173,8 @@ function opening(a, b) {
 export function compareLayouts(views, previous) {
   const matches = [];
   let reason;
-  for (const { width, shape: a } of views) {
-    const b = previous.find(v => v?.width === width)?.shape;
+  for (const { width, height, shape: a } of views) {
+    const b = previous.find(v => v?.width === width && v.height === height)?.shape;
     if (!b) continue;
     if (width === 1440) reason = opening(a, b);
     const matchesAtWidth = ['heading', 'media', 'action'].filter(k => alike(a[k], b[k], 7));
@@ -201,8 +203,10 @@ export function summarize(report, out) {
     });
     return 'Task ' + (i + 1) + ' — ' + counts.join(', ') + '. Review ' + file + '.';
   });
+  const images = report.views.map(v => v.image).filter(Boolean);
   const message = [
-    'Looked at ' + report.views.map(v => v.width).join(', ') + 'px in ' + (report.elapsedMs / 1000).toFixed(1) + 's. Open ' + out.replaceAll('\\', '/') + '/story.jpg, desktop.jpg and phone.jpg.',
+    'Looked at ' + report.views.map(v => v.width).join(', ') + 'px in ' + (report.elapsedMs / 1000).toFixed(1) +
+      's. Open ' + out.replaceAll('\\', '/') + '/story.jpg.' + (images.length ? ' Detail in ' + images.join(', ') + '.' : ''),
     ...tasks,
     ...lines.slice(0, 8).map(f => f.level.toUpperCase() + ' ' + f.code + ' ' + [...f.widths].join('/') + ' ' + f.where + ' — ' + f.what),
     lines.length > 8 && 'Also in report.json — ' + lines.slice(8).map(f => f.code).join(', ') + '.',
