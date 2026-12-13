@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runCheck } from './run-check.mjs';
-import { positions, quietHolds, compareLayouts, summarize } from '../skills/taste-skill/scripts/lib/look-report.mjs';
+import { positions, quietHolds, lightPattern, compareLayouts, summarize } from '../skills/taste-skill/scripts/lib/look-report.mjs';
 
 for (const length of [0, 1, 200, 1200, 4300, 50000, 1e7]) {
   for (const phone of [true, false]) for (const strip of [true, false]) {
@@ -38,6 +38,39 @@ assert(!compareLayouts(twin, [{ width: 1440, shape: { ...twin[0].shape, media: [
 const sparse = [{ width: 1440, shape: { heading: [0, 0, 25, 30], media: null, action: null, rhythm: [] } }];
 assert(!compareLayouts(sparse, sparse).inspect, 'missing evidence cannot prove repetition');
 assert(!compareLayouts(twin, [{ width: 1440, shape: { heading: 'xyz', media: true } }]).inspect);
+// Equally positioned colors alone cannot establish a recurring silhouette.
+const pattern = (reverse, color, background = 36) => {
+  const rgba = Buffer.alloc(60 * 40 * 4);
+  for (let i = 0; i < 2400; i++) {
+    const x = i % 60;
+    const colored = (reverse ? x < 20 : x >= 40) && i > 600;
+    rgba.set([...(colored ? color : [background, background, background]), 255], i * 4);
+  }
+  return lightPattern(rgba);
+};
+const citrus = [240, 158, 33];
+const demo = (flip, extra = {}) => [{ width: 1440, shape: {
+  heading: [flip ? 65 : 5, 25, 30, 12], ...pattern(flip, citrus), ...extra
+} }];
+const layout = demo(false);
+const mirrored = compareLayouts(layout, demo(true));
+assert.equal(layout[0].shape.tones.length, 24);
+assert.equal(layout[0].shape.accent, 1);
+assert(mirrored.inspect && /Mirrored/.test(mirrored.reason));
+assert(!compareLayouts(layout, demo(true, pattern(true, [20, 72, 254]))).inspect, 'different ink');
+assert(!compareLayouts(layout, demo(true, pattern(true, citrus, 228))).inspect, 'different field');
+assert(!compareLayouts(layout, demo(true, { tones: [7] })).inspect, 'incomplete data');
+assert(!compareLayouts(layout, demo(true, { tones: Array(24).fill(5) })).inspect, 'flat field');
+assert(!compareLayouts(layout, demo(true, { heading: [26, 22, 40, 12] })).inspect, 'different anchor');
+assert(!compareLayouts(layout, demo(true, { heading: 'malformed' })).inspect);
+assert.equal(pattern(true, [68, 61, 58]).accent, null, 'gray carries no hue evidence');
+const plain = Array(24).fill(30);
+const repeated = compareLayouts(demo(false, { question: true }), demo(false, { question: true, tones: plain }));
+assert(repeated.inspect && /question/.test(repeated.reason));
+assert(!compareLayouts(layout, demo(false, { question: true, tones: plain })).inspect, 'shared color alone');
+const message = summarize({ views: [], similarity: mirrored, elapsedMs: 200 }, 'out');
+assert(!message.broken && message.message.includes('Mirrored') && !message.message.includes('No findings'));
+
 const summary = summarize({ views: [320, 390].map(width => ({ width, findings:
   [{ level: 'review', code: 'eyebrow', where: 'h1', what: 'sample' }] })), elapsedMs: 200 }, 'out');
 assert(!summary.broken);
@@ -103,7 +136,8 @@ try {
     console.log('ok - adverse page, all widths including phone-only exception and narrow overflow (' + bad.elapsedMs + ' ms)');
 
     write('type.html', '<main><h1 id="studio" style="font:12px Arial">Illustration Studio</h1>' +
-      '<p id="display" style="margin:12px 0;font:56px/1 Arial">Open <em>late</em></p>' +
+      '<p id="display" style="margin:12px 0;font:56px/1 Arial">Open <em>late</em>?</p>' +
+      '<div style="font:72px Arial">1,203 ms</div>' +
       '<time>01</time><data>02</data><output><span>03</span></output><p>24</p>' +
       '<h2 style="font:32px Arial"><span style="display:block">One</span><span style="display:block">Two</span></h2>' +
       '<div id="kicker" style="font-size:13px"><svg width="16" height="16" aria-hidden="true"></svg>Open source</div><h2>Features</h2>' +
@@ -118,7 +152,7 @@ try {
         'include icon plus text, skip artwork, controls and SVG titles');
       assert.deepEqual(by('italic').map(f => f.where), ['#display']);
       assert.deepEqual([...by('ordinal'), ...by('headline')], [], 'preserve data and two-line type');
-      assert(view.shape.heading[3] > 4, 'use the display line for composition');
+      assert(view.shape.heading[3] > 4 && view.shape.question, 'use the display line for composition, skip big readouts');
     }
     console.log('ok - size and position override misleading markup, data and controls left alone');
 
@@ -131,7 +165,9 @@ try {
     const held = read('pinned');
     assert.deepEqual(held.views.filter(v=>v.findings.some(f=>f.code==='hold')).map(v=>v.width), [1440],
       'only the stationary visual merits review, even when adjacent captions move');
-    assert(!JSON.stringify(held).includes('"grid":'), 'pixel samples stay out of reports');
+    assert(!/"(?:grid|opening)":/.test(JSON.stringify(held)), 'pixel samples stay out of reports');
+    assert.equal(held.views[0].shape.tones.length, 24);
+    assert(!held.views[1].shape.tones);
     console.log('ok - scroll strip distinguishes a held picture from motion inside the same box');
 
     write('good.html', '<main><section><h1>Binding requests</h1><button aria-label="Filter by owner">Filter</button>' +

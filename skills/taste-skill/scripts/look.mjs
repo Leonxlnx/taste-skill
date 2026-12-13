@@ -10,7 +10,7 @@
   for large pinned images with little visible change. These are stills, not playback. --wait 800
   sets extra milliseconds before sampling each view (0 to 5000). --json prints the report.
   Writes .taste-skill/look[/name]/{desktop,phone,story}.jpg and report.json in the working directory.
-  --against compares geometry with a previous look report. Similarity is a prompt to inspect.
+  --against compares geometry, light and accent with a previous report. Inspect any resemblance.
   --task path.json replaces the scroll strip with desktop clicks, phone taps and visible checkpoints.
   Only for a trusted, fully offline HTML fixture with no live actions. Do not use a server URL.
   Example: [["tap","#details"],["see","dialog[open]","Shipping"],["key","Escape"],["see","#details:focus"]]
@@ -30,7 +30,7 @@ import { ensureDir, writeFile, writeJson } from './lib/files.mjs';
 import { deadline } from './lib/deadline.mjs';
 import { inspectPage } from './lib/look-page.mjs';
 import { readTask, localRequests, tryTask } from './lib/look-task.mjs';
-import { sheet, positions, quietHolds, compareLayouts, summarize } from './lib/look-report.mjs';
+import { sheet, positions, quietHolds, lightPattern, compareLayouts, summarize } from './lib/look-report.mjs';
 
 const sizes = [[1440, 900], [390, 844], [1024, 768], [768, 1024], [320, 720]];
 const kinds = ['product', 'software', 'portfolio', 'place', 'site', 'dashboard'];
@@ -282,6 +282,7 @@ async function run(options) {
     const empty = await openTab(browser);
     const contact = await empty.evaluate(sheet, frames);
     photos.story = Buffer.from(contact.jpeg, 'base64');
+    if (contact.opening) Object.assign(views[0].shape, lightPattern(Buffer.from(contact.opening, 'base64')));
     for (const view of views) {
       const samples = contact.samples.filter(f => f.width === view.width);
       for (const { from, to } of quietHolds(samples, view.height)) {

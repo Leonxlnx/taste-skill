@@ -171,7 +171,7 @@ The direction connects two independent facts when it recognizes a useful pair. F
 node "<skill>/scripts/look.mjs" index.html --kind dashboard
 ```
 
-Open `.taste-skill/look/story.jpg` for the desktop and phone sequence, `desktop.jpg` and `phone.jpg` for detail, and `report.json` for individual findings. The browser samples 1440, 390, 1024, 768 and 320 CSS pixels. The last view requests reduced motion. A quick revision can use `--quick` for desktop and phone. Save an earlier run with `--name first`, then use `--against .taste-skill/look/first/report.json` to compare composition.
+Open `.taste-skill/look/story.jpg` for the desktop and phone sequence, `desktop.jpg` and `phone.jpg` for detail, and `report.json` for individual findings. The browser samples 1440, 390, 1024, 768 and 320 CSS pixels. The last view requests reduced motion. A quick revision can use `--quick` for desktop and phone. Save an earlier run with `--name first`, then use `--against .taste-skill/look/first/report.json` to compare composition. The comparison can also flag mirrored light and title placement or similarly placed questions with a shared accent. It stores coarse brightness averages, a color class and a question flag in the report. A common brand or a deliberate series can justify a match.
 
 For motion, `--strip` takes more scroll samples. On storytelling pages it also flags a large pinned visual whose pixels barely change across several samples. Check the indicated scroll range during playback. Intentional holds are fine. It can miss subtle changes, short sequences and scenes driven by custom scroll containers.
 

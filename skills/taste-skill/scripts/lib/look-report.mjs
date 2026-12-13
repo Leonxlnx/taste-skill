@@ -17,7 +17,10 @@ export async function sheet(frames) {
   tile.width = 32;
   tile.height = 24;
   const pixels = tile.getContext('2d', { willReadFrequently: true });
-  let top = gap;
+  let top = gap, opening;
+  const preview = document.createElement('canvas');
+  preview.width = 60;
+  preview.height = 40;
   for (const phone of [false, true]) {
     const group = frames.filter(f => (f.width < 600) === phone);
     const columns = phone ? 6 : 3;
@@ -41,6 +44,12 @@ export async function sheet(frames) {
       image.src = 'data:image/jpeg;base64,' + frame.data;
       await image.decode();
       g.drawImage(image, x, row.top + label, row.w, row.h);
+      if (frame.width === 1440 && !opening) {
+        const ctx = preview.getContext('2d');
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(image, 0, 0, 60, 40);
+        opening = btoa(String.fromCharCode(...ctx.getImageData(0, 0, 60, 40).data));
+      }
       if (frame.hold !== undefined) {
         const sample = { width: frame.width, y: frame.y, box: frame.hold };
         if (sample.box) {
@@ -56,7 +65,7 @@ export async function sheet(frames) {
       g.fillText(frame.width + 'px     ' + caption, x, row.top + 16);
     }
   }
-  return { jpeg: canvas.toDataURL('image/jpeg', 0.9).split(',')[1], samples };
+  return { jpeg: canvas.toDataURL('image/jpeg', 0.9).split(',')[1], samples, opening };
 }
 
 const alike = (a, b, delta, min = 4) => Array.isArray(a) && Array.isArray(b) &&
@@ -102,19 +111,68 @@ export function quietHolds(samples, height) {
   return spans;
 }
 
+// Coarse value pattern and, only when one hue dominates, an accent class. Values are
+// averages over 1/24 of the view. No image bytes or headline copy go to the report.
+export function lightPattern(bytes) {
+  const tones = Array(24).fill(0);
+  const hues = Array(12).fill(0);
+  let count = 0;
+  for (let i = 0; i < 2400; i++) {
+    const [r, g, b] = bytes.subarray(4 * i, 4 * i + 3);
+    const cell = Math.floor(i / 600) * 6 + Math.floor(i % 60 / 10);
+    tones[cell] += (0.2126 * r + 0.7152 * g + 0.0722 * b) / 800;
+    if (Math.max(r, g, b) - Math.min(r, g, b) <= 60) continue;
+    const angle = Math.atan2(Math.sqrt(3) * (g - b), 2 * r - g - b);
+    hues[(12 + Math.round(angle * 6 / Math.PI)) % 12]++;
+    count++;
+  }
+  const peak = Math.max(...hues);
+  return { tones: tones.map(Math.round), accent: count >= 48 && peak > count * 0.75 ? hues.indexOf(peak) : null };
+}
+
+function opening(a, b) {
+  // Check only strong combinations. Shared CTA positions, white backgrounds or
+  // a brand color on their own are common across very different pages.
+  if (!Number.isInteger(a.accent) || a.accent !== b.accent) return;
+  const valid = (row, len) => Array.isArray(row) && row.length === len && row.every(Number.isFinite);
+  if (!valid(a.heading, 4) || !valid(b.heading, 4)) return;
+  const sameTitle = flipped => {
+    const [x, y, w] = b.heading;
+    return alike(a.heading.slice(0, 3), [flipped ? 100 - x - w : x, y, w], 11, 3);
+  };
+  if (a.question && b.question && sameTitle(false)) return 'Similar headline question, position and accent color.';
+  if (!valid(a.tones, 24) || !valid(b.tones, 24)) return;
+  const mean = vals => vals.reduce((x, y) => x + y, 0) / vals.length;
+  const norm = vals => {
+    const avg = mean(vals);
+    const sd = Math.sqrt(mean(vals.map(v => (v - avg) ** 2)));
+    if (sd >= 3) return vals.map(v => (v - avg) / sd);
+  };
+  const x = norm(a.tones), y = norm(b.tones);
+  if (!x || !y || Math.abs(mean(a.tones) - mean(b.tones)) > 4) return;
+  for (const flip of [false, true]) {
+    if (!sameTitle(flip)) continue;
+    if (flip && sameTitle(false)) continue;
+    const corr = mean(x.map((v, i) => v * y[flip ? i + 5 - 2 * (i % 6) : i]));
+    if (corr >= 0.5) return (flip ? 'Mirrored' : 'Similar') + ' title placement, light distribution and accent color.';
+  }
+}
+
 // Compare observable relationships. Never count two missing observations as evidence of similarity.
 // No promise about the quality of a design. A shared product system will quite properly match itself.
 export function compareLayouts(views, previous) {
   const matches = [];
+  let reason;
   for (const { width, shape: a } of views) {
     const b = previous.find(v => v?.width === width)?.shape;
     if (!b) continue;
+    if (width === 1440) reason = opening(a, b);
     const matchesAtWidth = ['heading', 'media', 'action'].filter(k => alike(a[k], b[k], 7));
     if (alike(a.rhythm, b.rhythm, 12, 3)) matchesAtWidth.push('rhythm');
     if (matchesAtWidth.length >= 2 && (matchesAtWidth.includes('media') || matchesAtWidth.includes('rhythm')))
       matches.push({ width, features: matchesAtWidth });
   }
-  return { matches, inspect: matches.some(m => m.width === 1440 && m.features.length >= 3) || matches.length >= 2 };
+  return { matches, ...(reason && { reason }), inspect: !!reason || matches.some(m => m.width === 1440 && m.features.length >= 3) || matches.length >= 2 };
 }
 
 export function summarize(report, out) {
@@ -134,8 +192,8 @@ export function summarize(report, out) {
     tasks.length && 'Task steps completed — ' + tasks.join(', ') + '. Review each checkpoint in the sheet.',
     ...lines.slice(0, 8).map(f => f.level.toUpperCase() + ' ' + f.code + ' ' + [...f.widths].join('/') + ' ' + f.where + ' — ' + f.what),
     lines.length > 8 && 'Also in report.json — ' + lines.slice(8).map(f => f.code).join(', ') + '.',
-    report.similarity?.inspect && 'REVIEW Similar opening or rhythm. Compare both sheets. Does this job justify the same composition?',
-    !lines.length && !tasks.length && 'No findings in these samples. Inspect the work and try the main action.'
+    report.similarity?.inspect && 'REVIEW ' + (report.similarity.reason || 'Similar opening or rhythm.') + ' Compare both sheets. Does this job justify the same composition?',
+    !lines.length && !tasks.length && !report.similarity?.inspect && 'No findings in these samples. Inspect the work and try the main action.'
   ].filter(Boolean).join('\n');
   return { message, broken };
 }

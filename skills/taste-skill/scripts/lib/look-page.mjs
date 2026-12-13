@@ -161,6 +161,7 @@ export function inspectPage({ width, kind }) {
           !visible(el) || typeSize(el) < min || el.querySelector('button,p,div,h1,h2,h3,img,video,canvas')) continue;
       const s = text(el);
       if (s.length > 160 || !/\p{L}{2}/u.test(s) || display.some(parent => parent.contains(el))) continue;
+      if (/^[\p{Sc}\p{P}\s]*\p{N}[\p{N}\p{P}\s]*\p{L}{0,3}$/u.test(s)) continue; // large reading with a unit
       display.push(el);
     }
   }
@@ -252,6 +253,7 @@ export function inspectPage({ width, kind }) {
   const sections = rendered('main > section, body > section, main > article');
   const shape = {
     heading: box(title),
+    ...(title && /[?？]$/.test(text(title)) ? { question: true } : {}),
     media: visual && area(visual) > 0.04 * height * innerWidth ? box(visual) : null,
     action: box(action),
     rhythm: sections.slice(0, 6).map(el => Math.round(100 * rect(el).height / height))
