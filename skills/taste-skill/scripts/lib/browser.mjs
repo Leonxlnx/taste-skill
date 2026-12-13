@@ -53,7 +53,6 @@ export const CPU_GL = ['--disable-gpu', '--use-angle=swiftshader', '--enable-uns
 export const CALL_MS = 180000;
 
 let runs = 0;
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const secs = (ms) => (ms >= 60000 && ms % 60000 === 0 ? `${ms / 60000} min` : `${Math.round(ms / 1000)} s`);
 function removeDir(dir) {
   for (let i = 0; i < 40; i++) {
@@ -150,12 +149,20 @@ export function startChrome(options = {}) {
   };
   const onExit = () => kill();
   process.once('exit', onExit);
+  // A losing timeout in Promise.race still holds Node open. Clear it on exit so a
+  // completed inspection can return immediately, including when many checks run in series.
+  const waitForExit = async (ms) => {
+    if (exitCode !== null) return;
+    let timer;
+    try { await Promise.race([exited, new Promise(resolve => { timer = setTimeout(resolve, ms); })]); }
+    finally { clearTimeout(timer); }
+  };
   // the normal end: Browser.close, up to 5 s for Chrome to exit, then its PID; then its profile folder
   const close = async () => {
     if (!closed) await send('Browser.close', {}, undefined, 3000);
-    if (exitCode === null) await Promise.race([exited, sleep(5000)]);
+    await waitForExit(5000);
     if (exitCode === null && child.pid) killTree(child.pid, { born });
-    await Promise.race([exited, sleep(3000)]);
+    await waitForExit(3000);
     fail('the browser is closed');
     try { toChrome.destroy(); fromChrome.destroy(); } catch { /* gone */ }
     cleanup();

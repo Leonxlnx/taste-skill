@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runCheck } from './run-check.mjs';
+import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { collectAssets } from '../skills/taste-skill/scripts/lib/look-assets.mjs';
 import { positions, quietHolds, lightPattern, compareLayouts, summarize } from '../skills/taste-skill/scripts/lib/look-report.mjs';
 
@@ -128,6 +129,18 @@ try {
   assert.equal(collectAssets(many).images.length, 24);
   assert.equal(collectAssets(many).omitted, 5);
   if (!process.argv.includes('--no-browser')) {
+    // Look at live resources, not elapsed time. Busy hosts can take seconds to start
+    // or close Chrome, but an exited browser must not leave a timer keeping Node alive.
+    const timers = () => process.getActiveResourcesInfo().filter(item => item === 'Timeout').length;
+    const before = timers();
+    const browser = startChrome({ base: root, args: [...CPU_GL, '--disable-background-networking'] });
+    try { await browser.ready; }
+    finally { await browser.close(); }
+    assert.equal(browser.pending, 0);
+    assert(!fs.existsSync(browser.profile));
+    assert(timers() <= before, 'a completed browser must release its shutdown timers');
+    console.log('ok - browser releases shutdown timers and removes its temporary profile');
+
     const preview = await run(['--assets', 'art', '--name', 'art'], 0);
     assert.match(preview, /2 images, 0 unreadable, 2 skipped/);
     const jpeg = fs.readFileSync(path.join(base, 'art/sources.jpg'));
