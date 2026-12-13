@@ -19,6 +19,9 @@ const briefs = [
   ['product', 'Three finishes with different fabrics, see swatches', 'finish'],
   ['product', 'Portable folding bike, hinge folds in one gesture', 'opening'],
   ['product', 'How a printer handles a fine print', 'output'],
+  ['product', 'Print magazine with a wide horizontal cover', 'publication'],
+  ['product', 'Bildband im Querformat', 'publication'],
+  ['product', 'Unisex trainer, EU sizing and stock by shoe size', 'fit'],
   ['portfolio', 'Studio of architects, public buildings and interiors', 'built'],
   ['portfolio', 'Editorial illustration commissions for magazines', 'sequence'],
   ['portfolio', 'Art director showing commercial branding and identity work', 'commission'],
@@ -129,10 +132,12 @@ for (const [kind, brief] of [
   ['site', 'science museum research and exhibitions']
 ]) {
   const counts = new Map(), prompts = new Map();
-  const { study: first, prompt: source, ...fixed } = direct(kind, brief);
+  const invent = kind === 'product' || kind === 'software';
+  const { study: first, prompt: source, ...fixed } = direct(kind, brief, { invent });
   for (let seed = 0; seed < 180; seed++) {
-    const d = direct(kind, brief, { seed });
+    const d = direct(kind, brief, { seed, invent });
     const { study, prompt, ...facts } = d;
+    assert.deepEqual(direct(kind, brief, { seed }), { study, ...facts }, 'opting in changes only the invention');
     const note = printDirection(d);
     longest = Math.max(longest, Buffer.byteLength(note));
     if (kind === 'product' || kind === 'software') {
@@ -141,7 +146,7 @@ for (const [kind, brief] of [
       prompts.set(prompt, (prompts.get(prompt) || 0) + 1);
     } else assert(!prompt, 'no invented work in ' + kind);
     assert.deepEqual(facts, fixed);
-    assert.deepEqual(d, direct(kind, brief, { seed }));
+    assert.deepEqual(d, direct(kind, brief, { seed, invent }));
     assert(printDirection(d).startsWith(study));
     counts.set(study, (counts.get(study) || 0) + 1);
   }
@@ -151,7 +156,7 @@ for (const [kind, brief] of [
   if (source) {
     assert.equal(prompts.size, 18, 'all starter prompts reachable for ' + kind);
     assert(Math.max(...prompts.values()) < 24, 'over-represented starter for ' + kind);
-    const variants = new Set(Array.from({ length: 18 }, (_, variant) => direct(kind, brief, { variant }).prompt));
+    const variants = new Set(Array.from({ length: 18 }, (_, variant) => direct(kind, brief, { variant, invent }).prompt));
     assert.equal(variants.size, 18);
     for (const media of ['photo', 'film', 'work', 'model', 'ui', 'data', 'type']) {
       const shown = direct(kind, brief, { media });
@@ -247,7 +252,8 @@ for (const [kind, rows] of Object.entries(directions)) {
   const details = [];
   for (const media of [undefined, 'photo', 'film', 'work', 'model', 'ui', 'data', 'type']) {
     for (let variant = 0; variant < 18; variant++) {
-      const d = direct(kind, 'Untitled', { media, variant });
+      const invent = !media && (kind === 'product' || kind === 'software');
+      const d = direct(kind, 'Untitled', { media, variant, invent });
       studies.push(d.study);
       details.push(d.prompt || d.material || '');
     }
@@ -264,6 +270,21 @@ for (const [kind, rows] of Object.entries(directions)) {
 assert(longest <= bound);
 assert(bound < 900, 'direction could reach ' + bound + ' bytes');
 assert.equal(direct('dashboard', 'weatherproof shelter').cues.length, 0, 'match whole words');
+// No artwork is different from permission to invent a new object or use case.
+for (const [kind, job] of [
+  ['product', 'Folding city bike with a curved frame'], ['product', 'small batch coffee in four flavors'],
+  ['software', 'Vector icon editor with editable stroke width'], ['software', 'Family calendar for music lessons']
+]) {
+  const d = direct(kind, job);
+  assert(!d.prompt);
+  assert(!printDirection(d).includes('fictional design only'));
+}
+assert(!direct('product', 'print magazine').link, 'an issue is not a printing machine');
+assert.throws(() => direct('site', 'archive', { invent: true }));
+assert.throws(() => direct('product', 'housing', { media: 'model', invent: true }));
+const extra = run('product', 'work lamp', '--invent', '--json', '--seed', '3');
+assert.equal(extra.status, 0, extra.stderr);
+assert(JSON.parse(extra.stdout).prompt.includes('fictional design only'));
 const cmd = run('dashboard', 'support tickets confidential-customer-name', '--json', '--variant', '0');
 assert.equal(cmd.status, 0, cmd.stderr);
 assert(!cmd.stdout.includes('confidential-customer-name'));
@@ -271,6 +292,7 @@ assert.equal(JSON.parse(cmd.stdout).id, 'triage');
 assert.deepEqual(JSON.parse(run('site', 'summer conference', '--seed', '17', '--json').stdout),
   direct('site', 'summer conference', { seed: 17 }));
 for (const args of [['site', 'a', '--seed', '0x1'], ['site', 'a', '--seed', '4294967296'], ['constructor', 'test'], ['site', '??'], ['product', 'lamp', '--variant', '-1'],
+  ['product', 'cover', '--media', 'photo', '--invent'], ['site', 'store', '--invent'],
   ['software', 'archive', '--media', '__proto__'], ['site', 'x', '--extra']]) {
   const result = run(...args);
   assert.equal(result.status, 2, args.join(' '));

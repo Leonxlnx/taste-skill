@@ -28,11 +28,11 @@ For a new composition run once with Node 22+. Use positive facts in English. Omi
 node "<skill>/scripts/direct.mjs" <kind> "<subject, distinctive facts, desired action>"
 ```
 
-Choose `dashboard` for tools, `software` for their marketing, `portfolio` for a body of work, `product` for goods, `place` for visits, `site` otherwise. Add `--media photo|film|work|model|ui|data|type` only for material in hand.
+Choose `dashboard` for tools, `software` for their marketing, `portfolio` for a body of work, `product` for goods, `place` for visits, `site` otherwise. For supplied material add `--media photo|film|work|model|ui|data|type`. Without it, add `--invent` only if a product’s shape is open or a software demo could follow a customer in any field.
 
 Show the first instruction **in the opening frame**. If it misses or Node is absent, derive a better experiment from two interacting facts. `--variant 1` explores another idea.
 
-Set aside the obvious prop, headline and color pairing. When free to invent, let the proposed shape or incident determine the scene. The idea should survive at thumbnail size.
+Set aside the obvious prop, headline and color pairing. Build around the proposed shape or incident when given. Test the idea at thumbnail size.
 
 ## Compose the experience
 
@@ -57,8 +57,8 @@ For stories, **build the transition**. Follow a recognizable detail through a ch
 node "<skill>/scripts/look.mjs" index.html --kind <kind>
 ```
 
-Use a trusted local build or loopback URL. For `dist/index.html` add `--root dist`. Requires Chrome, Edge or Chromium. Otherwise use project preview tools. Use `--help` for options.
+Use trusted local HTML or a loopback URL. For `dist/index.html` add `--root dist`. See `--help`. Without Chromium, Chrome or Edge, use project preview tools.
 
-Open `.taste-skill/look/story.jpg`, `desktop.jpg`, `phone.jpg` and `320x720.jpg`. Fix breakage. Weigh hints in context. Test the main action and keyboard return. On offline HTML without live actions, combine up to three `--task steps.json` files and `--strip` for scroll frames in one launch. Try `[["tap","#edit"],["see","dialog[open]"],["key","Escape"],["see","#edit:focus"]]`.
+Open `.taste-skill/look/story.jpg`, `desktop.jpg`, `phone.jpg` and `320x720.jpg`. Fix breakage. Weigh hints in context. Test the main action and keyboard return. On offline HTML without live actions, combine up to three `--task steps.json` files with `--strip` for stills or `--motion 0:1600` for scroll playback. Try `[["tap","#edit"],["see","dialog[open]"],["key","Escape"],["see","#edit:focus"]]`.
 
-Cover the name. Could another brand reuse the picture, words and gesture? Compare the weakest crop and transition to a peer at equal scale when available. Redesign the least specific part. Recheck with `--quick` or target `--at 320`. Compare prior work with `--against path/to/report.json`. Judge originality yourself. Briefly report what works, verification and outstanding inputs.
+Cover the name. Could another brand reuse the picture, words and gesture? Compare the weakest crop and transition to a peer at equal scale when available. Redesign the least specific part. Recheck with `--quick` or target `--at 320`. Compare prior work with `--against path/to/report.json`. Judge originality yourself. Report results, checks and missing inputs.

@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 /*
   One design experiment for a fresh brief. Local and read-only. Node 22+.
-    node <skill>/scripts/direct.mjs <kind> "<short factual summary>" [--media photo] [--variant 1] [--seed 17] [--json]
+    node <skill>/scripts/direct.mjs <kind> "<short factual summary>" [--media photo | --invent] [--variant 1] [--seed 17] [--json]
     node <skill>/scripts/direct.mjs dashboard "Compare wait times and resolve support tickets"
   kind: product, software (its marketing site), portfolio, place, site, dashboard (the actual tool).
   media: photo, film, work, model, ui, data, type. Omit when nothing has been provided.
+  With no supplied material add --invent only when the shape of the product is open
+  or a software demo could follow a customer in any field. Omit for all other work.
   Use a short paraphrase of positive facts in English. German cues work too. Omit names, private text and shell syntax.
   The same facts and variant reproduce the direction within a project. The working folder varies
   the framing and, when needed, a starting point for invention. Pass --seed 17 (any unsigned
@@ -168,9 +170,8 @@ const revisions = [
   'Use two synchronized reading scales. Label the current version and frame the selected region. Let the comparison grow from that location without hiding the selection.'
 ];
 
-// With no supplied reference, repeating the category noun invites the same stock object.
-// Change the physical premise or the actual workload. Its materials can supply color when
-// the identity is open. No invented inputs accompany a supplied asset or dataset.
+// A missing file doesn't make the subject negotiable. Borrow an unfamiliar
+// physical premise or example workload only if the brief leaves it open.
 const sources = {
   product: [
     'Two unequal masses balanced on a narrow waist. Trace the outline against a chalk wall at noon.',
@@ -243,9 +244,11 @@ function ranked(items, seed, key) {
 
 // Only content that fits enters the draw. A match earns priority over a general question.
 // Seeded ties avoid a first-item advantage. A new variant exhausts the relevant set before reuse.
-export function direct(kind, brief, { media, variant = 0, seed: frameSeed = 0 } = {}) {
+export function direct(kind, brief, { media, invent = false, variant = 0, seed: frameSeed = 0 } = {}) {
   if (!Object.hasOwn(directions, kind)) throw new Error('Choose product, software, portfolio, place, site or dashboard.');
   if (media !== undefined && !Object.hasOwn(material, media)) throw new Error('Use photo, film, work, model, ui, data or type for --media.');
+  if (typeof invent !== 'boolean' || (invent && (media || !Object.hasOwn(sources, kind))))
+    throw new Error('Use --invent only with product or software and without --media.');
   if (!Number.isSafeInteger(variant) || variant < 0) throw new Error('--variant takes a non-negative integer.');
   if (!Number.isInteger(frameSeed) || frameSeed < 0 || frameSeed > 0xffffffff) throw new Error('--seed takes an unsigned 32-bit integer.');
   if (typeof brief !== 'string' || brief.length > 2000 || !normalize(brief)) throw new Error('Give a brief summary of the actual job (up to 2000 characters).');
@@ -271,7 +274,7 @@ export function direct(kind, brief, { media, variant = 0, seed: frameSeed = 0 } 
   const modes = visualRevision ? revisions :
     choice.id === 'investigate' && media === 'data' ? readings : studies[kind];
   const frames = ranked(modes, 'view\n' + project, (s) => s.scene || s);
-  const prompt = !media && invention(kind, project, variant);
+  const prompt = invent && invention(kind, project, variant);
   const frame = frames[variant % frames.length];
   const study = typeof frame === 'string' ? frame :
     (media === 'data' || media === 'ui') ? frame.scene : frame.scene + ' ' + frame.surface;
@@ -296,15 +299,15 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) &&
     realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   try {
     const { values, positionals } = parseArgs({
-      allowPositionals: true, options: { media: { type: 'string' }, variant: { type: 'string' }, seed: { type: 'string' }, json: { type: 'boolean' } }
+      allowPositionals: true, options: { media: { type: 'string' }, invent: { type: 'boolean' }, variant: { type: 'string' }, seed: { type: 'string' }, json: { type: 'boolean' } }
     });
-    if (positionals.length !== 2) throw new Error('Usage: direct.mjs <kind> "<short factual summary>" [--media type] [--variant 1]');
+    if (positionals.length !== 2) throw new Error('Usage: direct.mjs <kind> "<short factual summary>" [--media type | --invent] [--variant 1]');
     if (values.variant !== undefined && !/^\d+$/.test(values.variant)) throw new Error('--variant takes a non-negative integer.');
     if (values.seed !== undefined && !/^\d+$/.test(values.seed)) throw new Error('--seed takes an unsigned 32-bit integer.');
     // Different projects often ask for the same product. Vary the point of view without
     // history files, changing brand facts, or printing or storing a local path.
     const seed = values.seed === undefined ? hash(process.cwd()) : Number(values.seed);
-    const result = direct(...positionals, { media: values.media, variant: Number(values.variant || 0), seed });
+    const result = direct(...positionals, { media: values.media, invent: values.invent, variant: Number(values.variant || 0), seed });
     console.log(values.json ? JSON.stringify(result) : printDirection(result));
   } catch (error) {
     console.error('direct: ' + (error.code?.startsWith('ERR_PARSE_ARGS') ? 'Check the options with --help.' : error.message));

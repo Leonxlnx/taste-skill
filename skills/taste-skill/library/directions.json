@@ -22,15 +22,22 @@
       "test": "Carry the chosen finish into the order. On a phone the changed surface and its control must be visible together."
     },
     {
+      "id": "publication",
+      "cues": ["magazine", "magazines", "photobook", "book", "books", "monograph", "zine", "hardcover", "paperback", "print publication", "magazin", "heft", "buch", "bildband", "zeitschrift"],
+      "join": "Carry a precise part of the cover into the reading view. Respect the trim, gutter and page order.",
+      "idea": "Give the edition its real proportions. Let a buyer move from holding the whole object to reading one detail. Make the way back as direct.",
+      "test": "Can someone read both edges of a spread on a phone? If pages are missing, use verified contents and credits. Never invent an excerpt."
+    },
+    {
       "id": "output",
-      "cues": ["print", "camera", "pencil", "audio", "instrument", "speaker", "headphones", "microphone", "lens", "film", "printer", "synthesizer", "recorder", "drucker", "kamera", "kopfhörer"],
+      "cues": ["camera", "pencil", "audio", "instrument", "speaker", "headphones", "microphone", "lens", "film", "printer", "synthesizer", "recorder", "drucker", "kamera", "kopfhörer"],
       "join": "Use a real portion of the result at native size as the way into the tool. Preserve the correspondence when someone goes back.",
       "idea": "Let a result earn the reveal of the tool. Follow a distinctive part of that result back to the control that produced it. Use a genuine sample when supplied.",
       "test": "Can the visitor compare two settings without guessing whether the source changed? Never fake recorded evidence."
     },
     {
       "id": "fit",
-      "cues": ["fit", "ergonomic", "size", "pocket", "carry", "wearable", "clothing", "footwear", "sizes", "shoes", "backpack", "portable", "tragbar", "größen", "größe"],
+      "cues": ["fit", "ergonomic", "size", "pocket", "carry", "wearable", "clothing", "footwear", "sizes", "shoe", "shoes", "sizing", "trainers", "sneaker", "sneakers", "knitwear", "backpack", "portable", "tragbar", "größen", "größe"],
       "join": "Let the space the object must fit into govern the frame. Carry a familiar point of contact across the scale change.",
       "idea": "Make scale unambiguous. Put the object in a recognizable physical relation, then use the same point of contact to explain fit or storage.",
       "test": "Check that a crop, perspective change or zoom hasn't made the product seem implausibly large or small."
