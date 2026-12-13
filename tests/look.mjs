@@ -180,14 +180,81 @@ try {
   assert.equal(mixed.fonts.length, 1);
   assert.equal(mixed.images.length, 23);
   assert.equal(mixed.omitted, 6);
+  const films = path.join(root, 'films');
+  fs.mkdirSync(films);
+  // Original synthetic VP8 sample. No footage or encoder needed at test time.
+  // ffmpeg -f lavfi -i "color=black:s=32x18:r=1:d=8,geq=lum='if(eq(N,3),235,16+18*N)':cb=128:cr=128"
+  //   -vf format=yuv420p -g 1 -b:v 32k -c:v libvpx -fflags +bitexact -flags:v +bitexact flash.webm
+  const flash = Buffer.from(
+    'GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAAM7EU2bdLpNu4tTq4QVSalmU6yB' +
+    'oU27i1OrhBZUrmtTrIHGTbuMU6uEElTDZ1OsggETTbuMU6uEHFO7a1OsggKm7AEAAAAAAABZAAAAAAAAAAAAAAAA' +
+    'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' +
+    'AAAAAAAAAAAAAAAVSalmoCrXsYMPQkBNgIRMYXZmV0GETGF2ZkSJiEC/QAAAAAAAFlSua8iuAQAAAAAAAD/XgQFz' +
+    'xYgAAAAAAAAAAZyBACK1nIN1bmSIgQCGhVZfVlA4g4EBI+ODhDuaygDgkLCBILqBEpqBAlWwhFW5gQESVMNn0HNz' +
+    'zWPAi2PFiAAAAAAAAAABZ8iYRaOHRU5DT0RFUkSHi0xhdmMgbGlidnB4Z8ihRaOIRFVSQVRJT05Eh5MwMDowMDow' +
+    'OC4wMDAwMDAwMDAAH0O2dUDl54EAo6SBAACAMAIAnQEqIAASAABHCIWFiJmEiAICAAeQ88nA/v+rUICjpIED6IAw' +
+    'AgCdASogABIAAEcIhYWImYSIAgIAB5DzycD+/3jWAKOkgQfQgDACAJ0BKiAAEgAARwiFhYiZhIgCAgAHkPPJwP7+' +
+    '8zwAo6SBC7iAMAIAnQEqIAASAABHCIWFiJmEiAICAAeQ88nA/v+j3gCjo4EPoIAwAgCdASogABIAAEcIhYWImYSI' +
+    'AgIAB5DzycD+/Iwgo6OBE4iAMAIAnQEqIAASAABHCIWFiJmEiAICAAeQ88nA/vYNwB9DtnXO54IXcKOjgQAAgDAC' +
+    'AJ0BKiAAEgAARwiFhYiZhIgCAgAHkPPJwP7fVgCjo4ED6IAwAgCdASogABIAAEcIhYWImYSIAgIAB5DzycD+8EKA' +
+    'HFO7a0CPu4+zgQC3iveBAfGCAWjwgQO7kLOCA+i3iveBAfGCAWjwgSm7kLOCB9C3iveBAfGCAWjwgU+7kLOCC7i3' +
+    'iveBAfGCAWjwgXW7kLOCD6C3iveBAfGCAWjwgZu7kLOCE4i3iveBAfGCAWjwgcC7kLOCF3C3iveBAfGCAlPwgQS7' +
+    'kLOCG1i3iveBAfGCAlPwgSk=', 'base64');
+  const filmName = "Studio's private clip.WebM";
+  fs.writeFileSync(path.join(films, filmName), flash);
+  fs.writeFileSync(path.join(films, '.hidden.mp4'), flash);
+  assert.deepEqual(collectAssets(films).films.map(f => f.name), [filmName]);
+  const full = path.join(films, 'more');
+  fs.mkdirSync(full);
+  for (let i = 0; i < 6; i++) fs.writeFileSync(path.join(full, i + '.webm'), flash);
+  fs.writeFileSync(path.join(full, 'photo.svg'), svg);
+  const batch = collectAssets(full);
+  assert.deepEqual([batch.films.length, batch.images.length, batch.omitted], [4, 1, 2]);
   if (!process.argv.includes('--no-browser')) {
+    const clip = await run(['--assets', 'films', '--name', 'film'], 0);
+    assert.match(clip, /1 video .*films.json.*near-black opening.*0 unreadable, 0 skipped/);
+    assert(!clip.includes('private clip'));
+    const readFilm = name => JSON.parse(fs.readFileSync(path.join(base, name, 'films.json')));
+    const [film] = readFilm('film');
+    assert.equal(film.name, filmName);
+    assert(film.ok && film.darkOpening);
+    assert.deepEqual([film.width, film.height, film.duration, film.times.length], [32, 18, 8, 5]);
+    assert.equal(film.times[0], 0);
+    assert(film.times.at(-1) >= 7.9 && film.times.at(-1) < 8);
+    assert(film.times.every((t, i, a) => !i || t > a[i - 1]));
+    assert(film.times.includes(3), 'even samples at 0, 2, 4, 6 and the end miss the flash');
+    assert.deepEqual(fs.readFileSync(path.join(films, filmName)), flash);
+
     // Look at live resources, not elapsed time. Busy hosts can take seconds to start
     // or close Chrome, but an exited browser must not leave a timer keeping Node alive.
     const timers = () => process.getActiveResourcesInfo().filter(item => item === 'Timeout').length;
     const before = timers();
     const browser = startChrome({ base: root, args: [...CPU_GL, '--disable-background-networking'] });
-    try { await browser.ready; }
-    finally { await browser.close(); }
+    try {
+      await browser.ready;
+      // The row of stills must show the footage at the advertised positions.
+      const { targetId } = await browser.call('Target.createTarget', { url: 'about:blank' });
+      const { sessionId } = await browser.call('Target.attachToTarget', { targetId, flatten: true });
+      const pixels = async data => {
+        const image = new Image();
+        image.src = 'data:image/jpeg;base64,' + data;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const g = canvas.getContext('2d', { willReadFrequently: true });
+        g.drawImage(image, 0, 0);
+        return Array.from({ length: 5 }, (_, i) =>
+          g.getImageData((i + 0.5) * image.width / 5, image.height / 2, 1, 1).data[0]);
+      };
+      const sheet = fs.readFileSync(path.join(base, 'film/sources.jpg')).toString('base64');
+      const expression = '(' + pixels.toString() + ')("' + sheet + '")';
+      const answer = await browser.call('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, sessionId);
+      const samples = answer.result.value;
+      assert(samples.every((v, i) => Math.abs(v - (film.times[i] === 3 ? 255 : Math.floor(film.times[i]) * 21)) < 8),
+        'wrong sampled pixels ' + samples + ' at ' + film.times);
+      console.log('ok - silent film preview, opening and end, short flash and actual pixels');
+    } finally { await browser.close(); }
     assert.equal(browser.pending, 0);
     assert(!fs.existsSync(browser.profile));
     assert(timers() <= before, 'a completed browser must release its shutdown timers');
@@ -220,8 +287,11 @@ try {
     assert(proofFile('type').length > 5000);
     fs.writeFileSync(path.join(faces, 'flat.svg'), svg);
     fs.writeFileSync(path.join(faces, 'broken.ttf'), 'bad font');
+    fs.writeFileSync(path.join(faces, 'broken.mp4'), 'bad clip');
+    fs.writeFileSync(path.join(faces, filmName), flash);
     const both = await run(['--assets', 'faces', '--name', 'both'], 1);
-    assert.match(both, /1 images?, 1 fonts? .*1 unreadable, 0 skipped/);
+    assert.match(both, /1 image, 1 video .*1 font .*2 unreadable, 0 skipped/);
+    assert.deepEqual(readFilm('both').map(f => f.ok), [true, false]);
     assert.deepEqual(fontProof('both').map(f => f.ok), [true, false]);
     assert(proofFile('both').length > proofFile('type').length);
     assert.deepEqual(fs.readFileSync(path.join(faces, fontName)), fs.readFileSync(face));

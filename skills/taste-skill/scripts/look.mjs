@@ -9,6 +9,8 @@
   Up to 24 JPG, PNG, GIF, WebP, AVIF, SVG, TTF, OTF, WOFF or WOFF2 files directly inside one
   folder. No hidden files or links. 12 MiB each, 48 MiB total. Shows filenames, uncropped art,
   dimensions and Latin type samples. fonts.json lists browser-reported variation axes if supplied.
+  Those limits include up to four MP4 or WebM clips. See both ends and three samples between.
+  films.json gives dimensions, duration and seek times in seconds. Codec support depends on the browser.
   Files are served from their own folder, or --root, on 127.0.0.1:5460–5479. A project page
   can execute scripts and load its own network resources. Use only a build you trust.
   Opens fresh 1440, 390, 1024, 768 and 320 views. 320 also requests reduced motion.

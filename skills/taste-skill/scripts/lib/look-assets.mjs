@@ -1,10 +1,11 @@
-// Optional proof sheet for supplied artwork and fonts. Only direct children of the named
+// Optional proof sheet for supplied artwork, short films and fonts. Only direct children of the named
 // directory are considered. Files stay local and are decoded one at a time.
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeFile, writeJson } from './files.mjs';
 
 const types = { jpg: 'jpeg', jpeg: 'jpeg', png: 'png', webp: 'webp', avif: 'avif', gif: 'gif', svg: 'svg+xml' };
+const filmTypes = new Set(['mp4', 'webm']);
 const fontTypes = new Set(['ttf', 'otf', 'woff', 'woff2']);
 const labelFor = s => s.replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g, ' ');
 const maximum = 24;
@@ -12,41 +13,43 @@ const MiB = 1024 * 1024;
 
 export function collectAssets(folder) {
   const root = path.resolve(folder);
-  if (!fs.lstatSync(root).isDirectory()) throw Error('Name one local folder of images or fonts.');
-  const images = [], fonts = [];
+  if (!fs.lstatSync(root).isDirectory()) throw Error('Name one local folder of images, videos or fonts.');
+  const images = [], fonts = [], films = [];
   let omitted = 0, bytes = 0;
   for (const name of fs.readdirSync(root).sort()) {
     const ext = path.extname(name).slice(1).toLowerCase();
-    const font = fontTypes.has(ext);
-    if (name.startsWith('.') || !(font || Object.hasOwn(types, ext))) continue;
+    const font = fontTypes.has(ext), film = filmTypes.has(ext);
+    if (name.startsWith('.') || !(font || film || Object.hasOwn(types, ext))) continue;
     const file = path.join(root, name);
-    if (images.length + fonts.length >= maximum) { omitted++; continue; }
+    if (images.length + fonts.length + films.length >= maximum || (film && films.length >= 4)) { omitted++; continue; }
     const stat = fs.lstatSync(file);
     if (!stat.isFile() || !stat.size || stat.size > 12 * MiB || stat.size + bytes > 48 * MiB) {
       omitted++;
       continue;
     }
-    if (font) fonts.push({ name, file, type: ext });
+    if (film) films.push({ name, file, type: ext });
+    else if (font) fonts.push({ name, file, type: ext });
     else images.push({ name, file, type: types[ext] });
     bytes += stat.size;
   }
-  if (!images.length && !fonts.length) throw Error('No eligible images or fonts directly inside this folder. See --help for formats and sizes.');
-  return { images, fonts, omitted };
+  if (!images.length && !fonts.length && !films.length) throw Error('No eligible images, videos or fonts directly inside this folder. See --help for formats and sizes.');
+  return { images, films, fonts, omitted };
 }
 
 // Run only in a fresh blank document. No navigation or HTML insertion. In
 // particular, SVGs load through Image rather than becoming part of the DOM.
-function init(count) {
+function init({ count, films }) {
   const canvas = document.createElement('canvas');
   const columns = count === 1 ? 1 : count <= 4 ? 2 : count <= 9 ? 3 : 4;
   const w = Math.round(1440 / columns), h = Math.min(780, Math.round(w * 0.83));
   canvas.width = columns * w;
-  canvas.height = Math.ceil(count / columns) * (h + 48);
+  const stills = Math.ceil(count / columns) * (h + 48), rowHeight = 270;
+  canvas.height = stills + films * rowHeight;
   const g = canvas.getContext('2d');
   g.fillStyle = '#ecece9';
   g.fillRect(0, 0, canvas.width, canvas.height);
   g.imageSmoothingQuality = 'high';
-  window.proof = { canvas, columns, w, h, g };
+  window.proof = { canvas, columns, w, h, g, stills, rowHeight };
 }
 
 async function draw({ i, src, label }) {
@@ -79,6 +82,110 @@ async function draw({ i, src, label }) {
   g.textAlign = 'right';
   g.fillText(dims, left + w - 14, top + h + 18, 123);
   return ok;
+}
+
+// Seek while paused. A time on the proof is a requested position in seconds,
+// not an assertion about a particular frame number or exact cut.
+async function drawFilm({ i, name, type, data }) {
+  const { g, stills, rowHeight } = window.proof;
+  const top = stills + i * rowHeight;
+  const video = document.createElement('video');
+  video.muted = true;
+  video.preload = 'auto';
+  const limit = performance.now() + 14000;
+  const wait = event => new Promise((resolve, reject) => {
+    const finish = ok => {
+      clearTimeout(timer);
+      video['on' + event] = video.onerror = null;
+      if (ok) resolve(); else reject(Error('Unreadable video'));
+    };
+    const timer = setTimeout(() => finish(false), Math.max(0, limit - performance.now()));
+    video['on' + event] = () => finish(true);
+    video.onerror = () => finish(false);
+  });
+  const result = { name, ok: false };
+  let url;
+  try {
+    const raw = atob(data), bytes = new Uint8Array(raw.length);
+    for (let k = 0; k < raw.length; k++) bytes[k] = raw.charCodeAt(k);
+    url = URL.createObjectURL(new Blob([bytes], { type: 'video/' + type }));
+    const loaded = wait('loadeddata');
+    video.src = url;
+    await loaded;
+    const { videoWidth: width, videoHeight: height, duration } = video;
+    if (!width || !height || !Number.isFinite(duration) || duration <= 0) throw Error('No finite video');
+    // Five evenly spaced seeks can miss the whole event. Keep both ends,
+    // then fill three slots by distance in color, composition and time.
+    const make = (w, h) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      return canvas.getContext('2d', { willReadFrequently: true });
+    };
+    const scale = Math.min(264 / width, 188 / height);
+    const small = make(16, 9);
+    const frames = [];
+    async function sample(time) {
+      if (time) {
+        const ready = wait('seeked');
+        video.currentTime = time;
+        await ready;
+      }
+      if (video.readyState < 2) throw Error('No decoded frame');
+      const frame = make(Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)));
+      frame.imageSmoothingQuality = 'high';
+      frame.drawImage(video, 0, 0, frame.canvas.width, frame.canvas.height);
+      small.drawImage(frame.canvas, 0, 0, 16, 9);
+      const pixels = small.getImageData(0, 0, 16, 9).data;
+      const black = pixels.every((v, k) => k % 4 === 3 || v < 16);
+      return { time: video.currentTime, image: frame.canvas, pixels, black };
+    }
+    for (let n = 0; n <= 8; n++)
+      frames.push(await sample(n === 8 ? duration - Math.min(0.05, duration / 16) : duration * n / 8));
+    const distance = (a, b) => {
+      let delta = 0;
+      for (let k = 0; k < a.pixels.length; k++) delta += Math.abs(a.pixels[k] - b.pixels[k]);
+      return delta / a.pixels.length + 20 * Math.abs(a.time - b.time) / duration;
+    };
+    const selected = [frames[0], frames.at(-1)];
+    // When the view disappears and returns, show what led into the dark
+    // interval too. Limit the extra work to one seek per film.
+    const drop = frames.findIndex((f, j) => f.black && j && !frames[j - 1].black && frames.slice(j + 1).some(l => !l.black));
+    if (drop > 0) selected.push(await sample((frames[drop - 1].time * 2 + frames[drop].time) / 3));
+    while (selected.length < 5) {
+      const more = frames.filter(f => !selected.includes(f))
+        .map(frame => ({ frame, delta: Math.min(...selected.map(s => distance(s, frame))) }));
+      selected.push(more.sort((a, b) => b.delta - a.delta)[0].frame);
+    }
+    const times = [];
+    for (const [n, frame] of selected.sort((a, b) => a.time - b.time).entries()) {
+      const cx = n * 288 + 144;
+      g.drawImage(frame.image, Math.round(cx - frame.image.width / 2), Math.round(top + 134 - frame.image.height / 2));
+      times.push(frame.time);
+      g.fillStyle = '#54565b';
+      g.textAlign = 'center';
+      g.font = '15px system-ui, sans-serif';
+      g.fillText(frame.time.toFixed(2) + ' s', cx, top + 249);
+    }
+    Object.assign(result, { ok: true, width, height, duration, times });
+    if (frames[0].black) result.darkOpening = true;
+  } catch {
+    g.fillStyle = '#ecece9';
+    g.fillRect(0, top, 1440, rowHeight);
+  } finally {
+    video.removeAttribute('src');
+    video.load();
+    if (url) URL.revokeObjectURL(url);
+  }
+  g.fillStyle = '#181a1d';
+  g.textAlign = 'left';
+  g.font = '600 16px system-ui, sans-serif';
+  g.fillText(name, 14, top + 26, 1050);
+  g.fillStyle = result.ok ? '#54565b' : '#aa2914';
+  g.textAlign = 'right';
+  const info = result.ok ? result.width + ' × ' + result.height + '    ' + result.duration.toFixed(2) + ' s' : 'Unreadable video';
+  g.fillText(info, 1426, top + 26, 300);
+  return result;
 }
 
 // Load the actual web font, including compressed WOFF2. Chromium already
@@ -202,24 +309,36 @@ async function proofFonts(tab, browser, fonts, out) {
   return { data, failed: rows.filter(r => !r.ok).length };
 }
 
-export async function proofAssets(tab, { images, fonts, omitted }, out, browser) {
+export async function proofAssets(tab, { images, films, fonts, omitted }, out, browser) {
   await tab.call('Network.enable');
   await tab.call('Network.emulateNetworkConditions', {
     offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0
   });
-  if (images.length) await tab.evaluate(init, images.length);
+  if (images.length || films.length) await tab.evaluate(init, { count: images.length, films: films.length });
   let failed = 0;
   for (const [i, image] of images.entries()) {
     const label = labelFor(image.name);
     const src = 'data:image/' + image.type + ';base64,' + fs.readFileSync(image.file).toString('base64');
     if (!await tab.evaluate(draw, { i, label, src })) failed++;
   }
+  const clips = [];
+  for (const [i, film] of films.entries()) {
+    const data = fs.readFileSync(film.file).toString('base64');
+    clips.push(await tab.evaluate(drawFilm, { i, name: labelFor(film.name), type: film.type, data }));
+  }
+  if (clips.length) writeJson(path.join(out, 'films.json'), clips);
   const type = fonts.length ? await proofFonts(tab, browser, fonts, out) : null;
   const bytes = type?.data ?? await tab.evaluate(() => window.proof.canvas.toDataURL('image/jpeg', 0.92).split(',')[1]);
   const file = path.join(out, 'sources.jpg');
   writeFile(file, Buffer.from(bytes, 'base64'));
   const parts = [];
   if (images.length) parts.push((images.length - failed) + (images.length - failed === 1 ? ' image' : ' images'));
+  if (clips.length) {
+    const good = clips.filter(clip => clip.ok).length;
+    parts.push(good + (good === 1 ? ' video' : ' videos') + ' (see films.json for times)');
+    if (clips.some(c => c.darkOpening)) parts.push('near-black opening detected — check posters');
+    failed += clips.length - good;
+  }
   if (type) {
     const count = fonts.length - type.failed;
     parts.push(count + (count === 1 ? ' font' : ' fonts') + ' (see fonts.json for axes)');

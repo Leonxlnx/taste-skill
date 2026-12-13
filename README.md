@@ -156,16 +156,19 @@ Already have the skill? Run the install command again; the install name did not 
 
 **Give it the job and material.** For example, a studio needs to allocate two recording rooms without double-booking. The operator must be able to move a session and recover from a conflict. That calls for a working dashboard. A website selling the same studio’s services has a different purpose and needs a different design.
 
-**Inspect supplied images and fonts.** From your project, replace `<skill>` with the path to the skill folder. Point the command at your material before laying out the page.
+**Inspect supplied images, fonts and clips.** From your project, replace `<skill>` with the path to the skill folder. Point the command at your material before laying out the page.
 
 ```bash
 node "<skill>/scripts/look.mjs" --assets images
 node "<skill>/scripts/look.mjs" --assets fonts --name type
+node "<skill>/scripts/look.mjs" --assets footage --name film
 ```
 
 Open `.taste-skill/look/sources.jpg` to see the uncropped work with filenames and dimensions. Check the extremes of shape and scale, choose the sequence and identify details that deserve a closer view. The preview takes up to 24 files directly in that folder, 12 MiB each and 48 MiB in total. Keep private previews local.
 
 The second command shows the actual type in `.taste-skill/look/type/sources.jpg`. It accepts TTF, OTF, WOFF and WOFF2, including folders with both fonts and images. For variable type, compare the first three axes individually at the minimum, default and maximum. The adjacent `fonts.json` lists the ranges reported by the browser. The preview flags font fallback in its Latin sample. Check your actual words and writing system on the page.
+
+The third command previews up to four MP4 or WebM files within the same limits. Open `.taste-skill/look/film/sources.jpg`. Each strip includes the start, the end and three samples picked for changes in the picture and distance in time. Check the first frame before choosing a poster. The adjacent `films.json` lists dimensions, duration and seek positions in seconds. A browser can miss a cut or lack a decoder. Play the clip to verify the moment you want to use.
 
 **Explore one direction.** Run the appropriate command.
 
