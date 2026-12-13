@@ -100,24 +100,24 @@ const studies = {
 // These prompts never define the product, its customer or a supplied design.
 const sources = {
   product: [
-    'the counterweight on a scale',
-    'the hollow under a stone arch',
-    'the lip of a pouring vessel',
-    'the steadying feet of a survey tripod',
-    'the way a keel steadies a boat',
-    'a sail held taut between sparse supports',
-    'the concave face of an acoustic shell',
-    'the nested halves of a spectacle case',
-    'the overhang of a station roof',
-    'a finger pad worn into the handle of a tool',
-    'the channel between two rails',
-    'the vanishing edge of a wing',
-    'the unequal sides of a book held open',
-    'a reed held in a mouthpiece',
-    'the weight gathered at the bottom of a vase',
-    'the section through a single stair tread',
-    'the rolled rim of a metal tray',
-    'the seam where two sheets of paper overlap'
+    'Balance two unequal masses on a single narrow point of contact.',
+    'Carve a closed opening through the largest mass. Show what fits inside.',
+    'Give the working edge a flared lip. Make it dominate the profile.',
+    'Let three small points of support free up space directly underneath.',
+    'Gather most of the weight into one deep, tapered keel.',
+    'Span two supports with the thinnest credible working surface.',
+    'Hollow a shallow bowl out of a continuous solid. Use both faces.',
+    'Nest one contour inside a second until only a narrow reveal remains.',
+    'Turn the working face on a diagonal through a thick wedge.',
+    'Build outward from a deep recess fitted to a fingertip.',
+    'Separate two long parallel ribs just enough for the working part.',
+    'Let a broad face taper almost to a line in profile. Show both.',
+    'Join two unequal planes along a low ridge. Give each side a job.',
+    'Leave one precise slit through an otherwise closed cylinder.',
+    'Concentrate the mass near the ground in a low, broad dome.',
+    'Let a single offset step separate where the object rests from where it works.',
+    'Work from a circular rim undercut far enough to catch a sharp shadow.',
+    'Overlap two flattened volumes so one corner projects past the other.'
   ],
   software: [
     'an editor checking subtitles against speech',
@@ -146,17 +146,17 @@ function invention(kind, seed, variant) {
   if (!choices) return;
   const source = ranked(choices, 'source\n' + seed, s => s)[variant % choices.length];
   return kind === 'product'
-    ? 'If inventing the form, borrow the structural logic of ' + source + '. Change the silhouette. Leave the analogy unnamed.'
-    : 'For an open-ended fictional demo, try ' + source + '. Derive the example values from that task. Keep any given use case.';
+    ? 'For an unspecified fictional form only. ' + source + ' Check the silhouette at thumbnail size.'
+    : 'If free to invent a demo, try ' + source + '. Let the task determine the sample values and the words on the page.';
 }
 
 const material = {
-  photo: 'Inspect the source at the final crop. Keep one light and grade, preserve the subject on a phone and credit the actual source.',
+  photo: 'Find a detail at full resolution worth returning to after the visitor acts. Protect that subject on a phone and credit the source.',
   film: 'Choose a deliberate poster and end frame. Make the story readable paused, on reduced motion and when playback fails.',
   work: 'Keep native proportions and attribution. Do not replace missing work with an invented commission.',
   model: 'Use the real silhouette and plausible scale. Ground the object with contact, reflection and a convincing still fallback.',
   ui: 'Use the real interface vocabulary. Preserve the selected item, its content and the state of adjacent controls as the view changes.',
-  data: 'Carry one real value all the way through. Check time windows, totals and units. Do not invent supporting data.',
+  data: 'Calculate the answer first. Find a comparison that changes the interpretation. Check boundaries and totals against the source.',
   type: 'Make the wording and its spatial arrangement the material. Change scale at a real shift in meaning and compose narrow lines separately.'
 };
 

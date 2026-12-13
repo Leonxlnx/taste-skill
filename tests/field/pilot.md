@@ -1,12 +1,12 @@
 # 2.6 field notes
 
-Four briefs surfaced different problems. A strong prompt without the skill produced the preferred first lamp page. A 2.6 build made a software demo more informative and another made a printed book easier to inspect on a phone. An interactive dashboard took longer with the skill. None of these observations predicts a success rate.
+Five briefs surfaced different problems. A strong prompt without the skill produced the preferred first lamp page. A 2.6 build made a software demo more informative and another made a printed book easier to inspect on a phone. An interactive dashboard took longer with the skill. None of these observations predicts a success rate.
 
 ## What was compared
 
-Fresh builders worked from the same material for each brief, using local HTML, CSS and JavaScript. No templates in the control, no network, image generation, third-party motion packages or live transactions. The control explicitly asked for art direction, an original interaction, responsive working controls, a browser inspection and a revision. The other builders followed the named version. The first two briefs had no product or brand assets. The next two supplied a fixed booking day and five original print works, respectively.
+Fresh builders worked from the same material for each brief, using local HTML, CSS and JavaScript. No templates in the control, no network, image generation, third-party motion packages or live transactions. The control explicitly asked for art direction, an original interaction, responsive working controls, a browser inspection and a revision. The other builders followed the named version. The first two briefs had no product or brand assets. The next three supplied one day of bookings, five original print works and a workshop with seven winter photographs, respectively.
 
-The [review procedure](compare.md) used 1440 × 900 and 390 × 844 captures, detail crops, scroll sheets and the results of operating a common workflow. Independent model reviewers saw anonymized stills and three reference sheets per comparison for the lamp, tracing and print briefs. We checked their visual identifiers against the keys. The scheduling comparison here reports task observations. No human panel, hardware touch testing or production services were involved.
+The [review procedure](compare.md) used 1440 × 900 and 390 × 844 captures, detail crops, scroll sheets and the results of operating a common workflow. Independent model reviewers saw anonymized stills and three reference sheets per comparison for the lamp, tracing, print and workshop briefs. We checked their visual identifiers against the keys. The scheduling comparison here reports task observations. No human panel, hardware touch testing or production services were involved.
 
 ### Approximate elapsed minutes, including implementation and checks
 
@@ -16,8 +16,9 @@ The [review procedure](compare.md) used 1440 × 900 and 390 × 844 captures, det
 | Request tracer | 100 | 33 | 30, 35, 28 |
 | Rehearsal room board | — | 27 | 43 |
 | Print portfolio | — | 48 | 50 |
+| Winter workshop | — | 56 | 40 |
 
-The earlier version used the full kit at `6043aa2b`. The two marketing briefs ran on portable snapshots at `612a4f21`, `0767795a` and `3375167c`. The board used `1a27a862` and the portfolio used `3375167c`. The numbers come from the builders' own logs. The computer was shared, process priority and the number of checks varied, and the 100-minute ceiling affected the older runs. The lamp's second gate round timed out with oversized media. The tracer passed its second round with warnings. Treat these as individual runs. The table cannot isolate a speed advantage or estimate cost.
+The earlier version used the full kit at `6043aa2b`. The two marketing briefs ran on portable snapshots at `612a4f21`, `0767795a` and `3375167c`. The board used `1a27a862` and the portfolio used `3375167c`. The workshop used `9db3ec78`. The numbers come from the builders' own logs. The computer was shared, process priority and the number of checks varied, and the 100-minute ceiling affected the older runs. The lamp's second gate round timed out with oversized media. The tracer passed its second round with warnings. Treat these as individual runs. The table cannot isolate a speed advantage or estimate cost.
 
 ## What changed a decision
 
@@ -28,6 +29,10 @@ The earlier version used the full kit at `6043aa2b`. The two marketing briefs ra
 **Scheduling.** With a mixed-case name search and a room filter active, try an occupied slot, then a 90-minute gap between two bookings. Undo and try to put six people in a room for four. Both versions handled the changes at three widths. At 320 px a persistent confirmation in the control covered the next booking until dismissed. The 2.6 version reserved space for the result and kept a full-day overview. The detailed schedule switched to a list on narrow screens.
 
 **Print.** The control showed all five pieces on a rearrangeable desk and gave the fastest survey of range. The 2.6 version drew its wordmark to complete the space above a square record sleeve alongside a tall poster. In the book viewer a movable frame showed where the enlarged detail came from. That ability to judge a spread and its linework together on a phone decided the review. The phone opening could still signal the full range more clearly.
+
+**Workshop.** A German photography school needed to teach a lesson before the visitor chose a date. Both builds put brackets around the same hut and almost identical orange suns above a mountain mark. The control slipped the headline behind a ridge and presented a clear inquiry summary. On narrow screens its final sticky photo covered the exposure adjustment after zooming until we scrolled back. The 2.6 version paired an enlargement of the hut with the wider scene. Following one detail at both scales on a phone decided the review. Both handled a sold-out date, a group too large for one date and a correction from three people to two. Neither brought the visitor’s crop back for the critique at the end of the day.
+
+**Movement.** Two follow-up browser recordings tested what the stills implied. Shortening a noncritical operation in the tracer moved a branch without moving the finish. The next selection changed which branch finished last. The daylight lamp simply scrolled off the screen to make way for a different picture of the same book. The stills shared a prop. The movement taught us little.
 
 ## Keep testing the weaknesses
 
