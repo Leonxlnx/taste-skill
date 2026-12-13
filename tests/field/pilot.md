@@ -97,6 +97,14 @@ A separate 36-minute test pinned this revised experiment with `--seed 9` on `9b8
 
 The optional `--strip` check now looks at the existing pictures where the heading letters should be. It flagged the failed view 900 px down and stayed quiet after the change. Replaying 42 previous builds also exposed two ways this could give bad advice. A name clipped beside a hand-drawn logo still had measurable text, and ordinary headings scrolled behind a pinned toolbar. We now skip those cases while keeping the entry view in scope. This is a prompt to inspect a particular frame. It can miss text and does not establish accessible contrast.
 
+## When to invent material
+
+A missing photograph tells us little about design freedom. In an earlier routing check the tool paired a folding bicycle with an hourglass and a vector editor with a bakery scaling a recipe. The facts about the hinge were still there, competing with an unrelated instruction. At `f3e55df6` we made invention opt in. Give the subject as a positive statement. Add `--invent` only for an open product shape or an open choice of customer for a software demo. Use the original commit to replay the earlier studies, which could supply that extra instruction automatically. A seed alone cannot reproduce a different release.
+
+A fresh builder read the candidate instructions and prepared a call for each of 22 requests before seeing the results. The chosen category agreed with the study author on 22 and the invention decision on 20. Both disagreements had plausible readings. Who gets to decide the shape when a lamp has a specified material and no drawing? Can the person writing a fictional meeting transcript choose its industry? This checked the instructions, with one builder and no finished pages.
+
+Two problems survived that decision. An audio player and a perfume bottle both got the same shallow bowl. A print magazine got advice for a printer. We added an experiment about the physical issue and a regression check for the ambiguous word. Repeated forms are still possible.
+
 ## Checking time
 
 On the seat search, we ran a scroll capture and three offline tasks on desktop and phone. All 104 task steps passed. Four separate launches took 43.2 and 41.1 seconds. One launch with fresh storage per workflow took 40.4 and 37.2 seconds. These were two runs per method, in ABBA order on the shared machine. The difference measures those commands only. Building and revising the page took much longer.
