@@ -1,0 +1,101 @@
+// Run from anywhere, with no network or browser. Exercise the decisions a builder actually receives.
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { direct, directions, printDirection } from '../skills/taste-skill/scripts/direct.mjs';
+
+const script = fileURLToPath(new URL('../skills/taste-skill/scripts/direct.mjs', import.meta.url));
+const run = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: 'utf8', windowsHide: true, timeout: 15000 });
+const briefs = [
+  ['software', 'Find the slowest span of a trace in queues and databases', 'time-cost'],
+  ['software', 'Fast keyboard launcher with a single command for every action', 'command'],
+  ['software', 'One-page explainer of version control and undo', 'history'],
+  ['software', 'Shared workspace to review artwork and approve a collaboration', 'handoff'],
+  ['software', 'Turn a recording into a transcript and translate it', 'before-after'],
+  ['software', 'Visual editor for a collaborative canvas', 'canvas'],
+  ['software', 'Full text search in the company archive', 'search'],
+  ['product', 'Machined from a single block of aluminium', 'cut'],
+  ['product', 'Eine dimmbare Lampe zum Lesen, warmes Licht', 'consequence'],
+  ['product', 'Three finishes with different fabrics, see swatches', 'finish'],
+  ['product', 'Portable folding bike, hinge folds in one gesture', 'opening'],
+  ['product', 'How a printer handles a fine print', 'output'],
+  ['portfolio', 'Studio of architects, public buildings and interiors', 'built'],
+  ['portfolio', 'Editorial illustration commissions for magazines', 'sequence'],
+  ['portfolio', 'Art director showing commercial branding and identity work', 'commission'],
+  ['portfolio', 'Motion reel with short films', 'reel'],
+  ['portfolio', 'Typeface foundry with two fonts', 'specimen'],
+  ['portfolio', 'UX product designer with case studies about interaction', 'evidence'],
+  ['dashboard', 'Investigate traffic sources and conversion for a particular week', 'investigate'],
+  ['dashboard', 'Review and resolve incoming support tickets in a queue', 'triage'],
+  ['dashboard', 'Schedule bookings on a team calendar', 'resource'],
+  ['dashboard', 'Review approval requests with feedback on proofs', 'review'],
+  ['dashboard', 'Compare orders and inventory against stock', 'reconcile'],
+  ['dashboard', 'Observability, live incidents, uptime monitoring, logs', 'live'],
+  ['dashboard', 'Map tracking fleet dispatch and routes', 'map'],
+  ['place', 'Guesthouse with eight rooms, overnight stay includes breakfast', 'stay'],
+  ['place', 'A cafe serving lunch from a seasonal menu', 'menu'],
+  ['place', 'Exhibition with workshops and talks', 'calendar'],
+  ['site', 'Research journal with results, findings and data from a survey', 'research'],
+  ['site', 'Job listings in a searchable directory', 'collection-index'],
+  ['site', 'A print magazine with long essays and interviews', 'reading'],
+  ['site', 'Creative conference with talks and tickets', 'live-date'],
+  ['site', 'New community foundation looking for a volunteer', 'cause']
+];
+for (const [kind, brief, id] of briefs) {
+  const d = direct(kind, brief);
+  assert.equal(d.id, id, brief + ' selected ' + d.id);
+  assert.deepEqual(d, direct(kind, '  ' + brief.toUpperCase() + '!! '));
+  assert(d.cues.length > 0);
+  assert(!printDirection(d).includes('undefined'));
+}
+
+// Equal opportunity among equally plausible directions, even with no recognizable cues.
+// Brands cannot silently manufacture capabilities. Ties must not resolve in file order.
+let longest = 0;
+const ids = new Set();
+for (const [kind, rows] of Object.entries(directions)) {
+  const generic = rows.filter(r => !r.cues.length);
+  const local = new Map(), frames = new Map();
+  for (let i = 0; i < 360; i++) {
+    const d = direct(kind, 'Untitled ' + i);
+    assert.deepEqual(d.cues, []);
+    local.set(d.id, (local.get(d.id) || 0) + 1);
+    frames.set(d.study, (frames.get(d.study) || 0) + 1);
+  }
+  assert.equal(local.size, generic.length);
+  assert(Math.max(...local.values()) < 180, kind + ' relies on one fallback');
+  assert(frames.size >= 8 && Math.max(...frames.values()) < 72, kind + ' relies on one composition');
+  for (const row of rows) {
+    assert(!ids.has(row.id), 'duplicate direction id ' + row.id);
+    ids.add(row.id);
+    assert.equal(new Set(row.cues).size, row.cues.length, row.id);
+    // Each entry must actually be reachable by its own supplied facts.
+    const facts = row.cues.join(', ') || 'Untitled';
+    const eligible = rows.filter(r => !r.cues.length || r.cues.some(c => (' ' + facts.replaceAll(',', '') + ' ').includes(' ' + c + ' ')));
+    const taken = new Set();
+    for (let variant = 0; variant < eligible.length; variant++) {
+      const d = direct(kind, facts, { variant, media: 'photo' });
+      assert(!taken.has(d.id), 'repeated early ' + d.id);
+      taken.add(d.id);
+      const note = printDirection(d);
+      assert(note.includes(d.material) && note.includes(d.idea) && note.includes(d.test));
+      assert.equal(rows.filter(r => note.includes(r.idea)).length, 1, 'one idea at a time');
+      longest = Math.max(longest, Buffer.byteLength(note));
+    }
+    assert(taken.has(row.id), 'unreachable ' + row.id);
+  }
+}
+assert(longest < 900, 'direction grew to ' + longest + ' bytes');
+assert.equal(direct('dashboard', 'weatherproof shelter').cues.length, 0, 'match whole words');
+const cmd = run('dashboard', 'support tickets confidential-customer-name', '--json', '--variant', '0');
+assert.equal(cmd.status, 0, cmd.stderr);
+assert(!cmd.stdout.includes('confidential-customer-name'));
+assert.equal(JSON.parse(cmd.stdout).id, 'triage');
+for (const args of [['constructor', 'test'], ['site', '??'], ['product', 'lamp', '--variant', '-1'],
+  ['software', 'archive', '--media', '__proto__'], ['site', 'x', '--extra']]) {
+  const result = run(...args);
+  assert.equal(result.status, 2, args.join(' '));
+  assert.equal(result.stdout, '');
+}
+assert.equal(run('--help').status, 0);
+console.log('ok - ' + briefs.length + ' jobs, ' + ids.size + ' reachable experiments, six distributions, at most ' + longest + ' bytes in sampled directions');
