@@ -1,12 +1,12 @@
 # 2.6 field notes
 
-Twenty-six independent builds across seven briefs surfaced different problems. A strong prompt without the skill produced the preferred first lamp page. A 2.6 build made a software demo more informative and another made a printed book easier to inspect on a phone. An interactive dashboard took longer with the skill. None of these observations predicts a success rate.
+Twenty-eight independent builds across eight briefs surfaced different problems. A strong prompt without the skill produced the preferred first lamp page. A 2.6 build made a software demo more informative and another made a printed book easier to inspect on a phone. An interactive dashboard took longer with the skill. None of these observations predicts a success rate.
 
 ## What was compared
 
-Fresh builders worked from the same material for each brief, using local HTML, CSS and JavaScript. No templates in the control, no network, image generation, third-party motion packages or live transactions. The control explicitly asked for art direction, an original interaction, responsive working controls, a browser inspection and a revision. The other builders followed the named version. The first two briefs had no product or brand assets. The next four supplied a day of bookings, five original print works, a course with seven winter photographs, and two weeks of readership data. The seventh used four unmodified Hiroshige prints with credits from the [Cleveland Museum of Art](https://www.clevelandart.org/open-access).
+Fresh builders worked from the same material for each brief, using local HTML, CSS and JavaScript. No templates in the control, no network, image generation, third-party motion packages or live transactions. The control explicitly asked for art direction, an original interaction, responsive working controls, a browser inspection and a revision. The other builders followed the named version. The first two briefs had no product or brand assets. The next four supplied a day of bookings, five original print works, a course with seven winter photographs, and two weeks of readership data. The seventh used four unmodified Hiroshige prints with credits from the [Cleveland Museum of Art](https://www.clevelandart.org/open-access). The eighth supplied Andy Clymer’s three [Tilt](https://fonts.withgoogle.com/tilt) fonts, a catalog and the license.
 
-The [review procedure](compare.md) used 1440 × 900 and 390 × 844 captures, detail crops, scroll sheets and the results of operating a common workflow. Independent model reviewers saw anonymized stills and three reference sheets per comparison for the lamp, tracing, print and workshop briefs. We checked their visual identifiers against the keys. The readership review used anonymous stills and an editorial analytics reference. The scheduling and museum comparisons report task observations. No human panel, hardware touch testing or production services were involved.
+The [review procedure](compare.md) used 1440 × 900 and 390 × 844 captures, detail crops, scroll sheets and the results of operating a common workflow. Independent model reviewers saw anonymized stills and three reference sheets per comparison for the lamp, tracing, print and workshop briefs. We checked their visual identifiers against the keys. The readership review used anonymous stills and an editorial analytics reference. The scheduling, museum and type comparisons report task observations. No human panel, hardware touch testing or production services were involved.
 
 ### Approximate elapsed minutes, including implementation and checks
 
@@ -19,8 +19,11 @@ The [review procedure](compare.md) used 1440 × 900 and 390 × 844 captures, det
 | Winter workshop | — | 56 | 40 |
 | Editorial analytics | — | 36 | 37, 28 |
 | Online exhibition | — | 59 | 57 |
+| Variable type feature | — | 48 | 47 |
 
-The earlier version used the full kit at `6043aa2b`. The first four candidates on each marketing brief used portable snapshots at `612a4f21`, `0767795a`, `3375167c` and `517da75b`. The next lamp used `53a635fe`. The latest lamp, tracer and exhibition used `19a1ad16`. The board used `1a27a862` and the portfolio used `3375167c`. The workshop used `9db3ec78` and the reading reports used `53a635fe` and `19a1ad16`. The times come from the builders' own logs. The computer was shared, process priority and the number of checks varied, and the 100-minute ceiling affected the older runs. The lamp's second gate round timed out with oversized media. The tracer passed its second round with warnings. Treat these as individual runs. The table cannot isolate a speed advantage or estimate cost.
+The earlier version used the full kit at `6043aa2b`. The first four candidates on each marketing brief used portable snapshots at `612a4f21`, `0767795a`, `3375167c` and `517da75b`. The next lamp used `53a635fe`. The latest lamp, tracer and exhibition used `19a1ad16`. The board used `1a27a862` and the portfolio used `3375167c`. The workshop used `9db3ec78` and the reading reports used `53a635fe` and `19a1ad16`. The type feature used `ef6627c5`.
+
+The times come from the builders' own logs. The computer was shared, process priority and the number of checks varied, and the 100-minute ceiling affected the older runs. The lamp's second gate round timed out with oversized media. The tracer passed its second round with warnings. Treat these as individual runs. The table cannot isolate a speed advantage or estimate cost.
 
 ## What changed a decision
 
@@ -40,6 +43,10 @@ The earlier version used the full kit at `6043aa2b`. The first four candidates o
 
 In each build we followed a hand reaching for a hat, enlarged the print, opened its credits and returned with the keyboard. We also chose all six pairs and reloaded each address at 1440, 390 and 320 px. Both retained the right full-resolution images, order, comparison and selected detail mode. The test originally assumed every print was horizontal. We corrected it to check the native dimensions in each museum record.
 
+**Type.** Both opened on cream type against red-orange and set most of the magazine name in Tilt Warp. The control made the sign immediately editable and gave three illustrated storefronts their own settings. The 2.6 opening joined two live specimens around a street corner. The same crease flattened into the controls. A reader could compare one letter in all three faces, put their own words on the corner and reopen that particular sign. It took more scrolling to get to the controls.
+
+We tried a diagonal drag and opened the CSS for `Grüße & 20%` at the two opposite limits. The font, text and rotations survived reopening a local link in both builds at 1440, 390 and 320 px. At these extreme angles the letters themselves overlap. We checked the files inside the downloads against the originals and used a stand-in for the clipboard. One author had written a separate font reader which failed on mixed encodings. The asset preview now asks the browser for the axes and draws each one against the same sample.
+
 ## Following up on repetition
 
 The next two lamps both opened on a brushed metal edge. Scrolling carried the chosen finish into a complete lamp. One let the visitor rotate it. The other showed how the number of hours spent reading each evening changed the estimated years of use. A disc on a straight post finally broke the recurring bent arm. Both lamps still stood over a book on a dark desk and started at 74% and 72% brightness.
@@ -47,6 +54,8 @@ The next two lamps both opened on a brushed metal edge. Scrolling carried the ch
 A different prompt for the tracing demo suggested the dispatch of a green crate. The visitor could follow it from a loading bay into the timing diagram and see why halving a 720 ms queue saved only 180 ms. Changing the setting and palette helped the illustration. **All five** 2.6 builds opened with a question. Even their independently chosen request times clustered between 1,200 and 1,241 ms. The next direction asks for words from the actual situation and keeps the sample timing in the trace.
 
 We held the crate and the visitor’s choice steady in a separate 24½-minute run with `--seed 80` on `a4e96e1f`. The new headline described a crate arriving before its record. The example lasted one second. Yet both pages put copy at the left, a conveyor at the right and a dark timeline underneath. The logos were strikingly similar. Changing the illustration brief had done little to change the composition. This focused exercise is outside the table.
+
+In a second targeted trial with `--seed 6` on `dbd0fa13` we changed the composition instruction and held the dispatch story steady. After 31 minutes the result put a loading bay against each screen edge and the choices on either side of the timing chart. The heavy dark panel disappeared. At three widths we checked the bar lengths and positions before and after each choice. The exported trace retained the 400 ms saving when read back. The headline became a question about two seconds. All three builds used almost the same three-bar symbol.
 
 The next reading report put the key story and both weekly results on the first phone screen. The numbers checked out. A continuous graphic got wider as the audience shrank from 2,189 to 1,570. Its caption defined each width as a share of the preceding count. We changed the direction to keep the visual scale constant and label step percentages separately.
 
