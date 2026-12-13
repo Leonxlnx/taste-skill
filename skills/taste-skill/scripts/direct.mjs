@@ -223,7 +223,7 @@ const sources = {
     'Two thin ellipses touching off center. Try one warm and one cool reflection from the room.'
   ],
   software: [
-    'A subtitler fitting a sentence into the last frames of a black and white film. Let the cue become the headline.',
+    'A subtitler fitting a sentence into the last frames of a black and white film. Hold the cue beside its frame.',
     'A passenger tracking a delayed connection. Borrow the rhythm and strong yellow field of a departure board.',
     'A fabric buyer matching a cobalt swatch to a second dye lot. Let a change in the weave reveal the result.',
     'A guide retrieving a contour map before losing signal. Carry the red route from the map into the evidence.',
@@ -250,7 +250,7 @@ function invention(kind, seed, variant) {
   const source = ranked(choices, 'source\n' + seed, s => s)[variant % choices.length];
   return kind === 'product'
     ? 'For a fictional design only, commit to this silhouette and setting. Show use without the obvious prop. ' + source
-    : 'If free to invent a demo, name the benefit in a headline only this scene could give you. ' + source;
+    : 'If free to invent a demo, use this as sample content. Keep the product claim factual. ' + source;
 }
 
 const material = {

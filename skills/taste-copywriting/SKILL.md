@@ -8,28 +8,21 @@ description: >-
 
 # Taste Copywriting
 
-Imagine someone asking what this is. Answer them out loud in one ordinary sentence. Start there, before choosing a heading or a line break.
+## Say what you mean
 
-## Write for this reader
+Privately answer the visitor's first question as you would in a conversation. **Use the answer as the heading.** Name the service or the task people came for. For a portfolio, say what the person makes. For a problem, lead with its effect. A person hearing just those words should know the point. Cut the setup question, slogan, pun and invitation to explore.
 
-* Keep the user's facts, tone and approved names. In English aim for a comfortable B2 reading level. In other languages write the way a local would speak. Keep terms the reader uses at work. Explain a new one where it matters.
-* Put the subject and a useful verb close together. Use a detail that changes a decision. A short name can stand alone when the work beside it is clear. If a reader has to solve a riddle to learn the offer, give them the answer.
-* Spend each sentence on new information. Cut the warm-up, praise and promises any competitor could make. Drop the clever fragment, closing flourish or pair of slogans. Read it without the design. Would someone actually say that?
-* Let type fit the words. Keep necessary qualifiers, costs, dates and limits next to the choice they affect. Use the same word for the same thing throughout.
+Add a short sentence that resolves the biggest doubt about taking the next step. Keep a second only if it prevents a mistake. Move the rest to the step it affects. Keep both halves of an offer together, including conditions on prices and deadlines. Never drop a qualification to fit a line. Change the layout first.
 
-## Write through the action
+Aim for B2 English. Use everyday nouns and specific verbs. Keep technical terms the reader uses. For other languages write like a local. In German, stick with du or Sie throughout and use local dates, times and prices. Respect supplied names and approved wording.
 
-Name the next visible result. If a click opens a review, say what gets reviewed. Save “Send” for the step that sends. Explain what happened, what survived and how to recover from an error. For a dashboard, give a change its scope, unit and comparison period. Give a blank view a reason and a way out when known.
+## Help them act
 
-For example, a studio rents two rooms. A visitor can check the calendar before paying.
+* Use the nouns people look for in the menu. Label the button with what happens next. Use a short verb and object. If a click opens a review, keep “Send” for the step that sends.
+* For an error or empty result, explain what happened, what remains and how to continue. Say why only when you know.
+* For a comparison, state what changed for whom and when. If counts and rates tell different stories, explain both in ordinary words. Keep compatible units together.
+* For a longer page, give each section a fresh fact, example or decision. Drop the recap and the clever closing line.
 
-| Where | What the visitor reads |
-| --- | --- |
-| Opening | Rent a recording room by the hour |
-| Button | Check available times |
-| Conflict | Someone just booked Room B. Your other sessions are still saved. |
-| Next step | Pick another time |
+Read the heading, next sentence and button together without the design. Cut repeats. Recheck after fitting the phone layout. Check every claim against the brief and working interface, including what happens after a click. Never invent outcomes, commands, urgency or proof. Label samples. Flag missing information to the author.
 
-Use only details the product supports. Label examples. Never invent outcomes, urgency, proof, commands or guarantees. If a fact is missing, omit the claim or flag the gap to the author.
-
-Return the requested copy in place. Keep explanations separate. Check the opening, primary action and one difficult state without visual cues. Can a new reader say what this is and what happens next?
+Return the requested words in place. Keep explanations separate.

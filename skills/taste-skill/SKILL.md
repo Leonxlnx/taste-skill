@@ -16,7 +16,7 @@ hooks:
 
 Respect the brief, language, identity, stack, components, accessibility and existing behavior. Keep small edits local. For critique, inspect first and lead with the highest-impact fix. For an existing 2.5 kit build with an armed gate or an explicit kit request, follow [the kit workflow](references/kit.md) instead.
 
-**Write before layout.** Say what this is in a sentence you would use in conversation. Use everyday English around B2 or natural local phrasing. Lead with the answer. Save wordplay for a brief that asks for it. Name each action by what happens next. For new or revised copy, use [Taste Copywriting](../taste-copywriting/SKILL.md) when available.
+**Write before layout.** Say what someone gets or can do in everyday language. Put the answer in the largest words. Skip the setup question and the slogan. Add only what resolves their biggest doubt. Keep conditions together. Use B2 English or natural local phrasing. For new or revised copy, use [Taste Copywriting](../taste-copywriting/SKILL.md) when available.
 
 ## Decide what leads
 
@@ -49,7 +49,7 @@ Start with the simplest convincing composition. Spend custom code where it chang
 - Compose with space before drawing lines. Keep arrows for directions that need them. Remove redundant routes, captions and symbols. Skip italic accent words, eyebrows, uppercase mono labels, decorative 01/02/03, repeated card trios, floating badges and glow.
 - Take color from material. Avoid unrequested violet or neon. Keep interface icons one color. Preserve real status and data distinctions.
 - Use supplied or licensed photographs with one light and grade. Never mix photos with hand-drawn illustration. No generated pictures. Identify stand-ins.
-- Label samples. Never invent endorsements, results, install commands or successful submissions.
+- Label samples. Show only actions the product offers. Never invent features, endorsements, commands or successful submissions. Flag missing inputs in the handoff.
 
 ## Inspect and revise
 
