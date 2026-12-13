@@ -361,6 +361,31 @@ for (const kind of Object.keys(directions)) {
   }
 }
 
+// A still tied to the visitor’s action is more useful than generic playback
+// advice. A different medium keeps the composition and loses this treatment.
+const evening = 'Planetarium night';
+const poster = direct('place', evening, { seed: 1702228665, media: 'film' });
+assert.match(poster.study, /light in the strongest/);
+assert.match(poster.material, /edge in the film/);
+for (const kind of ['place', 'site']) {
+  const filmByStudy = new Map();
+  for (let variant = 0; variant < 10; variant++) {
+    const d = direct(kind, 'Untitled', { media: 'film', variant });
+    assert.match(d.material, /still|paused|poster/i);
+    assert.equal(printDirection(d).split('\n').filter(line => line === d.material).length, 1);
+    filmByStudy.set(d.study, d.material);
+  }
+  assert.equal(filmByStudy.size, 10);
+  assert.equal(new Set(filmByStudy.values()).size, 8);
+  for (let seed = 0; seed < 90; seed++) {
+    const d = direct(kind, evening, { media: 'film', seed });
+    assert.equal(d.material, filmByStudy.get(d.study));
+    const other = direct(kind, evening, { media: 'photo', seed });
+    assert(![...filmByStudy.values()].includes(other.material));
+    assert(!direct(kind, evening, { seed }).material);
+  }
+}
+
 // Check a conservative upper bound too. Use the three longest cue labels on
 // each idea, then allow any second fact, medium, frame and invention prompt.
 const bySize = (a, b) => Buffer.byteLength(b) - Buffer.byteLength(a);

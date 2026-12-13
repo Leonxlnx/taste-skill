@@ -24,7 +24,18 @@ export const directions = JSON.parse(readFileSync(new URL('../library/directions
 // Only one experiment reaches the builder. The material and brief can overrule it.
 // Pair one lighting or surface decision with the composition that motivates it.
 // Keep the original ranking key stable when refining the visual suggestion.
-const framing = (scene, surface) => ({ scene, surface });
+// Select film advice with the composition. Only the matching line reaches the builder.
+const film = {
+  span: 'Span the opening with the title. Let an edge in the film pass in front of one letter. Keep both legible in the paused poster and when playback fails.',
+  anchor: 'Hold one fixed point across two times in a shot. Let the visitor change the instant under that point. Both frames should work as posters.',
+  crop: 'Compose the poster around a small detail. Widen smoothly to the whole frame. Keep that detail in sight on a phone and in the still fallback.',
+  sequence: 'Give unequal space to distinct moments in one take. Make the stills link to their exact times. Carry a shape across the cut.',
+  type: 'Let a phrase lead straight to its moment in the film. Keep a still there and make the words work even when playback fails.',
+  entry: 'Find a threshold in a shot. Hold just before crossing it. Keep a clear sight line from that still into the next view.',
+  detail: 'Magnify a detail of the paused film in place. Keep the full frame in sight. Let the visitor return to this exact instant.',
+  reverse: 'Use a late frame as an invitation to rewind. Let a person see how the event started. Keep the two stills legible without playback.'
+};
+const framing = (scene, surface, clip) => ({ scene, surface, clip });
 const studies = {
   product: [
     "Put the viewer where the product does its work, looking back at it. Build the opening around what that position lets a person notice. Give the object a clear silhouette from there.",
@@ -84,47 +95,47 @@ const studies = {
   ],
   place: [
     framing('Give the visitor a fixed point of view. Let a shift in the scene reveal a practical choice.',
-      'Compose the view from the very top of the window, including the space behind navigation.'),
+      'Compose the view from the very top of the window, including the space behind navigation.', film.anchor),
     framing('Let one small, recognizable detail grow into a view of its surroundings. Keep arrival information easy to find.',
-      'Let a deep tone from that detail fill the screen. Bring in daylight with the wider view.'),
+      'Let a deep tone from that detail fill the screen. Bring in daylight with the wider view.', film.crop),
     framing('Use the real order of a visit as the reading direction. Give the moment worth the trip a sudden change in scale.',
-      'Start in the light of arrival and let it move with the actual time of the visit.'),
+      'Start in the light of arrival and let it move with the actual time of the visit.', film.sequence),
     framing('Take the dimensions of something visitors handle as a starting proportion. Echo that proportion once at a different scale.',
       'Take a strong color from that object right to the top of the page.'),
     framing('Contrast the scale of a single guest with the scale of a gathering. Keep both views grounded in the same place.',
       'Use the darker part of the room or landscape to give figures their scale.'),
     framing('Let the light in the strongest available material set the tone. Carry that light into the practical part of the page.',
-      'Set the name and navigation inside the same light as the scene.'),
+      'Set the name and navigation inside the same light as the scene.', film.span),
     framing('Set the most useful list as carefully as a printed piece someone would take home. Let a detail interrupt it where a decision happens.',
-      'Let a strong local pigment fill the opening. Set the list in a single contrasting ink.'),
+      'Let a strong local pigment fill the opening. Set the list in a single contrasting ink.', film.type),
     framing('Use a threshold to change the composition. Make the visitor feel where they have arrived before giving the next instruction.',
-      'Compose the edge of the opening in shadow. Put the destination in the light.'),
+      'Compose the edge of the opening in shadow. Put the destination in the light.', film.entry),
     framing('Try placing practical information directly in the path toward the main attraction. Remove the repeated summary at the end.',
       'Use one ink against clear daylight. Leave the strongest color to the place itself.'),
     framing('Use the difference between near and far as the transition. Give the visitor a direct path to the detail they came for.',
-      'Carry the distant atmosphere up to the top edge. Keep detail and contrast for the near view.')
+      'Carry the distant atmosphere up to the top edge. Keep detail and contrast for the near view.', film.detail)
   ],
   site: [
     framing('Use a real unit in the subject to organize space. When the unit changes, let the composition change with it.',
-      'Use the full strength of one pigment from the subject across the opening.'),
+      'Use the full strength of one pigment from the subject across the opening.', film.sequence),
     framing('Start with the most telling fragment, then reveal the context that gives it a different meaning.',
-      'Extend the fragment right through the top edge. Use its darkest area for reversed type.'),
+      'Extend the fragment right through the top edge. Use its darkest area for reversed type.', film.crop),
     framing('Let a specific sentence do the work of navigation. Make its actionable words lead to real destinations.',
-      'Turn the screen into a two-color print. Let the louder color take more space.'),
+      'Turn the screen into a two-color print. Let the louder color take more space.', film.type),
     framing('Design the change between one dense passage and one very quiet view. Save that contrast for the most important decision.',
       'Use pure white in the quiet area and a rich color behind the dense passage.'),
     framing('Use an edge in the subject to divide the composition. Carry it across one transition and dissolve it when it stops helping.',
-      'Carry that division up through the header. Each side brings its own light.'),
+      'Carry that division up through the header. Each side brings its own light.', film.span),
     framing('Give two related facts unequal space. Let the smaller one change how the visitor reads the larger one.',
       'Put a small bright shape in a much larger dark field. Let the eye find it.'),
     framing('Find an existing artifact of this work. Use its reading order as raw material for a new composition.',
       'Extend its actual surface behind the name and controls. Respect its color.'),
     framing('Start at the point of consequence and let someone work backwards to the cause. Keep the primary action close to the evidence.',
-      'Show the result at the top edge. Set the title in the light left around it.'),
+      'Show the result at the top edge. Set the title in the light left around it.', film.reverse),
     framing('Create a sense of scale by holding one meaningful element steady as its surroundings change.',
-      'Set the foreground in the deepest color of the subject. Soften what lies beyond it.'),
+      'Set the foreground in the deepest color of the subject. Soften what lies beyond it.', film.anchor),
     framing('Turn the hardest question into an interaction with a visible answer. Make the resting state informative on its own.',
-      'Fill the opening with a color from the subject. Let a change of value carry the answer.')
+      'Fill the opening with a color from the subject. Let a change of value carry the answer.', film.detail)
   ],
   dashboard: [
     'Lay out the surface for the longest realistic value first. Align the fields a person compares repeatedly.',
@@ -328,7 +339,8 @@ export function direct(kind, brief, { media, invent = false, variant = 0, seed: 
   return {
     kind, id: choice.id, cues: choice.hits.slice(0, 3), idea: example?.idea || choice.idea,
     ...(other && { link: { id: other.id, text: other.join } }),
-    study: example?.study || study, ...(prompt && { prompt }), ...(media && { material: material[media] }),
+    study: example?.study || study, ...(prompt && { prompt }),
+    ...(media && { material: media === 'film' && frame.clip ? frame.clip : material[media] }),
     test: example?.test || choice.test
   };
 }
