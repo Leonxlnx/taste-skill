@@ -1,6 +1,8 @@
 // node tests/look.mjs [--no-browser] — use only a private folder and the skill's browser.
 import assert from 'node:assert/strict';
+import { once } from 'node:events';
 import fs from 'node:fs';
+import { createConnection } from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -255,6 +257,22 @@ try {
     await get('bytes=0-', 416, Buffer.alloc(0), 'bytes */0', { file: audio });
     console.log('ok - single ranges for video and audio, suffix, bounds, invalid and hidden media');
   } finally { await local.close(); }
+  // A browser can preconnect while seeking video and never send a request.
+  const preview = await serveFolder(root, { from: 5460, to: 5479 });
+  const connected = once(preview.server, 'connection');
+  const idle = createConnection({ host: '127.0.0.1', port: preview.port });
+  idle.on('error', () => {}); // The preview may reset its end.
+  try {
+    const [[socket]] = await Promise.all([connected, once(idle, 'connect')]);
+    const ending = preview.close();
+    // Check release directly. A time limit would make this depend on host load.
+    assert(socket.destroyed, 'unused browser connection still holds the preview open');
+    await ending;
+  } finally {
+    idle.destroy();
+    if (preview.server.listening) await preview.close();
+  }
+  console.log('ok - the finished preview closes speculative browser connections');
   assert.deepEqual(collectAssets(films).films.map(f => f.name), [filmName]);
   const full = path.join(films, 'more');
   fs.mkdirSync(full);

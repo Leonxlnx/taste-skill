@@ -205,7 +205,13 @@ export async function serveFolder(root, { from, to, ...options } = {}) {
   const port = await listenLocal(server, from, to ?? from);
   const lex = path.resolve(root);
   const url = (file) => `http://127.0.0.1:${port}/${path.relative(lex, path.resolve(file)).split(path.sep).map(encodeURIComponent).join('/')}`;
-  return { server, port, url, close: () => new Promise((r) => server.close(() => r())) };
+  // This private preview has finished. Chrome can leave a speculative connection
+  // open without ever requesting a file. Stop accepting before dropping those sockets.
+  const close = () => new Promise(resolve => {
+    server.close(() => resolve());
+    server.closeAllConnections();
+  });
+  return { server, port, url, close };
 }
 // a server, not yet listening, for a script that listens itself
 export const createStaticServer = (root, options) => http.createServer(staticHandler(root, options));
