@@ -162,6 +162,29 @@ const studies = {
   ]
 };
 
+// A visitor enters a physical size to get a price.
+const measures = [
+  'Make a sentence of the offer, editable size and price across the top. Fill the width below with the work.',
+  'Take the material to every edge. Pull it aside just enough to fit the input and result in the opening.',
+  'Put close views on both outer edges. In the gap, set size below the title and price below size.',
+  'Center a whole example. Make its dimensions editable on the object. Set the total on its lower edge.',
+  'Use actual units of the work as a sum across the width. Grow it with the measurement. Finish at the price.',
+  'Price upper left, input lower right. Let the work connect them diagonally. On phones keep the values together.',
+  'Wrap the product around the input. Set its name in the first open corner and the price in the last.',
+  'Run the amount across the width. Let a strip of material frame it. Keep the input directly below.',
+  'Draw it to scale. Hold the top edge still. Put input and cost on either side of the moving edge.',
+  'Grow the work up from the bottom. Align size and price with its top edge. Keep the name alone above.'
+];
+
+function dimension(kind, facts) {
+  if (!['site', 'product'].includes(kind) ||
+      !/ (price[ds]?|costs?|pricing|estimate|quote|calculator|euros?|pounds?|preis|kosten|angebot|rechner) /.test(facts) ||
+      !/ (custom|made to measure|cut to|fitted|measuring|enters?|per|priced by|calculate|calculator|nach maß|pro|berechnen|rechner) /.test(facts) ||
+      / (software|tracking|metrics|subscription|duration|video|membership|course|shipping distance) /.test(facts)) return;
+  return facts.match(/ (widths?|lengths?|height|metres?|meters?|measurements?|dimensions?|cm|breite|länge|höhe|maß|maße) /)?.[1] ||
+    facts.match(/ (made to measure|measure(?= (?:the|your|each) )) /)?.[1];
+}
+
 // A public event with no pictures. Show the activity through its own timing.
 const sessions = [
   'Fit the title to a pause in the action. Stretch that moment across the width. Let it continue on input.',
@@ -354,7 +377,7 @@ function session(kind, media, facts) {
       / (magazine|software|reviews?|recording studio|health|directory|music lessons?|guesthouse|room rate) /.test(facts)) return;
   return facts.match(/ (concerts?|film screenings?|recitals?|konzerte?|lesung(?:en)?|aufführung) /)?.[1] ||
     (/ (weekly|tickets?|record|listening|public|live|doors|admission|attend|music|demo|wöchentlich|eintritt) /.test(facts) &&
-      facts.match(/ (sessions?|events?|show|workshops?|performances?|screenings?|demonstration|veranstaltung|hörabend) /)?.[1]);
+      facts.match(/ (sessions?|events?|gatherings?|show|workshops?|performances?|screenings?|demonstration|veranstaltung|hörabend) /)?.[1]);
 }
 
 // Comparing pictures in an exhibition is a viewing task, even with an index.
@@ -452,8 +475,13 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
   }).filter((row) => !row.cues.length || row.hits.length);
   const exhibit = exhibition(kind, media, facts);
   const event = session(kind, media, facts);
+  const measure = !media && !invent && !event && dimension(kind, facts);
   const focus = event ? (kind === 'site' ? 'live-date' : 'calendar') : exhibit && 'scale';
-  const options = focus ? [{ ...directions[kind].find(r => r.id === focus), hits: [event || exhibit] }] :
+  const options = measure ? [{
+    id: kind === 'product' ? 'objection' : 'friction', hits: [measure],
+    idea: 'Start with the measurements that affect cost. Show a live price only with known rates. Otherwise show a quote request.',
+    test: 'Change one unit across a price boundary if known. Check picture, terms, total and enquiry.'
+  }] : focus ? [{ ...directions[kind].find(r => r.id === focus), hits: [event || exhibit] }] :
     matches.filter(row => relevant(row, matches, facts));
   // Sort cues to survive renaming and reordering.
   const signals = exhibit ? ['works'] : [...new Set(options.flatMap(row => row.hits))].sort();
@@ -476,12 +504,12 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
   const scopedRules = choice.id === 'preferences' && scoped;
   const service = !media && (choice.id === 'repair' || choice.id === 'service' ||
     (choice.id === 'process-led' && choice.hits.some(h => /^repairs?$/.test(h))));
-  const modes = event ? sessions : exhibit ? exhibits : service ? services :
+  const modes = measure ? measures : event ? sessions : exhibit ? exhibits : service ? services :
     choice.id === 'allocation' ? allocations : scopedRules ? rules : visualRevision ? revisions :
     choice.id === 'investigate' && media === 'data' ? readings :
     media === 'photo' && !['dashboard', 'software'].includes(kind) ? photos : studies[kind];
   // Keep these slots stable when their instructions change.
-  const slots = [sessions, exhibits, studies.place, studies.site, studies.product,
+  const slots = [measures, sessions, exhibits, studies.place, studies.site, studies.product,
     studies.portfolio, photos, readings, services].includes(modes);
   const frames = ranked(modes, 'view\n' + project, s => slots ? modes.indexOf(s) : s.scene || s);
   const prompt = invent && !choice.studies && invention(kind, project, variant);

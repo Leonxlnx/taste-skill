@@ -34,11 +34,11 @@ Use `dashboard` for tools, `software` for their marketing, `portfolio` for work,
 
 ## Build it
 
-**Websites.** Make one subject unmistakable, including the phone crop. Fit words to a real edge of the work. Picture and text in separate halves? Change where they meet until the words only fit this image. Delay extra labels and controls. Skip a next-section button that repeats navigation.
+**Websites.** Make the offer clear in the two largest lines. Use the whole opening for the thing someone came to see or try. Keep the deciding input with its result. Fit words and controls to a real edge of the work. If the halves could switch sides untouched, recompose them. Check the phone crop.
 
 **Software.** Say what the tool does in one heading. Keep it together before controls on phones. With `--invent`, fill the view with one recognizable moment in the example. Plain HTML and CSS are fine. Save the demo title, charts and playback for the next step unless requested up front.
 
-**Full websites, landing pages and portfolios.** Build at least **eight distinct sections** unless asked for less. Count by sight. Each needs its own composition and a new answer. Include the opening. Keep notes with their subject. Count each gallery, comparison or form once. Skip navigation, footer, credits, dialogs and visual breaks. Turn the most memorable detail in the opening into something the visitor can use halfway down. Carry their choice through to the last available action.
+**Full websites, landing pages and portfolios.** Build at least **eight distinct sections** unless asked for less. Count by sight. Each needs its own composition and a new answer. Include the opening. Keep notes with their subject. Count each gallery, comparison or form once. Skip navigation, footer, credits, dialogs and visual breaks. Make a detail from the opening useful halfway down. Carry the visitor’s choice through to the last available action. Avoid repeating a question already answered.
 
 **Portfolio.** Show the work as its audience sees it. Fit the studio name to a line in the work. Label proposals. Keep proportions, credits and contact. Reach projects by sight or name. Skip caption and arrow bars. Preserve browsing position. Keep enquiry choices separate. Browse another item and recheck the draft.
 

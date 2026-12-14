@@ -294,6 +294,45 @@ for (const [kind, rows] of Object.entries(directions)) {
     assert(taken.has(row.id), 'unreachable ' + row.id);
   }
 }
+// A custom order can turn on a single measurement. Do not send buyers
+// of stock goods, software or timed services into a cost calculator.
+const curtain = 'Custom fabric priced by whole panels, enter a width, calculate and copy an enquiry';
+const sizeFrames = new Map();
+for (let seed = 0; seed < 180; seed++) {
+  const d = direct('product', curtain, { seed });
+  assert.equal(d.id, 'objection');
+  assert.deepEqual(d.cues, ['width']);
+  assert(!d.link && !d.material && !d.prompt);
+  assert.match(d.idea, /live price only with known rates/);
+  assert.match(d.test, /price boundary/);
+  sizeFrames.set(d.study, (sizeFrames.get(d.study) || 0) + 1);
+}
+assert.equal(sizeFrames.size, 10);
+assert(Math.max(...sizeFrames.values()) < 36);
+for (const [kind, job] of [
+  ['site', 'Fencing, fixed price per panel, visitor enters length to estimate the cost'],
+  ['site', 'Eichenplatten nach Maß, Breite und Preis pro Meter'],
+  ['product', 'Made to measure linen, quote and request samples'],
+  ['product', 'Custom workshop, measure the full opening to get a quote'],
+  ['product', 'Price calculator for tiles in square metres']
+]) {
+  const views = Array.from({ length: 10 }, (_, variant) => direct(kind, job, { variant, type: true }));
+  assert(views.every(v => v.id === (kind === 'site' ? 'friction' : 'objection')));
+  assert.deepEqual(new Set(views.map(v => v.study)), new Set(sizeFrames.keys()));
+  for (const d of views) assert(Buffer.byteLength(printDirection(d)) < 900);
+}
+for (const [kind, job, options] of [
+  ['site', curtain, { media: 'photo' }], ['product', curtain, { invent: true }], ['place', curtain],
+  ['dashboard', curtain], ['software', curtain], ['portfolio', curtain],
+  ['site', 'Measure success with a custom pricing calculator for email campaigns'],
+  ['site', 'Software to estimate the length of a subscription and total price'],
+  ['site', 'Weekly course, price per person and class length'],
+  ['product', 'Compare dimensions and prices of two books'],
+  ['product', 'Seasonal box of tiles, six per box, 20 cm wide'],
+  ['site', 'A quote from the maker about the length of the work']
+]) for (let variant = 0; variant < 10; variant++)
+  assert(!sizeFrames.has(direct(kind, job, { ...options, variant }).study), job);
+
 // A room hosting a public event can have a programme without a photo.
 // Keep the activity across variants. Never infer a tour of an unseen room.
 const eveningSession = 'Listening room, weekly public vinyl session, demo, student tickets, group plan';
@@ -308,6 +347,7 @@ for (let seed = 0; seed < 180; seed++) {
 assert.equal(sessionFrames.size, 10);
 assert(Math.max(...sessionFrames.values()) < 36);
 for (const [kind, job] of [
+  ['place', 'Weekly public gathering for music at a listening room'],
   ['site', eveningSession], ['place', 'Public workshops about paper and local history'],
   ['place', 'Eine Lesung in der Bibliothek'], ['site', 'Choir concert in a community centre']
 ]) {
@@ -317,6 +357,7 @@ for (const [kind, job] of [
 }
 for (const [kind, job, media] of [
   ['place', eveningSession, 'photo'], ['site', eveningSession, 'film'], ['portfolio', eveningSession],
+  ['site', 'Venue rental for public gatherings'], ['place', 'Meeting rooms for private gatherings'],
   ['place', 'Private room hire for music sessions'], ['place', 'Training sessions for a running club'],
   ['place', 'Guesthouse room rate includes concert tickets'], ['site', 'Magazine with concert reviews'],
   ['site', 'Interior studio showing a new listening room'], ['place', 'Public bicycle workshop and repairs']
@@ -715,6 +756,7 @@ let bound = 0;
 for (const [kind, rows] of Object.entries(directions)) {
   const studies = kind === 'dashboard' ? [...reportFrames.keys(), ...proofFrames.keys(), ...settingFrames.keys(), ...allocationFrames.keys()] : [];
   if (['site','place'].includes(kind)) studies.push(...serviceFrames.keys(), ...fiction, ...sessionFrames.keys());
+  if (['site','product'].includes(kind)) studies.push(...sizeFrames.keys());
   const details = [];
   if (kind === 'site') {
     studies.push(...galleryFrames.keys());
@@ -793,4 +835,4 @@ assert.throws(() => direct('site', 'a venue', { type: 'unknown' }));
 const face = JSON.parse(run('product', 'a bowl', '--type', '--seed', '18', '--json').stdout);
 assert.deepEqual(face, direct('product', 'a bowl', { seed: 18, type: true }));
 assert.equal(run('--help').status, 0);
-console.log('ok - ' + (briefs.length + portfolios.length) + ' jobs, ' + ids.size + ' reachable experiments, fifteen distributions, 48 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');
+console.log('ok - ' + (briefs.length + portfolios.length) + ' jobs, ' + ids.size + ' reachable experiments, sixteen distributions, 48 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');
