@@ -134,10 +134,10 @@
     },
     {
       "id": "trigger",
-      "cues": ["workflow", "automation", "trigger", "schedule", "automates", "recurring", "webhook", "pipeline", "sync", "automatisierung", "zeitplan", "integrations", "automate", "connectors"],
+      "cues": ["workflow", "automation", "trigger", "schedule", "automates", "recurring", "webhook", "webhooks", "webhook inspector", "webhook delivery", "delivery history", "event delivery", "pipeline", "sync", "automatisierung", "zeitplan", "integrations", "automate", "connectors"],
       "join": "Freeze just before the event. Give the visitor control of the instant that sets the next change in motion.",
-      "idea": "Follow a single event through the automation. Give the waiting state, the condition that fires and the useful downstream consequence distinct visible forms.",
-      "test": "Use one actual input throughout. An arrow diagram alone leaves the benefit unproved."
+      "idea": "Follow one event. Show what triggers the action and what actually reaches the other end. Distinguish attempts from outcomes.",
+      "test": "Keep one input throughout. Can you tell what ran, what changed and what is pending?"
     },
     {
       "id": "decision",

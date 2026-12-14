@@ -10,6 +10,10 @@ const briefs = [
   ['software', 'Find the slowest span of a trace in queues and databases', 'time-cost'],
   ['software', 'Fast keyboard launcher with a single command for every action', 'command'],
   ['software', 'One-page explainer of version control and undo', 'history'],
+  ['software', 'Open source webhook inspector for developers, self hosted delivery history and payloads, preview a local retry of a failed delivery', 'trigger'],
+  ['software', 'Inspect webhooks, delivery history and retry a failed event', 'trigger'],
+  ['software', 'Event delivery to another service', 'trigger'],
+  ['software', 'Version history with a diff of two payloads', 'history'],
   ['software', 'Shared workspace to review artwork and approve a collaboration', 'handoff'],
   ['software', 'Turn a recording into a transcript and translate it', 'before-after'],
   ['software', 'Visual editor for a collaborative canvas', 'canvas'],
@@ -176,6 +180,7 @@ const webhook = 'inspect and retry one failed webhook delivery';
 const event = direct('software', webhook, { type: true, invent: true });
 assert.equal(event.id, 'trigger');
 assert.match(event.prompt, /cover size/);
+assert.match(event.idea, /attempts from outcomes/);
 assert.match(event.prompt, /[Ll]abel the example/);
 const fixed = direct('software', webhook, { media: 'ui' });
 assert.equal(fixed.id, event.id);

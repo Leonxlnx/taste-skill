@@ -72,8 +72,8 @@ const studies = {
       'Lift the detail out in one clear color.'),
     framing("Put one usable input in the center. Fill the space on both sides with pieces of its actual answer. Update them on edit. Stack tightly on a phone.",
       'Sample one color from that answer.'),
-    framing("Align two states of one detail along a tall seam. Tuck a compact heading into a quiet corner. Keep that point fixed while switching states.",
-      'Give each side its own ground.'),
+    framing("Let one object span a tall seam. Change its state at the seam. Fit a short title where the shape recedes.",
+      'Keep both halves of the object aligned.'),
     framing("Let the result occupy a narrow gap between two lines of type across the opening. Grow that gap on use. Set the title together on narrow screens.",
       'Carry a single ink across the gap.'),
     framing("Start inside the customer's world. Make one object from the example big enough to touch opposite edges. Group the words in one quiet corner.",
@@ -279,7 +279,7 @@ function invention(kind, seed, variant) {
   const source = ranked(choices, 'source\n' + seed, s => s)[variant % choices.length];
   return kind === 'product'
     ? 'For a fictional design only, commit to this silhouette and setting. Show use without the obvious prop. ' + source
-    : 'If free to invent a demo, build this at cover size. Show the change. Label the example. ' + source;
+    : 'If free to invent a demo, show this at cover size. Label the example. Explain it below. ' + source;
 }
 
 const material = {
