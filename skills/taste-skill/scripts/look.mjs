@@ -207,7 +207,10 @@ async function move({ to, track, checkInk, entry }) {
     });
     const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     if (items.length) await Promise.race([Promise.allSettled(items.map(img => img.decode())), sleep(900)]);
-    await sleep(110);
+    // Give observers a paint. Retain the longer pause for media and motion playback.
+    await sleep(36);
+    if (entry === undefined || items.length || document.fonts.status === 'loading' || document.getAnimations().some(a => a.playState === 'running'))
+      await sleep(74);
   }
   const y = Math.round(window.scrollY);
   // Use glyph runs instead of the full width of a block. Return positions only.

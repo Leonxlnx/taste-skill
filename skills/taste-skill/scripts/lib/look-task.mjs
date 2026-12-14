@@ -259,7 +259,7 @@ export async function tryTask({ call, run, mobile, steps, capture, clock, view }
     if (op === 'see') {
       task.checkpoints.push(at);
       await capture(at, false);
-    } else await pause(120);
+    } else await pause(steps[i + 1]?.[0] === 'see' || op === 'drag' ? 120 : 48);
     task.completed = at;
   }
 }
