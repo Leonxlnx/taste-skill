@@ -30,15 +30,15 @@ node "<skill>/scripts/direct.mjs" <kind> "<subject, distinctive facts, desired a
 
 Use `dashboard` for tools, `software` for their marketing, `portfolio` for work, `product` for goods, `place` for visits, `site` otherwise. Add `--media photo|film|work|model|ui|data|type` for supplied material. With no assets add `--invent` for an open product shape, an industry-neutral software demo or an explicitly requested portfolio graphic study. Add `--type` for an open Latin font. Equally good subjects? Add `--pool N` with their count (2–100, brief or contact sheet order from 1, skip dashboards).
 
-**Build the first arrangement the tool describes.** If the material contradicts it, try `--variant 1`. Without Node derive it from two facts. Keep design notes off the page.
+**Apply the first arrangement to the whole opening, including its words.** If the material contradicts it, try `--variant 1`. Without Node derive it from two facts. Keep design notes off the page.
 
 ## Build it
 
-**Websites.** Make one subject unmistakable, including the phone crop. Fit words to a real edge of the work. If the title and picture each fit their own half, make one depend on the other. Try swapping in a competitor’s picture. Does the design break? Delay extra labels and controls. Skip a next-section button that repeats navigation.
+**Websites.** Make one subject unmistakable, including the phone crop. Fit words to a real edge of the work. Picture and text in separate halves? Change where they meet until the words only fit this image. Delay extra labels and controls. Skip a next-section button that repeats navigation.
 
 **Software.** Say what the tool does in one heading. Keep it together before controls on phones. With `--invent`, fill the view with one recognizable moment in the example. Plain HTML and CSS are fine. Save the demo title, charts and playback for the next step unless requested up front.
 
-**Full websites, landing pages and portfolios.** Build at least **eight distinct sections** unless asked for less. Include the opening. Count a gallery, comparison or form once. Exclude navigation, footer, image credits, dialogs and decorative breaks. Answer a new visitor question in each section. Change the scale and placement of the answer. Turn the most memorable detail in the opening into something the visitor can use halfway down. Carry their choice through to the last available action.
+**Full websites, landing pages and portfolios.** Build at least **eight distinct sections** unless asked for less. Count by sight. Each needs its own composition and a new answer. Include the opening. Keep notes with their subject. Count each gallery, comparison or form once. Skip navigation, footer, credits, dialogs and visual breaks. Turn the most memorable detail in the opening into something the visitor can use halfway down. Carry their choice through to the last available action.
 
 **Portfolio.** Show the work as its audience sees it. Fit the studio name to a line in the work. Label proposals. Keep proportions, credits and contact. Reach projects by sight or name. Skip caption and arrow bars. Preserve browsing position. Keep enquiry choices separate. Browse another item and recheck the draft.
 
@@ -60,6 +60,6 @@ node "<skill>/scripts/look.mjs" index.html --kind <kind>
 
 Add `--full` for full sites and portfolios. Trusted local HTML or loopback URL only. For `dist/index.html` add `--root dist`. See `--help`. Without Chrome, Edge or Chromium use project preview tools.
 
-Open `.taste-skill/look/` previews. Scan the whole scroll small. Count real questions. Recompose repeated splits. Check menu, words, crops and type at full size. Compare the weakest view to a peer at the same scale when possible. Fix breakage. Weigh hints in context. Redesign the least specific part.
+Open `.taste-skill/look/` previews. Scan the whole scroll small. Count distinct sections again at this size. Recompose repeated splits. Check menu, words, crops and type at full size. Compare the weakest view to a peer at the same scale when possible. Fix breakage. Weigh hints in context. Redesign the least specific part.
 
 Test the main action and keyboard return. On offline HTML without live actions, add up to three `--task steps.json` files. Try `[["tap","#edit"],["see","dialog[open]"],["key","Escape"],["see","#edit:focus"]]`. Use `["reopen"]` once between steps to check saved work in a new tab. Use `--strip` for scroll stills, `--motion 0:1600` for playback, `--quick` or `--at 320` to recheck, `--against path/to/report.json` to compare. Report results, checks and missing inputs.
