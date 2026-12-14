@@ -294,6 +294,40 @@ for (const [kind, rows] of Object.entries(directions)) {
     assert(taken.has(row.id), 'unreachable ' + row.id);
   }
 }
+// A visitor comparing prints in a digital show needs the work, not pricing.
+// Keep the original cue and exhaust the spatial variations before reuse.
+const art = 'Digital art exhibition of eight woodblock prints, compare, search and study a detail';
+const galleryFrames = new Map();
+for (let seed = 0; seed < 180; seed++) {
+  const d = direct('site', art, { media: 'work', seed, pool: 8 });
+  assert.equal(d.id, 'scale');
+  assert.deepEqual(d.cues, ['prints']);
+  assert(!d.link && !d.prompt && d.lead >= 1 && d.lead <= 8);
+  assert.match(d.material, /credits and proportions/);
+  galleryFrames.set(d.study, (galleryFrames.get(d.study) || 0) + 1);
+}
+assert.equal(galleryFrames.size, 10);
+assert(Math.max(...galleryFrames.values()) < 36);
+for (const [brief, media] of [
+  [art, 'work'], ['Online exhibition of photographs, zoom in on a detail', 'photo'],
+  ['Ausstellung mit Bildern und Fotos zum Vergleichen', 'work']
+]) {
+  const next = Array.from({ length: 10 }, (_, variant) => direct('site', brief, { variant, media, seed: 1 }));
+  assert.deepEqual(new Set(next.map(d => d.study)), new Set(galleryFrames.keys()));
+  assert(next.every(d => d.id === 'scale' && !d.link));
+}
+for (const [kind, brief, media] of [
+  ['site', art], ['site', art, 'type'], ['place', art, 'photo'], ['portfolio', art, 'work'],
+  ['site', 'Exhibition tickets, compare prices and photos', 'photo'],
+  ['site', 'Art gallery shop, buy prints and compare options', 'work'],
+  ['site', 'Conference with a gallery of photos, compare talks', 'photo'],
+  ['site', 'Browse photos in the archive and compare two works', 'work']
+]) {
+  for (let variant = 0; variant < 10; variant++)
+    assert(!galleryFrames.has(direct(kind, brief, { media, variant }).study), brief);
+}
+assert.equal(direct('site', 'Compare pricing plans for art gallery prints', { media: 'work' }).id, 'choice');
+
 // A visitor can walk into a repair shop. Audio guides can be text samples.
 const repair = 'Bicycle repair workshop, walk-in repairs';
 const agency = 'Two translators writing museum wall texts and audio guides';
@@ -651,6 +685,10 @@ for (const [kind, rows] of Object.entries(directions)) {
   const studies = kind === 'dashboard' ? [...reportFrames.keys(), ...proofFrames.keys(), ...settingFrames.keys(), ...allocationFrames.keys()] : [];
   if (['site','place'].includes(kind)) studies.push(...serviceFrames.keys(), ...fiction);
   const details = [];
+  if (kind === 'site') {
+    studies.push(...galleryFrames.keys());
+    details.push(direct('site', art, { media: 'work' }).material);
+  }
   for (const media of [undefined, 'photo', 'film', 'work', 'model', 'ui', 'data', 'type']) {
     for (let variant = 0; variant < 18; variant++) {
       const invent = !media && ['product', 'software', 'portfolio'].includes(kind);
@@ -724,4 +762,4 @@ assert.throws(() => direct('site', 'a venue', { type: 'unknown' }));
 const face = JSON.parse(run('product', 'a bowl', '--type', '--seed', '18', '--json').stdout);
 assert.deepEqual(face, direct('product', 'a bowl', { seed: 18, type: true }));
 assert.equal(run('--help').status, 0);
-console.log('ok - ' + (briefs.length + portfolios.length) + ' jobs, ' + ids.size + ' reachable experiments, thirteen distributions, 48 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');
+console.log('ok - ' + (briefs.length + portfolios.length) + ' jobs, ' + ids.size + ' reachable experiments, fourteen distributions, 48 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');

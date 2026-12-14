@@ -105,48 +105,48 @@ const studies = {
       "Match the background to the edge of the piece.")
   ],
   place: [
-    framing('Give the visitor a fixed point of view. Let a shift in the scene reveal a practical choice.',
-      'Compose the view from the very top of the window, including the space behind navigation.', film.anchor),
-    framing('Let one small, recognizable detail grow into a view of its surroundings. Keep arrival information easy to find.',
-      'Let a deep tone from that detail fill the screen. Bring in daylight with the wider view.', film.crop),
-    framing('Use the real order of a visit as the reading direction. Give the moment worth the trip a sudden change in scale.',
-      'Start in the light of arrival and let it move with the actual time of the visit.', film.sequence),
-    framing('Take the dimensions of something visitors handle as a starting proportion. Echo that proportion once at a different scale.',
-      'Take a strong color from that object right to the top of the page.'),
-    framing('Contrast the scale of a single guest with the scale of a gathering. Keep both views grounded in the same place.',
-      'Use the darker part of the room or landscape to give figures their scale.'),
-    framing('Let the light in the strongest available material set the tone. Carry that light into the practical part of the page.',
-      'Set the name and navigation inside the same light as the scene.', film.span),
-    framing('Set the most useful list as carefully as a printed piece someone would take home. Let a detail interrupt it where a decision happens.',
-      'Let a strong local pigment fill the opening. Set the list in a single contrasting ink.', film.type),
-    framing('Use a threshold to change the composition. Make the visitor feel where they have arrived before giving the next instruction.',
-      'Compose the edge of the opening in shadow. Put the destination in the light.', film.entry),
-    framing('Try placing practical information directly in the path toward the main attraction. Remove the repeated summary at the end.',
-      'Use one ink against clear daylight. Leave the strongest color to the place itself.'),
-    framing('Use the difference between near and far as the transition. Give the visitor a direct path to the detail they came for.',
-      'Carry the distant atmosphere up to the top edge. Keep detail and contrast for the near view.', film.detail)
+    framing('Use the light in the strongest material for both scene and practical details.',
+      'Set the name and menu in that light.', film.span),
+    framing('Grow a detail into a view of its surroundings. Keep arrival times in sight.',
+      'Move from deep color to daylight.', film.crop),
+    framing('Follow a visit in order. Change scale at the moment worth the trip.',
+      'Carry the time of day into the color.', film.sequence),
+    framing('Use the proportions of something visitors handle. Repeat them at another scale.',
+      'Take its color to the top edge.'),
+    framing('Show how a single guest fits into a gathering.',
+      'Give the two views one deep background.'),
+    framing('Keep the visitor still. Change the view to reveal a choice.',
+      'Run the scene behind the menu.', film.anchor),
+    framing('Set the programme like a print to take home. Break it where a decision happens.',
+      'Use one ink on a strong local color.', film.type),
+    framing('Frame the destination through a threshold.',
+      'Set the title in shadow with daylight beyond.', film.entry),
+    framing('Put the practical details on the way to the attraction. Say them once.',
+      'Reserve the strongest color for the destination.'),
+    framing('Move from a distant view to a detail worth the trip.',
+      'Use the sharpest contrast up close.', film.detail)
   ],
   site: [
-    framing('Use a real unit in the subject to organize space. When the unit changes, let the composition change with it.',
-      'Use the full strength of one pigment from the subject across the opening.', film.sequence),
-    framing('Start with the most telling fragment, then reveal the context that gives it a different meaning.',
-      'Extend the fragment right through the top edge. Use its darkest area for reversed type.', film.crop),
-    framing('Let a specific sentence do the work of navigation. Make its actionable words lead to real destinations.',
-      'Turn the screen into a two-color print. Let the louder color take more space.', film.type),
-    framing('Design the change between one dense passage and one very quiet view. Save that contrast for the most important decision.',
-      'Use pure white in the quiet area and a rich color behind the dense passage.'),
-    framing('Use an edge in the subject to divide the composition. Carry it across one transition and dissolve it when it stops helping.',
-      'Carry that division up through the header. Each side brings its own light.', film.span),
-    framing('Give two related facts unequal space. Let the smaller one change how the visitor reads the larger one.',
-      'Put a small bright shape in a much larger dark field. Let the eye find it.'),
-    framing('Find an existing artifact of this work. Use its reading order as raw material for a new composition.',
-      'Extend its actual surface behind the name and controls. Respect its color.'),
-    framing('Start at the point of consequence and let someone work backwards to the cause. Keep the primary action close to the evidence.',
-      'Show the result at the top edge. Set the title in the light left around it.', film.reverse),
-    framing('Create a sense of scale by holding one meaningful element steady as its surroundings change.',
-      'Set the foreground in the deepest color of the subject. Soften what lies beyond it.', film.anchor),
-    framing('Turn the hardest question into an interaction with a visible answer. Make the resting state informative on its own.',
-      'Fill the opening with a color from the subject. Let a change of value carry the answer.', film.detail)
+    framing('Let a real unit in the subject set the spacing. Change it with the unit.',
+      'Take one color from that unit to every edge.', film.sequence),
+    framing('Show a fragment whose meaning changes when you see the whole.',
+      'Crop at the top. Set the title in the darkest part.', film.crop),
+    framing('Make a sentence the navigation. Link its verbs to real actions.',
+      'Use two inks in unequal amounts.', film.type),
+    framing('Move from a dense passage to a clear field for the decision.',
+      'Take away the background color at that point.'),
+    framing('Cut the view along a real edge of the subject. Follow it through one transition.',
+      'Let it divide the header too.', film.span),
+    framing('Let a small fact change how someone reads a large one.',
+      'Give it the strongest contrast.'),
+    framing('Use the reading order of an artifact from the work.',
+      'Extend its surface behind the name and controls.'),
+    framing('Start at the result. Let someone retrace the steps that led there.',
+      'Set the name in the space left by the result.', film.reverse),
+    framing('Keep a familiar object still as the world around it changes scale.',
+      'Soften the color beyond it.', film.anchor),
+    framing('Turn the main question into a control with a visible answer.',
+      'Show a useful result before the first click.', film.detail)
   ],
   dashboard: [
     'Lay out the surface for the longest realistic value first. Align the fields a person compares repeatedly.',
@@ -162,8 +162,21 @@ const studies = {
   ]
 };
 
-// A waiting list for a shared supply has different constraints from a calendar.
-// Services without supplied pictures. Drive the composition from the actual work.
+// Compare works by looking at them. A curatorial question needs visible evidence.
+const exhibits = [
+  'Start inside the work. Place the title between two things worth noticing. Pull back to show the distance.',
+  'Use a line in the work as a baseline for the title. Let the visitor follow it out to a second work.',
+  'Set a small whole work inside an enormous detail of itself. Match a point in both. Put the title in the remaining space.',
+  'Make a near object fill the first view. Place the heading far behind it. Keep the whole subject one move away.',
+  'Start with two crops at the same scale. Name the link in the gap. Show both originals on the next scroll.',
+  'Begin with one tall work in full. Place the exhibition name on opposite sides, level with a discovery in the picture.',
+  'Let a strong edge of the work define the shape of the title. Leave the space on one side open. Let the work fill it next.',
+  'Run fragments of the works across the width. Align one feature. Keep the title on that same line in place of one fragment.',
+  'Put the smallest detail at the largest size the source allows. Fit the title to a clear space inside it. Keep the full work in reach.',
+  'Hang a complete work from a letter of the title. Fit them to a single field of color from the piece. Protect the original edges.'
+];
+
+// Services without supplied pictures.
 const services = [
   'Span the bottom edge with the work. Fit one useful sentence against its outline.',
   'Show what goes in at the top and what comes back at the bottom. Put the exact change between. Share one vertical axis.',
@@ -178,6 +191,7 @@ const services = [
 ];
 const themes = ['tension', 'echoes', 'heat', 'the edge of water', 'metal', 'a seam', 'rhythm', 'traces of wear', 'weight', 'a change of scale', 'transparency', 'a reflection'];
 
+// A waiting list for a shared supply has different constraints from a calendar.
 const allocations = [
   'Give each supply a column. Align demands in priority order. Put the remaining amount beside each claim. Make the first shortfall easy to locate.',
   'Open on a shortage. Bring the claims competing for that supply together under its balance. Keep their place in the full order visible.',
@@ -320,6 +334,15 @@ function ranked(items, seed, key) {
     .sort((a, b) => a.rank - b.rank).map(({ item }) => item);
 }
 
+// Comparing pictures in an exhibition is a viewing task, even with an index.
+function exhibition(kind, media, facts) {
+  return kind === 'site' && ['work', 'photo'].includes(media) &&
+    / (exhibitions?|exhibit|art gallery|art collection|ausstellung|kunstsammlung|galerie) /.test(facts) &&
+    / (inspect|compare|zoom|details?|study|close up|vergleichen|betrachten) /.test(facts) &&
+    !/ (sell|buy|shop|agency|service|conference|tickets?|fees?|plans|prices?|packages|preise|kaufen) /.test(facts) &&
+    facts.match(/ (prints?|photos?|photographs?|pictures?|paintings?|drawings?|illustrations?|artworks?|works|woodcuts?|fotos|drucke|bilder|gemälde|werke) /)?.[1];
+}
+
 // A single ambiguous word can add a second, unrelated instruction.
 // Keep the original reading when the brief also gives evidence for it.
 function relevant(row, rows, facts) {
@@ -410,10 +433,12 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
     }
     return { ...row, hits };
   }).filter((row) => !row.cues.length || row.hits.length);
-  const options = matches.filter(row => relevant(row, matches, facts));
+  const exhibit = exhibition(kind, media, facts);
+  const options = exhibit ? [{ ...matches.find(r => r.id === 'scale'), hits: [exhibit] }] :
+    matches.filter(row => relevant(row, matches, facts));
   // A brand rename, word order or repeated term should not redraw a recognized problem.
   // Keep the full paraphrase as entropy only when no material facts matched.
-  const signals = [...new Set(options.flatMap(row => row.hits))].sort();
+  const signals = exhibit ? ['works'] : [...new Set(options.flatMap(row => row.hits))].sort();
   const seed = [kind, signals.length ? signals.join('|') : facts, media || ''].join('\n');
   // A user can configure a review app without starting a review. When the
   // request names a settings screen, keep that task across alternate layouts.
@@ -435,11 +460,12 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
   const scopedRules = choice.id === 'preferences' && scoped;
   const service = !media && (choice.id === 'repair' || choice.id === 'service' ||
     (choice.id === 'process-led' && choice.hits.some(h => /^repairs?$/.test(h))));
-  const modes = service ? services : choice.id === 'allocation' ? allocations : scopedRules ? rules : visualRevision ? revisions :
+  const modes = exhibit ? exhibits : service ? services : choice.id === 'allocation' ? allocations : scopedRules ? rules : visualRevision ? revisions :
     choice.id === 'investigate' && media === 'data' ? readings :
     media === 'photo' && !['dashboard', 'software'].includes(kind) ? photos : studies[kind];
   // Keep these slots stable when their instructions change.
-  const slots = modes === studies.portfolio || modes === photos || modes === readings || modes === services;
+  const slots = modes === exhibits || modes === studies.place || modes === studies.site ||
+    modes === studies.portfolio || modes === photos || modes === readings || modes === services;
   const frames = ranked(modes, 'view\n' + project, s => slots ? modes.indexOf(s) : s.scene || s);
   const prompt = invent && !choice.studies && invention(kind, project, variant);
   const frame = frames[variant % frames.length];
@@ -455,7 +481,8 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
     kind, id: choice.id, cues: choice.hits.slice(0, 3), idea: example?.idea || choice.idea,
     ...(other && { link: { id: other.id, text: other.join } }),
     study: example?.study || study, ...(prompt && { prompt }),
-    ...(media && { material: media === 'film' && frame.clip ? frame.clip : material[media] }),
+    ...(media && { material: exhibit ? 'Use actual crops. Keep credits and proportions. Show each whole work within reach of its detail.' :
+      media === 'film' && frame.clip ? frame.clip : material[media] }),
     ...(type && media !== 'type' && { type: typeTrial(kind, media, project, variant) }),
     test: example?.test || choice.test
   };
