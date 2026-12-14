@@ -16,7 +16,7 @@ hooks:
 
 Follow the brief, language, identity, stack, components, accessibility and existing behavior. Keep small edits local. For critique, inspect first and lead with the biggest fix. For an existing 2.5 kit build with an armed gate or an explicit kit request, follow [the kit workflow](references/kit.md) instead.
 
-**Write before layout.** Use the heading to say what someone gets or can do. Choose the reader's own nouns and verbs. Keep conditions next to the offer. Drop slogans, setup questions and invitations to explore. Use B2 English or natural local phrasing. For copy, use [Taste Copywriting](../taste-copywriting/SKILL.md) when available.
+**Write before layout.** Keep the heading to one idea. Say what someone gets or can do in words they use. Keep conditions next to the offer. Drop slogans, setup questions and invitations to explore. Use B2 English or natural local phrasing. For copy, use [Taste Copywriting](../taste-copywriting/SKILL.md) when available.
 
 ## Give the page its shape
 

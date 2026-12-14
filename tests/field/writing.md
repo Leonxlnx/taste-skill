@@ -26,10 +26,12 @@ Look again at phone width. Read the actual menu, button and error in place. If a
 
 ## What our trials changed
 
-Three small rounds used fresh model writers. We compared the text ourselves. These are development observations, with one response per condition per brief and no independent human rating.
+Four small rounds used fresh model writers. We compared the text ourselves. These are development observations, with one response per condition per brief and no independent human rating.
 
 1. Four runs of 14 English and German tasks compared a strong prompt with three drafts. The control and the first draft both opened the tracing example with a question. Asking for the answer in the heading produced “See where a web request slowed down” in the third draft. The control already handled the German export well.
 2. Four runs of 14 new tasks tested a control and three more drafts. A two-to-four-word suggestion cut median button length from 25.5 to 22 characters compared with the previous draft, but lost the article in “Choose a CSV file”. Its longest button still took 47 characters. We kept the verb and object and dropped the word target.
 3. Two runs of eight short pages compared openings with endings. Both retained the email condition for the bread class. One gave the email link on the portfolio a heading about a tree. Neither turned a speed target into a guarantee. Longer site builds exposed the missing final action on the tracing page. Check a full build even when the words look good alone.
+
+4. A second pair of writers tried eight new pages. Asking for one thought in the heading moved the rental price and deposit together into the next line, leaving “Gefederte Kinderanhänger in Münster”. Both writers kept the team price exception. The newer draft assumed a furniture designer wanted to know where a piece would stand. Check extra requests for information against the brief.
 
 These trials guided edits. Rerun on unseen material to judge the revised skill. A shorter button alone says little about comprehension.

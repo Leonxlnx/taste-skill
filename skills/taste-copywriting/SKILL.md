@@ -10,7 +10,7 @@ description: >-
 
 ## Start with the reader
 
-Answer the visitor's first question as you would in a conversation. **Use the answer as the heading.** Say what someone gets, can do or needs to fix. For a portfolio, say what the person makes. Skip slogans, puns, setup questions and invitations to explore.
+**Give the answer in the heading.** Say what someone gets, can do or needs to fix. For a portfolio, say what the person makes. Keep it to one thought that makes sense on its own. Use words you would say aloud. Drop slogans, puns, setup questions and invitations to explore.
 
 Add the one fact they need next. Keep a second sentence only if it prevents a mistake. Keep conditions next to the offer, especially prices, deadlines and limits. Move other details to the step they affect. Change the layout before cutting meaning.
 
@@ -23,6 +23,6 @@ Use B2 English. Say who does what in everyday words. Keep terms the reader uses,
 * For comparisons, say what changed for whom and when. If counts and rates tell different stories, explain both. Keep compatible units together.
 * Give each section a fresh fact, example or decision. End where the visitor can act with the last doubt answered. If the next step is missing, finish with what works here. Skip the closing slogan and the button back to the start.
 
-Read the heading, next sentence and button without the design. Cut repeats. Recheck on the phone. Match claims and clicks to the brief and working interface. Respect approved wording. Treat speed goals as design requirements. Show the steps without promising a time. Never invent outcomes, commands, urgency or proof.
+Read the heading, next sentence and button without the design. Cut repeats. Recheck on the phone. Match claims and clicks to the brief and working interface. Respect approved wording. Treat speed goals as design requirements. Show the steps without promising a time. Never invent outcomes, commands, requirements, urgency or proof.
 
 Write the requested words in place. Label a sample once in plain language. Keep design notes and missing inputs in a separate message to the author.
