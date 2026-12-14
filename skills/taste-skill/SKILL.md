@@ -28,7 +28,7 @@ For a new composition run once with Node 22+. Use positive facts in English. Des
 node "<skill>/scripts/direct.mjs" <kind> "<subject, distinctive facts, desired action>"
 ```
 
-Use `dashboard` for tools, `software` for their marketing, `portfolio` for work, `product` for goods, `place` for visits, `site` otherwise. For supplied material add `--media photo|film|work|model|ui|data|type`. For an open Latin font add `--type`. No supplied media? Add `--invent` for an open product shape or a software demo that could serve different industries, including developer tools.
+Use `dashboard` for tools, `software` for their marketing, `portfolio` for work, `product` for goods, `place` for visits, `site` otherwise. For supplied material add `--media photo|film|work|model|ui|data|type`. For an open Latin font add `--type`. If 2–100 subjects suit the opening equally well, add `--pool N` with their count. Follow brief or contact sheet order, starting at 1. Skip on dashboards. No supplied media? Add `--invent` for an open product shape or a software demo that could serve different industries, including developer tools.
 
 **Build the spatial relationship in the first line.** Place what a visitor needs to see together at useful scale. Fit the words and menu to it. Keep this relationship visible in the finished view. If it conflicts with the brief or assets try `--variant 1`. Without Node derive it from two facts. Keep design notes off the page.
 

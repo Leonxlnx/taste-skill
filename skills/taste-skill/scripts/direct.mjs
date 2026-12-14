@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 /*
   One design experiment for a fresh brief. Local and read-only. Node 22+.
-    node <skill>/scripts/direct.mjs <kind> "<short factual summary>" [--media photo | --invent] [--type] [--variant 1] [--seed 17] [--json]
+    node <skill>/scripts/direct.mjs <kind> "<short factual summary>" [--media photo | --invent] [--type] [--pool 3] [--variant 1] [--seed 17] [--json]
     node <skill>/scripts/direct.mjs dashboard "Compare wait times and resolve support tickets"
   kind: product, software (its marketing site), portfolio, place, site, dashboard (the actual tool).
   media: photo, film, work, model, ui, data, type. Omit when nothing has been provided.
   With no supplied material add --invent only when the shape of the product is open
   or a software demo could follow a customer in any field. Omit for all other work.
+  For equally strong opening subjects in brief or contact sheet order, pass their count to --pool (2–100).
+  This selects one lead, starting at 1. Omit for dashboards.
   For an open Latin type choice, --type suggests a bundled variable face.
   Copy the whole folder into your project, keep OFL.txt and link font.css.
   Set font-family by name with language-appropriate fallbacks. Omitted with --media type.
@@ -330,12 +332,14 @@ function typeTrial(kind, media, project, variant) {
 
 // Only content that fits enters the draw. A match earns priority over a general question.
 // Seeded ties avoid a first-item advantage. A new variant exhausts the relevant set before reuse.
-export function direct(kind, brief, { media, invent = false, type = false, variant = 0, seed: frameSeed = 0 } = {}) {
+export function direct(kind, brief, { media, invent = false, type = false, pool, variant = 0, seed: frameSeed = 0 } = {}) {
   if (!Object.hasOwn(directions, kind)) throw new Error('Choose product, software, portfolio, place, site or dashboard.');
   if (media !== undefined && !Object.hasOwn(material, media)) throw new Error('Use photo, film, work, model, ui, data or type for --media.');
   if (typeof type !== 'boolean') throw new Error('Use --type only for an open type choice.');
   if (typeof invent !== 'boolean' || (invent && (media || !Object.hasOwn(sources, kind))))
     throw new Error('Use --invent only with product or software and without --media.');
+  if (pool !== undefined && (!Number.isInteger(pool) || pool < 2 || pool > 100 || kind === 'dashboard'))
+    throw Error('Use --pool for 2–100 equally suitable leads outside dashboards.');
   if (!Number.isSafeInteger(variant) || variant < 0) throw new Error('--variant takes a non-negative integer.');
   if (!Number.isInteger(frameSeed) || frameSeed < 0 || frameSeed > 0xffffffff) throw new Error('--seed takes an unsigned 32-bit integer.');
   if (typeof brief !== 'string' || brief.length > 2000 || !normalize(brief)) throw new Error('Give a brief summary of the actual job (up to 2000 characters).');
@@ -392,6 +396,7 @@ export function direct(kind, brief, { media, invent = false, type = false, varia
   const study = typeof frame === 'string' ? frame :
     (media === 'data' || media === 'ui') ? frame.scene : frame.scene + ' ' + frame.surface;
   return {
+    ...(pool && { lead: (hash('lead\n' + project) % pool + variant % pool) % pool + 1 }),
     kind, id: choice.id, cues: choice.hits.slice(0, 3), idea: example?.idea || choice.idea,
     ...(other && { link: { id: other.id, text: other.join } }),
     study: example?.study || study, ...(prompt && { prompt }),
@@ -401,9 +406,9 @@ export function direct(kind, brief, { media, invent = false, type = false, varia
   };
 }
 
-export function printDirection({ cues, idea, link, study, prompt, material, test, type }) {
+export function printDirection({ cues, idea, link, study, prompt, material, test, type, lead }) {
   return [
-    study,
+    lead ? 'Lead with choice ' + lead + '. ' + study : study,
     (cues.length ? '[' + cues.join(' · ') + '] ' : '') + idea,
     link && link.text,
     prompt || material,
@@ -416,15 +421,16 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) &&
     realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   try {
     const { values, positionals } = parseArgs({
-      allowPositionals: true, options: { media: { type: 'string' }, invent: { type: 'boolean' }, type: { type: 'boolean' }, variant: { type: 'string' }, seed: { type: 'string' }, json: { type: 'boolean' } }
+      allowPositionals: true, options: { media: { type: 'string' }, invent: { type: 'boolean' }, type: { type: 'boolean' }, pool: { type: 'string' }, variant: { type: 'string' }, seed: { type: 'string' }, json: { type: 'boolean' } }
     });
     if (positionals.length !== 2) throw new Error('Usage: direct.mjs <kind> "<short factual summary>" [--media type | --invent] [--variant 1]');
+    if (values.pool !== undefined && !/^\d+$/.test(values.pool)) throw Error('Pass a count to --pool.');
     if (values.variant !== undefined && !/^\d+$/.test(values.variant)) throw new Error('--variant takes a non-negative integer.');
     if (values.seed !== undefined && !/^\d+$/.test(values.seed)) throw new Error('--seed takes an unsigned 32-bit integer.');
     // Different projects often ask for the same product. Vary the point of view without
     // history files, changing brand facts, or printing or storing a local path.
     const seed = values.seed === undefined ? hash(process.cwd()) : Number(values.seed);
-    const result = direct(...positionals, { media: values.media, invent: values.invent, type: values.type, variant: Number(values.variant || 0), seed });
+    const result = direct(...positionals, { media: values.media, invent: values.invent, type: values.type, pool: values.pool === undefined ? undefined : +values.pool, variant: Number(values.variant || 0), seed });
     console.log(values.json ? JSON.stringify(result) : printDirection(result));
   } catch (error) {
     console.error('direct: ' + (error.code?.startsWith('ERR_PARSE_ARGS') ? 'Check the options with --help.' : error.message));

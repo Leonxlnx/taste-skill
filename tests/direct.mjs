@@ -498,6 +498,42 @@ for (const kind of ['place', 'site']) {
   }
 }
 
+// In a genuine tie, choose one lead from the supplied order. Never let a
+// picture change the job, and never require item numbers on the finished page.
+const gallery = 'Show a lettering portfolio and let someone ask about a commission';
+for (const pool of [2, 3, 5, 11, 100]) {
+  const tried = new Set();
+  for (let variant = 0; variant < pool; variant++) {
+    const options = { seed: 39, media: 'work', type: true, variant };
+    const { lead, ...rest } = direct('portfolio', gallery, { ...options, pool });
+    assert(Number.isInteger(lead) && lead >= 1 && lead <= pool);
+    assert.deepEqual(rest, direct('portfolio', gallery, options));
+    assert.equal(direct('portfolio', gallery, { ...options, pool, variant: variant + pool }).lead, lead);
+    tried.add(lead);
+  }
+  assert.equal(tried.size, pool);
+}
+const extreme = Number.MAX_SAFE_INTEGER;
+const select = (seed, variant = 0) => direct('place', 'Venue with several rooms', { pool: 3, seed, variant, media: 'photo' });
+assert.deepEqual(select(18), select(18));
+assert.equal(select(15, extreme).lead, select(15, extreme % 3).lead);
+const counts = [0, 0, 0];
+for (let seed = 0; seed < 600; seed++) counts[select(seed).lead - 1]++;
+assert(counts.every(n => n > 145 && n < 255), counts.join(', '));
+const opened = run('place', 'Venue with several rooms', '--media', 'photo', '--pool', '3', '--seed', '18');
+assert.equal(opened.status, 0, opened.stderr);
+assert.equal(opened.stdout.trim(), printDirection(select(18)));
+assert.equal(opened.stdout.split(/Lead with choice [1-3]\./).length, 2);
+assert.throws(() => direct('dashboard', 'Short stock', { pool: 3 }), /pool/);
+for (const pool of [0, 1, -3, 101, NaN, 2.5, '4', null, true]) {
+  assert.throws(() => direct('product', 'Handbound planner', { pool }), /pool/);
+}
+for (const n of ['1', '101', '1e1', '3.2', '0x3', '-2']) {
+  const bad = run('portfolio', gallery, '--pool', n);
+  assert.equal(bad.status, 2);
+  assert.equal(bad.stdout, '');
+}
+
 // Check a conservative upper bound too. Use the three longest cue labels on
 // each idea, then allow any second fact, medium, frame and invention prompt.
 const bySize = (a, b) => Buffer.byteLength(b) - Buffer.byteLength(a);
@@ -519,7 +555,7 @@ for (const [kind, rows] of Object.entries(directions)) {
   for (const row of rows) {
     const cues = [...row.cues, ...(row.makers || []), ...(row.actions || [])].sort(bySize).slice(0, 3);
     for (const example of [null, ...(row.studies || [])]) {
-      const note = printDirection({ ...row, cues, study, link, material, ...example });
+      const note = printDirection({ ...row, cues, study, link, material, ...example, lead: kind === 'dashboard' ? undefined : 100 });
       bound = Math.max(bound, Buffer.byteLength(note));
     }
   }
