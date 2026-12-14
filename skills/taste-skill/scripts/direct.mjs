@@ -1,21 +1,16 @@
 #!/usr/bin/env node
 /*
-  One design experiment for a fresh brief. Local and read-only. Node 22+.
+  One local, read-only design exercise. Node 22+.
     node <skill>/scripts/direct.mjs <kind> "<short factual summary>" [--media photo | --invent] [--type] [--pool 3] [--variant 1] [--seed 17] [--json]
-    node <skill>/scripts/direct.mjs dashboard "Compare wait times and resolve support tickets"
-  kind: product, software (its marketing site), portfolio, place, site, dashboard (the actual tool).
-  media: photo, film, work, model, ui, data, type. Omit when nothing has been provided.
-  With no supplied material add --invent only when the shape of the product is open
-  or a software demo could follow a customer in any field. Omit for all other work.
-  For equally strong opening subjects in brief or contact sheet order, pass their count to --pool (2–100).
-  This selects one lead, starting at 1. Omit for dashboards.
-  For an open Latin type choice, --type suggests a bundled variable face.
-  Copy the whole folder into your project, keep OFL.txt and link font.css.
-  Set font-family by name with language-appropriate fallbacks. Omitted with --media type.
-  Use a short paraphrase of positive facts in English. German cues work too. Omit names, private text and shell syntax.
-  The same facts and variant reproduce the direction within a project. The working folder varies
-  the framing and, when needed, a starting point for invention. Pass --seed 17 (any unsigned
-  32-bit integer) to repeat the experiment across folders.
+  Summarize in English or German. Omit names, private text and shell syntax.
+  kind: product, software (marketing), portfolio, place, site, dashboard (the tool).
+  --media for supplied photo, film, work, model, ui, data or type.
+  --invent only for an open product shape or industry-neutral software demo without assets.
+  --pool 2–100 equally strong subjects, in brief or contact sheet order from 1. Skip dashboards.
+  --type suggests a Latin font unless media is type. Copy its folder with OFL.txt, link
+    font.css and set font-family with fallbacks for your language.
+  --variant tries another view. The working folder affects framing and invented material.
+    Use the same unsigned 32-bit --seed across folders to repeat a direction.
 */
 import './lib/help.mjs';
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
@@ -25,10 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 export const directions = JSON.parse(readFileSync(new URL('../library/directions.json', import.meta.url), 'utf8'));
 
-// A second, independent choice makes the same problem lead to different compositions.
-// Only one experiment reaches the builder. The material and brief can overrule it.
-// When a photo supplies the evidence, change the spatial relationship itself.
-// Give one direction, usable even with only one image and no animation.
+// A single spatial cue must also work as a still with one photo.
 const photos = [
   'Carry the first word of the title across the right edge of a large photo onto a color from that shot. Meet the edge instead if contrast suffers.',
   'Pair a generous view with a narrow close-up, edge to edge. Match one contour across their join. Place the words below the smaller view on its own axis.',
@@ -183,8 +175,7 @@ const allocations = [
   'Separate the work ready to go from the items held back. Keep the original priorities. Put the smallest change that helps beside each obstacle.'
 ];
 
-// A generic instruction about stable scroll position didn't change the opening of a
-// reporting tool. Keep the interaction constraints. Give the data a spatial argument.
+// The comparison determines the layout. Preserve filters and scroll position across views.
 const readings = [
   'Organize the first view as aligned rows, one per interval. Put the change on a shared zero line and the record that explains it at the end of the row.',
   'Start with the total and its most influential part side by side. Let the reader take that part out and see both periods recomputed against the original.',
@@ -198,8 +189,7 @@ const readings = [
   'Order groups by their effect on the result. Draw the evidence directly into those rows. Keep the selected row still while it explains its contribution.'
 ];
 
-// In a settings screen, a domain noun often describes what is being
-// configured. It need not suggest a second task such as triaging tickets.
+// In settings a noun can describe scope without naming another task.
 const rules = [
   'Start with one real consequence. Place the control that explains it beside it. Show which other cases would change.',
   'Use a single reading line from the broad rule through its exceptions to one concrete outcome. Keep that order on a phone.',
@@ -213,8 +203,7 @@ const rules = [
   'Use the exceptions as a way to move around a longer form. Keep each exception next to its current effect and route back to the default.'
 ];
 
-// The same three panes appeared even when only a few letters needed checking.
-// These experiments need actual visual revisions. A single approval may have none.
+// A single approval need not have revisions.
 const revisions = [
   'Make a working list of the requested changes. In every row put the note beside readable earlier and current details at equal scale. Open the full work in place.',
   'Enlarge one disputed detail until it fills the workspace. Let the whole work beside it serve as a navigator. Keep that point fixed when exchanging versions.',

@@ -131,6 +131,28 @@ export function inspectPage({ width, kind, full = false }) {
     return true;
   };
   const copy = document.createRange();
+  // Compare the actual letters. Padding and a wide parent can hide a lost gap.
+  const menu = [];
+  const checkMenu = (el, nodes) => {
+    if (menu.length >= 60 || !el.closest('header,nav,[role="banner"],[role="navigation"]')) return;
+    const link = el.closest(interactive);
+    if (!link || link.closest('[inert],[aria-hidden="true"]') || rect(link).top > 180 ||
+        !el.checkVisibility({ opacityProperty: true })) return;
+    for (const n of nodes) {
+      copy.setStart(n, n.data.search(/\S/));
+      copy.setEnd(n, n.data.trimEnd().length);
+      for (const a of copy.getClientRects()) {
+        if (a.width < 8 || a.height < 8 || a.right < 4 || a.left > innerWidth - 4 || a.top > 180 || a.bottom < 4) continue;
+        if (menu.some(([other, b]) => link !== other && Math.max(a.left - b.right, b.left - a.right) < 2 &&
+          Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > .5 * Math.min(a.height, b.height))) {
+          review('menu-gap', link, 'Two menu labels touch. Check the word gap, wrap or stack the links.');
+          return;
+        }
+        menu.push([link, a]);
+        if (menu.length >= 60) return;
+      }
+    }
+  };
   const cut = (el, nodes) => {
     const b = rect(el);
     if (b.top >= height || b.bottom <= 0 || b.left >= innerWidth || b.right <= 0 ||
@@ -153,6 +175,7 @@ export function inspectPage({ width, kind, full = false }) {
     if (!nodes.length || !visible(el)) continue;
     if (page.scrollWidth <= page.clientWidth + 2 && cut(el, nodes))
       review('cut-text', el, 'Text crosses the screen edge. Check the full word or amount, especially inside a clipped opening.');
+    checkMenu(el, nodes);
     if (contrast(el)) samples++;
     if (samples >= 240) break;
   }

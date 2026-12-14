@@ -566,6 +566,20 @@ try {
     }
     console.log('ok - clipped words at either edge without page overflow, skipping scrollable and hidden text');
 
+    write('menu.html', '<style>header{display:flex;gap:12px}nav{display:flex;gap:16px}a{font:16px Arial;display:flex}' +
+      '@media(max-width:600px){header{gap:0}}</style>' +
+      '<header><a href="#town"><b>Tour</b> Land</a><nav><a href="#room" id="word"><span>Rooms</span></a>' +
+      '<a href="#end">Plan</a></nav></header>' +
+      '<nav><a href="#first" style="padding:5px 8px">Morning</a><button type="button">Afternoon</button></nav>' +
+      '<nav style="gap:0"><a href="#x"><span>First</span><strong>View</strong></a>' +
+      '<a href="#y" style="opacity:0">Hidden</a><a href="#z"><span>Last</span>  </a> <a href="#n" style="padding-left:12px">   Day</a></nav>');
+    await run(['menu.html', '--quick', '--name', 'menu'], 0);
+    for (const { width, findings } of read('menu').views) {
+      assert.deepEqual(findings.filter(f => f.code === 'menu-gap').map(f => f.where),
+        width < 600 ? ['#word'] : []);
+    }
+    console.log('ok - touching menu labels in separate controls, including mixed typography and hidden text');
+
     write('type.html', '<main><h1 id="studio" style="font:12px Arial">Illustration Studio</h1>' +
       '<p id="display" style="margin:12px 0;font:56px/1 Arial">Open <em>at 9</em>?</p>' +
       '<div style="font:72px Arial">1,203 ms</div>' +
