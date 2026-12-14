@@ -1,0 +1,51 @@
+// Recount the recorded December observations without opening any remote pages.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const [head, ...rows] = readFileSync(new URL('./first-views.tsv', import.meta.url), 'utf8').trimEnd().split(/\r?\n/);
+assert.equal(head, 'page\tgroup\tfocus\tnav\tdetails\tmenu_px\ttracking_em\theading_px\tcopy_px');
+const hosts = new Set();
+const data = rows.map(row => {
+  const values = row.split('\t');
+  assert.equal(values.length, 9);
+  const [page, group, focus, nav, details, menu, spacing, heading, body] = values;
+  const url = new URL(page);
+  assert.equal(url.protocol, 'https:');
+  assert(!url.search && !url.hash && !url.username && !url.password && !url.port);
+  const host = url.hostname.replace(/^www\./, '');
+  assert(!hosts.has(host), host);
+  hosts.add(host);
+  assert.match(group, /^[a-z]+$/);
+  assert.match(focus, /^(words|next|split|wrap|immerse|stage|index|tool|other)$/);
+  assert.match(nav, /^(plain|band|overlay|inset|minimal|absent)$/);
+  const flags = details === 'none' ? [] : details.split(',');
+  assert.equal(flags.length, new Set(flags).size);
+  for (const f of flags) assert.match(f, /^(arrows|rules|labels|busy)$/);
+  assert.equal(menu === '-', spacing === '-');
+  if (spacing !== '-') assert(Number.isFinite(Number(spacing)));
+  for (const v of [menu, heading, body]) assert(v === '-' || (+v >= 9 && +v <= 220));
+  return { group, focus, nav, flags, menu, spacing, heading, body };
+});
+
+const tally = arr => arr.reduce((counts, key) => {
+  counts[key] = (counts[key] || 0) + 1;
+  return counts;
+}, {});
+function report(group, entries) {
+  console.log(group, entries.length);
+  for (const field of ['focus', 'nav']) console.log(field, tally(entries.map(r => r[field])));
+  console.log('details', tally(entries.flatMap(r => r.flags.length ? r.flags : ['none'])));
+  for (const field of ['menu', 'spacing', 'heading', 'body']) {
+    const a = entries.map(r => r[field]).filter(x => x !== '-').map(Number).sort((a, b) => a - b);
+    const median = (a[Math.floor((a.length - 1) / 2)] + a[Math.floor(a.length / 2)]) / 2;
+    console.log(field, a.length, 'samples, median', median);
+  }
+  console.log('links at default or zero tracking', entries.filter(r => Number(r.spacing) === 0).length);
+}
+
+assert.equal(data.length, 640);
+const gallery = data.filter(r => r.group === 'awards');
+assert.equal(gallery.length, 109);
+report('Direct', data.filter(r => r.group !== 'awards'));
+report('Gallery', gallery);
+report('Together', data);
