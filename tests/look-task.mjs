@@ -109,6 +109,22 @@ try {
       fs.writeFileSync(fixture, JSON.stringify(steps));
       return ['--task', fixture];
     };
+    const quiet = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<button id="advance">Next</button><p id="one" style="line-height:24px;white-space:pre;height:24px;overflow:hidden">First row\nHidden row</p>' +
+      '<div id="item" style="height:270px;overflow:auto"><div style="padding:196px 0 640px">In transit</div></div>' +
+      '<script>document.getElementById("advance").onclick=()=>{' +
+      'const box=document.getElementById("item"); const id=setInterval(()=>{' +
+      'box.scrollTop+=12;if(box.scrollTop>=300)clearInterval(id)},22)}</script>';
+    fs.writeFileSync(path.join(root, 'settle.html'), quiet);
+    const clipped = another('clipped', [['see','#one','First row'],['see','#one','Hidden row']]);
+    const moving = another('moving', [['tap','#advance'],['see','#item','In transit']]);
+    const uncertain = await test(['settle.html','--quick', ...clipped, ...moving, '--json'], 1);
+    for (const v of JSON.parse(uncertain.stdout).views) {
+      assert.deepEqual(v.tasks.map(t=>t.completed), [1,1]);
+      assert.equal(v.findings.filter(f => f.code === 'task' && f.level === 'fix').length, 2);
+    }
+    console.log('ok - hidden second line and a label that scrolls out of a panel before it settles');
+
     const sheets = files => {
       for (const name of files) {
         const image = fs.readFileSync(path.join(root, '.taste-skill', 'look', name));

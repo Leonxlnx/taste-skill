@@ -114,8 +114,19 @@ async function locate({ step, center }) {
       if (!n.data.trim()) { parts.push(' '); continue; }
       range.selectNodeContents(n);
       const parent = n.parentElement;
-      if (parent.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
-          [...range.getClientRects()].some(r => exposed(parent, r))) parts.push(n.data);
+      if (!parent.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      const lines = [...range.getClientRects()].map(r => exposed(parent, r));
+      if (!lines.some(Boolean)) continue;
+      if (lines.every(Boolean)) { parts.push(n.data); continue; }
+      // One text node can span the last visible line and a hidden continuation.
+      for (const word of n.data.matchAll(/\S+|\s+/g)) {
+        const [value] = word;
+        if (!value.trim()) { parts.push(' '); continue; }
+        range.setStart(n, word.index);
+        range.setEnd(n, word.index + value.length);
+        const boxes = [...range.getClientRects()];
+        parts.push(boxes.length && boxes.every(r => exposed(parent, r)) ? value : '\0');
+      }
     }
     return clean(parts.join(''));
   };
@@ -178,6 +189,7 @@ async function rest() {
     let quiet;
     const finish = () => {
       observer.disconnect();
+      removeEventListener('scroll', reset, true);
       clearTimeout(limit);
       clearTimeout(quiet);
       resolve();
@@ -191,6 +203,7 @@ async function rest() {
         else finish();
       }, 120);
     };
+    addEventListener('scroll', reset, true);
     const observer = new MutationObserver(reset);
     observer.observe(document.documentElement, { attributes: true, childList: true, characterData: true, subtree: true });
     const limit = setTimeout(finish, 1250);
