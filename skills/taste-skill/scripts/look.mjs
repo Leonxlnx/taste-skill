@@ -175,8 +175,7 @@ async function settle(wait) {
   const animations = document.getAnimations().filter(a => a.playState === 'running' && a.timeline === document.timeline);
   const left = animations.map(a => a.effect?.getComputedTiming().endTime - a.currentTime).filter(Number.isFinite);
   await sleep(Math.min(1100, Math.max(50, ...left)) + wait);
-  // A large local model can finish decoding after load. Avoid capturing a
-  // loader as the product. Tiny badges and work below the fold need no delay.
+  // Wait for large visible loaders such as a decoding model.
   const loading = () => {
     for (const el of document.querySelectorAll('[aria-busy="true" i]')) {
       const r = el.getBoundingClientRect();
@@ -197,7 +196,10 @@ async function settle(wait) {
   return { busy, url: location.origin, offset: Math.max(0, Math.round(scrollY)), fontsPending: document.fonts.status === 'loading' };
 }
 
-async function move({ to, track, checkInk, entry }) {
+async function move({ to, track, checkInk, entry, last }) {
+  const page = document.scrollingElement || document.documentElement;
+  const end = () => Math.max(0, page.scrollHeight - page.clientHeight);
+  if (last) to = end();
   if (to || window.scrollY) {
     window.scrollTo({ top: to, left: 0, behavior: 'instant' });
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
@@ -207,14 +209,18 @@ async function move({ to, track, checkInk, entry }) {
     });
     const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     if (items.length) await Promise.race([Promise.allSettled(items.map(img => img.decode())), sleep(900)]);
-    // Give observers a paint. Retain the longer pause for media and motion playback.
+    // Give observers a paint before checking for motion.
     await sleep(36);
     if (entry === undefined || items.length || document.fonts.status === 'loading' || document.getAnimations().some(a => a.playState === 'running'))
       await sleep(74);
+    // Unsized lazy images can move the exit. Follow it once.
+    if (last && to !== end()) {
+      window.scrollTo({ top: end(), left: 0, behavior: 'instant' });
+      await sleep(110);
+    }
   }
   const y = Math.round(window.scrollY);
-  // Use glyph runs instead of the full width of a block. Return positions only.
-  // Ignore clipped edges and transient fades, which often cross the camera on purpose.
+  // Return positions of glyph runs. Skip clipped edges and fades.
   const ink = [];
   if (checkInk) {
     const range = document.createRange();
@@ -286,7 +292,7 @@ async function move({ to, track, checkInk, entry }) {
       break;
     }
   }
-  return { y, hold, ink };
+  return { y, hold, ink, end: end() };
 }
 
 async function measure(browser, tab, url, size, options, pass, photos, clock) {
@@ -323,7 +329,6 @@ async function measure(browser, tab, url, size, options, pass, photos, clock) {
     view.inspectMs = Date.now() - started;
     if (pass.name === 'story') view.image = image + '.jpg';
     if (!shots) {
-      // The page is already laid out. Save the opening without an extra project or reload.
       const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: 90 });
       photos[image] = Buffer.from(data, 'base64');
     } else {
@@ -334,7 +339,9 @@ async function measure(browser, tab, url, size, options, pass, photos, clock) {
       const track = checkInk && options.kind !== 'dashboard' && points.length >= 3;
       for (const point of points) {
         clock.step(width + 'px frame at ' + point);
-        const { y, hold, ink } = point || checkInk ? await run(move, { to: start + point, track, checkInk, entry: point === 0 }) : { y: start };
+        const last = point > 0 && point === points.at(-1);
+        const { y, hold, ink, end } = point || checkInk ? await run(move, { to: start + point, track, checkInk, entry: point === 0, last }) : { y: start };
+        if (last) view.scroll = end;
         const scaled = point && !mobile ? { clip: { x: 0, y, width, height, scale: 0.4 } } : {};
         const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: point === 0 ? 90 : 78, ...scaled });
         if (point === 0 && pass.name === 'story') photos[image] = Buffer.from(data, 'base64');
@@ -404,15 +411,13 @@ async function run(options) {
       await tab.call('Page.setLifecycleEventsEnabled', { enabled: true });
       return tab;
     };
-    // A repeat navigation to a fragment can keep the same document. Start
-    // those links fresh so every width sees the actual restored selection.
+    // A repeat fragment navigation can keep the previous document.
     const shared = options.task || options.motion || service.url.includes('#') ? null : await tabFor();
     readyMs = Date.now() - start;
     for (const size of options.at ? [options.at] : options.quick ? sizes.slice(0, 2) : sizes) {
       const workflows = [];
       let view;
-      // Only the two primary sizes or --at run workflows. Never carry cookies, cart or storage
-      // between actions, viewports or scroll proof. Reuse Chrome, not a document.
+      // Isolate storage for each task, viewport and scroll sample pass.
       for (const pass of sequence(options, size[0]) ? passes : [passes[0]]) {
         let context;
         try {
@@ -449,7 +454,7 @@ async function run(options) {
     }
     sampledMs = Date.now() - start;
     if (shared) await shared.close();
-    // Build the sheets in an empty document, never in the inspected project.
+    // Render outside the inspected project.
     const empty = await openTab(browser);
     if (!options.at) {
       const first = views.filter(v => [1440, 390, 320].includes(v.width))

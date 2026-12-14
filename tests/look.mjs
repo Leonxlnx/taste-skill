@@ -540,6 +540,17 @@ try {
     images('bad');
     console.log('ok - adverse page, all widths including phone-only exception and narrow overflow (' + bad.elapsedMs + ' ms)');
 
+    write('late-growth.html', '<main style="height:1750px"><h1>Photo essay</h1></main>' +
+      '<footer>Last train</footer><script>' +
+      'let n=0;addEventListener("scroll",()=>{const main=document.querySelector("main");' +
+      'if(++n===1)main.style.height="2130px";else if(n===2)main.style.height="2530px"})</script>');
+    await run(['late-growth.html', '--at', '390', '--full', '--name', 'late-growth'], 0);
+    const growing = read('late-growth').views[0];
+    assert(growing.scroll >= 2530 - growing.height);
+    assert.equal(growing.frames.at(-1), growing.scroll);
+    assert(growing.frames.length <= 12);
+    console.log('ok - the final sample follows a change in document height without adding frames');
+
     write('cut.html', '<style>main{overflow:hidden}p{white-space:nowrap;margin:1em 0;line-height:1.4}' +
       '@media(max-width:600px){#time{margin-left:calc(100% - 65px)}#side{margin-left:-52px}}</style>' +
       '<main><h1>Find the delay</h1><p id="time">1,200 ms for four adjacent seats</p><p id="side">Morning session</p>' +
