@@ -300,14 +300,13 @@ export function inspectPage({ width, kind, full = false }) {
       const region = el.closest(scope);
       let block = owner || region || el;
       if (!owner && el === region && el.querySelector(scope + ',form')) {
-        // A spread or a gallery may contain articles under one shared heading.
-        // Count the whole surface once, even if its pieces stack on the phone.
-        if (!el.querySelector('section,[role="region"],form')) {
+        // Count a form or set of articles under one heading once, even on a phone.
+        if (!el.querySelector('section,[role="region"]')) {
           const titles = el.querySelectorAll(levels);
           if (titles.length === 1 && titles[0].closest(scope) === el && visible(titles[0])) {
             blocks.add(el);
             within.add(titles[0]);
-            for (const piece of el.querySelectorAll('article')) within.add(piece);
+            for (const piece of el.querySelectorAll('article,form')) within.add(piece);
           }
         }
         continue;
@@ -328,6 +327,9 @@ export function inspectPage({ width, kind, full = false }) {
       if (r.right <= 0 || r.left >= innerWidth || r.top + scrollY < -height || css(el).position === 'fixed') continue;
       const lead = el.matches('h1,h2,[role="heading"]');
       if (!lead && (r.height < 96 || r.width < width * .26)) continue;
+      const label = lead ? el : el.querySelector(levels);
+      if (label?.matches('h2,[aria-level="2"]') &&
+          /^(?:(?:image|photo) (?:credits|sources)|bild(?:nachweise?|quellen)|fotonachweise?|crédits? photos?)$/iu.test(text(label))) continue;
       if (!lead && !el.matches('video') && !text(el) && !el.querySelector('img,video,canvas,figure,[role="img"],input,svg') &&
           !css(el).backgroundImage.includes('url(')) continue;
       starts.push(Math.max(0, Math.round(r.top + scrollY)));
@@ -336,7 +338,7 @@ export function inspectPage({ width, kind, full = false }) {
       if (!bands.length || top - bands.at(-1) >= Math.min(140, height * .18)) bands.push(top);
     }
     if (bands.length < 8)
-      review('depth', null, 'Fewer than eight likely sections. Count distinct answers in the scroll. A form, gallery or comparison counts once. Develop missing content without padding.');
+      review('depth', null, 'Fewer than eight likely sections. Count each form, gallery or comparison once. Keep credits outside the count. Which visitor question still needs an answer?');
   }
 
   const nav = performance.getEntriesByType('navigation')[0];

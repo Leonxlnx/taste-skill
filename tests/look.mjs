@@ -682,6 +682,18 @@ try {
     const fullNote = await run(['depth-full.html', '--full', '--quick', '--name', 'full'], 0);
     assert(!fullNote.includes('REVIEW depth'));
     assert(read('full').views.every(v => v.shape.bands.length === 8 && v.frames.length > 1));
+    write('credits.html', '<main>'+band+part(1)+part(2)+part(3)+part(4)+
+      '<section><h2>Book a session</h2><p>Tell us the time first.</p>' +
+        '<form><label>Time <input type="time"></label></form></section>' +
+      '<section><h2>How to use your credits</h2>'+copy+'</section>' +
+      '<section><h2>Photo credits</h2><ul><li>Photographer A</li></ul></section>' +
+      '<section><h2>Bildnachweise</h2><button>Fotografie im Tal</button></section></main>' +
+      '<style>section,form{min-height:180px;padding:12px}form{margin-top:210px}</style>');
+    await run(['credits.html', '--full', '--quick', '--name', 'credits'], 0);
+    for (const v of read('credits').views) {
+      assert.equal(v.shape.bands.length, 7);
+      assert(v.findings.some(f => f.code === 'depth'));
+    }
     assert(!held.views.some(v => v.shape.bands), 'ordinary strips keep their current scope');
     console.log('ok - page depth groups forms, spreads, gallery pieces and adjacent sections, skips overlays and wrappers');
 
