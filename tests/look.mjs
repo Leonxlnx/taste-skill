@@ -695,6 +695,7 @@ try {
     assert.deepEqual(JSON.parse(json), good);
     assert.deepEqual(good.views.map(v => v.width), [1440, 390]);
     assert(good.views.every(v => v.controls >= 3 && v.samples > 0 && v.frames.length > 1));
+    assert(good.views.every(v => v.scroll > 0 && v.scroll === v.frames.at(-1)));
     assert.deepEqual(good.views.flatMap(v => v.findings), []);
     assert(good.views.every(v => !v.shape.bands));
     assert.equal(good.overview, 'overview.jpg');
@@ -703,6 +704,7 @@ try {
     const revised = read('good');
     assert(revised.similarity.inspect);
     assert(revised.views[0].frames.length > good.views[0].frames.length);
+    assert.deepEqual(revised.views.map(v => v.scroll), good.views.map(v => v.scroll));
     console.log('ok - dashboard, strip sampling, fresh geometry comparison (' + good.elapsedMs + ' ms quick)');
     const tablet = await run(['good.html', '--at', '820x1180', '--kind', 'dashboard', '--strip', '--name', 'tablet'], 0);
     assert.match(tablet, /820x1180\.jpg/);
@@ -714,6 +716,7 @@ try {
     assert.equal(custom.length, 1);
     assert.deepEqual([custom[0].width, custom[0].height, custom[0].image], [820,1180,'820x1180.jpg']);
     assert(custom[0].frames.length > 1 && !custom[0].reduced);
+    assert.equal(custom[0].scroll, custom[0].frames.at(-1));
     assert(!compareLayouts(custom,[{ ...custom[0], height: 900 }]).matches.length);
     images('tablet', ['820x1180']);
     console.log('ok - single tablet scroll and extra opening captures without a wrapper');

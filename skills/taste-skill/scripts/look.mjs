@@ -274,7 +274,7 @@ async function move({ to, track, checkInk, entry, last }) {
     read('h1,h2,h3,[role="heading"]', 22, false);
     if (entry) read(':is(header,nav,[role="navigation"]) :is(a,button:enabled)', 12, true);
   }
-  if (!track) return { y, ink };
+  if (!track) return { y, ink, end: end() };
   let best = 0.14, hold = null;
   const visuals = document.querySelectorAll('img,video,canvas,svg,iframe,[role="img"],figure');
   for (let i = 0; i < Math.min(visuals.length, 450); i++) {
