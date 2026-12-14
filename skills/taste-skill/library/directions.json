@@ -3,173 +3,173 @@
     {
       "id": "consequence",
       "cues": ["lamp", "dimmer", "dimmable", "shadows", "torch", "flashlight", "lighting", "projector", "leuchte", "lampe", "licht", "lights", "reading light", "light source", "brightness", "dimming", "lampen", "beleuchtung"],
-      "join": "Trace the edge of the light across two surfaces. Which property of the object becomes clear at that edge?",
-      "idea": "Give the light a job. Light a particular detail someone needs to read or distinguish. Move close enough to test it. Let the visitor adjust the light there.",
-      "test": "Hide the readout. What can you make out on the surface at high power that you missed at low power? Check the falloff."
+      "join": "Trace the light across two surfaces. What changes at the edge?",
+      "idea": "Light a detail people need to read or distinguish. Move close enough to test it. Let them adjust the light there.",
+      "test": "Hide the readout. What can you see at high power that you missed at low power? Check the falloff."
     },
     {
       "id": "cut",
       "cues": ["machined", "cast", "carved", "milled", "engraved", "moulded", "molded", "single block", "bent", "gefräst", "gegossen"],
-      "join": "Match a tool mark at touching distance to the negative space left in the entire object. Let the cut determine where the page opens.",
-      "idea": "Make the eye follow a cut. Frame an edge closely enough to see the finish, then give that exact edge a place in the whole silhouette. Let the removal of material shape the negative space.",
-      "test": "A diagram may explain a documented process. A pretty exploded view of a solid part tells a lie."
+      "join": "Match the tool mark to the space it leaves in the object.",
+      "idea": "Follow one cut from the finish on its edge to the outline of the object. Give the space left by the tool a role on the page.",
+      "test": "Show a documented cut. Keep solid parts whole in diagrams."
     },
     {
       "id": "finish",
       "cues": ["finish", "finishes", "colours", "colors", "variants", "swatches", "farben", "fabrics", "textiles", "finishing", "colourways", "colorways"],
-      "join": "Keep the camera locked and change the reflection itself. A shopper should recognize the selected surface at both distances.",
-      "idea": "Set up a fair comparison under one light. Changing finish keeps the object's scale, camera and crop. Show what happens to the highlight, texture and reflected surroundings.",
-      "test": "Carry the chosen finish into the order. On a phone the changed surface and its control must be visible together."
+      "join": "Change the reflection under a fixed light and camera.",
+      "idea": "Keep angle, size and crop fixed as the finish changes. Show how each surface catches the light and reflects nearby objects.",
+      "test": "Keep the choice and surface together on phones. Carry the selected finish into the order."
     },
     {
       "id": "publication",
       "cues": ["magazine", "magazines", "photobook", "book", "books", "monograph", "zine", "hardcover", "paperback", "print publication", "magazin", "heft", "buch", "bildband", "zeitschrift"],
-      "join": "Carry a precise part of the cover into the reading view. Respect the trim, gutter and page order.",
-      "idea": "Give the edition its real proportions. Let a buyer move from holding the whole object to reading one detail. Make the way back as direct.",
-      "test": "Can someone read both edges of a spread on a phone? If pages are missing, use verified contents and credits. Never invent an excerpt."
+      "join": "Carry one cover detail into the reading view. Keep trim, gutter and page order.",
+      "idea": "Show the edition at its real proportions. Move from seeing it whole to reading a passage. Keep the same page on return.",
+      "test": "Can you read both edges on a phone? For missing pages use verified contents and credits. Never invent excerpts."
     },
     {
       "id": "output",
       "cues": ["camera", "pencil", "audio", "instrument", "speaker", "headphones", "microphone", "lens", "film", "printer", "synthesizer", "recorder", "drucker", "kamera", "kopfhörer"],
-      "join": "Use a real portion of the result at native size as the way into the tool. Preserve the correspondence when someone goes back.",
-      "idea": "Let a result earn the reveal of the tool. Follow a distinctive part of that result back to the control that produced it. Use a genuine sample when supplied.",
-      "test": "Can the visitor compare two settings without guessing whether the source changed? Never fake recorded evidence."
+      "join": "Open on the result at real size. Find the control that produced it.",
+      "idea": "Start with a genuine sample when supplied. Match a detail in the result to the setting that produced it. Let people change just that setting.",
+      "test": "Can you compare settings on the same input? Never fake recorded evidence."
     },
     {
       "id": "fit",
       "cues": ["fit", "ergonomic", "size", "pocket", "carry", "wearable", "clothing", "footwear", "sizes", "shoe", "shoes", "sizing", "trainers", "sneaker", "sneakers", "knitwear", "backpack", "portable", "tragbar", "größen", "größe"],
-      "join": "Let the space the object must fit into govern the frame. Carry a familiar point of contact across the scale change.",
-      "idea": "Make scale unambiguous. Put the object in a recognizable physical relation, then use the same point of contact to explain fit or storage.",
-      "test": "Check that a crop, perspective change or zoom hasn't made the product seem implausibly large or small."
+      "join": "Frame the space it fits. Keep the point of contact visible as scale changes.",
+      "idea": "Show the object touching something of known size. Use that contact to explain how it fits or stores.",
+      "test": "Does the size still look plausible after a crop, zoom or change in perspective?"
     },
     {
       "id": "opening",
       "cues": ["folds", "folding", "hinge", "articulated", "modular", "reversible", "assembly", "mounting", "stacked", "foldable", "expandable", "aufklappbar", "klappbar"],
-      "join": "Hold the actual point of attachment still. Give the moving part just enough room to show why the joint is there.",
-      "idea": "Design around the joint. Keep the pivot in the same place as the product goes from packed to useful. Give the open state space to displace the surrounding type.",
-      "test": "Check the path of the moving parts. Can touch and keyboard users get to both endpoints without a long scroll?"
+      "join": "Hold the joint still. Leave room for the moving part.",
+      "idea": "Fix the pivot in place from packed to open. Let the moving part clear the words from its path as the user opens it.",
+      "test": "Check the whole arc. Can touch and keyboard users reach both ends directly?"
     },
     {
       "id": "collection",
       "cues": ["collection", "catalog", "catalogue", "assortment", "editions", "kollektion", "sortiment", "product line", "collection of", "styles", "online shop", "product range"],
-      "join": "Put the two items easiest to confuse into the same view at the same scale. Let their difference split the composition.",
-      "idea": "Group products by an observable difference that matters to the buyer. Let the first exceptional piece interrupt that order and explain why it merits a closer look.",
-      "test": "Make returning from the detail land on the same item, with the same options and scroll position."
+      "join": "Show the closest pair together at the same scale. Point out the difference.",
+      "idea": "Order items by a difference buyers can see and care about. Break that order for the exception. Show what makes it useful.",
+      "test": "Return from detail to the same item, options and scroll position."
     },
     {
       "id": "wear",
       "cues": ["repair", "replace", "refill", "restore", "patina", "second hand", "refurbished", "renewable", "repairable", "recycled", "gebraucht", "reparatur"],
-      "join": "Use evidence of time or replacement at the point of wear. Let it change how the pristine view reads.",
-      "idea": "Make ownership extend beyond unboxing. Let a replaceable part, seam or mark become the focus and show the actual maintenance choice it enables.",
-      "test": "Distinguish a supported service or material property from a promise about lifespan."
+      "join": "Look at the part that wears first. Show what can be replaced there.",
+      "idea": "Start with the item as sold. Move close to a seam, surface or replaceable part to show a real choice its owner will have later.",
+      "test": "Check service terms. Material properties alone cannot tell you how long it lasts."
     },
     {
       "id": "pair",
       "cues": ["bundle", "set of", "compatible", "accessories", "pairs with", "kit", "accessory", "system of", "zubehör"],
-      "join": "Show the moment the two parts line up. That registration can also locate the compatibility decision.",
-      "idea": "Treat compatibility as part of the composition. Let fitting two things together resolve the visual question and the purchasing question at the same time.",
-      "test": "Can a buyer tell which pieces come in the box and which add to the price?"
+      "join": "Show where the parts line up as the buyer checks compatibility.",
+      "idea": "Let buyers see two parts meet as they choose a compatible pair. Make a mismatch visible at that same point.",
+      "test": "Can a buyer tell which pieces come in the box and which cost extra?"
     },
     {
       "id": "environment",
       "cues": [],
-      "idea": "Give the object a specific place in someone's day. Choose the viewpoint of a person about to use it and keep one ordinary detail that establishes scale. Work from the actual situation in the brief.",
-      "test": "If the environment is unavailable, create the relationship with a precise crop and the object's working surface. No unrelated lifestyle image."
+      "idea": "Show what someone sees just before using the item. Include a familiar detail for scale. Ground the view in the situation in the brief.",
+      "test": "Without a scene, crop close to the object and its working surface. Skip stock lifestyle shots."
     },
     {
       "id": "outline",
       "cues": [],
-      "idea": "Build the composition around an unmistakable contour of the actual item. Let a quiet area of that contour hold the purchase decision. Break that alignment once to show the object doing its job.",
-      "test": "At phone width, put the entire silhouette in view before asking the visitor to interpret a detail."
+      "idea": "Follow the item’s distinctive outline. Tuck the buying choice into a quiet space beside it. Break that alignment when the object starts to work.",
+      "test": "Show the whole silhouette on phones before moving into a detail."
     },
     {
       "id": "objection",
       "cues": [],
-      "idea": "Find the hesitation that would block a purchase. Put the most credible physical answer in the most valuable space and keep the path to buying short. Give the terms less visual weight but equal clarity.",
-      "test": "Cover the copy. Which visible detail is doing a salesperson's work? If there is none, improve the demonstration."
+      "idea": "Answer the buyer’s biggest doubt with a physical demonstration. Give that evidence the most room. Keep price, terms and purchase together.",
+      "test": "Cover the words. Which detail answers the doubt? If none does, revise the demonstration."
     }
   ],
   "software": [
     {
       "id": "time-cost",
       "cues": ["latency", "slow", "delay", "bottleneck", "trace", "tracing", "debugging", "profiling", "queue", "wartezeit", "langsam", "queues", "spans", "span", "slowest", "traces", "debug", "profiling tool", "opentelemetry", "latenz"],
-      "join": "Leave the interval the person waits visibly uncompressed. Fit the explanation inside the time it refers to.",
+      "join": "Keep the wait to scale. Fit the explanation inside that interval.",
       "idea": "Say what the tool can diagnose. Show what a person is waiting for. Reach the cause from that example in one step.",
-      "test": "Verify units and elapsed time. Which operations delay the result when work overlaps?"
+      "test": "Check units and elapsed time. Which operations delay the result when work overlaps?"
     },
     {
       "id": "before-after",
       "cues": ["converts", "convert", "transform", "compress", "generate", "translate", "import", "migrate", "rewrite", "transcribe", "transcript", "dictation", "export", "übersetzen", "umwandeln", "transcription", "translation", "format conversion", "transforms", "migration"],
-      "join": "Hold one input fragment in place. Let everything it affects change around it.",
-      "idea": "Keep the source within reach as the tool works. Preserve a recognizable fragment so people can judge the transformation.",
-      "test": "Does the output preserve the source's actual content? Label examples and show the cost or limitation of the change."
+      "join": "Hold one input fragment still. Change what depends on it.",
+      "idea": "Keep the source within reach. Leave one recognizable part in place so people can judge the change.",
+      "test": "Did the content survive? Label samples and explain any cost or limit."
     },
     {
       "id": "handoff",
       "cues": ["collaboration", "assign", "review", "approve", "comment", "roles", "handoff", "feedback", "stakeholders", "freigabe", "gemeinsam", "handover", "collaborate", "reviews", "collaborative", "approval", "shared workspace"],
-      "join": "Preserve the unfinished item while its owner or permissions change. Give both sides of the handoff the same landmark.",
-      "idea": "Let a piece of work cross between two people. A specific unresolved comment, edit or request should become a concrete change in the second person's view.",
-      "test": "Hide the avatars. Can you tell who needs to act next and what will change for the sender?"
+      "join": "Follow unfinished work as the owner or permissions change.",
+      "idea": "Show a specific request from one person becoming a change in another person’s view. Keep the same piece of work visible in both.",
+      "test": "Hide the avatars. Who acts next? What will the sender see?"
     },
     {
       "id": "command",
       "cues": ["keyboard", "command", "terminal", "cli", "command line", "shortcut", "hotkey", "launcher", "tastatur", "befehl", "command palette", "shortcuts", "commands"],
-      "join": "Use the shortest real command as a shortcut through this moment. Show its specific effect in place.",
-      "idea": "Build the pitch around one action someone can try now. Change the view on input. Let the result explain the advantage.",
-      "test": "Support pointer and keyboard. Copy only a verified command, and never run an install or modify someone's device as part of a demo."
+      "join": "Show the effect of one short, verified command in place.",
+      "idea": "Let a visitor try one useful action. Show the difference in the result as soon as the input changes.",
+      "test": "Test pointer and keyboard. Copy verified commands only. Never install or change a visitor’s device."
     },
     {
       "id": "search",
       "cues": ["search", "query", "lookup", "catalog", "knowledge", "archive", "suche", "durchsuchen", "filters", "searchable", "retrieval", "indexing"],
-      "join": "Keep one term visible from query to exact match. Let it become the next title.",
-      "idea": "Open in the middle of a good search. Keep a distinctive word visible from the query through the match into the original item. Give the relevant fragment room to breathe.",
-      "test": "Try a query the example cannot answer. Keep the question intact and show an honest way back."
+      "join": "Keep a search term visible from query to match to original.",
+      "idea": "Begin with a useful search. Follow one distinctive word into the matching passage. Show enough context to judge the result.",
+      "test": "Try a query with no results. Keep it editable and show a way back."
     },
     {
       "id": "canvas",
       "cues": ["canvas", "prototype", "draw", "editor", "storyboard", "video editing", "design tool", "diagram", "sketch", "schneiden", "zeichnen", "prototyping", "drawing", "editing"],
-      "join": "Let an edit to the underlying artifact move the boundary between the example and its explanation.",
-      "idea": "Compose on the work surface. Edit a real selection and carry the change into the output. Crop secondary chrome before shrinking the work.",
-      "test": "Do the selection, handle, cursor and result agree? Make the edit understandable without hover."
+      "join": "Let a change to the work shift the boundary of the explanation.",
+      "idea": "Let someone edit a real selection and see the change in the output. Crop secondary controls before shrinking the work.",
+      "test": "Do selection, handle and result agree? Make it clear without hover."
     },
     {
       "id": "trigger",
       "cues": ["workflow", "automation", "trigger", "schedule", "automates", "recurring", "webhook", "webhooks", "webhook inspector", "webhook delivery", "delivery history", "event delivery", "pipeline", "sync", "automatisierung", "zeitplan", "integrations", "automate", "connectors"],
-      "join": "Freeze just before the event. Give the visitor control of the instant that sets the next change in motion.",
-      "idea": "Follow one event. Show what triggers the action and what actually reaches the other end. Distinguish attempts from outcomes.",
-      "test": "Keep one input throughout. Can you tell what ran, what changed and what is pending?"
+      "join": "Pause before the event. Let the visitor set it off.",
+      "idea": "Follow one event from trigger to what arrives. Distinguish attempts from outcomes.",
+      "test": "Keep the input fixed. What ran, what changed and what is pending?"
     },
     {
       "id": "decision",
       "cues": ["analytics", "insights", "monitor", "metrics", "reporting", "forecasts", "anomaly", "usage", "trends", "observability", "reports", "statistik", "auswertung"],
-      "join": "Give one surprising value a path back to the precise evidence that would change someone's decision about it.",
-      "idea": "Begin with the decision the software changes. Move from one surprising value into the underlying records. Treat the graph as an entry to the product.",
-      "test": "Show time range and units. Do the detail rows explain the number the pitch depends on?"
+      "join": "Trace a surprising value to the evidence behind the decision.",
+      "idea": "Show a decision this software helps people make. Open one surprising value in a chart to reveal the records behind it.",
+      "test": "Check range and units. Do the detail rows explain the number?"
     },
     {
       "id": "history",
       "cues": ["history", "revisions", "undo", "diff", "snapshots", "versions", "versioning", "änderungen", "verlauf", "version control", "revision", "compare edits", "version history", "changelog", "rollback"],
-      "join": "Hold unchanged material in register. The smallest consequential difference gets the most room.",
-      "idea": "Locate the one change a reviewer could miss. Keep unchanged material registered while the relevant difference moves into focus. Preserve a clear route back to the full context.",
-      "test": "Make the difference legible in grayscale and understandable without watching an animation."
+      "join": "Align what stayed the same. Enlarge the smallest important change.",
+      "idea": "Focus on the change a reviewer could miss. Hold unchanged parts still. Give a direct way back to the full context.",
+      "test": "Can you see the difference in grayscale and in a still?"
     },
     {
       "id": "first-result",
       "cues": [],
-      "idea": "Find the smallest satisfying result a newcomer could get in a minute. Make that result the lead visual and put the step that led to it within easy reach.",
-      "test": "If the demonstration stopped on its last frame, would a visitor know what the product did and how to start?"
+      "idea": "Open on one useful result a beginner can produce quickly. Keep the step that led to it within easy reach.",
+      "test": "Pause on the last frame. Is it clear what the tool does and how to start?"
     },
     {
       "id": "alternative",
       "cues": [],
-      "idea": "Take one cumbersome step in today's routine and make its replacement visible in the product. Give the reclaimed space or removed decision a role in the composition.",
-      "test": "Do not invent a competitor, elapsed time or productivity number. Show the difference in actual work."
+      "idea": "Show how the product replaces a cumbersome step in a real task. Let a useful part of the work take the space that step used up.",
+      "test": "Show the work. Never invent competitors, time saved or productivity numbers."
     },
     {
       "id": "focus",
       "cues": [],
-      "idea": "Build one credible, populated work surface at reading size. Follow one named record from its wider context into the precise detail a specialist cares about. Let that detail set the scale of the next view.",
-      "test": "The content, selected state and focus must survive the change of scale. On narrow screens redraw the relevant part."
+      "idea": "Fill one working view at reading size. Follow a named record to the detail a specialist needs. Give that detail the space it takes to read.",
+      "test": "Keep content, selection and focus on phones. Recompose the relevant part."
     }
   ],
   "portfolio": [
@@ -316,98 +316,98 @@
     {
       "id": "triage",
       "cues": ["inbox", "tickets", "queue", "priority", "triage", "requests", "support", "resolve", "incoming", "complaints", "incidents", "posteingang", "warteschlange"],
-      "join": "Keep the reason for urgency next to the action it warrants. Decide where attention lands when the selected item leaves.",
-      "idea": "Put the unresolved item and the decision it needs in the same scan path. Let the queue make the cost of waiting visible. Resolve one item without resetting the operator's position.",
-      "test": "After acting, reconcile counts, move focus deliberately, and make the consequence reversible where safe. What happens to the last item in a filter?"
+      "join": "Pair urgency with the action it warrants. Choose the next focus when an item leaves.",
+      "idea": "Put the unresolved item beside the decision. Show the cost of waiting in the queue. Resolve an item without losing your place.",
+      "test": "Update counts and focus. Offer undo when safe. Resolve the last filtered item."
     },
     {
       "id": "investigate",
       "cues": ["analytics", "conversion", "retention", "engagement", "audience", "traffic", "usage", "anomalies", "anomaly", "metrics", "sources", "trend", "insights", "completion rate", "completion rates", "readership", "readers", "traffic sources", "audience growth", "funnel", "funnel analysis", "conversion rate", "conversion rates", "besucher", "analyse", "abschlussrate"],
-      "join": "Put the selected interval or outlier in register with its source records. Preserve the scope when going deeper.",
-      "idea": "Make the result and the evidence behind it visible together. Separate a change in volume or mix from a change in rate. Keep the same scope as the reader moves into a record and back.",
-      "test": "Check axes, denominators, prior period and empty results. Keep units and labels with values on a phone. Separate association from cause."
+      "join": "Keep the chosen interval or unusual value in view with its records.",
+      "idea": "Show the finding beside its evidence. Check volume or mix against rate. Keep the same filters when opening a record and coming back.",
+      "test": "Check axes, denominator, earlier period and empty results. Keep units on phones. Avoid claims about cause."
     },
     {
       "id": "resource",
       "cues": ["shifts", "timetable", "capacity", "availability", "scheduling", "schedule", "reservations", "bookings", "slots", "calendar", "assignments", "appointments", "planung", "buchungen", "kalender"],
-      "join": "Show the next available space in relation to a real conflict. Preserve a clear reading edge for times and names.",
-      "idea": "Use time and the scarce resource as shared coordinates. Make the actual gap a way to act. Show the consequence of a proposed change on neighboring commitments before accepting it.",
-      "test": "Try a collision and a date boundary. Preserve the active day and resource on narrow screens, with an alternative to dragging."
+      "join": "Show the next opening next to the conflict. Align times and names.",
+      "idea": "Line up resources by time. Let users choose the actual gap. Preview what a change does to nearby bookings before they commit.",
+      "test": "Try a clash and a date boundary. Keep day and resource on phones. Offer an alternative to dragging."
     },
     {
       "id": "allocation",
       "cues": ["stock", "inventory", "supplies", "paper supply", "shared supply", "shared capacity", "limited seats", "shared equipment", "limited resources", "bestand", "vorrat", "kontingent", "materialbestand"],
       "actions": ["allocate", "allocating", "allocation", "reserve", "waitlist", "waiting list", "queue", "queued", "priority", "priorities", "prioritize", "prioritise", "job order", "reorder jobs", "zuteilen", "verteilen", "reservieren", "warteliste", "warteschlange", "reihenfolge", "priorität"],
-      "join": "Keep each claim beside its share of the common supply.",
+      "join": "Place each claim beside its share of the supply.",
       "idea": "Show who gets what and what is left. Keep approval and fit separate from a shortage. Show who would lose their share before a change.",
-      "test": "Try an exact fit and one unit short. Change the order. Recalculate affected items from the original supply. Undo and check totals and focus."
+      "test": "Try an exact fit and one unit short. Change the order. Recalculate from the original supply. Undo and check totals and focus."
     },
     {
       "id": "reconcile",
       "cues": ["invoice", "invoices", "transactions", "ledger", "expenses", "balance", "statements", "billing", "payouts", "orders", "stock", "inventory", "fulfillment", "rechnungen", "bestand"],
-      "join": "Keep the mismatch and the entry that explains it aligned through correction. Quantities must still balance when filtered.",
-      "idea": "Organize the screen around what fails to balance. Keep identifiers and units aligned, let an exception disclose its source, and connect corrections back to the affected total.",
-      "test": "Trace a figure to the visible records. Distinguish zero, missing and pending. Never add amounts in different units."
+      "join": "Keep the discrepancy aligned with its source. Balance filtered totals too.",
+      "idea": "Lead with the mismatch. Align identifiers and units. Let the user open the source record and see which totals a correction affects.",
+      "test": "Trace the total to visible rows. Separate zero, missing and pending. Never add unlike units."
     },
     {
       "id": "map",
       "cues": ["map", "routes", "locations", "dispatch", "delivery", "fleet", "karte", "standorte", "routen", "geographic", "maps", "route", "geography", "regional map"],
-      "join": "Honor the location of the selected record across the map and its details. Make the same operation possible from text.",
-      "idea": "Keep a selected location in register with the item it explains. Give the local decision priority over ornamental geography. A position needs a time and a source.",
-      "test": "Can you reach every plotted item through a list or search? When locations are unavailable use the named route or an ordered list instead of invented coordinates."
+      "join": "Keep the selected place in view. Offer the same actions from a list.",
+      "idea": "Link each selected place to the record and decision it explains. Show when and where the location came from.",
+      "test": "Reach every point by list or search. Without coordinates use a named route or an ordered list."
     },
     {
       "id": "live",
       "cues": ["monitoring", "uptime", "telemetry", "latency", "alerts", "sensor", "incident", "logs", "observability", "ausfälle", "überwachung", "realtime", "real time", "sensors", "outages", "alert", "system status", "service health"],
-      "join": "Keep the last known state in view when something changes. New data should never move an action from under the pointer.",
-      "idea": "Separate what is happening now from what changed since a known point. Let an incident establish a shared time cursor across signals. Keep old evidence visible during refresh.",
-      "test": "Show freshness, units and a stale state. Freeze a selected interval while investigating and distinguish an absent sample from a healthy one."
+      "join": "Keep the last known state in view. Hold actions still as new data arrives.",
+      "idea": "Show what changed since a point in time. Align every signal at that instant. Keep the old reading visible during refresh.",
+      "test": "Show age, units and stale data. Hold the selected interval still. Distinguish missing from healthy."
     },
     {
       "id": "board",
       "cues": ["tasks", "sprint", "backlog", "kanban", "project", "projects", "kanban board", "dependencies", "milestone", "roadmap", "issues", "projekte", "aufgaben"],
-      "join": "Preserve the context of the item that blocks progress while a person opens or resolves its dependency.",
-      "idea": "Expose the dependency or commitment that makes a piece of work hard to move. Keep its owner and next step in line with the work. Choose a grouping that changes an actual decision.",
-      "test": "Reassign or move an item without a pointer. Check counts and filters on both sides and keep the active item in view."
+      "join": "Keep the blocked item in view while someone resolves its dependency.",
+      "idea": "Group work by a difference that changes a decision. Show what blocks each item, who owns it and who acts next.",
+      "test": "Move or reassign by keyboard. Check counts and filters on both sides. Keep the active item in view."
     },
     {
       "id": "review",
       "cues": ["review", "approve", "proof", "audit", "approval", "feedback", "moderation", "revision", "freigabe", "prüfung", "approvals", "reviewing", "proofs", "moderate", "versions", "revisions", "versionen", "korrektur", "überarbeitung"],
-      "join": "Let a reviewer return from a consequential difference to the whole item without losing selection or feedback.",
-      "idea": "Place the decisive difference exactly where the reviewer is looking. Give the artifact more room than its metadata. Keep version, author, pending decision and recovery within reach.",
-      "test": "Select a second item. Can an action meant for the previous one be submitted by mistake? Do comments remain attached to the right version?"
+      "join": "Keep selection and comments on return from a detail.",
+      "idea": "Put the difference that matters on the work itself. Give it room. Keep version, author, pending decision and recovery close.",
+      "test": "Switch items. Could the previous action apply to the new item? Are comments on the right version?"
     },
     {
       "id": "relationships",
       "cues": ["contacts", "leads", "crm", "pipeline", "deals", "kontakte", "kunden", "contact list", "customer profiles", "customers list", "account history", "customer relationships", "sales", "lead management"],
-      "join": "Keep the right contact and the last meaningful exchange in view while choosing what happens next.",
-      "idea": "Use the last interaction to explain what to do next. Make the relationship between organization, person and activity readable without repeating the profile on every surface.",
-      "test": "Switch records while filtered. Check the timeline, action target, notes and return path still agree."
+      "join": "Keep the right contact and last exchange in sight during the next action.",
+      "idea": "Use the last exchange to explain what comes next. Connect organization, person and activity without repeating the profile.",
+      "test": "Switch records while filtered. Check the timeline, action target, notes and return path."
     },
     {
       "id": "preferences",
       "cues": ["settings", "settings page", "settings panel", "settings screen", "settings for", "account settings", "project settings", "alert settings", "notification settings", "notification preferences", "account preferences", "email preferences", "workspace preferences", "user preferences", "personal preferences", "notification rules", "alert preferences", "notification defaults", "alert rules", "alert overrides", "einstellungen", "einstellungen für", "benachrichtigungseinstellungen"],
-      "join": "Show which setting governs the outcome and whose preference it is.",
-      "idea": "Put the scope beside the control. Show the effective value and where it came from. If a local rule can replace a default, let the user follow that default again.",
-      "test": "Are saved and unavailable choices clear on return? If defaults apply, change one twice. Check every exception, including one that matched it."
+      "join": "Show which setting governs the result and whose it is.",
+      "idea": "Show who the setting affects, the effective value and where it came from. Let users return from an override to the default.",
+      "test": "Revisit saved and unavailable choices. For defaults, change one twice. Check every exception, even a matching one."
     },
     {
       "id": "scope",
       "cues": [],
-      "idea": "Give the most consequential control a clear territory. Align everything it changes and keep unrelated controls local to their own work. Make the active scope visible even after scrolling.",
-      "test": "Change scope twice. Keep unrelated choices intact, remove stale selections and provide a clear reset from zero results."
+      "idea": "Put the main control beside everything it changes. Keep local actions with their items. Show what the current filter covers after scrolling.",
+      "test": "Change scope twice. Keep unrelated choices. Clear stale selections. Allow reset from zero results."
     },
     {
       "id": "repeat",
       "cues": [],
-      "idea": "Start at the second minute of a normal workday. Let repeated actions set density, alignment and keyboard order. Reserve visual weight for the one thing that interrupts that rhythm.",
-      "test": "Perform the frequent task three times. Eliminate a repeated detour and make the next target predictable after each update."
+      "idea": "Start in the middle of a normal workday. Let repeated actions set density, alignment and keyboard order. Draw attention to the exception.",
+      "test": "Do the job three times. Remove repeated detours. Keep the next target predictable."
     },
     {
       "id": "detail",
       "cues": [],
-      "idea": "Let the user move between the whole set and one record without losing their bearings. Keep the chosen record identifiable in both views. The detail should explain a decision, not duplicate its row.",
-      "test": "Open an item by keyboard, make or cancel a change and return. Restore focus, sort, filter and scroll. Repeat on the phone as a single task."
+      "idea": "Keep the selected item recognizable in the list and the detail. Use the extra room for what someone needs to decide.",
+      "test": "Open by keyboard. Edit or cancel. Restore focus, sort, filter and scroll. Repeat on the phone."
     }
   ],
   "place": [
@@ -490,90 +490,90 @@
     {
       "id": "service",
       "cues": ["firm", "agency", "service", "consultant", "consultancy", "services", "practice", "agency site", "hired", "studio", "design partner", "beratung", "agentur", "consulting", "services firm", "agencies", "studio services"],
-      "join": "Let a tangible result of the work carry the eye to the moment someone would want to ask for it.",
-      "idea": "Start at the point where a prospective client would call for help. Put a concrete deliverable at the center, then expose the decision your team takes off their hands.",
-      "test": "A visitor should be able to describe the engagement and decide whether to enquire. Cut any capability claim that cannot be tied to work."
+      "join": "Connect a detail of the finished work to a choice a new client faces.",
+      "idea": "Name the job clients bring you. Show what they take home at a scale where they can judge one difficult decision you make for them.",
+      "test": "Can they see what is included and what to bring to the first conversation?"
     },
     {
       "id": "learning",
       "cues": ["school", "classes", "course", "education", "teaching", "learn", "lesson", "tutorial", "workshop", "students", "training", "lernen", "schule", "kurs"],
-      "join": "Let a visitor try one small part of what they will learn. Use what they produce to open up the explanation.",
-      "idea": "Let someone accomplish the smallest meaningful part of the subject. Make that result a bridge to what they could learn next. Give a learner room to think before revealing an answer.",
-      "test": "Can the person try again, understand an error and find the next step? Keep prerequisites and cost visible before commitment."
+      "join": "Let visitors try one part. Use their result to explain the next step.",
+      "idea": "Give learners a real task small enough to finish here. Let them think before showing the answer. Put their work beside the explanation.",
+      "test": "Test a mistake and a retry. Show prerequisites and fees before signup."
     },
     {
       "id": "reading",
       "cues": ["editorial", "articles", "journal", "magazine", "newspaper", "essays", "reports", "publication", "publishing", "blog", "stories", "magazin", "zeitschrift"],
-      "join": "Find the change of pace in the text itself. Preserve that beat as the line length changes.",
-      "idea": "Find the editorial judgment in what gets the most room today. Make the distance between headline, excerpt and long read intentional. Let a surprising second story change the rhythm.",
-      "test": "Can a returning reader distinguish what's new from what's important? Test a very long real title and an article with no image."
+      "join": "Keep the pause in the text when the line length changes.",
+      "idea": "Give the editor’s lead story room. Change pace for the next story. Show enough of the writing to tell readers whose voice they will hear.",
+      "test": "Can readers tell new from important? Try a long title and a story without an image."
     },
     {
       "id": "cause",
       "cues": ["foundation", "nonprofit", "non profit", "community", "volunteer", "membership", "initiative", "donations", "charity", "association", "stiftung", "verein", "nonprofits", "fundraising", "member organization"],
-      "join": "Keep the local consequence of a contribution visible as the visitor considers the action. Respect the evidence provided.",
-      "idea": "Ground the appeal in one verifiable local consequence. Let the people, activity or material involved determine the visual scale. Put a specific way to help at the point where it makes sense.",
-      "test": "Remove all unsupported statistics. Does the page still make a credible case for participating?"
+      "join": "Keep one verified local result close to the request for help.",
+      "idea": "Let people see who does the work, where and what changes. Show a part they can take on while the need is in view.",
+      "test": "Would the appeal still stand without unverified numbers? Remove those numbers."
     },
     {
       "id": "live-date",
       "cues": ["event", "conference", "festival", "speakers", "talks", "summit", "schedule", "programme", "programm", "konferenz", "veranstaltung", "calendar", "concert", "ticket", "tickets", "timetable"],
-      "join": "Project one actual programme choice forward into the visitor's day. Carry the time and place into the next action.",
-      "idea": "Turn a specific part of the programme into the invitation. Let that event's actual subject inform the visual identity, and make its place in the running order visible from the start.",
-      "test": "Can you choose a time and see what you would miss? Date, timezone, venue and access should survive the narrowest composition."
+      "join": "Keep time and place with the chosen event through the next action.",
+      "idea": "Open on a specific performance or talk. Use the subject to set the scale. Show where that moment falls in the day.",
+      "test": "What else runs at that time? Check date, time zone, venue and access on a phone."
     },
     {
       "id": "research",
       "cues": ["data", "research", "report", "results", "findings", "study", "archive", "climate", "evidence", "statistics", "survey", "daten", "forschung"],
-      "join": "Let one finding lead to the exact observation or source that supports it. Keep scale and uncertainty intact.",
-      "idea": "Start with the finding that changes the reader's mind. Let the unit or scale organize the evidence, then bring the reader close enough to inspect one observation and its source.",
-      "test": "Read the graphic without color. Verify baseline, unit, interval, denominator and uncertainty. Never fill gaps with invented observations."
+      "join": "Trace one finding to its source. Preserve uncertainty and scale.",
+      "idea": "Lead with the finding that changes the reader’s view. Let its unit set the scale. Move close enough to inspect one observation and its source.",
+      "test": "Read it without color. Check baseline, units, interval and denominator. Mark gaps and uncertainty."
     },
     {
       "id": "collection-index",
       "cues": ["search", "directory", "listings", "jobs", "marketplace", "catalog", "browse", "library", "resources", "index", "verzeichnis", "stellen"],
-      "join": "Keep the facet that changes the choice legible at both overview and detail scale. Preserve the way back.",
-      "idea": "Build the identity out of differences in the actual collection. Let one unusually useful entry teach the reader how to interpret the rest, then give returning visitors a direct route in.",
-      "test": "Find a specific item from memory. Test a partial query, an empty result and returning from a detail."
+      "join": "Keep the deciding difference visible in the list and the detail.",
+      "idea": "Build the page around what makes entries different. Use one entry to show how to read the collection. Keep search within reach.",
+      "test": "Test partial matches, no results and a return to the same spot."
     },
     {
       "id": "process-led",
       "cues": ["process", "craft", "restoration", "handmade", "construction", "makers", "manufacturing", "repair", "handwerk", "herstellung", "making", "craftsmanship", "hand made", "workmanship"],
-      "join": "Trace a visible mark on the finished work to the specific step that put it there. Use that detail as the transition.",
-      "idea": "Show a decision that leaves a visible trace in the result. Move between that trace and its making. Keep the outcome large enough for a stranger to judge workmanship.",
-      "test": "If the process could describe any competitor, find the actual constraint or leave it out."
+      "join": "Follow a mark on the work back to the step that made it.",
+      "idea": "Pick a detail that shows the quality of the work. Move from that detail to the choice that produced it. Let visitors see it at working size.",
+      "test": "Which constraint made the choice necessary? Remove generic process copy."
     },
     {
       "id": "audio",
       "cues": ["music", "album", "podcast", "episode", "recording", "broadcast", "audio", "sound", "release", "musik", "hörbuch"],
-      "join": "Compose for the instant before and after the visitor starts listening. Keep their place as the reading surface changes.",
-      "idea": "Use the structure of the release itself. Make access to one representative piece immediate and let the next selection reveal how the work is organized.",
-      "test": "No track in hand means no pretend player or fake waveform. With media, test pause, position, titles, transcripts and the next selection."
+      "join": "Keep the listener’s place as they start, pause or browse.",
+      "idea": "Let a listener start a representative piece immediately. Use its place in the release to show what to play next.",
+      "test": "Show a player only with real audio. Test pause, position, titles, transcript and next track."
     },
     {
       "id": "choice",
       "cues": ["plans", "options", "tiers", "comparison", "compare", "pricing", "packages", "tarife", "preise"],
-      "join": "Show where two choices first lead to different outcomes. Give that distinction more room than the shared features.",
-      "idea": "Find the single difference that changes a real decision. Give it the strongest visual contrast. Keep shared conditions readable once rather than repeating them for each option.",
-      "test": "Try making the choice for two different needs. If the same option is visually pushed regardless of fit, rebalance it."
+      "join": "Put the first difference in outcomes ahead of shared features.",
+      "idea": "Give the deciding difference the most room. Show what each choice means for the same person. State common terms once.",
+      "test": "Try two different needs. Can a visitor tell which option fits each?"
     },
     {
       "id": "friction",
       "cues": [],
-      "idea": "Take the visitor's hardest question seriously enough to lead with the answer. Let the best evidence occupy the most memorable part of the page, then provide the shortest useful next step.",
-      "test": "Would someone have to read generic introductory copy to find the point? Start closer to the decision."
+      "idea": "Answer the hardest question first. Give the strongest evidence the most room. Put the next action where that evidence settles the decision.",
+      "test": "Can you delete the introduction? Start where the answer starts."
     },
     {
       "id": "point-of-view",
       "cues": [],
-      "idea": "Pick the most specific fact in the brief and find a physical or spatial implication. Use it to change how the visitor encounters the subject. Let a later view resolve what the opener deliberately left out.",
-      "test": "Replace the business with a neighbor in the same field. What part of this design would have to be rebuilt?"
+      "idea": "Take the most specific fact in the brief literally. Let its size, shape or position determine what fits in view and what the next view reveals.",
+      "test": "Change the client to a close rival. What would you have to rebuild?"
     },
     {
       "id": "scale",
       "cues": [],
-      "idea": "Find two very different scales in this subject. Compose the main experience around the jump between them and let the smaller scale reveal something that the overview genuinely could not.",
-      "test": "Shrink the page to a thumbnail, then enlarge its decisive detail. Both distances should tell you something useful about this client."
+      "idea": "Show the subject at two very different scales. Move between them so a detail invisible in the overview explains the whole.",
+      "test": "Check a thumbnail and a close crop. What does each show about this client?"
     }
   ]
 }
