@@ -28,7 +28,7 @@ For new layouts use Node 22+ once for a direction. Give facts in English, includ
 node "<skill>/scripts/direct.mjs" <kind> "<subject, distinctive facts, desired action>"
 ```
 
-Use `dashboard` for tools, `software` for their marketing, `portfolio` for work, `product` for goods, `place` for visits, `site` otherwise. Add `--media photo|film|work|model|ui|data|type` for supplied material. With no assets add `--invent` for an open product shape or a software demo that could serve different industries. Add `--type` for an open Latin font. Equally good subjects? Add `--pool N` with their count (2–100, brief or contact sheet order from 1, skip dashboards).
+Use `dashboard` for tools, `software` for their marketing, `portfolio` for work, `product` for goods, `place` for visits, `site` otherwise. Add `--media photo|film|work|model|ui|data|type` for supplied material. With no assets add `--invent` for an open product shape, an industry-neutral software demo or an explicitly requested portfolio graphic study. Add `--type` for an open Latin font. Equally good subjects? Add `--pool N` with their count (2–100, brief or contact sheet order from 1, skip dashboards).
 
 **Build the first relationship the tool describes.** If the material contradicts it, try `--variant 1`. Without Node derive it from two facts. Keep design notes off the page.
 
@@ -40,7 +40,7 @@ Use `dashboard` for tools, `software` for their marketing, `portfolio` for work,
 
 **Full websites, landing pages and portfolios.** Build at least **eight distinct sections** unless asked for less. Include the opening. Count a gallery, comparison or form once. Exclude navigation, footer, image credits, dialogs and decorative breaks. Answer a new visitor question in each section. Change the scale and placement of the answer. Turn the most memorable detail in the opening into something the visitor can use halfway down. Carry their choice through to the last available action.
 
-**Portfolio.** Show the work as its audience sees it. Keep proportions, credits and contact. Reach projects by sight or name. Skip caption and arrow bars. Preserve browsing position. Keep enquiry choices separate. Browse another item and recheck the draft.
+**Portfolio.** Show the work as its audience sees it. Fit the studio name to a line in the work. Label proposals. Keep proportions, credits and contact. Reach projects by sight or name. Skip caption and arrow bars. Preserve browsing position. Keep enquiry choices separate. Browse another item and recheck the draft.
 
 **Dashboard.** Start inside the task. Give the hardest comparison room. Keep labels, values, units and consequences together at reading size. Explain blocked actions. Show what changed. Reconcile filters, counts and details. Restore focus and position on return. No section quota or decorative scenes.
 

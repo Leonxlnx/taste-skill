@@ -189,7 +189,7 @@ For photographs, try `node "<skill>/scripts/direct.mjs" portfolio "Still life ph
 
 The optional faces are [Figtree](https://fontsource.org/fonts/figtree), [Instrument Sans](https://fontsource.org/fonts/instrument-sans), [Public Sans](https://fontsource.org/fonts/public-sans) and [Familjen Grotesk](https://fontsource.org/fonts/familjen-grotesk). Each folder contains the unmodified normal Latin weight file from its `@fontsource-variable` package at 5.3.1 plus its copyright and [SIL Open Font License](https://openfontlicense.org/open-font-license-official-text/). A project using one file adds 19–31 kB of font data. There is no font service request.
 
-Add `--media` for material you have. If a fictional product’s shape is entirely up to you, or a software demo could follow a customer in any field, `--invent` gives one concrete starting point. These options are mutually exclusive. Leave both out when the subject is set but no asset is available. A folding bicycle still needs to fold.
+Use `--media` for supplied material. With no assets, `--invent` gives a starting point for an open product shape, an industry-neutral software example or a portfolio graphic study the client explicitly requested. Label proposals as proposals. The options are mutually exclusive. Leave both out when the subject is set but the source material is missing. A folding bicycle still needs to fold.
 
 The working directory varies the framing. No history is stored. Repeat from the same directory to reproduce the suggestion, use the same `--seed 17` in different folders to compare, or add `--variant 1` for an alternative. The builder can discard an idea that misses the point. New builds use the project’s own markup, assets and styling.
 

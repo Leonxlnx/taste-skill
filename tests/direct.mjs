@@ -84,7 +84,11 @@ assert.equal(feld.id, 'built');
 assert.equal(feld.link.id, 'process');
 assert.match(feld.test, /Label it a study/);
 assert.match(feld.study, /fill a screen/);
-const model = direct('portfolio', studio, { seed: 36 });
+const model = direct('portfolio', studio, { seed: 71 });
+const centered = direct('portfolio', studio, { seed: 36 });
+assert.match(centered.test, /open-top scale model/);
+assert.match(centered.study, /center/);
+assert.notEqual(centered.study, feld.study);
 assert.equal(model.study, feld.study);
 assert.equal(model.idea, feld.idea);
 assert.match(model.test, /open-top scale model/);
@@ -507,6 +511,35 @@ for (const kind of ['software', 'dashboard'])
   for (let variant = 0; variant < 10; variant++)
     assert(!photos.has(direct(kind, 'photo review', { media: 'photo', variant }).study));
 
+// A graphic study is an explicit request. Preserve the brief and the
+// existing architecture studies. Never suggest new work alongside assets.
+const studiesOnly = 'Print studio proposing books for a museum and signs for a ferry pier';
+const experiments = new Map();
+for (let seed = 0; seed < 360; seed++) {
+  const ordinary = direct('portfolio', studiesOnly, { type: true, seed, pool: 3 });
+  const { prompt, ...same } = direct('portfolio', studiesOnly, { type: true, seed, pool: 3, invent: true });
+  assert.deepEqual(same, ordinary);
+  assert(!ordinary.prompt);
+  assert.match(prompt, /requested graphic study.*proposal/i);
+  assert.equal(printDirection({ ...same, prompt }).split('\n').filter(line => line === prompt).length, 1);
+  experiments.set(prompt, (experiments.get(prompt) || 0) + 1);
+}
+assert.equal(experiments.size, 12);
+assert(Math.max(...experiments.values()) < 50);
+const variations = Array.from({ length: 12 }, (_, variant) =>
+  direct('portfolio', 'a graphic poster', { invent: true, seed: 11, variant }).prompt);
+assert.deepEqual(new Set(variations), new Set(experiments.keys()));
+for (const media of ['work', 'photo', 'model', 'film', 'type', 'ui', 'data']) {
+  assert.throws(() => direct('portfolio', studiesOnly, { media, invent: true }), /--media/);
+  const original = printDirection(direct('portfolio', studiesOnly, { media }));
+  assert(!original.includes('graphic study'));
+}
+assert.deepEqual(direct('portfolio', studio, { seed: 13, invent: true }), feld);
+const graphics = run('portfolio', studiesOnly, '--invent', '--json', '--seed', '18');
+assert.equal(graphics.status, 0, graphics.stderr);
+assert(experiments.has(JSON.parse(graphics.stdout).prompt));
+assert.equal(run('portfolio', studiesOnly, '--invent', '--media', 'work').status, 2);
+
 // A still tied to the visitor’s action is more useful than generic playback
 // advice. A different medium keeps the composition and loses this treatment.
 const evening = 'Planetarium night';
@@ -577,7 +610,7 @@ for (const [kind, rows] of Object.entries(directions)) {
   const details = [];
   for (const media of [undefined, 'photo', 'film', 'work', 'model', 'ui', 'data', 'type']) {
     for (let variant = 0; variant < 18; variant++) {
-      const invent = !media && (kind === 'product' || kind === 'software');
+      const invent = !media && ['product', 'software', 'portfolio'].includes(kind);
       const d = direct(kind, 'Untitled', { media, variant, invent });
       studies.push(d.study);
       details.push(d.prompt || d.material || '');
@@ -648,4 +681,4 @@ assert.throws(() => direct('site', 'a venue', { type: 'unknown' }));
 const face = JSON.parse(run('product', 'a bowl', '--type', '--seed', '18', '--json').stdout);
 assert.deepEqual(face, direct('product', 'a bowl', { seed: 18, type: true }));
 assert.equal(run('--help').status, 0);
-console.log('ok - ' + (briefs.length + portfolios.length) + ' jobs, ' + ids.size + ' reachable experiments, ten distributions, 36 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');
+console.log('ok - ' + (briefs.length + portfolios.length) + ' jobs, ' + ids.size + ' reachable experiments, eleven distributions, 48 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');

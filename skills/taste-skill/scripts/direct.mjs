@@ -5,7 +5,8 @@
   Summarize in English or German. Omit names, private text and shell syntax.
   kind: product, software (marketing), portfolio, place, site, dashboard (the tool).
   --media for supplied photo, film, work, model, ui, data or type.
-  --invent only for an open product shape or industry-neutral software demo without assets.
+  --invent only without assets for an open product shape, industry-neutral software demo
+    or explicitly requested portfolio graphic study.
   --pool 2–100 equally strong subjects, in brief or contact sheet order from 1. Skip dashboards.
   --type suggests a Latin font unless media is type. Copy its folder with OFL.txt, link
     font.css and set font-family with fallbacks for your language.
@@ -82,26 +83,26 @@ const studies = {
       'Continue one color into the margin.')
   ],
   portfolio: [
-    framing('Build the transition around a shared shape in two actual works. Give each piece its own resting composition.',
-      'Carry a hue from inside the first work through the top edge, then into its neighbor.'),
-    framing('Let the tallest, widest and quietest pieces each set a different viewing distance. Do not normalize the work into tiles.',
-      'Use the deepest tone in the work as a common ground, right out to the corners.'),
-    framing('Use the sequence of credits as a second way to navigate the work. Keep both readings on the same selection.',
-      'Set the credits in a bold color that also occupies one large area at the top.'),
-    framing('Design the pause between two projects as carefully as the opening. Let scale, color or silence signal the change of authorial intent.',
-      'Start with the cool darkness of a theater. Let the work supply the light.'),
-    framing('Break a tight field of information with one generous view. Return to the exact place you left in the field.',
-      'Use clean white space like an unprinted margin. Give the work room to interrupt it.'),
-    framing('Find one alignment in a finished work that can extend outside its frame. Release that alignment for the next project.',
-      'Take one area of color in the work all the way through the top edge of the page.'),
-    framing('Use one conspicuous alignment to link two unlike views. Let that comparison explain the range.',
-      'Keep the first two grounds the same lightness. Change their temperature with the work.'),
-    framing('Allow one work to fill a screen before the maker speaks. Keep identification and contact easy to find.',
-      'Let the first piece set all four edges. Fit the navigation into that view.'),
-    framing('Design the cut from the final detail of one work into the first encounter with its neighbor. Remove redundant intertitles.',
-      'Use the color of the final detail across the opening to complete the circuit.'),
-    framing('Make the native proportions of the medium govern the reading direction. On a phone preserve the work before the gesture.',
-      'Use the actual viewing conditions of this work to set the light across the whole screen.')
+    framing("Open on two works joined by the same shape. Align the name with that joint.",
+      "Let one color cross it."),
+    framing("Take a detail the full height of the screen. Pull back to show where it fits. Keep the name in view.",
+      "Use the material's own color around it."),
+    framing("Give project names a full reading line. Let opening one move its neighbors apart in place.",
+      "Take the link color from the work."),
+    framing("Let a wide piece reach the top edge. Fit studio name and contact into the margin below.",
+      "Keep the light it was made for."),
+    framing("Hold a single piece in the center. Set the name and a short project index on opposite sides.",
+      "Keep a broad margin of plain paper."),
+    framing("Start inside the work. Place the maker's name at the end of one strong line in it.",
+      "Let the rest of that color reach the edge."),
+    framing("Line up two unlike pieces at the height where someone uses them. Put the words well above.",
+      "Match light across the pair."),
+    framing("Allow one work to fill a screen before the maker speaks. Keep identification and contact easy to find.",
+      "Let the work set all four edges."),
+    framing("Stack project titles along the bottom. Let the active work reach past the top of the list.",
+      "Draw one accent from the active piece."),
+    framing("Start on the left with the work at its own proportions. Set the maker's details in a narrow right margin.",
+      "Match the background to the edge of the piece.")
   ],
   place: [
     framing('Give the visitor a fixed point of view. Let a shift in the scene reveal a practical choice.',
@@ -220,6 +221,20 @@ const revisions = [
 // A missing file doesn't make the subject negotiable. Borrow an unfamiliar
 // physical premise or example workload only if the brief leaves it open.
 const sources = {
+  portfolio: [
+    "Overprint two light inks. Only the overlap reveals the important detail. Separate the inks on the next sheet.",
+    "Plot the path of a tool used on this job. Make the actual trace the only graphic. Sample the tool's color.",
+    "Start with a patch of worn material at arm's length. Enlarge one nick into the edge that gives the letters room.",
+    "Cut one familiar silhouette out of the sheet. Use the color showing through from behind to point to a second reading.",
+    "Use the inside of a familiar object. Unroll the parts in the order someone uses them. Give one piece a warm shadow.",
+    "Draw the effect of this subject on its surroundings. Leave the cause outside the frame until the next view.",
+    "Let the length of a real action set the width of each field of color. Interrupt it at the moment of change.",
+    "Imagine one pigment soaking through paper. A shape on the front becomes an unexpected second image on the back.",
+    "Use only type and a pale ground. Make the spacing of one short phrase follow the action. Keep the rest still.",
+    "Light one small, specific object from the side. Give the shadow most of the sheet. Aim it at a useful word.",
+    "Make the gaps between close details form a second subject from across the room. Keep one clean edge at both scales.",
+    "Use a printer's single block in one ink. Rotate it between impressions so the sequence visibly changes direction."
+  ],
   product: [
     'Two unequal masses balanced on a narrow waist. Trace the outline against a chalk wall at noon.',
     'A single thick ring with a generous opening. Frame a close texture through the hole.',
@@ -266,6 +281,7 @@ function invention(kind, seed, variant) {
   const choices = sources[kind];
   if (!choices) return;
   const source = ranked(choices, 'source\n' + seed, s => s)[variant % choices.length];
+  if (kind === 'portfolio') return 'Only for a requested graphic study. Label the proposal. Keep it legible in use. ' + source;
   return kind === 'product'
     ? 'For a fictional design only, commit to this silhouette and setting. Show use without the obvious prop. ' + source
     : 'If free to invent a demo, show this at cover size. Label the example. Explain it below. ' + source;
@@ -346,7 +362,7 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
   if (media !== undefined && !Object.hasOwn(material, media)) throw new Error('Use photo, film, work, model, ui, data or type for --media.');
   if (typeof type !== 'boolean') throw new Error('Use --type only for an open type choice.');
   if (typeof invent !== 'boolean' || (invent && (media || !Object.hasOwn(sources, kind))))
-    throw new Error('Use --invent only with product or software and without --media.');
+    throw new Error('Use --invent with product, software or portfolio without --media.');
   if (pool !== undefined && (!Number.isInteger(pool) || pool < 2 || pool > 100 || kind === 'dashboard'))
     throw Error('Use --pool for 2–100 equally suitable leads outside dashboards.');
   if (!Number.isSafeInteger(variant) || variant < 0) throw new Error('--variant takes a non-negative integer.');
@@ -400,8 +416,10 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
   const modes = choice.id === 'allocation' ? allocations : scopedRules ? rules : visualRevision ? revisions :
     choice.id === 'investigate' && media === 'data' ? readings :
     media === 'photo' && !['dashboard', 'software'].includes(kind) ? photos : studies[kind];
-  const frames = ranked(modes, 'view\n' + project, (s) => s.scene || s);
-  const prompt = invent && invention(kind, project, variant);
+  // Keep the portfolio slots stable when their instructions change.
+  const slots = modes === studies.portfolio;
+  const frames = ranked(modes, 'view\n' + project, s => slots ? modes.indexOf(s) : s.scene || s);
+  const prompt = invent && !choice.studies && invention(kind, project, variant);
   const frame = frames[variant % frames.length];
   // Alternate illustrative studies are for missing source material only.
   const examples = !media && choice.studies;
