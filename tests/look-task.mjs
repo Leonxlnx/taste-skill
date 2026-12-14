@@ -297,6 +297,29 @@ b.ontouchmove=()=>b.textContent='Moved'</script>`;
     assert(proof.views.every(v => !v.findings.some(f => f.level === 'fix')));
     console.log('ok - fresh state per workflow, numbered sheets, failure isolation and preserved scroll views');
 
+    // Each run uses keyboard input and comes back to the same origin. Losing
+    // foreground focus or sharing a storage area would change the result.
+    fs.writeFileSync(path.join(root, 'shortlist.html'), '<!doctype html><html lang="en">' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1"><title>Shortlist</title>' +
+      '<label>Item <input id="item"></label><button id="keep">Keep</button><p id="saved"></p>' +
+      '<script>const item=document.getElementById("item"), saved=document.getElementById("saved");' +
+      'saved.textContent=localStorage.getItem("value") || "Empty";' +
+      'document.getElementById("keep").onclick=()=>{' +
+      'if(!document.hasFocus()||document.hidden)return;' +
+      'localStorage.setItem("value",item.value);saved.textContent=item.value}</script></html>');
+    const separate = ['Pine','Silk','Blue'].flatMap((value, i) => another('keep-' + i, [
+      ['see','#saved','Empty'], ['tap','#item'], ['type', value], ['key','Tab'],
+      ['see','#keep:focus'], ['key','Space'], ['see','#saved',value], ['reopen'], ['see','#saved',value]
+    ]));
+    const items = await test(['shortlist.html','--quick', ...separate,'--json'], 0);
+    const saved = JSON.parse(items.stdout);
+    for (const v of saved.views) {
+      assert.deepEqual(v.tasks.map(t => t.completed), [9,9,9]);
+      assert(v.elapsedMs >= v.inspectMs);
+    }
+    assert(saved.views.reduce((n, v) => n + v.elapsedMs, 0) <= saved.sampledMs);
+    console.log('ok - independent input, keyboard focus and persisted choice per workflow and width');
+
     // Sentinel receiving zero requests matters as much as the client's blocked-request notice.
     let hits = 0;
     const other = createStaticServer(root);

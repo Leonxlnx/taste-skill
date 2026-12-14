@@ -29,6 +29,7 @@
 import './lib/help.mjs';
 import { existsSync, readFileSync, statSync, realpathSync } from 'node:fs';
 import path from 'node:path';
+import { availableParallelism } from 'node:os';
 import { parseArgs } from 'node:util';
 import { setTimeout as pause } from 'node:timers/promises';
 import { startChrome, CPU_GL } from './lib/browser.mjs';
@@ -434,12 +435,13 @@ async function run(options) {
     };
     // A repeat fragment navigation can keep the previous document.
     const shared = options.task || options.motion || service.url.includes('#') ? null : await tabFor();
+    const batch = options.task && !options.motion && availableParallelism() >= 4 ? 2 : 1;
     readyMs = Date.now() - start;
     for (const size of options.at ? [options.at] : options.quick ? sizes.slice(0, 2) : sizes) {
       const workflows = [];
       let view;
       // Isolate storage for each task, viewport and scroll sample pass.
-      for (const pass of sequence(options, size[0]) ? passes : [passes[0]]) {
+      const visit = async pass => {
         let context;
         try {
           if (!shared) {
@@ -447,24 +449,38 @@ async function run(options) {
             await browser.call('Browser.setDownloadBehavior', { behavior: 'deny', browserContextId: context });
           }
           const tab = shared || await tabFor(context);
-          const sample = await measure(browser, tab, service.url, size, options, pass, photos, clock, () => tabFor(context));
+          return await measure(browser, tab, service.url, size, options, pass, photos, clock, () => tabFor(context));
+        } finally {
+          if (context) await browser.call('Target.disposeBrowserContext', { browserContextId: context });
+        }
+      };
+      // Keep input sequential within each isolated context. Merge in file order.
+      const checks = sequence(options, size[0]) ? passes : [passes[0]];
+      for (let i = 0; i < checks.length; i += batch) {
+        const part = checks.slice(i, i + batch);
+        const results = await Promise.allSettled(part.map(visit));
+        // Report one interval per batch. Do not double count overlapping work.
+        let elapsed = 0, inspected = 0;
+        for (const [j, result] of results.entries()) {
+          if (result.status === 'rejected') throw result.reason;
+          const sample = result.value, pass = part[j];
+          elapsed = Math.max(elapsed, sample.elapsedMs);
+          inspected = Math.max(inspected, sample.inspectMs);
           if (sample.task) {
             workflows.push(sample.task);
             if (options.task.length > 1) for (const f of sample.findings) {
               if (f.code === 'task') f.where = 'task ' + pass.index + ' ' + f.where;
             }
           }
-          if (!view) view = sample;
+          if (!view) view = { ...sample, elapsedMs: 0, inspectMs: 0 };
           else {
-            view.elapsedMs += sample.elapsedMs;
-            view.inspectMs += sample.inspectMs;
             for (const f of sample.findings) {
               if (!view.findings.some(g => g.code === f.code && g.where === f.where && g.what === f.what)) view.findings.push(f);
             }
           }
-        } finally {
-          if (context) await browser.call('Target.disposeBrowserContext', { browserContextId: context });
         }
+        view.elapsedMs += elapsed;
+        view.inspectMs += inspected;
       }
       if (workflows.length === 1) view.task = workflows[0];
       if (workflows.length > 1) {
