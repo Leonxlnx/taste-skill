@@ -18,7 +18,7 @@ Follow the brief, language, identity, stack, components, accessibility and exist
 
 ## Begin with the work
 
-Write the answer the reader needs in three seconds. One thought in the heading, then the fact that matters next. Keep prices and conditions together, even in a copied plan. Use B2 English or natural local phrasing. Skip slogans, setup questions and invitations to explore. For copy, use [Taste Copywriting](../taste-copywriting/SKILL.md) when available.
+Before styling, say what someone can do here in everyday words. On a homepage, use that as the heading. Give the example, theme or special offer its own line. Keep prices and conditions together, even in a copied plan. Use B2 English or natural local phrasing. Drop slogans, matched phrases and setup questions. For copy, use [Taste Copywriting](../taste-copywriting/SKILL.md) when available.
 
 Inspect the material. `<skill>` is this folder. Run tools from the project. Each has `--help`. For supplied media or fonts run `node "<skill>/scripts/look.mjs" --assets <folder>`. Open `.taste-skill/look/sources.jpg` and any `fonts.json`. On ambitious jobs with browsing, study three excellent peers beyond their openings. Notice where the scale changes.
 
@@ -34,7 +34,7 @@ Use `dashboard` for tools, `software` for their marketing, `portfolio` for work,
 
 ## Build it
 
-**Websites.** Make the offer clear in the two largest lines. Use the whole opening for the thing someone came to see or try. Keep the deciding input with its result. Fit words and controls to a real edge of the work. If the halves could switch sides untouched, recompose them. Check the phone crop.
+**Websites.** Make the offer clear in three seconds, including the phone crop. Use the whole opening for the thing someone came to see or try. Keep the deciding input with its result. Fit words and controls to a real edge of the work. If the halves could switch sides untouched, recompose them.
 
 **Software.** Say what the tool does in one heading. Keep it together before controls on phones. With `--invent`, fill the view with one recognizable moment in the example. Plain HTML and CSS are fine. Save the demo title, charts and playback for the next step unless requested up front.
 
