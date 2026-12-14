@@ -195,6 +195,24 @@ try {
     assert.deepEqual(focused.taskSheets, ['task-1.jpg']);
     sheets([narrow.image, 'story.jpg', ...focused.taskSheets]);
     console.log('ok - relative taps and diagonal drags on desktop and phone, blocked path through submit');
+    const quote = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<label>Length <input id="cm" type="number" step="0.5"></label><output></output>' +
+      '<label>Fixed <input id="fixed" type="number" readonly></label>' +
+      '<script>document.oninput=e=>document.querySelector("output").value=e.target.value+" cm"</script>';
+    fs.writeFileSync(path.join(root, 'quote.html'), quote);
+    const length = another('length', [['tap','#cm'],['type','245.5'],['see','output','245.5 cm']]);
+    const units = another('units', [['tap','#cm'],['type','245 cm'],['see','output']]);
+    const fixed = another('fixed', [['tap','#fixed'],['type','12'],['see','output']]);
+    const input = await test(['quote.html', '--quick', ...length, ...units, ...fixed, '--json'], 1);
+    for (const v of JSON.parse(input.stdout).views) {
+      assert.deepEqual(v.tasks.map(t => t.completed), [3, 1, 1]);
+      const failed = v.findings.filter(f => f.code === 'task');
+      assert.equal(failed.length, 2);
+      assert.match(failed[0].what, /decimal/);
+      assert.match(failed[1].what, /editable/);
+    }
+    console.log('ok - type a decimal in a native number input, reject units and read-only fields');
+
     const range = '<!doctype html><html lang="en"><title>Time</title>' +
       '<meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<label>Time <input type="range" id="delay"></label><output>50</output>' +

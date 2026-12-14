@@ -87,8 +87,10 @@ async function locate({ step, center }) {
     return { slider: active?.matches('input[type="range"]') };
   }
   if (op === 'type') {
-    if (!active?.matches('textarea,input:not([type]),input[type="text"],input[type="search"]') ||
-        active.disabled || active.readOnly) return reason('Tap an editable plain text or search field before typing.');
+    if (!active?.matches('textarea,input:not([type]),input[type="text"],input[type="search"],input[type="number"]') ||
+        active.disabled || active.readOnly) return reason('Tap an editable text, search or number field before typing.');
+    if (active.type === 'number' && !/^-?(?:\d+|\d*\.\d+)$/.test(query))
+      return reason('Enter just the number. Use a decimal point and omit units.');
     return {};
   }
   let matches;
