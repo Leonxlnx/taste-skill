@@ -146,6 +146,35 @@ for (const brief of ['Architecture studio with a film museum and music school',
     assert(![d.id, d.link?.id].some(id => ['reel', 'listening'].includes(id)), 'invented playback for ' + brief);
   }
 }
+// An editing instruction or a word in a deliverable can name a different
+// job. Check the extra direction and alternate layouts as well as the lead.
+for (const [kind, job, forbidden] of [
+  ['dashboard', 'Trace shifts to individual stories using completion rates and traffic sources', 'resource'],
+  ['dashboard', 'Spot shifts in reader engagement', 'resource'],
+  ['portfolio', 'Book designer, draft a project enquiry', 'process'],
+  ['portfolio', 'Poster designer, draft an inquiry about a commission', 'process'],
+  ['portfolio', 'Illustrator, draft a short message', 'process'],
+  ['portfolio', 'Photographer, signed prints in two sizes. Ask about a print.', 'sequence'],
+  ['portfolio', 'Print studio, cinema posters, spreads for a large print plant catalogue', 'archive'],
+  ['place', 'Compare pilot talks with a simultaneous camera workshop and save a personal plan', 'threshold']
+]) {
+  for (let variant = 0; variant < 9; variant++) {
+    const row = direct(kind, job, { variant });
+    assert(![row.id, row.link?.id].includes(forbidden), job + ' suggested ' + forbidden);
+  }
+}
+for (const [kind, job, expected] of [
+  ['dashboard', 'Arrange staff shifts, see weekly usage', 'resource'],
+  ['dashboard', 'Swap shifts between team members', 'resource'],
+  ['portfolio', 'Book designer showing a draft alongside the final cover. Draft an inquiry.', 'process'],
+  ['portfolio', 'Photographer with books, portrait work and magazine commissions', 'sequence'],
+  ['portfolio', 'Print studio. Search the catalogue of posters', 'archive'],
+  ['place', 'Visit a furniture workshop for two talks', 'threshold']
+]) {
+  const row = direct(kind, job);
+  assert([row.id, row.link?.id].includes(expected), job + ' lost ' + expected);
+}
+
 const songs = direct('portfolio', 'Archive of music');
 assert([songs.id, songs.link?.id].includes('listening'));
 assert.equal(direct('portfolio', 'Architects with field recordings and photographs of a public space').link.id, 'listening');

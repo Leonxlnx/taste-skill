@@ -289,6 +289,26 @@ function ranked(items, seed, key) {
     .sort((a, b) => a.rank - b.rank).map(({ item }) => item);
 }
 
+// A single ambiguous word can add a second, unrelated instruction.
+// Keep the original reading when the brief also gives evidence for it.
+function relevant(row, rows, facts) {
+  if (row.hits.length !== 1) return true;
+  const has = id => rows.some(r => r.id === id);
+  switch (row.hits[0]) {
+    case 'shifts':
+      return !has('investigate') || / (staff|team|workers?|crew|swap|assign|work|night|cover) /.test(facts);
+    case 'workshop':
+      return !has('calendar') || !/ (talks|programme|program|schedule|dates|attend|join) /.test(facts) ||
+        / (inside|visit|tour|through) (?:the |our |a )?(?:\w+ )?workshop /.test(facts);
+    case 'print':
+      return !has('contact-sheet');
+    case 'catalog':
+    case 'catalogue':
+      return !has('sequence') || / (search|searchable|browse|filter|sort|find|complete) /.test(facts);
+    default: return true;
+  }
+}
+
 // A music school may be an architect's client. Distinguish the trade from
 // the subject. Keep explicit recordings and supplied film in contention.
 function portfolioOrder(rows, media) {
@@ -337,10 +357,13 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
   // changes defaults, recognize that as configuration without requiring "settings".
   const inherits = kind === 'dashboard' && / (defaults?|overrides?|overridden|inherited|inheritance|standardwerte?) /.test(facts);
   const scoped = inherits || (kind === 'dashboard' && / (exceptions?|per project|per channel|ausnahmen?) /.test(facts));
-  const options = directions[kind].map((row) => {
+  // Drafting a message is a contact action, separate from a draft of the work.
+  const subject = kind === 'portfolio' ?
+    facts.replace(/ draft (?=(?:an? )?(?:(?:project|short|brief|commission) )?(?:enquiry|inquiry|message|email) )/g, ' ') : facts;
+  const matches = directions[kind].map((row) => {
     const terms = row.id === 'preferences' && scoped ? [...row.cues, 'notifications', 'notification'] :
       row.makers ? [...row.makers, ...row.cues] : row.cues;
-    const hits = terms.filter(cue => facts.includes(' ' + cue + ' '));
+    const hits = terms.filter(cue => subject.includes(' ' + cue + ' '));
     if (row.id === 'preferences' && inherits && facts.includes(' alerts ')) hits.push('alerts');
     // Stock counts alone describe inventory. A competing claim changes the
     // task. Use catalog order to keep the result stable under a paraphrase.
@@ -351,6 +374,7 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
     }
     return { ...row, hits };
   }).filter((row) => !row.cues.length || row.hits.length);
+  const options = matches.filter(row => relevant(row, matches, facts));
   // A brand rename, word order or repeated term should not redraw a recognized problem.
   // Keep the full paraphrase as entropy only when no material facts matched.
   const signals = [...new Set(options.flatMap(row => row.hits))].sort();
