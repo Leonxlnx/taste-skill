@@ -158,6 +158,25 @@ try {
     assert(!again.stdout.includes(prompt) && !again.stdout.includes('#draft'));
     sheets(['story.jpg', 'task-2.jpg']);
     console.log('ok - reopen the original entry in a new tab, storage shared within a task only');
+    // Tab can pan a phone inside the layout. Coordinates for dispatch and
+    // elementFromPoint then have different origins. Preview starts off screen.
+    const zoom = `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width, initial-scale=2">
+<title>Listening guide</title>
+<style>body{margin:0;height:400vh}
+      button{position:absolute;top:170vh;right:4vw;width:120px;height:60px;touch-action:none}
+      p{position:absolute;right:4vw;top:50px;margin:0}</style>
+<p>Preview</p><button id="play">Play</button>
+<script>const b=document.querySelector('button')
+b.onclick=()=>b.textContent='Playing'
+b.ontouchmove=()=>b.textContent='Moved'</script>`;
+    fs.writeFileSync(path.join(root, 'pan.html'), zoom);
+    const pan = another('pan', [['key','Tab'], ['see','#play:focus'], ['tap','#play'],
+      ['see','#play','Playing'], ['drag','#play',10,50,90,50], ['see','#play','Moved']]);
+    const outside = another('outside', [['see','p','Preview']]);
+    const zoomed = await test(['pan.html','--at','390', ...pan, ...outside, '--json'], 1);
+    assert.deepEqual(JSON.parse(zoomed.stdout).views[0].tasks.map(t => t.completed), [6,0]);
+    console.log('ok - tap and drag after focus pans a scaled viewport, reject text outside it');
+
     // The positions refer to the full surface at each responsive size. Use actual
     // pointer input. A touch task dispatched with mouse events won't pass.
     const board = page.replace('</html>',

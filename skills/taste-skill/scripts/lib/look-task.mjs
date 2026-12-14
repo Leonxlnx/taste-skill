@@ -101,10 +101,14 @@ async function locate({ step, center }) {
     return r.width > 0 && r.height > 0 && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
   };
   const clean = s => s.replace(/\s+/g, ' ').trim();
-  // A match in a hidden accordion, offscreen panel or behind a modal isn't evidence.
+  // Focus can pan the visual viewport within a larger layout viewport.
+  const v = visualViewport;
+  const clip = r => ({
+    left: Math.max(v.offsetLeft, r.left), top: Math.max(v.offsetTop, r.top),
+    right: Math.min(v.offsetLeft + v.width, r.right), bottom: Math.min(v.offsetTop + v.height, r.bottom)
+  });
   const exposed = (el, rect) => {
-    const l = Math.max(0, rect.left), r = Math.min(innerWidth, rect.right);
-    const t = Math.max(0, rect.top), b = Math.min(innerHeight, rect.bottom);
+    const { left: l, right: r, top: t, bottom: b } = clip(rect);
     if (r <= l || b <= t) return false;
     const front = document.elementFromPoint((l + r) / 2, (t + b) / 2);
     return !!front && (el.contains(front) || (getComputedStyle(el).pointerEvents === 'none' && front.contains(el)));
@@ -151,7 +155,8 @@ async function locate({ step, center }) {
   if (target.matches(':disabled,[aria-disabled="true"]') || target.closest('[inert]')) return reason('The control is unavailable.');
   if (center) {
     const r = target.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth) {
+    const box = clip(r);
+    if (box.top > r.top || box.bottom < r.bottom || box.left > r.left || box.right < r.right) {
       target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     }
@@ -161,9 +166,9 @@ async function locate({ step, center }) {
   // Never silently move a requested point onto a different part of a picture.
   const at = (size, pct) => Math.min(size - 0.5, Math.max(0.5, size * pct / 100));
   const relative = (x, y) => ({ x: r.left + at(r.width, x), y: r.top + at(r.height, y) });
+  const box = clip(r);
   const start = step.length > 2 ? relative(step[2], step[3]) : {
-    x: (Math.max(0, r.left) + Math.min(innerWidth, r.right)) / 2,
-    y: (Math.max(0, r.top) + Math.min(innerHeight, r.bottom)) / 2
+    x: (box.left + box.right) / 2, y: (box.top + box.bottom) / 2
   };
   const path = [start];
   if (op === 'drag') {
@@ -174,8 +179,13 @@ async function locate({ step, center }) {
       y: start.y + (end.y - start.y) * i / 8
     });
   }
-  for (const { x, y } of path) {
-    const hit = document.elementFromPoint(x, y);
+  for (const point of path) {
+    const { x, y } = point;
+    // Hit testing uses layout coordinates. CDP input starts at the visible corner.
+    point.x -= v.offsetLeft;
+    point.y -= v.offsetTop;
+    const hit = point.x >= 0 && point.x < v.width && point.y >= 0 && point.y < v.height &&
+      document.elementFromPoint(x, y);
     if (!hit || !target.contains(hit)) return reason(styled(target) ? labelHint : 'Target point is covered or outside the view.');
     if (blocked(hit) || blocked(hit.closest('label')?.control) || blocked(hit.closest('button,input')))
       return reason('Use a local control. Links, files, password fields and submissions are excluded.');
