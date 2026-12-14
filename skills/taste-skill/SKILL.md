@@ -3,7 +3,7 @@ name: design-taste-frontend
 description: >-
   Design, build or critique distinctive websites, landing pages, product pages, portfolios
   and working web dashboards. Use for new frontend work, redesigns or generic AI-looking UI.
-  Includes brief-specific art direction and a local responsive browser check.
+  Includes brief-specific art direction, plain language and a local responsive browser check.
 hooks:
   Stop:
     - hooks:
@@ -14,13 +14,13 @@ hooks:
 
 # Taste Skill 2.6
 
-Respect the brief, language, identity, stack, components, accessibility and existing behavior. Keep small edits local. For critique, inspect first and lead with the highest-impact fix. For an existing 2.5 kit build with an armed gate or an explicit kit request, follow [the kit workflow](references/kit.md) instead.
+Follow the brief, language, identity, stack, components, accessibility and existing behavior. Keep small edits local. For critique, inspect first and lead with the biggest fix. For an existing 2.5 kit build with an armed gate or an explicit kit request, follow [the kit workflow](references/kit.md) instead.
 
-**Write before layout.** Say what someone gets or can do in everyday language. Put the answer in the largest words. Skip the setup question and the slogan. Add only what resolves their biggest doubt. Keep conditions together. Use B2 English or natural local phrasing. For new or revised copy, use [Taste Copywriting](../taste-copywriting/SKILL.md) when available.
+**Write before layout.** Use the heading to say what someone gets or can do. Choose the reader's own nouns and verbs. Keep conditions next to the offer. Drop slogans, setup questions and invitations to explore. Use B2 English or natural local phrasing. For copy, use [Taste Copywriting](../taste-copywriting/SKILL.md) when available.
 
-## Decide what leads
+## Give the page its shape
 
-Inspect the material. `<skill>` is this folder. For supplied images, clips or fonts run `node "<skill>/scripts/look.mjs" --assets <folder>`. Check `.taste-skill/look/sources.jpg` and `fonts.json` beside it. With browsing on ambitious jobs, follow three excellent peers past the opening. Notice where each spends space. Keep the study private.
+Inspect the material. `<skill>` is this folder. For supplied media or fonts run `node "<skill>/scripts/look.mjs" --assets <folder>`. Open `.taste-skill/look/sources.jpg` and any `fonts.json` beside it. On ambitious jobs with browsing, study three excellent peers past the opening. Study the size and position of their most important evidence.
 
 For a new composition run once with Node 22+. Use positive facts in English. Describe a maker by their craft. Omit names, private details and shell syntax.
 
@@ -28,28 +28,25 @@ For a new composition run once with Node 22+. Use positive facts in English. Des
 node "<skill>/scripts/direct.mjs" <kind> "<subject, distinctive facts, desired action>"
 ```
 
-Use `dashboard` for tools, `software` for their marketing, `portfolio` for work, `product` for goods, `place` for visits, `site` otherwise. With material add `--media photo|film|work|model|ui|data|type`. Without it, add `--invent` only for an open product shape or an industry-neutral software demo.
+Use `dashboard` for tools, `software` for their marketing, `portfolio` for work, `product` for goods, `place` for visits, `site` otherwise. For supplied material add `--media photo|film|work|model|ui|data|type`. For an open Latin font add `--type`. Without media add `--invent` only for an open product shape or an industry-neutral software demo.
 
-When free to choose a Latin font, add `--type`. For the suggested face copy its folder including `OFL.txt`, link `font.css` and use the named family. Check language coverage.
+**Build the spatial relationship in the first line.** Place what a visitor needs to see together at useful scale. Fit the words and menu to it. Keep this relationship visible in the finished view. If it conflicts with the brief or assets try `--variant 1`. Without Node derive it from two facts. Keep design notes off the page.
 
-Treat the result as a sketch. Keep its useful relationship. Change the staging if it crowds the opening or needs missing assets. Without Node derive it from two interacting facts. `--variant 1` explores another idea.
+**Sites.** Compose a still that explains the offer in three seconds. Let one subject dominate. A service can show a sample of what the client receives. Keep teaching, labels and controls for closer inspection. Carry the visitor's choice into the next step. Where navigation already leads to the next section, skip the jump button. Check the phone crop separately.
 
-## Build the whole experience
+**Full websites, landing pages and portfolios.** Build at least **eight distinct sections**, opening included, unless asked for less. Plan the answers to this visitor's questions in order. A form, gallery or comparison counts once. Exclude navigation, footer, dialogs and decorative breaks. Go deeper with a real detail, a new state or a difficult case. Combine near repeats. Make the middle reveal something the opening could only suggest. Vary scale with importance. End where the visitor can act with the last doubt answered.
 
-* **Sites.** Make the offer and a next step clear in one glance at a still frame. Let one subject dominate. Save the lesson, annotations and controls for the point of use.
-* **Full websites and landing pages.** Build **at least eight distinct sections** down the page, including the opening. Count a form, gallery or comparison once. Exclude navigation, footer, dialogs and decorative breaks. Follow the questions this visitor still has. Give each answer its own content and scale. Give the middle a discovery worth scrolling for. Resolve the last doubt by the action. Use real detail before adding copy. Respect explicit shorter scopes.
-* **Portfolios.** Let the work set the identity. Edit the order to express an opinion. Preserve proportions, selection, credits, contact and a route back from detail.
-* **Dashboards.** Start inside the task. Give the hardest comparison room. Align units and label scope. Make filters, totals, details and empty states agree. Preserve focus and context on return. Skip decorative metrics and scroll effects.
+**Portfolio.** Let the work set the identity. Edit the sequence to show a point of view. Keep proportions, credits and contact. Restore position on return. Browsing should leave a deliberate selection intact.
 
-Start with the simplest convincing composition. Spend custom code where it changes understanding. Animate a meaningful change. Keep a familiar detail in view across the transition. A pinned scene must develop. Design the halfway view and the reduced-motion version. Preserve native scroll, touch and keyboard use. Drive controls, picture and results from one state.
+**Dashboard.** Start inside the task. Give the hardest comparison room. Keep labels, values, units and consequences together at reading size. Show why an action is blocked, the way forward and what changed after acting. Reconcile filters, counts and details. Keep focus and position on return. No section quota or decorative scenes.
 
-## Edit
+## Craft
 
-- Set the actual name and menu at final size. Choose a well-cut sans that suits these words. Keep small text comfortably spaced. Skip improvised wordmarks and giant echoes of the product name. Serif only for a supplied identity or explicit direction. Two headline lines at most, even on a phone.
-- Compose with space before drawing lines. Keep arrows for directions that need them. Remove redundant routes, captions and symbols. Skip italic accent words, eyebrows, uppercase mono labels, decorative 01/02/03, repeated card trios, floating badges and glow.
-- Take color from material. Avoid unrequested violet or neon. Keep interface icons one color. Preserve real status and data distinctions.
-- Use supplied or licensed photographs with one light and grade. Never mix photos with hand-drawn illustration. No generated pictures. Identify stand-ins.
-- Label samples. Show only actions the product offers. Never invent features, endorsements, commands or successful submissions. Flag missing inputs in the handoff.
+- Set actual names, menu and heading together. For a suggested face copy its folder with its OFL, link `font.css` and use the named family. Check coverage. Start near 16px with normal spacing for menu links. Keep headlines to two lines even on phones. Widen or resize before cutting meaning.
+- Let space do the grouping. Skip decorative lines. Omit arrows on links and buttons unless direction is the action. Avoid improvised wordmarks, giant repeated names, accent italics, decorative 01/02/03, eyebrows, uppercase mono labels, card trios, floating badges and glow. Serif only for a supplied identity or on request.
+- Take color from material. Keep UI icons one color. Avoid unrequested violet, neon or mustard on beige. Keep photographs supplied or licensed and consistent in light and grade. No generated pictures. Never mix photography and drawn illustration.
+- Keep controls, picture and results in sync. Animate the change that matters most. Keep a recognizable detail in view. Design the beginning, halfway point, end and reduced-motion version. Preserve native scrolling, touch and keyboard use. Every still must make sense.
+- Show only actions the product offers. Label samples. Never invent features, endorsers, commands, terms or successful submissions. Flag missing inputs in the handoff.
 
 ## Inspect and revise
 
@@ -57,8 +54,8 @@ Start with the simplest convincing composition. Spend custom code where it chang
 node "<skill>/scripts/look.mjs" index.html --kind <kind>
 ```
 
-Add `--full` for full sites and landing pages. Use trusted local HTML or a loopback URL. For `dist/index.html` add `--root dist`. See `--help`. Without Chromium, Chrome or Edge, use project preview tools.
+Add `--full` for full sites and portfolios. Use trusted local HTML or a loopback URL. For `dist/index.html` add `--root dist`. See `--help`. Without Chrome, Edge or Chromium use project preview tools.
 
-Open the listed previews in `.taste-skill/look/`. Check small type and suspect crops at full size. Fix breakage. Weigh hints in context. Test the main action and keyboard return. On offline HTML without live actions, combine up to three `--task steps.json` files with `--strip` for stills or `--motion 0:1600` for scroll playback. Try `[["tap","#edit"],["see","dialog[open]"],["key","Escape"],["see","#edit:focus"]]`.
+Open the previews in `.taste-skill/look/`. View the whole scroll at thumbnail size. Can you recognize the subject before reading? Is the middle as specific as the opening? Count real changes of subject. Check for recurring layouts. Inspect small type, actual wording and crops at full size. Compare the weakest view to a peer at equal scale when possible. Fix breakage. Weigh hints in context. Redesign the least specific part.
 
-Check the whole scroll for depth and repeated layouts. Count actual changes of subject. Which part could another brand reuse unchanged? Compare the weakest crop and transition to a peer at equal scale when available. Redesign the least specific part. Recheck with `--quick` or target `--at 320`. Compare prior work with `--against path/to/report.json`. Judge originality yourself. Report results, checks and missing inputs.
+Test the main action and keyboard return. On offline HTML without live actions, combine up to three `--task steps.json` files with `--strip` for stills or `--motion 0:1600` for scroll playback. Try `[["tap","#edit"],["see","dialog[open]"],["key","Escape"],["see","#edit:focus"]]`. Recheck with `--quick` or `--at 320`. Check repetition with `--against path/to/report.json`. Report results, checks and missing inputs.

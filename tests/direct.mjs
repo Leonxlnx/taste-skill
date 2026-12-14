@@ -366,10 +366,12 @@ for (const kind of Object.keys(directions)) {
   assert.equal(new Set(plain).size, 10);
   assert.deepEqual(new Set(studies('data')), new Set(plain));
   const noTreatment = kind === 'product' || kind === 'dashboard';
-  const treated = studies('photo');
+  const treated = studies('work');
   assert.equal(new Set(treated).size, 10);
-  for (const media of [undefined, 'work', 'type', 'model', 'film'])
+  for (const media of [undefined, 'type', 'model', 'film'])
     assert.deepEqual(new Set(studies(media)), new Set(treated));
+  if (kind === 'dashboard' || kind === 'software')
+    assert.deepEqual(new Set(studies('photo')), new Set(treated));
   if (noTreatment) assert.deepEqual(new Set(treated), new Set(plain));
   else {
     const paints = plain.map(scene => {
@@ -380,6 +382,43 @@ for (const kind of Object.keys(directions)) {
     assert.equal(new Set(paints).size, 10);
   }
 }
+
+// The same physical subject with a photograph and with a model should
+// offer different ways in. Keep the product, its evidence and rights intact.
+const photos = new Set();
+for (const [kind, job] of [
+  ['portfolio', 'still life photographer selling prints'],
+  ['product', 'sourdough bread bakery weekend pickup'],
+  ['place', 'harbour warehouse photo exhibition and workshop'],
+  ['site', 'a research lab']
+]) {
+  const counts = new Map();
+  const { study: first, ...facts } = direct(kind, job, { media: 'photo' });
+  assert(first && !facts.prompt);
+  for (let seed = 0; seed < 180; seed++) {
+    const d = direct(kind, job, { media: 'photo', seed });
+    const { study, ...rest } = d;
+    assert.deepEqual(rest, facts);
+    assert.equal(printDirection(d).split('\n')[0], study);
+    assert.match(d.material, /phone.*credit/);
+    counts.set(study, (counts.get(study) || 0) + 1);
+    photos.add(study);
+  }
+  assert.equal(counts.size, 10);
+  assert(Math.max(...counts.values()) < 36);
+  const variants = new Set(Array.from({ length: 10 }, (_, variant) =>
+    direct(kind, job, { variant, media: 'photo' }).study));
+  assert.deepEqual(variants, new Set(counts.keys()));
+  for (const media of [undefined, 'film', 'model', 'work', 'data', 'ui', 'type'])
+    for (let variant = 0; variant < 10; variant++)
+      assert(!counts.has(direct(kind, job, { media, variant }).study));
+}
+assert.equal(photos.size, 10);
+assert.match(direct('portfolio', 'still life photographer selling prints', { media: 'photo', seed: 6 }).study, /largest in the middle/);
+assert.match(direct('product', 'sourdough bread bakery weekend pickup', { media: 'photo', seed: 27 }).study, /uncropped/);
+for (const kind of ['software', 'dashboard'])
+  for (let variant = 0; variant < 10; variant++)
+    assert(!photos.has(direct(kind, 'photo review', { media: 'photo', variant }).study));
 
 // A still tied to the visitor’s action is more useful than generic playback
 // advice. A different medium keeps the composition and loses this treatment.

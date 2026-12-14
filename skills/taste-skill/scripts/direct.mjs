@@ -25,8 +25,21 @@ export const directions = JSON.parse(readFileSync(new URL('../library/directions
 
 // A second, independent choice makes the same problem lead to different compositions.
 // Only one experiment reaches the builder. The material and brief can overrule it.
-// Pair one lighting or surface decision with the composition that motivates it.
-// Keep the original ranking key stable when refining the visual suggestion.
+// When a photo supplies the evidence, change the spatial relationship itself.
+// Give one direction, usable even with only one image and no animation.
+const photos = [
+  'Carry the first word of the title across the right edge of a large photo onto a color from that shot. Meet the edge instead if contrast suffers.',
+  'Pair a generous view with a narrow close-up, edge to edge. Match one contour across their join. Place the words below the smaller view on its own axis.',
+  'Hold a tall photograph in the center. Set the name of the offer and the first useful fact on opposite sides at the height of its focal point. Stack them closely on a phone.',
+  'Find a quiet pocket inside a strong crop. Put the short title there. Keep the rest of the text outside the picture on an edge drawn from the subject.',
+  'Use the subject and one decisive fact as two lines of type across the opening. Open a close view in the gap between them. Keep the whole subject in reach.',
+  'Start on the detail that lets someone judge quality, large enough to touch both sides. Fit the short title and an uncropped view together below its nearest edge.',
+  'Set a small overview high on one side and a much larger detail low on the other. Fit the words in the space they leave between them. Keep one shared alignment.',
+  'Bring a wide photo up from the bottom right corner until its top edge meets the first line of type. Give the uncovered left margin to one useful fact or action.',
+  'Fill the opening with one view. Locate its two quietest corners. Put the words in one and a short way forward in the other. Preserve the subject and contrast on a phone.',
+  'Set a run of views on one level, the largest in the middle. Shrink the others with distance. Set the title against its base. Keep a single view if it must stand alone.'
+];
+
 // Select film advice with the composition. Only the matching line reaches the builder.
 const film = {
   span: 'Set a short title in the space left by an edge in the film. Protect both in the paused poster and when playback fails.',
@@ -346,7 +359,8 @@ export function direct(kind, brief, { media, invent = false, type = false, varia
     / (revisions?|revised|versions|before and after|versionen|überarbeitung|entwürfe) /.test(facts);
   const scopedRules = choice.id === 'preferences' && scoped;
   const modes = scopedRules ? rules : visualRevision ? revisions :
-    choice.id === 'investigate' && media === 'data' ? readings : studies[kind];
+    choice.id === 'investigate' && media === 'data' ? readings :
+    media === 'photo' && !['dashboard', 'software'].includes(kind) ? photos : studies[kind];
   const frames = ranked(modes, 'view\n' + project, (s) => s.scene || s);
   const prompt = invent && invention(kind, project, variant);
   const frame = frames[variant % frames.length];
