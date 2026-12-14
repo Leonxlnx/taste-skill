@@ -184,7 +184,7 @@ export function inspectPage({ width, kind, full = false }) {
     for (const h of display.slice(0, 60)) {
       if (h.closest('nav,[role="dialog"],dialog,[role="navigation"]')) continue;
       const lines = lineCount(h);
-      if (lines > 2) review('headline', h, lines + ' lines. Shorten the thought or recompose at this width before shrinking the type.');
+      if (lines > 2) review('headline', h, lines + ' lines. Try more width, different breaks or a smaller readable size. Keep the subject, verb and conditions if you edit.');
       let before = h.previousElementSibling;
       while (before && !visible(before)) before = before.previousElementSibling;
       if (before && rect(before).bottom <= rect(h).top + 8 && rect(h).top - rect(before).bottom < 60) label(before, h);

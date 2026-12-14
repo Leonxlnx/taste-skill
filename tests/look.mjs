@@ -444,6 +444,8 @@ try {
     const widths = code => bad.views.filter(v => v.findings.some(f => f.code === code)).map(v => v.width);
     for (const code of ['image', 'resource', 'fragment', 'name', 'alt', 'eyebrow', 'ordinal', 'serif', 'mono-label', 'generic-copy', 'headline', 'contrast'])
       assert(widths(code).length, code + ' missing');
+    const hint = bad.views[0].findings.find(f => f.code === 'headline').what;
+    assert.match(hint, /^3 lines\. Try more width, .*Keep the subject, verb and conditions/);
     const includes = (code, where) => bad.views[0].findings.some(f => f.code === code && f.where === where);
     assert(includes('italic', '#display') && includes('serif', '#display'), 'recognize an unmarked display paragraph');
     assert(includes('eyebrow', '#lead'), 'pre-title inside a heading');
