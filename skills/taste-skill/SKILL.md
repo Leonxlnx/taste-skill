@@ -42,7 +42,7 @@ Use `dashboard` for tools, `software` for their marketing, `portfolio` for work,
 
 **Portfolio.** Show the work as its audience sees it. Fit the studio name to a line in the work. Label proposals. Keep proportions, credits and contact. Reach projects by sight or name. Skip caption and arrow bars. Preserve browsing position. Keep enquiry choices separate. Browse another item and recheck the draft.
 
-**Dashboard.** Start inside the task. Give the hardest comparison room. Keep labels, values, units and consequences together at reading size. Explain blocked actions. Show what changed. Reconcile filters, counts and details. Restore focus and position on return. No section quota or decorative scenes.
+**Dashboard.** Start inside the task. Put an answer beside the records that prove it. Use supplied previews to recognize items. Keep labels, values and units together at reading size. Explain blocks. Show effects. Reconcile filters and totals. Restore focus and position on return. No section quota or decorative scenes.
 
 ## Craft
 

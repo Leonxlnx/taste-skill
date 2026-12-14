@@ -350,6 +350,12 @@ for (let seed = 0; seed < 180; seed++) {
   longest = Math.max(longest, Buffer.byteLength(printDirection(d)));
 }
 assert.equal(reportFrames.size, 10);
+const desk = (job, seed) => direct('dashboard', job, { media: 'data', seed });
+const byDate = desk('Magazine editor comparing traffic', 876129715);
+assert.match(byDate.study, /when.*dates/);
+assert.match(byDate.material, /brand colors first/);
+assert.match(byDate.test, /denominator/);
+assert.match(desk('Compare readership completion rates by traffic sources', 418615834).idea, /volume or mix/);
 const trace = [...reportFrames.keys()].find(frame => frame.includes('subset'));
 assert.match(trace, /one continuous count scale/);
 assert.match(trace, /percentages separately/);

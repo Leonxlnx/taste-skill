@@ -324,8 +324,8 @@
       "id": "investigate",
       "cues": ["analytics", "conversion", "retention", "engagement", "audience", "traffic", "usage", "anomalies", "anomaly", "metrics", "sources", "trend", "insights", "completion rate", "completion rates", "readership", "readers", "traffic sources", "audience growth", "funnel", "funnel analysis", "conversion rate", "conversion rates", "besucher", "analyse", "abschlussrate"],
       "join": "Keep the chosen interval or unusual value in view with its records.",
-      "idea": "Show the finding beside its evidence. Check volume or mix against rate. Keep the same filters when opening a record and coming back.",
-      "test": "Check axes, denominator, earlier period and empty results. Keep units on phones. Avoid claims about cause."
+      "idea": "Find the group or interval that changes the answer most. Check volume or mix against rate. Preserve scope on return.",
+      "test": "Check the axis, denominator, prior period and empty results. Keep units on phones. Avoid claims about cause."
     },
     {
       "id": "resource",

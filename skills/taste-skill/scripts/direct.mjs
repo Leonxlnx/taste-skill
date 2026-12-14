@@ -178,16 +178,16 @@ const allocations = [
 
 // The comparison determines the layout. Preserve filters and scroll position across views.
 const readings = [
-  'Organize the first view as aligned rows, one per interval. Put the change on a shared zero line and the record that explains it at the end of the row.',
-  'Start with the total and its most influential part side by side. Let the reader take that part out and see both periods recomputed against the original.',
-  'Let the time series take a narrow edge. Give the most space to the breakdown of the current selection. Keep the whole interval available alongside it.',
-  'Place two labelled positions on one scale for each group. Make the distance and direction of change readable before the exact figures. Keep the unit in sight.',
-  'Open on a single group in detail inside the full distribution. Pick the one that changes the conclusion most. Keep its weight in the total visible.',
-  'Use aligned miniature plots for the groups that behave differently. Match their scales. Let one date selection cross every plot.',
-  'Start with the change in the total. Show which groups contribute to it on opposite sides of a common baseline. Only stack additive quantities.',
-  'Build the overview from paired records for the two periods. Let each pair share a label and its own route into the underlying records.',
-  'Trace the whole down to a single record on one continuous count scale. Every subset must fit inside its parent. Label step percentages separately.',
-  'Order groups by their effect on the result. Draw the evidence directly into those rows. Keep the selected row still while it explains its contribution.'
+  'Give each interval a line. Share a zero point. Explain the largest departure on its own line. Keep color for the exception.',
+  'Put the total beside the item that changes it most. Remove that item. Show both periods updating together on a dark field.',
+  'Start with when the result shifted. Let a narrow column of dates control the full breakdown. Mark that date in warm amber and in words.',
+  'Join the two periods with a line for each group. Use solid and open dots in a single dark ink. Name the biggest change.',
+  'Give the largest contributor space inside the whole. Show its share. Use one solid color and a pattern.',
+  'Use one plot per group. Align their scales. Mark the same instant across them in deep orange. Explain what happens then.',
+  'Draw changes either side of zero. Use plum for bars and signs for direction. Only add counts with no overlap.',
+  'Put both versions of a record under one name. Let them unfold in place. Use graphite on white. Explain the difference there.',
+  'Go from total to record on one continuous count scale. Fit each subset in its parent. Label percentages separately. Use a single hue.',
+  'Order rows by effect. Explain how much of the change one row accounts for. Give it a deep green ground and let the proof open there.'
 ];
 
 // In settings a noun can describe scope without naming another task.
@@ -293,7 +293,7 @@ const material = {
   work: 'Keep native proportions and attribution. Do not replace missing work with an invented commission.',
   model: 'Use the real silhouette and plausible scale. Ground the object with contact, reflection and a convincing still fallback.',
   ui: 'Use the real interface vocabulary. Preserve the selected item, its content and the state of adjacent controls as the view changes.',
-  data: 'Calculate first. Put the finding and its decisive comparison in the opening. Share a scale for like quantities. Verify bounds and totals.',
+  data: 'Put the finding inside the comparison. Match scales for like values. Follow brand colors first. Check bounds and totals.',
   type: 'Build around an actual letterform. Compose narrow lines separately. For variable fonts, verify axis tags and extremes in the file.'
 };
 
@@ -417,7 +417,7 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
     choice.id === 'investigate' && media === 'data' ? readings :
     media === 'photo' && !['dashboard', 'software'].includes(kind) ? photos : studies[kind];
   // Keep these slots stable when their instructions change.
-  const slots = modes === studies.portfolio || modes === photos;
+  const slots = modes === studies.portfolio || modes === photos || modes === readings;
   const frames = ranked(modes, 'view\n' + project, s => slots ? modes.indexOf(s) : s.scene || s);
   const prompt = invent && !choice.studies && invention(kind, project, variant);
   const frame = frames[variant % frames.length];
