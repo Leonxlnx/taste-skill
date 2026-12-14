@@ -184,13 +184,13 @@ export function inspectPage({ width, kind, full = false }) {
     for (const h of display.slice(0, 60)) {
       if (h.closest('nav,[role="dialog"],dialog,[role="navigation"]')) continue;
       const lines = lineCount(h);
-      if (lines > 2) review('headline', h, lines + ' lines. Try more width, different breaks or a smaller readable size. Keep the subject, verb and conditions if you edit.');
+      if (lines > 2) review('headline', h, lines + ' lines. Aim for two at most. Try more width, different breaks or a smaller readable size. Keep the subject, verb and conditions if you edit.');
       let before = h.previousElementSibling;
       while (before && !visible(before)) before = before.previousElementSibling;
       if (before && rect(before).bottom <= rect(h).top + 8 && rect(h).top - rect(before).bottom < 60) label(before, h);
       const lead = h.firstElementChild;
       if (lead && rect(lead).top < rect(h).top + 12 && rect(lead).bottom < rect(h).bottom - typeSize(h) * 0.5 &&
-          text(h).startsWith(text(lead)) && ['block', 'flex', 'grid'].includes(css(lead).display)) label(lead, h);
+          text(h) !== text(lead) && text(h).startsWith(text(lead)) && ['block', 'flex', 'grid'].includes(css(lead).display)) label(lead, h);
       const accents = list('em,i,span,strong,b', h).filter(el => visible(el) && !el.closest('[aria-hidden="true"]'));
       if (css(h).fontStyle === 'normal' && accents.some(el =>
           /^(italic|oblique)/.test(css(el).fontStyle) && typeSize(el) >= typeSize(h) * 0.8 && text(el) && text(el) !== text(h)))
@@ -288,6 +288,68 @@ export function inspectPage({ width, kind, full = false }) {
     const r = rect(el);
     return Math.max(0, Math.min(height, r.bottom) - Math.max(0, r.top)) * Math.max(0, Math.min(innerWidth, r.right) - Math.max(0, r.left));
   };
+  // A wide, full site can put a framed preview beside a pitch and shrink
+  // its useful content to fit. Check the visible ink, including inside a hero
+  // header. Keep the labels of real grids and controls out of the count.
+  if (full && !ui && width >= 1024 && height >= 600 && document.body) {
+    const skip = 'nav,footer,dialog,form,table,pre,code,svg,time,select,[role="treegrid"],[role="menu"],[role="navigation"],[role="grid"],[role="table"],[role="listbox"],[role="dialog"],[aria-hidden="true"],[inert],[hidden]';
+    const tree = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    const parts = new Map();
+    const wide = [];
+    for (let n = 0; n < 3000; n++) {
+      const node = tree.nextNode();
+      if (!node) break;
+      if (node.nodeType === 1) {
+        if (!title || !firstView(node) || area(node) < innerWidth * height * .14 || node.contains(title) ||
+            node.closest(skip) || !visible(node) || rect(node).top > height * .62) continue;
+        wide.push(node);
+        continue;
+      }
+      if (!node.data.trim()) continue;
+      const el = node.parentElement;
+      if (el.closest(skip + ',script,style,noscript,template') || !visible(el)) continue;
+      const item = el.closest('a,button,h1,h2,h3,p,label,summary,[role="button"],[role="heading"]') || el;
+      if (parts.has(item)) continue;
+      range.selectNodeContents(node);
+      const r = range.getBoundingClientRect();
+      if (r.width < 2 || r.height < 6 || r.top >= height || r.bottom <= 0 || r.right <= 0 || r.left >= innerWidth ||
+          !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      parts.set(item, typeSize(el));
+    }
+    const ink = [...parts];
+    const fill = el => {
+      for (let at = el; at; at = at.parentElement) {
+        const s = css(at);
+        if (s.backgroundImage !== 'none' || s.opacity !== '1' || s.filter !== 'none') return;
+        if (s.backgroundColor === 'rgba(0, 0, 0, 0)') continue;
+        const color = rgb(s.backgroundColor);
+        return color && luminance(color) + .05;
+      }
+      return 1.05;
+    };
+    let frame, tiny;
+    for (const el of wide.sort((a, b) => area(b) - area(a)).slice(0, 24)) {
+      const a = rect(el), b = rect(title);
+      const side = (a.left >= b.right - 1 || a.right <= b.left + 1) && a.top < b.bottom && a.bottom > b.top;
+      if (el.matches('main,header,[role="main"]') || el.closest('ul,ol,[role="list"]')) continue;
+      const s = css(el);
+      const image = el.matches('img,video,picture') || s.backgroundImage.includes('url(');
+      const rim = s.boxShadow !== 'none' || (parseFloat(s.borderTopWidth) > 0 && parseFloat(s.borderLeftWidth) > 0);
+      if (!frame && side && a.left > 12 && a.right < innerWidth - 12 && parseFloat(s.borderTopLeftRadius) >= 6 &&
+          (image || rim) && !el.querySelector('table,[role="grid"],[role="table"],form')) {
+        const back = fill(el.parentElement), face = image ? back : fill(el);
+        if (back && face && Math.max(back, face) < 1.2 * Math.min(back, face)) frame = el;
+      }
+      if (tiny || el.matches('canvas,[role="img"]')) continue;
+      const local = ink.filter(([item]) => el.contains(item));
+      const small = local.filter(([, size]) => size < 14).length;
+      if (local.length >= 10 && small > .6 * local.length) tiny = { el, small, total: local.length };
+    }
+    if (frame) review('framed-split', frame, 'A rounded inset sits beside the heading. Try a crop or scale that fits this subject alone. Let an edge in the work set the position of the words. Keep a real object or device intact.');
+    if (tiny) review('small-parts', tiny.el, tiny.small + ' of ' + tiny.total + ' visible text groups here are under 14px. Enlarge the part that explains the offer. Keep the complete detail available on inspection.');
+    else if (ink.length > 32) review('busy-opening', null, ink.length + ' visible text groups in the opening. Keep the offer and its conditions clear. Move secondary explanations to their point of use.');
+  }
   const largest = (els) => els.filter(firstView).sort((a, b) => area(b) - area(a))[0];
   const visual = largest([...media, ...list('main,header,section,figure,div').slice(0, 400)
     .filter(el => visible(el) && css(el).backgroundImage.includes('url('))]);

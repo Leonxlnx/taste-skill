@@ -8,6 +8,7 @@ import { setTimeout as pause } from 'node:timers/promises';
 import { serveFolder } from '../skills/taste-skill/scripts/lib/serve.mjs';
 import { runCheck } from './run-check.mjs';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
+import { inspectPage } from '../skills/taste-skill/scripts/lib/look-page.mjs';
 import { collectAssets } from '../skills/taste-skill/scripts/lib/look-assets.mjs';
 import { positions, quietHolds, lightPattern, compareLayouts, summarize } from '../skills/taste-skill/scripts/lib/look-report.mjs';
 
@@ -316,6 +317,46 @@ try {
       assert(rgb.every((v, i) => Math.abs(v - ink[i]) < 10), 'wrong opening colors ' + rgb);
       console.log('ok - overview shows desktop, phone and narrow reduced motion together in order');
 
+      // Exercise the opening advice in one live tab, including a header used
+      // for content and an actual calendar that must stay dense.
+      const call = (method, params) => browser.call(method, params, sessionId);
+      const { frameTree } = await call('Page.getFrameTree', {});
+      const opening = async (content, options = {}) => {
+        const job = { width: 1440, kind: 'software', full: true, ...options };
+        await call('Emulation.setDeviceMetricsOverride', { width: job.width, height: 900, deviceScaleFactor: 1, mobile: false });
+        await call('Page.setDocumentContent', { frameId: frameTree.frame.id, html: title + css + content });
+        const expression = '(' + inspectPage.toString() + ')(' + JSON.stringify(job) + ')';
+        const reply = await call('Runtime.evaluate', { expression, returnByValue: true });
+        assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
+        const view = reply.result.value;
+        const hints = view.findings.filter(f => ['framed-split', 'small-parts', 'busy-opening'].includes(f.code));
+        assert(hints.every(f => f.level === 'review'));
+        assert(!JSON.stringify(hints).includes('secret-item'));
+        return hints;
+      };
+      const labels = '<span>secret-item</span> '.repeat(14);
+      const surplus = '<nav>' + labels.repeat(3) + '</nav><div hidden>' + labels + '</div>' +
+        '<span style="position:absolute;left:-6000px">' + labels + '</span>' +
+        '<div style="opacity:0">' + labels + '</div><div style="position:absolute;top:1050px">' + labels + '</div>';
+      const split = (inside, extra = '') => '<header style="display:grid;grid-template-columns:1fr 1fr;align-items:center;margin:0 6vw">' +
+        '<h1>Read a job log</h1><div id="preview" style="border:1px solid #bbb;border-radius:12px;height:520px;font:12px Arial;' +
+        extra + '">' + inside + '</div></header>';
+      const card = split(labels + surplus);
+      const hints = await opening(card);
+      assert.deepEqual(hints.map(f => f.code), ['framed-split', 'small-parts']);
+      assert(hints.every(f => f.where === '#preview'));
+      assert.match(hints[1].what, /^14 of 14 /);
+      assert.deepEqual(await opening(card, { full: false }), []);
+      assert.deepEqual(await opening(card, { kind: 'dashboard' }), []);
+      assert.deepEqual(await opening(card, { width: 390 }), []);
+      assert.deepEqual(await opening(split('<div role="grid">' + labels.repeat(4) + '</div>')), []);
+      assert.deepEqual(await opening(split('<time>Jan 12</time>'.repeat(45), 'background:#1644cc;color:white')), []);
+      assert.deepEqual(await opening(split('<p>' + labels.repeat(4) + '</p>', 'background:#173449;color:white')), []);
+      assert.deepEqual(await opening('<h1>Samples</h1>' + surplus), []);
+      assert.deepEqual((await opening('<h1>Samples</h1>' + labels.repeat(3))).map(f => f.code), ['busy-opening']);
+      await call('Emulation.clearDeviceMetricsOverride', {});
+      console.log('ok - opening advice measures visible groups, keeps grids, examples and dashboard controls intact');
+
       // Seek the same fixture in a page without converting it to a Blob first.
       const server = await serveFolder(root, { from: 5460, to: 5479 });
       try {
@@ -445,7 +486,7 @@ try {
     for (const code of ['image', 'resource', 'fragment', 'name', 'alt', 'eyebrow', 'ordinal', 'serif', 'mono-label', 'generic-copy', 'headline', 'contrast'])
       assert(widths(code).length, code + ' missing');
     const hint = bad.views[0].findings.find(f => f.code === 'headline').what;
-    assert.match(hint, /^3 lines\. Try more width, .*Keep the subject, verb and conditions/);
+    assert.match(hint, /^3 lines\. Aim for two at most\. Try more width, .*Keep the subject, verb and conditions/);
     const includes = (code, where) => bad.views[0].findings.some(f => f.code === code && f.where === where);
     assert(includes('italic', '#display') && includes('serif', '#display'), 'recognize an unmarked display paragraph');
     assert(includes('eyebrow', '#lead'), 'pre-title inside a heading');
@@ -458,6 +499,7 @@ try {
     write('type.html', '<main><h1 id="studio" style="font:12px Arial">Illustration Studio</h1>' +
       '<p id="display" style="margin:12px 0;font:56px/1 Arial">Open <em>at 9</em>?</p>' +
       '<div style="font:72px Arial">1,203 ms</div>' +
+      '<h2 style="font:36px Arial;height:100px"><b style="display:block;font:16px Arial">January</b></h2>' +
       '<time>01</time><data>02</data><output><span>03</span></output><p>24</p>' +
       '<h2 style="font:32px Arial"><span style="display:block">One</span><span style="display:block">Two</span></h2>' +
       '<div id="kicker" style="font-size:13px"><svg width="16" height="16" aria-hidden="true"></svg>Open source</div><h2>Features</h2>' +

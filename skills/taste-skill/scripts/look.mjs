@@ -16,8 +16,9 @@
   Opens fresh 1440, 390, 1024, 768 and 320 views. 320 also requests reduced motion.
   --quick uses 1440 and 390 for a revision. --at 320 checks just that preset, including tasks.
   Or use --at 820x1180 (width 280–1920, height 320–1440). Widths below 600 emulate touch.
-  --full adds --strip and estimates page depth for full websites and landing pages.
-  Review the section starts in views[].shape.bands against the sheet. Forms count once.
+  --full adds --strip and estimates page depth for full sites, landing pages and portfolios.
+  Check views[].shape.bands against the sheet. Forms count once. On wide screens also
+  inspect any framed split, small labels or crowded opening. These hints are advisory.
   --strip takes more scroll samples. Review headings lost over imagery and pinned visuals
   with little visible change. Stills cannot show playback. --wait 800 adds milliseconds
   before sampling each view (0 to 5000). A large visible aria-busy region gets up to
