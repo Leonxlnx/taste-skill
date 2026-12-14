@@ -89,6 +89,8 @@ node tools/pack.mjs
 
 For a new project, unpack the resulting `.taste-skill/design-taste-frontend-2.6.0.zip` and point your agent at its `SKILL.md`. This small build contains the current instructions, writing guide, direction library, local browser review, optional fonts and licenses. No global installation, account, API key or package install is required. The full clone also contains the earlier kit, assets, sub-skills and Claude Stop hook. You can point an agent directly at `skills/taste-skill/SKILL.md` there. Existing 2.5 kit builds should use the full clone.
 
+For writing on its own, unpack `.taste-skill/taste-copywriting-2.6.0.zip` and point your agent at the included `SKILL.md`. This package contains [Taste Copywriting](skills/taste-copywriting/SKILL.md) and its license. It needs no browser or scripts. The design package already includes the same writing guide.
+
 The scripts use **Node 22+** and **Chrome, Edge or Chromium**. Set `CHROME_PATH` for a nonstandard browser location. The checked page runs its own scripts and may load network assets. Only check trusted local projects. Keep screenshots private when a page contains private information. See [SECURITY.md](SECURITY.md).
 
 ## Install

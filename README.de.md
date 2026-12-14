@@ -87,6 +87,8 @@ node tools/pack.mjs
 
 Entpacke `.taste-skill/design-taste-frontend-2.6.0.zip` und verweise deinen Agenten auf die enthaltene `SKILL.md`. Für ein neues Projekt reicht dieses Paket. Wer schon mit dem 2.5-Kit arbeitet, nutzt den vollständigen Klon und die [Anleitung fürs Kit](skills/taste-skill/references/kit.md).
 
+Für Textaufgaben reicht `.taste-skill/taste-copywriting-2.6.0.zip`. Entpacke die Datei und verweise deinen Agenten auf die enthaltene `SKILL.md`. [Taste Copywriting](skills/taste-copywriting/SKILL.md) kommt ohne Browser und Skripte aus. Das Designpaket enthält dieselben Schreibregeln.
+
 ## Installation
 
 Die üblichen Installationsbefehle beziehen sich auf die veröffentlichte Version. Nutze für die Vorschau den Branch `v2.6` wie oben beschrieben.

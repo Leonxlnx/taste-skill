@@ -20,36 +20,47 @@ try {
   const version = JSON.parse(fs.readFileSync(path.join(repo, '.codex-plugin/plugin.json'))).version;
   const name = 'design-taste-frontend';
   const file = path.join(root, '.taste-skill', name + '-' + version + '.zip');
-  const bytes = fs.readFileSync(file);
+  const copyFile = path.join(root, '.taste-skill', 'taste-copywriting-' + version + '.zip');
+  const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   assert(bytes.length < 200000, 'keep the portable skill small');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
-  const end = bytes.length - 22;
-  const count = bytes.readUInt16LE(end + 10);
-  let pointer = bytes.readUInt32LE(end + 16);
-  assert.equal(bytes.readUInt32LE(end), 0x06054b50);
-  assert.equal(pointer + bytes.readUInt32LE(end + 12), end);
-  const entries = new Set();
-  for (let i = 0; i < count; i++) {
-    assert.equal(bytes.readUInt32LE(pointer), 0x02014b50);
-    const len = bytes.readUInt16LE(pointer + 28);
-    const offset = bytes.readUInt32LE(pointer + 42);
-    const filename = bytes.subarray(pointer + 46, pointer + 46 + len).toString('utf8');
-    assert.match(filename, /^design-taste-frontend\/(?:[\w-]+\/)*[\w-]+(?:\.[\w-]+)?$/);
-    assert(!entries.has(filename));
-    entries.add(filename);
-    assert.equal(bytes.readUInt32LE(offset), 0x04034b50);
-    assert.equal(bytes.subarray(offset + 30, offset + 30 + len).toString(), filename);
-    const start = offset + 30 + len;
-    const raw = inflateRawSync(bytes.subarray(start, start + bytes.readUInt32LE(pointer + 20)));
-    assert.equal(raw.length, bytes.readUInt32LE(pointer + 24));
-    assert.equal(crc32(raw), bytes.readUInt32LE(pointer + 16));
-    const dest = path.join(root, filename);
-    fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.writeFileSync(dest, raw);
-    pointer += 46 + len;
+  assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
+  assert(standalone.length < 4096);
+  function extract(bytes, prefix) {
+    const end = bytes.length - 22;
+    const count = bytes.readUInt16LE(end + 10);
+    let pointer = bytes.readUInt32LE(end + 16);
+    assert.equal(bytes.readUInt32LE(end), 0x06054b50);
+    assert.equal(pointer + bytes.readUInt32LE(end + 12), end);
+    const entries = new Set();
+    for (let i = 0; i < count; i++) {
+      assert.equal(bytes.readUInt32LE(pointer), 0x02014b50);
+      const len = bytes.readUInt16LE(pointer + 28);
+      const offset = bytes.readUInt32LE(pointer + 42);
+      const filename = bytes.subarray(pointer + 46, pointer + 46 + len).toString('utf8');
+      assert(filename.startsWith(prefix + '/'));
+      assert.match(filename.slice(prefix.length), /^\/(?:[\w-]+\/)*[\w-]+(?:\.[\w-]+)?$/);
+      assert(!entries.has(filename));
+      entries.add(filename);
+      assert.equal(bytes.readUInt32LE(offset), 0x04034b50);
+      assert.equal(bytes.subarray(offset + 30, offset + 30 + len).toString(), filename);
+      const start = offset + 30 + len;
+      const raw = inflateRawSync(bytes.subarray(start, start + bytes.readUInt32LE(pointer + 20)));
+      assert.equal(raw.length, bytes.readUInt32LE(pointer + 24));
+      assert.equal(crc32(raw), bytes.readUInt32LE(pointer + 16));
+      const dest = path.join(root, filename);
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      fs.writeFileSync(dest, raw);
+      pointer += 46 + len;
+    }
+    assert.equal(pointer, end);
+    return entries;
   }
-  assert.equal(pointer, end);
+  const entries = extract(bytes, name);
+  const extra = extract(standalone, 'taste-copywriting');
+  assert.deepEqual(extra, new Set(['taste-copywriting/SKILL.md', 'taste-copywriting/LICENSE']));
+  const count = entries.size;
   const skill = path.join(root, name);
   const fn = f => path.join(skill, 'scripts', f + '.mjs');
   const prompt = fs.readFileSync(path.join(skill, 'SKILL.md'), 'utf8');
@@ -59,6 +70,8 @@ try {
   assert(prompt.includes('](references/writing.md)'));
   const writing = fs.readFileSync(path.join(skill, 'references/writing.md'), 'utf8');
   const source = fs.readFileSync(path.join(repo, 'skills/taste-copywriting/SKILL.md'), 'utf8').replace(/\r\n/g, '\n');
+  assert.equal(fs.readFileSync(path.join(root, 'taste-copywriting/SKILL.md'), 'utf8'), source);
+  assert.deepEqual(fs.readFileSync(path.join(root, 'taste-copywriting/LICENSE')), fs.readFileSync(path.join(skill, 'LICENSE')));
   assert.match(source, /^---\nname: taste-copywriting\n/);
   assert.match(writing, /^# Taste Copywriting\n/);
   assert.equal(writing, source.slice(source.indexOf('# Taste Copywriting\n')));
@@ -108,7 +121,7 @@ try {
   const incomplete = spawnSync(process.execPath, [fn('look'), 'not-a-file'], { cwd: root, encoding: 'utf8', windowsHide: true, timeout: 15000 });
   assert.equal(incomplete.status, 2, 'look loads all its libraries and reaches validation');
   assert.match(incomplete.stderr, /^look: incomplete/);
-  console.log('ok - portable skill, ' + count + ' entries, ' + bytes.length + ' bytes, both CLIs load in isolation');
+  console.log('ok - portable skill, ' + count + ' entries, ' + bytes.length + ' bytes, standalone copywriting ' + standalone.length + ' bytes, both CLIs load in isolation');
 } finally {
   fs.rmSync(root, { recursive: true, force: true, maxRetries: 3 });
 }

@@ -87,6 +87,8 @@ node tools/pack.mjs
 
 解压 `.taste-skill/design-taste-frontend-2.6.0.zip`，告诉智能体解压后 `SKILL.md` 的位置。新项目只需要这个精简包。继续维护使用 2.5 工具包的项目时，请使用完整仓库和[工具包指南](skills/taste-skill/references/kit.md)。
 
+只需撰写或修改文案时，解压 `.taste-skill/taste-copywriting-2.6.0.zip`，告诉智能体 `SKILL.md` 的位置即可。[Taste Copywriting](skills/taste-copywriting/SKILL.md) 无需浏览器或脚本。设计包已包含同一份写作指南。
+
 ## 安装
 
 下方的常规安装命令适用于已发布的版本。试用 2.6 时，请按照上面的步骤获取 `v2.6` 分支。

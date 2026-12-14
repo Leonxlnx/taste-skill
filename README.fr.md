@@ -87,6 +87,8 @@ node tools/pack.mjs
 
 Décompressez `.taste-skill/design-taste-frontend-2.6.0.zip` et indiquez à votre agent où trouver le fichier `SKILL.md` extrait. Ce paquet suffit pour un nouveau projet. Pour poursuivre un projet commencé avec le kit 2.5, utilisez le dépôt complet et le [guide du kit](skills/taste-skill/references/kit.md).
 
+Pour la rédaction seule, décompressez `.taste-skill/taste-copywriting-2.6.0.zip` et indiquez à votre agent le fichier `SKILL.md` extrait. [Taste Copywriting](skills/taste-copywriting/SKILL.md) fonctionne sans navigateur ni script. Le paquet de design contient déjà les mêmes conseils de rédaction.
+
 ## Installation
 
 Les commandes d’installation habituelles concernent la version publiée. Pour tester la version 2.6, utilisez la branche `v2.6` comme indiqué ci-dessus.

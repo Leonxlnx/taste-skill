@@ -87,6 +87,8 @@ node tools/pack.mjs
 
 `.taste-skill/design-taste-frontend-2.6.0.zip`의 압축을 풀고 에이전트에 `SKILL.md` 파일의 위치를 알려 주세요. 새 프로젝트는 이 패키지만으로 시작할 수 있습니다. 기존 2.5 키트 프로젝트를 이어서 작업할 때는 저장소 전체를 복제하고 [키트 안내](skills/taste-skill/references/kit.md)를 참고하세요.
 
+문구만 작성할 때는 `.taste-skill/taste-copywriting-2.6.0.zip`의 압축을 풀고 에이전트에 `SKILL.md` 파일의 위치를 알려 주세요. [Taste Copywriting](skills/taste-copywriting/SKILL.md)은 브라우저나 스크립트 없이 사용할 수 있습니다. 디자인 패키지에도 같은 작성 지침이 들어 있습니다.
+
 ## 설치
 
 아래의 일반 설치 명령은 정식 배포 버전용입니다. 2.6을 미리 사용하려면 위의 절차에 따라 `v2.6` 브랜치를 받으세요.
