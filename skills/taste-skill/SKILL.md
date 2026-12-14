@@ -30,7 +30,7 @@ node "<skill>/scripts/direct.mjs" <kind> "<subject, distinctive facts, desired a
 
 Use `dashboard` for tools, `software` for their marketing, `portfolio` for work, `product` for goods, `place` for visits, `site` otherwise. For supplied material add `--media photo|film|work|model|ui|data|type`. For an open Latin font add `--type`. If 2–100 subjects suit the opening equally well, add `--pool N` with their count. Follow brief or contact sheet order, starting at 1. Skip on dashboards. No supplied media? Add `--invent` for an open product shape or a software demo that could serve different industries, including developer tools.
 
-**Build the spatial relationship in the first line.** Place what a visitor needs to see together at useful scale. Fit the words and menu to it. Keep this relationship visible in the finished view. If it conflicts with the brief or assets try `--variant 1`. Without Node derive it from two facts. Keep design notes off the page.
+**Build the spatial relationship in the first line.** Place related things together at useful scale. Fit the words and menu around them. If it conflicts with the brief or assets try `--variant 1`. Without Node derive it from two facts. Keep design notes off the page.
 
 **Sites.** Compose a still that explains the offer in three seconds. Let one subject dominate. A service can show a sample of what the client receives. Keep teaching, labels and controls for closer inspection. Carry the visitor's choice into the next step. Where navigation already leads to the next section, skip the jump button. Check the phone crop separately.
 
@@ -38,13 +38,13 @@ Use `dashboard` for tools, `software` for their marketing, `portfolio` for work,
 
 **Full websites, landing pages and portfolios.** Build at least **eight distinct sections**, opening included, unless asked for less. Answer this visitor's questions in order. Change the scale and placement of the evidence as the questions change. A form, gallery or comparison counts once. Exclude navigation, footer, dialogs and decorative breaks. Combine near repeats. Bring something from the opening back in the middle at a new scale or in a changed state. Use it to answer a harder question. End where the visitor can act with the last doubt answered.
 
-**Portfolio.** Show the work as its audience encounters it. Let one piece lead into the next. Make projects reachable by name or by sight. Skip the row of caption, counter and arrows. Keep proportions, credits and contact. Preserve position and any deliberate selection while browsing.
+**Portfolio.** Show the work as its audience encounters it. Let one piece lead into the next. Make projects reachable by name or by sight. Skip the row of caption, counter and arrows. Keep proportions, credits and contact. Keep browsing position. When someone picks a piece for an enquiry, store that choice separately. View another piece and recheck the draft.
 
 **Dashboard.** Start inside the task. Give the hardest comparison room. Keep labels, values, units and consequences together at reading size. Show why an action is blocked, the way forward and what changed after acting. Reconcile filters, counts and details. Keep focus and position on return. No section quota or decorative scenes.
 
 ## Craft
 
-- Set the real name, menu and heading together. For a suggested face copy its folder with its OFL, link `font.css` and use the named family. Check coverage. Start at native spacing, menu near 16px. Try `-0.02em` on large type if loose. Keep word gaps visible. Check accents between lines. Fit headings in two lines even on phones. Widen or resize before cutting meaning.
+- Set the real name, menu and heading together. For a suggested face copy its folder with its OFL, link `font.css` and use the named family. Check coverage. Start at native spacing, menu near 16px. Try `-0.02em` on large type if loose. Check word gaps, accents and line breaks. Keep numbers with their units. Fit headings in two lines even on phones. Resize before cutting meaning.
 - Let space do the grouping. Skip decorative lines. Omit arrows on links and buttons unless direction is the action. Avoid improvised wordmarks, giant repeated names, accent italics, decorative 01/02/03, eyebrows, uppercase mono labels, card trios, floating badges and glow. Serif only for a supplied identity or on request.
 - Take color from material. Keep UI icons one color. Avoid unrequested violet, neon or mustard on beige. Keep photographs supplied or licensed and consistent in light and grade. No generated pictures. Never mix photography and drawn illustration.
 - Keep controls, picture and results in sync. Animate the change that matters most. Keep a recognizable detail in view. Check where moving edges pass text, from start to finish and with reduced motion. Preserve native scrolling, touch and keyboard use. Every still must make sense.

@@ -168,6 +168,17 @@ Both planetarium prototypes worked around the preview server by fetching the ent
 
 The server now answers single byte requests for local video and audio. All 14 positions matched the in-memory reference, both when seeking from metadata and when starting with a decoded frame. We compared the clock and a hash of the decoded picture at 128 × 72. A small synthetic film in `tests/look.mjs` checks the pixels in both directions. The three source recordings stay out of the repository.
 
+## A visitor keeps looking after choosing
+
+Three portfolio builds changed the work named in an enquiry when the visitor browsed something else. One also hid their message until they returned to the original photo. Its three original browser paths had passed, including a preview of the intended print. Another build of the same brief already handled this correctly.
+
+We added a short instruction to store the choice separately and check the draft after browsing. Two fresh builds used the same requests, material and direction seeds as earlier print studio and photography runs. We entered a note, changed the visible work, opened the preview again and checked the exact text. Then we covered the combinations in the browser at 1440, 390 and 320 pixels.
+
+* The studio kept the chosen project across all nine spreads, for each of three projects. A deliberate replacement changed the reference and kept the note. This version refers to a project, so it does not support a request for a specific page.
+* The photographer kept the selected print and message across all eight photographs, for each of eight selections. Switching to a commission and back kept the two notes separate.
+
+These were local drafts. No enquiry was sent. The repeat only checks two cases. Both studio builds still chose a red and black eye for a silent film festival. That similarity matters even when the forms work.
+
 ## Keep testing the weaknesses
 
 * Compare the opening with peers even when the subject makes the usual setting feel inevitable. Include the headline formula, example data, light and silhouette. A mirror can survive a layout check.
