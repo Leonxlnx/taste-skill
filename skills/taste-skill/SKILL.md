@@ -28,11 +28,13 @@ For a new composition run once with Node 22+. Use positive facts in English. Des
 node "<skill>/scripts/direct.mjs" <kind> "<subject, distinctive facts, desired action>"
 ```
 
-Use `dashboard` for tools, `software` for their marketing, `portfolio` for work, `product` for goods, `place` for visits, `site` otherwise. For supplied material add `--media photo|film|work|model|ui|data|type`. For an open Latin font add `--type`. Without media add `--invent` only for an open product shape or an industry-neutral software demo.
+Use `dashboard` for tools, `software` for their marketing, `portfolio` for work, `product` for goods, `place` for visits, `site` otherwise. For supplied material add `--media photo|film|work|model|ui|data|type`. For an open Latin font add `--type`. No supplied media? Add `--invent` for an open product shape or a software demo that could serve different industries, including developer tools.
 
 **Build the spatial relationship in the first line.** Place what a visitor needs to see together at useful scale. Fit the words and menu to it. Keep this relationship visible in the finished view. If it conflicts with the brief or assets try `--variant 1`. Without Node derive it from two facts. Keep design notes off the page.
 
 **Sites.** Compose a still that explains the offer in three seconds. Let one subject dominate. A service can show a sample of what the client receives. Keep teaching, labels and controls for closer inspection. Carry the visitor's choice into the next step. Where navigation already leads to the next section, skip the jump button. Check the phone crop separately.
+
+**Software.** Name the task in the heading. With `--invent`, make the object in the sample the largest thing on screen. Build it in HTML and CSS if needed. Let its state show what the tool reveals or changes. A background or tiny icon fails this test. Keep detailed controls and measurements one step away unless requested.
 
 **Full websites, landing pages and portfolios.** Build at least **eight distinct sections**, opening included, unless asked for less. Plan the answers to this visitor's questions in order. A form, gallery or comparison counts once. Exclude navigation, footer, dialogs and decorative breaks. Go deeper with a real detail, a new state or a difficult case. Combine near repeats. Make the middle reveal something the opening could only suggest. Vary scale with importance. End where the visitor can act with the last doubt answered.
 

@@ -66,26 +66,26 @@ const studies = {
     "Use a visible construction detail to organize the opening. Make the finished item emerge from a physical relationship between two views. Be clear about any illustrative process."
   ],
   software: [
-    framing("Start with a scene from the customer's day. Set the promise in its quiet area. Carry one familiar object into the demo below.",
-      'Sample one color there for the controls.'),
-    framing("Put one useful input directly under a short invitation. Give it a real example that works untouched. Let the answer take over this space.",
-      'Make the field the clearest shape.'),
-    framing("Match one place in the old and new work. Reveal the change there on a single action. Keep the rest still.",
-      'Reserve strong contrast for what improves.'),
-    framing("Set the job in a short sentence. Let a product gesture resolve on one word where it matters. Show how to repeat it below.",
-      'Keep the menu quiet enough to read past.'),
-    framing("Use actual results to frame a quiet opening. Leave a gap that names the job. Let one result open into the tool.",
-      'Give the results their own colors.'),
-    framing("Make the thing a user sends a colleague the largest shape on the page. Put the pitch in its margins. Draw an exact part back into the tool that made it.",
-      'Take the ground from that work.'),
-    framing("Distil a result to one recognizable mark. Set the product purpose beside it. Expand the mark into a readable record further down.",
-      'Give it a single vivid ink on open space.'),
-    framing("Show the outcome of a difficult choice at full size. Hold back the alternatives until someone wants to change it.",
-      'Set the action against the calmest part.'),
-    framing("Show a single event crossing the opening. Pause where someone would need this tool. Let the example resume where the explanation begins.",
-      'Save the brightest spot for that event.'),
-    framing("Crop a working view to the one detail a customer cares about. Let it rise from the bottom edge under a precise claim. Widen it on the next scroll.",
-      'Give the preview a clear silhouette.')
+    framing("At the top, show one huge cropped detail of the result. Fit a low title across the width where the crop ends. Pull back to show its context.",
+      'Lift the detail out in one clear color.'),
+    framing("Put one usable input in the center. Fill the space on both sides with pieces of its actual answer. Update them on edit. Stack tightly on a phone.",
+      'Sample one color from that answer.'),
+    framing("Align two states of one detail along a tall seam. Tuck a compact heading into a quiet corner. Keep that point fixed while switching states.",
+      'Give each side its own ground.'),
+    framing("Let the result occupy a narrow gap between two lines of type across the opening. Grow that gap on use. Set the title together on narrow screens.",
+      'Carry a single ink across the gap.'),
+    framing("Start inside the customer's world. Make one object from the example big enough to touch opposite edges. Group the words in one quiet corner.",
+      'Take the ground from that object.'),
+    framing("Start on the output someone would send a colleague. Extend it off the left edge, with the short pitch on the right at the height of the key detail.",
+      'Keep the background of that work.'),
+    framing("Give the center to the most recognizable shape in one result. Place the purpose above and the action below. Pull back to its whole context on use.",
+      'Give it one vivid ink on open space.'),
+    framing("Stack related samples from top to bottom along one edge. Give the chosen example the entire space beside them below a short title.",
+      'Match the active sample to its detail.'),
+    framing("Let one event travel from high on the left to low on the right. Fit the words into the space it leaves. Pause exactly where this tool matters.",
+      'Reserve strong color for the turning point.'),
+    framing("Set the explanation on a tall strip at the right. Let a close-up of one decision reach under it. Hand the full width back to the tool below.",
+      'Continue one color into the margin.')
   ],
   portfolio: [
     framing('Build the transition around a shared shape in two actual works. Give each piece its own resting composition.',
@@ -277,7 +277,7 @@ function invention(kind, seed, variant) {
   const source = ranked(choices, 'source\n' + seed, s => s)[variant % choices.length];
   return kind === 'product'
     ? 'For a fictional design only, commit to this silhouette and setting. Show use without the obvious prop. ' + source
-    : 'If free to invent a demo, use this as sample content. Keep the product claim factual. ' + source;
+    : 'If free to invent a demo, build this at cover size. Show the change. Label the example. ' + source;
 }
 
 const material = {

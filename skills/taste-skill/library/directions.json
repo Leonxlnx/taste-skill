@@ -94,8 +94,8 @@
       "id": "time-cost",
       "cues": ["latency", "slow", "delay", "bottleneck", "trace", "tracing", "debugging", "profiling", "queue", "wartezeit", "langsam", "queues", "spans", "span", "slowest", "traces", "debug", "profiling tool", "opentelemetry", "latenz"],
       "join": "Leave the interval the person waits visibly uncompressed. Fit the explanation inside the time it refers to.",
-      "idea": "Say what developers can diagnose. Let them inspect a delay on one clock. Show where the time went.",
-      "test": "Do the units and durations reconcile? The longest bar need not be the bottleneck when work overlaps."
+      "idea": "Say what the tool can diagnose. Show what a person is waiting for. Reach the cause from that example in one step.",
+      "test": "Verify units and elapsed time. Which operations delay the result when work overlaps?"
     },
     {
       "id": "before-after",

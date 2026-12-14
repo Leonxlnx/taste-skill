@@ -164,6 +164,17 @@ for (let seed = 0; seed < 180; seed++) {
   intros.add(d.study);
 }
 assert.equal(intros.size, 10);
+// The job and its evidence survive the switch from an open to a supplied example.
+const webhook = 'inspect and retry one failed webhook delivery';
+const event = direct('software', webhook, { type: true, invent: true });
+assert.equal(event.id, 'trigger');
+assert.match(event.prompt, /cover size/);
+assert.match(event.prompt, /[Ll]abel the example/);
+const fixed = direct('software', webhook, { media: 'ui' });
+assert.equal(fixed.id, event.id);
+assert(!fixed.prompt);
+assert.match(fixed.material, /real interface/);
+assert(!direct('software', 'Edit subtitle timing on a short film').prompt);
 const productViews = Array.from({ length: 10 }, (_, variant) =>
   direct('product', 'running shoe', { variant, media: 'model' }).study);
 assert.equal(new Set(productViews).size, 10);
