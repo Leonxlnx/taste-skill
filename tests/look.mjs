@@ -341,11 +341,25 @@ try {
         const reply = await call('Runtime.evaluate', { expression, returnByValue: true });
         assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
         const view = reply.result.value;
-        const hints = view.findings.filter(f => ['framed-split', 'small-parts', 'busy-opening'].includes(f.code));
+        const hints = view.findings.filter(f => ['framed-split', 'small-parts', 'busy-opening', 'heading-gap'].includes(f.code));
         assert(hints.every(f => f.level === 'review'));
         assert(!JSON.stringify(hints).includes('secret-item'));
         return hints;
       };
+      const beside = (gap, copy = 'secret-item', other = '') =>
+        '<main style="display:flex;align-items:center">' +
+        '<h1 id="cover" style="font:60px/1 Arial;margin:0 ' + gap + 'px 0 0">Ship <span>today</span></h1>' +
+        '<p style="font:18px Arial">' + copy + '</p>' + other + '</main>';
+      const close = await opening(beside(3));
+      assert.deepEqual(close.map(f => [f.code, f.where]), [['heading-gap', '#cover']]);
+      assert.deepEqual((await opening(beside(-10))).map(f => f.code), ['heading-gap']);
+      assert.deepEqual(await opening(beside(21)), []);
+      assert.deepEqual(await opening(beside(0, '<span style="opacity:0">secret-item</span>')), []);
+      assert.deepEqual(await opening(beside(0), { kind: 'dashboard' }), []);
+      assert.deepEqual(await opening(beside(0).replace('display:flex', 'display:block')), []);
+      assert.deepEqual(await opening(beside(0).replace('margin:0', 'width:730px;margin:0')), []);
+      assert.deepEqual(await opening(beside(0).replace('<span>today</span>', '<span>today</span><br>at noon')
+        .replace('align-items:center', 'align-items:end').replace('at noon', 'at 4')), []);
       const labels = '<span>secret-item</span> '.repeat(14);
       const surplus = '<nav>' + labels.repeat(3) + '</nav><div hidden>' + labels + '</div>' +
         '<span style="position:absolute;left:-6000px">' + labels + '</span>' +

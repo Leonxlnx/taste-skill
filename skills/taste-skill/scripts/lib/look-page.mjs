@@ -297,6 +297,8 @@ export function inspectPage({ width, kind, full = false }) {
     const range = document.createRange();
     const parts = new Map();
     const wide = [];
+    const size = title && typeSize(title);
+    const lines = [], nearby = [];
     for (let n = 0; n < 3000; n++) {
       const node = tree.nextNode();
       if (!node) break;
@@ -310,13 +312,30 @@ export function inspectPage({ width, kind, full = false }) {
       const el = node.parentElement;
       if (el.closest(skip + ',script,style,noscript,template') || !visible(el)) continue;
       const item = el.closest('a,button,h1,h2,h3,p,label,summary,[role="button"],[role="heading"]') || el;
-      if (parts.has(item)) continue;
+      const lead = size >= 32 && title.contains(el);
+      const side = size >= 32 && !lead && !item.contains(title) && item.matches('p,a,button,summary,[role="button"]');
+      const group = lead ? lines : side ? nearby : null;
+      if (parts.has(item) && (!group || group.length >= 96)) continue;
       range.selectNodeContents(node);
       const r = range.getBoundingClientRect();
       if (r.width < 2 || r.height < 6 || r.top >= height || r.bottom <= 0 || r.right <= 0 || r.left >= innerWidth ||
           !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
-      parts.set(item, typeSize(el));
+      const px = typeSize(el);
+      if (!parts.has(item)) parts.set(item, px);
+      if (group && group.length < 96 && (lead ? px >= size * .75 : px < size * .75)) {
+        for (const line of range.getClientRects()) {
+          if (group.length >= 96) break;
+          if (line.width >= 2 && line.height >= 6 && line.top < height && line.bottom > 0 &&
+              line.left < innerWidth && line.right > 0) group.push(line);
+        }
+      }
     }
+    // Compare each line with separate, smaller text. The heading box can
+    // fill a column even when the words end far from the next paragraph.
+    if (lines.some(a => nearby.some(b =>
+      Math.max(a.left - b.right, b.left - a.right) < 8 &&
+      Math.min(a.bottom - a.height * .12, b.bottom) - Math.max(a.top + a.height * .12, b.top) > .3 * b.height)))
+      review('heading-gap', title, 'The heading and nearby text nearly touch. Check the actual lines. Give them space or stack them before changing the words.');
     const ink = [...parts];
     const fill = el => {
       for (let at = el; at; at = at.parentElement) {
