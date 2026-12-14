@@ -7,7 +7,7 @@
   Views 1440, 390, 1024, 768 and 320 (reduced motion). --quick uses 1440 and 390. Or --at 320.
   Custom --at 820x1180 (280–1920 wide, 320–1440 tall). Widths below 600 use touch.
   --full checks site depth and includes --strip for closer scroll samples.
-  --against path/to/report.json compares layouts. --wait 800 adds ms per view (0–5000).
+  --against path/to/report.json compares layouts across jobs. --wait 800 adds ms per view (0–5000).
   Use --assets folder [--name first] alone for sources.jpg, fonts.json and films.json
   as applicable. Up to 24 images, fonts or clips (4 MP4/WebM), 12 MiB each, 48 MiB total.
 
@@ -20,6 +20,7 @@
   ["tap","#map",20,70] and ["drag","#map",80,50,20,50] use integer percentages from top left.
   ["type","sample"] needs a focused text field. Use Tab, Shift+Tab, Enter, Escape, Space, Home, End
   or arrows (ArrowRight etc.). Avoid submissions, downloads, passwords and links beyond #anchors.
+  Drag a slider on touch. Tab to it to test keys. A tap can leave it unfocused.
   Open story.jpg and any task-N.jpg or motion.jpg listed in the report. Add --strip to retain scroll.
   Exit 1 for breakage or a failed step, 2 for an incomplete run, 0 otherwise. No taste score.
 */

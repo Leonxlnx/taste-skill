@@ -154,6 +154,23 @@ try {
     assert.deepEqual(focused.taskSheets, ['task-1.jpg']);
     sheets([narrow.image, 'story.jpg', ...focused.taskSheets]);
     console.log('ok - relative taps and diagonal drags on desktop and phone, blocked path through submit');
+    const range = '<!doctype html><html lang="en"><title>Time</title>' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<label>Time <input type="range" id="delay"></label><output>50</output>' +
+      '<script>const s=document.querySelector("input");s.oninput=()=>document.querySelector("output").value=s.value;' +
+      'if(innerWidth<600)s.onpointerdown=()=>setTimeout(()=>s.blur(),40)</script></html>';
+    fs.writeFileSync(path.join(root, 'range.html'), range);
+    const home = another('home', [['tap','#delay'],['key','Home'],['see','output','0 ms']]);
+    const tab = another('tab', [['key','Tab'],['see','#delay:focus'],['key','End'],['see','output','100']]);
+    const slider = await test(['range.html', '--quick', ...home, ...tab, '--json'], 1);
+    for (const v of JSON.parse(slider.stdout).views) {
+      assert.deepEqual(v.tasks.map(t => t.completed), [2, 4]);
+      const failed = v.findings.filter(f => f.code === 'task');
+      assert.equal(failed.length, 1);
+      assert.equal(failed[0].what.includes('slider'), v.width === 390);
+    }
+    console.log('ok - explain a missed slider key on touch without moving focus or changing the result');
+
     const pick = another('pick', [['tap','label:has(#choice)'],['see','#picked','Warm']]);
     const hidden = another('hidden', [['tap','#choice'],['see','#picked','Warm']]);
     write(valid);

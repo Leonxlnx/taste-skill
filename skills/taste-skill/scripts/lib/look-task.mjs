@@ -79,7 +79,7 @@ async function locate({ step, center }) {
     if ((query === 'Enter' || query === 'Space') && (blocked(active) ||
         (query === 'Enter' && active?.form && active.form.method !== 'dialog' && active.matches('input:not([type="button"])'))))
       return reason('Cannot activate a link, file, password or submit control.');
-    return {};
+    return { slider: active?.matches('input[type="range"]') };
   }
   if (op === 'type') {
     if (!active?.matches('textarea,input:not([type]),input[type="text"],input[type="search"]') ||
@@ -163,7 +163,7 @@ async function locate({ step, center }) {
       return reason('Use a local control. Links, files, password fields and submissions are excluded.');
     if (hit.closest('iframe,:disabled,[inert],[aria-disabled="true"]')) return reason('The control is unavailable.');
   }
-  return { path };
+  return { path, slider: target.matches('input[type="range"]') };
 }
 
 // Check the state the viewer actually lands on. Framework updates and RAF-driven
@@ -226,6 +226,7 @@ async function pointer(call, path, mobile) {
 export async function tryTask({ call, run, mobile, steps, capture, clock, view }) {
   const task = { steps: steps.length, completed: 0, checkpoints: [] };
   view.task = task;
+  let slider, missed;
   for (const [i, step] of steps.entries()) {
     const [op, arg] = step;
     const at = i + 1;
@@ -242,10 +243,16 @@ export async function tryTask({ call, run, mobile, steps, capture, clock, view }
       target = await run(locate, { step, center: false });
     }
     if (target.error) {
-      view.findings.push({ level: 'fix', code: 'task', where: 'step ' + at + ' (' + op + ')', what: target.error });
+      const hint = missed && op === 'see' && target.error.startsWith('Expected') ?
+        ' The slider lacked keyboard focus. Drag on touch or Tab to it before using keys.' : '';
+      view.findings.push({ level: 'fix', code: 'task', where: 'step ' + at + ' (' + op + ')', what: target.error + hint });
       await capture(at, true);
       break;
     }
+    // Touch can change a native range without focusing it. Observe, never
+    // manufacture focus. Only explain a failure on the following check.
+    missed = slider && op === 'key' && /^(Home|End|Arrow)/.test(arg) && !target.slider;
+    slider = mobile && (op === 'tap' || op === 'drag') && target.slider;
     if (op === 'tap' || op === 'drag') await pointer(call, target.path, mobile);
     if (op === 'key') await press(call, arg);
     if (op === 'type') await call('Input.insertText', { text: arg });
