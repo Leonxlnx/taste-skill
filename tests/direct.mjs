@@ -39,6 +39,10 @@ const briefs = [
   ['dashboard', 'Compare artwork revisions', 'review'],
   ['dashboard', 'Korrektur mehrerer Versionen', 'review'],
   ['dashboard', 'Compare orders and inventory against stock', 'reconcile'],
+  ['dashboard', 'Plan print jobs by proof approval and paper stock left after earlier jobs in the queue', 'allocation'],
+  ['dashboard', 'Allocate inventory across two warehouse orders, see who is short', 'allocation'],
+  ['dashboard', 'Waitlist for limited seats, move a group up or down', 'allocation'],
+  ['dashboard', 'Materialbestand nach Priorität auf Aufträge verteilen', 'allocation'],
   ['dashboard', 'Observability, live incidents, uptime monitoring, logs', 'live'],
   ['dashboard', 'Notification settings, exceptions per project in a film review app', 'preferences'],
   ['dashboard', 'Email preferences in a large support inbox of feedback and tickets', 'preferences'],
@@ -206,16 +210,17 @@ for (const [kind, rows] of Object.entries(directions)) {
   for (const row of rows) {
     assert(!ids.has(row.id), 'duplicate direction id ' + row.id);
     ids.add(row.id);
-    const terms = [...row.cues, ...(row.makers || [])];
+    const terms = [...row.cues, ...(row.makers || []), ...(row.actions || [])];
     assert.equal(new Set(terms).size, terms.length, row.id);
     for (const term of row.makers || []) assert.equal(direct(kind, term).id, row.id, term);
     assert.equal(Boolean(row.join), row.cues.length > 0, 'secondary use of ' + row.id);
     // Each entry must actually be reachable by its own supplied facts.
-    const facts = row.cues.join(', ') || 'Untitled';
-    const eligible = rows.filter(r => !r.cues.length || r.cues.some(c => (' ' + facts.replaceAll(',', '') + ' ').includes(' ' + c + ' ')));
+    const facts = [...row.cues, ...(row.actions || [])].join(', ') || 'Untitled';
+    const named = c => (' ' + facts.replaceAll(',', '') + ' ').includes(' ' + c + ' ');
+    const eligible = rows.filter(r => !r.cues.length || (r.cues.some(named) && (!r.actions || r.actions.some(named))));
     const taken = new Set();
-    // A named settings screen keeps its job. Exercise its alternate studies below.
-    const distinct = row.id === 'preferences' ? 1 : eligible.length;
+    // Explicit configuration and allocation tasks keep their job across layouts.
+    const distinct = ['preferences', 'allocation'].includes(row.id) ? 1 : eligible.length;
     for (let variant = 0; variant < distinct; variant++) {
       const d = direct(kind, facts, { variant, media: 'photo' });
       assert(!taken.has(d.id), 'repeated early ' + d.id);
@@ -351,6 +356,36 @@ for (const name of ['inbox for notifications', 'live monitoring and alerts', 'su
 }
 assert(!settingFrames.has(direct('software', prefs).study));
 
+// In a shared supply the operator needs the effect on other claims. Fit and
+// approval stay separate from the quantity. Avoid this advice for a stock audit.
+const allocationFrames = new Map();
+const press = 'jobs in a queue share paper stock, priority, proof approval, fit sheets to presses';
+for (let seed = 0; seed < 180; seed++) {
+  const d = direct('dashboard', press, { media: 'data', seed });
+  assert.equal(d.id, 'allocation');
+  assert.match(d.idea, /approval and fit/);
+  assert.match(d.test, /one unit short/);
+  assert(!d.link && !d.prompt && !proofFrames.has(d.study) && !settingFrames.has(d.study));
+  assert.deepEqual(d, direct('dashboard', 'proof approval, priority, stock for jobs in the queue, queue repeated', { media: 'data', seed }));
+  allocationFrames.set(d.study, (allocationFrames.get(d.study) || 0) + 1);
+  longest = Math.max(longest, Buffer.byteLength(printDirection(d)));
+}
+assert.equal(allocationFrames.size, 10);
+assert(Math.max(...allocationFrames.values()) < 36);
+assert.deepEqual(new Set(Array.from({ length: 10 }, (_, variant) =>
+  direct('dashboard', press, { media: 'data', variant }).study)), new Set(allocationFrames.keys()));
+for (const name of ['Review queue for stock images and versions', 'Compare inventory against orders',
+  'Monitor stock prices with a priority feed', 'Stock audit with approvals and low stock alerts',
+  'Set the reorder point for inventory', 'Waitlist for reservations', 'Support queue for a warehouse']) {
+  for (let variant = 0; variant < 10; variant++) {
+    const d = direct('dashboard', name, { variant });
+    assert(d.id !== 'allocation' && !allocationFrames.has(d.study), name);
+  }
+}
+assert.equal(direct('dashboard', 'compare versions of stock photos in a review queue', { media: 'work' }).id, 'review');
+assert.equal(direct('dashboard', 'Notification settings for a stock allocation queue').id, 'preferences');
+assert(!allocationFrames.has(direct('software', press).study));
+
 // Color can vary with the point of view. Keep interface and data surfaces neutral,
 // and leave product treatments to the physical material. Compare sets because a
 // different media input deliberately changes the order of the same scenes.
@@ -450,7 +485,7 @@ for (const kind of ['place', 'site']) {
 const bySize = (a, b) => Buffer.byteLength(b) - Buffer.byteLength(a);
 let bound = 0;
 for (const [kind, rows] of Object.entries(directions)) {
-  const studies = kind === 'dashboard' ? [...reportFrames.keys(), ...proofFrames.keys(), ...settingFrames.keys()] : [];
+  const studies = kind === 'dashboard' ? [...reportFrames.keys(), ...proofFrames.keys(), ...settingFrames.keys(), ...allocationFrames.keys()] : [];
   const details = [];
   for (const media of [undefined, 'photo', 'film', 'work', 'model', 'ui', 'data', 'type']) {
     for (let variant = 0; variant < 18; variant++) {
@@ -464,7 +499,7 @@ for (const [kind, rows] of Object.entries(directions)) {
   const material = details.sort(bySize)[0];
   const link = { text: rows.map(r => r.join || '').sort(bySize)[0] };
   for (const row of rows) {
-    const cues = [...row.cues, ...(row.makers || [])].sort(bySize).slice(0, 3);
+    const cues = [...row.cues, ...(row.makers || []), ...(row.actions || [])].sort(bySize).slice(0, 3);
     for (const example of [null, ...(row.studies || [])]) {
       const note = printDirection({ ...row, cues, study, link, material, ...example });
       bound = Math.max(bound, Buffer.byteLength(note));

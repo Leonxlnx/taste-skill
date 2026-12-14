@@ -327,6 +327,14 @@
       "test": "Try a collision and a date boundary. Preserve the active day and resource on narrow screens, with an alternative to dragging."
     },
     {
+      "id": "allocation",
+      "cues": ["stock", "inventory", "supplies", "paper supply", "shared supply", "shared capacity", "limited seats", "shared equipment", "limited resources", "bestand", "vorrat", "kontingent", "materialbestand"],
+      "actions": ["allocate", "allocating", "allocation", "reserve", "waitlist", "waiting list", "queue", "queued", "priority", "priorities", "prioritize", "prioritise", "job order", "reorder jobs", "zuteilen", "verteilen", "reservieren", "warteliste", "warteschlange", "reihenfolge", "priorität"],
+      "join": "Keep each claim beside its share of the common supply.",
+      "idea": "Show who gets what and what is left. Keep approval and fit separate from a shortage. Show who would lose their share before a change.",
+      "test": "Try an exact fit and one unit short. Change the order. Recalculate affected items from the original supply. Undo and check totals and focus."
+    },
+    {
       "id": "reconcile",
       "cues": ["invoice", "invoices", "transactions", "ledger", "expenses", "balance", "statements", "billing", "payouts", "orders", "stock", "inventory", "fulfillment", "rechnungen", "bestand"],
       "join": "Keep the mismatch and the entry that explains it aligned through correction. Quantities must still balance when filtered.",

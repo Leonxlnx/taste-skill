@@ -167,6 +167,20 @@ const studies = {
   ]
 };
 
+// A waiting list for a shared supply has different constraints from a calendar.
+const allocations = [
+  'Give each supply a column. Align demands in priority order. Put the remaining amount beside each claim. Make the first shortfall easy to locate.',
+  'Open on a shortage. Bring the claims competing for that supply together under its balance. Keep their place in the full order visible.',
+  'Start with parallel queues sharing one priority scale. Show the common balance above them. Connect each change to the claims it displaces.',
+  'Turn the priority list into a running balance. After each entry show what it consumes and what remains. Keep the last possible fit in view.',
+  'Make a narrow strip for each supply across the workspace. Show what takes up its capacity. Select a share to work with the related entries below.',
+  'Give each destination a column. Line them up with demand on the left. At each intersection show whether the item fits and why.',
+  'Give the selected item room to try another position. Compare the current and proposed balances in place. Name everyone affected.',
+  'Open an item in place. Show who needs the same supply in what order. Keep the initial and remaining amounts together.',
+  'Put the queue across the top. Below it, align the running balance of each supply with the items that consume it. Pair names and quantities on phones.',
+  'Separate the work ready to go from the items held back. Keep the original priorities. Put the smallest change that helps beside each obstacle.'
+];
+
 // A generic instruction about stable scroll position didn't change the opening of a
 // reporting tool. Keep the interaction constraints. Give the data a spatial argument.
 const readings = [
@@ -335,6 +349,13 @@ export function direct(kind, brief, { media, invent = false, type = false, varia
       row.makers ? [...row.makers, ...row.cues] : row.cues;
     const hits = terms.filter(cue => facts.includes(' ' + cue + ' '));
     if (row.id === 'preferences' && inherits && facts.includes(' alerts ')) hits.push('alerts');
+    // Stock counts alone describe inventory. A competing claim changes the
+    // task. Use catalog order to keep the result stable under a paraphrase.
+    if (row.actions && hits.length) {
+      const action = row.actions.find(cue => facts.includes(' ' + cue + ' '));
+      if (!action || / stock (images?|photos?|footage|prices?|market) /.test(facts)) hits.length = 0;
+      else hits.splice(1, 0, action);
+    }
     return { ...row, hits };
   }).filter((row) => !row.cues.length || row.hits.length);
   // A brand rename, word order or repeated term should not redraw a recognized problem.
@@ -348,17 +369,18 @@ export function direct(kind, brief, { media, invent = false, type = false, varia
   const sorted = ranked(options, seed, row => row.id);
   const order = kind === 'portfolio' ? portfolioOrder(sorted, media) :
     sorted.sort((a, b) => Math.min(3, b.hits.length) - Math.min(3, a.hits.length));
-  const choice = settings || order[variant % order.length];
+  const allocation = options.find(row => row.id === 'allocation');
+  const choice = settings || allocation || order[variant % order.length];
   // One decision must explain two independent facts. "Hotel" also matches an interior,
   // but cannot carry a second idea by itself. A bare fallback doesn't imply capabilities.
-  const other = choice.id !== 'preferences' && choice.hits.length && order.find(row => row.id !== choice.id &&
+  const other = !['preferences', 'allocation'].includes(choice.id) && choice.hits.length && order.find(row => row.id !== choice.id &&
     row.hits.some(hit => !choice.hits.some(h => (' ' + h + ' ').includes(' ' + hit + ' ') ||
       (' ' + hit + ' ').includes(' ' + h + ' '))));
   const project = seed + '\n' + frameSeed;
   const visualRevision = choice.id === 'review' && ['work', 'photo', 'ui'].includes(media) &&
     / (revisions?|revised|versions|before and after|versionen|überarbeitung|entwürfe) /.test(facts);
   const scopedRules = choice.id === 'preferences' && scoped;
-  const modes = scopedRules ? rules : visualRevision ? revisions :
+  const modes = choice.id === 'allocation' ? allocations : scopedRules ? rules : visualRevision ? revisions :
     choice.id === 'investigate' && media === 'data' ? readings :
     media === 'photo' && !['dashboard', 'software'].includes(kind) ? photos : studies[kind];
   const frames = ranked(modes, 'view\n' + project, (s) => s.scene || s);
