@@ -36,7 +36,7 @@ export function readTask(file) {
       continue;
     }
     if (args.length && !(op === 'see' && args.length === 1 && text(args[0]))) throw bad();
-    if (!['key', 'type', 'see'].includes(op) || (op === 'key' && !Object.hasOwn(keys, value))) throw bad();
+    if (!['key', 'type', 'see', 'scroll'].includes(op) || (op === 'key' && !Object.hasOwn(keys, value))) throw bad();
     if (op === 'see') checks++;
   }
   if (checks < 1 || checks > 8) throw Error('Include 1–8 visible checkpoints with see.');
@@ -152,6 +152,10 @@ async function locate({ step, center }) {
   if (!target) return reason(matches.length === 1 && styled(matches[0]) ? labelHint :
     'No visible target. Check the selector and responsive state.');
   if (blocked(target) || blocked(target.control)) return reason('Use a local control. Links, files, password fields and submissions are excluded.');
+  if (op === 'scroll') {
+    target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+    return {};
+  }
   if (target.matches(':disabled,[aria-disabled="true"]') || target.closest('[inert]')) return reason('The control is unavailable.');
   if (center) {
     const r = target.getBoundingClientRect();
@@ -270,7 +274,7 @@ export async function tryTask({ call, run, reopen, mobile, steps, capture, clock
     const end = Date.now() + 2200;
     let target = await run(locate, { step, center: true });
     while (target.error && !target.error.startsWith('Invalid') &&
-        (op === 'see' || op === 'tap' || op === 'drag') && Date.now() < end) {
+        ['see', 'tap', 'drag', 'scroll'].includes(op) && Date.now() < end) {
       await pause(100);
       target = await run(locate, { step, center: true });
     }

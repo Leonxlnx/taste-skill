@@ -28,6 +28,7 @@ try {
   for (const bad of [false, null, {}, [], [null], [['tap']], [['key', 'constructor']], [['tap', ' ']],
     [['reopen'], ['see','body']], [['see','body'], ['reopen', 'x'], ['see','body']],
     [['tap','#start'], ['reopen'], ['reopen'], ['see','body']],
+    [['scroll',' '],['see','body']], [['scroll','#copy','x'],['see','#copy']],
     [['click', 'h1']], [['see', '#title', false]], [['see', 'x'.repeat(241)]],
     [['type', 'word'], ['tap', '#end']], [['see', 'h1'], ['key', 'Enter']],
     ...[['tap', '#target', 10], ['tap', '#target', 0, '10'], ['drag', 'x', 30, 40, 30, 40],
@@ -44,6 +45,8 @@ try {
   const restart = [['see','body'],['reopen'],['see','body']];
   write(restart);
   assert.deepEqual(readTask(file), restart);
+  write([['scroll','#copy'],['see','#copy:disabled']]);
+  assert.deepEqual(readTask(file), [['scroll','#copy'],['see','#copy:disabled']]);
   write(valid);
   assert.deepEqual(readTask(file), valid);
   for (const extra of [[], ['--strip', '--task', file]]) {
@@ -124,6 +127,25 @@ try {
       assert.equal(v.findings.filter(f => f.code === 'task' && f.level === 'fix').length, 2);
     }
     console.log('ok - hidden second line and a label that scrolls out of a panel before it settles');
+
+    const later = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<button id="first">Start</button><div style="height:130vh"></div>' +
+      '<section style="height:180px;overflow:auto"><div style="height:115vh"></div>' +
+      '<button disabled id="pay">Ready to copy</button><div style="height:72vh"></div></section>' +
+      '<div style="height:115vh"></div><button id="end">Return</button>' +
+      '<script>document.getElementById("end").onclick=e=>{e.target.textContent="Changed"}</script>';
+    fs.writeFileSync(path.join(root, 'later.html'), later);
+    const readBelow = another('read', [['scroll','#pay'],['see','#pay:disabled','Ready to copy'],
+      ['scroll','#end'],['see','#end','Return'],['tap','#end'],['see','#end','Changed']]);
+    const noMove = another('no-move', [['see','#pay:disabled']]);
+    const multiple = another('multiple', [['scroll','button'],['see','#first']]);
+    const scrolled = await test(['later.html','--quick', ...readBelow, ...noMove, ...multiple, '--json'], 1);
+    for (const v of JSON.parse(scrolled.stdout).views) {
+      assert.deepEqual(v.tasks.map(t=>t.completed), [6,0,0]);
+      assert.deepEqual(v.tasks[0].checkpoints, [2,4,6]);
+      assert.equal(v.findings.filter(f => f.code === 'task' && f.level === 'fix').length, 2);
+    }
+    console.log('ok - scroll nested content without activation, preserve visible checks and reject ambiguity');
 
     const sheets = files => {
       for (const name of files) {

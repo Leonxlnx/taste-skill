@@ -16,7 +16,7 @@
   --task steps.json tests a flow at 1440 and 390 or --at. Up to three --task files, fresh contexts.
   [["tap","#edit"],["see","dialog[open]","Shipping"],["key","Escape"],["see","#edit:focus"]]
   End with see. Up to 24 steps and 8 checks. Use visible CSS targets and labels for hidden
-  radios. To check a phrase with see, bring it into view first.
+  radios. ["scroll","#total"] brings one target into view. Check it with see.
   ["reopen"] once between steps opens the original file in a new tab with this task's local storage.
   ["tap","#map",20,70] and ["drag","#map",80,50,20,50] use integer percentages from top left.
   ["type","sample"] needs a focused text or search field. Use ["type","245.5"] for a number field.
