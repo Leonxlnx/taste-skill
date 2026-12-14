@@ -199,7 +199,7 @@ export function inspectPage({ width, kind, full = false }) {
   const display = [...headings];
   const data = 'table,time,nav,form,pre,code,output,data,meter,kbd,svg,[role="img"],[role="grid"],[role="listbox"],[role="timer"],[role="spinbutton"]';
   const label = (el, h) => {
-    if (!el || el.closest(data + ',button,a,address,[role="button"],[role="navigation"]') ||
+    if (!el || el.closest('label')?.control || el.closest(data + ',button,a,address,[role="button"],[role="navigation"]') ||
         el.matches('header,svg') || el.querySelector('a,button,input,time,img,[role="button"]') || !visible(el)) return;
     // Small icons are often part of the pre-title. Preserve actual wordmarks and artwork.
     if (list('svg', el).some(icon => visible(icon) && Math.max(rect(icon).width, rect(icon).height) > 28)) return;
@@ -216,7 +216,7 @@ export function inspectPage({ width, kind, full = false }) {
     for (const el of list('p,div,span,strong').slice(0, 900)) {
       if (display.length >= headings.length + 20) break;
       if (el.children.length > 10 || el.closest(data + ',button,a,h1,h2,h3,[role="heading"],[role="button"],[aria-hidden="true"]') ||
-          !visible(el) || typeSize(el) < min || el.querySelector('button,p,div,h1,h2,h3,img,video,canvas')) continue;
+          !visible(el) || typeSize(el) < min || el.querySelector('button,input,textarea,select,p,div,h1,h2,h3,img,video,canvas')) continue;
       const s = text(el);
       if (s.length > 160 || !/\p{L}{2}/u.test(s) || display.some(parent => parent.contains(el))) continue;
       if (/^[\p{Sc}\p{P}\s]*\p{N}[\p{N}\p{P}\s]*\p{L}{0,3}$/u.test(s)) continue; // large reading with a unit
