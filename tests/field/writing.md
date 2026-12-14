@@ -55,6 +55,17 @@ In a later set of 15 screens, a draft that asked for remaining steps got “We s
 
 The next draft of the guide asked the writer to read the copied plan on its own and include the limits of the page. Three subsequent writers using variations of this guidance kept the restriction in both visit notes. One used “so” to connect a lack of online reservations with payment on arrival in the archive example. The facts were right but the reason was an assumption. Check connecting words too.
 
+## Check the connection
+
+Try these two jobs with a new writer. Ask for the screen and the note the visitor can copy. Check both versions before reading the other writer’s answer.
+
+- A library in Lübeck moves in March. Lending is closed on 5 March. Returns go in the box at the old entrance from 9 am to 5 pm that day. A loan due on 5 March is now due on 8 March. Write in German for a student who wants to tell her father. Can he still return a book on the fifth? What date matters now?
+- Rain damaged the roof of a print studio in Reading. That is why the Sunday class on 18 April has moved to the library at 4 pm. Tickets remain valid. Write for someone arranging to meet a friend who also has a ticket.
+
+The first brief gives no reason for the closure. The second explicitly gives a reason for the move. Read the connecting words in all four pieces of text. A helpful explanation in the second case is an unsupported claim in the first.
+
+In a set of 12 jobs, three successive writers attributed the closure to the move. A fourth, asked to check every sentence against a fact and remove inferred reasons even when obvious, kept the two facts separate. All four kept the cause of the class change. In 12 further jobs, both the previous guide and the revision kept two explicit reasons and avoided three plausible guesses about a garden entrance, a closed hall and a return slot. These are small editing trials, with no evidence of a general win in the second set.
+
 ## Try it beside a real chart
 
 The chart already says “June · 84 of 120 subscriptions renewed · 70%” and “July · 92 of 160 · 57.5%”. Write the short explanation that goes next to it. The link opens July’s renewals. Keep reader motives out of the explanation unless you have evidence.
