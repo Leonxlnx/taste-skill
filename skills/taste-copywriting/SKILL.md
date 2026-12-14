@@ -8,21 +8,21 @@ description: >-
 
 # Taste Copywriting
 
-## Say what you mean
+## Start with the reader
 
-Privately answer the visitor's first question as you would in a conversation. **Use the answer as the heading.** Name the service or the task people came for. For a portfolio, say what the person makes. For a problem, lead with its effect. A person hearing just those words should know the point. Cut the setup question, slogan, pun and invitation to explore.
+Answer the visitor's first question as you would in a conversation. **Use the answer as the heading.** Say what someone gets, can do or needs to fix. For a portfolio, say what the person makes. Skip slogans, puns, setup questions and invitations to explore.
 
-Add a short sentence that resolves the biggest doubt about taking the next step. Keep a second only if it prevents a mistake. Move the rest to the step it affects. Keep both halves of an offer together, including conditions on prices and deadlines. Never drop a qualification to fit a line. Change the layout first.
+Add the one fact they need next. Keep a second sentence only if it prevents a mistake. Keep conditions next to the offer, especially prices, deadlines and limits. Move other details to the step they affect. Change the layout before cutting meaning.
 
-Aim for B2 English. Use everyday nouns and specific verbs. Keep technical terms the reader uses. For other languages write like a local. In German, stick with du or Sie throughout and use local dates, times and prices. Respect supplied names and approved wording.
+Use B2 English. Say who does what in everyday words. Keep terms the reader uses, including familiar technical ones. Put the subject and verb close together. In other languages write like a local. In German, use du or Sie consistently and local formats for dates, times and prices.
 
 ## Help them act
 
-* Use the nouns people look for in the menu. Label the button with what happens next. Use a short verb and object. If a click opens a review, keep “Send” for the step that sends.
-* For an error or empty result, explain what happened, what remains and how to continue. Say why only when you know.
-* For a comparison, state what changed for whom and when. If counts and rates tell different stories, explain both in ordinary words. Keep compatible units together.
-* For a longer page, give each section a fresh fact, example or decision. Drop the recap and the clever closing line.
+* Use familiar nouns in menus. Give a button a short verb and object that name the next step. Keep articles that make it sound natural. Save “Send” for the step that sends.
+* In an error or empty result, say what happened, what remains and how to continue. Give a reason only when known. Name the operation being retried. Use the infinitive on German buttons.
+* For comparisons, say what changed for whom and when. If counts and rates tell different stories, explain both. Keep compatible units together.
+* Give each section a fresh fact, example or decision. End where the visitor can act with the last doubt answered. If the next step is missing, finish with what works here. Skip the closing slogan and the button back to the start.
 
-Read the heading, next sentence and button together without the design. Cut repeats. Recheck after fitting the phone layout. Check every claim against the brief and working interface, including what happens after a click. Never invent outcomes, commands, urgency or proof. Label samples. Flag missing information to the author.
+Read the heading, next sentence and button without the design. Cut repeats. Recheck on the phone. Match claims and clicks to the brief and working interface. Respect approved wording. Treat speed goals as design requirements. Show the steps without promising a time. Never invent outcomes, commands, urgency or proof.
 
-Return the requested words in place. Keep explanations separate.
+Write the requested words in place. Label a sample once in plain language. Keep design notes and missing inputs in a separate message to the author.

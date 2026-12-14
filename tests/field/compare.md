@@ -14,6 +14,8 @@ Start with a single physical product and a software landing page. Hold back a po
 
 Keep every build, including timeouts and broken ones. Log builder minutes separately from checker seconds, instruction volume separately from generated code, and any extra resources. A word count measures reading load. Only report token counts with the tokenizer named. Do not extrapolate cost or quality from either.
 
+When judging the words, [read the page without the design](writing.md). Compare the first and last actions with what the page can actually do.
+
 ## Look before you vote
 
 For complete websites and landing pages, run `look.mjs index.html --kind site --full` with the actual kind. List the decisions or discoveries in page order as you inspect the strip. Look for at least eight independent sections including the opening, unless the brief asks for a shorter format. Count a purchase form once even if it has separate fields for size, date and gift options. Count a gallery once even if its thumbnails stack on a phone. Do not count the header, footer or dialogs.
