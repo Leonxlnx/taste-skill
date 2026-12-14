@@ -572,13 +572,21 @@ try {
       '<a href="#end">Plan</a></nav></header>' +
       '<nav><a href="#first" style="padding:5px 8px">Morning</a><button type="button">Afternoon</button></nav>' +
       '<nav style="gap:0"><a href="#x"><span>First</span><strong>View</strong></a>' +
-      '<a href="#y" style="opacity:0">Hidden</a><a href="#z"><span>Last</span>  </a> <a href="#n" style="padding-left:12px">   Day</a></nav>');
+      '<a href="#y" style="opacity:0">Hidden</a><a href="#z"><span>Last</span>  </a> <a href="#n" style="padding-left:12px">   Day</a></nav>' +
+      '<nav id="repeated"><a href="#town">Print size ↓</a><a href="#time">Studio <i>↓</i></a><a href="#x">Enquiry ↓</a></nav>' +
+      '<nav><a href="#town">↑ Back</a><a href="#x">↓</a><a href="#y" style="opacity:0">Next ↓</a></nav>' +
+      '<style>.down a::after{content:"↘"}@media(max-width:600px){.down{display:none}}</style>' +
+      '<div role="navigation" id="type" class="down"><a href="#x">Books</a> <a href="#y">Signs</a></div>' +
+      '<nav><a href="other.html">Index ↗</a><a href="second.html">Shop ↗</a></nav>' +
+      '<p><a href="#town">Office ↓</a> <a href="#time">Library ↓</a></p>');
     await run(['menu.html', '--quick', '--name', 'menu'], 0);
     for (const { width, findings } of read('menu').views) {
       assert.deepEqual(findings.filter(f => f.code === 'menu-gap').map(f => f.where),
         width < 600 ? ['#word'] : []);
+      assert.deepEqual(findings.filter(f => f.code === 'menu-arrows').map(f => f.where),
+        width < 600 ? ['#repeated'] : ['#repeated', '#type']);
     }
-    console.log('ok - touching menu labels in separate controls, including mixed typography and hidden text');
+    console.log('ok - menu spacing and arrows on repeated local links, skipping hidden and unrelated controls');
 
     write('type.html', '<main><h1 id="studio" style="font:12px Arial">Illustration Studio</h1>' +
       '<p id="display" style="margin:12px 0;font:56px/1 Arial">Open <em>at 9</em>?</p>' +

@@ -74,9 +74,21 @@ export function inspectPage({ width, kind, full = false }) {
     if (el.id && ids.has(el.id)) review('duplicate-id', el, 'This id is repeated. Check labels, fragment links and controls.');
     ids.add(el.id);
   }
+  const decorated = new Map();
   for (const a of rendered('a[href]')) {
     const href = a.getAttribute('href').trim();
     if (/^#(?![!/?])[^:]+$/.test(href) && !/^#top$/i.test(href)) {
+      const group = !ui && a.closest('nav,[role="navigation"],header');
+      if (group && !a.closest('[inert],[aria-hidden="true"]') &&
+          a.checkVisibility({ opacityProperty: true }) && /\p{L}/u.test(text(a))) {
+        const arrow = /^[←-↙⟶➜]|[←-↙⟶➜]$/u;
+        if (arrow.test(text(a)) || ['::before','::after'].some(p =>
+          arrow.test(getComputedStyle(a, p).content.replace(/["'\s]/g, '')))) {
+          const n = (decorated.get(group) || 0) + 1;
+          decorated.set(group, n);
+          if (n === 2) review('menu-arrows', group, 'Several section links have arrows. Try the labels alone. Keep direction cues that change the meaning.');
+        }
+      }
       let target = href.slice(1);
       try { target = decodeURIComponent(target); } catch { /* malformed fragment */ }
       if (!ids.has(target) && !document.getElementsByName(target).length)
