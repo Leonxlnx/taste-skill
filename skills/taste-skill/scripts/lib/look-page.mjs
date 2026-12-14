@@ -149,6 +149,9 @@ export function inspectPage({ width, kind, full = false }) {
     // Small icons are often part of the pre-title. Preserve actual wordmarks and artwork.
     if (list('svg', el).some(icon => visible(icon) && Math.max(rect(icon).width, rect(icon).height) > 28)) return;
     const words = clean(el.innerText || '');
+    // A description between a heading and a price can look like a pre-title.
+    if (!headings.includes(h) && el.matches('p') && /[.!?。！？]$/.test(words) &&
+        el.previousElementSibling?.matches('h1,h2,h3,[role="heading"]')) return;
     if (rect(el).right <= rect(h).left || rect(el).left >= rect(h).right || !/\p{L}/u.test(words)) return;
     if (typeSize(el) <= 0.72 * typeSize(h) && rect(el).height < 46 && words.length < 65)
       review('eyebrow', el, 'Small label above a heading. Remove the pre-title and put any useful fact where it changes a decision.');

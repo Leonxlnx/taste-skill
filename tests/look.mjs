@@ -550,12 +550,15 @@ try {
       '<div style="font-size:13px"><svg width="110" height="22"></svg>Studio</div><h2>People</h2>' +
       '<div role="button" style="font-size:13px">Filters</div><h2>Collection</h2>' +
       '<div style="font-size:13px"><svg width="20" height="20"><title>Star</title></svg></div><h2>Work</h2>' +
+      '<section><h3>On our servers</h3><p style="font-size:16px">We host the service for you.</p>' +
+      '<strong style="font:40px Arial">From $20 a month</strong></section>' +
+      '<section><h3>Your team</h3><p id="actual" style="font-size:16px">Plans for teams</p><h2 style="font-size:44px;margin:0">Pricing</h2></section>' +
       '<button style="font-size:52px">Preview <i>work</i></button></main>');
     await run(['type.html', '--quick', '--name', 'type'], 0);
     for (const view of read('type').views) {
       const by = code => view.findings.filter(f => f.code === code);
-      assert.deepEqual(by('eyebrow').map(f => f.where).sort(), ['#kicker', '#studio'],
-        'include icon plus text, skip artwork, controls and SVG titles');
+      assert.deepEqual(by('eyebrow').map(f => f.where).sort(), ['#actual', '#kicker', '#studio'],
+        'keep real pre-titles, skip price descriptions, artwork, controls and SVG titles');
       assert.deepEqual(by('italic').map(f => f.where), ['#display']);
       assert.deepEqual([...by('ordinal'), ...by('headline')], [], 'preserve data and two-line type');
       assert(view.shape.heading[3] > 4 && view.shape.question && view.shape.numbered, 'use the display line for composition, skip big readouts');
