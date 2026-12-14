@@ -270,6 +270,19 @@ const rules = [
   'Navigate the form by exception. Pair each with its effect and a way back to the default.'
 ];
 
+const crops = [
+  'Keep the full original visible. Light only the chosen area. Put format controls below the image.',
+  'Lay out the real publication on white. Edit the image in place. Put other formats in the margin.',
+  'Place formats side by side at equal height. Work directly in each. Leave the sides clear of panels.',
+  'Use the whole width for the active view. Put settings on a lower shelf. Keep other outputs visible there.',
+  'Give originals one edge. Open the selected one over a dark table with tools just outside the active corner.',
+  'Fit the whole source above the outputs. Draw each boundary on the source. Emphasize only the active one.',
+  'Start with the narrowest view. Keep the wide one aligned with its focal point. Bring controls to the shared edge.',
+  'Show the results at reading size. Edit inside the one selected. Return to the group with the change in place.',
+  'Keep a page proof on a light desk. Let the original extend beyond its mask during an edit.',
+  'Arrange outputs in reading order. Expand one in place. Keep its tools and exact size beside it.'
+];
+
 // A single approval need not have revisions.
 const revisions = [
   'List requested changes. Pair each note with two readable details at equal scale. Open the full work in place.',
@@ -479,7 +492,16 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
   const event = session(kind, media, facts);
   const measure = !media && !invent && !event && dimension(kind, facts);
   const focus = event ? (kind === 'site' ? 'live-date' : 'calendar') : exhibit && 'scale';
-  const options = measure ? [{
+  // A photo in a queue or review does not turn it into an editor.
+  const crop = kind === 'dashboard' && ['work', 'photo'].includes(media) && !matches.some(row => row.hits.length) &&
+    / (photos?|photographs?|images?|pictures?|artworks?|fotos?|bilder|bild|bildredaktion) /.test(facts) &&
+    !/ (?:of crops?|crop (?:yield|disease|damage|health|forecast)) /.test(facts) &&
+    facts.match(/ (crops?|cropping|reframe|focal points?|(?:set|change|edit|adjust) (?:the )?aspect ratios?|frame (?:it|them) for|zuschneiden|ausschnitte?|bildausschnitte?) /)?.[1];
+  const options = crop ? [{
+    id: 'detail', hits: [crop],
+    idea: 'Distinguish the current edit from the chosen output. Keep changes per image and format.',
+    test: 'Change one crop. Switch away and back. Check the preview and output against the original pixels.'
+  }] : measure ? [{
     id: kind === 'product' ? 'objection' : 'friction', hits: [measure],
     idea: 'Start with the measurements that affect cost. Show a live price only with known rates. Otherwise show a quote request.',
     test: 'Change one unit across a price boundary if known. Check picture, terms, total and enquiry.'
@@ -506,7 +528,7 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
   const scopedRules = choice.id === 'preferences' && scoped;
   const service = !media && (choice.id === 'repair' || choice.id === 'service' ||
     (choice.id === 'process-led' && choice.hits.some(h => /^repairs?$/.test(h))));
-  const modes = measure ? measures : event ? sessions : exhibit ? exhibits : service ? services :
+  const modes = crop ? crops : measure ? measures : event ? sessions : exhibit ? exhibits : service ? services :
     choice.id === 'allocation' ? allocations : scopedRules ? rules : visualRevision ? revisions :
     choice.id === 'investigate' && media === 'data' ? readings :
     media === 'photo' && !['dashboard', 'software'].includes(kind) ? photos : studies[kind];
@@ -527,7 +549,8 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
     kind, id: choice.id, cues: choice.hits.slice(0, 3), idea: example?.idea || choice.idea,
     ...(other && { link: { id: other.id, text: other.join } }),
     study: example?.study || study, ...(prompt && { prompt }),
-    ...(media && { material: exhibit ? 'Use actual crops. Keep credits and proportions. Show each whole work within reach of its detail.' :
+    ...(media && { material: crop ? 'Keep credits and proportions. Offer a keyboard path for dragging.' :
+      exhibit ? 'Use actual crops. Keep credits and proportions. Show each whole work within reach of its detail.' :
       media === 'film' && frame.clip ? frame.clip : material[media] }),
     ...(type && media !== 'type' && { type: typeTrial(kind, media, project, variant) }),
     test: example?.test || choice.test

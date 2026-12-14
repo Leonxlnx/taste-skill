@@ -507,6 +507,46 @@ for (const brief of ['live incidents and logs', 'schedule bookings', 'desk', 'ca
   }
 }
 assert(!reportFrames.has(direct('dashboard', 'audience traffic analytics').study));
+// The dimensions belong to a specific photo and output. A supplied photo
+// alone is also common in queues, permissions and asset libraries.
+const edit = 'Picture desk, choose and crop a lead image for a website and a phone';
+const cropFrames = new Map();
+for (let seed = 0; seed < 180; seed++) {
+  const d = direct('dashboard', edit, { media: 'photo', seed });
+  assert.equal(d.id, 'detail');
+  assert.deepEqual(d.cues, ['crop']);
+  assert.match(d.idea, /per image and format/);
+  assert.match(d.test, /original pixels/);
+  assert.match(d.material, /credits.*keyboard/);
+  assert(!d.prompt && !d.link);
+  cropFrames.set(d.study, (cropFrames.get(d.study) || 0) + 1);
+  longest = Math.max(longest, Buffer.byteLength(printDirection(d)));
+}
+assert.equal(cropFrames.size, 10);
+assert(Math.max(...cropFrames.values()) < 36);
+for (const job of [
+  'Choose a lead photo and frame it for web and phone',
+  'Set a focal point in each photograph', 'Choose image crops for two sizes',
+  'Reframe artwork for the cover', 'Edit the aspect ratio of an image', 'Bilder für zwei Formate zuschneiden',
+  'Bildredaktion, die Bildausschnitte der Titelseite ändern'
+]) {
+  const variants = Array.from({ length: 10 }, (_, variant) => direct('dashboard', job, { media: 'work', variant }));
+  assert.deepEqual(new Set(variants.map(v => v.study)), new Set(cropFrames.keys()));
+}
+for (const [kind, job, media] of [
+  ['dashboard', edit, 'data'], ['dashboard', edit, 'ui'], ['dashboard', edit],
+  ['dashboard', 'Crop the image for a project settings page', 'photo'],
+  ['dashboard', 'Review two crop versions of an artwork', 'work'],
+  ['dashboard', 'Library of photos and credits', 'photo'],
+  ['dashboard', 'List photos by aspect ratio', 'photo'], ['dashboard', 'Show image aspect ratios', 'work'],
+  ['dashboard', 'New photos of crops on a farm', 'photo'],
+  ['dashboard', 'Estimate crop yield from photos', 'photo'],
+  ['dashboard', 'Choose a frame for the picture on the wall', 'photo'],
+  ['site', edit, 'photo'], ['software', edit, 'photo'], ['portfolio', edit, 'work']
+]) {
+  assert(!cropFrames.has(direct(kind, job, { media }).study), job);
+}
+
 // Activate comparisons only with visual material and evidence of multiple versions.
 const proofFrames = new Map();
 for (let seed = 0; seed < 180; seed++) {
@@ -754,10 +794,11 @@ for (const n of ['1', '101', '1e1', '3.2', '0x3', '-2']) {
 const bySize = (a, b) => Buffer.byteLength(b) - Buffer.byteLength(a);
 let bound = 0;
 for (const [kind, rows] of Object.entries(directions)) {
-  const studies = kind === 'dashboard' ? [...reportFrames.keys(), ...proofFrames.keys(), ...settingFrames.keys(), ...allocationFrames.keys()] : [];
+  const studies = kind === 'dashboard' ? [...reportFrames.keys(), ...proofFrames.keys(), ...settingFrames.keys(), ...allocationFrames.keys(), ...cropFrames.keys()] : [];
   if (['site','place'].includes(kind)) studies.push(...serviceFrames.keys(), ...fiction, ...sessionFrames.keys());
   if (['site','product'].includes(kind)) studies.push(...sizeFrames.keys());
   const details = [];
+  if (kind === 'dashboard') details.push(direct(kind, edit, { media: 'photo' }).material);
   if (kind === 'site') {
     studies.push(...galleryFrames.keys());
     details.push(direct('site', art, { media: 'work' }).material);
@@ -863,4 +904,4 @@ assert.throws(() => direct('site', 'a venue', { type: 'unknown' }));
 const face = JSON.parse(run('product', 'a bowl', '--type', '--seed', '18', '--json').stdout);
 assert.deepEqual(face, direct('product', 'a bowl', { seed: 18, type: true }));
 assert.equal(run('--help').status, 0);
-console.log('ok - ' + (briefs.length + portfolios.length) + ' jobs, ' + ids.size + ' reachable experiments, sixteen distributions, 48 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');
+console.log('ok - ' + (briefs.length + portfolios.length) + ' jobs, ' + ids.size + ' reachable experiments, seventeen distributions, 48 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');

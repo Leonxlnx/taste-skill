@@ -53,4 +53,22 @@ Read only the heading. Is the offer clear? On the phone, can you see the city, d
 
 Three builders used the same headline, “Two instruments, one sound”. After a prompt change, two led with “Listen to one side of a record” and “Listen to a record together”. Both still drew red and blue waves. A change in one dimension can hide repetition in another.
 
+### A picture editor
+
+> Build the web dashboard for the picture desk at Cutline. I'm choosing a lead photograph for a magazine story called “A day at the port”. Here are seven pictures to choose from. On the website we use a wide 16:9 crop. On a phone it's 4:5. I want to try a few different pictures, adjust the zoom and position for each format, and see exactly how they will look with the story title and credit. Let me reset just one crop. I need to keep my changes when I switch photos or return tomorrow, including my choice of lead. I'll write the alt text. Please help me spot what's missing before I hand the job over. Let me copy a short production note for the chosen picture that includes its file name, credit, alt text and both crop rectangles in pixels of the supplied file. No login, uploading or publishing. English.
+
+Use the same seven [CC0](https://creativecommons.org/publicdomain/zero/1.0/) pictures for both builds. We supplied local WebP files 1,800 pixels wide, their filenames, the photographer credits and the source pages.
+
+- [Rows of coloured containers and a straddle carrier from above](https://commons.wikimedia.org/wiki/File:Container_terminal_from_above_%28Unsplash%29.jpg) by chuttersnap
+- [Container terminal stretching to the water](https://commons.wikimedia.org/wiki/File:Large_cargo_port_%28Unsplash%29.jpg) by chuttersnap
+- [Grid of coloured container roofs from above](https://commons.wikimedia.org/wiki/File:Shipping_container_pattern_%28Unsplash%29.jpg) by Guillaume Bolduc
+- [Diagonal rows of containers seen from above](https://commons.wikimedia.org/wiki/File:Shipping_terminal_in_Singapore_%28Unsplash%29.jpg) by chuttersnap
+- [Quay with containers by dark water from above](https://commons.wikimedia.org/wiki/File:The_Docks_in_St._Peter_Port,_Guernsey_%28Unsplash%29.jpg) by Enrapture Media
+- [Yellow harbour cranes along a quay](https://commons.wikimedia.org/wiki/File:Romania-cranes-1611969.jpg) by Kopiersperre
+- [Bulk ship at a quay between cranes from above](https://commons.wikimedia.org/wiki/File:Mission_Bay,_San_Francisco,_United_States_%28Unsplash%29.jpg) by Ian Simmonds
+
+Choose the yellow cranes. Set a different zoom for each format and move each crop by touch and keyboard. Change photos, return to the lead and reload. Reset only the phone view. Verify both previews against the copied text. For an unrotated image, the source x coordinate is the distance from the left edge of the rendered image to the left edge of the visible frame times the source width divided by the rendered width. Check y and both dimensions in the same way. Use the actual image bounds, excluding any border or padding. Deny clipboard access and check manual copying.
+
+In two initial builds, controls occupied the right side of a dark editing desk. In two further trials the direction described the relationship between original and output. One builder put controls below a large cover and moved the picture under the title. Another drew the two frames over the source and kept both results visible below. We verified the exported rectangles to within half a source pixel in all four at 1440, 390 and 320 CSS pixels. All four desks were still dark.
+
 These are small, model-built trials. Repeat with an unfamiliar client before keeping a change. A successful example can hide the same default layout in the next job.
