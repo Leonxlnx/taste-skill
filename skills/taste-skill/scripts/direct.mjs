@@ -427,17 +427,19 @@ function portfolioOrder(rows, media) {
     .sort((a, b) => weight(b) - weight(a));
 }
 
-// Type varies independently. Keep the compact face for display.
+// Pick headline weight independently of the layout. Keep menus and dense UI steady.
 const typeTrials = [
-  ['Figtree', 'figtree', 'Try 560 for headings and 480 for the menu. Keep the round letters open.'],
-  ['Instrument Sans', 'instrument-sans', 'Try 520 for headings and 470 for links. Check the gaps around capitals.'],
-  ['Public Sans', 'public-sans', 'Try 630 for headings and 500 for the menu. Keep short labels at normal spacing.'],
-  ['Familjen Grotesk', 'familjen-grotesk', 'Try 500 for compact headlines. Check the spacing at menu size separately.']
+  ['Figtree', 'figtree', [400, 560, 815], 480],
+  ['Instrument Sans', 'instrument-sans', [400, 520, 700], 470],
+  ['Public Sans', 'public-sans', [350, 630, 760], 500],
+  ['Familjen Grotesk', 'familjen-grotesk', [410, 500, 680], 460]
 ];
 function typeTrial(kind, media, project, variant) {
   const dense = kind === 'dashboard' || media === 'data' || media === 'ui';
   const pool = dense ? typeTrials.slice(0, 3) : typeTrials;
-  const [family, folder, note] = ranked(pool, 'type\n' + project, a => a[1])[variant % pool.length];
+  const [family, folder, weights, menu] = ranked(pool, 'type\n' + project, a => a[1])[variant % pool.length];
+  const weight = weights[dense ? 1 : hash('weight\n' + project + '\n' + folder) % 3];
+  const note = 'Title weight ' + weight + ', menu ' + menu + '. Fit by size. Check word gaps.';
   return { family, folder: 'assets/fonts/' + folder, note };
 }
 

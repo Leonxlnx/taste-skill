@@ -830,6 +830,34 @@ for (const [kind, size] of [['site', 4], ['portfolio', 4], ['dashboard', 3]]) {
   assert.equal(byVariant.size, size);
 }
 assert.equal(families.size, 4);
+// Every family can cover a range of voices while dense screens keep their starting weights.
+const weights = new Map([
+  ['Figtree', [400, 560, 815]], ['Instrument Sans', [400, 520, 700]],
+  ['Public Sans', [350, 630, 760]], ['Familjen Grotesk', [410, 500, 680]]
+]);
+const seenWeights = new Map();
+for (const [kind, media] of [['place'], ['dashboard'], ['portfolio', 'data'], ['software', 'ui']]) {
+  const dense = kind !== 'place';
+  for (let seed = 0; seed < 240; seed++) {
+    const brief = 'A screen print workshop';
+    const { type, ...trial } = direct(kind, brief, { seed, media, type: true });
+    assert.deepEqual(trial, direct(kind, brief, { seed, media }));
+    const target = weights.get(type.family);
+    const [, title, menu] = type.note.match(/^Title weight (\d+), menu (\d+)\./);
+    assert(+menu >= 400 && +menu <= 500);
+    if (dense) {
+      assert.notEqual(type.family, 'Familjen Grotesk');
+      assert.equal(+title, target[1]);
+    } else {
+      assert(target.includes(+title));
+      const key = type.family + title;
+      seenWeights.set(key, (seenWeights.get(key) || 0) + 1);
+    }
+  }
+}
+assert.equal(seenWeights.size, 12);
+assert([...seenWeights.values()].every(count => count >= 6 && count <= 38));
+
 assert(!direct('portfolio', 'a designer', { type: true, media: 'type' }).type);
 assert.throws(() => direct('site', 'a venue', { type: 'unknown' }));
 const face = JSON.parse(run('product', 'a bowl', '--type', '--seed', '18', '--json').stdout);

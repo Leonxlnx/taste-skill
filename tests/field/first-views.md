@@ -50,6 +50,10 @@ Of 122 headings with a computed font size of 72 px or more, 14 used letter spaci
 
 **A check on our own work.** At the same desktop width, 13 of 25 large headings in 33 development builds used that tight spacing. These builds include repeat briefs, controls and older drafts. We also tried changing spacing alone on 11 of the sites. At −0.02 em one phone heading gained a third line. At normal spacing three did. Start with the actual words and check the result after resizing. Look at the spaces between words. Check where a descender sits over a dot or accent on the next line. A new line break may help more than tighter letters.
 
+We also checked 118 model builds at 1360 × 850, leaving the 11 hand-built examples out. Of the 75 headings at least 72 px, 28 had letter spacing at or below −0.05 em. Just two specified a weight of 400 or less and six specified 700 or more. In the 122 large headings from the public sample, those weight counts were 40 and 39. In the builds we took the first visible main title or heading role, falling back to an H1 or H2. Sizes and tracking were rounded to one and three decimals respectively. These are different samples with different heading selectors and repeated briefs. Use the difference to question a default.
+
+To try the change, keep one real heading and photograph in place. Compare a light cut, a heavy cut and the original. Resize to preserve the same break and compare again at phone width. In a nine-page trial, the thicker type held up beside a pair of solid printed fish. A lighter title left room for fine plum branches. Changing weight next to an illustration set inside a line made the letters crowd the drawing. Check that space by eye, even when both words still fit.
+
 ## What we measured
 
 On 13–14 December 2026 we tried 2,349 public URLs at 1360 × 850 CSS pixels. Of 1,729 first views available for visual review, model reviewers excluded 1,086, including unfinished loads, obscured views and ambiguous subjects. The final pass removed three repeats using the requested and final domains and image digests. Only URLs, classifications and computed measurements appear here. The skill does not load this file.

@@ -47,6 +47,8 @@ function report(group, entries) {
   console.log('links at default or zero tracking', entries.filter(r => Number(r.spacing) === 0).length);
   const large = entries.filter(r => Number(r.heading) >= 72);
   console.log('large headings', large.length, 'at or below -0.05em', large.filter(r => Number(r.tracking) <= -.05).length);
+  console.log('large headings at weight 400 or less', large.filter(r => Number(r.weight) <= 400).length,
+    'at 700 or more', large.filter(r => Number(r.weight) >= 700).length);
   console.log('links at weight 400', entries.filter(r => Number(r.menuWeight) === 400).length);
 }
 
@@ -59,3 +61,5 @@ report('Together', data);
 const display = data.filter(r => Number(r.heading) >= 72);
 assert.equal(display.length, 122);
 assert.equal(display.filter(r => Number(r.tracking) <= -.05).length, 14);
+assert.equal(display.filter(r => Number(r.weight) <= 400).length, 40);
+assert.equal(display.filter(r => Number(r.weight) >= 700).length, 39);
