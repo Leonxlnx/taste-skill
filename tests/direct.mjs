@@ -294,6 +294,37 @@ for (const [kind, rows] of Object.entries(directions)) {
     assert(taken.has(row.id), 'unreachable ' + row.id);
   }
 }
+// A room hosting a public event can have a programme without a photo.
+// Keep the activity across variants. Never infer a tour of an unseen room.
+const eveningSession = 'Listening room, weekly public vinyl session, demo, student tickets, group plan';
+const sessionFrames = new Map();
+for (let seed = 0; seed < 180; seed++) {
+  const d = direct('place', eveningSession, { seed });
+  assert.equal(d.id, 'calendar');
+  assert.deepEqual(d.cues, ['session']);
+  assert(!d.link && !d.material && !d.prompt);
+  sessionFrames.set(d.study, (sessionFrames.get(d.study) || 0) + 1);
+}
+assert.equal(sessionFrames.size, 10);
+assert(Math.max(...sessionFrames.values()) < 36);
+for (const [kind, job] of [
+  ['site', eveningSession], ['place', 'Public workshops about paper and local history'],
+  ['place', 'Eine Lesung in der Bibliothek'], ['site', 'Choir concert in a community centre']
+]) {
+  const views = Array.from({ length: 10 }, (_, variant) => direct(kind, job, { variant }));
+  assert(views.every(v => v.id === (kind === 'site' ? 'live-date' : 'calendar')));
+  assert.deepEqual(new Set(views.map(v => v.study)), new Set(sessionFrames.keys()));
+}
+for (const [kind, job, media] of [
+  ['place', eveningSession, 'photo'], ['site', eveningSession, 'film'], ['portfolio', eveningSession],
+  ['place', 'Private room hire for music sessions'], ['place', 'Training sessions for a running club'],
+  ['place', 'Guesthouse room rate includes concert tickets'], ['site', 'Magazine with concert reviews'],
+  ['site', 'Interior studio showing a new listening room'], ['place', 'Public bicycle workshop and repairs']
+]) {
+  for (let variant = 0; variant < 10; variant++)
+    assert(!sessionFrames.has(direct(kind, job, { media, variant }).study), job);
+}
+
 // A visitor comparing prints in a digital show needs the work, not pricing.
 // Keep the original cue and exhaust the spatial variations before reuse.
 const art = 'Digital art exhibition of eight woodblock prints, compare, search and study a detail';
@@ -683,7 +714,7 @@ const bySize = (a, b) => Buffer.byteLength(b) - Buffer.byteLength(a);
 let bound = 0;
 for (const [kind, rows] of Object.entries(directions)) {
   const studies = kind === 'dashboard' ? [...reportFrames.keys(), ...proofFrames.keys(), ...settingFrames.keys(), ...allocationFrames.keys()] : [];
-  if (['site','place'].includes(kind)) studies.push(...serviceFrames.keys(), ...fiction);
+  if (['site','place'].includes(kind)) studies.push(...serviceFrames.keys(), ...fiction, ...sessionFrames.keys());
   const details = [];
   if (kind === 'site') {
     studies.push(...galleryFrames.keys());
@@ -762,4 +793,4 @@ assert.throws(() => direct('site', 'a venue', { type: 'unknown' }));
 const face = JSON.parse(run('product', 'a bowl', '--type', '--seed', '18', '--json').stdout);
 assert.deepEqual(face, direct('product', 'a bowl', { seed: 18, type: true }));
 assert.equal(run('--help').status, 0);
-console.log('ok - ' + (briefs.length + portfolios.length) + ' jobs, ' + ids.size + ' reachable experiments, fourteen distributions, 48 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');
+console.log('ok - ' + (briefs.length + portfolios.length) + ' jobs, ' + ids.size + ' reachable experiments, fifteen distributions, 48 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');

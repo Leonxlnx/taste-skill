@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 
 export const directions = JSON.parse(readFileSync(new URL('../library/directions.json', import.meta.url), 'utf8'));
 
-// A single spatial cue must also work as a still with one photo.
+// Each works with one still.
 const photos = [
   'Let the first word cross the right edge of a photo onto a color from that shot. Meet the edge if contrast suffers.',
   'Run distinct views along one line, the largest in the middle. Place the title on that baseline. For a single photo keep it alone.',
@@ -35,7 +35,7 @@ const photos = [
   'Show a change in two shots at the same scale under one title. With one shot, pair it with the fact it shows.'
 ];
 
-// Select film advice with the composition. Only the matching line reaches the builder.
+// Pair each film cue with its composition.
 const film = {
   span: 'Set a short title in the space left by an edge in the film. Protect both in the paused poster and when playback fails.',
   anchor: 'Hold one fixed point across two times in a shot. Let the visitor change the instant under that point. Both frames should work as posters.',
@@ -49,16 +49,16 @@ const film = {
 const framing = (scene, surface, clip) => ({ scene, surface, clip });
 const studies = {
   product: [
-    "Put the viewer where the product does its work, looking back at it. Build the opening around what that position lets a person notice. Give the object a clear silhouette from there.",
-    "Open much too close for a catalog photograph. Let a precise material detail take up most of the view. Carry that same edge into the whole object in one continuous change of scale.",
-    "Treat the opening as a plan view from directly above. Design a composition that reads at this angle alone, then change elevation when the visitor investigates.",
-    "Use the gap the product creates to frame the place or person it serves. Fit a small, legible buying cue near the open edge.",
-    "Choose a bright, almost weightless setting for the first view. Use contact, reflection and a hard silhouette to make the mass convincing. Bring the surroundings into focus through use.",
-    "Compose one uninterrupted field. Tuck a compact buying decision into the space the silhouette leaves open. Give the product room on a phone.",
-    "Give the opening two simultaneous viewing distances on the same object. Register one feature across both views and let the visitor move the point of inspection.",
-    "Start with the object's effect at full scale, extending to the edges of the screen. Reveal the source by following that effect backwards, with a direct route to see and buy it.",
-    "Build an opening a person can operate through the object itself. Keep context and action near the relevant part. Give the familiar buying controls their own place once the visitor is ready.",
-    "Use a visible construction detail to organize the opening. Make the finished item emerge from a physical relationship between two views. Be clear about any illustrative process."
+    'Look back at the product from where it does its work. Keep its silhouette clear.',
+    'Leave one uninterrupted field. Fit the buying decision into the space around the silhouette, even on a phone.',
+    'Start directly overhead. Let the title follow a shape only visible from above. Lower the angle on inspection.',
+    'Frame a person or place through an opening in the object. Put the buying cue near that edge.',
+    'Start in bright light. Show weight through contact and reflection. Reveal the surroundings on use.',
+    'Start close enough to recognize the material. Follow the same edge all the way out to the whole.',
+    'Line up one feature across two viewing distances. Let the visitor move the point of inspection.',
+    'Take the effect to all four edges. Trace it back to its source. Keep a direct route to see and buy it.',
+    'Operate the object through the part that moves. Keep controls there and buying options together below.',
+    'Join two parts in place to reveal the finished item. Label any illustrative process.'
   ],
   software: [
     framing("At the top, show one huge cropped detail of the result. Fit a low title across the width where the crop ends. Pull back to show its context.",
@@ -162,7 +162,21 @@ const studies = {
   ]
 };
 
-// Compare works by looking at them. A curatorial question needs visible evidence.
+// A public event with no pictures. Show the activity through its own timing.
+const sessions = [
+  'Fit the title to a pause in the action. Stretch that moment across the width. Let it continue on input.',
+  'Fill the opening with the event time. Place the activity inside the digits. Keep the name and place in the same line of sight.',
+  'Compose across the full width in the order things happen. Give the longest stretch to the reason to come.',
+  'Arrange the title around a working fragment at the center. Put the time at its start and a practical detail at its end.',
+  'Begin with the result above the title. Let the visitor start the process at the lower edge and follow it up.',
+  'Set two moments at opposite corners. Run the action between them. Place the event name on that path.',
+  'Set the name and time to the rhythm of the activity. Let the visitor set the pace.',
+  'Take one instant to every edge. Put the title in its quietest area. Pull back to show where it falls in time.',
+  'Across the middle give one example twice the space of the words. Put words above and controls below.',
+  'Split the activity into its parts. Fit them together around the title. Let a visitor isolate one.'
+];
+
+// Show the curatorial idea in the work.
 const exhibits = [
   'Start inside the work. Place the title between two things worth noticing. Pull back to show the distance.',
   'Use a line in the work as a baseline for the title. Let the visitor follow it out to a second work.',
@@ -191,7 +205,7 @@ const services = [
 ];
 const themes = ['tension', 'echoes', 'heat', 'the edge of water', 'metal', 'a seam', 'rhythm', 'traces of wear', 'weight', 'a change of scale', 'transparency', 'a reflection'];
 
-// A waiting list for a shared supply has different constraints from a calendar.
+// A shared supply can run out.
 const allocations = [
   'Give each supply a column. Align demands in priority order. Put the remaining amount beside each claim. Make the first shortfall easy to locate.',
   'Open on a shortage. Bring the claims competing for that supply together under its balance. Keep their place in the full order visible.',
@@ -205,7 +219,7 @@ const allocations = [
   'Separate the work ready to go from the items held back. Keep the original priorities. Put the smallest change that helps beside each obstacle.'
 ];
 
-// The comparison determines the layout. Preserve filters and scroll position across views.
+// Match the layout to the comparison.
 const readings = [
   'Give each interval a line. Share a zero point. Explain the largest departure on its own line. Keep color for the exception.',
   'Put the total beside the item that changes it most. Remove that item. Show both periods updating together on a dark field.',
@@ -219,7 +233,7 @@ const readings = [
   'Order rows by effect. Explain how much of the change one row accounts for. Give it a deep green ground and let the proof open there.'
 ];
 
-// In settings a noun can describe scope without naming another task.
+// Settings may apply at several levels.
 const rules = [
   'Start with one real consequence. Place the control that explains it beside it. Show which other cases would change.',
   'Use a single reading line from the broad rule through its exceptions to one concrete outcome. Keep that order on a phone.',
@@ -247,8 +261,7 @@ const revisions = [
   'Use two synchronized reading scales. Label the current version and frame the selected region. Let the comparison grow from that location without hiding the selection.'
 ];
 
-// A missing file doesn't make the subject negotiable. Borrow an unfamiliar
-// physical premise or example workload only if the brief leaves it open.
+// Invent only what the brief leaves open.
 const sources = {
   portfolio: [
     "Overprint two light inks. Only the overlap reveals the important detail. Separate the inks on the next sheet.",
@@ -334,6 +347,16 @@ function ranked(items, seed, key) {
     .sort((a, b) => a.rank - b.rank).map(({ item }) => item);
 }
 
+// An event in a room can be the reason to visit. A room for hire is a different task.
+function session(kind, media, facts) {
+  if (media || !['site', 'place'].includes(kind) ||
+      / (hire|private|overnight|training|rental|book a room|therapy|appointments?|repairs?) /.test(facts) ||
+      / (magazine|software|reviews?|recording studio|health|directory|music lessons?|guesthouse|room rate) /.test(facts)) return;
+  return facts.match(/ (concerts?|film screenings?|recitals?|konzerte?|lesung(?:en)?|aufführung) /)?.[1] ||
+    (/ (weekly|tickets?|record|listening|public|live|doors|admission|attend|music|demo|wöchentlich|eintritt) /.test(facts) &&
+      facts.match(/ (sessions?|events?|show|workshops?|performances?|screenings?|demonstration|veranstaltung|hörabend) /)?.[1]);
+}
+
 // Comparing pictures in an exhibition is a viewing task, even with an index.
 function exhibition(kind, media, facts) {
   return kind === 'site' && ['work', 'photo'].includes(media) &&
@@ -343,8 +366,7 @@ function exhibition(kind, media, facts) {
     facts.match(/ (prints?|photos?|photographs?|pictures?|paintings?|drawings?|illustrations?|artworks?|works|woodcuts?|fotos|drucke|bilder|gemälde|werke) /)?.[1];
 }
 
-// A single ambiguous word can add a second, unrelated instruction.
-// Keep the original reading when the brief also gives evidence for it.
+// Check ambiguous single cues in context.
 function relevant(row, rows, facts) {
   if (row.hits.length !== 1) return true;
   const has = id => rows.some(r => r.id === id);
@@ -368,13 +390,12 @@ function relevant(row, rows, facts) {
   }
 }
 
-// A music school may be an architect's client. Distinguish the trade from
-// the subject. Keep explicit recordings and supplied film in contention.
+// Distinguish the maker from the subject. A school can be an architect's client.
 function portfolioOrder(rows, media) {
   const subject = new Set(['music', 'musik', 'film', 'films']);
   const hasWork = rows.some(row => row.makers && row.hits.some(h => !subject.has(h)));
   const medium = { film: 'reel', photo: 'contact-sheet', type: 'specimen', ui: 'evidence' }[media];
-  // A named practitioner outranks even three subject matches with supplied media.
+  // The trade outweighs three subject matches.
   const weight = row => Math.min(row.hits.length, 3) +
     (row.hits.some(h => row.makers?.includes(h)) ? 5 : 0) +
     (row.id === medium ? 2 : 0);
@@ -383,8 +404,7 @@ function portfolioOrder(rows, media) {
     .sort((a, b) => weight(b) - weight(a));
 }
 
-// An optional type trial never changes the subject or the framing. Keep
-// the compact face for display work. Try another eligible face before reuse.
+// Type varies independently. Keep the compact face for display.
 const typeTrials = [
   ['Figtree', 'figtree', 'Try 560 for headings and 480 for the menu. Keep the round letters open.'],
   ['Instrument Sans', 'instrument-sans', 'Try 520 for headings and 470 for links. Check the gaps around capitals.'],
@@ -398,8 +418,7 @@ function typeTrial(kind, media, project, variant) {
   return { family, folder: 'assets/fonts/' + folder, note };
 }
 
-// Only content that fits enters the draw. A match earns priority over a general question.
-// Seeded ties avoid a first-item advantage. A new variant exhausts the relevant set before reuse.
+// Rank matches before fallbacks. Break ties by seed.
 export function direct(kind, brief, { media, invent = false, type = false, pool, variant = 0, seed: frameSeed = 0 } = {}) {
   if (!Object.hasOwn(directions, kind)) throw new Error('Choose product, software, portfolio, place, site or dashboard.');
   if (media !== undefined && !Object.hasOwn(material, media)) throw new Error('Use photo, film, work, model, ui, data or type for --media.');
@@ -412,11 +431,10 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
   if (!Number.isInteger(frameSeed) || frameSeed < 0 || frameSeed > 0xffffffff) throw new Error('--seed takes an unsigned 32-bit integer.');
   if (typeof brief !== 'string' || brief.length > 2000 || !normalize(brief)) throw new Error('Give a brief summary of the actual job (up to 2000 characters).');
   const facts = ' ' + normalize(brief) + ' ';
-  // Mentions of notifications alone can describe a feed. When the task
-  // changes defaults, recognize that as configuration without requiring "settings".
+  // A notification feed may have no settings.
   const inherits = kind === 'dashboard' && / (defaults?|overrides?|overridden|inherited|inheritance|standardwerte?) /.test(facts);
   const scoped = inherits || (kind === 'dashboard' && / (exceptions?|per project|per channel|ausnahmen?) /.test(facts));
-  // Drafting a message is a contact action, separate from a draft of the work.
+  // Exclude enquiry drafts from works in progress.
   const subject = kind === 'portfolio' ?
     facts.replace(/ draft (?=(?:an? )?(?:(?:project|short|brief|commission) )?(?:enquiry|inquiry|message|email) )/g, ' ') : facts;
   const matches = directions[kind].map((row) => {
@@ -424,8 +442,7 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
       row.makers ? [...row.makers, ...row.cues] : row.cues;
     const hits = terms.filter(cue => subject.includes(' ' + cue + ' '));
     if (row.id === 'preferences' && inherits && facts.includes(' alerts ')) hits.push('alerts');
-    // Stock counts alone describe inventory. A competing claim changes the
-    // task. Use catalog order to keep the result stable under a paraphrase.
+    // Allocation needs a competing claim on stock.
     if (row.actions && hits.length) {
       const action = row.actions.find(cue => facts.includes(' ' + cue + ' '));
       if (!action || / stock (images?|photos?|footage|prices?|market) /.test(facts)) hits.length = 0;
@@ -434,14 +451,14 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
     return { ...row, hits };
   }).filter((row) => !row.cues.length || row.hits.length);
   const exhibit = exhibition(kind, media, facts);
-  const options = exhibit ? [{ ...matches.find(r => r.id === 'scale'), hits: [exhibit] }] :
+  const event = session(kind, media, facts);
+  const focus = event ? (kind === 'site' ? 'live-date' : 'calendar') : exhibit && 'scale';
+  const options = focus ? [{ ...directions[kind].find(r => r.id === focus), hits: [event || exhibit] }] :
     matches.filter(row => relevant(row, matches, facts));
-  // A brand rename, word order or repeated term should not redraw a recognized problem.
-  // Keep the full paraphrase as entropy only when no material facts matched.
+  // Sort cues to survive renaming and reordering.
   const signals = exhibit ? ['works'] : [...new Set(options.flatMap(row => row.hits))].sort();
   const seed = [kind, signals.length ? signals.join('|') : facts, media || ''].join('\n');
-  // A user can configure a review app without starting a review. When the
-  // request names a settings screen, keep that task across alternate layouts.
+  // Settings stay settings across variants.
   const settings = options.find(row => row.id === 'preferences' &&
     row.hits.some(h => h !== 'settings' && h !== 'einstellungen'));
   const sorted = ranked(options, seed, row => row.id);
@@ -449,8 +466,7 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
     sorted.sort((a, b) => Math.min(3, b.hits.length) - Math.min(3, a.hits.length));
   const allocation = options.find(row => row.id === 'allocation');
   const choice = settings || allocation || order[variant % order.length];
-  // One decision must explain two independent facts. "Hotel" also matches an interior,
-  // but cannot carry a second idea by itself. A bare fallback doesn't imply capabilities.
+  // A second idea needs independent evidence.
   const other = !['preferences', 'allocation'].includes(choice.id) && choice.hits.length && order.find(row => row.id !== choice.id &&
     row.hits.some(hit => !choice.hits.some(h => (' ' + h + ' ').includes(' ' + hit + ' ') ||
       (' ' + hit + ' ').includes(' ' + h + ' '))));
@@ -460,16 +476,17 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
   const scopedRules = choice.id === 'preferences' && scoped;
   const service = !media && (choice.id === 'repair' || choice.id === 'service' ||
     (choice.id === 'process-led' && choice.hits.some(h => /^repairs?$/.test(h))));
-  const modes = exhibit ? exhibits : service ? services : choice.id === 'allocation' ? allocations : scopedRules ? rules : visualRevision ? revisions :
+  const modes = event ? sessions : exhibit ? exhibits : service ? services :
+    choice.id === 'allocation' ? allocations : scopedRules ? rules : visualRevision ? revisions :
     choice.id === 'investigate' && media === 'data' ? readings :
     media === 'photo' && !['dashboard', 'software'].includes(kind) ? photos : studies[kind];
   // Keep these slots stable when their instructions change.
-  const slots = modes === exhibits || modes === studies.place || modes === studies.site ||
-    modes === studies.portfolio || modes === photos || modes === readings || modes === services;
+  const slots = [sessions, exhibits, studies.place, studies.site, studies.product,
+    studies.portfolio, photos, readings, services].includes(modes);
   const frames = ranked(modes, 'view\n' + project, s => slots ? modes.indexOf(s) : s.scene || s);
   const prompt = invent && !choice.studies && invention(kind, project, variant);
   const frame = frames[variant % frames.length];
-  // Alternate illustrative studies are for missing source material only.
+  // Supplied material takes priority.
   const examples = !media && choice.studies;
   const example = examples && ranked(examples, 'scale\n' + project, s => s.key)[variant % examples.length];
   const sample = service && / (fictional|illustrative|fictitious|invented|made up|fiktive[rsn]?) /.test(facts)
@@ -509,8 +526,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) &&
     if (values.pool !== undefined && !/^\d+$/.test(values.pool)) throw Error('Pass a count to --pool.');
     if (values.variant !== undefined && !/^\d+$/.test(values.variant)) throw new Error('--variant takes a non-negative integer.');
     if (values.seed !== undefined && !/^\d+$/.test(values.seed)) throw new Error('--seed takes an unsigned 32-bit integer.');
-    // Different projects often ask for the same product. Vary the point of view without
-    // history files, changing brand facts, or printing or storing a local path.
+    // Vary framing by project without recording its path.
     const seed = values.seed === undefined ? hash(process.cwd()) : Number(values.seed);
     const result = direct(...positionals, { media: values.media, invent: values.invent, type: values.type, pool: values.pool === undefined ? undefined : +values.pool, variant: Number(values.variant || 0), seed });
     console.log(values.json ? JSON.stringify(result) : printDirection(result));

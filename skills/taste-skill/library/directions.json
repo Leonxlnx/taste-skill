@@ -10,83 +10,83 @@
     {
       "id": "cut",
       "cues": ["machined", "cast", "carved", "milled", "engraved", "moulded", "molded", "single block", "bent", "gefräst", "gegossen"],
-      "join": "Match the tool mark to the space it leaves in the object.",
-      "idea": "Follow one cut from the finish on its edge to the outline of the object. Give the space left by the tool a role on the page.",
-      "test": "Show a documented cut. Keep solid parts whole in diagrams."
+      "join": "Match the tool mark to its opening.",
+      "idea": "Follow a cut out to the silhouette. Use the space left by the tool.",
+      "test": "Check the cut against a source. Keep solid parts whole."
     },
     {
       "id": "finish",
       "cues": ["finish", "finishes", "colours", "colors", "variants", "swatches", "farben", "fabrics", "textiles", "finishing", "colourways", "colorways"],
-      "join": "Change the reflection under a fixed light and camera.",
-      "idea": "Keep angle, size and crop fixed as the finish changes. Show how each surface catches the light and reflects nearby objects.",
-      "test": "Keep the choice and surface together on phones. Carry the selected finish into the order."
+      "join": "Vary the finish under one light.",
+      "idea": "Change the finish under a fixed light and camera. Show the reflection.",
+      "test": "Keep controls near the surface on phones. Carry the finish into the order."
     },
     {
       "id": "publication",
       "cues": ["magazine", "magazines", "photobook", "book", "books", "monograph", "zine", "hardcover", "paperback", "print publication", "magazin", "heft", "buch", "bildband", "zeitschrift"],
-      "join": "Carry one cover detail into the reading view. Keep trim, gutter and page order.",
-      "idea": "Show the edition at its real proportions. Move from seeing it whole to reading a passage. Keep the same page on return.",
-      "test": "Can you read both edges on a phone? For missing pages use verified contents and credits. Never invent excerpts."
+      "join": "Carry a cover detail inside. Keep page order and gutter.",
+      "idea": "Keep the original proportions. Open to a readable passage and save the page.",
+      "test": "Check both edges on a phone. Without pages show verified contents and credits. No invented excerpts."
     },
     {
       "id": "output",
       "cues": ["camera", "pencil", "audio", "instrument", "speaker", "headphones", "microphone", "lens", "film", "printer", "synthesizer", "recorder", "drucker", "kamera", "kopfhörer"],
-      "join": "Open on the result at real size. Find the control that produced it.",
-      "idea": "Start with a genuine sample when supplied. Match a detail in the result to the setting that produced it. Let people change just that setting.",
-      "test": "Can you compare settings on the same input? Never fake recorded evidence."
+      "join": "Show a result at real size beside its control.",
+      "idea": "Connect a real sample to the setting that produced it. Let people change just that.",
+      "test": "Check both settings on the same input. Never fake evidence."
     },
     {
       "id": "fit",
       "cues": ["fit", "ergonomic", "size", "pocket", "carry", "wearable", "clothing", "footwear", "sizes", "shoe", "shoes", "sizing", "trainers", "sneaker", "sneakers", "knitwear", "backpack", "portable", "tragbar", "größen", "größe"],
-      "join": "Frame the space it fits. Keep the point of contact visible as scale changes.",
-      "idea": "Show the object touching something of known size. Use that contact to explain how it fits or stores.",
-      "test": "Does the size still look plausible after a crop, zoom or change in perspective?"
+      "join": "Keep the contact point in view as scale changes.",
+      "idea": "Show where it touches something of known size. Explain the fit there.",
+      "test": "Does the scale survive the phone crop and a change of angle?"
     },
     {
       "id": "opening",
       "cues": ["folds", "folding", "hinge", "articulated", "modular", "reversible", "assembly", "mounting", "stacked", "foldable", "expandable", "aufklappbar", "klappbar"],
       "join": "Hold the joint still. Leave room for the moving part.",
-      "idea": "Fix the pivot in place from packed to open. Let the moving part clear the words from its path as the user opens it.",
-      "test": "Check the whole arc. Can touch and keyboard users reach both ends directly?"
+      "idea": "Hold the pivot still. Let the moving part clear words from its path as it opens.",
+      "test": "Check the arc. Reach both ends by touch and keyboard."
     },
     {
       "id": "collection",
       "cues": ["collection", "catalog", "catalogue", "assortment", "editions", "kollektion", "sortiment", "product line", "collection of", "styles", "online shop", "product range"],
-      "join": "Show the closest pair together at the same scale. Point out the difference.",
-      "idea": "Order items by a difference buyers can see and care about. Break that order for the exception. Show what makes it useful.",
-      "test": "Return from detail to the same item, options and scroll position."
+      "join": "Put the closest pair together at one scale.",
+      "idea": "Order items by a visible difference buyers value. Break the order for an exception.",
+      "test": "Restore item, choices and position on return."
     },
     {
       "id": "wear",
       "cues": ["repair", "replace", "refill", "restore", "patina", "second hand", "refurbished", "renewable", "repairable", "recycled", "gebraucht", "reparatur"],
-      "join": "Look at the part that wears first. Show what can be replaced there.",
-      "idea": "Start with the item as sold. Move close to a seam, surface or replaceable part to show a real choice its owner will have later.",
-      "test": "Check service terms. Material properties alone cannot tell you how long it lasts."
+      "join": "Show what can be replaced where wear starts.",
+      "idea": "From the new item move in to the first place that needs care. Show the real options.",
+      "test": "Verify service terms. Never infer lifespan from material."
     },
     {
       "id": "pair",
       "cues": ["bundle", "set of", "compatible", "accessories", "pairs with", "kit", "accessory", "system of", "zubehör"],
-      "join": "Show where the parts line up as the buyer checks compatibility.",
-      "idea": "Let buyers see two parts meet as they choose a compatible pair. Make a mismatch visible at that same point.",
-      "test": "Can a buyer tell which pieces come in the box and which cost extra?"
+      "join": "Test compatibility where the parts meet.",
+      "idea": "Show two parts meeting. Let buyers see a mismatch at that joint.",
+      "test": "Can they see what costs extra?"
     },
     {
       "id": "environment",
       "cues": [],
-      "idea": "Show what someone sees just before using the item. Include a familiar detail for scale. Ground the view in the situation in the brief.",
-      "test": "Without a scene, crop close to the object and its working surface. Skip stock lifestyle shots."
+      "idea": "Show the moment before use. Include something familiar for scale.",
+      "test": "Without a scene, show the working surface. Skip stock lifestyle shots."
     },
     {
       "id": "outline",
       "cues": [],
-      "idea": "Follow the item’s distinctive outline. Tuck the buying choice into a quiet space beside it. Break that alignment when the object starts to work.",
-      "test": "Show the whole silhouette on phones before moving into a detail."
+      "idea": "Fit the buying choice to the outline. Let the object break that alignment in use.",
+      "test": "Can you see the whole shape on a phone?"
     },
     {
       "id": "objection",
       "cues": [],
-      "idea": "Answer the buyer’s biggest doubt with a physical demonstration. Give that evidence the most room. Keep price, terms and purchase together.",
-      "test": "Cover the words. Which detail answers the doubt? If none does, revise the demonstration."
+      "idea": "Use the product to answer a buyer's main doubt. Keep price, terms and purchase together.",
+      "test": "Cover the words. Can you still see the answer?"
     }
   ],
   "software": [
@@ -414,57 +414,57 @@
     {
       "id": "threshold",
       "cues": ["interior", "interiors", "restaurant", "cafe", "bakery", "room", "rooms", "hotel", "gallery", "workshop", "café", "zimmer", "räume"],
-      "join": "Connect two views at an entrance. Show why a visitor would step inside.",
-      "idea": "Follow the first few metres of a visit. Keep a familiar edge in view as a visitor goes from outside to something they can do inside.",
-      "test": "Does the place look the same on arrival? Check venue, season and scale."
+      "join": "Use a real entrance to connect two views if available.",
+      "idea": "With real views, follow a familiar edge from the entrance to a reason to come inside. Otherwise start with the visit itself.",
+      "test": "Check place, season and scale. Never invent the view."
     },
     {
       "id": "menu",
       "cues": ["menu", "ingredients", "seasonal", "dishes", "kitchen", "bakery", "specials", "produce", "makers", "bread", "lunch", "speisekarte", "küche"],
-      "join": "Show the choice as it appears at the counter. Keep its price beside it.",
-      "idea": "Use one local product to set scale and color. Move close enough to judge it. Let people see what goes with it and how much each item costs.",
-      "test": "Hide the description. Can a first-time visitor still choose, find the price and plan when to come?"
+      "join": "Pair each choice at the counter with its price.",
+      "idea": "Move close to one local product. Show what goes with it. Price each item.",
+      "test": "Can a newcomer choose and plan a visit without the description?"
     },
     {
       "id": "calendar",
       "cues": ["festival", "events", "exhibition", "performances", "program", "programme", "concert", "talks", "schedule", "workshops", "conference", "event dates", "dates", "termine", "veranstaltungen", "programm", "ausstellung"],
-      "join": "Keep the date and time with the event as you switch between programme and detail.",
-      "idea": "Give one real event space to show why it's worth going. Keep nearby times easy to scan. Carry the event into the visit plan.",
-      "test": "On a phone, find day, time, room and ticket details. Never imply live availability without evidence."
+      "join": "Keep date and time with the event in both views.",
+      "idea": "Give the activity room to show why it is worth going. Carry the event into the plan.",
+      "test": "Check day, time, place and tickets on phones. Never assume availability."
     },
     {
       "id": "stay",
       "cues": ["stay", "accommodation", "lodge", "guesthouse", "hotel", "cabin", "sleep", "overnight", "ferienwohnung", "übernachtung", "pension", "room rate", "double room", "family room", "lodging", "nights", "sleeps", "per night"],
-      "join": "Show a difference visible inside the room. Keep that choice through booking.",
-      "idea": "When guests switch rooms, keep the same viewing angle so they can spot a difference that matters to them.",
-      "test": "Keep occupancy, room and rate basis beside the next step. Never invent dates, rates or a booking."
+      "join": "Carry the room choice through booking.",
+      "idea": "Compare rooms from one angle. Show the difference in a guest's terms.",
+      "test": "Keep guests, room and rate basis together. Never invent dates, rates or bookings."
     },
     {
       "id": "route",
       "cues": ["trail", "walk", "route", "hiking", "train", "trip", "station", "island", "park", "river", "tour route", "wandern", "ausflug", "weg"],
-      "join": "Use a real turn along the way to reveal the destination. Keep directions easy to find.",
-      "idea": "Follow a trip in order. At each change of place show the next real decision. Connect the distant view to a route a visitor can follow.",
-      "test": "Try it on a phone. Keep landmarks, route and destination available without the map."
+      "join": "Reveal the destination at a real turn.",
+      "idea": "Lead the way in order. Connect each change of place to the next decision.",
+      "test": "Can you follow the route by landmarks without a map?"
     },
     {
       "id": "time",
       "cues": ["sunset", "hours", "open", "morning", "evening", "afternoon", "season", "night", "sunrise", "opening", "geöffnet", "uhr", "abend"],
-      "join": "Use light or availability to separate two times. Keep the real dates and hours.",
-      "idea": "Show how the same place changes through the day. Let that difference help someone choose when to visit.",
-      "test": "Check midnight and closures. If local time or exceptions are unknown, show the hours and omit live status."
+      "join": "Distinguish two times by light or availability.",
+      "idea": "Show how the place changes while open. Help visitors choose when to go.",
+      "test": "Check closures and midnight. Skip live status if local hours or exceptions are unknown."
     },
     {
       "id": "membership",
       "cues": ["membership", "class", "classes", "training", "course", "lesson", "lessons", "school", "schule", "kurs", "learn", "lernen", "fitness", "club", "kurse", "verein", "yoga", "training session", "memberships"],
-      "join": "Show what someone will do on a first visit beside the step to join.",
-      "idea": "Show a first visit from the guest's point of view. Place a moment in the session beside what they need to know to take part.",
-      "test": "Is the commitment clear? Can a first-timer choose a session in everyday language?"
+      "join": "Show a first visit beside the step to join.",
+      "idea": "Pair a moment in the first session with what it takes to join.",
+      "test": "Can a newcomer choose a session and understand the commitment?"
     },
     {
       "id": "venue",
       "cues": ["wedding", "hire", "venue", "gathering", "capacity", "events space", "mieten", "gruppen", "private hire", "private room", "group booking", "group size", "hire the space"],
       "join": "Show what a particular group can fit in the room.",
-      "idea": "Show how a group would use a space at its actual size. Keep the headcount and requirements when asking about that space.",
+      "idea": "Fit a group into the real space. Keep headcount and requirements in the enquiry.",
       "test": "Check capacity and availability separately. Label rough plans."
     },
     {
@@ -477,110 +477,110 @@
     {
       "id": "local",
       "cues": [],
-      "idea": "Show a landmark a local would recognize. Use it to help the visitor find the place.",
-      "test": "Check the location. If no view is verified, use the actual address, hours or programme."
+      "idea": "Use a local landmark to give directions. Without a verified view lead with the address, hours or programme.",
+      "test": "Could a visitor find the place?"
     },
     {
       "id": "invitation",
       "cues": [],
-      "idea": "Show what makes the visit worth the trip. Give it room and keep the details for planning close by.",
-      "test": "Can someone forward the essential visit details without explaining the site?"
+      "idea": "Show what makes the trip worthwhile. Keep planning details close.",
+      "test": "Can someone forward the essentials without explaining the site?"
     },
     {
       "id": "human-scale",
       "cues": [],
-      "idea": "Pull back from something a guest can touch to show the wider setting. Put the next choice at the distance where a visitor would make it.",
-      "test": "Do the views belong together? If in doubt use one. Try the first action on a phone."
+      "idea": "Pull back from something a guest can touch. Stop where they can make a choice.",
+      "test": "Use one view if the pair could show different places. Try the action on a phone."
     }
   ],
   "site": [
     {
       "id": "service",
       "cues": ["firm", "agency", "service", "consultant", "consultancy", "services", "practice", "agency site", "hired", "studio", "design partner", "beratung", "agentur", "consulting", "services firm", "agencies", "studio services", "translator", "translators", "translation", "translations", "translating", "translate", "copywriting", "übersetzung", "übersetzer"],
-      "join": "Connect a detail of the finished work to a choice a new client faces.",
-      "idea": "Name the job clients bring you. Show what they take home at a scale where they can judge one difficult decision you make for them.",
-      "test": "Can they see what is included and what to bring to the first conversation?"
+      "join": "Tie one detail to a choice a client faces.",
+      "idea": "Name the job. Show the result close enough to judge a hard decision you make for clients.",
+      "test": "What is included? What do clients need to bring?"
     },
     {
       "id": "learning",
       "cues": ["school", "classes", "course", "education", "teaching", "learn", "lesson", "tutorial", "workshop", "students", "training", "lernen", "schule", "kurs"],
-      "join": "Let visitors try one part. Use their result to explain the next step.",
-      "idea": "Give learners a real task small enough to finish here. Let them think before showing the answer. Put their work beside the explanation.",
-      "test": "Test a mistake and a retry. Show prerequisites and fees before signup."
+      "join": "Let a visitor try one part. Explain the result.",
+      "idea": "Give learners a task they can finish here. Let them try before explaining their result.",
+      "test": "Test a mistake and a retry. Show fees and prerequisites early."
     },
     {
       "id": "reading",
       "cues": ["editorial", "articles", "journal", "magazine", "newspaper", "essays", "reports", "publication", "publishing", "blog", "stories", "magazin", "zeitschrift"],
-      "join": "Keep the pause in the text when the line length changes.",
-      "idea": "Give the editor’s lead story room. Change pace for the next story. Show enough of the writing to tell readers whose voice they will hear.",
-      "test": "Can readers tell new from important? Try a long title and a story without an image."
+      "join": "Preserve pauses as line length changes.",
+      "idea": "Open with enough of the lead story to hear its voice. Change pace for the next story.",
+      "test": "Can you tell new from important? Try a long title without an image."
     },
     {
       "id": "cause",
       "cues": ["foundation", "nonprofit", "non profit", "community", "volunteer", "membership", "initiative", "donations", "charity", "association", "stiftung", "verein", "nonprofits", "fundraising", "member organization"],
-      "join": "Keep one verified local result close to the request for help.",
-      "idea": "Let people see who does the work, where and what changes. Show a part they can take on while the need is in view.",
-      "test": "Would the appeal still stand without unverified numbers? Remove those numbers."
+      "join": "Put one verified local result beside the request.",
+      "idea": "Show who does the work, where and what changes. Let people take part while they can see the need.",
+      "test": "Remove unverified figures. Does the appeal hold?"
     },
     {
       "id": "live-date",
       "cues": ["event", "conference", "festival", "speakers", "talks", "summit", "schedule", "programme", "programm", "konferenz", "veranstaltung", "calendar", "concert", "ticket", "tickets", "timetable"],
-      "join": "Keep time and place with the chosen event through the next action.",
-      "idea": "Open on a specific performance or talk. Use the subject to set the scale. Show where that moment falls in the day.",
-      "test": "What else runs at that time? Check date, time zone, venue and access on a phone."
+      "join": "Carry time and place into the next action.",
+      "idea": "Give the event name, place and date as much presence as the subject.",
+      "test": "Check clashes, time zone, access and the ticket terms on a phone."
     },
     {
       "id": "research",
       "cues": ["data", "research", "report", "results", "findings", "study", "archive", "climate", "evidence", "statistics", "survey", "daten", "forschung"],
-      "join": "Trace one finding to its source. Preserve uncertainty and scale.",
-      "idea": "Lead with the finding that changes the reader’s view. Let its unit set the scale. Move close enough to inspect one observation and its source.",
-      "test": "Read it without color. Check baseline, units, interval and denominator. Mark gaps and uncertainty."
+      "join": "Keep source, scale and uncertainty visible.",
+      "idea": "Start with a finding that changes a decision. Trace one observation to its source.",
+      "test": "Check units, baseline, dates and denominator without color. Mark gaps and uncertainty."
     },
     {
       "id": "collection-index",
       "cues": ["search", "directory", "listings", "jobs", "marketplace", "catalog", "browse", "library", "resources", "index", "verzeichnis", "stellen"],
-      "join": "Keep the deciding difference visible in the list and the detail.",
-      "idea": "Build the page around what makes entries different. Use one entry to show how to read the collection. Keep search within reach.",
-      "test": "Test partial matches, no results and a return to the same spot."
+      "join": "Keep the deciding difference visible in both views.",
+      "idea": "Teach the collection through one entry. Make differences easy to scan. Keep search in reach.",
+      "test": "Test partial matches, no results and return to position."
     },
     {
       "id": "process-led",
       "cues": ["process", "craft", "restoration", "handmade", "construction", "makers", "manufacturing", "repair", "repairs", "handwerk", "herstellung", "making", "craftsmanship", "hand made", "workmanship"],
-      "join": "Follow a mark on the work back to the step that made it.",
-      "idea": "Pick a detail that shows the quality of the work. Move from that detail to the choice that produced it. Let visitors see it at working size.",
-      "test": "Which constraint made the choice necessary? Remove generic process copy."
+      "join": "Trace a mark to the step that made it.",
+      "idea": "Find a mark of skill. Show it at working size and trace the decision behind it.",
+      "test": "What made the choice necessary? Cut generic steps."
     },
     {
       "id": "audio",
       "cues": ["music", "album", "podcast", "episode", "recording", "broadcast", "audio", "sound", "release", "musik", "hörbuch"],
-      "join": "Keep the listener’s place as they start, pause or browse.",
-      "idea": "Let a listener start a representative piece immediately. Use its place in the release to show what to play next.",
-      "test": "Show a player only with real audio. Test pause, position, titles, transcript and next track."
+      "join": "Keep playback position while browsing.",
+      "idea": "Start with a playable track if supplied. Show where it fits in the release and what to hear next.",
+      "test": "Test pause, title, position, transcript and next. No fake player."
     },
     {
       "id": "choice",
       "cues": ["plans", "options", "tiers", "comparison", "compare", "pricing", "packages", "tarife", "preise"],
-      "join": "Put the first difference in outcomes ahead of shared features.",
-      "idea": "Give the deciding difference the most room. Show what each choice means for the same person. State common terms once.",
-      "test": "Try two different needs. Can a visitor tell which option fits each?"
+      "join": "Compare outcomes before shared features.",
+      "idea": "Show how each option changes one person's result. Give the key difference room. State shared terms once.",
+      "test": "Try two needs. Can you pick for each?"
     },
     {
       "id": "friction",
       "cues": [],
-      "idea": "Answer the hardest question first. Give the strongest evidence the most room. Put the next action where that evidence settles the decision.",
-      "test": "Can you delete the introduction? Start where the answer starts."
+      "idea": "Answer the hardest question first. Put the action beside the evidence that settles it.",
+      "test": "What can you cut before the answer?"
     },
     {
       "id": "point-of-view",
       "cues": [],
-      "idea": "Take the most specific fact in the brief literally. Let its size, shape or position determine what fits in view and what the next view reveals.",
-      "test": "Change the client to a close rival. What would you have to rebuild?"
+      "idea": "Use a real dimension from the brief to decide what fits and what the next view reveals.",
+      "test": "Change the client to a close rival. What must you rebuild?"
     },
     {
       "id": "scale",
       "cues": [],
-      "idea": "Show the subject at two very different scales. Move between them so a detail invisible in the overview explains the whole.",
-      "test": "Check a thumbnail and a close crop. What does each show about this client?"
+      "idea": "Move from a whole view to a detail invisible at that scale. Use it to explain the whole.",
+      "test": "What do you learn from the thumbnail and the close crop?"
     }
   ]
 }
