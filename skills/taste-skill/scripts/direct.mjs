@@ -23,16 +23,16 @@ export const directions = JSON.parse(readFileSync(new URL('../library/directions
 
 // A single spatial cue must also work as a still with one photo.
 const photos = [
-  'Carry the first word of the title across the right edge of a large photo onto a color from that shot. Meet the edge instead if contrast suffers.',
-  'Pair a generous view with a narrow close-up, edge to edge. Match one contour across their join. Place the words below the smaller view on its own axis.',
-  'Hold a tall photograph in the center. Set the name of the offer and the first useful fact on opposite sides at the height of its focal point. Stack them closely on a phone.',
-  'Find a quiet pocket inside a strong crop. Put the short title there. Keep the rest of the text outside the picture on an edge drawn from the subject.',
-  'Use the subject and one decisive fact as two lines of type across the opening. Open a close view in the gap between them. Keep the whole subject in reach.',
-  'Start on the detail that lets someone judge quality, large enough to touch both sides. Fit the short title and an uncropped view together below its nearest edge.',
-  'Set a small overview high on one side and a much larger detail low on the other. Fit the words in the space they leave between them. Keep one shared alignment.',
-  'Bring a wide photo up from the bottom right corner until its top edge meets the first line of type. Give the uncovered left margin to one useful fact or action.',
-  'Fill the opening with one view. Locate its two quietest corners. Put the words in one and a short way forward in the other. Preserve the subject and contrast on a phone.',
-  'Set a run of views on one level, the largest in the middle. Shrink the others with distance. Set the title against its base. Keep a single view if it must stand alone.'
+  'Let the first word cross the right edge of a photo onto a color from that shot. Meet the edge if contrast suffers.',
+  'Run distinct views along one line, the largest in the middle. Place the title on that baseline. For a single photo keep it alone.',
+  'Hold a tall photo in the center. Set the name and a useful fact on opposite sides, level with the subject.',
+  'Let the whole shot float in a generous field. Put a short title in its quietest pocket. Leave the picture uninterrupted below.',
+  'Show one uncropped view. Find a surface inside the scene for the title. Keep the menu at a second depth.',
+  'Set the subject and a key fact on two lines across the screen. Open a strip of the photo between them.',
+  'Fit a large title close to a real contour in the shot. Let the nearer edge hide it as the visitor scrolls.',
+  'Bring a wide photo up from the bottom right corner to meet the first line. Put one useful action in the open margin.',
+  'Fill the screen with a single shot. Keep words in one quiet corner and the next step in another.',
+  'Show a change in two shots at the same scale under one title. With one shot, pair it with the fact it shows.'
 ];
 
 // Select film advice with the composition. Only the matching line reaches the builder.
@@ -288,7 +288,7 @@ function invention(kind, seed, variant) {
 }
 
 const material = {
-  photo: 'Find a detail at full resolution worth returning to after the visitor acts. Protect that subject on a phone and credit the source.',
+  photo: 'Show the lead photo once in the opening. Check the phone crop, contrast and credit. Let one detail return later at a new scale.',
   film: 'Choose a deliberate poster and end frame. Make the story readable paused, on reduced motion and when playback fails.',
   work: 'Keep native proportions and attribution. Do not replace missing work with an invented commission.',
   model: 'Use the real silhouette and plausible scale. Ground the object with contact, reflection and a convincing still fallback.',
@@ -416,8 +416,8 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
   const modes = choice.id === 'allocation' ? allocations : scopedRules ? rules : visualRevision ? revisions :
     choice.id === 'investigate' && media === 'data' ? readings :
     media === 'photo' && !['dashboard', 'software'].includes(kind) ? photos : studies[kind];
-  // Keep the portfolio slots stable when their instructions change.
-  const slots = modes === studies.portfolio;
+  // Keep these slots stable when their instructions change.
+  const slots = modes === studies.portfolio || modes === photos;
   const frames = ranked(modes, 'view\n' + project, s => slots ? modes.indexOf(s) : s.scene || s);
   const prompt = invent && !choice.studies && invention(kind, project, variant);
   const frame = frames[variant % frames.length];

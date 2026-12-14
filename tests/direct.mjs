@@ -491,7 +491,7 @@ for (const [kind, job] of [
     const { study, ...rest } = d;
     assert.deepEqual(rest, facts);
     assert.equal(printDirection(d).split('\n')[0], study);
-    assert.match(d.material, /phone.*credit/);
+    assert.match(d.material, /once.*phone.*credit/);
     counts.set(study, (counts.get(study) || 0) + 1);
     photos.add(study);
   }
@@ -505,6 +505,8 @@ for (const [kind, job] of [
       assert(!counts.has(direct(kind, job, { media, variant }).study));
 }
 assert.equal(photos.size, 10);
+assert.match(direct('product', 'florist bouquet size', { media: 'photo', seed: 2607271056 }).study, /strip of the photo/);
+assert.match(direct('place', 'alpine photo exhibition and workshops', { media: 'photo', seed: 895597043 }).study, /largest in the middle/);
 assert.match(direct('portfolio', 'still life photographer selling prints', { media: 'photo', seed: 6 }).study, /largest in the middle/);
 assert.match(direct('product', 'sourdough bread bakery weekend pickup', { media: 'photo', seed: 27 }).study, /uncropped/);
 for (const kind of ['software', 'dashboard'])
