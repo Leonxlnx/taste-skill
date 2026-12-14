@@ -353,13 +353,13 @@ function invention(kind, seed, variant) {
 }
 
 const material = {
-  photo: 'Show the lead photo once in the opening. Check the phone crop, contrast and credit. Let one detail return later at a new scale.',
-  film: 'Choose a deliberate poster and end frame. Make the story readable paused, on reduced motion and when playback fails.',
-  work: 'Keep native proportions and attribution. Do not replace missing work with an invented commission.',
-  model: 'Use the real silhouette and plausible scale. Ground the object with contact, reflection and a convincing still fallback.',
-  ui: 'Use the real interface vocabulary. Preserve the selected item, its content and the state of adjacent controls as the view changes.',
-  data: 'Put the finding inside the comparison. Match scales for like values. Follow brand colors first. Check bounds and totals.',
-  type: 'Build around an actual letterform. Compose narrow lines separately. For variable fonts, verify axis tags and extremes in the file.'
+  photo: 'Lead with the shot once. Check phone crop, contrast and credit. Bring a detail back later at a new scale.',
+  film: 'Choose poster and final frame. Keep the story clear paused, with reduced motion or on playback failure.',
+  work: 'Keep proportions and credits. Never invent commissions to fill gaps.',
+  model: 'Keep silhouette and scale. Ground the object with contact and reflection. Prepare a convincing still.',
+  ui: 'Use real interface terms. Keep the selected item, its content and nearby controls in sync across views.',
+  data: 'Put the finding in the comparison. Match scales. Follow brand colors first. Check bounds and totals.',
+  type: 'Start on one letter. Recompose for narrow screens. Verify variable axis tags and limits in the font.'
 };
 
 const hash = (value) => createHash('sha256').update(value).digest().readUInt32BE();

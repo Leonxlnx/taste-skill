@@ -93,83 +93,83 @@
     {
       "id": "time-cost",
       "cues": ["latency", "slow", "delay", "bottleneck", "trace", "tracing", "debugging", "profiling", "queue", "wartezeit", "langsam", "queues", "spans", "span", "slowest", "traces", "debug", "profiling tool", "opentelemetry", "latenz"],
-      "join": "Keep the wait to scale. Fit the explanation inside that interval.",
-      "idea": "Say what the tool can diagnose. Show what a person is waiting for. Reach the cause from that example in one step.",
-      "test": "Check units and elapsed time. Which operations delay the result when work overlaps?"
+      "join": "Fit the explanation inside the wait, to scale.",
+      "idea": "Say what the tool can diagnose. Show who is waiting for what. Reach the cause in one step.",
+      "test": "Check units and elapsed time. Which overlapping tasks delay the result?"
     },
     {
       "id": "before-after",
       "cues": ["converts", "convert", "transform", "compress", "generate", "translate", "import", "migrate", "rewrite", "transcribe", "transcript", "dictation", "export", "übersetzen", "umwandeln", "transcription", "translation", "format conversion", "transforms", "migration"],
-      "join": "Hold one input fragment still. Change what depends on it.",
-      "idea": "Keep the source within reach. Leave one recognizable part in place so people can judge the change.",
-      "test": "Did the content survive? Label samples and explain any cost or limit."
+      "join": "Hold one input still. Change what depends on it.",
+      "idea": "Keep the original close. Align a detail that survived the change.",
+      "test": "Check for lost content. Label samples, costs and limits."
     },
     {
       "id": "handoff",
       "cues": ["collaboration", "assign", "review", "approve", "comment", "roles", "handoff", "feedback", "stakeholders", "freigabe", "gemeinsam", "handover", "collaborate", "reviews", "collaborative", "approval", "shared workspace"],
-      "join": "Follow unfinished work as the owner or permissions change.",
-      "idea": "Show a specific request from one person becoming a change in another person’s view. Keep the same piece of work visible in both.",
-      "test": "Hide the avatars. Who acts next? What will the sender see?"
+      "join": "Follow the work when access or ownership changes.",
+      "idea": "Follow a request into the next person’s view. Keep the work visible in both.",
+      "test": "Hide avatars. Who acts next? What does the sender see?"
     },
     {
       "id": "command",
       "cues": ["keyboard", "command", "terminal", "cli", "command line", "shortcut", "hotkey", "launcher", "tastatur", "befehl", "command palette", "shortcuts", "commands"],
-      "join": "Show the effect of one short, verified command in place.",
-      "idea": "Let a visitor try one useful action. Show the difference in the result as soon as the input changes.",
-      "test": "Test pointer and keyboard. Copy verified commands only. Never install or change a visitor’s device."
+      "join": "Show one short, verified command taking effect.",
+      "idea": "Let someone try one action. Update the result as they type.",
+      "test": "Test mouse and keyboard. Copy verified commands only. Never change a visitor’s device."
     },
     {
       "id": "search",
       "cues": ["search", "query", "lookup", "catalog", "knowledge", "archive", "suche", "durchsuchen", "filters", "searchable", "retrieval", "indexing"],
-      "join": "Keep a search term visible from query to match to original.",
-      "idea": "Begin with a useful search. Follow one distinctive word into the matching passage. Show enough context to judge the result.",
-      "test": "Try a query with no results. Keep it editable and show a way back."
+      "join": "Track a word from search to match to source.",
+      "idea": "Try a real query. Follow one term into a passage long enough to judge the match.",
+      "test": "Try an empty result. Allow editing and return."
     },
     {
       "id": "canvas",
       "cues": ["canvas", "prototype", "draw", "editor", "storyboard", "video editing", "design tool", "diagram", "sketch", "schneiden", "zeichnen", "prototyping", "drawing", "editing"],
-      "join": "Let a change to the work shift the boundary of the explanation.",
-      "idea": "Let someone edit a real selection and see the change in the output. Crop secondary controls before shrinking the work.",
-      "test": "Do selection, handle and result agree? Make it clear without hover."
+      "join": "Let the edit move an edge of the explanation.",
+      "idea": "Edit a real selection in place. Crop secondary tools before shrinking the work.",
+      "test": "Check handles against the result without hover."
     },
     {
       "id": "trigger",
       "cues": ["workflow", "automation", "trigger", "schedule", "automates", "recurring", "webhook", "webhooks", "webhook inspector", "webhook delivery", "delivery history", "event delivery", "pipeline", "sync", "automatisierung", "zeitplan", "integrations", "automate", "connectors"],
-      "join": "Pause before the event. Let the visitor set it off.",
-      "idea": "Follow one event from trigger to what arrives. Distinguish attempts from outcomes.",
-      "test": "Keep the input fixed. What ran, what changed and what is pending?"
+      "join": "Pause just before. Let the visitor start it.",
+      "idea": "Follow an event to delivery. Separate attempts from outcomes.",
+      "test": "Keep the input. What changed? What is still pending?"
     },
     {
       "id": "decision",
       "cues": ["analytics", "insights", "monitor", "metrics", "reporting", "forecasts", "anomaly", "usage", "trends", "observability", "reports", "statistik", "auswertung"],
-      "join": "Trace a surprising value to the evidence behind the decision.",
-      "idea": "Show a decision this software helps people make. Open one surprising value in a chart to reveal the records behind it.",
-      "test": "Check range and units. Do the detail rows explain the number?"
+      "join": "Trace the decision to one unexpected value.",
+      "idea": "Start from a choice. Open a surprising value to show the records behind it.",
+      "test": "Check range and units. Do the rows explain the number?"
     },
     {
       "id": "history",
       "cues": ["history", "revisions", "undo", "diff", "snapshots", "versions", "versioning", "änderungen", "verlauf", "version control", "revision", "compare edits", "version history", "changelog", "rollback"],
-      "join": "Align what stayed the same. Enlarge the smallest important change.",
-      "idea": "Focus on the change a reviewer could miss. Hold unchanged parts still. Give a direct way back to the full context.",
-      "test": "Can you see the difference in grayscale and in a still?"
+      "join": "Align unchanged parts. Enlarge the smallest key edit.",
+      "idea": "Enlarge an easy-to-miss edit in place. Give a direct way back to context.",
+      "test": "Can you spot it in a still and in grayscale?"
     },
     {
       "id": "first-result",
       "cues": [],
-      "idea": "Open on one useful result a beginner can produce quickly. Keep the step that led to it within easy reach.",
-      "test": "Pause on the last frame. Is it clear what the tool does and how to start?"
+      "idea": "Lead with a first result a beginner can make. Keep the last step close.",
+      "test": "Pause at the end. Are purpose and first step clear?"
     },
     {
       "id": "alternative",
       "cues": [],
-      "idea": "Show how the product replaces a cumbersome step in a real task. Let a useful part of the work take the space that step used up.",
-      "test": "Show the work. Never invent competitors, time saved or productivity numbers."
+      "idea": "Show the step this tool replaces. Fill its space with a useful result.",
+      "test": "Never invent competitors, time saved or productivity numbers."
     },
     {
       "id": "focus",
       "cues": [],
-      "idea": "Fill one working view at reading size. Follow a named record to the detail a specialist needs. Give that detail the space it takes to read.",
-      "test": "Keep content, selection and focus on phones. Recompose the relevant part."
+      "idea": "Follow one named item to the detail a specialist needs. Keep it at reading size.",
+      "test": "Recompose for phones. Keep content, selection and focus."
     }
   ],
   "portfolio": [
@@ -177,25 +177,25 @@
       "id": "commission",
       "cues": ["commissions", "commissioned", "commercial", "campaigns", "identity", "branding", "auftrag", "kunden", "brand identity", "client work", "client projects", "studio work", "visual identity"],
       "makers": ["art director", "graphic designer", "graphic designers", "exhibition design", "art direction", "brand designer", "visual identity designer"],
-      "join": "Point out the maker's detail where a customer would use the finished piece.",
-      "idea": "Show the work where it belongs. Follow one design decision from the original job to its smallest use.",
+      "join": "Find the maker's detail where a customer uses it.",
+      "idea": "Show the work in use. Trace one decision from the brief to its smallest application.",
       "test": "Can a client see who did what and ask for similar work?"
     },
     {
       "id": "contact-sheet",
       "cues": ["photograph", "photographs", "portrait", "documentary", "prints", "portraits", "photos"],
       "makers": ["photographer", "photographers", "photography", "fotograf", "fotografin", "fotografie", "architekturfotograf", "architekturfotografin"],
-      "join": "Use the edge of a photo to place the next one. Keep the whole image within reach.",
-      "idea": "Move from one striking photograph to a group worth comparing. Preserve each picture's proportions.",
-      "test": "Check every phone crop. Closing a photo should return to its spot."
+      "join": "Let one shot set the edge of the next. Keep whole views close.",
+      "idea": "Open on a strong shot. Widen to a group worth comparing. Keep proportions.",
+      "test": "Check phone crops. Return to the same spot on close."
     },
     {
       "id": "built",
       "cues": ["architecture", "buildings", "interiors", "public space", "architects office", "architektur", "gebäude"],
       "makers": ["architect", "architects", "architekt", "architekten", "architekturbüro", "architektin", "architektinnen", "architectural practice", "architectural studio", "architectural models", "architectural drawings", "landscape design"],
-      "join": "Keep one doorway in view as you move closer. Show how to enter.",
-      "idea": "Show how people use this building. Follow the way in, from the site to a door to something a hand would touch.",
-      "test": "Can you find the same room in each view? Keep credits. Distinguish plans from built work.",
+      "join": "Keep the entrance in view as you approach.",
+      "idea": "Approach the building from the site to a door to a detail someone touches.",
+      "test": "Trace the same room in each view. Keep credits. Distinguish plans from built work.",
       "studies": [
         {
           "key": "section",
@@ -235,81 +235,81 @@
       "id": "listening",
       "cues": ["audio", "music", "sound", "field recordings", "recordings", "podcasts", "klang", "musik", "hörspiel", "songs"],
       "makers": ["composer", "sound designer", "sound design", "sounddesign", "komponist", "komponistin", "music producer", "musician"],
-      "join": "Let an audible event change the picture. Keep the playhead in place.",
-      "idea": "Before Play, show what the sound was made for. Change that scene at one exact sound. Reserve the waveform for seeking.",
-      "test": "Start silent. Check sound and picture after a seek. Keep the same instant when switching layers."
+      "join": "Let a sound change the scene. Hold the playhead.",
+      "idea": "Show what the sound was made for. Change that scene on one beat. Save waveforms for seeking.",
+      "test": "Start silent. Check sync after a seek or layer change."
     },
     {
       "id": "reel",
       "cues": ["reel", "film", "animation", "motion", "moving image", "shorts", "video", "films", "directing", "short film", "short films", "documentary film", "documentary films"],
       "makers": ["film director", "filmmaker", "filmmakers", "animator", "showreel", "cinematography", "regie", "music videos", "film production", "film editor", "motion designer"],
-      "join": "Match a cut in the film to the view that follows playback.",
-      "idea": "Open on the strongest frame. Let a cut set the pace of browsing. Allow pausing, seeking and jumping to credits.",
-      "test": "Check the paused image. Play sound on request. Can you reach the next work without playing?"
+      "join": "Match the final cut to the next view.",
+      "idea": "Open on the strongest frame. Browse at the pace of a cut. Allow pause, seek and a jump to credits.",
+      "test": "Check the still. Play sound on request. Allow skipping."
     },
     {
       "id": "archive",
       "cues": ["years", "archive", "retrospective", "collection", "index", "catalog", "catalogue", "many projects", "directory", "database", "archiv", "jahre"],
-      "join": "Open one work at its own proportions. Leave its neighbors in reach.",
-      "idea": "Order the work by a detail a client would remember. Show the range at a glance. Expand an unusual piece in place.",
-      "test": "Find a job, try its neighbor and go back. Check the filter and scroll position."
+      "join": "Preserve proportions. Leave neighbors in reach.",
+      "idea": "Sort by a detail clients remember. Show range, then open a rare piece in place.",
+      "test": "Find a job, try its neighbor and return. Check filters and position."
     },
     {
       "id": "process",
       "cues": ["draft", "drafts", "sketch", "sketches", "process", "research", "concept", "iterations", "prototype", "case study", "collaboration", "prozess", "entwurf"],
-      "join": "Align one detail across two stages so the change is clear.",
-      "idea": "Show the finished work. Uncover the original version of one detail. Let the visitor compare the change in place.",
-      "test": "Can a client see why the change mattered? Cut process shots that teach nothing."
+      "join": "Align a changed detail across two stages.",
+      "idea": "Start with the finish. Reveal an earlier state of one detail in place.",
+      "test": "Can a client see why the change mattered?"
     },
     {
       "id": "wayfinding",
       "cues": ["wayfinding", "signage", "draw signs", "design signs", "designs signs", "signs for public places", "public signs", "sign systems", "directional signs", "environmental graphics", "beschilderung", "leitsysteme", "wegeleitung"],
       "makers": ["wayfinding designer", "wayfinding studio", "sign designers", "sign design", "signaletik"],
-      "join": "Show what the sign says from the first point of decision.",
-      "idea": "Use a destination. Show where the sign meets a visitor's sightline at the first turn. Follow one mark on it to the next decision.",
-      "test": "Can you get there by reading the signs? Check the smallest useful size on a phone."
+      "join": "Read the sign from the first point of decision.",
+      "idea": "Show the first sign at eye level. Follow one mark on it to the next turn.",
+      "test": "Can you get there? Read the smallest sign on a phone."
     },
     {
       "id": "specimen",
       "cues": ["typeface", "typography", "letterforms", "font", "foundry", "fonts", "schrift", "typografie"],
       "makers": ["lettering", "type design", "type designer", "type foundry", "schriftgestalter"],
-      "join": "Align the same letter at two sizes. Which detail appears up close?",
-      "idea": "Start close enough to see how one letter was drawn. Keep it in view as you pull back to words people would actually read.",
-      "test": "Try a long name, punctuation and a missing glyph. Check touch and keyboard use."
+      "join": "Align one letter at two sizes. What appears up close?",
+      "idea": "Start on one letter. Pull back to that letter in a word people actually use.",
+      "test": "Try a long name, punctuation, missing glyph, touch and keys."
     },
     {
       "id": "sequence",
       "cues": ["publishing", "book", "books", "spreads", "foldout", "editorial", "magazines", "magazine", "print", "illustration", "zine", "editions", "publishing house", "verlag", "buch", "posters", "album covers"],
       "makers": ["illustrator", "illustrators", "illustratorin", "book designer", "editorial designer", "print studio", "book design"],
       "join": "Place the next work where a line in this one points.",
-      "idea": "Let a real edge of the work divide the opening. As the page turns keep it still. Show how the next image changes what you read.",
-      "test": "Keep each credit with its work when the pair stacks on a phone."
+      "idea": "Turn the page around one fixed edge. Let the next picture change how you read the first.",
+      "test": "Keep credits with each piece as the pair stacks."
     },
     {
       "id": "evidence",
       "cues": ["ux", "user experience", "interface", "interaction", "software", "produktdesign", "app design", "ui ux", "user research", "ui design", "case studies"],
       "makers": ["product designer", "ux designer", "developer", "product design", "produktdesigner", "produktdesignerin"],
-      "join": "Keep one real item in view before and after the change. Name the designer's role.",
-      "idea": "Show the decision and its effect together. Let visitors try what changed if the material allows it.",
-      "test": "Can someone see what the designer changed? Verify any claims about results."
+      "join": "Keep one item in view across the edit. Name the designer's role.",
+      "idea": "Pair the decision with its effect. Let visitors try the change where possible.",
+      "test": "Can they see the edit? Verify claims about results."
     },
     {
       "id": "distance",
       "cues": [],
-      "idea": "Give a sense of the range from a distance. Move close enough to judge the finish of a piece. Keep that piece easy to recognize.",
-      "test": "Can you reach a second project without going back to the top or guessing a gesture?"
+      "idea": "Show the range from afar. Follow one piece close enough to judge the finish.",
+      "test": "Can you reach another project directly without guessing a gesture?"
     },
     {
       "id": "argument",
       "cues": [],
-      "idea": "Lead with work that would win the next job this person wants. Follow it with a surprising second piece that shows another skill.",
-      "test": "Can you tell what they do from the work alone?"
+      "idea": "Lead with work that earns the next job. Follow with a piece showing a different skill.",
+      "test": "Can you tell what they do from the work?"
     },
     {
       "id": "credit",
       "cues": [],
-      "idea": "Start with the most distinctive piece. Show what the maker did precisely where it matters. Make it easy to ask for that kind of work.",
-      "test": "Can visitors tell who did what without an About page? Never guess a credit."
+      "idea": "Lead with the strongest work. Show who did what at the point of use. Keep contact close.",
+      "test": "Can you spot their role? Never guess a credit."
     }
   ],
   "dashboard": [
