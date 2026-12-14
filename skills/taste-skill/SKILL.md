@@ -34,11 +34,11 @@ Use `dashboard` for tools, `software` for their marketing, `portfolio` for work,
 
 **Sites.** Compose a still that explains the offer in three seconds. Let one subject dominate. A service can show a sample of what the client receives. Keep teaching, labels and controls for closer inspection. Carry the visitor's choice into the next step. Where navigation already leads to the next section, skip the jump button. Check the phone crop separately.
 
-**Software.** Name the task in the heading. With `--invent`, make the object in the sample the largest thing on screen. Build it in HTML and CSS if needed. Let its state show what the tool reveals or changes. A background or tiny icon fails this test. Keep detailed controls and measurements one step away unless requested.
+**Software.** Name the tool's job in the heading. On phones keep the heading together and ahead of demo controls. Make it clear where the example starts. With `--invent`, let one object in the example fill the view. Build it in HTML and CSS if needed. Show what the tool reveals or changes there. Keep details one step away unless requested.
 
-**Full websites, landing pages and portfolios.** Build at least **eight distinct sections**, opening included, unless asked for less. Plan the answers to this visitor's questions in order. A form, gallery or comparison counts once. Exclude navigation, footer, dialogs and decorative breaks. Go deeper with a real detail, a new state or a difficult case. Combine near repeats. Make the middle reveal something the opening could only suggest. Vary scale with importance. End where the visitor can act with the last doubt answered.
+**Full websites, landing pages and portfolios.** Build at least **eight distinct sections**, opening included, unless asked for less. Plan the answers to this visitor's questions in order. A form, gallery or comparison counts once. Exclude navigation, footer, dialogs and decorative breaks. Combine near repeats. Bring something from the opening back in the middle at a new scale or in a changed state. Use it to answer a harder question. End where the visitor can act with the last doubt answered.
 
-**Portfolio.** Let the work set the identity. Edit the sequence to show a point of view. Keep proportions, credits and contact. Restore position on return. Browsing should leave a deliberate selection intact.
+**Portfolio.** Show the work as its audience encounters it. Let one piece lead into the next. Make projects reachable by name or by sight. Skip the row of caption, counter and arrows. Keep proportions, credits and contact. Preserve position and any deliberate selection while browsing.
 
 **Dashboard.** Start inside the task. Give the hardest comparison room. Keep labels, values, units and consequences together at reading size. Show why an action is blocked, the way forward and what changed after acting. Reconcile filters, counts and details. Keep focus and position on return. No section quota or decorative scenes.
 
@@ -58,6 +58,6 @@ node "<skill>/scripts/look.mjs" index.html --kind <kind>
 
 Add `--full` for full sites and portfolios. Use trusted local HTML or a loopback URL. For `dist/index.html` add `--root dist`. See `--help`. Without Chrome, Edge or Chromium use project preview tools.
 
-Open the previews in `.taste-skill/look/`. View the whole scroll at thumbnail size. Can you recognize the subject before reading? Is the middle as specific as the opening? Count real changes of subject. Check for recurring layouts. Inspect small type, actual wording and crops at full size. Compare the weakest view to a peer at equal scale when possible. Fix breakage. Weigh hints in context. Redesign the least specific part.
+Open the previews in `.taste-skill/look/`. View the whole scroll at thumbnail size. Can you tell the offer from its example at a glance? Is the middle as specific as the opening? Count real changes of subject. Check for recurring layouts. Inspect small type, actual wording and crops at full size. Compare the weakest view to a peer at equal scale when possible. Fix breakage. Weigh hints in context. Redesign the least specific part.
 
 Test the main action and keyboard return. On offline HTML without live actions, combine up to three `--task steps.json` files with `--strip` for stills or `--motion 0:1600` for scroll playback. Try `[["tap","#edit"],["see","dialog[open]"],["key","Escape"],["see","#edit:focus"]]`. Recheck with `--quick` or `--at 320`. Check repetition with `--against path/to/report.json`. Report results, checks and missing inputs.

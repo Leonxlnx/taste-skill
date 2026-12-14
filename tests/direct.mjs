@@ -122,6 +122,13 @@ const portfolios = [
   ['Type designer making bespoke families for architects and photographers', 'type', 'specimen'],
   ['Illustrator of theatre posters and musicians', 'work', 'sequence'],
   ['Composer of music for film and performance', 'film', 'listening'],
+  ['Print studio designing museum books, a foldout and film posters', undefined, 'sequence'],
+  ['Book designer presenting a typographic catalogue for a music festival', 'work', 'sequence'],
+  ['Wayfinding studio planning signs for a film archive', undefined, 'wayfinding'],
+  ['Two designers plan routes and draw signs for a library and theatre', undefined, 'wayfinding'],
+  ['Signale und Leitsysteme für den öffentlichen Raum', 'work', 'wayfinding'],
+  ['Photographer of books and public signs', 'photo', 'contact-sheet'],
+  ['Type designer making fonts for environmental graphics', 'type', 'specimen'],
   ['Architecture studio with a film museum and music school', undefined, 'built']
 ];
 for (const [brief, media, job] of portfolios) {

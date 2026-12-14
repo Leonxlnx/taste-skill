@@ -262,6 +262,14 @@
       "test": "Would removing the process image lose an insight? If it merely duplicates the result, cut it."
     },
     {
+      "id": "wayfinding",
+      "cues": ["wayfinding", "signage", "draw signs", "design signs", "designs signs", "signs for public places", "public signs", "sign systems", "directional signs", "environmental graphics", "beschilderung", "leitsysteme", "wegeleitung"],
+      "makers": ["wayfinding designer", "wayfinding studio", "sign designers", "sign design", "signaletik"],
+      "join": "Show how much of the message someone can read where they first need it.",
+      "idea": "Give the visitor a destination. Show the work at the point where they have to choose a direction. Follow one detail to the next decision at a very different scale.",
+      "test": "Can someone get there by reading the work alone? Try it on a phone."
+    },
+    {
       "id": "specimen",
       "cues": ["typeface", "typography", "letterforms", "font", "foundry", "fonts", "schrift", "typografie"],
       "makers": ["lettering", "type design", "type designer", "type foundry", "schriftgestalter"],
@@ -271,10 +279,10 @@
     },
     {
       "id": "sequence",
-      "cues": ["publishing", "book", "editorial", "magazines", "magazine", "print", "illustration", "zine", "editions", "publishing house", "verlag", "buch", "posters", "album covers"],
-      "makers": ["illustrator", "illustrators", "illustratorin"],
+      "cues": ["publishing", "book", "books", "spreads", "foldout", "editorial", "magazines", "magazine", "print", "illustration", "zine", "editions", "publishing house", "verlag", "buch", "posters", "album covers"],
+      "makers": ["illustrator", "illustrators", "illustratorin", "book designer", "editorial designer", "print studio", "book design"],
       "join": "Take a cue from where the eye leaves the edge of the work. Put the next piece exactly where that eye will look.",
-      "idea": "Find a meaningful pair of works. Use a shared edge, gesture or subject to make the jump between them feel authored, then let a single work occupy the whole field.",
+      "idea": "Show how someone reads the work in sequence. Hold an edge or a fold still as the next image changes what you saw in the first.",
       "test": "Keep credits attached to the right piece even when the pair becomes a sequence on a phone."
     },
     {
