@@ -240,15 +240,25 @@ export function inspectPage({ width, kind, full = false }) {
     const skip = 'nav,footer,dialog,[role="navigation"],[role="contentinfo"],[role="dialog"],[aria-hidden="true"],[hidden]';
     const group = 'form,[role="form"],ul,ol,[role="list"],[role="tabpanel"]';
     const scope = 'article,section,[role="region"]';
-    const blocks = new Set();
-    const markers = list(scope + ',form,h1,h2,[role="heading"][aria-level="2"],main > figure,main > video').slice(0, 480);
+    const levels = 'h1,h2,[role="heading"][aria-level="2"]';
+    const blocks = new Set(), within = new Set();
+    const markers = list(scope + ',form,' + levels + ',main > figure,main > video').slice(0, 480);
     for (const el of markers) {
-      if (!visible(el) || el.closest(skip)) continue;
+      if (within.has(el) || !visible(el) || el.closest(skip)) continue;
       const owner = el.closest(group);
       const region = el.closest(scope);
       let block = owner || region || el;
       if (!owner && el === region && el.querySelector(scope + ',form')) {
-        // Ignore a large wrapper. Its own heading still counts if it introduces content.
+        // A spread or a gallery may contain articles under one shared heading.
+        // Count the whole surface once, even if its pieces stack on the phone.
+        if (!el.querySelector('section,[role="region"],form')) {
+          const titles = el.querySelectorAll(levels);
+          if (titles.length === 1 && titles[0].closest(scope) === el && visible(titles[0])) {
+            blocks.add(el);
+            within.add(titles[0]);
+            for (const piece of el.querySelectorAll('article')) within.add(piece);
+          }
+        }
         continue;
       }
       if (!owner && el.matches('h1,h2,[role="heading"]')) {

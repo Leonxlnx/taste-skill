@@ -621,13 +621,19 @@ try {
     assert.equal(limited.shape.bands.length, 3);
     assert(limited.findings.some(f => f.level === 'review' && f.code === 'depth'));
     assert(!JSON.stringify(limited).includes('Study visits'));
-    write('depth-full.html', '<main><div><section>' + band + Array.from({ length: 7 }, (_, i) => part(i)).join('') +
-      '</section></div></main><style>section{min-height:224px;padding:8px}</style>');
+    const spread = '<section class="reader"><aside><h2>Read the sample</h2><button>Next page</button></aside>' +
+      '<div><article><h3>Inside cover</h3>' + copy + '</article></div></section>';
+    const pieces = '<section><h2>More work</h2><article>' + copy + '</article><article>' + copy + '</article></section>';
+    const nested = '<section><article><h2>Dates</h2>' + copy + '</article><article><h2>Travel</h2>' + copy + '</article></section>';
+    write('depth-full.html', '<main><div><section>' + band + spread + pieces + nested +
+      Array.from({ length: 3 }, (_, i) => part(i)).join('') + '</section></div></main>' +
+      '<style>section,article,aside{min-height:220px;padding:8px}.reader article{width:min(230px,100%)}' +
+      '@media(min-width:700px){.reader{display:grid;grid-template-columns:22% 1fr}}</style>');
     const fullNote = await run(['depth-full.html', '--full', '--quick', '--name', 'full'], 0);
     assert(!fullNote.includes('REVIEW depth'));
     assert(read('full').views.every(v => v.shape.bands.length === 8 && v.frames.length > 1));
     assert(!held.views.some(v => v.shape.bands), 'ordinary strips keep their current scope');
-    console.log('ok - page depth groups a form and side-by-side sections, skips overlays, footer and empty wrappers');
+    console.log('ok - page depth groups forms, spreads, gallery pieces and adjacent sections, skips overlays and wrappers');
 
     write('good.html', '<main><section><h1>Binding requests</h1><button aria-label="Filter by owner">Filter</button>' +
       '<a href="#work">Current work</a></section><section id="work"><h2>Case binding</h2>' +
