@@ -149,16 +149,16 @@ const studies = {
       'Show a useful result before the first click.', film.detail)
   ],
   dashboard: [
-    'Lay out the surface for the longest realistic value first. Align the fields a person compares repeatedly.',
-    'Use one shared coordinate across related views. A selection in one should illuminate the corresponding evidence in the other.',
-    'Make the record itself the control where safe. Reveal secondary actions near their target and keep a keyboard route.',
-    'Treat the next unresolved decision as the visual anchor. Keep the rest of the work legible and immediately reachable.',
-    'Preserve the operator’s point of regard during updates. Reserve space for changing digits and names before data loads.',
-    'Use one quiet visual convention to distinguish scope, selection and consequence. Make each state recognizable without hue.',
-    'Build from the question a person would ask after spotting an outlier. Put the answer a single action away.',
-    'Let the actual data determine the shape of the view. Spend space on comparisons that are difficult to do mentally.',
-    'Keep a stable reading edge as details expand. Move auxiliary information out of that path before shrinking the text.',
-    'Draw the shortest useful path through the surface with keyboard focus. Let that path inform grouping and emphasis.'
+    'Start with the longest real value. Align fields people repeatedly compare.',
+    'Carry one position across views. Highlight evidence for the current selection in each.',
+    'Act on the record itself when safe. Keep local actions nearby and keyboard accessible.',
+    'Lead with the next decision. Keep other work readable and within reach.',
+    'Keep focus and position through updates. Leave room for numbers and names.',
+    'Show scope, selection and effect consistently, even without color.',
+    'Put the reason for an outlier one action away.',
+    'Size each view by the data. Give space to comparisons that are hard to do mentally.',
+    'Keep the reading edge still when details open. Move secondary information aside.',
+    'Trace the shortest useful keyboard path. Group controls in that order.'
   ]
 };
 
@@ -230,58 +230,58 @@ const themes = ['tension', 'echoes', 'heat', 'the edge of water', 'metal', 'a se
 
 // A shared supply can run out.
 const allocations = [
-  'Give each supply a column. Align demands in priority order. Put the remaining amount beside each claim. Make the first shortfall easy to locate.',
-  'Open on a shortage. Bring the claims competing for that supply together under its balance. Keep their place in the full order visible.',
-  'Start with parallel queues sharing one priority scale. Show the common balance above them. Connect each change to the claims it displaces.',
-  'Turn the priority list into a running balance. After each entry show what it consumes and what remains. Keep the last possible fit in view.',
-  'Make a narrow strip for each supply across the workspace. Show what takes up its capacity. Select a share to work with the related entries below.',
-  'Give each destination a column. Line them up with demand on the left. At each intersection show whether the item fits and why.',
-  'Give the selected item room to try another position. Compare the current and proposed balances in place. Name everyone affected.',
-  'Open an item in place. Show who needs the same supply in what order. Keep the initial and remaining amounts together.',
-  'Put the queue across the top. Below it, align the running balance of each supply with the items that consume it. Pair names and quantities on phones.',
-  'Separate the work ready to go from the items held back. Keep the original priorities. Put the smallest change that helps beside each obstacle.'
+  'One column per supply. Order claims by priority. Show each balance. Mark the first shortfall.',
+  'Start at a shortage. Group claims under the balance for that supply. Show their place in the full order.',
+  'Align queues by priority under a shared balance. Connect changes to displaced claims.',
+  'Track the balance down the priority list. Show use and remainder at each step. Mark the last fit.',
+  'Draw shares across one strip per supply. Select a share to work with its entries below.',
+  'Give each destination a column. Put demand on the left. At each crossing show whether it fits and why.',
+  'Try a new position in place. Compare balances before and after. Name everyone affected.',
+  'Expand one item in place. Order claims on its supply. Pair starting and remaining amounts.',
+  'Run the queue across the top. Align each balance below with the items using that supply. Keep names with amounts on phones.',
+  'Separate ready and blocked work. Keep priorities. Put the smallest helpful change beside each block.'
 ];
 
 // Match the layout to the comparison.
 const readings = [
-  'Give each interval a line. Share a zero point. Explain the largest departure on its own line. Keep color for the exception.',
-  'Put the total beside the item that changes it most. Remove that item. Show both periods updating together on a dark field.',
-  'Start with when the result shifted. Let a narrow column of dates control the full breakdown. Mark that date in warm amber and in words.',
-  'Join the two periods with a line for each group. Use solid and open dots in a single dark ink. Name the biggest change.',
-  'Give the largest contributor space inside the whole. Show its share. Use one solid color and a pattern.',
-  'Use one plot per group. Align their scales. Mark the same instant across them in deep orange. Explain what happens then.',
-  'Draw changes either side of zero. Use plum for bars and signs for direction. Only add counts with no overlap.',
-  'Put both versions of a record under one name. Let them unfold in place. Use graphite on white. Explain the difference there.',
-  'Go from total to record on one continuous count scale. Fit each subset in its parent. Label percentages separately. Use a single hue.',
-  'Order rows by effect. Explain how much of the change one row accounts for. Give it a deep green ground and let the proof open there.'
+  'One line per interval. Align zeroes. Explain the largest gap on its line. Reserve color for it.',
+  'Put the total beside the item with most effect. Remove it. Update both periods on a dark field.',
+  'Start when the result shifted. Let a column of dates control the detail. Mark that date in amber and words.',
+  'Join periods with a line per group. Use solid and open dots in one dark ink. Name the biggest change.',
+  'Show the largest share inside the whole. Use one color and a pattern.',
+  'Align one plot per group at equal scales. Mark one instant across them in deep orange. Explain it.',
+  'Draw changes from zero in plum. Use signs for direction. Only add counts with no overlap.',
+  'Unfold both records under one name. Use graphite on white. Explain the difference there.',
+  'Nest each subset on one continuous count scale. Label percentages separately. Use one hue.',
+  'Rank rows by effect. Explain one row’s share of the change. Use deep green behind it and open the proof there.'
 ];
 
 // Settings may apply at several levels.
 const rules = [
-  'Start with one real consequence. Place the control that explains it beside it. Show which other cases would change.',
-  'Use a single reading line from the broad rule through its exceptions to one concrete outcome. Keep that order on a phone.',
-  'Set the common choice once. Let each exception in a compact list take a person straight to its control.',
-  'Start inside the scope the person wants to change. Align its choices with the wider rules so the differences can be seen at a glance.',
-  'Build the overview from actual affected items. Let a person trace one result to the rule behind it and return to the same item.',
-  'Keep a real example in one stable position while the visitor edits its rules. Make the effect of each change visible from the control.',
-  'Let related choices share a reading edge. At the point they diverge, name the affected scope and show a consequence close by.',
-  'Organize the surface by the recipient of each change. Keep the global choice in reach while inspecting a narrower one.',
-  'Lay out the most easily confused pair of rules together. Use a single case they treat differently to clarify the distinction.',
-  'Use the exceptions as a way to move around a longer form. Keep each exception next to its current effect and route back to the default.'
+  'Start with one effect beside its control. Show which other cases would change.',
+  'Read from rule to exception to one real outcome on a single line. Keep that order on phones.',
+  'Set the common choice once. Link each exception in a compact list to its control.',
+  'Start at the level being changed. Align local and wider rules to show where they differ.',
+  'Start with affected items. Trace one result to its rule. Return to the same item.',
+  'Hold an example in place while editing its rules. Show the effect from each control.',
+  'Align related choices. Where they diverge, name the affected group beside a real effect.',
+  'Group changes by recipient. Keep the global choice in reach while checking a local one.',
+  'Pair two easily confused rules. Show one case they treat differently.',
+  'Navigate the form by exception. Pair each with its effect and a way back to the default.'
 ];
 
 // A single approval need not have revisions.
 const revisions = [
-  'Make a working list of the requested changes. In every row put the note beside readable earlier and current details at equal scale. Open the full work in place.',
-  'Enlarge one disputed detail until it fills the workspace. Let the whole work beside it serve as a navigator. Keep that point fixed when exchanging versions.',
-  'Align two versions under one movable boundary. Start at the change that needs attention. Let the reviewer see either side on its own without dragging.',
-  'Place full versions on opposite sides of a shared margin. Use that space for the active note and point to both locations. Link the zoom and pan.',
-  'Give the current work the full width with its controls along one edge. Hold a key to see the previous state in place. Offer a persistent switch too.',
-  'Lead with the entire sequence of revisions. A shared point of inspection should reveal its history across every version. Make the current decision unambiguous.',
-  'Let the shape of the work decide which edge can hold feedback. Turn a tall pair into a stack for wide work. Preserve the same point and scale.',
-  'Give the whole pair a compact band across the top. Extend the changed area into a shared close-up below it. Let each region update the other.',
-  'Lay the active work out like a proof with notes in the nearest free margins. Keep the notes off the artwork. Reveal the matching old detail where each note sits.',
-  'Use two synchronized reading scales. Label the current version and frame the selected region. Let the comparison grow from that location without hiding the selection.'
+  'List requested changes. Pair each note with two readable details at equal scale. Open the full work in place.',
+  'Fill the view with one disputed detail. Navigate on the whole work beside it. Hold the point when switching versions.',
+  'Align versions under one movable edge. Start at the change in question. Offer each side alone without dragging.',
+  'Face versions across a margin. Put the active note there. Point to both locations. Link zoom and pan.',
+  'Give current work the full width. Keep tools at one edge. Hold a key or toggle to see the last version.',
+  'Show all revisions. Follow one detail across them. Make the current decision clear.',
+  'Put feedback along a free edge of the work. Stack wide versions. Hold point and scale.',
+  'Fit the pair across the top and the active detail below. Let the two views update each other.',
+  'Put notes in the nearest free margins. Reveal the matching old detail where each note sits.',
+  'Link two scales. Label the current version. Expand the comparison from the marked region. Keep that region visible.'
 ];
 
 // Invent only what the brief leaves open.
@@ -509,8 +509,7 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
     choice.id === 'investigate' && media === 'data' ? readings :
     media === 'photo' && !['dashboard', 'software'].includes(kind) ? photos : studies[kind];
   // Keep these slots stable when their instructions change.
-  const slots = [measures, sessions, exhibits, studies.place, studies.site, studies.product,
-    studies.portfolio, photos, readings, services].includes(modes);
+  const slots = modes !== studies.software;
   const frames = ranked(modes, 'view\n' + project, s => slots ? modes.indexOf(s) : s.scene || s);
   const prompt = invent && !choice.studies && invention(kind, project, variant);
   const frame = frames[variant % frames.length];
