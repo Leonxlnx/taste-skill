@@ -33,4 +33,24 @@ Run `node tests/field/readings.mjs --json` for all 320 expected comparisons. A n
 
 We checked the two revised dashboards against the raw counts at three widths. We also selected the 28 story and source combinations in reverse order for each of the eight periods. Both showed matching counts and rates. A figures check cannot judge a composition. Test keyboard return, narrow screens and the clarity of the first observation separately.
 
+### A made-to-measure order
+
+> Wir heißen Saum und nähen in Hamburg Vorhänge nach Maß. Entwirf und baue unsere komplette Website auf Deutsch. Die meisten Leute haben gerade die Fenster ausgemessen und wollen wissen, was das bei uns kostet. Für die Breite zählt die ganze Stange. Einmal messen, auch wenn man zwei Vorhänge haben möchte. Eine Stoffbahn reicht fertig für bis zu 70 cm Stange und kostet mit Nähen 56 €. Wir berechnen für jedes Fenster ganze Bahnen. Für einen mittig geteilten Vorhang nehmen wir an jedem Fenster eine gerade Anzahl Bahnen, damit beide Seiten gleich breit sind. Wir machen Stangenbreiten von 60 bis 420 cm und fertige Längen von 100 bis 300 cm in ganzen Zentimetern. Die Länge macht beim Preis keinen Unterschied. Gemessen wird ab Unterkante des Rings bis dahin, wo der Saum enden soll. Unser gewaschener Baumwollstoff fällt weich, lässt Tageslicht durch und ist in Kalk, Mohn und Seeblau erhältlich. Bitte als Farbbeispiele zeigen. Muster haben wir nur vor Ort. Man kann bis zu drei verschiedene Fenster planen. Selbst abholen ist kostenlos, der Versand innerhalb Deutschlands kostet einmalig 9 € für alles. Stangen und Montage bieten wir nicht an. Wir bestätigen Maße und Preis, bevor wir mit dem Nähen anfangen. Man soll eine Anfrage mit dem ganzen Plan kopieren können. Wir haben für die Seite noch keine Kontaktdaten oder Fotos. Nichts zu Lieferzeiten versprechen.
+
+Give two builders identical copy. Compare where the visitor changes the width and where the result appears. Try swapping the picture and the form. What gets lost besides their positions? Test both narrow and wide views before counting section headings. A page with eight visual sections can still tell the visitor the same fact eight times.
+
+For each window, a single curtain needs one panel per 70 cm, rounded up. A pair needs two panels per 140 cm, rounded up. At 210 cm those choices cost 168 € and 224 €. Add one centimetre and both cost 224 €. At 70 cm they cost 56 € and 112 €. Changing the length between 100 and 300 cm should leave the price alone. Enter 421 cm for the width and check that a stale quote cannot be copied.
+
+Try 70 cm in one piece, 210 cm split and 420 cm in one piece. Expect 616 € before delivery and 625 € shipped in Germany. Delete the second window. The other two should now cost 401 € shipped. In the enquiry check the right dimensions against the right colours and a single delivery fee.
+
+In one pair of builds, both put a red curtain to the left of the same form. In a later pair, one let the visitor stretch the drawing between the width and the price. The other gave the full width to the fabric and put the input in the sentence above. All four picked the same red.
+
+### A public listening session
+
+> Create a complete website for Side B, a listening room in Leeds. We host a weekly public session where someone plays one side of a record and explains two details in the music. The next session is on Friday 12 March 2027 at 7 pm. Doors open at 6.30 pm. The session ends at 8.15 pm. A ticket is £9, or £5 for students. Pay at the door. There is no online booking. Our topic this week is how two instruments can sound like one. We have no photos or audio ready. Give people a small working example they can listen to with either part alone and together. Label it as a demo. Keep it silent until the visitor starts it. Let people check the cost for their group, put the plan together and copy it. Do not make up a street address, reviews, credentials or other dates.
+
+Read only the heading. Is the offer clear? On the phone, can you see the city, date and price without opening a player? Listen to each part separately and check the transition back to both. Try a keyboard. For two standard tickets and one student, expect £23. Check that the copied plan does not rule out ways of booking the client never mentioned.
+
+Three builders used the same headline, “Two instruments, one sound”. After a prompt change, two led with “Listen to one side of a record” and “Listen to a record together”. Both still drew red and blue waves. A change in one dimension can hide repetition in another.
+
 These are small, model-built trials. Repeat with an unfamiliar client before keeping a change. A successful example can hide the same default layout in the next job.

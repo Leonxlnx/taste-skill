@@ -53,6 +53,8 @@ Two of those writers had a draft without the line about keeping the terms that a
 
 In a later set of 15 screens, a draft that asked for remaining steps got “We still need tickets” for two visits. We only knew the sites did not issue them. A revision asked writers to avoid guessing what the visitor had done. The next writer described the limit on both sites. The visitor's copied notes contained the prices but omitted the site restriction. Recheck what travels with the plan.
 
+The next draft of the guide asked the writer to read the copied plan on its own and include the limits of the page. Three subsequent writers using variations of this guidance kept the restriction in both visit notes. One used “so” to connect a lack of online reservations with payment on arrival in the archive example. The facts were right but the reason was an assumption. Check connecting words too.
+
 ## Try it beside a real chart
 
 The chart already says “June · 84 of 120 subscriptions renewed · 70%” and “July · 92 of 160 · 57.5%”. Write the short explanation that goes next to it. The link opens July’s renewals. Keep reader motives out of the explanation unless you have evidence.
