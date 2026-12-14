@@ -75,6 +75,16 @@ We ran the opening text measurement against 102 local website builds at 1440 × 
 
 This threshold starts a discussion. It measures text nodes grouped by nearby elements, so two visually identical pages can produce different counts. It omits navigation, forms, tables and some other controls. It cannot see lettering inside images. The check applies to wide full-site previews. It does not change the checks for stores and portfolios, and dashboards have no such limit. Use a phone crop to judge the order of the actual words.
 
+## Check a change of subject
+
+Hide the logos and imagine the diagrams in one color. Sketch the largest words, the first useful control and the space between them. Do this for both desktop and phone. Two examples about different industries can put every part of that drawing in the same place. Decide whether this is useful consistency or an unwanted repeat.
+
+Four independent text-only builds of the same software site used the same arrangement. The first pair showed a web request. In the second pair the builders chose different train journeys and each attached a ticket to the diagram. All four put the heading on the left, the explanation on the right and a wide interactive chart below them.
+
+With `--against`, matched desktop and phone views can prompt a second look at this pattern even if the demo uses plain HTML and the colors change. In 7,260 pairwise comparisons of 121 local builds, the checker at `ac5fb498` suggested 35 pairs to inspect. Comparing the large title and wide row added 14. They included both pairs above and an earlier pair called out in review. The rows in the train examples start farther to the right, so the new check still misses the resemblance between those and the first pair.
+
+These are repeat builds and the check was developed on them. The counts measure how often it asks for inspection. Use fresh briefs and show the designs to someone without the hints before claiming a quality change.
+
 ## Time the browser separately
 
 Run the same completed site with `--full`, its kind and three `--task` files. Measure the process from launch to exit. Give each run a fresh output folder, keep the same input paths and alternate versions in ABBA or BAAB order. Check step counts, findings and the actual sheets. Compare the total time rather than adding up browser activity. The per-view times use the longer sample for each overlapping pair.

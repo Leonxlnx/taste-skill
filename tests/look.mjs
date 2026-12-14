@@ -112,6 +112,31 @@ const below = { heading: [5, 10, 90, 10], media: [0, 34, 100, 22] };
 const cropped = { heading: [4, 12, 92, 11], media: [-40, 32, 180, 23] };
 assert.match(compareLayouts(duo(broad, below), duo(dark, cropped)).reason, /wide visual/);
 assert(!compareLayouts(duo(broad, below), duo(dark, { ...cropped, media: [5, 61, 90, 22] })).inspect);
+// Repainted HTML demos. The widest row can sit next to a second object
+// on a desktop. The same row can move down on a phone when the text wraps.
+const rows = duo(
+  { heading: [9, 18, 50, 18], action: [35, 60, 53, 5], media: null, accent: 1 },
+  { heading: [5, 12, 90, 9], action: [9, 60, 82, 5], media: null }
+);
+const wide = { heading: [9, 16, 43, 18], action: [34, 52, 55, 5], media: null, accent: 7 };
+const skinny = { heading: [5, 15, 80, 9], action: [9, 76, 83, 5], media: null };
+const checkRow = (d, p) => compareLayouts(rows, duo({ ...wide, ...d }, { ...skinny, ...p }));
+assert.match(checkRow().reason, /wide control/);
+assert.match(compareLayouts(duo(wide, skinny).reverse(), rows).reason, /wide control/);
+assert.match(compareLayouts(
+  duo({ ...wide, action: [7, 62, 88, 6] }, skinny),
+  duo({ ...wide, action: [7, 60, 60, 5] }, skinny)
+).reason, /wide control/);
+assert(!compareLayouts(rows, [duo(wide, skinny)[0]]).inspect);
+for (const action of [undefined, null, [], [9, 56, 83], [9, 56, '83', 5], [9, 56, Infinity, 4],
+  [9, 76, 83, 12], [9, 76, 39, 5], [9, 6, 83, 5], [9, 76, 210, 5]]) {
+  assert(!checkRow({}, { action }).inspect, 'phone row missing, narrow, tall or above heading');
+}
+for (const change of [{ action: [8, 52, 80, 5] }, { action: [34, 75, 58, 5] }, { heading: [9, 14, 49, 7] },
+  { heading: [34, 16, 43, 18] }, { media: [70, 0, 26, 40] }, { media: false }]) {
+  assert(!checkRow(change).inspect, 'different desktop layout');
+}
+assert(!checkRow({}, { heading: [5, 22, 80, 9] }).inspect, 'different phone title alignment');
 const message = summarize({ views: [], similarity: mirrored, elapsedMs: 200 }, 'out');
 assert(!message.broken && message.message.includes('Mirrored') && !message.message.includes('No findings'));
 

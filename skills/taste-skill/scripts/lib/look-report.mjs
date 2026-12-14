@@ -231,8 +231,22 @@ function opening(a, b) {
 // Compare the relation between the title and the visual at two sizes. A different
 // line break or a change of paint can leave this entire composition intact.
 function responsiveOpening([a, b], [c, d]) {
-  if (![a, b, c, d].every(shape => [shape?.heading, shape?.media].every(box =>
-    Array.isArray(box) && box.length === 4 && box.every(Number.isFinite) && box[2] > 0 && box[3] > 0))) return;
+  const shapes = [a, b, c, d];
+  const valid = box => Array.isArray(box) && box.length === 4 && box.every(Number.isFinite) && box[2] > 0 && box[3] > 0;
+  if (!shapes.every(s => valid(s?.heading))) return;
+  // A demo made with HTML often has no media element. Compare the largest
+  // control below the title. On a phone its position shifts as the copy wraps.
+  const row = ({ heading: [x, y, w, h], action: r, media }, i) => {
+    const phone = i >= 2;
+    return media === null && valid(r) && x >= 0 && x <= 15 && y >= 0 && y <= 28 &&
+      (phone ? w >= 60 && h >= 6 : w >= 30 && w <= 65 && h >= 14) &&
+      r[1] >= y + h && r[2] >= (phone ? 75 : 50) && r[2] <= 100 && r[3] >= 3 && r[3] <= 9;
+  };
+  const anchor = ({ heading: [x, y, , h] }) => [x, y, h];
+  if (shapes.every(row) && alike(anchor(a), anchor(b), 5, 3) && alike(anchor(c), anchor(d), 5, 3) &&
+      alike(a.action.slice(0, 2), b.action.slice(0, 2), 9, 2))
+    return 'Same large title above a wide control at both sizes. Compare what people see before they interact.';
+  if (!shapes.every(s => valid(s.media))) return;
   const center = ([x, y, w, h]) => [x + w / 2, y + h / 2];
   const stacked = ({ heading: [, y, , h], media: [left, top, width, height] }) =>
     left <= 10 && left + width >= 90 && height >= 16 && top >= y + h - 2;
