@@ -468,6 +468,13 @@
       "test": "Check capacity and availability separately. Label rough plans."
     },
     {
+      "id": "repair",
+      "cues": ["repair", "repairs", "repairing", "mechanic", "mechanics", "reparatur", "reparaturen", "fahrradwerkstatt"],
+      "join": "Show which work can start on arrival and what needs an appointment.",
+      "idea": "Show the part that changes. Keep terms beside the price.",
+      "test": "Make timing clear. What can the visitor count on and what must they confirm?"
+    },
+    {
       "id": "local",
       "cues": [],
       "idea": "Show a landmark a local would recognize. Use it to help the visitor find the place.",
@@ -489,7 +496,7 @@
   "site": [
     {
       "id": "service",
-      "cues": ["firm", "agency", "service", "consultant", "consultancy", "services", "practice", "agency site", "hired", "studio", "design partner", "beratung", "agentur", "consulting", "services firm", "agencies", "studio services"],
+      "cues": ["firm", "agency", "service", "consultant", "consultancy", "services", "practice", "agency site", "hired", "studio", "design partner", "beratung", "agentur", "consulting", "services firm", "agencies", "studio services", "translator", "translators", "translation", "translations", "translating", "translate", "copywriting", "übersetzung", "übersetzer"],
       "join": "Connect a detail of the finished work to a choice a new client faces.",
       "idea": "Name the job clients bring you. Show what they take home at a scale where they can judge one difficult decision you make for them.",
       "test": "Can they see what is included and what to bring to the first conversation?"
@@ -538,7 +545,7 @@
     },
     {
       "id": "process-led",
-      "cues": ["process", "craft", "restoration", "handmade", "construction", "makers", "manufacturing", "repair", "handwerk", "herstellung", "making", "craftsmanship", "hand made", "workmanship"],
+      "cues": ["process", "craft", "restoration", "handmade", "construction", "makers", "manufacturing", "repair", "repairs", "handwerk", "herstellung", "making", "craftsmanship", "hand made", "workmanship"],
       "join": "Follow a mark on the work back to the step that made it.",
       "idea": "Pick a detail that shows the quality of the work. Move from that detail to the choice that produced it. Let visitors see it at working size.",
       "test": "Which constraint made the choice necessary? Remove generic process copy."

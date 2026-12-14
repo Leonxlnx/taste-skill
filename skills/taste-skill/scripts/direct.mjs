@@ -163,6 +163,21 @@ const studies = {
 };
 
 // A waiting list for a shared supply has different constraints from a calendar.
+// Services without supplied pictures. Drive the composition from the actual work.
+const services = [
+  'Span the bottom edge with the work. Fit one useful sentence against its outline.',
+  'Show what goes in at the top and what comes back at the bottom. Put the exact change between. Share one vertical axis.',
+  'Set the service in type across the width. Let the smallest recognizable part of the work interrupt a line. Use that part again.',
+  'Fill the opening with the point of contact. Put the name and the most useful fact on opposing edges.',
+  'Put a real decision at the center. Show how two inputs change one result in place. Name the service above it.',
+  'Bring the work in from the left. Stop it at one key word on the right. Align the name with that stop.',
+  'Show the result at its true proportions down the middle. Place words in the space on either side.',
+  'Make the cost legible at a distance. Start with words and figures alone. Carry one word into a close view below.',
+  'Bring a tool in from the top. Show its effect at the foot of the screen. Put a short explanation in its path.',
+  'Find two parts that belong together. Fit the offer in the gap between them. Bring them together on the way down.'
+];
+const themes = ['tension', 'echoes', 'heat', 'the edge of water', 'metal', 'a seam', 'rhythm', 'traces of wear', 'weight', 'a change of scale', 'transparency', 'a reflection'];
+
 const allocations = [
   'Give each supply a column. Align demands in priority order. Put the remaining amount beside each claim. Make the first shortfall easy to locate.',
   'Open on a shortage. Bring the claims competing for that supply together under its balance. Keep their place in the full order visible.',
@@ -313,7 +328,12 @@ function relevant(row, rows, facts) {
   switch (row.hits[0]) {
     case 'shifts':
       return !has('investigate') || / (staff|team|workers?|crew|swap|assign|work|night|cover) /.test(facts);
+    case 'walk':
+      return !has('repair') || !facts.includes(' walk in ');
+    case 'audio':
+      return !has('service') || !/ audio guides? /.test(facts);
     case 'workshop':
+      if (has('repair') || (has('process-led') && / repairs? /.test(facts))) return false;
       return !has('calendar') || !/ (talks|programme|program|schedule|dates|attend|join) /.test(facts) ||
         / (inside|visit|tour|through) (?:the |our |a )?(?:\w+ )?workshop /.test(facts);
     case 'print':
@@ -413,18 +433,22 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
   const visualRevision = choice.id === 'review' && ['work', 'photo', 'ui'].includes(media) &&
     / (revisions?|revised|versions|before and after|versionen|überarbeitung|entwürfe) /.test(facts);
   const scopedRules = choice.id === 'preferences' && scoped;
-  const modes = choice.id === 'allocation' ? allocations : scopedRules ? rules : visualRevision ? revisions :
+  const service = !media && (choice.id === 'repair' || choice.id === 'service' ||
+    (choice.id === 'process-led' && choice.hits.some(h => /^repairs?$/.test(h))));
+  const modes = service ? services : choice.id === 'allocation' ? allocations : scopedRules ? rules : visualRevision ? revisions :
     choice.id === 'investigate' && media === 'data' ? readings :
     media === 'photo' && !['dashboard', 'software'].includes(kind) ? photos : studies[kind];
   // Keep these slots stable when their instructions change.
-  const slots = modes === studies.portfolio || modes === photos || modes === readings;
+  const slots = modes === studies.portfolio || modes === photos || modes === readings || modes === services;
   const frames = ranked(modes, 'view\n' + project, s => slots ? modes.indexOf(s) : s.scene || s);
   const prompt = invent && !choice.studies && invention(kind, project, variant);
   const frame = frames[variant % frames.length];
   // Alternate illustrative studies are for missing source material only.
   const examples = !media && choice.studies;
   const example = examples && ranked(examples, 'scale\n' + project, s => s.key)[variant % examples.length];
-  const study = typeof frame === 'string' ? frame :
+  const sample = service && / (fictional|illustrative|fictitious|invented|made up|fiktive[rsn]?) /.test(facts)
+    ? ' For a requested sample with an open subject, try ' + ranked(themes, 'detail\n' + project, s => s)[variant % themes.length] + '.' : '';
+  const study = typeof frame === 'string' ? frame + sample :
     (media === 'data' || media === 'ui') ? frame.scene : frame.scene + ' ' + frame.surface;
   return {
     ...(pool && { lead: (hash('lead\n' + project) % pool + variant % pool) % pool + 1 }),

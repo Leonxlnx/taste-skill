@@ -7,6 +7,10 @@ import { direct, directions, printDirection } from '../skills/taste-skill/script
 const script = fileURLToPath(new URL('../skills/taste-skill/scripts/direct.mjs', import.meta.url));
 const run = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: 'utf8', windowsHide: true, timeout: 15000 });
 const briefs = [
+  ['place', 'Bicycle workshop for walk-in puncture repairs', 'repair'],
+  ['place', 'Fahrradwerkstatt für Reparaturen', 'repair'],
+  ['site', 'Clock repairs at a local workshop', 'process-led'],
+  ['site', 'Two translators writing museum wall texts and audio guides', 'service'],
   ['software', 'Find the slowest span of a trace in queues and databases', 'time-cost'],
   ['software', 'Fast keyboard launcher with a single command for every action', 'command'],
   ['software', 'One-page explainer of version control and undo', 'history'],
@@ -290,6 +294,36 @@ for (const [kind, rows] of Object.entries(directions)) {
     assert(taken.has(row.id), 'unreachable ' + row.id);
   }
 }
+// A visitor can walk into a repair shop. Audio guides can be text samples.
+const repair = 'Bicycle repair workshop, walk-in repairs';
+const agency = 'Two translators writing museum wall texts and audio guides';
+for (const name of [agency, repair]) {
+  const d = direct(name === repair ? 'place' : 'site', name);
+  assert(!d.link && !d.prompt);
+  assert.doesNotMatch(printDirection(d), /route|listener|episode|player|requested sample/i);
+}
+assert.equal(direct('place', 'Walk in the park').id, 'route');
+assert.equal(direct('site', 'Audio guides with recordings and a music podcast').id, 'audio');
+const serviceFrames = new Map(), fiction = new Set(), topics = new Set();
+for (let seed = 0; seed < 180; seed++) {
+  const basic = direct('site', agency, { seed });
+  serviceFrames.set(basic.study, (serviceFrames.get(basic.study) || 0) + 1);
+  const study = direct('site', agency + ' with fictional material', { seed }).study;
+  assert(study.startsWith(basic.study + ' For a requested sample with an open subject, try '));
+  fiction.add(study);
+  topics.add(study.slice(basic.study.length));
+}
+assert.equal(serviceFrames.size, 10);
+assert(Math.max(...serviceFrames.values()) < 36);
+assert.equal(topics.size, 12);
+for (let variant = 0; variant < 10; variant++) {
+  assert(serviceFrames.has(direct('place', repair, { variant: 0, seed: variant }).study));
+  for (const media of ['photo', 'work', 'film']) {
+    const d = direct('site', agency + ' with fictional material', { media, variant });
+    assert(!serviceFrames.has(d.study) && !d.study.includes('requested sample'));
+  }
+}
+
 // Identical product briefs are a useful stress test. Frame variation must survive a
 // highly specific cue, without changing the product, its relationships or its proof.
 for (const [kind, brief] of [
@@ -615,6 +649,7 @@ const bySize = (a, b) => Buffer.byteLength(b) - Buffer.byteLength(a);
 let bound = 0;
 for (const [kind, rows] of Object.entries(directions)) {
   const studies = kind === 'dashboard' ? [...reportFrames.keys(), ...proofFrames.keys(), ...settingFrames.keys(), ...allocationFrames.keys()] : [];
+  if (['site','place'].includes(kind)) studies.push(...serviceFrames.keys(), ...fiction);
   const details = [];
   for (const media of [undefined, 'photo', 'film', 'work', 'model', 'ui', 'data', 'type']) {
     for (let variant = 0; variant < 18; variant++) {
@@ -689,4 +724,4 @@ assert.throws(() => direct('site', 'a venue', { type: 'unknown' }));
 const face = JSON.parse(run('product', 'a bowl', '--type', '--seed', '18', '--json').stdout);
 assert.deepEqual(face, direct('product', 'a bowl', { seed: 18, type: true }));
 assert.equal(run('--help').status, 0);
-console.log('ok - ' + (briefs.length + portfolios.length) + ' jobs, ' + ids.size + ' reachable experiments, eleven distributions, 48 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');
+console.log('ok - ' + (briefs.length + portfolios.length) + ' jobs, ' + ids.size + ' reachable experiments, thirteen distributions, 48 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');

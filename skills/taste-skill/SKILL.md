@@ -22,7 +22,7 @@ Write the answer the reader needs in three seconds. One thought in the heading, 
 
 Inspect the material. `<skill>` is this folder. Run tools from the project. Each has `--help`. For supplied media or fonts run `node "<skill>/scripts/look.mjs" --assets <folder>`. Open `.taste-skill/look/sources.jpg` and any `fonts.json`. On ambitious jobs with browsing, study three excellent peers beyond their openings. Notice where the scale changes.
 
-For new layouts use Node 22+ once for a direction. Give facts in English, including a maker's craft. Omit names, secrets and shell syntax.
+For new layouts use Node 22+ once for a direction. Give facts in English. Name the trade. Mention fictional samples if requested. Omit names, secrets and shell syntax.
 
 ```sh
 node "<skill>/scripts/direct.mjs" <kind> "<subject, distinctive facts, desired action>"
@@ -30,11 +30,11 @@ node "<skill>/scripts/direct.mjs" <kind> "<subject, distinctive facts, desired a
 
 Use `dashboard` for tools, `software` for their marketing, `portfolio` for work, `product` for goods, `place` for visits, `site` otherwise. Add `--media photo|film|work|model|ui|data|type` for supplied material. With no assets add `--invent` for an open product shape, an industry-neutral software demo or an explicitly requested portfolio graphic study. Add `--type` for an open Latin font. Equally good subjects? Add `--pool N` with their count (2–100, brief or contact sheet order from 1, skip dashboards).
 
-**Build the first relationship the tool describes.** If the material contradicts it, try `--variant 1`. Without Node derive it from two facts. Keep design notes off the page.
+**Build the first arrangement the tool describes.** If the material contradicts it, try `--variant 1`. Without Node derive it from two facts. Keep design notes off the page.
 
 ## Build it
 
-**Websites.** Make one subject unmistakable, including the phone crop. Let its particular shape decide where words and navigation go. If you could swap in a competitor's work untouched, find a closer connection. Keep labels and controls for when they help. Skip buttons to the very next section when navigation already leads there.
+**Websites.** Make one subject unmistakable, including the phone crop. Fit words to a real edge of the work. If the title and picture each fit their own half, make one depend on the other. Try swapping in a competitor’s picture. Does the design break? Delay extra labels and controls. Skip a next-section button that repeats navigation.
 
 **Software.** Say what the tool does in one heading. Keep it together before controls on phones. With `--invent`, fill the view with one recognizable moment in the example. Plain HTML and CSS are fine. Save the demo title, charts and playback for the next step unless requested up front.
 
