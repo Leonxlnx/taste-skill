@@ -185,7 +185,7 @@ export function inspectPage({ width, kind, full = false }) {
   // Read the hierarchy people see. Leave data, buttons and navigation out of this heuristic.
   const typeSize = el => parseFloat(css(el).fontSize);
   const display = [...headings];
-  const data = 'table,time,nav,form,pre,code,output,data,meter,kbd,[role="grid"],[role="listbox"],[role="timer"],[role="spinbutton"]';
+  const data = 'table,time,nav,form,pre,code,output,data,meter,kbd,svg,[role="img"],[role="grid"],[role="listbox"],[role="timer"],[role="spinbutton"]';
   const label = (el, h) => {
     if (!el || el.closest(data + ',button,a,address,[role="button"],[role="navigation"]') ||
         el.matches('header,svg') || el.querySelector('a,button,input,time,img,[role="button"]') || !visible(el)) return;
@@ -208,6 +208,11 @@ export function inspectPage({ width, kind, full = false }) {
       const s = text(el);
       if (s.length > 160 || !/\p{L}{2}/u.test(s) || display.some(parent => parent.contains(el))) continue;
       if (/^[\p{Sc}\p{P}\s]*\p{N}[\p{N}\p{P}\s]*\p{L}{0,3}$/u.test(s)) continue; // large reading with a unit
+      // A large paragraph explaining a section can take several lines.
+      if (el.matches('p') && s.length > 72 && /[.!?。！？]\s+\S.*[.!?。！？]$/.test(s)) {
+        const h = el.closest('section,article')?.querySelector('h2,h3,[role="heading"]');
+        if (h && visible(h) && (h.compareDocumentPosition(el) & 4)) continue;
+      }
       display.push(el);
     }
   }

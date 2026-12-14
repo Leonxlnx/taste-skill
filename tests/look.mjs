@@ -593,6 +593,12 @@ try {
       '<section><h3>On our servers</h3><p style="font-size:16px">We host the service for you.</p>' +
       '<strong style="font:40px Arial">From $20 a month</strong></section>' +
       '<section><h3>Your team</h3><p id="actual" style="font-size:16px">Plans for teams</p><h2 style="font-size:44px;margin:0">Pricing</h2></section>' +
+      '<svg width="252" height="225" viewBox="0 0 280 250"><foreignObject width="280" height="250">' +
+        '<p id="proof" style="font:60px/1 Arial">Three<br>lines on<br>a print</p></foreignObject></svg>' +
+      '<div role="img" aria-label="A sample poster"><p style="font:42px/1 Arial">Silent<br>Film<br>Festival</p></div>' +
+      '<section><h2>Studio</h2><p id="description" style="font:40px/1 Arial;width:300px">' +
+        'We print a proof of the text beside the picture. That helps us choose a type size and place the fold.</p></section>' +
+      '<p id="stack" style="font:42px/1 Arial">A real<br>page<br>title</p>' +
       '<button style="font-size:52px">Preview <i>work</i></button></main>');
     await run(['type.html', '--quick', '--name', 'type'], 0);
     for (const view of read('type').views) {
@@ -600,7 +606,8 @@ try {
       assert.deepEqual(by('eyebrow').map(f => f.where).sort(), ['#actual', '#kicker', '#studio'],
         'keep real pre-titles, skip price descriptions, artwork, controls and SVG titles');
       assert.deepEqual(by('italic').map(f => f.where), ['#display']);
-      assert.deepEqual([...by('ordinal'), ...by('headline')], [], 'preserve data and two-line type');
+      assert.deepEqual(by('ordinal'), [], 'preserve data');
+      assert.deepEqual(by('headline').map(f => f.where), ['#stack'], 'check web type and leave artwork alone');
       assert(view.shape.heading[3] > 4 && view.shape.question && view.shape.numbered, 'use the display line for composition, skip big readouts');
     }
     console.log('ok - size and position override misleading markup, data and controls left alone');
