@@ -18,7 +18,7 @@ Follow the brief, language, identity, stack, components, accessibility and exist
 
 ## Begin with the work
 
-Write the answer the reader needs in three seconds. One thought in the heading, then the fact that matters next. Keep prices and conditions together. Use B2 English or natural local phrasing. Skip slogans, setup questions and invitations to explore. For copy, use [Taste Copywriting](../taste-copywriting/SKILL.md) when available.
+Write the answer the reader needs in three seconds. One thought in the heading, then the fact that matters next. Keep prices and conditions together, even in a copied plan. Use B2 English or natural local phrasing. Skip slogans, setup questions and invitations to explore. For copy, use [Taste Copywriting](../taste-copywriting/SKILL.md) when available.
 
 Inspect the material. `<skill>` is this folder. Run tools from the project. Each has `--help`. For supplied media or fonts run `node "<skill>/scripts/look.mjs" --assets <folder>`. Open `.taste-skill/look/sources.jpg` and any `fonts.json`. On ambitious jobs with browsing, study three excellent peers beyond their openings. Notice where the scale changes.
 
@@ -46,7 +46,7 @@ Use `dashboard` for tools, `software` for their marketing, `portfolio` for work,
 
 ## Craft
 
-- Set name, menu and heading together. For a suggested face copy its folder with its OFL, link `font.css` and use the named family. Check coverage. Start at native spacing, menu near 16px. Try `-0.02em` on loose display type. Check word gaps and accents. Keep numbers with units. Fit headings in two lines even on phones. Resize before cutting meaning.
+- Set name, menu and heading together. For a suggested face copy its folder with its OFL, link `font.css` and use the named family. Check coverage. Start at native spacing, menu near 16px. Try `-0.02em` on loose display type. Check word gaps and accents. Keep numbers with units. Fit headings in two lines even on phones. Keep the place, date and price right beside the offer if they need their own line.
 - Group with space. Drop decorative rules and arrows. Avoid improvised wordmarks, giant repeated names, accent italics, 01/02/03, eyebrows, uppercase mono labels, card trios, badges and glow. Serif only for a supplied identity or on request.
 - Draw color from the material. Use one-color icons. Avoid unrequested violet, neon or mustard on beige. Match light and grade in supplied or licensed photos. No generated pictures. Never mix photography and drawn illustration.
 - **Animate a connection.** Find two useful views of the same subject. Keep a recognizable point in sight as scale or state changes with scroll or input. Check moving edges against text, including halfway through. Preserve native scrolling, touch, keyboard and reduced motion. Every still must make sense.
@@ -60,6 +60,6 @@ node "<skill>/scripts/look.mjs" index.html --kind <kind>
 
 Add `--full` for full sites and portfolios. Trusted local HTML or loopback URL only. For `dist/index.html` add `--root dist`. See `--help`. Without Chrome, Edge or Chromium use project preview tools.
 
-Open `.taste-skill/look/` previews. Scan the whole scroll small. Count distinct sections again at this size. Recompose repeated splits. Check menu, words, crops and type at full size. Compare the weakest view to a peer at the same scale when possible. Fix breakage. Weigh hints in context. Redesign the least specific part.
+Open `.taste-skill/look/` previews. Scan the whole scroll small. Count distinct sections again at this size. Recompose repeated splits. Check copied text against the brief. Check menu, words, crops and type at full size. Compare the weakest view to a peer at the same scale when possible. Fix breakage. Weigh hints in context. Redesign the least specific part.
 
 Test the main action and keyboard return. On offline HTML without live actions, add up to three `--task steps.json` files. Try `[["tap","#edit"],["see","dialog[open]"],["key","Escape"],["see","#edit:focus"]]`. Use `["reopen"]` once between steps to check saved work in a new tab. Use `--strip` for scroll stills, `--motion 0:1600` for playback, `--quick` or `--at 320` to recheck, `--against path/to/report.json` to compare. Report results, checks and missing inputs.

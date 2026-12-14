@@ -530,7 +530,7 @@ try {
     for (const code of ['image', 'resource', 'fragment', 'name', 'alt', 'eyebrow', 'ordinal', 'serif', 'mono-label', 'generic-copy', 'headline', 'contrast'])
       assert(widths(code).length, code + ' missing');
     const hint = bad.views[0].findings.find(f => f.code === 'headline').what;
-    assert.match(hint, /^3 lines\. Aim for two at most\. Try more width, .*Keep the subject, verb and conditions/);
+    assert.match(hint, /^3 lines\. Aim for two at most\. Try more width, .*Keep the subject, verb and conditions.*place, date or price beside the heading/);
     const includes = (code, where) => bad.views[0].findings.some(f => f.code === code && f.where === where);
     assert(includes('italic', '#display') && includes('serif', '#display'), 'recognize an unmarked display paragraph');
     assert(includes('eyebrow', '#lead'), 'pre-title inside a heading');

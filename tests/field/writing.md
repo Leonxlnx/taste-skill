@@ -26,7 +26,7 @@ Look again at phone width. Read the actual menu, button and error in place. If a
 
 ## What our trials changed
 
-Six small rounds used fresh model writers. We compared the text ourselves. These are development observations, with one response per condition per brief and no independent human rating.
+We ran small trials with fresh model writers. We compared the text ourselves. These are development observations, with one response per condition per brief and no independent human rating.
 
 1. Four runs of 14 English and German tasks compared a strong prompt with three drafts. The control and the first draft both opened the tracing example with a question. Asking for the answer in the heading produced “See where a web request slowed down” in the third draft. The control already handled the German export well.
 2. Four runs of 14 new tasks tested a control and three more drafts. A two-to-four-word suggestion cut median button length from 25.5 to 22 characters compared with the previous draft, but lost the article in “Choose a CSV file”. Its longest button still took 47 characters. We kept the verb and object and dropped the word target.
@@ -36,6 +36,22 @@ Six small rounds used fresh model writers. We compared the text ourselves. These
 6. In ten new cases we specified the surrounding content. All three writers kept the £18 price per wheel, the fact that same-day collection is usual and the need to inspect the wheel first. Two dropped a duplicate sentence in an empty result. Two called the denominator in a chart “the total” without saying what it counted. The third repeated all six figures from the chart. The final edit asks for the meaning of the difference in words.
 7. We compared three guides and a plain brief on ten more tasks, including a magazine report with starts, finishes and story totals. All four writers found the article behind most of the extra opens. Two gave the difference between the displayed rates as 9 points. The underlying counts give about 8.4 points. Use counts when available and round the result once.
 8. For twelve new screens we gave three writers different guides and a fourth the brief alone. All four charged €54 for two €25 passes and one €4 shipping fee to Austria. One also explained domestic shipping after the user had chosen Austria. All four kept five saved files separate from the one still open in the editor. Three named the affected file in the button too. Read those buttons at the actual width. A precise label can still be unnecessarily long.
+
+## Read what a visitor takes away
+
+Ask for a heading, up to two sentences, one button and the note that button saves or copies. Keep the notes below the briefs away from the writers.
+
+* A sound archive in Bristol plays 40 minutes of bird recordings at 3 pm on 6 May. Visitors pay £6 on arrival. The archive takes no reservations online. Copy a plan for a friend.
+* The server confirmed 91 uploads out of 100. Three failed. The other six are unconfirmed. Copy a status update. This screen has no retry.
+* Eine 17-Jährige hat die erste Probe beim Chor in Kiel am Mittwoch um 18 Uhr gewählt. Bis einschließlich 17 ist die erste Probe kostenlos, danach kostet der Chor 8 € im Monat. Erwachsene zahlen immer 16 € im Monat. Für diese Probe braucht sie keine Anmeldung. Sie kann eine Notiz speichern. Bitte duzen.
+
+Check the heading by itself. Read the note without the site. Did the reader learn that the booking restriction concerns one channel? Can a teammate distinguish failure from an unknown result? Will the singer know when her rate ends?
+
+In a listening-room site exercise, five of six builds changed a limit on online booking into a broader claim somewhere on the page. A separate set of four writers all kept the channel on a short archive brief. Check the full page and all of its states, including copied text.
+
+Two of those writers had a draft without the line about keeping the terms that apply after selection. Both included rules for a pair at a solo class, the cost to other readers of a free student scan and the terms of a different bicycle repair. Both writers with the line left those three details out. We kept it.
+
+In a later set of 15 screens, a draft that asked for remaining steps got “We still need tickets” for two visits. We only knew the sites did not issue them. A revision asked writers to avoid guessing what the visitor had done. The next writer described the limit on both sites. The visitor's copied notes contained the prices but omitted the site restriction. Recheck what travels with the plan.
 
 ## Try it beside a real chart
 
