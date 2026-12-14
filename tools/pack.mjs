@@ -26,7 +26,17 @@ for (const file of [
   'library/directions.json',
   'scripts/direct.mjs', 'scripts/look.mjs',
   ...['browser', 'deadline', 'files', 'help', 'look-assets', 'look-motion', 'look-page', 'look-report', 'look-task', 'proc', 'serve'].map(s => 'scripts/lib/' + s + '.mjs')
-]) entries.set(file, skill(file));
+]) {
+  let source = skill(file);
+  // Drop only the initial // overview on internal helpers. CLI headers supply
+  // --help. Leave code, embedded templates, inline comments and notices intact.
+  if (file.startsWith('scripts/lib/')) {
+    source = source.replace(/^(?:\/\/[^\n]*\n)+/, text =>
+      /copyright|spdx|notice|licen[sc]e|©|@/i.test(text) ? text : '');
+  }
+  if (file.endsWith('.json')) source = JSON.stringify(JSON.parse(source)) + '\n';
+  entries.set(file, source);
+}
 
 // Keep each local font with its notice. Preserve WOFF2 bytes exactly.
 for (const slug of ['figtree', 'familjen-grotesk', 'instrument-sans', 'public-sans']) {

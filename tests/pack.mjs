@@ -64,6 +64,24 @@ try {
   assert.equal(writing, source.slice(source.indexOf('# Taste Copywriting\n')));
   assert(writing.length < 3200);
   assert(entries.has(name + '/LICENSE'));
+  // The size budget must never silently change executable code or strip CLI help.
+  const sourceFor = file => fs.readFileSync(path.join(repo, 'skills/taste-skill', file), 'utf8').replace(/\r\n/g, '\n');
+  for (const entry of entries) {
+    const file = entry.slice(name.length + 1);
+    if (!/\.(?:mjs|json)$/.test(file)) continue;
+    const shipped = fs.readFileSync(path.join(skill, file), 'utf8');
+    const original = sourceFor(file);
+    if (file.endsWith('.json')) assert.deepEqual(JSON.parse(shipped), JSON.parse(original));
+    else {
+      assert(shipped.length && original.endsWith(shipped), file);
+      const removed = original.slice(0, original.length - shipped.length);
+      if (removed) {
+        assert(file.startsWith('scripts/lib/'));
+        assert(removed.endsWith('\n') && removed.trimEnd().split('\n').every(line => line.startsWith('//')));
+        assert.doesNotMatch(removed, /copyright|spdx|notice|licen[sc]e|©|@/i);
+      }
+    }
+  }
   const choices = new Set();
   for (let n = 0; n < 4; n++) {
     const { type } = JSON.parse(run(fn('direct'), 'site', 'concert', '--json', '--type', '--variant', String(n)));
