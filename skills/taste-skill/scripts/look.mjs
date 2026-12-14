@@ -1,48 +1,27 @@
 #!/usr/bin/env node
 /*
-  Look at a trusted local page in one temporary headless browser. Node 22+, Chrome/Edge/Chromium.
-    node <skill>/scripts/look.mjs index.html [--kind dashboard] [--root dist] [--name first]
-    node <skill>/scripts/look.mjs "index.html?view=pair#work" --name pair
-    node <skill>/scripts/look.mjs http://localhost:5173/ [--against path/to/report.json]
-    node <skill>/scripts/look.mjs --assets images [--name first]
-  --assets previews supplied files in .taste-skill/look[/name]/sources.jpg. No project server.
-  Up to 24 JPG, PNG, GIF, WebP, AVIF, SVG, TTF, OTF, WOFF or WOFF2 files directly inside one
-  folder. No hidden files or links. 12 MiB each, 48 MiB total. Shows filenames, uncropped art,
-  dimensions and Latin type samples. fonts.json lists browser-reported variation axes if supplied.
-  Those limits include up to four MP4 or WebM clips. See both ends and three samples between.
-  films.json gives dimensions, duration and seek times in seconds. Codec support depends on the browser.
-  Files are served from their own folder, or --root, on 127.0.0.1:5460–5479. A project page
-  can execute scripts and load its own network resources. Use only a build you trust.
-  Opens fresh 1440, 390, 1024, 768 and 320 views. 320 also requests reduced motion.
-  --quick uses 1440 and 390 for a revision. --at 320 checks just that preset, including tasks.
-  Or use --at 820x1180 (width 280–1920, height 320–1440). Widths below 600 emulate touch.
-  --full adds --strip and estimates page depth for full sites, landing pages and portfolios.
-  Check views[].shape.bands against the sheet. Forms count once. On wide screens also
-  inspect any framed split, small labels or crowded opening. These hints are advisory.
-  --strip takes more scroll samples. Review headings lost over imagery and pinned visuals
-  with little visible change. Stills cannot show playback. --wait 800 adds milliseconds
-  before sampling each view (0 to 5000). A large visible aria-busy region gets up to
-  1.4s more to finish. --json prints the report.
-  In .taste-skill/look[/name]/ see overview.jpg for the main sizes together, story.jpg for
-  the sequence and report.json for the full-size files (views[].image). --at omits the overview.
-  A local file may include a query or #route. Scroll samples start where the link lands.
-  --against compares layout at matching sizes, light, accent and headline questions with a previous report.
-  --motion 0:1600 records a scroll between absolute document positions in CSS px. Either
-  direction. Up to three viewport heights. Desktop wheel and phone swipes, or use --at.
-  Review the animated WebP files named in views[].motion.file and timed samples in story.jpg
-  (in motion.jpg when combined with --strip). Only for trusted offline HTML without live actions.
-  --task path.json captures a workflow on desktop and phone. Repeat for up to three independent
-  workflows in one browser. Each starts in a fresh context. Add --strip or --motion for scroll views.
-  story.jpg holds the scroll views when requested or the first task otherwise. Each additional
-  sheet is task-N.jpg, numbered by argument order. Use the filenames in the current report.
-  Only for a trusted, fully offline HTML fixture with no live actions. Do not use a server URL.
-  Example: [["tap","#details"],["see","dialog[open]","Shipping"],["key","Escape"],["see","#details:focus"]]
-  tap one visible CSS target (the label for a hidden radio). ["tap","#map",20,70] sets x,y
-  as whole percentages from the top left. ["drag","#map",80,50,20,50] moves from one x,y pair
-  to another inside that target. see a selector, optionally with a text fragment. type inserts sample
-  text in a focused plain text field. key supports Tab, Shift+Tab, Enter, Escape, Space, Home, End and arrows
-  (ArrowRight etc.). End with see. Up to 24 steps and 8 checkpoints. Never include private data.
-  Exit 1 for observed breakage or a failed step, 2 for an incomplete run, 0 otherwise. No taste score.
+  node <skill>/scripts/look.mjs index.html [--kind site] [--full] [--name first]
+  Trusted builds only. Node 22+, Chrome/Edge/Chromium. Serves the file's folder or --root dist
+  on 127.0.0.1:5460–5479. Page scripts can use the network. A loopback URL also works.
+  .taste-skill/look[/name]/ holds overview.jpg, story.jpg and report.json. --json prints it.
+  Views 1440, 390, 1024, 768 and 320 (reduced motion). --quick uses 1440 and 390. Or --at 320.
+  Custom --at 820x1180 (280–1920 wide, 320–1440 tall). Widths below 600 use touch.
+  --full checks site depth and includes --strip for closer scroll samples.
+  --against path/to/report.json compares layouts. --wait 800 adds ms per view (0–5000).
+  Use --assets folder [--name first] alone for sources.jpg, fonts.json and films.json
+  as applicable. Up to 24 images, fonts or clips (4 MP4/WebM), 12 MiB each, 48 MiB total.
+
+  Trusted offline HTML files only, no live actions or private data
+  --motion 0:1600 records scroll between CSS positions up to three screens. See views[].motion.file.
+  --task steps.json tests a flow at 1440 and 390 or --at. Up to three --task files, fresh contexts.
+  [["tap","#edit"],["see","dialog[open]","Shipping"],["key","Escape"],["see","#edit:focus"]]
+  End with see. Up to 24 steps and 8 checks. Use visible CSS targets and labels for hidden
+  radios. To check a phrase with see, bring it into view first.
+  ["tap","#map",20,70] and ["drag","#map",80,50,20,50] use integer percentages from top left.
+  ["type","sample"] needs a focused text field. Use Tab, Shift+Tab, Enter, Escape, Space, Home, End
+  or arrows (ArrowRight etc.). Avoid submissions, downloads, passwords and links beyond #anchors.
+  Open story.jpg and any task-N.jpg or motion.jpg listed in the report. Add --strip to retain scroll.
+  Exit 1 for breakage or a failed step, 2 for an incomplete run, 0 otherwise. No taste score.
 */
 import './lib/help.mjs';
 import { existsSync, readFileSync, statSync, realpathSync } from 'node:fs';

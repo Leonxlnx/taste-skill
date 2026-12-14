@@ -9,6 +9,7 @@ import { serveFolder } from '../skills/taste-skill/scripts/lib/serve.mjs';
 import { runCheck } from './run-check.mjs';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { inspectPage } from '../skills/taste-skill/scripts/lib/look-page.mjs';
+import { readTask } from '../skills/taste-skill/scripts/lib/look-task.mjs';
 import { collectAssets } from '../skills/taste-skill/scripts/lib/look-assets.mjs';
 import { positions, quietHolds, lightPattern, compareLayouts, summarize } from '../skills/taste-skill/scripts/lib/look-report.mjs';
 
@@ -138,7 +139,18 @@ const images = (name, names = ['desktop', 'phone']) => {
   }
 };
 try {
-  assert.match(await run(['--help'], 0), /look.mjs/);
+  const usage = await run(['--help'], 0);
+  assert.match(usage, /look\.mjs/);
+  assert(usage.length < 2200, 'keep default help brief');
+  for (const flag of ['kind','root','name','against','full','strip','assets','task','motion','at','quick','wait','json'])
+    assert(usage.includes('--' + flag), flag + ' missing from help');
+  assert.match(usage, /offline HTML.*no live actions/);
+  assert.match(usage, /Page scripts can use the network/);
+  const demo = usage.split(/\r?\n/).find(line => line.trim().startsWith('[["tap"'));
+  fs.writeFileSync(path.join(root, 'example.json'), demo);
+  assert.deepEqual(readTask(path.join(root, 'example.json')), [
+    ['tap', '#edit'], ['see', 'dialog[open]', 'Shipping'], ['key', 'Escape'], ['see', '#edit:focus']
+  ]);
   assert(!fs.existsSync(base));
   write('demo.html', '<h1>Test</h1>');
   for (const args of [
