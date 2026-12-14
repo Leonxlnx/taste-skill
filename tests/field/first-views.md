@@ -46,12 +46,16 @@ On 528 screens none of the four detail flags applied. We marked three or more sm
 
 Of 542 menu candidates, 418 had normal or zero letter spacing after rounding. Start with the actual words and the chosen font at reading size. Check the gaps between letters as well as the gaps between links. A menu can feel awkward even when the heading works.
 
+Of 122 headings with a computed font size of 72 px or more, 14 used letter spacing of −0.05 em or tighter. We saw 8 of 92 in the direct group and 6 of 30 in the gallery group. Of the 542 menu candidates, 308 specified a weight of 400. Faces with the same numeric weight can look quite different.
+
+**A check on our own work.** At the same desktop width, 13 of 25 large headings in 33 development builds used that tight spacing. These builds include repeat briefs, controls and older drafts. We also tried changing spacing alone on 11 of the sites. At −0.02 em one phone heading gained a third line. At normal spacing three did. Start with the actual words and check the result after resizing. Look at the spaces between words. Check where a descender sits over a dot or accent on the next line. A new line break may help more than tighter letters.
+
 ## What we measured
 
 On 13–14 December 2026 we tried 2,349 public URLs at 1360 × 850 CSS pixels. Of 1,729 first views available for visual review, model reviewers excluded 1,086, including unfinished loads, obscured views and ambiguous subjects. The final pass removed three repeats using the requested and final domains and image digests. Only URLs, classifications and computed measurements appear here. The skill does not load this file.
 
 The direct sample used scripts off. The gallery sample allowed scripts. Both used isolated sessions, a resource budget and no clicks or consent choices. Pages needing video, WebGL, interaction or a slower load are underrepresented. The samples differ in both content and rendering conditions. Compare individual choices with care. These counts cannot measure quality, model improvement, conversion, motion, mobile behavior or the number of sections a page needs.
 
-For type, we sampled the first eligible text link or button in navigation or a header, an early main or article heading with a general heading fallback, and the first paragraph longer than 20 characters. We filtered by geometry and a 9–220 px size range. These elements can include utilities, announcements or alternate language links. Computed sizes and spacing can differ from the final glyphs. Tracking is in em, using the computed spacing rounded to tenths of a pixel divided by the size and rounded to three decimals. A dash means no usable measurement.
+For type, we sampled the first eligible text link or button in navigation or a header, an early main or article heading with a general heading fallback, and the first paragraph longer than 20 characters. We filtered by geometry and a 9–220 px size range. These elements can include utilities, announcements or alternate language links. Computed sizes and spacing can differ from the final glyphs. The menu and heading tracking fields are in em, using the computed spacing rounded to tenths of a pixel divided by the size and rounded to three decimals. Weights are computed CSS values. A dash means no usable measurement.
 
 Run `node tests/field/first-views.mjs` to validate the rows and recount the tables offline. Use the [comparison procedure](compare.md) to check actual builds.

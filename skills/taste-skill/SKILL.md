@@ -42,7 +42,7 @@ Use `dashboard` for tools, `software` for their marketing, `portfolio` for work,
 
 ## Craft
 
-- Set actual names, menu and heading together. For a suggested face copy its folder with its OFL, link `font.css` and use the named family. Check coverage. Start near 16px with normal spacing for menu links. Keep headlines to two lines even on phones. Widen or resize before cutting meaning.
+- Set the real name, menu and heading together. For a suggested face copy its folder with its OFL, link `font.css` and use the named family. Check coverage. Start at native spacing, menu near 16px. Try `-0.02em` on large type if loose. Keep word gaps visible. Check accents between lines. Fit headings in two lines even on phones. Widen or resize before cutting meaning.
 - Let space do the grouping. Skip decorative lines. Omit arrows on links and buttons unless direction is the action. Avoid improvised wordmarks, giant repeated names, accent italics, decorative 01/02/03, eyebrows, uppercase mono labels, card trios, floating badges and glow. Serif only for a supplied identity or on request.
 - Take color from material. Keep UI icons one color. Avoid unrequested violet, neon or mustard on beige. Keep photographs supplied or licensed and consistent in light and grade. No generated pictures. Never mix photography and drawn illustration.
 - Keep controls, picture and results in sync. Animate the change that matters most. Keep a recognizable detail in view. Design the beginning, halfway point, end and reduced-motion version. Preserve native scrolling, touch and keyboard use. Every still must make sense.
