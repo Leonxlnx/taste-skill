@@ -540,6 +540,21 @@ try {
     images('bad');
     console.log('ok - adverse page, all widths including phone-only exception and narrow overflow (' + bad.elapsedMs + ' ms)');
 
+    write('cut.html', '<style>main{overflow:hidden}p{white-space:nowrap;margin:1em 0;line-height:1.4}' +
+      '@media(max-width:600px){#time{margin-left:calc(100% - 65px)}#side{margin-left:-52px}}</style>' +
+      '<main><h1>Find the delay</h1><p id="time">1,200 ms for four adjacent seats</p><p id="side">Morning session</p>' +
+      '<p id="scroll" style="overflow-x:auto"><span style="display:inline-block;width:180vw">This can scroll on a phone all the way to this ending</span></p>' +
+      '<p style="overflow:hidden;text-overflow:ellipsis">An intentionally shortened value with a much longer name</p>' +
+      '<p style="margin-left:-25px" aria-hidden="true">Moving decoration</p>' +
+      '<p style="margin-left:-25px;opacity:0">Hidden option</p><p style="margin-left:110vw">Next slide</p></main>');
+    await run(['cut.html', '--quick', '--name', 'cut'], 0);
+    for (const { width, findings } of read('cut').views) {
+      assert(!findings.some(f => f.code === 'overflow'));
+      assert.deepEqual(findings.filter(f => f.code === 'cut-text').map(f => f.where).sort(),
+        width < 600 ? ['#side', '#time'] : []);
+    }
+    console.log('ok - clipped words at either edge without page overflow, skipping scrollable and hidden text');
+
     write('type.html', '<main><h1 id="studio" style="font:12px Arial">Illustration Studio</h1>' +
       '<p id="display" style="margin:12px 0;font:56px/1 Arial">Open <em>at 9</em>?</p>' +
       '<div style="font:72px Arial">1,203 ms</div>' +

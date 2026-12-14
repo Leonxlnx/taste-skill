@@ -56,7 +56,15 @@ function pack(entries) {
   let offset = 0, bytes = 0;
   for (const [file, value] of entries) {
     const raw = Buffer.from(value);
-    const zipped = deflateRawSync(raw, { level: 9 });
+    // On larger source files a shorter block can preserve a more useful code table.
+    // Keep the smaller lossless stream. Fonts and notices need just one pass.
+    let zipped = deflateRawSync(raw, { level: 9 });
+    if (typeof value === 'string' && raw.length >= 8192) {
+      for (const memLevel of [5, 6]) {
+        const trial = deflateRawSync(raw, { level: 9, memLevel });
+        if (trial.length < zipped.length) zipped = trial;
+      }
+    }
     const filename = Buffer.from(name + '/' + file);
     const meta = [
       u16(20), u16(0x800), u16(8), u16(0), u16(33), u32(crc32(raw)),

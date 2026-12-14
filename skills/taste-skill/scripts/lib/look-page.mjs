@@ -130,9 +130,29 @@ export function inspectPage({ width, kind, full = false }) {
       review('contrast', el, 'Computed colors give ' + ratio.toFixed(2) + ':1 against the nearest solid surface. Inspect actual pixels, aim for ' + minimum + ':1.');
     return true;
   };
+  const copy = document.createRange();
+  const cut = (el, nodes) => {
+    const b = rect(el);
+    if (b.top >= height || b.bottom <= 0 || b.left >= innerWidth || b.right <= 0 ||
+        (b.left >= -4 && b.right <= innerWidth + 4 && el.scrollWidth <= el.clientWidth + 4) ||
+        el.closest('svg,pre,[aria-hidden="true"],[inert]')) return false;
+    for (let p = el; p; p = p.parentElement) {
+      const s = css(p);
+      if (s.clip !== 'auto' || s.clipPath !== 'none' || +s.opacity < .65 ||
+          ((/auto|scroll/.test(s.overflowX) || s.textOverflow === 'ellipsis') && p.scrollWidth > p.clientWidth + 2)) return false;
+    }
+    return nodes.some(n => {
+      copy.selectNodeContents(n);
+      return [...copy.getClientRects()].some(r => r.height >= 8 && r.top < height && r.bottom > 0 &&
+        r.left < innerWidth - 5 && r.right > 5 && (r.left < -4 || r.right > innerWidth + 4));
+    });
+  };
   let samples = 0;
   for (const el of list('h1,h2,h3,a,p,li,button,label,td,th,span,div,small,strong,summary').slice(0, 900)) {
-    if (!Array.from(el.childNodes).some(n => n.nodeType === 3 && n.data.trim()) || !visible(el)) continue;
+    const nodes = Array.from(el.childNodes).filter(n => n.nodeType === 3 && n.data.trim());
+    if (!nodes.length || !visible(el)) continue;
+    if (page.scrollWidth <= page.clientWidth + 2 && cut(el, nodes))
+      review('cut-text', el, 'Text crosses the screen edge. Check the full word or amount, especially inside a clipped opening.');
     if (contrast(el)) samples++;
     if (samples >= 240) break;
   }
