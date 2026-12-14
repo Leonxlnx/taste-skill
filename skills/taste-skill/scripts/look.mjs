@@ -215,7 +215,6 @@ async function move({ to, track, checkInk, entry }) {
   const ink = [];
   if (checkInk) {
     const range = document.createRange();
-    let budget = 160;
     const visible = el => {
       for (let p = el; p; p = p.parentElement) {
         const s = getComputedStyle(p);
@@ -239,27 +238,32 @@ async function move({ to, track, checkInk, entry }) {
       }
       return false;
     };
-    const headings = document.querySelectorAll('h1,h2,h3,[role="heading"]');
-    for (let i = 0; i < Math.min(headings.length, 80) && budget > 0 && ink.length < 16; i++) {
-      const el = headings[i], box = el.getBoundingClientRect();
-      if (box.bottom < 0 || box.top > innerHeight || box.height < 22 || box.width < 24) continue;
-      const tree = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-      for (let n = tree.nextNode(); n && budget-- > 0 && ink.length < 16; n = tree.nextNode()) {
-        if (!n.data.trim() || !visible(n.parentElement)) continue;
-        for (const part of n.data.slice(0, 180).matchAll(/[\p{L}\p{M}]{3,5}/gu)) {
-          if (budget-- <= 0) break;
-          range.setStart(n, part.index);
-          range.setEnd(n, part.index + part[0].length);
-          const rects = range.getClientRects();
-          if (rects.length !== 1) continue;
-          const { left, top, width, height, bottom, right } = rects[0];
-          if (left < 0 || top < 0 || right > innerWidth || bottom > innerHeight || height < 22 || width < 24) continue;
-          if (underBar(el, left + width / 2, top + height / 2)) continue;
-          ink.push([left / innerWidth, top / innerHeight, width / innerWidth, height / innerHeight]);
-          if (ink.length === 16) break;
+    const read = (selector, size, menu) => {
+      const blocks = document.querySelectorAll(selector), limit = ink.length + 16;
+      let budget = 160;
+      for (let i = 0; i < Math.min(blocks.length, 80) && budget > 0 && ink.length < limit; i++) {
+        const el = blocks[i], box = el.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > innerHeight || box.height < size || box.width < 24) continue;
+        const tree = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let n = tree.nextNode(); n && budget-- > 0 && ink.length < limit; n = tree.nextNode()) {
+          if (!n.data.trim() || !visible(n.parentElement)) continue;
+          for (const part of n.data.slice(0, 180).matchAll(/[\p{L}\p{M}]{3,5}/gu)) {
+            if (budget-- <= 0) break;
+            range.setStart(n, part.index);
+            range.setEnd(n, part.index + part[0].length);
+            const rects = range.getClientRects();
+            if (rects.length !== 1) continue;
+            const { left, top, width, height, bottom, right } = rects[0];
+            if (left < 0 || top < 0 || right > innerWidth || bottom > innerHeight || height < size || width < 24) continue;
+            if (underBar(el, left + width / 2, top + height / 2)) continue;
+            ink.push([left / innerWidth, top / innerHeight, width / innerWidth, height / innerHeight, menu]);
+            if (ink.length === limit) break;
+          }
         }
       }
-    }
+    };
+    read('h1,h2,h3,[role="heading"]', 22, false);
+    if (entry) read(':is(header,nav,[role="navigation"]) :is(a,button:enabled)', 12, true);
   }
   if (!track) return { y, ink };
   let best = 0.14, hold = null;
@@ -474,10 +478,10 @@ async function run(options) {
     if (contact.opening) Object.assign(views[0].shape, lightPattern(Buffer.from(contact.opening, 'base64')));
     for (const view of views) {
       const samples = contact.samples.filter(f => f.width === view.width);
-      for (const { y, faint } of samples.filter(f => f.faint).slice(0, 3)) {
+      for (const { y, faint, menu } of samples.filter(f => f.faint).slice(0, 3)) {
         view.findings.push({
           level: 'review', code: 'ink', where: 'scroll ' + y + 'px, near ' + faint.join(', ') + 'px',
-          what: 'Part of a heading nearly disappears in this frame. Check the lettering against the image and any overlapping layer.'
+          what: 'Part of a ' + (menu ? 'menu link or button' : 'heading') + ' nearly disappears in this frame. Check the lettering against the image and any overlapping layer.'
         });
       }
       for (const { from, to } of quietHolds(samples, view.height)) {

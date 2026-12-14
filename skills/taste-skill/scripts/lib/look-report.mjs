@@ -44,7 +44,7 @@ export async function sheet(frames) {
   tile.height = 24;
   const pixels = tile.getContext('2d', { willReadFrequently: true });
   // A solid CSS ancestor may be covered by a photograph, a canvas or a moving layer.
-  // Look for nearly flat patches where the heading should have ink. This is a visual
+  // Look for nearly flat patches where text should have ink. This is a visual
   // review hint. A contrast audit needs the actual foreground and background colors.
   const checking = frames.some(f => f.ink?.length);
   const patch = document.createElement('canvas');
@@ -109,7 +109,10 @@ export async function sheet(frames) {
       if (frame.hold !== undefined || frame.ink?.length) {
         const sample = { width: frame.width, y: frame.y, box: frame.hold };
         const box = frame.ink?.find(r => flat(image, r));
-        if (box) sample.faint = [Math.round(frame.width * (box[0] + box[2] / 2)), Math.round(frame.height * (box[1] + box[3] / 2))];
+        if (box) {
+          sample.faint = [Math.round(frame.width * (box[0] + box[2] / 2)), Math.round(frame.height * (box[1] + box[3] / 2))];
+          sample.menu = box[4];
+        }
         if (sample.box) {
           const [l, t, w, h] = sample.box;
           pixels.drawImage(image, l * image.width, t * image.height, w * image.width, h * image.height, 0, 0, 32, 24);

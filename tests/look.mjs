@@ -547,9 +547,12 @@ try {
     write('ink.html', '<style>main{background:#102042;color:#fff;height:300svh}h2{font:600 44px/1.1 Arial;margin:0;position:relative}' +
       '.scene{height:100svh;display:grid;align-items:center;padding:0 6vw;position:relative}canvas{position:absolute;width:100%;height:100%}' +
       '.ghost{position:fixed;inset:1em;opacity:.1;color:white}.obscured{position:fixed;top:15px;color:#102042;opacity:0}</style>' +
-      '<header style="position:fixed;top:0;left:0;right:0;height:100px;background:#102042;z-index:3"></header>' +
+      '<header style="position:fixed;top:0;left:0;right:0;height:100px;background:#102042;z-index:3">' +
+      '<nav><a style="color:white;font:16px Arial" href="#work">Privatemenu</a></nav>' +
+      '<button disabled style="color:#102042;background:#102042">Paused</button></header>' +
+      '<style>nav{padding:12px}@media (max-width:600px){nav{background:linear-gradient(white,#fafafa)}}</style>' +
       '<h2 style="position:absolute;top:calc(50svh + 26px);color:white">Passage</h2>' +
-      '<main><div class="scene"><h2>Clean edges</h2></div><div class="scene"><canvas></canvas><h2><span>Privateheading</span></h2></div>' +
+      '<main id="work"><div class="scene"><h2>Clean edges</h2></div><div class="scene"><canvas></canvas><h2><span>Privateheading</span></h2></div>' +
       '<div class="scene"><h2>Clear again</h2></div><h2 class="ghost">Transient</h2><h2 class="obscured">Hidden</h2>' +
       '<h2 style="position:fixed;top:14px"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Clipped</span>' +
       '<svg aria-hidden="true" width="94" height="46"><circle cx="75" cy="21" r="13" fill="#fffffd"/></svg></h2></main>' +
@@ -562,12 +565,13 @@ try {
     await run(['ink.html', '--quick', '--strip', '--name', 'ink'], 0);
     const rendered = read('ink');
     const weak = rendered.views.flatMap(v => v.findings.filter(f => f.code === 'ink').map(f => [v.width, f]));
-    assert.equal(weak.length, 1, 'faded and readable headings must stay quiet');
-    assert.equal(weak[0][0], 1440, 'only a pale canvas behind the white letters');
-    assert.equal(weak[0][1].level, 'review');
+    assert.deepEqual(weak.map(([w, f]) => [w, f.level]), [[1440, 'review'], [390, 'review']]);
+    assert.match(weak[0][1].what, /heading/);
     assert.match(weak[0][1].where, /900px/);
-    assert(!JSON.stringify(rendered).includes('Privateheading'), 'no heading text in reports');
-    console.log('ok - find the lost heading on a canvas halfway down the page');
+    assert.match(weak[1][1].what, /menu/);
+    assert.match(weak[1][1].where, /scroll 0px/);
+    assert.doesNotMatch(JSON.stringify(rendered), /Privateheading|Privatemenu/);
+    console.log('ok - find the lost heading on canvas and the missing mobile menu on a gradient');
 
     write('pinned.html', '<main style="height:410svh">' +
       '<div style="position:sticky;top:0;width:58%;height:100svh">' +
