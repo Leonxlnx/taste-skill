@@ -649,6 +649,22 @@ try {
     assert.doesNotMatch(JSON.stringify(rendered), /Privateheading|Privatemenu/);
     console.log('ok - find the lost heading on canvas and the missing mobile menu on a gradient');
 
+    write('turn.html', `<main style="height:410svh">
+        <div id="wheel" style="position:sticky;top:80px;width:78vw;height:78vw;margin:auto;background:#134"></div>
+        <div style="overflow:auto"><div style="width:125vw">Scrollable details</div></div>
+      </main><script>
+        if(innerWidth<600)addEventListener("scroll",()=>{
+          document.querySelector("#wheel").style.transform=scrollY>250&&scrollY<2100?"rotate(45deg)":""
+        })
+      </script>`);
+    await run(['turn.html', '--quick', '--strip', '--name', 'turn'], 1);
+    const turns = read('turn').views;
+    const over = turns.flatMap(v => v.findings.filter(f => f.code === 'overflow').map(f => [v.width, f]));
+    assert.equal(over.length, 1);
+    assert.equal(over[0][0], 390);
+    assert.match(over[0][1].where, /scroll [1-9]\d+px/);
+    console.log('ok - page becomes wider during a turn, leave a contained horizontal scroller alone');
+
     write('pinned.html', '<main style="height:410svh">' +
       '<div style="position:sticky;top:0;width:58%;height:100svh">' +
       '<div id="art" role="img" aria-label="striped fabric" style="height:100%;background:repeating-linear-gradient(45deg,#162b38 0 64px,#f6a335 65px 129px)"></div></div>' +

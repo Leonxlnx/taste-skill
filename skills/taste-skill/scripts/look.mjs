@@ -19,7 +19,8 @@
   radios. To check a phrase with see, bring it into view first.
   ["reopen"] once between steps opens the original file in a new tab with this task's local storage.
   ["tap","#map",20,70] and ["drag","#map",80,50,20,50] use integer percentages from top left.
-  ["type","sample"] needs a focused text field. Use Tab, Shift+Tab, Enter, Escape, Space, Home, End
+  ["type","sample"] needs a focused text or search field. Use ["type","245.5"] for a number field.
+  Keys include Tab, Shift+Tab, Enter, Escape, Space, Home, End
   or arrows (ArrowRight etc.). Avoid submissions, downloads, passwords and links beyond #anchors.
   Drag a slider on touch. Tab to it to test keys. A tap can leave it unfocused.
   Open story.jpg and any task-N.jpg or motion.jpg listed in the report. Add --strip to retain scroll.
@@ -275,7 +276,8 @@ async function move({ to, track, checkInk, entry, last }) {
     read('h1,h2,h3,[role="heading"]', 22, false);
     if (entry) read(':is(header,nav,[role="navigation"]) :is(a,button:enabled)', 12, true);
   }
-  if (!track) return { y, ink, end: end() };
+  const frame = { y, ink, end: end(), over: page.scrollWidth - page.clientWidth };
+  if (!track) return frame;
   let best = 0.14, hold = null;
   const visuals = document.querySelectorAll('img,video,canvas,svg,iframe,[role="img"],figure');
   for (let i = 0; i < Math.min(visuals.length, 450); i++) {
@@ -293,7 +295,7 @@ async function move({ to, track, checkInk, entry, last }) {
       break;
     }
   }
-  return { y, hold, ink, end: end() };
+  return { ...frame, hold };
 }
 
 async function measure(browser, tab, url, size, options, pass, photos, clock, nextTab) {
@@ -353,8 +355,12 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
       for (const point of points) {
         clock.step(width + 'px frame at ' + point);
         const last = point > 0 && point === points.at(-1);
-        const { y, hold, ink, end } = point || checkInk ? await run(move, { to: start + point, track, checkInk, entry: point === 0, last }) : { y: start };
+        const { y, hold, ink, end, over } = point || checkInk ? await run(move, { to: start + point, track, checkInk, entry: point === 0, last }) : { y: start };
         if (last) view.scroll = end;
+        if (over > 2 && !view.findings.some(f => f.code === 'overflow')) view.findings.push({
+          level: 'fix', code: 'overflow', where: 'scroll ' + y + 'px',
+          what: 'Page is ' + over + 'px too wide here. Check moving edges and content that appeared on scroll.'
+        });
         const scaled = point && !mobile ? { clip: { x: 0, y, width, height, scale: 0.4 } } : {};
         const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: point === 0 ? 90 : 78, ...scaled });
         if (point === 0 && pass.name === 'story') photos[image] = Buffer.from(data, 'base64');
