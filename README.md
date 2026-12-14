@@ -264,6 +264,7 @@ This saves the scroll sheet as `story.jpg` and the two workflows as `task-1.jpg`
 - `see` checks a CSS selector in the viewport. An optional third string checks case-sensitive text. Use a narrow selector to distinguish a changed value from its old label.
 - `key` sends Tab, Shift+Tab, Enter, Escape, Space, Home, End or an arrow key such as ArrowDown.
 - `type` inserts sample text in a focused search field, text input or textarea.
+- Use `["reopen"]` once between steps to check saved work in a new tab. It opens the original file and fragment. The task keeps its local storage. Each new workflow and width starts fresh. For example, try `[["tap","#save"],["see","#status","Saved"],["reopen"],["see","#plan","Saturday"]]`.
 
 Use at most 24 steps and 8 checkpoints per task. End with `see`. Use only trusted static files with local assets, synthetic data and no live actions. This mode rejects server URLs and restricts requests from the test tab to the static preview. Pages can still run scripts. Keep secrets, live submissions and downloads out of the test. For a live development app, use its existing test environment.
 

@@ -17,6 +17,7 @@
   [["tap","#edit"],["see","dialog[open]","Shipping"],["key","Escape"],["see","#edit:focus"]]
   End with see. Up to 24 steps and 8 checks. Use visible CSS targets and labels for hidden
   radios. To check a phrase with see, bring it into view first.
+  ["reopen"] once between steps opens the original file in a new tab with this task's local storage.
   ["tap","#map",20,70] and ["drag","#map",80,50,20,50] use integer percentages from top left.
   ["type","sample"] needs a focused text field. Use Tab, Shift+Tab, Enter, Escape, Space, Home, End
   or arrows (ArrowRight etc.). Avoid submissions, downloads, passwords and links beyond #anchors.
@@ -295,7 +296,7 @@ async function move({ to, track, checkInk, entry, last }) {
   return { y, hold, ink, end: end() };
 }
 
-async function measure(browser, tab, url, size, options, pass, photos, clock) {
+async function measure(browser, tab, url, size, options, pass, photos, clock, nextTab) {
   const { task, frames } = pass;
   const started = Date.now();
   const [width, height] = size;
@@ -303,11 +304,15 @@ async function measure(browser, tab, url, size, options, pass, photos, clock) {
   const shots = sequence(options, width);
   const image = shots && !options.at ? (mobile ? 'phone' : 'desktop') : width + 'x' + height;
   clock.step(width + 'px load');
-  const { call, evaluate } = tab;
-  const events = observe(browser, tab);
-  let requests;
-  try {
-    if (options.task || options.motion) requests = await localRequests(browser, tab, url);
+  const visits = [];
+  let executionContextId;
+  const call = (...args) => tab.call(...args);
+  const run = (fn, arg) => tab.evaluate(fn, arg, executionContextId);
+  const open = async () => {
+    const events = observe(browser, tab);
+    const visit = { events };
+    visits.push(visit);
+    if (options.task || options.motion) visit.requests = await localRequests(browser, tab, url);
     await Promise.all([
       call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile }),
       call('Emulation.setTouchEmulationEnabled', { enabled: mobile }),
@@ -318,21 +323,29 @@ async function measure(browser, tab, url, size, options, pass, photos, clock) {
     const end = Date.now() + 12000;
     while (!events.loaded(result.loaderId) && Date.now() < end) await pause(40);
     if (!events.loaded(result.loaderId)) throw Error('Page load did not finish in 12s at ' + width + 'px. Check stalled resources.');
-    const { executionContextId } = await call('Page.createIsolatedWorld', { frameId: result.frameId, worldName: 'taste.look' });
-    const run = (fn, arg) => evaluate(fn, arg, executionContextId);
+    ({ executionContextId } = await call('Page.createIsolatedWorld', { frameId: result.frameId, worldName: 'taste.look' }));
     const ready = await run(settle, options.wait);
     if (ready.url !== new URL(url).origin) throw Error('The local project redirected to a different origin.');
+    if (ready.busy) events.findings.push({ level: 'review', code: 'busy', where: 'page', what: 'A large visible region still reports aria-busy. Check the finished view with --wait or inspect the loading state.' });
+    if (ready.fontsPending) events.findings.push({ level: 'review', code: 'font', where: 'page', what: 'Fonts were still loading. Check the capture against the final type.' });
+    return ready.offset;
+  };
+  const reopen = async () => {
+    const previous = tab;
+    tab = await nextTab();
+    await previous.close();
+    await open();
+  };
+  try {
+    const start = await open();
     clock.step(width + 'px inspection');
     const view = await run(inspectPage, { width, kind: options.kind, full: !!options.full && !task && shots });
-    if (ready.busy) view.findings.push({ level: 'review', code: 'busy', where: 'page', what: 'A large visible region still reports aria-busy. Check the finished view with --wait or inspect the loading state.' });
-    if (ready.fontsPending) view.findings.push({ level: 'review', code: 'font', where: 'page', what: 'Fonts were still loading. Check the capture against the final type.' });
     view.inspectMs = Date.now() - started;
     if (pass.name === 'story') view.image = image + '.jpg';
     if (!shots) {
       const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: 90 });
       photos[image] = Buffer.from(data, 'base64');
     } else {
-      const start = ready.offset;
       const points = task || (options.motion && !options.strip) ? [0] : positions(height, Math.max(0, view.scroll - start), mobile, options.strip);
       view.frames = [];
       const checkInk = !!options.strip && !task;
@@ -367,19 +380,21 @@ async function measure(browser, tab, url, size, options, pass, photos, clock) {
           const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: 82 });
           frames.push({ width, height, step, failed, data });
         };
-        await tryTask({ call, run, mobile, steps: task, capture, clock, view });
+        await tryTask({ call, run, reopen, mobile, steps: task, capture, clock, view });
       }
     }
-    if (requests?.blocked()) view.findings.push({
+    if (visits.some(v => v.requests?.blocked())) view.findings.push({
       level: 'review', code: 'offline', where: 'browser',
       what: 'Blocked nonlocal requests or writes during input. Use a self-contained prototype with local data.'
     });
-    view.findings.push(...events.findings);
+    for (const visit of visits) view.findings.push(...visit.events.findings);
     view.elapsedMs = Date.now() - started;
     return view;
   } finally {
-    requests?.stop();
-    events.stop();
+    for (const visit of visits) {
+      visit.requests?.stop();
+      visit.events.stop();
+    }
   }
 }
 
@@ -426,7 +441,7 @@ async function run(options) {
             await browser.call('Browser.setDownloadBehavior', { behavior: 'deny', browserContextId: context });
           }
           const tab = shared || await tabFor(context);
-          const sample = await measure(browser, tab, service.url, size, options, pass, photos, clock);
+          const sample = await measure(browser, tab, service.url, size, options, pass, photos, clock, () => tabFor(context));
           if (sample.task) {
             workflows.push(sample.task);
             if (options.task.length > 1) for (const f of sample.findings) {

@@ -17,12 +17,17 @@ export function readTask(file) {
   try { steps = JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, '')); }
   catch { throw Error('Invalid task JSON. Use an array of steps.'); }
   if (!Array.isArray(steps) || !steps.length || steps.length > 24) throw Error('Use 1–24 steps.');
-  let checks = 0;
+  let checks = 0, reopened = false;
   const text = v => typeof v === 'string' && v.trim() && v.length <= 240 && !v.includes('\0');
   const percent = v => Number.isInteger(v) && v >= 0 && v <= 100;
   for (const [i, row] of steps.entries()) {
     const bad = () => Error('Invalid task step ' + (i + 1) + '. See --help.');
-    if (!Array.isArray(row) || !text(row[1])) throw bad();
+    if (!Array.isArray(row)) throw bad();
+    if (row[0] === 'reopen' && i && row.length === 1 && !reopened) {
+      reopened = true;
+      continue;
+    }
+    if (!text(row[1])) throw bad();
     const [op, value, ...args] = row;
     if (op === 'drag' || op === 'tap') {
       if (op === 'tap' && !args.length) continue;
@@ -223,7 +228,7 @@ async function pointer(call, path, mobile) {
   else await mouse('mouseReleased', path.at(-1), down);
 }
 
-export async function tryTask({ call, run, mobile, steps, capture, clock, view }) {
+export async function tryTask({ call, run, reopen, mobile, steps, capture, clock, view }) {
   const task = { steps: steps.length, completed: 0, checkpoints: [] };
   view.task = task;
   let slider, missed;
@@ -231,6 +236,12 @@ export async function tryTask({ call, run, mobile, steps, capture, clock, view }
     const [op, arg] = step;
     const at = i + 1;
     clock.step(view.width + 'px task step ' + at);
+    if (op === 'reopen') {
+      await reopen();
+      slider = missed = false;
+      task.completed = at;
+      continue;
+    }
     const end = Date.now() + 2200;
     let target = await run(locate, { step, center: true });
     while (target.error && !target.error.startsWith('Invalid') &&

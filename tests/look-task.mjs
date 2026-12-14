@@ -26,6 +26,8 @@ const valid = [
 try {
   assert.throws(() => readTask('missing.txt'));
   for (const bad of [false, null, {}, [], [null], [['tap']], [['key', 'constructor']], [['tap', ' ']],
+    [['reopen'], ['see','body']], [['see','body'], ['reopen', 'x'], ['see','body']],
+    [['tap','#start'], ['reopen'], ['reopen'], ['see','body']],
     [['click', 'h1']], [['see', '#title', false]], [['see', 'x'.repeat(241)]],
     [['type', 'word'], ['tap', '#end']], [['see', 'h1'], ['key', 'Enter']],
     ...[['tap', '#target', 10], ['tap', '#target', 0, '10'], ['drag', 'x', 30, 40, 30, 40],
@@ -39,6 +41,9 @@ try {
   assert.throws(() => readTask(file), /16 KiB/);
   fs.writeFileSync(file, '{');
   assert.throws(() => readTask(file), /Invalid task JSON/);
+  const restart = [['see','body'],['reopen'],['see','body']];
+  write(restart);
+  assert.deepEqual(readTask(file), restart);
   write(valid);
   assert.deepEqual(readTask(file), valid);
   for (const extra of [[], ['--strip', '--task', file]]) {
@@ -117,6 +122,26 @@ try {
     const opened = await test(['route.html#pair/a/b', '--quick', ...deepLink, '--json'], 0);
     assert.deepEqual(JSON.parse(opened.stdout).views.map(v=>v.task.completed), [3,3]);
     assert(!opened.stdout.includes('pair/a/b'));
+    const kept = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<button id="keep">Save</button><p id="state"></p><input id="note"><script>' +
+      'const q=s=>document.querySelector(s);' +
+      'if(location.hash!=="#draft" || sessionStorage.getItem("tab"))throw Error("wrong tab");' +
+      'sessionStorage.setItem("tab","1");' +
+      'q("#state").textContent=localStorage.getItem("note")||"No note";' +
+      'q("#keep").onclick=()=>{localStorage.setItem("note",q("#note").value);' +
+      'q("#state").textContent="Saved";location.hash="different"}</script>';
+    fs.writeFileSync(path.join(root, 'saved.html'), kept);
+    const visit = another('revisit', [['see','#state','No note'],['tap','#note'],['type',prompt],
+      ['tap','#keep'],['see','#state','Saved'],['reopen'],['see','#state',prompt],
+      ['tap','#note'],['type','New'],['tap','#keep'],['see','#state','Saved']]);
+    const again = await test(['saved.html#draft', '--quick', ...visit, ...visit, '--json'], 0);
+    for (const v of JSON.parse(again.stdout).views) {
+      assert.deepEqual(v.tasks.map(t=>t.completed), [11,11]);
+      for (const task of v.tasks) assert.deepEqual(task.checkpoints,[1,5,7,11]);
+    }
+    assert(!again.stdout.includes(prompt) && !again.stdout.includes('#draft'));
+    sheets(['story.jpg', 'task-2.jpg']);
+    console.log('ok - reopen the original entry in a new tab, storage shared within a task only');
     // The positions refer to the full surface at each responsive size. Use actual
     // pointer input. A touch task dispatched with mouse events won't pass.
     const board = page.replace('</html>',
@@ -218,6 +243,10 @@ try {
       assert.match(together.stdout, /Task 1 .*task-1\.jpg/);
       assert.match(together.stdout, /Task 2 .*task-2\.jpg/);
       assert.match(together.stdout, /REVIEW offline/);
+      fs.writeFileSync(path.join(root, 'index.html'), blocked.replace(
+        'if (localStorage.getItem("arrived")) throw Error("stored state leaked between widths");',''));
+      const repeated = await task([['see','#probe'],['reopen'],['tap','#probe'],['see','#queue','Blocked']], 0);
+      assert(repeated.every(view => view.findings.some(f => f.code === 'offline')));
       assert.equal(hits, 0);
     } finally { await new Promise(resolve => other.close(resolve)); }
     console.log('ok - request guard blocks writes and a second local origin');
