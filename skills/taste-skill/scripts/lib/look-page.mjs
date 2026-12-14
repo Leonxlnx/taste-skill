@@ -442,7 +442,8 @@ export function inspectPage({ width, kind, full = false }) {
     }
     if (frame) review('framed-split', frame, 'A rounded inset sits beside the heading. Try a crop or scale that fits this subject alone. Let an edge in the work set the position of the words. Keep a real object or device intact.');
     if (tiny) review('small-parts', tiny.el, tiny.small + ' of ' + tiny.total + ' visible text groups here are under 14px. Enlarge the part that explains the offer. Keep the complete detail available on inspection.');
-    else if (ink.length > 32) review('busy-opening', null, ink.length + ' visible text groups in the opening. Keep the offer and its conditions clear. Move secondary explanations to their point of use.');
+    else if (ink.length > 32 || (kind === 'software' && ink.length >= 16))
+      review('busy-opening', null, ink.length + ' visible text groups in the opening. Keep the offer and terms clear. Move extra controls and steps to where people use them.');
   }
   const largest = (els) => els.filter(firstView).sort((a, b) => area(b) - area(a))[0];
   const visual = largest([...media, ...list('main,header,section,figure,div').slice(0, 400)

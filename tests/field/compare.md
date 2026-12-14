@@ -66,3 +66,11 @@ These are comparisons of particular decisions. Some references have their own co
 5. **How does the batch look?** Put unrelated projects from the same anonymous condition side by side. Trace the silhouettes and the sequence of attention. Identify a repeated composition, interaction or ending that could migrate unchanged. A new palette alone counts as the same design.
 
 Only then reveal preference, ties or abstentions. Save disagreement and limitations. A preference between two rejects is weak evidence. Separate functional defects from taste, report repeated judgments of one brief together, and distinguish model review from human review.
+
+## Distinguish the demo from the introduction
+
+Cover the demonstration on a software landing page. Can a new visitor still name the product’s job? Uncover it. Which part adds the most information? Try showing just that piece with the pitch. Keep the full demonstration available. Compare again on a phone. Leave real tools usable when someone asked to open inside the task.
+
+We ran the opening text measurement against 102 local website builds at 1440 × 900. These included repeated briefs, purpose-built examples and 25 software marketing pages. Two Tracewell openings flagged as too similar in the design review had 16 and 28 visible text groups. The previous threshold above 32 would miss both. At 16 or more on software marketing pages, 10 of the 25 would get a review prompt. One shows a working subtitle editor where the controls could be useful straight away.
+
+This threshold starts a discussion. It measures text nodes grouped by nearby elements, so two visually identical pages can produce different counts. It omits navigation, forms, tables and some other controls. It cannot see lettering inside images. The check applies to wide full-site previews. It does not change the checks for stores and portfolios, and dashboards have no such limit. Use a phone crop to judge the order of the actual words.

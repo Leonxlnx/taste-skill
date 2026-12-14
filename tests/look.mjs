@@ -398,6 +398,17 @@ try {
       assert.deepEqual(await opening(split('<p>' + labels.repeat(4) + '</p>', 'background:#173449;color:white')), []);
       assert.deepEqual(await opening('<h1>Samples</h1>' + surplus), []);
       assert.deepEqual((await opening('<h1>Samples</h1>' + labels.repeat(3))).map(f => f.code), ['busy-opening']);
+      const intro = '<h1>Read a job log</h1>' + labels + surplus;
+      const preview = intro + '<button>Open the log</button>';
+      assert.deepEqual(await opening(intro), []);
+      const dense = await opening(preview);
+      assert.deepEqual(dense.map(f => f.code), ['busy-opening']);
+      assert.match(dense[0].what, /^16 visible text groups /);
+      for (const kind of ['site', 'dashboard', 'portfolio', 'place', 'product'])
+        assert.deepEqual(await opening(preview, { kind }), []);
+      assert.deepEqual(await opening(preview, { full: false }), []);
+      assert.deepEqual(await opening(preview, { width: 390 }), []);
+      assert.deepEqual((await opening(preview + labels.repeat(2), { kind: 'place' })).map(f => f.code), ['busy-opening']);
       await call('Emulation.clearDeviceMetricsOverride', {});
       console.log('ok - opening advice measures visible groups, keeps grids, examples and dashboard controls intact');
 
