@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <meta name="color-scheme" content="light">
 <title>Compare layouts · Taste</title>
 <style>
@@ -26,7 +26,19 @@ header,#format,.actions,.selects,.options,footer{display:flex;align-items:center
 header{justify-content:space-between;margin-bottom:clamp(22px,3.5vh,52px)}
 header p{color:var(--muted);margin-top:8px}
 code{font-size:.92em;overflow-wrap:anywhere}
-#format{gap:6px}
+#format,#mode{gap:6px;display:flex;flex-wrap:wrap}
+#mode{margin-bottom:14px}
+#reader[data-side]{grid-template-columns:minmax(0,1fr);gap:clamp(16px,2.4vw,36px)}
+#reader[data-side] :is(#frame,.actions,.options){display:none}
+#reader[data-side] #panel{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+#duo{display:flex;align-items:start;gap:clamp(10px,1.8vw,26px);justify-content:center}
+#duo button{background:none;min-width:0;padding:0;border-radius:0;text-align:left;flex:0 1 50%;max-width:calc(65svh * var(--ratio))}
+#duo img{width:100%;height:auto;display:block;margin-bottom:8px}
+#duo button:hover img{outline:2px solid currentColor;outline-offset:2px}
+#duo button span{font-size:.94rem}
+#reader[data-pictures] .options label,#reader[data-pictures] #symbols{display:none}
+#reader[data-pictures] #hint{margin-top:0}
+#reader[data-pictures] #showA,#reader[data-pictures] #showB{color:inherit}
 #reader{display:grid;grid-template-columns:minmax(0,1fr) clamp(292px,27vw,400px);gap:var(--space);align-items:start}
 #comparison,#panel{min-width:0}
 #frame{height:clamp(325px,56vh,720px);display:grid;place-items:center;background:#dce1e4;padding:clamp(10px,1.25vw,24px)}
@@ -63,14 +75,16 @@ canvas{display:block}
 #recurring strong{display:block;font-weight:650}
 #grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:clamp(14px,2vw,32px)}
 #grid button{font-size:17px;text-align:left;background:none;padding:0;border-radius:0;font-weight:680;min-width:0}
-#grid canvas{width:100%;height:auto;max-height:215px;object-fit:contain;background:#dce1e4;margin:0 0 8px}
-#grid button:hover canvas,#grid button[aria-current] canvas{outline:3px solid currentColor;outline-offset:2px}
-#grid button:disabled{opacity:.6;cursor:default}
+#grid :is(canvas,img){display:block;width:100%;height:auto;max-height:215px;object-fit:contain;background:#dce1e4;margin:0 0 8px}
+#grid button:hover :is(canvas,img),#grid button[aria-current] :is(canvas,img){outline:3px solid currentColor;outline-offset:2px}
+#grid button:disabled{cursor:default}
+#grid button:disabled:not([aria-current]){opacity:.6}
 footer{padding:10px 0 26px;align-items:start;gap:var(--space)}
 footer p{flex:1 1 270px}
 @media(min-width:1000px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:850px){
  #reader{grid-template-columns:auto;gap:24px}
+ #reader[data-side] #panel{grid-template-columns:repeat(2,minmax(0,1fr))}
  #frame{height:min(58vh,530px)}
  #frame[data-landscape]{height:auto;aspect-ratio:var(--aspect)}
  #panel{gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -78,6 +92,9 @@ footer p{flex:1 1 270px}
 }
 @media(max-width:580px){
  header{gap:18px}
+ #reader[data-side] #panel{display:flex}
+ #duo[data-wide]{flex-direction:column}
+ #duo[data-wide] button{max-width:100%}
  #format button,.options button{padding-inline:10px}
  #panel{display:flex;flex-direction:column}
  #grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -95,8 +112,14 @@ footer p{flex:1 1 270px}
 </header>
 <p id="setup">From the repository, run <code>node tools/lineup.mjs first/report.json second/report.json</code> with your own look reports. Open <code>.taste-skill/lineup.html</code>.</p>
 <main hidden>
- <section id="reader" aria-label="Overlay two layouts">
+ <div id="mode" role="group" aria-label="Compare by" hidden>
+  <button id="side" aria-pressed="true">Side by side</button>
+  <button id="shots" aria-pressed="false">Reveal</button>
+  <button id="boxes" aria-pressed="false">Measured boxes</button>
+ </div>
+ <section id="reader" aria-label="Compare two layouts">
   <figure id="comparison">
+   <div id="duo" hidden></div>
    <div id="frame"><div id="screen"><canvas id="drawing" width="1440" height="900" role="img"></canvas><p id="blank" hidden>Turn on a layer below to see the layout.</p></div></div>
    <div class="actions">
     <button id="showA" class="left">A</button>
@@ -116,8 +139,8 @@ footer p{flex:1 1 270px}
   <div id="panel">
    <div id="choice">
     <div class="selects">
-     <label class="left">Blue<select id="a"></select></label>
-     <label class="right">Orange<select id="b"></select></label>
+     <label class="left"><span id="one">Blue</span><select id="a"></select></label>
+     <label class="right"><span id="two">Orange</span><select id="b"></select></label>
     </div>
     <p id="review"><label>Suggested pairs<select id="pairs"></select></label></p>
    </div>
@@ -132,13 +155,13 @@ footer p{flex:1 1 270px}
   </div>
  </section>
  <section id="collection" aria-labelledby="all">
-  <h2 id="all">All layouts</h2>
-  <p>Pick a page to compare with the blue one. Letters follow the order of the reports.</p>
+  <h2 id="all">All openings</h2>
+  <p>Pick a page to compare with the first selection. Letters follow the order of the reports.</p>
   <div id="recurring" aria-live="polite"></div>
   <div id="grid"></div>
  </section>
  <footer>
-  <p>Each drawing uses measured boxes in the opening view. Some pages have no separate image, title or action. A clickable image can fill two roles.</p>
+  <p id="method">These are measurements of your pages. Hatching marks the picture. A solid block marks the title. A short stroke marks a menu item. An outline marks an action.</p>
   <p>When layouts repeat, try moving the subject relative to the title. Check what happens on the phone. A shared layout can be useful for related pages.</p>
  </footer>
 </main>
@@ -151,7 +174,20 @@ function start({reports,pairs,patterns=[]}){
  const $=q=>document.querySelector(q);
  const name=n=>String.fromCharCode(65+n);
  const key=v=>v.width+'×'+v.height;
- const layer=(i,size)=>reports[i].find(v=>key(v)===size)?.shape;
+ const viewAt=(i,size)=>reports[i].find(v=>key(v)===size);
+ const layer=(i,size)=>viewAt(i,size)?.shape;
+ const allowPictures=reports.every(rows=>rows.every(v=>v.shot));
+ let showing=allowPictures,side=allowPictures;
+ const cache=new WeakMap();
+ function photo(view) {
+  if(!cache.has(view)){
+   const image=new Image();
+   cache.set(view,image);
+   image.onload=()=>{if(showing)draw()};
+   image.src='data:image/jpeg;base64,'+view.shot;
+  }
+  return cache.get(view);
+ }
  const available=(i,j)=>pairs.find(p=>p.i===Math.min(i,j)&&p.j===Math.max(i,j));
  const colors=['#1549bd','#e34a10'];
  const labels={heading:'title',media:'image',action:'action',rhythm:'section heights'};
@@ -159,9 +195,14 @@ function start({reports,pairs,patterns=[]}){
  const layout=$('#drawing');
  const mix=$('#mix');
  let i=pairs[0].i,j=pairs[0].j,size,time;
+ $('#mode').hidden=!allowPictures;
+ $('#side').onclick=()=>{showing=true;side=true;pick(i,j)};
+ $('#shots').onclick=()=>{showing=true;side=false;pick(i,j)};
+ $('#boxes').onclick=()=>{showing=side=false;pick(i,j)};
  $('#count').textContent=reports.length+' layouts, '+pairs.length+' comparable '+(pairs.length===1?'pair':'pairs');
  $('#setup').hidden=true;
  $('main').hidden=false;
+ if(allowPictures)$('#method').textContent='This file includes reduced screenshots and may contain private information. Keep it local. Similar pictures can be intentional.';
 
  function paint(canvas,first,second,amount){
   const c=canvas.getContext('2d'), w=canvas.width,h=canvas.height;
@@ -220,15 +261,36 @@ function start({reports,pairs,patterns=[]}){
   c.restore();
  }
  function draw(){
+  if(side)return;
+  const ratio=+mix.value/100;
+  const desc=(100-mix.value)+'% '+name(i)+', '+mix.value+'% '+name(j);
+  mix.setAttribute('aria-valuetext',desc);
+  layout.setAttribute('aria-label',(showing?'Screenshots':'Measured boxes')+' at '+size+'. '+desc);
+  if(showing){
+   $('#blank').hidden=true;
+   const a=photo(viewAt(i,size)),b=photo(viewAt(j,size));
+   const c=layout.getContext('2d'), w=layout.width,h=layout.height;
+   c.clearRect(0,0,w,h);
+   if(!a.naturalWidth||!b.naturalWidth)return;
+   const cut=Math.round((1-ratio)*w);
+   c.drawImage(a,0,0,w,h);
+   c.save();
+   c.beginPath();c.rect(cut,0,w-cut,h);c.clip();
+   c.drawImage(b,0,0,w,h);
+   c.restore();
+   if(cut>0&&cut<w){
+    const stroke=Math.max(2,Math.round(w/405));
+    c.fillStyle='#0a0a0a';c.fillRect(cut-stroke,0,stroke,h);
+    c.fillStyle='#fff';c.fillRect(cut,0,stroke,h);
+   }
+   return;
+  }
   paint(layout,layer(i,size),layer(j,size),+mix.value/100);
   $('#blank').hidden=[i,j].some((r,n)=>{
    const s=layer(r,size);
    if(n?+mix.value===0:+mix.value===100)return false;
    return (s.menu&&$('#menu').checked)||(s.tones&&$('#light').checked)||((s.media||s.spread)&&$('#art').checked)||(s.heading&&$('#words').checked)||(s.action&&$('#target').checked);
   });
-  const desc=(100-mix.value)+'% '+name(i)+', '+mix.value+'% '+name(j);
-  mix.setAttribute('aria-valuetext',desc);
-  layout.setAttribute('aria-label','Openings at '+size+'. '+desc);
  }
  function stop(){
   clearInterval(time);time=undefined;$('#flip').textContent='Alternate';
@@ -286,7 +348,30 @@ function start({reports,pairs,patterns=[]}){
   $('#menu').parentElement.hidden=$('#menu').disabled;
   $('#light').disabled=![i,j].some(r=>layer(r,size).tones);
   $('#light').parentElement.hidden=$('#light').disabled;
-  $('#hint').textContent='Drag the slider to isolate either layout. At the center, overlapping titles turn dark.'+($('#light').disabled?'':' Use Light to see the balance of light and dark areas.');
+  $('#reader').toggleAttribute('data-pictures',showing);
+  $('#reader').toggleAttribute('data-side',side);
+  $('#side').setAttribute('aria-pressed',String(side));
+  $('#duo').hidden=!side;
+  if(side){
+   const duo=$('#duo');
+   duo.style.setProperty('--ratio',String(selected.width/selected.height));
+   duo.toggleAttribute('data-wide',selected.width>=selected.height);
+   duo.replaceChildren(...[i,j].map((id,n)=>{
+    const preview=document.createElement('button'),img=new Image(selected.width,selected.height),caption=document.createElement('span');
+    img.src='data:image/jpeg;base64,'+viewAt(id,size).shot;
+    img.alt='';caption.textContent='Inspect '+name(id);
+    preview.append(img,caption);
+    preview.onclick=()=>{side=false;pick(i,j);change(100*n);$('#mix').focus({preventScroll:true});$('#reader').scrollIntoView({block:'start'})};
+    return preview;
+   }));
+  }
+  $('#shots').setAttribute('aria-pressed',String(showing&&!side));
+  $('#boxes').setAttribute('aria-pressed',String(!showing));
+  $('#one').textContent=showing?'First':'Blue';
+  $('#two').textContent=showing?'Second':'Orange';
+  $('#both').textContent=showing?'Split':'Overlay';
+  $('#mix').setAttribute('aria-label',showing?'Reveal second screenshot':'Blend layouts');
+  $('#hint').textContent=side?'Choose a screenshot to inspect it. Use Reveal to move between the two pages. Measured boxes show how the title, picture and navigation line up.':showing?'Move the slider to reveal the other page. Choose either letter for the complete opening. Switch to measured boxes to check the alignment.':'Drag the slider to isolate either layout. At the center, overlapping titles turn dark.'+($('#light').disabled?'':' Use Light to see the balance of light and dark areas.');
   change(50);grid();
  }
  function grid(){
@@ -303,15 +388,20 @@ function start({reports,pairs,patterns=[]}){
    const btn=document.createElement('button'),c=document.createElement('canvas');
    const scale=Math.min(1,640/Math.max(view.width,view.height));
    c.width=Math.round(view.width*scale);c.height=Math.round(view.height*scale);
-   paint(c,view.shape);
+   if(!showing) paint(c,view.shape);
    btn.disabled=k===i||!available(i,k);
-   const detail=k===i?' · Blue':k===j?' · Orange':!available(i,k)?' · No shared size':key(view)!==size?' · '+key(view):'';
+   const detail=k===i?(showing?' · First':' · Blue'):k===j?(showing?' · Second':' · Orange'):!available(i,k)?' · No shared size':key(view)!==size?' · '+key(view):'';
    if(k===i||k===j){
     btn.setAttribute('aria-current','true');
     btn.className=k===i?'left':'right';
    }
-   btn.append(c,name(k)+detail);
-   btn.onclick=()=>{pick(i,k);$('#showB').focus({preventScroll:true});$('#reader').scrollIntoView({block:'start'})};
+   if(showing){
+    const img=new Image(c.width,c.height);
+    img.alt='';img.src='data:image/jpeg;base64,'+view.shot;
+    btn.append(img);
+   }else btn.append(c);
+   btn.append(name(k)+detail);
+   btn.onclick=()=>{pick(i,k);$(side?'#duo button:last-child':'#showB').focus({preventScroll:true});$('#reader').scrollIntoView({block:'start'})};
    return btn;
   }));
  }

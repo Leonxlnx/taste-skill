@@ -6,14 +6,16 @@ import { writeFile } from '../skills/taste-skill/scripts/lib/files.mjs';
 import { compareLayouts } from '../skills/taste-skill/scripts/lib/look-report.mjs';
 
 const help = [
-  'node tools/lineup.mjs first/report.json second/report.json [more reports]',
+  'node tools/lineup.mjs [--screens] first/report.json second/report.json [more reports]',
   'Compare 2 to 26 trusted local look reports. Order sets the letters A to Z.',
   'Use the same viewport sizes. Open .taste-skill/lineup.html offline.',
-  'Only layout measurements, comparisons and letters go into the page.'
+  'By default only measurements, comparisons and letters go into the page.',
+  '--screens reads the matching JPEGs beside each trusted report in a blank local',
+  'browser tab and includes smaller copies. Keep the resulting page private.'
 ].join('\n');
 
 const label = i => String.fromCharCode(65 + i);
-function read(file, index) {
+function read(file, index, screens) {
   const fail = () => { throw Error('Expected a local look report under 2 MB for ' + label(index) + '.'); };
   let report;
   try {
@@ -42,7 +44,7 @@ function read(file, index) {
     if (Array.isArray(a.menu) && a.menu.length >= 1 && a.menu.length <= 12 && a.menu.every(box)) shape.menu = a.menu;
     if (Array.isArray(a.spread) && a.spread.length >= 2 && a.spread.length <= 5 && a.spread.every(box)) shape.spread = a.spread;
     if (Array.isArray(a.rhythm) && a.rhythm.length <= 6 && numbers(a.rhythm, 100000, a.rhythm.length)) shape.rhythm = a.rhythm;
-    return { width, height, shape };
+    return { width, height, shape, ...(screens && { image: v.image }) };
   });
 }
 
@@ -75,9 +77,9 @@ function recurring(reports) {
     else if (m && h[2] >= 38 && m[2] >= 70 && m[3] >= 25 && m[1] < 65 &&
              h[1] + h[3] <= m[1] + 2 && h[1] < 28)
       add('A wide picture follows a title near the top.');
-    else if (m && m[2] >= 32 && m[3] >= 42 && h[0] + h[2] <= m[0] + 3 &&
-             m[1] < h[1] + h[3] && m[1] + m[3] > h[1])
-      add('A title on the left faces a tall picture on the right.');
+    else if (width>=740 && m && m[2]>=25 && m[3]>=42 && m[1]<h[1]+h[3] && m[1]+m[3]>h[1] &&
+             (h[0]+h[2]<=m[0]+3 || m[0]+m[2]<=h[0]+3))
+      add('A title and tall picture face each other, even when the sides change.');
     if (a && h[1] < 43 && a[1] >= h[1] + h[3] && a[1] < h[1] + h[3] + 24 &&
         a[0] < 17 && Math.abs(a[0] - h[0]) < 5 && a[2] >= 7 && a[2] <= 80 && a[3] >= 3 && a[3] <= 13)
       add('An action sits just under the title on the same left edge.');
@@ -86,10 +88,12 @@ function recurring(reports) {
     .sort((a, b) => b.pages.length - a.pages.length);
 }
 
-function run(files) {
+async function run(files) {
   if (files.length === 1 && files[0] === '--help') return console.log(help);
+  const screens=files[0]==='--screens';
+  if(screens)files=files.slice(1);
   if (files.length < 2 || files.length > 26) throw Error(help);
-  const reports = files.map(read);
+  const reports = files.map((file,i)=>read(file,i,screens));
   const pairs = [];
   for (let i = 0; i < reports.length; i++) {
     for (let j = i + 1; j < reports.length; j++) {
@@ -103,6 +107,11 @@ function run(files) {
   const used = new Set(pairs.flatMap(p => [p.i, p.j]));
   const missing = reports.map((_, i) => label(i)).filter((_, i) => !used.has(i));
   if (missing.length) throw Error('No matching viewport for ' + missing.join(', ') + '. Run look with the same sizes.');
+  if (screens) {
+    const {pictures}=await import('./lineup-screens.mjs');
+    await pictures(reports,files,pairs);
+    console.log('Private review includes reduced copies of the opening screenshots.');
+  }
   pairs.sort((a, b) => b.inspect - a.inspect || Number(!!b.reason) - Number(!!a.reason) || b.matches.length - a.matches.length);
   const patterns = recurring(reports);
   const data = JSON.stringify({ reports, pairs, patterns }).replaceAll('<', '\\u003c');
@@ -118,5 +127,5 @@ function run(files) {
       (p.reason || p.matches.map(m => m.width + 'px ' + m.features.join(', ')).join(' / ')));
   if (review.length > 8) console.log('Review ' + (review.length - 8) + ' more in the page.');
 }
-try { run(process.argv.slice(2)); }
+try { await run(process.argv.slice(2)); }
 catch (error) { console.error(error.message); process.exitCode = 1; }

@@ -7,13 +7,13 @@ import path from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Script } from 'node:vm';
-import { CPU_GL, startChrome } from '../skills/taste-skill/scripts/lib/browser.mjs';
+import { CPU_GL, openTab, startChrome } from '../skills/taste-skill/scripts/lib/browser.mjs';
 
 const tool = fileURLToPath(new URL('../tools/lineup.mjs', import.meta.url));
 const root = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'taste-lineup-'));
 const out = path.join(root, '.taste-skill/lineup.html');
 const run = (args, status = 0) => {
-  const r = spawnSync(process.execPath, [tool, ...args], { cwd: root, windowsHide: true, encoding: 'utf8', timeout: 10000 });
+  const r = spawnSync(process.execPath, [tool, ...args], { cwd: root, windowsHide: true, encoding: 'utf8', timeout: args[0]==='--screens'?80000:10000 });
   assert.equal(r.status, status, r.stderr);
   return r.stdout + r.stderr;
 };
@@ -28,6 +28,106 @@ const shape = {
 };
 const view = (width, height, shape) => ({ width, height, shape, image: sentinel });
 const sample = [view(1440, 900, shape), view(390, 844, { ...shape, tones: undefined })];
+
+// Optional screenshot comparison. Generate two different text surrounds for
+// the same moved picture, and a third picture with its pattern reversed.
+async function screenshots() {
+  const b=startChrome({base:root,args:['--disable-gpu','--disable-background-networking']});
+  try {
+    await b.ready;
+    const tab=await openTab(b);
+    const files=[];
+    const input=[['a',true,1],['b',false,1],['c',false,-1],['d',true,0],['e',false,0]];
+    const geometry=(left)=>left?[4,13,35,72]:[59,13,35,72];
+    for(const [letter,left,pattern] of input){
+      const folder=path.join(root,letter),file=letter+'/report.json';
+      fs.mkdirSync(folder);
+      files.push(file);
+      const media=geometry(left),image='desktop.jpg';
+      const box=view(1440,900,{heading:left?[57,26,34,21]:[6,26,34,21],media});
+      save(file,[{...box,image}]);
+      const data=await tab.evaluate(({media,pattern,left})=>{
+        const el=document.createElement('canvas');
+        el.width=1440;el.height=900;
+        const c=el.getContext('2d');
+        c.fillStyle=left?'#941318':'#0090ac';
+        c.fillRect(0,0,1440,900);
+        const [x,y,w,h]=media.map((n,i)=>n*(i%2?9:14.4));
+        for(let i=0;i<6;i++) {
+          c.fillStyle=pattern===0?'#aaa':(i%2===0)===(pattern===1)?'#eeac23':'#202943';
+          c.fillRect(Math.floor(x),Math.floor(y+h*i/6),Math.ceil(w)+1,Math.ceil(h/6)+1);
+        }
+        return el.toDataURL('image/jpeg',.9).split(',')[1];
+      },{left,media,pattern});
+      fs.writeFileSync(path.join(folder,image),Buffer.from(data,'base64'));
+    }
+    const summary=run(['--screens',...files]);
+    assert.match(summary,/REVIEW A and B .*main pictures/);
+    const html=fs.readFileSync(out,'utf8');
+    assert(!html.includes(root)&&!html.includes(sentinel)&&!html.includes('desktop.jpg'));
+    const data=JSON.parse(html.match(/id="measurements">(.+)<\/script>/)[1]);
+    assert.deepEqual(data.pairs.filter(p=>p.reason?.includes('main pictures')).map(p=>[p.i,p.j]),[[0,1]]);
+    assert(data.reports.flat().every(v=>v.shot&&!v.pixels));
+    await tab.call('Page.navigate',{url:pathToFileURL(out).href});
+    const until=Date.now()+6000;
+    while(!(await tab.evaluate(()=>document.querySelectorAll('#grid img').length===5&&[...document.images].every(img=>img.naturalWidth)))){
+      if(Date.now()>until)assert.fail('Screenshots missing');
+      await pause(40);
+    }
+    for (const width of [1440,960,390,320]) {
+      await tab.call('Emulation.setDeviceMetricsOverride',{width,height:840,deviceScaleFactor:1,mobile:width<600});
+      assert(await tab.evaluate(()=>{
+        const imgs=[...document.querySelectorAll('#duo img')];
+        return document.documentElement.scrollWidth<=innerWidth && imgs.length===2 && imgs.every(img=>{
+          const r=img.getBoundingClientRect();return r.width>235&&r.height>145&&r.right<=innerWidth+1&&r.left>=0;
+        });
+      }),'two visible screenshots, '+width);
+    }
+    await tab.evaluate(()=>document.querySelector('#duo button').click());
+    const pixels=()=>tab.evaluate(()=>{
+      const view=document.querySelector('#drawing'),ctx=view.getContext('2d');
+      return [...ctx.getImageData(80,30,1,1).data];
+    });
+    while(!(await pixels())[3]) {
+      if(Date.now()>until)assert.fail('No wipe preview');
+      await pause(35);
+    }
+    assert((await pixels())[0]>120);
+    await tab.evaluate(()=>document.querySelector('#showB').click());
+    assert((await pixels())[2]>140);
+    assert(await tab.evaluate(()=>{
+      const click=q=>document.querySelector(q).click();
+      click('#both');
+      const ctx=document.querySelector('#drawing').getContext('2d');
+      if(ctx.getImageData(10,30,1,1).data[0]<120||ctx.getImageData(1420,30,1,1).data[2]<140)return false;
+      click('#boxes');
+      if(!document.querySelector('#grid canvas')||!document.querySelector('#duo').hidden)return false;
+      click('#side');
+      click('#grid button:nth-child(3)');
+      return document.querySelector('#duo button:last-child').textContent==='Inspect C';
+    }));
+    console.log('ok - local previews, moved pictures, quiet fields, pair view, wipe and geometry mode');
+  } finally { await b.close(); }
+}
+
+function screenGuards(){
+  const rectangle=left=>view(1440,900,{heading:left?[5,20,37,29]:[52,20,38,28],media:left?[48,16,29,69]:[7,10,35,78]});
+  const files=['x.json','y.json','z.json'];
+  files.forEach((s,i)=>save(s,[rectangle(i!==1)]));
+  const result=run(files);
+  assert.match(result,/REPEATED 1440×900 A, B, C.*sides change/);
+  const old=fs.readFileSync(out,'utf8');
+  assert(!old.includes('"shot":'));
+  const tryScreens=['--screens',...files];
+  for(const image of ['../desktop.jpg','file:///desktop.jpg','phone.jpg','1600x900.jpg','desktop.jpg']){
+    save(files[0],[{...rectangle(true),image}]);
+    assert.match(run(tryScreens,1),/original Look JPEG/);
+  }
+  fs.writeFileSync(path.join(root,'desktop.jpg'),'not a picture');
+  assert.match(run(tryScreens,1),/original Look JPEG/);
+  assert.equal(fs.readFileSync(out,'utf8'),old);
+  console.log('ok - mirrored groups, optional pictures, missing, mismatched and unsafe names');
+}
 
 async function browserTest() {
   const b = startChrome({ base: root, args: [...CPU_GL, '--disable-background-networking'] });
@@ -125,6 +225,8 @@ try {
   save(fourth, [view(1440, 900, { menu: [[4, 2, 8, 3], [4, 7, 11, 3], [4, 12, 9, 3]] })]);
   assert(!run([...three, fourth]).includes('REPEATED'), 'a column changes the reading order');
   console.log('ok - shared navigation at one size is visible without flagging unrelated layouts');
+  screenGuards();
+  if (!process.argv.includes('--no-browser')) await screenshots();
 } finally {
   fs.rmSync(root, { recursive: true, force: true, maxRetries: 3 });
 }

@@ -32,7 +32,9 @@ Treat `.taste-skill/look/` and its named subfolders as private whenever the inpu
 
 The repository build command `node tools/pack.mjs` writes two versioned skill ZIPs under `.taste-skill/` in the current folder. It reads a fixed list of files from the repository. `--demos` also writes a separate `taste-demos` ZIP. The two example pages contain inline styles, JavaScript and a local font. The examples can copy text to your clipboard and save a poster on request. They do not submit orders or send email.
 
-The optional repository tool `node tools/lineup.mjs` reads two to 26 explicitly supplied local JSON reports of up to 2 MB each. It replaces `.taste-skill/lineup.html` in the current folder. This offline page contains selected layout measurements and comparison results. It omits page text, input values, file paths and screenshots. Treat the measurements as private if the layout itself is private.
+The optional repository tool `node tools/lineup.mjs` reads two to 26 explicitly supplied local JSON reports of up to 2 MB each. It replaces `.taste-skill/lineup.html` in the current folder. By default this offline page contains selected layout measurements and comparison results. It omits page text, input values, file paths and screenshots. Treat the measurements as private if the layout itself is private.
+
+With `lineup.mjs --screens`, the tool also reads the matching `desktop.jpg`, `phone.jpg` or `<width>x<height>.jpg` beside each report. Use trusted folders only. It accepts up to 156 screenshots, 2 MiB each and 64 MiB total. A blank local tab decodes the files for comparison and makes smaller copies. The resulting page embeds these copies, including visible text and any private data on screen. Keep it private. No page code from the inspected sites runs.
 
 `gradient.mjs` takes colors and geometry on the command line. It writes two PNGs, a stylesheet, a JSON recipe and a standalone editor under `.taste-skill/gradient/`. The editor can download a new image or stylesheet on request. Sample text stays in that tab and is excluded from all exports.
 
@@ -47,7 +49,7 @@ Every child process is started from `skills/taste-skill/scripts/lib/proc.mjs`; n
 | Program | Started by | When |
 |---|---|---|
 | `node` (the running Node, on the skill's own scripts only) | `gate.mjs` (its checkers, linters and a watchdog per check, `scripts/lib/watchdog.mjs`), `start.mjs plan` (`assets/layout/deal.mjs`, `moments.mjs pick`, `effects.mjs pick`), `assets/backgrounds/check.mjs` (`start.mjs`) | when those scripts run; the gate also from the Stop hook in an armed folder |
-| Chrome, Edge or Chromium, headless (`CHROME_PATH` or the usual install places) | `scripts/lib/browser.mjs`, for `look.mjs`, `layout.mjs`, `shoot.mjs`, `consistency.mjs`, `perf.mjs`, `effects.mjs shot/perf`, `moments.mjs shoot`, `icons.mjs measure`, `assets/layout/check.mjs` and three maintainer scripts | when a check or a screenshot runs |
+| Chrome, Edge or Chromium, headless (`CHROME_PATH` or the usual install places) | `scripts/lib/browser.mjs`, for `look.mjs`, `layout.mjs`, `tools/lineup.mjs --screens`, `shoot.mjs`, `consistency.mjs`, `perf.mjs`, `effects.mjs shot/perf`, `moments.mjs shoot`, `icons.mjs measure`, `assets/layout/check.mjs` and three maintainer scripts | when a check or a screenshot runs |
 | `taskkill` (Windows only) | `scripts/lib/proc.mjs killTree` | to stop a process tree the skill itself started, by its PID |
 | `ffmpeg`, when it is on the PATH | `photos.mjs fetch`, `photos.mjs grade` | to convert a downloaded photograph to WebP, make a hero's phone crop, and read and write a photograph's pixels for the grade (the originals kept in `assets/img/original/`); every input is opened as a file or the pipe only (`-protocol_whitelist file,pipe`), never as a URL |
 
