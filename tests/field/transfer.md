@@ -71,4 +71,14 @@ Choose the yellow cranes. Set a different zoom for each format and move each cro
 
 In two initial builds, controls occupied the right side of a dark editing desk. In two further trials the direction described the relationship between original and output. One builder put controls below a large cover and moved the picture under the title. Another drew the two frames over the source and kept both results visible below. We verified the exported rectangles to within half a source pixel in all four at 1440, 390 and 320 CSS pixels. All four desks were still dark.
 
+## One object, two buyers
+
+Use a reading lamp machined from one block of aluminium. The small manufacturer is based in Hamburg. A warm, dimmable LED lasts 50,000 hours. One lamp costs €290 in raw aluminium, black or brass. Dispatch within three days across the EU, five-year warranty. The shape is open. Visitors should try the light, choose a finish and review an order. No real checkout or dimensions are supplied.
+
+Give separate builders the same facts. Change the brief only for a later transfer test. Ask one buyer to check how well they could read under the light and another to choose a finish. Follow the first path on a phone and the second on desktop. Switch finishes in the draft and go back. Distinguish an illustrative light preview from measured brightness.
+
+Compare the *whole page* at small scale. Two independent builds at 41bd1744 got different forms, a ring and two planes meeting at a ridge. Both looked out on the harbour and tested the light on a map of the same city. A control without the skill used a book. All three gave separate bands to material, lifetime, finishes, the company, shipping and order review. Good variation in the object can coexist with a repeated layout.
+
+The product prompt about an opening now asks for an example of use in the gap. It used to suggest a person or place. The ten product views, ten photo views and ten exhibition views keep their slots across the wording pass. In the 810-call direction sample, 94 outputs got shorter and none got longer. The concept IDs stayed the same. These are prompt checks. Review the actual pages separately.
+
 These are small, model-built trials. Repeat with an unfamiliar client before keeping a change. A successful example can hide the same default layout in the next job.

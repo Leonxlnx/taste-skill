@@ -23,16 +23,16 @@ export const directions = JSON.parse(readFileSync(new URL('../library/directions
 
 // Each works with one still.
 const photos = [
-  'Let the first word cross the right edge of a photo onto a color from that shot. Meet the edge if contrast suffers.',
-  'Run distinct views along one line, the largest in the middle. Place the title on that baseline. For a single photo keep it alone.',
-  'Hold a tall photo in the center. Set the name and a useful fact on opposite sides, level with the subject.',
-  'Let the whole shot float in a generous field. Put a short title in its quietest pocket. Leave the picture uninterrupted below.',
-  'Show one uncropped view. Find a surface inside the scene for the title. Keep the menu at a second depth.',
-  'Set the subject and a key fact on two lines across the screen. Open a strip of the photo between them.',
-  'Fit a large title close to a real contour in the shot. Let the nearer edge hide it as the visitor scrolls.',
-  'Bring a wide photo up from the bottom right corner to meet the first line. Put one useful action in the open margin.',
-  'Fill the screen with a single shot. Keep words in one quiet corner and the next step in another.',
-  'Show a change in two shots at the same scale under one title. With one shot, pair it with the fact it shows.'
+  'Cross a photo edge with the first word. Stop at the edge if contrast drops.',
+  'Align views with the title, largest in the middle. One photo can stand alone.',
+  'Center a tall photo between the name and a fact. Align both to the subject.',
+  'Float the whole shot in space. Set a short title in its quietest pocket.',
+  'Use one uncropped view. Set the title on a real surface in it. Keep the menu clear.',
+  'Open a strip of the photo between the subject and a key fact. Use the full width.',
+  'Fit the title to a contour. Scroll it behind the nearer edge.',
+  'Lift a wide shot from bottom right to the first line. Put the action in the margin.',
+  'Fill the screen. Put words and action in different quiet corners.',
+  'Show a change in two shots at equal scale. With one shot, pair it with the fact it shows.'
 ];
 
 // Pair each film cue with its composition.
@@ -49,16 +49,16 @@ const film = {
 const framing = (scene, surface, clip) => ({ scene, surface, clip });
 const studies = {
   product: [
-    'Look back at the product from where it does its work. Keep its silhouette clear.',
-    'Leave one uninterrupted field. Fit the buying decision into the space around the silhouette, even on a phone.',
-    'Start directly overhead. Let the title follow a shape only visible from above. Lower the angle on inspection.',
-    'Frame a person or place through an opening in the object. Put the buying cue near that edge.',
-    'Start in bright light. Show weight through contact and reflection. Reveal the surroundings on use.',
-    'Start close enough to recognize the material. Follow the same edge all the way out to the whole.',
-    'Line up one feature across two viewing distances. Let the visitor move the point of inspection.',
-    'Take the effect to all four edges. Trace it back to its source. Keep a direct route to see and buy it.',
-    'Operate the object through the part that moves. Keep controls there and buying options together below.',
-    'Join two parts in place to reveal the finished item. Label any illustrative process.'
+    'Look back at the product from where it works. Keep its outline clear.',
+    'Keep one uninterrupted field. Fit buying options around the silhouette, even on a phone.',
+    'Start overhead. Fit type to a shape only visible from above. Lower the angle on inspection.',
+    'Frame a detail of its use through an opening in the object. Set the price on that edge.',
+    'Show weight through contact and reflection in bright light. Reveal the room on use.',
+    'Start on the material. Follow one edge out to the whole.',
+    'Match one feature at two distances. Move the inspection point on input.',
+    'Fill all four edges with the effect. Lead back to its source. Keep buying in reach.',
+    'Let people work the moving part directly. Group buying options below.',
+    'Join two parts in place to reveal the whole. Label illustrative steps.'
   ],
   software: [
     framing("At the top, show one huge cropped detail of the result. Fit a low title across the width where the crop ends. Pull back to show its context.",
@@ -201,16 +201,16 @@ const sessions = [
 
 // Show the curatorial idea in the work.
 const exhibits = [
-  'Start inside the work. Place the title between two things worth noticing. Pull back to show the distance.',
-  'Use a line in the work as a baseline for the title. Let the visitor follow it out to a second work.',
-  'Set a small whole work inside an enormous detail of itself. Match a point in both. Put the title in the remaining space.',
-  'Make a near object fill the first view. Place the heading far behind it. Keep the whole subject one move away.',
-  'Start with two crops at the same scale. Name the link in the gap. Show both originals on the next scroll.',
-  'Begin with one tall work in full. Place the exhibition name on opposite sides, level with a discovery in the picture.',
-  'Let a strong edge of the work define the shape of the title. Leave the space on one side open. Let the work fill it next.',
-  'Run fragments of the works across the width. Align one feature. Keep the title on that same line in place of one fragment.',
-  'Put the smallest detail at the largest size the source allows. Fit the title to a clear space inside it. Keep the full work in reach.',
-  'Hang a complete work from a letter of the title. Fit them to a single field of color from the piece. Protect the original edges.'
+  'Begin inside the work. Fit the title between two details. Pull back.',
+  'Set the title along a line in the work. Follow it into a second piece.',
+  'Nest the whole inside a huge detail. Match one point. Use the gap for type.',
+  'Fill the foreground with a near object. Set the heading behind. Keep the whole in reach.',
+  'Match two crops in scale. Name the link between them. Scroll to both originals.',
+  'Center one tall work in full. Place the name on either side, level with a discovery.',
+  'Fit type to a strong edge. Let the work fill the space beyond it on scroll.',
+  'Align one feature across fragments. Let the title take the place of one.',
+  'Enlarge a tiny detail within its resolution. Fit the title in quiet space. Keep the whole in reach.',
+  'Hang one whole work from a letter of the title. Use one color from it as ground.'
 ];
 
 // Services without supplied pictures.
