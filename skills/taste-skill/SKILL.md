@@ -18,7 +18,7 @@ Respect the brief, language, identity, stack, components, accessibility and exis
 
 ## Direction
 
-**Three seconds on a phone.** Name the offer in the heading. Keep place, date and price close. Show one next action. Defer extra controls. Keep text alternatives. Use ordinary B2 English or the local language. Skip slogans, matched phrases and setup questions. Keep conditions with prices even in copied text. See [Taste Copywriting](../taste-copywriting/SKILL.md).
+**Three seconds on a phone.** Name the offer in the heading. Keep place, date and price close. Show one next action. Defer extra controls. Keep text alternatives. Use ordinary B2 English or the local language. Skip slogans, matched phrases and setup questions. Keep conditions with prices even in copied text. See [Taste Copywriting](references/writing.md).
 
 For large projects, study three peers beyond the opening if browsing is available. Use licensed photos and give credit. Inspect media and fonts with `node "<skill>/scripts/look.mjs" --assets <folder>`. See `.taste-skill/look/sources.jpg` and any `fonts.json`. For cover photos add `--cover 1:15,10,75,90` (image number then subject left,top,right,bottom %). Check `cover.jpg` and `cover.json`.
 

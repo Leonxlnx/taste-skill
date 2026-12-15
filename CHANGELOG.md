@@ -7,10 +7,10 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 ## 2.6.0 - unreleased
 
 - Start from one direction for the brief with `direct.mjs`. It uses English or German facts, the page type and available material. Use `--series` for related sites and `--seed` to repeat a direction. To try a different opening, pass a previous 1440px layout report with `--against`.
-- The shorter guide covers websites, landing pages, products, portfolios and dashboards. A full site gets eight distinct sections by default. A dashboard follows its task. [Taste Copywriting](skills/taste-copywriting/SKILL.md) also works on its own.
+- The shorter guide covers websites, landing pages, products, portfolios and dashboards. A full site gets eight distinct sections by default. A dashboard follows its task. Installing the design skill alone includes the full writing guide. [Taste Copywriting](skills/taste-copywriting/SKILL.md) also works on its own.
 - Inspect local media with `look.mjs --assets`. Try a crop with `--cover` and sample a colour from the subject for the surrounding page. The compact package includes four local font families and their licenses.
 - Review desktop and phone layouts together with `--full`. Check widths near breakpoints with `--edges`. Compare two reports with `--against` to catch repeated compositions. Overlay a batch of layouts in the offline [comparison tool](tools/lineup.mjs).
-- Replay a task or record motion on a trusted offline HTML prototype. Pin and compare recorded frames in the offline [motion viewer](tools/replay.html). See the [print workshop example](examples/v2.6/README.md) and [security notes](SECURITY.md).
+- Replay a task or record motion on a trusted offline HTML prototype. Pin and compare recorded frames in the offline [motion viewer](tools/replay.html). Try the [print workshop and paper calendar](examples/v2.6/README.md). Read the [security notes](SECURITY.md).
 - Build the two portable ZIPs with `node tools/pack.mjs`. The design ZIP includes the writing guide. Neither ZIP needs a Stop hook.
 
 ---

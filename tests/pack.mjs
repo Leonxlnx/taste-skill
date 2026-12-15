@@ -74,11 +74,15 @@ try {
   assert.deepEqual(fs.readFileSync(path.join(root, 'taste-copywriting/LICENSE')), fs.readFileSync(path.join(skill, 'LICENSE')));
   assert.match(source, /^---\nname: taste-copywriting\n/);
   assert.match(writing, /^# Taste Copywriting\n/);
-  assert.equal(writing, source.slice(source.indexOf('# Taste Copywriting\n')));
+  assert.equal(writing, source.slice(source.indexOf('# Taste Copywriting\n')),
+    'Keep references/writing.md identical to the standalone writing guide without its frontmatter.');
   assert(writing.length < 3200);
+  // A single-skill install gets only skills/taste-skill, without its sibling.
+  const sourceFor = file => fs.readFileSync(path.join(repo, 'skills/taste-skill', file), 'utf8').replace(/\r\n/g, '\n');
+  assert(sourceFor('SKILL.md').includes('](references/writing.md)'));
+  assert.equal(writing, sourceFor('references/writing.md'));
   assert(entries.has(name + '/LICENSE'));
   // The size budget must never silently change executable code or strip CLI help.
-  const sourceFor = file => fs.readFileSync(path.join(repo, 'skills/taste-skill', file), 'utf8').replace(/\r\n/g, '\n');
   for (const entry of entries) {
     const file = entry.slice(name.length + 1);
     if (!/\.(?:mjs|json)$/.test(file)) continue;

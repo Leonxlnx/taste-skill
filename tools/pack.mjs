@@ -14,10 +14,9 @@ const skill = file => read('skills/taste-skill/' + file);
 const copy = read('skills/taste-copywriting/SKILL.md');
 const entries = new Map([
   ['SKILL.md', skill('SKILL.md')
-    .replace('../taste-copywriting/SKILL.md', 'references/writing.md')
     .replace(/^hooks:\n[\s\S]*?(?=^---$)/m, '')
     .replace(/ For an existing 2\.5 kit build .*?\(references\/kit\.md\) instead\./, '')],
-  ['references/writing.md', copy.replace(/^---\n[\s\S]*?\n---\n+/, '')],
+  ['references/writing.md', skill('references/writing.md')],
   ['LICENSE', read('LICENSE')]
 ]);
 if (/^hooks:|references\/kit\.md/m.test(entries.get('SKILL.md'))) throw Error('Check the portable instructions.');
