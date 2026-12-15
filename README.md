@@ -230,18 +230,33 @@ Open `.taste-skill/gradient/study/index.html`. Edit the colors, drag the light o
 
 Use `--at` only for text. The tool reserves a flat area at each size and reports the [contrast ratio](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) of black or white against that area. Keep the letters inside its bounds. Check the real type and any overlapping content on both screens. The sample text and guides stay out of the images.
 
-**Try five directions that fit.** The [style selector](skills/taste-skill/scripts/style.mjs) starts with the task and material. It samples up to twelve compatible ideas from [56 site and 20 dashboard directions](skills/taste-skill/library/styles.json). Use `--all` for the whole matching set or `--single` for one supplied work. Keep about five that the actual brief and material support. A shortlist can be shorter when the job is specific.
+**Choose one direction that fits.** The [style selector](skills/taste-skill/scripts/style.mjs) starts with the task and material. It samples up to twelve compatible ideas from [56 site and 20 dashboard directions](skills/taste-skill/library/styles.json). Use `--all` for the whole matching set or `--single` for one supplied work. Keep about five that the actual brief and material support. A shortlist can be shorter when the job is specific.
 
 ```bash
 node "<skill>/scripts/style.mjs" portfolio "Alpine photo essays for magazine editors" --media photo
-node "<skill>/scripts/style.mjs" portfolio "Alpine photo essays for magazine editors" --media photo --from salon,horizon,cameo,proofs,library --start --type
+node "<skill>/scripts/style.mjs" portfolio "Alpine photo essays for magazine editors" --media photo --from salon,horizon,cameo,proofs,library --start --type --story
 ```
 
-The second command draws one of your picks. Order is irrelevant. Read the one guide it names. Use `--count 5` for five directions together. For five ways to set type in one wide scene, try `--from horizon --count 5`. Each suggests a different title and menu position. Pin one with `--from horizon --at low-left`. Check where the words land on the actual subject at both sizes.
+The second command draws one of your picks. Order is irrelevant. Read the one guide it names. For a single site, draw once. Use `--count 5` only when making five alternatives. For five ways to set type in one wide scene, try `--from horizon --count 5`. Each suggests a different title and menu position. Pin one with `--from horizon --at low-left`. Check where the words land on the actual subject at both sizes.
 
 **Start with real material.** `--start` writes `opening.html` and `opening.css` to a new folder under `.taste-skill/start/` for each draw. Open both as source. The HTML comments identify the slots to fill. Move the fragment and styles into your stack, keep the heading, subject and navigation in the suggested relationship, then try the narrow view. Remove any slot the brief does not need and adjust the grid with it. Supply the actual words, colors, images and behavior. A dashboard gets a task surface, with space for the controls and evidence that belong together.
 
 The local draw keeps up to ten sets of style, position, lead and font IDs each for sites and dashboards in the [temporary folder](SECURITY.md). Use `--fresh` or `TASTE_SKILL_RECENT=off` to skip this. A seed such as `--seed 17` also skips recent choices and repeats a run. Keep the same facts, material and flags.
+
+**Plan the rest of the page.** Add `--story` to a draw or run the [story builder](skills/taste-skill/scripts/story.mjs) on its own.
+
+```bash
+node "<skill>/scripts/story.mjs" portfolio horizon --task built --seed 20 --move reveal
+node "<skill>/scripts/story.mjs" dashboard inline --task triage
+```
+
+Open the new `.taste-skill/story/<id>/index.html`. Edit the sequence, try a different arrangement and check how it reads on a phone. Use the editor’s download button to save your changes and the editor in a ZIP file. To begin with your own notes, add `--notes notes.txt` with one `short name | what visitors can see or do` per line. Start with the opening. The editor accepts up to 18 lines. Keep private details out of shared copies.
+
+- Read `sequence.txt` as a plan. Replace guesses with things the visitor can actually see or use. Write the public copy separately.
+- For a site, adapt `body.html` and `body.css` after the opening. Full sites start with at least eight sections. A dashboard gets four states to test on the same screen. A custom notes file sets its own length.
+- For motion, try the preview with one or two local images. Set a pivot or draw a route. The pictures stay in the tab. Put your own art in `transition.html`, set the aspect ratio in `transition.css` and load `transition.js` once with `defer`. Keep text, controls and essential information outside the moving layers.
+- A site follows native scroll. A dashboard follows `data-state="before"` or `"after"` on the illustrated result. Reduced motion shows the current result immediately. For a route change, dispatch a `taste:detach` event on the section before unmounting it.
+- Add `--gsap` to reuse GSAP and, on sites, [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) if your project exposes them on `window`. The builder includes a native fallback and downloads no libraries.
 
 **Get a single brief analysis.** The original direction tool is also available.
 

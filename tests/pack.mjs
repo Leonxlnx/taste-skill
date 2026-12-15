@@ -24,8 +24,8 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0;
-  assert(bytes.length < 292000, 'check the total installed download');
+  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0;
+  assert(bytes.length < 324000, 'check the total installed download');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -54,6 +54,8 @@ try {
         gradients += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/lib\/frame-[a-z]+\.mjs$/.test(filename.slice(prefix.length + 1)))
         frames += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^scripts\/(?:lib\/)?story(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
+        stories += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       assert.equal(bytes.readUInt32LE(offset), 0x04034b50);
       assert.equal(bytes.subarray(offset + 30, offset + 30 + len).toString(), filename);
       const start = offset + 30 + len;
@@ -73,7 +75,8 @@ try {
   assert(layouts > 0 && layouts < 18000, 'offline photo layout workbench, ' + layouts + ' bytes');
   assert(gradients > 0 && gradients < 14000, 'offline gradient tool, ' + gradients + ' bytes');
   assert(frames > 0 && frames < 20000, 'responsive starts, ' + frames + ' bytes');
-  assert(bytes.length - styles - layouts - gradients - frames < 200000, 'core including fonts and entry guide, ' + (bytes.length - styles - layouts - gradients - frames) + ' bytes');
+  assert(stories > 0 && stories < 36000, 'storyboard and motion, ' + stories + ' bytes');
+  assert(bytes.length - styles - layouts - gradients - frames - stories < 200000, 'core including fonts and entry guide, ' + (bytes.length - styles - layouts - gradients - frames - stories) + ' bytes');
   const extra = extract(standalone, 'taste-copywriting');
   assert.deepEqual(extra, new Set(['taste-copywriting/SKILL.md', 'taste-copywriting/LICENSE']));
   const count = entries.size;
@@ -184,7 +187,12 @@ try {
     assert.match(fs.readFileSync(path.join(root,start.folder,'opening.html'),'utf8'), /class="ts-horizon"/);
     assert.match(fs.readFileSync(path.join(root,start.folder,'opening.css'),'utf8'), /@media/);
   }
-  for (const cli of ['look', 'direct', 'style', 'layout', 'gradient']) {
+  const story = JSON.parse(run(fn('style'), 'dashboard', 'investigate traffic sources',
+    '--seed', '18', '--from', 'folio', '--story', '--gsap', '--json')).picks[0].story;
+  assert.equal(story.steps, 4);
+  assert.match(fs.readFileSync(path.join(root,story.folder,'index.html'),'utf8'), /Storyboard/);
+  assert.match(fs.readFileSync(path.join(root,story.folder,'transition.js'),'utf8'), /gsap\.to/);
+  for (const cli of ['look', 'direct', 'style', 'layout', 'gradient', 'story']) {
     const sourceFile = path.join(repo, 'skills/taste-skill/scripts', cli + '.mjs');
     assert.equal(run(fn(cli), '--help'), run(sourceFile, '--help'));
   }

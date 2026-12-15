@@ -32,9 +32,9 @@ node "<skill>/scripts/style.mjs" <kind> "<trade, distinctive facts, desired acti
 
 Kinds include `portfolio`, `product`, `place`, `site`, `dashboard` for tools and `software` for their marketing. Add `--media photo|film|work|model|ui|data|type` for supplied material and `--single` for one image.
 
-Keep about five IDs that fit the actual task and material. Repeat with `--from id,id,... --start`. Add `--type` for fonts, `--count 5` for variants. Several equally strong subjects? Add `--pool N` and use the drawn number in source order.
+Keep about five suitable IDs. Draw **once** with `--from id,id,... --start`. Add `--story` for a full page, `--type` for fonts. Several strong subjects? Add `--pool N`. Use the drawn number in source order.
 
-Read the named guide. Fill the returned HTML and CSS in your stack. Preserve the subject, title and menu positions at both sizes. Reshape around real content. Drop unneeded slots.
+Read the named guide. Use the drawn layout. Fill its HTML and CSS in your stack. Keep the subject, title and menu positions at both sizes. Drop unused slots.
 
 Without Node, sketch those relationships at both sizes. Keep plans off the page.
 
@@ -42,7 +42,7 @@ Without Node, sketch those relationships at both sizes. Keep plans off the page.
 
 **Full websites, landing pages and portfolios.** Build at least **eight distinct sections** unless asked for less. Give each visitor question a different proof. Include the opening. Count a gallery, comparison, form or tool once. Exclude navigation, breaks, notes, credits, footer and dialogs.
 
-Align a line to the subject. Show a fact in action. Let the first scroll explain it. Reveal one constraint. Enlarge a detail midway.
+Read `sequence.txt` if present. Adapt it to real evidence. Let the first scroll explain the opening. Enlarge a detail midway.
 
 Show an example before input. Keep controls beside results. Carry choices to the final action and back to edit.
 
@@ -52,7 +52,7 @@ Show an example before input. Keep controls beside results. Carry choices to the
 
 **Dashboard.** Open inside the task. Pair answers with evidence, edits with effects. Keep labels, values and units together at reading size. Use supplied previews. Explain blocks. Reconcile filters and totals. Restore focus and position. No section quota.
 
-**Motion.** Start complete. On long pages build one scroll transition. Keep the subject in view while its surroundings change. Tie the change to distance (CSS `view()` or a passive scroll listener). On input, animate the affected object. Keep one point fixed. Design the halfway frame. Reverse cleanly. Skip entrances. Keep native scroll, touch and keyboard. Reduced motion goes straight to the result.
+**Motion.** Start complete. On long pages build one scroll transition. Keep the subject in view while its surroundings change. Use the transition files if the art fits. On input, animate the affected object. Keep one point fixed. Design the halfway frame. Reverse cleanly. Skip entrances. Keep native scroll, touch and keyboard. Reduced motion goes straight to the result.
 
 ## Finish
 

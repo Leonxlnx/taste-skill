@@ -2,7 +2,8 @@
 // content, project scan, external assets or runtime dependency.
 import './help.mjs';
 import { join } from 'node:path';
-import { ensureDir, lockDir, writeNew } from './files.mjs';
+import { writeNew } from './files.mjs';
+import { reserve } from './style-folders.mjs';
 import { index, positions, canPlace, menus } from './style-catalogue.mjs';
 import { siteFrames, scene } from './frame-sites.mjs';
 import { deskFrames, deskSpace, deskParts, deskBase } from './frame-desk.mjs';
@@ -89,22 +90,6 @@ export function frame(id, position) {
     block(root+' [hidden]:not([hidden="until-found"])','display: none;'),''
   ].join('\n');
   return { css, fragment, cue };
-}
-
-// Reserve the whole folder before either write. Repeating a draw never
-// replaces a user's changes to a previous starting point.
-function reserve(base) {
-  for (let n=1;n<=1000;n++) {
-    const folder=n===1 ? base : base+'-'+n;
-    try {
-      lockDir(folder);
-      return folder;
-    } catch (error) {
-      if (error.code !== 'EEXIST') throw error;
-      ensureDir(folder);
-    }
-  }
-  throw Error('Too many previous starts for this direction.');
 }
 
 export function startFrames(picks) {

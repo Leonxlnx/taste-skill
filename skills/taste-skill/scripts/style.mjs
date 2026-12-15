@@ -16,7 +16,9 @@
   --from one or several comma-separated IDs evaluated against the actual brief
   --start with --from writes a new .taste-skill/start/<id>/opening.html and
     opening.css per draw. Adapt these responsive slots in the project stack.
-  --count 1–8 distinct picks from that set. A single full-scene ID like horizon
+  --story with --from adds an editable sequence and transition in a separate
+    .taste-skill/story/<id>/ folder. Add --gsap to use existing project globals.
+  --count 1–8 distinct picks only when requested. A single full-scene ID like horizon
     also supports several positions. --at low-left pins one such position.
   --seed 0–4294967295 repeats a run without history. To replay a specific result
     keep the same brief and flags, its --from ID, --seed and any --at position.
@@ -191,6 +193,7 @@ export function printStyles(result) {
   ].join('\n');
   return result.picks.map(p => [
     p.guide + '   --from ' + p.id + ' --seed ' + p.seed + (p.position ? ' --at ' + p.position : ''),
+    p.story && p.story.folder + '/sequence.txt. ' + p.story.cue,
     p.start && p.start.folder + '/opening.html and opening.css. ' + p.start.cue,
     (p.lead ? 'Lead with choice ' + p.lead + '. ' : '') + (p.aim || ''),
     p.opening, p.placement, p.navigation, p.turn, 'On a phone, ' + p.phone[0].toLowerCase() + p.phone.slice(1),
@@ -202,7 +205,7 @@ export function printStyles(result) {
 
 if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   try {
-    const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json', 'start'];
+    const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json', 'start', 'story', 'gsap'];
     const strings = ['media', 'from', 'seed', 'count', 'at', 'pool'];
     const { values, positionals } = parseArgs({
       allowPositionals: true, options: Object.fromEntries([...flags, ...strings]
@@ -214,11 +217,18 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
       values[k] = Number(values[k]);
     }
     if (values.start && values.from === undefined) throw Error('Use --start with --from after choosing suitable IDs.');
+    if (values.story && values.from === undefined) throw Error('Use --story with --from after choosing suitable IDs.');
+    if (values.gsap && !values.story) throw Error('Use --gsap with --story.');
     const result = style(...positionals, values);
     if (values.start) {
       const { startFrames } = await import('./lib/frame-engine.mjs');
       const files = startFrames(result.picks);
       result.picks.forEach((p,i) => { p.start = files[i]; });
+    }
+    if (values.story) {
+      const { buildStory } = await import('./story.mjs');
+      for (const p of result.picks)
+        p.story = buildStory(p.kind, p.id, { task:p.task, seed:p.seed, gsap:!!values.gsap });
     }
     console.log(values.json ? JSON.stringify(result) : printStyles(result));
   } catch (error) {
