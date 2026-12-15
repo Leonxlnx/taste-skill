@@ -1,6 +1,6 @@
 // Serialized into a Chrome isolated world by look.mjs. Return geometry and small closed-vocabulary
 // findings. No project copy, data values, URLs or browser code become commands or report paths.
-export function inspectPage({ width, kind, full = false }) {
+export function inspectPage({ width, kind, full = false, offline = false }) {
   const page = document.scrollingElement || document.documentElement;
   const height = innerHeight;
   const findings = [];
@@ -51,11 +51,17 @@ export function inspectPage({ width, kind, full = false }) {
   if (innerWidth > width + 1 && page.scrollWidth <= page.clientWidth + 2)
     fail('viewport', null, 'Layout is ' + innerWidth + 'px at ' + width + 'px. Check the viewport meta tag and fixed widths.');
   if (page.scrollWidth > page.clientWidth + 2) {
-    // An inner horizontal scroller is fine. Report the first outer box crossing the canvas.
+    // A mobile viewport can expand to the widest box. The root client width
+    // stays at the requested size. Stay outside clipped images and scrollers.
+    const rtl = css(page).direction === 'rtl';
     const over = list('body *').slice(0, 3000).find(el => {
       const r = rect(el);
-      return r.right > innerWidth + 2 && r.width > 1 && visible(el) &&
-        (!el.parentElement || rect(el.parentElement).right <= innerWidth + 2);
+      if ((rtl ? -r.left - page.scrollLeft : r.right + page.scrollLeft - page.clientWidth) <= 2 ||
+          !visible(el) || css(el).position === 'fixed') return false;
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+        if (css(p).overflowX !== 'visible' || css(p).position === 'fixed') return false;
+      }
+      return true;
     });
     fail('overflow', over, 'Document is ' + (page.scrollWidth - page.clientWidth) + 'px too wide. Fix the offending box before clipping the page.');
   }
@@ -378,8 +384,16 @@ export function inspectPage({ width, kind, full = false }) {
   }
 
   const nav = performance.getEntriesByType('navigation')[0];
-  const resources = performance.getEntriesByType('resource');
-  const bytes = resources.reduce((s, r) => s + r.encodedBodySize, nav?.encodedBodySize || 0);
+  // Interception for offline checks can fetch a static image once per use.
+  // Keep the raw request count in bytes and review the distinct file weight.
+  const seen = new Set();
+  let bytes = nav?.encodedBodySize || 0, loaded = bytes;
+  for (const { name, encodedBodySize: size } of performance.getEntriesByType('resource')) {
+    loaded += size;
+    const key = size + ' ' + name;
+    if (!offline || !seen.has(key)) bytes += size;
+    if (offline) seen.add(key);
+  }
   if (bytes > 4000000) review('weight', null, (bytes / 1e6).toFixed(1) + ' MB of measurable resources. Check the first screen and defer secondary media.');
   const firstView = el => rect(el).top < height && rect(el).bottom > 0 && rect(el).right > 0 && rect(el).left < innerWidth;
   const title = ui ? headings.find(firstView) : display.filter(firstView).sort((a, b) => typeSize(b) - typeSize(a))[0];
@@ -490,7 +504,7 @@ export function inspectPage({ width, kind, full = false }) {
   };
   return {
     height, width, reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
-    scroll: Math.max(0, page.scrollHeight - page.clientHeight), firstBytes: bytes,
+    scroll: Math.max(0, page.scrollHeight - page.clientHeight), firstBytes: loaded, ...(offline && { assetBytes: bytes }),
     samples, shape, controls: actions.length, findings, counts
   };
 }

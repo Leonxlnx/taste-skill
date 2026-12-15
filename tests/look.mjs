@@ -604,7 +604,9 @@ try {
     assert.match(loadNote, /busy 390/);
     console.log('ok - delay the visible busy view, ignore hidden, small and offscreen work and report a stuck loader');
 
-    write('bad.html', '<main><section><div style="font:12px monospace">AN EXHIBITION</div>' +
+    write('bad.html', '<div style="overflow:hidden"><div style="width:1600px;height:4px"></div></div>' +
+      '<div style="overflow:auto"><div style="width:1500px;height:4px"></div></div>' +
+      '<main id="edge"><section><div style="font:12px monospace">AN EXHIBITION</div>' +
       '<h1 style="font-family:Georgia">Shaping the future<br>of digital<br>design</h1><a href="#missing">Look</a>' +
       '<img src="absent.png"><button></button></section><section><span>01</span>' +
       '<div style="font:12px Arial">The illustrated calendar</div>' +
@@ -630,6 +632,8 @@ try {
     assert(includes('italic', '#display') && includes('serif', '#display'), 'recognize an unmarked display paragraph');
     assert(includes('eyebrow', '#lead'), 'pre-title inside a heading');
     assert.deepEqual(widths('overflow'), [320]);
+    assert.equal(bad.views.at(-1).findings.find(f => f.code === 'overflow').where, '#edge',
+      'locate the overflowing element on a phone even with an earlier cropped or scrollable box');
     assert.deepEqual(widths('exception'), [390]);
     assert(!JSON.stringify(bad).includes('project-private-error'), 'no exception messages in report');
     images('bad');

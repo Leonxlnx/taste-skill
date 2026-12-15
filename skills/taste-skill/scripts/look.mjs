@@ -245,7 +245,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
   try {
     const start = await open();
     clock.step(width + 'px inspection');
-    const view = await run(inspectPage, { width, kind: options.kind, full: !!options.full && !task && shots });
+    const view = await run(inspectPage, { width, kind: options.kind, offline: !!(options.task || options.motion), full: !!options.full && !task && shots });
     view.inspectMs = Date.now() - started;
     if (pass.name === 'story') view.image = image + '.jpg';
     if (!shots) {

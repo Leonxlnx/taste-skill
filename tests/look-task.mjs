@@ -93,6 +93,22 @@ try {
     assert.equal(contact.readUInt16BE(), 0xffd8);
     assert(contact.length > 3000);
     console.log('ok - desktop and touch in separate contexts, typing, Escape, return focus and Enter');
+    // Request interception can defeat image reuse. The weight hint should see
+    // both distinct sources even when they have equal sizes and many uses.
+    const picture = color => '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32">' +
+      '<rect width="32" height="32" fill="' + color + '"/><!--' + 'x'.repeat(1050000) + '--></svg>';
+    fs.writeFileSync(path.join(root, 'sun.svg'), picture('#af5103'));
+    fs.writeFileSync(path.join(root, 'sky.svg'), picture('#002997'));
+    const repeat = '<img alt="Sun" src="sun.svg"><img alt="Sky" src="sky.svg">';
+    fs.writeFileSync(path.join(root, 'weight.html'), page.replace('</html>', repeat.repeat(3) + '</html>'));
+    const measured = await test(['weight.html', '--task', 'task.json', '--quick', '--json'], 0);
+    for (const view of JSON.parse(measured.stdout).views) {
+      assert(view.assetBytes >= 2100000 && view.assetBytes < 2110000);
+      assert(view.firstBytes >= view.assetBytes);
+      assert(!view.findings.some(f => f.code === 'weight'));
+    }
+    assert(!measured.stdout.includes('sun.svg'));
+    console.log('ok - unique static asset bytes and raw request bytes');
     for (const [steps, n] of [
       [[['tap', '#order'], ['see', '#order']], 0],
       [[['tap', '#start'], ['see', '#queue', 'Transient']], 1],
