@@ -233,6 +233,10 @@ Open `.taste-skill/look/overview.jpg` to see the desktop, phone and narrow openi
 
 An `image-text` hint points to a line that may be hard to read over a picture or gradient. The check compares the text color with small patches of the first screenshot at each size. Open that image and look for the letters crossing a busy or similarly colored edge. Shadows, transparency, clipped text and later scroll positions can need a separate check. This hint gives no measured contrast ratio.
 
+A `tracking` hint means two large Latin letters may overlap. The checker draws a sample of tightly spaced pairs using the font on the page and the measured distance between letters. Look at the full-size word before changing it. An intentional join in a logo can be fine. A `word-gap` hint concerns the space between words.
+
+A `covered` hint means a different layer received hit tests at five points on a visible control. Check stacking and positioning, then try the control on a phone. An open dialog or a custom gesture may need separate testing.
+
 The full check also saves the opening at each remaining size as `1024x768.jpg`, `768x1024.jpg` and `320x720.jpg`. Use the filenames in `views[].image` from the current report. To inspect just one size and run any tasks there, replace `--quick` with `--at 320` or specify an exact size like `--at 820x1180`. Use a preset width listed above or a width of 280–1920 and a height of 320–1440. Widths under 600 use touch input. A width of 320 also requests reduced motion.
 
 For gaps between previews, add `--edges` to the default or quick run. After the desktop capture the checker resizes that tab at 900px height. It tries up to 36 widths from 320 to 1920px, including values either side of readable CSS media queries in px, em and rem. `views[0].edges` holds pairs of width and extra horizontal pixels. A `resize` hint gives a width to recheck with `--at`. Try a fresh load and a real resize there. Late layout changes, container queries and inaccessible stylesheets can escape this sample.

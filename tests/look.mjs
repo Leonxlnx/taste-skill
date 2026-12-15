@@ -539,7 +539,7 @@ try {
         const expression = '(' + inspectPage.toString() + ')({width:390})';
         const reply = await call('Runtime.evaluate', { expression, returnByValue: true });
         assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
-        return reply.result.value.findings.filter(f => ['covered','touch'].includes(f.code)).map(f => [f.code, f.where]);
+        return reply.result.value.findings.filter(f => ['covered','touch','tracking'].includes(f.code)).map(f => [f.code, f.where]);
       };
       const target = '<button id="hit"><span>Menu</span></button>';
       assert.deepEqual(await targets(target), []);
@@ -551,6 +551,15 @@ try {
       assert.deepEqual(await targets('<button id="hit" class="small">Edit</button>'), [['touch', '#hit']]);
       assert.deepEqual(await targets('<button id="hit" class="small big">Edit</button>'), []);
       console.log('ok - find blocked controls and count working touch padding outside the border');
+      const solid = '<div role="img" aria-label="Print"><div id="press" style="font:800 62px Arial;letter-spacing:-.20em">HH</div></div>';
+      assert.deepEqual(await targets(solid), [['tracking', '#press']]);
+      assert.deepEqual(await targets(solid.replace('-.20em', '-.01em')), []);
+      assert.deepEqual(await targets(solid.replace('-.20em', '-.04em')), []);
+      assert.deepEqual(await targets(solid.replace('HH', 'fi')), []);
+      assert.deepEqual(await targets(solid.replace('HH', '前後')), []);
+      assert.deepEqual(await targets(solid.replace('62px', '16px')), []);
+      assert.deepEqual(await targets(solid.replace('role="img"', 'aria-hidden="true"')), []);
+      console.log('ok - a pair of display letters overlaps at the measured spacing');
       const beside = (gap, copy = 'secret-item', other = '') =>
         '<main style="display:flex;align-items:center">' +
         '<h1 id="cover" style="font:60px/1 Arial;margin:0 ' + gap + 'px 0 0">Ship <span>today</span></h1>' +

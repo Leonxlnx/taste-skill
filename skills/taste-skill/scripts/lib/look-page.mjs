@@ -231,6 +231,52 @@ export function inspectPage({ width, kind, full = false, offline = false }) {
         r.left < innerWidth - 5 && r.right > 5 && (r.left < -4 || r.right > innerWidth + 4));
     });
   };
+  // Overlay two glyphs using their actual advance on this line. Check only
+  // tightly tracked Latin display type. Known ligatures can join on purpose.
+  let ink, pairs = 72;
+  const lettering = (el, nodes) => {
+    const s = css(el), size = parseFloat(s.fontSize);
+    if (!pairs || size < 32 || !(parseFloat(s.letterSpacing) < -.032 * size) ||
+        s.direction !== 'ltr' || s.writingMode !== 'horizontal-tb' || s.fontStyle !== 'normal' ||
+        s.textTransform !== 'none' || s.fontVariationSettings !== 'normal' ||
+        el.closest('svg,[aria-hidden="true"],[inert]') ||
+        !el.checkVisibility({ opacityProperty: true })) return;
+    if (!ink) {
+      const strip = document.createElement('canvas');
+      strip.width = 192;
+      strip.height = 160;
+      ink = strip.getContext('2d', { willReadFrequently: true });
+    }
+    if (!ink) return;
+    ink.font = s.fontWeight + ' 128px ' + s.fontFamily;
+    ink.textAlign = 'left';
+    ink.direction = 'ltr';
+    for (const n of nodes.slice(0, 6)) {
+      for (const m of n.data.slice(0, 150).matchAll(/(?=([\p{Script=Latin}]{2}))/gu)) {
+        if (!pairs) return;
+        const [a, b] = m[1];
+        if (a === 'f' && 'fil'.includes(b)) continue;
+        pairs--;
+        copy.setStart(n, m.index);
+        copy.setEnd(n, m.index + m[1].length);
+        if (copy.getClientRects().length !== 1) continue;
+        copy.setEnd(n, m.index + a.length);
+        const box = copy.getBoundingClientRect();
+        const advance = box.width * 128 / size;
+        if (box.height < size * .85 || box.height > size * 1.6 || advance < 5 ||
+            Math.abs(advance - ink.measureText(a).width - parseFloat(s.letterSpacing) * 128 / size) > 10) continue;
+        ink.clearRect(0, 0, 192, 160);
+        ink.globalCompositeOperation = 'source-over';
+        ink.fillText(a, 8, 122);
+        ink.globalCompositeOperation = 'source-in';
+        ink.fillText(b, 8 + advance, 122);
+        const pixels = ink.getImageData(advance - 16, 0, 48, 160).data;
+        let area = 0;
+        for (let i = 3; i < pixels.length; i += 4) if (pixels[i] > 128 && ++area >= 12)
+          return review('tracking', el, 'Letter shapes may overlap. Check the word at full size and loosen tracking unless the join is intentional.');
+      }
+    }
+  };
   let samples = 0;
   for (const el of list('h1,h2,h3,a,p,li,button,label,td,th,span,div,small,strong,summary').slice(0, 900)) {
     const nodes = Array.from(el.childNodes).filter(n => n.nodeType === 3 && n.data.trim());
@@ -238,6 +284,7 @@ export function inspectPage({ width, kind, full = false, offline = false }) {
     if (page.scrollWidth <= page.clientWidth + 2 && cut(el, nodes))
       review('cut-text', el, 'Text crosses the screen edge. Check the full word or amount, especially inside a clipped opening.');
     checkMenu(el, nodes);
+    lettering(el, nodes);
     if (contrast(el, nodes)) samples++;
     if (samples >= 240) break;
   }
