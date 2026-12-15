@@ -26,6 +26,8 @@ const test = html + `
   <style>body{margin:0;height:3600px;color:white;background:linear-gradient(#163d6d 810px,#f9ac6b 811px)}
   h1{margin:0;padding:24px}button{padding:18px}</style>
   <h1>Two colors</h1><button id="check" onclick="this.textContent='Ready'">Test</button>
+  <button style="position:fixed;inset:72% 0 auto;width:100%;height:9vh;padding:0"
+    ontouchstart="throw Error('Swipe started on a control')">Open full print</button>
   <script>
     addEventListener('scroll', () => { if (scrollY) localStorage.setItem('test', 'recorded') });
     if (localStorage.getItem('test')) throw Error('New workflow had old storage');

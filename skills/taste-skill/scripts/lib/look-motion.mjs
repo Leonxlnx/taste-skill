@@ -9,12 +9,15 @@ async function swipe(call, run, start, end, height) {
   let y = start;
   for (let i = 0; i < 6 && (end - y) * sign > 22; i++) {
     const point = await run(down => {
-      const y = Math.round(innerHeight * (down ? .76 : .24));
-      for (const fraction of [.56, .28, .81, .12, .68]) {
-        const x = Math.round(innerWidth * fraction);
-        const el = document.elementFromPoint(x, y);
-        if (el && !el.closest('a,button,input,label,textarea,select,iframe,video,[contenteditable],[role=slider]'))
-          return { x, y };
+      // A full-width control can cover one row without blocking a swipe.
+      for (const row of [.76, .64, .86, .58, .92]) {
+        const y = Math.round(innerHeight * (down ? row : 1 - row));
+        for (const fraction of [.56, .28, .81, .12, .68]) {
+          const x = Math.round(innerWidth * fraction);
+          const el = document.elementFromPoint(x, y);
+          if (el && !el.closest('a,button,input,label,textarea,select,iframe,video,summary,[contenteditable],[role=slider],[role=button],[role=link]'))
+            return { x, y };
+        }
       }
     }, sign > 0);
     if (!point) return;
