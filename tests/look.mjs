@@ -78,6 +78,16 @@ const citrus = [240, 158, 33];
 const demo = (flip, extra = {}) => [{ width: 1440, shape: {
   heading: [flip ? 65 : 5, 25, 30, 12], ...pattern(flip, citrus), ...extra
 } }];
+const scene = (heading, extra = {}) => [{ width: 1440, shape: {
+  heading, tones: [24, 26, 28, 26, 24, 24, 15, 18, 18, 17, 15, 16, 11, 12, 14, 14, 8, 9, 4, 5, 8, 9, 4, 8],
+  media: [0, 0, 100, 100], ...extra
+} }];
+const landscape = scene([3, 10, 92, 12]);
+const shorter = [4, 3, 44, 24];
+assert.match(compareLayouts(landscape, scene(shorter, { media: [0, 6, 100, 94] })).reason, /pattern of light/);
+assert(!compareLayouts(landscape, scene(shorter, { tones: Array(24).fill(22) })).inspect);
+assert(!compareLayouts(landscape, scene([4, 67, 44, 24])).inspect);
+assert(!compareLayouts(landscape, scene(shorter, { media: [0, 9, 100, 44] })).inspect);
 const layout = demo(false);
 const mirrored = compareLayouts(layout, demo(true));
 assert.equal(layout[0].shape.tones.length, 24);
@@ -110,6 +120,16 @@ for (const diff of [{ heading: [14, 14, 38, 6] }, { media: null }, { accent: nul
 const duo = (d, p, height = 844) => [
   { width: 1440, height: 900, shape: d }, { width: 390, height, shape: p }
 ];
+const exhibit = duo(
+  { heading: [0, 40, 100, 13], media: [34, 12, 32, 77] },
+  { heading: [5, 9, 89, 6], media: [14, 22, 72, 50] }
+);
+const flanked = { heading: [4, 57, 92, 8], media: [33, 9, 33, 80] };
+const framed = { heading: [5, 8, 90, 5], media: [5, 27, 75, 53] };
+assert.match(compareLayouts(exhibit, duo(flanked, framed)).reason, /central work/);
+assert.match(compareLayouts(duo(flanked, framed), exhibit).reason, /central work/);
+assert(!compareLayouts(exhibit, duo(flanked, { ...framed, media: [5, 0, 75, 53] })).inspect);
+assert(!compareLayouts(exhibit, duo({ ...flanked, heading: [4, 1, 92, 8] }, framed)).inspect);
 const leftTitle = { heading: [5, 28, 33, 11], media: [41, 18, 54, 43] };
 const newType = { heading: [5, 19, 28, 25], media: [36, 16, 59, 40] };
 const compact = { heading: [4, 20, 90, 8], media: [5, 29, 90, 21] };
@@ -590,6 +610,18 @@ try {
       assert(!JSON.stringify(menu).includes('Schedule'));
       assert(!(await readOpening(bar, { kind: 'dashboard' })).shape.menu);
       assert(!(await readOpening('<nav hidden><button>Start</button></nav>')).shape.menu);
+      const art = '<main><h1 style="display:contents"><span style="display:block;font:74px Arial">Two views</span>' +
+        '<span style="display:block"><canvas width="410" height="510"></canvas></span>' +
+        '<span style="display:block;font:52px Arial">of the same tree</span></h1>' +
+        '<aside style="position:absolute;inset:50px auto auto 50px;width:80px;height:120px;overflow:hidden">' +
+        '<canvas width="1520" height="980"></canvas></aside></main>';
+      const cropped = (await readOpening(art)).shape;
+      assert.deepEqual(cropped.media.slice(2), [28, 57], 'an inset zoom cannot replace the original');
+      assert(cropped.heading[2] >= 90 && cropped.heading[1] < 12, 'first display line in the grid');
+      assert(!cropped.spread);
+      const near = (await readOpening('<h1 style="font:30px Arial">A room</h1>' +
+        '<h2 style="margin-top:550px;font:34px Arial">Other rooms</h2>', { width: 390 })).shape;
+      assert(near.heading[1] < 20);
       // Keep the large product name, even if its h1 sets the size of the subtitle.
       const headline = async (label, y = 350, extra = '') => {
         const view = await readOpening('<h1 style="font:20px/1 Arial"><strong style="font-size:82px;' + extra + '">' +

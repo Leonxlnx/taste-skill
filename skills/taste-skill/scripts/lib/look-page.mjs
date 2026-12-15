@@ -322,6 +322,14 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
       review('eyebrow', el, 'Small label above a heading. Remove the pre-title and put any useful fact where it changes a decision.');
   };
   if (!ui) {
+    // A heading with display:contents has no box of its own. Its two lines
+    // can wrap a third grid item, such as a full-width photograph.
+    for (const h of list('h1,h2,[role="heading"]').slice(0, 60)) {
+      if (css(h).display !== 'contents') continue;
+      for (const part of [...h.children].slice(0, 12)) {
+        if (visible(part) && text(part) && !part.closest('[aria-hidden="true"]')) display.push(part);
+      }
+    }
     const min = Math.max(32, typeSize(document.body || page) * 1.7);
     for (const el of list('p,div,span,strong').slice(0, 900)) {
       if (display.length >= headings.length + 20) break;
@@ -585,9 +593,14 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
   if (bytes > 4000000) review('weight', null, (bytes / 1e6).toFixed(1) + ' MB of measurable resources. Defer secondary media. For photos use previews in srcset and open originals on demand.');
   const firstView = el => rect(el).top < height && rect(el).bottom > 0 && rect(el).right > 0 && rect(el).left < innerWidth;
   const prominent = el => Math.min(inkSize.get(el) || typeSize(el), height - rect(el).top, rect(el).bottom);
-  const title = ui ? headings.find(firstView) : display.filter(firstView).sort((a, b) => prominent(b) - prominent(a))[0];
-  const area = (el) => {
-    const r = rect(el);
+  const visibleTitles = display.filter(el => firstView(el) && el.checkVisibility({ opacityProperty: true }));
+  let title = ui ? headings.find(firstView) : visibleTitles.sort((a, b) => prominent(b) - prominent(a))[0];
+  // On a phone the next section can have a slightly larger heading.
+  if (!ui && title && rect(title).top > height / 2) {
+    title = visibleTitles.find(h => h.closest('h1,[aria-level="1"]') && rect(h).top < height / 3 &&
+      prominent(h) >= .8 * prominent(title)) || title;
+  }
+  const area = (el, r = rect(el)) => {
     return Math.max(0, Math.min(height, r.bottom) - Math.max(0, r.top)) * Math.max(0, Math.min(innerWidth, r.right) - Math.max(0, r.left));
   };
   // A wide, full site can put a framed preview beside a pitch and shrink
@@ -672,7 +685,32 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
     else if (ink.length > 32 || (kind === 'software' && ink.length >= 16))
       review('busy-opening', null, ink.length + ' visible text groups in the opening. Keep the offer and terms clear. Move extra controls and steps to where people use them.');
   }
-  const largest = (els) => els.filter(firstView).sort((a, b) => area(b) - area(a))[0];
+  // A small magnifier can contain a greatly enlarged duplicate of the work.
+  // Compare the visible frame, keeping ordinary edge-to-edge art unchanged.
+  const crops = new Map();
+  const crop = el => {
+    if (crops.has(el)) return crops.get(el);
+    const r = rect(el);
+    let { left, right, top, bottom } = r;
+    for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      const s = css(p);
+      if (s.display === 'contents') continue;
+      const frame = rect(p);
+      if (s.overflowX !== 'visible') {
+        left = Math.max(left, frame.left);
+        right = Math.min(right, frame.right);
+      }
+      if (s.overflowY !== 'visible') {
+        top = Math.max(top, frame.top);
+        bottom = Math.min(bottom, frame.bottom);
+      }
+    }
+    const box = { left, right, top, bottom, width: right - left, height: bottom - top };
+    crops.set(el, box);
+    return box;
+  };
+  const largest = els => els.filter(firstView).filter(el => el.checkVisibility({ opacityProperty: true }))
+    .reduce((best, el) => area(el, crop(el)) > (best ? area(best, crop(best)) : 0) ? el : best, null);
   const visual = largest([...media, ...list('main,header,section,figure,div').slice(0, 400)
     .filter(el => visible(el) && css(el).backgroundImage.includes('url('))]);
   // Keep the first navigation group and any short header controls on its row.
@@ -691,13 +729,14 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
   const action = largest(actions.filter(el => !el.closest(navigation) && !links.includes(el)));
   const box = (el) => {
     if (!el) return null;
-    const r = rect(el);
+    const r = crop(el);
     return [r.left / innerWidth, r.top / height, r.width / innerWidth, r.height / height].map(v => Math.round(100 * v));
   };
   // In a broad row, the largest image alone can miss the relation between the pieces.
   // Merge image wrappers. Skip overlays, thumbnail strips and partial slivers at edges.
   const row = [];
-  if (width === 1440 && !ui) for (const [el, r] of layers) {
+  if (width === 1440 && !ui) for (const [el] of layers) {
+    const r = crop(el);
     if (r.width < .16 * width || r.width > .72 * width || r.left < -5 || r.right > width + 5 ||
         Math.min(r.bottom, height) - Math.max(r.top, 0) < .24 * height) continue;
     const b = box(el);
@@ -715,7 +754,7 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
     ...(links.length && { menu: links.map(box) }),
     heading: box(title),
     ...(headline && /[?？]$/.test(headline) ? { question: true, numbered: /\p{Nd}/u.test(headline) } : {}),
-    media: visual && area(visual) > 0.04 * height * innerWidth ? box(visual) : null,
+    media: visual && area(visual, crop(visual)) > 0.04 * height * innerWidth ? box(visual) : null,
     action: box(action),
     rhythm: sections.slice(0, 6).map(el => Math.round(100 * rect(el).height / height))
   };

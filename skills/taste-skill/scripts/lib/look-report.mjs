@@ -262,7 +262,7 @@ export function lightPattern(bytes) {
   return { tones: tones.map(Math.round), accent: count >= 48 && peak > count * 0.75 ? hues.indexOf(peak) : null };
 }
 
-function sameLight(a, b, flip, middle = false) {
+function sameLight(a, b, flip, middle = false, min = middle ? .82 : .5) {
   if (![a, b].every(t => Array.isArray(t) && t.length === 24 && t.every(Number.isFinite))) return false;
   if (middle) { a = a.slice(6, 18); b = b.slice(6, 18); }
   const mean = vals => vals.reduce((x, y) => x + y, 0) / vals.length;
@@ -274,7 +274,7 @@ function sameLight(a, b, flip, middle = false) {
   const x = norm(a), y = norm(b);
   if (!x || !y || Math.abs(mean(a) - mean(b)) > 4) return false;
   const corr = mean(x.map((v, i) => v * y[flip ? i + 5 - 2 * (i % 6) : i]));
-  return corr >= (middle ? .82 : .5);
+  return corr >= min;
 }
 
 function opening(a, b) {
@@ -291,6 +291,13 @@ function opening(a, b) {
     if (a.numbered === true && b.numbered === true) return 'Both openings ask a numerical question in the same position.';
     if (sameAccent) return 'Similar headline question, position and accent color.';
   }
+  // A photograph or drawing can occupy the same plane even when the title
+  // has been cut in half. Here the tones, title origin and frame must agree.
+  if ([a, b].every(s => valid(s.media, 4) && s.media[2] >= 85 && s.media[3] >= 78 &&
+      s.media[1] <= 15 && s.media[1] + s.media[3] >= 75 && s.heading[3] >= 6) &&
+      alike(a.media, b.media, 9) && alike(a.heading.slice(0, 2), b.heading.slice(0, 2), 8, 2) &&
+      sameLight(a.tones, b.tones, false, false, .78))
+    return 'Both titles start at the same point over large scenes with a similar pattern of light.';
   if (!sameAccent) return;
   // Copy length can move the far edge while the opening stays on the same grid.
   if (alike(a.heading.slice(0, 2), b.heading.slice(0, 2), 4, 2) &&
@@ -339,6 +346,15 @@ function responsiveOpening([a, b], [c, d]) {
       alike(a.heading, b.heading, 6) && alike(anchor(c), anchor(d), 4, 3) && sameLight(a.tones, b.tones, false, true))
     return 'Same large title placement at both sizes and similar light across the center. Check the composition inside the frame.';
   const center = ([x, y, w, h]) => [x + w / 2, y + h / 2];
+  // A wide title split around a narrow exhibit can sit higher or lower on
+  // the same composition. The phone then puts both parts above the work.
+  const across = ({ heading: [x, y, w, h], media: [left, top, width, tall] }) =>
+    left - x >= 15 && x + w - left - width >= 15 && width >= 20 && tall >= 50 &&
+    Math.abs(left + width / 2 - 50) <= 8 && y >= top && y + h <= top + tall;
+  if (across(a) && across(b) && alike(a.media, b.media, 9) && [c, d].every(({ heading: h, media: m }) =>
+      h[2] >= 60 && m[2] >= 60 && m[3] >= 26 && m[1] >= h[1] + h[3]) &&
+      alike(c.heading, d.heading, 8) && alike(c.media, d.media, 10))
+    return 'A title spans a central work on both desktops and sits above the same large frame on both phones.';
   // A central picture and its neighbors can stay in place while the title
   // moves into a corner. Require the same lead on a phone as well.
   const panelRow = r => Array.isArray(r) && r.length >= 2 && r.length <= 5 && r.every(valid);
