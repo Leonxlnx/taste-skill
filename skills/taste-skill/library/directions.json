@@ -316,98 +316,98 @@
     {
       "id": "triage",
       "cues": ["inbox", "tickets", "queue", "priority", "triage", "requests", "support", "resolve", "incoming", "complaints", "incidents", "posteingang", "warteschlange"],
-      "join": "Pair urgency with the action it warrants. Choose the next focus when an item leaves.",
-      "idea": "Put the unresolved item beside the decision. Show the cost of waiting in the queue. Resolve an item without losing your place.",
-      "test": "Update counts and focus. Offer undo when safe. Resolve the last filtered item."
+      "join": "Keep the urgent action with its item.",
+      "idea": "Act on the urgent item in the queue. Show the cost of waiting.",
+      "test": "Try the last filtered item. Update counts, move focus, allow safe undo."
     },
     {
       "id": "investigate",
       "cues": ["analytics", "conversion", "retention", "engagement", "audience", "traffic", "usage", "anomalies", "anomaly", "metrics", "sources", "trend", "insights", "completion rate", "completion rates", "readership", "readers", "traffic sources", "audience growth", "funnel", "funnel analysis", "conversion rate", "conversion rates", "besucher", "analyse", "abschlussrate"],
-      "join": "Keep the chosen interval or unusual value in view with its records.",
-      "idea": "Find the group or interval that changes the answer most. Check volume or mix against rate. Preserve scope on return.",
-      "test": "Check the axis, denominator, prior period and empty results. Keep units on phones. Avoid claims about cause."
+      "join": "Keep the interval beside its records.",
+      "idea": "Find the biggest change. Check volume or mix against rate. Keep filters on return.",
+      "test": "Check axis, units, denominator, prior period and empty results. Never infer cause."
     },
     {
       "id": "resource",
       "cues": ["shifts", "timetable", "capacity", "availability", "scheduling", "schedule", "reservations", "bookings", "slots", "calendar", "assignments", "appointments", "planung", "buchungen", "kalender"],
-      "join": "Show the next opening next to the conflict. Align times and names.",
-      "idea": "Line up resources by time. Let users choose the actual gap. Preview what a change does to nearby bookings before they commit.",
-      "test": "Try a clash and a date boundary. Keep day and resource on phones. Offer an alternative to dragging."
+      "join": "Line up the conflict and next gap.",
+      "idea": "Pick a real gap on a shared time scale. Preview the effect on nearby bookings.",
+      "test": "Try a clash and a day boundary. Keep day and resource on phones. Support keys as well as dragging."
     },
     {
       "id": "allocation",
       "cues": ["stock", "inventory", "supplies", "paper supply", "shared supply", "shared capacity", "limited seats", "shared equipment", "limited resources", "bestand", "vorrat", "kontingent", "materialbestand"],
       "actions": ["allocate", "allocating", "allocation", "reserve", "waitlist", "waiting list", "queue", "queued", "priority", "priorities", "prioritize", "prioritise", "job order", "reorder jobs", "zuteilen", "verteilen", "reservieren", "warteliste", "warteschlange", "reihenfolge", "priorität"],
-      "join": "Place each claim beside its share of the supply.",
-      "idea": "Show who gets what and what is left. Keep approval and fit separate from a shortage. Show who would lose their share before a change.",
-      "test": "Try an exact fit and one unit short. Change the order. Recalculate from the original supply. Undo and check totals and focus."
+      "join": "Show each claim beside its share.",
+      "idea": "Show shares and balance. Distinguish approval and fit from supply. Preview who loses out.",
+      "test": "Try exact fit and one unit short. Reorder. Recalculate from stock. Undo. Check focus and totals."
     },
     {
       "id": "reconcile",
       "cues": ["invoice", "invoices", "transactions", "ledger", "expenses", "balance", "statements", "billing", "payouts", "orders", "stock", "inventory", "fulfillment", "rechnungen", "bestand"],
-      "join": "Keep the discrepancy aligned with its source. Balance filtered totals too.",
-      "idea": "Lead with the mismatch. Align identifiers and units. Let the user open the source record and see which totals a correction affects.",
-      "test": "Trace the total to visible rows. Separate zero, missing and pending. Never add unlike units."
+      "join": "Trace the gap to its source. Balance filtered totals.",
+      "idea": "Align the conflicting records by ID and unit. Preview which totals change.",
+      "test": "Trace sums to rows. Distinguish zero, missing and pending. Never add unlike units."
     },
     {
       "id": "map",
       "cues": ["map", "routes", "locations", "dispatch", "delivery", "fleet", "karte", "standorte", "routen", "geographic", "maps", "route", "geography", "regional map"],
-      "join": "Keep the selected place in view. Offer the same actions from a list.",
-      "idea": "Link each selected place to the record and decision it explains. Show when and where the location came from.",
-      "test": "Reach every point by list or search. Without coordinates use a named route or an ordered list."
+      "join": "Mark the place. Offer the same actions in a list.",
+      "idea": "Link a place to its record and next action. Give location source and time.",
+      "test": "Reach every point by list or search. No coordinates? Use a list or named route."
     },
     {
       "id": "live",
       "cues": ["monitoring", "uptime", "telemetry", "latency", "alerts", "sensor", "incident", "logs", "observability", "ausfälle", "überwachung", "realtime", "real time", "sensors", "outages", "alert", "system status", "service health"],
-      "join": "Keep the last known state in view. Hold actions still as new data arrives.",
-      "idea": "Show what changed since a point in time. Align every signal at that instant. Keep the old reading visible during refresh.",
-      "test": "Show age, units and stale data. Hold the selected interval still. Distinguish missing from healthy."
+      "join": "Keep actions still as new data arrives.",
+      "idea": "Align signals at one instant. Keep the last reading during refresh.",
+      "test": "Check age, units and stale data. Hold the interval. Keep missing distinct from healthy."
     },
     {
       "id": "board",
       "cues": ["tasks", "sprint", "backlog", "kanban", "project", "projects", "kanban board", "dependencies", "milestone", "roadmap", "issues", "projekte", "aufgaben"],
-      "join": "Keep the blocked item in view while someone resolves its dependency.",
-      "idea": "Group work by a difference that changes a decision. Show what blocks each item, who owns it and who acts next.",
-      "test": "Move or reassign by keyboard. Check counts and filters on both sides. Keep the active item in view."
+      "join": "Keep the blocked item in view while fixing the cause.",
+      "idea": "Group by next action. Show owner, blocker and who can clear it.",
+      "test": "Move by keyboard. Check counts and filters on both sides. Retain focus."
     },
     {
       "id": "review",
       "cues": ["review", "approve", "proof", "audit", "approval", "feedback", "moderation", "revision", "freigabe", "prüfung", "approvals", "reviewing", "proofs", "moderate", "versions", "revisions", "versionen", "korrektur", "überarbeitung"],
-      "join": "Keep selection and comments on return from a detail.",
-      "idea": "Put the difference that matters on the work itself. Give it room. Keep version, author, pending decision and recovery close.",
-      "test": "Switch items. Could the previous action apply to the new item? Are comments on the right version?"
+      "join": "Restore selection and comments on return.",
+      "idea": "Show the difference on the work. Keep version, author, decision and recovery close.",
+      "test": "Switch items. Check action target and comments on the right version."
     },
     {
       "id": "relationships",
       "cues": ["contacts", "leads", "crm", "pipeline", "deals", "kontakte", "kunden", "contact list", "customer profiles", "customers list", "account history", "customer relationships", "sales", "lead management"],
-      "join": "Keep the right contact and last exchange in sight during the next action.",
-      "idea": "Use the last exchange to explain what comes next. Connect organization, person and activity without repeating the profile.",
-      "test": "Switch records while filtered. Check the timeline, action target, notes and return path."
+      "join": "Keep the contact in view during the next action.",
+      "idea": "Connect organization, contact and activity. Show what follows the last exchange.",
+      "test": "Switch filtered records. Check timeline, action target, notes and return."
     },
     {
       "id": "preferences",
       "cues": ["settings", "settings page", "settings panel", "settings screen", "settings for", "account settings", "project settings", "alert settings", "notification settings", "notification preferences", "account preferences", "email preferences", "workspace preferences", "user preferences", "personal preferences", "notification rules", "alert preferences", "notification defaults", "alert rules", "alert overrides", "einstellungen", "einstellungen für", "benachrichtigungseinstellungen"],
-      "join": "Show which setting governs the result and whose it is.",
-      "idea": "Show who the setting affects, the effective value and where it came from. Let users return from an override to the default.",
-      "test": "Revisit saved and unavailable choices. For defaults, change one twice. Check every exception, even a matching one."
+      "join": "Show the governing rule and who it affects.",
+      "idea": "Show who a setting affects, its value and where it came from. Allow a return to default.",
+      "test": "Revisit saved and blocked choices. For defaults, change one twice. Check all exceptions."
     },
     {
       "id": "scope",
       "cues": [],
-      "idea": "Put the main control beside everything it changes. Keep local actions with their items. Show what the current filter covers after scrolling.",
-      "test": "Change scope twice. Keep unrelated choices. Clear stale selections. Allow reset from zero results."
+      "idea": "Group by what changes. Keep item actions local. Keep filter scope visible.",
+      "test": "Change scope twice. Clear stale selections only. Allow reset at zero."
     },
     {
       "id": "repeat",
       "cues": [],
-      "idea": "Start in the middle of a normal workday. Let repeated actions set density, alignment and keyboard order. Draw attention to the exception.",
-      "test": "Do the job three times. Remove repeated detours. Keep the next target predictable."
+      "idea": "Start mid-task. Fit the layout and key order to repeated work. Flag exceptions.",
+      "test": "Repeat three times. Cut detours. Keep the next target predictable."
     },
     {
       "id": "detail",
       "cues": [],
-      "idea": "Keep the selected item recognizable in the list and the detail. Use the extra room for what someone needs to decide.",
-      "test": "Open by keyboard. Edit or cancel. Restore focus, sort, filter and scroll. Repeat on the phone."
+      "idea": "Show the same identifying detail in list and record. Use the rest for the decision.",
+      "test": "Open by key. Edit or cancel. Restore focus, sort, filter and scroll. Repeat on a phone."
     }
   ],
   "place": [
