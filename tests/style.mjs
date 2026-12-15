@@ -105,6 +105,19 @@ different([...first.keys()], 5);
 assert(Math.max(...first.values()) < 195 && Math.min(...first.values()) > 105,
   'one end of the curated list dominates the initial draw');
 assert(suggestions.size >= 24, 'a shortlist should rotate plausible approaches across projects');
+// The same hawk used to lead five different layouts. Vary the actual
+// subject as well as the arrangement. Reproduce the result without a cache.
+for (const size of [2,3,4,5,8,100]) {
+  for (let seed=0; seed<16; seed++) {
+    const items = batch(seed,{pool:size});
+    different(items.slice(0,Math.min(size,5)).map(p=>p.lead));
+    for (const [i,p] of items.entries()) {
+      assert(!items.slice(Math.max(0,i-size+1),i).some(q=>q.lead===p.lead));
+      assert.deepEqual(batch(p.seed,{from:p.id,at:p.position,count:1,pool:size})[0],p);
+    }
+    different(items.map(p=>p.type.family),4);
+  }
+}
 const fixed = batch(81, { from: 'horizon', count: 8 });
 different(fixed.map(p => p.position));
 different(fixed.map(p => p.nav));
@@ -135,7 +148,7 @@ const run = (args, status = 0, options = opts) => {
 try {
   const secret = 'ignored-private-marker';
   const base = ['portfolio', sample + ' ' + secret, '--media', 'photo'];
-  const draw = [...base, '--from', five, '--type', '--json'];
+  const draw = [...base, '--from', five, '--type', '--pool', '5', '--json'];
   assert.match(run(['--help']), /--from/);
   assert(!fs.existsSync(scratch));
   fs.mkdirSync(scratch);
@@ -155,6 +168,7 @@ try {
     return JSON.parse(stdout).picks[0];
   }));
   different(ids(results));
+  different(results.map(r=>r.lead));
   different(results.map(r => r.type.family), 4);
   const dir = path.join(scratch, fs.readdirSync(scratch)[0]);
   const cache = path.join(dir, 'recent.json');
@@ -163,7 +177,7 @@ try {
   assert(!before.includes(secret) && !before.includes(sample) && !before.includes(root));
   assert.equal(JSON.parse(before).sites.length, 5);
   for (const r of results) {
-    const replay = run([...base, '--from', r.id, '--seed', String(r.seed), '--type', '--json',
+    const replay = run([...base, '--from', r.id, '--seed', String(r.seed), '--type', '--pool', '5', '--json',
       ...(r.position ? ['--at', r.position] : [])]);
     assert.deepEqual(JSON.parse(replay).picks, [r]);
     const rendered = printStyles({ picks: [r] });

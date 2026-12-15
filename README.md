@@ -239,7 +239,7 @@ node "<skill>/scripts/style.mjs" portfolio "Alpine photo essays for magazine edi
 
 The second command draws one of your picks. Order is irrelevant. Read the one guide it names. Use `--count 5` for five directions together. For five ways to set type in one wide scene, try `--from horizon --count 5`. Each suggests a different title and menu position. Pin one with `--from horizon --at low-left`. Check where the words land on the actual subject at both sizes.
 
-The local draw keeps up to ten sets of style, position and font IDs each for sites and dashboards in the [temporary folder](SECURITY.md). Use `--fresh` or `TASTE_SKILL_RECENT=off` to skip this. A seed such as `--seed 17` also skips recent choices and repeats a run. Keep the same facts, material and flags.
+The local draw keeps up to ten sets of style, position, lead and font IDs each for sites and dashboards in the [temporary folder](SECURITY.md). Use `--fresh` or `TASTE_SKILL_RECENT=off` to skip this. A seed such as `--seed 17` also skips recent choices and repeats a run. Keep the same facts, material and flags.
 
 **Get a single brief analysis.** The original direction tool is also available.
 
@@ -260,7 +260,7 @@ The optional faces are [Figtree](https://fontsource.org/fonts/figtree), [Instrum
 
 Use `--media` for supplied material. With no assets, `--invent` gives a starting point for an open product shape, an industry-neutral software example or a portfolio graphic study the client explicitly requested. Label proposals as proposals. The options are mutually exclusive. Leave both out when the subject is set but the source material is missing. A folding bicycle still needs to fold.
 
-For equally strong subjects, add `--pool 3` with the actual count in brief or contact sheet order (2–100, outside dashboards). The tool picks a lead. For example, `portfolio "three new poster and ticket designs" --invent --pool 3` also gives each proposal one different way to make the artwork. For a longer list it covers the lead and the next two, wrapping around. Use the numbers to match the brief. Keep them off the page.
+For equally strong subjects, add `--pool 3` with the actual count in brief or contact sheet order (2–100, outside dashboards). The draw avoids the last four lead numbers when there are at least five choices. With fewer, it shortens that window. Use this only when any of those subjects can tell the story. For example, `portfolio "three new poster and ticket designs" --invent --pool 3` also gives each proposal one different way to make the artwork. For a longer list it covers the lead and the next two, wrapping around. Use the numbers to match the brief. Keep them off the page.
 
 The working directory varies the framing. No history is stored. Repeat from the same directory to reproduce the suggestion, use the same `--seed 17` in different folders to compare, or add `--variant 1` for an alternative. The builder can discard an idea that misses the point. New builds use the project’s own markup, assets and styling.
 

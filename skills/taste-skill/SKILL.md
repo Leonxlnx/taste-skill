@@ -32,7 +32,7 @@ node "<skill>/scripts/style.mjs" <kind> "<trade, distinctive facts, desired acti
 
 Use `dashboard` for tools or `software` for their marketing. Other kinds include `portfolio`, `product`, `place` and `site`. Add `--media photo|film|work|model|ui|data|type` for supplied material and `--single` for one image.
 
-Keep about five IDs the actual subject, task and assets support. Check `--all` if needed. Repeat with `--from id,id,...` and optionally `--type`. A local draw varies recent choices. Read only the returned guide. Adapt the composition. Reject any invented requirement. For variants add `--count 5`.
+Keep about five IDs the actual subject, task and assets support. Check `--all` if needed. Repeat with `--from id,id,...` and optionally `--type`. For equally strong subjects add `--pool N` in source order. The draw varies recent choices. Read only the returned guide. Adapt the composition. Reject any invented requirement. For variants add `--count 5`.
 
 Without Node, sketch the opening at two sizes. Let the subject set type and navigation positions. Keep planning off the page.
 
