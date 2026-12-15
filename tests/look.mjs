@@ -198,6 +198,7 @@ try {
     ['demo.html', '--name', '../elsewhere'], ['demo.html', '--wait', 'NaN'],
     ['demo.html', '--root', 'other'], ['demo.html', '--against', 'demo.html'],
     ['demo.html', '--kind', 'missing'], ['demo.html', 'extra'],
+    ['demo.html', '--at', '390', '--edges'], ['--assets', 'art', '--edges'],
     ['demo.html', '--at', '1280'], ['demo.html', '--at', '390', '--quick'],
     ['demo.html', '--at', '300x900/..'], ['demo.html', '--at', '0123x800'],
     ['demo.html', '--at', '279x580'], ['demo.html', '--at', '720x319'],
@@ -697,6 +698,21 @@ try {
     assert(!JSON.stringify(bad).includes('project-private-error'), 'no exception messages in report');
     images('bad');
     console.log('ok - adverse page, all widths including phone-only exception and narrow overflow (' + bad.elapsedMs + ' ms)');
+
+    write('edges.html', '<h1>Cover study</h1><p>Photo and caption</p><div style="overflow:auto"><div style="width:2010px">Strip</div></div>' +
+      '<style>@media(max-width:780px){h1{font-size:28px}}@media(780px < width < 783px){p{width:783px}}' +
+      '@supports(display:flex){@media(min-width:47.5em) and (max-width:48rem){p{min-width:764px}}}' +
+      '@media(min-width:2500px){body{width:3000px}}@media(max-height:500px){body{margin:0}}</style>');
+    const breaks = await run(['edges.html', '--quick', '--edges', '--name', 'edges'], 0);
+    const [desktop, phone] = read('edges').views;
+    assert.deepEqual(desktop.edges.filter(([, n]) => n > 1), [[781, 2], [761, 3], [760, 4]]);
+    assert(desktop.edges.some(([w]) => w === 782) && desktop.edges.some(([w]) => w === 759));
+    assert(!desktop.edges.some(([w]) => w > 1920 || w < 320 || w === 500));
+    assert.equal(phone.edges, undefined);
+    assert.equal(desktop.counts.resize, 3);
+    assert.match(breaks, /REVIEW resize 781\/761\/760 .*--at 781x900/);
+    assert(!bad.views.some(v => v.edges));
+    console.log('ok - responsive sweep checks either side of width breakpoints and keeps scrollers local');
 
     write('over-picture.html', '<style>figure{margin:0;position:relative;color:white;height:390px}' +
       'img{position:absolute;width:100%;height:100%;pointer-events:none}p{position:relative;margin:0;padding:16px}' +

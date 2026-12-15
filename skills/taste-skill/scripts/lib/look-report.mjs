@@ -366,11 +366,14 @@ export function compareLayouts(views, previous) {
 
 export function summarize(report, out) {
   const byCode = new Map();
-  for (const { width, findings } of report.views) {
+  for (const { width, findings, edges } of report.views) {
     for (const f of findings) {
       const key = f.level + ' ' + f.code + (['task', 'hold', 'ink', 'motion'].includes(f.code) ? ' ' + f.where + ' ' + f.what : '');
       if (!byCode.has(key)) byCode.set(key, { ...f, widths: new Set() });
-      byCode.get(key).widths.add(width);
+      const set = byCode.get(key).widths;
+      if (f.code === 'resize' && edges) {
+        for (const [w, extra] of edges) if (extra > 1) set.add(w);
+      } else set.add(width);
     }
   }
   const lines = [...byCode.values()].sort((a, b) => a.level.localeCompare(b.level));

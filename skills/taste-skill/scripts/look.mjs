@@ -6,6 +6,7 @@
   .taste-skill/look[/name]/ holds overview.jpg, story.jpg and report.json. --json prints it.
   Views 1440, 390, 1024, 768 and 320 (reduced motion). --quick uses 1440 and 390. Or --at 320.
   Custom --at 820x1180 (280–1920 wide, 320–1440 tall). Widths below 600 use touch.
+  --edges checks for overflow around CSS width breakpoints after desktop capture.
   --full adds --strip, section checks and page.jpg for the scroll layout.
   --against path/to/report.json compares layouts across jobs. --wait 800 adds ms per view (0–5000).
   --assets folder for sources.jpg, fonts.json, films.json. Max 24 files (4 MP4/WebM), 12 MiB each, 48 total.
@@ -50,7 +51,7 @@ const local = (url) => ['http:', 'https:'].includes(url.protocol) &&
 function options() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
     root: { type: 'string' }, name: { type: 'string' }, kind: { type: 'string', default: 'site' },
-    quick: { type: 'boolean' }, full: { type: 'boolean' }, strip: { type: 'boolean' }, wait: { type: 'string', default: '0' },
+    edges: { type: 'boolean' }, quick: { type: 'boolean' }, full: { type: 'boolean' }, strip: { type: 'boolean' }, wait: { type: 'string', default: '0' },
     at: { type: 'string' }, cover: { type: 'string' }, motion: { type: 'string' },
     json: { type: 'boolean' }, against: { type: 'string' }, task: { type: 'string', multiple: true }, assets: { type: 'string' }
   } });
@@ -58,7 +59,7 @@ function options() {
     throw Error('--name takes a short folder name with letters, digits, - or _.');
   if (values.full) values.strip = true;
   if (values.assets !== undefined) {
-    if (!values.assets || positionals.length || values.motion !== undefined || values.strip || values.quick || values.at !== undefined || values.root !== undefined ||
+    if (!values.assets || values.edges || positionals.length || values.motion !== undefined || values.strip || values.quick || values.at !== undefined || values.root !== undefined ||
         values.against !== undefined || values.task !== undefined || values.json || values.wait !== '0' || values.kind !== 'site')
       throw Error('Use --assets folder with optional --name and --cover.');
     return { assets: values.assets, name: values.name, cover: values.cover };
@@ -67,6 +68,7 @@ function options() {
   if (positionals.length !== 1 || !positionals[0]) throw Error('Name one built HTML file or local development URL. Try --help.');
   if (!kinds.includes(values.kind)) throw Error('Unknown --kind. Use ' + kinds.join(', ') + '.');
   if (values.at !== undefined) {
+    if (values.edges) throw Error('Remove --at to check breakpoint widths.');
     if (values.quick) throw Error('Choose --at for one size or --quick for two.');
     const preset = sizes.find(([w]) => String(w) === values.at);
     if (!preset && !/^[1-9]\d{2,3}x[1-9]\d{2,3}$/.test(values.at))
@@ -203,6 +205,33 @@ async function settle(wait) {
   return { busy, url: location.origin, offset: Math.max(0, Math.round(scrollY)), fontsPending: document.fonts.status === 'loading' };
 }
 
+// Read authored media boundaries in the isolated world. Resize only after
+// capture, so the opening and the interaction checks keep their own state.
+function edgeWidths() {
+  const widths = new Set([320, 360, 600, 1280, 1920]);
+  let left = 4000;
+  function walk(sheet, depth) {
+    if (depth > 8 || left <= 0 || widths.size >= 36) return;
+    let rules;
+    try { rules = sheet.cssRules; } catch { return; }
+    for (const rule of rules || []) {
+      if (--left < 0 || widths.size >= 36) break;
+      for (const part of (rule.media?.mediaText || '').slice(0, 2000).split(')')) {
+        if (!/\bwidth\b/i.test(part)) continue;
+        for (const [, number, unit] of part.matchAll(/(\d+(?:\.\d+)?)(px|r?em)\b/gi)) {
+          const n = Math.floor(Number(number) * (unit.toLowerCase() === 'px' ? 1 : 16));
+          for (const w of [n, n + 1, n - 1])
+            if (w >= 320 && w <= 1920 && widths.size < 36) widths.add(w);
+        }
+      }
+      if (rule.cssRules) walk(rule, depth + 1);
+    }
+  }
+  for (const s of [...document.styleSheets, ...document.adoptedStyleSheets]) walk(s, 0);
+  scrollTo({ top: 0, behavior: 'instant' });
+  return [...widths].sort((a, b) => b - a);
+}
+
 async function measure(browser, tab, url, size, options, pass, photos, clock, nextTab) {
   const { task, frames } = pass;
   const started = Date.now();
@@ -295,6 +324,23 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
         } else if (act) await act();
       }
     }
+    if (options.edges && width === 1440 && !task) {
+      clock.step('responsive widths');
+      view.edges = [];
+      const over = [];
+      for (const w of await run(edgeWidths)) {
+        await call('Emulation.setDeviceMetricsOverride', { width: w, height, deviceScaleFactor: 1, mobile: false });
+        await pause(52);
+        const extra = await run(() => Math.max(0, document.documentElement.scrollWidth - innerWidth));
+        view.edges.push([w, extra]);
+        if (extra > 1) over.push(w);
+      }
+      if (over.length) {
+        view.counts.resize = over.length;
+        view.findings.push({ level: 'review', code: 'resize', where: 'page', what:
+          'Horizontal overflow after resizing. Check --at ' + over[0] + 'x900 and inspect views[0].edges.' });
+      }
+    }
     if (visits.some(v => v.requests?.blocked())) view.findings.push({
       level: 'review', code: 'offline', where: 'browser',
       what: 'Blocked nonlocal requests or writes during input. Use a self-contained prototype with local data.'
@@ -319,7 +365,7 @@ async function run(options) {
   const service = files ? {} : await serve(options);
   const views = [], photos = {}, playback = new Map();
   const passes = (options.task || []).map((task, index) => ({ task, index: index + 1, frames: [] }));
-  if (!passes.length || options.strip || Array.isArray(options.motion)) passes.unshift({ frames: [] });
+  if (!passes.length || options.edges || options.strip || Array.isArray(options.motion)) passes.unshift({ frames: [] });
   const recording = options.motion === 'task' ? passes.find(p => p.task) : passes[0];
   recording.clips = [];
   recording.timed = [];
@@ -342,7 +388,7 @@ async function run(options) {
       return tab;
     };
     // A repeat fragment navigation can keep the previous document.
-    const shared = options.task || options.motion || service.url.includes('#') ? null : await tabFor();
+    const shared = options.task || options.edges || options.motion || service.url.includes('#') ? null : await tabFor();
     const batch = options.task && !options.motion && availableParallelism() >= 4 ? 2 : 1;
     readyMs = Date.now() - start;
     for (const size of options.at ? [options.at] : options.quick ? sizes.slice(0, 2) : sizes) {
