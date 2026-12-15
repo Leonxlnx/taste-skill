@@ -4,6 +4,8 @@ Two sites can start with words on a photograph and feel entirely different. In o
 
 That is a useful test for a new build. Put another client's work where the main subject sits. If the heading, navigation, controls and crop can all stay, look for a more specific relationship.
 
+For a second study, [follow the next scroll and a change of width](continuity.md). It includes a comparison of three different workspaces for image editing.
+
 ## Six observations to try on a different brief
 
 - **Compare states at the same scale.** [DETAIL](https://www.detail.de/) placed two views of a small timber building side by side. The viewpoint barely changed. The open and closed façade explained the project before the article did. On a service page, a small example of the customer's original and corrected material might do the same work.
