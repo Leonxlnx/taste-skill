@@ -93,83 +93,83 @@
     {
       "id": "time-cost",
       "cues": ["latency", "slow", "delay", "bottleneck", "trace", "tracing", "debugging", "profiling", "queue", "wartezeit", "langsam", "queues", "spans", "span", "slowest", "traces", "debug", "profiling tool", "opentelemetry", "latenz"],
-      "join": "Fit the explanation inside the wait, to scale.",
-      "idea": "Say what the tool can diagnose. Show who is waiting for what. Reach the cause in one step.",
-      "test": "Check units and elapsed time. Which overlapping tasks delay the result?"
+      "join": "Draw waits to scale.",
+      "idea": "Name what you diagnose. Show who waits for what. Reach the cause in one step.",
+      "test": "Check units and elapsed time. Which overlaps delay the result?"
     },
     {
       "id": "before-after",
       "cues": ["converts", "convert", "transform", "compress", "generate", "translate", "import", "migrate", "rewrite", "transcribe", "transcript", "dictation", "export", "übersetzen", "umwandeln", "transcription", "translation", "format conversion", "transforms", "migration"],
-      "join": "Hold one input still. Change what depends on it.",
-      "idea": "Keep the original close. Align a detail that survived the change.",
-      "test": "Check for lost content. Label samples, costs and limits."
+      "join": "Hold one input still.",
+      "idea": "Keep the original. Align a surviving detail.",
+      "test": "Check losses. Label samples, costs and limits."
     },
     {
       "id": "handoff",
-      "cues": ["collaboration", "assign", "review", "approve", "comment", "roles", "handoff", "feedback", "stakeholders", "freigabe", "gemeinsam", "handover", "collaborate", "reviews", "collaborative", "approval", "shared workspace"],
-      "join": "Follow the work when access or ownership changes.",
-      "idea": "Follow a request into the next person’s view. Keep the work visible in both.",
-      "test": "Hide avatars. Who acts next? What does the sender see?"
+      "cues": ["collaboration", "assign", "review", "approve", "comment", "roles", "handoff", "feedback", "stakeholders", "freigabe", "gemeinsam", "handover", "collaborate", "reviews", "collaborative", "approval", "shared workspace", "shift swap", "swap shifts", "shift swaps", "schichttausch", "schichten tauschen"],
+      "join": "Show when work changes hands.",
+      "idea": "Carry the request into the next person’s view. Keep it visible to both.",
+      "test": "Hide faces. Who acts next? What does the sender see?"
     },
     {
       "id": "command",
       "cues": ["keyboard", "command", "terminal", "cli", "command line", "shortcut", "hotkey", "launcher", "tastatur", "befehl", "command palette", "shortcuts", "commands"],
-      "join": "Show one short, verified command taking effect.",
-      "idea": "Let someone try one action. Update the result as they type.",
-      "test": "Test mouse and keyboard. Copy verified commands only. Never change a visitor’s device."
+      "join": "Run one verified command.",
+      "idea": "Try one action. Update as they type.",
+      "test": "Test keys and mouse. Copy verified commands only. Never change a visitor’s device."
     },
     {
       "id": "search",
       "cues": ["search", "query", "lookup", "catalog", "knowledge", "archive", "suche", "durchsuchen", "filters", "searchable", "retrieval", "indexing"],
-      "join": "Track a word from search to match to source.",
-      "idea": "Try a real query. Follow one term into a passage long enough to judge the match.",
-      "test": "Test a missing fact about a known item. For scripted answers match the whole question. Keep the query editable on return."
+      "join": "Track one word into its source.",
+      "idea": "Try a real query. Show enough text to judge the match.",
+      "test": "Try a missing fact about a known item. Scripted answers must match the whole question. Keep the query editable."
     },
     {
       "id": "canvas",
       "cues": ["canvas", "prototype", "draw", "editor", "storyboard", "video editing", "design tool", "diagram", "sketch", "schneiden", "zeichnen", "prototyping", "drawing", "editing"],
-      "join": "Let the edit move an edge of the explanation.",
-      "idea": "Edit a real selection in place. Crop secondary tools before shrinking the work.",
-      "test": "Check handles against the result without hover."
+      "join": "Align text with the moving edge.",
+      "idea": "Edit in place. Crop tools before shrinking work.",
+      "test": "Check handles and result without hover."
     },
     {
       "id": "trigger",
       "cues": ["workflow", "automation", "trigger", "schedule", "automates", "recurring", "webhook", "webhooks", "webhook inspector", "webhook delivery", "delivery history", "event delivery", "pipeline", "sync", "automatisierung", "zeitplan", "integrations", "automate", "connectors"],
-      "join": "Pause just before. Let the visitor start it.",
-      "idea": "Follow an event to delivery. Separate attempts from outcomes.",
-      "test": "Keep the input. What changed? What is still pending?"
+      "join": "Pause before it runs.",
+      "idea": "Trace one event. Separate attempts from outcomes.",
+      "test": "Keep input. What changed? What’s pending?"
     },
     {
       "id": "decision",
       "cues": ["analytics", "insights", "monitor", "metrics", "reporting", "forecasts", "anomaly", "usage", "trends", "observability", "reports", "statistik", "auswertung"],
-      "join": "Trace the decision to one unexpected value.",
-      "idea": "Start from a choice. Open a surprising value to show the records behind it.",
-      "test": "Check range and units. Do the rows explain the number?"
+      "join": "Trace a choice to one outlier.",
+      "idea": "Start with a decision. Open an odd value to see its source.",
+      "test": "Check units and range. Do rows explain it?"
     },
     {
       "id": "history",
       "cues": ["history", "revisions", "undo", "diff", "snapshots", "versions", "versioning", "änderungen", "verlauf", "version control", "revision", "compare edits", "version history", "changelog", "rollback"],
-      "join": "Align unchanged parts. Enlarge the smallest key edit.",
-      "idea": "Enlarge an easy-to-miss edit in place. Give a direct way back to context.",
-      "test": "Can you spot it in a still and in grayscale?"
+      "join": "Align unchanged parts.",
+      "idea": "Enlarge one subtle edit in place. Give a way back.",
+      "test": "Visible in a still and in gray?"
     },
     {
       "id": "first-result",
       "cues": [],
-      "idea": "Lead with a first result a beginner can make. Keep the last step close.",
-      "test": "Pause at the end. Are purpose and first step clear?"
+      "idea": "Show a beginner’s first result beside the last step.",
+      "test": "Are purpose and first step clear at the end?"
     },
     {
       "id": "alternative",
       "cues": [],
-      "idea": "Show the step this tool replaces. Fill its space with a useful result.",
-      "test": "Never invent competitors, time saved or productivity numbers."
+      "idea": "Replace one old step with its result.",
+      "test": "Never invent competitors, gains or time saved."
     },
     {
       "id": "focus",
       "cues": [],
-      "idea": "Follow one named item to the detail a specialist needs. Keep it at reading size.",
-      "test": "Recompose for phones. Keep content, selection and focus."
+      "idea": "Follow one named item to a specialist detail. Keep it legible.",
+      "test": "Reflow for phones. Keep content, selection and focus."
     }
   ],
   "portfolio": [

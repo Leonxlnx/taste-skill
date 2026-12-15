@@ -451,6 +451,8 @@ function relevant(row, rows, facts) {
     case 'buildings':
     case 'gebäude':
       return !has('wayfinding');
+    case 'undo':
+      return !/ undo (it|the swap) /.test(facts) || !has('handoff');
     case 'shifts':
       return !has('investigate') || / (staff|team|workers?|crew|swap|assign|work|night|cover) /.test(facts);
     case 'walk':
