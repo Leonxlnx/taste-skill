@@ -248,6 +248,26 @@ assert.equal(fixed.id, event.id);
 assert(!fixed.prompt);
 assert.match(fixed.material, /real interface/);
 assert(!direct('software', 'Edit subtitle timing on a short film').prompt);
+// Put evidence of the tool before the subject of an optional illustration.
+// All twelve jobs need their own instruction, including the three fallbacks.
+const evidence = new Map(), subjects = new Set();
+for (const row of directions.software) {
+  const brief = row.cues[0] || 'Untitled';
+  for (let variant = 0; variant < 18; variant++) {
+    const d = direct('software', brief, { seed: 81, variant, invent: true });
+    const [job, subject] = d.prompt.split('try ');
+    assert.match(job, /^Show .+ at cover size\. Label the example\. If free to invent a demo, $/);
+    assert(!d.prompt.includes('undefined') && subject?.endsWith('.'));
+    assert.equal(evidence.get(d.id) || job, job);
+    evidence.set(d.id, job);
+    subjects.add(subject);
+  }
+  assert(evidence.has(row.id), row.id);
+}
+assert.equal(new Set(evidence.values()).size, directions.software.length);
+assert.equal(subjects.size, 18);
+assert.match(evidence.get('search'), /matching words in their source/);
+assert.match(evidence.get('trigger'), /change caused by one event/);
 const productViews = Array.from({ length: 10 }, (_, variant) =>
   direct('product', 'running shoe', { variant, media: 'model' }).study);
 assert.equal(new Set(productViews).size, 10);
@@ -868,6 +888,7 @@ for (const [kind, rows] of Object.entries(directions)) {
   if (['site','place'].includes(kind)) studies.push(...serviceFrames.keys(), ...fiction, ...sessionFrames.keys());
   if (['site','product'].includes(kind)) studies.push(...sizeFrames.keys());
   const details = [];
+  if (kind === 'software') details.push([...evidence.values()].sort(bySize)[0] + [...subjects].sort(bySize)[0]);
   if (kind === 'dashboard') details.push(direct(kind, edit, { media: 'photo' }).material);
   if (kind === 'site') {
     studies.push(...galleryFrames.keys());

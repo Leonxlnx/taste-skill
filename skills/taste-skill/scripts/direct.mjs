@@ -63,26 +63,26 @@ const studies = {
     'Join two parts in place to reveal the whole. Label illustrative steps.'
   ],
   software: [
-    framing('Fill the top with one detail. Set a low title where the crop ends. Pull back to the whole result.',
-      'Give that detail one clear color.'),
-    framing('Work one input in the center. Let the answer spread to both edges as you edit. Stack on a phone.',
-      'Take color from the answer.'),
-    framing('Bridge a tall seam with one object. Change its state as it crosses. Fit type to the outline.',
-      'Align both halves.'),
-    framing('Show the result between two lines of type. Widen that gap on use. Rejoin the title on phones.',
-      'Carry one ink across it.'),
-    framing('Stretch one familiar object across the frame. Tuck words into a corner. Work a part in place.',
-      'Use its background.'),
-    framing('Show the output someone would send. Let it run off the left edge. Follow one detail to a short pitch.',
-      'Keep the paper behind it.'),
-    framing('Center the shape of one result between offer and action. Pull back to see it in context.',
+    framing('Fill the top with one detail. End it at a low title. Pull back to the full result.',
+      'Give it one color.'),
+    framing('Put the input in the center. Spread its effect to both edges as you edit.',
+      'Color from the result.'),
+    framing('Carry a single result across a seam, showing what changed. Fit type to the outline.',
+      'Match both halves.'),
+    framing('Set the result between two lines of type. Widen that gap on use. Rejoin the title on phones.',
+      'Use one ink.'),
+    framing('Stretch the output across the frame. Tuck words into a corner. Work one part in place.',
+      'Keep its ground.'),
+    framing('Show the work as sent. Let it run off the left edge. Lead one detail back to its source.',
+      'Keep its paper.'),
+    framing('Center the result between offer and action. Pull back to see it in context.',
       'One vivid ink on open space.'),
-    framing('Align related samples down one edge. Open the selection across the rest.',
-      'Match the active sample to its detail.'),
-    framing('Trace one event from upper left to lower right. Set words in its wake. Stop where this tool matters.',
-      'Save color for that turn.'),
-    framing('Let a close-up slide under a narrow right margin of type. Give the tool full width below.',
-      'Draw one color into the margin.')
+    framing('Hold several related samples along one edge. Open the selected one across the rest.',
+      'Match its color.'),
+    framing('Run the action from upper left to lower right. Stop the title where the tool changes things.',
+      'Accent that turn.'),
+    framing('Set the title on the top edge of one wide close-up. Put the action in a gap inside it.',
+      'Share its light.')
   ],
   portfolio: [
     framing("Meet two works at a shared shape. Keep the join still as you switch.",
@@ -349,35 +349,50 @@ const sources = {
     'Two thin ellipses touching off center. Try one warm and one cool reflection from the room.'
   ],
   software: [
-    'A subtitler fitting a sentence into the last frames of a black and white film. Hold the cue beside its frame.',
-    'A passenger tracking a delayed connection. Borrow the rhythm and strong yellow field of a departure board.',
-    'A fabric buyer matching a cobalt swatch to a second dye lot. Let a change in the weave reveal the result.',
-    'A guide retrieving a contour map before losing signal. Carry the red route from the map into the evidence.',
-    'A teacher returning a corrected score. Let the graphite lines and one mark in green ink carry the change.',
-    'A family finding adjacent matinee seats. Use the actual row in a dark auditorium as the point of reference.',
-    'A rider looking for enough battery range. Map the exact trip in the green of a painted cycle lane.',
-    'A designer inspecting a variable typeface. Give a single changing word the scale of a street poster.',
-    'A team recovering a drawing. Use the difference between faded blueprint and new linework to identify the edit.',
-    'A photographer finding one negative on a contact sheet. Use the edge of the negative as the selection.',
-    'An engineer lining up two takes. Let one missing beat and a red recording light define the composition.',
-    'A broadcaster cueing a replay. Set the opening at the exact moment the ball crosses the white line on the court.',
-    'A technician loading a wind forecast. Set the evidence against the range of grays of a coastal sky.',
-    'A curator finding a faded inscription. Register the surviving letters with the modern transcription.',
-    'A dispatcher rerouting a collection. Follow a distinctive green crate from its new bay to the record.',
-    'A library reader reserving the last copy. Build the first view from the title on a red cloth spine.',
-    'A studio rendering another angle. Use the same polished steel object to make the difference self-evident.',
-    'A baker scaling a recipe for a full house. Let the actual rows of loaves change with the order.'
+    'a subtitler fitting the last line to the last frame of a black and white film',
+    'a passenger chasing a delayed connection on a yellow departure board',
+    'a fabric buyer checking a cobalt swatch against a new dye lot',
+    'a guide saving a contour map with a red route before losing signal',
+    'a teacher correcting a pencilled music score in green ink',
+    'a family finding seats together in a dark auditorium',
+    'a cyclist checking battery range against a painted green route',
+    'a designer testing variable type on a street poster',
+    'a team recovering a revision from a faded blueprint',
+    'a photographer locating a negative on a contact sheet',
+    'an engineer aligning two takes by the missing beat',
+    'a broadcaster cueing a replay at a court line',
+    'a technician loading a forecast of the coastal wind',
+    'a curator matching faded letters with a transcription',
+    'a dispatcher rerouting a green crate between bays',
+    'a reader reserving the last copy of a red clothbound book',
+    'a studio showing a polished steel object from another angle',
+    'a baker scaling a bread recipe by rows of loaves'
   ]
 };
 
-function invention(kind, seed, variant) {
+const evidence = {
+  'time-cost': 'the wait that delayed a result',
+  'before-after': 'one detail before and after',
+  'handoff': 'the change under review',
+  'command': 'one action and its output',
+  'search': 'the matching words in their source',
+  'canvas': 'one edited detail',
+  'trigger': 'the change caused by one event',
+  'decision': 'a finding beside its source',
+  'history': 'an edit and what it replaced',
+  'first-result': 'one completed task',
+  'alternative': 'one task with fewer steps',
+  'focus': 'one selection back in context'
+};
+
+function invention(kind, seed, variant, id) {
   const choices = sources[kind];
   if (!choices) return;
-  const source = ranked(choices, 'source\n' + seed, s => s)[variant % choices.length];
+  const source = ranked(choices, 'source\n' + seed, s => kind === 'software' ? choices.indexOf(s) : s)[variant % choices.length];
   if (kind === 'portfolio') return 'Only for a requested graphic study. Label the proposal. Keep it legible in use. ' + source;
   return kind === 'product'
     ? 'For a fictional design only, commit to this silhouette and setting. Show use without the obvious prop. ' + source
-    : 'If free to invent a demo, show this at cover size. Label the example. Explain it below. ' + source;
+    : 'Show ' + evidence[id] + ' at cover size. Label the example. If free to invent a demo, try ' + source + '.';
 }
 
 const material = {
@@ -562,7 +577,7 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
     media === 'photo' && !['dashboard', 'software'].includes(kind) ? photos : studies[kind];
   // Keep these slots stable when their instructions change.
   const frames = ranked(modes, 'view\n' + project, s => modes.indexOf(s));
-  const prompt = invent && !choice.studies && invention(kind, project, variant);
+  const prompt = invent && !choice.studies && invention(kind, project, variant, choice.id);
   const frame = frames[variant % frames.length];
   // Supplied material takes priority.
   const examples = !media && choice.studies;
