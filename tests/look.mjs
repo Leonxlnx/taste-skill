@@ -112,6 +112,19 @@ const below = { heading: [5, 10, 90, 10], media: [0, 34, 100, 22] };
 const cropped = { heading: [4, 12, 92, 11], media: [-40, 32, 180, 23] };
 assert.match(compareLayouts(duo(broad, below), duo(dark, cropped)).reason, /wide visual/);
 assert(!compareLayouts(duo(broad, below), duo(dark, { ...cropped, media: [5, 61, 90, 22] })).inspect);
+// Same lead and flanking pieces. The titles, accent and page lengths differ.
+const ab = { heading: [5, 12, 90, 7], media: [34, 27, 33, 66], spread: [[5, 36, 24, 49], [34, 27, 33, 66], [71, 36, 24, 49]] };
+const ba = { heading: [4, 13, 27, 11], media: [33, 13, 34, 68], spread: [[4, 26, 27, 54], [33, 13, 34, 68], [69, 26, 27, 54]] };
+const rowOfThree = duo(ab, { heading: [5, 17, 90, 9], media: [11, 36, 77, 45] });
+const broadLead = { heading: [5, 13, 90, 9], media: [5, 35, 90, 52] };
+const newRow = (spread, p = broadLead) => compareLayouts(rowOfThree, duo({ ...ba, spread }, p));
+assert.match(newRow(ba.spread).reason, /visuals in a row/);
+for (const spread of [undefined, [], [null, null, null], 5, [ab.media], ba.spread.slice(1),
+  [ba.spread[0], 'image', ba.spread[2]], ba.spread.toReversed(), [...ba.spread, ba.media]])
+  assert(!newRow(spread).inspect, 'different or missing visual row');
+for (const media of [null, [5, 10, 90, 52], [5, 35, 90, 25], [0, 0, 100, 100], [5, 35, 51, 52]])
+  assert(!newRow(ba.spread, { ...broadLead, media }).inspect, 'phone presentation changed');
+
 // Repainted HTML demos. The widest row can sit next to a second object
 // on a desktop. The same row can move down on a phone when the text wraps.
 const rows = duo(
@@ -856,6 +869,21 @@ try {
     assert.equal(held.views[0].shape.tones.length, 24);
     assert(!held.views[1].shape.tones);
     console.log('ok - scroll strip distinguishes a held picture from motion inside the same box');
+
+    // Each SVG has a wrapper with the same box. Neither it nor the tiny mark
+    // should add any evidence to the comparison. Omit a layered layout.
+    const trio = '<h1>Costume design</h1><main>' + [1, 2, 3].map(() =>
+      '<div role="img" aria-label="Sample"><svg width="100%" height="100%"><rect width="100%" height="100%" fill="navy"/></svg></div>'
+    ).join('') + '</main><svg width="24" height="24"></svg>' +
+      '<style>main{display:flex;align-items:center;justify-content:space-between;width:90vw;margin:4vh auto}' +
+      'main div{width:24vw;height:49vh}main div:nth-child(2){width:33vw;height:66vh}</style>';
+    write('trio.html', trio);
+    await run(['trio.html', '--at', '1440', '--name', 'trio'], 0);
+    const group = read('trio').views[0].shape.spread;
+    assert.deepEqual(group.map(([, , w, h]) => [w, h]), [[24, 49], [33, 66], [24, 49]]);
+    write('overlay.html', trio + '<style>main div:first-child{transform:translateX(20vw)}</style>');
+    await run(['overlay.html', '--at', '1440', '--name', 'overlay'], 0);
+    assert(!read('overlay').views[0].shape.spread);
 
     // Everything below the opening is subject to the same visual review.
     const copy = '<p>A workshop for families choosing when to visit the centre.</p>';

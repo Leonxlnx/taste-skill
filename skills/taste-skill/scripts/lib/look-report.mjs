@@ -318,6 +318,16 @@ function responsiveOpening([a, b], [c, d]) {
     return 'Same large title above a wide control at both sizes. Compare what people see before they interact.';
   if (!shapes.every(s => valid(s.media))) return;
   const center = ([x, y, w, h]) => [x + w / 2, y + h / 2];
+  // A central picture and its neighbors can stay in place while the title
+  // moves into a corner. Require the same lead on a phone as well.
+  const panelRow = r => Array.isArray(r) && r.length >= 2 && r.length <= 5 && r.every(valid);
+  if (panelRow(a.spread) && panelRow(b.spread) && a.spread.length === b.spread.length &&
+      a.spread.every((box, i) => {
+        const peer = b.spread[i];
+        return alike(box.slice(2), peer.slice(2), 8, 2) && Math.abs(box[0] - peer[0]) <= 5 && Math.abs(box[1] - peer[1]) <= 15;
+      }) && Math.min(c.media[2], d.media[2]) >= 70 && Math.min(c.media[3], d.media[3]) >= 25 &&
+      alike(center(c.media), center(d.media), 6, 2) && Math.abs(c.media[3] - d.media[3]) <= 8)
+    return 'Same large visuals in a row on desktop and a single lead in the same place on a phone. Compare the sequence before changing the type.';
   const stacked = ({ heading: [, y, , h], media: [left, top, width, height] }) =>
     left <= 10 && left + width >= 90 && height >= 16 && top >= y + h - 2;
   if (!stacked(c) || !stacked(d) || !alike(center(c.media), center(d.media), 6, 2) ||

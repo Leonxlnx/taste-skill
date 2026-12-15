@@ -537,10 +537,24 @@ export function inspectPage({ width, kind, full = false, offline = false }) {
     const r = rect(el);
     return [r.left / innerWidth, r.top / height, r.width / innerWidth, r.height / height].map(v => Math.round(100 * v));
   };
+  // In a broad row, the largest image alone can miss the relation between the pieces.
+  // Merge image wrappers. Skip overlays, thumbnail strips and partial slivers at edges.
+  const row = [];
+  if (width === 1440 && !ui) for (const [el, r] of layers) {
+    if (r.width < .16 * width || r.width > .72 * width || r.left < -5 || r.right > width + 5 ||
+        Math.min(r.bottom, height) - Math.max(r.top, 0) < .24 * height) continue;
+    const b = box(el);
+    if (!row.some(a => a.every((v, i) => Math.abs(v - b[i]) <= 1))) row.push(b);
+    if (row.length > 5) break;
+  }
+  row.sort((a, b) => a[0] - b[0]);
+  const spread = row.length >= 2 && row.length <= 5 && row.every(([x], i) => !i || x >= row[i - 1][0] + row[i - 1][2] - 1) &&
+    Math.min(...row.map(r => r[1] + r[3])) - Math.max(...row.map(r => r[1])) >= 20;
   const sections = rendered('main > section, body > section, main > article');
   const headline = title && text(title);
   const shape = {
     ...(full && !ui && { bands: bands.slice(0, 40) }),
+    ...(spread && { spread: row }),
     heading: box(title),
     ...(headline && /[?？]$/.test(headline) ? { question: true, numbered: /\p{Nd}/u.test(headline) } : {}),
     media: visual && area(visual) > 0.04 * height * innerWidth ? box(visual) : null,
