@@ -220,6 +220,16 @@ node "<skill>/scripts/layout.mjs" hill.webp --keep 42,20,56,82 --title "Field wo
 
 Open `.taste-skill/layout/study/pairs.jpg` or the adjacent `index.html`. Edit the type, switch sizes, show the subject bounds or inspect a view at full resolution. Save one placement to JSON. Crop CSS includes the picture frame and any contrast fades. Position the live text in your own layout. Check legibility in the page, including between sizes. A solid margin keeps text off an unsuitable picture. The local board contains a preview of your image. Keep client work private.
 
+**Build a gradient from the subject.** A folded sheet, a beam through glass or a concert at dusk may have a useful color transition. Leave it out when it competes with the work. Pass two to six colors from base to highlight.
+
+```sh
+node "<skill>/scripts/gradient.mjs" 261022,981f2a,ee5931,ffc657,fff7e7 --shape fold --at low-left --angle 349 --seed 628
+```
+
+Open `.taste-skill/gradient/study/index.html`. Edit the colors, drag the light or set its position with X and Y. The command writes two PNGs, a CSS file and a JSON recipe. Download edited versions from the page. Put the PNGs beside the CSS file and give a full screen section the class `taste-surface`. This works without a canvas or extra JavaScript on the site.
+
+Use `--at` only for text. The tool reserves a flat area at each size and reports the [contrast ratio](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) of black or white against that area. Keep the letters inside its bounds. Check the real type and any overlapping content on both screens. The sample text and guides stay out of the images.
+
 **Try five directions that fit.** The [style selector](skills/taste-skill/scripts/style.mjs) starts with the task and material. It samples up to twelve compatible ideas from [56 site and 20 dashboard directions](skills/taste-skill/library/styles.json). Use `--all` for the whole matching set or `--single` for one supplied work. Keep about five that the actual brief and material support. A shortlist can be shorter when the job is specific.
 
 ```bash

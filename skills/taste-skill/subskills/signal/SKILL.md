@@ -11,4 +11,6 @@ Pick a result the visitor can recognise in three seconds. Show one instance at t
 
 **Give motion a job.** A color boundary or playhead should line up with a change in the material. Connect it to the real value. Stop on pause, allow a reset and expose an equivalent static result. Keep sound off until requested.
 
+**Only when light or color demonstrates something.** Take two to six colors from the sample. Try `node "<skill>/scripts/gradient.mjs" 13232a,207271,f5dc92 --shape prism --at mid-left`. Replace the colors, shape and text position. Inspect both PNGs. Keep real text in the reserved area and test every frame. Prefer a plain surface behind a working tool.
+
 On a phone keep the active control and result together. Test missing values, long names and a wrong input. Check units, ranges, originality of the source and keyboard access.

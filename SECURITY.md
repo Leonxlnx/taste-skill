@@ -32,6 +32,8 @@ The repository build command `node tools/pack.mjs` writes two versioned skill ZI
 
 The optional repository tool `node tools/lineup.mjs` reads two to 26 explicitly supplied local JSON reports of up to 2 MB each. It replaces `.taste-skill/lineup.html` in the current folder. This offline page contains selected layout measurements and comparison results. It omits page text, input values, file paths and screenshots. Treat the measurements as private if the layout itself is private.
 
+`gradient.mjs` takes colors and geometry on the command line. It writes two PNGs, a stylesheet, a JSON recipe and a standalone editor under `.taste-skill/gradient/`. The editor can download a new image or stylesheet on request. Sample text stays in that tab and is excluded from all exports.
+
 `layout.mjs` uses a blank offline browser tab on the same pipe. It reads a trusted local raster file up to 12 MiB and optionally a bundled font. It writes the words, placements, a comparison and a local HTML editor under `.taste-skill/layout/`. The board contains a re-encoded preview of your picture, your text and the selected font with its notice. Keep private boards out of public folders. Edits live in that tab and export on request.
 
 `look.mjs --assets` previews up to 24 local images, fonts and clips (including up to four MP4 or WebM files) in a blank offline browser tab. It starts no project server. It reads the named directory only, skips hidden names, links and files over 12 MiB, and caps the total at 48 MiB. Outputs include `sources.jpg`, `fonts.json` and `films.json` as applicable. `--cover` uses the image number and subject bounds you supply to write `cover.jpg` and `cover.json`. Originals stay unchanged.
