@@ -81,4 +81,12 @@ Compare the *whole page* at small scale. Two independent builds at 41bd1744 got 
 
 The product prompt about an opening now asks for an example of use in the gap. It used to suggest a person or place. The ten product views, ten photo views and ten exhibition views keep their slots across the wording pass. In the 810-call direction sample, 94 outputs got shorter and none got longer. The concept IDs stayed the same. These are prompt checks. Review the actual pages separately.
 
+## With a text editor alone
+
+Try a software landing page with an open sample and no supplied assets. Use plain HTML, CSS and JavaScript with no image, font, preview or code execution during construction. Try fresh folders ending in g, n and s. Keep the same brief. This tests missing tools. Use a separate comparison to assess a different model.
+
+In a tracing demo, changing just the example to groceries, news or delivery still left all three openings dominated by a timing chart. Describing the framing of an object helped separate the cover and demo. Two of the three were still the same split. In a follow-up trial, the folder letter changed the spatial relationship of the subject, heading and action. One builder put a gift card between words, another set a notebook between two areas of copy and the third put a label to the right of the heading. The last missed the intended full-width surface. The phone menu in the second needed work. Inspect the openings with names hidden and check the rest of the scroll independently.
+
+For a second test with tools, hire out six pieces of seating for a shoot. One selection contains two chairs. Let a buyer try them against a room width and gap. Inspect the effect of adding a chair at the top after calculating a three-day request. Compare how much space the decision gets with a catalogue entry. One build that started from the decision offered alternatives that fit beside the first choice, then a camera crop. Both still opened on yellow. Check the promised width and the actual picture separately.
+
 These are small, model-built trials. Repeat with an unfamiliar client before keeping a change. A successful example can hide the same default layout in the next job.
