@@ -38,7 +38,7 @@ Without Node, use the last Latin letter of the project name or brief for an open
 
 **Full websites, landing pages and portfolios.** Build at least **eight distinct sections** unless asked for less. Give each visitor question a different proof. Include the opening. Count a gallery, comparison, form or tool once. Exclude navigation, breaks, notes, credits, footer and dialogs.
 
-**Storyboard.** Draw the hardest answer first. Show a constraint in context. Change scale when it matters. Make one view midway worth sharing by itself. Short answers can take one line.
+**Storyboard.** Design the hardest answer first. Show a constraint in context. Let one detail fill the screen halfway down. Short answers can take one line.
 
 **Opening.** Align type to an edge of the subject. Show one fact in action. Let the next scroll explain it. Recompose unrelated columns. Skip stock symbols.
 
@@ -46,7 +46,7 @@ Show a useful example before input. Keep controls and effects together on phones
 
 **Software.** Build the opening around one result. Hide the title. Can you tell what the tool does? Carry that result into the demo. Plain CSS works. Keep charts and playback below unless requested.
 
-**Portfolio.** Show the maker’s role beside the work. Label proposals. Keep proportions, credits and contact. Browse by sight or name. After shortlisting, browse again and recheck the draft.
+**Portfolio.** Show the maker’s role. Label proposals. Keep proportions, credits and contact. Browse by sight or name. Change viewpoint, distance and layout for the second project. Recheck the draft after editing.
 
 **Dashboard.** Start inside the task. Pair each answer with evidence. Put the effect of an edit beside the control. Keep labels, values and units together at reading size. Use supplied previews. Explain blocks. Reconcile filters and totals. Restore focus and position. No section quota.
 
