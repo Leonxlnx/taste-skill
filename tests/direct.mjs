@@ -237,6 +237,7 @@ assert.equal(intros.size, 0);
 const archive = direct('software', 'AI search across documents');
 assert.equal(archive.id, 'search');
 assert.match(archive.test, /missing fact about a known item/);
+assert.match(archive.test, /match the whole question/);
 const webhook = 'inspect and retry one failed webhook delivery';
 const event = direct('software', webhook, { type: true, invent: true });
 assert.equal(event.id, 'trigger');

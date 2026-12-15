@@ -123,7 +123,7 @@
       "cues": ["search", "query", "lookup", "catalog", "knowledge", "archive", "suche", "durchsuchen", "filters", "searchable", "retrieval", "indexing"],
       "join": "Track a word from search to match to source.",
       "idea": "Try a real query. Follow one term into a passage long enough to judge the match.",
-      "test": "Ask for a missing fact about a known item. Keep the query editable and allow return."
+      "test": "Test a missing fact about a known item. For scripted answers match the whole question. Keep the query editable on return."
     },
     {
       "id": "canvas",
