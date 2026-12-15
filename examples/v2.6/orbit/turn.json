@@ -1,0 +1,16 @@
+[
+  ["scroll",".diagram"],
+  ["drag",".wheel:has(#months)",64,19,36,19],
+  ["see","#readout","23 November"],
+  ["key","ArrowRight"],
+  ["see","#readout","23 December"],
+  ["key","Shift+Tab"],
+  ["see",".wheel:has(#days):focus"],
+  ["key","End"],
+  ["see","#readout","31 December"],
+  ["key","Tab"],
+  ["key","Home"],
+  ["see","#readout","31 January"],
+  ["key","ArrowRight"],
+  ["see","#readout","29 February"]
+]

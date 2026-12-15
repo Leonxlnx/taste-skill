@@ -1,6 +1,6 @@
-# Four projects from Taste Skill 2.6 trials
+# Five projects from Taste Skill 2.6 trials
 
-These are browser screenshots of working sites for fictional clients. They show four selected results from development. Each agent received a brief, a direction from `direct.mjs`, the design and writing instructions, and a local typeface. The drawings are made in code. The examples stay outside the portable packages.
+These are browser screenshots of working sites for fictional clients. We selected five examples from development. Each agent received a brief, a direction from `direct.mjs`, the design and writing instructions, and a local typeface. The drawings are made in code. The examples stay outside the portable packages.
 
 ## Ink Club
 
@@ -27,6 +27,37 @@ Open `.taste-skill/look/ink-layout/page.jpg` to see the whole page at two widths
 
 To watch the interaction, change `--full --edges --name ink-layout` to `--quick --motion task --name ink-film`. Open [the viewer](../../tools/replay.html) locally and drop in both WebP files from `.taste-skill/look/ink-film/`. Choose **Pin frame**, then step forward with **Next**. Inspect the corners as the ink moves.
 
+## Orbit
+
+[Open the calendar source](orbit/index.html) or open `examples/v2.6/orbit/index.html` in your browser from a local checkout. The calendar uses the same local font as Ink Club. The final step makes a draft you can copy. It cannot send an order.
+
+![A red paper desk calendar with 23 and Sep showing through two cutouts above brass pins](orbit.jpg)
+
+Tap the day. Watch the old and new numbers turn around the same pin. Scroll down to the wheels. Drag one by its rim, tap a label or use the arrow keys. Try 31 January, then move the month forward. This calendar has no year, so it stops at 29 February.
+
+Pick cobalt, add a note and scroll through the postage section. Does the right calendar go into the envelope? Scroll back to unpack it. If you prefer reduced motion, the envelope stays open. Check the date, note and £27 total in **Preview email**.
+
+<details>
+<summary>Read the client brief, with the demo address omitted</summary>
+
+Please build a complete site for Orbit, a perpetual desk calendar by Leaf Press in Bristol. The day and month turn on separate paper wheels. Only the chosen number and month show through the two cutouts on the front. Turn them by hand to change the date. Each calendar is 19 cm wide, 14 cm tall, 6 cm deep on the desk. It folds flat to post. We print it in tomato red or cobalt on 600 gsm board. It costs £24. One calendar fits one envelope. UK post is £3 per envelope. We can set it to a date before we send it as a gift and write a note of up to 100 characters on the back, both free. It has no year. Let a visitor try it, pick a colour and a meaningful date, preview their note and prepare an email to order one. We confirm by email. No money changes hands on the site. We have no photos. Please draw the product in code and use everyday British English.
+
+</details>
+
+To check [the order](orbit/steps.json) and [the wheels](orbit/turn.json) from a clean checkout, use the same setup as Ink Club. Each task starts with a fresh calendar.
+
+```sh
+node skills/taste-skill/scripts/look.mjs examples/v2.6/orbit/index.html --root . --kind product --task examples/v2.6/orbit/steps.json --task examples/v2.6/orbit/turn.json --full --edges --name orbit-layout
+```
+
+Open `.taste-skill/look/orbit-layout/task-2.jpg`. On phones the day wheel surrounds the month wheel. After the first three steps the readout should say **23 November**. Follow the focus ring when the task switches wheels.
+
+```sh
+node skills/taste-skill/scripts/look.mjs examples/v2.6/orbit/index.html --root . --kind product --task examples/v2.6/orbit/turn.json --quick --motion task --name orbit-film
+```
+
+Drop both WebP files from `.taste-skill/look/orbit-film/` into [the viewer](../../tools/replay.html). To watch the date turn inside the opening windows, use `steps.json` in place of `turn.json` and change the output name.
+
 ## Exit West
 
 ![A green and yellow library sign hangs above a staircase and projects into the margin of a design portfolio](exit.jpg)
@@ -47,4 +78,6 @@ The museum recorded 290 more starts in March. The chart accounts for the change 
 
 ## What changed during the trials
 
-Codex built these four sites. Ink Club and Rail went through a second pass after a visual review. Exit West and Hörraum are first drafts under different development versions of the skill. The images are unedited desktop captures at 1440 × 900. The runnable copy of Ink Club uses the shared font path, a demo tab title and a search indexing opt-out. The other three entries are screenshots. Running the skill again with the same brief can produce a different site.
+Codex built these five sites. Ink Club and Rail went through a second pass after a visual review. The runnable copy of Ink Club uses the shared font path, a demo tab title and a search indexing opt-out. Orbit grew from a test of a close-up opening. We then added direct control of both wheels, the moving paper under the windows and the envelope sequence. We also changed the email action to a local preview.
+
+Exit West and Hörraum are first drafts under different development versions of the skill. These two sites and Rail appear as screenshots only. All five images are unedited desktop captures at 1440 × 900. Running the skill again with the same brief can produce a different site.

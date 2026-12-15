@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Orbit perpetual desk calendar · Taste Skill demo</title>
+  <link rel="stylesheet" href="../../../skills/taste-skill/assets/fonts/public-sans/font.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#colour">Skip to calendar options</a>
+
+  <!-- The same printed front appears at different scales. -->
+  <template id="face">
+    <div class="board">
+      <div class="grip left"></div>
+      <div class="grip right"></div>
+      <div class="printed" aria-hidden="true">Orbit</div>
+      <div class="window number"><span>23</span></div>
+      <div class="window name"><span>Sep</span></div>
+      <i class="pin first"></i><i class="pin second"></i>
+      <svg class="paths" viewBox="0 0 1000 240" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <ellipse cx="500" cy="106" rx="429" ry="81" transform="rotate(-6 500 106)"/>
+        <ellipse cx="500" cy="106" rx="429" ry="81" transform="rotate(6 500 106)"/>
+        <circle cx="500" cy="106" r="44" fill="currentColor"/>
+        <circle cx="167" cy="92" r="14" fill="currentColor"/>
+        <circle cx="801" cy="195" r="10" fill="currentColor"/>
+      </svg>
+    </div>
+  </template>
+
+  <header>
+    <a class="press" href="#top">Leaf Press</a>
+    <span>Bristol</span>
+    <nav aria-label="Main">
+      <a href="#wheels">How it works</a>
+      <a href="#size">Size</a>
+      <a href="#order">Your order</a>
+    </nav>
+  </header>
+
+  <main>
+    <noscript>Turn on JavaScript to try the calendar and preview an order.</noscript>
+    <section class="intro" id="top">
+      <div class="stage">
+        <div class="frame">
+          <div class="title">
+            <h1>Orbit<span>Perpetual desk calendar</span></h1>
+            <p class="price">£24<span>£3 UK post</span></p>
+          </div>
+          <div class="product" id="try"></div>
+          <div class="start">
+            <p>Tap the day or month to change it.</p>
+            <a class="button" href="#colour">Choose yours</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wheels columns wrap" id="wheels">
+      <div class="copy">
+        <h2>Two paper<br>wheels</h2>
+        <p>Drag a wheel or tap a number or month. The marks at the top show the date you’ll see through the cut-outs.</p>
+        <div class="turn">
+          <button class="outline" type="button" id="turn">Turn both wheels</button>
+          <output id="readout">23 September</output>
+        </div>
+      </div>
+      <div class="diagram" role="group" aria-label="Set the calendar date">
+        <div class="wheel" tabindex="0" role="slider" aria-label="Day" aria-valuemin="1" aria-valuemax="30" aria-valuenow="23"><div class="ring" id="days" aria-hidden="true"></div></div>
+        <div class="wheel" tabindex="0" role="slider" aria-label="Month" aria-valuemin="1" aria-valuemax="12" aria-valuenow="9"><div class="ring" id="months" aria-hidden="true"></div></div>
+      </div>
+    </section>
+
+    <section class="measure" id="size">
+      <div class="wrap">
+        <h2>On your desk</h2>
+        <div class="drawings">
+          <div class="elevation">
+            <div class="front" aria-hidden="true">
+              <b class="num">23</b><b class="mon">Sep</b>
+              <svg viewBox="0 0 1000 220" fill="none" stroke="currentColor" stroke-width="4">
+                <ellipse cx="500" cy="106" rx="429" ry="81" transform="rotate(-6 500 106)"/>
+                <ellipse cx="500" cy="106" rx="429" ry="81" transform="rotate(6 500 106)"/>
+                <circle cx="500" cy="106" r="44" fill="currentColor"/>
+              </svg>
+            </div>
+            <span class="height">14 cm tall</span>
+            <span>19 cm wide</span>
+          </div>
+          <div class="side">
+            <svg viewBox="0 0 60 140" aria-hidden="true">
+              <path d="M1 139 30 1l29 138H1Z M30 1l22 136 M3 131h54"/>
+            </svg>
+            <span>6 cm deep</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="colour columns" id="colour">
+      <div class="ink" aria-hidden="true"><div class="product"></div></div>
+      <div class="copy">
+        <h2>Pick a colour</h2>
+        <p>We print Orbit on 600 gsm board in Bristol.</p>
+        <fieldset>
+          <legend class="sr">Ink colour</legend>
+          <label><input id="red" type="radio" name="colour" value="Tomato red" checked>Tomato red</label>
+          <label><input id="blue" type="radio" name="colour" value="Cobalt">Cobalt</label>
+        </fieldset>
+        <a class="under" href="#date">Choose a date</a>
+      </div>
+    </section>
+
+    <section class="date" id="date">
+      <div class="wrap">
+        <h2>Set a date</h2>
+        <p>There’s no year on Orbit. Turn it each morning or leave a favourite date on show.</p>
+        <div class="selectors">
+          <label>Day<select id="day"></select></label>
+          <label>Month<select id="month"></select></label>
+        </div>
+        <p class="adjustment" role="status"></p>
+        <label class="check">
+          <input type="checkbox" checked id="preset">
+          <span>Set my calendar to <b class="chosen">23 September</b> before posting, free of charge.</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="gift columns wrap" id="gift">
+      <div class="copy">
+        <h2>A note on the back</h2>
+        <p>We can write a message on the back for free.</p>
+        <label for="note">Gift note (optional)</label>
+        <textarea rows="4" id="note" aria-describedby="limit truncate"></textarea>
+        <div class="count">
+          <span id="limit">Up to 100 characters</span>
+          <output for="note" id="count">0 / 100</output>
+        </div>
+        <p id="truncate" role="status"></p>
+        <a class="under" href="#order">Check your order</a>
+      </div>
+      <figure>
+        <div class="back">
+          <i class="pin first"></i><i class="pin second"></i>
+          <p id="preview" tabindex="0"></p>
+          <small>Leaf Press &nbsp; Bristol</small>
+        </div>
+        <figcaption>Example gift note</figcaption>
+      </figure>
+    </section>
+
+    <section class="post" id="post">
+      <div class="wrap columns">
+        <div class="envelope" aria-hidden="true">
+          <div class="letter product"></div>
+          <div class="pocket"></div>
+        </div>
+        <div class="copy">
+          <h2>It folds flat<br>for the post</h2>
+          <p>We send each calendar in its own envelope. UK postage is £3 per calendar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="wrap columns">
+      <div class="copy">
+        <h2>Your order</h2>
+        <p>Check your choices, then preview the email. This demo can’t send orders or take payments.</p>
+        <div class="product" aria-hidden="true"></div>
+      </div>
+      <div class="summary">
+        <dl>
+          <div><dt>1 × Orbit desk calendar</dt><dd>£24</dd></div>
+          <div><dt id="tone">Tomato red</dt><dd><a href="#colour">Edit colour</a></dd></div>
+          <div><dt id="setting"></dt><dd><a href="#date">Edit date</a></dd></div>
+          <div><dt id="writing"></dt><dd><a href="#gift">Edit note</a></dd></div>
+          <div><dt>UK post (1 envelope)</dt><dd>£3</dd></div>
+          <div class="total"><dt>Total with UK post</dt><dd>£27</dd></div>
+        </dl>
+        <button class="button" id="prepare" type="button">Preview email</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Leaf Press, Bristol</strong>
+    <span>Taste Skill demo</span>
+  </footer>
+
+  <dialog aria-labelledby="emailTitle">
+    <button class="close" type="button">Close</button>
+    <h2 id="emailTitle">Your email</h2>
+    <p>This is a sample order. You can copy it. Nothing will be sent.</p>
+    <textarea id="draft" rows="10" readonly aria-label="Order email"></textarea>
+    <div class="actions">
+      <button id="copy" class="button" type="button">Copy draft</button>
+    </div>
+    <p role="status" id="copied"></p>
+  </dialog>
+</body>
+</html>

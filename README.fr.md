@@ -62,7 +62,7 @@
 
 **Taste Skill 2.6** est une version expérimentale pour les sites web, les pages de destination, les fiches produit, les portfolios et les tableaux de bord. L’agent part du brief pour proposer une direction visuelle, la réalise avec les outils du projet et vérifie le résultat dans un navigateur. [Instructions pour l’agent](skills/taste-skill/SKILL.md)
 
-**Essayez l’atelier d’impression.** Dans les [exemples de la version 2.6](examples/v2.6/README.md), choisissez deux encres, alignez les couches et enregistrez votre affiche. Les quatre captures montrent des sites fonctionnels réalisés pendant les essais.
+**Essayez l’atelier d’impression et le calendrier de bureau.** Dans les [exemples de la version 2.6](examples/v2.6/README.md), alignez les deux couleurs de l’affiche ou tournez les disques pour choisir une date. Les quatre captures montrent des sites fonctionnels réalisés pendant les essais.
 
 <table>
   <tr>

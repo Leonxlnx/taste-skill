@@ -62,7 +62,7 @@
 
 **Taste Skill 2.6** is an experimental frontend design skill for websites, product and landing pages, portfolios and web dashboards. It works in the project’s own stack. A short local command draws one design experiment from the brief. The agent builds the idea and checks the result in a browser.
 
-**Try the poster workshop** in the [2.6 examples](examples/v2.6/README.md). Change two printing inks, line up the layers and save the result. The four screenshots below come from working sites built during development. [Read the skill](skills/taste-skill/SKILL.md) or [build the compact package](#try-26).
+**Try the poster workshop and desk calendar** in the [2.6 examples](examples/v2.6/README.md). Line up two printing inks or turn the wheels to set a date. The four screenshots below come from working sites built during development. [Read the skill](skills/taste-skill/SKILL.md) or [build the compact package](#try-26).
 
 <table>
   <tr>

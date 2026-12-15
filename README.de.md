@@ -62,7 +62,7 @@
 
 **Taste Skill 2.6** ist eine experimentelle Version für Websites, Landingpages, Produktseiten, Portfolios und Web-Dashboards. Der Agent entwickelt aus dem Briefing eine Gestaltungsidee, setzt sie im vorhandenen Projekt um und prüft das Ergebnis im Browser. [Anleitung für den Agenten](skills/taste-skill/SKILL.md)
 
-**Probiere die Druckwerkstatt aus.** In den [Beispielen für 2.6](examples/v2.6/README.md) kannst du zwei Farben wählen, die Druckschichten ausrichten und das Plakat speichern. Die vier Screenshots zeigen funktionierende Seiten aus den Tests.
+**Probier die Druckwerkstatt und den Tischkalender aus.** In den [Beispielen für 2.6](examples/v2.6/README.md) kannst du zwei Druckfarben ausrichten oder die Papierscheiben auf dein Wunschdatum drehen. Die vier Screenshots zeigen funktionierende Seiten aus den Tests.
 
 <table>
   <tr>
