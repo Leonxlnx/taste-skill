@@ -166,21 +166,29 @@ try {
       '<button id="first">Start</button><div style="height:130vh"></div>' +
       '<section style="height:180px;overflow:auto"><div style="height:115vh"></div>' +
       '<button disabled id="pay">Ready to copy</button><div style="height:72vh"></div></section>' +
-      '<div style="height:115vh"></div><button id="end">Return</button>' +
+      '<div style="height:115vh"></div><a id="letter" href="mailto:hello@studio.example">Draft</a>' +
+      '<div style="height:118vh"></div><button id="end">Return</button>' +
       '<script>document.getElementById("end").onclick=e=>{e.target.textContent="Changed"}</script>';
     fs.writeFileSync(path.join(root, 'later.html'), later);
     const readBelow = another('read', [['scroll','#pay'],['see','#pay:disabled','Ready to copy'],
+      ['scroll','#letter'],['see','#letter[href^="mailto:"]','Draft'],
       ['scroll','#end'],['see','#end','Return'],['tap','#end'],['see','#end','Changed']]);
     const noMove = another('no-move', [['see','#pay:disabled']]);
     const multiple = another('multiple', [['scroll','button'],['see','#first']]);
     const scrolled = await test(['later.html','--quick', ...readBelow, ...noMove, ...multiple, '--json'], 1);
     for (const v of JSON.parse(scrolled.stdout).views) {
-      assert.deepEqual(v.tasks.map(t=>t.completed), [6,0,0]);
+      assert.deepEqual(v.tasks.map(t=>t.completed), [8,0,0]);
       assert(v.findings.some(f => f.code === 'task' && /outside the view/.test(f.what)));
-      assert.deepEqual(v.tasks[0].checkpoints, [2,4,6]);
+      assert.deepEqual(v.tasks[0].checkpoints, [2,4,6,8]);
       assert.equal(v.findings.filter(f => f.code === 'task' && f.level === 'fix').length, 2);
     }
-    console.log('ok - scroll nested content without activation, preserve visible checks and reject ambiguity');
+    const activate = another('activate', [['scroll','#letter'], ['tap','#letter'], ['see','#first']]);
+    const links = await test(['later.html','--quick', ...activate, '--json'], 1);
+    for (const v of JSON.parse(links.stdout).views) {
+      assert.equal(v.task.completed, 1);
+      assert(v.findings.some(f => f.code === 'task' && /Use a local control/.test(f.what)));
+    }
+    console.log('ok - scroll nested content, inspect a mail link without activating it and reject ambiguous targets');
 
     const sheets = files => {
       for (const name of files) {

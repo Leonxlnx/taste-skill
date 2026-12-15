@@ -160,11 +160,11 @@ async function locate({ step, center }) {
   const styled = el => el?.matches('input[type="radio"],input[type="checkbox"]') && el.labels?.length;
   if (!target) return reason(matches.length === 1 && styled(matches[0]) ? labelHint :
     'No visible target. Check the selector and responsive state.');
-  if (blocked(target) || blocked(target.control)) return reason('Use a local control. Links, files, password fields and submissions are excluded.');
   if (op === 'scroll') {
     target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
     return {};
   }
+  if (blocked(target) || blocked(target.control)) return reason('Use a local control. Links, files, password fields and submissions are excluded.');
   if (target.matches(':disabled,[aria-disabled="true"]') || target.closest('[inert]')) return reason('The control is unavailable.');
   if (center) {
     const r = target.getBoundingClientRect();
