@@ -81,8 +81,11 @@ const studies = {
       'One vivid ink on open space.'),
     framing('Hold several related samples along one edge. Open the selected one across the rest.',
       'Match its color.'),
-    framing('Run the action from upper left to lower right. Stop the title where the tool changes things.',
-      'Accent that turn.'),
+    {
+      scene: 'Run the action from upper left to lower right. Stop the title where the tool changes things.',
+      surface: 'Accent that turn.',
+      edit: 'Make the heading the demo. Let one edit change how the words fit together. Let the type be the artwork.'
+    },
     framing('Set the title on the top edge of one wide close-up. Put the action in a gap inside it.',
       'Share its light.')
   ],
@@ -643,7 +646,10 @@ export function direct(kind, brief, { media, against, invent = false, type = fal
     examples && ranked(examples, 'scale\n' + project, s => s.key)[variant % examples.length];
   const sample = service && / (fictional|illustrative|fictitious|invented|made up|fiktive[rsn]?) /.test(facts)
     ? ' For a requested sample with an open subject, try ' + ranked(themes, 'detail\n' + project, s => s)[variant % themes.length] + '.' : '';
-  const study = typeof frame === 'string' ? frame + sample :
+  const editable = frame.edit && !media && !invent && (
+    / (edit|adjust|rename|replace|resize|swap|retime|bearbeiten|anpassen|umbenennen|ersetzen|tauschen|verschieben) /.test(facts) ||
+    / (offset|shift) (srt|captions?|subtitles?) | try (?:[^ ]+ ){1,5}on (?:an? |the )?(sample|example) /.test(facts));
+  const study = editable ? frame.edit : typeof frame === 'string' ? frame + sample :
     (media === 'data' || media === 'ui') ? frame.scene : frame.scene + ' ' + frame.surface;
   return {
     ...(lead && { lead }),

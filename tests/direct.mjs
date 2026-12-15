@@ -347,6 +347,23 @@ for (let series = 1; series <= 10; series++) {
   intros.delete(opening);
 }
 assert.equal(intros.size, 0);
+
+// One rotation can use the live edit as typography. Keep the requested material in charge.
+const edits = (brief, options) => Array.from({ length: 10 }, (_, n) =>
+  direct('software', brief, { seed: 181, series: n + 1, ...options }).study);
+const titleEdit = scene => scene.startsWith('Make the heading the demo.');
+for (const job of ['Offset SRT captions', 'Try a filter on a sample', 'Try changes on the example', 'Shift subtitles',
+  'Adjust subtitle timing', 'Untertitel verschieben', 'Namen im Text ersetzen']) {
+  const openings = edits(job);
+  assert.equal(new Set(openings).size, 10);
+  assert.equal(openings.filter(titleEdit).length, 1);
+  assert(!edits(job, { invent: true }).some(titleEdit));
+  for (const media of ['film', 'photo', 'ui', 'data', 'work', 'model', 'type'])
+    assert(!edits(job, { media }).some(titleEdit));
+}
+for (const job of ['Try for free', 'Climate change report', 'A text editor review', 'View sample data', 'Carbon offset calculator'])
+  assert(!edits(job).some(titleEdit));
+
 // The job and its evidence survive the switch from an open to a supplied example.
 const archive = direct('software', 'AI search across documents');
 assert.equal(archive.id, 'search');
@@ -1027,7 +1044,10 @@ for (const [kind, rows] of Object.entries(directions)) {
   if (['site','place'].includes(kind)) studies.push(...serviceFrames.keys(), ...fiction, ...sessionFrames.keys());
   if (['site','product'].includes(kind)) studies.push(...sizeFrames.keys());
   const details = [];
-  if (kind === 'software') details.push([...evidence.values()].sort(bySize)[0] + [...subjects].sort(bySize)[0]);
+  if (kind === 'software') {
+    studies.push(...edits('Adjust subtitle timing'));
+    details.push([...evidence.values()].sort(bySize)[0] + [...subjects].sort(bySize)[0]);
+  }
   if (kind === 'portfolio') details.push(introGroup + variations.map(s => s.slice(graphicIntro.length))
     .sort(bySize).slice(0, 3).map((s, i) => (98 + i) + '. ' + s).join(' '));
   if (kind === 'dashboard') details.push(direct(kind, edit, { media: 'photo' }).material);
