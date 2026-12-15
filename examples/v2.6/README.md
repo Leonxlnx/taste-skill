@@ -2,6 +2,10 @@
 
 These are browser screenshots of working sites for fictional clients. We selected five examples from development. Each agent received a brief, a direction from `direct.mjs`, the design and writing instructions, and a local typeface. The drawings are made in code. The examples stay outside the portable packages.
 
+## Try both demos offline
+
+From the repository root, run `node tools/pack.mjs --demos` with Node 22 or later. This adds `.taste-skill/taste-demos-2.6.0.zip` alongside the two skill packages. Unzip it and open `ink-club.html` or `orbit.html` directly in a browser. Each file includes its own styles, script, font and licenses. You can move either page on its own. The demos send nothing.
+
 ## Ink Club
 
 [Open the workshop source](ink-club/index.html) or open `examples/v2.6/ink-club/index.html` in your browser from a local checkout. The page uses [Public Sans](../../skills/taste-skill/assets/fonts/public-sans/OFL.txt) from this repository. It works offline. There is no live booking system.

@@ -62,7 +62,7 @@
 
 **Taste Skill 2.6** is an experimental frontend design skill for websites, product and landing pages, portfolios and web dashboards. It works in the project’s own stack. A short local command draws one design experiment from the brief. The agent builds the idea and checks the result in a browser.
 
-**Try the poster workshop and desk calendar** in the [2.6 examples](examples/v2.6/README.md). Line up two printing inks or turn the wheels to set a date. The four screenshots below come from working sites built during development. [Read the skill](skills/taste-skill/SKILL.md) or [build the compact package](#try-26).
+**Try the poster workshop and desk calendar** in the [2.6 examples](examples/v2.6/README.md). Line up two printing inks or turn the wheels to set a date. The four screenshots below come from working sites built during development. [Read the skill](skills/taste-skill/SKILL.md) or [install 2.6](#try-26).
 
 <table>
   <tr>
@@ -103,7 +103,7 @@ npx skills add https://github.com/Leonxlnx/taste-skill/tree/v2.6/skills/taste-sk
 
 For [Taste Copywriting](skills/taste-copywriting/SKILL.md) alone, change the last part of the URL to `/skills/taste-copywriting`.
 
-To build the two compact ZIPs instead, use Git and Node 22+.
+To build the two compact ZIPs yourself, use Git and Node 22+.
 
 ```bash
 git clone --depth 1 --branch v2.6 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
@@ -114,6 +114,8 @@ node tools/pack.mjs
 For a new project, unpack the resulting `.taste-skill/design-taste-frontend-2.6.0.zip` and point your agent at its `SKILL.md`. This small build contains the current instructions, writing guide, direction library, local browser review, optional fonts and licenses. No global installation, account, API key or package install is required. The full clone also contains the earlier kit, assets, sub-skills and Claude Stop hook. You can point an agent directly at `skills/taste-skill/SKILL.md` there. Existing 2.5 kit builds should use the full clone.
 
 For writing on its own, unpack `.taste-skill/taste-copywriting-2.6.0.zip` and point your agent at the included `SKILL.md`. This package contains [Taste Copywriting](skills/taste-copywriting/SKILL.md) and its license. It needs no browser or scripts. The design package already includes the same writing guide.
+
+To try the two working examples without installing a skill, add `--demos` to the build command. Unzip `.taste-skill/taste-demos-2.6.0.zip` and open either [demo](examples/v2.6/README.md#try-both-demos-offline) in a browser.
 
 The scripts use **Node 22+** and **Chrome, Edge or Chromium**. Set `CHROME_PATH` for a nonstandard browser location. The checked page runs its own scripts and may load network assets. Only check trusted local projects. Keep screenshots private when a page contains private information. See [SECURITY.md](SECURITY.md).
 
@@ -182,7 +184,7 @@ Already have the skill? Run the install command again; the install name did not 
 
 **Give it the job and material.** For example, a studio needs to allocate two recording rooms without double-booking. The operator must be able to move a session and recover from a conflict. That calls for a working dashboard. A website selling the same studio’s services has a different purpose and needs a different design.
 
-**Write the first sentence before the layout.** [Taste Copywriting](skills/taste-copywriting/SKILL.md) works on its own for web copy, navigation and product states. The design skill uses it when you write or change copy. In the compact build, the same guide is in `references/writing.md`. A standalone installation of just `design-taste-frontend` retains the short writing instructions in its main file.
+**Write the first sentence before the layout.** [Taste Copywriting](skills/taste-copywriting/SKILL.md) works on its own for web copy, navigation and product states. The design skill includes the full [writing guide](skills/taste-skill/references/writing.md) in both the repository and the compact package.
 
 **Inspect supplied images, fonts and clips.** From your project, replace `<skill>` with the path to the skill folder. Point the command at your material before laying out the page.
 

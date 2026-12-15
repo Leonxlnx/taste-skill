@@ -111,6 +111,27 @@ try {
       assert.equal(result.status, 0, file + ' includes an unsafe comment change: ' + result.stderr);
     }
   }
+  // The optional, offline examples stay separate from the installable skills.
+  const demos = path.join(root, '.taste-skill', 'taste-demos-' + version + '.zip');
+  assert(!fs.existsSync(demos));
+  run(pack, '--demos');
+  assert.deepEqual(fs.readFileSync(file), bytes);
+  assert.deepEqual(fs.readFileSync(copyFile), standalone);
+  const examples = fs.readFileSync(demos);
+  run(pack, '--demos');
+  assert.deepEqual(fs.readFileSync(demos), examples);
+  assert.deepEqual(extract(examples, 'taste-demos'), new Set(['taste-demos/orbit.html', 'taste-demos/ink-club.html']));
+  for (const slug of ['orbit', 'ink-club']) {
+    const html = fs.readFileSync(path.join(root, 'taste-demos', slug + '.html'), 'utf8');
+    const example = f => fs.readFileSync(path.join(repo, 'examples/v2.6', slug, f), 'utf8').replace(/\r\n/g, '\n');
+    assert(html.includes('<script>\n' + example('app.js') + '</script>\n</body>'));
+    assert(html.includes(example('style.css') + '</style>'));
+    assert(html.includes(fs.readFileSync(path.join(skill, 'LICENSE'), 'utf8')));
+    assert(html.includes(sourceFor('assets/fonts/public-sans/OFL.txt')));
+    const face = html.match(/data:font\/woff2;base64,([A-Za-z0-9+/=]+)/);
+    assert.deepEqual(Buffer.from(face[1], 'base64'), fs.readFileSync(path.join(skill, 'assets/fonts/public-sans/latin.woff2')));
+    assert.doesNotMatch(html, /<(?:link|script|img|iframe)\b[^>]*(?:href|src)\s*=/i);
+  }
   const choices = new Set();
   for (let n = 0; n < 4; n++) {
     const { type } = JSON.parse(run(fn('direct'), 'site', 'concert', '--json', '--type', '--variant', String(n)));

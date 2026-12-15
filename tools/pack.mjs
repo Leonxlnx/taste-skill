@@ -49,9 +49,8 @@ for (const slug of ['figtree', 'familjen-grotesk', 'instrument-sans', 'public-sa
 // Fixed 1980-01-01. Small inputs permit a single write through the skill's checked file API.
 const u16 = n => { const b = Buffer.alloc(2); b.writeUInt16LE(n); return b; };
 const u32 = n => { const b = Buffer.alloc(4); b.writeUInt32LE(n); return b; };
-function pack(entries) {
-  const name = entries.get('SKILL.md').match(/^name: ([a-z0-9-]+)$/m)?.[1];
-  if (!name || !/^\d+\.\d+\.\d+$/.test(version)) throw Error('Check the skill name and package version.');
+function pack(entries, name = entries.get('SKILL.md')?.match(/^name: ([a-z0-9-]+)$/m)?.[1]) {
+  if (!name || !/^[a-z0-9-]+$/.test(name) || !/^\d+\.\d+\.\d+$/.test(version)) throw Error('Check the skill name and package version.');
   const local = [], central = [];
   let offset = 0, bytes = 0;
   for (const [file, value] of entries) {
@@ -89,3 +88,33 @@ function pack(entries) {
 
 pack(entries);
 pack(new Map([['SKILL.md', copy], ['LICENSE', entries.get('LICENSE')]]));
+
+// Attach two self-contained pages to a release without shipping the repository.
+// Only the two checked-in examples use this path. Preserve literal JS and CSS bytes.
+if (process.argv.includes('--demos')) {
+  const fonts = 'assets/fonts/public-sans/';
+  const terms = entries.get('LICENSE') + '\n' + entries.get(fonts + 'OFL.txt');
+  const data = entries.get(fonts + 'latin.woff2').toString('base64');
+  const face = entries.get(fonts + 'font.css')
+    .replace('See OFL.txt.', 'See license above.')
+    .replace('./latin.woff2', 'data:font/woff2;base64,' + data);
+  const pages = new Map();
+  for (const slug of ['ink-club', 'orbit']) {
+    const source = file => read('examples/v2.6/' + slug + '/' + file);
+    const style = '/*!\n' + terms + '*/\n' + face + source('style.css');
+    const script = source('app.js');
+    if (terms.includes('*/') || /<\/style/i.test(style) || /<\/script|<!--/i.test(script)) {
+      throw Error('Check the inline assets for ' + slug);
+    }
+    const page = source('index.html')
+      .replace('<link rel="stylesheet" href="../../../skills/taste-skill/assets/fonts/public-sans/font.css">', '')
+      .replace('<link rel="stylesheet" href="style.css">', () => '<style>\n' + style + '</style>')
+      .replace('<script defer src="app.js"></script>', '')
+      .replace('</body>', () => '<script>\n' + script + '</script>\n</body>');
+    if (!page.includes(style) || !page.includes(script) || /<(?:link|script)\b[^>]*(?:src|href)=/i.test(page)) {
+      throw Error('Check the standalone markup for ' + slug);
+    }
+    pages.set(slug + '.html', page);
+  }
+  pack(pages, 'taste-demos');
+}

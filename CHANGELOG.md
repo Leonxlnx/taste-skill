@@ -11,7 +11,7 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 - Inspect local media with `look.mjs --assets`. Try a crop with `--cover` and sample a colour from the subject for the surrounding page. The compact package includes four local font families and their licenses.
 - Review desktop and phone layouts together with `--full`. Check widths near breakpoints with `--edges`. Compare two reports with `--against` to catch repeated compositions. Overlay a batch of layouts in the offline [comparison tool](tools/lineup.mjs).
 - Replay a task or record motion on a trusted offline HTML prototype. Pin and compare recorded frames in the offline [motion viewer](tools/replay.html). Try the [print workshop and paper calendar](examples/v2.6/README.md). Read the [security notes](SECURITY.md).
-- Build the two portable ZIPs with `node tools/pack.mjs`. The design ZIP includes the writing guide. Neither ZIP needs a Stop hook.
+- Build the two portable ZIPs with `node tools/pack.mjs`. The design ZIP includes the writing guide. Both work without a Stop hook. Add `--demos` to build a separate download with two self-contained HTML examples.
 
 ---
 
