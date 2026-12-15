@@ -579,6 +579,17 @@ try {
         assert(!JSON.stringify(hints).includes('secret-item'));
         return hints;
       };
+      const bar = '<header><div style="display:flex;justify-content:space-between"><a href="#start">Home</a>' +
+        '<nav><a style="opacity:0" href="#">Hidden</a><a href="#a">Schedule</a><a href="#b">Orders</a>' +
+        '<a style="position:absolute;left:-6000px" href="#">Skip</a></nav></div>' +
+        '<h1 id="start">Check the print</h1><a style="display:block;width:140px" id="a" href="#b">Save</a></header>';
+      const menu = (await readOpening(bar)).shape;
+      assert.equal(menu.menu.length, 3);
+      assert(menu.menu[0][0] < 10 && menu.menu[1][0] > 80);
+      assert.equal(menu.action[2], 10);
+      assert(!JSON.stringify(menu).includes('Schedule'));
+      assert(!(await readOpening(bar, { kind: 'dashboard' })).shape.menu);
+      assert(!(await readOpening('<nav hidden><button>Start</button></nav>')).shape.menu);
       // Keep the large product name, even if its h1 sets the size of the subtitle.
       const headline = async (label, y = 350, extra = '') => {
         const view = await readOpening('<h1 style="font:20px/1 Arial"><strong style="font-size:82px;' + extra + '">' +

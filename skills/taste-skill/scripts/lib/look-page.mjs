@@ -675,7 +675,20 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
   const largest = (els) => els.filter(firstView).sort((a, b) => area(b) - area(a))[0];
   const visual = largest([...media, ...list('main,header,section,figure,div').slice(0, 400)
     .filter(el => visible(el) && css(el).backgroundImage.includes('url('))]);
-  const action = largest(actions.filter(el => !el.closest('nav,[role="navigation"]')));
+  // Keep the first navigation group and any short header controls on its row.
+  // A header may also hold a full product demo. Never collect its text or IDs.
+  const navigation = 'nav,[role="navigation"]';
+  const landmark = ui ? null : actions.find(el => el.closest(navigation) && firstView(el) &&
+    el.checkVisibility({ opacityProperty: true }))?.closest(navigation);
+  const links = landmark ? actions.filter(el => {
+    if (!firstView(el) || !el.checkVisibility({ opacityProperty: true })) return false;
+    const r = rect(el);
+    if (r.width < 8 || r.height < 9 || r.height > height * .16 || area(el) < r.width * r.height * .6) return false;
+    if (landmark.contains(el)) return true;
+    const bar = landmark.closest('header,[role="banner"]'), n = rect(landmark);
+    return bar?.contains(el) && n.height < height * .18 && r.top < n.bottom && r.bottom > n.top;
+  }).slice(0, 12) : [];
+  const action = largest(actions.filter(el => !el.closest(navigation) && !links.includes(el)));
   const box = (el) => {
     if (!el) return null;
     const r = rect(el);
@@ -699,6 +712,7 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
   const shape = {
     ...(full && !ui && { bands: bands.slice(0, 40) }),
     ...(spread && { spread: row }),
+    ...(links.length && { menu: links.map(box) }),
     heading: box(title),
     ...(headline && /[?？]$/.test(headline) ? { question: true, numbered: /\p{Nd}/u.test(headline) } : {}),
     media: visual && area(visual) > 0.04 * height * innerWidth ? box(visual) : null,

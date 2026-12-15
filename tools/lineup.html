@@ -58,6 +58,9 @@ canvas{display:block}
 #symbols .action{border:2px solid #303e4d;background:none;border-radius:12px;height:13px}
 #collection{margin:clamp(32px,7vh,84px) 0}
 #collection p{color:var(--muted);margin:9px 0 22px}
+#recurring{margin:0 0 22px;max-width:65ch}
+#recurring p{color:inherit;margin:10px 0;max-width:none}
+#recurring strong{display:block;font-weight:650}
 #grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:clamp(14px,2vw,32px)}
 #grid button{font-size:17px;text-align:left;background:none;padding:0;border-radius:0;font-weight:680;min-width:0}
 #grid canvas{width:100%;height:auto;max-height:215px;object-fit:contain;background:#dce1e4;margin:0 0 8px}
@@ -107,6 +110,7 @@ footer p{flex:1 1 270px}
     <label><input id="art" type="checkbox" checked> Image</label>
     <label><input id="words" type="checkbox" checked> Title</label>
     <label><input id="target" type="checkbox" checked> Action</label>
+    <label><input id="menu" type="checkbox" checked> Menu</label>
    </figcaption>
   </figure>
   <div id="panel">
@@ -130,6 +134,7 @@ footer p{flex:1 1 270px}
  <section id="collection" aria-labelledby="all">
   <h2 id="all">All layouts</h2>
   <p>Pick a page to compare with the blue one. Letters follow the order of the reports.</p>
+  <div id="recurring" aria-live="polite"></div>
   <div id="grid"></div>
  </section>
  <footer>
@@ -142,7 +147,7 @@ footer p{flex:1 1 270px}
 'use strict';
 const data=document.getElementById('measurements').textContent.trim();
 if(data.startsWith('{')) start(JSON.parse(data));
-function start({reports,pairs}){
+function start({reports,pairs,patterns=[]}){
  const $=q=>document.querySelector(q);
  const name=n=>String.fromCharCode(65+n);
  const key=v=>v.width+'×'+v.height;
@@ -194,6 +199,12 @@ function start({reports,pairs}){
      c.lineWidth=line*.56;c.stroke();c.restore();
     }
    }
+   if(s.menu&&(!second||$('#menu').checked)){
+    for(const [a,b,d,e] of s.menu){
+     const bar=Math.min(line*2,y(e));
+     c.fillRect(x(a),y(b+e/2)-bar/2,x(d),bar);
+    }
+   }
    if(s.heading&&(!second||$('#words').checked)){
     const [a,b,d,e]=s.heading;
     c.fillRect(x(a),y(b),x(d),y(e));
@@ -213,7 +224,7 @@ function start({reports,pairs}){
   $('#blank').hidden=[i,j].some((r,n)=>{
    const s=layer(r,size);
    if(n?+mix.value===0:+mix.value===100)return false;
-   return (s.tones&&$('#light').checked)||((s.media||s.spread)&&$('#art').checked)||(s.heading&&$('#words').checked)||(s.action&&$('#target').checked);
+   return (s.menu&&$('#menu').checked)||(s.tones&&$('#light').checked)||((s.media||s.spread)&&$('#art').checked)||(s.heading&&$('#words').checked)||(s.action&&$('#target').checked);
   });
   const desc=(100-mix.value)+'% '+name(i)+', '+mix.value+'% '+name(j);
   mix.setAttribute('aria-valuetext',desc);
@@ -269,14 +280,24 @@ function start({reports,pairs}){
   $('#why').textContent=p.reason||(p.inspect?'Several elements line up. Check whether the projects call for the same opening.':'No strong match across the shared views. Check the positions by eye.');
   const m=p.matches.find(m=>m.width===selected.width);
   const facts=m?'Similar at '+size+' · '+m.features.map(k=>labels[k]).join(', ')+'.':'';
-  const empty=[i,j].filter(r=>{const s=layer(r,size);return !s.action&&!s.media&&!s.heading&&!s.spread});
+  const empty=[i,j].filter(r=>{const s=layer(r,size);return !s.menu&&!s.action&&!s.media&&!s.heading&&!s.spread});
   $('#facts').textContent=empty.length?'No measured boxes for '+empty.map(name).join(' and ')+' at this size.':facts;
+  $('#menu').disabled=![i,j].some(r=>layer(r,size).menu);
+  $('#menu').parentElement.hidden=$('#menu').disabled;
   $('#light').disabled=![i,j].some(r=>layer(r,size).tones);
   $('#light').parentElement.hidden=$('#light').disabled;
   $('#hint').textContent='Drag the slider to isolate either layout. At the center, overlapping titles turn dark.'+($('#light').disabled?'':' Use Light to see the balance of light and dark areas.');
   change(50);grid();
  }
  function grid(){
+  const repeats=patterns.filter(p=>p.size===size);
+  $('#recurring').hidden=!repeats.length;
+  $('#recurring').replaceChildren(...repeats.map(p=>{
+   const note=document.createElement('p'),pages=document.createElement('strong');
+   pages.textContent=p.pages.map(name).join(', ');
+   note.append(pages,p.what);
+   return note;
+  }));
   $('#grid').replaceChildren(...reports.map((rows,k)=>{
    const view=rows.find(v=>key(v)===size)||rows[0];
    const btn=document.createElement('button'),c=document.createElement('canvas');

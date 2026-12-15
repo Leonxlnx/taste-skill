@@ -39,10 +39,51 @@ function read(file, index) {
     for (const k of ['question', 'numbered']) if (a[k] === true) shape[k] = true;
     if (Number.isInteger(a.accent) && a.accent >= 0 && a.accent < 12) shape.accent = a.accent;
     if (numbers(a.tones, 32, 24)) shape.tones = a.tones;
+    if (Array.isArray(a.menu) && a.menu.length >= 1 && a.menu.length <= 12 && a.menu.every(box)) shape.menu = a.menu;
     if (Array.isArray(a.spread) && a.spread.length >= 2 && a.spread.length <= 5 && a.spread.every(box)) shape.spread = a.spread;
     if (Array.isArray(a.rhythm) && a.rhythm.length <= 6 && numbers(a.rhythm, 100000, a.rhythm.length)) shape.rhythm = a.rhythm;
     return { width, height, shape };
   });
+}
+
+// A group can repeat a navigation row or a reading order while every pair
+// looks different. Keep these observations separate from duplicate warnings.
+// The same arrangement often makes sense within a single product.
+function recurring(reports) {
+  const groups = new Map(), sizes = new Map();
+  for (const [i, views] of reports.entries()) for (const { width, height, shape } of views) {
+    const key = width + '×' + height;
+    sizes.set(key, (sizes.get(key) || 0) + 1);
+    const add = what => {
+      const bucket = key + ' ' + what;
+      if (!groups.has(bucket)) groups.set(bucket, { size: key, what, pages: [] });
+      groups.get(bucket).pages.push(i);
+    };
+    const { heading: h, media: m, action: a, menu } = shape;
+    if (menu?.length >= 3) {
+      const row = [...menu].sort((a, b) => a[0] - b[0]);
+      const centers = row.map(([, y, , h]) => y + h / 2);
+      if (Math.max(...centers) <= 14 && Math.max(...centers) - Math.min(...centers) <= 3 &&
+          row[0][0] <= 12 && row.at(-1)[0] + row.at(-1)[2] >= 88 &&
+          row[1][0] - row[0][0] - row[0][2] >= 24)
+        add('A single link or control at the top left faces a group on the right.');
+    }
+    if (!h || h[3] < 6 || h[0] < -4 || h[1] < -4 || h[1] > 94) continue;
+    if (m && m[2] >= 83 && m[3] >= 65 && m[1] < 16 && m[1] + m[3] >= 70 &&
+        h[0] < 15 && h[1] < 33 && h[1] + h[3] / 2 >= m[1])
+      add('A title at the upper left sits over a large picture.');
+    else if (m && h[2] >= 38 && m[2] >= 70 && m[3] >= 25 && m[1] < 65 &&
+             h[1] + h[3] <= m[1] + 2 && h[1] < 28)
+      add('A wide picture follows a title near the top.');
+    else if (m && m[2] >= 32 && m[3] >= 42 && h[0] + h[2] <= m[0] + 3 &&
+             m[1] < h[1] + h[3] && m[1] + m[3] > h[1])
+      add('A title on the left faces a tall picture on the right.');
+    if (a && h[1] < 43 && a[1] >= h[1] + h[3] && a[1] < h[1] + h[3] + 24 &&
+        a[0] < 17 && Math.abs(a[0] - h[0]) < 5 && a[2] >= 7 && a[2] <= 80 && a[3] >= 3 && a[3] <= 13)
+      add('An action sits just under the title on the same left edge.');
+  }
+  return [...groups.values()].filter(g => g.pages.length >= Math.max(3, sizes.get(g.size) * .6))
+    .sort((a, b) => b.pages.length - a.pages.length);
 }
 
 function run(files) {
@@ -63,12 +104,15 @@ function run(files) {
   const missing = reports.map((_, i) => label(i)).filter((_, i) => !used.has(i));
   if (missing.length) throw Error('No matching viewport for ' + missing.join(', ') + '. Run look with the same sizes.');
   pairs.sort((a, b) => b.inspect - a.inspect || Number(!!b.reason) - Number(!!a.reason) || b.matches.length - a.matches.length);
-  const data = JSON.stringify({ reports, pairs }).replaceAll('<', '\\u003c');
+  const patterns = recurring(reports);
+  const data = JSON.stringify({ reports, pairs, patterns }).replaceAll('<', '\\u003c');
   const template = readFileSync(new URL('./lineup.html', import.meta.url), 'utf8');
   const out = '.taste-skill/lineup.html';
   writeFile(out, template.replace('<!--measurements-->', () => data));
   const review = pairs.filter(p => p.inspect);
   console.log(reports.length + ' reports, ' + pairs.length + ' comparable pairs. Open ' + out + '.');
+  for (const p of patterns.slice(0, 4))
+    console.log('REPEATED ' + p.size + ' ' + p.pages.map(label).join(', ') + '  ' + p.what);
   for (const p of review.slice(0, 8))
     console.log('REVIEW ' + label(p.i) + ' and ' + label(p.j) + '  ' +
       (p.reason || p.matches.map(m => m.width + 'px ' + m.features.join(', ')).join(' / ')));

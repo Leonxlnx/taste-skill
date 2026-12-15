@@ -23,6 +23,7 @@ const save = (file, views) => fs.writeFileSync(path.join(root, file), JSON.strin
 }));
 const shape = {
   heading: [3, 5, 64, 12], media: [12, 24, 80, 60], action: [3, 86, 20, 6],
+  menu: [[4, 1, 8, 3], [68, 1, 12, 3], [84, 1, 12, 3]],
   tones: Array(24).fill(17), untrusted: sentinel, question: sentinel, accent: 2
 };
 const view = (width, height, shape) => ({ width, height, shape, image: sentinel });
@@ -60,7 +61,8 @@ async function browserTest() {
       if (blue[0] >= red[0] || blue[2] <= red[2] || both[0] >= red[0] || both[2] >= blue[2]) return false;
       click('#format button:nth-child(2)');
       if (p.width !== 390 || p.height !== 844 || !el('light').disabled) return false;
-      for (const id of ['words', 'target', 'art']) el(id).click();
+      if (el('menu').disabled || el('recurring').textContent) return false;
+      for (const id of ['words', 'target', 'art', 'menu']) el(id).click();
       if (el('blank').hidden) return false;
       click('#art');
       if (!el('blank').hidden) return false;
@@ -88,13 +90,15 @@ try {
   const two = ['private-a.json', 'private-b.json'];
   const three = [...two, 'private-c.json'];
   for (const file of two) save(file, sample);
-  save(three[2], [view(1440, 900, { heading: [sentinel], action: {}, media: [4, 8, 24, 36], spread: [sentinel] })]);
+  save(three[2], [view(1440, 900, { heading: [sentinel], action: {}, media: [4, 8, 24, 36], menu: [[sentinel]], spread: [sentinel] })]);
   assert.match(run(three), /3 comparable pairs[\s\S]*REVIEW A and B/);
   const html = fs.readFileSync(out, 'utf8');
   assert(!html.includes('private-') && !html.includes(root));
   assert(html.includes("default-src 'none'") && !html.includes('<!--measurements-->'));
   const page = JSON.parse(html.match(/id="measurements">(.+)<\/script>/)[1]);
   assert.equal(page.reports.length, 3);
+  assert.deepEqual(page.patterns, []);
+  assert.deepEqual(page.reports[0][0].shape.menu, shape.menu);
   assert.equal(page.pairs.filter(p => p.inspect).length, 1);
   assert.deepEqual(page.reports[2][0].shape, { heading: null, action: null, media: [4, 8, 24, 36] });
   new Script(html.match(/<script>([\s\S]+?)<\/script>/)[1]);
@@ -108,6 +112,19 @@ try {
   assert.equal(fs.readFileSync(out, 'utf8'), html, 'reject incomplete sets before replacing a review');
   console.log('ok - offline comparison, excluded content, malformed and incompatible reports');
   if (!process.argv.includes('--no-browser')) await browserTest();
+  const fourth = 'private-d.json';
+  save(fourth, [view(1440, 900, { menu: shape.menu, heading: null, action: null, media: null })]);
+  const summary = run([...three, fourth]);
+  assert.match(summary, /REPEATED 1440×900 A, B, D +A single link/);
+  assert(!summary.includes('REPEATED 390'));
+  const detail = fs.readFileSync(out, 'utf8');
+  assert(!detail.includes(sentinel));
+  const result = JSON.parse(detail.match(/id="measurements">(.+)<\/script>/)[1]);
+  assert.deepEqual(result.patterns.map(p => p.pages), [[0, 1, 3]]);
+  assert.equal(result.pairs.filter(p => p.inspect).length, 1, 'a common menu alone never implies a duplicate');
+  save(fourth, [view(1440, 900, { menu: [[4, 2, 8, 3], [4, 7, 11, 3], [4, 12, 9, 3]] })]);
+  assert(!run([...three, fourth]).includes('REPEATED'), 'a column changes the reading order');
+  console.log('ok - shared navigation at one size is visible without flagging unrelated layouts');
 } finally {
   fs.rmSync(root, { recursive: true, force: true, maxRetries: 3 });
 }
