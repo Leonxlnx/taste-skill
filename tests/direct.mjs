@@ -513,6 +513,9 @@ for (let seed = 0; seed < 180; seed++) {
   longest = Math.max(longest, Buffer.byteLength(printDirection(d)));
 }
 assert.equal(reportFrames.size, 10);
+const steps = [...reportFrames.keys()].filter(frame => frame.includes('step from'));
+assert.equal(steps.length, 1);
+assert.match(steps[0], /additive counts.*both periods/);
 const desk = (job, seed) => direct('dashboard', job, { media: 'data', seed });
 const byDate = desk('Magazine editor comparing traffic', 876129715);
 assert.match(byDate.study, /when.*dates/);
@@ -636,6 +639,7 @@ for (let seed = 0; seed < 180; seed++) {
   longest = Math.max(longest, Buffer.byteLength(printDirection(d)));
 }
 assert.equal(allocationFrames.size, 10);
+assert([...allocationFrames.keys()].some(frame => /remaining stock.*row.*Preview/.test(frame)));
 assert(Math.max(...allocationFrames.values()) < 36);
 assert.deepEqual(new Set(Array.from({ length: 10 }, (_, variant) =>
   direct('dashboard', press, { media: 'data', variant }).study)), new Set(allocationFrames.keys()));

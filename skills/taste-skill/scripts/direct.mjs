@@ -239,7 +239,7 @@ const allocations = [
   'Divide a strip per supply into shares. Open one below it.',
   'Cross demand with destinations. Show fit and reason at each crossing.',
   'Move one claim. Compare balances and name any displaced claims.',
-  'Expand a row into ordered claims and balances before and after.',
+  'Cut each claim out of the remaining stock in its own row. Preview new cuts against old. Start in the queue.',
   'Match a horizontal queue to balances below. Keep names with amounts.',
   'Group blocked work by priority. Show the smallest fix per block.'
 ];
@@ -247,7 +247,7 @@ const allocations = [
 // Match the layout to the comparison.
 const readings = [
   'Align zeroes across periods. Mark and explain the biggest gap.',
-  'Pair total with top contributor. Exclude it from both periods.',
+  'For additive counts step from old total to new, one group per step. Remove one from both periods.',
   'Start when the result shifted. Pick dates from a column. Mark the change.',
   'Join each pair of periods with a line. Label the biggest change.',
   'Show the largest share in context. Pair color with pattern.',
@@ -373,7 +373,7 @@ const material = {
   work: 'Keep proportions and credits. Never invent commissions to fill gaps.',
   model: 'Keep silhouette and scale. Ground the object with contact and reflection. Prepare a convincing still.',
   ui: 'Use real interface terms. Keep the selected item, its content and nearby controls in sync across views.',
-  data: 'Put the finding in the comparison. Match scales. Follow brand colors first. Check bounds and totals.',
+  data: 'Mark the finding on matched scales. Follow brand colors first. Emphasize changes. Check bounds and totals.',
   type: 'Start on one letter. Recompose for narrow screens. Verify variable axis tags and limits in the font.'
 };
 
