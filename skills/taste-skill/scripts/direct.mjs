@@ -63,26 +63,26 @@ const studies = {
     'Join two parts in place to reveal the whole. Label illustrative steps.'
   ],
   software: [
-    framing("At the top, show one huge cropped detail of the result. Fit a low title across the width where the crop ends. Pull back to show its context.",
-      'Lift the detail out in one clear color.'),
-    framing("Put one usable input in the center. Fill the space on both sides with pieces of its actual answer. Update them on edit. Stack tightly on a phone.",
-      'Sample one color from that answer.'),
-    framing("Let one object span a tall seam. Change its state at the seam. Fit a short title where the shape recedes.",
-      'Keep both halves of the object aligned.'),
-    framing("Let the result occupy a narrow gap between two lines of type across the opening. Grow that gap on use. Set the title together on narrow screens.",
-      'Carry a single ink across the gap.'),
-    framing("Start inside the customer's world. Make one object from the example big enough to touch opposite edges. Group the words in one quiet corner.",
-      'Take the ground from that object.'),
-    framing("Start on the output someone would send a colleague. Extend it off the left edge, with the short pitch on the right at the height of the key detail.",
-      'Keep the background of that work.'),
-    framing("Give the center to the most recognizable shape in one result. Place the purpose above and the action below. Pull back to its whole context on use.",
-      'Give it one vivid ink on open space.'),
-    framing("Stack related samples from top to bottom along one edge. Give the chosen example the entire space beside them below a short title.",
+    framing('Fill the top with one detail. Set a low title where the crop ends. Pull back to the whole result.',
+      'Give that detail one clear color.'),
+    framing('Work one input in the center. Let the answer spread to both edges as you edit. Stack on a phone.',
+      'Take color from the answer.'),
+    framing('Bridge a tall seam with one object. Change its state as it crosses. Fit type to the outline.',
+      'Align both halves.'),
+    framing('Show the result between two lines of type. Widen that gap on use. Rejoin the title on phones.',
+      'Carry one ink across it.'),
+    framing('Stretch one familiar object across the frame. Tuck words into a corner. Work a part in place.',
+      'Use its background.'),
+    framing('Show the output someone would send. Let it run off the left edge. Follow one detail to a short pitch.',
+      'Keep the paper behind it.'),
+    framing('Center the shape of one result between offer and action. Pull back to see it in context.',
+      'One vivid ink on open space.'),
+    framing('Align related samples down one edge. Open the selection across the rest.',
       'Match the active sample to its detail.'),
-    framing("Let one event travel from high on the left to low on the right. Fit the words into the space it leaves. Pause exactly where this tool matters.",
-      'Reserve strong color for the turning point.'),
-    framing("Set the explanation on a tall strip at the right. Let a close-up of one decision reach under it. Hand the full width back to the tool below.",
-      'Continue one color into the margin.')
+    framing('Trace one event from upper left to lower right. Set words in its wake. Stop where this tool matters.',
+      'Save color for that turn.'),
+    framing('Let a close-up slide under a narrow right margin of type. Give the tool full width below.',
+      'Draw one color into the margin.')
   ],
   portfolio: [
     framing("Open on two works joined by the same shape. Align the name with that joint.",
@@ -543,8 +543,7 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
     choice.id === 'investigate' && media === 'data' ? readings :
     media === 'photo' && !['dashboard', 'software'].includes(kind) ? photos : studies[kind];
   // Keep these slots stable when their instructions change.
-  const slots = modes !== studies.software;
-  const frames = ranked(modes, 'view\n' + project, s => slots ? modes.indexOf(s) : s.scene || s);
+  const frames = ranked(modes, 'view\n' + project, s => modes.indexOf(s));
   const prompt = invent && !choice.studies && invention(kind, project, variant);
   const frame = frames[variant % frames.length];
   // Supplied material takes priority.

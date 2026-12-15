@@ -212,6 +212,15 @@ for (let seed = 0; seed < 180; seed++) {
   intros.add(d.study);
 }
 assert.equal(intros.size, 10);
+// Ten distinct angles for sibling product sites, even with color set by a supplied UI.
+for (let series = 1; series <= 10; series++) {
+  const opening = direct('software', tracer, { series }).study;
+  const supplied = direct('software', tracer, { series, media: 'ui' }).study;
+  assert(intros.has(opening) && opening.startsWith(supplied + ' '));
+  assert(opening.length < 150 && supplied.length > 50);
+  intros.delete(opening);
+}
+assert.equal(intros.size, 0);
 // The job and its evidence survive the switch from an open to a supplied example.
 const webhook = 'inspect and retry one failed webhook delivery';
 const event = direct('software', webhook, { type: true, invent: true });
