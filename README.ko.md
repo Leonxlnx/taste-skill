@@ -95,8 +95,18 @@
 
 ## 2.6 미리 사용해 보기
 
+프로젝트 폴더에서 다음 명령을 실행하고 에이전트를 선택하세요. `v2.6` 브랜치의 디자인 스킬에 문구 작성 가이드가 포함되어 있습니다.
+
 ```bash
-git clone --branch v2.6 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
+npx skills add https://github.com/Leonxlnx/taste-skill/tree/v2.6/skills/taste-skill
+```
+
+[Taste Copywriting](skills/taste-copywriting/SKILL.md)만 설치하려면 URL 끝의 `/skills/taste-skill`을 `/skills/taste-copywriting`으로 바꾸세요.
+
+두 개의 경량 ZIP 파일을 직접 만들려면 Git과 Node 22 이상을 사용하세요.
+
+```bash
+git clone --depth 1 --branch v2.6 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
 cd taste-26
 node tools/pack.mjs
 ```

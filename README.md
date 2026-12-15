@@ -95,8 +95,18 @@ The photographs are real, found in open archives and credited by the skill ([cre
 
 ## Try 2.6
 
+To install the design skill from the `v2.6` branch, run this in your project and choose your agent. The writing guide is included.
+
 ```bash
-git clone --branch v2.6 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
+npx skills add https://github.com/Leonxlnx/taste-skill/tree/v2.6/skills/taste-skill
+```
+
+For [Taste Copywriting](skills/taste-copywriting/SKILL.md) alone, change the last part of the URL to `/skills/taste-copywriting`.
+
+To build the two compact ZIPs instead, use Git and Node 22+.
+
+```bash
+git clone --depth 1 --branch v2.6 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
 cd taste-26
 node tools/pack.mjs
 ```

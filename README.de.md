@@ -95,8 +95,18 @@ Die Fotografien sind echt, stammen aus offenen Archiven und werden vom Skill mit
 
 ## Version 2.6 ausprobieren
 
+Führe diesen Befehl im Projekt aus und wähle deinen Agenten. Du bekommst den Design-Skill vom Branch `v2.6` mitsamt Textleitfaden.
+
 ```bash
-git clone --branch v2.6 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
+npx skills add https://github.com/Leonxlnx/taste-skill/tree/v2.6/skills/taste-skill
+```
+
+Für [Taste Copywriting](skills/taste-copywriting/SKILL.md) allein ändere das Ende der URL in `/skills/taste-copywriting`.
+
+Die beiden kompakten ZIPs kannst du mit Git und Node ab Version 22 selbst bauen.
+
+```bash
+git clone --depth 1 --branch v2.6 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
 cd taste-26
 node tools/pack.mjs
 ```

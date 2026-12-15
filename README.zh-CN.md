@@ -95,8 +95,18 @@
 
 ## 试用 2.6
 
+在项目目录中运行以下命令并选择智能体，即可从 `v2.6` 分支安装设计技能，其中已包含文案指南。
+
 ```bash
-git clone --branch v2.6 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
+npx skills add https://github.com/Leonxlnx/taste-skill/tree/v2.6/skills/taste-skill
+```
+
+如果只需要 [Taste Copywriting](skills/taste-copywriting/SKILL.md)，请将网址末尾的 `/skills/taste-skill` 改为 `/skills/taste-copywriting`。
+
+也可以用 Git 和 Node 22 或更高版本在本地生成两个精简的 ZIP 包。
+
+```bash
+git clone --depth 1 --branch v2.6 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
 cd taste-26
 node tools/pack.mjs
 ```

@@ -95,8 +95,18 @@ Les photographies sont réelles, trouvées dans des archives ouvertes et crédit
 
 ## Essayer la version 2.6
 
+Dans votre projet, lancez cette commande et choisissez votre agent. Elle installe le skill de design de la branche `v2.6` avec son guide de rédaction.
+
 ```bash
-git clone --branch v2.6 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
+npx skills add https://github.com/Leonxlnx/taste-skill/tree/v2.6/skills/taste-skill
+```
+
+Pour installer uniquement [Taste Copywriting](skills/taste-copywriting/SKILL.md), remplacez la fin de l’URL par `/skills/taste-copywriting`.
+
+Pour créer les deux archives ZIP compactes, utilisez Git et Node 22 ou une version ultérieure.
+
+```bash
+git clone --depth 1 --branch v2.6 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
 cd taste-26
 node tools/pack.mjs
 ```
