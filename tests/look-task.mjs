@@ -112,6 +112,24 @@ try {
       fs.writeFileSync(fixture, JSON.stringify(steps));
       return ['--task', fixture];
     };
+    const layered = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<div style="position:relative;width:240px;height:80px">' +
+      '<button id="picture" style="position:absolute;inset:0"></button>' +
+      '<div style="position:absolute;inset:0;pointer-events:none"><span id="caption">Train arriving</span></div></div>' +
+      '<output id="during"></output>' +
+      '<div style="position:relative"><span id="behind" style="pointer-events:none">Gone</span>' +
+      '<div style="position:absolute;inset:0;background:#222"></div></div>' +
+      '<script>picture.onclick=()=>during.textContent=getComputedStyle(caption).pointerEvents</script>';
+    fs.writeFileSync(path.join(root, 'captions.html'), layered);
+    const overlay = another('overlay', [['see','#caption','Train arriving'],['tap','#picture',12,10],['see','#during','none']]);
+    const covered = another('covered', [['see','#behind','Gone']]);
+    const passive = another('passive', [['tap','#caption'],['see','#caption']]);
+    const frames = await test(['captions.html','--quick', ...overlay, ...covered, ...passive, '--json'], 1);
+    for (const v of JSON.parse(frames.stdout).views) {
+      assert.deepEqual(v.tasks.map(t=>t.completed), [3,0,0]);
+    }
+    console.log('ok - see pass-through captions, reject covered ones and leave real hit testing intact');
+
     const quiet = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<button id="advance">Next</button><p id="one" style="line-height:24px;white-space:pre;height:24px;overflow:hidden">First row\nHidden row</p>' +
       '<div id="item" style="height:270px;overflow:auto"><div style="padding:196px 0 640px">In transit</div></div>' +
@@ -142,6 +160,7 @@ try {
     const scrolled = await test(['later.html','--quick', ...readBelow, ...noMove, ...multiple, '--json'], 1);
     for (const v of JSON.parse(scrolled.stdout).views) {
       assert.deepEqual(v.tasks.map(t=>t.completed), [6,0,0]);
+      assert(v.findings.some(f => f.code === 'task' && /outside the view/.test(f.what)));
       assert.deepEqual(v.tasks[0].checkpoints, [2,4,6]);
       assert.equal(v.findings.filter(f => f.code === 'task' && f.level === 'fix').length, 2);
     }

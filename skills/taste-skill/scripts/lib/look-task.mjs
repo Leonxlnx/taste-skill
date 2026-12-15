@@ -110,8 +110,14 @@ async function locate({ step, center }) {
   const exposed = (el, rect) => {
     const { left: l, right: r, top: t, bottom: b } = clip(rect);
     if (r <= l || b <= t) return false;
-    const front = document.elementFromPoint((l + r) / 2, (t + b) / 2);
-    return !!front && (el.contains(front) || (getComputedStyle(el).pointerEvents === 'none' && front.contains(el)));
+    const hit = () => el.contains(document.elementFromPoint((l + r) / 2, (t + b) / 2));
+    if (getComputedStyle(el).pointerEvents !== 'none') return hit();
+    // Captions can pass taps to the picture below. Probe stacking synchronously.
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync('*{pointer-events:auto!important}');
+    document.adoptedStyleSheets.push(sheet);
+    try { return hit(); }
+    finally { document.adoptedStyleSheets.pop(); }
   };
   const renderedText = el => {
     const tree = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -136,17 +142,20 @@ async function locate({ step, center }) {
     }
     return clean(parts.join(''));
   };
-  let target;
+  let target, outside;
   for (const el of matches) {
     if (!visible(el)) continue;
     if (op === 'see') {
+      const area = clip(el.getBoundingClientRect());
+      if (area.top >= area.bottom || area.left >= area.right) outside = true;
       if (expected ? !renderedText(el).includes(clean(expected)) : !exposed(el, el.getBoundingClientRect())) continue;
       return {};
     }
     if (target) return reason('Multiple visible targets. Narrow the selector.');
     target = el;
   }
-  if (op === 'see') return reason('Expected element or text is missing from this view.');
+  if (op === 'see') return reason(outside && matches.length === 1 ?
+    'Target outside the view. Scroll to it or keep the result visible.' : 'Expected element or text is missing from this view.');
   const labelHint = 'Tap the visible label for this radio or checkbox, for example label:has(#choice).';
   const styled = el => el?.matches('input[type="radio"],input[type="checkbox"]') && el.labels?.length;
   if (!target) return reason(matches.length === 1 && styled(matches[0]) ? labelHint :
