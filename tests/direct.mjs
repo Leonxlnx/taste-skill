@@ -926,5 +926,40 @@ assert(!direct('portfolio', 'a designer', { type: true, media: 'type' }).type);
 assert.throws(() => direct('site', 'a venue', { type: 'unknown' }));
 const face = JSON.parse(run('product', 'a bowl', '--type', '--seed', '18', '--json').stdout);
 assert.deepEqual(face, direct('product', 'a bowl', { seed: 18, type: true }));
+// Ten related projects can have different facts and still land on the
+// same view. An explicit series rotates only compatible visual decisions.
+const slate = [
+  ['product','bakery bread'], ['portfolio','camera still life'], ['place','guesthouse'],
+  ['site','studio for lessons'], ['product','chair rental'], ['portfolio','architect'],
+  ['place','cafe'], ['site','community'], ['product','object finish'], ['site','research']
+];
+for (const seed of [0, 3, 92, 88131, 0xffffffff]) {
+  const layouts = new Set(), faces = new Set(), leads = new Set();
+  for (const [i, [kind, brief]] of slate.entries()) {
+    const opts = { seed, media: 'photo', type: true, pool: 6 };
+    const d = direct(kind, brief, { ...opts, series: i + 1 }), regular = direct(kind, brief, opts);
+    for (const key of ['id','cues','idea','test','link']) assert.deepEqual(d[key], regular[key]);
+    layouts.add(d.study);
+    if (i < 4) faces.add(d.type.family);
+    if (i < 6) leads.add(d.lead);
+    assert.deepEqual(d, direct(kind, brief, { ...opts, series: i + 1 }));
+    assert.equal(d.study, direct(kind, brief, { ...opts, series: i + 11 }).study);
+  }
+  assert.equal(layouts.size, 10);
+  assert.equal(faces.size, 4);
+  assert.equal(leads.size, 6);
+  const shapes = Array.from({length: 10}, (_, i) =>
+    direct('product', 'reading lamp', { invent: true, series: i + 1, seed }));
+  assert.equal(new Set(shapes.map(d => d.prompt)).size, 10);
+  assert.equal(new Set(shapes.map(d => d.study)).size, 10);
+}
+for (const series of [0, -1, 1.5, '2', null, NaN, true, Infinity, Number.MAX_SAFE_INTEGER + 1]) {
+  assert.throws(() => direct('site', 'archive', { series }), /series/);
+}
+assert.throws(() => direct('site', 'archive', { series: 2, variant: Number.MAX_SAFE_INTEGER }), /series/);
+for (const n of ['0', '2.1', '1e2', 'NaN']) assert.equal(run('site','archive','--series',n).status, 2);
+const second = run('site','archive','--series','2','--seed','93','--json');
+assert.equal(second.status, 0, second.stderr);
+assert.deepEqual(JSON.parse(second.stdout), direct('site','archive',{ series: 2, seed: 93 }));
 assert.equal(run('--help').status, 0);
 console.log('ok - ' + (briefs.length + portfolios.length) + ' jobs, ' + ids.size + ' reachable experiments, seventeen distributions, 48 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');

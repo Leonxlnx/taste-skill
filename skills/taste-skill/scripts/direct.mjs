@@ -10,12 +10,14 @@
   --pool 2–100 equally strong subjects, in brief or contact sheet order from 1. Skip dashboards.
   --type suggests a Latin font unless media is type. Copy its folder with OFL.txt, link
     font.css and set font-family with fallbacks for your language.
+  --series N numbers sibling projects from 1. Rotate views within a family before repeating.
   --variant tries another view. The working folder affects framing and invented material.
     Use the same unsigned 32-bit --seed across folders to repeat a direction.
 */
 import './lib/help.mjs';
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { dirname } from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
@@ -164,16 +166,16 @@ const studies = {
 
 // A visitor enters a physical size to get a price.
 const measures = [
-  'Make a sentence of the offer, editable size and price across the top. Fill the width below with the work.',
-  'Take the material to every edge. Pull it aside just enough to fit the input and result in the opening.',
-  'Put close views on both outer edges. In the gap, set size below the title and price below size.',
-  'Center a whole example. Make its dimensions editable on the object. Set the total on its lower edge.',
-  'Use actual units of the work as a sum across the width. Grow it with the measurement. Finish at the price.',
-  'Price upper left, input lower right. Let the work connect them diagonally. On phones keep the values together.',
-  'Wrap the product around the input. Set its name in the first open corner and the price in the last.',
-  'Run the amount across the width. Let a strip of material frame it. Keep the input directly below.',
-  'Draw it to scale. Hold the top edge still. Put input and cost on either side of the moving edge.',
-  'Grow the work up from the bottom. Align size and price with its top edge. Keep the name alone above.'
+  'Read the offer, editable size and price in one line above a full-width example.',
+  'Start with material at every edge. Pull it apart just enough to fit the input and result.',
+  'Put details at the edges. Stack name, size and price between them.',
+  'Edit dimensions on a whole example in the center. Set the total on its lower edge.',
+  'Add real units across the width as the measurement grows. End at the price.',
+  'Connect price at top left to input at bottom right through the work. On phones keep both close.',
+  'Wrap the product around the input. Put name and price in opposite corners.',
+  'Frame a full-width amount in a strip of material. Set the input just below.',
+  'Work to scale. Fix the top edge. Put input and cost on opposite sides of the moving edge.',
+  'Grow the work upwards. Put size and price along its top edge, name above.'
 ];
 
 function dimension(kind, facts) {
@@ -215,16 +217,16 @@ const exhibits = [
 
 // Services without supplied pictures.
 const services = [
-  'Span the bottom edge with the work. Fit one useful sentence against its outline.',
-  'Show what goes in at the top and what comes back at the bottom. Put the exact change between. Share one vertical axis.',
-  'Set the service in type across the width. Let the smallest recognizable part of the work interrupt a line. Use that part again.',
-  'Fill the opening with the point of contact. Put the name and the most useful fact on opposing edges.',
-  'Put a real decision at the center. Show how two inputs change one result in place. Name the service above it.',
-  'Bring the work in from the left. Stop it at one key word on the right. Align the name with that stop.',
-  'Show the result at its true proportions down the middle. Place words in the space on either side.',
-  'Make the cost legible at a distance. Start with words and figures alone. Carry one word into a close view below.',
-  'Bring a tool in from the top. Show its effect at the foot of the screen. Put a short explanation in its path.',
-  'Find two parts that belong together. Fit the offer in the gap between them. Bring them together on the way down.'
+  'Span the lower edge with the work. Fit a sentence to its outline.',
+  'Show what goes in above, the exact change at center and the result below.',
+  'Interrupt a full-width line with a small, recognizable part of the work. Reuse it.',
+  'Fill the opening with the point of contact. Put name and key fact on opposite edges.',
+  'Center a real decision under the offer. Let two inputs change one result in place.',
+  'Bring the work in from the left until it meets a key word. Align the name there.',
+  'Put the result down the middle at true proportions. Fit words on either side.',
+  'Lead with words and a price legible from a distance. Carry a word into a close view.',
+  'Show a tool above its effect. Fit a short explanation between them.',
+  'Fit the offer between two matching parts. Bring them together on scroll.'
 ];
 const themes = ['tension', 'echoes', 'heat', 'the edge of water', 'metal', 'a seam', 'rhythm', 'traces of wear', 'weight', 'a change of scale', 'transparency', 'a reflection'];
 
@@ -459,7 +461,7 @@ function typeTrial(kind, media, project, variant) {
 }
 
 // Rank matches before fallbacks. Break ties by seed.
-export function direct(kind, brief, { media, invent = false, type = false, pool, variant = 0, seed: frameSeed = 0 } = {}) {
+export function direct(kind, brief, { media, invent = false, type = false, pool, series, variant = 0, seed: frameSeed = 0 } = {}) {
   if (!Object.hasOwn(directions, kind)) throw new Error('Choose product, software, portfolio, place, site or dashboard.');
   if (media !== undefined && !Object.hasOwn(material, media)) throw new Error('Use photo, film, work, model, ui, data or type for --media.');
   if (typeof type !== 'boolean') throw new Error('Use --type only for an open type choice.');
@@ -468,6 +470,8 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
   if (pool !== undefined && (!Number.isInteger(pool) || pool < 2 || pool > 100 || kind === 'dashboard'))
     throw Error('Use --pool for 2–100 equally suitable leads outside dashboards.');
   if (!Number.isSafeInteger(variant) || variant < 0) throw new Error('--variant takes a non-negative integer.');
+  if (series !== undefined && (!Number.isSafeInteger(series) || series < 1 || !Number.isSafeInteger(variant + (series - 1))))
+    throw Error('--series needs a positive position.');
   if (!Number.isInteger(frameSeed) || frameSeed < 0 || frameSeed > 0xffffffff) throw new Error('--seed takes an unsigned 32-bit integer.');
   if (typeof brief !== 'string' || brief.length > 2000 || !normalize(brief)) throw new Error('Give a brief summary of the actual job (up to 2000 characters).');
   const facts = ' ' + normalize(brief) + ' ';
@@ -524,7 +528,9 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
   const other = !['preferences', 'allocation'].includes(choice.id) && choice.hits.length && order.find(row => row.id !== choice.id &&
     row.hits.some(hit => !choice.hits.some(h => (' ' + h + ' ').includes(' ' + hit + ' ') ||
       (' ' + hit + ' ').includes(' ' + h + ' '))));
-  const project = seed + '\n' + frameSeed;
+  // Share the shuffle across a series without changing the job or its cues.
+  const project = (series ? 'series' : seed) + '\n' + frameSeed;
+  if (series) variant += series - 1;
   const visualRevision = choice.id === 'review' && ['work', 'photo', 'ui'].includes(media) &&
     / (revisions?|revised|versions|before and after|versionen|überarbeitung|entwürfe) /.test(facts);
   const scopedRules = choice.id === 'preferences' && scoped;
@@ -574,15 +580,16 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) &&
     realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   try {
     const { values, positionals } = parseArgs({
-      allowPositionals: true, options: { media: { type: 'string' }, invent: { type: 'boolean' }, type: { type: 'boolean' }, pool: { type: 'string' }, variant: { type: 'string' }, seed: { type: 'string' }, json: { type: 'boolean' } }
+      allowPositionals: true, options: { media: { type: 'string' }, invent: { type: 'boolean' }, type: { type: 'boolean' }, pool: { type: 'string' }, series: { type: 'string' }, variant: { type: 'string' }, seed: { type: 'string' }, json: { type: 'boolean' } }
     });
     if (positionals.length !== 2) throw new Error('Usage: direct.mjs <kind> "<short factual summary>" [--media type | --invent] [--variant 1]');
     if (values.pool !== undefined && !/^\d+$/.test(values.pool)) throw Error('Pass a count to --pool.');
+    if (values.series !== undefined && !/^\d+$/.test(values.series)) throw Error('Pass a position to --series.');
     if (values.variant !== undefined && !/^\d+$/.test(values.variant)) throw new Error('--variant takes a non-negative integer.');
     if (values.seed !== undefined && !/^\d+$/.test(values.seed)) throw new Error('--seed takes an unsigned 32-bit integer.');
     // Vary framing by project without recording its path.
-    const seed = values.seed === undefined ? hash(process.cwd()) : Number(values.seed);
-    const result = direct(...positionals, { media: values.media, invent: values.invent, type: values.type, pool: values.pool === undefined ? undefined : +values.pool, variant: Number(values.variant || 0), seed });
+    const seed = values.seed === undefined ? hash(values.series ? dirname(process.cwd()) : process.cwd()) : Number(values.seed);
+    const result = direct(...positionals, { media: values.media, invent: values.invent, type: values.type, pool: values.pool === undefined ? undefined : +values.pool, series: values.series === undefined ? undefined : +values.series, variant: Number(values.variant || 0), seed });
     console.log(values.json ? JSON.stringify(result) : printDirection(result));
   } catch (error) {
     console.error('direct: ' + (error.code?.startsWith('ERR_PARSE_ARGS') ? 'Check the options with --help.' : error.message));

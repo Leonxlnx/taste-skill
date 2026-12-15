@@ -32,7 +32,7 @@ node "<skill>/scripts/direct.mjs" <kind> "<trade, distinctive facts, desired act
 
 Use `dashboard` for tools, `software` for their marketing, `portfolio` for work, `product` for goods, `place` for visits, `site` otherwise. Add `--media photo|film|work|model|ui|data|type` for supplied material. With no assets add `--invent` for an open product shape, industry-neutral software demo or requested graphic study. Add `--type` for an open Latin font. Equally good examples, works or product colors? Add `--pool N` with their count (2–100 in brief or sheet order, skip dashboards).
 
-Apply the first arrangement to the whole opening. If the material contradicts it try `--variant 1`. Keep the process off the page.
+Apply the first arrangement to the whole opening. If the material contradicts it try `--variant 1`. For several sites in sibling folders add `--series 1`, then 2, 3 and so on. Keep the process off the page.
 
 Without Node, use the last Latin letter of the project name or brief for an open website layout. A–I fit the subject between words of one large heading. J–R run it down the middle between heading and action. S–Z extend a surface edge to edge. Put the heading where its own lettering goes.
 
