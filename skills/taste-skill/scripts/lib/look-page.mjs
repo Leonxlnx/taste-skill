@@ -232,6 +232,10 @@ export function inspectPage({ width, kind, full = false }) {
     const range = document.createRange();
     const ys = [];
     const size = typeSize(el);
+    const wraps = () => {
+      const boxes = [...range.getClientRects()].filter(r => r.width > 0);
+      return boxes.some(r => Math.abs(r.top - boxes[0].top) > size * .55);
+    };
     let at = el.textContent.search(/\d\s*(?:[mck]?m[²³]?|[km]?g|m[lL]|ms|px|ft|oz|mph|km\/h|Uhr|[€£%°]|°[CF])[.!?]?\s*$/u);
     // A wrapping span contributes an extra box of its own. Count visible lines of ink only.
     const tree = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -239,14 +243,25 @@ export function inspectPage({ width, kind, full = false }) {
       if (at >= 0 && at < node.length) {
         range.selectNodeContents(el);
         range.setStart(node, at);
-        const parts = [...range.getClientRects()].filter(r => r.width > 0);
-        if (parts.some(r => Math.abs(r.top - parts[0].top) > size * .55))
+        if (wraps())
           review('unit', el, 'A unit wraps away from its number. Keep both together with a nonbreaking space.');
       }
       at -= node.length;
       if (!node.data.trim()) continue;
       range.selectNodeContents(node);
-      for (const r of range.getClientRects()) {
+      const lines = range.getClientRects();
+      if (lines.length > 1 && css(node.parentElement).hyphens !== 'auto') {
+        for (const m of node.data.slice(0, 400).matchAll(/[\p{Script=Latin}\p{M}]{3,}/gu)) {
+          if (node.data[m.index - 1] === '\u00ad') continue;
+          range.setStart(node, m.index);
+          range.setEnd(node, m.index + m[0].length);
+          if (wraps()) {
+            review('split-word', el, 'A word splits across lines. Fit it whole or add a soft hyphen at a natural break.');
+            break;
+          }
+        }
+      }
+      for (const r of lines) {
         if (r.height > size * 0.55 && r.width >= 1 && !ys.some(y => Math.abs(r.top - y) < size * 0.55)) ys.push(r.top);
       }
     }
