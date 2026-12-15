@@ -237,6 +237,8 @@ export function inspectPage({ width, kind, full = false, offline = false }) {
     // Small icons are often part of the pre-title. Preserve actual wordmarks and artwork.
     if (list('svg', el).some(icon => visible(icon) && Math.max(rect(icon).width, rect(icon).height) > 28)) return;
     const words = clean(el.innerText || '');
+    if (!headings.includes(h) && (el.matches('figcaption') ||
+        [words, text(h)].every(s => /\p{Sc}\s*\d|\d\s*\p{Sc}/u.test(s)))) return;
     // A description between a heading and a price can look like a pre-title.
     if (!headings.includes(h) && el.matches('p') && /[.!?。！？]$/.test(words) &&
         el.previousElementSibling?.matches('h1,h2,h3,[role="heading"]')) return;
@@ -253,6 +255,7 @@ export function inspectPage({ width, kind, full = false, offline = false }) {
       const s = text(el);
       if (s.length > 160 || !/\p{L}{2}/u.test(s) || display.some(parent => parent.contains(el))) continue;
       if (/^[\p{Sc}\p{P}\s]*\p{N}[\p{N}\p{P}\s]*\p{L}{0,3}$/u.test(s)) continue; // large reading with a unit
+      if (/^(?:\d{1,2}[\p{L}\s]{0,16}:\s*){2}\d{2}/u.test(s)) continue; // timecode with field names
       // A large paragraph explaining a section can take several lines.
       if (el.matches('p') && s.length > 72 && /[.!?。！？]\s+\S.*[.!?。！？]$/.test(s)) {
         const h = el.closest('section,article')?.querySelector('h2,h3,[role="heading"]');

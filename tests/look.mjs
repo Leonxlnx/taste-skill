@@ -776,6 +776,10 @@ try {
       '<div style="font:52px Arial;display:flex;align-items:baseline;margin:12px 0"><input id="width" type="number" value="210" style="width:4ch;font:inherit"><span>cm</span></div>' +
       '<label for="tone" style="display:block;font:14px Arial">Color</label>' +
       '<strong style="display:block;font:36px Arial;margin:12px 0">Seablue</strong><input id="tone" value="Seablue">' +
+      '<figure><figcaption>Original 0 units</figcaption><div style="font:50px Arial">AV</div></figure>' +
+      '<section><div>Without breakfast <span>0 €</span></div><div style="font:36px Arial">Total <span>236 €</span></div></section>' +
+      '<section><h2 style="font:16px Arial">Cue starts at 1.4 seconds</h2><div style="font:34px Arial;display:flex;flex-wrap:wrap">' +
+        '<span>00<small>Hours</small></span>:<span>00<small>Minutes</small></span>:<span>01<small>Seconds</small></span></div></section>' +
       '<label id="fake" style="display:block;font:14px Arial">Look closer</label><h2 style="margin:0">Materials</h2>' +
       '<div id="kicker" style="font-size:13px"><svg width="16" height="16" aria-hidden="true"></svg>Open source</div><h2>Features</h2>' +
       '<div style="font-size:13px"><svg width="110" height="22"></svg>Studio</div><h2>People</h2>' +
@@ -801,7 +805,7 @@ try {
     for (const view of read('type').views) {
       const by = code => view.findings.filter(f => f.code === code);
       assert.deepEqual(by('eyebrow').map(f => f.where).sort(), ['#actual', '#fake', '#kicker', '#studio'],
-        'keep real pre-titles, skip price descriptions, artwork, controls and SVG titles');
+        'keep real pre-titles, skip captions, totals, timecodes, descriptions, artwork, controls and SVG titles');
       assert.deepEqual(by('italic').map(f => f.where), ['#display']);
       assert.deepEqual(by('ordinal'), [], 'preserve data');
       assert.deepEqual(by('split-word').map(f => f.where), ['#line']);
