@@ -506,6 +506,17 @@ try {
       assert(!asyncTile.exceptionDetails, asyncTile.exceptionDetails?.exception?.description);
       assert.deepEqual(asyncTile.result.value, ['here']);
       console.log('ok - scroll captures wait for visible async pictures, including completed files');
+      // A closed project picker can retain measurable links over unrelated artwork.
+      await call('Page.setDocumentContent', { frameId: frameTree.frame.id, html: title + css +
+        '<nav style="font:24px Arial"><details><summary>Projects</summary>' +
+        '<div style="width:290px;position:absolute;left:30px;top:82px"><a href="#work">Dance</a></div></details></nav>' });
+      const disclosure = await call('Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression:
+        '(async move=>{const counts=[]; for(const open of [false,true,false]){' +
+        'document.querySelector("details").open=open;' +
+        'counts.push((await move({to:0,entry:true,checkInk:true})).ink.length)}return counts})(' + move.toString() + ')' });
+      assert(!disclosure.exceptionDetails, disclosure.exceptionDetails?.exception?.description);
+      assert.deepEqual(disclosure.result.value, [0, 1, 0]);
+      console.log('ok - check lettering only while the project menu is open');
       const opening = async (content, options = {}) => {
         const job = { width: 1440, kind: 'software', full: true, ...options };
         await call('Emulation.setDeviceMetricsOverride', { width: job.width, height: 900, deviceScaleFactor: 1, mobile: false });

@@ -685,7 +685,9 @@ export async function move({ to, track, checkInk, entry, last }) {
       let budget = 160;
       for (let i = 0; i < Math.min(blocks.length, 80) && budget > 0 && ink.length < limit; i++) {
         const el = blocks[i], box = el.getBoundingClientRect();
-        if (box.bottom < 0 || box.top > innerHeight || box.height < size || box.width < 24) continue;
+        // Chromium can give closed disclosure contents a full Range and box.
+        if (box.bottom < 0 || box.top > innerHeight || box.height < size || box.width < 24 ||
+            !el.checkVisibility()) continue;
         const tree = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
         for (let n = tree.nextNode(); n && budget-- > 0 && ink.length < limit; n = tree.nextNode()) {
           if (!n.data.trim() || !visible(n.parentElement)) continue;
