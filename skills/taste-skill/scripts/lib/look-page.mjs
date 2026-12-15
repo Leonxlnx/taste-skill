@@ -375,7 +375,8 @@ export function inspectPage({ width, kind, full = false, offline = false }) {
       if (!node.data.trim()) continue;
       range.selectNodeContents(node);
       const lines = range.getClientRects();
-      if (!tight && size >= 28 && lines.length) checkGap(node);
+      const em = typeSize(node.parentElement);
+      if (!tight && em >= 28 && lines.length) checkGap(node);
       if (lines.length > 1 && css(node.parentElement).hyphens !== 'auto') {
         for (const m of node.data.slice(0, 400).matchAll(/[\p{Script=Latin}\p{M}]{3,}/gu)) {
           if (node.data[m.index - 1] === '\u00ad') continue;
@@ -388,10 +389,16 @@ export function inspectPage({ width, kind, full = false, offline = false }) {
         }
       }
       for (const r of lines) {
-        if (r.height > size * 0.55 && r.width >= 1 && !ys.some(y => Math.abs(r.top - y) < size * 0.55)) ys.push(r.top);
+        if (r.height <= em * .55 || r.width < 1) continue;
+        const line = ys.find(l => Math.abs(r.top - l.y) < Math.max(em, l.em) * .55);
+        if (line) line.em = Math.max(line.em, em);
+        else ys.push({ y: r.top, em });
       }
     }
-    return ys.length;
+    // A heading may contain both a two-line title and small booking details.
+    // Use the second largest line so a single drop cap cannot hide a long title.
+    const ref = ys.map(l => l.em).sort((a, b) => b - a)[1] || 0;
+    return ys.filter(l => l.em >= ref * .65).length;
   };
   if (!ui) {
     for (const h of display.slice(0, 60)) {

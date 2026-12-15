@@ -917,6 +917,10 @@ try {
       '<h2 id="wrap" style="font:40px Arial;letter-spacing:-.12em;width:2em">Im Haus</h2>' +
       '<h2 style="font:35px Arial;letter-spacing:-.13em">東京 京都</h2>' +
       '<p id="stack" style="font:42px/1 Arial">A real<br>page<br>title</p>' +
+      '<h2 style="font:24px/1 Arial"><span style="display:block;font-size:70px">Berge<br>sehen</span>' +
+        '<span style="display:block;font-size:18px">Fotokurs in Innsbruck</span></h2>' +
+      '<h2 id="three" style="font:24px/1 Arial"><span style="font-size:58px">A long<br>real<br>title</span><br>Saturday</h2>' +
+      '<h2 id="large" style="font:30px/1 Arial"><b style="font-size:66px">A</b><br>real<br>heading</h2>' +
       '<button style="font-size:52px">Preview <i>work</i></button></main>');
     await run(['type.html', '--quick', '--name', 'type'], 0);
     for (const view of read('type').views) {
@@ -928,7 +932,8 @@ try {
       assert.deepEqual(by('split-word').map(f => f.where), ['#line']);
       assert.deepEqual(by('word-gap').map(f => f.where), ['#tight', '#tracked']);
       assert.deepEqual(by('unit').map(f => f.where), ['#length', '#end']);
-      assert.deepEqual(by('headline').map(f => f.where), ['#stack'], 'check web type and leave artwork alone');
+      assert.deepEqual(by('headline').map(f => f.where).sort(), ['#large', '#stack', '#three'], 'measure display lines apart from small details');
+      assert(by('headline').every(f => f.what.startsWith('3 lines.')));
       assert(view.shape.heading[3] > 4 && view.shape.question && view.shape.numbered, 'use the display line for composition, skip big readouts');
     }
     console.log('ok - size and position override misleading markup, data and controls left alone');
