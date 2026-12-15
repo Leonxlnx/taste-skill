@@ -29,6 +29,8 @@ figure{min-width:0}
 .view{position:relative;display:grid;place-items:center;background:#101112;isolation:isolate;overflow:hidden;height:min(63vh,840px)}
 .view img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
 .view .ref{opacity:.5}
+#stage.changes .ref{opacity:1;mix-blend-mode:difference}
+#diff:disabled{background:#292a2c;color:#c0c2c6;cursor:default}
 figcaption{justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);padding:9px 0}
 .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 output,.position{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -37,9 +39,9 @@ input[type=range]{width:100%;min-width:0;height:40px;margin:0;cursor:ew-resize}
 #now{min-width:6em;text-align:end}
 #controls,.actions{flex-wrap:wrap}
 #controls{justify-content:space-between;gap:16px}
-#play,#pin[aria-pressed=true]{background:var(--lime);color:#182008}
+#play,#controls [aria-pressed=true]{background:var(--lime);color:#182008}
 #play{min-width:7em}
-#play:hover,#pin[aria-pressed=true]:hover{background:#edffbd}
+#play:hover,#controls [aria-pressed=true]:hover{background:#edffbd}
 #help{color:var(--muted);margin:18px 0 0;font-size:14px}
 @media(max-width:720px){
  #stage{grid-auto-flow:row;grid-template-columns:1fr!important;gap:8px}
@@ -84,6 +86,7 @@ input[type=range]{width:100%;min-width:0;height:40px;margin:0;cursor:ew-resize}
 <option value="1">1× speed</option><option value=".5">½ speed</option><option value=".25">¼ speed</option>
 </select>
 <button id="pin" aria-pressed="false">Pin frame</button>
+<button id="diff" aria-pressed="false" disabled>Changes only</button>
 </div>
 </div>
 <p id="help">Both clips start together. Step to the next recorded change in either clip. Pin a frame to overlay it while you move.</p>
@@ -198,9 +201,16 @@ $('play').onclick = () => {
   raf = requestAnimationFrame(step);
 };
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+function difference(on) {
+  $('stage').classList.toggle('changes', on);
+  $('diff').setAttribute('aria-pressed', String(on));
+}
+$('diff').onclick = () => difference($('diff').getAttribute('aria-pressed') !== 'true');
 function pin(point) {
   pinned = point;
   const on = pinned !== -1;
+  $('diff').disabled = !on;
+  difference(false);
   $('pin').setAttribute('aria-pressed', String(on));
   $('pin').textContent = on ? 'Unpin ' + clock(times[pinned]) : 'Pin frame';
   for (const { ref, image } of clips) {
@@ -268,7 +278,7 @@ async function load(files) {
     $('player').hidden = false;
     $('help').textContent = (clips.length === 2 ?
       'Both clips start together. Step to the next recorded frame in either clip. ' : '') +
-      'Pin a frame to overlay it while you move. Use the arrow keys on the timeline to step through frames.';
+      'Pin a frame and step with the arrow keys on the timeline. With Changes only, areas that stay the same turn black. Compression may leave faint marks.';
     move(0);
     pin(-1);
   } catch (e) {

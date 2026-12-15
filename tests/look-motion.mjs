@@ -82,6 +82,44 @@ async function review(call, inputs) {
   await waitFor(() => !document.getElementById('player').hidden);
   assert.deepEqual(await readPage(() => clips.map(c => [c.frames.length, c.frames.at(-1).time])),
     inputs.map(([, v]) => [v.motion.frames, v.motion.elapsedMs]));
+  // Sample the composited viewer. A pinned copy of the exact frame should
+  // cancel to black. The final field has a different color in every fixture.
+  const difference = async end => {
+    const ready = await readPage(end ? async () => {
+      move(times.length - 1);
+      await clips[0].image.decode();
+      return true;
+    } : async () => {
+      move(0);
+      document.getElementById('pin').click();
+      document.getElementById('diff').click();
+      await Promise.all([clips[0].image.decode(), clips[0].ref.decode()]);
+      return true;
+    });
+    assert(ready);
+    const clip = await readPage(() => {
+      const { image } = clips[0];
+      const r = image.getBoundingClientRect();
+      const f = Math.min(r.width / image.naturalWidth, r.height / image.naturalHeight);
+      return { x: Math.floor(r.x + r.width / 2 - image.naturalWidth * f * .2),
+        y: Math.floor(r.y + r.height / 2 + image.naturalHeight * f * .1), width: 8, height: 8, scale: 1 };
+    });
+    const { data } = await call('Page.captureScreenshot', { format: 'png', clip });
+    const rgb = await call('Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression:
+      "(async()=>{const bytes=Uint8Array.from(atob('" + data + "'),c=>c.charCodeAt(0));" +
+      "const img=await createImageBitmap(new Blob([bytes],{type:'image/png'}));" +
+      "const g=document.createElement('canvas').getContext('2d');g.drawImage(img,0,0,1,1);img.close();" +
+      "return Array.from(g.getImageData(0,0,1,1).data).slice(0,3)})()" });
+    assert(!rgb.exceptionDetails, rgb.exceptionDetails?.exception?.description);
+    return Math.max(...rgb.result.value);
+  };
+  assert(await difference(false) < 4, 'identical frames should be black');
+  assert(await difference(true) > 40, 'the field changed color');
+  assert(await readPage(() => {
+    document.getElementById('pin').click();
+    move(0);
+    return document.getElementById('diff').disabled && !document.getElementById('stage').classList.contains('changes');
+  }));
   assert(await readPage(async () => {
     const hit = id => document.getElementById(id).click();
     hit('pin');
