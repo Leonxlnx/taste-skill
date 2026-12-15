@@ -721,9 +721,14 @@ export async function move({ to, track, checkInk, entry, last }) {
     const start = performance.now();
     if (items.length) await Promise.race([Promise.allSettled(items.map(img => img.decode())), sleep(900)]);
     // Slow decodes can finish several paints before the compositor swaps in the pixels.
-    await sleep(performance.now() - start > 32 ? 250 : 36);
-    if (entry === undefined || document.fonts.status === 'loading' || document.getAnimations().some(a => a.playState === 'running'))
-      await sleep(74);
+    const settle = items.length || entry === undefined;
+    if (settle) await sleep(performance.now() - start > 32 ? 250 : 36);
+    if (entry === undefined || document.fonts.status === 'loading' || document.getAnimations().some(a => {
+      if (a.playState !== 'running') return false;
+      if (Number.isFinite(a.effect?.getComputedTiming().endTime)) return true;
+      const r = a.effect?.target?.getBoundingClientRect?.();
+      return !r || (r.bottom > 0 && r.top < innerHeight);
+    })) await sleep(settle ? 74 : 110);
     // Unsized lazy images can move the exit. Follow it once.
     if (last && to !== end()) {
       window.scrollTo({ top: end(), left: 0, behavior: 'instant' });

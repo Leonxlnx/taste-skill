@@ -506,6 +506,34 @@ try {
       assert(!asyncTile.exceptionDetails, asyncTile.exceptionDetails?.exception?.description);
       assert.deepEqual(asyncTile.result.value, ['here']);
       console.log('ok - scroll captures wait for visible async pictures, including completed files');
+      // Observe waits, not elapsed time. Only an infinite loop outside the frame
+      // is safe to skip. Even an offscreen transition can affect page layout.
+      await call('Page.setDocumentContent', { frameId: frameTree.frame.id, html: title + css +
+        '<main style="height:6000px"><div style="position:absolute;top:3800px">Keep scrolling</div></main>' });
+      const timing = await call('Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression:
+        `(async move=>{
+          const el=document.querySelector('main div'), original=window.setTimeout, waits=[], cases=[];
+          const start=iterations=>el.animate([{opacity:0.1},{opacity:1}],{duration:5000,iterations});
+          const take=async to=>{await move({to,entry:false});cases.push(waits.splice(0))};
+          await document.fonts.ready;
+          try {
+            window.setTimeout=(fn,ms)=>{waits.push(ms);return original(fn,0)};
+            await take(500);
+            const loop=start(Infinity);
+            await loop.ready;
+            await take(650);
+            await take(3700);
+            loop.cancel();
+            const one=start(1);
+            await one.ready;
+            await take(700);
+            one.cancel();
+            return cases;
+          } finally { window.setTimeout=original }
+        })(` + move.toString() + ')' });
+      assert(!timing.exceptionDetails, timing.exceptionDetails?.exception?.description);
+      assert.deepEqual(timing.result.value, [[], [], [110], [110]]);
+      console.log('ok - scroll captures skip idle frames but wait for visible loops and transitions');
       // A closed project picker can retain measurable links over unrelated artwork.
       await call('Page.setDocumentContent', { frameId: frameTree.frame.id, html: title + css +
         '<nav style="font:24px Arial"><details><summary>Projects</summary>' +
