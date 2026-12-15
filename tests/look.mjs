@@ -125,6 +125,21 @@ for (const spread of [undefined, [], [null, null, null], 5, [ab.media], ba.sprea
 for (const media of [null, [5, 10, 90, 52], [5, 35, 90, 25], [0, 0, 100, 100], [5, 35, 51, 52]])
   assert(!newRow(ba.spread, { ...broadLead, media }).inspect, 'phone presentation changed');
 
+// The art in one version covers the whole opening, in the other just its left
+// half. Both put the actual weight of the picture on the left of the same words.
+const curtain = { heading: [56, 18, 32, 34], media: [0, 0, 100, 98],
+  tones: [13, 14, 13, 28, 28, 27, 12, 15, 14, 23, 20, 29, 14, 15, 14, 30, 29, 31, 19, 15, 15, 30, 30, 31] };
+const half = { heading: [58, 20, 37, 32], media: [0, 16, 58, 59],
+  tones: [28, 27, 26, 27, 29, 29, 14, 15, 22, 23, 19, 28, 19, 17, 16, 23, 27, 29, 30, 30, 30, 30, 30, 30] };
+const drawn = duo(curtain, { heading: [5, 10, 49, 15], media: [0, 0, 100, 73] });
+const across = (d, p) => compareLayouts(drawn, duo({ ...half, ...d }, { heading: [4, 12, 91, 17], media: [0, 40, 100, 29], ...p }));
+assert.match(across().reason, /inside the frame/);
+for (const tones of [undefined, 'unknown', [10], Array(24).fill(10), half.tones.toReversed(),
+  half.tones.with(6, false), half.tones.map(v => v - 10)]) assert(!across({ tones }).inspect);
+assert(!across({}, { heading: [5, 35, 91, 17] }).inspect);
+assert(!across({ media: [5, 64, 90, 36] }).inspect);
+assert(!across({}, { media: [0, 0, 100, 10] }).inspect);
+
 // Repainted HTML demos. The widest row can sit next to a second object
 // on a desktop. The same row can move down on a phone when the text wraps.
 const rows = duo(

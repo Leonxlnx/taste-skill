@@ -262,6 +262,21 @@ export function lightPattern(bytes) {
   return { tones: tones.map(Math.round), accent: count >= 48 && peak > count * 0.75 ? hues.indexOf(peak) : null };
 }
 
+function sameLight(a, b, flip, middle = false) {
+  if (![a, b].every(t => Array.isArray(t) && t.length === 24 && t.every(Number.isFinite))) return false;
+  if (middle) { a = a.slice(6, 18); b = b.slice(6, 18); }
+  const mean = vals => vals.reduce((x, y) => x + y, 0) / vals.length;
+  const norm = vals => {
+    const avg = mean(vals);
+    const sd = Math.sqrt(mean(vals.map(v => (v - avg) ** 2)));
+    if (sd >= 3) return vals.map(v => (v - avg) / sd);
+  };
+  const x = norm(a), y = norm(b);
+  if (!x || !y || Math.abs(mean(a) - mean(b)) > 4) return false;
+  const corr = mean(x.map((v, i) => v * y[flip ? i + 5 - 2 * (i % 6) : i]));
+  return corr >= (middle ? .82 : .5);
+}
+
 function opening(a, b) {
   // Check only strong combinations. Shared CTA positions, white backgrounds or
   // a brand color on their own are common across very different pages.
@@ -281,20 +296,10 @@ function opening(a, b) {
   if (alike(a.heading.slice(0, 2), b.heading.slice(0, 2), 4, 2) &&
       Math.abs(a.heading[3] - b.heading[3]) <= 4 && alike(a.media, b.media, 7) && alike(a.rhythm, b.rhythm, 12, 3))
     return 'Similar title alignment, main visual, accent and section rhythm.';
-  if (!valid(a.tones, 24) || !valid(b.tones, 24)) return;
-  const mean = vals => vals.reduce((x, y) => x + y, 0) / vals.length;
-  const norm = vals => {
-    const avg = mean(vals);
-    const sd = Math.sqrt(mean(vals.map(v => (v - avg) ** 2)));
-    if (sd >= 3) return vals.map(v => (v - avg) / sd);
-  };
-  const x = norm(a.tones), y = norm(b.tones);
-  if (!x || !y || Math.abs(mean(a.tones) - mean(b.tones)) > 4) return;
   for (const flip of [false, true]) {
     if (!sameTitle(flip)) continue;
     if (flip && sameTitle(false)) continue;
-    const corr = mean(x.map((v, i) => v * y[flip ? i + 5 - 2 * (i % 6) : i]));
-    if (corr >= 0.5) return (flip ? 'Mirrored' : 'Similar') + ' title placement, light distribution and accent color.';
+    if (sameLight(a.tones, b.tones, flip)) return (flip ? 'Mirrored' : 'Similar') + ' title placement, light distribution and accent color.';
   }
 }
 
@@ -317,6 +322,13 @@ function responsiveOpening([a, b], [c, d]) {
       alike(a.action.slice(0, 2), b.action.slice(0, 2), 9, 2))
     return 'Same large title above a wide control at both sizes. Compare what people see before they interact.';
   if (!shapes.every(s => valid(s.media))) return;
+  // A full-size drawing can contain a lot of empty space next to its subject. Use
+  // the actual light distribution under the title when the outer boxes disagree.
+  if (Math.max(a.media[2], b.media[2]) >= 85 && Math.max(c.media[2], d.media[2]) >= 85 &&
+      shapes.every(s => s.media[2] >= 45 && s.media[3] >= 25 && s.media[1] < 55 && s.media[1] + s.media[3] >= 45) &&
+      Math.min(a.heading[3], b.heading[3]) >= 20 && Math.min(c.heading[3], d.heading[3]) >= 10 &&
+      alike(a.heading, b.heading, 6) && alike(anchor(c), anchor(d), 4, 3) && sameLight(a.tones, b.tones, false, true))
+    return 'Same large title placement at both sizes and similar light across the center. Check the composition inside the frame.';
   const center = ([x, y, w, h]) => [x + w / 2, y + h / 2];
   // A central picture and its neighbors can stay in place while the title
   // moves into a corner. Require the same lead on a phone as well.
