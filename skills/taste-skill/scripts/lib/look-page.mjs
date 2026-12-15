@@ -424,6 +424,31 @@ export function inspectPage({ width, kind, full = false, offline = false }) {
     for (const top of starts.sort((a, b) => a - b)) {
       if (!bands.length || top - bands.at(-1) >= Math.min(140, height * .18)) bands.push(top);
     }
+    // Three similar text / picture rows survive many palette changes and
+    // left-right swaps. Count independent rows, not parallel cards or a list.
+    if (width >= 1024) {
+      const pairs = [];
+      for (const h of headings.slice(0, 100)) {
+        const s = h.closest(scope), a = rect(h);
+        if (!s || s.closest(skip + ',' + group) || rect(s).width < width * .72 ||
+            s.querySelector(levels) !== h || a.width > width * .62 || a.height < 19) continue;
+        const boxes = media.slice(0, 240).filter(m => s.contains(m)).map(rect)
+          .filter(b => b.width >= width * .24 && b.width <= width * .68 && b.height >= height * .22 &&
+            b.height < height * 1.6 && b.left >= -width * .05 && b.right <= width * 1.05);
+        const b = boxes.find(r => r.top <= a.bottom + 6 && r.bottom > a.top + a.height / 2 &&
+          (a.right <= r.left + width * .015 || a.left >= r.right - width * .015));
+        if (!b || boxes.some(r => (r.right < b.left || r.left > b.right) && r.top < b.bottom && r.bottom > b.top)) continue;
+        if (!pairs.some(p => Math.abs(p.top - b.top) < 150)) pairs.push({ h, top: b.top, w: b.width, size: b.height });
+      }
+      for (const [i, p] of pairs.entries()) {
+        const trio = pairs.slice(i, i + 3);
+        const span = key => Math.max(...trio.map(t => t[key])) - Math.min(...trio.map(t => t[key]));
+        if (trio.length === 3 && span('w') <= .10 * width && span('size') <= .19 * height && span('top') <= 4 * height) {
+          review('repeated-split', p.h, 'Three rows pair a heading with a similar-sized picture. Swapping sides still repeats the layout. Would a closer view help explain the middle step?');
+          break;
+        }
+      }
+    }
     if (bands.length < 8)
       review('depth', null, 'Fewer than eight likely sections. Count each form, gallery or comparison once. Keep credits outside the count. Which visitor question still needs an answer?');
   }

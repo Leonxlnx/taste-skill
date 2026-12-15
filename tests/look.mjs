@@ -885,6 +885,24 @@ try {
     await run(['overlay.html', '--at', '1440', '--name', 'overlay'], 0);
     assert(!read('overlay').views[0].shape.spread);
 
+    // Changing the paint and swapping left/right preserve this sequence.
+    // The full-size illustration in the middle breaks it.
+    const pairs = '<main><h1>At the workshop</h1>' + [1, 2, 3].map(i =>
+      '<section><div><h2>Paper ' + i + '</h2><p>Choose the size for your print.</p></div>' +
+      '<svg viewBox="0 0 640 400"><rect width="640" height="400" fill="navy"/></svg></section>'
+    ).join('') + '</main><style>section{min-height:0;display:flex;align-items:center;justify-content:space-between}' +
+      'section div{width:37vw}svg{width:40vw}section:nth-of-type(even){flex-direction:row-reverse}</style>';
+    write('pairs.html', pairs);
+    const repeatedRows = await run(['pairs.html', '--quick', '--full', '--name', 'pairs'], 0);
+    assert.match(repeatedRows, /REVIEW repeated-split/);
+    const splits = read('pairs').views.map(v => v.findings.filter(f => f.code === 'repeated-split'));
+    assert.equal(splits[0].length, 1);
+    assert.equal(splits[0][0].level, 'review');
+    assert.equal(splits[1].length, 0);
+    write('varied.html', pairs + '<style>section:nth-of-type(2){display:block}section:nth-of-type(2) svg{width:100%}</style>');
+    await run(['varied.html', '--at', '1440', '--full', '--name', 'varied'], 0);
+    assert(!read('varied').views[0].findings.some(f => f.code === 'repeated-split'));
+
     // Everything below the opening is subject to the same visual review.
     const copy = '<p>A workshop for families choosing when to visit the centre.</p>';
     const part = (n) => '<section><h2>Session ' + n + '</h2>' + copy + '</section>';
