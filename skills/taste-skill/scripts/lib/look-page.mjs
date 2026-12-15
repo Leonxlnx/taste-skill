@@ -1,6 +1,6 @@
 // Serialized into a Chrome isolated world by look.mjs. Return geometry and small closed-vocabulary
 // findings. No project copy, data values, URLs or browser code become commands or report paths.
-export function inspectPage({ width, kind, full = false, offline = false }) {
+export function inspectPage({ width, kind, full = false, offline = false, checkpoint = false }) {
   const page = document.scrollingElement || document.documentElement;
   const height = innerHeight;
   const findings = [];
@@ -22,7 +22,7 @@ export function inspectPage({ width, kind, full = false, offline = false }) {
     const parts = [];
     for (let at = el; at && at !== document.body && parts.length < 4; at = at.parentElement) {
       const tag = at.localName;
-      if (at.id && /^[a-z][\w-]{0,40}$/i.test(at.id) && document.getElementById(at.id) === at) {
+      if (!checkpoint && at.id && /^[a-z][\w-]{0,40}$/i.test(at.id) && document.getElementById(at.id) === at) {
         parts.unshift('#' + at.id);
         break;
       }
@@ -42,8 +42,8 @@ export function inspectPage({ width, kind, full = false, offline = false }) {
   const list = (sel, node = document) => Array.from(node.querySelectorAll(sel));
   const rendered = (sel) => list(sel).filter(visible);
   const interactive = 'button,a[href],input:not([type="hidden"]),textarea,select,summary,[role="button"],[role="link"],[role="switch"],[role="tab"]';
-  const actions = rendered(interactive);
-  const headings = rendered('h1,h2,[role="heading"]');
+  const actions = checkpoint ? [] : rendered(interactive);
+  const headings = checkpoint ? [] : rendered('h1,h2,[role="heading"]');
   const media = rendered('img,video,canvas,svg,picture,iframe,[role="img"]');
   const controls = 'button,input,textarea,select,summary,[role="button"],[role="switch"]';
   const ui = kind === 'dashboard';
@@ -65,76 +65,78 @@ export function inspectPage({ width, kind, full = false, offline = false }) {
     });
     fail('overflow', over, 'Document is ' + (page.scrollWidth - page.clientWidth) + 'px too wide. Fix the offending box before clipping the page.');
   }
-  if (!document.body || (!clean(document.body.innerText) && !actions.length && !media.length))
-    review('empty', null, 'No visible text, controls or media detected. Check loading and the first paint.');
-  if (!document.title.trim()) review('title', null, 'Give this view a useful browser title.');
-  if (!document.documentElement.lang) review('language', null, 'Identify the document language.');
-  for (const img of rendered('img')) {
-    if (img.complete && !img.naturalWidth && (img.currentSrc || img.hasAttribute('src')))
-      fail('image', img, 'Image could not be decoded. Check source, path and format.');
-    if (!img.hasAttribute('alt') && !img.closest('[aria-hidden="true"],[role="presentation"],[role="none"]') && !img.ariaLabel && !img.hasAttribute('aria-labelledby'))
-      review('alt', img, 'Describe the useful detail or set alt="" for decoration.');
-  }
-  const ids = new Set();
-  for (const el of list('[id]')) {
-    if (el.id && ids.has(el.id)) review('duplicate-id', el, 'This id is repeated. Check labels, fragment links and controls.');
-    ids.add(el.id);
-  }
-  const decorated = new Map();
-  for (const a of rendered('a[href]')) {
-    const href = a.getAttribute('href').trim();
-    if (/^#(?![!/?])[^:]+$/.test(href) && !/^#top$/i.test(href)) {
-      const group = !ui && a.closest('nav,[role="navigation"],header');
-      if (group && !a.closest('[inert],[aria-hidden="true"]') &&
-          a.checkVisibility({ opacityProperty: true }) && /\p{L}/u.test(text(a))) {
-        const arrow = /^[←-↙⟶➜]|[←-↙⟶➜]$/u;
-        if (arrow.test(text(a)) || ['::before','::after'].some(p =>
-          arrow.test(getComputedStyle(a, p).content.replace(/["'\s]/g, '')))) {
-          const n = (decorated.get(group) || 0) + 1;
-          decorated.set(group, n);
-          if (n === 2) review('menu-arrows', group, 'Several section links have arrows. Try the labels alone. Keep direction cues that change the meaning.');
+  if (!checkpoint) {
+    if (!document.body || (!clean(document.body.innerText) && !actions.length && !media.length))
+      review('empty', null, 'No visible text, controls or media detected. Check loading and the first paint.');
+    if (!document.title.trim()) review('title', null, 'Give this view a useful browser title.');
+    if (!document.documentElement.lang) review('language', null, 'Identify the document language.');
+    for (const img of rendered('img')) {
+      if (img.complete && !img.naturalWidth && (img.currentSrc || img.hasAttribute('src')))
+        fail('image', img, 'Image could not be decoded. Check source, path and format.');
+      if (!img.hasAttribute('alt') && !img.closest('[aria-hidden="true"],[role="presentation"],[role="none"]') && !img.ariaLabel && !img.hasAttribute('aria-labelledby'))
+        review('alt', img, 'Describe the useful detail or set alt="" for decoration.');
+    }
+    const ids = new Set();
+    for (const el of list('[id]')) {
+      if (el.id && ids.has(el.id)) review('duplicate-id', el, 'This id is repeated. Check labels, fragment links and controls.');
+      ids.add(el.id);
+    }
+    const decorated = new Map();
+    for (const a of rendered('a[href]')) {
+      const href = a.getAttribute('href').trim();
+      if (/^#(?![!/?])[^:]+$/.test(href) && !/^#top$/i.test(href)) {
+        const group = !ui && a.closest('nav,[role="navigation"],header');
+        if (group && !a.closest('[inert],[aria-hidden="true"]') &&
+            a.checkVisibility({ opacityProperty: true }) && /\p{L}/u.test(text(a))) {
+          const arrow = /^[←-↙⟶➜]|[←-↙⟶➜]$/u;
+          if (arrow.test(text(a)) || ['::before','::after'].some(p =>
+            arrow.test(getComputedStyle(a, p).content.replace(/["'\s]/g, '')))) {
+            const n = (decorated.get(group) || 0) + 1;
+            decorated.set(group, n);
+            if (n === 2) review('menu-arrows', group, 'Several section links have arrows. Try the labels alone. Keep direction cues that change the meaning.');
+          }
         }
-      }
-      let target = href.slice(1);
-      try { target = decodeURIComponent(target); } catch { /* malformed fragment */ }
-      if (!ids.has(target) && !document.getElementsByName(target).length)
-        review('fragment', a, 'No matching target for this link. Verify the destination or client-side route.');
-    } else if (href === '#' || !href || /^javascript:/i.test(href))
-      review('placeholder', a, 'Check this control leads somewhere. Use a button for an in-page action.');
-  }
-  // A positioned illustration can cover the entire menu even when every box
-  // fits. Probe only controls in full view. A label can also receive the tap.
-  const hit = (el, x, y) => {
-    const top = document.elementFromPoint(x, y);
-    if (!top) return;
-    if (el.contains(top) || top.closest('label')?.control === el) return true;
-    if (!top.contains(el) && !top.closest('dialog[open],[aria-modal="true"],[popover]')) return false;
-  };
-  for (const el of actions.slice(0, 800)) {
-    if (el.closest('[inert],[aria-hidden="true"]')) continue;
-    const labelBy = el.getAttribute('aria-labelledby')?.split(/\s+/).some(id => {
-      const other = document.getElementById(id);
-      return other && text(other);
-    });
-    if (!(text(el) || el.title?.trim() || el.ariaLabel?.trim() || labelBy || el.alt ||
-      (el.labels && Array.from(el.labels).some(text)) || el.querySelector('img[alt]:not([alt=""]),svg title,[aria-label]') ||
-      el.matches('input[type="submit"],input[type="reset"],input[type="button"][value]')))
-      review('name', el, 'Check the accessible name. Label the control in its own context.');
-    if (!el.matches(':disabled,[aria-disabled="true"]') && el.matches(controls) &&
-        el.tabIndex < 0 && !el.closest('[role="toolbar"],[role="menu"],[role="tablist"],[role="grid"],[role="radiogroup"]'))
-      review('keyboard', el, 'Check this control is reachable by keyboard.');
-    if (el.matches(':disabled,[aria-disabled="true"]')) continue;
-    const r = rect(el), x = r.x + r.width / 2, y = r.y + r.height / 2;
-    const inside = r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= height;
-    const cross = (w, h, expected) => [-1, 1].every(d =>
-      hit(el, x + d * w, y) === expected && hit(el, x, y + d * h) === expected);
-    if (inside && Math.min(r.width, r.height) >= 14 && css(el).pointerEvents !== 'none' &&
-        el.checkVisibility({ opacityProperty: true }) && hit(el, x, y) === false && cross(r.width / 3, r.height / 3, false))
-      review('covered', el, 'Another layer covers the center and sides of this control. Check its positioned parent, stacking and pointer events.');
-    if (width <= 390 && el.matches(controls) && Math.min(r.width, r.height) < 24 &&
-        !el.matches('[type="radio"],[type="checkbox"]') &&
-        !(inside && hit(el, x, y) && cross(11.5, 11.5, true)))
-      review('touch', el, 'Small hit area. Check spacing and the actual touch target.');
+        let target = href.slice(1);
+        try { target = decodeURIComponent(target); } catch { /* malformed fragment */ }
+        if (!ids.has(target) && !document.getElementsByName(target).length)
+          review('fragment', a, 'No matching target for this link. Verify the destination or client-side route.');
+      } else if (href === '#' || !href || /^javascript:/i.test(href))
+        review('placeholder', a, 'Check this control leads somewhere. Use a button for an in-page action.');
+    }
+    // A positioned illustration can cover the entire menu even when every box
+    // fits. Probe only controls in full view. A label can also receive the tap.
+    const hit = (el, x, y) => {
+      const top = document.elementFromPoint(x, y);
+      if (!top) return;
+      if (el.contains(top) || top.closest('label')?.control === el) return true;
+      if (!top.contains(el) && !top.closest('dialog[open],[aria-modal="true"],[popover]')) return false;
+    };
+    for (const el of actions.slice(0, 800)) {
+      if (el.closest('[inert],[aria-hidden="true"]')) continue;
+      const labelBy = el.getAttribute('aria-labelledby')?.split(/\s+/).some(id => {
+        const other = document.getElementById(id);
+        return other && text(other);
+      });
+      if (!(text(el) || el.title?.trim() || el.ariaLabel?.trim() || labelBy || el.alt ||
+        (el.labels && Array.from(el.labels).some(text)) || el.querySelector('img[alt]:not([alt=""]),svg title,[aria-label]') ||
+        el.matches('input[type="submit"],input[type="reset"],input[type="button"][value]')))
+        review('name', el, 'Check the accessible name. Label the control in its own context.');
+      if (!el.matches(':disabled,[aria-disabled="true"]') && el.matches(controls) &&
+          el.tabIndex < 0 && !el.closest('[role="toolbar"],[role="menu"],[role="tablist"],[role="grid"],[role="radiogroup"]'))
+        review('keyboard', el, 'Check this control is reachable by keyboard.');
+      if (el.matches(':disabled,[aria-disabled="true"]')) continue;
+      const r = rect(el), x = r.x + r.width / 2, y = r.y + r.height / 2;
+      const inside = r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= height;
+      const cross = (w, h, expected) => [-1, 1].every(d =>
+        hit(el, x + d * w, y) === expected && hit(el, x, y + d * h) === expected);
+      if (inside && Math.min(r.width, r.height) >= 14 && css(el).pointerEvents !== 'none' &&
+          el.checkVisibility({ opacityProperty: true }) && hit(el, x, y) === false && cross(r.width / 3, r.height / 3, false))
+        review('covered', el, 'Another layer covers the center and sides of this control. Check its positioned parent, stacking and pointer events.');
+      if (width <= 390 && el.matches(controls) && Math.min(r.width, r.height) < 24 &&
+          !el.matches('[type="radio"],[type="checkbox"]') &&
+          !(inside && hit(el, x, y) && cross(11.5, 11.5, true)))
+        review('touch', el, 'Small hit area. Check spacing and the actual touch target.');
+    }
   }
 
   const rgb = (raw) => /^rgb\(\d+, \d+, \d+\)$/.test(raw) ? raw.match(/\d+/g).map(Number) : null;
@@ -281,13 +283,22 @@ export function inspectPage({ width, kind, full = false, offline = false }) {
   for (const el of list('h1,h2,h3,a,p,li,button,label,td,th,span,div,small,strong,summary').slice(0, 900)) {
     const nodes = Array.from(el.childNodes).filter(n => n.nodeType === 3 && n.data.trim());
     if (!nodes.length || !visible(el)) continue;
+    if (checkpoint) {
+      const r = rect(el);
+      if (r.bottom < 0 || r.top > height || !el.contains(document.elementFromPoint(
+        (Math.max(0, r.left) + Math.min(width, r.right)) / 2, (Math.max(0, r.top) + Math.min(height, r.bottom)) / 2))) continue;
+    }
     if (page.scrollWidth <= page.clientWidth + 2 && cut(el, nodes))
       review('cut-text', el, 'Text crosses the screen edge. Check the full word or amount, especially inside a clipped opening.');
-    checkMenu(el, nodes);
-    lettering(el, nodes);
+    if (!checkpoint) {
+      checkMenu(el, nodes);
+      lettering(el, nodes);
+    }
     if (contrast(el, nodes)) samples++;
     if (samples >= 240) break;
   }
+
+  if (checkpoint) return findings;
 
   // Taste is advisory. Measure visible patterns, never infer visual quality from a pass count.
   // A pre-title is sometimes the only h1, with the real display line in a paragraph.

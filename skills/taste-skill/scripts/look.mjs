@@ -290,6 +290,14 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
         const capture = async (step, failed) => {
           const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: 82 });
           frames.push({ width, height, step, failed, data });
+          // Check changed states after capturing them. Leave a timed task alone.
+          if (!failed && options.motion !== 'task') {
+            for (const f of await run(inspectPage, { width, checkpoint: true })) {
+              if (view.findings.some(g => g.code === f.code && g.what === f.what)) continue;
+              f.where = 'step ' + step + ' ' + f.where;
+              view.findings.push(f);
+            }
+          }
         };
         return tryTask({ call, run, reopen, mobile, steps: task, capture, clock, view });
       });
@@ -423,7 +431,7 @@ async function run(options) {
           if (sample.task) {
             workflows.push(sample.task);
             if (options.task.length > 1) for (const f of sample.findings) {
-              if (f.code === 'task') f.where = 'task ' + pass.index + ' ' + f.where;
+              if (f.where.startsWith('step ')) f.where = 'task ' + pass.index + ' ' + f.where;
             }
           }
           if (!view) view = { ...sample, elapsedMs: 0, inspectMs: 0 };

@@ -162,6 +162,28 @@ try {
     }
     console.log('ok - hidden second line and a label that scrolls out of a panel before it settles');
 
+    // A control can pass on entry and reveal a low-contrast label or an
+    // oversize result. Keep transient text and element IDs out of the report.
+    const tint = '<!doctype html><html lang="en"><title>Colours</title>' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<style>body{background:white;color:#111}button{padding:10px}' +
+      '.green{background:#385f00;color:white}a{color:#465258}p{margin:0}</style>' +
+      '<button id="theme" onclick="document.body.classList.toggle(\'green\')">Preview</button>' +
+      '<p><a id="secretExample" href="#theme">Unpublished author</a></p>' +
+      '<button id="more" onclick="document.querySelector(\'p\').style.width=\'680px\'">Widen</button>' +
+      '<footer style="margin-top:110vh"><p style="color:#385f00">Offscreen</p></footer>';
+    fs.writeFileSync(path.join(root, 'tint.html'), tint);
+    const color = another('color', [['tap','#theme'],['see','#theme'],['see','p a']]);
+    const wider = another('wide', [['tap','#more'],['see','#more']]);
+    const themeResult = await test(['tint.html','--at','320',...color,...wider,'--json'], 1);
+    const tinted = JSON.parse(themeResult.stdout).views[0];
+    assert.deepEqual(tinted.tasks.map(t => t.completed), [3, 2]);
+    assert.deepEqual(tinted.findings.filter(f => f.code === 'contrast').map(f => f.where),
+      ['task 1 step 2 p:nth-of-type(1) > a:nth-of-type(1)']);
+    assert(tinted.findings.some(f => f.code === 'overflow' && f.where.startsWith('task 2 step 2 ')));
+    assert.doesNotMatch(themeResult.stdout, /secretExample|Unpublished author/);
+    console.log('ok - changed states catch new contrast and overflow issues at the first visible checkpoint');
+
     const later = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<button id="first">Start</button><div style="height:130vh"></div>' +
       '<section style="height:180px;overflow:auto"><div style="height:115vh"></div>' +
