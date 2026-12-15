@@ -31,6 +31,7 @@ for (const family of [
 for (const file of [
   'library/directions.json', 'library/styles.json',
   'scripts/direct.mjs', 'scripts/look.mjs', 'scripts/style.mjs',
+  'scripts/layout.mjs', 'scripts/lib/layout-engine.mjs', 'scripts/lib/layout-board.mjs',
   'scripts/lib/style-catalogue.mjs', 'scripts/lib/style-history.mjs',
   ...['browser', 'deadline', 'files', 'help', 'look-assets', 'look-motion', 'look-page', 'look-report', 'look-task', 'proc', 'serve'].map(s => 'scripts/lib/' + s + '.mjs')
 ]) {

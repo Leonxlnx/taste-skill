@@ -212,6 +212,14 @@ If a colour repeats inside the selected subject, the strip below the photos show
 
 A dashed box shows room to try black or white lettering. The browser checks the pixels in that box at the preview size. It skips transparent areas. `title.xywh` gives the left, top, width and height in pixels inside the suggested frame. A missing box is a reason to try text outside the photo. Check the real type, contrast and crop in the built page. The source stays unchanged.
 
+**Try your words on a photo.** For a title that shares space with a photograph, compare eight placements with the actual words. Mark the part of the original that has to remain visible. Add a second `--keep` rectangle for another subject.
+
+```bash
+node "<skill>/scripts/layout.mjs" hill.webp --keep 42,20,56,82 --title "Field work" --line "Alpine photography" --menu "Index,About" --action "Browse prints" --font figtree
+```
+
+Open `.taste-skill/layout/study/pairs.jpg` or the adjacent `index.html`. Edit the type, switch sizes, show the subject bounds or inspect a view at full resolution. Save one placement to JSON. Crop CSS includes the picture frame and any contrast fades. Position the live text in your own layout. Check legibility in the page, including between sizes. A solid margin keeps text off an unsuitable picture. The local board contains a preview of your image. Keep client work private.
+
 **Try five directions that fit.** The [style selector](skills/taste-skill/scripts/style.mjs) starts with the task and material. It samples up to twelve compatible ideas from [56 site and 20 dashboard directions](skills/taste-skill/library/styles.json). Use `--all` for the whole matching set or `--single` for one supplied work. Keep about five that the actual brief and material support. A shortlist can be shorter when the job is specific.
 
 ```bash

@@ -177,3 +177,20 @@ export function startChrome(options = {}) {
   ready.catch(() => { /* the caller awaits it */ });
   return { pid: child.pid, child, profile, exe, ready, send, call, named, on, close, kill, get closed() { return closed; }, get pending() { return pending.size; } };
 }
+
+// Blank tab for isolated measurements. Only evaluate the caller’s own functions.
+export async function openTab(browser, browserContextId) {
+  const { targetId } = await browser.call('Target.createTarget', { url: 'about:blank', browserContextId });
+  const { sessionId } = await browser.call('Target.attachToTarget', { targetId, flatten: true });
+  const call = (method, params = {}) => browser.call(method, params, sessionId);
+  const evaluate = async (fn, arg, contextId) => {
+    const { result, exceptionDetails } = await call('Runtime.evaluate', {
+      expression: '(' + fn.toString() + ')(' + (JSON.stringify(arg) ?? '') + ')',
+      awaitPromise: true, returnByValue: true, contextId
+    });
+    if (exceptionDetails) throw Error('Measurement failed in ' + fn.name + ' (' + exceptionDetails.text + ').');
+    return result.value;
+  };
+  const close = () => browser.call('Target.closeTarget', { targetId });
+  return { call, evaluate, close, sessionId };
+}

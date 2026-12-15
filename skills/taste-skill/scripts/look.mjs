@@ -34,7 +34,7 @@ import path from 'node:path';
 import { availableParallelism } from 'node:os';
 import { parseArgs } from 'node:util';
 import { setTimeout as pause } from 'node:timers/promises';
-import { startChrome, CPU_GL } from './lib/browser.mjs';
+import { startChrome, CPU_GL, openTab } from './lib/browser.mjs';
 import { serveFolder } from './lib/serve.mjs';
 import { ensureDir, writeFile, writeJson } from './lib/files.mjs';
 import { deadline } from './lib/deadline.mjs';
@@ -124,22 +124,6 @@ async function serve({ target, root }) {
     throw Error('Serve the build folder containing the page. A drive root or a link outside the folder is not allowed.');
   const server = await serveFolder(dir, { from: 5460, to: 5479, page: file });
   return { url: server.url(file) + suffix, close: server.close };
-}
-
-async function openTab(browser, browserContextId) {
-  const { targetId } = await browser.call('Target.createTarget', { url: 'about:blank', browserContextId });
-  const { sessionId } = await browser.call('Target.attachToTarget', { targetId, flatten: true });
-  const call = (method, params = {}) => browser.call(method, params, sessionId);
-  const evaluate = async (fn, arg, contextId) => {
-    const { result, exceptionDetails } = await call('Runtime.evaluate', {
-      expression: '(' + fn.toString() + ')(' + (JSON.stringify(arg) ?? '') + ')',
-      awaitPromise: true, returnByValue: true, contextId
-    });
-    if (exceptionDetails) throw Error('Measurement failed in ' + fn.name + ' (' + exceptionDetails.text + ').');
-    return result.value;
-  };
-  const close = () => browser.call('Target.closeTarget', { targetId });
-  return { call, evaluate, close, sessionId };
 }
 
 function observe(browser, tab) {
