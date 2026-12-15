@@ -120,30 +120,57 @@ export function inspectPage({ width, kind, full = false, offline = false }) {
       review('touch', el, 'Small hit area. Check spacing and the actual touch target.');
   }
 
-  // Inspect ordinary text against the nearest opaque ancestor. Sibling images and pseudo-elements
-  // can obscure that surface, so even a measured case needs a visual check.
   const rgb = (raw) => /^rgb\(\d+, \d+, \d+\)$/.test(raw) ? raw.match(/\d+/g).map(Number) : null;
   const luminance = (c) => c.reduce((sum, val, i) => {
     const s = val / 255;
     return sum + [0.2126, 0.7152, 0.0722][i] * (s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4);
   }, 0);
-  const contrast = (el) => {
+  // A sibling photograph can sit between the text and the first solid CSS color.
+  // Collect just the initial visible line boxes. The isolated renderer will read
+  // the existing screenshot instead. Never pass the words themselves.
+  const swatches = [];
+  const layers = media.slice(0, 240).map(el => [el, rect(el)]).filter(([, r]) =>
+    r.width > 40 && r.height > 32 && r.bottom > 0 && r.top < height);
+  const contrast = (el, nodes) => {
     const style = css(el);
-    const foreground = rgb(style.color);
-    if (!foreground || style.textShadow !== 'none' || el.closest(':disabled,[aria-disabled="true"],svg,[aria-hidden="true"]')) return;
-    let background;
+    const foreground = rgb(style.webkitTextFillColor || style.color);
+    if (!nodes.some(n => /[\p{L}\p{N}]/u.test(n.data)) || !foreground ||
+        style.textShadow !== 'none' || el.closest(':disabled,[aria-disabled="true"],svg,[aria-hidden="true"]')) return;
+    let surface, background;
     for (let p = el; p; p = p.parentElement) {
       const s = css(p);
-      if (s.opacity !== '1' || s.filter !== 'none' || s.mixBlendMode !== 'normal' || s.backgroundImage !== 'none') return;
+      if (s.opacity !== '1' || s.filter !== 'none' || s.mixBlendMode !== 'normal' || s.clip !== 'auto' || s.clipPath !== 'none') return;
+      if (s.backgroundImage !== 'none') {
+        surface = p;
+        break;
+      }
       if (s.backgroundColor === 'rgba(0, 0, 0, 0)') continue;
       background = rgb(s.backgroundColor);
-      if (!background) return;
+      surface = p;
       break;
     }
-    if (!background) return;
-    const a = luminance(foreground), b = luminance(background);
-    const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    const a = luminance(foreground);
     const minimum = parseFloat(style.fontSize) >= (Number(style.fontWeight) >= 700 ? 56 / 3 : 24) ? 3 : 4.5;
+    const r = rect(el);
+    if (r.bottom > 0 && r.top < height && swatches.length < 36 && ((!background && surface) || layers.some(([pic, b]) =>
+      (!surface || surface.contains(pic)) && r.top < b.bottom && r.bottom > b.top && r.left < b.right && r.right > b.left))) {
+      const lines = [];
+      collect: for (const n of nodes.slice(0, 8)) {
+        copy.selectNodeContents(n);
+        for (const t of copy.getClientRects()) {
+          if (t.width >= 12 && t.height >= 8 && t.height <= 320 && t.top >= 0 && t.bottom <= height && t.left >= 0 && t.right <= width)
+            lines.push([t.x, t.y, t.width, t.height]);
+          if (lines.length >= 12) break collect;
+        }
+      }
+      if (lines.length) {
+        swatches.push({ where: locationOf(el), lines, a, minimum });
+        return true;
+      }
+    }
+    if (!background) return;
+    const b = luminance(background);
+    const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
     if (ratio < minimum)
       review('contrast', el, 'Computed colors give ' + ratio.toFixed(2) + ':1 against the nearest solid surface. Inspect actual pixels, aim for ' + minimum + ':1.');
     return true;
@@ -194,7 +221,7 @@ export function inspectPage({ width, kind, full = false, offline = false }) {
     if (page.scrollWidth <= page.clientWidth + 2 && cut(el, nodes))
       review('cut-text', el, 'Text crosses the screen edge. Check the full word or amount, especially inside a clipped opening.');
     checkMenu(el, nodes);
-    if (contrast(el)) samples++;
+    if (contrast(el, nodes)) samples++;
     if (samples >= 240) break;
   }
 
@@ -505,7 +532,7 @@ export function inspectPage({ width, kind, full = false, offline = false }) {
   return {
     height, width, reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
     scroll: Math.max(0, page.scrollHeight - page.clientHeight), firstBytes: loaded, ...(offline && { assetBytes: bytes }),
-    samples, shape, controls: actions.length, findings, counts
+    swatches, samples, shape, controls: actions.length, findings, counts
   };
 }
 

@@ -7,6 +7,37 @@ export function positions(height, scroll, phone, strip) {
   return Array.from({ length: count }, (_, n) => Math.round(n * scroll / (count - 1)));
 }
 
+// Text covers part of its own background. Flag long stretches with little
+// supporting tone in the finished image. Neither JPEG color nor a line box
+// is an exact background measurement. Never report a ratio from this test.
+export async function inspectType({ data, swatches }) {
+  const img = new Image();
+  img.src = 'data:image/jpeg;base64,' + data;
+  await img.decode();
+  const el = document.createElement('canvas');
+  el.width = 180;
+  el.height = 96;
+  const g = el.getContext('2d', { willReadFrequently: true });
+  const linear = Array.from({ length: 256 }, (_, i) => {
+    const s = i / 255;
+    return s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4;
+  });
+  return swatches.filter(({ lines, a, minimum }) => lines.some(([x, y, w, h]) => {
+    const n = Math.min(24, Math.max(1, Math.floor(w / (1.3 * h))));
+    for (let k = 0; k < n; k++) {
+      const width = Math.min(el.width, Math.ceil(w / n)), height = Math.min(el.height, Math.ceil(.76 * h));
+      g.drawImage(img, x + k * w / n, y + .12 * h, w / n, .76 * h, 0, 0, width, height);
+      const p = g.getImageData(0, 0, width, height).data;
+      let clean = 0;
+      for (let i = 0; i < p.length; i += 4) {
+        const b = .2126 * linear[p[i]] + .7152 * linear[p[i + 1]] + .0722 * linear[p[i + 2]];
+        if (Math.max(a, b) + .05 >= .9 * minimum * (Math.min(a, b) + .05)) clean++;
+      }
+      if (clean < .37 * p.length / 4) return true;
+    }
+  })).map(s => s.where);
+}
+
 // The three common openings fit across a single 1536 px sheet. Keep the
 // individual files for type, focus, clipping and small controls.
 export async function overview(images) {

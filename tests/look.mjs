@@ -685,6 +685,26 @@ try {
     images('bad');
     console.log('ok - adverse page, all widths including phone-only exception and narrow overflow (' + bad.elapsedMs + ' ms)');
 
+    write('over-picture.html', '<style>figure{margin:0;position:relative;color:white;height:390px}' +
+      'img{position:absolute;width:100%;height:100%;pointer-events:none}p{position:relative;margin:0;padding:16px}' +
+      '#cross{color:#161616}#block{color:#aaa;background:white}#rich{background:linear-gradient(to right,#fff,#fff)}' +
+      '@media(min-width:700px){#cross{color:white}}</style>' +
+      '<figure><img alt="" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22%3E' +
+      '%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23161616%22/%3E%3C/svg%3E">' +
+      '<p id="clear">Light text in front of a dark image</p>' +
+      '<p id="cross">Sample caption with a phone-only problem</p>' +
+      '<p id="credit"><a style="color:inherit" href="#clear">A person</a> (<a style="color:inherit" href="#cross">Source</a>)</p>' +
+      '<p id="block">Low contrast on an opaque panel</p><p id="rich">White text on a white gradient</p></figure>');
+    await run(['over-picture.html', '--quick', '--name', 'over-picture'], 0);
+    for (const view of read('over-picture').views) {
+      const by = code => view.findings.filter(f => f.code === code).map(f => f.where);
+      assert.deepEqual(by('contrast'), ['#block']);
+      assert.deepEqual(by('image-text'), view.width === 390 ? ['#cross', '#rich'] : ['#rich']);
+      assert.equal(view.counts['image-text'], by('image-text').length);
+      assert(!('swatches' in view) && !JSON.stringify(view).includes('Sample caption'));
+    }
+    console.log('ok - check actual type over a sibling photo and gradient, preserve opaque panel checks');
+
     write('late-growth.html', '<main style="height:1750px"><h1>Photo essay</h1></main>' +
       '<footer>Last train</footer><script>' +
       'let n=0;addEventListener("scroll",()=>{const main=document.querySelector("main");' +

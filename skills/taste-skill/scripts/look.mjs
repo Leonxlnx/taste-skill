@@ -39,7 +39,7 @@ import { ensureDir, writeFile, writeJson } from './lib/files.mjs';
 import { deadline } from './lib/deadline.mjs';
 import { inspectPage, move } from './lib/look-page.mjs';
 import { readTask, localRequests, tryTask } from './lib/look-task.mjs';
-import { sheet, overview, positions, quietHolds, lightPattern, compareLayouts, summarize } from './lib/look-report.mjs';
+import { sheet, overview, inspectType, positions, quietHolds, lightPattern, compareLayouts, summarize } from './lib/look-report.mjs';
 
 const sizes = [[1440, 900], [390, 844], [1024, 768], [768, 1024], [320, 720]];
 const sequence = (options, width) => !!options.at || width === 1440 || width === 390;
@@ -402,6 +402,18 @@ async function run(options) {
     if (shared) await shared.close();
     // Render outside the inspected project.
     const empty = await openTab(browser);
+    for (const view of views) {
+      const { swatches, image } = view;
+      delete view.swatches;
+      if (!swatches.length) continue;
+      const data = photos[image.slice(0, -4)].toString('base64');
+      const weak = await empty.evaluate(inspectType, { data, swatches });
+      if (weak.length) view.counts['image-text'] = weak.length;
+      for (const where of weak.slice(0, 4)) view.findings.push({
+        level: 'review', code: 'image-text', where,
+        what: 'Part of this line may disappear into the image. Check the first screen at full size. Try moving the words or changing the crop.'
+      });
+    }
     if (!options.at) {
       const first = views.filter(v => [1440, 390, 320].includes(v.width))
         .map(({ width, height, image, reduced }) => ({
