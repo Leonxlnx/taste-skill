@@ -4,6 +4,17 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 ---
 
+## 2.6.0 - unreleased
+
+- Start from one direction for the brief with `direct.mjs`. It uses English or German facts, the page type and available material. Use `--series` for related sites and `--seed` to repeat a direction.
+- The shorter guide covers websites, landing pages, products, portfolios and dashboards. A full site gets eight distinct sections by default. A dashboard follows its task. [Taste Copywriting](skills/taste-copywriting/SKILL.md) also works on its own.
+- Inspect local media with `look.mjs --assets`. Try a crop with `--cover` before laying out text. The compact package includes four local font families and their licenses.
+- Review desktop and phone layouts together with `--full`. Check widths near breakpoints with `--edges`. Compare two reports with `--against` to catch repeated compositions.
+- Replay a task or record motion on a trusted offline HTML prototype. See the [print workshop example](examples/v2.6/README.md) and [security notes](SECURITY.md).
+- Build the two portable ZIPs with `node tools/pack.mjs`. The design ZIP includes the writing guide. Neither ZIP needs a Stop hook.
+
+---
+
 ## 2.5.5 - unreleased
 
 Pages built on 2.5.4 shared one module: a small heading top left, a lead, boxed content on a flat light ground, and scale only in the hero. Sixteen peak pages (products, places, software, studios) showed what differs: about 20 screens for 6 to 10 scenes, held stages of 2 to 8 screens with one change a screen, a subject that transforms, and scenes that overlap and hand over their ground. This release builds pages that way.

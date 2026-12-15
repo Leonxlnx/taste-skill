@@ -177,9 +177,11 @@ node "<skill>/scripts/direct.mjs" dashboard "Studio room bookings and schedule c
 node "<skill>/scripts/look.mjs" index.html --kind dashboard
 ```
 
-`direct.mjs`는 첫 화면의 디자인 방향을 하나 제안합니다. 개인 정보나 기밀 정보를 제외한 핵심 사실만 영어로 입력하세요. 작업물이 있으면 `--media work`, 데이터가 있으면 `--media data`를 붙입니다. 다른 방향을 보려면 `--variant 1`을 사용하세요. 서로 다른 폴더에서 제안을 재현하려면 양쪽에 같은 값으로 `--seed 17`을 지정하세요.
+`direct.mjs`는 첫 화면의 디자인 방향을 하나 제안합니다. 개인 정보나 기밀 정보를 제외한 핵심 사실만 영어나 독일어로 입력하세요. 작업물이 있으면 `--media work`, 데이터가 있으면 `--media data`를 붙입니다. 다른 방향을 보려면 `--variant 1`을 사용하세요. 서로 다른 폴더에서 제안을 재현하려면 양쪽에 같은 값으로 `--seed 17`을 지정하세요. 같은 상위 폴더에 있는 여러 프로젝트에는 `--series 1`, `--series 2` 순으로 번호를 붙이세요.
 
-레이아웃을 잡기 전에 `.taste-skill/look/`의 `sources.jpg`에서 이미지를 살펴보세요. 구현 후 같은 폴더의 `story.jpg`, `desktop.jpg`, `phone.jpg`, `report.json`을 확인하세요. `--quick`은 데스크톱과 휴대폰 화면을 검사하고, `--strip`은 더 많은 스크롤 위치를 캡처합니다. 실제 작업을 처리하지 않는 오프라인 HTML 프로토타입에서는 작업 흐름마다 `--task steps.json`을 한 번씩 지정해 최대 세 가지 흐름을 함께 검사할 수 있습니다. [작업 예시](README.md#try-a-local-interaction) · [테스트 결과](tests/field/pilot.md)
+`--cover 1:15,10,75,90`으로 첫 번째 사진의 구도를 확인하세요. 피사체의 왼쪽, 위쪽, 오른쪽, 아래쪽 경계 위치를 백분율로 지정합니다. `--full`을 쓰면 `page.jpg`에서 페이지 흐름을 볼 수 있습니다. CSS 중단점 부근의 화면 너비는 `--edges`로 검사하고 두 페이지의 구성은 `--against 경로/report.json`으로 비교하세요.
+
+레이아웃을 잡기 전에 `.taste-skill/look/`의 `sources.jpg`에서 이미지를 살펴보세요. 구현 후 같은 폴더의 `story.jpg`, `desktop.jpg`, `phone.jpg`, `report.json`을 확인하세요. `--quick`은 데스크톱과 휴대폰 화면을 검사하고, `--strip`은 더 많은 스크롤 위치를 캡처합니다. 실제 작업을 처리하지 않는 오프라인 HTML 프로토타입에서는 작업 흐름마다 `--task steps.json`을 한 번씩 지정해 최대 세 가지 흐름을 함께 검사할 수 있습니다. `reopen`이 없는 작업 흐름 하나를 WebP로 녹화하려면 `--motion task`를 추가하세요. [작업 예시](README.md#try-a-local-interaction) · [테스트 결과](tests/field/pilot.md)
 
 ## 전체 키트의 선택 도구
 

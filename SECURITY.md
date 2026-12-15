@@ -8,7 +8,7 @@ Please report it privately through GitHub's private vulnerability reporting: ope
 
 ## What runs automatically
 
-One thing runs without being called: in Claude Code, the skill's frontmatter (`skills/taste-skill/SKILL.md`) registers a **Stop hook** that runs `scripts/gate.mjs --hook claude` when the agent finishes a turn.
+In Claude Code the full kit registers a **Stop hook** in `skills/taste-skill/SKILL.md`. It runs `scripts/gate.mjs --hook claude` when the agent finishes a turn. The compact ZIP has no hook.
 
 - It looks for the gate only in the skill's own install places (`$CLAUDE_SKILL_DIR`, `$CLAUDE_PLUGIN_ROOT`, `~/.claude/skills`, `~/.agents/skills`) and, last, in the project's own `.claude/skills` or `.agents/skills` copy for a skill installed only there. No project file names code for it to run: an older `build.json` that names a `gate.mjs` is ignored, and the scripts start node only on files inside the skill's own folder (`scripts/lib/proc.mjs`).
 - In a folder where no build is armed, it exits at once: it starts no browser, sends nothing and writes nothing.
@@ -18,9 +18,15 @@ Everything else runs only when the agent or you call a script.
 
 The default 2.6 workflow does not arm a build. `direct.mjs` reads a short, non-sensitive description from the command line and uses the local direction library. It has no project writes or network calls. As with other command arguments, a shell may retain the argument in history.
 
-`look.mjs` opens a trusted local HTML build (served from the page folder or the specified build root on 127.0.0.1, ports 5460–5479) or a supplied loopback development URL. The page can load its own network resources. Use trusted pages only. The checker samples rendered content and scroll positions, without clicking controls or submitting forms. Screenshots can contain private information. It writes them and a JSON report to `.taste-skill/look/` or a named subfolder there. With `--against`, it reads the supplied JSON report for layout, tone and color comparison.
+`look.mjs` opens a trusted HTML file on 127.0.0.1 (ports 5460–5479) or a supplied loopback development URL. When you pass a file, the server exposes the page folder or the specified `--root`. Use a folder containing only the build. Page scripts run and can load network resources. The default check resizes the viewport and scrolls the page. It does not activate controls. `--full` inspects the scroll layout. `--edges` also resizes around CSS breakpoints. `--against` reads a previous JSON report of up to 2 MB to compare layout, tone and color.
 
-`look.mjs --assets` reads up to 24 image files directly inside the named directory and renders them as images in a blank offline browser tab. It starts no project server. It skips hidden names, links and images over 12 MiB, and caps the total at 48 MiB. The local `sources.jpg` preview includes filenames. Treat it as private whenever the inputs are private.
+**Actions and recordings.** Use `--task` and `--motion` only with trusted offline HTML files, sample data and no live actions. Each `--task` reads one local JSON file with up to 24 steps, including up to eight visibility checks. The browser can tap, drag, scroll, type, press keys and reopen the same page in a new tab that shares storage. Up to three tasks run in separate browser contexts. Target checks reject common unsafe controls like password fields and submit buttons outside dialogs. `--motion` records a scroll or one task as WebP.
+
+For these two options the browser bypasses service workers and permits intercepted requests in the target tab only for GET or HEAD on the local server origin or a data URL. These limits **do not sandbox the page**. Custom event handlers can still run code. Keep secrets out of the build, test files and task input.
+
+Treat `.taste-skill/look/` and its named subfolders as private whenever the inputs are private. They can contain screenshots, recordings, text, selectors, filenames and JSON reports. Check them before sharing anything. `--json` also prints a report.
+
+`look.mjs --assets` previews up to 24 local images, fonts and clips (including up to four MP4 or WebM files) in a blank offline browser tab. It starts no project server. It reads the named directory only, skips hidden names, links and files over 12 MiB, and caps the total at 48 MiB. Outputs include `sources.jpg`, `fonts.json` and `films.json` as applicable. `--cover` uses the image number and subject bounds you supply to write `cover.jpg` and `cover.json`. Originals stay unchanged.
 
 ## What it runs
 
@@ -90,10 +96,10 @@ These appear in links, credits and namespaces; nothing is requested from them: `
 
 ## What it writes, and where
 
-- **The project**: the page and its assets when you ask for them (`photos.mjs fetch` and `grade`, `icons.mjs fetch`, `tools/share.mjs --icons`), and the skill's own state in `.taste-skill/` (`build.json`, `gate.json`, `gate-blocks.json`, the copy notes and plan, `history.json`, check reports and crops, `perf.json`).
+- **The project**: the page and its assets when you ask for them (`photos.mjs fetch` and `grade`, `icons.mjs fetch`, `tools/share.mjs --icons`), and the skill's own state in `.taste-skill/` (`look/` for the local previews above, `build.json`, `gate.json`, `gate-blocks.json`, the copy notes and plan, `history.json`, check reports and crops, `perf.json`).
 - **Outputs you name**: `--out`, `--json`, `--save`, `--tiles` paths.
 - **The OS temp folder** (or `$TASTE_SKILL_TMP`): browser profiles (removed after each run), the icon download cache (used only when it is the user's own folder), and reports of a check run on a URL.
-- **The skill's own folder**: `.taste-skill/recent.json` inside the skill (where the installer's link points), the ids of the recent deals shared across projects on this machine (palette, pairing, hero, big moment, section patterns, photographs), so two builds do not start from the same deal; never a project's name, path or words. `--no-recent` leaves it out for one run, `TASTE_SKILL_RECENT=off` turns it off, `TASTE_SKILL_RECENT=<file>` or `--recent <file>` names another file. When it cannot be written the deal goes on without it.
+- **The skill's own folder in the older deal workflow**: `.taste-skill/recent.json` inside the skill (where the installer's link points), the ids of the recent deals shared across projects on this machine (palette, pairing, hero, big moment, section patterns, photographs), so two builds do not start from the same deal; never a project's name, path or words. `--no-recent` leaves it out for one run, `TASTE_SKILL_RECENT=off` turns it off, `TASTE_SKILL_RECENT=<file>` or `--recent <file>` names another file. When it cannot be written the deal goes on without it.
 - **Nothing else in your home folder.**
 
 Every write goes through `skills/taste-skill/scripts/lib/files.mjs`, which never follows a symbolic link or junction: output folders are made one level at a time and a link on the way is refused, and a file is written to a new temporary file beside it and renamed over the name, so a link committed in a repository at `.taste-skill`, `report.json` or an output folder cannot make a script write outside it.

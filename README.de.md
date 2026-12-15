@@ -177,9 +177,11 @@ node "<skill>/scripts/direct.mjs" dashboard "Studio room bookings and schedule c
 node "<skill>/scripts/look.mjs" index.html --kind dashboard
 ```
 
-`direct.mjs` schlägt eine Idee für den Einstieg vor. Gib nur die relevanten Fakten auf Englisch an und lass vertrauliche Angaben weg. Mit `--media work` verweist du auf vorhandene Arbeiten, mit `--media data` auf echte Eingabedaten. Für eine andere Idee gibt es `--variant 1`. Mit `--seed 17` lässt sich ein Vorschlag in einem anderen Ordner wiederholen.
+`direct.mjs` schlägt eine Idee für den Einstieg vor. Gib nur die relevanten Fakten auf Englisch oder Deutsch an und lass vertrauliche Angaben weg. Mit `--media work` verweist du auf vorhandene Arbeiten, mit `--media data` auf echte Eingabedaten. Für eine andere Idee gibt es `--variant 1`. Mit `--seed 17` lässt sich ein Vorschlag in einem anderen Ordner wiederholen. Für mehrere Entwürfe im selben übergeordneten Ordner nutze `--series 1`, `--series 2` usw.
 
-Öffne in `.taste-skill/look/` die Vorschau `sources.jpg` vor dem Entwurf. Prüfe danach `story.jpg`, `desktop.jpg`, `phone.jpg` und `report.json`. `--quick` prüft Desktop und Smartphone, `--strip` zeigt mehr Scrollpositionen. Für lokale HTML-Prototypen ohne Netzwerkzugriff oder echte Transaktionen kannst du bis zu drei Abläufe mit je einem `--task steps.json` prüfen. [Beispiel für einen Ablauf](README.md#try-a-local-interaction) · [Testberichte](tests/field/pilot.md)
+Mit `--cover 1:15,10,75,90` siehst du, wie sich Bild 1 zuschneiden lässt. Gib links, oben, rechts und unten jeweils die Position des Motivrandes in Prozent an. `--full` zeigt den Seitenverlauf in `page.jpg`, `--edges` prüft die Breiten direkt an den CSS-Breakpoints. Mit `--against pfad/zu/report.json` vergleichst du den Aufbau zweier Seiten.
+
+Öffne in `.taste-skill/look/` die Vorschau `sources.jpg` vor dem Entwurf. Prüfe danach `story.jpg`, `desktop.jpg`, `phone.jpg` und `report.json`. `--quick` prüft Desktop und Smartphone, `--strip` zeigt mehr Scrollpositionen. Für lokale HTML-Prototypen ohne Netzwerkzugriff oder echte Transaktionen kannst du bis zu drei Abläufe mit je einem `--task steps.json` prüfen. Mit `--motion task` kannst du einen Ablauf ohne `reopen` als WebP aufzeichnen. [Beispiel für einen Ablauf](README.md#try-a-local-interaction) · [Testberichte](tests/field/pilot.md)
 
 ## Optionale Werkzeuge im vollständigen Kit
 

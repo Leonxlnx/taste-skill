@@ -177,9 +177,11 @@ node "<skill>/scripts/direct.mjs" dashboard "Studio room bookings and schedule c
 node "<skill>/scripts/look.mjs" index.html --kind dashboard
 ```
 
-`direct.mjs` 会给出一个首屏设计思路。请用英文概括关键信息，省略姓名和隐私信息。如有现成作品，可加上 `--media work`。如有数据集，可加上 `--media data`。用 `--variant 1` 尝试另一个思路。在不同目录中使用相同的 `--seed 17` 可以复现建议。
+`direct.mjs` 会给出一个首屏设计思路。请用英文或德文概括关键信息，省略姓名和隐私信息。如有现成作品，可加上 `--media work`。如有数据集，可加上 `--media data`。用 `--variant 1` 尝试另一个思路。在不同目录中使用相同的 `--seed 17` 可以复现建议。同一父目录下的多个项目可依次使用 `--series 1`、`--series 2`。
 
-排版前先查看 `.taste-skill/look/` 中的 `sources.jpg`。完成后查看同一目录里的 `story.jpg`、`desktop.jpg`、`phone.jpg` 和 `report.json`。`--quick` 检查桌面和手机视图，`--strip` 会截取更多滚动位置。对于不会执行真实操作的离线 HTML 原型，可以为每条流程指定一次 `--task steps.json`，一次最多检查三条流程。[流程示例](README.md#try-a-local-interaction) · [测试结果](tests/field/pilot.md)
+用 `--cover 1:15,10,75,90` 预览第一张图的裁切效果。四个百分数依次表示主体左、上、右、下边界的位置。`--full` 在 `page.jpg` 中展示页面的整体布局，`--edges` 检查 CSS 断点附近的宽度，`--against 路径/report.json` 比较两个页面的构图。
+
+排版前先查看 `.taste-skill/look/` 中的 `sources.jpg`。完成后查看同一目录里的 `story.jpg`、`desktop.jpg`、`phone.jpg` 和 `report.json`。`--quick` 检查桌面和手机视图，`--strip` 会截取更多滚动位置。对于不会执行真实操作的离线 HTML 原型，可以为每条流程指定一次 `--task steps.json`，一次最多检查三条流程。加上 `--motion task` 可将一条不含 `reopen` 的流程录制为 WebP。[流程示例](README.md#try-a-local-interaction) · [测试结果](tests/field/pilot.md)
 
 ## 完整工具包中的可选工具
 

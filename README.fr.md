@@ -177,9 +177,11 @@ node "<skill>/scripts/direct.mjs" dashboard "Studio room bookings and schedule c
 node "<skill>/scripts/look.mjs" index.html --kind dashboard
 ```
 
-`direct.mjs` propose une idée pour la première vue. Résumez les faits en anglais et omettez les informations privées. Ajoutez `--media work` pour des œuvres fournies ou `--media data` pour un jeu de données. Utilisez `--variant 1` pour explorer une autre piste. L’option `--seed 17` permet de reproduire la proposition dans un autre dossier.
+`direct.mjs` propose une idée pour la première vue. Résumez les faits en anglais ou en allemand et omettez les informations privées. Ajoutez `--media work` pour des œuvres fournies ou `--media data` pour un jeu de données. Utilisez `--variant 1` pour explorer une autre piste. L’option `--seed 17` permet de reproduire la proposition dans un autre dossier. Pour plusieurs projets dans un même dossier parent, utilisez `--series 1`, puis `--series 2` et ainsi de suite.
 
-Avant de composer la page, ouvrez `sources.jpg` dans `.taste-skill/look/`. Après la réalisation, consultez `story.jpg`, `desktop.jpg`, `phone.jpg` et `report.json` au même endroit. `--quick` vérifie les vues ordinateur et téléphone. `--strip` ajoute des étapes du défilement. Sur un prototype HTML hors ligne sans opération réelle, utilisez `--task steps.json` pour chaque parcours, jusqu’à trois par lancement. [Exemple de parcours](README.md#try-a-local-interaction) · [Résultats des essais](tests/field/pilot.md)
+Pour étudier le cadrage de la première image, indiquez les bords gauche, haut, droit et bas du sujet en pourcentage avec `--cover 1:15,10,75,90`. L’option `--full` produit une vue d’ensemble dans `page.jpg`. Utilisez `--edges` pour vérifier la mise en page autour des points de rupture CSS et `--against chemin/vers/report.json` pour comparer deux compositions.
+
+Avant de composer la page, ouvrez `sources.jpg` dans `.taste-skill/look/`. Après la réalisation, consultez `story.jpg`, `desktop.jpg`, `phone.jpg` et `report.json` au même endroit. `--quick` vérifie les vues ordinateur et téléphone. `--strip` ajoute des étapes du défilement. Sur un prototype HTML hors ligne sans opération réelle, utilisez `--task steps.json` pour chaque parcours, jusqu’à trois par lancement. Ajoutez `--motion task` pour enregistrer un seul parcours sans `reopen` au format WebP. [Exemple de parcours](README.md#try-a-local-interaction) · [Résultats des essais](tests/field/pilot.md)
 
 ## Outils facultatifs du kit complet
 
