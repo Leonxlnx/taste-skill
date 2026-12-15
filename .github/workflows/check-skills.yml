@@ -23,6 +23,7 @@ jobs:
           node tests/look.mjs --no-browser
           node tests/look-task.mjs --no-browser
           node tests/look-motion.mjs --no-browser
+          node tests/lineup.mjs --no-browser
           node tests/pack.mjs
       - name: Text files are clean UTF-8 (no double encoding)
         run: node tests/text-encoding.mjs

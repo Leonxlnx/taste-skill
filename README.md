@@ -233,6 +233,14 @@ node "<skill>/scripts/look.mjs" index.html --kind dashboard
 
 Open `.taste-skill/look/overview.jpg` to see the desktop, phone and narrow openings together. For scroll or interaction sequences open `story.jpg`. Check fine detail in the full-size captures listed under `views[].image` in `report.json`. A single size with `--at` goes straight to the full-size capture. The browser samples 1440, 390, 1024, 768 and 320 CSS pixels. The last view requests reduced motion. A quick revision can use `--quick` for desktop and phone. Save an earlier run with `--name first`, then use `--against .taste-skill/look/first/report.json` to compare composition. It can flag mirrored light, recurring grids and similarly placed questions even when the numbers change. At matched desktop and phone sizes it also compares how the title and main visual move together, even across a change of palette. The report stores coarse brightness averages, a color class and whether a headline question contains digits. A common brand or a deliberate series can justify a match.
 
+**Check a batch for repeated layouts.** Run the comparison tool from your local repository with two to 26 trusted `look` reports. You can compare work from different project folders.
+
+```sh
+node tools/lineup.mjs .taste-skill/look/first/report.json .taste-skill/look/second/report.json
+```
+
+Open `.taste-skill/lineup.html` offline. The letters follow your input order. Pick two pages, slide from blue to orange and switch to the phone width. Do the title and photo land in the same place again? Try changing their relationship before changing the colors. The tool uses the same checks as `--against`. It counts a clickable photo once. You can inspect any pair with a shared size. The tool stays outside the skill ZIP.
+
 An `image-text` hint points to a line that may be hard to read over a picture or gradient. The check compares the text color with small patches of the first screenshot at each size. Open that image and look for the letters crossing a busy or similarly colored edge. Shadows, transparency, clipped text and later scroll positions can need a separate check. This hint gives no measured contrast ratio.
 
 A `tracking` hint means two large Latin letters may overlap. The checker draws a sample of tightly spaced pairs using the font on the page and the measured distance between letters. Look at the full-size word before changing it. An intentional join in a logo can be fine. A `word-gap` hint concerns the space between words.

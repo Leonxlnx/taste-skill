@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="color-scheme" content="light">
+<title>Compare layouts · Taste</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.45 system-ui,sans-serif;background:#eff1f2;color:#151a20;--muted:#4e5864;--a:#1646bd;--b:#bb380d;--space:clamp(16px,3vw,54px);accent-color:#172335}
+body,h1,h2,p,figure,fieldset{margin:0}
+body{max-width:1700px;margin:auto;padding:var(--space)}
+h1,h2{letter-spacing:-.037em;line-height:1.04;font-weight:650}
+h1{font-size:clamp(32px,3.8vw,60px)}
+h2{font-size:clamp(21px,1.9vw,30px)}
+p{max-width:54ch;text-wrap:pretty}
+button,select{background:white;color:inherit;border:0;border-radius:6px;max-width:100%;padding:10px 14px;min-height:44px;font:inherit;font-weight:550;cursor:pointer}
+button:hover,select:hover{background:#e2e8ec}
+:focus-visible{outline:3px solid #172335;outline-offset:3px}
+fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+button[aria-pressed=true],button.strong{background:#162433;color:white}
+button.strong:hover{background:#30404f}
+[hidden]{display:none!important}
+header,#format,.actions,.selects,.options,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:clamp(22px,3.5vh,52px)}
+header p{color:var(--muted);margin-top:8px}
+code{font-size:.92em;overflow-wrap:anywhere}
+#format{gap:6px}
+#reader{display:grid;grid-template-columns:minmax(0,1fr) clamp(292px,27vw,400px);gap:var(--space);align-items:start}
+#comparison,#panel{min-width:0}
+#frame{height:clamp(325px,56vh,720px);display:grid;place-items:center;background:#dce1e4;padding:clamp(10px,1.25vw,24px)}
+#screen{position:relative;width:100%;height:100%;min-height:0}
+canvas{display:block}
+#blank{position:absolute;inset:0;display:grid;place-items:center;max-width:none;text-align:center;padding:12px;background:#fff}
+#screen canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.actions{margin-top:12px;gap:10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+#mix{width:100%;min-width:0;height:44px;margin:0;cursor:ew-resize}
+.left{color:var(--a)}
+.right{color:var(--b)}
+#showA,#showB{font-weight:730;font-size:18px;padding:8px;min-width:44px}
+.options{margin-top:14px;gap:8px}
+.options label{display:flex;align-items:center;min-height:42px;gap:6px;cursor:pointer;padding-inline:5px}
+.options input{margin:0;width:18px;height:18px}
+#panel{display:grid;gap:24px}
+#panel p{margin-top:10px}
+#panel select{margin-top:6px;width:100%}
+.selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.selects label{font-weight:660}
+.selects select{font-size:20px;line-height:1.15}
+#why{font-size:clamp(17px,1.34vw,21px);line-height:1.38}
+#facts,#hint,footer{color:var(--muted)}
+#hint{margin-top:12px}
+#symbols{display:flex;flex-wrap:wrap;column-gap:18px;row-gap:8px;align-items:center}
+#symbols span{display:inline-flex;align-items:center;gap:7px}
+#symbols i{display:block;width:24px;height:16px;background:#303e4d}
+#symbols .media{background:repeating-linear-gradient(130deg,transparent 0 3px,#303e4d 3px 4px);border:1px solid}
+#symbols .action{border:2px solid #303e4d;background:none;border-radius:12px;height:13px}
+#collection{margin:clamp(32px,7vh,84px) 0}
+#collection p{color:var(--muted);margin:9px 0 22px}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:clamp(14px,2vw,32px)}
+#grid button{font-size:17px;text-align:left;background:none;padding:0;border-radius:0;font-weight:680;min-width:0}
+#grid canvas{width:100%;height:auto;max-height:215px;object-fit:contain;background:#dce1e4;margin:0 0 8px}
+#grid button:hover canvas,#grid button[aria-current] canvas{outline:3px solid currentColor;outline-offset:2px}
+#grid button:disabled{opacity:.6;cursor:default}
+footer{padding:10px 0 26px;align-items:start;gap:var(--space)}
+footer p{flex:1 1 270px}
+@media(min-width:1000px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:850px){
+ #reader{grid-template-columns:auto;gap:24px}
+ #frame{height:min(58vh,530px)}
+ #frame[data-landscape]{height:auto;aspect-ratio:var(--aspect)}
+ #panel{gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #legend{grid-column:1/-1}
+}
+@media(max-width:580px){
+ header{gap:18px}
+ #format button,.options button{padding-inline:10px}
+ #panel{display:flex;flex-direction:column}
+ #grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #choice{order:1}
+ #legend{order:2}
+ .options{gap:10px}
+ .options label{padding:0}
+}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>Compare layouts</h1><p id="count"></p></div>
+ <div id="format" role="group" aria-label="Screen size"></div>
+</header>
+<p id="setup">From the repository, run <code>node tools/lineup.mjs first/report.json second/report.json</code> with your own look reports. Open <code>.taste-skill/lineup.html</code>.</p>
+<main hidden>
+ <section id="reader" aria-label="Overlay two layouts">
+  <figure id="comparison">
+   <div id="frame"><div id="screen"><canvas id="drawing" width="1440" height="900" role="img"></canvas><p id="blank" hidden>Turn on a layer below to see the layout.</p></div></div>
+   <div class="actions">
+    <button id="showA" class="left">A</button>
+    <input type="range" min="0" max="100" step="1" value="50" id="mix" aria-label="Blend layouts">
+    <button id="showB" class="right">B</button>
+   </div>
+   <figcaption class="options">
+    <button id="both" class="strong">Overlay</button>
+    <button id="flip">Alternate</button>
+    <label><input id="light" type="checkbox"> Light</label>
+    <label><input id="art" type="checkbox" checked> Image</label>
+    <label><input id="words" type="checkbox" checked> Title</label>
+    <label><input id="target" type="checkbox" checked> Action</label>
+   </figcaption>
+  </figure>
+  <div id="panel">
+   <div id="choice">
+    <div class="selects">
+     <label class="left">Blue<select id="a"></select></label>
+     <label class="right">Orange<select id="b"></select></label>
+    </div>
+    <p id="review"><label>Suggested pairs<select id="pairs"></select></label></p>
+   </div>
+   <div aria-live="polite">
+    <h2 id="heading"></h2>
+    <p id="why"></p><p id="facts"></p>
+   </div>
+   <div id="legend">
+    <div id="symbols"><span><i></i> Title</span><span><i class="media"></i> Image</span><span><i class="action"></i> Action</span></div>
+    <p id="hint">Drag the slider to isolate either layout. At the center, overlapping titles turn dark. Use Light to see the balance of light and dark areas.</p>
+   </div>
+  </div>
+ </section>
+ <section id="collection" aria-labelledby="all">
+  <h2 id="all">All layouts</h2>
+  <p>Pick a page to compare with the blue one. Letters follow the order of the reports.</p>
+  <div id="grid"></div>
+ </section>
+ <footer>
+  <p>Each drawing uses measured boxes in the opening view. Some pages have no separate image, title or action. A clickable image can fill two roles.</p>
+  <p>When layouts repeat, try moving the subject relative to the title. Check what happens on the phone. A shared layout can be useful for related pages.</p>
+ </footer>
+</main>
+<script type="application/json" id="measurements"><!--measurements--></script>
+<script>
+'use strict';
+const data=document.getElementById('measurements').textContent.trim();
+if(data.startsWith('{')) start(JSON.parse(data));
+function start({reports,pairs}){
+ const $=q=>document.querySelector(q);
+ const name=n=>String.fromCharCode(65+n);
+ const key=v=>v.width+'×'+v.height;
+ const layer=(i,size)=>reports[i].find(v=>key(v)===size)?.shape;
+ const available=(i,j)=>pairs.find(p=>p.i===Math.min(i,j)&&p.j===Math.max(i,j));
+ const colors=['#1549bd','#e34a10'];
+ const labels={heading:'title',media:'image',action:'action',rhythm:'section heights'};
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const layout=$('#drawing');
+ const mix=$('#mix');
+ let i=pairs[0].i,j=pairs[0].j,size,time;
+ $('#count').textContent=reports.length+' layouts, '+pairs.length+' comparable '+(pairs.length===1?'pair':'pairs');
+ $('#setup').hidden=true;
+ $('main').hidden=false;
+
+ function paint(canvas,first,second,amount){
+  const c=canvas.getContext('2d'), w=canvas.width,h=canvas.height;
+  const line=Math.max(2,Math.min(w,h)/240);
+  c.save();
+  c.fillStyle='#fff';
+  c.fillRect(0,0,w,h);
+  const x=v=>w*v/100,y=v=>h*v/100;
+  const layers=second?[[first,1-amount,colors[0]],[second,amount,colors[1]]]:[[first,1,'#243b5a']];
+  if(second&&$('#light').checked){
+   c.fillStyle='#151a20';
+   for(const [shape,t] of layers)shape.tones?.forEach((value,k)=>{
+    c.globalAlpha=t*.48*(1-value/32);
+    c.fillRect(w*(k%6)/6,h*Math.floor(k/6)/4,w/6,h/4);
+   });
+  }
+  c.globalCompositeOperation='multiply';
+  for(const [s,t,ink] of layers){
+   if(!t)continue;
+   c.fillStyle=c.strokeStyle=ink;
+   c.globalAlpha=Math.min(1,t*1.72);
+   c.lineWidth=line;
+   if(!second||$('#art').checked){
+    for(const [a,b,d,e] of s.spread||[s.media].filter(Boolean)){
+     const X=x(a),Y=y(b),W=x(d),H=y(e);
+     c.strokeRect(X,Y,W,H);
+     c.save();
+     c.beginPath(); c.rect(X,Y,W,H); c.clip();
+     c.beginPath();
+     // Bound the loop by the canvas, including partly offscreen images.
+     for(let r=0;r<w+h;r+=line*6){
+      if(ink===colors[1]){c.moveTo(w-r,0);c.lineTo(w-r+h,h)}
+      else{c.moveTo(r,0);c.lineTo(r-h,h)}
+     }
+     c.lineWidth=line*.56;c.stroke();c.restore();
+    }
+   }
+   if(s.heading&&(!second||$('#words').checked)){
+    const [a,b,d,e]=s.heading;
+    c.fillRect(x(a),y(b),x(d),y(e));
+   }
+   if(s.action&&(!second||$('#target').checked)){
+    const [a,b,d,e]=s.action;
+    c.lineWidth=Math.min(line*2,y(e)/3);
+    c.beginPath();
+    c.roundRect(x(a),y(b),x(d),y(e),Math.min(y(e)/2,line*6));
+    c.stroke();
+   }
+  }
+  c.restore();
+ }
+ function draw(){
+  paint(layout,layer(i,size),layer(j,size),+mix.value/100);
+  $('#blank').hidden=[i,j].some((r,n)=>{
+   const s=layer(r,size);
+   if(n?+mix.value===0:+mix.value===100)return false;
+   return (s.tones&&$('#light').checked)||((s.media||s.spread)&&$('#art').checked)||(s.heading&&$('#words').checked)||(s.action&&$('#target').checked);
+  });
+  const desc=(100-mix.value)+'% '+name(i)+', '+mix.value+'% '+name(j);
+  mix.setAttribute('aria-valuetext',desc);
+  layout.setAttribute('aria-label','Openings at '+size+'. '+desc);
+ }
+ function stop(){
+  clearInterval(time);time=undefined;$('#flip').textContent='Alternate';
+ }
+ function setAmount(n){mix.value=n;draw()}
+ function change(n){stop();setAmount(n)}
+ $('#showA').onclick=()=>change(0);
+ $('#showB').onclick=()=>change(100);
+ $('#both').onclick=()=>change(50);
+ mix.oninput=()=>change(mix.value);
+ $('#flip').onclick=()=>{
+  if(time!==undefined)return stop();
+  const next=()=>setAmount(mix.value<50?100:0);
+  next();
+  if(reduced.matches)return;
+  $('#flip').textContent='Pause';
+  time=setInterval(next,1300);
+ };
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+ window.addEventListener('pagehide',stop);
+ reduced.addEventListener('change',stop);
+
+ function pick(a,b){
+  stop();
+  const p=available(a,b);
+  if(!p)return;
+  i=a;j=b;
+  const views=reports[i].filter(v=>layer(j,key(v)));
+  const selected=views.find(v=>key(v)===size)||views[0];
+  size=key(selected);
+  layout.width=selected.width;layout.height=selected.height;
+  $('#frame').toggleAttribute('data-landscape',selected.width>=selected.height);
+  $('#frame').style.setProperty('--aspect',selected.width+'/'+selected.height);
+  $('#format').replaceChildren(...views.map(v=>{
+   const btn=document.createElement('button');
+   btn.textContent=v.width+'px';
+   btn.title=key(v);
+   btn.setAttribute('aria-label',key(v));
+   btn.setAttribute('aria-pressed',String(key(v)===size));
+   btn.onclick=()=>{size=key(v);pick(i,j);$('#format [aria-pressed=true]').focus({preventScroll:true})};
+   return btn;
+  }));
+  $('#a').value=i;$('#b').value=j;
+  for(const op of $('#b').options)op.disabled=!available(i,+op.value);
+  $('#showA').textContent=name(i);$('#showB').textContent=name(j);
+  const pair=name(p.i)+' and '+name(p.j);
+  $('#pairs').value=p.inspect?pair:'';
+  $('#heading').textContent=p.inspect?'Check this pair':'Compare '+pair;
+  $('#why').textContent=p.reason||(p.inspect?'Several elements line up. Check whether the projects call for the same opening.':'No strong match across the shared views. Check the positions by eye.');
+  const m=p.matches.find(m=>m.width===selected.width);
+  const facts=m?'Similar at '+size+' · '+m.features.map(k=>labels[k]).join(', ')+'.':'';
+  const empty=[i,j].filter(r=>{const s=layer(r,size);return !s.action&&!s.media&&!s.heading&&!s.spread});
+  $('#facts').textContent=empty.length?'No measured boxes for '+empty.map(name).join(' and ')+' at this size.':facts;
+  $('#light').disabled=![i,j].some(r=>layer(r,size).tones);
+  $('#light').parentElement.hidden=$('#light').disabled;
+  $('#hint').textContent='Drag the slider to isolate either layout. At the center, overlapping titles turn dark.'+($('#light').disabled?'':' Use Light to see the balance of light and dark areas.');
+  change(50);grid();
+ }
+ function grid(){
+  $('#grid').replaceChildren(...reports.map((rows,k)=>{
+   const view=rows.find(v=>key(v)===size)||rows[0];
+   const btn=document.createElement('button'),c=document.createElement('canvas');
+   const scale=Math.min(1,640/Math.max(view.width,view.height));
+   c.width=Math.round(view.width*scale);c.height=Math.round(view.height*scale);
+   paint(c,view.shape);
+   btn.disabled=k===i||!available(i,k);
+   const detail=k===i?' · Blue':k===j?' · Orange':!available(i,k)?' · No shared size':key(view)!==size?' · '+key(view):'';
+   if(k===i||k===j){
+    btn.setAttribute('aria-current','true');
+    btn.className=k===i?'left':'right';
+   }
+   btn.append(c,name(k)+detail);
+   btn.onclick=()=>{pick(i,k);$('#showB').focus({preventScroll:true});$('#reader').scrollIntoView({block:'start'})};
+   return btn;
+  }));
+ }
+ for(const s of ['#a','#b'])reports.forEach((v,k)=>$(s).add(new Option(name(k),k)));
+ $('#a').onchange=()=>{
+  const a=+$('#a').value;
+  const p=pairs.find(p=>p.i===a||p.j===a);
+  pick(a,available(a,j)?j:available(a,i)?i:p.i===a?p.j:p.i);
+ };
+ $('#b').onchange=()=>pick(i,+$('#b').value);
+ const suggested=pairs.filter(p=>p.inspect);
+ $('#review').hidden=!suggested.length;
+ $('#pairs').add(new Option('Other pair',''));
+ $('#pairs').options[0].disabled=true;
+ for(const p of suggested)$('#pairs').add(new Option(name(p.i)+' and '+name(p.j)));
+ $('#pairs').onchange=()=>{const p=suggested[$('#pairs').selectedIndex-1];if(p)pick(p.i,p.j)};
+ for(const input of document.querySelectorAll('.options input'))input.onchange=()=>{draw();grid()};
+ pick(i,j);
+}
+</script>
+</body>
+</html>

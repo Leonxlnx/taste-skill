@@ -26,6 +26,8 @@ For these two options the browser bypasses service workers and permits intercept
 
 Treat `.taste-skill/look/` and its named subfolders as private whenever the inputs are private. They can contain screenshots, recordings, text, selectors, filenames and JSON reports. Check them before sharing anything. `--json` also prints a report.
 
+The optional repository tool `node tools/lineup.mjs` reads two to 26 explicitly supplied local JSON reports of up to 2 MB each. It replaces `.taste-skill/lineup.html` in the current folder. This offline page contains selected layout measurements and comparison results. It omits page text, input values, file paths and screenshots. Treat the measurements as private if the layout itself is private.
+
 `look.mjs --assets` previews up to 24 local images, fonts and clips (including up to four MP4 or WebM files) in a blank offline browser tab. It starts no project server. It reads the named directory only, skips hidden names, links and files over 12 MiB, and caps the total at 48 MiB. Outputs include `sources.jpg`, `fonts.json` and `films.json` as applicable. `--cover` uses the image number and subject bounds you supply to write `cover.jpg` and `cover.json`. Originals stay unchanged.
 
 ## What it runs
