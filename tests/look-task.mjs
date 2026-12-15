@@ -154,6 +154,22 @@ try {
     }
     console.log('ok - see pass-through captions, reject covered ones and leave real hit testing intact');
 
+    const rings = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<style>div{position:relative;width:180px;height:180px}button,i{position:absolute;inset:0;border-radius:50%}' +
+      'i{background:black}#month{inset:19%}</style>' +
+      '<div><button id="day">Day</button><button id="month">Month</button></div>' +
+      '<div><button id="buried">Hidden</button><i></i></div>';
+    fs.writeFileSync(path.join(root, 'rings.html'), rings);
+    const edge = another('ring', [['key','Tab'],['see','#day:focus'],['tap','#day'],['see','#day']]);
+    const obscured = another('centre', [['key','Tab'],['see','#day:focus-visible','Day']]);
+    const buried = another('buried', [['key','Tab'],['key','Tab'],['key','Tab'],['see','#buried:focus']]);
+    const ringReport = await test(['rings.html','--quick', ...edge, ...obscured, ...buried, '--json'], 1);
+    for (const v of JSON.parse(ringReport.stdout).views) {
+      assert.deepEqual(v.tasks.map(t=>t.completed), [2,1,3]);
+      assert(v.findings.some(f => f.code === 'task' && /point is covered/.test(f.what)));
+    }
+    console.log('ok - focus on an exposed ring without allowing covered taps, text or controls');
+
     const quiet = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<button id="advance">Next</button><p id="one" style="line-height:24px;white-space:pre;height:24px;overflow:hidden">First row\nHidden row</p>' +
       '<div id="item" style="height:270px;overflow:auto"><div style="padding:196px 0 640px">In transit</div></div>' +

@@ -107,11 +107,15 @@ async function locate({ step, center }) {
     left: Math.max(v.offsetLeft, r.left), top: Math.max(v.offsetTop, r.top),
     right: Math.min(v.offsetLeft + v.width, r.right), bottom: Math.min(v.offsetTop + v.height, r.bottom)
   });
-  const exposed = (el, rect) => {
+  const exposed = (el, rect, focus = false) => {
     const { left: l, right: r, top: t, bottom: b } = clip(rect);
     if (r <= l || b <= t) return false;
-    const hit = () => el.contains(document.elementFromPoint((l + r) / 2, (t + b) / 2));
-    if (getComputedStyle(el).pointerEvents !== 'none') return hit();
+    const hit = (x = .5, y = .5) => el.contains(document.elementFromPoint(l + x * (r - l), t + y * (b - t)));
+    // A dial can surround a second control. For keyboard focus only, all
+    // four edges can show the outer control even if the centre is covered.
+    if (getComputedStyle(el).pointerEvents !== 'none') return hit() ||
+      (focus && el === active && el.matches(':focus-visible') &&
+        hit(.1, .5) && hit(.9, .5) && hit(.5, .1) && hit(.5, .9));
     // Captions can pass taps to the picture below. Probe stacking synchronously.
     const sheet = new CSSStyleSheet();
     sheet.replaceSync('*{pointer-events:auto!important}');
@@ -148,7 +152,7 @@ async function locate({ step, center }) {
     if (op === 'see') {
       const area = clip(el.getBoundingClientRect());
       if (area.top >= area.bottom || area.left >= area.right) outside = true;
-      if (expected ? !renderedText(el).includes(clean(expected)) : !exposed(el, el.getBoundingClientRect())) continue;
+      if (expected ? !renderedText(el).includes(clean(expected)) : !exposed(el, el.getBoundingClientRect(), query.includes(':focus'))) continue;
       return {};
     }
     if (target) return reason('Multiple visible targets. Narrow the selector.');
