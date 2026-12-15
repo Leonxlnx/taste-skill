@@ -26,16 +26,16 @@ export const directions = JSON.parse(readFileSync(new URL('../library/directions
 
 // Each works with one still.
 const photos = [
-  'Cross a photo edge with the first word. Stop at the edge if contrast drops.',
-  'Align views with the title, largest in the middle. One photo can stand alone.',
-  'Center a tall photo between the name and a fact. Align both to the subject.',
-  'Float the whole shot in space. Set a short title in its quietest pocket.',
-  'Use one uncropped view. Set the title on a real surface in it. Keep the menu clear.',
-  'Open a strip of the photo between the subject and a key fact. Use the full width.',
-  'Fit the title to a contour. Scroll it behind the nearer edge.',
-  'Lift a wide shot from bottom right to the first line. Put the action in the margin.',
-  'Fill the screen. Put words and action in different quiet corners.',
-  'Show a change in two shots at equal scale. With one shot, pair it with the fact it shows.'
+  'Cross the frame with one word. Stop where contrast drops.',
+  'Align shots to type, largest in the middle. One can stand alone.',
+  'Center the shot. Balance name and fact on opposite sides.',
+  'Float the whole shot. Nest the title in quiet space.',
+  'Set type on a surface in the uncropped shot. Keep navigation clear.',
+  'Open a strip of the photo between lines of type. Use full width.',
+  'Fit type to a contour. Scroll it behind the near edge.',
+  'Lift a shot from lower right to the title. Action in margin.',
+  'Fill the screen. Set type and action in quiet corners.',
+  'Compare two shots at equal scale. With one, pair shot and proof.'
 ];
 
 // Pair each film cue with its composition.
@@ -405,7 +405,7 @@ function invention(kind, seed, variant, id, pool, lead) {
 }
 
 const material = {
-  photo: 'Lead with the shot once. Check phone crop, contrast and credit. Bring a detail back later at a new scale.',
+  photo: 'Lead once. Check phone crop, contrast and credit. Bring a detail back larger.',
   film: 'Choose poster and final frame. Keep the story clear paused, with reduced motion or on playback failure.',
   work: 'Keep proportions and credits. Never invent commissions to fill gaps.',
   model: 'Keep silhouette and scale. Ground the object with contact and reflection. Prepare a convincing still.',
@@ -468,6 +468,9 @@ function relevant(row, rows, facts) {
     case 'fotografie':
       return !rows.some(r => r !== row && r.hits.some(h => r.makers?.includes(h))) ||
         !/ (?:photography (?:shows?|exhibitions?|festivals?|museums?|books?)|(?:museum|ausstellung) für fotografie) /.test(facts);
+    case 'photo editor':
+    case 'picture editor':
+      return !has('evidence');
     case 'print':
       return !has('contact-sheet');
     case 'catalog':
@@ -529,9 +532,10 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
   // A notification feed may have no settings.
   const inherits = kind === 'dashboard' && / (defaults?|overrides?|overridden|inherited|inheritance|standardwerte?) /.test(facts);
   const scoped = inherits || (kind === 'dashboard' && / (exceptions?|per project|per channel|ausnahmen?) /.test(facts));
-  // Exclude enquiry drafts from works in progress.
+  // An enquiry draft is not work in progress. Photo credits can name collaborators.
   const subject = kind === 'portfolio' ?
-    facts.replace(/ draft (?=(?:an? )?(?:(?:project|short|brief|commission) )?(?:enquiry|inquiry|message|email) )/g, ' ') : facts;
+    facts.replace(/ by (?:different|other|several) photographers /g, ' photos ')
+      .replace(/ draft (?=(?:an? )?(?:(?:project|short|brief|commission) )?(?:enquiry|inquiry|message|email) )/g, ' ') : facts;
   const matches = directions[kind].map((row) => {
     const terms = row.id === 'preferences' && scoped ? [...row.cues, 'notifications', 'notification'] :
       row.makers ? [...row.makers, ...row.cues] : row.cues;
@@ -599,7 +603,9 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
   // Supplied material takes priority.
   const examples = !media && choice.studies;
   const fold = choice.fold && / (?:paper engineer(?:ing|s)?|folded invitations|foldout|gatefold|leporello|faltkarten) /.test(facts);
-  const example = fold ? choice.fold : examples && ranked(examples, 'scale\n' + project, s => s.key)[variant % examples.length];
+  const edit = choice.id === 'sequence' && choice.hits.some(t => / editor$|^bildred/.test(t));
+  const example = fold ? choice.fold : edit ? { idea: 'Swap one shot. Show how the story changes.' } :
+    examples && ranked(examples, 'scale\n' + project, s => s.key)[variant % examples.length];
   const sample = service && / (fictional|illustrative|fictitious|invented|made up|fiktive[rsn]?) /.test(facts)
     ? ' For a requested sample with an open subject, try ' + ranked(themes, 'detail\n' + project, s => s)[variant % themes.length] + '.' : '';
   const study = typeof frame === 'string' ? frame + sample :

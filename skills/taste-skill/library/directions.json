@@ -186,7 +186,7 @@
       "cues": ["photograph", "photographs", "portrait", "documentary", "prints", "portraits", "photos"],
       "makers": ["photographer", "photographers", "photography", "fotograf", "fotografin", "fotografie", "architekturfotograf", "architekturfotografin"],
       "join": "Join shots along one edge. Keep whole views close.",
-      "idea": "Open on one shot. Widen to a group worth comparing. Keep proportions.",
+      "idea": "Build out to a comparison. Keep proportions.",
       "test": "Check phone crops. Restore position on close."
     },
     {
@@ -280,7 +280,7 @@
     {
       "id": "sequence",
       "cues": ["publishing", "book", "books", "spreads", "foldout", "editorial", "magazines", "magazine", "print", "illustration", "zine", "editions", "publishing house", "verlag", "buch", "posters", "album covers", "folded invitations", "gatefold", "leporello", "faltkarten"],
-      "makers": ["illustrator", "illustrators", "illustratorin", "book designer", "editorial designer", "print studio", "book design", "paper engineer", "paper engineers", "paper engineering", "papierdesignerin", "buchgestalter", "buchgestalterin"],
+      "makers": ["illustrator", "illustrators", "illustratorin", "book designer", "editorial designer", "print studio", "book design", "paper engineer", "paper engineers", "paper engineering", "papierdesignerin", "buchgestalter", "buchgestalterin", "picture editor", "photo editor", "bildredaktion", "bildredakteurin", "bildredakteur"],
       "join": "Follow a line into the next work.",
       "idea": "Turn around one fixed edge. Let the next image change how you read the first.",
       "test": "Keep credits with each piece as the pair stacks.",
@@ -292,7 +292,7 @@
     {
       "id": "evidence",
       "cues": ["ux", "user experience", "interface", "interaction", "software", "produktdesign", "app design", "ui ux", "user research", "ui design", "case studies"],
-      "makers": ["product designer", "ux designer", "developer", "product design", "produktdesigner", "produktdesignerin"],
+      "makers": ["product designer", "ux designer", "app designer", "developer", "product design", "produktdesigner", "produktdesignerin"],
       "join": "Track one item through the edit. Credit the role.",
       "idea": "Show a decision and its effect. Let visitors try the change.",
       "test": "Is the edit visible? Verify claims."

@@ -201,6 +201,29 @@ for (const [kind, job, expected] of [
   assert([row.id, row.link?.id].includes(expected), job + ' lost ' + expected);
 }
 
+// The editor's work is the sequence. A photo editor can also be the
+// application in a designer's case study.
+for (const job of [
+  'Picture editor for magazines. Three photo essays. Compare photos and make a shortlist.',
+  'Photo editor. Portraits by different photographers for a magazine.',
+  'Bildredaktion für Magazine. Reihenfolge von Fotos.',
+  'Picture editor for magazines. Portraits by other photographers.',
+  'Bildredakteurin für drei Fotostrecken', 'Bildredakteur in Köln'
+]) {
+  const d = direct('portfolio', job, { media: 'photo', pool: 13 });
+  assert.equal(d.id, 'sequence', job);
+  assert.match(d.idea, /story/);
+  assert.match(d.test, /credits/);
+}
+for (const media of ['ui', 'photo', undefined]) {
+  const d = direct('portfolio', 'Product designer. A photo editor and a music app.', { media });
+  assert.equal(d.id, 'evidence');
+  assert(!d.link && !/story/.test(d.idea));
+}
+assert.equal(direct('portfolio', 'App designer. A picture editor.').id, 'evidence');
+assert.equal(direct('portfolio', 'Work by photographer for three magazines').id, 'contact-sheet');
+assert.equal(direct('portfolio', 'Photographer working with a picture editor at a magazine.', { media: 'photo' }).id, 'contact-sheet');
+
 const folded = 'Paper engineer for photography exhibitions. Three folded invitations.';
 for (const job of [folded, 'Faltkarten für eine Ausstellung für Fotografie. Papierdesignerin.', 'A gatefold for a music festival']) {
   const d = direct('portfolio', job, { invent: true, pool: 3 });
