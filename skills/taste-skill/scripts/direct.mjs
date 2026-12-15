@@ -166,16 +166,16 @@ const studies = {
 
 // A visitor enters a physical size to get a price.
 const measures = [
-  'Read the offer, editable size and price in one line above a full-width example.',
-  'Start with material at every edge. Pull it apart just enough to fit the input and result.',
-  'Put details at the edges. Stack name, size and price between them.',
-  'Edit dimensions on a whole example in the center. Set the total on its lower edge.',
-  'Add real units across the width as the measurement grows. End at the price.',
-  'Connect price at top left to input at bottom right through the work. On phones keep both close.',
-  'Wrap the product around the input. Put name and price in opposite corners.',
-  'Frame a full-width amount in a strip of material. Set the input just below.',
-  'Work to scale. Fix the top edge. Put input and cost on opposite sides of the moving edge.',
-  'Grow the work upwards. Put size and price along its top edge, name above.'
+  'Edit size inside the offer. Stretch a full-width sample below the price.',
+  'Pull material from both edges. Fit the size and price in the gap.',
+  'Stack size and cost in the middle. Move both edges as the piece grows.',
+  'Edit size on the whole piece. Anchor the price to its lower edge.',
+  'Build across in real units. Show how much one more would cost.',
+  'Align input and price to the same seam. Keep them close on phones.',
+  'Wrap the work around a single field. Keep the final cost in that opening.',
+  'Cut a strip to the chosen length. Show what fits below it.',
+  'Fix the top edge. Keep size and price on the moving edge.',
+  'Build up from the floor. Keep the cost level with the top edge.'
 ];
 
 function dimension(kind, facts) {
@@ -189,16 +189,16 @@ function dimension(kind, facts) {
 
 // A public event with no pictures. Show the activity through its own timing.
 const sessions = [
-  'Fit the title to a pause in the action. Stretch that moment across the width. Let it continue on input.',
-  'Fill the opening with the event time. Place the activity inside the digits. Keep the name and place in the same line of sight.',
-  'Compose across the full width in the order things happen. Give the longest stretch to the reason to come.',
-  'Arrange the title around a working fragment at the center. Put the time at its start and a practical detail at its end.',
-  'Begin with the result above the title. Let the visitor start the process at the lower edge and follow it up.',
-  'Set two moments at opposite corners. Run the action between them. Place the event name on that path.',
-  'Set the name and time to the rhythm of the activity. Let the visitor set the pace.',
-  'Take one instant to every edge. Put the title in its quietest area. Pull back to show where it falls in time.',
-  'Across the middle give one example twice the space of the words. Put words above and controls below.',
-  'Split the activity into its parts. Fit them together around the title. Let a visitor isolate one.'
+  'Fit the name into a pause in the action. Resume on input.',
+  'Set the start time big. Let the activity move through the digits.',
+  'Run the visit across the width. Slow at the reason to come.',
+  'Put a playable detail inside the title. Keep time and place close.',
+  'Show the result above the title. Let visitors rebuild it from below.',
+  'Set two moments in opposite corners. Run the title between them.',
+  'Give the name the rhythm of the activity. Let the visitor set the pace.',
+  'Fill every edge with one instant. Pull back to show when it happens.',
+  'Put a working strip beneath the words. Open it up on use.',
+  'Fit the parts around the name. Let a visitor play one part alone.'
 ];
 
 // Show the curatorial idea in the work.
@@ -217,16 +217,16 @@ const exhibits = [
 
 // Services without supplied pictures.
 const services = [
-  'Span the lower edge with the work. Fit a sentence to its outline.',
-  'Show what goes in above, the exact change at center and the result below.',
-  'Interrupt a full-width line with a small, recognizable part of the work. Reuse it.',
-  'Fill the opening with the point of contact. Put name and key fact on opposite edges.',
-  'Center a real decision under the offer. Let two inputs change one result in place.',
-  'Bring the work in from the left until it meets a key word. Align the name there.',
-  'Put the result down the middle at true proportions. Fit words on either side.',
-  'Lead with words and a price legible from a distance. Carry a word into a close view.',
-  'Show a tool above its effect. Fit a short explanation between them.',
-  'Fit the offer between two matching parts. Bring them together on scroll.'
+  'Fit one sentence to the outline of the work. Pull back to see it whole.',
+  'Show input above, result below. Pause where the work changes.',
+  'Open a gap in the heading for a detail. Follow it into the work.',
+  'Fill the screen with two surfaces meeting. Show the change along the join.',
+  'Set a decision under the offer. Let two inputs change one answer in place.',
+  'Bring the work in from the left until it meets a key word.',
+  'Set the work down the center. Let the closest detail open sideways.',
+  'Lead with a bold offer. Carry one word into a close view of the work.',
+  'Show a tool above its effect. Open a sample in the space between.',
+  'Fit the offer between matching parts. Bring them together on scroll.'
 ];
 const themes = ['tension', 'echoes', 'heat', 'the edge of water', 'metal', 'a seam', 'rhythm', 'traces of wear', 'weight', 'a change of scale', 'transparency', 'a reflection'];
 
