@@ -279,11 +279,15 @@
     },
     {
       "id": "sequence",
-      "cues": ["publishing", "book", "books", "spreads", "foldout", "editorial", "magazines", "magazine", "print", "illustration", "zine", "editions", "publishing house", "verlag", "buch", "posters", "album covers"],
-      "makers": ["illustrator", "illustrators", "illustratorin", "book designer", "editorial designer", "print studio", "book design"],
+      "cues": ["publishing", "book", "books", "spreads", "foldout", "editorial", "magazines", "magazine", "print", "illustration", "zine", "editions", "publishing house", "verlag", "buch", "posters", "album covers", "folded invitations", "gatefold", "leporello", "faltkarten"],
+      "makers": ["illustrator", "illustrators", "illustratorin", "book designer", "editorial designer", "print studio", "book design", "paper engineer", "paper engineers", "paper engineering", "papierdesignerin", "buchgestalter", "buchgestalterin"],
       "join": "Follow a line into the next work.",
       "idea": "Turn around one fixed edge. Let the next image change how you read the first.",
-      "test": "Keep credits with each piece as the pair stacks."
+      "test": "Keep credits with each piece as the pair stacks.",
+      "fold": {
+        "idea": "Keep the crease fixed. Reveal the inside in reading order. Make the fold do a job.",
+        "test": "Can the sheet close? Check both sides, sizes and type near the fold."
+      }
     },
     {
       "id": "evidence",

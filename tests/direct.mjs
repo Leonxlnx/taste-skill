@@ -195,6 +195,23 @@ for (const [kind, job, expected] of [
   assert([row.id, row.link?.id].includes(expected), job + ' lost ' + expected);
 }
 
+const folded = 'Paper engineer for photography exhibitions. Three folded invitations.';
+for (const job of [folded, 'Faltkarten für eine Ausstellung für Fotografie. Papierdesignerin.', 'A gatefold for a music festival']) {
+  const d = direct('portfolio', job, { invent: true, pool: 3 });
+  assert.equal(d.id, 'sequence');
+  assert.match(d.idea, /crease/);
+  assert.match(d.test, /close/);
+  assert(d.prompt.includes('proposal'));
+  for (let variant = 0; variant < 8; variant++) {
+    const v = direct('portfolio', job, { variant });
+    assert(![v.id, v.link?.id].includes('contact-sheet'), job);
+  }
+}
+assert.equal(direct('portfolio', 'Photographer. Books and photography exhibitions.', { media: 'photo' }).id, 'contact-sheet');
+assert.equal(direct('portfolio', 'Exhibition design at a photography museum').id, 'commission');
+assert.equal(direct('portfolio', 'Buchgestalterin für ein Museum für Fotografie').id, 'sequence');
+assert.equal(direct('portfolio', 'Fotografie und Architektur', { media: 'photo' }).id, 'contact-sheet');
+assert.doesNotMatch(direct('portfolio', 'Book designer, hard covers').idea, /crease/);
 const songs = direct('portfolio', 'Archive of music');
 assert([songs.id, songs.link?.id].includes('listening'));
 assert.equal(direct('portfolio', 'Architects with field recordings and photographs of a public space').link.id, 'listening');
@@ -333,7 +350,8 @@ for (const [kind, rows] of Object.entries(directions)) {
       taken.add(d.id);
       const note = printDirection(d);
       assert(note.includes(d.material) && note.includes(d.idea) && note.includes(d.test));
-      assert.equal(rows.filter(r => note.includes(r.idea)).length, 1, 'one idea at a time');
+      const ideas = rows.flatMap(r => r.fold ? [r.idea, r.fold.idea] : [r.idea]);
+      assert.equal(ideas.filter(idea => note.includes(idea)).length, 1, 'one idea at a time');
       longest = Math.max(longest, Buffer.byteLength(note));
     }
     assert(taken.has(row.id), 'unreachable ' + row.id);

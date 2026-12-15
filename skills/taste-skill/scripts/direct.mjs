@@ -461,6 +461,11 @@ function relevant(row, rows, facts) {
       if (has('repair') || (has('process-led') && / repairs? /.test(facts))) return false;
       return !has('calendar') || !/ (talks|programme|program|schedule|dates|attend|join) /.test(facts) ||
         / (inside|visit|tour|through) (?:the |our |a )?(?:\w+ )?workshop /.test(facts);
+    // A photography show can be the client for a book or an invitation.
+    case 'photography':
+    case 'fotografie':
+      return !rows.some(r => r !== row && r.hits.some(h => r.makers?.includes(h))) ||
+        !/ (?:photography (?:shows?|exhibitions?|festivals?|museums?|books?)|(?:museum|ausstellung) für fotografie) /.test(facts);
     case 'print':
       return !has('contact-sheet');
     case 'catalog':
@@ -591,7 +596,8 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
   const frame = frames[variant % frames.length];
   // Supplied material takes priority.
   const examples = !media && choice.studies;
-  const example = examples && ranked(examples, 'scale\n' + project, s => s.key)[variant % examples.length];
+  const fold = choice.fold && / (?:paper engineer(?:ing|s)?|folded invitations|foldout|gatefold|leporello|faltkarten) /.test(facts);
+  const example = fold ? choice.fold : examples && ranked(examples, 'scale\n' + project, s => s.key)[variant % examples.length];
   const sample = service && / (fictional|illustrative|fictitious|invented|made up|fiktive[rsn]?) /.test(facts)
     ? ' For a requested sample with an open subject, try ' + ranked(themes, 'detail\n' + project, s => s)[variant % themes.length] + '.' : '';
   const study = typeof frame === 'string' ? frame + sample :
