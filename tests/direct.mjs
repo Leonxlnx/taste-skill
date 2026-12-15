@@ -794,7 +794,7 @@ for (const kind of ['software', 'dashboard'])
 // existing architecture studies. Never suggest new work alongside assets.
 const studiesOnly = 'Print studio proposing books for a museum and signs for a ferry pier';
 const experiments = new Map();
-const graphicIntro = 'Only for a requested graphic study. Label each proposal. ';
+const graphicIntro = 'Only for a requested graphic study. Label each proposal. Skip the first symbol the title suggests. Turn a visitor’s action into the graphic. ';
 const introGroup = graphicIntro + 'In brief order. ';
 for (let seed = 0; seed < 360; seed++) {
   const ordinary = direct('portfolio', studiesOnly, { type: true, seed, pool: 3 });

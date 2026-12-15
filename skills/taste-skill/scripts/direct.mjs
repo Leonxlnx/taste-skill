@@ -392,7 +392,7 @@ function invention(kind, seed, variant, id, pool, lead) {
   const queue = ranked(choices, 'source\n' + seed, s => kind === 'product' ? s : choices.indexOf(s));
   const at = i => queue[(variant % queue.length + i) % queue.length];
   if (kind === 'portfolio') {
-    const rule = 'Only for a requested graphic study. Label each proposal. ';
+    const rule = 'Only for a requested graphic study. Label each proposal. Skip the first symbol the title suggests. Turn a visitor’s action into the graphic. ';
     if (!pool) return rule + at(0);
     // Always include the lead. Give each piece its own technique in brief order.
     const group = Array.from({ length: Math.min(pool, 3) }, (_, i) => (lead - 1 + i) % pool + 1);
