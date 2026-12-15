@@ -22,7 +22,10 @@ try {
   const file = path.join(root, '.taste-skill', name + '-' + version + '.zip');
   const copyFile = path.join(root, '.taste-skill', 'taste-copywriting-' + version + '.zip');
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
-  assert(bytes.length < 200000, 'keep the portable skill small');
+  // Preserve the original 200 kB budget including all four fonts. Track
+  // optional, progressively loaded resources separately in the same archive.
+  let styles = 0;
+  assert(bytes.length < 240000, 'check the total installed download');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -43,6 +46,8 @@ try {
       assert.match(filename.slice(prefix.length), /^\/(?:[\w-]+\/)*[\w-]+(?:\.[\w-]+)?$/);
       assert(!entries.has(filename));
       entries.add(filename);
+      if (prefix === name && /^(?:subskills\/|library\/styles\.json$|scripts\/(?:lib\/)?style(?:-[a-z]+)?\.mjs$)/.test(filename.slice(prefix.length + 1)))
+        styles += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       assert.equal(bytes.readUInt32LE(offset), 0x04034b50);
       assert.equal(bytes.subarray(offset + 30, offset + 30 + len).toString(), filename);
       const start = offset + 30 + len;
@@ -58,6 +63,8 @@ try {
     return entries;
   }
   const entries = extract(bytes, name);
+  assert(styles > 0 && styles < 40000, 'style selector, library and ten guides');
+  assert(bytes.length - styles < 200000, 'core including fonts and entry guide');
   const extra = extract(standalone, 'taste-copywriting');
   assert.deepEqual(extra, new Set(['taste-copywriting/SKILL.md', 'taste-copywriting/LICENSE']));
   const count = entries.size;
@@ -154,7 +161,17 @@ try {
   for (const [, ref] of prompt.matchAll(/\]\(([^)]+)\)/g)) assert(entries.has(name + '/' + ref), ref);
   for (const [, ref] of prompt.matchAll(/<skill>\/([\w./-]+\.(?:mjs|md|json))/g)) assert(entries.has(name + '/' + ref), ref);
   assert.equal(JSON.parse(run(fn('direct'), 'dashboard', 'investigate traffic sources', '--json')).id, 'investigate');
-  for (const cli of ['look', 'direct']) {
+  const families = new Set(JSON.parse(sourceFor('library/styles.json')).map(row => row.family));
+  for (const family of families) {
+    const file = 'subskills/' + family + '/SKILL.md';
+    assert(entries.has(name + '/' + file));
+    assert.equal(fs.readFileSync(path.join(skill, file), 'utf8'), sourceFor(file));
+  }
+  const picked = JSON.parse(run(fn('style'), 'portfolio', 'Photo editor', '--media', 'photo',
+    '--seed', '18', '--from', 'horizon', '--count', '5', '--json')).picks;
+  assert.equal(new Set(picked.map(p => p.position)).size, 5);
+  assert(picked.every(row => entries.has(name + '/' + row.guide)));
+  for (const cli of ['look', 'direct', 'style']) {
     const sourceFile = path.join(repo, 'skills/taste-skill/scripts', cli + '.mjs');
     assert.equal(run(fn(cli), '--help'), run(sourceFile, '--help'));
   }
@@ -162,7 +179,7 @@ try {
   const incomplete = spawnSync(process.execPath, [fn('look'), 'not-a-file'], { cwd: root, encoding: 'utf8', windowsHide: true, timeout: 15000 });
   assert.equal(incomplete.status, 2, 'look loads all its libraries and reaches validation');
   assert.match(incomplete.stderr, /^look: incomplete/);
-  console.log('ok - portable skill, ' + count + ' entries, ' + bytes.length + ' bytes, standalone copywriting ' + standalone.length + ' bytes, both CLIs load in isolation');
+  console.log('ok - portable skill, ' + count + ' entries, ' + bytes.length + ' bytes, standalone copywriting ' + standalone.length + ' bytes, CLIs load in isolation');
 } finally {
   fs.rmSync(root, { recursive: true, force: true, maxRetries: 3 });
 }

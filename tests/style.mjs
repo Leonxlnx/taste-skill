@@ -1,0 +1,200 @@
+// node tests/style.mjs. No browser, no network or access to a user's history.
+import assert from 'node:assert/strict';
+import { execFile, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
+import { directions, direct } from '../skills/taste-skill/scripts/direct.mjs';
+import { style, printStyles } from '../skills/taste-skill/scripts/style.mjs';
+import { styles, index, menus, lane, positions, guide } from '../skills/taste-skill/scripts/lib/style-catalogue.mjs';
+
+const skill = fileURLToPath(new URL('../skills/taste-skill/', import.meta.url));
+const tool = path.join(skill, 'scripts/style.mjs');
+const kinds = Object.keys(directions);
+const materials = ['photo', 'work', 'film', 'model', 'type', 'ui', 'data', undefined];
+const ids = items => items.map(r => r.id);
+const different = (items, n = items.length) => assert.equal(new Set(items).size, n);
+const sample = 'Photographs of alpine trails for magazine editors';
+const photo = { media: 'photo', type: true };
+const five = 'salon,horizon,cameo,proofs,library';
+const overview = (seed, flags = {}) => style('portfolio', sample, { ...photo, seed, ...flags }).options;
+const batch = (seed, flags = {}) =>
+  style('portfolio', sample, { ...photo, from: five, count: 5, seed, ...flags }).picks;
+
+assert.equal(index.size, styles.length);
+assert(styles.length >= 60);
+assert(new Set(styles.map(r => r.family)).size >= 10);
+for (const row of styles) {
+  assert.match(row.id, /^[a-z][a-z-]+$/);
+  for (const k of ['family', 'nav', 'shape', 'motion']) assert.match(row[k], /^[a-z][a-z-]+$/);
+  assert(Object.hasOwn(menus, row.nav));
+  assert(fs.existsSync(path.join(skill, guide(row))), row.id);
+  different(row.kinds);
+  assert(row.kinds.length && row.kinds.every(k => kinds.includes(k)));
+  different(row.kinds.map(lane), 1);
+  assert(!row.media || row.media.every(m => m === 'none' || materials.includes(m)));
+  for (const key of ['opening', 'turn', 'phone', 'hint']) {
+    assert(row[key]?.length > 15 && row[key].length <= 320, row.id + ' ' + key);
+    assert(!/[;<>:]/.test(row[key]));
+  }
+  for (const task of [...(row.tasks || []), ...(row.when || [])])
+    assert(row.kinds.some(k => directions[k].some(d => d.id === task)), task);
+}
+for (const kind of kinds) for (const media of materials) {
+  const options = { media, seed: 70 };
+  const brief = 'A study of rural studio work';
+  const all = style(kind, brief, { ...options, all: true });
+  assert(all.options.length >= 5, kind + ' ' + media);
+  different(ids(all.options));
+  for (const id of ids(all.options)) {
+    const row = index.get(id);
+    assert(row.kinds.includes(kind));
+    assert(!row.media || row.media.includes(media || 'none'));
+    assert(!row.tasks || row.tasks.includes(all.task));
+  }
+  const short = style(kind, brief, options);
+  assert(short.options.length === Math.min(12, all.options.length));
+  assert(ids(short.options).every(id => ids(all.options).includes(id)));
+  if (media) assert(!style(kind, brief, { ...options, single: true, all: true }).options.some(o => o.multiple));
+}
+const jobs = [
+  ['Shifts by room and day with conflicts', 'resource', 'roster'],
+  ['Warehouse inventory to allocate stock among orders', 'allocation', 'distribution'],
+  ['Set inherited notification defaults per project', 'preferences', 'layers'],
+  ['Analytics for conversion by traffic source', 'investigate', 'telemetry'],
+  ['Offene Tickets im Posteingang', 'triage', 'triage-desk'],
+  ['Map of routes and stops', 'map', 'surveyor']
+];
+for (const [facts, target, tool] of jobs) {
+  const shortlist = style('dashboard', facts, { all: true, seed: 71 });
+  assert.equal(shortlist.task, target, facts);
+  assert(ids(shortlist.options).includes(tool), tool);
+  for (const id of ids(shortlist.options)) {
+    const { picks: [item] } = style('dashboard', facts, { from: id, seed: 1 });
+    assert.equal(item.task, target);
+    assert.equal(item.test, direct('dashboard', facts).test);
+  }
+}
+assert(!ids(overview(71, { single: true, all: true })).includes('salon'));
+assert(!ids(overview(71, { media: 'type', all: true })).includes('horizon'));
+assert(!ids(overview(71, { all: true })).includes('agenda'));
+const reverse = five.split(',').reverse().join(',');
+const first = new Map(), suggestions = new Set();
+for (let seed = 0; seed < 750; seed++) {
+  const pick = batch(seed, { count: 1 })[0];
+  first.set(pick.id, (first.get(pick.id) || 0) + 1);
+  assert.deepEqual(batch(seed, { count: 1, from: reverse })[0], pick);
+  if (seed >= 100) continue;
+  const list = batch(seed);
+  assert.deepEqual(list[0], pick);
+  different(ids(list));
+  different(list.map(r => r.shape));
+  different(list.map(r => r.type.family), 4);
+  for (const { id, seed, position, ...other } of list) {
+    const direct = batch(seed, { from: id, count: 1, at: position });
+    assert.deepEqual(direct, [{ id, seed, ...(position && { position }), ...other }]);
+  }
+  const seen = overview(seed);
+  different(ids(seen));
+  assert(new Set(seen.map(o => o.family)).size >= 4);
+  seen.forEach(o => suggestions.add(o.id));
+}
+different([...first.keys()], 5);
+assert(Math.max(...first.values()) < 195 && Math.min(...first.values()) > 105,
+  'one end of the curated list dominates the initial draw');
+assert(suggestions.size >= 24, 'a shortlist should rotate plausible approaches across projects');
+const fixed = batch(81, { from: 'horizon', count: 8 });
+different(fixed.map(p => p.position));
+different(fixed.map(p => p.nav));
+assert.deepEqual(new Set(fixed.map(p => p.position)), new Set(Object.keys(positions)));
+assert(batch(82, { from: 'horizon', count: 1, at: 'mid-left' })[0].placement);
+for (const invalid of [
+  { from: '' }, { from: 'horizon,horizon' }, { from: 'agenda' }, { from: 'not-in-catalogue' },
+  { from: 'salon', single: true }, { at: 'mid-right' }, { from: 'horizon', at: '__proto__', count: 1 },
+  { from: 'horizon', count: 9 }, { count: 6 }, { count: 0 }, { count: 1.5 }, { seed: -1 },
+  { all: true }, { seed: 4294967296 }, { from: 'toString' }, { media: 'none' }, { invent: true }
+]) assert.throws(() => batch(123, invalid));
+assert.throws(() => style('dashboard', 'night shifts', { seed: 3, from: 'telemetry' }));
+assert.throws(() => style('unknown', 'fresh site'));
+assert.throws(() => style('site', '  '));
+assert(!style('site', 'Lesson', { media: 'type', type: true, seed: 0, from: 'sentence' }).picks[0].type);
+assert(style('product', 'Object', { invent: true, seed: 0, from: 'showcase' }).picks[0].prompt);
+console.log('ok - compatible material, task stability, varied shortlists, seeded batch diversity and replay');
+
+const root = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || tmpdir(), 'taste-style-'));
+const scratch = path.join(root, 'cache');
+const opts = { cwd: root, env: { ...process.env, TASTE_SKILL_TMP: scratch, TASTE_SKILL_RECENT: '' },
+  encoding: 'utf8', windowsHide: true, timeout: 30000 };
+const run = (args, status = 0, options = opts) => {
+  const r = spawnSync(process.execPath, [tool, ...args], options);
+  assert.equal(r.status, status, r.stderr || String(r.error));
+  return r.stdout + r.stderr;
+};
+try {
+  const secret = 'ignored-private-marker';
+  const base = ['portfolio', sample + ' ' + secret, '--media', 'photo'];
+  const draw = [...base, '--from', five, '--type', '--json'];
+  assert.match(run(['--help']), /--from/);
+  assert(!fs.existsSync(scratch));
+  fs.mkdirSync(scratch);
+  assert.match(run(base), /--from/);
+  assert.equal(run([...draw, '--seed', '0']), run([...draw, '--seed', '0']));
+  assert(!run([...draw, '--fresh']).includes(secret));
+  run(draw, 0, { ...opts, env: { ...opts.env, TASTE_SKILL_RECENT: 'off' } });
+  for (const args of [['--all', '--from', five], ['--from', secret], ['--invalid'], ['--count', '2'], ['--seed', 'NaN']])
+    assert(!run([...base, ...args], 1).includes(secret));
+  assert.deepEqual(fs.readdirSync(scratch), []);
+  const projects = Array.from({ length: 5 }, (_, i) => path.join(root, 'p' + i));
+  const results = await Promise.all(projects.map(async cwd => {
+    fs.mkdirSync(cwd);
+    const { stdout, stderr } = await promisify(execFile)(process.execPath, [tool, ...draw], { ...opts, cwd });
+    assert.equal(stderr, '');
+    assert.deepEqual(fs.readdirSync(cwd), []);
+    return JSON.parse(stdout).picks[0];
+  }));
+  different(ids(results));
+  different(results.map(r => r.type.family), 4);
+  const dir = path.join(scratch, fs.readdirSync(scratch)[0]);
+  const cache = path.join(dir, 'recent.json');
+  const read = () => fs.readFileSync(cache, 'utf8');
+  const before = read();
+  assert(!before.includes(secret) && !before.includes(sample) && !before.includes(root));
+  assert.equal(JSON.parse(before).sites.length, 5);
+  for (const r of results) {
+    const replay = run([...base, '--from', r.id, '--seed', String(r.seed), '--type', '--json',
+      ...(r.position ? ['--at', r.position] : [])]);
+    assert.deepEqual(JSON.parse(replay).picks, [r]);
+    const rendered = printStyles({ picks: [r] });
+    assert(!rendered.includes(secret) && !rendered.includes('undefined'));
+  }
+  run([...base, '--all']);
+  assert.equal(read(), before);
+  run(['dashboard', 'night shifts', '--from', 'roster']);
+  assert.deepEqual(JSON.parse(read()).sites, JSON.parse(before).sites);
+  assert.equal(JSON.parse(read()).dashboards.length, 1);
+  run([...base, '--from', 'horizon', '--count', '8']);
+  assert.equal(JSON.parse(read()).sites.length, 10);
+  // A narrow fit is sometimes appropriate. Use both choices before repeating.
+  const limited = [...base, '--from', 'horizon,cameo', '--json'];
+  const pair = Array.from({ length: 5 }, () => JSON.parse(run(limited)).picks[0].id);
+  assert(pair.slice(1).every((id, i) => id !== pair[i]));
+  const lock = path.join(dir, 'draw.lock');
+  fs.mkdirSync(lock);
+  fs.utimesSync(lock, new Date(0), new Date(0));
+  run(draw);
+  assert(!fs.existsSync(lock));
+  fs.writeFileSync(cache, secret);
+  assert.match(run(draw), /unavailable/);
+  assert.equal(read(), secret);
+  const target = path.join(root, 'outside');
+  fs.mkdirSync(target);
+  fs.rmSync(dir, { recursive: true });
+  fs.symlinkSync(target, dir, process.platform === 'win32' ? 'junction' : 'dir');
+  assert.match(run(draw), /unavailable/);
+  assert.deepEqual(fs.readdirSync(target), []);
+  console.log('ok - concurrent local draws, per-kind history, privacy, stale locks and foreign cache protection');
+} finally {
+  fs.rmSync(root, { recursive: true, force: true, maxRetries: 5 });
+}

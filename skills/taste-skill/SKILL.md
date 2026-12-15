@@ -18,23 +18,23 @@ Preserve the brief, language, identity, stack, accessibility and behavior. Keep 
 
 ## Direction
 
-**Three seconds on a phone.** Name the offer in the heading. Keep place, date and price close. Show one next action. Defer extra controls. Keep text alternatives. Use ordinary B2 English or the local language. Skip slogans, matched phrases and setup questions. Keep conditions with prices even in copied text. See [Taste Copywriting](references/writing.md).
+**Three seconds on a phone.** Name the offer. Keep place, date and price close. Show one next action. Defer other controls. Keep text alternatives. Write plain B2 English or the local language. Skip slogans and setup questions. Keep price conditions even in copied text. See [Taste Copywriting](references/writing.md).
 
-For a new site, inspect three relevant peers past the opening and on a phone if available. What stays in place? What moves or disappears? Keep one useful relationship. Close the references. Invent a different composition around the actual material.
+If available, inspect three peers on a phone and past the opening. What stays in place? What moves? Keep one useful relationship. Close the references. Invent a new composition around the material.
 
 Use licensed work and credit it. Preview assets with `node "<skill>/scripts/look.mjs" --assets <folder>`. See `sources.jpg`, `fonts.json` and `--help` for `--cover`.
 
-With Node 22+, run from the project. Use this folder for `<skill>`. Omit names, secrets and shell syntax.
+For a new layout with Node 22+, run from the project. Use this folder for `<skill>` and English or German facts. Omit names, secrets and shell syntax.
 
 ```sh
-node "<skill>/scripts/direct.mjs" <kind> "<trade, distinctive facts, desired action>"
+node "<skill>/scripts/style.mjs" <kind> "<trade, distinctive facts, desired action>"
 ```
 
-Choose `dashboard` for tools or `software` for their marketing. Other kinds include `portfolio`, `product`, `place` and `site`. Use English or German facts. Add `--media photo|film|work|model|ui|data|type` for supplied material. See `--help` for `--invent`, `--type` and `--pool`.
+Use `dashboard` for tools or `software` for their marketing. Other kinds include `portfolio`, `product`, `place` and `site`. Add `--media photo|film|work|model|ui|data|type` for supplied material and `--single` for one image.
 
-Try `--variant 1` for a clash. Number siblings with `--series 1`, then 2, 3. Add `--against path/to/report.json` to both commands to vary a previous opening outside dashboards.
+Keep about five IDs the actual subject, task and assets support. Check `--all` if needed. Repeat with `--from id,id,...` and optionally `--type`. A local draw varies recent choices. Read only the returned guide. Adapt the composition. Reject any invented requirement. For variants add `--count 5`.
 
-Without Node, sketch the opening at two sizes. Let the subject determine where words and navigation fit. Keep planning off the page.
+Without Node, sketch the opening at two sizes. Let the subject set type and navigation positions. Keep planning off the page.
 
 ## Build
 
@@ -58,7 +58,7 @@ Show a useful example before input. Keep controls and effects together on phones
 
 - Check name, menu and heading together. Copy suggested font folders with OFL and link `font.css`. Check accents, letters and word gaps. Menu near 16px at native spacing. Aim for two headline lines even on phones.
 - Group with space. Drop decorative rules, invented logos and arrows. Avoid giant repeated names, accent italics, 01/02, eyebrows, uppercase mono labels, card trios, badges and glow. Serif for supplied identity or request only.
-- Take color from material or light. Save cream for visible surfaces. One-color icons. Avoid preset purple and neon. Match photo lighting and grade. No generated pictures. Keep drawn illustration separate from photography.
+- Take color from material or light. Save cream for visible surfaces. One-color icons. Avoid preset purple and neon. Match photo lighting and grade. Use original drawings or licensed assets. Keep illustration separate from photos.
 - Sync picture, controls and results. Label samples. Never invent claims, commands, terms, features or success.
 
 ```sh

@@ -20,9 +20,18 @@ const entries = new Map([
   ['LICENSE', read('LICENSE')]
 ]);
 if (/^hooks:|references\/kit\.md/m.test(entries.get('SKILL.md'))) throw Error('Check the portable instructions.');
+// Install the chosen directions offline. Leave the older kit and the field
+// studies in the repository. New families need a deliberate addition here.
+for (const family of [
+  'photographic', 'print', 'space', 'objects', 'type', 'index', 'signal', 'character', 'workspace', 'operations'
+]) {
+  const file = 'subskills/' + family + '/SKILL.md';
+  entries.set(file, skill(file));
+}
 for (const file of [
-  'library/directions.json',
-  'scripts/direct.mjs', 'scripts/look.mjs',
+  'library/directions.json', 'library/styles.json',
+  'scripts/direct.mjs', 'scripts/look.mjs', 'scripts/style.mjs',
+  'scripts/lib/style-catalogue.mjs', 'scripts/lib/style-history.mjs',
   ...['browser', 'deadline', 'files', 'help', 'look-assets', 'look-motion', 'look-page', 'look-report', 'look-task', 'proc', 'serve'].map(s => 'scripts/lib/' + s + '.mjs')
 ]) {
   let source = skill(file);

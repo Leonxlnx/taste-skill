@@ -111,7 +111,7 @@ cd taste-26
 node tools/pack.mjs
 ```
 
-For a new project, unpack the resulting `.taste-skill/design-taste-frontend-2.6.0.zip` and point your agent at its `SKILL.md`. This small build contains the current instructions, writing guide, direction library, local browser review, optional fonts and licenses. No global installation, account, API key or package install is required. The full clone also contains the earlier kit, assets, sub-skills and Claude Stop hook. You can point an agent directly at `skills/taste-skill/SKILL.md` there. Existing 2.5 kit builds should use the full clone.
+For a new project, unpack the resulting `.taste-skill/design-taste-frontend-2.6.0.zip` and point your agent at its `SKILL.md`. This small build contains the current instructions, writing guide, style selector, ten short design guides, local browser review, optional fonts and licenses. No global installation, account, API key or package install is required. The full clone also contains the earlier kit, assets, sub-skills and Claude Stop hook. You can point an agent directly at `skills/taste-skill/SKILL.md` there. Existing 2.5 kit builds should use the full clone.
 
 For writing on its own, unpack `.taste-skill/taste-copywriting-2.6.0.zip` and point your agent at the included `SKILL.md`. This package contains [Taste Copywriting](skills/taste-copywriting/SKILL.md) and its license. It needs no browser or scripts. The design package already includes the same writing guide.
 
@@ -212,7 +212,18 @@ If a colour repeats inside the selected subject, the strip below the photos show
 
 A dashed box shows room to try black or white lettering. The browser checks the pixels in that box at the preview size. It skips transparent areas. `title.xywh` gives the left, top, width and height in pixels inside the suggested frame. A missing box is a reason to try text outside the photo. Check the real type, contrast and crop in the built page. The source stays unchanged.
 
-**Explore one direction.** Run the appropriate command.
+**Try five directions that fit.** The [style selector](skills/taste-skill/scripts/style.mjs) starts with the task and material. It samples up to twelve compatible ideas from [56 site and 20 dashboard directions](skills/taste-skill/library/styles.json). Use `--all` for the whole matching set or `--single` for one supplied work. Keep about five that the actual brief and material support. A shortlist can be shorter when the job is specific.
+
+```bash
+node "<skill>/scripts/style.mjs" portfolio "Alpine photo essays for magazine editors" --media photo
+node "<skill>/scripts/style.mjs" portfolio "Alpine photo essays for magazine editors" --media photo --from salon,horizon,cameo,proofs,library --type
+```
+
+The second command draws one of your picks. Order is irrelevant. Read the one guide it names. Use `--count 5` for five directions together. For five ways to set type in one wide scene, try `--from horizon --count 5`. Each suggests a different title and menu position. Pin one with `--from horizon --at low-left`. Check where the words land on the actual subject at both sizes.
+
+The local draw keeps up to ten sets of style, position and font IDs each for sites and dashboards in the [temporary folder](SECURITY.md). Use `--fresh` or `TASTE_SKILL_RECENT=off` to skip this. A seed such as `--seed 17` also skips recent choices and repeats a run. Keep the same facts, material and flags.
+
+**Get a single brief analysis.** The original direction tool is also available.
 
 ```bash
 node "<skill>/scripts/direct.mjs" dashboard "Recording studio room bookings, sessions and schedule conflicts"
@@ -260,7 +271,7 @@ Open `.taste-skill/look/overview.jpg` to see the desktop, phone and narrow openi
 node tools/lineup.mjs .taste-skill/look/first/report.json .taste-skill/look/second/report.json
 ```
 
-Open `.taste-skill/lineup.html` offline. The letters follow your input order. Pick two pages, slide from blue to orange and switch to the phone width. Do the title and photo land in the same place again? Try changing their relationship before changing the colors. The tool uses the same checks as `--against`. It counts a clickable photo once. You can inspect any pair with a shared size. The tool stays outside the skill ZIP.
+Open `.taste-skill/lineup.html` offline. The letters follow your input order. Hatching represents the media, dark blocks the title, small strokes the menu and an outline the main action. These diagrams measure existing pages. Pick two pages, slide from blue to orange and switch to the phone width. Do the title and photo land in the same place again? Try changing their relationship before changing the colors. The tool uses the same checks as `--against`. It counts a clickable photo once. You can inspect any pair with a shared size. The tool stays outside the skill ZIP.
 
 An `image-text` hint points to a line that may be hard to read over a picture or gradient. The check compares the text color with small patches of the first screenshot at each size. Open that image and look for the letters crossing a busy or similarly colored edge. Shadows, transparency, clipped text and later scroll positions can need a separate check. This hint gives no measured contrast ratio.
 

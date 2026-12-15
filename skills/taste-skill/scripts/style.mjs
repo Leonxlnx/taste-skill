@@ -1,0 +1,213 @@
+#!/usr/bin/env node
+/*
+  Choose a layout in two short steps. Node 22+, no network.
+    node <skill>/scripts/style.mjs portfolio "Alpine photo essays for magazine editors" --media photo
+  Repeat with about five suitable IDs. Order has no effect on the draw.
+    node <skill>/scripts/style.mjs portfolio "Alpine photo essays for magazine editors" --media photo --from salon,horizon,proofs,library,cameo --type
+
+  Use English or German facts, without names, private text or shell syntax.
+  Kinds: site, product, portfolio, place, software (marketing), dashboard (the tool).
+  --media photo|work|film|ui|model|data|type for the main supplied material
+  --single if only one image or work is available
+  --pool 2–100 equally suitable leads in source order, outside dashboards
+  --invent only for an open product, a neutral software demo or requested graphic study
+  --type when free to use a bundled Latin font
+  --all lists every compatible approach instead of a short varied sample
+  --from one or several comma-separated IDs evaluated against the actual brief
+  --count 1–8 distinct picks from that set. A single full-scene ID like horizon
+    also supports several positions. --at low-left pins one such position.
+  --seed 0–4294967295 repeats a run without history. To replay a specific result
+    keep the same brief and flags, its --from ID, --seed and any --at position.
+  --fresh or TASTE_SKILL_RECENT=off skips the local rolling memory. Otherwise
+    only a completed draw saves recent style, position and font IDs in the
+    system temp folder (or TASTE_SKILL_TMP). --json emits structured output.
+*/
+import './lib/help.mjs';
+import { createHash, randomInt } from 'node:crypto';
+import { existsSync, realpathSync } from 'node:fs';
+import { parseArgs } from 'node:util';
+import { fileURLToPath } from 'node:url';
+import { direct } from './direct.mjs';
+import { styles, index, menus, positions, canPlace, guide, lane } from './lib/style-catalogue.mjs';
+import { withHistory } from './lib/style-history.mjs';
+
+const key = (seed, label) => createHash('sha256').update(seed + '/' + label).digest().readUInt32BE();
+const random = () => randomInt(2 ** 32);
+const fontId = item => item.type?.folder.split('/').at(-1);
+const valid = ({ id, font, position }, group) => {
+  const row = index.get(id);
+  return row && lane(row.kinds[0]) === group &&
+    (!position || (typeof position === 'string' && canPlace(row) && Object.hasOwn(positions, position))) &&
+    (!font || ['figtree', 'public-sans', 'familjen-grotesk', 'instrument-sans'].includes(font));
+};
+const recent = (items, n, field) => new Set(items.slice(-n).map(field));
+const byId = row => row.id;
+const shape = item => index.get(item.id).shape;
+const family = item => index.get(item.id).family;
+const menu = item => item.position ? positions[item.position][1] : index.get(item.id).nav;
+const move = item => index.get(item.id).motion;
+function ordered(rows, seed, score) {
+  return rows.map(row => ({ row, rank: score(row) + key(seed, row.id) / 2 ** 32 }))
+    .sort((a, b) => b.rank - a.rank || a.row.id.localeCompare(b.row.id)).map(x => x.row);
+}
+
+// The brief fixes the task. Material removes impossible cases. Human or model
+// judgment still decides whether, for example, a portrait actually has a gaze.
+export function compatible(task, { media, single = false } = {}) {
+  return styles.filter(row => row.kinds.includes(task.kind) &&
+    (!row.media || row.media.includes(media || 'none')) && !(single && row.multiple) &&
+    (!row.tasks || (task.cues.length && row.tasks.includes(task.id))));
+}
+
+// Mix direct evidence and alternatives. Never place the strongest match first
+// by convention. The set used for the final draw need not match this sample.
+function propose(pool, task, options, history, seed) {
+  if (options.all) return pool;
+  const seen = recent(history, 4, byId);
+  const old = recent(history, 3, shape);
+  const selected = [], families = new Set(), shapes = new Set();
+  const fit = r => r.tasks || (task.cues.length && r.when?.includes(task.id));
+  const size = Math.min(12, pool.length);
+  for (let i = 0; i < size; i++) {
+    const choices = pool.filter(r => !selected.includes(r));
+    const [item] = ordered(choices, seed + '/offer/' + i, r =>
+      (fit(r) && i < 6 ? 4 : 0) + (r.media && options.media && i < 4 ? 2 : 0)
+      - (seen.has(r.id) ? 16 : 0) - (old.has(r.shape) ? 1 : 0)
+      - (shapes.has(r.shape) ? 5 : 0) - (families.has(r.family) ? 3 : 0));
+    selected.push(item);
+    families.add(item.family);
+    shapes.add(item.shape);
+  }
+  return ordered(selected, seed + '/show', () => 0);
+}
+
+function choose(pool, history, seed) {
+  const prior = history.slice(-4).map(byId);
+  const shapes = recent(history, 4, shape);
+  const families = recent(history, 2, family);
+  const menus = recent(history, 2, menu);
+  const moves = recent(history, 1, move);
+  return ordered(pool, seed + '/pick', r =>
+    -(prior.lastIndexOf(r.id) + 1) * 24 - (shapes.has(r.shape) ? 12 : 0) -
+    (families.has(r.family) ? 4 : 0) - (menus.has(r.nav) ? 2 : 0) - (moves.has(r.motion) ? 1 : 0))[0];
+}
+
+function place(row, requested, history, batch, seed) {
+  if (requested || !canPlace(row)) return requested;
+  const used = new Set(batch.map(x => x.position));
+  const last = recent(history, 4, x => x.position);
+  const nav = recent(history, 2, menu);
+  const pool = Object.keys(positions).filter(id => !used.has(id)).map(id => ({ id }));
+  return ordered(pool, seed + '/position', p =>
+    -(last.has(p.id) ? 4 : 0) - (nav.has(positions[p.id][1]) ? 1 : 0))[0].id;
+}
+
+// Find a reproducible font suggestion without changing the job. The replay
+// seed is the one actually used, so a replay needs no local state.
+function subject(kind, facts, options, history, seed) {
+  const fonts = recent(history, kind === 'dashboard' ? 2 : 3, x => x.font);
+  let task;
+  for (let i = 0; i < 128; i++) {
+    const trySeed = i ? key(seed, 'font/' + i) : seed;
+    task = { ...direct(kind, facts, { ...options, seed: trySeed }), seed: trySeed };
+    if (!task.type || !fonts.has(fontId(task))) break;
+  }
+  return task;
+}
+
+function assemble(task, row, position) {
+  const { id, family, shape, motion, opening, turn, phone } = row;
+  const nav = position ? positions[position][1] : row.nav;
+  return {
+    id, family, shape, nav, motion, guide: guide(row),
+    ...(position && { position, placement: positions[position][0] }), navigation: menus[nav],
+    opening, turn, phone, seed: task.seed, kind: task.kind, task: task.id,
+    ...(task.cues.length || task.kind === 'dashboard' ? { aim: task.idea, test: task.test } : {}),
+    ...(task.link?.text && { link: task.link.text }), ...(task.lead && { lead: task.lead }),
+    ...(task.type && { type: task.type }), ...(task.prompt && { prompt: task.prompt }),
+    ...(task.material && { material: task.material })
+  };
+}
+
+export function style(kind, facts, options = {}) {
+  const { count = 1, all = false, from, at, single = false, fresh = false, media, invent, type, pool } = options;
+  const seed = options.seed === undefined ? random() : options.seed;
+  const input = { media, invent, type, pool };
+  const brief = direct(kind, facts, { ...input, seed });
+  if (![single, all, fresh].every(x => typeof x === 'boolean')) throw Error('Use --single, --all and --fresh as flags.');
+  if (single && (!media || pool || invent)) throw Error('Use --single for one supplied subject.');
+  if (!Number.isInteger(count) || count < 1 || count > 8) throw Error('Use a count from 1 to 8.');
+  const list = compatible(brief, { media, single });
+  if (!list.length) throw Error('No matching material. Check the kind and media.');
+  const pick = from !== undefined;
+  if (!pick && (options.count !== undefined || at !== undefined)) throw Error('Give the vetted set with --from first.');
+  if (pick && all) throw Error('Use --all to browse or --from to draw.');
+  const ids = typeof from === 'string' ? from.split(',').map(s => s.trim()) : [];
+  const rows = ids.map(id => index.get(id));
+  if (pick && (!ids.length || new Set(ids).size < ids.length || rows.some(row => !list.includes(row))))
+    throw Error('Give distinct compatible IDs with --from. See --all for this brief and material.');
+  const fixed = rows.length === 1 && canPlace(rows[0]);
+  if (pick && count > rows.length && !fixed) throw Error('Give at least one compatible ID per result, or one full scene with positions.');
+  if (at !== undefined && (!fixed || count !== 1 || typeof at !== 'string' || !Object.hasOwn(positions, at)))
+    throw Error('Use --at with one full scene and a position from ' + Object.keys(positions).join(', ') + '.');
+
+  return withHistory({ enabled: options.seed === undefined && !fresh, write: pick, valid }, saved => {
+    const history = saved[lane(kind)];
+    if (!pick) {
+      const shown = propose(list, brief, options, history, seed);
+      return {
+        kind, task: brief.id, total: list.length,
+        options: shown.map(({ id, family, hint, multiple }) => ({ id, family, hint, ...(multiple && { multiple }) }))
+      };
+    }
+    const picks = [];
+    for (let i = 0; i < count; i++) {
+      const nonce = i ? key(seed, 'draw/' + i) : seed;
+      const available = rows.filter(r => !picks.some(p => r.id === p.id));
+      const other = available.filter(r => !picks.some(p => r.shape === p.shape));
+      const row = fixed ? rows[0] : choose(other.length ? other : available, history, nonce);
+      const position = place(row, at, history, picks, nonce);
+      const task = subject(kind, facts, input, history, nonce);
+      picks.push(assemble(task, row, position));
+      history.push({ id: row.id, ...(position && { position }), ...(task.type && { font: fontId(task) }) });
+      if (history.length > 10) history.shift();
+    }
+    return { picks };
+  });
+}
+
+export function printStyles(result) {
+  if (result.options) return [
+    ...result.options.map(r => r.id + '   ' + r.hint + (r.multiple ? ' (several works)' : '')),
+    'Keep about five that the subject, assets and task support. Repeat with --from id,id,...'
+  ].join('\n');
+  return result.picks.map(p => [
+    p.guide + '   --from ' + p.id + ' --seed ' + p.seed + (p.position ? ' --at ' + p.position : ''),
+    (p.lead ? 'Lead with choice ' + p.lead + '. ' : '') + (p.aim || ''),
+    p.opening, p.placement, p.navigation, p.turn, 'On a phone, ' + p.phone[0].toLowerCase() + p.phone.slice(1),
+    p.link, p.prompt || p.material,
+    p.type && p.type.family + ' in ' + p.type.folder + '. ' + p.type.note,
+    p.test
+  ].filter(Boolean).join('\n')).join('\n\n');
+}
+
+if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
+  try {
+    const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json'];
+    const strings = ['media', 'from', 'seed', 'count', 'at', 'pool'];
+    const { values, positionals } = parseArgs({
+      allowPositionals: true, options: Object.fromEntries([...flags, ...strings]
+        .map(k => [k, { type: flags.includes(k) ? 'boolean' : 'string' }]))
+    });
+    if (positionals.length !== 2) throw Error('Run style.mjs <kind> "<short factual summary>". See --help.');
+    for (const k of ['seed', 'count', 'pool']) if (values[k] !== undefined) {
+      if (!/^\d+$/.test(values[k])) throw Error('Pass a whole number to --' + k + '.');
+      values[k] = Number(values[k]);
+    }
+    const result = style(...positionals, values);
+    console.log(values.json ? JSON.stringify(result) : printStyles(result));
+  } catch (error) {
+    console.error(error.code?.startsWith('ERR_PARSE_ARGS') ? 'Check style.mjs --help for supported flags.' : error.message);
+    process.exitCode = 1;
+  }
+}
