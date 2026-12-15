@@ -887,6 +887,26 @@ try {
     assert.equal(read('full').page, 'page.jpg');
     images('full', ['page']);
     assert(read('full').views.every(v => v.shape.bands.length === 8 && v.frames.length > 1));
+    write('editor.html', '<main>' + band + '<div class="order">' +
+      '<section class="preview"><div role="img"></div><button aria-pressed="true">Open</button></section>' +
+      '<section><h2>Width</h2><input aria-label="Width"></section>' +
+      '<section><h2>Colour</h2><button aria-pressed="true">Red</button></section>' +
+      '<section><h2>Lining</h2><input type="checkbox" aria-label="Lined"></section>' +
+      '<section><h2>How we test seams</h2>' + copy + '</section></div>' +
+      [1, 2].map(part).join('') + '<section><h2>Copy your message</h2>' +
+      '<div role="region" aria-label="Message" tabindex="0" style="margin-top:190px;height:120px">' +
+      copy + '</div><button>Copy</button></section></main>' +
+      '<style>section{min-height:180px;padding:12px}.preview{top:0;position:sticky;height:40vh;background:white;z-index:1}' +
+      '.order section{color:#161616;background:white}.order h2{margin:0}.order [role=img]{height:60%}' +
+      '@media(min-width:700px){.preview{position:static}}</style>');
+    await run(['editor.html', '--full', '--quick', '--name', 'editor'], 0);
+    const [separate, combined] = read('editor').views;
+    assert.equal(combined.shape.bands.length, 6);
+    assert(combined.findings.some(f => f.code === 'depth'));
+    assert(!combined.findings.some(f => f.code === 'ink'));
+    assert.equal(separate.shape.bands.length, 9);
+    assert(!separate.findings.some(f => f.code === 'depth'));
+
     write('credits.html', '<main>'+band+part(1)+part(2)+part(3)+part(4)+
       '<section><h2>Book a session</h2><p>Tell us the time first.</p>' +
         '<form><label>Time <input type="time"></label></form></section>' +

@@ -363,19 +363,37 @@ export function inspectPage({ width, kind, full = false, offline = false }) {
     const levels = 'h1,h2,[role="heading"][aria-level="2"]';
     const blocks = new Set(), within = new Set();
     const markers = list(scope + ',form,' + levels + ',main > figure,main > video').slice(0, 480);
+    // One pinned preview with several control panels is still one builder.
+    // Keep an independent comparison, article or price explanation alongside it.
+    const setting = 'input:not([type="hidden"]),select,[aria-pressed],[role="slider"],[role="radio"]';
+    for (const el of markers) {
+      if (!el.matches(scope) || el.closest(skip + ',' + group) || !visible(el) || css(el).position !== 'sticky') continue;
+      if (css(el).top === 'auto' && css(el).bottom === 'auto') continue;
+      const frame = rect(el), host = el.parentElement;
+      if (frame.width < width * .24 || frame.height < height * .25 || rect(host).height < frame.height + height * .4 ||
+          !el.querySelector('img,svg,video,canvas,[role="img"]') || host.matches('main,body,[role="main"]')) continue;
+      const panels = Array.from(host.children).filter(p => p !== el && p.matches(scope) && !p.matches(skip) &&
+        visible(p) && Array.from(p.querySelectorAll(setting)).some(visible) && !p.querySelector(scope + ',form'));
+      if (panels.length < 2) continue;
+      blocks.add(el);
+      for (const p of panels) {
+        within.add(p);
+        for (const item of p.querySelectorAll(levels)) within.add(item);
+      }
+    }
     for (const el of markers) {
       if (within.has(el) || !visible(el) || el.closest(skip)) continue;
       const owner = el.closest(group);
       const region = el.closest(scope);
       let block = owner || region || el;
       if (!owner && el === region && el.querySelector(scope + ',form')) {
-        // Count a form or set of articles under one heading once, even on a phone.
-        if (!el.querySelector('section,[role="region"]')) {
+        // Count a form, named output or set of articles under one heading once.
+        if (!el.querySelector('section')) {
           const titles = el.querySelectorAll(levels);
           if (titles.length === 1 && titles[0].closest(scope) === el && visible(titles[0])) {
             blocks.add(el);
             within.add(titles[0]);
-            for (const piece of el.querySelectorAll('article,form')) within.add(piece);
+            for (const piece of el.querySelectorAll('article,form,[role="region"]')) within.add(piece);
           }
         }
         continue;
@@ -581,12 +599,16 @@ export async function move({ to, track, checkInk, entry, last }) {
     // A heading passing behind ordinary sticky navigation is expected. Check
     // the initial frame even there, especially on deep links.
     const underBar = (el, x, y) => {
-      if (entry || (y > innerHeight / 4 && y < innerHeight * .75)) return false;
+      if (entry) return false;
       for (let p = document.elementFromPoint(x, y); p && !p.contains(el); p = p.parentElement) {
-        if (!['sticky', 'fixed'].includes(getComputedStyle(p).position)) continue;
+        const bar = getComputedStyle(p);
+        if (!['sticky', 'fixed'].includes(bar.position)) continue;
         const r = p.getBoundingClientRect();
-        if (r.height <= innerHeight / 4 && r.width >= innerWidth * .6 &&
-            (r.top <= 4 || r.bottom >= innerHeight - 4)) return true;
+        if (r.width < innerWidth * .6 || (r.top > 4 && r.bottom < innerHeight - 4)) continue;
+        if (r.height <= innerHeight / 4) return true;
+        // A temporary pass behind an opaque pinned editor is expected too.
+        if (bar.position === 'sticky' && r.height <= innerHeight * .55 && bar.opacity === '1' &&
+            bar.backgroundColor.startsWith('rgb(') && p.querySelector('input,button[aria-pressed]')) return true;
       }
       return false;
     };
