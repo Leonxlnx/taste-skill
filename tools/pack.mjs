@@ -27,15 +27,12 @@ for (const file of [
   ...['browser', 'deadline', 'files', 'help', 'look-assets', 'look-motion', 'look-page', 'look-report', 'look-task', 'proc', 'serve'].map(s => 'scripts/lib/' + s + '.mjs')
 ]) {
   let source = skill(file);
-  // Preserve line numbers and both CLI help blocks. A // line between
-  // backticks could be part of a template, even in a comment-looking region.
-  // Leave everything from the first to the last backtick byte-for-byte intact.
+  // Preserve line numbers and CLI help. Keep files with escaped backticks,
+  // potential multiline templates or notices intact. The pack test also uses
+  // the JS parser to check the omitted lines independently.
   if (file.endsWith('.mjs') && !/[\r\u2028\u2029]|\\\n|copyright|spdx|notice|licen[sc]e|©|@/i.test(source)) {
-    const first = source.indexOf('\x60'), last = source.lastIndexOf('\x60');
-    source = source.replace(/^[ \t]*\/\/[^\n]*/gm, (line, start) => {
-      if (start <= last && start + line.length > first) return line;
-      return /\/\*|\*\//.test(line) ? line : '';
-    });
+    if (!source.includes('\\\x60') && source.split('\n').every(line => line.split('\x60').length % 2 === 1))
+      source = source.replace(/^[ \t]*\/\/[^\n]*/gm, line => /\/\*|\*\//.test(line) ? line : '');
   }
   if (file.endsWith('.json')) source = JSON.stringify(JSON.parse(source)) + '\n';
   entries.set(file, source);

@@ -90,16 +90,21 @@ try {
       // any apparent line comments inside strings and block delimiters.
       assert.doesNotMatch(original, /[\r\u2028\u2029]|\\\n|copyright|spdx|notice|licen[sc]e|©|@/i);
       const full = original.split('\n'), lines = shipped.split('\n');
-      const first = full.findIndex(line => line.includes('\x60'));
-      const last = full.findLastIndex(line => line.includes('\x60'));
+      // In an actual comment the parser ignores this marker. Inside a
+      // multiline template its invalid interpolation must fail --check.
+      const probe = full.slice();
       assert.equal(lines.length, full.length, file);
       for (let i = 0; i < full.length; i++) {
         if (lines[i] === full[i]) continue;
-        assert(i < first || i > last, file);
+        probe[i] = '//${0+}';
         assert.equal(lines[i], '', file);
         assert(full[i].trimStart().startsWith('//'), file);
         assert(!full[i].includes('/*') && !full[i].includes('*/'), file);
       }
+      const result = spawnSync(process.execPath, ['--input-type=module', '--check'], {
+        cwd: root, windowsHide: true, input: probe.join('\n'), encoding: 'utf8', timeout: 10000
+      });
+      assert.equal(result.status, 0, file + ' includes an unsafe comment change: ' + result.stderr);
     }
   }
   const choices = new Set();
