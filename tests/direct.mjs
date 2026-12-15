@@ -1,5 +1,8 @@
 // Run from anywhere, with no network or browser. Exercise the decisions a builder actually receives.
 import assert from 'node:assert/strict';
+import { mkdtempSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { direct, directions, printDirection } from '../skills/taste-skill/scripts/direct.mjs';
@@ -255,6 +258,71 @@ assert.match(reading.idea, /read or distinguish/);
 assert.match(reading.test, /high power/);
 assert.match(reading.prompt, /low bridge/);
 assert.match(reading.study, /uninterrupted field/);
+
+// Exclude the measured relationship even when the previous page used different words.
+// The action stands in for a visual only on a page with no measured media.
+const earlier = (media, heading = [10, 28, 30, 18], action = null) => ({
+  format: 'taste-look/1', views: [{ width: 390 }, { width: 1440, shape: { media, heading, action } }]
+});
+const arranged = [[0, 52, 94, 40], [0, 1, 100, 25], [39, 5, 57, 48], [0, 0, 100, 100]];
+const alternatives = arranged.map(media => {
+  const against = earlier(media);
+  const frames = new Set();
+  for (let seed = 0; seed < 25; seed++) {
+    for (const [kind, job, opts] of [
+      ['portfolio', 'Photographer', { media: 'photo', pool: 6 }],
+      ['product', 'Folding bike', { media: 'model' }],
+      ['software', 'Shift swaps', { invent: true }],
+      ['site', 'Clock repairs', { series: seed + 1 }]
+    ]) {
+      const config = { ...opts, seed, type: true };
+      const d = direct(kind, job, { ...config, against });
+      frames.add(d.study);
+      assert.deepEqual(d, { ...direct(kind, job, config), study: d.study });
+      assert.deepEqual(d, direct(kind, job, { ...config, against: earlier(null, undefined, media) }));
+      assert(Buffer.byteLength(printDirection(d)) < 900);
+    }
+  }
+  assert.equal(frames.size, 3);
+  return frames;
+});
+const framings = new Set(alternatives.flatMap(s => [...s]));
+assert.equal(framings.size, 4);
+for (const s of framings) assert.equal(alternatives.filter(group => group.has(s)).length, 3);
+const relation = [/from its baseline/, /below it/, /down the center/, /inside opposite/];
+for (const [i, group] of alternatives.entries()) {
+  for (const [j, pattern] of relation.entries())
+    assert.equal([...group].some(text => pattern.test(text)), i !== j);
+}
+const known = earlier(arranged[2]);
+const mirror = earlier([4, 5, 57, 48], [60, 28, 30, 18]);
+const sampleClock = against => direct('product', 'Desk clock', { against });
+assert.deepEqual(sampleClock(known), sampleClock(mirror));
+assert.throws(() => direct('dashboard', 'Shared schedule', { against: known }), /dashboard/);
+for (const against of [null, {}, earlier(null), earlier(arranged[0], null), earlier([0, 0, 0, 1]),
+  earlier([1, 2, 'false', 4]), earlier([1, 2, 1e9, 3]), { ...known, format: 'other' },
+  { ...known, views: [{ ...known.views[1], width: 390 }] }])
+  assert.throws(() => direct('product', 'Desk clock', { against }), /1440px/);
+
+const previousDir = mkdtempSync(join(tmpdir(), 'taste-compare-'));
+const previousFile = join(previousDir, 'old look.json');
+try {
+  const compare = () => run('product', 'Desk clock', '--against', previousFile, '--seed', '18', '--json');
+  writeFileSync(previousFile, JSON.stringify({ ...known, text: 'private words, never print' }));
+  const cli = compare();
+  assert.equal(cli.status, 0, cli.stderr);
+  assert.deepEqual(JSON.parse(cli.stdout), direct('product', 'Desk clock', { seed: 18, against: known }));
+  for (const input of ['{"private words, never print"', '{"format":"other"}', ' '.repeat(2e6) + JSON.stringify(known)]) {
+    writeFileSync(previousFile, input);
+    const bad = compare();
+    assert.equal(bad.status, 2);
+    assert.doesNotMatch(bad.stdout + bad.stderr, /private words|old look/);
+  }
+  assert.equal(run('product', 'Clock', '--against', previousDir).status, 2);
+} finally {
+  unlinkSync(previousFile);
+  rmdirSync(previousDir);
+}
 
 // A marketing page must still explain a real stall before asking a visitor to debug it.
 // Try the vocabulary from a short independent build, including the control-heavy framing.

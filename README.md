@@ -225,6 +225,15 @@ The working directory varies the framing. No history is stored. Repeat from the 
 
 For several jobs in sibling folders add `--series 1`, then `--series 2` and so on. Within one family of views, such as the ten photographic openings, the first ten positions use different arrangements. With `--type` on open website designs, twelve consecutive positions try all four faces at three title weights each. Data, UI and dashboard work keeps a steady weight. Equally suitable leads cycle when exhausted. The tool still matches the subject and the visitor's task first. For unrelated directories use one shared `--seed` with the positions. No previous job or list of prompts needs to be saved. Independently generated pages can still look similar. Compare what the builders actually made.
 
+For an alternative to an existing opening, first save that page with `look.mjs --name first`. Give the same report to both commands for the next version.
+
+```bash
+node "<skill>/scripts/direct.mjs" product "Desk calendar, try a date" --against .taste-skill/look/first/report.json
+node "<skill>/scripts/look.mjs" index.html --kind product --against .taste-skill/look/first/report.json --name second
+```
+
+The first command checks where the old heading sat relative to the main visual at 1440px. If there was no measured visual, it uses the main action. It leaves out that arrangement and suggests one new opening. This overrides the usual framing rotation. The second command compares the actual results. Check the layouts by eye too, especially when a drawing includes a lot of empty space. Skip the first command’s `--against` on dashboards.
+
 **Check the work.** Run this from the project directory on a built HTML page or replace the filename with a loopback development URL.
 
 ```bash

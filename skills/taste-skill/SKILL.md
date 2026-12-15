@@ -30,7 +30,7 @@ node "<skill>/scripts/direct.mjs" <kind> "<trade, distinctive facts, desired act
 
 Use `dashboard` for tools, `software` for their marketing, `portfolio` for work, `product` for goods, `place` for visits, `site` otherwise. Add `--media photo|film|work|model|ui|data|type` for supplied material. With no assets add `--invent` for an open product shape, industry-neutral demo or requested graphic study. Add `--type` for an open Latin font. For equal leads or requested studies add `--pool N` (2–100 in brief or sheet order, skip dashboards).
 
-Try the suggested opening. If it clashes with the subject, use `--variant 1`. For sibling sites add `--series 1`, then 2, 3 and so on. Keep the process off the page.
+If the opening clashes, try `--variant 1`. For sibling sites add `--series 1`, then 2, 3 and so on. To change an earlier layout, add `--against path/to/report.json` to both commands outside dashboards. Keep the process off the page.
 
 Without Node, use the last Latin letter of the project name or brief for an open layout. A–I fit the subject between words of a large heading. J–R run it down the middle between heading and action. S–Z extend a surface edge to edge.
 
@@ -67,4 +67,4 @@ Trusted local HTML or loopback URL only. For complete sites add `--full`. Compar
 
 Count sections by sight. Recompose repeated splits. Check claims and copied words. Inspect type and crops at full size. Fix breakage. Compare the weakest view with a peer if possible, then redesign it.
 
-Test the main action and keyboard return. On offline HTML without live actions add up to three `--task steps.json` files. Skip submit buttons, downloads and external links. Try `[["tap","#edit"],["see","dialog[open]"],["key","Escape"],["see","#edit:focus"]]`. Use `["reopen"]` to check saved work in a new tab. Use `--motion task` to watch one flow. Add `--strip` for stills, `--motion 0:1600` for scroll, `--edges` for breakpoints, `--quick` or `--at 320` to recheck or `--against path/to/report.json` to compare. Report checks and missing inputs.
+Test the main action and keyboard return. On offline HTML without live actions add up to three `--task steps.json` files. Skip submit buttons, downloads and external links. Try `[["tap","#edit"],["see","dialog[open]"],["key","Escape"],["see","#edit:focus"]]`. Use `["reopen"]` to check saved work in a new tab. Use `--motion task` to watch one flow. Add `--strip` for stills, `--motion 0:1600` for scroll, `--edges` for breakpoints, `--quick` or `--at 320` to recheck. Report checks and missing inputs.

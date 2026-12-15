@@ -12,11 +12,12 @@
   --type suggests a Latin font unless media is type. Copy its folder with OFL.txt, link
     font.css and set font-family with fallbacks for your language.
   --series N numbers sibling projects from 1. Rotate views within a family before repeating.
+  --against report.json for a different opening from a previous 1440px look. Skip dashboards.
   --variant tries another view. The working folder affects framing and invented material.
     Use the same unsigned 32-bit --seed across folders to repeat a direction.
 */
 import './lib/help.mjs';
-import { existsSync, readFileSync, realpathSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync, lstatSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -515,7 +516,39 @@ function typeTrial(kind, media, project, variant, series) {
 }
 
 // Rank matches before fallbacks. Break ties by seed.
-export function direct(kind, brief, { media, invent = false, type = false, pool, series, variant = 0, seed: frameSeed = 0 } = {}) {
+// For another opening, exclude the arrangement measured on the earlier page.
+// Only the relative positions choose a prompt. Never interpolate report text.
+function alternate(report, project, variant) {
+  const box = a => Array.isArray(a) && a.length === 4 && a.every(n => Number.isSafeInteger(n) && Math.abs(n) < 1e5) && a[2] > 0 && a[3] > 0;
+  const shape = report?.format === 'taste-look/1' && Array.isArray(report.views) &&
+    report.views.find(v => v?.width === 1440)?.shape;
+  const subject = shape?.media === null ? shape.action : shape?.media;
+  if (!box(shape?.heading) || !box(subject))
+    throw Error('Use a 1440px look report that locates the heading and a visual or action, or omit --against.');
+  const [x, y, w, h] = shape.heading;
+  const [l, t, u, v] = subject;
+  // Above, below, beside or overlapping. Rounded percentages can meet at an edge.
+  const old = y + h <= t + 2 ? 0 : t + v <= y + 2 ? 1 :
+    x + w <= l + 3 || l + u <= x + 3 ? 2 : 3;
+  const views = [
+    'Run the title from edge to edge. Hang one wide view from its baseline.',
+    'Start with one wide view. Put name and action together below it.',
+    'Run a tall narrow scene down the center. Set name left and action right.',
+    'Fill the screen with a close view. Put name and action inside opposite quiet corners.'
+  ];
+  views.splice(old, 1);
+  return views[(hash('next\n' + project) % 3 + variant % 3) % 3];
+}
+
+function previous(file) {
+  try {
+    const stat = lstatSync(file);
+    if (stat.isFile() && stat.size <= 2e6 && file.endsWith('.json')) return JSON.parse(readFileSync(file, 'utf8'));
+  } catch {}
+  throw Error('Give --against a local look report.json under 2 MB.');
+}
+
+export function direct(kind, brief, { media, against, invent = false, type = false, pool, series, variant = 0, seed: frameSeed = 0 } = {}) {
   if (!Object.hasOwn(directions, kind)) throw new Error('Choose product, software, portfolio, place, site or dashboard.');
   if (media !== undefined && !Object.hasOwn(material, media)) throw new Error('Use photo, film, work, model, ui, data or type for --media.');
   if (typeof type !== 'boolean') throw new Error('Use --type only for an open type choice.');
@@ -586,6 +619,8 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
   // Share the shuffle across a series without changing the job or its cues.
   const project = (series ? 'series' : seed) + '\n' + frameSeed;
   if (series) variant += series - 1;
+  if (against !== undefined && kind === 'dashboard') throw Error('Skip --against for dashboards.');
+  const change = against !== undefined && alternate(against, project, variant);
   const visualRevision = choice.id === 'review' && ['work', 'photo', 'ui'].includes(media) &&
     / (revisions?|revised|versions|before and after|versionen|überarbeitung|entwürfe) /.test(facts);
   const scopedRules = choice.id === 'preferences' && scoped;
@@ -614,10 +649,10 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
     ...(lead && { lead }),
     kind, id: choice.id, cues: choice.hits.slice(0, 3), idea: example?.idea || choice.idea,
     ...(other && { link: { id: other.id, text: other.join } }),
-    study: example?.study || study, ...(prompt && { prompt }),
+    study: change || example?.study || study, ...(prompt && { prompt }),
     ...(media && { material: crop ? 'Keep credits and proportions. Offer a keyboard path for dragging.' :
       exhibit ? 'Use actual crops. Keep credits and proportions. Show each whole work within reach of its detail.' :
-      media === 'film' && frame.clip ? frame.clip : material[media] }),
+      media === 'film' && !change && frame.clip ? frame.clip : material[media] }),
     ...(type && media !== 'type' && { type: typeTrial(kind, media, project, variant, series) }),
     test: example?.test || choice.test
   };
@@ -638,7 +673,12 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) &&
     realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   try {
     const { values, positionals } = parseArgs({
-      allowPositionals: true, options: { media: { type: 'string' }, invent: { type: 'boolean' }, type: { type: 'boolean' }, pool: { type: 'string' }, series: { type: 'string' }, variant: { type: 'string' }, seed: { type: 'string' }, json: { type: 'boolean' } }
+      allowPositionals: true,
+      options: {
+        against: { type: 'string' }, media: { type: 'string' }, invent: { type: 'boolean' },
+        type: { type: 'boolean' }, pool: { type: 'string' }, series: { type: 'string' },
+        variant: { type: 'string' }, seed: { type: 'string' }, json: { type: 'boolean' }
+      }
     });
     if (positionals.length !== 2) throw new Error('Usage: direct.mjs <kind> "<short factual summary>" [--media type | --invent] [--variant 1]');
     if (values.pool !== undefined && !/^\d+$/.test(values.pool)) throw Error('Pass a count to --pool.');
@@ -647,7 +687,13 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) &&
     if (values.seed !== undefined && !/^\d+$/.test(values.seed)) throw new Error('--seed takes an unsigned 32-bit integer.');
     // Vary framing by project without recording its path.
     const seed = values.seed === undefined ? hash(values.series ? dirname(process.cwd()) : process.cwd()) : Number(values.seed);
-    const result = direct(...positionals, { media: values.media, invent: values.invent, type: values.type, pool: values.pool === undefined ? undefined : +values.pool, series: values.series === undefined ? undefined : +values.series, variant: Number(values.variant || 0), seed });
+    const result = direct(...positionals, {
+      against: values.against === undefined ? undefined : previous(values.against),
+      media: values.media, invent: values.invent, type: values.type,
+      pool: values.pool === undefined ? undefined : +values.pool,
+      series: values.series === undefined ? undefined : +values.series,
+      variant: Number(values.variant || 0), seed
+    });
     console.log(values.json ? JSON.stringify(result) : printDirection(result));
   } catch (error) {
     console.error('direct: ' + (error.code?.startsWith('ERR_PARSE_ARGS') ? 'Check the options with --help.' : error.message));

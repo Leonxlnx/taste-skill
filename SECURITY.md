@@ -16,7 +16,7 @@ In Claude Code the full kit registers a **Stop hook** in `skills/taste-skill/SKI
 
 Everything else runs only when the agent or you call a script.
 
-The default 2.6 workflow does not arm a build. `direct.mjs` reads a short, non-sensitive description from the command line and uses the local direction library. It has no project writes or network calls. As with other command arguments, a shell may retain the argument in history.
+The default 2.6 workflow does not arm a build. `direct.mjs` reads a short, non-sensitive description from the command line and uses the local direction library. With `--against` it also reads one local JSON report up to 2 MB. Only box positions at 1440px influence the alternative opening. No page text goes into the suggestion. It has no project writes or network calls. As with other command arguments, a shell may retain the argument in history.
 
 `look.mjs` opens a trusted HTML file on 127.0.0.1 (ports 5460–5479) or a supplied loopback development URL. When you pass a file, the server exposes the page folder or the specified `--root`. Use a folder containing only the build. Page scripts run and can load network resources. The default check resizes the viewport and scrolls the page. It does not activate controls. `--full` inspects the scroll layout. `--edges` also resizes around CSS breakpoints. `--against` reads a previous JSON report of up to 2 MB to compare layout, tone and color.
 

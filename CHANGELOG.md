@@ -6,7 +6,7 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 ## 2.6.0 - unreleased
 
-- Start from one direction for the brief with `direct.mjs`. It uses English or German facts, the page type and available material. Use `--series` for related sites and `--seed` to repeat a direction.
+- Start from one direction for the brief with `direct.mjs`. It uses English or German facts, the page type and available material. Use `--series` for related sites and `--seed` to repeat a direction. To try a different opening, pass a previous 1440px layout report with `--against`.
 - The shorter guide covers websites, landing pages, products, portfolios and dashboards. A full site gets eight distinct sections by default. A dashboard follows its task. [Taste Copywriting](skills/taste-copywriting/SKILL.md) also works on its own.
 - Inspect local media with `look.mjs --assets`. Try a crop with `--cover` and sample a colour from the subject for the surrounding page. The compact package includes four local font families and their licenses.
 - Review desktop and phone layouts together with `--full`. Check widths near breakpoints with `--edges`. Compare two reports with `--against` to catch repeated compositions. Overlay a batch of layouts in the offline [comparison tool](tools/lineup.mjs).
