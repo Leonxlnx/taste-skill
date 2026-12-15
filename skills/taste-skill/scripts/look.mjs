@@ -8,8 +8,8 @@
   Custom --at 820x1180 (280–1920 wide, 320–1440 tall). Widths below 600 use touch.
   --full adds --strip, section checks and page.jpg for the scroll layout.
   --against path/to/report.json compares layouts across jobs. --wait 800 adds ms per view (0–5000).
-  Use --assets folder [--name first] alone for sources.jpg, fonts.json and films.json
-  as applicable. Up to 24 images, fonts or clips (4 MP4/WebM), 12 MiB each, 48 MiB total.
+  --assets folder for sources.jpg, fonts.json, films.json. Max 24 files (4 MP4/WebM), 12 MiB each, 48 total.
+  Add --cover 1:15,10,75,90 for cover.jpg and cover.json. Image number then left,top,right,bottom in %.
 
   Trusted offline HTML files only, no live actions or private data
   --motion 0:1600 records up to three screens of scroll. --motion task records one --task
@@ -51,7 +51,7 @@ function options() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
     root: { type: 'string' }, name: { type: 'string' }, kind: { type: 'string', default: 'site' },
     quick: { type: 'boolean' }, full: { type: 'boolean' }, strip: { type: 'boolean' }, wait: { type: 'string', default: '0' },
-    at: { type: 'string' }, motion: { type: 'string' },
+    at: { type: 'string' }, cover: { type: 'string' }, motion: { type: 'string' },
     json: { type: 'boolean' }, against: { type: 'string' }, task: { type: 'string', multiple: true }, assets: { type: 'string' }
   } });
   if (values.name !== undefined && !/^[a-z0-9][a-z0-9_-]{0,47}$/i.test(values.name))
@@ -60,9 +60,10 @@ function options() {
   if (values.assets !== undefined) {
     if (!values.assets || positionals.length || values.motion !== undefined || values.strip || values.quick || values.at !== undefined || values.root !== undefined ||
         values.against !== undefined || values.task !== undefined || values.json || values.wait !== '0' || values.kind !== 'site')
-      throw Error('Use --assets folder with only an optional --name.');
-    return { assets: values.assets, name: values.name };
+      throw Error('Use --assets folder with optional --name and --cover.');
+    return { assets: values.assets, name: values.name, cover: values.cover };
   }
+  if (values.cover !== undefined) throw Error('Use --cover with --assets.');
   if (positionals.length !== 1 || !positionals[0]) throw Error('Name one built HTML file or local development URL. Try --help.');
   if (!kinds.includes(values.kind)) throw Error('Unknown --kind. Use ' + kinds.join(', ') + '.');
   if (values.at !== undefined) {
@@ -314,7 +315,7 @@ async function run(options) {
   const out = path.join('.taste-skill', 'look', options.name || '');
   ensureDir(out);
   const proof = options.assets && await import('./lib/look-assets.mjs');
-  const files = proof && proof.collectAssets(options.assets);
+  const files = proof && proof.collectAssets(options.assets, options.cover);
   const service = files ? {} : await serve(options);
   const views = [], photos = {}, playback = new Map();
   const passes = (options.task || []).map((task, index) => ({ task, index: index + 1, frames: [] }));
@@ -331,7 +332,7 @@ async function run(options) {
     await browser.call('Browser.setDownloadBehavior', { behavior: 'deny' });
     if (files) {
       clock.step('source material');
-      await proof.proofAssets(await openTab(browser), files, out, browser);
+      await proof.proofAssets(await openTab(browser), files, out, browser, sizes.toSorted((a, b) => b[0] - a[0]));
       return;
     }
     const tabFor = async (context) => {

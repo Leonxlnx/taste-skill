@@ -169,7 +169,7 @@ try {
   const usage = await run(['--help'], 0);
   assert.match(usage, /look\.mjs/);
   assert(usage.length < 2200, 'keep default help brief');
-  for (const flag of ['kind','root','name','against','full','strip','assets','task','motion','at','quick','wait','json'])
+  for (const flag of ['kind','root','name','against','full','strip','assets','cover','task','motion','at','quick','wait','json'])
     assert(usage.includes('--' + flag), flag + ' missing from help');
   assert.match(usage, /offline HTML.*no live actions/);
   assert.match(usage, /Page scripts can use the network/);
@@ -205,6 +205,11 @@ try {
   assert.deepEqual(sources.map(im => im.name).sort(), labels.sort());
   for (const args of [['--assets', 'demo.html'], ['--assets', 'art', 'demo.html'], ['--assets', 'art', '--task', 'demo.json'],
     ['--assets', 'art', '--name', '../outside'], ['--assets', 'art', '--at', '320'], ['--assets', 'art', '--full'], ['--assets', 'art', '--json']]) await run(args, 2);
+  for (const invalid of ['0:10,10,20,20', '1:2,2,2,2', '1:15,10,35', '1:00,-1,35,98',
+    '1:12,60,61,57', '1:0,1,100,101', '1:0,0,100,90.2', '3:1,1,2,2', '1:0,0,100,90/path'])
+    assert.throws(() => collectAssets(source, invalid), /--cover/);
+  await run(['demo.html', '--cover', '1:1,2,3,4'], 2);
+  assert.deepEqual(collectAssets(source, '2:0,0,100,100').cover.image, sources[1]);
   const many = path.join(source, 'batch');
   fs.mkdirSync(many);
   for (let i = 0; i < 29; i++) fs.writeFileSync(path.join(many, i + '.svg'), svg);
@@ -546,6 +551,47 @@ try {
     assert.match(partial, /2 images, 1 unreadable, 2 skipped/);
     assert.equal(fs.readFileSync(path.join(source, labels[0]), 'utf8'), svg);
     console.log('ok - supplied work preview, hidden items, count and size caps, malformed input');
+    const set = path.join(root, 'crops');
+    fs.mkdirSync(set);
+    const field = color => '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000">' +
+      '<rect width="100%" height="100%" fill="' + color + '"/><rect x="780" y="400" width="160" height="120" fill="red"/></svg>';
+    for (const [i, color] of ['black', 'white', 'none'].entries())
+      fs.writeFileSync(path.join(set, 'local' + i + '.svg'), field(color));
+    const crops = async (choice, region) => {
+      const printed = await run(['--assets', 'crops', '--cover', choice + ':' + region, '--name', 'frames'], 0);
+      assert.match(printed, /cover.jpg and cover.json/);
+      assert(!printed.includes('local' + (choice - 1)));
+      const img = fs.readFileSync(path.join(base, 'frames/cover.jpg'));
+      assert(img.length > 2000 && img.readUInt16BE() === 0xffd8);
+      const { name, pixels, keep, frames } = JSON.parse(fs.readFileSync(path.join(base, 'frames/cover.json')));
+      assert.equal(name, 'local' + (choice - 1) + '.svg');
+      assert.deepEqual(pixels, [1000, 1000]);
+      assert.equal(keep.join(','), region);
+      assert.deepEqual(frames.map(f => f.viewport[0]), [1440, 1024, 768, 390, 320]);
+      for (const { frame: [w, h], viewport, objectPosition, title } of frames) {
+        assert(w > 0 && h > 0 && w <= viewport[0] && h <= viewport[1]);
+        const [px, py] = objectPosition.split(' ').map(parseFloat);
+        assert([px, py].every(n => n >= 0 && n <= 100));
+        const full = Math.max(w, h);
+        const [x, y, right, bottom] = keep.map((v, i) => (v * full + (i % 2 ? (h - full) * py : (w - full) * px)) / 100);
+        assert(x > -.01 && y > -.01 && right <= w + .01 && bottom <= h + .01);
+        if (title) {
+          const [a, b, bw, bh] = title.xywh;
+          assert(a >= 0 && b >= 0 && a + bw <= w && b + bh <= h);
+          assert(a + bw <= x || b + bh <= y || a >= right || b >= bottom);
+        }
+      }
+      return frames;
+    };
+    for (const [i, ink] of ['#fff', '#000', undefined].entries()) {
+      const frames = await crops(i + 1, '73,35,99,58');
+      assert(frames[0].centerFits && !frames.at(-1).centerFits);
+      assert(frames.every(frame => frame.title?.ink === ink));
+    }
+    const intact = await crops(1, '0,0,100,100');
+    assert(intact.every(({ frame, title }) => frame[0] === frame[1] && title === null));
+    assert.equal(fs.readFileSync(path.join(set, 'local0.svg'), 'utf8'), field('black'));
+    console.log('ok - cover keeps an off-center subject, accounts for text, alpha and a forced change of aspect');
     const type = await run(['--assets', 'faces', '--name', 'type'], 0);
     assert.match(type, /1 fonts? .*0 unreadable, 0 skipped/);
     assert(!type.includes('Personal'), 'font names stay in the local preview');

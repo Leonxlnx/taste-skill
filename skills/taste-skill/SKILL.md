@@ -20,7 +20,7 @@ Respect the brief, language, identity, stack, components, accessibility and exis
 
 **Name the offer in everyday words.** A first-time visitor should know what this is and what to do in three seconds on a phone. Make the offer the homepage heading. Keep place, date and price with the offer. Keep terms with prices even in copied text. Use B2 English or natural local phrasing. Skip slogans, matched phrases and setup questions. For copy use [Taste Copywriting](../taste-copywriting/SKILL.md) when available.
 
-On ambitious jobs with browsing study three peers past the opening. Use licensed photos when allowed. Credit sources. Inspect supplied media and fonts with `node "<skill>/scripts/look.mjs" --assets <folder>`. Open `.taste-skill/look/sources.jpg` and any `fonts.json`.
+On ambitious jobs with browsing study three peers past the opening. Use licensed photos and give credit. Inspect media and fonts with `node "<skill>/scripts/look.mjs" --assets <folder>`. Open `.taste-skill/look/sources.jpg` and any `fonts.json`. For cover photos add `--cover 1:15,10,75,90` (image number then subject left,top,right,bottom %). Check `cover.jpg` and `cover.json`.
 
 For new layouts run once from the project with Node 22+. Replace `<skill>` with this folder. Use facts in English or German. Omit names, secrets and shell syntax.
 

@@ -174,6 +174,16 @@ The second command shows the actual type in `.taste-skill/look/type/sources.jpg`
 
 The third command previews up to four MP4 or WebM files within the same limits. Open `.taste-skill/look/film/sources.jpg`. Each strip includes the start, the end and three samples picked for changes in the picture and distance in time. Check the first frame before choosing a poster. The adjacent `films.json` lists dimensions, duration and seek positions in seconds. A browser can miss a cut or lack a decoder. Play the clip to verify the moment you want to use.
 
+**Keep the subject in frame.** On the numbered image sheet, mark the part of a photo that has to survive a crop. Include a little breathing room. Read its left, top, right and bottom edges as percentages of the original from the upper left.
+
+```bash
+node "<skill>/scripts/look.mjs" --assets images --cover 1:15,10,75,90
+```
+
+Open `.taste-skill/look/cover.jpg`. The top row shows image 1 centered at five screen sizes with `object-fit: cover`. The bottom row keeps the yellow rectangle in view. Gray space means the frame needs to be narrower or shorter. In `cover.json`, use the suggested frame size and CSS `objectPosition` together. Recheck the layout between sizes.
+
+A dashed box shows room to try black or white lettering. The browser checks the pixels in that box at the preview size. It skips transparent areas. `title.xywh` gives the left, top, width and height in pixels inside the suggested frame. A missing box is a reason to try text outside the photo. Check the real type, contrast and crop in the built page. The source stays unchanged.
+
 **Explore one direction.** Run the appropriate command.
 
 ```bash

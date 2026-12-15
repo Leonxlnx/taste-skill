@@ -11,7 +11,7 @@ const labelFor = s => s.replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g, ' 
 const maximum = 24;
 const MiB = 1024 * 1024;
 
-export function collectAssets(folder) {
+export function collectAssets(folder, cover) {
   const root = path.resolve(folder);
   if (!fs.lstatSync(root).isDirectory()) throw Error('Name one local folder of images, videos or fonts.');
   const images = [], fonts = [], films = [];
@@ -33,6 +33,13 @@ export function collectAssets(folder) {
     bytes += stat.size;
   }
   if (!images.length && !fonts.length && !films.length) throw Error('No eligible images, videos or fonts directly inside this folder. See --help for formats and sizes.');
+  if (cover !== undefined) {
+    const hint = 'Use --cover 1:15,10,75,90 with image number and left,top,right,bottom as percentages.';
+    if (!/^[1-9]\d?:\d{1,3}(?:,\d{1,3}){3}$/.test(cover)) throw Error(hint);
+    const [n, l, t, r, b] = cover.split(/[:,]/).map(Number);
+    if (!images[n - 1] || l >= r || t >= b || r > 100 || b > 100) throw Error(hint);
+    return { cover: { image: images[n - 1], keep: [l, t, r, b] } };
+  }
   return { images, films, fonts, omitted };
 }
 
@@ -305,7 +312,131 @@ async function proofFonts(tab, browser, fonts, out, select) {
   return { data, failed: rows.filter(r => !r.ok).length };
 }
 
-export async function proofAssets(tab, { images, films, fonts, omitted }, out, browser) {
+// An optional crop study, on a fresh offline tab. One human-selected rectangle
+// in the original, in percent. Compare centered cover with CSS that keeps it in
+// frame. If no offset works, reduce one frame dimension and show the free space.
+async function studyCover({ name, type, keep, sizes }) {
+  const img = new Image(), url = window.assetURL('image/' + type);
+  img.src = url;
+  try { await img.decode(); } finally { URL.revokeObjectURL(url); }
+  const iw = img.naturalWidth, ih = img.naturalHeight;
+  const [l, t, r, b] = keep.map(v => v / 100);
+  if (!iw || !ih) throw Error('Empty image');
+  const board = document.createElement('canvas'), screen = document.createElement('canvas');
+  const g = board.getContext('2d'), ctx = screen.getContext('2d', { willReadFrequently: true });
+  const col = ([w, h]) => Math.round(400 * w / h);
+  board.width = sizes.reduce((n, size) => n + col(size) + 18, 18);
+  board.height = 950;
+  g.fillStyle = '#181a1d';
+  g.fillRect(0, 0, board.width, board.height);
+  g.font = '500 16px system-ui';
+  g.imageSmoothingQuality = 'high';
+  const channel = Array.from({ length: 256 }, (_, i) => {
+    const v = i / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  // Reject transparency. Try solid black or white against every pixel of
+  // a clear rectangle at this size. Recheck the rendered words separately.
+  function space(w, h, [x1, y1, x2, y2]) {
+    const letter = w < 600 ? .84 : w < h ? .52 : .36;
+    const bw = Math.round(letter * w), bh = Math.round((w < h ? .16 : .22) * h);
+    if (bw < 160 || bh < 80) return;
+    let best;
+    for (const fx of (w < 600 ? [.5] : [.5, .08, .92])) for (const fy of [.12, .5, .88]) {
+      const x = Math.round((w - bw) * fx), y = Math.round((h - bh) * fy);
+      if (x + bw > x1 - w * .03 && x < x2 + w * .03 && y + bh > y1 - h * .03 && y < y2 + h * .03) continue;
+      const { data } = ctx.getImageData(x, y, bw, bh);
+      let low = 1, high = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 3] < 255) { low = 0; high = 1; break; }
+        const Y = channel[data[i]] * .2126 + channel[data[i + 1]] * .7152 + channel[data[i + 2]] * .0722;
+        low = Math.min(low, Y);
+        high = Math.max(high, Y);
+        if (low < .175 && high > .184) break;
+      }
+      const black = (low + .05) / .05, white = 1.05 / (high + .05);
+      const ratio = Math.max(black, white);
+      if (ratio >= 4.5 && (!best || ratio > best.ratio))
+        best = { ratio, ink: black >= white ? '#000' : '#fff', box: [x, y, bw, bh] };
+    }
+    return best;
+  }
+  let left = 18;
+  function preview([vw, vh]) {
+    const width = col([vw, vh]), scale = 400 / vh;
+    function frame(w, h, px, py) {
+      const z = Math.max(w / iw, h / ih), fw = z * iw, fh = z * ih;
+      const x = (w - fw) * px / 100, y = (h - fh) * py / 100;
+      screen.width = w;
+      screen.height = h;
+      ctx.drawImage(img, x, y, fw, fh);
+      return [x + l * fw, y + t * fh, x + r * fw, y + b * fh];
+    }
+    function sample(y, rect, caption, text) {
+      const [x1, y1, x2, y2] = rect;
+      const w = screen.width, h = screen.height, dx = (vw - w) / 2, dy = (vh - h) / 2;
+      g.fillStyle = '#fafafa';
+      g.fillText(caption, left, y - 11, width);
+      g.fillStyle = '#35383d';
+      g.fillRect(left, y, width, 400);
+      g.save();
+      g.translate(left + dx * scale, y + dy * scale);
+      g.scale(scale, scale);
+      g.beginPath();
+      g.rect(0, 0, w, h);
+      g.clip();
+      g.drawImage(screen, 0, 0);
+      for (const [weight, color] of [[3, '#171717'], [1.5, '#ffdc50']]) {
+        g.strokeStyle = color;
+        g.lineWidth = weight / scale;
+        g.strokeRect(x1, y1, x2 - x1, y2 - y1);
+      }
+      if (text) {
+        const [x, y, bw, bh] = text.box;
+        g.lineWidth = 1 / scale;
+        g.strokeStyle = g.fillStyle = text.ink;
+        g.setLineDash([4 / scale, 4 / scale]);
+        g.strokeRect(x, y, bw, bh);
+        g.font = '600 ' + bh * .63 + 'px system-ui';
+        g.fillText('Aa', x + bw * .06, y + bh * .73, bw * .88);
+      }
+      g.restore();
+    }
+    const original = frame(vw, vh, 50, 50);
+    const inside = ([x, y, right, bottom], w, h) => x >= -.01 && y >= -.01 && right <= w + .01 && bottom <= h + .01;
+    const centerFits = inside(original, vw, vh);
+    sample(47, original, vw + ' × ' + vh + (centerFits ? '   Center' : '   Center cuts'));
+    const w = Math.max(1, Math.min(vw, Math.floor(vh * iw / ((b - t) * ih) + 1e-7)));
+    const h = Math.max(1, Math.min(vh, Math.floor(vw * ih / ((r - l) * iw) + 1e-7)));
+    const z = Math.max(w / iw, h / ih);
+    const at = (full, size, low, high, fraction) => {
+      if (full - size < 1e-7) return 50;
+      const lo = Math.max(0, (high * full - size) / (full - size));
+      const hi = Math.min(1, low * full / (full - size));
+      const percent = 100 * (lo + (hi - lo) * fraction);
+      const short = Math.round(percent * 100) / 100;
+      return short >= lo * 100 && short <= hi * 100 ? short : Math.round(percent * 1e6) / 1e6;
+    };
+    let best;
+    for (const f of [null, .5, .25, .75, 0, 1]) {
+      const pos = f === null ? [50, 50] : [at(iw * z, w, l, r, f), at(ih * z, h, t, b, f)];
+      const target = frame(w, h, ...pos);
+      if (!inside(target, w, h)) continue;
+      const words = space(w, h, target);
+      if (!best || (words?.ratio || 0) > (best.words?.ratio || 0) + .25) best = { pos, words };
+    }
+    if (!best) throw Error('Use the whole image. No crop retains that region.');
+    const { pos, words } = best;
+    const objectPosition = pos.join('% ') + '%';
+    sample(515, frame(w, h, ...pos), w + ' × ' + h + '   ' + (words ? words.ink : 'Text outside'), words);
+    left += width + 18;
+    return { viewport: [vw, vh], centerFits, frame: [w, h], objectPosition, title: words ? { ink: words.ink, xywh: words.box } : null };
+  }
+  const frames = sizes.map(preview);
+  return { report: { name, pixels: [iw, ih], keep, frames }, jpg: board.toDataURL('image/jpeg', .94).split(',')[1] };
+}
+
+export async function proofAssets(tab, { images, films, fonts, omitted, cover }, out, browser, sizes) {
   await tab.call('Network.enable');
   await tab.call('Network.emulateNetworkConditions', {
     offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0
@@ -327,10 +458,21 @@ export async function proofAssets(tab, { images, films, fonts, omitted }, out, b
   const { root } = await tab.call('DOM.getDocument', { depth: 0 });
   const { nodeId } = await tab.call('DOM.querySelector', { nodeId: root.nodeId, selector: 'input' });
   const select = ({ file }) => tab.call('DOM.setFileInputFiles', { nodeId, files: [file] });
+  if (cover) {
+    const { image, keep } = cover;
+    await select(image);
+    const { report, jpg } = await tab.evaluate(studyCover, {
+      type: image.type, name: labelFor(image.name), keep, sizes
+    });
+    writeFile(path.join(out, 'cover.jpg'), Buffer.from(jpg, 'base64'));
+    writeJson(path.join(out, 'cover.json'), report);
+    console.log('Open ' + out.replaceAll('\\', '/') + '/cover.jpg and cover.json. Center above, suggested frames below. Yellow marks the subject. Check actual text.');
+    return;
+  }
   if (images.length || films.length) await tab.evaluate(init, { count: images.length, films: films.length });
   let failed = 0;
   for (const [i, image] of images.entries()) {
-    const label = labelFor(image.name);
+    const label = (i + 1) + '. ' + labelFor(image.name);
     await select(image);
     if (!await tab.evaluate(draw, { i, label, type: image.type })) failed++;
   }
