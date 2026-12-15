@@ -268,6 +268,8 @@ node "<skill>/scripts/look.mjs" index.html --at 390 --motion 1600:0 --name retur
 
 Open the [animated WebP](https://developers.google.com/speed/webp/docs/riff_container#animation) files named in `views[].motion.file` and the timed samples in `story.jpg`. Add `--strip` to keep the full stills sequence in `story.jpg` and save timed samples as `motion.jpg`. These files stay local. No video encoder or extra install is needed.
 
+For a closer look, open [tools/replay.html](tools/replay.html) in a browser from your local checkout. Drop in one or two of the recorded WebPs. Pause halfway and choose **Pin frame**. Press **Next** or drag the timeline to see where the edges move. Playback uses the recorded times. Desktop and phone start together, though actions can happen at different times. This optional viewer works offline and stays outside the skill ZIP.
+
 Offsets are absolute document positions in CSS pixels, at least 32 px apart. The browser tries a wheel gesture or touch swipes up to three screens. Review the measured start and end. A swallowed swipe, nested scroller or short page can prevent playback. Each clip keeps the timing of the sampled browser frames and pauses briefly before repeating. The computer, headless renderer and recorder can all affect timing. Verify smoothness on the intended device.
 
 Exit 1 identifies observed breakage and exit 2 an incomplete run. Review hints call for judgment. Inspect the work and try the primary task yourself. A screenshot cannot prove a workflow, a contrast sample cannot certify accessibility, and different geometry cannot guarantee originality. See the [comparison method](tests/field/compare.md) and [pilot results](tests/field/pilot.md), including where the strong prompt won.

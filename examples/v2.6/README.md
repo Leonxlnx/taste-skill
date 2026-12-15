@@ -25,7 +25,7 @@ node skills/taste-skill/scripts/look.mjs examples/v2.6/ink-club/index.html --roo
 
 Open `.taste-skill/look/ink-layout/page.jpg` to see the whole page at two widths. The first scripted choice deliberately asks for the same ink twice. Check that the warning suggests another colour and the note still shows two different inks.
 
-To watch the interaction, change `--full --edges --name ink-layout` to `--quick --motion task --name ink-film`. Open the WebP files in `.taste-skill/look/ink-film/`. Inspect the corners as the ink moves.
+To watch the interaction, change `--full --edges --name ink-layout` to `--quick --motion task --name ink-film`. Open [the viewer](../../tools/replay.html) locally and drop in both WebP files from `.taste-skill/look/ink-film/`. Choose **Pin frame**, then step forward with **Next**. Inspect the corners as the ink moves.
 
 ## Exit West
 

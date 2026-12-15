@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { Script } from 'node:vm';
 import { setTimeout as pause } from 'node:timers/promises';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { serveFolder } from '../skills/taste-skill/scripts/lib/serve.mjs';
@@ -53,6 +54,55 @@ async function decode(data) {
   return { animated, result };
 }
 
+// Exercise the offline viewer with the actual recordings, including file
+// selection, timing, frame isolation and an invalid replacement.
+async function review(call, inputs) {
+  const view = path.join(root, 'replay.html');
+  const files = inputs.map(([name, v]) => path.join(folder(name), v.motion.file));
+  const readPage = async (fn) => {
+    const r = await call('Runtime.evaluate', {
+      expression: '(' + fn.toString() + ')()', returnByValue: true, awaitPromise: true
+    });
+    assert(!r.exceptionDetails, r.exceptionDetails?.exception?.description);
+    return r.result.value;
+  };
+  const waitFor = async (fn) => {
+    const end = Date.now() + 8000;
+    while (Date.now() < end) {
+      if (await readPage(fn)) return;
+      await pause(40);
+    }
+    assert.fail('Viewer did not reach ' + fn);
+  };
+  await call('Page.navigate', { url: pathToFileURL(view).href });
+  await waitFor(() => document.readyState === 'complete' && !!document.querySelector('#files'));
+  const { root: doc } = await call('DOM.getDocument', {});
+  const { nodeId } = await call('DOM.querySelector', { nodeId: doc.nodeId, selector: '#files' });
+  await call('DOM.setFileInputFiles', { nodeId, files });
+  await waitFor(() => !document.getElementById('player').hidden);
+  assert.deepEqual(await readPage(() => clips.map(c => [c.frames.length, c.frames.at(-1).time])),
+    inputs.map(([, v]) => [v.motion.frames, v.motion.elapsedMs]));
+  assert(await readPage(async () => {
+    const hit = id => document.getElementById(id).click();
+    hit('pin');
+    const before = clips.map(c => c.image.src);
+    hit('next');
+    if (!clips.some((c, i) => c.image.src !== before[i]) || clips.some((c, i) => c.ref.src !== before[i])) return false;
+    hit('prev');
+    if (clips.some((c, i) => c.image.src !== before[i])) return false;
+    hit('pin');
+    const seek = document.getElementById('seek');
+    seek.value = seek.max;
+    seek.dispatchEvent(new Event('input'));
+    await Promise.all(clips.map(c => c.image.decode()));
+    return clips.every(c => c.ref.hidden && c.image.src === c.frames.at(-1).url &&
+      c.image.naturalWidth === c.width && c.image.naturalHeight === c.height);
+  }));
+  await call('DOM.setFileInputFiles', { nodeId, files: [path.join(root, 'blank.html')] });
+  await waitFor(() => !document.getElementById('error').hidden);
+  assert.equal(await readPage(() => document.querySelectorAll('#stage figure').length), inputs.length);
+}
+
 async function verify(inputs) {
   const blank = path.join(root, 'blank.html');
   write('blank.html', html);
@@ -90,12 +140,19 @@ async function verify(inputs) {
       const sign = m.range === 'task' ? 1 : Math.sign(m.end - m.start);
       assert(result[0][4] * sign < -20 && result.at(-1)[4] * sign > 20, 'wrong color order in ' + m.file);
     }
+    await review(call, inputs.slice(0, 2));
+    await review(call, inputs.slice(-1));
   } finally {
     try { if (b) await b.close(); } finally { await local.close(); }
   }
 }
 
 try {
+  const viewer = fs.readFileSync(new URL('../tools/replay.html', import.meta.url), 'utf8');
+  assert.match(viewer, /default-src 'none'; img-src blob:/);
+  assert.doesNotMatch(viewer, /<script[^>]+\bsrc=|\bfetch\(|\bXMLHttpRequest\b/);
+  new Script(viewer.split('<script>')[1].split('</script>')[0]);
+  write('replay.html', viewer);
   const track = [0, 42, 87, 152, 401, 453, 507, 640, 690, 798, 832, 1100].map(ms => ({ ms }));
   assert.deepEqual(samples(track, 5).map(f => f.ms), [0, 152, 507, 832, 1100]);
   assert.deepEqual(samples(track.slice(0, 4), 6), track.slice(0, 4));
