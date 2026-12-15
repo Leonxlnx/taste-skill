@@ -62,7 +62,21 @@
 
 **Taste Skill 2.6** ist eine experimentelle Version für Websites, Landingpages, Produktseiten, Portfolios und Web-Dashboards. Der Agent entwickelt aus dem Briefing eine Gestaltungsidee, setzt sie im vorhandenen Projekt um und prüft das Ergebnis im Browser. [Anleitung für den Agenten](skills/taste-skill/SKILL.md)
 
-Seiten, die in früheren v2-Läufen aus einem einzigen Briefing entstanden sind:
+**Probiere die Druckwerkstatt aus.** In den [Beispielen für 2.6](examples/v2.6/README.md) kannst du zwei Farben wählen, die Druckschichten ausrichten und das Plakat speichern. Die vier Screenshots zeigen funktionierende Seiten aus den Tests.
+
+<table>
+  <tr>
+    <td width="50%"><img src="examples/v2.6/ink.jpg" alt="Druckwerkstatt mit zwei Fischen und einem Regler für den Farbversatz" /></td>
+    <td width="50%"><img src="examples/v2.6/exit.jpg" alt="Portfolio mit einem Wegweiser über der Bibliothekstreppe" /></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="examples/v2.6/rail.jpg" alt="Garderobe aus Buche mit Klapphaken und blauem Schal" /></td>
+    <td width="50%"><img src="examples/v2.6/audio.jpg" alt="Vergleich der Starts und Abschlüsse an den Audiostationen eines Museums" /></td>
+  </tr>
+</table>
+
+<details>
+<summary>Beispiele aus früheren v2-Tests</summary>
 
 <table>
   <tr>
@@ -76,6 +90,8 @@ Seiten, die in früheren v2-Läufen aus einem einzigen Briefing entstanden sind:
 </table>
 
 Die Fotografien sind echt, stammen aus offenen Archiven und werden vom Skill mit Quellenangabe versehen ([Bildnachweise](examples/v2/CREDITS.md)). Sieh dir den [Launch-Film](https://github.com/Leonxlnx/taste-skill/releases/tag/v2.0.0) an.
+
+</details>
 
 ## Version 2.6 ausprobieren
 

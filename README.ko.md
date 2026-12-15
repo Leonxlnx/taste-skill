@@ -62,7 +62,21 @@
 
 **Taste Skill 2.6**은 웹사이트, 랜딩 페이지, 제품 페이지, 포트폴리오, 웹 대시보드 제작을 위한 실험 버전입니다. 에이전트가 요청을 바탕으로 디자인 방향을 정하고 기존 프로젝트 환경에서 구현한 뒤 브라우저로 결과를 확인합니다. [에이전트용 안내](skills/taste-skill/SKILL.md)
 
-이전 v2 실행에서 하나의 작업 요청서로 만든 페이지입니다.
+**포스터 인쇄 체험을 해 보세요.** [2.6 예제](examples/v2.6/README.md)에서 잉크 두 가지를 고르고 두 인쇄판의 위치를 맞춘 뒤 포스터를 저장할 수 있습니다. 아래는 개발 중에 제작한 사이트 네 곳을 브라우저에서 직접 캡처한 화면입니다.
+
+<table>
+  <tr>
+    <td width="50%"><img src="examples/v2.6/ink.jpg" alt="물고기 두 마리를 인쇄하고 색판의 위치를 조절하는 포스터 제작 화면" /></td>
+    <td width="50%"><img src="examples/v2.6/exit.jpg" alt="도서관 계단 위에 걸린 안내판을 보여 주는 포트폴리오" /></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="examples/v2.6/rail.jpg" alt="파란 목도리가 걸린 너도밤나무 접이식 옷걸이" /></td>
+    <td width="50%"><img src="examples/v2.6/audio.jpg" alt="박물관 오디오 가이드의 재생 시작 횟수와 완료 횟수를 비교하는 대시보드" /></td>
+  </tr>
+</table>
+
+<details>
+<summary>이전 v2 버전의 예제</summary>
 
 <table>
   <tr>
@@ -76,6 +90,8 @@
 </table>
 
 사진은 공개 아카이브에서 찾은 실제 사진이며, 스킬이 출처를 표기합니다([사진 출처](examples/v2/CREDITS.md)). [출시 영상](https://github.com/Leonxlnx/taste-skill/releases/tag/v2.0.0)도 확인해 보세요.
+
+</details>
 
 ## 2.6 미리 사용해 보기
 

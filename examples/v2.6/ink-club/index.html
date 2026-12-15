@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ink Club — Poster workshop demo · Taste Skill 2.6</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Try a two-colour poster and plan a print workshop in Glasgow on Sunday 21 March 2027. Beginners welcome. £32 for one place or £56 for two in the same session.">
+  <link rel="stylesheet" href="../../../skills/taste-skill/assets/fonts/public-sans/font.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#poster">Go to the poster</a>
+  <div class="yellow">
+    <header class="frame mast">
+      <a href="#top" class="brand">Ink Club</a>
+      <nav aria-label="On this page">
+        <a href="#poster">Try the poster</a>
+        <a href="#workshop">Workshop</a>
+        <a href="#plan">Choose a time</a>
+      </nav>
+    </header>
+  </div>
+  <main>
+    <div class="yellow">
+      <section class="frame intro" aria-labelledby="heading">
+        <h1 id="heading">Two-colour <span>poster workshop</span></h1>
+        <div class="facts">
+          <p>Glasgow · Sunday 21 March 2027</p>
+          <p>Beginners welcome</p>
+          <p>£32 for one place or £56 for two <span>in the same session</span></p>
+        </div>
+      </section>
+
+      <div class="frame press" id="poster" tabindex="-1">
+        <figure class="proof">
+          <svg id="print" xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 1260 891" role="img" aria-labelledby="printTitle">
+            <title id="printTitle">Two fish swimming in opposite directions</title>
+            <defs>
+              <!-- Paper grain and the dot screen are part of the print. -->
+              <filter id="fibres" x="0%" y="0%" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency=".54" numOctaves="3" seed="12"/>
+                <feColorMatrix type="saturate" values="0"/>
+                <feComponentTransfer>
+                  <feFuncR type="linear" slope="2.8" intercept="-.9"/>
+                  <feFuncG type="linear" slope="2.8" intercept="-.9"/>
+                  <feFuncB type="linear" slope="2.8" intercept="-.9"/>
+                  <feFuncA type="linear" slope=".28" intercept=".08"/>
+                </feComponentTransfer>
+              </filter>
+              <pattern id="tooth" width="184" height="184" patternUnits="userSpaceOnUse">
+                <rect width="184" height="184" filter="url(#fibres)"/>
+              </pattern>
+              <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                <circle cx="5" cy="5" r="2.3" fill="black"/>
+              </pattern>
+              <g id="mark" fill="none" stroke-width="3.6">
+                <circle r="13"/>
+                <path d="M-23 0H23M0-23V23"/>
+              </g>
+              <g id="guides">
+                <use href="#mark" x="42" y="42"/>
+                <use href="#mark" x="1218" y="42"/>
+                <use href="#mark" x="42" y="849"/>
+                <use href="#mark" x="1218" y="849"/>
+              </g>
+              <!-- The shared silhouette is turned over for the second fish. -->
+              <path id="fish" d="M334 242
+                C294 174 195 97 81 72 Q82 167 144 284
+                Q108 321 69 463 Q195 443 319 362
+                C399 451 528 512 667 526 Q766 624 902 587 L856 526
+                C1011 510 1126 442 1185 364 Q1137 392 1083 364
+                Q1070 352 1083 349 Q1144 363 1194 329
+                C1127 226 998 157 848 132 C794 77 691 50 565 77
+                L597 135 Q444 155 334 242Z"/>
+              <g id="cut" fill="black">
+                <!-- Each black cut reveals the paper or the ink underneath. -->
+                <path fill="white" d="M0 0H1260V891H0Z"/>
+                <path d="M885 163 Q811 312 922 477 Q758 322 885 163Z"/>
+                <path d="M917 190 Q876 252 892 306 Q853 241 917 190Z"/>
+                <path d="M101 104 Q208 179 289 268 Q171 180 101 104Z
+                         M137 177 Q220 220 270 278 Q168 217 137 177Z
+                         M163 241 Q225 263 290 303 Q211 282 163 241Z
+                         M109 425 Q191 350 284 328 Q205 371 109 425Z
+                         M133 367 Q167 319 260 316 Q190 339 133 367Z"/>
+                <path d="M597 94 Q672 94 733 124 Q675 115 620 120Z
+                         M694 530 Q799 544 863 575 Q763 571 694 530Z"/>
+                <path d="M984 234 C1032 210 1082 241 1081 288
+                         C1079 342 1019 364 976 335 C940 310 943 252 984 234Z"/>
+                <circle fill="white" cx="1032" cy="286" r="35"/>
+                <circle cx="1043" cy="270" r="9"/>
+                <path fill="url(#dots)" d="M84 88L272 259L147 279Z M82 451L276 345L127 357Z
+                         M580 80L754 82L836 129L623 121Z M699 538L831 532L884 587L805 592Z
+                         M915 457Q1026 445 1111 406Q1042 487 937 490Z"/>
+              </g>
+              <mask id="stripes" maskUnits="userSpaceOnUse" x="0" y="0" width="1260" height="891">
+                <use href="#cut"/>
+                <path d="M380 215Q356 299 414 433L455 449Q378 344 409 195Z
+                         M468 172C402 277 485 356 492 479L545 505C500 352 446 308 506 156Z
+                         M568 123C497 274 587 376 597 541L645 544C619 371 547 262 607 122Z
+                         M669 119C601 292 696 384 698 542L746 548C710 342 660 296 710 117Z
+                         M772 109C694 310 796 427 791 543L836 538C830 390 746 292 808 116Z"/>
+                <path fill="url(#dots)" d="M325 291 Q446 417 815 439 L844 530 L560 545 L318 398Z"/>
+              </mask>
+              <g id="scale">
+                <path d="M0 0C48 4 51 74 1 77Q28 40 0 0Z"/>
+              </g>
+              <g id="scales">
+                <use href="#scale"/><use href="#scale" x="88"/>
+                <use href="#scale" x="176"/><use href="#scale" x="264"/>
+              </g>
+              <mask id="shoal" maskUnits="userSpaceOnUse" x="0" y="0" width="1260" height="891">
+                <use href="#cut"/>
+                <use href="#scales" x="485" y="182"/>
+                <use href="#scales" x="411" y="262"/>
+                <use href="#scale" x="763" y="262"/>
+                <use href="#scales" x="464" y="344"/>
+                <use href="#scale" x="600" y="421"/>
+                <use href="#scale" x="691" y="426"/>
+                <path fill="url(#dots)" d="M330 242Q523 210 809 172L853 109L551 114Z
+                           M377 362Q560 462 786 466L852 524L588 552Z"/>
+              </mask>
+              <g id="bubbles" fill="none" stroke-width="10">
+                <path d="M1056 144C1033 137 1037 111 1056 111C1083 110 1079 146 1056 144Z"/>
+                <path d="M1128 198C1086 192 1103 136 1137 147C1172 159 1153 200 1128 198Z"/>
+                <circle cx="1133" cy="86" r="9"/>
+              </g>
+              <g id="first" fill="#ff2984" stroke="#ff2984">
+                <use href="#guides"/>
+                <use href="#fish" mask="url(#stripes)" stroke="none"/>
+                <use href="#bubbles"/>
+              </g>
+              <g id="second" fill="#315aff" stroke="#315aff">
+                <use href="#guides"/>
+                <g transform="translate(1260 891) rotate(180)">
+                  <use href="#fish" mask="url(#shoal)" stroke="none"/>
+                  <use href="#bubbles"/>
+                </g>
+              </g>
+              <rect id="paper" width="1260" height="891" fill="#fff6de"/>
+              <rect id="grain" width="1260" height="891" fill="url(#tooth)" style="mix-blend-mode:soft-light"/>
+              <g id="drawing" style="isolation:isolate">
+                <use href="#paper"/>
+                <use href="#first" style="mix-blend-mode:multiply"/>
+                <use href="#second" style="mix-blend-mode:multiply"/>
+                <use href="#grain"/>
+              </g>
+            </defs>
+            <use href="#drawing"/>
+          </svg>
+          <figcaption>Screen colours are a preview.</figcaption>
+        </figure>
+
+        <section class="palette" aria-labelledby="pick">
+          <h2 id="pick">Pick two inks</h2>
+          <fieldset>
+            <legend>Top fish</legend>
+            <div class="choices">
+              <button type="button" class="pink" id="topPink" aria-pressed="true" aria-label="Fluorescent pink for the top fish" title="Fluorescent pink"></button>
+              <button type="button" class="blue" id="topBlue" aria-pressed="false" aria-label="Blue for the top fish" title="Blue"></button>
+              <button type="button" class="yellow-ink" id="topYellow" aria-pressed="false" aria-label="Sunflower yellow for the top fish" title="Sunflower yellow"></button>
+            </div>
+            <span id="topName">Fluorescent pink</span>
+          </fieldset>
+          <fieldset>
+            <legend>Bottom fish</legend>
+            <div class="choices">
+              <button type="button" class="pink" id="bottomPink" aria-pressed="false" aria-label="Fluorescent pink for the bottom fish" title="Fluorescent pink"></button>
+              <button type="button" class="blue" id="bottomBlue" aria-pressed="true" aria-label="Blue for the bottom fish" title="Blue"></button>
+              <button type="button" class="yellow-ink" id="bottomYellow" aria-pressed="false" aria-label="Sunflower yellow for the bottom fish" title="Sunflower yellow"></button>
+            </div>
+            <span id="bottomName">Blue</span>
+          </fieldset>
+          <button type="button" class="link" id="swap">Swap the inks</button>
+          <p class="feedback" id="inkError" role="alert"></p>
+        </section>
+
+        <section aria-labelledby="shiftTitle" id="shift">
+          <h2 id="shiftTitle">Shift a layer</h2>
+          <label for="offset">Move the bottom fish until the crosses match.</label>
+          <input id="offset" type="range" min="-6" max="6" step="1" value="4" aria-valuetext="4 millimetres right">
+          <div class="register">
+            <svg viewBox="0 0 84 84" aria-hidden="true"><use href="#drawing"/></svg>
+            <div>
+              <output for="offset" id="distance">4 mm right</output>
+              <button type="button" id="align" class="link">Line up the inks</button>
+            </div>
+          </div>
+        </section>
+        <div class="save">
+          <button type="button" class="solid" id="download">Save as PNG</button>
+          <a class="link" href="#files">A3 print options</a>
+          <p class="feedback" role="status" id="saved"></p>
+        </div>
+      </div>
+
+      <section class="study" id="study" aria-labelledby="mixTitle">
+        <div>
+          <h2 id="mixTitle">Find the third colour</h2>
+          <p id="mix" aria-live="polite"></p>
+          <p id="moveHelp">Tap the print or use the arrow keys to move the lens. Try lifting one layer.</p>
+        </div>
+        <div class="scope" tabindex="0" role="group" aria-label="Magnifying lens" aria-describedby="moveHelp">
+          <svg id="map" viewBox="189 165 882 561" aria-hidden="true"><use href="#drawing"/></svg>
+          <svg id="detail" viewBox="502 317 256 256" role="img" aria-label="Both fish in the lens">
+            <defs>
+              <mask id="topMask" style="mask-type:alpha"><use href="#first"/></mask>
+              <mask id="bottomMask" style="mask-type:alpha"><use href="#second"/></mask>
+            </defs>
+            <use href="#paper"/>
+            <use id="detailTop" href="#first" style="mix-blend-mode:multiply"/>
+            <use id="detailBottom" href="#second" style="mix-blend-mode:multiply"/>
+            <g id="joint" class="lifted" mask="url(#topMask)">
+              <use href="#drawing" mask="url(#bottomMask)"/>
+            </g>
+            <use href="#grain"/>
+          </svg>
+        </div>
+        <div>
+          <div class="layers" role="group" aria-label="Show in the lens">
+            <button type="button" id="showBoth" aria-pressed="true">Both fish</button>
+            <button type="button" id="showMix" aria-pressed="false">Overlap only</button>
+            <button type="button" id="showTop" aria-pressed="false">Top only</button>
+            <button type="button" id="showBottom" aria-pressed="false">Bottom only</button>
+          </div>
+          <button type="button" class="link" id="centre">Centre the lens</button>
+        </div>
+      </section>
+
+      <section class="frame gauge" aria-labelledby="match">
+        <div>
+          <h2 id="match">Match the crosses</h2>
+          <p>Look at the top left corner. Each tick here is 1 mm on the poster. Move the bottom ink until you see a single cross.</p>
+        </div>
+        <svg viewBox="0 0 84 84" aria-label="Enlarged registration marks with a millimetre scale" role="img">
+          <pattern id="ticks" width="3" height="84" patternUnits="userSpaceOnUse">
+            <path d="M.12 72V75" stroke="#191914" stroke-width=".24"/>
+          </pattern>
+          <use href="#drawing"/>
+          <rect x="18" width="49" height="84" fill="url(#ticks)"/>
+          <path d="M42 70V78" stroke="#191914" stroke-width=".55"/>
+        </svg>
+        <div>
+          <output id="measure"></output>
+          <div class="nudges">
+            <button type="button" id="left">1 mm left</button>
+            <button type="button" id="right">1 mm right</button>
+          </div>
+          <button type="button" class="link" id="reset">Line up the inks</button>
+        </div>
+      </section>
+    </div>
+
+  <div class="frame plain">
+    <section id="workshop" aria-labelledby="size">
+      <div class="sheet">
+        <svg viewBox="0 0 1260 891" aria-hidden="true"><use href="#drawing"/></svg>
+        <span aria-hidden="true">A4</span><span aria-hidden="true">A4</span>
+        <b>420 mm</b><b>297 mm</b>
+      </div>
+      <div>
+        <h2 id="size">Make room for A3</h2>
+        <p>In two hours, you’ll print one design on cream A3 paper. It’s the size of two A4 sheets side by side.</p>
+        <button type="button" class="solid" id="compare">Compare with A4</button>
+      </div>
+    </section>
+
+    <section id="files" aria-labelledby="fileTitle">
+      <div>
+        <h2 id="fileTitle">Save your print</h2>
+        <p id="recipe"></p>
+        <p>Keep a PNG on your device or print the SVG at A3. Both files use the inks and position you’ve chosen.</p>
+        <label><input id="marks" type="checkbox" checked> Include the corner crosses in both files</label>
+        <div class="actions">
+          <a id="vector" class="solid" download="ink-club-fish-a3.svg">Save an A3 SVG</a>
+          <button type="button" class="link" id="again">Save as PNG</button>
+        </div>
+        <p class="feedback" id="fileResult" role="status"></p>
+      </div>
+      <svg id="edge" viewBox="876 0 384 342" aria-label="Top right corner of your file" role="img">
+        <use href="#drawing"/>
+        <rect id="cover" x="1170" width="90" height="73" fill="#fff6de" style="display:none"/>
+      </svg>
+    </section>
+
+    <section class="copies" aria-labelledby="take">
+      <h2 id="take">Five prints to take home</h2>
+      <p>Paper and ink are included. Tap a copy to set it aside for someone else.</p>
+      <div class="stack">
+        <button type="button" aria-label="Set aside copy one" aria-pressed="false"><svg viewBox="0 0 1260 891"><use href="#drawing"/></svg></button>
+        <button type="button" aria-label="Set aside copy two" aria-pressed="false"><svg viewBox="0 0 1260 891"><use href="#drawing"/></svg></button>
+        <button type="button" aria-label="Set aside copy three" aria-pressed="false"><svg viewBox="0 0 1260 891"><use href="#drawing"/></svg></button>
+        <button type="button" aria-label="Set aside copy four" aria-pressed="false"><svg viewBox="0 0 1260 891"><use href="#drawing"/></svg></button>
+        <button type="button" aria-label="Set aside copy five" aria-pressed="false"><svg viewBox="0 0 1260 891"><use href="#drawing"/></svg></button>
+      </div>
+      <output id="count">5 to keep · 0 to give away</output>
+    </section>
+
+    <section class="price" aria-labelledby="cost">
+      <div>
+        <h2 id="cost">Save £8 together</h2>
+        <p>Two places together in the same session cost £56. That’s £28 each.</p>
+      </div>
+      <div>
+        <div>Two single places at £32 each <strong>£64</strong></div>
+        <div>Two together in one session <strong>£56</strong></div>
+        <a class="link" href="#plan" id="choosePair">Plan for two together</a>
+      </div>
+    </section>
+
+    <div class="decision">
+      <section id="plan" aria-labelledby="choose">
+        <h2 id="choose">Choose a session</h2>
+        <p>Glasgow · Sunday 21 March 2027</p>
+        <fieldset>
+          <legend>Time</legend>
+          <label><input type="radio" name="time" value="10 am to noon" checked>10 am to noon</label>
+          <label><input type="radio" name="time" id="afternoon" value="2 to 4 pm">2 to 4 pm</label>
+        </fieldset>
+        <fieldset>
+          <legend>Places</legend>
+          <label><input type="radio" name="places" value="1" checked>One place <strong>£32</strong></label>
+          <label><input type="radio" name="places" id="pair" value="2">Two in the same session <strong>£56</strong></label>
+        </fieldset>
+      </section>
+      <section id="note" aria-labelledby="noteTitle">
+        <h2 id="noteTitle">Your workshop note</h2>
+        <p>The address and availability aren’t listed yet. Copying this note won’t book a place.</p>
+        <div class="paper-note" id="summary" tabindex="0" aria-label="Workshop details to copy" aria-live="polite"></div>
+        <div class="actions">
+          <button class="solid" type="button" id="copy">Copy the note</button>
+          <a class="link" href="#poster">Change the inks</a>
+        </div>
+        <p class="feedback" role="status" id="copied"></p>
+      </section>
+    </div>
+  </div>
+  </main>
+</body>
+</html>

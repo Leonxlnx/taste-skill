@@ -62,7 +62,21 @@
 
 **Taste Skill 2.6** est une version expérimentale pour les sites web, les pages de destination, les fiches produit, les portfolios et les tableaux de bord. L’agent part du brief pour proposer une direction visuelle, la réalise avec les outils du projet et vérifie le résultat dans un navigateur. [Instructions pour l’agent](skills/taste-skill/SKILL.md)
 
-Pages construites à partir d'un seul brief lors de précédentes exécutions v2 :
+**Essayez l’atelier d’impression.** Dans les [exemples de la version 2.6](examples/v2.6/README.md), choisissez deux encres, alignez les couches et enregistrez votre affiche. Les quatre captures montrent des sites fonctionnels réalisés pendant les essais.
+
+<table>
+  <tr>
+    <td width="50%"><img src="examples/v2.6/ink.jpg" alt="Atelier d’impression avec deux poissons et un curseur de réglage du décalage" /></td>
+    <td width="50%"><img src="examples/v2.6/exit.jpg" alt="Portfolio de signalétique avec un panneau au-dessus de l’escalier de la bibliothèque" /></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="examples/v2.6/rail.jpg" alt="Portemanteau en hêtre avec un crochet rabattable et une écharpe bleue" /></td>
+    <td width="50%"><img src="examples/v2.6/audio.jpg" alt="Tableau de bord des écoutes commencées et terminées dans un musée" /></td>
+  </tr>
+</table>
+
+<details>
+<summary>Exemples des versions précédentes de la série 2</summary>
 
 <table>
   <tr>
@@ -76,6 +90,8 @@ Pages construites à partir d'un seul brief lors de précédentes exécutions v2
 </table>
 
 Les photographies sont réelles, trouvées dans des archives ouvertes et créditées par la skill ([crédits](examples/v2/CREDITS.md)). Regardez le [film de lancement](https://github.com/Leonxlnx/taste-skill/releases/tag/v2.0.0).
+
+</details>
 
 ## Essayer la version 2.6
 

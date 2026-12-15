@@ -62,7 +62,21 @@
 
 **Taste Skill 2.6** 是一个实验版本，适用于网站、落地页、产品页、作品集和网页仪表板。智能体根据需求提出设计思路，在项目现有的技术栈中实现，并在浏览器中检查效果。[智能体使用说明](skills/taste-skill/SKILL.md)
 
-以下页面来自早期 v2 运行，每个都由一份简短的需求生成：
+**试试海报印刷工坊。** 打开 [2.6 示例](examples/v2.6/README.md)，选两种油墨，对齐印版，然后保存海报。下方四张截图来自开发测试中实际构建的网站。
+
+<table>
+  <tr>
+    <td width="50%"><img src="examples/v2.6/ink.jpg" alt="印有两条鱼的海报和调整套印位置的滑块" /></td>
+    <td width="50%"><img src="examples/v2.6/exit.jpg" alt="导视设计作品集中的图书馆楼梯指示牌" /></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="examples/v2.6/rail.jpg" alt="挂着蓝色围巾的山毛榉折叠衣帽架" /></td>
+    <td width="50%"><img src="examples/v2.6/audio.jpg" alt="博物馆语音导览的播放次数和完整收听次数对比" /></td>
+  </tr>
+</table>
+
+<details>
+<summary>早期 v2 版本的示例</summary>
 
 <table>
   <tr>
@@ -76,6 +90,8 @@
 </table>
 
 这些照片都是真实的，来自开放档案库，并由该 skill 标注了出处（[图片来源](examples/v2/CREDITS.md)）。观看[发布短片](https://github.com/Leonxlnx/taste-skill/releases/tag/v2.0.0)。
+
+</details>
 
 ## 试用 2.6
 

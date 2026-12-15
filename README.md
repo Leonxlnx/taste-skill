@@ -62,9 +62,21 @@
 
 **Taste Skill 2.6** is an experimental frontend design skill for websites, product and landing pages, portfolios and web dashboards. It works in the project’s own stack. A short local command draws one design experiment from the brief. The agent builds the idea and checks the result in a browser.
 
-**Trying this branch?** [Read the 2.6 skill](skills/taste-skill/SKILL.md) or [build the compact package](#try-26). The examples below predate 2.6.
+**Try the poster workshop** in the [2.6 examples](examples/v2.6/README.md). Change two printing inks, line up the layers and save the result. The four screenshots below come from working sites built during development. [Read the skill](skills/taste-skill/SKILL.md) or [build the compact package](#try-26).
 
-Pages built from a single brief in earlier v2 runs:
+<table>
+  <tr>
+    <td width="50%"><img src="examples/v2.6/ink.jpg" alt="Poster workshop with pink and blue fish and an alignment slider" /></td>
+    <td width="50%"><img src="examples/v2.6/exit.jpg" alt="Wayfinding portfolio with a library sign above the stairs" /></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="examples/v2.6/rail.jpg" alt="Folding beech coat rack with an open hook and a blue scarf" /></td>
+    <td width="50%"><img src="examples/v2.6/audio.jpg" alt="Museum dashboard comparing audio starts and completions" /></td>
+  </tr>
+</table>
+
+<details>
+<summary>Examples from earlier v2 runs</summary>
 
 <table>
   <tr>
@@ -78,6 +90,8 @@ Pages built from a single brief in earlier v2 runs:
 </table>
 
 The photographs are real, found in open archives and credited by the skill ([credits](examples/v2/CREDITS.md)). Watch the [launch film](https://github.com/Leonxlnx/taste-skill/releases/tag/v2.0.0).
+
+</details>
 
 ## Try 2.6
 
