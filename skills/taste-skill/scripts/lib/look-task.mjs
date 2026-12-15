@@ -292,14 +292,14 @@ export async function tryTask({ call, run, reopen, mobile, steps, capture, clock
       target = await run(locate, { step, center: false });
     }
     if (target.error) {
-      const hint = missed && op === 'see' && target.error.startsWith('Expected') ?
+      const hint = missed && op === 'see' && /^(Expected|Target outside)/.test(target.error) ?
         ' The slider lacked keyboard focus. Drag on touch or Tab to it before using keys.' : '';
       view.findings.push({ level: 'fix', code: 'task', where: 'step ' + at + ' (' + op + ')', what: target.error + hint });
       await capture(at, true);
       break;
     }
     // Touch can change a native range without focusing it. Observe, never
-    // manufacture focus. Only explain a failure on the following check.
+    // manufacture focus. Home/End can pan away from the result. Explain a failed check.
     missed = slider && op === 'key' && /^(Home|End|Arrow)/.test(arg) && !target.slider;
     slider = mobile && (op === 'tap' || op === 'drag') && target.slider;
     if (op === 'tap' || op === 'drag') await pointer(call, target.path, mobile);

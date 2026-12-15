@@ -312,7 +312,22 @@ b.ontouchmove=()=>b.textContent='Moved'</script>`;
       assert.equal(failed.length, 1);
       assert.equal(failed[0].what.includes('slider'), v.width === 390);
     }
-    console.log('ok - explain a missed slider key on touch without moving focus or changing the result');
+    // A real Home key on touch with no focused slider scrolls back to the top.
+    // The value then exists but the entire result is beyond the visual viewport.
+    fs.writeFileSync(path.join(root, 'range-scroll.html'), range.replace('<label>', '<div style="height:230vh"></div><label>'));
+    const away = another('away', [['scroll','#delay'], ['tap','#delay'], ['key','Home'], ['see','output','0']]);
+    const pannedRange = await test(['range-scroll.html', '--quick', ...away, '--json'], 1);
+    for (const v of JSON.parse(pannedRange.stdout).views) {
+      const failed = v.findings.filter(f => f.code === 'task');
+      if (v.width === 390) {
+        assert.equal(v.task.completed, 3);
+        assert.match(failed[0].what, /outside the view.*slider/);
+      } else {
+        assert.equal(v.task.completed, 4);
+        assert.equal(failed.length, 0);
+      }
+    }
+    console.log('ok - explain a missed slider key on touch even after Home scrolls away');
 
     const pick = another('pick', [['tap','label:has(#choice)'],['see','#picked','Warm']]);
     const hidden = another('hidden', [['tap','#choice'],['see','#picked','Warm']]);
