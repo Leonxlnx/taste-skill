@@ -689,6 +689,9 @@ try {
       '<div role="img" aria-label="A sample poster"><p style="font:42px/1 Arial">Silent<br>Film<br>Festival</p></div>' +
       '<section><h2>Studio</h2><p id="description" style="font:40px/1 Arial;width:300px">' +
         'We print a proof of the text beside the picture. That helps us choose a type size and place the fold.</p></section>' +
+      '<h2 id="length" style="font:30px monospace;width:6ch">Over 9 cm</h2>' +
+      '<h2 id="end">Until <b>10</b><br>Uhr</h2><h2>At 20&nbsp;€</h2>' +
+      '<h2>Open<br>12 mm</h2><h2>Over 2<br>nights</h2>' +
       '<p id="stack" style="font:42px/1 Arial">A real<br>page<br>title</p>' +
       '<button style="font-size:52px">Preview <i>work</i></button></main>');
     await run(['type.html', '--quick', '--name', 'type'], 0);
@@ -698,6 +701,7 @@ try {
         'keep real pre-titles, skip price descriptions, artwork, controls and SVG titles');
       assert.deepEqual(by('italic').map(f => f.where), ['#display']);
       assert.deepEqual(by('ordinal'), [], 'preserve data');
+      assert.deepEqual(by('unit').map(f => f.where), ['#length', '#end']);
       assert.deepEqual(by('headline').map(f => f.where), ['#stack'], 'check web type and leave artwork alone');
       assert(view.shape.heading[3] > 4 && view.shape.question && view.shape.numbered, 'use the display line for composition, skip big readouts');
     }

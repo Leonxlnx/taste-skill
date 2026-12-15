@@ -12,19 +12,19 @@
   as applicable. Up to 24 images, fonts or clips (4 MP4/WebM), 12 MiB each, 48 MiB total.
 
   Trusted offline HTML files only, no live actions or private data
-  --motion 0:1600 records scroll between CSS positions up to three screens. See views[].motion.file.
-  --motion task records one --task without reopen. Watch the WebP for the action between checks.
+  --motion 0:1600 records up to three screens of scroll. --motion task records one --task
+  without reopen. WebP in views[].motion.file.
   --task steps.json tests a flow at 1440 and 390 or --at. Up to three --task files, fresh contexts.
   [["tap","#edit"],["see","dialog[open]","Shipping"],["key","Escape"],["see","#edit:focus"]]
-  End with see. Up to 24 steps and 8 checks. Use visible CSS targets and labels for hidden
-  radios. ["scroll","#total"] brings one target into view. Check it with see.
-  ["reopen"] once between steps opens the original file in a new tab with this task's local storage.
+  Up to 24 steps and 8 checks. End with see. Use visible CSS targets, labels for hidden radios.
+  ["scroll","#total"] brings one target into view.
+  ["reopen"] once for a new tab with the same URL and storage.
   ["tap","#map",20,70] and ["drag","#map",80,50,20,50] use integer percentages from top left.
-  ["type","sample"] needs a focused text or search field. Use ["type","245.5"] for a number field.
+  ["type","sample"] for focused text or search fields. ["type","245.5"] for numbers.
   Keys include Tab, Shift+Tab, Enter, Escape, Space, Home, End
   or arrows (ArrowRight etc.). Avoid submissions, downloads, passwords and links beyond #anchors.
-  Drag a slider on touch. Tab to it to test keys. A tap can leave it unfocused.
-  Open story.jpg and any task-N.jpg or motion.jpg listed in the report. Add --strip to retain scroll.
+  Drag sliders on touch. Tab to focus for key tests.
+  Open story.jpg and any task-N.jpg or motion.jpg in the report. Add --strip for scroll stills.
   Exit 1 for breakage or a failed step, 2 for an incomplete run, 0 otherwise. No taste score.
 */
 import './lib/help.mjs';

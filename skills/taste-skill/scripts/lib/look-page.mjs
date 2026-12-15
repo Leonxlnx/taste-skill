@@ -232,9 +232,18 @@ export function inspectPage({ width, kind, full = false }) {
     const range = document.createRange();
     const ys = [];
     const size = typeSize(el);
+    let at = el.textContent.search(/\d\s*(?:[mck]?m[²³]?|[km]?g|m[lL]|ms|px|ft|oz|mph|km\/h|Uhr|[€£%°]|°[CF])[.!?]?\s*$/u);
     // A wrapping span contributes an extra box of its own. Count visible lines of ink only.
     const tree = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     for (let node = tree.nextNode(); node; node = tree.nextNode()) {
+      if (at >= 0 && at < node.length) {
+        range.selectNodeContents(el);
+        range.setStart(node, at);
+        const parts = [...range.getClientRects()].filter(r => r.width > 0);
+        if (parts.some(r => Math.abs(r.top - parts[0].top) > size * .55))
+          review('unit', el, 'A unit wraps away from its number. Keep both together with a nonbreaking space.');
+      }
+      at -= node.length;
       if (!node.data.trim()) continue;
       range.selectNodeContents(node);
       for (const r of range.getClientRects()) {
