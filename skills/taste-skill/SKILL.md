@@ -50,7 +50,7 @@ Show a useful example before input. Keep controls and effects together on phones
 
 **Dashboard.** Start inside the task. Pair each answer with evidence. Put the effect of an edit beside the control. Keep labels, values and units together at reading size. Use supplied previews. Explain blocks. Reconcile filters and totals. Restore focus and position. No section quota.
 
-**Motion.** Start complete. On first scroll or use, carry one real detail into a new role. Keep one point fixed. Design the halfway frame. Reverse without jumps. Skip section entrances. Preserve native scroll, touch, keyboard and reduced motion.
+**Motion.** Start complete. On long pages build one scroll transition. Keep the subject in view while its surroundings change. Tie the change to distance (CSS `view()` or a passive scroll listener). On input, animate the affected object. Keep one point fixed. Design the halfway frame. Reverse cleanly. Skip entrances. Keep native scroll, touch and keyboard. Reduced motion goes straight to the result.
 
 ## Finish
 
