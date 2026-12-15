@@ -293,7 +293,7 @@ export function inspectPage({ width, kind, full = false }) {
       const s = text(el);
       if (/^0[1-9]\s*[./—-]?$/.test(s) && !el.children.length && !el.closest('button,a,[aria-valuenow]'))
         review('ordinal', el, 'Is this a usable value? Remove decorative section numbering.');
-      if (el.matches('h1,h2,p') && /(?:unlock (?:the|your) (?:future|full|power|potential)|designed (?:for|with) (?:the future|you in mind)|shaping the future|elevate your|where \w+ meets \w+|reimagine (?:what|your)|game.changing|seamlessly (?:connect|integrate)|supercharge your)/i.test(s))
+      if (el.matches('h1,h2,p') && /(?:unlock (?:the|your) (?:future|full|power|potential)|designed (?:for|with) (?:the future|you in mind)|shaping the future|elevate your|^where \w+ meets \w+|reimagine (?:what|your)|game[ -]changing|seamlessly (?:connect|integrate)|supercharge your)/i.test(s))
         review('generic-copy', el, 'Replace the broad pitch with a detail a customer can verify.');
       if (s.length > 1 && s.length < 48 && /[A-Z]{3}/.test(s) && s === s.toUpperCase() &&
           /mono|consolas|courier/i.test(css(el).fontFamily))

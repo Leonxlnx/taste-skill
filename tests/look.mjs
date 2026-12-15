@@ -610,7 +610,8 @@ try {
       '<div style="font:12px Arial">The illustrated calendar</div>' +
       '<p id="display" style="margin:15px 0;font:52px Georgia">One <em>day.</em></p>' +
       '<h2 style="font:54px Arial"><span id="lead" style="display:block;font:10px Arial">About</span>Our studio</h2>' +
-      '<p style="color:#174073">Low contrast</p></section><section>Details</section></main>' +
+      '<p style="color:#174073">Low contrast</p><p id="pitch">Where precision meets tradition.</p>' +
+      '<p id="detail">A red band sits where land meets sky.</p></section><section>Details</section></main>' +
       '<script>if(innerWidth===390)throw Error("project-private-error")</script>' +
       '<style>@media(max-width:350px){main{width:351px}}</style>');
     await run(['bad.html', '--name', 'bad'], 1);
@@ -624,6 +625,8 @@ try {
     const hint = bad.views[0].findings.find(f => f.code === 'headline').what;
     assert.match(hint, /^3 lines\. Aim for two at most\. Try more width, .*Keep the subject, verb and conditions.*place, date or price beside the heading/);
     const includes = (code, where) => bad.views[0].findings.some(f => f.code === code && f.where === where);
+    assert(includes('generic-copy', '#pitch'), 'catch a standalone slogan');
+    assert(!includes('generic-copy', '#detail'), 'keep a concrete picture description');
     assert(includes('italic', '#display') && includes('serif', '#display'), 'recognize an unmarked display paragraph');
     assert(includes('eyebrow', '#lead'), 'pre-title inside a heading');
     assert.deepEqual(widths('overflow'), [320]);
