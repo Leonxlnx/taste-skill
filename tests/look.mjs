@@ -46,6 +46,24 @@ assert(!compareLayouts(twin, [{ width: 1440, shape: { ...twin[0].shape, media: [
 const sparse = [{ width: 1440, shape: { heading: [0, 0, 25, 30], media: null, action: null, rhythm: [] } }];
 assert(!compareLayouts(sparse, sparse).inspect, 'missing evidence cannot prove repetition');
 assert(!compareLayouts(twin, [{ width: 1440, shape: { heading: 'xyz', media: true } }]).inspect);
+// A full-bleed photograph can also be the button that opens its viewer.
+// Matching one rectangle twice in a row is not a repeated composition.
+const linkedShot = (width, heading, media, action = media) => ({ width, shape: { heading, media, action } });
+const mountain = [
+  linkedShot(1440, [2, 9, 89, 22], [26, 9, 69, 74]),
+  linkedShot(390, [3, 12, 86, 6], [0, 12, 100, 31]),
+  linkedShot(320, [3, 12, 86, 6], [0, 11, 100, 31])
+];
+const course = [linkedShot(390, [5, 77, 90, 10], [0, 15, 100, 31]), linkedShot(320, [5, 78, 90, 11], [0, 16, 100, 32])];
+assert(!compareLayouts(mountain, course).inspect);
+assert(!compareLayouts(course, mountain).inspect);
+const newCut = [
+  linkedShot(1440, [3, 10, 93, 16], [28, 8, 69, 73]),
+  linkedShot(390, [4, 12, 96, 6], [0, 11, 100, 31])
+];
+const repeats = compareLayouts(mountain, newCut);
+assert(repeats.inspect);
+assert.deepEqual(repeats.matches.map(m => m.features), [['heading', 'media'], ['heading', 'media']]);
 // Equally positioned colors alone cannot establish a recurring silhouette.
 const pattern = (reverse, color, background = 36) => {
   const rgba = Buffer.alloc(60 * 40 * 4);

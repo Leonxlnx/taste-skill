@@ -388,7 +388,11 @@ export function compareLayouts(views, previous) {
       reason = opening(a, b);
     }
     if (width === 390) phone = [a, b];
-    const matchesAtWidth = ['heading', 'media', 'action'].filter(k => alike(a[k], b[k], 7));
+    // A linked photo contributes one box. Give titles on the same origin room to wrap.
+    const links = Number(alike(a.action, a.media, 1)) + Number(alike(b.action, b.media, 1));
+    const parts = links ? ['heading', 'media'] : ['heading', 'media', 'action'];
+    const matchesAtWidth = parts.filter(k => alike(a[k], b[k], 7) || (links === 2 && k === 'heading' &&
+      alike(a[k], b[k], 10) && alike(a[k].slice(0, 2), b[k].slice(0, 2), 3, 2)));
     if (alike(a.rhythm, b.rhythm, 12, 3)) matchesAtWidth.push('rhythm');
     if (matchesAtWidth.length >= 2 && (matchesAtWidth.includes('media') || matchesAtWidth.includes('rhythm')))
       matches.push({ width, features: matchesAtWidth });
