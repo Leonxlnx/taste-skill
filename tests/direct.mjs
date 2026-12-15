@@ -948,6 +948,22 @@ for (const seed of [0, 3, 92, 88131, 0xffffffff]) {
   assert.equal(layouts.size, 10);
   assert.equal(faces.size, 4);
   assert.equal(leads.size, 6);
+  const rotation = [], styles = new Set();
+  for (let series = 1; series <= 12; series++) {
+    for (const kind of ['site', 'dashboard']) {
+      const { family, note } = direct(kind, 'books', { seed, series, type: true }).type;
+      const weight = +note.match(/^Title weight (\d+)/)[1];
+      if (kind === 'dashboard') assert.equal(weight, weights.get(family)[1]);
+      else {
+        const rank = weights.get(family).indexOf(weight);
+        assert(rank >= 0);
+        styles.add(family + weight);
+        rotation.push(rank);
+        if (series >= 3) assert.equal(new Set(rotation.slice(-3)).size, 3);
+      }
+    }
+  }
+  assert.equal(styles.size, 12);
   const shapes = Array.from({length: 10}, (_, i) =>
     direct('product', 'reading lamp', { invent: true, series: i + 1, seed }));
   assert.equal(new Set(shapes.map(d => d.prompt)).size, 10);

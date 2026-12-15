@@ -451,11 +451,13 @@ const typeTrials = [
   ['Public Sans', 'public-sans', [350, 630, 760], 500],
   ['Familjen Grotesk', 'familjen-grotesk', [410, 500, 680], 460]
 ];
-function typeTrial(kind, media, project, variant) {
+function typeTrial(kind, media, project, variant, series) {
   const dense = kind === 'dashboard' || media === 'data' || media === 'ui';
   const pool = dense ? typeTrials.slice(0, 3) : typeTrials;
   const [family, folder, weights, menu] = ranked(pool, 'type\n' + project, a => a[1])[variant % pool.length];
-  const weight = weights[dense ? 1 : hash('weight\n' + project + '\n' + folder) % 3];
+  // Four families and three weights line up again after twelve sites.
+  const pick = series ? hash('weight\n' + project) + variant % 3 : hash('weight\n' + project + '\n' + folder);
+  const weight = weights[dense ? 1 : pick % 3];
   const note = 'Title weight ' + weight + ', menu ' + menu + '. Fit by size. Check word gaps.';
   return { family, folder: 'assets/fonts/' + folder, note };
 }
@@ -560,7 +562,7 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
     ...(media && { material: crop ? 'Keep credits and proportions. Offer a keyboard path for dragging.' :
       exhibit ? 'Use actual crops. Keep credits and proportions. Show each whole work within reach of its detail.' :
       media === 'film' && frame.clip ? frame.clip : material[media] }),
-    ...(type && media !== 'type' && { type: typeTrial(kind, media, project, variant) }),
+    ...(type && media !== 'type' && { type: typeTrial(kind, media, project, variant, series) }),
     test: example?.test || choice.test
   };
 }
