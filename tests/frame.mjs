@@ -1,0 +1,221 @@
+// node tests/frame.mjs [--no-browser]. Validate the vocabulary first. Then
+// render every exported layout, including all title anchors, in isolation.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { runCheck } from './run-check.mjs';
+import { frame } from '../skills/taste-skill/scripts/lib/frame-engine.mjs';
+import { siteFrames, scene } from '../skills/taste-skill/scripts/lib/frame-sites.mjs';
+import { deskFrames } from '../skills/taste-skill/scripts/lib/frame-desk.mjs';
+import { canPlace, positions, styles } from '../skills/taste-skill/scripts/lib/style-catalogue.mjs';
+import { startChrome, openTab } from '../skills/taste-skill/scripts/lib/browser.mjs';
+
+const cli = fileURLToPath(new URL('../skills/taste-skill/scripts/style.mjs',import.meta.url));
+const root = fs.mkdtempSync(join(process.env.TASTE_SKILL_TMP || tmpdir(),'taste-start-'));
+const cases = [];
+function checkMap(id, plan) {
+  const used = new Set();
+  for (const [columns,map,rows] of [plan.wide,plan.narrow]) {
+    const grid=map.split('/');
+    assert.ok(columns && rows && grid.every(row => row.length === grid[0].length),id);
+    assert.match(map,/^[.NATCWS/]+$/);
+    for (const c of new Set(map.replace(/[./]/g,''))) {
+      used.add(c);
+      const points=grid.flatMap((row,r)=>[...row].flatMap((ch,k)=>ch===c ? [[r,k]] : []));
+      const span=i=>Math.max(...points.map(p=>p[i]))-Math.min(...points.map(p=>p[i]))+1;
+      assert.equal(points.length,span(0)*span(1),id+' must have rectangular areas for '+c);
+    }
+  }
+  assert(used.has('T'),id);
+  if (plan.order) {
+    const order=[...plan.order];
+    assert.equal(new Set(order).size,order.length,id);
+    assert.deepEqual(new Set(order),used,id);
+  }
+  for(const key of [...Object.keys(plan.rules||{}),...Object.keys(plan.small||{}),...Object.keys(plan.roles||{})])
+    assert(key==='page'||used.has(key[0]),id+' missing '+key);
+  return used.size;
+}
+function catalogue() {
+  assert.deepEqual(new Set(Object.keys(siteFrames)),new Set(styles.filter(r=>!canPlace(r)&&!r.kinds.includes('dashboard')).map(r=>r.id)));
+  assert.deepEqual(new Set(Object.keys(deskFrames)),new Set(styles.filter(r=>r.kinds.includes('dashboard')).map(r=>r.id)));
+  for (const row of styles) {
+    const {id}=row, desk=row.kinds.includes('dashboard');
+    const slots = canPlace(row) ? Object.keys(positions) : [undefined];
+    for (const position of slots) {
+      const plan = position ? scene(position,id) : (desk ? deskFrames : siteFrames)[id];
+      const size=checkMap(id,plan);
+      const {css,fragment,cue}=frame(id,position);
+      assert.equal(cue,plan.cue);
+      assert.equal((css.match(/grid-template-areas:/g)||[]).length,2);
+      assert.equal((fragment.match(/class="/g)||[]).length,size+1);
+      assert.equal((fragment.match(/<h1 /g)||[]).length,1);
+      assert.equal(fragment.replace(/<!--.*?-->|<[^>]+>|\s/g,''),'','no placeholder copy');
+      assert(!/undefined|NaN|https?:|@import|!important/.test(css+fragment),id);
+      assert(!/<!--.*--.*-->/.test(fragment),id);
+      assert.match(fragment,new RegExp('<section class="ts-'+id+'">'));
+      cases.push({id,desk,position,css,fragment});
+    }
+  }
+  assert.equal(new Set(cases.map(p=>p.css)).size,cases.length);
+  assert.throws(()=>frame('../file'));
+  assert.throws(()=>frame('horizon','constructor'));
+  assert.throws(()=>frame('inline','low-left'));
+}
+async function files() {
+  const call=async(args,status=0)=>{
+    const r=await runCheck([cli,...args],root,25000);
+    assert.equal(r.status,status,r.stderr+' '+(r.error||''));
+    return r.stdout+r.stderr;
+  };
+  const brief=['portfolio','work on paper','--media','work','--seed','501'];
+  const draw=[...brief,'--from','salon,proofs,showcase','--count','3','--json'];
+  const input=[...draw,'--start'];
+  await call([...brief,'--start'],1);
+  await call([...brief,'--start','--from','../../chosen'],1);
+  const target=join(root,'.taste-skill');
+  const elsewhere=fs.mkdtempSync(join(root,'outside-'));
+  const link=process.platform==='win32'?'junction':'dir';
+  const picks=JSON.parse(await call(draw)).picks;
+  assert(!fs.existsSync(target));
+  fs.symlinkSync(elsewhere,target,link);
+  assert.match(await call(input,1),/link/i);
+  assert.deepEqual(fs.readdirSync(elsewhere),[]);
+  fs.unlinkSync(target);
+
+  const first=JSON.parse(await call(input)).picks;
+  assert.deepEqual(first.map(({start,...p})=>p),picks);
+  for(const {id,start} of first) {
+    const dir=join(root,start.folder);
+    assert.equal(start.folder,'.taste-skill/start/'+id);
+    assert.equal(fs.readFileSync(join(dir,'opening.html'),'utf8'),frame(id).fragment);
+    assert.equal(fs.readFileSync(join(dir,'opening.css'),'utf8'),frame(id).css);
+  }
+  const touched=join(root,first[0].start.folder,'opening.html');
+  fs.writeFileSync(touched,'custom');
+  const second=JSON.parse(await call(input)).picks;
+  assert.equal(fs.readFileSync(touched,'utf8'),'custom');
+  assert(second.every((p,i)=>p.start.folder===first[i].start.folder+'-2'));
+  fs.symlinkSync(elsewhere,join(target,'start','proof'),link);
+  const task=['dashboard','proof the selected image','--seed','3','--start','--from'];
+  assert.match(await call([...task,'proof'],1),/link/i);
+  assert.deepEqual(fs.readdirSync(elsewhere),[]);
+  assert.match(await call([...task,'inline']),/\.taste-skill\/start\/inline\/opening\.html/);
+  const horizon=JSON.parse(await call(['portfolio','beach photo','--media','photo','--seed','22',
+    '--start','--from','horizon','--count','8','--json'])).picks;
+  assert.equal(new Set(horizon.map(p=>p.start.folder)).size,8);
+  assert(horizon.every(p=>p.start.folder.endsWith('horizon-'+p.position)));
+}
+
+// Use a real intrinsically sized replaced element. An empty div cannot catch
+// a squeezed crop, a bad min-content width or an accidentally collapsed grid.
+async function mount(cases) {
+  document.body.style='margin: 0; font: 16px/1.4 Arial,sans-serif';
+  const thumbnail='<img alt="Print" width="510" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27510%27 height=%27690%27%3E%3Crect width=%27510%27 height=%27690%27 fill=%27teal%27/%3E%3C/svg%3E">';
+  const links='<a href="#work">All work</a><a href="#list">Compare</a><a href="#visit">Visit</a>';
+  const errors=[],ready=[];
+  for(const {id,position,fragment,css,desk} of cases) {
+    for(const [,key,value] of css.matchAll(/^\s*([\w-]+):\s*([^;{}]+);/gm)) {
+      if(!CSS.supports(key,value))errors.push([id,key,value]);
+    }
+    const node=document.createElement('div');
+    document.body.append(node);
+    const shadow=node.attachShadow({mode:'open'});
+    shadow.innerHTML='<style>'+css+'</style>'+fragment;
+    const root=shadow.querySelector('section');
+    node.dataset.key=id+(position?'/'+position:'');
+    for(const el of root.children) {
+      const cls=el.className;
+      let text='';
+      if(cls==='title') text=desk?'Selected entries':'Looking at Edo';
+      else if(cls==='menu') text=links;
+      else if(cls==='context') text='Eight views by Utagawa Hiroshige';
+      else if(cls==='action') text='<a href="#detail">See the prints</a>';
+      else if(cls==='tools') text='<button>Details</button><button>Previous</button>';
+      else if(cls==='scope') text='Tuesday, 12 August';
+      else if(cls==='actions') text='<button>Apply changes</button>';
+      else if(desk) text='<div><strong>Morning</strong> <span>Small room</span></div><div>One place left</div>';
+      else if(cls==='work'&&['proofs','shelf-life','catalogue'].includes(id))
+        text=Array.from({length:6},(_,i)=>'<a href="#detail"'+(i===2?' aria-current="true"':'')+'>'+thumbnail+'</a>').join('');
+      else if(cls==='work'&&id==='library') text=links;
+      else if(cls==='work'&&id==='specimen') text='<div>Oak</div><div>Walnut</div>';
+      else if(cls==='work'&&id==='measure') text='245 m';
+      else text=thumbnail;
+      el.innerHTML=text;
+    }
+    for (const img of root.querySelectorAll('img')) ready.push(img.decode());
+  }
+  await Promise.all(ready);
+  return errors;
+}
+function inspect() {
+  const issues=[], shapes={};
+  const letter=e=>e.className;
+  for(const node of document.body.children) {
+    const key=node.dataset.key, root=node.shadowRoot.querySelector('section');
+    const fail=(...info)=>issues.push([innerWidth,key,...info]);
+    const g=getComputedStyle(root);
+    const cols=g.gridTemplateColumns.split(' ').length;
+    const rows=g.gridTemplateRows.split(' ').length;
+    const areas=[...g.gridTemplateAreas.matchAll(/"([^"]+)"/g)];
+    if(!areas.length||rows!==areas.length||areas.some(([,s])=>s.split(' ').length!==cols)) fail('implicit tracks',cols,rows,areas.length);
+    if(root.scrollWidth>innerWidth+1)fail('overflow',root.scrollWidth);
+    const rects=[];
+    for(const el of root.children){
+      const r=el.getBoundingClientRect();
+      if(r.left< -1||r.right>innerWidth+1||r.height<1||r.width<1)fail(letter(el),[r.x,r.width,r.height]);
+      if(el.className==='title'&&key.startsWith('horizon/')) {
+        const area=root.getBoundingClientRect();
+        shapes[key]=[Math.round((r.x+r.width/2)/innerWidth*10),Math.round((r.y+r.height/2-area.y)/area.height*10)];
+      }
+      if(!['work','other'].includes(el.className)){
+        for(const [name,b] of rects) {
+          const left=Math.max(r.left,b.left),right=Math.min(r.right,b.right);
+          const top=Math.max(r.top,b.top),bottom=Math.min(r.bottom,b.bottom);
+          if(left+1<right&&top+1<bottom) fail('overlap',letter(el),name);
+        }
+        rects.push([letter(el),r]);
+      }
+    }
+  }
+  for(const node of document.body.children){
+    const sample=node.shadowRoot.querySelector('section > :first-child');
+    sample.hidden=true;
+    if(getComputedStyle(sample).display!=='none')issues.push([innerWidth,node.dataset.key,'hidden']);
+    sample.hidden=false;
+  }
+  return {issues,shapes};
+}
+async function browserChecks() {
+  const b=startChrome({args:['--disable-gpu','--disable-extensions','--disable-background-networking']});
+  try {
+    await b.ready;
+    const tab=await openTab(b);
+    const { frameTree }=await tab.call('Page.getFrameTree');
+    await tab.call('Page.setDocumentContent',{frameId:frameTree.frame.id,html:'<!doctype html><meta charset="utf-8"><body></body>'});
+    const errors=await tab.evaluate(mount,cases);
+    assert.deepEqual(errors.slice(0,15),[],'Every declaration should parse. '+JSON.stringify(errors.slice(0,6)));
+    const all=[];
+    for(const [width,height] of [[1440,900],[1024,760],[960,580],[820,940],[768,1024],[760,920],[600,430],[390,844],[320,640]]) {
+      await tab.call('Emulation.setDeviceMetricsOverride',{width,height,mobile:false,deviceScaleFactor:1});
+      const {issues,shapes}=await tab.evaluate(inspect);
+      all.push(...issues);
+      if(width===1440)assert.equal(new Set(Object.values(shapes).map(p=>p.join('/'))).size,8,JSON.stringify(shapes));
+    }
+    assert.equal(all.length,0,JSON.stringify(all.slice(0,30)));
+  } finally { await b.close(); }
+}
+
+try {
+  catalogue();
+  await files();
+  console.log('ok - '+cases.length+' starts, real catalog coverage, CLI replay, private new folders and link refusal');
+  if(!process.argv.includes('--no-browser')) {
+    await browserChecks();
+    console.log('ok - CSS, tracks, visible slots, eight title positions and bounds at nine widths');
+  }
+} finally {
+  fs.rmSync(root,{recursive:true,force:true,maxRetries:3});
+}

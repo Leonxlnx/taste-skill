@@ -33,6 +33,7 @@ for (const file of [
   'scripts/direct.mjs', 'scripts/look.mjs', 'scripts/style.mjs',
   'scripts/gradient.mjs', 'scripts/lib/gradient-engine.mjs', 'scripts/lib/gradient-board.mjs',
   'scripts/layout.mjs', 'scripts/lib/layout-engine.mjs', 'scripts/lib/layout-board.mjs',
+  'scripts/lib/frame-engine.mjs', 'scripts/lib/frame-sites.mjs', 'scripts/lib/frame-desk.mjs',
   'scripts/lib/style-catalogue.mjs', 'scripts/lib/style-history.mjs',
   ...['browser', 'deadline', 'files', 'help', 'look-assets', 'look-motion', 'look-page', 'look-report', 'look-task', 'proc', 'serve'].map(s => 'scripts/lib/' + s + '.mjs')
 ]) {

@@ -3,7 +3,7 @@
   Choose a layout in two short steps. Node 22+, no network.
     node <skill>/scripts/style.mjs portfolio "Alpine photo essays for magazine editors" --media photo
   Repeat with about five suitable IDs. Order has no effect on the draw.
-    node <skill>/scripts/style.mjs portfolio "Alpine photo essays for magazine editors" --media photo --from salon,horizon,proofs,library,cameo --type
+    node <skill>/scripts/style.mjs portfolio "Alpine photo essays for magazine editors" --media photo --from salon,horizon,proofs,library,cameo --start --type
 
   Use English or German facts, without names, private text or shell syntax.
   Kinds: site, product, portfolio, place, software (marketing), dashboard (the tool).
@@ -14,6 +14,8 @@
   --type when free to use a bundled Latin font
   --all lists every compatible approach instead of a short varied sample
   --from one or several comma-separated IDs evaluated against the actual brief
+  --start with --from writes a new .taste-skill/start/<id>/opening.html and
+    opening.css per draw. Adapt these responsive slots in the project stack.
   --count 1–8 distinct picks from that set. A single full-scene ID like horizon
     also supports several positions. --at low-left pins one such position.
   --seed 0–4294967295 repeats a run without history. To replay a specific result
@@ -185,10 +187,11 @@ export function style(kind, facts, options = {}) {
 export function printStyles(result) {
   if (result.options) return [
     ...result.options.map(r => r.id + '   ' + r.hint + (r.multiple ? ' (several works)' : '')),
-    'Keep about five that the subject, assets and task support. Repeat with --from id,id,...'
+    'Keep about five that the subject, assets and task support. Repeat with --from id,id,... --start'
   ].join('\n');
   return result.picks.map(p => [
     p.guide + '   --from ' + p.id + ' --seed ' + p.seed + (p.position ? ' --at ' + p.position : ''),
+    p.start && p.start.folder + '/opening.html and opening.css. ' + p.start.cue,
     (p.lead ? 'Lead with choice ' + p.lead + '. ' : '') + (p.aim || ''),
     p.opening, p.placement, p.navigation, p.turn, 'On a phone, ' + p.phone[0].toLowerCase() + p.phone.slice(1),
     p.link, p.prompt || p.material,
@@ -199,7 +202,7 @@ export function printStyles(result) {
 
 if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   try {
-    const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json'];
+    const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json', 'start'];
     const strings = ['media', 'from', 'seed', 'count', 'at', 'pool'];
     const { values, positionals } = parseArgs({
       allowPositionals: true, options: Object.fromEntries([...flags, ...strings]
@@ -210,7 +213,13 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
       if (!/^\d+$/.test(values[k])) throw Error('Pass a whole number to --' + k + '.');
       values[k] = Number(values[k]);
     }
+    if (values.start && values.from === undefined) throw Error('Use --start with --from after choosing suitable IDs.');
     const result = style(...positionals, values);
+    if (values.start) {
+      const { startFrames } = await import('./lib/frame-engine.mjs');
+      const files = startFrames(result.picks);
+      result.picks.forEach((p,i) => { p.start = files[i]; });
+    }
     console.log(values.json ? JSON.stringify(result) : printStyles(result));
   } catch (error) {
     console.error(error.code?.startsWith('ERR_PARSE_ARGS') ? 'Check style.mjs --help for supported flags.' : error.message);

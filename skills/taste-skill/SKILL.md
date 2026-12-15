@@ -14,49 +14,49 @@ hooks:
 
 # Taste Skill 2.6
 
-Preserve the brief, language, identity, stack, accessibility and behavior. Keep small edits local. Inspect before critique. Lead with the biggest fix. For an existing 2.5 kit build with an armed gate or an explicit kit request, follow [the kit workflow](references/kit.md) instead.
+Keep the brief, language, identity, stack, accessibility and behavior. Scope small edits. Critique what you see, biggest fix first. For an existing 2.5 kit build with an armed gate or an explicit kit request, follow [the kit workflow](references/kit.md) instead.
 
 ## Direction
 
 **Three seconds on a phone.** Name the offer. Keep place, date and price close. Show one next action. Defer other controls. Keep text alternatives. Write plain B2 English or the local language. Skip slogans and setup questions. Keep price conditions even in copied text. See [Taste Copywriting](references/writing.md).
 
-If available, inspect three peers on a phone and past the opening. What stays in place? What moves? Keep one useful relationship. Close the references. Invent a new composition around the material.
+When possible, study three peers on phones and past the opening. What stays as you scroll? Take one useful relationship. Close the references. Compose around your subject.
 
-Use licensed work and credit it. Preview assets with `node "<skill>/scripts/look.mjs" --assets <folder>`. See `sources.jpg`, `fonts.json` and `--help` for `--cover`.
+Credit licensed work. Preview with `node "<skill>/scripts/look.mjs" --assets <folder>`. See `sources.jpg`, `fonts.json` and `--help` for `--cover`.
 
-For a new layout with Node 22+, run from the project. Use this folder for `<skill>` and English or German facts. Omit names, secrets and shell syntax.
+New layout with Node 22+? Run from the project. `<skill>` is this folder. Use English or German facts without names, secrets or shell syntax.
 
 ```sh
 node "<skill>/scripts/style.mjs" <kind> "<trade, distinctive facts, desired action>"
 ```
 
-Use `dashboard` for tools or `software` for their marketing. Other kinds include `portfolio`, `product`, `place` and `site`. Add `--media photo|film|work|model|ui|data|type` for supplied material and `--single` for one image.
+Kinds include `portfolio`, `product`, `place`, `site`, `dashboard` for tools and `software` for their marketing. Add `--media photo|film|work|model|ui|data|type` for supplied material and `--single` for one image.
 
-Keep about five IDs the actual subject, task and assets support. Check `--all` if needed. Repeat with `--from id,id,...` and optionally `--type`. For equally strong subjects add `--pool N` in source order. The draw varies recent choices. Read only the returned guide. Adapt the composition. Reject any invented requirement. For variants add `--count 5`.
+Keep about five IDs that fit the actual task and material. Repeat with `--from id,id,... --start`. Add `--type` for fonts, `--count 5` for variants. Several equally strong subjects? Add `--pool N` and use the drawn number in source order.
 
-Without Node, sketch the opening at two sizes. Let the subject set type and navigation positions. Keep planning off the page.
+Read the named guide. Fill the returned HTML and CSS in your stack. Preserve the subject, title and menu positions at both sizes. Reshape around real content. Drop unneeded slots.
+
+Without Node, sketch those relationships at both sizes. Keep plans off the page.
 
 ## Build
 
 **Full websites, landing pages and portfolios.** Build at least **eight distinct sections** unless asked for less. Give each visitor question a different proof. Include the opening. Count a gallery, comparison, form or tool once. Exclude navigation, breaks, notes, credits, footer and dialogs.
 
-**Storyboard.** Solve the hardest question first. Show one constraint in context. Enlarge a detail midway.
+Align a line to the subject. Show a fact in action. Let the first scroll explain it. Reveal one constraint. Enlarge a detail midway.
 
-**Opening.** Align one line to an edge in the subject. Show a fact in action. Let the first scroll explain it.
+Show an example before input. Keep controls beside results. Carry choices to the final action and back to edit.
 
-Show a useful example before input. Keep controls and effects together on phones. Carry choices to the final action and back to edit. No invented tasks.
-
-**Software.** Show one result. Hide the title. Can you tell what the tool does? Carry that result into the demo. Defer charts and playback unless requested.
+**Software.** Does one result explain the tool with the title hidden? Carry it into the demo. Defer charts and playback unless requested.
 
 **Portfolio.** Show the maker’s role. Label proposals. Keep proportions, credits and contact. Browse by sight or name. Change viewpoint, distance and layout for the second project. Recheck the draft after editing.
 
-**Dashboard.** Start inside the task. Pair each answer with evidence. Put the effect of an edit beside the control. Keep labels, values and units together at reading size. Use supplied previews. Explain blocks. Reconcile filters and totals. Restore focus and position. No section quota.
+**Dashboard.** Open inside the task. Pair answers with evidence, edits with effects. Keep labels, values and units together at reading size. Use supplied previews. Explain blocks. Reconcile filters and totals. Restore focus and position. No section quota.
 
 **Motion.** Start complete. On long pages build one scroll transition. Keep the subject in view while its surroundings change. Tie the change to distance (CSS `view()` or a passive scroll listener). On input, animate the affected object. Keep one point fixed. Design the halfway frame. Reverse cleanly. Skip entrances. Keep native scroll, touch and keyboard. Reduced motion goes straight to the result.
 
 ## Finish
 
-- Check name, menu and heading together. Copy suggested font folders with OFL and link `font.css`. Check accents, letters and word gaps. Menu near 16px at native spacing. Aim for two headline lines even on phones.
+- Check name, menu and heading together. Copy fonts with OFL and link `font.css`. Check accents and word gaps. Menu near 16px at native spacing. Balance headings at both sizes.
 - Group with space. Drop decorative rules, invented logos and arrows. Avoid giant repeated names, accent italics, 01/02, eyebrows, uppercase mono labels, card trios, badges and glow. Serif for supplied identity or request only.
 - Take color from material or light. Save cream for visible surfaces. One-color icons. Avoid preset purple and neon. Match photo lighting and grade. Use original drawings or licensed assets. Keep illustration separate from photos.
 - Sync picture, controls and results. Label samples. Never invent claims, commands, terms, features or success.
@@ -65,6 +65,6 @@ Show a useful example before input. Keep controls and effects together on phones
 node "<skill>/scripts/look.mjs" index.html --kind <kind>
 ```
 
-Trusted local HTML or loopback only. For complete sites add `--full`. Open the previews under `.taste-skill/look/` or use project previews without Chromium. Inspect type and crops at full size. Count sections by sight. Recompose repeated splits. Check copied text. Compare the weakest view with a peer, then fix it.
+Trusted local HTML or loopback only. For complete sites add `--full`. Inspect `.taste-skill/look/` or project previews at full size. Check type, crops, copied text and section count. Rework familiar splits. Compare the weakest view to a peer and fix it.
 
 Test the main action and keyboard return. For trusted offline HTML try `--task steps.json --motion task`. Skip submissions, external links and downloads. See `--help` for examples, scroll and breakpoint checks. Report results and missing inputs.

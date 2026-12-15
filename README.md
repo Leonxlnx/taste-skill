@@ -234,10 +234,12 @@ Use `--at` only for text. The tool reserves a flat area at each size and reports
 
 ```bash
 node "<skill>/scripts/style.mjs" portfolio "Alpine photo essays for magazine editors" --media photo
-node "<skill>/scripts/style.mjs" portfolio "Alpine photo essays for magazine editors" --media photo --from salon,horizon,cameo,proofs,library --type
+node "<skill>/scripts/style.mjs" portfolio "Alpine photo essays for magazine editors" --media photo --from salon,horizon,cameo,proofs,library --start --type
 ```
 
 The second command draws one of your picks. Order is irrelevant. Read the one guide it names. Use `--count 5` for five directions together. For five ways to set type in one wide scene, try `--from horizon --count 5`. Each suggests a different title and menu position. Pin one with `--from horizon --at low-left`. Check where the words land on the actual subject at both sizes.
+
+**Start with real material.** `--start` writes `opening.html` and `opening.css` to a new folder under `.taste-skill/start/` for each draw. Open both as source. The HTML comments identify the slots to fill. Move the fragment and styles into your stack, keep the heading, subject and navigation in the suggested relationship, then try the narrow view. Remove any slot the brief does not need and adjust the grid with it. Supply the actual words, colors, images and behavior. A dashboard gets a task surface, with space for the controls and evidence that belong together.
 
 The local draw keeps up to ten sets of style, position, lead and font IDs each for sites and dashboards in the [temporary folder](SECURITY.md). Use `--fresh` or `TASTE_SKILL_RECENT=off` to skip this. A seed such as `--seed 17` also skips recent choices and repeats a run. Keep the same facts, material and flags.
 

@@ -7,6 +7,7 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 ## 2.6.0 - unreleased
 
 - Choose from 56 site and 20 dashboard directions with `style.mjs`. Shortlist ideas that fit the material and draw locally. Try eight title and menu positions on a single scene. Each result points to one of ten short guides.
+- Add `--start` to get an editable HTML fragment and responsive CSS for the selected site or dashboard. Repeated draws keep previous edits.
 - The original `direct.mjs` still gives one direction for the brief. It uses English or German facts, the page type and available material. Use `--series` for related sites and `--seed` to repeat a direction. To try a different opening, pass a previous 1440px layout report with `--against`.
 - The shorter guide covers websites, landing pages, products, portfolios and dashboards. A full site gets eight distinct sections by default. A dashboard follows its task. Installing the design skill alone includes the full writing guide. [Taste Copywriting](skills/taste-copywriting/SKILL.md) also works on its own.
 - Inspect local media with `look.mjs --assets`. Try a crop with `--cover` and sample a colour from the subject for the surrounding page. The compact package includes four local font families and their licenses.

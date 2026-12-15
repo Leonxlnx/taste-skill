@@ -21,6 +21,7 @@ jobs:
         run: |
           node tests/direct.mjs
           node tests/style.mjs
+          node tests/frame.mjs --no-browser
           node tests/layout.mjs --no-browser
           node tests/gradient.mjs --no-browser
           node tests/look.mjs --no-browser
