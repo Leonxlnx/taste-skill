@@ -268,6 +268,31 @@ export function inspectPage({ width, kind, full = false, offline = false }) {
     const range = document.createRange();
     const ys = [];
     const size = typeSize(el);
+    // CSS tracking applies twice between words. Measure the actual advance between carets,
+    // ignoring line breaks. This is a prompt to inspect the ink, not a font prescription.
+    let tight = false;
+    const checkGap = node => {
+      const s = css(node.parentElement), em = parseFloat(s.fontSize);
+      const tracking = parseFloat(s.letterSpacing) || 0, word = parseFloat(s.wordSpacing) || 0;
+      const change = tracking * 2 + word;
+      if (em < 28 || change >= -.1 * em || s.direction !== 'ltr' || s.writingMode !== 'horizontal-tb') return;
+      const caret = i => {
+        range.setStart(node, i);
+        range.collapse(true);
+        return range.getBoundingClientRect();
+      };
+      for (const m of node.data.slice(0, 200).matchAll(/\p{Script=Latin}[ \u00a0](?=\p{Script=Latin})/gu)) {
+        const i = m.index + m[0].length;
+        const left = caret(i - 1), right = caret(i);
+        if (left.height < .85 * em || Math.abs(left.y - right.y) > 1) continue;
+        const gap = right.x - left.x + tracking;
+        if (gap < .07 * em && gap < .36 * (gap - change)) {
+          review('word-gap', el, 'Words may run together. Check the letters at full size. Ease tracking or restore word spacing.');
+          tight = true;
+        }
+        break;
+      }
+    };
     const wraps = () => {
       const boxes = [...range.getClientRects()].filter(r => r.width > 0);
       return boxes.some(r => Math.abs(r.top - boxes[0].top) > size * .55);
@@ -286,6 +311,7 @@ export function inspectPage({ width, kind, full = false, offline = false }) {
       if (!node.data.trim()) continue;
       range.selectNodeContents(node);
       const lines = range.getClientRects();
+      if (!tight && size >= 28 && lines.length) checkGap(node);
       if (lines.length > 1 && css(node.parentElement).hyphens !== 'auto') {
         for (const m of node.data.slice(0, 400).matchAll(/[\p{Script=Latin}\p{M}]{3,}/gu)) {
           if (node.data[m.index - 1] === '\u00ad') continue;

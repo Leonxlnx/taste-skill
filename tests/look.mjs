@@ -815,6 +815,11 @@ try {
       '<h2 id="length" style="font:30px monospace;width:6ch">Over 9 cm</h2>' +
       '<h2 id="end">Until <b>10</b><br>Uhr</h2><h2>At 20&nbsp;€</h2>' +
       '<h2>Open<br>12 mm</h2><h2>Over 2<br>nights</h2>' +
+      '<h2 id="tight" style="font:40px Arial;word-spacing:-.24em;letter-spacing:-.02em">Im Haus</h2>' +
+      '<h2 id="tracked" style="font:40px Arial;letter-spacing:-.12em">Im&nbsp;Haus</h2>' +
+      '<h2 id="room" style="font:40px Arial;letter-spacing:-.05em">Im Haus</h2>' +
+      '<h2 id="wrap" style="font:40px Arial;letter-spacing:-.12em;width:2em">Im Haus</h2>' +
+      '<h2 style="font:35px Arial;letter-spacing:-.13em">東京 京都</h2>' +
       '<p id="stack" style="font:42px/1 Arial">A real<br>page<br>title</p>' +
       '<button style="font-size:52px">Preview <i>work</i></button></main>');
     await run(['type.html', '--quick', '--name', 'type'], 0);
@@ -825,6 +830,7 @@ try {
       assert.deepEqual(by('italic').map(f => f.where), ['#display']);
       assert.deepEqual(by('ordinal'), [], 'preserve data');
       assert.deepEqual(by('split-word').map(f => f.where), ['#line']);
+      assert.deepEqual(by('word-gap').map(f => f.where), ['#tight', '#tracked']);
       assert.deepEqual(by('unit').map(f => f.where), ['#length', '#end']);
       assert.deepEqual(by('headline').map(f => f.where), ['#stack'], 'check web type and leave artwork alone');
       assert(view.shape.heading[3] > 4 && view.shape.question && view.shape.numbered, 'use the display line for composition, skip big readouts');
