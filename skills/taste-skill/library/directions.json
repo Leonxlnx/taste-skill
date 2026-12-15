@@ -177,57 +177,57 @@
       "id": "commission",
       "cues": ["commissions", "commissioned", "commercial", "campaigns", "identity", "branding", "auftrag", "kunden", "brand identity", "client work", "client projects", "studio work", "visual identity"],
       "makers": ["art director", "graphic designer", "graphic designers", "exhibition design", "art direction", "brand designer", "visual identity designer"],
-      "join": "Find the maker's detail where a customer uses it.",
-      "idea": "Show the work in use. Trace one decision from the brief to its smallest application.",
-      "test": "Can a client see who did what and ask for similar work?"
+      "join": "Show the maker's detail in use.",
+      "idea": "Follow one design decision from the brief to its smallest use.",
+      "test": "Can clients see who did what and ask for similar work?"
     },
     {
       "id": "contact-sheet",
       "cues": ["photograph", "photographs", "portrait", "documentary", "prints", "portraits", "photos"],
       "makers": ["photographer", "photographers", "photography", "fotograf", "fotografin", "fotografie", "architekturfotograf", "architekturfotografin"],
-      "join": "Let one shot set the edge of the next. Keep whole views close.",
-      "idea": "Open on a strong shot. Widen to a group worth comparing. Keep proportions.",
-      "test": "Check phone crops. Return to the same spot on close."
+      "join": "Join shots along one edge. Keep whole views close.",
+      "idea": "Open on one shot. Widen to a group worth comparing. Keep proportions.",
+      "test": "Check phone crops. Restore position on close."
     },
     {
       "id": "built",
       "cues": ["architecture", "buildings", "interiors", "public space", "architects office", "architektur", "gebäude"],
       "makers": ["architect", "architects", "architekt", "architekten", "architekturbüro", "architektin", "architektinnen", "architectural practice", "architectural studio", "architectural models", "architectural drawings", "landscape design"],
-      "join": "Keep the entrance in view as you approach.",
-      "idea": "Approach the building from the site to a door to a detail someone touches.",
-      "test": "Trace the same room in each view. Keep credits. Distinguish plans from built work.",
+      "join": "Keep the door in sight.",
+      "idea": "Approach from the site to a door to a detail someone touches.",
+      "test": "Trace one room. Credit the team. Separate plans from built work.",
       "studies": [
         {
           "key": "section",
-          "test": "Without plans or images, draw a section through one activity at human scale. Label it a study. Never pass it off as the client's actual building."
+          "test": "Without plans or images, draw a section through one activity at human scale. Label it a study. Avoid claims about the real building."
         },
         {
           "key": "route",
-          "test": "Without plans or images, look down into a sunlit, open-top scale model. Trace one person’s route. Label it a study of use, never the actual building."
+          "test": "Without plans or images, trace a visitor through a sunlit, open-top scale model. Label it a study of use. Avoid claims about the site."
         },
         {
           "key": "meeting",
-          "study": "Open on simultaneous views of one space from opposite sides. Put the project names along the join. Let the visitor move that edge.",
-          "idea": "Give two people conflicting needs in the same room. Show the decision that lets both use it. Look at its consequences from each side.",
-          "test": "Without images, draw from both eye heights in the same light. Label the views as studies, never records of the actual building."
+          "study": "Show one space from opposite sides. Put names along the join. Let visitors slide it.",
+          "idea": "Show how two people with conflicting needs share a room. Check both sides.",
+          "test": "Without images, draw from both eye heights in the same light. Label both as studies. Never imply built work."
         },
         {
           "key": "light",
-          "study": "Show the same space at two times. Use a moving edge of light to reveal who gets to use it and when.",
-          "idea": "Build the identity around one change in the daily life of this place. Follow the people who make that change happen.",
-          "test": "Without plans or images, draw a study of changing occupancy from one fixed viewpoint. Mark it as illustrative. Avoid claims about actual daylight."
+          "study": "Reveal two uses of one room at different hours with a moving edge of light.",
+          "idea": "Follow the people behind one daily change of use.",
+          "test": "Without plans or images, draw a study of changing occupancy from one viewpoint. Label it illustrative. Avoid daylight claims."
         },
         {
           "key": "joint",
-          "study": "Begin close enough to see the join between two materials. Let that line divide the page and open out into a whole project.",
-          "idea": "Follow a construction decision from one small joint to its effect on a person using the space. Show why it matters at both distances.",
-          "test": "Without plans or images, draw a detail study that can be taken apart. Label it a proposal. Never imply this is the actual construction."
+          "study": "Let the join between materials divide the page. Pull back to the whole project.",
+          "idea": "Follow one joint to its effect on a person. Show why it matters at both distances.",
+          "test": "Without plans or images, draw a detail study that comes apart. Label it a proposal. Never imply built work."
         },
         {
           "key": "arrival",
-          "study": "Enter at the eye level of a first visitor. Let an opening frame the project name, then pass through it into a room.",
-          "idea": "Give that visitor a specific reason to be here. Make the way they find the right place reveal the architect’s hand.",
-          "test": "Without plans or images, suggest depth with a succession of openings in one material. Label it a wayfinding study, never the actual site."
+          "study": "Enter at eye level. Frame the name in an opening. Move through to the room.",
+          "idea": "Give a first visitor a reason to be here. Show how the design helps them find their way.",
+          "test": "Without plans or images, layer openings in one material for depth. Label it a wayfinding study. Never imply built work."
         }
       ]
     },
@@ -235,81 +235,81 @@
       "id": "listening",
       "cues": ["audio", "music", "sound", "field recordings", "recordings", "podcasts", "klang", "musik", "hörspiel", "songs"],
       "makers": ["composer", "sound designer", "sound design", "sounddesign", "komponist", "komponistin", "music producer", "musician"],
-      "join": "Let a sound change the scene. Hold the playhead.",
-      "idea": "Show what the sound was made for. Change that scene on one beat. Save waveforms for seeking.",
-      "test": "Start silent. Check sync after a seek or layer change."
+      "join": "Change scenes on a beat. Hold the playhead.",
+      "idea": "Show the scene the sound was made for. Change it on one beat. Save waveforms for seeking.",
+      "test": "Start silent. Check sync after seeking or switching layers."
     },
     {
       "id": "reel",
       "cues": ["reel", "film", "animation", "motion", "moving image", "shorts", "video", "films", "directing", "short film", "short films", "documentary film", "documentary films"],
       "makers": ["film director", "filmmaker", "filmmakers", "animator", "showreel", "cinematography", "regie", "music videos", "film production", "film editor", "motion designer"],
-      "join": "Match the final cut to the next view.",
-      "idea": "Open on the strongest frame. Browse at the pace of a cut. Allow pause, seek and a jump to credits.",
-      "test": "Check the still. Play sound on request. Allow skipping."
+      "join": "Match the last cut to the next view.",
+      "idea": "Open on the best frame. Cut between works. Allow pause, seek and a jump to credits.",
+      "test": "Check stills. Sound on request. Allow skips."
     },
     {
       "id": "archive",
       "cues": ["years", "archive", "retrospective", "collection", "index", "catalog", "catalogue", "many projects", "directory", "database", "archiv", "jahre"],
-      "join": "Preserve proportions. Leave neighbors in reach.",
-      "idea": "Sort by a detail clients remember. Show range, then open a rare piece in place.",
-      "test": "Find a job, try its neighbor and return. Check filters and position."
+      "join": "Keep proportions and nearby works.",
+      "idea": "Sort by a detail clients remember. Show range. Open a rare piece in place.",
+      "test": "Find a job, try its neighbor and return. Keep filters and position."
     },
     {
       "id": "process",
       "cues": ["draft", "drafts", "sketch", "sketches", "process", "research", "concept", "iterations", "prototype", "case study", "collaboration", "prozess", "entwurf"],
-      "join": "Align a changed detail across two stages.",
-      "idea": "Start with the finish. Reveal an earlier state of one detail in place.",
-      "test": "Can a client see why the change mattered?"
+      "join": "Align one detail across stages.",
+      "idea": "Show the finish. Reveal an earlier state of one detail in place.",
+      "test": "Can a client see why the edit mattered?"
     },
     {
       "id": "wayfinding",
       "cues": ["wayfinding", "signage", "draw signs", "design signs", "designs signs", "signs for public places", "public signs", "sign systems", "directional signs", "environmental graphics", "beschilderung", "leitsystem", "leitsysteme", "wegeleitung"],
       "makers": ["wayfinding designer", "wayfinding studio", "sign designer", "sign designers", "designer of signs", "sign design", "signaletik"],
-      "join": "Read the sign from the first point of decision.",
-      "idea": "Show the first sign at eye level. Follow one mark on it to the next turn.",
+      "join": "Read the sign at the first turn.",
+      "idea": "Start at eye level. Follow one mark on a sign to the next turn.",
       "test": "Can you get there? Read the smallest sign on a phone."
     },
     {
       "id": "specimen",
       "cues": ["typeface", "typography", "letterforms", "font", "foundry", "fonts", "schrift", "typografie"],
       "makers": ["lettering", "type design", "type designer", "type foundry", "schriftgestalter"],
-      "join": "Align one letter at two sizes. What appears up close?",
-      "idea": "Start on one letter. Pull back to that letter in a word people actually use.",
-      "test": "Try a long name, punctuation, missing glyph, touch and keys."
+      "join": "Align one letter at two sizes.",
+      "idea": "Start on a letter. Pull back to its place in a common word.",
+      "test": "Test a long name, punctuation, missing glyphs, touch and keys."
     },
     {
       "id": "sequence",
       "cues": ["publishing", "book", "books", "spreads", "foldout", "editorial", "magazines", "magazine", "print", "illustration", "zine", "editions", "publishing house", "verlag", "buch", "posters", "album covers"],
       "makers": ["illustrator", "illustrators", "illustratorin", "book designer", "editorial designer", "print studio", "book design"],
-      "join": "Place the next work where a line in this one points.",
-      "idea": "Turn the page around one fixed edge. Let the next picture change how you read the first.",
+      "join": "Follow a line into the next work.",
+      "idea": "Turn around one fixed edge. Let the next image change how you read the first.",
       "test": "Keep credits with each piece as the pair stacks."
     },
     {
       "id": "evidence",
       "cues": ["ux", "user experience", "interface", "interaction", "software", "produktdesign", "app design", "ui ux", "user research", "ui design", "case studies"],
       "makers": ["product designer", "ux designer", "developer", "product design", "produktdesigner", "produktdesignerin"],
-      "join": "Keep one item in view across the edit. Name the designer's role.",
-      "idea": "Pair the decision with its effect. Let visitors try the change where possible.",
-      "test": "Can they see the edit? Verify claims about results."
+      "join": "Track one item through the edit. Credit the role.",
+      "idea": "Show a decision and its effect. Let visitors try the change.",
+      "test": "Is the edit visible? Verify claims."
     },
     {
       "id": "distance",
       "cues": [],
-      "idea": "Show the range from afar. Follow one piece close enough to judge the finish.",
-      "test": "Can you reach another project directly without guessing a gesture?"
+      "idea": "Show range. Move in close enough to judge one finish.",
+      "test": "Reach the next project without guessing a gesture."
     },
     {
       "id": "argument",
       "cues": [],
-      "idea": "Lead with work that earns the next job. Follow with a piece showing a different skill.",
-      "test": "Can you tell what they do from the work?"
+      "idea": "Lead with work that earns the next job. Then show another skill.",
+      "test": "Is the trade clear from the work?"
     },
     {
       "id": "credit",
       "cues": [],
-      "idea": "Lead with the strongest work. Show who did what at the point of use. Keep contact close.",
-      "test": "Can you spot their role? Never guess a credit."
+      "idea": "Show the best work with roles and contact in reach.",
+      "test": "Is the role clear? Never guess a credit."
     }
   ],
   "dashboard": [
@@ -414,82 +414,82 @@
     {
       "id": "threshold",
       "cues": ["interior", "interiors", "restaurant", "cafe", "bakery", "room", "rooms", "hotel", "gallery", "workshop", "café", "zimmer", "räume"],
-      "join": "Use a real entrance to connect two views if available.",
-      "idea": "With real views, follow a familiar edge from the entrance to a reason to come inside. Otherwise start with the visit itself.",
-      "test": "Check place, season and scale. Never invent the view."
+      "join": "Join views at a real entrance.",
+      "idea": "Follow an edge from the entrance to a reason to come inside. Without real views, start with the visit.",
+      "test": "Check place, season and scale. Never invent a view."
     },
     {
       "id": "menu",
       "cues": ["menu", "ingredients", "seasonal", "dishes", "kitchen", "bakery", "specials", "produce", "makers", "bread", "lunch", "speisekarte", "küche"],
-      "join": "Pair each choice at the counter with its price.",
-      "idea": "Move close to one local product. Show what goes with it. Price each item.",
-      "test": "Can a newcomer choose and plan a visit without the description?"
+      "join": "Price each choice at the counter.",
+      "idea": "Move close to a local product. Show what goes with it. Price both.",
+      "test": "Can a newcomer choose and plan a visit?"
     },
     {
       "id": "calendar",
       "cues": ["festival", "events", "exhibition", "performances", "program", "programme", "concert", "talks", "schedule", "workshops", "conference", "event dates", "dates", "termine", "veranstaltungen", "programm", "ausstellung"],
-      "join": "Keep date and time with the event in both views.",
-      "idea": "Give the activity room to show why it is worth going. Carry the event into the plan.",
+      "join": "Keep date and time with the event.",
+      "idea": "Show why the activity is worth the trip. Carry that event into the plan.",
       "test": "Check day, time, place and tickets on phones. Never assume availability."
     },
     {
       "id": "stay",
       "cues": ["stay", "accommodation", "lodge", "guesthouse", "hotel", "cabin", "sleep", "overnight", "ferienwohnung", "übernachtung", "pension", "room rate", "double room", "family room", "lodging", "nights", "sleeps", "per night"],
-      "join": "Carry the room choice through booking.",
-      "idea": "Compare rooms from one angle. Show the difference in a guest's terms.",
-      "test": "Keep guests, room and rate basis together. Never invent dates, rates or bookings."
+      "join": "Keep the room choice through booking.",
+      "idea": "Compare rooms from one angle. What changes for guests?",
+      "test": "Keep guests, room and rate basis together. Never invent rates, dates or bookings."
     },
     {
       "id": "route",
       "cues": ["trail", "walk", "route", "hiking", "train", "trip", "station", "island", "park", "river", "tour route", "wandern", "ausflug", "weg"],
       "join": "Reveal the destination at a real turn.",
-      "idea": "Lead the way in order. Connect each change of place to the next decision.",
-      "test": "Can you follow the route by landmarks without a map?"
+      "idea": "Connect each turn to the next decision in order.",
+      "test": "Can you follow landmarks without a map?"
     },
     {
       "id": "time",
       "cues": ["sunset", "hours", "open", "morning", "evening", "afternoon", "season", "night", "sunrise", "opening", "geöffnet", "uhr", "abend"],
-      "join": "Distinguish two times by light or availability.",
-      "idea": "Show how the place changes while open. Help visitors choose when to go.",
-      "test": "Check closures and midnight. Skip live status if local hours or exceptions are unknown."
+      "join": "Vary light or availability by time.",
+      "idea": "Show what changes while open. Help visitors pick a time.",
+      "test": "Check closures and midnight. Live status needs verified local hours and exceptions."
     },
     {
       "id": "membership",
       "cues": ["membership", "class", "classes", "training", "course", "lesson", "lessons", "school", "schule", "kurs", "learn", "lernen", "fitness", "club", "kurse", "verein", "yoga", "training session", "memberships"],
       "join": "Show a first visit beside the step to join.",
-      "idea": "Pair a moment in the first session with what it takes to join.",
-      "test": "Can a newcomer choose a session and understand the commitment?"
+      "idea": "Show a first session and what it takes to join.",
+      "test": "Can a newcomer pick a session and see the commitment?"
     },
     {
       "id": "venue",
       "cues": ["wedding", "hire", "venue", "gathering", "capacity", "events space", "mieten", "gruppen", "private hire", "private room", "group booking", "group size", "hire the space"],
-      "join": "Show what a particular group can fit in the room.",
-      "idea": "Fit a group into the real space. Keep headcount and requirements in the enquiry.",
+      "join": "Show how a group fits the room.",
+      "idea": "Fit a group in the real space. Keep headcount and needs in the enquiry.",
       "test": "Check capacity and availability separately. Label rough plans."
     },
     {
       "id": "repair",
       "cues": ["repair", "repairs", "repairing", "mechanic", "mechanics", "reparatur", "reparaturen", "fahrradwerkstatt"],
-      "join": "Show which work can start on arrival and what needs an appointment.",
-      "idea": "Show the part that changes. Keep terms beside the price.",
-      "test": "Make timing clear. What can the visitor count on and what must they confirm?"
+      "join": "Separate walk-ins from work by appointment.",
+      "idea": "Show what changes. Keep terms beside the price.",
+      "test": "What can start on arrival? What needs confirmation?"
     },
     {
       "id": "local",
       "cues": [],
-      "idea": "Use a local landmark to give directions. Without a verified view lead with the address, hours or programme.",
+      "idea": "Guide visitors by a verified landmark. Otherwise lead with address, hours or programme.",
       "test": "Could a visitor find the place?"
     },
     {
       "id": "invitation",
       "cues": [],
-      "idea": "Show what makes the trip worthwhile. Keep planning details close.",
-      "test": "Can someone forward the essentials without explaining the site?"
+      "idea": "Show what makes the trip worthwhile. Keep plans close.",
+      "test": "Can a visitor forward the essentials?"
     },
     {
       "id": "human-scale",
       "cues": [],
-      "idea": "Pull back from something a guest can touch. Stop where they can make a choice.",
+      "idea": "Pull back from a detail guests can touch. Stop at a choice.",
       "test": "Use one view if the pair could show different places. Try the action on a phone."
     }
   ],
