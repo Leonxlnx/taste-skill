@@ -8,6 +8,7 @@
   --invent only without assets for an open product shape, industry-neutral software demo
     or explicitly requested portfolio graphic study.
   --pool 2–100 equally strong subjects, in brief or contact sheet order from 1. Skip dashboards.
+    For requested portfolio studies with --invent, assign a technique to up to three subjects.
   --type suggests a Latin font unless media is type. Copy its folder with OFL.txt, link
     font.css and set font-family with fallbacks for your language.
   --series N numbers sibling projects from 1. Rotate views within a family before repeating.
@@ -315,18 +316,18 @@ const revisions = [
 // Invent only what the brief leaves open.
 const sources = {
   portfolio: [
-    "Overprint two light inks. Only the overlap reveals the important detail. Separate the inks on the next sheet.",
-    "Plot the path of a tool used on this job. Make the actual trace the only graphic. Sample the tool's color.",
-    "Start with a patch of worn material at arm's length. Enlarge one nick into the edge that gives the letters room.",
-    "Cut one familiar silhouette out of the sheet. Use the color showing through from behind to point to a second reading.",
-    "Use the inside of a familiar object. Unroll the parts in the order someone uses them. Give one piece a warm shadow.",
-    "Draw the effect of this subject on its surroundings. Leave the cause outside the frame until the next view.",
-    "Let the length of a real action set the width of each field of color. Interrupt it at the moment of change.",
-    "Imagine one pigment soaking through paper. A shape on the front becomes an unexpected second image on the back.",
-    "Use only type and a pale ground. Make the spacing of one short phrase follow the action. Keep the rest still.",
-    "Light one small, specific object from the side. Give the shadow most of the sheet. Aim it at a useful word.",
-    "Make the gaps between close details form a second subject from across the room. Keep one clean edge at both scales.",
-    "Use a printer's single block in one ink. Rotate it between impressions so the sequence visibly changes direction."
+    'Reveal the subject only where two pale inks overlap.',
+    'Draw only the path a hand takes. Use one ink.',
+    'Enlarge one worn edge until it shapes the title.',
+    'Cut a window through the type to reveal a second word.',
+    'Unfold the subject in the order someone uses it.',
+    'Show what moved by the gap it left.',
+    'Widen a band of color where the pace slows.',
+    'Let the reverse side show through one word in print.',
+    'Space one word to match the action. Hold the rest still.',
+    'Cast a long shadow across a useful word.',
+    'Shape a second image from the gaps between letters.',
+    'Rotate a single printing block after each impression.'
   ],
   product: [
     'Two unequal masses balanced on a narrow waist. Trace the outline against a chalk wall at noon.',
@@ -385,11 +386,19 @@ const evidence = {
   'focus': 'one selection back in context'
 };
 
-function invention(kind, seed, variant, id) {
+function invention(kind, seed, variant, id, pool, lead) {
   const choices = sources[kind];
   if (!choices) return;
-  const source = ranked(choices, 'source\n' + seed, s => kind === 'software' ? choices.indexOf(s) : s)[variant % choices.length];
-  if (kind === 'portfolio') return 'Only for a requested graphic study. Label the proposal. Keep it legible in use. ' + source;
+  const queue = ranked(choices, 'source\n' + seed, s => kind === 'product' ? s : choices.indexOf(s));
+  const at = i => queue[(variant % queue.length + i) % queue.length];
+  if (kind === 'portfolio') {
+    const rule = 'Only for a requested graphic study. Label each proposal. ';
+    if (!pool) return rule + at(0);
+    // Always include the lead. Give each piece its own technique in brief order.
+    const group = Array.from({ length: Math.min(pool, 3) }, (_, i) => (lead - 1 + i) % pool + 1);
+    return rule + 'In brief order. ' + group.sort((a, b) => a - b).map((n, i) => n + '. ' + at(i)).join(' ');
+  }
+  const source = at(0);
   return kind === 'product'
     ? 'For a fictional design only, commit to this silhouette and setting. Show use without the obvious prop. ' + source
     : 'Show ' + evidence[id] + ' at cover size. Label the example. If free to invent a demo, try ' + source + '.';
@@ -577,7 +586,8 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
     media === 'photo' && !['dashboard', 'software'].includes(kind) ? photos : studies[kind];
   // Keep these slots stable when their instructions change.
   const frames = ranked(modes, 'view\n' + project, s => modes.indexOf(s));
-  const prompt = invent && !choice.studies && invention(kind, project, variant, choice.id);
+  const lead = pool && (hash('lead\n' + project) % pool + variant % pool) % pool + 1;
+  const prompt = invent && !choice.studies && invention(kind, project, variant, choice.id, pool, lead);
   const frame = frames[variant % frames.length];
   // Supplied material takes priority.
   const examples = !media && choice.studies;
@@ -587,7 +597,7 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
   const study = typeof frame === 'string' ? frame + sample :
     (media === 'data' || media === 'ui') ? frame.scene : frame.scene + ' ' + frame.surface;
   return {
-    ...(pool && { lead: (hash('lead\n' + project) % pool + variant % pool) % pool + 1 }),
+    ...(lead && { lead }),
     kind, id: choice.id, cues: choice.hits.slice(0, 3), idea: example?.idea || choice.idea,
     ...(other && { link: { id: other.id, text: other.join } }),
     study: example?.study || study, ...(prompt && { prompt }),

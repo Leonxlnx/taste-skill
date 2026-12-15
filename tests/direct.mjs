@@ -793,20 +793,40 @@ for (const kind of ['software', 'dashboard'])
 // existing architecture studies. Never suggest new work alongside assets.
 const studiesOnly = 'Print studio proposing books for a museum and signs for a ferry pier';
 const experiments = new Map();
+const graphicIntro = 'Only for a requested graphic study. Label each proposal. ';
+const introGroup = graphicIntro + 'In brief order. ';
 for (let seed = 0; seed < 360; seed++) {
   const ordinary = direct('portfolio', studiesOnly, { type: true, seed, pool: 3 });
   const { prompt, ...same } = direct('portfolio', studiesOnly, { type: true, seed, pool: 3, invent: true });
   assert.deepEqual(same, ordinary);
   assert(!ordinary.prompt);
-  assert.match(prompt, /requested graphic study.*proposal/i);
+  const single = variant => direct('portfolio', studiesOnly, { seed, variant, invent: true }).prompt;
+  const methods = [0, 1, 2].map(variant => single(variant).slice(graphicIntro.length));
+  assert.equal(new Set(methods).size, 3);
+  assert.equal(prompt, introGroup + methods.map((m, i) => (i + 1) + '. ' + m).join(' '));
   assert.equal(printDirection({ ...same, prompt }).split('\n').filter(line => line === prompt).length, 1);
-  experiments.set(prompt, (experiments.get(prompt) || 0) + 1);
+  const one = single(0);
+  assert(one.startsWith(graphicIntro));
+  experiments.set(one, (experiments.get(one) || 0) + 1);
 }
 assert.equal(experiments.size, 12);
 assert(Math.max(...experiments.values()) < 50);
 const variations = Array.from({ length: 12 }, (_, variant) =>
   direct('portfolio', 'a graphic poster', { invent: true, seed: 11, variant }).prompt);
 assert.deepEqual(new Set(variations), new Set(experiments.keys()));
+const graphicsOptions = { invent: true, seed: 19 };
+for (const pool of [2, 3, 5, 100]) {
+  for (const variant of [...Array.from({ length: pool }, (_, i) => i), Number.MAX_SAFE_INTEGER]) {
+    const { lead, prompt } = direct('portfolio', studiesOnly, { ...graphicsOptions, pool, variant });
+    const indexes = Array.from(prompt.matchAll(/ (\d+)\. /g), m => +m[1]);
+    assert(indexes.includes(lead));
+    assert.equal(new Set(indexes).size, Math.min(3, pool));
+    assert(indexes.every((n, i) => n > (indexes[i - 1] || 0) && n <= pool));
+    const methods = prompt.slice(introGroup.length).split(/\d+\. /g).slice(1).map(s => s.trim());
+    assert.equal(new Set(methods).size, indexes.length);
+    assert(methods.every(m => experiments.has(graphicIntro + m)));
+  }
+}
 for (const media of ['work', 'photo', 'model', 'film', 'type', 'ui', 'data']) {
   assert.throws(() => direct('portfolio', studiesOnly, { media, invent: true }), /--media/);
   const original = printDirection(direct('portfolio', studiesOnly, { media }));
@@ -816,6 +836,9 @@ assert.deepEqual(direct('portfolio', studio, { seed: 13, invent: true }), feld);
 const graphics = run('portfolio', studiesOnly, '--invent', '--json', '--seed', '18');
 assert.equal(graphics.status, 0, graphics.stderr);
 assert(experiments.has(JSON.parse(graphics.stdout).prompt));
+const trio = run('portfolio', studiesOnly, '--invent', '--pool', '3', '--json', '--seed', '19');
+assert.equal(trio.status, 0, trio.stderr);
+assert.deepEqual(JSON.parse(trio.stdout), direct('portfolio', studiesOnly, { ...graphicsOptions, pool: 3 }));
 assert.equal(run('portfolio', studiesOnly, '--invent', '--media', 'work').status, 2);
 
 // A still tied to the visitor’s action is more useful than generic playback
@@ -889,6 +912,8 @@ for (const [kind, rows] of Object.entries(directions)) {
   if (['site','product'].includes(kind)) studies.push(...sizeFrames.keys());
   const details = [];
   if (kind === 'software') details.push([...evidence.values()].sort(bySize)[0] + [...subjects].sort(bySize)[0]);
+  if (kind === 'portfolio') details.push(introGroup + variations.map(s => s.slice(graphicIntro.length))
+    .sort(bySize).slice(0, 3).map((s, i) => (98 + i) + '. ' + s).join(' '));
   if (kind === 'dashboard') details.push(direct(kind, edit, { media: 'photo' }).material);
   if (kind === 'site') {
     studies.push(...galleryFrames.keys());
