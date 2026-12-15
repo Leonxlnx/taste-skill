@@ -530,6 +530,27 @@ try {
         assert(!JSON.stringify(hints).includes('secret-item'));
         return hints;
       };
+      const targets = async (control, cover = '') => {
+        await call('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: false });
+        await call('Page.setDocumentContent', { frameId: frameTree.frame.id, html: title + css +
+          '<style>#hit{display:block;width:120px;height:40px;padding:0;border:0;margin:20px;position:relative}' +
+          '#hit.small{height:18px}#hit.big:before{content:"";position:absolute;inset:-9px}#art{position:absolute;inset:0}</style>' +
+          control + cover });
+        const expression = '(' + inspectPage.toString() + ')({width:390})';
+        const reply = await call('Runtime.evaluate', { expression, returnByValue: true });
+        assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
+        return reply.result.value.findings.filter(f => ['covered','touch'].includes(f.code)).map(f => [f.code, f.where]);
+      };
+      const target = '<button id="hit"><span>Menu</span></button>';
+      assert.deepEqual(await targets(target), []);
+      assert.deepEqual(await targets(target, '<div id="art"></div>'), [['covered', '#hit']]);
+      assert.deepEqual(await targets(target, '<div id="art" style="pointer-events:none"></div>'), []);
+      assert.deepEqual(await targets(target, '<div id="art" style="width:60px"></div>'), []);
+      assert.deepEqual(await targets(target, '<div id="art" role="dialog" aria-modal="true"></div>'), []);
+      assert.deepEqual(await targets('<input id="hit"><label for="hit" id="art">Name</label>'), []);
+      assert.deepEqual(await targets('<button id="hit" class="small">Edit</button>'), [['touch', '#hit']]);
+      assert.deepEqual(await targets('<button id="hit" class="small big">Edit</button>'), []);
+      console.log('ok - find blocked controls and count working touch padding outside the border');
       const beside = (gap, copy = 'secret-item', other = '') =>
         '<main style="display:flex;align-items:center">' +
         '<h1 id="cover" style="font:60px/1 Arial;margin:0 ' + gap + 'px 0 0">Ship <span>today</span></h1>' +

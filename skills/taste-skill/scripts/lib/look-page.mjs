@@ -102,6 +102,14 @@ export function inspectPage({ width, kind, full = false, offline = false }) {
     } else if (href === '#' || !href || /^javascript:/i.test(href))
       review('placeholder', a, 'Check this control leads somewhere. Use a button for an in-page action.');
   }
+  // A positioned illustration can cover the entire menu even when every box
+  // fits. Probe only controls in full view. A label can also receive the tap.
+  const hit = (el, x, y) => {
+    const top = document.elementFromPoint(x, y);
+    if (!top) return;
+    if (el.contains(top) || top.closest('label')?.control === el) return true;
+    if (!top.contains(el) && !top.closest('dialog[open],[aria-modal="true"],[popover]')) return false;
+  };
   for (const el of actions.slice(0, 800)) {
     if (el.closest('[inert],[aria-hidden="true"]')) continue;
     const labelBy = el.getAttribute('aria-labelledby')?.split(/\s+/).some(id => {
@@ -115,8 +123,17 @@ export function inspectPage({ width, kind, full = false, offline = false }) {
     if (!el.matches(':disabled,[aria-disabled="true"]') && el.matches(controls) &&
         el.tabIndex < 0 && !el.closest('[role="toolbar"],[role="menu"],[role="tablist"],[role="grid"],[role="radiogroup"]'))
       review('keyboard', el, 'Check this control is reachable by keyboard.');
-    if (width <= 390 && el.matches(controls) && Math.min(rect(el).width, rect(el).height) < 24 &&
-        !el.matches(':disabled,[type="radio"],[type="checkbox"]'))
+    if (el.matches(':disabled,[aria-disabled="true"]')) continue;
+    const r = rect(el), x = r.x + r.width / 2, y = r.y + r.height / 2;
+    const inside = r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= height;
+    const cross = (w, h, expected) => [-1, 1].every(d =>
+      hit(el, x + d * w, y) === expected && hit(el, x, y + d * h) === expected);
+    if (inside && Math.min(r.width, r.height) >= 14 && css(el).pointerEvents !== 'none' &&
+        el.checkVisibility({ opacityProperty: true }) && hit(el, x, y) === false && cross(r.width / 3, r.height / 3, false))
+      review('covered', el, 'Another layer covers the center and sides of this control. Check its positioned parent, stacking and pointer events.');
+    if (width <= 390 && el.matches(controls) && Math.min(r.width, r.height) < 24 &&
+        !el.matches('[type="radio"],[type="checkbox"]') &&
+        !(inside && hit(el, x, y) && cross(11.5, 11.5, true)))
       review('touch', el, 'Small hit area. Check spacing and the actual touch target.');
   }
 
