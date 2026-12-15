@@ -9343,7 +9343,7 @@ const holdsAny = (text, list) => list.find((x) => holds(text, x)) || null;
 // page), a game's genre (on a gaming page only: "a co-op of farmers" is no genre), and a place named after a preposition
 // outside a Title Case run ("rides in the Black Forest", "from Vicosoprano" have one; "Roasted in Every Batch" has none:
 // a Title Case headline's place is passed with --place)
-const PLATFORMS = /\b(iOS|iPadOS|iPhone|iPad|Apple Watch|Android|macOS|Linux|Firefox|PlayStation|PS[45]|Xbox|Nintendo Switch|Zendesk|Shopify|GitHub|GitLab|Figma|Salesforce|HubSpot|SumUp|Zettle|Help Scout|VS ?Code|JetBrains)\b/;
+const PLATFORMS = /\b(iOS|iPadOS|iPhone|iPad|Apple Watch|Apple TV|Android|macOS|Linux|Firefox|PlayStation|PS[45]|Xbox|Nintendo Switch|Zendesk|Shopify|GitHub|GitLab|Figma|Salesforce|HubSpot|SumUp|Zettle|Help Scout|VS ?Code|JetBrains)\b/;
 const PLATFORM_WORDS = /\b(Windows|Mac|Chrome|Safari|Steam|Slack|Notion|Stripe)\b/;
 const GENRES = /\b(roguelikes?|roguelites?|rpgs?|role-playing game|platformers?|metroidvanias?|shooters?|fps|city-builders?|deck-?builders?|visual novel|mmos?|mobas?|co-?op|multiplayer|single-player|open-world|(strategy|puzzle|racing|survival|horror|sand-?box|simulation|sports|fighting|rhythm|adventure|action) games?)\b/i;
 const PLACE_AT = /\b(in|at|near|from|across|around)\s+(the\s+)?(?!(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)\b)(\p{Lu}\p{Ll}{2,})/gu;
