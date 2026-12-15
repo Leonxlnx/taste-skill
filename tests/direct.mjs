@@ -956,6 +956,11 @@ for (const [kind, media] of [['place'], ['dashboard'], ['portfolio', 'data'], ['
     const target = weights.get(type.family);
     const [, title, menu] = type.note.match(/^Title weight (\d+), menu (\d+)\./);
     assert(+menu >= 400 && +menu <= 500);
+    if (dense) assert.match(type.note, /Use native spacing\.$/);
+    else {
+      const match = type.note.match(/Try -(0\.0\d+)em on large type\.$/);
+      assert(match && Number(match[1]) >= .01 && Number(match[1]) <= .03);
+    }
     if (dense) {
       assert.notEqual(type.family, 'Familjen Grotesk');
       assert.equal(+title, target[1]);

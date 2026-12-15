@@ -462,19 +462,21 @@ function portfolioOrder(rows, media) {
 
 // Pick headline weight independently of the layout. Keep menus and dense UI steady.
 const typeTrials = [
-  ['Figtree', 'figtree', [400, 560, 815], 480],
-  ['Instrument Sans', 'instrument-sans', [400, 520, 700], 470],
-  ['Public Sans', 'public-sans', [350, 630, 760], 500],
-  ['Familjen Grotesk', 'familjen-grotesk', [410, 500, 680], 460]
+  ['Figtree', 'figtree', [400, 560, 815], 480, [15, 15, 10]],
+  ['Instrument Sans', 'instrument-sans', [400, 520, 700], 470, [25, 20, 10]],
+  ['Public Sans', 'public-sans', [350, 630, 760], 500, [30, 25, 20]],
+  ['Familjen Grotesk', 'familjen-grotesk', [410, 500, 680], 460, [25, 20, 15]]
 ];
 function typeTrial(kind, media, project, variant, series) {
   const dense = kind === 'dashboard' || media === 'data' || media === 'ui';
   const pool = dense ? typeTrials.slice(0, 3) : typeTrials;
-  const [family, folder, weights, menu] = ranked(pool, 'type\n' + project, a => a[1])[variant % pool.length];
+  const [family, folder, weights, menu, gaps] = ranked(pool, 'type\n' + project, a => a[1])[variant % pool.length];
   // Four families and three weights line up again after twelve sites.
   const pick = series ? hash('weight\n' + project) + variant % 3 : hash('weight\n' + project + '\n' + folder);
-  const weight = weights[dense ? 1 : pick % 3];
-  const note = 'Title weight ' + weight + ', menu ' + menu + '. Fit by size. Check word gaps.';
+  const index = dense ? 1 : pick % 3;
+  // Starting points in thousandths of an em. See tests/field/type-spacing.mjs.
+  const tracking = dense ? 'Use native spacing.' : 'Try -' + gaps[index] / 1000 + 'em on large type.';
+  const note = 'Title weight ' + weights[index] + ', menu ' + menu + '. ' + tracking;
   return { family, folder: 'assets/fonts/' + folder, note };
 }
 
