@@ -85,7 +85,8 @@ try {
     const shipped = fs.readFileSync(path.join(skill, file), 'utf8');
     const original = sourceFor(file);
     if (file.endsWith('.json')) assert.deepEqual(JSON.parse(shipped), JSON.parse(original));
-    else if (file.startsWith('scripts/lib/look-') && !original.endsWith(shipped)) {
+    else if (!original.endsWith(shipped)) {
+      assert(file.startsWith('scripts/lib/look-') || ['scripts/direct.mjs', 'scripts/look.mjs'].includes(file));
       // Independently verify line numbers, every byte of executable text and
       // the guard against multi-line strings or legal notices in these files.
       assert.doesNotMatch(original, /[\x60\r\u2028\u2029]|\\\n|copyright|spdx|notice|licen[sc]e|©|@/i);
@@ -130,6 +131,10 @@ try {
   for (const [, ref] of prompt.matchAll(/\]\(([^)]+)\)/g)) assert(entries.has(name + '/' + ref), ref);
   for (const [, ref] of prompt.matchAll(/<skill>\/([\w./-]+\.(?:mjs|md|json))/g)) assert(entries.has(name + '/' + ref), ref);
   assert.equal(JSON.parse(run(fn('direct'), 'dashboard', 'investigate traffic sources', '--json')).id, 'investigate');
+  for (const cli of ['look', 'direct']) {
+    const sourceFile = path.join(repo, 'skills/taste-skill/scripts', cli + '.mjs');
+    assert.equal(run(fn(cli), '--help'), run(sourceFile, '--help'));
+  }
   assert.match(run(fn('look'), '--help'), /--against/);
   const incomplete = spawnSync(process.execPath, [fn('look'), 'not-a-file'], { cwd: root, encoding: 'utf8', windowsHide: true, timeout: 15000 });
   assert.equal(incomplete.status, 2, 'look loads all its libraries and reaches validation');

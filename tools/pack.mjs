@@ -28,9 +28,9 @@ for (const file of [
 ]) {
   let source = skill(file);
   // Keep the CLI help and source lines. Blank only complete // lines in our
-  // internal preview helpers without templates, continued strings or notices.
+  // CLI tools and preview helpers without templates, continued strings or notices.
   // Leave block comment delimiters alone, including any inside a // line.
-  if (file.startsWith('scripts/lib/look-') &&
+  if ((file.startsWith('scripts/lib/look-') || file === 'scripts/direct.mjs' || file === 'scripts/look.mjs') &&
       !/[\x60\r\u2028\u2029]|\\\n|copyright|spdx|notice|licen[sc]e|©|@/i.test(source)) {
     source = source.replace(/^[ \t]*\/\/[^\n]*/gm, line => /\/\*|\*\//.test(line) ? line : '');
   } else if (file.startsWith('scripts/lib/')) {
