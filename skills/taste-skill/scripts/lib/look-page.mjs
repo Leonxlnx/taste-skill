@@ -479,3 +479,106 @@ export function inspectPage({ width, kind, full = false }) {
     samples, shape, controls: actions.length, findings, counts
   };
 }
+
+// Completed async images can reach the screen as blank tiles while they decode.
+export async function move({ to, track, checkInk, entry, last }) {
+  const page = document.scrollingElement || document.documentElement;
+  const end = () => Math.max(0, page.scrollHeight - page.clientHeight);
+  if (last) to = end();
+  if (to || window.scrollY) {
+    window.scrollTo({ top: to, left: 0, behavior: 'instant' });
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const items = Array.from(document.images).filter(img => {
+      if (img.complete && img.decoding !== 'async') return false;
+      const r = img.getBoundingClientRect();
+      return r.top < innerHeight && r.bottom > 0 && r.left < innerWidth && r.right > 0;
+    });
+    const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+    const start = performance.now();
+    if (items.length) await Promise.race([Promise.allSettled(items.map(img => img.decode())), sleep(900)]);
+    // Slow decodes can finish several paints before the compositor swaps in the pixels.
+    await sleep(performance.now() - start > 32 ? 250 : 36);
+    if (entry === undefined || document.fonts.status === 'loading' || document.getAnimations().some(a => a.playState === 'running'))
+      await sleep(74);
+    // Unsized lazy images can move the exit. Follow it once.
+    if (last && to !== end()) {
+      window.scrollTo({ top: end(), left: 0, behavior: 'instant' });
+      await sleep(110);
+    }
+  }
+  const y = Math.round(window.scrollY);
+  // Return positions of glyph runs. Skip clipped edges and fades.
+  const ink = [];
+  if (checkInk) {
+    const range = document.createRange();
+    const visible = el => {
+      for (let p = el; p; p = p.parentElement) {
+        const s = getComputedStyle(p);
+        if (+s.opacity < 0.94 || s.visibility !== 'visible' || s.mixBlendMode !== 'normal' ||
+            p.matches('svg,[aria-hidden="true"],[inert]')) return false;
+        // A hidden name can still have a full-size Range next to its visible logo.
+        if (s.clip !== 'auto' || s.clipPath !== 'none' ||
+            (p.clientHeight <= 2 && ['hidden', 'clip'].includes(s.overflowY))) return false;
+      }
+      return true;
+    };
+    // A heading passing behind ordinary sticky navigation is expected. Check
+    // the initial frame even there, especially on deep links.
+    const underBar = (el, x, y) => {
+      if (entry || (y > innerHeight / 4 && y < innerHeight * .75)) return false;
+      for (let p = document.elementFromPoint(x, y); p && !p.contains(el); p = p.parentElement) {
+        if (!['sticky', 'fixed'].includes(getComputedStyle(p).position)) continue;
+        const r = p.getBoundingClientRect();
+        if (r.height <= innerHeight / 4 && r.width >= innerWidth * .6 &&
+            (r.top <= 4 || r.bottom >= innerHeight - 4)) return true;
+      }
+      return false;
+    };
+    const read = (selector, size, menu) => {
+      const blocks = document.querySelectorAll(selector), limit = ink.length + 16;
+      let budget = 160;
+      for (let i = 0; i < Math.min(blocks.length, 80) && budget > 0 && ink.length < limit; i++) {
+        const el = blocks[i], box = el.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > innerHeight || box.height < size || box.width < 24) continue;
+        const tree = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let n = tree.nextNode(); n && budget-- > 0 && ink.length < limit; n = tree.nextNode()) {
+          if (!n.data.trim() || !visible(n.parentElement)) continue;
+          for (const part of n.data.slice(0, 180).matchAll(/[\p{L}\p{M}]{3,5}/gu)) {
+            if (budget-- <= 0) break;
+            range.setStart(n, part.index);
+            range.setEnd(n, part.index + part[0].length);
+            const rects = range.getClientRects();
+            if (rects.length !== 1) continue;
+            const { left, top, width, height, bottom, right } = rects[0];
+            if (left < 0 || top < 0 || right > innerWidth || bottom > innerHeight || height < size || width < 24) continue;
+            if (underBar(el, left + width / 2, top + height / 2)) continue;
+            ink.push([left / innerWidth, top / innerHeight, width / innerWidth, height / innerHeight, menu]);
+            if (ink.length === limit) break;
+          }
+        }
+      }
+    };
+    read('h1,h2,h3,[role="heading"]', 22, false);
+    if (entry) read(':is(header,nav,[role="navigation"]) :is(a,button:enabled)', 12, true);
+  }
+  const frame = { y, ink, end: end(), over: page.scrollWidth - page.clientWidth };
+  if (!track) return frame;
+  let best = 0.14, hold = null;
+  const visuals = document.querySelectorAll('img,video,canvas,svg,iframe,[role="img"],figure');
+  for (let i = 0; i < Math.min(visuals.length, 450); i++) {
+    const el = visuals[i];
+    const r = el.getBoundingClientRect();
+    const l = Math.max(0, r.left), t = Math.max(0, r.top);
+    const w = Math.min(innerWidth, r.right) - l, h = Math.min(innerHeight, r.bottom) - t;
+    const area = (w / innerWidth) * (h / innerHeight);
+    if (w <= 0 || h <= 0 || area <= best || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) ||
+        el.closest('nav,dialog,[role="navigation"]')) continue;
+    for (let p = el; p && p !== document.body; p = p.parentElement) {
+      if (!['sticky', 'fixed'].includes(getComputedStyle(p).position)) continue;
+      hold = [l / innerWidth, t / innerHeight, w / innerWidth, h / innerHeight];
+      best = area;
+      break;
+    }
+  }
+  return { ...frame, hold };
+}

@@ -10,7 +10,7 @@ import { setTimeout as pause } from 'node:timers/promises';
 import { serveFolder } from '../skills/taste-skill/scripts/lib/serve.mjs';
 import { runCheck } from './run-check.mjs';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
-import { inspectPage } from '../skills/taste-skill/scripts/lib/look-page.mjs';
+import { inspectPage, move } from '../skills/taste-skill/scripts/lib/look-page.mjs';
 import { readTask } from '../skills/taste-skill/scripts/lib/look-task.mjs';
 import { collectAssets } from '../skills/taste-skill/scripts/lib/look-assets.mjs';
 import { sheet, positions, quietHolds, lightPattern, compareLayouts, summarize } from '../skills/taste-skill/scripts/lib/look-report.mjs';
@@ -418,6 +418,20 @@ try {
       // for content and an actual calendar that must stay dense.
       const call = (method, params) => browser.call(method, params, sessionId);
       const { frameTree } = await call('Page.getFrameTree', {});
+      // A downloaded thumbnail can still be blank while Chrome decodes it.
+      // Instrument a real completed image so this does not depend on host speed.
+      await call('Page.setDocumentContent', { frameId: frameTree.frame.id, html: title + css +
+        '<main style="height:5000px"><img id="tile" decoding="async" style="position:absolute;top:1250px" ' +
+        'width="120" height="90" alt="" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E"></main>' });
+      const asyncTile = await call('Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression:
+        '(async move=>{const img=document.querySelector("#tile");await img.decode();' +
+        'const seen=[];for(const [id,y,mode] of [["here",1250,"async"],["later",4200,"async"],["ready",1250,"sync"]]){' +
+        'const copy=img.cloneNode();copy.id=id;copy.style.top=y+"px";copy.decoding=mode;document.body.append(copy);' +
+        'await copy.decode();copy.decode=async()=>seen.push(id)}' +
+        'await move({to:1200,entry:false});return seen})(' + move.toString() + ')' });
+      assert(!asyncTile.exceptionDetails, asyncTile.exceptionDetails?.exception?.description);
+      assert.deepEqual(asyncTile.result.value, ['here']);
+      console.log('ok - scroll captures wait for visible async pictures, including completed files');
       const opening = async (content, options = {}) => {
         const job = { width: 1440, kind: 'software', full: true, ...options };
         await call('Emulation.setDeviceMetricsOverride', { width: job.width, height: 900, deviceScaleFactor: 1, mobile: false });
