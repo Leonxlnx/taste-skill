@@ -95,20 +95,28 @@ try {
     console.log('ok - desktop and touch in separate contexts, typing, Escape, return focus and Enter');
     // Request interception can defeat image reuse. The weight hint should see
     // both distinct sources even when they have equal sizes and many uses.
-    const picture = color => '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32">' +
-      '<rect width="32" height="32" fill="' + color + '"/><!--' + 'x'.repeat(1050000) + '--></svg>';
+    const picture = (color, size = 32) => '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '">' +
+      '<rect width="100%" height="100%" fill="' + color + '"/><!--' + 'x'.repeat(1050000 * size / 32) + '--></svg>';
     fs.writeFileSync(path.join(root, 'sun.svg'), picture('#af5103'));
     fs.writeFileSync(path.join(root, 'sky.svg'), picture('#002997'));
-    const repeat = '<img alt="Sun" src="sun.svg"><img alt="Sky" src="sky.svg">';
+    fs.writeFileSync(path.join(root, 'sun-big.svg'), picture('#af5103', 64));
+    fs.writeFileSync(path.join(root, 'sky-big.svg'), picture('#002997', 64));
+    const repeat = ['sun', 'sky'].map(name =>
+      '<img alt="' + name + '" sizes="(min-width:800px) 64px, 32px" srcset="' +
+      name + '.svg 32w, ' + name + '-big.svg 64w" src="' + name + '.svg">').join('');
     fs.writeFileSync(path.join(root, 'weight.html'), page.replace('</html>', repeat.repeat(3) + '</html>'));
     const measured = await test(['weight.html', '--task', 'task.json', '--quick', '--json'], 0);
     for (const view of JSON.parse(measured.stdout).views) {
-      assert(view.assetBytes >= 2100000 && view.assetBytes < 2110000);
+      const wide = view.width === 1440;
+      const expected = wide ? 4200000 : 2100000;
+      assert(view.assetBytes >= expected && view.assetBytes < expected + 10000);
       assert(view.firstBytes >= view.assetBytes);
-      assert(!view.findings.some(f => f.code === 'weight'));
+      const hints = view.findings.filter(f => f.code === 'weight');
+      assert.equal(hints.length, wide ? 1 : 0);
+      if (wide) assert.match(hints[0].what, /srcset/);
     }
     assert(!measured.stdout.includes('sun.svg'));
-    console.log('ok - unique static asset bytes and raw request bytes');
+    console.log('ok - responsive image choices, unique static asset bytes and raw request bytes');
     for (const [steps, n] of [
       [[['tap', '#order'], ['see', '#order']], 0],
       [[['tap', '#start'], ['see', '#queue', 'Transient']], 1],

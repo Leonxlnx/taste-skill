@@ -406,7 +406,7 @@ function invention(kind, seed, variant, id, pool, lead) {
 }
 
 const material = {
-  photo: 'Lead once. Check phone crop, contrast and credit. Bring a detail back larger.',
+  photo: 'Lead once. Check phone crop, contrast and credit. Use previews in srcset.',
   film: 'Choose poster and final frame. Keep the story clear paused, with reduced motion or on playback failure.',
   work: 'Keep proportions and credits. Never invent commissions to fill gaps.',
   model: 'Keep silhouette and scale. Ground the object with contact and reflection. Prepare a convincing still.',

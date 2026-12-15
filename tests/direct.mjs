@@ -883,7 +883,7 @@ for (const [kind, job] of [
     const { study, ...rest } = d;
     assert.deepEqual(rest, facts);
     assert.equal(printDirection(d).split('\n')[0], study);
-    assert.match(d.material, /once.*phone.*credit/);
+    assert.match(d.material, /once.*phone.*credit.*previews.*srcset/);
     counts.set(study, (counts.get(study) || 0) + 1);
     photos.add(study);
   }

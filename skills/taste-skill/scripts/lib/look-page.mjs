@@ -582,7 +582,7 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
     if (!offline || !seen.has(key)) bytes += size;
     if (offline) seen.add(key);
   }
-  if (bytes > 4000000) review('weight', null, (bytes / 1e6).toFixed(1) + ' MB of measurable resources. Check the first screen and defer secondary media.');
+  if (bytes > 4000000) review('weight', null, (bytes / 1e6).toFixed(1) + ' MB of measurable resources. Defer secondary media. For photos use previews in srcset and open originals on demand.');
   const firstView = el => rect(el).top < height && rect(el).bottom > 0 && rect(el).right > 0 && rect(el).left < innerWidth;
   const prominent = el => Math.min(inkSize.get(el) || typeSize(el), height - rect(el).top, rect(el).bottom);
   const title = ui ? headings.find(firstView) : display.filter(firstView).sort((a, b) => prominent(b) - prominent(a))[0];
