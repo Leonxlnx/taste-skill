@@ -106,6 +106,26 @@ assert(!comparePair({ ...newType, media: [4, 55, 92, 40] }, short).inspect, 'dif
 for (const media of [true, null, [], [5, 29, 89], [5, 29, 89, '20'], [5, 29, 0, 21]]) {
   assert(!comparePair(newType, { ...short, media }).inspect, 'missing or malformed photo');
 }
+// The subject can extend past a different edge on the phone, even when
+// both pages put the same large title and visual in the same places.
+const cutaway = duo(
+  { heading: [59, 23, 36, 19], media: [0, 9, 59, 71] },
+  { heading: [5, 10, 90, 11], media: [-4, 43, 108, 38] }
+);
+const zoomed = (desk, phone) => duo(
+  { heading: [57, 25, 37, 20], media: [-1, 7, 61, 85], ...desk },
+  { heading: [6, 12, 89, 12], media: [22, 45, 112, 46], ...phone }
+);
+assert.match(compareLayouts(cutaway, zoomed()).reason, /then stacked/);
+assert.match(compareLayouts(zoomed().reverse(), cutaway).reason, /then stacked/);
+for (const media of [null, [22, 10, 112, 46], [22, 46, 112, 21], [45, 45, 112, 46], [22, 45, 52, 46]]) {
+  assert(!compareLayouts(cutaway, zoomed({}, { media })).inspect, 'phone position or scale changed');
+}
+for (const desk of [{ heading: [4, 25, 37, 20] }, { media: [0, 10, 61, 41] }, { media: [0, 7, 91, 85] },
+  { heading: [57, 37, 37, 20] }, { media: [33, 7, 61, 85] }]) {
+  assert(!compareLayouts(cutaway, zoomed(desk)).inspect, 'desktop placement changed');
+}
+assert(!compareLayouts(cutaway, zoomed({}, { heading: [5, 12, 66, 12] })).inspect, 'phone title changed');
 const broad = { heading: [5, 16, 90, 10], media: [0, 30, 100, 40], accent: 1 };
 const dark = { heading: [2, 13, 96, 12], media: [6, 40, 88, 44], accent: 6 };
 const below = { heading: [5, 10, 90, 10], media: [0, 34, 100, 22] };

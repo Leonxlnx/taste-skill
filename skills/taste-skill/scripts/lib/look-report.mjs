@@ -349,6 +349,18 @@ function responsiveOpening([a, b], [c, d]) {
       }) && Math.min(c.media[2], d.media[2]) >= 70 && Math.min(c.media[3], d.media[3]) >= 25 &&
       alike(center(c.media), center(d.media), 6, 2) && Math.abs(c.media[3] - d.media[3]) <= 8)
     return 'Same large visuals in a row on desktop and a single lead in the same place on a phone. Compare the sequence before changing the type.';
+  // A tighter crop can move the phone picture off-center. Keep the two
+  // title boxes and the top edges of both pictures as independent anchors.
+  const split = ({ heading: [x, , w, h], media: [left, top, width, height] }) =>
+    h >= 14 && left <= 55 && left + width >= 45 && width >= 45 && width <= 70 && height >= 50 && top <= 20 && top >= -10 &&
+    (left + width <= x + 5 ? 'right' : x + w <= left + 5 && 'left');
+  const after = ({ heading: [, y, , h], media: [x, top, w, height] }) =>
+    h >= 8 && x <= 25 && x + w >= 75 && w >= 75 && height >= 30 && top >= y + h && top <= 57;
+  if (split(a) && split(a) === split(b) && after(c) && after(d) &&
+      alike(a.heading, b.heading, 5) && alike(c.heading, d.heading, 5) &&
+      alike(a.media.slice(0, 3), b.media.slice(0, 3), 5, 3) && Math.abs(a.media[3] - b.media[3]) <= 16 &&
+      Math.abs(c.media[1] - d.media[1]) <= 5 && Math.abs(c.media[3] - d.media[3]) <= 10)
+    return 'Same large title and picture side by side, then stacked on the phone. Inspect the layout before adjusting the crop.';
   const stacked = ({ heading: [, y, , h], media: [left, top, width, height] }) =>
     left <= 10 && left + width >= 90 && height >= 16 && top >= y + h - 2;
   if (!stacked(c) || !stacked(d) || !alike(center(c.media), center(d.media), 6, 2) ||
