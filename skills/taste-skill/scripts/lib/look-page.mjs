@@ -339,6 +339,7 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
       display.push(el);
     }
   }
+  const inkSize = new Map();
   const lineCount = (el) => {
     const range = document.createRange();
     const ys = [];
@@ -401,6 +402,12 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
       }
       for (const r of lines) {
         if (r.height <= em * .55 || r.width < 1) continue;
+        // A product name can dwarf its heading's base font. Reuse the text
+        // boxes and avoid promoting a lone initial or a line below the fold.
+        if (em > (inkSize.get(el) || size) && r.right > 0 && r.left < innerWidth &&
+            r.bottom > .5 * em && r.top < height - .5 * em && /[\p{L}\p{N}]{2}/u.test(node.data) &&
+            node.parentElement.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+          inkSize.set(el, em);
         const line = ys.find(l => Math.abs(r.top - l.y) < Math.max(em, l.em) * .55);
         if (line) line.em = Math.max(line.em, em);
         else ys.push({ y: r.top, em });
@@ -577,7 +584,8 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
   }
   if (bytes > 4000000) review('weight', null, (bytes / 1e6).toFixed(1) + ' MB of measurable resources. Check the first screen and defer secondary media.');
   const firstView = el => rect(el).top < height && rect(el).bottom > 0 && rect(el).right > 0 && rect(el).left < innerWidth;
-  const title = ui ? headings.find(firstView) : display.filter(firstView).sort((a, b) => typeSize(b) - typeSize(a))[0];
+  const prominent = el => Math.min(inkSize.get(el) || typeSize(el), height - rect(el).top, rect(el).bottom);
+  const title = ui ? headings.find(firstView) : display.filter(firstView).sort((a, b) => prominent(b) - prominent(a))[0];
   const area = (el) => {
     const r = rect(el);
     return Math.max(0, Math.min(height, r.bottom) - Math.max(0, r.top)) * Math.max(0, Math.min(innerWidth, r.right) - Math.max(0, r.left));
@@ -591,7 +599,7 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
     const range = document.createRange();
     const parts = new Map();
     const wide = [];
-    const size = title && typeSize(title);
+    const size = title && (inkSize.get(title) || typeSize(title));
     const lines = [], nearby = [];
     for (let n = 0; n < 3000; n++) {
       const node = tree.nextNode();

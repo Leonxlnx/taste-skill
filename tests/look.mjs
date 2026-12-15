@@ -563,19 +563,35 @@ try {
       assert(!disclosure.exceptionDetails, disclosure.exceptionDetails?.exception?.description);
       assert.deepEqual(disclosure.result.value, [0, 1, 0]);
       console.log('ok - check lettering only while the project menu is open');
-      const opening = async (content, options = {}) => {
+      const readOpening = async (content, options = {}) => {
         const job = { width: 1440, kind: 'software', full: true, ...options };
         await call('Emulation.setDeviceMetricsOverride', { width: job.width, height: 900, deviceScaleFactor: 1, mobile: false });
         await call('Page.setDocumentContent', { frameId: frameTree.frame.id, html: title + css + content });
         const expression = '(' + inspectPage.toString() + ')(' + JSON.stringify(job) + ')';
         const reply = await call('Runtime.evaluate', { expression, returnByValue: true });
         assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
-        const view = reply.result.value;
+        return reply.result.value;
+      };
+      const opening = async (content, options) => {
+        const view = await readOpening(content, options);
         const hints = view.findings.filter(f => ['framed-split', 'small-parts', 'busy-opening', 'heading-gap'].includes(f.code));
         assert(hints.every(f => f.level === 'review'));
         assert(!JSON.stringify(hints).includes('secret-item'));
         return hints;
       };
+      // Keep the large product name, even if its h1 sets the size of the subtitle.
+      const headline = async (label, y = 350, extra = '') => {
+        const view = await readOpening('<h1 style="font:20px/1 Arial"><strong style="font-size:82px;' + extra + '">' +
+          label + '</strong> Desk calendar</h1>' +
+          '<h2 style="position:absolute;top:' + y + 'px;margin:0;font:42px/1 Arial">Paper wheels</h2>', { width: 390 });
+        return view.shape.heading[1];
+      };
+      assert.equal(await headline('Orbit'), 0);
+      assert.equal(await headline('O'), 39, 'a drop cap alone');
+      assert.equal(await headline('Orbit', 350, 'opacity:0'), 39);
+      assert.equal(await headline('Orbit', 350, 'position:absolute;top:950px'), 39);
+      assert.equal(await headline('O', 892), 0, 'only a sliver of the next section');
+      console.log('ok - the opening title follows visible display type inside a smaller heading');
       const targets = async (control, cover = '') => {
         await call('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: false });
         await call('Page.setDocumentContent', { frameId: frameTree.frame.id, html: title + css +
