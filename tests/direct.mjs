@@ -676,6 +676,25 @@ assert.equal(direct('dashboard', 'compare versions of stock photos in a review q
 assert.equal(direct('dashboard', 'Notification settings for a stock allocation queue').id, 'preferences');
 assert(!allocationFrames.has(direct('software', press).study));
 
+// A trial studio booking overlapped in two different ways. A clear time
+// in one room can still leave a person booked elsewhere.
+const timetable = 'Tagesplan für das Tonstudio. Termine verschieben und Konflikte bei Raum und Musiker erkennen.';
+const slotFrames = new Set();
+for (let series = 1; series <= 10; series++) {
+  const d = direct('dashboard', timetable, { media: 'data', seed: 117440, series });
+  assert.equal(d.id, 'resource');
+  assert.match(d.idea, /every affected schedule/);
+  assert.match(d.test, /adjacent slots/);
+  assert(!d.link && !allocationFrames.has(d.study) && !settingFrames.has(d.study));
+  slotFrames.add(d.study);
+}
+assert.equal(slotFrames.size, 10);
+for (const name of ['Terminplan', 'Schichtplan', 'Raumbelegung', 'Termin umbuchen', 'Reschedule a session', 'Rescheduling'])
+  assert(slotFrames.has(direct('dashboard', name).study), name);
+for (const name of ['Spot shifts in reader engagement', 'Einstellungen für Kalender', 'Plan for an invoice', 'Unscheduled alerts'])
+  assert(!slotFrames.has(direct('dashboard', name).study), name);
+assert(!slotFrames.has(direct('software', timetable).study));
+
 // Color can vary with the point of view. Keep interface and data surfaces neutral,
 // and leave product treatments to the physical material. Compare sets because a
 // different media input deliberately changes the order of the same scenes.

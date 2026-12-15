@@ -230,6 +230,19 @@ const services = [
 ];
 const themes = ['tension', 'echoes', 'heat', 'the edge of water', 'metal', 'a seam', 'rhythm', 'traces of wear', 'weight', 'a change of scale', 'transparency', 'a reflection'];
 
+const schedules = [
+  'Fit the day to a shared axis. Keep the old slot visible while moving.',
+  'Show both bookings over the exact minutes they share.',
+  'Size gaps by duration. Preview the selected job inside a real gap.',
+  'Keep times still. Align a proposed move with the current booking.',
+  'Start on the clash. Preview alternatives beside it. Show why each fits or fails.',
+  'Follow one resource across its bookings. Mark travel gaps if known.',
+  'Show blocks by duration. Read both times at the proposed position.',
+  'Fit the full interval above a close view of the affected minutes.',
+  'Mark shared gaps across resources. Explain the nearest miss.',
+  'Hold a preview still. Shift time below it to test new slots.'
+];
+
 // A shared supply can run out.
 const allocations = [
   'One balance per supply, claims in order. Mark the first shortfall.',
@@ -542,7 +555,7 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
   const service = !media && (choice.id === 'repair' || choice.id === 'service' ||
     (choice.id === 'process-led' && choice.hits.some(h => /^repairs?$/.test(h))));
   const modes = crop ? crops : measure ? measures : event ? sessions : exhibit ? exhibits : service ? services :
-    choice.id === 'allocation' ? allocations : scopedRules ? rules : visualRevision ? revisions :
+    choice.id === 'resource' ? schedules : choice.id === 'allocation' ? allocations : scopedRules ? rules : visualRevision ? revisions :
     choice.id === 'investigate' && media === 'data' ? readings :
     media === 'photo' && !['dashboard', 'software'].includes(kind) ? photos : studies[kind];
   // Keep these slots stable when their instructions change.

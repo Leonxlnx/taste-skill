@@ -316,98 +316,98 @@
     {
       "id": "triage",
       "cues": ["inbox", "tickets", "queue", "priority", "triage", "requests", "support", "resolve", "incoming", "complaints", "incidents", "posteingang", "warteschlange"],
-      "join": "Keep the urgent action with its item.",
-      "idea": "Act on the urgent item in the queue. Show the cost of waiting.",
-      "test": "Try the last filtered item. Update counts, move focus, allow safe undo."
+      "join": "Act on urgent items in place.",
+      "idea": "Act on the urgent item. Show the cost of waiting.",
+      "test": "Try the last filtered item. Update counts and focus. Allow undo."
     },
     {
       "id": "investigate",
       "cues": ["analytics", "conversion", "retention", "engagement", "audience", "traffic", "usage", "anomalies", "anomaly", "metrics", "sources", "trend", "insights", "completion rate", "completion rates", "readership", "readers", "traffic sources", "audience growth", "funnel", "funnel analysis", "conversion rate", "conversion rates", "besucher", "analyse", "abschlussrate"],
-      "join": "Keep the interval beside its records.",
-      "idea": "Find the biggest change. Check volume or mix against rate. Keep filters on return.",
-      "test": "Check axis, units, denominator, prior period and empty results. Never infer cause."
+      "join": "Keep the period in view.",
+      "idea": "Find the biggest change. Check volume or mix against rate. Retain filters.",
+      "test": "Check axes, units, denominator, prior period and empty results. Never infer cause."
     },
     {
       "id": "resource",
-      "cues": ["shifts", "timetable", "capacity", "availability", "scheduling", "schedule", "reservations", "bookings", "slots", "calendar", "assignments", "appointments", "planung", "buchungen", "kalender"],
-      "join": "Line up the conflict and next gap.",
-      "idea": "Pick a real gap on a shared time scale. Preview the effect on nearby bookings.",
-      "test": "Try a clash and a day boundary. Keep day and resource on phones. Support keys as well as dragging."
+      "cues": ["shifts", "timetable", "capacity", "availability", "scheduling", "schedule", "reservations", "bookings", "slots", "calendar", "assignments", "appointments", "planung", "buchungen", "kalender", "termine", "terminplan", "tagesplan", "schichtplan", "raumbelegung", "umbuchen", "reschedule", "rescheduling"],
+      "join": "Line up conflict and next gap.",
+      "idea": "Preview conflicts on every affected schedule before confirming.",
+      "test": "Try overlap, adjacent slots and day end. Keep day and resource on phones. Support keys."
     },
     {
       "id": "allocation",
       "cues": ["stock", "inventory", "supplies", "paper supply", "shared supply", "shared capacity", "limited seats", "shared equipment", "limited resources", "bestand", "vorrat", "kontingent", "materialbestand"],
       "actions": ["allocate", "allocating", "allocation", "reserve", "waitlist", "waiting list", "queue", "queued", "priority", "priorities", "prioritize", "prioritise", "job order", "reorder jobs", "zuteilen", "verteilen", "reservieren", "warteliste", "warteschlange", "reihenfolge", "priorität"],
-      "join": "Show each claim beside its share.",
-      "idea": "Show shares and balance. Distinguish approval and fit from supply. Preview who loses out.",
+      "join": "Show claims beside shares.",
+      "idea": "Show shares and balance. Separate approval and fit from supply. Preview losses.",
       "test": "Try exact fit and one unit short. Reorder. Recalculate from stock. Undo. Check focus and totals."
     },
     {
       "id": "reconcile",
       "cues": ["invoice", "invoices", "transactions", "ledger", "expenses", "balance", "statements", "billing", "payouts", "orders", "stock", "inventory", "fulfillment", "rechnungen", "bestand"],
-      "join": "Trace the gap to its source. Balance filtered totals.",
-      "idea": "Align the conflicting records by ID and unit. Preview which totals change.",
+      "join": "Trace gaps. Balance filtered totals.",
+      "idea": "Align records by ID and unit. Preview totals.",
       "test": "Trace sums to rows. Distinguish zero, missing and pending. Never add unlike units."
     },
     {
       "id": "map",
       "cues": ["map", "routes", "locations", "dispatch", "delivery", "fleet", "karte", "standorte", "routen", "geographic", "maps", "route", "geography", "regional map"],
-      "join": "Mark the place. Offer the same actions in a list.",
-      "idea": "Link a place to its record and next action. Give location source and time.",
-      "test": "Reach every point by list or search. No coordinates? Use a list or named route."
+      "join": "Match map and list actions.",
+      "idea": "Link place, record and action. Give location source and time.",
+      "test": "Find each point by list or search. Missing coordinates? List places in order."
     },
     {
       "id": "live",
       "cues": ["monitoring", "uptime", "telemetry", "latency", "alerts", "sensor", "incident", "logs", "observability", "ausfälle", "überwachung", "realtime", "real time", "sensors", "outages", "alert", "system status", "service health"],
-      "join": "Keep actions still as new data arrives.",
-      "idea": "Align signals at one instant. Keep the last reading during refresh.",
-      "test": "Check age, units and stale data. Hold the interval. Keep missing distinct from healthy."
+      "join": "Keep controls still on refresh.",
+      "idea": "Align signals in time. Keep readings during refresh.",
+      "test": "Check age and units. Hold the interval. Distinguish missing from healthy."
     },
     {
       "id": "board",
       "cues": ["tasks", "sprint", "backlog", "kanban", "project", "projects", "kanban board", "dependencies", "milestone", "roadmap", "issues", "projekte", "aufgaben"],
-      "join": "Keep the blocked item in view while fixing the cause.",
-      "idea": "Group by next action. Show owner, blocker and who can clear it.",
-      "test": "Move by keyboard. Check counts and filters on both sides. Retain focus."
+      "join": "Keep blocked work visible during repair.",
+      "idea": "Group by action. Show owner, blocker and who can clear it.",
+      "test": "Move by key. Check counts, filters and focus on both sides."
     },
     {
       "id": "review",
       "cues": ["review", "approve", "proof", "audit", "approval", "feedback", "moderation", "revision", "freigabe", "prüfung", "approvals", "reviewing", "proofs", "moderate", "versions", "revisions", "versionen", "korrektur", "überarbeitung"],
-      "join": "Restore selection and comments on return.",
-      "idea": "Show the difference on the work. Keep version, author, decision and recovery close.",
-      "test": "Switch items. Check action target and comments on the right version."
+      "join": "Restore selection and comments.",
+      "idea": "Show changes on the work. Group version, author, decision and recovery.",
+      "test": "Switch items. Check action and comments on the right version."
     },
     {
       "id": "relationships",
       "cues": ["contacts", "leads", "crm", "pipeline", "deals", "kontakte", "kunden", "contact list", "customer profiles", "customers list", "account history", "customer relationships", "sales", "lead management"],
-      "join": "Keep the contact in view during the next action.",
-      "idea": "Connect organization, contact and activity. Show what follows the last exchange.",
+      "join": "Keep the contact in view.",
+      "idea": "Link organization, contact and activity. Show the next action.",
       "test": "Switch filtered records. Check timeline, action target, notes and return."
     },
     {
       "id": "preferences",
       "cues": ["settings", "settings page", "settings panel", "settings screen", "settings for", "account settings", "project settings", "alert settings", "notification settings", "notification preferences", "account preferences", "email preferences", "workspace preferences", "user preferences", "personal preferences", "notification rules", "alert preferences", "notification defaults", "alert rules", "alert overrides", "einstellungen", "einstellungen für", "benachrichtigungseinstellungen"],
-      "join": "Show the governing rule and who it affects.",
-      "idea": "Show who a setting affects, its value and where it came from. Allow a return to default.",
+      "join": "Show the rule and who it affects.",
+      "idea": "Show who a value affects and where it came from. Allow reset.",
       "test": "Revisit saved and blocked choices. For defaults, change one twice. Check all exceptions."
     },
     {
       "id": "scope",
       "cues": [],
-      "idea": "Group by what changes. Keep item actions local. Keep filter scope visible.",
+      "idea": "Group by effect. Keep actions local and filters visible.",
       "test": "Change scope twice. Clear stale selections only. Allow reset at zero."
     },
     {
       "id": "repeat",
       "cues": [],
-      "idea": "Start mid-task. Fit the layout and key order to repeated work. Flag exceptions.",
-      "test": "Repeat three times. Cut detours. Keep the next target predictable."
+      "idea": "Open mid-task. Match layout and tab order to the work. Flag exceptions.",
+      "test": "Repeat three times. Cut detours. Keep the next target stable."
     },
     {
       "id": "detail",
       "cues": [],
-      "idea": "Show the same identifying detail in list and record. Use the rest for the decision.",
-      "test": "Open by key. Edit or cancel. Restore focus, sort, filter and scroll. Repeat on a phone."
+      "idea": "Repeat an identifier in list and detail. Save room for the decision.",
+      "test": "Open by key. Edit or cancel. Restore focus, sort, filter and scroll. Repeat on mobile."
     }
   ],
   "place": [
