@@ -335,6 +335,34 @@ async function studyCover({ name, type, keep, sizes }) {
     const v = i / 255;
     return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
   });
+  // Find a recurrent color inside the selected subject. Nearest-neighbor
+  // sampling avoids blending across edges. Skip near-grays and flecks.
+  function sampleInk() {
+    screen.width = screen.height = 32;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, l * iw, t * ih, (r - l) * iw, (b - t) * ih, 0, 0, 32, 32);
+    const { data } = ctx.getImageData(0, 0, 32, 32), bins = new Uint16Array(512);
+    let best = 0, pair = null;
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] < 255) continue;
+      const red = data[i], green = data[i + 1], blue = data[i + 2];
+      const count = ++bins[(red >> 5) * 64 + (green >> 5) * 8 + (blue >> 5)];
+      const spread = Math.max(red, green, blue) - Math.min(red, green, blue);
+      if (count < 5 || spread < 24 || count * spread ** 2 <= best) continue;
+      best = count * spread ** 2;
+      ctx.fillStyle = 'rgb(' + [red, green, blue] + ')';
+      const ink = channel[red] * .2126 + channel[green] * .7152 + channel[blue] * .0722 > .179 ? '#000' : '#fff';
+      pair = { fill: ctx.fillStyle, ink };
+    }
+    return pair;
+  }
+  const swatch = sampleInk();
+  if (swatch) {
+    g.fillStyle = swatch.fill;
+    g.fillRect(18, 923, board.width - 36, 27);
+    g.fillStyle = swatch.ink;
+    g.fillText('Subject color   ' + swatch.fill + '    Aa   ' + swatch.ink + ' on solid fill', 30, 942);
+  }
   // Reject transparency. Try solid black or white against every pixel of
   // a clear rectangle at this size. Recheck the rendered words separately.
   function space(w, h, [x1, y1, x2, y2]) {
@@ -433,7 +461,7 @@ async function studyCover({ name, type, keep, sizes }) {
     return { viewport: [vw, vh], centerFits, frame: [w, h], objectPosition, title: words ? { ink: words.ink, xywh: words.box } : null };
   }
   const frames = sizes.map(preview);
-  return { report: { name, pixels: [iw, ih], keep, frames }, jpg: board.toDataURL('image/jpeg', .94).split(',')[1] };
+  return { report: { name, pixels: [iw, ih], keep, swatch, frames }, jpg: board.toDataURL('image/jpeg', .94).split(',')[1] };
 }
 
 export async function proofAssets(tab, { images, films, fonts, omitted, cover }, out, browser, sizes) {

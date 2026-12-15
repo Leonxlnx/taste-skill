@@ -667,13 +667,15 @@ try {
       '<rect width="100%" height="100%" fill="' + color + '"/><rect x="780" y="400" width="160" height="120" fill="red"/></svg>';
     for (const [i, color] of ['black', 'white', 'none'].entries())
       fs.writeFileSync(path.join(set, 'local' + i + '.svg'), field(color));
-    const crops = async (choice, region) => {
+    fs.writeFileSync(path.join(set, 'local3.svg'), field('#123456'));
+    const crops = async (choice, region, expected = { fill: '#ff0000', ink: '#000' }) => {
       const printed = await run(['--assets', 'crops', '--cover', choice + ':' + region, '--name', 'frames'], 0);
       assert.match(printed, /cover.jpg and cover.json/);
       assert(!printed.includes('local' + (choice - 1)));
       const img = fs.readFileSync(path.join(base, 'frames/cover.jpg'));
       assert(img.length > 2000 && img.readUInt16BE() === 0xffd8);
-      const { name, pixels, keep, frames } = JSON.parse(fs.readFileSync(path.join(base, 'frames/cover.json')));
+      const { name, pixels, keep, swatch, frames } = JSON.parse(fs.readFileSync(path.join(base, 'frames/cover.json')));
+      assert.deepEqual(swatch, expected);
       assert.equal(name, 'local' + (choice - 1) + '.svg');
       assert.deepEqual(pixels, [1000, 1000]);
       assert.equal(keep.join(','), region);
@@ -698,6 +700,9 @@ try {
       assert(frames[0].centerFits && !frames.at(-1).centerFits);
       assert(frames.every(frame => frame.title?.ink === ink));
     }
+    await crops(1, '1,3,25,55', null);
+    await crops(3, '1,3,25,55', null);
+    await crops(4, '1,3,25,55', { fill: '#123456', ink: '#fff' });
     const intact = await crops(1, '0,0,100,100');
     assert(intact.every(({ frame, title }) => frame[0] === frame[1] && title === null));
     assert.equal(fs.readFileSync(path.join(set, 'local0.svg'), 'utf8'), field('black'));

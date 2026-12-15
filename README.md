@@ -196,6 +196,8 @@ node "<skill>/scripts/look.mjs" --assets images --cover 1:15,10,75,90
 
 Open `.taste-skill/look/cover.jpg`. The top row shows image 1 centered at five screen sizes with `object-fit: cover`. The bottom row keeps the yellow rectangle in view. Gray space means the frame needs to be narrower or shorter. In `cover.json`, use the suggested frame size and CSS `objectPosition` together. Recheck the layout between sizes.
 
+If a colour repeats inside the selected subject, the strip below the photos shows one option for a solid background. `swatch.fill` and `swatch.ink` go together on that solid surface. Photos with only neutral or transparent samples give no swatch.
+
 A dashed box shows room to try black or white lettering. The browser checks the pixels in that box at the preview size. It skips transparent areas. `title.xywh` gives the left, top, width and height in pixels inside the suggested frame. A missing box is a reason to try text outside the photo. Check the real type, contrast and crop in the built page. The source stays unchanged.
 
 **Explore one direction.** Run the appropriate command.
