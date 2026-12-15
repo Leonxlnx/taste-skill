@@ -27,9 +27,13 @@ for (const file of [
   ...['browser', 'deadline', 'files', 'help', 'look-assets', 'look-motion', 'look-page', 'look-report', 'look-task', 'proc', 'serve'].map(s => 'scripts/lib/' + s + '.mjs')
 ]) {
   let source = skill(file);
-  // Drop only the initial // overview on internal helpers. CLI headers supply
-  // --help. Leave code, embedded templates, inline comments and notices intact.
-  if (file.startsWith('scripts/lib/')) {
+  // Keep the CLI help and source lines. Blank only complete // lines in our
+  // internal preview helpers without templates, continued strings or notices.
+  // Leave block comment delimiters alone, including any inside a // line.
+  if (file.startsWith('scripts/lib/look-') &&
+      !/[\x60\r\u2028\u2029]|\\\n|copyright|spdx|notice|licen[sc]e|©|@/i.test(source)) {
+    source = source.replace(/^[ \t]*\/\/[^\n]*/gm, line => /\/\*|\*\//.test(line) ? line : '');
+  } else if (file.startsWith('scripts/lib/')) {
     source = source.replace(/^(?:\/\/[^\n]*\n)+/, text =>
       /copyright|spdx|notice|licen[sc]e|©|@/i.test(text) ? text : '');
   }

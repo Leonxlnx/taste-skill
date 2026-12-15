@@ -85,6 +85,19 @@ try {
     const shipped = fs.readFileSync(path.join(skill, file), 'utf8');
     const original = sourceFor(file);
     if (file.endsWith('.json')) assert.deepEqual(JSON.parse(shipped), JSON.parse(original));
+    else if (file.startsWith('scripts/lib/look-') && !original.endsWith(shipped)) {
+      // Independently verify line numbers, every byte of executable text and
+      // the guard against multi-line strings or legal notices in these files.
+      assert.doesNotMatch(original, /[\x60\r\u2028\u2029]|\\\n|copyright|spdx|notice|licen[sc]e|©|@/i);
+      const full = original.split('\n'), lines = shipped.split('\n');
+      assert.equal(lines.length, full.length, file);
+      for (let i = 0; i < full.length; i++) {
+        if (lines[i] === full[i]) continue;
+        assert.equal(lines[i], '', file);
+        assert(full[i].trimStart().startsWith('//'), file);
+        assert(!full[i].includes('/*') && !full[i].includes('*/'), file);
+      }
+    }
     else {
       assert(shipped.length && original.endsWith(shipped), file);
       const removed = original.slice(0, original.length - shipped.length);
