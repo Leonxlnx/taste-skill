@@ -263,8 +263,8 @@
     },
     {
       "id": "wayfinding",
-      "cues": ["wayfinding", "signage", "draw signs", "design signs", "designs signs", "signs for public places", "public signs", "sign systems", "directional signs", "environmental graphics", "beschilderung", "leitsysteme", "wegeleitung"],
-      "makers": ["wayfinding designer", "wayfinding studio", "sign designers", "sign design", "signaletik"],
+      "cues": ["wayfinding", "signage", "draw signs", "design signs", "designs signs", "signs for public places", "public signs", "sign systems", "directional signs", "environmental graphics", "beschilderung", "leitsystem", "leitsysteme", "wegeleitung"],
+      "makers": ["wayfinding designer", "wayfinding studio", "sign designer", "sign designers", "designer of signs", "sign design", "signaletik"],
       "join": "Read the sign from the first point of decision.",
       "idea": "Show the first sign at eye level. Follow one mark on it to the next turn.",
       "test": "Can you get there? Read the smallest sign on a phone."

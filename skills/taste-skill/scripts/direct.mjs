@@ -85,26 +85,26 @@ const studies = {
       'Draw one color into the margin.')
   ],
   portfolio: [
-    framing("Open on two works joined by the same shape. Align the name with that joint.",
-      "Let one color cross it."),
-    framing("Take a detail the full height of the screen. Pull back to show where it fits. Keep the name in view.",
-      "Use the material's own color around it."),
-    framing("Give project names a full reading line. Let opening one move its neighbors apart in place.",
-      "Take the link color from the work."),
-    framing("Let a wide piece reach the top edge. Fit studio name and contact into the margin below.",
-      "Keep the light it was made for."),
-    framing("Hold a single piece in the center. Set the name and a short project index on opposite sides.",
-      "Keep a broad margin of plain paper."),
-    framing("Start inside the work. Place the maker's name at the end of one strong line in it.",
-      "Let the rest of that color reach the edge."),
-    framing("Line up two unlike pieces at the height where someone uses them. Put the words well above.",
-      "Match light across the pair."),
-    framing("Allow one work to fill a screen before the maker speaks. Keep identification and contact easy to find.",
-      "Let the work set all four edges."),
-    framing("Stack project titles along the bottom. Let the active work reach past the top of the list.",
-      "Draw one accent from the active piece."),
-    framing("Start on the left with the work at its own proportions. Set the maker's details in a narrow right margin.",
-      "Match the background to the edge of the piece.")
+    framing("Meet two works at a shared shape. Keep the join still as you switch.",
+      "Carry one color across."),
+    framing("Open on a life-size detail. Pull back until the whole piece fits. Hold the name.",
+      "Use the material's color."),
+    framing("Give each project name a full line. Open a work between two lines.",
+      "Take link color from it."),
+    framing("Run a wide work to the top edge. Fit name and contact below. Unfold it from that edge.",
+      "Keep its light."),
+    framing("Hold one work in the center. Set name and index on opposite sides. Swap at one scale.",
+      "Give it air."),
+    framing("End a strong line in the work at the maker's name. Follow that line into a detail.",
+      "Extend one color to the edge."),
+    framing("Align two unlike works at their point of use. Put words well above. Show a change in scale.",
+      "Match their light."),
+    framing("Let a work fill a screen. Place name and contact in reach. Step inside on use.",
+      "Keep all four edges."),
+    framing("Stack titles along the bottom. Let each pull its work up behind the rest.",
+      "Accent the active title."),
+    framing("Let work on the left cut into a slim margin of type. Follow that edge into the next piece.",
+      "Match the edge color.")
   ],
   place: [
     framing('Use the light in the strongest material for both scene and practical details.',
@@ -411,6 +411,9 @@ function relevant(row, rows, facts) {
   if (row.hits.length !== 1) return true;
   const has = id => rows.some(r => r.id === id);
   switch (row.hits[0]) {
+    case 'buildings':
+    case 'gebäude':
+      return !has('wayfinding');
     case 'shifts':
       return !has('investigate') || / (staff|team|workers?|crew|swap|assign|work|night|cover) /.test(facts);
     case 'walk':

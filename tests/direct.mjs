@@ -124,6 +124,18 @@ for (const media of ['work', 'photo', 'model', 'film', 'type', 'ui', 'data']) {
     assert(!built.studies.some(s => s.test === d.test || s.study === d.study));
   }
 }
+// A work changes scale or moves into view without changing the purpose of the portfolio.
+const signs = 'Portfolio for a designer of signs in public buildings';
+const angles = Array.from({ length: 10 }, (_, n) =>
+  direct('portfolio', signs, { seed: 145166, series: n + 1 }));
+assert.equal(new Set(angles.map(d => d.study)).size, 10);
+assert(angles.every(d => d.study.length <= 130 && d.id === 'wayfinding' && !d.link));
+for (const brief of ['Sign designer for public buildings', 'Leitsystem für öffentliche Gebäude'])
+  assert.equal(direct('portfolio', brief).id, 'wayfinding');
+assert.equal(direct('portfolio', 'Architects creating buildings and signage').id, 'built');
+assert.match(angles[0].study, /margin/);
+assert.match(angles[1].study, /center/);
+
 const portfolios = [
   ['Photographer with portraits of architects in their buildings', 'photo', 'contact-sheet'],
   ['Architekturbüro für Musik und Tanz, Film und Theater', undefined, 'built'],
