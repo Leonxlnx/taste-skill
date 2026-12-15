@@ -321,6 +321,15 @@ function responsiveOpening([a, b], [c, d]) {
   if (shapes.every(row) && alike(anchor(a), anchor(b), 5, 3) && alike(anchor(c), anchor(d), 5, 3) &&
       alike(a.action.slice(0, 2), b.action.slice(0, 2), 9, 2))
     return 'Same large title above a wide control at both sizes. Compare what people see before they interact.';
+  // A gradient drawing has no image rectangle. Tall headings and the action
+  // below them can still describe the same placement at both breakpoints.
+  if (shapes.some(s => s.media === null) && shapes.every((s, i) => valid(s.action) &&
+      (s.media === null || valid(s.media)) &&
+      s.heading[3] >= (i < 2 ? 14 : 9) && s.action[1] >= s.heading[1] + s.heading[3] + 4 &&
+      s.action[2] >= (i < 2 ? 9 : 26) && s.action[3] >= 4 && s.action[3] <= 12) &&
+      alike(a.heading, b.heading, 6) && alike(c.heading, d.heading, 5) &&
+      alike(a.action, b.action, 4) && alike(c.action, d.action, 5))
+    return 'Same large title and action underneath at both sizes. For a different opening, put the result between the two.';
   if (!shapes.every(s => valid(s.media))) return;
   // A full-size drawing can contain a lot of empty space next to its subject. Use
   // the actual light distribution under the title when the outer boxes disagree.

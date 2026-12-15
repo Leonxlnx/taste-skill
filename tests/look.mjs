@@ -165,6 +165,26 @@ for (const change of [{ action: [8, 52, 80, 5] }, { action: [34, 75, 58, 5] }, {
   assert(!checkRow(change).inspect, 'different desktop layout');
 }
 assert(!checkRow({}, { heading: [5, 22, 80, 9] }).inspect, 'different phone title alignment');
+// The same sample can be a CSS drawing in one version and SVG in another.
+// Require the entire title and button placement at both breakpoints.
+const gradient = duo(
+  { heading: [55, 27, 43, 20], media: null, action: [55, 65, 14, 6] },
+  { heading: [5, 12, 89, 12], media: null, action: [5, 39, 46, 6] }
+);
+const svgArt = (d, p) => duo(
+  { heading: [56, 25, 38, 21], media: [0, 8, 56, 77], action: [56, 63, 13, 6], ...d },
+  { heading: [5, 12, 89, 12], media: [0, 47, 100, 40], action: [5, 40, 42, 6], ...p }
+);
+assert.match(compareLayouts(gradient, svgArt()).reason, /action underneath/);
+assert.match(compareLayouts(svgArt(), gradient).reason, /action underneath/);
+for (const action of [undefined, [5, 35, 44], [5, 51, 45, 6], [5, 39, 46, 2], [5, 39, NaN, 6]]) {
+  assert(!compareLayouts(gradient, svgArt({}, { action })).inspect);
+}
+assert(compareLayouts(gradient, svgArt({ heading: [49, 25, 45, 21] })).inspect);
+assert(!compareLayouts(gradient, svgArt({ heading: [48, 25, 45, 21] })).inspect);
+assert(!compareLayouts(gradient, svgArt({ action: [56, 53, 12, 6] })).inspect);
+assert(!compareLayouts(gradient, svgArt({}, { heading: [5, 10, 89, 8] })).inspect);
+
 const message = summarize({ views: [], similarity: mirrored, elapsedMs: 200 }, 'out');
 assert(!message.broken && message.message.includes('Mirrored') && !message.message.includes('No findings'));
 
