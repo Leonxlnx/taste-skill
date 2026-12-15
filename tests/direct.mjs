@@ -234,6 +234,9 @@ for (let series = 1; series <= 10; series++) {
 }
 assert.equal(intros.size, 0);
 // The job and its evidence survive the switch from an open to a supplied example.
+const archive = direct('software', 'AI search across documents');
+assert.equal(archive.id, 'search');
+assert.match(archive.test, /missing fact about a known item/);
 const webhook = 'inspect and retry one failed webhook delivery';
 const event = direct('software', webhook, { type: true, invent: true });
 assert.equal(event.id, 'trigger');
