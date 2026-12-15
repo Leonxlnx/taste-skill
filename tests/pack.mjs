@@ -85,27 +85,20 @@ try {
     const shipped = fs.readFileSync(path.join(skill, file), 'utf8');
     const original = sourceFor(file);
     if (file.endsWith('.json')) assert.deepEqual(JSON.parse(shipped), JSON.parse(original));
-    else if (!original.endsWith(shipped)) {
-      assert(file.startsWith('scripts/lib/look-') || ['scripts/direct.mjs', 'scripts/look.mjs'].includes(file));
-      // Independently verify line numbers, every byte of executable text and
-      // the guard against multi-line strings or legal notices in these files.
-      assert.doesNotMatch(original, /[\x60\r\u2028\u2029]|\\\n|copyright|spdx|notice|licen[sc]e|©|@/i);
+    else if (original !== shipped) {
+      // Verify each executable byte against the checked-in source, including
+      // any apparent line comments inside strings and block delimiters.
+      assert.doesNotMatch(original, /[\r\u2028\u2029]|\\\n|copyright|spdx|notice|licen[sc]e|©|@/i);
       const full = original.split('\n'), lines = shipped.split('\n');
+      const first = full.findIndex(line => line.includes('\x60'));
+      const last = full.findLastIndex(line => line.includes('\x60'));
       assert.equal(lines.length, full.length, file);
       for (let i = 0; i < full.length; i++) {
         if (lines[i] === full[i]) continue;
+        assert(i < first || i > last, file);
         assert.equal(lines[i], '', file);
         assert(full[i].trimStart().startsWith('//'), file);
         assert(!full[i].includes('/*') && !full[i].includes('*/'), file);
-      }
-    }
-    else {
-      assert(shipped.length && original.endsWith(shipped), file);
-      const removed = original.slice(0, original.length - shipped.length);
-      if (removed) {
-        assert(file.startsWith('scripts/lib/'));
-        assert(removed.endsWith('\n') && removed.trimEnd().split('\n').every(line => line.startsWith('//')));
-        assert.doesNotMatch(removed, /copyright|spdx|notice|licen[sc]e|©|@/i);
       }
     }
   }

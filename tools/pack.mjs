@@ -27,15 +27,15 @@ for (const file of [
   ...['browser', 'deadline', 'files', 'help', 'look-assets', 'look-motion', 'look-page', 'look-report', 'look-task', 'proc', 'serve'].map(s => 'scripts/lib/' + s + '.mjs')
 ]) {
   let source = skill(file);
-  // Keep the CLI help and source lines. Blank only complete // lines in our
-  // CLI tools and preview helpers without templates, continued strings or notices.
-  // Leave block comment delimiters alone, including any inside a // line.
-  if ((file.startsWith('scripts/lib/look-') || file === 'scripts/direct.mjs' || file === 'scripts/look.mjs') &&
-      !/[\x60\r\u2028\u2029]|\\\n|copyright|spdx|notice|licen[sc]e|©|@/i.test(source)) {
-    source = source.replace(/^[ \t]*\/\/[^\n]*/gm, line => /\/\*|\*\//.test(line) ? line : '');
-  } else if (file.startsWith('scripts/lib/')) {
-    source = source.replace(/^(?:\/\/[^\n]*\n)+/, text =>
-      /copyright|spdx|notice|licen[sc]e|©|@/i.test(text) ? text : '');
+  // Preserve line numbers and both CLI help blocks. A // line between
+  // backticks could be part of a template, even in a comment-looking region.
+  // Leave everything from the first to the last backtick byte-for-byte intact.
+  if (file.endsWith('.mjs') && !/[\r\u2028\u2029]|\\\n|copyright|spdx|notice|licen[sc]e|©|@/i.test(source)) {
+    const first = source.indexOf('\x60'), last = source.lastIndexOf('\x60');
+    source = source.replace(/^[ \t]*\/\/[^\n]*/gm, (line, start) => {
+      if (start <= last && start + line.length > first) return line;
+      return /\/\*|\*\//.test(line) ? line : '';
+    });
   }
   if (file.endsWith('.json')) source = JSON.stringify(JSON.parse(source)) + '\n';
   entries.set(file, source);
