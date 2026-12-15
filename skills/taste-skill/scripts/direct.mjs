@@ -232,71 +232,71 @@ const themes = ['tension', 'echoes', 'heat', 'the edge of water', 'metal', 'a se
 
 // A shared supply can run out.
 const allocations = [
-  'One column per supply. Order claims by priority. Show each balance. Mark the first shortfall.',
-  'Start at a shortage. Group claims under the balance for that supply. Show their place in the full order.',
-  'Align queues by priority under a shared balance. Connect changes to displaced claims.',
-  'Track the balance down the priority list. Show use and remainder at each step. Mark the last fit.',
-  'Draw shares across one strip per supply. Select a share to work with its entries below.',
-  'Give each destination a column. Put demand on the left. At each crossing show whether it fits and why.',
-  'Try a new position in place. Compare balances before and after. Name everyone affected.',
-  'Expand one item in place. Order claims on its supply. Pair starting and remaining amounts.',
-  'Run the queue across the top. Align each balance below with the items using that supply. Keep names with amounts on phones.',
-  'Separate ready and blocked work. Keep priorities. Put the smallest helpful change beside each block.'
+  'One balance per supply, claims in order. Mark the first shortfall.',
+  'Open on one shortage. Show its balance and numbered claims in the full order.',
+  'Align queues by priority. Link a changed balance to displaced claims.',
+  'Run the balance down the queue. Mark the last claim that fits.',
+  'Divide a strip per supply into shares. Open one below it.',
+  'Cross demand with destinations. Show fit and reason at each crossing.',
+  'Move one claim. Compare balances and name any displaced claims.',
+  'Expand a row into ordered claims and balances before and after.',
+  'Match a horizontal queue to balances below. Keep names with amounts.',
+  'Group blocked work by priority. Show the smallest fix per block.'
 ];
 
 // Match the layout to the comparison.
 const readings = [
-  'One line per interval. Align zeroes. Explain the largest gap on its line. Reserve color for it.',
-  'Put the total beside the item with most effect. Remove it. Update both periods on a dark field.',
-  'Start when the result shifted. Let a column of dates control the detail. Mark that date in amber and words.',
-  'Join periods with a line per group. Use solid and open dots in one dark ink. Name the biggest change.',
-  'Show the largest share inside the whole. Use one color and a pattern.',
-  'Align one plot per group at equal scales. Mark one instant across them in deep orange. Explain it.',
-  'Draw changes from zero in plum. Use signs for direction. Only add counts with no overlap.',
-  'Unfold both records under one name. Use graphite on white. Explain the difference there.',
-  'Nest each subset on one continuous count scale. Label percentages separately. Use one hue.',
-  'Rank rows by effect. Explain one row’s share of the change. Use deep green behind it and open the proof there.'
+  'Align zeroes across periods. Mark and explain the biggest gap.',
+  'Pair total with top contributor. Exclude it from both periods.',
+  'Start when the result shifted. Pick dates from a column. Mark the change.',
+  'Join each pair of periods with a line. Label the biggest change.',
+  'Show the largest share in context. Pair color with pattern.',
+  'Align small plots at equal scales. Inspect one instant across them.',
+  'Plot signed changes from zero. Add only counts with no overlap.',
+  'Unfold both records under one name. Explain the difference there.',
+  'Nest subsets on one continuous count scale. Label percentages separately.',
+  'Rank by impact. Expand one row to explain its share of the change.'
 ];
 
 // Settings may apply at several levels.
 const rules = [
-  'Start with one effect beside its control. Show which other cases would change.',
-  'Read from rule to exception to one real outcome on a single line. Keep that order on phones.',
-  'Set the common choice once. Link each exception in a compact list to its control.',
-  'Start at the level being changed. Align local and wider rules to show where they differ.',
-  'Start with affected items. Trace one result to its rule. Return to the same item.',
-  'Hold an example in place while editing its rules. Show the effect from each control.',
-  'Align related choices. Where they diverge, name the affected group beside a real effect.',
-  'Group changes by recipient. Keep the global choice in reach while checking a local one.',
-  'Pair two easily confused rules. Show one case they treat differently.',
-  'Navigate the form by exception. Pair each with its effect and a way back to the default.'
+  'Pair a control with a live example. List other affected cases.',
+  'Read across from rule to exception to result. Preserve order on phones.',
+  'Set the default above exceptions. Link each to its control.',
+  'Align the local and wider rules. Mark differences where edited.',
+  'Trace an affected item to its rule. Return to that item.',
+  'Edit rules around a fixed example. Update it on each change.',
+  'Align related choices. Label exceptions by group and effect.',
+  'Group by recipient. Keep global choices in reach during local edits.',
+  'Pair similar rules with one case they treat differently.',
+  'Navigate by exception. Show effects and how to restore defaults.'
 ];
 
 const crops = [
-  'Keep the full original visible. Light only the chosen area. Put format controls below the image.',
-  'Lay out the real publication on white. Edit the image in place. Put other formats in the margin.',
-  'Place formats side by side at equal height. Work directly in each. Leave the sides clear of panels.',
-  'Use the whole width for the active view. Put settings on a lower shelf. Keep other outputs visible there.',
-  'Give originals one edge. Open the selected one over a dark table with tools just outside the active corner.',
-  'Fit the whole source above the outputs. Draw each boundary on the source. Emphasize only the active one.',
-  'Start with the narrowest view. Keep the wide one aligned with its focal point. Bring controls to the shared edge.',
-  'Show the results at reading size. Edit inside the one selected. Return to the group with the change in place.',
-  'Keep a page proof on a light desk. Let the original extend beyond its mask during an edit.',
-  'Arrange outputs in reading order. Expand one in place. Keep its tools and exact size beside it.'
+  'Light the selected part of the full source. Set format below.',
+  'Edit inside the real page. Keep other formats in the margin.',
+  'Fit formats side by side at equal height. Edit each in place.',
+  'Edit at full width. Keep settings and outputs directly below.',
+  'Line up sources by a dark work area. Fit tools to the active corner.',
+  'Draw each crop on the source above the results. Stress the active one.',
+  'Align wide and narrow crops at one focal point. Place tools where they meet.',
+  'Edit one output at reading size. Return to the group with the edit intact.',
+  'Edit on a light desk. Extend the original past the mask during adjustment.',
+  'Expand one output in reading order. Keep tools and size beside it.'
 ];
 
 // A single approval need not have revisions.
 const revisions = [
-  'List requested changes. Pair each note with two readable details at equal scale. Open the full work in place.',
-  'Fill the view with one disputed detail. Navigate on the whole work beside it. Hold the point when switching versions.',
-  'Align versions under one movable edge. Start at the change in question. Offer each side alone without dragging.',
-  'Face versions across a margin. Put the active note there. Point to both locations. Link zoom and pan.',
-  'Give current work the full width. Keep tools at one edge. Hold a key or toggle to see the last version.',
-  'Show all revisions. Follow one detail across them. Make the current decision clear.',
-  'Put feedback along a free edge of the work. Stack wide versions. Hold point and scale.',
-  'Fit the pair across the top and the active detail below. Let the two views update each other.',
-  'Put notes in the nearest free margins. Reveal the matching old detail where each note sits.',
-  'Link two scales. Label the current version. Expand the comparison from the marked region. Keep that region visible.'
+  'List changes with pairs of equal-scale details. Open the work in place.',
+  'Fill the view with one detail. Navigate on the whole. Match points on switch.',
+  'Slide a divider across the change. Offer each version alone by key or tap.',
+  'Put notes between versions. Point to both details. Link zoom and pan.',
+  'Fill the width with current work. Offer a hold and a toggle for the last.',
+  'Trace one detail across all revisions. Mark the current decision.',
+  'Fit feedback beside stacked versions. Lock point and scale.',
+  'Place the pair above a detail. Link selections both ways.',
+  'Annotate in the nearest margin. Restore the old detail under each note.',
+  'Expand a marked region into a comparison. Keep it visible. Label versions.'
 ];
 
 // Invent only what the brief leaves open.
