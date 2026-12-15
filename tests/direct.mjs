@@ -380,6 +380,24 @@ for (let seed = 0; seed < 180; seed++) {
 }
 assert.equal(galleryFrames.size, 10);
 assert(Math.max(...galleryFrames.values()) < 36);
+// A virtual venue with an inspection task can arrive as a place. Keep
+// calendar advice for actual visits and exhibitions of digital art in a room.
+for (const [brief, media] of [
+  ['Online art exhibition of eight woodblock prints from a museum collection. Study details and compare prints', 'work'],
+  ['Virtual exhibition of photographs, zoom in on a detail', 'photo'],
+  ['Online-Ausstellung, Bilder betrachten und vergleichen', 'work'],
+  ['Virtuelle Kunstausstellung, Werke vergleichen', 'work']
+]) {
+  const views = Array.from({ length: 10 }, (_, variant) => direct('place', brief, { variant, seed: 1, media, pool: 8 }));
+  assert.deepEqual(new Set(views.map(v => v.study)), new Set(galleryFrames.keys()));
+  for (const v of views) {
+    assert.equal(v.kind, 'place');
+    assert.equal(v.id, 'scale');
+    assert(v.lead >= 1 && v.lead <= 8 && !v.link && !v.prompt);
+    assert.match(v.material, /credits and proportions/);
+    assert.doesNotMatch(printDirection(v), /tickets?|event|gathering|guest/i);
+  }
+}
 for (const [brief, media] of [
   [art, 'work'], ['Online exhibition of photographs, zoom in on a detail', 'photo'],
   ['Ausstellung mit Bildern und Fotos zum Vergleichen', 'work']
@@ -390,6 +408,11 @@ for (const [brief, media] of [
 }
 for (const [kind, brief, media] of [
   ['site', art], ['site', art, 'type'], ['place', art, 'photo'], ['portfolio', art, 'work'],
+  ['place', 'Online exhibition of prints with talks and tickets, compare details', 'work'],
+  ['place', 'Virtual exhibition of eight works, plan a visit, compare opening hours', 'photo'],
+  ['place', 'Virtual exhibition of paintings, compare details and buy prints', 'work'],
+  ['place', 'Compare online tickets for an exhibition of prints', 'photo'],
+  ['place', 'Virtual exhibition of prints and sculpture, see the schedule', 'work'],
   ['site', 'Exhibition tickets, compare prices and photos', 'photo'],
   ['site', 'Art gallery shop, buy prints and compare options', 'work'],
   ['site', 'Conference with a gallery of photos, compare talks', 'photo'],

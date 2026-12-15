@@ -395,8 +395,10 @@ function session(kind, media, facts) {
 
 // Comparing pictures in an exhibition is a viewing task, even with an index.
 function exhibition(kind, media, facts) {
-  return kind === 'site' && ['work', 'photo'].includes(media) &&
-    / (exhibitions?|exhibit|art gallery|art collection|ausstellung|kunstsammlung|galerie) /.test(facts) &&
+  const online = kind === 'place' && / (online|virtual|virtuelle) (?:art |kunst)?(?:exhibitions?|gallery|ausstellung|galerie) /.test(facts) &&
+    !/ (visits?|venue|admission|hours|opening|führungen|öffnungszeiten) /.test(facts);
+  return (kind === 'site' || online) && ['work', 'photo'].includes(media) &&
+    / (exhibitions?|exhibit|art gallery|art collection|(?:kunst)?ausstellung|kunstsammlung|(?:kunst)?galerie) /.test(facts) &&
     / (inspect|compare|zoom|details?|study|close up|vergleichen|betrachten) /.test(facts) &&
     !/ (sell|buy|shop|agency|service|conference|tickets?|fees?|plans|prices?|packages|preise|kaufen) /.test(facts) &&
     facts.match(/ (prints?|photos?|photographs?|pictures?|paintings?|drawings?|illustrations?|artworks?|works|woodcuts?|fotos|drucke|bilder|gemälde|werke) /)?.[1];
@@ -505,7 +507,7 @@ export function direct(kind, brief, { media, invent = false, type = false, pool,
     id: kind === 'product' ? 'objection' : 'friction', hits: [measure],
     idea: 'Start with the measurements that affect cost. Show a live price only with known rates. Otherwise show a quote request.',
     test: 'Change one unit across a price boundary if known. Check picture, terms, total and enquiry.'
-  }] : focus ? [{ ...directions[kind].find(r => r.id === focus), hits: [event || exhibit] }] :
+  }] : focus ? [{ ...directions[exhibit ? 'site' : kind].find(r => r.id === focus), hits: [event || exhibit] }] :
     matches.filter(row => relevant(row, matches, facts));
   // Sort cues to survive renaming and reordering.
   const signals = exhibit ? ['works'] : [...new Set(options.flatMap(row => row.hits))].sort();
