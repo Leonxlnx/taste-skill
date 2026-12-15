@@ -349,7 +349,7 @@ export function summarize(report, out) {
     report.page && 'Open page.jpg for the scroll layout. Check repeated splits and controls.',
     ...tasks,
     ...report.views.filter(v => v.motion?.file).map(({ motion: m }) =>
-      'Watch ' + m.file + ' (' + m.start + ' to ' + m.end + 'px). Timed samples in ' + report.motionSheet + '.'),
+      'Watch ' + m.file + ' (' + (m.range === 'task' ? 'task' : m.start + ' to ' + m.end + 'px') + '). Timed samples in ' + report.motionSheet + '.'),
     ...lines.slice(0, 8).map(f => f.level.toUpperCase() + ' ' + f.code + ' ' + [...f.widths].join('/') + ' ' + f.where + ' — ' + f.what),
     lines.length > 8 && 'Also in report.json — ' + lines.slice(8).map(f => f.code).join(', ') + '.',
     report.similarity?.inspect && 'REVIEW ' + (report.similarity.reason || 'Similar opening or rhythm.') + ' Compare both sheets. Does this job justify the same composition?',

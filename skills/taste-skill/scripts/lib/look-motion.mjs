@@ -1,4 +1,4 @@
-// Opt-in playback of a short scroll on a trusted offline page. Capture in the
+// Opt-in playback of a short scroll or action on a trusted offline page. Capture in the
 // measured tab. Encode in a separate blank tab after the project has closed.
 import { setTimeout as pause } from 'node:timers/promises';
 
@@ -53,14 +53,14 @@ export function samples(frames, count) {
   return result;
 }
 
-export async function record({ browser, tab, run, move, view, range, name }) {
+export async function record({ browser, tab, run, move, view, range, name, act }) {
   const { width, height, scroll } = view;
   const { call } = tab;
-  const start = (await run(move, { to: Math.min(scroll, range[0]) })).y;
-  const target = Math.min(scroll, Math.max(start - 3 * height, Math.min(start + 3 * height, range[1])));
+  const start = act ? await run(() => Math.round(scrollY)) : (await run(move, { to: Math.min(scroll, range[0]) })).y;
+  const target = act ? start : Math.min(scroll, Math.max(start - 3 * height, Math.min(start + 3 * height, range[1])));
   const motion = view.motion = { range, start, end: start, frames: 0 };
-  const hint = what => view.findings.push({ level: 'review', code: 'motion', where: 'scroll', what });
-  if (Math.abs(target - start) < 32 || (target - start) * (range[1] - range[0]) <= 0) {
+  const hint = what => view.findings.push({ level: 'review', code: 'motion', where: act ? 'task' : 'scroll', what });
+  if (!act && (Math.abs(target - start) < 32 || (target - start) * (range[1] - range[0]) <= 0)) {
     hint('No room for this scroll. Choose a range within the document.');
     return;
   }
@@ -86,7 +86,8 @@ export async function record({ browser, tab, run, move, view, range, name }) {
   try {
     await call('Page.startScreencast', { format: 'jpeg', quality: 82, maxWidth: Math.min(width, 816), maxHeight: Math.min(height, 888) });
     await pause(220);
-    if (width < 600) await swipe(call, run, start, target, height);
+    if (act) await act();
+    else if (width < 600) await swipe(call, run, start, target, height);
     else await call('Input.synthesizeScrollGesture', {
       gestureSourceType: 'mouse', x: Math.round(.55 * width), y: Math.round(.56 * height),
       yDistance: start - target, speed: Math.round(height * .78), preventFling: true
@@ -99,15 +100,15 @@ export async function record({ browser, tab, run, move, view, range, name }) {
   }
   // Keep the final available pose if it fell inside the sampling interval.
   if (frames.length > 1 && last !== frames.at(-1)) frames[frames.length - 1] = last;
-  if ((motion.end - start) * Math.sign(target - start) < 12) {
+  if (!act && (motion.end - start) * Math.sign(target - start) < 12) {
     hint('The gesture did not move the document. Check nested scrolling, touch targets or snap positions.');
     return;
   }
-  if (frames.length < 2 || !frames.some(f => Math.abs(f.y - frames[0].y) >= 10)) {
-    hint('Too few distinct scroll positions were captured for playback. Try a longer range.');
+  if (frames.length < 2 || (act ? frames.every(f => f.data === frames[0].data) : !frames.some(f => Math.abs(f.y - frames[0].y) >= 10))) {
+    hint(act ? 'No visible change captured. Check the action and the target.' : 'Too few distinct scroll positions were captured for playback. Try a longer range.');
     return;
   }
-  if (Math.abs(motion.end - range[1]) > 24 || Math.abs(start - range[0]) > 8)
+  if (!act && (Math.abs(motion.end - range[1]) > 24 || Math.abs(start - range[0]) > 8))
     hint('The recorded range differs from the request. Check the document limits, input handling and three-screen cap.');
   if (Math.abs(frames.at(-1).y - motion.end) > 48 || Math.abs(frames[0].y - start) > 48)
     hint('The capture missed an endpoint. Check the timed samples and try a shorter range.');

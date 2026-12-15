@@ -13,6 +13,7 @@
 
   Trusted offline HTML files only, no live actions or private data
   --motion 0:1600 records scroll between CSS positions up to three screens. See views[].motion.file.
+  --motion task records one --task without reopen. Watch the WebP for the action between checks.
   --task steps.json tests a flow at 1440 and 390 or --at. Up to three --task files, fresh contexts.
   [["tap","#edit"],["see","dialog[open]","Shipping"],["key","Escape"],["see","#edit:focus"]]
   End with see. Up to 24 steps and 8 checks. Use visible CSS targets and labels for hidden
@@ -74,7 +75,7 @@ function options() {
     values.at = [w, h];
   }
   if (!/^\d+$/.test(values.wait) || Number(values.wait) > 5000) throw Error('--wait takes 0 to 5000 milliseconds.');
-  if (values.motion !== undefined) {
+  if (values.motion !== undefined && values.motion !== 'task') {
     if (/^[a-z][\w+.-]*:\/\//i.test(positionals[0])) throw Error('Use --motion on a local HTML file.');
     const range = values.motion.split(':').map(Number);
     if (!/^\d{1,6}:\d{1,6}$/.test(values.motion) || Math.abs(range[1] - range[0]) < 32)
@@ -86,6 +87,8 @@ function options() {
     if (values.task.length > 3) throw Error('Use at most three --task files per run.');
     values.task = values.task.map(readTask);
   }
+  if (values.motion === 'task' && (values.task?.length !== 1 || values.task[0].some(s => s[0] === 'reopen')))
+    throw Error('Use --motion task with one --task file and no reopen.');
   let previous;
   if (values.against !== undefined) {
     const file = values.against;
@@ -353,6 +356,13 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
       view.frames = [];
       const checkInk = !!options.strip && !task;
       const track = checkInk && options.kind !== 'dashboard' && points.length >= 3;
+      const act = task && (() => {
+        const capture = async (step, failed) => {
+          const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: 82 });
+          frames.push({ width, height, step, failed, data });
+        };
+        return tryTask({ call, run, reopen, mobile, steps: task, capture, clock, view });
+      });
       for (const point of points) {
         clock.step(width + 'px frame at ' + point);
         const last = point > 0 && point === points.at(-1);
@@ -368,26 +378,20 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
         frames.push({ width, height, y, data, hold, ink, ...(task && { step: 0 }) });
         view.frames.push(y);
         // Record before other scroll positions have triggered a one-time entrance.
-        if (options.motion && !task && !point) {
+        if (!point && (task ? options.motion === 'task' : Array.isArray(options.motion))) {
           clock.step(width + 'px motion');
           const { record, samples } = await import('./lib/look-motion.mjs');
-          const clip = await record({ browser, tab, run, move, view, range: options.motion, name: image });
+          const clip = await record({ browser, tab, run, move, view, range: options.motion, name: image, act });
           if (clip) {
             pass.clips.push(clip);
+            const separate = task || options.strip;
             const same = Math.abs(clip.frames[0].y - y) < 3;
-            const selected = samples(clip.frames, (mobile ? 6 : 9) - (same || options.strip ? 0 : 1));
-            if (same && !options.strip) frames.pop();
-            (options.strip ? pass.timed : frames).push(...selected);
+            const selected = samples(clip.frames, (mobile ? 6 : 9) - (same || separate ? 0 : 1));
+            if (same && !separate) frames.pop();
+            (separate ? pass.timed : frames).push(...selected);
             view.motion.samples = selected.map(f => [f.ms, f.y]);
           }
-        }
-      }
-      if (task) {
-        const capture = async (step, failed) => {
-          const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: 82 });
-          frames.push({ width, height, step, failed, data });
-        };
-        await tryTask({ call, run, reopen, mobile, steps: task, capture, clock, view });
+        } else if (act) await act();
       }
     }
     if (visits.some(v => v.requests?.blocked())) view.findings.push({
@@ -414,7 +418,10 @@ async function run(options) {
   const service = files ? {} : await serve(options);
   const views = [], photos = {}, playback = new Map();
   const passes = (options.task || []).map((task, index) => ({ task, index: index + 1, frames: [] }));
-  if (!passes.length || options.strip || options.motion) passes.unshift({ frames: [], clips: [], timed: [] });
+  if (!passes.length || options.strip || Array.isArray(options.motion)) passes.unshift({ frames: [] });
+  const recording = options.motion === 'task' ? passes.find(p => p.task) : passes[0];
+  recording.clips = [];
+  recording.timed = [];
   passes.forEach((pass, i) => { pass.name = i ? 'task-' + pass.index : 'story'; });
   let browser, readyMs, sampledMs;
   const clock = deadline({ name: 'look', page: 'the local view', ms: 120000, stop: () => browser?.kill(true) });
@@ -474,6 +481,7 @@ async function run(options) {
           }
           if (!view) view = { ...sample, elapsedMs: 0, inspectMs: 0 };
           else {
+            if (sample.motion) view.motion = sample.motion;
             for (const f of sample.findings) {
               if (!view.findings.some(g => g.code === f.code && g.where === f.where && g.what === f.what)) view.findings.push(f);
             }
@@ -510,15 +518,15 @@ async function run(options) {
       pass.frames.length = 0;
       contact ||= result;
     }
-    if (passes[0].clips?.length) {
+    if (recording.clips.length) {
       const { encode } = await import('./lib/look-motion.mjs');
-      for (const clip of passes[0].clips) {
+      for (const clip of recording.clips) {
         clock.step(clip.file + ' playback');
         playback.set(clip.file, await encode(empty, clip.frames));
         clip.frames.length = 0;
       }
-      if (passes[0].timed.length) {
-        const { jpeg } = await empty.evaluate(sheet, passes[0].timed);
+      if (recording.timed.length) {
+        const { jpeg } = await empty.evaluate(sheet, recording.timed);
         photos.motion = Buffer.from(jpeg, 'base64');
       }
     }

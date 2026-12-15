@@ -255,13 +255,21 @@ node "<skill>/scripts/look.mjs" index.html --quick --task steps.json --name edit
 
 Open `.taste-skill/look/edit/story.jpg`. It includes the opening, each visible checkpoint and the first unmet step for each width. Check whether the image, wording, price or record changed as expected. A failed step returns exit 1. Check the selector too.
 
+To watch a transition between checkpoints, record a single task in the same tab.
+
+```bash
+node "<skill>/scripts/look.mjs" index.html --quick --task steps.json --motion task --name opening
+```
+
+Open the WebPs in `views[].motion.file` and the timed samples in `motion.jpg`. Follow one action through the middle of the change. Does the selected item stay in sight? Can you see what changed beside the control on a phone? The clip shows the interaction even when the page stays still. A failed checkpoint ends the recording. Run tasks that use `reopen` separately without `--motion task`. Use sample data only. The recording can show everything in the viewport.
+
 To check several independent paths in one browser launch, repeat `--task` up to three times. Add `--strip` for the scroll study in the same run.
 
 ```bash
 node "<skill>/scripts/look.mjs" index.html --strip --task steps.json --task undo.json --name review
 ```
 
-This saves the scroll sheet as `story.jpg` and the two workflows as `task-1.jpg` and `task-2.jpg`. Without `--strip` or `--motion` the first task occupies `story.jpg`. Use the filenames in `report.json` under `taskSheets` for the current run. Each workflow gets fresh storage on each device. A failed step ends that path. The other paths still run.
+This saves the scroll sheet as `story.jpg` and the two workflows as `task-1.jpg` and `task-2.jpg`. Without a separate scroll pass the first task occupies `story.jpg`. Use the filenames in `report.json` under `taskSheets` for the current run. Each workflow gets fresh storage on each device. A failed step ends that path. The other paths still run.
 
 - `tap` clicks or taps the center of one visible target, scrolling it into view if needed. For a hidden radio, tap its visible label. To place a pin, try `["tap","#art",20,70]` at 20% across and 70% down the artwork.
 - `["drag","#art",80,50,20,50]` moves left across that surface with a mouse on desktop and touch on the phone. Coordinates are whole percentages of the full target measured from its top left. Keep the gesture visible and at least eight pixels long. Check its effect with `see`.

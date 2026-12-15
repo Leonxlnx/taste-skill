@@ -87,7 +87,7 @@ async function verify(inputs) {
       assert.equal(result.at(-1)[0], m.elapsedMs);
       assert.equal(result.at(-1)[1], 700);
       assert(result.every(([ms, length], i) => length > 0 && (!i || ms === result[i - 1][0] + result[i - 1][1])));
-      const sign = Math.sign(m.end - m.start);
+      const sign = m.range === 'task' ? 1 : Math.sign(m.end - m.start);
       assert(result[0][4] * sign < -20 && result.at(-1)[4] * sign > 20, 'wrong color order in ' + m.file);
     }
   } finally {
@@ -106,6 +106,10 @@ try {
   }
   await run(['http://127.0.0.1:5460/', '--motion', '0:1000'], 2);
   await run(['--assets', 'here', '--motion', '0:1000'], 2);
+  write('storage.json', JSON.stringify([['see','#check'],['reopen'],['see','#check']]));
+  for (const args of [[], ['--task','storage.json'], ['--task','storage.json','--task','storage.json']]) {
+    await run(['index.html', '--motion', 'task', ...args], 2);
+  }
   assert(!fs.existsSync(folder('')));
   console.log('ok - timed sampling, direction, range and local input checks');
 
@@ -138,6 +142,27 @@ try {
     assert(cap.findings.some(f => f.code === 'motion'));
     await verify([...f.views.map(u => ['forward', u]), ['back', v], ['limit', cap]]);
     console.log('ok - forward and reverse, touch, wheel, real pixels and timestamps, tasks in separate storage');
+    write('change.html', html + '<style>body{margin:0}button{width:100%;height:100vh;background:#153a64;color:white;transition:background .46s linear}</style>' +
+      '<button id="check" onclick="this.style.backgroundColor=\'#bb4718\';this.textContent=\'Ready\'">Change</button>');
+    const acted = await run(['change.html', '--quick', '--strip', '--motion', 'task', '--task', 'task.json', '--name', 'acted'], 0);
+    const input = read('acted');
+    assert.equal(input.motionSheet, 'motion.jpg');
+    assert.deepEqual(input.taskSheets, ['task-1.jpg']);
+    for (const p of input.views) {
+      assert.equal(p.task.completed, 2);
+      assert.equal(p.motion.range, 'task');
+      assert.equal(p.motion.start, 0);
+      assert.equal(p.motion.end, 0);
+      assert(p.motion.samples.length >= 2 && acted.includes('Watch ' + p.motion.file));
+    }
+    write('wrong.json', JSON.stringify([['tap','#check'],['see','#check','Not there']]));
+    await run(['change.html','--at','320','--motion','task','--task','wrong.json','--name','missed'], 1);
+    const missed = read('missed');
+    assert.deepEqual(missed.taskSheets, ['story.jpg']);
+    assert.equal(missed.views[0].task.completed, 1);
+    assert.equal(missed.views[0].motion.file, '320x720.webp');
+    await verify([...input.views.map(p => ['acted', p]), ['missed', missed.views[0]]]);
+    console.log('ok - record a mouse and touch task on a stationary page, inspect delivered WebP pixels');
     write('flat.html', html + '<h1>Stationary</h1>');
     const missing = await run(['flat.html', '--at', '320', '--motion', '0:800', '--name', 'short'], 0);
     assert(missing.includes('REVIEW motion') && !missing.includes('Watch '));
