@@ -211,6 +211,8 @@ To check a saved state, quote the local filename with its query or fragment. For
 
 For a complete website, landing page or portfolio, add `--full` to the browser check. It includes the closer scroll samples and estimates where sections start on the sampled views. Compare `views[].shape.bands` with the actual page. Develop at least eight distinct sections including the opening unless the brief sets a smaller scope. A gallery, purchase form or plan comparison counts once. Keep navigation, footer and dialogs out of the count. The estimate can miss scenes that share one viewport or appear on scroll, so judge the sequence visually. Dashboard tasks have no length target.
 
+Open `page.jpg` first to compare the scroll on desktop and phone. Look for an identical split repeated down the page or a choice that visitors keep having to make. Check whether each return to the subject changes what they know. This contact sheet reuses the scroll frames. A dark gap separates areas with missing coverage. A sticky header, moving image or late layout change can show up twice at a join. Use `story.jpg` to verify the individual views.
+
 At desktop widths `--full` also calls attention to a large rounded inset beside a heading, many small labels in a prominent view or a dense opening. The estimate uses rendered geometry. Hidden or clipped text can still affect it. Inspect the actual picture before making changes. A real device may need a frame. A visitor may need the price and its conditions together. Keep the detail available even if it moves down the page.
 
 In the [study of 640 first screens](tests/field/first-views.md), composition varied by subject. Try replacing the product in a screenshot with another client's. Which part of the layout would have to move?

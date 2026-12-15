@@ -13,7 +13,7 @@ import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.m
 import { inspectPage } from '../skills/taste-skill/scripts/lib/look-page.mjs';
 import { readTask } from '../skills/taste-skill/scripts/lib/look-task.mjs';
 import { collectAssets } from '../skills/taste-skill/scripts/lib/look-assets.mjs';
-import { positions, quietHolds, lightPattern, compareLayouts, summarize } from '../skills/taste-skill/scripts/lib/look-report.mjs';
+import { sheet, positions, quietHolds, lightPattern, compareLayouts, summarize } from '../skills/taste-skill/scripts/lib/look-report.mjs';
 
 for (const length of [0, 1, 200, 1200, 4300, 50000, 1e7]) {
   for (const phone of [true, false]) for (const strip of [true, false]) {
@@ -327,6 +327,7 @@ try {
     const range = await run(['range.html', '--name', 'range'], 0);
     assert.match(range, /overview\.jpg/);
     assert(!range.includes('story.jpg'), 'a short page only needs the opening');
+    assert(!read('range').page, 'only --full makes a compact page');
     assert.equal(read('range').overview, 'overview.jpg');
     images('range', ['desktop','phone','1024x768','768x1024','320x720','overview']);
 
@@ -360,6 +361,47 @@ try {
         const answer = await browser.call('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, sessionId);
         return answer.result.value;
       };
+      // Forward cuts meet halfway across the overlap. A repeated position
+      // or a backward scroll must never cover an earlier frame.
+      const probePage = async make => {
+        const square = document.createElement('canvas');
+        square.width = square.height = 18;
+        const g = square.getContext('2d');
+        const frames = [];
+        for (const [width, height, samples] of [
+          [1032, 600, [[0, 40], [300, 110], [300, 175], [250, 195], [1200, 220]]],
+          [450, 720, [[160, 235], [520, 80]]]
+        ]) {
+          for (const [y, tone] of samples) {
+            g.fillStyle = 'rgb(' + [tone,tone,tone] + ')';
+            g.fillRect(0, 0, 18, 18);
+            frames.push({ width, height, y, data: square.toDataURL('image/jpeg').split(',')[1] });
+          }
+        }
+        const original = await make(frames);
+        frames[0].full = true;
+        const { jpeg, page } = await make(frames);
+        const image = new Image();
+        image.src = 'data:image/jpeg;base64,' + page;
+        await image.decode();
+        square.width = image.width;
+        square.height = image.height;
+        g.drawImage(image, 0, 0);
+        const check = (x,y) => g.getImageData(x,y,1,1).data[0];
+        return [original.page === null, jpeg === original.jpeg, square.width, square.height,
+          check(120,240), check(120,270), check(120,460), check(120,490), check(120,530),
+          check(620,285), check(620,320), check(620,575)];
+      };
+      const pagePixels = await browser.call('Runtime.evaluate', {
+        expression: '(' + probePage + ')(' + sheet + ')', awaitPromise: true, returnByValue: true
+      }, sessionId);
+      assert(!pagePixels.exceptionDetails, JSON.stringify(pagePixels.exceptionDetails));
+      const [ordinary, unchanged, w, h, ...tones] = pagePixels.result.value;
+      assert.deepEqual([ordinary,unchanged,w,h], [true,true,765,807]);
+      const desired = [40,110,110,23,220,235,80,23];
+      assert(tones.length === desired.length && tones.every((t,i) => Math.abs(t - desired[i]) < 8), String(tones));
+      console.log('ok - compact page, overlapping views, anchor start, unobserved gap and unchanged story');
+
       const samples = await sample('film/sources.jpg');
       assert(samples.every((v, i) => Math.abs(v - (film.times[i] === 3 ? 255 : Math.floor(film.times[i]) * 21)) < 8),
         'wrong sampled pixels ' + samples + ' at ' + film.times);
@@ -746,6 +788,9 @@ try {
       '@media(min-width:700px){.reader{display:grid;grid-template-columns:22% 1fr}}</style>');
     const fullNote = await run(['depth-full.html', '--full', '--quick', '--name', 'full'], 0);
     assert(!fullNote.includes('REVIEW depth'));
+    assert(fullNote.includes('page.jpg'));
+    assert.equal(read('full').page, 'page.jpg');
+    images('full', ['page']);
     assert(read('full').views.every(v => v.shape.bands.length === 8 && v.frames.length > 1));
     write('credits.html', '<main>'+band+part(1)+part(2)+part(3)+part(4)+
       '<section><h2>Book a session</h2><p>Tell us the time first.</p>' +

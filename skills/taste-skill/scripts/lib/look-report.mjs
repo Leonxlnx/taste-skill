@@ -71,6 +71,10 @@ export async function sheet(frames) {
     }
     return false;
   };
+  // Join only forward progress. Trim overlaps halfway between shots. Keep a
+  // dark gap for missing pixels on long pages instead of inventing a seam.
+  const page = document.createElement('canvas'), strips = [];
+  let left = gap, depth = 0;
   let top = gap, opening;
   const preview = document.createElement('canvas');
   preview.width = 60;
@@ -78,6 +82,24 @@ export async function sheet(frames) {
   for (const phone of [false, true]) {
     const group = frames.filter(f => (f.width < 600) === phone);
     if (!group.length) continue;
+    if (frames[0].full) {
+      const { width, height } = group[0];
+      let prev = group[0].y - height, y = -height;
+      const cuts = [];
+      for (const f of group) {
+        const d = f.y - prev;
+        if (d <= 0) continue;
+        y += d > height ? height * 1.06 : d;
+        cuts.push([f, y, Math.max(0, height - d) / 2]);
+        prev = f.y;
+      }
+      const scale = Math.min((phone ? 225 : 516) / width, 1640 / (y + height));
+      const w = Math.round(width * scale);
+      for (const [f, top, trim] of cuts) f.cut = { top, trim, left, w, scale };
+      strips.push({ left, width });
+      left += w + gap;
+      depth = Math.max(depth, Math.ceil((y + height) * scale));
+    }
     const lines = Math.ceil(group.length / (phone ? 6 : 3));
     const columns = Math.ceil(group.length / lines);
     const w = phone ? 222 : 452;
@@ -89,6 +111,17 @@ export async function sheet(frames) {
   }
   canvas.width = Math.max(...rows.map(row => gap + row.items.length * (row.w + gap)));
   canvas.height = top;
+  const strip = page.getContext('2d');
+  if (strips.length) {
+    page.width = left;
+    page.height = depth + label + 2 * gap;
+    strip.fillStyle = '#171819';
+    strip.fillRect(0, 0, left, page.height);
+    strip.fillStyle = 'white';
+    strip.font = '13px system-ui';
+    strip.imageSmoothingQuality = 'high';
+    for (const p of strips) strip.fillText(p.width + 'px', p.left, gap + 16);
+  }
   g.fillStyle = '#171819';
   g.fillRect(0, 0, canvas.width, canvas.height);
   g.font = '13px system-ui, sans-serif';
@@ -100,6 +133,12 @@ export async function sheet(frames) {
       image.src = 'data:image/jpeg;base64,' + frame.data;
       await image.decode();
       g.drawImage(image, x, row.top + label, row.w, row.h);
+      if (frame.cut) {
+        const { top, trim, left, w, scale } = frame.cut;
+        const skip = image.height * trim / frame.height;
+        const a = Math.round((top + trim) * scale);
+        strip.drawImage(image, 0, skip, image.width, image.height - skip, left, gap + label + a, w, Math.round((top + frame.height) * scale) - a);
+      }
       if (frame.width === 1440 && !opening) {
         const ctx = preview.getContext('2d');
         ctx.imageSmoothingQuality = 'high';
@@ -127,7 +166,7 @@ export async function sheet(frames) {
       g.fillText(frame.width + 'px     ' + caption, x, row.top + 16);
     }
   }
-  return { jpeg: canvas.toDataURL('image/jpeg', 0.9).split(',')[1], samples, opening };
+  return { jpeg: canvas.toDataURL('image/jpeg', 0.9).split(',')[1], samples, opening, page: depth ? page.toDataURL('image/jpeg', 0.9).split(',')[1] : null };
 }
 
 const alike = (a, b, delta, min = 4) => Array.isArray(a) && Array.isArray(b) &&
@@ -307,6 +346,7 @@ export function summarize(report, out) {
   const message = [
     'Looked at ' + report.views.map(v => v.width).join(', ') + 'px in ' + (report.elapsedMs / 1000).toFixed(1) +
       's. Open ' + out.replaceAll('\\', '/') + '/' + first + (story && first !== 'story.jpg' ? ' and story.jpg.' : '.'),
+    report.page && 'Open page.jpg for the scroll layout. Check repeated splits and controls.',
     ...tasks,
     ...report.views.filter(v => v.motion?.file).map(({ motion: m }) =>
       'Watch ' + m.file + ' (' + m.start + ' to ' + m.end + 'px). Timed samples in ' + report.motionSheet + '.'),

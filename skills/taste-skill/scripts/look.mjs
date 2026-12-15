@@ -6,7 +6,7 @@
   .taste-skill/look[/name]/ holds overview.jpg, story.jpg and report.json. --json prints it.
   Views 1440, 390, 1024, 768 and 320 (reduced motion). --quick uses 1440 and 390. Or --at 320.
   Custom --at 820x1180 (280–1920 wide, 320–1440 tall). Widths below 600 use touch.
-  --full checks site depth and includes --strip for closer scroll samples.
+  --full adds --strip, section checks and page.jpg for the scroll layout.
   --against path/to/report.json compares layouts across jobs. --wait 800 adds ms per view (0–5000).
   Use --assets folder [--name first] alone for sources.jpg, fonts.json and films.json
   as applicable. Up to 24 images, fonts or clips (4 MP4/WebM), 12 MiB each, 48 MiB total.
@@ -503,7 +503,9 @@ async function run(options) {
     let contact;
     for (const pass of passes) {
       clock.step(pass.name + ' sheet');
+      if (options.full && !pass.task) pass.frames[0].full = true;
       const result = await empty.evaluate(sheet, pass.frames);
+      if (result.page) photos.page = Buffer.from(result.page, 'base64');
       photos[pass.name] = Buffer.from(result.jpeg, 'base64');
       pass.frames.length = 0;
       contact ||= result;
@@ -545,6 +547,7 @@ async function run(options) {
   }
   const similarity = options.previous ? compareLayouts(views, options.previous.views) : undefined;
   const report = { format: 'taste-look/1', kind: options.kind, views, similarity, readyMs, sampledMs, elapsedMs: Date.now() - start };
+  if (photos.page) report.page = 'page.jpg';
   if (photos.overview) report.overview = 'overview.jpg';
   if (playback.size) report.motionSheet = photos.motion ? 'motion.jpg' : 'story.jpg';
   if (options.task) report.taskSheets = passes.filter(p => p.task).map(p => p.name + '.jpg');
