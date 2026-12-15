@@ -52,16 +52,16 @@ const film = {
 const framing = (scene, surface, clip) => ({ scene, surface, clip });
 const studies = {
   product: [
-    'Look back at the product from where it works. Keep its outline clear.',
-    'Keep one uninterrupted field. Fit buying options around the silhouette, even on a phone.',
-    'Start overhead. Fit type to a shape only visible from above. Lower the angle on inspection.',
-    'Frame a detail of its use through an opening in the object. Set the price on that edge.',
-    'Show weight through contact and reflection in bright light. Reveal the room on use.',
-    'Start on the material. Follow one edge out to the whole.',
-    'Match one feature at two distances. Move the inspection point on input.',
-    'Fill all four edges with the effect. Lead back to its source. Keep buying in reach.',
-    'Let people work the moving part directly. Group buying options below.',
-    'Join two parts in place to reveal the whole. Label illustrative steps.'
+    'Look up from the work surface. Cross the foreground with a near edge.',
+    'One uninterrupted field. Place price and action under a central silhouette.',
+    'Look straight down. Fit type to a contour. Tilt on inspection.',
+    'Look through a gap in the object. Set the price along the rim.',
+    'Start at the contact shadow. Reveal the room in a reflection.',
+    'Run one material edge diagonally to the price.',
+    'Show one part at two scales. Move the close-up on input.',
+    'Fill the screen with one working detail. Set type inside it. Scroll out to the whole.',
+    'Open with a working part. Let people move it. Price below.',
+    'Set type between two parts. Join them. Label illustrative steps.'
   ],
   software: [
     framing('Fill the top with one detail. End it at a low title. Pull back to the full result.',

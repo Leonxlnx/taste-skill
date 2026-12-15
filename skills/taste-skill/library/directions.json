@@ -4,89 +4,89 @@
       "id": "consequence",
       "cues": ["lamp", "dimmer", "dimmable", "shadows", "torch", "flashlight", "lighting", "projector", "leuchte", "lampe", "licht", "lights", "reading light", "light source", "brightness", "dimming", "lampen", "beleuchtung"],
       "join": "Trace light across a change of surface.",
-      "idea": "Light a detail buyers must read or distinguish. Move close and adjust the light there.",
-      "test": "Hide the value. What becomes clear at high power? Check falloff."
+      "idea": "Light a detail buyers read or distinguish. Adjust the light up close.",
+      "test": "Hide the value. Check detail and falloff at high power."
     },
     {
       "id": "cut",
       "cues": ["machined", "cast", "carved", "milled", "engraved", "moulded", "molded", "single block", "bent", "gefräst", "gegossen"],
       "join": "Match the tool mark to its opening.",
-      "idea": "Follow a cut to the outline. Use the space the tool leaves.",
+      "idea": "Trace the cut. Use the space it leaves.",
       "test": "Check against a source. Keep solids intact."
     },
     {
       "id": "finish",
       "cues": ["finish", "finishes", "colours", "colors", "variants", "swatches", "farben", "fabrics", "textiles", "finishing", "colourways", "colorways"],
       "join": "Vary the finish under one light.",
-      "idea": "Change the finish. Hold light and camera still. Show the reflection.",
-      "test": "Keep controls close on phones. Carry finish into the order."
+      "idea": "Switch finishes under fixed light at one angle.",
+      "test": "Keep controls close. Carry finish to checkout."
     },
     {
       "id": "publication",
       "cues": ["magazine", "magazines", "photobook", "book", "books", "monograph", "zine", "hardcover", "paperback", "print publication", "magazin", "heft", "buch", "bildband", "zeitschrift"],
       "join": "Repeat a cover detail inside. Keep page order and gutter.",
-      "idea": "Open at a readable passage. Preserve proportions and save the page.",
-      "test": "Check edges on phones. Without pages use verified contents and credits. Never invent excerpts."
+      "idea": "Start on a passage. Keep proportions. Save the page.",
+      "test": "Check phone edges. Without pages use verified contents and credits only."
     },
     {
       "id": "output",
       "cues": ["camera", "pencil", "audio", "instrument", "speaker", "headphones", "microphone", "lens", "film", "printer", "synthesizer", "recorder", "drucker", "kamera", "kopfhörer"],
       "join": "Show output at real size by the control.",
-      "idea": "Show a real sample. Vary only the setting behind it.",
+      "idea": "Show a real sample. Vary one setting.",
       "test": "Compare settings on one input. Never fake evidence."
     },
     {
       "id": "fit",
       "cues": ["fit", "ergonomic", "size", "pocket", "carry", "wearable", "clothing", "footwear", "sizes", "shoe", "shoes", "sizing", "trainers", "sneaker", "sneakers", "knitwear", "backpack", "portable", "tragbar", "größen", "größe"],
       "join": "Keep contact visible as scale changes.",
-      "idea": "Show fit where it touches a familiar object.",
-      "test": "Check scale on phones and from another angle."
+      "idea": "Show fit against a familiar object.",
+      "test": "Check scale on phones and at a new angle."
     },
     {
       "id": "opening",
       "cues": ["folds", "folding", "hinge", "articulated", "modular", "reversible", "assembly", "mounting", "stacked", "foldable", "expandable", "aufklappbar", "klappbar"],
       "join": "Fix the joint. Clear its path.",
-      "idea": "Fix the pivot. As it opens let the moving part clear words from its path.",
-      "test": "Check the arc and both ends by touch and keyboard."
+      "idea": "Hold the pivot. Move words clear of the arc.",
+      "test": "Test both ends by touch and keyboard."
     },
     {
       "id": "collection",
       "cues": ["collection", "catalog", "catalogue", "assortment", "editions", "kollektion", "sortiment", "product line", "collection of", "styles", "online shop", "product range"],
       "join": "Show the closest pair at one scale.",
-      "idea": "Order by a visible difference buyers value. Break for an exception.",
-      "test": "Restore item, choices and position on return."
+      "idea": "Sort by a visible difference. Spotlight the exception.",
+      "test": "Restore item, choices and position."
     },
     {
       "id": "wear",
       "cues": ["repair", "replace", "refill", "restore", "patina", "second hand", "refurbished", "renewable", "repairable", "recycled", "gebraucht", "reparatur"],
       "join": "Show replaceable parts where wear starts.",
-      "idea": "Move from new to the first point of wear. Show care options there.",
+      "idea": "Move from new to first wear. Show care there.",
       "test": "Verify terms. Never infer lifespan from material."
     },
     {
       "id": "pair",
       "cues": ["bundle", "set of", "compatible", "accessories", "pairs with", "kit", "accessory", "system of", "zubehör"],
       "join": "Test compatibility at the joint.",
-      "idea": "Join two parts. Reveal any mismatch at the joint.",
+      "idea": "Connect the parts. Show any mismatch.",
       "test": "Can buyers spot extra costs?"
     },
     {
       "id": "environment",
       "cues": [],
-      "idea": "Show the moment before use. Add a familiar object for scale.",
-      "test": "Without a scene show the working surface. Skip stock lifestyle shots."
+      "idea": "Show the moment before use. Add a scale cue.",
+      "test": "Ground it on a real working surface."
     },
     {
       "id": "outline",
       "cues": [],
-      "idea": "Fit buying options to the outline. Break alignment in use.",
-      "test": "Is the shape whole on phones?"
+      "idea": "Fit buying options to the outline. Shift on use.",
+      "test": "Show it whole on phones too."
     },
     {
       "id": "objection",
       "cues": [],
-      "idea": "Let the item settle a doubt. Group price, terms and purchase.",
-      "test": "Hide the words. Is the answer visible?"
+      "idea": "Let the item settle a doubt. Group price and terms.",
+      "test": "Hide the words. Still clear?"
     }
   ],
   "software": [
