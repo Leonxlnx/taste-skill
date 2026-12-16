@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { runCheck } from './run-check.mjs';
 import { startChrome, openTab } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { plan } from '../skills/taste-skill/scripts/story.mjs';
+import { style } from '../skills/taste-skill/scripts/style.mjs';
 import { directions } from '../skills/taste-skill/scripts/direct.mjs';
 import { styles } from '../skills/taste-skill/scripts/lib/style-catalogue.mjs';
 import { bundle } from '../skills/taste-skill/scripts/lib/style-export.mjs';
@@ -35,6 +36,33 @@ const mapBook=mirror=>{
 };
 
 function catalogue(){
+  // Same surface, different jobs. A playable postcard and an album have
+  // no practice sessions. An unknown subject should not invent a gallery.
+  const routes=[
+    ['Play a melody. Add a note and save a postcard with sound.', 'audio', 'Replay'],
+    ['New album and a recording. Learn more.', 'audio', 'Replay'],
+    ['Choose the next track on a small community radio station', 'audio', 'Replay'],
+    ['A lesson on writing music with audio examples', 'learning', 'Practice'],
+    ['Unterricht mit Musik', 'learning', 'Practice'],
+    ['Show the construction of a handmade box', 'process-led', 'Material'],
+    ['A birthday card for a friend', 'friction', 'Clue'],
+    ['Independent theatre company', 'friction', 'Clue'],
+    ['Online exhibition. Inspect the details of eight prints', 'scale', 'Observation']
+  ];
+  for (const [brief,task,label] of routes){
+    for(const seed of [0,42,128]){
+      const args={media:'work',seed};
+      assert.equal(style('site',brief,args).task,task,brief);
+      const {picks}=style('site',brief,{...args,from:'track,peek',count:2});
+      for (const pick of picks) {
+        assert.equal(pick.task,task,brief);
+        const {steps}=plan('site',pick.id,{task:pick.task,seed:pick.seed});
+        assert(steps.some(s=>s.label===label),brief);
+        if(['audio','friction','process-led'].includes(task))
+          assert.doesNotMatch(JSON.stringify(steps),/learner|session|commission|pricing|exhibition/i);
+      }
+    }
+  }
   const allTasks=new Set();
   for(const [kind,tasks] of Object.entries(directions))
     for(const {id} of tasks)allTasks.add(kind+'-'+id);

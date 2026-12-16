@@ -507,7 +507,7 @@
     },
     {
       "id": "learning",
-      "cues": ["school", "classes", "course", "education", "teaching", "learn", "lesson", "tutorial", "workshop", "students", "training", "lernen", "schule", "kurs"],
+      "cues": ["school", "classes", "course", "education", "teaching", "learn", "lesson", "lessons", "unterricht", "tutorial", "workshop", "students", "training", "lernen", "schule", "kurs"],
       "join": "Let visitors try one part, then explain.",
       "idea": "Give learners a complete task. Explain after they try.",
       "test": "Test error and retry. Show fees and prerequisites early."
@@ -556,10 +556,10 @@
     },
     {
       "id": "audio",
-      "cues": ["music", "album", "podcast", "episode", "recording", "broadcast", "audio", "sound", "release", "musik", "hörbuch"],
+      "cues": ["music", "album", "podcast", "episode", "recording", "broadcast", "audio", "sound", "release", "musik", "hörbuch", "radio", "radio station", "radio show"],
       "join": "Keep playback position while browsing.",
-      "idea": "Open with a supplied track. Show its place in the release and what to hear next.",
-      "test": "Test pause, title, position, transcript and next. No fake player."
+      "idea": "Show one playable example or supplied track. Keep the chosen moment in view.",
+      "test": "Test pause, title, position and a text equivalent. No fake player."
     },
     {
       "id": "choice",

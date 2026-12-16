@@ -443,6 +443,8 @@ function exhibition(kind, media, facts) {
 
 // Check ambiguous single cues in context.
 function relevant(row, rows, facts) {
+  // A music lesson still needs a way to practise.
+  if (row.id === 'audio' && / (lessons?|tutorial|learn to|learn how|unterricht|lernen) /.test(facts)) return false;
   if (row.hits.length !== 1) return true;
   const has = id => rows.some(r => r.id === id);
   switch (row.hits[0]) {
@@ -455,6 +457,8 @@ function relevant(row, rows, facts) {
       return !has('investigate') || / (staff|team|workers?|crew|swap|assign|work|night|cover) /.test(facts);
     case 'walk':
       return !has('repair') || !facts.includes(' walk in ');
+    case 'learn':
+      return !facts.includes(' learn more ');
     case 'audio':
       return !has('service') || !/ audio guides? /.test(facts);
     case 'workshop':

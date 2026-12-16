@@ -178,13 +178,17 @@ function subject(kind, plan, options, history, seed, initial, row) {
   return { ...(best === seed && initial ? initial : plan.draw(best)), seed: best, paint };
 }
 
+// An unsupported visual guess is fine for a sketch. It must not turn a
+// generic site into an exhibition or a report in the story editor.
+const taskId = task => task.kind === 'site' && !task.cues.length ? 'friction' : task.id;
+
 function assemble(task, row, position) {
   const { id, family, shape, motion, opening, turn, phone } = row;
   const nav = position ? positions[position][1] : row.nav;
   return {
     id, family, shape, nav, motion, guide: guide(row),
     ...(position && { position, placement: positions[position][0] }), navigation: menus[nav],
-    opening, turn, phone, seed: task.seed, kind: task.kind, task: task.id,
+    opening, turn, phone, seed: task.seed, kind: task.kind, task: taskId(task),
     ...(task.cues.length || task.kind === 'dashboard' ? { aim: task.idea, test: task.test } : {}),
     ...(task.link?.text && { link: task.link.text }), ...(task.lead && { lead: task.lead }),
     ...(task.paint && { paint: task.paint }), ...(task.type && { type: task.type }), ...(task.prompt && { prompt: task.prompt }),
@@ -224,7 +228,7 @@ export function style(kind, facts, options = {}) {
     if (!pick) {
       const shown = propose(list, brief, options, history, seed);
       return {
-        kind, task: brief.id, total: list.length,
+        kind, task: taskId(brief), total: list.length,
         options: shown.map(({ id, family, hint, multiple }) => ({ id, family, hint, ...(multiple && { multiple }) }))
       };
     }

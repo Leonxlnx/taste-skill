@@ -28,9 +28,12 @@ const paths = {
     exhibition: 'scale'
   },
   site: {
-    service: 'service choice friction',
+    service: 'service choice',
+    explore: 'friction',
     event: 'live-date',
-    learn: 'learning process-led audio',
+    learn: 'learning',
+    listen: 'audio',
+    make: 'process-led',
     read: 'research reading point-of-view cause',
     exhibition: 'scale collection-index'
   }
@@ -190,6 +193,36 @@ const arcs = {
     'pair|Variation|Use the same skill in a different context. Name what changes.',
     'rows|Path|Lay out real next sessions, requirements or supported exercises.',
     'finish|Continue|Let the learner take the exercise or selected session forward.'
+  ],
+  listen: [
+    'open|Piece|Name what plays. Start silent.',
+    'work|Listen|Offer playback on request. Keep pause and position in reach.',
+    'detail|Cue|Isolate one note, sound or spoken line at its real time.',
+    'rows|Order|Show where it belongs. Let a listener choose another moment.',
+    'pair|Contrast|Compare two passages or edits at matched volume.',
+    'wide|Context|Return to the whole piece at the chosen point.',
+    'aside|Access|Keep credits and a text alternative with the work.',
+    'finish|Replay|Keep the selection on replay, return or export.'
+  ],
+  make: [
+    'open|Result|Show the finished work in use.',
+    'detail|Trace|Find one mark that reveals how it was made.',
+    'wide|Material|Show the starting material at a familiar scale.',
+    'edge|Tool|Follow the tool to the point of contact.',
+    'pair|Choice|Compare two outcomes of one decision.',
+    'aside|Check|Show how the maker judges the result.',
+    'spread|Range|Change scale or show another use of the technique.',
+    'finish|Next|Carry the chosen work to its actual destination.'
+  ],
+  explore: [
+    'open|Purpose|Name the subject and show the result.',
+    'wide|Proof|Show one complete example.',
+    'detail|Clue|Enlarge the part that explains it.',
+    'work|Try|Let the visitor test the claim or inspect the source.',
+    'pair|Difference|Change one condition. Show the difference.',
+    'aside|Limit|Show where the example stops applying.',
+    'rows|Choice|Set the remaining options or requirements side by side.',
+    'finish|Next|Keep the evidence near the next action.'
   ],
   read: [
     'open|Subject|Name the issue and the observation the reader should understand.',

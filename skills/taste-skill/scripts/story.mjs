@@ -62,7 +62,7 @@ export function plan(kind,id,options={}) {
   if(kind==='place')ids.push('scale');
   const fit=ids.filter(key=>!row.tasks||row.tasks.includes(key));
   const {move=row.motion,focus=[63,22],gsap=false,seed=randomInt(2**32)}=options;
-  const task=options.task??fit.find(k=>row.when?.includes(k))??fit.at(-1);
+  const task=options.task??fit.find(k=>row.when?.includes(k))??(kind==='site'?'friction':fit.at(-1));
   if(!fit.includes(task)) throw Error('Choose a task from '+fit.join(', ')+'.');
   if(!Number.isInteger(seed)||seed<0||seed>4294967295) throw Error('Give a seed from 0 to 4294967295.');
   if(typeof move!=='string'||!Object.hasOwn(moves,move)||typeof gsap!=='boolean') throw Error('Check the motion options with --help.');
