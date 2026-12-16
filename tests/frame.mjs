@@ -163,6 +163,7 @@ async function mount(cases) {
     shadow.innerHTML='<style>'+css+'</style>'+fragment;
     const root=shadow.querySelector('section');
     node.dataset.key=id+(position?'/'+position:'');
+    if(desk)node.dataset.desk='';
     for(const el of root.children) {
       const cls=el.className;
       let text='';
@@ -207,17 +208,27 @@ function inspect() {
       const fit=getComputedStyle(photo).objectFit;
       if(fit==='fill'&&Math.abs(h-w*690/510)>1.3)fail('stretched print',w,h);
     }
-    // A generous image should never split the offer from its explanation.
-    // These are actual line boxes, even when a grid item fills a whole row.
-    if(['library','terrain','sampler','instrument'].includes(key)){
-      const range=document.createRange(), context=root.querySelector('.context');
-      range.selectNodeContents(root.querySelector('.title'));
-      const title=range.getBoundingClientRect();
-      range.selectNodeContents(context);
-      const paragraph=range.getBoundingClientRect();
-      if(paragraph.top<title.bottom-2||paragraph.top-title.bottom>54)
-        fail('split lead',Math.round(paragraph.top-title.bottom));
-      if(parseFloat(getComputedStyle(context).fontSize)<18)fail('small lead');
+    // Read the actual ink. One grid cell can cover half a page while
+    // the words in it sit on the far edge. The amount is the lead in
+    // Measure, so pair the condition with that value and its unit.
+    const context=root.querySelector('.context');
+    if(context&&!node.hasAttribute('data-desk')){
+      const lines=el=>{
+        const r=document.createRange();
+        r.selectNodeContents(el);
+        return Array.from(r.getClientRects()).filter(b=>b.width&&b.height);
+      };
+      const start=lines(root.querySelector(key==='measure'?'.work':'.title'));
+      const support=lines(context);
+      const gap=Math.min(...start.flatMap(a=>support.map(b=>Math.hypot(
+        Math.max(0,b.left-a.right,a.left-b.right),Math.max(0,b.top-a.bottom,a.top-b.bottom)))));
+      if(gap>Math.max(96,Math.min(innerWidth,innerHeight)*.25))fail('distant explanation',Math.round(gap));
+      if(['library','terrain','sampler','instrument'].includes(key)){
+        const dy=Math.min(...support.map(b=>b.top))-Math.max(...start.map(b=>b.bottom));
+        if(dy< -2||dy>54)fail('split lead',Math.round(dy));
+      }
+      const short=innerWidth>=480&&innerWidth<=760&&innerWidth>=1.5*innerHeight;
+      if(parseFloat(getComputedStyle(context).fontSize)<(short?16:18))fail('small lead');
     }
     if(key==='sightline'&&innerWidth>760){
       const a=root.querySelector('.action').getBoundingClientRect();
