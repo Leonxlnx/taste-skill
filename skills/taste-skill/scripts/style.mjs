@@ -16,9 +16,9 @@
   --from one or several comma-separated IDs evaluated against the actual brief
   --start with --from writes a new .taste-skill/start/<id>/opening.html and
     opening.css per draw. Adapt these responsive slots in the project stack.
-  --image path.jpg with --start for photo or work. Repeat for 2–24 equally
-    suitable leads in source order. The chosen image informs the opening colors.
-    Use only local stills you trust. Requires Chrome or Edge. See paint.mjs.
+  --image path.jpg with --start and --media photo or work, outside dashboards.
+    Give 1–24 trusted local stills in source order. Samples one for the opening
+    colors. Requires Chrome or Edge. See paint.mjs.
   --story with --from adds an editable sequence and transition in a separate
     .taste-skill/story/<id>/ folder. Add --gsap to use existing project globals.
   --count 1–8 distinct picks only when requested. A single full-scene ID like horizon
@@ -281,7 +281,8 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     if (values.story && values.from === undefined) throw Error('Use --story with --from after choosing suitable IDs.');
     if (values.gsap && !values.story) throw Error('Use --gsap with --story.');
     if (values.image) {
-      if (!values.start || !['work','photo'].includes(values.media) || positionals[0]==='dashboard' ||
+      if (positionals[0]==='dashboard') throw Error('On dashboards keep --media. Skip --image and --pool.');
+      if (!values.start || !['work','photo'].includes(values.media) ||
           values.image.length>24 || (values.pool !== undefined && values.pool!==values.image.length))
         throw Error('Use --image for 1–24 trusted stills with --start and --media photo or work. Let the picture count set the pool.');
       const { picture } = await import('./lib/style-picture.mjs');

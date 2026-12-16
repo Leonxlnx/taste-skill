@@ -207,8 +207,10 @@ try{
   for(const flags of [['--name','../x'],['--title',' '],['--title','a\nb'],['--mode','constructor']])
     await cli('paint',[a,...flags],1);
   const draw=['portfolio','Photo archive','--media','photo','--seed','113','--from','salon','--start'];
-  for(const args of [[...draw,'--pool','0'],[...draw,'--image',a],[...draw.slice(0,-1)],['dashboard','Demo','--media','work','--start','--from','folio']])
+  for(const args of [[...draw,'--pool','0'],[...draw,'--image',a],[...draw.slice(0,-1)]])
     await cli('style',[...args,'--image',a],1);
+  const review=['dashboard','Review prints','--media','work','--start','--from','folio'];
+  assert.match(await cli('style',[...review,'--image',a],1),/dashboards keep --media.*Skip --image and --pool/);
   assert(!fs.existsSync(join(root,'.taste-skill')));
   if(!process.argv.includes('--no-browser')){
     const report=JSON.parse(await cli('paint',[a,'--title',malicious,'--json']));
