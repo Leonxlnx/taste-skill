@@ -21,9 +21,13 @@ const cases=[
   ['An independent cinematographer','Eight views by Utagawa Hiroshige','All work|Compare|Visit','Play example','en'],
   ['Leni Auer','Fotografin in Innsbruck','Arbeiten|Über mich|Kontakt','Bilder aussuchen'],
   ['Hinter dem Hotel','Fotografien aus Innsbruck','Arbeiten|Über mich|Kontakt','Bilder aussuchen'],
-  ['Sing your own postcard','Put a tune on a card for a friend.','Cards|Songs|Questions','Choose a picture','en']
+  ['Sing your own postcard','Put a tune on a card for a friend.','Cards|Songs|Questions','Choose a picture','en'],
+  ['Alma Auer','Bildredaktion für Landschaftsfotografie','Zur Serie|Bildnachweise','Sechs Fotos ansehen'],
+  ['Klein und groß','Workshops für Nachbarschaftsprojekte','Kurse|Termine|Veranstaltungsort','Alle Kurse'],
+  ['Sommerkonzerte','Im Hof der alten Baumwollspinnerei.','Programm|Haus|Besuchszeiten','Karten reservieren'],
+  ['Rückenwind','In der Jugendherberge am Hafen.','Wassersport|Über uns|Anfahrt','Zur Sammelanmeldung']
 ].map(([title,context,labels,action,lang='de'])=>({title,context,menu:labels.split('|'),action,lang}));
-const other=[341,367,410,470,512,570,688,732,767,782,862,915,960,1108,1377,1600];
+const other=[331,341,350,367,410,470,512,570,688,732,767,782,862,915,960,1108,1377,1600];
 assert.ok(!other.some(w=>widths.includes(w)));
 
 async function compare({items,fontCSS,cases,widths,other}) {
@@ -36,7 +40,7 @@ async function compare({items,fontCSS,cases,widths,other}) {
       const extra=other.map(w=>proof.review(w));
       const failures=rows=>rows.filter(r=>r.broken).map(r=>r.width);
       results.push({name:[item.id,item.position].filter(Boolean).join('/'),title:words.title,
-        before:failures(before).length,fit:failures(after),extra:failures(extra),changed:!!patch,
+        labels:before.filter(r=>r.around.length).length,before:failures(before).length,fit:failures(after),extra:failures(extra),changed:!!patch,
         around:after.concat(extra).filter(r=>r.around.length).map(r=>[r.width,r.around])});
     }
     proof.frame.remove();
@@ -69,7 +73,7 @@ for(const {title} of cases) {
   console.log(title,{
     starts:set.length,changed:sum(set,r=>Number(r.changed)),
     views:set.length*widths.length,before:sum(set,r=>r.before),after:sum(set,r=>r.fit.length),
-    heldOut:set.length*other.length,other:sum(set,r=>r.extra.length),labels:sum(set,r=>r.around.length)
+    heldOut:set.length*other.length,other:sum(set,r=>r.extra.length),beforeLabels:sum(set,r=>r.labels),labels:sum(set,r=>r.around.length)
   });
 }
 const misses=rows.filter(r=>r.fit.length||r.extra.length||r.around.length);

@@ -10,9 +10,9 @@ async function install({cases,tableFocus}) {
   const article='<select aria-label="Artikel"><option>Das ändert sich am Hauptbahnhof</option><option>Am Fluss</option></select>';
   const input='<label>Nachricht <textarea rows="3" placeholder="Anmerkung"></textarea></label>';
   const table='<table><caption>Leserschaft nach Quelle und Rubrik, 23. bis 29. November</caption><thead><tr>'+
-    '<th>Quelle</th><th data-number>Aufrufe</th><th data-number>Beendet</th>'+
+    '<th>Quelle</th><th>Stoff</th><th>Los</th><th data-number>Aufrufe</th><th data-number>Beendet</th>'+
     '<th data-number>Empfehlungen</th><th data-number>Davon gelesen</th><th data-number>Änderung</th></tr></thead>'+
-    '<tbody><tr><th scope="row">Donnerstagabend aus der Bibliothek</th><td data-number><button>1.952</button></td>'+
+    '<tbody><tr><th scope="row">Donnerstagabend aus der Bibliothek</th><td>Cotton</td><td><button data-code>W14</button></td><td data-number><button>1.952</button></td>'+
     '<td data-number>516</td><td data-number>4.209</td><td data-number>916</td><td data-number>−9,4</td></tr></tbody></table>';
   const note='<p>Die Korrektur betrifft nur den Titel. Die übrigen Bilder und Texte bleiben gleich.</p>';
   const queue='<button>Im Hauptbahnhof</button><button aria-current="true">Am Fluss</button><button>Reiseplanung</button>';
@@ -122,6 +122,12 @@ function labels(){
       failures.push([innerWidth,dir,'scope scrolled away',label.left,label.right]);
     if(key.left<start.left-1||key.right>start.right+1||f.left<start.left-1||f.right>start.right+1||Math.max(key.left,f.left)<Math.min(key.right,f.right)-1)
       failures.push([innerWidth,dir,'overlap key and field',key.left,key.right,f.left,f.right]);
+    for(const token of holder.querySelectorAll('td:first-of-type,td [data-code]')){
+      const range=document.createRange();
+      range.selectNodeContents(token);
+      const lines=new Set(Array.from(range.getClientRects(),r=>Math.round(r.top)));
+      if(lines.size!==1)failures.push([innerWidth,dir,'split label',token.textContent]);
+    }
     const button=holder.querySelector('td button');
     button.focus();
     if(document.activeElement!==button)failures.push([innerWidth,'missing focus']);

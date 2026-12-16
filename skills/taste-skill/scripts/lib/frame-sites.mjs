@@ -5,6 +5,8 @@ import './help.mjs';
 
 const single = 'minmax(0, 1fr)';
 const equal = 'repeat(2, minmax(0, 1fr))';
+const withAction = 'minmax(0,1fr) minmax(min-content,1fr)';
+const fittedEdge = '--space: clamp(.75rem, 50vw - 9.4rem, max(1.25rem, 3.8vw)); column-gap: .55rem;';
 const flank = 'minmax(min-content,4fr) 6fr';
 // Let a name take the space it needs up to a short measure. Leave room
 // for the portrait or sample even if the longest word is wider.
@@ -21,6 +23,7 @@ const bleed = 'align-self: stretch; position: relative; min-block-size: 15rem;';
 const cover = 'position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover;';
 const hung = (size,edge='center') => 'inline-size: auto; block-size: auto; max-block-size: '+size+
   '; margin-inline: '+({center:'auto',left:'0 auto',right:'auto 0'}[edge])+';';
+const fill = 'inline-size: 100%;';
 const film = 'inline-size: 100%; block-size: auto;';
 const rail = 'display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem 2rem;';
 
@@ -92,7 +95,7 @@ export const siteFrames = {
     wide:['1fr 1.1fr 1fr','NNN/.T./.W./.A./CC.','auto 1fr auto 1fr auto'],
     narrow:[single,'N/T/W/A/C','auto 1fr auto 1fr auto'],
     rules:{
-      page:'row-gap: 1rem;',T:middle+quiet+down,W:middle,'W img':hung('39svh'),
+      page:'row-gap: 1rem;',T:middle+quiet+down,W:middle+fill,'W img':hung('39svh'),
       N:spread+' align-self: start;', A:up+middle,C:'max-inline-size: 32ch;'
     },
     small:{page:'min-block-size: 90svh;', 'W img':hung('44svh'), C:middle}
@@ -223,7 +226,8 @@ export const siteFrames = {
     rules:{T:quiet+down,N:vertical+up,W:up,'W img':hung('63svh','right'),
       S:'display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 2.5vw;',
       'S > :nth-child(even)':'translate: 0 20%;','S img':hung('17svh')},
-    small:{T:shortName,N:'flex-direction: row; justify-self: stretch;'+spread,W:'align-self: center;',S:'grid-template-columns: 1fr 1.3fr 1fr; gap: 5vw; padding-bottom: 2rem;',C:sideTitle+up}
+    small:{T:shortName,N:'flex-direction: row; justify-self: stretch;'+spread,W:'align-self: center;',S:'grid-template-columns: 1fr 1.3fr 1fr; gap: 5vw; contain: inline-size;',
+      'S > :nth-child(even)':'translate: none;',C:sideTitle+up}
   },
   calendar:{
     cue:'Align later times with the next opening.',
@@ -236,7 +240,7 @@ export const siteFrames = {
       W:rail+' justify-content: space-between; padding-block: 1.2rem; font-size: clamp(1.3rem, 3.2vw, 4.5rem);',
       S:rail+' font-variant-numeric: tabular-nums; align-self: start;'
     },
-    small:{N:'flex-direction: row; justify-self: stretch;'+spread,W:'display: grid; gap: .6rem;',S:'display: grid; gap: 1rem;'}
+    small:{N:'flex-direction: row; justify-self: stretch;'+spread,W:'display: grid; justify-content: stretch; gap: .6rem;',S:'display: grid; gap: 1rem;'}
   },
   mosaic:{
     cue:'Continue a contour across the break for the title.',
@@ -271,7 +275,7 @@ export const siteFrames = {
     cue:'Use two real inside pages. Center the name on the fold.',
     level:[4.6,8.4],order:'NTWCA',
     wide:['1fr 2fr 2fr 1fr','.TT./NWW./.CA.','auto 1fr auto'],
-    narrow:[equal,'NN/TT/WW/CA','auto auto 1fr auto'],
+    narrow:[withAction,'NN/TT/WW/CA','auto auto 1fr auto'],
     roles:{W:'Two adjacent pages in reading order. Rotate each at its inner edge.',A:'A direct link to the inside'},
     rules:{
       N:vertical,T:middle+quiet,
@@ -281,7 +285,7 @@ export const siteFrames = {
       'W > :only-child':'max-inline-size: 100%; transform: none;',
       'W :is(img,svg)':'max-block-size: 61svh; object-fit: contain;',A:right
     },
-    small:{N:'flex-direction: row; justify-self: stretch;'+spread,W:'margin-inline: calc(-1 * var(--space)); perspective: 210vw;',
+    small:{page:fittedEdge,N:'flex-direction: row; justify-self: stretch;'+spread,W:'margin-inline: calc(-1 * var(--space)); perspective: 210vw;',
       'W :is(img,svg)':'max-block-size: 49svh;', A:up}
   },
   register:{
@@ -334,7 +338,7 @@ export const siteFrames = {
     wide:['3fr 4fr 2fr','NNN/TWW/CWW/AWW','auto 1fr auto 1fr'],
     narrow:[single,'N/W/T/C/A','auto auto auto auto auto'],
     roles:{W:'An original emblem with a useful negative shape. Keep its silhouette clear.'},
-    rules:{N:'justify-content: center;',T:strong+down,W:middle,'W :is(img,svg)':hung('70svh'),A:up},
+    rules:{N:'justify-content: center;',T:strong+down,W:middle+fill,'W :is(img,svg)':hung('70svh'),A:up},
     small:{T:middle,C:middle,A:middle,'W :is(img,svg)':hung('47svh')}
   },
   threshold:{
@@ -375,7 +379,7 @@ export const siteFrames = {
     wide:['3fr 2fr 3fr','TTN/WWW/C.A','auto 1fr auto'],
     narrow:[single,'T/C/W/A/N','auto auto auto auto auto'],
     roles:{W:'Route, sections or legible map',C:'A plain way to reach the destination'},
-    rules:{T:quiet,N:'justify-content: end;',W:middle,'W :is(img,svg)':hung('53svh'),A:right},
+    rules:{T:quiet,N:'justify-content: end;',W:middle+fill,'W :is(img,svg)':hung('53svh'),A:right},
     small:{N:spread,A:right,'W :is(img,svg)':hung('45svh')}
   },
   light:{
@@ -409,10 +413,10 @@ export const siteFrames = {
     cue:'Look straight down. Keep notes at the near edge.',
     level:[4.8,10.4],order:'NTWCA',
     wide:['4fr 3fr 3fr','NNN/WWW/TCA','auto 1fr auto'],
-    narrow:[equal,'NN/WW/TT/CA','auto auto auto auto'],
+    narrow:[withAction,'NN/WW/TT/CA','auto auto auto auto'],
     roles:{W:'Completed object, working plan or spatial drawing'},
-    rules:{N:'justify-content: end;',T:down+quiet,W:middle,'W :is(svg,img,canvas)':hung('69svh'),C:down,A:right+down},
-    small:{'W :is(svg,img,canvas)':hung('51svh'),N:spread}
+    rules:{N:'justify-content: end;',T:down+quiet,W:middle+fill,'W :is(svg,img,canvas)':hung('69svh'),C:down,A:right+down},
+    small:{page:fittedEdge,'W :is(svg,img,canvas)':hung('51svh'),N:spread}
   },
   sightline:{
     cue:'Keep words off the vanishing point.',
@@ -463,12 +467,15 @@ export const siteFrames = {
     rules:{
       N:up+' justify-content: center;', T:quiet+right,
       W:down+'display: flex; align-items: end; justify-content: space-evenly; gap: 2vw;',
-      'W > *':'min-inline-size: 0;', 'W :is(img,svg)':hung('55svh'),A:middle
+      'W > *':'min-inline-size: 0; flex: 1;', 'W :is(img,svg)':hung('55svh'),A:middle
     },
     small:{
       T:'justify-self: start; text-align: start;', N:spread,
-      W:'display: grid; grid-template-columns: repeat(auto-fit, minmax(3.2rem, 1fr)); gap: .75rem;',
-      'W :is(img,svg)':hung('12svh'), 'W > [aria-current="true"]':'grid-row: 1; grid-column: 1 / -1;',
+      W:'flex-wrap: wrap; justify-content: center; gap: .75rem;',
+      'W > *':'flex-basis: 3.2rem; max-inline-size: min(45%, 12rem);',
+      'W :is(img,svg)':hung('12svh'), 'W > :is(img,svg)':'margin-inline: 0; object-fit: contain;',
+      'W > [aria-current="true"]':'order: -1; flex-basis: 100%; max-inline-size: 100%;',
+      'W > :is(img,svg)[aria-current="true"]':'max-block-size: 41svh;',
       'W > [aria-current="true"] :is(img,svg)':hung('41svh'),C:middle
     }
   },
@@ -476,7 +483,7 @@ export const siteFrames = {
     cue:'Keep the selected sample upright above its options.',
     level:[7.3,11],order:'NTCWSA',
     wide:['1fr 2.4fr 1fr','TTN/C../SWA','auto auto 1fr'],
-    narrow:[equal,'NN/TT/WW/SS/CA','auto auto 1fr auto auto'],
+    narrow:[withAction,'NN/TT/WW/SS/CA','auto auto 1fr auto auto'],
     roles:{W:'Up to four samples, selected last',S:'Named options with visible selection',C:'The actual selected finish, size or variant'},
     rules:{
       page:'padding-bottom: 0;',T:quiet,N:right+up,
@@ -487,7 +494,7 @@ export const siteFrames = {
       'W :is(img,svg)':hung('min(56svh, 32vw)'), 'W > :last-child':'translate: 0 3%;',
       S:down+rail+' flex-direction: column; padding-block: var(--space);',A:down+right+' margin-block: var(--space);'
     },
-    small:{N:'justify-self: stretch;'+spread, W:'padding-top: var(--space); clip-path: inset(-8% -1rem 0);','W :is(img,svg)':'max-block-size: 39svh;',
+    small:{page:fittedEdge,N:'justify-self: stretch;'+spread, W:'padding-top: var(--space); clip-path: inset(-8% -1rem 0);','W :is(img,svg)':'max-block-size: 39svh;',
       S:'flex-direction: row; justify-content: center; padding-block: 0;',C:up, A:up+' margin-top: 0;'}
   },
   pairing:{
@@ -586,7 +593,7 @@ export const siteFrames = {
     roles:{T:'One heading. Wrap the second phrase in a span.',W:'A small example of the claim'},
     rules:{
       N:spread,T:strong,'T > span':'display: block; padding-inline-start: 31%;',
-      W:'justify-self: end;','W :is(img,svg)':hung('37svh','right'), A:right,C:up
+      'W :is(img,svg)':hung('37svh','right'), A:right,C:up
     },
     small:{'T > span':'padding-inline-start: 13%;',A:'justify-self: start;', W:'justify-self: stretch;','W :is(img,svg)':hung('43svh','right')}
   },
@@ -707,7 +714,7 @@ export const siteFrames = {
       T:strong+down,N:spread,W:down,S:up,
       'W :is(img,svg)':hung('23svh','left'),'S :is(img,svg)':hung('28svh','left')
     },
-    small:{W:'align-self: center;',S:right,'W :is(img,svg)':hung('14svh'),'S :is(img,svg)':hung('23svh','right')}
+    small:{W:'align-self: center;',S:right+fill,'W :is(img,svg)':hung('14svh'),'S :is(img,svg)':hung('23svh','right')}
   },
   tabletop:{
     cue:'Keep controls below the pieces.',
@@ -823,7 +830,7 @@ export function scene(position,id) {
       T:center,C:center+'padding-top: 0;',A:right+'padding-left: .5rem;',N:vertical+'padding-right: 0;'
     }],
     'high-left':['2fr minmax(min-content,1fr)','TN/CN/WW/AA',top,{
-      T:'padding-bottom: 0;',N:vertical+right+'align-items: end; padding-left: 0; overflow-wrap: break-word; max-inline-size: 41vw; box-sizing: border-box;',W:'margin-right: var(--space);',A:right
+      T:'padding: var(--space) .55rem 0 var(--space); justify-self: stretch;',N:vertical+right+'align-items: end; padding-left: 0; overflow-wrap: break-word; max-inline-size: 41vw; box-sizing: border-box;',W:'margin-right: var(--space);',A:right
     }]
   }[position];
   const [cols,areas,rows,patch]=phone;

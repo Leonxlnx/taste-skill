@@ -96,11 +96,12 @@ export const deskFrames = {
   ),
   'ledger-room': inner(
     ['minmax(0, 1fr) minmax(0, 2fr)','TN/WW/CC','auto auto auto'],'TNWC',
-    {N:'Scope and filters',W:'Name the focusable scroll area. Add a table caption, th scope=row first and data-number on amounts.',C:'Count, missing values and units'},
+    {N:'Scope and filters',W:'Name the focusable scroll area. Add a table caption, th scope=row first and data-number on amounts. Keep short IDs together with data-code.',C:'Count, missing values and units'},
     'Show the essential pair first. For focusable cells load table.js after the table or port its focus handler.',
     {T:center,N:end,W:'container-type: inline-size; overflow-x: auto; scroll-padding-inline-start: min(42%, 14rem); '+numbers,'W table':'border-collapse: collapse; inline-size: 100%;',
       'W caption':'position: sticky; inset-inline-start: 0; box-sizing: border-box; inline-size: 100cqi;',
       'W :is(th,td)':'text-align: start; padding: .65rem .8rem; vertical-align: baseline;',
+      'W :is(th,td):not(:first-child)':'overflow-wrap: break-word;', 'W [data-code]':'white-space: nowrap;',
       'W [data-number]':'text-align: end; white-space: nowrap;',
       'W tr > th:first-child':'--key: min(42cqi, 14rem); position: sticky; inset-inline-start: 0; box-sizing: border-box; inline-size: var(--key); min-inline-size: var(--key); background: var(--paper,Canvas); color: var(--ink,CanvasText);',
       C:bar+numbers},
@@ -154,7 +155,7 @@ export const deskFrames = {
     {N:'Period and a way to step through samples',C:'Value, unit, interval and data status',W:'Plot with a directly labeled selection',S:'Accessible readings and source in the same interval'},
     'Line up the selected sample and the reading it comes from. State missing or stale data in words.',
     {T:center,N:end,C:bar+numbers+'font-size: clamp(1.16rem, 2.2vw, 2rem);',
-      W:numbers,'W :is(svg,canvas,img)':'inline-size: 100%; block-size: auto;',S:numbers+'overflow-x: auto;'},
+      W:numbers,'W > :is(svg,canvas,img)':'inline-size: 100%; block-size: auto;',S:numbers+'overflow-x: auto;'},
     {N:tray}
   ),
   surveyor: inner(
@@ -182,7 +183,7 @@ export const deskFrames = {
     ['minmax(12rem, 2fr) minmax(0, 5fr)','TT/CW/SW/.A','auto auto 1fr auto'],'TCWSA',
     {C:'Remaining shared total with its unit',W:'Claims in source order. Keep destinations and quantities labeled.',S:'Proposed effect on both sides',A:'Confirm a valid transfer or go back'},
     'Show both sides of the transfer in one unit before applying.',
-    {page:page+'80rem;',C:numbers+'font-size: clamp(1.2rem, 2.1vw, 2rem);',W:list+numbers,S:gap+numbers},
+    {page:page+'80rem;',C:numbers+'font-size: clamp(1.2rem, 2.1vw, 1.72rem);',W:list+numbers,S:gap+numbers},
     {C:bar}
   ),
   agenda: inner(

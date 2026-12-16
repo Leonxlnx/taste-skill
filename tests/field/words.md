@@ -24,22 +24,28 @@ For punctuation that would be awkward in a shell, supply a local UTF-8 file with
 }
 ```
 
-The optional newline marks a second phrase. The preview holds the typeface, weight and spacing fixed and measures the positions of actual word fragments in Chrome or Edge. Separate size limits can apply on either side of the layout breakpoint. If a word still splits, try a full row for that heading where the other material can stay visible. A very long word can still need a suggested hyphen or a different layout. Inspect any width listed by the tool. No JavaScript runs on the finished page for the fit.
+The optional newline marks a second phrase. The preview holds the typeface, weight and spacing fixed and measures the positions of actual word fragments in Chrome or Edge. Separate size limits can apply on either side of the layout breakpoint. If a word still splits or two neighboring labels overlap, the proof can give them separate rows on a narrow phone. It keeps unrelated rows in place and checks the new result before exporting. A very long word can still need a suggested hyphen or a different layout. Inspect any width listed by the tool. No JavaScript runs on the finished page for the fit.
 
 ## What we measured
 
-Run `node tests/field/words.mjs` to repeat the offline check. The six cases deliberately isolate word length. They include mismatches between copy and task, like a photography heading in a dashboard. The four type trials include light, medium and heavy settings. The test puts each through 84 site openings and 20 workspaces, including font choices the dashboard picker would usually exclude. Each title has 416 combinations.
+Run `node tests/field/words.mjs` to repeat the offline check. The ten cases deliberately isolate word length. They include mismatches between copy and task, like a photography heading in a dashboard. The four type trials include light, medium and heavy settings. The test puts each through 84 site openings and 20 workspaces, including font choices the dashboard picker would usually exclude. Each title has 416 combinations.
 
-| Title | Word breaks before fitting, 15 widths | After fitting, 15 widths | After fitting, 16 other widths |
-| --- | ---: | ---: | ---: |
-| Ausstellungseröffnung am Freitag | 3,980 | 0 | 0 |
-| Nachbarschaftswerkstatt | 4,562 | 0 | 0 |
-| An independent cinematographer | 2,023 | 0 | 0 |
-| Leni Auer | 0 | 0 | 0 |
-| Hinter dem Hotel | 0 | 0 | 0 |
-| Sing your own postcard | 0 | 0 | 0 |
+| Title | Title before | Other labels before | All after, 15 fitted widths | All after, 18 other widths |
+| --- | ---: | ---: | ---: | ---: |
+| Ausstellungseröffnung am Freitag | 3,991 | 0 | 0 | 0 |
+| Nachbarschaftswerkstatt | 4,561 | 0 | 0 | 0 |
+| An independent cinematographer | 2,135 | 0 | 0 | 0 |
+| Leni Auer | 0 | 0 | 0 | 0 |
+| Hinter dem Hotel | 0 | 0 | 0 | 0 |
+| Sing your own postcard | 0 | 0 | 0 | 0 |
+| Alma Auer | 0 | 61 | 0 | 0 |
+| Klein und groß | 0 | 149 | 0 | 0 |
+| Sommerkonzerte | 2,151 | 18 | 0 | 0 |
+| Rückenwind | 0 | 25 | 0 | 0 |
 
-Counts are views with a split or out-of-bounds word, once per view. The extra widths play no part in sizing. The study also checks menu, context and action text. Run `node tests/words.mjs` for a separate check on the exported HTML and CSS in six layouts at 29 widths, including real link and button elements.
+Counts represent views with at least one issue in the column, once per view. A title failure is a split or out-of-bounds word. The other column checks for split or overflowing labels, overlapping text regions or page overflow. The last two columns check both. The 18 extra widths play no part in sizing. For example, the word Landschaftsfotografie below a small name could split across two lines on a phone even though the entire heading fit.
+
+Run `node tests/words.mjs` for a separate check on the exported HTML and CSS in 14 layouts at 29 widths, including real link and button elements. Run `node tests/frame.mjs` to check the base grids with long labels and a separate set of inline drawings that have only a viewBox. A graphic can disappear in a shrink-to-fit slot even when a photograph fits it perfectly.
 
 Neither study scores the design. A word can remain perfectly intact over the wrong part of a photograph. Check the actual subject, contrast, line endings and the next section in the project. Changing the container, font, action or supporting material can change the fit.
 

@@ -73,7 +73,7 @@ async function plain(){
 
 // Independent measurement. Read actual glyph ranges in the delivered HTML
 // with links and a real button. Never call the fitter to judge its own CSS.
-async function measure(tab,read,sizes) {
+async function measure(tab,read,sizes,labels=words) {
   const page='<!doctype html><meta charset="utf-8"><style>body{margin:0}button{padding:.75rem 1rem;max-width:100%;border:1px solid;box-sizing:border-box}'+
     read('font.css')+read('opening.css')+'</style><body>'+read('opening.html')+'</body>';
   await setPage(tab,page);
@@ -96,7 +96,7 @@ async function measure(tab,read,sizes) {
     await img.decode();
     document.body.offsetWidth;
     await document.fonts.ready;
-  },words);
+  },labels);
   for(const width of sizes){
     await tab.call('Emulation.setDeviceMetricsOverride',{width,height:width<600?760:820,mobile:false,deviceScaleFactor:1});
     const result=await tab.evaluate(()=>{
@@ -109,13 +109,20 @@ async function measure(tab,read,sizes) {
           if(rects.length!==1||rects[0].x<-.5||rects[0].right>innerWidth+.5)broken.push(m[0]);
         }
       }
+      const regions=[];
+      for(const node of document.querySelectorAll('h1,nav,.context,.action')){
+        const r=node.getBoundingClientRect();
+        for(const [name,b]of regions)if(Math.min(r.right,b.right)>Math.max(r.left,b.left)+1 &&
+          Math.min(r.bottom,b.bottom)>Math.max(r.top,b.top)+1)broken.push(name+' overlaps '+node.className);
+        regions.push([node.className,r]);
+      }
       const h1=document.querySelector('h1');
       return {broken,copy:h1.textContent,size:parseFloat(getComputedStyle(h1).fontSize),
         wide:document.body.scrollWidth>innerWidth+1};
     });
     assert.deepEqual(result.broken,[],width+'px '+result.broken);
     assert.equal(result.wide,false);
-    assert.equal(result.copy,words.title);
+    assert.equal(result.copy,labels.title);
     assert.ok(result.size>=20);
   }
 }
@@ -193,6 +200,28 @@ async function browser() {
     const pick=picks.find(p=>p.id==='portrait');
     await editor(tab,f=>fs.readFileSync(join(root,pick.start.folder,f),'utf8'));
   });
+  // Three different reasons for allocating another row. Check the
+  // exported page with real controls, including widths the fitter never saw.
+  for(const [ids,labels,at] of [
+    [['horizon'],{title:'Sommerkonzerte',context:'Im Hof der alten Baumwollspinnerei.',
+      menu:['Programm','Haus','Besuchszeiten'],action:'Karten reservieren'},'high-left'],
+    [['section','stage','broadside','catalogue'],{title:'Klein und groß',context:'Workshops für Nachbarschaftsprojekte',
+      menu:['Kurse','Termine','Veranstaltungsort'],action:'Alle Kurse'}],
+    [['model-table','sampler','foldout'],{title:'Rückenwind',context:'In der Jugendherberge am Hafen.',
+      menu:['Wassersport','Über uns','Anfahrt'],action:'Zur Sammelanmeldung'}]
+  ]){
+    fs.writeFileSync(join(root,'labels.json'),JSON.stringify({...labels,lang:'de'}));
+    const {picks}=JSON.parse(await run([...args,'--from',ids.join(','),'--count',String(ids.length),
+      ...(at?['--at',at]:[]),'--words','labels.json','--json']));
+    assert.equal(picks.length,ids.length);
+    await pictureLab(async tab=>{
+      for(const {start} of picks) {
+        const read=f=>fs.readFileSync(join(root,start.folder,f),'utf8');
+        assert.doesNotMatch(start.cue,/ Check .+ at \d+(?:, \d+)*px\./);
+        await measure(tab,read,[...widths,...more],labels);
+      }
+    });
+  }
   const result=await run(['dashboard','traffic sources','--seed','14','--start','--type',
     '--from','ledger-room','--title','Page views by source','--json']);
   assert.ok(!result.includes('Page views by source'));
@@ -200,7 +229,7 @@ async function browser() {
   const fragment=fs.readFileSync(join(root,ledger.start.folder,'opening.html'),'utf8');
   assert.match(fragment,/>Page views by source<\/h1>/);
   assert.ok(fs.existsSync(join(root,ledger.start.folder,'table.js')));
-  console.log('ok - six independent page checks at 29 widths, editor, downloads, dashboard');
+  console.log('ok - 14 independent page checks at 29 widths, editor, downloads, dashboard');
 }
 try{
   await plain();

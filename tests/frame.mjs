@@ -265,6 +265,65 @@ async function longTitles([family,cta,compound]){
   }
   return failures;
 }
+// An inline SVG with just a viewBox has no intrinsic pixel width. A
+// shrink-to-fit parent can collapse even when the image test above passes.
+function art(ratio){
+  const vector='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+ratio+'"><rect width="100%" height="100%" fill="teal"/></svg>';
+  for(const node of document.body.children){
+    const root=node.shadowRoot.querySelector('section');
+    for(const slot of root.querySelectorAll('.work,.other,.detail')){
+      const id=node.dataset.key;
+      if(id==='pinboard'&&slot.className==='other') {
+        slot.innerHTML=Array.from({length:5},(_,i)=>'<a href="#detail">'+vector+'Photograph number '+(i+1)+'</a>').join('');
+      }else if(id==='shelf-life'&&slot.className==='work'){
+        const count=ratio==='900 550'?3:6;
+        slot.innerHTML=Array.from({length:count},(_,i)=>i%2?vector:'<a href="#detail">'+vector+'</a>').join('');
+        slot.children[count===3?0:1].ariaCurrent='true';
+      }else if(slot.querySelector('img,svg')){
+        for(const img of slot.querySelectorAll('img,svg'))img.outerHTML=vector;
+      }else slot.innerHTML=vector;
+    }
+  }
+}
+
+function visibleArt(){
+  const failures=[];
+  for(const node of document.body.children){
+    const root=node.shadowRoot.querySelector('section'),id=node.dataset.key;
+    if(root.scrollWidth>innerWidth+1)failures.push([id,'wide']);
+    for(const svg of root.querySelectorAll('svg')){
+      const rect=svg.getBoundingClientRect();
+      if(rect.width<2||rect.height<2)failures.push([id,'collapsed']);
+    }
+    if(id==='shelf-life'&&innerWidth<=760){
+      const slot=root.querySelector('.work');
+      const items=Array.from(slot.children);
+      const current=items.find(a=>a.ariaCurrent==='true');
+      const edge=current.getBoundingClientRect().bottom;
+      const rest=items.filter(a=>a!==current).map(a=>a.getBoundingClientRect());
+      if(rest.some(a=>a.top<edge-1))failures.push([id,'selection below an option']);
+      if(rest.length===2){
+        const bounds=slot.getBoundingClientRect();
+        const bias=rest[0].left-bounds.left-(bounds.right-rest[1].right);
+        if(Math.abs(bias)>1)failures.push([id,'empty columns',bias]);
+      }
+    }
+    if(id!=='pinboard')continue;
+    const bottom=root.getBoundingClientRect().bottom;
+    const others=[];
+    for(const item of root.querySelectorAll('.other a')){
+      const r=item.getBoundingClientRect();
+      if(r.bottom>bottom+1)failures.push([id,'caption below frame']);
+      for(const b of others){
+        if(Math.max(r.left,b.left)+1<Math.min(r.right,b.right)&&Math.max(r.top,b.top)+1<Math.min(r.bottom,b.bottom))
+          failures.push([id,'thumbnail covers another link']);
+      }
+      others.push(r);
+    }
+  }
+  return failures;
+}
+
 async function faceChecks(examples){
   document.body.style.margin=0;
   document.head.insertAdjacentHTML('beforeend','<style>'+examples.map(x=>x.font+x.css).join('\n')+'</style>');
@@ -311,6 +370,15 @@ async function browserChecks() {
         assert.deepEqual(breaks,[],width+'px '+family+' '+JSON.stringify(breaks.slice(0,8)));
       }
     }
+    for(const ratio of ['900 550','480 720','1000 1000','2400 600']){
+      await tab.evaluate(art,ratio);
+      for(const width of [320,360,390,430,512,760,761,820,901,980,1100,1440,1920]){
+        await tab.call('Emulation.setDeviceMetricsOverride',{width,height:width<761?812:900,mobile:false,deviceScaleFactor:1});
+        const errors=await tab.evaluate(visibleArt);
+        assert.equal(errors.length,0,ratio+' at '+width+'px '+JSON.stringify(errors.slice(0,20)));
+      }
+    }
+    console.log('ok - SVG without dimensions and five captioned links at 13 widths and four aspect ratios');
     for (const width of [1440,390]) {
       await tab.call('Emulation.setDeviceMetricsOverride',{width,height:900,mobile:width<600,deviceScaleFactor:1});
       assert.deepEqual(await tab.evaluate(faceChecks,faces),[true,true,true,true]);

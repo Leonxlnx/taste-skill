@@ -152,7 +152,15 @@ export async function makeProof(source, view) {
   function review(width,height) {
     resize(width,height);
     const report=inspect();
-    const around=[menu,action,info].filter(el=>el && el.textContent && inspect(el).broken).map(el=>el.className);
+    const boxes=[title.getBoundingClientRect()];
+    const around=[];
+    for(const node of [menu,action,info]){
+      if(!node?.textContent)continue;
+      const r=node.getBoundingClientRect();
+      if(inspect(node).broken||boxes.some(b=>Math.max(b.top,r.top)+1<Math.min(b.bottom,r.bottom)&&
+        Math.max(b.left,r.left)+1<Math.min(b.right,r.right)))around.push(node.className);
+      boxes.push(r);
+    }
     if(root.scrollWidth>width+1 || doc.body.scrollWidth>width+1)around.push('width');
     return {width,...report,around};
   }
@@ -222,13 +230,46 @@ export async function makeProof(source, view) {
       '  '+selector+' { max-inline-size: 100%; inline-size: auto; box-sizing: border-box; }'
     ].join('\n');
   }
+  // A full-width label only needs to move the tracks that touch it.
+  // Keep the picture and unrelated rows in their original places.
+  function separate(trouble) {
+    const rows=Array.from(map.gridTemplateAreas.matchAll(/"([^"]+)"/g),m=>m[1].split(' '));
+    const sizes=map.gridTemplateRows.match(/\w+\([^)]*\)|\S+/g);
+    if(!sizes||rows.length!==sizes.length)return;
+    const touched=new Set(trouble.flatMap(r=>r.around));
+    if(touched.has('width')) touched.add('menu');
+    if(trouble.some(r=>r.broken))touched.add('title');
+    const order=Array.from(root.children,e=>e.className);
+    const grid=[], tracks=[], rules=[];
+    const sel='  .'+root.className;
+    for(let i=0;i<rows.length;){
+      const start=i, group=new Set(rows[i++]);
+      while(i<rows.length && rows[i].some(k=>k!=='.'&&group.has(k))){
+        for(const k of rows[i++])group.add(k);
+      }
+      if(![...group].some(k=>touched.has(k))){
+        grid.push(...rows.slice(start,i));
+        tracks.push(...sizes.slice(start,i));
+        continue;
+      }
+      for(const k of order) if(group.has(k)){
+        grid.push(rows[start].map(()=>k));
+        tracks.push(k==='work'?sizes[rows.findIndex(r=>r.includes(k))]:'auto');
+        if(['menu','title','context'].includes(k))
+          rules.push(sel+' > .'+k+' { max-inline-size: 100%; box-sizing: border-box; '+(k==='menu'?'flex-direction: row; ':'')+'}');
+      }
+    }
+    const a=grid.map(r=>'"'+r.join(' ')+'"').join(' ');
+    if(!CSS.supports('grid-template-areas',a))return;
+    return [sel+' { grid-template-areas: '+a+'; grid-template-rows: '+tracks.join(' ')+'; }',...rules].join('\n');
+  }
   function fitTight(narrow,data) {
-    const trouble=data.filter(r=>r.broken);
+    const trouble=data.filter(r=>r.broken||narrow&&r.around.length);
     if(!trouble.length||desk)return '';
     const from=Math.max(...trouble.map(r=>r.width));
     const until=Math.min(...data.filter(r=>r.width>from).map(r=>r.width),narrow?edge:1200);
     if(!narrow && from>1100)return '';
-    const rule=narrow?openRow():'  '+selector+' { min-inline-size: min(16rem, 38vw); }';
+    const rule=narrow?(trouble.some(r=>r.around.length)?separate(trouble):openRow()):'  '+selector+' { min-inline-size: min(16rem, 38vw); }';
     if(!rule)return '';
     const media=(narrow?'':'(width > '+edge+'px) and ')+'(max-width: '+until+'px)';
     const candidate='@media '+media+' {\n'+rule+'\n}\n';
@@ -239,7 +280,7 @@ export async function makeProof(source, view) {
       if(row.width>until)continue;
       const next=review(row.width);
       if(next.around.some(key=>!row.around.includes(key)) || next.broken&&!row.broken){count=0;break}
-      if(row.broken&&!next.broken)count++;
+      if(row.broken&&!next.broken || row.around.length>next.around.length)count++;
     }
     change.textContent=patch;
     return count?candidate:'';
