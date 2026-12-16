@@ -23,6 +23,7 @@ import { extname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { startChrome, openTab } from './lib/browser.mjs';
 import { ensureDir, writeFile, writeJson } from './lib/files.mjs';
+import { font as bundled } from './lib/style-type.mjs';
 import { positions } from './lib/style-catalogue.mjs';
 import { makeStudy } from './lib/layout-engine.mjs';
 import { board } from './lib/layout-board.mjs';
@@ -44,11 +45,12 @@ function options() {
   const font = v.font ?? 'system';
   const weight = Number(v.weight ?? 600), scale = Number(v.scale ?? 1);
   if (!(scale >= .65 && scale <= 1.4)) throw Error('Use --scale between .65 and 1.4.');
-  if (!['system', 'figtree', 'public-sans', 'instrument-sans', 'familjen-grotesk'].includes(font))
+  const face = bundled('assets/fonts/' + font);
+  if (font !== 'system' && !face)
     throw Error('See --help for bundled fonts.');
   if (!Number.isInteger(weight) || weight < 300 || weight > 900) throw Error('Choose a weight from 300 to 900.');
-  if (['instrument-sans', 'familjen-grotesk'].includes(font) && (weight < 400 || weight > 700))
-    throw Error('This face supports weights from 400 to 700.');
+  if (face && (weight < face.min || weight > face.max))
+    throw Error(`This face supports weights from ${face.min} to ${face.max}.`);
   if (!v.keep?.length || v.keep.length > 4) throw Error('Mark one to four important areas with --keep. See --help.');
   const keep = v.keep.map(value => {
     const parts = value.split(',');

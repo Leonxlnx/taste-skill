@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { writeNew } from './files.mjs';
 import { reserve } from './style-folders.mjs';
 import { index, positions, canPlace, menus } from './style-catalogue.mjs';
+import { font } from './style-type.mjs';
 import { siteFrames, scene } from './frame-sites.mjs';
 import { deskFrames, deskSpace, deskParts, deskBase } from './frame-desk.mjs';
 
@@ -41,15 +42,10 @@ const siteBase = {
 
 // The same weights drive the printed suggestion and the working CSS.
 // Keep binary data out of the small source file the agent actually reads.
-const fonts=new Map([
-  ['assets/fonts/figtree',['Figtree','300 900']],
-  ['assets/fonts/public-sans',['Public Sans','100 900']],
-  ['assets/fonts/familjen-grotesk',['Familjen Grotesk','400 700']],
-  ['assets/fonts/instrument-sans',['Instrument Sans','400 700']]
-]);
 function typeCSS(root,parts,{family,title,menu,tracking,folder}) {
-  if(!fonts.has(folder)||family!==fonts.get(folder)[0]||
-    ![menu,title].every(n=>Number.isInteger(n)&&n>=100&&n<=900)||
+  const face=font(folder);
+  if(!face||family!==face.family||
+    ![menu,title].every(n=>Number.isInteger(n)&&n>=face.min&&n<=face.max)||
     !Number.isFinite(tracking)||tracking<-.04||tracking>0)throw Error('Use a bundled type trial.');
   return [
     block(root,`font-family: "${family}", system-ui, sans-serif;`),
@@ -60,12 +56,13 @@ function typeCSS(root,parts,{family,title,menu,tracking,folder}) {
 }
 
 function fontFiles({folder,family}) {
+  const {min,max}=font(folder);
   const local=file=>new URL('../../'+folder+'/'+file,import.meta.url);
   const bytes=readFileSync(local('latin.woff2')).toString('base64');
   const css=`/* Keep OFL.txt with this file. */
 @font-face {
   font-family: "${family}";
-  font-weight: ${fonts.get(folder)[1]};
+  font-weight: ${min} ${max};
   font-style: normal;
   font-display: swap;
   src: url("data:font/woff2;base64,${bytes}") format("woff2");

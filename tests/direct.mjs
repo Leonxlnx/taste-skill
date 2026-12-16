@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { direct, directions, printDirection } from '../skills/taste-skill/scripts/direct.mjs';
+import { direct, directions, prepare, printDirection } from '../skills/taste-skill/scripts/direct.mjs';
 
 const script = fileURLToPath(new URL('../skills/taste-skill/scripts/direct.mjs', import.meta.url));
 const run = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: 'utf8', windowsHide: true, timeout: 15000 });
@@ -1211,5 +1211,25 @@ for (const n of ['0', '2.1', '1e2', 'NaN']) assert.equal(run('site','archive','-
 const second = run('site','archive','--series','2','--seed','93','--json');
 assert.equal(second.status, 0, second.stderr);
 assert.deepEqual(JSON.parse(second.stdout), direct('site','archive',{ series: 2, seed: 93 }));
+// The style picker can need many trials when the preferred subjects overlap.
+for (const [kind, facts, input] of [
+  ['product', 'a reading lamp', {type:true,invent:true,series:3,pool:9}],
+  ['portfolio', 'a series of photographs', {type:true,media:'photo',pool:5}],
+  ['site', 'archive of a writer', {type:true,media:'type'}],
+  ['dashboard', 'compare revised crop', {variant:2,type:true,media:'work'}],
+  ['place', 'workshop', {}]
+]) {
+  const match=prepare(kind,facts,input);
+  for (const seed of [0,1,25,191919,4294967295]) {
+    const directResult=direct(kind,facts,{...input,seed});
+    assert.deepEqual(match.draw(seed),directResult);
+    const trial=match.trial(seed);
+    assert.deepEqual(Object.keys(trial),['lead','type']);
+    assert.equal(trial.lead,directResult.lead);
+    assert.deepEqual(trial.type || undefined,directResult.type);
+  }
+  assert.throws(()=>match.draw(-1));
+  assert.throws(()=>match.trial('1'));
+}
 assert.equal(run('--help').status, 0);
 console.log('ok - ' + (briefs.length + portfolios.length) + ' jobs, ' + ids.size + ' reachable experiments, seventeen distributions, 48 sample prompts, ' + longest + ' bytes sampled, ' + bound + ' byte upper bound');

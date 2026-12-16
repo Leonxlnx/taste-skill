@@ -18,7 +18,8 @@
 */
 import './lib/help.mjs';
 import { existsSync, readFileSync, realpathSync, lstatSync } from 'node:fs';
-import { createHash } from 'node:crypto';
+import { hash, ranked } from './lib/style-random.mjs';
+import { typeTrial } from './lib/style-type.mjs';
 import { dirname } from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
@@ -418,13 +419,7 @@ const material = {
   type: 'Start on one letter. Recompose for narrow screens. Verify variable axis tags and limits in the font.'
 };
 
-const hash = (value) => createHash('sha256').update(value).digest().readUInt32BE();
 const normalize = (value) => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-
-function ranked(items, seed, key) {
-  return items.map((item) => ({ item, rank: hash(seed + '\n' + key(item)) }))
-    .sort((a, b) => a.rank - b.rank).map(({ item }) => item);
-}
 
 // An event in a room can be the reason to visit. A room for hire is a different task.
 function session(kind, media, facts) {
@@ -498,26 +493,6 @@ function portfolioOrder(rows, media) {
     .sort((a, b) => weight(b) - weight(a));
 }
 
-// Pick headline weight independently of the layout. Keep menus and dense UI steady.
-const typeTrials = [
-  ['Figtree', 'figtree', [400, 560, 815], 480, [15, 15, 10]],
-  ['Instrument Sans', 'instrument-sans', [400, 520, 700], 470, [25, 20, 10]],
-  ['Public Sans', 'public-sans', [350, 630, 760], 500, [30, 25, 20]],
-  ['Familjen Grotesk', 'familjen-grotesk', [410, 500, 680], 460, [25, 20, 15]]
-];
-function typeTrial(kind, media, project, variant, series) {
-  const dense = kind === 'dashboard' || media === 'data' || media === 'ui';
-  const pool = dense ? typeTrials.slice(0, 3) : typeTrials;
-  const [family, folder, weights, menu, gaps] = ranked(pool, 'type\n' + project, a => a[1])[variant % pool.length];
-  // Four families and three weights line up again after twelve sites.
-  const pick = series ? hash('weight\n' + project) + variant % 3 : hash('weight\n' + project + '\n' + folder);
-  const index = dense ? 1 : pick % 3;
-  // Starting points in thousandths of an em. See tests/field/type-spacing.mjs.
-  const tracking = dense ? 'Use native spacing.' : 'Try -' + gaps[index] / 1000 + 'em on large type.';
-  const note = 'Title weight ' + weights[index] + ', menu ' + menu + '. ' + tracking;
-  return { family, folder: 'assets/fonts/' + folder, note, title: weights[index], menu, tracking: dense ? 0 : -gaps[index] / 1000 };
-}
-
 // Rank matches before fallbacks. Break ties by seed.
 // For another opening, exclude the arrangement measured on the earlier page.
 // Only the relative positions choose a prompt. Never interpolate report text.
@@ -551,7 +526,11 @@ function previous(file) {
   throw Error('Give --against a local look report.json under 2 MB.');
 }
 
-export function direct(kind, brief, { media, against, invent = false, type = false, pool, series, variant = 0, seed: frameSeed = 0 } = {}) {
+export function direct(kind, brief, options) {
+  return prepare(kind, brief, options).draw();
+}
+
+export function prepare(kind, brief, { media, against, invent = false, type = false, pool, series, variant = 0, seed: frameSeed = 0 } = {}) {
   if (!Object.hasOwn(directions, kind)) throw new Error('Choose product, software, portfolio, place, site or dashboard.');
   if (media !== undefined && !Object.hasOwn(material, media)) throw new Error('Use photo, film, work, model, ui, data or type for --media.');
   if (typeof type !== 'boolean') throw new Error('Use --type only for an open type choice.');
@@ -619,49 +598,61 @@ export function direct(kind, brief, { media, against, invent = false, type = fal
   const other = !['preferences', 'allocation'].includes(choice.id) && choice.hits.length && order.find(row => row.id !== choice.id &&
     row.hits.some(hit => !choice.hits.some(h => (' ' + h + ' ').includes(' ' + hit + ' ') ||
       (' ' + hit + ' ').includes(' ' + h + ' '))));
-  // Share the shuffle across a series without changing the job or its cues.
-  const project = (series ? 'series' : seed) + '\n' + frameSeed;
+  // Match once. Cheap trials keep concurrent draws responsive when just one
+  // subject, family and weight combination remains unused.
   if (series) variant += series - 1;
-  if (against !== undefined && kind === 'dashboard') throw Error('Skip --against for dashboards.');
-  const change = against !== undefined && alternate(against, project, variant);
-  const visualRevision = choice.id === 'review' && ['work', 'photo', 'ui'].includes(media) &&
-    / (revisions?|revised|versions|before and after|versionen|überarbeitung|entwürfe) /.test(facts);
-  const scopedRules = choice.id === 'preferences' && scoped;
-  const service = !media && (choice.id === 'repair' || choice.id === 'service' ||
-    (choice.id === 'process-led' && choice.hits.some(h => /^repairs?$/.test(h))));
-  const modes = crop ? crops : measure ? measures : event ? sessions : exhibit ? exhibits : service ? services :
-    choice.id === 'resource' ? schedules : choice.id === 'allocation' ? allocations : scopedRules ? rules : visualRevision ? revisions :
-    choice.id === 'investigate' && media === 'data' ? readings :
-    media === 'photo' && !['dashboard', 'software'].includes(kind) ? photos : studies[kind];
-  // Keep these slots stable when their instructions change.
-  const frames = ranked(modes, 'view\n' + project, s => modes.indexOf(s));
-  const lead = pool && (hash('lead\n' + project) % pool + variant % pool) % pool + 1;
-  const prompt = invent && !choice.studies && invention(kind, project, variant, choice.id, pool, lead);
-  const frame = frames[variant % frames.length];
-  // Supplied material takes priority.
-  const examples = !media && choice.studies;
-  const fold = choice.fold && / (?:paper engineer(?:ing|s)?|folded invitations|foldout|gatefold|leporello|faltkarten) /.test(facts);
-  const edit = choice.id === 'sequence' && choice.hits.some(t => / editor$|^bildred/.test(t));
-  const example = fold ? choice.fold : edit ? { idea: 'Swap one shot. Show how the story changes.' } :
-    examples && ranked(examples, 'scale\n' + project, s => s.key)[variant % examples.length];
-  const sample = service && / (fictional|illustrative|fictitious|invented|made up|fiktive[rsn]?) /.test(facts)
-    ? ' For a requested sample with an open subject, try ' + ranked(themes, 'detail\n' + project, s => s)[variant % themes.length] + '.' : '';
-  const editable = frame.edit && !media && !invent && (
-    / (edit|adjust|rename|replace|resize|swap|retime|bearbeiten|anpassen|umbenennen|ersetzen|tauschen|verschieben) /.test(facts) ||
-    / (offset|shift) (srt|captions?|subtitles?) | try (?:[^ ]+ ){1,5}on (?:an? |the )?(sample|example) /.test(facts));
-  const study = editable ? frame.edit : typeof frame === 'string' ? frame + sample :
-    (media === 'data' || media === 'ui') ? frame.scene : frame.scene + ' ' + frame.surface;
-  return {
-    ...(lead && { lead }),
-    kind, id: choice.id, cues: choice.hits.slice(0, 3), idea: example?.idea || choice.idea,
-    ...(other && { link: { id: other.id, text: other.join } }),
-    study: change || example?.study || study, ...(prompt && { prompt }),
-    ...(media && { material: crop ? 'Keep credits and proportions. Offer a keyboard path for dragging.' :
-      exhibit ? 'Use actual crops. Keep credits and proportions. Show each whole work within reach of its detail.' :
-      media === 'film' && !change && frame.clip ? frame.clip : material[media] }),
-    ...(type && media !== 'type' && { type: typeTrial(kind, media, project, variant, series) }),
-    test: example?.test || choice.test
-  };
+  function sample(value = frameSeed) {
+    if (!Number.isInteger(value) || value < 0 || value > 0xffffffff) throw Error('Use an unsigned 32-bit seed.');
+    const project = (series ? 'series' : seed) + '\n' + value;
+    const lead = pool && (hash('lead\n' + project) % pool + variant % pool) % pool + 1;
+    return { project, lead, type: type && media !== 'type' && typeTrial(kind, media, project, variant, series) };
+  }
+  function draw(value) {
+    const { project, lead, type: face } = sample(value);
+    if (against !== undefined && kind === 'dashboard') throw Error('Skip --against for dashboards.');
+    const change = against !== undefined && alternate(against, project, variant);
+    const visualRevision = choice.id === 'review' && ['work', 'photo', 'ui'].includes(media) &&
+      / (revisions?|revised|versions|before and after|versionen|überarbeitung|entwürfe) /.test(facts);
+    const scopedRules = choice.id === 'preferences' && scoped;
+    const service = !media && (choice.id === 'repair' || choice.id === 'service' ||
+      (choice.id === 'process-led' && choice.hits.some(h => /^repairs?$/.test(h))));
+    const modes = crop ? crops : measure ? measures : event ? sessions : exhibit ? exhibits : service ? services :
+      choice.id === 'resource' ? schedules : choice.id === 'allocation' ? allocations : scopedRules ? rules : visualRevision ? revisions :
+      choice.id === 'investigate' && media === 'data' ? readings :
+      media === 'photo' && !['dashboard', 'software'].includes(kind) ? photos : studies[kind];
+    // Keep these slots stable when their instructions change.
+    const frames = ranked(modes, 'view\n' + project, s => modes.indexOf(s));
+    const prompt = invent && !choice.studies && invention(kind, project, variant, choice.id, pool, lead);
+    const frame = frames[variant % frames.length];
+    // Supplied material takes priority.
+    const examples = !media && choice.studies;
+    const fold = choice.fold && / (?:paper engineer(?:ing|s)?|folded invitations|foldout|gatefold|leporello|faltkarten) /.test(facts);
+    const edit = choice.id === 'sequence' && choice.hits.some(t => / editor$|^bildred/.test(t));
+    const example = fold ? choice.fold : edit ? { idea: 'Swap one shot. Show how the story changes.' } :
+      examples && ranked(examples, 'scale\n' + project, s => s.key)[variant % examples.length];
+    const suggestion = service && / (fictional|illustrative|fictitious|invented|made up|fiktive[rsn]?) /.test(facts)
+      ? ' For a requested sample with an open subject, try ' + ranked(themes, 'detail\n' + project, s => s)[variant % themes.length] + '.' : '';
+    const editable = frame.edit && !media && !invent && (
+      / (edit|adjust|rename|replace|resize|swap|retime|bearbeiten|anpassen|umbenennen|ersetzen|tauschen|verschieben) /.test(facts) ||
+      / (offset|shift) (srt|captions?|subtitles?) | try (?:[^ ]+ ){1,5}on (?:an? |the )?(sample|example) /.test(facts));
+    const study = editable ? frame.edit : typeof frame === 'string' ? frame + suggestion :
+      (media === 'data' || media === 'ui') ? frame.scene : frame.scene + ' ' + frame.surface;
+    return {
+      ...(lead && { lead }),
+      kind, id: choice.id, cues: choice.hits.slice(0, 3), idea: example?.idea || choice.idea,
+      ...(other && { link: { id: other.id, text: other.join } }),
+      study: change || example?.study || study, ...(prompt && { prompt }),
+      ...(media && { material: crop ? 'Keep credits and proportions. Offer a keyboard path for dragging.' :
+        exhibit ? 'Use actual crops. Keep credits and proportions. Show each whole work within reach of its detail.' :
+        media === 'film' && !change && frame.clip ? frame.clip : material[media] }),
+      ...(face && { type: face }),
+      test: example?.test || choice.test
+    };
+  }
+  return { draw, trial(value) {
+    const { lead, type } = sample(value);
+    return { lead, type };
+  } };
 }
 
 export function printDirection({ cues, idea, link, study, prompt, material, test, type, lead }) {

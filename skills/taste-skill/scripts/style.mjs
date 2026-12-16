@@ -27,25 +27,26 @@
     system temp folder (or TASTE_SKILL_TMP). --json emits structured output.
 */
 import './lib/help.mjs';
-import { createHash, randomInt } from 'node:crypto';
+import { randomInt } from 'node:crypto';
 import { existsSync, realpathSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { direct } from './direct.mjs';
+import { prepare } from './direct.mjs';
+import { hash } from './lib/style-random.mjs';
+import { weightBand, font as bundled } from './lib/style-type.mjs';
 import { styles, index, menus, positions, canPlace, guide, lane } from './lib/style-catalogue.mjs';
 import { withHistory } from './lib/style-history.mjs';
 
-const key = (seed, label) => createHash('sha256').update(seed + '/' + label).digest().readUInt32BE();
+const key = (seed, label) => hash(seed + '/' + label);
 const random = () => randomInt(2 ** 32);
 const fontId = item => item.type?.folder.split('/').at(-1);
-const weightBand = type => type?.tracking ? (type.title < 450 ? 1 : type.title < 650 ? 2 : 3) : undefined;
 const valid = ({ id, font, weight, position, lead }, group) => {
   const row = index.get(id);
   return row && lane(row.kinds[0]) === group &&
     (!position || (typeof position === 'string' && canPlace(row) && Object.hasOwn(positions, position))) &&
     (lead === undefined || (group === 'sites' && Number.isInteger(lead) && lead > 0 && lead <= 100)) &&
     (weight === undefined || [1,2,3].includes(weight)) &&
-    (!font || ['figtree', 'public-sans', 'familjen-grotesk', 'instrument-sans'].includes(font));
+    (!font || (typeof font === 'string' && !!bundled('assets/fonts/' + font)));
 };
 const recent = (items, n, field) => new Set(items.slice(-n).map(field));
 const byId = row => row.id;
@@ -115,7 +116,7 @@ function place(row, requested, history, batch, seed) {
 // Picking a different grid can still put the same image on every page.
 // Re-run the direct draw so the subject, any generated artwork and type agree.
 // Return the effective seed. A replay needs no local state.
-function subject(kind, facts, options, history, seed) {
+function subject(kind, plan, options, history, seed, initial) {
   const dense = kind === 'dashboard' || ['data','ui'].includes(options.media);
   const fonts = recent(history, dense ? 2 : 3, x => x.font);
   const weights = recent(history, 2, x => x.weight);
@@ -123,15 +124,15 @@ function subject(kind, facts, options, history, seed) {
   let best, penalty = Infinity;
   for (let i = 0; i < 256; i++) {
     const trySeed = i ? key(seed, 'font/' + i) : seed;
-    const task = { ...direct(kind, facts, { ...options, seed: trySeed }), seed: trySeed };
+    const task = !i && initial ? initial : plan.trial(trySeed);
     const band = weightBand(task.type);
     const repeated = (task.lead && leads.has(task.lead) ? 4 : 0) +
       (task.type && fonts.has(fontId(task)) ? 2 : 0) +
       (band && weights.has(band) ? 1 : 0);
-    if (!repeated) return task;
-    if (repeated < penalty) { best = task; penalty = repeated; }
+    if (repeated < penalty) { best = trySeed; penalty = repeated; }
+    if (!penalty) break;
   }
-  return best;
+  return { ...(best === seed && initial ? initial : plan.draw(best)), seed: best };
 }
 
 function assemble(task, row, position) {
@@ -152,7 +153,8 @@ export function style(kind, facts, options = {}) {
   const { count = 1, all = false, from, at, single = false, fresh = false, media, invent, type, pool } = options;
   const seed = options.seed === undefined ? random() : options.seed;
   const input = { media, invent, type, pool };
-  const brief = direct(kind, facts, { ...input, seed });
+  const plan = prepare(kind, facts, { ...input, seed });
+  const brief = plan.draw();
   if (![single, all, fresh].every(x => typeof x === 'boolean')) throw Error('Use --single, --all and --fresh as flags.');
   if (single && (!media || pool || invent)) throw Error('Use --single for one supplied subject.');
   if (!Number.isInteger(count) || count < 1 || count > 8) throw Error('Use a count from 1 to 8.');
@@ -186,7 +188,7 @@ export function style(kind, facts, options = {}) {
       const other = available.filter(r => !picks.some(p => r.shape === p.shape));
       const row = fixed ? rows[0] : choose(other.length ? other : available, history, nonce);
       const position = place(row, at, history, picks, nonce);
-      const task = subject(kind, facts, input, history, nonce);
+      const task = subject(kind, plan, input, history, nonce, i ? null : brief);
       picks.push(assemble(task, row, position));
       history.push({ id: row.id, ...(task.lead && { lead: task.lead }), ...(position && { position }), ...(task.type && { font: fontId(task), weight: weightBand(task.type) }) });
       if (history.length > 10) history.shift();

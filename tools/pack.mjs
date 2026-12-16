@@ -34,6 +34,7 @@ for (const file of [
   'scripts/gradient.mjs', 'scripts/lib/gradient-engine.mjs', 'scripts/lib/gradient-board.mjs',
   'scripts/layout.mjs', 'scripts/lib/layout-engine.mjs', 'scripts/lib/layout-board.mjs',
   'scripts/lib/frame-engine.mjs', 'scripts/lib/frame-sites.mjs', 'scripts/lib/frame-desk.mjs',
+  'scripts/lib/style-random.mjs', 'scripts/lib/style-type.mjs',
   'scripts/lib/style-catalogue.mjs', 'scripts/lib/style-history.mjs',
   'scripts/lib/style-folders.mjs', 'scripts/lib/style-export.mjs',
   'scripts/story.mjs', 'scripts/lib/story-sequence.mjs', 'scripts/lib/story-shift.mjs',
