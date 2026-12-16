@@ -32,15 +32,15 @@ Run `node tests/field/words.mjs` to repeat the offline check. The ten cases deli
 
 | Title | Title before | Other labels before | All after, 15 fitted widths | All after, 18 other widths |
 | --- | ---: | ---: | ---: | ---: |
-| Ausstellungseröffnung am Freitag | 3,991 | 0 | 0 | 0 |
-| Nachbarschaftswerkstatt | 4,561 | 0 | 0 | 0 |
-| An independent cinematographer | 2,135 | 0 | 0 | 0 |
+| Ausstellungseröffnung am Freitag | 3,911 | 0 | 0 | 0 |
+| Nachbarschaftswerkstatt | 4,529 | 0 | 0 | 0 |
+| An independent cinematographer | 2,079 | 0 | 0 | 0 |
 | Leni Auer | 0 | 0 | 0 | 0 |
 | Hinter dem Hotel | 0 | 0 | 0 | 0 |
 | Sing your own postcard | 0 | 0 | 0 | 0 |
 | Alma Auer | 0 | 61 | 0 | 0 |
 | Klein und groß | 0 | 149 | 0 | 0 |
-| Sommerkonzerte | 2,151 | 18 | 0 | 0 |
+| Sommerkonzerte | 2,095 | 18 | 0 | 0 |
 | Rückenwind | 0 | 25 | 0 | 0 |
 
 Counts represent views with at least one issue in the column, once per view. A title failure is a split or out-of-bounds word. The other column checks for split or overflowing labels, overlapping text regions or page overflow. The last two columns check both. The 18 extra widths play no part in sizing. For example, the word Landschaftsfotografie below a small name could split across two lines on a phone even though the entire heading fit.
@@ -57,7 +57,7 @@ On a small screen, [Braun](https://www.braun.de/de-de) and [Double Play](https:/
 node skills/taste-skill/scripts/style.mjs portfolio "Alpine photo essays" --media photo --from horizon --at low-left --start --type --words labels.json --image winter.webp
 ```
 
-The layout checks the part of the picture behind the title, context, menu and action at 20 wide screen sizes. Supply the actual labels. With `--title` alone it can only fit the title. It tries light or dark text, softens an edge when needed and can bring the page margin in behind a word halfway up a busy image. Below 761 pixels the words sit on solid color. The CSS assumes a centered cover crop, the measured font and a full-width opening. Recheck changes to controls, zoom, faces or framing. A photo fit does not cover changes over time in a film.
+The layout checks the part of the picture behind the title, context, menu and action at 20 wide screen sizes. Supply the actual labels. With `--title` alone it can only fit the title. It tries light or dark text. If the photo needs help, the tool checks how much of it would change with a fade from each edge or corner. For a title halfway up the left or right edge, it also tries a soft oval behind the words. This can leave the sky above them alone. Below 761 pixels the words sit on solid color. The CSS assumes a centered cover crop, the measured font and a full-width opening. Recheck changes to controls, zoom, faces or framing. A photo fit does not cover changes over time in a film.
 
 The files contain the text and fitted colors. They leave out the photo, its path and metadata. Add the picture to `.work` in the project. Open it again in `proof.html` to see the crop. An edit without a loaded picture drops the old contrast rules. Reset the words or choose a picture to recover a measured export.
 

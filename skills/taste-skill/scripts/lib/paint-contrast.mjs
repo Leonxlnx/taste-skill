@@ -88,18 +88,28 @@ export function expose(proof,anchor) {
   // With a CSS corner direction, the two opposite corners lie on the
   // halfway color. Distances stay in source proportions across aspect ratios.
   const directions=[[0,1],[0,-1],[1,0],[-1,0],[1,1],[-1,1],[1,-1],[-1,-1]];
+  // A middle title can sit below a bright sky. Also try fading in two
+  // dimensions so the sky and a distant menu keep their original light.
+  // 'rise' is the ellipse's vertical radius in units of picture height.
+  const mid=anchor.startsWith('mid');
+  if(mid) for(const rise of [.38,.5,.7,1])directions.push([anchor.endsWith('left')?1:-1,0,rise]);
   function project(group,white,other) {
     if(!need(group,white))return {cost:0};
     let best;
-    for(const [x,y] of directions) {
+    for(const [x,y,rise] of directions) {
       const both=x&&y, divisor=both?2:1;
-      const far=r=>((x>0?r.right:x<0?1-r.left:0)+(y>0?r.bottom:y<0?1-r.top:0))/divisor;
-      const near=r=>((x>0?r.left:x<0?1-r.right:0)+(y>0?r.top:y<0?1-r.bottom:0))/divisor;
+      const far=rise
+        ? r=>Math.hypot(x>0?r.right:1-r.left,Math.max(.5-r.top,r.bottom-.5)/rise)
+        : r=>((x>0?r.right:x<0?1-r.left:0)+(y>0?r.bottom:y<0?1-r.top:0))/divisor;
+      const near=rise
+        ? r=>Math.hypot(x>0?r.left:1-r.right,Math.max(0,.5-r.bottom,r.top-.5)/rise)
+        : r=>((x>0?r.left:x<0?1-r.right:0)+(y>0?r.top:y<0?1-r.bottom:0))/divisor;
+      if(rise&&group.some(r=>far(r)>.93))continue;
       const points=group.map(r=>[Math.min(100,Math.ceil(far(r)*100)+3),assist(r,white)])
         .filter(p=>p[1]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
       const stops=points.filter((p,i)=>!points.slice(i+1).some(l=>l[1]>=p[1]));
       const last=stops.at(-1)[0];
-      const end=Math.min(100,last+(both?24:33),...other.map(r=>Math.floor(near(r)*100)-3));
+      const end=Math.min(100,last+(rise?45:both?24:33),...other.map(r=>Math.floor(near(r)*100)-3));
       if(other.length&&end-last<(both?12:18))continue;
       const start=clean(stops[0][1]*1.05);
       stops.unshift([0,start]);
@@ -111,19 +121,20 @@ export function expose(proof,anchor) {
         const [u,p]=stops[i-1],[v,q]=stops[i];
         for(let j=0;j<12;j++){
           const t=(j+.5)/12, d=(u+(v-u)*t)/100;
-          cost+=(v-u)/1200*(p+(q-p)*t)*(both?4*Math.min(d,1-d):1);
+          cost+=(v-u)/1200*(p+(q-p)*t)*(rise?Math.PI*d*rise:both?4*Math.min(d,1-d):1);
         }
       }
       const to=(y>0?'bottom':y<0?'top':'')+(both?' ':'')+(x>0?'right':x<0?'left':'');
       const color=white?'0 0 0':'255 255 255';
       const ramp=stops.map(([d,a])=>'rgb('+color+' / '+a+') '+d+'%');
-      if(!best||best.cost>cost)best={cost,layer:'linear-gradient(to '+to+', '+ramp.join(', ')+')'};
+      const fn=rise?'radial-gradient(ellipse 100% '+rise*100+'% at '+(x>0?'left':'right')+' center':'linear-gradient(to '+to;
+      if(!best||best.cost>cost)best={cost,layer:fn+', '+ramp.join(', ')+')'};
     }
     return best;
   }
   const parts=fields=>fields.map(r=>base+'.'+r.role).join(', ');
   function choose(live){
-    const top=live.filter(r=>r.top+r.bottom<=1);
+    const top=live.filter(r=>mid?r.role==='menu':r.top+r.bottom<=1);
     const rest=live.filter(r=>!top.includes(r));
     const groups=[[live]];
     if(top.length&&rest.length)groups.push([top,rest]);
@@ -143,22 +154,8 @@ export function expose(proof,anchor) {
     }
     return best;
   }
-  // A strong gradient at mid-height would change most of the picture.
-  const mid=anchor.startsWith('mid');
-  const step=mid && records.some(({roles})=>{
-    const group=roles.filter(r=>r.role!=='menu');
-    return Math.min(need(group,true),need(group,false))>.18;
-  });
   const shared=[base+'.work { background: var(--paper, white); }'];
-  if(step) {
-    const left=anchor.endsWith('left'), group=base+':is(.title,.context,.action)';
-    const align=left?'grid-column: 1 / 3; justify-self: start;':'justify-self: end; text-align: end;';
-    const mast=left?'grid-row: 1; align-self: start;':'justify-self: end;';
-    shared.push(base+'.work { z-index: -2; }',base+'.menu { '+mast+' }',group+' { position: relative; color: var(--ink,#17201c); '+align+' }');
-    shared.push(group+':not(:empty)::before { content: ""; z-index: -1; position: absolute; inset: -1.3rem calc(-1 * var(--space)); background: var(--paper, white); }');
-  }
-  for(const {range,roles} of records) {
-    const live=step?roles.filter(r=>r.role==='menu'):roles;
+  for(const {range,roles:live} of records) {
     if(!live.length)continue;
     const button=live.find(r=>r.role==='action');
     let best=choose(live);

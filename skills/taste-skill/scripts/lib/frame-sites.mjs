@@ -765,12 +765,12 @@ const anchors = {
     align:{N:up+'justify-content: end;',T:right+down,C:right+down,A:right+down}
   },
   'mid-left': {
-    map:['1fr 3fr 2fr','N../NT./NC./NA./...','1fr auto auto auto 1fr'],
-    align:{N:vertical+up,T:down,A:up}
+    map:['1fr 3fr 2fr','N../TT./CC./AA./...','1fr auto auto auto 1fr'],
+    align:{N:vertical+up,T:down+'justify-self: start;',A:up}
   },
   'mid-right': {
     map:['2fr 1fr 3fr','.../..T/..C/..A/..N','1fr auto auto auto 1fr'],
-    align:{N:down,T:down,A:up}
+    align:{N:down+right,T:down+right,C:right,A:up+right}
   },
   'high-right': {
     map:['2fr 2fr 1fr','NTT/.CC/..A','auto auto 1fr'],

@@ -38,7 +38,10 @@ function fixture(luma,anchor='low-left') {
     }
   };
   const nodes={'.work img':still};
-  for(const [role,y] of [['title',64],['menu',4]])nodes['.'+role]={className:role,textContent:'ABC',rect:box(8,y,24,7)};
+  const mid=anchor.startsWith('mid');
+  for(const [role,y] of [['title',mid?36:64],['menu',4]]){
+    nodes['.'+role]={className:role,textContent:'ABC',rect:box(anchor==='mid-right'?50:6,y,24,7)};
+  }
   const element={className:'ts-horizon',ownerDocument:doc,querySelector:k=>nodes[k]};
   const css=expose({root:element,resize(w,h){checks++;assert(w>760&&h>0)}},anchor);
   assert.equal(checks,20);
@@ -57,8 +60,12 @@ function plain() {
   assert.doesNotMatch(two,/linear-gradient/);
   const mixed=x=>x%2?255:0;
   assert.match(fixture(mixed),/linear-gradient/);
-  assert.match(fixture(mixed,'mid-left'),/:not\(:empty\)::before/);
-  console.log('ok - light, dark and split skies, mixed texture, paper edge, 20 crop samples each');
+  for(const side of ['left','right']){
+    const middle=fixture((x,y)=>y<18?0:mixed(x),'mid-'+side);
+    assert.ok(middle.includes('radial-gradient(ellipse')&&middle.includes('at '+side+' center'));
+    assert.doesNotMatch(middle,/::before/);
+  }
+  console.log('ok - light, dark and split skies, mixed texture, lighting from both sides, 20 crop samples each');
 }
 
 async function draw(name,id='horizon',at='low-left') {
@@ -161,7 +168,9 @@ async function browser() {
   const images={light:()=>0xffffff,night:()=>0x030916,weave:(x,y)=>((x>>3)+(y>>3))%2?0xffffff:0x030303};
   for(const [name,color]of Object.entries(images))fs.writeFileSync(join(root,name+'.png'),picture(193,137,color));
   const dark=await draw('night'),light=await draw('light');
-  assert.match((await draw('weave','horizon','mid-left'))('opening.css'),/::before/);
+  const middle=await draw('weave','horizon','mid-left');
+  assert.match(middle('opening.css'),/(radial|linear)-gradient/);
+  assert.doesNotMatch(middle('opening.css'),/::before/);
   assert.match((await draw('weave','sightline'))('opening.css'),/linear-gradient/);
   assert.doesNotMatch((await draw('weave','salon'))('opening.css'),/Match these words/);
   await pictureLab(async(tab,load)=>{
