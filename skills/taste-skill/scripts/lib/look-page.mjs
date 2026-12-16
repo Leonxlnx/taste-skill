@@ -347,7 +347,8 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
       display.push(el);
     }
   }
-  const inkSize = new Map();
+  const face = new Map();
+  const inkSize = el => typeSize(face.get(el) || el);
   const lineCount = (el) => {
     const range = document.createRange();
     const ys = [];
@@ -412,10 +413,10 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
         if (r.height <= em * .55 || r.width < 1) continue;
         // A product name can dwarf its heading's base font. Reuse the text
         // boxes and avoid promoting a lone initial or a line below the fold.
-        if (em > (inkSize.get(el) || size) && r.right > 0 && r.left < innerWidth &&
+        if (em > inkSize(el) && r.right > 0 && r.left < innerWidth &&
             r.bottom > .5 * em && r.top < height - .5 * em && /[\p{L}\p{N}]{2}/u.test(node.data) &&
             node.parentElement.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
-          inkSize.set(el, em);
+          face.set(el, node.parentElement);
         const line = ys.find(l => Math.abs(r.top - l.y) < Math.max(em, l.em) * .55);
         if (line) line.em = Math.max(line.em, em);
         else ys.push({ y: r.top, em });
@@ -592,7 +593,7 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
   }
   if (bytes > 4000000) review('weight', null, (bytes / 1e6).toFixed(1) + ' MB of measurable resources. Defer secondary media. For photos use previews in srcset and open originals on demand.');
   const firstView = el => rect(el).top < height && rect(el).bottom > 0 && rect(el).right > 0 && rect(el).left < innerWidth;
-  const prominent = el => Math.min(inkSize.get(el) || typeSize(el), height - rect(el).top, rect(el).bottom);
+  const prominent = el => Math.min(inkSize(el), height - rect(el).top, rect(el).bottom);
   const visibleTitles = display.filter(el => firstView(el) && el.checkVisibility({ opacityProperty: true }));
   let title = ui ? headings.find(firstView) : visibleTitles.sort((a, b) => prominent(b) - prominent(a))[0];
   // On a phone the next section can have a slightly larger heading.
@@ -612,7 +613,7 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
     const range = document.createRange();
     const parts = new Map();
     const wide = [];
-    const size = title && (inkSize.get(title) || typeSize(title));
+    const size = title && inkSize(title);
     const lines = [], nearby = [];
     for (let n = 0; n < 3000; n++) {
       const node = tree.nextNode();
@@ -748,7 +749,21 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
     Math.min(...row.map(r => r[1] + r[3])) - Math.max(...row.map(r => r[1])) >= 20;
   const sections = rendered('main > section, body > section, main > article');
   const headline = title && text(title);
+  // Compare treatments across projects, without recording copy or font names.
+  // A large clickable image can be the main action. Look for filled text
+  // controls separately. Only solid RGB fills have a meaningful hue here.
+  const font = !ui && title && css(face.get(title) || title);
+  const em = font && parseFloat(font.fontSize);
+  const button = !ui && largest(actions.filter(el => {
+    const r = rect(el);
+    return r.height >= 28 && r.height < height * .16 && r.width >= 60 &&
+      firstView(el) && !el.closest(navigation) && !links.includes(el) && text(el) &&
+      css(el).backgroundImage === 'none' && rgb(css(el).backgroundColor);
+  }));
   const shape = {
+    ...(em && { type: [em, +font.fontWeight, parseFloat(font.lineHeight) * 100 / em || 0,
+      parseFloat(font.letterSpacing) * 1000 / em || 0].map(Math.round) }),
+    ...(button && { fill: rgb(css(button).backgroundColor) }),
     ...(full && !ui && { bands: bands.slice(0, 40) }),
     ...(spread && { spread: row }),
     ...(links.length && { menu: links.map(box) }),

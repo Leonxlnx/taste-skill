@@ -41,11 +41,23 @@ function read(file, index, screens) {
     for (const k of ['question', 'numbered']) if (a[k] === true) shape[k] = true;
     if (Number.isInteger(a.accent) && a.accent >= 0 && a.accent < 12) shape.accent = a.accent;
     if (numbers(a.tones, 32, 24)) shape.tones = a.tones;
+    if (numbers(a.type, 4096, 4, -1000) && a.type[0] > 0 && a.type[1] > 0 && a.type[1] <= 1000 && a.type[2] >= 0)
+      shape.type = a.type;
+    if (numbers(a.fill, 255, 3)) shape.fill = a.fill;
     if (Array.isArray(a.menu) && a.menu.length >= 1 && a.menu.length <= 12 && a.menu.every(box)) shape.menu = a.menu;
     if (Array.isArray(a.spread) && a.spread.length >= 2 && a.spread.length <= 5 && a.spread.every(box)) shape.spread = a.spread;
     if (Array.isArray(a.rhythm) && a.rhythm.length <= 6 && numbers(a.rhythm, 100000, a.rhythm.length)) shape.rhythm = a.rhythm;
     return { width, height, shape, ...(screens && { image: v.image }) };
   });
+}
+
+// Count strong hues only. Group nearby colors across lightness differences.
+// Neutral buttons, transparent controls and image fills give no evidence.
+function hue([r,g,b]) {
+  const high = Math.max(r,g,b), d = high - Math.min(r,g,b);
+  if (d < 62 || d / high < .42) return;
+  const h = high === r ? (g-b)/d : high === g ? 2+(b-r)/d : 4+(r-g)/d;
+  return ['red','orange','yellow','lime','green','mint','cyan','sky blue','blue','violet','magenta','pink'][Math.round(2*h+12)%12];
 }
 
 // A group can repeat a navigation row or a reading order while every pair
@@ -62,6 +74,13 @@ function recurring(reports) {
       groups.get(bucket).pages.push(i);
     };
     const { heading: h, media: m, action: a, menu } = shape;
+    if (shape.type && h) {
+      const [size,,leading,tracking] = shape.type;
+      if (size >= .078 * width && size >= 48 && leading && leading < 100 && tracking <= -28)
+        add('Large headings repeat tight spacing and short line heights. Compare a quieter title at the same width.');
+    }
+    const color = shape.fill && hue(shape.fill);
+    if (color) add('Several openings use a solid ' + color + ' control. Check if the work itself could open directly.');
     if (menu?.length >= 3) {
       const row = [...menu].sort((a, b) => a[0] - b[0]);
       const centers = row.map(([, y, , h]) => y + h / 2);
@@ -120,7 +139,7 @@ async function run(files) {
   writeFile(out, template.replace('<!--measurements-->', () => data));
   const review = pairs.filter(p => p.inspect);
   console.log(reports.length + ' reports, ' + pairs.length + ' comparable pairs. Open ' + out + '.');
-  for (const p of patterns.slice(0, 4))
+  for (const p of patterns.slice(0, 8))
     console.log('REPEATED ' + p.size + ' ' + p.pages.map(label).join(', ') + '  ' + p.what);
   for (const p of review.slice(0, 8))
     console.log('REVIEW ' + label(p.i) + ' and ' + label(p.j) + '  ' +

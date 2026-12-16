@@ -592,6 +592,20 @@ try {
         assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
         return reply.result.value;
       };
+      const letters = '<nav><a style="display:block;width:220px;height:60px;background:#eca013" href="#top">Tours</a></nav>' +
+        '<h1 style="font:400 16px Arial"><span style="font:700 140px/.92 Arial;letter-spacing:-.04em">Private label</span></h1>' +
+        '<button style="width:160px;height:50px;background:#aa3322">Open print</button>' +
+        '<button style="width:400px;height:300px;background:#006942">Open picture</button>';
+      const viewType = (await readOpening(letters)).shape;
+      assert.deepEqual(viewType.type, [140,700,92,-40]);
+      assert.deepEqual(viewType.fill, [170,51,34]);
+      assert(!JSON.stringify(viewType).includes('Private'));
+      assert(viewType.action[3] > 28, 'the largest action can still be the entire picture');
+      const deskType = (await readOpening(letters,{kind:'dashboard'})).shape;
+      assert(!deskType.type && !deskType.fill);
+      assert(!(await readOpening(letters.replace('#aa3322', 'transparent'))).shape.fill);
+      assert(!(await readOpening(letters.replace('#aa3322','linear-gradient(red,blue) #aa3322'))).shape.fill);
+      console.log('ok - numeric display treatment, nested type, separate navigation and solid action colors');
       const opening = async (content, options) => {
         const view = await readOpening(content, options);
         const hints = view.findings.filter(f => ['framed-split', 'small-parts', 'busy-opening', 'heading-gap'].includes(f.code));

@@ -24,6 +24,7 @@ const save = (file, views) => fs.writeFileSync(path.join(root, file), JSON.strin
 const shape = {
   heading: [3, 5, 64, 12], media: [12, 24, 80, 60], action: [3, 86, 20, 6],
   menu: [[4, 1, 8, 3], [68, 1, 12, 3], [84, 1, 12, 3]],
+  type: [136, 520, 92, -43], fill: [173, 53, 38],
   tones: Array(24).fill(17), untrusted: sentinel, question: sentinel, accent: 2
 };
 const view = (width, height, shape) => ({ width, height, shape, image: sentinel });
@@ -152,6 +153,10 @@ async function browserTest() {
       const click = q => document.querySelector(q).click();
       const p = el('drawing');
       const read = () => Array.from(p.getContext('2d').getImageData(130, 102, 1, 1).data);
+      if(el('lettering').hidden)return false;
+      click('#lettering summary');
+      if(!el('lettering').open||!el('lettering').textContent.includes('-0.043 em')||
+         document.querySelector('#lettering b').getAttribute('aria-label')!=='#ad3526')return false;
       click('#showA');
       const blue = read();
       click('#showB');
@@ -190,7 +195,7 @@ try {
   const two = ['private-a.json', 'private-b.json'];
   const three = [...two, 'private-c.json'];
   for (const file of two) save(file, sample);
-  save(three[2], [view(1440, 900, { heading: [sentinel], action: {}, media: [4, 8, 24, 36], menu: [[sentinel]], spread: [sentinel] })]);
+  save(three[2], [view(1440, 900, { heading: [sentinel], action: {}, media: [4, 8, 24, 36], menu: [[sentinel]], spread: [sentinel], type:[142, 'hi', 93, -20], fill:[sentinel,2,0] })]);
   assert.match(run(three), /3 comparable pairs[\s\S]*REVIEW A and B/);
   const html = fs.readFileSync(out, 'utf8');
   assert(!html.includes('private-') && !html.includes(root));
@@ -225,6 +230,25 @@ try {
   save(fourth, [view(1440, 900, { menu: [[4, 2, 8, 3], [4, 7, 11, 3], [4, 12, 9, 3]] })]);
   assert(!run([...three, fourth]).includes('REPEATED'), 'a column changes the reading order');
   console.log('ok - shared navigation at one size is visible without flagging unrelated layouts');
+  const similar = (type,fill) => [view(1440,900,{heading:[40,30,25,18],type,fill})];
+  save(fourth,similar([122,410,96,-33],[188,49,37]));
+  const habits=run([...three,fourth]);
+  assert.match(habits,/REPEATED 1440×900 A, B, D +Large headings/);
+  assert.match(habits,/REPEATED 1440×900 A, B, D +Several openings use a solid red/);
+  assert(!habits.includes('REPEATED 390'));
+  for(const [type,fill] of [
+    [[142,420,104,-43],[190,140,133]],
+    [[54,660,93,-36],[168,81,151]],
+    [[123,530,93,-10],[190,185,158]],
+    [[123,530,0,-38],[200,106,38]],
+    [[123,530,93,0],[0,0,0]],
+    [[123,1024,94,-35],[340,32,14]],
+    [[123,530,93,-38,0],[200,40,52,1]]
+  ]){
+    save(fourth,similar(type,fill));
+    assert(!run([...three,fourth]).includes('REPEATED'));
+  }
+  console.log('ok - repeated type and solid controls across independent reports, including malformed and neutral values');
   screenGuards();
   if (!process.argv.includes('--no-browser')) await screenshots();
 } finally {

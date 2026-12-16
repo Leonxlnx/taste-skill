@@ -63,6 +63,11 @@ canvas{display:block}
 #why{font-size:clamp(17px,1.34vw,21px);line-height:1.38}
 #facts,#hint,footer{color:var(--muted)}
 #hint{margin-top:12px}
+#lettering summary{cursor:pointer;font-weight:600;min-height:32px}
+#lettering dl{display:grid;grid-template-columns:1fr auto auto;gap:.45rem 1rem;margin:6px 0 0;font-variant-numeric:tabular-nums}
+#lettering dd{margin:0;text-align:right}
+#lettering b{display:inline-block;width:2.6rem;height:.85rem;outline:1px solid #878d92;outline-offset:1px}
+#lettering p{color:var(--muted);font-size:.92em}
 #symbols{display:flex;flex-wrap:wrap;column-gap:18px;row-gap:8px;align-items:center}
 #symbols span{display:inline-flex;align-items:center;gap:7px}
 #symbols i{display:block;width:24px;height:16px;background:#303e4d}
@@ -148,6 +153,11 @@ footer p{flex:1 1 270px}
     <h2 id="heading"></h2>
     <p id="why"></p><p id="facts"></p>
    </div>
+   <details id="lettering" hidden>
+    <summary>Type and color</summary>
+    <dl></dl>
+    <p>Approximate CSS values for the main heading and the largest short, solid control outside navigation.</p>
+   </details>
    <div id="legend">
     <div id="symbols"><span><i></i> Title</span><span><i class="media"></i> Image</span><span><i class="action"></i> Action</span></div>
     <p id="hint">Drag the slider to isolate either layout. At the center, overlapping titles turn dark. Use Light to see the balance of light and dark areas.</p>
@@ -344,6 +354,32 @@ function start({reports,pairs,patterns=[]}){
   const facts=m?'Similar at '+size+' · '+m.features.map(k=>labels[k]).join(', ')+'.':'';
   const empty=[i,j].filter(r=>{const s=layer(r,size);return !s.menu&&!s.action&&!s.media&&!s.heading&&!s.spread});
   $('#facts').textContent=empty.length?'No measured boxes for '+empty.map(name).join(' and ')+' at this size.':facts;
+  const meta=$('#lettering dl'),clues=[layer(i,size),layer(j,size)];
+  $('#lettering').hidden=!clues.some(s=>s.type||s.fill);
+  meta.replaceChildren();
+  const line=(label,read)=>{
+   const term=document.createElement('dt');term.textContent=label;meta.append(term);
+   clues.forEach((s,n)=>{
+    const value=document.createElement('dd'),v=read(s,n);
+    value.append(v??'–');meta.append(value);
+   });
+  };
+  if(!$('#lettering').hidden){
+   line('Page',(_,n)=>name([i,j][n]));
+   if(clues.some(s=>s.type)){
+    line('Title',s=>s.type&&s.type[0]+' px');
+    line('Weight',s=>s.type?.[1]);
+    line('Line height',s=>s.type&&(s.type[2]?s.type[2]+'%':'Normal'));
+    line('Spacing',s=>s.type&&s.type[3]/1000+' em');
+   }
+   if(clues.some(s=>s.fill))line('Control',s=>{
+    if(!s.fill)return;
+    const swatch=document.createElement('b');
+    const hex='#'+s.fill.map(c=>c.toString(16).padStart(2,'0')).join('');
+    swatch.title=hex;swatch.style.backgroundColor=hex;swatch.setAttribute('role','img');swatch.setAttribute('aria-label',hex);
+    return swatch;
+   });
+  }
   $('#menu').disabled=![i,j].some(r=>layer(r,size).menu);
   $('#menu').parentElement.hidden=$('#menu').disabled;
   $('#light').disabled=![i,j].some(r=>layer(r,size).tones);
