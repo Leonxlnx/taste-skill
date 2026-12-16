@@ -358,7 +358,7 @@ Open `page.jpg` first to compare the scroll on desktop and phone. Look for an id
 
 At desktop widths `--full` also calls attention to a large rounded inset beside a heading, many small labels in a prominent view or a dense opening. The estimate uses rendered geometry. Hidden or clipped text can still affect it. Inspect the actual picture before making changes. A real device may need a frame. A visitor may need the price and its conditions together. Keep the detail available even if it moves down the page.
 
-In the [study of 640 first screens](tests/field/first-views.md), composition varied by subject. Try replacing the product in a screenshot with another client's. Which part of the layout would have to move?
+Compare [598 openings at two widths](tests/field/paired.md) to see how a subject, menu or caption can change position on phones. In the [study of 640 first screens](tests/field/first-views.md), composition varied by subject. Try replacing the product in a screenshot with another client's. Which part of the layout would have to move?
 
 ### Watch the transition
 

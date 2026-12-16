@@ -1,0 +1,52 @@
+# What changes on a phone?
+
+A photographer wants a visitor to notice the gap between a door and a shadow. Cropping to the door may fill a narrow screen beautifully and lose the point of the photograph.
+
+We compared [598 pairs of public views](paired.tsv). In 170 pairs the main change was a stack. In the rest, the strongest change was a move, a new crop, fewer elements, a replacement or very little visible change. The useful question is what the viewer needs to see together.
+
+## Starting with a relationship
+
+| What we saw | Try it on a different brief | How to tell it failed |
+| --- | --- | --- |
+| [Kéré Architecture](https://www.kerearchitecture.com/) places one building across two fields of color. Their boundary turns horizontal on a phone. | Show a folded lamp across a light and a dark area. Put the hinge where the light changes. On a narrow screen put the light above the base. | The base or the range of the arm disappears behind a label. |
+| [Concrete](https://www.concretemanagement.ch/fr) keeps two cities equally visible, even when the interiors move above one another. | Give a rehearsal studio two equal views with a piano in one and a drum kit in the other. Fit both names and entrances before the first scroll. | Someone can take the second studio for a description of the first. |
+| [Shahnameh Forever](https://shahnamehforever.com/en) splits a neighboring caption around the whole painting on a narrow view. | Put the maker above a coat and its fabric weight below. Preserve the entire silhouette, then let people inspect the weave separately. | A line of copy costs the garment its hem. |
+| [Petzl](https://www.petzl.com/de/de/) gives each audience its own photograph on a phone after using one shared panorama. | For a dance school, keep the same rehearsal on desktop. On mobile, give each class a different moment that shows its pace. | The clips could trade names. |
+| [The portfolio at moisez.com](https://moisez.com/) takes small pictures out of the gaps in the large words and gathers them under the heading. | Place two stages of a print process beside the words they explain. On a phone make the two impressions easy to compare at one scale. | The sentence stops making sense without the pictures or one print hides the other. |
+| [Linear Method](https://linear.app/method) changes the text alignment on a phone. The illustration keeps its center. | In a guide to bird calls, align species names with the index. Keep the two sound traces registered to the same point in time. | The traces shift with the length of the name. |
+
+These observations describe captured frames. Live editions, language and regional variants change. All examples in the middle column are hypothetical. Use the relationship only when the actual work calls for it.
+
+## Where a default becomes a habit
+
+In five independent attempts at the same exhibition, the large desktop titles came back at −0.055, −0.047, −0.065, −0.040 and −0.049 em. Their line heights ranged from 0.91 to 1. Each build had received a different starting value between −0.010 and −0.030 em. All five tightened it. The same brief and model can make different compositions converge on the same lettering.
+
+In the public set, 57 of 390 desktop headings with a recorded font size of 30 CSS pixels or more had letter spacing at or below −0.04 em. Of those, 36 also had a known line height of 1 or less. That gives us a reason to compare the lettering at the font’s own spacing. It does not set a maximum. One word in a poster alphabet, two lines of German with accented capitals and a menu at 16 pixels need different checks.
+
+| Recorded field | Desktop median | Narrow median |
+| --- | ---: | ---: |
+| Heading size in CSS pixels | 60.1 (456) | 36.1 (460) |
+| Letter spacing in em | −0.0067 (456) | −0.0084 (460) |
+| Line height relative to size | 1.059 (439) | 1.080 (441) |
+| First text link or button in navigation, CSS pixels | 16 (453) | 16 (315) |
+| Letter spacing of that item in em | 0 (453) | 0 (315) |
+
+Parentheses give the number of available values. On 448 pairs with a measured heading at each width the median ratio of narrow to desktop font size was 0.61. The visible heading can change between widths. A crop can put a different line first.
+
+## Method and limits
+
+We attempted 3,161 public addresses on 15–16 December 2026 UTC. A local Chromium browser captured 2,726 sets for visual review. We skipped failed loads, policy or host blocks, unavailable pages and timeouts. We viewed the opening at 1360 × 850, sampled later positions where scrolling worked and resized the same page to a 390 × 844 touch viewport. This misses mobile-specific startup behavior. Requests, media and waiting time were limited. We did not log in, accept prompts or complete flows.
+
+Reviewers were agents working from local contact sheets. They set aside 1,976 unhelpful or ambiguous sets and 131 with only a usable desktop view. Among 619 candidates, we excluded one repeat, ten mismatched viewports, one pair away from the top, one with fonts still loading and eight with obstructed content. The remaining 598 pairs have distinct hostnames after removing www and distinct opening images at each width. Different hosts can belong to one company.
+
+The `source` column records how we found the address. It includes 288 via [Awwwards](https://www.awwwards.com/websites/), 64 via [CSS Design Awards](https://www.cssdesignawards.com/), 24 via [Hoverstat.es](https://www.hoverstat.es/), 178 revisited from the [first study](first-views.md) and 44 direct selections. In total 182 hostnames also appear in the earlier study. Inclusion says nothing about an award, accessibility or how well a site works. This sample favors design collections and pages that still make sense with limited loading.
+
+One reviewer recorded the strongest visible change in each category. Another choice could be defensible. Later views were available on 454 sites. For 440 the change was clear enough to describe. Still images do not establish animation, timing or behavior.
+
+- **Opening** uses `type` for dominant lettering, `scene` for an environment, `frame` for a bounded work, `object` for an isolated subject, `quiet` for small type in open space, `index` for browsable entries, `cluster` for several arranged objects, `draw` for an illustrated world and `tool` for a working surface or example.
+- **Later** uses `spread` for a new composition, `switch` for a new color field, `scale` for a change of viewing distance, `read` for sustained text, `repeat` for the same arrangement with new items, `hold` for a stable stage with changed content and `unknown` for insufficient evidence.
+- **Phone** uses `stack` for columns becoming rows, `move` for changed placement, `crop` for a different framing, `reduce` for fewer elements, `replace` for a different image or mode and `same` for an essentially preserved arrangement.
+- **Words** estimates text outside navigation and controls. We counted whitespace-separated tokens in visible text nodes, including a whole node if part intersected the viewport. Split letters, scripts without spaces, text inside artwork and overlapping elements can distort the count.
+- **Type measurements** use computed CSS on the largest visible h1, h2, h3 or element with heading role and the first visible text item matched in navigation. The menu sample can include a home link. Styles on nested elements, clipping and fallback fonts can make the rendered result differ. Sizes and spacing were rounded to a tenth of a CSS pixel before conversion. A dash means unavailable. Normal or unresolved line height gets a dash. Zero tracking includes normal spacing.
+
+Run `node tests/field/paired.mjs` to check the table and reproduce the aggregates offline. Only the observations and measurements live here. The published skill does not need the table or any third-party page to run.
