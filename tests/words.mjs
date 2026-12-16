@@ -1,0 +1,210 @@
+// Optional proof with real text. The delivered site is HTML and CSS only.
+// node tests/words.mjs [--no-browser]
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createHash } from 'node:crypto';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { runCheck } from './run-check.mjs';
+import { frame } from '../skills/taste-skill/scripts/lib/frame-engine.mjs';
+import { checkWords, openingWords, widths } from '../skills/taste-skill/scripts/lib/words-fit.mjs';
+import { readWords } from '../skills/taste-skill/scripts/lib/words-source.mjs';
+import { proofBoard } from '../skills/taste-skill/scripts/lib/words-board.mjs';
+import { pictureLab } from '../skills/taste-skill/scripts/lib/style-picture.mjs';
+
+const cli=fileURLToPath(new URL('../skills/taste-skill/scripts/style.mjs',import.meta.url));
+const root=fs.mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'taste-words-'));
+const args=['portfolio','photo essays','--media','work','--seed','109','--start','--type'];
+const words={lang:'de',title:'Nachbarschaftswerkstatt',menu:['Arbeiten','Über uns','Kontakt'],context:'Montags in Wien',action:'Platz buchen'};
+const literal='Alpen & Meer </script><b>$&</b> "ğ"';
+const narrow=[321,342,385,412,512,732,759];
+const more=[...narrow,762,799,867,897,902,1095,1513];
+const run=async (more,status=0)=>{
+  const result=await runCheck([cli,...more],root,40000);
+  assert.equal(result.status,status,result.stderr+' '+(result.error||''));
+  return result.stdout+result.stderr;
+};
+
+async function plain(){
+  const file=join(root,'words.json');
+  fs.writeFileSync(file,'\ufeff'+JSON.stringify(words));
+  assert.deepEqual(readWords(file),words);
+  assert.deepEqual(readWords(undefined,literal),{title:literal});
+  assert.equal(widths.length,15);
+  for(const sample of [null,[],'',{}, {title:null},{title:'    '},{title:'A\nB\nC'},{title:'A\n '},
+    {title:'\ud83d'},{title:'Hello\rworld'}, {title:'ä'.repeat(141)},{title:'A',slot:'x'},
+    {...words,action:0},{...words,context:{}},{...words,menu:'links'},{...words,menu:['link',null]},
+    {...words,menu:Array(8).fill('x')},{...words,lang:'en" dir="ltr'},{...words,lang:42}]){
+    assert.throws(()=>checkWords(sample));
+  }
+  for(const bad of ['[]',Buffer.from([0xff,0]),'x'.repeat(8700),'{oops']){
+    fs.writeFileSync(file,bad);
+    assert.throws(()=>readWords(file));
+  }
+  for(const path of [root,join(root,'a.txt'),'https://example.org/words.json','//share/name.json'])assert.throws(()=>readWords(path));
+  const other=join(root,'valid.json');
+  fs.writeFileSync(other,JSON.stringify(words));
+  const sample=frame('steps');
+  const tricky=checkWords({title:literal+'\nSecond line',lang:'de-AT',context:'Nice <svg>&#60;'});
+  const fragment=openingWords(sample.fragment,tricky);
+  assert.doesNotMatch(fragment,/<(?:b>|svg|script)/);
+  assert.ok(fragment.includes('&lt;b&gt;$&amp;&lt;/b&gt;'));
+  assert.ok(fragment.includes('lang="de-AT"'));
+  assert.ok(fragment.includes(' <span class="line">Second line</span>'));
+  assert.match(fragment,/&lt;svg&gt;&amp;#60;/);
+  const proof=proofBoard({...sample,words:tricky},'OFL <body>');
+  assert.equal(proof.match(/<\/script>/gi).length,1);
+  assert.ok(!proof.includes(literal));
+  const js=proof.match(/<script>([\s\S]+?)<\/script>/)[1];
+  assert.ok(proof.includes("'sha256-"+createHash('sha256').update(js).digest('base64')+"'"));
+  assert.match(proof,/default-src 'none'/);
+  assert.match(proof,/OFL &lt;body&gt;/);
+  assert.match(await run(['--help']),/--words labels\.json/);
+  const base=[...args,'--from','portrait'];
+  for(const rejected of [[...base,'--title',' '],[...base,'--words',file],
+    [...base,'--title','Name','--words',other],[...base.filter(v=>v!=='--type'),'--title','Name'],
+    [...base.filter(v=>v!=='--start'),'--words',other]]){
+    await run(rejected,1);
+  }
+  assert.equal(fs.existsSync(join(root,'.taste-skill')),false);
+  console.log('ok - short local copy, literal HTML, script hash, argument checks before the draw');
+}
+
+// Independent measurement. Read actual glyph ranges in the delivered HTML
+// with links and a real button. Never call the fitter to judge its own CSS.
+async function measure(tab,read,sizes) {
+  const page='<!doctype html><meta charset="utf-8"><style>body{margin:0}button{padding:.75rem 1rem;max-width:100%;border:1px solid;box-sizing:border-box}'+
+    read('font.css')+read('opening.css')+'</style><body>'+read('opening.html')+'</body>';
+  await setPage(tab,page);
+  await tab.evaluate(async ({menu,action})=>{
+    const slot=document.querySelector('nav');
+    for(const label of menu) {
+      const link=document.createElement('a');
+      link.textContent=label;
+      slot.append(link);
+    }
+    const a=document.querySelector('.action');
+    if(a) {
+      const button=document.createElement('button');
+      button.textContent=action;
+      a.append(button);
+    }
+    const img=document.createElement('img');
+    img.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="510" height="690"/>');
+    document.querySelector('.work').append(img);
+    await img.decode();
+    document.body.offsetWidth;
+    await document.fonts.ready;
+  },words);
+  for(const width of sizes){
+    await tab.call('Emulation.setDeviceMetricsOverride',{width,height:width<600?760:820,mobile:false,deviceScaleFactor:1});
+    const result=await tab.evaluate(()=>{
+      const broken=[];
+      for(const node of document.querySelectorAll('h1,nav a,.context,button')){
+        for(const m of node.textContent.matchAll(/\S+/gu)){
+          const range=new Range();
+          range.setStart(node.firstChild,m.index);range.setEnd(node.firstChild,m.index+m[0].length);
+          const rects=Array.from(range.getClientRects());
+          if(rects.length!==1||rects[0].x<-.5||rects[0].right>innerWidth+.5)broken.push(m[0]);
+        }
+      }
+      const h1=document.querySelector('h1');
+      return {broken,copy:h1.textContent,size:parseFloat(getComputedStyle(h1).fontSize),
+        wide:document.body.scrollWidth>innerWidth+1};
+    });
+    assert.deepEqual(result.broken,[],width+'px '+result.broken);
+    assert.equal(result.wide,false);
+    assert.equal(result.copy,words.title);
+    assert.ok(result.size>=20);
+  }
+}
+
+async function setPage(tab,html) {
+  const {frameTree}=await tab.call('Page.getFrameTree');
+  await tab.call('Page.setDocumentContent',{frameId:frameTree.frame.id,html});
+}
+
+async function editor(tab,read) {
+  await setPage(tab,read('proof.html'));
+  const ready=await tab.evaluate(async()=>{
+    for(let i=0;i<100;i++){
+      if(!document.getElementById('css').disabled)return true;
+      await new Promise(resolve=>setTimeout(resolve,40));
+    }
+    return document.getElementById('report').textContent;
+  });
+  assert.equal(ready,true);
+  const out=await tab.evaluate(async text=>{
+    const get=id=>document.getElementById(id);
+    const heading=id=>get(id).contentDocument.querySelector('h1');
+    const before=heading('phone').textContent;
+    get('original').click();
+    const unfitted=get('phoneNote').textContent;
+    get('fitted').click();
+    get('phoneSize').value='333';
+    get('phoneSize').dispatchEvent(new Event('input'));
+    const size=get('phone').contentWindow.innerWidth;
+    const enter=async value=>{
+      get('title').value=value;
+      get('title').dispatchEvent(new Event('input',{bubbles:true}));
+      await new Promise(resolve=>setTimeout(resolve,350));
+    };
+    await enter('');
+    const disabled=get('css').disabled;
+    await enter(text);
+    const after=heading('wide').textContent;
+    const unsafe=!!heading('wide').querySelector('b,script');
+    const saved=[];
+    const create=URL.createObjectURL;
+    URL.createObjectURL=blob=>{saved.push(blob);return create(blob)};
+    HTMLAnchorElement.prototype.click=()=>{};
+    get('html').click();get('css').click();
+    URL.createObjectURL=create;
+    get('restore').click();
+    return {before,unfitted,size,disabled,after,unsafe,restored:heading('phone').textContent,
+      files:await Promise.all(saved.map(blob=>blob.text()))};
+  },literal);
+  assert.equal(out.size,333);
+  assert.equal(out.before,words.title);
+  assert.match(out.unfitted,/title/);
+  assert.ok(out.disabled);
+  assert.equal(out.after,literal);
+  assert.equal(out.unsafe,false);
+  assert.equal(out.restored,words.title);
+  assert.match(out.files[0],/&lt;\/script&gt;/);
+  assert.doesNotMatch(out.files[0],/<script|<b>/);
+  assert.match(out.files[1],/\.ts-portrait/);
+}
+
+async function browser() {
+  const {picks}=JSON.parse(await run([...args,'--from','salon,portrait,light,threshold,window,imprint',
+    '--count','6','--words','valid.json','--json']));
+  assert.equal(picks.length,6);
+  await pictureLab(async tab=>{
+    for(const {start} of picks) {
+      const read=f=>fs.readFileSync(join(root,start.folder,f),'utf8');
+      assert.ok(start.cue.includes('proof.html'));
+      assert.doesNotMatch(start.cue,/ Check .+ at \d+(?:, \d+)*px\./);
+      assert.doesNotMatch(read('opening.html'),/<script|<style/);
+      assert.match(read('opening.html'),/lang="de"/);
+      await measure(tab,read,[...widths,...more]);
+    }
+    const pick=picks.find(p=>p.id==='portrait');
+    await editor(tab,f=>fs.readFileSync(join(root,pick.start.folder,f),'utf8'));
+  });
+  const result=await run(['dashboard','traffic sources','--seed','14','--start','--type',
+    '--from','ledger-room','--title','Page views by source','--json']);
+  assert.ok(!result.includes('Page views by source'));
+  const ledger=JSON.parse(result).picks[0];
+  const fragment=fs.readFileSync(join(root,ledger.start.folder,'opening.html'),'utf8');
+  assert.match(fragment,/>Page views by source<\/h1>/);
+  assert.ok(fs.existsSync(join(root,ledger.start.folder,'table.js')));
+  console.log('ok - six independent page checks at 29 widths, editor, downloads, dashboard');
+}
+try{
+  await plain();
+  if(!process.argv.includes('--no-browser'))await browser();
+}finally{
+  fs.rmSync(root,{recursive:true,force:true,maxRetries:3});
+}

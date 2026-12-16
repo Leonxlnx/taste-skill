@@ -32,7 +32,7 @@ node "<skill>/scripts/style.mjs" <kind> "<trade, distinctive facts, desired acti
 
 Kinds include `portfolio`, `product`, `place`, `site`, `dashboard` for tools and `software` for their marketing. Add `--media photo|film|work|model|ui|data|type` for supplied material and `--single` for one image.
 
-Keep about five suitable IDs. Draw **once** with `--from id,id,... --start`. Add `--story` for a full page, `--type` for fonts.
+Keep about five suitable IDs. Draw **once** with `--from id,id,... --start`. Add `--story` for full pages and `--type` for fonts. With `--type`, fit a long heading using `--title "Public heading"` in Chrome or Edge.
 
 Outside dashboards, add `--image file.jpg` per lead for colors from trusted photos or work stills. Otherwise rotate leads with `--pool N`. Keep source order.
 

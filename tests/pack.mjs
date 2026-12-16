@@ -24,8 +24,8 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0;
-  assert(bytes.length < 461000, 'check the total installed download, '+bytes.length+' bytes');
+  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0;
+  assert(bytes.length < 474000, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -64,6 +64,8 @@ try {
         posters += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/lib\/carry(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
         carry += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^scripts\/lib\/words-[a-z]+\.mjs$/.test(filename.slice(prefix.length + 1)))
+        words += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       assert.equal(bytes.readUInt32LE(offset), 0x04034b50);
       assert.equal(bytes.subarray(offset + 30, offset + 30 + len).toString(), filename);
       const start = offset + 30 + len;
@@ -88,7 +90,9 @@ try {
   assert(figures > 0 && figures < 36000, 'drawings, motion editor and Rive source, ' + figures + ' bytes');
   assert(posters > 0 && posters < 82000, 'display face and offline press, ' + posters + ' bytes');
   assert(carry > 0 && carry < 10000, 'movement between sections, ' + carry + ' bytes');
-  const core = bytes.length - styles - layouts - gradients - frames - stories - colors - figures - posters - carry;
+  assert(words > 0 && words < 13000, 'word fitting and offline previews, ' + words + ' bytes');
+  assert(bytes.length - words < 461000, 'archive excluding the optional word proof');
+  const core = bytes.length - styles - layouts - gradients - frames - stories - colors - figures - posters - carry - words;
   assert(core < 200000, 'core including fonts and entry guide, ' + core + ' bytes');
   const extra = extract(standalone, 'taste-copywriting');
   assert.deepEqual(extra, new Set(['taste-copywriting/SKILL.md', 'taste-copywriting/LICENSE']));

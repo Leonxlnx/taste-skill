@@ -1,0 +1,238 @@
+// An offline pair of real viewports. Run the same measurement after edits.
+// Only HTML and CSS go in the project. Test the final art and controls there.
+import './help.mjs';
+import { createHash } from 'node:crypto';
+import { makeProof, openingWords, checkWords } from './words-fit.mjs';
+import { isStill, preview } from './style-picture.mjs';
+
+async function edit(data, make, check, opening, isStill, decode) {
+  const item=id=>document.getElementById(id);
+  const fields=['title','context','action','menu'];
+  const panes=await Promise.all(['wide','phone'].map(id=>make(data,item(id))));
+  const root=panes[0].root;
+  const report=item('report'), load=item('file'), original=item('original');
+  const get=id=>item(id).value;
+  const links=item('html'), styles=item('css');
+  let words=data.words, result, picture, pending;
+  for(const [field,selector] of [['menu','.menu,.tools'],['action','.action,.actions'],['context','.context,.scope']]){
+    if(!root.querySelector(selector))item(field).parentElement.hidden=true;
+  }
+  item('font').textContent=data.type.family+' '+data.type.title;
+  item('layout').textContent=[data.id,data.position].filter(Boolean).join(' · ').replaceAll('-',' ');
+  function look(pane) {
+    const {frame}=pane, id=frame.id;
+    const slot=frame.parentElement;
+    const w=Number(get(id+'Size')), h=id==='wide'?900:844;
+    pane.change.textContent=original.checked?'':result.patch;
+    const {lines,broken,around,size:font}=pane.review(w,h);
+    const trouble=[...(broken?['title']:[]),...around];
+    const used=Math.min(h,Math.ceil(pane.root.getBoundingClientRect().height));
+    const size=item('actual').checked?1:Math.min(1,slot.clientWidth/w,slot.clientHeight/used);
+    frame.style.transform='scale('+size+')';
+    frame.style.clipPath='inset(0 0 '+(h-used)+'px 0)';
+    frame.style.left=Math.max(0,(slot.clientWidth-w*size)/2)+'px';
+    frame.style.top=Math.max(0,(slot.clientHeight-used*size)/2)+'px';
+    item(id+'Width').textContent=w+' px';
+    const note=item(id+'Note');
+    note.textContent=trouble.length?'Check '+trouble.join(', '):
+      Math.round(font)+' px · '+lines+(lines===1?' line':' lines');
+    note.classList.toggle('warn',!!trouble.length);
+  }
+  function show() {
+    if(!result || styles.disabled)return;
+    for(const pane of panes)look(pane);
+    const rows=original.checked?result.before:result.after;
+    const wrong=rows.filter(r=>r.broken||r.around.length);
+    report.classList.toggle('warn',!!wrong.length);
+    if(wrong.length) {
+      const bad=wrong[0];
+      report.textContent='Check '+[...(bad.broken?['the title']:[]),...bad.around].join(', ')+' at '+bad.width+' px. Try a wider slot or mark a word break.';
+    }else report.textContent=(result.patch?'Words checked at ':'No size changes needed at ')+rows.length+' widths. Check the finished page too.';
+  }
+  function apply() {
+    clearTimeout(pending);
+    try {
+      const next={title:get('title').trim()};
+      if(words.lang)next.lang=words.lang;
+      for(const field of fields.slice(1)) {
+        const value=get(field).trim();
+        if(value)next[field]=field==='menu'?value.split('\n').map(s=>s.trim()):value;
+      }
+      words=check(next);
+      for(const pane of panes)pane.supply(words);
+      result=panes[0].test(data.widths);
+      links.disabled=styles.disabled=false;
+      show();
+    }catch(error){
+      links.disabled=styles.disabled=true;
+      report.textContent=error.message;
+      report.classList.add('warn');
+    }
+  }
+  function populate() {
+    for(const field of fields){
+      const value=data.words[field];
+      item(field).value=Array.isArray(value)?value.join('\n'):value||'';
+    }
+    apply();
+  }
+  function save(content,type) {
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([content],{type:'text/'+type+';charset=UTF-8'}));
+    a.download='opening.'+type;
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  }
+  styles.onclick=()=>save(data.css+result.patch,'css');
+  links.onclick=()=>save(opening(data.fragment,words),'html');
+  for(const field of fields)item(field).oninput=()=>{
+    clearTimeout(pending);
+    links.disabled=styles.disabled=true;
+    pending=setTimeout(apply,200);
+  };
+  item('restore').onclick=populate;
+  for(const id of ['original','fitted','actual'])item(id).onchange=show;
+  for(const pane of panes){
+    item(pane.frame.id+'Size').oninput=()=>look(pane);
+    new ResizeObserver(()=>{if(result)look(pane)}).observe(pane.frame.parentElement);
+  }
+  async function place(src) {
+    await Promise.all(panes.map(pane=>pane.material(src)));
+    picture=src;
+    item('clear').hidden=!picture;
+    apply();
+  }
+  item('clear').onclick=()=>place();
+  load.onchange=async()=>{
+    const file=load.files[0];
+    if(!file)return;
+    load.disabled=true;
+    load.value='';
+    try{
+      const mime=file.type.split('/')[1];
+      if(file.size>12*2**20||!isStill(new Uint8Array(await file.slice(0,12).arrayBuffer()),mime))throw Error();
+      const url=URL.createObjectURL(file);
+      try{
+        const image=await decode(url);
+        if(!image)throw Error();
+        await place(image.src);
+      }finally{URL.revokeObjectURL(url)}
+    }catch{
+      item('photoNote').textContent='Use a JPEG, PNG, WebP or AVIF up to 12 MiB and 50 MP.';
+    }finally{load.disabled=false}
+  };
+  populate();
+}
+
+export function proofBoard(data,notice) {
+  const json=JSON.stringify(data).replaceAll('<','\\u003c').replaceAll('&','\\u0026');
+  const js=('('+edit+')('+[json,makeProof,checkWords,openingWords,isStill,preview].join(',')+
+    ').catch(()=>document.getElementById("report").textContent="Open this file in Chrome or Edge to edit the title.");').replaceAll('\r\n','\n');
+  const hash=createHash('sha256').update(js).digest('base64');
+  const license=notice.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  function pane(id,label,min,max,width) {
+    return `<figure>
+      <figcaption><label for="${id}Size">${label}</label><span id="${id}Width"></span></figcaption>
+      <div class="paper"><iframe id="${id}" title="${label} preview"></iframe></div>
+      <input type="range" id="${id}Size" min="${min}" max="${max}" value="${width}">
+      <p id="${id}Note"></p>
+    </figure>`;
+  }
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; frame-src 'self'; img-src data: blob:; font-src data:; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type proof</title><style>
+*{box-sizing:border-box}
+:root{color:#172223;background:#e4e9e9;font:15px/1.35 system-ui,sans-serif;--ink:#193fbd;accent-color:var(--ink)}
+body,h1,p,figure{margin:0}
+header,.row,.pair,figcaption,.toggle,label:has([type=checkbox]){display:flex;align-items:center;gap:12px}
+header,figcaption,.row{justify-content:space-between}
+header,.row{flex-wrap:wrap}
+header{padding:18px 26px;background:#fff;box-shadow:0 1px #ccd3d4;position:relative}
+h1{font-size:23px;letter-spacing:-.04em;font-weight:650}
+h1,.pair{flex-wrap:wrap}
+button,input,textarea{font:inherit;color:inherit}
+button,[type=range],[type=checkbox],.toggle label,summary,.file{cursor:pointer}
+button,.file{padding:9px 14px;border:1px solid #bac2c2;border-radius:6px;background:white;font-weight:560}
+#css{background:var(--ink);border-color:transparent;color:white}
+button:hover,.file:hover{box-shadow:0 2px 6px #19344a22}
+button:disabled{opacity:.55}
+:focus-visible,.file:focus-within,.toggle label:focus-within{outline:3px solid #2279d7;outline-offset:3px}
+main{min-height:calc(100svh - 80px);display:grid;grid-template-columns:clamp(270px,24vw,340px) minmax(0,1fr)}
+aside{background:white;display:grid;gap:15px;align-content:start;padding:22px 26px 32px}
+aside>label{font-weight:550}
+input[type=text],textarea{display:block;width:100%;margin-top:5px;border:1px solid #b6c1c1;border-radius:5px;line-height:1.35;padding:9px;font-weight:400;background:#fff}
+textarea{resize:vertical;min-height:48px}
+#title{font-size:18px}
+#font{font-size:18px;font-weight:600;letter-spacing:-.02em}
+#layout{color:#475354}
+#restore,#clear{border:0;padding:5px 0;color:var(--ink);font-weight:550}
+small,#photoNote,summary,.help,.banner{font-size:13px;font-weight:400;color:#475354}
+#photoNote{margin-top:7px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:12rem;overflow:auto}
+main>section{min-width:0;padding:25px clamp(16px,2.4vw,48px) 36px}
+.toggle{gap:0;padding:3px;border-radius:7px;background:#ccd5d5}
+.toggle label{padding:7px 13px;border-radius:5px;font-weight:550}
+.toggle label:has(:checked){background:white;box-shadow:0 1px 3px #28333325}
+.toggle input,#file{position:absolute;width:1px;height:1px;opacity:0}
+#actual{width:18px;height:18px;margin:0}
+.sheets{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,19vw,365px);gap:clamp(18px,2.2vw,40px);margin:26px 0}
+figure{min-width:0;font-variant-numeric:tabular-nums}
+figcaption{margin-bottom:12px;font-weight:550}
+figcaption span{font-weight:400}
+.paper{position:relative;height:clamp(345px,54svh,765px);overflow:clip}
+body:has(#actual:checked) .paper{overflow:auto}
+iframe{position:absolute;display:block;transform-origin:top left;border:0;background:white;box-shadow:0 6px 25px #0e23271a}
+input[type=range]{width:100%;margin:12px 0 3px;min-height:25px}
+figure p{font-size:14px;color:#425354}
+#report{font-weight:550;min-height:1.4em}
+.warn{color:#a12707}
+.banner{margin-top:6px;max-width:64ch}
+[hidden]{display:none}
+@media(max-width:980px){
+  main{display:flex;flex-direction:column}
+  aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  aside>.row,aside>.help,aside>details{grid-column:1/-1}
+  main>section{order:-1}
+}
+@media(max-width:640px){
+  .sheets{grid-template-columns:1fr;gap:32px}
+  figure:last-child{order:-1}
+  figure:first-child .paper{height:65vw}
+  aside{grid-template-columns:minmax(0,1fr)}
+  header,aside{padding:15px}
+  main>section{padding-block:18px}
+  .pair{gap:8px}
+  button,.file{padding:9px 10px}
+  .paper{height:59svh}
+  .toggle label{padding:7px 10px}
+}
+</style></head>
+<body><header><div class="pair">
+<svg width="37" height="34" viewBox="0 0 37 34" fill="#193fbd" aria-hidden="true"><path fill-rule="evenodd" d="M0 29 10 5h5l10 24h-5l-2.5-6h-10L5 29Zm9-10h7l-3.5-9z"/><path d="M28 0h9v2h-3v30h3v2h-9v-2h3V2h-3z"/></svg>
+<h1>Type proof</h1></div>
+<div class="pair"><button id="html" disabled>Save HTML</button><button id="css" disabled>Save fitted CSS</button></div></header>
+<main><aside>
+<div class="row"><div><p id="font"></p><p id="layout"></p></div><button id="restore">Reset text</button></div>
+<label>Title<textarea id="title" rows="2" maxlength="140" placeholder="Set one line break if needed"></textarea></label>
+<label>Context<textarea id="context" rows="2" maxlength="240"></textarea></label>
+<label>Menu <small>One label per line</small><textarea id="menu" rows="3"></textarea></label>
+<label>Action<input type="text" maxlength="80" id="action"></label>
+<div>
+<div class="row"><label class="file">Try a picture<input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/avif"></label><button id="clear" hidden>Remove</button></div>
+<p id="photoNote">Your picture stays in the preview.</p></div>
+<p class="help">The files keep the title and context. Connect the real controls and images in your project. Link font.css and keep OFL.txt.</p>
+<details><summary>Font license</summary><pre>${license}</pre></details>
+</aside>
+<section aria-label="Compare sizes">
+<div class="row"><div class="toggle">
+<label><input name="version" id="original" type="radio">Original</label>
+<label><input name="version" id="fitted" type="radio" checked>Fitted</label></div>
+<label><input type="checkbox" id="actual">Actual size</label></div>
+<div class="sheets">${pane('wide','Desktop',761,1920,1440)}${pane('phone','Phone',320,760,390)}</div>
+<p id="report" role="status">Measuring the title…</p>
+<p class="banner">Check the exact spelling and word breaks. Adjust the widths to try other screens.</p>
+</section>
+</main><script>${js}</script></body></html>`;
+}

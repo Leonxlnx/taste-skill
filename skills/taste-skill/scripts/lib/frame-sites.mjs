@@ -647,7 +647,7 @@ export const siteFrames = {
       N:vertical+up,T:quiet,C:down,
       W:'display: grid; align-items: center; align-self: stretch;',
       'W :is(img,video,svg)':hung('78svh'),
-      A:'display: flex; gap: .8rem; flex-direction: column; justify-self: center; max-inline-size: 100%;'
+      A:'display: flex; gap: .8rem; flex-direction: column; justify-self: center; inline-size: max-content; max-inline-size: min(14rem, 100%);'
     },
     small:{N:'flex-direction: row;',A:'flex-direction: row; flex-wrap: wrap; justify-self: start;', 'W :is(img,video,svg)':hung('50svh')}
   },

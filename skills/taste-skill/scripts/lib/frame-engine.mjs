@@ -139,7 +139,7 @@ export function frame(id, position, type) {
   return { css, fragment, cue };
 }
 
-export function startFrames(picks) {
+export async function startFrames(picks, refine) {
   const files=picks.map(({id,position,type,palette})=>{
     const base=join('.taste-skill','start',id+(position?'-'+position:''));
     const start=frame(id,position,type);
@@ -148,6 +148,7 @@ export function startFrames(picks) {
     if(id==='ledger-room')assets['table.js']=tableFocus;
     return {base,...start,assets};
   });
+  if(refine)await refine(picks,files);
   return files.map(({base,css,fragment,cue,assets})=>{
     const folder=reserve(base);
     writeNew(join(folder,'opening.css'),css);

@@ -16,6 +16,12 @@
   --from one or several comma-separated IDs evaluated against the actual brief
   --start with --from writes a new .taste-skill/start/<id>/opening.html and
     opening.css per draw. Adapt these responsive slots in the project stack.
+  --title "Short public heading" with --start --type fits the real words
+    at 15 widths in Chrome or Edge. Adds proof.html to compare sizes and edit.
+    Or pass --words labels.json with {"title":"Leni Auer","lang":"de",
+    "context":"Fotografin in Innsbruck","menu":["Arbeit","Kontakt"],"action":"Bilder ansehen"}.
+    Only title is required. Use one optional line break. The opening includes
+    title and context. Connect the real menu and action in your project.
   --image path.jpg with --start and --media photo or work, outside dashboards.
     Give 1–24 trusted local stills in source order. Samples one for the opening
     colors. Requires Chrome or Edge. See paint.mjs.
@@ -329,7 +335,7 @@ export function printStyles(result) {
 if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   try {
     const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json', 'start', 'story', 'gsap'];
-    const strings = ['media', 'from', 'seed', 'count', 'at', 'pool'];
+    const strings = ['media', 'from', 'seed', 'count', 'at', 'pool', 'title', 'words'];
     const { values, positionals } = parseArgs({
       allowPositionals: true, options: {
         image: { type:'string', multiple:true },
@@ -344,6 +350,14 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     if (values.start && values.from === undefined) throw Error('Use --start with --from after choosing suitable IDs.');
     if (values.story && values.from === undefined) throw Error('Use --story with --from after choosing suitable IDs.');
     if (values.gsap && !values.story) throw Error('Use --gsap with --story.');
+    let refine;
+    if (values.title !== undefined || values.words !== undefined) {
+      if (!values.start || !values.type || (values.title !== undefined && values.words !== undefined))
+        throw Error('Use either --title or --words with --start --type.');
+      const { readWords, proofStarts } = await import('./lib/words-source.mjs');
+      const words = readWords(values.words,values.title);
+      refine = (picks,files) => proofStarts(picks,files,words);
+    }
     if (values.image) {
       if (positionals[0]==='dashboard') throw Error('On dashboards keep --media. Skip --image and --pool.');
       if (!values.start || !['work','photo'].includes(values.media) ||
@@ -365,7 +379,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     }
     if (values.start) {
       const { startFrames } = await import('./lib/frame-engine.mjs');
-      const files = startFrames(result.picks);
+      const files = await startFrames(result.picks,refine);
       result.picks.forEach((p,i) => { p.start = files[i]; });
     }
     if (values.story) {
