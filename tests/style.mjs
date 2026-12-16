@@ -183,6 +183,20 @@ for (const size of [2,3,4,5,8,100]) {
     different(items.map(p=>p.type.family),4);
   }
 }
+// The sixth draw must not lose track of the first one, even when two or
+// more photos fall into the same file size bucket.
+for(const pool of [3,5,6,7,8,12]){
+  for(const bins of [undefined,Array(pool).fill(9),Array.from({length:pool},(_,i)=>i%3+1)]){
+    for(const seed of [0,27,42,851]){
+      const group=batch(seed,{from:'horizon',count:8,pool,bins});
+      assert.deepEqual(group[0],batch(seed,{from:'horizon',count:1,pool,bins})[0]);
+      for(const [i,p] of group.entries()){
+        assert(!group.slice(Math.max(0,i-pool+1),i).some(q=>q.lead===p.lead));
+        assert.deepEqual(batch(p.seed,{from:p.id,at:p.position,count:1,pool,bins})[0],p);
+      }
+    }
+  }
+}
 const fixed = batch(81, { from: 'horizon', count: 8 });
 different(fixed.map(p => p.position));
 different(fixed.map(p => p.nav));

@@ -228,10 +228,13 @@ function pair(order, history, batch, left) {
 // Picking a different grid can still put the same image on every page.
 // Re-run the direct draw so the subject, any generated artwork and type agree.
 // Return the effective seed. A replay needs no local state.
-function subject(kind, plan, options, history, seed, initial, row) {
+function subject(kind, plan, options, history, seed, initial, row, batch) {
   const dense = kind === 'dashboard' || ['data','ui'].includes(options.media);
   const fonts = recent(history, dense ? 2 : 3, x => x.font);
   const weights = recent(history, 2, x => x.weight);
+  // Within a draw the actual list is fixed. Two files of similar size may
+  // be different pictures. Reserve their known positions first.
+  const used = options.pool && recent(batch, options.pool - 1, x => x.lead);
   const leads = options.pool ? recent(history, Math.min(4, options.pool - 1), x => x.lead) : new Set();
   // The same subject can be #2 in one shortlist and #3 in another. File
   // size buckets survive a move or rename. Equal buckets fall back to order.
@@ -250,7 +253,8 @@ function subject(kind, plan, options, history, seed, initial, row) {
     if (cost >= penalty) continue;
     const task = !i && initial ? initial : plan.trial(trySeed);
     const band = weightBand(task.type);
-    const repeated = (ranks && ranks[task.lead-1]>first ? 16 : 0) +
+    const repeated = (used && used.has(task.lead) ? 32 : 0) +
+      (ranks && ranks[task.lead-1]>first ? 16 : 0) +
       (ordinal && task.lead && leads.has(task.lead) ? 8 : 0) +
       (task.type && fonts.has(fontId(task)) ? 4 : 0) +
       (band && weights.has(band) ? 2 : 0) + cost;
@@ -326,7 +330,7 @@ export function style(kind, facts, options = {}) {
         .flatMap(row => placements(row, at, history, picks, nonce, required));
       const row = !i || fixed ? order[0] : pair(order, history, picks, count - i);
       const { position } = row;
-      const task = subject(kind, plan, input, history, nonce, i ? null : brief, row);
+      const task = subject(kind, plan, input, history, nonce, i ? null : brief, row, picks);
       picks.push(assemble(task, row, position));
       history.push({ id: row.id, ...(bins && { bin: bins[task.lead-1] }), ...(task.paint && { paint: task.paint }), ...(task.lead && { lead: task.lead }), ...(position && { position }), ...(task.type && { font: fontId(task), weight: weightBand(task.type) }) });
       if (history.length > 10) history.shift();
