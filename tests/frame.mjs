@@ -290,6 +290,9 @@ function art(ratio){
       }else if(slot.querySelector('img,svg')){
         for(const img of slot.querySelectorAll('img,svg'))img.outerHTML=vector;
       }else slot.innerHTML=vector;
+      // The detail moves behind a fixed, angled opening. A polygon alone
+      // can hide the enlargement yet still grow the page on both axes.
+      if(id==='light')slot.querySelector('svg').style.transform='scale(3.5)';
     }
   }
 }
@@ -303,6 +306,7 @@ function visibleArt(){
       const rect=svg.getBoundingClientRect();
       if(rect.width<2||rect.height<2)failures.push([id,'collapsed']);
     }
+    if(id==='light'&&root.scrollHeight>root.clientHeight+1)failures.push([id,'zoom height']);
     if(id==='sampler'&&innerWidth<=760){
       // A clipped rotation still adds to the document scroll width.
       // Check the drawn corners on both edges as well.

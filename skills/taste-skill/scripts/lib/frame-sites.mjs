@@ -391,7 +391,7 @@ export const siteFrames = {
     rules:{
       page:'background: var(--shade, #121414); color: var(--lit, white); padding-block: 0;',
       T:quiet+up+' padding-top: var(--space);',N:vertical+up+' padding-top: var(--space);',
-      W:bleed+' clip-path: polygon(39% 0, 100% 0, 61% 100%, 0 100%);','W :is(img,video)':cover,
+      W:bleed+' overflow: clip; clip-path: polygon(39% 0, 100% 0, 61% 100%, 0 100%);','W :is(img,video)':cover,
       C:down+' padding-bottom: var(--space);',A:right+down+' margin-bottom: var(--space);'
     },
     small:{N:'flex-direction: row; justify-self: stretch;'+spread,W:'margin-inline: calc(-1 * var(--space)); clip-path: polygon(21% 0, 100% 0, 79% 100%, 0 100%);',
