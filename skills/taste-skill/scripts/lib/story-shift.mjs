@@ -262,7 +262,7 @@ ${selector}[data-running] .ts-scene {
   stroke-dashoffset: var(--shift-offset, 0);
 }`,
     move==='reframe'&&`${selector} .ts-base { transform: var(--shift-base, none); }`,
-    both&&`${selector} .ts-top {
+    both&&`${selector} .ts-top {${move==='orbit'?'':'\n  overflow: clip;'}
   transform: var(--shift-top, ${rest});${move==='reveal'?'\n  clip-path: var(--shift-mask, none);':''}${move==='stack'?'\n  box-shadow: var(--shift-shade, none);':''}${move==='hinge'?'\n  backface-visibility: hidden;':''}
 }`,
     move==='hinge'&&`${selector} .ts-base::after {

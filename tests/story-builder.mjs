@@ -476,6 +476,33 @@ async function movement(browser,kind,gsap,pluginRoot){
     assert(!view.running&&!view.mounted);
     assert(Math.abs(view.width/view.height-1.5)<.01,JSON.stringify(view));
   }
+  // A 4x macro crop on a moving sheet must leave with the sheet.
+  // Inspect the painted hit area while the static fallback is on screen.
+  if(!desk) {
+    for(const width of [1280,390]) {
+      await tab.resize(width,width===390?844:920);
+      const leaks=await tab.evaluate(()=>{
+        const leaks=[];
+        for(const move of ['slide','hinge','stack','dock']){
+          const root=document.querySelector('[data-taste-shift="'+move+'"]');
+          const scene=root.querySelector('.ts-scene');
+          const cover=root.querySelector('.ts-top');
+          const macro=document.createElement('div');
+          macro.style.cssText='position:absolute;inset:-170%;background:lime';
+          cover.append(macro);
+          scene.scrollIntoView({block:'center',behavior:'instant'});
+          const {left,top,width,height}=scene.getBoundingClientRect();
+          const hit=document.elementFromPoint(left+width*(move==='dock' ? .08 : .5),top+height*.5);
+          if(!hit?.closest('.ts-base')) leaks.push(move);
+          macro.remove();
+        }
+        scrollTo(0,0);
+        return leaks;
+      });
+      assert.deepEqual(leaks,[],width+'px, crop leaked past the edge of a moving sheet');
+    }
+    await tab.resize(1280,920);
+  }
   const install=async()=>{
     for(const {js} of demos){
       const res=await tab.call('Runtime.evaluate',{expression:js});
