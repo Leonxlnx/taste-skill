@@ -14,7 +14,9 @@ async function edit(data, make, check, opening, isStill, decode, expose) {
   const report=item('report'), load=item('file'), original=item('original');
   const get=id=>item(id).value;
   const links=item('html'), styles=item('css');
-  let words=data.words, result, picture, pending, shade;
+  if(!root.querySelector('.work'))load.closest('.row').parentElement.hidden=true;
+  const first=data.photos?.[0];
+  let words=data.words, result, picture=first, pending, shade;
   const values=()=>fields.map(get).join('\u0000');
   let initial;
   for(const [field,selector] of [['menu','.menu,.tools'],['action','.action,.actions'],['context','.context,.scope']]){
@@ -66,7 +68,7 @@ async function edit(data, make, check, opening, isStill, decode, expose) {
       result=panes[0].test(data.widths,picture&&expose);
       const keep=!picture && data.shade && values()===initial;
       shade=keep?data.shade:result.shade;
-      item('photoNote').textContent=picture?
+      item('photoNote').textContent=first?'This proof contains photos. Keep it private.':picture?
         (result.shade?'Text color follows this crop. Check other widths.':'Your picture stays in the preview.'):
         keep?'Load the original photo to see the saved colors.':
         data.scene?'Choose the cover photo to fit text colors.':'Your picture stays in the preview.';
@@ -109,10 +111,11 @@ async function edit(data, make, check, opening, isStill, decode, expose) {
   async function place(src) {
     await Promise.all(panes.map(pane=>pane.material(src)));
     picture=src;
-    item('clear').hidden=!picture;
+    item('clear').hidden=picture===first;
     apply();
   }
-  item('clear').onclick=()=>place();
+  if(first)item('clear').textContent='Restore';
+  item('clear').onclick=()=>place(first);
   load.onchange=async()=>{
     const file=load.files[0];
     if(!file)return;

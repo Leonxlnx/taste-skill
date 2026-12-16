@@ -60,9 +60,12 @@ async function plain(){
   assert.ok(proof.includes("'sha256-"+createHash('sha256').update(js).digest('base64')+"'"));
   assert.match(proof,/default-src 'none'/);
   assert.match(proof,/OFL &lt;body&gt;/);
-  assert.match(await run(['--help']),/--words labels\.json/);
+  const help=await run(['--help']);
+  assert.match(help,/--words labels\.json/);
+  assert.match(help,/--embed/);
   const base=[...args,'--from','portrait'];
   for(const rejected of [[...base,'--title',' '],[...base,'--words',file],
+    [...base,'--title','Name','--embed'],[...base,'--image','absent.png','--embed'],
     [...base,'--title','Name','--words',other],[...base.filter(v=>v!=='--type'),'--title','Name'],
     [...base.filter(v=>v!=='--start'),'--words',other]]){
     await run(rejected,1);

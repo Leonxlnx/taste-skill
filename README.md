@@ -280,9 +280,15 @@ Two layouts include code you can use if it suits the task.
 - For `foldout`, link `paper.css` and defer `paper.js`. Wrap 2–12 image links in `<taste-paper>`. For a single panorama, use one image link in `<taste-paper panels="auto">`. Give every image its size and alternative text. Check the folds at phone width.
 - For `ledger-room`, give the scroll area an accessible name. Use table headers and a caption. If there are controls in the cells, defer `table.js` so they stay in view when you tab past the first column.
 
-**Use a picture in the draw.** If the color is open, add `--image hill.webp` to a `--start` draw with `--media photo` or `--media work` outside dashboards. Repeat `--image` for up to 24 equally strong subjects in source order. The number of pictures sets the pool. A small file size bucket helps recognize repeat picks when order changes. Different files can share a bucket and a new export may change it. Only the chosen stills are sampled. Use trusted JPEG, PNG, WebP or AVIF files up to 12 MiB and 50 MP each. The colors go in `opening.css`. The start contains no image or filename. For a full scene, apply the colors alongside or after it. Keep supplied brand colors.
+**Use a picture in the draw.** If the color is open, add `--image hill.webp` to a `--start` draw with `--media photo` or `--media work` outside dashboards. Repeat `--image` for up to 24 equally strong subjects in source order. The number of pictures sets the pool. A small file size bucket helps recognize repeat picks when order changes. Different files can share a bucket and a new export may change it. Only the chosen lead determines the colors. Use trusted JPEG, PNG, WebP or AVIF files up to 12 MiB and 50 MP each. The colors go in `opening.css`. The opening HTML and CSS omit the picture and its filename. For a full scene, apply the colors alongside or after it. Keep supplied brand colors.
 
-With `--title` or `--words`, a full photo layout can also test text colors against the centered crop at 20 screen sizes. Reload the selected photo in `proof.html` when editing. Verify the final crop after adding your own controls.
+With `--title` or `--words`, a full photo layout can also test text colors against the centered crop at 20 screen sizes. By default, the proof uses the lead photo’s dimensions. Load the photo in `proof.html` to check the crop. Verify it again after adding controls.
+
+For a private offline proof, add `--embed`. This saves up to four re-encoded photos inside `proof.html`, including areas outside the crop. The chosen lead appears in the main position. Other prints follow the supplied order. **Try a picture** replaces the lead for both screen sizes. **Restore** brings it back. The two download buttons export the opening HTML and CSS without photos.
+
+```sh
+node "<skill>/scripts/style.mjs" portfolio "Coastal photo essays" --media photo --from proofs --start --type --title "Atlantic coast" --image beach.webp --image cliff.webp --image port.webp --embed
+```
 
 If you have equally suitable subjects but no files yet, give `style.mjs` their count in source order with `--pool 3` (2–100, outside dashboards). It favors leads outside the last four picks when possible. Keep these numbers off the page.
 

@@ -196,7 +196,7 @@ node "<skill>/scripts/style.mjs" dashboard "Studio room bookings and schedule co
 
 `--from` 会从这些候选方案中抽取一个，输入顺序不影响结果。阅读命令指定的指南，将 `.taste-skill/start/` 里的 HTML 和 CSS 用到项目中，接好实际操作并显示操作结果。对于仪表板，`.taste-skill/story/` 会列出要测试的界面状态。对于完整网站，它会规划至少八个用途各异的部分。
 
-加上 `--title "Bookings"` 或 `--words labels.json`，在 Chrome 或 Edge 中打开 `proof.html` 检查文字排版。预览文件包含所有输入的文字。制作网站时可用 `--media photo --image room.webp` 指定照片。请在预览里重新打开同一张照片，检查裁剪效果。使用 `--fresh` 可以跳过本地选择记录的读写。
+加上 `--title "Bookings"` 或 `--words labels.json`，在 Chrome 或 Edge 中打开 `proof.html` 检查文字排版。预览文件包含所有输入的文字。制作网站时可用 `--media photo --image room.webp` 指定照片。请在预览里重新打开同一张照片，检查裁剪效果。添加 `--embed` 可在 `proof.html` 中保存最多四张重新编码的照片，包括画面裁剪掉的部分。请勿公开此文件。从预览下载的 HTML 和 CSS 不含照片。使用 `--fresh` 可以跳过本地选择记录的读写。
 
 使用相同的输入和相同的 `--seed 17` 可以复现抽取结果。只要一个建议且无需生成文件时，仍可使用 `direct.mjs`。[查看全部工具和示例（英文）](README.md#how-26-works)
 

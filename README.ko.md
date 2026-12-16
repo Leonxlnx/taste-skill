@@ -196,7 +196,7 @@ node "<skill>/scripts/style.mjs" dashboard "Studio room bookings and schedule co
 
 `--from`은 입력 순서에 관계없이 후보 중 하나를 뽑습니다. 출력에 표시된 안내를 읽고 `.taste-skill/start/`의 HTML과 CSS를 프로젝트에 맞게 적용하세요. 실제 동작을 구현하고 그 결과를 화면에 표시하세요. `.taste-skill/story/`에서 대시보드의 상태별 확인 항목을 볼 수 있습니다. 전체 웹사이트라면 각기 다른 목적의 섹션을 여덟 개 이상 제안합니다.
 
-`--title "Bookings"` 또는 `--words labels.json`을 추가하고 Chrome이나 Edge에서 `proof.html`을 열면 실제 문구를 확인할 수 있습니다. 미리보기 파일에 입력한 문구가 모두 담깁니다. 웹사이트에 사진을 쓸 때는 `--media photo --image room.webp`를 사용할 수 있습니다. 미리보기에서 같은 사진을 다시 열어 구도를 확인하세요. `--fresh`로 실행하면 이전 선택 기록을 읽거나 저장하지 않습니다.
+`--title "Bookings"` 또는 `--words labels.json`을 추가하고 Chrome이나 Edge에서 `proof.html`을 열면 실제 문구를 확인할 수 있습니다. 미리보기 파일에 입력한 문구가 모두 담깁니다. 웹사이트에 사진을 쓸 때는 `--media photo --image room.webp`를 사용할 수 있습니다. 미리보기에서 같은 사진을 다시 열어 구도를 확인하세요. `--embed`를 추가하면 화면에 잘려 보이지 않는 부분까지 포함된 사진을 최대 네 장까지 다시 인코딩해 `proof.html`에 저장합니다. 이 파일은 비공개로 보관하세요. 미리보기에서 내려받는 HTML과 CSS에는 사진이 들어 있지 않습니다. `--fresh`로 실행하면 이전 선택 기록을 읽거나 저장하지 않습니다.
 
 입력과 `--seed 17` 값을 같게 유지하면 같은 결과를 재현할 수 있습니다. 파일 생성 없이 제안 한 개만 보려면 `direct.mjs`를 사용하세요. [도구와 예제 전체 보기(영어)](README.md#how-26-works)
 

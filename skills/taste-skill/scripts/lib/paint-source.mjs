@@ -1,5 +1,4 @@
-// Keep images out of a generated start. Only the optional paint editor
-// retains a re-encoded preview. Nothing requests an external URL.
+// Only the paint editor and opt-in --embed proofs retain previews.
 import './help.mjs';
 import { paintTools } from './paint-engine.mjs';
 import { roles } from './paint-roles.mjs';
@@ -31,7 +30,7 @@ export async function paintDraws(picks,files,tab,read) {
     if(!file||!Object.hasOwn(roles,paint))throw Error('Check the media, lead choice and picture count.');
     if(!seen.has(file))seen.set(file,await inspectPaint(tab,read,file));
     const {samples,still}=seen.get(file);
-    swatches.push({palette:palette(samples,paint),still:still.src});
+    swatches.push({palette:palette(samples,paint),still:still.src,size:still.original});
   }
   return swatches;
 }

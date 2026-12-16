@@ -51,8 +51,27 @@ export async function preview(uri) {
   return { src: el.toDataURL('image/webp', .96), original: [w, h] };
 }
 
+// The first preview always belongs to the selected lead. For multi-print
+// layouts, fill the remaining places in input order. Decode each file once.
+export const printCount = id => ({proofs:4,'shelf-life':4,catalogue:4,sampler:4,foldout:2}[id] || 1);
+
+export function proofPhotos(picks, images, files, read) {
+  const known = new Map(picks.map(({lead=1}, i) => [lead, images[i].still]));
+  return async ({id, lead=1}, fragment) => {
+    if (!fragment.includes('class="work"')) return;
+    const n = Math.min(4, printCount(id) + Number(fragment.includes('class="other"') && id!=='sampler'));
+    const order = [lead,...files.map((_,i)=>i+1).filter(i=>i!==lead)].slice(0,n);
+    const photos = [];
+    for (const i of order) {
+      if (!known.has(i)) known.set(i,(await read(files[i-1])).src);
+      photos.push(known.get(i));
+    }
+    return photos;
+  };
+}
+
 export async function pictureLab(use) {
-  const browser = startChrome({ args: ['--disable-gpu', '--disable-webgl', '--disable-extensions', '--disable-background-networking'] });
+  const browser = startChrome({ args: ['--mute-audio', '--disable-gpu', '--disable-webgl', '--disable-extensions', '--disable-background-networking'] });
   try {
     await browser.ready;
     const tab = await openTab(browser);

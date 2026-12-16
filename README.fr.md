@@ -196,7 +196,7 @@ node "<skill>/scripts/style.mjs" dashboard "Studio room bookings and schedule co
 
 `--from` tire une piste parmi vos choix. Leur ordre est sans importance. Lisez le guide indiqué et adaptez le HTML et les styles de `.taste-skill/start/` au projet. Ajoutez les commandes et faites apparaître leur effet. Le dossier `.taste-skill/story/` décrit des états à tester pour un tableau de bord. Pour un site complet, il propose au moins huit sections distinctes.
 
-Ajoutez `--title "Réservations"` ou `--words labels.json` pour tester les textes dans `proof.html` avec Chrome ou Edge. Cet aperçu contient tous les libellés. Pour un site, vous pouvez utiliser `--media photo --image salle.webp`. Rouvrez l’image dans l’aperçu pour vérifier le cadrage. `--fresh` désactive l’historique local des choix.
+Ajoutez `--title "Réservations"` ou `--words labels.json` pour tester les textes dans `proof.html` avec Chrome ou Edge. Cet aperçu contient tous les libellés. Pour un site, vous pouvez utiliser `--media photo --image salle.webp`. Rouvrez l’image dans l’aperçu pour vérifier le cadrage. Avec `--embed`, `proof.html` contient jusqu’à quatre photos réencodées, y compris les zones hors cadre. Gardez ce fichier privé. Les fichiers HTML et CSS téléchargés depuis l’aperçu ne contiennent aucune photo. `--fresh` désactive l’historique local des choix.
 
 Relancez la commande avec les mêmes données et le même `--seed 17` pour reproduire le tirage. `direct.mjs` reste disponible pour une seule suggestion sans écrire de fichiers. [Outils et exemples en anglais](README.md#how-26-works)
 

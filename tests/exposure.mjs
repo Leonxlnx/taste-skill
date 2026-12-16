@@ -1,5 +1,5 @@
 // Cover fitting should leave plain photos alone, use the actual text on
-// mixed backgrounds and save only colors. node tests/exposure.mjs [--no-browser]
+// mixed backgrounds and save photos only by request. node tests/exposure.mjs [--no-browser]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { join } from 'node:path';
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { runCheck } from './run-check.mjs';
 import { picture, sentinel } from './fixture-picture.mjs';
 import { expose } from '../skills/taste-skill/scripts/lib/paint-contrast.mjs';
-import { pictureLab } from '../skills/taste-skill/scripts/lib/style-picture.mjs';
+import { pictureLab, proofPhotos } from '../skills/taste-skill/scripts/lib/style-picture.mjs';
 
 const cli=fileURLToPath(new URL('../skills/taste-skill/scripts/style.mjs',import.meta.url));
 const root=fs.mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'taste-ink-'));
@@ -163,10 +163,94 @@ async function proof(tab,read,bytes) {
   assert.equal(result.restored,result.original);
 }
 
+
+// Filenames and source bytes must stay out of an opt-in proof too. Compare
+// shapes instead of request order so we catch silently duplicated pictures.
+async function embedded() {
+  const sources=[93,161,229,307,420];
+  const images=sources.map(w=>'private-photo-'+w+'.png');
+  for(const [i,name] of images.entries())
+    fs.writeFileSync(join(root,name),picture(sources[i],183));
+  const names={salon:2,proofs:4,library:2,horizon:1,foldout:2};
+  const command=[cli,'portfolio','photo essays','--media','photo','--seed','851','--type','--start','--json',
+    '--from',Object.keys(names).join(','),'--count','5','--title',words.title,'--embed',
+    ...images.flatMap(name=>['--image',name])];
+  const r=await runCheck(command,root,60000);
+  assert.equal(r.status,0,r.stderr);
+  assert(!r.stdout.includes(words.title));
+  const {picks}=JSON.parse(r.stdout);
+  assert.equal(new Set(picks.map(p=>p.lead)).size,5);
+  await pictureLab(async tab=>{
+    for(const {id,start,lead} of picks) {
+      const folder=join(root,start.folder);
+      const read=file=>fs.readFileSync(join(folder,file),'utf8');
+      const proof=read('proof.html');
+      for(const text of [r.stdout,...fs.readdirSync(folder).map(read)]){
+        for(const path of [root,...images,sentinel,'data:image/png;base64,'])assert(!text.includes(path),path);
+        if(text!==proof)assert(!text.includes('data:image/webp;base64,'));
+      }
+      const embedded=[...proof.matchAll(/data:image\/webp;base64,([a-zA-Z0-9+/=]+)/g)];
+      assert.equal(embedded.length,names[id],id);
+      for(const [,raw] of embedded) {
+        const bytes=Buffer.from(raw,'base64');
+        assert.equal(bytes.toString('ascii',8,12),'WEBP');
+        assert(!bytes.includes(sentinel));
+      }
+      // Each generated document has a different inline script hash.
+      // Start a new document to clear the previous content policy.
+      await tab.call('Page.navigate',{url:'about:blank'});
+      const {frameTree}=await tab.call('Page.getFrameTree');
+      await tab.call('Page.setDocumentContent',{frameId:frameTree.frame.id,html:proof});
+      const out=await tab.evaluate(async ({id,replacement})=>{
+        const el=id=>document.getElementById(id);
+        const until=async fn=>{
+          for(let i=0;i<200;i++){
+            if(fn())return;
+            await new Promise(resolve=>setTimeout(resolve,25));
+          }
+          throw Error(id+' proof did not load. '+el('report').textContent);
+        };
+        await until(()=>!el('css').disabled);
+        const current=id==='proofs'?'[aria-current="true"] img':id==='library'?'.other img':'.work img';
+        const read=id=>{
+          const doc=el(id).contentDocument;
+          const all=Array.from(doc.images);
+          const hero=doc.querySelector(current);
+          return [hero,...all.filter(img=>img!==hero)].map(img=>img.naturalWidth);
+        };
+        const before=read('wide'), small=read('phone');
+        const dt=new DataTransfer();
+        dt.items.add(new File([new Uint8Array(replacement)],'new.png',{type:'image/png'}));
+        el('file').files=dt.files;
+        el('file').dispatchEvent(new Event('change'));
+        await until(()=>!el('file').disabled&&!el('clear').hidden);
+        const edited=read('wide'), phoneEdit=read('phone');
+        el('clear').click();
+        await until(()=>el('clear').hidden);
+        const blobs=[];
+        URL.createObjectURL=blob=>{blobs.push(blob.text());return 'blob:example'};
+        HTMLAnchorElement.prototype.click=()=>{};
+        el('html').click();
+        el('css').click();
+        return {before,small,edited,phoneEdit,restored:read('wide'),files:await Promise.all(blobs)};
+      },{id,replacement:Array.from(picture(251,187))});
+      const ordered=[sources[lead-1],...sources.filter((_,i)=>i!==lead-1)].slice(0,names[id]);
+      assert.deepEqual(out.before,ordered,id);
+      assert.deepEqual(out.small,ordered,id+' phone');
+      assert.deepEqual(out.edited,[251,...ordered.slice(1)],id+' replacement');
+      assert.deepEqual(out.phoneEdit,out.edited,id+' phone replacement');
+      assert.deepEqual(out.restored,ordered,id+' restore');
+      assert.deepEqual(out.files,[read('opening.html'),read('opening.css')],id+' exports');
+    }
+  });
+  console.log('ok - private photo proofs, five distinct leads, replace and restore, clean downloads');
+}
+
 async function browser() {
   fs.writeFileSync(join(root,'words.json'),JSON.stringify(words));
   const images={light:()=>0xffffff,night:()=>0x030916,weave:(x,y)=>((x>>3)+(y>>3))%2?0xffffff:0x030303};
   for(const [name,color]of Object.entries(images))fs.writeFileSync(join(root,name+'.png'),picture(193,137,color));
+  await embedded();
   const dark=await draw('night'),light=await draw('light');
   const middle=await draw('weave','horizon','mid-left');
   assert.match(middle('opening.css'),/(radial|linear)-gradient/);
@@ -190,8 +274,25 @@ async function browser() {
   assert.doesNotMatch(range[0]+range[2],/gradient\(/,'leave the clear sky alone');
   console.log('ok - six real draws, intermediate crop, links, buttons, private files and edited color downloads');
 }
+async function localOrder() {
+  const calls=[];
+  const files=['oak','pine','ash','maple','ivy'];
+  const select=proofPhotos([{lead:2},{lead:3}],[{still:'B'},{still:'C'}],files,async file=>{
+    calls.push(file);
+    return {src:file.toUpperCase()};
+  });
+  const primary='<div class="work"></div>',pair=primary+'<div class="other"></div>';
+  assert.equal(await select({id:'manifest'},''),undefined);
+  assert.deepEqual(await select({id:'cinema',lead:2},primary),['B']);
+  assert.deepEqual(calls,[]);
+  assert.deepEqual(await select({id:'salon',lead:3},pair),['C','OAK']);
+  assert.deepEqual(await select({id:'proofs',lead:2},primary),['B','OAK','C','MAPLE']);
+  assert.deepEqual(await select({id:'sampler',lead:2},pair),['B','OAK','C','MAPLE']);
+  assert.deepEqual(calls,['oak','maple']);
+}
 try{
   plain();
+  await localOrder();
   if(!process.argv.includes('--no-browser'))await browser();
 }finally{
   fs.rmSync(root,{recursive:true,force:true,maxRetries:3});

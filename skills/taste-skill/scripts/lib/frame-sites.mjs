@@ -168,7 +168,7 @@ export const siteFrames = {
     rules:{
       T:quiet,N:'justify-content: end;',C:up,
       W:'display: grid; justify-items: start; gap: .75rem; align-self: center; font-size: clamp(1.5rem, 2.85vw, 4rem); line-height: 1.12; overflow-wrap: anywhere;',
-      'S img':hung('71svh')
+      'W img':hung('24svh','left'),'S img':hung('71svh')
     },
     small:{'S img':hung('46svh'),N:spread}
   },
@@ -561,7 +561,7 @@ export const siteFrames = {
     rules:{
       N:right+spread,T:quiet,
       W:face(560,-.024,1.02)+' font-size: clamp(3rem, 15vw, 23rem); font-variant-numeric: tabular-nums; overflow-wrap: anywhere;',
-      'W > span':'white-space: nowrap;',A:right
+      'W > span':'white-space: nowrap;','W img':hung('56svh'),A:right
     },
     small:{N:'justify-self: stretch;',W:'font-size: clamp(2.4rem, 17vw, 6rem);',A:'justify-self: start;'}
   },

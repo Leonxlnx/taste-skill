@@ -22,7 +22,7 @@ Keep the brief, language, identity, stack, accessibility and behavior. Scope sma
 
 When possible, study three peers on phones and past the opening. What stays as you scroll? Take one useful relationship. Close the references. Compose around your subject.
 
-Credit licensed work. Preview with `node "<skill>/scripts/look.mjs" --assets <folder>`. See `sources.jpg`, `fonts.json` and `--help` for `--cover`.
+Credit licensed work. Preview with `node "<skill>/scripts/look.mjs" --assets <folder>`. Check `sources.jpg` for images, `fonts.json` for fonts. See `--help` for `--cover`.
 
 New layout with Node 22+? Run from the project. `<skill>` is this folder. Use English or German facts without names, secrets or shell syntax.
 
@@ -34,7 +34,7 @@ Kinds include `portfolio`, `product`, `place`, `site`, `dashboard` for tools and
 
 Keep about five suitable IDs. Draw **once** with `--from id,id,... --start`. Add `--story` for full pages and `--type` for fonts. With `--type` and Chrome or Edge, fit `--title "Public heading"` or `--words labels.json` (see `--help`).
 
-Outside dashboards, add `--image file.jpg` per trusted still for colors. On full photos, `--words` also fits contrast. Otherwise rotate leads with `--pool N`. Keep source order.
+Outside dashboards, add `--image file.jpg` per trusted still for colors. With `--words` or `--title`, full photos get contrast checks. Optional `--embed` saves photos in a private `proof.html`. Without files rotate leads with `--pool N`. Keep source order.
 
 Read the named guide. Fill the drawn HTML and CSS in your stack. Keep the subject, title and menu positions at both sizes. Drop unused slots.
 

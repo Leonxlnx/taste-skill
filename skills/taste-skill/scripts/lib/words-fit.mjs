@@ -91,18 +91,24 @@ export async function makeProof(source, view) {
     }
   }
   async function material(url) {
-    const images = [];
+    const images = [], [w,h]=source.size||[1160,780];
+    const blank='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><rect width="100%" height="100%" fill="#ccd6d9"/></svg>');
     for (const node of root.querySelectorAll('.work,.other,.detail')) {
       const work = node.className === 'work';
-      const count = work && ({proofs:4,'shelf-life':4,catalogue:4,sampler:4,foldout:2}[id] || 1) || 1;
+      const prints=source.prints||1;
+      const count=work?Math.min(prints,source.photos?.length||prints):1;
+      const group=work&&prints>1&&!['sampler','foldout'].includes(id);
+      const current=id==='sampler'&&work?count-1:Number(group&&count>1);
       node.replaceChildren();
       for (let i=0;i<count;i++) {
         const img = doc.createElement('img');
         img.alt = '';
-        img.src = url || 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="780"><path fill="#ccd6d9" d="M0 0h1160v780H0z"/></svg>');
-        if (count>1 && !['sampler','foldout'].includes(id)) {
+        // The large print sits opposite the linked index in library.
+        const n=id==='library'?Number(work):!work?prints:i===current?0:i<current?i+1:i;
+        img.src=(n===0?url:source.photos?.[n])||blank;
+        if(group) {
           const piece=add(node,'');
-          if (i===1) piece.ariaCurrent='true';
+          if (i===current) piece.ariaCurrent='true';
           piece.append(img);
         } else node.append(img);
         images.push(img.decode());
@@ -333,7 +339,7 @@ export async function makeProof(source, view) {
     return {before,after,patch,shade};
   }
   supply(source.words);
-  await material();
+  await material(source.photos?.[0]);
   const face=win.getComputedStyle(title);
   if(fontCSS)await doc.fonts.load(face.fontWeight+' 52px '+face.fontFamily);
   await doc.fonts.ready;

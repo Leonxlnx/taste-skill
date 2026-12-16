@@ -196,7 +196,7 @@ node "<skill>/scripts/style.mjs" dashboard "Studio room bookings and schedule co
 
 `--from` zieht einmal aus deiner Auswahl. Die Reihenfolge spielt dabei keine Rolle. Lies den genannten Leitfaden. Übernimm aus `.taste-skill/start/` die HTML-Struktur und die passenden CSS-Dateien. Setze die Steuerung und die Ergebnisse im Projekt um. Unter `.taste-skill/story/` findest du einen Ablauf mit Zuständen für das Dashboard. Für eine ganze Website sind es mindestens acht Abschnitte mit jeweils eigener Aufgabe.
 
-Ergänze `--title "Raumplan"` oder `--words labels.json` für eine Schriftprobe mit deinen Texten. Öffne `proof.html` in Chrome oder Edge. Die Vorschau enthält alle Texte. Für Fotos kannst du außerhalb von Dashboards `--media photo --image bild.webp` verwenden. Lade das Bild zur Kontrolle in der Vorschau erneut. `--fresh` überspringt die lokale Auswahlhistorie.
+Ergänze `--title "Raumplan"` oder `--words labels.json` für eine Schriftprobe mit deinen Texten. Öffne `proof.html` in Chrome oder Edge. Die Vorschau enthält alle Texte. Für Fotos kannst du außerhalb von Dashboards `--media photo --image bild.webp` verwenden. Lade das Bild zur Kontrolle in der Vorschau erneut. Mit `--embed` enthält `proof.html` bis zu vier neu kodierte Fotos, auch die Bereiche außerhalb des Ausschnitts. Halte die Datei privat. HTML- und CSS-Downloads enthalten keine Fotos. `--fresh` überspringt die lokale Auswahlhistorie.
 
 Mit `--seed 17` lässt sich eine Ziehung bei gleichen Eingaben wiederholen. Für einen einzelnen Vorschlag ohne Dateien gibt es weiterhin `direct.mjs`. [Alle Werkzeuge und Beispiele auf Englisch](README.md#how-26-works)
 

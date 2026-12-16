@@ -1,42 +1,42 @@
 #!/usr/bin/env node
 /*
-  Choose a layout in two short steps. Node 22+, no network.
-    node <skill>/scripts/style.mjs portfolio "Alpine photo essays for magazine editors" --media photo
-  Repeat with about five suitable IDs. Order has no effect on the draw.
-    node <skill>/scripts/style.mjs portfolio "Alpine photo essays for magazine editors" --media photo --from salon,horizon,proofs,library,cameo --start --type
+  Node 22+, offline. Run from the project. Give brief facts in English or
+  German. Omit private text and shell syntax.
+    node <skill>/scripts/style.mjs portfolio "Alpine photo essays" --media photo
+  Repeat with about five suitable IDs. Order does not affect the draw.
+    node <skill>/scripts/style.mjs portfolio "Alpine photo essays" --media photo --from salon,horizon,proofs,library,cameo --start --type
 
-  Use English or German facts, without names, private text or shell syntax.
-  Kinds: site, product, portfolio, place, software (marketing), dashboard (the tool).
-  --media photo|work|film|ui|model|data|type for the main supplied material
-  --single if only one image or work is available
-  --pool 2–100 equally suitable leads in source order, outside dashboards
-  --invent only for an open product, a neutral software demo or requested graphic study
-  --type when free to use a bundled Latin font. With --media type, keep your own.
-    In that case omit --type. Text previews use system type. Check the final font.
-  --all lists every compatible approach instead of a short varied sample
-  --from one or several comma-separated IDs evaluated against the actual brief
-  --start with --from writes a new .taste-skill/start/<id>/opening.html and
-    opening.css per draw. Adapt these responsive slots in the project stack.
-  --title "Short public heading" with --start --type fits the real words
-    at 15 widths in Chrome or Edge. Adds proof.html to compare sizes and edit.
-    Or pass --words labels.json with {"title":"Leni Auer","lang":"de",
-    "context":"Fotografin in Innsbruck","menu":["Arbeit","Kontakt"],"action":"Bilder ansehen"}.
-    Only title is required. Use one optional line break. The opening includes
-    title and context. Connect the real menu and action in your project.
-  --image path.jpg with --start and --media photo or work, outside dashboards.
-    Give 1–24 trusted local stills in source order. Samples one for the opening
-    colors. With --title or --words also match text to a full photo at 20
-    screen sizes. Check edits in proof.html. Requires Chrome or Edge.
-  --story with --from adds an editable sequence and transition in a separate
-    .taste-skill/story/<id>/ folder. Add --gsap to use existing project globals.
-  --count 1–8 distinct picks only when requested. A single full-scene ID like horizon
-    also supports several positions. --at low-left pins one such position.
-  --seed 0–4294967295 repeats a run without history. To replay a specific result
-    keep the same brief and flags, its --from ID, --seed and any --at position.
-  --fresh or TASTE_SKILL_RECENT=off skips local memory. Otherwise draws prefer
-    new layouts at both widths. Save at most ten style, position, lead, image size
-    bucket, color role, font and weight records per list in the system temp folder
-    (or TASTE_SKILL_TMP). --json emits structured output.
+  Choose site, product, portfolio, place, software (marketing) or dashboard (tool).
+  --media photo|work|film|ui|model|data|type for supplied material
+  --single for one available work
+  --pool 2–100 possible leads in source order, outside dashboards
+  --invent only for an open product, neutral software demo or requested graphic study
+  --all lists every compatible approach
+  --from id,id,... draws from one or more suitable IDs
+  --start with --from writes .taste-skill/start/<id>/opening.html and opening.css
+  --type includes a Latin font. Omit with --media type to keep your font.
+
+  With Chrome or Edge available, add these to --start
+  --title "Public heading" with --type fits 15 widths. Edit in proof.html.
+  --words labels.json instead of --title for a label set. Only title is required.
+    {"title":"Leni Auer","lang":"de","context":"Fotografin in Innsbruck",
+     "menu":["Arbeit","Kontakt"],"action":"Bilder ansehen"}
+    One optional title break. Connect the menu and action. With --media type
+    the proof uses system type. Check again with your font.
+  --image hill.jpg samples colors for --start --media photo or work outside
+    dashboards. Repeat for 1–24 trusted stills in source order. With --words
+    or --title, check contrast over full photos at 20 sizes.
+  --embed with --image and --words or --title keeps up to four re-encoded
+    photos in proof.html. Keep this file private. Off by default.
+
+  --story with --from writes a sequence and transition in .taste-skill/story/<id>/
+  --gsap with --story uses existing project globals
+  --count 1–8 distinct picks on request. For one full scene, try multiple
+    positions or pin one with --at low-left.
+  --seed 0–4294967295 skips history. Replay with the same brief, flags, ID and position.
+  --fresh or TASTE_SKILL_RECENT=off skips local memory. Otherwise keep up to ten
+    style, position, lead, file size bucket, color role, font and weight records
+    per list in system temp or TASTE_SKILL_TMP. --json gives structured output.
 */
 import './lib/help.mjs';
 import { randomInt } from 'node:crypto';
@@ -358,7 +358,7 @@ export function printStyles(result) {
 
 if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   try {
-    const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json', 'start', 'story', 'gsap'];
+    const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json', 'start', 'story', 'gsap', 'embed'];
     const strings = ['media', 'from', 'seed', 'count', 'at', 'pool', 'title', 'words'];
     const { values, positionals } = parseArgs({
       allowPositionals: true, options: {
@@ -380,8 +380,9 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
         throw Error('Use either --title or --words with --start --type.');
       const { readWords, proofStarts } = await import('./lib/words-source.mjs');
       const words = readWords(values.words,values.title);
-      refine = (picks,files,tab,images) => proofStarts(picks,files,words,tab,images);
+      refine = (picks,files,tab,images,photos) => proofStarts(picks,files,words,tab,images,photos);
     }
+    if (values.embed && !(values.image && refine)) throw Error('Use --embed with --image and either --title or --words.');
     if (values.image) {
       if (positionals[0]==='dashboard') throw Error('On dashboards keep --media. Skip --image and --pool.');
       if (!values.start || !['work','photo'].includes(values.media) ||
@@ -399,13 +400,17 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     if (values.start) {
       const { startFrames } = await import('./lib/frame-engine.mjs');
       async function start(tab,read) {
-        let images;
+        let images, photos;
         if (values.image) {
           const { paintDraws } = await import('./lib/paint-source.mjs');
           images = await paintDraws(result.picks,values.image,tab,read);
+          if (values.embed) {
+            const { proofPhotos } = await import('./lib/style-picture.mjs');
+            photos = proofPhotos(result.picks,images,values.image,read);
+          }
           result.picks.forEach((p,i)=>{ p.palette = images[i].palette; });
         }
-        const files = await startFrames(result.picks,refine && ((p,f)=>refine(p,f,tab,images)));
+        const files = await startFrames(result.picks,refine && ((p,f)=>refine(p,f,tab,images,photos)));
         result.picks.forEach((p,i) => { p.start = files[i]; });
       }
       if (refine || values.image) {
