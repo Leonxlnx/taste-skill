@@ -24,8 +24,8 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0;
-  assert(bytes.length < 461000, 'check the total installed download');
+  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0;
+  assert(bytes.length < 461000, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -62,6 +62,8 @@ try {
         figures += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^(?:assets\/poster\/|scripts\/(?:lib\/)?poster(?:-[a-z]+)?\.mjs$)/.test(filename.slice(prefix.length + 1)))
         posters += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^scripts\/lib\/carry(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
+        carry += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       assert.equal(bytes.readUInt32LE(offset), 0x04034b50);
       assert.equal(bytes.subarray(offset + 30, offset + 30 + len).toString(), filename);
       const start = offset + 30 + len;
@@ -85,7 +87,8 @@ try {
   assert(colors > 0 && colors < 18000, 'page colors and offline sampler, ' + colors + ' bytes');
   assert(figures > 0 && figures < 36000, 'drawings, motion editor and Rive source, ' + figures + ' bytes');
   assert(posters > 0 && posters < 82000, 'display face and offline press, ' + posters + ' bytes');
-  const core = bytes.length - styles - layouts - gradients - frames - stories - colors - figures - posters;
+  assert(carry > 0 && carry < 10000, 'movement between sections, ' + carry + ' bytes');
+  const core = bytes.length - styles - layouts - gradients - frames - stories - colors - figures - posters - carry;
   assert(core < 200000, 'core including fonts and entry guide, ' + core + ' bytes');
   const extra = extract(standalone, 'taste-copywriting');
   assert.deepEqual(extra, new Set(['taste-copywriting/SKILL.md', 'taste-copywriting/LICENSE']));
@@ -207,6 +210,8 @@ try {
     assert.equal(run(fn(cli), '--help'), run(sourceFile, '--help'));
   }
   for (const name of ['layout', 'lib/layout-engine', 'lib/layout-board']) assert(fs.existsSync(fn(name)));
+  const sub = JSON.parse(run(fn('story'), 'site', 'sentence', '--json'));
+  assert.match(fs.readFileSync(path.join(root, sub.folder, 'carry.js'), 'utf8'), /function sweep/);
   const shade = JSON.parse(run(fn('gradient'), '121319,da8241,ecc386', '--at', 'low-left', '--seed', '86', '--json'));
   assert(shade.views.phone.safe.contrast >= 4.5);
   const figure = JSON.parse(run(fn('mascot'), '--from', 'hoopoe', '--seed', '18', '--rive', '--tap', '--json'));

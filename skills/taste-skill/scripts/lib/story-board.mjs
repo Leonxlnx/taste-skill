@@ -5,9 +5,11 @@ import { createHash } from 'node:crypto';
 import { coast, crossing } from './story-art.mjs';
 import { moves, poses, drivers, position, motionFiles } from './story-shift.mjs';
 import { patterns, pageFiles } from './story-sequence.mjs';
+import { carryScript, code } from './carry.mjs';
+import { sample } from './carry-sample.mjs';
 import { bundle } from './style-export.mjs';
 
-function editor({book,patterns,moves,drivers,poses,art,crossing}) {
+function editor({book,patterns,moves,drivers,poses,art,crossing,extra}) {
   const snapshot=document.documentElement.cloneNode(true);
   const el=id=>document.getElementById(id);
   const make=(tag,cls,text)=>{
@@ -416,6 +418,7 @@ function editor({book,patterns,moves,drivers,poses,art,crossing}) {
       'index.html':'<!doctype html>\n'+snapshot.outerHTML,
       'sequence.txt':body.text,
       ...(!dash&&{'body.html':body.html,'body.css':body.css}),
+      ...(extra&&{...extra.sample,'carry.js':carryScript(book.gsap,extra.code)}),
       'transition.html':shift.html,'transition.css':shift.css,'transition.js':shift.js
     });
     const a=make('a');
@@ -536,9 +539,9 @@ export function storyboard(book){
   const options=Object.entries(moves).map(([id,[label]])=>'<option value="'+id+'">'+label+'</option>').join('');
   const functions=Object.entries(poses).map(([id,fn])=>id+':'+String(fn)).join(',\n');
   const start=[
-    "'use strict';",bundle,position,pageFiles,motionFiles,editor,
+    "'use strict';",bundle,position,pageFiles,motionFiles,carryScript,editor,
     'editor({book:JSON.parse(document.getElementById("project").textContent),',
-    'poses:{'+functions+'},...'+safe({moves,patterns,drivers,art,crossing})+'});'
+    'poses:{'+functions+'},...'+safe({moves,patterns,drivers,art,crossing,extra:book.carry?{code,sample}:null})+'});'
   ].join('\n').replace(/\r\n?/g,'\n');
   const hash=createHash('sha256').update(start).digest('base64');
 
@@ -559,6 +562,7 @@ export function storyboard(book){
 <span>${book.kind[0].toUpperCase()+book.kind.slice(1)} · ${book.id}</span>
 </div>
 <p role="status" id="status"></p>
+${book.carry?'<a href="carry.html" style="color:var(--active)">Try the scroll path</a>':''}
 <button id="download" title="Save the edited storyboard, notes and code">Download ZIP</button>
 </header>
 <noscript>Open sequence.txt and the transition files in this folder. Enable JavaScript here for the editor.</noscript>

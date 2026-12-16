@@ -59,6 +59,7 @@ export function pageFiles(book,patterns) {
     'Check these states on the same task surface. Keep controls and focus in context.':
     'Use these as editing notes. Replace unsupported steps with real evidence. Keep these notes off the page.';
   const words=[intro,'',book.turn,
+    book.carry?'Move one picture between sections. See carry.html. Fill carry-template.html with your own art. Mark text and actions with data-carry-keep. If space runs out, keep the stills.':
     'Try the '+book.move+' transition in “'+book.steps[book.target].label+'”. Set the pivot on the subject and keep a complete still.',''];
   const slots={
     T:['heading','h2','Name this part in ordinary words if it needs a heading'],
