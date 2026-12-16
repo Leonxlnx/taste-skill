@@ -34,13 +34,13 @@ Run `node tests/field/words.mjs` to repeat the offline check. The ten cases deli
 | --- | ---: | ---: | ---: | ---: |
 | Ausstellungseröffnung am Freitag | 3,911 | 0 | 0 | 0 |
 | Nachbarschaftswerkstatt | 4,529 | 0 | 0 | 0 |
-| An independent cinematographer | 2,079 | 0 | 0 | 0 |
+| An independent cinematographer | 2,111 | 0 | 0 | 0 |
 | Leni Auer | 0 | 0 | 0 | 0 |
 | Hinter dem Hotel | 0 | 0 | 0 | 0 |
 | Sing your own postcard | 0 | 0 | 0 | 0 |
 | Alma Auer | 0 | 61 | 0 | 0 |
 | Klein und groß | 0 | 149 | 0 | 0 |
-| Sommerkonzerte | 2,095 | 18 | 0 | 0 |
+| Sommerkonzerte | 2,127 | 18 | 0 | 0 |
 | Rückenwind | 0 | 25 | 0 | 0 |
 
 Counts represent views with at least one issue in the column, once per view. A title failure is a split or out-of-bounds word. The other column checks for split or overflowing labels, overlapping text regions or page overflow. The last two columns check both. The 18 extra widths play no part in sizing. For example, the word Landschaftsfotografie below a small name could split across two lines on a phone even though the entire heading fit.

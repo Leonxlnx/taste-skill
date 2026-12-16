@@ -193,6 +193,11 @@ function inspect() {
     const areas=[...g.gridTemplateAreas.matchAll(/"([^"]+)"/g)];
     if(!areas.length||rows!==areas.length||areas.some(([,s])=>s.split(' ').length!==cols)) fail('implicit tracks',cols,rows,areas.length);
     if(root.scrollWidth>innerWidth+1)fail('overflow',root.scrollWidth);
+    if(key==='sightline'&&innerWidth>760){
+      const a=root.querySelector('.action').getBoundingClientRect();
+      const f=root.getBoundingClientRect();
+      if(Math.abs((a.left+a.right-f.left-f.right)/2)>1)fail('action misses the center of the path');
+    }
     if(key==='section'){
       const box=name=>root.querySelector('.'+name).getBoundingClientRect();
       const art=box('work'), title=box('title'), menu=box('menu'), facts=box('context');

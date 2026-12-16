@@ -421,13 +421,13 @@ export const siteFrames = {
   sightline:{
     cue:'Keep words off the vanishing point.',
     level:[5.2,10.4],order:'NTWCA',
-    wide:['5fr 3fr 3fr','..N/.A./T../C..','1fr auto auto auto'],
+    wide:['4fr 3fr 4fr','..N/TA./C..','1fr auto auto'],
     narrow:[single,'N/W/T/C/A','auto minmax(49svh, 1fr) auto auto auto'],
     roles:{W:'Scene with a real point of convergence. Choose a safe crop and protect the lines of sight.'},
     rules:{
       page:'padding: 0; gap: 0; min-block-size: 100svh;', W:bleed+' z-index: -1;','W img':cover,
       N:vertical+up+right+' align-items: end; padding: var(--space);',
-      T:strong+' padding-left: var(--space);',C:'padding: 1rem 0 var(--space) var(--space);',A:middle+' padding-bottom: 4svh;'
+      T:strong+' padding-left: var(--space);',C:'padding: 1rem 0 var(--space) var(--space);',A:middle
     },
     small:{
       page:'gap: .9rem;', T:'padding-inline: var(--space);',C:'padding: 0 var(--space);',
