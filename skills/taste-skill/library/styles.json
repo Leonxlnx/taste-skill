@@ -25,7 +25,7 @@
     "hint": "An upright photo with a clear line of sight",
     "opening": "Place a full-height portrait on the left. Set a short sentence opposite at eye level. Use a shade from the photo in the wide margin.",
     "turn": "Follow the gaze to a related detail. Then show the setting at full width. With one photo, show it whole after a tighter opening.",
-    "phone": "Protect the face. Let the title meet the near edge of the portrait. Put the action directly below the words."
+    "phone": "Keep the face intact. Fit the short name beside it. Put the next step below both."
   },
   {
     "id": "diptych",
@@ -54,7 +54,7 @@
     "hint": "A film or photographic sequence with a decisive cut",
     "opening": "Hold a wide still. Set a concise heading and the action in opposite corners beneath it. Use the brightest part of the picture to decide which end takes the words.",
     "turn": "Settle the still into a smaller player or sequence. Change distance on the cut. Follow with the names or decision the viewer now needs.",
-    "phone": "Align the title and action on one edge. Keep critical content in frame. Keep captions visible and playback manual."
+    "phone": "Give the still the width. Keep captions visible and playback manual. Align the action to the title."
   },
   {
     "id": "salon",
@@ -69,7 +69,7 @@
     "hint": "An unequal pair of works in original proportions",
     "opening": "Hang a low landscape and a small high portrait far apart. Let the empty corner hold a modest title. Keep all four edges of each work intact.",
     "turn": "Bring the smaller piece forward to tell its story. Give the next work the whole width. Later, offer an index by name.",
-    "phone": "Keep the sizes unequal in one column. Align the first caption with the narrower work. Protect every credit."
+    "phone": "Align the first caption with the smaller work. Keep the larger one whole below it. Protect both credits."
   },
   {
     "id": "panorama",
@@ -110,7 +110,7 @@
     "hint": "A two-ink poster built from one short statement",
     "opening": "Use one dense ink color for the upper field. Set a short, heavy offer along its edge. Cut the shape of the subject out of the lower margin.",
     "turn": "Let the outline open onto the next scene. Return to ordinary reading size for the facts. Use the ink color again at the first consequential choice.",
-    "phone": "Break the title at a phrase. Scale the cut separately. Keep the action on solid ink."
+    "phone": "Put the headline below the silhouette. Leave the action on solid ink."
   },
   {
     "id": "foldout",
@@ -209,7 +209,7 @@
     "hint": "A doorway with a short name along the jamb",
     "opening": "Run a short name up one edge of the doorway. Set the navigation along the sill. Keep the entry clear and the action close to the visit information.",
     "turn": "Enlarge the opening until the sill becomes the floor of a wide interior view. Attach one practical fact to that location. Follow the route out.",
-    "phone": "Read the name across the top. Keep the opening intact and place the links under the visit information."
+    "phone": "For one short name, keep it upright beside the entrance. Move a longer title above. Keep links on the sill."
   },
   {
     "id": "section",
@@ -223,7 +223,7 @@
     "hint": "A side view with an interior worth showing",
     "opening": "Draw the outside in one continuous side view on a saturated ground. Let its high point set the top of a small title. Omit ornamental measurements.",
     "turn": "Expose one working interior. Look at that part closely, then show how to reach or use it within the whole.",
-    "phone": "Show the complete outline before one enlarged piece. Put the explanation underneath. Preserve access to the whole drawing."
+    "phone": "Put the menu opposite the name. Show the complete outline before magnifying a detail."
   },
   {
     "id": "terrain",
@@ -321,7 +321,7 @@
     "hint": "Parts that have to fit in a specific order",
     "opening": "Arrange only real components along their assembly axis. Leave an intentional gap at the join and put the title outside the assembly. Use tonal steps to distinguish layers.",
     "turn": "Close the join in the order parts actually meet. Follow with the assembled object at use scale and one compatibility check.",
-    "phone": "Turn a long axis vertical. Use a single enlarged junction and include the assembled view without animation."
+    "phone": "Assemble vertically beside the name. Keep the join clear and show assembly at rest."
   },
   {
     "id": "macro",
@@ -364,7 +364,7 @@
     "hint": "A single exhibit against intense flat color",
     "opening": "Cut a precise rectangular opening into a field of color. Show the work or result whole. Put a compact name and an action just outside the frame.",
     "turn": "Let the wall withdraw while the object stays fixed. Reveal the surroundings or constraints, then compress the details into an order or contact area.",
-    "phone": "Keep the full object on the flat color. Move name and action into a common band below."
+    "phone": "Use the full object on one color. Keep scope by the menu, name and action at the foot."
   },
   {
     "id": "sampler",
@@ -406,7 +406,7 @@
     "hint": "One sentence interrupted by its evidence",
     "opening": "Break a plain heading at a natural pause. Give the object or output that space. Set the whole sentence in one weight and preserve reading order.",
     "turn": "Slide the object into the next demonstration as the text passes. Return to a short answer in one column before another large line.",
-    "phone": "Keep the complete heading together in the source. Move the object between lines or directly underneath. Keep small words with their phrases."
+    "phone": "Keep the sentence whole in source order. Put the example by the explanation."
   },
   {
     "id": "playbill",
@@ -485,7 +485,7 @@
     "hint": "Two short lines whose positions show a change",
     "opening": "Use one sentence with a natural break. Indent its second phrase to point at a small example. Start the supporting text on that same inset.",
     "turn": "As the example changes, bring the two lines onto one edge. Carry the example into a larger working view. Keep words readable through the move.",
-    "phone": "Align both lines from the start. Give the example a full row directly underneath. Keep words and source order intact."
+    "phone": "Make the indent smaller. Let the example take a further step along that line."
   },
   {
     "id": "library",
@@ -511,7 +511,7 @@
     "hint": "Newsroom hierarchy for updates of unequal importance",
     "opening": "Give a lead story two thirds of the page and real alternatives a smaller adjacent column. Align the title with the lead. Use space between entries.",
     "turn": "Trade the lead with a selected secondary item and show its source or full context. Follow the busy opening with an uninterrupted feature.",
-    "phone": "Run lead, summary and action first. Collapse alternatives into a short linked contents list. Avoid nested scrolling."
+    "phone": "Keep the headline with its lead. Sit short links to other stories beside the summary."
   },
   {
     "id": "proofs",
@@ -526,7 +526,7 @@
     "hint": "A contact sheet with one enlarged selection",
     "opening": "Group a few related works in a tight horizontal strip with one conspicuous change of scale. Hold a low identity beside the strip and put real titles outside the images.",
     "turn": "Expand one item from its exact location. Show the complete work before the close view. Follow with a sparse list of names, roles or formats.",
-    "phone": "Keep a large selected view and a compact wrapping group of thumbnails. Each item must work as a named link."
+    "phone": "Keep the chosen work large. Stand the alternatives beside it in a narrow strip. Use named links."
   },
   {
     "id": "catalogue",
@@ -539,7 +539,7 @@
     "hint": "An archive ordered by a meaningful key",
     "opening": "Set collection name and scope on a narrow spine. Arrange entries by actual size or importance in the rest of the space. Use compact direct titles.",
     "turn": "Move scope to the active group as the work grows larger. End the group on one complete instance and a way to return to the same selection.",
-    "phone": "Fold the scope into a normal heading and selector. Preserve order and selected entry across the change to one column."
+    "phone": "Stagger the work in two unequal columns. Keep source order and selection."
   },
   {
     "id": "calendar",
@@ -761,7 +761,7 @@
     "hint": "A tiny stage for a precise visual demonstration",
     "opening": "Give an original performer a wide stage inside a flat field. Put a plain title on the lower edge. Use clear silhouettes and a single prop.",
     "turn": "Let a prop leave the stage and become the first real example. Follow with a full-width answer, then a miniature return at a meaningful state change.",
-    "phone": "Put the stage under the offer. Keep the prop large enough to recognise. Let it enter the next view without covering words."
+    "phone": "Put the prop just below the name. Keep its silhouette clear of links in the next view."
   },
   {
     "id": "peek",

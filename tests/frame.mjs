@@ -218,24 +218,28 @@ function inspect() {
 }
 // Different alignments can still split a menu label or lose the leading
 // word at a narrow width. Measure the rendered words in each actual scene.
-function longTitles(){
+async function longTitles(family){
+  document.body.style.fontFamily='"'+family+'",Arial,sans-serif';
+  await document.fonts.ready;
   const failures=[], scenes=[];
   for(const node of document.body.children){
     const [id,position]=node.dataset.key.split('/');
-    if(!position)continue;
     const root=node.shadowRoot.querySelector('section');
+    if(!root.querySelector('nav'))continue;
     const words=root.querySelector('.title');
     const menu=[...root.querySelectorAll('nav a')];
     words.textContent='Bilder vom Häusermeer am Stadtrand';
     ['Projekte','Über Leni','Bildauswahl'].forEach((label,i)=>menu[i].textContent=label);
-    root.querySelector('.context').textContent='Drei freie Fotostrecken aus der Umgebung von Innsbruck.';
-    root.querySelector('.action a').textContent='Zur Serie';
+    const fact=root.querySelector('.context');
+    if(fact)fact.textContent='Drei freie Fotostrecken aus der Umgebung von Innsbruck.';
+    const link=root.querySelector('.action a');
+    if(link)link.textContent='Zur Serie';
     root.lang='de';
-    scenes.push([id,position,root,words,menu]);
+    scenes.push([id,position,root,[words,...menu,...(fact?[fact]:[])]]);
   }
-  for(const [id,position,root,heading,menu] of scenes){
+  for(const [id,position,root,labels] of scenes){
     if(root.scrollWidth>innerWidth+1)failures.push([id,position,'wide']);
-    for(const el of [heading,...menu]){
+    for(const el of labels){
       for(const {0:word,index:start} of el.textContent.matchAll(/\S+/g)){
         const range=document.createRange();
         range.setStart(el.firstChild,start);
@@ -278,10 +282,18 @@ async function browserChecks() {
       if(width===1440||width<=760)assert.equal(new Set(Object.values(shapes).map(p=>p.join('/'))).size,8,width+' '+JSON.stringify(shapes));
     }
     assert.equal(all.length,0,JSON.stringify(all.slice(0,30)));
+    await tab.evaluate(async samples=>{
+      const style=document.createElement('style');
+      style.textContent=samples.map(s=>s.font).join('\n');
+      document.head.append(style);
+      await Promise.all(samples.map(s=>document.fonts.load('600 40px "' + s.family + '"')));
+    },faces.map(({type,font})=>({family:type.family,font})));
     for(const width of [320,390,760]){
       await tab.call('Emulation.setDeviceMetricsOverride',{width,height:700,mobile:false,deviceScaleFactor:1});
-      const breaks=await tab.evaluate(longTitles);
-      assert.deepEqual(breaks,[],width+'px '+JSON.stringify(breaks.slice(0,8)));
+      for(const {type:{family}} of faces){
+        const breaks=await tab.evaluate(longTitles,family);
+        assert.deepEqual(breaks,[],width+'px '+family+' '+JSON.stringify(breaks.slice(0,8)));
+      }
     }
     for (const width of [1440,390]) {
       await tab.call('Emulation.setDeviceMetricsOverride',{width,height:900,mobile:width<600,deviceScaleFactor:1});
@@ -296,7 +308,7 @@ try {
   console.log('ok - '+cases.length+' starts, real catalog coverage, CLI replay, private new folders and link refusal');
   if(!process.argv.includes('--no-browser')) {
     await browserChecks();
-    console.log('ok - CSS, tracks, visible slots, eight title positions and bounds at nine widths, all four local fonts at actual weight and spacing');
+    console.log('ok - CSS, tracks, visible slots, eight title positions, bounds at nine widths and unbroken German words across four fonts');
   }
 } finally {
   fs.rmSync(root,{recursive:true,force:true,maxRetries:3});

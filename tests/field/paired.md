@@ -33,6 +33,16 @@ In the public set, 57 of 390 desktop headings with a recorded font size of 30 CS
 
 Parentheses give the number of available values. On 448 pairs with a measured heading at each width the median ratio of narrow to desktop font size was 0.61. The visible heading can change between widths. A crop can put a different line first.
 
+## Try the same material on two small screens
+
+A second pass through the phone views exposed a shortcut in our own layouts. Eight arrangements put the same name in eight positions on desktop. All eight sent it below the photograph on a phone. Compare with the same photograph, text, menu and typeface. Then change one thing, such as the length of the title.
+
+- [SculptureCenter](https://www.sculpture-center.org/) keeps a narrow margin for its name. [Theo Hue Williams](https://www.theohuewilliams.com/) turns a vertical name across the top. Try a short venue name beside a view through the entrance. Once it takes several lines to read sideways, return it to horizontal type.
+- [Les Intranquilles](https://www.lesintranquilles.com/) keeps the stagger between books. [Guido Pardini](https://guidopardini.com/) enlarges one selected work. Try the first relationship for browsing, the second for inspection. Check that the selected work and its neighbors stay identifiable.
+- At the [British Library](https://www.bl.uk/) and [Donmar Warehouse](https://www.donmarwarehouse.com/) a destination moves to a lower corner. On a film page try giving the still the top edge, with the caption and working links immediately below. Tab through them as well.
+
+Run `node tests/frame.mjs` to check the actual heading text positions. The same test lays out a German title, labels and supporting fact with all four bundled fonts at 320, 390 and 760 pixels. These are sample words. Check the real copy again after choosing weights and crops.
+
 ## Method and limits
 
 We attempted 3,161 public addresses on 15–16 December 2026 UTC. A local Chromium browser captured 2,726 sets for visual review. We skipped failed loads, policy or host blocks, unavailable pages and timeouts. We viewed the opening at 1360 × 850, sampled later positions where scrolling worked and resized the same page to a 390 × 844 touch viewport. This misses mobile-specific startup behavior. Requests, media and waiting time were limited. We did not log in, accept prompts or complete flows.
