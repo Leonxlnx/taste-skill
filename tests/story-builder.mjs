@@ -320,7 +320,7 @@ async function makeTab(browser,html){
 }
 
 async function fit(tab,openAll){
-  for(const width of [1440,1024,941,940,768,390,320]){
+  for(const width of [1440,1024,941,940,768,761,760,390,320]){
     await tab.resize(width);
     const errors=await tab.evaluate(open=>{
       const bad=[];
@@ -329,6 +329,15 @@ async function fit(tab,openAll){
         for(const photo of document.querySelectorAll('.ts-flow img')) {
           const {clientWidth:w,clientHeight:h}=photo;
           if(!w||!h||Math.abs(h-w*1190/1800)>1)bad.push([photo.closest('[class^=piece-]').className,w,h]);
+        }
+        const range=document.createRange();
+        for(const e of document.querySelectorAll('.ts-flow .heading,.ts-flow .context')){
+          if(!e.firstChild||e.dataset.copy!=='plain')continue;
+          range.selectNodeContents(e);
+          const lines=new Set([...range.getClientRects()].map(r=>Math.round(r.top)));
+          if(e.classList.contains('heading')&&lines.size>1)bad.push([e.parentElement.className,'broken word']);
+          if(e.getBoundingClientRect().width<9.5*parseFloat(getComputedStyle(e).fontSize)&&lines.size>5)
+            bad.push([e.parentElement.className,'thin caption']);
         }
         for(const e of document.querySelectorAll('button,textarea,select,.summary,li,aside,.scene,.ts-flow > *')){
           const rect=e.getBoundingClientRect();
@@ -397,6 +406,12 @@ async function boardChecks(browser,[html,dashboard,unsafePage]){
       body.css+'</style>'+body.html.replaceAll(/<!-- [^>]+ -->/g,'Reference material'));
     await fit(section,false);
     await section.evaluate(async()=>{
+      Object.assign(document.body.style,{fontFamily:'Arial, sans-serif',margin:'0'});
+      for(const e of document.querySelectorAll('.ts-flow .heading,.ts-flow .context')){
+        e.dataset.copy='plain';
+        e.textContent=e.classList.contains('heading')?'Specifications':
+          'Each cabin has a table for two by the window. Breakfast is in the main house from seven.';
+      }
       const photo=new Image(1800,1190);
       photo.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1190"/>');
       await photo.decode();
@@ -410,7 +425,7 @@ async function boardChecks(browser,[html,dashboard,unsafePage]){
     await fit(section,false);
     await section.close();
   }
-  console.log('ok - all motion previews, ordered steps, edits, photos, trace points, ZIP round trip and seven widths');
+  console.log('ok - all motion previews, ordered steps, edits, photos, trace points, ZIP round trip and nine widths');
 }
 
 function sample(){
@@ -548,7 +563,7 @@ async function movement(browser,kind,gsap,pluginRoot){
   console.log('ok - '+kind+' '+(pluginRoot?'GSAP':gsap?'native fallback':'native')+' motion, reversal, preference changes, re-entry and disposal');
 }
 async function checkInBrowser(boards){
-  const browser=startChrome({args:['--disable-gpu','--disable-extensions','--disable-background-networking']});
+  const browser=startChrome({args:['--mute-audio','--disable-gpu','--disable-extensions','--disable-background-networking']});
   try{
     await browser.ready;
     const errors=[];

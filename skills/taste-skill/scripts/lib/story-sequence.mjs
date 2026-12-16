@@ -3,52 +3,86 @@
 import './help.mjs';
 
 export const patterns = {
-  sweep:['wide','Full width, with a short note beneath one edge.','WWWWWW/.CC...','W/C'],
-  offset:['wide','Take the example nearly to the edge. Step its title in.','.TT.../.WWWWW','.T/WW'],
-  plate:['wide','One complete plate with room to see all four edges.','.WWWW.','W'],
-  inlay:['edge','Use an inset example beside a larger answer at its point of use.','TT..DD/WWWWDD','T/W/D'],
-  margin:['edge','Keep the main step and its result on one baseline.','..TTTT/CCWWWW','T/W/C'],
-  facing:['pair','Compare at equal scale with one shared heading.','.TTTT./WWWDDD','TT/WD'],
-  hinge:['pair','Match the shared edge and align both captions to it.','WWWDDD/.CCEE.','W/C/D/E'],
-  proof:['pair','Lead with the reference. Stack the two views around a common axis.','WWW.TT/WWWCCC/DDDCCC','T/W/D/C'],
-  lens:['detail','Keep the whole in a small inset beside one large detail.','WWWW.D/WWWW.C','WW/DC'],
-  specimen:['detail','Bring the detail to reading size. Allow its caption to sit very close.','..WWW./..CCC.','W/C'],
-  marginNote:['aside','Start one short answer deep inside the page.','..TTT./..CCC.','T/C'],
-  aside:['aside','Align a piece of evidence with the middle of a short answer.','WW.CCC','C/W'],
-  contrast:['aside','Match a small heading to a single larger fact.','.T.CCC','T/C'],
-  surface:['work','Use the available width. Put the control directly under the working result.','.WWWW./.AAA..','W/A'],
-  inspector:['work','Put the action beside the preview and below it on a phone.','WWW.TT/WWW.AA','T/W/A'],
-  bench:['work','Show a whole working area, then one tight action row.','TTT.../WWWWWW/...AAA','T/W/A'],
-  gutter:['spread','Let the large work occupy one leaf and the account of it the other.','TT.WWW/CC.WWW','T/W/C'],
-  facingPage:['spread','Align the foot of the smaller work with its larger neighbor.','WWW.../WWW.DD/WWW.CC','W/D/C'],
-  step:['spread','Start at the top corner and end at the opposite lower edge.','DD.WWW/...WWW/...CCC','D/W/C'],
-  contents:['rows','Give names and values a common baseline. Keep the title outside the list.','TT.LLL','T/L'],
-  ledger:['rows','Use the full width for comparison with a short heading above.','.TT.../LLLLLL','T/L'],
-  reading:['rows','Keep names close to their facts in a reading column.','.LLLL.','L'],
-  shelf:['shelf','A single ordered group with a selected example below.','LLLLLL/..WWWW','L/W'],
-  index:['shelf','Use one lead selection and a quieter list by name.','WWWWLL','W/L'],
-  strip:['shelf','Hold a single baseline for the range and name the active item below.','LLLLLL/CCC...','L/C'],
-  close:['finish','Give the final action breathing room beside its conditions.','.CCC.A','C/A'],
-  receipt:['finish','Keep the review and the action in the same column.','TT.LLL/...AAA','T/L/A'],
-  return:['finish','Refer back to the chosen item as the next step comes into view.','WW.CCC/WW.AAA','W/C/A']
+  offset:['wide','Step the title in from one edge.','.TTT../.WWWWW','.TTT/WWWW'],
+  sweep:['wide','Carry the scene to both edges. Inset the caption.','WWWWWW/.CCC..','WWWWWW/.CCCC.'],
+  plate:['wide','Show all four edges.','.WWWW.','W'],
+  strand:['wide','Let the name extend beyond the image.','WWWWW./...TTT','WWW./TTTT'],
+  inlay:['edge','Place a study beside the result it explains.','TT..DD/WWWWDD','TTT/WWW/.DD'],
+  margin:['edge','Place a note at the edge of the result.','..TTTT/CCWWWW','T/W/C'],
+  diagonal:['edge','Start small. Bring the answer across the page.','DD.CCC/.WWWWW','DD../CCCC/WWWW'],
+  match:['edge','Keep the two views in contact.','WWDDD./CCDDD.','WWDD/CCCC'],
+  facing:['pair','Compare at one scale under a shared heading.','.TTTT./WWWDDD','TT/WD'],
+  hinge:['pair','Give both views a caption near the seam.','WWWDDD/.CCEE.','W/C/D/E'],
+  proof:['pair','Hold the two views on one axis.','WWWTTT/WWWCCC/DDDCCC','T/W/D/C'],
+  interval:['pair','Separate two equal views.','WW..DD/CC..EE','WWW./CCC./.DDD/.EEE'],
+  lens:['detail','Keep the whole nearby for scale.','WWWWDD/WWWWCC','WWWW/DDD./CCCC'],
+  specimen:['detail','Let the detail and its caption share an edge.','..WWW./..CCC.','WWW./CCC.'],
+  footnote:['detail','Enlarge one detail under its source.','...DD./WWWWWW/..CCC.','..DD/WWWW/CCCC'],
+  centerfold:['detail','Bring the detail to reading size. Set the fact beneath.','.WWWW./..CCCC','W/C'],
+  marginNote:['aside','Start one short answer deep inside the page.','..TTT./..CCC.','TTTT/CCC.'],
+  aside:['aside','Pair one answer with a small example.','WW.CCC','CCC/.WW'],
+  contrast:['aside','Pair one fact with a short heading.','TTT.CC','T/C'],
+  voice:['aside','Offset the answer under a long heading.','TTTTT./...CCC','TTTT/.CCC'],
+  surface:['work','Hold the control under the result.','.WWWW./.AAA..','W/A'],
+  inspector:['work','Move the action from beside to below the preview.','WWW.TT/WWW.AA','T/W/A'],
+  bench:['work','Use the full width. Pull the action in.','TTT.../WWWWWW/...AAA','TTTT/WWWW/.AAA'],
+  console:['work','Put title and action below the result.','WWWWW./TTT.AA','W/T/A'],
+  gutter:['spread','Face the work with a short account of it.','TT.WWW/CC.WWW','T/W/C'],
+  facingPage:['spread','Set the smaller print low beside the larger.','WWW.../WWW.DD/WWW.CC','WWW/.DD/.CC'],
+  step:['spread','Move from one corner to the opposite edge.','DD.WWW/...WWW/...CCC','DD./WWW/CCC'],
+  rise:['spread','Stagger the prints. Caption the larger one.','WWWW../WWWWDD/..CCDD','WWW./CCC./..DD'],
+  contents:['rows','Line up the facts. Leave the heading outside the list.','TT.LLL','T/L'],
+  ledger:['rows','Compare across the page under a short heading.','.TTT../LLLLLL','TTT./LLLL'],
+  reading:['rows','Keep names close to facts in a reading column.','.LLLL.','L'],
+  entries:['rows','Start the list below the end of the heading.','TTTT../..LLLL','TTTT/LLLL'],
+  shelf:['shelf','Follow the full set with the selection.','LLLLLL/..WWWW','L/W'],
+  index:['shelf','Keep the names by the selection.','WWWWLL','W/L'],
+  strip:['shelf','Align the set on one edge. Identify the selection below.','LLLLLL/CCC...','L/C'],
+  stack:['shelf','Preview one item above the full set.','.WWCCC/LLLLLL','WW./CCC/LLL'],
+  close:['finish','Keep the terms beside the action.','CCC.AA','C/A'],
+  receipt:['finish','Keep review and action in one column.','TT.LLL/...AAA','T/L/A'],
+  return:['finish','Bring back the chosen item next to the final step.','WW.CCC/WW.AAA','WW./CCC/AAA'],
+  signature:['finish','Give the last heading room. Keep the action close.','.TTTTT/.CCC../.AAA..','T/C/A']
 };
+
+// Draw whole pages. Compare the image span and neighbors at both sizes.
+const layouts=Object.create(null);
+for(const [id,[part,,wide,phone]] of Object.entries(patterns)) {
+  const scale=Math.max(...Array.from(wide.matchAll(/W+|D+/g),m=>m[0].length),0);
+  const side=wide.split('/').some(r=>/[WD]/.test(r)&&/[TCEAL]/.test(r));
+  const order=[...new Set(phone.replace(/[./]/g,''))].join('');
+  const lead=order[0].replace(/[WD]/,'W').replace(/[TCEA]/,'T');
+  (layouts[part]??=[]).push({id,scale,side,lead,order});
+}
 
 export function composition(parts,source,seed=0) {
   const basis=source+' '+seed;
   let x=0x811c9dc5;
   for (const c of basis) x=Math.imul(x^c.charCodeAt(0),0x01000193);
   const next=()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296};
-  let previous='';
-  return parts.map(p=>{
-    const options=Object.keys(patterns).filter(key=>patterns[key][0]===p.part);
-    if(!options.length) return {...p};
-    const preferred=options.filter(key=>!previous||!patterns[key][2].startsWith(previous));
-    const set=preferred.length?preferred:options;
-    const pattern=set[Math.floor(next()*set.length)];
-    const mirror=next()>.5;
-    previous=patterns[pattern][2].split('/')[0];
-    return {...p,pattern,mirror};
-  });
+  let best,score=Infinity;
+  for(let i=0;i<32&&score;i++){
+    let cost=0,last,second,third;
+    const run=parts.map(p=>{
+      const options=layouts[p.part];
+      if(!options)return {...p};
+      const pick=options[Math.floor(next()*options.length)];
+      // Check the seam between sections even if their first rows differ.
+      if(last?.id===pick.id)cost+=6;
+      if(last?.order===pick.order)cost+=3;
+      if(/[TLC]/.test(pick.order[0])&&last?.order.endsWith(pick.order[0]))cost+=4;
+      if(last?.order.includes('L')&&p.part==='finish'&&pick.order.includes('L'))cost+=2;
+      if(second){
+        if(pick.side&&last.side&&second.side)cost+=4;
+        if(pick.scale===last.scale&&pick.scale===second.scale)cost+=3;
+        if(pick.lead===last.lead&&pick.lead===second.lead)cost+=(third?.lead===pick.lead?5:1);
+      }
+      third=second;second=last;last=pick;
+      return {...p,pattern:pick.id,mirror:next()>.5};
+    });
+    if(cost<score){score=cost;best=run;}
+  }
+  return best;
 }
 
 // Serialized into the editor too. Notes are only written to plain text.
@@ -74,7 +108,7 @@ export function pageFiles(book,patterns) {
   const body=['<!-- '+page+' -->'];
   const styles=[];
   const root='.ts-flow';
-  const narrow=[];
+  const narrow=[],tight=[];
   if(kind!=='dashboard') {
     body.push('<div class="ts-flow">');
     styles.push(`.ts-flow {
@@ -125,11 +159,18 @@ export function pageFiles(book,patterns) {
       step.pattern==='facingPage'?'\n  align-items: end;':
       part==='rows'||part==='work'?'\n  align-items: start;':'';
     styles.push(root+' > .'+cls+' {\n  margin-block-start: '+space+';\n  grid-template-areas: '+areas(wide)+';'+extras+'\n}');
+    // The image spans two tracks. Keep a short title, note or action near its partner.
+    const meet={inspector:'TA',gutter:'TC',return:'CA',lens:'DC',proof:'TC',match:'WC'}[step.pattern];
+    if(meet){
+      const on=root+' > .'+cls+' > .';
+      tight.push('  '+on+slots[meet[0]][0]+' { align-self: end; }','  '+on+slots[meet[1]][0]+' { align-self: start; }');
+    }
     const cols=small.split('/')[0].length;
     narrow.push('  '+root+' > .'+cls+' { grid-template-columns: repeat('+cols+', minmax(0, 1fr)); grid-template-areas: '+areas(small)+'; }');
   }
   if(kind!=='dashboard') {
     body.push('</div>');
+    if(tight.length)styles.push('@media (width > 760px) {',...tight,'}');
     styles.push('@media (max-width: 760px) {',...narrow,'}');
   }
   return {text:words.join('\n'),html:body.join('\n')+'\n',css:styles.join('\n')+'\n'};

@@ -39,6 +39,7 @@ jobs:
           node tests/lineup.mjs --no-browser
           node tests/field/paired.mjs
           node tests/field/rotation.mjs --check
+          node tests/field/sequence.mjs --check
           node tests/pack.mjs
       - name: Text files are clean UTF-8 (no double encoding)
         run: node tests/text-encoding.mjs

@@ -44,7 +44,7 @@ Without Node, sketch both sizes privately. On a tall phone, turn a long plan upr
 
 **Full websites, landing pages and portfolios.** Build at least **eight distinct sections** unless asked for less. Give each visitor question a different proof. Include the opening. Count a gallery, comparison, form or tool once. Exclude navigation, breaks, notes, credits, footer and dialogs.
 
-Read `sequence.txt` if present. Adapt it to real evidence. Let the first scroll explain the opening. Enlarge a detail midway.
+Use `sequence.txt` for the questions. Adapt `body.html` and `body.css` to your evidence at both sizes. Let the first scroll explain the opening. Change scale midway.
 
 Show an example before input. Keep controls beside results. Carry choices to the final action and back to edit.
 
