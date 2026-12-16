@@ -1,16 +1,14 @@
 ---
 name: taste-style-operations
-description: Use with a Taste Skill operations direction for scheduling, reconciliation, monitoring, allocation or review. Keep decisions, live state and evidence connected.
+description: Use with Taste Skill operations directions for scheduling, reconciliation, allocation, monitoring or review.
 ---
 
 # Operations and analysis
 
-Show what changes together. A move frees one slot and fills another. Name the scope, period, units, source and update time where relevant.
+A move frees one slot and fills another. Show both effects. Name the scope, period, units, source and update time where relevant.
 
-**Protect decisions.** Keep work visible during refresh. Distinguish pending, stale, unavailable and zero. Show conflicts before a commitment. Confirm once, update every affected total, and expose failed saves with the draft intact. Respect permissions. Offer undo where supported.
+Keep work visible during refresh. Distinguish pending, stale, unavailable and zero. Show conflicts before commitment. Respect permissions. Commit once, update affected totals, retain drafts on failure. Offer undo where supported.
 
-**Check a boundary.** Try adjoining appointments and a one-minute overlap, the last unit, or a zero denominator. Test a rapid second action and a delayed response.
+Try adjacent appointments and a one-minute overlap, the last unit or a zero denominator. Test a rapid second action and a delayed response.
 
-**Explain a change.** Put the finding beside the evidence. Recompute rates from filtered counts. If one group grew sharply, try leaving it out of both periods. Label exclusions and offer a way back.
-
-Pin row keys and scope. Provide exact values. A phone may use a list or detail screen. Preserve selection, recovery and keyboard access. Move only what changed.
+Put evidence beside the finding. Recompute rates from filtered counts. Try excluding a fast-growing group from both periods. Label exclusions and allow return. Pin row keys and scope. On phones preserve exact values, selection, recovery and keyboard access. Move only what changed.

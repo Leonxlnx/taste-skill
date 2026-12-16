@@ -1,14 +1,14 @@
 ---
 name: taste-style-workspace
-description: Use with the workspace direction in Taste Skill for an editor, settings, a dashboard or a queue. Design around the real task and the cost of switching context.
+description: Use with workspace directions in Taste Skill for editors, settings, dashboards and queues.
 ---
 
 # Everyday workspaces
 
-Start with work in progress. Name the selection, scope and editable parts. Keep the evidence needed to make a decision in view. Respect existing components, shortcuts and permissions.
+Open on work in progress. Name the selection, scope and editable parts. Respect existing components, shortcuts and permissions.
 
-**Place tools.** Keep frequent controls visible. Put a short inspector by the selected part. Give long forms a dedicated view and a way back. Distinguish draft, preview and saved result. For comparisons, hold one reference steady while the other changes. Label any exclusions.
+Keep evidence and frequent tools visible. Put a short inspector beside the selection. Give long forms their own view and a way back. Distinguish draft, preview and saved result. For comparisons hold one reference steady. Label exclusions.
 
-**Repeat the task.** Try a long label, an empty result, a rejected save and the last item in a filter. Preserve drafts through recoverable failures. Prevent duplicate writes. Check keyboard order after a layout change. On close, restore focus to the initiating control or its nearest valid successor.
+Try a long name, an empty result, a rejected save and the last item in a filter. Preserve drafts after errors. Prevent duplicate writes. Check tab order and return focus to the initiating control or nearest valid successor.
 
-On phones, retain identity and a usable preview. Test with the keyboard open. Offer click and key alternatives to dragging. Skip decorative metrics and marketing sections.
+On phones keep the item identifiable and the preview usable with the keyboard open. Offer click and key alternatives to dragging. Skip decorative metrics.
