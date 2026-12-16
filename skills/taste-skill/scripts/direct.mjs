@@ -515,7 +515,7 @@ function typeTrial(kind, media, project, variant, series) {
   // Starting points in thousandths of an em. See tests/field/type-spacing.mjs.
   const tracking = dense ? 'Use native spacing.' : 'Try -' + gaps[index] / 1000 + 'em on large type.';
   const note = 'Title weight ' + weights[index] + ', menu ' + menu + '. ' + tracking;
-  return { family, folder: 'assets/fonts/' + folder, note };
+  return { family, folder: 'assets/fonts/' + folder, note, title: weights[index], menu, tracking: dense ? 0 : -gaps[index] / 1000 };
 }
 
 // Rank matches before fallbacks. Break ties by seed.

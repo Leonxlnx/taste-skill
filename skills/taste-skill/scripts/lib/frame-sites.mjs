@@ -6,7 +6,7 @@ import './help.mjs';
 const single = 'minmax(0, 1fr)';
 const equal = 'repeat(2, minmax(0, 1fr))';
 const face = (weight,spacing,leading=.98) => 'font-weight: '+weight+'; letter-spacing: '+spacing+'em; line-height: '+leading+';';
-const quiet = face(480,-.028,1.04), strong = face(625,-.047,.94);
+const quiet = face(415,-.013,1.05), strong = face(635,-.024,.99);
 const down = 'align-self: end;', up = 'align-self: start;', right = 'justify-self: end; text-align: end;';
 const middle = 'justify-self: center; text-align: center;';
 const vertical = 'flex-direction: column; align-items: start; justify-self: start;';
@@ -35,7 +35,7 @@ export const siteFrames = {
     },
     small:{
       N:'flex-direction: row; justify-self: stretch;'+spread,
-      T:face(520,-.04,1.01)+' align-self: center;',
+      T:face(500,-.016,1.03)+' align-self: center;',
       C:'font-size: 1rem; align-self: end;',
       S:'padding-inline-end: 0; align-self: center;',
       'S img':hung('34svh','right'),
@@ -243,7 +243,7 @@ export const siteFrames = {
     narrow:[single,'N/T/W/C/A','auto auto 1fr auto auto'],
     roles:{W:'Single cut silhouette or original illustration. Preserve the edge against the ink color.'},
     rules:{
-      page:'padding-inline: 0;',T:face(715,-.053,.88)+' padding-left: var(--space);',
+      page:'padding-inline: 0;',T:face(715,-.032,.94)+' padding-left: var(--space);',
       C:'padding-left: var(--space);',N:vertical+up,A:right+' padding-right: var(--space);',
       W:down,'W :is(svg,img)':film+' max-block-size: 47svh; object-fit: contain; object-position: center bottom;'
     },
@@ -359,7 +359,7 @@ export const siteFrames = {
     narrow:[single,'N/W/T/C/A','auto 1fr auto auto auto'],
     roles:{W:'The lit object or its real outline'},
     rules:{
-      page:'padding-block: 0;',T:face(415,-.036,1.02)+down,
+      page:'padding-block: 0;',T:face(415,-.016,1.06)+down,
       W:bleed,'W img':cover,N:up+' margin-top: var(--space);',A:up+' margin-bottom: var(--space);'
     },
     small:{page:'padding-inline: 0;',N:'padding-inline: var(--space);'+spread,W:'min-block-size: 49svh;',T:'padding-inline: var(--space);',
@@ -478,7 +478,7 @@ export const siteFrames = {
     narrow:[single,'N/T/W/C/A','auto auto auto auto auto'],
     roles:{T:'One plain sentence with an optional inline word or object',W:'A compact example of the offer'},
     rules:{
-      page:'align-content: center;',T:face(520,-.044,.99),N:vertical+right+' align-items: end;',
+      page:'align-content: center;',T:face(490,-.021,1.035),N:vertical+right+' align-items: end;',
       'T :is(img,svg)':'display: inline-block; vertical-align: middle; inline-size: 1.8em; block-size: .83em; object-fit: contain;',
       'W :is(img,svg)':hung('33svh'),A:right,C:down
     },
@@ -493,7 +493,7 @@ export const siteFrames = {
     rules:{
       page:'column-gap: var(--space);',
       C:'writing-mode: vertical-rl; transform: rotate(180deg); max-block-size: 14rem; justify-self: start; font-size: clamp(1.25rem, 2.4vw, 3.8rem);',
-      T:face(775,-.053,.89)+down,W:rail+'font-size: clamp(1.15rem, 2vw, 2rem);',A:right,N:spread
+      T:face(775,-.032,.945)+down,W:rail+'font-size: clamp(1.15rem, 2vw, 2rem);',A:right,N:spread
     },
     small:{C:'writing-mode: horizontal-tb; transform: none;',A:'justify-self: start;'}
   },
@@ -504,7 +504,7 @@ export const siteFrames = {
     narrow:[single,'N/T/A/C','auto auto auto auto'],
     roles:{T:'Three to six plain words with a natural break'},
     rules:{
-      N:right+' justify-content: end;',T:face(720,-.048,.91),
+      N:right+' justify-content: end;',T:face(720,-.029,.96),
       'T > span':'display: block;',C:down,A:right+down
     },
     small:{N:'justify-self: stretch;'+spread,T:'line-height: .96;', A:'justify-self: start;'}
@@ -517,7 +517,7 @@ export const siteFrames = {
     roles:{W:'One confirmed measurement and unit. Adjust the scale to the longest honest value.',C:'The condition under which that figure holds'},
     rules:{
       N:right+spread,T:quiet,
-      W:face(560,-.057,.94)+' font-size: clamp(3rem, 15vw, 23rem); font-variant-numeric: tabular-nums; overflow-wrap: anywhere;',
+      W:face(560,-.024,1.02)+' font-size: clamp(3rem, 15vw, 23rem); font-variant-numeric: tabular-nums; overflow-wrap: anywhere;',
       'W > span':'white-space: nowrap;',A:right
     },
     small:{N:'justify-self: stretch;',W:'font-size: clamp(2.4rem, 17vw, 6rem);',A:'justify-self: start;'}

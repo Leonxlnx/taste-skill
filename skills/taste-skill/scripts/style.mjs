@@ -23,7 +23,7 @@
   --seed 0–4294967295 repeats a run without history. To replay a specific result
     keep the same brief and flags, its --from ID, --seed and any --at position.
   --fresh or TASTE_SKILL_RECENT=off skips the local rolling memory. Otherwise
-    only a completed draw saves recent style, position, lead and font IDs in the
+    only completed draws save recent style, position, lead, font and weight IDs in the
     system temp folder (or TASTE_SKILL_TMP). --json emits structured output.
 */
 import './lib/help.mjs';
@@ -38,11 +38,13 @@ import { withHistory } from './lib/style-history.mjs';
 const key = (seed, label) => createHash('sha256').update(seed + '/' + label).digest().readUInt32BE();
 const random = () => randomInt(2 ** 32);
 const fontId = item => item.type?.folder.split('/').at(-1);
-const valid = ({ id, font, position, lead }, group) => {
+const weightBand = type => type?.tracking ? (type.title < 450 ? 1 : type.title < 650 ? 2 : 3) : undefined;
+const valid = ({ id, font, weight, position, lead }, group) => {
   const row = index.get(id);
   return row && lane(row.kinds[0]) === group &&
     (!position || (typeof position === 'string' && canPlace(row) && Object.hasOwn(positions, position))) &&
     (lead === undefined || (group === 'sites' && Number.isInteger(lead) && lead > 0 && lead <= 100)) &&
+    (weight === undefined || [1,2,3].includes(weight)) &&
     (!font || ['figtree', 'public-sans', 'familjen-grotesk', 'instrument-sans'].includes(font));
 };
 const recent = (items, n, field) => new Set(items.slice(-n).map(field));
@@ -111,14 +113,18 @@ function place(row, requested, history, batch, seed) {
 // Re-run the direct draw so the subject, any generated artwork and type agree.
 // Return the effective seed. A replay needs no local state.
 function subject(kind, facts, options, history, seed) {
-  const fonts = recent(history, kind === 'dashboard' ? 2 : 3, x => x.font);
+  const dense = kind === 'dashboard' || ['data','ui'].includes(options.media);
+  const fonts = recent(history, dense ? 2 : 3, x => x.font);
+  const weights = recent(history, 2, x => x.weight);
   const leads = options.pool ? recent(history, Math.min(4, options.pool - 1), x => x.lead) : new Set();
   let best, penalty = Infinity;
   for (let i = 0; i < 256; i++) {
     const trySeed = i ? key(seed, 'font/' + i) : seed;
     const task = { ...direct(kind, facts, { ...options, seed: trySeed }), seed: trySeed };
-    const repeated = (task.lead && leads.has(task.lead) ? 2 : 0) +
-      (task.type && fonts.has(fontId(task)) ? 1 : 0);
+    const band = weightBand(task.type);
+    const repeated = (task.lead && leads.has(task.lead) ? 4 : 0) +
+      (task.type && fonts.has(fontId(task)) ? 2 : 0) +
+      (band && weights.has(band) ? 1 : 0);
     if (!repeated) return task;
     if (repeated < penalty) { best = task; penalty = repeated; }
   }
@@ -179,7 +185,7 @@ export function style(kind, facts, options = {}) {
       const position = place(row, at, history, picks, nonce);
       const task = subject(kind, facts, input, history, nonce);
       picks.push(assemble(task, row, position));
-      history.push({ id: row.id, ...(task.lead && { lead: task.lead }), ...(position && { position }), ...(task.type && { font: fontId(task) }) });
+      history.push({ id: row.id, ...(task.lead && { lead: task.lead }), ...(position && { position }), ...(task.type && { font: fontId(task), weight: weightBand(task.type) }) });
       if (history.length > 10) history.shift();
     }
     return { picks };
@@ -198,7 +204,8 @@ export function printStyles(result) {
     (p.lead ? 'Lead with choice ' + p.lead + '. ' : '') + (p.aim || ''),
     p.opening, p.placement, p.navigation, p.turn, 'On a phone, ' + p.phone[0].toLowerCase() + p.phone.slice(1),
     p.link, p.prompt || p.material,
-    p.type && p.type.family + ' in ' + p.type.folder + '. ' + p.type.note,
+    p.type && (p.start ? p.type.family + '. Link font.css and keep OFL.txt from the start folder.' :
+      p.type.family + ' in ' + p.type.folder + '. ' + p.type.note),
     p.test
   ].filter(Boolean).join('\n')).join('\n\n');
 }

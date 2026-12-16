@@ -18,7 +18,7 @@ Keep the brief, language, identity, stack, accessibility and behavior. Scope sma
 
 ## Direction
 
-**Three seconds on a phone.** Name the offer. Keep place, date and price close. Show one next action. Defer other controls. Keep text alternatives. Write plain B2 English or the local language. Skip slogans and setup questions. Keep price conditions even in copied text. See [Taste Copywriting](references/writing.md).
+**Three seconds on a phone.** Name the offer. Keep place, date and price close. Make the next action clear. A work can open directly. Defer other controls. Keep text alternatives. Write plain B2 English or the local language. Skip slogans and setup questions. Keep price conditions even in copied text. See [Taste Copywriting](references/writing.md).
 
 When possible, study three peers on phones and past the opening. What stays as you scroll? Take one useful relationship. Close the references. Compose around your subject.
 
@@ -56,7 +56,7 @@ Show an example before input. Keep controls beside results. Carry choices to the
 
 ## Finish
 
-- Check name, menu and heading together. Copy fonts with OFL and link `font.css`. Check accents and word gaps. Menu near 16px at native spacing. Balance headings at both sizes.
+- Check name, menu and heading together. Link the supplied `font.css` and keep `OFL.txt`. Check accents and word gaps. Menu near 16px at native spacing. Balance headings at both sizes.
 - Group with space. Drop decorative rules, invented logos and arrows. Avoid giant repeated names, accent italics, 01/02, eyebrows, uppercase mono labels, card trios, badges and glow. Serif for supplied identity or request only.
 - Take color from material or light. Save cream for visible surfaces. One-color icons. Avoid preset purple and neon. Match photo lighting and grade. Use original drawings or licensed assets. Keep illustration separate from photos.
 - Sync picture, controls and results. Label samples. Never invent claims, commands, terms, features or success.

@@ -14,7 +14,7 @@ import { startChrome, openTab } from '../skills/taste-skill/scripts/lib/browser.
 
 const cli = fileURLToPath(new URL('../skills/taste-skill/scripts/style.mjs',import.meta.url));
 const root = fs.mkdtempSync(join(process.env.TASTE_SKILL_TMP || tmpdir(),'taste-start-'));
-const cases = [];
+const cases = [], faces=[];
 function checkMap(id, plan) {
   const used = new Set();
   for (const [columns,map,rows] of [plan.wide,plan.narrow]) {
@@ -98,6 +98,24 @@ async function files() {
   const second=JSON.parse(await call(input)).picks;
   assert.equal(fs.readFileSync(touched,'utf8'),'custom');
   assert(second.every((p,i)=>p.start.folder===first[i].start.folder+'-2'));
+  const typed=JSON.parse(await call([...brief,'--from','portrait,showcase,proofs,edition','--count','4','--start','--type','--json'])).picks;
+  assert.equal(new Set(typed.map(p=>p.type.family)).size,4);
+  for(const {start,id,type} of typed) {
+    const dir=join(root,start.folder);
+    assert.equal(start.folder,'.taste-skill/start/'+id+(first.some(p=>p.id===id)?'-3':''));
+    const css=fs.readFileSync(join(dir,'opening.css'),'utf8');
+    assert.equal(css,frame(id,undefined,type).css);
+    const font=fs.readFileSync(join(dir,'font.css'),'utf8');
+    assert(!css.includes('base64'));
+    assert(!font.includes('http'));
+    const bytes=Buffer.from(font.match(/base64,([^"]+)"/)[1],'base64');
+    const original=new URL('../skills/taste-skill/'+type.folder+'/',import.meta.url);
+    assert.deepEqual(bytes,fs.readFileSync(new URL('latin.woff2',original)));
+    assert.equal(fs.readFileSync(join(dir,'OFL.txt'),'utf8'),fs.readFileSync(new URL('OFL.txt',original),'utf8'));
+    assert.throws(()=>frame(id,undefined,{...type,family:'x; display:none'}));
+    assert.throws(()=>frame(id,undefined,{...type,folder:'../../outside'}));
+    faces.push({id,font,type,css});
+  }
   fs.symlinkSync(elsewhere,join(target,'start','proof'),link);
   const task=['dashboard','proof the selected image','--seed','3','--start','--from'];
   assert.match(await call([...task,'proof'],1),/link/i);
@@ -188,6 +206,20 @@ function inspect() {
   }
   return {issues,shapes};
 }
+async function faceChecks(examples){
+  document.body.style.margin=0;
+  document.head.insertAdjacentHTML('beforeend','<style>'+examples.map(x=>x.font+x.css).join('\n')+'</style>');
+  document.body.innerHTML=examples.map(x=>'<section class="ts-'+x.id+'"><h1 class="title">Werk und Zeit</h1><nav class="menu">Shop</nav></section>').join('');
+  await Promise.all(examples.map(({type})=>document.fonts.load(type.title+' 60px "'+type.family+'"')));
+  await document.fonts.ready;
+  return examples.map(({id,type})=>{
+    const area=document.querySelector('.ts-'+id);
+    const title=getComputedStyle(area.querySelector('h1')),menu=getComputedStyle(area.querySelector('nav'));
+    return title.fontFamily.includes(type.family)&&+title.fontWeight===type.title&&+menu.fontWeight===type.menu&&
+      Math.abs(parseFloat(title.letterSpacing)/parseFloat(title.fontSize)-type.tracking)<.0002&&
+      menu.letterSpacing==='normal'&&document.fonts.check(type.title+' 60px "'+type.family+'"');
+  });
+}
 async function browserChecks() {
   const b=startChrome({args:['--disable-gpu','--disable-extensions','--disable-background-networking']});
   try {
@@ -205,6 +237,10 @@ async function browserChecks() {
       if(width===1440)assert.equal(new Set(Object.values(shapes).map(p=>p.join('/'))).size,8,JSON.stringify(shapes));
     }
     assert.equal(all.length,0,JSON.stringify(all.slice(0,30)));
+    for (const width of [1440,390]) {
+      await tab.call('Emulation.setDeviceMetricsOverride',{width,height:900,mobile:width<600,deviceScaleFactor:1});
+      assert.deepEqual(await tab.evaluate(faceChecks,faces),[true,true,true,true]);
+    }
   } finally { await b.close(); }
 }
 
@@ -214,7 +250,7 @@ try {
   console.log('ok - '+cases.length+' starts, real catalog coverage, CLI replay, private new folders and link refusal');
   if(!process.argv.includes('--no-browser')) {
     await browserChecks();
-    console.log('ok - CSS, tracks, visible slots, eight title positions and bounds at nine widths');
+    console.log('ok - CSS, tracks, visible slots, eight title positions and bounds at nine widths, all four local fonts at actual weight and spacing');
   }
 } finally {
   fs.rmSync(root,{recursive:true,force:true,maxRetries:3});

@@ -92,6 +92,8 @@ for (let seed = 0; seed < 750; seed++) {
   different(ids(list));
   different(list.map(r => r.shape));
   different(list.map(r => r.type.family), 4);
+  const band=p=>p.type.title<450?1:p.type.title<650?2:3;
+  for(let i=0;i<3;i++)different(list.slice(i,i+3).map(band));
   for (const { id, seed, position, ...other } of list) {
     const direct = batch(seed, { from: id, count: 1, at: position });
     assert.deepEqual(direct, [{ id, seed, ...(position && { position }), ...other }]);
@@ -176,6 +178,9 @@ try {
   const before = read();
   assert(!before.includes(secret) && !before.includes(sample) && !before.includes(root));
   assert.equal(JSON.parse(before).sites.length, 5);
+  const history=JSON.parse(before).sites;
+  for(const item of history)assert([1,2,3].includes(item.weight));
+  different(history.slice(0,3).map(i=>i.weight));
   for (const r of results) {
     const replay = run([...base, '--from', r.id, '--seed', String(r.seed), '--type', '--pool', '5', '--json',
       ...(r.position ? ['--at', r.position] : [])]);

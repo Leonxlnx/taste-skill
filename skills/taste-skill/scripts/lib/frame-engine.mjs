@@ -2,6 +2,7 @@
 // content, project scan, external assets or runtime dependency.
 import './help.mjs';
 import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { writeNew } from './files.mjs';
 import { reserve } from './style-folders.mjs';
 import { index, positions, canPlace, menus } from './style-catalogue.mjs';
@@ -38,7 +39,42 @@ const siteBase = {
   A: 'justify-self: start; overflow-wrap: anywhere;'
 };
 
-export function frame(id, position) {
+// The same weights drive the printed suggestion and the working CSS.
+// Keep binary data out of the small source file the agent actually reads.
+const fonts=new Map([
+  ['assets/fonts/figtree',['Figtree','300 900']],
+  ['assets/fonts/public-sans',['Public Sans','100 900']],
+  ['assets/fonts/familjen-grotesk',['Familjen Grotesk','400 700']],
+  ['assets/fonts/instrument-sans',['Instrument Sans','400 700']]
+]);
+function typeCSS(root,parts,{family,title,menu,tracking,folder}) {
+  if(!fonts.has(folder)||family!==fonts.get(folder)[0]||
+    ![menu,title].every(n=>Number.isInteger(n)&&n>=100&&n<=900)||
+    !Number.isFinite(tracking)||tracking<-.04||tracking>0)throw Error('Use a bundled type trial.');
+  return [
+    block(root,`font-family: "${family}", system-ui, sans-serif;`),
+    block(root+' > .title',`font-weight: ${title}; letter-spacing: ${tracking?tracking+'em':'normal'};`),
+    block(root+' > .'+parts.N[0],`font-weight: ${menu}; letter-spacing: normal;`),
+    block(root+' :where(button, input, select, textarea)','font: inherit;')
+  ];
+}
+
+function fontFiles({folder,family}) {
+  const local=file=>new URL('../../'+folder+'/'+file,import.meta.url);
+  const bytes=readFileSync(local('latin.woff2')).toString('base64');
+  const css=`/* Keep OFL.txt with this file. */
+@font-face {
+  font-family: "${family}";
+  font-weight: ${fonts.get(folder)[1]};
+  font-style: normal;
+  font-display: swap;
+  src: url("data:font/woff2;base64,${bytes}") format("woff2");
+}
+`;
+  return {'font.css':css,'OFL.txt':readFileSync(local('OFL.txt'),'utf8')};
+}
+
+export function frame(id, position, type) {
   const direction=index.get(id);
   if (!direction || (position && (!canPlace(direction)||!Object.hasOwn(positions,position))))
     throw Error('Unknown opening or title position.');
@@ -58,6 +94,7 @@ export function frame(id, position) {
   };
   const nav = position ? positions[position][1] : direction.nav;
   const fragment = [
+    ...(type?['<!-- Link font.css in the document head and keep OFL.txt beside it. -->']:[]),
     '<!-- '+cue+' -->',
     '<!-- '+menus[nav]+' -->',
     '<section class="'+root.slice(1)+'">',
@@ -87,20 +124,22 @@ export function frame(id, position) {
     block(root+' :where(img, video, svg, canvas)','display: block; max-inline-size: 100%;'),
     ...main, ...extra(rules),
     '@media (max-width: '+(design.breakpoint || 760)+'px) {\n'+phone.join('\n').replace(/^/gm,'  ')+'\n}',
+    ...(type?typeCSS(root,parts,type):[]),
     block(root+' [hidden]:not([hidden="until-found"])','display: none;'),''
   ].join('\n');
   return { css, fragment, cue };
 }
 
 export function startFrames(picks) {
-  const files=picks.map(({id,position})=>{
+  const files=picks.map(({id,position,type})=>{
     const base=join('.taste-skill','start',id+(position?'-'+position:''));
-    return {base,...frame(id,position)};
+    return {base,...frame(id,position,type),assets:type?fontFiles(type):{}};
   });
-  return files.map(({base,css,fragment,cue})=>{
+  return files.map(({base,css,fragment,cue,assets})=>{
     const folder=reserve(base);
     writeNew(join(folder,'opening.css'),css);
     writeNew(join(folder,'opening.html'),fragment);
+    for(const [name,value] of Object.entries(assets))writeNew(join(folder,name),value);
     return {folder:folder.replaceAll('\\','/'),cue};
   });
 }
