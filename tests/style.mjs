@@ -101,12 +101,31 @@ for (let seed = 0; seed < 750; seed++) {
   const seen = overview(seed);
   different(ids(seen));
   assert(new Set(seen.map(o => o.family)).size >= 4);
+  assert(new Set(seen.map(o => index.get(o.id).shape)).size >= 8);
   seen.forEach(o => suggestions.add(o.id));
 }
 different([...first.keys()], 5);
 assert(Math.max(...first.values()) < 195 && Math.min(...first.values()) > 105,
   'one end of the curated list dominates the initial draw');
 assert(suggestions.size >= 24, 'a shortlist should rotate plausible approaches across projects');
+// Four neighboring variants must not make a horizontal spread four times
+// as likely as a corner treatment. Distinct compositions go first in a batch.
+const similar = 'diptych,foldout,pairing,afterimage,feature';
+const wins = new Map();
+for (let seed = 0; seed < 500; seed++) {
+  const count = seed < 12 ? 5 : 1;
+  const {picks} = style('portfolio', 'a book of prints', { media:'work', from:similar, seed, count });
+  const first = picks[0];
+  wins.set(first.id, (wins.get(first.id) || 0) + 1);
+  if (count > 1) {
+    different(picks.slice(0,2).map(p=>p.shape));
+    different(ids(picks));
+  }
+}
+assert.equal(wins.size, 5);
+assert(wins.get('feature') >= 200 && wins.get('feature') <= 300, JSON.stringify([...wins]));
+for (const [id,n] of wins) if (id !== 'feature') assert(n >= 35 && n < 100);
+console.log('ok - matching silhouettes share a chance even with four similar alternatives');
 // The same hawk used to lead five different layouts. Vary the actual
 // subject as well as the arrangement. Reproduce the result without a cache.
 for (const size of [2,3,4,5,8,100]) {

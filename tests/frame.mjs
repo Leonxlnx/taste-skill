@@ -157,10 +157,13 @@ async function mount(cases) {
       else if(desk) text='<div><strong>Morning</strong> <span>Small room</span></div><div>One place left</div>';
       else if(cls==='work'&&['proofs','shelf-life','catalogue'].includes(id))
         text=Array.from({length:6},(_,i)=>'<a href="#detail"'+(i===2?' aria-current="true"':'')+'>'+thumbnail+'</a>').join('');
+      else if(cls==='work'&&id==='sampler') text=thumbnail.repeat(4);
+      else if(cls==='work'&&id==='foldout') text=thumbnail.repeat(2);
       else if(cls==='work'&&id==='library') text=links;
       else if(cls==='work'&&id==='specimen') text='<div>Oak</div><div>Walnut</div>';
       else if(cls==='work'&&id==='measure') text='245 m';
       else text=thumbnail;
+      if(id==='steps' && cls==='title') text='Looking <span>at Edo</span>';
       el.innerHTML=text;
     }
     for (const img of root.querySelectorAll('img')) ready.push(img.decode());

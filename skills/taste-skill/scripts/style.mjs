@@ -53,9 +53,12 @@ const shape = item => index.get(item.id).shape;
 const family = item => index.get(item.id).family;
 const menu = item => item.position ? positions[item.position][1] : index.get(item.id).nav;
 const move = item => index.get(item.id).motion;
-function ordered(rows, seed, score) {
-  return rows.map(row => ({ row, rank: score(row) + key(seed, row.id) / 2 ** 32 }))
-    .sort((a, b) => b.rank - a.rank || a.row.id.localeCompare(b.row.id)).map(x => x.row);
+// Give each composition a single chance even if it has several treatments.
+// On a tie within that shape the actual IDs get a separate draw.
+function ordered(rows, seed, score, group = byId) {
+  return rows.map(row => ({ row, rank: score(row) + key(seed, group(row)) / 2 ** 32 }))
+    .sort((a, b) => b.rank - a.rank || key(seed, b.row.id) - key(seed, a.row.id) ||
+      a.row.id.localeCompare(b.row.id)).map(x => x.row);
 }
 
 // The brief fixes the task. Material removes impossible cases. Human or model
@@ -71,7 +74,7 @@ export function compatible(task, { media, single = false } = {}) {
 function propose(pool, task, options, history, seed) {
   if (options.all) return pool;
   const seen = recent(history, 4, byId);
-  const old = recent(history, 3, shape);
+  const old = recent(history, 4, shape);
   const selected = [], families = new Set(), shapes = new Set();
   const fit = r => r.tasks || (task.cues.length && r.when?.includes(task.id));
   const size = Math.min(12, pool.length);
@@ -80,7 +83,7 @@ function propose(pool, task, options, history, seed) {
     const [item] = ordered(choices, seed + '/offer/' + i, r =>
       (fit(r) && i < 6 ? 4 : 0) + (r.media && options.media && i < 4 ? 2 : 0)
       - (seen.has(r.id) ? 16 : 0) - (old.has(r.shape) ? 1 : 0)
-      - (shapes.has(r.shape) ? 5 : 0) - (families.has(r.family) ? 3 : 0));
+      - (shapes.has(r.shape) ? 8 : 0) - (families.has(r.family) ? 3 : 0), shape);
     selected.push(item);
     families.add(item.family);
     shapes.add(item.shape);
@@ -96,7 +99,7 @@ function choose(pool, history, seed) {
   const moves = recent(history, 1, move);
   return ordered(pool, seed + '/pick', r =>
     -(prior.lastIndexOf(r.id) + 1) * 24 - (shapes.has(r.shape) ? 12 : 0) -
-    (families.has(r.family) ? 4 : 0) - (menus.has(r.nav) ? 2 : 0) - (moves.has(r.motion) ? 1 : 0))[0];
+    (families.has(r.family) ? 4 : 0) - (menus.has(r.nav) ? 2 : 0) - (moves.has(r.motion) ? 1 : 0), shape)[0];
 }
 
 function place(row, requested, history, batch, seed) {

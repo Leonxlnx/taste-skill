@@ -224,17 +224,17 @@ export const siteFrames = {
     small:{N:'flex-direction: row; justify-self: stretch;'+spread,W:'display: grid; gap: .6rem;',S:'display: grid; gap: 1rem;'}
   },
   mosaic:{
-    cue:'Fit the title into one clear space between works. Run the adjoining edges right through the opening.',
-    level:[5.6,10.4],order:'TNWCS',
-    wide:['5fr 4fr 3fr','WNN/WTT/WCS','auto 1fr 1fr'],
-    narrow:[equal,'NN/TT/WW/CS','auto auto minmax(40svh, 1fr) auto'],
-    roles:{W:'Strongest piece within reach of a complete view',S:'One detail with a related color or contour'},
+    cue:'Fit the title into a horizontal opening. Carry a contour from the bottom of the first crop to the top of the second.',
+    level:[8.7,10.6],order:'NWTSC',
+    wide:['3fr 5fr 3fr','WWN/TTT/CSS','1.15fr auto 1fr'],
+    narrow:[single,'N/W/T/S/C','auto minmax(28svh, 1fr) auto minmax(23svh, .8fr) auto'],
+    roles:{W:'First crop with access to the whole work',S:'A related detail or second piece'},
     rules:{
-      page:'gap: 0; padding: 0;',T:strong+' padding: var(--space);',C:up+' padding: 0 var(--space) var(--space);',
-      N:right+' padding: 1.5rem var(--space);',
-      W:bleed,S:bleed,'W img':cover,'S img':cover
+      page:'gap: 0; padding: 0;',T:middle+strong+' padding: 1.25vw var(--space);',
+      C:down+' padding: var(--space);',N:right+up+' padding: var(--space);',
+      W:bleed,S:bleed,'W :is(img,video)':cover,'S :is(img,video)':cover
     },
-    small:{T:'padding-block: 0 1.5rem;', C:'padding: var(--space);',N:'justify-self: stretch;'+spread,S:'min-block-size: 13rem;'}
+    small:{T:'padding: var(--space);',N:'justify-self: stretch;'+spread,W:'min-block-size: 0; margin-right: 14vw;',S:'min-block-size: 0; margin-left: 21vw;'}
   },
   broadside:{
     cue:'Cut a continuous silhouette into the lower edge of a solid color. Use the same edge to align the menu.',
@@ -251,17 +251,21 @@ export const siteFrames = {
       C:'padding-right: var(--space);',A:'justify-self: start; padding-inline: var(--space);'}
   },
   foldout:{
-    cue:'Give the fold room to open. Pivot the moving page at the spine and keep a direct link to the inside.',
-    level:[5.1,10.5],order:'NTWCA',
-    wide:['3fr 2fr 3fr','NNN/WWT/WWC/WWA','auto 1fr auto 1fr'],
-    narrow:[single,'N/T/W/C/A','auto auto 1fr auto auto'],
-    roles:{W:'The printed cover, with the inside in document order',A:'Direct link to the revealed material'},
+    cue:'Open two facing pages toward the reader. Center the title over the fold. Use real inside pages.',
+    level:[4.6,8.4],order:'NTWCA',
+    wide:['1fr 2fr 2fr 1fr','.TT./NWW./.CA.','auto 1fr auto'],
+    narrow:[equal,'NN/TT/WW/CA','auto auto 1fr auto'],
+    roles:{W:'Two adjacent pages in reading order. Rotate each at its inner edge.',A:'A direct link to the inside'},
     rules:{
-      page:'perspective: 1300px;',N:spread,T:quiet+down,
-      W:'padding: min(4vw, 4rem); transform: rotate(-5deg); transform-origin: 50% 50%;',
-      'W :is(img,svg)':hung('54svh'),A:up
+      N:vertical,T:middle+quiet,
+      W:'display: flex; justify-content: center; align-items: center; perspective: 110vw;',
+      'W > *':'min-inline-size: 0; max-inline-size: 50%; transform-origin: right center; transform: rotateY(23deg);',
+      'W > :last-child':'transform-origin: left center; transform: rotateY(-23deg);',
+      'W > :only-child':'max-inline-size: 100%; transform: none;',
+      'W :is(img,svg)':'max-block-size: 61svh; object-fit: contain;',A:right
     },
-    small:{W:'padding: 1.6rem; transform: rotate(3deg);','W :is(img,svg)':hung('43svh')}
+    small:{N:'flex-direction: row; justify-self: stretch;'+spread,W:'margin-inline: calc(-1 * var(--space)); perspective: 210vw;',
+      'W :is(img,svg)':'max-block-size: 49svh;', A:up}
   },
   register:{
     cue:'Give two inks a common printing surface and keep the words off it. The overlap should explain a change.',
@@ -279,17 +283,18 @@ export const siteFrames = {
     small:{N:'justify-content: start;',A:up,'W :is(img,svg)':hung('46svh')}
   },
   feature:{
-    cue:'Bring the introduction down the outside margin to meet the foot of the lead work.',
-    level:[4.9,10.1],order:'NTACW',
-    wide:['5fr 2fr','WN/WT/WA/WC','auto 1fr auto auto'],
-    narrow:[single,'N/T/A/W/C','auto auto auto auto auto'],
-    roles:{W:'Lead photograph or a complete example',C:'A concise introduction with the byline if relevant'},
+    cue:'Match the paper to the page. Let the title cut a step into a quiet corner of the lead picture.',
+    level:[9.6,10.6],order:'NTCAW',
+    wide:['37fr 45fr 18fr','NWW/CWW/A../TT.','auto minmax(25svh, 1fr) auto auto'],
+    narrow:['3fr 2fr','NN/TT/WW/CA','auto auto minmax(48svh, 1fr) auto'],
+    roles:{W:'Full bleed view with space low on the left',C:'A short introduction or byline'},
     rules:{
-      page:'padding: 0 var(--space) 0 0; column-gap: var(--space);',N:up+' margin-top: var(--space);',
-      T:down+quiet,C:'margin-bottom: var(--space);',W:bleed,'W img':cover
+      page:'padding: 0; gap: 0; background: var(--paper, Canvas);',
+      W:bleed+' grid-row: 1 / -1;', 'W :is(img,video)':cover,
+      N:up+' padding: var(--space);',C:down+' padding: var(--space); font-size: clamp(1.1rem, 1.65vw, 2rem);',
+      A:'margin-inline: var(--space);',T:quiet+' position: relative; z-index: 1; padding: var(--space); background: var(--paper, Canvas); justify-self: start;'
     },
-    small:{page:'padding: 0;',W:'min-block-size: 55svh;',N:'margin-inline: var(--space);'+spread,
-      T:'padding-inline: var(--space);',A:'margin-inline: var(--space);',C:'margin-inline: var(--space);'}
+    small:{N:spread,W:'grid-row: 2 / 4;',T:'padding-top: 0;',C:up+' font-size: 1rem;',A:right+up+' margin-block: var(--space);'}
   },
   cutout:{
     cue:'Use a small family of physical parts. Let them describe a curve above the words without touching the letters.',
@@ -316,16 +321,17 @@ export const siteFrames = {
     small:{T:middle,C:middle,A:middle,'W :is(img,svg)':hung('47svh')}
   },
   threshold:{
-    cue:'Use the actual outline of a doorway, gate or opening. The foot of the image is a shared threshold.',
-    level:[5.4,11.8],order:'NTWCA',
-    wide:['5fr 4fr 3fr','NNN/WWW/TCA','auto 1fr auto'],
-    narrow:[single,'N/W/T/A/C','auto auto auto auto auto'],
+    cue:'Run a short title up one jamb. Put the navigation under the threshold. On a phone read across.',
+    level:[5.6,9.3],order:'TWNCA',breakpoint:900,
+    wide:['auto 1.85fr 1fr','TWC/TWA/.NN','1fr 1fr auto'],
+    narrow:[equal,'TT/WW/CA/NN','auto auto auto auto'],
     roles:{W:'View through the real entrance, including its contour', A:'Next step across the threshold'},
     rules:{
-      page:'row-gap: 1rem;',T:quiet,N:'justify-content: center;',W:down,
-      'W :is(img,svg)':hung('65svh'),A:right,C:middle
+      page:'row-gap: 1.25rem;',T:quiet+down+' writing-mode: vertical-rl; transform: rotate(.5turn); max-inline-size: min(74svh, 57vw);',
+      N:spread,W:down,'W :is(img,svg,video)':film+' max-block-size: 77svh; object-fit: contain; object-position: left bottom;', C:down,A:up
     },
-    small:{T:middle,A:middle,'W :is(img,svg)':hung('52svh')}
+    small:{T:'writing-mode: horizontal-tb; transform: none; max-inline-size: none;',
+      C:up,A:up+right,'W :is(img,svg,video)':'max-block-size: 55svh;'}
   },
   section:{
     cue:'Lay one continuous elevation across the page. Put practical information on the same ground line.',
@@ -353,17 +359,19 @@ export const siteFrames = {
     small:{N:spread,A:right,'W :is(img,svg)':hung('45svh')}
   },
   light:{
-    cue:'Isolate a tall sliver of light against a dark surface. Align the name with its edge.',
-    level:[4.1,10.5],order:'NTWCA',
-    wide:['1fr 3fr 4fr 1fr','.WN./.WT./.WC./.WA.','auto 1fr auto 1fr'],
-    narrow:[single,'N/W/T/C/A','auto 1fr auto auto auto'],
-    roles:{W:'The lit object or its real outline'},
+    cue:'Use one shaft of light. Aim its top at the name, its foot at a detail. Keep words clear of the cut.',
+    level:[3.9,10.8],order:'NTWCA',
+    wide:['1fr 3.2fr 1.3fr','NWT/.W./CWA','auto 1fr auto'],
+    narrow:['3fr 2fr','NN/WW/TT/CA','auto minmax(49svh, 1fr) auto auto'],
+    roles:{W:'Lit object or room. Adapt the cut to follow the actual light.'},
     rules:{
-      page:'padding-block: 0;',T:face(415,-.016,1.06)+down,
-      W:bleed,'W img':cover,N:up+' margin-top: var(--space);',A:up+' margin-bottom: var(--space);'
+      page:'background: var(--shade, #121414); color: var(--lit, white); padding-block: 0;',
+      T:quiet+up+' padding-top: var(--space);',N:vertical+up+' padding-top: var(--space);',
+      W:bleed+' clip-path: polygon(39% 0, 100% 0, 61% 100%, 0 100%);','W :is(img,video)':cover,
+      C:down+' padding-bottom: var(--space);',A:right+down+' margin-bottom: var(--space);'
     },
-    small:{page:'padding-inline: 0;',N:'padding-inline: var(--space);'+spread,W:'min-block-size: 49svh;',T:'padding-inline: var(--space);',
-      A:'margin-inline: var(--space);',C:'padding-inline: var(--space);'}
+    small:{N:'flex-direction: row; justify-self: stretch;'+spread,W:'margin-inline: calc(-1 * var(--space)); clip-path: polygon(21% 0, 100% 0, 79% 100%, 0 100%);',
+      T:middle+' padding-top: 0;',C:up,A:up}
   },
   courtyard:{
     cue:'Let the visitor stand in the space between two inward views. Keep one path through the gap.',
@@ -445,19 +453,22 @@ export const siteFrames = {
     }
   },
   sampler:{
-    cue:'Keep the chosen finish square to the viewer. Fan just the edges of its neighbors into view nearby.',
-    level:[6,11.5], order:'NTWCSA',
-    wide:['4fr 1fr 3fr','NTT/W.C/W.S/W.A','auto 1fr auto 1fr'],
-    narrow:[single,'T/W/S/C/A/N','auto 1fr auto auto auto auto'],
-    roles:{W:'Selected sample last in a stack of up to four',S:'Named options with visible selection',C:'The actual selected finish, size or variant'},
+    cue:'Fan real samples up from the base. Leave the selected one upright, with its options on the same baseline.',
+    level:[7.3,11],order:'NTCWSA',
+    wide:['1fr 2.4fr 1fr','TTN/C../SWA','auto auto 1fr'],
+    narrow:[equal,'NN/TT/WW/SS/CA','auto auto 1fr auto auto'],
+    roles:{W:'Up to four samples, selected last',S:'Named options with visible selection',C:'The actual selected finish, size or variant'},
     rules:{
-      T:quiet+right,N:up,W:'display: grid; place-items: center; padding: 3vw;', 'W > *':'grid-area: 1 / 1; transform-origin: 12% 89%;',
-      'W > :nth-last-child(2)':'rotate: -8deg;', 'W > :nth-last-child(3)':'rotate: -16deg;',
-      'W > :nth-last-child(4)':'rotate: -24deg;', 'W :is(img,svg)':hung('min(56svh, 36vw)'),
-      C:down,S:rail,A:up
+      page:'padding-bottom: 0;',T:quiet,N:right+up,
+      W:down+' display: grid; place-items: end center; padding-top: 4vw; clip-path: inset(-8% -18% 0);',
+      'W > *':'grid-area: 1 / 1; transform-origin: 50% 105%; max-inline-size: 35%;',
+      'W > :nth-last-child(2)':'rotate: -14deg; translate: -45% 13%;','W > :nth-last-child(3)':'rotate: 19deg; translate: 45% 22%;',
+      'W > :nth-last-child(4)':'rotate: -27deg; translate: -36% 34%;',
+      'W :is(img,svg)':hung('min(56svh, 32vw)'), 'W > :last-child':'translate: 0 3%;',
+      S:down+rail+' flex-direction: column; padding-block: var(--space);',A:down+right+' margin-block: var(--space);'
     },
-    small:{T:'justify-self: start; text-align: start;',W:'padding: 0;', 'W > :not(:last-child)':'display: none;',
-      'W :is(img,svg)':hung('47svh'), N:spread}
+    small:{N:'justify-self: stretch;'+spread, W:'padding-top: var(--space); clip-path: inset(-8% -1rem 0);','W :is(img,svg)':'max-block-size: 39svh;',
+      S:'flex-direction: row; justify-content: center; padding-block: 0;',C:up, A:up+' margin-top: 0;'}
   },
   pairing:{
     cue:'Give two related objects a shared floor. Lift the name over one object and the action under the other.',
@@ -548,16 +559,16 @@ export const siteFrames = {
     small:{W:'font-size: 6.35vw;',N:spread,A:'justify-self: start;'}
   },
   steps:{
-    cue:'Use a meaningful break in the title. Start the second phrase one step in and return to one edge on a phone.',
-    level:[8.4,11.8],order:'NTWCA',
-    wide:['1fr 2fr 1fr','NN./TTT/WCA','auto 1fr auto'],
+    cue:'Line up a small proof with the first line. Indent the second line of the title to meet it.',
+    level:[9.6,13],order:'NTWCA',
+    wide:['3fr 4fr 2fr','NN./TTW/.CA','auto 1fr auto'],
     narrow:[single,'N/T/W/C/A','auto auto auto auto auto'],
-    roles:{T:'A single heading with its second phrase in a span',W:'A small example of the claim'},
+    roles:{T:'One heading. Wrap the second phrase in a span.',W:'A small example of the claim'},
     rules:{
-      N:spread,T:strong,'T > span':'display: block; padding-inline-start: 23%;',
-      'W :is(img,svg)':hung('21svh','left'), A:right,C:up
+      N:spread,T:strong,'T > span':'display: block; padding-inline-start: 31%;',
+      W:'justify-self: end;','W :is(img,svg)':hung('37svh','right'), A:right,C:up
     },
-    small:{'T > span':'padding-inline-start: 0;',A:'justify-self: start;', 'W :is(img,svg)':hung('33svh')}
+    small:{'T > span':'padding-inline-start: 0;',A:'justify-self: start;', W:'justify-self: stretch;','W :is(img,svg)':hung('43svh','left')}
   },
   instrument:{
     cue:'Put a working specimen under the offer. Make input and output a single visual plane.',
