@@ -118,6 +118,30 @@ async function demo({js,fragment}){
   if(Math.abs(box(slot.children[0]).left-pos.left)>.5)fail('jump on reversal');
   for(const a of animations())a.finish();
   active(4);
+  // A third choice can arrive before either print has cleared the center.
+  for(const [a,b,t] of [[0,2,.07],[3,4,.34],[2,0,.62],[4,2,.8]]){
+    const old=[...row.children].findIndex(x=>x.ariaPressed==='true');
+    slot.select(a);
+    for(const f of animations()){f.pause();f.currentTime=t*f.effect.getTiming().duration;}
+    const points=[...slot.children].map(c=>box(c));
+    slot.select(b);
+    for(const f of animations()){f.pause();f.currentTime=0;}
+    for(const [i,c] of [...slot.children].entries()){
+      if(Math.abs(points[i].left-box(c).left)>.5||Math.abs(points[i].top-box(c).top)>.5)fail('jump',old,a,b,i);
+    }
+    if(animations().some(f=>f.effect.getKeyframes().length>2))fail('repeated detour');
+    const front=()=>Number(getComputedStyle(slot.children[old]).zIndex);
+    for(const x of [0,.16,.41,.8]){
+      for(const f of animations())f.currentTime=x*f.effect.getTiming().duration;
+      if(front()>0)fail('stale print',old,a,b,x,front());
+      corners();
+    }
+    for(const f of animations())f.finish();
+    active(b);
+  }
+  slot.select(4);
+  for(const a of animations())a.finish();
+  active(4);
   const number=events.length;
   row.children[1].disabled=true;
   slot.select(-1);slot.select(0.5);slot.select(1);slot.select(4);slot.select(9);
@@ -158,6 +182,14 @@ async function browserChecks(){
       poses+=result.poses;
       moves+=result.moves;
     }
+    for(const [i,key,code,number] of [[2,'Enter','Enter',13],[4,' ','Space',32]]){
+      await tab.evaluate(i=>document.querySelector('.other').children[i].focus(),i);
+      const event={key,code,windowsVirtualKeyCode:number};
+      await tab.call('Input.dispatchKeyEvent',{...event,type:'keyDown',text:number===13?'\r':' '});
+      await tab.call('Input.dispatchKeyEvent',{...event,type:'keyUp'});
+      const state=await tab.evaluate(()=>[document.activeElement.ariaPressed,document.querySelector('taste-fan').getAnimations({subtree:true}).length]);
+      assert.deepEqual(state,['true',0],code+' swaps immediately');
+    }
     await tab.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     const final=await tab.evaluate(async()=>{
       await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
@@ -169,7 +201,7 @@ async function browserChecks(){
     });
     assert.deepEqual(final,[0,0,'true']);
     assert.deepEqual(errors,[]);
-    console.log('ok - '+moves+' selections, '+poses+' poses, reversal, detach, focus and reduced motion');
+    console.log('ok - '+moves+' selections, '+poses+' poses, interruption, reversal, detach, keyboard and reduced motion');
   }finally{await browser.close()}
 }
 if(!process.argv.includes('--no-browser'))await browserChecks();
