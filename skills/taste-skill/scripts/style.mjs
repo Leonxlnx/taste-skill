@@ -115,32 +115,84 @@ function propose(pool, task, options, history, seed) {
   return ordered(selected, seed + '/show', () => 0);
 }
 
-function choose(pool, history, seed) {
-  const prior = history.slice(-4).map(byId);
-  // Vetted choices only. An unused ID outranks a familiar one. With a
-  // short list, prefer whatever was used least recently in the last four.
-  // Lower bits settle ties, with the two actual layouts ahead of styling.
+// Choose an unused ID first. On a short list prefer the least recent of the last four.
+function recency(history) {
+  const tail = history.slice(-4).map(byId);
   const seen = recent(history, 10, byId);
-  const shapes = recent(history, 4, shape);
-  const phones = recent(history, 4, phone);
-  const families = recent(history, 3, family);
-  const menus = recent(history, 4, menu);
-  const moves = recent(history, 2, move);
-  return ordered(pool, seed + '/pick', r =>
-    -(prior.lastIndexOf(r.id) + 1) * 64 - (seen.has(r.id) ? 32 : 0) -
-    (shapes.has(r.shape) ? 16 : 0) - (phones.has(phone(r)) ? 8 : 0) -
-    (families.has(r.family) ? 4 : 0) - (menus.has(r.nav) ? 2 : 0) - (moves.has(r.motion) ? 1 : 0), shape)[0];
+  return row => (tail.lastIndexOf(row.id) + 1) * 64 + (seen.has(row.id) ? 32 : 0);
 }
 
-function place(row, requested, history, batch, seed) {
-  if (requested || !canPlace(row)) return requested;
+function priority(pool, history, seed) {
+  const cost = recency(history);
+  const shapes = recent(history, 4, shape);
+  const phones = recent(history, 4, phone);
+  const families = recent(history, 4, family);
+  const menus = recent(history, 4, menu);
+  const moves = recent(history, 4, move);
+  return ordered(pool, seed + '/pick', r =>
+    -cost(r) -
+    (shapes.has(r.shape) ? 16 : 0) - (phones.has(phone(r)) ? 8 : 0) -
+    (families.has(r.family) ? 3 : 0) - (menus.has(r.nav) ? 3 : 0) - (moves.has(r.motion) ? 1 : 0), shape);
+}
+
+function placements(row, requested, history, batch, seed, required) {
+  if (!canPlace(row)) return row;
+  if (requested) return { ...row, position: requested };
   const used = new Set(batch.map(x => x.position));
   const last = recent(history.filter(x => x.position), 6, x => x.position);
   const nav = recent(history, 4, menu);
   const phones = recent(history, 4, phone);
+  // A full list may force several styles with the same wide shape later.
+  for (const other of required) phones.add(phone(other));
   const pool = Object.keys(positions).filter(id => !used.has(id)).map(id => ({ id }));
   return ordered(pool, seed + '/position', p =>
-    -(last.has(p.id) ? 4 : 0) - (phones.has(phone(p)) ? 2 : 0) - (nav.has(positions[p.id][1]) ? 1 : 0))[0].id;
+    -(last.has(p.id) ? 4 : 0) - (phones.has(phone(p)) ? 2 : 0) - (nav.has(positions[p.id][1]) ? 1 : 0))
+    .map(p => ({ ...row, position: p.id }));
+}
+
+// A greedy pick can spend the only phone order available to a second
+// desktop layout. Try candidates in draw order, reserving their two
+// layouts. Match the remaining wide shapes to different narrow orders.
+function pair(order, history, batch, left) {
+  const cost = recency(history);
+  const first = cost(order[0]);
+  const used = new Set(batch.map(phone));
+  const groups = new Map(), choices = new Set();
+  for (const row of order) {
+    const small = phone(row);
+    if (used.has(small)) continue;
+    if (!groups.has(row.shape)) groups.set(row.shape, new Set());
+    groups.get(row.shape).add(small);
+    choices.add(small);
+  }
+  const goal = Math.min(left, groups.size, choices.size);
+  let result = order[0], best = 0;
+  for (const row of order) {
+    const reserved = phone(row);
+    if (used.has(reserved) || cost(row) > first) continue;
+    const occupied = new Map();
+    function fit(wide, visited) {
+      for (const small of groups.get(wide)) {
+        if (small === reserved || visited.has(small)) continue;
+        visited.add(small);
+        if (!occupied.has(small) || fit(occupied.get(small), visited)) {
+          occupied.set(small, wide);
+          return true;
+        }
+      }
+      return false;
+    }
+    for (const wide of groups.keys()) {
+      if (occupied.size + 1 >= goal) break;
+      if (wide !== row.shape) fit(wide, new Set());
+    }
+    if (occupied.size + 1 > best) {
+      result = row;
+      best = occupied.size + 1;
+      if (best === goal) break;
+    }
+  }
+  return result;
 }
 
 // Picking a different grid can still put the same image on every page.
@@ -237,8 +289,13 @@ export function style(kind, facts, options = {}) {
       const nonce = i ? key(seed, 'draw/' + i) : seed;
       const available = rows.filter(r => !picks.some(p => r.id === p.id));
       const other = available.filter(r => !picks.some(p => r.shape === p.shape));
-      const row = fixed ? rows[0] : choose(other.length ? other : available, history, nonce);
-      const position = place(row, at, history, picks, nonce);
+      const ranked = fixed ? rows : priority(other.length ? other : available, history, nonce);
+      // Keep the first draw identical to a single draw with the same seed.
+      const required = i && count === rows.length ? available : [];
+      const order = (i ? ranked : [ranked[0]])
+        .flatMap(row => placements(row, at, history, picks, nonce, required));
+      const row = !i || fixed ? order[0] : pair(order, history, picks, count - i);
+      const { position } = row;
       const task = subject(kind, plan, input, history, nonce, i ? null : brief, row);
       picks.push(assemble(task, row, position));
       history.push({ id: row.id, ...(bins && { bin: bins[task.lead-1] }), ...(task.paint && { paint: task.paint }), ...(task.lead && { lead: task.lead }), ...(position && { position }), ...(task.type && { font: fontId(task), weight: weightBand(task.type) }) });

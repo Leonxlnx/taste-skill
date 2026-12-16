@@ -54,9 +54,26 @@ A move from left to right on a wide screen can disappear completely on a phone. 
 | 8 | 1,000 | 176 | 402 | 891 | 872 |
 | All 10–12 | 1,000 | 164 | 363 | 1,000 | 983 |
 
-Each cell counts sets out of 1,000. Desktop counts held across these runs. The phone comparisons use the CSS and selector at `ac78e787`, the revised layouts at `63eca793` and the revised selector at `c91e2937`. In the last run, moving actions onto their own row in several openings gave long links room at the cost of some repeated phone orders. To repeat an earlier run, copy the same test to that revision.
+Each cell counts sets out of 1,000. Desktop counts held across these runs. The phone comparisons use the CSS and selector at `ac78e787`, the revised layouts at `63eca793` and the revised selector at `c91e2937`. At `63501fc7`, moving actions onto their own row in several openings gave long links room at the cost of some repeated phone orders. To repeat an earlier run, copy the same test to that revision.
 
 Desktop shape is a broad label. The phone test reads the grid rows in the emitted CSS. It keeps the menu, title, main work and related work, ignores caption and action cells, and counts a role once per row. It cannot see the crop, alignment, actual size, type or motion. Five choices with three different shapes will still offer at most three shapes. Keep a wider list when the extra choices genuinely fit.
+
+## When the next choice would force a repeat
+
+A photograph can take its name in several places. A second design might need its name below the photograph. If both go in the same batch, spending that placement on the first photograph can waste a chance to see another layout. The first draw stays fixed for a given seed. For later draws the selector checks which desktop shapes can still pair with distinct phone orders.
+
+Here are the same runs with that change. Menu and motion count the suggested arrangements, before anyone builds a page.
+
+| Candidates | Five distinct phone orders | Five distinct shapes at both widths | Five menu arrangements | Five motion choices |
+| --- | ---: | ---: | ---: | ---: |
+| 5 | 551 | 311 | 331 | 122 |
+| 6 | 666 | 528 | 395 | 185 |
+| 8 | 904 | 904 | 502 | 240 |
+| All 10–12 | 988 | 988 | 666 | 408 |
+
+For the full lists at `63501fc7`, 613 batches had five menu arrangements and 274 had five motion choices. Keeping a wider range of suitable candidates matters more than fine tuning the draw. Only 311 of the shortest lists could produce five distinct shapes at both widths after the first pick.
+
+Run `node tests/field/rotation.mjs --check` to compare each batch to the first draw alone and to the reversed list. Where a shape repeats, a separate search tries all the remaining combinations, including other title positions. It also checks 810 further batches of two to eight results including scheduling, reporting and image editing.
 
 These are deliberately chosen examples for a regression check. The same examples informed the design. They cannot establish how often unrelated briefs will look alike, or tell you whether anyone will like them.
 
