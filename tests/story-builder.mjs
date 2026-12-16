@@ -2,7 +2,7 @@
 // TASTE_TEST_GSAP pointing at a trusted, already installed gsap/dist folder.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { crc32 } from 'node:zlib';
+import { unpack } from './stored-zip.mjs';
 import { Script } from 'node:vm';
 import fs from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -126,30 +126,6 @@ function checkHTML(html){
   assert(html.includes('sha256-'+createHash('sha256').update(script).digest('base64')));
   assert(!html.includes(unsafe));
   return JSON.parse(html.match(/id="project">([\s\S]+?)<\/script>/)[1]);
-}
-
-function unpack(bytes) {
-  const end=bytes.length-22;
-  const u32=n=>bytes.readUInt32LE(n),u16=n=>bytes.readUInt16LE(n);
-  assert.equal(u32(end),0x06054b50);
-  let pt=u32(end+16);
-  assert.equal(pt+u32(end+12),end);
-  const result={};
-  for(let n=0;n<u16(end+10);n++){
-    assert.equal(u32(pt),0x02014b50);
-    const local=u32(pt+42),length=u16(pt+28),size=u32(pt+20);
-    const file=bytes.subarray(pt+46,pt+46+length).toString('utf8');
-    assert.equal(u32(local),0x04034b50);
-    assert.equal(bytes.subarray(local+30,local+30+length).toString('utf8'),file);
-    assert(!Object.hasOwn(result,file));
-    const content=bytes.subarray(local+30+length,local+30+length+size);
-    assert.equal(crc32(content),u32(pt+16),file);
-    assert.equal(crc32(content),u32(local+14),file);
-    result[file]=content.toString('utf8');
-    pt+=46+length;
-  }
-  assert.equal(pt,end);
-  return result;
 }
 
 async function cliChecks(){

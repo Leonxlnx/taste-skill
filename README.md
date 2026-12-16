@@ -111,7 +111,7 @@ cd taste-26
 node tools/pack.mjs
 ```
 
-For a new project, unpack the resulting `.taste-skill/design-taste-frontend-2.6.0.zip` and point your agent at its `SKILL.md`. This small build contains the current instructions, writing guide, style selector, ten short design guides, local browser review, optional fonts and licenses. No global installation, account, API key or package install is required. The full clone also contains the earlier kit, assets, sub-skills and Claude Stop hook. You can point an agent directly at `skills/taste-skill/SKILL.md` there. Existing 2.5 kit builds should use the full clone.
+For a new project, unpack the resulting `.taste-skill/design-taste-frontend-2.6.0.zip` and point your agent at its `SKILL.md`. This small build contains the current instructions, writing guide, style selector, ten short design guides, offline design tools, local browser review, optional fonts and licenses. No global installation, account, API key or package install is required. The full clone also contains the earlier kit, assets, sub-skills and Claude Stop hook. You can point an agent directly at `skills/taste-skill/SKILL.md` there. Existing 2.5 kit builds should use the full clone.
 
 For writing on its own, unpack `.taste-skill/taste-copywriting-2.6.0.zip` and point your agent at the included `SKILL.md`. This package contains [Taste Copywriting](skills/taste-copywriting/SKILL.md) and its license. It needs no browser or scripts. The design package already includes the same writing guide.
 
@@ -269,6 +269,18 @@ Open the new `.taste-skill/story/<id>/index.html`. Edit the sequence, try a diff
 - For motion, try the preview with one or two local images. Set a pivot or draw a route. The pictures stay in the tab. Put your own art in `transition.html`, set the aspect ratio in `transition.css` and load `transition.js` once with `defer`. Keep text, controls and essential information outside the moving layers.
 - A site follows native scroll. A dashboard follows `data-state="before"` or `"after"` on the illustrated result. Reduced motion shows the current result immediately. For a route change, dispatch a `taste:detach` event on the section before unmounting it.
 - Add `--gsap` to reuse GSAP and, on sites, [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) if your project exposes them on `window`. The builder includes a native fallback and downloads no libraries.
+
+**Draw a character that reacts to a control.** The [motion editor](skills/taste-skill/scripts/mascot.mjs) comes with six original drawings. Each has a different action. The first command lists them. The second draws from a shortlist. The third uses [your own art](skills/taste-skill/subskills/character/drawing.md).
+
+```bash
+node "<skill>/scripts/mascot.mjs"
+node "<skill>/scripts/mascot.mjs" --from shell,mole
+node "<skill>/scripts/mascot.mjs" --drawing art.json --rive
+```
+
+Open `.taste-skill/mascot/<id>/index.html`. Edit colors, drag parts and change the timing of each pose. Save Drawing JSON to keep working later. Try the action in `example.html`. The web export uses an inline SVG and a small script. It responds to a real control, follows reduced motion and can reuse GSAP. Keep the action and label usable on their own.
+
+`--rive` also writes editable [Rive](https://rive.app/docs/cli/getting-started) source with a state machine. The app controls selection. For a clickable prototype, add `--tap`. There is no compiled .riv file in either export.
 
 **Get a single brief analysis.** The original direction tool is also available.
 

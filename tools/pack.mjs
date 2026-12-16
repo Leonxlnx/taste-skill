@@ -31,6 +31,9 @@ for (const family of [
 for (const file of [
   'library/directions.json', 'library/styles.json',
   'scripts/direct.mjs', 'scripts/look.mjs', 'scripts/style.mjs',
+  'subskills/character/drawing.md', 'scripts/mascot.mjs',
+  ...['rig', 'svg', 'player', 'stage', 'studio', 'rive', 'routes',
+    'flight', 'swim', 'metal', 'forest', 'fold', 'marks'].map(s => 'scripts/lib/mascot-' + s + '.mjs'),
   'scripts/paint.mjs', 'scripts/lib/paint-engine.mjs', 'scripts/lib/paint-roles.mjs',
   'scripts/lib/paint-css.mjs', 'scripts/lib/paint-source.mjs', 'scripts/lib/paint-board.mjs',
   'scripts/gradient.mjs', 'scripts/lib/gradient-engine.mjs', 'scripts/lib/gradient-board.mjs',

@@ -5,9 +5,11 @@ description: Use with a character direction in Taste Skill when an original draw
 
 # Character and illustration
 
-Give the figure one verb from the task. Draw at final size. A bird might lift a saved print into the selection. The count and saved state must work even when the bird is hidden.
+Give the figure one verb from the task. Draw at final size. When the figure is hidden, the control and its label must still tell you what changed.
 
-**Design three poses.** Establish the resting silhouette. Sketch the moment of contact and the settled result. Keep the planted foot or hinge still. Let the eyes find the destination before the body moves. Offset a loose detail by a few frames. Use one small adjustment on arrival. Test in one color first.
+**Draw for this project.** Establish the resting silhouette. Sketch the moment of contact and the settled result. Keep the planted foot or hinge still. Let the eyes find the destination before the body moves. Offset a loose detail by a few frames. Use one small adjustment on arrival. Test in one color first.
+
+For an editable start, run `node "<skill>/scripts/mascot.mjs"` to see which actions fit. Draw once from compatible IDs with `--from id,id`. Open the resulting `index.html`. Change the silhouette and timing to suit the brand. Bring your own paths with `--drawing art.json`. [Drawing format and Rive export](drawing.md).
 
 **Bind it to the task.** Start the reaction on a real state change. Interrupt from the current pose on a second action. Return the prop on undo. Keep a blocked or failed transition distinct. Avoid idle bouncing. Reserve space so the figure never covers controls, focus rings, reading or the pointer.
 
