@@ -38,7 +38,7 @@ Outside dashboards, add `--image file.jpg` per trusted still for colors. On full
 
 Read the named guide. Fill the drawn HTML and CSS in your stack. Keep the subject, title and menu positions at both sizes. Drop unused slots.
 
-Without Node, sketch both sizes privately.
+Without Node, sketch both sizes privately. On a tall phone, turn a long plan upright, redraw the scene or bring the next example into view. Keep related items close.
 
 ## Build
 

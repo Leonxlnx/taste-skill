@@ -139,7 +139,7 @@
     "hint": "Two passes of ink make a picture",
     "opening": "Use the space between two lines of type for overlapping shapes from the subject. Where two inks cross, use the color they make together.",
     "turn": "Bring the shapes into register at a recognisable detail. Show how that detail changes the printed result. Keep the copy still.",
-    "phone": "Make the gap a full line and keep letters clear. Start aligned for reduced motion."
+    "phone": "Let the two inks meet on a diagonal between the lines. Keep letters clear. Start aligned for reduced motion."
   },
   {
     "id": "feature",
@@ -181,7 +181,7 @@
     "hint": "A collage of different parts of one subject",
     "opening": "Cut out two or three parts of the subject or draw their contours. Place them in a shallow arc around a short title. Use a solid ground.",
     "turn": "Bring the parts together in their real positions. Show the assembly in use and follow it with the most important limit.",
-    "phone": "Use fewer parts. Give the full assembly a clean horizontal footprint beneath the heading."
+    "phone": "Lift one part above the others. Leave room for the whole object to come together near the action."
   },
   {
     "id": "stencil",
@@ -223,7 +223,7 @@
     "hint": "A side view with an interior worth showing",
     "opening": "Draw the outside in one continuous side view on a saturated ground. Let the menu sit beside the entrance. Set the name just below ground level. Omit ornamental measurements.",
     "turn": "Expose one working interior. Look at that part closely, then show how to reach or use it within the whole.",
-    "phone": "Show the whole outline first. Set the name just underneath, with facts and links side by side. Magnify one detail on request."
+    "phone": "Keep the outline whole. Add sky or open up the rooms below ground. Set the name just underneath, facts and links side by side."
   },
   {
     "id": "terrain",
@@ -236,7 +236,7 @@
     "hint": "A real route through places or ordered steps",
     "opening": "Run the route across the opening. Use line width or texture only for a real distinction. Put a plain offer at the origin and a single action at the destination.",
     "turn": "Trace the route to a meaningful stop. Switch from the overview to the view from that point. Provide an ordinary ordered route alongside.",
-    "phone": "Start at the meaningful turn and shorten the path. Keep a legible route in text. Never require map gestures."
+    "phone": "Run the route up the screen. Redraw slopes and landmarks upright. Keep a text route. No required gestures."
   },
   {
     "id": "light",
@@ -279,7 +279,7 @@
     "hint": "A small world viewed from above",
     "opening": "Build a simple overhead scene with a common floor and consistent shadows. Place the short offer along its front edge. Use a cut-paper plan when no model exists.",
     "turn": "Follow one working piece as it leaves the scene for a full-size demonstration. Return it to its original place with the changed state visible.",
-    "phone": "Show the working piece at rest first. Keep other pieces as context. Use named controls instead of a required spin."
+    "phone": "Turn a long plan upright. Name the parts when left and right change. Keep one set of controls."
   },
   {
     "id": "sightline",
@@ -293,7 +293,7 @@
     "hint": "A long view toward one distant destination",
     "opening": "Let two edges meet near the center. Keep the destination clear. Ground a short offer on the left. Set the action on the path below the meeting point.",
     "turn": "Bring the distant subject near. Exchange the surrounding view for one close fact about reaching or using it. A second still at the same angle works.",
-    "phone": "Protect the meeting point from the menu. Move both groups of text under the scene and align them on the same side."
+    "phone": "Keep the meeting point clear. Continue the path down to the action. Move text below the view."
   },
   {
     "id": "balance",
@@ -406,7 +406,7 @@
     "hint": "One sentence interrupted by its evidence",
     "opening": "Break a plain heading at a natural pause. Give the object or output that space. Set the whole sentence in one weight and preserve reading order.",
     "turn": "Slide the object into the next demonstration as the text passes. Return to a short answer in one column before another large line.",
-    "phone": "Keep the sentence whole in source order. Put the example by the explanation."
+    "phone": "Keep the sentence whole in source order. Fit the example around the words it explains."
   },
   {
     "id": "playbill",
@@ -419,7 +419,7 @@
     "hint": "A public notice with one decisive date, place or name",
     "opening": "Set the organizer in a narrow upright column and the name of the event or work beside it at poster size. Include a real date or location in the composition.",
     "turn": "Use the position of that fact to start a timetable or project record. Let the type fall back to reading size. Close with availability or contact.",
-    "phone": "Lay the spine horizontally. Keep date, location and action in one cluster. Use native numerals and full words."
+    "phone": "Lay the spine flat. Give the name its own line. Keep date, location and action together. Use native numerals."
   },
   {
     "id": "manifest",
@@ -445,7 +445,7 @@
     "hint": "A verified measurement or time that decides a choice",
     "opening": "Make the useful amount and its unit the largest type in an otherwise quiet opening. Keep the named offer and any condition close. Align figures with tabular numbers.",
     "turn": "Extend the measure to its actual range or time span. Show the decision at the boundary. Keep each price with its terms.",
-    "phone": "Keep number and unit together. Move any qualifying words directly underneath and replace a long scale with named endpoints."
+    "phone": "Stand a long scale up. Place the number and unit at the end of the mark. Keep the condition close."
   },
   {
     "id": "script",
@@ -595,7 +595,7 @@
     "hint": "A live example with a visible cause and effect",
     "opening": "Place a working sample across the bottom of the view under a short name. Use one precise accent for what changes and native controls for the rest.",
     "turn": "Trace one change from the input into the actual result. Resolve to a much smaller explanation of the affected value, then one real limit.",
-    "phone": "Put the output immediately above its control. Keep both in view while editing, with a clear way to reset."
+    "phone": "Keep the output above its control. Stand the display upright when details get small. Keep reset in reach."
   },
   {
     "id": "afterimage",
@@ -635,7 +635,7 @@
     "hint": "Sound, time or sequence shown with a playhead",
     "opening": "Set a long visual track of real events or frames across the lower view. Place a short ordinary title above its first significant point. Keep the current frame large.",
     "turn": "Keep the chosen instant aligned as the view opens to its transcript or contents. Support seeking without autoplay. Follow with the complete output.",
-    "phone": "Trade the long track for one current item, a short range and previous or next controls. Keep time and text together."
+    "phone": "Enlarge the chosen frame. Keep the time and caption together. Use a short range and previous or next controls."
   },
   {
     "id": "window",
@@ -649,7 +649,7 @@
     "hint": "A functional output on a compact work surface",
     "opening": "Start at the result, large on the left. Attach one narrow strip of real tools. Give a short human explanation the remaining width. Skip imitation window chrome.",
     "turn": "Turn the work surface to expose the input responsible for the result. Follow with a simple full-width worked example that preserves the edit.",
-    "phone": "Lead with the result, put the input below it and let the explanation follow. A button can show the reverse with no 3D."
+    "phone": "Show the result at working size. Put the input just below. Keep the same edit when the screen turns."
   },
   {
     "id": "field",
@@ -761,7 +761,7 @@
     "hint": "A tiny stage for a precise visual demonstration",
     "opening": "Give an original performer a wide stage inside a flat field. Put a plain title on the lower edge. Use clear silhouettes and a single prop.",
     "turn": "Let a prop leave the stage and become the first real example. Follow with a full-width answer, then a miniature return at a meaningful state change.",
-    "phone": "Put the prop just below the name. Keep its silhouette clear of links in the next view."
+    "phone": "Place the prop above or below the performer. Let both fill the space between the name and controls."
   },
   {
     "id": "peek",
