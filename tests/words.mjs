@@ -97,8 +97,9 @@ async function measure(tab,read,sizes,labels=words) {
     document.body.offsetWidth;
     await document.fonts.ready;
   },labels);
-  for(const width of sizes){
-    await tab.call('Emulation.setDeviceMetricsOverride',{width,height:width<600?760:820,mobile:false,deviceScaleFactor:1});
+  for(const size of sizes){
+    const [width,height]=Array.isArray(size)?size:[size,size<600?760:820];
+    await tab.call('Emulation.setDeviceMetricsOverride',{width,height,mobile:false,deviceScaleFactor:1});
     const result=await tab.evaluate(()=>{
       const broken=[];
       for(const node of document.querySelectorAll('h1,nav a,.context,button')){
@@ -200,6 +201,14 @@ async function browser() {
     const pick=picks.find(p=>p.id==='portrait');
     await editor(tab,f=>fs.readFileSync(join(root,pick.start.folder,f),'utf8'));
   });
+  // A single vertical word can fit at portrait height, then split between
+  // letters when the user turns the phone without crossing the breakpoint.
+  const short={title:'Palmenhaus',context:'Offen bis 18 Uhr.',menu:['Park','Anfahrt'],action:'Eintritt'};
+  fs.writeFileSync(join(root,'labels.json'),JSON.stringify({...short,lang:'de'}));
+  const vertical=JSON.parse(await run([...args,'--from','threshold','--words','labels.json','--json'])).picks[0];
+  const read=f=>fs.readFileSync(join(root,vertical.start.folder,f),'utf8');
+  assert.doesNotMatch(read('opening.css'),/horizontal-tb/);
+  await pictureLab(tab=>measure(tab,read,[[320,700],[680,320],[900,460],[901,380],[1180,340],[1680,550]],short));
   // Three different reasons for allocating another row. Check the
   // exported page with real controls, including widths the fitter never saw.
   for(const [ids,labels,at] of [
@@ -229,7 +238,7 @@ async function browser() {
   const fragment=fs.readFileSync(join(root,ledger.start.folder,'opening.html'),'utf8');
   assert.match(fragment,/>Page views by source<\/h1>/);
   assert.ok(fs.existsSync(join(root,ledger.start.folder,'table.js')));
-  console.log('ok - 14 independent page checks at 29 widths, editor, downloads, dashboard');
+  console.log('ok - 14 page checks at 29 widths, six vertical type checks, editor, downloads, dashboard');
 }
 try{
   await plain();

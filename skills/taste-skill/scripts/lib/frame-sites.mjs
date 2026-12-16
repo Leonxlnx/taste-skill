@@ -343,16 +343,18 @@ export const siteFrames = {
   },
   threshold:{
     cue:'Use a short name. If it wraps, set it horizontally above the opening.',
-    level:[5.6,9],order:'TWNCA',breakpoint:900,
+    // Cap vertical type by viewport height. Keep its one-word measure
+    // proportional to the face when a phone turns sideways.
+    level:[5.6,9],heightLimit:10,order:'TWNCA',breakpoint:900,
     wide:['auto 1.85fr 1fr','TWC/TWA/.NN','1fr 1fr auto'],
     narrow:['auto 1fr 1fr','TWW/TCC/TAA/NNN','1fr auto auto auto'],
     roles:{W:'View through the real entrance, including its contour', A:'Next step across the threshold'},
     rules:{
-      page:'row-gap: 1.25rem;',T:quiet+down+' writing-mode: vertical-rl; transform: rotate(.5turn); max-inline-size: min(74svh, 57vw);',
+      page:'row-gap: 1.25rem;',T:quiet+down+' writing-mode: vertical-rl; transform: rotate(.5turn); max-inline-size: 7em;',
       N:spread,W:down,'W :is(img,svg,video)':film+' max-block-size: 77svh; object-fit: contain; object-position: left bottom;', C:down,A:up
     },
     small:{
-      page:'padding-inline-end: 0;',T:up+'max-inline-size: min(68svh,105vw);', A:up,
+      page:'padding-inline-end: 0;',T:up, A:up,
       'W :is(img,svg,video)':'max-block-size: 59svh; object-position: right bottom;',
       C:up+'padding-right: var(--space);', N:'padding-right: var(--space);'
     }

@@ -107,7 +107,8 @@ export function frame(id, position, type) {
   ].join('\n');
 
   const layer = (k,g) => g[1].includes(k) ? 'grid-area: '+parts[k][0]+';' : 'grid-area: 1 / 1 / -1 / -1;';
-  const head = (size,narrow) => desk ? 'font-size: clamp(1.25rem, 1rem + .65vw, 1.8rem);' : `font-size: clamp(${narrow?'1.65':'1.9'}rem, ${size}vw, ${Math.max(3,Math.round(size*1.35))}rem);`;
+  const fluid = size => design.heightLimit ? 'min('+size+'vw, '+design.heightLimit+'svh)' : size+'vw';
+  const head = (size,narrow) => desk ? 'font-size: clamp(1.25rem, 1rem + .65vw, 1.8rem);' : `font-size: clamp(${narrow?'1.65':'1.9'}rem, ${fluid(size)}, ${Math.max(3,Math.round(size*1.35))}rem);`;
   const main = keys.map(k=>block(target(k),[layer(k,wide),base[k],k==='T'?head(level[0],false):'',
     inline(k,rules)].filter(Boolean).join(' ')));
   const extra = map => Object.entries(map).filter(([k])=>k!=='page'&&k.length>1).map(([k,v])=>block(target(k),v));
