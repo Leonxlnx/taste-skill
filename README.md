@@ -174,7 +174,7 @@ For the 2.6 preview, run the browser check directly. The Claude hook applies onl
 <details>
 <summary>From a clone, linked instead of copied</summary>
 
-`./install.sh` symlinks the skill into Claude Code (`--codex` for Codex, `--all-agents` for both), so a `git pull` updates it in place. On Windows (Git Bash) it makes a real link, or a directory junction when symlinks are not allowed, and it reports an older copied folder instead of skipping it silently.
+From a clone, `./install.sh` links both design and copywriting into Claude Code. Use `--codex` for Codex or `--all-agents` for both. Run `./install.sh --list` to see the names. To link just one skill, append its name. For example, `./install.sh --codex design-taste-frontend` links the design skill. `./install.sh --codex --uninstall design-taste-frontend` removes that link. Git Bash can use a directory junction on Windows. Local folders and links to other checkouts stay in place.
 
 </details>
 
@@ -240,7 +240,7 @@ Open `.taste-skill/gradient/study/index.html`. Edit the colors, drag the light o
 
 Use `--at` only for text. The tool reserves a flat area at each size and reports the [contrast ratio](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) of black or white against that area. Keep the letters inside its bounds. Check the real type and any overlapping content on both screens. The sample text and guides stay out of the images.
 
-**Choose one direction that fits.** The [style selector](skills/taste-skill/scripts/style.mjs) starts with the task and material. It samples up to twelve compatible ideas from [56 site and 20 dashboard directions](skills/taste-skill/library/styles.json). Use `--all` for the whole matching set or `--single` for one supplied work. Keep about five that the actual brief and material support. A shortlist can be shorter when the job is specific.
+**Choose one direction that fits.** The [style selector](skills/taste-skill/scripts/style.mjs) starts with the task and material. It gives priority to forms the brief names, such as a foldout, and samples up to twelve compatible ideas from [56 site and 20 dashboard directions](skills/taste-skill/library/styles.json). Use `--all` for the whole matching set or `--single` for one supplied work. Keep about five that the actual brief and material support. A shortlist can be shorter when the job is specific.
 
 ```bash
 node "<skill>/scripts/style.mjs" portfolio "Alpine photo essays for magazine editors" --media photo
@@ -251,7 +251,30 @@ The second command draws one of your picks. Order is irrelevant. On a fresh site
 
 **Start with real material.** `--start` writes `opening.html` and `opening.css` to a new folder under `.taste-skill/start/` for each draw. Open both as source. The HTML comments identify the slots to fill. With `--type`, link `font.css` alongside `opening.css` and keep `OFL.txt`. The font file includes the encoded face and a `.ts-title` class for custom layouts. The opening stylesheet applies the same weights and spacing directly. Move the fragment and styles into your stack, keep the heading, subject and navigation in the suggested relationship, then try the narrow view. Remove any slot the brief does not need and adjust the grid with it. Supply the actual words, colors, images and behavior. A dashboard gets a task surface, with space for the controls and evidence that belong together.
 
+**Check the real title.** Add `--title "Field recordings"` to a `--start --type` draw or save your public labels as UTF-8 JSON and use `--words labels.json`. Only the title is required.
+
+```json
+{
+  "title": "Field recordings",
+  "lang": "en",
+  "context": "Birds of the Wadden Sea",
+  "menu": ["Recordings", "About"],
+  "action": "Play the oystercatcher"
+}
+```
+
+Open `proof.html` in Chrome or Edge. It checks 15 widths and lets you change the words, compare line breaks and download the HTML and CSS. The proof keeps all the labels. The fragment keeps the title and any context with a slot. Add your own image, links and working controls. With a supplied face, pass `--media type` and omit `--type`. That preview uses a system font. Check again in your face.
+
+Two layouts include code you can use if it suits the task.
+
+- For `foldout`, link `paper.css` and defer `paper.js`. Wrap 2–12 image links in `<taste-paper>`. For a single panorama, use one image link in `<taste-paper panels="auto">`. Give every image its size and alternative text. Check the folds at phone width.
+- For `ledger-room`, give the scroll area an accessible name. Use table headers and a caption. If there are controls in the cells, defer `table.js` so they stay in view when you tab past the first column.
+
 **Use a picture in the draw.** If the color is open, add `--image hill.webp` to a `--start` draw with `--media photo` or `--media work` outside dashboards. Repeat `--image` for up to 24 equally strong subjects in source order. The number of pictures sets the pool. A small file size bucket helps recognize repeat picks when order changes. Different files can share a bucket and a new export may change it. Only the chosen stills are sampled. Use trusted JPEG, PNG, WebP or AVIF files up to 12 MiB and 50 MP each. The colors go in `opening.css`. The start contains no image or filename. For a full scene, apply the colors alongside or after it. Keep supplied brand colors.
+
+With `--title` or `--words`, a full photo layout can also test text colors against the centered crop at 20 screen sizes. Reload the selected photo in `proof.html` when editing. Verify the final crop after adding your own controls.
+
+If you have equally suitable subjects but no files yet, give `style.mjs` their count in source order with `--pool 3` (2–100, outside dashboards). It favors leads outside the last four picks when possible. Keep these numbers off the page.
 
 The local draw keeps up to ten sets of style, position, lead, size bucket, color role, font and heading weight IDs each for sites and dashboards in the [temporary folder](SECURITY.md). Use `--fresh` or `TASTE_SKILL_RECENT=off` to skip this. A seed such as `--seed 17` also skips recent choices and repeats a run. Keep the same facts, material and flags.
 
@@ -268,6 +291,7 @@ Open the new `.taste-skill/story/<id>/index.html`. Edit the sequence, try a diff
 - For a site, adapt `body.html` and `body.css` after the opening. Full sites start with at least eight sections. A dashboard gets four states to test on the same screen. A custom notes file sets its own length.
 - For motion, try the preview with one or two local images. Set a pivot or draw a route. The pictures stay in the tab. Put your own art in `transition.html`, set the aspect ratio in `transition.css` and load `transition.js` once with `defer`. Keep text, controls and essential information outside the moving layers.
 - A site follows native scroll. A dashboard follows `data-state="before"` or `"after"` on the illustrated result. Reduced motion shows the current result immediately. For a route change, dispatch a `taste:detach` event on the section before unmounting it.
+- To move a subject from one section into another, run `story.mjs` with `--carry`. A few site directions include it automatically. Try `carry.html`, then adapt `carry-template.html`. Mark text and controls with `data-carry-keep`. Include both stills for narrow spaces and reduced motion.
 - Add `--gsap` to reuse GSAP and, on sites, [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) if your project exposes them on `window`. The builder includes a native fallback and downloads no libraries.
 
 **Draw a character that reacts to a control.** The [motion editor](skills/taste-skill/scripts/mascot.mjs) comes with six original drawings. Each has a different action. The first command lists them. The second draws from a shortlist. The third uses [your own art](skills/taste-skill/subskills/character/drawing.md).
@@ -304,7 +328,7 @@ Open the new `index.html` under `.taste-skill/poster/`. Compare the word breaks 
 
 This tool uses the Latin subset of [Anybody](https://github.com/Etcetera-Type-Co/Anybody) by The Anybody Project Authors, bundled from [Fontsource](https://fontsource.org/fonts/anybody/about) 5.3.1 with its [license](skills/taste-skill/assets/poster/anybody/OFL.txt). Its width axis changes letter shapes. Text remains selectable and wraps if the measured setting fails. Use Chrome or Edge to set new type.
 
-**Try a typeface on your own words.** For a new identity using Latin text, add `--type` to the same direction command. It suggests one local variable font and starting weights for the title and navigation. For display text it suggests letter spacing for that face and weight. Try it on your actual words at both sizes. Keep menus, dashboards, data and UI previews at native spacing. Copy the named folder from the skill into the project with its `OFL.txt`. Load its `font.css` and set `font-family` to the suggested name with a suitable fallback. The CSS declares the face and leaves your components alone. Check actual characters, numbers, line breaks and navigation labels. Keep supplied fonts. With `--media type` the extra suggestion is silent.
+**Try a typeface on your own words.** For a new identity using Latin text, add `--type` to `direct.mjs`. It suggests one local variable font and starting weights for the title and navigation. For display text it suggests letter spacing for that face and weight. Try it on your actual words at both sizes. Keep menus, dashboards, data and UI previews at native spacing. Copy the named folder from the skill into the project with its `OFL.txt`. Load its `font.css` and set `font-family` to the suggested name with a suitable fallback. The CSS declares the face and leaves your components alone. Check actual characters, numbers, line breaks and navigation labels. Keep supplied fonts. With `--media type` the extra suggestion is silent.
 
 The `title-spacing` hint in `look.mjs` compares a large heading to the spacing in the generated `font.css` for the same family. If it is tighter, try the original spacing and find a better break or size. Keep deliberate lettering that reads well at both widths.
 
@@ -314,9 +338,9 @@ The optional faces are [Figtree](https://fontsource.org/fonts/figtree), [Instrum
 
 Use `--media` for supplied material. With no assets, `--invent` gives a starting point for an open product shape, an industry-neutral software example or a portfolio graphic study the client explicitly requested. Label proposals as proposals. The options are mutually exclusive. Leave both out when the subject is set but the source material is missing. A folding bicycle still needs to fold.
 
-For equally strong subjects, add `--pool 3` with the actual count in brief or contact sheet order (2–100, outside dashboards). The draw avoids the last four lead numbers when there are at least five choices. With fewer, it shortens that window. Use this only when any of those subjects can tell the story. For example, `portfolio "three new poster and ticket designs" --invent --pool 3` also gives each proposal one different way to make the artwork. For a longer list it covers the lead and the next two, wrapping around. Use the numbers to match the brief. Keep them off the page.
+With `direct.mjs`, use `--pool` for equally strong subjects. For example, `portfolio "three new poster and ticket designs" --invent --pool 3` gives each proposal one way to make the artwork. For a longer list it covers the lead and the next two, wrapping around.
 
-The working directory varies the framing. No history is stored. Repeat from the same directory to reproduce the suggestion, use the same `--seed 17` in different folders to compare, or add `--variant 1` for an alternative. The builder can discard an idea that misses the point. New builds use the project’s own markup, assets and styling.
+`direct.mjs` uses the working directory to vary the framing. No history is stored. Repeat from the same directory to reproduce the suggestion, use the same `--seed 17` in different folders to compare, or add `--variant 1` for an alternative. The builder can discard an idea that misses the point. New builds use the project’s own markup, assets and styling.
 
 For several jobs in sibling folders add `--series 1`, then `--series 2` and so on. Within one family of views, such as the ten photographic openings, the first ten positions use different arrangements. With `--type` on open website designs, twelve consecutive positions try all four faces at three title weights each. Data, UI and dashboard work keeps a steady weight. Equally suitable leads cycle when exhausted. The tool still matches the subject and the visitor's task first. For unrelated directories use one shared `--seed` with the positions. No previous job or list of prompts needs to be saved. Independently generated pages can still look similar. Compare what the builders actually made.
 
@@ -448,7 +472,7 @@ These are available in the full repository. The default 2.6 workflow above can r
 | Tool | What it does |
 | --- | --- |
 | `scripts/start.mjs` | Deals a palette and a Google Fonts pairing for the page kind and prints the `<head>` links and `:root` tokens. |
-| `assets/layout/deal.mjs` | Deals one of eleven tested hero layouts; `assets/layout/check.mjs` checks it with long-headline stress tests. |
+| `assets/layout/deal.mjs` | Chooses an opening from the full kit. Use `assets/layout/check.mjs` to test long headlines. |
 | `scripts/photos.mjs` | Deals vetted photographs by trade, enforces image weight and writes the one footer credit line. |
 | `scripts/icons.mjs` | Resolves real brand and interface icons into local SVG files. |
 | `scripts/effects.mjs`, `scripts/moments.mjs` | Deal shader grounds for tech, gaming and software pages, and the moments for every kind. |

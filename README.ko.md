@@ -115,6 +115,8 @@ node tools/pack.mjs
 
 문구만 작성할 때는 `.taste-skill/taste-copywriting-2.6.0.zip`의 압축을 풀고 에이전트에 `SKILL.md` 파일의 위치를 알려 주세요. [Taste Copywriting](skills/taste-copywriting/SKILL.md)은 브라우저나 스크립트 없이 사용할 수 있습니다. 디자인 패키지에도 같은 작성 지침이 들어 있습니다.
 
+브라우저에서 [예제 두 개](examples/v2.6/README.md)를 직접 사용해 보려면 `node tools/pack.mjs --demos`를 실행하세요. `.taste-skill/taste-demos-2.6.0.zip`의 압축을 풀고 HTML 파일 하나를 여세요.
+
 ## 설치
 
 아래의 일반 설치 명령은 정식 배포 버전용입니다. 2.6을 미리 사용하려면 위의 절차에 따라 `v2.6` 브랜치를 받으세요.
@@ -137,7 +139,7 @@ Claude Code 안에서 다음 명령을 실행하세요. 스킬에는 `taste-skil
 /plugin install taste-skill@taste-skill
 ```
 
-`/plugin update`로 나중에 업데이트할 수 있습니다. claude.ai에서는 **Customize > Plugins > Manage marketplaces**에서 저장소(`https://github.com/Leonxlnx/taste-skill`)를 마켓플레이스로 추가한 뒤 taste-skill을 설치하세요. 저장소 zip 파일은 업로드할 수 없습니다. claude.ai는 최대 30MB, 200개 파일까지만 받지만 이 스킬은 약 40MB, 2,000개가 넘는 파일로 되어 있습니다.
+`/plugin update`로 나중에 업데이트할 수 있습니다. claude.ai에서는 **Customize > Plugins > Manage marketplaces**에서 저장소(`https://github.com/Leonxlnx/taste-skill`)를 마켓플레이스로 추가한 뒤 taste-skill을 설치하세요. 경량 패키지에는 전체 키트의 템플릿, 미디어 자료, Stop 훅이 포함되지 않습니다.
 
 </details>
 
@@ -171,7 +173,7 @@ pi install git:github.com/Leonxlnx/taste-skill
 <details>
 <summary>복제한 저장소에서 복사 대신 링크로 연결하기</summary>
 
-`./install.sh`는 Claude Code에 스킬의 심볼릭 링크를 만듭니다. Codex에는 `--codex`, 둘 다 연결하려면 `--all-agents`를 사용하세요. 이후 `git pull`만 실행하면 연결된 스킬도 업데이트됩니다. Windows(Git Bash)에서는 실제 링크를 만들고, 심볼릭 링크가 허용되지 않으면 디렉터리 정션을 사용합니다. 이전에 복사해 설치한 폴더가 있으면 조용히 건너뛰지 않고 알려 줍니다.
+`./install.sh`는 디자인과 글쓰기 스킬을 모두 Claude Code에 연결합니다. Codex에 연결할 때는 `--codex`를, 두 에이전트에 모두 연결할 때는 `--all-agents`를 추가하세요. `./install.sh --list`에서 이름을 확인하고 한 가지만 지정할 수도 있습니다. 예를 들어 `./install.sh --codex --uninstall taste-copywriting`은 Codex에 연결된 글쓰기 스킬의 링크만 제거합니다. Windows에서는 Git Bash가 디렉터리 정션을 사용할 수 있습니다.
 
 </details>
 
@@ -183,11 +185,26 @@ pi install git:github.com/Leonxlnx/taste-skill
 
 ```bash
 node "<skill>/scripts/look.mjs" --assets images
-node "<skill>/scripts/direct.mjs" dashboard "Studio room bookings and schedule conflicts" --media data
-node "<skill>/scripts/look.mjs" index.html --kind dashboard
+node "<skill>/scripts/style.mjs" dashboard "Studio room bookings and schedule conflicts" --media data
 ```
 
-`direct.mjs`는 첫 화면의 디자인 방향을 하나 제안합니다. 개인 정보나 기밀 정보를 제외한 핵심 사실만 영어나 독일어로 입력하세요. 작업물이 있으면 `--media work`, 데이터가 있으면 `--media data`를 붙입니다. 다른 방향을 보려면 `--variant 1`을 사용하세요. 서로 다른 폴더에서 제안을 재현하려면 양쪽에 같은 값으로 `--seed 17`을 지정하세요. 같은 상위 폴더에 있는 여러 프로젝트에는 `--series 1`, `--series 2` 순으로 번호를 붙이세요.
+사용할 이미지가 있다면 먼저 `.taste-skill/look/sources.jpg`에서 확인하세요. `style.mjs`에 개인 정보를 뺀 핵심 내용을 영어나 독일어로 입력하세요. 제안 목록에서 작업에 맞는 ID를 다섯 개 정도 고르세요. 녹음실 예약을 관리하는 화면이라면 다음과 같이 선택할 수 있습니다.
+
+```bash
+node "<skill>/scripts/style.mjs" dashboard "Studio room bookings and schedule conflicts" --media data --from roster,agenda,proof,inline,directory --start --type --story
+```
+
+`--from`은 입력 순서에 관계없이 후보 중 하나를 뽑습니다. 출력에 표시된 안내를 읽고 `.taste-skill/start/`의 HTML과 CSS를 프로젝트에 맞게 적용하세요. 실제 동작을 구현하고 그 결과를 화면에 표시하세요. `.taste-skill/story/`에서 대시보드의 상태별 확인 항목을 볼 수 있습니다. 전체 웹사이트라면 각기 다른 목적의 섹션을 여덟 개 이상 제안합니다.
+
+`--title "Bookings"` 또는 `--words labels.json`을 추가하고 Chrome이나 Edge에서 `proof.html`을 열면 실제 문구를 확인할 수 있습니다. 미리보기 파일에 입력한 문구가 모두 담깁니다. 웹사이트에 사진을 쓸 때는 `--media photo --image room.webp`를 사용할 수 있습니다. 미리보기에서 같은 사진을 다시 열어 구도를 확인하세요. `--fresh`로 실행하면 이전 선택 기록을 읽거나 저장하지 않습니다.
+
+입력과 `--seed 17` 값을 같게 유지하면 같은 결과를 재현할 수 있습니다. 파일 생성 없이 제안 한 개만 보려면 `direct.mjs`를 사용하세요. [도구와 예제 전체 보기(영어)](README.md#how-26-works)
+
+프로젝트 폴더에서 완성한 페이지를 검사하세요.
+
+```bash
+node "<skill>/scripts/look.mjs" index.html --kind dashboard
+```
 
 `--cover 1:15,10,75,90`으로 첫 번째 사진의 구도를 확인하세요. 피사체의 왼쪽, 위쪽, 오른쪽, 아래쪽 경계 위치를 백분율로 지정합니다. `--full`을 쓰면 `page.jpg`에서 페이지 흐름을 볼 수 있습니다. CSS 중단점 부근의 화면 너비는 `--edges`로 검사하고 두 페이지의 구성은 `--against 경로/report.json`으로 비교하세요.
 
@@ -195,14 +212,14 @@ node "<skill>/scripts/look.mjs" index.html --kind dashboard
 
 ## 전체 키트의 선택 도구
 
-아래 도구는 기존 키트 작업에 사용합니다. 경량 패키지에서는 `direct.mjs`와 `look.mjs`를 사용합니다.
+다음 도구는 전체 키트용입니다. 위의 과정은 경량 패키지로 진행할 수 있습니다.
 
 [2.5의 동작 방식](skills/taste-skill/references/kit.md) · [Changelog](CHANGELOG.md)
 
 | 도구 | 기능 |
 | --- | --- |
 | `scripts/start.mjs` | 페이지 유형에 맞는 팔레트와 Google Fonts 글꼴 조합을 무작위로 선택하고 `<head>` 링크와 `:root` 토큰을 출력합니다. |
-| `assets/layout/deal.mjs` | 검증된 히어로 레이아웃 열한 개 중 하나를 무작위로 선택합니다. `assets/layout/check.mjs`는 긴 제목으로 레이아웃을 점검합니다. |
+| `assets/layout/deal.mjs` | 첫 화면 레이아웃을 선택합니다. `assets/layout/check.mjs`로 긴 제목을 넣어 확인합니다. |
 | `scripts/photos.mjs` | 업종에 맞게 검토된 사진을 무작위로 선택하고, 이미지 용량 제한을 적용하며, 푸터에 넣을 출처 한 줄을 작성합니다. |
 | `scripts/icons.mjs` | 실제 브랜드·인터페이스 아이콘을 찾아 로컬 SVG 파일로 저장합니다. |
 | `scripts/effects.mjs`, `scripts/moments.mjs` | 기술·게임·소프트웨어 페이지에 쓸 셰이더 배경과, 모든 유형에 쓸 모먼트를 무작위로 선택합니다. |
@@ -210,13 +227,13 @@ node "<skill>/scripts/look.mjs" index.html --kind dashboard
 | `scripts/consistency.mjs` | 검사 도구입니다. HTTP로 페이지를 열어 헤드리스 Chrome에서 `1440`, `1024`, `820`, `768`, `390` 너비로 렌더링하고, 규칙별로 PASS, WARN, FAIL을 출력합니다. |
 | `scripts/perf.mjs`, `scripts/shoot.mjs` | 페이지 용량과 속도를 측정하고, 전체 페이지와 섹션별 스크린샷을 촬영합니다. |
 
-프로젝트 폴더에서 먼저 `node scripts/start.mjs deal --page software`를 실행하세요(deal을 실행하면 해당 폴더에서 마무리 게이트도 활성화됩니다). 유형은 `software`, `gaming`, `tech`, `product`, `service`, `place`입니다. 완성된 페이지는 `node scripts/consistency.mjs <url or file> --page <kind>`로 검사합니다.
+전체 키트에서 `node "<skill>/scripts/start.mjs" deal --page software`를 실행하면 프로젝트 폴더의 최종 검사가 활성화됩니다. 완성한 페이지는 `node "<skill>/scripts/consistency.mjs" index.html --page software`로 확인하세요.
 
 <a id="moved-skills"></a>
 
 ## 이전된 스킬
 
-이 저장소에는 `design-taste-frontend` 스킬 하나가 있습니다. 다른 스킬은 각각 별도 저장소로 이전했으며 설치 이름은 유지됩니다.
+이 저장소에는 `design-taste-frontend`와 `taste-copywriting`이 있습니다. 별도 저장소로 이전한 스킬은 기존 설치 이름을 유지합니다.
 
 | 설치 이름 | 현재 위치 |
 | --- | --- |

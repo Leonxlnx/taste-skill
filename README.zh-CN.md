@@ -115,6 +115,8 @@ node tools/pack.mjs
 
 只需撰写或修改文案时，解压 `.taste-skill/taste-copywriting-2.6.0.zip`，告诉智能体 `SKILL.md` 的位置即可。[Taste Copywriting](skills/taste-copywriting/SKILL.md) 无需浏览器或脚本。设计包已包含同一份写作指南。
 
+运行 `node tools/pack.mjs --demos` 即可生成两个[交互示例](examples/v2.6/README.md)。解压 `.taste-skill/taste-demos-2.6.0.zip`，在浏览器中打开任一 HTML 文件。
+
 ## 安装
 
 下方的常规安装命令适用于已发布的版本。试用 2.6 时，请按照上面的步骤获取 `v2.6` 分支。
@@ -137,7 +139,7 @@ npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-fro
 /plugin install taste-skill@taste-skill
 ```
 
-之后可用 `/plugin update` 升级。在 claude.ai 上，请在 **Customize > Plugins > Manage marketplaces** 中把该仓库（`https://github.com/Leonxlnx/taste-skill`）添加为 marketplace，再从中安装 taste-skill。仓库的 zip 文件无法在那里上传：claude.ai 最多接受 30 MB、200 个文件，而该 skill 约 40 MB，超过 2,000 个文件。
+之后可用 `/plugin update` 升级。在 claude.ai 上，请在 **Customize > Plugins > Manage marketplaces** 中把该仓库（`https://github.com/Leonxlnx/taste-skill`）添加为 marketplace，再从中安装 taste-skill。 精简包省去了完整工具包中的模板、素材库和 Stop 钩子。
 
 </details>
 
@@ -171,7 +173,7 @@ pi install git:github.com/Leonxlnx/taste-skill
 <details>
 <summary>从克隆的仓库安装，使用链接而非复制</summary>
 
-`./install.sh` 会把该 skill 以符号链接的方式装入 Claude Code（`--codex` 用于 Codex，`--all-agents` 两者都装），这样 `git pull` 就能原地更新。在 Windows（Git Bash）上，它会创建真正的链接；如果不允许符号链接，则创建目录联接（junction），并且会提示已存在的旧复制文件夹，而不是悄悄跳过。
+`./install.sh` 会将设计和文案两个技能链接到 Claude Code。要链接到 Codex，请加上 `--codex`。要同时链接到两者，请加上 `--all-agents`。也可以从 `./install.sh --list` 中选一个名称单独操作。例如，`./install.sh --codex --uninstall taste-copywriting` 只会移除 Codex 中的文案技能链接。在 Windows 上，Git Bash 可以使用目录联接。
 
 </details>
 
@@ -183,11 +185,26 @@ pi install git:github.com/Leonxlnx/taste-skill
 
 ```bash
 node "<skill>/scripts/look.mjs" --assets images
-node "<skill>/scripts/direct.mjs" dashboard "Studio room bookings and schedule conflicts" --media data
-node "<skill>/scripts/look.mjs" index.html --kind dashboard
+node "<skill>/scripts/style.mjs" dashboard "Studio room bookings and schedule conflicts" --media data
 ```
 
-`direct.mjs` 会给出一个首屏设计思路。请用英文或德文概括关键信息，省略姓名和隐私信息。如有现成作品，可加上 `--media work`。如有数据集，可加上 `--media data`。用 `--variant 1` 尝试另一个思路。在不同目录中使用相同的 `--seed 17` 可以复现建议。同一父目录下的多个项目可依次使用 `--series 1`、`--series 2`。
+如果有图片，请先打开 `.taste-skill/look/sources.jpg` 查看。向 `style.mjs` 输入英文或德文简述，省略隐私信息。从候选方案中选出五个左右符合需求的 ID。以录音棚预约管理界面为例，可以这样选。
+
+```bash
+node "<skill>/scripts/style.mjs" dashboard "Studio room bookings and schedule conflicts" --media data --from roster,agenda,proof,inline,directory --start --type --story
+```
+
+`--from` 会从这些候选方案中抽取一个，输入顺序不影响结果。阅读命令指定的指南，将 `.taste-skill/start/` 里的 HTML 和 CSS 用到项目中，接好实际操作并显示操作结果。对于仪表板，`.taste-skill/story/` 会列出要测试的界面状态。对于完整网站，它会规划至少八个用途各异的部分。
+
+加上 `--title "Bookings"` 或 `--words labels.json`，在 Chrome 或 Edge 中打开 `proof.html` 检查文字排版。预览文件包含所有输入的文字。制作网站时可用 `--media photo --image room.webp` 指定照片。请在预览里重新打开同一张照片，检查裁剪效果。使用 `--fresh` 可以跳过本地选择记录的读写。
+
+使用相同的输入和相同的 `--seed 17` 可以复现抽取结果。只要一个建议且无需生成文件时，仍可使用 `direct.mjs`。[查看全部工具和示例（英文）](README.md#how-26-works)
+
+在项目目录中检查完成的页面。
+
+```bash
+node "<skill>/scripts/look.mjs" index.html --kind dashboard
+```
 
 用 `--cover 1:15,10,75,90` 预览第一张图的裁切效果。四个百分数依次表示主体左、上、右、下边界的位置。`--full` 在 `page.jpg` 中展示页面的整体布局，`--edges` 检查 CSS 断点附近的宽度，`--against 路径/report.json` 比较两个页面的构图。
 
@@ -195,14 +212,14 @@ node "<skill>/scripts/look.mjs" index.html --kind dashboard
 
 ## 完整工具包中的可选工具
 
-以下工具供原有工具包流程使用。精简包使用 `direct.mjs` 和 `look.mjs`。
+以下工具属于完整工具包。上面的流程用精简包即可完成。
 
 [2.5 如何工作](skills/taste-skill/references/kit.md) · [Changelog](CHANGELOG.md)
 
 | 工具 | 作用 |
 | --- | --- |
 | `scripts/start.mjs` | 为该页面类型分配一套配色和一组 Google Fonts 字体搭配，并输出 `<head>` 链接和 `:root` 变量。 |
-| `assets/layout/deal.mjs` | 分配十一种经过测试的首屏布局之一；`assets/layout/check.mjs` 用超长标题的压力测试来检查它。 |
+| `assets/layout/deal.mjs` | 选择首屏布局。`assets/layout/check.mjs` 用长标题测试布局。 |
 | `scripts/photos.mjs` | 按行业分配经过筛选的照片，限制图片体积，并写出页脚那一行出处。 |
 | `scripts/icons.mjs` | 把真实的品牌和界面图标解析成本地 SVG 文件。 |
 | `scripts/effects.mjs`, `scripts/moments.mjs` | 为科技、游戏和软件页面分配着色器背景，并为每种类型分配动效时刻。 |
@@ -210,11 +227,11 @@ node "<skill>/scripts/look.mjs" index.html --kind dashboard
 | `scripts/consistency.mjs` | 检查器：通过 HTTP 在无头 Chrome 中以 `1440`、`1024`、`820`、`768` 和 `390` 的宽度渲染页面，并按规则输出 PASS、WARN 或 FAIL。 |
 | `scripts/perf.mjs`, `scripts/shoot.mjs` | 页面体积与速度，以及整页和分板块截图。 |
 
-首次运行，在项目文件夹中执行（分配的同时也会在该文件夹启用收尾关卡）：`node scripts/start.mjs deal --page software`（类型：`software`、`gaming`、`tech`、`product`、`service`、`place`）。检查已构建的页面用 `node scripts/consistency.mjs <url or file> --page <kind>`。
+使用完整工具包时，运行 `node "<skill>/scripts/start.mjs" deal --page software` 会在项目目录中启用最终检查。用 `node "<skill>/scripts/consistency.mjs" index.html --page software` 检查完成的页面。
 
 ## 已迁移的 skill
 
-这个仓库只包含一个 skill：`design-taste-frontend`。其他 skill 已迁移到各自的仓库，安装名保持不变：
+本仓库包含 `design-taste-frontend` 和 `taste-copywriting`。已迁移到其他仓库的技能仍使用原来的安装名。
 
 | 安装名 | 现在的位置 |
 | --- | --- |

@@ -115,6 +115,8 @@ Décompressez `.taste-skill/design-taste-frontend-2.6.0.zip` et indiquez à votr
 
 Pour la rédaction seule, décompressez `.taste-skill/taste-copywriting-2.6.0.zip` et indiquez à votre agent le fichier `SKILL.md` extrait. [Taste Copywriting](skills/taste-copywriting/SKILL.md) fonctionne sans navigateur ni script. Le paquet de design contient déjà les mêmes conseils de rédaction.
 
+Pour essayer deux [exemples interactifs](examples/v2.6/README.md) dans votre navigateur, lancez `node tools/pack.mjs --demos`. Décompressez `.taste-skill/taste-demos-2.6.0.zip` et ouvrez un des deux fichiers HTML.
+
 ## Installation
 
 Les commandes d’installation habituelles concernent la version publiée. Pour tester la version 2.6, utilisez la branche `v2.6` comme indiqué ci-dessus.
@@ -137,7 +139,7 @@ Exécutez ces commandes dans Claude Code. La skill est placée sous l'espace de 
 /plugin install taste-skill@taste-skill
 ```
 
-`/plugin update` la met à jour par la suite. Sur claude.ai, ajoutez le dépôt comme marketplace dans **Customize > Plugins > Manage marketplaces** (`https://github.com/Leonxlnx/taste-skill`), puis installez taste-skill depuis celle-ci. Le zip du dépôt ne peut pas y être téléversé : claude.ai accepte au plus 30 Mo et 200 fichiers, et la skill pèse environ 40 Mo répartis sur plus de 2 000 fichiers.
+`/plugin update` la met à jour par la suite. Sur claude.ai, ajoutez le dépôt comme marketplace dans **Customize > Plugins > Manage marketplaces** (`https://github.com/Leonxlnx/taste-skill`), puis installez taste-skill depuis celle-ci. Le paquet compact laisse de côté les modèles, la médiathèque et le hook Stop du kit complet.
 
 </details>
 
@@ -171,7 +173,7 @@ Pour la version expérimentale, exécutez directement `scripts/look.mjs`. Le hoo
 <details>
 <summary>Depuis un clone, en lien plutôt qu'en copie</summary>
 
-`./install.sh` crée un lien symbolique de la skill vers Claude Code (`--codex` pour Codex, `--all-agents` pour les deux), de sorte qu'un `git pull` la met à jour sur place. Sous Windows (Git Bash), il crée un vrai lien, ou une jonction de répertoire lorsque les liens symboliques ne sont pas autorisés, et il signale un ancien dossier copié au lieu de l'ignorer en silence.
+`./install.sh` crée des liens vers les deux skills dans Claude Code. Ajoutez `--codex` pour Codex ou `--all-agents` pour les deux. Vous pouvez préciser un nom parmi ceux de `./install.sh --list`. Par exemple, `./install.sh --codex --uninstall taste-copywriting` retire uniquement le lien de rédaction dans Codex. Sous Windows, Git Bash peut créer une jonction de répertoire.
 
 </details>
 
@@ -183,11 +185,26 @@ Décrivez ce que la personne doit pouvoir faire. Pour un studio de musique, la g
 
 ```bash
 node "<skill>/scripts/look.mjs" --assets images
-node "<skill>/scripts/direct.mjs" dashboard "Studio room bookings and schedule conflicts" --media data
-node "<skill>/scripts/look.mjs" index.html --kind dashboard
+node "<skill>/scripts/style.mjs" dashboard "Studio room bookings and schedule conflicts" --media data
 ```
 
-`direct.mjs` propose une idée pour la première vue. Résumez les faits en anglais ou en allemand et omettez les informations privées. Ajoutez `--media work` pour des œuvres fournies ou `--media data` pour un jeu de données. Utilisez `--variant 1` pour explorer une autre piste. L’option `--seed 17` permet de reproduire la proposition dans un autre dossier. Pour plusieurs projets dans un même dossier parent, utilisez `--series 1`, puis `--series 2` et ainsi de suite.
+Si vous avez des images, regardez la planche `.taste-skill/look/sources.jpg`. Pour `style.mjs`, résumez les faits en anglais ou en allemand, sans données privées. Retenez environ cinq pistes adaptées à votre projet. Voici une sélection possible pour un planning de réservation.
+
+```bash
+node "<skill>/scripts/style.mjs" dashboard "Studio room bookings and schedule conflicts" --media data --from roster,agenda,proof,inline,directory --start --type --story
+```
+
+`--from` tire une piste parmi vos choix. Leur ordre est sans importance. Lisez le guide indiqué et adaptez le HTML et les styles de `.taste-skill/start/` au projet. Ajoutez les commandes et faites apparaître leur effet. Le dossier `.taste-skill/story/` décrit des états à tester pour un tableau de bord. Pour un site complet, il propose au moins huit sections distinctes.
+
+Ajoutez `--title "Réservations"` ou `--words labels.json` pour tester les textes dans `proof.html` avec Chrome ou Edge. Cet aperçu contient tous les libellés. Pour un site, vous pouvez utiliser `--media photo --image salle.webp`. Rouvrez l’image dans l’aperçu pour vérifier le cadrage. `--fresh` désactive l’historique local des choix.
+
+Relancez la commande avec les mêmes données et le même `--seed 17` pour reproduire le tirage. `direct.mjs` reste disponible pour une seule suggestion sans écrire de fichiers. [Outils et exemples en anglais](README.md#how-26-works)
+
+Vérifiez la page terminée depuis le dossier du projet.
+
+```bash
+node "<skill>/scripts/look.mjs" index.html --kind dashboard
+```
 
 Pour étudier le cadrage de la première image, indiquez les bords gauche, haut, droit et bas du sujet en pourcentage avec `--cover 1:15,10,75,90`. L’option `--full` produit une vue d’ensemble dans `page.jpg`. Utilisez `--edges` pour vérifier la mise en page autour des points de rupture CSS et `--against chemin/vers/report.json` pour comparer deux compositions.
 
@@ -195,14 +212,14 @@ Avant de composer la page, ouvrez `sources.jpg` dans `.taste-skill/look/`. Aprè
 
 ## Outils facultatifs du kit complet
 
-Ces outils font partie de l’ancien processus. Le paquet compact utilise `direct.mjs` et `look.mjs`.
+Les outils suivants font partie du kit complet. Le paquet compact suffit pour les étapes ci-dessus.
 
 [Comment fonctionne la version 2.5](skills/taste-skill/references/kit.md) · [Changelog](CHANGELOG.md)
 
 | Outil | Ce qu'il fait |
 | --- | --- |
 | `scripts/start.mjs` | Tire une palette et un couple de polices Google Fonts pour le type de page, et affiche les liens `<head>` et les tokens `:root`. |
-| `assets/layout/deal.mjs` | Tire l'une des onze mises en page de hero testées ; `assets/layout/check.mjs` la vérifie avec des tests de résistance sur de longs titres. |
+| `assets/layout/deal.mjs` | Choisit une mise en page pour le premier écran. `assets/layout/check.mjs` la teste avec des titres longs. |
 | `scripts/photos.mjs` | Tire des photographies validées selon le métier, impose le poids des images et écrit l'unique ligne de crédits du pied de page. |
 | `scripts/icons.mjs` | Résout de vraies icônes de marque et d'interface en fichiers SVG locaux. |
 | `scripts/effects.mjs`, `scripts/moments.mjs` | Tirent des fonds shader pour les pages tech, gaming et logiciel, et les temps forts pour tous les types de pages. |
@@ -210,11 +227,11 @@ Ces outils font partie de l’ancien processus. Le paquet compact utilise `direc
 | `scripts/consistency.mjs` | Le vérificateur : affiche la page dans Chrome headless en HTTP à `1440`, `1024`, `820`, `768` et `390` et indique PASS, WARN ou FAIL pour chaque règle. |
 | `scripts/perf.mjs`, `scripts/shoot.mjs` | Poids et vitesse de la page, et captures d'écran de la page entière et de chaque section. |
 
-Premier lancement, depuis le dossier du projet (un tirage arme aussi la porte de finition à cet endroit) : `node scripts/start.mjs deal --page software` (types : `software`, `gaming`, `tech`, `product`, `service`, `place`). Vérifiez une page construite avec `node scripts/consistency.mjs <url or file> --page <kind>`.
+Avec le kit complet, la commande `node "<skill>/scripts/start.mjs" deal --page software` active le contrôle final dans le dossier du projet. Vérifiez la page avec `node "<skill>/scripts/consistency.mjs" index.html --page software`.
 
 ## Skills déplacées
 
-Ce dépôt contient une seule skill, `design-taste-frontend`. Les autres ont déménagé dans des dépôts à part et ont gardé leur nom d'installation :
+Ce dépôt contient `design-taste-frontend` et `taste-copywriting`. Les autres skills ont conservé leur nom d’installation dans leurs nouveaux dépôts.
 
 | Nom d'installation | Où elle se trouve maintenant |
 | --- | --- |

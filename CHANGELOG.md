@@ -6,6 +6,10 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 ## 2.6.0 - unreleased
 
+- Try your own title at 15 widths with `--title` or `--words`. Edit labels in `proof.html`, reopen a photo to see the crop, then download the HTML and CSS. Full scenes can check text colors at 20 sizes.
+- Use linked prints or a panorama in `foldout`. In `ledger-room`, follow keyboard focus across a wide table. Several layouts offer a separate view of the same scene for a tall phone.
+- The style selector recognizes requests such as a foldout or a diptych. For several alternatives it considers both phone and desktop layouts and tries to avoid repeats.
+- Use `story.mjs --carry` to move a subject between two sections. Mark text or buttons to keep clear. A blocked route or reduced motion leaves both pictures in place.
 - Set a short title around a cutout or moving drawing with `poster.mjs`. Edit the type, check up to nine arrangements and download responsive web files with the Anybody variable font and its license.
 - Compare heading sizes, weights, spacing and strong button colors across a batch. For a single page, `look` can spot a title set tighter than the chosen face in `font.css`. Use `.ts-title` to carry the starting weight and spacing into a custom layout.
 - Choose from 56 site and 20 dashboard directions with `style.mjs`. Shortlist ideas that fit the material and draw locally. Related compositions share one chance in the first draw. Try eight title and menu positions on a single scene. Each result points to one of ten short guides.
@@ -13,7 +17,7 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 - Use `--story` or `story.mjs` for an offline sequence editor, 28 responsive section layouts and eight reversible transitions. Preview local images and draw paths. A dashboard uses task states in place. Use native motion or reuse GSAP from the project.
 - The original `direct.mjs` still gives one direction for the brief. It uses English or German facts, the page type and available material. Use `--series` for related sites and `--seed` to repeat a direction. To try a different opening, pass a previous 1440px layout report with `--against`.
 - The shorter guide covers websites, landing pages, products, portfolios and dashboards. A full site gets eight distinct sections by default. A dashboard follows its task. Installing the design skill alone includes the full writing guide. [Taste Copywriting](skills/taste-copywriting/SKILL.md) also works on its own.
-- Inspect local media with `look.mjs --assets`. Try a crop with `--cover` and sample a colour from the subject for the surrounding page. The compact package includes four local font families and their licenses.
+- Inspect local media with `look.mjs --assets`. Try a crop with `--cover` and sample a colour from the subject for the surrounding page. The compact package includes four font families for openings and Anybody for the poster editor, each with a license.
 - Draw a reaction with `mascot.mjs`. Start from six original drawings or your own paths, change colors and poses, retime a gesture and export an inline SVG with a web player or editable Rive source.
 - Fit real words to a photograph with `layout.mjs`. Compare eight placements at four sizes, protect several subjects, edit the type and save the crop and placement data locally.
 - Compare trusted local screenshots side by side or with a slider using `node tools/lineup.mjs --screens`. Flag similar pictures that moved across a page. The default comparison still omits screenshots.
@@ -21,7 +25,8 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 - Make a gradient from two to six colors with `gradient.mjs`. Compare eight shapes, reserve room for text and export a desktop and phone pair from the local editor.
 - Review desktop and phone layouts together with `--full`. Check widths near breakpoints with `--edges`. Compare two reports with `--against` to catch repeated compositions. Compare menu placement separately from content. Overlay a batch of layouts in the offline [comparison tool](tools/lineup.mjs).
 - Replay a task or record motion on a trusted offline HTML prototype. Pin and compare recorded frames in the offline [motion viewer](tools/replay.html). Try the [print workshop and paper calendar](examples/v2.6/README.md). Read the [security notes](SECURITY.md).
-- Build the two portable ZIPs with `node tools/pack.mjs`. The design ZIP includes the writing guide. Both work without a Stop hook. Add `--demos` to build a separate download with two self-contained HTML examples.
+- Build the two portable ZIPs with `node tools/pack.mjs`. The design ZIP includes the writing guide. Both work without a Stop hook. Add `--demos` to build a separate download with two self-contained HTML examples. Help and invalid options leave existing ZIPs untouched.
+- `install.sh --uninstall taste-copywriting` removes only the named link. The installer checks all requested names before changing the first link.
 
 ---
 
