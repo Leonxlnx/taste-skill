@@ -688,13 +688,13 @@ export const siteFrames = {
     cue:'Put the action where the delivery lands.',
     level:[6.1,10.4], order:'NTCWSA',
     wide:['3fr 1.8fr 3fr','N../TTS/CWS/..A','auto auto 1fr auto'],
-    narrow:['2fr 3fr','NN/TT/CC/WS/AA','auto auto auto auto auto'],
+    narrow:['2fr 3fr 3fr','NNN/TTT/CCC/WW./.SS/AAA','auto auto auto auto auto auto'],
     roles:{W:'Original courier at handoff',S:'Item or sample',A:'Action at destination'},
     rules:{
       T:strong,N:vertical+up,C:up,W:'padding-block-start: 5svh;',S:down,A:right,
       'W :is(img,svg)':hung('29svh','right'),'S :is(img,svg)':hung('60svh','right')
     },
-    small:{N:'flex-direction: row;', W:'padding-block-start: 0;', 'W :is(img,svg)':hung('19svh','left'),'S :is(img,svg)':hung('30svh','right')}
+    small:{N:'flex-direction: row;'+spread, W:'padding-block-start: 0;', 'W :is(img,svg)':hung('28svh','left'),'S :is(img,svg)':hung('31svh','right')}
   },
   puppet:{
     cue:'Leave room for the hand to settle by the control.',
@@ -745,14 +745,14 @@ export const siteFrames = {
     cue:'Direct the gaze past the choice toward its result.',
     level:[4.7,9.7],order:'NTCWAS',
     wide:['2fr 3fr 2fr','N.S/.TS/.A./W.C','auto 1fr auto auto'],
-    narrow:['minmax(7rem,3fr) 4fr','NS/TT/AA/WC','auto auto auto auto'],
+    narrow:['minmax(7rem,3fr) 4fr','NN/SS/TT/AA/WC','auto auto auto auto auto'],
     roles:{W:'Small observer at the edge',S:'Target of the gaze',A:'Action on target'},
     rules:{
       N:vertical+up,T:quiet+middle+down,A:middle,C:right+down,W:down,S:up,
       'W :is(img,svg)':hung('18svh','left'),'S :is(img,svg)':hung('39svh','right')
     },
-    small:{N:sideMenu,T:middle,C:down,A:middle,
-      'W :is(img,svg)':hung('12svh','left'),'S :is(img,svg)':hung('29svh','left')}
+    small:{N:vertical+'row-gap: 0;',T:middle,C:down,A:middle,S:fill,
+      'W :is(img,svg)':hung('19svh','left'),'S :is(img,svg)':hung('39svh','right')}
   },
 };
 

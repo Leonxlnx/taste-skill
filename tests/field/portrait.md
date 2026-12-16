@@ -23,6 +23,6 @@ The `section`, `terrain`, `model-table`, `measure`, `instrument`, `track`, `wind
 </div>
 ```
 
-The example shows the same curve turned through a quarter turn with upright labels. The CSS picks the tall drawing at widths up to 760px and aspect ratios up to 4:5. Keep controls outside the two drawings. Share one state and use different IDs for every label, mask and gradient. A `viewBox` change in one SVG is another way to keep the drawing in sync.
+The example shows the same curve turned through a quarter turn with upright labels. The CSS picks the tall drawing at widths up to 1024px and aspect ratios up to 4:5. A portrait tablet can keep its wide navigation and show the taller view. Keep controls outside the two drawings. Share one state and use different IDs for every label, mask and gradient. A `viewBox` change in one SVG is another way to keep the drawing in sync.
 
 Run `node tests/frame.mjs`. It turns one document across both boundaries for each pair and each drawing alone. It checks bounds, visibility and the state set by a shared button. Try the actual illustration with a thumb too. Can you follow the route, read the place names and pick the other path without zooming?

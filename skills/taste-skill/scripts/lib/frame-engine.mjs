@@ -125,7 +125,7 @@ export function frame(id, position, type) {
     ...extra(small)
   ];
   const phoneWidth = '(max-width: '+(design.breakpoint || 760)+'px)';
-  const portrait=phoneWidth+' and (max-aspect-ratio: 4/5)';
+  const portrait='(max-width: 1024px) and (max-aspect-ratio: 4/5)';
   const view=(hide,show)=>target('W')+':has(> svg[data-ts-'+show+']) > svg[data-ts-'+hide+']';
   const css = [
     '/* '+cue+' */',
@@ -143,7 +143,8 @@ export function frame(id, position, type) {
     ...(tall?[
       '@media not all and '+portrait+' {\n  '+view('tall','wide')+' { display: none; }\n}',
       '@media '+portrait+' {\n  '+view('wide','tall')+' { display: none; }\n  '+
-      view('tall','wide')+' { inline-size: 100%; block-size: min('+tall+'svh,155vw); max-block-size: none; object-fit: contain; }\n}'
+      view('tall','wide')+' { inline-size: 100%; block-size: min('+tall+'svh,155vw); max-block-size: none; object-fit: contain; }\n}',
+      '@media (min-width: 761px) and '+portrait+' {\n  '+root+':has(> .work > svg[data-ts-tall]):has(> .work > svg[data-ts-wide]) { min-block-size: min(94svh,118vw); }\n}'
     ]:[]),
     ...(type?typeCSS(root,parts,type):[]),
     block(root+' [hidden]:not([hidden="until-found"])','display: none;'),''

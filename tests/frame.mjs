@@ -374,7 +374,7 @@ async function faceChecks(examples){
 // very same document so a reset during the switch would be observable.
 function changeDrawing(mode){
   const issues=[];
-  const tall=innerWidth<=760&&innerWidth*5<=innerHeight*4;
+  const tall=innerWidth<=1024&&innerWidth*5<=innerHeight*4;
   const drawing=(kind,box)=>`<svg role="img" aria-label="Plan" data-ts-${kind} viewBox="0 0 ${box}"><rect fill="teal" width="100%" height="100%"/></svg>`;
   for(const node of document.body.children){
     const id=node.dataset.key,root=node.shadowRoot.querySelector('section');
@@ -395,6 +395,8 @@ function changeDrawing(mode){
     const {width,height,left,right}=expected.getBoundingClientRect();
     if(left< -1||right>innerWidth+1||width<5||height<5||root.scrollWidth>innerWidth+1)
       issues.push([id,'bounds',left,right,width,height]);
+    if(tall&&work.children.length===2&&innerWidth>760&&root.clientHeight<Math.min(.93*innerHeight,1.17*innerWidth))
+      issues.push([id,'short tablet',root.clientHeight]);
     if(tall&&work.children.length===2&&height<Math.min(.4*innerHeight,innerWidth))
       issues.push([id,'short',height]);
   }
@@ -408,7 +410,7 @@ async function turnViews(tab){
   assert.deepEqual(await tab.evaluate(mount,pairs),[]);
   for(const mode of ['wide','tall','pair']){
     let first=true;
-    for(const [width,height] of [[1440,900],[390,844],[844,390],[600,750],[601,750],[760,950],[761,952],[320,666],[1440,900]]){
+    for(const [width,height] of [[1440,900],[390,844],[844,390],[600,750],[601,750],[760,950],[761,952],[768,1024],[1024,1280],[1025,1282],[320,666],[1440,900]]){
       await tab.call('Emulation.setDeviceMetricsOverride',{width,height,mobile:false,deviceScaleFactor:1});
       const issues=await tab.evaluate(changeDrawing,first?mode:'');
       assert.deepEqual(issues,[],mode+' '+width+'×'+height+' '+JSON.stringify(issues.slice(0,8)));
