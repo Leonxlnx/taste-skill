@@ -178,7 +178,17 @@ async function browser() {
     await widths(tab,light,(await load(join(root,'light.png'))).src,'rgb(0, 0, 0)');
     await proof(tab,dark,fs.readFileSync(join(root,'light.png')));
   });
-  console.log('ok - five real draws, ordinary links and buttons, private files and edited color downloads');
+
+  // At 1200 x 825 the word Info occupies source x ≈ 1208–1230.
+  // This leaf crosses the word between two samples in the middle range.
+  fs.writeFileSync(join(root,'words.json'),JSON.stringify({title:'See',menu:['Info']}));
+  fs.writeFileSync(join(root,'leaf.png'),picture(1600,640,(x,y)=>
+    x>=1211&&x<1221&&y>=37&&y<49?0x030916:0xffffff));
+  const leaf=(await draw('leaf','sightline'))('opening.css');
+  const range=leaf.split('/* Match these words')[1].split('@media').slice(1);
+  assert.match(range[1],/gradient\(/,'protect Info between two measured windows');
+  assert.doesNotMatch(range[0]+range[2],/gradient\(/,'leave the clear sky alone');
+  console.log('ok - six real draws, intermediate crop, links, buttons, private files and edited color downloads');
 }
 try{
   plain();

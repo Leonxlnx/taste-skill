@@ -22,18 +22,25 @@ export function expose(proof,anchor) {
     }
     return out;
   };
-  function sample(width,height,rows) {
+  // A tiny object can pass behind a word between two measured windows.
+  // Read one still. Project each line back onto its source at both ends
+  // of the CSS range. With a centered cover crop each coordinate is
+  // monotone. One axis stays fixed on either side of the image ratio.
+  const aspect=img.naturalWidth/img.naturalHeight;
+  const scale=Math.min(1,512/Math.max(img.naturalWidth,img.naturalHeight));
+  const w=canvas.width=Math.ceil(img.naturalWidth*scale),h=canvas.height=Math.ceil(img.naturalHeight*scale);
+  ctx.imageSmoothingEnabled=false;
+  ctx.fillStyle=paper;
+  ctx.fillRect(0,0,w,h);
+  ctx.drawImage(img,0,0,w,h);
+  const rgb=ctx.getImageData(0,0,w,h).data;
+  function sample(width,height,rows,min,max) {
     resize(width,height);
     const origin=rect(img);
-    const scale=Math.min(1,500/Math.max(origin.width,origin.height));
-    const w=canvas.width=Math.ceil(origin.width*scale),h=canvas.height=Math.ceil(origin.height*scale);
-    const zoom=Math.max(w/img.naturalWidth,h/img.naturalHeight);
-    const x=img.naturalWidth*zoom,y=img.naturalHeight*zoom;
-    ctx.imageSmoothingEnabled=false;
-    ctx.fillStyle=paper;
-    ctx.fillRect(0,0,w,h);
-    ctx.drawImage(img,(w-x)/2,(h-y)/2,x,y);
-    const rgb=ctx.getImageData(0,0,w,h).data;
+    const ratio=origin.width/origin.height;
+    const low=Math.min(min,ratio),high=Math.max(max,ratio);
+    const x=(t,far)=>.5+(t-.5)*Math.min(1,((t>=.5)===far?high:low)/aspect);
+    const y=(t,far)=>.5+(t-.5)*Math.min(1,aspect/((t>=.5)===far?low:high));
     for(const name of classes){
       const node=root.querySelector('.'+name);
       if(!node || !node.textContent.trim())continue;
@@ -45,8 +52,10 @@ export function expose(proof,anchor) {
         const x2=(r.right-origin.x)/origin.width,y2=(r.bottom-origin.y)/origin.height;
         row.left=Math.min(x1,row.left);row.right=Math.max(x2,row.right);
         row.top=Math.min(y1,row.top);row.bottom=Math.max(y2,row.bottom);
-        for(let i=Math.max(0,Math.floor(y1*h)-1);i<Math.min(h,Math.ceil(y2*h)+1);i++){
-          for(let j=Math.max(0,Math.floor(x1*w)-1);j<Math.min(w,Math.ceil(x2*w)+1);j++){
+        const left=Math.max(0,Math.floor(x(x1,false)*w)-1),right=Math.min(w,Math.ceil(x(x2,true)*w)+1);
+        const top=Math.max(0,Math.floor(y(y1,false)*h)-1),bottom=Math.min(h,Math.ceil(y(y2,true)*h)+1);
+        for(let i=top;i<bottom;i++){
+          for(let j=left;j<right;j++){
             const k=(i*w+j)*4;
             const l=.2126*gamma[rgb[k]]+.7152*gamma[rgb[k+1]]+.0722*gamma[rgb[k+2]];
             row.min=Math.min(row.min,l);
@@ -58,18 +67,19 @@ export function expose(proof,anchor) {
       }
     }
   }
-  function analyze(sizes){
+  function analyze(sizes,[min,max]){
     const rows={};
-    for (const [w,h] of sizes)sample(w,h,rows);
+    for (const [w,h] of sizes)sample(w,h,rows,min,max);
     return Object.entries(rows).filter(([,r])=>r.count).map(([role,entry])=>({role,...entry}));
   }
   // Below 761px these layouts already place the text on paper.
   const groups=[
-    [' and (aspect-ratio < 6/5)',[[761,1050],[768,1024],[820,1180],[900,1080],[1024,910],[1200,1210]]],
-    [' and (6/5 <= aspect-ratio < 19/10)',[[790,580],[960,768],[1024,768],[1260,810],[1440,900],[1680,930],[1920,1080]]],
-    [' and (aspect-ratio >= 19/10)',[[780,380],[844,390],[980,490],[1180,560],[1440,680],[1680,670],[1920,600]]]
+    [' and (aspect-ratio < 6/5)',[[761,1390],[761,635],[820,1120],[960,920],[1150,960],[1440,1600]]],
+    [' and (6/5 <= aspect-ratio < 19/10)',[[761,634],[761,401],[960,506],[1040,776],[1280,674],[1440,1199],[1920,1011]]],
+    [' and (aspect-ratio >= 19/10)',[[761,400],[761,270],[960,418],[1160,352],[1440,757],[1690,595],[1920,600]]]
   ];
-  const records=groups.map(([range,sizes])=>({range,roles:analyze(sizes)}));
+  const ratios=[[.54,1.2],[1.2,1.9],[1.9,3.3]];
+  const records=groups.map(([range,sizes],i)=>({range,roles:analyze(sizes,ratios[i])}));
 
   const clean=n=>Math.ceil(n*100)/100;
   const rules=[], base='.'+root.className+' > ';
