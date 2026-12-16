@@ -43,6 +43,23 @@ A second pass through the phone views exposed a shortcut in our own layouts. Eig
 
 Run `node tests/frame.mjs` to check the actual heading text positions. The same test lays out a German title, labels and supporting fact with all four bundled fonts at 320, 390 and 760 pixels. These are sample words. Check the real copy again after choosing weights and crops.
 
+## Five openings from the same material
+
+A move from left to right on a wide screen can disappear completely on a phone. To see where that happens, run `node tests/field/rotation.mjs`. It uses ten example briefs, 100 seeds per brief and five draws per seed. The selector can only draw from the supplied candidates. To try shorter lists, the test moves the starting point one place each time and takes the next five, six or eight entries, wrapping around.
+
+| Candidates | Five different desktop shapes | Five different phone orders before | After reworking the CSS | Also considering recent phone layouts |
+| --- | ---: | ---: | ---: | ---: |
+| 5 | 498 | 248 | 501 | 538 |
+| 6 | 793 | 235 | 472 | 643 |
+| 8 | 1,000 | 176 | 402 | 891 |
+| All 10–12 | 1,000 | 164 | 363 | 1,000 |
+
+Each cell counts sets out of 1,000. Desktop counts held across these runs. The phone comparisons use the CSS and selector at `ac78e787`, the revised layouts at `63eca793` and the revised selector, respectively. To repeat an earlier run, copy the same test to that revision.
+
+Desktop shape is a broad label. The phone test reads the grid rows in the emitted CSS. It keeps the menu, title, main work and related work, ignores caption and action cells, and counts a role once per row. It cannot see the crop, alignment, actual size, type or motion. Five choices with three different shapes will still offer at most three shapes. Keep a wider list when the extra choices genuinely fit.
+
+These are deliberately chosen examples for a regression check. The same examples informed the design. They cannot establish how often unrelated briefs will look alike, or tell you whether anyone will like them.
+
 ## Method and limits
 
 We attempted 3,161 public addresses on 15–16 December 2026 UTC. A local Chromium browser captured 2,726 sets for visual review. We skipped failed loads, policy or host blocks, unavailable pages and timeouts. We viewed the opening at 1360 × 850, sampled later positions where scrolling worked and resized the same page to a 390 × 844 touch viewport. This misses mobile-specific startup behavior. Requests, media and waiting time were limited. We did not log in, accept prompts or complete flows.

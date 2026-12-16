@@ -25,9 +25,10 @@
     also supports several positions. --at low-left pins one such position.
   --seed 0–4294967295 repeats a run without history. To replay a specific result
     keep the same brief and flags, its --from ID, --seed and any --at position.
-  --fresh or TASTE_SKILL_RECENT=off skips the local rolling memory. Otherwise
-    only draws can save recent style, position, lead, image size bucket, color role, font and weight IDs in the
-    system temp folder (or TASTE_SKILL_TMP). --json emits structured output.
+  --fresh or TASTE_SKILL_RECENT=off skips local memory. Otherwise draws prefer
+    new layouts at both widths. Save at most ten style, position, lead, image size
+    bucket, color role, font and weight records per list in the system temp folder
+    (or TASTE_SKILL_TMP). --json emits structured output.
 */
 import './lib/help.mjs';
 import { randomInt } from 'node:crypto';
@@ -40,6 +41,7 @@ import { weightBand, font as bundled } from './lib/style-type.mjs';
 import { styles, index, menus, positions, canPlace, guide, lane } from './lib/style-catalogue.mjs';
 import { colorChoices, roles } from './lib/paint-roles.mjs';
 import { withHistory } from './lib/style-history.mjs';
+import { siteFrames, scene } from './lib/frame-sites.mjs';
 
 const key = (seed, label) => hash(seed + '/' + label);
 const random = () => randomInt(2 ** 32);
@@ -60,6 +62,16 @@ const shape = item => index.get(item.id).shape;
 const family = item => index.get(item.id).family;
 const menu = item => item.position ? positions[item.position][1] : index.get(item.id).nav;
 const move = item => index.get(item.id).motion;
+
+// Remove caption and action cells, then collapse spans. Two desktop grids
+// can both reduce to a menu, name and hero, in that order, on phones.
+const covers = Object.keys(positions).map(p => [p, scene(p, 'horizon')]);
+const narrow = new Map([...Object.entries(siteFrames), ...covers].map(([id, frame]) => {
+  const rows = frame.narrow[1].replace(/[.CA]/g, '').replace(/([TNWS])\1+/g, '$1');
+  return [id, rows.split('/').filter(Boolean).join('/')];
+}));
+const phone = row => narrow.get(row.position || row.id) || row.id;
+
 // Give each composition a single chance even if it has several treatments.
 // On a tie within that shape the actual IDs get a separate draw.
 function ordered(rows, seed, score, group = byId) {
@@ -80,8 +92,9 @@ export function compatible(task, { media, single = false } = {}) {
 // by convention. The set used for the final draw need not match this sample.
 function propose(pool, task, options, history, seed) {
   if (options.all) return pool;
-  const seen = recent(history, 4, byId);
+  const seen = recent(history, 10, byId);
   const old = recent(history, 4, shape);
+  const phones = new Set();
   const selected = [], families = new Set(), shapes = new Set();
   const fit = r => r.tasks || (task.cues.length && r.when?.includes(task.id));
   const size = Math.min(12, pool.length);
@@ -90,33 +103,41 @@ function propose(pool, task, options, history, seed) {
     const [item] = ordered(choices, seed + '/offer/' + i, r =>
       (fit(r) && i < 6 ? 4 : 0) + (r.media && options.media && i < 4 ? 2 : 0)
       - (seen.has(r.id) ? 16 : 0) - (old.has(r.shape) ? 1 : 0)
-      - (shapes.has(r.shape) ? 8 : 0) - (families.has(r.family) ? 3 : 0), shape);
+      - (shapes.has(r.shape) ? 8 : 0) - (families.has(r.family) ? 3 : 0) - (phones.has(phone(r)) ? 2 : 0), shape);
     selected.push(item);
     families.add(item.family);
     shapes.add(item.shape);
+    phones.add(phone(item));
   }
   return ordered(selected, seed + '/show', () => 0);
 }
 
 function choose(pool, history, seed) {
   const prior = history.slice(-4).map(byId);
+  // Vetted choices only. An unused ID outranks a familiar one. With a
+  // short list, prefer whatever was used least recently in the last four.
+  // Lower bits settle ties, with the two actual layouts ahead of styling.
+  const seen = recent(history, 10, byId);
   const shapes = recent(history, 4, shape);
-  const families = recent(history, 2, family);
-  const menus = recent(history, 2, menu);
-  const moves = recent(history, 1, move);
+  const phones = recent(history, 4, phone);
+  const families = recent(history, 3, family);
+  const menus = recent(history, 4, menu);
+  const moves = recent(history, 2, move);
   return ordered(pool, seed + '/pick', r =>
-    -(prior.lastIndexOf(r.id) + 1) * 24 - (shapes.has(r.shape) ? 12 : 0) -
+    -(prior.lastIndexOf(r.id) + 1) * 64 - (seen.has(r.id) ? 32 : 0) -
+    (shapes.has(r.shape) ? 16 : 0) - (phones.has(phone(r)) ? 8 : 0) -
     (families.has(r.family) ? 4 : 0) - (menus.has(r.nav) ? 2 : 0) - (moves.has(r.motion) ? 1 : 0), shape)[0];
 }
 
 function place(row, requested, history, batch, seed) {
   if (requested || !canPlace(row)) return requested;
   const used = new Set(batch.map(x => x.position));
-  const last = recent(history, 4, x => x.position);
-  const nav = recent(history, 2, menu);
+  const last = recent(history.filter(x => x.position), 6, x => x.position);
+  const nav = recent(history, 4, menu);
+  const phones = recent(history, 4, phone);
   const pool = Object.keys(positions).filter(id => !used.has(id)).map(id => ({ id }));
   return ordered(pool, seed + '/position', p =>
-    -(last.has(p.id) ? 4 : 0) - (nav.has(positions[p.id][1]) ? 1 : 0))[0].id;
+    -(last.has(p.id) ? 4 : 0) - (phones.has(phone(p)) ? 2 : 0) - (nav.has(positions[p.id][1]) ? 1 : 0))[0].id;
 }
 
 // Picking a different grid can still put the same image on every page.

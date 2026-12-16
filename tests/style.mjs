@@ -126,6 +126,21 @@ assert.equal(wins.size, 5);
 assert(wins.get('feature') >= 200 && wins.get('feature') <= 300, JSON.stringify([...wins]));
 for (const [id,n] of wins) if (id !== 'feature') assert(n >= 35 && n < 100);
 console.log('ok - matching silhouettes share a chance even with four similar alternatives');
+
+// Five unrelated large grids can still put a menu, title and full image in
+// that order on a phone. An equally suitable set has four other readings.
+const alike = ['panorama','cameo','foldout','steps','feature'];
+const rest = ['proofs','portrait','salon','balance'];
+const choices = [...alike,...rest].join(',');
+for(let seed=0;seed<90;seed++){
+  const list=batch(seed,{from:choices});
+  assert.equal(list.filter(p=>alike.includes(p.id)).length,1);
+  assert(rest.every(id=>list.some(p=>p.id===id)));
+  // A curated set can require the same reading order. Keep the whole set.
+  if(seed<5)different(ids(batch(seed,{from:alike.join(',')})));
+}
+console.log('ok - phone composition breaks ties across different wide openings');
+
 // The same hawk used to lead five different layouts. Vary the actual
 // subject as well as the arrangement. Reproduce the result without a cache.
 for (const size of [2,3,4,5,8,100]) {
@@ -226,6 +241,21 @@ try {
   try {
     process.env.TASTE_SKILL_TMP=scratch;
     process.env.TASTE_SKILL_RECENT='';
+    // The bakery and exhibition in a ten-site field trial got the exact
+    // same opening six draws apart. Prefer an unused ID when one qualifies.
+    const options={media:'photo',from:choices+',library,pinboard,threshold'};
+    const ten=[];
+    for(let i=0;i<30;i++){
+      const {id}=style('portfolio',sample,options).picks[0];
+      assert(!ten.slice(-10).includes(id));
+      ten.push(id);
+    }
+    const anchors=[];
+    for(let i=0;i<15;i++){
+      const {position}=style('portfolio',sample,{media:'photo',from:'horizon'}).picks[0];
+      assert(!anchors.slice(-6).includes(position));
+      anchors.push(position);
+    }
     let last=[];
     for(let i=0;i<36;i++){
       const n=2+i%8;
