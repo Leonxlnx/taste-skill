@@ -11,4 +11,4 @@ Start at the real proportions. Leave room at the binding. Set a dense headline o
 
 For lettering around a cutout, [fit a title to the outline](../../scripts/poster.mjs) with `--image`. Keep editable text and the font license.
 
-Build two faces around one spine. Cast a short shadow near contact. In flat work, move the ink alone. Leave a readable result in document order. A tap or key should reach the inside directly. On phones keep the proportions, move the explanation below and offer a larger view.
+For facing pages or a concertina, `foldout` includes [paper.css](../../assets/paper/paper.css) and [paper.js](../../assets/paper/paper.js). Use prints with matching proportions. Open the full work on click. In flat work, move the ink alone. Leave a readable result in document order. On phones keep the proportions, move the explanation below and offer a larger view.

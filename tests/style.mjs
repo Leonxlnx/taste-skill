@@ -78,6 +78,7 @@ for (const [facts, target, tool] of jobs) {
   }
 }
 assert(!ids(overview(71, { single: true, all: true })).includes('salon'));
+assert(ids(overview(71, { single: true, all: true })).includes('foldout'));
 assert(!ids(overview(71, { media: 'type', all: true })).includes('horizon'));
 assert(!ids(overview(71, { all: true })).includes('agenda'));
 const reverse = five.split(',').reverse().join(',');

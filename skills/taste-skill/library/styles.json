@@ -118,14 +118,13 @@
     "kinds": ["product", "portfolio", "place", "site"],
     "media": ["photo", "work", "none", "type"],
     "when": ["publication", "opening", "sequence", "menu", "live-date", "invitation", "reading"],
-    "multiple": true,
     "shape": "spread",
     "nav": "rail",
     "motion": "hinge",
-    "hint": "Two facing pages that open along a shared spine",
-    "opening": "Center a small heading over the fold. Open two real facing pages toward the reader. Keep the menu in the outer margin, with the direct link below.",
-    "turn": "Open one leaf around its spine to show what is included. Continue in normal flow with one full-width example.",
-    "phone": "Keep the spread intact. Offer a larger view of each page on tap. Put the navigation above it."
+    "hint": "Two facing pages or one wide print folded across the scene",
+    "opening": "Center a small heading on the fold. Use real inside pages or a single wide work. Keep faces clear of creases. Put the menu in the outer margin, with the direct link below.",
+    "turn": "Open along a spine. Keep both sides joined as you move. Continue with the flat print at full width.",
+    "phone": "Keep the pair intact. For a longer strip, let it scroll. Make each work open on tap. Put navigation above it."
   },
   {
     "id": "register",

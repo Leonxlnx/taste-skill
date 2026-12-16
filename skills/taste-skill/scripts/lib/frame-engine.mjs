@@ -167,6 +167,9 @@ export async function startFrames(picks, refine) {
     if(palette)start.css+=colorCSS(palette.colors,'.ts-'+id,index.get(id).shape==='cover');
     const assets=type?fontFiles(type):{};
     if(id==='ledger-room')assets['table.js']=tableFocus;
+    if(id==='foldout')for(const name of ['paper.css','paper.js']){
+      assets[name]=readFileSync(new URL('../../assets/paper/'+name,import.meta.url),'utf8').replace(/\r\n/g,'\n');
+    }
     return {base,...start,assets};
   });
   if(refine)await refine(picks,files);
