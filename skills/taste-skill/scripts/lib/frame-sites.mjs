@@ -606,6 +606,7 @@ export const siteFrames = {
     tall:55,level:[6.5,10], order:'NTCWA',
     wide:['4fr 1fr 3fr','TCN/WWW/AAA','auto 1fr auto'],
     narrow:[single,'N/T/C/W/A','auto auto auto 1fr auto'],
+    short:['6fr 5fr','TN/WW/AA/CC','auto 1fr auto auto'],
     roles:{W:'Complete example. Use output for computed values.',A:'Labeled input and reset'},
     rules:{
       T:strong, C:up,N:up+'justify-content: end;',
@@ -639,6 +640,7 @@ export const siteFrames = {
     tall:46,level:[4.6,9.3], order:'NTCWAS',
     wide:['2fr 5fr 3fr','NTT/.WC/.WA/SSS','auto 1fr auto auto'],
     narrow:[single,'N/W/T/C/A/S','auto auto auto auto auto auto'],
+    short:['5fr 6fr','TT/WN/WA/WC/SS','auto auto 1fr auto auto'],
     roles:{W:'Current frame and text equivalent',S:'Labeled range with steps or frames',A:'Play, pause or step'},
     rules:{
       T:quiet,N:vertical+up,C:up,A:down,
@@ -653,6 +655,7 @@ export const siteFrames = {
     tall:54,fit:6, level:[3.7,8.5],order:'NTWAC',
     wide:['1fr 6fr 1fr 3fr','NWA./NWAT/NWAC','1fr auto auto'],
     narrow:[single,'N/W/A/T/C','auto auto auto auto auto'],
+    short:['5fr 6fr','TW/NW/CW/AW','auto auto 1fr auto'],shortArt:82,
     roles:{W:'Result at working size',A:'Tools for this result',N:'Back link or samples'},
     rules:{
       N:vertical+up,T:quiet,C:down,

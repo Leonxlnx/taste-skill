@@ -114,8 +114,8 @@ export async function makeProof(source, view) {
   let edge, large, small, wide, map;
   for (const rule of base.sheet.cssRules) {
     if (rule.selectorText===selector && rule.style.fontSize) large=rule;
-    // Only the width breakpoint rearranges the grid. A second drawing
-    // can switch with orientation while the title keeps the same rule.
+    // Fit the two base grids. Ignore a second drawing or a compact tool
+    // layout with its own heading size on short landscape screens.
     const bp=/^(not all and )?\(max-width:\s*(\d+)px\)$/.exec(rule.conditionText);
     if(!bp)continue;
     const rules=Array.from(rule.cssRules);

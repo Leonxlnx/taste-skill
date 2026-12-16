@@ -18,7 +18,7 @@ const root = fs.mkdtempSync(join(process.env.TASTE_SKILL_TMP || tmpdir(),'taste-
 const cases = [], faces=[];
 function checkMap(id, plan) {
   const used = new Set();
-  for (const [columns,map,rows] of [plan.wide,plan.narrow]) {
+  for (const [columns,map,rows] of [plan.wide,plan.narrow,plan.short].filter(Boolean)) {
     const grid=map.split('/');
     assert.ok(columns && rows && grid.every(row => row.length === grid[0].length),id);
     assert.match(map,/^[.NATCWS/]+$/);
@@ -52,7 +52,7 @@ function catalogue() {
       assert.equal(cue,plan.cue);
       assert.equal(fragment.includes('data-ts-tall'),!!plan.tall);
       assert.equal(css.includes('svg[data-ts-wide]'),!!plan.tall);
-      assert.equal((css.match(/grid-template-areas:/g)||[]).length,2);
+      assert.equal((css.match(/grid-template-areas:/g)||[]).length,plan.short?3:2);
       assert.equal((fragment.match(/class="/g)||[]).length,size+1);
       assert.equal((fragment.match(/<h1 /g)||[]).length,1);
       assert.equal(fragment.replace(/<!--.*?-->|<[^>]+>|\s/g,''),'','no placeholder copy');
@@ -420,6 +420,45 @@ async function turnViews(tab){
   console.log('ok - shared state and one drawing across rotation, including either drawing alone');
 }
 
+// A button below the image may still pass the overflow tests. Check it
+// against the viewport after turning the phone, as well as against the art.
+async function shortViews(tab) {
+  const editors=cases.filter(x=>siteFrames[x.id]?.short);
+  assert.deepEqual(editors.map(x=>x.id).sort(),['instrument','track','window']);
+  await tab.evaluate(()=>document.body.replaceChildren());
+  assert.deepEqual(await tab.evaluate(mount,editors),[]);
+  await tab.evaluate(()=>{
+    for(const node of document.body.children){
+      const root=node.shadowRoot.querySelector('section');
+      root.querySelector('.menu').innerHTML='<button>Blue</button><button>Red</button>';
+      root.querySelector('.work').innerHTML='<svg viewBox="0 0 760 510"><rect width="760" height="510" fill="teal"/></svg>';
+      root.querySelector('.action').innerHTML='<button style="min-height:44px">Play sample</button>';
+      const track=root.querySelector('.other');
+      if(track)track.innerHTML='<input aria-label="Frame" type="range">';
+    }
+  });
+  for(const [width,height] of [[480,320],[540,320],[568,320],[640,360],[666,320],[760,400]]){
+    await tab.call('Emulation.setDeviceMetricsOverride',{width,height,mobile:false,deviceScaleFactor:1});
+    const issues=await tab.evaluate(()=>{
+      const issues=[];
+      for(const node of document.body.children){
+        const root=node.shadowRoot.querySelector('section'),id=node.dataset.key;
+        const y=root.getBoundingClientRect().top;
+        const art=root.querySelector('svg').getBoundingClientRect();
+        if(art.height<100||art.width<100||root.scrollWidth>innerWidth+1)issues.push([id,'drawing or width',art.width,art.height]);
+        for(const control of root.querySelectorAll('button,input')){
+          const r=control.getBoundingClientRect();
+          if(r.top<y||r.bottom>y+innerHeight+1||r.left<0||r.right>innerWidth+1)issues.push([id,'control',r.bottom-y]);
+          if(art.left<r.right&&r.left<art.right&&art.top<r.bottom&&r.top<art.bottom)issues.push([id,'covered']);
+        }
+      }
+      return issues;
+    });
+    assert.deepEqual(issues,[],width+'×'+height+' '+JSON.stringify(issues));
+  }
+  console.log('ok - short landscape editors keep controls and subject together');
+}
+
 async function browserChecks() {
   const b=startChrome({args:['--disable-gpu','--disable-extensions','--disable-background-networking']});
   try {
@@ -466,6 +505,7 @@ async function browserChecks() {
       assert.deepEqual(await tab.evaluate(faceChecks,faces),[true,true,true,true]);
     }
     await turnViews(tab);
+    await shortViews(tab);
     await inspectWorkspaces(tab,cases,tableFocus);
   } finally { await b.close(); }
 }

@@ -88,7 +88,7 @@ export function frame(id, position, type) {
   if (canPlace(direction)) position ||= 'low-left';
   const design = desk ? deskFrames[id] : position ? scene(position,id) : siteFrames[id];
   if (!design) throw Error('This direction has no starter.');
-  const { wide, narrow, roles = {}, rules = {}, small = {}, level = [], order, cue } = design;
+  const { wide, narrow, short, roles = {}, rules = {}, small = {}, level = [], order, cue } = design;
   const root = '.ts-'+id, used = new Set((wide[1]+narrow[1]).replaceAll('/','').replaceAll('.',''));
   const keys = [...(order || 'NTCWSA')].filter(k => used.has(k));
   const target = key => key==='page' ? root : root+' > .'+parts[key[0]][0]+key.slice(1);
@@ -140,6 +140,14 @@ export function frame(id, position, type) {
     ...(desk?[]:['@media not all and '+phoneWidth+' {\n  '+root+' > :is(.menu,.context) { min-inline-size: auto; overflow-wrap: break-word; }\n'+
       (design.fit?'  '+root+' > .title { min-inline-size: auto; max-inline-size: min('+design.fit+'em,68vw); overflow-wrap: break-word; }\n':'')+'}']),
     '@media '+phoneWidth+' {\n'+phone.join('\n').replace(/^/gm,'  ')+'\n}',
+    ...(short?[
+      '@media (min-width: 480px) and '+phoneWidth+' and (min-aspect-ratio: 3/2) {\n'+
+      [block(root,grid(short,parts)+'\n  --space: .85rem; gap: .625rem; min-block-size: 94svh;'),
+        block('section'+target('T'),'font-size: clamp(1.25rem,3.8vw,2rem); min-inline-size: auto; overflow-wrap: break-word;'),
+        block(target('C'),'font-size: 1rem;'),
+        block(target('W :is(img,svg,video)'),'max-block-size: '+(design.shortArt||46)+'svh;')
+      ].join('\n').replace(/^/gm,'  ')+'\n}'
+    ]:[]),
     ...(tall?[
       '@media not all and '+portrait+' {\n  '+view('tall','wide')+' { display: none; }\n}',
       '@media '+portrait+' {\n  '+view('wide','tall')+' { display: none; }\n  '+
