@@ -489,7 +489,7 @@ export const siteFrames = {
     roles:{W:'Up to four samples, selected last',S:'Named options. Mark the selection.',C:'Selected finish or size'},
     rules:{
       page:'padding-bottom: 0;',T:quiet,N:right+up,
-      W:down+' display: grid; place-items: end center; padding-top: 4vw; clip-path: inset(-8% -18% 0);',
+      W:down+' display: grid; place-items: end center; padding-top: 4vw; overflow-y: clip; clip-path: inset(-8% -18% 0);',
       'W > *':'grid-area: 1 / 1; transform-origin: 50% 105%; max-inline-size: 35%;',
       'W > :nth-last-child(2)':'rotate: -14deg; translate: -45% 13%;','W > :nth-last-child(3)':'rotate: 19deg; translate: 45% 22%;',
       'W > :nth-last-child(4)':'rotate: -27deg; translate: -36% 34%;',

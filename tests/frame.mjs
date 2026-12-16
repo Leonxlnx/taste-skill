@@ -312,6 +312,10 @@ function visibleArt(){
       if(rect.width<2||rect.height<2)failures.push([id,'collapsed']);
     }
     if(id==='light'&&root.scrollHeight>root.clientHeight+1)failures.push([id,'zoom height']);
+    // Side samples can extend past the bottom even when only their
+    // top halves are visible. Scrolling should stop at the actual page.
+    if(id==='sampler'&&root.scrollHeight>root.clientHeight+1)
+      failures.push([id,'hidden samples',root.scrollHeight-root.clientHeight]);
     if(id==='sampler'&&innerWidth<=760){
       // A clipped rotation still adds to the document scroll width.
       // Check the drawn corners on both edges as well.
