@@ -633,19 +633,24 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
   // A wide, full site can put a framed preview beside a pitch and shrink
   // its useful content to fit. Check the visible ink, including inside a hero
   // header. Keep the labels of real grids and controls out of the count.
-  if (full && !ui && width >= 1024 && height >= 600 && document.body) {
+  if (full && !ui && document.body) {
+    const desk = width >= 1024 && height >= 600;
+    // A taller next heading can enter a short viewport. Only group the opening.
+    const primary = visibleTitles.find(h => h.matches('h1,[aria-level="1"]')) || title;
+    const hero = primary?.closest('section,article') || primary?.closest('header,main');
+    let total = 0, small = 0, left = width, top = height, right = 0, bottom = 0;
     const skip = 'nav,footer,dialog,form,table,pre,code,svg,time,select,[role="treegrid"],[role="menu"],[role="navigation"],[role="grid"],[role="table"],[role="listbox"],[role="dialog"],[aria-hidden="true"],[inert],[hidden]';
     const tree = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
     const range = document.createRange();
     const parts = new Map();
     const wide = [];
-    const size = title && inkSize(title);
+    const size = desk && title && inkSize(title);
     const lines = [], nearby = [];
     for (let n = 0; n < 3000; n++) {
       const node = tree.nextNode();
       if (!node) break;
       if (node.nodeType === 1) {
-        if (!title || !firstView(node) || area(node) < innerWidth * height * .14 || node.contains(title) ||
+        if (!desk || !title || !firstView(node) || area(node) < innerWidth * height * .14 || node.contains(title) ||
             node.closest(skip) || !visible(node) || rect(node).top > height * .62) continue;
         wide.push(node);
         continue;
@@ -663,7 +668,20 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
       if (r.width < 2 || r.height < 6 || r.top >= height || r.bottom <= 0 || r.right <= 0 || r.left >= innerWidth ||
           !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
       const px = typeSize(el);
-      if (!parts.has(item)) parts.set(item, px);
+      if (!parts.has(item)) {
+        parts.set(item, px);
+        // Use the glyph position. A full-width container can hold a single short word.
+        if (hero?.contains(item)) {
+          total++;
+          if (px < 20) {
+            small++;
+            left = Math.min(left, r.left);
+            right = Math.max(right, r.left);
+            top = Math.min(top, r.top);
+            bottom = Math.max(bottom, r.top);
+          }
+        }
+      }
       if (group && group.length < 96 && (lead ? px >= size * .75 : px < size * .75)) {
         for (const line of range.getClientRects()) {
           if (group.length >= 96) break;
@@ -709,8 +727,10 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
     }
     if (frame) review('framed-split', frame, 'Rounded inset beside title. Align type with an edge in the work. Preserve real devices.');
     if (tiny) review('small-parts', tiny.el, tiny.small + ' of ' + tiny.total + ' text groups under 14px. Enlarge key facts. Make details easy to inspect.');
-    else if (ink.length > 32 || (kind === 'software' && ink.length >= 16))
-      review('busy-opening', null, ink.length + ' visible text groups up front. Keep the offer and terms. Move controls to the step that needs them.');
+    else if (desk && (ink.length > 32 || (kind === 'software' && ink.length >= 16)))
+      review('busy-opening', null, ink.length + ' visible text groups up front. Group the offer. Move controls to the demo.');
+    else if (total >= 9 && small >= 5 && right - left > width / 4 && bottom - top > height / 4)
+      review('scattered-copy', hero, small + ' small text groups spread across the opening. Use one paragraph by the title. Move labels to the next view.');
   }
   // A small magnifier can contain a greatly enlarged duplicate of the work.
   // Compare the visible frame, keeping ordinary edge-to-edge art unchanged.

@@ -633,7 +633,7 @@ try {
       console.log('ok - numeric display treatment, nested type, separate navigation and solid action colors');
       const opening = async (content, options) => {
         const view = await readOpening(content, options);
-        const hints = view.findings.filter(f => ['framed-split', 'small-parts', 'busy-opening', 'heading-gap'].includes(f.code));
+        const hints = view.findings.filter(f => ['framed-split', 'small-parts', 'busy-opening', 'scattered-copy', 'heading-gap'].includes(f.code));
         assert(hints.every(f => f.level === 'review'));
         assert(!JSON.stringify(hints).includes('secret-item'));
         return hints;
@@ -749,6 +749,30 @@ try {
       assert.deepEqual(await opening(preview, { full: false }), []);
       assert.deepEqual(await opening(preview, { width: 390 }), []);
       assert.deepEqual((await opening(preview + labels.repeat(2), { kind: 'place' })).map(f => f.code), ['busy-opening']);
+      // Five small notes in opposite corners around a title and choices.
+      // Total copy can be short and individual labels can be 18px.
+      const lead = '<section id="intro"><h1>Choose a room</h1>' +
+        '<p style="font-size:22px">Three double rooms</p>' +
+        '<label style="font-size:38px">Day</label> <label style="font-size:38px">Night</label>';
+      const notes = Array.from({ length: 5 }, (_, i) =>
+        '<span style="font:18px Arial;position:absolute;left:' + (i % 2 ? 55 : 5) +
+        '%;top:' + (220 + i * 120) + 'px">secret-item</span>').join('');
+      const scattered = lead + notes + surplus + '</section>';
+      const fragments = async (html, options) => (await opening(html, options)).filter(h => h.code === 'scattered-copy');
+      for (const width of [1440, 390]) {
+        const [issue] = await fragments(scattered, { width, kind: 'place' });
+        assert.equal(issue?.where, '#intro');
+        assert.match(issue.what, /^5 small text groups/);
+        const nested = scattered.replace('<h1>', '<header><h1>').replace('</h1>', '</h1></header>');
+        assert.equal((await fragments(nested, { width, kind: 'software' })).length, 1);
+        assert.deepEqual(await fragments(scattered, { width, kind: 'dashboard' }), []);
+        assert.deepEqual(await fragments(scattered, { width, full: false }), []);
+        assert.deepEqual(await fragments(lead + '</section><section>' + notes + '</section>', { width }), []);
+        assert.deepEqual(await fragments(lead + '<form>' + notes + '</form></section>', { width }), []);
+        assert.deepEqual(await fragments(lead + '<p>' + labels + '</p></section>', { width }), []);
+        assert.deepEqual(await fragments(scattered.replaceAll('left:55%', 'left:5%'), { width }), []);
+        assert.deepEqual(await fragments(scattered.replaceAll('18px Arial', '24px Arial'), { width }), []);
+      }
       await call('Emulation.clearDeviceMetricsOverride', {});
       console.log('ok - opening advice measures visible groups, keeps grids, examples and dashboard controls intact');
 
