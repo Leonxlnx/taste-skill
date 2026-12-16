@@ -93,13 +93,13 @@ export const siteFrames = {
   cameo: {
     cue:'Align the name and action to opposite ends of the miniature.',
     level:[3.1,7.8], order:'NTWAC',
-    wide:['1fr 1.1fr 1fr','NNN/.T./.W./.A./CC.','auto 1fr auto 1fr auto'],
+    wide:['1fr fit-content(43vw) 1fr','NNN/.T./.W./.A./CC.','auto 1fr auto 1fr auto'],
     narrow:[single,'N/T/W/A/C','auto 1fr auto 1fr auto'],
     rules:{
-      page:'row-gap: 1rem;',T:middle+quiet+down,W:middle+fill,'W img':hung('39svh'),
-      N:spread+' align-self: start;', A:up+middle,C:'max-inline-size: 32ch;'
+      page:'row-gap: 1rem;',T:quiet+down,W:middle+fill,'W img':hung('44svh'),
+      N:spread+up, A:up+right,C:'max-inline-size: 32ch;'
     },
-    small:{page:'min-block-size: 90svh;', 'W img':hung('44svh'), C:middle}
+    small:{page:'min-block-size: 90svh;', C:middle}
   },
   portrait:{
     cue:'Set the name at eye level. Keep the menu near the portrait.',
@@ -349,7 +349,7 @@ export const siteFrames = {
     level:[5.6,9],heightLimit:10,order:'TWNCA',breakpoint:900,
     wide:['auto 1.85fr 1fr','TWC/TWA/.NN','1fr 1fr auto'],
     narrow:['auto 1fr 1fr','TWW/TCC/TAA/NNN','1fr auto auto auto'],
-    roles:{W:'View through the entrance, frame intact', A:'Step inside'},
+    roles:{W:'Keep the entrance in view. For an uncropped image on phones add data-whole to img.', A:'Step inside'},
     rules:{
       page:'row-gap: 1.25rem;',T:quiet+down+' writing-mode: vertical-rl; transform: rotate(.5turn); max-inline-size: 7em;',
       N:spread,W:down,'W :is(img,svg,video)':film+' max-block-size: 77svh; object-fit: contain; object-position: left bottom;', C:down,A:up
@@ -357,6 +357,7 @@ export const siteFrames = {
     small:{
       page:'padding-inline-end: 0;',T:up, A:up,
       'W :is(img,svg,video)':'max-block-size: 59svh; object-position: right bottom;',
+      'W img:not([data-whole])':'block-size: min(58svh,121vw); object-fit: cover; object-position: center;',
       C:up+'padding-right: var(--space);', N:'padding-right: var(--space);'
     }
   },

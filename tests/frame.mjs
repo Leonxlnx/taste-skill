@@ -459,6 +459,54 @@ async function shortViews(tab) {
   console.log('ok - short landscape editors keep controls and subject together');
 }
 
+// Check alignment with the actual pixels of a wide picture, then switch
+// the same doorway from its close view to a complete uncropped photograph.
+async function withPhoto(tab) {
+  const editors=cases.filter(x=>['threshold','cameo'].includes(x.id));
+  assert.equal(editors.length,2);
+  await tab.evaluate(()=>document.body.replaceChildren());
+  assert.deepEqual(await tab.evaluate(mount,editors),[]);
+  await tab.evaluate(async()=>{
+    for(const node of document.body.children){
+      const root=node.shadowRoot.querySelector('section');
+      root.querySelector('.title').textContent='Haus August';
+      const img=root.querySelector('img');
+      img.width=1800;
+      img.height=1200;
+      img.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200"/>');
+      await img.decode();
+    }
+  });
+  for(const [width,height] of [[1440,900],[1024,760],[810,980],[390,844],[320,666]]) {
+    await tab.call('Emulation.setDeviceMetricsOverride',{width,height,mobile:false,deviceScaleFactor:1});
+    const issues=await tab.evaluate(()=>{
+      const errors=[];
+      for(const node of document.body.children) {
+        const root=node.shadowRoot.querySelector('section');
+        const img=root.querySelector('img');
+        const art=img.getBoundingClientRect();
+        if(node.dataset.key==='cameo') {
+          const label=root.querySelector('.title'),r=document.createRange();
+          r.selectNodeContents(label);
+          const title=r.getBoundingClientRect(),a=root.querySelector('.action a').getBoundingClientRect();
+          if(Math.abs(art.left-title.left)>1||Math.abs(art.right-a.right)>1)
+            errors.push([art.left,title.left,art.right,a.right]);
+        } else if(innerWidth<=900) {
+          if(art.height<innerHeight*.54||getComputedStyle(img).objectFit!=='cover')errors.push(['too small',art.height]);
+          img.setAttribute('data-whole','');
+          const whole=img.getBoundingClientRect();
+          if(Math.abs(whole.width-1.5*whole.height)>1||getComputedStyle(img).objectFit!=='contain')
+            errors.push(['cut',whole.width,whole.height]);
+          img.removeAttribute('data-whole');
+        }
+      }
+      return errors;
+    });
+    assert.deepEqual(issues,[],width+'×'+height+' '+JSON.stringify(issues));
+  }
+  console.log('ok - opposite picture edges, tall doorway and a full-frame option on phones');
+}
+
 async function browserChecks() {
   const b=startChrome({args:['--disable-gpu','--disable-extensions','--disable-background-networking']});
   try {
@@ -504,6 +552,7 @@ async function browserChecks() {
       await tab.call('Emulation.setDeviceMetricsOverride',{width,height:900,mobile:width<600,deviceScaleFactor:1});
       assert.deepEqual(await tab.evaluate(faceChecks,faces),[true,true,true,true]);
     }
+    await withPhoto(tab);
     await turnViews(tab);
     await shortViews(tab);
     await inspectWorkspaces(tab,cases,tableFocus);
