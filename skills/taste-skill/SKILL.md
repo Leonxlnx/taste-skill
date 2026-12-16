@@ -18,7 +18,7 @@ Keep the brief, language, identity, stack, accessibility and behavior. Scope sma
 
 ## Direction
 
-**Three seconds on a phone.** Name the offer. Keep place, date and price close. Make the next action clear. A work can open directly. Defer other controls. Keep text alternatives. Write plain B2 English or the local language. Skip slogans and setup questions. Keep price conditions even in copied text. See [Taste Copywriting](references/writing.md).
+**Three seconds on a phone.** Name the offer. Keep place, date and price terms close. Show what happens in the example. Keep the writer’s instructions off the page. Use plain B2 English or the local language. Skip slogans and setup questions. Make the next action clear. A work can open directly. Defer other controls. Keep text alternatives. See [Taste Copywriting](references/writing.md).
 
 When possible, study three peers on phones and past the opening. What stays as you scroll? Take one useful relationship. Close the references. Compose around your subject.
 
@@ -65,6 +65,6 @@ Show an example before input. Keep controls beside results. Carry choices to the
 node "<skill>/scripts/look.mjs" index.html --kind <kind>
 ```
 
-Trusted local HTML or loopback only. For complete sites add `--full`. Inspect `.taste-skill/look/` or project previews at full size. Check type, crops, copied text and section count. Rework familiar splits. Compare the weakest view to a peer and fix it.
+Trusted local HTML or loopback only. For complete sites add `--full`. Inspect `.taste-skill/look/` or project previews at full size. Check type, crops, section count and price terms in copied text. Rework familiar splits. Compare the weakest view to a peer and fix it.
 
 Test the main action and keyboard return. For trusted offline HTML try `--task steps.json --motion task`. Skip submissions, external links and downloads. See `--help` for examples, scroll and breakpoint checks. Report results and missing inputs.

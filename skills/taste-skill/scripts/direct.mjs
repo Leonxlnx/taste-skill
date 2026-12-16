@@ -1,20 +1,19 @@
 #!/usr/bin/env node
 /*
-  One local, read-only design exercise. Node 22+.
-    node <skill>/scripts/direct.mjs <kind> "<short factual summary>" [--media photo | --invent] [--type] [--pool 3] [--variant 1] [--seed 17] [--json]
+  Local, read-only exercise. Node 22+.
+    node <skill>/scripts/direct.mjs <kind> "<summary>" [--media photo | --invent] [--json]
   Summarize in English or German. Omit names, private text and shell syntax.
   kind: product, software (marketing), portfolio, place, site, dashboard (the tool).
   --media for supplied photo, film, work, model, ui, data or type.
   --invent only without assets for an open product shape, industry-neutral software demo
-    or explicitly requested portfolio graphic study.
-  --pool 2–100 equally strong subjects, in brief or contact sheet order from 1. Skip dashboards.
-    For requested portfolio studies with --invent, assign a technique to up to three subjects.
-  --type suggests a Latin font unless media is type. Copy its folder with OFL.txt, link
-    font.css and set font-family with fallbacks for your language.
-  --series N numbers sibling projects from 1. Rotate views within a family before repeating.
-  --against report.json for a different opening from a previous 1440px look. Skip dashboards.
-  --variant tries another view. The working folder affects framing and invented material.
-    Use the same unsigned 32-bit --seed across folders to repeat a direction.
+    or requested graphic study.
+  --pool 2–100 strong subjects in source order. Number from 1. Skip dashboards.
+    With --invent, portfolio studies get up to three techniques.
+  --type suggests a Latin font unless media is type. Keep OFL.txt, link font.css
+    and set font-family with fallbacks for your language.
+  --series N rotates sibling projects from 1.
+  --against report.json varies a 1440px look. Skip dashboards.
+  --variant N tries another view. --seed 0–4294967295 repeats it across folders.
 */
 import './lib/help.mjs';
 import { existsSync, readFileSync, realpathSync, lstatSync } from 'node:fs';
@@ -42,14 +41,14 @@ const photos = [
 
 // Pair each film cue with its composition.
 const film = {
-  span: 'Set a short title in the space left by an edge in the film. Protect both in the paused poster and when playback fails.',
-  anchor: 'Hold one fixed point across two times in a shot. Let the visitor change the instant under that point. Both frames should work as posters.',
-  crop: 'Compose the poster around a small detail. Widen smoothly to the whole frame. Keep that detail in sight on a phone and in the still fallback.',
-  sequence: 'Give unequal space to distinct moments in one take. Make the stills link to their exact times. Carry a shape across the cut.',
-  type: 'Let a phrase lead straight to its moment in the film. Keep a still there and make the words work even when playback fails.',
-  entry: 'Find a threshold in a shot. Hold just before crossing it. Keep a clear sight line from that still into the next view.',
-  detail: 'Magnify a detail of the paused film in place. Keep the full frame in sight. Let the visitor return to this exact instant.',
-  reverse: 'Use a late frame as an invitation to rewind. Let a person see how the event started. Keep the two stills legible without playback.'
+  span: 'Fit the title to an edge in the film. Check it on pause and on the fallback poster.',
+  anchor: 'Switch between two stills. Keep one point fixed in both frames.',
+  crop: 'Widen from a detail. Keep it visible on phones and in the poster.',
+  sequence: 'Link stills of different sizes to their times in one take. Match a shape across the cut.',
+  type: 'Link a phrase to its instant. Use a still and clear words if playback fails.',
+  entry: 'Use a still just before crossing a threshold. Aim the next view through it.',
+  detail: 'Magnify part of a paused frame. Keep the whole in sight. Return to the same instant.',
+  reverse: 'Start near the end. Rewind to the start. Keep both stills clear without playback.'
 };
 const framing = (scene, surface, clip) => ({ scene, surface, clip });
 const studies = {

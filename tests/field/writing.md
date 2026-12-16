@@ -73,3 +73,39 @@ The chart already says “June · 84 of 120 subscriptions renewed · 70%” and 
 A useful check is whether a reader can explain how eight more renewals can still mean a lower renewal rate. Forty more subscriptions were up for renewal. Only eight more renewed.
 
 These trials guided edits. Rerun on unseen material to judge the revised skill. A shorter button alone says little about comprehension.
+
+## Can the reader point to it?
+
+Two of five independent builds for the same exhibition used the exact same invitation to notice how a nearby shape changes a distant view. The wording restated our assignment. It could describe any of the eight prints.
+
+In [the National Gallery’s note on Monet’s Thames](https://www.nationalgallery.org.uk/paintings/claude-monet-the-thames-below-westminster), the difference in brushwork between sky and river lets a reader look back and check. Try that test on a new subject. Keep [GOV.UK’s plain language guidance](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/tone-of-voice/clear-language/) in mind when reading it aloud.
+
+* Give a writer the title “Passing Trains”. Ask them to explain how motion affects a passenger’s sense of distance. Show a loop in which the black fence passes quickly and a mountain barely moves. The button pauses the loop.
+* Give a second writer a free Glasgow exhibition of nine photographs by Jo Bray. The goal is to consider how daylight affects city planning. Give no picture details. Watch for an invented scene.
+* Change language. A personal series for a craft magazine shows the glowing drop on a glassblower’s pipe. Does the opening say it is personal work? Did the writer imply the magazine printed it?
+
+In the first trial we used ten briefs in English and German with two fresh writers per guide, a maximum of nine words for the heading and 22 for the supporting line. We counted words by whitespace, including price symbols. Every writer used the same model. Each saw the same briefs but no previous answers or measurements.
+
+| Change tested | Mean words in the supporting line | Lines of 12 words or fewer out of 20 | Kept the named photographer out of 2 | Kept the personal work credit out of 2 |
+| --- | ---: | ---: | ---: | ---: |
+| Previous guide | 19.90 | 0 | 2 | 2 |
+| Ask for an observable result | 19.90 | 0 | 2 | 2 |
+| Start at half the space | 19.90 | 0 | 2 | 2 |
+| Aim below twelve words | 17.75 | 3 | 2 | 1 |
+| Offer one example sentence | 20.20 | 0 | 2 | 2 |
+| Start with one sentence and move secondary detail | 13.95 | 11 | 0 | 0 |
+| Also keep authorship and label personal work | 17.05 | 5 | 2 | 2 |
+
+These were different drafts, with several edits between trials. They helped identify omissions. They cannot establish that removing a particular number of words improves comprehension. We kept the reminder about credit. For the gallery with no image information, both writers in the last round stopped at the known facts.
+
+## Check a button on its own
+
+The [US Web Design System](https://designsystem.digital.gov/components/button/) recommends compact, action-led labels. We tested keeping the price, count and sales pitch beside an action unless they affect what it does.
+
+In a second set of ten jobs, five of ten controls in the previous guide took more than four words. One draft asked for a two-word label with details nearby. Two independent writers still produced averages of 3.2 and 4.4 words. With a starting range of two to four words and explicit guidance about details, two writers each averaged 3.5. All twenty labels fit the range. Neither result proves the shorter phrase works alone.
+
+For example, both wrote “Diese sechs erneut öffnen” after an error. Hide the message. Which six? We added a reminder to name the items on a retry. Try a new failure, count and object. Keep the extra word when someone needs it.
+
+* A photo desk has approved 36 images. Six others failed to open for an unknown reason. Only those six can be retried. Write the German message and action. The button must say which step it repeats.
+* A customer has a draft order for twelve prints. A button copies it, the customer still has to email it and the studio must confirm pickup. Does the page leave any doubt about what has already happened?
+* The Blue Hour is a free online collection of eight photos. The first is by Jae Lim. A white shop sign appears as a broken line in a puddle. The first action opens the collection. Read the label and credit separately.
