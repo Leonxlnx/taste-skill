@@ -496,7 +496,18 @@ async function movement(browser,kind,gsap,pluginRoot){
     }
     await tab.resize(390,844);
     await tab.evaluate(settle,350);
+    // A wide, shallow picture on a tall phone should not add half a
+    // screen of empty paper. The halves still meet when scrolling back.
+    const extra=await tab.evaluate(()=>[...document.querySelectorAll('[data-taste-shift]')].map(root=>{
+      const art=root.firstElementChild.offsetHeight;
+      return [art,root.offsetHeight-art];
+    }));
+    for (const [image,run] of extra) {
+      assert(Math.abs(run-image)<=2,'phone scroll distance '+run+'px with '+image+'px of art');
+    }
     const phone=await checkFrame(0,.5);
+    assert.notEqual(phone,await checkFrame(0,.97));
+    assert.equal(phone,await checkFrame(0,.5));
     assert.notEqual(first[0].layers,phone);
     await reduce(true);
     const simple=await tab.evaluate(sample);

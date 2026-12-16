@@ -251,7 +251,7 @@ ${selector} .ts-scene :is(img, video, svg) {
     !mode&&`${selector}[data-running]::after {
   content: "";
   display: block;
-  block-size: 52svh;
+  block-size: clamp(16svh, 100cqi / var(--shift-ratio), 52svh);
 }
 ${selector}[data-running] .ts-scene {
   position: sticky;
