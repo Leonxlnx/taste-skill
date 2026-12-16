@@ -451,6 +451,12 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
       if ((el.children.length > 1 && !el.matches('h1,h2,p')) ||
           el.closest(data)) continue;
       const s = text(el);
+      // Catch paragraphs squeezed beside a picture or a grid track. A pair
+      // of short captions can stay side by side even on a narrow phone.
+      if (el.matches('p') && s.length > 47 && rect(el).width < typeSize(el) * 9.5 &&
+          !el.querySelector('br') && css(el).writingMode === 'horizontal-tb' &&
+          !display.includes(el) && lineCount(el) >= 6)
+        review('thin-column', el, 'Very narrow paragraph. Give it more width or move the copy below the pair.');
       if (/^0[1-9]\s*[./—-]?$/.test(s) && !el.children.length && !el.closest('button,a,[aria-valuenow]'))
         review('ordinal', el, 'Drop decorative section numbers.');
       if (el.matches('h1,h2,p') && /(?:unlock (?:the|your) (?:future|full|power|potential)|designed (?:for|with) (?:the future|you in mind)|shaping the future|elevate your|^where \w+ meets \w+|reimagine (?:what|your)|game[ -]changing|seamlessly (?:connect|integrate)|supercharge your)/i.test(s))

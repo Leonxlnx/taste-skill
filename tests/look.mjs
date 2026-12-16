@@ -592,6 +592,20 @@ try {
         assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
         return reply.result.value;
       };
+      const narrowText = async (label, kind = 'site') =>
+        (await readOpening(label, { kind, width: 320 })).findings.filter(f => f.code === 'thin-column');
+      const caption = '<p id="note" style="font:16px/1.35 Arial;width:8.5em">The crane points to the figure at the edge of the field. Its beak is longer than the person is tall.</p>';
+      const [issue] = await narrowText(caption.replace('crane','<em>crane</em>'));
+      assert.equal(issue?.where, '#note');
+      assert.equal(issue.level, 'review');
+      assert(!JSON.stringify(issue).includes('crane'));
+      assert.deepEqual(await narrowText(caption.replace('8.5em', '15em')), []);
+      assert.deepEqual(await narrowText(caption.replace('figure', 'figure<br>')), []);
+      assert.deepEqual(await narrowText(caption.replace('width:', 'writing-mode:vertical-rl;width:')), []);
+      assert.deepEqual(await narrowText(caption.replace(/The crane.*<\/p>/, 'A crane in a field by the river.</p>')), []);
+      assert.deepEqual(await narrowText('<table><tr><td>'+caption+'</td></tr></table>'), []);
+      assert.deepEqual(await narrowText(caption, 'dashboard'), []);
+      console.log('ok - flag long copy squeezed into thin columns, leave pairs of short captions intact');
       const letters = '<nav><a style="display:block;width:220px;height:60px;background:#eca013" href="#top">Tours</a></nav>' +
         '<h1 style="font:400 16px Arial"><span style="font:700 140px/.92 Arial;letter-spacing:-.04em">Private label</span></h1>' +
         '<button style="width:160px;height:50px;background:#aa3322">Open print</button>' +
