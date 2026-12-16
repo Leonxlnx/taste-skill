@@ -9,7 +9,7 @@ async function install({cases,tableFocus}) {
   const owner='<button type="button">Freigabe anfordern</button>';
   const article='<select aria-label="Artikel"><option>Das ändert sich am Hauptbahnhof</option><option>Am Fluss</option></select>';
   const input='<label>Nachricht <textarea rows="3" placeholder="Anmerkung"></textarea></label>';
-  const table='<table><caption>Leserschaft</caption><thead><tr>'+
+  const table='<table><caption>Leserschaft nach Quelle und Rubrik, 23. bis 29. November</caption><thead><tr>'+
     '<th>Quelle</th><th data-number>Aufrufe</th><th data-number>Beendet</th>'+
     '<th data-number>Empfehlungen</th><th data-number>Davon gelesen</th><th data-number>Änderung</th></tr></thead>'+
     '<tbody><tr><th scope="row">Donnerstagabend aus der Bibliothek</th><td data-number><button>1.952</button></td>'+
@@ -117,6 +117,9 @@ function labels(){
     holder.scrollLeft=dir==='ltr'?9999:-9999;
     const key=cell.getBoundingClientRect();
     const f=field.getBoundingClientRect();
+    const label=holder.querySelector('caption').getBoundingClientRect();
+    if(label.left<start.left-1||label.right>start.right+1)
+      failures.push([innerWidth,dir,'scope scrolled away',label.left,label.right]);
     if(key.left<start.left-1||key.right>start.right+1||f.left<start.left-1||f.right>start.right+1||Math.max(key.left,f.left)<Math.min(key.right,f.right)-1)
       failures.push([innerWidth,dir,'overlap key and field',key.left,key.right,f.left,f.right]);
     const button=holder.querySelector('td button');

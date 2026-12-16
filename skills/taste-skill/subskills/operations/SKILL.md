@@ -5,10 +5,12 @@ description: Use with a Taste Skill operations direction for scheduling, reconci
 
 # Operations and analysis
 
-Write down what must remain true after one action. A move changes both queues. An inherited setting can affect several projects. A rate depends on its denominator. Show that relationship near the control. Keep the scope, period, units, source and update time clear when relevant.
+Show what changes together. A move frees one slot and fills another. Name the scope, period, units, source and update time where relevant.
 
-**Protect decisions.** Keep existing work visible during refresh. Distinguish pending, stale, unavailable and zero. Show conflicts before a commitment. Confirm once, reconcile every affected total, and expose a failed save with the draft intact. Respect permissions and offer undo only where supported.
+**Protect decisions.** Keep work visible during refresh. Distinguish pending, stale, unavailable and zero. Show conflicts before a commitment. Confirm once, update every affected total, and expose failed saves with the draft intact. Respect permissions. Offer undo where supported.
 
-**Check a boundary.** Try two adjoining appointments and a one-minute overlap, a last remaining unit, or a zero denominator. Filter before acting, then clear the filter. Recompute from the same source. Test a rapid second action and a delayed response.
+**Check a boundary.** Try adjoining appointments and a one-minute overlap, the last unit, or a zero denominator. Test a rapid second action and a delayed response.
 
-Keep row keys visible when columns move. Provide exact values alongside charts. A narrow view may use a list or detail screen. Keep the same scope, visible selection, recovery and keyboard path. Use motion only on the part that changed.
+**Explain a change.** Put the finding beside the evidence. Recompute rates from filtered counts. If one group grew sharply, try leaving it out of both periods. Label exclusions and offer a way back.
+
+Pin row keys and scope. Provide exact values. A phone may use a list or detail screen. Preserve selection, recovery and keyboard access. Move only what changed.

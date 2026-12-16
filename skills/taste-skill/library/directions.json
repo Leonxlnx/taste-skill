@@ -328,8 +328,8 @@
       "id": "investigate",
       "cues": ["analytics", "conversion", "retention", "engagement", "audience", "traffic", "usage", "anomalies", "anomaly", "metrics", "sources", "trend", "insights", "completion rate", "completion rates", "readership", "readers", "traffic sources", "audience growth", "funnel", "funnel analysis", "conversion rate", "conversion rates", "besucher", "analyse", "abschlussrate"],
       "join": "Keep the period in view.",
-      "idea": "Find the biggest change. Check volume or mix against rate. Retain filters.",
-      "test": "Check axes, units, denominator, prior period and empty results. Never infer cause."
+      "idea": "Show both counts behind a rate. Compare volume or mix over matching periods.",
+      "test": "Filter both periods. Check axes, units, denominator and empty groups. Never infer cause."
     },
     {
       "id": "resource",

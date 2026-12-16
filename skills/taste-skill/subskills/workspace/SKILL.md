@@ -5,10 +5,10 @@ description: Use with the workspace direction in Taste Skill for an editor, sett
 
 # Everyday workspaces
 
-Start in a plausible working state. Name the selected item, its scope and what can change. Identify what the user must keep seeing during an edit. Spend space on that evidence. Respect existing components, shortcuts and permissions.
+Start with work in progress. Name the selection, scope and editable parts. Keep the evidence needed to make a decision in view. Respect existing components, shortcuts and permissions.
 
-**Choose how long controls stay.** Keep frequently switched tools visible. For a quick correction open one compact inspector by the selected part. For a long form give it a dedicated surface and retain a way back. Keep the item, pending result and commit action unambiguous. Preview only edits the brief supports.
+**Place tools.** Keep frequent controls visible. Put a short inspector by the selected part. Give long forms a dedicated view and a way back. Distinguish draft, preview and saved result. For comparisons, hold one reference steady while the other changes. Label any exclusions.
 
-**Run the task twice.** Try a long label, an empty result, a rejected save and the last item in a filter. Keep pending work through recoverable failures. Prevent duplicate writes. Check keyboard order after the layout changes. On close put focus back on the initiating control or its nearest valid successor.
+**Repeat the task.** Try a long label, an empty result, a rejected save and the last item in a filter. Preserve drafts through recoverable failures. Prevent duplicate writes. Check keyboard order after a layout change. On close, restore focus to the initiating control or its nearest valid successor.
 
-On a phone, preserve identity and a usable preview. Test with the keyboard open. Expose a click and key alternative for dragging. Never add decorative metrics or marketing sections.
+On phones, retain identity and a usable preview. Test with the keyboard open. Offer click and key alternatives to dragging. Skip decorative metrics and marketing sections.

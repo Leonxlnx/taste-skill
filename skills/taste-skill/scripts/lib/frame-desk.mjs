@@ -99,6 +99,7 @@ export const deskFrames = {
     {N:'Scope and filters',W:'Name the focusable scroll area. Add a table caption, th scope=row first and data-number on amounts.',C:'Count, missing values and units'},
     'Show the essential pair first. For focusable cells load table.js after the table or port its focus handler.',
     {T:center,N:end,W:'container-type: inline-size; overflow-x: auto; scroll-padding-inline-start: min(42%, 14rem); '+numbers,'W table':'border-collapse: collapse; inline-size: 100%;',
+      'W caption':'position: sticky; inset-inline-start: 0; box-sizing: border-box; inline-size: 100cqi;',
       'W :is(th,td)':'text-align: start; padding: .65rem .8rem; vertical-align: baseline;',
       'W [data-number]':'text-align: end; white-space: nowrap;',
       'W tr > th:first-child':'--key: min(42cqi, 14rem); position: sticky; inset-inline-start: 0; box-sizing: border-box; inline-size: var(--key); min-inline-size: var(--key); background: var(--paper,Canvas); color: var(--ink,CanvasText);',
