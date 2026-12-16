@@ -91,7 +91,7 @@ export function pageFiles(book,patterns) {
   overflow-wrap: anywhere;
 }
 .ts-flow > * > * { min-inline-size: 0; margin: 0; }
-.ts-flow :where(img, svg, video, canvas) { display: block; max-inline-size: 100%; }
+:where(.ts-flow :is(img, svg, video, canvas)) { display: block; max-inline-size: 100%; block-size: auto; object-fit: contain; }
 .ts-flow > * > :is(.context, .second) { max-inline-size: 45ch; line-height: 1.45; }
 .ts-flow > * > .heading {
   font-size: clamp(1.5rem, 3.2vw, 4rem);

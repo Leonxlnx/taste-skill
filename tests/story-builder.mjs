@@ -95,7 +95,10 @@ function catalogue(){
       assert(steps[book.target]);
       const body=pageFiles(book,patterns);
       if(kind==='dashboard')assert.equal(body.css,'\n');
-      else assert.equal(body.html.match(/class="piece-\d+"/g).length,steps.length-1);
+      else {
+        assert.equal(body.html.match(/class="piece-\d+"/g).length,steps.length-1);
+        assert.match(body.css,/:where\([^{]*img[^{]*\) \{[^}]*max-inline-size: 100%;[^}]*block-size: auto;/);
+      }
       allTasks.delete(kind+'-'+task);
       cases++;
     }
@@ -323,6 +326,10 @@ async function fit(tab,openAll){
       const bad=[];
       function measure(){
         if(document.documentElement.scrollWidth>innerWidth)bad.push('page');
+        for(const photo of document.querySelectorAll('.ts-flow img')) {
+          const {clientWidth:w,clientHeight:h}=photo;
+          if(!w||!h||Math.abs(h-w*1190/1800)>1)bad.push([photo.closest('[class^=piece-]').className,w,h]);
+        }
         for(const e of document.querySelectorAll('button,textarea,select,.summary,li,aside,.scene,.ts-flow > *')){
           const rect=e.getBoundingClientRect();
           if(rect.width>0&&(rect.left<-.5||rect.right>innerWidth+.5))bad.push(e.id||e.className||e.tagName);
@@ -388,6 +395,18 @@ async function boardChecks(browser,[html,dashboard,unsafePage]){
     const body=pageFiles(mapBook(mirror),patterns);
     const section=await makeTab(browser,'<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>'+
       body.css+'</style>'+body.html.replaceAll(/<!-- [^>]+ -->/g,'Reference material'));
+    await fit(section,false);
+    await section.evaluate(async()=>{
+      const photo=new Image(1800,1190);
+      photo.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1190"/>');
+      await photo.decode();
+      for(const slot of document.querySelectorAll('.ts-flow :is(.work,.other)')){
+        const print=document.createElement('picture');
+        print.append(photo.cloneNode());
+        slot.replaceChildren(print);
+      }
+      await Promise.all([...document.images].map(img=>img.decode()));
+    });
     await fit(section,false);
     await section.close();
   }

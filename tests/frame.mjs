@@ -50,6 +50,7 @@ function catalogue() {
       const size=checkMap(id,plan);
       const {css,fragment,cue}=frame(id,position);
       assert.equal(cue,plan.cue);
+      assert.match(css,/:where\([^{]*img[^{]*\) \{[^}]*max-inline-size: 100%;[^}]*block-size: auto;/,id);
       assert.equal(fragment.includes('data-ts-tall'),!!plan.tall);
       assert.equal(css.includes('svg[data-ts-wide]'),!!plan.tall);
       assert.equal((css.match(/grid-template-areas:/g)||[]).length,plan.short?3:2);
@@ -143,7 +144,7 @@ async function files() {
 // a squeezed crop, a bad min-content width or an accidentally collapsed grid.
 async function mount(cases) {
   document.body.style='margin: 0; font: 16px/1.4 Arial,sans-serif';
-  const thumbnail='<img alt="Print" width="510" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27510%27 height=%27690%27%3E%3Crect width=%27510%27 height=%27690%27 fill=%27teal%27/%3E%3C/svg%3E">';
+  const thumbnail='<img alt="Print" width="510" height="690" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27510%27 height=%27690%27%3E%3Crect width=%27510%27 height=%27690%27 fill=%27teal%27/%3E%3C/svg%3E">';
   const links='<a href="#work">All work</a><a href="#list">Compare</a><a href="#visit">Visit</a>';
   const errors=[],ready=[];
   for(const {id,position,fragment,css,desk} of cases) {
@@ -195,6 +196,11 @@ function inspect() {
     const areas=[...g.gridTemplateAreas.matchAll(/"([^"]+)"/g)];
     if(!areas.length||rows!==areas.length||areas.some(([,s])=>s.split(' ').length!==cols)) fail('implicit tracks',cols,rows,areas.length);
     if(root.scrollWidth>innerWidth+1)fail('overflow',root.scrollWidth);
+    for(const photo of root.querySelectorAll('img')){
+      const {clientWidth:w,clientHeight:h}=photo;
+      const fit=getComputedStyle(photo).objectFit;
+      if(fit==='fill'&&Math.abs(h-w*690/510)>1.3)fail('stretched print',w,h);
+    }
     if(key==='sightline'&&innerWidth>760){
       const a=root.querySelector('.action').getBoundingClientRect();
       const f=root.getBoundingClientRect();

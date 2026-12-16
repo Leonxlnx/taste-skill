@@ -135,7 +135,9 @@ export function frame(id, position, type) {
       grid(wide,parts),inline('page',rules)].filter(Boolean).join('\n  ')),
     block(root+' > *','margin: 0; min-inline-size: 0;'),
     ...(desk?[block(root+' :where(label, button, input, select, textarea)','min-inline-size: 0; max-inline-size: 100%; box-sizing: border-box;')]:[]),
-    block(root+' :where(img, video, svg, canvas)','display: block; max-inline-size: 100%;'),
+    // A height attribute reserves space before load. Release it when the
+    // column narrows, but let a photo-specific crop take precedence.
+    block(':where('+root+' :is(img, video, svg, canvas))','display: block; max-inline-size: 100%; block-size: auto; object-fit: contain;'),
     ...main, ...extra(rules),
     ...(desk?[]:['@media not all and '+phoneWidth+' {\n  '+root+' > :is(.menu,.context) { min-inline-size: auto; overflow-wrap: break-word; }\n'+
       (design.fit?'  '+root+' > .title { min-inline-size: auto; max-inline-size: min('+design.fit+'em,68vw); overflow-wrap: break-word; }\n':'')+'}']),
