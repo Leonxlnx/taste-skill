@@ -284,6 +284,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve, dirname, basename, extname, relative, sep, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateSync } from 'node:zlib';
+import { readTemplate, shaderTemplates, skipString } from '../assets/objects/_print-core/shader-templates.mjs';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const argv = process.argv.slice(2);
@@ -467,30 +468,6 @@ const looksGlsl = (t) => t.length > 30 && (GLSL_STRONG.test(t) || GLSL_DECL.test
 const isWholeShader = (t) => /\bvoid\s+main\s*\(/.test(t);
 
 // ---- a small JS scanner: string and template literals (interpolations replaced), try ranges, comment-free text
-function skipString(src, i) { const q = src[i]; let j = i + 1; while (j < src.length && src[j] !== q && src[j] !== '\n') { if (src[j] === '\\') j++; j++; } return j + 1; }
-function readTemplate(src, i) {
-  let out = '', j = i + 1;
-  while (j < src.length) {
-    const c = src[j];
-    if (c === '\\') { const d = src[j + 1]; out += d === 'n' ? '\n' : d === 't' ? '\t' : d === 'r' ? '' : d; j += 2; continue; }
-    if (c === '`') return { text: out, end: j + 1 };
-    if (c === '$' && src[j + 1] === '{') { j = skipExpr(src, j + 2); out += 'ZZINTERPZZ'; continue; }
-    out += c; j++;
-  }
-  return { text: out, end: j };
-}
-function skipExpr(src, i) {
-  let depth = 1, j = i;
-  while (j < src.length && depth) {
-    const c = src[j];
-    if (c === '{') depth++;
-    else if (c === '}') depth--;
-    else if (c === '"' || c === "'") { j = skipString(src, j); continue; }
-    else if (c === '`') { j = readTemplate(src, j).end; continue; }
-    j++;
-  }
-  return j;
-}
 const REGEX_PREV = new Set(['', '(', ',', '=', ':', '[', '!', '&', '|', '?', '{', '}', ';', '+', '-', '*', '%', '<', '>', '~', '^']);
 function scanJs(src) {
   const strings = [], comments = [];
@@ -9711,7 +9688,7 @@ const GL_BUILTIN = /^gl_(Position|PointSize|FragCoord|FrontFacing|FragColor|Frag
 const isGLSL = (s) => /\bvoid\s+main\s*\(/.test(s) || ((s.match(/\b(vec[234]|mat[234]|float|uniform|varying|gl_FragColor|gl_Position|sampler2D|texture2D|smoothstep|fract|mix|clamp)\b/g) || []).length >= 4 && /;/.test(s) && /\b(vec[234]|float)\b/.test(s));
 function glslIn(js) {
   const out = [];
-  for (const m of js.matchAll(/`((?:\\[\s\S]|\$\{(?:[^{}]|\{[^{}]*\})*\}|\$(?!\{)|[^$`\\])*)`/g)) { const s = m[1].replace(/\$\{(?:[^{}]|\{[^{}]*\})*\}/g, (x) => ' '.repeat(x.length)); if (s.length > 40 && isGLSL(s)) out.push(s); }
+  for (const { text } of shaderTemplates(js)) if (text.length > 40 && isGLSL(text)) out.push(text);
   for (const m of js.matchAll(/(["'])((?:\\.|(?!\1)[^\\\n])*)\1/g)) { if (m[2].length < 60) continue; const s = m[2].replace(/\\n/g, '\n'); if (isGLSL(s)) out.push(s); }
   // a shader written as short lines in an array joined with '\n', or strings added with +: the run of literals is read
   // as one source (a shader compiled only on a click is never seen by the runtime lint)
