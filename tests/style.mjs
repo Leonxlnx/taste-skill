@@ -8,6 +8,7 @@ import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { directions, direct } from '../skills/taste-skill/scripts/direct.mjs';
 import { style, printStyles } from '../skills/taste-skill/scripts/style.mjs';
+import { siteFrames } from '../skills/taste-skill/scripts/lib/frame-sites.mjs';
 import { styles, index, menus, lane, positions, guide } from '../skills/taste-skill/scripts/lib/style-catalogue.mjs';
 
 const skill = fileURLToPath(new URL('../skills/taste-skill/', import.meta.url));
@@ -150,15 +151,26 @@ console.log('ok - matching silhouettes share a chance even with four similar alt
 
 // Five unrelated large grids can still put a menu, title and full image in
 // that order on a phone. An equally suitable set has four other readings.
-const alike = ['panorama','cameo','foldout','steps','feature'];
+const alike = ['panorama','cameo','foldout','steps','cutout'];
 const rest = ['proofs','portrait','salon','balance'];
 const choices = [...alike,...rest].join(',');
-for(let seed=0;seed<90;seed++){
-  const list=batch(seed,{from:choices});
-  assert.equal(list.filter(p=>alike.includes(p.id)).length,1);
-  assert(rest.every(id=>list.some(p=>p.id===id)));
-  // A curated set can require the same reading order. Keep the whole set.
-  if(seed<5)different(ids(batch(seed,{from:alike.join(',')})));
+// Moving the explanation beside the headline moved feature into the
+// picture-first group. Exercise both orders against the real phone grids.
+for(const [group,others,order] of [
+  [alike,rest,'NTW'],
+  [['feature','broadside','light','sightline','showcase'],['proofs','portrait','salon','library'],'NWT']
+]){
+  for(const id of group){
+    const areas=siteFrames[id].narrow[1];
+    assert.equal([...new Set(areas.match(/[NTWS]/g))].join(''),order,id);
+  }
+  for(let seed=0;seed<90;seed++){
+    const list=batch(seed,{from:[...group,...others].join(',')});
+    assert.equal(list.filter(p=>group.includes(p.id)).length,1);
+    assert(others.every(id=>list.some(p=>p.id===id)));
+    // A curated set can require the same reading order. Keep the whole set.
+    if(seed<5)different(ids(batch(seed,{from:group.join(',')})));
+  }
 }
 const desks='proof,worktop,folio,spotlight,inline,switchboard,directory';
 for(let seed=0;seed<90;seed++){
