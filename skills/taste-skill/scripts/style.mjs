@@ -24,7 +24,8 @@
     title and context. Connect the real menu and action in your project.
   --image path.jpg with --start and --media photo or work, outside dashboards.
     Give 1–24 trusted local stills in source order. Samples one for the opening
-    colors. Requires Chrome or Edge. See paint.mjs.
+    colors. With --title or --words also match text to a full photo at 20
+    screen sizes. Check edits in proof.html. Requires Chrome or Edge.
   --story with --from adds an editable sequence and transition in a separate
     .taste-skill/story/<id>/ folder. Add --gsap to use existing project globals.
   --count 1–8 distinct picks only when requested. A single full-scene ID like horizon
@@ -356,7 +357,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
         throw Error('Use either --title or --words with --start --type.');
       const { readWords, proofStarts } = await import('./lib/words-source.mjs');
       const words = readWords(values.words,values.title);
-      refine = (picks,files) => proofStarts(picks,files,words);
+      refine = (picks,files,tab,images) => proofStarts(picks,files,words,tab,images);
     }
     if (values.image) {
       if (positionals[0]==='dashboard') throw Error('On dashboards keep --media. Skip --image and --pool.');
@@ -372,15 +373,22 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
       }
     }
     const result = style(...positionals, values);
-    if (values.image) {
-      const { paintDraws } = await import('./lib/paint-source.mjs');
-      const palettes = await paintDraws(result.picks,values.image);
-      result.picks.forEach((p,i)=>{ p.palette = palettes[i]; });
-    }
     if (values.start) {
       const { startFrames } = await import('./lib/frame-engine.mjs');
-      const files = await startFrames(result.picks,refine);
-      result.picks.forEach((p,i) => { p.start = files[i]; });
+      async function start(tab,read) {
+        let images;
+        if (values.image) {
+          const { paintDraws } = await import('./lib/paint-source.mjs');
+          images = await paintDraws(result.picks,values.image,tab,read);
+          result.picks.forEach((p,i)=>{ p.palette = images[i].palette; });
+        }
+        const files = await startFrames(result.picks,refine && ((p,f)=>refine(p,f,tab,images)));
+        result.picks.forEach((p,i) => { p.start = files[i]; });
+      }
+      if (refine || values.image) {
+        const { pictureLab } = await import('./lib/style-picture.mjs');
+        await pictureLab(start);
+      } else await start();
     }
     if (values.story) {
       const { buildStory } = await import('./story.mjs');

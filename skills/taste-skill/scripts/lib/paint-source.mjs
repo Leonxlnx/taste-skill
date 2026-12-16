@@ -1,7 +1,6 @@
 // Keep images out of a generated start. Only the optional paint editor
 // retains a re-encoded preview. Nothing requests an external URL.
 import './help.mjs';
-import { pictureLab } from './style-picture.mjs';
 import { paintTools } from './paint-engine.mjs';
 import { roles } from './paint-roles.mjs';
 
@@ -23,17 +22,16 @@ export async function inspectPaint(tab,read,file) {
   return {still,samples:paintTools().collect(pixels,w,h)};
 }
 
-export function paintDraws(picks,files) {
+export async function paintDraws(picks,files,tab,read) {
   if(!Array.isArray(files)||files.length<1||files.length>24)throw Error('Use one to 24 local pictures.');
-  return pictureLab(async(tab,read)=>{
-    const seen=new Map(),swatches=[];
-    const {palette}=paintTools();
-    for(const {lead,paint} of picks) {
-      const file=files[(lead||1)-1];
-      if(!file||!Object.hasOwn(roles,paint))throw Error('Check the media, lead choice and picture count.');
-      if(!seen.has(file))seen.set(file,(await inspectPaint(tab,read,file)).samples);
-      swatches.push(palette(seen.get(file),paint));
-    }
-    return swatches;
-  });
+  const seen=new Map(),swatches=[];
+  const {palette}=paintTools();
+  for(const {lead,paint} of picks) {
+    const file=files[(lead||1)-1];
+    if(!file||!Object.hasOwn(roles,paint))throw Error('Check the media, lead choice and picture count.');
+    if(!seen.has(file))seen.set(file,await inspectPaint(tab,read,file));
+    const {samples,still}=seen.get(file);
+    swatches.push({palette:palette(samples,paint),still:still.src});
+  }
+  return swatches;
 }

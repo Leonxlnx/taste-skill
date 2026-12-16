@@ -128,7 +128,9 @@ try {
     else if (original !== shipped) {
       // Verify each executable byte against the checked-in source, including
       // any apparent line comments inside strings and block delimiters.
-      assert.doesNotMatch(original, /[\r\u2028\u2029]|\\\n|copyright|spdx|notice|licen[sc]e|©|@/i);
+      assert.doesNotMatch(original, /[\r\u2028\u2029]|\\\n|\\\x60/);
+      assert.doesNotMatch(original, /^[ \t]*(?:\/\/|\/\*|\*).*(?:©|copyright|notice|spdx|licen[sc]e|@|\bcredits?\s*[:=]|attribution)/mi);
+      assert.deepEqual(shipped.match(/\/\*[\s\S]*?\*\//g), original.match(/\/\*[\s\S]*?\*\//g), file+' block comments');
       const full = original.split('\n'), lines = shipped.split('\n');
       // In an actual comment the parser ignores this marker. Inside a
       // multiline template its invalid interpolation must fail --check.

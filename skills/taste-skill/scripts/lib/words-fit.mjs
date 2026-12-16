@@ -263,7 +263,7 @@ export async function makeProof(source, view) {
       '}',''
     ].join('\n');
   }
-  function test(widths) {
+  function test(widths,expose) {
     change.textContent='';
     const before=widths.map(w=>review(w));
     const turn=horizontal(before);
@@ -279,7 +279,12 @@ export async function makeProof(source, view) {
       after=widths.map(w=>review(w));
     }
     if(title.querySelector('.line'))patch+=selector+' > .line { display: block; }\n';
-    return {before,after,patch};
+    const shade=expose&&source.scene?expose({root,resize},source.scene):'';
+    if(shade) {
+      change.textContent=patch+shade;
+      after=widths.map(w=>review(w));
+    }
+    return {before,after,patch,shade};
   }
   supply(source.words);
   await material();

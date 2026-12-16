@@ -32,13 +32,13 @@ node "<skill>/scripts/style.mjs" <kind> "<trade, distinctive facts, desired acti
 
 Kinds include `portfolio`, `product`, `place`, `site`, `dashboard` for tools and `software` for their marketing. Add `--media photo|film|work|model|ui|data|type` for supplied material and `--single` for one image.
 
-Keep about five suitable IDs. Draw **once** with `--from id,id,... --start`. Add `--story` for full pages and `--type` for fonts. With `--type`, fit a long heading using `--title "Public heading"` in Chrome or Edge.
+Keep about five suitable IDs. Draw **once** with `--from id,id,... --start`. Add `--story` for full pages and `--type` for fonts. With `--type` and Chrome or Edge, fit `--title "Public heading"` or `--words labels.json` (see `--help`).
 
-Outside dashboards, add `--image file.jpg` per lead for colors from trusted photos or work stills. Otherwise rotate leads with `--pool N`. Keep source order.
+Outside dashboards, add `--image file.jpg` per trusted still for colors. On full photos, `--words` also fits contrast. Otherwise rotate leads with `--pool N`. Keep source order.
 
-Read the named guide. Use the drawn layout. Fill its HTML and CSS in your stack. Keep the subject, title and menu positions at both sizes. Drop unused slots.
+Read the named guide. Fill the drawn HTML and CSS in your stack. Keep the subject, title and menu positions at both sizes. Drop unused slots.
 
-Without Node, sketch those relationships at both sizes. Keep plans off the page.
+Without Node, sketch both sizes privately.
 
 ## Build
 

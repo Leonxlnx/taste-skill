@@ -4,8 +4,9 @@ import './help.mjs';
 import { createHash } from 'node:crypto';
 import { makeProof, openingWords, checkWords } from './words-fit.mjs';
 import { isStill, preview } from './style-picture.mjs';
+import { expose } from './paint-contrast.mjs';
 
-async function edit(data, make, check, opening, isStill, decode) {
+async function edit(data, make, check, opening, isStill, decode, expose) {
   const item=id=>document.getElementById(id);
   const fields=['title','context','action','menu'];
   const panes=await Promise.all(['wide','phone'].map(id=>make(data,item(id))));
@@ -13,7 +14,9 @@ async function edit(data, make, check, opening, isStill, decode) {
   const report=item('report'), load=item('file'), original=item('original');
   const get=id=>item(id).value;
   const links=item('html'), styles=item('css');
-  let words=data.words, result, picture, pending;
+  let words=data.words, result, picture, pending, shade;
+  const values=()=>fields.map(get).join('\u0000');
+  let initial;
   for(const [field,selector] of [['menu','.menu,.tools'],['action','.action,.actions'],['context','.context,.scope']]){
     if(!root.querySelector(selector))item(field).parentElement.hidden=true;
   }
@@ -23,7 +26,7 @@ async function edit(data, make, check, opening, isStill, decode) {
     const {frame}=pane, id=frame.id;
     const slot=frame.parentElement;
     const w=Number(get(id+'Size')), h=id==='wide'?900:844;
-    pane.change.textContent=original.checked?'':result.patch;
+    pane.change.textContent=original.checked?'':result.patch+result.shade;
     const {lines,broken,around,size:font}=pane.review(w,h);
     const trouble=[...(broken?['title']:[]),...around];
     const used=Math.min(h,Math.ceil(pane.root.getBoundingClientRect().height));
@@ -52,15 +55,21 @@ async function edit(data, make, check, opening, isStill, decode) {
   function apply() {
     clearTimeout(pending);
     try {
-      const next={title:get('title').trim()};
+      const next={title:get('title')};
       if(words.lang)next.lang=words.lang;
       for(const field of fields.slice(1)) {
-        const value=get(field).trim();
-        if(value)next[field]=field==='menu'?value.split('\n').map(s=>s.trim()):value;
+        const value=get(field);
+        if(value.trim())next[field]=field==='menu'?value.split('\n'):value;
       }
       words=check(next);
       for(const pane of panes)pane.supply(words);
-      result=panes[0].test(data.widths);
+      result=panes[0].test(data.widths,picture&&expose);
+      const keep=!picture && data.shade && values()===initial;
+      shade=keep?data.shade:result.shade;
+      item('photoNote').textContent=picture?
+        (result.shade?'Text color follows this crop. Check other widths.':'Your picture stays in the preview.'):
+        keep?'Load the original photo to see the saved colors.':
+        data.scene?'Choose the cover photo to fit text colors.':'Your picture stays in the preview.';
       links.disabled=styles.disabled=false;
       show();
     }catch(error){
@@ -74,6 +83,7 @@ async function edit(data, make, check, opening, isStill, decode) {
       const value=data.words[field];
       item(field).value=Array.isArray(value)?value.join('\n'):value||'';
     }
+    initial=values();
     apply();
   }
   function save(content,type) {
@@ -83,7 +93,7 @@ async function edit(data, make, check, opening, isStill, decode) {
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),3000);
   }
-  styles.onclick=()=>save(data.css+result.patch,'css');
+  styles.onclick=()=>save(data.css+result.patch+shade,'css');
   links.onclick=()=>save(opening(data.fragment,words),'html');
   for(const field of fields)item(field).oninput=()=>{
     clearTimeout(pending);
@@ -126,7 +136,7 @@ async function edit(data, make, check, opening, isStill, decode) {
 
 export function proofBoard(data,notice) {
   const json=JSON.stringify(data).replaceAll('<','\\u003c').replaceAll('&','\\u0026');
-  const js=('('+edit+')('+[json,makeProof,checkWords,openingWords,isStill,preview].join(',')+
+  const js=('('+edit+')('+[json,makeProof,checkWords,openingWords,isStill,preview,data.scene?expose:'null'].join(',')+
     ').catch(()=>document.getElementById("report").textContent="Open this file in Chrome or Edge to edit the title.");').replaceAll('\r\n','\n');
   const hash=createHash('sha256').update(js).digest('base64');
   const license=notice.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');

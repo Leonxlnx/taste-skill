@@ -7,6 +7,22 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeFile } from '../skills/taste-skill/scripts/lib/files.mjs';
 
+// Omit whole developer comments from the standalone archive only. Keep
+// line numbers, the CLI help block, source notices and template text.
+// The pack test checks every changed line separately with the JS parser.
+function portableSource(source) {
+  if (/[\r\u2028\u2029]|\\\n|\\\x60/.test(source)) return source;
+  if (/^[ \t]*(?:\/\/|\/\*|\*).*(?:©|copyright|notice|spdx|licen[sc]e|@|\bcredits?\s*[:=]|attribution)/mi.test(source)) return source;
+  let template = false, block = false;
+  return source.split('\n').map(line => {
+    if (!template && !block && /^[ \t]*\/\//.test(line) && !/\/\*|\*\//.test(line)) return '';
+    if (!template && line.includes('/*')) block = true;
+    if (block && line.includes('*/')) block = false;
+    if (line.split('\x60').length % 2 === 0) template = !template;
+    return line;
+  }).join('\n');
+}
+
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n');
 const version = JSON.parse(read('.codex-plugin/plugin.json')).version;
@@ -37,7 +53,7 @@ for (const file of [
   'scripts/poster.mjs', 'assets/poster/anybody/OFL.txt',
   ...['source', 'words', 'fit', 'engine', 'page', 'studio'].map(s => 'scripts/lib/poster-' + s + '.mjs'),
   'scripts/paint.mjs', 'scripts/lib/paint-engine.mjs', 'scripts/lib/paint-roles.mjs',
-  'scripts/lib/paint-css.mjs', 'scripts/lib/paint-source.mjs', 'scripts/lib/paint-board.mjs',
+  'scripts/lib/paint-contrast.mjs', 'scripts/lib/paint-css.mjs', 'scripts/lib/paint-source.mjs', 'scripts/lib/paint-board.mjs',
   'scripts/gradient.mjs', 'scripts/lib/gradient-engine.mjs', 'scripts/lib/gradient-board.mjs',
   'scripts/layout.mjs', 'scripts/lib/layout-engine.mjs', 'scripts/lib/layout-board.mjs',
   'scripts/lib/words-fit.mjs', 'scripts/lib/words-board.mjs', 'scripts/lib/words-source.mjs',
@@ -51,13 +67,7 @@ for (const file of [
   ...['browser', 'deadline', 'files', 'help', 'look-assets', 'look-motion', 'look-page', 'look-report', 'look-task', 'proc', 'serve'].map(s => 'scripts/lib/' + s + '.mjs')
 ]) {
   let source = skill(file);
-  // Preserve line numbers and CLI help. Keep files with escaped backticks,
-  // potential multiline templates or notices intact. The pack test also uses
-  // the JS parser to check the omitted lines independently.
-  if (file.endsWith('.mjs') && !/[\r\u2028\u2029]|\\\n|copyright|spdx|notice|licen[sc]e|©|@/i.test(source)) {
-    if (!source.includes('\\\x60') && source.split('\n').every(line => line.split('\x60').length % 2 === 1))
-      source = source.replace(/^[ \t]*\/\/[^\n]*/gm, line => /\/\*|\*\//.test(line) ? line : '');
-  }
+  if (file.endsWith('.mjs')) source = portableSource(source);
   if (file.endsWith('.json')) source = JSON.stringify(JSON.parse(source)) + '\n';
   entries.set(file, source);
 }

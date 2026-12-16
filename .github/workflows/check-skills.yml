@@ -23,6 +23,7 @@ jobs:
           node tests/style.mjs
           node tests/frame.mjs --no-browser
           node tests/words.mjs --no-browser
+          node tests/exposure.mjs --no-browser
           node tests/story-builder.mjs --no-browser
           node tests/carry.mjs --no-browser
           node tests/layout.mjs --no-browser

@@ -2,7 +2,7 @@
 import { crc32, deflateSync } from 'node:zlib';
 
 export const sentinel = 'not-part-of-the-picture';
-export function picture(w, h) {
+export function picture(w, h, color) {
   function int(n) {
     const b = Buffer.alloc(4);
     b.writeUInt32BE(n);
@@ -15,7 +15,7 @@ export function picture(w, h) {
   const bytes = Buffer.alloc(h * (w * 3 + 1));
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const start = y * (w * 3 + 1) + 1 + x * 3;
-    const field = x > .46 * w && x < .55 * w ? 0xf07642 : y > h * .44 ? 0x223845 : 0xe7f0f3;
+    const field = color ? color(x, y) : x > .46 * w && x < .55 * w ? 0xf07642 : y > h * .44 ? 0x223845 : 0xe7f0f3;
     bytes.writeUIntBE(field, start, 3);
   }
   return Buffer.concat([
