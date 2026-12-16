@@ -306,6 +306,22 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
   const typeSize = el => parseFloat(css(el).fontSize);
   const display = [...headings];
   const data = 'table,time,nav,form,pre,code,output,data,meter,kbd,svg,[role="img"],[role="grid"],[role="listbox"],[role="timer"],[role="spinbutton"]';
+  // A brand and a heading may each own the entire row while the words
+  // sit at opposite ends. Measure text nodes, including nested lines.
+  const extent = el => {
+    const tree = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let left = Infinity, right = -Infinity;
+    for (let n; (n = tree.nextNode());) {
+      if (!n.data.trim()) continue;
+      copy.selectNodeContents(n);
+      const r = copy.getBoundingClientRect();
+      if (r.width && r.height) {
+        left = Math.min(left, r.left);
+        right = Math.max(right, r.right);
+      }
+    }
+    return right > left ? { left, right } : rect(el);
+  };
   const label = (el, h) => {
     if (!el || el.closest('label')?.control || el.closest(data + ',button,a,address,[role="button"],[role="navigation"]') ||
         el.matches('header,svg') || el.querySelector('a,button,input,time,img,[role="button"]') || !visible(el)) return;
@@ -318,8 +334,12 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
     if (!headings.includes(h) && el.matches('p') && /[.!?。！？]$/.test(words) &&
         el.previousElementSibling?.matches('h1,h2,h3,[role="heading"]')) return;
     if (rect(el).right <= rect(h).left || rect(el).left >= rect(h).right || !/\p{L}/u.test(words)) return;
-    if (typeSize(el) <= 0.72 * typeSize(h) && rect(el).height < 46 && words.length < 65)
-      review('eyebrow', el, 'Remove the label over the heading. Move useful facts beside the decision.');
+    if (typeSize(el) > .72 * typeSize(h) || rect(el).height >= 46 || words.length >= 65) return;
+    if (!h.contains(el)) {
+      const a = extent(el), b = extent(h);
+      if (Math.max(a.left - b.right, b.left - a.right) > typeSize(el)) return;
+    }
+    review('eyebrow', el, 'Remove the label over the heading. Move useful facts beside the decision.');
   };
   if (!ui) {
     // A heading with display:contents has no box of its own. Its two lines
