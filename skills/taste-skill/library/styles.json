@@ -11,7 +11,7 @@
     "hint": "A wide view with quiet sky, water or floor",
     "opening": "Let one horizon run through the opening. Leave a strip of clear air between the title and that edge. Keep important detail clear of every line of text.",
     "turn": "Keep the point of entry still as the next view comes closer. Put one practical fact at that same point.",
-    "phone": "Protect the horizon and the subject. When space runs out, move both text groups below the scene onto a solid surface."
+    "phone": "Keep the chosen side or height. Look for an uninterrupted skyline and a clear subject. Slide the words onto adjacent solid color if needed."
   },
   {
     "id": "portrait",
@@ -335,7 +335,7 @@
     "hint": "One material detail large enough to touch",
     "opening": "Fill the opening with a close view of one real junction. Set a compact name and price or role in a quiet patch of material.",
     "turn": "Pull out from that junction into the whole silhouette at the same angle. Follow with a person-sized comparison and a short decision.",
-    "phone": "Set the crop independently. Put type on adjacent solid color if texture fights the words. Show the whole within a short scroll."
+    "phone": "Crop around the joint again. Keep the name nearby on solid color. Show the whole object within a short scroll."
   },
   {
     "id": "shelf-life",
@@ -719,7 +719,7 @@
     "hint": "An illustrated place with one discoverable detail",
     "opening": "Draw a panoramic habitat in a few broad shapes. Reserve a clearing for ordinary words. Make the subject recognisable in silhouette and put one useful discovery near it.",
     "turn": "Approach the discovery at its location, then open a quieter explanation on the color of that detail. Let the visitor come back to the same place.",
-    "phone": "Frame the subject and discovery together in a portrait view. List every destination outside the drawing."
+    "phone": "Frame the subject and discovery together. Keep the chosen clearing for the name and list destinations outside the drawing."
   },
   {
     "id": "imprint",

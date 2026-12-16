@@ -192,8 +192,11 @@ function inspect() {
       const r=el.getBoundingClientRect();
       if(r.left< -1||r.right>innerWidth+1||r.height<1||r.width<1)fail(letter(el),[r.x,r.width,r.height]);
       if(el.className==='title'&&key.startsWith('horizon/')) {
-        const area=root.getBoundingClientRect();
-        shapes[key]=[Math.round((r.x+r.width/2)/innerWidth*10),Math.round((r.y+r.height/2-area.y)/area.height*10)];
+        // Measure the words. Different empty boxes can hold identical titles.
+        const area=root.getBoundingClientRect(), range=document.createRange();
+        range.selectNodeContents(el);
+        const title=range.getBoundingClientRect();
+        shapes[key]=[Math.round((title.x+title.width/2)/innerWidth*10),Math.round((title.y+title.height/2-area.y)/area.height*10)];
       }
       if(!['work','other'].includes(el.className)){
         for(const [name,b] of rects) {
@@ -212,6 +215,37 @@ function inspect() {
     sample.hidden=false;
   }
   return {issues,shapes};
+}
+// Different alignments can still split a menu label or lose the leading
+// word at a narrow width. Measure the rendered words in each actual scene.
+function longTitles(){
+  const failures=[], scenes=[];
+  for(const node of document.body.children){
+    const [id,position]=node.dataset.key.split('/');
+    if(!position)continue;
+    const root=node.shadowRoot.querySelector('section');
+    const words=root.querySelector('.title');
+    const menu=[...root.querySelectorAll('nav a')];
+    words.textContent='Bilder vom Häusermeer am Stadtrand';
+    ['Projekte','Über Leni','Bildauswahl'].forEach((label,i)=>menu[i].textContent=label);
+    root.querySelector('.context').textContent='Drei freie Fotostrecken aus der Umgebung von Innsbruck.';
+    root.querySelector('.action a').textContent='Zur Serie';
+    root.lang='de';
+    scenes.push([id,position,root,words,menu]);
+  }
+  for(const [id,position,root,heading,menu] of scenes){
+    if(root.scrollWidth>innerWidth+1)failures.push([id,position,'wide']);
+    for(const el of [heading,...menu]){
+      for(const {0:word,index:start} of el.textContent.matchAll(/\S+/g)){
+        const range=document.createRange();
+        range.setStart(el.firstChild,start);
+        range.setEnd(el.firstChild,start+word.length);
+        const rects=range.getClientRects();
+        if(rects.length!==1||rects[0].x<0||rects[0].right>innerWidth+.5)failures.push([id,position,word,rects.length]);
+      }
+    }
+  }
+  return failures;
 }
 async function faceChecks(examples){
   document.body.style.margin=0;
@@ -241,9 +275,14 @@ async function browserChecks() {
       await tab.call('Emulation.setDeviceMetricsOverride',{width,height,mobile:false,deviceScaleFactor:1});
       const {issues,shapes}=await tab.evaluate(inspect);
       all.push(...issues);
-      if(width===1440)assert.equal(new Set(Object.values(shapes).map(p=>p.join('/'))).size,8,JSON.stringify(shapes));
+      if(width===1440||width<=760)assert.equal(new Set(Object.values(shapes).map(p=>p.join('/'))).size,8,width+' '+JSON.stringify(shapes));
     }
     assert.equal(all.length,0,JSON.stringify(all.slice(0,30)));
+    for(const width of [320,390,760]){
+      await tab.call('Emulation.setDeviceMetricsOverride',{width,height:700,mobile:false,deviceScaleFactor:1});
+      const breaks=await tab.evaluate(longTitles);
+      assert.deepEqual(breaks,[],width+'px '+JSON.stringify(breaks.slice(0,8)));
+    }
     for (const width of [1440,390]) {
       await tab.call('Emulation.setDeviceMetricsOverride',{width,height:900,mobile:width<600,deviceScaleFactor:1});
       assert.deepEqual(await tab.evaluate(faceChecks,faces),[true,true,true,true]);
