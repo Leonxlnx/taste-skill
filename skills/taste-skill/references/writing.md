@@ -1,8 +1,8 @@
 # Taste Copywriting
 
-**Can someone name it in three seconds?** Keep approved wording. Name the subject or action. Put the reader’s question in your notes and its answer on the page. Skip slogans and setup questions.
+**Read the hero in three seconds.** Keep approved wording. Name the subject. If it needs explaining, use one short paragraph right by the title. Keep it big enough to read. A full sentence is easier than hunting for five labels. Drop slogans, setup questions and notes to the writer.
 
-**Cut the first screen.** Leave one concrete detail after the title, or none if the action is clear. Start with a single sentence of at most 12 words. Keep required facts and price terms. Credit the maker and label personal work, even if it takes another line. Move secondary details to the relevant section. Replace the client’s goal with something the visitor can verify. If there is no example, describe what is available.
+**Move the detail.** Let one example carry the idea. Give the next action a clear name. Put prices with terms where people choose. Move measurements to the full demonstration. Keep required facts, credits and disclosures visible. In a working tool, keep labels by controls.
 
 Use plain B2 English and familiar verbs. Localise German dates, times and prices. Stick with du or Sie.
 

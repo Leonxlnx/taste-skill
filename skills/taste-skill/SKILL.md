@@ -18,9 +18,9 @@ Keep the brief, language, identity, stack, accessibility and behavior. Scope sma
 
 ## Direction
 
-**Three seconds on a phone.** Name the offer. Keep place, date and price terms close. Show what happens in the example. Keep the writer’s instructions off the page. Use plain B2 English or the local language. Skip slogans and setup questions. Make the next action clear. A work can open directly. Defer other controls. Keep text alternatives. See [Taste Copywriting](references/writing.md).
+**Public hero.** Let one image, object or typographic idea own the space. Group the words in one place. Name the offer in plain language. Add one readable paragraph only if needed. A visitor should get it in three seconds and see the next step. Move prices with terms, choices, captions and tool controls to the first scroll. Honor explicit requirements. Keep text alternatives. See [Taste Copywriting](references/writing.md).
 
-When possible, study three peers on phones and past the opening. What stays as you scroll? Take one useful relationship. Close the references. Compose around your subject.
+Study three peers past the opening and on phones when possible. Take a relationship between elements. Close the references.
 
 Credit licensed work. Preview with `node "<skill>/scripts/look.mjs" --assets <folder>`. Check `sources.jpg` for images, `fonts.json` for fonts. See `--help` for `--cover`.
 
@@ -32,13 +32,13 @@ node "<skill>/scripts/style.mjs" <kind> "<trade, distinctive facts, desired acti
 
 Kinds include `portfolio`, `product`, `place`, `site`, `dashboard` for tools and `software` for their marketing. Add `--media photo|film|work|model|ui|data|type` for supplied material and `--single` for one image.
 
-Keep about five suitable IDs. Draw **once** with `--from id,id,... --start`. Add `--story` for full pages and `--type` for fonts. With `--type` and Chrome or Edge, fit `--title "Public heading"` or `--words labels.json` (see `--help`).
+Keep about five fits. Draw **once** with `--from id,id,... --start`. Add `--story` for full pages and `--type` for fonts. With `--type` and Chrome or Edge, fit `--title "Public heading"` or `--words labels.json` (see `--help`).
 
 Outside dashboards, add `--image file.jpg` per trusted still for colors. With `--words` or `--title`, full photos get contrast checks. Optional `--embed` saves photos in a private `proof.html`. Without files rotate leads with `--pool N`. Keep source order.
 
-Read the named guide. Fill the drawn HTML and CSS in your stack. Keep the subject, title and menu positions at both sizes. Drop unused slots.
+Read the named guide. Use the drawn HTML and CSS in your stack. Keep subject, title and menu positions at both sizes. Leave extra slots empty.
 
-Without Node, sketch both sizes privately. On a tall phone, turn a long plan upright, redraw the scene or bring the next example into view. Keep related items close.
+Without Node, sketch both sizes privately. Redraw wide scenes for tall phones.
 
 ## Build
 
@@ -46,15 +46,15 @@ Without Node, sketch both sizes privately. On a tall phone, turn a long plan upr
 
 Use `sequence.txt` for the questions. Adapt `body.html` and `body.css` to your evidence at both sizes. Let the first scroll explain the opening. Change scale midway.
 
-Show an example before input. Keep controls beside results. Carry choices to the final action and back to edit.
+Show an example before input. Keep controls by results. Preserve choices on return.
 
-**Software.** Does one result explain the tool with the title hidden? Carry it into the demo. Defer charts and playback unless requested.
+**Software marketing.** Lead with one outcome. Put the live demo, labels and chart together below. For an original backdrop try `node "<skill>/scripts/gradient.mjs" <hex,hex,hex> --at mid-left` with your own colors and text position.
 
-**Portfolio.** Show the maker’s role. Label proposals. Keep proportions, credits and contact. Browse by sight or name. Change viewpoint, distance and layout for the second project. Recheck the draft after editing.
+**Portfolio.** Show the maker’s role. Label proposals. Keep proportions, credits and contact. Browse by sight or name. Change distance and layout on the second project.
 
 **Dashboard.** Open inside the task. Pair answers with evidence, edits with effects. Keep labels, values and units together at reading size. Use supplied previews. Explain blocks. Reconcile filters and totals. Restore focus and position. No section quota.
 
-**Motion.** Start complete. On long pages build one scroll transition. Keep the subject in view while its surroundings change. Use the transition files if the art fits. On input, animate the affected object. Keep one point fixed. Design the halfway frame. Reverse cleanly. Skip entrances. Keep native scroll, touch and keyboard. Reduced motion goes straight to the result.
+**Motion.** Start complete. On long pages build one scroll transition. Keep the subject in view while its surroundings change. Use matching transition files. On input, animate the affected object. Keep one point fixed. Design the halfway frame. Reverse cleanly. Skip entrances. Keep native scroll, touch and keys. Reduced motion goes to the result.
 
 ## Finish
 
@@ -67,6 +67,6 @@ Show an example before input. Keep controls beside results. Carry choices to the
 node "<skill>/scripts/look.mjs" index.html --kind <kind>
 ```
 
-Trusted local HTML or loopback only. For complete sites add `--full`. Inspect `.taste-skill/look/` or project previews at full size. Check type, crops, section count and price terms in copied text. Rework familiar splits. Compare the weakest view to a peer and fix it.
+Trusted local HTML or loopback only. For complete sites add `--full`. Inspect `.taste-skill/look/` or previews. At quarter size, merge scattered bits of text or move them down. At full size check type, crops, sections and copied terms. Compare the weakest view to a peer and fix it.
 
-Test the main action and keyboard return. For trusted offline HTML try `--task steps.json --motion task`. Skip submissions, external links and downloads. See `--help` for examples, scroll and breakpoint checks. Report results and missing inputs.
+Test the main action and keyboard return. For trusted offline HTML try `--task steps.json --motion task`. Skip submissions, external links and downloads. See `--help`. Report results and missing inputs.

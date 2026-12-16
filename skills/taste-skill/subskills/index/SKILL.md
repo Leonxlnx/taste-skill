@@ -5,8 +5,8 @@ description: Use with index directions in Taste Skill for a portfolio, catalogue
 
 # Collections and indexes
 
-Order entries by what visitors remember or what decides their choice. Show one work large enough to judge. Let the next reveal a difference. Provide a direct route by name.
+Lead with the strongest work. If names form the composition, set them large. Put prices, notes and selectors where visitors compare. Keep source and credits attached.
 
-Compare three screenfuls at thumbnail size. Preserve proportions. A small group can lead to a whole work, then a close detail. Save the largest change of scale for a decision. Keep source and credits attached.
+Order by what visitors remember. Change scale between the group, one work and a detail. Keep a direct route by name.
 
-Open a work from its place. Keep the selection visible. Restore order, filters, position and focus on return. On phones preserve a meaningful pair or show one whole item with part of the next. Match visual and DOM order. Allow opening without hover.
+Open in place. Restore selection, filters, position and focus. On phones keep a pair or show one whole item with part of the next. Match visual and DOM order. Support touch and keys.

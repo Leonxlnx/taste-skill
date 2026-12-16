@@ -233,9 +233,9 @@
     "nav": "edge",
     "motion": "draw",
     "hint": "A real route through places or ordered steps",
-    "opening": "Trace a route from offer to action. Change line or texture only where conditions differ.",
-    "turn": "Stop at a landmark. Show the view from there. Include the route as a list.",
-    "phone": "Run the path up the screen. Redraw slopes and landmarks upright. Allow taps."
+    "opening": "Draw the journey as one bold shape. Keep the offer together. Save labels, times and stops for the next view.",
+    "turn": "Stop at a landmark. Show the view and give directions in text.",
+    "phone": "Run the route upright. Move the labeled map below."
   },
   {
     "id": "light",
@@ -376,7 +376,7 @@
     "nav": "local",
     "motion": "stack",
     "hint": "A fan of samples with one selected finish",
-    "opening": "Set the name high. Fan the samples up from one base. Keep the selection upright and choices aligned.",
+    "opening": "Set the name high. Fan the samples from one base. Keep one upright. Save finish and price lists for comparison.",
     "turn": "Slide the choice to the front. Hold labels still. Show it in use with its exact terms.",
     "phone": "Tighten the fan. Face the selected sample forward. Fit options in a row below."
   },
@@ -495,8 +495,8 @@
     "nav": "edge",
     "motion": "slide",
     "hint": "A useful index where each name opens evidence",
-    "opening": "Pair a short offer and large linked names with a wider area for one selected work in full.",
-    "turn": "Open at native scale. Change distance on the next entry. Restore list position on return.",
+    "opening": "Use big names to frame one generous view. Keep the offer together. Defer selectors, prices and captions.",
+    "turn": "Open the full index. Change scale between entries. Restore position on return.",
     "phone": "Show the work and name first. List others below. Keep a way back to the list."
   },
   {
@@ -592,9 +592,9 @@
     "nav": "inset",
     "motion": "draw",
     "hint": "A live example with a visible cause and effect",
-    "opening": "Run a working sample low under a short name. Accent what changes. Use native controls.",
+    "opening": "Set one clear result under a short name. Carry it into the working demo below.",
     "turn": "Trace one input into the result. Explain the changed value and one limit at reading size.",
-    "phone": "Put output above its control. Turn the display upright if needed. Keep reset close."
+    "phone": "Pair the result and name. Give controls room on the next scroll."
   },
   {
     "id": "afterimage",
@@ -632,7 +632,7 @@
     "nav": "edge",
     "motion": "dock",
     "hint": "Sound, time or sequence shown with a playhead",
-    "opening": "Run real frames along the lower edge. Enlarge the current one. Name the first key point above it.",
+    "opening": "Run frames low. Enlarge one. Give it one strong line above. Save time marks for playback.",
     "turn": "Hold the chosen instant in place as its contents open. Allow seeking. Start paused. Show the full result.",
     "phone": "Keep one frame large with time and caption. Use a short range and step controls."
   },
@@ -646,7 +646,7 @@
     "nav": "rail",
     "motion": "hinge",
     "hint": "A functional output on a compact work surface",
-    "opening": "Show a large result on the left. Add one narrow tool strip and a plain explanation. Omit fake chrome.",
+    "opening": "Show a large result on the left. Say what it does in one place. Save tools for the next frame.",
     "turn": "Turn the work to show what caused the result. Carry the edit into a full-width example.",
     "phone": "Show the result at working size. Put input below. Keep edits on rotation."
   },
@@ -674,7 +674,7 @@
     "nav": "quiet",
     "motion": "reveal",
     "hint": "A close view of one action inside a larger tool",
-    "opening": "Center a working result. Set its control by the change. Put offer and action in a quiet corner.",
+    "opening": "Center a result big enough to see. Put the offer and action together. Move editing to the next view.",
     "turn": "Pull back into the larger task. Keep the edit visible. Label stills clearly.",
     "phone": "Keep the relevant part at working size. Move the rest to a second view."
   },

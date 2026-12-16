@@ -5,8 +5,8 @@ description: Use with signal directions in Taste Skill for software marketing, s
 
 # Software, sound and data
 
-Show one recognizable result at working size. Move the investigation below it. Label samples. If a subtitle changes time, keep the caption visible and show exactly what moved. Save the full timeline for editing. Describe the result in ordinary words.
+Give one outcome the stage. Explain it in one place. Move the chart, controls and notes together to the demo. Label samples. Show a moved subtitle at its new time. Keep the timeline for editing.
 
-Drive the playhead and the picture from the same value. Pause both. Offer reset and a still result. Wait for an action before playing sound. On phones keep the control and effect together. Test missing values, long names, invalid input and keyboard use.
+Sync the picture and playhead. Wait for input before sound. Offer pause, reset and a still result. Test missing values, long names, invalid input and keys.
 
-When light explains the material, take two to six colors from it. Try `node "<skill>/scripts/gradient.mjs" 13232a,207271,f5dc92 --shape prism --at mid-left`. Replace colors, shape and text position. Inspect both PNGs. Check real text in every frame. Use a plain surface behind controls. Verify source and units.
+For light around a result try `node "<skill>/scripts/gradient.mjs" 13232a,207271,f5dc92 --shape prism --at mid-left`. Replace colors, shape and text position. Inspect both PNGs. Check contrast through motion. Keep controls on solid ground. Verify sources and units.
