@@ -41,20 +41,20 @@ A second pass through the phone views exposed a shortcut in our own layouts. Eig
 - [Les Intranquilles](https://www.lesintranquilles.com/) keeps the stagger between books. [Guido Pardini](https://guidopardini.com/) enlarges one selected work. Try the first relationship for browsing, the second for inspection. Check that the selected work and its neighbors stay identifiable.
 - At the [British Library](https://www.bl.uk/) and [Donmar Warehouse](https://www.donmarwarehouse.com/) a destination moves to a lower corner. On a film page try giving the still the top edge, with the caption and working links immediately below. Tab through them as well.
 
-Run `node tests/frame.mjs` to check the actual heading text positions. The same test lays out a German title, labels and supporting fact with all four bundled fonts at 320, 390 and 760 pixels. These are sample words. Check the real copy again after choosing weights and crops.
+Run `node tests/frame.mjs` to check the actual heading text positions. We found “Play example” breaking inside a word after adding a play icon and real button padding. The test lays out each opening with an icon, padding and German labels at eight widths from 320 to 1,440 CSS pixels, including 760 and 761. It checks every word in all four bundled fonts. A second title, “Nachbarschaftswerkstatt”, can break across lines. The menu, supporting fact and action still have to fit with their words intact. Check the actual copy and line breaks again after choosing weights and crops.
 
 ## Five openings from the same material
 
 A move from left to right on a wide screen can disappear completely on a phone. To see where that happens, run `node tests/field/rotation.mjs`. It uses ten example briefs, 100 seeds per brief and five draws per seed. The selector can only draw from the supplied candidates. To try shorter lists, the test moves the starting point one place each time and takes the next five, six or eight entries, wrapping around.
 
-| Candidates | Five different desktop shapes | Five different phone orders before | After reworking the CSS | Also considering recent phone layouts |
-| --- | ---: | ---: | ---: | ---: |
-| 5 | 498 | 248 | 501 | 538 |
-| 6 | 793 | 235 | 472 | 643 |
-| 8 | 1,000 | 176 | 402 | 891 |
-| All 10–12 | 1,000 | 164 | 363 | 1,000 |
+| Candidates | Five different desktop shapes | Five different phone orders before | After reworking the CSS | Considering recent phone layouts | With wider actions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 5 | 498 | 248 | 501 | 538 | 533 |
+| 6 | 793 | 235 | 472 | 643 | 627 |
+| 8 | 1,000 | 176 | 402 | 891 | 872 |
+| All 10–12 | 1,000 | 164 | 363 | 1,000 | 983 |
 
-Each cell counts sets out of 1,000. Desktop counts held across these runs. The phone comparisons use the CSS and selector at `ac78e787`, the revised layouts at `63eca793` and the revised selector, respectively. To repeat an earlier run, copy the same test to that revision.
+Each cell counts sets out of 1,000. Desktop counts held across these runs. The phone comparisons use the CSS and selector at `ac78e787`, the revised layouts at `63eca793` and the revised selector at `c91e2937`. In the last run, moving actions onto their own row in several openings gave long links room at the cost of some repeated phone orders. To repeat an earlier run, copy the same test to that revision.
 
 Desktop shape is a broad label. The phone test reads the grid rows in the emitted CSS. It keeps the menu, title, main work and related work, ignores caption and action cells, and counts a role once per row. It cannot see the crop, alignment, actual size, type or motion. Five choices with three different shapes will still offer at most three shapes. Keep a wider list when the extra choices genuinely fit.
 

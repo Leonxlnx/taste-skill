@@ -224,7 +224,7 @@ function inspect() {
 }
 // Different alignments can still split a menu label or lose the leading
 // word at a narrow width. Measure the rendered words in each actual scene.
-async function longTitles(family){
+async function longTitles([family,cta,compound]){
   document.body.style.fontFamily='"'+family+'",Arial,sans-serif';
   await document.fonts.ready;
   const failures=[], scenes=[];
@@ -234,14 +234,18 @@ async function longTitles(family){
     if(!root.querySelector('nav'))continue;
     const words=root.querySelector('.title');
     const menu=[...root.querySelectorAll('nav a')];
-    words.textContent='Bilder vom Häusermeer am Stadtrand';
+    words.textContent=compound?'Nachbarschaftswerkstatt':'Bilder vom Häusermeer am Stadtrand';
     ['Projekte','Über Leni','Bildauswahl'].forEach((label,i)=>menu[i].textContent=label);
     const fact=root.querySelector('.context');
     if(fact)fact.textContent='Drei freie Fotostrecken aus der Umgebung von Innsbruck.';
     const link=root.querySelector('.action a');
-    if(link)link.textContent='Zur Serie';
+    if(link){
+      link.style.cssText='display:inline-flex;box-sizing:border-box;max-width:100%;padding:.9rem 1rem;gap:.45rem;align-items:center';
+      link.innerHTML='<i style="flex:none;width:1.2rem"></i><span></span>';
+      link.lastChild.textContent=cta;
+    }
     root.lang='de';
-    scenes.push([id,position,root,[words,...menu,...(fact?[fact]:[])]]);
+    scenes.push([id,position,root,[words,...menu,...(fact?[fact]:[]),...(link?[link.lastChild]:[])]]);
   }
   for(const [id,position,root,labels] of scenes){
     if(root.scrollWidth>innerWidth+1)failures.push([id,position,'wide']);
@@ -251,7 +255,11 @@ async function longTitles(family){
         range.setStart(el.firstChild,start);
         range.setEnd(el.firstChild,start+word.length);
         const rects=range.getClientRects();
-        if(rects.length!==1||rects[0].x<0||rects[0].right>innerWidth+.5)failures.push([id,position,word,rects.length]);
+        // A compound may need more than one line. Keep the whole name
+        // inside the viewport without displacing any other word.
+        const oneLine=!(compound && el===labels[0]);
+        if(!rects.length||(oneLine&&rects.length!==1)||[...rects].some(r=>r.x<0||r.right>innerWidth+.5))
+          failures.push([id,position,word,rects.length]);
       }
     }
   }
@@ -294,10 +302,12 @@ async function browserChecks() {
       document.head.append(style);
       await Promise.all(samples.map(s=>document.fonts.load('600 40px "' + s.family + '"')));
     },faces.map(({type,font})=>({family:type.family,font})));
-    for(const width of [320,390,760]){
+    for(const width of [320,352,390,760,761,820,1024,1440]){
       await tab.call('Emulation.setDeviceMetricsOverride',{width,height:700,mobile:false,deviceScaleFactor:1});
-      for(const {type:{family}} of faces){
-        const breaks=await tab.evaluate(longTitles,family);
+      for(const {type:{family}} of faces)for(const [label,compound] of [
+        ['Probe anhören',false],['Bild herunterladen',false],['Bild herunterladen',true]
+      ]){
+        const breaks=await tab.evaluate(longTitles,[family,label,compound]);
         assert.deepEqual(breaks,[],width+'px '+family+' '+JSON.stringify(breaks.slice(0,8)));
       }
     }

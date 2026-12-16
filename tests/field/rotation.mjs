@@ -35,7 +35,7 @@ function read({ id, position }) {
   const key = id + (position || '');
   if (!orders.has(key)) {
     const { css } = frame(id, position);
-    const grid = css.split('@media')[1].split('grid-template-areas:')[1].split(';')[0];
+    const grid = css.split(/@media\s*\(max-width:/)[1].split('grid-template-areas:')[1].split(';')[0];
     const rows = [];
     for (const [, line] of grid.matchAll(/"([^"]+)"/g)) {
       const row = new Set(line.split(' ').filter(name => ['menu','title','work','other'].includes(name)));

@@ -38,7 +38,7 @@ const siteBase = {
   C: 'max-inline-size: 41ch; line-height: 1.4; overflow-wrap: anywhere;',
   W: '', S:'',
   N: 'display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.3rem; line-height: 1.25; overflow-wrap: anywhere;',
-  A: 'justify-self: start; overflow-wrap: anywhere;'
+  A: 'justify-self: start; min-inline-size: min-content; overflow-wrap: break-word;'
 };
 
 // The same weights drive the printed suggestion and the working CSS.
@@ -119,6 +119,7 @@ export function frame(id, position, type) {
     ].filter(Boolean).join(' ')]).filter(([,v])=>v).map(([k,v])=>block(target(k),v)),
     ...extra(small)
   ];
+  const phoneWidth = '(max-width: '+(design.breakpoint || 760)+'px)';
   const css = [
     '/* '+cue+' */',
     block(root,['box-sizing: border-box; display: grid; isolation: isolate;',
@@ -129,7 +130,9 @@ export function frame(id, position, type) {
     ...(desk?[block(root+' :where(label, button, input, select, textarea)','min-inline-size: 0; max-inline-size: 100%; box-sizing: border-box;')]:[]),
     block(root+' :where(img, video, svg, canvas)','display: block; max-inline-size: 100%;'),
     ...main, ...extra(rules),
-    '@media (max-width: '+(design.breakpoint || 760)+'px) {\n'+phone.join('\n').replace(/^/gm,'  ')+'\n}',
+    ...(desk?[]:['@media not all and '+phoneWidth+' {\n  '+root+' > :is(.menu,.context) { min-inline-size: auto; overflow-wrap: break-word; }\n'+
+      (design.fit?'  '+root+' > .title { min-inline-size: auto; max-inline-size: min('+design.fit+'em,68vw); overflow-wrap: break-word; }\n':'')+'}']),
+    '@media '+phoneWidth+' {\n'+phone.join('\n').replace(/^/gm,'  ')+'\n}',
     ...(type?typeCSS(root,parts,type):[]),
     block(root+' [hidden]:not([hidden="until-found"])','display: none;'),''
   ].join('\n');
