@@ -20,7 +20,7 @@ async function edit(data, make, check, opening, isStill, decode, expose) {
   for(const [field,selector] of [['menu','.menu,.tools'],['action','.action,.actions'],['context','.context,.scope']]){
     if(!root.querySelector(selector))item(field).parentElement.hidden=true;
   }
-  item('font').textContent=data.type.family+' '+data.type.title;
+  item('font').textContent=data.type?data.type.family+' '+data.type.title:'System font preview';
   item('layout').textContent=[data.id,data.position].filter(Boolean).join(' · ').replaceAll('-',' ');
   function look(pane) {
     const {frame}=pane, id=frame.id;
@@ -139,7 +139,7 @@ export function proofBoard(data,notice) {
   const js=('('+edit+')('+[json,makeProof,checkWords,openingWords,isStill,preview,data.scene?expose:'null'].join(',')+
     ').catch(()=>document.getElementById("report").textContent="Open this file in Chrome or Edge to edit the title.");').replaceAll('\r\n','\n');
   const hash=createHash('sha256').update(js).digest('base64');
-  const license=notice.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  const license=notice?.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   function pane(id,label,min,max,width) {
     return `<figure>
       <figcaption><label for="${id}Size">${label}</label><span id="${id}Width"></span></figcaption>
@@ -232,8 +232,8 @@ figure p{font-size:14px;color:#425354}
 <div>
 <div class="row"><label class="file">Try a picture<input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/avif"></label><button id="clear" hidden>Remove</button></div>
 <p id="photoNote">Your picture stays in the preview.</p></div>
-<p class="help">The files keep the title and context. Connect the real controls and images in your project. Link font.css and keep OFL.txt.</p>
-<details><summary>Font license</summary><pre>${license}</pre></details>
+<p class="help">The files keep the title and context. Connect the real controls and images in your project. ${license?'Link font.css and keep OFL.txt.':'Check again with your own font.'}</p>
+${license?'<details><summary>Font license</summary><pre>'+license+'</pre></details>':''}
 </aside>
 <section aria-label="Compare sizes">
 <div class="row"><div class="toggle">

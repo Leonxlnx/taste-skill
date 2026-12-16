@@ -60,7 +60,7 @@ export async function makeProof(source, view) {
     return s;
   };
   style('html{scrollbar-width:none}.title>.line{display:block}img{height:auto}.action span,.actions span{display:inline-block;max-width:100%;padding:.75rem 1rem;border:1px solid;box-sizing:border-box}');
-  style(fontCSS);
+  if(fontCSS)style(fontCSS);
   const base = style(css), change = style('');
   doc.body.innerHTML = fragment;
   const root = doc.querySelector('section'), title = root.querySelector('.title');

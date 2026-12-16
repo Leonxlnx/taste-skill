@@ -39,6 +39,7 @@ export async function proofStarts(picks,files,words,tab,images) {
     const names=Array.from(new Set(issues.flatMap(r=>[...r.around,...(r.broken?['title']:[])])));
     const note=names.length?' Check '+names.join(', ')+' at '+issues.map(r=>r.width).join(', ')+'px.':'';
     file.cue+=' Inspect proof.html.'+note;
+    if(!type)file.cue+=' System font preview. Check again with your own font.';
     if(shade)file.cue+=' Check the centered crop with your final labels.';
     file.assets['proof.html']=proofBoard({...data,shade},file.assets['OFL.txt']);
     file.css+=patch+shade;

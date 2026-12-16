@@ -1,4 +1,4 @@
-// Optional proof with real text. The delivered site is HTML and CSS only.
+// Optional proof with real text. The fit itself only needs HTML and CSS.
 // node tests/words.mjs [--no-browser]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -231,6 +231,28 @@ async function browser() {
       }
     });
   }
+  // Supplied lettering keeps its identity. The optional proof can only
+  // estimate its fit with a system font. Never ship a different face.
+  for(const flags of [['--type','--title','Lesson'],['--words','valid.json']]){
+    const {picks:[sample]}=JSON.parse(await run(['site','Lesson','--media','type','--seed','14','--start',
+      '--from','sentence',...flags,'--json']));
+    assert.match(sample.start.cue,/System font preview/);
+    const dir=join(root,sample.start.folder);
+    assert.deepEqual(fs.readdirSync(dir).sort(),['opening.css','opening.html','proof.html']);
+    const proof=fs.readFileSync(join(dir,'proof.html'),'utf8');
+    assert.doesNotMatch(proof,/font\.css|OFL\.txt|Font license/);
+    assert.match(proof,/Check again with your own font/);
+    await pictureLab(async tab=>{
+      await setPage(tab,proof);
+      const result=await tab.evaluate(async()=>{
+        const get=id=>document.getElementById(id);
+        for(let i=0;i<100&&get('css').disabled;i++)await new Promise(r=>setTimeout(r,40));
+        return [get('font').textContent,get('css').disabled,get('phone').contentDocument.querySelector('h1')?.textContent];
+      });
+      assert.deepEqual(result,['System font preview',false,flags[0]==='--type'?'Lesson':words.title]);
+    });
+  }
+  console.log('ok - supplied type with --title and --words, no bundled font or license');
   const result=await run(['dashboard','traffic sources','--seed','14','--start','--type',
     '--from','ledger-room','--title','Page views by source','--json']);
   assert.ok(!result.includes('Page views by source'));

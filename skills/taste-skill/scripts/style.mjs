@@ -11,7 +11,8 @@
   --single if only one image or work is available
   --pool 2–100 equally suitable leads in source order, outside dashboards
   --invent only for an open product, a neutral software demo or requested graphic study
-  --type when free to use a bundled Latin font
+  --type when free to use a bundled Latin font. With --media type, keep your own.
+    In that case omit --type. Text previews use system type. Check the final font.
   --all lists every compatible approach instead of a short varied sample
   --from one or several comma-separated IDs evaluated against the actual brief
   --start with --from writes a new .taste-skill/start/<id>/opening.html and
@@ -353,7 +354,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     if (values.gsap && !values.story) throw Error('Use --gsap with --story.');
     let refine;
     if (values.title !== undefined || values.words !== undefined) {
-      if (!values.start || !values.type || (values.title !== undefined && values.words !== undefined))
+      if (!values.start || (!values.type && values.media !== 'type') || (values.title !== undefined && values.words !== undefined))
         throw Error('Use either --title or --words with --start --type.');
       const { readWords, proofStarts } = await import('./lib/words-source.mjs');
       const words = readWords(values.words,values.title);
