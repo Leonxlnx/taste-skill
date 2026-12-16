@@ -67,18 +67,18 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
   }
   if (!checkpoint) {
     if (!document.body || (!clean(document.body.innerText) && !actions.length && !media.length))
-      review('empty', null, 'No visible text, controls or media detected. Check loading and the first paint.');
-    if (!document.title.trim()) review('title', null, 'Give this view a useful browser title.');
-    if (!document.documentElement.lang) review('language', null, 'Identify the document language.');
+      review('empty', null, 'View appears empty. Check loading and first paint.');
+    if (!document.title.trim()) review('title', null, 'Add a descriptive page title.');
+    if (!document.documentElement.lang) review('language', null, 'Set the page language.');
     for (const img of rendered('img')) {
       if (img.complete && !img.naturalWidth && (img.currentSrc || img.hasAttribute('src')))
         fail('image', img, 'Image could not be decoded. Check source, path and format.');
       if (!img.hasAttribute('alt') && !img.closest('[aria-hidden="true"],[role="presentation"],[role="none"]') && !img.ariaLabel && !img.hasAttribute('aria-labelledby'))
-        review('alt', img, 'Describe the useful detail or set alt="" for decoration.');
+        review('alt', img, 'Describe the key detail. Use alt="" for decoration.');
     }
     const ids = new Set();
     for (const el of list('[id]')) {
-      if (el.id && ids.has(el.id)) review('duplicate-id', el, 'This id is repeated. Check labels, fragment links and controls.');
+      if (el.id && ids.has(el.id)) review('duplicate-id', el, 'Duplicate id. Check labels, links and controls.');
       ids.add(el.id);
     }
     const decorated = new Map();
@@ -93,15 +93,15 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
             arrow.test(getComputedStyle(a, p).content.replace(/["'\s]/g, '')))) {
             const n = (decorated.get(group) || 0) + 1;
             decorated.set(group, n);
-            if (n === 2) review('menu-arrows', group, 'Several section links have arrows. Try the labels alone. Keep direction cues that change the meaning.');
+            if (n === 2) review('menu-arrows', group, 'Drop repeated link arrows unless direction matters.');
           }
         }
         let target = href.slice(1);
         try { target = decodeURIComponent(target); } catch { /* malformed fragment */ }
         if (!ids.has(target) && !document.getElementsByName(target).length)
-          review('fragment', a, 'No matching target for this link. Verify the destination or client-side route.');
+          review('fragment', a, 'No target found. Check the link or route.');
       } else if (href === '#' || !href || /^javascript:/i.test(href))
-        review('placeholder', a, 'Check this control leads somewhere. Use a button for an in-page action.');
+        review('placeholder', a, 'Check the link. Use a button for a local action.');
     }
     // A positioned illustration can cover the entire menu even when every box
     // fits. Probe only controls in full view. A label can also receive the tap.
@@ -120,10 +120,10 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
       if (!(text(el) || el.title?.trim() || el.ariaLabel?.trim() || labelBy || el.alt ||
         (el.labels && Array.from(el.labels).some(text)) || el.querySelector('img[alt]:not([alt=""]),svg title,[aria-label]') ||
         el.matches('input[type="submit"],input[type="reset"],input[type="button"][value]')))
-        review('name', el, 'Check the accessible name. Label the control in its own context.');
+        review('name', el, 'Check the accessible name in context.');
       if (!el.matches(':disabled,[aria-disabled="true"]') && el.matches(controls) &&
           el.tabIndex < 0 && !el.closest('[role="toolbar"],[role="menu"],[role="tablist"],[role="grid"],[role="radiogroup"]'))
-        review('keyboard', el, 'Check this control is reachable by keyboard.');
+        review('keyboard', el, 'Check keyboard access.');
       if (el.matches(':disabled,[aria-disabled="true"]')) continue;
       const r = rect(el), x = r.x + r.width / 2, y = r.y + r.height / 2;
       const inside = r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= height;
@@ -131,11 +131,11 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
         hit(el, x + d * w, y) === expected && hit(el, x, y + d * h) === expected);
       if (inside && Math.min(r.width, r.height) >= 14 && css(el).pointerEvents !== 'none' &&
           el.checkVisibility({ opacityProperty: true }) && hit(el, x, y) === false && cross(r.width / 3, r.height / 3, false))
-        review('covered', el, 'Another layer covers the center and sides of this control. Check its positioned parent, stacking and pointer events.');
+        review('covered', el, 'Control appears covered. Check stacking and pointer events.');
       if (width <= 390 && el.matches(controls) && Math.min(r.width, r.height) < 24 &&
           !el.matches('[type="radio"],[type="checkbox"]') &&
           !(inside && hit(el, x, y) && cross(11.5, 11.5, true)))
-        review('touch', el, 'Small hit area. Check spacing and the actual touch target.');
+        review('touch', el, 'Small target. Check tap area and spacing.');
     }
   }
 
@@ -209,7 +209,7 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
         if (a.width < 8 || a.height < 8 || a.right < 4 || a.left > innerWidth - 4 || a.top > 180 || a.bottom < 4) continue;
         if (menu.some(([other, b]) => link !== other && Math.max(a.left - b.right, b.left - a.right) < 2 &&
           Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > .5 * Math.min(a.height, b.height))) {
-          review('menu-gap', link, 'Two menu labels touch. Check the word gap, wrap or stack the links.');
+          review('menu-gap', link, 'Menu labels touch. Add space or wrap.');
           return;
         }
         menu.push([link, a]);
@@ -275,7 +275,7 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
         const pixels = ink.getImageData(advance - 16, 0, 48, 160).data;
         let area = 0;
         for (let i = 3; i < pixels.length; i += 4) if (pixels[i] > 128 && ++area >= 12)
-          return review('tracking', el, 'Letter shapes may overlap. Check the word at full size and loosen tracking unless the join is intentional.');
+          return review('tracking', el, 'Check for touching letters at full size. Loosen tracking if needed.');
       }
     }
   };
@@ -289,7 +289,7 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
         (Math.max(0, r.left) + Math.min(width, r.right)) / 2, (Math.max(0, r.top) + Math.min(height, r.bottom)) / 2))) continue;
     }
     if (page.scrollWidth <= page.clientWidth + 2 && cut(el, nodes))
-      review('cut-text', el, 'Text crosses the screen edge. Check the full word or amount, especially inside a clipped opening.');
+      review('cut-text', el, 'Text crosses the viewport. Check for clipped words or amounts.');
     if (!checkpoint) {
       checkMenu(el, nodes);
       lettering(el, nodes);
@@ -319,7 +319,7 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
         el.previousElementSibling?.matches('h1,h2,h3,[role="heading"]')) return;
     if (rect(el).right <= rect(h).left || rect(el).left >= rect(h).right || !/\p{L}/u.test(words)) return;
     if (typeSize(el) <= 0.72 * typeSize(h) && rect(el).height < 46 && words.length < 65)
-      review('eyebrow', el, 'Small label above a heading. Remove the pre-title and put any useful fact where it changes a decision.');
+      review('eyebrow', el, 'Remove the label over the heading. Move useful facts beside the decision.');
   };
   if (!ui) {
     // A heading with display:contents has no box of its own. Its two lines
@@ -372,7 +372,7 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
         if (left.height < .85 * em || Math.abs(left.y - right.y) > 1) continue;
         const gap = right.x - left.x + tracking;
         if (gap < .07 * em && gap < .36 * (gap - change)) {
-          review('word-gap', el, 'Words may run together. Check the letters at full size. Ease tracking or restore word spacing.');
+          review('word-gap', el, 'Words may touch. Check tracking and word spacing at full size.');
           tight = true;
         }
         break;
@@ -390,7 +390,7 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
         range.selectNodeContents(el);
         range.setStart(node, at);
         if (wraps())
-          review('unit', el, 'A unit wraps away from its number. Keep both together with a nonbreaking space.');
+          review('unit', el, 'Keep number and unit together with a nonbreaking space.');
       }
       at -= node.length;
       if (!node.data.trim()) continue;
@@ -404,7 +404,7 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
           range.setStart(node, m.index);
           range.setEnd(node, m.index + m[0].length);
           if (wraps()) {
-            review('split-word', el, 'A word splits across lines. Fit it whole or add a soft hyphen at a natural break.');
+            review('split-word', el, 'Fit the whole word or add a soft hyphen at a natural break.');
             break;
           }
         }
@@ -441,23 +441,23 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
       const accents = list('em,i,span,strong,b', h).filter(el => visible(el) && !el.closest('[aria-hidden="true"]'));
       if (css(h).fontStyle === 'normal' && accents.some(el =>
           /^(italic|oblique)/.test(css(el).fontStyle) && typeSize(el) >= typeSize(h) * 0.8 && text(el) && text(el) !== text(h)))
-        review('italic', h, 'A word in the display line switches to italics. Check the brief requires this emphasis.');
+        review('italic', h, 'Does the brief call for italics here?');
       const family = css(h).fontFamily.split(',')[0].replace(/['"]/g, '');
       const serif = /^(serif|ui-serif|Georgia|Times( New Roman)?|Garamond|EB Garamond|TimesNewRoman|Baskerville|Newsreader|Playfair Display|Bodoni Moda|DM Serif Display|Source Serif.*|Fraunces|Cormorant.*|Instrument Serif)$/i;
       if (serif.test(family) || accents.some(s => serif.test(css(s).fontFamily.split(',')[0].replace(/['"]/g, ''))))
-        review('serif', h, 'Verify the brand or brief calls for this serif. Remove an ornamental font swap.');
+        review('serif', h, 'Keep this serif only if the brand or brief calls for it.');
     }
     for (const el of rendered('h1,h2,h3,p,strong,span,small,em,div').slice(0, 800)) {
       if ((el.children.length > 1 && !el.matches('h1,h2,p')) ||
           el.closest(data)) continue;
       const s = text(el);
       if (/^0[1-9]\s*[./—-]?$/.test(s) && !el.children.length && !el.closest('button,a,[aria-valuenow]'))
-        review('ordinal', el, 'Is this a usable value? Remove decorative section numbering.');
+        review('ordinal', el, 'Drop decorative section numbers.');
       if (el.matches('h1,h2,p') && /(?:unlock (?:the|your) (?:future|full|power|potential)|designed (?:for|with) (?:the future|you in mind)|shaping the future|elevate your|^where \w+ meets \w+|reimagine (?:what|your)|game[ -]changing|seamlessly (?:connect|integrate)|supercharge your)/i.test(s))
-        review('generic-copy', el, 'Replace the broad pitch with a detail a customer can verify.');
+        review('generic-copy', el, 'Give one detail the reader can verify.');
       if (s.length > 1 && s.length < 48 && /[A-Z]{3}/.test(s) && s === s.toUpperCase() &&
           /mono|consolas|courier/i.test(css(el).fontFamily))
-        review('mono-label', el, 'An uppercase monospace label competes with the content. Use ordinary case and the main type family.');
+        review('mono-label', el, 'Replace uppercase mono labels with normal text.');
     }
     for (const wrap of list('section,div,ul').slice(0, 600)) {
       if (wrap.children.length !== 3 || !visible(wrap) || wrap.closest('nav,header,form,footer,article,[role="listbox"]')) continue;
@@ -465,17 +465,17 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
       if (!group.every(el => visible(el) && el.querySelector('h2,h3,h4') && el.querySelector('p') && !el.querySelector('img,video,canvas'))) continue;
       const first = rect(group[0]);
       if (group.every(el => Math.abs(rect(el).width - first.width) < 4 && Math.abs(rect(el).height - first.height) < 12))
-        review('triplet', wrap, 'Three equal text blocks. Is the information truly parallel? Consider showing the actual comparison, work or process.');
+        review('triplet', wrap, 'Three equal blocks. Could the work or a comparison explain this better?');
     }
   } else {
     const scopes = rendered('table,[role="table"],[role="grid"],[role="listbox"]');
     for (const grid of scopes) {
       if (grid.matches('table') && grid.rows.length > 1 && !grid.querySelector('th,[role="columnheader"]'))
-        review('table', grid, 'Make the column meanings available to a reader or screen reader.');
+        review('table', grid, 'Label columns for sighted and screen reader users.');
       if (grid.scrollWidth > width + 10 && width <= 390)
-        review('narrow-data', grid, 'Check the row identifier stays with its action and that a person can reach the rest of the data.');
+        review('narrow-data', grid, 'Keep row names beside actions. Test access to every column.');
     }
-    if (!actions.length) review('static', null, 'No visible controls detected. Verify the main task can actually be completed.');
+    if (!actions.length) review('static', null, 'No visible controls. Test the main task.');
   }
 
   // A full page needs distinct destinations in the scroll. Approximate their
@@ -571,13 +571,13 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
         const trio = pairs.slice(i, i + 3);
         const span = key => Math.max(...trio.map(t => t[key])) - Math.min(...trio.map(t => t[key]));
         if (trio.length === 3 && span('w') <= .10 * width && span('size') <= .19 * height && span('top') <= 4 * height) {
-          review('repeated-split', p.h, 'Three rows pair a heading with a similar-sized picture. Swapping sides still repeats the layout. Would a closer view help explain the middle step?');
+          review('repeated-split', p.h, 'Three similar text and image rows. Try a close-up midway. Swapping sides still repeats the layout.');
           break;
         }
       }
     }
     if (bands.length < 8)
-      review('depth', null, 'Fewer than eight likely sections. Count each form, gallery or comparison once. Keep credits outside the count. Which visitor question still needs an answer?');
+      review('depth', null, 'Fewer than eight likely sections. Count each form, gallery or comparison once. Exclude credits. Which question is unanswered?');
   }
 
   const nav = performance.getEntriesByType('navigation')[0];
@@ -591,7 +591,7 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
     if (!offline || !seen.has(key)) bytes += size;
     if (offline) seen.add(key);
   }
-  if (bytes > 4000000) review('weight', null, (bytes / 1e6).toFixed(1) + ' MB of measurable resources. Defer secondary media. For photos use previews in srcset and open originals on demand.');
+  if (bytes > 4000000) review('weight', null, (bytes / 1e6).toFixed(1) + ' MB measured. Defer secondary media. Use srcset and open originals on demand.');
   const firstView = el => rect(el).top < height && rect(el).bottom > 0 && rect(el).right > 0 && rect(el).left < innerWidth;
   const prominent = el => Math.min(inkSize(el), height - rect(el).top, rect(el).bottom);
   const visibleTitles = display.filter(el => firstView(el) && el.checkVisibility({ opacityProperty: true }));
@@ -651,7 +651,7 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
     if (lines.some(a => nearby.some(b =>
       Math.max(a.left - b.right, b.left - a.right) < 8 &&
       Math.min(a.bottom - a.height * .12, b.bottom) - Math.max(a.top + a.height * .12, b.top) > .3 * b.height)))
-      review('heading-gap', title, 'The heading and nearby text nearly touch. Check the actual lines. Give them space or stack them before changing the words.');
+      review('heading-gap', title, 'Text nearly touches the heading. Increase the gap or stack the two.');
     const ink = [...parts];
     const fill = el => {
       for (let at = el; at; at = at.parentElement) {
@@ -681,10 +681,10 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
       const small = local.filter(([, size]) => size < 14).length;
       if (local.length >= 10 && small > .6 * local.length) tiny = { el, small, total: local.length };
     }
-    if (frame) review('framed-split', frame, 'A rounded inset sits beside the heading. Try a crop or scale that fits this subject alone. Let an edge in the work set the position of the words. Keep a real object or device intact.');
-    if (tiny) review('small-parts', tiny.el, tiny.small + ' of ' + tiny.total + ' visible text groups here are under 14px. Enlarge the part that explains the offer. Keep the complete detail available on inspection.');
+    if (frame) review('framed-split', frame, 'Rounded inset beside title. Align type with an edge in the work. Preserve real devices.');
+    if (tiny) review('small-parts', tiny.el, tiny.small + ' of ' + tiny.total + ' text groups under 14px. Enlarge key facts. Make details easy to inspect.');
     else if (ink.length > 32 || (kind === 'software' && ink.length >= 16))
-      review('busy-opening', null, ink.length + ' visible text groups in the opening. Keep the offer and terms clear. Move extra controls and steps to where people use them.');
+      review('busy-opening', null, ink.length + ' visible text groups up front. Keep the offer and terms. Move controls to the step that needs them.');
   }
   // A small magnifier can contain a greatly enlarged duplicate of the work.
   // Compare the visible frame, keeping ordinary edge-to-edge art unchanged.
@@ -758,7 +758,7 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
     const id = font.fontFamily.split(',')[0].toLowerCase().replace(/[^a-z]/g, '');
     const gap = parseFloat(font.getPropertyValue('--taste-gap-' + id));
     if (gap <= 0 && gap >= -.04 && parseFloat(font.letterSpacing) / em < gap - .009)
-      review('title-spacing', title, 'Tighter than the chosen face. Compare at ' + +gap.toFixed(3) + 'em from font.css. Try a new break before squeezing words.');
+      review('title-spacing', title, 'Tight tracking. Compare at ' + +gap.toFixed(3) + 'em from font.css. Try another line break.');
   }
   const button = !ui && largest(actions.filter(el => {
     const r = rect(el);

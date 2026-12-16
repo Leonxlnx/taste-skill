@@ -246,8 +246,8 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
     ({ executionContextId } = await call('Page.createIsolatedWorld', { frameId: result.frameId, worldName: 'taste.look' }));
     const ready = await run(settle, options.wait);
     if (ready.url !== new URL(url).origin) throw Error('The local project redirected to a different origin.');
-    if (ready.busy) events.findings.push({ level: 'review', code: 'busy', where: 'page', what: 'A large visible region still reports aria-busy. Check the finished view with --wait or inspect the loading state.' });
-    if (ready.fontsPending) events.findings.push({ level: 'review', code: 'font', where: 'page', what: 'Fonts were still loading. Check the capture against the final type.' });
+    if (ready.busy) events.findings.push({ level: 'review', code: 'busy', where: 'page', what: 'Large region still has aria-busy. Inspect loading or retry with --wait.' });
+    if (ready.fontsPending) events.findings.push({ level: 'review', code: 'font', where: 'page', what: 'Fonts still loading. Compare with the final type.' });
     return ready.offset;
   };
   const reopen = async () => {
@@ -292,7 +292,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
         if (last) view.scroll = end;
         if (over > 2 && !view.findings.some(f => f.code === 'overflow')) view.findings.push({
           level: 'fix', code: 'overflow', where: 'scroll ' + y + 'px',
-          what: 'Page is ' + over + 'px too wide here. Check moving edges and content that appeared on scroll.'
+          what: 'Page is ' + over + 'px too wide. Check edges and content added on scroll.'
         });
         const scaled = point && !mobile ? { clip: { x: 0, y, width, height, scale: 0.4 } } : {};
         const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: point === 0 ? 90 : 78, ...scaled });
@@ -335,7 +335,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
     }
     if (visits.some(v => v.requests?.blocked())) view.findings.push({
       level: 'review', code: 'offline', where: 'browser',
-      what: 'Blocked nonlocal requests or writes during input. Use a self-contained prototype with local data.'
+      what: 'Blocked remote requests or writes during input. Use local data.'
     });
     for (const visit of visits) view.findings.push(...visit.events.findings);
     view.elapsedMs = Date.now() - started;
@@ -449,7 +449,7 @@ async function run(options) {
       if (weak.length) view.counts['image-text'] = weak.length;
       for (const where of weak.slice(0, 4)) view.findings.push({
         level: 'review', code: 'image-text', where,
-        what: 'Part of this line may disappear into the image. Check the first screen at full size. Try moving the words or changing the crop.'
+        what: 'Text may blend into the image. Check at full size. Move the text or adjust the crop.'
       });
     }
     if (!options.at) {
@@ -487,13 +487,13 @@ async function run(options) {
       for (const { y, faint, menu } of samples.filter(f => f.faint).slice(0, 3)) {
         view.findings.push({
           level: 'review', code: 'ink', where: 'scroll ' + y + 'px, near ' + faint.join(', ') + 'px',
-          what: 'Part of a ' + (menu ? 'menu link or button' : 'heading') + ' nearly disappears in this frame. Check the lettering against the image and any overlapping layer.'
+          what: 'Part of a ' + (menu ? 'menu link or button' : 'heading') + ' nearly disappears. Check the background and overlays.'
         });
       }
       for (const { from, to } of quietHolds(samples, view.height)) {
         view.findings.push({
           level: 'review', code: 'hold', where: from + '–' + to + 'px',
-          what: 'Pinned visual barely changed in the sampled frames. Watch the actual scroll. Develop the subject or release it sooner if the wait adds nothing.'
+          what: 'Pinned image barely changes in these frames. Try scrolling. Show a change or release it sooner.'
         });
       }
     }
