@@ -6,8 +6,8 @@
 // the skill into a scratch HOME for Claude Code and Codex and removes it again.
 //   node tests/install.mjs
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,6 +29,13 @@ const home = join(fixture, 'home');
 const run = (...args) => execFileSync(bash, [join(fixture, 'install.sh'), ...args], { encoding: 'utf8', env: { ...process.env, HOME: home } });
 try {
   copyFileSync(join(root, 'install.sh'), join(fixture, 'install.sh'));
+  function rejected(options, pattern) {
+    const p = spawnSync(bash, [join(fixture, 'install.sh'), ...options], {
+      encoding: 'utf8', windowsHide: true, env: { ...process.env, HOME: home }
+    });
+    assert.equal(p.status, 1, p.stdout + p.stderr);
+    assert.match(p.stderr, pattern);
+  }
   const skill = join(fixture, 'skills', 'different-folder');
   mkdirSync(skill, { recursive: true });
   mkdirSync(home);
@@ -68,6 +75,48 @@ try {
   for (const dir of agents) assert.deepEqual(readdirSync(dir), [], `${dir} still holds a link after --uninstall`);
   assert.ok(existsSync(join(skill, 'SKILL.md')), '--uninstall removed the skill folder itself');
   console.log('ok - installer links a CRLF skill into Claude Code and Codex under its name and unlinks it');
+  const copy = join(fixture, 'skills', 'short');
+  mkdirSync(copy);
+  writeFileSync(join(copy, 'SKILL.md'), '---\nname: taste-copywriting\n---\n');
+  const designName = 'design-taste-frontend', copyName = 'taste-copywriting';
+  rejected(['--all-agents', copyName, 'unknown'], /no skill named/);
+  for (const dir of agents) assert.deepEqual(readdirSync(dir), []);
+  run('--all-agents');
+  rejected(['--all-agents', '--uninstall', copyName, 'unknown'], /no skill named/);
+  for (const dir of agents) assert.deepEqual(readdirSync(dir), [designName, copyName]);
+  run('--uninstall', copyName);
+  assert.deepEqual(readdirSync(agents[0]), [designName]);
+  assert.deepEqual(readdirSync(agents[1]), [designName, copyName]);
+  run('--codex', '--uninstall', designName);
+  assert.deepEqual(readdirSync(agents[1]), [copyName]);
+  run('--all-agents', '--uninstall');
+  for (const dir of agents) assert.deepEqual(readdirSync(dir), []);
+  console.log('ok - validate filters first, remove only the chosen names in the chosen agents');
+
+  // Git Bash can use a junction even where Node can create symlinks.
+  symlinkSync(skill, join(agents[1], designName), process.platform === 'win32' ? 'junction' : 'dir');
+  run('--codex', '--uninstall', designName);
+  assert.deepEqual(readdirSync(agents[1]), []);
+  assert(existsSync(join(skill, 'SKILL.md')));
+  // Protect other checkouts and real folders, even if they use the same name.
+  const other = join(fixture, 'another copy');
+  mkdirSync(other);
+  writeFileSync(join(other, 'SKILL.md'), 'mine');
+  const original = join(agents[0], designName), linked = join(agents[0], copyName);
+  mkdirSync(original);
+  writeFileSync(join(original, 'SKILL.md'), 'local');
+  symlinkSync(other, linked, process.platform === 'win32' ? 'junction' : 'dir');
+  rejected([], /skip/);
+  rejected(['--uninstall'], /left/);
+  assert.equal(readFileSync(join(original, 'SKILL.md'), 'utf8'), 'local');
+  assert.equal(readFileSync(join(linked, 'SKILL.md'), 'utf8'), 'mine');
+  assert(lstatSync(linked).isSymbolicLink());
+  // An invalid name in a checkout cannot create a path outside the target.
+  writeFileSync(join(copy, 'SKILL.md'), '---\nname: ../extra\n---\n');
+  rejected(['--codex'], /invalid or duplicate/);
+  assert.deepEqual(readdirSync(agents[1]), []);
+  assert(!existsSync(join(home, '.codex', 'extra')));
+  console.log('ok - leave real folders and foreign links alone and reject paths as install names');
 } finally {
   rmSync(fixture, { recursive: true, force: true });
 }

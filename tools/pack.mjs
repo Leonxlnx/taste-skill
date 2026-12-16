@@ -7,6 +7,17 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeFile } from '../skills/taste-skill/scripts/lib/files.mjs';
 
+const args = process.argv.slice(2);
+const usage = 'Usage: node tools/pack.mjs [--demos]\nWrite both skill ZIPs under .taste-skill/ here. Add --demos to include a separate example ZIP.';
+if (args.length === 1 && ['--help', '-h'].includes(args[0])) {
+  console.log(usage);
+  process.exit(0);
+}
+if (args.length > 1 || (args.length && args[0] !== '--demos')) {
+  console.error(usage);
+  process.exit(2);
+}
+
 // Omit whole developer comments from the standalone archive only. Keep
 // line numbers, the CLI help block, source notices and template text.
 // The pack test checks every changed line separately with the JS parser.
@@ -130,7 +141,7 @@ pack(new Map([['SKILL.md', copy], ['LICENSE', entries.get('LICENSE')]]));
 
 // Attach two self-contained pages to a release without shipping the repository.
 // Only the two checked-in examples use this path. Preserve literal JS and CSS bytes.
-if (process.argv.includes('--demos')) {
+if (args[0] === '--demos') {
   const fonts = 'assets/fonts/public-sans/';
   const terms = entries.get('LICENSE') + '\n' + entries.get(fonts + 'OFL.txt');
   const data = entries.get(fonts + 'latin.woff2').toString('base64');

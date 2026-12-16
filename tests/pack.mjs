@@ -16,6 +16,13 @@ const run = (script, ...args) => {
 };
 try {
   const pack = path.join(repo, 'tools', 'pack.mjs');
+  for (const flag of ['--help', '-h']) assert.match(run(pack, flag), /Usage:.*--demos/);
+  for (const args of [['--demo'], ['name'], ['--demos', '--bad'], ['--help', '--demos']]) {
+    const r = spawnSync(process.execPath, [pack, ...args], { cwd: root, windowsHide: true, encoding: 'utf8', timeout: 5000 });
+    assert.equal(r.status, 2);
+    assert.match(r.stderr, /Usage:.*--demos/);
+  }
+  assert.deepEqual(fs.readdirSync(root), [], 'help and invalid options must leave the project alone');
   run(pack);
   const version = JSON.parse(fs.readFileSync(path.join(repo, '.codex-plugin/plugin.json'))).version;
   const name = 'design-taste-frontend';
