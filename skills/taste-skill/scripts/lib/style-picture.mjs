@@ -13,7 +13,9 @@ export function picture(name) {
   const stat = lstatSync(file, { throwIfNoEntry: false });
   if (!mime || !stat?.isFile() || !stat.size || stat.size > 12 * 2 ** 20)
     throw Error('Use a regular JPEG, PNG, WebP or AVIF file up to 12 MiB.');
-  return { file, mime };
+  // A coarse tie-breaker for reordered shortlists. Never store the size,
+  // filename, path or any picture bytes in style history.
+  return { file, mime, bin: 1 + stat.size % 251 };
 }
 
 // Check signatures before giving bytes to a decoder, here and in the editor.

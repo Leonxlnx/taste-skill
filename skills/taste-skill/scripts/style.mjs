@@ -26,7 +26,7 @@
   --seed 0–4294967295 repeats a run without history. To replay a specific result
     keep the same brief and flags, its --from ID, --seed and any --at position.
   --fresh or TASTE_SKILL_RECENT=off skips the local rolling memory. Otherwise
-    only draws can save recent style, position, lead, color role, font and weight IDs in the
+    only draws can save recent style, position, lead, image size bucket, color role, font and weight IDs in the
     system temp folder (or TASTE_SKILL_TMP). --json emits structured output.
 */
 import './lib/help.mjs';
@@ -44,11 +44,12 @@ import { withHistory } from './lib/style-history.mjs';
 const key = (seed, label) => hash(seed + '/' + label);
 const random = () => randomInt(2 ** 32);
 const fontId = item => item.type?.folder.split('/').at(-1);
-const valid = ({ id, font, weight, position, lead, paint }, group) => {
+const valid = ({ id, font, weight, position, lead, paint, bin }, group) => {
   const row = index.get(id);
   return row && lane(row.kinds[0]) === group &&
     (!position || (typeof position === 'string' && canPlace(row) && Object.hasOwn(positions, position))) &&
     (lead === undefined || (group === 'sites' && Number.isInteger(lead) && lead > 0 && lead <= 100)) &&
+    (bin === undefined || (lead && Number.isInteger(bin) && bin >= 1 && bin <= 251)) &&
     (paint === undefined || (group === 'sites' && typeof paint === 'string' && Object.hasOwn(roles, paint))) &&
     (weight === undefined || [1,2,3].includes(weight)) &&
     (!font || (typeof font === 'string' && !!bundled('assets/fonts/' + font)));
@@ -126,6 +127,13 @@ function subject(kind, plan, options, history, seed, initial, row) {
   const fonts = recent(history, dense ? 2 : 3, x => x.font);
   const weights = recent(history, 2, x => x.weight);
   const leads = options.pool ? recent(history, Math.min(4, options.pool - 1), x => x.lead) : new Set();
+  // The same subject can be #2 in one shortlist and #3 in another. File
+  // size buckets survive a move or rename. Equal buckets fall back to order.
+  const bins = options.bins;
+  const last = history.slice(-4).map(h=>h.bin);
+  const ranks = bins?.map(bin=>last.lastIndexOf(bin));
+  const first = ranks ? Math.min(...ranks) : -1;
+  const ordinal = !bins || new Set(bins).size < bins.length;
   const colors = colorChoices(row,options.media);
   const recentPaint = recent(history, Math.min(4, Math.max(0,colors.length-1)), x => x.paint);
   let best, paint, penalty = Infinity;
@@ -136,7 +144,8 @@ function subject(kind, plan, options, history, seed, initial, row) {
     if (cost >= penalty) continue;
     const task = !i && initial ? initial : plan.trial(trySeed);
     const band = weightBand(task.type);
-    const repeated = (task.lead && leads.has(task.lead) ? 8 : 0) +
+    const repeated = (ranks && ranks[task.lead-1]>first ? 16 : 0) +
+      (ordinal && task.lead && leads.has(task.lead) ? 8 : 0) +
       (task.type && fonts.has(fontId(task)) ? 4 : 0) +
       (band && weights.has(band) ? 2 : 0) + cost;
     if (repeated < penalty) { best = trySeed; paint = role; penalty = repeated; }
@@ -162,7 +171,11 @@ function assemble(task, row, position) {
 export function style(kind, facts, options = {}) {
   const { count = 1, all = false, from, at, single = false, fresh = false, media, invent, type, pool } = options;
   const seed = options.seed === undefined ? random() : options.seed;
-  const input = { media, invent, type, pool };
+  const bins = options.bins;
+  if (bins !== undefined && (!Array.isArray(bins) || bins.length!==pool || pool>24 ||
+      !['work','photo'].includes(media) || Array.from(bins).some(n=>!Number.isInteger(n)||n<1||n>251)))
+    throw Error('Check the local picture choices.');
+  const input = { media, invent, type, pool, bins };
   const plan = prepare(kind, facts, { ...input, seed });
   const brief = plan.draw();
   if (![single, all, fresh].every(x => typeof x === 'boolean')) throw Error('Use --single, --all and --fresh as flags.');
@@ -200,7 +213,7 @@ export function style(kind, facts, options = {}) {
       const position = place(row, at, history, picks, nonce);
       const task = subject(kind, plan, input, history, nonce, i ? null : brief, row);
       picks.push(assemble(task, row, position));
-      history.push({ id: row.id, ...(task.paint && { paint: task.paint }), ...(task.lead && { lead: task.lead }), ...(position && { position }), ...(task.type && { font: fontId(task), weight: weightBand(task.type) }) });
+      history.push({ id: row.id, ...(bins && { bin: bins[task.lead-1] }), ...(task.paint && { paint: task.paint }), ...(task.lead && { lead: task.lead }), ...(position && { position }), ...(task.type && { font: fontId(task), weight: weightBand(task.type) }) });
       if (history.length > 10) history.shift();
     }
     return { picks };
@@ -250,9 +263,12 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
           values.image.length>24 || (values.pool !== undefined && values.pool!==values.image.length))
         throw Error('Use --image for 1–24 trusted stills with --start and --media photo or work. Let the picture count set the pool.');
       const { picture } = await import('./lib/style-picture.mjs');
-      const files = values.image.map(path=>picture(path).file);
-      if (new Set(files).size!==files.length) throw Error('Use distinct pictures.');
-      if (files.length > 1) values.pool = files.length;
+      const files = values.image.map(picture);
+      if (new Set(files.map(item=>item.file)).size!==files.length) throw Error('Use distinct pictures.');
+      if (files.length > 1) {
+        values.pool = files.length;
+        values.bins = files.map(item=>item.bin);
+      }
     }
     const result = style(...positionals, values);
     if (values.image) {

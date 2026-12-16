@@ -218,6 +218,36 @@ try {
   const limited = [...base, '--from', 'horizon,cameo', '--json'];
   const pair = Array.from({ length: 5 }, () => JSON.parse(run(limited)).picks[0].id);
   assert(pair.slice(1).every((id, i) => id !== pair[i]));
+  // Shortlists can change between calls, including both order and length.
+  const priorTmp=process.env.TASTE_SKILL_TMP,priorRecent=process.env.TASTE_SKILL_RECENT;
+  try {
+    process.env.TASTE_SKILL_TMP=scratch;
+    process.env.TASTE_SKILL_RECENT='';
+    let last=[];
+    for(let i=0;i<36;i++){
+      const n=2+i%8;
+      const bins=Array.from({length:n},(_,k)=>1+(i*3+k*5)%11);
+      const opts={media:'work',from:'salon',type:true,pool:n,bins};
+      const pick=style('portfolio',sample,opts).picks[0];
+      const rank=b=>last.lastIndexOf(b);
+      const drawn=bins[pick.lead-1];
+      assert.equal(rank(drawn),Math.min(...bins.map(rank)));
+      last=[...last,drawn].slice(-4);
+      assert(!('bin' in pick));
+      assert.deepEqual(style('portfolio',sample,{...opts,seed:pick.seed}).picks,[pick]);
+      assert.equal(JSON.parse(read()).sites.at(-1).bin,drawn);
+    }
+    const tied={media:'work',from:'salon',pool:2,bins:[4,4]};
+    const repeat=Array.from({length:6},()=>style('portfolio',sample,tied).picks[0].lead);
+    assert(repeat.slice(1).every((n,i)=>n!==repeat[i]));
+    for(const bins of [[0,2],[8,252],['photo',2],[],[3],new Array(2)])
+      assert.throws(()=>style('portfolio',sample,{...tied,bins}));
+    assert(!read().includes(sample)&&!read().includes(root));
+  } finally {
+    if(priorTmp===undefined)delete process.env.TASTE_SKILL_TMP;else process.env.TASTE_SKILL_TMP=priorTmp;
+    if(priorRecent===undefined)delete process.env.TASTE_SKILL_RECENT;else process.env.TASTE_SKILL_RECENT=priorRecent;
+  }
+  console.log('ok - changed image order, shorter lists, ties, replay and bounded metadata');
   const lock = path.join(dir, 'draw.lock');
   fs.mkdirSync(lock);
   fs.utimesSync(lock, new Date(0), new Date(0));
