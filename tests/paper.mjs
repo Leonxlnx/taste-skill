@@ -202,6 +202,76 @@ async function browserChecks(source) {
       assert.deepEqual(await tab.evaluate(focus),[]);
     }
     console.log('ok - '+totals.frames+' frames, '+totals.hinges+' shared folds, '+totals.hits+' live hits, arrows, Home and End');
+    // Native scrolling sets no focus. Rotation may fit all the prints for
+    // a moment. Restore the chosen end even after that intermediate size.
+    const rotate=async(w,h,tail)=>{
+      await viewport(w,h);
+      return tab.evaluate(async tail=>{
+        window.dispatchEvent(new Event('resize'));
+        await new Promise(resolve=>setTimeout(resolve,35));
+        const book=document.querySelector('#book-2');
+        if(tail){
+          book.scrollLeft=book.scrollWidth;
+          await new Promise(resolve=>setTimeout(resolve,40));
+        }
+        return [book.scrollLeft,book.scrollWidth-book.clientWidth];
+      },tail);
+    };
+    const [initial,extent]=await rotate(390,844,true);
+    assert(initial>120&&Math.abs(initial-extent)<=1);
+    const kept=await tab.evaluate(async()=>{
+      const book=document.querySelector('#book-2');
+      book.querySelector('img').src+='\u0023loaded';
+      await Promise.resolve();
+      return book.scrollLeft;
+    });
+    assert(Math.abs(kept-initial)<=1,'late image replacement lost scroll position');
+    await rotate(844,390,false);
+    await rotate(1920,1080,false);
+    const [current,end]=await rotate(390,844,false);
+    assert(current>120&&Math.abs(current-end)<=1);
+    // Hydration or a filter can replace a complete set in a connected host.
+    assert.deepEqual(await tab.evaluate(async()=>{
+      const leaf=document.querySelector('#book-2 a').cloneNode(true);
+      const test=document.createElement('taste-paper');
+      test.style.setProperty('--ts-paper-stock','rgb(247, 221, 193)');
+      test.style.setProperty('--ts-page-min','190');
+      document.body.append(test);
+      step();
+      const sizes=[];
+      for(const size of [4,5,0,3]){
+        const rows=Array.from({length:size},()=>leaf.cloneNode(true));
+        test.replaceChildren(...rows);
+        await Promise.resolve();
+        sizes.push([test.querySelectorAll('svg').length,test.querySelectorAll('[data-leaf]').length]);
+      }
+      const bg=getComputedStyle(test.querySelector('a')).backgroundColor;
+      const width=parseFloat(getComputedStyle(test.querySelector('a')).width);
+      test.remove();
+      return [sizes,bg,width>189];
+    }),[[[1,4],[1,5],[0,0],[1,3]],'rgb(247, 221, 193)',true]);
+    // A project hover should not move the link away from the mouse.
+    await viewport(1440,900);
+    const mouse=await tab.evaluate(()=>{
+      window.dispatchEvent(new Event('resize'));
+      const style=document.createElement('style');
+      style.textContent='.work a:hover{transform:translateY(-3px);transition:transform .25s}';
+      document.head.append(style);
+      const link=document.querySelector('#book-2 a');
+      link.scrollIntoView({block:'center'});
+      link.addEventListener('click',e=>{e.preventDefault();link.dataset.clicked=e.isTrusted?'yes':'no'});
+      const r=link.getBoundingClientRect();
+      return {x:r.x+r.width/2,y:r.y+r.height/2};
+    });
+    await tab.call('Input.dispatchMouseEvent',{type:'mouseMoved',...mouse});
+    assert(await tab.evaluate(()=>{
+      for(let j=0;j<52;j++)step();
+      const link=document.querySelector('#book-2 a'),css=getComputedStyle(link);
+      return link.matches(':hover')&&css.transitionDuration==='0s'&&css.transform.startsWith('matrix3d');
+    }));
+    for (const type of ['mousePressed','mouseReleased'])await tab.call('Input.dispatchMouseEvent',{...mouse,type,button:'left',clickCount:1});
+    assert.equal(await tab.evaluate(()=>document.querySelector('#book-2 a').dataset.clicked),'yes');
+    console.log('ok - live click with host hover, dynamic sets, custom paper and native scroll after rotation');
     await tab.evaluate(()=>{sample(document.querySelector('taste-paper'),0);step();step()});
     await tab.call('Emulation.setEmulatedMedia',{media:'screen',features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     const failures=await tab.evaluate(async()=>{

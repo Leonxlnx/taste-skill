@@ -18,7 +18,7 @@ taste-paper > :is(a,button) {
   padding: 0;
   min-inline-size: 0;
   border: 0;
-  background: none;
+  background: var(--ts-paper-stock, white);
   border-radius: 0;
   cursor: pointer;
 }
@@ -65,7 +65,9 @@ taste-paper > :focus-visible {
     width: var(--ts-run);
     height: var(--ts-rise);
     outline: none;
-    pointer-events: none;
+    background: none;
+    transition: none;
+    transform: none;
   }
   taste-paper[data-open][panels] > :is(a,button) > img {
     width: 1px;
@@ -73,7 +75,7 @@ taste-paper > :focus-visible {
     position: absolute;
     clip-path: inset(50%);
   }
-  taste-paper[data-open] [data-leaf] {
+  taste-paper[data-open] :is(a,button,span)[data-leaf] {
     position: absolute;
     display: block;
     left: calc(var(--ts-run) * .5);
@@ -82,6 +84,8 @@ taste-paper > :focus-visible {
     height: var(--ts-tall);
     transform-origin: 0 50%;
     transform: var(--ts-pose);
+    transition: none;
+    background: var(--ts-paper-stock, white);
     pointer-events: auto;
     cursor: pointer;
   }

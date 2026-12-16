@@ -275,7 +275,7 @@ export const siteFrames = {
   foldout:{
     cue:'Center the name on the fold. For linked prints, link paper.css and defer paper.js.',
     level:[4.6,8.4],order:'NTWCA',
-    wide:['1fr 2fr 2fr 1fr','.TT./NWW./.CA.','auto 1fr auto'],
+    wide:['minmax(min-content,.86fr) 2fr 2fr','.TT/NWW/.CA','auto 1fr auto'],
     narrow:[withAction,'NN/TT/WW/CA','auto auto 1fr auto'],
     roles:{W:'Wrap 2–12 links in <taste-paper>. One img per link with alt, width and height. For one wide image use <taste-paper panels="auto"> with one link.',A:'Link to the inside'},
     rules:{
