@@ -259,7 +259,11 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
   try {
     const start = await open();
     clock.step(width + 'px inspection');
-    const view = await run(inspectPage, { width, kind: options.kind, offline: !!(options.task || options.motion), full: !!options.full && !task && shots });
+    // Intermediate widths get a still. Check the opening there too, without
+    // building a section inventory or replaying the scroll at each width.
+    const opening = !!options.full && !task;
+    const view = await run(inspectPage, { width, kind: options.kind, offline: !!(options.task || options.motion),
+      opening, full: opening && shots });
     view.inspectMs = Date.now() - started;
     if (pass.name === 'story') view.image = image + '.jpg';
     if (!shots) {

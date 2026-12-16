@@ -1206,6 +1206,19 @@ try {
     await run(['varied.html', '--at', '1440', '--full', '--name', 'varied'], 0);
     assert(!read('varied').views[0].findings.some(f => f.code === 'repeated-split'));
 
+    // The full check takes scrolling samples at two widths. A tablet layout
+    // can still split the offer into small notes only at the other widths.
+    const corners = Array.from({length:5}, (_,i) =>
+      '<span style="position:absolute;left:' + (i % 2 ? 56 : 5) + '%;top:' + (40 + 10*i) + 'svh">Private</span>').join('');
+    write('corners.html', '<main><section><h1>Choose a room</h1><p>Three double rooms</p>' +
+      '<strong>Day</strong> <strong>Night</strong>' + corners + '</section></main>' +
+      '<style>@media(min-width:1100px),(min-width:360px) and (max-width:680px){span{display:none}}</style>');
+    await run(['corners.html', '--full', '--kind', 'place', '--name', 'corners'], 0);
+    const notesByWidth = read('corners').views.filter(v => v.findings.some(f => f.code === 'scattered-copy'));
+    assert.deepEqual(notesByWidth.map(v => v.width), [1024, 768, 320]);
+    assert(notesByWidth.every(v => !v.shape.bands && !v.frames));
+    assert(!JSON.stringify(notesByWidth).includes('Private'));
+
     // Everything below the opening is subject to the same visual review.
     const copy = '<p>A workshop for families choosing when to visit the centre.</p>';
     const part = (n) => '<section><h2>Session ' + n + '</h2>' + copy + '</section>';

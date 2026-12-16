@@ -1,6 +1,6 @@
 // Serialized into a Chrome isolated world by look.mjs. Return geometry and small closed-vocabulary
 // findings. No project copy, data values, URLs or browser code become commands or report paths.
-export function inspectPage({ width, kind, full = false, offline = false, checkpoint = false }) {
+export function inspectPage({ width, kind, full = false, opening = full, offline = false, checkpoint = false }) {
   const page = document.scrollingElement || document.documentElement;
   const height = innerHeight;
   const findings = [];
@@ -633,7 +633,7 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
   // A wide, full site can put a framed preview beside a pitch and shrink
   // its useful content to fit. Check the visible ink, including inside a hero
   // header. Keep the labels of real grids and controls out of the count.
-  if (full && !ui && document.body) {
+  if (opening && !ui && document.body) {
     const desk = width >= 1024 && height >= 600;
     // A taller next heading can enter a short viewport. Only group the opening.
     const primary = visibleTitles.find(h => h.matches('h1,[aria-level="1"]')) || title;
