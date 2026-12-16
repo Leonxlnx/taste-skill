@@ -50,6 +50,8 @@ function catalogue() {
       const size=checkMap(id,plan);
       const {css,fragment,cue}=frame(id,position);
       assert.equal(cue,plan.cue);
+      assert.equal(fragment.includes('data-ts-tall'),!!plan.tall);
+      assert.equal(css.includes('svg[data-ts-wide]'),!!plan.tall);
       assert.equal((css.match(/grid-template-areas:/g)||[]).length,2);
       assert.equal((fragment.match(/class="/g)||[]).length,size+1);
       assert.equal((fragment.match(/<h1 /g)||[]).length,1);
@@ -368,6 +370,54 @@ async function faceChecks(examples){
       menu.letterSpacing==='normal'&&document.fonts.check(type.title+' 60px "'+type.family+'"');
   });
 }
+// Direct children of the work slot share a single action. Rotate the
+// very same document so a reset during the switch would be observable.
+function changeDrawing(mode){
+  const issues=[];
+  const tall=innerWidth<=760&&innerWidth*5<=innerHeight*4;
+  const drawing=(kind,box)=>`<svg role="img" aria-label="Plan" data-ts-${kind} viewBox="0 0 ${box}"><rect fill="teal" width="100%" height="100%"/></svg>`;
+  for(const node of document.body.children){
+    const id=node.dataset.key,root=node.shadowRoot.querySelector('section');
+    const work=root.querySelector('.work'),action=root.querySelector('.action');
+    if(mode){
+      work.innerHTML=(mode==='tall'?'':drawing('wide','1200 480'))+(mode==='wide'?'':drawing('tall','580 1200'));
+      action.innerHTML='<button type="button" aria-pressed="false">Turn</button>';
+      action.firstChild.onclick=()=>{
+        action.firstChild.ariaPressed='true';
+        for(const svg of work.children)svg.firstChild.setAttribute('fill','navy');
+      };
+      action.firstChild.click();
+    }
+    const shown=Array.from(work.children).filter(el=>el.getClientRects().length);
+    const expected=work.children.length===1?work.firstChild:work.querySelector(tall?'[data-ts-tall]':'[data-ts-wide]');
+    if(shown.length!==1||shown[0]!==expected)issues.push([id,'which view',shown.length]);
+    if(action.firstChild.ariaPressed!=='true'||expected.firstChild.getAttribute('fill')!=='navy')issues.push([id,'state']);
+    const {width,height,left,right}=expected.getBoundingClientRect();
+    if(left< -1||right>innerWidth+1||width<5||height<5||root.scrollWidth>innerWidth+1)
+      issues.push([id,'bounds',left,right,width,height]);
+    if(tall&&work.children.length===2&&height<Math.min(.4*innerHeight,innerWidth))
+      issues.push([id,'short',height]);
+  }
+  return issues;
+}
+
+async function turnViews(tab){
+  const pairs=cases.filter(x=>siteFrames[x.id]?.tall);
+  assert.equal(pairs.length,8);
+  await tab.evaluate(()=>document.body.replaceChildren());
+  assert.deepEqual(await tab.evaluate(mount,pairs),[]);
+  for(const mode of ['wide','tall','pair']){
+    let first=true;
+    for(const [width,height] of [[1440,900],[390,844],[844,390],[600,750],[601,750],[760,950],[761,952],[320,666],[1440,900]]){
+      await tab.call('Emulation.setDeviceMetricsOverride',{width,height,mobile:false,deviceScaleFactor:1});
+      const issues=await tab.evaluate(changeDrawing,first?mode:'');
+      assert.deepEqual(issues,[],mode+' '+width+'×'+height+' '+JSON.stringify(issues.slice(0,8)));
+      first=false;
+    }
+  }
+  console.log('ok - shared state and one drawing across rotation, including either drawing alone');
+}
+
 async function browserChecks() {
   const b=startChrome({args:['--disable-gpu','--disable-extensions','--disable-background-networking']});
   try {
@@ -413,6 +463,7 @@ async function browserChecks() {
       await tab.call('Emulation.setDeviceMetricsOverride',{width,height:900,mobile:width<600,deviceScaleFactor:1});
       assert.deepEqual(await tab.evaluate(faceChecks,faces),[true,true,true,true]);
     }
+    await turnViews(tab);
     await inspectWorkspaces(tab,cases,tableFocus);
   } finally { await b.close(); }
 }

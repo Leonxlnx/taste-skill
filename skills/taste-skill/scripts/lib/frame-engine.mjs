@@ -93,9 +93,13 @@ export function frame(id, position, type) {
   const keys = [...(order || 'NTCWSA')].filter(k => used.has(k));
   const target = key => key==='page' ? root : root+' > .'+parts[key[0]][0]+key.slice(1);
   const inline = (k,r) => r[k] || '';
+  // A wide plan may need a second projection on a tall screen. Keep
+  // both drawings optional, with a single set of controls outside them.
+  const tall=design.tall;
   const content = (k) => {
     const [cls,tag,note]=parts[k];
-    return `  <${tag} class="${cls}"><!-- ${roles[k] || note} --></${tag}>`;
+    const pair=tall&&k==='W'?' For two views, mark sibling SVGs data-ts-wide and data-ts-tall. Share state and controls. Use unique IDs.':'';
+    return `  <${tag} class="${cls}"><!-- ${roles[k] || note}${pair} --></${tag}>`;
   };
   const nav = position ? positions[position][1] : direction.nav;
   const fragment = [
@@ -121,6 +125,8 @@ export function frame(id, position, type) {
     ...extra(small)
   ];
   const phoneWidth = '(max-width: '+(design.breakpoint || 760)+'px)';
+  const portrait=phoneWidth+' and (max-aspect-ratio: 4/5)';
+  const view=(hide,show)=>target('W')+':has(> svg[data-ts-'+show+']) > svg[data-ts-'+hide+']';
   const css = [
     '/* '+cue+' */',
     block(root,['box-sizing: border-box; display: grid; isolation: isolate;',
@@ -134,6 +140,11 @@ export function frame(id, position, type) {
     ...(desk?[]:['@media not all and '+phoneWidth+' {\n  '+root+' > :is(.menu,.context) { min-inline-size: auto; overflow-wrap: break-word; }\n'+
       (design.fit?'  '+root+' > .title { min-inline-size: auto; max-inline-size: min('+design.fit+'em,68vw); overflow-wrap: break-word; }\n':'')+'}']),
     '@media '+phoneWidth+' {\n'+phone.join('\n').replace(/^/gm,'  ')+'\n}',
+    ...(tall?[
+      '@media not all and '+portrait+' {\n  '+view('tall','wide')+' { display: none; }\n}',
+      '@media '+portrait+' {\n  '+view('wide','tall')+' { display: none; }\n  '+
+      view('tall','wide')+' { inline-size: 100%; block-size: min('+tall+'svh,155vw); max-block-size: none; object-fit: contain; }\n}'
+    ]:[]),
     ...(type?typeCSS(root,parts,type):[]),
     block(root+' [hidden]:not([hidden="until-found"])','display: none;'),''
   ].join('\n');

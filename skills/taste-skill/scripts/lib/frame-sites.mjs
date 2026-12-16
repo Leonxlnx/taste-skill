@@ -24,6 +24,7 @@ const cover = 'position: absolute; inset: 0; inline-size: 100%; block-size: 100%
 const hung = (size,edge='center') => 'inline-size: auto; block-size: auto; max-block-size: '+size+
   '; margin-inline: '+({center:'auto',left:'0 auto',right:'auto 0'}[edge])+';';
 const fill = 'inline-size: 100%;';
+const deep = 'min-block-size: min(95svh,200vw);';
 const film = 'inline-size: 100%; block-size: auto;';
 const rail = 'display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem 2rem;';
 
@@ -361,7 +362,7 @@ export const siteFrames = {
   },
   section:{
     cue:'Keep the name close to the floor of the drawing.',
-    level:[6.75,13.5],order:'NWTCA',
+    tall:60,level:[6.75,13.5],order:'NWTCA',
     wide:['1fr 4fr 2fr','NWW/TTT/CCA','1fr auto auto'],
     narrow:['3fr 2fr','WW/TT/CN/AA','auto auto auto auto'],
     roles:{W:'Wide section or elevation, with the full outline intact'},
@@ -377,7 +378,7 @@ export const siteFrames = {
   },
   terrain:{
     cue:'Place the start and end of the route on a diagonal.',
-    level:[5.8,11.2],order:'NTWCA',
+    tall:56,level:[5.8,11.2],order:'NTWCA',
     wide:['3fr 2fr 3fr','TTN/WWW/C.A','auto 1fr auto'],
     narrow:[single,'T/C/W/A/N','auto auto auto auto auto'],
     roles:{W:'Route, sections or legible map',C:'Plain directions'},
@@ -396,7 +397,7 @@ export const siteFrames = {
       W:bleed+' overflow: clip; clip-path: polygon(39% 0, 100% 0, 61% 100%, 0 100%);','W :is(img,video)':cover,
       C:down+' padding-bottom: var(--space);',A:right+down+' margin-bottom: var(--space);'
     },
-    small:{N:'flex-direction: row; justify-self: stretch;'+spread,W:'margin-inline: calc(-1 * var(--space)); clip-path: polygon(21% 0, 100% 0, 79% 100%, 0 100%);',
+    small:{page:deep,N:'flex-direction: row; justify-self: stretch;'+spread,W:'margin-inline: calc(-1 * var(--space)); clip-path: polygon(21% 0, 100% 0, 79% 100%, 0 100%);',
       T:middle+' padding-top: 0;',C:up+' padding-bottom: 0;',A:up}
   },
   courtyard:{
@@ -413,7 +414,7 @@ export const siteFrames = {
   },
   'model-table':{
     cue:'Look straight down. Keep notes at the near edge.',
-    level:[4.8,10.4],order:'NTWCA',
+    tall:61,level:[4.8,10.4],order:'NTWCA',
     wide:['4fr 3fr 3fr','NNN/WWW/TCA','auto 1fr auto'],
     narrow:[withAction,'NN/WW/TT/CA','auto auto auto auto'],
     roles:{W:'Object or plan from above'},
@@ -432,7 +433,7 @@ export const siteFrames = {
       T:strong+' padding-left: var(--space);',C:'padding: 1rem 0 var(--space) var(--space);',A:middle
     },
     small:{
-      page:'gap: .9rem;', T:'padding-inline: var(--space);',C:'padding: 0 var(--space);',
+      page:deep+'gap: .9rem;', T:'padding-inline: var(--space);',C:'padding: 0 var(--space);',
       N:'flex-direction: row; justify-self: stretch; padding-block: 1.2rem 0;'+spread,
       A:'justify-self: start; padding: 0 var(--space) 1.4rem;'
     }
@@ -552,7 +553,7 @@ export const siteFrames = {
   },
   measure:{
     cue:'Keep the unit attached and the condition visible.',
-    level:[3.8,9.7],order:'NTWCA',
+    tall:50,level:[3.8,9.7],order:'NTWCA',
     wide:['4fr 1fr 3fr','TNN/WWW/C.A','auto 1fr auto'],
     narrow:[single,'N/T/W/C/A','auto auto auto auto auto'],
     roles:{W:'Measured value and unit. Fit the longest value.',C:'Conditions for that value'},
@@ -602,7 +603,7 @@ export const siteFrames = {
   },
   instrument:{
     cue:'Fit input and result on one surface.',
-    level:[6.5,10], order:'NTCWA',
+    tall:55,level:[6.5,10], order:'NTCWA',
     wide:['4fr 1fr 3fr','TCN/WWW/AAA','auto 1fr auto'],
     narrow:[single,'N/T/C/W/A','auto auto auto 1fr auto'],
     roles:{W:'Complete example. Use output for computed values.',A:'Labeled input and reset'},
@@ -635,7 +636,7 @@ export const siteFrames = {
   },
   track:{
     cue:'Let the visitor pick a frame on the track.',
-    level:[4.6,9.3], order:'NTCWAS',
+    tall:46,level:[4.6,9.3], order:'NTCWAS',
     wide:['2fr 5fr 3fr','NTT/.WC/.WA/SSS','auto 1fr auto auto'],
     narrow:[single,'N/W/T/C/A/S','auto auto auto auto auto auto'],
     roles:{W:'Current frame and text equivalent',S:'Labeled range with steps or frames',A:'Play, pause or step'},
@@ -649,7 +650,7 @@ export const siteFrames = {
   },
   window:{
     cue:'Attach the tool strip to the output.',
-    fit:6, level:[3.7,8.5],order:'NTWAC',
+    tall:54,fit:6, level:[3.7,8.5],order:'NTWAC',
     wide:['1fr 6fr 1fr 3fr','NWA./NWAT/NWAC','1fr auto auto'],
     narrow:[single,'N/W/A/T/C','auto auto auto auto auto'],
     roles:{W:'Result at working size',A:'Tools for this result',N:'Back link or samples'},
@@ -730,7 +731,7 @@ export const siteFrames = {
   },
   stage:{
     cue:'Line up the prop and the title across the stage floor.',
-    level:[6.9,10.6], order:'NTWCA',
+    tall:53,level:[6.9,10.6], order:'NTWCA',
     wide:['1fr 5fr 2fr','NWW/.TC/.TA','1fr auto auto'],
     narrow:['2fr 3fr','TT/WW/NC/AA','auto 1fr auto auto'],
     roles:{W:'Whole pose with prop visible'},

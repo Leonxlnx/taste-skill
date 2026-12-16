@@ -114,11 +114,16 @@ export async function makeProof(source, view) {
   let edge, large, small, wide, map;
   for (const rule of base.sheet.cssRules) {
     if (rule.selectorText===selector && rule.style.fontSize) large=rule;
-    if(rule.conditionText?.startsWith('not all'))wide=Array.from(rule.cssRules).find(item=>item.selectorText===selector);
-    if (rule.conditionText?.startsWith('(max-width:')) {
-      map=Array.from(rule.cssRules).find(item=>item.selectorText==='.'+root.className).style;
-      edge=Number(rule.conditionText.match(/\d+/)[0]);
-      small=Array.from(rule.cssRules).find(item=>item.selectorText===selector&&item.style.fontSize);
+    // Only the width breakpoint rearranges the grid. A second drawing
+    // can switch with orientation while the title keeps the same rule.
+    const bp=/^(not all and )?\(max-width:\s*(\d+)px\)$/.exec(rule.conditionText);
+    if(!bp)continue;
+    const rules=Array.from(rule.cssRules);
+    if(bp[1])wide=rules.find(item=>item.selectorText===selector);
+    else {
+      map=rules.find(item=>item.selectorText==='.'+root.className).style;
+      edge=Number(bp[2]);
+      small=rules.find(item=>item.selectorText===selector&&item.style.fontSize);
     }
   }
   const resize = (width,height) => {
