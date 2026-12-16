@@ -494,7 +494,8 @@ export const siteFrames = {
       'W :is(img,svg)':hung('min(56svh, 32vw)'), 'W > :last-child':'translate: 0 3%;',
       S:down+rail+' flex-direction: column; padding-block: var(--space);',A:down+right+' margin-block: var(--space);'
     },
-    small:{page:fittedEdge,N:'justify-self: stretch;'+spread, W:'padding-top: var(--space); clip-path: inset(-8% -1rem 0);','W :is(img,svg)':'max-block-size: 39svh;',
+    small:{page:fittedEdge,N:'justify-self: stretch;'+spread, W:'padding-top: var(--space); clip-path: inset(-8% -1rem 0);',
+      'W > *':'max-inline-size: 33%;', 'W :is(img,svg)':'max-block-size: min(39svh, 48vw);',
       S:'flex-direction: row; justify-content: center; padding-block: 0;',C:up, A:up+' margin-top: 0;'}
   },
   pairing:{

@@ -295,6 +295,15 @@ function visibleArt(){
       const rect=svg.getBoundingClientRect();
       if(rect.width<2||rect.height<2)failures.push([id,'collapsed']);
     }
+    if(id==='sampler'&&innerWidth<=760){
+      // A clipped rotation still adds to the document scroll width.
+      // Check the drawn corners on both edges as well.
+      for(const sample of root.querySelector('.work').children){
+        const {left,right}=sample.getBoundingClientRect();
+        if(left<-1||right>document.documentElement.clientWidth+1)
+          failures.push([id,'edge',left,right]);
+      }
+    }
     if(id==='shelf-life'&&innerWidth<=760){
       const slot=root.querySelector('.work');
       const items=Array.from(slot.children);
@@ -370,7 +379,7 @@ async function browserChecks() {
         assert.deepEqual(breaks,[],width+'px '+family+' '+JSON.stringify(breaks.slice(0,8)));
       }
     }
-    for(const ratio of ['900 550','480 720','1000 1000','2400 600']){
+    for(const ratio of ['900 550','480 720','1000 1000','2400 600','260 507','226 918']){
       await tab.evaluate(art,ratio);
       for(const width of [320,360,390,430,512,760,761,820,901,980,1100,1440,1920]){
         await tab.call('Emulation.setDeviceMetricsOverride',{width,height:width<761?812:900,mobile:false,deviceScaleFactor:1});
@@ -378,7 +387,7 @@ async function browserChecks() {
         assert.equal(errors.length,0,ratio+' at '+width+'px '+JSON.stringify(errors.slice(0,20)));
       }
     }
-    console.log('ok - SVG without dimensions and five captioned links at 13 widths and four aspect ratios');
+    console.log('ok - SVG without dimensions and five captioned links at 13 widths and six aspect ratios');
     for (const width of [1440,390]) {
       await tab.call('Emulation.setDeviceMetricsOverride',{width,height:900,mobile:width<600,deviceScaleFactor:1});
       assert.deepEqual(await tab.evaluate(faceChecks,faces),[true,true,true,true]);
