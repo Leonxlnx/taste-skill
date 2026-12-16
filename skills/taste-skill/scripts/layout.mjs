@@ -18,10 +18,10 @@
   Recheck contrast and the real headings between the four sampled sizes.
 */
 import './lib/help.mjs';
-import { lstatSync, readFileSync } from 'node:fs';
-import { extname, join, resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { startChrome, openTab } from './lib/browser.mjs';
+import { picture, pictureLab } from './lib/style-picture.mjs';
 import { ensureDir, writeFile, writeJson } from './lib/files.mjs';
 import { font as bundled } from './lib/style-type.mjs';
 import { positions } from './lib/style-catalogue.mjs';
@@ -34,14 +34,8 @@ function options() {
     ...Object.fromEntries(keys.map(k => [k, { type: 'string' }])),
     keep: { type: 'string', multiple: true }, json: { type: 'boolean' }
   } });
-  if (positionals.length !== 1 || !positionals[0] || /^[/\\]{2}/.test(positionals[0]))
-    throw Error('Name one local picture. See --help.');
-  const file = resolve(positionals[0]);
-  const mime = new Map([['jpg', 'jpeg'], ['jpeg', 'jpeg'], ['webp', 'webp'], ['avif', 'avif'], ['png', 'png']])
-    .get(extname(file).slice(1).toLowerCase());
-  const stat = lstatSync(file, { throwIfNoEntry: false });
-  if (!mime || !stat?.isFile() || !stat.size || stat.size > 12 * 2 ** 20)
-    throw Error('Use a regular JPEG, PNG, WebP or AVIF file up to 12 MiB.');
+  if (positionals.length !== 1) throw Error('Name one local picture. See --help.');
+  const { file } = picture(positionals[0]);
   const font = v.font ?? 'system';
   const weight = Number(v.weight ?? 600), scale = Number(v.scale ?? 1);
   if (!(scale >= .65 && scale <= 1.4)) throw Error('Use --scale between .65 and 1.4.');
@@ -70,47 +64,16 @@ function options() {
     throw Error('Choose different positions from ' + Object.keys(positions).join(', ') + '.');
   const name = v.name ?? 'study';
   if (!/^[a-z0-9][a-z0-9_-]{0,47}$/i.test(name)) throw Error('Give --name a short plain folder name.');
-  return { file, mime, json: v.json, out: join('.taste-skill', 'layout', name),
+  return { file, json: v.json, out: join('.taste-skill', 'layout', name),
     input: { title, line, menu, action, keep, at, font, weight, scale } };
 }
 
-// Strip source metadata. Use the same decoded still for the report and the board.
-async function preview(uri) {
-  const image = new Image();
-  image.src = uri;
-  try { await image.decode(); } catch { return; }
-  const w = image.naturalWidth, h = image.naturalHeight;
-  if (!w || !h || w * h > 50e6) return;
-  const scale = Math.min(1, 2000 / Math.max(w, h));
-  const el = document.createElement('canvas');
-  el.width = Math.max(1, Math.round(w * scale));
-  el.height = Math.max(1, Math.round(h * scale));
-  const ctx = el.getContext('2d');
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(image, 0, 0, el.width, el.height);
-  return { src: el.toDataURL('image/webp', .96), original: [w, h] };
-}
-
-async function run({ file, mime, json, out, input }) {
+async function run({ file, json, out, input }) {
   ensureDir(out);
   const font = f => readFileSync(new URL('../assets/fonts/' + input.font + '/' + f, import.meta.url));
   const face = input.font === 'system' ? null : 'data:font/woff2;base64,' + font('latin.woff2').toString('base64');
-  const bytes = readFileSync(file);
-  const raster = (mime === 'jpeg' && bytes[0] === 255 && bytes[1] === 216) ||
-    (mime === 'png' && bytes.subarray(0, 8).toString('hex') === '89504e470d0a1a0a') ||
-    (mime === 'webp' && bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP') ||
-    (mime === 'avif' && bytes.toString('ascii', 4, 8) === 'ftyp');
-  if (!raster) throw Error('Check the format of the picture.');
-  const browser = startChrome({ args: ['--disable-gpu', '--disable-webgl', '--disable-extensions', '--disable-background-networking'] });
-  try {
-    await browser.ready;
-    const tab = await openTab(browser);
-    await tab.call('Network.enable');
-    await tab.call('Network.emulateNetworkConditions', {
-      offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0
-    });
-    const still = await tab.evaluate(preview, 'data:image/' + mime + ';base64,' + bytes.toString('base64'));
-    if (!still?.src) throw Error('Use a readable image up to 50 megapixels.');
+  return pictureLab(async (tab, read) => {
+    const still = await read(file);
     const config = { src: still.src, face, input };
     let result;
     try { result = await tab.evaluate(makeStudy, { ...config, serialize: true }); }
@@ -127,7 +90,7 @@ async function run({ file, mime, json, out, input }) {
     if (json) console.log(JSON.stringify(report));
     else console.log('Open ' + out.replaceAll('\\', '/') + '/pairs.jpg and index.html. ' +
       'Four sizes per composition in layout.json. Inspect the final type in the actual page.');
-  } finally { await browser.close(); }
+  });
 }
 
 try { await run(options()); }
