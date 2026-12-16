@@ -42,6 +42,7 @@ import { styles, index, menus, positions, canPlace, guide, lane } from './lib/st
 import { colorChoices, roles } from './lib/paint-roles.mjs';
 import { withHistory } from './lib/style-history.mjs';
 import { siteFrames, scene } from './lib/frame-sites.mjs';
+import { deskFrames } from './lib/frame-desk.mjs';
 
 const key = (seed, label) => hash(seed + '/' + label);
 const random = () => randomInt(2 ** 32);
@@ -70,6 +71,8 @@ const narrow = new Map([...Object.entries(siteFrames), ...covers].map(([id, fram
   const rows = frame.narrow[1].replace(/[.CA]/g, '').replace(/([TNWS])\1+/g, '$1');
   return [id, rows.split('/').filter(Boolean).join('/')];
 }));
+// The order of scope and commands matters for a task, so keep both.
+for (const [id, desk] of Object.entries(deskFrames)) narrow.set(id, desk.narrow[1]);
 const phone = row => narrow.get(row.position || row.id) || row.id;
 
 // Give each composition a single chance even if it has several treatments.

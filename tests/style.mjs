@@ -139,7 +139,15 @@ for(let seed=0;seed<90;seed++){
   // A curated set can require the same reading order. Keep the whole set.
   if(seed<5)different(ids(batch(seed,{from:alike.join(',')})));
 }
-console.log('ok - phone composition breaks ties across different wide openings');
+const desks='proof,worktop,folio,spotlight,inline,switchboard,directory';
+for(let seed=0;seed<90;seed++){
+  const {picks}=style('dashboard','Choose a cover',{from:desks,seed,count:5});
+  const selected=ids(picks);
+  assert.equal(selected.filter(id=>id==='proof'||id==='worktop').length,1);
+  assert.equal(selected.filter(id=>id==='folio'||id==='spotlight').length,1);
+  assert(['inline','switchboard','directory'].every(id=>selected.includes(id)));
+}
+console.log('ok - phone composition breaks ties across different wide openings and tasks');
 
 // The same hawk used to lead five different layouts. Vary the actual
 // subject as well as the arrangement. Reproduce the result without a cache.

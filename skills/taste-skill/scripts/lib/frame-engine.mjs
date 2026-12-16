@@ -9,7 +9,7 @@ import { index, positions, canPlace, menus } from './style-catalogue.mjs';
 import { font } from './style-type.mjs';
 import { colorCSS } from './paint-css.mjs';
 import { siteFrames, scene } from './frame-sites.mjs';
-import { deskFrames, deskSpace, deskParts, deskBase } from './frame-desk.mjs';
+import { deskFrames, deskSpace, deskParts, deskBase, tableFocus } from './frame-desk.mjs';
 
 const siteParts = {
   T:['title','h1','Name the offer'],
@@ -126,6 +126,7 @@ export function frame(id, position, type) {
       'min-block-size: min(96svh, 78vw); padding: var(--space); gap: clamp(.85rem, 1.65vw, 2rem); align-items: center;']),
       grid(wide,parts),inline('page',rules)].filter(Boolean).join('\n  ')),
     block(root+' > *','margin: 0; min-inline-size: 0;'),
+    ...(desk?[block(root+' :where(label, button, input, select, textarea)','min-inline-size: 0; max-inline-size: 100%; box-sizing: border-box;')]:[]),
     block(root+' :where(img, video, svg, canvas)','display: block; max-inline-size: 100%;'),
     ...main, ...extra(rules),
     '@media (max-width: '+(design.breakpoint || 760)+'px) {\n'+phone.join('\n').replace(/^/gm,'  ')+'\n}',
@@ -140,7 +141,9 @@ export function startFrames(picks) {
     const base=join('.taste-skill','start',id+(position?'-'+position:''));
     const start=frame(id,position,type);
     if(palette)start.css+=colorCSS(palette.colors,'.ts-'+id,index.get(id).shape==='cover');
-    return {base,...start,assets:type?fontFiles(type):{}};
+    const assets=type?fontFiles(type):{};
+    if(id==='ledger-room')assets['table.js']=tableFocus;
+    return {base,...start,assets};
   });
   return files.map(({base,css,fragment,cue,assets})=>{
     const folder=reserve(base);

@@ -5,10 +5,11 @@ import fs from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { inspectWorkspaces } from './fixture-desk.mjs';
 import { runCheck } from './run-check.mjs';
 import { frame } from '../skills/taste-skill/scripts/lib/frame-engine.mjs';
 import { siteFrames, scene } from '../skills/taste-skill/scripts/lib/frame-sites.mjs';
-import { deskFrames } from '../skills/taste-skill/scripts/lib/frame-desk.mjs';
+import { deskFrames, tableFocus } from '../skills/taste-skill/scripts/lib/frame-desk.mjs';
 import { canPlace, positions, styles } from '../skills/taste-skill/scripts/lib/style-catalogue.mjs';
 import { startChrome, openTab } from '../skills/taste-skill/scripts/lib/browser.mjs';
 
@@ -93,6 +94,11 @@ async function files() {
     assert.equal(fs.readFileSync(join(dir,'opening.html'),'utf8'),frame(id).fragment);
     assert.equal(fs.readFileSync(join(dir,'opening.css'),'utf8'),frame(id).css);
   }
+  const desk=['dashboard','Compare rows','--from','ledger-room','--seed','14','--start','--json'];
+  const {picks:[ledger]}=JSON.parse(await call(desk));
+  const table=fs.readFileSync(join(root,ledger.start.folder,'table.js'),'utf8');
+  assert.equal(table,tableFocus);
+  assert.match(ledger.start.cue,/table\.js/);
   const touched=join(root,first[0].start.folder,'opening.html');
   fs.writeFileSync(touched,'custom');
   const second=JSON.parse(await call(input)).picks;
@@ -299,6 +305,7 @@ async function browserChecks() {
       await tab.call('Emulation.setDeviceMetricsOverride',{width,height:900,mobile:width<600,deviceScaleFactor:1});
       assert.deepEqual(await tab.evaluate(faceChecks,faces),[true,true,true,true]);
     }
+    await inspectWorkspaces(tab,cases,tableFocus);
   } finally { await b.close(); }
 }
 
@@ -308,6 +315,7 @@ try {
   console.log('ok - '+cases.length+' starts, real catalog coverage, CLI replay, private new folders and link refusal');
   if(!process.argv.includes('--no-browser')) {
     await browserChecks();
+    console.log('ok - 20 workspaces at 15 widths, fields, row keys and focus in both directions');
     console.log('ok - CSS, tracks, visible slots, eight title positions, bounds at nine widths and unbroken German words across four fonts');
   }
 } finally {

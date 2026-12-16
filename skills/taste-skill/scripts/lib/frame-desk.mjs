@@ -4,7 +4,7 @@ import './help.mjs';
 
 export const deskParts = {
   T:['title','h1','Name this task or selection'],
-  C:['scope','div','Current scope, condition or constraint'],
+  C:['scope','div','Scope or condition'],
   N:['tools','div','Local controls with visible labels'],
   W:['work','div','Work at reading size'],
   S:['detail','div','Evidence for this decision'],
@@ -13,7 +13,7 @@ export const deskParts = {
 
 export const deskSpace = [
   '--space: clamp(.875rem, 2.45vw, 2.5rem);',
-  'padding: var(--space); gap: 1.15rem var(--space); align-items: start;',
+  'padding: var(--space) clamp(.5rem, 50% - 9rem, var(--space)); gap: 1.15rem var(--space); align-items: start;',
   'line-height: 1.45; overflow-wrap: anywhere;'
 ];
 export const deskBase = {
@@ -41,75 +41,88 @@ const inner = (map,order,roles,cue,rules,small={},when=810) => ({
   order,roles,cue,rules,small,breakpoint:when
 });
 
+// A browser can leave the focused value half under a sticky key. Request
+// the closest view explicitly so the table’s scroll padding takes effect.
+export const tableFocus = `document.querySelectorAll('.ts-ledger-room > .work').forEach(area => {
+  area.addEventListener('focusin', event => {
+    if (event.target.closest('td')) {
+      event.target.scrollIntoView({block:'nearest', inline:'nearest', behavior:'instant'});
+    }
+  });
+});
+`;
+
 export const deskFrames = {
   proof: inner(
     [room+' '+side,'TC/WN/WA','auto 1fr auto'],'TCWNA',
-    {W:'Live proof or rendered result',N:'Inspector with the affected value first',C:'Selected part or version',A:'Apply or return with any unsaved change explained'},
-    'Keep preview and inspector against one shared edge. Preserve scale and selection when switching tools.',
+    {W:'Live proof or rendered result',N:'Inspector with the affected value first',C:'Selected part or version',A:'Apply or return. Explain unsaved changes.'},
+    'Align preview and inspector. Keep scale and selection across tools.',
     {T:center,C:center,N:column,W:fill+canvas,'W :is(img,svg,video)':picture},
     {W:compact,'W :is(img,svg,video)':fold}
   ),
   directory: inner(
     [side+' '+room,'NT/NW/NA','auto 1fr auto'],'NTWA',
-    {N:'Filtered directory with current item named',T:'Current record',W:'Full record with inline edits',A:'A way back to that item with focus restored'},
-    'Align the first label and heading. On phones switch list and record with hidden and restore the exact selection.',
+    {N:'Filtered list with current item',T:'Current record',W:'Full record with inline edits',A:'A way back to that item with focus restored'},
+    'Align label and heading. On phones toggle list and record with hidden. Restore selection.',
     {N:column,W:gap+'max-inline-size: 66ch;', 'N [aria-current]':'font-weight: 650;'},
     {N:tray}
   ),
   inline: inner(
-    ['minmax(0, 5fr) minmax(0, 3fr)','TN/WW/CC','auto auto auto'],'TNWC',
-    {W:'One list with row controls. Insert the active edit directly below its summary.',C:'Count in this selection and how to recover omitted rows'},
-    'Keep the changed row in place. Put the result in its summary before returning focus to the row control.',
-    {T:center,N:end,W:list+numbers, 'W [aria-expanded="true"]':'font-weight: 650;'},
+    ['minmax(0, 5fr) minmax(19rem, 3fr)','TN/CN/WW','auto auto 1fr'],'TNCW',
+    {W:'Put the edit just below the active row.',C:'Count and way to restore hidden rows'},
+    'Keep the row in place. Update its summary. Restore focus to its control.',
+    {T:center,N:end+center,W:list+numbers, 'W [aria-expanded="true"]':'font-weight: 650;'},
     {N:tray}
   ),
   folio: inner(
     ['minmax(0, 1fr)','T/C/W/S/A','auto auto auto auto auto'],'TCWSA',
     {C:'Effective state or decisive value',W:'Record, document or proposal',S:'Source with author or time when known',A:'Action on this record'},
-    'Read the decision, document and source down one edge. Give the document most of the contrast.',
+    'Align decision, document and source. Give the document the most contrast.',
     {page:page+'52rem;',W:gap+'line-height: 1.6;',C:bar+numbers,S:'max-inline-size: 66ch;'},
     {page:'padding-inline: 1rem;'}
   ),
   switchboard: inner(
     ['minmax(0, 3fr) minmax(0, 4fr)','TC/NN/WW','auto auto auto'],'TCNW',
-    {C:'Scope and active status',N:'Real sibling views or a labeled selector',W:'The named active view and its own actions'},
-    'Put the view switch immediately above its contents. Keep scope intact when the view changes.',
+    {C:'Scope and status',N:'Real sibling views or a labeled selector',W:'The named active view and its own actions'},
+    'Switch views just above their content. Preserve scope.',
     {T:center,C:bar+end,N:'gap: 1rem 2rem;',W:gap,'N [aria-selected="true"]':'text-decoration: underline; text-underline-offset: .4em;'},
     {C:'justify-content: start;',N:'gap: .75rem;'}
   ),
   spotlight: inner(
     [room+' minmax(16rem, 3fr)','TC/WS/AS','auto auto 1fr'],'TCWSA',
     {W:'The one pending decision with its editable value',S:'Source or consequence of that decision',A:'Confirm, revise or leave a draft',C:'Draft state and route to overview'},
-    'Give the decision room to read. Let the evidence stay visible while the value changes.',
+    'Keep evidence visible during the edit.',
     {page:page+'70rem;',C:center,W:gap+'font-size: clamp(1.13rem, 1.55vw, 1.55rem);',S:gap}
   ),
   'ledger-room': inner(
     ['minmax(0, 1fr) minmax(0, 2fr)','TN/WW/CC','auto auto auto'],'TNWC',
-    {N:'Scope and filters',W:'Named, focusable scroll region with a captioned table. Mark numeric cells with data-number.',C:'Reconciled selection count, missing values and units'},
-    'Keep the row identity visible. Show the essential pair first on phones and leave the full comparison reachable.',
-    {T:center,N:end,W:'overflow-x: auto; '+numbers,'W table':'border-collapse: collapse; inline-size: 100%;',
+    {N:'Scope and filters',W:'Name the focusable scroll area. Add a table caption, th scope=row first and data-number on amounts.',C:'Count, missing values and units'},
+    'Show the essential pair first. For focusable cells load table.js after the table or port its focus handler.',
+    {T:center,N:end,W:'container-type: inline-size; overflow-x: auto; scroll-padding-inline-start: min(42%, 14rem); '+numbers,'W table':'border-collapse: collapse; inline-size: 100%;',
       'W :is(th,td)':'text-align: start; padding: .65rem .8rem; vertical-align: baseline;',
-      'W [data-number]':'text-align: end; white-space: nowrap;',C:bar+numbers},
+      'W [data-number]':'text-align: end; white-space: nowrap;',
+      'W tr > th:first-child':'--key: min(42cqi, 14rem); position: sticky; inset-inline-start: 0; box-sizing: border-box; inline-size: var(--key); min-inline-size: var(--key); background: var(--paper,Canvas); color: var(--ink,CanvasText);',
+      C:bar+numbers},
     {N:tray,'W :is(th,td)':'padding-inline: .5rem;'}
   ),
   worktop: inner(
     ['minmax(0, 1fr) minmax(0, 1fr)','TC/NN/WW/AA','auto auto 1fr auto'],'TCWNA',
     {W:'Canvas or work surface with an accessible representation',N:'Short toolbar for the current tool',C:'Selected part with its position or relevant value',A:'Keyboard equivalents and undo'},
-    'Let the subject set the left edge of the controls. On narrow screens bring tools below the current result.',
+    'Align controls with the work. On phones put tools below the result.',
     {T:center,C:bar+end,W:canvas,'W :is(img,svg,video,canvas)':picture,N:'gap: .5rem .85rem;'},
     {W:compact,C:'justify-content: start;','W :is(img,svg,video,canvas)':fold}
   ),
   inbox: inner(
     ['minmax(0, 5fr) minmax(12rem, 2fr)','TC/WC/SC/AC','auto auto auto 1fr'],'TWSAC',
     {T:'Current request',W:'Message or full request',C:'Position in queue and way back',S:'Evidence needed to act',A:'Action on this request'},
-    'Give the request a wide reading column. Keep evidence and action together. Show where the request goes next.',
+    'Give the request a wide column. Group evidence and action. Name the destination.',
     {page:page+'72rem;',W:'max-inline-size: 68ch; line-height: 1.6;',C:list,S:bar,A:'align-self: start;'},
     {C:bar}
   ),
   inspector: inner(
-    ['minmax(0, 1fr) minmax(14rem, 2fr) minmax(15rem, 1fr)','TTN/WWC/WWS/WWA','auto auto 1fr auto'],'TNWCSA',
+    ['minmax(16rem, 3fr) minmax(0, 7fr)','TN/CW/SW/AW','auto auto 1fr auto'],'TNWCSA',
     {N:'Selection controls',W:'Selected object in its context',C:'Property and source of current value',S:'Change this property and preview the result',A:'Apply or cancel without losing position'},
-    'Align the small inspector to the selection. Let it expand below the preview on phones.',
+    'Align inspector and preview. On phones edit below the preview.',
     {N:end,W:canvas,'W :is(img,svg,video)':picture,S:gap,C:bar},
     {N:tray,W:compact,'W :is(img,svg,video)':fold}
   ),
@@ -167,14 +180,14 @@ export const deskFrames = {
   distribution: inner(
     ['minmax(12rem, 2fr) minmax(0, 5fr)','TT/CW/SW/.A','auto auto 1fr auto'],'TCWSA',
     {C:'Remaining shared total with its unit',W:'Claims in source order. Keep destinations and quantities labeled.',S:'Proposed effect on both sides',A:'Confirm a valid transfer or go back'},
-    'Keep available and assigned amounts in the same unit. Show both sides of any proposed transfer before applying.',
+    'Show both sides of the transfer in one unit before applying.',
     {page:page+'80rem;',C:numbers+'font-size: clamp(1.2rem, 2.1vw, 2rem);',W:list+numbers,S:gap+numbers},
     {C:bar}
   ),
   agenda: inner(
     ['minmax(0, 1fr) minmax(0, 1fr)','TN/CA/WW','auto auto auto'],'TNCWA',
     {N:'Day switch with current day named',C:'Next available time and any time zone',W:'One appointment per child with time, name and conflicts',A:'Choose an open slot or move the selected item'},
-    'Give every appointment a readable time. Show conflicts with the exact appointment and name the next available slot.',
+    'Keep times readable. Name the conflict and next available slot.',
     {page:page+'64rem;',T:center,N:end,C:bar+numbers,A:end,W:gap+numbers,
       'W > *':'display: grid; grid-template-columns: minmax(5rem, 1fr) minmax(0, 4fr); gap: .85rem; align-items: baseline;',
       'W > * > *':'min-inline-size: 0;'},
@@ -183,7 +196,7 @@ export const deskFrames = {
   handover: inner(
     ['minmax(0, 1fr) minmax(0, 1fr)','TN/WW/CA','auto auto auto'],'TNWCA',
     {N:'Process scope or stage switch',W:'One child per stage, with its own heading and count. Mark the current stage with data-current.',C:'Affected item and reason it is waiting',A:'Move by button and show the destination'},
-    'Give the current stage extra width. On phones keep one stage in view with a named switch and neighboring counts.',
+    'Widen the active stage. On phones show one with a switch and neighboring counts.',
     {T:center,N:end,W:'display: flex; align-items: start; gap: var(--space);',
       'W > *':'min-inline-size: 0; flex: 1;','W > [data-current]':'flex: 1.55;',C:bar+numbers,A:end},
     {N:tray,A:tray,W:gap},940
