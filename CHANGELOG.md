@@ -6,7 +6,7 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 ## 2.6.0 - unreleased
 
-- Compare heading sizes, weights, spacing and strong button colors across a batch in the local layout comparison tool.
+- Compare heading sizes, weights, spacing and strong button colors across a batch. For a single page, `look` can spot a title set tighter than the chosen face in `font.css`. Use `.ts-title` to carry the starting weight and spacing into a custom layout.
 - Choose from 56 site and 20 dashboard directions with `style.mjs`. Shortlist ideas that fit the material and draw locally. Related compositions share one chance in the first draw. Try eight title and menu positions on a single scene. Each result points to one of ten short guides.
 - Add `--start` to get an editable HTML fragment and responsive CSS for the selected site or dashboard. Use `--type` to include a local font with its license and apply the chosen weights and spacing. Repeated draws keep previous edits.
 - Use `--story` or `story.mjs` for an offline sequence editor, 28 responsive section layouts and eight reversible transitions. Preview local images and draw paths. A dashboard uses task states in place. Use native motion or reuse GSAP from the project.

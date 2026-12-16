@@ -206,6 +206,9 @@ try {
     assert.deepEqual(JSON.parse(replay).picks, [r]);
     const rendered = printStyles({ picks: [r] });
     assert(!rendered.includes(secret) && !rendered.includes('undefined'));
+    const ready=printStyles({picks:[{...r,start:{folder:'draft',cue:'open'}}]});
+    assert(ready.includes('.ts-title ('+r.type.title+', '+r.type.tracking+'em)'));
+    assert(ready.includes('Menu '+r.type.menu+', native spacing'));
   }
   run([...base, '--all']);
   assert.equal(read(), before);

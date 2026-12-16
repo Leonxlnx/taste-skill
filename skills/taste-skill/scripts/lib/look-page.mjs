@@ -754,6 +754,12 @@ export function inspectPage({ width, kind, full = false, offline = false, checkp
   // controls separately. Only solid RGB fills have a meaningful hue here.
   const font = !ui && title && css(face.get(title) || title);
   const em = font && parseFloat(font.fontSize);
+  if (em >= 30 && parseFloat(font.letterSpacing) < -.03 * em) {
+    const id = font.fontFamily.split(',')[0].toLowerCase().replace(/[^a-z]/g, '');
+    const gap = parseFloat(font.getPropertyValue('--taste-gap-' + id));
+    if (gap <= 0 && gap >= -.04 && parseFloat(font.letterSpacing) / em < gap - .009)
+      review('title-spacing', title, 'Tighter than the chosen face. Compare at ' + +gap.toFixed(3) + 'em from font.css. Try a new break before squeezing words.');
+  }
   const button = !ui && largest(actions.filter(el => {
     const r = rect(el);
     return r.height >= 28 && r.height < height * .16 && r.width >= 60 &&

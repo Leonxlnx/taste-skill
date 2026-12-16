@@ -56,11 +56,18 @@ function typeCSS(root,parts,{family,title,menu,tracking,folder}) {
   ];
 }
 
-function fontFiles({folder,family}) {
+function fontFiles({folder,family,title,tracking}) {
   const {min,max}=font(folder);
   const local=file=>new URL('../../'+folder+'/'+file,import.meta.url);
   const bytes=readFileSync(local('latin.woff2')).toString('base64');
+  const gap='--taste-gap-'+family.toLowerCase().replace(/[^a-z]/g,'');
   const css=`/* Keep OFL.txt with this file. */
+:root { ${gap}: ${tracking?tracking+'em':'normal'}; }
+.ts-title {
+  font-family: "${family}", system-ui, sans-serif;
+  font-weight: ${title};
+  letter-spacing: var(${gap});
+}
 @font-face {
   font-family: "${family}";
   font-weight: ${min} ${max};
@@ -92,7 +99,7 @@ export function frame(id, position, type) {
   };
   const nav = position ? positions[position][1] : direction.nav;
   const fragment = [
-    ...(type?['<!-- Link font.css in the document head and keep OFL.txt beside it. -->']:[]),
+    ...(type?['<!-- Link font.css, keep OFL.txt. Use .ts-title for the same lettering in your own layout. -->']:[]),
     '<!-- '+cue+' -->',
     '<!-- '+menus[nav]+' -->',
     '<section class="'+root.slice(1)+'">',

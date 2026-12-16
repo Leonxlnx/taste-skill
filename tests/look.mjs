@@ -601,6 +601,17 @@ try {
       assert.deepEqual(viewType.fill, [170,51,34]);
       assert(!JSON.stringify(viewType).includes('Private'));
       assert(viewType.action[3] > 28, 'the largest action can still be the entire picture');
+      const marker='<style>:root{--taste-gap-arial:-.02em}</style>';
+      const compare=async (html,opts)=>(await readOpening(html,opts)).findings.filter(f=>f.code==='title-spacing');
+      assert.deepEqual(await compare(letters),[]);
+      const [fit]=await compare(marker+letters);
+      assert.equal(fit.level,'review');
+      assert(fit.what.includes('-0.02em')&&!JSON.stringify(fit).includes('Private'));
+      assert.deepEqual(await compare(marker+letters.replace('-.04em','-.025em')),[]);
+      assert.deepEqual(await compare(marker+letters.replace('140px','29px')),[]);
+      assert.deepEqual(await compare(marker.replace('arial','figtree')+letters),[]);
+      assert.deepEqual(await compare(marker.replace('-.02em','-500em')+letters),[]);
+      assert.deepEqual(await compare(marker+letters,{kind:'dashboard'}),[]);
       const deskType = (await readOpening(letters,{kind:'dashboard'})).shape;
       assert(!deskType.type && !deskType.fill);
       assert(!(await readOpening(letters.replace('#aa3322', 'transparent'))).shape.fill);

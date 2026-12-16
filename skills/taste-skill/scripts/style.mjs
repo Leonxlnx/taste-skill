@@ -234,7 +234,8 @@ export function printStyles(result) {
     p.link, p.prompt || p.material,
     p.paint && (p.palette ? 'Sampled colors in opening.css. ' : 'For an open palette, ') +
       (p.palette ? roles[p.paint] : roles[p.paint][0].toLowerCase()+roles[p.paint].slice(1)),
-    p.type && (p.start ? p.type.family + '. Link font.css and keep OFL.txt from the start folder.' :
+    p.type && (p.start ? p.type.family + '. Link font.css and keep OFL.txt. Use .ts-title (' +
+      p.type.title + ', ' + (p.type.tracking ? p.type.tracking+'em' : 'native spacing') + '). Menu ' + p.type.menu + ', native spacing.' :
       p.type.family + ' in ' + p.type.folder + '. ' + p.type.note),
     p.test
   ].filter(Boolean).join('\n')).join('\n\n');

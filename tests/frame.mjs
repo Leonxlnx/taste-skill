@@ -108,6 +108,10 @@ async function files() {
     const font=fs.readFileSync(join(dir,'font.css'),'utf8');
     assert(!css.includes('base64'));
     assert(!font.includes('http'));
+    const token='--taste-gap-'+type.family.toLowerCase().replace(/[^a-z]/g,'');
+    assert(font.includes(token+': '+type.tracking+'em;'));
+    assert(font.includes('.ts-title {') && font.includes('letter-spacing: var('+token+');'));
+    assert(font.includes('font-weight: '+type.title+';'));
     const bytes=Buffer.from(font.match(/base64,([^"]+)"/)[1],'base64');
     const original=new URL('../skills/taste-skill/'+type.folder+'/',import.meta.url);
     assert.deepEqual(bytes,fs.readFileSync(new URL('latin.woff2',original)));

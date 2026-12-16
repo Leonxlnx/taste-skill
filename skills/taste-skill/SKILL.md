@@ -56,7 +56,7 @@ Show an example before input. Keep controls beside results. Carry choices to the
 
 ## Finish
 
-- Check name, menu and heading together. Link the supplied `font.css` and keep `OFL.txt`. Check accents and word gaps. Menu near 16px at native spacing. Balance headings at both sizes.
+- Link `font.css`, keep `OFL.txt` and use the drawn title weight and spacing. Adjust size and line breaks before tightening letters. Check accents and word gaps. Menu near 16px at native spacing.
 - Group with space. Drop decorative rules, invented logos and arrows. Avoid giant repeated names, accent italics, 01/02, eyebrows, uppercase mono labels, card trios, badges and glow. Serif for supplied identity or request only.
 - Take color from material or light. Save cream for visible surfaces. One-color icons. Avoid preset purple and neon. Match photo lighting and grade. Use original drawings or licensed assets. Keep illustration separate from photos.
 - Sync picture, controls and results. Label samples. Never invent claims, commands, terms, features or success.
