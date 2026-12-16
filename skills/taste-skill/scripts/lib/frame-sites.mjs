@@ -161,15 +161,15 @@ export const siteFrames = {
   library:{
     cue:'One work first. List choices on scroll.',
     level:[6.05,10.8],
-    wide:['5fr 7fr','NS/TS/CS/WS','1fr auto auto auto'],
-    narrow:[single,'T/C/S/W/N','auto auto auto auto auto'],
-    order:'NTCSW',roles:{W:'Link to collection',S:'Featured work'},
+    wide:['5fr 7fr','NW/TW/CW/AW','1fr auto auto auto'],
+    narrow:[single,'T/C/W/A/N','auto auto auto auto auto'],
+    order:'NTCWA',roles:{A:'Link to collection',W:'Featured work'},
     rules:{
       T:strong,N:up,C:up,
-      W:'font-size: clamp(1.2rem, 1.75vw, 2rem); overflow-wrap: anywhere;',
-      'W img':hung('24svh','left'),'S img':hung('79svh')
+      A:'font-size: clamp(1.2rem, 1.75vw, 2rem); max-inline-size: 100%; min-inline-size: 0; overflow-wrap: anywhere;',
+      'W img':hung('79svh')
     },
-    small:{'S img':hung('46svh'),N:spread}
+    small:{'W img':hung('46svh'),N:spread}
   },
   dispatch:{
     cue:'Link stories. Let the lead span two columns.',

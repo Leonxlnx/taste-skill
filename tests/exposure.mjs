@@ -171,7 +171,7 @@ async function embedded() {
   const images=sources.map(w=>'private-photo-'+w+'.png');
   for(const [i,name] of images.entries())
     fs.writeFileSync(join(root,name),picture(sources[i],183));
-  const names={salon:2,proofs:4,library:2,horizon:1,foldout:2,sampler:4};
+  const names={salon:2,proofs:4,library:1,horizon:1,foldout:2,sampler:4};
   const command=[cli,'portfolio','photo essays','--media','photo','--seed','851','--type','--start','--json',
     '--from',Object.keys(names).join(','),'--count','6','--title',words.title,'--embed',
     ...images.flatMap(name=>['--image',name])];
@@ -211,7 +211,7 @@ async function embedded() {
           throw Error(id+' proof did not load. '+el('report').textContent);
         };
         await until(()=>!el('css').disabled);
-        const current=id==='proofs'?'[aria-current="true"] img':id==='library'?'.other img':id==='sampler'?'.work img:last-child':'.work img';
+        const current=id==='proofs'?'[aria-current="true"] img':id==='sampler'?'.work img:last-child':'.work img';
         const read=id=>{
           const doc=el(id).contentDocument;
           const all=Array.from(doc.images).filter(img=>!img.closest('.ts-sampler .other'));
@@ -223,6 +223,14 @@ async function embedded() {
           }
           return [hero,...all.filter(img=>img!==hero)].map(img=>img.naturalWidth);
         };
+        if(id==='library'){
+          if(el('action').closest('[hidden]'))throw Error('Hidden collection link');
+          el('action').value='See rooms';
+          el('action').dispatchEvent(new Event('input',{bubbles:true}));
+          await until(()=>['phone','wide'].every(k=>el(k).contentDocument.querySelector('.action')?.textContent==='See rooms'));
+          el('restore').click();
+          await until(()=>['phone','wide'].every(k=>!el(k).contentDocument.querySelector('.action').textContent));
+        }
         const before=read('wide'), small=read('phone');
         const dt=new DataTransfer();
         dt.items.add(new File([new Uint8Array(replacement)],'new.png',{type:'image/png'}));

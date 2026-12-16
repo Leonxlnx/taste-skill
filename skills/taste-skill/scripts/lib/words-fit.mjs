@@ -113,8 +113,7 @@ export async function makeProof(source, view) {
       for (let i=0;i<count;i++) {
         const img = doc.createElement('img');
         img.alt = '';
-        // The large print sits opposite the linked index in library.
-        const n=id==='library'?Number(work):!work?prints:i===current?0:i<current?i+1:i;
+        const n=!work?prints:i===current?0:i<current?i+1:i;
         img.src=(n===0?url:source.photos?.[n])||blank;
         if(group) {
           const piece=add(node,'');

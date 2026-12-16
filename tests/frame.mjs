@@ -51,7 +51,9 @@ function catalogue() {
       const {css,fragment,cue}=frame(id,position);
       assert.equal(cue,plan.cue);
       if(id==='library'){
-        assert.match(fragment,/Link to collection/);
+        assert.match(fragment,/class="action"><!-- Link to collection/);
+        assert.match(fragment,/class="work"><!-- Featured work/);
+        assert.doesNotMatch(fragment,/class="other"/);
         assert.doesNotMatch(fragment,/buttons|caption|price/i);
       }
       if(['instrument','viewport','window'].includes(id))
@@ -179,7 +181,6 @@ async function mount(cases) {
         text=Array.from({length:6},(_,i)=>'<a href="#detail"'+(i===2?' aria-current="true"':'')+'>'+thumbnail+'</a>').join('');
       else if(cls==='work'&&id==='sampler') text=thumbnail.repeat(4);
       else if(cls==='work'&&id==='foldout') text=thumbnail.repeat(2);
-      else if(cls==='work'&&id==='library') text=links;
       else if(cls==='work'&&id==='specimen') text='<div>Oak</div><div>Walnut</div>';
       else if(cls==='work'&&id==='measure') text='245 m';
       else text=thumbnail;
