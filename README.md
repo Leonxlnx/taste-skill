@@ -184,7 +184,9 @@ Already have the skill? Run the install command again; the install name did not 
 
 **Give it the job and material.** For example, a studio needs to allocate two recording rooms without double-booking. The operator must be able to move a session and recover from a conflict. That calls for a working dashboard. A website selling the same studio’s services has a different purpose and needs a different design.
 
-**Write the first sentence before the layout.** [Taste Copywriting](skills/taste-copywriting/SKILL.md) works on its own for web copy, navigation and product states. The design skill includes the full [writing guide](skills/taste-skill/references/writing.md) in both the repository and the compact package.
+**Write the first sentence before the layout.** On a public page, keep the heading and any explanation together. A guesthouse can show one room and link to a comparison. A software page can show one result and lead to the working sample. Keep prices with their terms and controls with the result they change. See [the opening tests](tests/field/hero.md).
+
+[Taste Copywriting](skills/taste-copywriting/SKILL.md) works on its own for web copy, navigation and product states. The design skill includes the full [writing guide](skills/taste-skill/references/writing.md) in both the repository and the compact package.
 
 **Inspect supplied images, fonts and clips.** From your project, replace `<skill>` with the path to the skill folder. Point the command at your material before laying out the page.
 
@@ -245,6 +247,8 @@ The initial values in `palette.css` and `colors.json` stay intact. The tool grou
 ```sh
 node "<skill>/scripts/gradient.mjs" 261022,981f2a,ee5931,ffc657,fff7e7 --shape fold --at low-left --angle 349 --seed 628
 ```
+
+For `spectrum` and some software layouts, `style.mjs` suggests a text position and a seed for the light. Choose colors from the subject. Check the lettering in each crop.
 
 Open `.taste-skill/gradient/study/index.html`. Edit the colors, drag the light or set its position with X and Y. The command writes two PNGs, a CSS file and a JSON recipe. Download edited versions from the page. Put the PNGs beside the CSS file and give a full screen section the class `taste-surface`. This works without a canvas or extra JavaScript on the site.
 
@@ -409,6 +413,8 @@ To check a saved state, quote the local filename with its query or fragment. For
 For a complete website, landing page or portfolio, add `--full` to the browser check. It includes the closer scroll samples and estimates where sections start on the sampled views. Compare `views[].shape.bands` with the actual page. Develop at least eight distinct sections including the opening unless the brief sets a smaller scope. A gallery, purchase form or plan comparison counts once. Keep navigation, footer and dialogs out of the count. The estimate can miss scenes that share one viewport or appear on scroll, so judge the sequence visually. Dashboard tasks have no length target.
 
 Open `page.jpg` first to compare the scroll on desktop and phone. Look for an identical split repeated down the page or a choice that visitors keep having to make. Check whether each return to the subject changes what they know. This contact sheet reuses the scroll frames. A dark gap separates areas with missing coverage. A sticky header, moving image or late layout change can show up twice at a join. Use `story.jpg` to verify the individual views.
+
+On public pages `--full` flags small text groups spread across the opening, including on phones. Inspect a `scattered-copy` finding at full size. Try one readable paragraph beside the heading, then put the detailed example where visitors can use it. Look inside artwork and diagrams too. The counter reads page text.
 
 At desktop widths `--full` also calls attention to a large rounded inset beside a heading, many small labels in a prominent view or a dense opening. The estimate uses rendered geometry. Hidden or clipped text can still affect it. Inspect the actual picture before making changes. A real device may need a frame. A visitor may need the price and its conditions together. Keep the detail available even if it moves down the page.
 

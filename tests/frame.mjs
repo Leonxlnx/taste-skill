@@ -192,7 +192,7 @@ async function mount(cases) {
   return errors;
 }
 function inspect() {
-  const issues=[], shapes={};
+  const issues=[], shapes={}, pairs=[];
   const letter=e=>e.className;
   for(const node of document.body.children) {
     const key=node.dataset.key, root=node.shadowRoot.querySelector('section');
@@ -222,6 +222,7 @@ function inspect() {
       const support=lines(context);
       const gap=Math.min(...start.flatMap(a=>support.map(b=>Math.hypot(
         Math.max(0,b.left-a.right,a.left-b.right),Math.max(0,b.top-a.bottom,a.top-b.bottom)))));
+      pairs.push([Math.round(gap),parseFloat(getComputedStyle(context).fontSize)]);
       if(gap>Math.max(96,Math.min(innerWidth,innerHeight)*.25))fail('distant explanation',Math.round(gap));
       if(['library','terrain','sampler','instrument'].includes(key)){
         const dy=Math.min(...support.map(b=>b.top))-Math.max(...start.map(b=>b.bottom));
@@ -270,7 +271,7 @@ function inspect() {
     if(getComputedStyle(sample).display!=='none')issues.push([innerWidth,node.dataset.key,'hidden']);
     sample.hidden=false;
   }
-  return {issues,shapes};
+  return {issues,shapes,pairs};
 }
 // Different alignments can still split a menu label or lose the leading
 // word at a narrow width. Measure the rendered words in each actual scene.
@@ -551,13 +552,16 @@ async function browserChecks() {
     await tab.call('Page.setDocumentContent',{frameId:frameTree.frame.id,html:'<!doctype html><meta charset="utf-8"><body></body>'});
     const errors=await tab.evaluate(mount,cases);
     assert.deepEqual(errors.slice(0,15),[],'Every declaration should parse. '+JSON.stringify(errors.slice(0,6)));
-    const all=[];
+    const all=[], leads=[];
     for(const [width,height] of [[1440,900],[1024,760],[960,580],[820,940],[768,1024],[760,920],[600,430],[390,844],[320,640]]) {
       await tab.call('Emulation.setDeviceMetricsOverride',{width,height,mobile:false,deviceScaleFactor:1});
-      const {issues,shapes}=await tab.evaluate(inspect);
+      const {issues,shapes,pairs}=await tab.evaluate(inspect);
+      leads.push({width,height,count:pairs.length,largest:Math.max(...pairs.map(([d])=>d)),
+        over300:pairs.filter(([d])=>d>300).length,under18:pairs.filter(([,px])=>px<18).length});
       all.push(...issues);
       if(width===1440||width<=760)assert.equal(new Set(Object.values(shapes).map(p=>p.join('/'))).size,8,width+' '+JSON.stringify(shapes));
     }
+    if(process.argv.includes('--spacing'))console.table(leads);
     assert.equal(all.length,0,JSON.stringify(all.slice(0,30)));
     await tab.evaluate(async samples=>{
       const style=document.createElement('style');
