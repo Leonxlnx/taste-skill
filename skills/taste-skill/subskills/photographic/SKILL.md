@@ -1,12 +1,14 @@
 ---
 name: taste-style-photographic
-description: Use with photographic directions in Taste Skill to frame supplied photos or film across screen sizes.
+description: Frame photos or film for Taste Skill on phones and desktops.
 ---
 
 # Photography and film
 
-Mark the subject and where the eye goes next. Keep both in view. If someone looks right, leave room there.
+Leave space for the subject’s gaze. Try the heading low in a corner and halfway up the opposite side. Move links with it.
 
-**Try the real heading** low in one corner and halfway up the opposite side. Move the menu and action with it. For a supplied still, run `node "<skill>/scripts/layout.mjs" shot.jpg --keep 35,20,61,73 --title "Your words"`. Replace the percentages with the subject’s left, top, right and bottom. See `--help` for several subjects and the real menu. Inspect `pairs.jpg`. Recheck in live HTML.
+`node "<skill>/scripts/layout.mjs" shot.jpg --keep 35,20,61,73 --title "Your words"` protects a subject by left, top, right and bottom percentages. Inspect `pairs.jpg`. See `--help` for several subjects and menus.
 
-Give the phone its own crop. Protect faces, hands, products and credits. Offer the whole work. Move words off busy areas. Check contrast through the cut. Match one detail across two views. A closer crop needs enough resolution. Never fake depth by stretching a photo. Choose a still for loading and reduced motion.
+Clear silhouette? Try `node "<skill>/scripts/aperture.mjs" shot.jpg --largest`. Drop a ragged cut.
+
+Crop for the phone. Protect faces, hands, products and credits. Offer the whole work. Keep type off detail. Check resolution and contrast through the cut. Match one detail across views. Never stretch a photo. Use stills for loading and reduced motion.

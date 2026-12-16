@@ -31,8 +31,8 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0;
-  assert(bytes.length < 479600, 'check the total installed download, '+bytes.length+' bytes');
+  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0;
+  assert(bytes.length < 498600, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -75,6 +75,8 @@ try {
         words += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^assets\/paper\/paper\.(js|css)$/.test(filename.slice(prefix.length + 1)))
         paper += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^scripts\/(?:lib\/)?aperture(?:-(?:mask|plate|studio))?\.mjs$/.test(filename.slice(prefix.length + 1)))
+        aperture += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       assert.equal(bytes.readUInt32LE(offset), 0x04034b50);
       assert.equal(bytes.subarray(offset + 30, offset + 30 + len).toString(), filename);
       const start = offset + 30 + len;
@@ -101,9 +103,11 @@ try {
   assert(carry > 0 && carry < 10000, 'movement between sections, ' + carry + ' bytes');
   assert(words > 0 && words < 13000, 'word fitting and offline previews, ' + words + ' bytes');
   assert(paper > 0 && paper < 5600, 'linked prints and panorama, ' + paper + ' bytes');
-  assert(bytes.length - paper < 474000, 'archive without the paper component');
-  assert(bytes.length - paper - words < 461000, 'archive excluding paper and the optional word proof');
-  const core = bytes.length - styles - layouts - gradients - frames - stories - colors - figures - posters - carry - words - paper;
+  assert(aperture > 0 && aperture < 19000, 'optional photo masks and editor, ' + aperture + ' bytes');
+  assert(bytes.length - aperture < 479600, 'archive without aperture, ' + (bytes.length-aperture) + ' bytes');
+  assert(bytes.length - aperture - paper < 474000, 'archive without the paper component');
+  assert(bytes.length - aperture - paper - words < 461000, 'archive excluding paper and the optional word proof');
+  const core = bytes.length - styles - layouts - gradients - frames - stories - colors - figures - posters - carry - words - paper - aperture;
   assert(core < 200000, 'core including fonts and entry guide, ' + core + ' bytes');
   const extra = extract(standalone, 'taste-copywriting');
   assert.deepEqual(extra, new Set(['taste-copywriting/SKILL.md', 'taste-copywriting/LICENSE']));
@@ -230,7 +234,7 @@ try {
   assert.equal(story.steps, 4);
   assert.match(fs.readFileSync(path.join(root,story.folder,'index.html'),'utf8'), /Storyboard/);
   assert.match(fs.readFileSync(path.join(root,story.folder,'transition.js'),'utf8'), /gsap\.to/);
-  for (const cli of ['look', 'direct', 'style', 'layout', 'gradient', 'paint', 'story', 'mascot', 'poster']) {
+  for (const cli of ['look', 'direct', 'style', 'layout', 'aperture', 'gradient', 'paint', 'story', 'mascot', 'poster']) {
     const sourceFile = path.join(repo, 'skills/taste-skill/scripts', cli + '.mjs');
     assert.equal(run(fn(cli), '--help'), run(sourceFile, '--help'));
   }

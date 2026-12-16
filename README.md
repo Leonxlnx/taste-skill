@@ -220,6 +220,16 @@ node "<skill>/scripts/layout.mjs" hill.webp --keep 42,20,56,82 --title "Field wo
 
 Open `.taste-skill/layout/study/pairs.jpg` or the adjacent `index.html`. Edit the type, switch sizes, show the subject bounds or inspect a view at full resolution. Save one placement to JSON. Crop CSS includes the picture frame and any contrast fades. Position the live text in your own layout. Check legibility in the page, including between sizes. A solid margin keeps text off an unsuitable picture. The local board contains a preview of your image. Keep client work private.
 
+**Reveal a room through its windows.** The [aperture editor](skills/taste-skill/scripts/aperture.mjs) can pick out a strong silhouette or bright panes in one photograph. Use a still you trust with a clear difference between the subject and its surroundings.
+
+```sh
+node "<skill>/scripts/aperture.mjs" room.webp --mode light --fill hull --alt "Dining room looking out on the mountains"
+```
+
+Open `.taste-skill/aperture/light/index.html`. Draw around the windows in the source thumbnail. Adjust the light level until the panes separate. Try the tall view and scrub through the reveal. **Save scene** downloads a standalone HTML file with the full photo preview. Keep it private. When the edge falls apart, leave the original photo in place.
+
+The files beside the editor keep the initial settings. Read `use.txt` to fit the transition into your site. One ordinary image remains when motion is reduced or scripts are off. To drive the shot yourself, set the `progress` attribute on `taste-aperture` from 0 to 1.
+
 **Try colors from your picture.** Open a [local color study](skills/taste-skill/scripts/paint.mjs) with a still you trust. It needs Chrome or Edge.
 
 ```sh
