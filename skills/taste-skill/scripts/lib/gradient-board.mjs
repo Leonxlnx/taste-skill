@@ -20,6 +20,17 @@ function run(initial, sizes, forms, positions, paint, focusPoint, surfaceCSS) {
     canvas.getContext('2d').putImageData(new ImageData(bytes,w,h),0,0);
     return safe;
   };
+  function availability() {
+    const valid=new Set(recipe.colors).size>1;
+    const button=el('export'), status=el('status');
+    button.disabled=working||!valid;
+    button.setAttribute('aria-busy',String(working));
+    if(!working) {
+      if(!valid)status.textContent='Pick two different colors.';
+      else if(status.textContent.startsWith('Pick'))status.textContent='';
+    }
+    return valid;
+  }
   function render(fast) {
     const { shape, at, ink, angle, grain, colors, seed } = recipe;
     const auto = !recipe.focus;
@@ -31,10 +42,7 @@ function run(initial, sizes, forms, positions, paint, focusPoint, surfaceCSS) {
     el('seed').textContent='Seed '+seed;
     el('current').textContent=title(shape);
     const css = surfaceCSS(recipe);
-    const valid = new Set(colors).size>1;
-    el('export').disabled=!valid;
-    if(!valid)el('status').textContent='Pick two different colors.';
-    else if(!working && el('status').textContent.startsWith('Pick'))el('status').textContent='';
+    const valid = availability();
     if(el('css').value!==css)el('css').value=css;
     const focus = auto ? '' : ' --focus '+[x,y].join(',');
     const place = at==='none' ? '' : ' --at '+at+(ink==='auto'?'':' --ink '+ink);
@@ -163,8 +171,10 @@ function run(initial, sizes, forms, positions, paint, focusPoint, surfaceCSS) {
   }
   el('export').onclick=async () => {
     const field=el('file').value, status=el('status');
-    if(working) return;
+    if(working||!availability()) return;
+    const focused=document.activeElement===el('export');
     working=true;
+    availability();
     const current={ ...recipe, colors:[...recipe.colors] };
     status.textContent='Preparing file…';
     try {
@@ -177,7 +187,10 @@ function run(initial, sizes, forms, positions, paint, focusPoint, surfaceCSS) {
       }
       status.textContent='Download requested.';
     } catch { status.textContent='Export failed. Try the command below the previews.'; }
-    finally { working=false; }
+    finally {
+      working=false;
+      if(availability()&&focused&&document.activeElement===document.body)el('export').focus({preventScroll:true});
+    }
   };
   new ResizeObserver(()=>update()).observe(el('previews'));
   reset();
@@ -214,11 +227,14 @@ button,select,input[type=text],textarea{border-radius:7px;border:1px solid #c6cd
 button,select,label,input,summary{cursor:pointer}
 input[type=text],textarea{cursor:text}
 button{font-weight:550}
-button:hover,select:hover{border-color:var(--green)}
 :focus-visible{outline:3px solid #185bd1;outline-offset:3px}
 :disabled{opacity:.55;cursor:default}
 .primary{color:white;background:var(--green);border-color:transparent}
-.primary:hover{background:#053b2c}
+.primary:enabled:active{background:#032c21;box-shadow:inset 0 2px 3px #0003}
+@media(prefers-reduced-motion:no-preference){
+  .primary{transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+  .primary:enabled:active:not(:focus-visible){transform:scale(.97);transition-duration:100ms}
+}
 #previews{gap:min(1.6vw,32px);align-items:start;margin:20px auto}
 figure{min-width:0;flex:1.6}
 figure+figure{flex:.4621}
@@ -233,7 +249,7 @@ figcaption{margin-top:7px;font-size:13px;font-variant-numeric:tabular-nums}
 #shapes button{display:grid;gap:8px;border:0;border-radius:4px;padding:0;background:transparent;font-size:14px;font-weight:500;min-width:0}
 #shapes canvas{aspect-ratio:176/104;height:auto;border-radius:4px}
 #shapes [aria-pressed=true]{color:var(--green);font-weight:700}
-#shapes [aria-pressed=true] canvas,#shapes button:hover canvas{outline:2px solid;outline-offset:3px}
+#shapes [aria-pressed=true] canvas{outline:2px solid;outline-offset:3px}
 aside{background:white;border-radius:12px;margin:12px var(--pad) 32px 0;padding:22px;gap:25px;align-items:stretch;flex-direction:column;min-width:0}
 section{display:grid;gap:11px;min-width:0}
 #colors{gap:4px}
@@ -241,7 +257,12 @@ section{display:grid;gap:11px;min-width:0}
 input[type=color]::-webkit-color-swatch-wrapper{padding:0}
 input[type=color]::-webkit-color-swatch{border:1px solid #0002;border-radius:5px}
 .link,summary{font-size:14px;border:0;background:none;color:var(--green);font-weight:600;text-align:left;padding:3px 0}
-.link:hover,summary:hover{text-decoration:underline}
+@media(hover:hover) and (pointer:fine){
+  button:enabled:hover,select:enabled:hover{border-color:var(--green)}
+  .primary:enabled:hover:not(:active){background:#053b2c}
+  #shapes button[aria-pressed=false]:hover,.link:enabled:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+}
+#shapes button:active canvas{outline:2px solid;outline-offset:-3px}
 summary{display:list-item;list-style-position:inside}
 label{display:flex;align-items:center;gap:7px}
 label:has(input[type=range]){display:grid;grid-template-columns:45px 1fr 43px}

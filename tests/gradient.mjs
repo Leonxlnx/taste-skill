@@ -180,6 +180,34 @@ async function interact(html) {
       const blobs=[],files=[];
       HTMLAnchorElement.prototype.click=function(){files.push(this.download)};
       URL.createObjectURL=blob=>{blobs.push(blob);return 'blob:null/test'};
+      // Hold the encoder open. Rerenders and a stale second click must not
+      // start another request. A failed export can be retried.
+      const button=$('export'), encode=HTMLCanvasElement.prototype.toBlob;
+      let complete, requests=0;
+      HTMLCanvasElement.prototype.toBlob=fn=>{complete=fn;requests++};
+      $('file').value='phone';
+      button.focus();
+      button.click();
+      const pending=[button.disabled,button.getAttribute('aria-busy')];
+      change('angle',126,'input');
+      for(let n=0;n<150&&!complete;n++)await wait();
+      const stillBusy=button.disabled;
+      button.click();
+      complete(null);await wait();
+      const failed=!button.disabled&&$('status').textContent.includes('failed')&&
+        button.getAttribute('aria-busy')!=='true';
+      complete=null;
+      button.click();
+      for(let n=0;n<150&&!complete;n++)await wait();
+      for(const input of $('colors').children){
+        input.value='#cccccc';input.dispatchEvent(new Event('input'));
+      }
+      await wait();complete(null);await wait();
+      const blocked=button.disabled&&$('status').textContent.includes('different');
+      change('color-list','ed6611,fff1f3,338899','input');
+      form.requestSubmit();await wait();
+      HTMLCanvasElement.prototype.toBlob=encode;
+      const progress={pending,stillBusy,failed,blocked,requests};
       for(const v of ['wide','phone','css']){
         $('file').value=v; $('export').click();
         for(let n=0;n<150&&$('status').textContent.includes('Preparing');n++)await wait();
@@ -195,8 +223,9 @@ async function interact(html) {
       const restored=$('recipe').value===first;
       change('at','none');await wait();
       const off=$('ink').disabled&&$('wide').nextElementSibling.hidden;
-      return {varied,edited,states,invalid,marked,files,decoded,sameCSS,restored,off};
+      return {progress,varied,edited,states,invalid,marked,files,decoded,sameCSS,restored,off};
     });
+    assert.deepEqual(out.progress,{pending:[true,'true'],stillBusy:true,failed:true,blocked:true,requests:2});
     assert(out.varied && out.invalid && out.marked && out.sameCSS && out.restored && out.off,JSON.stringify(out));
     assert.equal(out.states.length,forms.length);
     assert(out.states.every(Boolean));

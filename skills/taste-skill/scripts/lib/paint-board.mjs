@@ -228,7 +228,6 @@ button,a,input,textarea{font:inherit;color:inherit}
 button,a,summary,label:has([type=radio]){cursor:pointer;touch-action:manipulation}
 button{border:none;background:none;padding:0}
 button:disabled{opacity:.52;cursor:default}
-button:not(:disabled):hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
 :focus-visible{outline:3px solid #1855bf;outline-offset:3px}
 h1,h2,p,fieldset{margin:0;padding:0;border:0}
 h1{font-size:clamp(23px,2.4vw,36px);line-height:1;letter-spacing:-.05em}
@@ -239,7 +238,7 @@ header .pair{gap:24px}
 #notice:not(:empty){font-size:15px;line-height:1.35;margin-top:8px;font-weight:bold}
 header button{min-height:44px}
 #save{display:block;color:white;text-decoration:none;background:#181a16;font-weight:bold;padding:11px 20px;border-radius:4px}
-#save:hover{background:#353830}
+#save:active{background:black}
 main{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,26vw,410px)}
 #stage{--seam:70%;--ratio:1;background:linear-gradient(to bottom,var(--paper) var(--seam),var(--next) var(--seam));
 height:max(600px,calc(100svh - 72px));position:sticky;top:0;display:grid;align-items:center;
@@ -268,9 +267,10 @@ aside{min-width:0;padding:16px 2.2vw 44px;display:grid;align-content:start;gap:3
 #auto{font-size:15px;min-height:36px}
 #samples{display:flex;margin:9px 0 12px}
 #samples button{min-width:0;height:60px;flex:1;position:relative}
-#samples button[aria-pressed=true]:after,#samples button:hover:after{content:'';position:absolute;inset:5px;
+#samples button[aria-pressed=true]:after{content:'';position:absolute;inset:5px;
 border:2px solid white;box-shadow:inset 0 0 0 1px #181916,0 0 0 1px #181916}
 #samples button:focus-visible{z-index:1}
+#samples button:active:before{content:'';position:absolute;inset:23% 38%;background:white;box-shadow:0 0 0 1px #181916}
 #tip,#use,details p{font-size:15px;color:#50534f;line-height:1.42}
 #roles{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0;gap:14px}
 #roles label{position:relative;display:grid;text-align:center;gap:6px;min-width:0;font-size:14px}
@@ -280,7 +280,13 @@ border-radius:2px;box-shadow:inset 0 0 0 1px #12141224;padding:1px 0 14px;font-s
 #roles input:checked+span{outline:2px solid #181916;outline-offset:2px}
 #roles input:focus-visible+span{outline:3px solid #1855bf;outline-offset:3px}
 #roles input:checked~span{font-weight:bold}
-#roles label:hover span:last-child{text-decoration:underline;text-underline-offset:.2em}
+@media(hover:hover) and (pointer:fine){
+  button:enabled:hover,summary:hover,#roles label:hover span:last-child{text-decoration:underline;text-underline-offset:.2em}
+  #save:hover:not(:active){background:#353830}
+  #samples button[aria-pressed=false]:hover:not(:active):before{
+    content:'';position:absolute;inset:auto 25% 7px;height:3px;background:white;box-shadow:0 0 0 1px #181916
+  }
+}
 #title,textarea{display:block;margin:10px 0 0;min-width:0;width:100%;background:white;border:1px solid #aeb1ab;border-radius:3px;padding:12px}
 textarea{white-space:pre;font:13px/1.5 monospace;resize:vertical}
 summary{font-weight:bold;min-height:32px}
@@ -367,7 +373,7 @@ grid-template-columns:minmax(0,1fr) clamp(210px,28cqw,310px);margin:0 6cqw;width
 }
 @media(forced-colors:active){
   #samples button,#roles label>span:first-of-type,#stage{forced-color-adjust:none}
-  #roles input:focus-visible+span{outline-color:Highlight}
+  #samples button:focus-visible,#roles input:focus-visible+span{outline-color:Highlight}
   #save{border:1px solid ButtonText}
 }
 </style></head>

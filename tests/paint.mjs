@@ -174,6 +174,30 @@ async function interact(html,initialCSS) {
     assert.equal(response.subject,malicious);
     assert(new Set(response.modes).size>=5);
     assert(response.last&&response.moved&&response.reset&&response.download&&response.restored);
+    const probe=async()=>{
+      const point=await tab.evaluate(()=>{
+        const pick=document.querySelector('#samples [aria-pressed=false]');
+        pick.scrollIntoView({block:'center'});
+        const r=pick.getBoundingClientRect();
+        return {x:r.x+r.width/2,y:r.y+r.height/2};
+      });
+      await tab.call('Input.dispatchMouseEvent',{type:'mouseMoved',...point});
+      return tab.evaluate(()=>{
+        const selected=document.querySelector('#samples [aria-pressed=true]');
+        const over=document.querySelector('#samples [aria-pressed=false]:hover');
+        const ring=b=>getComputedStyle(b,'::after').borderTopStyle;
+        return [ring(selected),over?ring(over):'none',over&&getComputedStyle(over,'::before').content!=='none',
+          matchMedia('(hover:hover) and (pointer:fine)').matches];
+      });
+    };
+    const [active,hovered,marked,fine]=await probe();
+    assert.deepEqual([active,hovered],['solid','none']);
+    if(fine)assert.equal(marked,true);
+    await tab.call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
+    const touch=await probe();
+    assert.deepEqual(touch.slice(0,2),['solid','none']);
+    assert(!touch[2]);
+    await tab.call('Emulation.setTouchEmulationEnabled',{enabled:false});
     await render(true);
     const changed=await tab.evaluate(async contents=>{
       const el=id=>document.getElementById(id);
