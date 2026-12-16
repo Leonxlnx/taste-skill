@@ -6,6 +6,7 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 ## 2.6.0 - unreleased
 
+- Set a short title around a cutout or moving drawing with `poster.mjs`. Edit the type, check up to nine arrangements and download responsive web files with the Anybody variable font and its license.
 - Compare heading sizes, weights, spacing and strong button colors across a batch. For a single page, `look` can spot a title set tighter than the chosen face in `font.css`. Use `.ts-title` to carry the starting weight and spacing into a custom layout.
 - Choose from 56 site and 20 dashboard directions with `style.mjs`. Shortlist ideas that fit the material and draw locally. Related compositions share one chance in the first draw. Try eight title and menu positions on a single scene. Each result points to one of ten short guides.
 - Add `--start` to get an editable HTML fragment and responsive CSS for the selected site or dashboard. Use `--type` to include a local font with its license and apply the chosen weights and spacing. Repeated draws keep previous edits.

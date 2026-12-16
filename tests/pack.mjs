@@ -24,8 +24,8 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0;
-  assert(bytes.length < 379000, 'check the total installed download');
+  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0;
+  assert(bytes.length < 461000, 'check the total installed download');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -60,6 +60,8 @@ try {
         colors += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/(?:lib\/)?mascot(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
         figures += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^(?:assets\/poster\/|scripts\/(?:lib\/)?poster(?:-[a-z]+)?\.mjs$)/.test(filename.slice(prefix.length + 1)))
+        posters += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       assert.equal(bytes.readUInt32LE(offset), 0x04034b50);
       assert.equal(bytes.subarray(offset + 30, offset + 30 + len).toString(), filename);
       const start = offset + 30 + len;
@@ -82,7 +84,8 @@ try {
   assert(stories > 0 && stories < 36000, 'storyboard and motion, ' + stories + ' bytes');
   assert(colors > 0 && colors < 18000, 'page colors and offline sampler, ' + colors + ' bytes');
   assert(figures > 0 && figures < 36000, 'drawings, motion editor and Rive source, ' + figures + ' bytes');
-  const core = bytes.length - styles - layouts - gradients - frames - stories - colors - figures;
+  assert(posters > 0 && posters < 82000, 'display face and offline press, ' + posters + ' bytes');
+  const core = bytes.length - styles - layouts - gradients - frames - stories - colors - figures - posters;
   assert(core < 200000, 'core including fonts and entry guide, ' + core + ' bytes');
   const extra = extract(standalone, 'taste-copywriting');
   assert.deepEqual(extra, new Set(['taste-copywriting/SKILL.md', 'taste-copywriting/LICENSE']));
@@ -199,7 +202,7 @@ try {
   assert.equal(story.steps, 4);
   assert.match(fs.readFileSync(path.join(root,story.folder,'index.html'),'utf8'), /Storyboard/);
   assert.match(fs.readFileSync(path.join(root,story.folder,'transition.js'),'utf8'), /gsap\.to/);
-  for (const cli of ['look', 'direct', 'style', 'layout', 'gradient', 'paint', 'story', 'mascot']) {
+  for (const cli of ['look', 'direct', 'style', 'layout', 'gradient', 'paint', 'story', 'mascot', 'poster']) {
     const sourceFile = path.join(repo, 'skills/taste-skill/scripts', cli + '.mjs');
     assert.equal(run(fn(cli), '--help'), run(sourceFile, '--help'));
   }
@@ -211,6 +214,12 @@ try {
   assert(entries.has(name + '/subskills/character/drawing.md'));
   assert.match(fs.readFileSync(path.join(root,figure.folder,'index.html'),'utf8'), /Motion studio/);
   assert.match(fs.readFileSync(path.join(root,figure.folder,'rive','scene.rml'),'utf8'), /StateMachine name="Reaction"/);
+  for (const leaf of ['latin.woff2','OFL.txt']) {
+    const rel='assets/poster/anybody/'+leaf;
+    assert(entries.has(name+'/'+rel));
+    if(leaf.endsWith('.txt'))assert.equal(fs.readFileSync(path.join(skill,rel),'utf8'),sourceFor(rel));
+    else assert.deepEqual(fs.readFileSync(path.join(skill,rel)),fs.readFileSync(path.join(repo,'skills/taste-skill',rel)));
+  }
   assert.match(run(fn('paint'), '--help'), /--mode/);
   assert.match(run(fn('layout'), '--help'), /--keep/);
   assert.match(run(fn('look'), '--help'), /--against/);

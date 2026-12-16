@@ -17,7 +17,7 @@ export function bundle(files) {
   });
   let offset=0,len=0,count=0;
   for(const [key,value] of Object.entries(files)){
-    if(!/^[a-z0-9-]{1,60}\.[a-z0-9]{1,8}$/.test(key)||typeof value!=='string'||value.length>8000000||count>=100)
+    if((key!=='OFL.txt'&&!/^[a-z0-9-]{1,60}\.[a-z0-9]{1,8}$/.test(key))||typeof value!=='string'||value.length>8000000||count>=100)
       throw Error('Unsupported file in export.');
     const name=encode(key),bytes=encode(value);
     let crc=-1;

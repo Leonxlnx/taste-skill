@@ -293,6 +293,17 @@ The direction connects two independent facts when it recognizes a useful pair. F
 
 For photographs, try `node "<skill>/scripts/direct.mjs" portfolio "Still life photographer selling prints" --media photo --seed 6`. Lay out a sequence around one large frame. Pick a photograph near the edge. Can you see the whole image, return to its place and try it as a print? Use the actual image proportions when you set the sizes. Leave out `--seed` on a new project.
 
+**Fit a title around a moving subject.** The [poster editor](skills/taste-skill/scripts/poster.mjs) measures the outside of the letters and the room a drawing needs as it moves. Start with a short title, a cutout or a drawing. Use the site’s own face if its identity is already set.
+
+```sh
+node "<skill>/scripts/poster.mjs" "Post aus Wien" --figure hoopoe
+node "<skill>/scripts/poster.mjs" "Studio visit" --image clay.webp --alt "Blue jug"
+```
+
+Open the new `index.html` under `.taste-skill/poster/`. Compare the word breaks on phones and larger screens. Change the title, weight or colors. Try `--drawing art.json` with artwork from the motion editor. Test the line at both ends of a movement. Carry the web files into the project with `use.txt`. Keep actions and prices outside the drawing.
+
+This tool uses the Latin subset of [Anybody](https://github.com/Etcetera-Type-Co/Anybody) by The Anybody Project Authors, bundled from [Fontsource](https://fontsource.org/fonts/anybody/about) 5.3.1 with its [license](skills/taste-skill/assets/poster/anybody/OFL.txt). Its width axis changes letter shapes. Text remains selectable and wraps if the measured setting fails. Use Chrome or Edge to set new type.
+
 **Try a typeface on your own words.** For a new identity using Latin text, add `--type` to the same direction command. It suggests one local variable font and starting weights for the title and navigation. For display text it suggests letter spacing for that face and weight. Try it on your actual words at both sizes. Keep menus, dashboards, data and UI previews at native spacing. Copy the named folder from the skill into the project with its `OFL.txt`. Load its `font.css` and set `font-family` to the suggested name with a suitable fallback. The CSS declares the face and leaves your components alone. Check actual characters, numbers, line breaks and navigation labels. Keep supplied fonts. With `--media type` the extra suggestion is silent.
 
 The `title-spacing` hint in `look.mjs` compares a large heading to the spacing in the generated `font.css` for the same family. If it is tighter, try the original spacing and find a better break or size. Keep deliberate lettering that reads well at both widths.

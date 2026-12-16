@@ -32,8 +32,10 @@ for (const file of [
   'library/directions.json', 'library/styles.json',
   'scripts/direct.mjs', 'scripts/look.mjs', 'scripts/style.mjs',
   'subskills/character/drawing.md', 'scripts/mascot.mjs',
-  ...['rig', 'svg', 'player', 'stage', 'studio', 'rive', 'routes',
+  ...['source', 'rig', 'svg', 'player', 'stage', 'studio', 'rive', 'routes',
     'flight', 'swim', 'metal', 'forest', 'fold', 'marks'].map(s => 'scripts/lib/mascot-' + s + '.mjs'),
+  'scripts/poster.mjs', 'assets/poster/anybody/OFL.txt',
+  ...['source', 'words', 'fit', 'engine', 'page', 'studio'].map(s => 'scripts/lib/poster-' + s + '.mjs'),
   'scripts/paint.mjs', 'scripts/lib/paint-engine.mjs', 'scripts/lib/paint-roles.mjs',
   'scripts/lib/paint-css.mjs', 'scripts/lib/paint-source.mjs', 'scripts/lib/paint-board.mjs',
   'scripts/gradient.mjs', 'scripts/lib/gradient-engine.mjs', 'scripts/lib/gradient-board.mjs',
@@ -65,6 +67,9 @@ for (const slug of ['figtree', 'familjen-grotesk', 'instrument-sans', 'public-sa
   const file = folder + 'latin.woff2';
   entries.set(file, readFileSync(path.join(root, 'skills/taste-skill', file)));
 }
+
+const displayFace = 'assets/poster/anybody/latin.woff2';
+entries.set(displayFace, readFileSync(path.join(root, 'skills/taste-skill', displayFace)));
 
 // ZIP32, one top-level folder, LF text, no platform-specific timestamps or external attributes.
 // Fixed 1980-01-01. Small inputs permit a single write through the skill's checked file API.

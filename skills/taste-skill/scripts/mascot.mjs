@@ -21,8 +21,7 @@
 */
 import './lib/help.mjs';
 import { randomInt } from 'node:crypto';
-import { lstatSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readDrawing } from './lib/mascot-source.mjs';
 import { parseArgs } from 'node:util';
 import { writeNew } from './lib/files.mjs';
 import { reserve } from './lib/style-folders.mjs';
@@ -32,19 +31,6 @@ import { rig, checkArt } from './lib/mascot-rig.mjs';
 import { contour, project } from './lib/mascot-rive.mjs';
 import { studio } from './lib/mascot-studio.mjs';
 import { signature, sampleScript, webFiles } from './lib/mascot-stage.mjs';
-
-function readDrawing(name) {
-  try {
-    if (!/\.json$/i.test(name) || name.includes('://') || /^[/\\]{2}/.test(name)) throw Error();
-    const file = resolve(name);
-    const stat = lstatSync(file);
-    if (!stat.isFile() || !stat.size || stat.size > 98304) throw Error();
-    const text = new TextDecoder('utf-8',{fatal:true}).decode(readFileSync(file));
-    return JSON.parse(text);
-  } catch {
-    throw Error('Open a local drawing JSON file up to 96 KiB.');
-  }
-}
 
 function run() {
   const { values } = parseArgs({options:{
