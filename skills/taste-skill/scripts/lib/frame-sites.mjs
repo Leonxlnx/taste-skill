@@ -358,19 +358,19 @@ export const siteFrames = {
     }
   },
   section:{
-    cue:'Align key facts with the ground in the drawing.',
-    level:[5.6,8.1],order:'NTWCA',
-    wide:['2fr 4fr 2fr','NTT/NWW/.CA','auto 1fr auto'],
-    narrow:['2fr 3fr','NT/WW/CC/AA','auto 1fr auto auto'],
+    cue:'Keep the name close to the floor of the drawing.',
+    level:[6.75,13.5],order:'NWTCA',
+    wide:['1fr 4fr 2fr','NWW/TTT/CCA','1fr auto auto'],
+    narrow:['3fr 2fr','WW/TT/CN/AA','auto auto auto auto'],
     roles:{W:'Wide section or elevation, with the full outline intact'},
     rules:{
-      page:'padding-inline-start: 0;',N:vertical+up+' padding-left: var(--space);',
-      W:down,'W :is(img,svg)':film+' max-block-size: 61svh; object-fit: contain; object-position: left bottom;',
+      N:vertical,W:down,'W :is(img,svg)':film+' max-block-size: 67svh; object-fit: contain; object-position: center bottom;',
       T:quiet,A:right
     },
     small:{
-      page:'padding-inline: 0;', T:right+'padding-right: var(--space);',
-      C:'padding-inline: var(--space);', A:'padding-right: var(--space);'
+      page:'padding-inline: 0;', T:'padding-inline: var(--space);',
+      N:right+' align-items: end; padding-right: var(--space);',
+      C:'padding-left: var(--space);', A:'justify-self: start; text-align: start; padding-inline: var(--space);'
     }
   },
   terrain:{

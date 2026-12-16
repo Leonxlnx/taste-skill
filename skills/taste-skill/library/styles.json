@@ -217,13 +217,13 @@
     "kinds": ["product", "portfolio", "place", "site"],
     "media": ["work", "model", "none"],
     "when": ["opening", "built", "cut", "repair", "wear", "process-led", "threshold"],
-    "shape": "cap",
+    "shape": "caption",
     "nav": "rail",
     "motion": "reveal",
     "hint": "A side view with an interior worth showing",
-    "opening": "Draw the outside in one continuous side view on a saturated ground. Let its high point set the top of a small title. Omit ornamental measurements.",
+    "opening": "Draw the outside in one continuous side view on a saturated ground. Let the menu sit beside the entrance. Set the name just below ground level. Omit ornamental measurements.",
     "turn": "Expose one working interior. Look at that part closely, then show how to reach or use it within the whole.",
-    "phone": "Put the menu opposite the name. Show the complete outline before magnifying a detail."
+    "phone": "Show the whole outline first. Set the name just underneath, with facts and links side by side. Magnify one detail on request."
   },
   {
     "id": "terrain",

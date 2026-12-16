@@ -193,6 +193,14 @@ function inspect() {
     const areas=[...g.gridTemplateAreas.matchAll(/"([^"]+)"/g)];
     if(!areas.length||rows!==areas.length||areas.some(([,s])=>s.split(' ').length!==cols)) fail('implicit tracks',cols,rows,areas.length);
     if(root.scrollWidth>innerWidth+1)fail('overflow',root.scrollWidth);
+    if(key==='section'){
+      const box=name=>root.querySelector('.'+name).getBoundingClientRect();
+      const art=box('work'), title=box('title'), menu=box('menu'), facts=box('context');
+      if(art.bottom>title.top)fail('name crosses the drawing');
+      if(innerWidth>760){
+        if(menu.right>art.left)fail('menu covers the entrance');
+      }else if(menu.top<title.bottom||facts.right>menu.left)fail('links beside the caption');
+    }
     const rects=[];
     for(const el of root.children){
       const r=el.getBoundingClientRect();
