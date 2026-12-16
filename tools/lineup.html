@@ -349,7 +349,10 @@ function start({reports,pairs,patterns=[]}){
   const pair=name(p.i)+' and '+name(p.j);
   $('#pairs').value=p.inspect?pair:'';
   $('#heading').textContent=p.inspect?'Check this pair':'Compare '+pair;
-  $('#why').textContent=p.reason||(p.inspect?'Several elements line up. Check whether the projects call for the same opening.':'No strong match across the shared views. Check the positions by eye.');
+  const shared=patterns.find(g=>g.size===size&&g.pages.includes(i)&&g.pages.includes(j));
+  $('#why').textContent=p.reason||(p.inspect?'Several elements line up. Check whether the projects call for the same opening.':
+    shared?'Shared across '+shared.pages.length+' pages at this size. '+shared.what:
+    'Check how the title, subject and first action relate at both sizes.');
   const m=p.matches.find(m=>m.width===selected.width);
   const facts=m?'Similar at '+size+' · '+m.features.map(k=>labels[k]).join(', ')+'.':'';
   const empty=[i,j].filter(r=>{const s=layer(r,size);return !s.menu&&!s.action&&!s.media&&!s.heading&&!s.spread});

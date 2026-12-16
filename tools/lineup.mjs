@@ -63,6 +63,25 @@ function hue([r,g,b]) {
 // A group can repeat a navigation row or a reading order while every pair
 // looks different. Keep these observations separate from duplicate warnings.
 // The same arrangement often makes sense within a single product.
+// A corner caption next to a centered exhibit, a small object and a
+// staggered gallery have different reading orders from a two-column split.
+function facing(h,m,spread) {
+  if (!m || m[2]<25 || m[3]<50 || Math.abs(m[0]+m[2]/2-50)<8) return false;
+  const overlap=Math.min(h[1]+h[3],m[1]+m[3])-Math.max(h[1],m[1]);
+  if (overlap<.7*h[3] || !(h[0]+h[2]<=m[0]+3 || m[0]+m[2]<=h[0]+3)) return false;
+  return !spread?.some(([l,t,w,b])=>t<h[1] && t+b<=h[1]+4 &&
+    Math.min(l+w,h[0]+h[2])-Math.max(l,h[0])>=.4*Math.min(w,h[2]));
+}
+
+function scenePosition(h,m) {
+  if (!m || m[2]<83 || m[3]<65 || m[1]>=16 || m[1]+m[3]<70) return;
+  const x=h[0]+h[2]/2,y=h[1]+h[3]/2;
+  if (x<m[0] || x>m[0]+m[2] || y<m[1] || y>m[1]+m[3] || y>96) return;
+  const col=x<37?'left':x>63?'right':'center';
+  const row=y<34?'upper':y>66?'lower':'middle';
+  return row==='middle'&&col==='center'?'center':row+' '+col;
+}
+
 function recurring(reports) {
   const groups = new Map(), sizes = new Map();
   for (const [i, views] of reports.entries()) for (const { width, height, shape } of views) {
@@ -90,14 +109,12 @@ function recurring(reports) {
         add('A single link or control at the top left faces a group on the right.');
     }
     if (!h || h[3] < 6 || h[0] < -4 || h[1] < -4 || h[1] > 94) continue;
-    if (m && m[2] >= 83 && m[3] >= 65 && m[1] < 16 && m[1] + m[3] >= 70 &&
-        h[0] < 15 && h[1] < 33 && h[1] + h[3] / 2 >= m[1])
-      add('A title at the upper left sits over a large picture.');
+    const placement=scenePosition(h,m);
+    if (placement) add('A title at the '+placement+' sits over a large picture.');
     else if (m && h[2] >= 38 && m[2] >= 70 && m[3] >= 25 && m[1] < 65 &&
              h[1] + h[3] <= m[1] + 2 && h[1] < 28)
       add('A wide picture follows a title near the top.');
-    else if (width>=740 && m && m[2]>=25 && m[3]>=42 && m[1]<h[1]+h[3] && m[1]+m[3]>h[1] &&
-             (h[0]+h[2]<=m[0]+3 || m[0]+m[2]<=h[0]+3))
+    else if (width>=740 && facing(h,m,shape.spread))
       add('A title and tall picture face each other, even when the sides change.');
     if (a && h[1] < 43 && a[1] >= h[1] + h[3] && a[1] < h[1] + h[3] + 24 &&
         a[0] < 17 && Math.abs(a[0] - h[0]) < 5 && a[2] >= 7 && a[2] <= 80 && a[3] >= 3 && a[3] <= 13)

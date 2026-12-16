@@ -114,8 +114,23 @@ async function screenshots() {
 function screenGuards(){
   const rectangle=left=>view(1440,900,{heading:left?[5,20,37,29]:[52,20,38,28],media:left?[48,16,29,69]:[7,10,35,78]});
   const files=['x.json','y.json','z.json'];
-  files.forEach((s,i)=>save(s,[rectangle(i!==1)]));
-  const result=run(files);
+  const trio=fn=>{files.forEach((f,i)=>save(f,[fn(i)]));return run(files);};
+  for(const [heading,media,spread] of [
+    [[3,74,28,20],[33,10,33,81]],
+    [[50,61,44,18],[11,20,30,71],[[11,20,30,71],[73,6,18,44]]],
+    [[26,22,36,32],[64,0,36,43]],
+    [[7,71,30,22],[55,4,36,71]]
+  ]) {
+    const recheck=trio(i=>i?rectangle(i===2):view(1440,900,{heading,media,spread}));
+    assert(!recheck.includes('sides change'),JSON.stringify([heading,media]));
+  }
+  for(const [x,y,location] of [[5,5,'upper left'],[6,72,'lower left'],[68,77,'lower right'],[4,43,'middle left']]){
+    const where=trio(i=>view(1440,900,{heading:[x+i,y,28,13],media:[0,0,100,100]}));
+    assert(where.includes('title at the '+location));
+  }
+  const moving=trio(i=>view(1440,900,{heading:[i===1?64:5,i===2?40:71,28,13],media:[0,0,100,100]}));
+  assert(!moving.includes('REPEATED'));
+  const result=trio(i=>rectangle(i!==1));
   assert.match(result,/REPEATED 1440×900 A, B, C.*sides change/);
   const old=fs.readFileSync(out,'utf8');
   assert(!old.includes('"shot":'));
