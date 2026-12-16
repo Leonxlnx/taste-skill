@@ -13,11 +13,11 @@ import { deskFrames, deskSpace, deskParts, deskBase, tableFocus } from './frame-
 
 const siteParts = {
   T:['title','h1','Name the offer'],
-  C:['context','p','One necessary fact, condition or credit'],
+  C:['context','p','Optional paragraph by the title'],
   W:['work','div','The actual subject or result'],
   S:['other','div','Related material'],
-  N:['menu','nav','Only the useful destinations'],
-  A:['action','div','The next link or control']
+  N:['menu','nav','Key destinations'],
+  A:['action','div','One next step']
 };
 
 // Each character is a grid area. A dot leaves the space open. The output
@@ -35,7 +35,7 @@ function block(selector, text) {
 
 const siteBase = {
   T: 'overflow-wrap: anywhere; text-wrap: balance;',
-  C: 'max-inline-size: 41ch; line-height: 1.4; overflow-wrap: anywhere;',
+  C: 'font-size: clamp(1.125rem, 1.56vw, 2rem); max-inline-size: 41ch; line-height: 1.4; overflow-wrap: anywhere;',
   W: '', S:'',
   N: 'display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.3rem; line-height: 1.25; overflow-wrap: anywhere;',
   A: 'justify-self: start; min-inline-size: min-content; overflow-wrap: break-word;'

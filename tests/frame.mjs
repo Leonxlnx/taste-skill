@@ -50,6 +50,12 @@ function catalogue() {
       const size=checkMap(id,plan);
       const {css,fragment,cue}=frame(id,position);
       assert.equal(cue,plan.cue);
+      if(id==='library'){
+        assert.match(fragment,/Link to collection/);
+        assert.doesNotMatch(fragment,/buttons|caption|price/i);
+      }
+      if(['instrument','viewport','window'].includes(id))
+        assert.doesNotMatch(fragment,/tool strip|input and reset|controls to the foot/);
       assert.match(css,/:where\([^{]*img[^{]*\) \{[^}]*max-inline-size: 100%;[^}]*block-size: auto;/,id);
       assert.equal(fragment.includes('data-ts-tall'),!!plan.tall);
       assert.equal(css.includes('svg[data-ts-wide]'),!!plan.tall);
@@ -200,6 +206,18 @@ function inspect() {
       const {clientWidth:w,clientHeight:h}=photo;
       const fit=getComputedStyle(photo).objectFit;
       if(fit==='fill'&&Math.abs(h-w*690/510)>1.3)fail('stretched print',w,h);
+    }
+    // A generous image should never split the offer from its explanation.
+    // These are actual line boxes, even when a grid item fills a whole row.
+    if(['library','terrain','sampler','instrument'].includes(key)){
+      const range=document.createRange(), context=root.querySelector('.context');
+      range.selectNodeContents(root.querySelector('.title'));
+      const title=range.getBoundingClientRect();
+      range.selectNodeContents(context);
+      const paragraph=range.getBoundingClientRect();
+      if(paragraph.top<title.bottom-2||paragraph.top-title.bottom>54)
+        fail('split lead',Math.round(paragraph.top-title.bottom));
+      if(parseFloat(getComputedStyle(context).fontSize)<18)fail('small lead');
     }
     if(key==='sightline'&&innerWidth>760){
       const a=root.querySelector('.action').getBoundingClientRect();

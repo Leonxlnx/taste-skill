@@ -208,6 +208,21 @@ for (const invalid of [
   { from: 'horizon', count: 9 }, { count: 6 }, { count: 0 }, { count: 1.5 }, { seed: -1 },
   { all: true }, { seed: 4294967296 }, { from: 'toString' }, { media: 'none' }, { invent: true }
 ]) assert.throws(() => batch(123, invalid));
+// The light field follows the actual slot. A tool workspace needs no backdrop.
+for(const at of ['high-left','high-right','low-left','low-right','mid-left','mid-right','high-center','low-center']){
+  const choice=style('software','See when playback starts',{seed:45,from:'spectrum',at});
+  assert.deepEqual(choice.picks[0].gradient,{at,seed:45});
+  assert(printStyles(choice).includes('gradient.mjs with your comma-separated hex colors and --at '+at+' --seed 45'));
+}
+for(const from of ['instrument','viewport']){
+  const choice=style('software','Show a result',{seed:7,from});
+  assert.deepEqual(choice.picks[0].gradient,{at:'high-center',seed:7});
+}
+for(const choice of [style('dashboard','Choose a cover',{from:'inline',seed:7}),
+    style('portfolio',sample,{...photo,from:'horizon',seed:7})]){
+  assert(!('gradient' in choice.picks[0]));
+  assert(!printStyles(choice).includes('gradient.mjs'));
+}
 assert.throws(() => style('dashboard', 'night shifts', { seed: 3, from: 'telemetry' }));
 assert.throws(() => style('unknown', 'fresh site'));
 assert.throws(() => style('site', '  '));

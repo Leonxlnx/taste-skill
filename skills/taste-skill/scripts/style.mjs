@@ -271,9 +271,12 @@ const taskId = task => task.kind === 'site' && !task.cues.length ? 'friction' : 
 function assemble(task, row, position) {
   const { id, family, shape, motion, opening, turn, phone } = row;
   const nav = position ? positions[position][1] : row.nav;
+  const light = id === 'spectrum' ? position :
+    task.kind === 'software' && !task.lead && ['instrument','viewport'].includes(id) ? 'high-center' : null;
   return {
     id, family, shape, nav, motion, guide: guide(row),
     ...(position && { position, placement: positions[position][0] }), navigation: menus[nav],
+    ...(light && { gradient: { at:light, seed:task.seed } }),
     opening, turn, phone, seed: task.seed, kind: task.kind, task: taskId(task),
     ...(task.cues.length || task.kind === 'dashboard' ? { aim: task.idea, test: task.test } : {}),
     ...(task.link?.text && { link: task.link.text }), ...(task.lead && { lead: task.lead }),
@@ -351,6 +354,7 @@ export function printStyles(result) {
     (p.lead ? 'Lead with choice ' + p.lead + '. ' : '') + (p.aim || ''),
     p.opening, p.placement, p.navigation, p.turn, 'On a phone, ' + p.phone[0].toLowerCase() + p.phone.slice(1),
     p.link, p.prompt || p.material,
+    p.gradient && 'For light behind the result, run gradient.mjs with your comma-separated hex colors and --at '+p.gradient.at+' --seed '+p.gradient.seed+'. Check both crops.',
     p.paint && (p.palette ? 'Sampled colors in opening.css. ' : 'For an open palette, ') +
       (p.palette ? roles[p.paint] : roles[p.paint][0].toLowerCase()+roles[p.paint].slice(1)),
     p.type && (p.start ? p.type.family + '. Link font.css and keep OFL.txt. Use .ts-title (' +
