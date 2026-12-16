@@ -81,6 +81,26 @@ assert(!ids(overview(71, { single: true, all: true })).includes('salon'));
 assert(ids(overview(71, { single: true, all: true })).includes('foldout'));
 assert(!ids(overview(71, { media: 'type', all: true })).includes('horizon'));
 assert(!ids(overview(71, { all: true })).includes('agenda'));
+// A named treatment remains available, even with one wide work. It should
+// neither lead by default nor force the draw. A material exclusion still wins.
+const places=new Set();
+for(let seed=1;seed<=24;seed++){
+  const ask=(facts,media='work')=>ids(style('portfolio',facts,{seed,media,single:true}).options);
+  for(const name of ['paper foldout','fold-out album','concertina book','accordion book','Leporello','Faltbuch']){
+    const set=ask('Apple picking in autumn, '+name+' with page turns');
+    assert(set.includes('foldout'),name+' '+seed);
+    places.add(set.indexOf('foldout'));
+  }
+  assert(!ask('A concertina book','film').includes('foldout'));
+  assert(ask('Titelseite, Layout Register').includes('register'));
+  assert(!ask('Photographic diptych','photo').includes('diptych'));
+  assert(ask('Panoramabild','photo').includes('panorama'));
+  assert.deepEqual(ask('Autumn prints, no foldout'),ask('Autumn prints, no folding'));
+  const withTerm=style('portfolio','A folded print', {seed,media:'work',from:'foldout,feature,sentence'});
+  const withoutTerm=style('portfolio','A folded print. Layout foldout.', {seed,media:'work',from:'foldout,feature,sentence'});
+  assert.equal(withTerm.picks[0].id,withoutTerm.picks[0].id);
+}
+assert(places.size>=7);
 const reverse = five.split(',').reverse().join(',');
 const first = new Map(), suggestions = new Set();
 for (let seed = 0; seed < 750; seed++) {

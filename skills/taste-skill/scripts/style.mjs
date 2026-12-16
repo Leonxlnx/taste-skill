@@ -99,10 +99,32 @@ export function compatible(task, { media, single = false } = {}) {
     (!row.tasks || (task.cues.length && row.tasks.includes(task.id))));
 }
 
+// An explicit visual request should be among the choices. Leave ordinary
+// subject words (light, script, field, etc.) alone. Filter media and tasks
+// before this bonus. The final draw and the printed order stay independent.
+const names={
+  foldout:/\b(fold ?outs?|concertina|accordion (?:book|print)|facing pages|leporellos?|faltbuch|faltblatt|faltbogen)\b/,
+  proofs:/\b(contact sheet|kontaktbogen)\b/,diptych:/\b(diptych|diptychon)\b/,
+  panorama:/\b(panorama|panoramic|panoramabild)\b/,
+  exploded:/\b(exploded view|explosionszeichnung)\b/,
+  sampler:/\b(swatch(?:es)?|farbfächer|stoffmuster)\b/,
+  section:/\b(cutaway|cross section|querschnitt)\b/,
+  register:/\b(overprint|überdruck)\b/,
+  track:/\b(playhead|waveform|wellenform)\b/,
+  handover:/\bkanban\b/
+};
+function requested(facts) {
+  const wants=facts.normalize('NFKC').toLowerCase().split(/[.!?;,\n]/)
+    .filter(x=>!/\b(no|not|without|avoid|kein\w*|ohne|nicht)\b/.test(x))
+    .map(x=>' '+x.replace(/[^\p{L}\d]+/gu,' ').trim()+' ').join('|');
+  return r=>names[r.id]?.test(wants)||wants.includes(' layout '+r.id.replaceAll('-',' ')+' ');
+}
+
 // Mix direct evidence and alternatives. Never place the strongest match first
 // by convention. The set used for the final draw need not match this sample.
-function propose(pool, task, options, history, seed) {
+function propose(pool, task, options, history, seed, facts) {
   if (options.all) return pool;
+  const named = new Set(pool.filter(requested(facts)));
   const seen = recent(history, 10, byId);
   const old = recent(history, 4, shape);
   const phones = new Set();
@@ -112,7 +134,7 @@ function propose(pool, task, options, history, seed) {
   for (let i = 0; i < size; i++) {
     const choices = pool.filter(r => !selected.includes(r));
     const [item] = ordered(choices, seed + '/offer/' + i, r =>
-      (fit(r) && i < 6 ? 4 : 0) + (r.media && options.media && i < 4 ? 2 : 0)
+      (named.has(r) && i < 3 ? 40 : 0) + (fit(r) && i < 6 ? 4 : 0) + (r.media && options.media && i < 4 ? 2 : 0)
       - (seen.has(r.id) ? 16 : 0) - (old.has(r.shape) ? 1 : 0)
       - (shapes.has(r.shape) ? 8 : 0) - (families.has(r.family) ? 3 : 0) - (phones.has(phone(r)) ? 2 : 0), shape);
     selected.push(item);
@@ -286,7 +308,7 @@ export function style(kind, facts, options = {}) {
   return withHistory({ enabled: options.seed === undefined && !fresh, write: pick, valid }, saved => {
     const history = saved[lane(kind)];
     if (!pick) {
-      const shown = propose(list, brief, options, history, seed);
+      const shown = propose(list, brief, options, history, seed, facts);
       return {
         kind, task: taskId(brief), total: list.length,
         options: shown.map(({ id, family, hint, multiple }) => ({ id, family, hint, ...(multiple && { multiple }) }))
