@@ -7,6 +7,7 @@ import { writeNew } from './files.mjs';
 import { reserve } from './style-folders.mjs';
 import { index, positions, canPlace, menus } from './style-catalogue.mjs';
 import { font } from './style-type.mjs';
+import { colorCSS } from './paint-css.mjs';
 import { siteFrames, scene } from './frame-sites.mjs';
 import { deskFrames, deskSpace, deskParts, deskBase } from './frame-desk.mjs';
 
@@ -128,9 +129,11 @@ export function frame(id, position, type) {
 }
 
 export function startFrames(picks) {
-  const files=picks.map(({id,position,type})=>{
+  const files=picks.map(({id,position,type,palette})=>{
     const base=join('.taste-skill','start',id+(position?'-'+position:''));
-    return {base,...frame(id,position,type),assets:type?fontFiles(type):{}};
+    const start=frame(id,position,type);
+    if(palette)start.css+=colorCSS(palette.colors,'.ts-'+id,index.get(id).shape==='cover');
+    return {base,...start,assets:type?fontFiles(type):{}};
   });
   return files.map(({base,css,fragment,cue,assets})=>{
     const folder=reserve(base);

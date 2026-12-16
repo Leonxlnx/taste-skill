@@ -25,6 +25,7 @@ jobs:
           node tests/story-builder.mjs --no-browser
           node tests/layout.mjs --no-browser
           node tests/gradient.mjs --no-browser
+          node tests/paint.mjs --no-browser
           node tests/look.mjs --no-browser
           node tests/look-task.mjs --no-browser
           node tests/look-motion.mjs --no-browser

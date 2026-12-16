@@ -16,6 +16,9 @@
   --from one or several comma-separated IDs evaluated against the actual brief
   --start with --from writes a new .taste-skill/start/<id>/opening.html and
     opening.css per draw. Adapt these responsive slots in the project stack.
+  --image path.jpg with --start for photo or work. Repeat for 2–24 equally
+    suitable leads in source order. The chosen image informs the opening colors.
+    Use only local stills you trust. Requires Chrome or Edge. See paint.mjs.
   --story with --from adds an editable sequence and transition in a separate
     .taste-skill/story/<id>/ folder. Add --gsap to use existing project globals.
   --count 1–8 distinct picks only when requested. A single full-scene ID like horizon
@@ -23,7 +26,7 @@
   --seed 0–4294967295 repeats a run without history. To replay a specific result
     keep the same brief and flags, its --from ID, --seed and any --at position.
   --fresh or TASTE_SKILL_RECENT=off skips the local rolling memory. Otherwise
-    only completed draws save recent style, position, lead, font and weight IDs in the
+    only draws can save recent style, position, lead, color role, font and weight IDs in the
     system temp folder (or TASTE_SKILL_TMP). --json emits structured output.
 */
 import './lib/help.mjs';
@@ -35,16 +38,18 @@ import { prepare } from './direct.mjs';
 import { hash } from './lib/style-random.mjs';
 import { weightBand, font as bundled } from './lib/style-type.mjs';
 import { styles, index, menus, positions, canPlace, guide, lane } from './lib/style-catalogue.mjs';
+import { colorChoices, roles } from './lib/paint-roles.mjs';
 import { withHistory } from './lib/style-history.mjs';
 
 const key = (seed, label) => hash(seed + '/' + label);
 const random = () => randomInt(2 ** 32);
 const fontId = item => item.type?.folder.split('/').at(-1);
-const valid = ({ id, font, weight, position, lead }, group) => {
+const valid = ({ id, font, weight, position, lead, paint }, group) => {
   const row = index.get(id);
   return row && lane(row.kinds[0]) === group &&
     (!position || (typeof position === 'string' && canPlace(row) && Object.hasOwn(positions, position))) &&
     (lead === undefined || (group === 'sites' && Number.isInteger(lead) && lead > 0 && lead <= 100)) &&
+    (paint === undefined || (group === 'sites' && typeof paint === 'string' && Object.hasOwn(roles, paint))) &&
     (weight === undefined || [1,2,3].includes(weight)) &&
     (!font || (typeof font === 'string' && !!bundled('assets/fonts/' + font)));
 };
@@ -116,23 +121,28 @@ function place(row, requested, history, batch, seed) {
 // Picking a different grid can still put the same image on every page.
 // Re-run the direct draw so the subject, any generated artwork and type agree.
 // Return the effective seed. A replay needs no local state.
-function subject(kind, plan, options, history, seed, initial) {
+function subject(kind, plan, options, history, seed, initial, row) {
   const dense = kind === 'dashboard' || ['data','ui'].includes(options.media);
   const fonts = recent(history, dense ? 2 : 3, x => x.font);
   const weights = recent(history, 2, x => x.weight);
   const leads = options.pool ? recent(history, Math.min(4, options.pool - 1), x => x.lead) : new Set();
-  let best, penalty = Infinity;
-  for (let i = 0; i < 256; i++) {
+  const colors = colorChoices(row,options.media);
+  const recentPaint = recent(history, Math.min(4, Math.max(0,colors.length-1)), x => x.paint);
+  let best, paint, penalty = Infinity;
+  for (let i = 0; i < (colors.length > 1 ? 1024 : 256); i++) {
     const trySeed = i ? key(seed, 'font/' + i) : seed;
+    const role = colors.length ? colors[key(trySeed,'paint') % colors.length] : undefined;
+    const cost = colors.length > 1 && recentPaint.has(role) ? 1 : 0;
+    if (cost >= penalty) continue;
     const task = !i && initial ? initial : plan.trial(trySeed);
     const band = weightBand(task.type);
-    const repeated = (task.lead && leads.has(task.lead) ? 4 : 0) +
-      (task.type && fonts.has(fontId(task)) ? 2 : 0) +
-      (band && weights.has(band) ? 1 : 0);
-    if (repeated < penalty) { best = trySeed; penalty = repeated; }
+    const repeated = (task.lead && leads.has(task.lead) ? 8 : 0) +
+      (task.type && fonts.has(fontId(task)) ? 4 : 0) +
+      (band && weights.has(band) ? 2 : 0) + cost;
+    if (repeated < penalty) { best = trySeed; paint = role; penalty = repeated; }
     if (!penalty) break;
   }
-  return { ...(best === seed && initial ? initial : plan.draw(best)), seed: best };
+  return { ...(best === seed && initial ? initial : plan.draw(best)), seed: best, paint };
 }
 
 function assemble(task, row, position) {
@@ -144,7 +154,7 @@ function assemble(task, row, position) {
     opening, turn, phone, seed: task.seed, kind: task.kind, task: task.id,
     ...(task.cues.length || task.kind === 'dashboard' ? { aim: task.idea, test: task.test } : {}),
     ...(task.link?.text && { link: task.link.text }), ...(task.lead && { lead: task.lead }),
-    ...(task.type && { type: task.type }), ...(task.prompt && { prompt: task.prompt }),
+    ...(task.paint && { paint: task.paint }), ...(task.type && { type: task.type }), ...(task.prompt && { prompt: task.prompt }),
     ...(task.material && { material: task.material })
   };
 }
@@ -188,9 +198,9 @@ export function style(kind, facts, options = {}) {
       const other = available.filter(r => !picks.some(p => r.shape === p.shape));
       const row = fixed ? rows[0] : choose(other.length ? other : available, history, nonce);
       const position = place(row, at, history, picks, nonce);
-      const task = subject(kind, plan, input, history, nonce, i ? null : brief);
+      const task = subject(kind, plan, input, history, nonce, i ? null : brief, row);
       picks.push(assemble(task, row, position));
-      history.push({ id: row.id, ...(task.lead && { lead: task.lead }), ...(position && { position }), ...(task.type && { font: fontId(task), weight: weightBand(task.type) }) });
+      history.push({ id: row.id, ...(task.paint && { paint: task.paint }), ...(task.lead && { lead: task.lead }), ...(position && { position }), ...(task.type && { font: fontId(task), weight: weightBand(task.type) }) });
       if (history.length > 10) history.shift();
     }
     return { picks };
@@ -209,6 +219,8 @@ export function printStyles(result) {
     (p.lead ? 'Lead with choice ' + p.lead + '. ' : '') + (p.aim || ''),
     p.opening, p.placement, p.navigation, p.turn, 'On a phone, ' + p.phone[0].toLowerCase() + p.phone.slice(1),
     p.link, p.prompt || p.material,
+    p.paint && (p.palette ? 'Sampled colors in opening.css. ' : 'For an open palette, ') +
+      (p.palette ? roles[p.paint] : roles[p.paint][0].toLowerCase()+roles[p.paint].slice(1)),
     p.type && (p.start ? p.type.family + '. Link font.css and keep OFL.txt from the start folder.' :
       p.type.family + ' in ' + p.type.folder + '. ' + p.type.note),
     p.test
@@ -220,8 +232,10 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json', 'start', 'story', 'gsap'];
     const strings = ['media', 'from', 'seed', 'count', 'at', 'pool'];
     const { values, positionals } = parseArgs({
-      allowPositionals: true, options: Object.fromEntries([...flags, ...strings]
-        .map(k => [k, { type: flags.includes(k) ? 'boolean' : 'string' }]))
+      allowPositionals: true, options: {
+        image: { type:'string', multiple:true },
+        ...Object.fromEntries([...flags, ...strings].map(k => [k, { type: flags.includes(k) ? 'boolean' : 'string' }]))
+      }
     });
     if (positionals.length !== 2) throw Error('Run style.mjs <kind> "<short factual summary>". See --help.');
     for (const k of ['seed', 'count', 'pool']) if (values[k] !== undefined) {
@@ -231,7 +245,21 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     if (values.start && values.from === undefined) throw Error('Use --start with --from after choosing suitable IDs.');
     if (values.story && values.from === undefined) throw Error('Use --story with --from after choosing suitable IDs.');
     if (values.gsap && !values.story) throw Error('Use --gsap with --story.');
+    if (values.image) {
+      if (!values.start || !['work','photo'].includes(values.media) || positionals[0]==='dashboard' ||
+          values.image.length>24 || (values.pool !== undefined && values.pool!==values.image.length))
+        throw Error('Use --image for 1–24 trusted stills with --start and --media photo or work. Let the picture count set the pool.');
+      const { picture } = await import('./lib/style-picture.mjs');
+      const files = values.image.map(path=>picture(path).file);
+      if (new Set(files).size!==files.length) throw Error('Use distinct pictures.');
+      if (files.length > 1) values.pool = files.length;
+    }
     const result = style(...positionals, values);
+    if (values.image) {
+      const { paintDraws } = await import('./lib/paint-source.mjs');
+      const palettes = await paintDraws(result.picks,values.image);
+      result.picks.forEach((p,i)=>{ p.palette = palettes[i]; });
+    }
     if (values.start) {
       const { startFrames } = await import('./lib/frame-engine.mjs');
       const files = startFrames(result.picks);

@@ -16,19 +16,24 @@ export function picture(name) {
   return { file, mime };
 }
 
+// Check signatures before giving bytes to a decoder, here and in the editor.
+export function isStill(bytes, mime) {
+  const match=(offset,...codes)=>codes.every((b,i)=>bytes[offset+i]===b);
+  return (mime === 'jpeg' && match(0,255,216)) ||
+    (mime === 'png' && match(0,137,80,78,71,13,10,26,10)) ||
+    (mime === 'webp' && match(0,82,73,70,70) && match(8,87,69,66,80)) ||
+    (mime === 'avif' && match(4,102,116,121,112));
+}
+
 function data(name) {
   const { file, mime } = picture(name);
   const bytes = readFileSync(file);
-  const raster = (mime === 'jpeg' && bytes[0] === 255 && bytes[1] === 216) ||
-    (mime === 'png' && bytes.subarray(0, 8).toString('hex') === '89504e470d0a1a0a') ||
-    (mime === 'webp' && bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP') ||
-    (mime === 'avif' && bytes.toString('ascii', 4, 8) === 'ftyp');
-  if (!raster) throw Error('Check the format of the picture.');
+  if (!isStill(bytes,mime)) throw Error('Check the format of the picture.');
   return 'data:image/' + mime + ';base64,' + bytes.toString('base64');
 }
 
 // Strip source metadata. Use the same decoded still for the report and the board.
-async function preview(uri) {
+export async function preview(uri) {
   const image = new Image();
   image.src = uri;
   try { await image.decode(); } catch { return; }

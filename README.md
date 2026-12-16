@@ -220,6 +220,16 @@ node "<skill>/scripts/layout.mjs" hill.webp --keep 42,20,56,82 --title "Field wo
 
 Open `.taste-skill/layout/study/pairs.jpg` or the adjacent `index.html`. Edit the type, switch sizes, show the subject bounds or inspect a view at full resolution. Save one placement to JSON. Crop CSS includes the picture frame and any contrast fades. Position the live text in your own layout. Check legibility in the page, including between sizes. A solid margin keeps text off an unsuitable picture. The local board contains a preview of your image. Keep client work private.
 
+**Try colors from your picture.** Open a [local color study](skills/taste-skill/scripts/paint.mjs) with a still you trust. It needs Chrome or Edge.
+
+```sh
+node "<skill>/scripts/paint.mjs" hill.webp --mode edge --title "Alpine photography"
+```
+
+Open `.taste-skill/paint/study/index.html`. Try the sky as a margin, a shadow as a backdrop or the color of a jacket as a tint. Click a detail, use the arrow keys or open a second image. Save the CSS for both sections. The editor embeds the first picture and title. Keep it private.
+
+The initial values in `palette.css` and `colors.json` stay intact. The tool groups colors in Oklab and considers how much of the picture each color reaches. A small stamp in one corner has less influence on a large background. The contrast ratios use the final sRGB values on solid backgrounds. Check text over a photograph again after cropping.
+
 **Build a gradient from the subject.** A folded sheet, a beam through glass or a concert at dusk may have a useful color transition. Leave it out when it competes with the work. Pass two to six colors from base to highlight.
 
 ```sh
@@ -241,7 +251,9 @@ The second command draws one of your picks. Order is irrelevant. On a fresh site
 
 **Start with real material.** `--start` writes `opening.html` and `opening.css` to a new folder under `.taste-skill/start/` for each draw. Open both as source. The HTML comments identify the slots to fill. With `--type`, link `font.css` alongside `opening.css` and keep `OFL.txt`. The first file contains the encoded font. The second sets weights and spacing for this draw. Move the fragment and styles into your stack, keep the heading, subject and navigation in the suggested relationship, then try the narrow view. Remove any slot the brief does not need and adjust the grid with it. Supply the actual words, colors, images and behavior. A dashboard gets a task surface, with space for the controls and evidence that belong together.
 
-The local draw keeps up to ten sets of style, position, lead, font and heading weight IDs each for sites and dashboards in the [temporary folder](SECURITY.md). Use `--fresh` or `TASTE_SKILL_RECENT=off` to skip this. A seed such as `--seed 17` also skips recent choices and repeats a run. Keep the same facts, material and flags.
+**Use a picture in the draw.** If the color is open, add `--image hill.webp` to a `--start` draw with `--media photo` or `--media work` outside dashboards. Repeat `--image` for up to 24 equally strong subjects in source order. The number of pictures sets the pool. Only the chosen stills are sampled. Use trusted JPEG, PNG, WebP or AVIF files up to 12 MiB and 50 MP each. The colors go in `opening.css`. The start contains no image or filename. For a full scene, apply the colors alongside or after it. Keep supplied brand colors.
+
+The local draw keeps up to ten sets of style, position, lead, color role, font and heading weight IDs each for sites and dashboards in the [temporary folder](SECURITY.md). Use `--fresh` or `TASTE_SKILL_RECENT=off` to skip this. A seed such as `--seed 17` also skips recent choices and repeats a run. Keep the same facts, material and flags.
 
 **Plan the rest of the page.** Add `--story` to a draw or run the [story builder](skills/taste-skill/scripts/story.mjs) on its own.
 
