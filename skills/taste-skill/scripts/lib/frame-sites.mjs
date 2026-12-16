@@ -484,23 +484,26 @@ export const siteFrames = {
     }
   },
   sampler:{
-    cue:'Keep the selected sample upright above its options.',
+    cue:'Load fan.js for taste-fan. Put the initial choice last.',
     level:[7.3,11],order:'NTCWSA',
-    wide:['1fr 2.4fr 1fr','TTN/C../SWA','auto auto 1fr'],
+    wide:['1fr 3.2fr 1fr','TTN/CC./SWA','auto auto 1fr'],
     narrow:[withAction,'NN/TT/WW/SS/CA','auto auto 1fr auto auto'],
-    roles:{W:'Up to four samples, selected last',S:'Named options. Mark the selection.',C:'Selected finish or size'},
+    roles:{W:'2 to 5 images. Listen for fanchange and read event.detail.index.',S:'One button per print in the same order',C:'Selected finish or size'},
     rules:{
-      page:'padding-bottom: 0;',T:quiet,N:right+up,
-      W:down+' display: grid; place-items: end center; padding-top: 4vw; overflow-y: clip; clip-path: inset(-8% -18% 0);',
-      'W > *':'grid-area: 1 / 1; transform-origin: 50% 105%; max-inline-size: 35%;',
-      'W > :nth-last-child(2)':'rotate: -14deg; translate: -45% 13%;','W > :nth-last-child(3)':'rotate: 19deg; translate: 45% 22%;',
-      'W > :nth-last-child(4)':'rotate: -27deg; translate: -36% 34%;',
-      'W :is(img,svg)':hung('min(56svh, 32vw)'), 'W > :last-child':'translate: 0 3%;',
-      S:down+rail+' flex-direction: column; padding-block: var(--space);',A:down+right+' margin-block: var(--space);'
+      T:quiet,N:right+up,
+      W:'display: grid; grid-template-columns: minmax(0,1fr); container-type: inline-size; place-items: center; padding-block: 3vw;',
+      'W > *':'grid-area: 1 / 1; max-inline-size: 69%; z-index: 0; transform: var(--ts-at, var(--ts-slot,none));',
+      'W > :nth-last-child(2)':'--ts-slot: translate(-15cqi,-7%) rotate(-12deg) scale(.83);',
+      'W > :nth-last-child(3)':'--ts-slot: translate(15cqi,-7%) rotate(12deg) scale(.83);',
+      'W > :nth-last-child(4)':'--ts-slot: translate(-24cqi,-10%) rotate(-24deg) scale(.63);',
+      'W > :nth-last-child(5)':'--ts-slot: translate(24cqi,-10%) rotate(24deg) scale(.63);',
+      'W :is(img,svg)':hung('min(56svh, 36vw)'),
+      S:rail+' flex-direction: column; gap: .75rem;',A:down+right,
+      'S :is(button[aria-pressed="true"]:not(:focus-visible),img[aria-current="true"])':'outline: 2px solid; outline-offset: 3px;'
     },
-    small:{page:fittedEdge,N:'justify-self: stretch;'+spread, W:'padding-top: var(--space); clip-path: inset(-8% -1rem 0);',
-      'W > *':'max-inline-size: 33%;', 'W :is(img,svg)':'max-block-size: min(39svh, 48vw);',
-      S:'flex-direction: row; justify-content: center; padding-block: 0;',C:up, A:up+' margin-top: 0;'}
+    small:{page:fittedEdge,W:'padding-block: 9vw;',N:'justify-self: stretch;'+spread,
+      'W :is(img,svg)':'max-block-size: min(45svh, 73vw);',
+      S:'flex-direction: row; justify-content: center;',C:up, A:up}
   },
   pairing:{
     cue:'Give both objects the same floor. Stagger the words.',

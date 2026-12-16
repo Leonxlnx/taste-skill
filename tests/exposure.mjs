@@ -167,19 +167,19 @@ async function proof(tab,read,bytes) {
 // Filenames and source bytes must stay out of an opt-in proof too. Compare
 // shapes instead of request order so we catch silently duplicated pictures.
 async function embedded() {
-  const sources=[93,161,229,307,420];
+  const sources=[93,161,229,307,420,343];
   const images=sources.map(w=>'private-photo-'+w+'.png');
   for(const [i,name] of images.entries())
     fs.writeFileSync(join(root,name),picture(sources[i],183));
-  const names={salon:2,proofs:4,library:2,horizon:1,foldout:2};
+  const names={salon:2,proofs:4,library:2,horizon:1,foldout:2,sampler:4};
   const command=[cli,'portfolio','photo essays','--media','photo','--seed','851','--type','--start','--json',
-    '--from',Object.keys(names).join(','),'--count','5','--title',words.title,'--embed',
+    '--from',Object.keys(names).join(','),'--count','6','--title',words.title,'--embed',
     ...images.flatMap(name=>['--image',name])];
   const r=await runCheck(command,root,60000);
   assert.equal(r.status,0,r.stderr);
   assert(!r.stdout.includes(words.title));
   const {picks}=JSON.parse(r.stdout);
-  assert.equal(new Set(picks.map(p=>p.lead)).size,5);
+  assert.equal(new Set(picks.map(p=>p.lead)).size,6);
   await pictureLab(async tab=>{
     for(const {id,start,lead} of picks) {
       const folder=join(root,start.folder);
@@ -211,11 +211,16 @@ async function embedded() {
           throw Error(id+' proof did not load. '+el('report').textContent);
         };
         await until(()=>!el('css').disabled);
-        const current=id==='proofs'?'[aria-current="true"] img':id==='library'?'.other img':'.work img';
+        const current=id==='proofs'?'[aria-current="true"] img':id==='library'?'.other img':id==='sampler'?'.work img:last-child':'.work img';
         const read=id=>{
           const doc=el(id).contentDocument;
-          const all=Array.from(doc.images);
+          const all=Array.from(doc.images).filter(img=>!img.closest('.ts-sampler .other'));
           const hero=doc.querySelector(current);
+          if(doc.querySelector('taste-fan')){
+            const options=[...doc.querySelectorAll('.other img')];
+            if(options.length!==all.length||options.some((img,i)=>img.src!==all[i].src||img.width>48)||
+                options.at(-1).ariaCurrent!=='true')throw Error('Check the fan selection in '+id);
+          }
           return [hero,...all.filter(img=>img!==hero)].map(img=>img.naturalWidth);
         };
         const before=read('wide'), small=read('phone');
@@ -243,7 +248,7 @@ async function embedded() {
       assert.deepEqual(out.files,[read('opening.html'),read('opening.css')],id+' exports');
     }
   });
-  console.log('ok - private photo proofs, five distinct leads, replace and restore, clean downloads');
+  console.log('ok - private photo proofs, six distinct leads, replace and restore, clean downloads');
 }
 
 async function browser() {

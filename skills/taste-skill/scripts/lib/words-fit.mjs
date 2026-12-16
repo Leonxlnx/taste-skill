@@ -100,6 +100,16 @@ export async function makeProof(source, view) {
       const group=work&&prints>1&&!['sampler','foldout'].includes(id);
       const current=id==='sampler'&&work?count-1:Number(group&&count>1);
       node.replaceChildren();
+      if(id==='sampler'&&!work){
+        for(const img of root.querySelectorAll('.work img')){
+          const thumb=img.cloneNode();
+          thumb.style='width:2.5rem;height:2.5rem;object-fit:contain';
+          if(img===img.parentElement.lastElementChild)thumb.ariaCurrent='true';
+          node.append(thumb);
+          images.push(thumb.decode());
+        }
+        continue;
+      }
       for (let i=0;i<count;i++) {
         const img = doc.createElement('img');
         img.alt = '';

@@ -277,6 +277,7 @@ Open `proof.html` in Chrome or Edge. It checks 15 widths and lets you change the
 
 Two layouts include code you can use if it suits the task.
 
+- For `sampler`, put two to five images or pictures inside `<taste-fan>` and load `fan.js` with `defer`. Give each print a matching button in `.other`, in order. Put the initial choice last. A tap on an exposed print or its button brings it forward. `fanchange` bubbles with a zero-based `event.detail.index` for updating details or prices. Call `fan.select(i)` to bring a choice back.
 - For `foldout`, link `paper.css` and defer `paper.js`. Wrap 2–12 image links in `<taste-paper>`. For a single panorama, use one image link in `<taste-paper panels="auto">`. Give every image its size and alternative text. Check the folds at phone width.
 - For `ledger-room`, give the scroll area an accessible name. Use table headers and a caption. If there are controls in the cells, defer `table.js` so they stay in view when you tab past the first column.
 
@@ -290,7 +291,7 @@ For a private offline proof, add `--embed`. This saves up to four re-encoded pho
 node "<skill>/scripts/style.mjs" portfolio "Coastal photo essays" --media photo --from proofs --start --type --title "Atlantic coast" --image beach.webp --image cliff.webp --image port.webp --embed
 ```
 
-If you have equally suitable subjects but no files yet, give `style.mjs` their count in source order with `--pool 3` (2–100, outside dashboards). It favors leads outside the last four picks when possible. Keep these numbers off the page.
+If you have equally suitable subjects but no files yet, give `style.mjs` their count in source order with `--pool 3` (2–100, outside dashboards). Separate draws favor leads outside the last four picks when possible. Within one `--count` run, both `--pool` and `--image` favor using every available position before repeating one. Keep these numbers off the page.
 
 The local draw keeps up to ten sets of style, position, lead, size bucket, color role, font and heading weight IDs each for sites and dashboards in the [temporary folder](SECURITY.md). Use `--fresh` or `TASTE_SKILL_RECENT=off` to skip this. A seed such as `--seed 17` also skips recent choices and repeats a run. Keep the same facts, material and flags.
 

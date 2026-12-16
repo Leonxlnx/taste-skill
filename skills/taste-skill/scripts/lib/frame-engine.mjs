@@ -97,7 +97,8 @@ export function frame(id, position, type) {
   // both drawings optional, with a single set of controls outside them.
   const tall=design.tall;
   const content = (k) => {
-    const [cls,tag,note]=parts[k];
+    const [cls,slot,note]=parts[k];
+    const tag=id==='sampler'&&k==='W'?'taste-fan':slot;
     const pair=tall&&k==='W'?' For two views, mark sibling SVGs data-ts-wide and data-ts-tall. Share state and controls. Use unique IDs.':'';
     return `  <${tag} class="${cls}"><!-- ${roles[k] || note}${pair} --></${tag}>`;
   };
@@ -169,8 +170,10 @@ export async function startFrames(picks, refine) {
     if(palette)start.css+=colorCSS(palette.colors,'.ts-'+id,index.get(id).shape==='cover');
     const assets=type?fontFiles(type):{};
     if(id==='ledger-room')assets['table.js']=tableFocus;
-    if(id==='foldout')for(const name of ['paper.css','paper.js']){
-      assets[name]=readFileSync(new URL('../../assets/paper/'+name,import.meta.url),'utf8').replace(/\r\n/g,'\n');
+    const files=id==='foldout'?['paper.css','paper.js']:id==='sampler'?['fan.js']:[];
+    for(const name of files){
+      const path='../../assets/'+name.split('.')[0]+'/'+name;
+      assets[name]=readFileSync(new URL(path,import.meta.url),'utf8').replace(/\r\n/g,'\n');
     }
     return {base,...start,assets};
   });

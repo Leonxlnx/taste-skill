@@ -31,7 +31,7 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0;
+  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0;
   assert(bytes.length < 498600, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
@@ -75,6 +75,8 @@ try {
         words += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^assets\/paper\/paper\.(js|css)$/.test(filename.slice(prefix.length + 1)))
         paper += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/assets/fan/fan.js')
+        fan += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/(?:lib\/)?aperture(?:-(?:mask|plate|studio))?\.mjs$/.test(filename.slice(prefix.length + 1)))
         aperture += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       assert.equal(bytes.readUInt32LE(offset), 0x04034b50);
@@ -102,12 +104,13 @@ try {
   assert(posters > 0 && posters < 82000, 'display face and offline press, ' + posters + ' bytes');
   assert(carry > 0 && carry < 10000, 'movement between sections, ' + carry + ' bytes');
   assert(words > 0 && words < 13000, 'word fitting and offline previews, ' + words + ' bytes');
+  assert(fan > 0 && fan < 2200, 'optional sample fan, ' + fan + ' bytes');
   assert(paper > 0 && paper < 5600, 'linked prints and panorama, ' + paper + ' bytes');
   assert(aperture > 0 && aperture < 19000, 'optional photo masks and editor, ' + aperture + ' bytes');
   assert(bytes.length - aperture < 479600, 'archive without aperture, ' + (bytes.length-aperture) + ' bytes');
   assert(bytes.length - aperture - paper < 474000, 'archive without the paper component');
   assert(bytes.length - aperture - paper - words < 461000, 'archive excluding paper and the optional word proof');
-  const core = bytes.length - styles - layouts - gradients - frames - stories - colors - figures - posters - carry - words - paper - aperture;
+  const core = bytes.length - styles - layouts - gradients - frames - stories - colors - figures - posters - carry - words - paper - aperture - fan;
   assert(core < 200000, 'core including fonts and entry guide, ' + core + ' bytes');
   const extra = extract(standalone, 'taste-copywriting');
   assert.deepEqual(extra, new Set(['taste-copywriting/SKILL.md', 'taste-copywriting/LICENSE']));
@@ -229,6 +232,12 @@ try {
     assert.equal(fs.readFileSync(path.join(skill,'assets/paper',asset),'utf8'),src);
     assert(!fs.existsSync(path.join(root,picked[0].start.folder,asset)));
   }
+  const fanStart = JSON.parse(run(fn('style'), 'site', 'Five photo prints', '--media', 'photo',
+    '--seed', '18', '--from', 'sampler', '--start', '--json')).picks[0].start;
+  const fanCode = sourceFor('assets/fan/fan.js');
+  assert.equal(fs.readFileSync(path.join(root,fanStart.folder,'fan.js'),'utf8'),fanCode);
+  assert.equal(fs.readFileSync(path.join(skill,'assets/fan/fan.js'),'utf8'),fanCode);
+  assert(!fs.existsSync(path.join(root,spread.folder,'fan.js')));
   const story = JSON.parse(run(fn('style'), 'dashboard', 'investigate traffic sources',
     '--seed', '18', '--from', 'folio', '--story', '--gsap', '--json')).picks[0].story;
   assert.equal(story.steps, 4);
