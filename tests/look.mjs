@@ -1105,6 +1105,17 @@ try {
       '<div role="img" aria-label="A sample poster"><p style="font:42px/1 Arial">Silent<br>Film<br>Festival</p></div>' +
       '<section><h2>Studio</h2><p id="description" style="font:40px/1 Arial;width:300px">' +
         'We print a proof of the text beside the picture. That helps us choose a type size and place the fold.</p></section>' +
+      // A wordmark's accessible fallback can become one letter per line.
+      // An unclipped copy and a visible aria-hidden duplicate still count.
+      '<h2 id="sign" style="font:30px monospace;overflow-wrap:anywhere">' +
+        '<span style="position:absolute;width:1px;height:1px;clip-path:inset(50%)">Rimshot</span>' +
+        '<svg width="230" height="80" aria-hidden="true"><path d="M0 0H120V44H0Z"/></svg></h2>' +
+      '<h2 style="font:30px monospace;overflow-wrap:anywhere">' +
+        '<span style="position:absolute;width:1px;height:1px;overflow:hidden"><b>Rimshot 30 mm</b></span>Music</h2>' +
+      '<h2 style="font:30px monospace;overflow-wrap:anywhere">' +
+        '<span style="display:block;width:2px;height:0;overflow:clip">Fallback</span>Music</h2>' +
+      '<h2 id="visible" style="font:30px monospace;overflow-wrap:anywhere;width:3ch">' +
+        '<span style="display:contents" aria-hidden="true"><span style="overflow:hidden">Rimshot</span></span></h2>' +
       '<h2 id="line" style="font:30px monospace;width:6ch;overflow-wrap:anywhere">Stunden</h2>' +
       '<h2 style="font:30px monospace;width:6ch" id="soft">Stun&shy;den</h2>' +
       '<h2 style="font:30px monospace;width:2.3em;word-break:break-all" id="book">日本の本</h2>' +
@@ -1129,10 +1140,10 @@ try {
         'keep real pre-titles, skip names on opposite edges, captions, totals, timecodes, descriptions, artwork and controls');
       assert.deepEqual(by('italic').map(f => f.where), ['#display']);
       assert.deepEqual(by('ordinal'), [], 'preserve data');
-      assert.deepEqual(by('split-word').map(f => f.where), ['#line']);
+      assert.deepEqual(by('split-word').map(f => f.where), ['#visible', '#line']);
       assert.deepEqual(by('word-gap').map(f => f.where), ['#tight', '#tracked']);
       assert.deepEqual(by('unit').map(f => f.where), ['#length', '#end']);
-      assert.deepEqual(by('headline').map(f => f.where).sort(), ['#large', '#stack', '#three'], 'measure display lines apart from small details');
+      assert.deepEqual(by('headline').map(f => f.where).sort(), ['#large', '#stack', '#three', '#visible'], 'measure display lines apart from small details');
       assert(by('headline').every(f => f.what.startsWith('3 lines.')));
       assert(view.shape.heading[3] > 4 && view.shape.question && view.shape.numbered, 'use the display line for composition, skip big readouts');
     }

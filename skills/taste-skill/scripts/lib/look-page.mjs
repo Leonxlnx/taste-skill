@@ -67,12 +67,12 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
   }
   if (!checkpoint) {
     if (!document.body || (!clean(document.body.innerText) && !actions.length && !media.length))
-      review('empty', null, 'View appears empty. Check loading and first paint.');
+      review('empty', null, 'Empty view? Check first paint.');
     if (!document.title.trim()) review('title', null, 'Add a descriptive page title.');
     if (!document.documentElement.lang) review('language', null, 'Set the page language.');
     for (const img of rendered('img')) {
       if (img.complete && !img.naturalWidth && (img.currentSrc || img.hasAttribute('src')))
-        fail('image', img, 'Image could not be decoded. Check source, path and format.');
+        fail('image', img, 'Image failed. Check path and format.');
       if (!img.hasAttribute('alt') && !img.closest('[aria-hidden="true"],[role="presentation"],[role="none"]') && !img.ariaLabel && !img.hasAttribute('aria-labelledby'))
         review('alt', img, 'Describe the key detail. Use alt="" for decoration.');
     }
@@ -120,7 +120,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
       if (!(text(el) || el.title?.trim() || el.ariaLabel?.trim() || labelBy || el.alt ||
         (el.labels && Array.from(el.labels).some(text)) || el.querySelector('img[alt]:not([alt=""]),svg title,[aria-label]') ||
         el.matches('input[type="submit"],input[type="reset"],input[type="button"][value]')))
-        review('name', el, 'Check the accessible name in context.');
+        review('name', el, 'Check the accessible name.');
       if (!el.matches(':disabled,[aria-disabled="true"]') && el.matches(controls) &&
           el.tabIndex < 0 && !el.closest('[role="toolbar"],[role="menu"],[role="tablist"],[role="grid"],[role="radiogroup"]'))
         review('keyboard', el, 'Check keyboard access.');
@@ -131,11 +131,11 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
         hit(el, x + d * w, y) === expected && hit(el, x, y + d * h) === expected);
       if (inside && Math.min(r.width, r.height) >= 14 && css(el).pointerEvents !== 'none' &&
           el.checkVisibility({ opacityProperty: true }) && hit(el, x, y) === false && cross(r.width / 3, r.height / 3, false))
-        review('covered', el, 'Control appears covered. Check stacking and pointer events.');
+        review('covered', el, 'Covered control? Check stacking and pointer events.');
       if (width <= 390 && el.matches(controls) && Math.min(r.width, r.height) < 24 &&
           !el.matches('[type="radio"],[type="checkbox"]') &&
           !(inside && hit(el, x, y) && cross(11.5, 11.5, true)))
-        review('touch', el, 'Small target. Check tap area and spacing.');
+        review('touch', el, 'Check tap area and spacing.');
     }
   }
 
@@ -275,7 +275,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
         const pixels = ink.getImageData(advance - 16, 0, 48, 160).data;
         let area = 0;
         for (let i = 3; i < pixels.length; i += 4) if (pixels[i] > 128 && ++area >= 12)
-          return review('tracking', el, 'Check for touching letters at full size. Loosen tracking if needed.');
+          return review('tracking', el, 'If letters touch at full size, loosen tracking.');
       }
     }
   };
@@ -289,7 +289,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
         (Math.max(0, r.left) + Math.min(width, r.right)) / 2, (Math.max(0, r.top) + Math.min(height, r.bottom)) / 2))) continue;
     }
     if (page.scrollWidth <= page.clientWidth + 2 && cut(el, nodes))
-      review('cut-text', el, 'Text crosses the viewport. Check for clipped words or amounts.');
+      review('cut-text', el, 'Check for clipped words or amounts.');
     if (!checkpoint) {
       checkMenu(el, nodes);
       lettering(el, nodes);
@@ -392,7 +392,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
         if (left.height < .85 * em || Math.abs(left.y - right.y) > 1) continue;
         const gap = right.x - left.x + tracking;
         if (gap < .07 * em && gap < .36 * (gap - change)) {
-          review('word-gap', el, 'Words may touch. Check tracking and word spacing at full size.');
+          review('word-gap', el, 'If words touch, check tracking and word spacing.');
           tight = true;
         }
         break;
@@ -405,7 +405,18 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
     let at = el.textContent.search(/\d\s*(?:[mck]?m[²³]?|[km]?g|m[lL]|ms|px|ft|oz|mph|km\/h|Uhr|[€£%°]|°[CF])[.!?]?\s*$/u);
     // A wrapping span contributes an extra box of its own. Count visible lines of ink only.
     const tree = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    for (let node = tree.nextNode(); node; node = tree.nextNode()) {
+    nodes: for (let node = tree.nextNode(); node; node = tree.nextNode()) {
+      // The accessible name of a drawn wordmark can wrap at every letter
+      // in a clipped 1px box. Keep real text in inline and contents spans.
+      for (let p = node.parentElement; p !== el; p = p.parentElement) {
+        if (p.clientHeight > 2) continue;
+        const s = css(p);
+        if (s.display !== 'contents' && (s.clipPath === 'inset(50%)' ||
+            s.display !== 'inline' && ['hidden', 'clip'].includes(s.overflowY))) {
+          at -= node.length;
+          continue nodes;
+        }
+      }
       if (at >= 0 && at < node.length) {
         range.selectNodeContents(el);
         range.setStart(node, at);
