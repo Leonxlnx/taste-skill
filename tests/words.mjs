@@ -156,6 +156,11 @@ async function editor(tab,read) {
     get('phoneSize').value='333';
     get('phoneSize').dispatchEvent(new Event('input'));
     const size=get('phone').contentWindow.innerWidth;
+    const trigger=get('phone').contentDocument.querySelector('.ts-fold');
+    const menu=[trigger?.textContent,trigger?.hidden];
+    trigger?.click();
+    menu.push(get('phone').contentDocument.querySelectorAll(':popover-open > span').length);
+    trigger?.click();
     const enter=async value=>{
       get('title').value=value;
       get('title').dispatchEvent(new Event('input',{bubbles:true}));
@@ -179,12 +184,13 @@ async function editor(tab,read) {
     const feedback=[htmlNote,cssNote,rect.y===still.y&&rect.x===still.x];
     URL.createObjectURL=create;
     get('restore').click();
-    return {feedback,cleared:!note(),before,unfitted,size,disabled,after,unsafe,restored:heading('phone').textContent,
+    return {feedback,menu,cleared:!note(),before,unfitted,size,disabled,after,unsafe,restored:heading('phone').textContent,
       files:await Promise.all(saved.map(blob=>blob.text()))};
   },literal);
   assert.deepEqual(out.feedback,['Requested opening.html','Requested opening.css',true]);
   assert.ok(out.cleared);
   assert.equal(out.size,333);
+  assert.deepEqual(out.menu,['Menü',false,3]);
   assert.equal(out.before,words.title);
   assert.match(out.unfitted,/title/);
   assert.ok(out.disabled);
@@ -295,7 +301,7 @@ async function browser() {
       '--from','sentence',...flags,'--json']));
     assert.match(sample.start.cue,/System font preview/);
     const dir=join(root,sample.start.folder);
-    assert.deepEqual(fs.readdirSync(dir).sort(),['opening.css','opening.html','proof.html']);
+    assert.deepEqual(fs.readdirSync(dir).sort(),['menu.css','menu.js','opening.css','opening.html','proof.html']);
     const proof=fs.readFileSync(join(dir,'proof.html'),'utf8');
     assert.doesNotMatch(proof,/font\.css|OFL\.txt|Font license/);
     assert.match(proof,/Check again with your own font/);
@@ -316,6 +322,7 @@ async function browser() {
   const ledger=JSON.parse(result).picks[0];
   const fragment=fs.readFileSync(join(root,ledger.start.folder,'opening.html'),'utf8');
   assert.match(fragment,/>Page views by source<\/h1>/);
+  for(const name of ['menu.js','menu.css'])assert(!fs.existsSync(join(root,ledger.start.folder,name)));
   assert.ok(fs.existsSync(join(root,ledger.start.folder,'table.js')));
   console.log('ok - 14 page checks at 29 widths, six vertical type checks, editor, downloads, dashboard');
 }

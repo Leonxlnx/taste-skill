@@ -87,7 +87,7 @@ async function draw(name,id='horizon',at='low-left') {
 
 async function widths(tab,read,src,expected) {
   const html=read('opening.html')
-    .replace(/(<nav class="menu">)<!--.*?-->/,'$1<a href="#work">Arbeiten</a><a href="#info">Kontakt</a>')
+    .replace(/(<nav class="menu" data-ts-menu>)<!--.*?-->/,'$1<a href="#work">Arbeiten</a><a href="#info">Kontakt</a>')
     .replace(/(<div class="action">)<!--.*?-->/,'$1<button>Serie ansehen</button>')
     .replace(/(<div class="work">)<!--.*?-->/,'$1<img alt="" src="'+src+'">');
   const page='<!doctype html><style>body{margin:0}'+read('font.css')+read('opening.css')+'</style><body>'+html;

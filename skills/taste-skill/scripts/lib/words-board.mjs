@@ -37,7 +37,7 @@ async function edit(data, make, check, opening, isStill, decode, expose, action,
     const slot=frame.parentElement;
     const w=Number(get(id+'Size')), h=id==='wide'?900:844;
     pane.change.textContent=original.checked?'':result.patch+result.shade;
-    const {lines,broken,around,size:font}=pane.review(w,h);
+    const {lines,broken,around,size:font}=pane.review(w,h,true);
     const trouble=[...(broken?['title']:[]),...around];
     const used=Math.min(h,Math.ceil(pane.root.getBoundingClientRect().height));
     const size=item('actual').checked?1:Math.min(1,slot.clientWidth/w,slot.clientHeight/used);

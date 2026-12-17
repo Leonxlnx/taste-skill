@@ -29,7 +29,7 @@ export async function proofStarts(picks,files,words,tab,images,photos) {
     const scene=position||(id==='sightline'?id:undefined);
     const data={id,position,scene,desk:kind==='dashboard',type,words,widths,
       prints:printCount(id),size:images?.[i].size,photos:await photos?.(picks[i],file.fragment),
-      css:file.css, fragment:file.fragment, fontCSS:file.assets['font.css']};
+      navigation:file.assets['menu.css'],css:file.css, fragment:file.fragment, fontCSS:file.assets['font.css']};
     const {patch,after,shade}=await tab.evaluate(async ({data,src})=>{
       const proof=await globalThis.makeProof(data);
       if(src)await proof.material(src);

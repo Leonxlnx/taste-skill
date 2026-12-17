@@ -196,6 +196,10 @@ node "<skill>/scripts/style.mjs" dashboard "Studio room bookings and schedule co
 
 `--from` zieht einmal aus deiner Auswahl. Die Reihenfolge spielt dabei keine Rolle. Lies den genannten Leitfaden. Übernimm aus `.taste-skill/start/` die HTML-Struktur und die passenden CSS-Dateien. Setze die Steuerung und die Ergebnisse im Projekt um. Unter `.taste-skill/story/` findest du einen Ablauf mit Zuständen für das Dashboard. Für eine ganze Website sind es mindestens acht Abschnitte mit jeweils eigener Aufgabe.
 
+Auf einer statischen Website kannst du die Links direkt ins vorbereitete `nav` setzen. Binde `menu.css` und `menu.js` mit `defer` am Skript ein. Mit `rel="home"` bleibt der erste Link sichtbar. Den Text am Menüknopf kannst du im `nav` mit `data-ts-menu="Menü"` ändern.
+
+Auf dem Handy bleiben kurze Linkgruppen direkt erreichbar. Bei Platzmangel öffnet der Knopf dieselben Links in einer freien Spalte oder auf einer eigenen Fläche. Prüfe die Tastatur, Escape und die echten Sprungziele. Ohne JavaScript bleiben die Links sichtbar. In einer App kannst du die vorhandene Navigation beibehalten.
+
 Wenn das Layout einen Bereich für die Hauptaktion hat, bekommt der Link oder Button darin die Klasse `.ts-button`. Links führen zu einem Ziel, Buttons lösen etwas aus. Erkläre gesperrte Aktionen. Mit `--words` kann zum Text ein Detail passen, etwa eine Tür, die sich öffnet. Wenn die Aktion wechselt, entfernt die Vorschau ein unpassendes Symbol. Prüfe das Ergebnis auch im Projekt. Bei Bewegung bleibt die Beschriftung an Ort und Stelle.
 
 Eine einzelne Aktion lässt sich mit [Button press](skills/taste-skill/scripts/button.mjs) testen.

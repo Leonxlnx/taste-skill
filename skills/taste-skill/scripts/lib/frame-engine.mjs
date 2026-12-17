@@ -7,6 +7,7 @@ import { writeNew } from './files.mjs';
 import { reserve } from './style-folders.mjs';
 import { index, positions, canPlace, menus } from './style-catalogue.mjs';
 import { typeCSS, fontFiles } from './lettering-files.mjs';
+import { menuCSS, menuJS } from './navigation.mjs';
 import { buttonCSS } from './button-shapes.mjs';
 import { colorCSS } from './paint-css.mjs';
 import { siteFrames, scene } from './frame-sites.mjs';
@@ -17,7 +18,7 @@ const siteParts = {
   C:['context','p','Optional paragraph by the title'],
   W:['work','div','The actual subject or result'],
   S:['other','div','Related material'],
-  N:['menu','nav','Key destinations'],
+  N:['menu','nav','Direct links. To fold crowded rows, link menu.css and defer menu.js. Keep home first with rel=home.'],
   A:['action','div','One next step']
 };
 
@@ -64,7 +65,7 @@ export function frame(id, position, type, button) {
     const [cls,slot,note]=parts[k];
     const tag=id==='sampler'&&k==='W'?'taste-fan':slot;
     const pair=tall&&k==='W'?' For two views, mark sibling SVGs data-ts-wide and data-ts-tall. Share state and controls. Use unique IDs.':'';
-    return `  <${tag} class="${cls}"><!-- ${roles[k] || note}${pair}${k==='A'?hint:''} --></${tag}>`;
+    return `  <${tag} class="${cls}"${!desk&&k==='N'?' data-ts-menu':''}><!-- ${roles[k] || note}${pair}${k==='A'?hint:''} --></${tag}>`;
   };
   const nav = position ? positions[position][1] : direction.nav;
   const fragment = [
@@ -137,6 +138,7 @@ export async function startFrames(picks, refine) {
     const start=frame(id,position,type,button);
     if(palette)start.css+=colorCSS(palette.colors,'.ts-'+id,index.get(id).shape==='cover');
     const assets=type?fontFiles(type):{};
+    if(start.fragment.includes(' data-ts-menu>'))Object.assign(assets,{'menu.css':menuCSS,'menu.js':menuJS});
     if(id==='ledger-room')assets['table.js']=tableFocus;
     const files=id==='foldout'?['paper.css','paper.js']:id==='sampler'?['fan.js']:[];
     for(const name of files){

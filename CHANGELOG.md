@@ -6,6 +6,8 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 ## 2.6.0 - unreleased
 
+- Keep short navigation visible on phones and fold crowded rows into a native popover. Public starts include optional `menu.css` and `menu.js`. The title still fits against the static links.
+
 - Make lettering for a short public name with `cast.mjs`. Get a transparent WebP in chrome, lacquer, glass or wool. The first three can follow light from a pointer.
 
 - Give the main action a shape that fits the label. For example, a ticket stub can bend when pressed. Dashboard controls stay quiet. Each opening with an action includes one treatment as plain CSS.

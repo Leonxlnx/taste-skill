@@ -31,7 +31,7 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0;
+  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0;
   assert(bytes.length < 637600, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
@@ -83,6 +83,8 @@ try {
         words += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^assets\/paper\/paper\.(js|css)$/.test(filename.slice(prefix.length + 1)))
         paper += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/navigation.mjs')
+        nav += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/assets/fan/fan.js')
         fan += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/(?:lib\/)?aperture(?:-(?:mask|plate|studio))?\.mjs$/.test(filename.slice(prefix.length + 1)))
@@ -119,9 +121,10 @@ try {
   assert(buttons > 0 && buttons < 6000, 'button selection and interactions, ' + buttons + ' bytes');
   assert(press > 0 && press < 12000, 'standalone button editor, ' + press + ' bytes');
   assert(casts > 0 && casts < 25000, 'optional cast letters and editor, ' + casts + ' bytes');
-  assert(bytes.length - casts < 612600, 'archive without cast lettering');
-  assert(bytes.length - casts - press < 600600, 'archive without the standalone button editor');
-  const base = bytes.length - letters - buttons - press - casts;
+  assert(nav > 0 && nav < 4100, 'optional mobile menu, ' + nav + ' bytes');
+  assert(bytes.length - nav - casts < 612600, 'archive without cast lettering');
+  assert(bytes.length - nav - casts - press < 600600, 'archive without the standalone button editor');
+  const base = bytes.length - nav - letters - buttons - press - casts;
   assert(base < 498600, 'archive without headline and button tools, ' + base + ' bytes');
   assert(base - aperture < 479600, 'archive without aperture, ' + (base-aperture) + ' bytes');
   assert(base - aperture - paper < 474000, 'archive without the paper component');
@@ -255,6 +258,8 @@ try {
   assert(picked.every(row => entries.has(name + '/' + row.guide)));
   for (const {start,button} of picked) {
     assert(button);
+    assert.match(fs.readFileSync(path.join(root,start.folder,'menu.css'),'utf8'), /ts-routes/);
+    assert.match(fs.readFileSync(path.join(root,start.folder,'menu.js'),'utf8'), /popoverTargetElement/);
     assert.match(fs.readFileSync(path.join(root,start.folder,'opening.css'),'utf8'),/\.ts-button:focus-visible/);
     assert.match(fs.readFileSync(path.join(root,start.folder,'opening.html'),'utf8'), /class="ts-horizon"/);
     assert.match(fs.readFileSync(path.join(root,start.folder,'opening.css'),'utf8'), /@media/);

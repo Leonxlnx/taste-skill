@@ -74,6 +74,7 @@ for (const file of [
   'scripts/lib/lettering.mjs','scripts/lib/lettering-files.mjs', 'scripts/lib/lettering-ink.mjs',
   'scripts/lib/words-fit.mjs', 'scripts/lib/words-board.mjs', 'scripts/lib/words-source.mjs',
   'assets/paper/paper.css', 'assets/paper/paper.js', 'assets/fan/fan.js',
+  'scripts/lib/navigation.mjs',
   'scripts/lib/frame-engine.mjs', 'scripts/lib/frame-sites.mjs', 'scripts/lib/frame-desk.mjs',
   'scripts/lib/style-random.mjs', 'scripts/lib/style-type.mjs', 'scripts/lib/style-picture.mjs',
   'scripts/lib/style-catalogue.mjs', 'scripts/lib/style-history.mjs',

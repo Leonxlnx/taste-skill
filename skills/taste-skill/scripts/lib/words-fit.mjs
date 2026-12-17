@@ -1,4 +1,5 @@
 import './help.mjs';
+import { routes } from './navigation.mjs';
 import { proofScript } from './lettering-ink.mjs';
 
 export const widths = [320,360,390,430,540,650,760,761,820,900,901,1024,1280,1440,1920];
@@ -44,8 +45,8 @@ export function checkWords(input) {
 
 // Runs in a blank local frame, both in the editor and in a headless check.
 // The only markup and styles here come from frame-engine, never the copy file.
-export const makeProof=proofScript(render);
-async function render(source, view, ink, fit) {
+export const makeProof=proofScript(render,routes);
+async function render(source, view, ink, fit, fold) {
   const {id, desk, css, fontCSS, fragment} = source;
   const frame = view || document.createElement('iframe');
   await new Promise(resolve=>{
@@ -63,6 +64,7 @@ async function render(source, view, ink, fit) {
   };
   style('html{scrollbar-width:none}.title>.line{display:block}img{height:auto}.action span,.actions span{display:inline-block;max-width:100%;padding:.75rem 1rem;border:1px solid;box-sizing:border-box}');
   if(fontCSS)style(fontCSS);
+  if(source.navigation)style(source.navigation);
   const base = style(css), change = style('');
   doc.body.innerHTML = fragment;
   const root = doc.querySelector('section'), title = root.querySelector('.title');
@@ -74,6 +76,7 @@ async function render(source, view, ink, fit) {
     to.append(span);
     return span;
   };
+  let arrange;
   function supply({title:name, lang, context, menu:labels, action:next}) {
     doc.documentElement.lang = lang || '';
     const [a,b] = name.split('\n');
@@ -85,6 +88,7 @@ async function render(source, view, ink, fit) {
     if (menu) {
       menu.replaceChildren();
       for (const label of labels || []) add(menu,label);
+      if(view&&source.navigation)arrange=fold(menu,true);
     }
     if (info) info.textContent = context || '';
     if (action) {
@@ -171,8 +175,10 @@ async function render(source, view, ink, fit) {
     }
     return {broken,lines:lines.size,size:parseFloat(win.getComputedStyle(el).fontSize)};
   }
-  function review(width,height) {
+  // Fit the static links first, even if the editor can fold the menu.
+  function review(width,height,compact) {
     resize(width,height);
+    if(compact)arrange?.();
     const report=inspect();
     const boxes=[title.getBoundingClientRect()];
     const around=[];

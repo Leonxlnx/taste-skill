@@ -103,6 +103,6 @@ function fit({title,inspect,resize,size,limit,stop,axis},rows) {
 }
 
 // Both the offline editor and the command run this exact code in a blank tab.
-export function proofScript(render) {
-  return `((draw,ink,fit)=>(source,view)=>draw(source,view,ink,fit))(${render},${leading},${fit})`;
+export function proofScript(render,fold) {
+  return `((draw,ink,fit,fold)=>(source,view)=>draw(source,view,ink,fit,fold))(${render},${leading},${fit},${fold})`;
 }
