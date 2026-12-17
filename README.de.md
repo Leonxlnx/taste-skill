@@ -17,6 +17,33 @@
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-view-24292f?style=flat" alt="Changelog" /></a>
 </p>
 
+**Taste Skill 2.6** hilft deinem Coding-Agenten, Websites, Portfolios und Dashboards zu gestalten und umzusetzen. Aus deinem Briefing und deinen Bildern entwickelt er ein Layout, schreibt die Texte und prüft das Ergebnis im Browser.
+
+```sh
+npx skills add Leonxlnx/taste-skill --skill design-taste-frontend
+```
+
+<p align="center">
+  <img src="examples/v2.6/launch/tracewell.webp" width="49%" alt="Tracewell mit einer Frage zur Antwortzeit und einer gefalteten Glasform" />
+  <img src="examples/v2.6/launch/rimshot.webp" width="49%" alt="Drumcomputer Rimshot mit eigenem Schriftzug und oranger Wellenform" /><br />
+  <img src="examples/v2.6/launch/late-rally.webp" width="49%" alt="Tischtennisabend Late Rally mit einer gezeichneten Figur auf blauem Grund" />
+  <img src="examples/v2.6/launch/haus-august.webp" width="49%" alt="Gästehaus Haus August zwischen zwei Fotos der Innenräume" />
+</p>
+
+<details>
+<summary>Mobile Ansichten</summary>
+
+<p align="center">
+  <img src="examples/v2.6/launch/tracewell-phone.webp" width="24%" alt="Tracewell mit einer Frage zur Antwortzeit und einer gefalteten Glasform" />
+  <img src="examples/v2.6/launch/rimshot-phone.webp" width="24%" alt="Drumcomputer Rimshot mit eigenem Schriftzug und oranger Wellenform" />
+  <img src="examples/v2.6/launch/late-rally-phone.webp" width="24%" alt="Tischtennisabend Late Rally mit einer gezeichneten Figur auf blauem Grund" />
+  <img src="examples/v2.6/launch/haus-august-phone.webp" width="24%" alt="Gästehaus Haus August zwischen zwei Fotos der Innenräume" />
+</p>
+
+</details>
+
+[Animation, Prompts und Bildnachweise](examples/v2.6/launch/README.md) · [Installation](#installation) · [Taste Copywriting](skills/taste-copywriting/SKILL.md)
+
 <p align="center">
   <a href="https://tastecode.dev">
     <picture>
@@ -60,40 +87,11 @@
 
 <p align="center"><sub><a href="https://github.com/sponsors/Leonxlnx">Sponsor werden</a></sub></p>
 
-**Taste Skill 2.6** ist ein Design-Skill für Websites, Landingpages, Produktseiten, Portfolios und Web-Dashboards. Der Agent entwickelt aus dem Briefing eine Gestaltungsidee, setzt sie im vorhandenen Projekt um und prüft das Ergebnis im Browser. [Anleitung für den Agenten](skills/taste-skill/SKILL.md)
-
-**Probier die Druckwerkstatt und den Tischkalender aus.** In den [Beispielen für 2.6](examples/v2.6/README.md) kannst du zwei Druckfarben ausrichten oder die Papierscheiben auf dein Wunschdatum drehen. Die vier Screenshots zeigen funktionierende Seiten aus den Tests.
-
-<table>
-  <tr>
-    <td width="50%"><img src="examples/v2.6/ink.jpg" alt="Druckwerkstatt mit zwei Fischen und einem Regler für den Farbversatz" /></td>
-    <td width="50%"><img src="examples/v2.6/exit.jpg" alt="Portfolio mit einem Wegweiser über der Bibliothekstreppe" /></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="examples/v2.6/rail.jpg" alt="Garderobe aus Buche mit Klapphaken und blauem Schal" /></td>
-    <td width="50%"><img src="examples/v2.6/audio.jpg" alt="Vergleich der Starts und Abschlüsse an den Audiostationen eines Museums" /></td>
-  </tr>
-</table>
-
-<details>
-<summary>Beispiele aus früheren v2-Tests</summary>
-
-<table>
-  <tr>
-    <td width="50%"><img src="examples/v2/coffee-storefront.webp" alt="Seite eines Cafés mit einem gezeichneten Schaufenster als Hero" /></td>
-    <td width="50%"><img src="examples/v2/night-dates.webp" alt="Seite einer Techno-Nacht, deren Termine in eine Archivfotografie gesetzt sind" /></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="examples/v2/coffee-roast.webp" alt="Abschnitt der Café-Seite, der die Röstung in vier Fotografien zeigt" /></td>
-    <td width="50%"><img src="examples/v2/coffee-questions.webp" alt="Fragen der Café-Seite als gestapelte Karteikarten" /></td>
-  </tr>
-</table>
-
-Die Fotografien sind echt, stammen aus offenen Archiven und werden vom Skill mit Quellenangabe versehen ([Bildnachweise](examples/v2/CREDITS.md)). Sieh dir den [Launch-Film](https://github.com/Leonxlnx/taste-skill/releases/tag/v2.0.0) an.
-
-</details>
-
 ## Version 2.6 ausprobieren
+
+**Beispiel für einen Prompt**
+
+> Bau mit Taste Skill eine Website für unseren Tischtennisabend am Freitag in Manchester. Zeig Neulingen, wann es losgeht und was sie mitbringen müssen. Die Buchung soll auf dem Handy einfach sein. Nutze das angehängte Plakat.
 
 Du kannst [den Skill für deinen Agenten installieren](#installation) oder eine ZIP-Datei herunterladen und lokal entpacken.
 
@@ -181,6 +179,9 @@ Du hast den Skill schon? Führe den Installationsbefehl einfach erneut aus; der 
 ## So funktioniert 2.6
 
 Beschreibe, was jemand auf der Seite tun soll. Ein Tonstudio braucht für seinen Belegungsplan ein `dashboard`, für die Vermietung der Räume eine Seite vom Typ `place`. Weitere Typen sind `product`, `software`, `portfolio` und `site`. Führe die passenden Befehle im Projektordner aus. Ersetze `<skill>` durch den Pfad zum Skill.
+
+<details>
+<summary>Befehle, Designwerkzeuge und Prüfungen im Browser</summary>
 
 ```bash
 node "<skill>/scripts/look.mjs" --assets images
@@ -289,6 +290,8 @@ Mit `--at 320` kannst du die schmalste Standardansicht wiederholen. Nach der Auf
 Mit `--cover 1:15,10,75,90` siehst du, wie sich Bild 1 zuschneiden lässt. Gib links, oben, rechts und unten jeweils die Position des Motivrandes in Prozent an. `--full` zeigt den Seitenverlauf in `page.jpg`, `--edges` prüft die Breiten direkt an den CSS-Breakpoints. Mit `--against pfad/zu/report.json` vergleichst du den Aufbau zweier Seiten.
 
 Öffne in `.taste-skill/look/` die Vorschau `sources.jpg` vor dem Entwurf. Prüfe danach `story.jpg`, `desktop.jpg`, `phone.jpg` und `report.json`. `--quick` prüft Desktop und Smartphone, `--strip` zeigt mehr Scrollpositionen. Für lokale HTML-Prototypen ohne Netzwerkzugriff oder echte Transaktionen kannst du bis zu drei Abläufe mit je einem `--task steps.json` prüfen. Mit `--motion task` kannst du einen Ablauf ohne `reopen` als WebP aufzeichnen. [Beispiel für einen Ablauf](README.md#try-a-local-interaction) · [Testberichte](tests/field/pilot.md)
+
+</details>
 
 ## Optionale Werkzeuge im vollständigen Kit
 

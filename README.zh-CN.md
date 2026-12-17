@@ -17,6 +17,33 @@
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-view-24292f?style=flat" alt="更新日志" /></a>
 </p>
 
+**Taste Skill 2.6** 帮助编程智能体设计和搭建网站、作品集和仪表板。提供需求和素材后，智能体会选择布局、撰写文案，并在浏览器中检查效果。
+
+```sh
+npx skills add Leonxlnx/taste-skill --skill design-taste-frontend
+```
+
+<p align="center">
+  <img src="examples/v2.6/launch/tracewell.webp" width="49%" alt="Tracewell 用折叠玻璃图形搭配关于请求耗时的问题" />
+  <img src="examples/v2.6/launch/rimshot.webp" width="49%" alt="带有定制字标和橙色波形的 Rimshot 鼓机" /><br />
+  <img src="examples/v2.6/launch/late-rally.webp" width="49%" alt="蓝色球场上带有手绘角色的 Late Rally 乒乓球活动页" />
+  <img src="examples/v2.6/launch/haus-august.webp" width="49%" alt="两张室内照片之间展示 Haus August 民宿名称" />
+</p>
+
+<details>
+<summary>查看手机版</summary>
+
+<p align="center">
+  <img src="examples/v2.6/launch/tracewell-phone.webp" width="24%" alt="Tracewell 用折叠玻璃图形搭配关于请求耗时的问题" />
+  <img src="examples/v2.6/launch/rimshot-phone.webp" width="24%" alt="带有定制字标和橙色波形的 Rimshot 鼓机" />
+  <img src="examples/v2.6/launch/late-rally-phone.webp" width="24%" alt="蓝色球场上带有手绘角色的 Late Rally 乒乓球活动页" />
+  <img src="examples/v2.6/launch/haus-august-phone.webp" width="24%" alt="两张室内照片之间展示 Haus August 民宿名称" />
+</p>
+
+</details>
+
+[动效、提示词和图片来源](examples/v2.6/launch/README.md) · [安装方式](#安装) · [Taste Copywriting](skills/taste-copywriting/SKILL.md)
+
 <p align="center">
   <a href="https://tastecode.dev">
     <picture>
@@ -60,40 +87,11 @@
 
 <p align="center"><sub><a href="https://github.com/sponsors/Leonxlnx">成为赞助者</a></sub></p>
 
-**Taste Skill 2.6** 是一款前端设计技能，适用于网站、落地页、产品页、作品集和网页仪表板。智能体根据需求提出设计思路，在项目现有的技术栈中实现，并在浏览器中检查效果。[智能体使用说明](skills/taste-skill/SKILL.md)
-
-**试试海报印刷工坊和台历。** 打开 [2.6 示例](examples/v2.6/README.md)，给双色海报套准，或转动台历上的纸盘来设置日期。下方四张截图来自开发测试中实际构建的网站。
-
-<table>
-  <tr>
-    <td width="50%"><img src="examples/v2.6/ink.jpg" alt="印有两条鱼的海报和调整套印位置的滑块" /></td>
-    <td width="50%"><img src="examples/v2.6/exit.jpg" alt="导视设计作品集中的图书馆楼梯指示牌" /></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="examples/v2.6/rail.jpg" alt="挂着蓝色围巾的山毛榉折叠衣帽架" /></td>
-    <td width="50%"><img src="examples/v2.6/audio.jpg" alt="博物馆语音导览的播放次数和完整收听次数对比" /></td>
-  </tr>
-</table>
-
-<details>
-<summary>早期 v2 版本的示例</summary>
-
-<table>
-  <tr>
-    <td width="50%"><img src="examples/v2/coffee-storefront.webp" alt="以手绘店面作为首屏的咖啡店页面" /></td>
-    <td width="50%"><img src="examples/v2/night-dates.webp" alt="把日期嵌入档案照片的科技舞曲之夜页面" /></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="examples/v2/coffee-roast.webp" alt="用四张照片展示烘焙过程的咖啡店页面板块" /></td>
-    <td width="50%"><img src="examples/v2/coffee-questions.webp" alt="把常见问题做成层叠索引卡的咖啡店页面" /></td>
-  </tr>
-</table>
-
-这些照片都是真实的，来自开放档案库，并由该 skill 标注了出处（[图片来源](examples/v2/CREDITS.md)）。观看[发布短片](https://github.com/Leonxlnx/taste-skill/releases/tag/v2.0.0)。
-
-</details>
-
 ## 试用 2.6
+
+**提示词示例**
+
+> 用 Taste Skill 为我们在曼彻斯特举办的周五乒乓球之夜做一个网站。让第一次参加的人一眼看出几点到、要带什么，方便他们用手机预约。请用我附上的海报。
 
 你可以[为智能体安装技能](#安装)，也可以下载 ZIP 文件并在本地解压。
 
@@ -182,6 +180,9 @@ pi install git:github.com/Leonxlnx/taste-skill
 
 先说明用户需要完成的任务。例如，录音棚内部的预约管理界面用 `dashboard`，对外介绍场地租赁的页面用 `place`。其他类型包括 `product`、`software`、`portfolio` 和 `site`。在项目目录中将 `<skill>` 替换为技能目录的路径，按需运行命令。
 
+<details>
+<summary>命令、设计工具和浏览器检查</summary>
+
 ```bash
 node "<skill>/scripts/look.mjs" --assets images
 node "<skill>/scripts/style.mjs" dashboard "Studio room bookings and schedule conflicts" --media data
@@ -208,6 +209,8 @@ node "<skill>/scripts/look.mjs" index.html --kind dashboard
 用 `--cover 1:15,10,75,90` 预览第一张图的裁切效果。四个百分数依次表示主体左、上、右、下边界的位置。`--full` 在 `page.jpg` 中展示页面的整体布局，`--edges` 检查 CSS 断点附近的宽度，`--against 路径/report.json` 比较两个页面的构图。
 
 排版前先查看 `.taste-skill/look/` 中的 `sources.jpg`。完成后查看同一目录里的 `story.jpg`、`desktop.jpg`、`phone.jpg` 和 `report.json`。`--quick` 检查桌面和手机视图，`--strip` 会截取更多滚动位置。对于不会执行真实操作的离线 HTML 原型，可以为每条流程指定一次 `--task steps.json`，一次最多检查三条流程。加上 `--motion task` 可将一条不含 `reopen` 的流程录制为 WebP。[流程示例](README.md#try-a-local-interaction) · [测试结果](tests/field/pilot.md)
+
+</details>
 
 ## 完整工具包中的可选工具
 

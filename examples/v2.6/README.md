@@ -1,5 +1,7 @@
 # Five projects from Taste Skill 2.6 trials
 
+Looking for the video examples? [See Rimshot, Tracewell, Late Rally, Haus August and Screen Door](launch/README.md).
+
 These are browser screenshots of working sites for fictional clients. We selected five examples from development. Each agent received a brief, a direction from `direct.mjs`, the design and writing instructions, and a local typeface. The drawings are made in code. The examples stay outside the portable packages.
 
 ## Try both demos offline
