@@ -153,6 +153,7 @@ export function mount(mark,script,payload) {
   watch.observe(mark);
   media.addEventListener('change',change);
   document.addEventListener('visibilitychange',change);
+  return dispose;
 }
 
 // The worker contains only the three fixed functions below. Its input

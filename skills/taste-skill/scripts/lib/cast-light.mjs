@@ -14,7 +14,7 @@ export function lightStudio() {
     return a;
   }
   function paper(w,h) {
-    const canvas=document.createElement('canvas');
+    const canvas=globalThis.document?document.createElement('canvas'):new OffscreenCanvas(w,h);
     canvas.width=w;
     canvas.height=h;
     const g=canvas.getContext('2d');
@@ -24,8 +24,8 @@ export function lightStudio() {
 
   // Precompute a reflection for each possible surface normal. Sampling
   // one small image is cheap enough for the interactive version too.
-  function sphere({material,color}) {
-    const n=896, {b,finish}=paper(n,n);
+  function sphere({material,color},n=896) {
+    const {b,finish}=paper(n,n);
     const [red,green,blue]=rgb(color);
     for(let i=0,k=0;i<n*n;i++,k+=4) {
       const tx=((i%n+.5)/n-.5)*1.8,ty=(((i/n|0)+.5)/n-.5)*1.8;

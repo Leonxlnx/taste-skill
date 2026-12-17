@@ -16,7 +16,8 @@
   --width 720..2400 target pixels, default 1600
   --motion follows a pointer over reflective finishes. Wool stays still.
   --json prints paths and sizes
-  Open the proof from .taste-skill/cast/. Check the word at phone size.
+  Use Chrome or Edge to edit. Open index.html under .taste-skill/cast/ to adjust and download the result.
+  Check proof.html at phone size.
   Use mark.html inside your heading with cast.css and the transparent WebP.
   For moving light add the generated script once with defer after the mark.
 */
@@ -27,8 +28,9 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { reserve } from './lib/style-folders.mjs';
 import { writeNew } from './lib/files.mjs';
+import { castBoard } from './lib/cast-board.mjs';
 import { pictureLab } from './lib/style-picture.mjs';
-import { castFonts,castEngine,printTools } from './lib/cast-source.mjs';
+import { castFonts,castEngine,printTools,printHTML } from './lib/cast-source.mjs';
 
 export async function renderCast(tab,settings) {
   const tools=printTools();
@@ -45,23 +47,6 @@ export async function renderCast(tab,settings) {
   return result;
 }
 
-export function printHTML(recipe,files,w,h) {
-  const script=Object.keys(files).find(key=>key.endsWith('.js'));
-  return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Letter proof</title>
-<link rel="stylesheet" href="cast.css">
-<style>
-body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: ${recipe.paper}; }
-h1 { margin: 0; width: min(91vw, ${+(88*w/h).toFixed(2)}svh); font: bold 10vw/1 system-ui, sans-serif; text-align:center; }
-</style></head>
-<body><h1>${files['mark.html'].trim()}</h1>
-${script?'<script defer src="'+script+'"></script>':''}
-</body></html>
-`;
-}
-
 export async function cast(title,options={}) {
   const tools=printTools();
   const recipe=tools.recipe(title,options);
@@ -70,6 +55,7 @@ export async function cast(title,options={}) {
   const files=tools.files(recipe,proof);
   const image=Object.keys(files).find(key=>key.endsWith('.webp'));
   const script=Object.keys(files).find(key=>key.endsWith('.js'));
+  files['index.html']=castBoard(recipe,proof);
   files['proof.html']=printHTML(recipe,files,w,h);
   const folder=reserve(join('.taste-skill','cast',recipe.material));
   for(const [key,value]of Object.entries(files))writeNew(join(folder,key),value);
@@ -87,7 +73,7 @@ if(import.meta.main??(process.argv[1]&&existsSync(process.argv[1])&&realpathSync
     const result=await cast(positionals[0],values);
     if(values.json)console.log(JSON.stringify(result));
     else {
-      console.log(result.folder+'/proof.html   '+result.width+' × '+result.height);
+      console.log(result.folder+'/index.html   '+result.width+' × '+result.height);
       console.log('Use mark.html inside a heading. Include cast.css and '+result.image+'.');
       if(result.script)console.log('For moving light load '+result.script+' with defer. Keep the still.');
     }

@@ -89,7 +89,7 @@ export function surface() {
 }
 
 export function imprint({title,weight,tracking,width,material,round,depth},face,blur) {
-  const canvas=document.createElement('canvas');
+  const canvas=globalThis.document?document.createElement('canvas'):new OffscreenCanvas(1,1);
   const g=canvas.getContext('2d',{willReadFrequently:true});
   function set(px) {
     g.font=weight+' '+px+'px '+face;

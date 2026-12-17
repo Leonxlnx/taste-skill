@@ -19,7 +19,7 @@ export function castTools(kit={}) {
   const finishes={
     chrome:['wide','#eaf1ff','#153bdb',24,91],
     lacquer:['rounded','#ec3116','#ffe3cc',71,100],
-    glass:['solid','#3431c2','#e4ddff',83,117],
+    glass:['solid','#087255','#d8fae8',83,117],
     wool:['condensed','#eae60f','#211f25',68,96]
   };
   // Bundled family, weight, tracking in thousandths, width master.
@@ -62,46 +62,49 @@ export function castTools(kit={}) {
   }
 
   const bytes=b64=>Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
-  function webp(canvas,q) {
-    const url=canvas.toDataURL('image/webp',q);
+  async function webp(canvas,q) {
+    const url=canvas.toDataURL?canvas.toDataURL('image/webp',q):
+      new FileReaderSync().readAsDataURL(await canvas.convertToBlob({type:'image/webp',quality:q}));
     if(!url.startsWith('data:image/webp;base64,'))throw Error('Use Chrome or Edge for WebP export.');
     return url.slice(23);
   }
-  async function render(settings,font) {
+  async function render(settings,font,sample=false) {
     const opts=recipe(settings.title,settings);
+    if(sample)opts.width=168;
     const {title,depth,weight,stretch,light,motion,material}=opts;
     const variations='"wght" '+weight+(stretch?', "wdth" '+stretch:'');
     const face=await new FontFace('CastFace',bytes(font),{weight:String(weight),variationSettings:variations}).load();
     const tool=kit.surface();
-    document.fonts.add(face);
+    const list=globalThis.document?.fonts||globalThis.fonts;
+    list.add(face);
     let ink;
     try { ink=kit.imprint(opts,'CastFace',tool.blur); }
-    finally { document.fonts.delete(face); }
+    finally { list.delete(face); }
     const {w,h,px}=ink;
     const map=tool.relief(ink);
     const studio=kit.lightStudio();
     let canvas,assets;
     if(material==='wool')canvas=studio.wool(map,opts);
     else {
-      const chart=studio.sphere(opts);
+      const chart=studio.sphere(opts,sample?208:896);
       const n=chart.width;
       const g=chart.getContext('2d');
       if(motion) {
-        const atlas=webp(chart,.94);
+        const atlas=await webp(chart,.94);
         // Match the exact chart the worker will decode.
         const bmp=await createImageBitmap(new Blob([bytes(atlas)],{type:'image/webp'}));
         g.clearRect(0,0,n,n);
         g.drawImage(bmp,0,0);
         bmp.close();
-        assets={w,h,depth,px,light,atlas,mask:webp(studio.mask(ink),.85)};
+        assets={w,h,depth,px,light,atlas,mask:await webp(studio.mask(ink),.85)};
       }
       const b=g.getImageData(0,0,n,n).data;
-      canvas=document.createElement('canvas');
+      canvas=globalThis.document?document.createElement('canvas'):new OffscreenCanvas(w,h);
       canvas.width=w;
       canvas.height=h;
       kit.expose(map,canvas,{w:n,b},light)();
     }
-    const still=webp(canvas,material==='wool'?.82:.94);
+    const still=await webp(canvas,material==='wool'?.82:.94);
     return {w,h,still,assets};
   }
   function files(settings,proof) {
@@ -124,10 +127,8 @@ export function castTools(kit={}) {
 .ts-cast > span { position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
 .ts-cast > canvas { height: 100%; position: absolute; inset: 0; pointer-events: none; }
 .ts-cast > canvas[hidden] { display: none; }
-.ts-cast > canvas:not([hidden]) + img { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .ts-cast > canvas { display: none; }
-  .ts-cast > canvas:not([hidden]) + img { opacity: 1; }
 }
 @media (forced-colors: active), print {
   .ts-cast { display: inline; color: CanvasText; background: Canvas; }
@@ -139,11 +140,33 @@ export function castTools(kit={}) {
     if(motion)out[id+'.js']=kit.lightScript(id,assets,kit.surface,kit.expose,kit.lamp,kit.mount);
     return out;
   }
-  return {recipe,render,files,cuts,finishes};
+  function preview(mark,assets) {
+    if(!assets)return;
+    const script='('+kit.lamp+')('+kit.surface+','+kit.expose+');';
+    return kit.mount(mark,script,assets);
+  }
+  return {recipe,render,files,cuts,finishes,preview};
 }
 
 export const printTools=()=>castTools({surface,imprint,lightStudio,expose,lamp,mount,lightScript});
 export function castEngine() {
   const parts={surface,imprint,lightStudio,expose,lamp,mount,lightScript};
   return '('+castTools+')({'+Object.entries(parts).map(([k,fn])=>k+':'+fn).join(',\n')+'})';
+}
+
+export function printHTML(recipe,files,w,h) {
+  const script=Object.keys(files).find(key=>key.endsWith('.js'));
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter proof</title>
+<link rel="stylesheet" href="cast.css">
+<style>
+body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: ${recipe.paper}; }
+h1 { margin: 0; width: min(91vw, ${+(88*w/h).toFixed(2)}svh); font: bold 10vw/1 system-ui, sans-serif; text-align:center; }
+</style></head>
+<body><h1>${files['mark.html'].trim()}</h1>
+${script?'<script defer src="'+script+'"></script>':''}
+</body></html>
+`;
 }

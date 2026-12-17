@@ -25,6 +25,7 @@ jobs:
           node tests/button.mjs --no-browser
           node tests/button-board.mjs --no-browser
           node tests/cast.mjs --no-browser
+          node tests/cast-board.mjs --no-browser
           node tests/frame.mjs --no-browser
           node tests/paper.mjs --no-browser
           node tests/fan.mjs --no-browser
