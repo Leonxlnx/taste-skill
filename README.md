@@ -286,7 +286,7 @@ node "<skill>/scripts/button.mjs" "Apply changes" --kind dashboard --style key -
 
 Open the new `.taste-skill/button/<shape>/index.html`. **Live** responds to your pointer or keyboard. Links stay in the preview. **Hover** and **Pressed** let you scrub the actual CSS transition when your browser allows motion. If the surface blends into the background, the editor adjusts the color and shows the value it used. Test it against the real page, especially over a photo.
 
-Try `Read the story`, `Download PDF`, `Compare runs` or `Get directions` with **Auto**. Watch [what moves](tests/field/gestures.md#a-gesture-that-belongs-to-the-action) and check the meaning with the effect turned off. Use `book`, `tray`, `compare` or `route` with `--style` to request one directly.
+Try `Read the story`, `Download PDF`, `Compare runs`, `Pick your inks` or `Get directions` with **Auto**. Watch [what moves](tests/field/gestures.md#a-gesture-that-belongs-to-the-action) and check the meaning with the effect turned off. Use `book`, `tray`, `compare`, `swatch` or `route` with `--style` to request one directly.
 
 For a film link, try `--style iris`. `splice` cuts across the frame and `curtain` opens in the middle. These three styles use one `span` around the text. Keep it when changing the label. The [pixel test](tests/field/button-ink.mjs) compares the letters with a plain label while the colors switch. See the [public site study](tests/field/gestures.md) for what prompted the test.
 

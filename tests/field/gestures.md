@@ -48,8 +48,11 @@ We used that difference in scale to try two approaches. A small action can move 
 | --- | --- |
 | Download PDF | The paper lifts and slips into the tray. |
 | Compare runs | The divider moves with the two exposed areas. |
+| Pick your inks | Two swatches spread on one pivot and close when pressed. |
 | Anreise planen | The map unfolds under the pin. |
 | Read the story | The spine stays fixed while the ribbon pulls down. |
+
+For a colour picker, notice how the pages of a [RAL K7 fan deck](https://shop.ral-farben.de/de/produktwelt/ral-classic/ral-k7.html) move around a fixed point. At button size keep just the joint and one division on each strip.
 
 The label has to make sense with every effect removed. A story about train tickets still calls for a reading action. A page about books can have a download link. Keep a generic label such as “Learn more” plain.
 

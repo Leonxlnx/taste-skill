@@ -15,6 +15,9 @@ export function actionPress(fill,shape,firm,down){
   }
 
 
+  // Swatch leaves share a punched pivot. Only their angle changes.
+  const strip='width: .64em; height: 1.38em; left: 1.39em; top: calc(50% - .69em); border-radius: .1em; transform-origin: 50% 78%; background: radial-gradient(circle at 50% 78%, '+fill+' .07em, transparent .095em), linear-gradient(currentColor 32%, '+fill+' 32% 40%,currentColor 40%); box-shadow: 0 0 0 .065em '+fill+';';
+  const turn=a=>'transform: rotate('+a+'deg);';
   const card='linear-gradient('+fill+' 0 0) 30% 42% / 59% .07em no-repeat, linear-gradient('+fill+' 0 0) 22% 64% / 46% .08em no-repeat, currentColor;';
   const cut=y=>'clip-path: polygon(0 0,68% 0,100% 26%,100% '+y+'%,0 '+y+'%);';
   const map='clip-path: polygon(0 21%,29% 4%,29% 78%,0 95%,0 21%,35% 4%,65% 22%,65% 96%,35% 78%,35% 4%,71% 21%,100% 4%,100% 78%,71% 95%,71% 21%,35% 4%);';
@@ -80,6 +83,10 @@ export function actionPress(fill,shape,firm,down){
       sub:'width: .1em; height: 1.4em; right: 1.97em; top: calc(50% - .7em); background: currentColor; box-shadow: 0 0 0 .096em '+fill+';',
       hover:'background-size: 70% 100%;',lift:'transform: translateX(.4em);',
       press:'background-size: 50% 100%; transform: scaleY(.92);',push:'transform: translateX(.17em) scaleY(.85);'
+    },
+    swatch:{direct:true,radius:'1.56em',icon:'3.4em',
+      face:strip+turn(-28),sub:strip+turn(13),
+      hover:turn(-39),lift:turn(39),press:turn(0),push:turn(0)
     },
     route:{direct:true,radius:'.74em',icon:'3.36em',
       face:'width: 1.42em; left: 1.12em; top: calc(50% - .4em); height: 1.08em; background: currentColor; '+map+' transform: scaleX(.82);',

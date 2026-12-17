@@ -9,7 +9,7 @@ import { buttonCSS } from '../../skills/taste-skill/scripts/lib/button-shapes.mj
 import { purpose } from '../../skills/taste-skill/scripts/lib/button-fit.mjs';
 import { pictureLab } from '../../skills/taste-skill/scripts/lib/style-picture.mjs';
 
-const labels=['Download PDF','Interview lesen','Compare runs','Anreise planen',
+const labels=['Pick your inks','Download PDF','Interview lesen','Compare runs','Anreise planen',
   'Karten kaufen','Listen to a loop','Write to us','Add to bag','View photos','Zimmer ansehen','Pick an appointment'];
 const variants=[[144,16,'View'],[144,32,'W'],[225,19],[285,24]];
 const w=320,h=155;

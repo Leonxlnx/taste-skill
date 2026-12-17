@@ -22,7 +22,7 @@ function workbench(initial,explicit,tools,fit,purpose,bundle){
     fold:'Page corner',oval:'Oval',cut:'Cut corners',cushion:'Cushion',underline:'Underline',
     ticket:'Ticket stub',sound:'Sound wave',letter:'Envelope',bag:'Shopping bag',
     stack:'Photo stack',door:'Door',date:'Calendar',
-    tray:'Download tray',book:'Bookmark',compare:'Compare views',route:'Folding map',
+    tray:'Download tray',book:'Bookmark',compare:'Compare views',route:'Folding map',swatch:'Swatches',
     splice:'Diagonal wipe',iris:'Iris',curtain:'Curtain'
   };
   const neutral=['solid','quiet','key','cuff','print','fold','oval','cut','cushion','underline','splice','iris','curtain'];

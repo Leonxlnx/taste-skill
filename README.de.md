@@ -215,7 +215,7 @@ node "<skill>/scripts/button.mjs" "Karten kaufen" --href "#karten" --color 19322
 node "<skill>/scripts/button.mjs" "Übernehmen" --kind dashboard --style key --suffix speichern
 ```
 
-Mit **Auto** kannst du `Artikel lesen`, `PDF herunterladen`, `Preise vergleichen` oder `Anreise planen` ausprobieren. Für diese [Bewegungen](tests/field/gestures.md#a-gesture-that-belongs-to-the-action) gibt es bei `--style` die Namen `book`, `tray`, `compare` und `route`. Die Aktion muss auch ohne Bewegung verständlich sein.
+Mit **Auto** kannst du `Artikel lesen`, `PDF herunterladen`, `Preise vergleichen`, `Farben wählen` oder `Anreise planen` ausprobieren. Für diese [Bewegungen](tests/field/gestures.md#a-gesture-that-belongs-to-the-action) gibt es bei `--style` die Namen `book`, `tray`, `compare`, `swatch` und `route`. Die Aktion muss auch ohne Bewegung verständlich sein.
 
 Für einen Link zum Film probiere `--style iris` aus. Bei `splice` wechselt die Farbe diagonal, bei `curtain` von der Mitte aus. Behalte bei diesen drei Varianten das `span` um den Text bei. Ein [Bildtest](tests/field/button-ink.mjs) vergleicht die Buchstaben während des Wechsels mit einer einfachen Beschriftung. Die Idee stammt aus der [Studie zu Überschriften und Buttons](tests/field/gestures.md).
 

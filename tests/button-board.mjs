@@ -145,7 +145,7 @@ async function editor({call:c,evaluate:ev},html){
     return Array.from(data);
   });
   assert.deepEqual(contents(await zip()),buttonFiles(input).files);
-  for(const [style,label] of Object.entries({book:'Read the story',tray:'Download a map',route:'Anreise planen',compare:'Compare runs'})){
+  for(const [style,label] of Object.entries({swatch:'Try your colours',book:'Read the story',tray:'Download a map',route:'Anreise planen',compare:'Compare runs'})){
     await ev(label=>{
       test.set('shape','');
       test.set('label',label);
