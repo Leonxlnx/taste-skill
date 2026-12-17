@@ -992,7 +992,7 @@ const HAS_COPY = /<(main|section|h1)\b/i;
 // the two linters share one CLI and one report (copy-lint.mjs, motion-lint.mjs: <file> --json --kind <kind> ->
 // { files: [{ findings: [{ id, sev, msg, fix, hits, count, examples }] }] }); motion-lint runs only once it exists
 const LINTS = {
-  copy: { script: 'copy-lint.mjs', ref: 'references/copy-tells.md', what: 'the copy', perHit: /^copy-(slop-word|stock-phrase|residue|unread|withheld)$/ },
+  copy: { script: 'copy-lint.mjs', ref: 'references/copy-tells.md', what: 'the copy', perHit: /^copy-(slop-word|stock-phrase|residue|unread|withheld|arabic-slop-calque)$/ },
   motion: { script: 'motion-lint.mjs', ref: 'references/motion.md', what: 'the motion', perHit: null },
 };
 const copyChecks = (P, kind, html, rendered) => lintChecks(LINTS.copy, P, kind, html, rendered);

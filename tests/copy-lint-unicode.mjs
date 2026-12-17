@@ -48,6 +48,14 @@ for (const [lang, sents] of [['Russian', ru], ['Arabic', ar]]) {
   check((rep2.cross?.shared || []).some((s) => s.startsWith('"свежий хлеб каждое" in 2 files')), 'Russian: the shared heading is found', JSON.stringify(rep2.cross?.shared || []));
 }
 
+// The Arabic phrase rule keeps a separate sentence for each hit, with or without a kasra.
+{
+  const sentences = ['ارتقِ بأعمالك اليوم.', 'ارتق بأعمالك غدا.'];
+  const rep = lint(['phrases.md', ['متى نبدأ؟', ...sentences, 'نفتح في السادسة.'].join(' ')]);
+  const hits = findings(rep, 'copy-arabic-slop-calque').filter(f => f.sev === 'FAIL').flatMap(f => f.hits);
+  check(hits.length === 2 && hits.every((h, i) => h.sentence === sentences[i]), 'Arabic: both spellings report their own sentence', JSON.stringify(hits));
+}
+
 fs.rmSync(TMP, { recursive: true, force: true });
 if (failed) { console.error(`${failed} check(s) failed`); process.exit(1); }
 console.log('copy-lint Unicode checks passed');
