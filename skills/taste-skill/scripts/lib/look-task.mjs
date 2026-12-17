@@ -110,7 +110,14 @@ async function locate({ step, center }) {
   const exposed = (el, rect, focus = false) => {
     const { left: l, right: r, top: t, bottom: b } = clip(rect);
     if (r <= l || b <= t) return false;
-    const hit = (x = .5, y = .5) => el.contains(document.elementFromPoint(l + x * (r - l), t + y * (b - t)));
+    // A native checkbox can sit invisibly over a text span in its label.
+    // Require that exact span immediately underneath. Do not forgive other covers.
+    const hit = (x = .5, y = .5) => {
+      const px=l+x*(r-l), py=t+y*(b-t), top=document.elementFromPoint(px,py);
+      return el.contains(top) || (top && el.closest('label')?.control===top &&
+        top.matches('input[type=radio],input[type=checkbox]') && getComputedStyle(top).opacity==='0' &&
+        el.contains(document.elementsFromPoint(px,py)[1]));
+    };
     // A dial can surround a second control. For keyboard focus only, all
     // four edges can show the outer control even if the centre is covered.
     if (getComputedStyle(el).pointerEvents !== 'none') return hit() ||

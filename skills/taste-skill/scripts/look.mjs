@@ -17,7 +17,7 @@
   [["tap","#edit"],["see","dialog[open]","Shipping"],["key","Escape"],["see","#edit:focus"]]
   Up to 24 steps, 8 checks. End with see. Use visible CSS targets or radio labels.
   ["scroll","#total"] brings one target into view.
-  ["reopen"] once keeps storage.
+  ["reopen"] once opens a new tab. Keeps localStorage. Resets sessionStorage.
   ["tap","#map",20,70] and ["drag","#map",80,50,20,50] use integer percentages from top left.
   ["type","sample"] for focused text or search fields. ["type","245.5"] for numbers.
   Keys include Tab, Shift+Tab, Enter, Escape, Space, Home, End

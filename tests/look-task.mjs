@@ -154,6 +154,24 @@ try {
     }
     console.log('ok - see pass-through captions, reject covered ones and leave real hit testing intact');
 
+    const swatches = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<style>label{display:block;position:relative;font-size:20px;padding:12px;width:210px}' +
+      'input,b{position:absolute;inset:0;width:100%;height:100%;margin:0}input{opacity:0}b{background:blue}</style>' +
+      '<label id="warm"><span>Ivory</span><input type="radio"></label>' +
+      '<label id="dot"><span>Dots</span><input type="checkbox"></label>' +
+      '<label id="cold"><span>Hidden</span><b></b><input type="radio"></label>' +
+      '<label id="other"><span>Other</span><input type="radio" hidden><input type="radio"></label>';
+    fs.writeFileSync(path.join(root, 'swatches.html'), swatches);
+    const choose = another('choose', [['tap','#warm'],['see','#warm:has(:checked)','Ivory'],
+      ['tap','#dot'],['see','#dot:has(:checked)','Dots']]);
+    const hiddenText = another('hidden-text', [['see','#cold','Hidden']]);
+    const foreign = another('foreign', [['see','#other','Other']]);
+    const swatchTest = await test(['swatches.html','--quick', ...choose, ...hiddenText, ...foreign, '--json'], 1);
+    for (const v of JSON.parse(swatchTest.stdout).views) {
+      assert.deepEqual(v.tasks.map(t=>t.completed), [4,0,0]);
+    }
+    console.log('ok - see transparent native swatch labels, reject unrelated controls and intervening covers');
+
     const rings = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<style>div{position:relative;width:180px;height:180px}button,i{position:absolute;inset:0;border-radius:50%}' +
       'i{background:black}#month{inset:19%}</style>' +
