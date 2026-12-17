@@ -188,7 +188,7 @@ node "<skill>/scripts/look.mjs" --assets images
 node "<skill>/scripts/style.mjs" dashboard "Studio room bookings and schedule conflicts" --media data
 ```
 
-Falls du Bildmaterial hast, sieh es dir zuerst in `.taste-skill/look/sources.jpg` an. Für `style.mjs` reichen die wichtigsten Fakten auf Deutsch oder Englisch. Lass private Angaben weg. Wähle aus den Vorschlägen etwa fünf passende IDs. Bei einem Belegungsplan mit echten Daten könntest du so fortfahren.
+Falls du Bildmaterial hast, sieh es dir zuerst in `.taste-skill/look/sources.jpg` an. Für `style.mjs` reichen die wichtigsten Fakten auf Deutsch oder Englisch. Lass private Angaben weg. Am Ende der Liste steht eine mögliche Auswahl mit bis zu fünf IDs. Sie berücksichtigt Aufgabe, Bildmaterial und Unterschiede bei Seitenaufbau, Lesereihenfolge am Handy, Menü und Bewegung. Prüf die Vorschläge am echten Material. Streiche zum Beispiel das Bilderpaar, wenn du nur ein Bild hast. Du kannst jede ID austauschen. Mit `--json` findest du die Auswahl unter `mix`. Bei einem Belegungsplan mit echten Daten könntest du so fortfahren.
 
 ```bash
 node "<skill>/scripts/style.mjs" dashboard "Studio room bookings and schedule conflicts" --media data --from roster,agenda,proof,inline,directory --start --type --story

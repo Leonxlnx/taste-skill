@@ -30,7 +30,7 @@ node "<skill>/scripts/style.mjs" <kind> "<trade, distinctive facts, desired acti
 
 Choose `site`, `product`, `place`, `portfolio`, `software` (marketing) or `dashboard` (tool). For supplied material add `--media photo|work|film|ui|model|data|type` and `--single` for one subject.
 
-Keep about five fits. Repeat **once** with `--from id,id,... --start`. Add `--story` for full pages and `--type` for fonts. With a font and Chrome or Edge, fit `--title "Public heading"` or `--words labels.json`. For photos outside dashboards repeat `--image file.jpg` in source order for color or `--pool N` to rotate leads. `--embed` keeps photos in a private `proof.html`. See `--help`.
+Check the proposed five against the content and assets. Swap or drop weak fits. Repeat **once** with `--from id,id,... --start`. Add `--story` for full pages and `--type` for fonts. With a font and Chrome or Edge, fit `--title "Public heading"` or `--words labels.json`. For photos outside dashboards repeat `--image file.jpg` in source order for color or `--pool N` to rotate leads. `--embed` keeps photos in a private `proof.html`. See `--help`.
 
 Follow the named guide. Keep title, subject and menu positions. Omit unused slots. Without Node sketch both layouts. Recompose for tall phones. Fold crowded links with `menu.css` and deferred `menu.js` on static sites.
 

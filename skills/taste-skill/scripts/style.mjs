@@ -3,7 +3,7 @@
   Node 22+, offline. Use public facts in English or German. Avoid shell syntax.
   From your project
     node <skill>/scripts/style.mjs portfolio "Alpine photo essays" --media photo
-  Repeat with about five suitable IDs, in any order
+  Check the proposed mix against the material. Repeat with suitable IDs in any order
     --from salon,horizon,proofs,library,cameo --start --type
 
   site | product | portfolio | place | software (marketing) | dashboard (tool)
@@ -124,33 +124,54 @@ function requested(facts) {
 
 // Mix matches with alternatives. Draw independently of list order.
 function propose(pool, task, options, history, seed, facts) {
-  if (options.all) return pool;
+  if (options.all) return { shown: pool };
   const named = new Set(pool.filter(requested(facts)));
   const seen = recent(history, 10, byId);
   const old = recent(history, 4, shape);
-  const phones = new Set();
   const selected = [], families = new Set(), shapes = new Set();
-  const fit = r => r.tasks || (task.cues.length && r.when?.includes(task.id));
+  const phones = new Set(), menus = new Set(), moves = new Set();
+  const matches = r => r.tasks || (task.cues.length && r.when?.includes(task.id));
+  // Once a good match has been used, keep its peers ahead of unrelated
+  // openings. Otherwise the fifth site may be fresh but miss the task.
+  const match = pool.some(r => matches(r) && seen.has(r.id)) ? 30 : 12;
+  function fit(r) {
+    const job = matches(r);
+    const related = task.link && r.when?.includes(task.link.id);
+    // A dedicated picture layout can make more of a supplied image.
+    const material = r.media && options.media ? (r.media.includes('none') ? 1 : 3) : 0;
+    return (job ? match : related ? 4 : 0) + material;
+  }
+  const scores = new Map(pool.map(r => [r, fit(r)]));
   const size = Math.min(12, pool.length);
   for (let i = 0; i < size; i++) {
-    // Only an integer tie can be decided by the fractional seeded rank.
-    const choices = [];
+    // Favor different grids, reading orders, menus and motion first.
+    // Shuffle the whole menu, including the editable starting set.
+    const mix = i < 5, range = 5;
+    const ranks = new Map();
     let best = -Infinity;
     for (const r of pool) {
       if (selected.includes(r)) continue;
-      const score = (named.has(r) && i < 3 ? 40 : 0) + (fit(r) && i < 6 ? 4 : 0) + (r.media && options.media && i < 4 ? 2 : 0)
-        - (seen.has(r.id) ? 16 : 0) - (old.has(r.shape) ? 1 : 0)
-        - (shapes.has(r.shape) ? 8 : 0) - (families.has(r.family) ? 3 : 0) - (phones.has(phone(r)) ? 2 : 0);
-      if (score > best) { best = score; choices.length = 0; }
-      if (score === best) choices.push(r);
+      const score = (named.has(r) && i < 3 ? 128 : 0)
+        + (mix ? scores.get(r) : i < 7 && scores.get(r) >= match ? 4 : 0)
+        - (seen.has(r.id) ? 32 : 0) - (old.has(r.shape) ? 2 : 0)
+        - (shapes.has(r.shape) ? (mix ? 22 : 8) : 0) - (families.has(r.family) ? 2 : 0)
+        - (phones.has(phone(r)) ? (mix ? 14 : 2) : 0)
+        - (mix && menus.has(r.nav) ? 4 : 0) - (mix && moves.has(r.motion) ? 5 : 0);
+      best = Math.max(best, score);
+      if (score > best - range) ranks.set(r, score);
     }
-    const [item] = ordered(choices, seed + '/offer/' + i, () => 0, shape);
+    const choices = [...ranks.keys()].filter(r => ranks.get(r) > best - range);
+    const [item] = ordered(choices, seed + '/offer/' + i, r => ranks.get(r) / range, shape);
     selected.push(item);
     families.add(item.family);
     shapes.add(item.shape);
     phones.add(phone(item));
+    menus.add(item.nav);
+    moves.add(item.motion);
   }
-  return ordered(selected, seed + '/show', () => 0);
+  const shown = ordered(selected, seed + '/show', () => 0);
+  const five = selected.slice(0, 5);
+  return { shown, mix: shown.filter(r => five.includes(r)).map(byId) };
 }
 
 // Choose an unused ID first. On a short list prefer the least recent of the last four.
@@ -335,9 +356,9 @@ export function style(kind, facts, options = {}) {
   return withHistory({ enabled: options.seed === undefined && !fresh, write: pick, valid }, saved => {
     const history = saved[lane(kind)];
     if (!pick) {
-      const shown = propose(list, brief, options, history, seed, facts);
+      const { shown, mix } = propose(list, brief, options, history, seed, facts);
       return {
-        kind, task: taskId(brief), total: list.length,
+        kind, task: taskId(brief), total: list.length, ...(mix && { mix }),
         options: shown.map(({ id, family, hint, multiple }) => ({ id, family, hint, ...(multiple && { multiple }) }))
       };
     }
@@ -367,7 +388,8 @@ export function style(kind, facts, options = {}) {
 export function printStyles(result) {
   if (result.options) return [
     ...result.options.map(r => r.id + '   ' + r.hint + (r.multiple ? ' (several works)' : '')),
-    'Keep about five fits. Repeat with --from id,id,... --start'
+    result.mix ? 'Check --from '+result.mix.join(',')+' --start. Swap or drop ideas lacking content or material.' :
+      'Keep about five fits. Repeat with --from id,id,... --start'
   ].join('\n');
   return result.picks.map(p => [
     p.guide + '   --from ' + p.id + ' --seed ' + p.seed + (p.position ? ' --at ' + p.position : ''),

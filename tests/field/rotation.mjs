@@ -131,4 +131,55 @@ if (verify) {
     }
   }
   console.log('ok - ' + checks + ' more batches with 2 to 8 draws');
+
+  // A positional reader takes the first five visible options. Compare
+  // with the editable set. Use the delivered CSS for phone order in both.
+  // Never require an extra screen or motion for an incompatible task.
+  const trials = [
+    ['site', 'photo', 'An ocean foundation looking for volunteers'],
+    ['site', 'work', 'A journal of illustrated short stories'],
+    ['site', undefined, 'Repair antique radios and explain the service'],
+    ['place', 'photo', 'A guest house with a long view of the harbour'],
+    ['place', 'film', 'Summer workshops and dates at an outdoor cinema'],
+    ['portfolio', 'work', 'Print studio showing folded invitations'],
+    ['portfolio', 'film', 'Three short documentary films'],
+    ['portfolio', 'photo', 'A photographer presenting still life work'],
+    ['product', 'model', 'Assembly of a clip-on reading lamp'],
+    ['product', 'photo', 'Portable radio in three colors'],
+    ['software', 'ui', 'Search city records with filters'],
+    ['software', 'data', 'Explore changes in monthly usage and trends'],
+    ['software', undefined, 'Migrate a report from one format to another'],
+    ['dashboard', undefined, 'Move a team between two shifts'],
+    ['dashboard', 'data', 'Check bank statements and reconcile transactions'],
+    ['dashboard', 'work', 'Review two print revisions'],
+    ['dashboard', 'data', 'Inspect delivery routes on a map']
+  ];
+  const sample = () => ({ n:0, task:0, both:0, nav:0, motion:0 });
+  for (const desk of [false,true]) {
+    const first = sample(), mix = sample();
+    for (const [kind, media, facts] of trials) {
+      if ((kind === 'dashboard') !== desk) continue;
+      for (let seed=0; seed<48; seed++) {
+        const offer = style(kind, facts, { media, seed });
+        const ids = offer.options.map(o=>o.id);
+        for (const [report, list] of [[first,ids.slice(0,5)],[mix,offer.mix]]) {
+          assert.equal(list.length,5);
+          assert(list.every(id=>ids.includes(id)) && distinct(list));
+          const { picks } = style(kind, facts, { media, from:list.join(','), seed:1000+seed, count:5 });
+          report.n++;
+          report.both += Number(distinct(picks.map(r=>r.shape)) && distinct(picks.map(read)));
+          report.nav += Number(distinct(picks.map(r=>r.nav)));
+          report.motion += Number(distinct(picks.map(r=>r.motion)));
+          for (const id of list) {
+            const row = index.get(id);
+            if ((row.tasks || row.when || []).includes(offer.task)) report.task++;
+          }
+        }
+      }
+    }
+    console.log(desk ? 'Dashboards' : 'Public', { first, mix });
+    assert(mix.task >= first.task, 'task matches fell below position order');
+    assert(mix.both >= first.both, 'fewer distinct desktop and phone layouts than position order');
+    if (!desk) assert(mix.motion > first.motion && mix.nav > first.nav);
+  }
 }

@@ -47,6 +47,7 @@ for (const kind of kinds) for (const media of materials) {
   const options = { media, seed: 70 };
   const brief = 'A study of rural studio work';
   const all = style(kind, brief, { ...options, all: true });
+  assert(!('mix' in all));
   assert(all.options.length >= 5, kind + ' ' + media);
   different(ids(all.options));
   for (const id of ids(all.options)) {
@@ -90,6 +91,9 @@ for(let seed=1;seed<=24;seed++){
   for(const name of ['paper foldout','fold-out album','concertina book','accordion book','Leporello','Faltbuch']){
     const set=ask('Apple picking in autumn, '+name+' with page turns');
     assert(set.includes('foldout'),name+' '+seed);
+    const offer=style('portfolio','Apple picking in autumn, '+name+' with page turns',{seed,media:'work',single:true});
+    assert(offer.mix.includes('foldout'));
+    assert(offer.mix.every(id=>!index.get(id).multiple));
     places.add(set.indexOf('foldout'));
   }
   assert(!ask('A concertina book','film').includes('foldout'));
@@ -259,6 +263,14 @@ try {
   assert(!fs.existsSync(scratch));
   fs.mkdirSync(scratch);
   assert.match(run(base), /--from/);
+  const once=[...base,'--seed','31'];
+  const proposed=JSON.parse(run([...once,'--json']));
+  assert(run(once).includes('--from '+proposed.mix.join(',')+' --start'));
+  assert(!JSON.stringify(proposed).includes(secret));
+  const only=proposed.options.find(o=>!proposed.mix.includes(o.id));
+  const replace=JSON.parse(run([...once,'--json','--from',only.id]));
+  assert.equal(replace.picks[0].id,only.id);
+  assert(!('mix' in replace));
   assert.equal(run([...draw, '--seed', '0']), run([...draw, '--seed', '0']));
   assert(!run([...draw, '--fresh']).includes(secret));
   run(draw, 0, { ...opts, env: { ...opts.env, TASTE_SKILL_RECENT: 'off' } });

@@ -254,7 +254,7 @@ Open `.taste-skill/gradient/study/index.html`. Edit the colors, drag the light o
 
 Use `--at` only for text. The tool reserves a flat area at each size and reports the [contrast ratio](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) of black or white against that area. Keep the letters inside its bounds. Check the real type and any overlapping content on both screens. The sample text and guides stay out of the images.
 
-**Choose one direction that fits.** The [style selector](skills/taste-skill/scripts/style.mjs) starts with the task and material. It gives priority to forms the brief names, such as a foldout, and samples up to twelve compatible ideas from [56 site and 20 dashboard directions](skills/taste-skill/library/styles.json). Use `--all` for the whole matching set or `--single` for one supplied work. Keep about five that the actual brief and material support. A shortlist can be shorter when the job is specific.
+**Choose one direction that fits.** The [style selector](skills/taste-skill/scripts/style.mjs) starts with the task and material. It gives priority to forms the brief names, such as a foldout, and samples up to twelve compatible ideas from [56 site and 20 dashboard directions](skills/taste-skill/library/styles.json). Use `--all` for the whole matching set or `--single` for one supplied work. The last line proposes up to five IDs (`mix` in JSON). It considers the task, material, desktop layout, phone reading order, navigation and motion. Check the real content before drawing. For instance, drop a diptych if the two shots don't line up. Replace any ID or use a shorter list.
 
 ```bash
 node "<skill>/scripts/style.mjs" portfolio "Alpine photo essays for magazine editors" --media photo
