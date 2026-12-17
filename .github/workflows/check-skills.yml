@@ -76,7 +76,9 @@ jobs:
       - name: Shell installer reads skill names
         run: node tests/install.mjs
       - name: Security (servers, browser pipe, link-checked writes, hosts, processes, Stop hook; no browser)
-        run: node tests/security-static.mjs
+        run: |
+          node tests/security-static.mjs
+          node tests/source-checks.mjs
       - name: The craft gallery (pairs, moves, no network; no browser)
         run: node tests/craft.mjs --no-browser
       - name: Static toolbox exports

@@ -5,10 +5,11 @@
 // the builder wrote down: a Swap: line in .taste-skill/copy.md that names another built architecture (never
 // classic-stack) whose track is on the page. A plan without an architecture (an older build) is not read; nor is the
 // plan's big piece here (big-missing is measured in the browser, study-checks.mjs).
+import { visibleMarkup } from './source-markup.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const strip = (html) => String(html || '').replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, '');
+const strip = html => visibleMarkup(html);
 const attr = (tag, name) => { const m = tag.match(new RegExp('\\s' + name + '(?:\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\'|([^\\s>]+)))?', 'i')); return m ? (m[1] ?? m[2] ?? m[3] ?? '') : null; };
 
 // the marks of each built architecture, read from its skeleton: { id: { cls, own, track } }
