@@ -9,6 +9,8 @@ const extra = {
   Anybody: ['poster/anybody','100 900','50% 150%'],
   'Bricolage Grotesque': ['lettering/bricolage-grotesque','200 800'],
   Anton: ['lettering/anton','400'],
+  'Tenor Sans': ['lettering/tenor-sans','400'],
+  Jost: ['lettering/jost','100 900'],
   Newsreader: ['lettering/newsreader','400']
 };
 

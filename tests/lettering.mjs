@@ -17,12 +17,21 @@ const pick=(extra={},brief=facts,kind='site')=>style(kind,brief,{...opts,...extr
 const draw=extra=>pick(extra).type?.display?.role || 'same';
 
 function choices(){
-  const roles=new Set(), friendly=new Set(), narrow=new Set();
+  const roles=new Set(), friendly=new Set(), narrow=new Set(), gallery=new Set();
   for(let seed=0;seed<256;seed++){
     roles.add(draw({seed}));
     friendly.add(pick({seed,from:'courier'},'A bakery for kids').type.display?.role);
     narrow.add(pick({seed,from:'portrait',media:'photo',title:'Gästehaus am See'},'A guesthouse','place').type.display?.role);
     assert.equal(draw({seed,title:'Lange Wörter in einer Überschrift mit deutlich mehr als fünfzig Zeichen'}),'same');
+    gallery.add(pick({seed,from:'diptych',media:'photo',title:'Leni Auer'},'Quiet editorial photography','portfolio').type.display?.role);
+    const forHotel=t=>pick({seed,from:'portrait',media:'photo',title:t},'A quiet guest house','place').type.display?.role;
+    assert.equal(forHotel('Haus ½'),undefined);
+    for(const brief of ['Dark mode, studio recordings, conference room photos and prints','Quiet service with photographs of a team','Quiet photo gallery']){
+      const choice=pick({seed,from:'diptych',media:'photo',title:'Team Blue'},brief,'portfolio').type.display;
+      assert(!['geometric','contrast'].includes(choice?.role),brief);
+    }
+    assert.equal(pick({seed,from:'portrait',media:'photo'},'A formal hotel','place').type.display,undefined);
+    assert.equal(pick({seed,from:'portrait',media:'photo'},'A garden at the clinic','place').type.display,undefined);
     assert.equal(draw({seed,title:'겨울 정원'}),'same');
     assert.equal(draw({seed,title:'Парк'}),'same');
     assert.equal(pick({seed},'Ein ruhiges Konzert').type.display,undefined);
@@ -36,7 +45,10 @@ function choices(){
   }
   assert.deepEqual(roles,new Set(['same','wide','condensed','poster']));
   assert.deepEqual(friendly,new Set([undefined,'rounded']));
-  assert.deepEqual(narrow,new Set([undefined,'condensed']));
+  assert.deepEqual(narrow,new Set([undefined,'contrast']));
+  assert.deepEqual(gallery,new Set([undefined,'geometric','contrast']));
+  assert.throws(()=>pick({display:'contrast',title:'3½ Zimmer'}),/Latin/);
+  assert.equal(draw({title:'3½ Zimmer',display:'geometric'}),'geometric');
   for(const display of ['','typo','constructor','__proto__','wide/../',true,1,{},null])
     assert.throws(()=>pick({display}),/--display/);
   assert.throws(()=>pick({display:'wide',type:false}),/--display/);
@@ -213,7 +225,7 @@ async function browser(){
       assert.deepEqual(errors,[],display+' '+JSON.stringify(errors));
     }
   });
-  console.log('ok - 360 fitted titles at 15 widths, browser loaded each face and applied native width axes');
+  console.log('ok -',4*widths.length*(1+displays.length),'fitted titles at 15 widths, browser loaded each face and applied native width axes');
 }
 
 choices();

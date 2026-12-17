@@ -13,7 +13,7 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 - Give the main action a shape that fits the label. For example, a ticket stub can bend when pressed. Dashboard controls stay quiet. Each opening with an action includes one treatment as plain CSS.
 - Preview a separate control with `button.mjs`. Check it at a narrow width, pause a CSS transition and take the HTML and CSS together.
 
-- Let `style.mjs --type` choose a heading for the subject, layout and words. It can use true width variations of Anybody, Bricolage Grotesque or Anton while keeping menus in a reading face. Newsreader requires an explicit `--display serif`. A dashboard keeps one family. The local export includes the chosen fonts and licenses.
+- Let `style.mjs --type` choose a heading for the subject, layout and words. It can set narrow or wide titles in Anybody, choose Bricolage Grotesque or Anton, or give a short name more character with Tenor Sans or Jost. Menus keep the reading face. Newsreader requires an explicit `--display serif`. A dashboard keeps one family. The local export includes the chosen fonts and licenses.
 
 - Keep the heading and explanation together on public pages. The exported grids give the paragraph more room. `look.mjs --full` can flag scattered small text on phones and larger screens. See the [rendered spacing checks](tests/field/hero.md).
 - A gradient suggestion now includes a seed and text position on selected layouts. Moving sheets keep a zoomed image inside their edges.

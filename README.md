@@ -284,7 +284,7 @@ Use `button.html` and `button.css` together. **Save ZIP** gives you the edited p
 
 **Turn a name into artwork.** If the material matters, try [Cast](skills/taste-skill/scripts/cast.mjs) on one short display word. For a knitwear label, use `node "<skill>/scripts/cast.mjs" "Merino" --material wool`. Chrome, lacquer and glass can also react to the pointer with `--motion`. Open `index.html` in Chrome or Edge to change the material, shape the type and save the web files together. Check the proof at phone size against the real background. Keep the text in `mark.html` and use the included CSS and transparent WebP. The moving version adds one optional script. Leave ordinary headings and controls as live type.
 
-**Give the heading its own voice.** With `--type`, a short title in a wide scene has more room to spread. A narrow column or a long word can use a narrower face. The draw takes the brief and available space into account. Navigation keeps the reading font. Dashboards keep a single family. For an explicit direction, use `--display wide`, `condensed`, `rounded` or `poster`. Use `same` to keep one family. Use `serif` only on request. Omit `--type` for an existing identity. The included subsets cover common Latin characters. Check the actual names in your language.
+**Give the heading its own voice.** With `--type`, a short title in a wide scene has more room to spread. A narrow column or a long word can use a narrower face. The draw takes the brief and available space into account. Navigation keeps the reading font. Dashboards keep a single family. For an explicit direction, use `--display wide`, `condensed`, `rounded`, `poster`, `contrast` or `geometric`. Use `same` to keep one family. Use `serif` only on request. Omit `--type` for an existing identity. The included subsets cover common Latin characters. Check the actual names in your language.
 
 **Check the real title.** Add `--title "Field recordings"` to a `--start --type` draw or save your public labels as UTF-8 JSON and use `--words labels.json`. Only the title is required.
 
@@ -378,12 +378,14 @@ The [type spacing check](tests/field/type-spacing.mjs) measures pairs of letters
 
 The optional faces are [Figtree](https://fontsource.org/fonts/figtree), [Instrument Sans](https://fontsource.org/fonts/instrument-sans), [Public Sans](https://fontsource.org/fonts/public-sans) and [Familjen Grotesk](https://fontsource.org/fonts/familjen-grotesk). Each folder contains the unmodified normal Latin weight file from its `@fontsource-variable` package at 5.3.1 plus its copyright and [SIL Open Font License](https://openfontlicense.org/open-font-license-official-text/). A project using one file adds 19–31 kB of font data. There is no font service request.
 
-For headings, `style.mjs` can reuse the variable width of [Anybody](skills/taste-skill/assets/poster/anybody/OFL.txt) or include one additional face from Fontsource. The [headline check](tests/field/lettering.mjs) measures 11 settings at four sizes. Each font below is the original normal Latin subset. Keep both notices in the generated `OFL.txt` when you ship two fonts.
+For headings, `style.mjs` can reuse the variable width of [Anybody](skills/taste-skill/assets/poster/anybody/OFL.txt) or include one additional face from Fontsource. The [headline check](tests/field/lettering.mjs) measures 15 settings at four sizes. Each font below is the original normal Latin subset. Keep both notices in the generated `OFL.txt` when you ship two fonts.
 
 | Headline | File | Source and license |
 | --- | --- | --- |
 | Rounded | Variable weight, 41 kB | [Bricolage Grotesque 5.3.2](https://fontsource.org/fonts/bricolage-grotesque) · [OFL](skills/taste-skill/assets/lettering/bricolage-grotesque/OFL.txt) |
 | Poster | Regular, 19 kB | [Anton 5.3.1](https://fontsource.org/fonts/anton) · [OFL](skills/taste-skill/assets/lettering/anton/OFL.txt) |
+| Contrast | Regular, 19 kB | [Tenor Sans 5.3.1](https://fontsource.org/fonts/tenor-sans) · [OFL](skills/taste-skill/assets/lettering/tenor-sans/OFL.txt) |
+| Geometric | Variable weight, 27 kB | [Jost 5.3.1](https://fontsource.org/fonts/jost) · [OFL](skills/taste-skill/assets/lettering/jost/OFL.txt) |
 | Requested serif | Regular, 22 kB | [Newsreader 5.3.1](https://fontsource.org/fonts/newsreader) · [OFL](skills/taste-skill/assets/lettering/newsreader/OFL.txt) |
 
 Use `--media` for supplied material. With no assets, `--invent` gives a starting point for an open product shape, an industry-neutral software example or a portfolio graphic study the client explicitly requested. Label proposals as proposals. The options are mutually exclusive. Leave both out when the subject is set but the source material is missing. A folding bicycle still needs to fold.

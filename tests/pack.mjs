@@ -31,8 +31,8 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0;
-  assert(bytes.length < 637600, 'check the total installed download, '+bytes.length+' bytes');
+  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0;
+  assert(bytes.length < 688600, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -79,6 +79,8 @@ try {
         buttons += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^(?:assets\/lettering\/|scripts\/lib\/lettering(?:-[a-z]+)?\.mjs$)/.test(filename.slice(prefix.length + 1)))
         letters += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^assets\/lettering\/(?:tenor-sans|jost)\//.test(filename.slice(prefix.length + 1)))
+        faces += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/lib\/words-[a-z]+\.mjs$/.test(filename.slice(prefix.length + 1)))
         words += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^assets\/paper\/paper\.(js|css)$/.test(filename.slice(prefix.length + 1)))
@@ -117,13 +119,15 @@ try {
   assert(fan > 0 && fan < 2200, 'optional sample fan, ' + fan + ' bytes');
   assert(paper > 0 && paper < 5600, 'linked prints and panorama, ' + paper + ' bytes');
   assert(aperture > 0 && aperture < 19000, 'optional photo masks and editor, ' + aperture + ' bytes');
-  assert(letters > 0 && letters < 96000, 'headline fonts, licenses and styles, ' + letters + ' bytes');
+  assert(faces > 0 && faces < 51000, 'Tenor Sans, Jost and notices, ' + faces + ' bytes');
+  assert(letters > faces && letters - faces < 96000, 'other headline fonts, licenses and styles, ' + (letters-faces) + ' bytes');
+  assert(bytes.length - faces < 637600, 'archive without Tenor Sans and Jost');
   assert(buttons > 0 && buttons < 6000, 'button selection and interactions, ' + buttons + ' bytes');
   assert(press > 0 && press < 12000, 'standalone button editor, ' + press + ' bytes');
   assert(casts > 0 && casts < 25000, 'optional cast letters and editor, ' + casts + ' bytes');
   assert(nav > 0 && nav < 4100, 'optional mobile menu, ' + nav + ' bytes');
-  assert(bytes.length - nav - casts < 612600, 'archive without cast lettering');
-  assert(bytes.length - nav - casts - press < 600600, 'archive without the standalone button editor');
+  assert(bytes.length - faces - nav - casts < 612600, 'archive without cast lettering');
+  assert(bytes.length - faces - nav - casts - press < 600600, 'archive without the standalone button editor');
   const base = bytes.length - nav - letters - buttons - press - casts;
   assert(base < 498600, 'archive without headline and button tools, ' + base + ' bytes');
   assert(base - aperture < 479600, 'archive without aperture, ' + (base-aperture) + ' bytes');
@@ -225,6 +229,7 @@ try {
   }
   assert.equal(choices.size, 4);
   for (const [role,folder] of [['condensed','poster/anybody'],['poster','lettering/anton'],
+      ['contrast','lettering/tenor-sans'],['geometric','lettering/jost'],
       ['serif','lettering/newsreader'],['rounded','lettering/bricolage-grotesque']]) {
     const [pick] = JSON.parse(run(fn('style'), 'site', 'Summer concert', '--type', '--start', '--json',
       '--seed', '18', '--from', 'broadside', '--display', role)).picks;

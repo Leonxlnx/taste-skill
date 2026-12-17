@@ -18,8 +18,8 @@
   --story saves a sequence and transition in .taste-skill/story/<id>/
     --gsap uses existing project globals
   --type suggests Latin fonts except with --media type
-    --display same|wide|condensed|poster|rounded|serif for explicit requests only
-    on public pages. No automatic serif.
+    --display same|wide|condensed|poster|rounded|contrast|geometric|serif
+    Public pages, explicit requests. No automatic serif.
 
   With --start and Chrome or Edge
   --title "Public heading" with --type fits 15 widths. Edit in proof.html.

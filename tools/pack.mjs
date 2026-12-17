@@ -100,7 +100,7 @@ for (const slug of ['figtree', 'familjen-grotesk', 'instrument-sans', 'public-sa
 
 // The existing variable poster face also serves the wide and condensed
 // headings. Ship its bytes only once.
-for (const slug of ['anton', 'bricolage-grotesque', 'newsreader']) {
+for (const slug of ['anton', 'bricolage-grotesque', 'newsreader', 'tenor-sans', 'jost']) {
   const folder = 'assets/lettering/' + slug + '/';
   entries.set(folder + 'OFL.txt', skill(folder + 'OFL.txt'));
   const file = folder + 'latin.woff2';

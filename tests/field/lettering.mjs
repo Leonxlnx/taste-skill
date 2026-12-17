@@ -41,7 +41,7 @@ for (const role of displays) {
     const [,base64]=Array.from(file).at(-1);
     variants.set(weight,{family,base64,size:[weight,tracking,width||100]});
   }
-  assert.equal(variants.size,['serif','poster'].includes(role)?1:3);
+  assert.equal(variants.size,['serif','poster','contrast'].includes(role)?1:3);
   const {family,base64}=variants.values().next().value;
   groups.set(role,[family,base64,Array.from(variants.values(),v=>v.size),sample]);
 }
