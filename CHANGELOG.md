@@ -6,6 +6,8 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 ## 2.6.0 - unreleased
 
+- Set the weight of the main action for each bundled UI font. Free space for its label in narrow columns and keep the menu clear of the action on small screens.
+
 - Try alternate line breaks when a name or quantity is split. The fitter can move a column boundary and leave the font size alone. An explicit title break wins.
 
 - Compare fitted openings with `style.mjs --sheet`. Get one contact sheet and a local viewer with paired choices, phone crops, native size and links to each text proof.

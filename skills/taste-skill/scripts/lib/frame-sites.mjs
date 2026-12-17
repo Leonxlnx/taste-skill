@@ -79,7 +79,7 @@ export const siteFrames = {
     cue:'Keep the whole object visible, including its shadow.',
     fit:6, level:[5.7,12.2],
     wide:['1fr 1.7fr .8fr','NNN/TW./CWA','auto 1fr auto'],
-    narrow:['minmax(min-content,1fr) .75fr 1fr','NNN/WWW/TTT/CCC/.AA','auto 1fr auto auto auto'],
+    narrow:['minmax(min-content,1fr) .75fr 1fr','NNN/WWW/TTT/CCC/AAA','auto 1fr auto auto auto'],
     roles:{W:'Whole result. Move its surroundings on scroll.'},
     rules:{
       N:spread+up,C:up, T:quiet+down, A:down+right, W:'align-self: center;',
@@ -135,7 +135,7 @@ export const siteFrames = {
     cue:'Keep playback on the film and its title outside.',
     level:[6.4,11.5],
     wide:['5fr 2fr 3fr','NNN/WWW/TCA','auto 1fr auto'],
-    narrow:[equal,'WW/TT/CC/AN','auto auto auto auto'],
+    narrow:[single,'W/T/C/A/N','auto auto auto auto auto'],
     roles:{W:'Wide still or native player'},
     rules:{
       page:'padding-block: 1.5rem;', W:middle+' width: 100%;',
@@ -145,7 +145,7 @@ export const siteFrames = {
     small:{
       page:'padding-block-start: 0;', T:'justify-self: start; text-align: start;',
       W:'margin-inline: calc(-1 * var(--space)); width: auto; justify-self: stretch;',
-      'W :is(img, video)':'max-block-size: 55svh;', A:'justify-self: start;',N:vertical+right+'align-items: end;'
+      'W :is(img, video)':'max-block-size: 55svh;', A:'justify-self: start;',N:spread
     }
   },
   panorama:{
@@ -158,7 +158,7 @@ export const siteFrames = {
       N:up+'justify-content: end; padding-right: var(--space);',C:up+'padding-left: var(--space);',
       A:right+' padding-right: var(--space);',W:bleed,'W img':cover
     },
-    small:{N:spread+'padding-left: var(--space);',C:'padding-left: var(--space);',W:'min-block-size: 44svh;'}
+    small:{N:spread+'padding-left: var(--space);',T:'padding-right: var(--space);',C:'padding-right: var(--space);',A:'padding-left: var(--space);',W:'min-block-size: 44svh;'}
   },
   library:{
     cue:'One work first. List choices on scroll.',
@@ -261,7 +261,7 @@ export const siteFrames = {
   },
   broadside:{
     cue:'Align the menu to the edge of the silhouette.',
-    fit:6, level:[10.7,13.2],
+    breakpoint:900,fit:6, level:[10.7,13.2],
     wide:['7fr 3fr','TN/CA/WW','auto auto 1fr'],
     narrow:[equal,'NN/WW/TT/CC/AA','auto 1fr auto auto auto'],
     roles:{W:'One original silhouette. Keep its edge clear against the ink.'},
@@ -351,14 +351,14 @@ export const siteFrames = {
     // proportional to the face when a phone turns sideways.
     level:[5.6,9],heightLimit:10,order:'TWNCA',breakpoint:900,
     wide:['auto 1fr 1.85fr','TCW/TAW/.NN','1fr 1fr auto'],
-    narrow:['auto 1fr 1fr','TCC/TWW/TAA/NNN','auto 1fr auto auto'],
+    narrow:['auto 1fr 1fr','TCC/TWW/AAA/NNN','auto 1fr auto auto'],
     roles:{W:'Keep the entrance in view. For an uncropped image on phones add data-whole to img.', A:'Step inside'},
     rules:{
       page:'row-gap: 1.25rem;',T:quiet+down+' writing-mode: vertical-rl; transform: rotate(.5turn); max-inline-size: 7em;',
       N:spread,W:down,'W :is(img,svg,video)':film+' max-block-size: 77svh; object-fit: contain; object-position: left bottom;', C:down,A:up
     },
     small:{
-      page:'padding-inline-end: 0;',T:up, A:up,
+      page:'padding-inline-end: 0;',T:up, A:up+'padding-right: var(--space);',
       'W :is(img,svg,video)':'max-block-size: 59svh; object-position: right bottom;',
       'W img:not([data-whole])':'block-size: min(58svh,121vw); object-fit: cover; object-position: center;',
       C:up+'padding-right: var(--space);', N:'padding-right: var(--space);'
@@ -414,7 +414,7 @@ export const siteFrames = {
       page:'padding: 0;', W:bleed,S:bleed,'W img':cover,'S img':cover,
       N:'margin-top: var(--space); justify-content: center;',T:middle+quiet+down,C:middle,A:middle+up
     },
-    small:{W:'min-block-size: 31svh;',S:'min-block-size: 31svh;',N:'margin-top: 0;',T:'padding-inline: 1rem;',C:'padding-inline: var(--space);'}
+    small:{W:'min-block-size: 31svh;',S:'min-block-size: 31svh;',N:'margin-top: 0; padding-inline: var(--space);',T:'padding-inline: 1rem;',C:'padding-inline: var(--space);',A:'padding-inline: var(--space);'}
   },
   'model-table':{
     cue:'Look straight down. Keep notes at the near edge.',
@@ -433,7 +433,7 @@ export const siteFrames = {
     roles:{W:'Perspective view. Preserve sight lines in the crop.'},
     rules:{
       page:'padding: 0; gap: 0; min-block-size: 100svh;', W:bleed+' z-index: -1;','W img':cover,
-      N:vertical+up+right+' align-items: end; padding: var(--space);',
+      N:vertical+up+right+' align-items: end; padding: var(--space) min(var(--space),3vw);',
       T:strong+' padding-left: var(--space);',C:'padding: 1rem 0 var(--space) var(--space);',A:middle
     },
     small:{
@@ -444,9 +444,9 @@ export const siteFrames = {
   },
   balance:{
     cue:'Ground the object.',
-    fit:6, level:[5.6,8.6], order:'NTWCA',
+    fit:6, level:[5.6,8.6], order:'TCWAN',
     wide:['3fr 6fr 2fr','.WN/TW./CWA','auto 1fr auto'],
-    narrow:[single,'N/T/C/W/A','auto auto auto 1fr auto'],
+    narrow:[single,'T/C/W/A/N','auto auto 1fr auto auto'],
     roles:{W:'Object with contact shadow'},
     rules:{
       page:'column-gap: 1.4vw;',N:right+up,T:quiet+down,A:down, W:down,'W :is(img,svg)':hung('69svh'),C:up
@@ -524,14 +524,14 @@ export const siteFrames = {
     cue:'Place the example where a speaker would pause.',
     level:[8.6,12.1],order:'NTWCA',
     wide:['2fr 5fr 2fr','..N/TTT/CWA','auto auto 1fr'],
-    narrow:['2fr 3fr','NN/TT/WC/WA','auto auto auto auto'],
+    narrow:['minmax(min-content,4fr) minmax(0,1.3fr)','NN/TW/CC/AA','auto auto auto auto'],
     roles:{T:'Plain sentence with optional inline object',W:'Small example'},
     rules:{
       page:'align-content: center;',T:face(490,-.021,1.035),N:vertical+right+' align-items: end;',
       'T :is(img,svg)':'display: inline-block; vertical-align: middle; inline-size: 1.8em; block-size: .83em; object-fit: contain;',
       'W :is(img,svg)':hung('33svh'),A:right,C:up
     },
-    small:{N:'flex-direction: row; justify-self: stretch;'+spread,C:up,A:up+'justify-self: start;'}
+    small:{N:'flex-direction: row; justify-self: stretch;'+spread,T:'min-inline-size: auto; overflow-wrap: break-word; max-inline-size: 74vw;',C:up,A:up+'justify-self: start;'}
   },
   playbill:{
     cue:'Group the event details at the foot of the name.',
@@ -753,9 +753,9 @@ export const siteFrames = {
   },
   peek:{
     cue:'Direct the gaze past the choice toward its result.',
-    level:[4.7,9.7],order:'NTCWAS',
+    breakpoint:900,level:[4.7,9.7],order:'NTCWAS',
     wide:['2fr 3fr 2fr','N.S/.TS/.C./W.A','auto 1fr auto auto'],
-    narrow:['minmax(0,3fr) minmax(0,4fr)','NN/SS/TT/CC/WA','auto auto auto auto auto'],
+    narrow:['minmax(0,1fr) 3fr','NN/SS/TT/WC/AA','auto auto auto auto auto'],
     roles:{W:'Small observer at the edge',S:'Target of the gaze',A:'Action on target'},
     rules:{
       N:vertical+up,T:quiet+middle+down,A:middle,C:middle+up,W:down,S:up,
@@ -824,24 +824,24 @@ export function scene(position,id) {
       W:'grid-row: 2 / 4;',T:paper+'max-inline-size: 78vw; padding-bottom: 0;',A:right
     }],
     'low-right':['1fr 2fr','WW/TT/CC/AA/NN',gap+' auto auto auto auto',{
-      T:right+'max-inline-size: 78vw; padding-bottom: 0;',C:right,N:spread,W:'margin-left: 9vw;'
+      T:right+'max-inline-size: 78vw; padding-bottom: 0;',C:right,A:right,N:spread,W:'margin-left: 9vw;'
     }],
     'mid-left':['66fr 34fr','NN/WW/T./C./../AA','auto 1fr auto auto 1fr auto',{
       W:'grid-row: 2 / 6; margin-left: 23vw;',T:paper+'padding-bottom: 0; justify-self: stretch;',C:paper+'justify-self: stretch;',A:right,
       'W :is(img,svg,video,canvas)':'object-position: 40% 50%;'
     }],
-    'mid-right':['34fr 66fr','WW/.T/.C/.A/../NN','1fr auto auto auto .8fr auto',{
-      W:'grid-row: 1 / 6; margin-right: 34vw;',T:box+paper,C:box+paper+'padding-block: 0;',A:box+paper,
+    'mid-right':['34fr 66fr','WW/.T/.C/../AA/NN','1fr auto auto .8fr auto auto',{
+      W:'grid-row: 1 / 5; margin-right: 34vw;',T:box+paper,C:box+paper+'padding-block: 0;',A:box+paper,
       'W :is(img,svg,video,canvas)':'object-position: 60% 50%;'
     }],
-    'high-right':['1fr 1fr 2fr','.TT/.CC/WWW/NNA',top,{
-      W:'grid-row: 1 / 4;',T:paper+box,C:paper+box+'padding-top: 0;',N:vertical+'padding-right: 0;',A:right+'padding-left: .5rem;'
+    'high-right':['1fr 1fr 2fr','.TT/.CC/WWW/AAA/NNN',top+' auto',{
+      W:'grid-row: 1 / 4;',T:paper+box,C:paper+box+'padding-top: 0;',A:right,N:'padding-top: 0;'
     }],
     'low-center':[single,'N/W/T/C/A','auto '+gap+' auto auto auto',{
       W:'margin-inline: var(--space);',T:center,C:center+'padding-block: 0;',A:center
     }],
-    'high-center':['1fr 1fr','TT/CC/WW/NA',top,{
-      T:center,C:center+'padding-top: 0;',A:right+'padding-left: .5rem;',N:vertical+'padding-right: 0;'
+    'high-center':[single,'T/C/W/A/N',top+' auto',{
+      T:center,C:center+'padding-top: 0;',A:center,N:'padding-top: 0;'
     }],
     'high-left':[single,'N/T/C/A/W','auto auto auto auto '+gap,{
       T:'padding-block: 0;',C:'padding-block: 1rem 0;',W:'margin-right: var(--space);'

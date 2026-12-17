@@ -21,7 +21,7 @@ export function inkPress(fill,ink,corner){
         const base='padding: 0; background-image: '+layer(ink,fill)+'; background-repeat: no-repeat; '+start;
         const text=[
           'display: block; min-block-size: inherit; align-content: center;',
-          'box-sizing: border-box; padding: .78em min(1.42em, 24px); border: 0; pointer-events: none;',
+          'box-sizing: border-box; padding: .78em var(--ts-side,min(1.42em, 24px)); border: 0; pointer-events: none;',
           'background-color: '+ink+'; background-image: '+layer(fill,ink)+'; background-repeat: no-repeat;',
           'background-size: inherit; background-position: inherit; background-clip: text; -webkit-text-fill-color: transparent;'
         ].join(' ');

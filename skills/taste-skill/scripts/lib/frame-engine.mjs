@@ -8,6 +8,7 @@ import { reserve } from './style-folders.mjs';
 import { index, positions, canPlace, menus } from './style-catalogue.mjs';
 import { typeCSS, fontFiles } from './lettering-files.mjs';
 import { menuCSS, menuJS } from './navigation.mjs';
+import { actionCSS } from './button-layout.mjs';
 import { buttonCSS,needsSpan } from './button-shapes.mjs';
 import { colorCSS } from './paint-css.mjs';
 import { siteFrames, scene } from './frame-sites.mjs';
@@ -87,7 +88,7 @@ export function frame(id, position, type, button) {
     block(root,[grid(narrow,parts),'min-block-size: auto;',inline('page',small)].filter(Boolean).join('\n  ')),
     ...keys.map(k=>[k,[
       wide[1].includes(k)!==narrow[1].includes(k)?layer(k,narrow):'',
-      k==='T'&&!desk?head(level[1],true):'',inline(k,small)
+      k==='T'&&!desk?head(level[1],true):k==='A'&&!desk?'box-sizing: border-box; min-inline-size: auto; max-inline-size: 100%;'+(small.A?.includes('justify-self: start')?' text-align: start;':''):'',inline(k,small)
     ].filter(Boolean).join(' ')]).filter(([,v])=>v).map(([k,v])=>block(target(k),v)),
     ...extra(small)
   ];
@@ -97,7 +98,7 @@ export function frame(id, position, type, button) {
   const css = [
     '/* '+cue+' */',
     block(root,['box-sizing: border-box; display: grid; isolation: isolate;',
-      ...(desk ? deskSpace : ['--space: clamp(1.25rem, 3.8vw, 6rem);',
+      ...(desk ? deskSpace : ['--space: clamp(min(1.25rem, 6vw), 3.8vw, 6rem);',
       'min-block-size: min(96svh, 78vw); padding: var(--space); gap: clamp(.85rem, 1.65vw, 2rem); align-items: center;']),
       grid(wide,parts),inline('page',rules)].filter(Boolean).join('\n  ')),
     block(root+' > *','margin: 0; min-inline-size: 0;'),
@@ -128,7 +129,7 @@ export function frame(id, position, type, button) {
   ].join('\n');
   if(hint) {
     const control=buttonCSS(button,{root:target('A')+' > .ts-button',dense:desk});
-    return {css:css+control, fragment, cue:cue+hint, ...(span?{span}:{})};
+    return {css:css+control+(desk?'':actionCSS(target('A'),button,type?.family)), fragment, cue:cue+hint, ...(span?{span}:{})};
   }
   return { css, fragment, cue };
 }

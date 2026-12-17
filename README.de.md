@@ -204,6 +204,8 @@ Auf dem Handy bleiben kurze Linkgruppen direkt erreichbar. Bei Platzmangel öffn
 
 Wenn das Layout einen Bereich für die Hauptaktion hat, bekommt der Link oder Button darin die Klasse `.ts-button`. Links führen zu einem Ziel, Buttons lösen etwas aus. Erkläre gesperrte Aktionen. Mit `--words` kann zum Text ein Detail passen, etwa eine Tür, die sich öffnet. Wenn die Aktion wechselt, entfernt die Vorschau ein unpassendes Symbol. Prüfe das Ergebnis auch im Projekt. Bei Bewegung bleibt die Beschriftung an Ort und Stelle.
 
+Auf einer öffentlichen Seite sollte in `.action` nur der wichtigste Link oder Button stehen. Bei [wenig Platz](tests/field/action-placement.md) wird der Innenabstand kleiner. Ein dekoratives Symbol entfällt, damit der Text Platz hat. Prüfe die Beschriftung auch mit vergrößerter Schrift.
+
 Eine einzelne Aktion lässt sich mit [Button press](skills/taste-skill/scripts/button.mjs) testen.
 
 ```sh

@@ -273,6 +273,8 @@ The links stay visible when they fit. On phones a crowded group opens beside the
 
 **Fit the action.** Where the start includes an action, add `.ts-button` to the main link or button inside it. Use a link with a real destination for navigation or a button for a command. Connect the command and explain any disabled state. The label in `--words` can suggest a detail like the corner of a ticket or an opening door. In the proof, switching to a different task retires a mismatched symbol. Check the final action in the project. The label and target stay put while the surface responds to hover or press. The [browser test](tests/button.mjs) also tries a keyboard, enlarged text, reduced motion and system colors.
 
+On a public page, leave one main link or button in `.action`. [The available width](tests/field/action-placement.md) sets the padding. A narrow slot drops a decorative icon to make room for the label. Check the actual words with text enlarged.
+
 **Try one control on its own.** Use [Button press](skills/taste-skill/scripts/button.mjs) to test a label at several widths or pause the movement. Pass public text and six-digit colors. Omit `--href` for a command.
 
 ```sh

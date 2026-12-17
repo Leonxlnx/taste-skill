@@ -1,41 +1,35 @@
 #!/usr/bin/env node
 /*
-  Offline. Node 22+. Public facts in English or German. No shell syntax.
-    node <skill>/scripts/style.mjs portfolio "Alpine photo essays" --media photo
-    Repeat with suitable IDs
-    --from salon,horizon,proofs,library,cameo --start --type
+  Offline, Node 22+. Public English or German facts. No shell syntax.
+  node "<skill>/scripts/style.mjs" portfolio "Alpine essays" --media photo
+  Repeat with --from salon,horizon,portrait --start --type
 
   site | product | portfolio | place | software (marketing) | dashboard (tool)
-  --media photo|work|film|ui|model|data|type    --single for one work
-  --pool 2–100 leads, outside dashboards
+  --media photo|work|film|ui|model|data|type    --single one subject
+  --pool 2–100 leads outside dashboards    --all lists styles
   --invent only for an open product, neutral software demo or requested graphic study
-  --all shows styles    --from id,id,... draws from your list
+  --count 1–8    --at low-left pins a full scene    --json
 
-  With --from
-  --start saves opening.html and opening.css in .taste-skill/start/<id>/
-    Use .ts-button where offered.
-  --story saves a sequence in .taste-skill/story/<id>/
-    --gsap uses existing project globals
-  --type for Latin fonts unless using --media type
+  With --from id,id,...
+  --start writes opening.html and opening.css in .taste-skill/start/<id>/
+  --story adds .taste-skill/story/<id>/    --gsap uses existing globals
+  --type Latin fonts unless --media type
     --display same|wide|condensed|stacked|poster|rounded|contrast|geometric|serif
-    Public pages. Serif by request. Stacked fits two words or two short lines.
+    Public pages. Request serif explicitly. Stack two words or short lines.
 
   With --start and Chrome or Edge
   --title "Heading" with --type fits 15 widths. Edit in proof.html.
   --words labels.json replaces --title. One title break allowed.
-    {"title":"Drei Zimmer in Bad Aussee","lang":"de","brand":"Haus August",
-     "context":"Wir servieren Frühstück im Garten.","menu":["Zimmer","Anreise"],
-     "action":"Anfragen"}
-  --image hill.jpg for photo or work outside dashboards. Repeat for 1–24 local
-    stills. With words or title, full photos get 20 crop checks.
-  --embed keeps up to four photos in proof.html. Keep private.
-  --sheet compares openings. Add --embed with --image. Keep private.
-  --light RRGGBB,RRGGBB for abstract art with --type and --words or --title
-    2–6 colors, paper first. Skip media. Choose from
-    instrument,track,window,viewport,showcase,afterimage,spectrum.
+    {"title":"Drei Zimmer","brand":"Haus August","lang":"de",
+     "context":"In Bad Aussee.","menu":["Anreise"],"action":"Anfragen"}
+  --image hill.jpg for photo or work outside dashboards. Repeat for 1–24
+    local stills. With text, check 20 crops on full photos.
+  --sheet compares fitted openings. With photos, add --embed to save
+    up to four images per proof. Keep private.
+  --light RRGGBB,RRGGBB with fitted text without media. 2–6 colors,
+    paper first. Use instrument,track,window,viewport,showcase,afterimage,spectrum.
 
-  --count 1–8    --at low-left pins a full scene    --json for structured output
-  --seed 0–4294967295 skips history. Replay with the same brief, flags, ID and position.
+  --seed 0–4294967295 skips history. Replay the same brief, flags, ID and position.
   --fresh or TASTE_SKILL_RECENT=off skips the last ten choices per list
     (layout, type, color, button and lead IDs, size bucket in temp or TASTE_SKILL_TMP).
 */
