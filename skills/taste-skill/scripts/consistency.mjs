@@ -342,7 +342,7 @@ import { frameMatches } from './lib/parts.mjs';
 import { deadline, deadlineMs } from './lib/deadline.mjs';
 import { displayName } from './lib/display-name.mjs';
 import { nameList } from './lib/headline-list.mjs';
-import { readTemplate, shaderTemplates, skipString } from '../assets/objects/_print-core/shader-templates.mjs';
+import { readTemplate, shaderTemplates, skipString } from './lib/shader-templates.mjs';
 
 const motionAudit = readFileSync(new URL('../assets/layout/motion-audit.js', import.meta.url), 'utf8');
 const layoutRules = readFileSync(new URL('../assets/layout/layout-check.js', import.meta.url), 'utf8');

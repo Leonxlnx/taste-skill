@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { glslProblems } from './print3d.js';
-import { shaderTemplates } from './shader-templates.mjs';
+import { shaderTemplates } from '../../../scripts/lib/shader-templates.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const files = process.argv.slice(2);
