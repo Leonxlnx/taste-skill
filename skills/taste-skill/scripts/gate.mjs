@@ -92,6 +92,7 @@ import os from 'node:os';
 import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { resolveLocalTarget } from './lib/local-target.mjs';
 
 const SELF = fileURLToPath(import.meta.url);
 const here = path.dirname(SELF);
@@ -185,8 +186,9 @@ function activeIn(d) {
 }
 const lastTouch = d => Math.max(0, ...['build.json', 'gate.json'].map(f => { try { return fs.statSync(path.join(dotOf(d), f)).mtimeMs; } catch { return 0; } }));
 const SKIP_DIR = /^(node_modules|\.git|\.taste-skill|\.next|\.astro|\.svelte-kit|\.cache)$/;
+const localTarget = (raw, fromDir) => { try { return resolveLocalTarget(raw, fromDir); } catch { return { file: path.resolve(fromDir, raw), suffix: '' }; } };
 function findProject() {
-  if (positional && !isUrl(positional)) { const d = path.dirname(path.resolve(base, positional)); if (activeIn(d)) return { dir: d, others: 0 }; }
+  if (positional && !isUrl(positional)) { const d = path.dirname(localTarget(positional, base).file); if (activeIn(d)) return { dir: d, others: 0 }; }
   if (activeIn(base)) return { dir: base, others: 0 };
   // one folder below, else two (a build in site/web/ of the session's folder)
   let found = below(1).filter(activeIn);
@@ -238,12 +240,13 @@ function kindOf(html) {
   return /^(software|product|place|service)$/.test(t) ? t : '';
 }
 const fileAt = f => { try { if (fs.statSync(f).isDirectory()) f = path.join(f, 'index.html'); return fs.statSync(f).isFile() ? f : null; } catch { return null; } };
-// { url } or { file }, or null
+const localPage = (raw, fromDir) => { const { file, suffix } = localTarget(raw, fromDir); const f = fileAt(file); return f ? { file: f, suffix } : null; };
+// { url } or { file, suffix }, or null
 function findPage(proj, marker) {
   if (isUrl(positional)) return { url: positional };
-  if (positional) { const f = fileAt(path.resolve(base, positional)); if (f) return { file: f }; }
+  if (positional) { const p = localPage(positional, base); if (p) return p; }
   if (isUrl(marker.url)) return { url: marker.url };
-  for (const p of [marker.page, 'index.html']) { if (typeof p !== 'string' || !p) continue; const f = fileAt(path.resolve(proj, p)); if (f) return { file: f }; }
+  for (const p of [marker.page, 'index.html']) { if (typeof p !== 'string' || !p) continue; const hit = localPage(p, proj); if (hit) return hit; }
   let names = [];
   try { names = fs.readdirSync(proj).filter(n => /\.html?$/i.test(n) && !/^credits/i.test(n)); } catch { /* none */ }
   if (names.length === 1) return { file: path.join(proj, names[0]) };
@@ -601,7 +604,8 @@ if (!START && !proj.dir) {
 // builds in two or more folders below: this session runs them (an orchestrator), it does not build one
 if (HOOK && proj.others) { T.file = fs.existsSync(dotOf(base)) ? path.join(dotOf(base), 'gate.json') : null; T.off = !T.file; }
 if (HOOK && proj.others) allow(`builds are active in ${proj.others + 1} folders below ${base}; not holding this session`);
-const projDir = START ? (positional && !isUrl(positional) && activeIn(path.dirname(path.resolve(base, positional))) ? path.dirname(path.resolve(base, positional)) : base) : proj.dir;
+const posDir = positional && !isUrl(positional) ? path.dirname(localTarget(positional, base).file) : null;
+const projDir = START ? (posDir && activeIn(posDir) ? posDir : base) : proj.dir;
 const dot = dotOf(projDir);
 const markerFile = path.join(dot, 'build.json'), stateFile = path.join(dot, 'gate.json'), ledgerFile = path.join(dot, 'gate-blocks.json');
 const waiverFile = path.join(dot, 'waivers.json'), gateDir = path.join(dot, 'gate');
@@ -612,7 +616,7 @@ const kindArg = () => { const k = (str('kind') || str('page') || '').toLowerCase
 function applyFlags(m) {
   if (positional) {
     if (isUrl(positional)) { m.url = positional; m.page = null; }
-    else { const f = fileAt(path.resolve(base, positional)); m.page = slash(path.relative(projDir, f || path.resolve(base, positional))); m.url = null; }
+    else { const { file, suffix } = localTarget(positional, base); const f = fileAt(file); m.page = slash(path.relative(projDir, f || file)) + suffix; m.url = null; }
   }
   if (str('root')) m.root = slash(path.relative(projDir, path.resolve(base, str('root')))) || '.';
   if (kindArg()) m.kind = kindArg();
@@ -725,8 +729,8 @@ if (setup) {
   console.log(`GATE: SETUP (${!P ? 'no page' : P.url ? 'not a local page' : 'the page cannot be checked as a file'}; arm the right target and run again)`); process.exit(3);
 }
 
-const target = P.url || P.file;
-const relPage = P.url || slash(path.relative(projDir, P.file));
+const target = P.url || (P.file + (P.suffix || ''));
+const relPage = P.url || (slash(path.relative(projDir, P.file)) + (P.suffix || ''));
 const root = typeof marker.root === 'string' && marker.root ? path.resolve(projDir, marker.root) : null;
 const kind = (html && kindOf(html)) || (KINDS.test(marker.kind || '') ? marker.kind : '') || '';
 const opts = { kind, root, category: typeof marker.category === 'string' ? marker.category : '', primary: typeof marker.primary === 'string' ? marker.primary : '' };

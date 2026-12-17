@@ -26,6 +26,7 @@ import os from 'node:os';
 import http from 'node:http';
 import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { resolveLocalTarget, localTargetUrl } from '../../scripts/lib/local-target.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -53,7 +54,8 @@ const src = fs.readFileSync(path.join(here, 'layout-check.js'), 'utf8');
 // a page file is served from its folder (or --root) over http on 127.0.0.1 (5770-5779), never opened from file://
 let url = target, server = null;
 if (!/^https?:\/\//i.test(target)) {
-  let file = path.resolve(/^file:/i.test(target) ? fileURLToPath(target) : target);
+  let file, suffix;
+  try { ({ file, suffix } = resolveLocalTarget(target)); } catch (e) { console.error(`check: ${e.message}`); process.exit(2); }
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
   if (!fs.existsSync(file)) { console.error(`check: no page at ${file}`); process.exit(2); }
   // serve from high enough that the page's ../ references resolve
@@ -76,7 +78,7 @@ if (!/^https?:\/\//i.test(target)) {
   let port = 0;
   for (let p = 5770; p <= 5779 && !port; p++) port = await new Promise(r => { server.once('error', () => r(0)); server.listen(p, '127.0.0.1', () => r(p)); });
   if (!port) { console.error('check: no free port in 5770-5779'); process.exit(2); }
-  url = `http://127.0.0.1:${port}/${path.relative(root, file).split(path.sep).map(encodeURIComponent).join('/')}`;
+  url = localTargetUrl(port, root, file, suffix);
 }
 const { heroes } = JSON.parse(fs.readFileSync(path.join(here, 'heroes.json'), 'utf8'));
 // the stress: the page's own h1 markup (from its source, before layout.js split it) with words from the
