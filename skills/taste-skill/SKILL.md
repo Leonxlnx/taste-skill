@@ -32,7 +32,7 @@ Choose `site`, `product`, `place`, `portfolio`, `software` (marketing) or `dashb
 
 Keep about five fits. Repeat **once** with `--from id,id,... --start`. Add `--story` for full pages and `--type` for fonts. With a font and Chrome or Edge, fit `--title "Public heading"` or `--words labels.json`. For photos outside dashboards repeat `--image file.jpg` in source order for color or `--pool N` to rotate leads. `--embed` keeps photos in a private `proof.html`. See `--help`.
 
-Read the named guide. Adapt the HTML and CSS. Keep title, subject and menu positions at both sizes. Leave extra slots empty. Without Node sketch both sizes privately. Recompose for tall phones.
+Read the named guide. Adapt both layouts, keeping title, subject and menu positions. Omit unused slots. Put `.ts-button` on the main link or button when offered. Without Node sketch both sizes privately. Recompose for tall phones.
 
 ## Build
 

@@ -89,7 +89,7 @@ async function render(source, view, ink, fit) {
     if (info) info.textContent = context || '';
     if (action) {
       action.replaceChildren();
-      if (next) add(action,next);
+      if (next) add(action,next).className='ts-button';
     }
   }
   async function material(url) {

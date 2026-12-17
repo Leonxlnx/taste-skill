@@ -7,6 +7,7 @@ import { writeNew } from './files.mjs';
 import { reserve } from './style-folders.mjs';
 import { index, positions, canPlace, menus } from './style-catalogue.mjs';
 import { typeCSS, fontFiles } from './lettering-files.mjs';
+import { buttonCSS } from './button-shapes.mjs';
 import { colorCSS } from './paint-css.mjs';
 import { siteFrames, scene } from './frame-sites.mjs';
 import { deskFrames, deskSpace, deskParts, deskBase, tableFocus } from './frame-desk.mjs';
@@ -41,7 +42,7 @@ const siteBase = {
   A: 'justify-self: start; min-inline-size: min-content; overflow-wrap: break-word;'
 };
 
-export function frame(id, position, type) {
+export function frame(id, position, type, button) {
   const direction=index.get(id);
   if (!direction || (position && (!canPlace(direction)||!Object.hasOwn(positions,position))))
     throw Error('Unknown opening or title position.');
@@ -58,11 +59,12 @@ export function frame(id, position, type) {
   // A wide plan may need a second projection on a tall screen. Keep
   // both drawings optional, with a single set of controls outside them.
   const tall=design.tall;
+  const hint = button && used.has('A') ? ' Use .ts-button on the main link or button.' : '';
   const content = (k) => {
     const [cls,slot,note]=parts[k];
     const tag=id==='sampler'&&k==='W'?'taste-fan':slot;
     const pair=tall&&k==='W'?' For two views, mark sibling SVGs data-ts-wide and data-ts-tall. Share state and controls. Use unique IDs.':'';
-    return `  <${tag} class="${cls}"><!-- ${roles[k] || note}${pair} --></${tag}>`;
+    return `  <${tag} class="${cls}"><!-- ${roles[k] || note}${pair}${k==='A'?hint:''} --></${tag}>`;
   };
   const nav = position ? positions[position][1] : direction.nav;
   const fragment = [
@@ -122,13 +124,17 @@ export function frame(id, position, type) {
     ...(type?typeCSS(root,parts,type,block):[]),
     block(root+' [hidden]:not([hidden="until-found"])','display: none;'),''
   ].join('\n');
+  if(hint) {
+    const control=buttonCSS(button,{root:target('A')+' > .ts-button',dense:desk});
+    return {css:css+control, fragment, cue:cue+hint};
+  }
   return { css, fragment, cue };
 }
 
 export async function startFrames(picks, refine) {
-  const files=picks.map(({id,position,type,palette})=>{
+  const files=picks.map(({id,position,type,palette,button})=>{
     const base=join('.taste-skill','start',id+(position?'-'+position:''));
-    const start=frame(id,position,type);
+    const start=frame(id,position,type,button);
     if(palette)start.css+=colorCSS(palette.colors,'.ts-'+id,index.get(id).shape==='cover');
     const assets=type?fontFiles(type):{};
     if(id==='ledger-room')assets['table.js']=tableFocus;

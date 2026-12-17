@@ -99,11 +99,11 @@ async function files() {
 
   const first=JSON.parse(await call(input)).picks;
   assert.deepEqual(first.map(({start,...p})=>p),picks);
-  for(const {id,start} of first) {
+  for(const {id,start,button} of first) {
     const dir=join(root,start.folder);
     assert.equal(start.folder,'.taste-skill/start/'+id);
-    assert.equal(fs.readFileSync(join(dir,'opening.html'),'utf8'),frame(id).fragment);
-    assert.equal(fs.readFileSync(join(dir,'opening.css'),'utf8'),frame(id).css);
+    assert.equal(fs.readFileSync(join(dir,'opening.html'),'utf8'),frame(id,undefined,undefined,button).fragment);
+    assert.equal(fs.readFileSync(join(dir,'opening.css'),'utf8'),frame(id,undefined,undefined,button).css);
   }
   const desk=['dashboard','Compare rows','--from','ledger-room','--seed','14','--start','--json'];
   const {picks:[ledger]}=JSON.parse(await call(desk));
@@ -117,11 +117,11 @@ async function files() {
   assert(second.every((p,i)=>p.start.folder===first[i].start.folder+'-2'));
   const typed=JSON.parse(await call([...brief,'--from','portrait,showcase,proofs,edition','--count','4','--start','--type','--display','same','--json'])).picks;
   assert.equal(new Set(typed.map(p=>p.type.family)).size,4);
-  for(const {start,id,type} of typed) {
+  for(const {start,id,type,button} of typed) {
     const dir=join(root,start.folder);
     assert.equal(start.folder,'.taste-skill/start/'+id+(first.some(p=>p.id===id)?'-3':''));
     const css=fs.readFileSync(join(dir,'opening.css'),'utf8');
-    assert.equal(css,frame(id,undefined,type).css);
+    assert.equal(css,frame(id,undefined,type,button).css);
     const font=fs.readFileSync(join(dir,'font.css'),'utf8');
     assert(!css.includes('base64'));
     assert(!font.includes('http'));

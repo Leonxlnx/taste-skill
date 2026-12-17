@@ -257,7 +257,7 @@ export const siteFrames = {
   },
   broadside:{
     cue:'Align the menu to the edge of the silhouette.',
-    fit:6, level:[11.6,13.2],
+    fit:6, level:[10.7,13.2],
     wide:['7fr 3fr','TN/CA/WW','auto auto 1fr'],
     narrow:[equal,'NN/WW/TT/CC/AA','auto 1fr auto auto auto'],
     roles:{W:'One original silhouette. Keep its edge clear against the ink.'},
@@ -782,7 +782,7 @@ const anchors = {
     align:{N:down+right,T:down+right,C:right,A:up+right}
   },
   'high-right': {
-    map:['2fr 2fr 1fr','NTT/.CC/..A','auto auto 1fr'],
+    map:['2fr 2fr 1fr','NTT/.CC/.AA','auto auto 1fr'],
     align:{N:vertical+up,T:right+up,C:right+up,A:right+down}
   },
   'low-center': {

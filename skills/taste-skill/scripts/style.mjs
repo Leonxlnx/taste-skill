@@ -1,45 +1,39 @@
 #!/usr/bin/env node
 /*
-  Node 22+, offline. Run from the project. Give brief facts in English or
-  German. Omit private text and shell syntax.
+  Node 22+, offline. Use public facts in English or German. Avoid shell syntax.
+  From your project
     node <skill>/scripts/style.mjs portfolio "Alpine photo essays" --media photo
-  Repeat with about five suitable IDs. Order does not affect the draw.
-    node <skill>/scripts/style.mjs portfolio "Alpine photo essays" --media photo --from salon,horizon,proofs,library,cameo --start --type
+  Repeat with about five suitable IDs, in any order
+    --from salon,horizon,proofs,library,cameo --start --type
 
-  Choose site, product, portfolio, place, software (marketing) or dashboard (tool).
-  --media photo|work|film|ui|model|data|type for supplied material
-  --single for one available work
-  --pool 2–100 possible leads in source order, outside dashboards
+  site | product | portfolio | place | software (marketing) | dashboard (tool)
+  --media photo|work|film|ui|model|data|type    --single for one work
+  --pool 2–100 possible leads in order, outside dashboards
   --invent only for an open product, neutral software demo or requested graphic study
-  --all lists every compatible approach
-  --from id,id,... draws from one or more suitable IDs
-  --start with --from writes .taste-skill/start/<id>/opening.html and opening.css
-  --type chooses Latin text and headline fonts. Omit with --media type.
-  --display with --type on public pages is for explicit requests only.
-    same, wide, condensed, poster, rounded or serif. Leave it out to draw.
-    The draw uses the subject, layout and title. It never adds a serif.
+  --all lists compatible approaches    --from id,id,... draws from your shortlist
 
-  With Chrome or Edge available, add these to --start
+  With --from
+  --start saves opening.html and opening.css in .taste-skill/start/<id>/
+    Add .ts-button to the main link or button where offered.
+  --story saves a sequence and transition in .taste-skill/story/<id>/
+    --gsap uses existing project globals
+  --type suggests Latin fonts except with --media type
+    --display same|wide|condensed|poster|rounded|serif for explicit requests only
+    on public pages. No automatic serif.
+
+  With --start and Chrome or Edge
   --title "Public heading" with --type fits 15 widths. Edit in proof.html.
-  --words labels.json instead of --title for a label set. Only title is required.
+  --words labels.json replaces --title. One optional title break. Connect controls.
     {"title":"Leni Auer","lang":"de","context":"Fotografin in Innsbruck",
      "menu":["Arbeit","Kontakt"],"action":"Bilder ansehen"}
-    One optional title break. Connect the menu and action. With --media type
-    the proof uses system type. Check again with your font.
-  --image hill.jpg samples colors for --start --media photo or work outside
-    dashboards. Repeat for 1–24 trusted stills in source order. With --words
-    or --title, check contrast over full photos at 20 sizes.
-  --embed with --image and --words or --title keeps up to four re-encoded
-    photos in proof.html. Keep this file private. Off by default.
+  --image hill.jpg samples colors for photo or work outside dashboards. Repeat for
+    1–24 trusted stills in order. With words or title, full photos get 20 crop checks.
+  --embed keeps up to four re-encoded photos in proof.html. Keep the proof private.
 
-  --story with --from writes a sequence and transition in .taste-skill/story/<id>/
-  --gsap with --story uses existing project globals
-  --count 1–8 distinct picks on request. For one full scene, try multiple
-    positions or pin one with --at low-left.
+  --count 1–8    --at low-left pins a full scene    --json for structured output
   --seed 0–4294967295 skips history. Replay with the same brief, flags, ID and position.
-  --fresh or TASTE_SKILL_RECENT=off skips local memory. Otherwise keep up to ten
-    style, position, lead, file size bucket, color role, font, weight and headline IDs
-    per list in system temp or TASTE_SKILL_TMP. --json gives structured output.
+  --fresh or TASTE_SKILL_RECENT=off skips the last ten choices per list
+    (layout, type, color, button and lead IDs, size bucket in temp or TASTE_SKILL_TMP).
 */
 import './lib/help.mjs';
 import { randomInt } from 'node:crypto';
@@ -49,6 +43,7 @@ import { fileURLToPath } from 'node:url';
 import { prepare } from './direct.mjs';
 import { hash } from './lib/style-random.mjs';
 import { weightBand, font as bundled } from './lib/style-type.mjs';
+import { buttonFit, buttonNames } from './lib/button-fit.mjs';
 import { lettering, displays, withDisplay } from './lib/lettering.mjs';
 import { styles, index, menus, positions, canPlace, guide, lane } from './lib/style-catalogue.mjs';
 import { colorChoices, roles } from './lib/paint-roles.mjs';
@@ -59,7 +54,7 @@ import { deskFrames } from './lib/frame-desk.mjs';
 const key = (seed, label) => hash(seed + '/' + label);
 const random = () => randomInt(2 ** 32);
 const fontId = item => item.type?.folder.split('/').at(-1);
-const valid = ({ id, font, weight, display, position, lead, paint, bin }, group) => {
+const valid = ({ id, font, weight, display, button, position, lead, paint, bin }, group) => {
   const row = index.get(id);
   return row && lane(row.kinds[0]) === group &&
     (!position || (typeof position === 'string' && canPlace(row) && Object.hasOwn(positions, position))) &&
@@ -67,6 +62,7 @@ const valid = ({ id, font, weight, display, position, lead, paint, bin }, group)
     (bin === undefined || (lead && Number.isInteger(bin) && bin >= 1 && bin <= 251)) &&
     (paint === undefined || (group === 'sites' && typeof paint === 'string' && Object.hasOwn(roles, paint))) &&
     (display === undefined || (group === 'sites' && font && displays.includes(display))) &&
+    (button === undefined || buttonNames.includes(button)) &&
     (weight === undefined || [1,2,3].includes(weight)) &&
     (!font || (typeof font === 'string' && !!bundled('assets/fonts/' + font)));
 };
@@ -77,9 +73,10 @@ const family = item => index.get(item.id).family;
 const menu = item => item.position ? positions[item.position][1] : index.get(item.id).nav;
 const move = item => index.get(item.id).motion;
 
-// Remove caption and action cells, then collapse spans. Two desktop grids
-// can both reduce to a menu, name and hero, in that order, on phones.
+// Compare phone reading order without captions, actions and repeated spans.
 const covers = Object.keys(positions).map(p => [p, scene(p, 'horizon')]);
+const actions = new Set([...Object.entries(siteFrames), ...Object.entries(deskFrames), ...covers]
+  .filter(([, frame])=>frame.wide[1].includes('A') || frame.narrow[1].includes('A')).map(([id])=>id));
 const narrow = new Map([...Object.entries(siteFrames), ...covers].map(([id, frame]) => {
   const rows = frame.narrow[1].replace(/[.CA]/g, '').replace(/([TNWS])\1+/g, '$1');
   return [id, rows.split('/').filter(Boolean).join('/')];
@@ -88,25 +85,21 @@ const narrow = new Map([...Object.entries(siteFrames), ...covers].map(([id, fram
 for (const [id, desk] of Object.entries(deskFrames)) narrow.set(id, desk.narrow[1]);
 const phone = row => narrow.get(row.position || row.id) || row.id;
 
-// Give each composition a single chance even if it has several treatments.
-// On a tie within that shape the actual IDs get a separate draw.
+// Draw the shape first, then one of its treatments.
 function ordered(rows, seed, score, group = byId) {
   return rows.map(row => ({ row, rank: score(row) + key(seed, group(row)) / 2 ** 32 }))
     .sort((a, b) => b.rank - a.rank || key(seed, b.row.id) - key(seed, a.row.id) ||
       a.row.id.localeCompare(b.row.id)).map(x => x.row);
 }
 
-// The brief fixes the task. Material removes impossible cases. Human or model
-// judgment still decides whether, for example, a portrait actually has a gaze.
+// Check subject details like gaze against the actual image.
 export function compatible(task, { media, single = false } = {}) {
   return styles.filter(row => row.kinds.includes(task.kind) &&
     (!row.media || row.media.includes(media || 'none')) && !(single && row.multiple) &&
     (!row.tasks || (task.cues.length && row.tasks.includes(task.id))));
 }
 
-// An explicit visual request should be among the choices. Leave ordinary
-// subject words (light, script, field, etc.) alone. Filter media and tasks
-// before this bonus. The final draw and the printed order stay independent.
+// Boost clear requests only within compatible tasks and media.
 const names={
   foldout:/\b(fold ?outs?|concertina|accordion (?:book|print)|facing pages|leporellos?|faltbuch|faltblatt|faltbogen)\b/,
   proofs:/\b(contact sheet|kontaktbogen)\b/,diptych:/\b(diptych|diptychon)\b/,
@@ -125,8 +118,7 @@ function requested(facts) {
   return r=>names[r.id]?.test(wants)||wants.includes(' layout '+r.id.replaceAll('-',' ')+' ');
 }
 
-// Mix direct evidence and alternatives. Never place the strongest match first
-// by convention. The set used for the final draw need not match this sample.
+// Mix matches with alternatives. Draw independently of list order.
 function propose(pool, task, options, history, seed, facts) {
   if (options.all) return pool;
   const named = new Set(pool.filter(requested(facts)));
@@ -185,9 +177,7 @@ function placements(row, requested, history, batch, seed, required) {
     .map(p => ({ ...row, position: p.id }));
 }
 
-// A greedy pick can spend the only phone order available to a second
-// desktop layout. Try candidates in draw order, reserving their two
-// layouts. Match the remaining wide shapes to different narrow orders.
+// Try pairs in draw order. Reserve a phone order for every remaining wide shape if possible.
 function pair(order, history, batch, left) {
   const cost = recency(history);
   const first = cost(order[0]);
@@ -230,21 +220,19 @@ function pair(order, history, batch, left) {
   return result;
 }
 
-// Picking a different grid can still put the same image on every page.
-// Re-run the direct draw so the subject, any generated artwork and type agree.
-// Return the effective seed. A replay needs no local state.
+// Replay the effective seed without history to keep artwork and type in sync.
 function subject(kind, plan, options, history, seed, initial, row, batch) {
   const dense = kind === 'dashboard' || ['data','ui'].includes(options.media);
   const fonts = recent(history, dense ? 2 : 3, x => x.font);
   const weights = recent(history, 2, x => x.weight);
   const headlines = options.letters?.(row);
   const lastFaces = recent(history, 4, x => x.display);
-  // Within a draw the actual list is fixed. Two files of similar size may
-  // be different pictures. Reserve their known positions first.
+  const controls = actions.has(row.position || row.id) ? options.buttons(row) : [];
+  const lastControls = controls.length && recent(history.filter(x=>x.button), Math.min(4,new Set(controls).size-1), x=>x.button);
+  // Reserve known positions inside a batch, even for files of similar size.
   const used = options.pool && recent(batch, options.pool - 1, x => x.lead);
   const leads = options.pool ? recent(history, Math.min(4, options.pool - 1), x => x.lead) : new Set();
-  // The same subject can be #2 in one shortlist and #3 in another. File
-  // size buckets survive a move or rename. Equal buckets fall back to order.
+  // Buckets survive reordering and renaming. Fall back to order on a tie.
   const bins = options.bins;
   const last = history.slice(-4).map(h=>h.bin);
   const ranks = bins?.map(bin=>last.lastIndexOf(bin));
@@ -252,13 +240,15 @@ function subject(kind, plan, options, history, seed, initial, row, batch) {
   const ordinal = !bins || new Set(bins).size < bins.length;
   const colors = colorChoices(row,options.media);
   const recentPaint = recent(history, Math.min(4, Math.max(0,colors.length-1)), x => x.paint);
-  let best, paint, display, penalty = Infinity;
+  let best, paint, display, button, penalty = Infinity;
   for (let i = 0; i < (colors.length > 1 ? 1024 : 256); i++) {
     const trySeed = i ? key(seed, 'font/' + i) : seed;
     const role = colors.length ? colors[key(trySeed,'paint') % colors.length] : undefined;
     const candidate = headlines?.length ? headlines[key(trySeed,'display') % headlines.length] : null;
+    const control = controls.length ? controls[key(trySeed,'button') % controls.length] : undefined;
     const cost = (colors.length > 1 && recentPaint.has(role) ? 1 : 0) +
-      (headlines?.length > 1 && candidate && lastFaces.has(candidate) ? .5 : 0);
+      (headlines?.length > 1 && candidate && lastFaces.has(candidate) ? .5 : 0) +
+      (control && lastControls.has(control) ? .25 : 0);
     if (cost >= penalty) continue;
     const task = !i && initial ? initial : plan.trial(trySeed);
     const band = weightBand(task.type);
@@ -267,11 +257,11 @@ function subject(kind, plan, options, history, seed, initial, row, batch) {
       (ordinal && task.lead && leads.has(task.lead) ? 8 : 0) +
       (task.type && fonts.has(fontId(task)) ? 4 : 0) +
       (band && weights.has(band) ? 2 : 0) + cost;
-    if (repeated < penalty) { best = trySeed; paint = role; display = candidate; penalty = repeated; }
+    if (repeated < penalty) { best = trySeed; paint = role; display = candidate; button = control; penalty = repeated; }
     if (!penalty) break;
   }
   const chosen = best === seed && initial ? initial : plan.draw(best);
-  return { ...chosen, ...(display && { type: withDisplay(chosen.type, display) }), seed: best, paint };
+  return { ...chosen, ...(display && { type: withDisplay(chosen.type, display) }), seed: best, paint, button };
 }
 
 // An unsupported visual guess is fine for a sketch. It must not turn a
@@ -290,7 +280,7 @@ function assemble(task, row, position) {
     opening, turn, phone, seed: task.seed, kind: task.kind, task: taskId(task),
     ...(task.cues.length || task.kind === 'dashboard' ? { aim: task.idea, test: task.test } : {}),
     ...(task.link?.text && { link: task.link.text }), ...(task.lead && { lead: task.lead }),
-    ...(task.paint && { paint: task.paint }), ...(task.type && { type: task.type }), ...(task.prompt && { prompt: task.prompt }),
+    ...(task.button && { button: task.button }), ...(task.paint && { paint: task.paint }), ...(task.type && { type: task.type }), ...(task.prompt && { prompt: task.prompt }),
     ...(task.material && { material: task.material })
   };
 }
@@ -306,6 +296,7 @@ export function style(kind, facts, options = {}) {
   const plan = prepare(kind, facts, { ...input, seed });
   const brief = plan.draw();
   input.letters = lettering(kind, facts, options);
+  input.buttons = buttonFit(kind, facts, options.action);
   if (![single, all, fresh].every(x => typeof x === 'boolean')) throw Error('Use --single, --all and --fresh as flags.');
   if (single && (!media || pool || invent)) throw Error('Use --single for one supplied subject.');
   if (!Number.isInteger(count) || count < 1 || count > 8) throw Error('Use a count from 1 to 8.');
@@ -317,9 +308,9 @@ export function style(kind, facts, options = {}) {
   const ids = typeof from === 'string' ? from.split(',').map(s => s.trim()) : [];
   const rows = ids.map(id => index.get(id));
   if (pick && (!ids.length || new Set(ids).size < ids.length || rows.some(row => !list.includes(row))))
-    throw Error('Give distinct compatible IDs with --from. See --all for this brief and material.');
+    throw Error('Use distinct compatible IDs. See --all.');
   const fixed = rows.length === 1 && canPlace(rows[0]);
-  if (pick && count > rows.length && !fixed) throw Error('Give at least one compatible ID per result, or one full scene with positions.');
+  if (pick && count > rows.length && !fixed) throw Error('Use one ID per draw or one full scene.');
   if (at !== undefined && (!fixed || count !== 1 || typeof at !== 'string' || !Object.hasOwn(positions, at)))
     throw Error('Use --at with one full scene and a position from ' + Object.keys(positions).join(', ') + '.');
 
@@ -346,7 +337,9 @@ export function style(kind, facts, options = {}) {
       const { position } = row;
       const task = subject(kind, plan, input, history, nonce, i ? null : brief, row, picks);
       picks.push(assemble(task, row, position));
-      history.push({ id: row.id, ...(bins && { bin: bins[task.lead-1] }), ...(task.paint && { paint: task.paint }), ...(task.lead && { lead: task.lead }), ...(position && { position }), ...(task.type && { font: fontId(task), weight: weightBand(task.type), display: task.type.display?.role }) });
+      history.push({ id:row.id, position, button:task.button, paint:task.paint,
+        ...(task.lead && { lead:task.lead, bin:bins?.[task.lead-1] }),
+        ...(task.type && { font:fontId(task), weight:weightBand(task.type), display:task.type.display?.role }) });
       if (history.length > 10) history.shift();
     }
     return { picks };
@@ -356,7 +349,7 @@ export function style(kind, facts, options = {}) {
 export function printStyles(result) {
   if (result.options) return [
     ...result.options.map(r => r.id + '   ' + r.hint + (r.multiple ? ' (several works)' : '')),
-    'Keep about five that the subject, assets and task support. Repeat with --from id,id,... --start'
+    'Keep about five fits. Repeat with --from id,id,... --start'
   ].join('\n');
   return result.picks.map(p => [
     p.guide + '   --from ' + p.id + ' --seed ' + p.seed + (p.position ? ' --at ' + p.position : ''),
@@ -394,13 +387,14 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     if (values.start && values.from === undefined) throw Error('Use --start with --from after choosing suitable IDs.');
     if (values.story && values.from === undefined) throw Error('Use --story with --from after choosing suitable IDs.');
     if (values.gsap && !values.story) throw Error('Use --gsap with --story.');
-    let refine, title;
+    let refine, title, action;
     if (values.title !== undefined || values.words !== undefined) {
       if (!values.start || (!values.type && values.media !== 'type') || (values.title !== undefined && values.words !== undefined))
         throw Error('Use either --title or --words with --start --type.');
       const { readWords, proofStarts } = await import('./lib/words-source.mjs');
       const words = readWords(values.words,values.title);
       title = words.title;
+      action = words.action;
       refine = (picks,files,tab,images,photos) => proofStarts(picks,files,words,tab,images,photos);
     }
     if (values.embed && !(values.image && refine)) throw Error('Use --embed with --image and either --title or --words.');
@@ -408,7 +402,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
       if (positionals[0]==='dashboard') throw Error('On dashboards keep --media. Skip --image and --pool.');
       if (!values.start || !['work','photo'].includes(values.media) ||
           values.image.length>24 || (values.pool !== undefined && values.pool!==values.image.length))
-        throw Error('Use --image for 1–24 trusted stills with --start and --media photo or work. Let the picture count set the pool.');
+        throw Error('Use --image 1–24 times with --start and --media photo or work. Skip --pool.');
       const { picture } = await import('./lib/style-picture.mjs');
       const files = values.image.map(picture);
       if (new Set(files.map(item=>item.file)).size!==files.length) throw Error('Use distinct pictures.');
@@ -417,7 +411,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
         values.bins = files.map(item=>item.bin);
       }
     }
-    const result = style(...positionals, { ...values, title });
+    const result = style(...positionals, { ...values, title, action });
     if (values.start) {
       const { startFrames } = await import('./lib/frame-engine.mjs');
       async function start(tab,read) {

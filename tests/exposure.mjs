@@ -266,8 +266,11 @@ async function browser() {
   await embedded();
   const dark=await draw('night'),light=await draw('light');
   const middle=await draw('weave','horizon','mid-left');
-  assert.match(middle('opening.css'),/(radial|linear)-gradient/);
-  assert.doesNotMatch(middle('opening.css'),/::before/);
+  const shade=middle('opening.css').split('/* Match these words')[1];
+  assert.match(shade,/(radial|linear)-gradient/);
+  assert.doesNotMatch(shade,/::before/);
+  // Only the optional action may use the first pseudo-element.
+  for(const line of middle('opening.css').split('\n'))if(line.includes('::before'))assert(line.includes('.ts-button'));
   assert.match((await draw('weave','sightline'))('opening.css'),/linear-gradient/);
   assert.doesNotMatch((await draw('weave','salon'))('opening.css'),/Match these words/);
   await pictureLab(async(tab,load)=>{

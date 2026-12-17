@@ -31,8 +31,8 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0;
-  assert(bytes.length < 594600, 'check the total installed download, '+bytes.length+' bytes');
+  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0;
+  assert(bytes.length < 600600, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -71,6 +71,8 @@ try {
         posters += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/lib\/carry(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
         carry += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^scripts\/(?:lib\/)?button(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
+        buttons += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^(?:assets\/lettering\/|scripts\/lib\/lettering(?:-[a-z]+)?\.mjs$)/.test(filename.slice(prefix.length + 1)))
         letters += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/lib\/words-[a-z]+\.mjs$/.test(filename.slice(prefix.length + 1)))
@@ -110,8 +112,9 @@ try {
   assert(paper > 0 && paper < 5600, 'linked prints and panorama, ' + paper + ' bytes');
   assert(aperture > 0 && aperture < 19000, 'optional photo masks and editor, ' + aperture + ' bytes');
   assert(letters > 0 && letters < 96000, 'headline fonts, licenses and styles, ' + letters + ' bytes');
-  const base = bytes.length - letters;
-  assert(base < 498600, 'archive without headline tools, ' + base + ' bytes');
+  assert(buttons > 0 && buttons < 6000, 'button selection and interactions, ' + buttons + ' bytes');
+  const base = bytes.length - letters - buttons;
+  assert(base < 498600, 'archive without headline and button tools, ' + base + ' bytes');
   assert(base - aperture < 479600, 'archive without aperture, ' + (base-aperture) + ' bytes');
   assert(base - aperture - paper < 474000, 'archive without the paper component');
   assert(base - aperture - paper - words < 461000, 'archive excluding paper and the optional word proof');
@@ -242,7 +245,9 @@ try {
     '--seed', '18', '--from', 'horizon', '--count', '5', '--start', '--json')).picks;
   assert.equal(new Set(picked.map(p => p.position)).size, 5);
   assert(picked.every(row => entries.has(name + '/' + row.guide)));
-  for (const {start} of picked) {
+  for (const {start,button} of picked) {
+    assert(button);
+    assert.match(fs.readFileSync(path.join(root,start.folder,'opening.css'),'utf8'),/\.ts-button:focus-visible/);
     assert.match(fs.readFileSync(path.join(root,start.folder,'opening.html'),'utf8'), /class="ts-horizon"/);
     assert.match(fs.readFileSync(path.join(root,start.folder,'opening.css'),'utf8'), /@media/);
   }

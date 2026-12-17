@@ -68,6 +68,7 @@ for (const file of [
   'scripts/aperture.mjs', 'scripts/lib/aperture-mask.mjs', 'scripts/lib/aperture-plate.mjs', 'scripts/lib/aperture-studio.mjs',
   'scripts/gradient.mjs', 'scripts/lib/gradient-engine.mjs', 'scripts/lib/gradient-board.mjs',
   'scripts/layout.mjs', 'scripts/lib/layout-engine.mjs', 'scripts/lib/layout-board.mjs',
+  'scripts/lib/button-shapes.mjs', 'scripts/lib/button-fit.mjs',
   'scripts/lib/lettering.mjs','scripts/lib/lettering-files.mjs', 'scripts/lib/lettering-ink.mjs',
   'scripts/lib/words-fit.mjs', 'scripts/lib/words-board.mjs', 'scripts/lib/words-source.mjs',
   'assets/paper/paper.css', 'assets/paper/paper.js', 'assets/fan/fan.js',
