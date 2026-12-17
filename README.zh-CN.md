@@ -20,8 +20,10 @@
 **Taste Skill 2.6** 帮助编程智能体设计和搭建网站、作品集和仪表板。提供需求和素材后，智能体会选择布局、撰写文案，并在浏览器中检查效果。
 
 ```sh
-npx skills add Leonxlnx/taste-skill --skill design-taste-frontend
+npx skills add Leonxlnx/taste-skill
 ```
+
+选择 `design-taste-frontend` 即可使用设计和文案指南。如果只需要文案功能，请选择 `taste-copywriting`。
 
 <p align="center">
   <img src="examples/v2.6/launch/tracewell.webp" width="49%" alt="Tracewell 用折叠玻璃图形搭配关于请求耗时的问题" />

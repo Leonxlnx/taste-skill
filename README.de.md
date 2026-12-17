@@ -20,8 +20,10 @@
 **Taste Skill 2.6** hilft deinem Coding-Agenten, Websites, Portfolios und Dashboards zu gestalten und umzusetzen. Aus deinem Briefing und deinen Bildern entwickelt er ein Layout, schreibt die Texte und prüft das Ergebnis im Browser.
 
 ```sh
-npx skills add Leonxlnx/taste-skill --skill design-taste-frontend
+npx skills add Leonxlnx/taste-skill
 ```
+
+Wähle `design-taste-frontend` für Design mit Textleitfaden oder `taste-copywriting` allein für Texte.
 
 <p align="center">
   <img src="examples/v2.6/launch/tracewell.webp" width="49%" alt="Tracewell mit einer Frage zur Antwortzeit und einer gefalteten Glasform" />
