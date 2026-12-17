@@ -331,12 +331,11 @@ async function fetchCmd(idsOverride, quiet) {
   }
   if (!ids.length) { console.error('icons: nothing to fetch (give ids, or --tag <tag>; icons.mjs list --tags shows the tags)'); process.exit(1); }
   { const o = path.resolve(out), c = path.resolve(CACHE), rl = path.relative(o, c); if (!rl || (!rl.startsWith('..') && !path.isAbsolute(rl))) { console.error(`icons: the cache (${c}) is inside --out (${o}) and would be published with the site: set TASTE_SKILL_ICON_CACHE to a folder outside it`); process.exit(1); } }
-  fs.mkdirSync(out, { recursive: true });
   const credFile = path.join(out, 'icons-credits.json');
   let credits = [];
   try { credits = JSON.parse(fs.readFileSync(credFile, 'utf8')); } catch {}
   const used = Object.fromEntries(credits.map(c => [c.file.replace(/\.svg$/, ''), c.icon]));
-  let failed = 0, brandsNote = false;
+  let failed = 0, saved = 0, brandsNote = false;
   for (const id of ids) {
     try {
       const r = await resolve(id, idx);
@@ -345,7 +344,9 @@ async function fetchCmd(idsOverride, quiet) {
       /* the decision is baked into the file, so diagram.js and any page read it and never guess again: data-ic is violet
          (print in the text colour), ink (a black mark: take the ink) or paper (a white mark) */
       const dataIc = r.set === 'ui' ? '' : r.violet && flag('mono') ? 'violet' : r.tone || '';   // violet (text colour in diagram.js) only when --mono asks for it
+      fs.mkdirSync(out, { recursive: true });   // make the folder when the first icon actually lands, not before
       fs.writeFileSync(path.join(out, file), dataIc ? r.svg.replace(/^<svg /, '<svg data-ic="' + dataIc + '" ') : r.svg);
+      saved++;
       const m = SETS[r.set];
       credits = credits.filter(c => c.file !== file);
       credits.push({ file, icon: `${r.set}:${r.name}`, name: r.title, kind: r.kind, source: `${m.pkg}@${m.ver}`, author: m.author, licence: m.licence, url: m.url, trademark: r.set !== 'ui' && r.set !== 'file', ...(r.brand && r.brand.url ? { markUrl: r.brand.url } : {}), ...(r.set === 'si' ? { colour: 'one-colour fallback in the brand hex' } : {}) });
@@ -378,8 +379,10 @@ async function fetchCmd(idsOverride, quiet) {
       }
     } catch (e) { failed++; console.error(`icons: ${e.message}`); }
   }
-  credits.sort((a, b) => a.file.localeCompare(b.file));
-  fs.writeFileSync(credFile, JSON.stringify(credits, null, 2) + '\n');
+  if (saved) {
+    credits.sort((a, b) => a.file.localeCompare(b.file));
+    fs.writeFileSync(credFile, JSON.stringify(credits, null, 2) + '\n');
+  }
   process.exit(failed ? 1 : 0);
 }
 
