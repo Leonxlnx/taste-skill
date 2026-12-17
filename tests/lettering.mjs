@@ -103,9 +103,73 @@ function recent(){
   console.log('ok - exact replay, no saved label, unrelated fields and invalid roles discarded');
 }
 
+// Read actual browser pixels without consulting the metric estimator. The
+// loop on the g used to land on one of the two dots in the second line.
+async function accents(tab){
+  const {id,type}=pick({display:'rounded',seed:420});
+  const data={id,type,...frame(id,undefined,type),fontCSS:fontFiles(type)['font.css'],
+    words:{title:'Zugang\nGEÖFFNET'},widths};
+  await tab.call('Emulation.setDeviceMetricsOverride',{width:1476,height:900,mobile:false,deviceScaleFactor:1});
+  const result=await tab.evaluate(async data=>{
+    document.body.style.margin='0';
+    const p=globalThis.accent=await globalThis.makeProof(data);
+    p.frame.style.border='0';
+    p.root.style.alignItems='start';
+    const {patch}=p.test(data.widths);
+    p.review(1476);
+    const title=p.root.querySelector('h1');
+    title.style.color='red';
+    title.querySelector('.line').style.color='blue';
+    return patch;
+  },data);
+  assert.match(result,/line-height:/);
+  async function clearance(){
+    const {data}=await tab.call('Page.captureScreenshot',{format:'png',clip:{x:0,y:0,width:1030,height:500,scale:1}});
+    return tab.evaluate(async raw=>{
+      const img=new Image();
+      img.src='data:image/png;base64,'+raw;
+      await img.decode();
+      const c=document.createElement('canvas'),g=c.getContext('2d');
+      c.width=img.width;
+      c.height=img.height;
+      g.drawImage(img,0,0);
+      const a=g.getImageData(0,0,c.width,c.height).data;
+      let min=Infinity,seen=0;
+      for(let x=0;x<c.width;x++){
+        let last=-1,first=c.height;
+        for(let y=0;y<c.height;y++){
+          const i=4*(y*c.width+x);
+          if(a[i]-a[i+2]>110)last=y;
+          if(a[i+2]-a[i]>110)first=Math.min(first,y);
+        }
+        if(last>=0 && first<c.height){
+          seen++;
+          min=Math.min(min,first-last-1);
+        }
+      }
+      if(seen<100)throw Error('Missing line in the captured title');
+      return min;
+    },data);
+  }
+  const fitted=await clearance();
+  await tab.evaluate(()=>{globalThis.accent.change.textContent=''});
+  const before=await clearance();
+  assert(fitted>=6 && fitted>before+4,'Visible gap '+before+' to '+fitted);
+  const control=await tab.evaluate(widths=>{
+    const p=globalThis.accent;
+    p.supply({title:'Meer\nSee'});
+    const {patch}=p.test(widths);
+    p.frame.remove();
+    return patch;
+  },widths);
+  assert.doesNotMatch(control,/line-height:/);
+  console.log('ok - measured gap between g and Ö,',before,'to',fitted,'pixels, unaffected title unchanged');
+}
+
 async function browser(){
   await pictureLab(async tab=>{
     await tab.call('Runtime.evaluate',{expression:'globalThis.makeProof='+makeProof});
+    await accents(tab);
     for(const display of ['same',...displays]){
       const {id,type}=pick({display});
       const {fragment,css}=frame(id,undefined,type);

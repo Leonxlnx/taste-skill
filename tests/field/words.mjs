@@ -59,7 +59,7 @@ await pictureLab(async tab=>{
     const fontCSS=readFileSync(new URL('font.css',base),'utf8').replace('./latin.woff2',
       'data:font/woff2;base64,'+readFileSync(new URL('latin.woff2',base)).toString('base64'));
     for(let i=0;i<openings.length;i+=4) {
-      const items=openings.slice(i,i+4).map(r=>({...r,prints:printCount(r.id),...frame(r.id,r.position,type)}));
+      const items=openings.slice(i,i+4).map(r=>({...r,type,prints:printCount(r.id),...frame(r.id,r.position,type)}));
       const result=await tab.evaluate(compare,{items,fontCSS,cases,widths,other});
       rows.push(...result.map(row=>({family,...row})));
     }

@@ -10,6 +10,7 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 - Keep the heading and explanation together on public pages. The exported grids give the paragraph more room. `look.mjs --full` can flag scattered small text on phones and larger screens. See the [rendered spacing checks](tests/field/hero.md).
 - A gradient suggestion now includes a seed and text position on selected layouts. Moving sheets keep a zoomed image inside their edges.
+- The proof can use a narrower drawing of Anybody for long words, and add line height where an accent would touch the line above. Both changes export as CSS.
 - Try your own title at 15 widths with `--title` or `--words`. Edit labels in `proof.html` and download the HTML and CSS. Add `--embed` to preview up to four actual photos in this private file. Full scenes can check text colors at 20 sizes.
 - Use linked prints or a panorama in `foldout`. Turn a set of prints into a working selector with `sampler` and `fan.js`. In `ledger-room`, follow keyboard focus across a wide table. Several layouts offer a separate view of the same scene for a tall phone.
 - The style selector recognizes requests such as a foldout or a diptych. For several alternatives it considers both phone and desktop layouts. A batch now checks the entire set of chosen leads before reusing a position.

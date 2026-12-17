@@ -1,4 +1,5 @@
 import './help.mjs';
+import { proofScript } from './lettering-ink.mjs';
 
 export const widths = [320,360,390,430,540,650,760,761,820,900,901,1024,1280,1440,1920];
 
@@ -43,7 +44,8 @@ export function checkWords(input) {
 
 // Runs in a blank local frame, both in the editor and in a headless check.
 // The only markup and styles here come from frame-engine, never the copy file.
-export async function makeProof(source, view) {
+export const makeProof=proofScript(render);
+async function render(source, view, ink, fit) {
   const {id, desk, css, fontCSS, fragment} = source;
   const frame = view || document.createElement('iframe');
   await new Promise(resolve=>{
@@ -177,7 +179,7 @@ export async function makeProof(source, view) {
     for(const node of [menu,action,info]){
       if(!node?.textContent)continue;
       const r=node.getBoundingClientRect();
-      if(inspect(node).broken||boxes.some(b=>Math.max(b.top,r.top)+1<Math.min(b.bottom,r.bottom)&&
+      if(r.left<-.5 || r.right>width+.5 || inspect(node).broken || boxes.some(b=>Math.max(b.top,r.top)+1<Math.min(b.bottom,r.bottom)&&
         Math.max(b.left,r.left)+1<Math.min(b.right,r.right)))around.push(node.className);
       boxes.push(r);
     }
@@ -192,32 +194,8 @@ export async function makeProof(source, view) {
     const parts = /min\(([\d.]+)em,\s*([\d.]+vw)\)/.exec((narrow?small:wide)?.style.maxInlineSize || '');
     const sizeVW=Number(size.match(/([\d.]+)vw/)?.[1]);
     const limit=parts&&(narrow?parts[2]:'min('+parts[2]+',max(16rem,'+Math.round(Number(parts[1])*sizeVW)+'vw))');
-    let room=false, cap=Infinity;
-    for(const {width,broken} of data) {
-      if(!broken) continue;
-      resize(width);
-      if(limit) title.style.maxInlineSize=limit;
-      const check=inspect();
-      if(limit) room=true;
-      if(check.broken && check.size>stop) {
-        let lo=stop, hi=check.size;
-        title.style.fontSize=stop+'px';
-        if(!inspect().broken) {
-          while(hi-lo>.25){
-            const mid=(lo+hi)/2;
-            title.style.fontSize=mid+'px';
-            if(inspect().broken)hi=mid;
-            else lo=mid;
-          }
-          cap=Math.min(cap, Math.floor(lo*98/width*100)/100);
-        }
-        title.style.removeProperty('font-size');
-      }
-      title.style.removeProperty('max-inline-size');
-    }
-    const rules=[];
-    if(room)rules.push('max-inline-size: '+limit+';');
-    if(Number.isFinite(cap))rules.push(`font-size: min(${size}, max(${stop/16}rem, ${cap}vw));`);
+    const axis=source.type?.display?.width;
+    const rules=fit({title,inspect,resize,size,limit,stop,axis},data);
     return !rules.length?'':`@media ${screen(narrow)} {\n  ${selector} {\n    ${rules.join('\n    ')}\n  }\n}\n`;
   }
   // A compound word can be longer than the entire column at the reading
@@ -231,6 +209,9 @@ export async function makeProof(source, view) {
     const pair=rows[i], full=x=>Array(pair.length).fill(x);
     const rules=['grid-template-areas: '];
     rows[i]=full('title');
+    // Let an isolated paragraph follow the wider title.
+    const next=rows[i+1]?.filter(k=>k!=='.');
+    if(next?.length===1 && next[0]==='context')rows[i+1]=full('context');
     const below=lost.length===1 && lost[0]==='work' && map.gridTemplateRows.split(' ').every(v=>v==='auto');
     if(below){
       rows.splice(i+1,0,pair.map(k=>k==='work'?k:'.'));
@@ -257,7 +238,7 @@ export async function makeProof(source, view) {
     const sizes=map.gridTemplateRows.match(/\w+\([^)]*\)|\S+/g);
     if(!sizes||rows.length!==sizes.length)return;
     const touched=new Set(trouble.flatMap(r=>r.around));
-    if(touched.has('width')) touched.add('menu');
+    if(touched.has('width') && touched.size===1)touched.add('menu');
     if(trouble.some(r=>r.broken))touched.add('title');
     const order=Array.from(root.children,e=>e.className);
     const grid=[], tracks=[], rules=[];
@@ -333,12 +314,14 @@ export async function makeProof(source, view) {
     let patch=turn+solve(true,initial.filter(r=>r.width<=edge))+solve(false,initial.filter(r=>r.width>edge));
     change.textContent=patch;
     let after=patch?widths.map(w=>review(w)):before;
-    const extra=fitTight(true,after.filter(r=>r.width<=edge))+fitTight(false,after.filter(r=>r.width>edge));
-    if(extra){
+    function update(extra) {
+      if(!extra)return;
       patch+=extra;
       change.textContent=patch;
       after=widths.map(w=>review(w));
     }
+    update(fitTight(true,after.filter(r=>r.width<=edge))+fitTight(false,after.filter(r=>r.width>edge)));
+    if(!desk&&source.type)update(ink(title,after,resize,edge,screen,selector));
     if(title.querySelector('.line'))patch+=selector+' > .line { display: block; }\n';
     const shade=expose&&source.scene?expose({root,resize},source.scene):'';
     if(shade) {
