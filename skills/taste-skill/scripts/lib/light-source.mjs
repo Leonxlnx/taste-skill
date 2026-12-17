@@ -3,6 +3,7 @@
 import './help.mjs';
 import { optics } from './light-optics.mjs';
 import { animate } from './light-motion.mjs';
+import { layout } from './light-layout.mjs';
 import { artCSS } from './light-css.mjs';
 import { paintTools } from './paint-engine.mjs';
 import { swatches, paint, forms, reserve, shading, focusPoint } from './gradient-engine.mjs';
@@ -11,7 +12,7 @@ const formats = {
   instrument:[1672,562,'comb turn bridge'],
   track:[1080,754,'turn bridge comb'],
   window:[1024,1060,'iris stack fan'],
-  viewport:[1216,656,'bridge comb turn'],
+  viewport:[1536,590,'bridge comb turn'],
   showcase:[992,1056,'stack iris folios'],
   afterimage:[1050,850,'folios iris fan'],
   spectrum:[1640,1025]
@@ -58,16 +59,16 @@ export function lighting(options, kind, facts) {
     if(id==='spectrum')return [{w,h,colors,seed,shape:kind,at:position,ink:'auto',angle:seed%61-30,grain:1}];
     const finish=finishes[(seed>>>15)%finishes.length];
     const base={w,h,colors,seed,kind,finish};
-    if(id==='track')return [base,{...base,w:1632,h:142,strip:true}];
+    if(id==='track')return [base,{...base,w:1920,h:252,strip:true,view:w/h}];
     if(id==='afterimage')return [{...base,p:.09,finish:'ink'},
       {...base,w:1330,h:887,p:.81,finish:finish==='ink'?'glass':finish}];
     return [base];
   }
-  return {pick,arrange,draw:(p,f,tab)=>illustrate(p,f,tab,arrange)};
+  return {layout,pick,arrange,draw:(p,f,tab)=>illustrate(p,f,tab,arrange)};
 }
 
 async function makeArtwork(o) {
-  const {w,h,colors,shape,strip,p}=o;
+  const {w,h,colors,shape,p}=o;
   const canvas=document.createElement('canvas');
   canvas.width=w;canvas.height=h;
   const ctx=canvas.getContext('2d');
@@ -75,14 +76,6 @@ async function makeArtwork(o) {
     const image=ctx.createImageData(w,h);
     image.data.set(paint(o,w,h).bytes);
     ctx.putImageData(image,0,0);
-  }else if(strip){
-    const n=8,r=w/n;
-    const tile=document.createElement('canvas');tile.width=r;tile.height=h;
-    const tmp=tile.getContext('2d');
-    const draw=optics(o,swatches(colors),r/h);
-    for(let i=0;i<n;i++){
-      draw(tmp,i/(n-1));ctx.drawImage(tile,r*i,0);
-    }
   }else optics(o,swatches(colors),w/h)(ctx,p);
   return canvas.toDataURL('image/webp',.94);
 }
@@ -106,14 +99,14 @@ async function illustrate(picks,files,tab,arrange){
       const name=o.strip?'light-strip.webp':k?'light-end.webp':'light.webp';
       await record(name,o);
       const slot=k?'other':'work';
-      if(!o.shape&&!o.strip){
+      if(!o.shape){
         o.key=id+'-'+seed+'-'+k;
         moving.push(o);
       }
       let item='<img alt=""'+sizes(o)+' src="'+name+'"'+(o.key?' data-ts-light="'+o.key+'"':'')+'>';
-      if(id==='instrument'||id==='spectrum'){
+      if(['instrument','viewport','spectrum'].includes(id)){
         const when='(max-width: 760px)'+(id==='instrument'?' and (max-aspect-ratio: 3/2)':'');
-        const tall=o.tall={w:864,h:id==='instrument'?804:1016,when};
+        const tall=o.tall={w:864,h:id==='spectrum'?1016:804,when};
         await record('light-tall.webp',{...o,...tall,at:'none'});
         item='<picture><source media="'+when+'"'+sizes(tall)+' srcset="light-tall.webp">'+item+'</picture>';
       }
@@ -128,6 +121,16 @@ async function illustrate(picks,files,tab,arrange){
     // use relative paths and retain intrinsic width and height in both crops.
     file.art=file.fragment.replace(/"(light[-a-z]*\.webp)"/g,(_,name)=>'"'+assets[name]+'"');
     if(moving.length)file.assets['light.js']='('+animate+')('+JSON.stringify(moving)+','+optics+','+swatches+');\n';
+    if(id==='track')Object.assign(p,{
+      opening:'Keep the action by the name. Show the same movement in close-up below.',
+      phone:'Keep the center of the close view.',
+      turn:'Follow with a real example. Keep controls by that example.'
+    });
+    if(id==='afterimage')Object.assign(p,{
+      opening:'Compare the flat and lit versions. Keep one action beside the words.',
+      phone:'Stack the studies below the action.',
+      turn:'Show the real change on a single example.'
+    });
     p.light=first.shape?{shape:first.shape}:{shape:first.kind,finish:moving.at(-1).finish};
     delete p.gradient;
     delete p.paint;

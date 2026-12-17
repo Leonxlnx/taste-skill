@@ -24,7 +24,7 @@ export function optics(config, ramp, aspect) {
     return [x2*cos(rz)-y1*sin(rz),x2*sin(rz)+y1*cos(rz),z1*cos(ry)+x*sin(ry)];
   };
   const count=21+Math.floor(u*12);
-  const spread=min(2.4,max(.86,aspect*.97));
+  const spread=min(2.4,max(.86,(config.view||aspect)*.97));
   function project(p){
     const tiles=[];
     function tile(x,y,z,a,b,rx,ry,rz,r,step){
@@ -137,11 +137,14 @@ export function optics(config, ramp, aspect) {
   }
   return (ctx,p=0)=>{
     const {width:w,height:h}=ctx.canvas;
-    const scale=.96*min(w/(right-left),h/(bottom-top));
+    const scale=config.strip?1.52*w/(right-left):.96*min(w/(right-left),h/(bottom-top));
     ctx.save();
     ctx.clearRect(0,0,w,h);
-    ctx.translate(w/2-cx*scale,h/2-cy*scale);ctx.scale(scale,scale);
     const leaves=project(p);
+    // Keep the detail view on a moving leaf. The main and close cameras
+    // use exactly the same geometry at the same instant.
+    const {x,y}=config.strip?leaves[Math.floor(leaves.length*.56)]:{x:cx,y:cy};
+    ctx.translate(w/2-(.62*x+.38*cx)*scale,h/2-y*scale);ctx.scale(scale,scale);
     if(kind==='iris'){
       // A shutter has cyclic occlusion. Split at a device pixel boundary.
       // Begin each half on the far side. A clear leaf has to be drawn

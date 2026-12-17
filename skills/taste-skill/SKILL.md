@@ -30,9 +30,9 @@ node "<skill>/scripts/style.mjs" <kind> "<trade, distinctive facts, desired acti
 
 Choose `site`, `product`, `place`, `portfolio`, `software` (marketing) or `dashboard` (tool). For supplied material add `--media photo|work|film|ui|model|data|type` and `--single` for one subject.
 
-Drop weak fits. Repeat **once** with `--from id,id,... --start`. Add `--story` for full pages and `--type` for fonts. In Chrome or Edge fit `--title "Heading"` or `--words labels.json`. Use `brand` for a name outside the heading. Keep it out of `menu`. For photos repeat `--image file.jpg` for color or rotate leads with `--pool N`.
+Drop weak fits. Repeat **once** with `--from id,id,... --start`. Add `--story` for full pages and `--type` for fonts. In Chrome or Edge fit `--title "Heading"` or `--words labels.json`. For a separate name use `brand` outside `menu`. For photos repeat `--image file.jpg` for color or rotate leads with `--pool N`.
 
-When three fit, try `--count 3 --sheet` with fitted text. In `sheet.jpg` pick the first that reads clearly at both sizes. Photos require `--embed`, which saves private copies. See `--help`.
+For three fits add `--count 3 --sheet` with text. In `sheet.jpg` keep the clearest at both sizes. Photos need `--embed` for private copies. See `--help`.
 
 Follow the named guide and positions. Remove empty slots. Without Node sketch both sizes. Recompose for phones. Fold crowded links with `menu.css` and deferred `menu.js`.
 
@@ -44,7 +44,7 @@ Use `.ts-button` where offered. For one control run `node "<skill>/scripts/butto
 
 Adapt `sequence.txt`, `body.html` and `body.css`. Answer one new question with evidence each time. Explain the offer on first scroll. Change scale midway.
 
-- **Software marketing.** Show one outcome. Put the live demo, labels and chart together below. For abstract art try `--light RRGGBB,RRGGBB` with fitted text on `instrument` or `spectrum`.
+- **Software marketing.** Show one outcome. Put the live demo, labels and chart together below. For abstract art try `--light RRGGBB,RRGGBB` with fitted text and no media. See `--help`.
 - **Portfolio.** Show role, work, credits and contact. Browse visually or by name. Change distance on project two.
 - **Dashboard.** Start inside the task. Pair answers with evidence, edits with effects. Group labels, values and units at reading size. Explain blocks. Reconcile filters and totals. No section quota.
 - **Interaction.** Show an example before input. Keep controls by results. Restore choices, focus and position. Start complete. Connect sections with motion around a fixed subject. Move the affected object on input. Check halfway and reverse. Keep native scroll, keys and touch. Reduced motion goes straight to the result.

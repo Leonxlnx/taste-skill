@@ -66,7 +66,7 @@ for (const file of [
   'scripts/paint.mjs', 'scripts/lib/paint-engine.mjs', 'scripts/lib/paint-roles.mjs',
   'scripts/lib/paint-contrast.mjs', 'scripts/lib/paint-css.mjs', 'scripts/lib/paint-source.mjs', 'scripts/lib/paint-board.mjs',
   'scripts/aperture.mjs', 'scripts/lib/aperture-mask.mjs', 'scripts/lib/aperture-plate.mjs', 'scripts/lib/aperture-studio.mjs',
-  ...['source', 'optics', 'motion', 'css'].map(s => 'scripts/lib/light-' + s + '.mjs'),
+  ...['source', 'optics', 'motion', 'css', 'layout'].map(s => 'scripts/lib/light-' + s + '.mjs'),
   'scripts/gradient.mjs', 'scripts/lib/gradient-engine.mjs', 'scripts/lib/gradient-board.mjs',
   'scripts/layout.mjs', 'scripts/lib/layout-engine.mjs', 'scripts/lib/layout-board.mjs',
   'scripts/cast.mjs', ...['shape','light','motion','source','board'].map(s => 'scripts/lib/cast-' + s + '.mjs'),
@@ -126,7 +126,7 @@ function pack(entries, name = entries.get('SKILL.md')?.match(/^name: ([a-z0-9-]+
     // Keep the smaller lossless stream. Fonts and notices need just one pass.
     let zipped = deflateRawSync(raw, { level: 9 });
     if (typeof value === 'string' && raw.length >= 8192) {
-      for (const memLevel of [5, 6]) {
+      for (const memLevel of raw.length < 16384 ? [4, 5, 6] : [5, 6]) {
         const trial = deflateRawSync(raw, { level: 9, memLevel });
         if (trial.length < zipped.length) zipped = trial;
       }

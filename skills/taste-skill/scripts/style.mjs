@@ -473,7 +473,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
         const files = await startFrames(result.picks,refine && (async (p,f)=>{
           if (light) await light.draw(p,f,tab);
           await refine(p,f,tab,images,photos);
-        }));
+        }),light?.layout);
         result.picks.forEach((p,i) => { p.start = files[i]; });
         if (sheet) result.sheet = await sheet.save(tab,result.picks);
       }

@@ -6,6 +6,8 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { runCheck } from './run-check.mjs';
+import { optics } from '../skills/taste-skill/scripts/lib/light-optics.mjs';
+import { swatches } from '../skills/taste-skill/scripts/lib/gradient-engine.mjs';
 import { lighting } from '../skills/taste-skill/scripts/lib/light-source.mjs';
 import { pictureLab, isStill } from '../skills/taste-skill/scripts/lib/style-picture.mjs';
 import { style, printStyles } from '../skills/taste-skill/scripts/style.mjs';
@@ -116,15 +118,16 @@ async function editor(tab,read,id){
   assert.match(got.changed,/&lt;\/script&gt;/);
   assert.match(got.changed,/src="light\.webp"/);
   assert.doesNotMatch(got.changed+got.recut,/data:image|<script>/);
-  if(['instrument','spectrum'].includes(id)){
+  if(['instrument','viewport','spectrum'].includes(id)){
     assert.equal(got.phone[0],864);
-    assert(got.wide[0]>1600);
+    if(id==='viewport')assert.equal(got.wide[0],1536);
+    else assert(got.wide[0]>1600);
   }else assert.deepEqual(got.phone,got.wide);
   if(id==='spectrum')assert.match(got.recut,/centered cover crop/);
 }
 
 async function movement(tab,read,id){
-  const n=id==='afterimage'?2:1;
+  const n=['afterimage','track'].includes(id)?2:1;
   let html=read('opening.html').replace(/(<div class="action">)<!--.*?-->/,'$1<button class="ts-button">Play</button>');
   html=html.replace(/"(light[-a-z]*\.webp)"/g,(_,name)=>'"data:image/webp;base64,'+read(name,null).toString('base64')+'"');
   await documentOn(tab,'<!doctype html><meta charset="utf-8"><style>body{margin:0}'+read('opening.css')+'</style>'+
@@ -134,7 +137,7 @@ async function movement(tab,read,id){
     const next=()=>new Promise(resolve=>requestAnimationFrame(resolve));
     const host=document.querySelector('.ts-button');
     const canvases=()=>Array.from(document.querySelectorAll('canvas[data-ts-light]'));
-    const touch=document.querySelector('img[data-ts-light]');
+    const touch=[...document.querySelectorAll('img[data-ts-light]')].at(-1);
     touch.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'touch'}));
     await next();
     const before=canvases().length;
@@ -147,9 +150,9 @@ async function movement(tab,read,id){
       const delta=Math.max(...['x','y','width','height'].map(k=>Math.abs(a[k]-b[k])));
       return {delta,shown,w:c.width,h:c.height,alt:c.getAttribute('aria-hidden')};
     });
-    const first=canvases()[0].toDataURL();
+    const first=canvases().map(c=>c.toDataURL());
     await new Promise(resolve=>setTimeout(resolve,240));
-    const moved=first!==canvases()[0].toDataURL();
+    const moved=canvases().every((c,i)=>first[i]!==c.toDataURL());
     host.blur();
     touch.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}));
     await next();
@@ -175,6 +178,39 @@ async function movement(tab,read,id){
   await tab.call('Emulation.setEmulatedMedia',{features:[]});
 }
 
+// Validate both the narrow center crop and the wide crop, including
+// the half-open shutter where a moving close view might lose its subject.
+async function closeups(tab){
+  await documentOn(tab,'<!doctype html><meta charset="utf-8">');
+  await tab.call('Runtime.evaluate',{expression:'globalThis.optics='+optics+';globalThis.swatches='+swatches});
+  const [whole,strip]=check().arrange({id:'track',seed:36913});
+  assert.equal(strip.view,whole.w/whole.h);
+  for(const key of ['seed','kind','finish'])assert.equal(strip[key],whole[key]);
+  const result=await tab.evaluate(config=>{
+    const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+    const w=canvas.width=240,h=canvas.height=32,ramp=swatches(config.colors);
+    let min=1,center=1;
+    for(const kind of ['bridge','turn','comb','pulse','iris','fan','stack','folios']){
+      for(const finish of ['satin','ink','glass'])for(const seed of [0,391,5146782,4294967295]){
+        const draw=optics({...config,kind,finish,seed},ramp,w/h);
+        for(const t of [0,.5,1]){
+          draw(ctx,t);
+          const data=ctx.getImageData(0,0,w,h).data;
+          let total=0,middle=0;
+          for(let i=0;i<w*h;i++)if(data[i*4+3]>8){
+            total++;
+            if(i%w>=w/4&&i%w<w*.75)middle++;
+          }
+          min=Math.min(min,total/(w*h));
+          center=Math.min(center,middle*2/(w*h));
+        }
+      }
+    }
+    return {min,center};
+  },strip);
+  assert(result.min>.4&&result.center>.5,'close-up lost the subject '+JSON.stringify(result));
+}
+
 async function generate(){
   fs.writeFileSync(join(root,settings.words), JSON.stringify(words));
   const result=await runCheck([cli,...args,'--seed','36913','--light',light],root,60000);
@@ -185,6 +221,7 @@ async function generate(){
   assert.doesNotMatch(printStyles(output),/gradient\.mjs/);
   const {contrast}=paintTools();
   await pictureLab(async tab=>{
+    await closeups(tab);
     for(const {id,start,light}of output.picks){
       const cover=id==='spectrum';
       assert(light.shape);
@@ -204,8 +241,13 @@ async function generate(){
       assert(contrast(hex('paper'),hex('ink'))>=4.5);
       assert.doesNotMatch(html+css,/data:image|<script|https?:/);
       const names=[...html.matchAll(/src(?:set)?="(light[-a-z]*\.webp)"/g)].map(m=>m[1]);
-      const count=cover||['instrument','afterimage','track'].includes(id)?2:1;
+      const count=cover||['instrument','viewport','afterimage','track'].includes(id)?2:1;
       assert.equal(names.length,count,id);
+      if(id==='track'){
+        assert.match(output.picks.find(p=>p.id===id).opening,/close-up/);
+        assert.match(html,/width="1920" height="252" src="light-strip\.webp" data-ts-light=/);
+        assert.match(css,/grid-template-areas:[\s\S]*"action work"[\s\S]*"other other"/);
+      }
       const proof=read('proof.html');
       for(const name of names){
         const raw=read(name,null);
@@ -213,7 +255,7 @@ async function generate(){
         assert(proof.includes(raw.toString('base64')));
       }
       await editor(tab,read,id);
-      if(['instrument','window','afterimage'].includes(id))await movement(tab,read,id);
+      if(['instrument','window','viewport','afterimage','track'].includes(id))await movement(tab,read,id);
     }
   });
 }

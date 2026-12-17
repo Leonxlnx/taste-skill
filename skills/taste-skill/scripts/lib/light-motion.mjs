@@ -73,7 +73,8 @@ export function animate(configs,optics,swatches){
         node.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){update(true);change()}});
         for(const event of ['pointerleave','pointercancel'])node.addEventListener(event,()=>{update(false);change()});
       }
-      watch(still,value=>{over=value});
+      // Detail and whole share the gesture in either direction.
+      for(const image of root.querySelectorAll('img[data-ts-light]'))watch(image,value=>{over=value});
       if(action){
         watch(action,value=>{on=value});
         action.addEventListener('focusin',()=>{focused=action.matches(':focus-visible');change()});

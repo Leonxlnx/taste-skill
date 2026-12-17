@@ -12,7 +12,7 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 - Compare fitted openings with `style.mjs --sheet`. Get one contact sheet and a local viewer with paired choices, phone crops, native size and links to each text proof.
 
-- Use `--light` with public words to draw a gradient or colored sheets for an abstract opening. The optional `light.js` moves the sheets on hover and keyboard focus. The WebP images work on their own.
+- Use `--light` with public words to draw a gradient or colored sheets for an abstract opening. The optional `light.js` moves the sheets on hover and keyboard focus. The WebP images work on their own. In `track` a close-up follows the same movement. `viewport` and `instrument` get a separate phone view.
 
 - Give a public page name its own type with `brand` in `--words`. Keep short navigation visible on phones and fold crowded rows into a native popover. A last link marked `data-ts-keep` stays out when space permits. Public starts include optional `menu.css` and `menu.js`. The title still fits against the static links.
 

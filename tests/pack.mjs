@@ -31,8 +31,8 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0;
-  assert(bytes.length < 704800, 'check the total installed download, '+bytes.length+' bytes');
+  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0;
+  assert(bytes.length < 706500, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -77,6 +77,8 @@ try {
         casts += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/lib\/button-(?:shapes|fit)\.mjs$/.test(filename.slice(prefix.length + 1)))
         buttons += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/light-layout.mjs')
+        detail += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/button-layout.mjs')
         fit += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/lettering-lines.mjs')
@@ -138,7 +140,9 @@ try {
   assert(sheet > 0 && sheet < 6500, 'optional opening comparison, ' + sheet + ' bytes');
   assert(phrases > 0 && phrases < 2050, 'short phrase trials, ' + phrases + ' bytes');
   assert(fit > 0 && fit < 1200, 'public action fit, ' + fit + ' bytes');
-  const prior = bytes.length - optics - sheet - phrases - fit;
+  assert(detail > 0 && detail < 1700, 'art-specific composition, ' + detail + ' bytes');
+  assert(bytes.length - detail < 704800, 'archive before art-specific composition');
+  const prior = bytes.length - optics - sheet - phrases - fit - detail;
   assert(prior < 688600, 'archive without light, comparison, phrases and action fit, '+prior+' bytes');
   assert(prior - faces < 637600, 'archive without Tenor Sans and Jost');
   assert(swaps > 0 && swaps < 1350, 'paired button backgrounds, ' + swaps + ' bytes');
@@ -326,7 +330,7 @@ try {
   const sub = JSON.parse(run(fn('story'), 'site', 'sentence', '--json'));
   assert.match(fs.readFileSync(path.join(root, sub.folder, 'carry.js'), 'utf8'), /function sweep/);
   for (const id of ['source','board']) assert(fs.existsSync(fn('lib/sheet-'+id)));
-  for (const id of ['source','optics','css','motion']) assert(fs.existsSync(fn('lib/light-'+id)));
+  for (const id of ['source','optics','css','motion','layout']) assert(fs.existsSync(fn('lib/light-'+id)));
   const shade = JSON.parse(run(fn('gradient'), '121319,da8241,ecc386', '--at', 'low-left', '--seed', '86', '--json'));
   assert(shade.views.phone.safe.contrast >= 4.5);
   const figure = JSON.parse(run(fn('mascot'), '--from', 'hoopoe', '--seed', '18', '--rive', '--tap', '--json'));

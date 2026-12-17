@@ -227,13 +227,13 @@ Ergänze `--title "Raumplan"` oder `--words labels.json` für eine Schriftprobe 
 
 Passen drei Ideen, ergänze `--count 3 --sheet` zusammen mit `--title` oder `--words`. Im neuen Ordner zeigt `sheet.jpg` die Entwürfe auf Desktop und Handy. In `index.html` kannst du zwei auswählen, die Schrift bei 100 % prüfen und den Texteditor öffnen. Der Vergleich zeigt den Stand bei der Erstellung. Mit Fotos brauchst du `--embed`. Halte den ganzen Ordner privat.
 
-Für eine abstrakte Grafik kannst du `--light` mit zwei bis sechs Farben verwenden. Die erste bestimmt den Hintergrund. Lass die Medienoptionen weg. Dieses Beispiel vergleicht eine räumliche Form mit einem Verlauf.
+Für eine abstrakte Grafik kannst du `--light` mit zwei bis sechs Farben verwenden. Die erste bestimmt den Hintergrund. Lass die Medienoptionen weg. Dieses Beispiel vergleicht eine breite Form, eine Nahaufnahme und einen Verlauf.
 
 ```bash
-node "<skill>/scripts/style.mjs" software "Loops im Browser schneiden" --from instrument,spectrum --count 2 --start --type --title "Loops nach Gehör schneiden" --light 001506,155911,48c888,e1ff9b,ffffec
+node "<skill>/scripts/style.mjs" software "Loops im Browser schneiden" --from instrument,track,spectrum --count 3 --sheet --start --type --title "Loops nach Gehör schneiden" --light 001506,155911,48c888,e1ff9b,ffffec
 ```
 
-`proof.html` zeigt die Standbilder. Lege die Dateien `light*.webp` neben das HTML. Falls `light.js` dabei ist, kannst du es mit `defer` einbinden. Die Grafik reagiert auf den Mauszeiger und den Tastaturfokus auf dem Hauptbutton. Bei reduzierter Bewegung bleibt das Standbild sichtbar.
+Bei `track` folgt die Nahaufnahme demselben Motiv. `afterimage` zeigt einen flachen Druck und die beleuchtete Form. `proof.html` zeigt die Standbilder. Lege die Dateien `light*.webp` neben das HTML. Falls `light.js` dabei ist, kannst du es mit `defer` einbinden. Die Grafik reagiert auf den Mauszeiger und den Tastaturfokus auf dem Hauptbutton. Bei reduzierter Bewegung bleibt das Standbild sichtbar.
 
 Mit `--seed 17` lässt sich eine Ziehung bei gleichen Eingaben wiederholen. Für einen einzelnen Vorschlag ohne Dateien gibt es weiterhin `direct.mjs`. [Alle Werkzeuge und Beispiele auf Englisch](README.md#how-26-works)
 
