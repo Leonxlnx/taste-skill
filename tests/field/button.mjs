@@ -19,6 +19,10 @@ const trials=[
  ['Nachricht senden','Kontakt aufnehmen','E-Mail schreiben','Send a message'],
  ['Zimmer ansehen','Explore rooms','Zimmer und Preise','See available rooms'],
  ['Termin buchen','Verfügbarkeit prüfen','Book a call','Choose a date'],
+ ['PDF herunterladen','Download a PDF','Download files','Fotos herunterladen'],
+ ['Artikel lesen','Read an article','Interview lesen','Leseprobe'],
+ ['Compare runs','Preise vergleichen','Compare rooms','Zimmer vergleichen'],
+ ['Anreise planen','Get directions','Route planen','How to get here'],
  ['Mehr erfahren','See the work','Details ansehen','Read the story'],
  ['Buchen','Anreise planen','Zum nächsten Termin','View available rooms'],
  ['Jetzt beginnen','Zum Wochenprogramm','Zur Sammelanmeldung','Alle Öffnungszeiten ansehen']
@@ -38,7 +42,7 @@ await pictureLab(async ({call:c,evaluate:ev})=>{
     const labels=pool[i];
     const type=typeTrial(kind,'','road',i+j,true);
     const choices=buttonFit(kind,'',labels[0])(row);
-    const button=!desk&&i<7?choices.at(-1):choices[(j+i)%choices.length];
+    const button=!desk&&i<11?choices.at(-1):choices[(j+i)%choices.length];
     const words={title:desk?'Wocheneinkauf':'Am Wochenende',context:desk?'12. April bis 18. April':'Die letzte Fähre legt um 18 Uhr ab.',lang:'de',menu:desk?['Suche','Filter']:['Über uns','Termine','Anreise'],action:labels[0]};
     const data={id,type,desk,words,prints:printCount(id),...frame(id,position,type,button),fontCSS:fontFiles(type)['font.css']};
     const results=await ev(async({data,labels,widths,other})=>{

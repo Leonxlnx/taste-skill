@@ -3,11 +3,16 @@
 import './help.mjs';
 
 export const buttonNames=['solid','quiet','key','cuff','print','ticket','fold','oval','cut',
-  'cushion','sound','underline','letter','bag','stack','door','date','splice','iris','curtain'];
+  'cushion','sound','underline','letter','bag','stack','door','date','splice','iris','curtain',
+  'tray','book','compare','route'];
 
 export function purpose(label) {
   if(!label)return;
-  const s=label.normalize('NFC').trim().toLowerCase();
+  const s=label.normalize('NFC').trim().toLowerCase().replace(/\s+/gu,' ');
+  if(/^download\b|(?:^| )(?:herunterladen|downloaden)$/u.test(s))return 'tray';
+  if(/^compare\b|(?:^| )vergleichen$/u.test(s))return 'compare';
+  if(/^(?:(?:get |see |show )?directions|plan (?:a |your |the )?(?:route|journey)|how to get (?:here|there)|(?:route|anreise|weg|anfahrt) planen|wegbeschreibung|anfahrt)(?:\b|$)/u.test(s))return 'route';
+  if(/^read (?:(?:our|my|a|an|the|this|full|first|next|latest) )*(?:stor(?:y|ies)|books?|essays?|articles?|chapters?|journals?|guides?|magazines?|interviews?|recipes?)\b|(?:^| )(?:artikel|beitrag|magazin|geschichte|buch|interview|kapitel|rezept|rezepte|essay|tagebuch) lesen$|^leseprobe\b/u.test(s))return 'book';
   if(/\b(?:buy|get|find|book|reserve|see|choose|order|your|view)\b.*\btickets?\b|^(?:tickets?|eintrittskarten?|eintritt)\b|(?:karten|plätze|tickets?) (?:sichern|buchen|reservieren|kaufen)/u.test(s))return 'ticket';
   if(/\b(?:add to (?:my |your |the )?(?:bag|cart|basket)|in den warenkorb|in die (?:tasche|einkaufstasche))\b/u.test(s))return 'bag';
   if(/\b(?:listen|play (?:audio|track|song|sample|episode|album|recording)|hear (?:the |a )?(?:song|preview|track)|anhören|reinhören|probe hören|musik hören)\b/u.test(s) ||

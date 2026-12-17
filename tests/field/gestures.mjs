@@ -54,6 +54,12 @@ const actions = rows.filter(r => r.label);
 const total = [rows.length, rows.filter(r => r.desktop).length, heads.length, actions.length];
 assert.deepEqual(total, [586, 325, 318, 508]);
 console.log('Hosts / paired / exact / actions', total.join(' / '));
+for(const [media,expected] of [[1,[43,45,22,46]],[0,[56,179,64,53]]]){
+  const group=actions.filter(r=>r.media===media);
+  const count=['geometry','other','same','unresolved'].map(k=>group.filter(r=>r.result===k).length);
+  assert.deepEqual(count,expected);
+  console.log(media?'With inline media':'No inline media',group.length,'geometry/other/same/unresolved',count.join('/'));
+}
 for (const group of ['gallery', 'direct', 'all']) {
   const inGroup = r => group === 'all' || group === r.group;
   const h = heads.filter(inGroup), a = actions.filter(inGroup);

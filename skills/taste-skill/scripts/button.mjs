@@ -13,6 +13,7 @@
     cuff, print, fold, oval, cut, cushion, underline
     splice, iris, curtain (leave the label in its span)
     ticket, sound, letter, bag, stack, door, date for matching actions
+    tray (download), book (read), compare, route (directions)
   Open .taste-skill/button/<shape>/index.html. Use button.html and button.css
   in your project. Wire up a command or verify the real destination yourself.
 */

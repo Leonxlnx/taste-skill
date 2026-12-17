@@ -145,6 +145,14 @@ async function editor({call:c,evaluate:ev},html){
     return Array.from(data);
   });
   assert.deepEqual(contents(await zip()),buttonFiles(input).files);
+  for(const [style,label] of Object.entries({book:'Read the story',tray:'Download a map',route:'Anreise planen',compare:'Compare runs'})){
+    await ev(label=>{
+      test.set('shape','');
+      test.set('label',label);
+    },label);
+    assert.deepEqual(contents(await zip()),buttonFiles({...input,label,style}).files,style);
+  }
+  await ev(()=>test.el('reset').click());
   const split=await ev(()=>{
     const {set,el}=test;
     const state=()=>el('split').hidden;
@@ -272,7 +280,7 @@ async function editor({call:c,evaluate:ev},html){
   const desk=await ev(()=>Array.from(test.el('shape').options,v=>v.value));
   assert.deepEqual(desk,['','solid','quiet','key']);
   assert.deepEqual(contents(await zip()),buttonFiles(dense).files);
-  console.log('ok - 13 widths, real transition seeking, reduced motion, touch tap and four exact CSS + HTML downloads');
+  console.log('ok - 13 widths, real transition seeking, reduced motion, touch tap and eight exact CSS + HTML downloads');
 }
 
 try{

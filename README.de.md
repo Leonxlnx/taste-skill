@@ -213,6 +213,8 @@ node "<skill>/scripts/button.mjs" "Karten kaufen" --href "#karten" --color 19322
 node "<skill>/scripts/button.mjs" "Übernehmen" --kind dashboard --style key --suffix speichern
 ```
 
+Mit **Auto** kannst du `Artikel lesen`, `PDF herunterladen`, `Preise vergleichen` oder `Anreise planen` ausprobieren. Für diese [Bewegungen](tests/field/gestures.md#a-gesture-that-belongs-to-the-action) gibt es bei `--style` die Namen `book`, `tray`, `compare` und `route`. Die Aktion muss auch ohne Bewegung verständlich sein.
+
 Für einen Link zum Film probiere `--style iris` aus. Bei `splice` wechselt die Farbe diagonal, bei `curtain` von der Mitte aus. Behalte bei diesen drei Varianten das `span` um den Text bei. Ein [Bildtest](tests/field/button-ink.mjs) vergleicht die Buchstaben während des Wechsels mit einer einfachen Beschriftung. Die Idee stammt aus der [Studie zu Überschriften und Buttons](tests/field/gestures.md).
 
 Öffne die neue Datei `.taste-skill/button/<Form>/index.html`. Unter **Live** kannst du den Button ausprobieren. Links bleiben in der Vorschau. Unter **Hover** und **Pressed** kannst du bei aktivierter Bewegung die CSS-Animation anhalten und vor- oder zurückspulen. Bei zu geringem Kontrast zeigt der Editor die angepasste Farbe. Prüfe sie auf deiner Seite erneut. **Save ZIP** enthält das bearbeitete Paar `button.html` und `button.css`. Für eine weitere Variante auf derselben Seite wählst du einen anderen Klassenzusatz mit `--suffix`. Ohne `--href` erhältst du einen Button, dessen Funktion du selbst anschließt.

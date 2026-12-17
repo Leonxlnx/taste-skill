@@ -1,9 +1,10 @@
 // Leave the label, hit area and focus ring in place. Move the surface or
 // one small part behind it. Each export contains only its chosen treatment.
 import './help.mjs';
+import { actionPress } from './button-actions.mjs';
 import { inkPress } from './button-ink.mjs';
 
-export function buttonKit(surfaces=inkPress){
+export function buttonKit(surfaces=inkPress,actions=actionPress){
   const fill='var(--ts-fill)';
   const ink='var(--ts-label)';
   const corner='border-radius: inherit;';
@@ -14,21 +15,10 @@ export function buttonKit(surfaces=inkPress){
   const down='transform: scale(.967);';
   const firm='transform: scale(.984);';
   const fold='clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--fold)), calc(100% - var(--fold)) 100%, 0 100%);';
-  function stub(edge) {
-    const shape=side=>'radial-gradient(circle at '+side+' '+edge+', transparent .31em, black calc(.31em + 1px))';
-    return 'background: '+fill+'; mask: '+shape('top')+', '+shape('bottom')+'; mask-composite: intersect;';
-  }
   function corners(a,b) {
     return `clip-path: polygon(${a} 0,calc(100% - ${b}) 0,100% ${b},100% calc(100% - ${a}),calc(100% - ${a}) 100%,${b} 100%,0 calc(100% - ${b}),0 ${a});`;
   }
-  function wave(heights) {
-    const points=heights.flatMap((h,i)=>{
-      const x=i*21, y=50-h;
-      return [x+'% 50%',x+'% '+y+'%',(x+13)+'% '+y+'%',(x+13)+'% '+(100-y)+'%',x+'% '+(100-y)+'%',x+'% 50%'];
-    });
-    return 'clip-path: polygon('+points.join(',')+');';
-  }
-
+  const signs=actions(fill,shape,firm,down);
   const treatments={
     solid:{
       radius:'.48em', face:shape, hover:'transform: scale(1.025);', press:down
@@ -53,12 +43,6 @@ export function buttonKit(surfaces=inkPress){
       lift:'transform: translate(.16em,.16em) rotate(2deg);', press:'transform: translate(1px,1px);',
       push:'transform: translate(.06em,.06em);'
     },
-    ticket:{
-      box:'padding-right: 3.05em;',
-      face:'inset: 0 1.65em 0 0; border-radius: .24em 0 0 .24em; '+stub('right'),
-      sub:'inset: 0 0 0 auto; width: 1.59em; border-radius: 0 .24em .24em 0; transform-origin: 0 75%; '+stub('left'),
-      lift:'transform: translate(.075em,-.08em) rotate(6deg);', push:'transform: translate(.14em,.08em) rotate(-5deg);', press:'transform: translateY(1px);'
-    },
     fold:{
       box:'padding-right: 1.65em;',face:shape+' --fold: .68em; '+fold,
       sub:'right: 0; bottom: 0; width: 1.12em; height: 1.12em; background: color-mix(in srgb,'+fill+' 62%, '+ink+'); clip-path: polygon(0 0,100% 0,0 100%); transform-origin: bottom right; transform: scale(.6);',
@@ -76,51 +60,12 @@ export function buttonKit(surfaces=inkPress){
       hover:'transform: rotate(1.4deg) scale(1.04); border-radius: 13% 17% 12% 19% / 41% 30% 38% 33%;',
       press:'transform: scale(.98,.93);'
     },
-    sound:{
-      radius:'1.5625em',icon:'3.28em',face:shape,hover:firm,press:down,
-      sub:'width: 1.17em; height: 1.3em; left: 1.12em; top: calc(50% - .65em); background: currentColor; '+wave([13,31,50,24,12]),
-      lift:wave([23,46,15,50,28]),push:wave([10,14,12,17,10])
-    },
     underline:{
       box:'padding-inline: 0; text-align: start;',
       outline:true, face:'inset: auto 0 .72em; height: .09em; background: currentColor;',
       hover:'transform: translateY(.15em);',press:'transform: translateY(.04em) scaleY(1.7);'
     },
-    letter:{
-      direct:true,radius:'.48em',icon:'3.4em',
-      face:'width: 1.24em; height: .9em; left: 1.24em; top: calc(50% - .44em); border: .106em solid; border-radius: .13em;',
-      sub:'width: 1.2em; height: .58em; left: 1.26em; top: calc(50% - .4em); background: currentColor; transform-origin: top; clip-path: polygon(0 0,50% 77%,100% 0,100% 25%,50% 100%,0 25%);',
-      hover:'transform: translateY(.13em);',lift:'transform: translateY(.14em) scaleY(-.83);',
-      press:'transform: translateY(.04em);',push:'transform: translateY(.03em) scaleY(.95);'
-    },
-    bag:{
-      direct:true,radius:'.35em',icon:'3.35em',
-      face:'width: 1.06em; height: .94em; left: 1.33em; top: calc(50% - .36em); border: .112em solid; border-radius: .12em .12em .2em .2em; transform-origin: 50% -.2em;',
-      sub:'width: .52em; height: .46em; left: 1.6em; top: calc(50% - .64em); border: .104em solid; border-bottom: 0; border-radius: .26em .26em 0 0; transform-origin: 50% .08em;',
-      hover:'transform: translateY(-.1em) rotate(-8deg);',lift:'transform: translateY(-.14em) rotate(-8deg);',
-      press:'transform: translateY(.02em);',push:'transform: translateY(.12em);'
-    },
-    door:{
-      direct:true,radius:'.48em',icon:'3.27em',
-      face:'width: .98em; height: 1.24em; left: 1.29em; top: calc(50% - .62em); border: .104em solid; border-radius: .1em .1em 0 0;',
-      sub:'width: .68em; height: .94em; left: 1.44em; top: calc(50% - .47em); transform-origin: left center; background: radial-gradient(circle at 75% 53%, '+fill+' .058em, transparent .089em), currentColor; transform: perspective(4em) rotateY(-12deg);',
-      lift:'transform: perspective(4em) rotateY(-58deg);',push:'transform: perspective(4em) rotateY(-74deg);'
-    },
-    date:{
-      direct:true,radius:'1.5625em',icon:'3.38em',
-      face:'width: 1.13em; height: 1em; left: 1.3em; top: calc(50% - .46em); border-radius: .12em; border: .105em solid; background: linear-gradient(currentColor 0 0) 0 21% / 100% .09em no-repeat;',
-      sub:'width: .115em; height: .32em; top: calc(50% - .62em); left: 1.55em; border-radius: .04em; background: currentColor; box-shadow: .52em 0, .08em .72em 0 -.01em;',
-      hover:'transform: translateY(-.04em);',lift:'transform: translateY(-.04em); box-shadow: .52em 0, .43em .72em 0 -.01em;',
-      press:'transform: translateY(.06em);',push:'transform: translateY(.06em);'
-    },
-    stack:{
-      direct:true,radius:'.42em',icon:'3.45em',
-      face:'left: 1.21em; top: calc(50% - .6em); width: .96em; height: 1.05em; border: .09em solid; border-radius: .1em; transform: rotate(-9deg);',
-      sub:'left: 1.45em; top: calc(50% - .41em); width: 1.04em; height: 1.05em; border: .09em solid; border-radius: .1em; background: linear-gradient(34deg,currentColor .32em,transparent .36em), linear-gradient(-34deg,currentColor .44em,transparent .48em) '+fill+'; transform: rotate(4deg);',
-      hover:'transform: translate(-.19em,-.04em) rotate(-20deg);',lift:'transform: translate(.13em,.015em) rotate(12deg);',
-      press:'transform: translate(.12em,.1em) rotate(0);',push:'transform: translate(-.1em,-.01em) rotate(0);'
-    },
-    ...surfaces(fill,ink,corner)
+    ...signs, ...surfaces(fill,ink,corner)
   };
 
   const treatmentsList=Object.keys(treatments);
@@ -142,12 +87,13 @@ export function buttonKit(surfaces=inkPress){
     const active=root+':not(:disabled, [aria-disabled="true"])';
     // Percentage padding on the control changes a shrink-to-fit grid's
     // intrinsic width. Cap the sides as type grows and move both icon parts.
-    const icon=t.icon?'margin-left: var(--ts-shift); ':'';
+    const side=t.icon?'left':t.end?'right':'';
+    const icon=side?'margin-'+side+': var(--ts-shift); ':'';
     const pseudo=icon+'content: ""; position: absolute; box-sizing: border-box; pointer-events: none; z-index: -1; ';
     const both=root+before+(t.sub?', '+root+after:'');
     const media=(condition,css)=>'@media '+condition+' {\n  '+css.join('\n').replaceAll('\n','\n  ')+'\n}';
     const transitions=[
-      ['transform','230ms '+ease],['clip-path','230ms '+ease],['border-radius','220ms '+ease],
+      ['transform','230ms '+ease],['background-size','230ms '+ease],['clip-path','230ms '+ease],['border-radius','220ms '+ease],
       ['opacity','180ms ease-out'],['box-shadow','180ms ease-out']
     ].filter(([key])=>[t.hover,t.lift,t.press,t.push].some(r=>r?.includes(key+':')||key==='clip-path'&&r?.includes('--fold:')))
       .map(([key,time])=>key+' '+time).join(', ');
@@ -166,7 +112,7 @@ export function buttonKit(surfaces=inkPress){
         'color: '+(t.outline?fill:ink)+'; font: inherit; font-size: '+scale+'; font-weight: 590; line-height: 1.28;',
         'letter-spacing: normal; text-align: center; text-decoration: none; white-space: normal; overflow-wrap: break-word;',
         'cursor: pointer; touch-action: manipulation;',t.box,
-        t.icon&&'--ts-shift: clamp(-.8em, 24px - 1.42em, 0px); padding-left: calc('+t.icon+' + var(--ts-shift));'
+        side&&'--ts-shift: clamp(-.8em, 24px - 1.42em, 0px); padding-'+side+': calc('+(t.icon||t.end)+' + var(--ts-shift));'
       ].filter(Boolean).join(' ')),
       rule(root+before,pseudo+t.face),
       ...(t.sub?[rule(root+after,pseudo+t.sub)]:[]),
@@ -189,10 +135,10 @@ export function buttonKit(surfaces=inkPress){
       ''
     ].join('\n');
   }
-  return {buttonCSS,treatmentsList,needsSpan:k=>!!treatments[k]?.swap,outline:name=>!!treatments[name]?.outline};
+  return {buttonCSS,treatmentsList,adorned:name=>Object.hasOwn(signs,name),needsSpan:k=>!!treatments[k]?.swap,outline:name=>!!treatments[name]?.outline};
 }
 
-export const {buttonCSS,treatmentsList,needsSpan}=buttonKit();
+export const {buttonCSS,treatmentsList,needsSpan,adorned}=buttonKit();
 
 // Keep the actual declarations in one place. A proof only carries a second
 // surface if changing an action could leave a misleading symbol behind.

@@ -18,7 +18,7 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 - Make lettering for a short public name with `cast.mjs`. Get a transparent WebP in chrome, lacquer, glass or wool. The first three can follow light from a pointer.
 
-- Give the main action a shape that fits the label. For example, a ticket stub can bend when pressed. Dashboard controls stay quiet. Each opening with an action includes one treatment as plain CSS.
+- Give the main action a shape that fits the label. A ticket stub can bend when pressed. A file slides into a tray. A route opens a map. Reading pulls a ribbon down the cover. A comparison slides a divider. Dashboard controls stay quiet. Each opening with an action includes one treatment as plain CSS.
 - Preview a separate control with `button.mjs`. Check it at a narrow width, pause a CSS transition and take the HTML and CSS together.
 - Let `iris`, `splice` and `curtain` change the label color at the moving edge. The text stays in one span. A pixel test checks the letters during the transition.
 

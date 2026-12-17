@@ -12,9 +12,10 @@ const labels={
   print:'Order the book',ticket:'Karten kaufen',fold:'View the catalogue',oval:'Visit the studio',
   cut:'Start a sample',cushion:'Find a bakery',sound:'Play the recording',underline:'Read the story',
   letter:'Write to us',bag:'Add to bag',stack:'View photos',door:'Zimmer ansehen',date:'Choose a date',
-  splice:'View the collection',iris:'Watch the trailer',curtain:'Choose seats'
+  splice:'View the collection',iris:'Watch the trailer',curtain:'Choose seats',
+  tray:'Download PDF',book:'Read the story',compare:'Compare runs',route:'Anreise planen'
 };
-const jobs=['ticket','sound','letter','bag','stack','door','date'];
+const jobs=['ticket','sound','letter','bag','stack','door','date','tray','book','compare','route'];
 
 function selection(){
   assert.deepEqual(new Set(buttonNames),new Set(treatmentsList));
@@ -29,7 +30,13 @@ function selection(){
     assert(!css.includes('transition: all'));
   }
   for(const name of jobs)assert.equal(purpose(labels[name]),name);
-  for(const label of ['Explore','Enroll','Find out more','Play chess','View report','View map','Mehr sehen'])
+  for(const [name,words] of Object.entries({
+    tray:['Download a map','Download tickets','Fotos herunterladen','PDF downloaden'],
+    book:['Read our latest essay','Read an article','Leseprobe','Interview lesen'],
+    compare:['Compare rooms','  Compare   runs','Bilder vergleichen','Zimmer vergleichen'],
+    route:['Get directions','How to get here','Plan your route','Weg planen','Anfahrt']
+  }))for(const label of words)assert.equal(purpose(label),name,label);
+  for(const label of ['Read more','View all','Account','Start reading','Plan a trip','Downloadable files','Explore','Enroll','Find out more','Play chess','View report','View map','Mehr sehen'])
     assert.equal(purpose(label),undefined);
   for(const name of ['','not-a-style','constructor','__proto__',null,[],{}])assert.throws(()=>buttonCSS(name));
   for(const bad of [{root:'body'},{root:'.ts-y > .action > .ts-button{}'},{surface:'#112234;'},{letter:'#ab'}, {letter:['#010101']}])
@@ -76,7 +83,7 @@ function selection(){
 function examples(){
   return buttonNames.map(name=>{
     const css=buttonCSS(name,{root:'.ts-'+name+' > .action > .ts-button',dense:['key','quiet'].includes(name)});
-    const link=['underline','door','stack','ticket','iris'].includes(name);
+    const link=['underline','door','stack','ticket','iris','tray','book','route'].includes(name);
     const open=link?'a href="#sample"':'button type="button"';
     return '<style>'+css+'</style><section class="ts-'+name+'"><div class="action"><'+open+
       ' class="ts-button" id="'+name+'">'+(needsSpan(name)?'<span>'+labels[name]+'</span>':labels[name])+'</'+(link?'a':'button')+'></div></section>';

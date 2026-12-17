@@ -36,6 +36,25 @@ The first prototype used two different background clips on the same element. A F
 
 Run [the pixel check](button-ink.mjs) with `node tests/field/button-ink.mjs`. For each frame, compare a plain reference, the styled word and the same field with the word hidden. Measure only strong strokes in all three reference channels to avoid counting the colored edge pixels of subpixel rendering as solid ink. This catches missing words and a field that never moves. It does not establish human readability or sufficient contrast for arbitrary background images.
 
+## A gesture that belongs to the action
+
+Of 508 public controls, 156 had a small image, SVG, video or canvas. Among those, 43 changed geometry and returned to their starting state. Another 45 changed other measured properties, 22 held still and 46 were unresolved. Geometry can refer to the whole control. The counts don't tell us whether the icon moved or whether the motion helped anyone.
+
+Look at what moves in the [MSI Egg Hunt](https://www.awwwards.com/sites/msi-egg-hunt) play control. The crack makes sense before the first turn. In the table link on [Studenterkilden](https://studenterkilden.dk/en) a much smaller part turns. The [AYA](https://aya.nl/) menu takes a different approach. The edge of the page gives the menu something to pivot around.
+
+We used that difference in scale to try two approaches. A small action can move inside the shape, or the whole button can behave like the object. Try these labels in Button press.
+
+| Label | What to watch |
+| --- | --- |
+| Download PDF | The paper lifts and slips into the tray. |
+| Compare runs | The divider moves with the two exposed areas. |
+| Anreise planen | The map unfolds under the pin. |
+| Read the story | The spine stays fixed while the ribbon pulls down. |
+
+The label has to make sense with every effect removed. A story about train tickets still calls for a reading action. A page about books can have a download link. Keep a generic label such as “Learn more” plain.
+
+Run `node tests/field/press-mechanics.mjs` to check a frame strip in a local browser. The test hides the label while reserving its normal space. It looks for paint in that space at five points on hover and five more while pressed. It covers eleven actions in four sizes, including a 32 px initial at 144 px. Check the real type and enlarged text in the page too.
+
 ## How to read the sample
 
 On 16–17 December 2026 we tried 1,342 public addresses. 974 yielded both captures in a disposable browser with scripts, request and time budgets, no clicks or consent choices. There were 728 from Awwwards listings, including nominees and revisits, and 246 other public pages. The comparison is a convenience sample of different topics. Sites may have changed since listing. Some had missing media or were still moving. Visits requiring a long introduction, consent or a click are underrepresented. The model reviewed the first views, paired text bounds and pointer crops. This is an observational check of the selected elements. It does not measure quality, accessibility, popularity, conversions or model improvement.

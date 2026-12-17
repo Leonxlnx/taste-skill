@@ -2,6 +2,7 @@
 // transitions. Only the small fragment and its CSS leave the workbench.
 import './help.mjs';
 import { createHash } from 'node:crypto';
+import { actionPress } from './button-actions.mjs';
 import { inkPress } from './button-ink.mjs';
 import { buttonKit } from './button-shapes.mjs';
 import { buttonFit,purpose } from './button-fit.mjs';
@@ -20,7 +21,9 @@ function workbench(initial,explicit,tools,fit,purpose,bundle){
     solid:'Solid',quiet:'Outline',key:'Keycap',cuff:'Double rim',print:'Second sheet',
     fold:'Page corner',oval:'Oval',cut:'Cut corners',cushion:'Cushion',underline:'Underline',
     ticket:'Ticket stub',sound:'Sound wave',letter:'Envelope',bag:'Shopping bag',
-    stack:'Photo stack',door:'Door',date:'Calendar',splice:'Diagonal wipe',iris:'Iris',curtain:'Curtain'
+    stack:'Photo stack',door:'Door',date:'Calendar',
+    tray:'Download tray',book:'Bookmark',compare:'Compare views',route:'Folding map',
+    splice:'Diagonal wipe',iris:'Iris',curtain:'Curtain'
   };
   const neutral=['solid','quiet','key','cuff','print','fold','oval','cut','cushion','underline','splice','iris','curtain'];
   const styles=dense?neutral.slice(0,3):Object.keys(names);
@@ -231,7 +234,7 @@ function workbench(initial,explicit,tools,fit,purpose,bundle){
 export function pressBoard(config,explicit){
   const json=JSON.stringify(config).replaceAll('<','\\u003c').replaceAll('&','\\u0026');
   const script=(
-    '(()=>{const purpose='+purpose+';const kit=('+buttonKit+')('+inkPress+');\n'+
+    '(()=>{const purpose='+purpose+';const kit=('+buttonKit+')('+inkPress+','+actionPress+');\n'+
     '('+workbench+')('+json+','+!!explicit+',('+pressTools+')(kit,('+paintTools+')()),'+buttonFit+',purpose,'+bundle+');})();'
   ).replaceAll('\r\n','\n');
   const hash=createHash('sha256').update(script).digest('base64');
