@@ -19,7 +19,7 @@
       "cues": ["finish", "finishes", "colours", "colors", "variants", "swatches", "farben", "fabrics", "textiles", "finishing", "colourways", "colorways", "colour", "color", "oberfläche", "farbauswahl"],
       "join": "Vary the finish under one light.",
       "idea": "Switch finishes under fixed light at one angle.",
-      "test": "Keep controls close. Carry finish to checkout."
+      "test": "Keep controls close. Carry the chosen finish through the next action."
     },
     {
       "id": "publication",
