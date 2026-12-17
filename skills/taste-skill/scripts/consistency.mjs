@@ -7105,7 +7105,8 @@ function lib() {
     const vw = vwNow(), vh = innerHeight, S = sectionsList(), out = [], hl = [];
     const placeLike = type === 'place' || type === 'product';
     const VIS = 'img, video, canvas, iframe, picture, object, embed, svg, [data-ui], .ui[class*=ui-], [role="img"], [data-fx], [data-fx-mounted]';
-    const lastMain = S.filter((s) => s.tagName !== 'FOOTER').slice(-1)[0];
+    // the closing call: the last section of main, unless the footer holds it (footer.closing, sections.md)
+    const lastMain = S.some((s) => s.matches('footer.closing')) ? null : S.filter((s) => s.tagName !== 'FOOTER').slice(-1)[0];
     for (const s of S) {
       if (s.tagName === 'FOOTER' || s.tagName === 'NAV' || !s.isConnected) continue;
       let r = s.getBoundingClientRect(); if (r.height < vh * 0.25 || r.width < vw * 0.5) continue;
@@ -9338,12 +9339,12 @@ function holds(text, term) {
 }
 const holdsAny = (text, list) => list.find((x) => holds(text, x)) || null;
 // copy-fact's other hard facts: the platforms a product or game runs on, written as the brands write them (the names
-// that are plain words too, Windows, Chrome, Safari, Steam, Slack, Notion, Stripe, only on a tech, gaming or software
+// that are plain words too, Windows, Mac, Chrome, Safari, Steam, Slack, Notion, Stripe, only on a tech, gaming or software
 // page), a game's genre (on a gaming page only: "a co-op of farmers" is no genre), and a place named after a preposition
 // outside a Title Case run ("rides in the Black Forest", "from Vicosoprano" have one; "Roasted in Every Batch" has none:
 // a Title Case headline's place is passed with --place)
-const PLATFORMS = /\b(iOS|iPadOS|Android|macOS|Linux|Firefox|PlayStation|PS[45]|Xbox|Nintendo Switch|Zendesk|Shopify|GitHub|GitLab|Figma|Salesforce|HubSpot|SumUp|Zettle|Help Scout|VS ?Code|JetBrains)\b/;
-const PLATFORM_WORDS = /\b(Windows|Chrome|Safari|Steam|Slack|Notion|Stripe)\b/;
+const PLATFORMS = /\b(iOS|iPadOS|iPhone|iPad|Apple Watch|Apple TV|Android|macOS|Linux|Firefox|PlayStation|PS[45]|Xbox|Nintendo Switch|Zendesk|Shopify|GitHub|GitLab|Figma|Salesforce|HubSpot|SumUp|Zettle|Help Scout|VS ?Code|JetBrains)\b/;
+const PLATFORM_WORDS = /\b(Windows|Mac|Chrome|Safari|Steam|Slack|Notion|Stripe)\b/;
 const GENRES = /\b(roguelikes?|roguelites?|rpgs?|role-playing game|platformers?|metroidvanias?|shooters?|fps|city-builders?|deck-?builders?|visual novel|mmos?|mobas?|co-?op|multiplayer|single-player|open-world|(strategy|puzzle|racing|survival|horror|sand-?box|simulation|sports|fighting|rhythm|adventure|action) games?)\b/i;
 const PLACE_AT = /\b(in|at|near|from|across|around)\s+(the\s+)?(?!(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)\b)(\p{Lu}\p{Ll}{2,})/gu;
 const placeAt = (text) => {
