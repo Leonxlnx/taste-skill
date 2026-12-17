@@ -12,6 +12,7 @@
   --align left|center|right    --space 0 (whole numbers from -3 to 12, e.g. --space=-2)
   --separate keeps A and U apart    --motion adds an optional pointer effect
   --ink 312012 for SVGs and preview    --paper fbf5ec for preview    --json for paths
+  Edit the name and spacing in index.html. Save ZIP exports one cut.
   Use sign.html inside a heading or home link with room for a full-width block.
   Link sign.css once. Set the text color on the page. Defer sign.js for motion.
   Inspect letter gaps, joins, accents, narrow boxes and the plain text fallback.
@@ -29,6 +30,7 @@ import { alphabet } from './lib/sign-glyphs.mjs';
 import { signMaker } from './lib/sign-draw.mjs';
 import { signTools } from './lib/sign-source.mjs';
 import { signMotion } from './lib/sign-motion.mjs';
+import { signBoard } from './lib/sign-board.mjs';
 
 function proof(choices) {
   const panel=({cut,files,ink,paper,ratio})=>'<figure style="color:'+ink+';background:'+paper+'">'+
@@ -59,7 +61,9 @@ export function sign(name,opts={}) {
   const {plain}=tools.text(name);
   const cuts=opts.cut===undefined?ranked(tools.cuts,plain,id=>id):[opts.cut];
   const choices=cuts.map(cut=>tools.design({...opts,cut,name:plain}));
-  const files={'proof.html':proof(choices)};
+  const {layout,align,space,separate,motion,ink,paper}=opts;
+  const editor=signBoard({name:plain,cut:cuts[0],layout,align,space,separate,motion,ink,paper});
+  const files={'proof.html':proof(choices),'index.html':editor};
   const summary=choices.map(({files:set,...info})=>{
     const prefix=cuts.length>1?info.cut+'/':'';
     for(const [key,value]of Object.entries(set)){
@@ -86,7 +90,7 @@ if(import.meta.main??(process.argv[1]&&existsSync(process.argv[1])&&realpathSync
     const result=sign(positionals[0],values);
     if(values.json)console.log(JSON.stringify(result));
     else{
-      console.log(result.folder+'/proof.html');
+      console.log(result.folder+'/proof.html   Edit in index.html.');
       for(const row of result.choices)console.log(row.html+'  '+row.wide+' / '+row.narrow+' lines, wide / narrow.'+(row.ratio<3?' Check the low preview contrast.':''));
       console.log('Use sign.css and set the page text color.'+(values.motion?' Defer sign.js.':''));
     }

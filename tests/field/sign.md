@@ -18,8 +18,11 @@ The alphabets here were drawn from scratch. No font files, borrowed letter paths
 node skills/taste-skill/scripts/sign.mjs "Haus August" --motion
 node skills/taste-skill/scripts/sign.mjs "Büro Auen" --cut arch --separate
 node tests/sign.mjs
+node tests/sign-board.mjs
 node tests/field/sign.mjs
 ```
+
+In `index.html`, try the actual name at the width of the narrowest place it will appear. If the three small previews run out of room, they show initials or a few letters. Select each to see the full name. Check color contrast on the finished page. Save ZIP includes just the chosen drawing and the files for the site.
 
 Open the wide and narrow previews. Ask someone to read the name without seeing the prompt. Watch the A and U, the counters of B and 8, the space on both sides of I, the tips of diagonals, and the dot spacing above Ü. If a letter looks like another one, change the cut or keep the name in text. Keep the capitalization in the HTML even when the mark is in capitals.
 

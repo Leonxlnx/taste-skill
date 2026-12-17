@@ -228,6 +228,8 @@ node "<skill>/scripts/sign.mjs" "Süd West" --cut block --align left --motion
 
 Vergleiche die Formen in `proof.html` bei verschiedenen Breiten. Hat ein Haus Bogenfenster, können A und U einen Pfosten teilen. Mit `--separate` bleiben sie einzeln.
 
+In `index.html` kannst du den Namen, die Abstände, die Zeilenumbrüche und die Farben ändern. Stell die Breite der Vorschau so ein, wie sie auf deiner Seite sein wird. Wähle eine Fassung aus. Mit **Save ZIP** bekommst du die Dateien dafür.
+
 Setze die gewählte `sign.html` in eine Überschrift oder einen Link zur Startseite mit eigener Breite. Binde `sign.css` einmal ein. Der Schriftzug übernimmt die Textfarbe. Bei wenig Platz wechselt er die Zeilenaufteilung. Wird es zu eng, erscheint der Name in der ursprünglichen Schreibweise als Text. Bei `--motion` kannst du `sign.js` mit `defer` laden. Dann werden die Buchstaben unter dem Mauszeiger breiter. Prüfe Abstände, Umlaute und Schreibweise.
 
 Wenn das Material zum Namen gehört, kannst du mit [Cast](skills/taste-skill/scripts/cast.mjs) einen kurzen Schriftzug gestalten. Für Strickwaren passt zum Beispiel `node "<skill>/scripts/cast.mjs" "Merino" --material wool`. Bei Chrom, Lack und Glas kann das Licht mit `--motion` dem Zeiger folgen. In `index.html` kannst du mit Chrome oder Edge Material, Form und Licht ändern und alle Webdateien als ZIP speichern. Prüfe den Schriftzug auf dem Handy vor dem richtigen Hintergrund. Behalte den Text in `mark.html` und verwende die mitgelieferte CSS-Datei und das transparente WebP. Die bewegte Fassung hat zusätzlich ein optionales Skript. Verwende für gewöhnliche Überschriften und Bedienelemente direkt lesbaren Text.

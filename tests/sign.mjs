@@ -112,6 +112,7 @@ async function outputs(root){
   assert.deepEqual(fs.readdirSync(root),[]);
   const flags=['Haus August','--motion','--space=-2','--json'];
   const a=JSON.parse(await run(flags));
+  assert(a.files.includes('index.html'));
   assert.equal(a.folder,'.taste-skill/sign/compare');
   assert.deepEqual(new Set(a.choices.map(g=>g.cut)),new Set(tools.cuts));
   const read=(out,path)=>fs.readFileSync(join(root,out.folder,path),'utf8');

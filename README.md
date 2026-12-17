@@ -299,6 +299,8 @@ node "<skill>/scripts/sign.mjs" "North Loop" --cut block --align left --motion
 
 Open `proof.html` at different widths. The first command shows three drawings of the same name. Look for a connection to the subject. In a building with arched windows, the A and U can share a post. Try `--separate` if that makes the name hard to read.
 
+Edit the name, spacing, line breaks and colors in `index.html`. Set the preview to the actual width on your page. Select a drawing and use **Save ZIP** to get the files for that version.
+
 Use the chosen `sign.html` inside a heading or home link with a defined width. Link `sign.css` once. The drawing follows the text color and the space available. Narrow layouts can break at a word. When space gets too tight the original spelling appears in live type. With `--motion`, defer `sign.js` to let a pointer widen the letters under it. Standalone SVGs keep their own ink color. Check the [letter spacing](tests/field/sign.md) and spelling.
 
 **Turn a name into artwork.** If the material matters, try [Cast](skills/taste-skill/scripts/cast.mjs) on one short display word. For a knitwear label, use `node "<skill>/scripts/cast.mjs" "Merino" --material wool`. Chrome, lacquer and glass can also react to the pointer with `--motion`. Open `index.html` in Chrome or Edge to change the material, shape the type and save the web files together. Check the proof at phone size against the real background. Keep the text in `mark.html` and use the included CSS and transparent WebP. The moving version adds one optional script. Leave ordinary headings and controls as live type.
