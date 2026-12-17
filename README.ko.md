@@ -60,7 +60,7 @@
 
 <p align="center"><sub><a href="https://github.com/sponsors/Leonxlnx">후원하기</a></sub></p>
 
-**Taste Skill 2.6**은 웹사이트, 랜딩 페이지, 제품 페이지, 포트폴리오, 웹 대시보드 제작을 위한 실험 버전입니다. 에이전트가 요청을 바탕으로 디자인 방향을 정하고 기존 프로젝트 환경에서 구현한 뒤 브라우저로 결과를 확인합니다. [에이전트용 안내](skills/taste-skill/SKILL.md)
+**Taste Skill 2.6**은 웹사이트, 랜딩 페이지, 제품 페이지, 포트폴리오, 웹 대시보드 제작을 위한 디자인 스킬입니다. 에이전트가 요청을 바탕으로 디자인 방향을 정하고 기존 프로젝트 환경에서 구현한 뒤 브라우저로 결과를 확인합니다. [에이전트용 안내](skills/taste-skill/SKILL.md)
 
 **포스터 인쇄와 탁상 달력을 체험해 보세요.** [2.6 예제](examples/v2.6/README.md)에서 두 인쇄판의 위치를 맞추거나 달력의 종이 원판을 돌려 날짜를 바꿔 보세요. 아래는 개발 중에 제작한 사이트 네 곳을 브라우저에서 직접 캡처한 화면입니다.
 
@@ -95,18 +95,17 @@
 
 ## 2.6 미리 사용해 보기
 
-프로젝트 폴더에서 다음 명령을 실행하고 에이전트를 선택하세요. `v2.6` 브랜치의 디자인 스킬에 문구 작성 가이드가 포함되어 있습니다.
+[에이전트에 스킬을 설치](#설치)하거나 ZIP 파일을 내려받아 컴퓨터에서 압축을 푸세요.
 
-```bash
-npx skills add https://github.com/Leonxlnx/taste-skill/tree/v2.6/skills/taste-skill
-```
-
-[Taste Copywriting](skills/taste-copywriting/SKILL.md)만 설치하려면 URL 끝의 `/skills/taste-skill`을 `/skills/taste-copywriting`으로 바꾸세요.
+- [문구 작성 가이드가 포함된 디자인 스킬](https://github.com/Leonxlnx/taste-skill/releases/download/v2.6.0/design-taste-frontend-2.6.0.zip)
+- [문구 작성 전용 스킬](https://github.com/Leonxlnx/taste-skill/releases/download/v2.6.0/taste-copywriting-2.6.0.zip)
+- [인터랙티브 예제 두 개](https://github.com/Leonxlnx/taste-skill/releases/download/v2.6.0/taste-demos-2.6.0.zip)
+- [SHA-256 체크섬](https://github.com/Leonxlnx/taste-skill/releases/download/v2.6.0/SHA256SUMS.txt)
 
 두 개의 경량 ZIP 파일을 직접 만들려면 Git과 Node 22 이상을 사용하세요.
 
 ```bash
-git clone --depth 1 --branch v2.6 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
+git clone --depth 1 --branch v2.6.0 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
 cd taste-26
 node tools/pack.mjs
 ```
@@ -119,7 +118,7 @@ node tools/pack.mjs
 
 ## 설치
 
-아래의 일반 설치 명령은 정식 배포 버전용입니다. 2.6을 미리 사용하려면 위의 절차에 따라 `v2.6` 브랜치를 받으세요.
+프로젝트 폴더에서 다음 명령을 실행하고 에이전트를 선택하세요. [Taste Copywriting](skills/taste-copywriting/SKILL.md)만 설치하려면 대신 `--skill taste-copywriting`을 사용하세요.
 
 ```bash
 npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"
@@ -166,7 +165,7 @@ pi install git:github.com/Leonxlnx/taste-skill
 
 새 Pi 세션을 시작하거나, 열려 있는 세션에서 `/reload`를 실행하세요. 스킬을 직접 호출하려면 `/skill:design-taste-frontend`를 사용하세요.
 
-2.6 미리 보기에서는 `scripts/look.mjs`를 직접 실행하세요. Claude Code의 Stop 훅은 전체 키트에 포함됩니다.
+경량 패키지에서는 `scripts/look.mjs`를 직접 실행하세요. Claude Code의 Stop 훅은 전체 키트에 포함됩니다.
 
 </details>
 

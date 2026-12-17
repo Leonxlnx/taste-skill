@@ -60,7 +60,7 @@
 
 <p align="center"><sub><a href="https://github.com/sponsors/Leonxlnx">成为赞助者</a></sub></p>
 
-**Taste Skill 2.6** 是一个实验版本，适用于网站、落地页、产品页、作品集和网页仪表板。智能体根据需求提出设计思路，在项目现有的技术栈中实现，并在浏览器中检查效果。[智能体使用说明](skills/taste-skill/SKILL.md)
+**Taste Skill 2.6** 是一款前端设计技能，适用于网站、落地页、产品页、作品集和网页仪表板。智能体根据需求提出设计思路，在项目现有的技术栈中实现，并在浏览器中检查效果。[智能体使用说明](skills/taste-skill/SKILL.md)
 
 **试试海报印刷工坊和台历。** 打开 [2.6 示例](examples/v2.6/README.md)，给双色海报套准，或转动台历上的纸盘来设置日期。下方四张截图来自开发测试中实际构建的网站。
 
@@ -95,18 +95,17 @@
 
 ## 试用 2.6
 
-在项目目录中运行以下命令并选择智能体，即可从 `v2.6` 分支安装设计技能，其中已包含文案指南。
+你可以[为智能体安装技能](#安装)，也可以下载 ZIP 文件并在本地解压。
 
-```bash
-npx skills add https://github.com/Leonxlnx/taste-skill/tree/v2.6/skills/taste-skill
-```
-
-如果只需要 [Taste Copywriting](skills/taste-copywriting/SKILL.md)，请将网址末尾的 `/skills/taste-skill` 改为 `/skills/taste-copywriting`。
+- [设计技能（含文案指南）](https://github.com/Leonxlnx/taste-skill/releases/download/v2.6.0/design-taste-frontend-2.6.0.zip)
+- [仅文案技能](https://github.com/Leonxlnx/taste-skill/releases/download/v2.6.0/taste-copywriting-2.6.0.zip)
+- [两个交互示例](https://github.com/Leonxlnx/taste-skill/releases/download/v2.6.0/taste-demos-2.6.0.zip)
+- [SHA-256 校验和](https://github.com/Leonxlnx/taste-skill/releases/download/v2.6.0/SHA256SUMS.txt)
 
 也可以用 Git 和 Node 22 或更高版本在本地生成两个精简的 ZIP 包。
 
 ```bash
-git clone --depth 1 --branch v2.6 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
+git clone --depth 1 --branch v2.6.0 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
 cd taste-26
 node tools/pack.mjs
 ```
@@ -119,7 +118,7 @@ node tools/pack.mjs
 
 ## 安装
 
-下方的常规安装命令适用于已发布的版本。试用 2.6 时，请按照上面的步骤获取 `v2.6` 分支。
+在项目目录中运行以下命令并选择智能体。如果只需要 [Taste Copywriting](skills/taste-copywriting/SKILL.md)，请改用 `--skill taste-copywriting`。
 
 ```bash
 npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"
@@ -166,7 +165,7 @@ pi install git:github.com/Leonxlnx/taste-skill
 
 新开一个 Pi 会话，或在已打开的会话中运行 `/reload`。用 `/skill:design-taste-frontend` 显式调用该 skill。
 
-使用 2.6 预览版时，请直接运行 `scripts/look.mjs`。Claude Code 的 Stop 钩子仅用于完整工具包。
+使用精简包时，请直接运行 `scripts/look.mjs`。Claude Code 的 Stop 钩子仅用于完整工具包。
 
 </details>
 

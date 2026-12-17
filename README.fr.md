@@ -60,7 +60,7 @@
 
 <p align="center"><sub><a href="https://github.com/sponsors/Leonxlnx">Devenir sponsor</a></sub></p>
 
-**Taste Skill 2.6** est une version expérimentale pour les sites web, les pages de destination, les fiches produit, les portfolios et les tableaux de bord. L’agent part du brief pour proposer une direction visuelle, la réalise avec les outils du projet et vérifie le résultat dans un navigateur. [Instructions pour l’agent](skills/taste-skill/SKILL.md)
+**Taste Skill 2.6** est un outil de conception pour les sites web, les pages de destination, les fiches produit, les portfolios et les tableaux de bord. L’agent part du brief pour proposer une direction visuelle, la réalise avec les outils du projet et vérifie le résultat dans un navigateur. [Instructions pour l’agent](skills/taste-skill/SKILL.md)
 
 **Essayez l’atelier d’impression et le calendrier de bureau.** Dans les [exemples de la version 2.6](examples/v2.6/README.md), alignez les deux couleurs de l’affiche ou tournez les disques pour choisir une date. Les quatre captures montrent des sites fonctionnels réalisés pendant les essais.
 
@@ -95,18 +95,17 @@ Les photographies sont réelles, trouvées dans des archives ouvertes et crédit
 
 ## Essayer la version 2.6
 
-Dans votre projet, lancez cette commande et choisissez votre agent. Elle installe le skill de design de la branche `v2.6` avec son guide de rédaction.
+Vous pouvez [installer le skill pour votre agent](#installation) ou télécharger une archive ZIP et la décompresser sur votre ordinateur.
 
-```bash
-npx skills add https://github.com/Leonxlnx/taste-skill/tree/v2.6/skills/taste-skill
-```
-
-Pour installer uniquement [Taste Copywriting](skills/taste-copywriting/SKILL.md), remplacez la fin de l’URL par `/skills/taste-copywriting`.
+- [Design et guide de rédaction](https://github.com/Leonxlnx/taste-skill/releases/download/v2.6.0/design-taste-frontend-2.6.0.zip)
+- [Rédaction seule](https://github.com/Leonxlnx/taste-skill/releases/download/v2.6.0/taste-copywriting-2.6.0.zip)
+- [Deux exemples interactifs](https://github.com/Leonxlnx/taste-skill/releases/download/v2.6.0/taste-demos-2.6.0.zip)
+- [Sommes de contrôle SHA-256](https://github.com/Leonxlnx/taste-skill/releases/download/v2.6.0/SHA256SUMS.txt)
 
 Pour créer les deux archives ZIP compactes, utilisez Git et Node 22 ou une version ultérieure.
 
 ```bash
-git clone --depth 1 --branch v2.6 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
+git clone --depth 1 --branch v2.6.0 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
 cd taste-26
 node tools/pack.mjs
 ```
@@ -119,7 +118,7 @@ Pour essayer deux [exemples interactifs](examples/v2.6/README.md) dans votre nav
 
 ## Installation
 
-Les commandes d’installation habituelles concernent la version publiée. Pour tester la version 2.6, utilisez la branche `v2.6` comme indiqué ci-dessus.
+Dans votre projet, lancez cette commande et choisissez votre agent. Pour installer uniquement [Taste Copywriting](skills/taste-copywriting/SKILL.md), utilisez plutôt `--skill taste-copywriting`.
 
 ```bash
 npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"
@@ -166,7 +165,7 @@ pi install git:github.com/Leonxlnx/taste-skill
 
 Démarrez une nouvelle session Pi ou lancez `/reload` dans une session ouverte. Utilisez `/skill:design-taste-frontend` pour appeler la skill explicitement.
 
-Pour la version expérimentale, exécutez directement `scripts/look.mjs`. Le hook Stop de Claude Code concerne le kit complet.
+Avec la version compacte, exécutez directement `scripts/look.mjs`. Le hook Stop de Claude Code concerne le kit complet.
 
 </details>
 

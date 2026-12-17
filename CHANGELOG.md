@@ -4,7 +4,9 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 ---
 
-## 2.6.0 - unreleased
+## 2.6.0 - 2026-12-17
+
+Coming from 2.5.1? Keep the same skill name, `design-taste-frontend`. For new projects, try the [compact design package, writing guide and two offline demos](https://github.com/Leonxlnx/taste-skill/releases/tag/v2.6.0). Projects that use the 2.5 kit still need the full repository.
 
 - Before fitting original product copy, look for one useful fact in the brief. Check that the verb fits both objects when a sentence joins them.
 - Try `Pick your inks` or `Farben wählen` in Button press. Two swatches fan out and close under pressure. `Play the beat` can show a waveform.

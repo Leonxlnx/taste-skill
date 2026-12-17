@@ -60,9 +60,9 @@
 
 <p align="center"><sub><a href="https://github.com/sponsors/Leonxlnx">Become a sponsor</a></sub></p>
 
-**Taste Skill 2.6** is an experimental frontend design skill for websites, product and landing pages, portfolios and web dashboards. It works in the project’s own stack. A short local command draws one design experiment from the brief. The agent builds the idea and checks the result in a browser.
+**Taste Skill 2.6** is a frontend design skill for websites, product and landing pages, portfolios and web dashboards. It works in the project’s own stack. A short local command draws one design experiment from the brief. The agent builds the idea and checks the result in a browser.
 
-**Try the poster workshop and desk calendar** in the [2.6 examples](examples/v2.6/README.md). Line up two printing inks or turn the wheels to set a date. The four screenshots below come from working sites built during development. [Read the skill](skills/taste-skill/SKILL.md) or [install 2.6](#try-26).
+**Try the poster workshop and desk calendar** in the [2.6 examples](examples/v2.6/README.md). Line up two printing inks or turn the wheels to set a date. The four screenshots below come from working sites built during development. [Read the skill](skills/taste-skill/SKILL.md) or [install 2.6](#install).
 
 <table>
   <tr>
@@ -95,18 +95,17 @@ The photographs are real, found in open archives and credited by the skill ([cre
 
 ## Try 2.6
 
-To install the design skill from the `v2.6` branch, run this in your project and choose your agent. The writing guide is included.
+You can [install with your agent](#install) or download a ZIP and unpack it locally.
 
-```bash
-npx skills add https://github.com/Leonxlnx/taste-skill/tree/v2.6/skills/taste-skill
-```
-
-For [Taste Copywriting](skills/taste-copywriting/SKILL.md) alone, change the last part of the URL to `/skills/taste-copywriting`.
+- [Design skill with the writing guide](https://github.com/Leonxlnx/taste-skill/releases/download/v2.6.0/design-taste-frontend-2.6.0.zip)
+- [Writing only](https://github.com/Leonxlnx/taste-skill/releases/download/v2.6.0/taste-copywriting-2.6.0.zip)
+- [Two interactive demos](https://github.com/Leonxlnx/taste-skill/releases/download/v2.6.0/taste-demos-2.6.0.zip)
+- [SHA-256 checksums](https://github.com/Leonxlnx/taste-skill/releases/download/v2.6.0/SHA256SUMS.txt)
 
 To build the two compact ZIPs yourself, use Git and Node 22+.
 
 ```bash
-git clone --depth 1 --branch v2.6 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
+git clone --depth 1 --branch v2.6.0 --single-branch https://github.com/Leonxlnx/taste-skill.git taste-26
 cd taste-26
 node tools/pack.mjs
 ```
@@ -121,7 +120,7 @@ The scripts use **Node 22+** and **Chrome, Edge or Chromium**. Set `CHROME_PATH`
 
 ## Install
 
-The ordinary install commands below follow the repository’s published configuration. Use the branch instructions above for this preview.
+Run this in your project and choose your agent. For [Taste Copywriting](skills/taste-copywriting/SKILL.md) alone, use `--skill taste-copywriting` instead.
 
 ```bash
 npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"
@@ -167,7 +166,7 @@ pi install git:github.com/Leonxlnx/taste-skill
 
 Start a new Pi session or run `/reload` in an open session. Use `/skill:design-taste-frontend` to invoke the skill explicitly.
 
-For the 2.6 preview, run the browser check directly. The Claude hook applies only to builds using the full kit.
+For the compact package, run the browser check directly. The Claude hook applies only to builds using the full kit.
 
 </details>
 
@@ -601,7 +600,7 @@ For the full sequence and its additional checks, follow the [kit guide](skills/t
 
 ## Moved skills
 
-This branch includes `design-taste-frontend` and `taste-copywriting`. The older specialist skills now live in separate repositories and keep their original install names.
+This repository includes `design-taste-frontend` and `taste-copywriting`. The older specialist skills now live in separate repositories and keep their original install names.
 
 | Install name | Where it lives now |
 | --- | --- |
