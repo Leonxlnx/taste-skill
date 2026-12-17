@@ -170,12 +170,20 @@ async function editor(tab,read) {
     const create=URL.createObjectURL;
     URL.createObjectURL=blob=>{saved.push(blob);return create(blob)};
     HTMLAnchorElement.prototype.click=()=>{};
-    get('html').click();get('css').click();
+    const note=()=>document.querySelector('#saved[role=status]')?.textContent;
+    const rect=get('css').getBoundingClientRect();
+    get('html').click();
+    const htmlNote=note();
+    get('css').click();
+    const cssNote=note(), still=get('css').getBoundingClientRect();
+    const feedback=[htmlNote,cssNote,rect.y===still.y&&rect.x===still.x];
     URL.createObjectURL=create;
     get('restore').click();
-    return {before,unfitted,size,disabled,after,unsafe,restored:heading('phone').textContent,
+    return {feedback,cleared:!note(),before,unfitted,size,disabled,after,unsafe,restored:heading('phone').textContent,
       files:await Promise.all(saved.map(blob=>blob.text()))};
   },literal);
+  assert.deepEqual(out.feedback,['Requested opening.html','Requested opening.css',true]);
+  assert.ok(out.cleared);
   assert.equal(out.size,333);
   assert.equal(out.before,words.title);
   assert.match(out.unfitted,/title/);

@@ -25,6 +25,10 @@ export const deskBase = {
 const gap = 'display: grid; align-content: start; gap: 1rem;';
 const bar = 'display: flex; flex-wrap: wrap; align-items: baseline; gap: .65rem 1.25rem;';
 const numbers = 'font-variant-numeric: tabular-nums;';
+const current = {
+  'N [aria-current]:not([aria-current=""],[aria-current="false" i])':
+    'font-weight: 650; text-decoration: underline; text-decoration-thickness: .12em; text-underline-offset: .18em;'
+};
 const center = 'align-self: center;', end = 'justify-content: end;';
 const fill = 'align-self: stretch;';
 const side = 'minmax(13rem, 2fr)', room = 'minmax(0, 5fr)';
@@ -64,7 +68,7 @@ export const deskFrames = {
     [side+' '+room,'NT/NW/NA','auto 1fr auto'],'NTWA',
     {N:'Filtered list and selection',T:'Current record',W:'Full record with inline edits',A:'Return focus to that item'},
     'Align label and heading. On phones toggle list and record with hidden. Restore selection.',
-    {N:column,W:gap+'max-inline-size: 66ch;', 'N [aria-current]':'font-weight: 650;'},
+    {N:column,W:gap+'max-inline-size: 66ch;', ...current},
     {N:tray}
   ),
   inline: inner(
@@ -132,7 +136,7 @@ export const deskFrames = {
     ['minmax(15rem, 3fr) minmax(0, 5fr)','NT/NW/NS/NA','auto auto auto 1fr'],'NTWSA',
     {N:'Queue, count and selection',T:'Open case',W:'Reason and history',S:'Eligible owner, age or constraint',A:'Resolve or assign with undo'},
     'Pair queue and case. On phones switch views and return to the next eligible row.',
-    {N:column,W:gap,S:bar+numbers,'N [aria-current]':'font-weight: 650;'},
+    {N:column,W:gap,S:bar+numbers,...current},
     {N:tray}
   ),
   audit: inner(

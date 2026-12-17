@@ -93,6 +93,21 @@ function labels(){
   for(const node of document.body.children){
     const id=node.dataset.id;
     const box=node.querySelector('section');
+    if(id==='directory'||id==='triage-desk'){
+      const [a,current,b]=box.querySelectorAll('.tools button');
+      for(const token of ['false','FALSE','']){
+        b.setAttribute('aria-current',token);
+        const idle=getComputedStyle(a), other=getComputedStyle(b);
+        if(idle.fontWeight!==other.fontWeight||idle.textDecorationLine!==other.textDecorationLine)
+          failures.push([id,'inactive',token]);
+      }
+      b.removeAttribute('aria-current');
+      for(const token of ['page','step','true']){
+        current.setAttribute('aria-current',token);
+        const active=getComputedStyle(current);
+        if(active.fontWeight!=='650'||active.textDecorationLine!=='underline')failures.push([id,'active',token]);
+      }
+    }
     for(const select of box.querySelectorAll('select')){
       const natural=select.cloneNode(true);
       natural.style='position:fixed;left:0;top:0;width:max-content;max-width:none;';box.append(natural);

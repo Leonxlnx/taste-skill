@@ -13,7 +13,12 @@ async function edit(data, make, check, opening, isStill, decode, expose) {
   const root=panes[0].root;
   const report=item('report'), load=item('file'), original=item('original');
   const get=id=>item(id).value;
-  const links=item('html'), styles=item('css');
+  const links=item('html'), styles=item('css'), saved=item('saved');
+  let receipt;
+  function clearSaved(){
+    clearTimeout(receipt);
+    saved.replaceChildren();
+  }
   if(!root.querySelector('.work'))load.closest('.row').parentElement.hidden=true;
   const first=data.photos?.[0];
   let words=data.words, result, picture=first, pending, shade;
@@ -51,11 +56,12 @@ async function edit(data, make, check, opening, isStill, decode, expose) {
     report.classList.toggle('warn',!!wrong.length);
     if(wrong.length) {
       const bad=wrong[0];
-      report.textContent='Check '+[...(bad.broken?['the title']:[]),...bad.around].join(', ')+' at '+bad.width+' px. Try a wider slot or mark a word break.';
+      report.textContent='Check '+[...(bad.broken?['the title']:[]),...bad.around].join(', ')+' at '+bad.width+' px. Try a line break.';
     }else report.textContent=(result.patch?'Words checked at ':'No size changes needed at ')+rows.length+' widths. Check the finished page too.';
   }
   function apply() {
     clearTimeout(pending);
+    clearSaved();
     try {
       const next={title:get('title')};
       if(words.lang)next.lang=words.lang;
@@ -69,9 +75,9 @@ async function edit(data, make, check, opening, isStill, decode, expose) {
       const keep=!picture && data.shade && values()===initial;
       shade=keep?data.shade:result.shade;
       item('photoNote').textContent=first?'This proof contains photos. Keep it private.':picture?
-        (result.shade?'Text color follows this crop. Check other widths.':'Your picture stays in the preview.'):
+        (result.shade?'Check text color on each crop.':'Your picture stays in the preview.'):
         keep?'Load the original photo to see the saved colors.':
-        data.scene?'Choose the cover photo to fit text colors.':'Your picture stays in the preview.';
+        data.scene?'Load the cover to fit text colors.':'Your picture stays in the preview.';
       links.disabled=styles.disabled=false;
       show();
     }catch(error){
@@ -93,12 +99,16 @@ async function edit(data, make, check, opening, isStill, decode, expose) {
     a.href=URL.createObjectURL(new Blob([content],{type:'text/'+type+';charset=UTF-8'}));
     a.download='opening.'+type;
     a.click();
+    clearSaved();
+    saved.textContent='Requested '+a.download;
+    receipt=setTimeout(clearSaved,3200);
     setTimeout(()=>URL.revokeObjectURL(a.href),3000);
   }
   styles.onclick=()=>save(data.css+result.patch+shade,'css');
   links.onclick=()=>save(opening(data.fragment,words),'html');
   for(const field of fields)item(field).oninput=()=>{
     clearTimeout(pending);
+    clearSaved();
     links.disabled=styles.disabled=true;
     pending=setTimeout(apply,200);
   };
@@ -140,7 +150,7 @@ async function edit(data, make, check, opening, isStill, decode, expose) {
 export function proofBoard(data,notice) {
   const json=JSON.stringify(data).replaceAll('<','\\u003c').replaceAll('&','\\u0026');
   const js=('('+edit+')('+[json,makeProof,checkWords,openingWords,isStill,preview,data.scene?expose:'null'].join(',')+
-    ').catch(()=>document.getElementById("report").textContent="Open this file in Chrome or Edge to edit the title.");').replaceAll('\r\n','\n');
+    ').catch(()=>document.getElementById("report").textContent="Try Chrome or Edge.");').replaceAll('\r\n','\n');
   const hash=createHash('sha256').update(js).digest('base64');
   const license=notice?.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   function pane(id,label,min,max,width) {
@@ -164,13 +174,23 @@ header,figcaption,.row{justify-content:space-between}
 header,.row{flex-wrap:wrap}
 header{padding:18px 26px;background:#fff;box-shadow:0 1px #ccd3d4;position:relative}
 h1{font-size:23px;letter-spacing:-.04em;font-weight:650}
-h1,.pair{flex-wrap:wrap}
+.pair{flex-wrap:wrap}
 button,input,textarea{font:inherit;color:inherit}
 button,[type=range],[type=checkbox],.toggle label,summary,.file{cursor:pointer}
 button,.file{padding:9px 14px;border:1px solid #bac2c2;border-radius:6px;background:white;font-weight:560}
 #css{background:var(--ink);border-color:transparent;color:white}
-button:hover,.file:hover{box-shadow:0 2px 6px #19344a22}
-button:disabled{opacity:.55}
+@media(hover:hover) and (pointer:fine){
+  button:enabled:hover,.file:not(:has(:disabled)):hover{box-shadow:0 2px 6px #19344a22}
+}
+button:disabled,.file:has(:disabled){opacity:.55;cursor:default}
+header button:enabled:active{box-shadow:inset 0 2px 2px #0f173a30}
+@media(prefers-reduced-motion:no-preference){
+  header button{transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+  header button:enabled:active:not(:focus-visible){transform:scale(.97);transition-duration:100ms}
+}
+#saved{position:fixed;inset:auto 16px 16px auto;pointer-events:none;z-index:2}
+#saved:not(:empty){background:#172223;color:white;padding:10px 16px;border-radius:6px;max-width:calc(100vw - 32px)}
+@media(forced-colors:active){#saved:not(:empty){border:1px solid CanvasText}}
 :focus-visible,.file:focus-within,.toggle label:focus-within{outline:3px solid #2279d7;outline-offset:3px}
 main{min-height:calc(100svh - 80px);display:grid;grid-template-columns:clamp(270px,24vw,340px) minmax(0,1fr)}
 aside{background:white;display:grid;gap:15px;align-content:start;padding:22px 26px 32px}
@@ -181,7 +201,7 @@ textarea{resize:vertical;min-height:48px}
 #font{font-size:18px;font-weight:600;letter-spacing:-.02em}
 #layout{color:#475354}
 #restore,#clear{border:0;padding:5px 0;color:var(--ink);font-weight:550}
-small,#photoNote,summary,.help,.banner{font-size:13px;font-weight:400;color:#475354}
+small,#photoNote,summary,.help{font-size:13px;font-weight:400;color:#475354}
 #photoNote{margin-top:7px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:12rem;overflow:auto}
 main>section{min-width:0;padding:25px clamp(16px,2.4vw,48px) 36px}
@@ -201,7 +221,6 @@ input[type=range]{width:100%;margin:12px 0 3px;min-height:25px}
 figure p{font-size:14px;color:#425354}
 #report{font-weight:550;min-height:1.4em}
 .warn{color:#a12707}
-.banner{margin-top:6px;max-width:64ch}
 [hidden]{display:none}
 @media(max-width:980px){
   main{display:flex;flex-direction:column}
@@ -222,20 +241,19 @@ figure p{font-size:14px;color:#425354}
   .toggle label{padding:7px 10px}
 }
 </style></head>
-<body><header><div class="pair">
-<svg width="37" height="34" viewBox="0 0 37 34" fill="#193fbd" aria-hidden="true"><path fill-rule="evenodd" d="M0 29 10 5h5l10 24h-5l-2.5-6h-10L5 29Zm9-10h7l-3.5-9z"/><path d="M28 0h9v2h-3v30h3v2h-9v-2h3V2h-3z"/></svg>
-<h1>Type proof</h1></div>
+<body><header><h1>Type proof</h1>
 <div class="pair"><button id="html" disabled>Save HTML</button><button id="css" disabled>Save fitted CSS</button></div></header>
+<p id="saved" role="status"></p>
 <main><aside>
 <div class="row"><div><p id="font"></p><p id="layout"></p></div><button id="restore">Reset text</button></div>
-<label>Title<textarea id="title" rows="2" maxlength="140" placeholder="Set one line break if needed"></textarea></label>
+<label>Title<textarea id="title" rows="2" maxlength="140" placeholder="One optional line break"></textarea></label>
 <label>Context<textarea id="context" rows="2" maxlength="240"></textarea></label>
 <label>Menu <small>One label per line</small><textarea id="menu" rows="3"></textarea></label>
 <label>Action<input type="text" maxlength="80" id="action"></label>
 <div>
 <div class="row"><label class="file">Try a picture<input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/avif"></label><button id="clear" hidden>Remove</button></div>
 <p id="photoNote">Your picture stays in the preview.</p></div>
-<p class="help">The files keep the title and context. Connect the real controls and images in your project. ${license?'Link font.css and keep OFL.txt.':'Check again with your own font.'}</p>
+<p class="help">Add your controls and images to the exported files. ${license?'Link font.css and keep OFL.txt.':'Check again with your own font.'}</p>
 ${license?'<details><summary>Font license</summary><pre>'+license+'</pre></details>':''}
 </aside>
 <section aria-label="Compare sizes">
@@ -245,7 +263,6 @@ ${license?'<details><summary>Font license</summary><pre>'+license+'</pre></detai
 <label><input type="checkbox" id="actual">Actual size</label></div>
 <div class="sheets">${pane('wide','Desktop',761,1920,1440)}${pane('phone','Phone',320,760,390)}</div>
 <p id="report" role="status">Measuring the title…</p>
-<p class="banner">Check the exact spelling and word breaks. Adjust the widths to try other screens.</p>
 </section>
 </main><script>${js}</script></body></html>`;
 }

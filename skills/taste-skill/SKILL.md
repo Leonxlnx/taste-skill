@@ -14,59 +14,49 @@ hooks:
 
 # Taste Skill 2.6
 
-Keep the brief, language, identity, stack, accessibility and behavior. Scope small edits. Critique what you see, biggest fix first. For an existing 2.5 kit build with an armed gate or an explicit kit request, follow [the kit workflow](references/kit.md) instead.
+Honor the brief, language, identity, stack, accessibility and behavior. Scope edits. Critique the biggest visible issue first. For an existing 2.5 kit build with an armed gate or an explicit kit request, follow [the kit workflow](references/kit.md) instead.
 
 ## Direction
 
-**Public hero.** Let one image, object or typographic idea own the space. Group the words in one place. Name the offer in plain language. Add one readable paragraph only if needed. A visitor should get it in three seconds and see the next step. Move prices with terms, choices, captions and tool controls to the first scroll. Honor explicit requirements. Keep text alternatives. See [Taste Copywriting](references/writing.md).
+**Public opening.** A visitor should understand the offer and next step in three seconds. Let one subject or typographic idea dominate. Group the words. Use [plain language](references/writing.md). One supporting paragraph at most. Unless requested, move prices with terms, captions, choices and controls below. Keep text alternatives.
 
-Study three peers past the opening and on phones when possible. Take a relationship between elements. Close the references.
+Study three peers past the opening and on phones when possible. Take a relationship between elements. Close the references. Credit licensed work. Inspect supplied images and fonts with `node "<skill>/scripts/look.mjs" --assets <folder>`.
 
-Credit licensed work. Preview with `node "<skill>/scripts/look.mjs" --assets <folder>`. Check `sources.jpg` for images, `fonts.json` for fonts. See `--help` for `--cover`.
-
-New layout with Node 22+? Run from the project. `<skill>` is this folder. Use English or German facts without names, secrets or shell syntax.
+For new layouts with Node 22+, run from the project. `<skill>` is this folder. Give public facts in English or German without names, secrets or shell syntax.
 
 ```sh
 node "<skill>/scripts/style.mjs" <kind> "<trade, distinctive facts, desired action>"
 ```
 
-Kinds include `portfolio`, `product`, `place`, `site`, `dashboard` for tools and `software` for their marketing. Add `--media photo|film|work|model|ui|data|type` for supplied material and `--single` for one image.
+Choose `site`, `product`, `place`, `portfolio`, `software` (marketing) or `dashboard` (tool). For supplied material add `--media photo|work|film|ui|model|data|type` and `--single` for one subject.
 
-Keep about five fits. Draw **once** with `--from id,id,... --start`. Add `--story` for full pages and `--type` for fonts. With `--type` and Chrome or Edge, fit `--title "Public heading"` or `--words labels.json` (see `--help`).
+Keep about five fits. Repeat **once** with `--from id,id,... --start`. Add `--story` for full pages and `--type` for fonts. With a font and Chrome or Edge, fit `--title "Public heading"` or `--words labels.json`. For photos outside dashboards repeat `--image file.jpg` in source order for color or `--pool N` to rotate leads. `--embed` keeps photos in a private `proof.html`. See `--help`.
 
-Outside dashboards, add `--image file.jpg` per trusted still for colors. With `--words` or `--title`, full photos get contrast checks. Optional `--embed` saves photos in a private `proof.html`. Without files rotate leads with `--pool N`. Keep source order.
-
-Read the named guide. Use the drawn HTML and CSS in your stack. Keep subject, title and menu positions at both sizes. Leave extra slots empty.
-
-Without Node, sketch both sizes privately. Redraw wide scenes for tall phones.
+Read the named guide. Adapt the HTML and CSS. Keep title, subject and menu positions at both sizes. Leave extra slots empty. Without Node sketch both sizes privately. Recompose for tall phones.
 
 ## Build
 
-**Full websites, landing pages and portfolios.** Build at least **eight distinct sections** unless asked for less. Give each visitor question a different proof. Include the opening. Count a gallery, comparison, form or tool once. Exclude navigation, breaks, notes, credits, footer and dialogs.
+**Full websites, landing pages and portfolios.** Build at least **eight distinct sections** unless asked for less. Include the opening. Count a gallery, form, comparison or tool once. Exclude navigation, breaks, notes, credits, dialogs and footer.
 
-Use `sequence.txt` for the questions. Adapt `body.html` and `body.css` to your evidence at both sizes. Let the first scroll explain the opening. Change scale midway.
+Adapt `sequence.txt`, `body.html` and `body.css`. Answer a different question with evidence each time. Explain the offer on first scroll. Change scale midway.
 
-Show an example before input. Keep controls by results. Preserve choices on return.
-
-**Software marketing.** Lead with one outcome. Put the live demo, labels and chart together below. For an original backdrop try `node "<skill>/scripts/gradient.mjs" <hex,hex,hex> --at mid-left` with your own colors and text position.
-
-**Portfolio.** Show the maker’s role. Label proposals. Keep proportions, credits and contact. Browse by sight or name. Change distance and layout on the second project.
-
-**Dashboard.** Open inside the task. Pair answers with evidence, edits with effects. Keep labels, values and units together at reading size. Use supplied previews. Explain blocks. Reconcile filters and totals. Restore focus and position. No section quota.
-
-**Motion.** Start complete. On long pages build one scroll transition. Keep the subject in view while its surroundings change. Use matching transition files. On input, animate the affected object. Keep one point fixed. Design the halfway frame. Reverse cleanly. Skip entrances. Keep native scroll, touch and keys. Reduced motion goes to the result.
+- **Software marketing.** Show one outcome. Put the live demo, labels and chart together below. For an original backdrop try `node "<skill>/scripts/gradient.mjs" <hex,hex,hex> --at mid-left` with your colors and position.
+- **Portfolio.** Show role, work, credits and contact. Browse visually or by name. Change distance on project two.
+- **Dashboard.** Start inside the task. Pair answers with evidence, edits with effects. Group labels, values and units at reading size. Explain blocks. Reconcile filters and totals. No section quota.
+- **Interaction.** Show an example before input. Keep controls by results. Restore choices, focus and position. Start complete. On long pages connect two sections with motion around a fixed subject. On input move the affected object. Check halfway and reverse. Keep native scroll, keys and touch. Reduced motion goes straight to the result.
 
 ## Finish
 
-- Link `font.css`, keep `OFL.txt` and use the drawn title weight and spacing. Adjust size and line breaks before tightening letters. Check accents and word gaps. Menu near 16px at native spacing.
-- Group with space. Drop decorative rules, invented logos and arrows. Avoid giant repeated names, accent italics, 01/02, eyebrows, uppercase mono labels, card trios, badges and glow. Serif for supplied identity or request only.
-- Take color from material or light. Save cream for visible surfaces. One-color icons. Avoid preset purple and neon. Match photo lighting and grade. Use original drawings or licensed assets. Keep illustration separate from photos.
-- Sync picture, controls and results. Label samples. Never invent claims, commands, terms, features or success.
+Link `font.css` and retain `OFL.txt`. Try actual words. Adjust width, breaks and size before tightening. Check accents and word gaps. Menu near 16px at native spacing.
+
+Use space. Skip decorative rules, invented marks, routine arrows, repeated giant names, accent italics, 01/02, eyebrows, uppercase mono labels, card trios, badges and glow. Serif for supplied identity or request only.
+
+Use original or licensed assets. Take color from material or light. Reserve cream for visible surfaces. Avoid preset purple and neon. Use one-color icons. Match photo lighting. Keep illustration separate. Label samples and proposals. Never invent claims, commands, terms, features or success.
 
 ```sh
 node "<skill>/scripts/look.mjs" index.html --kind <kind>
 ```
 
-Trusted local HTML or loopback only. For complete sites add `--full`. Inspect `.taste-skill/look/` or previews. At quarter size, merge scattered bits of text or move them down. At full size check type, crops, sections and copied terms. Compare the weakest view to a peer and fix it.
+Trusted local HTML or loopback only. Add `--full` for complete sites. Inspect `.taste-skill/look/`. At quarter size move scattered text together or down. At full size check type, crops, sections and wording. Compare the weakest view to a peer and fix it.
 
-Test the main action and keyboard return. For trusted offline HTML try `--task steps.json --motion task`. Skip submissions, external links and downloads. See `--help`. Report results and missing inputs.
+Test the main action and keyboard return. For trusted offline HTML try `--task steps.json --motion task`. Skip submissions, external links and downloads. Report results and gaps.
