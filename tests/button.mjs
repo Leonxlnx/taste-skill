@@ -224,7 +224,50 @@ async function inspect(tab){
     return issues;
   });
   assert.deepEqual(edge,[]);
+  await surroundings(tab);
   console.log('ok -',buttonNames.length,'stable labels and targets through hover, press, return, reduced motion and system colors');
+}
+// A stand-alone export may be pasted into a page with broad link states.
+// Check the actual anchor and button, even when the host rules come last.
+async function surroundings(tab) {
+  const c=tab.call, evaluate=tab.evaluate;
+  await c('Emulation.setTouchEmulationEnabled',{enabled:false});
+  await c('Emulation.setDeviceMetricsOverride',{width:1000,height:720,mobile:false,deviceScaleFactor:1});
+  await c('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+  const styles=buttonNames.map(key=>buttonCSS(key,{root:'.ts-button-'+key})).join('\n');
+  const controls=buttonNames.flatMap(key=>{
+    const text=needsSpan(key)?'<span>Open the trace</span>':'Open the trace';
+    return ['a','button'].map(tag=>'<'+tag+(tag==='a'?' href="#example"':' type="button"')+
+      ' class="ts-button-'+key+'">'+text+'</'+tag+'>');
+  });
+  const html='<!doctype html><meta charset="utf-8"><style>'+styles+
+    'body{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:4px;margin:6px;--mark:#0e295d;--paper:#fbfcff}'+
+    'a:hover,button:hover,a:active,button:active,a:focus,button:focus {color:var(--mark);background-color:var(--mark);text-decoration:underline}'+
+    '</style>'+controls.join('');
+  const {frameTree}=await c('Page.getFrameTree');
+  await c('Page.setDocumentContent',{frameId:frameTree.frame.id,html});
+  const move=(x,y)=>c('Input.dispatchMouseEvent',{type:'mouseMoved',x,y,buttons:0});
+  await move(1,1);
+  const items=await evaluate(()=>[...document.body.children].map(node=>{
+    const b=node.getBoundingClientRect(),s=getComputedStyle(node);
+    return {x:b.x+b.width/2,y:b.y+b.height/2,expected:[s.color,s.backgroundColor,'none'],key:node.localName+'.'+node.className};
+  }));
+  assert.equal(items.length,buttonNames.length*2);
+  for(const [i,{x,y,expected,key}] of items.entries()){
+    await move(x,y);
+    const read=focus=>evaluate(({i,focus})=>{
+      const b=document.body.children[i];
+      if(focus)b.focus({preventScroll:true});
+      const s=getComputedStyle(b);
+      const state=[b.matches(focus?':focus:not(:hover)':':hover'),s.color,s.backgroundColor,s.textDecorationLine];
+      if(focus)b.blur();
+      return state;
+    },{i,focus});
+    assert.deepEqual(await read(false),[true,...expected],key+' hover');
+    await move(1,1);
+    assert.deepEqual(await read(true),[true,...expected],key+' focus');
+  }
+  console.log('ok -',items.length,'standalone links and buttons retain their colors over document state rules');
 }
 selection();
 if(!process.argv.includes('--no-browser'))await pictureLab(inspect);

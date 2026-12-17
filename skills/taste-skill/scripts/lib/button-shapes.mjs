@@ -102,18 +102,23 @@ export function buttonKit(surfaces=inkPress,actions=actionPress){
       const duration=press?'transition-duration: 90ms; ':'';
       return [face&&rule(sel+before,duration+face),sub&&rule(sel+after,duration+sub)].filter(Boolean);
     }
+    const colors='color: '+(t.outline?fill:ink)+'; background: '+(t.direct?fill:'transparent')+'; text-decoration: none;';
     return [
       rule(root, [
         '--ts-fill: '+surfaceColor+'; --ts-label: '+textColor+';',
         'display: inline-block; align-content: center; position: relative; isolation: isolate;',
         'box-sizing: border-box; max-inline-size: 100%; min-inline-size: 2.75rem;',
         dense?'min-block-size: 2.75rem; padding: .5em 1em;':'min-block-size: 3.125em; padding: .78em min(1.42em, 24px);',
-        'appearance: none; border: 0; border-radius: '+(t.radius||'0')+'; background: '+(t.direct?fill:'transparent')+';',
-        'color: '+(t.outline?fill:ink)+'; font: inherit; font-size: '+scale+'; font-weight: 590; line-height: 1.28;',
-        'letter-spacing: normal; text-align: center; text-decoration: none; white-space: normal; overflow-wrap: break-word;',
+        'appearance: none; border: 0; border-radius: '+(t.radius||'0')+';',colors,
+        'font: inherit; font-size: '+scale+'; font-weight: 590; line-height: 1.28;',
+        'letter-spacing: normal; text-align: center; white-space: normal; overflow-wrap: break-word;',
         'cursor: pointer; touch-action: manipulation;',t.box,
         side&&'--ts-shift: clamp(-.8em, 24px - 1.42em, 0px); padding-'+side+': calc('+(t.icon||t.end)+' + var(--ts-shift));'
       ].filter(Boolean).join(' ')),
+      // Standalone links can otherwise inherit the site's link color on their own fill.
+      ...(root.includes(' > ')?[]:[media('screen and (forced-colors: none)',[
+        rule(root+':is(:any-link,:hover,:focus,:active)',colors)
+      ])]),
       rule(root+before,pseudo+t.face),
       ...(t.sub?[rule(root+after,pseudo+t.sub)]:[]),
       rule(root+':focus-visible','outline: 2px solid #131416; outline-offset: 3px; box-shadow: 0 0 0 3px white;'),
