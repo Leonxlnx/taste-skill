@@ -44,7 +44,7 @@ Use `.ts-button` where offered. For one control run `node "<skill>/scripts/butto
 
 **Full websites, landing pages and portfolios.** At least **eight distinct sections** including the opening unless asked for less. Count each tool or gallery once. Exclude navigation, breaks, notes, credits, dialogs and footer.
 
-Adapt `sequence.txt`, `body.html` and `body.css`. Answer one new question with evidence each time. Explain the offer on first scroll. Change scale midway.
+Adapt `sequence.txt`, `body.html` and `body.css`. Explain the offer on first scroll. Prove a new point each time. Change scale midway. Put answers beside decisions. End with the next step. Skip routine FAQs.
 
 - **Software marketing.** Show one outcome. Put the live demo, labels and chart together below. For abstract art try `--light RRGGBB,RRGGBB` with fitted text and no media. See `--help`.
 - **Portfolio.** Show role, work, credits and contact. Browse visually or by name. Change distance on project two.
