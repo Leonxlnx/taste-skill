@@ -1120,6 +1120,7 @@ try {
       '<h2 style="font:30px monospace;width:6ch" id="soft">Stun&shy;den</h2>' +
       '<h2 style="font:30px monospace;width:2.3em;word-break:break-all" id="book">日本の本</h2>' +
       '<h2 id="length" style="font:30px monospace;width:6ch">Over 9 cm</h2>' +
+      '<h2 style="font:60px/1 Arial"><span id="part-name" style="display:block;font:34px/1 Arial">Albergo</span>Ondina</h2>' +
       '<h2 id="end">Until <b>10</b><br>Uhr</h2><h2>At 20&nbsp;€</h2>' +
       '<h2>Open<br>12 mm</h2><h2>Over 2<br>nights</h2>' +
       '<h2 id="tight" style="font:40px Arial;word-spacing:-.24em;letter-spacing:-.02em">Im Haus</h2>' +

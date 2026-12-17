@@ -334,6 +334,8 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
     if (!headings.includes(h) && el.matches('p') && /[.!?。！？]$/.test(words) &&
         el.previousElementSibling?.matches('h1,h2,h3,[role="heading"]')) return;
     if (rect(el).right <= rect(h).left || rect(el).left >= rect(h).right || !/\p{L}/u.test(words)) return;
+    // A display-size word inside the heading can be the first line of a two-part name.
+    if (h.contains(el) && typeSize(el) >= 32) return;
     if (typeSize(el) > .72 * typeSize(h) || rect(el).height >= 46 || words.length >= 65) return;
     if (!h.contains(el)) {
       const a = extent(el), b = extent(h);
