@@ -256,6 +256,8 @@ Prüfe die fertige Seite im Projektordner.
 node "<skill>/scripts/look.mjs" index.html --kind dashboard
 ```
 
+Mit `--at 320` kannst du die schmalste Standardansicht wiederholen. Nach der Aufnahme prüft der Browser nach Möglichkeit auch eine Standardschrift von 20 und 32 Pixeln. Schau dir bei einem Hinweis `reflow` den genannten Ausschnitt an. Bleiben die Ziffern einer Zahl zusammen? Lass bei Platzmangel die Zeile mit dem Preis oder der Auswahl umbrechen. Bei festen Pixelgrößen kann der Text gleich bleiben. Teste auch den Browserzoom. Bei `--task` und `--motion` entfällt diese Zusatzprüfung.
+
 Mit `--cover 1:15,10,75,90` siehst du, wie sich Bild 1 zuschneiden lässt. Gib links, oben, rechts und unten jeweils die Position des Motivrandes in Prozent an. `--full` zeigt den Seitenverlauf in `page.jpg`, `--edges` prüft die Breiten direkt an den CSS-Breakpoints. Mit `--against pfad/zu/report.json` vergleichst du den Aufbau zweier Seiten.
 
 Öffne in `.taste-skill/look/` die Vorschau `sources.jpg` vor dem Entwurf. Prüfe danach `story.jpg`, `desktop.jpg`, `phone.jpg` und `report.json`. `--quick` prüft Desktop und Smartphone, `--strip` zeigt mehr Scrollpositionen. Für lokale HTML-Prototypen ohne Netzwerkzugriff oder echte Transaktionen kannst du bis zu drei Abläufe mit je einem `--task steps.json` prüfen. Mit `--motion task` kannst du einen Ablauf ohne `reopen` als WebP aufzeichnen. [Beispiel für einen Ablauf](README.md#try-a-local-interaction) · [Testberichte](tests/field/pilot.md)

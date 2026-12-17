@@ -443,6 +443,29 @@ try {
     assert.equal(read('range').overview, 'overview.jpg');
     images('range', ['desktop','phone','1024x768','768x1024','320x720','overview']);
 
+    // Numeric text, a clipped label and a below-fold expense row. Changing
+    // browser defaults must leave the saved 320px opening and page alone.
+    assert.deepEqual(read('range').views.at(-1).reflow.map(c=>[c.standard,c.root,c.extra]),[[16,16,0],[20,20,0],[32,32,0]]);
+    write('reflow.html','<style>section{padding:0}output{display:block;width:13rem;margin-top:1000px;text-align:right}'+
+      'strong{display:block;width:79px;overflow-wrap:anywhere;font:1rem monospace}'+
+      'button{width:220px;white-space:nowrap;overflow:hidden;text-align:start;font:1rem Arial}</style>'+
+      '<main><h1>Closing figures</h1><section><strong>487052</strong>'+
+      '<button type="button"><span>Show results this year</span></button>'+
+      '<output>Projected tax</output></section></main>');
+    const larger=await run(['reflow.html','--at','320','--name','reflow'],0);
+    const scale=read('reflow').views[0].reflow;
+    assert.deepEqual(scale.map(s=>s.extra),[0,0,96]);
+    assert(!scale[0].split && scale[2].split);
+    assert(scale[2].clipped.where.includes('button'));
+    assert(scale[2].across.y>900);
+    assert(!JSON.stringify(scale).includes('487052'));
+    assert.match(larger,/REVIEW reflow 320/);
+    images('reflow', ['320x720','reflow-32']);
+    write('reflow-safe.html','<style>.wide{overflow:auto}div span{display:inline-block;width:42rem}</style>'+
+      '<main><h1>By district</h1><div class="wide"><span>Compare many places</span></div></main>');
+    await run(['reflow-safe.html','--at','320','--name','reflow-safe'],0);
+    assert(!read('reflow-safe').views[0].reflow.some(s=>s.image));
+
     // Look at live resources, not elapsed time. Busy hosts can take seconds to start
     // or close Chrome, but an exited browser must not leave a timer keeping Node alive.
     const timers = () => process.getActiveResourcesInfo().filter(item => item === 'Timeout').length;

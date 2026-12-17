@@ -4,28 +4,26 @@
   Trusted builds only. Node 22+, Chrome/Edge/Chromium. Serves the file's folder or --root dist
   on 127.0.0.1:5460–5479. Page scripts can use the network. A loopback URL also works.
   .taste-skill/look[/name]/ holds overview.jpg, story.jpg and report.json. --json prints it.
-  Views 1440, 390, 1024, 768 and 320 (reduced motion). --quick uses 1440 and 390. Or --at 320.
-  Custom --at 820x1180 (280–1920 wide, 320–1440 tall). Widths below 600 use touch.
-  --edges checks for overflow around CSS width breakpoints after desktop capture.
-  --full adds --strip, section checks and page.jpg for the scroll layout.
+  Views 1440, 390, 1024, 768, 320 (reduced motion and larger type). --quick takes the first two.
+  --at 320 or 820x1180 (280–1920 wide, 320–1440 tall). Touch below 600.
+  --edges checks CSS breakpoints. --full adds --strip, section checks and page.jpg.
   --against path/to/report.json compares layouts across jobs. --wait 800 adds ms per view (0–5000).
   --assets folder for sources.jpg, fonts.json, films.json. Max 24 files (4 MP4/WebM), 12 MiB each, 48 total.
   Add --cover 1:15,10,75,90 for cover.jpg and cover.json. Image number then left,top,right,bottom in %.
 
   Trusted offline HTML files only, no live actions or private data
-  --motion 0:1600 records up to three screens of scroll. --motion task records one --task
-  without reopen. WebP in views[].motion.file.
-  --task steps.json tests a flow at 1440 and 390 or --at. Up to three --task files, fresh contexts.
+  --motion 0:1600 (up to three screens) or --motion task for one flow without reopen.
+  --task steps.json at 1440 and 390 or --at. Up to three flows, fresh contexts.
   [["tap","#edit"],["see","dialog[open]","Shipping"],["key","Escape"],["see","#edit:focus"]]
-  Up to 24 steps and 8 checks. End with see. Use visible CSS targets, labels for hidden radios.
+  Up to 24 steps, 8 checks. End with see. Use visible CSS targets or radio labels.
   ["scroll","#total"] brings one target into view.
-  ["reopen"] once for a new tab with the same URL and storage.
+  ["reopen"] once keeps storage.
   ["tap","#map",20,70] and ["drag","#map",80,50,20,50] use integer percentages from top left.
   ["type","sample"] for focused text or search fields. ["type","245.5"] for numbers.
   Keys include Tab, Shift+Tab, Enter, Escape, Space, Home, End
   or arrows (ArrowRight etc.). Avoid submissions, downloads, passwords and links beyond #anchors.
   Drag sliders on touch. Tab to focus for key tests.
-  Open story.jpg and any task-N.jpg or motion.jpg in the report. Add --strip for scroll stills.
+  See story.jpg, task-N.jpg and motion.jpg. --strip takes scroll stills.
   Exit 1 for breakage or a failed step, 2 for an incomplete run, 0 otherwise. No taste score.
 */
 import './lib/help.mjs';
@@ -39,6 +37,7 @@ import { serveFolder } from './lib/serve.mjs';
 import { ensureDir, writeFile, writeJson } from './lib/files.mjs';
 import { deadline } from './lib/deadline.mjs';
 import { inspectPage, move } from './lib/look-page.mjs';
+import { reflow } from './lib/look-reflow.mjs';
 import { readTask, localRequests, tryTask } from './lib/look-task.mjs';
 import { sheet, overview, inspectType, positions, quietHolds, lightPattern, compareLayouts, summarize } from './lib/look-report.mjs';
 
@@ -320,6 +319,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
         } else if (act) await act();
       }
     }
+    if (width === 320 && !options.task && !options.motion) await reflow(call, run, view, photos);
     if (options.edges && width === 1440 && !task) {
       clock.step('responsive widths');
       view.edges = [];
