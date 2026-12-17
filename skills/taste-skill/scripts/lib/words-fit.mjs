@@ -22,11 +22,11 @@ export function checkWords(input,type) {
     if(typeof value==='string' && value.trim() && value.length<=n &&
       !/[\p{Cc}\p{Cs}]/u.test(multi?value.replace('\n',''):value) &&
       value.split('\n').every(v=>v.trim())) return value;
-    throw Error('Use plain text. Title limit is 140 characters and one line break.');
+    throw Error('Use plain text. Title up to 140 characters with one line break.');
   }
   if(!input || typeof input!=='object' || Array.isArray(input) ||
     Object.keys(input).some(k=>!['title','context','action','menu','lang'].includes(k)))
-    throw Error('Use a title and optional context, menu, action and lang in --words.');
+    throw Error('Use title and optional context, menu, action and lang.');
   const result={title:text(input.title,140,true)};
   if(type?.display?.role==='stacked' && /^\S{2,12} \S{2,12}$/u.test(result.title))result.title=result.title.replace(' ','\n');
   if(input.lang!==undefined){
@@ -36,7 +36,7 @@ export function checkWords(input,type) {
   }
   if(input.menu!==undefined) {
     if(!Array.isArray(input.menu)||input.menu.length>7)
-      throw Error('Use up to seven menu labels in an array.');
+      throw Error('Use up to seven menu labels.');
     result.menu=input.menu.map(v=>text(v,64));
   }
   if(input.context!==undefined)result.context=text(input.context,240);
@@ -67,7 +67,8 @@ async function render(source, view, ink, fit, fold, stack) {
   if(fontCSS)style(fontCSS);
   if(navigation)style(navigation);
   const base = style(css), change = style('');
-  doc.body.innerHTML = fragment;
+  if(source.art)frame.style.width='1440px';
+  doc.body.innerHTML = source.art || fragment;
   const root = doc.querySelector('section'), title = root.querySelector('.title');
   const menu = root.querySelector('.menu,.tools'), info = root.querySelector('.context,.scope');
   const action = root.querySelector('.action,.actions');
@@ -102,6 +103,7 @@ async function render(source, view, ink, fit, fold, stack) {
     }
   }
   async function material(url) {
+    if(source.art)return Promise.all(Array.from(doc.images,img=>img.decode()));
     const images = [], [w,h]=source.size||[1160,780];
     const blank='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><rect width="100%" height="100%" fill="#ccd6d9"/></svg>');
     for (const node of root.querySelectorAll('.work,.other,.detail')) {

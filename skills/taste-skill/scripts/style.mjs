@@ -1,23 +1,22 @@
 #!/usr/bin/env node
 /*
-  Node 22+, offline. Use public facts in English or German. Avoid shell syntax.
-  From your project
+  Node 22+, offline. Public facts in English or German. No shell syntax.
     node <skill>/scripts/style.mjs portfolio "Alpine photo essays" --media photo
-  Check the proposed mix against the material. Repeat with suitable IDs in any order
+    Repeat with suitable IDs
     --from salon,horizon,proofs,library,cameo --start --type
 
   site | product | portfolio | place | software (marketing) | dashboard (tool)
   --media photo|work|film|ui|model|data|type    --single for one work
   --pool 2–100 possible leads in order, outside dashboards
   --invent only for an open product, neutral software demo or requested graphic study
-  --all lists compatible approaches    --from id,id,... draws from your shortlist
+  --all shows possible styles    --from id,id,... draws from your list
 
   With --from
   --start saves opening.html and opening.css in .taste-skill/start/<id>/
-    Add .ts-button to the main link or button where offered.
-  --story saves a sequence and transition in .taste-skill/story/<id>/
+    Use .ts-button where offered.
+  --story saves a sequence in .taste-skill/story/<id>/
     --gsap uses existing project globals
-  --type suggests Latin fonts except with --media type
+  --type for Latin fonts unless using --media type
     --display same|wide|condensed|stacked|poster|rounded|contrast|geometric|serif
     Public pages. Serif by request. Stacked fits two words or two short lines.
 
@@ -26,9 +25,12 @@
   --words labels.json replaces --title. One optional title break. Connect controls.
     {"title":"Leni Auer","lang":"de","context":"Fotografin in Innsbruck",
      "menu":["Arbeit","Kontakt"],"action":"Bilder ansehen"}
-  --image hill.jpg samples colors for photo or work outside dashboards. Repeat for
-    1–24 trusted stills in order. With words or title, full photos get 20 crop checks.
-  --embed keeps up to four re-encoded photos in proof.html. Keep the proof private.
+  --image hill.jpg for photo or work outside dashboards. Repeat for 1–24 local
+    stills. With words or title, full photos get 20 crop checks.
+  --embed saves up to four photos in proof.html. Keep private.
+  --light RRGGBB,RRGGBB for abstract art with --type and --words or --title
+    2–6 colors, paper first. Skip media. Choose from
+    instrument,track,window,viewport,showcase,afterimage,spectrum.
 
   --count 1–8    --at low-left pins a full scene    --json for structured output
   --seed 0–4294967295 skips history. Replay with the same brief, flags, ID and position.
@@ -274,6 +276,8 @@ function subject(kind, plan, options, history, seed, initial, row, batch) {
   const recentPaint = recent(history, Math.min(4, Math.max(0,colors.length-1)), x => x.paint);
   // Some photo pools cannot avoid both an ordinal and a size repeat.
   // Stop as soon as the best possible cost for this pool is reached.
+  const light=options.lightForm;
+  const forms=light && batch.map(b=>light(b.id,b.seed));
   const costs = [0];
   for (let lead = 1; lead <= options.pool; lead++)
     costs.push((used.has(lead) ? 32 : 0) +
@@ -286,7 +290,8 @@ function subject(kind, plan, options, history, seed, initial, row, batch) {
     const role = colors.length ? colors[key(trySeed,'paint') % colors.length] : undefined;
     const candidate = headlines?.length ? headlines[key(trySeed,'display') % headlines.length] : null;
     const control = controls.length ? controls[key(trySeed,'button') % controls.length] : undefined;
-    const cost = (colors.length > 1 && recentPaint.has(role) ? 1 : 0) +
+    const cost = (light && forms.includes(light(row.id,trySeed)) ? 12 : 0) +
+      (colors.length > 1 && recentPaint.has(role) ? 1 : 0) +
       (headlines?.length > 1 && candidate && lastFaces.has(candidate) ? .5 : 0) +
       (control && lastControls.has(control) ? .25 : 0);
     if (cost + minimum >= penalty) continue;
@@ -330,7 +335,7 @@ export function style(kind, facts, options = {}) {
   if (bins !== undefined && (!Array.isArray(bins) || bins.length!==pool || pool>24 ||
       !['work','photo'].includes(media) || Array.from(bins).some(n=>!Number.isInteger(n)||n<1||n>251)))
     throw Error('Check the local picture choices.');
-  const input = { media, invent, type, pool, bins };
+  const input = { media, invent, type, pool, bins, lightForm:options.lightForm };
   const plan = prepare(kind, facts, { ...input, seed });
   const brief = plan.draw();
   facts = intent(facts);
@@ -340,7 +345,7 @@ export function style(kind, facts, options = {}) {
   if (single && (!media || pool || invent)) throw Error('Use --single for one supplied subject.');
   if (!Number.isInteger(count) || count < 1 || count > 8) throw Error('Use a count from 1 to 8.');
   const list = compatible(brief, { media, single });
-  if (!list.length) throw Error('No matching material. Check the kind and media.');
+  if (!list.length) throw Error('Check kind and media.');
   const pick = from !== undefined;
   if (!pick && (options.count !== undefined || at !== undefined)) throw Error('Give the vetted set with --from first.');
   if (pick && all) throw Error('Use --all to browse or --from to draw.');
@@ -388,8 +393,8 @@ export function style(kind, facts, options = {}) {
 export function printStyles(result) {
   if (result.options) return [
     ...result.options.map(r => r.id + '   ' + r.hint + (r.multiple ? ' (several works)' : '')),
-    result.mix ? 'Check --from '+result.mix.join(',')+' --start. Swap or drop ideas lacking content or material.' :
-      'Keep about five fits. Repeat with --from id,id,... --start'
+    result.mix ? 'Check --from '+result.mix.join(',')+' --start. Drop weak fits.' :
+      'Keep about five fits. Use --from id,id,... --start'
   ].join('\n');
   return result.picks.map(p => [
     p.guide + '   --from ' + p.id + ' --seed ' + p.seed + (p.position ? ' --at ' + p.position : ''),
@@ -412,7 +417,7 @@ export function printStyles(result) {
 if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   try {
     const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json', 'start', 'story', 'gsap', 'embed'];
-    const strings = ['display', 'media', 'from', 'seed', 'count', 'at', 'pool', 'title', 'words'];
+    const strings = ['display', 'media', 'from', 'seed', 'count', 'at', 'pool', 'title', 'words', 'light'];
     const { values, positionals } = parseArgs({
       allowPositionals: true, options: {
         image: { type:'string', multiple:true },
@@ -421,13 +426,16 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     });
     if (positionals.length !== 2) throw Error('Run style.mjs <kind> "<short factual summary>". See --help.');
     for (const k of ['seed', 'count', 'pool']) if (values[k] !== undefined) {
-      if (!/^\d+$/.test(values[k])) throw Error('Pass a whole number to --' + k + '.');
+      if (!/^\d+$/.test(values[k])) throw Error('Use a whole number for --' + k + '.');
       values[k] = Number(values[k]);
     }
-    if (values.start && values.from === undefined) throw Error('Use --start with --from after choosing suitable IDs.');
-    if (values.story && values.from === undefined) throw Error('Use --story with --from after choosing suitable IDs.');
+    if ((values.start||values.story) && values.from===undefined) throw Error('Use --from with --start or --story.');
     if (values.gsap && !values.story) throw Error('Use --gsap with --story.');
-    let refine, title, action;
+    let refine, title, action, light;
+    if (values.light!==undefined) {
+      const { lighting } = await import('./lib/light-source.mjs');
+      light=lighting(values,positionals[0],intent(positionals[1]));
+    }
     if (values.title !== undefined || values.words !== undefined) {
       if (!values.start || (!values.type && values.media !== 'type') || (values.title !== undefined && values.words !== undefined))
         throw Error('Use either --title or --words with --start --type.');
@@ -442,7 +450,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
       if (positionals[0]==='dashboard') throw Error('On dashboards keep --media. Skip --image and --pool.');
       if (!values.start || !['work','photo'].includes(values.media) ||
           values.image.length>24 || (values.pool !== undefined && values.pool!==values.image.length))
-        throw Error('Use --image 1–24 times with --start and --media photo or work. Skip --pool.');
+        throw Error('Use --image 1–24 times with --start --media photo or work. Skip --pool.');
       const { picture } = await import('./lib/style-picture.mjs');
       const files = values.image.map(picture);
       if (new Set(files.map(item=>item.file)).size!==files.length) throw Error('Use distinct pictures.');
@@ -451,7 +459,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
         values.bins = files.map(item=>item.bin);
       }
     }
-    const result = style(...positionals, { ...values, title, action });
+    const result = style(...positionals, { ...values, title, action, lightForm:light?.pick });
     if (values.start) {
       const { startFrames } = await import('./lib/frame-engine.mjs');
       async function start(tab,read) {
@@ -465,7 +473,10 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
           }
           result.picks.forEach((p,i)=>{ p.palette = images[i].palette; });
         }
-        const files = await startFrames(result.picks,refine && ((p,f)=>refine(p,f,tab,images,photos)));
+        const files = await startFrames(result.picks,refine && (async (p,f)=>{
+          if (light) await light.draw(p,f,tab);
+          await refine(p,f,tab,images,photos);
+        }));
         result.picks.forEach((p,i) => { p.start = files[i]; });
       }
       if (refine || values.image) {

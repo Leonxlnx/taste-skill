@@ -21,9 +21,9 @@ async function edit(data, make, check, opening, isStill, decode, expose, action,
     clearTimeout(receipt);
     saved.replaceChildren();
   }
-  if(!root.querySelector('.work'))load.closest('.row').parentElement.hidden=true;
+  if(data.art||!root.querySelector('.work'))load.closest('.row').parentElement.hidden=true;
   const first=data.photos?.[0];
-  let words=data.words, css=data.css, result, picture=first, pending, shade;
+  let words=data.words, css=data.css, result, picture=first||data.art, pending, shade;
   const values=()=>fields.map(get).join('\u0000');
   let initial;
   for(const [field,selector] of [['menu','.menu,.tools'],['action','.action,.actions'],['context','.context,.scope']]){
@@ -39,7 +39,7 @@ async function edit(data, make, check, opening, isStill, decode, expose, action,
     pane.change.textContent=original.checked?'':result.patch+result.shade;
     const {lines,broken,around,size:font}=pane.review(w,h,true);
     const trouble=[...(broken?['title']:[]),...around];
-    const used=Math.min(h,Math.ceil(pane.root.getBoundingClientRect().height));
+    const used=Math.min(h,pane.root.offsetHeight);
     const size=item('actual').checked?1:Math.min(1,slot.clientWidth/w,slot.clientHeight/used);
     frame.style.transform='scale('+size+')';
     frame.style.clipPath='inset(0 0 '+(h-used)+'px 0)';
@@ -59,7 +59,7 @@ async function edit(data, make, check, opening, isStill, decode, expose, action,
     report.classList.toggle('warn',!!bad);
     if(bad){
       report.textContent='Check '+[...(bad.broken?['the title']:[]),...bad.around].join(', ')+' at '+bad.width+' px. Try a line break.';
-    }else report.textContent='Checked '+rows.length+' widths. Check your final page too.';
+    }else report.textContent='Checked '+rows.length+' widths. Check the final page.';
   }
   function apply() {
     clearTimeout(pending);
@@ -77,10 +77,9 @@ async function edit(data, make, check, opening, isStill, decode, expose, action,
       result=panes[0].test(data.widths,picture&&expose);
       const keep=!picture && data.shade && values()===initial;
       shade=keep?data.shade:result.shade;
-      item('photoNote').textContent=first?'This proof contains photos. Keep it private.':picture?
-        (result.shade?'Check each crop.':'Your picture stays in the preview.'):
-        keep?'Load the original photo to see the saved colors.':
-        data.scene?'Load the cover to fit text colors.':'Your picture stays in the preview.';
+      item('photoNote').textContent=first?'Photos inside. Keep private.':
+        picture&&result.shade?'Check each crop.':keep?'Load the original for saved colors.':
+        !picture&&data.scene?'Load a cover to fit text colors.':'Photos stay in the preview.';
       links.disabled=styles.disabled=false;
       show();
     }catch(error){
@@ -221,7 +220,7 @@ figcaption span{font-weight:400}
 body:has(#actual:checked) .paper{overflow:auto}
 iframe{position:absolute;display:block;transform-origin:top left;border:0;background:white;box-shadow:0 6px 25px #0e23271a}
 input[type=range]{width:100%;margin:12px 0 3px;min-height:25px}
-figure p{font-size:14px;color:#425354}
+figure p{font-size:14px;color:#475354}
 #report{font-weight:550;min-height:1.4em}
 .warn{color:#a12707}
 [hidden]{display:none}
@@ -255,8 +254,8 @@ figure p{font-size:14px;color:#425354}
 <label>Action<input type="text" maxlength="80" id="action"></label>
 <div>
 <div class="row"><label class="file">Try a picture<input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/avif"></label><button id="clear" hidden>Remove</button></div>
-<p id="photoNote">Your picture stays in the preview.</p></div>
-<p class="help">Add images and controls after export. ${license?'Link font.css and keep OFL.txt.':'Check again with your own font.'}</p>
+<p id="photoNote"></p></div>
+<p class="help">Connect controls after export. ${license?'Link font.css and keep OFL.txt.':'Check again with your own font.'}</p>
 ${license?'<details><summary>Font license</summary><pre>'+license+'</pre></details>':''}
 </aside>
 <section aria-label="Compare sizes">

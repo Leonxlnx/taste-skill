@@ -221,6 +221,14 @@ Für einen kurzen Veranstaltungsnamen passt `--display stacked --title "SÜD WES
 
 Ergänze `--title "Raumplan"` oder `--words labels.json` für eine Schriftprobe mit deinen Texten. Öffne `proof.html` in Chrome oder Edge. Bei Anybody kann die Vorschau den Schriftschnitt verschmälern, bevor sie die Schrift verkleinert. Sie prüft auch den Abstand zwischen Akzenten und Unterlängen in benachbarten Zeilen. Die Vorschau enthält alle Texte. Für Fotos kannst du außerhalb von Dashboards `--media photo --image bild.webp` verwenden. Lade das Bild zur Kontrolle in der Vorschau erneut. Mit `--embed` enthält `proof.html` bis zu vier neu kodierte Fotos, auch die Bereiche außerhalb des Ausschnitts. Halte die Datei privat. HTML- und CSS-Downloads enthalten keine Fotos. `--fresh` überspringt die lokale Auswahlhistorie.
 
+Für eine abstrakte Grafik kannst du `--light` mit zwei bis sechs Farben verwenden. Die erste bestimmt den Hintergrund. Lass die Medienoptionen weg. Dieses Beispiel vergleicht eine räumliche Form mit einem Verlauf.
+
+```bash
+node "<skill>/scripts/style.mjs" software "Loops im Browser schneiden" --from instrument,spectrum --count 2 --start --type --title "Loops nach Gehör schneiden" --light 001506,155911,48c888,e1ff9b,ffffec
+```
+
+`proof.html` zeigt die Standbilder. Lege die Dateien `light*.webp` neben das HTML. Falls `light.js` dabei ist, kannst du es mit `defer` einbinden. Die Grafik reagiert auf den Mauszeiger und den Tastaturfokus auf dem Hauptbutton. Bei reduzierter Bewegung bleibt das Standbild sichtbar.
+
 Mit `--seed 17` lässt sich eine Ziehung bei gleichen Eingaben wiederholen. Für einen einzelnen Vorschlag ohne Dateien gibt es weiterhin `direct.mjs`. [Alle Werkzeuge und Beispiele auf Englisch](README.md#how-26-works)
 
 Prüfe die fertige Seite im Projektordner.

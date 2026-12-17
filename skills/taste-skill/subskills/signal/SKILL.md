@@ -9,4 +9,6 @@ Give one outcome the stage. Explain it in one place. Move the chart, controls an
 
 Sync the picture and playhead. Wait for input before sound. Offer pause, reset and a still result. Test missing values, long names, invalid input and keys.
 
-For light around a result try `node "<skill>/scripts/gradient.mjs" 13232a,207271,f5dc92 --shape prism --at mid-left`. Replace colors, shape and text position. Inspect both PNGs. Check contrast through motion. Keep controls on solid ground. Verify sources and units.
+If a rhythm or change in light tells the story, use `--light` with `--start --type --words labels.json` and no media flags. Use 2–6 hex colors, paper first. Use `spectrum` for a full gradient, `instrument` for a wide sequence or `window` for a close view. Keep the WebPs. Defer `light.js` if present. Show the real task below.
+
+For a separate background run `node "<skill>/scripts/gradient.mjs" <hex,hex,hex> --shape prism --at mid-left`. Check both crops, motion and contrast.

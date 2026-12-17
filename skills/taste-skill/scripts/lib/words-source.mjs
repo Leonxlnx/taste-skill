@@ -28,21 +28,21 @@ export async function proofStarts(picks,files,labels,tab,images,photos) {
     const {id,kind,type,position,button}=picks[i];
     const words=checkWords(labels,type);
     const scene=position||(id==='sightline'?id:undefined);
-    const data={id,position,scene,span:file.span,desk:kind==='dashboard',type,words,widths,
+    const data={id,position,scene,art:file.art,span:file.span,desk:kind==='dashboard',type,words,widths,
       prints:printCount(id),size:images?.[i].size,photos:await photos?.(picks[i],file.fragment),
       navigation:file.assets['menu.css'],css:file.css, fragment:file.fragment, fontCSS:file.assets['font.css']};
     const {patch,after,shade}=await tab.evaluate(async ({data,src})=>{
       const proof=await globalThis.makeProof(data);
       if(src)await proof.material(src);
-      const result=proof.test(data.widths,(src||data.photos)&&globalThis.expose);
+      const result=proof.test(data.widths,(src||data.art||data.photos)&&globalThis.expose);
       proof.frame.remove();
       return result;
     },{data,src:!photos&&scene&&images?.[i].still});
     const issues=after.filter(r=>r.broken||r.around.length);
     const names=[...new Set(issues.flatMap(r=>r.broken?[...r.around,'title']:r.around))];
-    file.cue+=' Inspect proof.html.';
+    file.cue+=' See proof.html.';
     if(issues.length)file.cue+=' Check '+names.join(', ')+' at '+issues.map(r=>r.width).join(', ')+'px.';
-    if(images&&file.fragment.includes('class="work"'))file.cue+=data.photos?' Photos inside. Keep private.':' Add --embed to see photos.';
+    if(images&&file.fragment.includes('class="work"'))file.cue+=data.photos?' Photos inside. Keep private.':' Use --embed to see photos.';
     if(!type)file.cue+=' System font preview.';
     if(shade)file.cue+=' Check final crop.';
     file.assets['proof.html']=proofBoard({...data,shade,button},file.assets['OFL.txt']);

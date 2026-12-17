@@ -304,6 +304,14 @@ For a two-line event name, try `--display stacked --title "NORTH SEA"` with `--s
 
 Open `proof.html` in Chrome or Edge. It checks 15 widths and lets you change the words, compare line breaks and download the HTML and CSS. The proof checks for touching accents and descenders on adjacent lines. With Anybody it can try a [narrower width](tests/field/width.mjs) before shrinking the type. The proof keeps all the labels. The fragment keeps the title and any context with a slot. Add your own image, links and working controls. With a supplied face, pass `--media type` and omit `--type`. That preview uses a system font. Check again in your face.
 
+**Draw with two to six colors.** For an abstract idea such as the rhythm of a loop, try a light study. The first color is the page background. Supply public words, leave media flags off and use an opening that fits the idea.
+
+```sh
+node "<skill>/scripts/style.mjs" software "Edit audio loops" --from instrument,spectrum --count 2 --start --type --title "Cut a loop by ear" --light 001506,155911,48c888,e1ff9b,ffffec
+```
+
+`spectrum` makes a gradient around the words. `instrument`, `window`, `track`, `viewport`, `afterimage` and `showcase` draw a three-dimensional arrangement of colored sheets. Open `proof.html` for a still. Keep the `light*.webp` files with the HTML. On a page with the finished action, try `<script defer src="light.js"></script>` when that file is present. Point to the drawing or focus the main control with the keyboard. Reduced motion keeps the still. The artwork is decorative. Use a real example to show how the product works.
+
 Two layouts include code you can use if it suits the task.
 
 - For `sampler`, put two to five images or pictures inside `<taste-fan>` and load `fan.js` with `defer`. Give each print a matching button in `.other`, in order. Put the initial choice last. A tap on an exposed print or its button brings it forward. `fanchange` bubbles with a zero-based `event.detail.index` for updating details or prices. Call `fan.select(i)` to bring a choice back.

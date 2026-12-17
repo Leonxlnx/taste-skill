@@ -52,6 +52,8 @@ With `lineup.mjs --screens`, the tool also reads the matching `desktop.jpg`, `ph
 
 Both `paint.mjs` and `style.mjs --start --image` sample trusted local stills on a blank offline browser tab. Use JPEG, PNG, WebP or AVIF files up to 12 MiB and 50 MP each. A start saves colors and, for some full scenes with text, CSS for contrast. Only `--embed` saves pictures in the proof. Source filenames stay out of these files. Filenames passed on the command line can be visible in shell history. The standalone color editor under `.taste-skill/paint/` embeds the first re-encoded image and title. Keep it private. A replacement image stays in the open tab. CSS downloads contain only colors and styling.
 
+With `--light`, the offline tab draws from the supplied hex colors. The start includes WebP files and embeds them in `proof.html`. A generated `light.js`, where present, includes the colors, shape and seed to animate on the finished page. It reads no files and makes no requests. Use public colors.
+
 `gradient.mjs` takes colors and geometry on the command line. It writes two PNGs, a stylesheet, a JSON recipe and a standalone editor under `.taste-skill/gradient/`. The editor can download a new image or stylesheet on request. Sample text stays in that tab and is excluded from all exports.
 
 `layout.mjs` uses a blank offline browser tab on the same pipe. It reads a trusted local raster file up to 12 MiB and optionally a bundled font. It writes the words, placements, a comparison and a local HTML editor under `.taste-skill/layout/`. The board contains a re-encoded preview of your picture, your text and the selected font with its notice. Keep private boards out of public folders. Edits live in that tab and export on request.
