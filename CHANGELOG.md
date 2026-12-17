@@ -6,6 +6,8 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 ## 2.6.0 - unreleased
 
+- Try alternate line breaks when a name or quantity is split. The fitter can move a column boundary and leave the font size alone. An explicit title break wins.
+
 - Compare fitted openings with `style.mjs --sheet`. Get one contact sheet and a local viewer with paired choices, phone crops, native size and links to each text proof.
 
 - Use `--light` with public words to draw a gradient or colored sheets for an abstract opening. The optional `light.js` moves the sheets on hover and keyboard focus. The WebP images work on their own.

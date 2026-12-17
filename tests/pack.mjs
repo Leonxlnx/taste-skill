@@ -31,7 +31,7 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0;
+  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0;
   assert(bytes.length < 703600, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
@@ -77,7 +77,9 @@ try {
         casts += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/lib\/button-(?:shapes|fit)\.mjs$/.test(filename.slice(prefix.length + 1)))
         buttons += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^(?:assets\/lettering\/|scripts\/lib\/lettering(?:-[a-z]+)?\.mjs$)/.test(filename.slice(prefix.length + 1)))
+      if (prefix === name && filename === name + '/scripts/lib/lettering-lines.mjs')
+        phrases += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      else if (prefix === name && /^(?:assets\/lettering\/|scripts\/lib\/lettering(?:-[a-z]+)?\.mjs$)/.test(filename.slice(prefix.length + 1)))
         letters += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename.slice(prefix.length + 1) === 'scripts/lib/button-ink.mjs')
         swaps += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
@@ -132,8 +134,9 @@ try {
   assert(letters > faces + stack && letters - faces - stack < 96000, 'other headline fonts, licenses and styles, ' + (letters-faces-stack) + ' bytes');
   assert(optics > 0 && optics < 8500, 'optional generated light studies, ' + optics + ' bytes');
   assert(sheet > 0 && sheet < 6500, 'optional opening comparison, ' + sheet + ' bytes');
-  const prior = bytes.length - optics - sheet;
-  assert(prior < 688600, 'archive without light studies, '+prior+' bytes');
+  assert(phrases > 0 && phrases < 2050, 'short phrase trials, ' + phrases + ' bytes');
+  const prior = bytes.length - optics - sheet - phrases;
+  assert(prior < 688600, 'archive without light, comparison and phrase trials, '+prior+' bytes');
   assert(prior - faces < 637600, 'archive without Tenor Sans and Jost');
   assert(swaps > 0 && swaps < 1350, 'paired button backgrounds, ' + swaps + ' bytes');
   assert(buttons > 0 && buttons < 6000, 'button selection and interactions, ' + buttons + ' bytes');

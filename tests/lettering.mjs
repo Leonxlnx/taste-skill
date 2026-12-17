@@ -185,10 +185,48 @@ async function accents(tab){
   console.log('ok - measured gap between g and Ö,',before,'to',fitted,'pixels, unaffected title unchanged');
 }
 
+// The place name can stay together at full size by moving a column.
+// Check new widths too. A forced break belongs to the writer.
+async function names(tab){
+  const type={family:'Instrument Sans',folder:'assets/fonts/instrument-sans',title:520,menu:470,tracking:-.02};
+  const words={title:'Gästehaus in Bad Aussee',lang:'de',brand:'Haus August',menu:['Zimmer','Frühstück','Anreise','Kontakt'],action:'Zimmer ansehen'};
+  const data={...frame('portrait',undefined,type),id:'portrait',words,type,fontCSS:fontFiles(type)['font.css'],widths};
+  const result=await tab.evaluate(async data=>{
+    const proof=await globalThis.makeProof(data);
+    const el=proof.root.querySelector('h1'),range=el.ownerDocument.createRange();
+    const line=word=>{
+      const i=el.textContent.indexOf(word);
+      range.setStart(el.firstChild,i);
+      range.setEnd(el.firstChild,i+word.length);
+      return Math.round(range.getBoundingClientRect().top);
+    };
+    const read=w=>{
+      const row=proof.review(w);
+      return {together:line('Bad')===line('Aussee'),width:w,px:row.size,cut:row.broken||row.around.length>0};
+    };
+    const before=read(1440);
+    const {patch}=proof.test(data.widths);
+    const sizes=[...data.widths,357,370,475,711,799,823,1080,1212,1431,1757].map(read);
+    const current=el.textContent;
+    proof.supply({title:'Ein Tag in Bad\nAussee'});
+    const {patch:forced}=proof.test(data.widths);
+    proof.frame.remove();
+    return {before,sizes,current,patch,forced};
+  },data);
+  assert.equal(result.before.together,false);
+  assert.equal(result.current,words.title);
+  assert.match(result.patch,/grid-template-columns/);
+  assert.doesNotMatch(result.forced,/grid-template-columns/);
+  assert.equal(result.sizes.find(r=>r.width===1440).px,result.before.px);
+  for(const size of result.sizes)assert(size.together&&!size.cut,JSON.stringify(size));
+  console.log('ok - place name intact at 25 widths, same font size, explicit breaks respected');
+}
+
 async function browser(){
   await pictureLab(async tab=>{
     await tab.call('Runtime.evaluate',{expression:'globalThis.makeProof='+makeProof});
     await accents(tab);
+    await names(tab);
     for(const display of ['same',...displays]){
       const {id,type}=pick({display});
       const {fragment,css}=frame(id,undefined,type);

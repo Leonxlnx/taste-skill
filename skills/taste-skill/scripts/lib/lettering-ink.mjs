@@ -3,6 +3,7 @@
 // actual line breaks and horizontal positions in the proof with the ascent
 // and descent of the current glyphs. Export just a line height, without JS.
 import { stack } from './lettering-stack.mjs';
+import { phrase } from './lettering-lines.mjs';
 
 function leading(title,rows,resize,edge,screen,selector) {
   if(!rows.some(r=>r.lines>1))return '';
@@ -104,5 +105,6 @@ function fit({title,inspect,resize,size,limit,stop,axis},rows) {
 
 // Both the offline editor and the command run this exact code in a blank tab.
 export function proofScript(render,fold) {
-  return `((draw,ink,fit,fold,stack)=>(source,view)=>draw(source,view,ink,fit,fold,stack))(${render},${leading},${fit},${fold},${stack})`;
+  return `((draw,ink,fit,fold,stack,phrase)=>(source,view)=>draw(source,view,ink,fit,fold,
+    (...args)=>stack(...args)||phrase(...args)))(${render},${leading},${fit},${fold},${stack},${phrase})`;
 }
