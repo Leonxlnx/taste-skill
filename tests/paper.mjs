@@ -13,7 +13,9 @@ async function files() {
     process.chdir(work);
     const [spread,other,again]=await startFrames([{id:'foldout'},{id:'proofs'},{id:'foldout'}]);
     assert.notEqual(spread.folder,again.folder);
-    assert.deepEqual(readdirSync(other.folder).sort(),['opening.css','opening.html']);
+    const shared=['menu.css','menu.js','opening.css','opening.html'];
+    assert.deepEqual(readdirSync(other.folder).sort(),shared);
+    assert.deepEqual(readdirSync(spread.folder).sort(),[...shared,'paper.css','paper.js']);
     const read=(file,base=spread.folder)=>readFileSync(join(work,base,file),'utf8');
     for(const file of ['paper.css','paper.js']) {
       const current=readFileSync(new URL('../skills/taste-skill/assets/paper/'+file,import.meta.url),'utf8');
