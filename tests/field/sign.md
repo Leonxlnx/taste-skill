@@ -10,6 +10,8 @@ I compared the largest display words in a group of public pages at two widths. T
 - [Monolith](https://www.awwwards.com/sites/monolith-studio) left room around a single large word. Remove the second name, kicker and other labels before judging the silhouette.
 - In [Pentagram’s account of The Meteor](https://www.pentagram.com/work/the-meteor), one letter relates to the subject. Look for an equivalent reason in the brief, such as a pair of tall windows or the angle of the turn on a track.
 
+For a bakery, [Wim](https://www.itsnicethat.com/articles/kevin-hogger-wim-bakery-graphic-design-project-100725) and the [Bread&Co sketches](https://jmillans.es/en/projects/breadco) suggest a useful question. Which physical feature distinguishes the thing made here? Try that shape on the first line and compare it with a straight version. In this example the loaf rises in the middle.
+
 The alphabets here were drawn from scratch. No font files, borrowed letter paths, screenshots or network calls are needed.
 
 ## How to check it
@@ -17,9 +19,11 @@ The alphabets here were drawn from scratch. No font files, borrowed letter paths
 ```sh
 node skills/taste-skill/scripts/sign.mjs "Haus August" --motion
 node skills/taste-skill/scripts/sign.mjs "Büro Auen" --cut arch --separate
+node skills/taste-skill/scripts/sign.mjs "Halb Acht" --cut block --upright --layout stack --profile 76,117,131,117,76
 node tests/sign.mjs
 node tests/sign-board.mjs
 node tests/field/sign.mjs
+node tests/field/sign-profile.mjs
 ```
 
 In `index.html`, try the actual name at the width of the narrowest place it will appear. If the three small previews run out of room, they show initials or a few letters. Select each to see the full name. Check color contrast on the finished page. Save ZIP includes just the chosen drawing and the files for the site.
@@ -29,5 +33,7 @@ Open the wide and narrow previews. Ask someone to read the name without seeing t
 `arch` can join an adjacent A and U. They turn in opposite directions and share a short post. `block` starts with filled outlines and applies one common slope after spacing. `loop` leaves room for the round stroke ends. Spacing starts with each outline, its neighbours and a minimum clearance. Line selection measures groups of whole words. Use `--layout 2` to force a break after word two.
 
 The browser test in this folder draws each letter again with Canvas Path2D at three pixels per design unit. It checks all pairs at the tightest setting with joins off. It measures the horizontal gap on each scan line, before the common shear. The test in the parent folder checks joins, the full command, the accessible name, motion, forced colors and the fallback with no stylesheet. None of these measurements can certify that a name reads well.
+
+The optional profile accepts two to nine integer heights in percent, from 72 to 144. The first is on the left. The tool softens steep slopes across a short name and checks spacing after moving the points. The baseline and subsequent lines stay level. Open **Shape the top line** and draw across several points, then tab through them and use the arrow keys. Straighten the line and compare the lettering at its actual size. Use `--upright` if you want the straight stems in Block. The profile test renders all glyphs again with extra space around each drawing so clipping is visible in the pixels.
 
 The optional movement redistributes width within each line. It restores the original paths on exit. Test it near the first and last letters, then turn on reduced motion. The hit area and name should stay still throughout. Check the real page color too. The standalone artwork contains its own ink color. The HTML follows the host's text color.

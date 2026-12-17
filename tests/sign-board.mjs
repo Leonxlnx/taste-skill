@@ -61,6 +61,34 @@ async function editor({call,evaluate:ev},html){
     assert(Buffer.from(download).equals(target),'same files as the command line');
   }
   await check(initial);
+  await ev(()=>{
+    const {el,set,choose}=test;
+    choose('cut','block');set('name','Halb Acht');set('layout','stack');
+    el('upright').click();
+    el('edge').open=true;
+    const stops=[...el('draw').querySelectorAll('input')];
+    [76,117,131,117,76].forEach((value,i)=>{
+      stops[i].value=value;
+      stops[i].dispatchEvent(new Event('input',{bubbles:true}));
+    });
+  });
+  const curved={name:'Halb Acht',layout:'stack',cut:'block',upright:true,motion:true};
+  await check({...curved,profile:'76,117,131,117,76'});
+  assert.equal(await ev(()=>test.el('heights').textContent),'76, 117, 131, 117, 76');
+  await ev(()=>test.el('straight').click());
+  await check(curved);
+  const pos=await ev(()=>{
+    const {x,y,width}=test.el('draw').getBoundingClientRect();
+    return {x:x+width*.1,y:y+14,end:x+width*.9};
+  });
+  const mouse=(type,x,y,buttons)=>call('Input.dispatchMouseEvent',{type,x,y,button:'left',buttons,clickCount:1});
+  await mouse('mousePressed',pos.x,pos.y,1);
+  await mouse('mouseMoved',pos.end,pos.y+86,1);
+  await mouse('mouseReleased',pos.end,pos.y+86,0);
+  assert.equal(await ev(()=>test.el('heights').textContent),'144, 126, 108, 90, 72');
+  await check({...curved,profile:'144,126,108,90,72'});
+  await ev(()=>test.el('reset').click());
+  await check(initial);
   assert(await ev(()=>{
     const {set,el}=test;
     set('name','Name</script>');
@@ -103,6 +131,7 @@ async function editor({call,evaluate:ev},html){
   await check(initial);
 
   await ev(()=>test.set('name','Licht und blauer Himmel'));
+  await ev(()=>test.el('edge').open=true);
   for(const z of [100,200])for(const w of [320,390,575,900,930,1280,1536]){
     await size(w);
     const bad=await ev(async z=>{

@@ -1,15 +1,17 @@
 // Compact geometry for wordmarks, measured in 100 cap units.
 import './help.mjs';
+import { signProfile } from './sign-profile.mjs';
 
 export function signMaker(alphabet){
   // Stroke, natural space, minimum space, optical softness, shear and word gap.
+  const {setProfile}=signProfile();
   const named={arch:[6.75,11.6,5.7,10,0,43],block:[0,6.1,3.8,5,.165,26],loop:[22,9.2,5.9,8,0,43]};
   const cache=new Map();
   const round=v=>Math.round(v*100)/100;
   // Work in 100 cap units. Derive a horizontal contour for every occupied
   // row, including the stroke, so TA can tuck in without closing up HH.
   function contour(d,r=0) {
-    const size=196,zero=62,L=new Float32Array(size).fill(Infinity),R=new Float32Array(size).fill(-Infinity);
+    const size=242,zero=100,L=new Float32Array(size).fill(Infinity),R=new Float32Array(size).fill(-Infinity);
     let x=0,y=0,m=0,n=0;
     function point(a,b) {
       const j=zero+Math.round(b);
@@ -46,7 +48,7 @@ export function signMaker(alphabet){
     let x=Infinity,y=Infinity,u=-Infinity,v=-Infinity;
     for(let j=0;j<ink.l.length;j++){
       if(!Number.isFinite(ink.l[j]))continue;
-      const row=j-62,shift=lean*(100-row);
+      const row=j-100,shift=lean*(100-row);
       x=Math.min(x,ink.l[j]+shift);u=Math.max(u,ink.rt[j]+shift);
       y=Math.min(y,row);v=Math.max(v,row);
     }
@@ -114,14 +116,14 @@ export function signMaker(alphabet){
   function face(cut){
     if(cache.has(cut))return cache.get(cut);
     const paths=alphabet(cut);
-    const [stroke,base,gap,soft,lean,space]=named[cut],glyphs=new Map();
+    const [stroke,base,gap,soft,slope,space]=named[cut],glyphs=new Map();
     function glyph(c){
       if(glyphs.has(c))return glyphs.get(c);
       const [k,mark,next]=c==='Ø'?'O/':c.normalize('NFD');
       if(next||!Object.hasOwn(paths,k))throw Error('Use A-Z, 0-9 or simple punctuation.');
       const d=paths[k],ink=contour(d,stroke/2);
       const extra=mark?accent(mark,cut,{...ink,...edges(ink)}):'';
-      const item={c,d,extra,...ink,...edges(ink),outer:edges(ink,lean)};
+      const item={c,d,extra,...ink,...edges(ink),outer:edges(ink,slope)};
       glyphs.set(c,item);
       return item;
     }
@@ -150,6 +152,8 @@ export function signMaker(alphabet){
         const item={...g,x0:round(x),d,link:tie};run.push(item);prev=item;
         word=false;
       }
+      if(opts.profile)setProfile(run,opts.profile,stroke,opts.upright?0:slope,contour,edges);
+      else if(opts.upright)for(const g of run)g.outer=edges(g);
       const l=Math.min(...run.map(g=>g.x0+g.outer.x)),r=Math.max(...run.map(g=>g.x0+g.outer.u));
       const top=Math.min(...run.map(g=>g.outer.y)),bottom=Math.max(...run.map(g=>g.outer.v));
       const contents=run.map(g=>'<g transform="translate('+g.x0+' 0)"><path d="'+g.d+'"/>'+g.extra+'</g>').join('');
@@ -157,17 +161,18 @@ export function signMaker(alphabet){
     }
     const attr=stroke?'fill="none" stroke="currentColor" stroke-width="'+stroke+'" stroke-linejoin="round"'+(cut==='loop'?' stroke-linecap="round"':''):'fill="currentColor" fill-rule="evenodd"';
     function art(lines,opts={}){
-      let rows=lines.map(name=>row(name,opts));
+      const lean=opts.upright?0:slope;
+      let rows=lines.map((name,i)=>row(name,i?{...opts,profile:null}:opts));
       // Leave room for sideways movement of the two sloping ends.
       const target=Math.max(...rows.map(g=>g.width)),inset=2,pad=lean?7:3;
-      if(rows.length>1)rows=rows.map(r=>{
+      if(rows.length>1)rows=rows.map((r,j)=>{
         const extra=target-r.width;
         const spaces=r.run.filter(g=>!g.link).length-1;
-        if(!spaces||extra<1||extra/spaces>6.5||opts.loose)return r;
+        if(!spaces||!j&&opts.profile||extra<1||extra/spaces>6.5||opts.loose)return r;
         // A little more air is enough to close short differences in length.
         let lo=0,hi=8,best=r;
         for(let i=0;i<5;i++){
-          const delta=(lo+hi)/2,test=row(r.name,{...opts,space:(opts.space||0)+delta});
+          const delta=(lo+hi)/2,test=row(r.name,{...opts,profile:j?null:opts.profile,space:(opts.space||0)+delta});
           if(Math.abs(test.width-target)<Math.abs(best.width-target))best=test;
           if(test.width>target)hi=delta;
           else lo=delta;
@@ -185,7 +190,9 @@ export function signMaker(alphabet){
       const left=Math.min(...rows.map(r=>r.x)),right=Math.max(...rows.map(r=>r.x+r.width));
       const paths=rows.map(r=>{
         const dx=round(pad-left+r.x-r.l+100*lean);
-        return '<g transform="matrix(1 0 '+(-lean)+' 1 '+dx+' '+r.y+')">'+r.contents+'</g>';
+        // Keep small counters open in the heaviest round letters.
+        const weight=opts.profile&&r===rows[0]&&stroke>15?round(stroke*Math.min(1,Math.max(.82,Math.min(...opts.profile)/96))):stroke;
+        return '<g'+(weight===stroke?'':' stroke-width="'+weight+'"')+' transform="matrix(1 0 '+(-lean)+' 1 '+dx+' '+r.y+')">'+r.contents+'</g>';
       }).join('');
       const body='<g '+attr+'>'+paths+'</g>';
       const viewBox='0 0 '+round(right-left+2*pad)+' '+round(y-leading+inset);
@@ -194,7 +201,7 @@ export function signMaker(alphabet){
     function plan(words,opts={}){
       const seen=new Map();
       const measure=text=>{
-        if(!seen.has(text))seen.set(text,row(text,opts).width);
+        if(!seen.has(text))seen.set(text,row(text,{...opts,profile:null}).width);
         return seen.get(text);
       };
       const candidates=[];
@@ -234,7 +241,7 @@ export function signMaker(alphabet){
       const narrow=opts.layout==='line'?wide:pick(435);
       return [wide,narrow];
     }
-    const result={art,plan,row,glyph,stroke,lean,chars:Object.keys(paths)};
+    const result={art,plan,row,glyph,stroke,lean:slope,chars:Object.keys(paths)};
     cache.set(cut,result);
     return result;
   }

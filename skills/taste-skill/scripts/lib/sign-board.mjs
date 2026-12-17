@@ -1,5 +1,7 @@
 // Offline workbench. The editor uses the same layout, paths and CSS as sign.mjs.
 import './help.mjs';
+import { signProfile } from './sign-profile.mjs';
+import { ruler, rulerCSS, rulerHTML } from './sign-ruler.mjs';
 import { createHash } from 'node:crypto';
 import { alphabet } from './sign-glyphs.mjs';
 import { signMaker } from './sign-draw.mjs';
@@ -14,8 +16,9 @@ function workbench(initial,tools,motion,bundle){
   const el=document.querySelector('form').elements;
   const name=q('name'),layout=q('layout'),preview=q('preview'),paper=q('paper'),ink=q('ink');
   const range=q('width'),area=q('area'),cover=q('cover'),save=q('save'),status=q('status');
-  let config,out,dispose,words,desired=Infinity;
+  let config,out,dispose,handle,words,desired=Infinity;
 
+  const edge=ruler(q,render);
   const colors=[ink,paper],swap=q('swap'),issue=q('colorIssue');
   for(const picker of colors)picker.hidden=picker.type!=='color';
   const hex=picker=>q(picker.id+'Hex');
@@ -85,7 +88,7 @@ function workbench(initial,tools,motion,bundle){
     try{
       const list=tools.text(name.value).words;
       breaks(list);
-      const opts={name:name.value,align:el.align.value,space:Number(q('space').value),motion:q('motion').checked,
+      const opts={...edge.options(cut),name:name.value,align:el.align.value,space:Number(q('space').value),motion:q('motion').checked,
         layout:layout.value,separate:!q('link').checked,ink:config.ink,paper:config.paper};
       q('join').hidden=cut!=='arch'||!list.some(s=>/AU|UA/.test(s));
       for(const id of tools.cuts){
@@ -137,6 +140,7 @@ function workbench(initial,tools,motion,bundle){
 
   function reset(){
     config={...initial};
+    edge.reset(config);
     name.value=config.name;
     el.cut.value=config.cut;
     el.align.value=config.align||'center';
@@ -181,7 +185,7 @@ function workbench(initial,tools,motion,bundle){
       status.textContent='ZIP requested';
     }catch{
       status.textContent='Download unavailable';
-    }finally{link.remove()}
+    }finally{link.remove();clearTimeout(handle);handle=setTimeout(()=>status.textContent='',2600)}
   });
   reset();
   new ResizeObserver(()=>requestAnimationFrame(measure)).observe(area);
@@ -190,7 +194,7 @@ function workbench(initial,tools,motion,bundle){
 export function signBoard(initial){
   const first=JSON.stringify(initial).replaceAll('<','\\u003c').replaceAll('&','\\u0026');
   const script=(
-    '(()=>{const move='+signMotion+';const maker=('+signMaker+')('+alphabet+');\n'+
+    '(()=>{const signProfile='+signProfile+';const ruler='+ruler+';const move='+signMotion+';const maker=('+signMaker+')('+alphabet+');\n'+
     '('+workbench+')('+first+',('+signTools+')(maker,('+paintTools+')(),move),move,'+bundle+');})();'
   ).replaceAll('\r\n','\n');
   const key=createHash('sha256').update(script).digest('base64');
@@ -228,7 +232,7 @@ h1{font-size:clamp(1.65rem,2.45vw,2.6rem);font-weight:680;letter-spacing:-.043em
 #reset{font-weight:500}
 #save{font-size:1.04rem;min-height:46px}
 @media (hover:hover){:is(#reset,#fit):enabled:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}}
-#status{color:var(--muted)}
+#status{position:fixed;z-index:4;right:var(--inset);bottom:1rem;max-width:85vw;background:#171916;color:white;padding:.65rem 1rem;border-radius:.32rem;pointer-events:none}
 main{display:grid;min-width:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(19rem,1fr) auto auto}
 #area{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-width:0;background:#e4e6e2}
 #cover{display:grid;place-items:center;height:100%;width:100%;padding:2rem clamp(1.25rem,3.8vw,5rem);min-width:0}
@@ -291,9 +295,8 @@ details p+p{margin-top:.62rem}
 @container editor (max-width:57rem){
   form{display:block}
   header{padding-block:.72rem;gap:.5rem 1rem}
-  #status{order:3;flex:0 0 100%}
   #save{font-size:1rem}
-  main{grid-template-rows:auto auto auto}
+  main{grid-template-rows:auto auto auto auto}
   #area{min-height:clamp(12rem,31svh,28rem)}
   #cover{padding-block:1.15rem}
   #preview{--ts-sign-height:30svh}
@@ -334,7 +337,7 @@ details p+p{margin-top:.62rem}
 @media(forced-colors:active){
   .choice:has(:checked) .sample,.positions label:has(:checked){outline:2px solid Highlight}
 }
-</style></head>
+${rulerCSS}</style></head>
 <body>
 <form autocomplete="off">
   <header>
@@ -345,6 +348,7 @@ details p+p{margin-top:.62rem}
   </header>
   <main>
     <div id="area"><div id="cover"><div id="preview"></div></div></div>
+    ${rulerHTML}
     <div class="width">
       <label for="width">Preview width</label>
       <input id="width" type="range" min="96" step="1">
@@ -377,6 +381,7 @@ details p+p{margin-top:.62rem}
       <p id="ratio"></p>
     </div>
     <div>
+      <label class="switch" id="stand"><input type="checkbox" id="upright">Stand letters upright</label>
       <label class="switch" id="join"><input type="checkbox" id="link">Join A and U</label>
       <label class="switch"><input type="checkbox" id="motion">Widen letters under the pointer</label>
     </div>

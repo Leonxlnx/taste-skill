@@ -8,6 +8,7 @@ import { fileURLToPath,pathToFileURL } from 'node:url';
 import { runCheck } from './run-check.mjs';
 import { pictureLab } from '../skills/taste-skill/scripts/lib/style-picture.mjs';
 import { alphabet } from '../skills/taste-skill/scripts/lib/sign-glyphs.mjs';
+import { signProfile } from '../skills/taste-skill/scripts/lib/sign-profile.mjs';
 import { signMaker } from '../skills/taste-skill/scripts/lib/sign-draw.mjs';
 import { signTools } from '../skills/taste-skill/scripts/lib/sign-source.mjs';
 import { signMotion } from '../skills/taste-skill/scripts/lib/sign-motion.mjs';
@@ -66,6 +67,46 @@ function glyphs() {
   console.log('ok -',pairs,'pairs at minimum tracking, contour spacing, joins and line breaks');
 }
 
+function profiles(){
+  const p=signProfile();
+  const examples=[[72,144],[144,72],[72,72],[132,72,144,72],[144,144],[76,117,131,117,76]];
+  const cases=["-?","&'","ØÎ","ÅÜ","T:","CA","ÉE","TÅ","4T","1!","94","ÎÃ","AW","B3","F/","WA","DX","C+"];
+  for(const heights of examples){
+    const curve=p.shape(heights);
+    for(let i=0;i<heights.length-1;i++){
+      const lo=Math.min(heights[i],heights[i+1]),hi=Math.max(heights[i],heights[i+1]);
+      for(let j=0;j<=96;j++){
+        const h=curve(i+j/96);
+        assert(h>=lo-1e-8&&h<=hi+1e-8,'height between adjacent knots');
+      }
+    }
+    for(const cut of tools.cuts){
+      const f=maker.face(cut);
+      const opts={profile:heights,space:-3,layout:'stack',separate:true};
+      for(const pair of cases){
+        const {run,contents,top,width}=f.row(pair,opts);
+        assert.doesNotMatch(contents,/NaN|undefined|Infinity/);
+        assert(top>=-90&&width>0);
+        const [a,b]=run;
+        for(let i=0;i<b.l.length;i++)assert(b.x0+b.l[i]-a.rt[i]>4.6,pair+' gap in '+cut);
+      }
+      const art=f.art(['HALB','ACHT'],{...opts,upright:true});
+      const plain=f.art(['HALB','ACHT'],{upright:true,space:-3});
+      assert.notEqual(art.rows[0].contents,plain.rows[0].contents);
+      assert.equal(art.rows[1].contents,plain.rows[1].contents);
+      assert(!art.body.includes('matrix(1 0 -'),'standing upright');
+      const labels=['HAUS','AUGUST'];
+      const a=f.art(labels,{profile:heights});
+      const svg=tools.design({name:labels.join(' '),layout:'1',cut,profile:heights.join(',')}).files['wide.svg'];
+      assert(svg.includes(a.body));
+      assert.equal(a.rows[0].run[2].link,cut==='arch');
+      const plainLogo=tools.design({name:'HAUS',cut});
+      assert.deepEqual(plainLogo,tools.design({name:'HAUS',cut,profile:'100,100'}));
+    }
+  }
+  console.log('ok - curved lettering, accents, baseline, spacing and upright capitals');
+}
+
 function inputs(){
   const design=(name,opts)=>tools.design({name,cut:'arch',...opts});
   for(const name of [undefined,42,'','&','...','1\n','\u0085A','A\u200b','\ud800','A</script>','A\tB','&amp;','✺','A'.repeat(25),'ß'.repeat(13),'A B C D E F','Ａ','😀','Бюро','한글'])
@@ -74,6 +115,9 @@ function inputs(){
     {align:'justify'},{layout:2},{layout:'left'},{layout:'1,1'},{layout:'3'},{motion:1},{separate:1},{ink:'red'},{paper:'#ccc'},{ink:'fff000;()'}])
     assert.throws(()=>design('Long live music',opts));
   assert.throws(()=>design('A & B',{layout:'1,2'}));
+  for(const profile of [null,72,[100,80],'','72','100,','100, 100','072,145','100,71','72.2,90','100,<svg>','99,'.repeat(9)+'90'])
+    assert.throws(()=>design('Museum',{profile}));
+  assert.throws(()=>design('Museum',{upright:'yes'}));
   const result=design('  Cafe\u0301   &  Öl ',{layout:'1',motion:true,ink:'Aa4433',paper:'fffAAA'});
   assert.equal(result.ink,'#aa4433');
   assert.equal(result.paper,'#fffaaa');
@@ -107,7 +151,7 @@ async function outputs(root){
     return out.stdout;
   };
   assert.match(await run(['--help']),/--cut/);
-  for(const args of [[],['Too','many'],['A','--name'],['C','--space=1.5'],['Alpha','--cut','../x'],['A','--align','middle'],['A<svg>'],['Test','--layout','2']])
+  for(const args of [[],['Too','many'],['A','--name'],['C','--space=1.5'],['Alpha','--cut','../x'],['A','--align','middle'],['A<svg>'],['Test','--layout','2'],['Test','--profile','78,145']])
     await run(args,false);
   assert.deepEqual(fs.readdirSync(root),[]);
   const flags=['Haus August','--motion','--space=-2','--json'];
@@ -130,6 +174,9 @@ async function outputs(root){
   assert.equal(c.choices.length,1);
   assert(!c.files.includes('sign.js'));
   assert(c.files.includes('sign.html'));
+  const opts={name:'Halb Acht',cut:'block',layout:'stack',profile:'76,117,131,117,76',upright:true};
+  const d=JSON.parse(await run([opts.name,'--cut','block','--upright','--layout','stack','--profile',opts.profile,'--json']));
+  assert.equal(read(d,'sign.html'),tools.design(opts).files['sign.html']);
   console.log('ok - invalid inputs write nothing, deterministic files and fresh directories');
   return join(root,a.folder);
 }
@@ -222,6 +269,7 @@ async function browser(folder){
 const root=fs.mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'taste-sign-'));
 try{
   glyphs();
+  profiles();
   inputs();
   const folder=await outputs(root);
   if(!process.argv.includes('--no-browser'))await browser(folder);

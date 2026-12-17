@@ -31,8 +31,8 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0;
-  assert(bytes.length < 749000, 'check the total installed download, '+bytes.length+' bytes');
+  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0, curves = 0;
+  assert(bytes.length < 754500, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -81,6 +81,8 @@ try {
         rates += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/(?:sign|lib\/sign-[a-z]+)\.mjs$/.test(filename.slice(prefix.length + 1)))
         signs += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^scripts\/lib\/sign-(?:profile|ruler)\.mjs$/.test(filename.slice(prefix.length + 1)))
+        curves += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/sign-board.mjs')
         signBoard += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/look-reflow.mjs')
@@ -148,8 +150,10 @@ try {
   assert(faces > 0 && faces < 51000, 'Tenor Sans, Jost and notices, ' + faces + ' bytes');
   assert(stack > 0 && stack < 2150, 'fitting a two-line title, ' + stack + ' bytes');
   assert(letters > faces + stack && letters - faces - stack < 96000, 'other headline fonts, licenses and styles, ' + (letters-faces-stack) + ' bytes');
+  assert(curves > 0 && curves < 5500, 'opt-in lettering contour and ruler, ' + curves + ' bytes');
+  assert(bytes.length - curves < 749000, 'archive before the lettering contour');
   assert(arrival > 0 && arrival < 4500, 'optional scroll into a second graphic, ' + arrival + ' bytes');
-  assert(bytes.length - arrival < 744500, 'archive before the second graphic');
+  assert(bytes.length - arrival - curves < 744500, 'archive before the second graphic');
   assert(optics > 0 && optics < 8500, 'optional generated light studies, ' + optics + ' bytes');
   assert(sheet > 0 && sheet < 6500, 'optional opening comparison, ' + sheet + ' bytes');
   assert(phrases > 0 && phrases < 2050, 'short phrase trials, ' + phrases + ' bytes');
@@ -158,8 +162,8 @@ try {
   assert(gestures > 0 && gestures + buttons < 7900, 'button selection and all gestures, ' + (buttons+gestures) + ' bytes');
   assert(rates > 0 && rates < 10000, 'optional comparison of rates, ' + rates + ' bytes');
   assert(signBoard > 0 && signBoard < 7500, 'wordmark editor, ' + signBoard + ' bytes');
-  assert(bytes.length - arrival - signBoard < 737000, 'archive before the wordmark editor');
-  assert(signs > signBoard && signs - signBoard < 15500, 'three alphabets and responsive wordmarks, ' + (signs-signBoard) + ' bytes');
+  assert(bytes.length - arrival - curves - signBoard < 737000, 'archive before the wordmark editor');
+  assert(signs > signBoard + curves && signs - signBoard - curves < 15500, 'three alphabets and responsive wordmarks, ' + (signs-signBoard-curves) + ' bytes');
   assert(bytes.length - arrival - signs < 721500, 'archive before wordmarks');
   assert(reflow > 0 && reflow < 3100, 'larger type check, ' + reflow + ' bytes');
   assert(bytes.length - arrival - signs - reflow < 718400, 'archive before reflow review');

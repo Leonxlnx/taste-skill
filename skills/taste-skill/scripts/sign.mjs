@@ -10,6 +10,8 @@
   --cut arch|block|loop    omit to compare all three in proof.html
   --layout auto|line|stack or word breaks, e.g. 1,3 after words one and three
   --align left|center|right    --space 0 (whole numbers from -3 to 12, e.g. --space=-2)
+  --profile 78,114,132,114,78    2-9 heights (72-144) along the top line, 100 is flat
+  --upright stands Block straight. Shape the edge only when the name calls for it.
   --separate keeps A and U apart    --motion adds an optional pointer effect
   --ink 312012 for SVGs and preview    --paper fbf5ec for preview    --json for paths
   Edit the name and spacing in index.html. Save ZIP exports one cut.
@@ -61,8 +63,8 @@ export function sign(name,opts={}) {
   const {plain}=tools.text(name);
   const cuts=opts.cut===undefined?ranked(tools.cuts,plain,id=>id):[opts.cut];
   const choices=cuts.map(cut=>tools.design({...opts,cut,name:plain}));
-  const {layout,align,space,separate,motion,ink,paper}=opts;
-  const editor=signBoard({name:plain,cut:cuts[0],layout,align,space,separate,motion,ink,paper});
+  const {layout,align,space,separate,motion,ink,paper,profile,upright}=opts;
+  const editor=signBoard({name:plain,cut:cuts[0],layout,align,space,separate,motion,ink,paper,profile,upright});
   const files={'proof.html':proof(choices),'index.html':editor};
   const summary=choices.map(({files:set,...info})=>{
     const prefix=cuts.length>1?info.cut+'/':'';
@@ -79,8 +81,8 @@ export function sign(name,opts={}) {
 
 if(import.meta.main??(process.argv[1]&&existsSync(process.argv[1])&&realpathSync(process.argv[1])===realpathSync(fileURLToPath(import.meta.url)))){
   try{
-    const options=Object.fromEntries(['cut','layout','align','ink','paper','space'].map(k=>[k,{type:'string'}]));
-    for(const k of ['separate','motion','json'])options[k]={type:'boolean'};
+    const options=Object.fromEntries(['cut','layout','align','ink','paper','space','profile'].map(k=>[k,{type:'string'}]));
+    for(const k of ['separate','motion','json','upright'])options[k]={type:'boolean'};
     const {positionals,values}=parseArgs({allowPositionals:true,options});
     if(positionals.length!==1)throw Error('Give one name in quotes. See sign.mjs --help.');
     if(values.space!==undefined){

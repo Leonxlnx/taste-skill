@@ -224,11 +224,12 @@ Soll ein neuer Schriftzug entstehen? [Sign](skills/taste-skill/scripts/sign.mjs)
 ```sh
 node "<skill>/scripts/sign.mjs" "Haus August"
 node "<skill>/scripts/sign.mjs" "Süd West" --cut block --align left --motion
+node "<skill>/scripts/sign.mjs" "Halb Acht" --cut block --upright --layout stack --profile 76,117,131,117,76
 ```
 
 Vergleiche die Formen in `proof.html` bei verschiedenen Breiten. Hat ein Haus Bogenfenster, können A und U einen Pfosten teilen. Mit `--separate` bleiben sie einzeln.
 
-In `index.html` kannst du den Namen, die Abstände, die Zeilenumbrüche und die Farben ändern. Stell die Breite der Vorschau so ein, wie sie auf deiner Seite sein wird. Wähle eine Fassung aus. Mit **Save ZIP** bekommst du die Dateien dafür.
+Bei der Bäckerei folgt die obere Zeile der Form eines Brotlaibs. Öffne in `index.html` **Shape the top line**. Zeichne die Kurve über die Punkte oder verschiebe sie mit den Pfeiltasten. Hier kannst du auch den Namen, die Abstände, die Zeilenumbrüche und die Farben ändern. Stell die Breite der Vorschau so ein, wie sie auf deiner Seite sein wird. Wähle eine Fassung aus. Mit **Save ZIP** bekommst du die Dateien dafür.
 
 Setze die gewählte `sign.html` in eine Überschrift oder einen Link zur Startseite mit eigener Breite. Binde `sign.css` einmal ein. Der Schriftzug übernimmt die Textfarbe. Bei wenig Platz wechselt er die Zeilenaufteilung. Wird es zu eng, erscheint der Name in der ursprünglichen Schreibweise als Text. Bei `--motion` kannst du `sign.js` mit `defer` laden. Dann werden die Buchstaben unter dem Mauszeiger breiter. Prüfe Abstände, Umlaute und Schreibweise.
 

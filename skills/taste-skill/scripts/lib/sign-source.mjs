@@ -1,5 +1,6 @@
 // Share the drawing and export path with the offline editor.
 import './help.mjs';
+import { signProfile } from './sign-profile.mjs';
 
 export function signTools(maker,paint,motion) {
   const tones={arch:['#412116','#fbf3e7'],block:['#132f26','#ffea4e'],loop:['#45162b','#ff9476']};
@@ -61,16 +62,17 @@ export function signTools(maker,paint,motion) {
     return {plain,words};
   }
   function design(options){
-    const {name,cut,align='center',layout='auto',space=0,separate=false,motion:move=false}=options;
+    const {name,cut,align='center',layout='auto',space=0,separate=false,upright=false,motion:move=false}=options;
     const {plain,words}=text(name);
     if(!cuts.includes(cut))throw Error('Use arch, block or loop.');
     if(!['left','center','right'].includes(align))throw Error('Use left, center or right.');
     if(!['auto','line','stack'].includes(layout)&&!(typeof layout==='string'&&/^[1-4](,[2-4])?$/.test(layout)))throw Error('Use auto, line or stack.');
     if(!Number.isInteger(space)||space< -3||space>12)throw Error('Use a whole spacing value from -3 to 12.');
-    if(typeof separate!=='boolean'||typeof move!=='boolean')throw Error('Use --separate and --motion as flags.');
+    if(typeof separate!=='boolean'||typeof move!=='boolean'||typeof upright!=='boolean')throw Error('Use --separate, --motion and --upright as flags.');
     const [ink,paper]=tones[cut].map((c,i)=>color(options[i?'paper':'ink']??c));
     const ratio=Math.floor(100*paint.contrast(ink,paper))/100;
-    const face=maker.face(cut),fit={align,layout,space,separate};
+    const profile=signProfile().parse(options.profile);
+    const face=maker.face(cut),fit={align,layout,space,separate,profile,upright};
     const [wide,narrow]=face.plan(words,fit);
     const label=plain.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
     const aspect='x'+({left:'Min',right:'Max',center:'Mid'})[align]+'YMid meet';
@@ -78,7 +80,7 @@ export function signTools(maker,paint,motion) {
     let min;
     function draw(key,lines){
       const {viewBox,body}=face.art(lines,fit);
-      min=steps.find(n=>n>=Number(viewBox.split(' ')[2])*.0135)??steps.at(-1);
+      min=steps.find(n=>n>=Number(viewBox.split(' ')[2])*.0135*(profile?Math.max(1,100/Math.min(...profile)):1))??steps.at(-1);
       const attr=' viewBox="'+viewBox+'" preserveAspectRatio="'+aspect+'"';
       const root='<svg xmlns="http://www.w3.org/2000/svg"';
       files[key+'.svg']=root+attr+' color="'+ink+'" role="img"><title>'+label+'</title>'+body+'</svg>\n';
