@@ -29,29 +29,39 @@
 :root {
   /* the hue the tints lean to: the accent, with an oklch hue in 262-338 (violet, lavender, purple) moved
      to azure (262-300) or pink (300-338), so a cobalt or plum accent never tints a ground violet */
+  --g-fine-dither: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAMAAAC6V+0/AAAABlBMVEUAAAD///+l2Z/dAAAAAnRSTlMBARiPzO8AAAGvSURBVHgBAaQBW/4AAQEAAAEAAAEAAQEAAAAAAAABAAAAAQEBAAAAAAAAAQABAAEBAAEAAQEAAAEAAQEAAQABAQEBAQEAAQEBAQEAAAEAAAABAAEBAAABAQEAAAEAAAAAAAEAAQAAAAEAAQAAAAEAAQABAQAAAAEBAQEAAAABAQAAAQABAQEBAQEAAQEAAAEBAQABAAEBAAAAAQEBAAEAAAABAAEBAAABAQAAAQEBAQABAQEAAAEAAQEAAQEAAQABAAEAAAEAAAAAAAEBAQEBAQABAQAAAAAAAQEBAQAAAQABAAABAQAAAAABAQAAAAAAAQEAAAABAQEAAAAAAQAAAAEAAQAAAQEAAAABAAEAAQEAAQEBAAAAAAEBAAEAAAABAAABAQEAAQEBAQABAAABAAAAAQEBAQAAAQAAAAABAQEBAQAAAAEAAAEBAAAAAAABAAAAAAABAAABAQAAAQAAAAEAAAEBAQAAAQEBAQAAAAAAAAABAQAAAQABAAEBAQAAAAEBAAAAAAABAQEBAAABAAABAQAAAQABAAAAAQABAAABAAAAAQEBAAABAAAAAQGmwQDElUnvnQAAAABJRU5ErkJggg==");
   --g-hue-src: var(--p-accent);
   /* the tint's lightness is held between these, so a pale lime on a dark page or a navy on a white one
      tints as deeply as a mid blue would */
   --g-L-lo: 0.62; --g-L-hi: 1;
-  --g-hue: oklch(from var(--g-hue-src) clamp(var(--g-L-lo), l, var(--g-L-hi)) c
+  /* A near-neutral keeps its own hue (clean-7 item 1). Chrome reads a colour of OKLCh chroma 0.02 or less (a grey, a
+     cream, a slate, a stone) with its hue as none, and none counts as 0: a pink. So a step that only moves the lightness
+     or scales the chroma is written in OKLab (oklab(from X l a b): the hue is the direction of a and b, kept), and a
+     step that turns the hue, guards it or gives a colour a floor of chroma reads X through
+       oklch(from oklab(from X l calc(a * 100) calc(b * 100)) l c h)
+     (a and b 100 times: every colour but a true grey keeps its hue in OKLCh; the middle step stays, as Chrome reads h
+     as 0 inside clamp(), min() and sign() of an oklch() whose origin is an OKLab colour) and takes c / 100 as its
+     chroma. A floor of chroma is multiplied by min(1, c) there (c is the scaled chroma: 1 at 0.01), so a grey stays
+     grey and never takes the floor at hue 0. */
+  --g-hue: oklch(from oklch(from oklab(from var(--g-hue-src) l calc(a * 100) calc(b * 100)) l c h) clamp(var(--g-L-lo), l, var(--g-L-hi)) calc(c / 100)
     calc(h + clamp(0, (h - 262) * 1000, 1) * clamp(0, (338 - h) * 1000, 1)
       * (250 + clamp(0, (h - 300) * 1000, 1) * 95 - h)));
   /* the neighbour: 30 degrees toward the cooler side (toward the warmer side for a red or a pink, hues under 40
      or over 330, so it never turns rose-violet). Any colour's own hue goes through this:
-     oklch(from X l c calc(h + var(--g-hs))) */
+     oklch(from oklch(from oklab(from X l calc(a * 100) calc(b * 100)) l c h) l calc(c / 100) calc(h + var(--g-hs))) */
   --g-hs: calc(30 - 60 * clamp(0, (h - 40) * 1000, 1) * clamp(0, (330 - h) * 1000, 1));
-  --g-hue-b: oklch(from var(--g-hue) l c calc(h + var(--g-hs)));
+  --g-hue-b: oklch(from oklch(from oklab(from var(--g-hue) l calc(a * 100) calc(b * 100)) l c h) l calc(c / 100) calc(h + var(--g-hs)));
   /* the hue as a pale pool, its lightness fixed: for the second-tone grounds, whose ink is dark whatever the page is */
-  --g-pool: oklch(from var(--g-hue) 0.8 calc(c * 0.6) h);
+  --g-pool: oklab(from var(--g-hue) 0.8 calc(a * 0.6) calc(b * 0.6));
   /* a second, different tone for two-colour fields: the lit ground (sand, sky, sage, painting) */
   --g-hue-2: var(--ground-bg, #d9ccb7);
   /* ...as a tint: its lightness held to the same band as --g-hue, so the contrast headroom (--g-k) counts for it too.
      The soft grounds take it as their SECOND hue (not the accent's 30-degree neighbour), so a blue page is not blue
      throughout: a blue wash with a sand light in the corner, as on Figma's colour fields */
-  --g-hue-t: oklch(from var(--g-hue-2) clamp(var(--g-L-lo), l, var(--g-L-hi)) c h);
+  --g-hue-t: oklab(from var(--g-hue-2) clamp(var(--g-L-lo), l, var(--g-L-hi)) a b);
   /* the accent's own hue with the same guard: the stage uses it on a strong-colour page (data-tint="away"),
      where --g-hue is the page's own colour and a stage in it would be a muddy tan on the same colour */
-  --g-acc: oklch(from var(--p-accent) 0.7 c calc(h + clamp(0, (h - 262) * 1000, 1) * clamp(0, (338 - h) * 1000, 1)
+  --g-acc: oklch(from oklch(from oklab(from var(--p-accent) l calc(a * 100) calc(b * 100)) l c h) 0.7 calc(c / 100) calc(h + clamp(0, (h - 262) * 1000, 1) * clamp(0, (338 - h) * 1000, 1)
     * (250 + clamp(0, (h - 300) * 1000, 1) * 95 - h)));
   /* black when the page ink is light, white when it is dark: the way a shade moves away from the ink */
   --g-away: oklab(from var(--p-ink) calc(1 - round(l)) 0 0);
@@ -156,8 +166,10 @@ html[data-tint="away"] { --g-hue-src: color-mix(in oklab, var(--p-bg) 58%, var(-
   --card: color-mix(in oklab, var(--ground-surface) 70%, white);
   /* the tone's own neighbours, so a field is one family of colour and never two that turn to mud: a richer
      neighbour 30 degrees round the wheel (a peach beside sand, cyan beside sky) and a deeper shade of itself */
-  --t-b: oklch(from var(--bg) l clamp(0, c * 1.6 + 0.022, 0.075) calc(h + var(--g-hs)));
-  --t-c: oklch(from var(--bg) calc(l - 0.032) calc(c * 1.3 + 0.012) h);
+  /* the tone read with its hue kept (:root above): a sky band of chroma 0.019 took hue 0, a pink corner */
+  --t-x: oklch(from oklab(from var(--bg) l calc(a * 100) calc(b * 100)) l c h);
+  --t-b: oklch(from var(--t-x) l clamp(0, c / 100 * 1.6 + 0.022 * min(1, c), 0.075) calc(h + var(--g-hs)));
+  --t-c: oklch(from var(--t-x) calc(l - 0.032) calc(c / 100 * 1.3 + 0.012 * min(1, c)) h);
 }
 
 /* .bg-inset: a hard ground as a rounded panel on the page's grid, its left and right edges on the container's
@@ -191,7 +203,8 @@ main > section.section.bg-horizon:last-of-type { padding-bottom: calc(var(--sect
 /* ---------------------------------------------------------------- 1 mist: a soft gradient field */
 .bg-mist::before {
   background:
-    radial-gradient(54% 70% at 4% 6%, color-mix(in oklab, var(--g-hue) calc(42% * var(--g-k)), transparent), transparent),
+    var(--g-fine-dither),
+    radial-gradient(76% 84% at -10% -6%, color-mix(in oklab, var(--g-hue) calc(42% * var(--g-k)), transparent), transparent),
     radial-gradient(46% 62% at 98% 16%, color-mix(in oklab, var(--g-hue-t) calc(48% * var(--g-k)), transparent), transparent),
     radial-gradient(64% 64% at 66% 116%, color-mix(in oklab, var(--g-hue) calc(24% * var(--g-k)), transparent), transparent),
     radial-gradient(34% 46% at 22% 104%, color-mix(in oklab, var(--g-hue-b) calc(18% * var(--g-k)), transparent), transparent);
@@ -201,7 +214,8 @@ main > section.section.bg-horizon:last-of-type { padding-bottom: calc(var(--sect
 .bg-halo { --halo-x: 50%; --halo-y: 38%; }
 .bg-halo::before {
   background:
-    radial-gradient(34% 40% at var(--halo-x) var(--halo-y), color-mix(in oklab, var(--g-hue) calc(30% * var(--g-k)), transparent), transparent),
+    var(--g-fine-dither),
+    radial-gradient(46% 54% at var(--halo-x) var(--halo-y), color-mix(in oklab, var(--g-hue) calc(30% * var(--g-k)), transparent), transparent),
     radial-gradient(70% 76% at var(--halo-x) var(--halo-y), color-mix(in oklab, var(--g-hue) calc(15% * var(--g-k)), transparent), transparent),
     radial-gradient(30% 34% at calc(var(--halo-x) + 18%) calc(var(--halo-y) + 16%), color-mix(in oklab, var(--g-hue-t) calc(32% * var(--g-k)), transparent), transparent);
 }
@@ -241,12 +255,12 @@ main > section.section.bg-horizon:last-of-type { padding-bottom: calc(var(--sect
   --bg: var(--g-to);
   --surface: color-mix(in oklab, var(--p-surface) calc(100% - 15% * var(--g-k)), var(--g-hue));
   background-color: transparent;
-  background-repeat: no-repeat;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
   /* the two melting edges and, between them (a pixel of overlap each side), the solid tone */
-  background-size: 100% var(--g-edge), 100% var(--g-edge), 100% calc(100% - 2 * var(--g-edge) + 2px);
-  background-position: top, bottom, center;
+  background-size: 20px 20px, 100% var(--g-edge), 100% var(--g-edge), 100% calc(100% - 2 * var(--g-edge) + 2px);
+  background-position: 0 0, top, bottom, center;
   /* a smoothstep: 0, .04, .16, .32, .5, .68, .84, .96, 1 of the way */
-  background-image:
+  background-image: var(--g-fine-dither),
     linear-gradient(to bottom,
       var(--g-from), color-mix(in oklab, var(--g-to) 4%, var(--g-from)) 12.5%, color-mix(in oklab, var(--g-to) 16%, var(--g-from)) 25%,
       color-mix(in oklab, var(--g-to) 32%, var(--g-from)) 37.5%, color-mix(in oklab, var(--g-to) 50%, var(--g-from)) 50%,
@@ -269,8 +283,9 @@ main > section.section.bg-horizon:last-of-type { padding-bottom: calc(var(--sect
 .bg-topglow::before {
   content: ""; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: min(100%, 720px); pointer-events: none;
   background:
+    var(--g-fine-dither),
     linear-gradient(90deg, transparent, color-mix(in oklab, var(--g-hue) calc(60% * var(--g-kp)), transparent) 50%, transparent) 50% var(--nav-h, 64px) / 62% 1px no-repeat,
-    radial-gradient(62% 470px at 50% var(--nav-h, 64px), color-mix(in oklab, var(--g-hue) calc(27% * var(--g-kp)), transparent), transparent),
+    radial-gradient(82% 480px at 78% var(--nav-h, 64px), color-mix(in oklab, var(--g-hue) calc(27% * var(--g-kp)), transparent), transparent),
     radial-gradient(42% 380px at 86% calc(var(--nav-h, 64px) + 60px), color-mix(in oklab, var(--g-hue-b) calc(18% * var(--g-kp)), transparent), transparent),
     radial-gradient(120% 300px at 50% var(--nav-h, 64px), color-mix(in oklab, var(--g-hue) calc(12% * var(--g-kp)), transparent), transparent);
 }
@@ -331,7 +346,7 @@ main > section.section.bg-horizon:last-of-type { padding-bottom: calc(var(--sect
 .bg-band {
   background-image:
     var(--g-noise-soft),
-    radial-gradient(66% 120% at 0% 0%, color-mix(in oklab, var(--bg) 42%, var(--g-hi, white)), transparent 72%),
+    radial-gradient(80% 138% at -10% -15%, color-mix(in oklab, var(--bg) 42%, var(--g-hi, white)), transparent 72%),
     radial-gradient(52% 96% at 100% 0%, color-mix(in oklab, var(--t-b) 62%, transparent), transparent 76%),
     radial-gradient(64% 104% at 100% 100%, color-mix(in oklab, var(--t-c) 70%, transparent), transparent 78%);
   background-blend-mode: soft-light, normal, normal, normal;
@@ -340,7 +355,7 @@ main > section.section.bg-horizon:last-of-type { padding-bottom: calc(var(--sect
 /* .bg-tint, with .bg-band or .bg-field: the second tone is a pale tint of the accent's own colour (a mint for a teal accent,
    an azure for a blue one, Figma's flat mint panel) instead of the lit ground, so the band is coloured on a sand page too */
 .bg-tint {
-  --tone: oklch(from var(--g-hue) 0.93 clamp(0.035, c * 0.32, 0.075) h);
+  --tone: oklch(from oklch(from oklab(from var(--g-hue) l calc(a * 100) calc(b * 100)) l c h) 0.93 calc(clamp(0.035, c / 100 * 0.32, 0.075) * min(1, c)) h);
   --tone-ink: color-mix(in oklab, var(--g-light-ink) 58%, black);
   --accent: var(--g-light-accent); --accent-ink: var(--g-light-accent-ink);
   --surface: color-mix(in oklab, var(--tone) 60%, white);
@@ -348,7 +363,7 @@ main > section.section.bg-horizon:last-of-type { padding-bottom: calc(var(--sect
 }
 /* on a dark page a pale tinted slab is the brightest thing there: the tint is a deep tone of the accent's colour with light words */
 html[data-mode="dark"] .bg-tint {
-  --tone: oklch(from var(--g-hue) 0.24 clamp(0.04, c * 0.42, 0.09) h);
+  --tone: oklch(from oklch(from oklab(from var(--g-hue) l calc(a * 100) calc(b * 100)) l c h) 0.24 calc(clamp(0.04, c / 100 * 0.42, 0.09) * min(1, c)) h);
   --tone-ink: color-mix(in oklab, var(--p-ink) 92%, white);
   --muted: color-mix(in oklab, var(--tone-ink) 82%, var(--tone));
   --accent: var(--p-accent); --accent-ink: var(--p-accent-ink);
@@ -362,7 +377,7 @@ html[data-mode="dark"] .bg-tint {
 .bg-field {
   background-image:
     var(--g-noise-soft),
-    linear-gradient(112deg, transparent 38%, color-mix(in oklab, var(--g-hi, white) 26%, transparent) 50%, transparent 62%),
+    linear-gradient(112deg, transparent 26%, color-mix(in oklab, var(--g-hi, white) 26%, transparent) 50%, transparent 62%),
     radial-gradient(58% 86% at 8% 0%, color-mix(in oklab, var(--g-hi, white) 58%, transparent), transparent),
     radial-gradient(54% 80% at 82% 6%, color-mix(in oklab, var(--t-b) 80%, transparent), transparent),
     radial-gradient(60% 96% at 100% 100%, color-mix(in oklab, var(--t-c) 76%, transparent), transparent),
@@ -378,24 +393,26 @@ html[data-mode="dark"] .bg-tint {
 .bg-stage {
   --st-src: var(--g-hue);
   /* yellows go olive at mid lightness, so around hue 90 the mid and deep tones are lifted (+.12, +.1) */
-  --st-1: oklch(from var(--st-src) calc(0.64 + 0.12 * clamp(0, 1 - max(h - 90, 90 - h) / 45, 1)) clamp(0.07, c * 0.8, 0.14) calc(h - 8 * clamp(0, 1 - max(h - 90, 90 - h) / 45, 1)));
-  --st-2: oklch(from var(--st-src) 0.8 clamp(0.05, c * 0.6, 0.1) calc(h + var(--g-hs)));
-  --st-3: oklch(from var(--st-src) 0.95 0.035 h);
+  /* the source read with its hue kept (:root above); its floors of chroma fade out on a grey (min(1, c)) */
+  --st-x: oklch(from oklab(from var(--st-src) l calc(a * 100) calc(b * 100)) l c h);
+  --st-1: oklch(from var(--st-x) calc(0.64 + 0.12 * clamp(0, 1 - max(h - 90, 90 - h) / 45, 1)) calc(clamp(0.07, c / 100 * 0.8, 0.14) * min(1, c)) calc(h - 8 * clamp(0, 1 - max(h - 90, 90 - h) / 45, 1)));
+  --st-2: oklch(from var(--st-x) 0.8 calc(clamp(0.05, c / 100 * 0.6, 0.1) * min(1, c)) calc(h + var(--g-hs)));
+  --st-3: oklch(from var(--st-x) 0.95 calc(0.035 * min(1, c)) h);
   /* a yellow darkened turns olive: its deep tone leans to amber instead (hue -24 at yellow) */
-  --st-4: oklch(from var(--st-src) calc(0.44 + 0.1 * clamp(0, 1 - max(h - 90, 90 - h) / 45, 1)) clamp(0.05, c * 0.7, 0.12) calc(h - 24 * clamp(0, 1 - max(h - 90, 90 - h) / 45, 1)));
+  --st-4: oklch(from var(--st-x) calc(0.44 + 0.1 * clamp(0, 1 - max(h - 90, 90 - h) / 45, 1)) calc(clamp(0.05, c / 100 * 0.7, 0.12) * min(1, c)) calc(h - 24 * clamp(0, 1 - max(h - 90, 90 - h) / 45, 1)));
   --stage-pad: clamp(20px, 4.5vw, 64px);
   display: grid; place-items: center; padding: var(--stage-pad); border-radius: var(--r-lg);
   background-color: var(--st-1);
   background-image:
     var(--g-noise-soft),
-    radial-gradient(58% 78% at 10% 4%, color-mix(in oklab, var(--st-3) 90%, transparent), transparent 72%),
-    radial-gradient(48% 70% at 90% 12%, color-mix(in oklab, var(--st-2) 92%, transparent), transparent 74%),
+    radial-gradient(80% 106% at -4% -8%, color-mix(in oklab, var(--st-3) 77%, transparent), transparent 72%),
+    radial-gradient(48% 70% at 90% 12%, color-mix(in oklab, var(--st-2) 52%, transparent), transparent 74%),
     radial-gradient(70% 90% at 78% 112%, color-mix(in oklab, var(--st-4) 94%, transparent), transparent 74%),
     radial-gradient(46% 62% at 4% 100%, color-mix(in oklab, var(--st-2) 60%, transparent), transparent 72%);
   background-blend-mode: soft-light, normal, normal, normal, normal;
 }
 html[data-tint="away"] .bg-stage { --st-src: var(--g-acc); }
-html[data-lowchroma] .bg-stage { --st-src: oklch(from var(--ground-accent) l c h); }
+html[data-lowchroma] .bg-stage { --st-src: var(--ground-accent); }
 .bg-stage > * { position: relative; width: min(100%, var(--stage-w, 520px)); }
 
 /* ---------------------------------------------------------------- 13 photo: a full-bleed photograph under a calm scrim */
@@ -449,8 +466,9 @@ html[data-lowchroma] .bg-stage { --st-src: oklch(from var(--ground-accent) l c h
 .bg-horizon::before {
   content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 640px; pointer-events: none;
   background:
-    radial-gradient(26% 74px at 50% calc(100% - 140px), color-mix(in oklab, var(--lit) calc(70% * var(--g-kd)), transparent), transparent),
-    radial-gradient(54% 76% at 50% 100%, color-mix(in oklab, var(--lit) calc(44% * var(--g-kd)), transparent), transparent 74%),
+    var(--g-fine-dither),
+    radial-gradient(36% 84px at 66% calc(100% - 140px), color-mix(in oklab, var(--lit) calc(70% * var(--g-kd)), transparent), transparent),
+    radial-gradient(70% 80% at 66% 100%, color-mix(in oklab, var(--lit) calc(44% * var(--g-kd)), transparent), transparent 74%),
     radial-gradient(120% 84% at 50% 100%, color-mix(in oklab, var(--g-hue) calc(22% * var(--g-kd)), transparent), transparent 76%);
 }
 .bg-horizon::after {
@@ -458,9 +476,9 @@ html[data-lowchroma] .bg-stage { --st-src: oklch(from var(--ground-accent) l c h
      dome as wide as the phone is a pointed arch) */
   content: ""; position: absolute; z-index: -1; left: 50%; translate: -50% 0; width: max(170%, 1200px); bottom: -560px; height: 700px; pointer-events: none;
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  background: radial-gradient(60% 100% at 50% 0, color-mix(in oklab, var(--lit) 34%, var(--bg)), var(--bg) 72%);
+  background: radial-gradient(74% 100% at 60% 0, color-mix(in oklab, var(--lit) 34%, var(--bg)), var(--bg) 72%);
   border-top: 2px solid color-mix(in oklab, var(--lit) 90%, white);
-  box-shadow: 0 -12px 56px -8px color-mix(in oklab, var(--lit) 62%, transparent), 0 -1px 16px color-mix(in oklab, var(--lit) 70%, transparent);
+  box-shadow: 0 -10px 38px -8px color-mix(in oklab, var(--lit) 52%, transparent), 0 -1px 14px color-mix(in oklab, var(--lit) 58%, transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent 5%, #000 36%, #000 64%, transparent 95%);
           mask-image: linear-gradient(90deg, transparent 5%, #000 36%, #000 64%, transparent 95%);
 }
@@ -468,13 +486,13 @@ html[data-lowchroma] .bg-stage { --st-src: oklch(from var(--ground-accent) l c h
 /* ---------------------------------------------------------------- 15 deep: near-black with a spotlight and grain, x.ai's dark */
 .bg-deep {
   --bg: color-mix(in oklab, var(--g-dark-bg) 70%, black);
-  background-image:
-    radial-gradient(64% 70% at 50% 0%, color-mix(in oklab, var(--g-hue) calc(21% * var(--g-kd)), transparent), transparent 76%),
-    radial-gradient(48% 60% at 100% 100%, color-mix(in oklab, var(--g-hue-t) calc(18% * var(--g-kd)), transparent), transparent 72%),
+  background-image: var(--g-fine-dither),
+    radial-gradient(82% 78% at 82% -10%, color-mix(in oklab, var(--g-hue) calc(21% * var(--g-kd)), transparent), transparent 76%),
+    radial-gradient(61% 72% at 110% 106%, color-mix(in oklab, var(--g-hue-t) calc(18% * var(--g-kd)), transparent), transparent 72%),
     linear-gradient(180deg, color-mix(in oklab, var(--g-dark-surface) calc(40% * var(--g-kd)), var(--bg)), var(--bg) 70%),
     linear-gradient(var(--g-cover-d), var(--g-cover-d)),
     var(--g-noise-scr);
-  background-blend-mode: normal, normal, normal, normal, screen;
+  background-blend-mode: normal, normal, normal, normal, normal, screen;
 }
 /* a hairline of light along the top edge, brightest in the middle (a lit lip, as on x.ai's cards) */
 .bg-deep::before {
@@ -482,35 +500,18 @@ html[data-lowchroma] .bg-stage { --st-src: oklch(from var(--ground-accent) l c h
   background: linear-gradient(90deg, transparent 6%, color-mix(in oklab, var(--ink) calc(28% * var(--g-kd)), transparent) 50%, transparent 94%);
 }
 
-/* ---------------------------------------------------------------- 16 liquid: a slow mesh of colour, transform only */
-/* two layers, each wider than the section (160%), each holding two wide ellipses of colour that fade to nothing inside the
-   layer's own height (their radii end before the section's top and bottom, so nothing is clipped into an edge). They drift,
-   skew and stretch against each other (translate, skewX, scaleY: transforms only, nothing repaints), so the mesh keeps
-   changing shape. Three hues: the accent, the lit ground's tone (a second hue, so the wash is not blue all through) and
-   the accent's neighbour, all low in chroma. Held still, it is the same picture. */
+/* A still mesh of broad colour ellipses. */
 .bg-liquid::before, .bg-liquid::after {
-  content: ""; position: absolute; z-index: -1; pointer-events: none; top: 0; bottom: 0; left: -30%; right: -30%; will-change: transform;
+  content: ""; position: absolute; z-index: -1; pointer-events: none; top: 0; bottom: 0; left: -30%; right: -30%;
 }
 .bg-liquid::before {
   background:
     radial-gradient(ellipse 30% 36% at 30% 44%, color-mix(in oklab, var(--g-hue) calc(40% * var(--g-k)), transparent), transparent),
     radial-gradient(ellipse 22% 24% at 54% 74%, color-mix(in oklab, var(--g-hue-t) calc(44% * var(--g-k)), transparent), transparent);
-  animation: g-liq-a 26s ease-in-out infinite alternate;
 }
 .bg-liquid::after {
   background:
     radial-gradient(ellipse 28% 30% at 68% 38%, color-mix(in oklab, var(--g-hue-b) calc(32% * var(--g-k)), transparent), transparent),
     radial-gradient(ellipse 20% 20% at 44% 26%, color-mix(in oklab, var(--g-hue-t) calc(36% * var(--g-k)), transparent), transparent);
-  animation: g-liq-b 34s ease-in-out infinite alternate;
-}
-@keyframes g-liq-a { from { transform: translate3d(-7%, 0, 0) skewX(-7deg) scaleY(.94); } to { transform: translate3d(8%, 0, 0) skewX(6deg) scaleY(1.05); } }
-@keyframes g-liq-b { from { transform: translate3d(8%, 0, 0) skewX(6deg) scaleY(1.04); } to { transform: translate3d(-9%, 0, 0) skewX(-6deg) scaleY(.92); } }
-.bg-liquid.is-off::before, .bg-liquid.is-off::after, .bg-liquid.is-held::before, .bg-liquid.is-held::after { animation-play-state: paused; }
-/* the pause disc sits on the container's right edge, not the section's corner */
-.bg-liquid > .loop-pause { right: max(var(--pad), calc((100% - var(--container)) / 2)); bottom: 16px; }
-
-/* ---------------------------------------------------------------- motion and print */
-@media (prefers-reduced-motion: reduce) {
-  .bg-liquid::before, .bg-liquid::after { animation: none; }
 }
 @media print { .bg-liquid::before, .bg-liquid::after { display: none; } }

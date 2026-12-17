@@ -5,22 +5,22 @@
       "key": "lamp",
       "file": "photos/lamp.jpg",
       "kind": "product",
-      "libraryId": "d88",
+      "libraryId": "m61880133",
       "set": "interior-and-table",
-      "alt": "Cream ceramic table lamp on a glossy side table, low sun throwing long shadows across a white wall",
-      "by": "LoMit",
-      "licence": "CC BY-SA 4.0",
+      "alt": "Cushions on a window seat under a white blind, a small lamp on the sill",
+      "by": "Irene van der Poel",
+      "licence": "CC0",
       "source": "Wikimedia Commons",
-      "page": "https://commons.wikimedia.org/wiki/File:Lamp_with_a_lampshade_illuminated_by_sunlight.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Cozy_bed_by_a_windowsill_(Unsplash).jpg",
       "size": [
         1280,
-        1757
+        1927
       ],
       "focus": [
-        0.5,
-        0.42
+        0.32,
+        0.3
       ],
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "key": "room",

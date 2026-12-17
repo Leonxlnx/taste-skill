@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-team-same-backdrop-grid-one-object</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-team-same-backdrop-grid-one-object: the crew as a wall of still lifes, all shot on the same white backdrop:
+   each person chose one stem to stand for them, and one cell, the last, holds the shop's own scissors and twine
+   instead. Columns 1-5: the h2, one line, and the key at the foot, on the wall's bottom line: the people in the
+   wall's order (a name in ink, their part and their stem in grey), rows set apart by space. Columns 6-12: a 3 by 3
+   wall of square photographs 8px apart, no words on it. Pointing at a name keeps its picture lit and fades the rest;
+   pointing at a picture lights its name (a few lines of script; with none, the key and the wall read in the same
+   order). Under 1280 the key runs in two columns. On a phone the wall stays three across under the heading and
+   the key follows in two columns. */
+[data-pattern="sec-team-same-backdrop-grid-one-object"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: stretch; }
+  & .text { grid-column: 1 / span 5; display: flex; flex-direction: column; }
+  & .text h2 { max-width: none; }
+  & .text > p { margin-top: var(--s-4); color: var(--muted); max-width: 28ch; }
+  & .key { list-style: none; margin: auto 0 0; padding: var(--s-8) 0 0; display: grid; gap: var(--s-4); }
+  & .key li { display: grid; align-content: start; gap: 2px; transition: color 300ms var(--m-soft-ease); }
+  & .key b { font-weight: 500; }
+  & .key span { color: var(--muted); font-size: var(--t-small); transition: color 300ms var(--m-soft-ease); }
+  & .pics { grid-column: 6 / -1; align-self: start; }
+  & .wall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+  & .wall figure { margin: 0; aspect-ratio: 1; overflow: clip; border-radius: var(--r-sm); background: var(--bg); }
+  & .wall img { width: 100%; height: 100%; object-fit: cover; transition: opacity 300ms var(--m-soft-ease), scale 900ms var(--m-out-ease); }
+  & .wall li:hover img { scale: 1.03; }
+  &.is-pointing .wall li:not(.on) img { opacity: .28; }
+  &.is-pointing .key li:not(.on) { color: var(--muted); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sec-team-same-backdrop-grid-one-object"] .wall li:hover img { scale: none; }
+}
+@media (max-width: 1279px) {
+  [data-pattern="sec-team-same-backdrop-grid-one-object"] .key { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); padding-top: var(--s-7); }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-team-same-backdrop-grid-one-object"] {
+    & .cols { grid-template-columns: minmax(0, 1fr); }
+    & .text, & .pics { grid-column: 1; }
+    & .text { display: contents; }
+    & .text h2, & .text > p { grid-row: auto; }
+    & .pics { margin-top: var(--head-gap); }
+    & .wall { gap: 6px; }
+    & .key { order: 3; margin-top: var(--s-7); padding: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-4); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="crew" data-pattern="sec-team-same-backdrop-grid-one-object" class="brand-place ground-surface">
+<div class="wrap">
+  <div class="cols">
+    <div class="text">
+      <h2 data-reveal="lines">Eight florists, eight stems</h2>
+      <p>Each of us chose the stem we would take home.</p>
+      <ul class="key" role="list" data-reveal="stagger">
+        <li><b>Ines Baart</b><span>Owner, monstera</span></li>
+        <li><b>Joris Veld</b><span>Weddings, anthurium leaf</span></li>
+        <li><b>Mara Okafor</b><span>The shop, eucalyptus</span></li>
+        <li><b>Tom Hendriks</b><span>Deliveries, aster</span></li>
+        <li><b>Lieke de Wit</b><span>Workshops, tulips</span></li>
+        <li><b>Sam Ruiz</b><span>Market stall, chamomile</span></li>
+        <li><b>Noor Amrani</b><span>Subscriptions, roses</span></li>
+        <li><b>Pieter Kok</b><span>Buying, silver dollar</span></li>
+      </ul>
+    </div>
+    <div class="pics">
+    <ul class="wall" role="list" data-reveal="stagger">
+      <li><figure><img src="../photos/img/m61806738-1200.webp" alt="A monstera leaf in a clear glass vase on white, chosen by Ines Baart" loading="lazy"></figure></li>
+      <li><figure><img src="../photos/img/m58812107-1200.webp" alt="A heart-shaped anthurium leaf in a small glass vase on white, chosen by Joris Veld" loading="lazy"></figure></li>
+      <li><figure><img src="../photos/img/m61819083-1200.webp" alt="Eucalyptus stems in a glass bottle on a white table, chosen by Mara Okafor" loading="lazy"></figure></li>
+      <li><figure><img src="../photos/img/m61815918-1200.webp" alt="A single white aster stem in a slim vase against a pale wall, chosen by Tom Hendriks" loading="lazy"></figure></li>
+      <li><figure><img src="../photos/img/m61810283-1200.webp" alt="White and pink tulips in a white jug on a white table, chosen by Lieke de Wit" loading="lazy"></figure></li>
+      <li><figure><img src="../photos/img/m61808496-1200.webp" alt="Chamomile flowers in a glass by a bright window, chosen by Sam Ruiz" loading="lazy"></figure></li>
+      <li><figure><img src="../photos/img/m58793564-1200.webp" alt="A small bouquet of roses in a glass vase on a white chest of drawers, chosen by Noor Amrani" loading="lazy"></figure></li>
+      <li><figure><img src="../photos/img/m61806570-1200.webp" alt="Silver dollar eucalyptus in two glass bottles on a windowsill, chosen by Pieter Kok" loading="lazy"></figure></li>
+      <li><figure><img src="../photos/img/m61777781-1200.webp" alt="The shop's scissors and twine on brown paper with cut stems" loading="lazy"></figure></li>
+    </ul>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module" data-section>
+// sec-team-same-backdrop-grid-one-object: pointing at a name keeps its picture lit, pointing at a picture lights its
+// name; the key and the wall are in the same order, so without this they still read together.
+for (const s of document.querySelectorAll('[data-pattern="sec-team-same-backdrop-grid-one-object"]')) {
+  const keys = [...s.querySelectorAll('.key > li')], tiles = [...s.querySelectorAll('.wall > li')].slice(0, keys.length);
+  const set = (i) => { s.classList.toggle('is-pointing', i >= 0); keys.forEach((el, k) => el.classList.toggle('on', k === i)); tiles.forEach((el, k) => el.classList.toggle('on', k === i)); };
+  for (const list of [keys, tiles]) list.forEach((el, i) => { el.addEventListener('pointerenter', () => set(i)); el.addEventListener('pointerleave', () => set(-1)); });
+}
+</script>
+</body>
+</html>

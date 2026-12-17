@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-photo-band</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-photo-band: the hero's photograph comes back once or twice down the page, edge to edge between two sections
+   (references/picture-idea.md, full-bleed returns). One picture in the flow, the full width of the screen and 60 to
+   100% of its height (half the width: 80% of a 1440x900 screen), then an optional short caption under it on the
+   .wrap's left line. No words over the picture, no frame, no rounded corners. The section before it gives the air
+   above; under the caption the section keeps the kit's bottom air, and without a caption it ends on the picture.
+   On a phone the picture is cropped square (a 3:2 photograph keeps two thirds of its width: photo-crop); --band-x and --band-y move the crop to the subject (object-position), and
+   --band-x-phone and --band-y-phone move it on a phone alone. It is a composed scene (data-scene="bleed", with an id):
+   the gate does not judge its composition (container-edges, row-lines, section-height: references/gate.md, the
+   composed licence) and still reads the picture's size and the caption's contrast and fit */
+main > section[data-pattern="sec-photo-band"] { padding-top: 0; }
+main > section[data-pattern="sec-photo-band"]:not(:has(.band-cap)) { padding-bottom: 0; }
+[data-pattern="sec-photo-band"] {
+  & > .band-pic { display: block; width: 100%; height: clamp(calc(var(--vh100, 100svh) * .6), 50vw, var(--vh100, 100svh)); object-fit: cover; object-position: var(--band-x, 50%) var(--band-y, 50%); }
+  & .band-cap { margin: var(--s-4) 0 0; max-width: 52ch; color: var(--muted); font-size: var(--t-small); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-photo-band"] > .band-pic { height: auto; aspect-ratio: 1; object-position: var(--band-x-phone, var(--band-x, 50%)) var(--band-y-phone, var(--band-y, 50%)); }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="table" data-pattern="sec-photo-band" data-scene="bleed" class="brand-place ground-base" aria-label="The long table">
+  <img class="band-pic" src="../photos/img/m61911937-1800.webp" srcset="../photos/img/m61911937-1200.webp 1200w, ../photos/img/m61911937-1800.webp 1800w, ../photos/img/m61911937-2400.webp 2400w" sizes="100vw" width="1800" height="1200" alt="A long dinner table set with glasses and candles, the room dark around it" loading="lazy" decoding="async">
+  <div class="wrap"><p class="band-cap">The long table on a Friday, set for twelve at seven.</p></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

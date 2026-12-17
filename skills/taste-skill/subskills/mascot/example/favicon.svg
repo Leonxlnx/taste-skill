@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- the simplified silhouette for 16 to 32 px: body, band, two eyes. No shading below 32 px. -->
+  <path d="M7 37C6 21 16 10 31 9C48 8 58 20 57 36C56 48 48 54 32 54C16 54 8 49 7 37Z" fill="#587a86"/>
+  <path d="M8 40C22 46 44 46 56 39C56 46 52 50 46 52C36 55 22 54 14 51C10 49 8 45 8 40Z" fill="#f6ead2"/>
+  <ellipse cx="24" cy="29" rx="3.6" ry="4.4" fill="#14242b"/><ellipse cx="40" cy="28" rx="3.6" ry="4.4" fill="#14242b"/>
+</svg>

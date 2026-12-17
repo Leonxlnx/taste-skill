@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-bento-hover-widens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-bento-hover-widens: four cards in two rows of two, never even: in each row one card is eight columns wide
+   and its neighbour four, set diagonally at rest (the first card of row one, the second of row two). Each card holds
+   its words on the left (the name in the display face, one line, one link) and a photograph filling the rest of
+   the card to its edges. The card under the pointer, or holding the keyboard focus, widens to the eight columns and
+   its neighbour gives way to four, so a photograph opens up when it is looked at: CSS only (flex-basis on :hover and
+   :focus-within, 520ms ease-out), both widths on the page's column lines. Under 1024px there is no hover to answer,
+   so the cards stack one per row at tablet width (words beside the photograph); on a phone the two wide cards
+   take the full width and the two narrow ones pair up between them, each photograph over its words). Fits a studio, a practice or a shop with four kinds of work, each with a strong photograph. */
+[data-pattern="sec-bento-hover-widens"] {
+  & .head { display: grid; gap: var(--s-4); }
+  & h2 { max-width: 16ch; }
+  & .head p { font-size: var(--t-lead); line-height: 1.5; color: var(--muted); max-width: 40ch; }
+  & .rows { margin-top: var(--head-gap); display: grid; gap: var(--gutter); }
+  & .row { --wide: calc((100% - 11 * var(--gutter)) / 12 * 8 + 7 * var(--gutter)); --narrow: calc((100% - 11 * var(--gutter)) / 12 * 4 + 3 * var(--gutter)); display: flex; gap: var(--gutter); }
+  & .tile { flex: 0 0 var(--narrow); min-width: 0; height: 380px; display: flex; border-radius: var(--r-lg); background: var(--surface); overflow: clip; transition: flex-basis 520ms var(--m-out-ease, cubic-bezier(.2, .7, .2, 1)); }
+  & .tile.is-wide { flex-basis: var(--wide); }
+  & .row:has(.tile:is(:hover, :focus-within)) .tile { flex-basis: var(--narrow); }
+  & .row:has(.tile:is(:hover, :focus-within)) .tile:is(:hover, :focus-within) { flex-basis: var(--wide); }
+  & .w { flex: none; width: 232px; display: flex; flex-direction: column; align-items: start; padding: var(--s-6); }
+  & h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(30px, 2.6vw, 38px); line-height: 1.05; }
+  & .w p { margin-top: var(--s-3); color: var(--muted); }
+  & .more { margin-top: auto; padding-block: 10px; margin-bottom: -10px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); }
+  & .more:hover { text-decoration-color: currentColor; }
+  & .more:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  & figure { flex: 1; min-width: 0; margin: 0; }
+  & figure img { width: 100%; height: 100%; object-fit: cover; transition: scale 900ms var(--m-out-ease, ease-out); }
+  & .tile:hover figure img { scale: 1.03; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sec-bento-hover-widens"] .tile, [data-pattern="sec-bento-hover-widens"] figure img { transition: none; }
+  [data-pattern="sec-bento-hover-widens"] .tile:hover figure img { scale: none; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-bento-hover-widens"] .rows, [data-pattern="sec-bento-hover-widens"] .row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  [data-pattern="sec-bento-hover-widens"] .tile { height: 300px; transition: none; }
+  [data-pattern="sec-bento-hover-widens"] .w { width: calc((100% + var(--s-4)) * 5 / 12 - var(--s-4)); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-bento-hover-widens"] .tile { flex-direction: column; height: auto; }
+  [data-pattern="sec-bento-hover-widens"] figure { order: -1; flex: none; aspect-ratio: 3 / 2; }
+  [data-pattern="sec-bento-hover-widens"] .w { width: auto; padding: var(--s-5); }
+  [data-pattern="sec-bento-hover-widens"] .more { margin-top: var(--s-5); }
+  [data-pattern="sec-bento-hover-widens"] .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-pattern="sec-bento-hover-widens"] .row { display: contents; }
+  [data-pattern="sec-bento-hover-widens"] .tile.is-wide { grid-column: 1 / -1; }
+  [data-pattern="sec-bento-hover-widens"] .tile:not(.is-wide) figure { aspect-ratio: 1; }
+  [data-pattern="sec-bento-hover-widens"] .tile:not(.is-wide) .w { padding: var(--s-4); }
+  [data-pattern="sec-bento-hover-widens"] .tile:not(.is-wide) h3 { font-size: 24px; }
+  [data-pattern="sec-bento-hover-widens"] .tile:not(.is-wide) p { font-size: var(--t-small); line-height: 1.45; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-bento-hover-widens" class="brand-studio ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">The rooms we redo most</h2>
+      <p data-reveal="up">One designer from the first visit to the last shelf, and a joiner we have worked with for twelve years.</p>
+    </div>
+    <div class="rows" data-reveal="stagger">
+      <div class="row">
+        <article class="tile is-wide">
+          <div class="w"><h3>Kitchens</h3><p>Cabinets drawn to the centimetre and built in six weeks.</p><a class="more" href="#kitchens">Kitchen projects</a></div>
+          <figure><img src="../photos/img/m62050585-1200.webp" srcset="../photos/img/m62050585-1200.webp 1200w, ../photos/img/m62050585-1800.webp 1800w" sizes="(max-width: 1023px) 100vw, 45vw" alt="White kitchen with black pendant lamps and two stools at the counter" loading="lazy"></figure>
+        </article>
+        <article class="tile">
+          <div class="w"><h3>Living rooms</h3><p>Light, storage, and where the sofa really goes.</p><a class="more" href="#living">Living rooms</a></div>
+          <figure><img src="../photos/img/m62125506-1200.webp" srcset="../photos/img/m62125506-1200.webp 1200w, ../photos/img/m62125506-1800.webp 1800w" sizes="(max-width: 1023px) 100vw, 45vw" alt="Bright living room with a blue sofa, a herringbone floor and tall windows" loading="lazy"></figure>
+        </article>
+      </div>
+      <div class="row">
+        <article class="tile">
+          <div class="w"><h3>Reading corners</h3><p>A chair, a lamp and shelves in the space nobody uses.</p><a class="more" href="#corners">Small rooms</a></div>
+          <figure><img src="../photos/img/m61879446-1200.webp" srcset="../photos/img/m61879446-1200.webp 1200w, ../photos/img/m61879446-1800.webp 1800w" sizes="(max-width: 1023px) 100vw, 45vw" alt="Reading corner with a bentwood armchair, a side table and a lamp" loading="lazy"></figure>
+        </article>
+        <article class="tile is-wide">
+          <div class="w"><h3>Dining rooms</h3><p>A table sized for the people you really have round.</p><a class="more" href="#dining">Dining rooms</a></div>
+          <figure><img src="../photos/img/m61754292-1200.webp" srcset="../photos/img/m61754292-1200.webp 1200w, ../photos/img/m61754292-1800.webp 1800w" sizes="(max-width: 1023px) 100vw, 45vw" alt="Wooden dining table by a curtained window under a small chandelier" loading="lazy"></figure>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

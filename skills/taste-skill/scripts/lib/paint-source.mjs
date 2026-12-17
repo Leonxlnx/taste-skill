@@ -1,0 +1,36 @@
+// Only the paint editor and opt-in --embed proofs retain previews.
+import './help.mjs';
+import { paintTools } from './paint-engine.mjs';
+import { roles } from './paint-roles.mjs';
+
+export async function measure(src) {
+  const img = new Image();
+  img.src=src;
+  await img.decode();
+  const canvas=document.createElement('canvas');
+  const w=canvas.width=112,h=canvas.height=112;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(img,0,0,w,h);
+  return {pixels:Array.from(ctx.getImageData(0,0,w,h).data),w,h};
+}
+
+export async function inspectPaint(tab,read,file) {
+  const still=await read(file);
+  const {pixels,w,h}=await tab.evaluate(measure,still.src);
+  return {still,samples:paintTools().collect(pixels,w,h)};
+}
+
+export async function paintDraws(picks,files,tab,read) {
+  if(!Array.isArray(files)||files.length<1||files.length>24)throw Error('Use one to 24 local pictures.');
+  const seen=new Map(),swatches=[];
+  const {palette}=paintTools();
+  for(const {lead,paint} of picks) {
+    const file=files[(lead||1)-1];
+    if(!file||!Object.hasOwn(roles,paint))throw Error('Check the media, lead choice and picture count.');
+    if(!seen.has(file))seen.set(file,await inspectPaint(tab,read,file));
+    const {samples,still}=seen.get(file);
+    swatches.push({palette:palette(samples,paint),still:still.src,size:still.original});
+  }
+  return swatches;
+}

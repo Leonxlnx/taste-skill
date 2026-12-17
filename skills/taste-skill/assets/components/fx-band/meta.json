@@ -1,7 +1,7 @@
 {
   "id": "fx-band",
   "name": "Divider band",
-  "for": "A short band between two sections that names the next part of the page: an eyebrow, one headline, one line and a link, with quiet topographic lines on the far side.",
+  "for": "A short band between two sections that names the next part of the page: , one line and a link, with quiet topographic lines on the far side.",
   "effects": [
     "contour-lines",
     "line-engraving",

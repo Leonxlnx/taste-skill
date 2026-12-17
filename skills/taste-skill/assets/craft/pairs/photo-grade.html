@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft pair: Stock photographs made coherent</title>
+<!-- The kit's tokens. Everything else on this page is inline: the shell first, then the pair's own styles. -->
+<link rel="stylesheet" href="../../system.css">
+<style>
+/* ---- the page around a pair (the same in every pair file) ---- */
+body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
+.craft-page { max-width: 1360px; margin: 0 auto; padding: 40px 40px 96px; font-family: var(--font-text); }
+.craft-back, .craft-file { font-size: 14px; color: var(--p-muted, #4c4c4c); margin: 0 0 32px; }
+.craft-intro { max-width: 760px; margin-bottom: 72px; }
+.craft-intro h1 { font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+.craft-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.craft-pair { margin-bottom: 24px; }
+.craft-pair + .craft-file { margin-bottom: 96px; }
+.craft-head { max-width: 760px; margin-bottom: 28px; }
+.craft-head :is(h1, h2) { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+.craft-head p { font-size: 16px; line-height: 1.5; color: var(--p-muted, #4c4c4c); margin: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pair[data-layout="stack"] { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .stage { position: relative; overflow: hidden; border-radius: 16px; }
+.pair .stage > svg { display: block; width: 100%; height: auto; }
+.pair figcaption { font-size: 14px; line-height: 1.45; color: var(--p-muted, #4c4c4c); margin-top: 12px; max-width: 60ch; }
+.pair figcaption b { color: var(--p-ink, #111); font-weight: 600; }
+.moves { margin-top: 36px; border-top: 1px solid color-mix(in oklab, var(--p-ink, #111) 12%, transparent); padding-top: 20px; }
+.moves h3 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.moves ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; counter-reset: move; }
+.moves li { font-size: 14px; line-height: 1.5; color: var(--p-muted, #4c4c4c); counter-increment: move; }
+.moves li b { display: block; color: var(--p-ink, #111); font-weight: 600; }
+.moves li b::before { content: counter(move) ". "; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .craft-page { padding: 24px 16px 64px; }
+  .pair, .moves ol { grid-template-columns: minmax(0, 1fr); }
+  .craft-intro h1 { font-size: 34px; }
+}
+</style>
+<style>
+/* ---- this pair ---- */
+[data-pair="photo-grade"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="photo-grade"] .crude .stage { background: #fff; color: #1a1a1a; padding: 40px 32px 44px; }
+[data-pair="photo-grade"] .pgx h3 { font-size: 26px; font-weight: 500; margin: 0 0 20px; }
+[data-pair="photo-grade"] .pgx ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+[data-pair="photo-grade"] .pgx img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 8px; }
+[data-pair="photo-grade"] .pgx li { font-size: 11px; color: #666; }
+[data-pair="photo-grade"] .pgx li b { display: block; margin: 8px 0 2px; font-size: 13px; color: #1a1a1a; font-weight: 500; }
+
+/* ---------- finished ---------- */
+[data-pair="photo-grade"] .finished .stage {
+  --bg: #e7e4de; --ink: #1c1b19; --muted: #5f5b55; --line: rgb(28 27 25 / .16);
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  height: 760px; background: var(--bg); color: var(--ink);
+}
+/* ONE LIGHT ACROSS A SET: tools/grade.mjs --preset neutral-match --strength 0.85 takes the colour down to 42% and
+   the contrast to 87%, so brick, cloth and table stop arguing. Then each picture gets its exposure, in stops:
+   the anvil in full sun comes down, the gilder's dark bench goes up. Judge the whites and the darkest tone side by side. */
+[data-pair="photo-grade"] .ts-grade { --grade-exposure: 1; filter: brightness(var(--grade-exposure)) saturate(0.422) contrast(0.8725); }
+[data-pair="photo-grade"] .pg-head { position: absolute; left: 56px; right: 56px; top: 56px; display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
+[data-pair="photo-grade"] .pg-head h3 { margin: 0; font: 400 60px/.96 var(--font-display); letter-spacing: -0.03em; }
+[data-pair="photo-grade"] .pg-head h3 em { font-style: italic; }
+[data-pair="photo-grade"] .pg-head p { margin: 0 0 6px; width: 330px; font-size: 15px; line-height: 1.5; }
+/* RHYTHM OF SIZES: one height, four widths (400, 296, 236, 188), four gutters of 16 px. The widest is the workshop
+   that is open today. */
+[data-pair="photo-grade"] .pg-row { position: absolute; left: 56px; right: 56px; top: 208px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 400fr 296fr 236fr 188fr; gap: 16px; }
+[data-pair="photo-grade"] .pg-row figure { margin: 0; height: 416px; overflow: hidden; border-radius: 3px; background: #cfcac2; }
+/* CROP FOR THE SUBJECT: each crop is placed on the tool, the hands or the kettle, not on the picture's centre */
+[data-pair="photo-grade"] .pg-row img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-pair="photo-grade"] .pg-row b { display: block; margin: 14px 0 2px; font: 400 24px/1.1 var(--font-display); letter-spacing: -0.015em; }
+[data-pair="photo-grade"] .pg-row span { display: block; font-size: 14px; line-height: 1.4; color: var(--muted); }
+[data-pair="photo-grade"] .pg-row i { font-style: normal; color: var(--ink); }
+
+@media (max-width: 900px) {
+  [data-pair="photo-grade"] .pgx ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-pair="photo-grade"] .finished .stage { height: auto; padding: 24px 16px 28px; }
+  [data-pair="photo-grade"] .pg-head, [data-pair="photo-grade"] .pg-row { position: static; }
+  [data-pair="photo-grade"] .pg-head { display: block; }
+  [data-pair="photo-grade"] .pg-head h3 { font-size: 40px; margin-bottom: 12px; }
+  [data-pair="photo-grade"] .pg-head p { width: auto; margin-bottom: 20px; }
+  /* the phone keeps the rhythm in two rows: wide and narrow, then narrow and wide */
+  [data-pair="photo-grade"] .pg-row { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px 10px; }
+  [data-pair="photo-grade"] .pg-row li:nth-child(1), [data-pair="photo-grade"] .pg-row li:nth-child(4) { grid-column: span 3; }
+  [data-pair="photo-grade"] .pg-row li:nth-child(2), [data-pair="photo-grade"] .pg-row li:nth-child(3) { grid-column: span 2; }
+  [data-pair="photo-grade"] .pg-row figure { height: 230px; }
+  [data-pair="photo-grade"] .pg-row b { font-size: 20px; }
+  [data-pair="photo-grade"] .pg-row span { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<main class="craft-page">
+  <p class="craft-back"><a href="../index.html">All pairs</a> · moves named as in <a href="../../../references/craft.md">references/craft.md</a></p>
+<article class="craft-pair" data-pair="photo-grade" id="photo-grade">
+  <header class="craft-head">
+    <h1>Stock photographs made coherent</h1>
+    <p>A yard of four workshops has no photographs of its own yet, only four library pictures from four cameras. The crude version shows them as they come, in four equal boxes. The finished version puts one grade on all four, sets each one's exposure, crops them to one height in four widths, and writes each trade under its picture.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<div class="pgx">
+  <h3>Our workshops</h3>
+  <ul>
+    <li><img src="../../photos/img/m162973523-1200.webp" width="1200" height="1600" alt="Hands gilding a book spine"><b>Bindery</b>Books bound and repaired</li>
+    <li><img src="../../photos/img/m130857602-1200.webp" width="1200" height="902" alt="An anvil in a forge"><b>Smithy</b>Knives, hooks and gates</li>
+    <li><img src="../../photos/img/m117663639-1200.webp" width="1200" height="900" alt="A bicycle chain on a cassette"><b>Bike repair</b>Repairs while you wait</li>
+    <li><img src="../../layout/img/photo-c96.jpg" width="1920" height="1278" alt="A pour-over seen from above"><b>Coffee bar</b>Filter coffee and cake</li>
+  </ul>
+</div>
+      </div>
+      <figcaption><b>As built.</b> The project rows of a studio test page (round 6) and the photograph boxes of a café test page (round 8), rebuilt with four library photographs as they come: orange brick, a pink blur, navy cloth and a pale table in equal boxes with rounded corners.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<div class="pg-head">
+  <h3>Four workshops,<br><em>one</em> yard.</h3>
+  <p>Behind the gate at Brunnenstraße 9 four trades share a courtyard. Each is open on its own days; on Saturdays all four are.</p>
+</div>
+
+<!-- one height, four widths, one grade; each picture's exposure is set on the picture -->
+<ul class="pg-row">
+  <li><figure><img class="ts-grade" style="--grade-exposure: 1.15; object-position: 60% 62%;" src="../../photos/img/m162973523-2400.webp" width="2400" height="3200" alt="A bookbinder's hands gilding the bands on the spine of a leather book"></figure><b>Bindery</b><span>Books bound, repaired and gilded by hand. <i>Open today until 18.</i></span></li>
+  <li><figure><img class="ts-grade" style="--grade-exposure: .9; object-position: 58% 50%;" src="../../photos/img/m130857602-1800.webp" width="1800" height="1352" alt="An anvil wrapped in a chain on an oak block in a forge"></figure><b>Smithy</b><span>Knives, hooks and garden gates. Thursday to Saturday.</span></li>
+  <li><figure><img class="ts-grade" style="--grade-exposure: .96; object-position: 30% 100%;" src="../../photos/img/m117663639-2400.webp" width="2400" height="1800" alt="A worn chain on a seven-speed cassette"></figure><b>Bike repair</b><span>While you wait, most days.</span></li>
+  <li><figure><img class="ts-grade" style="--grade-exposure: .9; object-position: 47% 50%;" src="../../layout/img/photo-c96.jpg" width="1920" height="1278" alt="Water poured from a copper kettle into a pour-over dripper"></figure><b>Coffee bar</b><span>Filter and cake, daily from 9.</span></li>
+</ul>
+      </div>
+      <figcaption><b>Finished.</b> The same content, composed with the moves below. Photographs, adapted (one colour grade): four authors, all CC0, Wikimedia Commons.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>One light across a set</b> One grade from <code>tools/grade.mjs</code> (neutral-match at 0.85) on all four: colour down to 42%, contrast to 87%. Then exposure for each: the anvil in sun down a sixth of a stop, the gilder's bench up a fifth. Brick, navy cloth, a pink blur and a pale table now read as one place.</li>
+<li><b>Rhythm of sizes</b> One height of 416 px in four widths: 400, 296, 236 and 188 px. The widest is the workshop that is open today. The crude half has four equal boxes.</li>
+<li><b>Crop for the subject</b> Each crop is placed on the hands, the anvil's horn, the chain or the kettle. A narrow crop also removes most of what made the pictures differ: the sunlit wall, the blurred street.</li>
+<li><b>Direct labels</b> Each trade is named under its own picture with what it makes and when it is open, on one baseline.</li>
+<li><b>Display setting</b> The heading at 60 px, leading 0.96, one word in italic; names at 24 px, text at 14 px.</li>
+<li><b>Negative space as a shape</b> The heading and the paragraph close the field above the row from both sides; the row ends on the section's margins.</li>
+    </ol>
+  </section>
+</article>
+</main>
+</body>
+</html>

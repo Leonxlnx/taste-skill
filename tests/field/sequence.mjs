@@ -1,0 +1,60 @@
+// node tests/field/sequence.mjs [--check]
+// Keep the task path and seed fixed. Inspect rendered order separately from
+// plan variety. This checks structure in the plans, not finished site quality.
+import assert from 'node:assert/strict';
+import { route } from '../../skills/taste-skill/scripts/lib/story-routes.mjs';
+import { composition, patterns } from '../../skills/taste-skill/scripts/lib/story-sequence.mjs';
+
+// One real task for each distinct path. The source string is only a seed prefix.
+const paths={
+  product:{use:'consequence',finish:'finish',print:'publication'},
+  software:{edit:'time-cost',relay:'handoff',decide:'decision'},
+  portfolio:{projects:'built',editRoom:'sequence',time:'reel'},
+  place:{visit:'threshold',stay:'stay',event:'calendar',service:'repair',exhibition:'scale'},
+  site:{learn:'learning',listen:'audio',make:'process-led',explore:'friction',read:'research'}
+};
+function profile([,,wide,phone]){
+  const order=[...new Set(phone.replace(/[./]/g,''))].join('');
+  const start='WD'.includes(order[0])?'image':order[0]==='L'?'records':'text';
+  const lines=wide.split('/');
+  const side=lines.some(r=>/[WD]/.test(r)&&/[TCEAL]/.test(r));
+  const span=s=>Math.max(...lines.map(r=>[...r].filter(c=>c===s).length));
+  const size=order.includes('W')?Math.max(span('W'),span('D')):order.includes('L')?'list':'text';
+  return {wide,phone,start,side,size,order};
+}
+const shapes=Object.fromEntries(Object.entries(patterns).map(([k,v])=>[k,profile(v)]));
+const used=new Set();
+let plans=0,leastWide=256,leastPhone=256;
+const counts={sideBySide3:0,phoneStart4:0,size3:0,phoneTwins:0,headingSeam:0};
+for(const [kind,tasks] of Object.entries(paths)){
+  for(const [name,task] of Object.entries(tasks)){
+    const parts=route(kind,task);
+    const wide=new Set(),phone=new Set();
+    for(let seed=0;seed<256;seed++){
+      const rows=composition(parts,'study-'+name,seed).slice(1).map(({pattern})=>{
+        used.add(pattern);
+        return shapes[pattern];
+      });
+      // Ignore mirror choices, color and content when counting full plans.
+      plans++;
+      wide.add(rows.map(r=>r.wide).join('|'));
+      phone.add(rows.map(r=>r.phone).join('|'));
+      const streak=(n,prop,filter=()=>true)=>rows.some((r,i)=>
+        i>=n-1&&filter(r)&&rows.slice(i-n+1,i).every(p=>p[prop]===r[prop]));
+      if(streak(3,'side',r=>r.side))counts.sideBySide3++;
+      if(streak(4,'start'))counts.phoneStart4++;
+      if(streak(3,'size'))counts.size3++;
+      if(streak(2,'phone'))counts.phoneTwins++;
+      if(rows.some((r,i)=>i&&r.order.startsWith('T')&&rows[i-1].order.endsWith('T')))counts.headingSeam++;
+    }
+    leastWide=Math.min(leastWide,wide.size);
+    leastPhone=Math.min(leastPhone,phone.size);
+  }
+}
+console.table({plans,layouts:used.size,leastWide,leastPhone,...counts});
+if(process.argv.includes('--check')){
+  // Leave headroom for new shapes and intentional repeats.
+  assert(leastWide>=200&&leastPhone>=200,'Too few distinct page plans for one task');
+  assert.deepEqual(used,new Set(Object.keys(patterns)));
+  for(const [k,n] of Object.entries(counts))assert(n<plans/100,k+' repeats across '+n+' plans');
+}

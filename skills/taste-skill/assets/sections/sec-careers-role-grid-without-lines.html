@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-careers-role-grid-without-lines</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-careers-role-grid-without-lines: a centred heading and one line, then the open roles as a loose grid of three
+   columns with no boxes and no rules: over each title the department in the quiet ink, the title as the link in the
+   display face, under it the place. Space does the separating (56px between rows). The whole cell is the link. Two
+   columns from 640, one on a phone, where department and place share a line in two fixed columns. */
+[data-pattern="sec-careers-role-grid-without-lines"] {
+  & .head { display: grid; justify-items: center; text-align: center; gap: var(--s-5); margin-bottom: var(--s-8); }
+  & h2 { max-width: 14ch; }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 38ch; }
+  & .roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--head-gap) var(--gutter); margin: 0; padding: 0; list-style: none; }
+  & .roles a { display: grid; gap: var(--s-2); justify-items: start; color: inherit; text-decoration: none; }
+  & .roles span { color: var(--muted); font-size: var(--t-small); }
+  & .roles b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(22px, 2vw, 28px); line-height: 1.15; letter-spacing: var(--display-tracking); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: .18em; transition: text-decoration-color var(--m-state) var(--m-ease); }
+  & .roles a:hover b { text-decoration-color: currentColor; }
+  & .roles a:focus-visible { outline: 2px solid var(--action); outline-offset: 6px; border-radius: var(--r-sm); }
+  & .foot { margin-top: var(--s-8); text-align: center; color: var(--muted); }
+  & .foot a { color: var(--ink); }
+}
+@media (max-width: 1023px) { [data-pattern="sec-careers-role-grid-without-lines"] .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) {
+  [data-pattern="sec-careers-role-grid-without-lines"] .head { justify-items: start; text-align: left; margin-bottom: var(--head-gap); }
+  [data-pattern="sec-careers-role-grid-without-lines"] .roles { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-5); }
+  [data-pattern="sec-careers-role-grid-without-lines"] .roles a { grid-template-columns: 88px minmax(0, 1fr); gap: var(--s-1) 0; }
+  [data-pattern="sec-careers-role-grid-without-lines"] .roles b { order: -1; grid-column: 1 / -1; }
+  [data-pattern="sec-careers-role-grid-without-lines"] .foot { text-align: left; margin-top: var(--s-7); }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="work-here" data-pattern="sec-careers-role-grid-without-lines" data-align="centre" class="brand-sw ground-base">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Nine places at the table</h2>
+      <p data-reveal="up">Four-day weeks, staff meal at four, tips shared evenly.</p>
+    </div>
+    <ul class="roles" data-reveal="stagger">
+      <li><a href="#work-here"><span>Kitchen</span><b>Sous chef</b><span>Hackney</span></a></li>
+      <li><a href="#work-here"><span>Kitchen</span><b>Pastry cook</b><span>Hackney</span></a></li>
+      <li><a href="#work-here"><span>Floor</span><b>Restaurant manager</b><span>Peckham</span></a></li>
+      <li><a href="#work-here"><span>Floor</span><b>Sommelier</b><span>Hackney</span></a></li>
+      <li><a href="#work-here"><span>Bakery</span><b>Night baker</b><span>Peckham</span></a></li>
+      <li><a href="#work-here"><span>Bakery</span><b>Counter lead</b><span>Peckham</span></a></li>
+      <li><a href="#work-here"><span>Office</span><b>Bookkeeper, three days</b><span>Hackney</span></a></li>
+      <li><a href="#work-here"><span>Floor</span><b>Weekend host</b><span>Peckham</span></a></li>
+      <li><a href="#work-here"><span>Kitchen</span><b>Kitchen porter</b><span>Hackney</span></a></li>
+    </ul>
+    <p class="foot" data-reveal="up">Nothing that fits? <a href="#work-here">Send an open application</a></p>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

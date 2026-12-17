@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-journal-topic-rows</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-journal-topic-rows: the journal sorted by topic, the way a large magazine fronts its sections. Each row: the
+   topic's name in the display face at about 40px with a small chevron, in the first of four equal cells (columns 1-3),
+   linking to the topic; three stories in the other three cells, each a 16:9 photograph, a headline at the item size and the byline with its reading time.
+   Rows 64px apart, parted by space alone. A topic needs three stories. On a phone the topic name sits over a row of
+   its three stories that scrolls sideways by touch and snaps (the kit's .item-row rail), each story ten columns wide. */
+[data-pattern="sec-journal-topic-rows"] {
+  & .topics { display: grid; gap: var(--s-8); }
+  & .topic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .topic h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(28px, 1.6vw + 17px, 40px); line-height: 1.1; }
+  & .topic h3 a { display: inline-flex; align-items: center; gap: var(--s-2); color: inherit; text-decoration: none; }
+  & .topic h3 svg { width: 22px; height: 22px; flex: none; transition: transform var(--m-in) var(--m-ease); }
+  & .topic h3 a:hover svg { transform: translateX(4px); }
+  & .item-row { display: contents; list-style: none; margin: 0; padding: 0; }
+  & .item-row > li { display: grid; }
+  & article { position: relative; display: grid; gap: var(--s-2); align-content: start; }
+  & .pic { margin: 0 0 var(--s-2); aspect-ratio: 16 / 9; overflow: clip; border-radius: var(--r-sm); background: var(--surface); }
+  & .pic img { width: 100%; height: 100%; object-fit: cover; }
+  & h4 { font-family: var(--font-text); font-size: var(--t-h3); font-weight: 500; line-height: 1.3; letter-spacing: 0; }
+  & h4 a { color: inherit; text-decoration: none; }
+  & h4 a::after { content: ""; position: absolute; inset: 0; }
+  & article:hover h4 a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  & .by { color: var(--muted); font-size: var(--t-label); font-weight: 500; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-journal-topic-rows"] .topic { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [data-pattern="sec-journal-topic-rows"] .topic h3 { grid-column: 1 / -1; margin-bottom: var(--s-2); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-journal-topic-rows"] {
+    & .topics { gap: var(--s-7); }
+    & .topic { display: block; }
+    & .topic h3 { margin-bottom: var(--s-4); }
+    & .item-row { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 11 * var(--gutter)) / 12 * 10 + 9 * var(--gutter)); gap: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); scroll-padding-inline: var(--gut); }
+    & .item-row::-webkit-scrollbar { display: none; }
+    & .item-row > li { scroll-snap-align: start; }
+    & h4 { font-size: var(--t-body); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-journal-topic-rows" class="brand-studio ground-base">
+<div class="wrap">
+  <h2 data-reveal="lines">Read by room</h2>
+  <div class="topics">
+    <div class="topic">
+      <h3 data-reveal="up"><a href="#small-rooms">Small rooms<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></h3>
+      <ul class="item-row" data-reveal="stagger">
+        <li><article>
+          <figure class="pic m-zoom"><img src="../photos/img/m61681665-1200.webp" srcset="../photos/img/m61681665-1200.webp 1200w, ../photos/img/m61681665-1800.webp 1800w" sizes="(max-width: 639px) 80vw, 26vw" alt="A white loft corner with a grey sofa, a round coffee table and a tall window" loading="lazy"></figure>
+          <h4><a href="#sofa-three-metres">A sofa for a three-metre wall</a></h4>
+          <span class="by">Ines Moreau, 6 min</span>
+        </article></li>
+        <li><article>
+          <figure class="pic m-zoom"><img src="../photos/img/m61682828-1200.webp" srcset="../photos/img/m61682828-1200.webp 1200w, ../photos/img/m61682828-1800.webp 1800w" sizes="(max-width: 639px) 80vw, 26vw" alt="A white dining corner with a round table, black chairs and wall shelves" loading="lazy"></figure>
+          <h4><a href="#one-round-table">One round table, four uses</a></h4>
+          <span class="by">Tom Akers, 4 min</span>
+        </article></li>
+        <li><article>
+          <figure class="pic m-zoom"><img src="../photos/img/m61879446-1200.webp" srcset="../photos/img/m61879446-1200.webp 1200w, ../photos/img/m61879446-1800.webp 1800w" sizes="(max-width: 639px) 80vw, 26vw" alt="A reading corner with a bentwood armchair, a side table and a lamp" loading="lazy"></figure>
+          <h4><a href="#reading-chair">Where the reading chair goes</a></h4>
+          <span class="by">Ines Moreau, 5 min</span>
+        </article></li>
+      </ul>
+    </div>
+    <div class="topic">
+      <h3 data-reveal="up"><a href="#kitchens">Kitchens<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></h3>
+      <ul class="item-row" data-reveal="stagger">
+        <li><article>
+          <figure class="pic m-zoom"><img src="../photos/img/m62050585-1200.webp" srcset="../photos/img/m62050585-1200.webp 1200w, ../photos/img/m62050585-1800.webp 1800w" sizes="(max-width: 639px) 80vw, 26vw" alt="A white kitchen with black pendant lamps and two stools at the counter" loading="lazy"></figure>
+          <h4><a href="#counter-stools">Counter stools that tuck away</a></h4>
+          <span class="by">Lene Park, 3 min</span>
+        </article></li>
+        <li><article>
+          <figure class="pic m-zoom"><img src="../photos/img/m61754292-1200.webp" srcset="../photos/img/m61754292-1200.webp 1200w, ../photos/img/m61754292-1800.webp 1800w" sizes="(max-width: 639px) 80vw, 26vw" alt="A wooden dining table by a curtained window under a small chandelier" loading="lazy"></figure>
+          <h4><a href="#table-for-six">Choosing a table for six</a></h4>
+          <span class="by">Tom Akers, 7 min</span>
+        </article></li>
+        <li><article>
+          <figure class="pic m-zoom"><img src="../photos/img/m61803613-1200.webp" srcset="../photos/img/m61803613-1200.webp 1200w, ../photos/img/m61803613-1800.webp 1800w" sizes="(max-width: 639px) 80vw, 26vw" alt="A white table with two potted succulents and a cup of pencils before a grey sofa" loading="lazy"></figure>
+          <h4><a href="#table-as-desk">The table that is also a desk</a></h4>
+          <span class="by">Lene Park, 4 min</span>
+        </article></li>
+      </ul>
+    </div>
+    <div class="topic">
+      <h3 data-reveal="up"><a href="#light">Light<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></h3>
+      <ul class="item-row" data-reveal="stagger">
+        <li><article>
+          <figure class="pic m-zoom"><img src="../photos/img/m61845505-1200.webp" srcset="../photos/img/m61845505-1200.webp 1200w, ../photos/img/m61845505-1800.webp 1800w" sizes="(max-width: 639px) 80vw, 26vw" alt="A patterned mid-century armchair beside a floor lamp in a white room" loading="lazy"></figure>
+          <h4><a href="#lamp-by-chair">A lamp for every armchair</a></h4>
+          <span class="by">Ines Moreau, 5 min</span>
+        </article></li>
+        <li><article>
+          <figure class="pic m-zoom"><img src="../photos/img/m62118191-1200.webp" srcset="../photos/img/m62118191-1200.webp 1200w, ../photos/img/m62118191-1800.webp 1800w" sizes="(max-width: 639px) 80vw, 26vw" alt="A black floor lamp against a sage green wall" loading="lazy"></figure>
+          <h4><a href="#low-ceilings">Floor lamps for low ceilings</a></h4>
+          <span class="by">Tom Akers, 4 min</span>
+        </article></li>
+        <li><article>
+          <figure class="pic m-zoom"><img src="../photos/img/m61802737-1200.webp" srcset="../photos/img/m61802737-1200.webp 1200w, ../photos/img/m61802737-1800.webp 1800w" sizes="(max-width: 639px) 80vw, 26vw" alt="A pale desk with a black wall lamp and cards on a leaning ladder" loading="lazy"></figure>
+          <h4><a href="#desk-light">Desk light without the glare</a></h4>
+          <span class="by">Lene Park, 3 min</span>
+        </article></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

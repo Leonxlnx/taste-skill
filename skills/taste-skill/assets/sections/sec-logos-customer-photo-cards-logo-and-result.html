@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-logos-customer-photo-cards-logo-and-result</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-logos-customer-photo-cards-logo-and-result: a heading, then four tall photograph cards on three columns each, 24px apart:
+   each card is a customer's own place, filling the card at 3:4, with the customer's name in its lettering in white at
+   the top left and, on a dark fade at the foot, the one result they got and who says so. Proof as four places a
+   visitor can picture, in place of a grey logo row. Cards arrive in turn (data-reveal="stagger"); the picture grows
+   a little under the pointer (.m-zoom). The second and fourth cards turn the card over (.res.at-top): the result at
+   the top and the name at the foot, so the row reads in a zigzag and no two neighbours are drawn alike. Two across
+   at 4:3 under 1024px, one column at 4:3 on a phone. Photographs from the customers; results of four to seven words. */
+[data-pattern="sec-logos-customer-photo-cards-logo-and-result"] {
+  & .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
+  & .cards li { position: relative; aspect-ratio: 3 / 4; border-radius: var(--r-md); overflow: clip; background: #1a1714; color: #fff; display: flex; flex-direction: column; justify-content: space-between; padding: var(--s-5); }
+  & .cards img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .cards li::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(16 13 10 / .66), transparent 30%, transparent 48%, rgb(16 13 10 / .6) 72%, rgb(16 13 10 / .88)); z-index: 1; }
+  & .cards li:has(.at-top) { flex-direction: column-reverse; }
+  & .cards li:has(.at-top)::before { background: linear-gradient(rgb(16 13 10 / .88), rgb(16 13 10 / .6) 28%, transparent 52%, transparent 70%, rgb(16 13 10 / .66)); }
+  & .name, & .res { position: relative; z-index: 2; }
+  & .name { font-size: calc(var(--n, 24px) * var(--k, 1)); line-height: 1; white-space: nowrap; }
+  & .res b { display: block; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: 26px; line-height: 1.14; text-wrap: balance; }
+  & .res span { display: block; margin-top: var(--s-3); font-size: var(--t-small); color: rgb(255 255 255 / .86); }
+  & .w1 { font-family: "Fraunces", serif; font-weight: 600; letter-spacing: -.02em; }
+  & .w2 { font-family: "Archivo", sans-serif; font-weight: 800; font-stretch: 70%; text-transform: uppercase; letter-spacing: .02em; }
+  & .w3 { font-family: "Instrument Serif", serif; font-style: italic; --k: 1.18; }
+  & .w4 { font-family: "Inter Tight", sans-serif; font-weight: 600; letter-spacing: -.04em; }
+  & .w5 { font-family: "Figtree", sans-serif; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; --k: .74; }
+  & .w6 { font-family: "Geist", sans-serif; font-weight: 500; letter-spacing: -.05em; }
+}
+@media (max-width: 1023px) { [data-pattern="sec-logos-customer-photo-cards-logo-and-result"] { & .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } & .cards li { aspect-ratio: 4 / 3; } } }
+@media (max-width: 639px) {
+  [data-pattern="sec-logos-customer-photo-cards-logo-and-result"] { & .cards { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); } & .cards li { aspect-ratio: 4 / 3; } & .res b { font-size: 22px; } }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-logos-customer-photo-cards-logo-and-result" class="brand-sw ground-base">
+  <div class="wrap">
+    <h2 data-reveal="lines">Small firms that close on time</h2>
+    <ul class="cards" data-reveal="stagger">
+      <li class="m-zoom"><img src="../photos/img/m61684273-1200.webp" alt="A timber workshop with benches and bent wooden hoops hanging"><span class="name w6">oakline</span><div class="res"><b>March closed in four days</b><span>Maria Sandoval, finance lead</span></div></li>
+      <li class="m-zoom"><img src="../photos/img/m62280658-1200.webp" alt="Loaves resting on the wooden shelves of a bakery rack"><span class="name w1">Morrow &amp; Co</span><div class="res at-top"><b>Nine shops, one set of books</b><span>Ella Whitford, owner</span></div></li>
+      <li class="m-zoom"><img src="../photos/img/m61709164-1200.webp" alt="A bright café corner with a grey banquette and small tables"><span class="name w3">Brightwater</span><div class="res"><b>No Sunday evenings on VAT</b><span>Lucy Marsh, co-founder</span></div></li>
+      <li class="m-zoom"><img src="../photos/img/m115202838-1200.webp" alt="Barber chairs, tall mirrors and potted plants on a concrete floor"><span class="name w2">Nordvik</span><div class="res at-top"><b>Three chairs to three shops</b><span>Jens Holm, founder</span></div></li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

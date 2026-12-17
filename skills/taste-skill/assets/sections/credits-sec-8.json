@@ -1,0 +1,53 @@
+{
+ "note": "Credits for the kit photographs the sec-8 sections show that credits.json lacks; folded into credits.json with the manifests.",
+ "photos": [
+  {
+   "file": "../photos/img/m61755721-1200.webp",
+   "by": "Michael Browning",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m116671235-1200.webp",
+   "by": "Mostafameraji",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61806201-1200.webp",
+   "by": "Annie Spratt",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61879398-1200.webp",
+   "by": "Rhema Kallianpur",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61778311-1200.webp",
+   "by": "Lizzie",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61850868-1200.webp",
+   "by": "Hans Vivek",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m95139212-1200.webp",
+   "by": "Drew Coffman",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61714348-1200.webp",
+   "by": "Matt Hoffman",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

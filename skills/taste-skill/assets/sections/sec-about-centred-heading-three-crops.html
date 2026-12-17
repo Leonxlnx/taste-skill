@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-about-centred-heading-three-crops</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-about-centred-heading-three-crops: a centred heading over one row of three unlike crops. The h2 (two lines),
+   one sentence and a button stand centred; under them three photographs of one height on the wrap lines, in three
+   widths: the room wide on columns 1-6, a detail as a narrow upright sliver on columns 7-8, and a tall crop on
+   columns 9-12. The unequal widths are the point: the same three photographs at equal size would be the most
+   common about there is. On a phone the wide photograph runs across, and the sliver and the tall crop stand side
+   by side under it at one height. */
+[data-pattern="sec-about-centred-heading-three-crops"] {
+  & .head { display: grid; gap: var(--s-5); justify-items: center; text-align: center; margin-bottom: var(--head-gap); }
+  & .head h2 { margin: 0; max-width: 14ch; }
+  & .head p { margin: 0; color: var(--muted); max-width: 40ch; }
+  & .head .btn { margin: 0; }
+  & .crops { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+  & .crops li { position: relative; height: clamp(320px, 34vw, 480px); overflow: clip; border-radius: var(--r-sm); }
+  & .crops li:nth-child(1) { grid-column: span 6; }
+  & .crops li:nth-child(2) { grid-column: span 2; }
+  & .crops li:nth-child(3) { grid-column: span 4; }
+  & .crops img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-about-centred-heading-three-crops"] {
+    & .crops { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s-3); }
+    & .crops li { height: 260px; }
+    & .crops li:nth-child(1) { grid-column: 1 / -1; height: auto; aspect-ratio: 3 / 2; }
+    & .crops li:nth-child(2), & .crops li:nth-child(3) { grid-column: auto; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="cellar" data-pattern="sec-about-centred-heading-three-crops" data-align="centre" class="brand-place ground-base">
+<div class="wrap">
+  <div class="head">
+    <h2 data-reveal="lines">A cellar under the old square</h2>
+    <p data-reveal="up">Forty seats, one long table and the wines of eleven growers we know by name.</p>
+    <a class="btn btn--secondary" href="#cellar" data-reveal="up">Book the long table</a>
+  </div>
+  <ul class="crops" role="list" data-reveal="stagger">
+    <li><img src="../photos/img/m61911937-1800.webp" srcset="../photos/img/m61911937-1200.webp 1200w, ../photos/img/m61911937-1800.webp 1800w" sizes="(max-width: 767px) 100vw, 50vw" alt="A long dinner table of glasses and candles in a restaurant" loading="lazy"></li>
+    <li><img src="../photos/img/m45733870-1200.webp" sizes="(max-width: 767px) 100vw, 60vw" alt="Oak wine barrels stacked in a cellar" loading="lazy"></li>
+    <li><img src="../photos/img/m61843796-1200.webp" sizes="(max-width: 767px) 110vw, 60vw" alt="Empty wine and water glasses on a white tablecloth in a dark room" loading="lazy"></li>
+  </ul>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

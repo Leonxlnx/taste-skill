@@ -4,6 +4,12 @@ A page that names a tool shows that tool's real logo, in its own colours. A file
 carries the Google Docs icon, a Word file the Word file icon. Never draw a look-alike, never put a letter in a
 circle or a generic page glyph where a real icon exists. A fictional client's own mark is designed, never borrowed.
 
+Colour belongs to real logos only. Every other icon (a feature, a list item, a tab, a row inside a product view,
+a phone's tab bar) is one colour, the ink or the accent, from one set (`ui`, lucide) at one stroke width
+(1.5 to 2 px at 24): never a green, an orange and a blue tile side by side, never a tinted square per item. Put
+`data-logo` on a real logo you inline as SVG (an `img` from `icons.mjs` already counts as one); the gate FAILs a
+section or product view whose other small icons carry three hues or more (`icon-rainbow`).
+
 `scripts/icons.mjs` is the one resolver. Pages, `diagram.js` and every other part read the SVG files it writes;
 nothing fetches, tints or judges an icon at runtime, and no page calls a CDN for an icon.
 

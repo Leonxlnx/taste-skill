@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-team-address-subhead-small-photos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-team-address-subhead-small-photos: the people and the door they work behind. The h2 at columns 1-6 and one line
+   at columns 7-12 beside its first line; then the street address set large in the display face as the subhead; then the
+   four people on columns 1, 4, 7 and 10: each a small 3:4 photograph of their hands at work with the name, what they
+   do and a link that books with that person beside it, top-aligned. On a phone two people a row, the photograph
+   above the words. */
+[data-pattern="sec-team-address-subhead-small-photos"] {
+  & .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .top h2 { grid-column: 1 / span 6; }
+  & .top p { grid-column: 7 / span 6; margin: 0; padding-top: var(--s-3); color: var(--muted); max-width: 36ch; }
+  & .addr { margin: var(--s-9) 0 0; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(24px, 2.2vw, 32px); line-height: 1.2; }
+  & .addr span { color: var(--muted); }
+  & .crew { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  & .crew li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); column-gap: var(--s-4); align-items: start; }
+  & .crew figure { margin: 0; aspect-ratio: 3 / 4; overflow: clip; border-radius: var(--r-sm); background: var(--surface); }
+  & .crew img { width: 100%; height: 100%; object-fit: cover; transition: scale 900ms var(--m-out-ease); }
+  & .crew li:hover img { scale: 1.04; }
+  & .who { display: grid; gap: 2px; justify-items: start; }
+  & .who b { font-weight: 500; }
+  & .who span { color: var(--muted); font-size: var(--t-small); }
+  & .who a { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--s-2); color: var(--ink); font-weight: 500; font-size: var(--t-small); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sec-team-address-subhead-small-photos"] .crew li:hover img { scale: none; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-team-address-subhead-small-photos"] {
+    & .top h2 { grid-column: 1 / span 6; }
+    & .top p { grid-column: 7 / span 6; }
+    & .crew { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-7); }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-team-address-subhead-small-photos"] {
+    & .top { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+    & .top h2, & .top p { grid-column: 1; }
+    & .addr { margin-top: var(--s-8); }
+    & .crew { column-gap: var(--gutter); }
+    & .crew li { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-3); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="barbers" data-pattern="sec-team-address-subhead-small-photos" class="brand-service ground-base">
+<div class="wrap">
+  <div class="top">
+    <h2 data-reveal="lines">Four chairs, four barbers</h2>
+    <p data-reveal="up">Book the barber you want; each one keeps their own diary.</p>
+  </div>
+  <p class="addr" data-reveal="up">Kloostergang 12, <span>by the old canal</span></p>
+  <ul class="crew" role="list" data-reveal="stagger">
+    <li>
+      <figure><img src="../photos/img/m116671231-1200.webp" alt="A clipper running over a comb at the nape of a client's neck" loading="lazy"></figure>
+      <p class="who"><b>Ali Demir</b><span>Fades and tapers</span><a class="m-line" href="#barbers">Book with Ali</a></p>
+    </li>
+    <li>
+      <figure><img src="../photos/img/m116533686-1200.webp" alt="Scissors cutting a section of dark hair held between two fingers" loading="lazy"></figure>
+      <p class="who"><b>Femke Vos</b><span>Scissor cuts</span><a class="m-line" href="#barbers">Book with Femke</a></p>
+    </li>
+    <li>
+      <figure><img src="../photos/img/m116671235-1200.webp" alt="Scissors trimming a beard while the client looks away" loading="lazy"></figure>
+      <p class="who"><b>Ruben Mol</b><span>Beards and shaves</span><a class="m-line" href="#barbers">Book with Ruben</a></p>
+    </li>
+    <li>
+      <figure><img src="../photos/img/m116533190-1200.webp" alt="A barber running a clipper up the back of a client's head" loading="lazy"></figure>
+      <p class="who"><b>Sanne Kok</b><span>Children's cuts</span><a class="m-line" href="#barbers">Book with Sanne</a></p>
+    </li>
+  </ul>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

@@ -22,7 +22,7 @@
                         Live, the stage carries data-edge-free (the layout check skips a held stage: it is one screen of a two-screen section and its pieces move);
                         at rest the attribute goes and the finished composition is checked like any section.
                         Returns { ctx, p, refresh(), at(p), destroy() }.
-  ready()               fonts and the scenes' pictures decoded, then every live scene measured again.
+  ready()               fonts and the scenes' pictures (a lazy one fetched at once) decoded, then every live scene measured again.
   seg(p, a, b, e)       0 before a, 1 after b, eased between (linear without e): every frame is built from it.
   track(p, keys, e)     a value keyframed as [[p, v], ...].
   ease                  linear, in, out, inOut, in2, out2, out5, quint, expo, back, outBack, smooth(t), smoothstep(a, b, x)
@@ -140,12 +140,17 @@ export function scene(root, spec = {}) {
     } else ctx.v = 0;
     if (p !== target) raf = requestAnimationFrame(step); else last = 0;
   };
-  const tick = () => { if (!live) return; target = progress(); if (!raf && (target !== shown || shown < 0)) raf = requestAnimationFrame(step); };
+  // while the stage is held, <html data-sc-held>: the bars that ride over the page (the kit's booking bar under the nav)
+  // step aside so they never cover the scene's words (scenes.css; r13 Osteria Lume: the riding bar over the relay's names)
+  let heldNow = false;
+  const held = on => { if (on !== heldNow) { heldNow = on; document.documentElement.toggleAttribute('data-sc-held', on); } };
+  const tick = () => { if (!live) return; target = progress(); held(window.scrollY >= top - 1 && window.scrollY <= top + range + 1); if (!raf && (target !== shown || shown < 0)) raf = requestAnimationFrame(step); };
   const onScroll = () => { if (near) tick(); };
   const remeasure = () => { try { spec.measure && spec.measure(ctx); } catch (e) { console.error('scene measure', root.dataset.bigScene, e); } };
   const onResize = () => { if (!live) return; measure(); remeasure(); shown = -1; tick(); };
 
   const toRest = () => {
+    held(false);
     if (live) { live = false; window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onResize); if (raf) cancelAnimationFrame(raf); raf = 0; }
     root.classList.remove('is-live'); root.classList.add('is-rest');
     root.style.removeProperty('--sc-hold'); root.style.removeProperty('--p');
@@ -183,7 +188,7 @@ export function scene(root, spec = {}) {
   // the stage runs only while the section is within a screen of the viewport; spec.near hears both edges
   const io = new IntersectionObserver(es => {
     const was = near; near = es[es.length - 1].isIntersecting;
-    if (near) { measure(); tick(); }
+    if (near) { measure(); tick(); } else held(false);
     if (near !== was) { try { spec.near && spec.near(ctx, near); } catch (e) { console.error('scene near', root.dataset.bigScene, e); } }
   }, { rootMargin: '100% 0px' });
   io.observe(root);
@@ -221,7 +226,12 @@ export const stage = scene;
 /** fonts and the scenes' pictures, then every live scene measured again */
 export function ready() {
   if (!HAS_DOM) return Promise.resolve();
-  const imgs = [...document.querySelectorAll('.sc img')].map(i => (i.complete ? null : i.decode().catch(() => {}))).filter(Boolean);
+  // a scene measures its pictures, so a lazy one is fetched now: the page keeps loading="lazy" in its source (the speed
+  // check reads that), and a lazy picture below the fold would otherwise never decode, leaving the scene unmeasured and
+  // data-scenes-ready unset (r11 Fika: the relay set its heading against frames that had not arrived)
+  const pics = [...document.querySelectorAll('.sc img')];
+  for (const i of pics) if (i.loading === 'lazy') i.loading = 'eager';
+  const imgs = pics.map(i => (i.complete ? null : i.decode().catch(() => {}))).filter(Boolean);
   return Promise.all([document.fonts ? document.fonts.ready : null, ...imgs]).then(() => { for (const s of scenes) s.refresh(); });
 }
 

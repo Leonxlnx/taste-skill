@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-full-bleed-photo-caption-lower-left</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-full-bleed-photo-caption-lower-left: one photograph that breaks out of the side margins, its caption at the lower
+   left over a dark fade on the bottom third (headline, one line, one link). The picture drifts inside its frame
+   (data-scroll="parallax") and the caption rises in order */
+main > section[data-pattern="sec-full-bleed-photo-caption-lower-left"] { padding: 0; }
+[data-pattern="sec-full-bleed-photo-caption-lower-left"] {
+  & .pic { position: relative; height: min(calc(var(--vh100, 100svh) * .86), 780px); --depth: 120px; color: #f6f1ea; }
+  & .pic::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgb(18 14 10 / .5) 45%, rgb(18 14 10 / .84)); pointer-events: none; }
+  & .cap { position: absolute; z-index: 1; left: 0; right: 0; bottom: 64px; }
+  & .cap h2 { color: #fff; max-width: 13ch; }
+  & .cap p { margin-top: var(--s-5); font-size: var(--t-lead); max-width: 34ch; color: rgb(255 255 255 / .86); }
+  & .cap a { display: inline-block; margin-top: var(--s-6); color: #fff; font-weight: 500; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-full-bleed-photo-caption-lower-left"] {
+    & .pic { height: calc(var(--vh100, 100svh) * .82); --depth: 64px; }
+    & .pic::after { inset: 20% 0 0; }
+    & .cap { bottom: 40px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-full-bleed-photo-caption-lower-left" class="brand-product ground-base">
+  <div class="pic" data-scroll="parallax">
+    <img src="../layout/img/photo-c96.jpg" alt="Hot water poured from a copper kettle into a pour-over dripper, jars and cups behind" loading="lazy">
+    <div class="wrap cap" data-reveal="stagger">
+      <h2>Every cup poured by hand</h2>
+      <p>Filter at the bar from seven. Beans roasted on Tuesdays, rested a week.</p>
+      <a class="m-line" href="#menu">See the bar menu</a>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

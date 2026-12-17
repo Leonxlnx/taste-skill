@@ -45,3 +45,14 @@ main > .sc[data-big-scene]:first-child:not(.is-live) { padding-top: calc(var(--n
   .sc-js .sc.is-live, .sc-js main > .sc.is-live[data-big-scene] { height: auto; min-height: 0; }
   .sc-js .sc.is-live > :first-child { position: static; height: auto; overflow: visible; contain: none; }
 }
+
+/* while a scene's stage is held (lib.js sets html[data-sc-held]), the booking bar that rides under the nav steps aside:
+   the stage is the whole screen under the nav, and the bar would cover its words (r13 Osteria Lume) */
+html[data-sc-held] main > .book-ride { opacity: 0; translate: 0 -12px; pointer-events: none; }
+main > .book-ride { transition: opacity var(--m-state, 240ms) var(--m-ease, ease), translate var(--m-state, 240ms) var(--m-ease, ease); }
+@media (prefers-reduced-motion: reduce) { main > .book-ride { transition: none; } }
+
+/* a quiet page sets no capitals (SKILL.md, the temper rules): a scene's labels, tags and giant words keep the case the
+   page writes; capitals stay a lively or loud page's (expressive.md). (r13 Kessler: the type-flip scene set capitals on
+   a quiet page) */
+html:not([data-temper="lively"], [data-temper="loud"]) [data-big-scene] * { text-transform: none !important; }

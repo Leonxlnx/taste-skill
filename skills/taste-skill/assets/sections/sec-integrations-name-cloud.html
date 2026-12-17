@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-integrations-name-cloud</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-integrations-name-cloud: for a product whose connections are standards and formats, not partner brands. The
+   heading, one line and a link on columns 1 to 5; on columns 7 to 12 a loose cloud of the names set in the display
+   face at about 34px in the quiet ink, four of them (the ones the page wants read) on a filled chip in full ink. Names turn
+   to full ink under the pointer. No marks at all: the type is the picture. */
+[data-pattern="sec-integrations-name-cloud"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .copy { grid-column: 1 / span 5; display: grid; gap: var(--s-5); justify-items: start; }
+  & .copy p { color: var(--muted); font-size: var(--t-lead); max-width: 30ch; }
+  & .cloud { grid-column: 7 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); margin: 0; padding: 0; list-style: none; }
+  & .cloud li { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(22px, 1.6vw + 12px, 35px); line-height: 1.5; letter-spacing: -.015em; white-space: nowrap; color: var(--muted); transition: color var(--m-state) var(--m-ease); }
+  & .cloud li:hover { color: var(--ink); }
+  & .cloud li.hot { color: var(--ink); background: var(--surface); padding: 0 var(--s-4); border-radius: var(--r-sm); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-integrations-name-cloud"] .cols { grid-template-columns: minmax(0, 1fr); row-gap: var(--head-gap); }
+  [data-pattern="sec-integrations-name-cloud"] :is(.copy, .cloud) { grid-column: 1; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-integrations-name-cloud"] .cloud { gap: var(--s-2) var(--s-5); }
+  [data-pattern="sec-integrations-name-cloud"] .cloud li.hot { padding: 0 var(--s-3); }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="formats" data-pattern="sec-integrations-name-cloud" class="brand-sw ground-surface">
+  <div class="wrap"><div class="cols">
+    <div class="copy">
+      <h2 data-reveal="lines">Every format, read natively</h2>
+      <p data-reveal="up">Bank statements, e-invoices and audit files go in as they are. Nothing to convert first.</p>
+      <a class="link" href="#formats" data-reveal="up">Read the format reference</a>
+    </div>
+    <ul class="cloud" data-reveal="stagger" aria-label="Formats and standards Ledgerline reads">
+      <li>CSV</li>
+      <li class="hot">ISO 20022</li>
+      <li>SEPA</li>
+      <li>OFX</li>
+      <li>MT940</li>
+      <li>CAMT.053</li>
+      <li class="hot">BAI2</li>
+      <li>EDIFACT</li>
+      <li>UBL 2.1</li>
+      <li>PDF/A</li>
+      <li>SAF-T</li>
+      <li class="hot">XBRL</li>
+      <li>OAuth 2.0</li>
+      <li>SAML</li>
+      <li>SCIM</li>
+      <li>Webhooks</li>
+      <li class="hot">REST</li>
+      <li>SFTP</li>
+      <li>Peppol</li>
+      <li class="hot">ZUGFeRD</li>
+      <li>Parquet</li>
+      <li>JSON Lines</li>
+    </ul>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

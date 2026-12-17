@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-gallery-sticky-half-cards-verb-phrase</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-gallery-sticky-half-cards-verb-phrase: the cases as full-width cards that stick and stack (data-scroll="stack":
+   each sticks near the top while the next slides over it, and the one underneath steps back to .95). The heading is
+   a sentence that stops short ("Four ports asked us to…") and every card finishes it: a photograph fills the card's
+   left half (columns 1-6, no inner padding), and on the right, from column 8, the client and year in grey at the top,
+   the phrase in the display face at 44px (under the h2) in two or three lines, and one result line at the foot. Cards on the paper
+   ground over a tinted section, 600px tall at 1440. Still (no script, reduced motion, a still shot) they are a plain
+   list 24px apart. On a phone the photograph sits on top at 4:3 and the phrase follows at 28px. */
+[data-pattern="sec-gallery-sticky-half-cards-verb-phrase"] {
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; margin-bottom: var(--head-gap); }
+  & .head h2 { grid-column: 1 / span 7; }
+  & .head .side { grid-column: 8 / span 5; display: grid; justify-items: start; gap: var(--s-3); margin-top: 0; }
+  & .head .side p { color: var(--muted); font-size: var(--t-lead); max-width: 30ch; }
+  & .head .side a { display: inline-flex; align-items: center; min-height: 44px; }
+  & .cases { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
+  & .case { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); height: min(calc(var(--vh100, 100svh) * .68), 600px); min-height: 460px; border-radius: var(--r-lg); overflow: clip; background: var(--card); }
+  & .case figure { grid-column: 1 / span 6; position: relative; margin: 0; background: var(--surface); }
+  & .case img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .case .text { grid-column: 8 / span 5; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-6); padding: var(--s-8) var(--s-8) var(--s-8) 0; }
+  & .client { display: block; color: var(--muted); }
+  & .case h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(28px, 3.1vw, 44px); line-height: 1.06; max-width: 15ch; text-wrap: balance; }
+  & .result { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-lead); }
+  & .result svg { flex: none; color: var(--muted); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-gallery-sticky-half-cards-verb-phrase"] {
+    & .head h2 { grid-column: 1 / span 12; }
+    & .head .side { grid-column: 1 / span 8; margin-top: var(--s-5); }
+    & .case .text { grid-column: 7 / span 6; padding: var(--s-7) var(--s-7) var(--s-7) var(--s-3); }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-gallery-sticky-half-cards-verb-phrase"] {
+    & .head { grid-template-columns: minmax(0, 1fr); }
+    & .head :is(h2, .side) { grid-column: 1; }
+    & .head .side { margin-top: var(--s-4); }
+    & .cases { gap: var(--s-4); }
+    & .case { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 0; }
+    & .case figure { grid-column: 1; aspect-ratio: 4 / 3; }
+    & .case .text { grid-column: 1; gap: var(--s-5); padding: var(--s-5) var(--s-5) var(--s-6); }
+    & .case h3 { font-size: 28px; max-width: none; }
+    & .result { font-size: var(--t-body); }
+    & [data-stack-card] { top: calc(var(--nav) + var(--i, 0) * 10px) !important; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-gallery-sticky-half-cards-verb-phrase" class="brand-studio ground-surface">
+<div class="wrap">
+  <div class="head">
+    <h2 data-reveal="lines">Four ports asked us to…</h2>
+    <div class="side" data-reveal="up">
+      <p>Planning for ports and terminals around the Baltic since 2012.</p>
+      <a class="m-line" href="#cases">Read all twelve cases</a>
+    </div>
+  </div>
+  <ol class="cases" id="cases" data-scroll="stack">
+    <li class="case" data-stack-card>
+      <figure><img src="../photos/img/m62118092-1200.webp" srcset="../photos/img/m62118092-1200.webp 1200w, ../photos/img/m62118092-1800.webp 1800w" sizes="(max-width: 639px) 100vw, 50vw" alt="A bulk ship at a quay between cranes, seen from above" loading="lazy"></figure>
+      <div class="text">
+        <span class="client">Port of Gävle, 2025</span>
+        <h3>turn a bulk ship around in one day.</h3>
+        <span class="result"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>Turnaround from 31 hours to 19</span>
+      </div>
+    </li>
+    <li class="case" data-stack-card>
+      <figure><img src="../photos/img/m62282733-1200.webp" srcset="../photos/img/m62282733-1200.webp 1200w, ../photos/img/m62282733-1800.webp 1800w" sizes="(max-width: 639px) 100vw, 50vw" alt="Rows of coloured containers and a straddle carrier, seen from above" loading="lazy"></figure>
+      <div class="text">
+        <span class="client">Nordhav Lines, 2025</span>
+        <h3>find any box in a yard of forty thousand.</h3>
+        <span class="result"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>A search from 20 minutes to 40 seconds</span>
+      </div>
+    </li>
+    <li class="case" data-stack-card>
+      <figure><img src="../photos/img/m53345212-1200.webp" srcset="../photos/img/m53345212-1200.webp 1200w, ../photos/img/m53345212-1800.webp 1800w" sizes="(max-width: 639px) 100vw, 50vw" alt="Yellow harbour cranes along a quay" loading="lazy"></figure>
+      <div class="text">
+        <span class="client">Kalmar Container Terminal, 2024</span>
+        <h3>move the cranes before the ships come in.</h3>
+        <span class="result"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>A third less waiting at the quay</span>
+      </div>
+    </li>
+    <li class="case" data-stack-card>
+      <figure><img src="../photos/img/m62282673-1200.webp" srcset="../photos/img/m62282673-1200.webp 1200w, ../photos/img/m62282673-1800.webp 1800w" sizes="(max-width: 639px) 100vw, 50vw" alt="A container terminal stretching to the water" loading="lazy"></figure>
+      <div class="text">
+        <span class="client">Ostkust Freight, 2023</span>
+        <h3>put the whole quay on one screen.</h3>
+        <span class="result"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>One plan for 140 people on three shifts</span>
+      </div>
+    </li>
+  </ol>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

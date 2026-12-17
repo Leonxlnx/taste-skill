@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-events-photo-grid-status-tags</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-events-photo-grid-status-tags: what is on at the house. A heading and a link in the first row; then six
+   16:9 photographs in two rows of three, each with one small plate in its upper left corner that says on now or coming; under
+   each the event's name, then its dates and the room in the quiet ink. The whole tile is the link and its photograph
+   grows 2% under the pointer. On a phone the tiles stand one under the other; the first keeps 16:9, so two fit in
+   one screen. */
+[data-pattern="sec-events-photo-grid-status-tags"] {
+  & .head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); margin-bottom: var(--head-gap); }
+  & h2 { max-width: 14ch; }
+  & .shows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-8) var(--gutter); margin: 0; padding: 0; list-style: none; }
+  & .shows a { display: grid; gap: var(--s-1); color: inherit; text-decoration: none; }
+  & figure { position: relative; margin: 0 0 var(--s-4); aspect-ratio: 16 / 9; border-radius: var(--r-md); overflow: clip; }
+  & figure img { width: 100%; height: 100%; object-fit: cover; transition: scale 700ms var(--m-out-ease, ease-out); }
+  & .shows a:hover img { scale: 1.02; }
+  & .tag { position: absolute; top: var(--s-3); left: var(--s-3); display: inline-flex; align-items: center; height: 28px; padding: 0 var(--s-3); border-radius: var(--r-sm); background: var(--bg); color: var(--ink); font-size: var(--t-label); font-weight: 500; }
+  & .tag.on { background: var(--ink); color: var(--bg); }
+  & .shows h3 { font-size: var(--t-h3); }
+  & .shows p { color: var(--muted); font-size: var(--t-small); }
+  & .shows a:focus-visible { outline: 2px solid var(--action); outline-offset: 4px; border-radius: var(--r-md); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-events-photo-grid-status-tags"] .shows { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-7); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-events-photo-grid-status-tags"] .head { display: grid; justify-content: start; gap: var(--s-5); }
+  [data-pattern="sec-events-photo-grid-status-tags"] .shows { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="whats-on" data-pattern="sec-events-photo-grid-status-tags" class="brand-sw ground-base">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">On at the house this spring</h2>
+      <a class="link" href="#whats-on" data-reveal="up">See the whole calendar</a>
+    </div>
+    <ul class="shows" data-reveal="stagger">
+      <li><a href="#whats-on"><figure><img src="../photos/img/m61755721-1200.webp" alt="Long restaurant table set with glasses and napkins in the evening" loading="lazy"><span class="tag on">On now</span></figure><h3>The long table</h3><p>Every Friday until 28 March &middot; Upstairs room</p></a></li>
+      <li><a href="#whats-on"><figure><img src="../photos/img/m61853786-1200.webp" alt="Cocktail on a wooden bar with string lights behind" loading="lazy"><span class="tag on">On now</span></figure><h3>Spring cocktail list</h3><p>Until 30 March &middot; At the bar</p></a></li>
+      <li><a href="#whats-on"><figure><img src="../photos/img/m61666973-1200.webp" alt="Plate of oysters and lemon set on a bar counter" loading="lazy"><span class="tag">Coming</span></figure><h3>Oysters and stout</h3><p>6 April, from five &middot; At the bar</p></a></li>
+      <li><a href="#whats-on"><figure><img src="../photos/img/m45733870-1200.webp" alt="Oak wine barrels stacked in a cellar" loading="lazy"><span class="tag">Coming</span></figure><h3>Cellar tasting, 2019 reds</h3><p>18 and 19 April &middot; The cellar</p></a></li>
+      <li><a href="#whats-on"><figure><img src="../photos/img/m61666260-1200.webp" alt="Blue cheese, figs and walnuts on a dark board" loading="lazy"><span class="tag">Coming</span></figure><h3>Cheese with the maker</h3><p>2 May, at seven &middot; Upstairs room</p></a></li>
+      <li><a href="#whats-on"><figure><img src="../photos/img/m61661577-1200.webp" alt="Plate of fish and greens set down at a candlelit table" loading="lazy"><span class="tag">Coming</span></figure><h3>Day-boat fish supper</h3><p>16 May, two sittings &middot; Dining room</p></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

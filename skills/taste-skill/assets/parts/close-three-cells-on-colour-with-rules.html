@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>close-three-cells-on-colour-with-rules</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style>
+/* the demo only: a plain section before the close, standing in for the page's last content section */
+.demo-before .wrap.grid { align-items: center; row-gap: var(--s-7); }
+.demo-before .demo-text { grid-column: 1 / span 5; }
+.demo-before .demo-text p { margin-top: var(--s-4); max-width: 40ch; color: var(--muted); font-size: var(--t-lead); }
+.demo-before figure { grid-column: 7 / -1; margin: 0; aspect-ratio: 3 / 2; border-radius: var(--r-lg); overflow: hidden; }
+.demo-before figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 1023px) { .demo-before :is(.demo-text, figure) { grid-column: 1 / -1; } }
+</style>
+<style data-part>
+/* close-three-cells-on-colour-with-rules: the close as the page's strongest band, read as one sentence in three parts
+   on the brand ground from edge to edge. The claim first, across the wrap: the heading a step over the section
+   headings (1.14x the h2, within heading-scale), two lines at most. Under it, on one foot line, the reason (one lead
+   line on why now and one figure set large, columns 1 to 6) and the action (the page's button and its terms in 16px,
+   columns 8 to 12). No rules and no icon: air parts the cells (the r13 review read the upright rules and the 13px
+   terms as a footnote, not a close). The heading rises by line, the other cells follow. On a phone they stack. */
+[data-part="close-three-cells-on-colour-with-rules"] {
+  & .cells { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-8); align-items: end; }
+  & .cell { display: grid; gap: var(--s-5); min-width: 0; }
+  & .claim { grid-column: 1 / -1; }
+  & .claim h2 { max-width: 15ch; font-size: calc(var(--t-h2) * 1.14); }
+  & .why { grid-column: 1 / span 6; gap: var(--s-6); }
+  & .why p { font-size: var(--t-lead); max-width: 32ch; text-wrap: pretty; }
+  & .why .fact { display: grid; gap: var(--s-2); }
+  & .why .fact b { font: var(--display-weight) clamp(36px, 1.6vw + 22px, 48px)/1.05 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .why .fact span { color: var(--muted); font-size: 16px; }
+  & .act { grid-column: 8 / -1; justify-items: start; gap: var(--s-4); }
+  & .act .terms { margin: 0; color: var(--muted); font-size: 16px; max-width: 30ch; }
+}
+@media (max-width: 767px) {
+  [data-part="close-three-cells-on-colour-with-rules"] {
+    & .cells { row-gap: var(--s-7); }
+    & :is(.why, .act) { grid-column: 1 / -1; }
+    & .act .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="demo-before brand-sw ground-base">
+  <div class="wrap grid">
+    <div class="demo-text">
+      <h2 data-reveal="lines">Reconciled by morning</h2>
+      <p data-reveal="up">Bank lines meet the ledger before you open the laptop. The few that do not wait in one list, a reason beside each.</p>
+    </div>
+    <figure data-reveal="clip"><img src="../photos/img/m61739578-1200.webp" alt="A white desk with a lamp, a laptop and papers against a bright wall" width="1200" height="800" loading="lazy"></figure>
+  </div>
+</section>
+<section data-part="close-three-cells-on-colour-with-rules" class="brand-sw ground-brand">
+  <div class="wrap">
+    <div class="cells">
+      <div class="cell claim"><h2 data-reveal="lines">Close the month by the fifth</h2></div>
+      <div class="cell why" data-reveal="up">
+        <p>Connect the bank and the ledger this afternoon; next month's close runs on Ledgerline.</p>
+        <p class="fact"><b>4.2 days</b><span>the average close of our customers</span></p>
+      </div>
+      <div class="cell act" data-reveal="up">
+        <a class="btn btn--primary" href="#trial">Start a free trial</a>
+        <p class="terms">30 days with your own data, no card.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

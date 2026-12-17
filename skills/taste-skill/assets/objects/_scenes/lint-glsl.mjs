@@ -13,6 +13,7 @@
   kit.js runs the same glslLint before every compile and shows the scene's still instead of
   compiling a shader that fails it.
 */
+import '../../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

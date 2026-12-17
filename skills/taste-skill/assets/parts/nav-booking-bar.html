@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nav-booking-bar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* nav-booking-bar: a fixed bar, 80px tall, on the page ground. The form is one group on the surface fill, 56px tall:
+   three cells (a small label over the control) and the button inside its right end. The message line hangs under the
+   group. Under 1024 the form and the links are the menu sheet. */
+:root:has([data-part="nav-booking-bar"]) { --nav: 80px; }
+[data-part="nav-booking-bar"] {
+  position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--nav); background: var(--bg); color: var(--ink);
+  & .bb { position: relative; height: 100%; display: flex; align-items: center; gap: var(--s-6); }
+  & .bb__name { display: inline-flex; align-items: center; min-height: 44px; font: var(--display-weight) 26px/1 var(--font-display); letter-spacing: var(--display-tracking); white-space: nowrap; }
+  & .bb__panel { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); min-width: 0; }
+  & form { position: relative; margin-inline: auto; }
+  & .bb__group { display: flex; align-items: center; height: 56px; padding: 6px; border-radius: var(--r-md); background: var(--surface); }
+  & .bb__cell { display: grid; gap: 2px; padding: 0 var(--s-4); }
+  & .bb__cell + .bb__cell { border-left: 1px solid var(--line-strong); }
+  & .bb__cell label { font-size: var(--t-label); line-height: 1.2; color: var(--muted); }
+  & .bb__cell :is(input, select) { width: 100%; height: 22px; padding: 0; border: 0; border-radius: 2px; background: none; color: inherit; font: 500 15px/22px var(--font-text); font-variant-numeric: tabular-nums; }
+  & .bb__cell input { width: 132px; }
+  & .bb__cell select { width: 96px; }
+  & .bb__cell :is(input, select)[aria-invalid="true"] { color: var(--error); }
+  & .bb__group .btn { height: 44px; margin-left: var(--s-3); }
+  & .bb__msg { position: absolute; top: calc(100% + var(--s-2)); left: 0; right: 0; margin: 0; padding: var(--s-2) var(--s-4); border-radius: var(--r-sm); background: var(--surface); font-size: var(--t-small); }
+  & .bb__msg:empty { display: none; }
+  & .bb__msg[data-kind="error"] { color: var(--error); font-weight: 500; }
+  & .bb__links { display: flex; gap: var(--s-5); }
+  & .bb__links a { display: inline-flex; align-items: center; height: 44px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+  & .bb__links a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+  & :is(.menu-btn, .bb__open) { display: none; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  [data-part="nav-booking-bar"] { & .bb, & .bb__panel { gap: var(--s-5); } & .bb__links a:nth-child(n+3) { display: none; } & .bb__cell input { width: 124px; } & .bb__cell select { width: 84px; } }
+}
+@media (max-width: 1023px) {
+  :root:has([data-part="nav-booking-bar"]) { --nav: 64px; }
+  [data-part="nav-booking-bar"] {
+    & .bb { gap: var(--s-2); }
+    & .bb__name { margin-right: auto; }
+    & .bb__open { display: inline-flex; }
+    & .menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: transparent; color: inherit; cursor: pointer; }
+  & .menu-btn svg { width: 18px; height: 18px; overflow: visible; }
+  & .menu-btn path { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transform-origin: 9px 9px; transition: transform var(--m-state) var(--m-ease); }
+  & .menu-btn[aria-expanded="true"] path:first-child { transform: translateY(3.5px) rotate(45deg); }
+  & .menu-btn[aria-expanded="true"] path:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+    & .bb__panel { position: fixed; inset: var(--nav) 0 0 0; flex-direction: column; align-items: stretch; justify-content: start; gap: var(--s-6); padding: var(--s-5) var(--gut) var(--s-6); background: var(--bg); overflow-y: auto; }
+    & .bb__panel:not([data-open]) { display: none; }
+    & form { margin: 0; }
+    & .bb__group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); height: auto; padding: 0; background: none; }
+    & .bb__cell { min-width: 0; padding: var(--s-3) var(--s-4); border-radius: var(--r-md); background: var(--surface); }
+    & .bb__cell + .bb__cell { border-left: 0; }
+    & .bb__cell:nth-child(3), & .bb__group .btn { grid-column: 1 / -1; }
+    & .bb__cell :is(input, select) { width: 100%; height: 28px; font-size: 17px; }
+    & .bb__group .btn { height: 52px; margin: 0; font-size: 16px; }
+    & .bb__msg { position: static; margin-top: var(--s-2); }
+    & .bb__links { flex-direction: column; gap: 0; }
+    & .bb__links a { height: 56px; font: var(--display-weight) 28px/1 var(--font-display); letter-spacing: var(--display-tracking); }
+  }
+}
+@media (max-width: 639px) { :root:has([data-part="nav-booking-bar"]) { --nav: 56px; } [data-part="nav-booking-bar"] .bb__name { font-size: 22px; } }
+@media (scripting: none) and (max-width: 1023px) { [data-part="nav-booking-bar"] .menu-btn { display: none; } }
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-hero { position: relative; isolation: isolate; min-height: 100vh; display: grid; align-content: end; padding-block: 200px 96px; background: var(--bg); color: var(--ink); }
+.demo-hero h1 { max-width: 20ch; }
+.demo-hero p { margin-top: var(--s-5); max-width: 44ch; font-size: var(--t-lead); color: var(--muted); }
+.demo-hero .btn { margin-top: var(--s-6); width: fit-content; }
+.demo-hero > img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.demo-hero--photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in oklab, var(--p-inv-bg) 72%, transparent), color-mix(in oklab, var(--p-inv-bg) 8%, transparent) 60%); }
+.demo-hero--photo p { color: var(--ink); }
+.demo-next { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-next h2 { max-width: 18ch; }
+.demo-next p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+@media (max-width: 639px) { .demo-hero { padding-block: 120px 48px; } }
+
+</style>
+</head>
+<body class="brand-place ground-base">
+<header class="nav" data-part="nav-booking-bar" data-menu-until="1024">
+  <div class="wrap bb">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="bb__name nav__logo" href="#top">Fjellhus</a>
+    <div class="bb__panel" id="bb-panel" data-menu-panel>
+      <form action="#book" method="get" novalidate aria-label="Check a stay">
+        <div class="bb__group">
+          <div class="bb__cell"><label for="bb-in">Arrive</label><input id="bb-in" name="arrive" type="date" required autocomplete="off" aria-describedby="bb-msg"></div>
+          <div class="bb__cell"><label for="bb-out">Leave</label><input id="bb-out" name="leave" type="date" required autocomplete="off" aria-describedby="bb-msg"></div>
+          <div class="bb__cell"><label for="bb-guests">Guests</label><select id="bb-guests" name="guests"><option>1 guest</option><option selected>2 guests</option><option>3 guests</option><option>4 guests</option></select></div>
+          <button class="btn btn--primary" type="submit">Book</button>
+        </div>
+        <p class="bb__msg" id="bb-msg" role="status"></p>
+      </form>
+      <nav class="bb__links" aria-label="Main">
+        <a href="#rooms">Rooms</a>
+        <a href="#table">The table</a>
+        <a href="#fjord">The fjord</a>
+      </nav>
+    </div>
+    <a class="btn btn--primary bb__open" href="#book" data-open-booking>Book</a>
+    <button class="menu-btn" type="button" data-menu-button aria-expanded="false" aria-controls="bb-panel" aria-label="Menu" data-close-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5.5h14"/><path d="M2 12.5h14"/></svg></button>
+  </div>
+</header>
+<main id="top">
+  <section class="demo-hero demo-hero--photo ground-inverse" id="hero"><img src="../photos/img/m62222857-2400.webp" alt="Weathered red barn on a lakeshore below snowy peaks" fetchpriority="high"><div class="wrap"><h1>Twelve rooms above the fjord</h1><p>Open from May to October, an hour by boat from Ålesund.</p></div></section>
+  <section class="demo-next" id="rooms"><div class="wrap"><h2>Every room faces the water</h2><p>Nine doubles and three family rooms, each with a wood stove.</p></div></section>
+  <section class="demo-next ground-surface" id="book"><div class="wrap"><h2>Stays from two nights</h2><p>Breakfast, the sauna and the rowing boats are included.</p></div></section>
+</main>
+<!-- its behaviour (the menu, the scroll states and its own extras): assets/parts/nav.js, which the starter loads; nothing to copy -->
+<script src="../parts/nav.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

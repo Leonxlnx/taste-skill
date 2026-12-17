@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-careers-two-places-hiring</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-careers-two-places-hiring: for a firm that hires by place, not by list. On a surface ground: the heading over the
+   left picture and one paragraph over the right one; under it two photographs side by side, one per office, each
+   with the city, how many roles are open there, two lines about the place and one link. Two openings, two
+   pictures, no table. On a phone the two stand one under the other at 4:3. */
+[data-pattern="sec-careers-two-places-hiring"] {
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; margin-bottom: var(--head-gap); }
+  & h2 { grid-column: 1 / span 6; }
+  & .head p { grid-column: 7 / -1; color: var(--muted); font-size: var(--t-lead); }
+  & .places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+  & .place { display: grid; gap: var(--s-2); justify-items: start; align-content: start; }
+  & figure { margin: 0 0 var(--s-4); width: 100%; aspect-ratio: 3 / 2; border-radius: var(--r-lg); overflow: clip; }
+  & figure img { width: 100%; height: 100%; object-fit: cover; transition: scale 700ms var(--m-out-ease, ease-out); }
+  & .place:hover figure img { scale: 1.02; }
+  & .where { display: flex; align-items: center; gap: var(--s-2); width: 100%; }
+  & .where h3 { font-size: var(--t-h3); }
+  & .where span { margin-left: auto; color: var(--muted); font-size: var(--t-small); }
+  & .place p { color: var(--muted); max-width: 44ch; }
+  & .place .link { margin-top: var(--s-3); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-careers-two-places-hiring"] h2 { grid-column: 1 / -1; max-width: none; }
+  [data-pattern="sec-careers-two-places-hiring"] .head p { grid-column: 1 / -1; margin-top: var(--s-5); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-careers-two-places-hiring"] .places { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); }
+  [data-pattern="sec-careers-two-places-hiring"] figure { aspect-ratio: 4 / 3; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="join" data-pattern="sec-careers-two-places-hiring" class="brand-sw ground-surface">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Two studios are hiring</h2>
+      <p data-reveal="up">We stay small on purpose: thirty people, two rooms, one project table each.</p>
+    </div>
+    <div class="places" data-reveal="stagger">
+      <article class="place">
+        <figure><img src="../photos/img/m61682208-1200.webp" srcset="../photos/img/m61682208-1200.webp 1200w, ../photos/img/m61682208-1800.webp 1800w" sizes="(max-width: 639px) 100vw, 50vw" alt="Meeting table under tall factory windows" loading="lazy"></figure>
+        <div class="where"><h3>Rotterdam</h3><span>4 open roles</span></div>
+        <p>The first studio, in a former sail loft on the Maas. Housing and school projects.</p>
+        <a class="link" href="#join">Roles in Rotterdam</a>
+      </article>
+      <article class="place">
+        <figure><img src="../photos/img/m61682773-1200.webp" srcset="../photos/img/m61682773-1200.webp 1200w, ../photos/img/m61682773-1800.webp 1800w" sizes="(max-width: 639px) 100vw, 50vw" alt="White meeting room with dark chairs and a herringbone floor" loading="lazy"></figure>
+        <div class="where"><h3>Porto</h3><span>2 open roles</span></div>
+        <p>Opened in 2024, twelve desks near the river. Renovation and timber work.</p>
+        <a class="link" href="#join">Roles in Porto</a>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

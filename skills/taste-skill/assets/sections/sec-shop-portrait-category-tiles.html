@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-shop-portrait-category-tiles</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-shop-portrait-category-tiles: the shop's way in by category, for a shop with few of them. Three equal upright
+   tiles (3:4), each one photograph with the category's name in the display face at its lower left on a dark fade
+   from the tile's foot. The tile itself links to the category; under each tile, on the page ground, two plain links
+   side by side lead to its two shelves (what is new, everything). No heading line above: the three names are the
+   section's words (the h2 is for screen readers). On a phone the tiles stack as 4:3 crops, each with its
+   two links under it. */
+[data-pattern="sec-shop-portrait-category-tiles"] {
+  & .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); list-style: none; margin: 0; padding: 0; }
+  & .tile-link { position: relative; display: flex; align-items: flex-end; aspect-ratio: 3 / 4; padding: var(--s-6); border-radius: var(--r-lg); overflow: clip; background: var(--bg); color: var(--ink); text-decoration: none; }
+  & .tile-link img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50%) 50%; transition: transform 700ms var(--m-soft-ease); }
+  & .tile-link:hover img { transform: scale(1.04); }
+  & .tile-link::after { content: ""; position: absolute; inset: 58% 0 0; background: linear-gradient(to top, color-mix(in oklab, var(--bg) 88%, transparent), color-mix(in oklab, var(--bg) 45%, transparent) 50%, transparent); }
+  & .tile-link:focus-visible { outline: 3px solid var(--p-ink); outline-offset: 3px; }
+  & h3 { position: relative; z-index: 1; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(30px, 1.6vw + 21px, 44px); line-height: 1; }
+  & .ways { display: flex; gap: var(--s-6); margin-top: var(--s-4); }
+  & .ways a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: color-mix(in oklab, var(--ink) 30%, transparent); transition: text-decoration-color var(--m-in) var(--m-ease); }
+  & .ways a:hover { text-decoration-color: currentColor; }
+}
+@media (prefers-reduced-motion: reduce) { [data-pattern="sec-shop-portrait-category-tiles"] .tile-link img { transition: none; } }
+@media (max-width: 1023px) {
+  [data-pattern="sec-shop-portrait-category-tiles"] .tile-link { padding: var(--s-5); }
+  [data-pattern="sec-shop-portrait-category-tiles"] .ways { flex-direction: column; gap: 0; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-shop-portrait-category-tiles"] {
+    & .tiles { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+    & .tile-link { aspect-ratio: 4 / 3; }
+    & .ways { flex-direction: row; gap: var(--s-6); margin-top: var(--s-2); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-shop-portrait-category-tiles" class="brand-studio ground-base">
+<div class="wrap">
+  <h2 class="sr-only">Shop by category</h2>
+  <ul class="tiles" data-reveal="stagger">
+    <li>
+      <a class="tile-link ground-inverse" href="#sofas">
+        <img src="../photos/img/m61714376-1200.webp" srcset="../photos/img/m61714376-1200.webp 1200w, ../photos/img/m61714376-1800.webp 1800w" sizes="(max-width: 639px) 130vw, 50vw" alt="A grey tufted sofa with teal cushions in front of a bright window" loading="lazy">
+        <h3>Sofas</h3>
+      </a>
+      <p class="ways"><a href="#sofas-new">New this winter</a><a href="#sofas-all">All 18 sofas</a></p>
+    </li>
+    <li>
+      <a class="tile-link ground-inverse" href="#chairs">
+        <img src="../photos/img/m61845603-1200.webp" srcset="../photos/img/m61845603-1200.webp 1200w, ../photos/img/m61845603-1800.webp 1800w" sizes="(max-width: 639px) 130vw, 50vw" alt="A round white table and two moulded chairs in sunlight on a wooden floor" loading="lazy">
+        <h3>Chairs</h3>
+      </a>
+      <p class="ways"><a href="#chairs-new">New this winter</a><a href="#chairs-all">All 32 chairs</a></p>
+    </li>
+    <li>
+      <a class="tile-link ground-inverse" href="#lamps">
+        <img src="../photos/img/m61804803-1200.webp" srcset="../photos/img/m61804803-1200.webp 1200w, ../photos/img/m61804803-1800.webp 1800w" sizes="(max-width: 639px) 130vw, 50vw" alt="A wall lamp over a small round side table against a white wall" loading="lazy">
+        <h3>Lamps</h3>
+      </a>
+      <p class="ways"><a href="#lamps-new">New this winter</a><a href="#lamps-all">All 21 lamps</a></p>
+    </li>
+  </ul>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

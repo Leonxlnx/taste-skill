@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-integrations-vertical-chip-columns</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-integrations-vertical-chip-columns: a three-word heading, one line and a button on columns 1 to 5; on columns 7
+   to 12 two lanes of name chips (a plain mark, the partner, its country) drifting slowly, the left lane up and the
+   right lane down, fading out at the top and bottom of a 520px window. The lanes stop under the pointer, on focus,
+   with the pause button and for reduced motion (the chips then stand still, the list complete for a screen reader
+   either way). On a phone the window is 360px under the words. */
+[data-pattern="sec-integrations-vertical-chip-columns"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+  & .copy { grid-column: 1 / span 5; display: grid; gap: var(--s-5); justify-items: start; }
+  & h2 { max-width: 9ch; }
+  & .copy p { color: var(--muted); font-size: var(--t-lead); max-width: 32ch; }
+  & .copy .btn { margin-top: var(--s-3); }
+  & .lanes { grid-column: 7 / -1; position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); height: 520px; overflow: clip;
+    -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+  & .lane ul { display: grid; gap: var(--s-4); margin: 0; padding: 0 0 var(--s-4); list-style: none; }
+  & .lane--b ul { translate: 0 -34px; }
+  & .lane li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: var(--s-3); min-height: 56px; padding: 0 var(--s-5); border-radius: 56px; background: var(--surface); }
+  & .lane svg { width: 18px; height: 18px; fill: currentColor; }
+  & .lane b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  & .lane span { color: var(--muted); font-size: var(--t-small); white-space: nowrap; }
+  & .stagebox { grid-column: 7 / -1; position: relative; }
+  & .stagebox .lanes { grid-column: auto; }
+  & .loop-pause { right: calc(100% + var(--s-4)); bottom: 0; }   /* beside the lists, never over a name */
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.m-live [data-pattern="sec-integrations-vertical-chip-columns"] .lane--a ul { animation: sec-int-lane-up 56s linear infinite; }
+  html.m-live [data-pattern="sec-integrations-vertical-chip-columns"] .lane--b ul { animation: sec-int-lane-down 64s linear infinite; }
+  html.m-live [data-pattern="sec-integrations-vertical-chip-columns"] .stagebox:is(:hover, :focus-within, [data-paused]) .lane ul { animation-play-state: paused; }
+}
+@keyframes sec-int-lane-up { to { transform: translateY(-50%); } }
+@keyframes sec-int-lane-down { from { transform: translateY(-50%); } to { transform: none; } }
+@media (max-width: 1023px) {
+  [data-pattern="sec-integrations-vertical-chip-columns"] .cols { grid-template-columns: minmax(0, 1fr); row-gap: var(--head-gap); }
+  [data-pattern="sec-integrations-vertical-chip-columns"] :is(.copy, .stagebox) { grid-column: 1; }
+  [data-pattern="sec-integrations-vertical-chip-columns"] h2 { max-width: none; }
+  [data-pattern="sec-integrations-vertical-chip-columns"] .lanes { height: 420px; }
+  [data-pattern="sec-integrations-vertical-chip-columns"] .stagebox { padding-bottom: calc(32px + var(--s-4)); }
+  [data-pattern="sec-integrations-vertical-chip-columns"] .loop-pause { right: 0; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-integrations-vertical-chip-columns"] .copy .btn { justify-self: stretch; }
+  [data-pattern="sec-integrations-vertical-chip-columns"] .lanes { height: 360px; gap: var(--s-2); }
+  [data-pattern="sec-integrations-vertical-chip-columns"] .lane ul { gap: var(--s-2); padding-bottom: var(--s-2); }
+  [data-pattern="sec-integrations-vertical-chip-columns"] .lane li { grid-template-columns: 16px minmax(0, 1fr); min-height: 48px; padding: 0 var(--s-4); gap: var(--s-2); }
+  [data-pattern="sec-integrations-vertical-chip-columns"] .lane span { display: none; }
+  [data-pattern="sec-integrations-vertical-chip-columns"] .lane b { font-size: var(--t-small); }
+  [data-pattern="sec-integrations-vertical-chip-columns"] .lane svg { width: 16px; height: 16px; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="banks" data-pattern="sec-integrations-vertical-chip-columns" class="brand-sw ground-base">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="siv-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="siv-ring" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></symbol>
+    <symbol id="siv-square" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/></symbol>
+    <symbol id="siv-tri" viewBox="0 0 24 24"><path d="M12 3 22 21H2Z"/></symbol>
+    <symbol id="siv-half" viewBox="0 0 24 24"><path d="M2 14a10 10 0 0 1 20 0Z"/><rect x="2" y="17" width="20" height="3" rx="1.5"/></symbol>
+    <symbol id="siv-bars" viewBox="0 0 24 24"><rect x="3" y="12" width="5" height="9" rx="1.5"/><rect x="9.5" y="7" width="5" height="14" rx="1.5"/><rect x="16" y="3" width="5" height="18" rx="1.5"/></symbol>
+    <symbol id="siv-diamond" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z"/></symbol>
+    <symbol id="siv-quarter" viewBox="0 0 24 24"><path d="M3 21V3a18 18 0 0 1 18 18Z"/></symbol>
+  </svg>
+  <div class="wrap"><div class="cols">
+    <div class="copy">
+      <h2 data-reveal="lines">Built for Europe</h2>
+      <p data-reveal="up">Direct feeds from 2,300 banks in 31 countries, refreshed every four hours.</p>
+      <a class="btn btn--secondary" href="#banks" data-reveal="up">Find your bank</a>
+    </div>
+    <div class="stagebox" data-part="logo-row" data-reveal="up" data-lanes>
+      <div class="lanes stock-mask" role="group" aria-label="Sixteen of the banks and payment providers with a direct feed">
+      <div class="lane lane--a">
+        <ul>
+          <li><svg aria-hidden="true"><use href="#siv-ring"/></svg><b>Norden Bank</b><span>Norway</span></li>
+          <li><svg aria-hidden="true"><use href="#siv-bars"/></svg><b>Kestrel Pay</b><span>Ireland</span></li>
+          <li><svg aria-hidden="true"><use href="#siv-diamond"/></svg><b>Banco Faro</b><span>Portugal</span></li>
+          <li><svg aria-hidden="true"><use href="#siv-half"/></svg><b>Lindqvist & Co</b><span>Sweden</span></li>
+          <li><svg aria-hidden="true"><use href="#siv-square"/></svg><b>Volksgiro</b><span>Austria</span></li>
+          <li><svg aria-hidden="true"><use href="#siv-tri"/></svg><b>Tallyworks</b><span>Denmark</span></li>
+          <li><svg aria-hidden="true"><use href="#siv-quarter"/></svg><b>Caisse Lumen</b><span>France</span></li>
+          <li><svg aria-hidden="true"><use href="#siv-disc"/></svg><b>Harbor Trust</b><span>Malta</span></li>
+          <li aria-hidden="true"><svg aria-hidden="true"><use href="#siv-ring"/></svg><b>Norden Bank</b><span>Norway</span></li>
+          <li aria-hidden="true"><svg aria-hidden="true"><use href="#siv-bars"/></svg><b>Kestrel Pay</b><span>Ireland</span></li>
+          <li aria-hidden="true"><svg aria-hidden="true"><use href="#siv-diamond"/></svg><b>Banco Faro</b><span>Portugal</span></li>
+          <li aria-hidden="true"><svg aria-hidden="true"><use href="#siv-half"/></svg><b>Lindqvist & Co</b><span>Sweden</span></li>
+          <li aria-hidden="true"><svg aria-hidden="true"><use href="#siv-square"/></svg><b>Volksgiro</b><span>Austria</span></li>
+          <li aria-hidden="true"><svg aria-hidden="true"><use href="#siv-tri"/></svg><b>Tallyworks</b><span>Denmark</span></li>
+          <li aria-hidden="true"><svg aria-hidden="true"><use href="#siv-quarter"/></svg><b>Caisse Lumen</b><span>France</span></li>
+          <li aria-hidden="true"><svg aria-hidden="true"><use href="#siv-disc"/></svg><b>Harbor Trust</b><span>Malta</span></li>
+        </ul>
+      </div>
+      <div class="lane lane--b">
+        <ul>
+          <li><svg aria-hidden="true"><use href="#siv-half"/></svg><b>Payloop</b><span>Netherlands</span></li>
+          <li><svg aria-hidden="true"><use href="#siv-square"/></svg><b>Sparbanken Vik</b><span>Sweden</span></li>
+          <li><svg aria-hidden="true"><use href="#siv-tri"/></svg><b>Mintroll</b><span>Estonia</span></li>
+          <li><svg aria-hidden="true"><use href="#siv-quarter"/></svg><b>Banca Olmo</b><span>Italy</span></li>
+          <li><svg aria-hidden="true"><use href="#siv-disc"/></svg><b>Clearfile</b><span>Germany</span></li>
+          <li><svg aria-hidden="true"><use href="#siv-ring"/></svg><b>Fennel Bank</b><span>Belgium</span></li>
+          <li><svg aria-hidden="true"><use href="#siv-bars"/></svg><b>Kasa Polska</b><span>Poland</span></li>
+          <li><svg aria-hidden="true"><use href="#siv-diamond"/></svg><b>Aalto Pankki</b><span>Finland</span></li>
+          <li aria-hidden="true"><svg aria-hidden="true"><use href="#siv-half"/></svg><b>Payloop</b><span>Netherlands</span></li>
+          <li aria-hidden="true"><svg aria-hidden="true"><use href="#siv-square"/></svg><b>Sparbanken Vik</b><span>Sweden</span></li>
+          <li aria-hidden="true"><svg aria-hidden="true"><use href="#siv-tri"/></svg><b>Mintroll</b><span>Estonia</span></li>
+          <li aria-hidden="true"><svg aria-hidden="true"><use href="#siv-quarter"/></svg><b>Banca Olmo</b><span>Italy</span></li>
+          <li aria-hidden="true"><svg aria-hidden="true"><use href="#siv-disc"/></svg><b>Clearfile</b><span>Germany</span></li>
+          <li aria-hidden="true"><svg aria-hidden="true"><use href="#siv-ring"/></svg><b>Fennel Bank</b><span>Belgium</span></li>
+          <li aria-hidden="true"><svg aria-hidden="true"><use href="#siv-bars"/></svg><b>Kasa Polska</b><span>Poland</span></li>
+          <li aria-hidden="true"><svg aria-hidden="true"><use href="#siv-diamond"/></svg><b>Aalto Pankki</b><span>Finland</span></li>
+        </ul>
+      </div>
+      </div>
+      <button class="loop-pause" type="button" aria-label="Pause the lists" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z"/></svg></button>
+    </div>
+  </div></div>
+</section>
+</main>
+<script>
+/* the pause button of the drifting lists */
+for (const box of document.querySelectorAll('[data-pattern="sec-integrations-vertical-chip-columns"] [data-lanes]')) {
+  const btn = box.querySelector('.loop-pause');
+  btn.addEventListener('click', () => { const on = box.toggleAttribute('data-paused'); btn.setAttribute('aria-pressed', String(on)); btn.setAttribute('aria-label', on ? 'Play the lists' : 'Pause the lists'); });
+}
+</script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

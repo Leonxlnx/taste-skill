@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-product-tour-folder-tabs-tinted-panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-product-tour-folder-tabs-tinted-panel: three folder tabs over one panel. The h2 left and one line right; under
+   them a row of three folder tabs (rounded top corners only) that sit on the panel's top edge: the open tab has the
+   panel's fill and joins it, the others are bare words. The panel spans the wrap on the surface fill and splits in
+   two: columns 1 to 5 a title, one sentence and one fact; columns 7 to 12 a small product view for that tab on the
+   page ground. Radios and CSS, so it works without script; the panel's content fades in on a switch. On a phone the
+   tabs share the width, the words come first and the product view follows inside the panel. */
+[data-pattern="sec-product-tour-folder-tabs-tinted-panel"] {
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-bottom: var(--head-gap); }
+  & h2 { grid-column: 1 / span 6; text-wrap: balance; }
+  & .head p { grid-column: 9 / -1; max-width: 32ch; color: var(--muted); }
+  & .folders { display: flex; gap: var(--s-1); }
+  & .folders label { position: relative; display: grid; place-items: center; min-height: 52px; padding: 0 var(--s-6); border-radius: var(--r-md) var(--r-md) 0 0; color: var(--muted); font-weight: 500; cursor: pointer; transition: color var(--m-state) var(--m-ease), background-color var(--m-state) var(--m-ease); }
+  & .folders label:hover { color: var(--ink); }
+  & .folders input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  & .folders label:has(input:checked) { background: var(--surface); color: var(--ink); }
+  & .folders label:has(input:focus-visible) { outline: 2px solid var(--action); outline-offset: -4px; }
+  & .sheet { display: grid; border-radius: 0 var(--r-lg) var(--r-lg) var(--r-lg); background: var(--surface); }
+  & .pane { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; padding: var(--s-9) var(--s-8); visibility: hidden; opacity: 0; transition: opacity var(--m-out) var(--m-out-ease), visibility 0s linear var(--m-out); }
+  &:has(#ft-1:checked) .pane:nth-child(1), &:has(#ft-2:checked) .pane:nth-child(2), &:has(#ft-3:checked) .pane:nth-child(3) { visibility: visible; opacity: 1; transition-delay: 0s; }
+  & .say { grid-column: 1 / span 5; }
+  & h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(28px, 2.5vw, 36px); line-height: 1.1; }
+  & .say p { margin-top: var(--s-4); max-width: 32ch; color: var(--muted); font-size: var(--t-lead); }
+  & .say .fact { margin-top: var(--s-6); font-size: var(--t-small); font-weight: 500; color: var(--ink); }
+  & .ui { grid-column: 7 / -1; display: grid; gap: var(--s-2); padding: var(--s-5); border-radius: var(--r-md); background: var(--bg); font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  & .ui .ttl { display: flex; justify-content: space-between; padding-bottom: var(--s-3); font-weight: 600; }
+  & .ui .ttl span { font-weight: 400; color: var(--muted); }
+  & .line { display: grid; grid-template-columns: minmax(0, 1fr) 96px 64px; align-items: center; gap: var(--s-4); min-height: 44px; padding: 0 var(--s-4); border-radius: var(--r-sm); }
+  & .line.low { background: color-mix(in oklab, var(--accent) 12%, var(--bg)); }
+  & .line > :last-child { text-align: right; }
+  & .line .dim { color: var(--muted); }
+  & .level { height: 6px; border-radius: 3px; background: var(--surface); overflow: hidden; }
+  & .level i { display: block; height: 100%; width: var(--v); border-radius: 3px; background: var(--ink); }
+  & .low .level i { background: var(--accent); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-product-tour-folder-tabs-tinted-panel"] {
+    & .head { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+    & :is(h2, .head p) { grid-column: 1; }
+    & .folders label { flex: 1; padding: 0 var(--s-2); }
+    & .sheet { border-radius: 0 0 var(--r-lg) var(--r-lg); }
+    & .pane { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); padding: var(--s-7) var(--s-5) var(--s-5); align-items: start; }
+    & :is(.say, .ui) { grid-column: 1; }
+    & .ui { padding: var(--s-4); }
+    & .line { grid-template-columns: minmax(0, 1fr) 56px 56px; padding: 0 var(--s-2); gap: var(--s-3); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-product-tour-folder-tabs-tinted-panel" class="brand-product ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">A kitchen that never runs out</h2>
+      <p data-reveal="up">Larder counts what you hold, orders what you need and shows what you throw away.</p>
+    </div>
+    <div data-reveal="up">
+      <div class="folders" role="radiogroup" aria-label="Part of Larder">
+        <label><input type="radio" name="ft" id="ft-1" checked>Stock</label>
+        <label><input type="radio" name="ft" id="ft-2">Orders</label>
+        <label><input type="radio" name="ft" id="ft-3">Waste</label>
+      </div>
+      <div class="sheet">
+        <div class="pane">
+          <div class="say"><h3>Count by weighing</h3><p>Put the crate on the scale and the count is done. Low items rise to the top.</p><p class="fact">A full count in 20 minutes</p></div>
+          <div class="ui" role="img" aria-label="Stock list: butter is low at 2 kg, flour, eggs and cream are fine">
+            <p class="ttl">Cold room<span>Counted 06:40</span></p>
+            <p class="line low"><span>Butter</span><span class="level" style="--v:14%"><i></i></span><span>2 kg</span></p>
+            <p class="line"><span>Flour, type 55</span><span class="level" style="--v:72%"><i></i></span><span>36 kg</span></p>
+            <p class="line"><span>Eggs</span><span class="level" style="--v:58%"><i></i></span><span>210</span></p>
+            <p class="line"><span>Cream</span><span class="level" style="--v:44%"><i></i></span><span>9 l</span></p>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="say"><h3>Orders write themselves</h3><p>Each evening Larder drafts tomorrow&rsquo;s order from the count and the bookings.</p><p class="fact">You check it and press send</p></div>
+          <div class="ui" role="img" aria-label="Tomorrow's order for the dairy: butter, cream and milk, 184 euros">
+            <p class="ttl">Order for Thursday<span>Hofmann dairy</span></p>
+            <p class="line low"><span>Butter</span><span class="dim">10 kg</span><span>&euro;92</span></p>
+            <p class="line"><span>Cream</span><span class="dim">12 l</span><span>&euro;54</span></p>
+            <p class="line"><span>Milk</span><span class="dim">30 l</span><span>&euro;38</span></p>
+            <p class="line"><span><b>Total</b></span><span></span><span><b>&euro;184</b></span></p>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="say"><h3>See what goes in the bin</h3><p>Weigh the waste by kind once a day and the week shows where the money went.</p><p class="fact">Most kitchens cut waste by a fifth</p></div>
+          <div class="ui" role="img" aria-label="Waste this week: bread 14 kg, vegetables 9 kg, dairy 3 kg">
+            <p class="ttl">Waste this week<span>26 kg</span></p>
+            <p class="line low"><span>Bread</span><span class="level" style="--v:86%"><i></i></span><span>14 kg</span></p>
+            <p class="line"><span>Vegetables</span><span class="level" style="--v:55%"><i></i></span><span>9 kg</span></p>
+            <p class="line"><span>Dairy</span><span class="level" style="--v:18%"><i></i></span><span>3 kg</span></p>
+            <p class="line"><span class="dim">Last week</span><span></span><span class="dim">31 kg</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

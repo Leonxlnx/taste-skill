@@ -1,88 +1,73 @@
 # Photographs
 
-A place (café, bakery, guesthouse, shop, studio) is its photographs: two or three on every screen, the
-client's own. Software leads with its real interface; a photograph there is a real person or the real
-product. A game leads with its own art (key art, in-engine shots, the trailer's poster), never library frames; with no art files its name is set large over a stand-in photograph of its setting from a live search (`sections.md`, Gaming), never an effect or a random object in its place; a render of its world only when the brief asks for 3D. A physical product without photographs is shown in photographs too: the client's, else stand-ins (below). A photograph never stands where an effect, a drawing or an empty box would.
+On quiet pages, check aligned 1440 × 900 screens, including the last partial screen. At least three in four show the section’s subject. A product window in HTML, a photograph from the ladder, a drawing on a drawn page, a figure from supplied numbers, a map, a document or a named logo can carry the point. Use another view for another claim. Decorative shapes, icon tiles and unrelated photographs add no evidence.
 
-## Where pictures come from (PH-01, PH-02, PH-05)
 
-1. **The client's own**, shot for the page or on a phone, each file named in the brief. Every `<img>` carries
-   `data-source` (`client`, `commissioned`, `phone`, `supplier`, `illustration`, `library-057`, `stand-in`) and
-   `data-subject`.
-2. **The library** (`scripts/photos.mjs`): Wikimedia Commons and Unsplash frames, vetted one by one. They are
-   stock of another place, so they fill **detail slots only**: hands, tools, materials, a process (an oven, dough, a
-   roasting drum, stems, a hammer on a bar). Never the hero, a room, a shopfront, a product or a person, and never more
-   than **1 in 3 of the page's pictures**. `pick` deals exactly that by default and prints the cap with the deal;
-   the draft path below lifts both limits.
-   `fetch` prints `data-source="library-057"`. Every frame was looked at again at 100% (the subject and the centre of
-   the 2400 file) for softness, grade, readable brands and recognisable people; a frame that failed is out of
-   `photos.json` and off disk, and a frame that is a car, a sign or another business's whole room stays
-   `weak` (kept with its credit and its why, no file on disk) and is never dealt; a rating below 7 is never dealt either (`quality`): a whole meeting room, lounge or breakfast room is the same fault. The thin trades get at most as many
-   frames as they hold: wine 0, bar 0, office 3 (a notebook, stacked books, sheets of card), florist 3, farm 3, shop 3, wellness 3, bakery 4, and a
-   workshop by its craft (smith 4, instrument 1, weaving 0, letterpress 0). The rest of the page is the client's own photographs, the object, the real UI or type.
-3. **A live search** (`photos.mjs search`, Live search below): licensed Wikimedia Commons photographs of what the
-   library lacks (a product's kind, a yoga studio, a bike workshop's bench, a hotel's building and rooms, a wedding, a
-   game's setting). Each one is a stand-in, looked at full size and listed in the report; `fetch` prints
-   `data-source="stand-in"`.
-4. **Nothing**: the real UI, or type; a product's own render only when the brief asks for 3D (`effects-objects.md`,
-   Product renders). Never a near fit, never mood in place of the subject.
+## Choose the picture
 
-With no client photographs, say so plainly in the report: strong pages run on a half-day shoot with a local
-photographer, then a one-morning phone shoot, then products on one backdrop; the library covers details only. The
-shot list: shopfront straight on, the room from the door, the counter or bench, three products on one surface, hands
-at work, one detail, each room of a guesthouse; 1x lens, window light, no flash, no filter, landscape and portrait.
-**The draft path (a place with no client photographs):** `pick --trade <trade> --sections <words> --draft-lead
---pictures 12` lifts the 1-in-3 cap. `pick` deals one frame per word, so repeat a word for each row or detail
-(`bar,bar,coffee,coffee,beans,beans`, `rooms,rooms,rooms,breakfast,breakfast`) until it returns 8 or more: a cafe
-reaches 8 to 12, a guesthouse 9 detail frames. The page stays a whole place page that leads with photographs (house
-rule 6), the compact page at 8 to 12 frames. The hero is the lead `pick` returns (a
-cafe's bar). A place whose trade leads with land (a guesthouse, a lodge, a remote inn) passes the region its brief
-names as `--place "<region>"` (or the brief itself, `--brief BRIEF.md`, which reads the region from it) and leads with that region's landscape: a place hero always carries a photograph when
-any frame fits, and the `statement` hero is left for a place the library holds no frame of (`sections.md` section 4). Every frame is listed in the report as a stand-in to replace; nothing on the page says so
-(no caption, no note). **The count decides, not the trade:** when `pick`, with each word repeated until it says "no new
-motif left", and a live search (`search --trade <trade>`, below) has added what passes the full-size look, still returns
-under eight frames, the page is the short page (PH-07: 2,700 px at most at 1440; `sections.md`
-section 4, The short page), whatever the trade: a bakery (4 in the library), florist, wellness, office, pottery or a restaurant are examples. No drawn box, grid
-or effect takes the place of a photograph.
+1. **The client's own pictures.** Start with the photographs, art, screenshots or renders supplied with the brief.
+2. **A built picture of the thing itself.** Show the product UI in HTML or build a chart or scale from the data; start here for a software claim. A drawn page (a game without art files, a mascot app, an illustrated brand) draws the product, its output or its world in one style; a photographic page never takes a drawing in a photograph's place (house rule 6). Read `subskills/illustrate/SKILL.md` for a drawing and `subskills/data-picture/SKILL.md` for figures. Finish whatever you build to `craft.md` and compare it with its pair in `assets/craft/pairs/`: an idea drawn in flat shapes at a third of its frame is not yet a picture.
+3. **A photograph whose subject fits.** A stand-in can show a landscape, street, material, hands at work or a room of the right kind. A room needs the whole room or the building. A detail belongs beside a whole view. Never another maker's product, carrots for breakfast, a pillow for a room or mood beside prices. If no frame shows the claim, build its picture or leave it in type.
 
-Two exceptions, both for a draft or the short page and both named in the report as stand-ins to replace:
+For photographs, write `data-source` and `data-subject` on the image. For a picture of an attachment and its companion screen, put `data-subject` on the bought part, so the phone crop checks that part. Sources include `client`, `commissioned`, `phone`, `supplier`, `illustration`, a library id or `stand-in`; a picture rendered in code (a 3D still, a product render) takes `data-source="render"`, so the photograph checks leave it out. Keep one picture language across the page (photographs or drawings, never both) and use real logos.
 
-- **A hero** (`--draft-lead`): the client has no hero photograph yet. A place hero is still Recipe 3: the frame is the
-  full-bleed top photograph with nothing on it.
-- **The land around a place** (`--place "<region>"`): a place whose brief names its region (Westfjords, Lofoten, the
-  Lake District, a town) is dealt that region's landscape as its lead, because a remote place is sold by where it
-  stands. `--own-land` adds the land sections (area, road) when the brief says the business is that landscape (a
-  tour, a lodge on its own land). Another region's land, a cafe's street and the sky are never dealt (PH-03, PH-50).
+## Where to find a photograph
+
+The library supplies licensed detail photographs of hands, tools, materials and processes. `photos.mjs pick` normally caps them at one in three pictures. For a place with no client files, `--draft-lead` allows a lead and lifts the cap. A deal is a set of candidates. Look at the actual frame before using it.
+
+If the brief names a region, pass `--place "<region>"` or `--brief BRIEF.md`. A landscape of that region can lead. Use `--own-land` for land sections when the brief says the business uses that land. A live search can supply a street, a room of the right kind or the material the page names. Do not claim stock depicts a named client's work.
+
+For a project case, show the client’s photograph when supplied. Otherwise use a whole interior of the right kind, identify the reference in the case and list it as a stand-in in the report. A plan can explain the change beside that picture. List the client shots needed to replace stand-ins. Where no photograph of the right kind exists yet, build the section type-led or around the product's UI and name the file to shoot in the build report, never on the page. Never a grey box, never a drawing in a photograph's place. For a guesthouse ask for each whole room from the door, the building, the breakfast as served and a daylight detail. For a workshop ask for the bench, a hand using the tool and the finished piece.
 
 ## A product without photographs (PH-04)
 
-A maker of a physical thing (a bike, a chair, a lamp, a stroller, a device) with no photographs of its own is dealt
-**no library frame** and **no mood stock**: no forest for "the ride", no groceries for "what it carries", no other
-trade dealt to fill the page. `pick --product-without-photos` (or a maker's, brand's or company's word: "backpack
-brand", "electric scooter") says so and prints the search. **The product is still shown, never hidden, in
-photographs** (in testing: a cargo bike's page that never showed the bike scored 3 of 10): a picture the brief
-supplies first (a cut-out, a CAD view, its own render; one it names but does not supply counts as missing), else
-**stand-ins** from `photos.mjs search "<the thing in plain words>"`: the same kind of thing whole and in use (a cargo
-bicycle for a cargo bike brand, never a wheel for a bicycle), close-ups of the parts the page names, where it lives;
-no maker's name, logo or badge readable, no face passed off as a customer, one light and grade across the set. The
-page is the full product page (`sections.md`, Product), never the short page. Every stand-in is listed in the report
-with the client's photograph to shoot in its place, and nothing on the page says so. A render
-(`effects-objects.md`, Product renders) only when the brief asks for 3D or a render. The report lists the shots to
-take: the product on one plain backdrop, three angles, a detail of each part the page names, the product in use. A
-shop, workshop or rental for every make is a place (`--trade "bike shop"`): it is dealt parts and a basket load for
-those sections only, and its workshop bench and whole bikes come from a live search.
+Show what it does and what it is made of: its UI or output built in HTML, its dimensions and specs as type, a material or workshop photograph. Without the client's photographs, a stand-in photograph of the right kind of product, unbranded (linen bedding for a linen shop), listed under “Client must supply”. A drawing of the product belongs to a drawn page only (an illustrated brand; `craft.md`, Drawn objects), never in a photograph's place. For variants, tie each swatch to its matching picture and price. Use a supplied render or the product-render helper when the brief asks for 3D (`effects-objects.md`). Cropping the badge off someone else's product does not make it the client's. For the shot list, ask for the product whole, its use and the parts named in the copy.
+
+**A shop whose brief gives no photographs of its goods** (a potter's plates, a roaster's bags; a shop with a door and a product page alike) never stands in for them
+with generated textures, noise, glaze swatches, gradients or drawn squares: a grid of those reads as placeholder
+swatches, not products. Do one of these:
+
+1. **Photographs of the same kind of goods as marked stand-ins**: plain stoneware plates for a potter, from the library
+   where it holds them or a live search (`photos.mjs search "stoneware plate" --out .`), unbranded, each
+   looked at full size, `data-source="stand-in"` on the image, credited in the one footer line, and each listed under
+   "Client must supply" with the photograph of the client's own piece to shoot in its place. On a tech or software
+page they carry sections, never the hero. On a shop's or a physical product's page the hero shows the product (the
+gate's `product-shown`): pass them as `--has photo,pictures:<n>` and the plan deals the hero with them, one marked
+stand-in of the same kind of goods at 60% of its frame or more; the other sections and scenes still plan as if none
+were in hand. They count as the page's photographs: the plan deals a photograph idea for the hero and never the 3D
+product turn or a drawing of the same goods beside them (house rule 6, `three.md`). Without them (no `--has photo`)
+the plan may deal the 3D product turn as the hero's picture when the brief names a shape the kit renders; then no
+photograph of the same goods goes anywhere on the page.
+2. **The product's real shape drawn**, only on a page whose picture language is drawings (`craft.md`, Drawn objects),
+   never on a page of photographs.
+3. **No picture**: the goods as type (name, size, price, glaze in words) in a list, beside one photograph of the
+   workshop or the material.
+
+A glaze or colour choice is a small chip next to the photograph of the piece, never the piece's picture. On a page of
+photographs the gate WARNs a product grid pictured by gradients, svg textures, noise or a canvas [product-texture], and
+FAILs a drawing in lines (seat circles, leader lines, a dot grid) beside the photographs [line-diagram]: one picture
+language a page.
 
 ## Live search (stand-ins for what the library lacks)
 
-`photos.mjs search` asks Wikimedia Commons for photographs (JPEG, 1600 px wide or more; CC0, CC BY, CC BY-SA or public
-domain; files named as paintings, drawings, maps, logos or posters left out; one file of a series) and keeps the
+A living maker (handmade goods, a studio, a workshop) gets today's pieces in use: on a table, in hands, on the wheel, in the kiln room, a shelf of the range. Museum catalogue shots (museum, dynasty, period, accession, century or an old year in the file's title, categories or credit) are left out unless the brief is a museum or antiques; a bleed or stage picture is 1600 px or more on its long side.
+Thrown and turned goods (pottery, stoneware, porcelain, turned wood, blown glass) without the client's own photographs are dealt the three kit's thrown piece: the open collections hold no right stand-in for one studio's pieces, so photographs there show only use and setting, and only where a right one exists.
+
+`photos.mjs search` asks Wikimedia Commons for photographs (JPEG, 1600 px wide or more; CC0 or public domain, never
+CC BY or CC BY-SA; files named as paintings, drawings, maps, logos or posters left out; one file of a series) and keeps the
 results in `.taste-skill/found.json` under `--out`, so `fetch` and `credits` take their ids (`f` and a number) like
-library ids. With `--trade` and no words it runs the trade's own search words:
+library ids. `fetch` reads an entry only as `search` wrote it (an `f` id, a Commons file and its Commons page, no
+`files`): an entry made or changed by hand is skipped with a warning, and `credits` skips a credit whose links are not
+its source's own (Commons, creativecommons.org, Unsplash). With `--trade` and no words it runs the trade's own search words:
 
 | Trade | search words |
 |---|---|
+| gym, climbing hall, boxing | climbing gym, gym interior, dumbbells |
+| clinic, dentist, physiotherapist | dental clinic, dental instruments, treatment room |
+| pizzeria, wood-fired kitchen | wood fired pizza oven, pizza dough, pizza peel |
 | yoga, pilates, spa, wellness | yoga studio, yoga class, pilates studio, sauna interior |
 | pottery, ceramics | pottery wheel, pottery studio, ceramics workshop |
+| an interior design studio, interiors, home styling | living room interior, kitchen interior, bedroom interior, dining room interior (no people, no restaurant, bar, hotel or shop: those results are left out; with none left, the section is type-led until the client's photographs arrive) |
 | a studio (art, design, photography) | artist studio, design studio, photography studio |
 | bike shop or workshop | bicycle workshop, bicycle repair stand, bicycle mechanic, city bicycle, cargo bicycle |
 | hotel, guesthouse, inn | hotel facade, guesthouse, hotel room, hotel bedroom, inn exterior (the building and the rooms: never the library) |
@@ -91,10 +76,7 @@ library ids. With `--trade` and no words it runs the trade's own search words:
 | workshop by craft | woodworking workshop, blacksmith forge, workshop tools |
 | bakery, cafe, florist, salon | the trade's own: bakery bread, bakery counter, baker dough; coffee shop interior, espresso machine; florist shop, flower market; barber shop, hair salon |
 
-A product searches its own words (`"cargo bicycle"`, `"desk lamp"`, then `"... detail"` and the place it lives); a
-game its setting in plain words (`"flooded coastal town"`, `"desert mining town"`, `"city at night in rain"`); anything
-else the subject plainly, two or three words (long phrases find nothing). `--count`, `--min 1200` for a row picture,
-`--orientation portrait`.
+Search for the actual subject in two or three plain words, such as “bicycle workshop” or “linen weave”. Use `--count`, `--min 1200` for a row picture, or `--orientation portrait`.
 
 Every result is a **candidate**: open its page and look at the file full size. Keep it only when it shows the subject
 sharp, in plain colour; no readable name, sign or logo of another business (a hotel's name on its facade, a club's
@@ -103,54 +85,122 @@ passed off as the client's place; one light and grade with the rest of the page.
 title names someone else's place). It is a **stand-in**: the report lists it with the photograph to shoot in its
 place; nothing on the page says so; its credit goes in the one footer line like any other.
 
+## Against the claim, not the keyword
+
+Each photograph is picked for what its section's heading says, never for a word in it. In testing
+the pictures matched their keyword and contradicted the page: five other headphone models (two
+with cables) on a wireless page, latte art for "roasted on Tuesdays", 40 people in a "small-class"
+studio, pillows and a lamp for "the rooms", a sauna "by the water" with no water, a coffee sack as
+a design studio's "work", the same oven twice in a row.
+
+- **The plan writes one line per photograph:** `heading says X, picture shows Y`. Y must show X:
+  "Rooms from €95 / the double room with its bed and window" passes; "Rooms from €95 / a pillow"
+  fails. Change the picture, never the heading to fit it.
+- **A product page:** never another model of the product, never the opposite of a feature (a cable
+  on a wireless page, a full-size bike on a folding-bike page), never a colour the brief does not
+  sell. Every colour the swatches offer is a picture the swatch shows: one frame the swatch changes, or small pictures side by side; never a full-width picture a colour, stacked down a phone.
+- **Rooms.** Show the whole room or building. A detail belongs beside the whole. For work, show the client's finished work. For a workshop, show the process. For a menu, show the named dish as served.
+- **Products.** Match each product in the copy notes to a supplied or built picture. Keep the name in the alt or `data-subject` when it describes the picture. Use a library or search frame only for the subject it truly shows.
+- **Missing files.** A room can have its bed, view, size and price in a list. A studio can show a dimensioned plan. A game can use a scene built from the brief. Record any client file still due (`sections-library.md`, client-slots).
+
 ## Pick and fetch
 
 ```bash
 node <skill>/scripts/photos.mjs list                       # trades: detail frames dealt by default, land, can lead
 node <skill>/scripts/photos.mjs list --places              # the place names the library knows, for --place
-node <skill>/scripts/photos.mjs pick --trade bakery --sections oven,dough,bread --pictures 14 \
+node <skill>/scripts/photos.mjs pick --trade bike --shop --sections repairs,parts --pictures 14 \
      --history .taste-skill/history.json
 node <skill>/scripts/photos.mjs pick --trade cafe --sections hero,bar,bar,coffee,coffee,beans,beans,hands --draft-lead --pictures 12 \
      --history .taste-skill/history.json                                                     # no client photographs
-node <skill>/scripts/photos.mjs pick --trade guesthouse --sections hero,rooms,rooms --pictures 12 \
-     --draft-lead --own-land --place "Lofoten, Norway" --history .taste-skill/history.json   # a draft only
+node <skill>/scripts/photos.mjs pick --trade guesthouse --sections hero,breakfast --pictures 12 \
+     --draft-lead --own-land --place "Westfjords, Iceland" --history .taste-skill/history.json
 node <skill>/scripts/photos.mjs search --trade "yoga studio" --out .                       # what the library lacks: stand-ins
-node <skill>/scripts/photos.mjs search "cargo bicycle" --count 8 --out .                   # a product without photographs
+node <skill>/scripts/photos.mjs search "linen weave" --count 8 --out .                     # a material detail
 node <skill>/scripts/photos.mjs fetch <ids> [--hero <lead id>] --out . [--big id] [--lqip]   # run from the project root
 node <skill>/scripts/photos.mjs credits --out . --write     # the footer line and credits.html; --text for a report
 ```
 
 - **Order and places.** `pick` prints its follow-up `fetch` with the script's absolute path (forward slashes, quoted when it holds a
   space) and `--out .`, so it runs as printed from the site folder (from elsewhere, give `--out` the site's path). `fetch` writes the files into `assets/img/` under `--out` (the project's own folder, `--dir` changes it; `--out .` from the
-  project root, so the markup says `assets/img/photo-<id>-1200.webp`), and prints the `<img>` or `<picture>` to paste; if the
+  project root, so the markup says `assets/img/photo-<id>-1200.webp`), and prints the `<img>` or `<picture>` to paste (the hero with `class="hero__bg"` when the plan's hero is one its
+  photograph fills, and `data-op-picture` when the plan deals an opening that moves it); if the
   folder it prints differs, use that one. `credits` reads the page, so run it last, after the markup references the
   photographs: before that it exits 1 with "none of the fetched photographs is on the page".
 
 - `--trade`: cafe, bakery, hotel, bike (--shop only), food, florist, workshop, studio, office, shop, books,
-  outdoors, wellness, farm, wine, bar; a brief's word works (roastery, bread, inn, bookshop, yoga studio, blacksmith). No trade for a
-  restaurant, a ceramics studio, a patisserie, a salon, a jeweller, a goldsmith, a locksmith: its own photographs, else
+  outdoors, wellness, farm, wine, bar, interior, logistics, barber, salon, gym, clinic, pizza; a brief's word works (roastery, bread, inn, bookshop, yoga studio, blacksmith). No trade for a
+  restaurant, a ceramics studio, a patisserie, a jeweller, a goldsmith, a locksmith: its own photographs, else
   stand-ins from a live search (`search --trade restaurant`, the table above), else type. A **workshop**
   names its craft (`--trade blacksmith`, `weaving`, `letterpress`): only that craft's frames are dealt, so a smith's page
   never shows a weaver's loom; no craft named, nothing is dealt.
-- `--sections`: the page's sections in order, in plain words (bar, roastery, oven, dough, rooms, breakfast, workshop,
-  stems...). Each gets a detail of its subject; a section the library cannot show comes back empty and goes to the
-  client's own photograph, the object, UI or type. Repeat a word for a row (`rooms,rooms,rooms`: three details, one
-  orientation). **Dealt nothing, on purpose:** hero (unless `--draft-lead`), menu, visit, contact, booking, closing and
-  call to action, and, without `--own-land`, area, landscape, road, street and sky.
+- `--sections` takes subject words in page order. Repeat a subject only when distinct views are useful. For `rooms` a finished page leaves the slot open: supply a whole room or building, with any detail beside it. An empty deal leaves the choice of a built picture, a better source or type.
+- **Rooms** (`room`: a living room, a kitchen, a guest room, a café, a laid restaurant table, an empty meeting room) are dealt to `--trade interior` (an interior design studio, a renovation firm) and, for every other trade, only with `--draft-lead`, as stand-ins the report lists. Each trade's rooms and details come from one shoot-like set (`set: stock-2026-12-…`), so a page keeps one light.
 - `--pictures N`: how many pictures the whole page carries, the client's own included (12 if not said). At most N/3
   library frames are dealt, earlier sections first; the later ones come back empty and say so. With `--draft-lead`
   the cap lifts: every section that is not text gets a frame when the library has one.
 - Only photographs rated 7 or more, with no whole figure, no animal, no vehicle, no landmark and no mood frame (a
   curtain or plant shadows, a sky, fog, an aurora, a waterfall, a viewpoint), are dealt. A frame the curators or this
   review held back (`weak`, with its reason in `photos.json`) is never dealt.
+- **The hero and the close** take a frame rated 8 or more, never one marked `soft`: `pick` deals only such a lead and
+  marks every frame `close: yes` or `close: no`. A snapshot (someone's parked car, garden chairs, a flat grey sky) never
+  opens or closes a page. A trade with no such frame deals no hero: the hero is the client's own photograph, type or
+  the product's UI, never a row picture blown up. A live search result opens or closes a page only when it is that good.
+- **A soft frame stays small.** A frame marked `soft` (out of focus at full size: the long table m61911937, the rusty
+  chain) is never a picture 60% of the screen's width or more: no hero, no bleed, no band, no held stage grown to the
+  width. `pick` never deals one, `fetch` refuses it with `--hero` or `--big` and prints `SOFT` and `data-soft` on its tag
+  otherwise, and the gate's `photo-soft` FAILs one shown that wide (r26 Osteria f10-11: the soft long table across the
+  full width at #private, "a blurred table photo"). A live search result looked at full size and found soft is left out.
+- **Named projects.** When the brief names two to four projects, rooms or buildings in one list ("small public
+  buildings: a village library in the Waldviertel, a timber kindergarten in Graz, a former brewery turned music school in
+  Linz") and the page names them, each gets a photograph of its own at one size for all (one row, or one held stage
+  whose steps are the projects), its name in the picture's alt and `data-subject`; a stamp beside a bleed is two sizes.
+  Each picture shows the whole of it: the building from outside or the room as a room, never a wall, a window or a
+  material standing in for it. `photos.mjs search` searches a named project or a kind of building whole ("music school
+  building") and leaves out files whose titles name only a part or a material; a project with no photograph of its own
+  is listed for the client to shoot, and the page leaves it out rather than show a wall. The gate's `named-pictures` FAILs
+  a named project with no picture, or their pictures in more than one size (r26 Feld: two of the three never got one,
+  the music school a brick-wall close-up; r25 Feld: a stamp of the brewery beside a full-bleed kindergarten).
+- **No subject more than twice on a page.** `pick` counts the frames already fetched into the page's folder
+  (`assets/img/credits.json`, found by `--out` or beside `.taste-skill/history.json`) with the ones it deals, and never
+  deals a third of one subject or a frame already on the page: six glasses of wine are one picture shown six times.
+- **One grade a page.** Every library frame on disk carries a measured `warmth` ((mean red - mean blue) / 255) and `luma`
+  (`photos.mjs measure`). `pick` keeps a page's frames within 0.08 of its first frame's warmth where the library allows
+  and says when the set spans more; `fetch` then grades the set into one light (below). A blue sky never sits on a
+  clay palette; a search result joins the page only in its light.
+- **One light a page** (clean-6a; r23 Osteria: a tagliatelle nest cut out on studio white beside dim evening rooms, "two
+  grades" to both critics). The plan deals one band, `plan.json grade { id, light }`, named on its `one light` line:
+  daylight or low light (a place that lives in the evening: a wine bar, a dinner kitchen, a hall with nights a week),
+  warm or neutral (none on mono). `photos.mjs measure` keeps each frame's mean L*, b*, near-white and near-black shares
+  and the white of its outer ring (`lib/photo-band.mjs`): daylight is L* 68 or more or a cut-out on studio white, low
+  light under 38 or 45% near-black, the rest fits either. `pick --band low,warm` leaves a frame outside the band out (a
+  warm band takes nothing under b* -4, a neutral one -10 to 16). A cut-out on white is the product's own shot: it sits
+  only beside photographs of the same light; on a low-light page it stands on the page ground with its white taken out
+  (a transparent WebP or PNG), which the gate does not judge, or it is left out.
+- **One grade, made by the skill** (clean-8b; r24: Osteria's builder regraded its stand-ins by hand with ffmpeg and
+  scored best for its pictures, Kalkhof's stayed in two grades: an orange sauna at b* 33 beside cold white eggs at -1).
+  `fetch` grades every photograph of the folder into the plan's band by default (`--no-grade` leaves them as they
+  come), solved as one set (`lib/photo-grade.mjs`): white balance toward the band's warmth (mean b* 5 to 14 on a warm
+  page, -2 to 7 on a neutral one, a third of the way to the middle), a frame far more colourful than the set calmed
+  toward it (never under 0.62 of its colour), the tone toward the band's light (mean L* 46 or more in daylight, 66 or
+  less in low light; never on a cut-out on studio white), one soft shoulder on the highlights. A correction a printer
+  makes to a set of prints, never a look: the subject keeps its colour, a white stays white. The originals stay in
+  `assets/img/original/` with `grade.json` (what each one got); `photos.mjs grade --out <site> --undo` puts them back.
+  The client's own files: `photos.mjs grade --out <site> assets/img/rooms-1200.jpg ...` (every width of one picture
+  gets the same correction). The gate's `photo-band` FAILs a photograph outside the band as graded (b* 3 to 16 warm,
+  -4 to 9 neutral, and the light): grade it, or swap one the grade cannot bring in (a dim room on a daylight page).
+  A mean hides a split frame (clean-9c; r25 Kalkhof: a sunlit farmhouse under a blue sky, graded to b* 5.1 and so
+  inside the warm window, "breaks the grade on dark brown"): on a warm page a photograph whose cold part (b* under -12:
+  a blue sky, a blue cloth) is 15% of it or more in a set whose median holds 5% at most is off the grade, which no white
+  balance mends; `grade` says so and `photo-band` FAILs it: swap it for a frame of the same subject without the sky.
 - **The land is only ever the client's own.** Library land is a draft stand-in, dealt only for the region a `--place` or the `--brief` names (as the lead; `--own-land` adds the land sections).
   A photograph's source names its places, the most exact first (Westfjords, Iceland), and a frame is dealt when its
-  most exact name is the client's place, or the client's place is a broader one it lies in. `--place "Lofoten, Norway"`
-  deals Lofoten; `--place Iceland` every photograph of Iceland; `--place "Reykjavik, Iceland"` neither the Westfjords nor
+  most exact name is the client's place, or the client's place is a broader one it lies in. `--place Westfjords`
+  deals the Westfjords; `--place Iceland` every photograph of Iceland; `--place "Reykjavik, Iceland"` neither the Westfjords nor
   a frame tagged only "Iceland" (a broader tag than the client's place is never dealt); names match whole, so "Senjavegen"
   is not Senja. Several places go in one value: `--place "Iceland; Norway; Faroe Islands"`. A place the source names
-  overrides `--setting`; `--setting coast,mountain,...` only narrows frames whose source names no place, and never
-  deals land by itself. With a `--place` and no photograph of it, the land sections stay empty.
+  overrides `--setting`; `--setting coast,mountain,...` only narrows frames whose source names no place. On a finished page it
+  never deals land by itself; in a draft (`--draft-lead`) it deals unnamed land whose terrain it names in full (an alpine valley,
+  a hut in snow, a trail for `--setting mountain,snow,forest,field`), listed as stand-ins. With a `--place` and no photograph of it, the land sections stay empty.
 - Frames marked `moodOnly` (the file names a business, or it is another's named room) are never the client's room,
   counter or product: not the lead, not dealt to a trade that has its own premises (cafe, bakery, hotel, bar, bike,
   florist, workshop, food, shop, farm), and into a mood or interior section only for the rest.
@@ -159,46 +209,25 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   up. `--own-land`: see above. `--detail-only` is accepted and does nothing: it is the default.
 - `--commons-only`: Wikimedia Commons files only (the credit line then reads "Photographs via Wikimedia Commons").
 - `--tone light|dark`, `--mono` (black and white, one deliberate frame), `--shop` (every make).
-- A place page's `pick` prints its hints for a place: words **under** the photograph on the ground, no band, no tab, no
-  closing text. Product and service pages get the band and calm-side hints.
-- When `pick` says the library is short, run `photos.mjs search` (Live search above: CC0, CC BY, CC BY-SA, each
-  looked at full size) before leaving the slot to the client's own or type. Detail frames held by default (`list` prints them live, after the full-size review that dropped 27 frames and merged 4; the 3 office rooms of the second merge were then set `weak`, as whole rooms; the third merge looked at 8 more at full size and kept none: a shopfront with its sign, two bars' counters and back bars, a breakfast room, a made-bed room, two breakfast tables rated below 7 and a half-eaten breakfast with a diner in the frame are all `weak`): cafe 19,
-  bakery 4 (oven 3, dough 1), hotel 9 (7 details and 2 breakfast frames; its land only with `--own-land`), bike 6 (parts and a load, --shop only), workshop 5
-  (smith 4, instrument 1, weaving 0, letterpress 0: a craft is dealt only its own), studio 5, books 5 (desk only: a pencil on a notebook, a binding, stacked books, pencils; the hands frames beside a laptop are not dealt, and the bookbinder's gilding is dealt only to a bindery, `craft: bookbinding`), food 5, shop 3, florist 3, farm 3, wellness 3, office 3 (2 desk, 1 card),
-  bar 0, outdoors 0 (land only), wine 0. A trade that
-  holds 3 or fewer gives a page at most that many; the rest is the client's own. `list` marks those trades `thin`.
-- **Sections and subjects:** `hands`, `writing`, `notebook`, `paper` deal a hands or desk frame; `detail`, `texture`, `surface`, `linen`, `material` a detail, texture or desk frame; `breakfast` a hotel's breakfast frame (never a deli's);
-  `rooms` a detail of a room, never the room. When a section's frames exist but these options keep them out (no `--own-land`, another craft, a motif already dealt), `pick` says so instead of "nothing in the library shows it".
-- **Variety:** the seed ranks the deal (a frame rated 8 or more has a head start of 0.3 in a 0-1 draw, not a place at the top), so a cafe's or a bike shop's deals differ from seed to seed; a trade with only a few frames (bakery 4, office 3, the two breakfast frames) returns the same set in every seed, in a different order. `--history` varies the deals of one site: pass it every time, and a frame dealt before goes behind the fresh ones. **Across folders**, set `TASTE_SKILL_RECENT=<file>` to share recent frames and palettes: `pick` and `fetch` then keep the frames of every build in that one small file (unset, the default, nothing is written outside the project; `--no-recent` leaves it out for one run), and a frame another build used lately goes behind the fresh ones of its subject, the most recent furthest back, so two cafes built in two folders show different frames where the library has them; when it has none left `pick` says so, and a live search fills the rest. A frame marked `soft` (the rusty chain on a cassette, bike) is dealt only when no sharper frame of its subject is left, and never leads.
+- `--trade logistics` (a port, a forwarder, a haulier) deals container yards, cranes and quays with no readable line name. A workshop's crafts include `sewing` and `leather`.
+- `--trade barber` (a barbershop: one shop's shoot, hands and backs only), `salon` (hair, beauty, nails), `gym` (a gym, a climbing hall, a boxing club), `clinic` (a clinic, a dentist, a physiotherapist) and `pizza` (a pizzeria, a wood-fired kitchen) deal the work close: a clipper at the nape, a hand on a hold, instruments on a tray, the fire in the oven, a pizza on the peel. A sauna or bath house is `wellness`, which now holds the sauna's benches, stove and stones. Their whole rooms (a shop floor, a bouldering wall, a dental chair, a sauna) are rooms: dealt only in a draft, listed as stand-ins. A face, a posing body and a plated menu dish are never dealt.
+- `list` gives current trade counts. Look at the pixels before accepting an id. `hands` can yield a desk detail and `breakfast` may yield one ingredient. Neither proves a whole scene. Treat placement hints from `pick` as suggestions and follow the actual crop.
+- **Variety:** the seed ranks the deal (a frame rated 8 or more has a head start of 0.3 in a 0-1 draw, not a place at the top), so a cafe's or a bike shop's deals differ from seed to seed; a trade with only a few frames (books 3, wellness 4) returns the same set in every seed, in a different order. `--history` varies the deals of one site: pass it every time, and a frame dealt before goes behind the fresh ones. **Across folders**, recent frames and palettes are shared by default: `pick` and `fetch` keep the frame ids of every build in the skill's own `.taste-skill/recent.json` (`TASTE_SKILL_RECENT=<file>` names another file, `TASTE_SKILL_RECENT=off` turns it off, `--no-recent` leaves it out for one run), and a frame another build used lately goes behind the fresh ones of its subject, the most recent furthest back, so two cafes built in two folders show different frames where the library has them; when it has none left `pick` says so, and a live search fills the rest. A frame marked `soft` (the rusty chain on a cassette, bike) is dealt only when no sharper frame of its subject is left, and never leads.
 
 ## Place them
 
-- A place page uses 4:5, 4:3 and 1:1 only; other kinds add 3:2. One ratio per row, equal sizes in a row, one dominant
-  picture per screen or a row of three or four. Frames sit on the container lines (x 120-1320 on a place, 80-1360
-  elsewhere; 342 wide at 390): full-bleed only as a hero or section layer. Left and right edges stay the same down the page.
-- One visual world: one light, one grade, one register across the set. Hard sun on one product, a low-key set on
-  dark timber or steel only when the whole set matches. Never studio black with daylight, HDR beside a snapshot,
-  two photographers' grades. Black and white is one deliberate frame. Never the same frame twice on a page (a smaller
-  file, a crop or a mirror of a frame is the same frame) and never three near-identical ones. On a product page
-  the product whole in three sections at most, its use, its parts and the people with it in the rest (`sections.md`, Product, rule 2).
-- **Hero**: plain full colour, as the client's own (Recipe 3 on a place: a full-bleed top photograph, 480 px tall, with
-  nothing on it and the words below it); a software or product hero ends inside the screen. **Rooms**: one detail per
-  room beside its facts, a place's rooms are the client's own photographs first. **Menu or goods**: the list in plain
-  text beside the offer's composition, never one photograph per line, never a tab. **Photo bands**: product one or
-  two; a place one, its `bleed` composition, never next to the hero, and a place closes on a 1:1 shopfront with no
-  words (PH-72). **Compositions** on a place (`bleed`, `pair`, `trio`, `strip`, `tall-small`): `sections.md`
-  section 4, Designed variety; never two sections built round one picture.
-- Text on a photograph: never on a place; elsewhere the hero and one closing band only, on a calm part that is empty and
-  dark (or light) at the desktop and the phone crop, or in a solid box, or off the photograph. No scrim, gradient, fade
-  or blur. For product, service and software `pick` prints `words:` from the photograph's calm side; for a place it
-  prints "under it on the ground". At 768 a 3:2 lead is cropped to its middle: when that puts the words over the
-  subject, they go under it as on a phone.
-- Every full-bleed photograph that carries words has a crop for 390 (`<picture>`, subject inside the middle 342px).
-- Cut-outs only of the client's own subject (transparent WebP, `data-subject="product"`), on the page ground or one
-  backdrop, no drop or fake shadow, never stock, never people or buildings. Supplier or maker images only inside a
-  product grid, only what is sold, never the hero. Illustration only when the client already owns it, still.
+- Give each photograph a job. Show the whole, then the construction detail at a different scale. For six or more photographs read `subskills/image-direction/SKILL.md`.
+- Line the main frame up with the wrap or take it full bleed as the section ground. Try an overlap within the picture area; no shaped mask or arched corner (retired: r23's arch on one picture read as random), every photograph square or the one soft radius. Keep one light and grade across the set. When photo-set finds mixed looks, grade the whole set with photos.mjs grade and check the result again. Use the PLAN's corner treatment.
+- **One photograph once.** Every photograph file appears once on the page, in any crop, the footer and an opening's crossing photographs included (`photo-repeat` FAILs a second showing). A close calls back to the hero in words (its line answered) or with the object itself; the hero's photograph returns only as another frame of the same subject the client supplied (r23 Osteria: the stand-in nest in the hero, the close and at the page's foot read as filler).
+- **Rooms** show the whole room or building, with a detail only beside a whole view. A menu or price list can stand on type.
+- **Words on a photograph** can sit on a calm part on every page kind. Check text contrast at desktop, tablet and phone crops. When the subject moves under the words, change the crop, use a solid panel or move the words onto the page ground. The place hero’s foot form allows a bottom scrim up to 35% on the lowest 40% of the picture. Keep other crops clear. **Calm, in numbers:** under the hero's headline, and under any heading of 48px or more laid on a photograph, the picture (read with the words hidden, any scrim in place) spans under 25 L* from its 5th to its 95th percentile, or changes by under 1.5 L* on average from one pixel to the next: a wall, a sky, a shade, a dark ceiling. A ground that does both, a bright sky beside dark timber, a van under a poster-size line, is busy, and the gate's `hero-busy` FAILs it (r25 Feld: the hero over its facade, 44 L* and 2.7; the statement over the blue van, 34 and 2.7). A scrim counts where it calms the ground under the words below that, measured through it (a scene's copy of the words hidden too); a scene's shade that leaves it busy does not.
+- Give a full-bleed photograph carrying words a phone crop in `<picture>`. Check that the visitor can still recognise the subject at 390.
+- Keep a cut-out of the client's own product on one ground. A supplier image belongs with the item actually sold.
 
 ## Show them
+
+- **At a sensible size.** A picture sits in the grid in a frame at a steady ratio: `<figure data-ratio="4:5">` (people, plates, objects), `"3:2"` (rooms, work, places) or `"16:9"` (a wide view, a film), the picture covering it (system.css). Edge to edge only in a section the plan marks `data-bleed`: the hero and at most one more. Two pictures side by side share one ratio. The gate WARNs `picture-bleed` when more than two sections after the hero show a picture over 90% of the screen's width and 70% of its height.
+- **Each in its own place.** Two photographs of two sections keep the sections' air between them: never flush, never one pulled over the other by a negative margin or a bleed into its neighbour (r23 Osteria: the wine photograph's foot ran onto the dining room's, "a picture over another picture"). One picture over another only in a dealt collage, its crossing piece marked `data-overlap`; the gate's `picture-overlap` FAILs the rest.
 
 - Paste the `<img>` fetch prints. **What a library file is:** WebP, always a 1200 wide, some also a 1600, 1800, 2144
   or 2400 (list them with `list --trade`; the largest is the frame's own pixel width). The older Unsplash and Commons
@@ -215,32 +244,26 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   so a place hero's photograph grows on a phone into what its words leave (`layout-v4.md`, the place hero). A hero
   photograph of your own gets it only when its phone source covers 4:5 at 390 (else it stays 4:3: shown taller, a 4:3
   file is blown up and FAILs `photo-upscale`).
+  At phone widths, `photo-crop` warns when an image with `object-fit: cover` shows less than 60% of
+  its source area. Check that the subject still reads in the crop. Adjust the frame or give the
+  image a phone-specific source if needed.
+  The checks render at 1x, so at phone widths `photo-sharp` warns when the largest file a picture offers (its `srcset`,
+  or the phone's `<picture>` source) gives under 2 file pixels per CSS pixel: a 3x phone shows it soft. Offer a file
+  twice the shown width.
   Every other picture is `loading="lazy"` and `decoding="async"`, `width` and `height` set, `sizes` set to the shown
   width. `--big id` adds the largest file to a full-bleed band only when it is within the 250 KB cap; `--lqip` puts the
   picture's 24px colours behind it.
-- A photograph in a nav menu or a tab panel drops `loading="lazy"`; neither holds more than it must (carousels and
-  sideways rows are never built). `object-position` is the subject's place (`focus`), so a phone's square crop keeps the cup or the hand; a
-  `wide` one (a row of three) keeps `--ratio: 66.7%` on its frame at every width.
-- **A photograph is visible from the first paint**: never in an element that starts at opacity 0, clipped or moved for a
-  scroll reveal, never under a print, dissolve or mask that develops on load, never a video in its place. Shoot 1440,
+- A photograph in a menu, a tab panel, a carousel or a sideways row keeps `loading="lazy"` in the source like every picture below the fold: the kit's `system.js` turns every lazy picture eager once the page has loaded and the browser is idle, so a row that moves sideways (where the browser's own lazy loading may never fire) has its files before it is reached, and perf still reads the source as lazy. Without `system.js`, load such a row's pictures eagerly with `fetchpriority="low"`. Only a kit scene's own stage pictures load eagerly in the source (the scene's script needs them), and perf counts a copy of one file once. Set `object-position` to keep the subject in the phone crop.
+- **Show the complete photograph.** Keep individual photos free of blur and of masks or zooms of your own: the hero's dealt entrance (a settle from 1.06 to 1.08), the quiet picture fade every other photograph takes (14px, 600ms; `motion.md`) and the plan's one dealt picture move or scene that holds it are the only moves a photograph takes. Shoot 1440,
   1024, 768 and 390 and look for any empty frame (a grey, blank or half-loaded frame counts): an empty ground is a fault.
-- **No print, grade or effect on any photograph**: no halftone, dither, duotone, engraving, grain, glitch, filter or
-  blend mode, and no canvas over half of it. Mixed light gets a crop and one ratio system, not an effect. A print is a
-  tech page's one effect, on a non-photo ground.
-- **Hover** (PH-25, one wording with `motion.md`): a photograph in a card that links zooms to 1.03 (1.02 to 1.03 is the
-  range) over 600 ms inside its own mask (the frame is `overflow: hidden`, never grows or moves); a photograph outside a
-  linked card does nothing, so on a place every photograph that leads somewhere is a link (a room to its booking,
-  goods to their card, the place to its story) and the hover shows in every section. No tilt, no rotation, no Ken Burns at rest; on a place the photograph never changes
-  opacity. The linked card also lifts 2px (`motion.md`).
-- Place photographs are square-cornered, with no border, shadow, overlay or frame; product and service use one radius
-  for every photograph; software windows one radius of 12 to 20px.
+- Keep decorative halftone, dither, duotone, grain, glitch and canvas effects on non-photo grounds. The one exception is a treatment the plan deals as the picture idea (halftone or dither on its cue words: a press, a developer tool; duotone only when the brief asks for it by name), applied to every photograph alike; the deal never gives one to handmade goods or food, whose colours are what is sold. Photographs keep their own colour: the brand colour goes to type, buttons and one ground, never over a photograph, and the plan's grade follows the subject, never the accent (r23 Feld: a cobalt duotone turned a timber and brick practice into blueprints). Use a corrective grade only to bring a mismatched photo set to a common light and warmth (photos.mjs grade, which fetch runs).
+- Keep the linked picture still and change its border or title underline (`motion.md`). Apply the corners from the PLAN.
 
 ## Credits and words (PH-38, CO-22)
 
-No caption, label or description sits under or on any picture (house rule), and no credit, "sample" or example note: a sold
-item's name and price sit inside its card's padding (`copy.md`), never as a line under a bare picture. The place's name
-goes in the alt text. **Credits are ONE footer line** in the legal row that links or opens the credits list, never a
-link per photograph in the footer (in testing: 18 and 20 credit links read as a credit wall). `photos.mjs credits --out .`
+A work, project, room or product may have one `.fact-line` beside or below its picture: name, place, size, year or price, up to 60 characters. Use supplied project facts. With unnamed work, caption the kind of work and list every stand-in and section first under “Client must supply”. Leave out captions that explain, apologise or label the picture (“illustration”). See house rule 1 in `copy.md`.
+
+**Credits** go in one footer line linking to the credits list. `photos.mjs credits --out .`
 prints the line, "Photographs via Unsplash and Wikimedia Commons" (the sources used, never the photographers; at
 most 110 characters), and the list; paste the line in the footer and the list on its own page: `--write` makes `credits.html` in the site's legal-page shell, `--href <page>` points the line elsewhere. The list gives each photographer, licence and
 source page, `adapted` after any frame cropped beyond its frame (`--adapted id`). A
@@ -249,15 +272,11 @@ prints the same line and list as plain text for a report. Every word on a page i
 
 ## Never
 
-- Another business's identifiable room, counter, sign, cup, bag or product shown as the client's (a whole meeting room, lounge or breakfast room counts: it would pass for the client's own); a machine with its
-  maker's name; a named bar's whole room. A face as staff, guest or customer: the library holds hands, backs and faces
-  out of frame only. Another place's coast, street or landmark as the client's; a lone house on a hotel page.
-- The trade's stock shot: latte art from above, beans filling the frame, the croissant-and-cappuccino still life, a
-  made bed, flour thrown on black, a whole figure.
-- Mood stock (a curtain, plant shadows, a sky, grass, a forest, fog, an aurora, a waterfall), an animal or a vehicle in
-  the frame, a recognisable viewpoint, AI images, composites, Street View, a sight far from the place, a gradient,
-  grain, pattern or shader standing in for a photograph.
-- The library's frames repeated across builds: pass `--history` every time, and when one session builds in several
-  folders set `TASTE_SKILL_RECENT` to one file, so a frame another build used lately goes behind the fresh ones.
+- Never pass off another business's room, work or product as the client's. Faces in stock cannot stand for the client's team or guests. Keep the region and street true to the brief.
+- Skip a stock detail chosen only for mood. Plain materials, a street or a landscape can show a specific claim. Leave gradients, grain and shaders off the photograph.
+- The library's frames repeated across builds: pass `--history` every time, and leave the shared recent file on (the
+  default; never `TASTE_SKILL_RECENT=off` for a real build), so a frame another build used lately goes behind the fresh ones.
 - A live search result used without looking at it full size, with another business's name or logo readable, or left
   out of the report's stand-ins.
+
+When a physical product lacks a photograph, the hero shows a stand-in photograph of the right kind of product (unbranded, at least 60% of its frame, listed under “Client must supply”) before its companion app; never a drawing of the object on a photographic page (house rule 6; a drawn page draws it to `craft.md`). At 390×844 check that the item and its connection remain visible.

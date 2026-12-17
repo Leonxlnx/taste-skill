@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-integrations-directory-cards-request-card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-integrations-directory-cards-request-card: a heading and one line with the count, then three columns of cards, two
+   rows: each a plain one-colour mark, the connection's name, who keeps it, two lines and one link (a connection still
+   in review asks to be told instead). The sixth cell is not a connection: an open card on the page's ground with a
+   dashed edge that asks which one is missing. For a product with six to twelve connections that each need a sentence. */
+[data-pattern="sec-integrations-directory-cards-request-card"] {
+  & .head { display: grid; gap: var(--s-5); margin-bottom: var(--head-gap); }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 36ch; }
+  & h2 { max-width: 14ch; }
+  & .dir { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); margin: 0; padding: 0; list-style: none; }
+  & .dir li { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s-2); padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); min-height: 280px; }
+  & .dir svg { width: 28px; height: 28px; fill: currentColor; margin-bottom: var(--s-5); }
+  & .dir small { color: var(--muted); font-size: var(--t-small); }
+  & .dir p { margin-top: var(--s-3); max-width: 30ch; }
+  & .dir .link { justify-self: start; margin-top: var(--s-5); }
+  & .dir .ask { background: color-mix(in oklab, var(--ink) 3%, transparent); outline: 1px dashed var(--line-strong); outline-offset: -1px; align-content: end; grid-template-rows: none; }
+  & .dir .ask p { color: var(--muted); margin-top: 0; }
+  & .dir .ask .btn { justify-self: start; margin-top: var(--s-5); }
+}
+@media (max-width: 1023px) { [data-pattern="sec-integrations-directory-cards-request-card"] .dir { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) {
+  [data-pattern="sec-integrations-directory-cards-request-card"] .dir { grid-template-columns: minmax(0, 1fr); }
+  [data-pattern="sec-integrations-directory-cards-request-card"] .dir li { min-height: 0; padding: var(--card-pad); grid-template-columns: 28px minmax(0, 1fr); grid-template-rows: none; column-gap: var(--s-4); }
+  [data-pattern="sec-integrations-directory-cards-request-card"] .dir li > :not(svg) { grid-column: 2; }
+  [data-pattern="sec-integrations-directory-cards-request-card"] .dir svg { grid-row: 1 / span 2; margin: 2px 0 0; }
+  [data-pattern="sec-integrations-directory-cards-request-card"] .dir .ask .btn { justify-self: stretch; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="connections" data-pattern="sec-integrations-directory-cards-request-card" class="brand-sw ground-base">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sid-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="sid-ring" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></symbol>
+    <symbol id="sid-square" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/></symbol>
+    <symbol id="sid-tri" viewBox="0 0 24 24"><path d="M12 3 22 21H2Z"/></symbol>
+    <symbol id="sid-half" viewBox="0 0 24 24"><path d="M2 14a10 10 0 0 1 20 0Z"/><rect x="2" y="17" width="20" height="3" rx="1.5"/></symbol>
+    <symbol id="sid-bars" viewBox="0 0 24 24"><rect x="3" y="12" width="5" height="9" rx="1.5"/><rect x="9.5" y="7" width="5" height="14" rx="1.5"/><rect x="16" y="3" width="5" height="18" rx="1.5"/></symbol>
+    <symbol id="sid-diamond" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z"/></symbol>
+    <symbol id="sid-quarter" viewBox="0 0 24 24"><path d="M3 21V3a18 18 0 0 1 18 18Z"/></symbol>
+  </svg>
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Connections we stand behind</h2>
+      <p data-reveal="up">Five to start with, each tested against every release.</p>
+    </div>
+    <ul class="dir" data-reveal="stagger">
+      <li><svg aria-hidden="true"><use href="#sid-ring"/></svg><h3>Norden Bank</h3><small>By Ledgerline</small><p>Statements and balances for every account, refreshed every four hours.</p><a class="link" href="#connections">Connect</a></li>
+      <li><svg aria-hidden="true"><use href="#sid-bars"/></svg><h3>Payloop</h3><small>By Payloop, version 3.2</small><p>Each payroll run lands as one journal, split by cost centre.</p><a class="link" href="#connections">Connect</a></li>
+      <li><svg aria-hidden="true"><use href="#sid-diamond"/></svg><h3>Sheetfold</h3><small>By Ledgerline</small><p>Live balances in your own workbooks. No exports to refresh.</p><a class="link" href="#connections">Connect</a></li>
+      <li><svg aria-hidden="true"><use href="#sid-half"/></svg><h3>Harbor CRM</h3><small>By Harbor, version 1.8</small><p>Invoices raised in Harbor post to receivables the same minute.</p><a class="link" href="#connections">Connect</a></li>
+      <li><svg aria-hidden="true"><use href="#sid-square"/></svg><h3>Fennel HR</h3><small>By Fennel, in review</small><p>Headcount and leave accruals by team. Expected in February.</p><a class="link" href="#connections">Tell me when it ships</a></li>
+      <li class="ask"><h3>Missing yours?</h3><p>Tell us what you run. Two requests a quarter get built.</p><a class="btn btn--secondary" href="#connections">Request a connection</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

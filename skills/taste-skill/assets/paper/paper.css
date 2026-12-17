@@ -1,0 +1,122 @@
+/* A flat, scrollable set of prints is the default, including without JS.
+   Keep the page links and their names in the document. */
+taste-paper {
+  --ts-paper: 1;
+  contain: inline-size;
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  min-inline-size: 0;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+taste-paper > :is(a,button) {
+  display: block;
+  flex: 1 0 min(42%, 9rem);
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+  border: 0;
+  background: var(--ts-paper-stock, white);
+  border-radius: 0;
+  cursor: pointer;
+}
+taste-paper > :is(a,button) > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+taste-paper > :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -4px;
+}
+@media screen {
+  .ts-foldout > .work:has(> taste-paper) { perspective: none; }
+  taste-paper[data-open] {
+    position: relative;
+    display: block;
+    direction: ltr;
+    isolation: isolate;
+  }
+  taste-paper[data-open] > svg[data-paper] {
+    display: block;
+    pointer-events: none;
+    width: var(--ts-run);
+    height: var(--ts-rise);
+    max-width: none;
+    max-height: var(--ts-paper-height, clamp(15rem, 55svh, 52rem));
+    overflow: hidden;
+    fill: #251606;
+  }
+  taste-paper [data-paper] path:first-child {
+    filter: blur(var(--ts-haze));
+    opacity: .31;
+  }
+  taste-paper [data-paper] path:last-child {
+    filter: blur(var(--ts-near));
+    opacity: .5;
+  }
+  taste-paper[data-open][panels] > :is(a,button) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--ts-run);
+    height: var(--ts-rise);
+    outline: none;
+    background: none;
+    transition: none;
+    transform: none;
+  }
+  taste-paper[data-open][panels] > :is(a,button) > img {
+    width: 1px;
+    height: 1px;
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  taste-paper[data-open] :is(a,button,span)[data-leaf] {
+    position: absolute;
+    display: block;
+    left: calc(var(--ts-run) * .5);
+    top: calc((var(--ts-rise) - var(--ts-tall)) * .5);
+    width: calc(var(--ts-page) + .42px);
+    height: var(--ts-tall);
+    transform-origin: 0 50%;
+    transform: var(--ts-pose);
+    transition: none;
+    background: var(--ts-paper-stock, white);
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  taste-paper[data-open] [data-leaf] > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: contain;
+    user-select: none;
+  }
+  taste-paper[data-open][panels] [data-leaf] > img {
+    object-fit: cover;
+    object-position: var(--ts-slice) center;
+  }
+  taste-paper[data-open] [data-leaf]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(var(--ts-lit),#24120619,transparent 11% 90%,#fff5da38),
+                rgb(37 20 8 / var(--ts-dim));
+  }
+  taste-paper[data-open] :is([data-leaf]:focus-visible,:focus-visible > [data-leaf]) {
+    outline: 3px solid Highlight;
+    outline-offset: -5px;
+    box-shadow: inset 0 0 0 6px white;
+    z-index: 1;
+  }
+}
+@media print {
+  taste-paper { display: grid; grid-template-columns: repeat(auto-fit,minmax(7rem,1fr)); }
+  taste-paper [data-paper], taste-paper span[data-leaf] { display: none; }
+}

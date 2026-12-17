@@ -1,0 +1,25 @@
+/* architecture/demo/demo.css - the chrome of the architecture demo pages only: each demo shows one of the clean-5
+   architectures (held-column, indexed-build, backdrop-statements, chapter-half, growing-line) on a made-up client with
+   the kit's own photographs. A page uses system.css, layout.css, architecture.css and its dealt sections, never this. */
+body { font-size: 17px; line-height: 1.55; }
+h2 { font-size: clamp(30px, 2.8vw, 40px); line-height: 1.12; }
+.hero.hero[data-hero-scale="quiet"] h1 { font-size: clamp(36px, 3.7vw, 54px); line-height: 1.06; }
+.dm-section > .wrap { display: grid; gap: var(--s-6); }
+.dm-head { display: grid; gap: var(--s-4); max-width: 640px; }
+.dm-head p { color: var(--muted); max-width: 46ch; }
+.dm-cols { display: grid; gap: var(--s-6); }
+@media (min-width: 768px) { .dm-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); } }
+.dm-cols h3 { font-size: 20px; margin-bottom: var(--s-2); }
+.dm-cols p { color: var(--muted); }
+.dm-list { display: grid; gap: 0; max-width: 760px; }
+.dm-list > li { display: flex; justify-content: space-between; gap: var(--s-5); padding-block: var(--s-3); }
+.dm-list b { font-weight: 500; }
+.dm-list span { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dm-photo { margin: 0; overflow: clip; }
+.dm-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dm-foot { padding: var(--s-8) 0 var(--s-7); color: var(--muted); font-size: 15px; }
+.dm-foot > .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3) var(--s-6); }
+.dm-foot a { text-decoration: underline; text-underline-offset: .2em; }
+/* the hero picture of a demo: square corners, the photograph as a photograph */
+.hero .hero-visual { border-radius: 0; background: none; }
+.hero .hero-visual > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

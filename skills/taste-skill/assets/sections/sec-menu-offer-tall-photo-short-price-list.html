@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-menu-offer-tall-photo-short-price-list</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-menu-offer-tall-photo-short-price-list: the short menu of a counter. Columns 1 to 5: one tall photograph (4:5), drawn open as it
+   arrives. Columns 7 to 12, centred on the photograph's height: the heading, two lines on where it comes from, then
+   four to six rows of name and price with only space between them (the name large, what it is small beside it, the
+   price at the right edge in the accent), and a link to the whole menu. At 390 the photograph is a 4:3 crop on top. */
+[data-pattern="sec-menu-offer-tall-photo-short-price-list"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: center; }
+  & .pic { grid-column: 1 / span 5; margin: 0; aspect-ratio: 4 / 5; border-radius: var(--r-md); overflow: hidden; }
+  & .pic img { width: 100%; height: 100%; object-fit: cover; }
+  & .side { grid-column: 7 / -1; display: grid; gap: var(--s-5); }
+  & .side > p { color: var(--muted); font-size: var(--t-lead); max-width: 40ch; }
+  & .list { display: grid; gap: var(--s-5); margin-block: var(--s-6) var(--s-4); }
+  & .list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: var(--s-4); }
+  & .nm { font: var(--display-weight) 28px/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .dc { color: var(--muted); font-size: var(--t-small); }
+  & .pr { color: var(--accent); font-size: var(--t-lead); font-weight: 500; font-variant-numeric: tabular-nums; }
+  & .side .link { justify-self: start; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-menu-offer-tall-photo-short-price-list"] {
+    & .cols { grid-template-columns: 1fr; gap: var(--head-gap); }
+    & .pic, & .side { grid-column: 1 / -1; }
+    & .pic { aspect-ratio: 4 / 3; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-menu-offer-tall-photo-short-price-list"] {
+    & .cols { gap: var(--s-7, 40px); }
+    & .list li { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
+    & .dc { grid-column: 1; grid-row: 2; }
+    & .nm { font-size: 24px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-menu-offer-tall-photo-short-price-list" class="brand-product ground-surface">
+  <div class="wrap"><div class="cols">
+    <figure class="pic" data-reveal="clip"><img src="../photos/img/m61874604-1200.webp" alt="Hands pouring filter coffee at the wooden bar" loading="lazy"></figure>
+    <div class="side">
+      <h2 data-reveal="lines">Roasted here, poured here</h2>
+      <p data-reveal="up">Six farms, roasted behind the glass on Tuesdays and Fridays. The filter changes every week.</p>
+      <ul class="list" data-reveal="stagger">
+        <li><span class="nm">Filter</span><span class="dc">this week: Chelbesa, Ethiopia</span><span class="pr">42</span></li>
+        <li><span class="nm">Espresso</span><span class="dc">double, the house blend</span><span class="pr">38</span></li>
+        <li><span class="nm">Cortado</span><span class="dc">with whole milk or oat</span><span class="pr">46</span></li>
+        <li><span class="nm">Flat white</span><span class="dc">two shots, thin foam</span><span class="pr">52</span></li>
+        <li><span class="nm">Cinnamon bun</span><span class="dc">from the oven at eight</span><span class="pr">45</span></li>
+      </ul>
+      <a class="link" href="#menu" data-reveal="up">See the whole menu</a>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

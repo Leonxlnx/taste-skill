@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-team-two-founder-bios-under-photo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-team-two-founder-bios-under-photo: a firm of two, told in words. A centred two-line h2; one wide photograph
+   (21:9) of the work on the wrap lines; under it two bios side by side on columns 1-5 and 7-11: a small square
+   photograph of that person's part of the work with the name in the display face and the trade beside it, then a bio
+   of two sentences that says what the person does and did, no adjectives. No cards, no rules: the two columns are
+   parted by the open sixth column. On a phone the photograph is 4:3 and the bios stand one under the other. */
+[data-pattern="sec-team-two-founder-bios-under-photo"] {
+  & h2 { text-align: center; margin: 0 auto var(--head-gap); max-width: 14ch; }
+  & .wide { position: relative; margin: 0; aspect-ratio: 21 / 9; overflow: clip; border-radius: var(--r-sm); background: var(--surface); }
+  & .wide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .two { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  & .two li { grid-column: span 6; display: grid; gap: var(--s-4); align-content: start; }
+  & .id { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: var(--s-4); align-items: center; margin: 0; }
+  & .id img { width: 72px; height: 72px; object-fit: cover; border-radius: var(--r-sm); }
+  & .id span { display: grid; gap: 2px; }
+  & .id b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(24px, 2vw, 28px); line-height: 1.15; }
+  & .id i { font-style: normal; color: var(--muted); font-size: var(--t-small); }
+  & .bio { margin: 0; max-width: 36ch; color: var(--muted); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-team-two-founder-bios-under-photo"] {
+    & .wide { aspect-ratio: 4 / 3; }
+    & .two { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); margin-top: var(--s-6); }
+    & .two li { grid-column: 1; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="builders" data-pattern="sec-team-two-founder-bios-under-photo" data-align="centre" class="brand-product ground-base">
+<div class="wrap">
+  <h2 data-reveal="lines">Two people build every frame</h2>
+  <figure class="wide" data-reveal="clip"><img src="../photos/img/m61736420-1800.webp" srcset="../photos/img/m61736420-1200.webp 1200w, ../photos/img/m61736420-1800.webp 1800w" sizes="(max-width: 639px) 130vw, 90vw" alt="A blue bicycle frame and spokes close up" loading="lazy"></figure>
+  <ul class="two" role="list" data-reveal="stagger">
+    <li>
+      <p class="id"><img src="../photos/img/m61735297-1200.webp" sizes="72px" alt="A drop handlebar wrapped in brown tape" loading="lazy"><span><b>Jonas Brandt</b><i>Frames and paint</i></span></p>
+      <p class="bio">Brazes each frame from steel tube. Raced cyclocross for ten years.</p>
+    </li>
+    <li>
+      <p class="id"><img src="../photos/img/m61734816-1200.webp" sizes="72px" alt="The spokes and hub of a wheel against warm light" loading="lazy"><span><b>Lotte Hagen</b><i>Wheels and fitting</i></span></p>
+      <p class="bio">Laces every wheel and measures each rider. Trained as a physiotherapist.</p>
+    </li>
+  </ul>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

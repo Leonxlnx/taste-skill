@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-visit-map-three-tall-rooms-facts-on-hover</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-visit-map-three-tall-rooms-facts-on-hover: three branches as three rooms. A heading row on the 12 columns, then three equal tall photographs across
+   the 12 columns with no gap between them, one rounded block, each one link to its directions with the branch name
+   centred on it. The street and the hours of a room stand under its name once the pointer or the focus is on it,
+   while the photograph grows a little; the other two keep only their names. On a touch screen, with reduced
+   motion and below 1024 every room shows its facts. At 390 the rooms stack as three 4:3 photographs, still with no
+   gap, the facts at the lower left. */
+[data-pattern="sec-visit-map-three-tall-rooms-facts-on-hover"] {
+  & .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-4) var(--gutter); align-items: end; margin-bottom: 56px; }
+  & h2 { grid-column: 1 / span 7; margin: 0; }
+  & .top p { grid-column: 9 / -1; margin: 0; color: var(--muted); }
+  & .rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; overflow: hidden; border-radius: var(--r-lg); }
+  & .room { position: relative; display: grid; place-items: center; align-content: center; gap: var(--s-3); height: clamp(460px, 44vw, 660px); padding: 32px; overflow: hidden; color: #fff; text-align: center; text-decoration: none; background: #1a1714; }
+  & .room img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .4; transition: scale 900ms var(--m-ease); }
+  & .room h3 { position: relative; margin: 0; color: #fff; font-size: clamp(28px, 2.6vw, 40px); transition: translate var(--m-state) var(--m-ease); translate: 0 28px; }
+  & .room p { position: relative; margin: 0; color: #fff; opacity: 0; translate: 0 8px; transition: opacity var(--m-state) var(--m-ease), translate var(--m-state) var(--m-ease); }
+  & .room p b { display: block; font-weight: 500; }
+  & .room:is(:hover, :focus-visible) img { scale: 1.03; }
+  & .room:is(:hover, :focus-visible) h3 { translate: 0 0; }
+  & .room:is(:hover, :focus-visible) p { opacity: 1; translate: 0 0; }
+  & .room:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+}
+@media (hover: none), (prefers-reduced-motion: reduce), (max-width: 1023px) {
+  [data-pattern="sec-visit-map-three-tall-rooms-facts-on-hover"] {
+    & .room h3, & .room p { translate: none; opacity: 1; transition: none; }
+    & .room img { scale: none; transition: none; }
+  }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-visit-map-three-tall-rooms-facts-on-hover"] {
+    & h2, & .top p { grid-column: 1 / -1; }
+    & .room { height: 420px; padding: 24px; }
+  }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-visit-map-three-tall-rooms-facts-on-hover"] {
+    & .top { margin-bottom: 40px; }
+    & .rooms { grid-template-columns: minmax(0, 1fr); }
+    & .room { height: auto; aspect-ratio: 4 / 3; place-items: end start; align-content: end; text-align: left; gap: var(--s-2); }
+    & .room h3 { font-size: 28px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-visit-map-three-tall-rooms-facts-on-hover" class="brand-place ground-base">
+  <div class="wrap">
+    <div class="top">
+      <h2 data-reveal="lines">Three rooms, one kitchen</h2>
+      <p data-reveal="up">The same menu in every room, cooked at Canal Street each morning. Pick the one nearest to you.</p>
+    </div>
+    <ul class="rooms" role="list" data-reveal="up">
+    <li><a class="room" href="#canal-street"><img src="../photos/img/m61717699-1200.webp" alt="" loading="lazy"><h3>Canal Street</h3><p><b>By the iron bridge</b>Every day, noon to 23:00</p></a></li>
+    <li><a class="room" href="#northside"><img src="../photos/img/m95139212-1200.webp" alt="" loading="lazy"><h3>Northside</h3><p><b>Opposite the market hall</b>Every day, noon to 23:00</p></a></li>
+    <li><a class="room" href="#old-harbour"><img src="../photos/img/m61755721-1200.webp" alt="" loading="lazy"><h3>Old Harbour</h3><p><b>On the fish quay</b>Tuesday to Sunday, 16:00 to midnight</p></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

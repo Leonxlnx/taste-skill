@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-security-spec-card-beside-sticky-photo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-security-spec-card-beside-sticky-photo: at the left on six columns the heading, a surface card with the product's five facts as
+   label and value, and three short questions that open in place; at the right, from column eight, one upright
+   photograph of the product that stays in view while the left column scrolls past. The card answers "what exactly do
+   I get", the questions answer "can I trust it". On a phone: heading, photograph, card, questions. For a shop whose
+   trust is provenance: coffee, wine, oil, cloth, timber. */
+[data-pattern="sec-security-spec-card-beside-sticky-photo"] {
+  & .wrap.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); grid-template-rows: auto 1fr; align-items: start; }
+  & h2 { grid-column: 1 / span 6; grid-row: 1; max-width: 16ch; margin-bottom: 0; }
+  & .text { grid-column: 1 / span 6; grid-row: 2; margin-top: var(--head-gap); }
+  & figure { grid-column: 8 / -1; grid-row: 1 / span 2; margin: 0; position: sticky; top: var(--s-9); border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 5; }
+  & img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  & dl { display: grid; gap: var(--s-5); margin: 0 0 var(--s-7); padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
+  & dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--s-5); align-items: baseline; }
+  & dt { color: var(--muted); }
+  & dd { margin: 0; font-weight: 500; }
+  & .asks { display: grid; gap: var(--s-2); }
+  & details { padding-inline: var(--s-6); }
+  & summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 48px; font-size: var(--t-lead); font-weight: 500; cursor: pointer; list-style: none; }
+  & summary::-webkit-details-marker { display: none; }
+  & summary::after { content: ""; flex: none; width: 12px; height: 12px; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat; transition: transform var(--m-in, .2s) var(--ease-out, ease-out); }
+  & details[open] summary::after { transform: rotate(45deg); }
+  & details p { color: var(--muted); max-width: 46ch; padding-bottom: var(--s-4); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-security-spec-card-beside-sticky-photo"] .wrap.grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  [data-pattern="sec-security-spec-card-beside-sticky-photo"] h2 { grid-column: 1; }
+  [data-pattern="sec-security-spec-card-beside-sticky-photo"] figure { grid-column: 1; grid-row: 2; position: static; aspect-ratio: 4 / 3; margin-block: var(--s-6) var(--s-5); }
+  [data-pattern="sec-security-spec-card-beside-sticky-photo"] .text { grid-column: 1; grid-row: 3; margin-top: 0; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-security-spec-card-beside-sticky-photo"] dl { padding: var(--card-pad); }
+  [data-pattern="sec-security-spec-card-beside-sticky-photo"] details { padding-inline: 0; }
+  [data-pattern="sec-security-spec-card-beside-sticky-photo"] summary { font-size: var(--t-body); }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="lot" data-pattern="sec-security-spec-card-beside-sticky-photo" class="brand-product ground-base">
+  <div class="wrap grid">
+    <h2 data-reveal="lines">Know exactly what is in the bag</h2>
+    <div class="text">
+      <dl data-reveal="up">
+        <div><dt>Origin</dt><dd>Huila, Colombia</dd></div>
+        <div><dt>Farm</dt><dd>La Ceiba, 14 hectares</dd></div>
+        <div><dt>Process</dt><dd>Washed, dried 18 days</dd></div>
+        <div><dt>Altitude</dt><dd>1,750 m</dd></div>
+        <div><dt>Roasted</dt><dd>Mondays, sent Tuesdays</dd></div>
+      </dl>
+      <div class="asks" data-reveal="up">
+        <details name="sec-security-spec-card-beside-sticky-photo" open><summary>Who checks the lot?</summary><p>An outside lab cups every lot before we buy. Its score sheet comes in the box.</p></details>
+        <details name="sec-security-spec-card-beside-sticky-photo"><summary>What does the farm get?</summary><p>€7.40 a kilo, about twice the market price, paid on delivery.</p></details>
+        <details name="sec-security-spec-card-beside-sticky-photo"><summary>What if it tastes off?</summary><p>Tell us within 30 days. We send another bag or your money back.</p></details>
+      </div>
+    </div>
+    <figure data-reveal="clip"><img src="../photos/img/m61713130-1200.webp" alt="Two hands holding a heap of roasted coffee beans" width="1200" height="800" loading="lazy"></figure>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

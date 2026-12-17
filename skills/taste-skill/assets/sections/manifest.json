@@ -1,0 +1,2346 @@
+[
+ {
+  "id": "hero-centred-headline-then-wide-media",
+  "file": "assets/sections/hero-centred-headline-then-wide-media.html",
+  "kinds": [
+   "software",
+   "tech",
+   "product"
+  ],
+  "needs": {
+   "headline": true,
+   "lead": true,
+   "actions": 2,
+   "ui": "one wide product window"
+  },
+  "motion": [
+   "enter:stagger",
+   "scroll:grow"
+  ],
+  "summary": "A centred two-line headline, a short lead and two actions over one wide product window whose top shows on the first screen and grows to full width as it rises."
+ },
+ {
+  "id": "sec-asymmetric-two-portrait-lookbook",
+  "file": "assets/sections/sec-asymmetric-two-portrait-lookbook.html",
+  "kinds": [
+   "product",
+   "studio"
+  ],
+  "needs": {
+   "photos": 2,
+   "words": "one short paragraph",
+   "demoPhotos": [
+    "assets/layout/img/photo-beans-hand.jpg",
+    "assets/layout/img/photo-c8.jpg"
+   ]
+  },
+  "motion": [
+   "reveal:clip",
+   "reveal:heading",
+   "reveal:up",
+   "scroll:parallax"
+  ],
+  "summary": "Two bare portraits split 40/60, one black and white; the large one drifts slower than the page, the small one is drawn open."
+ },
+ {
+  "id": "sec-centred-display-cta-docking-pill",
+  "file": "assets/sections/sec-centred-display-cta-docking-pill.html",
+  "kinds": [
+   "gaming",
+   "tech",
+   "software"
+  ],
+  "needs": {
+   "headline": true,
+   "action": 1
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:stagger"
+  ],
+  "summary": "The close on a black band: a two-line display headline rising by line and an outlined pill that fills under the pointer."
+ },
+ {
+  "id": "sec-centred-header-over-ui-card-collage",
+  "file": "assets/sections/sec-centred-header-over-ui-card-collage.html",
+  "kinds": [
+   "software"
+  ],
+  "needs": {
+   "photos": 1,
+   "ui": "3 small product cards",
+   "demoPhotos": [
+    "assets/layout/img/photo-c823.jpg"
+   ]
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "scroll:scrub"
+  ],
+  "summary": "A centred header over a collage of one photograph and small product cards that drift at their own depths."
+ },
+ {
+  "id": "sec-centred-line-over-logo-marquee",
+  "file": "assets/sections/sec-centred-line-over-logo-marquee.html",
+  "kinds": [
+   "software",
+   "service",
+   "studio",
+   "tech"
+  ],
+  "needs": {
+   "logos": "8-20"
+  },
+  "motion": [
+   "reveal:up",
+   "scroll:marquee"
+  ],
+  "summary": "One centred line over a drifting row of customer logos that stops under the pointer."
+ },
+ {
+  "id": "sec-colour-panel-text-left-media-right",
+  "file": "assets/sections/sec-colour-panel-text-left-media-right.html",
+  "kinds": [
+   "product",
+   "software",
+   "service"
+  ],
+  "needs": {
+   "photos": 1,
+   "headline": true,
+   "action": 1,
+   "demoPhotos": [
+    "assets/photos/img/m117663639-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:clip",
+   "reveal:stagger",
+   "scroll:parallax"
+  ],
+  "summary": "A wide panel in the brand colour, the words left, a large photograph inset right and drawn open."
+ },
+ {
+  "id": "sec-copy-left-dark-form-card-right",
+  "file": "assets/sections/sec-copy-left-dark-form-card-right.html",
+  "kinds": [
+   "service",
+   "studio",
+   "software",
+   "place"
+  ],
+  "needs": {
+   "form": "name, company, email, message",
+   "contact": "phone and mail"
+  },
+  "motion": [
+   "hover:line",
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "A contact band: a two-line heading, phone and mail on the left, a dark card with underline fields on the right."
+ },
+ {
+  "id": "sec-edge-split-title-above-full-width-media",
+  "file": "assets/sections/sec-edge-split-title-above-full-width-media.html",
+  "kinds": [
+   "place",
+   "product",
+   "studio"
+  ],
+  "needs": {
+   "photos": 1,
+   "words": "two display words",
+   "demoPhotos": [
+    "assets/objects/photo-kit/photos/room.jpg"
+   ]
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:stagger",
+   "scroll:grow",
+   "scroll:parallax"
+  ],
+  "summary": "Two serif capital words flush left and right over a full-width photograph that grows from an inset frame."
+ },
+ {
+  "id": "sec-faq-sticky-title-contact-beside-accordion",
+  "file": "assets/sections/sec-faq-sticky-title-contact-beside-accordion.html",
+  "kinds": [
+   "place",
+   "service",
+   "product"
+  ],
+  "needs": {
+   "photos": 1,
+   "faq": "4-8 questions",
+   "contact": "phone or button",
+   "demoPhotos": [
+    "assets/photos/img/m108358720-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:clip",
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up",
+   "scroll:parallax"
+  ],
+  "summary": "Open answers scrolling beside a sticky column with the title, one photograph and the desk's number."
+ },
+ {
+  "id": "sec-flat-screen-centred-display-line",
+  "file": "assets/sections/sec-flat-screen-centred-display-line.html",
+  "kinds": [
+   "gaming",
+   "tech",
+   "software",
+   "product"
+  ],
+  "needs": {
+   "words": "one display line of 4-8 words, the h2"
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "scroll:turn"
+  ],
+  "summary": "One screen of a flat colour with one display line; it arrives on the page ground and turns to the brand colour."
+ },
+ {
+  "id": "sec-framed-parallax-photo-left-info-right-rows",
+  "file": "assets/sections/sec-framed-parallax-photo-left-info-right-rows.html",
+  "kinds": [
+   "studio",
+   "service"
+  ],
+  "needs": {
+   "photos": "2-4",
+   "items": "title, two lines, one figure",
+   "demoPhotos": [
+    "assets/layout/img/photo-949.jpg",
+    "assets/layout/img/photo-887.jpg",
+    "assets/layout/img/photo-855.jpg"
+   ]
+  },
+  "motion": [
+   "hover:zoom",
+   "reveal:heading",
+   "reveal:stagger",
+   "scroll:parallax"
+  ],
+  "summary": "Case studies as rows: a wide frame whose photograph drifts inside it, and a title, two lines and one figure on a chip."
+ },
+ {
+  "id": "sec-full-bleed-photo-caption-lower-left",
+  "file": "assets/sections/sec-full-bleed-photo-caption-lower-left.html",
+  "kinds": [
+   "product",
+   "place",
+   "service"
+  ],
+  "needs": {
+   "photos": 1,
+   "headline": true,
+   "link": 1,
+   "demoPhotos": [
+    "assets/layout/img/photo-c96.jpg"
+   ]
+  },
+  "motion": [
+   "hover:line",
+   "reveal:stagger",
+   "scroll:parallax"
+  ],
+  "summary": "A photograph past the side margins with its caption at the lower left over a dark fade; the picture drifts inside its frame."
+ },
+ {
+  "id": "sec-greying-line-list-beside-sticky-picture-card",
+  "file": "assets/sections/sec-greying-line-list-beside-sticky-picture-card.html",
+  "kinds": [
+   "product",
+   "place"
+  ],
+  "needs": {
+   "photos": "4-7",
+   "menu": "name, note, price",
+   "demoPhotos": [
+    "assets/layout/img/photo-c96.jpg",
+    "assets/layout/img/photo-c7.jpg",
+    "assets/layout/img/photo-c166.jpg",
+    "assets/layout/img/photo-c8.jpg",
+    "assets/layout/img/photo-beans-hand.jpg",
+    "assets/layout/img/photo-m61757972.jpg"
+   ]
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "scroll:parallax",
+   "scroll:steps"
+  ],
+  "summary": "A menu or price list in large lines; the line in the middle of the screen is dark and the sticky card beside it shows its photograph."
+ },
+ {
+  "id": "sec-grouped-ruled-lists-labels-left-rows-right",
+  "file": "assets/sections/sec-grouped-ruled-lists-labels-left-rows-right.html",
+  "kinds": [
+   "studio",
+   "service"
+  ],
+  "needs": {
+   "groups": "2-4",
+   "items": "names with counts"
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "A very large title, then groups: each name in the left half, its ruled rows with counts in the right half."
+ },
+ {
+  "id": "sec-header-arrows-captioned-card-carousel",
+  "file": "assets/sections/sec-header-arrows-captioned-card-carousel.html",
+  "kinds": [
+   "place",
+   "product",
+   "studio"
+  ],
+  "needs": {
+   "photos": "5-8",
+   "items": "title, length, one line each",
+   "demoPhotos": [
+    "assets/scenes/_demo/photo-507.jpg",
+    "assets/photos/img/m111881197-1200.webp",
+    "assets/layout/img/photo-465.jpg",
+    "assets/moments/_demo/photo-1049.jpg",
+    "assets/photos/img/m108358720-1200.webp",
+    "assets/layout/img/photo-559.jpg"
+   ]
+  },
+  "motion": [
+   "hover:zoom",
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up",
+   "scroll:pan",
+   "scroll:parallax"
+  ],
+  "summary": "A header with arrows, then a row of photo cards from the margin; pinned and carried sideways by the scroll on a desktop."
+ },
+ {
+  "id": "sec-hover-dim-giant-list-gliding-image",
+  "file": "assets/sections/sec-hover-dim-giant-list-gliding-image.html",
+  "kinds": [
+   "studio",
+   "service"
+  ],
+  "needs": {
+   "photos": "5-7",
+   "items": "name and one fact",
+   "demoPhotos": [
+    "assets/layout/img/photo-949.jpg",
+    "assets/layout/img/photo-954.jpg",
+    "assets/layout/img/photo-855.jpg",
+    "assets/layout/img/photo-887.jpg",
+    "assets/layout/img/photo-1081.jpg",
+    "assets/objects/photo-kit/photos/concrete.jpg"
+   ]
+  },
+  "motion": [
+   "hover:index",
+   "hover:line",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "The work as very large names on a dark ground; pointing at one dims the rest and a picture window glides to it."
+ },
+ {
+  "id": "sec-pinned-centred-statement-char-reveal",
+  "file": "assets/sections/sec-pinned-centred-statement-char-reveal.html",
+  "kinds": [
+   "service",
+   "studio",
+   "software",
+   "place",
+   "product"
+  ],
+  "needs": {
+   "headline": "4-8 words, the h2",
+   "lead": "22 words at most; it carries the word reveal"
+  },
+  "motion": [
+   "reveal:heading",
+   "scroll:words"
+  ],
+  "summary": "A short centred heading on its own screen; the screen holds while the lead under it lights up word by word. Dealt to a loud page only (its words light as they are read)."
+ },
+ {
+  "id": "sec-pinned-giant-word-sequence",
+  "file": "assets/sections/sec-pinned-giant-word-sequence.html",
+  "big": true,
+  "hold": 2.4,
+  "kinds": [
+   "gaming",
+   "tech",
+   "software",
+   "product",
+   "service",
+   "studio",
+   "place"
+  ],
+  "needs": {
+   "words": "3-6 single words with one line each"
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "scroll:steps"
+  ],
+  "summary": "Three to six single words, one at a time, each filling a held screen on the page's other ground and rising over the last as the scroll goes on."
+ },
+ {
+  "id": "sec-pinned-stacking-sheets-safe-area-frames",
+  "file": "assets/sections/sec-pinned-stacking-sheets-safe-area-frames.html",
+  "big": true,
+  "hold": 1.5,
+  "kinds": [
+   "service",
+   "studio",
+   "software"
+  ],
+  "needs": {
+   "steps": "3-5",
+   "photos": "one per step",
+   "demoPhotos": [
+    "assets/layout/img/photo-954.jpg",
+    "assets/layout/img/photo-887.jpg",
+    "assets/layout/img/photo-949.jpg",
+    "assets/layout/img/photo-1081.jpg"
+   ]
+  },
+  "motion": [
+   "hover:zoom",
+   "reveal:heading",
+   "reveal:up",
+   "scroll:parallax",
+   "scroll:stack"
+  ],
+  "summary": "A process as large sheets that stick one over the other, each with a big title and one photograph."
+ },
+ {
+  "id": "sec-pinned-three-step-media-panel-and-word-roller",
+  "file": "assets/sections/sec-pinned-three-step-media-panel-and-word-roller.html",
+  "big": true,
+  "hold": 1.6,
+  "kinds": [
+   "service",
+   "studio"
+  ],
+  "needs": {
+   "steps": 3,
+   "photos": "one per step",
+   "words": "a verb per step",
+   "demoPhotos": [
+    "assets/layout/img/photo-1068.jpg",
+    "assets/layout/img/photo-c823.jpg",
+    "assets/objects/photo-kit/photos/concrete.jpg"
+   ]
+  },
+  "motion": [
+   "reveal:heading",
+   "scroll:parallax",
+   "scroll:steps"
+  ],
+  "summary": "Three steps: a very large two-word line whose second word rolls with each step beside a photo panel that changes with it."
+ },
+ {
+  "id": "sec-quote-offset-dark-band",
+  "file": "assets/sections/sec-quote-offset-dark-band.html",
+  "kinds": [
+   "service",
+   "studio",
+   "software"
+  ],
+  "needs": {
+   "quote": "15-28 words",
+   "name": true,
+   "demoPhotos": [
+    "assets/objects/photo-kit/photos/room.jpg"
+   ]
+  },
+  "motion": [
+   "reveal:clip",
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "A short dark band with one client's words set large on the left, the opening mark hanging, a picture of the work (or the client's logo) in the last third."
+ },
+ {
+  "id": "sec-split-title-closing-on-growing-media",
+  "file": "assets/sections/sec-split-title-closing-on-growing-media.html",
+  "big": true,
+  "hold": 1,
+  "kinds": [
+   "studio",
+   "service",
+   "product",
+   "place"
+  ],
+  "needs": {
+   "photos": 1,
+   "words": "two display words",
+   "action": 1,
+   "demoPhotos": [
+    "assets/objects/photo-kit/photos/platform.jpg"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "scroll:parallax",
+   "scroll:scrub"
+  ],
+  "summary": "The close: two huge words close in over a photograph that grows to nearly the full width, then one line and a button."
+ },
+ {
+  "id": "sec-stats-mixed-size-bento-big-numbers",
+  "file": "assets/sections/sec-stats-mixed-size-bento-big-numbers.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "needs": {
+   "figures": "4-5",
+   "ui": "one small chart"
+  },
+  "motion": [
+   "reveal:count",
+   "reveal:heading",
+   "reveal:stagger"
+  ],
+  "summary": "A colour ground holding a mixed bento of very large figures that count up once, one tall card with a chart."
+ },
+ {
+  "id": "sec-sticky-notched-media-beside-text-steps",
+  "file": "assets/sections/sec-sticky-notched-media-beside-text-steps.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "needs": {
+   "steps": "3-5",
+   "ui": "one view per step"
+  },
+  "motion": [
+   "reveal:heading",
+   "scroll:steps"
+  ],
+  "summary": "A product tour: short steps scroll on the left while one sticky product window on the right changes to each step's view."
+ },
+ {
+  "id": "sec-tile-pair-caption-inside",
+  "file": "assets/sections/sec-tile-pair-caption-inside.html",
+  "kinds": [
+   "product",
+   "place",
+   "service"
+  ],
+  "needs": {
+   "photos": 2,
+   "headline": "one per tile",
+   "link": "one pill per tile",
+   "demoPhotos": [
+    "assets/photos/img/m130857602-1200.webp",
+    "assets/photos/img/m162973523-1200.webp"
+   ]
+  },
+  "motion": [
+   "hover:zoom",
+   "reveal:heading",
+   "reveal:scale",
+   "scroll:parallax"
+  ],
+  "summary": "Two equal photo tiles with their captions inside over a dark fade; the photographs settle as they arrive and grow under the pointer."
+ },
+ {
+  "id": "sec-wheel-panned-artwork-row-on-flat-ground",
+  "file": "assets/sections/sec-wheel-panned-artwork-row-on-flat-ground.html",
+  "kinds": [
+   "gaming",
+   "tech",
+   "product"
+  ],
+  "needs": {
+   "items": "5-8 cards",
+   "ui": "the product's own stats per card"
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up",
+   "scroll:pan"
+  ],
+  "summary": "One row of tall cards on a flat ground, pinned and carried sideways by the scroll on a desktop."
+ },
+ {
+  "id": "sec-wordless-full-bleed-parallax-photo",
+  "file": "assets/sections/sec-wordless-full-bleed-parallax-photo.html",
+  "kinds": [
+   "place",
+   "product",
+   "studio",
+   "service"
+  ],
+  "needs": {
+   "photos": 1,
+   "demoPhotos": [
+    "assets/moments/_demo/photo-702-tall.jpg"
+   ]
+  },
+  "motion": [
+   "reveal:up",
+   "scroll:parallax"
+  ],
+  "summary": "One edge-to-edge photograph without words, a little taller than the screen, drifting slower than the page."
+ },
+ {
+  "id": "sec-booking-sentence-with-field-at-its-tail",
+  "file": "assets/sections/sec-booking-sentence-with-field-at-its-tail.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "booking",
+  "needs": {
+   "form": "email",
+   "headline": true
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "hover:press"
+  ],
+  "summary": "A newsletter sign-up as one sentence: the two-line heading runs on the dark ground and the email field and its square button sit on the baseline of its last line."
+ },
+ {
+  "id": "sec-booking-giant-email-field",
+  "file": "assets/sections/sec-booking-giant-email-field.html",
+  "kinds": [
+   "service",
+   "product",
+   "software",
+   "place"
+  ],
+  "form": "booking",
+  "needs": {
+   "form": "email",
+   "headline": true
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "hover:press"
+  ],
+  "summary": "A sign-up where the email field is the display type: a short heading, then one field set as large as a headline over a full-width line that draws itself in, the arrow button at its end."
+ },
+ {
+  "id": "sec-booking-scheduler-frame-month-and-times",
+  "file": "assets/sections/sec-booking-scheduler-frame-month-and-times.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "booking",
+  "needs": {
+   "form": "day, time, name, email",
+   "headline": true
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "hover:press"
+  ],
+  "summary": "A demo booking built as the scheduler itself: the call's facts beside one frame holding a month with the free days filled, a column of times, then name and email, all one real form."
+ },
+ {
+  "id": "sec-booking-contact-directory-beside-form",
+  "file": "assets/sections/sec-booking-contact-directory-beside-form.html",
+  "kinds": [
+   "service",
+   "studio",
+   "software"
+  ],
+  "form": "booking",
+  "needs": {
+   "form": "name, email, subject, message",
+   "contact": "four named addresses, street and district, phone"
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up",
+   "hover:line",
+   "hover:press"
+  ],
+  "summary": "Contact on a dark ground with people first: four named addresses for new work, press, jobs and the rest, the street and the phone, and beside them a lighter card with a short form."
+ },
+ {
+  "id": "sec-booking-day-strip-form-card",
+  "file": "assets/sections/sec-booking-day-strip-form-card.html",
+  "kinds": [
+   "service",
+   "place",
+   "software"
+  ],
+  "form": "booking",
+  "needs": {
+   "form": "name, email, day",
+   "headline": true
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "hover:press"
+  ],
+  "summary": "A visit request in a bordered card with its own question as title, two fields and a strip of five weekdays to tap, beside a short heading, two lines and a link."
+ },
+ {
+  "id": "sec-booking-time-chip-cloud",
+  "file": "assets/sections/sec-booking-time-chip-cloud.html",
+  "kinds": [
+   "place",
+   "service"
+  ],
+  "form": "booking",
+  "needs": {
+   "form": "time, guests, name, email",
+   "headline": true,
+   "facts": "length, size, price"
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up",
+   "hover:press"
+  ],
+  "summary": "A one-tap booking: the free times of the next days as a cloud of pills to pick from, one already chosen, then guests, name and email; no calendar."
+ },
+ {
+  "id": "sec-booking-folder-tab-panel",
+  "file": "assets/sections/sec-booking-folder-tab-panel.html",
+  "kinds": [
+   "product",
+   "place",
+   "service"
+  ],
+  "form": "booking",
+  "needs": {
+   "form": "email",
+   "headline": true
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "hover:press"
+  ],
+  "summary": "A sign-up drawn as a filed folder: a panel with a small tab rising from its top edge, the heading and one line on its left, an underline email field and a dark button on its right."
+ },
+ {
+  "id": "sec-booking-bar-in-card-between-photos",
+  "file": "assets/sections/sec-booking-bar-in-card-between-photos.html",
+  "kinds": [
+   "place"
+  ],
+  "form": "booking",
+  "needs": {
+   "photos": 2,
+   "form": "date, time, guests",
+   "headline": true,
+   "demoPhotos": [
+    "assets/photos/img/m61911937-1200.webp",
+    "assets/photos/img/m61661577-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "scroll:parallax",
+   "hover:press"
+  ],
+  "summary": "A table booking between two tall photographs, the room and the plate: the light card in the middle holds the heading, one line and a joined date, time and guests bar."
+ },
+ {
+  "id": "sec-booking-underline-fields-beside-address",
+  "file": "assets/sections/sec-booking-underline-fields-beside-address.html",
+  "kinds": [
+   "service",
+   "studio",
+   "place"
+  ],
+  "form": "booking",
+  "needs": {
+   "form": "name, email, site, message",
+   "contact": "street, phone, email"
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:line",
+   "hover:press"
+  ],
+  "summary": "An editorial enquiry: the heading on the left with the street and phone pinned to the column's foot, and on the right a lead line over quiet underline fields at a larger size."
+ },
+ {
+  "id": "sec-booking-waitlist-beside-photo-grid",
+  "file": "assets/sections/sec-booking-waitlist-beside-photo-grid.html",
+  "kinds": [
+   "product",
+   "place"
+  ],
+  "form": "booking",
+  "needs": {
+   "photos": 2,
+   "form": "name, email",
+   "headline": true,
+   "demoPhotos": [
+    "assets/photos/img/m99398571-1800.webp",
+    "assets/photos/img/m61713130-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "reveal:clip",
+   "reveal:scale",
+   "scroll:parallax",
+   "hover:zoom",
+   "hover:press"
+  ],
+  "summary": "A waiting list on a dark panel with two fields and a button, beside one large photograph of the place and a close detail laid across its lower edge."
+ },
+ {
+  "id": "sec-booking-joined-field-right-half",
+  "file": "assets/sections/sec-booking-joined-field-right-half.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "booking",
+  "needs": {
+   "form": "email",
+   "headline": true
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:stagger",
+   "hover:press"
+  ],
+  "summary": "A quiet sign-up: the heading on the left, and on the right one full-ink line on what arrives, the email field and its button joined in one bordered box, and one legal line."
+ },
+ {
+  "id": "sec-booking-platform-tiles-sign-up",
+  "file": "assets/sections/sec-booking-platform-tiles-sign-up.html",
+  "kinds": [
+   "gaming",
+   "tech",
+   "software"
+  ],
+  "form": "booking",
+  "needs": {
+   "form": "platforms, email, age",
+   "headline": true
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:lift",
+   "hover:press"
+  ],
+  "summary": "A beta sign-up for a game: the platforms as three tiles with one-colour icons to tick, the email, an age check and one button."
+ },
+ {
+  "id": "sec-close-cta-drifting-photos-card",
+  "file": "assets/sections/sec-close-cta-drifting-photos-card.html",
+  "closeTempers": [
+   "loud"
+  ],
+  "kinds": [
+   "place",
+   "service",
+   "product"
+  ],
+  "form": "close-cta",
+  "needs": {
+   "photos": 5,
+   "headline": true,
+   "action": 1,
+   "demoPhotos": [
+    "assets/photos/img/m62122014-1200.webp",
+    "assets/photos/img/m61665671-1200.webp",
+    "assets/photos/img/m61638395-1200.webp",
+    "assets/photos/img/m111881197-1200.webp",
+    "assets/photos/img/m108358720-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "reveal:stagger",
+   "scroll:scrub",
+   "hover:press"
+  ],
+  "summary": "The close as one deep field: a one-line heading and the button at the top left, small photographs of the place drifting across the rest at their own depths as the page scrolls, two of them softly out of focus."
+ },
+ {
+  "id": "sec-close-cta-two-paths-with-letter-card",
+  "file": "assets/sections/sec-close-cta-two-paths-with-letter-card.html",
+  "closeHeld": "clean-8a item 5: a newsletter card with a second form beside the close (r24 Tracewell's builder took it out: the plan said no card beside the close's heading); one form a page, and the close is no card",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "close-cta",
+  "needs": {
+   "headline": true,
+   "actions": 2,
+   "form": "email"
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:press"
+  ],
+  "summary": "A close with two paths on a dark ground: the heading and the trial and demo buttons on the left, and for those not ready a card with a line icon, two lines and an email field."
+ },
+ {
+  "id": "sec-close-cta-offer-line-under-display-title",
+  "file": "assets/sections/sec-close-cta-offer-line-under-display-title.html",
+  "kinds": [
+   "product",
+   "service",
+   "place"
+  ],
+  "form": "close-cta",
+  "needs": {
+   "photos": 1,
+   "headline": true,
+   "offer": "one price line",
+   "action": 1,
+   "demoPhotos": [
+    "assets/photos/img/m61713130-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:count",
+   "reveal:up",
+   "reveal:clip",
+   "scroll:parallax",
+   "hover:press"
+  ],
+  "summary": "A printed-looking close: a large two-line title, the offer as one serif price line whose number counts up once, a small pill button and one line of terms, beside one photograph of what is sold."
+ },
+ {
+  "id": "sec-close-cta-centred-heading-band-turns-colour",
+  "file": "assets/sections/sec-close-cta-centred-heading-band-turns-colour.html",
+  "kinds": [
+   "service",
+   "software",
+   "product",
+   "studio"
+  ],
+  "form": "close-cta",
+  "needs": {
+   "photos": 3,
+   "headline": true,
+   "action": 1,
+   "demoPhotos": [
+    "assets/photos/img/m58833482-1200.webp",
+    "assets/photos/img/m61681665-1200.webp",
+    "assets/photos/img/m61682828-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "reveal:stagger",
+   "scroll:turn",
+   "hover:press"
+  ],
+  "summary": "The close arrives on the page's ground and turns to the brand ground as it reaches the upper half of the screen: a centred two-line heading, one line and the button over three photographs of finished work."
+ },
+ {
+  "id": "sec-close-cta-split-line-beside-staged-photo",
+  "file": "assets/sections/sec-close-cta-split-line-beside-staged-photo.html",
+  "kinds": [
+   "product",
+   "place"
+  ],
+  "form": "close-cta",
+  "needs": {
+   "photos": 1,
+   "headline": true,
+   "actions": 2,
+   "demoPhotos": [
+    "assets/photos/img/m61874604-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "reveal:clip",
+   "scroll:parallax",
+   "hover:press"
+  ],
+  "summary": "A close split in two: the heading, one line and two buttons on the left, a tall photograph of the product in someone's hands on the right, drawn open and drifting slower than the page."
+ },
+ {
+  "id": "sec-close-cta-game-dialog-window",
+  "file": "assets/sections/sec-close-cta-game-dialog-window.html",
+  "closeTempers": [
+   "loud"
+  ],
+  "kinds": [
+   "gaming"
+  ],
+  "form": "close-cta",
+  "needs": {
+   "headline": true,
+   "actions": 2,
+   "date": "the release day"
+  },
+  "motion": [
+   "reveal:scale",
+   "reveal:heading",
+   "reveal:stagger",
+   "hover:press"
+  ],
+  "summary": "A game's close drawn as one of its own interface windows: a title bar, a line icon, the release heading, one line and the wishlist and trailer buttons, set on a quiet grid of dots."
+ },
+ {
+  "id": "sec-close-cta-wordmark-rises-under-action",
+  "file": "assets/sections/sec-close-cta-wordmark-rises-under-action.html",
+  "kinds": [
+   "service",
+   "studio",
+   "product"
+  ],
+  "form": "close-cta",
+  "needs": {
+   "photos": 1,
+   "headline": true,
+   "action": 1,
+   "name": "the client's name, short",
+   "demoPhotos": [
+    "assets/photos/img/m124613442-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "scroll:scrub",
+   "hover:press"
+  ],
+  "summary": "The close as a head row (heading left, button right) over the client's name set across the whole wrap with one photograph of their work set into it as a pill, the letters rising out of the section's foot one after another as it scrolls in."
+ },
+ {
+  "id": "sec-close-cta-photo-grows-from-inset",
+  "file": "assets/sections/sec-close-cta-photo-grows-from-inset.html",
+  "kinds": [
+   "place",
+   "product"
+  ],
+  "form": "close-cta",
+  "needs": {
+   "photos": 1,
+   "headline": true,
+   "action": 1,
+   "demoPhotos": [
+    "assets/photos/img/m111881197-2400.webp"
+   ]
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "scroll:grow",
+   "hover:press"
+  ],
+  "summary": "A place's close: a head row with the heading, one line of terms and the button, then one landscape photograph that grows from an inset frame to the full width of the wrap as it reaches the middle of the screen."
+ },
+ {
+  "id": "sec-faq-open-three-columns",
+  "file": "assets/sections/sec-faq-open-three-columns.html",
+  "kinds": [
+   "product",
+   "place",
+   "service",
+   "software"
+  ],
+  "form": "faq",
+  "needs": {
+   "list": "6 to 9 short questions and answers",
+   "headline": true
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:stagger"
+  ],
+  "summary": "Questions with every answer open in three columns, no toggles and no lines: the question in full ink, the answer under it, wide air between the rows."
+ },
+ {
+  "id": "sec-faq-chat-bubble-pairs",
+  "file": "assets/sections/sec-faq-chat-bubble-pairs.html",
+  "kinds": [
+   "software",
+   "service",
+   "product"
+  ],
+  "form": "faq",
+  "needs": {
+   "list": "4 to 6 questions with short answers",
+   "headline": true,
+   "action": 1
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:stagger",
+   "hover:press"
+  ],
+  "summary": "Questions set as a conversation: each question a dark bubble, its answer a light bubble under it, in two columns, the pairs arriving one after another like replies, then a button to ask your own."
+ },
+ {
+  "id": "sec-faq-answer-signed-by-a-person",
+  "file": "assets/sections/sec-faq-answer-signed-by-a-person.html",
+  "kinds": [
+   "service",
+   "studio",
+   "place"
+  ],
+  "form": "faq",
+  "needs": {
+   "list": "4 to 6 questions with answers",
+   "people": "who answers each, with an address",
+   "headline": true
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up",
+   "hover:line"
+  ],
+  "summary": "Open questions beside a title that stays in place, each answer signed by the person who gives it: a round initial, a first name and role, and their address."
+ },
+ {
+  "id": "sec-faq-grouped-with-side-index",
+  "file": "assets/sections/sec-faq-grouped-with-side-index.html",
+  "kinds": [
+   "product",
+   "software",
+   "place"
+  ],
+  "form": "faq",
+  "needs": {
+   "list": "8 to 14 questions in 3 to 5 groups",
+   "headline": true
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up",
+   "hover:line",
+   "state:fold"
+  ],
+  "summary": "A longer help set: an index of the groups with their counts held beside the questions, each group a short folding list whose answers open in place."
+ },
+ {
+  "id": "sec-faq-two-column-open-rows",
+  "file": "assets/sections/sec-faq-two-column-open-rows.html",
+  "kinds": [
+   "place",
+   "service",
+   "software"
+  ],
+  "form": "faq",
+  "needs": {
+   "list": "3 to 5 questions with longer answers",
+   "headline": true
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up"
+  ],
+  "summary": "Few questions with longer answers, all open: each row sets the question large on the left and its answer as a paragraph on the right, rows apart by air, each rising as it comes into view."
+ },
+ {
+  "id": "sec-faq-exclusive-fold-beside-changing-photo",
+  "file": "assets/sections/sec-faq-exclusive-fold-beside-changing-photo.html",
+  "kinds": [
+   "place",
+   "product",
+   "service"
+  ],
+  "form": "faq",
+  "needs": {
+   "photos": 4,
+   "list": "3 to 5 questions, each with a picture of its subject",
+   "headline": true,
+   "demoPhotos": [
+    "assets/photos/img/m62122014-1200.webp",
+    "assets/photos/img/m61717467-1200.webp",
+    "assets/photos/img/m108358720-1200.webp",
+    "assets/photos/img/m111881197-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:clip",
+   "state:fold",
+   "state:crossfade"
+  ],
+  "summary": "Questions that fold one at a time beside one photograph that changes to the subject of the open answer: the room, the breakfast, the road, the walk."
+ },
+ {
+  "id": "sec-visit-map-city-names-stack",
+  "file": "assets/sections/sec-visit-map-city-names-stack.html",
+  "kinds": [
+   "service",
+   "studio",
+   "product"
+  ],
+  "form": "visit-map",
+  "needs": {
+   "locations": 2,
+   "list": "2 to 4 locations with street, hours and contact",
+   "headline": true
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up",
+   "hover:shift",
+   "state:swap"
+  ],
+  "summary": "Several offices as a stack of city names in large grey type; the chosen one turns to full ink and its card beside the stack shows the street, hours and contacts."
+ },
+ {
+  "id": "sec-visit-map-venue-card-photo-thumbs",
+  "file": "assets/sections/sec-visit-map-venue-card-photo-thumbs.html",
+  "kinds": [
+   "place",
+   "product"
+  ],
+  "form": "visit-map",
+  "needs": {
+   "photos": 3,
+   "words": "a short story of the place",
+   "hours": true,
+   "headline": true,
+   "actions": 2,
+   "demoPhotos": [
+    "assets/photos/img/m61714241-1800.webp",
+    "assets/photos/img/m61709164-1800.webp",
+    "assets/photos/img/m58806290-1800.webp",
+    "assets/photos/img/m61714241-1200.webp",
+    "assets/photos/img/m61709164-1200.webp",
+    "assets/photos/img/m58806290-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "reveal:clip",
+   "reveal:stagger",
+   "state:crossfade",
+   "hover:zoom",
+   "hover:press"
+  ],
+  "summary": "A café's visit section: the name, street, week's hours, a short story and two buttons on the left, and on the right a large photograph of the room with three thumbnails under it that change it, the new picture fading in."
+ },
+ {
+  "id": "sec-visit-map-open-now-week-strip",
+  "file": "assets/sections/sec-visit-map-open-now-week-strip.html",
+  "kinds": [
+   "place",
+   "product",
+   "service"
+  ],
+  "form": "visit-map",
+  "needs": {
+   "hours": "the week, with the venue's time zone",
+   "address": "street and district",
+   "headline": true,
+   "action": 1
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "reveal:stagger",
+   "state:open-now"
+  ],
+  "summary": "Opening hours as a week strip of seven columns with today marked, under a live line that says whether the place is open now and until when, beside the street and a directions link. Only for hours that differ by day: hours that are the same every day are one sentence, never seven columns that each say Open."
+ },
+ {
+  "id": "sec-visit-map-shop-stacks-on-brand-ground",
+  "file": "assets/sections/sec-visit-map-shop-stacks-on-brand-ground.html",
+  "kinds": [
+   "product",
+   "place",
+   "service"
+  ],
+  "form": "visit-map",
+  "needs": {
+   "locations": 2,
+   "list": "2 to 4 shops with street, hours and phone",
+   "headline": true
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:stagger",
+   "hover:line"
+  ],
+  "summary": "Several shops on the brand ground, each a plain stack of area, street, hours and phone with a directions link, set side by side like the back of a printed card."
+ },
+ {
+  "id": "sec-visit-map-storefront-photo-pair",
+  "file": "assets/sections/sec-visit-map-storefront-photo-pair.html",
+  "kinds": [
+   "place",
+   "product"
+  ],
+  "form": "visit-map",
+  "needs": {
+   "locations": 2,
+   "photos": 2,
+   "list": "2 places with area, street and hours",
+   "headline": true,
+   "demoPhotos": [
+    "assets/photos/img/m61804909-1200.webp",
+    "assets/photos/img/m61717699-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:heading",
+   "scroll:parallax",
+   "reveal:stagger",
+   "hover:zoom",
+   "hover:line"
+  ],
+  "summary": "Two places as two tall photographs side by side, each drawn open and drifting in its frame, with the area, street, hours and a directions link under it."
+ },
+ {
+  "id": "sec-menu-offer-printed-one-ink-menu",
+  "file": "assets/sections/sec-menu-offer-printed-one-ink-menu.html",
+  "kinds": [
+   "place",
+   "product"
+  ],
+  "form": "menu-offer",
+  "needs": {
+   "list": "a menu of 10 to 20 items in 2 to 4 groups, with prices",
+   "headline": true
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up",
+   "hover:line"
+  ],
+  "summary": "A menu set like a printed card in one ink on a paper ground: three columns of items, each name with a line of what is in it and a plain number for the price, no cards, lines or pictures."
+ },
+ {
+  "id": "sec-menu-offer-serif-category-words-photo-cards",
+  "file": "assets/sections/sec-menu-offer-serif-category-words-photo-cards.html",
+  "kinds": [
+   "place",
+   "product"
+  ],
+  "form": "menu-offer",
+  "needs": {
+   "photos": 9,
+   "list": "2 to 4 menus of 3 dishes each, with prices",
+   "headline": true,
+   "demoPhotos": [
+    "assets/photos/img/m61857324-1200.webp",
+    "assets/photos/img/m61717467-1200.webp",
+    "assets/photos/img/m61665671-1200.webp",
+    "assets/photos/img/m62125591-1200.webp",
+    "assets/photos/img/m61664191-1200.webp",
+    "assets/photos/img/m61666260-1200.webp",
+    "assets/photos/img/m61661577-1200.webp",
+    "assets/photos/img/m61902966-1200.webp",
+    "assets/photos/img/m61668133-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:stagger",
+   "state:swap",
+   "hover:zoom",
+   "hover:shift"
+  ],
+  "summary": "A menu chosen by its category words: Breakfast, Lunch and Dinner set large in the display face in one row, the chosen one in full ink with a dot, and under it three photograph cards of its dishes with prices."
+ },
+ {
+  "id": "sec-menu-offer-price-list-dotted-leaders",
+  "file": "assets/sections/sec-menu-offer-price-list-dotted-leaders.html",
+  "kinds": [
+   "place",
+   "service"
+  ],
+  "form": "menu-offer",
+  "needs": {
+   "list": "a price list of 6 to 12 services in 2 or 3 groups",
+   "headline": true,
+   "action": 1
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:press"
+  ],
+  "summary": "A price list read across: two groups of services side by side, each name joined to its price by a dotted leader that draws in as the rows arrive, the booking button under them."
+ },
+ {
+  "id": "sec-menu-offer-tasting-courses-photo-rows",
+  "file": "assets/sections/sec-menu-offer-tasting-courses-photo-rows.html",
+  "kinds": [
+   "place"
+  ],
+  "form": "menu-offer",
+  "needs": {
+   "photos": 4,
+   "list": "a set menu of 3 to 5 courses, each with a photograph",
+   "headline": true,
+   "action": 1,
+   "demoPhotos": [
+    "assets/photos/img/m61664191-1200.webp",
+    "assets/photos/img/m62125591-1200.webp",
+    "assets/photos/img/m61661577-1200.webp",
+    "assets/photos/img/m61666260-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "reveal:clip",
+   "scroll:parallax",
+   "hover:press"
+  ],
+  "summary": "A set menu told course by course: one row per course, its name, what is in it and the wine beside a photograph of the plate, each photograph drawn open and drifting, the price and the booking button at the end."
+ },
+ {
+  "id": "sec-menu-offer-beans-list-with-weight-switch",
+  "file": "assets/sections/sec-menu-offer-beans-list-with-weight-switch.html",
+  "kinds": [
+   "product",
+   "place"
+  ],
+  "form": "menu-offer",
+  "needs": {
+   "list": "4 to 10 products sold by weight or size, with two prices each",
+   "headline": true
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:stagger",
+   "state:swap",
+   "hover:press"
+  ],
+  "summary": "A price list of goods sold by weight: a two-way switch for the bag size beside the heading changes every price in the list at once, each row the name, origin, taste and price, rows parted by air and a quiet fill under the pointer."
+ },
+ {
+  "id": "sec-feature-list-line-emblem-columns",
+  "file": "assets/sections/sec-feature-list-line-emblem-columns.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "list": "3 features, a title and one line each",
+   "links": "one per feature"
+  },
+  "motion": [
+   "hover:turn",
+   "reveal:heading",
+   "reveal:stagger"
+  ],
+  "summary": "Three open columns, each led by a 96px line emblem drawn in one stroke that turns a quarter under the pointer, then a title, one line and a link."
+ },
+ {
+  "id": "sec-feature-list-ruled-columns-giant-numerals",
+  "file": "assets/sections/sec-feature-list-ruled-columns-giant-numerals.html",
+  "kinds": [
+   "gaming",
+   "tech",
+   "software"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "list": "4 features, a name, a two-line title and a link each"
+  },
+  "motion": [
+   "hover:fill",
+   "reveal:heading",
+   "reveal:stagger"
+  ],
+  "summary": "Four tall columns parted by full-height vertical rules: a name and a giant numeral at the top, a two-line title and a link at the foot; under the pointer a bar draws across the top of the column and the numeral takes the accent."
+ },
+ {
+  "id": "sec-feature-list-prompt-and-answer-columns",
+  "file": "assets/sections/sec-feature-list-prompt-and-answer-columns.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "list": "3 features, a title and one line each",
+   "ui": "one question and one short answer card per feature"
+  },
+  "motion": [
+   "hover:lift",
+   "reveal:heading",
+   "reveal:stagger"
+  ],
+  "summary": "Three columns on a dark ground, each a title and one line over a short exchange: the question as a bubble on the right, the answer under it as a card of four real rows."
+ },
+ {
+  "id": "sec-feature-list-one-figure-among-icons",
+  "file": "assets/sections/sec-feature-list-one-figure-among-icons.html",
+  "kinds": [
+   "software",
+   "tech",
+   "gaming"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "list": "5 features, a title and one line each",
+   "figures": 1,
+   "ui": "one small chart behind the figure"
+  },
+  "motion": [
+   "hover:lift",
+   "reveal:count",
+   "reveal:heading",
+   "reveal:stagger"
+  ],
+  "summary": "One tall dark card with a large counted figure over its own chart, beside four quiet cards in a two-by-two grid that each carry one icon in the ink colour, a title and one line."
+ },
+ {
+  "id": "sec-feature-list-shared-edge-cells",
+  "file": "assets/sections/sec-feature-list-shared-edge-cells.html",
+  "kinds": [
+   "place",
+   "service",
+   "product"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "list": "8 short labels of two or three words"
+  },
+  "motion": [
+   "hover:fill",
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "Eight cells in two rows of four drawn only by shared 1px edges, each a 32px icon over a two-word label; a cell fills and its icon rises under the pointer."
+ },
+ {
+  "id": "sec-feature-list-photo-rows-words-left",
+  "file": "assets/sections/sec-feature-list-photo-rows-words-left.html",
+  "kinds": [
+   "product",
+   "service",
+   "place"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "photos": 3,
+   "list": "3 features, a title and one line each",
+   "demoPhotos": [
+    "assets/photos/img/m130857602-1200.webp",
+    "assets/photos/img/m61681452-1200.webp",
+    "assets/photos/img/m58811588-1200.webp"
+   ]
+  },
+  "motion": [
+   "hover:zoom",
+   "reveal:clip",
+   "reveal:heading",
+   "reveal:up",
+   "scroll:parallax"
+  ],
+  "summary": "Three rows parted by space: a large title with one line and a link on the left, and on the right half a landscape photograph, drawn open and drifting slower than the page."
+ },
+ {
+  "id": "sec-bento-checkerboard-photo-and-colour",
+  "file": "assets/sections/sec-bento-checkerboard-photo-and-colour.html",
+  "kinds": [
+   "product",
+   "place",
+   "service"
+  ],
+  "form": "bento",
+  "needs": {
+   "photos": 2,
+   "list": "4 points: two with a title, one line and a photograph, two with a title only",
+   "demoPhotos": [
+    "assets/photos/img/m61713130-1200.webp",
+    "assets/photos/img/m58799075-1200.webp"
+   ]
+  },
+  "motion": [
+   "hover:zoom",
+   "hover:lift",
+   "reveal:heading",
+   "reveal:stagger"
+  ],
+  "summary": "Four cards in two rows, 5 and 7 columns then 7 and 5: a card in the brand colour and a dark one sit diagonally, the two wide cards hold their words beside a photograph that fills the rest of the card."
+ },
+ {
+  "id": "sec-bento-ruled-spec-sheet-cells",
+  "file": "assets/sections/sec-bento-ruled-spec-sheet-cells.html",
+  "kinds": [
+   "gaming",
+   "tech",
+   "software"
+  ],
+  "form": "bento",
+  "needs": {
+   "list": "3 short check lists of 4 items",
+   "figures": 1,
+   "ui": "one small table from the product"
+  },
+  "motion": [
+   "reveal:count",
+   "reveal:heading",
+   "reveal:up"
+  ],
+  "summary": "A sheet of cells cut by dashed rules on the page ground: a wide cell of three lists over two cells, one with a large counted figure and one with a small table from the product."
+ },
+ {
+  "id": "sec-bento-sliding-colour-panels",
+  "file": "assets/sections/sec-bento-sliding-colour-panels.html",
+  "kinds": [
+   "software",
+   "tech",
+   "product"
+  ],
+  "form": "bento",
+  "needs": {
+   "list": "3 features, a title, one line and 3 checks each",
+   "ui": "one product view per feature"
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:stagger",
+   "scroll:pan"
+  ],
+  "summary": "Three wide panels in a row, each a large title, three points and a button beside one product view; the next panel shows at the right edge and the page scroll carries the row sideways on a desktop."
+ },
+ {
+  "id": "sec-bento-spanning-cards-cropped-ui",
+  "file": "assets/sections/sec-bento-spanning-cards-cropped-ui.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "bento",
+  "needs": {
+   "list": "6 features, a title and one line each",
+   "ui": "one small product fragment per feature"
+  },
+  "motion": [
+   "hover:lift",
+   "reveal:heading",
+   "reveal:stagger"
+  ],
+  "summary": "Six cards on four columns, two of them two columns wide and one dark: an icon and title, one line, and a piece of the real product cut by the card's foot, its top or its side, so no two neighbours are built alike."
+ },
+ {
+  "id": "sec-steps-giant-numeral-rows-sticky-intro",
+  "file": "assets/sections/sec-steps-giant-numeral-rows-sticky-intro.html",
+  "kinds": [
+   "service",
+   "studio",
+   "place",
+   "product"
+  ],
+  "form": "steps",
+  "needs": {
+   "steps": "3-5 steps, a name and one line each",
+   "lead": "8-14 words",
+   "action": 1
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:up",
+   "scroll:scrub",
+   "scroll:sticky"
+  ],
+  "summary": "A sticky heading, lead and button on the left while the steps pass on the right as tall rows, each a display numeral about 220px high drifting against its step name and one line."
+ },
+ {
+  "id": "sec-steps-rising-stair-blocks",
+  "file": "assets/sections/sec-steps-rising-stair-blocks.html",
+  "kinds": [
+   "software",
+   "service",
+   "tech"
+  ],
+  "form": "steps",
+  "needs": {
+   "steps": "3 steps, a name, one line and a time each"
+  },
+  "motion": [
+   "reveal:grow",
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "Three steps standing on filled blocks of rising height, a staircase across the full width; the blocks grow up from the floor one after another as the section arrives, and the last is dark."
+ },
+ {
+  "id": "sec-steps-big-numbered-ui-cards",
+  "file": "assets/sections/sec-steps-big-numbered-ui-cards.html",
+  "kinds": [
+   "gaming",
+   "tech",
+   "software"
+  ],
+  "form": "steps",
+  "needs": {
+   "steps": "3 steps, one word and one line each",
+   "ui": "one product fragment per step"
+  },
+  "motion": [
+   "hover:lift",
+   "reveal:heading",
+   "reveal:stagger"
+  ],
+  "summary": "Three tall cards on a dark ground, each opened by a large grey number and one white verb, with a fragment of the product for that step in the middle and one line at the foot."
+ },
+ {
+  "id": "sec-steps-numbered-photo-cards",
+  "file": "assets/sections/sec-steps-numbered-photo-cards.html",
+  "kinds": [
+   "product",
+   "place",
+   "service"
+  ],
+  "form": "steps",
+  "needs": {
+   "photos": 4,
+   "steps": "4 steps, a title and one line each",
+   "demoPhotos": [
+    "assets/photos/img/m126382736-1200.webp",
+    "assets/photos/img/m61664694-1200.webp",
+    "assets/photos/img/m62280658-1200.webp",
+    "assets/photos/img/m62289413-1200.webp"
+   ]
+  },
+  "motion": [
+   "hover:zoom",
+   "reveal:heading",
+   "reveal:stagger"
+  ],
+  "summary": "Four equal columns, each a square photograph with a small numbered dot at its upper left over a title and one line; the pictures rise in order and grow under the pointer."
+ },
+ {
+  "id": "sec-steps-route-line-fills-beside-photo",
+  "file": "assets/sections/sec-steps-route-line-fills-beside-photo.html",
+  "kinds": [
+   "place",
+   "service",
+   "product"
+  ],
+  "form": "steps",
+  "needs": {
+   "photos": 1,
+   "steps": "3-5 stops, a title, one line and a time each",
+   "link": 1,
+   "demoPhotos": [
+    "assets/photos/img/m43752960-1200.webp"
+   ]
+  },
+  "motion": [
+   "hover:line",
+   "reveal:clip",
+   "reveal:heading",
+   "scroll:parallax",
+   "scroll:scrub"
+  ],
+  "summary": "A vertical line of four numbered stops that fills in ink as the section crosses the screen, each stop a title, one line and its time, beside one tall photograph that is drawn open and drifts."
+ },
+ {
+  "id": "sec-steps-accordion-rows-swap-photo",
+  "file": "assets/sections/sec-steps-accordion-rows-swap-photo.html",
+  "kinds": [
+   "service",
+   "place",
+   "product",
+   "studio"
+  ],
+  "form": "steps",
+  "needs": {
+   "photos": 3,
+   "steps": "3-4 steps, a title, one line and a time each",
+   "demoPhotos": [
+    "assets/photos/img/m124613442-1200.webp",
+    "assets/photos/img/m61683431-1200.webp",
+    "assets/photos/img/m62125506-1200.webp"
+   ]
+  },
+  "motion": [
+   "click:swap",
+   "reveal:heading",
+   "reveal:scale",
+   "reveal:stagger"
+  ],
+  "summary": "Numbered steps as an accordion of which one is open at a time, beside one photograph frame that cross-fades to the picture of the open step; the open row is in full ink, its number on the accent."
+ },
+ {
+  "id": "sec-figures-split-flap-board",
+  "file": "assets/sections/sec-figures-split-flap-board.html",
+  "kinds": [
+   "software",
+   "tech",
+   "gaming",
+   "service"
+  ],
+  "form": "figures",
+  "needs": {
+   "figures": "3-5, a short label each",
+   "lead": "8-14 words"
+  },
+  "motion": [
+   "reveal:flap",
+   "reveal:heading",
+   "reveal:up"
+  ],
+  "summary": "Four figures as a split-flap board on a dark ground: a label on the left of each row and five tiles on the right, blanks before a short figure, every digit flipping up through the numbers to its value as the board arrives."
+ },
+ {
+  "id": "sec-figures-cards-over-inset-photo",
+  "file": "assets/sections/sec-figures-cards-over-inset-photo.html",
+  "kinds": [
+   "place",
+   "product",
+   "service"
+  ],
+  "form": "figures",
+  "needs": {
+   "photos": 1,
+   "figures": 3,
+   "lead": "8-14 words",
+   "demoPhotos": [
+    "assets/photos/img/m74176853-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:clip",
+   "reveal:count",
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up",
+   "scroll:grow"
+  ],
+  "summary": "One wide inset photograph, drawn open and growing to its full size as it comes to the middle of the screen, with a paper card notched into its lower right corner holding three counted figures over short labels; on a phone the figures stand in a row under the photograph."
+ },
+ {
+  "id": "sec-figures-corner-tick-card-strip",
+  "file": "assets/sections/sec-figures-corner-tick-card-strip.html",
+  "kinds": [
+   "service",
+   "studio",
+   "software",
+   "tech"
+  ],
+  "form": "figures",
+  "needs": {
+   "figures": "4, a two-line note each"
+  },
+  "motion": [
+   "reveal:count",
+   "reveal:heading",
+   "scroll:scrub"
+  ],
+  "summary": "A row of four figure cards marked only by L-shaped ticks at their corners, a short note at the top and the figure at the foot; the row arrives fanned out to the right and closes into its columns as the section crosses the screen, and on a phone it scrolls sideways."
+ },
+ {
+  "id": "sec-figures-one-giant-counted-figure",
+  "file": "assets/sections/sec-figures-one-giant-counted-figure.html",
+  "kinds": [
+   "gaming",
+   "tech",
+   "software",
+   "product"
+  ],
+  "form": "figures",
+  "needs": {
+   "figures": 1,
+   "lead": "10-18 words",
+   "link": 1
+  },
+  "motion": [
+   "hover:line",
+   "reveal:count",
+   "reveal:heading",
+   "reveal:up",
+   "scroll:scrub"
+  ],
+  "summary": "One figure set almost as wide as the page on the brand colour, counting up as it arrives and growing the last few percent with the scroll, over one sentence and a link."
+ },
+ {
+  "id": "sec-pricing-open-columns-one-accent",
+  "file": "assets/sections/sec-pricing-open-columns-one-accent.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "pricing",
+  "needs": {
+   "plans": 3,
+   "list": "4-5 points per plan",
+   "action": "one per plan"
+  },
+  "motion": [
+   "hover:button",
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "Three plans as open columns on a dark ground, no cards and no rules: a name, a large price, one line, a button and a list of points; the recommended plan alone takes the accent on its price, checks and button."
+ },
+ {
+  "id": "sec-pricing-price-boxes-ruled-columns",
+  "file": "assets/sections/sec-pricing-price-boxes-ruled-columns.html",
+  "kinds": [
+   "service",
+   "studio",
+   "software"
+  ],
+  "form": "pricing",
+  "needs": {
+   "plans": 3,
+   "list": "3-4 points per plan",
+   "action": "one per plan",
+   "extra": "one small offer for the wide row"
+  },
+  "motion": [
+   "hover:button",
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "Three offers as columns on the grid, parted by air, each opened by a tinted box with its name at the top and its price at the foot, then square-bulleted points and a button; one plain row under them, set apart by air, holds a small first offer."
+ },
+ {
+  "id": "sec-pricing-plan-pair-plus-add-on",
+  "file": "assets/sections/sec-pricing-plan-pair-plus-add-on.html",
+  "kinds": [
+   "product",
+   "service",
+   "place",
+   "software"
+  ],
+  "form": "pricing",
+  "needs": {
+   "plans": 2,
+   "addon": "one add-on with a price, one line and 3 points",
+   "action": "one per plan",
+   "list": "3 points per plan"
+  },
+  "motion": [
+   "hover:lift",
+   "reveal:heading",
+   "reveal:scale",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "Two plan cards, the first dark, and beside them the add-on card, joined to the pair by a round plus sitting on the seam; its name is set in the text face so it reads as an extra, not a third plan."
+ },
+ {
+  "id": "sec-pricing-folder-tabs-rate-rows",
+  "file": "assets/sections/sec-pricing-folder-tabs-rate-rows.html",
+  "kinds": [
+   "place",
+   "service"
+  ],
+  "form": "pricing",
+  "needs": {
+   "photos": 1,
+   "tabs": "2-3 groups (seasons, sizes, audiences)",
+   "plans": "3 rows per group",
+   "action": "one per row",
+   "demoPhotos": [
+    "assets/photos/img/m61716739-1200.webp"
+   ]
+  },
+  "motion": [
+   "click:tabs",
+   "hover:button",
+   "reveal:clip",
+   "reveal:heading",
+   "reveal:up"
+  ],
+  "summary": "The heading, one line and a photograph of a room on the left half; on the right half three folder tabs over one tinted panel. The open tab joins the panel and its offers show as rows: a name and one line, then the price in the display face and a button, parted by space; rows rise in turn when a tab opens."
+ },
+ {
+  "id": "sec-pricing-plan-glyph-cards-yearly-switch",
+  "file": "assets/sections/sec-pricing-plan-glyph-cards-yearly-switch.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "pricing",
+  "needs": {
+   "plans": 4,
+   "list": "3 points per plan",
+   "action": "one per plan",
+   "prices": "a monthly and a yearly figure per plan"
+  },
+  "motion": [
+   "click:switch",
+   "hover:lift",
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "Four compact plan cards, each with a small one-colour glyph at its upper right that gains a part per plan, and a switch beside the heading that rolls every price from its monthly to its yearly figure."
+ },
+ {
+  "id": "sec-pricing-two-editions-colour-field",
+  "file": "assets/sections/sec-pricing-two-editions-colour-field.html",
+  "kinds": [
+   "gaming",
+   "product",
+   "software"
+  ],
+  "form": "pricing",
+  "needs": {
+   "plans": 2,
+   "list": "3-4 points per plan",
+   "action": "one per plan"
+  },
+  "motion": [
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "Two editions side by side on the section's own ground, no cards and no tag: each a name, one line, the price in the display face at its own weight, a button and three or four points; the edition most take carries the primary button, the other the secondary, and one line under them says what both share."
+ },
+ {
+  "id": "sec-comparison-raised-card-zebra-rows",
+  "file": "assets/sections/sec-comparison-raised-card-zebra-rows.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "comparison",
+  "needs": {
+   "plans": 3,
+   "list": "8-12 rows in 2-3 groups",
+   "action": "one per plan"
+  },
+  "motion": [
+   "click:pick",
+   "hover:row",
+   "reveal:heading",
+   "reveal:up"
+  ],
+  "summary": "A comparison whose row labels sit on the page ground while the three plan columns share one card with faintly banded rows and no lines; on a phone a three-way switch shows one plan's column at a time."
+ },
+ {
+  "id": "sec-comparison-two-column-paper-card",
+  "file": "assets/sections/sec-comparison-two-column-paper-card.html",
+  "kinds": [
+   "product",
+   "service",
+   "place"
+  ],
+  "form": "comparison",
+  "needs": {
+   "list": "5-6 rows, two short values each",
+   "lead": "8-14 words",
+   "action": 1
+  },
+  "motion": [
+   "hover:row",
+   "reveal:heading",
+   "reveal:up"
+  ],
+  "summary": "The heading, one line and a button on the left; on the right half one paper card holding a two-column comparison, the usual thing against ours, with space between rows and the price as the last row in the display face."
+ },
+ {
+  "id": "sec-product-grid-mood-photo-break",
+  "file": "assets/sections/sec-product-grid-mood-photo-break.html",
+  "kinds": [
+   "product",
+   "place"
+  ],
+  "form": "product-grid",
+  "needs": {
+   "photos": 9,
+   "products": "8 goods with a name, one line and a price",
+   "feature": "one offer for the wide photograph",
+   "demoPhotos": [
+    "assets/photos/img/m61805714-1200.webp",
+    "assets/photos/img/m61806629-1200.webp",
+    "assets/photos/img/m61810283-1200.webp",
+    "assets/photos/img/m61806570-1200.webp",
+    "assets/photos/img/m61820493-1200.webp",
+    "assets/photos/img/m61815918-1200.webp",
+    "assets/photos/img/m61806738-1200.webp",
+    "assets/photos/img/m61808496-1200.webp",
+    "assets/photos/img/m61777844-1200.webp"
+   ]
+  },
+  "motion": [
+   "hover:add",
+   "hover:zoom",
+   "reveal:clip",
+   "reveal:heading",
+   "reveal:stagger",
+   "scroll:parallax"
+  ],
+  "summary": "Rows of four product tiles broken by one wide photograph of the material, drifting slower than the page, with a single offer on a paper card in its lower left; each tile shows a round add button under the pointer."
+ },
+ {
+  "id": "sec-product-grid-ruled-cells-archive",
+  "file": "assets/sections/sec-product-grid-ruled-cells-archive.html",
+  "kinds": [
+   "product",
+   "place"
+  ],
+  "form": "product-grid",
+  "needs": {
+   "photos": 8,
+   "products": "8 goods with a name and a price",
+   "lead": "8-14 words",
+   "demoPhotos": [
+    "assets/photos/img/m61664165-1200.webp",
+    "assets/photos/img/m61664789-1200.webp",
+    "assets/photos/img/m61660584-1200.webp",
+    "assets/photos/img/m61662406-1200.webp",
+    "assets/photos/img/m64480682-1200.webp",
+    "assets/photos/img/m61660046-1200.webp",
+    "assets/photos/img/m61663184-1200.webp",
+    "assets/photos/img/m106905779-1200.webp"
+   ]
+  },
+  "motion": [
+   "hover:fill",
+   "hover:zoom",
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "Eight goods in cells that share thin edges, four to a row and square-cornered: the name and price in each cell's upper corners, the photograph inset in its middle; the cell under the pointer fills and its picture grows."
+ },
+ {
+  "id": "sec-product-grid-wide-room-photo-cell",
+  "file": "assets/sections/sec-product-grid-wide-room-photo-cell.html",
+  "kinds": [
+   "product",
+   "place"
+  ],
+  "form": "product-grid",
+  "needs": {
+   "photos": 6,
+   "products": "5 goods with a name, one line and a price",
+   "feature": "one set shown in use",
+   "demoPhotos": [
+    "assets/photos/img/m61717126-1800.webp",
+    "assets/photos/img/m61777547-1200.webp",
+    "assets/photos/img/m62278645-1200.webp",
+    "assets/photos/img/m62084632-1200.webp",
+    "assets/photos/img/m62114600-1200.webp",
+    "assets/photos/img/m62097789-1200.webp"
+   ]
+  },
+  "motion": [
+   "hover:add",
+   "hover:zoom",
+   "reveal:heading",
+   "reveal:scale",
+   "reveal:stagger"
+  ],
+  "summary": "One wide cell two columns across and as tall as the two tiles beside it: a photograph of the goods in a room with the set's own card standing in it; under it a row of three plain tiles with a name, one line and a price."
+ },
+ {
+  "id": "sec-product-grid-two-up-annotated-cards",
+  "file": "assets/sections/sec-product-grid-two-up-annotated-cards.html",
+  "kinds": [
+   "product",
+   "place"
+  ],
+  "form": "product-grid",
+  "needs": {
+   "photos": 2,
+   "products": "2 goods with a sentence, a name, a size, 3 options and a price",
+   "action": "one per product",
+   "demoPhotos": [
+    "assets/photos/img/m61664165-1200.webp",
+    "assets/photos/img/m61664789-1200.webp"
+   ]
+  },
+  "motion": [
+   "click:option",
+   "hover:zoom",
+   "reveal:heading",
+   "reveal:stagger"
+  ],
+  "summary": "Two large tinted cards, one product each: a sentence at the upper left, the name and weight at the upper right, the photograph in the middle, three working size options at the lower left and the price with its button at the lower right."
+ },
+ {
+  "id": "sec-gallery-staggered-two-columns",
+  "file": "assets/sections/sec-gallery-staggered-two-columns.html",
+  "kinds": [
+   "studio",
+   "service",
+   "place",
+   "product"
+  ],
+  "form": "gallery",
+  "needs": {
+   "photos": 4,
+   "projects": "4, a name and a place and year each",
+   "lead": "8-14 words",
+   "link": 1,
+   "demoPhotos": [
+    "assets/photos/img/m58833482-1200.webp",
+    "assets/photos/img/m62050585-1200.webp",
+    "assets/photos/img/m61682828-1200.webp",
+    "assets/photos/img/m61845647-1200.webp"
+   ]
+  },
+  "motion": [
+   "hover:zoom",
+   "reveal:clip",
+   "reveal:heading",
+   "reveal:up",
+   "scroll:scrub"
+  ],
+  "summary": "Four project photographs in two columns that do not line up: the left starts under the heading, the right lower, under one line and the link to all work, and the right column drifts up against the left as the section crosses the screen."
+ },
+ {
+  "id": "sec-gallery-giant-count-dense-grid",
+  "file": "assets/sections/sec-gallery-giant-count-dense-grid.html",
+  "kinds": [
+   "studio",
+   "service",
+   "product",
+   "gaming"
+  ],
+  "form": "gallery",
+  "needs": {
+   "photos": 12,
+   "projects": "12 names",
+   "words": "one display word and a count",
+   "demoPhotos": [
+    "assets/photos/img/m61681665-1200.webp",
+    "assets/photos/img/m62125506-1200.webp",
+    "assets/photos/img/m61714376-1200.webp",
+    "assets/photos/img/m61853899-1200.webp",
+    "assets/photos/img/m61715382-1200.webp",
+    "assets/photos/img/m61879446-1200.webp",
+    "assets/photos/img/m61717891-1200.webp",
+    "assets/photos/img/m62122886-1200.webp",
+    "assets/photos/img/m61754292-1200.webp",
+    "assets/photos/img/m61740268-1200.webp",
+    "assets/photos/img/m61845603-1200.webp",
+    "assets/photos/img/m61806395-1200.webp"
+   ]
+  },
+  "motion": [
+   "hover:dim",
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "A giant display word with its count in grey over a tight four-column grid of twelve 16:9 thumbnails, 4px apart; under the pointer one thumbnail stays lit and shows its name on a small plate while the others dim."
+ },
+ {
+  "id": "sec-gallery-expanding-photo-strips",
+  "file": "assets/sections/sec-gallery-expanding-photo-strips.html",
+  "kinds": [
+   "place",
+   "product",
+   "service",
+   "studio"
+  ],
+  "form": "gallery",
+  "needs": {
+   "photos": 5,
+   "items": "5, a name and one short line each",
+   "demoPhotos": [
+    "assets/photos/img/m61908700-1200.webp",
+    "assets/photos/img/m62229696-1200.webp",
+    "assets/photos/img/m61657078-1200.webp",
+    "assets/photos/img/m71418747-1200.webp",
+    "assets/photos/img/m62126290-1200.webp"
+   ]
+  },
+  "motion": [
+   "hover:expand",
+   "reveal:heading",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "Five tall strips of photograph in one row: the strip under the pointer or the focus opens to half the row over 700ms and shows its name and one line on a paper plate, the others narrow; the first is open at rest."
+ },
+ {
+  "id": "sec-case-list-sticky-filter-beside-tiles",
+  "file": "assets/sections/sec-case-list-sticky-filter-beside-tiles.html",
+  "kinds": [
+   "service",
+   "studio",
+   "product"
+  ],
+  "form": "case-list",
+  "needs": {
+   "photos": 8,
+   "projects": "6-10, a name, a kind and a year each",
+   "filters": "3-4 kinds",
+   "demoPhotos": [
+    "assets/photos/img/m62125506-1200.webp",
+    "assets/photos/img/m61682773-1200.webp",
+    "assets/photos/img/m62126290-1200.webp",
+    "assets/photos/img/m61681665-1200.webp",
+    "assets/photos/img/m61684729-1200.webp",
+    "assets/photos/img/m61682208-1200.webp",
+    "assets/photos/img/m61638395-1200.webp",
+    "assets/photos/img/m61853899-1200.webp"
+   ]
+  },
+  "motion": [
+   "click:filter",
+   "hover:zoom",
+   "reveal:heading",
+   "reveal:stagger",
+   "scroll:sticky"
+  ],
+  "summary": "A sticky column of four with the title, the count and a working filter of kinds; one column left open, then two columns of project tiles. Choosing a kind leaves only its projects, and each tile's photograph grows under the pointer."
+ }
+]

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-header-arrows-captioned-card-carousel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-header-arrows-captioned-card-carousel: a header row at the margin with the arrows on its right, then a row of
+   equal photo cards starting at the margin, the last one cut by the screen edge. On a desktop with motion the row is
+   pinned and the page scroll carries it sideways (data-scroll="pan"); elsewhere it scrolls by touch and snaps. */
+main > section[data-pattern="sec-header-arrows-captioned-card-carousel"] { padding-block: 0; }
+[data-pattern="sec-header-arrows-captioned-card-carousel"] {
+  /* a picture fills its box whatever its own size, so boxes in one row stay equal */
+  & :is(figure, .media, .tile, [data-step-media]):not([data-scroll="parallax"]):has(> img) { position: relative; min-height: 0; }
+  & :is(figure, .media, .tile, [data-step-media]):not([data-scroll="parallax"]) > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  --card-w: clamp(280px, 30vw, 432px);
+  & [data-pan-stage] { padding-block: var(--padt) var(--padb); }
+  & .m-pan-on { --card-w: clamp(280px, 25vw, 368px); }
+  & .m-pan-on [data-pan-stage] { padding-block: 48px; }
+  & .wrap { position: relative; z-index: 1; }
+  & .head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); margin-bottom: var(--head-gap); }
+  & .head p { margin-top: var(--s-5); color: var(--muted); font-size: var(--t-lead); max-width: 34ch; }
+  & .arrows { display: flex; gap: var(--s-3); }
+  & .arrows button { width: 56px; height: 56px; border-radius: 999px; border: 1px solid var(--line-strong); background: none; cursor: pointer; display: grid; place-items: center; transition: background-color 300ms var(--m-soft-ease), translate 300ms var(--m-out-ease); }
+  & .arrows button:hover { background: color-mix(in oklab, var(--ink) 6%, var(--bg)); }
+  & .arrows svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  & [data-pan-track] { gap: 20px; padding-inline: max(var(--gut), (100vw - var(--container)) / 2); scroll-padding-inline: max(var(--gut), (100vw - var(--container)) / 2); }
+  & .walk { width: var(--card-w); display: grid; gap: var(--s-5); }
+  & .walk figure { aspect-ratio: 4 / 5; min-height: 0; border-radius: var(--r-sm); }
+  & .walk img { width: 100%; height: 100%; object-fit: cover; }
+  & .walk__top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  & .walk h3 { font-family: var(--font-display); font-size: clamp(24px, 2.2vw, 32px); font-weight: 400; letter-spacing: -.015em; }
+  & .walk__top span { font-size: var(--t-small); color: var(--muted); white-space: nowrap; }
+  & .walk p { margin-top: var(--s-2); color: var(--muted); max-width: 32ch; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-header-arrows-captioned-card-carousel"] {
+    --card-w: 78vw;
+    & .arrows { display: none; }
+    & [data-pan-track] { gap: 20px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-header-arrows-captioned-card-carousel" class="brand-place ground-base">
+  <div data-scroll="pan">
+    <div data-pan-stage>
+      <div class="wrap"><div class="head">
+        <div>
+          <h2 data-reveal="heading">Six walks that start at our door</h2>
+          <p data-reveal="up">Boots by the stairs and a map for each.</p>
+        </div>
+        <div class="arrows"><button type="button" data-pan-prev aria-label="Previous walk"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button><button type="button" data-pan-next aria-label="Next walk"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m7 3 6 6-6 6"/></svg></button></div>
+      </div></div>
+      <ul data-pan-track data-reveal="stagger">
+        <li class="walk"><figure class="m-zoom"><img src="../scenes/_demo/photo-507.jpg" alt="A long fjord between steep green walls, seen from a high rocky edge"></figure><div class="walk__top"><h3>Fjord edge</h3><span>3 h</span></div><p>The old post road to the ledge.</p></li>
+        <li class="walk"><figure class="m-zoom"><img src="../photos/img/m111881197-1200.webp" alt="A valley running down to a grey fjord under low cloud"></figure><div class="walk__top"><h3>Valley road</h3><span>90 min</span></div><p>Flat gravel for grey mornings.</p></li>
+        <li class="walk"><figure class="m-zoom"><img src="../layout/img/photo-465.jpg" alt="A dark rocky peak coming out of thick white cloud"></figure><div class="walk__top"><h3>Above the cloud</h3><span>5 h</span></div><p>The high pass on clear days.</p></li>
+        <li class="walk"><figure class="m-zoom"><img src="../moments/_demo/photo-1049.jpg" alt="A rock island mirrored on a wet beach"></figure><div class="walk__top"><h3>Tide island</h3><span>2 h</span></div><p>Cross at low water; ask for tides.</p></li>
+        <li class="walk"><figure class="m-zoom"><img src="../photos/img/m108358720-1200.webp" alt="A gravel road cut into a mossy basalt slope"></figure><div class="walk__top"><h3>Moss road</h3><span>70 min</span></div><p>A loop along the slope.</p></li>
+        <li class="walk"><figure class="m-zoom"><img src="../layout/img/photo-559.jpg" alt="A snowy lane between bare frosted trees"></figure><div class="walk__top"><h3>Winter lane</h3><span>45 min</span></div><p>Lit until ten for dark evenings.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

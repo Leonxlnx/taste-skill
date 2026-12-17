@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-pricing-plan-picker-card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-pricing-plan-picker-card: one metered price, worked out in front of the visitor. On the left six columns the
+   heading, one line and what every account gets, eight short items in two columns. On the right, from column 8, one
+   card (the surface fill, radius 16, 32px in) that works the price out: a row of five segments for the quantity the
+   price follows (here the companies in a group), two billing choices, then the price in the display face, the line
+   that says how it is billed, the one button and its term. All radio buttons, so it works by keyboard and without
+   script; every price is written in the page and CSS shows the one picked (:has). The price fades up 6px when it
+   changes. On a phone: heading, card, then the list in two columns. Fits software or a service priced by a count (seats,
+   locations, entities, contacts): one price, a buy box. */
+[data-pattern="sec-pricing-plan-picker-card"] {
+  & .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--head-gap); align-items: start; }
+  & .text { grid-column: 1 / span 6; display: grid; gap: var(--s-4); }
+  & h2 { max-width: 17ch; }
+  & .text > p { font-size: var(--t-lead); line-height: 1.5; color: var(--muted); max-width: 32ch; }
+  & .all { margin-top: var(--s-7); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-5); max-width: 30rem; }
+  & .all li { display: flex; gap: var(--s-3); }
+  & .all li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: calc(.775em - 3px); background: var(--ink); }
+  & .picker { grid-column: 8 / -1; display: grid; gap: var(--s-6); padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
+  & fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  & legend { padding: 0; margin-bottom: var(--s-3); font-size: var(--t-small); font-weight: 500; }
+  & .seg .opts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--r-md); background: var(--bg); }
+  & .seg label { position: relative; display: grid; place-items: center; min-height: 44px; border-radius: var(--r-sm); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
+  & .seg label:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); }
+  & .seg label:has(input:checked) { background: var(--ink); color: var(--bg); }
+  & :is(.seg, .bill) input { position: absolute; inset: 0; margin: 0; appearance: none; background: none; border: 0; border-radius: inherit; cursor: pointer; }
+  & :is(.seg, .bill) input:focus-visible { outline: 2px solid var(--action); outline-offset: -4px; }
+  & .seg label:has(input:checked) input:focus-visible { outline-color: var(--bg); }
+  & .bill .opts { display: grid; gap: var(--s-2); }
+  & .bill label { position: relative; display: flex; align-items: center; gap: var(--s-3); min-height: 48px; padding: 0 var(--s-4); border-radius: var(--r-md); background: var(--bg); cursor: pointer; }
+  & .bill label::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-strong); transition: box-shadow var(--m-state) var(--m-ease); }
+  & .bill label:has(input:checked)::before { box-shadow: inset 0 0 0 5px var(--action); }
+  & .bill small { margin-left: auto; font-size: var(--t-small); color: var(--muted); }
+  & .sum { display: grid; gap: var(--s-2); }
+  & .amt { display: flex; align-items: baseline; gap: var(--s-3); min-height: 1em; }
+  & .amt b, & .amt .u { display: none; }
+  & .amt b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(44px, 4.2vw, 60px); line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+  & .amt .u { color: var(--muted); }
+  & .how { display: none; color: var(--muted); }
+  & .picker > .btn { width: 100%; }
+  & .terms { margin: calc(-1 * var(--s-3)) 0 0; color: var(--muted); }
+  /* the price picked: a quantity (q1 to q5) and a billing (m, y) */
+  &:has(#pk-m:checked) .amt .u.m, &:has(#pk-y:checked) .amt .u.y, &:has(#pk-m:checked) .how.m, &:has(#pk-y:checked) .how.y { display: block; }
+  &:has(#pk-1:checked):has(#pk-m:checked) b.q1m, &:has(#pk-1:checked):has(#pk-y:checked) b.q1y,
+  &:has(#pk-2:checked):has(#pk-m:checked) b.q2m, &:has(#pk-2:checked):has(#pk-y:checked) b.q2y,
+  &:has(#pk-3:checked):has(#pk-m:checked) b.q3m, &:has(#pk-3:checked):has(#pk-y:checked) b.q3y,
+  &:has(#pk-4:checked):has(#pk-m:checked) b.q4m, &:has(#pk-4:checked):has(#pk-y:checked) b.q4y,
+  &:has(#pk-5:checked):has(#pk-m:checked) b.q5m, &:has(#pk-5:checked):has(#pk-y:checked) b.q5y { display: block; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.m-live [data-pattern="sec-pricing-plan-picker-card"] .amt b { animation: pk-in 320ms var(--m-out-ease, cubic-bezier(.16, 1, .3, 1)) both; }
+}
+@keyframes pk-in { from { opacity: 0; translate: 0 6px; } }
+@media (max-width: 1179px) {
+  [data-pattern="sec-pricing-plan-picker-card"] .text { grid-column: 1 / span 6; }
+  [data-pattern="sec-pricing-plan-picker-card"] .all { grid-template-columns: minmax(0, 1fr); }
+  [data-pattern="sec-pricing-plan-picker-card"] .picker { grid-column: 7 / -1; }
+  [data-pattern="sec-pricing-plan-picker-card"] .seg label { font-size: var(--t-small); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-pricing-plan-picker-card"] .text, [data-pattern="sec-pricing-plan-picker-card"] .picker { grid-column: 1 / -1; }
+  [data-pattern="sec-pricing-plan-picker-card"] .text { display: contents; }
+  [data-pattern="sec-pricing-plan-picker-card"] .text > * { grid-column: 1 / -1; }
+  [data-pattern="sec-pricing-plan-picker-card"] .split { row-gap: var(--s-4); }
+  [data-pattern="sec-pricing-plan-picker-card"] .text > p { margin-bottom: calc(var(--head-gap) - var(--s-4)); }
+  [data-pattern="sec-pricing-plan-picker-card"] .all { order: 1; margin-top: var(--s-7); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-pricing-plan-picker-card"] .picker { padding: var(--s-5); gap: var(--s-5); }
+  [data-pattern="sec-pricing-plan-picker-card"] .all { gap: var(--s-3) var(--s-4); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-pricing-plan-picker-card" class="brand-sw ground-base">
+<div class="wrap">
+    <div class="split">
+      <div class="text">
+        <h2 data-reveal="lines">Priced per company you close</h2>
+        <p data-reveal="up">Every feature is in every account. You pay for the entities in your group.</p>
+        <ul class="all" data-reveal="stagger">
+          <li>Bank matching</li>
+          <li>Accruals</li>
+          <li>Intercompany</li>
+          <li>Variance notes</li>
+          <li>Close checklist</li>
+          <li>Approvals</li>
+          <li>Audit trail</li>
+          <li>ERP exports</li>
+        </ul>
+      </div>
+      <form class="picker" action="#trial" aria-label="Work out your price" data-reveal="up">
+        <fieldset class="seg"><legend>Companies in your group</legend>
+          <div class="opts">
+            <label><input type="radio" name="pk-q" id="pk-1">1</label>
+            <label><input type="radio" name="pk-q" id="pk-2" checked>2–3</label>
+            <label><input type="radio" name="pk-q" id="pk-3">4–6</label>
+            <label><input type="radio" name="pk-q" id="pk-4">7–10</label>
+            <label><input type="radio" name="pk-q" id="pk-5">11–20</label>
+          </div>
+        </fieldset>
+        <fieldset class="bill"><legend>Billing</legend>
+          <div class="opts">
+            <label><input type="radio" name="pk-b" id="pk-m">Monthly</label>
+            <label><input type="radio" name="pk-b" id="pk-y" checked>Yearly<small>two months free</small></label>
+          </div>
+        </fieldset>
+        <div class="sum" aria-live="polite">
+          <p class="amt"><b class="q1m">€190</b><b class="q1y">€158</b><b class="q2m">€390</b><b class="q2y">€325</b><b class="q3m">€690</b><b class="q3y">€575</b><b class="q4m">€990</b><b class="q4y">€825</b><b class="q5m">€1,690</b><b class="q5y">€1,408</b><span class="u m">a month</span><span class="u y">a month, paid yearly</span></p>
+          <p class="how m">Billed each month. Stop at the end of any month.</p>
+          <p class="how y">Billed once a year, ten months’ price.</p>
+        </div>
+        <a class="btn btn--primary" href="#trial">Start a 30-day trial</a>
+        <p class="terms">No card needed for the trial.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-events-featured-date-inset-column</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-events-featured-date-inset-column: one event, announced like a poster. The words stand in a column inset from
+   both sides (the middle eight of twelve columns): a title in two lines at the page's heading size, one line with the date, the
+   hour and the place, and one outlined button. Under it one large photograph across the whole grid at 21:9, which
+   opens from a clipped band as it enters. On a phone the column is the page width and the photograph is 4:3. */
+[data-pattern="sec-events-featured-date-inset-column"] {
+  & .bill { width: min(100%, 848px); margin-inline: auto; display: grid; gap: var(--s-5); justify-items: start; margin-bottom: var(--s-8); }
+  & h2 { max-width: 12ch; }
+  & .when { font-size: var(--t-lead); color: var(--muted); display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-5); }
+  & .when b { color: var(--ink); font-weight: 500; }
+  & .bill .btn { margin-top: var(--s-3); }
+  & figure { position: relative; margin: 0; aspect-ratio: 21 / 9; border-radius: var(--r-lg); overflow: clip; }
+  & figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-events-featured-date-inset-column"] .bill { margin-bottom: var(--s-7); }
+  [data-pattern="sec-events-featured-date-inset-column"] figure { aspect-ratio: 4 / 3; }
+  [data-pattern="sec-events-featured-date-inset-column"] .bill .btn { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="harvest-dinner" data-pattern="sec-events-featured-date-inset-column" class="brand-sw ground-base">
+  <div class="wrap">
+    <div class="bill">
+      <h2 data-reveal="lines">The harvest dinner returns</h2>
+      <p class="when" data-reveal="up"><b>Saturday 19 September</b><span>Seven o'clock, in the orchard</span><span>80 seats</span></p>
+      <a class="btn btn--secondary" href="#harvest-dinner" data-reveal="up">Reserve a seat</a>
+    </div>
+    <figure data-reveal="clip"><img src="../photos/img/m61911937-2400.webp" srcset="../photos/img/m61911937-1200.webp 1200w, ../photos/img/m61911937-2400.webp 2400w" sizes="(max-width: 1440px) 100vw, 1280px" alt="Long dinner table of glasses and candles in a restaurant" loading="lazy"></figure>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

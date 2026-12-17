@@ -2,9 +2,14 @@
   "id": "gradient-mesh",
   "name": "Gradient mesh",
   "family": "mesh",
-  "look": "Soft islands of the page colours blend over a slowly folding surface, lit where it folds; a thin mesh grid can be drawn on top.",
+  "look": "One side of the field carries the accent. A slow fold moves through the page colours. An optional grid follows the fold.",
+  "kinds": ["software", "tech", "gaming"],
   "bestOn": ["hero", "card", "band"],
   "motion": "slow",
   "cost": "mid",
-  "palettes": ["light", "dark", "colour"]
+  "palettes": ["light", "dark", "colour"],
+  "tones": ["tech", "product", "playful"],
+  "intensity": "quiet",
+  "webgl": 1,
+  "treatment": false
 }

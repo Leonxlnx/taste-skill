@@ -1,0 +1,20 @@
+[
+  ["tap","#try .number"],
+  ["see","#try .number","24"],
+  ["tap","#try .name"],
+  ["see","#try .name","Oct"],
+  ["tap",".start a"],
+  ["tap","#blue"],
+  ["tap","#colour .under"],
+  ["see",".chosen","24 October"],
+  ["tap","#note"],
+  ["type","Remember <the sea> & our first trip."],
+  ["see","#preview","Remember <the sea> & our first trip."],
+  ["tap","#gift .under"],
+  ["see","#tone","Cobalt"],
+  ["see","#setting","24 October"],
+  ["tap","#prepare"],
+  ["see","dialog[open]","Nothing will be sent."],
+  ["key","Escape"],
+  ["see","#prepare:focus"]
+]

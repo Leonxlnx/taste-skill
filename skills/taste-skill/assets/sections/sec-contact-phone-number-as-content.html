@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-contact-phone-number-as-content</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-contact-phone-number-as-content: for a service where one call settles most things (a lawyer, a funeral
+   director, a clinic, a tradesman). No form. Columns 1 to 7: the heading, then the number itself in the display face
+   a step larger than the heading as one tel: link, then a live line from the hours ("Open now, until 18:00", system.js reads
+   the dl.hours beside it in the office's time zone; a small dot takes the accent while the line is open) and who answers.
+   Columns 9 to 12, level with the heading: the week's hours and one address to write to instead. Without script the line says the hours in
+   words. The number underlines on hover; on a phone it is a large tap target first. */
+[data-pattern="sec-contact-phone-number-as-content"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .call { grid-column: 1 / span 7; display: grid; gap: var(--s-5); justify-items: start; }
+  & .call h2 { max-width: 13ch; margin-bottom: var(--s-6); }
+  & .num { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(44px, 4.2vw + 10px, 72px); line-height: 1.05; letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; text-decoration-color: var(--line-strong); transition: text-decoration-color var(--m-out) var(--m-ease); }
+  & .num:hover { text-decoration-color: currentColor; }
+  & .now { display: inline-flex; align-items: center; gap: var(--s-3); font-weight: 500; }
+  & .now::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  & .now[data-state="open"]::before { background: var(--accent); }
+  & .who { color: var(--muted); max-width: 40ch; margin-top: calc(-1 * var(--s-3)); }
+  & .side { grid-column: 9 / -1; display: grid; gap: var(--s-6); }
+  & .side h3 { font-family: var(--font-text); font-size: var(--t-body); font-weight: 500; letter-spacing: 0; margin-bottom: var(--s-3); }
+  & .hours { margin: 0; }
+  & .write { display: grid; gap: var(--s-1); }
+  & .write span { color: var(--muted); }
+  & .write a { justify-self: start; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-contact-phone-number-as-content"] {
+    & .cols { row-gap: var(--s-8); }
+    & .call { grid-column: 1 / -1; }
+    & .side { grid-column: 1 / span 7; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-contact-phone-number-as-content"] {
+    & .side { grid-column: 1 / -1; }
+    & .num { font-size: 40px; min-height: 48px; display: inline-flex; align-items: center; }
+    & .write a { display: inline-block; padding: 12px 0 8px; margin-top: -10px; background-position: 0 calc(100% - 5px); }
+    & .write a::after { bottom: 5px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-contact-phone-number-as-content" class="brand-service ground-surface">
+  <div class="wrap"><div class="cols">
+    <div class="call">
+      <h2 data-reveal="lines">Most questions take one call</h2>
+      <a class="num" href="tel:+442079460321" data-reveal="up">020 7946 0321</a>
+      <p class="now" data-open-now data-reveal="up">Lines open weekdays from nine</p>
+      <p class="who" data-reveal="up">One of our three probate lawyers answers, never a call centre, and the first call costs nothing.</p>
+    </div>
+    <div class="side" data-reveal="up">
+      <div><h3>When we answer</h3>
+        <dl class="hours" data-tz="Europe/London">
+          <dt data-days="mon-fri">Monday to Friday</dt><dd>9:00 to 18:00</dd>
+          <dt data-days="sat">Saturday</dt><dd>10:00 to 13:00</dd>
+          <dt data-days="sun">Sunday</dt><dd>Closed</dd>
+        </dl></div>
+      <p class="write"><span>Rather write?</span><a class="m-line" href="mailto:probate@ashdown.example">Email a lawyer</a></p>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../system.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">
+for (const line of document.querySelectorAll('[data-pattern="sec-contact-phone-number-as-content"] [data-open-now]')) {
+  const mark = () => { if (/^Open now/.test(line.textContent.trim())) line.dataset.state = 'open'; else delete line.dataset.state; };
+  new MutationObserver(mark).observe(line, { childList: true, characterData: true, subtree: true });
+  mark();
+}
+</script>
+</body>
+</html>

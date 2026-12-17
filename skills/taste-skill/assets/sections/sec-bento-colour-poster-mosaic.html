@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-bento-colour-poster-mosaic</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-bento-colour-poster-mosaic: a wall of flat-colour posters and photographs, the page's one loud moment. The
+   heading and one line; then, on the page's twelve columns: a tall poster in the brand colour on columns 1 to 4
+   (one sentence in the display face at poster size, the hours and the one button at its foot) beside a block on
+   5 to 12 of two rows of 320px: a photograph on 5 to 9 and a dark poster on 10 to 12, then a pale poster on 5 to 7
+   and a wide photograph on 8 to 12. Every tile sits on the page's column lines (the study's 5px gaps would leave
+   them). Each
+   poster says one thing in a few words. Tiles rise in turn; a photograph grows 4% under the pointer. On a phone the
+   brand poster leads full width, the two small posters pair up, and each photograph keeps a 4:3 crop. Fits a
+   bakery, a café, a shop or a small venue with a strong colour and something to say on the wall. */
+[data-pattern="sec-bento-colour-poster-mosaic"] {
+  & .head { display: grid; gap: var(--s-4); }
+  & h2 { max-width: 16ch; }
+  & .head p { font-size: var(--t-lead); line-height: 1.5; color: var(--muted); max-width: 40ch; }
+  & .wall { margin-top: var(--head-gap); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+  & .rest { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(2, 320px); gap: var(--gutter); }
+  & .t { display: flex; flex-direction: column; min-width: 0; padding: var(--s-6); border-radius: var(--r-md); overflow: clip; }
+  & .say { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); line-height: .95; }
+  & .p1 { grid-column: 1 / span 4; background: var(--p-accent); color: var(--p-accent-ink); --action: var(--p-accent-ink); --action-ink: var(--p-accent); }
+  & .p1 .say { font-size: clamp(56px, 6vw, 88px); max-width: 7ch; }
+  & .p1 .foot { margin-top: auto; display: grid; gap: var(--s-5); justify-items: start; }
+  & .p1 .foot p { max-width: 24ch; }
+  & .p1 .btn:focus-visible { outline: 2px solid var(--p-accent-ink); outline-offset: 3px; }
+  & .ph { padding: 0; margin: 0; }
+  & .ph img { width: 100%; height: 100%; object-fit: cover; }
+  & .f1 { grid-column: 1 / span 5; grid-row: 1; }
+  & .p2 { grid-column: 6 / span 3; grid-row: 1; background: var(--p-inv-bg); color: var(--p-inv-ink); }
+  & .p2 .say { font-size: clamp(56px, 5.6vw, 80px); max-width: 5ch; }
+  & .p2 p:last-child, & .p3 p:last-child { margin-top: auto; max-width: 18ch; }
+  & .p3 { grid-column: 1 / span 3; grid-row: 2; background: var(--p-surface); color: var(--p-ink); }
+  & .p3 .say { font-size: clamp(40px, 3.6vw, 52px); max-width: 7ch; }
+  & .f2 { grid-column: 4 / span 5; grid-row: 2; }
+}
+@media (max-width: 1199px) {
+  [data-pattern="sec-bento-colour-poster-mosaic"] .rest { grid-template-rows: repeat(2, 280px); }
+  [data-pattern="sec-bento-colour-poster-mosaic"] .t:not(.ph) { padding: var(--s-5); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-bento-colour-poster-mosaic"] .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-pattern="sec-bento-colour-poster-mosaic"] .rest { display: contents; }
+  [data-pattern="sec-bento-colour-poster-mosaic"] :is(.p1, .f1, .f2) { grid-column: 1 / -1; grid-row: auto; }
+  [data-pattern="sec-bento-colour-poster-mosaic"] :is(.p2, .p3) { grid-column: auto; grid-row: auto; min-height: 240px; }
+  [data-pattern="sec-bento-colour-poster-mosaic"] .p1 { min-height: 400px; }
+  [data-pattern="sec-bento-colour-poster-mosaic"] .ph { aspect-ratio: 4 / 3; }
+  [data-pattern="sec-bento-colour-poster-mosaic"] .f2 { order: 5; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-bento-colour-poster-mosaic"] .t:not(.ph) { padding: var(--s-4); }
+  [data-pattern="sec-bento-colour-poster-mosaic"] .p1 { min-height: 0; padding: var(--s-5); }
+  [data-pattern="sec-bento-colour-poster-mosaic"] .p1 .say { font-size: 56px; }
+  [data-pattern="sec-bento-colour-poster-mosaic"] .p1 .foot { margin-top: var(--s-8); }
+  [data-pattern="sec-bento-colour-poster-mosaic"] :is(.p2, .p3) { min-height: 200px; }
+  [data-pattern="sec-bento-colour-poster-mosaic"] .p2 .say { font-size: 40px; }
+  [data-pattern="sec-bento-colour-poster-mosaic"] .p3 .say { font-size: 32px; }
+  [data-pattern="sec-bento-colour-poster-mosaic"] :is(.p2, .p3) p:last-child { font-size: var(--t-small); line-height: 1.4; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-bento-colour-poster-mosaic" class="brand-product ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Six days of bread on Bell Street</h2>
+      <p data-reveal="up">Baked overnight in one deck oven, sold over the counter until it runs out.</p>
+    </div>
+    <div class="wall" data-reveal="stagger">
+      <div class="t p1">
+        <p class="say">Out of the oven at seven</p>
+        <div class="foot"><p>Tuesday to Sunday. Most days the sourdough is gone by four.</p><a class="btn btn--primary" href="#order">Order for tomorrow</a></div>
+      </div>
+      <div class="rest">
+      <div class="t ph f1 m-zoom"><img src="../photos/img/m61660046-1200.webp" srcset="../photos/img/m61660046-1200.webp 1200w, ../photos/img/m61660046-1800.webp 1800w" sizes="(max-width: 899px) 100vw, 36vw" alt="Croissants on a baking tray just out of the oven" loading="lazy"></div>
+      <div class="t p2">
+        <p class="say">Two days</p>
+        <p>for every sourdough to rise before it is baked</p>
+      </div>
+      <div class="t p3">
+        <p class="say">Bring the tin back</p>
+        <p>and take 50 cents off the next loaf</p>
+      </div>
+      <div class="t ph f2 m-zoom"><img src="../photos/img/m62280658-1200.webp" srcset="../photos/img/m62280658-1200.webp 1200w, ../photos/img/m62280658-1800.webp 1800w" sizes="(max-width: 899px) 100vw, 36vw" alt="Loaves resting on the wooden shelves of a bakery rack" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

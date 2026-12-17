@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-journal-single-item-photo-and-sentence</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-journal-single-item-photo-and-sentence: the journal shows one item and nothing else. One wide photograph
+   (21:9, the full columns), and under it, 32px lower, one sentence in the display face at 40 to 48px that says the
+   news whole and ends in its link; the date stands small at the right of the sentence's first line. No card, no
+   list, no archive grid: a house with one piece of news a month. On a phone the photograph is a 4:5 crop and the
+   sentence 28px, the date under it. */
+[data-pattern="sec-journal-single-item-photo-and-sentence"] {
+  & figure.pic { position: relative; margin: 0; aspect-ratio: 21 / 9; overflow: clip; border-radius: var(--r-lg); background: var(--surface); }
+  & .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .line { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; margin-top: var(--s-6); }
+  & .news { grid-column: 1 / span 9; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(28px, 1.9vw + 20.6px, 48px); line-height: 1.15; text-wrap: pretty; max-width: none; }
+  & .news a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; text-decoration-color: color-mix(in oklab, var(--ink) 40%, transparent); transition: text-decoration-color var(--m-in) var(--m-ease); white-space: nowrap; }
+  & .news a:hover { text-decoration-color: currentColor; }
+  & time { grid-column: 10 / -1; justify-self: end; padding-top: .9em; color: var(--muted); font-size: var(--t-small); font-weight: 500; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-journal-single-item-photo-and-sentence"] .news { grid-column: 1 / -1; }
+  [data-pattern="sec-journal-single-item-photo-and-sentence"] time { grid-column: 1 / -1; justify-self: start; padding-top: var(--s-4); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-journal-single-item-photo-and-sentence"] figure.pic { aspect-ratio: 4 / 5; }
+  [data-pattern="sec-journal-single-item-photo-and-sentence"] .line { margin-top: var(--s-5); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-journal-single-item-photo-and-sentence" class="brand-place ground-base">
+<div class="wrap">
+  <h2 class="sr-only">News from the house</h2>
+  <figure class="pic" data-reveal="clip"><img src="../photos/img/m61638395-1200.webp" srcset="../photos/img/m61638395-1200.webp 1200w, ../photos/img/m61638395-1800.webp 1800w" sizes="(max-width: 639px) 190vw, 90vw" alt="The lodge dining room with tall windows facing snowy mountains" loading="lazy"></figure>
+  <div class="line">
+    <p class="news" data-reveal="lines">The dining room reopens on 12 December with a new kitchen and the same view. <a href="#dining-room">Read the note</a></p>
+    <time datetime="2026-12-03" data-reveal="up">3 December 2026</time>
+  </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
