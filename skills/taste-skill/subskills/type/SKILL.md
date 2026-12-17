@@ -5,7 +5,9 @@ description: Use for type directions in Taste Skill and pages led by lettering.
 
 # Typography as structure
 
-Set a plain sentence at three sizes. Compare line breaks. Try placing the example where the first line ends. Follow with quiet text.
+Compare a sentence at three sizes. Try placing the example where line one ends.
+
+For a new logotype run `node "<skill>/scripts/sign.mjs" "Name"`. Match one letter to the subject. Check `proof.html` wide and narrow. Keep the text in `sign.html` with `sign.css`. Preserve supplied marks.
 
 For short names try `--display stacked` with `--title` or a break in `--words`. Check `proof.html`. Keep both fitted lines in `opening.css`.
 

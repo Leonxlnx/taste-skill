@@ -219,6 +219,17 @@ Für einen Link zum Film probiere `--style iris` aus. Bei `splice` wechselt die 
 
 Öffne die neue Datei `.taste-skill/button/<Form>/index.html`. Unter **Live** kannst du den Button ausprobieren. Links bleiben in der Vorschau. Unter **Hover** und **Pressed** kannst du bei aktivierter Bewegung die CSS-Animation anhalten und vor- oder zurückspulen. Bei zu geringem Kontrast zeigt der Editor die angepasste Farbe. Prüfe sie auf deiner Seite erneut. **Save ZIP** enthält das bearbeitete Paar `button.html` und `button.css`. Für eine weitere Variante auf derselben Seite wählst du einen anderen Klassenzusatz mit `--suffix`. Ohne `--href` erhältst du einen Button, dessen Funktion du selbst anschließt.
 
+Soll ein neuer Schriftzug entstehen? [Sign](skills/taste-skill/scripts/sign.mjs) zeichnet denselben Namen auf drei Arten. Behalte vorhandene Logos bei. Setze Überschriften, Bedienelemente und Fließtext in normaler Schrift.
+
+```sh
+node "<skill>/scripts/sign.mjs" "Haus August"
+node "<skill>/scripts/sign.mjs" "Süd West" --cut block --align left --motion
+```
+
+Vergleiche die Formen in `proof.html` bei verschiedenen Breiten. Hat ein Haus Bogenfenster, können A und U einen Pfosten teilen. Mit `--separate` bleiben sie einzeln.
+
+Setze die gewählte `sign.html` in eine Überschrift oder einen Link zur Startseite mit eigener Breite. Binde `sign.css` einmal ein. Der Schriftzug übernimmt die Textfarbe. Bei wenig Platz wechselt er die Zeilenaufteilung. Wird es zu eng, erscheint der Name in der ursprünglichen Schreibweise als Text. Bei `--motion` kannst du `sign.js` mit `defer` laden. Dann werden die Buchstaben unter dem Mauszeiger breiter. Prüfe Abstände, Umlaute und Schreibweise.
+
 Wenn das Material zum Namen gehört, kannst du mit [Cast](skills/taste-skill/scripts/cast.mjs) einen kurzen Schriftzug gestalten. Für Strickwaren passt zum Beispiel `node "<skill>/scripts/cast.mjs" "Merino" --material wool`. Bei Chrom, Lack und Glas kann das Licht mit `--motion` dem Zeiger folgen. In `index.html` kannst du mit Chrome oder Edge Material, Form und Licht ändern und alle Webdateien als ZIP speichern. Prüfe den Schriftzug auf dem Handy vor dem richtigen Hintergrund. Behalte den Text in `mark.html` und verwende die mitgelieferte CSS-Datei und das transparente WebP. Die bewegte Fassung hat zusätzlich ein optionales Skript. Verwende für gewöhnliche Überschriften und Bedienelemente direkt lesbaren Text.
 
 Für eine Website kann `--type` zusätzlich eine eigene Titelschrift wählen. Entscheidend sind Thema, Platz und die tatsächlichen Wörter. Die Navigation behält die Leseschrift. Auf einem Dashboard bleibt es bei einer Familie. Gib eine Richtung mit `--display wide`, `condensed`, `stacked`, `rounded`, `poster`, `contrast` oder `geometric` nur vor, wenn sie feststeht. Mit `same` bleibt es bei einer Familie. `serif` gibt es nur auf Wunsch. Verlinke `font.css` und behalte `OFL.txt` mit allen Lizenzen. Bei vorhandenen Markenschriften lass `--type` weg.

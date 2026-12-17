@@ -51,7 +51,7 @@ Adapt `sequence.txt`, `body.html` and `body.css`. Answer one new question with e
 
 ## Finish
 
-Link `font.css` and retain `OFL.txt`. Try actual words. Adjust width, breaks and size before tightening. Check accents and word gaps. Menu near 16px at native spacing.
+Link `font.css` and keep `OFL.txt`. Set real words. Adjust width and breaks before tightening. Check accents and gaps. Menu near 16px at native spacing. For a new logotype try `sign.mjs --help`.
 
 Use space. Skip decorative rules, invented marks, routine arrows, repeated giant names, accent italics, 01/02, eyebrows, uppercase mono labels, card trios, badges and glow. Serif for supplied identity or request only.
 

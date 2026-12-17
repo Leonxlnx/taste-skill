@@ -23,6 +23,7 @@ jobs:
           node tests/style.mjs
           node tests/lettering.mjs --no-browser
           node tests/rates.mjs --no-browser
+          node tests/sign.mjs --no-browser
           node tests/button.mjs --no-browser
           node tests/button-board.mjs --no-browser
           node tests/cast.mjs --no-browser

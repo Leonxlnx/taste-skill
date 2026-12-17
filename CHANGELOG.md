@@ -20,6 +20,8 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 - Give a public page name its own type with `brand` in `--words`. Keep short navigation visible on phones and fold crowded rows into a native popover. A last link marked `data-ts-keep` stays out when space permits. Public starts include optional `menu.css` and `menu.js`. The title still fits against the static links.
 
+- Draw a new wordmark with `sign.mjs`. Compare three original alphabets, fit the spacing to the outlines and let the name break differently on a phone. Keep the original text for assistive technology and narrow spaces. Pointer movement is optional.
+
 - Make lettering for a short public name with `cast.mjs`. Get a transparent WebP in chrome, lacquer, glass or wool. The first three can follow light from a pointer.
 
 - Give the main action a shape that fits the label. A ticket stub can bend when pressed. A file slides into a tray. A route opens a map. Reading pulls a ribbon down the cover. A comparison slides a divider. Dashboard controls stay quiet. Each opening with an action includes one treatment as plain CSS.

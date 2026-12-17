@@ -1,0 +1,30 @@
+# Does the name still read?
+
+The subject comes first. If a location already has a sign above its door, use the actual identity. If the task is a headline, a price, or navigation, set live type. Only draw a wordmark for a new identity. Confirm the spelling with whoever owns it.
+
+## References
+
+I compared the largest display words in a group of public pages at two widths. Three decisions worth testing in a different brief were
+
+- [Reframed](https://www.awwwards.com/sites/reframed) changed the arrangement of the letters as the space changed. For a name with several words, try a break at a space before making every letter smaller.
+- [Monolith](https://www.awwwards.com/sites/monolith-studio) left room around a single large word. Remove the second name, kicker and other labels before judging the silhouette.
+- In [Pentagram’s account of The Meteor](https://www.pentagram.com/work/the-meteor), one letter relates to the subject. Look for an equivalent reason in the brief, such as a pair of tall windows or the angle of the turn on a track.
+
+The alphabets here were drawn from scratch. No font files, borrowed letter paths, screenshots or network calls are needed.
+
+## How to check it
+
+```sh
+node skills/taste-skill/scripts/sign.mjs "Haus August" --motion
+node skills/taste-skill/scripts/sign.mjs "Büro Auen" --cut arch --separate
+node tests/sign.mjs
+node tests/field/sign.mjs
+```
+
+Open the wide and narrow previews. Ask someone to read the name without seeing the prompt. Watch the A and U, the counters of B and 8, the space on both sides of I, the tips of diagonals, and the dot spacing above Ü. If a letter looks like another one, change the cut or keep the name in text. Keep the capitalization in the HTML even when the mark is in capitals.
+
+`arch` can join an adjacent A and U. They turn in opposite directions and share a short post. `block` starts with filled outlines and applies one common slope after spacing. `loop` leaves room for the round stroke ends. Spacing starts with each outline, its neighbours and a minimum clearance. Line selection measures groups of whole words. Use `--layout 2` to force a break after word two.
+
+The browser test in this folder draws each letter again with Canvas Path2D at three pixels per design unit. It checks all pairs at the tightest setting with joins off. It measures the horizontal gap on each scan line, before the common shear. The test in the parent folder checks joins, the full command, the accessible name, motion, forced colors and the fallback with no stylesheet. None of these measurements can certify that a name reads well.
+
+The optional movement redistributes width within each line. It restores the original paths on exit. Test it near the first and last letters, then turn on reduced motion. The hit area and name should stay still throughout. Check the real page color too. The standalone artwork contains its own ink color. The HTML follows the host's text color.

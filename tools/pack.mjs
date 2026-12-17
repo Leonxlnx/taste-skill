@@ -70,6 +70,7 @@ for (const file of [
   'scripts/gradient.mjs', 'scripts/lib/gradient-engine.mjs', 'scripts/lib/gradient-board.mjs',
   'scripts/layout.mjs', 'scripts/lib/layout-engine.mjs', 'scripts/lib/layout-board.mjs',
   'scripts/cast.mjs', ...['shape','light','motion','source','board'].map(s => 'scripts/lib/cast-' + s + '.mjs'),
+  'scripts/sign.mjs', ...['glyphs','draw','source','motion'].map(s => 'scripts/lib/sign-' + s + '.mjs'),
   'scripts/rates.mjs', 'scripts/lib/rates-model.mjs', 'scripts/lib/rates-view.mjs', 'scripts/lib/rates-css.mjs',
   'scripts/button.mjs', 'scripts/lib/button-source.mjs', 'scripts/lib/button-board.mjs',
   'scripts/lib/button-actions.mjs', 'scripts/lib/button-layout.mjs', 'scripts/lib/button-shapes.mjs', 'scripts/lib/button-fit.mjs', 'scripts/lib/button-ink.mjs',
@@ -126,7 +127,7 @@ function pack(entries, name = entries.get('SKILL.md')?.match(/^name: ([a-z0-9-]+
     // On larger source files a shorter block can preserve a more useful code table.
     // Keep the smaller lossless stream. Fonts and notices need just one pass.
     let zipped = deflateRawSync(raw, { level: 9 });
-    if (typeof value === 'string' && raw.length >= 8192) {
+    if (typeof value === 'string' && raw.length >= 7168) {
       for (const memLevel of raw.length < 16384 ? [4, 5, 6] : [5, 6]) {
         const trial = deflateRawSync(raw, { level: 9, memLevel });
         if (trial.length < zipped.length) zipped = trial;

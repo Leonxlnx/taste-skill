@@ -31,8 +31,8 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0;
-  assert(bytes.length < 721500, 'check the total installed download, '+bytes.length+' bytes');
+  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0;
+  assert(bytes.length < 737000, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -79,6 +79,8 @@ try {
         buttons += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/(?:rates|lib\/rates-[a-z]+)\.mjs$/.test(filename.slice(prefix.length + 1)))
         rates += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^scripts\/(?:sign|lib\/sign-[a-z]+)\.mjs$/.test(filename.slice(prefix.length + 1)))
+        signs += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/look-reflow.mjs')
         reflow += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/light-layout.mjs')
@@ -149,11 +151,13 @@ try {
   assert(detail > 0 && detail < 1700, 'art-specific composition, ' + detail + ' bytes');
   assert(gestures > 0 && gestures + buttons < 7900, 'button selection and all gestures, ' + (buttons+gestures) + ' bytes');
   assert(rates > 0 && rates < 10000, 'optional comparison of rates, ' + rates + ' bytes');
+  assert(signs > 0 && signs < 15500, 'three alphabets and responsive wordmarks, ' + signs + ' bytes');
+  assert(bytes.length - signs < 721500, 'archive before wordmarks');
   assert(reflow > 0 && reflow < 3100, 'larger type check, ' + reflow + ' bytes');
-  assert(bytes.length - reflow < 718400, 'archive before reflow review');
-  assert(bytes.length - reflow - rates < 708400, 'archive before rates');
-  assert(bytes.length - reflow - rates - detail - gestures < 704800, 'archive before art-specific composition');
-  const prior = bytes.length - reflow - rates - optics - sheet - phrases - fit - detail - gestures;
+  assert(bytes.length - signs - reflow < 718400, 'archive before reflow review');
+  assert(bytes.length - signs - reflow - rates < 708400, 'archive before rates');
+  assert(bytes.length - signs - reflow - rates - detail - gestures < 704800, 'archive before art-specific composition');
+  const prior = bytes.length - signs - reflow - rates - optics - sheet - phrases - fit - detail - gestures;
   assert(prior < 688600, 'archive without light, comparison, phrases and action tools, '+prior+' bytes');
   assert(prior - faces < 637600, 'archive without Tenor Sans and Jost');
   assert(swaps > 0 && swaps < 1350, 'paired button backgrounds, ' + swaps + ' bytes');
@@ -246,6 +250,11 @@ try {
     assert.deepEqual(Buffer.from(face[1], 'base64'), fs.readFileSync(path.join(skill, 'assets/fonts/public-sans/latin.woff2')));
     assert.doesNotMatch(html, /<(?:link|script|img|iframe)\b[^>]*(?:href|src)\s*=/i);
   }
+  const sign = JSON.parse(run(fn('sign'), 'Haus August', '--cut', 'arch', '--motion', '--json'));
+  assert.equal(sign.folder,'.taste-skill/sign/arch');
+  for(const key of ['sign.css','sign.html','wide.svg','narrow.svg','proof.html','sign.js'])
+    assert(fs.statSync(path.join(root,sign.folder,key)).size>0);
+  assert.match(fs.readFileSync(path.join(root,sign.folder,'sign.html'),'utf8'), /Haus August/);
   const exampleRates = JSON.parse(run(fn('rates'), '--example', '--json'));
   assert.equal(exampleRates.folder,'.taste-skill/rates');
   assert.deepEqual(new Set(exampleRates.files), new Set(['index.html','rates.html','rates.css','rates.js']));
@@ -337,7 +346,7 @@ try {
   assert.equal(story.steps, 4);
   assert.match(fs.readFileSync(path.join(root,story.folder,'index.html'),'utf8'), /Storyboard/);
   assert.match(fs.readFileSync(path.join(root,story.folder,'transition.js'),'utf8'), /gsap\.to/);
-  for (const cli of ['look', 'direct', 'style', 'button', 'cast', 'layout', 'aperture', 'gradient', 'paint', 'story', 'mascot', 'poster']) {
+  for (const cli of ['look', 'direct', 'style', 'button', 'cast', 'sign', 'rates', 'layout', 'aperture', 'gradient', 'paint', 'story', 'mascot', 'poster']) {
     const sourceFile = path.join(repo, 'skills/taste-skill/scripts', cli + '.mjs');
     assert.equal(run(fn(cli), '--help'), run(sourceFile, '--help'));
   }

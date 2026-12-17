@@ -290,6 +290,17 @@ For a film link, try `--style iris`. `splice` cuts across the frame and `curtain
 
 Use `button.html` and `button.css` together. **Save ZIP** gives you the edited pair. Add a different `--suffix` for a second design on the same page. The exported control inherits your typeface and requires no animation library.
 
+**Draw a new wordmark.** Try [Sign](skills/taste-skill/scripts/sign.mjs) when the brief calls for a new identity. Keep existing logos. Use live type for ordinary headings, labels and controls.
+
+```sh
+node "<skill>/scripts/sign.mjs" "Haus August"
+node "<skill>/scripts/sign.mjs" "North Loop" --cut block --align left --motion
+```
+
+Open `proof.html` at different widths. The first command shows three drawings of the same name. Look for a connection to the subject. In a building with arched windows, the A and U can share a post. Try `--separate` if that makes the name hard to read.
+
+Use the chosen `sign.html` inside a heading or home link with a defined width. Link `sign.css` once. The drawing follows the text color and the space available. Narrow layouts can break at a word. When space gets too tight the original spelling appears in live type. With `--motion`, defer `sign.js` to let a pointer widen the letters under it. Standalone SVGs keep their own ink color. Check the [letter spacing](tests/field/sign.md) and spelling.
+
 **Turn a name into artwork.** If the material matters, try [Cast](skills/taste-skill/scripts/cast.mjs) on one short display word. For a knitwear label, use `node "<skill>/scripts/cast.mjs" "Merino" --material wool`. Chrome, lacquer and glass can also react to the pointer with `--motion`. Open `index.html` in Chrome or Edge to change the material, shape the type and save the web files together. Check the proof at phone size against the real background. Keep the text in `mark.html` and use the included CSS and transparent WebP. The moving version adds one optional script. Leave ordinary headings and controls as live type.
 
 **Give the heading its own voice.** With `--type`, a short title in a wide scene has more room to spread. A narrow column or a long word can use a narrower face. The draw takes the brief and available space into account. Navigation keeps the reading font. Dashboards keep a single family. For an explicit direction, use `--display wide`, `condensed`, `stacked`, `rounded`, `poster`, `contrast` or `geometric`. Use `same` to keep one family. Use `serif` only on request. Omit `--type` for an existing identity. The included subsets cover common Latin characters. Check the actual names in your language.
