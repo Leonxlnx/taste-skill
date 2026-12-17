@@ -196,6 +196,52 @@ async function editor(tab,read) {
   assert.match(out.files[1],/\.ts-portrait/);
 }
 
+async function changedAction(){
+  const guest={title:'Ferien bei uns',lang:'de',action:'Zimmer ansehen'};
+  fs.writeFileSync(join(root,'guest.json'),JSON.stringify(guest));
+  const {picks:[draw]}=JSON.parse(await run(['place','Guest house','--media','photo','--seed','2','--start','--type',
+    '--from','portrait','--words','guest.json','--json']));
+  assert.equal(draw.button,'door');
+  const read=f=>fs.readFileSync(join(root,draw.start.folder,f),'utf8');
+  const original=read('opening.css');
+  assert.match(original,/rotateY/);
+  await pictureLab(async tab=>{
+    await setPage(tab,read('proof.html'));
+    const output=await tab.evaluate(async()=>{
+      const el=id=>document.getElementById(id);
+      const ready=async()=>{
+        for(let i=0;i<100&&el('css').disabled;i++)await new Promise(r=>setTimeout(r,40));
+        if(el('css').disabled)throw Error(el('report').textContent);
+      };
+      const save=URL.createObjectURL,parts=[];
+      URL.createObjectURL=blob=>{parts.push(blob);return save(blob)};
+      HTMLAnchorElement.prototype.click=()=>{};
+      const series=[];
+      for(const entry of [null,'Zimmer und Preise','Karte öffnen','Anreise planen',null]){
+        if(!entry)el('restore').click();
+        else{
+          el('action').value=entry;
+          el('action').dispatchEvent(new Event('input',{bubbles:true}));
+        }
+        await ready();
+        series.push(['wide','phone'].map(name=>{
+          const win=el(name).contentWindow;
+          const control=win.document.querySelector('.ts-button');
+          return [control.textContent,win.getComputedStyle(control,'::after').content!=='none'];
+        }));
+        el('css').click();
+      }
+      return {series,files:await Promise.all(parts.map(b=>b.text()))};
+    });
+    const symbol=[true,true,false,false,true];
+    assert.deepEqual(output.series.map(row=>row.map(([,on])=>on)),symbol.map(v=>[v,v]));
+    assert.deepEqual(output.files.map(css=>css.includes('rotateY')),symbol);
+    assert(output.files[0]===original&&output.files[4]===original);
+    assert(output.files[3].includes('.ts-button:focus-visible'));
+  });
+  console.log('ok - changed command retires a door in both previews and the exported CSS, undo restores it');
+}
+
 async function browser() {
   const {picks}=JSON.parse(await run([...args,'--from','salon,portrait,light,threshold,window,imprint',
     '--count','6','--words','valid.json','--json']));
@@ -275,7 +321,7 @@ async function browser() {
 }
 try{
   await plain();
-  if(!process.argv.includes('--no-browser'))await browser();
+  if(!process.argv.includes('--no-browser')){await changedAction();await browser()}
 }finally{
   fs.rmSync(root,{recursive:true,force:true,maxRetries:3});
 }

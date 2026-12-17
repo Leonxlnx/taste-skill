@@ -25,7 +25,7 @@ export async function proofStarts(picks,files,words,tab,images,photos) {
   await tab.call('Page.setDocumentContent',{frameId:frameTree.frame.id,html:'<!doctype html><meta charset="utf-8"><body></body>'});
   await tab.call('Runtime.evaluate',{expression:'globalThis.makeProof='+makeProof+';globalThis.expose='+expose});
   for (const [i,file] of files.entries()) {
-    const {id,kind,type,position}=picks[i];
+    const {id,kind,type,position,button}=picks[i];
     const scene=position||(id==='sightline'?id:undefined);
     const data={id,position,scene,desk:kind==='dashboard',type,words,widths,
       prints:printCount(id),size:images?.[i].size,photos:await photos?.(picks[i],file.fragment),
@@ -44,7 +44,7 @@ export async function proofStarts(picks,files,words,tab,images,photos) {
     if(images&&file.fragment.includes('class="work"'))file.cue+=data.photos?' Keep this photo proof private.':' Load the photo there or add --embed for a private proof.';
     if(!type)file.cue+=' System font preview. Check again with your own font.';
     if(shade)file.cue+=' Check the centered crop with your final labels.';
-    file.assets['proof.html']=proofBoard({...data,shade},file.assets['OFL.txt']);
+    file.assets['proof.html']=proofBoard({...data,shade,button},file.assets['OFL.txt']);
     file.css+=patch+shade;
     file.fragment=openingWords(data.fragment,words);
   }

@@ -185,3 +185,10 @@ export function buttonKit(){
 }
 
 export const {buttonCSS,treatmentsList}=buttonKit();
+
+// Keep the actual declarations in one place. A proof only carries a second
+// surface if changing an action could leave a misleading symbol behind.
+export function proofShapes(id,button){
+  const root='.ts-'+id+' > .action > .ts-button';
+  return [buttonCSS(button,{root}),buttonCSS('solid',{root})];
+}

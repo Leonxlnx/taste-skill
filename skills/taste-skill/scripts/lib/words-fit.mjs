@@ -335,5 +335,5 @@ async function render(source, view, ink, fit) {
   const face=win.getComputedStyle(title);
   if(fontCSS)await doc.fonts.load(face.fontWeight+' 52px '+face.fontFamily);
   await doc.fonts.ready;
-  return {frame,root,change,resize,test,review,supply,material,edge};
+  return {frame,root,base,change,resize,test,review,supply,material,edge};
 }

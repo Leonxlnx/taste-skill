@@ -4,9 +4,11 @@ import './help.mjs';
 import { createHash } from 'node:crypto';
 import { makeProof, openingWords, checkWords } from './words-fit.mjs';
 import { isStill, preview } from './style-picture.mjs';
+import { proofShapes } from './button-shapes.mjs';
+import { proofAction, purpose } from './button-fit.mjs';
 import { expose } from './paint-contrast.mjs';
 
-async function edit(data, make, check, opening, isStill, decode, expose) {
+async function edit(data, make, check, opening, isStill, decode, expose, action, purpose) {
   const item=id=>document.getElementById(id);
   const fields=['title','context','action','menu'];
   const panes=await Promise.all(['wide','phone'].map(id=>make(data,item(id))));
@@ -21,7 +23,7 @@ async function edit(data, make, check, opening, isStill, decode, expose) {
   }
   if(!root.querySelector('.work'))load.closest('.row').parentElement.hidden=true;
   const first=data.photos?.[0];
-  let words=data.words, result, picture=first, pending, shade;
+  let words=data.words, css=data.css, result, picture=first, pending, shade;
   const values=()=>fields.map(get).join('\u0000');
   let initial;
   for(const [field,selector] of [['menu','.menu,.tools'],['action','.action,.actions'],['context','.context,.scope']]){
@@ -71,6 +73,7 @@ async function edit(data, make, check, opening, isStill, decode, expose) {
         if(value.trim())next[field]=field==='menu'?value.split('\n'):value;
       }
       words=check(next);
+      if(action)css=action(data,panes,words.action,purpose);
       for(const pane of panes)pane.supply(words);
       result=panes[0].test(data.widths,picture&&expose);
       const keep=!picture && data.shade && values()===initial;
@@ -105,7 +108,7 @@ async function edit(data, make, check, opening, isStill, decode, expose) {
     receipt=setTimeout(clearSaved,3200);
     setTimeout(()=>URL.revokeObjectURL(a.href),3000);
   }
-  styles.onclick=()=>save(data.css+result.patch+shade,'css');
+  styles.onclick=()=>save(css+result.patch+shade,'css');
   links.onclick=()=>save(opening(data.fragment,words),'html');
   for(const field of fields)item(field).oninput=()=>{
     clearTimeout(pending);
@@ -149,8 +152,9 @@ async function edit(data, make, check, opening, isStill, decode, expose) {
 }
 
 export function proofBoard(data,notice) {
+  if(data.button&&data.button===purpose(data.words.action))data={...data,pair:proofShapes(data.id,data.button)};
   const json=JSON.stringify(data).replaceAll('<','\\u003c').replaceAll('&','\\u0026');
-  const js=('('+edit+')('+[json,makeProof,checkWords,openingWords,isStill,preview,data.scene?expose:'null'].join(',')+
+  const js=('('+edit+')('+[json,makeProof,checkWords,openingWords,isStill,preview,data.scene?expose:'null',...(data.pair?[proofAction,purpose]:[])].join(',')+
     ').catch(()=>document.getElementById("report").textContent="Try Chrome or Edge.");').replaceAll('\r\n','\n');
   const hash=createHash('sha256').update(js).digest('base64');
   const license=notice?.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');

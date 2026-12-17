@@ -39,6 +39,7 @@ function workbench(initial,explicit,tools,fit,purpose,bundle){
     const b=sample.firstElementChild;
     if(!b)return;
     const room=area.clientWidth;
+    if(!room)return;
     for(const option of zoom.options)option.disabled=room<144*Number(option.value);
     if(zoom.selectedOptions[0].disabled)zoom.value=room>=288?'2':'1';
     const scale=+zoom.value;

@@ -42,3 +42,10 @@ export function buttonFit(kind,facts='',label=''){
     return distinct;
   };
 }
+
+// Serialize for the local word editor with its own purpose() function.
+export function proofAction(data,panes,label,purpose){
+  const css=purpose(label)===data.button?data.css:data.css.replace(...data.pair);
+  for(const {base}of panes)if(base.textContent!==css)base.textContent=css;
+  return css;
+}
