@@ -17,6 +17,33 @@
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-view-24292f?style=flat" alt="Journal des modifications" /></a>
 </p>
 
+**Taste Skill 2.6** aide votre agent de programmation à créer des sites, des portfolios et des tableaux de bord. À partir de vos consignes et de vos images, il choisit la mise en page, rédige les textes et vérifie le résultat dans un navigateur.
+
+```sh
+npx skills add Leonxlnx/taste-skill --skill design-taste-frontend
+```
+
+<p align="center">
+  <img src="examples/v2.6/launch/tracewell.webp" width="49%" alt="Tracewell associe une question sur la lenteur d’une requête à une forme en verre plissé" />
+  <img src="examples/v2.6/launch/rimshot.webp" width="49%" alt="Boîte à rythmes Rimshot avec un lettrage sur mesure et une onde orange" /><br />
+  <img src="examples/v2.6/launch/late-rally.webp" width="49%" alt="Soirée de ping-pong Late Rally avec un personnage dessiné sur fond bleu" />
+  <img src="examples/v2.6/launch/haus-august.webp" width="49%" alt="Maison d’hôtes Haus August entre deux photos d’intérieur" />
+</p>
+
+<details>
+<summary>Voir la version mobile</summary>
+
+<p align="center">
+  <img src="examples/v2.6/launch/tracewell-phone.webp" width="24%" alt="Tracewell associe une question sur la lenteur d’une requête à une forme en verre plissé" />
+  <img src="examples/v2.6/launch/rimshot-phone.webp" width="24%" alt="Boîte à rythmes Rimshot avec un lettrage sur mesure et une onde orange" />
+  <img src="examples/v2.6/launch/late-rally-phone.webp" width="24%" alt="Soirée de ping-pong Late Rally avec un personnage dessiné sur fond bleu" />
+  <img src="examples/v2.6/launch/haus-august-phone.webp" width="24%" alt="Maison d’hôtes Haus August entre deux photos d’intérieur" />
+</p>
+
+</details>
+
+[Animation, exemples de consignes et crédits](examples/v2.6/launch/README.md) · [Installation](#installation) · [Taste Copywriting](skills/taste-copywriting/SKILL.md)
+
 <p align="center">
   <a href="https://tastecode.dev">
     <picture>
@@ -60,40 +87,11 @@
 
 <p align="center"><sub><a href="https://github.com/sponsors/Leonxlnx">Devenir sponsor</a></sub></p>
 
-**Taste Skill 2.6** est un outil de conception pour les sites web, les pages de destination, les fiches produit, les portfolios et les tableaux de bord. L’agent part du brief pour proposer une direction visuelle, la réalise avec les outils du projet et vérifie le résultat dans un navigateur. [Instructions pour l’agent](skills/taste-skill/SKILL.md)
-
-**Essayez l’atelier d’impression et le calendrier de bureau.** Dans les [exemples de la version 2.6](examples/v2.6/README.md), alignez les deux couleurs de l’affiche ou tournez les disques pour choisir une date. Les quatre captures montrent des sites fonctionnels réalisés pendant les essais.
-
-<table>
-  <tr>
-    <td width="50%"><img src="examples/v2.6/ink.jpg" alt="Atelier d’impression avec deux poissons et un curseur de réglage du décalage" /></td>
-    <td width="50%"><img src="examples/v2.6/exit.jpg" alt="Portfolio de signalétique avec un panneau au-dessus de l’escalier de la bibliothèque" /></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="examples/v2.6/rail.jpg" alt="Portemanteau en hêtre avec un crochet rabattable et une écharpe bleue" /></td>
-    <td width="50%"><img src="examples/v2.6/audio.jpg" alt="Tableau de bord des écoutes commencées et terminées dans un musée" /></td>
-  </tr>
-</table>
-
-<details>
-<summary>Exemples des versions précédentes de la série 2</summary>
-
-<table>
-  <tr>
-    <td width="50%"><img src="examples/v2/coffee-storefront.webp" alt="Page d'un café avec une devanture dessinée en guise de hero" /></td>
-    <td width="50%"><img src="examples/v2/night-dates.webp" alt="Page d'une soirée techno dont les dates sont intégrées à une photographie d'archives" /></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="examples/v2/coffee-roast.webp" alt="Section de la page du café montrant la torréfaction en quatre photographies" /></td>
-    <td width="50%"><img src="examples/v2/coffee-questions.webp" alt="Questions de la page du café présentées comme des fiches bristol empilées" /></td>
-  </tr>
-</table>
-
-Les photographies sont réelles, trouvées dans des archives ouvertes et créditées par la skill ([crédits](examples/v2/CREDITS.md)). Regardez le [film de lancement](https://github.com/Leonxlnx/taste-skill/releases/tag/v2.0.0).
-
-</details>
-
 ## Essayer la version 2.6
+
+**Exemple de consigne**
+
+> Utilise Taste Skill pour créer un site pour notre soirée de ping-pong du vendredi à Manchester. Indique aux débutants à quelle heure venir et quoi apporter. Facilite la réservation sur mobile. Reprends l’affiche jointe.
 
 Vous pouvez [installer le skill pour votre agent](#installation) ou télécharger une archive ZIP et la décompresser sur votre ordinateur.
 
@@ -182,6 +180,9 @@ Vous avez déjà la skill ? Relancez la commande d'installation ; le nom d'insta
 
 Décrivez ce que la personne doit pouvoir faire. Pour un studio de musique, la gestion des réservations relève de `dashboard` et la présentation des salles à louer de `place`. Les autres types sont `product`, `software`, `portfolio` et `site`. Exécutez les commandes utiles depuis le projet en remplaçant `<skill>` par le chemin du dossier de la skill.
 
+<details>
+<summary>Commandes, outils de conception et vérifications dans le navigateur</summary>
+
 ```bash
 node "<skill>/scripts/look.mjs" --assets images
 node "<skill>/scripts/style.mjs" dashboard "Studio room bookings and schedule conflicts" --media data
@@ -208,6 +209,8 @@ node "<skill>/scripts/look.mjs" index.html --kind dashboard
 Pour étudier le cadrage de la première image, indiquez les bords gauche, haut, droit et bas du sujet en pourcentage avec `--cover 1:15,10,75,90`. L’option `--full` produit une vue d’ensemble dans `page.jpg`. Utilisez `--edges` pour vérifier la mise en page autour des points de rupture CSS et `--against chemin/vers/report.json` pour comparer deux compositions.
 
 Avant de composer la page, ouvrez `sources.jpg` dans `.taste-skill/look/`. Après la réalisation, consultez `story.jpg`, `desktop.jpg`, `phone.jpg` et `report.json` au même endroit. `--quick` vérifie les vues ordinateur et téléphone. `--strip` ajoute des étapes du défilement. Sur un prototype HTML hors ligne sans opération réelle, utilisez `--task steps.json` pour chaque parcours, jusqu’à trois par lancement. Ajoutez `--motion task` pour enregistrer un seul parcours sans `reopen` au format WebP. [Exemple de parcours](README.md#try-a-local-interaction) · [Résultats des essais](tests/field/pilot.md)
+
+</details>
 
 ## Outils facultatifs du kit complet
 

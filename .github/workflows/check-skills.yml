@@ -5,17 +5,22 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Every SKILL.md frontmatter parses (as Claude Code and Codex parse it)
         run: |
-          npm install --no-save --no-package-lock yaml@2.6.1
+          npm install --ignore-scripts --no-save --no-package-lock yaml@2.6.1
           node tests/frontmatter.mjs
       - name: Brief directions, responsive review logic and portable build
         run: |

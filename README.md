@@ -17,6 +17,33 @@
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-view-24292f?style=flat" alt="Changelog" /></a>
 </p>
 
+**Taste Skill 2.6** helps your coding agent design and build websites, portfolios and dashboards. Give it a brief and your assets. It picks a layout, writes the copy and checks the result in a browser.
+
+```sh
+npx skills add Leonxlnx/taste-skill --skill design-taste-frontend
+```
+
+<p align="center">
+  <img src="examples/v2.6/launch/tracewell.webp" width="49%" alt="Tracewell pairs a question about a slow request with a folded glass graphic" />
+  <img src="examples/v2.6/launch/rimshot.webp" width="49%" alt="Rimshot drum machine with a custom wordmark and an orange waveform" /><br />
+  <img src="examples/v2.6/launch/late-rally.webp" width="49%" alt="Late Rally table tennis night with a hand-drawn player on a blue court" />
+  <img src="examples/v2.6/launch/haus-august.webp" width="49%" alt="Haus August guesthouse framed by two Alpine interiors" />
+</p>
+
+<details>
+<summary>See the phone layouts</summary>
+
+<p align="center">
+  <img src="examples/v2.6/launch/tracewell-phone.webp" width="24%" alt="Tracewell pairs a question about a slow request with a folded glass graphic" />
+  <img src="examples/v2.6/launch/rimshot-phone.webp" width="24%" alt="Rimshot drum machine with a custom wordmark and an orange waveform" />
+  <img src="examples/v2.6/launch/late-rally-phone.webp" width="24%" alt="Late Rally table tennis night with a hand-drawn player on a blue court" />
+  <img src="examples/v2.6/launch/haus-august-phone.webp" width="24%" alt="Haus August guesthouse framed by two Alpine interiors" />
+</p>
+
+</details>
+
+[Motion, prompts and credits](examples/v2.6/launch/README.md) · [Install options](#install) · [Taste Copywriting](skills/taste-copywriting/SKILL.md)
+
 <p align="center">
   <a href="https://tastecode.dev">
     <picture>
@@ -73,40 +100,11 @@
 
 <p align="center"><sub>Want to sponsor? Send an inquiry to <a href="mailto:leon@tasteskill.dev">leon@tasteskill.dev</a></sub></p>
 
-**Taste Skill 2.6** is a frontend design skill for websites, product and landing pages, portfolios and web dashboards. It works in the project’s own stack. A short local command draws one design experiment from the brief. The agent builds the idea and checks the result in a browser.
-
-**Try the poster workshop and desk calendar** in the [2.6 examples](examples/v2.6/README.md). Line up two printing inks or turn the wheels to set a date. The four screenshots below come from working sites built during development. [Read the skill](skills/taste-skill/SKILL.md) or [install 2.6](#install).
-
-<table>
-  <tr>
-    <td width="50%"><img src="examples/v2.6/ink.jpg" alt="Poster workshop with pink and blue fish and an alignment slider" /></td>
-    <td width="50%"><img src="examples/v2.6/exit.jpg" alt="Wayfinding portfolio with a library sign above the stairs" /></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="examples/v2.6/rail.jpg" alt="Folding beech coat rack with an open hook and a blue scarf" /></td>
-    <td width="50%"><img src="examples/v2.6/audio.jpg" alt="Museum dashboard comparing audio starts and completions" /></td>
-  </tr>
-</table>
-
-<details>
-<summary>Examples from earlier v2 runs</summary>
-
-<table>
-  <tr>
-    <td width="50%"><img src="examples/v2/coffee-storefront.webp" alt="Coffee shop page with a drawn storefront as its hero" /></td>
-    <td width="50%"><img src="examples/v2/night-dates.webp" alt="Techno night page with its dates set into an archive photograph" /></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="examples/v2/coffee-roast.webp" alt="Coffee shop page section showing the roast in four photographs" /></td>
-    <td width="50%"><img src="examples/v2/coffee-questions.webp" alt="Coffee shop page questions as stacked index cards" /></td>
-  </tr>
-</table>
-
-The photographs are real, found in open archives and credited by the skill ([credits](examples/v2/CREDITS.md)). Watch the [launch film](https://github.com/Leonxlnx/taste-skill/releases/tag/v2.0.0).
-
-</details>
-
 ## Try 2.6
+
+**Example prompt**
+
+> Use Taste Skill to build a site for our Friday table tennis night in Manchester. Show first-timers when to come and what to bring. Make it easy to book from a phone. Use the poster I attached.
 
 You can [install with your agent](#install) or download a ZIP and unpack it locally.
 
@@ -199,6 +197,9 @@ Already have the skill? Run the install command again; the install name did not 
 **Write the first sentence before the layout.** On a public page, keep the heading and any explanation together. A guesthouse can show one room and link to a comparison. A software page can show one result and lead to the working sample. Keep prices with their terms and controls with the result they change. See [the opening tests](tests/field/hero.md).
 
 [Taste Copywriting](skills/taste-copywriting/SKILL.md) works on its own for web copy, navigation and product states. The design skill includes the full [writing guide](skills/taste-skill/references/writing.md) in both the repository and the compact package.
+
+<details>
+<summary>Commands, design tools and browser checks</summary>
 
 **Inspect supplied images, fonts and clips.** From your project, replace `<skill>` with the path to the skill folder. Point the command at your material before laying out the page.
 
@@ -589,6 +590,8 @@ This saves the scroll sheet as `story.jpg` and the two workflows as `task-1.jpg`
 - Use `["reopen"]` once between steps to check saved work in a new tab. It opens the original file and fragment. The task keeps its local storage. Each new workflow and width starts fresh. For example, try `[["tap","#save"],["see","#status","Saved"],["reopen"],["see","#plan","Saturday"]]`.
 
 Use at most 24 steps and 8 checkpoints per task. End with `see`. Use only trusted static files with local assets, synthetic data and no live actions. This mode rejects server URLs and restricts requests from the test tab to the static preview. Pages can still run scripts. Keep secrets, live submissions and downloads out of the test. For a live development app, use its existing test environment.
+
+</details>
 
 ## Earlier kit builds
 

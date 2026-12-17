@@ -17,6 +17,33 @@
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-view-24292f?style=flat" alt="Changelog" /></a>
 </p>
 
+**Taste Skill 2.6**은 코딩 에이전트가 웹사이트, 포트폴리오, 대시보드를 설계하고 구현하도록 돕습니다. 원하는 내용과 이미지를 주면 에이전트가 레이아웃을 정하고 문구를 쓴 뒤 브라우저에서 결과를 확인합니다.
+
+```sh
+npx skills add Leonxlnx/taste-skill --skill design-taste-frontend
+```
+
+<p align="center">
+  <img src="examples/v2.6/launch/tracewell.webp" width="49%" alt="느린 요청에 대한 질문과 접힌 유리 모양을 배치한 Tracewell" />
+  <img src="examples/v2.6/launch/rimshot.webp" width="49%" alt="직접 그린 로고와 주황색 파형이 있는 드럼 머신 Rimshot" /><br />
+  <img src="examples/v2.6/launch/late-rally.webp" width="49%" alt="파란 코트 위에 만화 캐릭터가 그려진 탁구 모임 Late Rally" />
+  <img src="examples/v2.6/launch/haus-august.webp" width="49%" alt="두 장의 실내 사진 사이에 이름을 배치한 숙소 Haus August" />
+</p>
+
+<details>
+<summary>모바일 화면 보기</summary>
+
+<p align="center">
+  <img src="examples/v2.6/launch/tracewell-phone.webp" width="24%" alt="느린 요청에 대한 질문과 접힌 유리 모양을 배치한 Tracewell" />
+  <img src="examples/v2.6/launch/rimshot-phone.webp" width="24%" alt="직접 그린 로고와 주황색 파형이 있는 드럼 머신 Rimshot" />
+  <img src="examples/v2.6/launch/late-rally-phone.webp" width="24%" alt="파란 코트 위에 만화 캐릭터가 그려진 탁구 모임 Late Rally" />
+  <img src="examples/v2.6/launch/haus-august-phone.webp" width="24%" alt="두 장의 실내 사진 사이에 이름을 배치한 숙소 Haus August" />
+</p>
+
+</details>
+
+[애니메이션, 프롬프트, 출처](examples/v2.6/launch/README.md) · [설치 방법](#설치) · [Taste Copywriting](skills/taste-copywriting/SKILL.md)
+
 <p align="center">
   <a href="https://tastecode.dev">
     <picture>
@@ -60,40 +87,11 @@
 
 <p align="center"><sub><a href="https://github.com/sponsors/Leonxlnx">후원하기</a></sub></p>
 
-**Taste Skill 2.6**은 웹사이트, 랜딩 페이지, 제품 페이지, 포트폴리오, 웹 대시보드 제작을 위한 디자인 스킬입니다. 에이전트가 요청을 바탕으로 디자인 방향을 정하고 기존 프로젝트 환경에서 구현한 뒤 브라우저로 결과를 확인합니다. [에이전트용 안내](skills/taste-skill/SKILL.md)
-
-**포스터 인쇄와 탁상 달력을 체험해 보세요.** [2.6 예제](examples/v2.6/README.md)에서 두 인쇄판의 위치를 맞추거나 달력의 종이 원판을 돌려 날짜를 바꿔 보세요. 아래는 개발 중에 제작한 사이트 네 곳을 브라우저에서 직접 캡처한 화면입니다.
-
-<table>
-  <tr>
-    <td width="50%"><img src="examples/v2.6/ink.jpg" alt="물고기 두 마리를 인쇄하고 색판의 위치를 조절하는 포스터 제작 화면" /></td>
-    <td width="50%"><img src="examples/v2.6/exit.jpg" alt="도서관 계단 위에 걸린 안내판을 보여 주는 포트폴리오" /></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="examples/v2.6/rail.jpg" alt="파란 목도리가 걸린 너도밤나무 접이식 옷걸이" /></td>
-    <td width="50%"><img src="examples/v2.6/audio.jpg" alt="박물관 오디오 가이드의 재생 시작 횟수와 완료 횟수를 비교하는 대시보드" /></td>
-  </tr>
-</table>
-
-<details>
-<summary>이전 v2 버전의 예제</summary>
-
-<table>
-  <tr>
-    <td width="50%"><img src="examples/v2/coffee-storefront.webp" alt="매장 외관 그림을 히어로 이미지로 사용한 커피숍 페이지" /></td>
-    <td width="50%"><img src="examples/v2/night-dates.webp" alt="아카이브 사진에 날짜를 배치한 테크노 행사 페이지" /></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="examples/v2/coffee-roast.webp" alt="사진 네 장으로 로스팅을 소개하는 커피숍 페이지 섹션" /></td>
-    <td width="50%"><img src="examples/v2/coffee-questions.webp" alt="인덱스 카드를 쌓은 형태의 커피숍 자주 묻는 질문" /></td>
-  </tr>
-</table>
-
-사진은 공개 아카이브에서 찾은 실제 사진이며, 스킬이 출처를 표기합니다([사진 출처](examples/v2/CREDITS.md)). [출시 영상](https://github.com/Leonxlnx/taste-skill/releases/tag/v2.0.0)도 확인해 보세요.
-
-</details>
-
 ## 2.6 미리 사용해 보기
+
+**프롬프트 예시**
+
+> Taste Skill로 맨체스터에서 금요일마다 열리는 탁구 모임 웹사이트를 만들어 줘. 처음 오는 사람도 시작 시간과 준비물을 바로 알 수 있고 휴대폰에서 쉽게 예약할 수 있게 해 줘. 첨부한 포스터를 활용해 줘.
 
 [에이전트에 스킬을 설치](#설치)하거나 ZIP 파일을 내려받아 컴퓨터에서 압축을 푸세요.
 
@@ -182,6 +180,9 @@ pi install git:github.com/Leonxlnx/taste-skill
 
 사용자가 무엇을 할 수 있어야 하는지 적어 주세요. 예를 들어 녹음실의 예약 관리 화면은 `dashboard`, 대관 안내 페이지는 `place`에 해당합니다. 그 밖에 `product`, `software`, `portfolio`, `site`를 선택할 수 있습니다. 프로젝트 폴더에서 `<skill>`을 스킬 폴더 경로로 바꾼 뒤 필요한 명령을 실행하세요.
 
+<details>
+<summary>명령어, 디자인 도구, 브라우저 점검</summary>
+
 ```bash
 node "<skill>/scripts/look.mjs" --assets images
 node "<skill>/scripts/style.mjs" dashboard "Studio room bookings and schedule conflicts" --media data
@@ -208,6 +209,8 @@ node "<skill>/scripts/look.mjs" index.html --kind dashboard
 `--cover 1:15,10,75,90`으로 첫 번째 사진의 구도를 확인하세요. 피사체의 왼쪽, 위쪽, 오른쪽, 아래쪽 경계 위치를 백분율로 지정합니다. `--full`을 쓰면 `page.jpg`에서 페이지 흐름을 볼 수 있습니다. CSS 중단점 부근의 화면 너비는 `--edges`로 검사하고 두 페이지의 구성은 `--against 경로/report.json`으로 비교하세요.
 
 레이아웃을 잡기 전에 `.taste-skill/look/`의 `sources.jpg`에서 이미지를 살펴보세요. 구현 후 같은 폴더의 `story.jpg`, `desktop.jpg`, `phone.jpg`, `report.json`을 확인하세요. `--quick`은 데스크톱과 휴대폰 화면을 검사하고, `--strip`은 더 많은 스크롤 위치를 캡처합니다. 실제 작업을 처리하지 않는 오프라인 HTML 프로토타입에서는 작업 흐름마다 `--task steps.json`을 한 번씩 지정해 최대 세 가지 흐름을 함께 검사할 수 있습니다. `reopen`이 없는 작업 흐름 하나를 WebP로 녹화하려면 `--motion task`를 추가하세요. [작업 예시](README.md#try-a-local-interaction) · [테스트 결과](tests/field/pilot.md)
+
+</details>
 
 ## 전체 키트의 선택 도구
 

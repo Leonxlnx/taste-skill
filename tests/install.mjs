@@ -98,6 +98,14 @@ try {
   run('--codex', '--uninstall', designName);
   assert.deepEqual(readdirSync(agents[1]), []);
   assert(existsSync(join(skill, 'SKILL.md')));
+  // A substring or a regex matching an install name is still a different skill.
+  for (const name of ['frontend', 'design.taste.frontend']) {
+    const dir = join(agents[0], name);
+    mkdirSync(dir);
+    writeFileSync(join(dir, 'SKILL.md'), 'local');
+  }
+  run('--uninstall');
+  assert.deepEqual(readdirSync(agents[0]).sort(), ['design.taste.frontend', 'frontend']);
   // Protect other checkouts and real folders, even if they use the same name.
   const other = join(fixture, 'another copy');
   mkdirSync(other);

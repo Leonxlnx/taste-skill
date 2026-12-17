@@ -344,6 +344,16 @@ const LITERAL = {
   realm: () => KIND === 'gaming', embark: () => KIND === 'gaming', beacon: () => /^(gaming|tech|software)$/.test(KIND),
 };
 const literal = (w, after, before) => { const l = LITERAL[w]; return !!l && (typeof l === 'function' ? l(after, before) : l.test(after)); };
+const ARABIC_SLOP_AND_CALQUES = [
+  /(?:يكسر|تكسر|ينكسر|كسر)\s+(?:ال)?(?:عمل|وكيل|نظام|أداء|دقة|تكامل|توافقية|كود|خادم|منصة|قواعد|حواجز)/u,
+  /في عالم يتسارع/u,
+  /أطلق العنان/u,
+  /نقلة نوعية/u,
+  /حلول متكاملة/u,
+  /ليس مجرد [^\n.؟!]{1,40} بل/u,
+  /ارتقِ?\s+ب(?:ـ|\S)/u,
+  /بوابتك نحو/u,
+];
 const STOCK = [/in today'?s (fast-paced|digital|modern|ever-changing|busy)/i, /unlock the (power|potential)/i, /harness the power/i, /the future of [a-z]+ is (here|now)/i, /say goodbye to/i,
   /whether you'?re an? /i, /look no further/i, /join (thousands|millions|hundreds) of/i, /trusted by (teams|businesses|companies|brands|people) (worldwide|everywhere|around the world)/i, /imagine a world/i,
   /ready to (transform|take your|elevate|level up)/i, /ever-evolving/i, /one-stop shop/i, /take (it|your [a-z]+|things) to the next level/i,
@@ -878,6 +888,8 @@ function lintRead(R, isHtml) {
   const slop = slopIn(withMeta, true);
   if (slop.length) add('FAIL', 'copy-slop-word', slop, `old slop words (${[...new Set(slop.map((s) => s.m))].slice(0, 6).join(', ')})`, 'replace each word with the fact it stands in for: the step count, the figure, the material, the place (a word in the client\'s own name is not counted when the logo, the title before its ":" or og:site_name writes the name)');
   if (branded.length) add('WARN', 'copy-brand-word', branded, `the brand name holds a listed word (${[...new Set(branded.map((s) => s.m))].join(', ')}): read as the name, not counted`, 'keep it when the brief gives this name and say so in the report; a name you coined gets another (copy.md, names.json)');
+  const arSlop = ARABIC_SLOP_AND_CALQUES.flatMap((re) => hitsIn(re, withMeta));
+  if (arSlop.length) add('FAIL', 'copy-arabic-slop-calque', arSlop, 'stock Arabic phrases or literal English calques', 'use idiomatic Arabic and concrete facts from the brief');
   const stock = [...STOCK, FALSE_RANGE].flatMap((re) => hitsIn(re, withMeta));
   if (stock.length) add('FAIL', 'copy-stock-phrase', stock, 'stock phrases that fit any business', 'say what this business does, for whom, with one fact from the brief');
   // words in a part the lint skips (a UI mock, a hidden or aria-hidden part): a product's own screen may hold them,
