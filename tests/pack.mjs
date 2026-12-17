@@ -31,7 +31,7 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0;
+  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0;
   assert(bytes.length < 688600, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
@@ -79,6 +79,8 @@ try {
         buttons += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^(?:assets\/lettering\/|scripts\/lib\/lettering(?:-[a-z]+)?\.mjs$)/.test(filename.slice(prefix.length + 1)))
         letters += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename.slice(prefix.length + 1) === 'scripts/lib/button-ink.mjs')
+        swaps += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename.slice(prefix.length + 1) === 'scripts/lib/lettering-stack.mjs')
         stack += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^assets\/lettering\/(?:tenor-sans|jost)\//.test(filename.slice(prefix.length + 1)))
@@ -125,13 +127,14 @@ try {
   assert(stack > 0 && stack < 2150, 'fitting a two-line title, ' + stack + ' bytes');
   assert(letters > faces + stack && letters - faces - stack < 96000, 'other headline fonts, licenses and styles, ' + (letters-faces-stack) + ' bytes');
   assert(bytes.length - faces < 637600, 'archive without Tenor Sans and Jost');
+  assert(swaps > 0 && swaps < 1350, 'paired button backgrounds, ' + swaps + ' bytes');
   assert(buttons > 0 && buttons < 6000, 'button selection and interactions, ' + buttons + ' bytes');
   assert(press > 0 && press < 12000, 'standalone button editor, ' + press + ' bytes');
   assert(casts > 0 && casts < 25000, 'optional cast letters and editor, ' + casts + ' bytes');
   assert(nav > 0 && nav < 4100, 'optional mobile menu, ' + nav + ' bytes');
   assert(bytes.length - faces - nav - casts < 612600, 'archive without cast lettering');
   assert(bytes.length - faces - nav - casts - press < 600600, 'archive without the standalone button editor');
-  const base = bytes.length - nav - letters - buttons - press - casts;
+  const base = bytes.length - nav - letters - swaps - buttons - press - casts;
   assert(base < 498600, 'archive without headline and button tools, ' + base + ' bytes');
   assert(base - aperture < 479600, 'archive without aperture, ' + (base-aperture) + ' bytes');
   assert(base - aperture - paper < 474000, 'archive without the paper component');
@@ -278,6 +281,10 @@ try {
   assert.equal(pressFile('button.html'),'<a class="ts-button" href="#seats">Book tickets</a>\n');
   assert.match(pressFile('button.css'), /mask-composite: intersect/);
   assert.match(pressFile('index.html'), /Button press/);
+  const wipe = JSON.parse(run(fn('button'), 'Watch the film', '--style', 'iris', '--json'));
+  const readWipe = file => fs.readFileSync(path.join(root,wipe.folder,file),'utf8');
+  assert.match(readWipe('button.css'), /background-clip: text;/);
+  assert.match(readWipe('button.html'), /<span>Watch the film<\/span>/);
   const spread = JSON.parse(run(fn('style'), 'portfolio', 'Book of prints', '--media', 'work',
     '--seed', '18', '--from', 'foldout', '--start', '--json')).picks[0].start;
   for (const asset of ['paper.js','paper.css']) {

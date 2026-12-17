@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { style,printStyles } from '../skills/taste-skill/scripts/style.mjs';
 import { frame } from '../skills/taste-skill/scripts/lib/frame-engine.mjs';
 import { buttonFit,buttonNames,purpose } from '../skills/taste-skill/scripts/lib/button-fit.mjs';
-import { buttonCSS,treatmentsList } from '../skills/taste-skill/scripts/lib/button-shapes.mjs';
+import { buttonCSS,treatmentsList,needsSpan } from '../skills/taste-skill/scripts/lib/button-shapes.mjs';
 import { pictureLab } from '../skills/taste-skill/scripts/lib/style-picture.mjs';
 import { styles,canPlace,positions } from '../skills/taste-skill/scripts/lib/style-catalogue.mjs';
 
@@ -11,7 +11,8 @@ const labels={
   solid:'Get the desktop app',quiet:'Export report',key:'Apply changes',cuff:'Rooms and rates',
   print:'Order the book',ticket:'Karten kaufen',fold:'View the catalogue',oval:'Visit the studio',
   cut:'Start a sample',cushion:'Find a bakery',sound:'Play the recording',underline:'Read the story',
-  letter:'Write to us',bag:'Add to bag',stack:'View photos',door:'Zimmer ansehen',date:'Choose a date'
+  letter:'Write to us',bag:'Add to bag',stack:'View photos',door:'Zimmer ansehen',date:'Choose a date',
+  splice:'View the collection',iris:'Watch the trailer',curtain:'Choose seats'
 };
 const jobs=['ticket','sound','letter','bag','stack','door','date'];
 
@@ -75,10 +76,10 @@ function selection(){
 function examples(){
   return buttonNames.map(name=>{
     const css=buttonCSS(name,{root:'.ts-'+name+' > .action > .ts-button',dense:['key','quiet'].includes(name)});
-    const link=['underline','door','stack','ticket'].includes(name);
+    const link=['underline','door','stack','ticket','iris'].includes(name);
     const open=link?'a href="#sample"':'button type="button"';
     return '<style>'+css+'</style><section class="ts-'+name+'"><div class="action"><'+open+
-      ' class="ts-button" id="'+name+'">'+labels[name]+'</'+(link?'a':'button')+'></div></section>';
+      ' class="ts-button" id="'+name+'">'+(needsSpan(name)?'<span>'+labels[name]+'</span>':labels[name])+'</'+(link?'a':'button')+'></div></section>';
   }).join('');
 }
 async function inspect(tab){
@@ -182,7 +183,7 @@ async function inspect(tab){
   const failures=await evaluate(()=>{
     const bad=[];
     for(const node of document.querySelectorAll('.ts-button')){
-      node.textContent='Eintrittskarten für den nächsten Samstag buchen';
+      (node.firstElementChild||node).textContent='Eintrittskarten für den nächsten Samstag buchen';
       node.style.fontSize='24px';
       const label=document.createRange(),b=node.getBoundingClientRect();
       label.selectNodeContents(node);
@@ -193,6 +194,29 @@ async function inspect(tab){
     return bad;
   });
   assert.deepEqual(failures,[]);
+  await c('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
+  const edge=await evaluate(()=>{
+    const elements=Array.from(document.querySelectorAll('.ts-button'));
+    const issues=[];
+    const rerun=(width,label,base)=>{
+      document.documentElement.style.fontSize=base+'px';
+      for(const b of elements){
+        b.style.fontSize='';
+        b.parentElement.style.width=width+'px';
+        (b.firstElementChild||b).textContent=label;
+      }
+      for(const b of elements){
+        const range=document.createRange(),r=b.getBoundingClientRect();
+        range.selectNodeContents(b.firstElementChild||b);
+        const over=[...range.getClientRects()].some(t=>t.left<r.left-1||t.right>r.right+1||t.top<r.top-1||t.bottom>r.bottom+1);
+        if(over||r.width>width+1)issues.push([width,b.id,base,label.slice(0,12)]);
+      }
+    };
+    for(const width of [144,225,288])for(const base of [16,24,32])
+      for(const label of ['Weiter','Ausstellungsprogramm','Verfügbare Frühstückszeiten','Öffnungszeiten','Eintrittskarten für Samstag buchen','W'.repeat(78)])rerun(width,label,base);
+    return issues;
+  });
+  assert.deepEqual(edge,[]);
   console.log('ok -',buttonNames.length,'stable labels and targets through hover, press, return, reduced motion and system colors');
 }
 selection();

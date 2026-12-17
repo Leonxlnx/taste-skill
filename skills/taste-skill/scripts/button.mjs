@@ -11,6 +11,7 @@
   --style picks a shape explicitly. Omit it for an automatic suggestion.
     solid, quiet, key (also for dashboards)
     cuff, print, fold, oval, cut, cushion, underline
+    splice, iris, curtain (leave the label in its span)
     ticket, sound, letter, bag, stack, door, date for matching actions
   Open .taste-skill/button/<shape>/index.html. Use button.html and button.css
   in your project. Wire up a command or verify the real destination yourself.

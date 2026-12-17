@@ -12,6 +12,7 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 - Give the main action a shape that fits the label. For example, a ticket stub can bend when pressed. Dashboard controls stay quiet. Each opening with an action includes one treatment as plain CSS.
 - Preview a separate control with `button.mjs`. Check it at a narrow width, pause a CSS transition and take the HTML and CSS together.
+- Let `iris`, `splice` and `curtain` change the label color at the moving edge. The text stays in one span. A pixel test checks the letters during the transition.
 
 - Set a short name across two lines of live type with `--display stacked`. The two lines can use different widths and weights of Anybody to align the outer edges. The exported heading works without JavaScript.
 - Let `style.mjs --type` choose a heading for the subject, layout and words. It can set narrow or wide titles in Anybody, choose Bricolage Grotesque or Anton, or give a short name more character with Tenor Sans or Jost. Menus keep the reading face. Newsreader requires an explicit `--display serif`. A dashboard keeps one family. The local export includes the chosen fonts and licenses.

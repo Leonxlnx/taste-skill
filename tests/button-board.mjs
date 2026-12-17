@@ -145,6 +145,22 @@ async function editor({call:c,evaluate:ev},html){
     return Array.from(data);
   });
   assert.deepEqual(contents(await zip()),buttonFiles(input).files);
+  const split=await ev(()=>{
+    const {set,el}=test;
+    const state=()=>el('split').hidden;
+    set('shape','curtain');
+    set('space',144);
+    set('label','Ausstellungsprogramm');
+    const long=state();
+    set('label','Get seats');
+    const short=state();
+    set('label','Ausstellungsprogramm');
+    set('space',el('space').max);
+    const wide=state();
+    el('reset').click();
+    return [long,short,wide];
+  });
+  assert.deepEqual(split,[false,true,true]);
   const measure=()=>ev(()=>{
     const {el}=test,b=el('sample').firstElementChild;
     const rect=n=>n.getBoundingClientRect();
@@ -179,9 +195,9 @@ async function editor({call:c,evaluate:ev},html){
     const sampling=async()=>{
       await new Promise(resolve=>requestAnimationFrame(resolve));
       const b=el('sample').firstElementChild;
-      return ['::before','::after'].map(p=>{
+      return [null,'::before','::after'].map(p=>{
         const s=getComputedStyle(b,p);
-        return [s.transform,s.clipPath,s.borderRadius,s.opacity,s.boxShadow];
+        return [s.transform,s.clipPath,s.borderRadius,s.opacity,s.boxShadow,s.backgroundSize,s.backgroundPosition];
       }).flat().join('/');
     };
     for(const option of el('shape').options){
@@ -223,6 +239,13 @@ async function editor({call:c,evaluate:ev},html){
   },other);
   assert.deepEqual(edited,['A','ts-button-detail',other.label,'#sample',false,true]);
   assert.deepEqual(contents(await zip()),buttonFiles(other).files);
+  const ink={...other,style:'iris'};
+  assert.deepEqual(await ev(()=>{
+    test.set('shape','iris');
+    const b=test.el('sample').firstElementChild, text=b.firstElementChild;
+    return [b.childNodes.length,text.localName,text.textContent,getComputedStyle(text).backgroundClip];
+  }),[1,'span',ink.label,'text']);
+  assert.deepEqual(contents(await zip()),buttonFiles(ink).files);
   await c('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   const reduced=await ev(()=>{
     test.mode('hover');
@@ -249,7 +272,7 @@ async function editor({call:c,evaluate:ev},html){
   const desk=await ev(()=>Array.from(test.el('shape').options,v=>v.value));
   assert.deepEqual(desk,['','solid','quiet','key']);
   assert.deepEqual(contents(await zip()),buttonFiles(dense).files);
-  console.log('ok - 13 widths, real transition seeking, reduced motion, touch tap and three exact CSS + HTML downloads');
+  console.log('ok - 13 widths, real transition seeking, reduced motion, touch tap and four exact CSS + HTML downloads');
 }
 
 try{

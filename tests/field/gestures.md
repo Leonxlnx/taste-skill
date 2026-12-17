@@ -30,6 +30,12 @@ Compare [the rising field on a lift site](https://www.awwwards.com/sites/souther
 
 In 323 cases we saw a change during hover and a match with the initial sampled properties after exit, without added parts. Of these, 99 included a change to a sampled rectangle, transform, translation, scale, rotation or clip. The other 224 could include color, border, shadow, opacity, type or radius. Among the 280 with a positive maximum declared transition duration up to 1,500 ms, the middle half ran from 200 to 300 ms. A declaration can apply to an unrelated property. This cannot tell us how long the user saw motion. The geometry group can include an icon or a descendant moving inside a fixed button. Keep frequent work controls quiet and stable.
 
+## A regression that computed styles missed
+
+The first prototype used two different background clips on the same element. A Firefox build returned the expected styles but painted a rectangle over every label. See [Mozilla issue 1481498](https://bugzilla.mozilla.org/show_bug.cgi?id=1481498). The current version paints a single background on the control and a second one on a single text span. Both use the same animated size or position. With no span, no fine hover or no supported text clipping, the normal text and fill remain.
+
+Run [the pixel check](button-ink.mjs) with `node tests/field/button-ink.mjs`. For each frame, compare a plain reference, the styled word and the same field with the word hidden. Measure only strong strokes in all three reference channels to avoid counting the colored edge pixels of subpixel rendering as solid ink. This catches missing words and a field that never moves. It does not establish human readability or sufficient contrast for arbitrary background images.
+
 ## How to read the sample
 
 On 16–17 December 2026 we tried 1,342 public addresses. 974 yielded both captures in a disposable browser with scripts, request and time budgets, no clicks or consent choices. There were 728 from Awwwards listings, including nominees and revisits, and 246 other public pages. The comparison is a convenience sample of different topics. Sites may have changed since listing. Some had missing media or were still moving. Visits requiring a long introduction, consent or a click are underrepresented. The model reviewed the first views, paired text bounds and pointer crops. This is an observational check of the selected elements. It does not measure quality, accessibility, popularity, conversions or model improvement.

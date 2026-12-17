@@ -3,7 +3,7 @@
 import './help.mjs';
 
 export const buttonNames=['solid','quiet','key','cuff','print','ticket','fold','oval','cut',
-  'cushion','sound','underline','letter','bag','stack','door','date'];
+  'cushion','sound','underline','letter','bag','stack','door','date','splice','iris','curtain'];
 
 export function purpose(label) {
   if(!label)return;
@@ -37,6 +37,11 @@ export function buttonFit(kind,facts='',label=''){
     if(family==='space'||family==='type')choices.push('cut');
     if(!family && kind==='site')choices.push('print','fold','cut');
     if(over && (kind==='place'||family==='photographic'))choices.push('print','fold','key');
+    if(!long&&!action){
+      if(kind==='portfolio'||family==='photographic'||family==='space')choices.push('iris');
+      if(family==='print'||family==='signal'||family==='objects'||!family&&kind==='site')choices.push('splice');
+      if(family==='type'||/\b(stage|theat(er|re)|concert|bühne|konzert)\b/u.test(s))choices.push('curtain');
+    }
     const distinct=[...new Set(choices)];
     if(action && !long)distinct.push(action,action);
     return distinct;

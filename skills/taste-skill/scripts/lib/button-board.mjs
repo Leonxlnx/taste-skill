@@ -2,6 +2,7 @@
 // transitions. Only the small fragment and its CSS leave the workbench.
 import './help.mjs';
 import { createHash } from 'node:crypto';
+import { inkPress } from './button-ink.mjs';
 import { buttonKit } from './button-shapes.mjs';
 import { buttonFit,purpose } from './button-fit.mjs';
 import { pressTools } from './button-source.mjs';
@@ -19,9 +20,9 @@ function workbench(initial,explicit,tools,fit,purpose,bundle){
     solid:'Solid',quiet:'Outline',key:'Keycap',cuff:'Double rim',print:'Second sheet',
     fold:'Page corner',oval:'Oval',cut:'Cut corners',cushion:'Cushion',underline:'Underline',
     ticket:'Ticket stub',sound:'Sound wave',letter:'Envelope',bag:'Shopping bag',
-    stack:'Photo stack',door:'Door',date:'Calendar'
+    stack:'Photo stack',door:'Door',date:'Calendar',splice:'Diagonal wipe',iris:'Iris',curtain:'Curtain'
   };
-  const neutral=['solid','quiet','key','cuff','print','fold','oval','cut','cushion','underline'];
+  const neutral=['solid','quiet','key','cuff','print','fold','oval','cut','cushion','underline','splice','iris','curtain'];
   const styles=dense?neutral.slice(0,3):Object.keys(names);
   for(const name of styles)shape.add(new Option(names[name],name));
   let current,previous=[],jobs=[],frame,receipt,elapsed=0,run=initial.seed;
@@ -37,7 +38,7 @@ function workbench(initial,explicit,tools,fit,purpose,bundle){
   }
   function size(){
     const b=sample.firstElementChild;
-    if(!b)return;
+    if(!current||!b)return;
     const room=area.clientWidth;
     if(!room)return;
     for(const option of zoom.options)option.disabled=room<144*Number(option.value);
@@ -55,6 +56,14 @@ function workbench(initial,explicit,tools,fit,purpose,bundle){
     area.style.height=Math.ceil(sample.offsetHeight*scale)+'px';
     el('width').textContent=width+' px';
     el('dimensions').textContent=b.offsetWidth+' × '+b.offsetHeight+' px';
+    const node=(b.firstElementChild||b).firstChild,range=document.createRange();
+    const words=node.data.matchAll(/[\p{L}\p{M}\d’']+/gu);
+    el('split').hidden=![...words].some(({0:word,index:i})=>{
+      if(!/[a-zÀ-ɏͰ-ԯ\d]/i.test(word))return false;
+      range.setStart(node,i);
+      range.setEnd(node,i+word.length);
+      return new Set([...range.getClientRects()].filter(r=>r.width).map(r=>Math.round(r.y))).size>1;
+    });
   }
   function stop(){
     cancelAnimationFrame(frame);
@@ -125,6 +134,7 @@ function workbench(initial,explicit,tools,fit,purpose,bundle){
       });
     }catch(error){
       current=null;
+      el('split').hidden=true;
       el('error').textContent=error.message;
       el('save').disabled=true;
       el('snippet').textContent='';
@@ -136,13 +146,15 @@ function workbench(initial,explicit,tools,fit,purpose,bundle){
     el('stage').style.background=pair.page;
     const css=files['button.css'],state=mode(),live=state==='live'||state==='off';
     el('style').textContent=live?css:css
-      .replace('(hover: hover) and (pointer: fine)','all')
+      .replaceAll('(hover: hover) and (pointer: fine)','(min-width: 0px)')
       .replaceAll(':hover','[data-over]').replaceAll(':active','[data-down]');
     const b=document.createElement(link?'a':'button');
     if(link)b.href='#sample';
     else {b.type='button';b.disabled=state==='off'}
     b.className=name;
-    b.textContent=label.trim();
+    const text=document.createTextNode(label.trim());
+    if(current.span)b.appendChild(document.createElement('span')).append(text);
+    else b.append(text);
     b.addEventListener('click',e=>{
       e.preventDefault();
       announce(link?'Link pressed. Preview stays here.':'Press registered. Connect the command in your project.');
@@ -219,7 +231,7 @@ function workbench(initial,explicit,tools,fit,purpose,bundle){
 export function pressBoard(config,explicit){
   const json=JSON.stringify(config).replaceAll('<','\\u003c').replaceAll('&','\\u0026');
   const script=(
-    '(()=>{const purpose='+purpose+';const kit=('+buttonKit+')();\n'+
+    '(()=>{const purpose='+purpose+';const kit=('+buttonKit+')('+inkPress+');\n'+
     '('+workbench+')('+json+','+!!explicit+',('+pressTools+')(kit,('+paintTools+')()),'+buttonFit+',purpose,'+bundle+');})();'
   ).replaceAll('\r\n','\n');
   const hash=createHash('sha256').update(script).digest('base64');
@@ -409,7 +421,8 @@ small{display:block;margin-top:9px}
  <div role="status" id="status"></div>
  </div>
  <div id="fields">
-    <label><span class="caption">Label</span><input id="label" placeholder="Enter an action" class="entry" maxlength="80" autocomplete="off"></label>
+    <div><label><span class="caption">Label</span><input id="label" aria-describedby="split" placeholder="Enter an action" class="entry" maxlength="80" autocomplete="off"></label>
+      <small id="split" role="status" hidden>A word breaks here. Shorten the label or give it more room.</small></div>
     <fieldset class="tabs" aria-label="Action type">
      <label><input type="radio" name="type" id="command" checked>Button</label>
      <label><input type="radio" name="type" id="link">Link</label>

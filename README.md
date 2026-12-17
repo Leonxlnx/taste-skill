@@ -280,6 +280,8 @@ node "<skill>/scripts/button.mjs" "Apply changes" --kind dashboard --style key -
 
 Open the new `.taste-skill/button/<shape>/index.html`. **Live** responds to your pointer or keyboard. Links stay in the preview. **Hover** and **Pressed** let you scrub the actual CSS transition when your browser allows motion. If the surface blends into the background, the editor adjusts the color and shows the value it used. Test it against the real page, especially over a photo.
 
+For a film link, try `--style iris`. `splice` cuts across the frame and `curtain` opens in the middle. These three styles use one `span` around the text. Keep it when changing the label. The [pixel test](tests/field/button-ink.mjs) compares the letters with a plain label while the colors switch. See the [public site study](tests/field/gestures.md) for what prompted the test.
+
 Use `button.html` and `button.css` together. **Save ZIP** gives you the edited pair. Add a different `--suffix` for a second design on the same page. The exported control inherits your typeface and requires no animation library.
 
 **Turn a name into artwork.** If the material matters, try [Cast](skills/taste-skill/scripts/cast.mjs) on one short display word. For a knitwear label, use `node "<skill>/scripts/cast.mjs" "Merino" --material wool`. Chrome, lacquer and glass can also react to the pointer with `--motion`. Open `index.html` in Chrome or Edge to change the material, shape the type and save the web files together. Check the proof at phone size against the real background. Keep the text in `mark.html` and use the included CSS and transparent WebP. The moving version adds one optional script. Leave ordinary headings and controls as live type.

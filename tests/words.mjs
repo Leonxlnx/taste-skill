@@ -91,6 +91,7 @@ async function measure(tab,read,sizes,labels=words) {
     if(a) {
       const button=document.createElement('button');
       button.textContent=action;
+      button.toggleAttribute('data-span',a.innerHTML.includes('Wrap the label in one span.'));
       a.append(button);
     }
     const img=document.createElement('img');
@@ -100,34 +101,49 @@ async function measure(tab,read,sizes,labels=words) {
     document.body.offsetWidth;
     await document.fonts.ready;
   },labels);
-  for(const size of sizes){
-    const [width,height]=Array.isArray(size)?size:[size,size<600?760:820];
-    await tab.call('Emulation.setDeviceMetricsOverride',{width,height,mobile:false,deviceScaleFactor:1});
-    const result=await tab.evaluate(()=>{
-      const broken=[];
-      for(const node of document.querySelectorAll('h1,nav a,.context,button')){
-        for(const m of node.textContent.matchAll(/\S+/gu)){
-          const range=new Range();
-          range.setStart(node.firstChild,m.index);range.setEnd(node.firstChild,m.index+m[0].length);
-          const rects=Array.from(range.getClientRects());
-          if(rects.length!==1||rects[0].x<-.5||rects[0].right>innerWidth+.5)broken.push(m[0]);
-        }
+  // Check a plain native button as well as the actual treatment. Percentage
+  // padding in a shrink-to-fit grid can split a word even on wide screens.
+  for(const styled of [false,true]){
+    if(styled)await tab.evaluate(()=>{
+      const b=document.querySelector('.action button');
+      if(!b)return;
+      b.className='ts-button';
+      if(b.hasAttribute('data-span')){
+        const span=document.createElement('span');
+        span.append(b.firstChild);
+        b.append(span);
       }
-      const regions=[];
-      for(const node of document.querySelectorAll('h1,nav,.context,.action')){
-        const r=node.getBoundingClientRect();
-        for(const [name,b]of regions)if(Math.min(r.right,b.right)>Math.max(r.left,b.left)+1 &&
-          Math.min(r.bottom,b.bottom)>Math.max(r.top,b.top)+1)broken.push(name+' overlaps '+node.className);
-        regions.push([node.className,r]);
-      }
-      const h1=document.querySelector('h1');
-      return {broken,copy:h1.textContent,size:parseFloat(getComputedStyle(h1).fontSize),
-        wide:document.body.scrollWidth>innerWidth+1};
     });
-    assert.deepEqual(result.broken,[],width+'px '+result.broken);
-    assert.equal(result.wide,false);
-    assert.equal(result.copy,labels.title);
-    assert.ok(result.size>=20);
+    for(const size of sizes){
+      const [width,height]=Array.isArray(size)?size:[size,size<600?760:820];
+      await tab.call('Emulation.setDeviceMetricsOverride',{width,height,mobile:false,deviceScaleFactor:1});
+      const result=await tab.evaluate(()=>{
+        const broken=[];
+        for(const node of document.querySelectorAll('h1,nav a,.context,button')){
+          for(const m of node.textContent.matchAll(/\S+/gu)){
+            const range=new Range();
+            const content=node.querySelector('button > span')||node;
+            range.setStart(content.firstChild,m.index);range.setEnd(content.firstChild,m.index+m[0].length);
+            const rects=Array.from(range.getClientRects());
+            if(rects.length!==1||rects[0].x<-.5||rects[0].right>innerWidth+.5)broken.push(m[0]);
+          }
+        }
+        const regions=[];
+        for(const node of document.querySelectorAll('h1,nav,.context,.action')){
+          const r=node.getBoundingClientRect();
+          for(const [name,b]of regions)if(Math.min(r.right,b.right)>Math.max(r.left,b.left)+1 &&
+            Math.min(r.bottom,b.bottom)>Math.max(r.top,b.top)+1)broken.push(name+' overlaps '+node.className);
+          regions.push([node.className,r]);
+        }
+        const h1=document.querySelector('h1');
+        return {broken,copy:h1.textContent,size:parseFloat(getComputedStyle(h1).fontSize),
+          wide:document.body.scrollWidth>innerWidth+1};
+      });
+      assert.deepEqual(result.broken,[],width+'px '+(styled?'styled ':'plain ')+result.broken);
+      assert.equal(result.wide,false);
+      assert.equal(result.copy,labels.title);
+      assert.ok(result.size>=20);
+    }
   }
 }
 

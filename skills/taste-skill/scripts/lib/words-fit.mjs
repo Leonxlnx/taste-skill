@@ -63,7 +63,7 @@ async function render(source, view, ink, fit, fold, stack) {
     doc.head.append(s);
     return s;
   };
-  style('html{scrollbar-width:none}.title>.line{display:block}img{height:auto}.action span,.actions span{display:inline-block;max-width:100%;padding:.75rem 1rem;border:1px solid;box-sizing:border-box}');
+  style('html{scrollbar-width:none}.title>.line{display:block}img{height:auto}.action>span,.actions>span{display:inline-block;max-width:100%;padding:.75rem 1rem;border:1px solid;box-sizing:border-box}');
   if(fontCSS)style(fontCSS);
   if(navigation)style(navigation);
   const base = style(css), change = style('');
@@ -94,7 +94,11 @@ async function render(source, view, ink, fit, fold, stack) {
     if (info) info.textContent = context || '';
     if (action) {
       action.replaceChildren();
-      if (next) add(action,next).className='ts-button';
+      if (next) {
+        const b=add(action,source.span?'':next);
+        b.className='ts-button';
+        if(source.span)add(b,next);
+      }
     }
   }
   async function material(url) {

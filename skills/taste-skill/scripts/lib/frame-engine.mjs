@@ -8,7 +8,7 @@ import { reserve } from './style-folders.mjs';
 import { index, positions, canPlace, menus } from './style-catalogue.mjs';
 import { typeCSS, fontFiles } from './lettering-files.mjs';
 import { menuCSS, menuJS } from './navigation.mjs';
-import { buttonCSS } from './button-shapes.mjs';
+import { buttonCSS,needsSpan } from './button-shapes.mjs';
 import { colorCSS } from './paint-css.mjs';
 import { siteFrames, scene } from './frame-sites.mjs';
 import { deskFrames, deskSpace, deskParts, deskBase, tableFocus } from './frame-desk.mjs';
@@ -60,7 +60,8 @@ export function frame(id, position, type, button) {
   // A wide plan may need a second projection on a tall screen. Keep
   // both drawings optional, with a single set of controls outside them.
   const tall=design.tall;
-  const hint = button && used.has('A') ? ' Use .ts-button on the main link or button.' : '';
+  const span = needsSpan(button);
+  const hint = button && used.has('A') ? ' Use .ts-button on the main link or button.'+(span?' Wrap the label in one span.':'') : '';
   const content = (k) => {
     const [cls,slot,note]=parts[k];
     const tag=id==='sampler'&&k==='W'?'taste-fan':slot;
@@ -127,7 +128,7 @@ export function frame(id, position, type, button) {
   ].join('\n');
   if(hint) {
     const control=buttonCSS(button,{root:target('A')+' > .ts-button',dense:desk});
-    return {css:css+control, fragment, cue:cue+hint};
+    return {css:css+control, fragment, cue:cue+hint, ...(span?{span}:{})};
   }
   return { css, fragment, cue };
 }

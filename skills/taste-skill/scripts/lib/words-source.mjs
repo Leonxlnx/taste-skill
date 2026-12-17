@@ -28,7 +28,7 @@ export async function proofStarts(picks,files,labels,tab,images,photos) {
     const {id,kind,type,position,button}=picks[i];
     const words=checkWords(labels,type);
     const scene=position||(id==='sightline'?id:undefined);
-    const data={id,position,scene,desk:kind==='dashboard',type,words,widths,
+    const data={id,position,scene,span:file.span,desk:kind==='dashboard',type,words,widths,
       prints:printCount(id),size:images?.[i].size,photos:await photos?.(picks[i],file.fragment),
       navigation:file.assets['menu.css'],css:file.css, fragment:file.fragment, fontCSS:file.assets['font.css']};
     const {patch,after,shade}=await tab.evaluate(async ({data,src})=>{

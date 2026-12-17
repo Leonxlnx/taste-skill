@@ -40,13 +40,15 @@ export function pressTools(buttons,paint){
     const minimum=line?4.7:3.1;
     const surface=contrast(page,wanted)>=minimum?wanted:ink(page,wanted,minimum,.3);
     const letter=line?page:(contrast(surface,page)>=7?page:ink(surface,page,7,.055));
-    const text=escape(label.trim());
+    const span=buttons.needsSpan(style);
+    const raw=escape(label.trim());
+    const text=span?'<span>'+raw+'</span>':raw;
     const html=(href===undefined?'<button type="button" class="'+name+'">'+text+'</button>':
       '<a class="'+name+'" href="'+escape(href)+'">'+text+'</a>')+'\n';
     const css=buttons.buttonCSS(style,{root:'.'+name,dense,surface,letter});
     const pair={page,surface,label:line?surface:letter,adjusted:wanted!==surface,
       ratio:Math.floor(contrast(letter,surface)*100)/100};
-    return {files:{'button.html':html,'button.css':css},pair,name};
+    return {files:{'button.html':html,'button.css':css},pair,name,span};
   }
   return {buttonFiles,cssColor,destination,kinds};
 }
