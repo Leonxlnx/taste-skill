@@ -31,8 +31,8 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0;
-  assert(bytes.length < 600600, 'check the total installed download, '+bytes.length+' bytes');
+  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0;
+  assert(bytes.length < 612600, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -71,7 +71,9 @@ try {
         posters += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/lib\/carry(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
         carry += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/(?:lib\/)?button(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
+      if (prefix === name && /^scripts\/(?:button|lib\/button-(?:board|source))\.mjs$/.test(filename.slice(prefix.length + 1)))
+        press += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^scripts\/lib\/button-(?:shapes|fit)\.mjs$/.test(filename.slice(prefix.length + 1)))
         buttons += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^(?:assets\/lettering\/|scripts\/lib\/lettering(?:-[a-z]+)?\.mjs$)/.test(filename.slice(prefix.length + 1)))
         letters += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
@@ -113,7 +115,9 @@ try {
   assert(aperture > 0 && aperture < 19000, 'optional photo masks and editor, ' + aperture + ' bytes');
   assert(letters > 0 && letters < 96000, 'headline fonts, licenses and styles, ' + letters + ' bytes');
   assert(buttons > 0 && buttons < 6000, 'button selection and interactions, ' + buttons + ' bytes');
-  const base = bytes.length - letters - buttons;
+  assert(press > 0 && press < 12000, 'standalone button editor, ' + press + ' bytes');
+  assert(bytes.length - press < 600600, 'archive without the standalone button editor');
+  const base = bytes.length - letters - buttons - press;
   assert(base < 498600, 'archive without headline and button tools, ' + base + ' bytes');
   assert(base - aperture < 479600, 'archive without aperture, ' + (base-aperture) + ' bytes');
   assert(base - aperture - paper < 474000, 'archive without the paper component');
@@ -251,6 +255,12 @@ try {
     assert.match(fs.readFileSync(path.join(root,start.folder,'opening.html'),'utf8'), /class="ts-horizon"/);
     assert.match(fs.readFileSync(path.join(root,start.folder,'opening.css'),'utf8'), /@media/);
   }
+  const action = JSON.parse(run(fn('button'), 'Book tickets', '--href', '#seats', '--json'));
+  assert.equal(action.style,'ticket');
+  const pressFile = file => fs.readFileSync(path.join(root,action.folder,file),'utf8');
+  assert.equal(pressFile('button.html'),'<a class="ts-button" href="#seats">Book tickets</a>\n');
+  assert.match(pressFile('button.css'), /mask-composite: intersect/);
+  assert.match(pressFile('index.html'), /Button press/);
   const spread = JSON.parse(run(fn('style'), 'portfolio', 'Book of prints', '--media', 'work',
     '--seed', '18', '--from', 'foldout', '--start', '--json')).picks[0].start;
   for (const asset of ['paper.js','paper.css']) {
@@ -270,7 +280,7 @@ try {
   assert.equal(story.steps, 4);
   assert.match(fs.readFileSync(path.join(root,story.folder,'index.html'),'utf8'), /Storyboard/);
   assert.match(fs.readFileSync(path.join(root,story.folder,'transition.js'),'utf8'), /gsap\.to/);
-  for (const cli of ['look', 'direct', 'style', 'layout', 'aperture', 'gradient', 'paint', 'story', 'mascot', 'poster']) {
+  for (const cli of ['look', 'direct', 'style', 'button', 'layout', 'aperture', 'gradient', 'paint', 'story', 'mascot', 'poster']) {
     const sourceFile = path.join(repo, 'skills/taste-skill/scripts', cli + '.mjs');
     assert.equal(run(fn(cli), '--help'), run(sourceFile, '--help'));
   }

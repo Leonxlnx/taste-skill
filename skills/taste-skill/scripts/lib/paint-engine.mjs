@@ -182,5 +182,5 @@ export function paintTools() {
     const ratios=[foreground,mark,other].map((c,i)=>Math.floor(100*contrast(i===2?next:paper,c))/100);
     return {mode,source:key,colors,ratios};
   }
-  return {collect,palette,hex,lab,display,contrast,decode};
+  return {collect,palette,hex,lab,display,contrast,decode,ink};
 }

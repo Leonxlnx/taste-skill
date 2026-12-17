@@ -129,7 +129,7 @@ export function buttonKit(){
 
   function buttonCSS(name,{root='.ts-button',surface,letter,dense=false}={}){
     if(typeof name!=='string'||!Object.hasOwn(treatments,name))throw Error('Unknown button style.');
-    if(typeof root!=='string'||root!=='.ts-button'&&!/^\.ts-[a-z-]+ > \.actions? > \.ts-button$/.test(root))throw Error('Check the button selector.');
+    if(typeof root!=='string'||!/^\.ts-button(?:-[a-z][a-z0-9-]{0,30})?$/.test(root)&&!/^\.ts-[a-z-]+ > \.actions? > \.ts-button$/.test(root))throw Error('Check the button selector.');
     if([surface,letter].some(s=>s!==undefined&&(typeof s!=='string'||!/^#[a-f0-9]{6}$/i.test(s))))throw Error('Use six-digit hex.');
     const t=treatments[name];
     const scale=dense?'1rem':'clamp(1rem, 1.2vw, 1.25rem)';

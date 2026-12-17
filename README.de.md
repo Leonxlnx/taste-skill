@@ -198,6 +198,15 @@ node "<skill>/scripts/style.mjs" dashboard "Studio room bookings and schedule co
 
 Wenn das Layout einen Bereich für die Hauptaktion hat, bekommt der Link oder Button darin die Klasse `.ts-button`. Links führen zu einem Ziel, Buttons lösen etwas aus. Erkläre gesperrte Aktionen. Mit `--words` kann zum Text ein Detail passen, etwa eine Tür, die sich öffnet. Prüfe das Detail erneut, falls sich die Aktion ändert. Bei Bewegung bleibt die Beschriftung an Ort und Stelle.
 
+Eine einzelne Aktion lässt sich mit [Button press](skills/taste-skill/scripts/button.mjs) testen.
+
+```sh
+node "<skill>/scripts/button.mjs" "Karten kaufen" --href "#karten" --color 19322a --paper e4eee7
+node "<skill>/scripts/button.mjs" "Übernehmen" --kind dashboard --style key --suffix speichern
+```
+
+Öffne die neue Datei `.taste-skill/button/<Form>/index.html`. Unter **Live** kannst du den Button ausprobieren. Links bleiben in der Vorschau. Unter **Hover** und **Pressed** kannst du bei aktivierter Bewegung die CSS-Animation anhalten und vor- oder zurückspulen. Bei zu geringem Kontrast zeigt der Editor die angepasste Farbe. Prüfe sie auf deiner Seite erneut. **Save ZIP** enthält das bearbeitete Paar `button.html` und `button.css`. Für eine weitere Variante auf derselben Seite wählst du einen anderen Klassenzusatz mit `--suffix`. Ohne `--href` erhältst du einen Button, dessen Funktion du selbst anschließt.
+
 Für eine Website kann `--type` zusätzlich eine eigene Titelschrift wählen. Entscheidend sind Thema, Platz und die tatsächlichen Wörter. Die Navigation behält die Leseschrift. Auf einem Dashboard bleibt es bei einer Familie. Gib eine Richtung mit `--display wide`, `condensed`, `rounded` oder `poster` nur vor, wenn sie feststeht. Mit `same` bleibt es bei einer Familie. `serif` gibt es nur auf Wunsch. Verlinke `font.css` und behalte `OFL.txt` mit allen Lizenzen. Bei vorhandenen Markenschriften lass `--type` weg.
 
 Ergänze `--title "Raumplan"` oder `--words labels.json` für eine Schriftprobe mit deinen Texten. Öffne `proof.html` in Chrome oder Edge. Bei Anybody kann die Vorschau den Schriftschnitt verschmälern, bevor sie die Schrift verkleinert. Sie prüft auch den Abstand zwischen Akzenten und Unterlängen in benachbarten Zeilen. Die Vorschau enthält alle Texte. Für Fotos kannst du außerhalb von Dashboards `--media photo --image bild.webp` verwenden. Lade das Bild zur Kontrolle in der Vorschau erneut. Mit `--embed` enthält `proof.html` bis zu vier neu kodierte Fotos, auch die Bereiche außerhalb des Ausschnitts. Halte die Datei privat. HTML- und CSS-Downloads enthalten keine Fotos. `--fresh` überspringt die lokale Auswahlhistorie.

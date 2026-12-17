@@ -267,6 +267,17 @@ The second command draws one of your picks. Order is irrelevant. On a fresh site
 
 **Fit the action.** Where the start includes an action, add `.ts-button` to the main link or button inside it. Use a link with a real destination for navigation or a button for a command. Connect the command and explain any disabled state. The label in `--words` can suggest a detail like the corner of a ticket or an opening door. If you repurpose the action, check the detail again. The label and target stay put while the surface responds to hover or press. The [browser test](tests/button.mjs) also tries a keyboard, enlarged text, reduced motion and system colors.
 
+**Try one control on its own.** Use [Button press](skills/taste-skill/scripts/button.mjs) to test a label at several widths or pause the movement. Pass public text and six-digit colors. Omit `--href` for a command.
+
+```sh
+node "<skill>/scripts/button.mjs" "Book tickets" --href "#tickets" --color e6411e --paper faf3ee
+node "<skill>/scripts/button.mjs" "Apply changes" --kind dashboard --style key --suffix save
+```
+
+Open the new `.taste-skill/button/<shape>/index.html`. **Live** responds to your pointer or keyboard. Links stay in the preview. **Hover** and **Pressed** let you scrub the actual CSS transition when your browser allows motion. If the surface blends into the background, the editor adjusts the color and shows the value it used. Test it against the real page, especially over a photo.
+
+Use `button.html` and `button.css` together. **Save ZIP** gives you the edited pair. Add a different `--suffix` for a second design on the same page. The exported control inherits your typeface and requires no animation library.
+
 **Give the heading its own voice.** With `--type`, a short title in a wide scene has more room to spread. A narrow column or a long word can use a narrower face. The draw takes the brief and available space into account. Navigation keeps the reading font. Dashboards keep a single family. For an explicit direction, use `--display wide`, `condensed`, `rounded` or `poster`. Use `same` to keep one family. Use `serif` only on request. Omit `--type` for an existing identity. The included subsets cover common Latin characters. Check the actual names in your language.
 
 **Check the real title.** Add `--title "Field recordings"` to a `--start --type` draw or save your public labels as UTF-8 JSON and use `--words labels.json`. Only the title is required.

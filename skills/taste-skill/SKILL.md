@@ -22,7 +22,7 @@ Honor the brief, language, identity, stack, accessibility and behavior. Scope ed
 
 Study three peers past the opening and on phones when possible. Take a relationship between elements. Close the references. Credit licensed work. Inspect supplied images and fonts with `node "<skill>/scripts/look.mjs" --assets <folder>`.
 
-For new layouts with Node 22+, run from the project. `<skill>` is this folder. Give public facts in English or German without names, secrets or shell syntax.
+For new layouts with Node 22+, run from the project. `<skill>` is this folder. Use public facts in English or German. Omit names, secrets and shell syntax.
 
 ```sh
 node "<skill>/scripts/style.mjs" <kind> "<trade, distinctive facts, desired action>"
@@ -32,7 +32,9 @@ Choose `site`, `product`, `place`, `portfolio`, `software` (marketing) or `dashb
 
 Keep about five fits. Repeat **once** with `--from id,id,... --start`. Add `--story` for full pages and `--type` for fonts. With a font and Chrome or Edge, fit `--title "Public heading"` or `--words labels.json`. For photos outside dashboards repeat `--image file.jpg` in source order for color or `--pool N` to rotate leads. `--embed` keeps photos in a private `proof.html`. See `--help`.
 
-Read the named guide. Adapt both layouts, keeping title, subject and menu positions. Omit unused slots. Put `.ts-button` on the main link or button when offered. Without Node sketch both sizes privately. Recompose for tall phones.
+Follow the named guide. Keep title, subject and menu positions. Omit unused slots. Without Node sketch both layouts. Recompose for tall phones.
+
+Use `.ts-button` on the main link or button where offered. For a separate action try `node "<skill>/scripts/button.mjs" "Label"`. Add `--href` for links.
 
 ## Build
 
@@ -40,7 +42,7 @@ Read the named guide. Adapt both layouts, keeping title, subject and menu positi
 
 Adapt `sequence.txt`, `body.html` and `body.css`. Answer a different question with evidence each time. Explain the offer on first scroll. Change scale midway.
 
-- **Software marketing.** Show one outcome. Put the live demo, labels and chart together below. For an original backdrop try `node "<skill>/scripts/gradient.mjs" <hex,hex,hex> --at mid-left` with your colors and position.
+- **Software marketing.** Show one outcome. Put the live demo, labels and chart together below. Try `node "<skill>/scripts/gradient.mjs" <hex,hex,hex> --at mid-left` with your colors and position.
 - **Portfolio.** Show role, work, credits and contact. Browse visually or by name. Change distance on project two.
 - **Dashboard.** Start inside the task. Pair answers with evidence, edits with effects. Group labels, values and units at reading size. Explain blocks. Reconcile filters and totals. No section quota.
 - **Interaction.** Show an example before input. Keep controls by results. Restore choices, focus and position. Start complete. On long pages connect two sections with motion around a fixed subject. On input move the affected object. Check halfway and reverse. Keep native scroll, keys and touch. Reduced motion goes straight to the result.

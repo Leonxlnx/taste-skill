@@ -22,6 +22,8 @@ The default 2.6 workflow does not arm a build. `direct.mjs` reads a short, non-s
 
 `style.mjs --start` writes a fragment and stylesheet inside a new `.taste-skill/start/` subfolder for each direction. Add `--type` to include one or two local Latin fonts in `font.css` and the matching licenses in `OFL.txt`. Existing starts stay in place. The brief stays out of these files. The `ledger-room` layout includes `table.js` for keyboard focus. The `foldout` layout includes `paper.css` and `paper.js` for interactive prints. `sampler` includes `fan.js` to connect prints with their buttons.
 
+`button.mjs` writes a local preview, CSS and an HTML fragment under `.taste-skill/button/`. Use public labels and destinations only. They appear in the files and may appear in shell history. The editor makes no requests, leaves the preview link local and can download the edited fragment and stylesheet together. The exported link uses the actual destination you specify. Verify it before use.
+
 Adding `--title` or `--words` opens a blank offline browser tab to measure text. `--words` reads a local UTF-8 JSON file up to 8 KiB. The generated `proof.html` includes JavaScript and all supplied labels. The HTML fragment and its download include the title and any context that fits a slot. Use public text only or keep these files private. By default a proof remembers the lead photo’s dimensions. Load it in the tab to check the crop. With `--embed`, `proof.html` itself contains up to four re-encoded pictures from `--image`. It can show parts outside the visible crop. Keep it private. Changing the lead in the editor affects only the open tab. HTML and CSS downloads omit the photos.
 
 `look.mjs` opens a trusted HTML file on 127.0.0.1 (ports 5460–5479) or a supplied loopback development URL. When you pass a file, the server exposes the page folder or the specified `--root`. Use a folder containing only the build. Page scripts run and can load network resources. The default check resizes the viewport and scrolls the page. It does not activate controls. `--full` inspects the scroll layout. `--edges` also resizes around CSS breakpoints. `--against` reads a previous JSON report of up to 2 MB to compare layout, tone and color.
@@ -116,7 +118,9 @@ A page you build may reference other hosts; Chrome loads those too.
 
 ### Hosts that are only named
 
-These appear in links, credits and namespaces; nothing is requested from them: `www.w3.org` (SVG namespaces), `unsplash.com`, `commons.wikimedia.org`, `creativecommons.org`, `www.openstreetmap.org`, `simpleicons.org`, `www.flickr.com`, `github.com` (credit and licence links), and `example.com`, `app.brand.example`, `127.0.0.1`, `localhost` (examples and the local server).
+`button.mjs` uses `local.invalid` as a URL parser base for relative links. It never requests that address.
+
+The remaining names appear in links, credits, namespaces and examples. They include `www.w3.org` (SVG namespaces), `unsplash.com`, `commons.wikimedia.org`, `creativecommons.org`, `www.openstreetmap.org`, `simpleicons.org`, `www.flickr.com`, `github.com` (credit and licence links), and `example.com`, `app.brand.example`, `127.0.0.1`, `localhost` (examples and the local server).
 
 `tests/security-static.mjs` fails when a host outside these three lists appears in the skill's code or pages.
 
