@@ -267,7 +267,9 @@ The second command draws one of your picks. Order is irrelevant. On a fresh site
 
 **Keep phone navigation short.** A public start includes optional `menu.css` and `menu.js`. For a static site, put direct links in the supplied `nav`, link the stylesheet and load the script with `defer`. Put `rel="home"` on the first link to keep it visible. Use `data-ts-menu="Menú"` on the nav for a custom label. It defaults to “Menü” in German and “Menu” otherwise.
 
-The links stay visible when they fit. On phones a crowded group opens beside the trigger in free space or on a solid background. The same links work without JavaScript. Check focus, Escape and the real destinations. For a framework, keep the app’s own navigation and test the same words on a phone.
+For a public page, set `brand` in the label file below only when the name is separate from the heading. The name gets its own type and stays outside the menu. If it links home, replace the name’s `span` with a real link using `rel="home"`. Keep the name out of the list of links.
+
+The links stay visible when they fit. On phones a crowded group opens beside the trigger in free space or on a solid background. With at least three destinations after home, put `data-ts-keep` on the last link if it deserves a [shortcut](tests/field/headers.md). It stays beside the trigger when space allows. The same links work without JavaScript. Check focus, Escape and the real destinations. For a framework, keep the app’s own navigation and test the same words on a phone.
 
 **Fit the action.** Where the start includes an action, add `.ts-button` to the main link or button inside it. Use a link with a real destination for navigation or a button for a command. Connect the command and explain any disabled state. The label in `--words` can suggest a detail like the corner of a ticket or an opening door. In the proof, switching to a different task retires a mismatched symbol. Check the final action in the project. The label and target stay put while the surface responds to hover or press. The [browser test](tests/button.mjs) also tries a keyboard, enlarged text, reduced motion and system colors.
 
@@ -296,13 +298,14 @@ For a two-line event name, try `--display stacked --title "NORTH SEA"` with `--s
 {
   "title": "Field recordings",
   "lang": "en",
-  "context": "Birds of the Wadden Sea",
+  "brand": "Low Tide",
+  "context": "Listen to birds along the Wadden Sea.",
   "menu": ["Recordings", "About"],
   "action": "Play the oystercatcher"
 }
 ```
 
-Open `proof.html` in Chrome or Edge. It checks 15 widths and lets you change the words, compare line breaks and download the HTML and CSS. The proof checks for touching accents and descenders on adjacent lines. With Anybody it can try a [narrower width](tests/field/width.mjs) before shrinking the type. The proof keeps all the labels. The fragment keeps the title and any context with a slot. Add your own image, links and working controls. With a supplied face, pass `--media type` and omit `--type`. That preview uses a system font. Check again in your face.
+Open `proof.html` in Chrome or Edge. It checks 15 widths and lets you change the words, compare line breaks and download the HTML and CSS. The proof checks for touching accents and descenders on adjacent lines. With Anybody it can try a [narrower width](tests/field/width.mjs) before shrinking the type. The proof keeps all the labels. The HTML includes the title plus context and brand where those have a slot. Add your own image, links and working controls. With a supplied face, pass `--media type` and omit `--type`. That preview uses a system font. Check again in your face.
 
 **Compare fitted openings.** If three ideas fit, add `--count 3 --sheet` with `--title` or `--words`. The command prints a new folder. Look at `sheet.jpg` to judge what reads first at both sizes. Open `index.html` to put any two choices side by side, inspect the type at 100% or edit one set of words. These are stills from the original draw. They show up to 900 px at desktop width and 844 px on the phone. For photos add `--embed` and keep the entire folder private. Skip `--sheet` for a faster single draw.
 

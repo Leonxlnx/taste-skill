@@ -23,8 +23,9 @@
   With --start and Chrome or Edge
   --title "Heading" with --type fits 15 widths. Edit in proof.html.
   --words labels.json replaces --title. One title break allowed.
-    {"title":"Leni Auer","lang":"de","context":"Fotografin in Innsbruck",
-     "menu":["Arbeit","Kontakt"],"action":"Bilder ansehen"}
+    {"title":"Drei Zimmer in Bad Aussee","lang":"de","brand":"Haus August",
+     "context":"Wir servieren Frühstück im Garten.","menu":["Zimmer","Anreise"],
+     "action":"Anfragen"}
   --image hill.jpg for photo or work outside dashboards. Repeat for 1–24 local
     stills. With words or title, full photos get 20 crop checks.
   --embed keeps up to four photos in proof.html. Keep private.

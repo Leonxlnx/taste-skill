@@ -11,6 +11,7 @@ export function openingWords(fragment,words) {
   const [first,second]=words.title.split('\n').map(escape);
   const title=first+(second?' <span class="line">'+second+'</span>':'');
   let result=fragment.replace(/(<h1 class="title">)<!--.*?-->/,(_,start)=>start+title);
+  if(words.brand)result=result.replace(/<nav [^>]+>/,tag=>tag+'<span data-ts-home>'+escape(words.brand)+'</span>');
   if(words.context)result=result.replace(/(<(?:p class="context"|div class="scope")>)<!--.*?-->/,
     (_,start)=>start+escape(words.context));
   if(words.lang && /^[a-z\d-]+$/i.test(words.lang))result=result.replace(/(<section class="ts-[a-z-]+")>/,(_,start)=>start+' lang="'+words.lang+'">');
@@ -25,8 +26,8 @@ export function checkWords(input,type) {
     throw Error('Use plain text. Title up to 140 characters with one line break.');
   }
   if(!input || typeof input!=='object' || Array.isArray(input) ||
-    Object.keys(input).some(k=>!['title','context','action','menu','lang'].includes(k)))
-    throw Error('Use title and optional context, menu, action and lang.');
+    Object.keys(input).some(k=>!['title','context','action','menu','lang','brand'].includes(k)))
+    throw Error('Use title, context, brand, menu, action and lang.');
   const result={title:text(input.title,140,true)};
   if(type?.display?.role==='stacked' && /^\S{2,12} \S{2,12}$/u.test(result.title))result.title=result.title.replace(' ','\n');
   if(input.lang!==undefined){
@@ -39,8 +40,7 @@ export function checkWords(input,type) {
       throw Error('Use up to seven menu labels.');
     result.menu=input.menu.map(v=>text(v,64));
   }
-  if(input.context!==undefined)result.context=text(input.context,240);
-  if(input.action!==undefined)result.action=text(input.action,80);
+  for(const [k,n] of [['brand',48],['context',240],['action',80]])if(input[k]!==undefined)result[k]=text(input[k],n);
   return result;
 }
 
@@ -79,16 +79,14 @@ async function render(source, view, ink, fit, fold, stack) {
     return span;
   };
   let arrange;
-  function supply({title:name, lang, context, menu:labels, action:next}) {
+  function supply({title:name, lang, context, brand, menu:labels, action:next}) {
     doc.documentElement.lang = lang || '';
     const [a,b] = name.split('\n');
-    title.textContent = a;
-    if (b) {
-      title.append(' ');
-      add(title,b).className='line';
-    }
+    title.textContent = b?a+' ':a;
+    if(b)add(title,b).className='line';
     if (menu) {
       menu.replaceChildren();
+      if(brand&&!desk)add(menu,brand).dataset.tsHome='';
       for (const label of labels || []) add(menu,label);
       if(view&&navigation)arrange=fold(menu,true);
     }
@@ -105,7 +103,7 @@ async function render(source, view, ink, fit, fold, stack) {
   async function material(url) {
     if(source.art)return Promise.all(Array.from(doc.images,img=>img.decode()));
     const images = [], [w,h]=source.size||[1160,780];
-    const blank='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><rect width="100%" height="100%" fill="#ccd6d9"/></svg>');
+    const blank=`data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" style="background:%23ccd6d9"/>`;
     for (const node of root.querySelectorAll('.work,.other,.detail')) {
       const work = node.className === 'work';
       const prints=source.prints||1;
@@ -164,14 +162,13 @@ async function render(source, view, ink, fit, fold, stack) {
     const words=doc.createTreeWalker(el,4);
     const range=doc.createRange(),lines=new Set();
     let node,broken=false;
-    const rects=(n,i,l)=>{
-      range.setStart(n,i);range.setEnd(n,i+l);
-      return Array.from(range.getClientRects()).filter(r=>r.height && r.width);
-    };
     while ((node=words.nextNode())) {
       for (const {0:word,index:i} of node.data.matchAll(/[\p{Letter}\p{Mark}\p{Number}’']+/gu)) {
         const cluster=new Set();
-        for(const box of rects(node,i,word.length)) {
+        range.setStart(node,i);
+        range.setEnd(node,i+word.length);
+        for(const box of range.getClientRects()) {
+          if(!box.height||!box.width)continue;
           const pos=Math.round(vertical?box.left:box.top);
           cluster.add(pos);
           lines.add(pos);
@@ -213,6 +210,8 @@ async function render(source, view, ink, fit, fold, stack) {
   }
   // A compound word can be longer than the entire column at the reading
   // floor. Give it its own line without dropping or covering a neighbour.
+  const grid=rows=>rows.map(row=>'"'+row.join(' ')+'"').join(' ');
+  const part='.'+root.className;
   const areas=()=>Array.from(map.gridTemplateAreas.matchAll(/"([^"]+)"/g),m=>m[1].split(' '));
   function openRow() {
     const rows=areas();
@@ -221,7 +220,6 @@ async function render(source, view, ink, fit, fold, stack) {
     const adjacent=rows[i].filter(x=>x!=='.'&&x!=='title');
     const lost=adjacent.filter(x=>!rows.some((r,j)=>i!==j&&r.includes(x)));
     const pair=rows[i], full=x=>Array(pair.length).fill(x);
-    const part='.'+root.className;
     rows[i]=full('title');
     // Let an isolated paragraph follow the wider title.
     const next=rows[i+1]?.filter(k=>k!=='.');
@@ -233,11 +231,10 @@ async function render(source, view, ink, fit, fold, stack) {
       if(lost.some(x=>x!=='menu') || i!==0)return;
       rows.unshift(full('menu'));
     }
-    const grid=rows.map(row=>'"'+row.join(' ')+'"').join(' ');
-    if(!CSS.supports('grid-template-areas',grid))return;
-    const extra=lost.length?' grid-template-rows: auto '+map.gridTemplateRows+';':'';
+    const layout=grid(rows);
+    if(!CSS.supports('grid-template-areas',layout))return;
     return [
-      '  '+part+' { grid-template-areas: '+grid+';'+extra+' }',
+      part+' { grid-template-areas: '+layout+'; grid-template-rows: '+(lost.length?'auto ':'')+map.gridTemplateRows+'; }',
       ...(lost.includes('menu')?['  '+part+' > .menu { flex-direction: row; max-inline-size: 100%; }']:[]),
       '  '+selector+' { max-inline-size: 100%; inline-size: auto; box-sizing: border-box; }'
     ].join('\n');
@@ -251,27 +248,26 @@ async function render(source, view, ink, fit, fold, stack) {
     const touched=new Set(trouble.flatMap(r=>r.around));
     if(touched.has('width') && touched.size===1)touched.add('menu');
     if(trouble.some(r=>r.broken))touched.add('title');
-    const order=Array.from(root.children,e=>e.className);
-    const grid=[], tracks=[], rules=[];
-    const sel='  .'+root.className;
+    const next=[], tracks=[], rules=[];
+    const sel='  '+part;
     for(let i=0;i<rows.length;){
       const start=i, group=new Set(rows[i++]);
       while(i<rows.length && rows[i].some(k=>k!=='.'&&group.has(k))){
         for(const k of rows[i++])group.add(k);
       }
       if(![...group].some(k=>touched.has(k))){
-        grid.push(...rows.slice(start,i));
+        next.push(...rows.slice(start,i));
         tracks.push(...sizes.slice(start,i));
         continue;
       }
-      for(const k of order) if(group.has(k)){
-        grid.push(rows[start].map(()=>k));
+      for(const {className:k} of root.children) if(group.has(k)){
+        next.push(rows[start].map(()=>k));
         tracks.push(k==='work'?sizes[rows.findIndex(r=>r.includes(k))]:'auto');
         if(['menu','title','context'].includes(k))
           rules.push(sel+' > .'+k+' { max-inline-size: 100%; box-sizing: border-box; '+(k==='menu'?'flex-direction: row; ':'')+'}');
       }
     }
-    const a=grid.map(r=>'"'+r.join(' ')+'"').join(' ');
+    const a=grid(next);
     if(!CSS.supports('grid-template-areas',a))return;
     return [sel+' { grid-template-areas: '+a+'; grid-template-rows: '+tracks.join(' ')+'; }',...rules].join('\n');
   }
@@ -323,7 +319,8 @@ async function render(source, view, ink, fit, fold, stack) {
     const turn=horizontal(before);
     change.textContent=turn;
     const initial=turn?measure():before;
-    let patch=turn+solve(true,initial.filter(r=>r.width<=edge))+solve(false,initial.filter(r=>r.width>edge));
+    const both=(fn,data)=>fn(true,data.filter(r=>r.width<=edge))+fn(false,data.filter(r=>r.width>edge));
+    let patch=turn+both(solve,initial);
     change.textContent=patch;
     let after=patch?measure():before;
     function update(extra) {
@@ -332,7 +329,7 @@ async function render(source, view, ink, fit, fold, stack) {
       change.textContent=patch;
       after=measure();
     }
-    update(fitTight(true,after.filter(r=>r.width<=edge))+fitTight(false,after.filter(r=>r.width>edge)));
+    update(both(fitTight,after));
     update(stack(source,title,selector,change,after,review));
     if(!desk&&type)update(ink(title,after,resize,edge,screen,selector));
     if(title.querySelector('.line'))patch+=selector+' > .line { display: block; }\n';

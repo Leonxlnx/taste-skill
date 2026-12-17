@@ -4,12 +4,14 @@ import './help.mjs';
 
 export function routes(nav,preview=false) {
   const items=[...nav.children], links=items.slice();
-  const home=items[0]?.matches('a[rel~=home],a[data-ts-keep]')?links.shift():null;
+  const home=items[0]?.matches('[data-ts-home],a[rel~=home],a[data-ts-keep]')?links.shift():null;
+  // A priority link can stay outside the disclosure if there is space.
+  const keep=links.length>2 && links.at(-1).matches('a[data-ts-keep]')?links.at(-1):null;
   const doc=nav.ownerDocument, win=doc.defaultView;
   if(items.length<2)return;
   const trigger=doc.createElement('button'), panel=doc.createElement('div');
   if(links.length<2 || !('popoverTargetElement' in trigger) ||
-    !items.every(a=>a.matches(preview?'span':'a[href]:not([hidden])')))return;
+    !items.every(a=>a.matches(preview?'span':'a[href]:not([hidden])') || (a===home&&a.matches('span[data-ts-home]'))))return;
   trigger.className='ts-fold';
   trigger.type='button';
   trigger.hidden=true;
@@ -31,6 +33,7 @@ export function routes(nav,preview=false) {
     const active=doc.activeElement;
     trigger.hidden=true;
     panel.removeAttribute('popover');
+    if(keep?.parentNode===nav)panel.append(keep);
     width=doc.documentElement.clientWidth;
     reach=0;
     if(width<=760) {
@@ -42,19 +45,28 @@ export function routes(nav,preview=false) {
       });
       const mid=items.map(rect).map(r=>r.top+r.height/2);
       const scattered=row ? Math.max(...mid)-Math.min(...mid)>5 : items.length>2;
-      const unit=parseFloat(win.getComputedStyle(nav).fontSize);
-      const broken=bounds.some(b=>b.height>unit*1.72);
+      const broken=bounds.some((b,i)=>b.height>parseFloat(win.getComputedStyle(items[i]).fontSize)*1.72);
       if(scattered || broken || bounds.some(b=>b.left<0 || b.right>width)) {
         if(!broken)reach=Math.ceil(Math.max(...bounds.slice(home?1:0).map(b=>b.width)))+14;
         panel.popover='auto';
         trigger.hidden=false;
         label.hidden=false;
         if(trigger.scrollWidth>trigger.clientWidth+1 || (row&&home&&rect(home).bottom<rect(trigger).top))label.hidden=true;
+        if(keep&&row&&!label.hidden){
+          nav.append(keep);
+          const box=rect(keep),t=rect(trigger);
+          range.selectNodeContents(keep);
+          const cut=range.getBoundingClientRect().height>parseFloat(win.getComputedStyle(keep).fontSize)*1.72;
+          if(box.top>=t.bottom || cut || (home&&rect(home).bottom<t.top))panel.append(keep);
+        }
       }
     }
     if(!preview) {
       if(active===trigger)(trigger.hidden?links[0]:trigger).focus({preventScroll:true});
-      if(!trigger.hidden&&links.includes(active))trigger.focus({preventScroll:true});
+      if(links.includes(active)){
+        const target=!trigger.hidden&&panel.contains(active)?trigger:active;
+        if(target!==doc.activeElement)target.focus({preventScroll:true});
+      }
     }
   }
   // A portrait or a short index can leave a clear strip under the
@@ -97,7 +109,7 @@ export function routes(nav,preview=false) {
   });
   trigger.addEventListener('focusout',outside);
   panel.addEventListener('focusout',outside);
-  function outside(e){if(e.relatedTarget&&!nav.contains(e.relatedTarget))close()}
+  function outside({relatedTarget:to}){if(to&&to!==trigger&&!panel.contains(to))close()}
   panel.addEventListener('click',e=>{if(e.target.closest('a'))close()});
   if(preview)return ()=>{close();layout()};
   let queued;
@@ -110,7 +122,7 @@ export function routes(nav,preview=false) {
     });
   });
   layout();
-  if(links.includes(focused))(trigger.hidden?focused:trigger).focus({preventScroll:true});
+  if(links.includes(focused))(trigger.hidden||!panel.contains(focused)?focused:trigger).focus({preventScroll:true});
   doc.fonts.ready.then(layout);
 }
 
@@ -118,6 +130,55 @@ export const menuJS='for (const nav of document.querySelectorAll("nav[data-ts-me
 
 export const menuCSS=`/* Include with menu.js for groups of direct links. */
 nav > .ts-routes:not([popover]) { display: contents; }
+nav[data-ts-menu] { box-sizing: border-box; max-inline-size: 100%; }
+nav[data-ts-menu] :where(a) {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: .21em;
+}
+nav[data-ts-menu] :where(a:is(:hover, :focus-visible, [aria-current=page])) {
+  text-decoration: underline;
+}
+@media (pointer:coarse) {
+  nav[data-ts-menu] > :is(a,span), nav > .ts-routes:not([popover]) > :is(a,span) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+:where(nav[data-ts-menu]) > :is([data-ts-home],[rel~=home]) {
+  text-wrap: balance;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.375rem, 1rem + 1vw, 2.5rem);
+  font-weight: 680;
+  line-height: 1.06;
+}
+@media (width > 760px) {
+  :where(.ts-portrait, .ts-horizon, .ts-spectrum) > nav[data-ts-menu] > :is([data-ts-home],[rel~=home]) {
+    margin-inline-end: auto;
+  }
+}
+:where(.ts-showcase, .ts-window, .ts-instrument, .ts-feature) > nav[data-ts-menu] > :is([data-ts-home],[rel~=home]) {
+  margin-inline-end: auto;
+}
+@media (width <= 760px) {
+  .ts-portrait:has(> nav > :is([rel~=home],[data-ts-home])) {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "menu" "work" "title" "context" "action";
+    grid-template-rows: auto 1fr auto auto auto;
+  }
+  .ts-portrait > nav.menu:has(> :is([rel~=home],[data-ts-home])) {
+    max-inline-size: 100%;
+    justify-self: stretch;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+  }
+  .ts-portrait:has(> nav > :is([rel~=home],[data-ts-home])) > .work {
+    margin-top: 0;
+  }
+}
 nav > button.ts-fold {
   box-sizing: border-box;
   display: inline-flex;
@@ -142,7 +203,8 @@ nav > .ts-fold[hidden], nav > .ts-fold > [hidden] { display: none; }
   content: "";
   order: 1;
   box-sizing: border-box;
-  flex: 0 0 21px;
+  flex: none;
+  width: 21px;
   border-top: 2px solid;
   transform: translateY(-3.5px);
 }
@@ -202,7 +264,7 @@ nav > .ts-routes[popover] > a:is(:hover,:focus-visible,[aria-current=page]) {
   text-decoration: underline;
   text-underline-offset: .21em;
 }
-nav > button.ts-fold:focus-visible, nav > .ts-routes > a:focus-visible {
+nav > button.ts-fold:focus-visible, nav[data-ts-menu] > a:focus-visible, nav > .ts-routes > a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }

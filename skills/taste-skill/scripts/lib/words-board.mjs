@@ -10,10 +10,10 @@ import { expose } from './paint-contrast.mjs';
 
 async function edit(data, make, check, opening, isStill, decode, expose, action, purpose) {
   const item=id=>document.getElementById(id);
-  const fields=['title','context','action','menu'];
+  const fields=['title','context','action','menu','brand'];
   const panes=await Promise.all(['wide','phone'].map(id=>make(data,item(id))));
   const root=panes[0].root;
-  const report=item('report'), load=item('file'), original=item('original');
+  const report=item('report'), load=item('file'), original=item('original'), note=item('photoNote');
   const get=id=>item(id).value;
   const links=item('html'), styles=item('css'), saved=item('saved');
   let receipt;
@@ -26,14 +26,14 @@ async function edit(data, make, check, opening, isStill, decode, expose, action,
   let words=data.words, css=data.css, result, picture=first||data.art, pending, shade;
   const values=()=>fields.map(get).join('\u0000');
   let initial;
-  for(const [field,selector] of [['menu','.menu,.tools'],['action','.action,.actions'],['context','.context,.scope']]){
+  for(const [field,selector] of [['brand','nav.menu'],['menu','.menu,.tools'],['action','.action,.actions'],['context','.context,.scope']]){
     if(!root.querySelector(selector))item(field).parentElement.hidden=true;
   }
-  const face=data.type?.display || data.type;
+  const face=data.type?.display||data.type;
   item('font').textContent=face?face.family+' '+(face.weight || face.title):'System font preview';
   item('layout').textContent=[data.id,data.position].filter(Boolean).join(' · ').replaceAll('-',' ');
   function look(pane) {
-    const {frame}=pane, id=frame.id;
+    const {frame}=pane, {id}=frame;
     const slot=frame.parentElement;
     const w=Number(get(id+'Size')), h=id==='wide'?900:844;
     pane.change.textContent=original.checked?'':result.patch+result.shade;
@@ -65,8 +65,7 @@ async function edit(data, make, check, opening, isStill, decode, expose, action,
     clearTimeout(pending);
     clearSaved();
     try {
-      const next={title:get('title')};
-      if(words.lang)next.lang=words.lang;
+      const next={title:get('title'),lang:words.lang};
       for(const field of fields.slice(1)) {
         const value=get(field);
         if(value.trim())next[field]=field==='menu'?value.split('\n'):value;
@@ -77,9 +76,8 @@ async function edit(data, make, check, opening, isStill, decode, expose, action,
       result=panes[0].test(data.widths,picture&&expose);
       const keep=!picture && data.shade && values()===initial;
       shade=keep?data.shade:result.shade;
-      item('photoNote').textContent=first?'Photos inside. Keep private.':
-        picture&&result.shade?'Check each crop.':keep?'Load the original for saved colors.':
-        !picture&&data.scene?'Load a cover to fit text colors.':'Photos stay in the preview.';
+      note.textContent=first?'Keep embedded photos private.':
+        keep?'Load the same cover for saved colors.':data.scene?(picture?'Check each crop.':'Load a cover to fit colors.'):'Preview only.';
       links.disabled=styles.disabled=false;
       show();
     }catch(error){
@@ -143,7 +141,7 @@ async function edit(data, make, check, opening, isStill, decode, expose, action,
         await place(image.src);
       }finally{URL.revokeObjectURL(url)}
     }catch{
-      item('photoNote').textContent='Use a JPEG, PNG, WebP or AVIF up to 12 MiB and 50 MP.';
+      note.textContent='Use a JPEG, PNG, WebP or AVIF up to 12 MiB and 50 MP.';
     }finally{load.disabled=false}
   };
   populate();
@@ -201,9 +199,8 @@ input[type=text],textarea{display:block;width:100%;margin-top:5px;border:1px sol
 textarea{resize:vertical;min-height:48px}
 #title{font-size:18px}
 #font{font-size:18px;font-weight:600;letter-spacing:-.02em}
-#layout{color:#475354}
 #restore,#clear{border:0;padding:5px 0;color:var(--ink);font-weight:550}
-small,#photoNote,summary,.help{font-size:13px;font-weight:400;color:#475354}
+small,#photoNote,summary,.help{font-size:14px;font-weight:400;color:#475354}
 #photoNote{margin-top:7px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:12rem;overflow:auto}
 main>section{min-width:0;padding:25px clamp(16px,2.4vw,48px) 36px}
@@ -213,20 +210,20 @@ main>section{min-width:0;padding:25px clamp(16px,2.4vw,48px) 36px}
 .toggle input,#file{position:absolute;width:1px;height:1px;opacity:0}
 #actual{width:18px;height:18px;margin:0}
 .sheets{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,19vw,365px);gap:clamp(18px,2.2vw,40px);margin:26px 0}
-figure{min-width:0;font-variant-numeric:tabular-nums}
+figure{min-width:0}
 figcaption{margin-bottom:12px;font-weight:550}
 figcaption span{font-weight:400}
 .paper{position:relative;height:clamp(345px,54svh,765px);overflow:clip}
 body:has(#actual:checked) .paper{overflow:auto}
 iframe{position:absolute;display:block;transform-origin:top left;border:0;background:white;box-shadow:0 6px 25px #0e23271a}
 input[type=range]{width:100%;margin:12px 0 3px;min-height:25px}
-figure p{font-size:14px;color:#475354}
+figure p{color:#475354}
 #report{font-weight:550;min-height:1.4em}
 .warn{color:#a12707}
 [hidden]{display:none}
 @media(max-width:980px){
   main{display:flex;flex-direction:column}
-  aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  aside{grid-template-columns:repeat(2,minmax(0,1fr))}
   aside>.row,aside>.help,aside>details{grid-column:1/-1}
   main>section{order:-1}
 }
@@ -248,14 +245,15 @@ figure p{font-size:14px;color:#475354}
 <p id="saved" role="status"></p>
 <main><aside>
 <div class="row"><div><p id="font"></p><p id="layout"></p></div><button id="restore">Reset text</button></div>
-<label>Title<textarea id="title" rows="2" maxlength="140" placeholder="One optional line break"></textarea></label>
+<label>Title<textarea id="title" rows="2" maxlength="140" placeholder="One line break"></textarea></label>
 <label>Context<textarea id="context" rows="2" maxlength="240"></textarea></label>
-<label>Menu <small>One label per line</small><textarea id="menu" rows="3"></textarea></label>
+<label>Brand<input type="text" maxlength="48" id="brand"></label>
+<label>Menu <small>One per line</small><textarea id="menu" rows="3"></textarea></label>
 <label>Action<input type="text" maxlength="80" id="action"></label>
 <div>
 <div class="row"><label class="file">Try a picture<input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/avif"></label><button id="clear" hidden>Remove</button></div>
 <p id="photoNote"></p></div>
-<p class="help">Connect controls after export. ${license?'Link font.css and keep OFL.txt.':'Check again with your own font.'}</p>
+<p class="help">Wire controls. ${license?'Link font.css. Keep OFL.txt.':'Check again with your own font.'}</p>
 ${license?'<details><summary>Font license</summary><pre>'+license+'</pre></details>':''}
 </aside>
 <section aria-label="Compare sizes">
@@ -264,7 +262,7 @@ ${license?'<details><summary>Font license</summary><pre>'+license+'</pre></detai
 <label><input name="version" id="fitted" type="radio" checked>Fitted</label></div>
 <label><input type="checkbox" id="actual">Actual size</label></div>
 <div class="sheets">${pane('wide','Desktop',761,1920,1440)}${pane('phone','Phone',320,760,390)}</div>
-<p id="report" role="status">Measuring the title…</p>
+<p id="report" role="status">Measuring…</p>
 </section>
 </main><script>${js}</script></body></html>`;
 }

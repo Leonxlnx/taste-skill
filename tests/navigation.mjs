@@ -59,7 +59,8 @@ async function browser({call,evaluate:ev}) {
   await key('Enter');
   assert.equal(await open(),true);
   assert.equal(await expanded(),true);
-  assert.equal(await ev(()=>document.querySelector(':popover-open').dataset.rail),'left');
+  // A wide link won't fit between the right trigger and this picture.
+  assert.equal(await ev(()=>document.querySelector(':popover-open').hasAttribute('data-rail')),false);
   await key('Tab');
   assert.equal(await focus(),'link0');
   await key('Escape');
@@ -77,12 +78,46 @@ async function browser({call,evaluate:ev}) {
   assert.ok(['link0','link1','link2','link3'].includes(await focus()));
   await size(390);
   assert.equal(await focus(),'ts-fold');
+  for(const side of ['left','right']){
+    const crop=side==='right'?room:room+'.ts-portrait{grid-template-columns:fit-content(32vw) 1fr;grid-template-areas:"menu work" "title title" "context context" "action action"}.ts-portrait>.menu{justify-self:start}.ts-portrait>.work{margin-left:0}';
+    await page(cover.replace('Preis &amp; Anfrage','Preise'),crop);
+    await ev(()=>document.querySelector('.ts-fold').click());
+    const rail=await ev(()=>{
+      const p=document.querySelector(':popover-open'),r=p.getBoundingClientRect(),photo=document.querySelector('.work').getBoundingClientRect();
+      return [p.dataset.rail,r.right<=photo.left||r.left>=photo.right,p.scrollWidth===p.clientWidth];
+    });
+    assert.deepEqual(rail,[side,true,true]);
+  }
   console.log('ok - native expanded state, real tab order, Escape, Tab away, rotation and a clear side strip');
 
   const row='nav{display:flex;flex-wrap:wrap;gap:1.2em;align-items:center;padding:1rem}';
   const keep='<a id="home" href="#start" rel="home">Haus</a>';
   await page(main.replace(links,keep+links),row);
   assert.deepEqual(await ready(),[false,['home','next']]);
+  const last=links.replace('id="link3"','id="link3" data-ts-keep').replace('Preis &amp; Anfrage','Kontakt');
+  const mark='<span data-ts-home>Haus August</span>';
+  await size(410);
+  await page(main.replace(links,mark+last),row);
+  assert.deepEqual(await ready(),[false,['link3','next']]);
+  assert.deepEqual(await ev(()=>{
+    const nav=document.querySelector('nav'),btn=nav.querySelector('button');
+    window.contact=nav.querySelector('#link3');
+    return [!!nav.querySelector(':scope > [data-ts-home]'),btn.innerText,nav.querySelectorAll('.ts-routes a').length];
+  }),[true,'Menü',3]);
+  await key('Tab');
+  await key('Enter');
+  for(const id of ['link0','link1','link2','link3']){
+    await key('Tab');assert.equal(await focus(),id);
+  }
+  assert.equal(await open(),false);
+  await size(260);
+  assert.deepEqual(await ready(),[false,['next']]);
+  assert.equal(await focus(),'ts-fold');
+  await size(410);
+  assert.equal(await ev(()=>document.querySelector('nav > #link3')===window.contact),true);
+  await size(930);
+  assert.deepEqual(await ready(),[true,['link0','link1','link2','link3','next']]);
+  await size(390);
   await page('<nav data-ts-menu><a href="#a" id="a">Work</a><a href="#b" id="b">Studio</a></nav>'+quick,row);
   assert.deepEqual(await ready(),[true,['a','b','next']]);
   await page(main.replace(links,quick),row);

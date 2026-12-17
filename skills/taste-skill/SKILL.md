@@ -30,7 +30,7 @@ node "<skill>/scripts/style.mjs" <kind> "<trade, distinctive facts, desired acti
 
 Choose `site`, `product`, `place`, `portfolio`, `software` (marketing) or `dashboard` (tool). For supplied material add `--media photo|work|film|ui|model|data|type` and `--single` for one subject.
 
-Drop weak fits. Repeat **once** with `--from id,id,... --start`. Add `--story` for full pages and `--type` for fonts. In Chrome or Edge fit `--title "Heading"` or `--words labels.json`. For photos repeat `--image file.jpg` for color or rotate leads with `--pool N`.
+Drop weak fits. Repeat **once** with `--from id,id,... --start`. Add `--story` for full pages and `--type` for fonts. In Chrome or Edge fit `--title "Heading"` or `--words labels.json`. Use `brand` for a name outside the heading. Keep it out of `menu`. For photos repeat `--image file.jpg` for color or rotate leads with `--pool N`.
 
 When three fit, try `--count 3 --sheet` with fitted text. In `sheet.jpg` pick the first that reads clearly at both sizes. Photos require `--embed`, which saves private copies. See `--help`.
 

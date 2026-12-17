@@ -46,6 +46,8 @@ export function typeCSS(root,parts,type,block) {
     block(root,`font-family: "${type.family}", system-ui, sans-serif;`),
     block(root+' > .title',heading(type).join(' ')),
     block(root+' > .'+parts.N[0],`font-weight: ${type.menu}; letter-spacing: normal;`),
+    ...(parts.N[0]==='menu'?[block(root+' > .menu > :is([rel~=home],[data-ts-home])',
+      'font-size: clamp(1.375rem, 1rem + 1vw, 2.5rem); '+heading(type.display ? type : {...type,title:Math.max(type.title,680)}).join(' '))]:[]),
     block(root+' :where(button, input, select, textarea)','font: inherit;')
   ];
 }

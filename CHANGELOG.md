@@ -10,7 +10,7 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 - Use `--light` with public words to draw a gradient or colored sheets for an abstract opening. The optional `light.js` moves the sheets on hover and keyboard focus. The WebP images work on their own.
 
-- Keep short navigation visible on phones and fold crowded rows into a native popover. Public starts include optional `menu.css` and `menu.js`. The title still fits against the static links.
+- Give a public page name its own type with `brand` in `--words`. Keep short navigation visible on phones and fold crowded rows into a native popover. A last link marked `data-ts-keep` stays out when space permits. Public starts include optional `menu.css` and `menu.js`. The title still fits against the static links.
 
 - Make lettering for a short public name with `cast.mjs`. Get a transparent WebP in chrome, lacquer, glass or wool. The first three can follow light from a pointer.
 

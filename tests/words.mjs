@@ -34,6 +34,7 @@ async function plain(){
   assert.equal(widths.length,15);
   for(const sample of [null,[],'',{}, {title:null},{title:'    '},{title:'A\nB\nC'},{title:'A\n '},
     {title:'\ud83d'},{title:'Hello\rworld'}, {title:'ä'.repeat(141)},{title:'A',slot:'x'},
+    {...words,brand:['Studio']},{...words,brand:'A\nB'},{...words,brand:'X'.repeat(49)},
     {...words,action:0},{...words,context:{}},{...words,menu:'links'},{...words,menu:['link',null]},
     {...words,menu:Array(8).fill('x')},{...words,lang:'en" dir="ltr'},{...words,lang:42}]){
     assert.throws(()=>checkWords(sample));
@@ -46,12 +47,13 @@ async function plain(){
   const other=join(root,'valid.json');
   fs.writeFileSync(other,JSON.stringify(words));
   const sample=frame('steps');
-  const tricky=checkWords({title:literal+'\nSecond line',lang:'de-AT',context:'Nice <svg>&#60;'});
+  const tricky=checkWords({title:literal+'\nSecond line',brand:'A & B $& <svg>',lang:'de-AT',context:'Nice <svg>&#60;'});
   const fragment=openingWords(sample.fragment,tricky);
   assert.doesNotMatch(fragment,/<(?:b>|svg|script)/);
   assert.ok(fragment.includes('&lt;b&gt;$&amp;&lt;/b&gt;'));
   assert.ok(fragment.includes('lang="de-AT"'));
   assert.ok(fragment.includes(' <span class="line">Second line</span>'));
+  assert.match(fragment,/<span data-ts-home>A &amp; B \$&amp; &lt;svg&gt;<\/span>/);
   assert.match(fragment,/&lt;svg&gt;&amp;#60;/);
   const proof=proofBoard({...sample,words:tricky},'OFL <body>');
   assert.equal(proof.match(/<\/script>/gi).length,1);
@@ -184,7 +186,10 @@ async function editor(tab,read) {
     };
     await enter('');
     const disabled=get('css').disabled;
+    get('brand').value='Klang & <b>Bild</b>';
     await enter(text);
+    const brand=id=>get(id).contentDocument.querySelector('[data-ts-home]');
+    const labels=['wide','phone'].map(id=>[brand(id)?.textContent,brand(id)?.offsetWidth>0,!!brand(id)?.closest('.ts-routes')]);
     const after=heading('wide').textContent;
     const unsafe=!!heading('wide').querySelector('b,script');
     const saved=[];
@@ -200,12 +205,15 @@ async function editor(tab,read) {
     const feedback=[htmlNote,cssNote,rect.y===still.y&&rect.x===still.x];
     URL.createObjectURL=create;
     get('restore').click();
-    return {feedback,menu,cleared:!note(),before,unfitted,size,disabled,after,unsafe,restored:heading('phone').textContent,
+    return {feedback,menu,labels,resetBrand:!!brand('phone'),cleared:!note(),before,unfitted,size,disabled,after,unsafe,restored:heading('phone').textContent,
       files:await Promise.all(saved.map(blob=>blob.text()))};
   },literal);
   assert.deepEqual(out.feedback,['Requested opening.html','Requested opening.css',true]);
   assert.ok(out.cleared);
   assert.equal(out.size,333);
+  assert.deepEqual(out.labels,Array(2).fill(['Klang & <b>Bild</b>',true,false]));
+  assert.equal(out.resetBrand,false);
+  assert.match(out.files[0],/<span data-ts-home>Klang &amp; &lt;b&gt;Bild&lt;\/b&gt;<\/span>/);
   assert.deepEqual(out.menu,['Menü',false,3]);
   assert.equal(out.before,words.title);
   assert.match(out.unfitted,/title/);

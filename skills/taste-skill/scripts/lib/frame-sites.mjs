@@ -78,15 +78,15 @@ export const siteFrames = {
   showcase: {
     cue:'Keep the whole object visible, including its shadow.',
     fit:6, level:[5.7,12.2],
-    wide:['1fr 1.7fr .8fr','NW./TW./CWA','auto 1fr auto'],
+    wide:['1fr 1.7fr .8fr','NNN/TW./CWA','auto 1fr auto'],
     narrow:['minmax(min-content,1fr) .75fr 1fr','NNN/WWW/TTT/CCC/.AA','auto 1fr auto auto auto'],
     roles:{W:'Whole result. Move its surroundings on scroll.'},
     rules:{
-      N:vertical+up,C:up, T:quiet+down, A:down+right, W:'align-self: center;',
+      N:spread+up,C:up, T:quiet+down, A:down+right, W:'align-self: center;',
       'W img':hung('78svh')
     },
     small:{
-      page:'min-block-size: 87svh;', N:sideMenu, A:right+down, 'W img':hung('57svh')
+      page:'min-block-size: 87svh;', A:right+down, 'W img':hung('57svh')
     }
   },
   cameo: {
@@ -151,14 +151,14 @@ export const siteFrames = {
   panorama:{
     cue:'Keep the view shallow. Put the action at its far end.',
     level:[6.8,10.7],
-    wide:['3fr 2fr 2fr','TTN/CCN/WWW/..A','auto auto 1fr auto'],
+    wide:['3fr 1.5fr 2.5fr','TTN/CCN/WWW/..A','auto auto 1fr auto'],
     narrow:[single,'N/T/C/W/A','auto auto auto 1fr auto'],
     rules:{
       page:'padding-inline: 0;',T:quiet+' padding-left: var(--space);',
-      N:vertical+up+'padding-right: var(--space);',C:up+'padding-left: var(--space);',
+      N:up+'justify-content: end; padding-right: var(--space);',C:up+'padding-left: var(--space);',
       A:right+' padding-right: var(--space);',W:bleed,'W img':cover
     },
-    small:{N:'flex-direction: row; padding-left: var(--space);',C:'padding-left: var(--space);',W:'min-block-size: 44svh;'}
+    small:{N:spread+'padding-left: var(--space);',C:'padding-left: var(--space);',W:'min-block-size: 44svh;'}
   },
   library:{
     cue:'One work first. List choices on scroll.',
@@ -191,7 +191,7 @@ export const siteFrames = {
     cue:'Order by the work itself. Identify the set in the margin.',
     fit:6, level:[3.65,8.4],
     wide:['3fr 9fr','TW/CW/NW','auto 1fr auto'],
-    narrow:['minmax(min-content,65fr) minmax(min-content,35fr)','TN/CN/WW','auto auto 1fr'],
+    narrow:[single,'N/T/C/W','auto auto auto 1fr'],
     roles:{W:'Named links to each work. Use size to show order.'},
     rules:{
       page:'column-gap: var(--space);',T:quiet, C:up,N:vertical+down,
@@ -201,7 +201,7 @@ export const siteFrames = {
       'W > :first-child img':'max-block-size: 64svh;'
     },
     small:{
-      T:sideTitle,N:right+up+sideMenu+'align-items: end;',
+      N:'flex-direction: row; justify-self: stretch;'+spread,
       W:'grid-template-columns: 3fr 2fr; align-items: start; gap: 1.25rem 1rem;',
       'W > :first-child':'grid-row: auto; grid-column: auto;',
       'W > :nth-child(even)':'margin-block-start: 31%;',
@@ -271,7 +271,7 @@ export const siteFrames = {
       W:down,'W :is(svg,img)':film+' max-block-size: 47svh; object-fit: contain; object-position: center bottom;'
     },
     small:{
-      T:'padding-right: var(--space);', N:'padding-left: var(--space);',
+      T:'padding-right: var(--space);', N:'padding-inline: var(--space); flex-direction: row; justify-self: stretch;'+spread,
       C:up+'padding-right: var(--space);', A:'padding-left: var(--space);'
     }
   },
@@ -446,12 +446,12 @@ export const siteFrames = {
     cue:'Ground the object.',
     fit:6, level:[5.6,8.6], order:'NTWCA',
     wide:['3fr 6fr 2fr','.WN/TW./CWA','auto 1fr auto'],
-    narrow:['minmax(min-content,2fr) 3fr','NT/.C/WW/AA','auto auto 1fr auto'],
+    narrow:[single,'N/T/C/W/A','auto auto auto 1fr auto'],
     roles:{W:'Object with contact shadow'},
     rules:{
       page:'column-gap: 1.4vw;',N:right+up,T:quiet+down,A:down, W:down,'W :is(img,svg)':hung('69svh'),C:up
     },
-    small:{T:sideTitle+right, N:vertical+sideMenu,C:right,A:middle, 'W :is(img,svg)':hung('50svh')}
+    small:{T:right,N:'justify-self: stretch;'+spread,C:right+'max-inline-size: 30ch;',A:middle, 'W :is(img,svg)':hung('50svh')}
   },
   exploded:{
     cue:'Expose the join, even with motion off.',
@@ -511,7 +511,7 @@ export const siteFrames = {
   pairing:{
     cue:'Give both objects the same floor. Stagger the words.',
     level:[5.4,11.5], order:'NTCWSA',
-    wide:[equal,'TN/CS/WS/.A','auto auto 1fr auto'],
+    wide:['1fr 1fr','TN/CS/WS/.A','auto auto 1fr auto'],
     narrow:[equal,'TT/CC/WS/AA/NN','auto auto auto auto auto'],
     roles:{W:'First work',S:'Second work at the same scale'},
     rules:{
@@ -631,7 +631,7 @@ export const siteFrames = {
     roles:{W:'Named original',S:'Named result at matching scale',A:'Change the sample'},
     rules:{
       page:'column-gap: 0;',T:quiet+' padding-inline-start: var(--space);',
-      N:vertical+down,A:right+down+' margin-inline-end: var(--space);',C:'padding-inline-start: var(--space);',
+      N:up,A:right+down+' margin-inline-end: var(--space);',C:'padding-inline-start: var(--space);',
       W:bleed,S:bleed,'W :is(img,video)':cover+' object-position: right center;',
       'S :is(img,video)':cover+' object-position: left center;'
     },
@@ -645,32 +645,32 @@ export const siteFrames = {
   track:{
     cue:'Set one frame in motion.',
     tall:46,level:[4.6,9.3], order:'NTCWAS',
-    wide:['2fr 5fr 3fr','NTT/NCC/.WA/SSS','auto auto 1fr auto'],
+    wide:['5fr 2fr 3fr','TNN/C../WWA/SSS','auto auto 1fr auto'],
     narrow:[single,'N/W/T/C/A/S','auto auto auto auto auto auto'],
     short:['5fr 6fr','WT/WC/WN/WA/SS','auto auto 1fr auto auto'],
     roles:{W:'Frame and text alternative',S:'Filmstrip',A:'Play or pause'},
     rules:{
-      T:quiet,N:vertical+up,C:up,A:down,
+      T:quiet,N:up+'justify-content: end;',C:up,A:down,
       'W :is(img,video,svg)':hung('54svh','left'),
       S:'display: grid; align-items: center; gap: .4rem;',
       'S input[type="range"]':'inline-size: 100%; margin: 0;'
     },
-    small:{N:'flex-direction: row;',A:up,'W :is(img,video,svg)':hung('46svh')}
+    small:{N:spread,A:up,'W :is(img,video,svg)':hung('46svh')}
   },
   window:{
     cue:'Lead with the result.',
     tall:54,fit:6, level:[3.7,8.5],order:'NTWAC',
-    wide:['1fr 6fr 1fr 3fr','NW../NWTT/NWCC/NWAA','1fr auto auto auto'],
+    wide:['6fr 4fr','WN/W./WT/WC/WA','auto 1fr auto auto auto'],
     narrow:[single,'N/W/T/C/A','auto auto auto auto auto'],
     short:['5fr 6fr','TW/CW/NW/AW','auto auto 1fr auto'],shortArt:82,
     roles:{W:'Result at working size',A:'Link to tool'},
     rules:{
-      N:vertical+up,T:quiet,C:down,
+      N:up+spread,T:quiet,C:down,
       W:'display: grid; align-items: center; align-self: stretch;',
       'W :is(img,video,svg)':hung('78svh'),
-      A:'display: flex; gap: .8rem; flex-direction: column; justify-self: center; inline-size: max-content; max-inline-size: min(14rem, 100%);'
+      A:rail
     },
-    small:{N:'flex-direction: row;',A:'flex-direction: row; flex-wrap: wrap; justify-self: start;', 'W :is(img,video,svg)':hung('50svh')}
+    small:{'W :is(img,video,svg)':hung('50svh')}
   },
   field:{
     cue:'Face the active record across the collection.',
@@ -688,10 +688,10 @@ export const siteFrames = {
   viewport:{
     cue:'Center one detail.',
     fit:6, level:[3.2,8.1],order:'NTCWA',
-    wide:['1fr 4fr 1fr','NT./.C./.W./.A.','auto auto 1fr auto'],
+    wide:['1fr 4fr 1fr','NNN/.T./.C./.W./.A.','auto auto auto 1fr auto'],
     narrow:[single,'N/T/C/A/W','auto auto auto auto 1fr'],
     roles:{W:'One detail',A:'Link to demo'},
-    rules:{T:quiet+middle,C:middle,N:vertical+up,A:middle, W:'align-self: end;','W :is(img,svg,video)':hung('60svh')},
+    rules:{T:quiet+middle,C:middle,N:'justify-content: center;',A:middle, W:'align-self: end;','W :is(img,svg,video)':hung('60svh')},
     small:{T:'justify-self: start; text-align: start;',C:'justify-self: start; text-align: start;',N:'flex-direction: row;',A:'justify-self: stretch;', 'W :is(img,svg,video)':hung('47svh')}
   },
   courier:{
@@ -742,11 +742,11 @@ export const siteFrames = {
   stage:{
     cue:'Line up the prop and the title across the stage floor.',
     tall:53,level:[6.9,10.6], order:'NTWCA',
-    wide:['1fr 5fr 2fr','NWW/.TC/.TA','1fr auto auto'],
+    wide:['1fr 5fr 2fr','NNN/.WW/.TC/.TA','auto 1fr auto auto'],
     narrow:[single,'T/C/W/A/N','auto auto 1fr auto auto'],
     roles:{W:'Whole pose with prop visible'},
     rules:{
-      T:strong+up,N:up,C:up,W:down,
+      T:strong+up,N:up+spread,C:up,W:down,
       'W :is(img,svg,video)':film+' max-block-size: 61svh; object-fit: contain; object-position: center bottom;'
     },
     small:{T:middle,C:middle,N:spread,A:middle,'W :is(img,svg,video)':'max-block-size: 49svh;'}
@@ -755,13 +755,13 @@ export const siteFrames = {
     cue:'Direct the gaze past the choice toward its result.',
     level:[4.7,9.7],order:'NTCWAS',
     wide:['2fr 3fr 2fr','N.S/.TS/.C./W.A','auto 1fr auto auto'],
-    narrow:['minmax(7rem,3fr) 4fr','NN/SS/TT/CC/WA','auto auto auto auto auto'],
+    narrow:['minmax(0,3fr) minmax(0,4fr)','NN/SS/TT/CC/WA','auto auto auto auto auto'],
     roles:{W:'Small observer at the edge',S:'Target of the gaze',A:'Action on target'},
     rules:{
       N:vertical+up,T:quiet+middle+down,A:middle,C:middle+up,W:down,S:up,
       'W :is(img,svg)':hung('18svh','left'),'S :is(img,svg)':hung('39svh','right')
     },
-    small:{N:vertical+'row-gap: 0;',T:middle,C:middle,A:middle,S:fill,
+    small:{N:'flex-direction: row; justify-self: stretch;'+spread,T:middle,C:middle,A:middle,S:fill,
       'W :is(img,svg)':hung('19svh','left'),'S :is(img,svg)':hung('39svh','right')}
   },
 };
@@ -770,16 +770,16 @@ export const siteFrames = {
 // is still in flow so long words, translation and zoom can all grow the view.
 const anchors = {
   'low-left': {
-    map:['4fr 1fr 2fr','..N/TT./C.A','1fr auto auto'],
-    align:{N:vertical+up+right,T:down,C:down,A:right+down}
+    map:['4fr 1fr 2fr','NNN/TT./C.A','1fr auto auto'],
+    align:{N:up+'justify-content: end;',T:down,C:down,A:right+down}
   },
   'low-right': {
     map:['2fr 3fr 2fr','..N/.TT/.CA','1fr auto auto'],
     align:{N:up+'justify-content: end;',T:right+down,C:right+down,A:right+down}
   },
   'mid-left': {
-    map:['1fr 3fr 2fr','N../TT./CC./AA./...','1fr auto auto auto 1fr'],
-    align:{N:vertical+up,T:down+'justify-self: start;',A:up}
+    map:['1fr 3fr 2fr','NNN/TT./CC./AA./...','1fr auto auto auto 1fr'],
+    align:{N:up,T:down+'justify-self: start;',A:up}
   },
   'mid-right': {
     map:['2fr 1fr 3fr','.../..T/..C/..A/..N','1fr auto auto auto 1fr'],
@@ -843,12 +843,12 @@ export function scene(position,id) {
     'high-center':['1fr 1fr','TT/CC/WW/NA',top,{
       T:center,C:center+'padding-top: 0;',A:right+'padding-left: .5rem;',N:vertical+'padding-right: 0;'
     }],
-    'high-left':['2fr minmax(min-content,1fr)','TN/CN/WW/AA',top,{
-      T:'padding: var(--space) .55rem 0 var(--space); justify-self: stretch;',N:vertical+right+'align-items: end; padding-left: 0; overflow-wrap: break-word; max-inline-size: 41vw; box-sizing: border-box;',W:'margin-right: var(--space);',A:right
+    'high-left':[single,'N/T/C/A/W','auto auto auto auto '+gap,{
+      T:'padding-block: 0;',C:'padding-block: 1rem 0;',W:'margin-right: var(--space);'
     }]
   }[position];
   const [cols,areas,rows,patch]=phone;
-  const phoneSize=position.endsWith('center')?size:position.startsWith('mid')?8.2:position==='high-left'?8.9:9.6;
+  const phoneSize=position.endsWith('center')?size:position.startsWith('mid')?8.2:9.6;
   const small={
     page:paper+ink+'padding: 0; gap: 0; min-block-size: 94svh;',
     N:reset+'flex-direction: row; align-items: center; justify-self: stretch;'+spread+edge,

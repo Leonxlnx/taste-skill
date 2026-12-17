@@ -18,7 +18,7 @@ const siteParts = {
   C:['context','p','Optional paragraph by the title'],
   W:['work','div','The actual subject or result'],
   S:['other','div','Related material'],
-  N:['menu','nav','Direct links. To fold crowded rows, link menu.css and defer menu.js. Keep home first with rel=home.'],
+  N:['menu','nav','Direct links. Link menu.css and defer menu.js. Home first with rel=home. Keep a last link with data-ts-keep.'],
   A:['action','div','One next step']
 };
 
@@ -39,7 +39,7 @@ const siteBase = {
   T: 'overflow-wrap: anywhere; text-wrap: balance;',
   C: 'font-size: clamp(1.125rem, 1.56vw, 2rem); max-inline-size: 41ch; line-height: 1.4; overflow-wrap: anywhere;',
   W: '', S:'',
-  N: 'display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.3rem; line-height: 1.25; overflow-wrap: anywhere;',
+  N: 'display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.35rem; font-size: clamp(1rem, .8rem + .36vw, 1.325rem); line-height: 1.25; overflow-wrap: anywhere;',
   A: 'justify-self: start; min-inline-size: min-content; overflow-wrap: break-word;'
 };
 
