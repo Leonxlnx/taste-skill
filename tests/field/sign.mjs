@@ -37,9 +37,9 @@ const profiles=({id,chars,zoom})=>{
 };
 
 await pictureLab(async({evaluate})=>{
-  for(const id of ['arch','block','loop']){
+  for(const id of ['arch','block','loop','stamp']){
     const face=maker.face(id);
-    const chars=[...face.chars,...extra].map(c=>{
+    const chars=[...face.chars,...extra,...(id==='stamp'?extra.toLowerCase().replace(/[ďť]/g,''):'')].map(c=>{
       const g=face.glyph(c);
       return [c,g.d,face.stroke,g.extra];
     });

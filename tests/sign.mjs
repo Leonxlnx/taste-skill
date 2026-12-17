@@ -67,6 +67,27 @@ function glyphs() {
   console.log('ok -',pairs,'pairs at minimum tracking, contour spacing, joins and line breaks');
 }
 
+function mixed(){
+  const stamp=maker.face('stamp');
+  assert.deepEqual(tools.text('Bu\u0308ro Größe','stamp').words,['Büro','Größe']);
+  assert.deepEqual(tools.text('Ärger & Öl','block').words,['ÄRGER','&','ÖL']);
+  assert.notEqual(stamp.glyph('I').d,stamp.glyph('l').d);
+  assert(stamp.glyph('ä').y>stamp.glyph('Ä').y);
+  assert.equal(stamp.glyph('í').d,stamp.glyph('ı').d);
+  assert.deepEqual(stamp.plan(['Ghost','Print']),[['Ghost Print'],['Ghost','Print']]);
+  for(const name of ['Ghost Print','Kaffee & Öl','KÖLN ẞ','Ísis & Íris','loďka','déšť','œil','ångström','Pâtisserie','Büro Größe','Jörg','Aÿ','Gjøa']){
+    const {words}=tools.text(name,'stamp');
+    const plain=tools.design({name,cut:'stamp',layout:'line'});
+    const svg=plain.files['wide.svg'];
+    assert.equal(words.join(' '),name);
+    assert(svg.includes(stamp.art([name]).body));
+    assert(!svg.includes(stamp.art([name.toUpperCase().replaceAll('ẞ','SS')]).body));
+    const curved=tools.design({name,cut:'stamp',profile:'144,72,83,137',space:-3});
+    assert.doesNotMatch(curved.files['sign.html'],/NaN|undefined|Infinity/);
+  }
+  console.log('ok - mixed-case letters, dotless i, accents and descenders');
+}
+
 function profiles(){
   const p=signProfile();
   const examples=[[72,144],[144,72],[72,72],[132,72,144,72],[144,144],[76,117,131,117,76]];
@@ -213,7 +234,7 @@ async function browser(folder){
       const ax=await call('Accessibility.getFullAXTree');
       assert.deepEqual(ax.nodes.filter(v=>v.role.value==='heading').map(v=>v.name.value),signs.map(()=>name));
       const labels=await measure();
-      assert.equal(labels.length,3);
+      assert.equal(labels.length,tools.cuts.length);
       for(const row of labels){
         assert.equal(row.count,which?1:0);
         assert.equal(row.label,!which);
@@ -269,6 +290,7 @@ async function browser(folder){
 const root=fs.mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'taste-sign-'));
 try{
   glyphs();
+  mixed();
   profiles();
   inputs();
   const folder=await outputs(root);

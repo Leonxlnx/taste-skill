@@ -219,7 +219,7 @@ Für einen Link zum Film probiere `--style iris` aus. Bei `splice` wechselt die 
 
 Öffne die neue Datei `.taste-skill/button/<Form>/index.html`. Unter **Live** kannst du den Button ausprobieren. Links bleiben in der Vorschau. Unter **Hover** und **Pressed** kannst du bei aktivierter Bewegung die CSS-Animation anhalten und vor- oder zurückspulen. Bei zu geringem Kontrast zeigt der Editor die angepasste Farbe. Prüfe sie auf deiner Seite erneut. **Save ZIP** enthält das bearbeitete Paar `button.html` und `button.css`. Für eine weitere Variante auf derselben Seite wählst du einen anderen Klassenzusatz mit `--suffix`. Ohne `--href` erhältst du einen Button, dessen Funktion du selbst anschließt.
 
-Soll ein neuer Schriftzug entstehen? [Sign](skills/taste-skill/scripts/sign.mjs) zeichnet denselben Namen auf drei Arten. Behalte vorhandene Logos bei. Setze Überschriften, Bedienelemente und Fließtext in normaler Schrift.
+Soll ein neuer Schriftzug entstehen? [Sign](skills/taste-skill/scripts/sign.mjs) zeichnet denselben Namen auf vier Arten. Mit `--cut stamp` bleiben Groß- und Kleinbuchstaben erhalten. Die drei anderen Varianten arbeiten mit Großbuchstaben. Behalte vorhandene Logos bei. Setze Überschriften, Bedienelemente und Fließtext in normaler Schrift.
 
 ```sh
 node "<skill>/scripts/sign.mjs" "Haus August"

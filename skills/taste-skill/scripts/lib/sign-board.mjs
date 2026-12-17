@@ -4,6 +4,7 @@ import { signProfile } from './sign-profile.mjs';
 import { ruler, rulerCSS, rulerHTML } from './sign-ruler.mjs';
 import { createHash } from 'node:crypto';
 import { alphabet } from './sign-glyphs.mjs';
+import { stamp } from './sign-stamp.mjs';
 import { signMaker } from './sign-draw.mjs';
 import { signTools } from './sign-source.mjs';
 import { signMotion } from './sign-motion.mjs';
@@ -97,7 +98,7 @@ function workbench(initial,tools,motion,bundle){
         const pane=q('tile-'+id);
         pane.style.color=trial.ink;
         pane.style.backgroundColor=trial.paper;
-        const letters=list.map(s=>s.replace(/[^\p{L}0-9]/gu,'')).filter(Boolean);
+        const letters=tools.text(name.value,id).words.map(s=>s.replace(/[^\p{L}0-9]/gu,'')).filter(Boolean);
         const sample=(letters.length>1?letters.map(s=>s[0]).join(''):letters[0]).slice(0,3);
         const first=tools.design({...opts,cut:id,name:sample,align:'center',layout:'line'});
         pane.innerHTML=trial.files['wide.svg']+(trial.files['narrow.svg']||'')+first.files['wide.svg'];
@@ -194,7 +195,7 @@ function workbench(initial,tools,motion,bundle){
 export function signBoard(initial){
   const first=JSON.stringify(initial).replaceAll('<','\\u003c').replaceAll('&','\\u0026');
   const script=(
-    '(()=>{const signProfile='+signProfile+';const ruler='+ruler+';const move='+signMotion+';const maker=('+signMaker+')('+alphabet+');\n'+
+    '(()=>{const stamp='+stamp+';const signProfile='+signProfile+';const ruler='+ruler+';const move='+signMotion+';const maker=('+signMaker+')('+alphabet+');\n'+
     '('+workbench+')('+first+',('+signTools+')(maker,('+paintTools+')(),move),move,'+bundle+');})();'
   ).replaceAll('\r\n','\n');
   const key=createHash('sha256').update(script).digest('base64');
@@ -235,7 +236,7 @@ h1{font-size:clamp(1.65rem,2.45vw,2.6rem);font-weight:680;letter-spacing:-.043em
 #status{position:fixed;z-index:4;right:var(--inset);bottom:1rem;max-width:85vw;background:#171916;color:white;padding:.65rem 1rem;border-radius:.32rem;pointer-events:none}
 main{display:grid;min-width:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(19rem,1fr) auto auto}
 #area{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-width:0;background:#e4e6e2}
-#cover{display:grid;place-items:center;height:100%;width:100%;padding:2rem clamp(1.25rem,3.8vw,5rem);min-width:0}
+#cover{display:grid;grid-template-columns:minmax(0,1fr);max-width:100%;place-items:center;height:100%;width:100%;padding:2rem clamp(1.25rem,3.8vw,5rem);min-width:0}
 #preview{max-width:100%;min-width:0;--ts-sign-height:48svh;font:600 clamp(2rem,4vw,4rem)/1.07 system-ui}
 #preview *{user-select:none}
 .width{display:flex;align-items:center;flex-wrap:wrap;gap:.22rem 1rem;margin:0 var(--inset);min-height:4.7rem}
@@ -255,7 +256,7 @@ input[type=range]{height:44px;width:100%;flex:1;min-width:95px}
   #width::-webkit-slider-thumb{border-radius:5px;background:var(--handle)}
   #width::-moz-range-thumb{border-radius:5px;background:var(--handle)}
 }
-.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.65rem,1.55vw,2rem);padding:0 var(--inset) var(--inset)}
+.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.65rem,1.55vw,2rem);padding:0 var(--inset) var(--inset)}
 .choice{display:grid;grid-template-columns:auto 1fr;gap:.8rem .62rem;align-items:center}
 .choice>input{width:1.1rem;height:1.1rem}
 .choice>span{font-weight:560;min-width:0}
@@ -307,6 +308,9 @@ details p+p{margin-top:.62rem}
   .sample svg{max-height:clamp(3.35rem,9vw,4.35rem)}
   aside{border:0;border-top:1px solid var(--line);padding-block:1.45rem 2rem;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
   aside>div{min-width:0}
+}
+@container editor (max-width:36rem){
+  .choices{grid-template-columns:1fr 1fr}
 }
 @container editor (max-width:30rem){
   .width{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.22rem .72rem;padding-block:1rem .7rem}
@@ -386,7 +390,7 @@ ${rulerCSS}</style></head>
       <label class="switch"><input type="checkbox" id="motion">Widen letters under the pointer</label>
     </div>
     <details><summary>Use the files</summary>
-      <p>Keep the original name in <b>sign.html</b>. Put it inside a heading or home link with room for a full-width block. Link <b>sign.css</b> once. The drawing follows the text color.</p>
+      <p>Put <b>sign.html</b> inside a heading or home link. Give it room and keep the original name. Link <b>sign.css</b> once. The drawing follows the text color.</p>
       <p>For motion, load <b>sign.js</b> with <b>defer</b>. Visitors who prefer reduced motion get the still version.</p>
       <p>The SVGs use the chosen ink on a transparent background. A second SVG is included if the words break differently in a narrow space.</p>
     </details>

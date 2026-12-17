@@ -1,23 +1,23 @@
 #!/usr/bin/env node
 /*
-  Draw an original logotype for a public name. Offline, Node 22+.
+  Draw a public name. Offline, Node 22+.
     node <skill>/scripts/sign.mjs "Haus August"
     node <skill>/scripts/sign.mjs "North Loop" --cut block --motion --align left
-  For a new identity only. Keep an existing logo and respect the spelling.
-  Use up to five words and 24 characters in capitals, including spaces.
+  For new identities. Keep existing logos.
+  Max 5 words and 24 characters when capitalized, including spaces.
   Latin letters, common accents including German, digits and & + - . : ' / ! ?
-  The art uses capitals (ß becomes SS). The HTML keeps the original name.
-  --cut arch|block|loop    omit to compare all three in proof.html
+  Stamp keeps mixed case. Other cuts use capitals (ß becomes SS).
+  --cut arch|block|loop|stamp    omit for all four
   --layout auto|line|stack or word breaks, e.g. 1,3 after words one and three
   --align left|center|right    --space 0 (whole numbers from -3 to 12, e.g. --space=-2)
   --profile 78,114,132,114,78    2-9 heights (72-144) along the top line, 100 is flat
-  --upright stands Block straight. Shape the edge only when the name calls for it.
-  --separate keeps A and U apart    --motion adds an optional pointer effect
+  --upright stands Block straight.
+  --separate keeps A and U apart    --motion for pointer pressure
   --ink 312012 for SVGs and preview    --paper fbf5ec for preview    --json for paths
-  Edit the name and spacing in index.html. Save ZIP exports one cut.
+  Compare in proof.html. Edit in index.html. Save ZIP exports one cut.
   Use sign.html inside a heading or home link with room for a full-width block.
   Link sign.css once. Set the text color on the page. Defer sign.js for motion.
-  Inspect letter gaps, joins, accents, narrow boxes and the plain text fallback.
+  Check gaps, joins, accents, small sizes and plain text.
 */
 import './lib/help.mjs';
 import { parseArgs } from 'node:util';
@@ -49,7 +49,8 @@ main{display:grid;grid-template-columns:repeat(${choices.length},minmax(0,1fr));
 figure{min-width:0;display:grid;grid-template-rows:1fr auto 1fr;align-items:end;justify-items:center;padding:clamp(16px,2.4vw,48px)}
 figure div{grid-row:2;width:100%;font:600 clamp(2rem,4vw,5rem)/1.07 system-ui;text-align:center;--ts-sign-height:62svh}
 figcaption{grid-row:3;padding:1.5rem 0 .25rem;font:500 1.125rem system-ui;overflow-wrap:anywhere}
-@media(max-width:62rem){main{grid-template-columns:100%}figure div{--ts-sign-height:${choices.length===1?62:24}svh}}
+${choices.length===4?'@media(max-width:86rem){main{grid-template-columns:repeat(2,minmax(0,1fr))}figure div{--ts-sign-height:32svh}}':''}
+@media(max-width:48rem){main{grid-template-columns:100%}figure div{--ts-sign-height:${choices.length===1?62:24}svh}}
 </style>
 ${choices[0].files['sign.js']?'<script defer src="sign.js"></script>':''}
 </head><body><main aria-label="Lettering proof">

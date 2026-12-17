@@ -33,9 +33,9 @@ const ink=async items=>{
 };
 
 await pictureLab(async({evaluate})=>{
-  for(const id of ['arch','block','loop']){
+  for(const id of ['arch','block','loop','stamp']){
     const face=maker.face(id);
-    const labels=[...face.chars,...extra,'ØÎ','KÖLN','ÄU','AU','DÉJÀ','ÇØ','TŮŇ','FÜR','SÜD WEST','HALB ACHT'];
+    const labels=[...face.chars,...extra,...(id==='stamp'?[...extra.toLowerCase(),'Büro Größe','gyjp','loďka','déšť','ßẞ']:[]),'ØÎ','KÖLN','ÄU','AU','DÉJÀ','ÇØ','TŮŇ','FÜR','SÜD WEST','HALB ACHT'];
     let low=Infinity,pair,count=0;
     for(const profile of [[72,144],[144,72],[72,72],[144,144],[144,72,144,72],[76,117,131,117,76]]){
       const samples=labels.map(text=>{

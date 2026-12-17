@@ -5,7 +5,7 @@ import { signProfile } from './sign-profile.mjs';
 export function signMaker(alphabet){
   // Stroke, natural space, minimum space, optical softness, shear and word gap.
   const {setProfile}=signProfile();
-  const named={arch:[6.75,11.6,5.7,10,0,43],block:[0,6.1,3.8,5,.165,26],loop:[22,9.2,5.9,8,0,43]};
+  const named={arch:[6.75,11.6,5.7,10,0,43],block:[0,6.1,3.8,5,.165,26],loop:[22,9.2,5.9,8,0,43],stamp:[0,6.6,4.2,6,0,39]};
   const cache=new Map();
   const round=v=>Math.round(v*100)/100;
   // Work in 100 cap units. Derive a horizontal contour for every occupied
@@ -105,6 +105,12 @@ export function signMaker(alphabet){
         d=thin?'M-42 97L37 -3H45L-34 97Z':'M-47 99L32 -2H48L-31 99Z';break;
       default: throw Error('Use basic Latin letters or supported accents.');
     }
+    // Fit marks to the x-height. An accent replaces the dot on an i.
+    if(cut==='stamp'&&b.y>10&&mark!=='\u0327'){
+      if(mark==='/')d='M-42 100L28 19H43L-26 100Z';
+      else d=d.replace(/([MLHVQC])([.0-9\- ]*)/g,(_,cmd,args)=>
+        cmd+args.trim().split(/ +/).map((v,i)=>cmd==='V'||i%2?Number(v)+b.y:v).join(' '));
+    }
     const ink=contour(d);
     for(let i=0;i<ink.l.length;i++){
       b.l[i]=Math.min(b.l[i],ink.l[i]+center);
@@ -119,9 +125,9 @@ export function signMaker(alphabet){
     const [stroke,base,gap,soft,slope,space]=named[cut],glyphs=new Map();
     function glyph(c){
       if(glyphs.has(c))return glyphs.get(c);
-      const [k,mark,next]=c==='Ø'?'O/':c.normalize('NFD');
+      const [k,mark,next]=Object.hasOwn(paths,c)?[c]:c==='Ø'?'O/':c==='ø'?'o/':c.normalize('NFD');
       if(next||!Object.hasOwn(paths,k))throw Error('Use A-Z, 0-9 or simple punctuation.');
-      const d=paths[k],ink=contour(d,stroke/2);
+      const d=mark&&k==='i'?paths.ı:paths[k],ink=contour(d,stroke/2);
       const extra=mark?accent(mark,cut,{...ink,...edges(ink)}):'';
       const item={c,d,extra,...ink,...edges(ink),outer:edges(ink,slope)};
       glyphs.set(c,item);
@@ -180,7 +186,7 @@ export function signMaker(alphabet){
         return Math.abs(target-best.width)<1.2?best:r;
       });
       const width=Math.max(...rows.map(g=>g.width)),fraction=opts.align==='left'?0:opts.align==='right'?1:.5;
-      const leading=opts.leading??(cut==='arch'?14:cut==='block'?5:10);
+      const leading=opts.leading??(cut==='arch'?14:cut==='block'||cut==='stamp'?5:10);
       let y=inset;
       for(const r of rows){
         y-=r.top;r.y=y;
@@ -216,7 +222,7 @@ export function signMaker(alphabet){
         const loss=(width-Math.min(...sizes))/width;
         const short=lines.some(s=>s.length===1)?1:0;
         const hanging=lines.filter(s=>/\s[&+]$/.test(s)).length;
-        const prefix=/^(A|AN|THE|DAS|DIE|DER|AM|IM|LA|LE|LES|EL|IL|DE|DU|OF|IN|AT)$/;
+        const prefix=/^(A|AN|THE|DAS|DIE|DER|AM|IM|LA|LE|LES|EL|IL|DE|DU|OF|IN|AT)$/i;
         const orphan=words.length>2?lines.filter(s=>prefix.test(s)).length:0;
         const cost=(lines.length-1)*.18+.58*loss+.2*short+.15*hanging+.82*orphan;
         candidates.push({lines,width,cost});

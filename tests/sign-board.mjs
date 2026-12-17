@@ -130,6 +130,8 @@ async function editor({call,evaluate:ev},html){
   await ev(()=>test.el('reset').click());
   await check(initial);
 
+  await ev(()=>{test.choose('cut','stamp');test.set('name','Büro Größe')});
+  await check({...initial,cut:'stamp',name:'Büro Größe'});
   await ev(()=>test.set('name','Licht und blauer Himmel'));
   await ev(()=>test.el('edge').open=true);
   for(const z of [100,200])for(const w of [320,390,575,900,930,1280,1536]){
@@ -142,7 +144,7 @@ async function editor({call,evaluate:ev},html){
       if(document.documentElement.scrollWidth>innerWidth)problems.push('overflow');
       if(Math.abs(el('preview').clientWidth-parseInt(el('pixels').textContent))>1)problems.push('width');
       const thumbs=[...document.querySelectorAll('.sample svg')].filter(s=>s.clientWidth);
-      if(thumbs.length!==3||thumbs.some(s=>{
+      if(thumbs.length!==4||thumbs.some(s=>{
         const {width,height}=s.viewBox.baseVal;
         return Math.min(s.clientWidth/width,s.clientHeight/height)*100<13;
       }))problems.push('small sample');

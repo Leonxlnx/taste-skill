@@ -12,6 +12,10 @@ I compared the largest display words in a group of public pages at two widths. T
 
 For a bakery, [Wim](https://www.itsnicethat.com/articles/kevin-hogger-wim-bakery-graphic-design-project-100725) and the [Bread&Co sketches](https://jmillans.es/en/projects/breadco) suggest a useful question. Which physical feature distinguishes the thing made here? Try that shape on the first line and compare it with a straight version. In this example the loaf rises in the middle.
 
+For a print studio, compare [Print Club London](https://www.pentagram.com/work/print-club-london) and [Parla](https://www.pentagram.com/work/parla). The first separates expressive lettering from simpler supporting type. The second uses the relationship between neighbouring letters to give the name character. In your own proof, try the mark next to a real paragraph and an action. Can you tell where the words end?
+
+`stamp` started as a two-word mark for an illustrated print studio. This cut keeps mixed case. Its lowercase letters have a high x-height, short descenders and uneven edges. Test names with accents, including next to a tall letter. The art places the caron beside the ascender of ď and ť. See the [Google Fonts diacritics guide](https://github.com/googlefonts/googlefonts.github.io/blob/main/gf-guide/diacritics.md?plain=1).
+
 The alphabets here were drawn from scratch. No font files, borrowed letter paths, screenshots or network calls are needed.
 
 ## How to check it
@@ -20,13 +24,14 @@ The alphabets here were drawn from scratch. No font files, borrowed letter paths
 node skills/taste-skill/scripts/sign.mjs "Haus August" --motion
 node skills/taste-skill/scripts/sign.mjs "Büro Auen" --cut arch --separate
 node skills/taste-skill/scripts/sign.mjs "Halb Acht" --cut block --upright --layout stack --profile 76,117,131,117,76
+node skills/taste-skill/scripts/sign.mjs "Größe" --cut stamp
 node tests/sign.mjs
 node tests/sign-board.mjs
 node tests/field/sign.mjs
 node tests/field/sign-profile.mjs
 ```
 
-In `index.html`, try the actual name at the width of the narrowest place it will appear. If the three small previews run out of room, they show initials or a few letters. Select each to see the full name. Check color contrast on the finished page. Save ZIP includes just the chosen drawing and the files for the site.
+In `index.html`, try the actual name at the width of the narrowest place it will appear. If the four small previews run out of room, they show initials or a few letters. Select each to see the full name. Check color contrast on the finished page. Save ZIP includes just the chosen drawing and the files for the site.
 
 Open the wide and narrow previews. Ask someone to read the name without seeing the prompt. Watch the A and U, the counters of B and 8, the space on both sides of I, the tips of diagonals, and the dot spacing above Ü. If a letter looks like another one, change the cut or keep the name in text. Keep the capitalization in the HTML even when the mark is in capitals.
 

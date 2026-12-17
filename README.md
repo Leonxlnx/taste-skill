@@ -298,7 +298,7 @@ node "<skill>/scripts/sign.mjs" "North Loop" --cut block --align left --motion
 node "<skill>/scripts/sign.mjs" "Halb Acht" --cut block --upright --layout stack --profile 76,117,131,117,76
 ```
 
-Open `proof.html` at different widths. The first command shows three drawings of the same name. Look for a connection to the subject. In a building with arched windows, the A and U can share a post. Try `--separate` if that makes the name hard to read.
+Open `proof.html` at different widths. The first command compares four drawings. Choose `--cut stamp` for mixed case and a hand-cut edge. The other three use capitals. Look for a connection to the subject. In a building with arched windows, the A and U can share a post. Try `--separate` if that makes the name hard to read.
 
 In the bakery example the top of the name follows the curve of a loaf. In `index.html`, open **Shape the top line** and draw across the points or adjust them with the arrow keys. You can also edit the name, spacing, line breaks and colors. Set the preview to the actual width on your page. Select a drawing and use **Save ZIP** to get the files for that version.
 

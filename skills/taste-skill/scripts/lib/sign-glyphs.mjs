@@ -1,6 +1,7 @@
-// Three original alphabets for short names. Only absolute M, L, C, Q,
+// Four original alphabets for short names. Only absolute M, L, C, Q,
 // H, V and Z commands with explicit coordinates are used.
 import './help.mjs';
+import { stamp } from './sign-stamp.mjs';
 
 export function alphabet(cut) {
   // Original centre lines for a round arch and its reflection.
@@ -155,5 +156,6 @@ export function alphabet(cut) {
     '!':'M0 11V54 M0 88V89',
     '?':'M0 26 C5 16 14 11 26 11 C42 11 52 18 52 30 C52 46 31 46 27 58 M27 88V89'
   };
-  throw Error('Use arch, block or loop.');
+  if(cut==='stamp')return stamp();
+  throw Error('Use arch, block, loop or stamp.');
 }

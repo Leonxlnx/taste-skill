@@ -3,7 +3,7 @@ import './help.mjs';
 import { signProfile } from './sign-profile.mjs';
 
 export function signTools(maker,paint,motion) {
-  const tones={arch:['#412116','#fbf3e7'],block:['#132f26','#ffea4e'],loop:['#45162b','#ff9476']};
+  const tones={arch:['#412116','#fbf3e7'],block:['#132f26','#ffea4e'],loop:['#45162b','#ff9476'],stamp:['#15140f','#ffdf40']};
   const cuts=Object.keys(tones);
   // Type remains the fallback when the box would reduce the lettering to a label.
   const steps=[7,10,14,19,26,34,48];
@@ -49,22 +49,23 @@ export function signTools(maker,paint,motion) {
     if(typeof value!=='string'||!/^#?[\da-f]{6}$/i.test(value))throw Error('Use six hex digits for a color.');
     return '#'+value.slice(-6).toLowerCase();
   }
-  function text(name){
+  function text(name,cut){
     if(typeof name!=='string'||name.length>90||/[\p{C}\p{Zl}\p{Zp}]/u.test(name))
       throw Error('Use one line of text.');
     const plain=name.normalize('NFC').trim().replace(/\p{Zs}+/gu,' ');
-    const title=plain.replaceAll('ẞ','SS').replaceAll('’',"'").replace(/[‐‑]/g,'-').toUpperCase();
+    const mixed=plain.replaceAll('’',"'").replace(/[‐‑]/g,'-');
+    const title=mixed.replaceAll('ẞ','SS').toUpperCase();
     const words=title.split(' ');
     if(!/[\p{L}0-9]/u.test(title)||words.length>5||title.length>24)
       throw Error('Use a name up to 24 capitals including spaces and at most five words.');
     if(!/^[A-ZÀ-ÏÑ-ÖØ-ÝČĎĚŇŒŘŠŤŮŸŽ0-9 &'!+.:?\/-]+$/.test(title))
       throw Error('Use Latin letters, digits or simple punctuation. Keep other scripts in live type.');
-    return {plain,words};
+    return {plain,words:cut==='stamp'?mixed.normalize('NFKC').split(' '):words};
   }
   function design(options){
     const {name,cut,align='center',layout='auto',space=0,separate=false,upright=false,motion:move=false}=options;
-    const {plain,words}=text(name);
-    if(!cuts.includes(cut))throw Error('Use arch, block or loop.');
+    const {plain,words}=text(name,cut);
+    if(!cuts.includes(cut))throw Error('Use arch, block, loop or stamp.');
     if(!['left','center','right'].includes(align))throw Error('Use left, center or right.');
     if(!['auto','line','stack'].includes(layout)&&!(typeof layout==='string'&&/^[1-4](,[2-4])?$/.test(layout)))throw Error('Use auto, line or stack.');
     if(!Number.isInteger(space)||space< -3||space>12)throw Error('Use a whole spacing value from -3 to 12.');
