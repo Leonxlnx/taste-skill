@@ -40,7 +40,7 @@ import { randomInt } from 'node:crypto';
 import { existsSync, realpathSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { prepare } from './direct.mjs';
+import { intent, prepare } from './direct.mjs';
 import { hash } from './lib/style-random.mjs';
 import { weightBand, font as bundled } from './lib/style-type.mjs';
 import { buttonFit, buttonNames } from './lib/button-fit.mjs';
@@ -118,7 +118,6 @@ const names={
 };
 function requested(facts) {
   const wants=facts.normalize('NFKC').toLowerCase().split(/[.!?;,\n]/)
-    .filter(x=>!/\b(no|not|without|avoid|kein\w*|ohne|nicht)\b/.test(x))
     .map(x=>' '+x.replace(/[^\p{L}\d]+/gu,' ').trim()+' ').join('|');
   return r=>names[r.id]?.test(wants)||wants.includes(' layout '+r.id.replaceAll('-',' ')+' ');
 }
@@ -313,6 +312,7 @@ export function style(kind, facts, options = {}) {
   const input = { media, invent, type, pool, bins };
   const plan = prepare(kind, facts, { ...input, seed });
   const brief = plan.draw();
+  facts = intent(facts);
   input.letters = lettering(kind, facts, options);
   input.buttons = buttonFit(kind, facts, options.action);
   if (![single, all, fresh].every(x => typeof x === 'boolean')) throw Error('Use --single, --all and --fresh as flags.');

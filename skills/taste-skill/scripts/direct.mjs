@@ -27,160 +27,160 @@ export const directions = JSON.parse(readFileSync(new URL('../library/directions
 
 // Each works with one still.
 const photos = [
-  'Cross the frame with one word. Stop where contrast drops.',
-  'Align shots to type, largest in the middle. One can stand alone.',
-  'Center the shot. Balance name and fact on opposite sides.',
-  'Float the whole shot. Nest the title in quiet space.',
-  'Set type on a surface in the uncropped shot. Keep navigation clear.',
-  'Open a strip of the photo between lines of type. Use full width.',
-  'Fit type to a contour. Scroll it behind the near edge.',
-  'Lift a shot from lower right to the title. Action in margin.',
-  'Fill the screen. Set type and action in quiet corners.',
-  'Compare two shots at equal scale. With one, pair shot and proof.'
+  'Let one word cross the frame. Check contrast.',
+  'Align shots with type, largest in the middle.',
+  'Frame a central shot with the name and one fact.',
+  'Float a whole print. Tuck type beside it.',
+  'Fit type in the uncropped shot. Keep links clear.',
+  'Set a strip of the photo between lines of type.',
+  'Slide type behind a near edge.',
+  'Lift a shot from lower right. Action in margin.',
+  'Fill the screen. Keep words in one quiet corner.',
+  'Match two shots in scale or pair a shot with a detail.'
 ];
 
 // Pair each film cue with its composition.
 const film = {
-  span: 'Fit the title to an edge in the film. Check it on pause and on the fallback poster.',
-  anchor: 'Switch between two stills. Keep one point fixed in both frames.',
-  crop: 'Widen from a detail. Keep it visible on phones and in the poster.',
-  sequence: 'Link stills of different sizes to their times in one take. Match a shape across the cut.',
-  type: 'Link a phrase to its instant. Use a still and clear words if playback fails.',
-  entry: 'Use a still just before crossing a threshold. Aim the next view through it.',
-  detail: 'Magnify part of a paused frame. Keep the whole in sight. Return to the same instant.',
-  reverse: 'Start near the end. Rewind to the start. Keep both stills clear without playback.'
+  span: 'Fit type to an edge in the film. Check pause and poster.',
+  anchor: 'Hold one point across two stills.',
+  crop: 'Widen from a detail. Keep it on phones and the poster.',
+  sequence: 'Match a shape across cuts. Link stills to times.',
+  type: 'Link a phrase to its instant. Offer a still if playback fails.',
+  entry: 'Frame a threshold in a still. Aim the next view through it.',
+  detail: 'Magnify a paused detail. Return to that instant.',
+  reverse: 'Rewind from the end. Show both stills without playback.'
 };
 const framing = (scene, surface, clip) => ({ scene, surface, clip });
 const studies = {
   product: [
-    'Look up from the work surface. Cross the foreground with a near edge.',
-    'One uninterrupted field. Place price and action under a central silhouette.',
-    'Look straight down. Fit type to a contour. Tilt on inspection.',
-    'Look through a gap in the object. Set the price along the rim.',
-    'Start at the contact shadow. Reveal the room in a reflection.',
-    'Run one material edge diagonally to the price.',
-    'Show one part at two scales. Move the close-up on input.',
-    'Fill the screen with one working detail. Set type inside it. Scroll out to the whole.',
-    'Open with a working part. Let people move it. Price below.',
-    'Set type between two parts. Join them. Label illustrative steps.'
+    'Look up across a work surface. Show its near edge.',
+    'One uninterrupted field. Action below the silhouette.',
+    'Look down. Fit type to a curve. Tilt on inspection.',
+    'Look through the object. Set type along the rim.',
+    'Start at the shadow. Reveal the room in a reflection.',
+    'Aim a diagonal edge at the action.',
+    'Show two scales. Move the close-up on input.',
+    'Fill the screen with a working detail. Pull back on scroll.',
+    'Let visitors move one part. Put price with choices below.',
+    'Join two parts around the name. Label illustrative steps.'
   ],
   software: [
-    framing('Fill the top with one detail. End it at a low title. Pull back to the full result.',
-      'Give it one color.'),
-    framing('Put the input in the center. Spread its effect to both edges as you edit.',
-      'Color from the result.'),
-    framing('Carry a single result across a seam, showing what changed. Fit type to the outline.',
-      'Match both halves.'),
-    framing('Set the result between two lines of type. Widen that gap on use. Rejoin the title on phones.',
+    framing('Fill the top with a detail. Title low. Pull back to the full result.',
+      'Use one color.'),
+    framing('Edit a central input. Show its effect out to both edges.',
+      'Use its color.'),
+    framing('Carry a result across a seam. Fit type to the changed edge.',
+      'Match colors.'),
+    framing('Widen a title gap around the result. Rejoin it on phones.',
       'Use one ink.'),
-    framing('Stretch the output across the frame. Tuck words into a corner. Work one part in place.',
-      'Keep its ground.'),
-    framing('Show the work as sent. Let it run off the left edge. Lead one detail back to its source.',
+    framing('Run output edge to edge. Edit in place. Keep words together.',
+      'Keep its color.'),
+    framing('Run the finished work off the left. Trace a detail to its source.',
       'Keep its paper.'),
-    framing('Center the result between offer and action. Pull back to see it in context.',
-      'One vivid ink on open space.'),
-    framing('Hold several related samples along one edge. Open the selected one across the rest.',
+    framing('Center the result between offer and action. Pull back for context.',
+      'Use one vivid ink.'),
+    framing('Line samples along one edge. Open the choice across the rest.',
       'Match its color.'),
     {
-      scene: 'Run the action from upper left to lower right. Stop the title where the tool changes things.',
-      surface: 'Accent that turn.',
-      edit: 'Make the heading the demo. Let one edit change how the words fit together. Let the type be the artwork.'
+      scene: 'Move from top left to low right. End the title where the result changes.',
+      surface: 'Accent the change.',
+      edit: 'Make the heading the demo. Let one edit change how the words fit.'
     },
-    framing('Set the title on the top edge of one wide close-up. Put the action in a gap inside it.',
+    framing('Set type on a wide close-up. Place the action in a clear gap.',
       'Share its light.')
   ],
   portfolio: [
-    framing("Meet two works at a shared shape. Keep the join still as you switch.",
-      "Carry one color across."),
-    framing("Open on a life-size detail. Pull back until the whole piece fits. Hold the name.",
-      "Use the material's color."),
-    framing("Give each project name a full line. Open a work between two lines.",
-      "Take link color from it."),
-    framing("Run a wide work to the top edge. Fit name and contact below. Unfold it from that edge.",
+    framing("Join works at a shared shape. Hold it on change.",
+      "Carry one color."),
+    framing("Pull back from a life-size detail. Hold the name.",
+      "Use a color from it."),
+    framing("Set one title per line. Open a work between lines.",
+      "Sample its color for links."),
+    framing("Unfold from the top edge. Keep contact below.",
       "Keep its light."),
-    framing("Hold one work in the center. Set name and index on opposite sides. Swap at one scale.",
-      "Give it air."),
-    framing("End a strong line in the work at the maker's name. Follow that line into a detail.",
-      "Extend one color to the edge."),
-    framing("Align two unlike works at their point of use. Put words well above. Show a change in scale.",
+    framing("Hold work in the center. Swap at one scale.",
+      "Title and index on opposite sides."),
+    framing("Meet the name at a strong edge. Trace it to a detail.",
+      "Extend one color."),
+    framing("Align unlike works where used. Change scale.",
       "Match their light."),
-    framing("Let a work fill a screen. Place name and contact in reach. Step inside on use.",
+    framing("Let work fill a screen. Keep contact in reach.",
       "Keep all four edges."),
-    framing("Stack titles along the bottom. Let each pull its work up behind the rest.",
-      "Accent the active title."),
-    framing("Let work on the left cut into a slim margin of type. Follow that edge into the next piece.",
+    framing("Pull the chosen work up behind a low stack of titles.",
+      "Accent the choice."),
+    framing("Run work into a slim right margin of type. Follow that edge.",
       "Match the edge color.")
   ],
   place: [
-    framing('Use the light in the strongest material for both scene and practical details.',
-      'Set the name and menu in that light.', film.span),
-    framing('Grow a detail into a view of its surroundings. Keep arrival times in sight.',
-      'Move from deep color to daylight.', film.crop),
-    framing('Follow a visit in order. Change scale at the moment worth the trip.',
-      'Carry the time of day into the color.', film.sequence),
-    framing('Use the proportions of something visitors handle. Repeat them at another scale.',
-      'Take its color to the top edge.'),
-    framing('Show how a single guest fits into a gathering.',
-      'Give the two views one deep background.'),
-    framing('Keep the visitor still. Change the view to reveal a choice.',
-      'Run the scene behind the menu.', film.anchor),
-    framing('Set the programme like a print to take home. Break it where a decision happens.',
-      'Use one ink on a strong local color.', film.type),
-    framing('Frame the destination through a threshold.',
-      'Set the title in shadow with daylight beyond.', film.entry),
-    framing('Put the practical details on the way to the attraction. Say them once.',
-      'Reserve the strongest color for the destination.'),
-    framing('Move from a distant view to a detail worth the trip.',
-      'Use the sharpest contrast up close.', film.detail)
+    framing('Use the light in the strongest material.',
+      'Set type in that light.', film.span),
+    framing('Pull back from a detail. Keep arrival times in sight.',
+      'Move from shade to daylight.', film.crop),
+    framing('Follow the visit. Change scale at its high point.',
+      'Match the hour.', film.sequence),
+    framing('Repeat the shape of an object visitors handle at two scales.',
+      'Carry its color up.'),
+    framing('Find one guest in a crowd.',
+      'Match both backgrounds.'),
+    framing('Hold the visitor still. Change the view to show a choice.',
+      'Run it behind the menu.', film.anchor),
+    framing('Break a printed programme at the first choice.',
+      'Use one ink on local color.', film.type),
+    framing('Frame the destination through a door.',
+      'Set type in shade. Light the far end.', film.entry),
+    framing('Give directions once on the way in.',
+      'Save strong color for arrival.'),
+    framing('Cut from a long view to a detail worth the trip.',
+      'Sharpen contrast up close.', film.detail)
   ],
   site: [
-    framing('Let a real unit in the subject set the spacing. Change it with the unit.',
-      'Take one color from that unit to every edge.', film.sequence),
-    framing('Show a fragment whose meaning changes when you see the whole.',
-      'Crop at the top. Set the title in the darkest part.', film.crop),
-    framing('Make a sentence the navigation. Link its verbs to real actions.',
-      'Use two inks in unequal amounts.', film.type),
-    framing('Move from a dense passage to a clear field for the decision.',
-      'Take away the background color at that point.'),
-    framing('Cut the view along a real edge of the subject. Follow it through one transition.',
-      'Let it divide the header too.', film.span),
-    framing('Let a small fact change how someone reads a large one.',
-      'Give it the strongest contrast.'),
-    framing('Use the reading order of an artifact from the work.',
-      'Extend its surface behind the name and controls.'),
-    framing('Start at the result. Let someone retrace the steps that led there.',
-      'Set the name in the space left by the result.', film.reverse),
-    framing('Keep a familiar object still as the world around it changes scale.',
-      'Soften the color beyond it.', film.anchor),
-    framing('Turn the main question into a control with a visible answer.',
-      'Show a useful result before the first click.', film.detail)
+    framing('Space elements by a real unit. Change them with it.',
+      'Extend its color.', film.sequence),
+    framing('Reveal a whole that changes how a detail reads.',
+      'Crop high. Title in shadow.', film.crop),
+    framing('Link the verbs in a sentence to real actions.',
+      'Use two inks unevenly.', film.type),
+    framing('Clear a dense field at the first decision.',
+      'Drop the background color.'),
+    framing('Cut along a real edge. Follow it through one transition.',
+      'Split the header there.', film.span),
+    framing('Let a detail change the larger picture.',
+      'Give it high contrast.'),
+    framing('Borrow the reading order of a real object.',
+      'Extend its surface under the menu.'),
+    framing('Retrace the steps from a result.',
+      'Set type in the gap it leaves.', film.reverse),
+    framing('Hold an object still. Change scale around it.',
+      'Soften distant color.', film.anchor),
+    framing('Make the main question a control.',
+      'Show an answer before input.', film.detail)
   ],
   dashboard: [
-    'Start with the longest real value. Align fields people repeatedly compare.',
-    'Carry one position across views. Highlight evidence for the current selection in each.',
-    'Act on the record itself when safe. Keep local actions nearby and keyboard accessible.',
-    'Lead with the next decision. Keep other work readable and within reach.',
-    'Keep focus and position through updates. Leave room for numbers and names.',
-    'Show scope, selection and effect consistently, even without color.',
-    'Put the reason for an outlier one action away.',
-    'Size each view by the data. Give space to comparisons that are hard to do mentally.',
-    'Keep the reading edge still when details open. Move secondary information aside.',
-    'Trace the shortest useful keyboard path. Group controls in that order.'
+    'Allow for the longest value. Align comparisons.',
+    'Hold position across views. Mark evidence for the selection.',
+    'Act on the record when safe. Keep local actions on the keyboard.',
+    'Lead with the next decision. Keep other work in reach.',
+    'Keep focus and position on updates. Allow long names.',
+    'Show scope, choice and effect without relying on color.',
+    'Explain an outlier in one action.',
+    'Give more space to difficult comparisons.',
+    'Open details without shifting the reading edge.',
+    'Group controls in keyboard order.'
   ]
 };
 
 // A visitor enters a physical size to get a price.
 const measures = [
-  'Edit size inside the offer. Stretch a full-width sample below the price.',
-  'Pull material from both edges. Fit the size and price in the gap.',
-  'Stack size and cost in the middle. Move both edges as the piece grows.',
-  'Edit size on the whole piece. Anchor the price to its lower edge.',
-  'Build across in real units. Show how much one more would cost.',
-  'Align input and price to the same seam. Keep them close on phones.',
-  'Wrap the work around a single field. Keep the final cost in that opening.',
-  'Cut a strip to the chosen length. Show what fits below it.',
-  'Fix the top edge. Keep size and price on the moving edge.',
-  'Build up from the floor. Keep the cost level with the top edge.'
+  'Edit size above a full-width sample and price.',
+  'Pull both ends apart. Put size and price in the gap.',
+  'Grow from the center. Keep size and cost together.',
+  'Edit the full piece. Fix price to its lower edge.',
+  'Add real units. Show the cost of one more.',
+  'Align input and price at a seam. Keep them close.',
+  'Frame one field and its price with the work.',
+  'Cut to length. Show what fits below.',
+  'Anchor the top. Move size and price with the base.',
+  'Build from the floor. Keep cost at the top.'
 ];
 
 function dimension(kind, facts) {
@@ -194,44 +194,44 @@ function dimension(kind, facts) {
 
 // A public event with no pictures. Show the activity through its own timing.
 const sessions = [
-  'Fit the name into a pause in the action. Resume on input.',
-  'Set the start time big. Let the activity move through the digits.',
-  'Run the visit across the width. Slow at the reason to come.',
-  'Put a playable detail inside the title. Keep time and place close.',
-  'Show the result above the title. Let visitors rebuild it from below.',
-  'Set two moments in opposite corners. Run the title between them.',
-  'Give the name the rhythm of the activity. Let the visitor set the pace.',
-  'Fill every edge with one instant. Pull back to show when it happens.',
-  'Put a working strip beneath the words. Open it up on use.',
-  'Fit the parts around the name. Let a visitor play one part alone.'
+  'Fit the name to a pause. Resume on input.',
+  'Move the activity through large start-time digits.',
+  'Run the visit across the page. Slow at the highlight.',
+  'Fit a playable moment into the title.',
+  'Let visitors rebuild the result above the title.',
+  'Connect opposite moments with the title.',
+  'Let visitors set the pace of the name.',
+  'Fill the frame with an instant. Pull back to its time.',
+  'Expand a working strip below the title.',
+  'Arrange parts around the name. Let visitors play one.'
 ];
 
 // Show the curatorial idea in the work.
 const exhibits = [
-  'Begin inside the work. Fit the title between two details. Pull back.',
-  'Set the title along a line in the work. Follow it into a second piece.',
-  'Nest the whole inside a huge detail. Match one point. Use the gap for type.',
-  'Fill the foreground with a near object. Set the heading behind. Keep the whole in reach.',
-  'Match two crops in scale. Name the link between them. Scroll to both originals.',
-  'Center one tall work in full. Place the name on either side, level with a discovery.',
-  'Fit type to a strong edge. Let the work fill the space beyond it on scroll.',
-  'Align one feature across fragments. Let the title take the place of one.',
-  'Enlarge a tiny detail within its resolution. Fit the title in quiet space. Keep the whole in reach.',
-  'Hang one whole work from a letter of the title. Use one color from it as ground.'
+  'Title between two details. Pull back.',
+  'Follow a line from the title into a second work.',
+  'Nest the whole in a detail. Match one point.',
+  'Tuck the heading behind a near edge. Offer the whole.',
+  'Match two crops in scale. Show both originals below.',
+  'Center a tall work. Align its name with a discovery.',
+  'Fit type to an edge. Expand the work past it.',
+  'Align fragments. Replace one with the title.',
+  'Enlarge within resolution. Keep the whole in reach.',
+  'Hang a work from one letter. Extend one color.'
 ];
 
 // Services without supplied pictures.
 const services = [
-  'Fit one sentence to the outline of the work. Pull back to see it whole.',
-  'Show input above, result below. Pause where the work changes.',
-  'Open a gap in the heading for a detail. Follow it into the work.',
-  'Fill the screen with two surfaces meeting. Show the change along the join.',
-  'Set a decision under the offer. Let two inputs change one answer in place.',
-  'Bring the work in from the left until it meets a key word.',
-  'Set the work down the center. Let the closest detail open sideways.',
-  'Lead with a bold offer. Carry one word into a close view of the work.',
-  'Show a tool above its effect. Open a sample in the space between.',
-  'Fit the offer between matching parts. Bring them together on scroll.'
+  'Fit a sentence to the outline. Pull back.',
+  'Input above, result below. Pause at the change.',
+  'Follow a detail through a gap in the heading.',
+  'Meet two surfaces. Reveal the change along the join.',
+  'Let two inputs change an answer below the offer.',
+  'Slide the work left to meet a key word.',
+  'Open a central detail sideways.',
+  'Carry one word of the offer into a close-up.',
+  'Open a sample between a tool and its effect.',
+  'Frame the offer with matching parts. Join on scroll.'
 ];
 const themes = ['tension', 'echoes', 'heat', 'the edge of water', 'metal', 'a seam', 'rhythm', 'traces of wear', 'weight', 'a change of scale', 'transparency', 'a reflection'];
 
@@ -418,6 +418,16 @@ const material = {
   type: 'Start on one letter. Recompose for narrow screens. Verify variable axis tags and limits in the font.'
 };
 
+// Drop explicit exclusions before matching topics. Preserve the subject
+// on either side of the clause and expressions like "no-code".
+export function intent(text) {
+  const veto = /(?:^|[\s,(:])(?:no(?![ -]code\b)|not(?! (?:only|just)\b)|avoid|without|kein(?:e[nmrs]?)?|ohne|nicht(?! nur\b))\s+/iu;
+  if (!veto.test(text)) return text;
+  return text.replace(/\b(?:no need|not) for\b/giu,'no')
+    .split(/(?:[.!?;\n]|\b(?:but|instead|for|with|aber|sondern|für|mit|dafür)\b|,(?![^,.!?\n]{0,36}\b(?:or|nor|oder)\b))/iu)
+    .map(part => part.split(veto,1)[0]).join(', ');
+}
+
 const normalize = (value) => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 // An event in a room can be the reason to visit. A room for hire is a different task.
@@ -448,6 +458,14 @@ function relevant(row, rows, facts) {
   if (row.hits.length !== 1) return true;
   const has = id => rows.some(r => r.id === id);
   switch (row.hits[0]) {
+    case 'map':
+      return !/ map (?:an? |the |each )?(?:issues?|tasks?|fields?|roles?|columns?|values?|tickets?) to /.test(facts);
+    case 'hotel':
+    case 'rooms':
+    case 'zimmer':
+      return row.id !== 'threshold' || !has('stay');
+    case 'venue':
+      return !has('calendar');
     case 'buildings':
     case 'gebäude':
       return !has('wayfinding');
@@ -546,7 +564,7 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
     throw Error('--series needs a positive position.');
   if (!Number.isInteger(frameSeed) || frameSeed < 0 || frameSeed > 0xffffffff) throw new Error('--seed takes an unsigned 32-bit integer.');
   if (typeof brief !== 'string' || brief.length > 2000 || !normalize(brief)) throw new Error('Give a brief summary of the actual job (up to 2000 characters).');
-  const facts = ' ' + normalize(brief) + ' ';
+  const facts = ' ' + normalize(intent(brief)) + ' ';
   // A notification feed may have no settings.
   const inherits = kind === 'dashboard' && / (defaults?|overrides?|overridden|inherited|inheritance|standardwerte?) /.test(facts);
   const scoped = inherits || (kind === 'dashboard' && / (exceptions?|per project|per channel|ausnahmen?) /.test(facts));
@@ -593,8 +611,10 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
   const settings = options.find(row => row.id === 'preferences' &&
     row.hits.some(h => h !== 'settings' && h !== 'einstellungen'));
   const sorted = ranked(options, seed, row => row.id);
+  // A phrase like "private room" beats a single generic hit like "room".
+  const score = r => r.hits.length === 1 && r.hits[0].includes(' ') ? 1.5 : Math.min(3, r.hits.length);
   const order = kind === 'portfolio' ? portfolioOrder(sorted, media) :
-    sorted.sort((a, b) => Math.min(3, b.hits.length) - Math.min(3, a.hits.length));
+    sorted.sort((a, b) => score(b) - score(a));
   const allocation = options.find(row => row.id === 'allocation');
   const choice = settings || allocation || order[variant % order.length];
   // A second idea needs independent evidence.

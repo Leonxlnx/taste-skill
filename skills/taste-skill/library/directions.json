@@ -2,21 +2,21 @@
   "product": [
     {
       "id": "consequence",
-      "cues": ["lamp", "dimmer", "dimmable", "shadows", "torch", "flashlight", "lighting", "projector", "leuchte", "lampe", "licht", "lights", "reading light", "light source", "brightness", "dimming", "lampen", "beleuchtung"],
+      "cues": ["lamp", "dimmer", "dimmable", "shadows", "torch", "flashlight", "lighting", "projector", "leuchte", "lampe", "licht", "lights", "reading light", "light source", "brightness", "dimming", "lampen", "beleuchtung", "wall light", "ceiling light", "floor light"],
       "join": "Trace light across a change of surface.",
       "idea": "Light a detail buyers read or distinguish. Adjust the light up close.",
       "test": "Hide the value. Check detail and falloff at high power."
     },
     {
       "id": "cut",
-      "cues": ["machined", "cast", "carved", "milled", "engraved", "moulded", "molded", "single block", "bent", "gefräst", "gegossen"],
+      "cues": ["machined", "cast", "carved", "milled", "engraved", "moulded", "molded", "single block", "bent", "gefräst", "gegossen", "gebogen", "gebogener", "geschnitzt"],
       "join": "Match the tool mark to its opening.",
       "idea": "Trace the cut. Use the space it leaves.",
       "test": "Check against a source. Keep solids intact."
     },
     {
       "id": "finish",
-      "cues": ["finish", "finishes", "colours", "colors", "variants", "swatches", "farben", "fabrics", "textiles", "finishing", "colourways", "colorways"],
+      "cues": ["finish", "finishes", "colours", "colors", "variants", "swatches", "farben", "fabrics", "textiles", "finishing", "colourways", "colorways", "colour", "color", "oberfläche", "farbauswahl"],
       "join": "Vary the finish under one light.",
       "idea": "Switch finishes under fixed light at one angle.",
       "test": "Keep controls close. Carry finish to checkout."
@@ -37,14 +37,14 @@
     },
     {
       "id": "fit",
-      "cues": ["fit", "ergonomic", "size", "pocket", "carry", "wearable", "clothing", "footwear", "sizes", "shoe", "shoes", "sizing", "trainers", "sneaker", "sneakers", "knitwear", "backpack", "portable", "tragbar", "größen", "größe"],
+      "cues": ["fit", "ergonomic", "size", "pocket", "carry", "wearable", "clothing", "footwear", "sizes", "shoe", "shoes", "sizing", "trainers", "sneaker", "sneakers", "knitwear", "backpack", "portable", "tragbar", "größen", "größe", "jacke", "schuhe", "schuh", "laufschuhe", "kleidung", "rucksack"],
       "join": "Keep contact visible as scale changes.",
       "idea": "Show fit against a familiar object.",
       "test": "Check scale on phones and at a new angle."
     },
     {
       "id": "opening",
-      "cues": ["folds", "folding", "hinge", "articulated", "modular", "reversible", "assembly", "mounting", "stacked", "foldable", "expandable", "aufklappbar", "klappbar"],
+      "cues": ["folds", "folding", "hinge", "articulated", "modular", "reversible", "assembly", "mounting", "stacked", "foldable", "expandable", "aufklappbar", "klappbar", "klappmöbel", "falten", "scharnier", "montage"],
       "join": "Fix the joint. Clear its path.",
       "idea": "Hold the pivot. Move words clear of the arc.",
       "test": "Test both ends by touch and keyboard."
@@ -58,7 +58,7 @@
     },
     {
       "id": "wear",
-      "cues": ["repair", "replace", "refill", "restore", "patina", "second hand", "refurbished", "renewable", "repairable", "recycled", "gebraucht", "reparatur"],
+      "cues": ["repair", "replace", "refill", "restore", "patina", "second hand", "refurbished", "renewable", "repairable", "recycled", "gebraucht", "reparatur", "ersatzteile", "ersetzen", "nachfüllen"],
       "join": "Show replaceable parts where wear starts.",
       "idea": "Move from new to first wear. Show care there.",
       "test": "Verify terms. Never infer lifespan from material."
@@ -92,14 +92,14 @@
   "software": [
     {
       "id": "time-cost",
-      "cues": ["latency", "slow", "delay", "bottleneck", "trace", "tracing", "debugging", "profiling", "queue", "wartezeit", "langsam", "queues", "spans", "span", "slowest", "traces", "debug", "profiling tool", "opentelemetry", "latenz"],
+      "cues": ["latency", "slow", "delay", "bottleneck", "trace", "tracing", "debugging", "profiling", "queue", "wartezeit", "langsam", "queues", "spans", "span", "slowest", "traces", "debug", "profiling tool", "opentelemetry", "latenz", "wartezeiten", "request timing", "request tracer", "distributed tracer", "web profiler", "trace viewer", "trace explorer", "langsame anfragen", "bottlenecks", "verzögerungen"],
       "join": "Draw waits to scale.",
       "idea": "Name what you diagnose. Show who waits for what. Reach the cause in one step.",
       "test": "Check units and elapsed time. Which overlaps delay the result?"
     },
     {
       "id": "before-after",
-      "cues": ["converts", "convert", "transform", "compress", "generate", "translate", "import", "migrate", "rewrite", "transcribe", "transcript", "dictation", "export", "übersetzen", "umwandeln", "transcription", "translation", "format conversion", "transforms", "migration"],
+      "cues": ["converts", "convert", "transform", "compress", "generate", "translate", "import", "migrate", "rewrite", "transcribe", "transcript", "dictation", "export", "übersetzen", "umwandeln", "transcription", "translation", "format conversion", "transforms", "migration", "subtitles", "untertitel", "subtitle timing", "umrechnen", "zusammenführen", "konvertieren", "converting"],
       "join": "Hold one input still.",
       "idea": "Keep the original. Align a surviving detail.",
       "test": "Check losses. Label samples, costs and limits."
@@ -113,21 +113,21 @@
     },
     {
       "id": "command",
-      "cues": ["keyboard", "command", "terminal", "cli", "command line", "shortcut", "hotkey", "launcher", "tastatur", "befehl", "command palette", "shortcuts", "commands"],
+      "cues": ["keyboard", "command", "terminal", "cli", "command line", "shortcut", "hotkey", "launcher", "tastatur", "befehl", "command palette", "shortcuts", "commands", "tastenkürzel", "konsole"],
       "join": "Run one verified command.",
       "idea": "Try one action. Update as they type.",
       "test": "Test keys and mouse. Copy verified commands only. Never change a visitor’s device."
     },
     {
       "id": "search",
-      "cues": ["search", "query", "lookup", "catalog", "knowledge", "archive", "suche", "durchsuchen", "filters", "searchable", "retrieval", "indexing"],
+      "cues": ["search", "query", "lookup", "catalog", "knowledge", "archive", "suche", "durchsuchen", "filters", "searchable", "retrieval", "indexing", "suchfunktion", "suchmaschine"],
       "join": "Track one word into its source.",
       "idea": "Try a real query. Show enough text to judge the match.",
       "test": "Try a missing fact about a known item. Scripted answers must match the whole question. Keep the query editable."
     },
     {
       "id": "canvas",
-      "cues": ["canvas", "prototype", "draw", "editor", "storyboard", "video editing", "design tool", "diagram", "sketch", "schneiden", "zeichnen", "prototyping", "drawing", "editing"],
+      "cues": ["canvas", "prototype", "draw", "editor", "storyboard", "video editing", "design tool", "diagram", "sketch", "schneiden", "zeichnen", "prototyping", "drawing", "editing", "bearbeiten", "bearbeitung", "entwerfen"],
       "join": "Align text with the moving edge.",
       "idea": "Edit in place. Crop tools before shrinking work.",
       "test": "Check handles and result without hover."
@@ -141,7 +141,7 @@
     },
     {
       "id": "decision",
-      "cues": ["analytics", "insights", "monitor", "metrics", "reporting", "forecasts", "anomaly", "usage", "trends", "observability", "reports", "statistik", "auswertung"],
+      "cues": ["analytics", "insights", "monitor", "metrics", "reporting", "forecasts", "anomaly", "usage", "trends", "observability", "reports", "statistik", "auswertung", "auswerten", "metriken"],
       "join": "Trace a choice to one outlier.",
       "idea": "Start with a decision. Open an odd value to see its source.",
       "test": "Check units and range. Do rows explain it?"
@@ -176,15 +176,15 @@
     {
       "id": "commission",
       "cues": ["commissions", "commissioned", "commercial", "campaigns", "identity", "branding", "auftrag", "kunden", "brand identity", "client work", "client projects", "studio work", "visual identity"],
-      "makers": ["art director", "graphic designer", "graphic designers", "exhibition design", "art direction", "brand designer", "visual identity designer"],
+      "makers": ["art director", "graphic designer", "graphic designers", "exhibition design", "art direction", "brand designer", "visual identity designer", "grafikdesigner", "grafikdesignerin", "grafikdesign", "kommunikationsdesign"],
       "join": "Show the maker's detail in use.",
       "idea": "Follow one design decision from the brief to its smallest use.",
       "test": "Can clients see who did what and ask for similar work?"
     },
     {
       "id": "contact-sheet",
-      "cues": ["photograph", "photographs", "portrait", "documentary", "prints", "portraits", "photos"],
-      "makers": ["photographer", "photographers", "photography", "fotograf", "fotografin", "fotografie", "architekturfotograf", "architekturfotografin"],
+      "cues": ["photograph", "photographs", "portrait", "documentary", "prints", "portraits", "photos", "photo essay", "photo essays", "fotoessay", "fotoreportage", "fotoreportagen", "fotografien", "porträt", "porträts"],
+      "makers": ["photographer", "photographers", "photography", "fotograf", "fotografin", "fotografie", "architekturfotograf", "architekturfotografin", "reportagefotograf", "reportagefotografin"],
       "join": "Join shots along one edge. Keep whole views close.",
       "idea": "Build out to a comparison. Keep proportions.",
       "test": "Check phone crops. Restore position on close."
@@ -192,7 +192,7 @@
     {
       "id": "built",
       "cues": ["architecture", "buildings", "interiors", "public space", "architects office", "architektur", "gebäude"],
-      "makers": ["architect", "architects", "architekt", "architekten", "architekturbüro", "architektin", "architektinnen", "architectural practice", "architectural studio", "architectural models", "architectural drawings", "landscape design"],
+      "makers": ["architect", "architects", "architekt", "architekten", "architekturbüro", "architektin", "architektinnen", "architectural practice", "architectural studio", "architectural models", "architectural drawings", "landscape design", "landschaftsarchitektur", "landschaftsarchitekt", "landschaftsarchitektin"],
       "join": "Keep the door in sight.",
       "idea": "Approach from the site to a door to a detail someone touches.",
       "test": "Trace one room. Credit the team. Separate plans from built work.",
@@ -234,7 +234,7 @@
     {
       "id": "listening",
       "cues": ["audio", "music", "sound", "field recordings", "recordings", "podcasts", "klang", "musik", "hörspiel", "songs"],
-      "makers": ["composer", "sound designer", "sound design", "sounddesign", "komponist", "komponistin", "music producer", "musician"],
+      "makers": ["composer", "sound designer", "sound design", "sounddesign", "komponist", "komponistin", "music producer", "musician", "tonmeister", "tonmeisterin", "sound engineer"],
       "join": "Change scenes on a beat. Hold the playhead.",
       "idea": "Show the scene the sound was made for. Change it on one beat. Save waveforms for seeking.",
       "test": "Start silent. Check sync after seeking or switching layers."
@@ -279,7 +279,7 @@
     },
     {
       "id": "sequence",
-      "cues": ["publishing", "book", "books", "spreads", "foldout", "editorial", "magazines", "magazine", "print", "illustration", "zine", "editions", "publishing house", "verlag", "buch", "posters", "album covers", "folded invitations", "gatefold", "leporello", "faltkarten"],
+      "cues": ["publishing", "book", "books", "spreads", "foldout", "editorial", "magazines", "magazine", "print", "illustration", "zine", "editions", "publishing house", "verlag", "buch", "posters", "album covers", "folded invitations", "gatefold", "leporello", "faltkarten", "bücher", "bildstrecke", "bildstrecken", "plakate"],
       "makers": ["illustrator", "illustrators", "illustratorin", "book designer", "editorial designer", "print studio", "book design", "paper engineer", "paper engineers", "paper engineering", "papierdesignerin", "buchgestalter", "buchgestalterin", "picture editor", "photo editor", "bildredaktion", "bildredakteurin", "bildredakteur"],
       "join": "Follow a line into the next work.",
       "idea": "Turn around one fixed edge. Let the next image change how you read the first.",
@@ -319,21 +319,21 @@
   "dashboard": [
     {
       "id": "triage",
-      "cues": ["inbox", "tickets", "queue", "priority", "triage", "requests", "support", "resolve", "incoming", "complaints", "incidents", "posteingang", "warteschlange"],
+      "cues": ["inbox", "tickets", "queue", "priority", "triage", "requests", "support", "resolve", "incoming", "complaints", "incidents", "posteingang", "warteschlange", "anfragen", "meldungen", "supportfälle"],
       "join": "Act on urgent items in place.",
       "idea": "Act on the urgent item. Show the cost of waiting.",
       "test": "Try the last filtered item. Update counts and focus. Allow undo."
     },
     {
       "id": "investigate",
-      "cues": ["analytics", "conversion", "retention", "engagement", "audience", "traffic", "usage", "anomalies", "anomaly", "metrics", "sources", "trend", "insights", "completion rate", "completion rates", "readership", "readers", "traffic sources", "audience growth", "funnel", "funnel analysis", "conversion rate", "conversion rates", "besucher", "analyse", "abschlussrate"],
+      "cues": ["analytics", "conversion", "retention", "engagement", "audience", "traffic", "usage", "anomalies", "anomaly", "metrics", "sources", "trend", "insights", "completion rate", "completion rates", "readership", "readers", "traffic sources", "audience growth", "funnel", "funnel analysis", "conversion rate", "conversion rates", "besucher", "analyse", "abschlussrate", "verkaufszahlen", "auswerten", "zugriffe", "besucherzahlen", "lesedauer", "statistik"],
       "join": "Keep the period in view.",
       "idea": "Show both counts behind a rate. Compare volume or mix over matching periods.",
       "test": "Filter both periods. Check axes, units, denominator and empty groups. Never infer cause."
     },
     {
       "id": "resource",
-      "cues": ["shifts", "timetable", "capacity", "availability", "scheduling", "schedule", "reservations", "bookings", "slots", "calendar", "assignments", "appointments", "planung", "buchungen", "kalender", "termine", "terminplan", "tagesplan", "schichtplan", "raumbelegung", "umbuchen", "reschedule", "rescheduling"],
+      "cues": ["shifts", "timetable", "capacity", "availability", "scheduling", "schedule", "reservations", "bookings", "slots", "calendar", "assignments", "appointments", "planung", "buchungen", "kalender", "termine", "terminplan", "tagesplan", "schichtplan", "raumbelegung", "umbuchen", "reschedule", "rescheduling", "reservierungen", "raumreservierungen", "dienstplan", "schichten", "belegungsplan"],
       "join": "Line up conflict and next gap.",
       "idea": "Preview conflicts on every affected schedule before confirming.",
       "test": "Try overlap, adjacent slots and day end. Keep day and resource on phones. Support keys."
@@ -348,7 +348,7 @@
     },
     {
       "id": "reconcile",
-      "cues": ["invoice", "invoices", "transactions", "ledger", "expenses", "balance", "statements", "billing", "payouts", "orders", "stock", "inventory", "fulfillment", "rechnungen", "bestand"],
+      "cues": ["invoice", "invoices", "transactions", "ledger", "expenses", "balance", "statements", "billing", "payouts", "orders", "stock", "inventory", "fulfillment", "rechnungen", "bestand", "rechnung", "zahlungen", "bestellungen", "ausgaben", "transaktionen", "abgleichen"],
       "join": "Trace gaps. Balance filtered totals.",
       "idea": "Align records by ID and unit. Preview totals.",
       "test": "Trace sums to rows. Distinguish zero, missing and pending. Never add unlike units."
@@ -362,21 +362,21 @@
     },
     {
       "id": "live",
-      "cues": ["monitoring", "uptime", "telemetry", "latency", "alerts", "sensor", "incident", "logs", "observability", "ausfälle", "überwachung", "realtime", "real time", "sensors", "outages", "alert", "system status", "service health"],
+      "cues": ["monitoring", "uptime", "telemetry", "latency", "alerts", "sensor", "incident", "logs", "observability", "ausfälle", "überwachung", "realtime", "real time", "sensors", "outages", "alert", "system status", "service health", "systemstatus", "störungen"],
       "join": "Keep controls still on refresh.",
       "idea": "Align signals in time. Keep readings during refresh.",
       "test": "Check age and units. Hold the interval. Distinguish missing from healthy."
     },
     {
       "id": "board",
-      "cues": ["tasks", "sprint", "backlog", "kanban", "project", "projects", "kanban board", "dependencies", "milestone", "roadmap", "issues", "projekte", "aufgaben"],
+      "cues": ["tasks", "sprint", "backlog", "kanban", "project", "projects", "kanban board", "dependencies", "milestone", "roadmap", "issues", "projekte", "aufgaben", "sprints", "projektplan", "aufgabe"],
       "join": "Keep blocked work visible during repair.",
       "idea": "Group by action. Show owner, blocker and who can clear it.",
       "test": "Move by key. Check counts, filters and focus on both sides."
     },
     {
       "id": "review",
-      "cues": ["review", "approve", "proof", "audit", "approval", "feedback", "moderation", "revision", "freigabe", "prüfung", "approvals", "reviewing", "proofs", "moderate", "versions", "revisions", "versionen", "korrektur", "überarbeitung"],
+      "cues": ["review", "approve", "proof", "audit", "approval", "feedback", "moderation", "revision", "freigabe", "prüfung", "approvals", "reviewing", "proofs", "moderate", "versions", "revisions", "versionen", "korrektur", "überarbeitung", "freigeben", "genehmigen", "kommentare"],
       "join": "Restore selection and comments.",
       "idea": "Show changes on the work. Group version, author, decision and recovery.",
       "test": "Switch items. Check action and comments on the right version."
@@ -390,7 +390,7 @@
     },
     {
       "id": "preferences",
-      "cues": ["settings", "settings page", "settings panel", "settings screen", "settings for", "account settings", "project settings", "alert settings", "notification settings", "notification preferences", "account preferences", "email preferences", "workspace preferences", "user preferences", "personal preferences", "notification rules", "alert preferences", "notification defaults", "alert rules", "alert overrides", "einstellungen", "einstellungen für", "benachrichtigungseinstellungen"],
+      "cues": ["settings", "settings page", "settings panel", "settings screen", "settings for", "account settings", "project settings", "alert settings", "notification settings", "notification preferences", "account preferences", "email preferences", "workspace preferences", "user preferences", "personal preferences", "notification rules", "alert preferences", "notification defaults", "alert rules", "alert overrides", "einstellungen", "einstellungen für", "benachrichtigungseinstellungen", "voreinstellungen", "standardwerte"],
       "join": "Show the rule and who it affects.",
       "idea": "Show who a value affects and where it came from. Allow reset.",
       "test": "Revisit saved and blocked choices. For defaults, change one twice. Check all exceptions."
@@ -424,21 +424,21 @@
     },
     {
       "id": "menu",
-      "cues": ["menu", "ingredients", "seasonal", "dishes", "kitchen", "bakery", "specials", "produce", "makers", "bread", "lunch", "speisekarte", "küche"],
+      "cues": ["menu", "ingredients", "seasonal", "dishes", "kitchen", "bakery", "specials", "produce", "makers", "bread", "lunch", "speisekarte", "küche", "bäckerei", "speisekarten", "menü", "brote"],
       "join": "Price each choice at the counter.",
       "idea": "Move close to a local product. Show what goes with it. Price both.",
       "test": "Can a newcomer choose and plan a visit?"
     },
     {
       "id": "calendar",
-      "cues": ["festival", "events", "exhibition", "performances", "program", "programme", "concert", "talks", "schedule", "workshops", "conference", "event dates", "dates", "termine", "veranstaltungen", "programm", "ausstellung"],
+      "cues": ["festival", "events", "exhibition", "performances", "program", "programme", "concert", "talks", "schedule", "workshops", "conference", "event dates", "dates", "termine", "veranstaltungen", "programm", "ausstellung", "concerts", "konzerte", "theaterprogramm", "kartenverkauf"],
       "join": "Keep date and time with the event.",
       "idea": "Show why the activity is worth the trip. Carry that event into the plan.",
       "test": "Check day, time, place and tickets on phones. Never assume availability."
     },
     {
       "id": "stay",
-      "cues": ["stay", "accommodation", "lodge", "guesthouse", "hotel", "cabin", "sleep", "overnight", "ferienwohnung", "übernachtung", "pension", "room rate", "double room", "family room", "lodging", "nights", "sleeps", "per night"],
+      "cues": ["stay", "accommodation", "lodge", "guesthouse", "hotel", "cabin", "sleep", "overnight", "ferienwohnung", "übernachtung", "pension", "room rate", "double room", "family room", "lodging", "nights", "sleeps", "per night", "guest house", "guest houses", "guesthouses", "cabins", "bed and breakfast", "gästehaus", "gästehäuser", "ferienhaus", "unterkunft", "übernachten", "übernachtungen", "pro nacht"],
       "join": "Keep the room choice through booking.",
       "idea": "Compare rooms from one angle. What changes for guests?",
       "test": "Keep guests, room and rate basis together. Never invent rates, dates or bookings."
@@ -507,28 +507,28 @@
     },
     {
       "id": "learning",
-      "cues": ["school", "classes", "course", "education", "teaching", "learn", "lesson", "lessons", "unterricht", "tutorial", "workshop", "students", "training", "lernen", "schule", "kurs"],
+      "cues": ["school", "classes", "course", "education", "teaching", "learn", "lesson", "lessons", "unterricht", "tutorial", "workshop", "students", "training", "lernen", "schule", "kurs", "courses", "tutorials", "kurse", "musikschule", "malkurs", "unterrichtsstunden"],
       "join": "Let visitors try one part, then explain.",
       "idea": "Give learners a complete task. Explain after they try.",
       "test": "Test error and retry. Show fees and prerequisites early."
     },
     {
       "id": "reading",
-      "cues": ["editorial", "articles", "journal", "magazine", "newspaper", "essays", "reports", "publication", "publishing", "blog", "stories", "magazin", "zeitschrift"],
+      "cues": ["editorial", "articles", "journal", "magazine", "newspaper", "essays", "reports", "publication", "publishing", "blog", "stories", "magazin", "zeitschrift", "zeitung", "nachrichten", "zeitschriften", "artikel", "berichte"],
       "join": "Keep pauses as line length changes.",
       "idea": "Give the lead story room to speak. Change pace for the next.",
       "test": "Separate new from important. Try a long title without art."
     },
     {
       "id": "cause",
-      "cues": ["foundation", "nonprofit", "non profit", "community", "volunteer", "membership", "initiative", "donations", "charity", "association", "stiftung", "verein", "nonprofits", "fundraising", "member organization"],
+      "cues": ["foundation", "nonprofit", "non profit", "community", "volunteer", "membership", "initiative", "donations", "charity", "association", "stiftung", "verein", "nonprofits", "fundraising", "member organization", "spenden", "spendenaktion"],
       "join": "Pair a verified local result with the request.",
       "idea": "Show who does what where. Pair the need with a way to help.",
       "test": "Remove unverified figures. Does the appeal hold?"
     },
     {
       "id": "live-date",
-      "cues": ["event", "conference", "festival", "speakers", "talks", "summit", "schedule", "programme", "programm", "konferenz", "veranstaltung", "calendar", "concert", "ticket", "tickets", "timetable"],
+      "cues": ["event", "conference", "festival", "speakers", "talks", "summit", "schedule", "programme", "programm", "konferenz", "veranstaltung", "calendar", "concert", "ticket", "tickets", "timetable", "kongress", "veranstaltungen", "festivals", "konzerte", "vorträge"],
       "join": "Carry time and place into the next action.",
       "idea": "Give name, place and date as much presence as the event itself.",
       "test": "Check clashes, time zone, access and ticket terms on phones."
@@ -549,7 +549,7 @@
     },
     {
       "id": "process-led",
-      "cues": ["process", "craft", "restoration", "handmade", "construction", "makers", "manufacturing", "repair", "repairs", "handwerk", "herstellung", "making", "craftsmanship", "hand made", "workmanship"],
+      "cues": ["process", "craft", "restoration", "handmade", "construction", "makers", "manufacturing", "repair", "repairs", "handwerk", "herstellung", "making", "craftsmanship", "hand made", "workmanship", "restaurierung", "reparaturen", "manufaktur"],
       "join": "Trace a mark to the step behind it.",
       "idea": "Trace a mark of skill at working size to a decision.",
       "test": "Why was it needed? Cut generic steps."

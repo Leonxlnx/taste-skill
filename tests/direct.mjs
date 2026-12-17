@@ -79,6 +79,30 @@ const briefs = [
   ['site', 'Job listings in a searchable directory', 'collection-index'],
   ['site', 'A print magazine with long essays and interviews', 'reading'],
   ['site', 'Creative conference with talks and tickets', 'live-date'],
+  ['product', 'Einfarbige Laufschuhe aus Köln', 'fit'],
+  ['product', 'Klappmöbel aus Holz', 'opening'],
+  ['product', 'A reading corner with a wall light', 'consequence'],
+  ['software', 'A web profiler comparing request timing', 'time-cost'],
+  ['software', 'Ursache für langsame Anfragen finden', 'time-cost'],
+  ['software', 'Untertitel korrigieren', 'before-after'],
+  ['portfolio', 'Outdoor photo essays for commissioning editors', 'contact-sheet'],
+  ['portfolio', 'Fotoreportagen über die Küste', 'contact-sheet'],
+  ['portfolio', 'Grafikdesignerin für Bücher und Kampagnen', 'commission'],
+  ['portfolio', 'Studio für Landschaftsarchitektur', 'built'],
+  ['place', 'A guest house with three rooms', 'stay'],
+  ['place', 'Gästehaus mit Leseraum', 'stay'],
+  ['place', 'Bäckerei mit Broten und Öffnungszeiten', 'menu'],
+  ['place', 'Theaterprogramm und Kartenverkauf', 'calendar'],
+  ['site', 'Kurse für Anfänger', 'learning'],
+  ['site', 'Private Musikschule für Trompete', 'learning'],
+  ['site', 'Zeitung für die Region mit aktuellen Nachrichten', 'reading'],
+  ['dashboard', 'Map an issue to a sprint', 'board'],
+  ['dashboard', 'Karte mit Standorten', 'map'],
+  ['dashboard', 'Kampagnen für die Veröffentlichung freigeben', 'review'],
+  ['dashboard', 'Raumreservierungen im Theater', 'resource'],
+  ['dashboard', 'Verkaufszahlen nach Region auswerten', 'investigate'],
+  ['dashboard', 'Zahlungen und Rechnung abgleichen', 'reconcile'],
+  ['dashboard', 'Wartende Anfragen beantworten', 'triage'],
   ['site', 'New community foundation looking for a volunteer', 'cause']
 ];
 for (const [kind, brief, id] of briefs) {
@@ -88,6 +112,32 @@ for (const [kind, brief, id] of briefs) {
   assert(d.cues.length > 0);
   assert(!printDirection(d).includes('undefined'));
 }
+
+// A request to leave a feature out must not become the main idea or a
+// secondary direction. Exercise the same brief with a fixed seed.
+for (const [kind, positive, excluded] of [
+  ['software','A request tracer',' without an editor or command line.'],
+  ['software','Suche in Dokumenten','. Ohne Export oder Freigabe.'],
+  ['software','Untertitel korrigieren',', ohne Suche. Kein Export.'],
+  ['site','Small school','. No pricing, plans or membership.'],
+  ['site','Online course',' without live events.'],
+  ['dashboard','Find problem invoices','. No need for scheduling.'],
+  ['place','Book a private room','. No workshops or public events.'],
+  ['portfolio','Designing books for exhibitions','. No photography.'],
+  ['product','A wall light',', not for a gallery. No finishes.']
+]) {
+  const clean = direct(kind, positive, {seed:77});
+  assert(clean.cues.length);
+  assert.deepEqual(direct(kind, positive+excluded, {seed:77}), clean, positive);
+}
+assert.equal(direct('portfolio','No images available for an architect').id,'built');
+assert.equal(direct('software','No-code automation platform').id,'trigger');
+assert.equal(direct('site','No code course for adults').id,'learning');
+assert.equal(direct('site','Nicht nur Kurse').id,'learning');
+assert.equal(direct('place','Concerts at a small venue',{media:'film'}).id,'calendar');
+const showreel=direct('portfolio','Showreel for a sound engineer',{media:'film'});
+assert.equal(showreel.id,'reel');
+assert.equal(showreel.link?.id,'listening');
 
 // A building for musicians is still an architect's work. A film, portrait
 // or piece of music about buildings can be someone else's.
