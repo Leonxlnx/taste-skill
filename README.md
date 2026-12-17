@@ -278,6 +278,8 @@ Open the new `.taste-skill/button/<shape>/index.html`. **Live** responds to your
 
 Use `button.html` and `button.css` together. **Save ZIP** gives you the edited pair. Add a different `--suffix` for a second design on the same page. The exported control inherits your typeface and requires no animation library.
 
+**Turn a name into artwork.** If the material matters, try [Cast](skills/taste-skill/scripts/cast.mjs) on one short display word. For a knitwear label, use `node "<skill>/scripts/cast.mjs" "Merino" --material wool`. Chrome, lacquer and glass can also react to the pointer with `--motion`. Check the proof at phone size against the real background. Keep the text in `mark.html` and use the included CSS and transparent WebP. The moving version adds one optional script. Leave ordinary headings and controls as live type.
+
 **Give the heading its own voice.** With `--type`, a short title in a wide scene has more room to spread. A narrow column or a long word can use a narrower face. The draw takes the brief and available space into account. Navigation keeps the reading font. Dashboards keep a single family. For an explicit direction, use `--display wide`, `condensed`, `rounded` or `poster`. Use `same` to keep one family. Use `serif` only on request. Omit `--type` for an existing identity. The included subsets cover common Latin characters. Check the actual names in your language.
 
 **Check the real title.** Add `--title "Field recordings"` to a `--start --type` draw or save your public labels as UTF-8 JSON and use `--words labels.json`. Only the title is required.

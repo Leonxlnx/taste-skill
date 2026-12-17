@@ -6,6 +6,8 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 ## 2.6.0 - unreleased
 
+- Make lettering for a short public name with `cast.mjs`. Get a transparent WebP in chrome, lacquer, glass or wool. The first three can follow light from a pointer.
+
 - Give the main action a shape that fits the label. For example, a ticket stub can bend when pressed. Dashboard controls stay quiet. Each opening with an action includes one treatment as plain CSS.
 - Preview a separate control with `button.mjs`. Check it at a narrow width, pause a CSS transition and take the HTML and CSS together.
 
