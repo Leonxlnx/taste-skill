@@ -25,7 +25,7 @@
     "hint": "An upright photo with a clear line of sight",
     "opening": "Bleed the portrait left. Pick up a color from it behind one sentence.",
     "turn": "Follow the gaze to a detail. Show its place in the whole scene.",
-    "phone": "Keep the face beside the name. Put the action below both."
+    "phone": "Bleed the portrait left. Align name, sentence and action to the right below it."
   },
   {
     "id": "diptych",
@@ -581,7 +581,7 @@
     "hint": "Several related works around a clear reading area",
     "opening": "Gather prints near one corner. Set the name low on the opposite edge.",
     "turn": "Enlarge the choice with its credit. Open the next on a detail. Restore position.",
-    "phone": "Keep one print whole by the name. Offer a linked text list."
+    "phone": "Hang a large work below the name. Link to the rest below it."
   },
   {
     "id": "instrument",

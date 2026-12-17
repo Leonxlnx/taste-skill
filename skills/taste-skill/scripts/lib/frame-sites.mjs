@@ -77,8 +77,8 @@ export const siteFrames = {
   },
   showcase: {
     cue:'Keep the whole object visible, including its shadow.',
-    level:[4.8,8.1],
-    wide:['1fr 1.2fr 1fr','NW./TW./CWA','auto 1fr auto'],
+    fit:6, level:[5.7,12.2],
+    wide:['1fr 1.7fr .8fr','NW./TW./CWA','auto 1fr auto'],
     narrow:['minmax(min-content,1fr) .75fr 1fr','NNN/WWW/TTT/CCC/.AA','auto 1fr auto auto auto'],
     roles:{W:'Whole result. Move its surroundings on scroll.'},
     rules:{
@@ -86,7 +86,7 @@ export const siteFrames = {
       'W img':hung('78svh')
     },
     small:{
-      page:'min-block-size: 87svh;', N:sideMenu, T:sideTitle, A:right+down, 'W img':hung('57svh')
+      page:'min-block-size: 87svh;', N:sideMenu, A:right+down, 'W img':hung('57svh')
     }
   },
   cameo: {
@@ -101,19 +101,21 @@ export const siteFrames = {
     small:{page:'min-block-size: 90svh;', C:middle}
   },
   portrait:{
-    cue:'Set the name at eye level. Keep the menu near the portrait.',
-    fit:6, level:[6.8,8.1],
+    cue:'Set the name at eye level. Bleed one edge.',
+    fit:6, level:[7.4,14],
     wide:['7fr 5fr','WN/WT/WC/WA','1fr auto auto 1fr'],
-    narrow:[flank,'NW/TW/CC/AA','auto 1fr auto auto'],
+    narrow:['minmax(0,1fr) fit-content(32vw)','WN/TT/CC/AA','1fr auto auto auto'],
+    roles:{W:'Keep the eyes in view. For an uncropped image add data-whole to img.'},
     rules:{
       page:'column-gap: var(--space); padding: 0 var(--space) 0 0;',
-      W:'align-self: stretch; display: grid; align-items: center;',
-      'W img':hung('100svh'),T:strong,N:up+' padding-top: var(--space);',
-      A:'align-self: start; padding-bottom: var(--space);'
+      W:bleed+' display: grid; align-items: center;',
+      'W img:not([data-whole])':cover, 'W img[data-whole]':hung('100svh'),
+      T:strong,N:up+' padding-top: var(--space);',A:up+' padding-bottom: var(--space);'
     },
     small:{
-      page:'padding: var(--space);',N:vertical+'padding-top: 0;',T:shortName+down,
-      'W img':hung('64svh','right'), A:'padding-bottom: 0;'
+      page:'padding: var(--space);',N:vertical+sideMenu+' justify-self: end; padding-top: 0;',
+      W:'margin: calc(-1 * var(--space)) 0 0 calc(-1 * var(--space)); min-block-size: min(54svh,102vw);',
+      'W img[data-whole]':hung('64svh','left'), T:right,C:right,A:right+' padding-bottom: 0;'
     }
   },
   diptych:{
@@ -219,15 +221,17 @@ export const siteFrames = {
   },
   pinboard:{
     cue:'Hang one large piece. Approach it from the opposite corner.',
-    fit:6, level:[6.4,8.4], order:'NTCWS',
-    wide:['4fr 3fr 4fr','NSW/.SW/TSW/CC.','auto 1fr auto auto'],
-    narrow:[flank,'NN/TW/CW/SS','auto auto auto auto'],
+    fit:6, level:[9,14.4], order:'NTCWS',
+    wide:['4fr 2.7fr 5fr','NSW/.SW/TTW/CC.','auto 1fr auto auto'],
+    narrow:[single,'N/T/C/W/S','auto auto auto auto auto'],
     roles:{W:'Largest work',S:'Up to five linked miniatures'},
-    rules:{T:quiet+down,N:vertical+up,W:up,'W img':hung('63svh','right'),
-      S:'display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 2.5vw;',
+    rules:{T:quiet+down,N:vertical+up,W:up,'W img':hung('76svh','right'),
+      S:'display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 1.25rem;',
       'S > :nth-child(even)':'translate: 0 20%;','S img':hung('17svh')},
-    small:{T:shortName,N:'flex-direction: row; justify-self: stretch;'+spread,W:'align-self: center;',S:'grid-template-columns: 1fr 1.3fr 1fr; gap: 5vw; contain: inline-size;',
-      'S > :nth-child(even)':'translate: none;',C:sideTitle+up}
+    small:{N:'flex-direction: row; justify-self: stretch;'+spread,
+      W:'margin-inline-end: calc(-1 * var(--space)); margin-block-start: 4vw;',
+      S:'grid-template-columns: 1.75fr 1fr 1fr; gap: 5vw; contain: inline-size;',
+      'S > :nth-child(even)':'translate: none;'}
   },
   calendar:{
     cue:'Align later times with the next opening.',
@@ -387,18 +391,18 @@ export const siteFrames = {
   },
   light:{
     cue:'Aim a shaft from the name to a detail. Keep words clear.',
-    fit:6, level:[3.9,10.8],order:'NTWCA',
-    wide:['1fr 3.2fr 1.3fr','NWT/.WC/.WA','auto 1fr auto'],
+    fit:6, level:[5.5,12.3],order:'NTWCA',
+    wide:['1fr 3.2fr 1.3fr','NWT/.WC/.WA','auto auto 1fr'],
     narrow:['3fr 2fr','NN/WW/TT/CC/AA','auto minmax(49svh, 1fr) auto auto auto'],
     roles:{W:'Lit object or room. Cut along the light.'},
     rules:{
       page:'background: var(--shade, #121414); color: var(--lit, white); padding-block: 0;',
       T:quiet+up+' padding-top: var(--space);',N:vertical+up+' padding-top: var(--space);',
-      W:bleed+' overflow: clip; clip-path: polygon(39% 0, 100% 0, 61% 100%, 0 100%);','W :is(img,video)':cover,
-      C:up,A:right+down+' margin-bottom: var(--space);'
+      W:bleed+' overflow: clip; clip-path: polygon(12% 0, 100% 0, 73% 100%, 0 100%);','W :is(img,video)':cover,
+      C:up,A:up+' margin-bottom: var(--space);'
     },
-    small:{page:deep,N:'flex-direction: row; justify-self: stretch;'+spread,W:'margin-inline: calc(-1 * var(--space)); clip-path: polygon(21% 0, 100% 0, 79% 100%, 0 100%);',
-      T:middle+' padding-top: 0;',C:middle,A:up}
+    small:{page:deep,N:'flex-direction: row; justify-self: stretch;'+spread,W:'margin-inline: calc(-1 * var(--space)); clip-path: polygon(10% 0, 100% 0, 80% 100%, 0 100%);',
+      T:middle+' padding-top: 0;',C:middle,A:middle}
   },
   courtyard:{
     cue:'Face the views inward. Leave a path between them.',

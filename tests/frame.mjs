@@ -499,8 +499,8 @@ async function shortViews(tab) {
 // Check alignment with the actual pixels of a wide picture, then switch
 // the same doorway from its close view to a complete uncropped photograph.
 async function withPhoto(tab) {
-  const editors=cases.filter(x=>['threshold','cameo'].includes(x.id));
-  assert.equal(editors.length,2);
+  const editors=cases.filter(x=>['threshold','cameo','portrait'].includes(x.id));
+  assert.equal(editors.length,3);
   await tab.evaluate(()=>document.body.replaceChildren());
   assert.deepEqual(await tab.evaluate(mount,editors),[]);
   await tab.evaluate(async()=>{
@@ -528,8 +528,12 @@ async function withPhoto(tab) {
           const title=r.getBoundingClientRect(),a=root.querySelector('.action a').getBoundingClientRect();
           if(Math.abs(art.left-title.left)>1||Math.abs(art.right-a.right)>1)
             errors.push([art.left,title.left,art.right,a.right]);
-        } else if(innerWidth<=900) {
-          if(art.height<innerHeight*.54||getComputedStyle(img).objectFit!=='cover')errors.push(['too small',art.height]);
+        } else if(node.dataset.key==='portrait'||innerWidth<=900) {
+          const face=node.dataset.key==='portrait';
+          const minimum=face?Math.min(innerHeight*.5,innerWidth*.98):innerHeight*.54;
+          if(art.height<minimum||getComputedStyle(img).objectFit!=='cover')errors.push(['too small',art.height]);
+          if(face&&(art.left!==0 || art.width<innerWidth*(innerWidth<=760 ? .55 : .39)))
+            errors.push(['lost portrait',art.left,art.width]);
           img.setAttribute('data-whole','');
           const whole=img.getBoundingClientRect();
           if(Math.abs(whole.width-1.5*whole.height)>1||getComputedStyle(img).objectFit!=='contain')
@@ -541,7 +545,7 @@ async function withPhoto(tab) {
     });
     assert.deepEqual(issues,[],width+'×'+height+' '+JSON.stringify(issues));
   }
-  console.log('ok - opposite picture edges, tall doorway and a full-frame option on phones');
+  console.log('ok - opposite picture edges, portrait and doorway crops and the full-frame option');
 }
 
 async function browserChecks() {

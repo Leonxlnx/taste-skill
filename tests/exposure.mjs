@@ -167,19 +167,19 @@ async function proof(tab,read,bytes) {
 // Filenames and source bytes must stay out of an opt-in proof too. Compare
 // shapes instead of request order so we catch silently duplicated pictures.
 async function embedded() {
-  const sources=[93,161,229,307,420,343];
+  const sources=[93,161,229,307,420,343,217,180];
   const images=sources.map(w=>'private-photo-'+w+'.png');
   for(const [i,name] of images.entries())
     fs.writeFileSync(join(root,name),picture(sources[i],183));
-  const names={salon:2,proofs:4,library:1,horizon:1,foldout:2,sampler:4};
+  const names={salon:2,proofs:4,library:1,horizon:1,foldout:2,sampler:4,pinboard:4,edition:4};
   const command=[cli,'portfolio','photo essays','--media','photo','--seed','851','--type','--start','--json',
-    '--from',Object.keys(names).join(','),'--count','6','--title',words.title,'--embed',
+    '--from',Object.keys(names).join(','),'--count',String(sources.length),'--title',words.title,'--embed',
     ...images.flatMap(name=>['--image',name])];
   const r=await runCheck(command,root,60000);
   assert.equal(r.status,0,r.stderr);
   assert(!r.stdout.includes(words.title));
   const {picks}=JSON.parse(r.stdout);
-  assert.equal(new Set(picks.map(p=>p.lead)).size,6);
+  assert.equal(new Set(picks.map(p=>p.lead)).size,sources.length);
   await pictureLab(async tab=>{
     for(const {id,start,lead} of picks) {
       const folder=join(root,start.folder);
@@ -256,7 +256,7 @@ async function embedded() {
       assert.deepEqual(out.files,[read('opening.html'),read('opening.css')],id+' exports');
     }
   });
-  console.log('ok - private photo proofs, six distinct leads, replace and restore, clean downloads');
+  console.log('ok - private photo proofs, eight distinct leads, replace and restore, clean downloads');
 }
 
 async function browser() {
@@ -304,6 +304,7 @@ async function localOrder() {
   assert.deepEqual(await select({id:'salon',lead:3},pair),['C','OAK']);
   assert.deepEqual(await select({id:'proofs',lead:2},primary),['B','OAK','C','MAPLE']);
   assert.deepEqual(await select({id:'sampler',lead:2},pair),['B','OAK','C','MAPLE']);
+  assert.deepEqual(await select({id:'dispatch',lead:2},pair),['B','OAK','C']);
   assert.deepEqual(calls,['oak','maple']);
 }
 try{

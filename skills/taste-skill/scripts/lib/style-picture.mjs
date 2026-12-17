@@ -59,7 +59,8 @@ export function proofPhotos(picks, images, files, read) {
   const known = new Map(picks.map(({lead=1}, i) => [lead, images[i].still]));
   return async ({id, lead=1}, fragment) => {
     if (!fragment.includes('class="work"')) return;
-    const n = Math.min(4, printCount(id) + Number(fragment.includes('class="other"') && id!=='sampler'));
+    const n = ['pinboard','edition'].includes(id) ? 4 : id==='dispatch' ? 3 :
+      Math.min(4, printCount(id) + Number(fragment.includes('class="other"') && id!=='sampler'));
     const order = [lead,...files.map((_,i)=>i+1).filter(i=>i!==lead)].slice(0,n);
     const photos = [];
     for (const i of order) {

@@ -42,9 +42,9 @@ export async function proofStarts(picks,files,labels,tab,images,photos) {
     const names=[...new Set(issues.flatMap(r=>r.broken?[...r.around,'title']:r.around))];
     file.cue+=' Inspect proof.html.';
     if(issues.length)file.cue+=' Check '+names.join(', ')+' at '+issues.map(r=>r.width).join(', ')+'px.';
-    if(images&&file.fragment.includes('class="work"'))file.cue+=data.photos?' Keep this photo proof private.':' Load a photo there or add --embed.';
-    if(!type)file.cue+=' System font preview. Check your font.';
-    if(shade)file.cue+=' Check the crop with final labels.';
+    if(images&&file.fragment.includes('class="work"'))file.cue+=data.photos?' Photos inside. Keep private.':' Add --embed to see photos.';
+    if(!type)file.cue+=' System font preview.';
+    if(shade)file.cue+=' Check final crop.';
     file.assets['proof.html']=proofBoard({...data,shade,button},file.assets['OFL.txt']);
     file.css+=patch+shade;
     file.fragment=openingWords(data.fragment,words);

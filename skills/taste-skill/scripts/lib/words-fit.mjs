@@ -107,7 +107,7 @@ async function render(source, view, ink, fit, fold, stack) {
     for (const node of root.querySelectorAll('.work,.other,.detail')) {
       const work = node.className === 'work';
       const prints=source.prints||1;
-      const count=work?Math.min(prints,photos?.length||prints):1;
+      const count=work?Math.min(prints,photos?.length||prints):Math.max(1,(photos?.length||0)-prints);
       const group=work&&prints>1&&!['sampler','foldout'].includes(id);
       const current=id==='sampler'&&work?count-1:Number(group&&count>1);
       node.replaceChildren();
@@ -124,7 +124,7 @@ async function render(source, view, ink, fit, fold, stack) {
       for (let i=0;i<count;i++) {
         const img = doc.createElement('img');
         img.alt = '';
-        const n=!work?prints:i===current?0:i<current?i+1:i;
+        const n=!work?prints+i:i===current?0:i<current?i+1:i;
         img.src=(n===0?url:photos?.[n])||blank;
         if(group) {
           const piece=add(node,'');
