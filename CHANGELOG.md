@@ -6,6 +6,7 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 ## 2.6.0 - unreleased
 
+- Before fitting original product copy, look for one useful fact in the brief. Check that the verb fits both objects when a sentence joins them.
 - Try `Pick your inks` or `Farben wählen` in Button press. Two swatches fan out and close under pressure. `Play the beat` can show a waveform.
 - Try one direction for a new name and one viewpoint for an original product image. Draw from allowed samples with `--pool`. For an open configurator the draw can suggest starting choices and a point on a range. Check [how much repeated](tests/field/subjects.md) with the same brief.
 - Prepare two inks from a picture or two plates with `ink.mjs`. Set the paper, check the overlap and export a PNG or the layers for the web. `--editor` opens the same controls offline.

@@ -419,3 +419,19 @@ try {
   assert(!style('dashboard','Configure a plan',{from:'worktop',seed:25,type:true}).picks[0].demo);
   console.log('ok - open product examples vary, replay and respect pools and dashboards');
 }
+
+// Supply a fact to look for before writers fit a title. No suggested slogans.
+{
+  const topics=new Set();
+  for(let seed=0;seed<100;seed++) {
+    const input='Custom notebooks with cloth covers';
+    const out=style('product',input,{seed});
+    assert.equal(out.copy,style('product',input,{seed}).copy);
+    assert(out.copy && printStyles(out).includes('explain '+out.copy+' if the brief says so.'));
+    topics.add(out.copy);
+  }
+  assert.equal(topics.size,5);
+  for(const kind of ['site','portfolio','software','place','dashboard'])
+    assert(!style(kind,'open a preview',{seed:5}).copy);
+  assert(!style('product','pick colours',{all:true,seed:1}).copy);
+}

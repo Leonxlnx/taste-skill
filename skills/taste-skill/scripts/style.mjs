@@ -395,8 +395,17 @@ export function style(kind, facts, options = {}) {
     const history = saved[lane(kind)];
     if (!pick) {
       const { shown, mix } = propose(list, brief, options, history, seed, facts);
+      // Label drafts are often written before the second command. Give one angle
+      // now. Never rewrite a supplied line or turn the angle into a claim.
+      const copy=mix && kind==='product' && [
+        'what the maker does to one part',
+        'one choice and where it appears',
+        'what visitors can try and keep',
+        'how two parts fit together',
+        'who uses it and where it comes from'
+      ][key(seed,'copy')%5];
       return {
-        kind, task: taskId(brief), total: list.length, ...(mix && { mix }),
+        kind, task: taskId(brief), total: list.length, ...(copy && {copy}), ...(mix && { mix }),
         options: shown.map(({ id, family, hint, multiple }) => ({ id, family, hint, ...(multiple && { multiple }) }))
       };
     }
@@ -434,6 +443,7 @@ export function style(kind, facts, options = {}) {
 export function printStyles(result) {
   if (result.options) return [
     ...result.options.map(r => r.id + '   ' + r.hint + (r.multiple ? ' (several works)' : '')),
+    ...(result.copy?['For new copy, explain '+result.copy+' if the brief says so.']:[]),
     result.mix ? 'Try --from '+result.mix.join(',')+' --start. Drop only conflicts. Keep about five.' :
       'Keep about five fits. Use --from id,id,... --start'
   ].join('\n');
