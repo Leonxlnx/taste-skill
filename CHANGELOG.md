@@ -6,6 +6,8 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 ## 2.6.0 - unreleased
 
+- Compare counts and rates in a dashboard with `rates.mjs`. Leave a group out of both periods, recalculate the totals and restore it. Includes English and German controls, a local example and a table that reflows with its container.
+
 - Set the weight of the main action for each bundled UI font. Free space for its label in narrow columns and keep the menu clear of the action on small screens.
 
 - Try alternate line breaks when a name or quantity is split. The fitter can move a column boundary and leave the font size alone. An explicit title break wins.

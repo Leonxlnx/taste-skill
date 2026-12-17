@@ -11,4 +11,6 @@ Keep work visible during refresh. Distinguish pending, stale, unavailable and ze
 
 Try adjacent appointments and a one-minute overlap, the last unit or a zero denominator. Test a rapid second action and a delayed response.
 
-Put evidence beside the finding. Recompute rates from filtered counts. Try excluding a fast-growing group from both periods. Label exclusions and allow return. Pin row keys and scope. On phones preserve exact values, selection, recovery and keyboard access. Move only what changed.
+Put evidence beside the finding. Pin row keys and scope. Keep each number intact at text zoom. On phones preserve exact values, selection, recovery and keyboard access.
+
+Recompute rates from filtered counts before rounding. Exclude a fast-growing group from both periods. Name the exclusion and allow return. For two periods with public counts in disjoint groups try `node "<skill>/scripts/rates.mjs" --help`. Label samples. A change after filtering does not establish a cause.

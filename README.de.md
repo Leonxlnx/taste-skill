@@ -239,6 +239,17 @@ Bei `track` folgt die Nahaufnahme demselben Motiv. `afterimage` zeigt einen flac
 
 Mit `--seed 17` lässt sich eine Ziehung bei gleichen Eingaben wiederholen. Für einen einzelnen Vorschlag ohne Dateien gibt es weiterhin `direct.mjs`. [Alle Werkzeuge und Beispiele auf Englisch](README.md#how-26-works)
 
+Du möchtest zwei Zeiträume im Dashboard vergleichen? Mit [rates.mjs](skills/taste-skill/scripts/rates.mjs) kannst du sehen, wie die Besucherzahl steigt und die Auslastung trotzdem sinkt.
+
+```sh
+node "<skill>/scripts/rates.mjs" --example
+node "<skill>/scripts/rates.mjs" --help
+```
+
+Öffne die neue `index.html` und wechsle von **Checked in** zu **Attendance**. Der Strich zeigt den früheren Wert. Mit **Compare** lässt du einen Ort in beiden Monaten weg. **Include all** nimmt ihn wieder auf.
+
+Für eigene Daten nimm das JSON aus `--help` und setze `lang` auf `de`. Verwende nur öffentliche Zahlen. Gib pro Gruppe zuerst die beiden früheren Werte ein. Jede Karte zählt zu genau einer Gruppe. Bei null Karten gibt es keine Quote. Für fehlende Werte oder überlappende Gruppen eignet sich das Werkzeug nicht. Binde `rates.html`, `rates.css` und `rates.js` mit `defer` für das Skript ein.
+
 Prüfe die fertige Seite im Projektordner.
 
 ```bash

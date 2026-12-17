@@ -327,6 +327,17 @@ The following layouts include optional code for the main interaction.
 - For `foldout`, link `paper.css` and defer `paper.js`. Wrap 2–12 image links in `<taste-paper>`. For a single panorama, use one image link in `<taste-paper panels="auto">`. Give every image its size and alternative text. Check the folds at phone width.
 - For `ledger-room`, give the scroll area an accessible name. Use table headers and a caption. If there are controls in the cells, defer `table.js` so they stay in view when you tab past the first column.
 
+**Compare two periods.** More people can check in while attendance as a share of tickets falls. Use [rates.mjs](skills/taste-skill/scripts/rates.mjs) when both counts are available for the same groups. Each ticket must belong to one group. Use public totals only.
+
+```sh
+node "<skill>/scripts/rates.mjs" --example
+node "<skill>/scripts/rates.mjs" --help
+```
+
+Open the new `index.html`. Switch from **Checked in** to **Attendance**. The first chart compares headcounts on a common scale. The second uses a full bar for 100%. The mark shows the earlier value. Press **Compare** to exclude one venue from both periods. **Include all** restores it.
+
+For your own data, follow the JSON in `--help`. Put the earlier pair of counts first. A known zero total has no rate. Supply every count. Keep missing or overlapping data out of this tool. Add `rates.html` to your dashboard, link `rates.css` and defer `rates.js`. Set `--rates-color` to your action color if white type stays legible.
+
 **Use a picture in the draw.** If the color is open, add `--image hill.webp` to a `--start` draw with `--media photo` or `--media work` outside dashboards. Repeat `--image` for up to 24 equally strong subjects in source order. The number of pictures sets the pool. A small file size bucket helps recognize repeat picks when order changes. Different files can share a bucket and a new export may change it. Only the chosen lead determines the colors. Use trusted JPEG, PNG, WebP or AVIF files up to 12 MiB and 50 MP each. The colors go in `opening.css`. The opening HTML and CSS omit the picture and its filename. For a full scene, apply the colors alongside or after it. Keep supplied brand colors.
 
 With `--title` or `--words`, a full photo layout can also test text colors against the centered crop at 20 screen sizes. By default, the proof uses the lead photo’s dimensions. Load the photo in `proof.html` to check the crop. Verify it again after adding controls.

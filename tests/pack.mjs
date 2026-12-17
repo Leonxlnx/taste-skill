@@ -31,8 +31,8 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0;
-  assert(bytes.length < 708400, 'check the total installed download, '+bytes.length+' bytes');
+  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0;
+  assert(bytes.length < 718400, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -77,6 +77,8 @@ try {
         casts += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/lib\/button-(?:shapes|fit)\.mjs$/.test(filename.slice(prefix.length + 1)))
         buttons += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^scripts\/(?:rates|lib\/rates-[a-z]+)\.mjs$/.test(filename.slice(prefix.length + 1)))
+        rates += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/light-layout.mjs')
         detail += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/button-actions.mjs')
@@ -144,8 +146,10 @@ try {
   assert(fit > 0 && fit < 1200, 'public action fit, ' + fit + ' bytes');
   assert(detail > 0 && detail < 1700, 'art-specific composition, ' + detail + ' bytes');
   assert(gestures > 0 && gestures + buttons < 7900, 'button selection and all gestures, ' + (buttons+gestures) + ' bytes');
-  assert(bytes.length - detail - gestures < 704800, 'archive before art-specific composition');
-  const prior = bytes.length - optics - sheet - phrases - fit - detail - gestures;
+  assert(rates > 0 && rates < 10000, 'optional comparison of rates, ' + rates + ' bytes');
+  assert(bytes.length - rates < 708400, 'archive before rates');
+  assert(bytes.length - rates - detail - gestures < 704800, 'archive before art-specific composition');
+  const prior = bytes.length - rates - optics - sheet - phrases - fit - detail - gestures;
   assert(prior < 688600, 'archive without light, comparison, phrases and action tools, '+prior+' bytes');
   assert(prior - faces < 637600, 'archive without Tenor Sans and Jost');
   assert(swaps > 0 && swaps < 1350, 'paired button backgrounds, ' + swaps + ' bytes');
@@ -238,6 +242,10 @@ try {
     assert.deepEqual(Buffer.from(face[1], 'base64'), fs.readFileSync(path.join(skill, 'assets/fonts/public-sans/latin.woff2')));
     assert.doesNotMatch(html, /<(?:link|script|img|iframe)\b[^>]*(?:href|src)\s*=/i);
   }
+  const exampleRates = JSON.parse(run(fn('rates'), '--example', '--json'));
+  assert.equal(exampleRates.folder,'.taste-skill/rates');
+  assert.deepEqual(new Set(exampleRates.files), new Set(['index.html','rates.html','rates.css','rates.js']));
+  assert.match(fs.readFileSync(path.join(root,exampleRates.folder,'index.html'),'utf8'), /Sample bookings/);
   const choices = new Set();
   for (let n = 0; n < 4; n++) {
     const { type } = JSON.parse(run(fn('direct'), 'site', 'concert', '--json', '--type', '--variant', String(n)));
