@@ -1,46 +1,28 @@
-# Contributing
+# Contributing to Taste Skill
 
-Thanks for helping. Two things keep this repo easy to review: **one change per pull request**, and **the checks green** before you open it.
+Please keep each pull request focused. Describe what broke, how to reproduce it and what you checked. For a visual change, show the same page before and after at desktop and phone widths. Remove private details from screenshots and logs.
 
-## Repo layout
+[Report security issues privately](https://github.com/Leonxlnx/taste-skill/security/advisories/new). For ideas or questions, use [Discussions](https://github.com/Leonxlnx/taste-skill/discussions).
 
-| Path | What it is |
-|---|---|
-| `skills/taste-skill/SKILL.md` | The skill itself: house rules, the page plans, and the frontmatter every agent parses |
-| `skills/taste-skill/references/` | The design and copy references the skill routes to |
-| `skills/taste-skill/scripts/` | The Node 22 CLI scripts (`consistency.mjs`, `gate.mjs`, `photos.mjs`, `start.mjs`, …), no packages |
-| `skills/taste-skill/assets/` | The page kit the skill ships and checks: starter, layout, motion, moments, scenes, UI fragments |
-| `skills/taste-skill/library/` | Palettes and type data (JSON) |
-| `tests/` | The checks CI runs, plus `kit-clean.mjs` (a real-browser run of the kit's own page models) |
-| `.claude-plugin/`, `.codex-plugin/`, `.agents/` | The plugin manifests agents install from |
+## Where to start
+
+- [Design instructions](skills/taste-skill/SKILL.md) point to the optional guides and tools. Keep the first read short.
+- [Taste Copywriting](skills/taste-copywriting/SKILL.md) also ships in the design skill. Keep its body identical to [the writing guide](skills/taste-skill/references/writing.md).
+- [Scripts](skills/taste-skill/scripts) use Node 22 or later without runtime packages. Update the command help when you change an option.
+- [Tests](tests) cover the portable ZIPs, the full kit and the installers. For installer changes, include Windows Git Bash and preserve unrelated skills on uninstall.
 
 ## Local checks
 
-CI runs three steps; run them before opening a PR:
+Run these from the repository root with Node 22 or later. Only the frontmatter check needs the YAML package.
 
-```bash
-npm install --no-save --no-package-lock yaml@2.6.1
-node tests/frontmatter.mjs     # every SKILL.md frontmatter parses the way agents parse it
-node tests/text-encoding.mjs   # no double-encoded text
-find skills/taste-skill tests \( -name '*.mjs' -o -name '*.js' \) -print0 | xargs -0 -n1 node --check   # every script parses -- one --check per file: node --check reads only the first path it is given
+```sh
+npm install --ignore-scripts --no-save --no-package-lock yaml@2.6.1
+node tests/frontmatter.mjs
+node tests/text-encoding.mjs
+node tests/security-static.mjs
+node tests/pack.mjs
 ```
 
-If your change touches the page kit (`assets/layout`, `assets/motion`, the checker itself), the kit's own page models must still pass the checker:
+Add or run a test for the behavior you changed. See [the workflow](.github/workflows/check-skills.yml) for the full list. Run `node tests/kit-clean.mjs` with Chrome, Edge or Chromium when you change page models or their browser checks.
 
-```bash
-node tests/kit-clean.mjs       # needs Chrome; one page takes one to three minutes on the CPU
-```
-
-`kit-clean.mjs` is what the release rehearsals run — do not ship a checker or layout change without it.
-
-## Conventions
-
-- **Commits:** `fix(scope): …`, `feat(scope): …`, `docs: …`, with the scope the area touched (`fix(photos):`, `fix(gate):`, `fix(copy-lint):` …). One logical change per commit.
-- **Scripts:** Node 22+, no npm packages, `#!/usr/bin/env node` with a comment block that documents every subcommand and flag — the block is printed as the help text. Errors go to `stderr` as `script: message`, usage errors exit 2, failures exit 1.
-- **Versions:** user-facing changes bump the version everywhere it lives — `SKILL.md` (description), `README.md` (the line under the header), `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json` — and get a `CHANGELOG.md` heading. Experimental pre-releases iterate freely; stable releases lock the API (see the changelog's note).
-- **Skill prose:** the references and `SKILL.md` are written the way the skill writes pages — plain, specific, no filler. Match the surrounding voice.
-- **Windows:** `install.sh` must keep working on Git Bash (symlinks, junction fallback). If you touch it, test on macOS/Linux and reason through the Windows paths; CI covers the POSIX side.
-
-## Reporting bugs
-
-Open a bug report with the version, the agent, the OS, the exact command and the full output — the template asks for them. A report without its output usually cannot be reproduced.
+Leave version numbers and release files to the release process.

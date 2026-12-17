@@ -1,10 +1,10 @@
 # Security
 
-tasteskill is a set of instructions for a coding agent plus Node scripts that the agent runs in the project it is building. It installs nothing, has no package dependencies, no install step and no API keys, and sends no telemetry. This file lists everything the scripts run, fetch and write, and how to report a problem.
+Taste Skill contains instructions and local Node scripts. The scripts need no package install or API key and send no telemetry. If you install through the separate [skills CLI](https://github.com/vercel-labs/skills#telemetry), it sends anonymous usage data by default. Set `DISABLE_TELEMETRY=1` before running the CLI to disable its telemetry and security audit requests.
 
 ## Reporting a vulnerability
 
-Please report it privately through GitHub's private vulnerability reporting: open the repository's **Security** tab and choose **Report a vulnerability**. Do not open a public issue for it. Include the version or commit, the steps to reproduce and what an attacker gains. You will get an answer in the advisory thread; a fix is released and credited there once it is ready.
+[Send a private report on GitHub](https://github.com/Leonxlnx/taste-skill/security/advisories/new). Include a version or commit, the affected install method, steps to reproduce and the impact. Remove credentials and customer data. Keep sensitive details out of public issues.
 
 ## What runs automatically
 

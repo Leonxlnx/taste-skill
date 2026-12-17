@@ -1,16 +1,17 @@
 name: Bug report
-description: Report a problem with the skill, its scripts or its pages. Needs the version, the agent, the OS and the exact output.
+description: Tell us what went wrong and how to reproduce it.
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting. Fill in the version and paste the exact command and its full output — most reports cannot be reproduced without them. The version is the number in the skill's description or the newest heading in [CHANGELOG.md](../blob/main/CHANGELOG.md).
+        For security reports, use [private reporting](https://github.com/Leonxlnx/taste-skill/security/advisories/new).
+        This form is public. Remove secrets, customer data, private URLs and local usernames from all fields and screenshots.
   - type: input
     id: version
     attributes:
-      label: tasteskill version
-      description: "e.g. 2.5.1 (SKILL.md description, CHANGELOG.md, or the plugin manifest)"
+      label: Taste Skill version and install method
+      description: "For example, 2.6.0 compact ZIP, skills CLI, or plugin. Include the commit if known."
     validations:
       required: true
   - type: dropdown
@@ -43,9 +44,8 @@ body:
   - type: textarea
     id: output
     attributes:
-      label: Full output
-      description: The complete output (stdout and stderr), not a summary. Longer is fine.
-      render: shell
+      label: What happened
+      description: Describe what you saw. If there was an error, paste just the relevant lines with private details removed.
     validations:
       required: true
   - type: textarea
@@ -59,6 +59,6 @@ body:
     id: context
     attributes:
       label: Anything else
-      description: Screenshots, the page's HTML, a minimal repro folder. Optional.
+      description: Optional. A cropped screenshot or a small example helps us reproduce it.
     validations:
       required: false
