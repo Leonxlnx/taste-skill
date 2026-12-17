@@ -65,8 +65,8 @@ function basic(){
 
 async function command(){
   const run=async(args,success=true)=>{
-    const out=await runCheck([cli,...args],root);
-    assert.equal(out.status,success?0:1,String(out.stderr));
+    const out=await runCheck([cli,...args],root,60000);
+    assert.equal(out.status,success?0:1,out.error?.message||out.stderr);
     return out.stdout;
   };
   assert.match(await run(['--help']),/--href/);
