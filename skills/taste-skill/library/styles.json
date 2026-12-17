@@ -9,9 +9,9 @@
     "nav": "corner",
     "motion": "reframe",
     "hint": "A wide view with quiet sky, water or floor",
-    "opening": "Keep a band of clear sky or ground between title and horizon. Protect the subject.",
-    "turn": "Move closer around one fixed landmark. Put a useful fact there.",
-    "phone": "Keep the same side or height. Move words off busy detail onto solid color."
+    "opening": "Set the title in clear sky or foreground. Keep it off the subject.",
+    "turn": "Cut closer on a landmark. Show why it matters.",
+    "phone": "Keep the same anchor. Use a solid field if the crop gets busy."
   },
   {
     "id": "portrait",
@@ -23,9 +23,9 @@
     "nav": "edge",
     "motion": "slide",
     "hint": "An upright photo with a clear line of sight",
-    "opening": "Run the portrait up the left edge. Set one sentence at eye level on a color from the photo.",
-    "turn": "Follow the gaze to a detail. Cut wide to show the setting or the whole print.",
-    "phone": "Keep the face intact. Fit the name beside it and the action below both."
+    "opening": "Bleed the portrait left. Pick up a color from it behind one sentence.",
+    "turn": "Follow the gaze to a detail. Show its place in the whole scene.",
+    "phone": "Keep the face beside the name. Put the action below both."
   },
   {
     "id": "diptych",
@@ -38,9 +38,9 @@
     "nav": "center",
     "motion": "reveal",
     "hint": "Two matched views of a real change",
-    "opening": "Align a shared edge across two views at equal scale. Set the title below the off-center join.",
-    "turn": "Shift the join to uncover a change. Name its effect. Offer both originals.",
-    "phone": "If detail gets lost, switch between named views. Allow taps as well as dragging."
+    "opening": "Match one edge at equal scale across two views. Title below the join.",
+    "turn": "Slide the join to show what changed. Offer both originals.",
+    "phone": "If detail gets lost, add named buttons for each view. Allow taps."
   },
   {
     "id": "cinema",
@@ -51,10 +51,10 @@
     "shape": "caption",
     "nav": "pair",
     "motion": "dock",
-    "hint": "A film or photographic sequence with a decisive cut",
-    "opening": "Give the still the width. Below it, balance a short title against the action at the far end.",
-    "turn": "Cut closer as the still becomes a player or series. Show what to watch for next.",
-    "phone": "Keep the still wide and captions visible. Align play with the title. Start paused."
+    "hint": "A film or sequence with a decisive cut",
+    "opening": "Run the still full width. Balance the title against the action below.",
+    "turn": "Cut on a matching detail as the still becomes a player or series.",
+    "phone": "Keep captions visible. Put play by the title. Start paused."
   },
   {
     "id": "salon",
@@ -67,9 +67,9 @@
     "nav": "rail",
     "motion": "stack",
     "hint": "An unequal pair of works in original proportions",
-    "opening": "Hang a low landscape far from a smaller high portrait. Tuck the title into a free corner. Show all edges.",
-    "turn": "Enlarge the small work. Let the next one fill the width. Offer an index by name.",
-    "phone": "Align a caption with the small work. Show the larger one whole below. Keep credits."
+    "opening": "Hang a low landscape opposite a small high portrait. Show every edge.",
+    "turn": "Enlarge the smaller work. Follow it with a full-width piece and a linked index.",
+    "phone": "Pair the name with the small work. Show the large one whole below."
   },
   {
     "id": "panorama",
@@ -81,9 +81,9 @@
     "nav": "inset",
     "motion": "slide",
     "hint": "A long photograph people can explore",
-    "opening": "Run a long landscape below the offer. Frame its useful end and a glimpse of the way there.",
-    "turn": "Pan to the destination within the photo. Give the next step there. Keep native scroll.",
-    "phone": "Frame the destination by itself. Offer the whole view on tap and a direct link."
+    "opening": "Show where the route ends and a glimpse of how you get there.",
+    "turn": "Pan to the destination. Offer the next step there. Keep native scroll.",
+    "phone": "Frame the destination. Offer a tap for the full view and a direct link."
   },
   {
     "id": "cameo",
@@ -95,9 +95,9 @@
     "nav": "local",
     "motion": "reframe",
     "hint": "One small photograph with room to grow",
-    "opening": "Float a small, sharp photo in clear space. Set the title above one edge and the action beside the other.",
-    "turn": "Expand around a fixed detail. Line up the next answer on that edge. Offer the full photo.",
-    "phone": "Keep the subject clear and the action close. Widen the second view."
+    "opening": "Isolate a small, sharp photo. Let the empty space set its scale.",
+    "turn": "Enlarge around a fixed detail. Line up the next answer with it.",
+    "phone": "Keep the action close. Widen the second view."
   },
   {
     "id": "broadside",
@@ -108,9 +108,9 @@
     "nav": "edge",
     "motion": "reveal",
     "hint": "A two-ink poster built from one short statement",
-    "opening": "Set a bold, short offer on one deep ink color. Cut the subject out of its bottom edge.",
-    "turn": "Open the outline onto the next scene. Return to reading size. Reuse the ink at the first choice.",
-    "phone": "Drop the title below the silhouette. Leave the action on solid ink."
+    "opening": "Set a short offer on one deep color. Cut the subject into its lower edge.",
+    "turn": "Open the silhouette onto the next scene. Reuse the ink at the first choice.",
+    "phone": "Put the title under the cut. Keep the action on solid ink."
   },
   {
     "id": "foldout",
@@ -122,9 +122,9 @@
     "nav": "rail",
     "motion": "hinge",
     "hint": "A folding book of 2–12 linked prints or one wide picture",
-    "opening": "Center a small title over the fold. Use real pages or one panorama. Keep faces off folds and links outside.",
-    "turn": "Open at the spine. Keep folds joined. Show the flat print full width next.",
-    "phone": "Put links above. Keep pairs intact. Scroll longer strips. Tap a print to open it."
+    "opening": "Use real pages or one panorama. Keep faces off folds and links outside.",
+    "turn": "Open from the spine. Show the flat print full width.",
+    "phone": "Keep pairs intact. Scroll longer strips. Tap a print to open it."
   },
   {
     "id": "register",
@@ -136,8 +136,8 @@
     "nav": "local",
     "motion": "draw",
     "hint": "Two passes of ink make a picture",
-    "opening": "Overlap two shapes between the title lines. Mix their inks where they cross.",
-    "turn": "Align the shapes on a real detail. Show how that changes the print. Keep words still.",
+    "opening": "Overlap two shapes just below the title. Mix inks where they cross.",
+    "turn": "Slide one shape into register on a real detail. Keep words still.",
     "phone": "Meet on a diagonal clear of the letters. Start aligned for reduced motion."
   },
   {
@@ -148,10 +148,10 @@
     "shape": "inset",
     "nav": "quiet",
     "motion": "dock",
-    "hint": "A long photo or example with room for a title cut into its corner",
-    "opening": "Fill the right side with a photo. Cut a low step into it for the title. Introduce it on the left.",
-    "turn": "Narrow the picture beside a question. Give the answer a full, unbroken example.",
-    "phone": "Cut the title into the top left clear of the subject. Move copy and action below."
+    "hint": "A picture with an open corner for type",
+    "opening": "Cut a low step into the right photo for the title. Introduce it on the left.",
+    "turn": "Narrow the picture beside a question. Give its answer a full-width example.",
+    "phone": "Cut into the top left clear of the subject. Put copy and action below."
   },
   {
     "id": "edition",
@@ -164,9 +164,9 @@
     "nav": "rail",
     "motion": "stack",
     "hint": "An ordered run of editions or events",
-    "opening": "Step the covers along a shared baseline. Lead with the current one. Keep name and index in the margin.",
-    "turn": "Lift the selection into a full spread. Show its difference, the next choice and credits.",
-    "phone": "Keep the selection first. Stack linked titles and dates below."
+    "opening": "Step covers along a baseline. Lead with the current one. Keep the index to one side.",
+    "turn": "Lift the selection into a full spread. Include credits and the next choice.",
+    "phone": "Keep the selection above linked titles and dates."
   },
   {
     "id": "cutout",
@@ -178,9 +178,9 @@
     "nav": "corner",
     "motion": "orbit",
     "hint": "A collage of different parts of one subject",
-    "opening": "Place two or three cut parts in a shallow arc around the name. Use a solid ground.",
-    "turn": "Assemble the parts as they fit in real life. Show the object at work and its main limit.",
-    "phone": "Raise one piece. Leave room to assemble the object near the action."
+    "opening": "Arc two or three cut parts around the name on a solid color.",
+    "turn": "Fit the parts together. Show the object in use and where it stops.",
+    "phone": "Raise one piece. Leave room to assemble clear of the action."
   },
   {
     "id": "stencil",
@@ -192,9 +192,9 @@
     "nav": "center",
     "motion": "draw",
     "hint": "Solid ink around a recognisable outline",
-    "opening": "Cut a detail from one bold shape in the paper color. Fit the title against the contour.",
-    "turn": "Fill the hole with the missing part. Move close to show it working.",
-    "phone": "Keep the cut and outline legible together. Move words outside tight gaps."
+    "opening": "Cut one detail out of a bold shape. Fit the title against its contour.",
+    "turn": "Fit the missing part into the hole. Show it working up close.",
+    "phone": "Keep the cut and outline legible. Put words below."
   },
   {
     "id": "threshold",
@@ -206,9 +206,9 @@
     "nav": "pair",
     "motion": "reframe",
     "hint": "A doorway with a short name along the jamb",
-    "opening": "Run a short name up the door frame and links along the sill. Keep the entrance clear. Keep the action by the visit details.",
-    "turn": "Move in until the sill becomes the floor. Locate a useful stop inside and show the way out.",
-    "phone": "Keep one short name upright at the side. Lift longer titles above. Keep links on the sill."
+    "opening": "Run the name up the door frame. Set links on the sill and the action by visit details.",
+    "turn": "Move in until the sill becomes the floor. Locate a stop inside and the way out.",
+    "phone": "Lift long names above the door. Keep links on the sill."
   },
   {
     "id": "section",
@@ -220,9 +220,9 @@
     "nav": "rail",
     "motion": "reveal",
     "hint": "A side view with an interior worth showing",
-    "opening": "Draw a continuous side view on strong color. Put links by the entrance and the name below ground. Skip rulers.",
-    "turn": "Open one room. Move in to see it working, then show how to reach it.",
-    "phone": "Keep the whole outline. Extend the sky or reveal lower rooms. Put facts and links side by side below the name."
+    "opening": "Draw one continuous side view on strong color. Set links by the entrance. Skip rulers.",
+    "turn": "Open a room. Show it in use and how to get there.",
+    "phone": "Keep the whole outline. Put facts and links below the name."
   },
   {
     "id": "terrain",
@@ -233,9 +233,9 @@
     "nav": "edge",
     "motion": "draw",
     "hint": "A real route through places or ordered steps",
-    "opening": "Draw the journey as one bold shape. Keep the offer together. Save labels, times and stops for the next view.",
+    "opening": "Draw the journey as one bold shape. Save stops and times for the next view.",
     "turn": "Stop at a landmark. Show the view and give directions in text.",
-    "phone": "Run the route upright. Move the labeled map below."
+    "phone": "Turn the route upright. Move the labeled map below."
   },
   {
     "id": "light",
@@ -247,8 +247,8 @@
     "nav": "corner",
     "motion": "reveal",
     "hint": "A diagonal shaft of light across an object or room",
-    "opening": "Tilt a slit in a dark field to match the light. Place a fine title at the high end. Leave the low edge clear.",
-    "turn": "Follow the light across the material up close. Show the finish again under neutral light.",
+    "opening": "Tilt a slit in a dark field to match the light. Set a fine title at the high end.",
+    "turn": "Trace light over the surface. Show the finish again under neutral light.",
     "phone": "Widen the slit to reveal the lit detail. Put name and action below."
   },
   {
@@ -262,9 +262,9 @@
     "nav": "inset",
     "motion": "slide",
     "hint": "Views flank an empty central space",
-    "opening": "Face two views inward. Leave a tall gap for the name and booking link. Sample a light tone from the setting.",
-    "turn": "Slide one edge back to reveal the space. Show a low plan and an arrival choice.",
-    "phone": "Frame the text from above and below. Keep the way in clear."
+    "opening": "Leave a tall gap for the name and booking link. Sample a light tone from the view.",
+    "turn": "Slide one edge back to reveal the space. Show the plan and way in.",
+    "phone": "Frame the text with views above and below."
   },
   {
     "id": "model-table",
@@ -276,8 +276,8 @@
     "nav": "local",
     "motion": "orbit",
     "hint": "A small world viewed from above",
-    "opening": "Look down on a model or paper plan. Use one floor and light source. Set the offer on the front edge.",
-    "turn": "Lift a part out to show it working at full size. Return it in its new state.",
+    "opening": "Share one floor and light source across a model or paper plan.",
+    "turn": "Lift a part out. Show it working at full size and return it in its new state.",
     "phone": "Turn the plan upright. Name parts if sides switch. Keep one set of controls."
   },
   {
@@ -290,9 +290,9 @@
     "nav": "corner",
     "motion": "reframe",
     "hint": "A long view toward one distant destination",
-    "opening": "Meet two edges at a clear destination near center. Set the offer on the left and the action on the path below.",
-    "turn": "Move close along the same axis. Show how to get there. Two stills can do this.",
-    "phone": "Extend the path to the action. Move text below to clear the meeting point."
+    "opening": "Aim two edges at a distant subject. Keep the offer left of it.",
+    "turn": "Cut closer along the same axis. Show how to get there. Two stills work.",
+    "phone": "Keep the path clear. Move words below the photo."
   },
   {
     "id": "balance",
@@ -304,9 +304,9 @@
     "nav": "quiet",
     "motion": "hinge",
     "hint": "A weighted object with a genuine pivot",
-    "opening": "Show where the object rests. Draw the contact shadow first. Set the title to one side and action near the base.",
-    "turn": "Turn the moving part on its real pivot. Hold it there through the scroll. Show its limit.",
-    "phone": "Raise the title. Keep pivot and floor. Leave room to swing clear of the action."
+    "opening": "Draw a contact shadow. Balance the title against the object and set the action by its base.",
+    "turn": "Swing one part on its real pivot. Hold at the limit.",
+    "phone": "Raise the title. Leave room for the swing clear of the action."
   },
   {
     "id": "exploded",
@@ -318,9 +318,9 @@
     "nav": "pair",
     "motion": "slide",
     "hint": "Parts that have to fit in a specific order",
-    "opening": "Space parts along the assembly axis. Shade layers distinctly. Leave a gap at the join and the title outside.",
-    "turn": "Close the join in assembly order. Show the whole at use scale and check compatibility.",
-    "phone": "Stack parts beside the name. Keep the join clear and show assembly at rest."
+    "opening": "Separate parts along the assembly axis. Shade each layer. Title outside.",
+    "turn": "Close the gaps in order. Show the assembled size and check fit.",
+    "phone": "Stack parts beside the name. Show the assembly at rest."
   },
   {
     "id": "macro",
@@ -332,9 +332,9 @@
     "nav": "inset",
     "motion": "reframe",
     "hint": "One material detail large enough to touch",
-    "opening": "Fill the view with one real joint. Set the name and price or role in a quiet patch of material.",
+    "opening": "Fill the view with one real joint. Set the name on a quiet patch of material.",
     "turn": "Pull back at the same angle. Establish human scale before the choice.",
-    "phone": "Crop to the joint. Keep the name close on solid color. Show the whole just below."
+    "phone": "Frame the joint. Set the name on solid color and show the whole below."
   },
   {
     "id": "shelf-life",
@@ -347,8 +347,8 @@
     "nav": "center",
     "motion": "dock",
     "hint": "A selection with a shared floor line",
-    "opening": "Line up the range low. Scale only to known sizes. Put the title above and the action under the selection.",
-    "turn": "Lower one item to a worktop. Show what comes with it. Compare the deciding property.",
+    "opening": "Line up the range low. Use true sizes where known. Put the title above.",
+    "turn": "Lower a choice to a worktop. Show what comes with it and compare one deciding feature.",
     "phone": "Keep one item whole. Put prices with the choices below."
   },
   {
@@ -361,9 +361,9 @@
     "nav": "corner",
     "motion": "reveal",
     "hint": "A single exhibit against intense flat color",
-    "opening": "Frame the whole work in a rectangular cutout on solid color. Put the name and action just outside.",
-    "turn": "Hold the work still as the wall recedes. Show its setting. Carry details into the order or inquiry.",
-    "phone": "Keep the object whole. Put scope by the menu and name and action at the foot."
+    "opening": "Cut a rectangular window into solid color. Set name and action just outside.",
+    "turn": "Hold the work still as the wall recedes. Show its setting. Keep choices through checkout.",
+    "phone": "Fit the whole work above the name and action."
   },
   {
     "id": "sampler",
@@ -376,9 +376,9 @@
     "nav": "local",
     "motion": "stack",
     "hint": "A fan of samples with one selected finish",
-    "opening": "Set the name high. Fan the samples from one base. Keep one upright. Save finish and price lists for comparison.",
-    "turn": "Slide the choice to the front. Hold labels still. Show it in use with its exact terms.",
-    "phone": "Keep the title and offer together. Use a tighter fan and one row of thumbnails."
+    "opening": "Fan the samples from one base. Keep one upright. Move prices to the comparison.",
+    "turn": "Bring the choice forward. Hold labels still. Show that finish in use with its terms.",
+    "phone": "Use a tighter fan and one row of thumbnails below."
   },
   {
     "id": "pairing",
@@ -389,10 +389,10 @@
     "shape": "spread",
     "nav": "local",
     "motion": "dock",
-    "hint": "A small object beside something of familiar size",
-    "opening": "Compare on one floor in the same light and view. Fit text over the lower object and action by the taller one.",
-    "turn": "Hold the reference still on change. Mark a known measure. Show the fit up close.",
-    "phone": "Keep both in view. If sizes are unknown, use a photo of both together. Never guess."
+    "hint": "An object beside one of known size",
+    "opening": "Use one viewpoint and light. Set type above the lower object, action by the taller.",
+    "turn": "Hold the reference still on change. Show fit up close against a known measure.",
+    "phone": "Keep both in view. Use a photo of the pair if sizes are unknown."
   },
   {
     "id": "sentence",
@@ -403,9 +403,9 @@
     "nav": "corner",
     "motion": "slide",
     "hint": "One sentence interrupted by its evidence",
-    "opening": "Break a plain sentence at a pause. Fit the subject there. Keep one weight and natural reading order.",
-    "turn": "Slide the subject into a demo as the text passes. Return to a short answer in one column.",
-    "phone": "Keep the sentence whole in source order. Fit the example beside its words."
+    "opening": "Break at a natural pause. Keep one weight and preserve reading order.",
+    "turn": "Slide the subject into a working demo as the words pass. Answer in one column.",
+    "phone": "Keep the sentence whole in source order. Fit the example beside it."
   },
   {
     "id": "playbill",
@@ -415,10 +415,10 @@
     "shape": "column",
     "nav": "local",
     "motion": "draw",
-    "hint": "A public notice with one decisive date, place or name",
-    "opening": "Run the organizer up one side of the poster. Set the event name large beside it. Include a real date or place.",
-    "turn": "Start the schedule or record at that fact. Return to reading size. Close on availability or contact.",
-    "phone": "Lay the spine flat. Keep the name together. Group date, place and action. Keep native numerals."
+    "hint": "An event led by its date, place or name",
+    "opening": "Run the organizer up one side of the poster. Enlarge the event name. Include date or place.",
+    "turn": "Open the schedule at that fact. Close on availability or contact.",
+    "phone": "Lay the spine flat. Group date, place and action. Keep native numerals."
   },
   {
     "id": "manifest",
@@ -429,9 +429,9 @@
     "nav": "quiet",
     "motion": "reframe",
     "hint": "A very short offer set at poster scale",
-    "opening": "Fill one side with the offer in huge clear type. Align the action to the short line. Leave the other side open.",
-    "turn": "Pull back to show those words on the real surface. Show a use and its limits.",
-    "phone": "Break by meaning. Drop the action under the short line. Resize before splitting a word."
+    "opening": "Fill one side with a short offer at poster size. Let the other side breathe.",
+    "turn": "Pull back to show the words in use on a real object or screen.",
+    "phone": "Break by meaning. Resize before splitting a word. Put the action below."
   },
   {
     "id": "measure",
@@ -441,10 +441,10 @@
     "shape": "cap",
     "nav": "pair",
     "motion": "draw",
-    "hint": "A verified measurement or time that decides a choice",
-    "opening": "Enlarge a useful amount with its unit. Keep offer and terms nearby. Align tabular figures.",
-    "turn": "Extend the scale to a real limit. Show what happens there. Keep prices with terms.",
-    "phone": "Stand a long scale up. Place number and unit at the end and the condition nearby."
+    "hint": "A number or time that decides a choice",
+    "opening": "Lead with a verified amount. Keep terms nearby. Align tabular figures.",
+    "turn": "Extend the scale to a real limit. Show what happens there.",
+    "phone": "Turn a long scale upright. Keep the unit beside its number."
   },
   {
     "id": "script",
@@ -455,9 +455,9 @@
     "nav": "inset",
     "motion": "dock",
     "hint": "A quiet, personal introduction with one small example",
-    "opening": "Place a sentence just off center at reading size. Enlarge the name a little. Align a sample to the last line.",
-    "turn": "Hold the sample still as the next paragraph opens into a full demo. Give prose room.",
-    "phone": "Use one column. Follow the sentence with its sample. Resume on the first indent."
+    "opening": "Set a sentence just off center at reading size. Enlarge the name slightly.",
+    "turn": "Anchor the sample as it opens into a full demo. Resume the prose below.",
+    "phone": "Follow the sentence with its sample in one column."
   },
   {
     "id": "specimen",
@@ -469,9 +469,9 @@
     "nav": "center",
     "motion": "reveal",
     "hint": "Actual words, commands or glyphs as the work",
-    "opening": "List real specimens. Enlarge the first useful one. Hold the name still. Align the action to the selected line.",
-    "turn": "Unfold each result in place. Show it again at the actual size of use.",
-    "phone": "Open the first sample. Wrap long strings. Keep the exact text selectable."
+    "opening": "Enlarge the first useful specimen. Keep the name fixed and the action close.",
+    "turn": "Unfold a result in place. Show it again at actual size.",
+    "phone": "Open one sample. Wrap long strings. Keep the text selectable."
   },
   {
     "id": "steps",
@@ -482,8 +482,8 @@
     "nav": "edge",
     "motion": "slide",
     "hint": "Two short lines whose positions show a change",
-    "opening": "Indent the second phrase toward a small example. Start the supporting text on that same inset.",
-    "turn": "Align the lines as the example changes. Carry it into a larger working view. Keep words readable.",
+    "opening": "Start the supporting text on the same inset as the second phrase.",
+    "turn": "Align the lines as the example changes. Expand it into a working view.",
     "phone": "Tighten the indent. Set the example one step farther in."
   },
   {
@@ -495,9 +495,9 @@
     "nav": "edge",
     "motion": "slide",
     "hint": "One featured work opens into a collection",
-    "opening": "Put the name beside one large work. Add a link to browse. Keep the list, captions and choices below.",
-    "turn": "Open the full index. Change scale between entries. Restore position on return.",
-    "phone": "Show the work and name first. List others below. Keep a way back to the list."
+    "opening": "Set the name and browse link beside one large work. Save captions for the list.",
+    "turn": "Vary scale across the index. Restore position on return.",
+    "phone": "Lead with the name and work. Keep a way back to the list."
   },
   {
     "id": "dispatch",
@@ -507,10 +507,10 @@
     "shape": "offset",
     "nav": "center",
     "motion": "stack",
-    "hint": "Newsroom hierarchy for updates of unequal importance",
-    "opening": "Give the lead story two thirds and align its title there. Space other stories down the side.",
-    "turn": "Promote the chosen story to the lead with its source. Give it an uninterrupted feature.",
-    "phone": "Keep title and lead together. Place other story links by the summary."
+    "hint": "Updates of unequal importance",
+    "opening": "Give the lead story two thirds. Set its title below. Space other stories down the side.",
+    "turn": "Move a chosen story into the lead. Open the full story with its source.",
+    "phone": "Keep title and lead together. Put story links by the summary."
   },
   {
     "id": "proofs",
@@ -523,9 +523,9 @@
     "nav": "local",
     "motion": "reframe",
     "hint": "A contact sheet with one enlarged selection",
-    "opening": "Enlarge one print in a tight strip. Keep the name low and titles outside the pictures.",
-    "turn": "Expand from the exact slot. Show the whole, then a detail. Follow with names and roles.",
-    "phone": "Keep one work large. Stand named links in a narrow strip beside it."
+    "opening": "Enlarge one print in a tight strip. Keep the name below and titles outside.",
+    "turn": "Expand from the exact slot. Show the whole, a detail, then credits.",
+    "phone": "Keep one work large. Fit named links beside it."
   },
   {
     "id": "catalogue",
@@ -536,8 +536,8 @@
     "nav": "rail",
     "motion": "dock",
     "hint": "An archive ordered by a meaningful key",
-    "opening": "Keep name and scope on a narrow spine. Size the rest by real scale or importance. Use short titles.",
-    "turn": "Move scope to the group as it grows. End on a complete work. Restore selection on return.",
+    "opening": "Keep the name and scope on a narrow spine. Size works by scale or importance.",
+    "turn": "Move the scope with its group. Show one work whole. Restore selection on return.",
     "phone": "Stagger two unequal columns. Keep source order and selection."
   },
   {
@@ -549,9 +549,9 @@
     "nav": "corner",
     "motion": "slide",
     "hint": "Availability or a programme is the offer",
-    "opening": "Run a low band of real openings under the venue or service. Show nearby times at reading size.",
-    "turn": "Expand the time into a day view. Show what happens, how to get there and booking terms.",
-    "phone": "Group by date. Keep time zone, price and action with the selected event."
+    "opening": "Set a low band of openings under the venue or service. Keep times readable.",
+    "turn": "Expand a time into a day view. Show directions and booking terms.",
+    "phone": "Group by date. Keep time zone, price and action with the event."
   },
   {
     "id": "mosaic",
@@ -564,9 +564,9 @@
     "nav": "quiet",
     "motion": "reveal",
     "hint": "Two related crops with a title between them",
-    "opening": "Hang unequal wide crops high left and low right. Run the title through the gap. Align one detail across it.",
-    "turn": "Open a seam onto the whole work. Give its description space. Return to a compact index.",
-    "phone": "Close the gap around the title. Keep the offset. Link each crop to its full view."
+    "opening": "Hang unequal crops high left and low right. Run the title through the gap.",
+    "turn": "Open the seam onto the whole work. Give its story room before the index.",
+    "phone": "Keep the offset. Link each crop to its full view."
   },
   {
     "id": "pinboard",
@@ -579,9 +579,9 @@
     "nav": "corner",
     "motion": "stack",
     "hint": "Several related works around a clear reading area",
-    "opening": "Gather prints toward a corner. Enlarge one. Set the name low on the outer edge.",
-    "turn": "Enlarge the choice with its credit. Open the next on a detail, then the whole. Restore position.",
-    "phone": "Use loose rows. Keep a whole print near the name. Label links and offer a text list."
+    "opening": "Gather prints near one corner. Set the name low on the opposite edge.",
+    "turn": "Enlarge the choice with its credit. Open the next on a detail. Restore position.",
+    "phone": "Keep one print whole by the name. Offer a linked text list."
   },
   {
     "id": "instrument",
@@ -592,9 +592,9 @@
     "nav": "inset",
     "motion": "draw",
     "hint": "One outcome leads to a working example",
-    "opening": "Set one clear result under a short name. Carry it into the working demo below.",
-    "turn": "Trace one input into the result. Explain the changed value and one limit at reading size.",
-    "phone": "Pair the result and name. Give controls room on the next scroll."
+    "opening": "Set a single result under a short name. Save the demo for the next view.",
+    "turn": "Trace an input into the result. Explain the change and one limit at reading size.",
+    "phone": "Pair name and result. Give controls room below."
   },
   {
     "id": "afterimage",
@@ -606,9 +606,9 @@
     "nav": "local",
     "motion": "reveal",
     "hint": "An aligned input and output",
-    "opening": "Join unequal views of source and result along a common detail. Set name and action at that edge on solid color.",
-    "turn": "Move the join over the detail. Keep both versions available. Continue into an editable example.",
-    "phone": "Stack at equal width with state names. Switch only if both views are long."
+    "opening": "Match one detail across unequal views. Put the action on solid color.",
+    "turn": "Slide the seam across that detail. Offer both versions and a working example.",
+    "phone": "Stack at equal width with state names. Switch only for long views."
   },
   {
     "id": "spectrum",
@@ -619,9 +619,9 @@
     "nav": "pair",
     "motion": "slide",
     "hint": "A change in color, light or time across the work",
-    "opening": "Blend two colors from the work along one axis. Hold text on solid color. Put the sample at the change.",
-    "turn": "Shift the boundary over the sample. Show the result on the second color. Use less color below.",
-    "phone": "Turn the blend down the page. Keep type on solid color. Check contrast mid-move."
+    "opening": "Blend two colors from the work along one axis. Set the sample where they meet.",
+    "turn": "Move the boundary across the sample. Show the result on the second color.",
+    "phone": "Run the blend down the page. Keep type on solid color. Check contrast mid-move."
   },
   {
     "id": "track",
@@ -632,8 +632,8 @@
     "nav": "edge",
     "motion": "dock",
     "hint": "Sound, time or sequence shown with a playhead",
-    "opening": "Run frames low. Enlarge one. Give it one strong line above. Save time marks for playback.",
-    "turn": "Hold the chosen instant in place as its contents open. Allow seeking. Start paused. Show the full result.",
+    "opening": "Enlarge one frame above a low strip. Save time marks for playback.",
+    "turn": "Open at the selected instant. Start paused. Allow seeking and show the full result.",
     "phone": "Keep the main frame large. Put seeking and time marks below."
   },
   {
@@ -646,9 +646,9 @@
     "nav": "rail",
     "motion": "hinge",
     "hint": "A large result leading to a working tool",
-    "opening": "Show a large result on the left. Say what it does in one place. Save tools for the next frame.",
-    "turn": "Turn the work to show what caused the result. Carry the edit into a full-width example.",
-    "phone": "Show the result at working size. Put input below. Keep edits on rotation."
+    "opening": "Show one result on the left. Explain it in one place. Keep tools below.",
+    "turn": "Turn the work to reveal the input. Carry the edit into a full-width demo.",
+    "phone": "Put input below the result. Preserve edits on rotation."
   },
   {
     "id": "field",
@@ -660,9 +660,9 @@
     "nav": "center",
     "motion": "orbit",
     "hint": "One selected record in a field of related elements",
-    "opening": "Plot real relationships. Outline the selection. Name the connection in an open area.",
-    "turn": "Move only affected neighbors. Show the record at reading size. Return with selection intact.",
-    "phone": "Show the record and nearest matches in order. Describe spatial links in text."
+    "opening": "Plot real relationships. Outline the selection and name the connection.",
+    "turn": "Move only affected neighbors. Open a readable record. Keep selection on return.",
+    "phone": "List the record and nearest matches. Explain spatial links in text."
   },
   {
     "id": "viewport",
@@ -674,9 +674,9 @@
     "nav": "quiet",
     "motion": "reveal",
     "hint": "A close view of one action inside a larger tool",
-    "opening": "Center a result big enough to see. Put the offer and action together. Move editing to the next view.",
-    "turn": "Pull back into the larger task. Keep the edit visible. Label stills clearly.",
-    "phone": "Keep the relevant part at working size. Move the rest to a second view."
+    "opening": "Show the result at working size. Group offer and action. Save editing for later.",
+    "turn": "Pull back into the larger task. Keep the edit visible. Identify stills.",
+    "phone": "Keep the detail large. Move the rest to a second view."
   },
   {
     "id": "courier",
@@ -688,9 +688,9 @@
     "nav": "edge",
     "motion": "orbit",
     "hint": "A little courier hands over something real",
-    "opening": "Shape an original carrier around the delivery. Put it between title and sample. Set the action at the destination.",
+    "opening": "Shape an original carrier around the delivery. Place it between title and sample.",
     "turn": "On choice, hand the sample to the preview. Explain what happens next.",
-    "phone": "Enter from the side. Keep preview and action in view. Skip travel in tight space."
+    "phone": "Enter from the side. Skip travel if it crowds the preview or action."
   },
   {
     "id": "puppet",
@@ -702,9 +702,9 @@
     "nav": "corner",
     "motion": "hinge",
     "hint": "A hinged character demonstrates how to use it",
-    "opening": "Draw a two-tone figure on the left looking at the offer. Place a joint where it works. Ground it at contact.",
-    "turn": "Wind up, make contact and settle. Cut to the real object in use.",
-    "phone": "Rest the hand at the HTML control. Switch poses instantly for reduced motion."
+    "opening": "Draw a two-tone figure facing the offer. Give it a working joint and a point of contact.",
+    "turn": "Wind up, touch and settle. Cut to the real object in use.",
+    "phone": "Rest the hand by the control. Switch poses instantly for reduced motion."
   },
   {
     "id": "habitat",
@@ -716,9 +716,9 @@
     "nav": "local",
     "motion": "reframe",
     "hint": "An illustrated place with one discoverable detail",
-    "opening": "Draw a few broad shapes around a clearing for the words. Give the subject a clear silhouette and a nearby find.",
-    "turn": "Approach the find. Use its color behind a quiet explanation. Return to that spot.",
-    "phone": "Keep subject and find together. Use the same clearing for the name. Put links outside."
+    "opening": "Frame the words with broad shapes. Give the subject a clear outline and a nearby find.",
+    "turn": "Approach the find. Pick up its color behind the explanation. Return to that spot.",
+    "phone": "Keep both in view. Leave a clearing for the name and put links outside."
   },
   {
     "id": "imprint",
@@ -730,9 +730,9 @@
     "nav": "pair",
     "motion": "draw",
     "hint": "A small creature or object leaves a useful mark",
-    "opening": "Shape a small two-color figure from a tool of the trade. Place it at a natural pause in the offer.",
-    "turn": "Turn a stroke into a path to the first result. Reuse the figure only for a new job.",
-    "phone": "Set the mark below the figure. Keep the heading readable in one pass."
+    "opening": "Turn a tool of the trade into a small two-color figure beside the offer.",
+    "turn": "Trace a stroke to the first result. Bring the figure back only for a new job.",
+    "phone": "Set the mark below the figure. Keep the heading together."
   },
   {
     "id": "tabletop",
@@ -744,8 +744,8 @@
     "nav": "inset",
     "motion": "stack",
     "hint": "A playful tabletop with pieces to arrange",
-    "opening": "Lay two or three flat pieces on color in a finished arrangement. Put the title in a free corner.",
-    "turn": "On choice, lift a piece by the edge. Set it in a valid spot. Show the effect and the next choice.",
+    "opening": "Arrange two or three flat pieces on color. Put the title in a free corner.",
+    "turn": "Lift a chosen piece by one edge. Set it in a valid spot. Show the effect.",
     "phone": "Start assembled. Put buttons below. Make dragging optional."
   },
   {
@@ -758,9 +758,9 @@
     "nav": "quiet",
     "motion": "dock",
     "hint": "A tiny stage for a precise visual demonstration",
-    "opening": "Set an original performer and one prop on a wide flat stage. Keep silhouettes clear. Place the title on the lower edge.",
-    "turn": "Move the prop into a full-width example. Return in miniature on a real state change.",
-    "phone": "Place the prop above or below the performer. Fill the space between name and controls."
+    "opening": "Set an original performer and one prop on a wide stage. Keep silhouettes clear.",
+    "turn": "Move the prop into a full-width example. Return it in miniature when the state changes.",
+    "phone": "Stack prop and performer between name and controls."
   },
   {
     "id": "peek",
@@ -772,9 +772,9 @@
     "nav": "inset",
     "motion": "hinge",
     "hint": "A small character notices a change across open space",
-    "opening": "Let a tiny figure low on one edge look past the action to an object high opposite. State the offer plainly.",
-    "turn": "Track the object on change. Reveal the result. Leave it in text when the figure goes.",
-    "phone": "Bring object and action closer. Peek from a solid edge clear of the hit area."
+    "opening": "Set a little figure low on one edge and its object high opposite. State the offer plainly.",
+    "turn": "Follow the object on change. Leave the result in text when the figure goes.",
+    "phone": "Bring object and action closer. Keep the figure clear of the hit area."
   },
   {
     "id": "proof",

@@ -22,6 +22,7 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 - The proof can use a narrower drawing of Anybody for long words, and add line height where an accent would touch the line above. Both changes export as CSS.
 - Try your own title at 15 widths with `--title` or `--words`. Edit labels in `proof.html` and download the HTML and CSS. Add `--embed` to preview up to four actual photos in this private file. Full scenes can check text colors at 20 sizes.
 - Use linked prints or a panorama in `foldout`. Turn a set of prints into a working selector with `sampler` and `fan.js`. In `ledger-room`, follow keyboard focus across a wide table. Several layouts offer a separate view of the same scene for a tall phone.
+- Shorten the directions for 56 public openings. Reuse seeded ranks and stop comparing photos once a better rotation is impossible.
 - The style selector recognizes requests such as a foldout or a diptych. For several alternatives it considers both phone and desktop layouts. A batch now checks the entire set of chosen leads before reusing a position.
 - Use `story.mjs --carry` to move a subject between two sections. Mark text or buttons to keep clear. A blocked route or reduced motion leaves both pictures in place.
 - Set a short title around a cutout or moving drawing with `poster.mjs`. Edit the type, check up to nine arrangements and download responsive web files with the Anybody variable font and its license.

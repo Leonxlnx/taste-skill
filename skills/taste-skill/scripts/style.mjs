@@ -66,7 +66,7 @@ const valid = ({ id, font, weight, display, button, position, lead, paint, bin }
     (weight === undefined || [1,2,3].includes(weight)) &&
     (!font || (typeof font === 'string' && !!bundled('assets/fonts/' + font)));
 };
-const recent = (items, n, field) => new Set(items.slice(-n).map(field));
+const recent = (items, n, field) => new Set(n ? items.slice(-n).map(field) : []);
 const byId = row => row.id;
 const shape = item => index.get(item.id).shape;
 const family = item => index.get(item.id).family;
@@ -87,8 +87,13 @@ const phone = row => narrow.get(row.position || row.id) || row.id;
 
 // Draw the shape first, then one of its treatments.
 function ordered(rows, seed, score, group = byId) {
-  return rows.map(row => ({ row, rank: score(row) + key(seed, group(row)) / 2 ** 32 }))
-    .sort((a, b) => b.rank - a.rank || key(seed, b.row.id) - key(seed, a.row.id) ||
+  const draws = new Map();
+  function draw(label) {
+    if (!draws.has(label)) draws.set(label, key(seed, label));
+    return draws.get(label);
+  }
+  return rows.map(row => ({ row, rank: score(row) + draw(group(row)) / 2 ** 32 }))
+    .sort((a, b) => b.rank - a.rank || draw(b.row.id) - draw(a.row.id) ||
       a.row.id.localeCompare(b.row.id)).map(x => x.row);
 }
 
@@ -129,11 +134,18 @@ function propose(pool, task, options, history, seed, facts) {
   const fit = r => r.tasks || (task.cues.length && r.when?.includes(task.id));
   const size = Math.min(12, pool.length);
   for (let i = 0; i < size; i++) {
-    const choices = pool.filter(r => !selected.includes(r));
-    const [item] = ordered(choices, seed + '/offer/' + i, r =>
-      (named.has(r) && i < 3 ? 40 : 0) + (fit(r) && i < 6 ? 4 : 0) + (r.media && options.media && i < 4 ? 2 : 0)
-      - (seen.has(r.id) ? 16 : 0) - (old.has(r.shape) ? 1 : 0)
-      - (shapes.has(r.shape) ? 8 : 0) - (families.has(r.family) ? 3 : 0) - (phones.has(phone(r)) ? 2 : 0), shape);
+    // Only an integer tie can be decided by the fractional seeded rank.
+    const choices = [];
+    let best = -Infinity;
+    for (const r of pool) {
+      if (selected.includes(r)) continue;
+      const score = (named.has(r) && i < 3 ? 40 : 0) + (fit(r) && i < 6 ? 4 : 0) + (r.media && options.media && i < 4 ? 2 : 0)
+        - (seen.has(r.id) ? 16 : 0) - (old.has(r.shape) ? 1 : 0)
+        - (shapes.has(r.shape) ? 8 : 0) - (families.has(r.family) ? 3 : 0) - (phones.has(phone(r)) ? 2 : 0);
+      if (score > best) { best = score; choices.length = 0; }
+      if (score === best) choices.push(r);
+    }
+    const [item] = ordered(choices, seed + '/offer/' + i, () => 0, shape);
     selected.push(item);
     families.add(item.family);
     shapes.add(item.shape);
@@ -240,6 +252,14 @@ function subject(kind, plan, options, history, seed, initial, row, batch) {
   const ordinal = !bins || new Set(bins).size < bins.length;
   const colors = colorChoices(row,options.media);
   const recentPaint = recent(history, Math.min(4, Math.max(0,colors.length-1)), x => x.paint);
+  // Some photo pools cannot avoid both an ordinal and a size repeat.
+  // Stop as soon as the best possible cost for this pool is reached.
+  const costs = [0];
+  for (let lead = 1; lead <= options.pool; lead++)
+    costs.push((used.has(lead) ? 32 : 0) +
+      (ranks && ranks[lead-1]>first ? 16 : 0) +
+      (ordinal && leads.has(lead) ? 8 : 0));
+  const minimum = options.pool ? Math.min(...costs.slice(1)) : 0;
   let best, paint, display, button, penalty = Infinity;
   for (let i = 0; i < (colors.length > 1 ? 1024 : 256); i++) {
     const trySeed = i ? key(seed, 'font/' + i) : seed;
@@ -249,16 +269,14 @@ function subject(kind, plan, options, history, seed, initial, row, batch) {
     const cost = (colors.length > 1 && recentPaint.has(role) ? 1 : 0) +
       (headlines?.length > 1 && candidate && lastFaces.has(candidate) ? .5 : 0) +
       (control && lastControls.has(control) ? .25 : 0);
-    if (cost >= penalty) continue;
+    if (cost + minimum >= penalty) continue;
     const task = !i && initial ? initial : plan.trial(trySeed);
     const band = weightBand(task.type);
-    const repeated = (used && used.has(task.lead) ? 32 : 0) +
-      (ranks && ranks[task.lead-1]>first ? 16 : 0) +
-      (ordinal && task.lead && leads.has(task.lead) ? 8 : 0) +
+    const repeated = costs[task.lead || 0] +
       (task.type && fonts.has(fontId(task)) ? 4 : 0) +
       (band && weights.has(band) ? 2 : 0) + cost;
     if (repeated < penalty) { best = trySeed; paint = role; display = candidate; button = control; penalty = repeated; }
-    if (!penalty) break;
+    if (penalty === minimum) break;
   }
   const chosen = best === seed && initial ? initial : plan.draw(best);
   return { ...chosen, ...(display && { type: withDisplay(chosen.type, display) }), seed: best, paint, button };
