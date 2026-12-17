@@ -250,6 +250,8 @@ node "<skill>/scripts/style.mjs" software "Loops im Browser schneiden" --from in
 
 Bei `track` folgt die Nahaufnahme demselben Motiv. `afterimage` zeigt einen flachen Druck und die beleuchtete Form. `proof.html` zeigt die Standbilder. Lege die Dateien `light*.webp` neben das HTML. Falls `light.js` dabei ist, kannst du es mit `defer` einbinden. Die Grafik reagiert auf den Mauszeiger und den Tastaturfokus auf dem Hauptbutton. Bei reduzierter Bewegung bleibt das Standbild sichtbar.
 
+Beim Scrollen können sich die Formen zu einem Taktmuster oder zu den Farben einer Druckerei anordnen. Das geht mit `viewport` oder `instrument` und `--light`. Setze die [zweite Grafik](tests/field/arrival.md) an den Anfang des nächsten Abschnitts. Gib einem `div` die Attribute `data-ts-landing` und `aria-hidden="true"`. Lege darin 2 bis 64 leere `span` mit einfarbigem Hintergrund an. Lass Beschriftungen, Werte und Bedienelemente außerhalb der Grafik. Prüfe beide Bilder auch mit ausgeschaltetem JavaScript.
+
 Mit `--seed 17` lässt sich eine Ziehung bei gleichen Eingaben wiederholen. Für einen einzelnen Vorschlag ohne Dateien gibt es weiterhin `direct.mjs`. [Alle Werkzeuge und Beispiele auf Englisch](README.md#how-26-works)
 
 Du möchtest zwei Zeiträume im Dashboard vergleichen? Mit [rates.mjs](skills/taste-skill/scripts/rates.mjs) kannst du sehen, wie die Besucherzahl steigt und die Auslastung trotzdem sinkt.

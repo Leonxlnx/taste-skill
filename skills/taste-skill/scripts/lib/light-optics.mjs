@@ -135,7 +135,8 @@ export function optics(config, ramp, aspect) {
     }
     ctx.restore();
   }
-  return (ctx,p=0)=>{
+  return (ctx,p=0,flight)=>{
+    if(flight)return flight(project(p),surface,cx,cy,right-left,bottom-top,kind==='iris');
     const {width:w,height:h}=ctx.canvas;
     const scale=config.strip?1.52*w/(right-left):.96*min(w/(right-left),h/(bottom-top));
     ctx.save();

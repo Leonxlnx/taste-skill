@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { runCheck } from './run-check.mjs';
 import { optics } from '../skills/taste-skill/scripts/lib/light-optics.mjs';
 import { swatches } from '../skills/taste-skill/scripts/lib/gradient-engine.mjs';
+import { landing } from '../skills/taste-skill/scripts/lib/light-arrival.mjs';
 import { lighting } from '../skills/taste-skill/scripts/lib/light-source.mjs';
 import { pictureLab, isStill } from '../skills/taste-skill/scripts/lib/style-picture.mjs';
 import { style, printStyles } from '../skills/taste-skill/scripts/style.mjs';
@@ -26,6 +27,13 @@ const args=['software',facts,'--from',from,'--count','7','--words',settings.word
 const check=(patch={},kind='software')=>lighting({...settings,...patch},kind,facts);
 
 async function validate(){
+  for(const id of from.split(',')){
+    const {script,note}=landing(id);
+    const enabled=id==='instrument'||id==='viewport';
+    assert.equal(script.startsWith(',function arrival('),enabled);
+    assert.equal(note.includes('data-ts-landing'),enabled);
+    assert(!/fetch\(|requestIdleCallback|<script|https?:|scrollIntoView|scrollTo\(|document\.write/.test(script));
+  }
   for(const light of [null,12,'','0','112233','fff,000','aa0000,#AA0000','123456,','ffaa00,aa"+"00',
     'ff00ff,001204;','111111,222222,333333,444444,555555,666666,777777','123456,</script>','FFFFFF,#12345678'])
     assert.throws(()=>check({light}),/hex/);
@@ -178,6 +186,76 @@ async function movement(tab,read,id){
   await tab.call('Emulation.setEmulatedMedia',{features:[]});
 }
 
+// Install the exact script and markup exported by the command. The first
+// tests exercise the opt-out. Only the two bottom illustrations can arrive.
+async function landingPage(tab,read,id){
+  const media=(name,value)=>tab.call('Emulation.setEmulatedMedia',{features:name?[{name,value}]:[]});
+  const screen=width=>tab.call('Emulation.setDeviceMetricsOverride',{width,height:width<600?820:780,mobile:width<600,deviceScaleFactor:1});
+  await screen(1320);
+  let page=read('opening.html').replace(/(<div class="action">)<!--.*?-->/,'$1<button class="ts-button">Play</button>');
+  page=page.replace(/"(light[-a-z]*\.webp)"/g,(_,name)=>'"data:image/webp;base64,'+read(name,null).toString('base64')+'"');
+  await documentOn(tab,'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
+    '<style>body{margin:0}'+read('opening.css')+
+    'main{padding-top:120px;min-height:180svh}#marks{display:flex;height:280px;gap:4px;padding-inline:5%}'+
+    '#marks span{background:#ff4900;flex:1;border-radius:20px}#marks :nth-child(even){height:70%;background:#000}</style>'+
+    page+'<main><div aria-hidden="true" id="marks" data-ts-landing>'+'<span></span>'.repeat(22)+
+    '</div><button id="real">Record</button></main><script>'+read('light.js')+'</script>');
+  await tab.evaluate(async()=>{
+    await document.querySelector('img').decode();
+    const q=s=>document.querySelector(s),picture=q('img'),chart=q('#marks');
+    const frame=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+    async function move(t){
+      await frame();
+      const a=picture.getBoundingClientRect(),b=chart.getBoundingClientRect();
+      const start=Math.max(0,Math.round(a.top+scrollY+a.height*.5-innerHeight*.69));
+      const stop=Math.round(b.top+scrollY+b.height*.5-innerHeight*.46);
+      if(t!==undefined)scrollTo(0,Math.round(start+t*(stop-start)));
+      await frame();
+      const layer=q('canvas[data-ts-flight]');
+      return {
+        still:getComputedStyle(picture).opacity==='1',
+        marks:getComputedStyle(chart).visibility==='visible',
+        sheet:!!layer,
+        safe:!layer||layer.width*layer.height<1510000&&getComputedStyle(layer).pointerEvents==='none'&&
+          layer.getAttribute('aria-hidden')==='true'&&Math.abs(layer.getBoundingClientRect().top-picture.getBoundingClientRect().top)<2,
+        overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth
+      };
+    }
+    window.test={q,move,chart};
+  });
+  const state=(t,still,marks,sheet)=>tab.evaluate(t=>test.move(t),t).then(actual=>
+    assert.deepEqual(actual,{still,marks,sheet,safe:true,overflow:0},id+' '+t+' '+JSON.stringify(actual)));
+  await state(-.05,true,false,false);
+  await state(.49,false,false,true);
+  await state(1.05,false,true,false);
+  await state(.49,false,false,true);
+  await screen(390);
+  await state(.59,false,false,true);
+  for(const [key,value]of [['prefers-reduced-motion','reduce'],['forced-colors','active']]){
+    await media(key,value);
+    await state(.59,true,true,false);
+    await media();
+    await state(.59,false,false,true);
+  }
+  await tab.evaluate(()=>{
+    const b=document.createElement('button');
+    b.textContent='Other';b.id='obstacle';test.chart.before(b);
+  });
+  await state(.4,true,true,false);
+  await tab.evaluate(()=>test.q('#obstacle').remove());
+  await state(.4,false,false,true);
+  await tab.evaluate(()=>test.chart.firstElementChild.setAttribute('tabindex','0'));
+  await state(.4,true,true,false);
+  await tab.evaluate(()=>test.chart.firstElementChild.removeAttribute('tabindex'));
+  await state(.4,false,false,true);
+  await tab.evaluate(()=>{test.chart.firstElementChild.textContent='Do not obscure this'});
+  await state(.4,true,true,false);
+  await tab.evaluate(()=>{test.chart.firstElementChild.textContent=''});
+  await state(.4,false,false,true);
+  await state(-.05,true,false,false);
+  await tab.call('Emulation.clearDeviceMetricsOverride');
+}
+
 // Validate both the narrow center crop and the wide crop, including
 // the half-open shutter where a moving close view might lose its subject.
 async function closeups(tab){
@@ -232,6 +310,7 @@ async function generate(){
       if(script){
         assert.match(start.cue,/Defer light\.js/);
         const body=read('light.js');
+        assert.equal(body.includes('data-ts-landing'),id==='instrument'||id==='viewport');
         for(const field of [words.title,words.context,words.action,settings.words,facts,root])assert(!body.includes(field));
         assert.doesNotMatch(body,/https?:|requestIdleCallback|fetch\(|setInterval|localStorage|<script/);
       }
@@ -254,6 +333,7 @@ async function generate(){
         assert(isStill(raw,'webp'));
         assert(proof.includes(raw.toString('base64')));
       }
+      if(id==='instrument'||id==='viewport')await landingPage(tab,read,id);
       await editor(tab,read,id);
       if(['instrument','window','viewport','afterimage','track'].includes(id))await movement(tab,read,id);
     }

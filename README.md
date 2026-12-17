@@ -334,6 +334,8 @@ node "<skill>/scripts/style.mjs" software "Edit audio loops" --from instrument,t
 
 `spectrum` makes a gradient around the words. `instrument`, `window`, `track`, `viewport`, `afterimage` and `showcase` draw a three-dimensional arrangement of colored sheets. In `track` the lower edge shows the same movement close up. `afterimage` pairs a flat print with a lit version. `viewport` puts the action above the art. Open `proof.html` for a still. Keep the `light*.webp` files with the HTML. On a page with the finished action, try `<script defer src="light.js"></script>` when that file is present. Point to the drawing or focus the main control with the keyboard. Reduced motion keeps the still. The artwork is decorative. Use a real example to show how the product works.
 
+For a music tool, the shapes can become a row of beats as you scroll. For a print studio they might line up as swatches. With `viewport` or `instrument` and `--light`, put the [second graphic](tests/field/arrival.md) at the start of the next section. Use a `div` with `data-ts-landing` and `aria-hidden="true"` around 2–64 empty spans. Style each with a solid background. Keep the labels, values and controls outside. Leave both drawings complete with scripts off.
+
 The following layouts include optional code for the main interaction.
 
 - For `sampler`, put two to five images or pictures inside `<taste-fan>` and load `fan.js` with `defer`. Give each print a matching button in `.other`, in order. Put the initial choice last. A tap on an exposed print or its button brings it forward. `fanchange` bubbles with a zero-based `event.detail.index` for updating details or prices. Call `fan.select(i)` to bring a choice back.

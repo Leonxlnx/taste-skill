@@ -2,6 +2,7 @@
 // shapes and their seeds ever reach light.js. No text, URLs or project code.
 import './help.mjs';
 import { optics } from './light-optics.mjs';
+import { landing } from './light-arrival.mjs';
 import { animate } from './light-motion.mjs';
 import { layout } from './light-layout.mjs';
 import { artCSS } from './light-css.mjs';
@@ -114,13 +115,14 @@ async function illustrate(picks,files,tab,arrange){
     }
     const paper='#'+colors[0],primary='#'+colors[Math.floor(colors.length/2)];
     file.css+=artCSS(id,colors[0],ink(paper,primary,10),ink(paper,primary,5,.24),p.position);
-    const note='Keep light*.webp beside the HTML.'+(moving.length?' Defer light.js for focus and hover.':'');
+    const link=landing(id);
+    const note='Keep light*.webp by the HTML.'+(moving.length?' Defer light.js for hover and focus.':'')+link.note;
     file.cue+=' '+note;
     file.fragment='<!-- '+note+' -->\n'+file.fragment;
     // Inline only our own trusted art in the offline editor. Saved fragments
     // use relative paths and retain intrinsic width and height in both crops.
     file.art=file.fragment.replace(/"(light[-a-z]*\.webp)"/g,(_,name)=>'"'+assets[name]+'"');
-    if(moving.length)file.assets['light.js']='('+animate+')('+JSON.stringify(moving)+','+optics+','+swatches+');\n';
+    if(moving.length)file.assets['light.js']='('+animate+')('+JSON.stringify(moving)+','+optics+','+swatches+link.script+');\n';
     if(id==='track')Object.assign(p,{
       opening:'Keep the action by the name. Show the same movement in close-up below.',
       phone:'Keep the center of the close view.',

@@ -1,9 +1,9 @@
 // Progressive enhancement of a local still. Nothing to import at runtime.
 import './help.mjs';
 
-export function animate(configs,optics,swatches){
+export function animate(configs,optics,swatches,arrival){
   if(!globalThis.ResizeObserver||!globalThis.CanvasRenderingContext2D?.prototype.roundRect)return;
-  const media=matchMedia('(prefers-reduced-motion: reduce)');
+  const media=matchMedia('print, (prefers-reduced-motion: reduce), (forced-colors: active)');
   for (const spec of configs) {
     for(const still of document.querySelectorAll('img[data-ts-light="'+spec.key+'"]')){
       const root=still.closest('section'),host=still.closest('.work,.other');
@@ -20,10 +20,14 @@ export function animate(configs,optics,swatches){
       canvas.setAttribute('aria-hidden','true');
       canvas.style.cssText='position:absolute;max-inline-size:none;pointer-events:none;margin:0';
       let art,value=0,velocity=0,target=0,last,frame=0,over=false,on=false,focused=false;
-      function place(){
+      function drawing(){
         const {w,h}=vertical?.matches?spec.tall:spec;
         if(!memo.has(w))memo.set(w,optics(spec,ramp,w/h));
         art=memo.get(w);
+        return {draw:art,aspect:w/h,w,h};
+      }
+      function place(){
+        const {w,h}=drawing();
         const width=still.offsetWidth,height=still.offsetHeight;
         if(!width||!height){restore();return}
         const css=getComputedStyle(still);
@@ -63,12 +67,14 @@ export function animate(configs,optics,swatches){
         if(canvas.isConnected)art(ctx,p+value*(1-2*p));
       }
       function change(){
+        if(flight?.busy)return;
         if(media.matches||document.hidden){restore();return}
         const next=over||on||focused?1:0;
         if(next===target)return;
         target=next;
         if(!frame){last=performance.now();frame=requestAnimationFrame(step)}
       }
+      const flight=arrival?.(still,root,media,drawing,()=>{const x=value;restore();return x},x=>{if(x){value=x;target=-1}change()});
       function watch(node,update){
         node.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){update(true);change()}});
         for(const event of ['pointerleave','pointercancel'])node.addEventListener(event,()=>{update(false);change()});
