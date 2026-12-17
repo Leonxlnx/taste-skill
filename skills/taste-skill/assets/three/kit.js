@@ -1040,9 +1040,14 @@ function setupPoster(el) {
   const src = el.getAttribute('data-three-poster');
   let img = el.querySelector(':scope > img.three-poster');
   if (src && !img) {
+    let poster;
+    try { poster = new URL(src, document.baseURI); } catch { return null; }
+    const localFile = location.protocol === 'file:' && poster.protocol === 'file:' && !poster.host;
+    const sameOrigin = poster.protocol === 'http:' && poster.origin === location.origin;
+    if (poster.username || poster.password || !(localFile || sameOrigin || poster.protocol === 'https:')) return null;
     img = document.createElement('img');
     img.className = 'three-poster'; img.alt = ''; img.setAttribute('aria-hidden', 'true');
-    img.decoding = 'async'; img.src = src;
+    img.decoding = 'async'; img.src = poster.href;
     el.prepend(img);
   }
   return img;
@@ -1051,11 +1056,11 @@ function setupPoster(el) {
 export function mount(el, piece, options = {}) {
   const rec = { el, id: piece.id, state: 'poster', frames: 0, error: null, info: null };
   registry.push(rec);
-  setupPoster(el);
+  const poster = setupPoster(el);
   el.dataset.threeState = 'poster';
   const set = (s) => { rec.state = s; el.dataset.threeState = s; };
   const reduced = reducedMotion();
-  const hasPoster = !!el.getAttribute('data-three-poster');
+  const hasPoster = !!poster?.getAttribute('src');
   // the eased progress lives on the track (or on the host): the page's HTML reads the same number
   const st = stage(el.closest('[data-three-track]') || el, { onProgress: options.onProgress });
   rec.stage = st;
