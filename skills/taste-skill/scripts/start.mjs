@@ -74,9 +74,17 @@ function readHistory(file) {
   return h;
 }
 function writeHistory(file, h) {
-  fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
-  fs.writeFileSync(file, JSON.stringify(h, null, 2));
+  try {
+    fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
+    fs.writeFileSync(file, JSON.stringify(h, null, 2));
+  } catch (e) {
+    console.error(`start: cannot write --history ${file}: ${e.message}`);
+    process.exit(1);
+  }
 }
+// a hex colour as fx.js reads it: #RGB, #RGBA, #RRGGBB or #RRGGBBAA (the leading # is optional there)
+const isHex = v => typeof v === 'string' && /^#?(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(v.trim());
+const shellArg = v => /\s/.test(v) ? `"${v}"` : v;
 // fresh ones first in a random order, then the recent ones, the oldest first: n of them
 function drawFresh(list, n, recent) {
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -386,6 +394,7 @@ function describe(t, withLink) {
 }
 
 const histFile = opt('history', '.taste-skill/history.json');
+if (histFile === true) { console.error('start: --history needs a file path (e.g. --history .taste-skill/history.json)'); process.exit(1); }
 
 if (cmd === 'deal') {
   const h = readHistory(histFile);
@@ -424,14 +433,14 @@ if (cmd === 'deal') {
       writeRecent(recent);
     }
   }
+  h.dealt = [...(h.dealt || []), ...tys.map(t => t.id)].slice(-30);
+  if (!opt('no-record')) writeHistory(histFile, h);   // record before printing, so a write failure never prints a successful-looking deal
   console.log(`TYPE for ${page}${placePage && PLACE_GROUP[trade] ? ` (${TRADE_NAME[trade]}: ${GROUPS[PLACE_GROUP[trade]]} first)` : ''} (take the first; all Google Fonts; headlines ${techPage ? '400 or 500' : '400'}, text 400, 500 for buttons and labels; sentence case, sizes come from system.css):`);
   for (const t of tys) console.log(describe(t, false));
   if (!tys.length) console.log('  (no pairing matches; drop --axis)');
-  h.dealt = [...(h.dealt || []), ...tys.map(t => t.id)].slice(-30);
-  if (!opt('no-record')) writeHistory(histFile, h);
   if (!opt('axis') && !placePage) console.log('  (a word or editorial hero needs a weight or width axis: deal again with --axis)');
   const self = fileURLToPath(import.meta.url).split(path.sep).join('/');
-  console.log(`\nthen: node ${/\s/.test(self) ? `"${self}"` : self} css --page ${page} --palette <id> --type <id> --radius soft --history ${histFile}${placePage ? '\n  (the client\'s own colours, a painted shopfront or a logo the brief gives, in place of the palette: start.mjs brand)' : ''}`);
+  console.log(`\nthen: node ${shellArg(self)} css --page ${page} --palette <id> --type <id> --radius soft --history ${shellArg(histFile)}${placePage ? '\n  (the client\'s own colours, a painted shopfront or a logo the brief gives, in place of the palette: start.mjs brand)' : ''}`);
 } else if (cmd === 'types') {
   for (const t of allTypes.filter(t => suits(t, page))) console.log(describe(t, true));
 } else if (cmd === 'css' || cmd === 'brand') {
@@ -456,15 +465,17 @@ if (cmd === 'deal') {
     if (!p) { console.error('start: --palette <id> from library/palettes.json is required'); process.exit(1); }
   } else {
     p = { bg: opt('bg'), ink: opt('ink'), accent: opt('accent'), surface: opt('surface', undefined), muted: opt('muted', undefined), fields: [] };
-    if (typeof p.bg !== 'string' || typeof p.ink !== 'string' || typeof p.accent !== 'string') { console.error('start: brand needs --bg --ink --accent'); process.exit(1); }
+    if (!isHex(p.bg) || !isHex(p.ink) || !isHex(p.accent)) { console.error('start: brand needs --bg --ink --accent as hex colours (e.g. #336699)'); process.exit(1); }
+    for (const k of ['surface', 'muted']) if (p[k] !== undefined && !isHex(p[k])) { console.error(`start: --${k} must be a hex colour (e.g. #f5f5f5)`); process.exit(1); }
   }
   const radius = ['sharp', 'soft', 'round'].includes(opt('radius')) ? opt('radius') : 'soft';
-  console.log(block(tokens(p), typeVars(t), radius));
+  const output = block(tokens(p), typeVars(t), radius);   // build first: a bad colour must fail before any success output
   if (cmd === 'css') {
     const h = readHistory(histFile);
     h.palettes.push(p.id); h.types.push(t.id);
     writeHistory(histFile, h);
   }
+  console.log(output);
 } else {
   console.log('usage: node scripts/start.mjs deal --page <kind> | css --page <kind> --palette <id> --type <id> [--radius soft] | brand --page <kind> --bg .. --ink .. --accent .. --type <id> | types --page <kind>\n  kind: ' + PAGES.join(' | '));
 }
