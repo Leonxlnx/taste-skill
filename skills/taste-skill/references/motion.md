@@ -1,234 +1,167 @@
 # Motion
 
-Every page loads the micro-interaction layer: `<html data-motion>`, `assets/motion/motion.css`
-after `ui/cards.css`, `assets/motion/motion.js` (module) after `system.js` (`starter.html` has all
-three). **It is not optional:** never remove, skip or override it; if a check complains about it,
-fix the markup, not the layer. A missing or invisible hover layer is a fault on every kind (round
-C: a fintech, a cafe and a guesthouse page lost motion points because a hovered card or button
-showed no change), and since 2.5.1 so is a page without its hero entrance or its dealt moment. Give it markup to act on: a linked card is a `.card`
-holding its link (never `.m-nolift`), a photograph that leads somewhere is `<a class="m-zoom">`
-round its `<img>` (or `img.frame__img` inside a linked frame), buttons are `.btn`, links in
-running text `.link`. Shoot a hovered card and a hovered photograph at 1440 and see
-them change: the card 2px up, the photograph at 1.03. `assets/motion/demo.html` shows every interaction. This file
-holds every hover, press, loop and reduced-motion number; other files point here.
+Every page moves, quiet pages too, and every page has one big moment. Of 93 professional sites studied in December, 52 have a big animation (studios, apps and AI products nearly all; a coffee shop or a food shop seldom), and only 28 have a second scroll moment beyond the header, a marquee or a loop: good sites do one moment fully. Their reveals are small: 800ms, 14px of travel and 78ms apart at the median, and 36 reveal by fades alone. 46 animate text: line masks 14, rotating words 12, counters 10, marquee text 10, letters 8, typed text 6, words lit by the scroll 4. The motion is calm and finished: it shows how the page is built, then one moment is worth remembering.
 
-## The rule: every page moves, in three places
+## The floor: every section
 
-Every page, every kind, has the same three layers of motion, and nothing else moves:
+- **Hero entrance.** Dealt from a deck, never chosen: the plan's `entrance` line names one `data-enter` value and the page carries exactly that one (the gate's deal-drift checks it). Of 236 studied heroes 45 have no entrance at all, 59 fade or rise plainly, 39 set their words or letters, 11 open or settle the picture, and 4 raise the headline from line masks, so the line masks are dealt rarely. Every dealt entrance moves the picture or window and the words: the picture settles from 1.05 as it fades in (a product window slides up 40px into place; aperture opens it from its middle, unveil uncovers it from its lower edge), and the headline rises, word by word or line by line. It starts with the picture, takes every visible part of the hero along and is in by about 900ms on the page's curve, never a bounce (the load sequence: picture, headline, the rest in reading order, the last part starting by 300ms); reduced motion, no script and a still show the finished hero. About half the pages are dealt `still`, no entrance at all (the admired sites: 5 of 14 have none; the others rise 14 to 32px over 470 to 1000ms, 60 to 130ms apart, on the first appearance only), and a hero that is a scene keeps `still`, its own load motion being the entrance; `fade` is not dealt.
+- **A reveal on the sections that carry a beat.** About a third to a half of the content sections, two at least beside the hero's entrance (an entrance, a scroll detail or the big moment counts); the others sit still. The studied pages reveal about a third of their sections; ours revealed all, and one entrance on every block reads as a template: the gate FAILs fewer than two sections that move (motion-missing) and WARNs one entrance on more than 70% of them (motion-same: say why in the report when the page keeps it). The content staggers, pictures take the larger reveal below, and the headings arrive one way a page: the plan's `headings` line deals it (a fade-up of 14px, word by word, a blur that sharpens, line masks, or headings that stand while the content moves), you write it once as `<html data-heading-reveal="…">` and `data-reveal="heading"` on every section heading. Line masks on every heading were on 88% of the built pages and are on 14% of the studied sites; they are dealt to about one page in nine.
+- **Pictures appear quietly.** Every picture and product window that reveals fades in with a short rise: opacity 0 to 1 and 14px of travel, 600ms, once, on an ease-out. No clip, no scale, no parallax: a picture never moves on scroll unless the plan's one motion idea is a picture move. motion.js does it: write `data-reveal="up"` on the picture frame or window, or `stagger` on a row of them, and it tells a picture (an img, video, canvas or drawn screen `[data-ui]`, or a block one of them fills) from text; text keeps its own rise (16px). The default needs no attribute (`<html data-picture-reveal="fade">` says the same). The larger reveals stay, by name only: `data-reveal="clip"` or `"scale"`, `data-scroll="parallax"` or `"drift"` and a scene's `.sc-depth` play only on an element marked `data-move` (the plan's dealt move) or inside one; a kit section that still carries them shows its picture with the quiet fade and holds it still. (`<html data-picture-reveal="rise | clip">` keeps the older page-wide reveals for a page that names them.)
+- **Hover** on buttons, cards and links, in colour and fill: a button changes its fill, a linked card its border and heading, a text link draws its line, an arrow moves. Of 236 studied sites 135 answer in colour or fill and 24 lift anything, and none of 14 admired sites lifts anything, so nothing lifts and nothing casts a shadow: colour and fill over 100 to 400ms (`data-hovers="lift"` stays for older plans, never dealt). A picture grows in its frame (1.02 to 1.06, `.m-zoom`) only where the picture is the link; press .97.
+- **Further scroll moves are optional.** The plan offers two or three for its rows; build one where it suits the content, at a range a visitor sees (about 80px of travel or .15 of scale; a picture that scales from .93 does not count): a pinned picture sequence, a horizontal pan, a sticky stack, parallax, a grow, a display line scrub, a split headline gap, a colour wipe or a counter. The big moment comes first and is done fully. Shader and WebGL stay on tech and gaming pages.
 
-1. **The hero's entrance** on load, once (below): the h1 line by line, then its lead and buttons, the
-   picture settling. About 1.1 s, then the hero stands.
-2. **One dealt moment** in a section of its own (two on a long page: eight sections or more), big
-   enough to remember: `moments.mjs pick --page <kind>` deals it (`moments.md`). On a place, product
-   or service page it is photo- or type-led (photographs that change in place, a photograph that
-   develops, a statement that lights up); shader and WebGL
-   effects stay on tech, gaming and software (house rule 8: a cafe, bakery, guesthouse or shop gets
-   photographs, never a shader).
-3. **The hover and press layer** below, on every link, button, linked card and linked photograph,
-   and the swaps a click or a tap makes (a tab on software, a peek-list's photograph).
+One grammar a page: the entrance and every reveal take the one dealt curve and the one heading reveal, every picture the quiet fade, and they share one direction: up, or opened in place by the hero's entrance; nothing enters from the side or spins. They are quiet so the turn is seen.
 
-On tech, gaming and software pages also: loops inside a card's visual (diagram pulses included),
-one timed loop in the hero or the `[data-visual]` frame, one count, and the effect and scene
-`effects-usage.md` deals. Other pages have none of those: no ticker, marquee, slideshow, looping
-picture, pulsing dot or count. An open-now line may be filled once at load; the panel reads right
-without it. A product render is a still by default; live only when asked
-(`data-product-mode="live"`), at most one live context, with its pause button in the corner, a still
-on a phone and under reduced motion (`effects-objects.md`).
+Reveal timing (the studied sites' median: 800ms, 14px, 78ms apart; the hero entrance 950ms, the middle half 525 to 1950ms): the hero entrance is in by about 900ms; a reveal takes 600 to 900ms on the page's curve (a picture's quiet fade 600ms), stagger 60 to 90ms, travel 16px for text and 14px for a picture, and what arrives on a screen together is at most 240ms apart in all, so nothing waits invisible. The curve is dealt once a page (the plan's `curve` line, `<html data-curve="out | soft">`: `cubic-bezier(.16,1,.3,1)` or `(.22,1,.36,1)`, the expo-out kin of `(.19,1,.22,1)` that 9 of 14 admired sites run every 700 to 1600ms move on; the plain `ease` of older plans is never dealt) and the kit sets `--m-out-ease` from it. One move on one element: no `data-reveal` inside a block that itself carries `up` or `stagger` (the travel adds up), and none on an element with a `data-scroll`. Never a bounce. Transform, clip and opacity only. This timing is for reveals. A dealt move keeps the range of its attribute, and the big moment its own.
 
-**Scrolling moves nothing but the dealt moment.** No card, row or tile ever fades, rises or staggers
-in as the page scrolls (stock reveals), no text moves at another speed than the page (parallax on
-text), and the page is never held or steered by script (scroll-jacking, smooth-scroll libraries).
-A moment may hold its own section on screen with `position: sticky` while the page scrolls natively.
+## The opening: one move on the subject at the top
 
-**Why it moves.** The plan names each motion and its purpose in a few words, one line each: "hero
-entrance: the name arrives first, then what to do"; "photo-chapters in Rooms: three rooms shown in
-the space of one"; "hover: every link answers". A motion with no purpose is cut. Content is
-readable at rest, without script and under reduced motion: motion only ever adds to a page that is
-already whole.
+11 of 14 admired sites move the hero's own picture within the first two screens (median 1.5 screens, 3 to 5 beats); the plan deals an opening on about half the pages (its `opening` line), by the kind and what the client has. A page with an opening keeps at most one held stage after it (2 to 4 screens, as now), never on the row the opening lands on (the section after the hero: the deal moves a held architecture or your own stage to the next free row, which shows the turn one step on, and deals no opening when no row is free), and no other pinned piece; a page without one keeps the held stage as its one moment.
 
-## Tokens
+- **`shrink-into-intro`** (Vineyard, PDA; place, hotel, studio): the full-screen photograph shrinks to the intro's picture (about half the width) over 1.5 screens, 3 to 5 photographs crossing every 0.3 screen for a place, one for a studio; the intro's heading comes in beside it by half the move, the picture still travelling, and its other words once it has landed (0.85).
+- **`camera-push`** (Mercury, ERA; software, product, place): the picture goes in about its subject 1 to 1.6-2 over 1.5 screens; the next chapter (the room, the product's view) shows in the subject's own opening (the door, the screen) from 0.3 and that opening grows about its middle until it covers the stage by 0.5, its heading with it; the chapter then holds.
+- **`reel-from-words`** (Exo Ape, Rejouice; studio, venue): the work at a quarter size between two words of the headline opens to the whole screen over 1.5 screens; the words part ahead of its edges, never overlapped, and leave at the screen's edges; it plays at that size.
+- **`sheet-rises`** (Tengile, Terminal, White Desert; place, hotel, product): the picture holds while the next section rises over it, 1 to 1.6 screens, its top edge straight (`data-edge="straight"`), the only edge on a quiet or lively page (clean-11a item 2; r27 Kalkhof: "a notch cut into it", both critics); a loud page may cut a notch, follow the subject's own line, or lay a fog of its ground where that ground is close in tone to the sky. The gate's `temper` FAILs any other edge on a page that is not loud.
+- **`object-assembles`** (Otto, Rivian; a physical product whose parts the brief names): after the hero, the product's own photograph lies in its parts (the same cut-out picture cut by polygons) and comes together a part a beat, 4 to 6 beats of 0.7 screen with one word a beat; the stage is never bare, and never a drawing beside the photograph.
 
-`--m-in` 150ms (hover in), `--m-out` 120ms (hover out), `--m-press` 90ms, `--m-panel` 200ms (a menu opening), `--m-close` 120ms, `--m-slide`
-240ms (an indicator travelling), `--m-image` 600ms in and `--m-image-out` 400ms, `--m-cycle` 3.2s;
-tech loop tokens: `--m-roll` 700ms, `--m-count` 1000ms, `--m-level` .6s, `--m-bob` 3.2s.
-Curves: one UI ease-out, `--ease` in `system.css` = cubic-bezier(.2,.8,.2,1) (`--m-ease` and the
-fragments' `--u-ease` read it) for every UI step; `--m-ease-enter` cubic-bezier(.22,1,.36,1) for
-an entrance settling (the hero, a moment, a digit roll; `--u-spring` in `ui/base.css` is the same
-curve); `--m-ease-io` cubic-bezier(.65,0,.35,1) only for travel; linear for loops and drifts. No
-curve passes its mark: no bounce, no overshoot. The motion layer moves transform, scale and opacity
-only (a hover also changes colours) and never animates width, height, top, left, margin or padding.
-Inside a dealt moment a few more cheap properties move, each named in its `meta.json`: a clip-path
-(a wipe), a filter (a photograph developing), the colour of words (a statement lighting up) and,
-on tech only, a background position (a photograph passing through type). Distances: card lift 2px, photo zoom 1.02 to 1.03, arrow 3px, menu drop 6px, button step 1px
-up (2px on `.btn--xl`; none on the text-link secondary of the `arrow` and `block` looks), press 1px
-down and scale .985 (that secondary: scale only); no others (`assets/motion/motion.css`, buttons).
+The opening's photographs are the page's photographs (clean-6a): the crossing ones count in the plan's photo cap ("the opening 3 on the way"), stand in the page's one light (`photo-band` reads them from their files though they wait hidden) and are each shown once (`photo-repeat`: only the last one, which lands on the intro's own picture, shares a file with it).
 
-## The hover layer
+Words on every screen (clean-8b; r24: the critics counted every frame with no words as dead: Kalkhof f9 a grey stub and a hill, Osteria f2 the opening mid-move with the ravioli alone, Feld f3 an empty crimson half between two beats). No screen after the hero's first is a picture alone: an opening brings the landing section's heading in by half its move (`openings.js` sets `data-op-heading`), a held stage crosses the next beat's words in as the last leave (chapter-half's words hold beside the panel and switch at the middle of the screen, never a half left empty), a full-bleed photograph carries its own line (a statement, or a caption at 16px or more), and a stub of a picture with nothing beside it is cut. The gate's `wordless-screen` walks the page half a screen a step with motion on and FAILs two steps in a row with no line of 16px or more on the screen (a held stage's beat counts its own words); `stage-beats` FAILs a held stage that shows no beat's words at a resting step between two beats. No hand-over of fragments either (clean-9c; r25 Tracewell f5: a card's foot under the nav and the time bar alone; Kalkhof f8: the sauna's edge over the cut top of two seasons; Nordlicht f10: a finish frame's foot beside the next heading cut by the screen): every resting screen holds one whole thing, a heading or a line of 28px or more, or a picture whole; the next section's words come in level with its picture's top, never under it, and a stub of a card left under the nav is cut. The gate's `fragment-screen` walks a quarter screen a step and FAILs a resting step that shows only cut pieces of two sections or more with neither.
 
-Hover moves only for a fine pointer (`(hover: hover) and (pointer: fine)`; keyboard focus shows the
-same state anywhere); every hover control also works by tap and keyboard and has a focus state; nothing resizes or pushes a neighbour; no rotate, skew, glow, shine sweep or chip glide.
+Panels hand over one at a time (clean-10b; r26 Tracewell f8, "chart over span panel", f3 and f9: "UI fragments colliding in transitions"). Two product windows, or a window and a photograph, never stand over each other at a resting step, and two sections' windows keep 40px of air or more between them (the gate's `picture-overlap`, walked a quarter screen a step): a held stage's window states fade one out before the next comes in (`architecture.css`), a window under a held stage starts below its last panel with the section's own padding, and the stage's last panel leaves before the next section's window arrives. A collage (`data-overlap`) and a window's own pictures are the exception.
 
-| Part | Motion | Time |
+Lay it on the dealt hero: `data-opening="<id>"` on the hero section, `data-op-next` on the section after it, the marks its skeleton shows (`assets/openings/<id>.html`, a demo beside each in `demo/`); link `openings.css`, load `openings.js` with defer. The picture that moves is the hero's `.hero__bg` or the element marked `data-op-picture`; a `<picture>` (the hero as `photos.mjs fetch` prints it, with its phone crop, and with the opening's marks when the plan deals one) moves by its img. One scroll listener writes `--op-p`; the hero is held at the top, the first screen reads complete before any scroll, and the hero's words are gone by 0.3 screen, before the picture or an edge reaches them. Under 768px, with reduced motion, without script and in a still the hero and the next section stand as a plain stack, each picture in its place. The hero rule still holds: display sizes only for a name or four words.
+
+## The peak: one big moment a page
+
+Reveals show how a page is built; nobody remembers them. Every page, a quiet one too, has **one big moment: a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll (one screen for a scene of one gesture, 1.5 to 3 for one of steps or chapters: the hold its `meta.json` gives), built from the dealt scene or kit section, finished to the bar of the studied sites.**
+
+- **The story's turn.** The big moment shows the beat where the client's offer changes something (`story.md`, The turn): a cancelled slot filled from the waitlist, a letter carried round the islands, clay becoming a glazed bowl, with the client's own content. It is the signature. Effects that only show themselves are held (`scenes.md`, Held).
+- **Dealt, never invented from nothing.** The plan's `big moment` line names it: a scene from `assets/scenes` (`scenes.md`) chosen by what the turn shows, or, where none shows it, a kit section that holds its stage (`sec-pinned-giant-word-sequence`, `sec-pinned-stacking-sheets-safe-area-frames`, `sec-split-title-closing-on-growing-media`), or your own held stage on the turn's row. Copy it and put the page's own words and pictures in.
+- **Kept whole.** Its pin, its sizes and its range stay as the file has them. A giant word stays giant; a scene set to one screen passes in under a second of wheel, so the page's one scene may hold up to 3 screens.
+- **Type or an object, lit in place.** The peak is a line of type or the object itself (a 96px line, a dish built layer by layer, the product turning); an interface element is never blown up into a slab. Where one part of a window carries the turn (the slow span, the busy hour, the empty slot), light it where it sits: the part in the accent, the rest dimmed, its number beside it, the window at its own size. Dimmed is the bars and fills and a muted ink, never words under 4.5:1 on their panel (the gate's `ui-text`; r26 Tracewell's waiting rows at 2.2:1 read as "low-contrast grey"). Every word stays whole at every beat: the gate's `stage-cut` FAILs text cut by its box or the screen's edge inside a held stage (r22 Tracewell: the slow bar swelled into a screen-sized slab and cut "1.62 s" and its SQL at the left).
+- **On the turn.** It stands on the row the plan names, the turn's row: the row the Turn line of the copy notes names, the first section after the hero too (the turn and the big moment are one row); where the plan picks the row itself, a content section with a section before it, never the first section after the hero on a page with three content sections or more; never the close. No pattern or other move is dealt to its row. Build it first, before the other sections after the hero.
+- **The signature moves big too.** When the page's signature (`data-signature`, SKILL.md) moves, what moves covers at least a third of the screen's area or height at 1440: a card that travels across the whole window, a picture that opens to the width. A 120px card moving inside a 1280px window is not seen.
+- **One.** A second set piece (a moment, on a lively or loud page) stands in another third of the page with a plain section between. Everything else on the page is the floor.
+- **The hero takes its entrance only.** Beside the held stage (or a dealt opening, which moves the hero's picture itself) the piece in the hero stands on its complete result: no tilt laid flat by the scroll, no turn or step with the scroll, no loop in its window. The product's states play in the held stage; the plan's big line says so and its demo line says still.
+- **Measured.** The gate's `motion-big` walks the page with motion on and FAILs a page with no stage held for a screen of scroll or more while at least 40% of the viewport changes inside it (on the pixels: a sticky picture a fifth of the screen wide does not count). The close look films it: `inspect.mjs` puts six frames across every held stage on `moments-1440.jpg`. Look at the strip before you call the page done.
+- **Still correct at rest.** Reduced motion, no script and a still show its finished composition, complete and in reading order.
+
+### How long a stage holds
+
+Two holds, one rule: a held screen always has something new, and the length follows what it holds.
+
+- **A pinned move or scene** (one gesture, one set of steps: the big moment, a dealt pin-sequence or colour-turn move, a kit section that pins) holds 1 to 3 screens of scroll: one screen for one gesture, a screen a step at most.
+- **The dealt architecture's held stage** (its `data-ar-track`) and the big piece's track hold 2 to 4 screens, with a new beat (a step, a state, a view: the held picture changes and its words with it) about every screen: 3 or 4 beats. The held picture stands in the grid, a held column of 6 or 7 of the 12 columns (at most 55% of the screen) or the product window at its own width, never edge to edge for the whole hold: a picture wider than 55% holds 1.5 screens at most. The big moment inside it is a stretch of those screens, never extra on top.
+- Nothing holds past 4 screens, and no held screen passes without a new beat. One held stage a page: with an architecture that holds, no other move pins.
+- The gate's `motion-hold` reads the same (`gate.md`).
+
+The five held moves of the calm sites (`architecture.md`), each with its numbers:
+
+- **held-column**: a picture in 7 of the 12 columns (about 50% wide, at most 80% of the screen's height) held about 2 screens; three items of about 0.8 screen pass beside it, the picture changing with each (a 500ms fade).
+- **indexed-build**: one screen held for 2.5 of a 3.5-screen section; a numbered list of four or five steps lights a step every 0.6 screen while the object at 40 to 50% of the width takes a layer (600ms, a 24px rise).
+- **backdrop-statements**: up to five photographs over the whole screen behind the opening, one a screen, each fading in over 600ms as its screen arrives; one statement of at most three lines, about 48px, bottom left.
+- **chapter-half**: the left half held 2 to 3 screens, a chapter a screen; the panel takes the next chapter's photograph (600ms) a third of a screen before its words arrive; a tone, where a chapter has no photograph, is one tone of the page's palette.
+- **growing-line**: one short 2px line drawn by the scroll over the first screen, from the hero to the first real sentence at the top of the next section; it holds nothing and never leaves a screen empty.
+
+## The attributes
+
+Load `assets/motion/motion.css` after the component styles and `motion.js` as a module after `system.js`. Keep the starter's early `m-enter` mark for the hero. The finished sections in `assets/sections/` use all of these; start from one of them.
+
+| Attribute | On | What happens |
 |---|---|---|
-| Button | on hover the fill steps 14% toward the ink (an outline gains a faint fill and a stronger border) and the box steps up 1px (2px on `.btn--xl`); press sinks it to 1px below rest and scales .985, so a hover shot and a press shot each show a move; the text-link secondary of the `arrow` and `block` button looks keeps its underline and does not step (its press scales .985 only); fine pointer only; page CSS never sets a `.btn`'s `transform` or `transition` | 150ms in, 120ms out, 90ms press |
-| Arrow | `svg.m-arrow` moves 3px right and settles back; one arrow style a page | 150 / 120ms |
-| Link | one underline style at regular weight: running text and `.link` rest on a faint 1px hairline and an ink line draws left to right, leaving to the right; nav and footer words rest bare, darken and draw a 1px line 4px under the word | 150 / 120ms |
-| Nav | the words take the drawn underline (no gliding pill on any kind); the panel opens after 150ms of intent, fades in with a 6px drop with its columns together (one surface, never column after column), closes in 120ms; with one open the next word swaps it at once; the chevron turns 180 degrees on tech, flips at once on other | 200ms, 120ms |
-| Current page | a 2px bar under its nav word (`aria-current="page"`) | still |
-| Tabs (software, click only) | one indicator slides to the clicked tab by transform alone (it takes the new tab's size at once, starts scaled to the old one and settles to scale 1): the ink pill `system.css` draws, its label in the ground colour; the panel swaps (200ms at most); every panel one fixed height; on other no tabs | 240ms |
-| Card with a link | lifts 2px, its border darkens a step, an optional soft shadow (blur 24px, 10% ink at most, only on hover) | 180ms in, 120ms out |
-| Card without a link | nothing (`.m-nolift`) | |
-| Photograph in a linked card or link | scales 1.02 to 1.03 inside its frame (`overflow: hidden`); the frame, card and boxes never grow; never dims, fades or takes an overlay; a product card's name underlines with it (`.m-zoom` for any other wrapper) | 600ms in, 400ms out |
-| Focus | a 2px ring in the action colour, 2px off the control, drawn in full in the frame the focus lands; no transition | none |
-| Field | the action border and a 3px soft ring | 140ms |
-| `.m-switch`, `.m-check` (tech) | the knob slides 16px and stretches 4px while pressed, both by transform; the tick fades in as it grows from 70% to full size; on other they jump | 180, 90, 160ms |
-| Copy button (tech) | the glyph swaps to a check in place, holds 1.5 to 2 s, returns | 150ms |
+| `data-enter="rise"` | the `.hero` | The picture settles from 1.05 as it fades in (a product window slides up 40px into place); the headline rises 28px and each block after it 20px, 60ms apart. 1000ms. |
+| `data-enter="words"` | the `.hero` | The picture moves as in `rise`; the headline arrives word by word; the lead and actions follow. |
+| `data-enter="settle"` | the `.hero`, picture beside the type | The picture (`[data-enter-media]`) settles from 1.06 as it fades in over 1000ms, the largest move; the headline rises under it. |
+| `data-enter="aperture"` | the `.hero`, picture beside the type | The picture opens from a rounded window in its middle out past its edges while it settles from 1.05; the headline rises. |
+| `data-enter="unveil"` | the `.hero`, with a picture | The picture is uncovered from its lower edge up while it settles from 1.05; the headline rises line by line, 90ms apart. 1000ms. A picture with a shape of its own (an arch, a mask) settles instead. |
+| `data-enter="product-at-work"` | a `.hero` with a product window | The window slides up 40px into place as the headline rises, and two to four parts marked `data-enter-step` inside the window land one after another once it stands. |
+| `data-enter="stagger"` | the `.hero` | The picture moves as in `rise`; the headline lines rise from masks, 80ms apart, then each block after the h1 (lead, actions, a booking bar, a form). |
+| `data-enter="still"`, `"fade"` | the `.hero` | Not dealt. `still`: no entrance, for a hero that is a scene (its load motion is the entrance). `fade`: every part fades in together, 600ms, the picture settling from 1.04, for an older page. |
+| `data-enter-whole` | the hero's `h1` | The headline enters as one piece whatever entrance is dealt: `words`, `stagger` and a loud page's `set-type` and `line-blocks` never split it into words or lines; it rises 16px as it fades in, 600ms, and the blocks after it follow. Put it on a name set letter by letter (`data-lettering`, as in wordmark-top and masthead), so the letters stay one moving part. An h1 that holds a picture, an svg or a live word moves whole without it. |
+| `data-reveal="heading"` | every section heading | It arrives the way the page says once: `<html data-heading-reveal="fade">` (fades up 14px, the default), `"words"`, `"blur"`, `"lines"` or `"none"` (the heading stands; the content moves). The plan deals the value. |
+| `data-reveal="lines"` | a statement, or a heading on a page dealt line masks | Its lines rise from a mask, 90ms apart. |
+| `data-reveal="words"` | a heading or statement | Its words arrive one after the other, each fading up a third of its height. |
+| `data-reveal="chars"` | one short display line (60 characters at most) | Its letters arrive one after the other. |
+| `data-reveal="blur"` | a heading or statement | It sharpens into place from an 8px blur over 700ms; nothing travels. |
+| `data-reveal="up"` | one block | It rises 16px as it fades in, 800ms; a picture or product window takes the quiet picture fade instead (14px, 600ms). |
+| `data-reveal="stagger"` | a list, grid or row | Its children rise one after another, 75ms apart; a picture among them takes the quiet picture fade. |
+| `data-picture-reveal="fade"` (the default), `"rise"`, `"clip"` | `<html>` | How the page's pictures reveal: `fade` (also without the attribute) 14px and opacity, 600ms, once; `rise` (40px settling from .97) and `clip` (uncovered from the lower edge, 1000ms) only on a page that names them. |
+| `data-reveal="scale"` | a picture frame marked `data-move` (the plan's one motion idea) | The frame fades in while the picture settles from 1.12 inside it. Without `data-move` the frame takes the quiet picture fade. |
+| `data-reveal="clip"` | a picture frame marked `data-move` | A cover in the ground's colour draws up off the picture. Without `data-move` the frame takes the quiet picture fade. |
+| `data-reveal="count"` | a figure | A plain figure, never a year or a price (the gate FAILs those as count-text), counts up from 0 once, 1.4s (`data-m-count-ms` sets another duration). Write the final number in the HTML. |
+| `data-m-count` | a figure in a `data-own` section | After a click on a control in that section, a plain figure, never a year or a price (the gate FAILs those as count-text), counts up from 0, 400ms. Two attributes, one job each: `data-m-count="1240"` names the final value (optional; the checker reads it, and it must match the number written in the HTML), `data-m-count-ms="900"` how long it counts. |
+| `data-scroll="steps"` | a block of `[data-step]` items and one `[data-stage]` | Each step holds its own `[data-step-media]`. On a desktop the pictures move into the sticky stage and change as each step crosses the middle of the screen; one beat at a time: the other steps wait at opacity 0 and cross in 300ms (`architecture.md`, One beat at a time). Phones, reduced motion and no script show each step with its own picture. |
+| `data-scroll="pan"` | a block holding `[data-pan-stage] > [data-pan-track]` | A row of cards. On a desktop it is pinned and the page scroll moves it sideways; elsewhere it scrolls by touch with snap. |
+| `data-scroll="stack"` | a list of `[data-stack-card]` | The cards stick one over the other; the one underneath steps back to .95. |
+| `data-scroll="parallax"` | a frame with its own height or aspect-ratio, holding one picture, marked `data-move` (or inside a block that is) | The picture travels `--depth` (96px) more slowly than its frame. Without `data-move` the picture sits centred and still. |
+| `data-scroll="grow"` | a full-bleed picture frame | It grows from an inset frame (`--from`, .76) to the full bleed as it reaches the middle. `data-from="deep"` starts at .4. |
+| `data-scroll="line"` | a block of two or three `[data-line]` rows at display size | The rows slide past each other, `--travel` (14vw) over one pass of the screen. |
+| `data-scroll="gap"` | a display heading: `[data-gap]`, one picture frame, `[data-gap]` | The two halves start together over the small picture and part by `--gap` (30vw) while it grows from .4. |
+| `data-scroll="open"` | a full-width picture frame | It opens from an inset, rounded window (18% and 22% in) to the full bleed; the picture settles from 1.2. |
+| `data-scroll="wipe"` | a section on its own ground | The section opens over the page as a circle growing from its top edge (`data-wipe="side"`: an edge crossing from the left, `data-wipe="up"`: a straight edge rising from its foot). |
+| `data-scroll="sequence"` | a block holding `[data-seq-stage]` with two to six `[data-seq]` frames | The stage is pinned and each frame wipes up over the last, one screen of scroll a frame. |
+| `data-scroll="scrub"` | any block | It gets `--m-p` from 0 to 1 as it crosses the screen; write the transform in your CSS. `data-range` picks `cover` (default), `enter`, `exit` or `contain`. |
+| `data-scroll="words"` | a statement (or its `[data-words]` child), on a loud page only | Its words light up in reading order as it rises, from 20% to full. A quiet or lively page shows a statement at full ink (r26 Osteria: the grey-to-white reveal read as "the stock AI trick"). |
+| `data-scroll="marquee"` | a block holding `[data-marquee-track]` | The row drifts sideways, one screen in 25s (display type over 4vw: 40s; `data-speed` sets px a second by hand) and stops under the pointer. |
+| `data-scroll="drift"` | a picture frame with its own height or aspect-ratio, holding one picture, marked `data-move` | The picture moves 5% of its height inside its frame as the frame crosses the screen (scaled 1.06, no edge shows). Without `data-move` it stands still. |
+| `data-scroll="settle"` | a display heading | It comes up its last 32px into place while it enters the lower half; it never fades. |
+| `data-scroll="draw"` | an inline svg whose strokes to draw carry `pathLength="1"` | The strokes draw as it enters, done at the middle of the screen: a route, a signature, a chart line. |
+| `.m-roll` | a button or nav word | Its label rolls up and a copy comes in from below, 400ms (the copy is hidden from screen readers). |
+| `.m-fill` | an outlined button or pill | It fills with ink from its lower edge, 300ms, and empties upward; `--fill`, `--fill-ink` set other colours. |
+| `.m-nudge` | a text link or card link with an `.m-arrow` | The arrow moves 4px its way. A button's arrow stands. |
+| `.m-rows` | a list, table body or index | The row pointed at keeps its ink, the others drop to 45%, 250ms. |
+| `data-cursor="View"` | a picture or film frame, on a playful page only | A small label naming the action follows the pointer over the frame; the pointer stays. Touch, keyboard and reduced motion see none. |
+| `data-scroll="turn"` | a section on its own ground | It arrives on the page ground (`--turn-bg`, `--turn-ink`) and turns to its own as it reaches the upper half. On a scene with its own ground (`data-scene` with `data-ground`) the scene layer owns the colour: its ground mixes with the scroll and the ink follows it, and the turn steps aside (one owner a section). |
+| `.m-zoom` | a picture frame | The picture grows to 1.045 inside its frame on hover of its link (the frame is an `a`, sits in one, or under a `[data-hover]` parent). A picture that links nowhere stays still. |
+| `.m-line` | a text link | A line draws under it on hover. |
+| `data-hover="lift"` | a card that is no link | It lifts 4px on hover. Linked cards lift only on a page dealt `<html data-hovers="lift">`; buttons never lift. |
 
-FAQs show every answer open (`system.css`): no accordion, and nothing ever animates height,
-max-height or padding. Hooks: `[data-m-loop]` (your own CSS loop, tech), `data-ui-loop` (a card
-group's one fragment loop, tech), `data-m-count` (tech hero only), `.m-link`, `.m-zoom`, `.m-nolift`.
+How it holds:
 
-## The hero's entrance (every kind)
+- Hidden and moved states exist only under `html.m-live`, which `motion.js` sets when motion runs. Without script, under reduced motion, in print and in the skill's headless shots (`shoot.mjs`, `inspect.mjs`, `consistency.mjs` run Chrome headless, which the runtime reads as a still) every part is in its finished place.
+- **Filming motion.** Headless Chrome reads as a still: `motion.js` turns the entrance, the reveals and the counts off when the user agent says HeadlessChrome, so the skill's stills and any plain headless capture show the finished hero, which is right for a still. To see or film the motion (a check, a frame strip, a video), set `<html data-motion="live">` on the copy you film, or give the tab a normal Chrome user agent (CDP `Emulation.setUserAgentOverride` with HeadlessChrome replaced by Chrome) and emulate `prefers-reduced-motion: no-preference`. The gate's `motion-missing` and `motion-big` do the second, so they read the dealt entrance, the reveals and the scene as a visitor sees them; the scenes run either way.
+- Scroll progress runs on a CSS view timeline where the browser has one, else on one light rAF loop. Reveals use one IntersectionObserver.
+- **A move inside a pinned stage** (a part inside a `[data-ar-track]` or under a sticky box, the part itself sticky included) reads the pass of the track that holds it, not its own, which stands still while the stage is held: `cover` the whole pass, `contain` the hold, `enter` the arrival and the first held screen, `exit` the last held screen and the leaving. Put `data-scroll` on the stage's picture as anywhere else; write no scroll code of your own for it. Where nothing holds the stage (a phone, reduced motion, the stack) the part reads its own pass.
+- A block already on the first screen when the script runs stays as it was painted. Never fade content in from 0 with a scroll-driven animation: `words` stops at 20%.
 
-Once on load the hero arrives, then stands: the h1 rises line by line out of word masks (700ms each,
-the lines 80ms apart, at most 240ms between the first and the last; each word starts wholly under
-its mask), then whatever follows it in its column (the lead, each button, the facts) fades up 12px,
-520ms each, 60ms apart, starting as the last line is half way up; a line above the h1 (a notice, a
-pill) comes with its first line. The hero's picture is never hidden and never fades: a photograph
-settles from 1.05 to 1 over 1.1 s inside its frame (a full-bleed one inside the hero), a window,
-object or collage from .98 over 900ms, each as one block (the words on a menu card or a note in it
-never step on their own); a panel the words sit on stands from the first paint. All of it about
-1.1 s, ease-out (`--m-ease-enter`), transform, scale and opacity only, once a visit, never again on
-scroll.
-An h1 that `layout.js` reworks (a live word, letters that answer the pointer, a picture in the
-line) rises whole instead of line by line.
+## Moves as code
 
-The builder writes two things, and nothing else (`starter.html` has both):
+Mark each dealt move on the element that carries it with `data-move="<move id>"` (the id from `plan.json` `patterns.motion`); the kit sets no mark itself. The gate WARNs `motion-dealt` for a dealt move (the heading move aside) with no mark, unless `.taste-skill/report.md` names it as left out with the reason.
 
-```html
-<!-- in <head>, after the stylesheets (where starter.html has it): the words wait for motion.js instead of flashing -->
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<!-- on the dealt hero's section -->
-<section class="hero hero--split" data-enter aria-labelledby="hero-h">
-```
+The library's most used moves, each as one attribute at a range a visitor sees. The plan prints the attribute under every dealt move (its `build` line). All of them are on one page: `assets/motion/moves.html`.
 
-Optional: `data-enter-media` on the hero's picture when it is none of the layouts' own
-(`.hero__bg`, `.hero__media`, `.hero__stage`, `.hero__art`, `.hero__window`, `.hero-visual`,
-`.ly-collage`); `data-enter-whole` on an h1 that must rise as one; `data-enter="off"` on a hero
-that holds a big scene with its own load motion (the checker takes the scene as the entrance, and only
-inside such a hero). `motion.js` does the rest (`enter()`): it lends
-the h1 its word masks for the length of the entrance and gives the h1 its own nodes back afterwards
-(`.is-entering` while it runs, `.is-entered` after). Only the words are hidden, and only while
-`html.m-enter` is on and before `motion.js` takes over or the 700ms mark passes: without script,
-under reduced motion, in print and with `data-motion="off"` the hero stands as written; when the
-script is later than the mark, the words fade in over 400ms and the picture settles by CSS alone. A headless screenshot sees the hero at rest (as it sees a count's final number)
-unless `<html data-motion="live">`. Never a loader, a gate, a delay before reading, or a second
-entrance (`headline-arrives` is retired for it).
+| Dealt move (library kind) | Attribute | Range | Phone | Reduced motion, no script, a still |
+|---|---|---|---|---|
+| text split reveal | `data-reveal="heading"` on the statement and display headings (a third to half of the scenes, two at least; caption-size headings and practical scenes stand still); `words`, `chars`, `blur` or `data-scroll="words"` on one statement | the page's dealt heading reveal | the same | the heading in place |
+| display line scrub (text split, scroll scrub) | `data-scroll="line"` with `[data-line]` rows | 14vw of travel a row, opposite ways | the same | the rows in place, unmoved |
+| split headline gap (scroll scrub) | `data-scroll="gap"` with two `[data-gap]` and one frame | the halves part by 30vw, the picture grows from .4 | word, picture, word, one under the other, still | word, picture, word in a row |
+| media scale | `data-scroll="grow" data-from="deep"` | scale .4 to 1 | the same | full size |
+| inset to full bleed (media scale) | `data-scroll="open"` | inset 18% and 22%, radius 32px, to 0; picture 1.2 to 1 | the same | the full bleed |
+| colour wipe (colour turn) | `data-scroll="wipe"` on the section | a circle from 0 to past the section's corners | the same | the section on its ground |
+| colour turn | `data-scroll="turn"` (on a scene: its `data-ground`, the scene layer turns it) | the ground and ink cross-fade once | the same | the section on its ground |
+| pinned picture sequence (pin sequence) | `data-scroll="sequence"` | one screen of scroll a frame, each wiping up 100% | the frames one under the other | the frames one under the other |
+| pinned steps (pin sequence) | `data-scroll="steps"` | a sticky stage, a step a screen at most | each step with its picture | each step with its picture |
+| horizontal pan | `data-scroll="pan"` | pinned for the width of the track | touch scroll with snap | a row that scrolls by hand |
+| parallax | `data-scroll="parallax"` | 96px (`--depth`; 160px on a full bleed) | the same | the picture centred |
+| sticky stack | `data-scroll="stack"` | each card sticks, the one under it steps back to .95 | the same | the cards in a column |
 
-## Loops inside a card's visual (tech)
+A dealt move is built with its attribute at this range. Cutting it to a 16px rise or a scale from .93 is building a reveal in its place: the gate's `motion-missing` no longer counts it.
 
-House rule: a bit faster, and repeating.
+## Small details
 
-- One cycle is 2.5 to 4 s (`--m-cycle`, 3.2 s default), then it starts again. It is seeded on its
-  finished picture and never shows an empty window: a ui.js fragment rests 600ms on it before the
-  first cycle; a `[data-m-loop]` starts at once; the last 10 to 15% of each cycle holds the finished
-  picture, and a reset dims and rewrites, never blanks.
-- The pointer or keyboard focus entering its card restarts it from the top (not in its first
-  800ms). A paused loop stays paused. The card, its panel and the window never move: no zoom, tilt
-  or camera pan inside the window.
-- One subject per cycle (a pointer clicks, a status turns, a bar fills, a line is written): one
-  change every 1 to 2 s, each change 300ms or less. Several subjects: the next one each cycle. A
-  changing label never shows two words at once.
-- One fragment loop per card group (`data-ui-loop`); the other fragments hold their finished
-  picture and play while the pointer rests on their card. A small diagram card's pulse is that
-  card's own loop, on the same cycle, restart and pause rules (house rule: pulses running along the
-  lines); system.js never holds it (`data-ui-still` does not reach a diagram). Below the hero, two
-  loops are never on one screen: in a group with a pulsing diagram, give the fragments
-  `data-ui-still` too, or hold the diagram with `data-dg-still` (it then plays under the pointer).
-- A page's own CSS loop sits in `[data-m-loop]`, every keyframe on `var(--m-cycle)`, `--m-still`
-  (0 to 1) the finished frame, a 48px band (`--m-safe`) kept clear for the pause button.
-- Life signs inside the looping visual only: spinner 1s (12 to 16px, then a check), live dot 2.4s
-  (the dot still, a ring grows and fades), caret 1s with a hard step inside a field, level bars .6s.
-  No typing dots, no lone pulsing dot elsewhere, no block cursor after a headline.
-- Kinds of card story (each in a box of fixed height): a prompt types at 12 to 20 characters a
-  second and holds; an answer streams about a bubble a second; a notification enters at the top and
-  the oldest leaves through the fade; a checklist ticks about once a second; a calendar's events
-  fade in one by one; a pointer glides about 200px in 1 s, presses (scale .96 at least, a 28px ring)
-  and holds. A speaker or avatar front item changes no more than every 3 s. A chart stays still.
-- Not yet placed, so not used: a stepping slot strip, a before/after divider, path-following items,
-  a dock tab that grows, a pointer-linked mascot, a comet along a hero strand.
+What the studied pages move (A tier, December): entrances stay small (a plain fade on half, a rise of 10 to 50px on a third, 26px at the median; a third have none) and the motion goes into what follows the scroll and the pointer. So a page takes a few small details beside its reveals and its big moment, each chosen by its content: `drift` on one or two large pictures (never with a reveal on the same element), `settle` on one display heading, `draw` where a line carries content (a route, a signature, a chart, never a decorative rule), and on hover `.m-roll` or `.m-fill` on the main actions, `.m-rows` on a list of rows, `.m-zoom` where a picture is the link, `.m-line` on text links, and only on a playful page `data-cursor` over pictures (16% of the studied pages). Measured ranges they keep: hover 0.2 to 0.4s, picture zoom 1.03 to 1.05 over 0.6 to 1s, arrow 3 to 6px, rows 30 to 60%, menus close faster than they open (122 against 148ms), marquees one screen in 20 to 45s. All of them rest in place under reduced motion and without script. motion-lint tells an entrance on linear or the default ease, an entrance over 50px, text held back over 600ms, a hover with no transition, more than eight parts of one section entering each on its own, and nearly every text block revealing on its own. All on one page: `assets/motion/detail.html`.
 
-## Tech budget
+## Controls and timing
 
-- **One timed loop** a page, in the hero or the `[data-visual]` frame, in whatever form (a story, a
-  reel, a lit border, a live ground, a turning object, a marquee); its life signs are part of it.
-  One timed loop plus the one effect at most; with a live effect in the hero, no other timed loop
-  runs. Never two self-moving things in one 900px window, never two loops in one panel. Card loops
-  (one per card group), diagram pulses (one per diagram card) and the dealt moments are outside
-  this count.
-- **A count** once a page (`data-m-count` or the `counter-rolls` moment, never both): on load in the
-  hero (1000ms, 1.2 s at most), or as the dealt counter moment in its own section. On the open
-  ground, never in a card, panel or `[data-visual]`; its width reserved; the final figure in the
-  HTML, shown under reduced motion, without script and on phones; never a year, price or phone
-  number. A live counter changes only its last one to three digits.
-- **Load:** the hero's entrance above, on every kind. On tech also at most one load-once motion
-  inside the `[data-visual]` frame (a visual assembling, 600 to 1200ms), settled by 1.5 s; a click
-  swap 400 to 600ms. No gate, loader or intro.
-- **Pause:** anything still moving 5 s after it is seen has one round pause button per panel: a
-  solid 32px disc, 12px in from the bottom-right (in a card beside its title), always shown or
-  fading in on hover and focus, the same size and place on every card, never over copy, never on a
-  still. A click freezes the frame and swaps to a play glyph (`ui.pausable(panel, ctrl)` for your
-  own movers). Scroll-driven moments need none.
-- **Timed loops start on load** and never start, stop or resume on scroll; an IntersectionObserver
-  only mounts lazily. A canvas may skip drawing off screen only on a clock from load, so no visible
-  start shows on return. A hidden tab may pause everything.
+Use `--m-ease: cubic-bezier(.4, 0, .2, 1)` for controls. Hover uses `--m-in` (130ms) and `--m-out` (150ms); press scales to .97 over `--m-press` (100ms). Tabs, accordion answers and menus use `--m-state` (180ms) and close in `--m-close` (120ms); dialogs and sheets `--m-sheet` (280ms). Keyboard focus has a visible ring.
 
-## Scroll
+## Show the product working
 
-- **Outside the dealt moment's section (and the tech page's big scene), on every kind:** nothing
-  animates on scroll. No card, row or tile reveal of any kind (fade, rise, stagger, mask wipe), no
-  parallax or drift, no scroll-snap, scroll-tinted ground, progress line, scroll-spy marker or count
-  on view.
-- **Every kind:** the one or two dealt moments may follow the scroll, each inside its own section
-  (`data-moment`; on tech also the big scene, `data-big-scene` with `{"hold": 1}`), which stays 1H
-  or 2H (`scenes.md`, Its height; `photo-chapters` is 3H or 4H live, about two thirds of a screen a
-  chapter, `moments.md`), pinned only with `position: sticky` inside that box. A scroll
-  moment is scrubbed to the scrollbar (it runs back on the way up) and shows a finished state at both
-  ends; an enter moment (`picture-develops`) runs once, 1.6 to 1.8 s. Its text is live and visible without the motion (opacity 1,
-  4.5:1 at every step); reduced motion and no script show the finished still; phones run the light
-  ones (`word-highlight`, the film develop, `photo-chapters`: transform, clip, filter or colour, no
-  WebGL) and get the still of the rest; `perf.mjs` passes. It never moves a card, a
-  photograph, pricing, an FAQ, a quote block or the footer. Driven by native `animation-timeline`, a
-  passive scroll read written to a custom property once a frame, or GSAP ScrollTrigger scoped to that
-  section without its pin (tech only). No smooth-scroll library (Lenis, Locomotive, ScrollSmoother)
-  on any page, no animation library at all on other: the kit's moments need none.
-- The header and the phone bar look the same at every scroll position; the bar only comes up once
-  the hero's button has scrolled away and steps down while the screen shows one of its actions
-  (system.js, 240ms, at once under reduced motion).
+Give a visitor an action with a visible result. In a section marked `data-own`, a button can show a count of completed steps with `data-m-count` (its final value; the duration is `data-m-count-ms`) or draw a chart path with `data-m-draw`. Write the complete number and path in HTML. For a view the visitor drives with a control, name it: `data-m-progress="#wall-slider"` binds `--p` to a range or number input, a select, or a group of buttons with `data-m-value="0"` to `"1"`. With no script the view stays at `var(--p, 1)`, so draw that as the complete state.
 
-## Reduced motion, no script, phones
-
-Colours still change; menus fade; a press shows as a deeper tone instead of a move; the tab
-indicator and the switch knob jump to their place; the tick appears at full size; the underline
-appears without travelling (`motion.css`, reduced motion: `transition-property` limited to
-opacity and colours on links, `.m-tab-ind`, `.m-switch::before`, `.m-check::before`). The hero
-stands as written. Every loop, effect, moment and scene shows its finished frame, marquees stand as a still row, numbers show their final text, pause buttons are hidden. On a
-phone card loops and effects hold their finished picture or poster, heavy canvases become stills,
-there are no hover states and no pointer simulations; the hero still enters, and the moments light
-enough for a phone run there (`moments.md`, The still rule), so a phone page moves in two places too.
+A loop belongs inside the product window or media frame it explains, on a page with no held stage and no opening (the plan deals none beside them). A loop over five seconds has a pause button inside that frame's corner.
 
 ## Never
 
-- A card, row or tile that reveals, staggers, slides or fades in as the page scrolls; parallax on
-  text; a scroll scrub outside the dealt moment's section (and the tech page's scene); a shader or
-  WebGL moment on a place, product or service page.
-- A section heading that rises on every section, a second hero entrance, an entrance longer than
-  about 1.1 s, or an entrance that hides text a visitor could already be reading.
-- A card that tilts, flips, scales, follows the pointer or glows at the cursor; a magnetic button.
-- A carousel, a slider that advances by itself, timed tabs, a rotating notice, a logo marquee.
-- Blinking at random: twinkling dots, glitter, flicker, hue cycling, scrambled text; every change
-  shows a state, a step or real data.
-- A loop that plays once (outside a card story's replay), a card loop's cycle over 4 s, two loops in
-  one panel.
-- A hover slower than its token, an overshooting ease, a delay before a button reacts, a focus ring
-  that animates, a second underline or indicator style, an animated width, height or margin.
+A bounce or an overshoot, a loop on a background, heading or whole card, a motion that shows no beat of the story (the plan's `shows:`), scroll hijacking, a pin longer than one screen per step, a pinned move or scene over 3 screens or a held architecture stage over 4 (How long a stage holds), motion that hides words a visitor stopped on, a page with no big moment. Choose each motion part by its content in `interactions.md`.

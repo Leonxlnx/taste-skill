@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haute Route in six days</title>
+<meta name="description" content="A guided hut-to-hut walk from Chamonix to Zermatt, six days, eleven passes.">
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../_demo/demo.css">
+<style>
+  :root {
+    --bg: #e3e6e6; --surface: #f3f4f3; --ink: #1b2225; --muted: #4d585c; --accent: #d9542a; --accent-ink: #ffffff;
+    --font-display: 'Helvetica Neue', Arial, sans-serif; --font-text: 'Helvetica Neue', Arial, sans-serif;
+    --display-weight: 600; --pad: clamp(20px, 4vw, 64px);
+  }
+  .bar { position: absolute; inset: 0 0 auto 0; }
+  .fly { height: 260svh; }
+  .fly .three { height: 100svh; }
+  .fly__text { position: absolute; left: var(--pad); top: 15svh; z-index: 2; }
+  .fly__text h1 { margin: 0; font: var(--display-weight) clamp(40px, 4.8vw, 80px)/0.98 var(--font-display); letter-spacing: -0.035em; max-width: 11em; }
+  .fly__text p { margin: 24px 0 32px; max-width: 30ch; font-size: clamp(18px, 1.4vw, 21px); color: var(--muted); }
+  .pin { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 15px; font-weight: 600; translate: -6px -50%; }
+  .pin::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 3px var(--accent); }
+  .pin span { font-weight: 400; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="bar"><b>Haute Route</b><a href="#days">The six days</a><a href="#huts">Huts</a><a class="btn" href="#book">Book a place</a></header>
+<main>
+  <section class="fly" data-three-track>
+    <div class="three-stage">
+      <div class="three" data-three="terrain-flyover" data-three-opts='{"seed":7}' data-three-poster="poster.webp">
+        <div class="fly__text">
+          <h1>Chamonix to Zermatt<br>on foot</h1>
+          <p>Six days, eleven passes, a hut every night.</p>
+          <a class="btn" href="#book">Book a place</a>
+        </div>
+        <div class="pin" data-three-at="0.08">Chamonix <span>1,035 m</span></div>
+        <div class="pin" data-three-at="0.32">Fenêtre d'Arpette <span>2,665 m</span></div>
+        <div class="pin" data-three-at="0.55">Cabane de Prafleuri <span>2,662 m</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="after" id="days">
+    <h2>Each day ends at a hut with a bed and dinner</h2>
+    <p>Guides carry the route on paper and on the phone. Bags go ahead by road where the road reaches.</p>
+  </section>
+</main>
+<script type="module">import { mountAll } from '../kit.js'; mountAll();</script>
+</body>
+</html>

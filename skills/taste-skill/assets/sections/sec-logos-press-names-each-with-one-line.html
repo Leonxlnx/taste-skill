@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-logos-press-names-each-with-one-line</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-logos-press-names-each-with-one-line: a heading, then eight quiet tiles on four columns, two rows, 24px apart. Each tile is
+   one publication: its name in its own lettering at the top, and at the foot one line it printed and the month. No
+   pictures and no stars: eight different letterings are the visual, and the line under each makes the name mean
+   something. The whole tile links to the article and deepens a little under the pointer. Tiles arrive in turn
+   (data-reveal="stagger"). Two columns under 900px; on a phone the first four tiles, the name and the month on one line
+   above the quote (the month wraps under the name where both do not fit). Lines of 8 to 14 words, quoted as printed. The client's press logos go where the lettered names are. */
+[data-pattern="sec-logos-press-names-each-with-one-line"] {
+  & .cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
+  & .cells a { height: 100%; min-height: 236px; display: grid; grid-template-rows: auto 1fr auto auto; gap: var(--s-3); padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); color: inherit; text-decoration: none; transition: background-color var(--dur) var(--ease); }
+  & .cells a:hover { background: color-mix(in oklab, var(--surface) 94%, var(--ink)); }
+  & .name { font-size: calc(var(--n, 27px) * var(--k, 1)); line-height: 1; white-space: nowrap; min-height: 32px; display: flex; align-items: center; color: var(--ink); }
+  & .cells blockquote { margin: 0; grid-row: 3; align-self: end; font-size: 17px; line-height: 1.45; max-width: 28ch; text-wrap: pretty; color: var(--ink); }
+  & .cells small { grid-row: 4; font-size: var(--t-small); color: var(--muted); }
+  & .w1 { font-family: "Fraunces", serif; font-weight: 600; letter-spacing: -.02em; }
+  & .w2 { font-family: "Archivo", sans-serif; font-weight: 800; font-stretch: 70%; text-transform: uppercase; letter-spacing: .01em; }
+  & .w3 { font-family: "Instrument Serif", serif; font-style: italic; --k: 1.25; }
+  & .w4 { font-family: "Inter Tight", sans-serif; font-weight: 600; letter-spacing: -.045em; }
+  & .w5 { font-family: "Archivo", sans-serif; font-weight: 500; font-stretch: 125%; letter-spacing: -.01em; --k: .88; }
+  & .w6 { font-family: "Geist", sans-serif; font-weight: 500; letter-spacing: -.05em; }
+  & .w7 { font-family: "Instrument Serif", serif; --k: 1.22; letter-spacing: -.01em; }
+  & .w8 { font-family: "Figtree", sans-serif; font-weight: 600; letter-spacing: -.02em; }
+}
+@media (max-width: 1099px) { [data-pattern="sec-logos-press-names-each-with-one-line"] { & .cells { --n: 24px; } & .cells a { padding: var(--s-5); } } }
+@media (max-width: 899px) { [data-pattern="sec-logos-press-names-each-with-one-line"] { & .cells { grid-template-columns: repeat(2, minmax(0, 1fr)); } & .cells { --n: 27px; } & .cells a { min-height: 220px; } } }
+@media (max-width: 639px) {
+  [data-pattern="sec-logos-press-names-each-with-one-line"] {
+    & .cells { --n: 24px; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+    & .cells li:nth-child(n+5) { display: none; }
+    & .cells a { min-height: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-2) var(--s-4); padding: var(--s-5); }
+    & .cells small { order: 2; }
+    & .cells blockquote { order: 3; flex: 1 0 100%; max-width: none; margin-top: var(--s-3); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-logos-press-names-each-with-one-line" class="brand-product ground-base">
+  <div class="wrap">
+    <h2 data-reveal="lines">Written about the roastery</h2>
+    <ul class="cells" data-reveal="stagger">
+      <li><a href="/press/nordkant"><span class="name w1">Nordkant</span><blockquote>“The best filter coffee north of Oslo comes out of a former boat shed.”</blockquote><small>March 2026</small></a></li>
+      <li><a href="/press/atlas-weekly"><span class="name w2">Atlas Weekly</span><blockquote>“They print the price paid to the farmer on every bag.”</blockquote><small>January 2026</small></a></li>
+      <li><a href="/press/the-slow-road"><span class="name w3">The Slow Road</span><blockquote>“A bar with twelve seats and no laptop in sight.”</blockquote><small>November 2025</small></a></li>
+      <li><a href="/press/kyst"><span class="name w4">Kyst</span><blockquote>“Roasted on Tuesday, on the shelf by Thursday, gone by Saturday.”</blockquote><small>October 2025</small></a></li>
+      <li><a href="/press/meridian"><span class="name w5">Meridian</span><blockquote>“The Kiambu AA tastes of blackcurrant, exactly as the label promises.”</blockquote><small>September 2025</small></a></li>
+      <li><a href="/press/dagens"><span class="name w6">dagens</span><blockquote>“Halde pays above the fair-trade price and shows the invoice.”</blockquote><small>June 2025</small></a></li>
+      <li><a href="/press/brygge"><span class="name w7">Brygge</span><blockquote>“You can smell the roast from the ferry landing.”</blockquote><small>May 2025</small></a></li>
+      <li><a href="/press/kaffeposten"><span class="name w8">Kaffeposten</span><blockquote>“A small roaster that says no to more shops than it says yes to.”</blockquote><small>February 2025</small></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

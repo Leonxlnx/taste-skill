@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-logos-rating-over-interlocking-rows</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-logos-rating-over-interlocking-rows: centred. One line with the rating: five stars in the ink colour, the score and where it
+   comes from. Under it eleven customer logos (a one-colour mark over the name in its own lettering) on quiet tiles laid
+   like bricks: six in the first row, five in the second, each of the second standing under a seam of the first, and a
+   half brick closing the second row at each edge, so both rows hold the wrap's edges. No marquee and no rules. The rating line rises (data-reveal="up"), the tiles arrive in turn (data-reveal="stagger"); a
+   logo steps to full ink under the pointer. Four and three under 1100px; on a phone two, one, two, one, two. Real
+   rating, real count, real source; the customers' logo files go where the drawn marks and names are. */
+[data-pattern="sec-logos-rating-over-interlocking-rows"] {
+  & .rate { text-align: center; font-size: var(--t-lead); line-height: 1.7; }
+  & .stars { display: inline-flex; gap: 2px; vertical-align: -3px; margin-right: var(--s-3); }
+  & .stars svg { width: 22px; height: 22px; fill: currentColor; }
+  & .rate b { font-weight: 500; margin-right: var(--s-3); white-space: nowrap; }
+  & .rate span:not(.stars) { color: var(--muted); white-space: nowrap; }
+  & .bricks { --n: 22px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); list-style: none; margin: var(--s-8) 0 0; padding: 0; }
+  & .bricks li { grid-column: span 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 152px; padding: var(--s-4) var(--s-3); border-radius: var(--r-md); background: var(--surface);
+                 font-size: calc(var(--n) * var(--k, 1)); line-height: 1; white-space: nowrap; color: color-mix(in oklab, var(--ink) 74%, var(--surface)); transition: color var(--m-out) var(--m-ease); }
+  & .bricks .half { padding: 0; }   /* the half bricks that close the second row at both edges */
+  & .bricks .h1 { grid-row: 2; grid-column: 1; } & .bricks .h2 { grid-row: 2; grid-column: 12; } & .bricks :is(.h3, .h4) { display: none; }
+  & .bricks li:hover { color: var(--ink); }
+  & .bricks svg { flex: none; width: calc(var(--n) * 1.4); height: calc(var(--n) * 1.4); fill: currentColor; }
+  & .w1 { font-family: "Fraunces", serif; font-weight: 600; letter-spacing: -.02em; }
+  & .w2 { font-family: "Archivo", sans-serif; font-weight: 800; font-stretch: 70%; text-transform: uppercase; letter-spacing: .01em; }
+  & .w3 { font-family: "Instrument Serif", serif; font-style: italic; --k: 1.22; }
+  & .w4 { font-family: "Inter Tight", sans-serif; font-weight: 600; letter-spacing: -.045em; }
+  & .w5 { font-family: "Archivo", sans-serif; font-weight: 500; font-stretch: 125%; letter-spacing: -.01em; --k: .86; }
+  & .w6 { font-family: "Geist", sans-serif; font-weight: 500; letter-spacing: -.05em; }
+}
+@media (max-width: 1279px) { [data-pattern="sec-logos-rating-over-interlocking-rows"] { & .bricks { --n: 19px; } } }
+@media (max-width: 1099px) {
+  [data-pattern="sec-logos-rating-over-interlocking-rows"] {
+    & .bricks { --n: 20px; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    & .bricks .h2 { grid-column: 8; }
+  }
+}
+@media (max-width: 799px) { [data-pattern="sec-logos-rating-over-interlocking-rows"] { & .bricks { --n: 18px; } & .bricks li { min-height: 128px; } } }
+@media (max-width: 639px) {
+  [data-pattern="sec-logos-rating-over-interlocking-rows"] {
+    & .stars svg { width: 20px; height: 20px; }
+    & .bricks { --n: 18px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-7); }
+    & .bricks li { min-height: 112px; gap: 12px; } & .bricks li:not(.half):nth-child(n+9) { display: none; }
+    & .bricks .h2 { grid-column: 4; } & .bricks :is(.h3, .h4) { display: block; } & .bricks .h3 { grid-row: 4; grid-column: 1; } & .bricks .h4 { grid-row: 4; grid-column: 4; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-logos-rating-over-interlocking-rows" data-align="centre" class="brand-sw ground-base">
+  <div class="wrap">
+    <h2 class="sr-only">Customers</h2>
+    <p class="rate" data-reveal="up"><span class="stars" role="img" aria-label="4.8 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.8 1.2 6.9-6.2-3.2L5.8 21 7 14.1 2 9.3l6.9-1z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.8 1.2 6.9-6.2-3.2L5.8 21 7 14.1 2 9.3l6.9-1z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.8 1.2 6.9-6.2-3.2L5.8 21 7 14.1 2 9.3l6.9-1z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.8 1.2 6.9-6.2-3.2L5.8 21 7 14.1 2 9.3l6.9-1z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.8 1.2 6.9-6.2-3.2L5.8 21 7 14.1 2 9.3l6.9-1z"/></svg></span><b>4.8 out of 5</b><span>from 212 reviews on G2</span></p>
+    <ul class="bricks" data-reveal="stagger" aria-label="Customers">
+      <li class="w1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2.1a10 10 0 0 0 0 19.8z"/><path d="M13 2.1a10 10 0 0 1 0 19.8z"/></svg>Morrow &amp; Co</li>
+      <li class="w2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 20 9 5.5l4.2 8.1L16 9l6.5 11z"/></svg>Nordvik</li>
+      <li class="w3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c4.3 5 7 8.6 7 12.2a7 7 0 0 1-14 0C5 10.6 7.7 7 12 2z"/></svg>Lumen Dairy</li>
+      <li class="w4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h9.5L22 19h-9.5z"/></svg>Kestrel Print</li>
+      <li class="w5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 4 12.5h4.6L4.5 19h15l-4.1-6.5H20z"/><rect x="10.8" y="19" width="2.4" height="3.5" rx=".6"/></svg>Pinecrest</li>
+      <li class="w6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1.2 4v12h2.4V6z" fill-rule="evenodd"/></svg>oakline</li>
+      <li class="w4"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9" height="9" rx="1.5"/><rect x="13" y="2" width="9" height="9" rx="4.5"/><rect x="2" y="13" width="9" height="9" rx="4.5"/><rect x="13" y="13" width="9" height="9" rx="1.5"/></svg>Tessera</li>
+      <li class="w3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="4.2" height="13" rx="1"/><rect x="9.9" y="3" width="4.2" height="18" rx="1"/><rect x="16.8" y="11" width="4.2" height="10" rx="1"/></svg>Alder Studio</li>
+      <li class="w1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13a10 10 0 0 1 20 0z"/><rect x="2" y="16" width="20" height="2.4" rx="1.2"/><rect x="6" y="20.2" width="12" height="2.4" rx="1.2"/></svg>Brightwater</li>
+      <li class="w2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12zm0 5.2L7.2 12l4.8 4.8 4.8-4.8z" fill-rule="evenodd"/></svg>Halcyon</li>
+      <li class="w6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14.5c3.3-4.4 6.7-4.4 10 0s6.7 4.4 10 0V21H2z"/><circle cx="17" cy="6" r="3"/></svg>fjordlys</li>
+      <li class="half h1" aria-hidden="true"></li><li class="half h2" aria-hidden="true"></li><li class="half h3" aria-hidden="true"></li><li class="half h4" aria-hidden="true"></li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

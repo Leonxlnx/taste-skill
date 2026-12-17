@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nav-corner-stack</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* nav-corner-stack: no bar and nothing fixed. On the page's .wrap, 32px from the top: a column of links at the left
+   (15px, rows 28px apart) at the right, the wordmark in the display face at the left, on the page's left line (the
+   .nav__logo stands on it, as the gate's layout check asks of every nav but the split one). It scrolls away with the
+   first screen. */
+:root:has([data-part="nav-corner-stack"]) { --nav: 0px; }
+[data-part="nav-corner-stack"] {
+  position: absolute; inset: 0 0 auto 0; z-index: 50; height: auto; padding-top: var(--s-6); background: none; color: var(--ink);
+  & .cs { position: relative; display: flex; justify-content: space-between; align-items: start; }
+  /* a column on purpose: each link is its own row (a span that lays nothing out), not one row that wrapped */
+  & .cs__links { display: grid; }
+  & .cs__links span { display: contents; }
+  & .cs__links a { display: flex; align-items: center; height: 28px; font-size: 15px; font-weight: 500; transition: transform var(--m-state) var(--m-ease); }
+  & .cs__links a:hover { transform: translateX(6px); }
+  & .cs__links a[aria-current] { text-decoration: underline; text-underline-offset: .25em; }
+  & .cs__name { order: -1; display: inline-flex; align-items: center; min-height: 44px; font: var(--display-weight) 44px/1 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .cs__menu { display: none; }
+}
+@media (max-width: 1023px) {
+  [data-part="nav-corner-stack"] {
+    padding-top: var(--s-4);
+    & .cs { align-items: center; min-height: 44px; }
+    & .cs__name { order: -1; position: relative; z-index: 2; font-size: 28px; }
+    & .cs__menu { position: relative; z-index: 2; display: inline-flex; align-items: center; height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 500 16px/1 var(--font-text); cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
+    /* the menu: the whole screen on the page ground, the links at heading size from the lower left */
+    & .cs__links { position: fixed; inset: 0; z-index: 1; align-content: end; padding: 96px var(--gut) var(--s-7); background: var(--bg); }
+    & .cs__links:not([data-open]) { display: none; }
+    & .cs__links a { height: auto; min-height: 56px; font: var(--display-weight) 40px/1.1 var(--font-display); letter-spacing: var(--display-tracking); }
+    & .cs__links a:hover { transform: none; }
+  }
+}
+@media (scripting: none) and (max-width: 1023px) { [data-part="nav-corner-stack"] .cs__menu { display: none; } }
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-hero { position: relative; isolation: isolate; min-height: 100vh; display: grid; align-content: end; padding-block: 200px 96px; background: var(--bg); color: var(--ink); }
+.demo-hero h1 { max-width: 20ch; }
+.demo-hero p { margin-top: var(--s-5); max-width: 44ch; font-size: var(--t-lead); color: var(--muted); }
+.demo-hero .btn { margin-top: var(--s-6); width: fit-content; }
+.demo-hero > img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.demo-hero--photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in oklab, var(--p-inv-bg) 72%, transparent), color-mix(in oklab, var(--p-inv-bg) 8%, transparent) 60%); }
+.demo-hero--photo p { color: var(--ink); }
+.demo-next { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-next h2 { max-width: 18ch; }
+.demo-next p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+@media (max-width: 639px) { .demo-hero { padding-block: 120px 48px; } }
+.demo-hero h1 { max-width: 16ch; }
+</style>
+</head>
+<body class="brand-studio ground-base">
+<header class="nav" data-part="nav-corner-stack" data-menu-until="1024">
+  <div class="wrap cs">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <nav class="cs__links" id="cs-links" aria-label="Main" data-menu-panel>
+      <span><a href="#projects">Projects</a></span>
+      <span><a href="#practice">Practice</a></span>
+      <span><a href="#people">People</a></span>
+      <span><a href="#journal">Journal</a></span>
+      <span><a href="#jobs">Jobs</a></span>
+      <span><a href="#contact">Contact</a></span>
+    </nav>
+    <a class="cs__name nav__logo" href="#top">Field Office</a>
+    <button class="cs__menu" type="button" data-menu-button aria-expanded="false" aria-controls="cs-links" aria-label="Menu" data-close-label="Close menu">Menu</button>
+  </div>
+</header>
+<main id="top">
+  <section class="demo-hero"><div class="wrap"><h1>Buildings for shared places</h1><p>A studio of fourteen in Rotterdam, working on schools, libraries and the names above their doors.</p></div></section>
+  <section class="demo-next ground-surface" id="projects"><div class="wrap"><h2>Forty-two projects since 2011</h2><p>Nine schools, six libraries, and the identities that go with them.</p></div></section>
+  <section class="demo-next" id="practice"><div class="wrap"><h2>One team for the walls and the signs</h2><p>Architects and graphic designers sit at the same tables.</p></div></section>
+</main>
+<!-- its behaviour (the menu, the scroll states and its own extras): assets/parts/nav.js, which the starter loads; nothing to copy -->
+<script src="../parts/nav.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

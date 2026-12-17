@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="color-scheme" content="dark">
+<title>Motion review · Taste</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#f7f7f6;background:#171819;font:16px/1.45 system-ui,sans-serif;--muted:#bbbdbf;--lime:#d8f78b;--gap:clamp(16px,2.4vw,36px);accent-color:var(--lime)}
+body,h1,p,figure{margin:0}
+body{max-width:1800px;margin:auto;padding:0 var(--gap) var(--gap)}
+button,select,.choose{font:inherit;font-weight:550;letter-spacing:-.01em;color:inherit;background:#323335;border:0;padding:10px 16px;min-height:44px;border-radius:6px;cursor:pointer;touch-action:manipulation}
+button:hover,.choose:hover,select:hover{background:#494b4e}
+:focus-visible,.choose:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+header,#controls,.time,figcaption,.actions{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;padding:18px 0}
+h1{font-size:clamp(20px,1.8vw,28px);line-height:1.13;letter-spacing:-.035em;font-weight:610}
+.choose{display:inline-flex;align-items:center;position:relative;white-space:nowrap;overflow:hidden}
+.choose input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#empty{display:grid;justify-items:center;align-content:center;min-height:68vh;text-align:center;padding:32px clamp(12px,4vw,64px);background:#222325;border:1px dashed #5c5c60}
+#empty p{max-width:36em;color:var(--muted)}
+h2{max-width:19em;margin:0 0 .45em;font-size:clamp(32px,5.9vw,88px);line-height:1.07;font-weight:550;letter-spacing:-.048em;text-wrap:balance}
+.error{color:#ffb8a7;padding:8px 0 20px}
+#stage{display:grid;justify-content:center;gap:var(--gap);grid-auto-columns:minmax(0,1fr);grid-auto-flow:column}
+figure{min-width:0}
+.view{position:relative;display:grid;place-items:center;background:#101112;isolation:isolate;overflow:hidden;height:min(63vh,840px)}
+.view img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.view .ref{opacity:.5}
+#stage.changes .ref{opacity:1;mix-blend-mode:difference}
+#diff:disabled{background:#292a2c;color:#c0c2c6;cursor:default}
+figcaption{justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);padding:9px 0}
+.name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+output,.position{font-variant-numeric:tabular-nums;white-space:nowrap}
+.time{margin:clamp(6px,1.4vh,24px) 0}
+input[type=range]{width:100%;min-width:0;height:40px;margin:0;cursor:ew-resize}
+#now{min-width:6em;text-align:end}
+#controls,.actions{flex-wrap:wrap}
+#controls{justify-content:space-between;gap:16px}
+#play,#controls [aria-pressed=true]{background:var(--lime);color:#182008}
+#play{min-width:7em}
+#play:hover,#controls [aria-pressed=true]:hover{background:#edffbd}
+#help{color:var(--muted);margin:18px 0 0;font-size:14px}
+@media(max-width:720px){
+ #stage{grid-auto-flow:row;grid-template-columns:1fr!important;gap:8px}
+ .view{height:46svh;min-height:160px}
+ figure:has(~figure) .view,figure+figure .view{height:27svh}
+ header{gap:8px}
+ button,select,.choose{padding:9px 12px}
+ #controls,.actions{gap:8px}
+ #play{min-width:5.5em}
+ #pin{flex-grow:1}
+ #controls .actions:first-child{width:100%}
+ #controls .actions:first-child button{flex-grow:1}
+ h1{max-width:10em}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Motion review</h1>
+<label class="choose">Open clips<input type="file" id="files" accept=".webp,image/webp" multiple aria-label="Open one or two WebP clips"></label>
+</header>
+<p id="error" class="error" role="alert" hidden></p>
+<main>
+<section id="empty">
+<h2>Drop a desktop or phone clip here.</h2>
+<p>Choose one or two WebP files from a Taste motion check. Step through a change or pin a frame to see what moves. Files stay in this browser.</p>
+</section>
+<section id="player" aria-label="Playback" hidden>
+<div id="stage"></div>
+<div class="time">
+<input type="range" id="seek" min="0" max="1" value="0" aria-label="Recorded frames">
+<output id="now" for="seek"></output>
+</div>
+<div id="controls">
+<div class="actions">
+<button id="play">Play</button>
+<button id="prev" aria-label="Previous frame">Back</button>
+<button id="next" aria-label="Next frame">Next</button>
+</div>
+<div class="actions">
+<select id="speed" aria-label="Playback speed">
+<option value="1">1× speed</option><option value=".5">½ speed</option><option value=".25">¼ speed</option>
+</select>
+<button id="pin" aria-pressed="false">Pin frame</button>
+<button id="diff" aria-pressed="false" disabled>Changes only</button>
+</div>
+</div>
+<p id="help">Both clips start together. Step to the next recorded change in either clip. Pin a frame to overlay it while you move.</p>
+</section>
+</main>
+<script type="application/json" id="packed">[]</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const seek = $('seek');
+const limit = 24 * 1024 * 1024;
+
+// look.mjs encodes full opaque frames. Read the original VP8 data and ICC
+// profile directly. No video decoder, re-encoding or inferred frame rate.
+function unpack(bytes) {
+  function require(condition) {
+    if (!condition) throw Error('Choose a complete WebP recording made with look.mjs --motion.');
+  }
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const u32 = n => view.getUint32(n, true);
+  const u24 = n => view.getUint16(n, true) + bytes[n + 2] * 65536;
+  const tag = n => String.fromCharCode(...bytes.subarray(n, n + 4));
+  require(bytes.length >= 30 && bytes.length <= limit);
+  require(tag(0) === 'RIFF' && u32(4) + 8 === bytes.length && tag(8) === 'WEBP');
+  const head = bytes.slice(0, 30);
+  require(tag(12) === 'VP8X' && u32(16) === 10 && [2,34].includes(bytes[20]));
+  head[20] &= ~2;
+  const width = 1 + u24(24), height = 1 + u24(27);
+  require(width <= 816 && height <= 888);
+  const frames = [];
+  let color = new Uint8Array(), time = 0, animation = false;
+  for (let at = 30; at < bytes.length;) {
+    require(at + 8 <= bytes.length);
+    const start = at + 8, end = start + u32(at + 4), next = end + end % 2;
+    require(next <= bytes.length);
+    const type = tag(at);
+    if (type === 'ICCP') {
+      require(!animation && !color.length && (head[20] & 32) && next - at < 131072);
+      color = bytes.subarray(at, next);
+    } else if (type === 'ANIM') {
+      require(!animation && end - start === 6 && !!color.length === !!(head[20] & 32));
+      animation = true;
+    } else {
+      require(animation && frames.length < 100 && type === 'ANMF' && end - start >= 34);
+      require(u24(start) === 0 && u24(start + 3) === 0 && bytes[start + 15] === 2);
+      require(u24(start + 6) + 1 === width && u24(start + 9) + 1 === height);
+      const data = start + 16, size = u32(data + 4);
+      require(tag(data) === 'VP8 ' && size >= 10 && data + 8 + size + size % 2 === end);
+      require((view.getUint16(data + 14, true) & 16383) === width &&
+              (view.getUint16(data + 16, true) & 16383) === height);
+      const duration = u24(start + 12);
+      require(duration > 0 && time <= 3600000);
+      new DataView(head.buffer).setUint32(4, head.length - 8 + color.length + end - data, true);
+      const blob = new Blob([head, color, bytes.subarray(data, end)], { type: 'image/webp' });
+      frames.push({ time, blob });
+      time += duration;
+    }
+    at = next;
+  }
+  // The encoder holds the last frame for a loop. The motion ends on arrival.
+  require(frames.length > 1);
+  return { width, height, frames };
+}
+
+let clips = [], times = [], i = 0, pinned = -1, running = false, raf, ticket = 0;
+const clock = ms => (ms / 1000).toFixed(3) + ' s';
+function release(items) {
+  for (const clip of items) for (const frame of clip.frames) {
+    if (frame.url) URL.revokeObjectURL(frame.url);
+  }
+}
+function draw(index) {
+  i = Math.max(0, Math.min(times.length - 1, index));
+  seek.value = i;
+  const ms = times[i];
+  $('now').textContent = clock(ms);
+  seek.setAttribute('aria-valuetext', clock(ms));
+  for (const { frames, image, position } of clips) {
+    const n = frames.findLastIndex(f => f.time <= ms);
+    if (!frames[n].url) frames[n].url = URL.createObjectURL(frames[n].blob);
+    if (image.src !== frames[n].url) image.src = frames[n].url;
+    position.textContent = 'Frame ' + (n + 1) + ' of ' + frames.length;
+  }
+}
+function pause() {
+  cancelAnimationFrame(raf);
+  running = false;
+  $('play').textContent = i === times.length - 1 ? 'Replay' : 'Play';
+}
+function move(index) {
+  draw(index);
+  pause();
+}
+$('prev').onclick = () => move(i - 1);
+$('next').onclick = () => move(i + 1);
+seek.oninput = () => move(Number(seek.value));
+$('play').onclick = () => {
+  if (running) return pause();
+  if (i === times.length - 1) draw(0);
+  running = true;
+  $('play').textContent = 'Pause';
+  let last = performance.now(), elapsed = times[i];
+  function step(now) {
+    elapsed += Math.max(0, now - last) * Number($('speed').value);
+    last = Math.max(now, last);
+    let next = i;
+    while (times[next + 1] <= elapsed) next++;
+    if (next !== i) draw(next);
+    if (i === times.length - 1) pause();
+    else raf = requestAnimationFrame(step);
+  }
+  raf = requestAnimationFrame(step);
+};
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+function difference(on) {
+  $('stage').classList.toggle('changes', on);
+  $('diff').setAttribute('aria-pressed', String(on));
+}
+$('diff').onclick = () => difference($('diff').getAttribute('aria-pressed') !== 'true');
+function pin(point) {
+  pinned = point;
+  const on = pinned !== -1;
+  $('diff').disabled = !on;
+  difference(false);
+  $('pin').setAttribute('aria-pressed', String(on));
+  $('pin').textContent = on ? 'Unpin ' + clock(times[pinned]) : 'Pin frame';
+  for (const { ref, image } of clips) {
+    ref.hidden = !on;
+    if (on) ref.src = image.src;
+    else ref.removeAttribute('src');
+  }
+}
+$('pin').onclick = () => {
+  pause();
+  pin(pinned === -1 ? i : -1);
+};
+function show(message) {
+  $('error').textContent = message;
+  $('error').hidden = !message;
+}
+function mount(clip, name) {
+  const figure = document.createElement('figure');
+  const view = document.createElement('div');
+  view.className = 'view';
+  const image = new Image(), ref = new Image();
+  image.alt = 'Recording of ' + name;
+  image.onerror = () => {
+    if (!image.isConnected) return;
+    pause();
+    show('A frame did not load. Check the original recording.');
+  };
+  ref.alt = '';
+  ref.className = 'ref';
+  ref.hidden = true;
+  view.append(image, ref);
+  const caption = document.createElement('figcaption');
+  const label = document.createElement('bdi'), position = document.createElement('span');
+  label.className = 'name';
+  label.textContent = name;
+  position.className = 'position';
+  caption.append(label, position);
+  figure.append(view, caption);
+  return { ...clip, figure, image, ref, position };
+}
+async function load(files) {
+  const id = ++ticket;
+  pause();
+  show('');
+  const pending = [];
+  try {
+    if (!files.length || files.length > 2) throw Error('Choose one or two clips.');
+    for (const file of files) {
+      if (file.size > limit) throw Error('Each recording can be up to 24 MiB.');
+      const clip = mount(unpack(new Uint8Array(await file.arrayBuffer())), file.name);
+      pending.push(clip);
+      const first = clip.frames[0];
+      clip.image.src = first.url = URL.createObjectURL(first.blob);
+      await clip.image.decode();
+      if (id !== ticket) return;
+    }
+    pause();
+    release(clips);
+    clips = pending.splice(0);
+    times = [...new Set(clips.flatMap(c => c.frames.map(f => f.time)))].sort((a,b) => a - b);
+    seek.max = times.length - 1;
+    $('stage').style.gridTemplateColumns = clips.map(c => 'minmax(0,' + c.width / c.height + 'fr)').join(' ');
+    $('stage').replaceChildren(...clips.map(c => c.figure));
+    $('empty').hidden = true;
+    $('player').hidden = false;
+    $('help').textContent = (clips.length === 2 ?
+      'Both clips start together. Step to the next recorded frame in either clip. ' : '') +
+      'Pin a frame and step with the arrow keys on the timeline. With Changes only, areas that stay the same turn black. Compression may leave faint marks.';
+    move(0);
+    pin(-1);
+  } catch (e) {
+    if (id === ticket) show(e.message || 'Check the clip and try again.');
+  } finally {
+    release(pending);
+  }
+}
+$('files').onchange = e => {
+  const files = [...e.target.files];
+  e.target.value = '';
+  if (files.length) load(files);
+};
+document.ondragover = e => e.preventDefault();
+document.ondrop = e => {
+  e.preventDefault();
+  load([...e.dataTransfer.files]);
+};
+const packed = JSON.parse($('packed').textContent);
+if (packed.length) load(packed.map(([name, text]) =>
+  new File([Uint8Array.from(atob(text), x => x.charCodeAt(0))], name, { type: 'image/webp' })));
+</script>
+</body>
+</html>

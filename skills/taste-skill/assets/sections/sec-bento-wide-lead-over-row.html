@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-bento-wide-lead-over-row</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-bento-wide-lead-over-row: one wide card across the whole wrap for the main job, then a row of three
+   uneven cards under it. The heading and one line; the lead card on the inverse ground holds its words on the
+   card's first five columns (a title in the display face, one line, one link) and a whole piece of the product on
+   its last six (today's jobs for one van, the job under way in the accent); under it three surface cards on 3, 5 and
+   4 columns, each a title, one line and a small piece of the product at its foot (a quote, a payment, the message the
+   customer gets). Cards rise in turn; the job under way pulses its dot once on entry. At 1024 the row becomes 6 and
+   6 with the third card across; on a phone the lead's product sits under its words and the row stacks. Fits a
+   software product with one main job and three that follow from it. */
+[data-pattern="sec-bento-wide-lead-over-row"] {
+  & .head { display: grid; gap: var(--s-4); }
+  & h2 { max-width: 16ch; }
+  & .head p { font-size: var(--t-lead); line-height: 1.5; color: var(--muted); max-width: 40ch; }
+  & .board { margin-top: var(--head-gap); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+  & .cell { --pad: var(--s-6); min-width: 0; border-radius: var(--r-lg); padding: var(--pad); background: var(--surface); display: flex; flex-direction: column; }
+  & .lead { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: stretch; padding: var(--s-7) var(--pad); background: var(--p-inv-bg); color: var(--p-inv-ink); --muted: var(--p-inv-muted); --ink: var(--p-inv-ink); --bg: var(--p-inv-surface); --accent: var(--p-inv-accent); --surface: color-mix(in oklab, var(--p-inv-ink) 7%, transparent); }
+  & .lead .w { grid-column: 1 / span 5; display: flex; flex-direction: column; align-items: start; }
+  & .lead h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(32px, 3vw, 44px); line-height: 1.05; max-width: 12ch; }
+  & .lead .w p { margin-top: var(--s-4); max-width: 30ch; color: var(--muted); }
+  & .more { margin-top: auto; padding-block: 10px; margin-bottom: -10px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  & .more:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  & .lead .ui { grid-column: 7 / span 6; margin: 0; }
+  & .a { grid-column: 1 / span 3; } & .b { grid-column: 4 / span 5; } & .tc { grid-column: 9 / span 4; }
+  & h4 { font-size: 20px; line-height: 1.25; font-weight: 500; }
+  & .cell:not(.lead) > p { margin-top: var(--s-2); color: var(--muted); max-width: 30ch; }
+  & .ui { margin-top: var(--s-6); padding: var(--s-4); border-radius: var(--r-md); background: var(--bg); font-size: var(--t-small); line-height: 1.35; font-variant-numeric: tabular-nums; display: grid; gap: var(--s-3); align-content: start; }
+  & .cell:not(.lead) .ui { margin-top: auto; }
+  & .cell:not(.lead) > p { margin-bottom: var(--s-6); }
+  & .dim { color: var(--muted); }
+  & .top { display: flex; justify-content: space-between; align-items: baseline; }
+  & .top b { font-weight: 500; font-size: var(--t-body); }
+  & .van { display: inline-flex; align-items: center; gap: var(--s-2); }
+  & .job { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; padding: var(--s-3); border-radius: 8px; background: var(--surface); }
+  & .job b { font-weight: 500; display: block; }
+  & .job .st { justify-self: end; }
+  & .job.now { box-shadow: inset 2px 0 0 var(--accent); }
+  & .job.now .st { color: var(--accent); font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+  & .job.now .st i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  & .li { display: flex; justify-content: space-between; gap: var(--s-3); }
+  & .li.tot { padding-top: var(--s-2); font-weight: 500; }
+  & .pill { justify-self: start; padding: 6px 12px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 500; }
+  & .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+  & .steps span { display: grid; gap: 6px; }
+  & .steps span::before { content: ""; height: 4px; border-radius: 2px; background: var(--accent); }
+  & .paid b { font-weight: 500; }
+  & .msg { justify-self: start; max-width: 30ch; padding: var(--s-3) var(--s-4); border-radius: 16px 16px 16px 4px; background: var(--surface); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.m-live [data-pattern="sec-bento-wide-lead-over-row"] .board.is-in .job.now .st i { animation: sec-bento-wide-lead-over-row-pulse 1200ms var(--m-out-ease, ease-out) 400ms 1; }
+  @keyframes sec-bento-wide-lead-over-row-pulse { 50% { scale: 1.6; opacity: .5; } }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-bento-wide-lead-over-row"] .lead .w { grid-column: 1 / span 6; }
+  [data-pattern="sec-bento-wide-lead-over-row"] .lead .ui { grid-column: 7 / span 6; }
+  [data-pattern="sec-bento-wide-lead-over-row"] .a { grid-column: 1 / span 6; } [data-pattern="sec-bento-wide-lead-over-row"] .b { grid-column: 7 / span 6; }
+  [data-pattern="sec-bento-wide-lead-over-row"] .tc { grid-column: 1 / -1; }
+  [data-pattern="sec-bento-wide-lead-over-row"] .tc .ui { max-width: 420px; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-bento-wide-lead-over-row"] .board { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  [data-pattern="sec-bento-wide-lead-over-row"] :is(.lead, .a, .b, .tc) { grid-column: 1; }
+  [data-pattern="sec-bento-wide-lead-over-row"] .cell { --pad: var(--s-5); }
+  [data-pattern="sec-bento-wide-lead-over-row"] .lead { grid-template-columns: minmax(0, 1fr); padding: var(--pad); }
+  [data-pattern="sec-bento-wide-lead-over-row"] :is(.lead .w, .lead .ui) { grid-column: 1; }
+  [data-pattern="sec-bento-wide-lead-over-row"] .lead .more { margin-top: var(--s-5); }
+  [data-pattern="sec-bento-wide-lead-over-row"] .lead h3 { font-size: 26px; }
+  [data-pattern="sec-bento-wide-lead-over-row"] .lead .ui { margin-top: var(--s-6); }
+  [data-pattern="sec-bento-wide-lead-over-row"] .job { grid-template-columns: 40px minmax(0, 1fr) auto; padding: var(--s-2) var(--s-3); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-bento-wide-lead-over-row" class="brand-sw ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Run the van from your phone</h2>
+      <p data-reveal="up">Jobs, quotes and payments for plumbers, electricians and joiners who work alone or in a crew of five.</p>
+    </div>
+    <div class="board" data-reveal="stagger">
+      <article class="cell lead">
+        <div class="w"><h3>Jobs sorted by the road</h3><p>Booked work, call-outs and the parts each job needs, in the order you drive.</p><a class="more" href="#schedule">See the schedule</a></div>
+        <div class="ui" data-ui aria-label="Today's jobs for van 2, the second under way">
+          <div class="top"><b class="van"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2m10 0H9m10 0h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>Van 2, Tuesday</b><span class="dim">4 jobs, 38 km</span></div>
+          <div class="job"><span class="dim">08:00</span><span><b>Boiler service</b><span class="dim">Orchard Row</span></span><span class="st dim">Done</span></div>
+          <div class="job now"><span class="dim">10:30</span><span><b>Leak under sink</b><span class="dim">Mill Lane</span></span><span class="st"><i></i>On site</span></div>
+          <div class="job"><span class="dim">13:00</span><span><b>Radiator swap</b><span class="dim">Hale Street</span></span><span class="st dim">Parts in van</span></div>
+          <div class="job"><span class="dim">15:30</span><span><b>Quote, bathroom</b><span class="dim">Birch Close</span></span><span class="st dim">20 min</span></div>
+        </div>
+      </article>
+      <article class="cell a">
+        <h4>Quotes from the doorstep</h4><p>Priced from your own rates.</p>
+        <div class="ui" data-ui aria-label="A quote of 184 euros">
+          <div class="li"><span>Labour, 2 h</span><span>€120</span></div>
+          <div class="li"><span>Parts</span><span>€64</span></div>
+          <div class="li tot"><span>Total</span><span>€184</span></div>
+          <span class="pill">Send quote</span>
+        </div>
+      </article>
+      <article class="cell b">
+        <h4>Paid before you leave</h4><p>Card or bank link on the spot, matched to the invoice.</p>
+        <div class="ui paid" data-ui aria-label="Invoice 1042 paid by card">
+          <div class="top"><b>Invoice 1042</b><span class="dim">€184</span></div>
+          <div class="steps"><span>Quoted</span><span>Done</span><span><b>Paid, 14:32</b></span></div>
+        </div>
+      </article>
+      <article class="cell tc">
+        <h4>Customers know you are coming</h4><p>One text when you set off.</p>
+        <div class="ui" data-ui aria-label="The text a customer receives">
+          <span class="msg">Dan from Kerr Plumbing is 15 minutes away.</span>
+          <span class="dim">Sent 10:12</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

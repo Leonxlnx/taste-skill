@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-contact-two-step-form-beside-photo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-contact-two-step-form-beside-photo: a first visit asked for in two short steps beside the place itself. Columns
+   6 to 12: one photograph of the room, the heading set on it at its lower left over a soft dark fade (the one place in
+   the section where words sit on a picture; it comes first in the source). Columns 1 to 5: a light panel as tall as the photograph with the form
+   in two steps: first the hall (three choices as rows to pick) and the time, then the name, the email and whether
+   they have climbed before. A line over each step says where they are ("Step 1 of 2"); Continue checks the first
+   step and moves on, Back returns, the second step slides in from the right by 24px and fades (240ms, ease-out).
+   Without script both steps show as one form. On a phone the photograph comes first at 4:3, the heading still on
+   it, and the panel under it. Fits a gym, a club, a school: a place a newcomer has to choose a branch of. */
+[data-pattern="sec-contact-two-step-form-beside-photo"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: stretch; }
+  & .ph { position: relative; grid-column: 6 / -1; grid-row: 1; margin: 0; min-height: 560px; border-radius: var(--r-lg); overflow: hidden; }
+  & .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .ph::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(to top, rgb(12 12 14 / .8), rgb(12 12 14 / .5) 50%, rgb(12 12 14 / 0)); }
+  & .ph .say { position: absolute; z-index: 1; left: clamp(24px, 3.3vw, 48px); right: clamp(24px, 3.3vw, 48px); bottom: clamp(24px, 3.3vw, 48px); color: #fff; }
+  & .ph h2 { max-width: 12ch; color: #fff; }
+  & .panel { grid-column: 1 / span 5; grid-row: 1; display: flex; flex-direction: column; padding: clamp(24px, 2.8vw, 40px); background: var(--surface); border-radius: var(--r-lg); min-width: 0; }
+  & .form { display: block; flex: 1; border: 0; background: none; padding: 0; }
+  & .step { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); margin: 0; padding: 0; border: 0; min-width: 0; height: 100%; align-content: start; }
+  & .step + .step { margin-top: var(--s-7); }
+  & .step > legend { display: grid; gap: var(--s-1); padding: 0; margin-bottom: var(--s-5); }
+  & .step > legend span { color: var(--muted); font-size: var(--t-small); }
+  & .step > legend b { font-weight: 500; font-size: var(--t-lead); }
+  & .halls { display: grid; gap: var(--s-2); margin: 0; padding: 0; border: 0; }
+  & .halls > legend { padding: 0; font-size: var(--t-small); font-weight: 500; margin-bottom: var(--s-2); }
+  & .hall { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: var(--s-3); min-height: 56px; padding: var(--s-2) var(--s-4); background: var(--bg); border: 1px solid transparent; border-radius: var(--r-sm); cursor: pointer; transition: border-color var(--m-out) var(--m-ease); }
+  & .hall:hover { border-color: var(--line-strong); }
+  & .hall:has(input:checked) { border-color: var(--ink); }
+  & .hall input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+  & .hall b { font-weight: 500; }
+  & .hall small { color: var(--muted); font-size: var(--t-small); }
+  & .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+  & .pair label { display: flex; align-items: center; gap: var(--s-3); min-height: 48px; padding: 0 var(--s-4); background: var(--bg); border: 1px solid transparent; border-radius: var(--r-sm); font-weight: 400; cursor: pointer; }
+  & .pair label:has(input:checked) { border-color: var(--ink); }
+  & .pair input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+  & .field :is(input, select) { border-color: transparent; }
+  & .field :is(input, select):hover { border-color: var(--line-strong); }
+  & .field :is(input, select):focus { border-color: var(--ink); outline: none; }
+  & .field :is(input, select)[aria-invalid="true"] { border: 2px solid var(--error); }
+  & .go { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-5); margin-top: auto; padding-top: var(--s-3); }
+  & .go .terms { margin: 0; color: var(--muted); }
+  & .back { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 500 var(--t-body)/1 var(--font-text); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); cursor: pointer; }
+  & .back:hover { text-decoration-color: currentColor; }
+  &:not([data-steps]) [data-js-only] { display: none; }
+  &[data-steps] .step + .step { margin-top: 0; }
+  &[data-steps] .step[hidden] { display: none; }
+  &[data-steps] .step.is-new { animation: ts-in 240ms var(--m-out-ease); }
+  & .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+}
+@keyframes ts-in { from { opacity: 0; translate: 24px 0; } }
+@media (max-width: 1023px) {
+  [data-pattern="sec-contact-two-step-form-beside-photo"] {
+    & .ph { grid-column: 7 / -1; min-height: 520px; }
+    & .panel { grid-column: 1 / span 6; }
+  }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-contact-two-step-form-beside-photo"] {
+    & .cols { row-gap: var(--s-4); }
+    & :is(.ph, .panel) { grid-column: 1 / -1; grid-row: auto; }
+    & .ph { min-height: 0; aspect-ratio: 4 / 3; }
+    & .go .btn { width: 100%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sec-contact-two-step-form-beside-photo"] { & .step.is-new { animation: none; } & :is(.hall, .back) { transition: none; } }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-contact-two-step-form-beside-photo" class="brand-product ground-base">
+  <div class="wrap"><div class="cols">
+    <div class="ph" data-reveal="clip">
+      <img src="../photos/img/m167711167a-1200.webp" alt="A grey bouldering wall set with yellow, red and black holds above a blue crash mat" loading="lazy">
+      <div class="say"><h2 data-reveal="lines">Your first hour on the wall</h2></div>
+    </div>
+    <div class="panel" data-reveal="up">
+      <form class="form" action="mailto:intro@overhang.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your intro hour is asked for. We confirm the time by email today." novalidate>
+        <fieldset class="step" data-step="1">
+          <legend><span data-js-only>Step 1 of 2</span><b>Where and when</b></legend>
+          <fieldset class="halls">
+            <legend>Hall</legend>
+            <label class="hall"><input type="radio" name="hall" value="Canal Street" required checked><b>Canal Street</b><small>Bouldering only</small></label>
+            <label class="hall"><input type="radio" name="hall" value="North Yard"><b>North Yard</b><small>Ropes and bouldering</small></label>
+            <label class="hall"><input type="radio" name="hall" value="Riverside"><b>Riverside</b><small>Ropes, kids' wall</small></label>
+          </fieldset>
+          <div class="field"><label for="ts-time">Time</label>
+            <select id="ts-time" name="time"><option>A weekday morning</option><option>A weekday evening</option><option>Saturday</option><option>Sunday</option></select></div>
+          <div class="go" data-js-only><button class="btn btn--primary" type="button" data-next>Continue</button><p class="terms">The intro hour is £18 with shoes.</p></div>
+        </fieldset>
+        <fieldset class="step" data-step="2">
+          <legend><span data-js-only>Step 2 of 2</span><b>Who is coming</b></legend>
+          <div class="field"><label for="ts-name">Name</label>
+            <input id="ts-name" name="name" type="text" autocomplete="name" required aria-describedby="ts-name-err">
+            <p class="field__error" id="ts-name-err" hidden>Write your name.</p></div>
+          <div class="field"><label for="ts-email">Email</label>
+            <input id="ts-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="ts-email-err">
+            <p class="field__error" id="ts-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+          <fieldset class="halls"><legend>Climbed before?</legend>
+            <div class="pair"><label><input type="radio" name="before" value="no" checked>Not yet</label><label><input type="radio" name="before" value="yes">A little</label></div></fieldset>
+          <div class="go"><button class="back" type="button" data-back data-js-only>Back</button><button class="btn btn--primary" type="submit">Book the intro hour</button></div>
+          <p class="form__status" role="status" data-form-status></p>
+        </fieldset>
+      </form>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+<script type="module">
+for (const root of document.querySelectorAll('[data-pattern="sec-contact-two-step-form-beside-photo"]')) {
+  const [one, two] = root.querySelectorAll('.step');
+  const show = (step, from) => {
+    for (const s of [one, two]) { s.hidden = s !== step; s.classList.remove('is-new'); }
+    if (from) { step.classList.add('is-new'); step.querySelector('input, select, button')?.focus(); }
+  };
+  root.querySelector('[data-next]').addEventListener('click', () => {
+    const bad = [...one.querySelectorAll('input, select')].find((el) => !el.checkValidity());
+    if (bad) { bad.focus(); return; }
+    show(two, one);
+  });
+  root.querySelector('[data-back]').addEventListener('click', () => show(one, two));
+  root.setAttribute('data-steps', '');
+  show(one);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-gallery-index-table-expanding-rows</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-gallery-index-table-expanding-rows: the work as a table, no thumbnails. The heading at columns 1-8 and one line
+   with the count at 9-12; one head row (Project, Kind, Place, Year) with the only rule under it; then sixteen rows of
+   16px type, 52px tall, set apart by space alone, each a details element sharing one name so one is open at a time.
+   Columns on the 12-column grid: project 1-5, kind 6-8, place 9-11, year 12 (right), the text on the wrap's lines.
+   Under the pointer a row's name underlines and its plus turns to ink; the open row's plus turns to a cross and it
+   opens over 400ms (closing is at once) to a body on the same grid: one short paragraph at 1-4 and two 3:2
+   photographs at 5-8 and 9-12. A closed row's photographs are not laid out, so they load when it opens. The newest
+   row is open at rest, so a still shows the pictures. No script. On a phone: the name and year in the row, kind and
+   place in grey under the name; the body is the paragraph over the two photographs side by side at 4:5. */
+[data-pattern="sec-gallery-index-table-expanding-rows"] {
+  interpolate-size: allow-keywords;
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-bottom: var(--head-gap); }
+  & .head h2 { grid-column: 1 / span 8; }
+  & .head p { grid-column: 9 / span 4; color: var(--muted); font-size: var(--t-lead); max-width: 30ch; }
+  & .row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+  & .cells > :nth-child(1) { grid-column: 1 / span 5; }
+  & .cells > :nth-child(2) { grid-column: 6 / span 3; }
+  & .cells > :nth-child(3) { grid-column: 9 / span 3; }
+  & .cells > :nth-child(4) { grid-column: 12; justify-self: end; display: inline-flex; align-items: center; gap: var(--s-3); font-variant-numeric: tabular-nums; }
+  & .cols-head { padding: 0 0 var(--s-3); border-bottom: 1px solid var(--line-strong); color: var(--muted); font-size: var(--t-small); }
+  & .list { display: grid; gap: var(--s-1); padding-top: var(--s-3); }
+  & details::details-content { block-size: 0; overflow: clip; }
+  & details[open]::details-content { block-size: auto; transition: block-size 400ms var(--m-out-ease); }
+  & details:not([open]) .body { display: none; }
+  & summary { min-height: 52px; cursor: pointer; list-style: none; border-radius: var(--r-sm); }
+  & summary::-webkit-details-marker { display: none; }
+  & summary h3 { font: 500 var(--t-body)/1.55 var(--font-text); letter-spacing: 0; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color var(--m-out) var(--m-ease); }
+  & summary:hover h3 { text-decoration-color: currentColor; transition-duration: var(--m-in); }
+  & summary .sub { display: none; }
+  & .i { flex: none; color: var(--muted); transition: rotate var(--m-state) var(--m-ease); }
+  & summary:hover .i, & details[open] .i { color: var(--ink); }
+  & details[open] .i { rotate: 45deg; }
+  & .body { padding: var(--s-3) 0 var(--s-7); row-gap: var(--s-5); align-items: start; }
+  & .body p { grid-column: 1 / span 4; max-width: 34ch; color: var(--muted); }
+  & .body figure { aspect-ratio: 3 / 2; overflow: clip; border-radius: var(--r-sm); background: var(--surface); }
+  & .body figure:nth-of-type(1) { grid-column: 5 / span 4; }
+  & .body figure:nth-of-type(2) { grid-column: 9 / span 4; }
+  & .body img { width: 100%; height: 100%; object-fit: cover; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-gallery-index-table-expanding-rows"] .body p { grid-column: 1 / -1; }
+  [data-pattern="sec-gallery-index-table-expanding-rows"] .body figure:nth-of-type(1) { grid-column: 1 / span 6; }
+  [data-pattern="sec-gallery-index-table-expanding-rows"] .body figure:nth-of-type(2) { grid-column: 7 / span 6; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-gallery-index-table-expanding-rows"] .head { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+  [data-pattern="sec-gallery-index-table-expanding-rows"] .head :is(h2, p) { grid-column: 1; }
+  [data-pattern="sec-gallery-index-table-expanding-rows"] .cells { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-4); }
+  [data-pattern="sec-gallery-index-table-expanding-rows"] .cells > :nth-child(1) { grid-column: 1; }
+  [data-pattern="sec-gallery-index-table-expanding-rows"] .cells > :nth-child(4) { grid-column: 2; grid-row: 1; }
+  [data-pattern="sec-gallery-index-table-expanding-rows"] .cells > :is(:nth-child(2), :nth-child(3)) { display: none; }
+  [data-pattern="sec-gallery-index-table-expanding-rows"] summary { padding-block: var(--s-3); min-height: 64px; }
+  [data-pattern="sec-gallery-index-table-expanding-rows"] summary .sub { display: block; margin-top: 2px; color: var(--muted); font-size: var(--t-small); }
+  [data-pattern="sec-gallery-index-table-expanding-rows"] .body { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-3); row-gap: var(--s-4); padding: var(--s-1) 0 var(--s-6); }
+  [data-pattern="sec-gallery-index-table-expanding-rows"] .body p { grid-column: 1 / -1; }
+  [data-pattern="sec-gallery-index-table-expanding-rows"] .body figure:nth-of-type(1) { grid-column: 1; }
+  [data-pattern="sec-gallery-index-table-expanding-rows"] .body figure:nth-of-type(2) { grid-column: 2; }
+  [data-pattern="sec-gallery-index-table-expanding-rows"] .body figure { aspect-ratio: 1; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-gallery-index-table-expanding-rows" class="brand-service ground-base">
+<div class="wrap">
+  <div class="head">
+    <h2 data-reveal="lines">Every room we have built</h2>
+    <p data-reveal="up">Sixteen interiors since 2021, newest first. Open a row to see it.</p>
+  </div>
+  <div class="row cells cols-head" aria-hidden="true"><span>Project</span><span>Kind</span><span>Place</span><span>Year</span></div>
+  <div class="list" data-reveal="stagger">
+    <details name="holm-work" open><summary class="row cells"><div><h3>Lindqvist house</h3><span class="sub">Home, Uppsala</span></div><span>Home</span><span>Uppsala</span><span>2026<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></span></summary>
+      <div class="row body"><p>A 1930s villa opened up on the ground floor: one long room from the kitchen to the garden, the oak laid in herringbone.</p><figure><img src="../photos/img/m62125506-1200.webp" alt="A bright living room with a blue sofa, a herringbone floor and tall windows" loading="lazy"></figure><figure><img src="../photos/img/m61715382-1200.webp" alt="A living room with a blue sofa seen past a tall bookshelf" loading="lazy"></figure></div></details>
+    <details name="holm-work"><summary class="row cells"><div><h3>Quay 9 offices</h3><span class="sub">Office, Gothenburg</span></div><span>Office</span><span>Gothenburg</span><span>2026<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></span></summary>
+      <div class="row body"><p>Two floors of a harbour warehouse for 60 people: meeting rooms along the windows, quiet desks in the middle.</p><figure><img src="../photos/img/m61682773-1200.webp" alt="A white meeting room with dark chairs and a herringbone floor" loading="lazy"></figure><figure><img src="../photos/img/m61681904-1200.webp" alt="A meeting room with grey chairs, white walls and black window frames" loading="lazy"></figure></div></details>
+    <details name="holm-work"><summary class="row cells"><div><h3>Skar lodge</h3><span class="sub">Hotel, Åre</span></div><span>Hotel</span><span>Åre</span><span>2025<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></span></summary>
+      <div class="row body"><p>Fourteen rooms and one long lounge lined in spruce, every chair turned to the lake.</p><figure><img src="../photos/img/m62126290-1200.webp" alt="A timber-lined living room with low sofas facing a wall of windows on a lake" loading="lazy"></figure><figure><img src="../photos/img/m61716739-1200.webp" alt="A timber-lined cabin room with armchairs facing tall windows on the woods" loading="lazy"></figure></div></details>
+    <details name="holm-work"><summary class="row cells"><div><h3>Bröd och Salt bakery</h3><span class="sub">Café, Malmö</span></div><span>Café</span><span>Malmö</span><span>2025<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></span></summary>
+      <div class="row body"><p>A corner bakery with forty seats: green arched windows kept, a leather bench along the brick.</p><figure><img src="../photos/img/m61804909-1200.webp" alt="A café room with arched green windows and a leather banquette" loading="lazy"></figure><figure><img src="../photos/img/m61714241-1200.webp" alt="Round wooden café tables and a leather banquette under a brick wall" loading="lazy"></figure></div></details>
+    <details name="holm-work"><summary class="row cells"><div><h3>Okafor loft</h3><span class="sub">Home, Stockholm</span></div><span>Home</span><span>Stockholm</span><span>2025<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></span></summary>
+      <div class="row body"><p>A printworks floor turned into a home for four, the old brick left bare.</p><figure><img src="../photos/img/m61681665-1200.webp" alt="A white loft corner with a grey sofa, a round coffee table and a tall window" loading="lazy"></figure><figure><img src="../photos/img/m61853899-1200.webp" alt="A loft living room with a grey sofa against an old brick wall" loading="lazy"></figure></div></details>
+    <details name="holm-work"><summary class="row cells"><div><h3>The old mill</h3><span class="sub">Office, Norrköping</span></div><span>Office</span><span>Norrköping</span><span>2025<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></span></summary>
+      <div class="row body"><p>Long shared tables under the mill's factory windows, for a software firm of thirty.</p><figure><img src="../photos/img/m61684729-1200.webp" alt="Long tables and black chairs in a bright loft office" loading="lazy"></figure><figure><img src="../photos/img/m61682208-1200.webp" alt="A meeting table under tall factory windows" loading="lazy"></figure></div></details>
+    <details name="holm-work"><summary class="row cells"><div><h3>Pass hotel</h3><span class="sub">Hotel, Abisko</span></div><span>Hotel</span><span>Abisko</span><span>2024<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></span></summary>
+      <div class="row body"><p>A dining room with the mountain in every window, and twelve plain white rooms above it.</p><figure><img src="../photos/img/m61638395-1200.webp" alt="A lodge dining room with tall windows facing snowy mountains" loading="lazy"></figure><figure><img src="../photos/img/m62122014-1200.webp" alt="A bright bedroom with a white bed, a floor lamp and long curtains" loading="lazy"></figure></div></details>
+    <details name="holm-work"><summary class="row cells"><div><h3>Vik dental</h3><span class="sub">Clinic, Umeå</span></div><span>Clinic</span><span>Umeå</span><span>2024<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></span></summary>
+      <div class="row body"><p>Three treatment rooms in daylight, storage built into every wall so the trays stay clear.</p><figure><img src="../photos/img/m62051209-1200.webp" alt="A dental chair and lamp in a bright white treatment room" loading="lazy"></figure><figure><img src="../photos/img/m150002607a-1200.webp" alt="A treatment room with a padded couch, a steel trolley and a basin under white cabinets" loading="lazy"></figure></div></details>
+    <details name="holm-work"><summary class="row cells"><div><h3>Foundry rooms</h3><span class="sub">Office, Malmö</span></div><span>Office</span><span>Malmö</span><span>2024<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></span></summary>
+      <div class="row body"><p>Meeting rooms to rent by the hour in a former foundry, steel chairs against the brick.</p><figure><img src="../photos/img/m61682215-1200.webp" alt="A meeting room with a brick wall and steel chairs" loading="lazy"></figure><figure><img src="../photos/img/m61682037-1200.webp" alt="An office lounge with leather armchairs and a meeting table beyond" loading="lazy"></figure></div></details>
+    <details name="holm-work"><summary class="row cells"><div><h3>Ström restaurant</h3><span class="sub">Restaurant, Gothenburg</span></div><span>Restaurant</span><span>Gothenburg</span><span>2024<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></span></summary>
+      <div class="row body"><p>One long table for twenty-two and low light from candles and the bar.</p><figure><img src="../photos/img/m61755721-1200.webp" alt="A long restaurant table set with glasses and napkins in the evening" loading="lazy"></figure><figure><img src="../photos/img/m61911937-1200.webp" alt="A long dinner table of glasses and candles in a restaurant" loading="lazy"></figure></div></details>
+    <details name="holm-work"><summary class="row cells"><div><h3>Vasquez flat</h3><span class="sub">Home, Stockholm</span></div><span>Home</span><span>Stockholm</span><span>2023<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></span></summary>
+      <div class="row body"><p>Two flats joined into one long white room, with the factory windows of the old dairy.</p><figure><img src="../photos/img/m58833482-1200.webp" alt="A long white living room with two grey sofas, a patterned rug and factory windows" loading="lazy"></figure><figure><img src="../photos/img/m61845647-1200.webp" alt="A grey sofa with patterned cushions under a framed print on a white wall" loading="lazy"></figure></div></details>
+    <details name="holm-work"><summary class="row cells"><div><h3>Bastu bath house</h3><span class="sub">Sauna, Luleå</span></div><span>Sauna</span><span>Luleå</span><span>2023<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></span></summary>
+      <div class="row body"><p>Two saunas on the river, one dark and one pale, with a cold plunge between.</p><figure><img src="../photos/img/m61501320-1200.webp" alt="A dark log sauna with slatted benches and light from a small window" loading="lazy"></figure><figure><img src="../photos/img/m197751618-1200.webp" alt="A pale wooden sauna with tiered benches and a steel bucket" loading="lazy"></figure></div></details>
+    <details name="holm-work"><summary class="row cells"><div><h3>Kvarn café</h3><span class="sub">Café, Västerås</span></div><span>Café</span><span>Västerås</span><span>2022<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></span></summary>
+      <div class="row body"><p>A small café with a bar along the window and a grey bench for the rest of the room.</p><figure><img src="../photos/img/m61709164-1200.webp" alt="A bright café corner with a grey banquette, small tables and iced drinks" loading="lazy"></figure><figure><img src="../photos/img/m61717699-1200.webp" alt="A window bar with a stool and a small plant in a green-framed café" loading="lazy"></figure></div></details>
+    <details name="holm-work"><summary class="row cells"><div><h3>Berg house</h3><span class="sub">Home, Falun</span></div><span>Home</span><span>Falun</span><span>2022<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></span></summary>
+      <div class="row body"><p>A mine captain's house of 1880, restored room by room with its owners.</p><figure><img src="../photos/img/m61754292-1200.webp" alt="A wooden dining table by a curtained window under a small chandelier" loading="lazy"></figure><figure><img src="../photos/img/m61879446-1200.webp" alt="A reading corner with a bentwood armchair, a side table and a lamp" loading="lazy"></figure></div></details>
+    <details name="holm-work"><summary class="row cells"><div><h3>Holm salon</h3><span class="sub">Salon, Uppsala</span></div><span>Salon</span><span>Uppsala</span><span>2021<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></span></summary>
+      <div class="row body"><p>Six chairs on a concrete floor, each mirror its own window to the street.</p><figure><img src="../photos/img/m152759009-1200.webp" alt="A hair salon in daylight with leather chairs and mirrors along a wooden floor" loading="lazy"></figure><figure><img src="../photos/img/m115202838-1200.webp" alt="Barber chairs, tall mirrors and potted plants on a concrete floor" loading="lazy"></figure></div></details>
+    <details name="holm-work"><summary class="row cells"><div><h3>Tåsjö summer house</h3><span class="sub">Home, Tåsjö</span></div><span>Home</span><span>Tåsjö</span><span>2021<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></span></summary>
+      <div class="row body"><p>A summer house kept simple: two yellow chairs, one bed, a window on the lake.</p><figure><img src="../photos/img/m62122886-1200.webp" alt="Two yellow armchairs and a round table before a tall window" loading="lazy"></figure><figure><img src="../photos/img/m61824326-1200.webp" alt="A white bed against a pale wall with a tall snake plant" loading="lazy"></figure></div></details>
+  </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

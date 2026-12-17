@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-type="place" data-radius="sharp" data-buttons="solid" data-curve="out">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Naust Lyngen: a boathouse to stay in on the Lyngen fjord · opening demo</title>
+<meta name="description" content="Demo of the camera-push opening: the photograph of the boathouse goes in through its open door, and the room inside arrives.">
+<script>(d=>{d.classList.add('m-enter');const done=()=>d.classList.add('m-enter-done'),t=setTimeout(done,1200);addEventListener('DOMContentLoaded',()=>{clearTimeout(t);setTimeout(done,100)},{once:true})})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../system.css">
+<link rel="stylesheet" href="../../motion/motion.css">
+<link rel="stylesheet" href="../../layout/layout.css">
+<link rel="stylesheet" href="../../layout/heroes-a.css">
+<link rel="stylesheet" href="../openings.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --p-bg: #f2f1ed; --p-surface: #e6e4dd; --p-ink: #1d1e1c; --p-muted: #5b5d58; --p-accent: #1d1e1c; --p-accent-ink: #f2f1ed; --p-action: #1d1e1c; --p-action-ink: #f2f1ed;
+          --font-display: "Instrument Sans", system-ui, sans-serif; --font-text: "Instrument Sans", system-ui, sans-serif; --display-weight: 400; --display-tracking: -0.02em; }
+  .op-chapter h2 { font-size: clamp(32px, 3.3vw, 48px); line-height: 1.08; max-width: 16ch; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Naust Lyngen</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#inside">The room</a></div>
+      <div class="nav__item"><a class="nav__link" href="#days">The days</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#dates">Check dates</a></div>
+  </div>
+</header>
+<main id="top">
+  <!-- the dealt hero (hero-bleed-foot-left), with the opening laid on it: the camera goes in through the open door
+       (data-op-focus: where the door stands in the hero, in percent; data-op-zoom how far) -->
+  <section class="hero hero--bleed-foot-left" data-opening="camera-push" data-enter="fade" data-hero-scale="quiet" aria-labelledby="hero-h">
+    <img class="hero__bg" data-op-focus="57 65" data-op-window="53.8 50.8 6.2 29.4" data-op-zoom="2" src="../../photos/img/m62222857-2400.webp" srcset="../../photos/img/m62222857-1200.webp 1200w, ../../photos/img/m62222857-2400.webp 2400w" sizes="100vw" width="2400" height="1655" alt="The red boathouse on the shore, its door open, a snowy peak across the water" style="--ly-pos: 50% 55%; --ly-exposure: .82" fetchpriority="high">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text" data-enter-copy>
+        <h1 id="hero-h">A boathouse on the Lyngen fjord</h1>
+        <div class="hero__foot">
+          <p class="hero__lead">One room for two, a wood stove and a rowing boat. From 1,400 kroner a night.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#dates">Check dates</a></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- the opening's other half: the next chapter, the room behind the door, arriving over the pushed picture from 0.7 -->
+  <section data-op-next id="inside" aria-labelledby="inside-h">
+    <div class="op-stage">
+      <div class="op-chapter" data-chapter="photo">
+        <figure class="op-chapter__pic"><img src="../../photos/img/m61716739-1800.webp" srcset="../../photos/img/m61716739-1200.webp 1200w, ../../photos/img/m61716739-1800.webp 1800w" sizes="100vw" width="1800" height="2250" alt="The timber-lined room, two armchairs facing tall windows on the birch wood" loading="lazy" style="--ly-pos: 50% 62%"></figure>
+        <div class="wrap"><div class="op-chapter__text">
+          <h2 id="inside-h">Inside, one room and the stove</h2>
+          <p>Birch on every wall, a bed under the window and the boat tied below the floor.</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dm-section" id="days" aria-labelledby="days-h">
+    <div class="wrap">
+      <div class="dm-head"><h2 id="days-h">The days here</h2><p>The fjord is calm most mornings; the boat, the oars and two rods come with the room.</p></div>
+      <div class="dm-cols">
+        <div><h3>Row out</h3><p>Twenty minutes to the skerries, where the cod are.</p></div>
+        <div><h3>Walk up</h3><p>A marked path from the door to the ridge, three hours there and back.</p></div>
+        <div><h3>Stay in</h3><p>Firewood is stacked by the door; the sauna is next to the jetty.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dm-section" id="dates" aria-labelledby="dates-h">
+    <div class="wrap">
+      <div class="dm-head"><h2 id="dates-h">Free in June and September</h2><p>Two nights at least. We send the key code the day before.</p></div>
+      <div class="btn-row"><a class="btn btn--primary" href="#top">Check dates</a><a class="link" href="#top">post@naustlyngen.no</a></div>
+    </div>
+  </section>
+</main>
+<footer class="dm-foot"><div class="wrap"><span>Naust Lyngen · demo of the opening camera-push</span><span>Photographs: Cem Sagisman, Drew Coffman (CC0, Wikimedia Commons)</span></div></footer>
+<script type="module" src="../../system.js"></script>
+<script type="module" src="../../motion/motion.js"></script>
+<script type="module" src="../../layout/heroes-a.js"></script>
+<script defer src="../openings.js"></script>
+</body>
+</html>

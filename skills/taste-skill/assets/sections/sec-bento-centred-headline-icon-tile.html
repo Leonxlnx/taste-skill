@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-bento-centred-headline-icon-tile</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-bento-centred-headline-icon-tile: a centred one-line headline with a small square in the brand colour set
+   between its words, holding one icon in the ground colour, and one line under it; then a bento of photographs
+   and text tiles mixed on the page's twelve columns in two rows of 300px that never repeat: a photograph on 1 to 5,
+   a text tile on 6 to 8, a photograph on 9 to 12; then a dark text tile on 1 to 3, a photograph on 4 to 8 and a
+   text tile in the brand colour on 9 to 12 holding the price and the one link. Each text tile is one icon in one colour, a short
+   title and one line (the brand tile a title and the link only: body text on the brand colour misses 7:1). The square scales in with the headline's lines; the tiles rise in turn; photographs grow 4%
+   under the pointer. On a phone the headline takes two lines with the square inside, and the tiles pair up: a
+   photograph across, then a text tile beside a photograph, so words and pictures still alternate. Fits a florist,
+   a grocer, a box scheme or a shop that sends something every week. */
+[data-pattern="sec-bento-centred-headline-icon-tile"] {
+  & .head { display: grid; gap: var(--s-4); }
+  & h2 { max-width: none; }
+  & .sq { display: inline-grid; place-items: center; width: .92em; height: .92em; margin-inline: .12em; vertical-align: -.12em; border-radius: .2em; background: var(--accent); color: var(--accent-ink, #fff); }
+  & .sq svg { width: .56em; height: .56em; }
+  & .head p { font-size: var(--t-lead); line-height: 1.5; color: var(--muted); max-width: 40ch; }
+  & .mix { margin-top: var(--head-gap); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 300px; gap: var(--gutter); }
+  & .tile { min-width: 0; border-radius: var(--r-lg); overflow: clip; }
+  & .ph { position: relative; }
+  & .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .txt { display: flex; flex-direction: column; align-items: start; padding: var(--s-6); background: var(--surface); }
+  & .txt svg { width: 28px; height: 28px; flex: none; }
+  & h3 { margin-top: auto; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(24px, 2vw, 28px); line-height: 1.15; }
+  & .txt p { margin-top: var(--s-2); color: var(--muted); max-width: 28ch; }
+  & .a { grid-column: 1 / span 5; } & .b { grid-column: 6 / span 3; } & .tc { grid-column: 9 / span 4; }
+  & .d { grid-column: 1 / span 3; background: var(--p-inv-bg); color: var(--p-inv-ink); --muted: var(--p-inv-muted); }
+  & .e { grid-column: 4 / span 5; }
+  & .tf { grid-column: 9 / span 4; background: var(--p-accent); color: var(--p-accent-ink); --muted: var(--p-accent-ink); }
+  & .more { margin-top: var(--s-4); padding-block: 10px; margin-bottom: -10px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  & .more:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.m-live [data-pattern="sec-bento-centred-headline-icon-tile"] h2.m-rv .sq { transition: scale 600ms var(--m-out-ease, cubic-bezier(.2, .7, .2, 1)) 200ms; }
+  html.m-live [data-pattern="sec-bento-centred-headline-icon-tile"] h2.m-rv:not(.is-in) .sq { scale: .4; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-bento-centred-headline-icon-tile"] .mix { grid-auto-rows: 260px; }
+  [data-pattern="sec-bento-centred-headline-icon-tile"] .txt { padding: var(--s-5); }
+  [data-pattern="sec-bento-centred-headline-icon-tile"] .a { grid-column: 1 / span 6; } [data-pattern="sec-bento-centred-headline-icon-tile"] .b { grid-column: 7 / span 6; }
+  [data-pattern="sec-bento-centred-headline-icon-tile"] .tc { grid-column: 1 / span 6; } [data-pattern="sec-bento-centred-headline-icon-tile"] .d { grid-column: 7 / span 6; }
+  [data-pattern="sec-bento-centred-headline-icon-tile"] .e { grid-column: 1 / span 6; } [data-pattern="sec-bento-centred-headline-icon-tile"] .tf { grid-column: 7 / span 6; }
+  [data-pattern="sec-bento-centred-headline-icon-tile"] .tc { order: 1; } [data-pattern="sec-bento-centred-headline-icon-tile"] .d { order: 0; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-bento-centred-headline-icon-tile"] .mix { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: var(--s-3); }
+  [data-pattern="sec-bento-centred-headline-icon-tile"] :is(.a, .e) { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+  [data-pattern="sec-bento-centred-headline-icon-tile"] :is(.b, .tc, .d, .tf) { grid-column: auto; min-height: 220px; }
+  [data-pattern="sec-bento-centred-headline-icon-tile"] .txt { padding: var(--s-4); }
+  [data-pattern="sec-bento-centred-headline-icon-tile"] .txt svg { width: 24px; height: 24px; }
+  [data-pattern="sec-bento-centred-headline-icon-tile"] h3 { font-size: 20px; }
+  [data-pattern="sec-bento-centred-headline-icon-tile"] .txt p { font-size: var(--t-small); line-height: 1.45; }
+  [data-pattern="sec-bento-centred-headline-icon-tile"] .a { order: 0; } [data-pattern="sec-bento-centred-headline-icon-tile"] .b { order: 1; }
+  [data-pattern="sec-bento-centred-headline-icon-tile"] .tc { order: 2; } [data-pattern="sec-bento-centred-headline-icon-tile"] .e { order: 3; }
+  [data-pattern="sec-bento-centred-headline-icon-tile"] .d { order: 4; } [data-pattern="sec-bento-centred-headline-icon-tile"] .tf { order: 5; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-bento-centred-headline-icon-tile" data-align="centre" class="brand-place ground-base">
+<div class="wrap">
+    <div class="head section-head--center">
+      <h2 data-reveal="lines">Flowers <span class="sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"/><circle cx="12" cy="8" r="2"/><path d="M12 10v12m0 0c4.2 0 7-1.667 7-5c-4.2 0-7 1.667-7 5m0 0c-4.2 0-7-1.667-7-5c4.2 0 7 1.667 7 5"/></svg></span> every Friday</h2>
+      <p data-reveal="up">A seasonal bunch, cut on Thursday, at your door by noon.</p>
+    </div>
+    <div class="mix" data-reveal="stagger">
+      <div class="tile ph a m-zoom"><img src="../photos/img/m61809166-1200.webp" srcset="../photos/img/m61809166-1200.webp 1200w, ../photos/img/m61809166-1800.webp 1800w" sizes="(max-width: 639px) 100vw, 40vw" alt="White tulips laid on brown paper on a wooden bench" loading="lazy"></div>
+      <div class="tile txt b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4a4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3M4 9a5 5 0 0 1 8 4a5 5 0 0 1-8-4m1 12h14"/></svg><h3>What the growers cut</h3><p>Tulips now, peonies in May, dahlias in August.</p></div>
+      <div class="tile ph tc m-zoom"><img src="../photos/img/m61807491-1200.webp" srcset="../photos/img/m61807491-1200.webp 1200w, ../photos/img/m61807491-1800.webp 1800w" sizes="(max-width: 639px) 50vw, 32vw" alt="Hands holding a bunch of pink and white tulips" loading="lazy"></div>
+      <div class="tile txt d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4m8-4v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg><h3>Skip any Friday</h3><p>Tell us by Wednesday noon.</p></div>
+      <div class="tile ph e m-zoom"><img src="../photos/img/m61810454-1200.webp" srcset="../photos/img/m61810454-1200.webp 1200w, ../photos/img/m61810454-1800.webp 1800w" sizes="(max-width: 639px) 100vw, 40vw" alt="Chrysanthemums and dahlias in buckets at a flower market" loading="lazy"></div>
+      <div class="tile txt tf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2m10 0H9m10 0h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><h3>From €28 a week, delivered</h3><a class="more" href="#subscribe">Start on a Friday</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

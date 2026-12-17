@@ -64,7 +64,7 @@
   transition: background-color 240ms var(--u-ease);
 }
 .ui-diff__ln > i {
-  font-style: normal; font-size: 11px; text-align: right; padding-right: 10px; color: var(--u-muted); background: var(--d-ctx-gut);
+  font-style: normal; font-size: 12px; text-align: right; padding-right: 10px; color: var(--u-muted); background: var(--d-ctx-gut);
   user-select: none; transition: background-color 240ms var(--u-ease), color 240ms var(--u-ease);
 }
 .ui-diff__code { position: relative; padding: 0 14px 0 20px; white-space: pre; overflow: hidden; }
@@ -77,7 +77,7 @@
 .ui-diff__ln.is-add { background: var(--d-add-bg); }
 .ui-diff__ln.is-add > i { background: var(--d-add-gut); color: var(--d-add-ink); }
 .ui-diff__ln.is-add .ui-diff__code::before { content: "+"; color: var(--d-add-ink); }
-.ui-diff mark.ui-diff__w { color: inherit; background: none; border-radius: 3px; padding: 1px 0; transition: background-color 240ms var(--u-ease); }
+.ui-diff mark.ui-diff__w { color: var(--u-ink); background: none; border-radius: 3px; padding: 1px 0; transition: background-color 240ms var(--u-ease); }
 .ui-diff .is-del mark.ui-diff__w, .ui-diff.is-applied .is-target mark.ui-diff__w { background: var(--d-del-w); }
 .ui-diff .is-add mark.ui-diff__w { background: var(--d-add-w); }
 /* the suggestion: an added line under the reviewed one, folded away until it is applied */
@@ -92,6 +92,8 @@
 .ui-diff .k { color: var(--u-ink); font-weight: 500; }
 .ui-diff .f { color: color-mix(in oklab, var(--u-ink) 88%, var(--u-bg)); }
 .ui-diff .n, .ui-diff .s { color: var(--u-muted); }
+/* a changed word keeps the line's ink on its tint (the muted figure read 4.1:1 on the deletion's pink: ui-text) */
+.ui-diff mark.ui-diff__w :is(.n, .s) { color: var(--u-ink); }
 
 /* the review comment, under the line it is about, lined up with the code */
 .ui-diff__thread {
@@ -171,9 +173,9 @@
   .ui-diff > * { --d-gut: 26px; }
   .ui-diff .ui-diff__repo, .ui-diff .ui-diff__slash, .ui-diff .ui-diff__bar, .ui-diff .ui-diff__fold, .ui-diff .ui-diff__sig { display: none; }
   .ui-diff .ui-diff__head { height: 36px; padding-left: 12px; }
-  .ui-diff .ui-diff__hunk { height: 24px; font-size: 11px; line-height: 24px; padding-left: 12px; }
+  .ui-diff .ui-diff__hunk { height: 24px; font-size: 12px; line-height: 24px; padding-left: 12px; }
   /* 11/16 rows; one gutter (the new number, the old one on a removed line), so the code keeps its width */
-  .ui-diff .ui-diff__ln { grid-template-columns: var(--d-gut) minmax(0, 1fr); font-size: 11px; line-height: 16px; }
+  .ui-diff .ui-diff__ln { grid-template-columns: var(--d-gut) minmax(0, 1fr); font-size: 12px; line-height: 16px; }
   .ui-diff .ui-diff__ln > i { grid-column: 1; grid-row: 1; padding-right: 8px; }
   .ui-diff .ui-diff__ln > i:first-child { visibility: hidden; z-index: 1; }
   .ui-diff .ui-diff__ln:has(> i:nth-child(2):empty) > i:first-child { visibility: visible; }

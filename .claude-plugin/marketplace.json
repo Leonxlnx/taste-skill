@@ -1,6 +1,6 @@
 {
   "name": "taste-skill",
-  "description": "tasteskill 2.5.1: professional company websites at the figma.com and x.ai level, checked in a real browser.",
+  "description": "Taste Skill 2.6 helps agents design and review original websites, landing pages, portfolios and working web dashboards. It gives one design experiment drawn from the brief, then checks the result in a local browser. Existing kit builds retain their full workflow.",
   "owner": {
     "name": "leonxlnx",
     "email": "hello@tasteskill.dev"
@@ -8,10 +8,10 @@
   "plugins": [
     {
       "name": "taste-skill",
-      "description": "tasteskill 2.5.1: professional company websites at the figma.com and x.ai level, with one section per screen, real photographs, real product UI, effects kept for tech and gaming pages, and a real-browser checker and finish gate.",
-      "version": "2.5.1",
+      "description": "Taste Skill 2.6 helps agents design and review original websites, landing pages, portfolios and working web dashboards. It gives one design experiment drawn from the brief, then checks the result in a local browser. Existing kit builds retain their full workflow.",
+      "version": "2.6.0",
       "source": "./",
-      "skills": ["./skills/taste-skill"],
+      "skills": ["./skills/taste-skill", "./skills/taste-copywriting"],
       "author": {
         "name": "leonxlnx",
         "email": "hello@tasteskill.dev"

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-careers-pill-filter-counted-groups</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-careers-pill-filter-counted-groups: the heading at the left and a row of department pills at the right (all,
+   then one per department with its count); under it the roles in groups, each group headed by its name and a count,
+   then its roles as rows across the whole grid: the underlined title (columns 1 to 6), a pin with the place (7 to
+   10), the hours (11 and 12). A pill shows one group and hides the others (buttons with aria-pressed; without script
+   every group shows). Rows are parted by space and the title's underline darkens under the pointer; one rule stands
+   over each group. On a phone the pills run in one row that scrolls sideways and a role is its title over the place
+   and the hours. */
+[data-pattern="sec-careers-pill-filter-counted-groups"] {
+  & .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s-6); margin-bottom: var(--head-gap); }
+  & h2 { max-width: 12ch; }
+  & .pills { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  & .pills button { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--s-4); border: 0; border-radius: 44px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
+  & .pills button span { color: var(--muted); font-weight: 400; transition: color var(--m-state) var(--m-ease); }
+  & .pills button:hover { background: color-mix(in oklab, var(--surface) 90%, var(--ink)); }
+  & .pills button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  & .pills button[aria-pressed="true"] span { color: inherit; opacity: .7; }
+  & .pills button:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+  & .group { padding-block: var(--s-6) var(--s-7); border-top: 1px solid var(--line-strong); }
+  & .group[hidden] { display: none; }
+  & .gname { display: flex; align-items: baseline; gap: var(--s-3); margin-bottom: var(--s-4); }
+  & .gname h3 { font-size: var(--t-h3); margin: 0; }
+  & .gname span { color: var(--muted); font-size: var(--t-small); }
+  & .group ul { margin: 0; padding: 0; list-style: none; }
+  & .group a { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: stretch; padding-block: var(--s-3); color: inherit; text-decoration: none; }
+  & .group a > * { display: flex; align-items: center; }
+  & .group a > b { grid-column: 1 / span 6; }
+  & .group a > .at { grid-column: 7 / span 4; }
+  & .group a > .hrs { grid-column: 11 / span 2; }
+  & .group a:focus-visible { outline: 2px solid var(--action); outline-offset: 4px; border-radius: var(--r-md); }
+  & .group b { font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: var(--line-strong); transition: text-decoration-color var(--m-state) var(--m-ease); }
+  & .group a:hover b { text-decoration-color: currentColor; }
+  & .at { gap: var(--s-2); color: var(--muted); }
+  & .at svg { width: 16px; height: 16px; flex: none; }
+  & .hrs { color: var(--muted); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-careers-pill-filter-counted-groups"] .head { display: grid; justify-content: stretch; }
+  [data-pattern="sec-careers-pill-filter-counted-groups"] .pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); scroll-padding-inline: var(--gut); }
+  [data-pattern="sec-careers-pill-filter-counted-groups"] .pills button { flex: none; }
+  [data-pattern="sec-careers-pill-filter-counted-groups"] .group a { grid-template-columns: minmax(0, 1fr) 6.5em; row-gap: 2px; }
+  [data-pattern="sec-careers-pill-filter-counted-groups"] .group a > b { grid-column: 1 / -1; }
+  [data-pattern="sec-careers-pill-filter-counted-groups"] .group a > .at { grid-column: 1; }
+  [data-pattern="sec-careers-pill-filter-counted-groups"] .group a > .hrs { grid-column: 2; }
+  [data-pattern="sec-careers-pill-filter-counted-groups"] .at, [data-pattern="sec-careers-pill-filter-counted-groups"] .hrs { font-size: var(--t-small); }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="jobs" data-pattern="sec-careers-pill-filter-counted-groups" class="brand-sw ground-base">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="cpf-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.500-5.800-6.500-11a6.500 6.500 0 0 1 13 0c0 5.200-6.500 11-6.500 11Z"/><circle cx="12" cy="10" r="2.300"/></symbol>
+  </svg>
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Ride or plan with us</h2>
+      <div class="pills" role="group" aria-label="Show roles by department" data-reveal="up">
+        <button type="button" aria-pressed="true" data-show="all">All <span>9</span></button>
+        <button type="button" aria-pressed="false" data-show="drivers">Drivers <span>4</span></button>
+        <button type="button" aria-pressed="false" data-show="depot">Depot <span>2</span></button>
+        <button type="button" aria-pressed="false" data-show="office">Office <span>3</span></button>
+      </div>
+    </div>
+    <div class="groups" data-reveal="up" aria-live="polite">
+      <div class="group" data-group="drivers">
+        <div class="gname"><h3>Drivers</h3><span>4 open</span></div>
+        <ul>
+          <li><a href="#jobs"><b>Evening van driver</b><span class="at"><svg aria-hidden="true"><use href="#cpf-pin"/></svg>Utrecht depot</span><span class="hrs">Part time</span></a></li>
+          <li><a href="#jobs"><b>Cargo bike courier</b><span class="at"><svg aria-hidden="true"><use href="#cpf-pin"/></svg>Amsterdam West</span><span class="hrs">Full time</span></a></li>
+          <li><a href="#jobs"><b>Cargo bike courier</b><span class="at"><svg aria-hidden="true"><use href="#cpf-pin"/></svg>Rotterdam Noord</span><span class="hrs">Full time</span></a></li>
+          <li><a href="#jobs"><b>Weekend van driver</b><span class="at"><svg aria-hidden="true"><use href="#cpf-pin"/></svg>Utrecht depot</span><span class="hrs">Weekends</span></a></li>
+        </ul>
+      </div>
+      <div class="group" data-group="depot">
+        <div class="gname"><h3>Depot</h3><span>2 open</span></div>
+        <ul>
+          <li><a href="#jobs"><b>Shift lead, early</b><span class="at"><svg aria-hidden="true"><use href="#cpf-pin"/></svg>Utrecht depot</span><span class="hrs">Full time</span></a></li>
+          <li><a href="#jobs"><b>Sorter</b><span class="at"><svg aria-hidden="true"><use href="#cpf-pin"/></svg>Amsterdam West</span><span class="hrs">Part time</span></a></li>
+        </ul>
+      </div>
+      <div class="group" data-group="office">
+        <div class="gname"><h3>Office</h3><span>3 open</span></div>
+        <ul>
+          <li><a href="#jobs"><b>Route planner</b><span class="at"><svg aria-hidden="true"><use href="#cpf-pin"/></svg>Utrecht</span><span class="hrs">Full time</span></a></li>
+          <li><a href="#jobs"><b>Customer support, Dutch and English</b><span class="at"><svg aria-hidden="true"><use href="#cpf-pin"/></svg>Utrecht or home</span><span class="hrs">Full time</span></a></li>
+          <li><a href="#jobs"><b>Fleet mechanic</b><span class="at"><svg aria-hidden="true"><use href="#cpf-pin"/></svg>Utrecht depot</span><span class="hrs">Full time</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+(() => {
+  const sec = document.querySelector('[data-pattern="sec-careers-pill-filter-counted-groups"]');
+  const pills = [...sec.querySelectorAll('.pills button')], groups = [...sec.querySelectorAll('.group')];
+  pills.forEach(p => p.addEventListener('click', () => {
+    pills.forEach(q => q.setAttribute('aria-pressed', String(q === p)));
+    groups.forEach(g => { g.hidden = p.dataset.show !== 'all' && g.dataset.group !== p.dataset.show; });
+  }));
+})();
+</script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

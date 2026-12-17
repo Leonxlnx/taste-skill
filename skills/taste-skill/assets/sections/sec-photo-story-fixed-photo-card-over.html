@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-photo-story-fixed-photo-card-over</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-photo-story-fixed-photo-card-over: one photograph that holds still while the words pass over it. A full-bleed
+   photograph sticks to the screen for a little over one screen of scroll (CSS sticky, so it holds without script too)
+   under a flat dark wash on its upper left; over it first a very large two-line headline in white in columns 1 to 7,
+   then, a screen later, a light card in columns 8 to 12 with a title, two lines and one button. Both scroll by
+   while the picture stays, then the picture leaves with the section. Only with the scroll-over: the same card standing
+   still on a photograph is the overused hero. On a phone nothing holds: the photograph is a 4:5 band, the headline and
+   the card's words follow it on the page ground. */
+main > section[data-pattern="sec-photo-story-fixed-photo-card-over"] { padding-block: 0; }
+[data-pattern="sec-photo-story-fixed-photo-card-over"] {
+  & .bed { position: sticky; top: 0; height: var(--vh100, 100svh); overflow: clip; }
+  & .bed img { width: 100%; height: 100%; object-fit: cover; }
+  & .bed::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgb(14 11 9 / .72) 0%, rgb(14 11 9 / .3) 46%, rgb(14 11 9 / .1) 100%); }
+  & .over { position: relative; z-index: 1; margin-top: calc(-1 * var(--vh100, 100svh)); padding-block: 18vh 28vh; }
+  & .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  & h2 { grid-column: 1 / span 7; font-size: clamp(56px, 7.2vw, 112px); line-height: .96; letter-spacing: var(--display-tracking); color: #fff; max-width: 12ch; }
+  & .note { grid-column: 8 / -1; margin-top: 92vh; display: grid; gap: var(--s-4); padding: var(--s-7); border-radius: var(--r-lg); background: var(--bg); }
+  & .note h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(28px, 2.4vw, 34px); line-height: 1.1; letter-spacing: var(--display-tracking); }
+  & .note p { color: var(--muted); }
+  & .note .btn-row { margin-top: var(--s-4); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-photo-story-fixed-photo-card-over"] {
+    & .bed { position: relative; height: auto; aspect-ratio: 4 / 5; }
+    & .bed::after { display: none; }
+    & .over { margin-top: 0; padding-block: var(--s-7) var(--padb); }
+    & .grid12 { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-8); }
+    & h2 { grid-column: 1; font-size: clamp(44px, 12vw, 64px); color: var(--ink); }
+    & .note { grid-column: 1; margin-top: 0; padding: var(--s-6) 0 0; background: none; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-photo-story-fixed-photo-card-over" class="brand-product ground-base">
+  <div class="bed"><img src="../photos/img/m130857602-1800.webp" alt="A heavy anvil wrapped in a chain on an oak block in a brick-floored forge" loading="lazy"></div>
+  <div class="over">
+    <div class="wrap"><div class="grid12">
+      <h2 data-reveal="lines">Forged, never stamped</h2>
+      <div class="note" data-reveal="up">
+        <h3>One knife, three days</h3>
+        <p>Each blade is heated, hammered and ground by the same smith in our forge in Sheffield. His initials are on the tang.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#knives">See the knives</a></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

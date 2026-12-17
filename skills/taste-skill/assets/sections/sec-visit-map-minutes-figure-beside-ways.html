@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-visit-map-minutes-figure-beside-ways</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-visit-map-minutes-figure-beside-ways: how far the place is, as one number. Columns 1 to 7 hold the heading, and the heading is the nearest
+   distance: the minutes as one very large light figure, the words saying how and from where under it. Columns 8 to
+   12 hold the street, then the other ways as three rows on a quiet fill (one icon from the kit's set, the way and
+   from where, the minutes at the right edge at the stat size), then the two actions. No map and no picture: the
+   figure is the section's picture. At 390 the figure stands first at 120px, the rows and the actions under it. */
+[data-pattern="sec-visit-map-minutes-figure-beside-ways"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-8) var(--gutter); align-items: start; }
+  & h2 { grid-column: 1 / span 7; margin: 0; display: grid; gap: var(--s-5); font-size: clamp(28px, 2.6vw, 40px); font-weight: 400; }
+  & .big { display: block; font: 300 clamp(160px, 20vw, 288px)/0.9 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  & .big i { font-style: normal; color: var(--muted); }
+  & .side { grid-column: 8 / -1; display: grid; gap: var(--s-7); justify-items: start; }
+  & address { font-style: normal; display: grid; gap: var(--s-1); }
+  & address b { font-size: var(--t-lead); font-weight: 500; }
+  & address span { color: var(--muted); }
+  & .ways { justify-self: stretch; display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+  & .way { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--s-4); align-items: center; padding: 18px 24px; border-radius: var(--r-md); background: color-mix(in oklab, var(--ink) 5%, var(--bg)); }
+  & .way svg { width: 24px; height: 24px; color: var(--muted); }
+  & .way p { color: var(--muted); }
+  & .way p b { display: block; font-weight: 500; color: var(--ink); }
+  & .way .t-stat { font-weight: 300; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  & .way .t-stat small { margin-left: 6px; font-family: var(--font-text); font-size: var(--t-small); letter-spacing: 0; color: var(--muted); }
+  & .acts { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-visit-map-minutes-figure-beside-ways"] {
+    & h2, & .side { grid-column: 1 / -1; }
+    & .cols { row-gap: 56px; }
+    & .big { font-size: clamp(104px, 15vw, 160px); }
+  }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-visit-map-minutes-figure-beside-ways"] {
+    & h2 { font-size: 24px; gap: var(--s-4); }
+    & .big { font-size: 112px; }
+    & .cols { row-gap: 48px; }
+    & .side { gap: var(--s-6); }
+    & .way { padding: 16px 20px; }
+    & .acts { justify-self: stretch; display: grid; }
+    & .acts .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-visit-map-minutes-figure-beside-ways" class="brand-place ground-base">
+  <div class="wrap"><div class="cols">
+    <h2 data-reveal="up"><span class="big">4 <i>min</i></span> on foot from the central station</h2>
+    <div class="side" data-reveal="up">
+      <address><b>Møllergata, by the old mill</b><span>The green door between the bakery and the bookshop</span></address>
+      <ul class="ways" role="list">
+        <li class="way"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="16" x="4" y="3" rx="2"/><path d="M4 11h16m-8-8v8m-4 8l-2 3m12 0l-2-3m-8-4h.01M16 15h.01"/></svg><p><b>By tram</b>lines 11 and 12 stop at the door</p><span class="t-stat">2<small>min</small></span></li>
+        <li class="way"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3l4-3l2 3h2"/></svg><p><b>By bicycle</b>from the university, racks in the yard</p><span class="t-stat">9<small>min</small></span></li>
+        <li class="way"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 8l-2 2l-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10L3 8m4 6h.01M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2m14-2v2"/></svg><p><b>By car</b>from the airport, parking under the square</p><span class="t-stat">25<small>min</small></span></li>
+      </ul>
+      <p class="acts"><a class="btn btn--primary" href="#directions">Get directions</a><a class="btn btn--secondary" href="tel:+12125550134">Call us</a></p>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-pricing-rendered-membership-cards</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-pricing-rendered-membership-cards: two plans shown as the cards a member carries. The heading and one line on
+   the left; under them one row on the twelve columns: the first plan's name, price, three points and button on
+   columns 1 to 3, the two cards themselves (credit-card ratio, drawn in HTML: the house's name, what the card is,
+   the holder and a number; the ten-visit card shows its ten punches, three used) overlapping on columns 4 to 9,
+   straight (nothing turns on a quiet page), one high on the left, one low on the right, and the second plan on
+   columns 10 to 12. Hovering or focusing a plan or its card lifts that card 8px and brings it to the front
+   (transform only, 280ms). On tablet the cards over the two plans; on a phone the cards first, then the plans. Fits a gym, a pool, a library, a members' club, a transit pass: two plans a member holds. */
+[data-pattern="sec-pricing-rendered-membership-cards"] {
+  & .head { display: grid; gap: var(--s-2); max-width: 36rem; }
+  & .head p { font-size: var(--t-lead); line-height: 1.5; color: var(--muted); }
+  & .deal { margin-top: var(--head-gap); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+  & .plan { grid-column: span 3; display: grid; gap: var(--s-3); align-content: center; }
+  & .plan:last-child { grid-column: 10 / -1; }
+  & .plan h3 { font-size: var(--t-h3); }
+  & .plan .price { display: flex; align-items: baseline; gap: var(--s-2); }
+  & .plan .price b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: 48px; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+  & .plan .price span { color: var(--muted); }
+  & .plan ul { display: grid; gap: var(--s-2); margin-top: var(--s-2); }
+  & .plan li { display: flex; gap: var(--s-3); }
+  & .plan li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: calc(.775em - 3px); background: currentColor; }
+  & .plan .btn { justify-self: start; margin-top: var(--s-4); }
+  & .cards { grid-column: 4 / span 6; position: relative; aspect-ratio: 1.36; }
+  & .mc { position: absolute; width: 68%; aspect-ratio: 1.586; display: grid; grid-template-rows: auto 1fr auto; padding: var(--s-5); border-radius: var(--r-lg); box-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 18px 36px -12px rgb(0 0 0 / .28); transition: translate 280ms var(--m-out-ease, cubic-bezier(.16, 1, .3, 1)); }
+  & .mc--a { left: 0; top: 6%; z-index: 1; background: var(--bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px rgb(0 0 0 / .12), 0 18px 36px -12px rgb(0 0 0 / .28); }
+  & .mc--b { right: 0; bottom: 6%; z-index: 2; background: var(--p-accent); color: var(--p-accent-ink); }
+  & .mc .top { display: flex; justify-content: space-between; align-items: start; font-weight: 500; }
+  & .mc .top svg { flex: none; }
+  & .mc .kind { align-self: center; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(22px, 2.2vw, 30px); line-height: 1.1; }
+  & .mc .foot { display: flex; justify-content: space-between; align-items: end; gap: var(--s-3); font-size: var(--t-small); }
+  & .mc--a .foot { justify-content: start; gap: var(--s-4); }
+  & .mc .foot span { opacity: .8; font-variant-numeric: tabular-nums; }
+  & .punch { display: grid; grid-template-columns: repeat(5, 18px); gap: 8px; }
+  & .punch i { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; opacity: .55; }
+  & .punch i.u { background: currentColor; opacity: 1; box-shadow: none; }
+  &:has(.plan--a:hover) .mc--a, & .mc--a:hover, &:has(.plan--a:focus-within) .mc--a { z-index: 3; translate: 0 -8px; }
+  &:has(.plan--b:hover) .mc--b, & .mc--b:hover, &:has(.plan--b:focus-within) .mc--b { translate: 0 -8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sec-pricing-rendered-membership-cards"] .mc { transition: none; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-pricing-rendered-membership-cards"] .deal { row-gap: var(--s-7); }
+  [data-pattern="sec-pricing-rendered-membership-cards"] .cards { grid-column: 1 / -1; grid-row: 1; width: min(100%, 560px); justify-self: center; }
+  [data-pattern="sec-pricing-rendered-membership-cards"] .plan, [data-pattern="sec-pricing-rendered-membership-cards"] .plan:last-child { grid-column: span 6; grid-row: 2; align-content: start; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-pricing-rendered-membership-cards"] .deal { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); }
+  [data-pattern="sec-pricing-rendered-membership-cards"] .plan, [data-pattern="sec-pricing-rendered-membership-cards"] .plan:last-child { grid-column: 1; grid-row: auto; }
+  [data-pattern="sec-pricing-rendered-membership-cards"] .cards { grid-row: auto; order: -1; aspect-ratio: 1; }
+  [data-pattern="sec-pricing-rendered-membership-cards"] .mc { width: 82%; padding: var(--s-4); }
+  [data-pattern="sec-pricing-rendered-membership-cards"] .mc--a { top: 0; }
+  [data-pattern="sec-pricing-rendered-membership-cards"] .mc--b { bottom: 0; }
+  [data-pattern="sec-pricing-rendered-membership-cards"] .punch { grid-template-columns: repeat(5, 14px); gap: 6px; }
+  [data-pattern="sec-pricing-rendered-membership-cards"] .punch i { width: 14px; height: 14px; }
+  [data-pattern="sec-pricing-rendered-membership-cards"] .plan .btn { justify-self: stretch; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-pricing-rendered-membership-cards" class="brand-service ground-surface">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Climb when you like, or every week</h2>
+      <p data-reveal="up">Shoes and chalk are free on both cards.</p>
+    </div>
+    <div class="deal" data-reveal="stagger">
+      <div class="plan plan--a">
+        <h3>Ten visits</h3>
+        <p class="price"><b>€160</b><span>for ten</span></p>
+        <ul><li>Any day, any time we are open</li><li>Share it with a friend</li><li>Valid for a year</li></ul>
+        <a class="btn btn--secondary" href="#ten">Buy ten visits</a>
+      </div>
+      <div class="cards" role="img" aria-label="Two Blokhal cards: a ten-visit card with three visits used, and a membership card in the name of Ines Albers">
+        <div class="mc mc--a" aria-hidden="true">
+          <div class="top">Blokhal Nordhavn<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></div>
+          <div class="kind">Ten visits</div>
+          <div class="foot"><span class="punch"><i class="u"></i><i class="u"></i><i class="u"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>7 left</span></div>
+        </div>
+        <div class="mc mc--b" aria-hidden="true">
+          <div class="top">Blokhal Nordhavn<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></div>
+          <div class="kind">Member</div>
+          <div class="foot"><b>Ines Albers</b><span>No. 04182</span></div>
+        </div>
+      </div>
+      <div class="plan plan--b">
+        <h3>Membership</h3>
+        <p class="price"><b>€62</b><span>a month</span></p>
+        <ul><li>Climb as often as you like</li><li>Two classes a month</li><li>Cancel with a month’s notice</li></ul>
+        <a class="btn btn--primary" href="#member">Become a member</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

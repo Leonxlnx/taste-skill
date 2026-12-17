@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-careers-full-photo-one-line</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-careers-full-photo-one-line: the whole section is one photograph of the place people would work in, edge to
+   edge and about a screen tall. One line sits on the pale top of the frame, at the left: the word careers and, in the
+   quiet ink, how many roles are open; one link under it. Nothing else. The frame is a bright room, so the line is set
+   in the ink on the calm wall and ceiling, helped by a short veil of the page's ground from the top; the tables and
+   chairs fill the lower half untouched. The photograph settles from 104% to 100% as it enters. On a phone the frame
+   is cropped to the long table and the line keeps its place at the top. */
+[data-pattern="sec-careers-full-photo-one-line"] { position: relative; --padt: var(--s-10); --padb: var(--s-10); min-height: min(100svh, 860px); display: grid; align-items: start; overflow: clip; isolation: isolate;
+  & figure { position: absolute; inset: 0; margin: 0; z-index: -1; }
+  & figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+  & figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in oklab, var(--bg) 70%, transparent), color-mix(in oklab, var(--bg) 30%, transparent) 30%, transparent 48%); }
+  & .wrap { gap: var(--s-5); align-items: flex-start; }
+  & h2 { font-size: clamp(30px, 3.1vw, 44px); line-height: 1.15; max-width: none; margin: 0; }
+  & h2 span { color: var(--muted); }
+  & .wrap > .link { margin-top: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.m-live [data-pattern="sec-careers-full-photo-one-line"] figure.m-rv img { transition: scale 1400ms var(--m-out-ease); }
+  html.m-live [data-pattern="sec-careers-full-photo-one-line"] figure.m-rv:not(.is-in) img { scale: 1.04; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-careers-full-photo-one-line"] { min-height: 640px; --padt: var(--s-8); }
+  [data-pattern="sec-careers-full-photo-one-line"] figure img { object-position: 38% 60%; }
+  [data-pattern="sec-careers-full-photo-one-line"] figure::after { background: linear-gradient(180deg, color-mix(in oklab, var(--bg) 80%, transparent), color-mix(in oklab, var(--bg) 40%, transparent) 35%, transparent 55%); }
+  [data-pattern="sec-careers-full-photo-one-line"] h2 span { display: block; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="careers" data-pattern="sec-careers-full-photo-one-line" class="brand-sw ground-base">
+  <figure data-reveal="fade"><img src="../photos/img/m61684729-2400.webp" srcset="../photos/img/m61684729-1200.webp 1200w, ../photos/img/m61684729-2400.webp 2400w" sizes="(max-width: 639px) 1000px, 100vw" alt="Long tables and black chairs in a bright loft office" loading="lazy"></figure>
+  <div class="wrap">
+    <h2 data-reveal="lines">Careers. <span>Six open roles in Rotterdam.</span></h2>
+    <a class="link" href="#careers" data-reveal="up">See the roles</a>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

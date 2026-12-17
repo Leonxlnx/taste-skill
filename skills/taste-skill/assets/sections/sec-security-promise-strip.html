@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-security-promise-strip</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-security-promise-strip: a shop's trust in one row. On a surface band with the thin spacing: four promises side
+   by side on the page grid, each a line icon at the left of two lines (the promise in the ink, its condition in the
+   quiet ink). No heading shows (it is there for screen readers), no boxes, no rules. Two by two under 1024, and on a
+   phone four rows with the icons in one column. */
+[data-pattern="sec-security-promise-strip"] { --padt: var(--thin-side); --padb: var(--thin-side);
+  & h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  & .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); margin: 0; padding: 0; list-style: none; }
+  & .row li { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: var(--s-4); align-items: start; }
+  & .row svg { width: 28px; height: 28px; grid-row: 1 / span 2; margin-top: 2px; }
+  & .row b { font-weight: 500; }
+  & .row span { color: var(--muted); font-size: var(--t-small); margin-top: 2px; }
+}
+@media (max-width: 1023px) { [data-pattern="sec-security-promise-strip"] .row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { [data-pattern="sec-security-promise-strip"] .row { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } }
+</style>
+</head>
+<body>
+<main>
+<section id="promises" data-pattern="sec-security-promise-strip" class="brand-sw ground-surface">
+  <div class="wrap">
+    <h2>What every order comes with</h2>
+    <ul class="row" data-reveal="stagger">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><b>Free delivery over 60 euros</b><span>Two to four working days in the EU</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.500V8.500h4"/></svg><b>30 days to send it back</b><span>A prepaid label in every parcel</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.500c0 4.5 3 8 7.5 9.5 4.5-1.5 7.5-5 7.5-9.500V6Z"/><path d="m9 12 2.2 2.200L15.2 10"/></svg><b>Ten-year repair promise</b><span>Zips, seams and buckles, mended free</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2"/><path d="M3 10.500h18M7 15h3"/></svg><b>Pay the way you like</b><span>Card, bank transfer or in three parts</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

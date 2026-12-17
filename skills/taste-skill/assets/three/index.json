@@ -1,0 +1,171 @@
+{
+  "about": "Three.js pieces made from code (lathe, extrude, heightfields, instancing, small shaders; no model files, no image textures). Runtime assets/three/kit.js loads the vendored Three.js r170 (vendor/three.module.min.js, MIT, about 690 KB raw, 171 KB gzipped) only when a piece comes near the screen. Rules: references/three.md.",
+  "runtime": {
+    "js": "assets/three/kit.js",
+    "css": "assets/three/kit.css",
+    "three": "assets/three/vendor/three.module.min.js",
+    "poster": "scripts/three-poster.mjs",
+    "extraJsKB": 690
+  },
+  "pieces": [
+    {
+      "id": "product-turn",
+      "kinds": [
+        "product",
+        "food and drink",
+        "beauty",
+        "ceramics",
+        "craft"
+      ],
+      "shows": "the one product at full height, turning as the page scrolls: a 500 ml glass bottle with the oil inside and a wrapped paper label, a 330 ml printed can, a 50 ml frosted glass jar, a glazed vase",
+      "beats": [
+        "hero",
+        "turn"
+      ],
+      "needs": [
+        "a product with one of these shapes",
+        "its name for the label"
+      ],
+      "options": [
+        "shape",
+        "material",
+        "color",
+        "label",
+        "sub",
+        "turn",
+        "idle",
+        "drag",
+        "fill",
+        "shift",
+        "tilt",
+        "start",
+        "clear",
+        "views",
+        "centre"
+      ],
+      "weight": {
+        "calls": "2-9",
+        "triangles": "39k-92k",
+        "textureMB": 6
+      },
+      "cost": "low; glass adds one transmission pass"
+    },
+    {
+      "id": "thrown-piece",
+      "kinds": [
+        "pottery",
+        "ceramics",
+        "stoneware",
+        "porcelain",
+        "handmade goods",
+        "turned wood",
+        "glass"
+      ],
+      "shows": "a wheel-thrown bowl, plate, cup or vase made in code, pinned over a track: the lump of clay rises into the form on a turning wheel, the wheel goes, the glaze climbs from the wax line to the rim, the glazes change; speckled stoneware and procedural glazes (white, celadon, amber, tenmoku, black or palette colours)",
+      "beats": [
+        "pinned track",
+        "how it is made",
+        "hero"
+      ],
+      "needs": [
+        "the maker's shapes (bowl, plate, cup, vase, or a profile in cm)",
+        "the glazes they use, two to four"
+      ],
+      "options": [
+        "shape",
+        "points",
+        "glazes",
+        "clay",
+        "fill",
+        "shift",
+        "tilt",
+        "seed",
+        "centre",
+        "views"
+      ],
+      "weight": {
+        "calls": "5-7",
+        "triangles": "73k",
+        "textureMB": 4
+      },
+      "cost": "low per frame on a GPU; the glaze shader is per pixel, so a full-screen still on the CPU takes about a second"
+    },
+    {
+      "id": "terrain-flyover",
+      "kinds": [
+        "place",
+        "travel",
+        "outdoor",
+        "event on a route",
+        "estate"
+      ],
+      "shows": "a relief model of the place in the page's colours with contour lines and the route drawn up to its head; the camera rides the route and HTML labels name the places on it",
+      "beats": [
+        "hero",
+        "pinned track"
+      ],
+      "needs": [
+        "a real route or a valley the story crosses",
+        "two to four named places on it"
+      ],
+      "options": [
+        "seed",
+        "relief",
+        "contour",
+        "route",
+        "fly",
+        "height",
+        "sun",
+        "color",
+        "line"
+      ],
+      "weight": {
+        "calls": 2,
+        "triangles": "81k",
+        "textureMB": 5
+      },
+      "cost": "low per frame; about 150 ms of CPU once to build"
+    },
+    {
+      "id": "exploded-assembly",
+      "kinds": [
+        "device",
+        "hardware",
+        "tool",
+        "repairable product"
+      ],
+      "shows": "a round device that comes apart along its axis and back together over a pinned track, with HTML labels beside its parts",
+      "beats": [
+        "pinned track",
+        "how it is made"
+      ],
+      "needs": [
+        "a device whose inside is the argument",
+        "names for three to six parts"
+      ],
+      "options": [
+        "color",
+        "metal",
+        "spread",
+        "turn",
+        "hold",
+        "shift",
+        "tilt"
+      ],
+      "weight": {
+        "calls": 27,
+        "triangles": "71k",
+        "textureMB": 4
+      },
+      "cost": "medium (the diffuser's transmission)"
+    }
+  ],
+  "notMade": {
+    "room-walk": "a camera through rooms needs real plans to look like a real place; cut",
+    "lit-mark": "page-font type traced into extruded shapes; not built",
+    "material-closeup": "not built",
+    "flow-ribbon": "not built",
+    "light-bars": "not built",
+    "data-globe": "not built"
+  }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>close-two-links-joined-by-or</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style>
+/* the demo only: a plain section before the close, standing in for the page's last content section */
+.demo-before .wrap.grid { align-items: center; row-gap: var(--s-7); }
+.demo-before .demo-text { grid-column: 1 / span 5; }
+.demo-before .demo-text p { margin-top: var(--s-4); max-width: 40ch; color: var(--muted); font-size: var(--t-lead); }
+.demo-before figure { grid-column: 7 / -1; margin: 0; aspect-ratio: 3 / 2; border-radius: var(--r-lg); overflow: hidden; }
+.demo-before figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 1023px) { .demo-before :is(.demo-text, figure) { grid-column: 1 / -1; } }
+</style>
+<style data-part>
+/* close-two-links-joined-by-or: the quietest close, for a place or a small maker with two equal ways in. On its own
+   ground after the last section, centred: the brand's mark, small, then one line in the heading's face and size (one
+   line at 1440, balanced into two below) made of two underlined links joined by the word "or", the main way first, and
+   one line of terms under it. Nothing else: no button, no picture. The underlines thicken under the pointer; the
+   heading rises by line, the mark and the terms fade up. On a phone the same at the phone's heading size. */
+[data-part="close-two-links-joined-by-or"] {
+  text-align: center;
+  & .col { width: min(100%, 720px); margin-inline: auto; display: flex; flex-direction: column; align-items: center; }
+  & .brand-mark { display: block; width: 48px; height: 48px; color: var(--ink); margin-bottom: var(--s-6); }
+  & h2 { max-width: 32ch; margin: 0 auto; text-wrap: balance; }
+  & h2 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; text-decoration-color: color-mix(in oklab, var(--ink) 45%, transparent); transition: text-decoration-color var(--m-out) var(--m-ease), text-decoration-thickness var(--m-out) var(--m-ease); }
+  & h2 a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; transition-duration: var(--m-in); }
+  & h2 .or { color: var(--muted); }
+  & .terms { margin-top: var(--s-6); color: var(--muted); max-width: 56ch; }
+}
+@media (max-width: 639px) {
+  [data-part="close-two-links-joined-by-or"] {
+    & .brand-mark { width: 40px; height: 40px; margin-bottom: var(--s-5); }
+    & .terms { margin-top: var(--s-5); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="demo-before brand-product ground-base">
+  <div class="wrap grid">
+    <div class="demo-text">
+      <h2 data-reveal="lines">Roasted on Monday, poured by Tuesday</h2>
+      <p data-reveal="up">Every bag on the shelf left the drum this week. The bar pours the same beans you take home.</p>
+    </div>
+    <figure data-reveal="clip"><img src="../photos/img/m61713130-1200.webp" alt="Two hands holding a heap of freshly roasted coffee beans" width="1200" height="800" loading="lazy"></figure>
+  </div>
+</section>
+<section data-part="close-two-links-joined-by-or" data-align="centre" class="brand-product ground-surface">
+  <div class="wrap"><div class="col">
+    <svg class="brand-mark" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="Halden Coffee" data-reveal="up"><path d="M3 21C3 10 10 3 21 3c0 11-7 18-18 18z"/></svg>
+    <h2 data-reveal="lines"><a href="#visit">Come by the bar</a> <span class="or">or</span> <a href="#shop">have beans sent</a></h2>
+    <p class="terms" data-reveal="up">The bar opens daily at 7:30. Beans ship every Tuesday.</p>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

@@ -38,7 +38,8 @@ export default function mount(root, opts = {}) {
   if (!pivot) {   // the straight letter nearest the middle
     const t = line.textContent; let best = -1, bd = 1e9;
     for (let i = 0; i < t.length; i++) if ('lI|1'.includes(t[i]) && Math.abs(i - t.length / 2) < bd) { bd = Math.abs(i - t.length / 2); best = i; }
-    if (best >= 0) { line.innerHTML = `${t.slice(0, best)}<span class="lbf__pivot">${t[best]}</span>${t.slice(best + 1)}`; pivot = line.querySelector('.lbf__pivot'); }
+    // the line's text as text nodes around the pivot's span, never parsed as HTML (an escaped "<img onerror>" in it stays text)
+    if (best >= 0) { pivot = document.createElement('span'); pivot.className = 'lbf__pivot'; pivot.textContent = t[best]; line.replaceChildren(t.slice(0, best), pivot, t.slice(best + 1)); }
   }
   const stem = document.createElement('div'); stem.className = 'lbf__stem'; stem.setAttribute('aria-hidden', 'true');
   let geo = null;

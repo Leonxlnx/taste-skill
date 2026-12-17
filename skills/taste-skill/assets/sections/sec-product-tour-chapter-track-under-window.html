@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-product-tour-chapter-track-under-window</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-product-tour-chapter-track-under-window: a product tour played like a film with chapters. On the dark ground the
+   h2 stands in columns 1 to 6 and one line in columns 8 to 12; under them one app window across the wrap, and under the
+   window its chapter track: a play button, then one segment per chapter, as wide as the chapter is long, each a 3px bar
+   with the chapter's name and a short note under it. The segments are system.js tabs (a click, the arrows, Home, End);
+   the window's body swaps with a 180ms fade. With motion on, the open segment's bar fills over its own length and the
+   tour moves on when it is full, the passed segments stay full; it holds under the pointer, in focus, off the screen and
+   after the pause button. Reduced motion and no script: plain tabs, the first chapter shown, every note in view.
+   On a phone the window keeps its body at reading size and the track becomes two rows of two. */
+[data-pattern="sec-product-tour-chapter-track-under-window"] {
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; margin-bottom: var(--head-gap); }
+  & h2 { grid-column: 1 / span 6; text-wrap: balance; }
+  & .head p { grid-column: 8 / -1; color: var(--muted); font-size: var(--t-lead); }
+  & .ui { display: grid; grid-template-rows: auto 1fr; border-radius: var(--r-md); background: var(--surface); box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 10%, transparent); overflow: clip; font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  & .ui .bar { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); min-height: 48px; padding: 0 var(--s-5); box-shadow: 0 1px 0 color-mix(in oklab, var(--ink) 9%, transparent); color: var(--muted); }
+  & .ui .bar b { color: var(--ink); font-weight: 600; }
+  & .views { padding: var(--s-6) var(--s-6) var(--s-7); }
+  & .view { display: grid; align-content: start; gap: var(--s-2); }
+  & .dim { color: var(--muted); }
+  & .week { display: grid; grid-template-columns: 112px repeat(7, minmax(0, 1fr)); gap: 6px; }
+  & .week > span { display: flex; align-items: center; min-height: 52px; padding: 0 var(--s-3); border-radius: var(--r-sm); }
+  & .week .dn { min-height: 28px; color: var(--muted); }
+  & .week .sh { background: color-mix(in oklab, var(--ink) 8%, var(--surface)); }
+  & .week .on { background: var(--accent); color: var(--accent-ink); }
+  & .ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-5); max-width: 640px; padding: var(--s-5); border-radius: var(--r-sm); background: color-mix(in oklab, var(--ink) 6%, var(--surface)); }
+  & .ui .ask b { display: block; font-size: 15px; font-weight: 600; }
+  & .btns { display: flex; gap: var(--s-2); }
+  & .btns span { display: grid; place-items: center; min-height: 36px; padding: 0 var(--s-4); border-radius: 8px; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 16%, transparent); }
+  & .btns .go { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+  & .row { display: grid; grid-template-columns: minmax(0, 1.4fr) 1fr 1fr 120px; align-items: center; gap: var(--s-4); min-height: 52px; padding: 0 var(--s-4); border-radius: var(--r-sm); }
+  & .row:nth-child(even) { background: color-mix(in oklab, var(--ink) 5%, var(--surface)); }
+  & .row .st { justify-self: end; padding: 3px 10px; border-radius: 99px; background: color-mix(in oklab, var(--ink) 9%, var(--surface)); }
+  & .row .st.late { background: var(--accent); color: var(--accent-ink); }
+  & .ui .row.sum { font-weight: 600; }
+  & .player { position: relative; }
+  & .track { margin-top: var(--s-6); }
+  & .play { position: absolute; right: var(--s-4); bottom: var(--s-4); display: none; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--bg); color: var(--ink); cursor: pointer; transition: background-color var(--m-state) var(--m-ease); }
+  & .play:hover { background: color-mix(in oklab, var(--ink) 14%, var(--bg)); }
+  & .play svg { width: 16px; height: 16px; fill: currentColor; }
+  & .play .go, &.is-paused .play .stop { display: none; }
+  &.is-paused .play .go { display: block; }
+  & .chapters { display: grid; grid-template-columns: 8fr 5fr 5fr 7fr; column-gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+  & .chapters li { min-width: 0; }
+  & [role="tab"] { display: grid; gap: var(--s-3); width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: var(--t-card); font-weight: 500; text-align: left; cursor: pointer; transition: color var(--m-state) var(--m-ease); }
+  & [role="tab"]:hover, & [role="tab"][aria-selected="true"] { color: var(--ink); }
+  & [role="tab"]:focus-visible { outline: 2px solid var(--action); outline-offset: 4px; border-radius: 4px; }
+  & .seg { display: block; height: 3px; border-radius: 2px; background: color-mix(in oklab, var(--ink) 18%, transparent); overflow: hidden; }
+  & .seg i { display: block; height: 100%; background: var(--ink); transform-origin: 0 50%; scale: 0 1; }
+  & [aria-selected="true"] .seg i, & li:has(~ li [aria-selected="true"]) .seg i { scale: 1 1; }
+  & .chapters p { margin-top: var(--s-1); color: var(--muted); max-width: 28ch; }
+}
+html.m-live [data-pattern="sec-product-tour-chapter-track-under-window"] {
+  & .play { display: grid; }
+  & [aria-selected="true"] .seg i { animation: track-fill var(--d, 6s) linear both; }
+  &:is(:hover, :focus-within, .is-paused, .is-away) [aria-selected="true"] .seg i { animation-play-state: paused; }
+}
+@keyframes track-fill { from { scale: 0 1; } to { scale: 1 1; } }
+@media (max-width: 899px) {
+  [data-pattern="sec-product-tour-chapter-track-under-window"] {
+    & .head { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+    & :is(h2, .head p) { grid-column: 1; }
+    & .views { min-height: 0; padding: var(--s-4); }
+    & .week { grid-template-columns: 76px repeat(3, minmax(0, 1fr)); }
+    & .week .x { display: none; }
+    & .week > span { padding: 0 var(--s-2); min-height: 44px; }
+    & .ask { grid-template-columns: minmax(0, 1fr); }
+    & .row { grid-template-columns: minmax(0, 1fr) auto; }
+    & .row .opt { display: none; }
+    & .play { right: var(--s-3); bottom: var(--s-3); }
+    & .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); }
+    & .ui .bar span { display: none; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-product-tour-chapter-track-under-window" class="brand-sw ground-inverse">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">A week of shifts, start to payday</h2>
+      <p data-reveal="up">Rota plans the week, trades shifts, clocks people in and pays them.</p>
+    </div>
+    <div data-reveal="up">
+      <div class="player">
+      <div class="ui">
+        <p class="bar"><b>Lindgasse bakery</b><span>Week 50, 7 to 13 December</span></p>
+        <div class="views m-tab-stack">
+          <div class="view" id="ro-p1" role="tabpanel" aria-labelledby="ro-t1">
+            <div class="week" role="img" aria-label="The week's rota: four bakers, early shifts from Monday to Sunday, Chiara's Wednesday shift selected">
+              <span></span><span class="dn">Mon</span><span class="dn">Tue</span><span class="dn">Wed</span><span class="dn x">Thu</span><span class="dn x">Fri</span><span class="dn x">Sat</span><span class="dn x">Sun</span>
+              <span>Ana K.</span><span class="sh">04&ndash;12</span><span class="sh">04&ndash;12</span><span></span><span class="sh x">04&ndash;12</span><span class="sh x">04&ndash;12</span><span class="x"></span><span class="x"></span>
+              <span>Ben O.</span><span></span><span class="sh">06&ndash;14</span><span class="sh">06&ndash;14</span><span class="sh x">06&ndash;14</span><span class="x"></span><span class="sh x">05&ndash;13</span><span class="x"></span>
+              <span>Chiara M.</span><span class="sh">10&ndash;18</span><span></span><span class="on">10&ndash;18</span><span class="sh x">10&ndash;18</span><span class="x"></span><span class="sh x">08&ndash;16</span><span class="sh x">08&ndash;14</span>
+              <span>Dev R.</span><span class="sh">12&ndash;20</span><span class="sh">12&ndash;20</span><span></span><span class="x"></span><span class="sh x">12&ndash;20</span><span class="x"></span><span class="sh x">08&ndash;14</span>
+            </div>
+          </div>
+          <div class="view" id="ro-p2" role="tabpanel" aria-labelledby="ro-t2" hidden>
+            <div class="ask" role="img" aria-label="A swap request: Ben asks Chiara to take his Thursday shift, waiting for approval">
+              <div><b>Ben O. asks Chiara M. to take Thursday</b><span class="dim">06&ndash;14, sent 08:12. Chiara said yes.</span></div>
+              <div class="btns"><span>Decline</span><span class="go">Approve swap</span></div>
+            </div>
+            <p class="dim" aria-hidden="true">2 more requests this week</p>
+          </div>
+          <div class="view" id="ro-p3" role="tabpanel" aria-labelledby="ro-t3" hidden>
+            <div role="img" aria-label="Today's clock-ins: Ana and Ben in on time, Dev six minutes late, Chiara due at ten">
+              <p class="row dim"><span>Today, Thursday</span><span class="opt">Shift</span><span class="opt">Clocked</span><span></span></p>
+              <p class="row"><span>Ana K.</span><span class="opt">04&ndash;12</span><span class="opt">03:56</span><span class="st">In</span></p>
+              <p class="row"><span>Ben O.</span><span class="opt">06&ndash;14</span><span class="opt">05:58</span><span class="st">In</span></p>
+              <p class="row"><span>Dev R.</span><span class="opt">06&ndash;14</span><span class="opt">06:06</span><span class="st late">6 min late</span></p>
+              <p class="row"><span>Chiara M.</span><span class="opt">10&ndash;18</span><span class="opt">&ndash;</span><span class="st">Due 10:00</span></p>
+            </div>
+          </div>
+          <div class="view" id="ro-p4" role="tabpanel" aria-labelledby="ro-t4" hidden>
+            <div role="img" aria-label="Pay for November: four bakers, 612 hours in all, 9,844 euros, ready to send">
+              <p class="row dim"><span>November</span><span class="opt">Hours</span><span class="opt">Extra</span><span style="justify-self:end">Pay</span></p>
+              <p class="row"><span>Ana K.</span><span class="opt">162.5</span><span class="opt">4.0</span><span style="justify-self:end">&euro;2,614.40</span></p>
+              <p class="row"><span>Ben O.</span><span class="opt">158.0</span><span class="opt">&ndash;</span><span style="justify-self:end">&euro;2,496.40</span></p>
+              <p class="row"><span>Chiara M.</span><span class="opt">146.0</span><span class="opt">2.5</span><span style="justify-self:end">&euro;2,383.85</span></p>
+              <p class="row sum"><span>Send 4 payslips</span><span class="opt">612.0</span><span class="opt"></span><span style="justify-self:end">&euro;9,844.10</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="play" type="button" aria-label="Pause the tour"><svg class="stop" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg></button>
+      </div>
+      <div class="track">
+        <ul class="chapters" role="tablist" aria-label="Chapters of the tour">
+          <li role="presentation"><button type="button" role="tab" id="ro-t1" aria-selected="true" aria-controls="ro-p1" style="--d:8s"><span class="seg"><i></i></span>Plan</button><p>Drag shifts onto the week.</p></li>
+          <li role="presentation"><button type="button" role="tab" id="ro-t2" aria-selected="false" aria-controls="ro-p2" style="--d:5s"><span class="seg"><i></i></span>Swap</button><p>Staff trade, you approve.</p></li>
+          <li role="presentation"><button type="button" role="tab" id="ro-t3" aria-selected="false" aria-controls="ro-p3" style="--d:5s"><span class="seg"><i></i></span>Clock in</button><p>One tap on the shop tablet.</p></li>
+          <li role="presentation"><button type="button" role="tab" id="ro-t4" aria-selected="false" aria-controls="ro-p4" style="--d:7s"><span class="seg"><i></i></span>Pay</button><p>Hours become payslips.</p></li>
+        </ul>
+      </div>
+    </div>
+</div>
+</section>
+</main>
+<script type="module" src="../system.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">
+// the tour moves on when the open segment is full (motion on only); hover, focus, the pause button and the screen edge hold it
+const sec = document.querySelector('[data-pattern="sec-product-tour-chapter-track-under-window"]');
+const tabs = [...sec.querySelectorAll('[role="tab"]')];
+const play = sec.querySelector('.play');
+play.addEventListener('click', () => { const on = sec.classList.toggle('is-paused'); play.setAttribute('aria-label', on ? 'Play the tour' : 'Pause the tour'); });
+new IntersectionObserver(([e]) => sec.classList.toggle('is-away', !e.isIntersecting)).observe(sec);
+sec.addEventListener('animationend', (e) => {
+  if (e.animationName !== 'track-fill') return;
+  const i = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+  tabs[(i + 1) % tabs.length].click();
+});
+</script>
+</body>
+</html>

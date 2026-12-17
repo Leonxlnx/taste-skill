@@ -1,0 +1,501 @@
+/* taste-skill architecture.css - how a page is built along the scroll (references/architecture.md).
+
+   Every architecture is a plain readable stack first. architecture.js adds html.ar-on at 768px and wider when the
+   visitor has not asked for reduced motion, and only then do the rules under .ar-on pin, travel or snap. Nothing takes
+   the wheel or the keys: the page scrolls natively, every word stays in the flow for the browser's find, and no rule
+   touches the history.
+
+   Progress is one number per track: --ar-p runs 0 to 1 while a [data-ar-track] crosses the screen. Where the browser
+   has scroll-driven animations it is a registered property animated on a view timeline; elsewhere (and with
+   html[data-ar-js]) architecture.js writes the same number. Tracks with steps get --ar-x, the step the screen's middle
+   is at as a fraction (1.5 is halfway from step 1 to step 2), and data-ar-at, the nearest step. */
+
+@property --ar-p { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --ar-x { syntax: '<number>'; inherits: true; initial-value: 99; }
+@keyframes ar-p { from { --ar-p: 0; } to { --ar-p: 1; } }
+
+:root { --ar-vh: var(--vh100, 100vh); --ar-top: var(--nav, 72px); --ar-ease: cubic-bezier(.3, 0, .1, 1);
+  /* a beat's own line on a held stage (clean-6b item 2; r23 Feld's 20px captions beside a picture that fills the stage
+     read as labels): 24px at least, about 32px at 1440; the beat that carries the page's peak takes the statement size
+     (.h-statement); a body line sits under the beat's line, never alone */
+  --ar-beat: clamp(24px, 2.2vw, 34px); }
+
+@supports (animation-timeline: view()) {
+  html.ar-on:not([data-ar-js]) [data-ar-track=""] { animation: ar-p linear both; animation-timeline: view(); animation-range: contain 0% contain 100%; }
+  html.ar-on:not([data-ar-js]) [data-ar-track=""][data-ar-range="cover"] { animation-range: cover 0% cover 100%; }
+}
+
+/* ---- shared pieces ---- */
+.ar-plate { position: relative; overflow: clip; border-radius: var(--picture-radius, 0px); background: var(--surface); aspect-ratio: 4 / 3; margin: 0; display: grid; place-items: center; color: var(--muted); font-size: var(--t-body); text-align: center; }
+.ar-plate > :is(img, video, svg, picture) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ar-plate > picture > img { width: 100%; height: 100%; object-fit: cover; }
+/* a stand-in hero takes the hero's own height, not the plate's ratio */
+.hero-split > .ar-plate { aspect-ratio: auto; min-width: 0; }
+.ar-step { display: grid; gap: var(--s-4); align-content: start; }
+.ar-step :is(h2, h3) { max-width: 18ch; }
+.ar-step h3 { font-size: var(--ar-beat); line-height: 1.12; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); }
+.ar-step p { max-width: 44ch; font-size: var(--t-body); }
+/* a step stands alone on its screen: its sentence is set at the lead size, never under the body size */
+.ar-on .ar-step p, .ar-on .ar-zoom__next p, .ar-on .ar-hour__text p, .ar-on .ar-chapter__text p { font-size: var(--t-lead); line-height: 1.5; }
+.ar-fact { font-size: var(--t-stat); font-family: var(--font-display); line-height: 1.1; font-variant-numeric: tabular-nums; }
+/* the stack: every state shown, in order. architecture.js moves a state that is its own picture into its step */
+.ar-stage { display: grid; gap: var(--s-5); }
+
+/* the held picture stands in the grid (clean-4 item 1; r22 Osteria held near-full-width pasta for five screens): on a held
+   stage a [data-ar-state] picture takes columns 6 to 12 of the page's 12 (7 columns, about half the screen at 1440) and
+   80% of the screen's height under the bar at most, never edge to edge; data-side moves it to columns 1 to 7. --ar-w is
+   the page's column, --ar-col one of its 12 columns, read on the stage (the whole width) */
+.ar-on :is(.ar-pinned, .ar-day) .ar-stage { --ar-w: min(100% - 2 * var(--gut), var(--container)); --ar-col: calc((var(--ar-w) - 11 * var(--gutter)) / 12); }
+.ar-on :is(.ar-pinned, .ar-day) .ar-stage > [data-ar-state] { left: calc((100% - var(--ar-w)) / 2 + 5 * (var(--ar-col) + var(--gutter))); width: calc(7 * var(--ar-col) + 6 * var(--gutter)); right: auto; border-radius: var(--picture-radius, 0px); }
+.ar-on :is(.ar-pinned[data-side="right"], .ar-day[data-side="left"]) .ar-stage > [data-ar-state] { left: calc((100% - var(--ar-w)) / 2); }
+
+/* =====================================================================================================
+   1  pinned-chapter: one chapter of a classic stack holds one picture in the grid while its captions pass beside it
+   ===================================================================================================== */
+.ar-pinned { padding-block: var(--s-9); }
+.ar-pinned__steps { display: grid; gap: var(--s-9); width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
+.ar-pinned .ar-stage { width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
+.ar-pinned .ar-step > .ar-plate { margin-top: var(--s-3); }
+/* the held track is a block and its stage takes the whole width, also where the track is a grid or flex box of another
+   layer (gate-41 item 5, r20 Tracewell: the track was also a screen scene, a grid that centres its items, so the stage
+   shrank to its content; a view with size containment (container-type: size) or only absolute children has none, and
+   the pinned view was 0px wide). The same holds for the day journey's and the zoom's held stages. */
+.ar-on .ar-pinned { padding-block: 0; position: relative; display: block; }
+.ar-on .ar-pinned .ar-stage { position: sticky; top: 0; height: var(--ar-vh); width: 100%; min-width: 0; justify-self: stretch; align-self: stretch; display: block; overflow: clip; }
+.ar-on .ar-pinned .ar-stage > [data-ar-state] { position: absolute; top: calc(var(--ar-top) + 5vh); bottom: 7vh; aspect-ratio: auto; opacity: 0; transition: opacity 500ms var(--ar-ease); }
+.ar-on .ar-pinned .ar-stage > [data-ar-state].is-on { opacity: 1; }
+.ar-on .ar-pinned__steps { position: relative; z-index: 1; margin-top: calc(-1 * var(--ar-vh)); gap: 0; pointer-events: none; }
+.ar-on .ar-pinned .ar-step { min-height: var(--ar-vh); align-content: start; justify-items: start; }
+/* the caption holds a third of the way down the screen while its step passes, and the next one rises to the same place
+   as it leaves: no resting step between two beats without a beat's words (clean-8b item 2, wordless-screen; the kit's
+   template left 2.5 screens of its hold empty) */
+.ar-on .ar-pinned .ar-step__card { position: sticky; top: calc(var(--ar-top) + (var(--ar-vh) - var(--ar-top)) * .3); }
+.ar-on .ar-pinned .ar-step:last-child { min-height: calc(var(--ar-vh) * 1.1); }
+.ar-on .ar-pinned .ar-step__card { pointer-events: auto; color: var(--ink); max-width: 400px; display: grid; gap: var(--s-3); }
+/* the captions pass beside the picture on the page's ground, type only (no panel, no scrim); a stage that holds a view
+   of its own across the width (no [data-ar-state]: a product window at its own width) keeps the card on the ground */
+.ar-on .ar-pinned:not(:has(.ar-stage > [data-ar-state])) .ar-step__card { background: var(--bg); border-radius: var(--r-lg); padding: var(--s-6); }
+.ar-pinned[data-side="right"] .ar-step { justify-items: end; }
+.ar-on .ar-pinned .ar-step__card { transition: opacity 300ms var(--ar-ease); }
+.ar-on .ar-pinned .ar-step:not(.is-on, :focus-within) .ar-step__card { opacity: 0; }
+.ar-step__card { display: grid; gap: var(--s-4); }
+
+/* =====================================================================================================
+   2  sticky-spine: one picture stays beside the page's middle and changes with each section
+   3  built-in-steps: the same spine, the picture assembled part by part
+   ===================================================================================================== */
+.ar-spine, .ar-build { padding-block: var(--s-9); }
+.ar-spine > .wrap, .ar-build > .wrap { display: grid; gap: var(--s-8); }
+.ar-spine__steps { display: grid; gap: var(--s-9); }
+.ar-on :is(.ar-spine, .ar-build) { padding-block: 0; }
+.ar-on :is(.ar-spine, .ar-build) > .wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 0; align-items: start; }
+.ar-on :is(.ar-spine, .ar-build) .ar-stage { grid-column: 7 / -1; grid-row: 1; position: sticky; top: var(--ar-top); height: calc(var(--ar-vh) - var(--ar-top)); display: grid; align-content: center; }
+.ar-on :is(.ar-spine, .ar-build) .ar-spine__steps { grid-column: 1 / 6; grid-row: 1; gap: 0; }
+.ar-on :is(.ar-spine, .ar-build)[data-side="left"] .ar-stage { grid-column: 1 / 7; }
+.ar-on :is(.ar-spine, .ar-build)[data-side="left"] .ar-spine__steps { grid-column: 8 / -1; }
+.ar-on .ar-build .ar-stage { grid-column: 6 / -1; }
+.ar-on .ar-build .ar-spine__steps { grid-column: 1 / 5; }
+.ar-on :is(.ar-spine, .ar-build) .ar-step { min-height: calc(var(--ar-vh) * .82); align-content: center; }
+.ar-on :is(.ar-spine, .ar-build) .ar-step:first-child { min-height: calc(var(--ar-vh) - var(--ar-top)); }
+.ar-on :is(.ar-spine, .ar-build) .ar-step:last-child { min-height: calc(var(--ar-vh) - var(--ar-top)); }
+/* states that are separate pictures cross over in one frame */
+.ar-on .ar-spine .ar-stage__frame { position: relative; aspect-ratio: 4 / 3; max-height: calc(var(--ar-vh) - var(--ar-top) - 96px); width: 100%; }
+.ar-on .ar-spine .ar-stage__frame > [data-ar-state] { position: absolute; inset: 0; aspect-ratio: auto; opacity: 0; transition: opacity 400ms var(--ar-ease); }
+.ar-on .ar-spine .ar-stage__frame > [data-ar-state].is-on { opacity: 1; }
+.ar-stage__frame { display: grid; gap: var(--s-5); }
+/* the camera: the stage's one drawing or picture sits in .ar-cam and each step names where the camera stands,
+   data-ar-view="<x> <y> <zoom>" (the point of the drawing, in percent, that comes to the middle, and how close).
+   The visitor is taken into the part the step speaks of; a state on top (data-ar-state) swaps the picture for a
+   second one. In the stack the camera is off and the drawing shows whole. */
+.ar-cam { display: block; }
+.ar-cam > svg, .ar-cam > img { display: block; width: 100%; height: auto; }
+.ar-on :is(.ar-spine, .ar-build) .ar-stage__frame:has(> .ar-cam) { overflow: clip; border-radius: var(--r-lg); }
+.ar-on :is(.ar-spine, .ar-build) .ar-stage__frame > .ar-cam { position: absolute; inset: 0; transform-origin: 0 0; --z: var(--ar-cz, 1);
+  transform: translate(clamp((1 - var(--z)) * 100%, 50% - var(--z) * var(--ar-cx, 50) * 1%, 0%), clamp((1 - var(--z)) * 100%, 50% - var(--z) * var(--ar-cy, 50) * 1%, 0%)) scale(var(--z));
+  transition: transform 900ms var(--ar-ease); }
+.ar-on .ar-stage__frame > .ar-cam > :is(svg, img) { width: 100%; height: 100%; object-fit: cover; }
+.ar-on .ar-stage__frame > [data-ar-state]:not(.is-on) { pointer-events: none; }
+/* one beat at a time (clean-6b item 1; r23 Tracewell f5: the next step's heading at .38 under the one the screen was at,
+   Nordlicht and Feld the same at .62 and .78): the step the screen is at is the stage's only words, the others wait at
+   opacity 0 in the flow (find and the keys still reach them: a step that holds the focus shows) and cross in 300ms, so
+   no resting step shows two beats. The same holds for every held stage of the kit (pinned-chapter, the day, the held
+   column, the half, the snap chapters and the sideways panels below); the gate's stage-beats reads it */
+.ar-on :is(.ar-spine, .ar-build) .ar-step { transition: opacity 300ms var(--ar-ease); }
+.ar-on :is(.ar-spine, .ar-build) .ar-step:not(.is-on, :focus-within) { opacity: 0; }
+/* parts of one drawing: style="--i:<step>" on each. A part comes in while the screen moves from the step before to
+   its own; --ar-q is its own 0 to 1. In the stack every part is in (--ar-x starts at 99). */
+.ar-part { --ar-q: clamp(0, var(--ar-x) - var(--i, 0) + 1, 1); opacity: clamp(0, var(--ar-q) * 2.5, 1); translate: 0 calc((1 - var(--ar-q)) * var(--ar-from, -56px)); }
+.ar-part[data-from="left"] { translate: calc((1 - var(--ar-q)) * -72px) 0; }
+.ar-part[data-from="right"] { translate: calc((1 - var(--ar-q)) * 72px) 0; }
+.ar-part[data-from="place"] { translate: none; }
+svg .ar-part { transform-box: fill-box; }
+/* a part that shows only at its own step (a marker, a highlight) */
+.ar-only { opacity: 0; transition: opacity 300ms var(--ar-ease); }
+[data-ar-at="0"] .ar-only[data-at~="0"], [data-ar-at="1"] .ar-only[data-at~="1"], [data-ar-at="2"] .ar-only[data-at~="2"], [data-ar-at="3"] .ar-only[data-at~="3"],
+[data-ar-at="4"] .ar-only[data-at~="4"], [data-ar-at="5"] .ar-only[data-at~="5"], [data-ar-at="all"] .ar-only[data-at~="last"] { opacity: 1; }
+
+/* =====================================================================================================
+   4  sideways-chapter: one chapter runs across while the page keeps scrolling down
+   ===================================================================================================== */
+.ar-sideways { padding-block: var(--s-9); }
+.ar-sideways__head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-5); margin-bottom: var(--head-gap); }
+.ar-sideways__head h2 { max-width: 18ch; }
+.ar-sideways__count { display: none; font-variant-numeric: tabular-nums; color: var(--muted); }
+.ar-sideways__row { display: grid; gap: var(--s-8); width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
+.ar-panel { display: grid; gap: var(--s-4); align-content: start; }
+.ar-panel h3 { font-size: var(--ar-beat); line-height: 1.15; }
+.ar-panel p { max-width: 44ch; }
+.ar-on .ar-sideways { padding-block: 0; height: calc(var(--ar-vh) + var(--ar-len, 0px)); }
+.ar-on .ar-sideways__pin { position: sticky; top: 0; height: var(--ar-vh); display: flex; flex-direction: column; justify-content: safe center; padding-top: var(--ar-top); overflow: clip; box-sizing: border-box; }
+.ar-on .ar-sideways__head { margin-bottom: var(--s-6); }
+.ar-on .ar-sideways__count { display: block; }
+.ar-on .ar-sideways__row { display: flex; gap: var(--s-6); width: auto; margin: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding-inline: max(var(--gut), (100vw - var(--container)) / 2); overscroll-behavior-x: none; }
+.ar-on .ar-sideways__row::-webkit-scrollbar { display: none; }
+.ar-on .ar-panel { flex: 0 0 min(64vw, 880px); grid-template-rows: auto auto; }
+.ar-on .ar-panel > .ar-plate { aspect-ratio: auto; height: min(56vh, 560px); }
+.ar-on .ar-panel__text { display: flex; justify-content: space-between; gap: var(--s-6); align-items: start; transition: opacity 300ms var(--ar-ease); }
+/* the panel at the middle of the row carries the words; the one peeking in beside it shows its picture only */
+.ar-on .ar-sideways .ar-panel:not(.is-on, :focus-within) .ar-panel__text { opacity: 0; }
+
+/* =====================================================================================================
+   5  zoom-through: the hero's picture grows to the whole screen and the next section starts inside it
+   ===================================================================================================== */
+.ar-zoom { padding-top: calc(var(--ar-top) + var(--s-8)); }
+.ar-zoom__pin { display: grid; gap: var(--s-7); }
+.ar-zoom__copy { display: grid; gap: var(--s-5); }
+.ar-zoom__copy h1 { max-width: 14ch; }
+.ar-zoom__copy .t-lead { max-width: 40ch; }
+.ar-zoom__pic { width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
+.ar-zoom__next { display: grid; gap: var(--s-4); padding-block: var(--s-8); }
+.ar-zoom__next h2 { max-width: 16ch; }
+.ar-zoom__next p { max-width: 44ch; }
+.ar-on .ar-zoom { padding-block: 0; height: calc(var(--ar-vh) * 2.4); display: block; }
+.ar-on .ar-zoom__pin { position: sticky; top: 0; height: var(--ar-vh); width: 100%; min-width: 0; justify-self: stretch; align-self: stretch; display: block; overflow: clip; --e: clamp(0, var(--ar-p) / .62, 1); --k: calc(1 - var(--e)); }
+.ar-on .ar-zoom__pic { position: absolute; inset: 0; width: auto; margin: 0; border-radius: 0; aspect-ratio: auto;
+  clip-path: inset(calc(var(--k) * (var(--ar-top) + 6vh)) calc(var(--k) * max(var(--gut), (100vw - var(--container)) / 2)) calc(var(--k) * 8vh) calc(var(--k) * 52vw) round calc(var(--k) * var(--r-lg))); }
+.ar-on .ar-zoom__pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / .62), rgb(0 0 0 / 0) 60%); opacity: clamp(0, (var(--ar-p) - .55) / .2, 1); }
+/* the picture is laid out for the whole screen; its subject sits where the window opens (object-position) */
+.ar-on .ar-zoom__pic > :is(img, video) { object-position: var(--ar-focus, 72% 50%); }
+.ar-on .ar-zoom__copy { position: absolute; left: max(var(--gut), (100vw - var(--container)) / 2); width: min(42vw, 560px); margin: 0; top: 50%; translate: 0 calc(-50% + var(--ar-top) / 2 - var(--ar-p) * 120px); opacity: clamp(0, 1 - var(--ar-p) * 7, 1); }
+.ar-on .ar-zoom[data-ar-at="1"] .ar-zoom__copy { visibility: hidden; }
+.ar-on .ar-zoom__next { position: absolute; left: max(var(--gut), (100vw - var(--container)) / 2); bottom: 9vh; width: min(100% - 2 * var(--gut), 640px); margin: 0; padding: 0; color: #fff; --heading-ink: #fff; opacity: clamp(0, (var(--ar-p) - .62) / .2, 1); translate: 0 calc(clamp(0, 1 - (var(--ar-p) - .62) / .2, 1) * 32px); }
+
+/* the words stand on the darkened picture: the kit reads its secondary ink from --bg */
+.ar-on .ar-zoom__next { --bg: #141414; --muted: #ececec; }
+.ar-on .ar-zoom__next p { color: #fff; }
+
+/* =====================================================================================================
+   6  snap-chapters: each chapter is one full screen; the page settles on a chapter when the scroll stops near it
+   ===================================================================================================== */
+.ar-chapter { padding-block: var(--s-9); }
+.ar-chapter > .wrap { display: grid; gap: var(--s-6); }
+.ar-chapter__text { display: grid; gap: var(--s-4); }
+.ar-chapter__text :is(h1, h2) { max-width: 14ch; }
+.ar-chapter__text p { max-width: 40ch; }
+.ar-snap__rail { display: none; }
+html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
+.ar-on .ar-chapter { min-height: var(--ar-vh); padding-block: calc(var(--ar-top) + var(--s-6)) var(--s-7); display: grid; align-items: center; scroll-snap-align: start; }
+.ar-on .ar-chapter > .wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+.ar-on .ar-chapter__text { grid-column: 1 / 6; grid-row: 1; transition: opacity 300ms var(--ar-ease); }
+.ar-on .ar-snap .ar-chapter:not(.is-on, :focus-within) .ar-chapter__text { opacity: 0; }
+.ar-on .ar-chapter > .wrap > .ar-plate { grid-column: 7 / -1; grid-row: 1; aspect-ratio: auto; height: min(68vh, 640px); }
+.ar-on .ar-chapter[data-side="left"] .ar-chapter__text { grid-column: 8 / -1; }
+.ar-on .ar-chapter[data-side="left"] > .wrap > .ar-plate { grid-column: 1 / 7; }
+.ar-on .ar-chapter[data-side="full"] > .wrap > .ar-plate { grid-column: 1 / -1; grid-row: 2; height: min(52vh, 520px); }
+.ar-on .ar-chapter[data-side="full"] .ar-chapter__text { grid-column: 1 / 9; }
+.ar-on .ar-snap__rail { display: grid; gap: var(--s-3); position: fixed; right: 20px; top: 50%; translate: 0 -50%; z-index: 5; opacity: 0; visibility: hidden; transition: opacity 200ms, visibility 200ms; }
+.ar-on .ar-snap[data-ar-in] .ar-snap__rail { opacity: 1; visibility: visible; }
+.ar-snap__rail a { display: block; width: 10px; height: 10px; border-radius: 50%; background: currentColor; opacity: .3; color: var(--p-ink); mix-blend-mode: difference; color: #fff; }
+.ar-snap__rail a[aria-current="true"] { opacity: 1; }
+.ar-snap__rail a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* =====================================================================================================
+   7  index-first: the page opens on the list itself; each row leads to its detail further down
+   ===================================================================================================== */
+.ar-index { padding-top: calc(var(--ar-top) + var(--s-8)); padding-bottom: var(--s-9); }
+.ar-index > .wrap { display: grid; gap: var(--s-7); }
+.ar-index__intro { display: grid; gap: var(--s-4); }
+.ar-index__intro h1 { font-size: var(--t-h2); max-width: 24ch; }
+.ar-index__list { list-style: none; margin: 0; padding: 0; display: grid; }
+.ar-index__list a { display: grid; grid-template-columns: 1fr; gap: var(--s-1); padding-block: var(--s-4); color: inherit; text-decoration: none; }
+.ar-index__name { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(30px, 5.2vw, 76px); line-height: 1.02; transition: translate 250ms var(--ar-ease); }
+.ar-index__fact { color: var(--muted); }
+.ar-index__preview { display: none; }
+@media (min-width: 1024px) {
+  .ar-index > .wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .ar-index__intro { grid-column: 1 / 8; }
+  .ar-index__list { grid-column: 1 / 8; }
+  .ar-index__list a { grid-template-columns: 1fr auto; align-items: baseline; column-gap: var(--s-5); }
+  .ar-index__preview { display: block; grid-column: 9 / -1; grid-row: 1 / span 2; position: sticky; top: calc(var(--ar-top) + var(--s-6)); aspect-ratio: 4 / 5; }
+  .ar-index__preview > [data-ar-state] { position: absolute; inset: 0; aspect-ratio: auto; opacity: 0; }
+  .ar-index__preview > [data-ar-state].is-on { opacity: 1; }
+  .ar-on .ar-index__preview > [data-ar-state] { transition: opacity 250ms var(--ar-ease); }
+  .ar-index__list:is(:hover, :focus-within) a:not(:hover, :focus-visible) .ar-index__name { color: var(--muted); }
+  .ar-on .ar-index__list a:is(:hover, :focus-visible) .ar-index__name { translate: 12px 0; }
+}
+.ar-detail { padding-block: var(--s-9); scroll-margin-top: var(--ar-top); }
+.ar-detail > .wrap { display: grid; gap: var(--s-6); }
+.ar-detail__head { display: grid; gap: var(--s-4); }
+.ar-detail__head h2 { max-width: 18ch; }
+.ar-detail__facts { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-7); list-style: none; padding: 0; margin: 0; color: var(--muted); }
+.ar-detail__pics { display: grid; gap: var(--card-gap); }
+.ar-detail__next { justify-self: start; }
+@media (min-width: 768px) {
+  .ar-detail__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+  .ar-detail__head > h2 { grid-column: 1 / 7; }
+  .ar-detail__head > div { grid-column: 8 / -1; display: grid; gap: var(--s-4); }
+  .ar-detail__pics { grid-template-columns: 7fr 5fr; }
+  .ar-detail__pics > .ar-plate { aspect-ratio: auto; height: min(64vh, 600px); }
+  .ar-detail:nth-of-type(even) .ar-detail__pics { grid-template-columns: 5fr 7fr; }
+}
+
+/* =====================================================================================================
+   8  long-read: one column of text, notes in the margin beside the line they belong to, a line that shows how far
+   ===================================================================================================== */
+.ar-read { padding-block: calc(var(--ar-top) + var(--s-8)) var(--s-9); }
+.ar-read__line { display: none; }
+.ar-read__body { width: min(100% - 2 * var(--gut), 660px); margin-inline: auto; display: grid; gap: var(--s-5); font-size: clamp(18px, 1.4vw, 21px); line-height: 1.6; }
+.ar-read__body > * { min-width: 0; }
+.ar-read__body h1 { max-width: 14ch; margin-bottom: var(--s-4); }
+.ar-read__body h2 { margin-top: var(--s-8); max-width: 18ch; scroll-margin-top: calc(var(--ar-top) + 24px); }
+.ar-read__body > .ar-plate { margin-block: var(--s-5); }
+.ar-note { font-size: var(--t-body); line-height: 1.5; color: var(--muted); padding-left: var(--s-4); border-left: 3px solid var(--accent); }
+.ar-note strong { color: var(--ink); font-weight: 600; display: block; }
+.ar-read__sign { display: grid; gap: var(--s-1); margin-top: var(--s-5); }
+@media (min-width: 1100px) {
+  .ar-read__body { width: min(100% - 2 * var(--gut), var(--container)); grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .ar-read__body > * { grid-column: 3 / 9; }
+  .ar-read__body > .ar-note { grid-column: 9 / 12; align-self: start; margin-left: var(--s-5); height: 0; overflow: visible; }
+  .ar-read__body > .ar-note > * { position: relative; }
+  .ar-read__body > .ar-plate[data-wide] { grid-column: 2 / 12; aspect-ratio: 21 / 9; }
+}
+.ar-on .ar-read__line { display: block; position: fixed; left: 0; right: 0; top: var(--ar-top); height: 3px; z-index: 40; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--ar-p)); opacity: 0; transition: opacity 200ms; pointer-events: none; }
+.ar-on .ar-read[data-ar-in] .ar-read__line { opacity: 1; }
+
+/* =====================================================================================================
+   9  day-journey: the page is a day (or a season, a route in time); a bar keeps the hour and the ground moves with it
+   ===================================================================================================== */
+.ar-day { --ar-day-a: color-mix(in oklab, var(--p-bg) 90%, var(--p-accent)); --ar-day-b: var(--p-bg); --ar-day-c: var(--p-surface); --ar-day-floor: .022; padding-block: var(--s-9); }
+.ar-day__bar { display: none; }
+.ar-day .ar-stage, .ar-day > .ar-hour { width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
+.ar-hour { display: grid; gap: var(--s-5); padding-block: var(--s-7); }
+.ar-hour > .ar-plate { margin-top: var(--s-3); }
+.ar-hour__text { display: grid; gap: var(--s-4); }
+.ar-hour__text :is(h2, h3) { max-width: 16ch; }
+.ar-hour__text h3 { font-size: var(--ar-beat); line-height: 1.12; }
+.ar-hour__text p { max-width: 42ch; }
+.ar-hour__time { color: var(--accent); font-variant-numeric: tabular-nums; }
+/* the held stage: the section is pinned one screen an hour; the ground of the whole screen is the hour's, the
+   hour's picture stands in the grid under the bar (columns 6 to 12, never out to the edge), the caption passes on the
+   other side */
+.ar-on .ar-day { --a: clamp(0, var(--ar-p) * 2, 1); --b: clamp(0, var(--ar-p) * 2 - 1, 1);
+  --ar-day-mix: color-mix(in oklab, color-mix(in oklab, var(--ar-day-a), var(--ar-day-b) calc(var(--a) * 100%)), var(--ar-day-c) calc(var(--b) * 100%));
+  /* the hue holds (clean-8b item 3; r24 Osteria f7: cream to dark brown through a dead grey). Mixed in OKLab, two warm
+     grounds of little colour (a cream at chroma .006, a brown at .014) pass a grey (.006 at L* 60); so where the mix is a
+     mid-tone (OKLab L .35 to .84) of a warm hue (20 to 110 degrees) it keeps --ar-day-floor of chroma at least and its hue
+     at 60 to 95 degrees: a taupe, a sand, never a grey and never a rose. A grey page stays grey (its hue is read through
+     the OKLab trick of clean-7 item 1, the step taken from the read's oklch as backgrounds.css's, and its weight is its
+     own chroma); the two ends stay as they are */
+  --ar-day-now: oklch(from oklch(from oklab(from var(--ar-day-mix) l calc(a * 100) calc(b * 100)) l c h) l max(calc(c / 100), calc(var(--ar-day-floor) * clamp(0, (c - .3) / .4, 1) * clamp(0, (h - 10) / 10, 1) * clamp(0, (120 - h) / 10, 1) * clamp(0, (.92 - l) / .08, 1) * clamp(0, (l - .25) / .1, 1))) calc(h + (clamp(60, h, 95) - h) * clamp(0, (c - .3) / .4, 1) * clamp(0, (h - 10) / 10, 1) * clamp(0, (120 - h) / 10, 1) * clamp(0, (.92 - l) / .08, 1) * clamp(0, (l - .25) / .1, 1)));
+  background: var(--ar-day-now); padding-block: 0; position: relative; display: block; }
+/* the ground holds on a dark stage or a page that is no place (architecture.js sets data-ar-hold; clean-9c item 2, r25
+   Tracewell: near-black to olive-brown): the morning ground through the whole hold */
+.ar-on .ar-day[data-ar-hold] { --ar-day-now: var(--ar-day-a); }
+.ar-on .ar-day .ar-stage { position: sticky; top: 0; height: var(--ar-vh); width: 100%; min-width: 0; justify-self: stretch; align-self: stretch; display: block; overflow: clip; background: var(--ar-day-now); }
+.ar-on .ar-day .ar-stage > [data-ar-state] { position: absolute; top: calc(var(--ar-top) + 44px + 4vh); bottom: 6vh; aspect-ratio: auto; opacity: 0; scale: 1.04; transition: opacity 600ms var(--ar-ease), scale 900ms var(--ar-ease); }
+.ar-on .ar-day .ar-stage > [data-ar-state].is-on { opacity: 1; scale: 1; }
+.ar-on .ar-day__bar { display: block; position: absolute; left: 0; right: 0; top: var(--ar-top); z-index: 4; height: 44px; background: var(--ar-day-now); }
+.ar-on .ar-day__bar > div { position: relative; width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; height: 44px; display: flex; justify-content: space-between; align-items: center; font-size: var(--t-body); font-variant-numeric: tabular-nums; color: var(--muted); }
+.ar-on .ar-day__hand { position: absolute; left: calc(var(--ar-p) * 100%); top: 50%; translate: -50% -50%; background: var(--ink); color: var(--bg); padding: 4px 10px; border-radius: 99px; font-weight: 600; white-space: nowrap; }
+/* the hand clears the hour labels: a label it passes over steps back while it is there (architecture.js sets
+   data-ar-under), so the pill never sits on a tick's own time (clean-8b item 3; r24 Osteria 18:00 and 21:00) */
+.ar-on .ar-day__bar span:not(.ar-day__hand) { transition: opacity 150ms var(--ar-ease); }
+.ar-on .ar-day__bar span[data-ar-under]:not(.ar-day__hand) { opacity: 0; }
+.ar-on .ar-day .ar-hour { position: relative; z-index: 1; min-height: var(--ar-vh); padding-block: 0; align-content: start; justify-items: start; pointer-events: none; background: none; }
+/* the hour's caption holds a third of the way down under the bar while its hour passes, the next one rising to the same
+   place as it leaves (clean-8b item 2: never a resting step without an hour's words) */
+.ar-on .ar-day .ar-hour__text { position: sticky; top: calc(var(--ar-top) + 44px + (var(--ar-vh) - var(--ar-top) - 44px) * .3); }
+.ar-on .ar-day .ar-stage + .ar-hour { margin-top: calc(-1 * var(--ar-vh)); }
+.ar-on .ar-day .ar-hour:last-child { min-height: calc(var(--ar-vh) * 1.1); }
+.ar-on .ar-day .ar-hour__text { pointer-events: auto; max-width: min(36%, 420px); transition: opacity 300ms var(--ar-ease); }
+.ar-on .ar-day .ar-hour:not(.is-on, :focus-within) .ar-hour__text { opacity: 0; }
+.ar-on .ar-day[data-side="left"] .ar-hour { justify-items: end; }
+
+/* The five moves of the calm sites (clean-5, the clean refs of 10 Dec): a column held beside its items, a stage built
+   step by step beside its numbered list, pictures behind statements, a half panel that changes tone per chapter, and a
+   line from the hero into the story. Their photographs are square unless the page names a photo radius (--r-photo). */
+
+/* =====================================================================================================
+   10  held-column: one picture held in a column at about half the width (at most 80vh) while three items scroll
+       beside it, about 0.8 of a screen each; the picture changes with the item at the middle (Whitney, Koto)
+   ===================================================================================================== */
+.ar-hold > .wrap { display: grid; gap: var(--s-7); }
+.ar-hold__head { display: grid; gap: var(--s-4); align-content: start; }
+.ar-hold__head h2 { max-width: 16ch; }
+.ar-hold__head p { max-width: 40ch; }
+.ar-hold__items { display: grid; gap: var(--s-8); }
+.ar-hold__item { display: grid; gap: var(--s-3); align-content: start; }
+.ar-hold__item h3 { font-size: var(--ar-beat); line-height: 1.15; max-width: 22ch; }
+.ar-hold__item p { max-width: 40ch; }
+.ar-hold__fact { color: var(--muted); font-variant-numeric: tabular-nums; }
+/* in the stack the picture moved into its item stands above the item's words */
+.ar-hold__item > [data-ar-state] { order: -1; margin-bottom: var(--s-3); max-width: 760px; }
+.ar-hold .ar-plate, .ar-ib .ar-plate, .ar-backdrop .ar-plate, .ar-half .ar-plate { border-radius: var(--r-photo, 0); }
+.ar-hold__pic { display: grid; gap: var(--s-5); }
+.ar-hold__pic:not(:has(> *)) { display: none; }
+.ar-on .ar-hold { --ar-hold-h: min(calc(var(--ar-vh) * .8), calc(var(--ar-vh) - var(--ar-top) - 48px)); padding-bottom: 0; }
+.ar-on .ar-hold > .wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 0; align-items: start; }
+.ar-on .ar-hold .ar-hold__pic { grid-column: 1 / 8; grid-row: 1 / span 2; position: sticky; top: calc(var(--ar-top) + (var(--ar-vh) - var(--ar-top) - var(--ar-hold-h)) / 2);
+  height: var(--ar-hold-h); display: block; overflow: clip; }
+.ar-on .ar-hold .ar-hold__pic > [data-ar-state] { position: absolute; inset: 0; aspect-ratio: auto; opacity: 0; transition: opacity 500ms var(--ar-ease); }
+.ar-on .ar-hold .ar-hold__pic > [data-ar-state].is-on { opacity: 1; }
+.ar-on .ar-hold__head { grid-column: 9 / -1; grid-row: 1; min-height: calc(var(--ar-vh) * .3); }
+.ar-on .ar-hold__items { grid-column: 9 / -1; grid-row: 2; gap: 0; }
+.ar-on .ar-hold__item { min-height: calc(var(--ar-vh) * .8); align-content: center; transition: opacity 300ms var(--ar-ease); }
+.ar-on .ar-hold__item:last-child { min-height: calc(var(--ar-vh) * .9); }
+.ar-on .ar-hold__item:not(.is-on, :focus-within) { opacity: 0; }
+/* the picture on the right, the items on the left */
+.ar-on .ar-hold[data-side="right"] .ar-hold__pic { grid-column: 6 / -1; }
+.ar-on .ar-hold[data-side="right"] :is(.ar-hold__head, .ar-hold__items) { grid-column: 1 / 5; }
+
+/* =====================================================================================================
+   11  indexed-build: a held stage of one screen over three to four screens of scroll; a list of four or five steps
+       on the left, each named in its own words (its hour or date before it when it has one, never 01, 02), lights in turn while one object at 40 to 50% of the width gains a layer a step (Tòpas,
+       Attio). The steps are empty markers that scroll under the stage; the words are in the list.
+   ===================================================================================================== */
+.ar-ib__grid { display: grid; gap: var(--s-7); }
+.ar-ib__index { display: grid; gap: var(--s-6); align-content: start; }
+.ar-ib__index h2 { max-width: 14ch; }
+.ar-ib__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+.ar-ib__li { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--s-4); align-items: baseline; }
+.ar-ib__li:has(> .ar-ib__n) { grid-template-columns: 6ch minmax(0, 1fr); }   /* the step's own hour or date (7:30, 1998) */
+.ar-ib__n { font-variant-numeric: tabular-nums; color: var(--muted); }
+.ar-ib__name { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(22px, 1.8vw, 28px); line-height: 1.15; }
+.ar-ib__note { grid-column: -2; max-width: 36ch; color: var(--muted); margin-top: var(--s-2); }
+.ar-ib__object { position: relative; margin: 0; aspect-ratio: var(--ar-ib-ratio, 4 / 3); overflow: clip; max-width: 760px; }
+/* every layer stacked in one frame: in the stack the finished object shows (the last layer over the rest) */
+.ar-ib__object > [data-ar-state] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+.ar-ib__object > :is(img, picture)[data-ar-state], .ar-ib__object > [data-ar-state] > :is(img, video) { object-fit: cover; width: 100%; height: 100%; }
+.ar-ib__steps { display: none; }
+.ar-on .ar-ib { padding-block: 0; position: relative; display: block; }
+.ar-on .ar-ib__stage { position: sticky; top: 0; height: var(--ar-vh); width: 100%; min-width: 0; display: grid; align-items: center; padding-top: var(--ar-top); box-sizing: border-box; overflow: clip; }
+.ar-on .ar-ib__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; height: 100%; padding-block: var(--s-7); box-sizing: border-box; }
+.ar-on .ar-ib__index { grid-column: 1 / 5; grid-row: 1; height: 100%; align-content: space-between; }
+.ar-on .ar-ib__object { grid-column: 6 / -1; grid-row: 1; justify-self: center; max-width: none; width: min(100%, (var(--ar-vh) - var(--ar-top) - 2 * var(--s-7)) * var(--ar-ib-w, 1.333)); }
+.ar-on .ar-ib__li { color: var(--muted); transition: color 300ms var(--ar-ease); }
+.ar-on .ar-ib__li .ar-ib__name { transition: color 300ms var(--ar-ease); }
+.ar-on .ar-ib__li[aria-current="true"], .ar-on .ar-ib__li[aria-current="true"] .ar-ib__n { color: var(--ink); }
+/* the lit step opens its one line; the others keep theirs folded, so the list never jumps */
+.ar-on .ar-ib__note { display: grid; grid-template-rows: 0fr; margin-top: 0; opacity: 0; transition: grid-template-rows 400ms var(--ar-ease), opacity 300ms var(--ar-ease), margin 400ms var(--ar-ease); }
+.ar-on .ar-ib__note > span { overflow: hidden; min-height: 0; }
+.ar-on .ar-ib__li[aria-current="true"] .ar-ib__note { grid-template-rows: 1fr; opacity: 1; margin-top: var(--s-2); }
+/* a layer comes in at its step and stays (architecture.js marks the steps before .was-on) */
+.ar-on .ar-ib__object > [data-ar-state] { opacity: 0; translate: 0 var(--ar-ib-from, 24px); transition: opacity 600ms var(--ar-ease), translate 700ms var(--ar-ease); }
+.ar-on .ar-ib__object > [data-ar-state]:is(.is-on, .was-on) { opacity: 1; translate: none; }
+.ar-on .ar-ib__steps { display: block; position: relative; z-index: 1; margin-top: calc(-1 * var(--ar-vh)); padding-bottom: calc(var(--ar-vh) * .5); pointer-events: none; }
+.ar-on .ar-ib__step { height: calc(var(--ar-vh) * .6); }
+
+/* =====================================================================================================
+   12  backdrop-statements: up to five photographs held behind the page's opening, one a screen; each screen carries
+       one statement of at most three lines at the bottom left and its picture fades in as it arrives (Olson Kundig).
+       Nothing holds longer than a screen.
+   ===================================================================================================== */
+.ar-backdrop__stage { display: grid; gap: var(--s-5); width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
+.ar-backdrop__screen { padding-block: var(--s-8); }
+.ar-backdrop__screen > .wrap { display: grid; gap: var(--s-4); }
+.ar-backdrop__screen :is(h1, h2) { font-size: clamp(30px, 3.34vw, 48px); line-height: 1.12; max-width: 22ch; letter-spacing: -.01em; }
+.ar-backdrop__screen .link { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+/* the stack (a phone, reduced motion): each statement over its own picture, moved into it by architecture.js */
+.ar-backdrop:has(.ar-backdrop__screen > [data-ar-state]) .ar-backdrop__stage { display: none; }
+.ar-backdrop__screen:has(> [data-ar-state]) { position: relative; isolation: isolate; min-height: min(var(--vh100, 100svh), 760px); display: grid; align-content: end; color: #fff; --ink: #fff; --muted: rgb(255 255 255 / .86); --heading-ink: #fff; }
+.ar-backdrop__screen > [data-ar-state] { position: absolute; inset: 0; z-index: -2; margin: 0; aspect-ratio: auto; }
+.ar-backdrop__screen > [data-ar-state] > :is(img, video) { width: 100%; height: 100%; object-fit: cover; }
+.ar-backdrop__screen:has(> [data-ar-state])::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(12 10 9 / .62), rgb(12 10 9 / 0) 62%); }
+.ar-on .ar-backdrop { position: relative; display: block; }
+.ar-on .ar-backdrop__stage { position: sticky; top: 0; height: var(--ar-vh); width: 100%; min-width: 0; margin: 0; display: block; overflow: clip; }
+.ar-on .ar-backdrop__stage > [data-ar-state] { position: absolute; inset: 0; margin: 0; aspect-ratio: auto; opacity: 0; transition: opacity 600ms var(--ar-ease); }
+.ar-on .ar-backdrop__stage > [data-ar-state] > :is(img, video) { width: 100%; height: 100%; object-fit: cover; }
+.ar-on .ar-backdrop__stage > [data-ar-state].is-on { opacity: 1; }
+.ar-on .ar-backdrop__stage::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgb(12 10 9 / .34), rgb(12 10 9 / 0) 160px), linear-gradient(20deg, rgb(12 10 9 / .62), rgb(12 10 9 / .2) 42%, rgb(12 10 9 / 0) 66%); }
+.ar-on .ar-backdrop__stage + .ar-backdrop__screen { margin-top: calc(-1 * var(--ar-vh)); }
+.ar-on .ar-backdrop__screen { position: relative; z-index: 1; min-height: var(--ar-vh); padding: var(--ar-top) 0 clamp(48px, 9vh, 96px); display: grid; align-content: end;
+  color: #fff; --ink: #fff; --muted: rgb(255 255 255 / .86); --heading-ink: #fff; }
+/* a statement leaves as the next screen arrives, so it never runs on under the bar or over the next photograph; the next
+   statement waits at the foot of the screen as its screen comes up (sticky), so it crosses in where the last one leaves
+   and no photograph stands alone between two statements (clean-8b item 2, the gate's wordless-screen) */
+.ar-on .ar-backdrop__screen > .wrap { position: sticky; bottom: clamp(48px, 9vh, 96px); transition: opacity 400ms var(--ar-ease); }
+.ar-on .ar-backdrop__screen:not(.is-on) > .wrap { opacity: 0; }
+/* the bar over the pictures is clear: no ground of its own, white words, until the pictures have passed under it */
+.ar-on body:has(.ar-backdrop[data-ar-under-nav]) .nav { background: transparent; --ink: #fff; --muted: rgb(255 255 255 / .86); color: #fff; }
+.ar-on .nav { transition: background-color 250ms var(--ar-ease), color 250ms var(--ar-ease); }
+
+/* =====================================================================================================
+   13  chapter-half: the left half of the screen is a held panel that takes each chapter's tone (or its photograph)
+       while the right half scrolls the chapters' words on the page's own ground; a heading may cross the seam over a
+       flat tone (Mugaritz). One ground plus the panel.
+   ===================================================================================================== */
+.ar-half__panel { display: none; }
+.ar-half__chapter { padding-block: var(--s-9); }
+.ar-half__chapter > .wrap { display: grid; gap: var(--s-5); }
+/* in the stack a chapter's photograph, moved into it by architecture.js, stands above its words */
+.ar-half__chapter:has(> [data-ar-state]) { display: grid; }
+.ar-half__chapter > [data-ar-state] { order: -1; width: min(100% - 2 * var(--gut), 760px); margin: 0 0 var(--s-6) max(var(--gut), (100% - var(--container)) / 2); aspect-ratio: 4 / 3; }
+.ar-half__chapter > [data-ar-state] > :is(img, video) { width: 100%; height: 100%; object-fit: cover; }
+.ar-half__chapter h2 { max-width: 16ch; }
+.ar-half__chapter p { max-width: 40ch; }
+.ar-on .ar-half { position: relative; display: block; }
+.ar-on .ar-half__panel { display: block; position: sticky; top: 0; z-index: 0; width: 50%; height: var(--ar-vh); overflow: clip; }
+.ar-on .ar-half__panel > [data-ar-state] { position: absolute; inset: 0; margin: 0; aspect-ratio: auto; background: var(--ar-tone, var(--p-surface)); opacity: 0; transition: opacity 600ms var(--ar-ease); }
+.ar-on .ar-half__panel > [data-ar-state] > :is(img, video) { width: 100%; height: 100%; object-fit: cover; object-position: var(--ar-focus, 50% 50%); }
+.ar-on .ar-half__panel > [data-ar-state].is-on { opacity: 1; }
+.ar-on .ar-half__panel + .ar-half__chapter { margin-top: calc(-1 * var(--ar-vh)); }
+.ar-on .ar-half__chapter { position: relative; z-index: 1; min-height: var(--ar-vh); padding: calc(var(--ar-top) + var(--s-8)) 0 var(--s-8); display: grid; align-items: start; }
+/* the words hold beside the panel: each chapter's words stand a third of the way down the screen while their chapter
+   passes, and the next chapter's rise to the same place as these leave; they switch at the middle of the screen (the
+   panel leads by data-ar-lead), so the half is never empty between two beats (clean-8b item 2; r24 Feld f3) */
+.ar-on .ar-half__chapter > .wrap { position: sticky; top: calc(var(--ar-top) + (var(--ar-vh) - var(--ar-top)) * .3); width: auto; margin: 0 max(var(--gut), (100vw - var(--container)) / 2) 0 calc(50% + var(--s-8)); }
+/* a heading that crosses the seam: it starts in the panel and runs on over the page ground, only where it holds its
+   contrast on both sides (a photograph's quiet light area, a light tone of the palette) */
+.ar-on .ar-half__cross { margin-left: calc(-1 * min(26vw, 380px)); max-width: min(56vw, 840px); font-size: clamp(40px, 4.2vw, 64px); line-height: 1.05; transition: opacity 300ms var(--ar-ease); }
+/* it crosses only beside its own picture: while another chapter's photograph holds the panel it steps back */
+.ar-on .ar-half__chapter:not(.is-on) .ar-half__cross { opacity: 0; }
+.ar-on .ar-half__chapter > .wrap { transition: opacity 300ms var(--ar-ease); }
+.ar-on .ar-half__chapter:not(.is-on, :focus-within) > .wrap { opacity: 0; }
+
+/* =====================================================================================================
+   14  growing-line: one short drawn line that joins the hero to the first real sentence of the next section, drawn
+       as the visitor scrolls the first screen (Steirereck). It lives in the space the two sections already take: no
+       screen of its own. architecture.js lays the path between the two anchors and writes --ar-p; the hero's own
+       composition stays as dealt.
+   ===================================================================================================== */
+.ar-line__svg { display: none; }
+main > section.ar-line__next > .wrap.wrap { display: grid; gap: var(--s-5); }
+.ar-line__next h2 { max-width: 18ch; }
+.ar-line__next p { max-width: 44ch; }
+@media (min-width: 768px) {
+  main > section.ar-line__next > .wrap.wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .ar-line__next h2 { grid-column: 1 / 7; }
+  .ar-line__next p { grid-column: 8 / -1; }
+}
+/* the line runs behind the words of the section it enters (that section stands over it), never over them */
+.ar-on .ar-line { position: relative; }
+.ar-on .ar-line + * { position: relative; z-index: 1; }
+.ar-on .ar-line__svg { display: block; position: absolute; left: 0; top: 0; z-index: 0; width: 100%; pointer-events: none; overflow: visible; }
+.ar-line__svg path { fill: none; stroke: var(--ar-line-ink, var(--ink)); stroke-width: var(--ar-line-w, 2px); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--ar-p, 0)); }
+.ar-line__svg circle { fill: var(--ar-line-ink, var(--ink)); }
+.ar-line__svg .ar-line__end { opacity: 0; transition: opacity 300ms var(--ar-ease); }
+.ar-line[data-ar-done] .ar-line__svg .ar-line__end { opacity: 1; }
+
+/* a phone keeps the kit's side margin */
+@media (max-width: 767px) {
+  .ar-step :is(h2, h3), .ar-hour__text :is(h2, h3), .ar-chapter__text :is(h1, h2) { max-width: none; }
+}
+
+/* panels hand over one at a time (clean-10b item 3; r26 Tracewell: the trail's windows crossed over in one frame, and
+   its last window stood 12px over the span window, "chart over span panel"): a state that is a product window fades
+   out before the next one comes in, never two half-seen windows in one frame (photographs still cross over); the
+   section after a held stage keeps its own top padding, so a window there starts below the stage's last panel with
+   air (the gate's picture-overlap FAILs two sections' windows under 40px apart) */
+.ar-on [data-ar-track] [data-ar-state]:is([data-ui], .app-frame, .ui, :has(> [data-ui], > .app-frame, > .ui)) { transition-duration: 240ms; transition-delay: 0ms; }
+.ar-on [data-ar-track] [data-ar-state].is-on:is([data-ui], .app-frame, .ui, :has(> [data-ui], > .app-frame, > .ui)) { transition-delay: 240ms; }

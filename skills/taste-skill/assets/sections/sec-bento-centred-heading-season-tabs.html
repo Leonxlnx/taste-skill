@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-bento-centred-heading-season-tabs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-bento-centred-heading-season-tabs: a bento that changes with a tab. The heading and one line centred, a
+   segmented control of three seasons centred under them; then one bento per season on the page's twelve columns:
+   a large photograph on columns 1 to 6 beside a stack on 7 to 12 of a text tile (what the season is for, one line,
+   one link) over a pair: a smaller photograph and a tile with the months and one practical fact. Picking a season
+   swaps the whole bento; the new one rises 8px and fades in (420ms, ease-out). The control is three radio buttons
+   in labels with CSS :has, so it works by keyboard and with no script; with reduced motion the swap is instant. On
+   a phone the control spans the width, the large photograph leads at 4:3, the text tile follows and the pair stays
+   side by side. Fits a lodge, a campsite, a farm or a school whose offer changes by season or by audience. */
+[data-pattern="sec-bento-centred-heading-season-tabs"] {
+  & .head { display: grid; gap: var(--s-4); }
+  & h2 { max-width: 16ch; }
+  & .head p { font-size: var(--t-lead); line-height: 1.5; color: var(--muted); max-width: 40ch; }
+  & .tabs { margin: var(--s-6) auto 0; display: flex; width: max-content; padding: 4px; gap: 4px; border-radius: 999px; background: var(--surface); }
+  & .tabs label { position: relative; display: grid; place-items: center; min-width: 120px; height: 44px; padding: 0 var(--s-5); border-radius: 999px; font-weight: 500; color: var(--muted); cursor: pointer; transition: background-color 200ms ease-out, color 200ms ease-out; }
+  & .tabs input { position: absolute; inset: 0; margin: 0; appearance: none; background: none; border: 0; border-radius: inherit; cursor: pointer; }
+  & .tabs input:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+  & .tabs label:has(:checked) input:focus-visible { outline-color: var(--bg); }
+  & .tabs label:hover { color: var(--ink); }
+  & .tabs label:has(:checked) { background: var(--ink); color: var(--bg); }
+  & .panels { margin-top: var(--s-7); }
+  & .panel { display: none; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+  &:has([value="winter"]:checked) [data-season="winter"], &:has([value="summer"]:checked) [data-season="summer"], &:has([value="autumn"]:checked) [data-season="autumn"] { display: grid; }
+  & .tile { min-width: 0; border-radius: var(--r-lg); overflow: clip; }
+  & .ph { position: relative; }
+  & .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .big { grid-column: 1 / span 6; height: 560px; }
+  & .side { grid-column: 7 / span 6; height: 560px; display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gutter); min-width: 0; }
+  & .txt { display: flex; flex-direction: column; align-items: start; padding: var(--s-6); background: var(--surface); }
+  & h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(28px, 2.4vw, 34px); line-height: 1.1; }
+  & .txt p { margin-top: var(--s-3); color: var(--muted); max-width: 30ch; }
+  & .more { margin-top: auto; padding-block: 10px; margin-bottom: -10px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  & .more:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  & .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); min-height: 0; }
+  & .fact { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-2); padding: var(--s-5); background: var(--p-inv-bg); color: var(--p-inv-ink); }
+  & .fact b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 26px; line-height: 1.1; letter-spacing: var(--display-tracking); }
+  & .fact span { color: var(--p-inv-muted); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.m-live [data-pattern="sec-bento-centred-heading-season-tabs"] .panel { animation: sec-bento-centred-heading-season-tabs-in 420ms var(--m-out-ease, cubic-bezier(.2, .7, .2, 1)) both; }
+  @keyframes sec-bento-centred-heading-season-tabs-in { from { opacity: 0; translate: 0 8px; } }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-bento-centred-heading-season-tabs"] .big, [data-pattern="sec-bento-centred-heading-season-tabs"] .side { height: 480px; }
+  [data-pattern="sec-bento-centred-heading-season-tabs"] .big { grid-column: 1 / span 6; }
+  [data-pattern="sec-bento-centred-heading-season-tabs"] .side { grid-column: 7 / span 6; }
+  [data-pattern="sec-bento-centred-heading-season-tabs"] .txt { padding: var(--s-5); }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-bento-centred-heading-season-tabs"] .tabs { width: 100%; }
+  [data-pattern="sec-bento-centred-heading-season-tabs"] .tabs label { flex: 1; min-width: 0; padding: 0; }
+  [data-pattern="sec-bento-centred-heading-season-tabs"] .panels { margin-top: var(--s-6); }
+  [data-pattern="sec-bento-centred-heading-season-tabs"] .panel { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  [data-pattern="sec-bento-centred-heading-season-tabs"] :is(.big, .side) { grid-column: 1; }
+  [data-pattern="sec-bento-centred-heading-season-tabs"] .big { height: auto; aspect-ratio: 4 / 3; }
+  [data-pattern="sec-bento-centred-heading-season-tabs"] .side { height: auto; grid-template-rows: none; gap: var(--s-4); }
+  [data-pattern="sec-bento-centred-heading-season-tabs"] .txt .more { margin-top: var(--s-5); }
+  [data-pattern="sec-bento-centred-heading-season-tabs"] .pair { gap: var(--s-4); }
+  [data-pattern="sec-bento-centred-heading-season-tabs"] .pair .ph { aspect-ratio: 4 / 5; }
+  [data-pattern="sec-bento-centred-heading-season-tabs"] .fact { padding: var(--s-4); }
+  [data-pattern="sec-bento-centred-heading-season-tabs"] .fact b { font-size: 22px; }
+  [data-pattern="sec-bento-centred-heading-season-tabs"] .fact span { font-size: var(--t-small); line-height: 1.4; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-bento-centred-heading-season-tabs" data-align="centre" class="brand-place ground-base">
+<div class="wrap">
+    <div class="head section-head--center">
+      <h2 data-reveal="lines">A different house every season</h2>
+      <p data-reveal="up">Twelve rooms at 1,400 metres. Pick a season to see what a stay holds.</p>
+    </div>
+    <div class="tabs" role="radiogroup" aria-label="Season" data-reveal="up"><label><input type="radio" name="season" value="winter" checked>Winter</label><label><input type="radio" name="season" value="summer">Summer</label><label><input type="radio" name="season" value="autumn">Autumn</label></div>
+    <div class="panels" data-reveal="up">
+      <div class="panel" data-season="winter" role="group" aria-label="Winter">
+        <div class="tile ph big"><img src="../photos/img/m61895670-1200.webp" srcset="../photos/img/m61895670-1200.webp 1200w, ../photos/img/m61895670-1800.webp 1800w" sizes="(max-width: 767px) 100vw, 46vw" alt="Wide snowy valley with a village and ski runs below white peaks" loading="lazy"></div>
+        <div class="side">
+          <div class="tile txt"><h3>Ski from the door</h3><p>The lift is 300 m down the track, and boots dry overnight by the stove.</p><a class="more" href="#winter">Winter dates</a></div>
+          <div class="pair">
+            <div class="tile ph"><img src="../photos/img/m61756891-1200.webp" srcset="../photos/img/m61756891-1200.webp 1200w, ../photos/img/m61756891-1800.webp 1800w" sizes="(max-width: 767px) 50vw, 22vw" alt="Small wooden huts half buried in snow" loading="lazy"></div>
+            <div class="tile fact"><b>December to March</b><span>Ski bus at 7:40 and 9:10</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" data-season="summer" role="group" aria-label="Summer">
+        <div class="tile ph big"><img src="../photos/img/m74176853-1200.webp" srcset="../photos/img/m74176853-1200.webp 1200w, ../photos/img/m74176853-1800.webp 1800w" sizes="(max-width: 767px) 100vw, 46vw" alt="Alpine meadow with a lone chalet and blue ranges behind" loading="lazy"></div>
+        <div class="side">
+          <div class="tile txt"><h3>Walk from the door</h3><p>Eleven marked trails start at the gate. We pack lunch for the long ones.</p><a class="more" href="#summer">Summer dates</a></div>
+          <div class="pair">
+            <div class="tile ph"><img src="../photos/img/m62197902-1200.webp" srcset="../photos/img/m62197902-1200.webp 1200w, ../photos/img/m62197902-1800.webp 1800w" sizes="(max-width: 767px) 50vw, 22vw" alt="Trail through mossy hills with snow on the far ridge" loading="lazy"></div>
+            <div class="tile fact"><b>June to September</b><span>Packed lunch on request</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" data-season="autumn" role="group" aria-label="Autumn">
+        <div class="tile ph big"><img src="../photos/img/m71418747-1200.webp" srcset="../photos/img/m71418747-1200.webp 1200w, ../photos/img/m71418747-1800.webp 1800w" sizes="(max-width: 767px) 100vw, 46vw" alt="Golden larches on a mountainside under a blue sky" loading="lazy"></div>
+        <div class="side">
+          <div class="tile txt"><h3>Larches and a quiet house</h3><p>The trees turn in October, and the rooms cost half the summer price.</p><a class="more" href="#autumn">Autumn dates</a></div>
+          <div class="pair">
+            <div class="tile ph"><img src="../photos/img/m62126290-1200.webp" srcset="../photos/img/m62126290-1200.webp 1200w, ../photos/img/m62126290-1800.webp 1800w" sizes="(max-width: 767px) 50vw, 22vw" alt="Timber-lined living room with low sofas facing a wall of windows on a lake" loading="lazy"></div>
+            <div class="tile fact"><b>October and November</b><span>Rooms from €120 a night</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-pricing-two-editions-colour-field</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-pricing-two-editions-colour-field (its id from its first form, a field of the brand colour): two editions side by
+   side on the section's own ground, the heading and one line at the top left. No cards, no tag, no lift (clean-6c item
+   3; r23 Tracewell: a white card on the dark page, a "Picked by 7 in 10" tag and the price at weight 900): each edition
+   is a column of six of the twelve, 24px apart, its name, one line, the price in the display face at its own weight
+   (88px at 1440), a full-width button and three or four points. The edition most take carries the primary button, the
+   other the secondary; nothing else sets it apart. One line under them states what both share. On a phone they stack,
+   the edition most take first. */
+[data-pattern="sec-pricing-two-editions-colour-field"] {
+  & .head { display: grid; gap: var(--s-4); margin-bottom: var(--head-gap); }
+  & h2 { max-width: 14ch; }
+  & .head p { font-size: var(--t-lead); max-width: 36ch; }
+  & .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+  & .ed { display: grid; gap: var(--s-4); align-content: start; }
+  & .ed h3 { font-family: var(--font-text); font-stretch: 100%; text-transform: none; }
+  & .price { display: flex; align-items: baseline; gap: var(--s-3); margin-block: var(--s-4) var(--s-2); }
+  & .price b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(64px, 6.1vw, 88px); line-height: .9; font-variant-numeric: tabular-nums; }
+  & .ed .btn { justify-content: center; margin-block: var(--s-3); }
+  & .inc { display: grid; gap: var(--s-3); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
+  & .inc li { display: flex; gap: var(--s-3); align-items: start; }
+  & .inc .i { flex: none; align-self: start; width: 6px; height: 6px; margin-top: calc(.775em - 3px); background: currentColor; }
+  & .ed p { color: inherit; }
+  & .both { margin-top: var(--s-6); max-width: 60ch; color: var(--muted); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-pricing-two-editions-colour-field"] .pair { grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
+  [data-pattern="sec-pricing-two-editions-colour-field"] .ed--most { order: -1; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-pricing-two-editions-colour-field" class="brand-game">
+<div class="wrap">
+    <div class="head"><h2 data-reveal="heading">Two editions, one galaxy</h2><p data-reveal="up">Everyone plays on the same servers.</p></div>
+    <div class="pair" data-reveal="stagger">
+      <div class="ed"><h3>Standard</h3><p>The full game and every season map.</p><p class="price"><b>€29</b><span>once</span></p>
+        <a class="btn btn--secondary" href="#standard">Buy Standard</a>
+        <ul class="inc"><li><span class="i" aria-hidden="true"></span>Six starting hulls</li><li><span class="i" aria-hidden="true"></span>Ranked and open systems</li><li><span class="i" aria-hidden="true"></span>Cross-play on PC and console</li></ul></div>
+      <div class="ed ed--most"><h3>Founder</h3><p>For commanders who start on day one.</p><p class="price"><b>€49</b><span>once</span></p>
+        <a class="btn btn--primary" href="#founder">Buy Founder</a>
+        <ul class="inc"><li><span class="i" aria-hidden="true"></span>Everything in Standard</li><li><span class="i" aria-hidden="true"></span>Three days of early access</li><li><span class="i" aria-hidden="true"></span>The Meridian hull paint</li><li><span class="i" aria-hidden="true"></span>Your name on the first star chart</li></ul></div>
+    </div>
+    <p class="both" data-reveal="up">No season pass and no paid hulls. Both editions get every update.</p>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

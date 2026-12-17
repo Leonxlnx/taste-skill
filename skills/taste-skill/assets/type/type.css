@@ -1,0 +1,229 @@
+/* taste-skill assets/type/type.css - text treatments (references/type-elements.md).
+   One or two "show" treatments a page, the drawn wordmark first (index.json "counts": true); the craft ones (captions, tabular
+   figures, hanging punctuation, optical sizes) go wherever they fit. Every block reads the page's own tokens
+   (--font-display, --font-text, --p-ink, --p-muted, --p-accent, --p-surface) and keeps a still, readable state
+   without script and under prefers-reduced-motion. `scripts/type.mjs make <id>` copies one block with its markup.
+   Each block sits between its "@tt <id>" and "@tt-end" comments. */
+
+/* @tt wordmark */
+/* the client's name drawn as outlines by `type.mjs wordmark` (joins, an alternate, a drawn form, a cut): the page's
+   one graphic thing no font gives. The SVG's viewBox is the ink, so at width:100% the name meets both column edges.
+   As the hero's name or as a page-wide word at the close, after a small text spread. The live-text fallback .tt-fit
+   (type.js fits it on one line) is for a name that must stay selectable text. */
+.tt-wordmark { margin: 0; line-height: 0; color: var(--tt-wordmark-ink, var(--heading-ink, var(--p-ink))); }
+.tt-wordmark > svg { display: block; width: 100%; height: auto; max-height: var(--tt-wordmark-max, none); }
+.tt-fit { display: block; width: 100%; white-space: nowrap; overflow: hidden; margin: 0;
+  font-family: var(--font-display); font-weight: var(--display-weight, 400);
+  font-size: var(--tt-fit-start, clamp(64px, 15vw, 280px)); line-height: var(--tt-fit-leading, 0.86);
+  letter-spacing: var(--tt-fit-tracking, -0.035em); padding-bottom: 0.06em; }
+.tt-fit > span { display: inline-block; }
+/* @tt-end */
+
+/* @tt accent-word */
+/* one word or a short phrase of a grotesk headline set in the pairing's accent face (a serif italic). The accent
+   face has a smaller x-height than the grotesk at the same size, so it is set a little larger and sits on the
+   same baseline. */
+.tt-accent {
+  font-family: var(--tt-accent-face, var(--font-accent, "Instrument Serif", Georgia, serif));
+  font-style: var(--tt-accent-style, italic);
+  font-weight: var(--tt-accent-weight, 400);
+  font-size: var(--tt-accent-scale, 1.08em);
+  letter-spacing: var(--tt-accent-tracking, -0.01em);
+  line-height: 0;
+}
+/* @tt-end */
+
+/* @tt two-tone */
+/* a headline in two sentences: the claim in the heading ink, the plain second half in the muted ink */
+.tt-two-tone { color: var(--heading-ink, var(--p-ink)); }
+.tt-two-tone .tt-quiet { color: var(--tt-quiet-ink, var(--p-muted)); }
+/* @tt-end */
+
+/* @tt inline-picture */
+/* a small picture of the thing the headline names, set in the line like a word: as tall as the capitals, slightly
+   rounded; one object on a plain ground, cropped tight (a texture or a room reads as a smudge at this size). The
+   words around it are complete without it (alt=""). */
+.tt-inpic {
+  display: inline-block; vertical-align: var(--tt-inpic-align, -0.06em);
+  height: var(--tt-inpic-h, 0.74em); aspect-ratio: var(--tt-inpic-ratio, 1.6);
+  margin: 0 var(--tt-inpic-gap, 0.1em); border-radius: var(--tt-inpic-radius, 0.16em);
+  overflow: hidden; background: var(--p-surface, #ddd);
+}
+.tt-inpic > img, .tt-inpic > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 599px) { .tt-inpic { aspect-ratio: var(--tt-inpic-ratio-phone, 1.25); } }
+/* @tt-end */
+
+/* @tt inline-mark */
+/* a one-colour mark from the page's icon set inside a headline, in the heading ink, as tall as the x-height to the
+   capitals, its stroke as heavy as the headline's stems (--tt-inmark-stroke: about 2 for a 400 face, 3 for a 700, on
+   a 24-unit icon); never a coloured emoji */
+.tt-inmark { display: inline-block; width: var(--tt-inmark-size, 0.7em); height: var(--tt-inmark-size, 0.7em);
+  vertical-align: var(--tt-inmark-align, -0.02em); margin: 0 0.08em; color: var(--tt-inmark-ink, currentColor); }
+.tt-inmark > svg { display: block; width: 100%; height: 100%; stroke-width: var(--tt-inmark-stroke, 2.6); }
+/* @tt-end */
+
+/* @tt figure-unit */
+/* a figure set big with its unit small: the number is the picture of the section */
+.tt-figure {
+  display: inline-flex; align-items: flex-start; gap: var(--tt-unit-gap, 0.06em);
+  font-family: var(--font-display); font-weight: var(--display-weight, 400);
+  font-size: var(--tt-figure-size, clamp(72px, 11vw, 176px)); line-height: 0.88;
+  letter-spacing: var(--tt-figure-tracking, -0.035em);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.tt-figure__unit {
+  font-family: var(--tt-unit-face, var(--font-text)); font-weight: 400;
+  font-size: var(--tt-unit-scale, 0.26em); letter-spacing: 0; line-height: 1;
+  margin-top: var(--tt-unit-rise, 0.12em);
+}
+.tt-figure--base { align-items: baseline; }
+.tt-figure--base .tt-figure__unit { margin-top: 0; }
+.tt-figure__says { display: block; margin-top: var(--s-3, 16px); max-width: 26ch;
+  font-family: var(--font-text); font-size: var(--t-lead, 18px); line-height: 1.45; color: var(--p-muted); }
+/* @tt-end */
+
+/* @tt side-notes */
+/* notes in the margin beside the paragraph they belong to; on a phone each note follows its paragraph */
+.tt-notes { display: grid; grid-template-columns: minmax(0, var(--tt-notes-measure, 62ch)) minmax(0, var(--tt-note-measure, 24ch));
+  column-gap: var(--tt-notes-gap, clamp(32px, 4vw, 64px)); row-gap: var(--s-4, 20px); align-items: start; }
+.tt-notes > :not(.tt-note) { grid-column: 1; }
+.tt-note { grid-column: 2; font-family: var(--font-text); font-size: var(--tt-note-size, 14px); line-height: 1.5; color: var(--p-muted); }
+.tt-note > .tt-ref, .tt-ref { font-size: 0.66em; line-height: 0; vertical-align: 0.5em; font-variant-numeric: lining-nums; }
+.tt-ref { margin-left: 0.08em; color: var(--tt-ref-ink, var(--p-accent, currentColor)); }
+.tt-note > .tt-ref { margin: 0 0.35em 0 0; }
+@media (max-width: 899px) {
+  .tt-notes { grid-template-columns: minmax(0, 1fr); }
+  .tt-note { grid-column: 1; margin-top: calc(var(--s-2, 8px) * -1); padding-left: 1.2em; }
+}
+/* @tt-end */
+
+/* @tt pull-quote */
+/* a sentence from a customer, a maker or a review set large in the display face; the opening mark hangs outside the
+   text edge so the words line up with the column */
+.tt-pull { margin: 0; }
+.tt-pull > p {
+  max-width: var(--tt-pull-measure, 22ch); margin: 0;
+  font-family: var(--font-display); font-weight: var(--display-weight, 400);
+  font-size: var(--tt-pull-size, clamp(28px, 3.4vw, 52px)); line-height: 1.14; letter-spacing: -0.012em;
+  text-wrap: balance; text-indent: var(--tt-pull-hang, -0.42em);
+}
+@supports (hanging-punctuation: first) { .tt-pull > p { text-indent: 0; hanging-punctuation: first last; } }
+.tt-pull > footer, .tt-pull cite { display: block; margin-top: 0.9em; font-family: var(--font-text); font-style: normal;
+  font-size: 15px; line-height: 1.45; color: var(--p-muted); }
+/* @tt-end */
+
+/* @tt drop-cap */
+/* the first letter of a long text set over three lines in the display face */
+.tt-dropcap::first-letter {
+  -webkit-initial-letter: var(--tt-drop-lines, 3); initial-letter: var(--tt-drop-lines, 3);
+  font-family: var(--font-display); font-weight: var(--display-weight, 400);
+  color: var(--tt-drop-ink, var(--heading-ink, inherit)); margin-inline-end: var(--tt-drop-gap, 0.6rem); /* rem: Chrome resolves em here against the paragraph, the float fallback against the letter */
+}
+@supports not ((initial-letter: 3) or (-webkit-initial-letter: 3)) {
+  .tt-dropcap::first-letter { float: left; font-size: 3.6em; line-height: 0.82; margin: 0.08em var(--tt-drop-gap, 0.6rem) 0 0; }
+}
+/* @tt-end */
+
+/* @tt index-list */
+/* a list of names set large (projects, rooms, dishes, stores); a row's picture shows beside the pointer on hover and
+   as a small picture in the row on touch screens */
+.tt-index { list-style: none; margin: 0; padding: 0; position: relative; }
+.tt-index > li > a, .tt-index > li > .tt-index__row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--s-4, 20px);
+  padding: var(--tt-index-pad, 0.18em) 0; color: inherit; text-decoration: none;
+  font-family: var(--font-display); font-weight: var(--display-weight, 400);
+  font-size: var(--tt-index-size, clamp(30px, 4.6vw, 72px)); line-height: 1.04; letter-spacing: -0.02em;
+}
+.tt-index__meta { font-family: var(--font-text); font-size: 15px; letter-spacing: 0; color: var(--p-muted);
+  font-variant-numeric: tabular-nums lining-nums; }
+.tt-index__pic { position: absolute; z-index: 2; pointer-events: none; width: var(--tt-index-pic, clamp(180px, 18vw, 280px));
+  aspect-ratio: var(--tt-index-ratio, 4 / 5); object-fit: cover; border-radius: var(--tt-index-radius, 6px);
+  right: 22%; top: 50%; translate: 0 -50%; opacity: 0; scale: 0.96;
+  transition: opacity 0.22s ease, scale 0.32s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.tt-index > li { position: relative; transition: color 0.2s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .tt-index:has(li:hover, li:focus-within) > li:not(:hover, :focus-within) { color: var(--p-muted); }
+  .tt-index > li:hover .tt-index__pic, .tt-index > li:focus-within .tt-index__pic { opacity: 1; scale: 1; }
+  .tt-index[data-follow] .tt-index__pic { right: auto; left: var(--tt-x, 60%); top: var(--tt-y, 50%); translate: -50% -50%; }
+}
+@media (hover: none), (pointer: coarse) {
+  .tt-index > li > a, .tt-index > li > .tt-index__row { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .tt-index__pic { position: static; grid-row: 1; grid-column: 1; width: 1.6em; aspect-ratio: 1; opacity: 1; scale: 1;
+    translate: none; align-self: center; border-radius: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .tt-index__pic { transition: none; } }
+/* @tt-end */
+
+/* @tt line-mask */
+/* a section heading set line by line through a mask the first time it scrolls into view (type.js splits the lines,
+   then gives the heading back as plain text). Never the hero on load: masked lines rising on load are the most
+   repeated entrance of our test pages */
+.tt-line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.tt-line__in { display: block; translate: 0 106%; transition: translate 0.9s cubic-bezier(0.2, 0.7, 0.1, 1); transition-delay: calc(var(--i, 0) * 90ms); }
+.tt-lines.is-in .tt-line__in { translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .tt-line__in { translate: none; transition: none; } }
+/* @tt-end */
+
+/* @tt draw-mark */
+/* a phrase struck through (the old way), drawn once as it enters (type.js adds .is-drawn), with the new way after it
+   in the same line. Without script it is drawn already */
+.tt-strike { background-repeat: no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background-image: linear-gradient(var(--tt-strike-ink, currentColor) 0 0);
+  background-position: 0 56%; background-size: 100% var(--tt-strike-weight, max(2px, 0.06em)); color: var(--tt-struck-ink, var(--p-muted));
+  transition: background-size 0.9s cubic-bezier(0.3, 0.6, 0.2, 1) 0.15s; }
+.tt-js .tt-strike:not(.is-drawn) { background-size: 0% var(--tt-strike-weight, max(2px, 0.06em)); }
+@media (prefers-reduced-motion: reduce) { .tt-strike { transition: none; } }
+@media (forced-colors: active) { .tt-strike { background: none; text-decoration: line-through; } }
+/* @tt-end */
+
+/* @tt statement-text */
+/* a paragraph set at heading size in the muted ink with the few words that carry it in the heading ink */
+.tt-statement { font-family: var(--font-display); font-weight: var(--display-weight, 400);
+  font-size: var(--tt-statement-size, clamp(26px, 3.2vw, 48px)); line-height: 1.16; letter-spacing: -0.012em;
+  max-width: var(--tt-statement-measure, 30ch); color: var(--p-muted); text-wrap: pretty; }
+.tt-statement b, .tt-statement strong { font-weight: inherit; color: var(--heading-ink, var(--p-ink)); }
+/* @tt-end */
+
+/* @tt edge-word */
+/* one word (the place, the season, the collection) set along the edge of a picture, reading upward; on a phone it
+   lies down and sits under the picture */
+.tt-edge { writing-mode: vertical-rl; rotate: 180deg; margin: 0; font-family: var(--font-display);
+  font-weight: var(--display-weight, 400); font-size: var(--tt-edge-size, clamp(48px, 7vw, 120px)); line-height: 0.9;
+  letter-spacing: -0.02em; white-space: nowrap; color: var(--tt-edge-ink, var(--heading-ink, var(--p-ink))); }
+@media (max-width: 699px) { .tt-edge { writing-mode: horizontal-tb; rotate: none; font-size: clamp(40px, 12vw, 64px); } }
+/* @tt-end */
+
+/* @tt magazine-caption */
+/* a caption under or beside a picture: a run-in title in the ink, the line in the muted ink, at most two lines */
+.tt-caption { margin-top: var(--s-2, 10px); max-width: var(--tt-caption-measure, 48ch); font-family: var(--font-text);
+  font-size: var(--tt-caption-size, 14px); line-height: 1.45; color: var(--p-muted); text-wrap: pretty; }
+.tt-caption > b { font-weight: 500; color: var(--p-ink); }
+@media (min-width: 900px) {
+  .tt-figure-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22ch); column-gap: var(--s-4, 24px); align-items: end; }
+  .tt-figure-side > .tt-caption { margin: 0; }
+}
+/* @tt-end */
+
+/* @tt tabular-figures */
+/* figures that line up in columns: prices, times, sizes, scores */
+.tt-tnum { font-variant-numeric: tabular-nums lining-nums; }
+.tt-table { width: 100%; border-collapse: collapse; font-family: var(--font-text); font-variant-numeric: tabular-nums lining-nums; }
+.tt-table th, .tt-table td { padding: 0.7em 1em 0.7em 0; text-align: left; vertical-align: baseline; }
+.tt-table th { font-weight: 500; color: var(--p-muted); }
+.tt-table .num { text-align: right; padding-right: 0; }
+/* @tt-end */
+
+/* @tt hanging-punctuation */
+/* quotes and list markers hang outside the text edge, so the letters line up */
+.tt-hang { hanging-punctuation: first allow-end last; }
+@supports not (hanging-punctuation: first) { .tt-hang > .tt-open { margin-left: -0.42em; } }
+.tt-hang-list { padding-left: 0; list-style-position: outside; }
+/* @tt-end */
+
+/* @tt optical-display */
+/* the face's optical size and its own alternates at display size, and the tracking for the size */
+.tt-optical { font-optical-sizing: auto; font-kerning: normal; font-variant-ligatures: common-ligatures contextual;
+  letter-spacing: var(--tt-track, -0.022em); }
+.tt-optical[data-opsz] { font-variation-settings: "opsz" var(--tt-opsz, 72); }
+.tt-optical[data-ss] { font-feature-settings: var(--tt-ss, "ss01"); }
+/* @tt-end */

@@ -1,0 +1,55 @@
+// node tests/field/type-spacing.mjs
+// Measure the bundled fonts in one blank browser tab. No project, server or network.
+// This estimates where pairs touch at display sizes. Inspect real titles at their
+// final size too. Rasterization, shaping, ligatures and language all affect fit.
+import { measure } from './measure-type.mjs';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { direct } from '../../skills/taste-skill/scripts/direct.mjs';
+import { CPU_GL, startChrome } from '../../skills/taste-skill/scripts/lib/browser.mjs';
+
+const sample = [
+  'Common Beat Walk In Pairs Open Air Dance & music identities. Köln im südlichen Rheinland.',
+  'Eine Werkstatt für Möbel, Muster und Zeit. A day in the life of letters. A closer look at the printing house.',
+  'A different direction. Words in the right place. Soft type, big ideas. Smaller, quieter, quicker.',
+  'Lately and today. Your search results. The difference between products. Mastering rhythm without losing your place.',
+  'Design for movement. Zeit für einen Tapetenwechsel. Das schwächste Glied.',
+  'KUNST FREI PLATZ LONDON COMMON BEAT OPEN AIR BÜCHER WIEN PROJEKTE COSMOS 1248 100 9675 2350'
+].join(' ');
+
+const families = new Map();
+for (let series = 1; series <= 12; series++) {
+  const { type } = direct('portfolio', 'Studio', { type: true, seed: 1, series });
+  const [, weight, gap] = type.note.match(/^Title weight (\d+), menu \d+\. Try (-[\d.]+)em/);
+  assert.match(type.folder, /^assets\/fonts\/[a-z-]+$/);
+  const family = families.get(type.folder) || { name: type.family, sizes: [] };
+  family.sizes.push([Number(weight), Number(gap)]);
+  families.set(type.folder, family);
+}
+assert.equal(families.size, 4);
+
+const browser = startChrome({ args: [...CPU_GL, '--disable-background-networking'] });
+try {
+  await browser.ready;
+  const { targetId } = await browser.call('Target.createTarget', { url: 'about:blank' });
+  const { sessionId } = await browser.call('Target.attachToTarget', { targetId, flatten: true });
+  const rows = [];
+  for (const [folder, { name, sizes }] of families) {
+    assert.equal(new Set(sizes.map(([weight]) => weight)).size, 3);
+    const url = new URL('../../skills/taste-skill/' + folder + '/latin.woff2', import.meta.url);
+    const args = [name, readFileSync(url, 'base64'), sizes, sample];
+    const expression = '(' + measure.toString() + ')(...' + JSON.stringify(args) + ')';
+    const { result, exceptionDetails } = await browser.call('Runtime.evaluate',
+      { expression, returnByValue: true, awaitPromise: true }, sessionId);
+    assert(!exceptionDetails, exceptionDetails?.exception?.description);
+    rows.push(...result.value);
+  }
+  console.table(rows);
+  for (const row of rows) {
+    assert(row.pairs > 200 && row.proposed <= row.native + 2 && row.proposed <= row.tight,
+      'Inspect ' + row.name + ' ' + row.weight + ' in the browser');
+  }
+  console.log('ok - all 12 title settings, estimated overlaps at native, suggested and -0.06em tracking');
+} finally {
+  await browser.close();
+}

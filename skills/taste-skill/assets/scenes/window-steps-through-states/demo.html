@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holdfast, the shared inbox for small shops</title>
+<meta name="description" content="Demo of the scene in which one product window holds still beside four steps and takes each step's state, on a support inbox's page.">
+<script>document.documentElement.classList.add('sc-js');setTimeout(()=>document.documentElement.classList.add('sc-safe'),2500)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../system.css">
+<link rel="stylesheet" href="../_demo/demo.css">
+<link rel="stylesheet" href="../scenes.css">
+<link rel="stylesheet" href="scene.css">
+<style>
+  :root { --p-bg: #fbfaf7; --p-surface: #efede7; --p-ink: #1a1a17; --p-muted: #4b4a45; --p-accent: #1d6b52; --p-accent-ink: #ffffff; --p-action: #1a1a17; --p-action-ink: #ffffff;
+          --p-inv-bg: #1a1a17; --p-inv-surface: #24241f; --p-inv-ink: #f3f2ee; --p-inv-muted: #aeada6; --p-inv-accent: #8fd1b6; --p-inv-accent-ink: #1a1a17; --p-inv-action: #f3f2ee; --p-inv-action-ink: #1a1a17;
+          --font-display: "Geist", system-ui, sans-serif; --font-text: "Geist", system-ui, sans-serif; --display-weight: 500; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); margin-top: var(--s-7); }
+  .facts b { display: block; font: var(--display-weight) var(--t-h3)/1.1 var(--font-display); letter-spacing: -0.02em; }
+  .facts span { display: block; margin-top: var(--s-2); color: var(--muted); }
+  @media (max-width: 767px) { .facts { grid-template-columns: 1fr; gap: var(--s-5); } }
+</style>
+</head>
+<body>
+<header class="demo-nav"><div class="container">
+  <a class="demo-nav__logo" href="#"><i></i>Holdfast</a>
+  <nav class="demo-nav__links"><a href="#">Product</a><a href="#">Shops</a><a href="#">Pricing</a><a href="#">Help</a></nav>
+  <div class="demo-nav__actions"><a class="btn btn--secondary btn--sm" href="#">Log in</a><a class="btn btn--primary btn--sm" href="#">Try it free</a></div>
+</div></header>
+<main>
+  <section class="section section--hero">
+    <div class="container">
+      <div class="grid grid--middle">
+        <div class="span-6 stack-5">
+          <h1>The shared inbox for shops with two to ten people</h1>
+          <p class="t-lead" style="margin-top:16px">Holdfast puts email, chat and your contact form in one list, with the order beside every message. From €12 a person a month.</p>
+          <div class="btn-row" style="margin-top:24px"><a class="btn btn--primary" href="#">Try it free</a><a class="btn btn--secondary" href="#">See pricing</a></div>
+        </div>
+        <div class="span-6 start-7">
+          <div class="ux" role="img" aria-label="The Holdfast inbox on a Monday morning: 12 open requests, 4 of them yours">
+            <div class="ux__bar"><i></i><i></i><i></i><b>Holdfast</b><span>Inbox</span></div>
+            <div class="ux__body">
+              <div class="ux__side"><span class="on">Inbox<em>12</em></span><span>Mine<em>4</em></span><span>Waiting<em>3</em></span><span>Solved</span></div>
+              <div class="ux__main">
+                <div class="ux__head"><h4>Monday, 7 December</h4><span class="ux__btn">New reply</span></div>
+                <div class="ux__tiles"><div class="ux__tile"><span>Open</span><b>12</b></div><div class="ux__tile"><span>First reply</span><b>14 min</b></div><div class="ux__tile"><span>Solved today</span><b>9</b></div></div>
+                <div class="ux__rows">
+                  <div class="ux__row"><div><b>Refund for order 4471</b><span>Mara Lind, 10:12</span></div><span>€42.90</span><span class="ux__tag">Open</span></div>
+                  <div class="ux__row"><div><b>Invoice for October</b><span>Jonas Weber, 10:24</span></div><span>€318.00</span><span class="ux__tag">Open</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 style="max-width:20ch">Fewer tabs between a question and its answer</h2>
+      <div class="facts">
+        <div><b>3 channels</b><span>Email, chat and your site's form, in one list.</span></div>
+        <div><b>Orders inline</b><span>Shopify and WooCommerce orders beside each message.</span></div>
+        <div><b>14 min</b><span>The median first reply of our shops last month.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc" id="how" data-big-scene="window-steps-through-states" data-big-scene-opts='{"hold":2}' style="--h: 1" aria-labelledby="ws-h">
+    <div class="sc__stage">
+      <div class="ws__text">
+        <h2 id="ws-h">One request, start to finish</h2>
+        <ol class="ws__steps">
+          <li data-for="list"><h3>Every request in one list</h3><p>Email, chat and the form on your site arrive in one inbox, newest first.</p></li>
+          <li data-for="open"><h3>Open one, see the whole case</h3><p>The order, the payment and earlier messages sit beside the reply.</p></li>
+          <li data-for="group"><h3>Group the list by owner</h3><p>Each teammate sees their own requests first, so nobody answers twice.</p></li>
+          <li data-for="solve"><h3>Reply, and it is solved</h3><p>Send the answer and the request closes; the customer gets the note.</p></li>
+        </ol>
+      </div>
+      <div class="ws__win" data-state="solve" data-ui role="img" aria-label="The Holdfast inbox: the refund request from Mara Lind open beside the list, grouped by owner, solved with a reply">
+        <div class="ws__bar"><b>Holdfast</b><span class="ws__search"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>Search</span><i class="ws__av">IR</i></div>
+        <aside class="ws__side">
+          <span aria-current="true"><svg viewBox="0 0 16 16"><path d="M2 9.5V13h12V9.5M2 9.5 4 3h8l2 6.5M2 9.5h3.5l1 1.5h3l1-1.5H14"/></svg>Inbox<em><b data-was>12</b><b data-now>11</b></em></span>
+          <span><svg viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 13.5c.8-2.4 2.7-3.5 5-3.5s4.2 1.1 5 3.5"/></svg>Mine<em>4</em></span>
+          <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2 1.3"/></svg>Waiting<em>3</em></span>
+          <span><svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg>Solved</span>
+        </aside>
+        <div class="ws__main">
+          <div class="ws__list">
+            <div class="ws__grp" data-flip style="--og:0">Ines<em>3</em></div>
+            <div class="ws__row" data-flip style="--og:6"><i class="ws__dot"></i><b>Jonas Weber</b><span>Invoice for October</span><time>10:24</time><i class="ws__av">TB</i></div>
+            <div class="ws__row" data-flip data-sel style="--og:1"><i></i><b>Mara Lind</b><span>Refund for order 4471</span><time>10:12</time><i class="ws__av">IR</i></div>
+            <div class="ws__row" data-flip style="--og:7"><i class="ws__dot"></i><b>Sofia Ruiz</b><span>New delivery address</span><time>09:58</time><i class="ws__av">TB</i></div>
+            <div class="ws__row" data-flip style="--og:2"><i></i><b>Ola Nordin</b><span>Shade in another colour</span><time>09:41</time><i class="ws__av">IR</i></div>
+            <div class="ws__row" data-flip data-crop style="--og:8"><i class="ws__dot"></i><b>Pia Koch</b><span>Where is my parcel?</span><time>09:20</time><i class="ws__av">TB</i></div>
+            <div class="ws__row" data-flip data-crop style="--og:3"><i></i><b>Liam Byrne</b><span>Second lamp, same order</span><time>08:55</time><i class="ws__av">IR</i></div>
+            <div class="ws__grp" data-flip style="--og:5">Tom<em>3</em></div>
+          </div>
+          <div class="ws__detail">
+            <h4><span><i class="ws__back"><svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></i>Refund for order 4471</span><span class="ws__chip"><b data-was>Open</b><b data-now>Solved</b></span></h4>
+            <div class="ws__case">
+              <div class="ws__thread">
+                <div class="ws__msg"><small>Mara Lind, 10:12</small>The lamp arrived broken. Can I get my money back?</div>
+                <div class="ws__msg ws__msg--you"><small>You, 10:31</small>Refunded €42.90 to your card. Sorry about the lamp.</div>
+                <div class="ws__compose">Write a reply<b>Send</b></div>
+              </div>
+              <dl class="ws__order"><dt>Order</dt><dd>4471</dd><dt>Item</dt><dd>Lamp, oat</dd><dt>Paid</dt><dd>€42.90, card</dd><dt>Delivered</dt><dd>4 Dec</dd><dt>Orders</dt><dd>3</dd></dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        <div class="span-5"><h2>One price a person</h2><p class="t-lead" style="margin-top:16px">€12 a person a month. No limit on messages or channels.</p></div>
+        <div class="span-6 start-7 stack-5">
+          <p class="t-lead">Email, chat and forms, orders from Shopify and WooCommerce, saved replies and a report every Monday.</p>
+          <p class="t-lead">Thirty days free, then month by month. Leave whenever you like and take your history with you.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#">Try it free</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="container demo-footer"><span>Holdfast · demo page for the big scene “Window steps through states”</span></footer>
+<script type="module" src="../scenes.js"></script>
+</body>
+</html>

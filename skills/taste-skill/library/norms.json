@@ -1,0 +1,972 @@
+{
+ "version": "2.5.4",
+ "note": "Measured on the studied sites at 1440x900 (px). med is the median, p25 and p75 the quartiles; n is how many values. companies = software, gaming, tech, product, service and place sites together. motionKindShare is the share of sites with at least one move of that kind.",
+ "byKind": {
+  "software": {
+   "sites": 54,
+   "heroHeadlineLines": {
+    "1": 10,
+    "2": 19,
+    "3+": 16
+   },
+   "sectionHeadlineLines": {
+    "1": 110,
+    "2": 85,
+    "3+": 50
+   },
+   "h1Px": {
+    "n": 45,
+    "p25": 54,
+    "med": 64,
+    "p75": 84
+   },
+   "h2Px": {
+    "n": 244,
+    "p25": 36,
+    "med": 48,
+    "p75": 60
+   },
+   "heroWords": {
+    "n": 50,
+    "p25": 16,
+    "med": 28,
+    "p75": 40
+   },
+   "sectionWords": {
+    "n": 345,
+    "p25": 19,
+    "med": 40,
+    "p75": 83
+   },
+   "wordsPerScreen": {
+    "n": 54,
+    "p25": 39,
+    "med": 68,
+    "p75": 95
+   },
+   "spaceBetweenSectionsPx": {
+    "n": 330,
+    "p25": 92,
+    "med": 138,
+    "p75": 186
+   },
+   "sectionHeightPx": {
+    "n": 476,
+    "p25": 556,
+    "med": 844,
+    "p75": 932
+   },
+   "sectionHeightScreens": {
+    "med": 0.96,
+    "p75": 1.04
+   },
+   "density": {
+    "airy": 15,
+    "balanced": 34,
+    "dense": 5
+   },
+   "motionMovesPerSite": {
+    "n": 54,
+    "p25": 4,
+    "med": 5,
+    "p75": 7
+   },
+   "motionKindShare": {
+    "hover": 0.78,
+    "marquee": 0.44,
+    "carousel-drag": 0.39,
+    "text-split-reveal": 0.37,
+    "nav-morph": 0.35,
+    "webgl-scene": 0.31,
+    "video-loop": 0.31,
+    "pin-sequence": 0.2,
+    "scroll-scrub": 0.19,
+    "preloader": 0.17,
+    "counter": 0.13,
+    "reveal-on-scroll": 0.11,
+    "lottie": 0.11,
+    "carousel-autoplay": 0.09,
+    "parallax": 0.09,
+    "media-scale": 0.09,
+    "colour-turn": 0.07,
+    "horizontal-pan": 0.07,
+    "page-transition": 0.06,
+    "cursor": 0.06,
+    "physics": 0.04,
+    "shader-background": 0.02
+   },
+   "estimated": {
+    "spaceBetweenSections": "6% of the gaps were read from shots, not measured",
+    "motion": "27% of motion moves were inferred from code or frames, not timed"
+   }
+  },
+  "gaming": {
+   "sites": 6,
+   "heroHeadlineLines": {
+    "1": 0,
+    "2": 5,
+    "3+": 0
+   },
+   "sectionHeadlineLines": {
+    "1": 17,
+    "2": 6,
+    "3+": 4
+   },
+   "h1Px": {
+    "n": 5,
+    "p25": 62,
+    "med": 74,
+    "p75": 138
+   },
+   "h2Px": {
+    "n": 27,
+    "p25": 31,
+    "med": 40,
+    "p75": 49
+   },
+   "heroWords": {
+    "n": 6,
+    "p25": 5,
+    "med": 16,
+    "p75": 19
+   },
+   "sectionWords": {
+    "n": 39,
+    "p25": 12,
+    "med": 43,
+    "p75": 73
+   },
+   "wordsPerScreen": {
+    "n": 6,
+    "p25": 41,
+    "med": 52,
+    "p75": 54
+   },
+   "spaceBetweenSectionsPx": {
+    "n": 33,
+    "p25": 40,
+    "med": 68,
+    "p75": 134
+   },
+   "sectionHeightPx": {
+    "n": 45,
+    "p25": 450,
+    "med": 738,
+    "p75": 900
+   },
+   "sectionHeightScreens": {
+    "med": 0.82,
+    "p75": 1
+   },
+   "density": {
+    "airy": 1,
+    "balanced": 4,
+    "dense": 1
+   },
+   "motionMovesPerSite": {
+    "n": 6,
+    "p25": 4,
+    "med": 4,
+    "p75": 4
+   },
+   "motionKindShare": {
+    "hover": 0.83,
+    "carousel-drag": 0.5,
+    "preloader": 0.33,
+    "cursor": 0.33,
+    "webgl-scene": 0.33,
+    "carousel-autoplay": 0.33,
+    "media-scale": 0.17,
+    "text-split-reveal": 0.17,
+    "page-transition": 0.17,
+    "reveal-on-scroll": 0.17,
+    "scroll-scrub": 0.17,
+    "pin-sequence": 0.17,
+    "colour-turn": 0.17,
+    "parallax": 0.17
+   },
+   "estimated": {
+    "spaceBetweenSections": "3% of the gaps were read from shots, not measured",
+    "motion": "44% of motion moves were inferred from code or frames, not timed"
+   }
+  },
+  "tech": {
+   "sites": 25,
+   "heroHeadlineLines": {
+    "1": 7,
+    "2": 12,
+    "3+": 3
+   },
+   "sectionHeadlineLines": {
+    "1": 44,
+    "2": 42,
+    "3+": 36
+   },
+   "h1Px": {
+    "n": 22,
+    "p25": 60,
+    "med": 80,
+    "p75": 114
+   },
+   "h2Px": {
+    "n": 122,
+    "p25": 42,
+    "med": 48,
+    "p75": 73
+   },
+   "heroWords": {
+    "n": 22,
+    "p25": 10,
+    "med": 14,
+    "p75": 22
+   },
+   "sectionWords": {
+    "n": 147,
+    "p25": 16,
+    "med": 30,
+    "p75": 62
+   },
+   "wordsPerScreen": {
+    "n": 25,
+    "p25": 34,
+    "med": 38,
+    "p75": 51
+   },
+   "spaceBetweenSectionsPx": {
+    "n": 112,
+    "p25": 73,
+    "med": 140,
+    "p75": 231
+   },
+   "sectionHeightPx": {
+    "n": 217,
+    "p25": 692,
+    "med": 900,
+    "p75": 955
+   },
+   "sectionHeightScreens": {
+    "med": 1,
+    "p75": 1.06
+   },
+   "density": {
+    "airy": 14,
+    "dense": 1,
+    "balanced": 10
+   },
+   "motionMovesPerSite": {
+    "n": 25,
+    "p25": 5,
+    "med": 7,
+    "p75": 8
+   },
+   "motionKindShare": {
+    "text-split-reveal": 0.64,
+    "hover": 0.64,
+    "pin-sequence": 0.48,
+    "video-loop": 0.36,
+    "nav-morph": 0.32,
+    "webgl-scene": 0.28,
+    "scroll-scrub": 0.28,
+    "marquee": 0.28,
+    "parallax": 0.28,
+    "carousel-drag": 0.24,
+    "carousel-autoplay": 0.2,
+    "preloader": 0.16,
+    "shader-background": 0.12,
+    "page-transition": 0.12,
+    "media-scale": 0.12,
+    "reveal-on-scroll": 0.12,
+    "colour-turn": 0.08,
+    "counter": 0.08,
+    "cursor": 0.08,
+    "horizontal-pan": 0.04,
+    "lottie": 0.04
+   },
+   "estimated": {
+    "spaceBetweenSections": "9% of the gaps were read from shots, not measured",
+    "motion": "27% of motion moves were inferred from code or frames, not timed"
+   }
+  },
+  "product": {
+   "sites": 49,
+   "heroHeadlineLines": {
+    "1": 16,
+    "2": 8,
+    "3+": 11
+   },
+   "sectionHeadlineLines": {
+    "1": 62,
+    "2": 51,
+    "3+": 41
+   },
+   "h1Px": {
+    "n": 34,
+    "p25": 48,
+    "med": 72,
+    "p75": 120
+   },
+   "h2Px": {
+    "n": 152,
+    "p25": 40,
+    "med": 54,
+    "p75": 100
+   },
+   "heroWords": {
+    "n": 46,
+    "p25": 8,
+    "med": 17,
+    "p75": 32
+   },
+   "sectionWords": {
+    "n": 245,
+    "p25": 12,
+    "med": 27,
+    "p75": 48
+   },
+   "wordsPerScreen": {
+    "n": 48,
+    "p25": 22,
+    "med": 33,
+    "p75": 50
+   },
+   "spaceBetweenSectionsPx": {
+    "n": 145,
+    "p25": 30,
+    "med": 102,
+    "p75": 180
+   },
+   "sectionHeightPx": {
+    "n": 370,
+    "p25": 716,
+    "med": 900,
+    "p75": 990
+   },
+   "sectionHeightScreens": {
+    "med": 1,
+    "p75": 1.01
+   },
+   "density": {
+    "balanced": 19,
+    "airy": 30
+   },
+   "motionMovesPerSite": {
+    "n": 49,
+    "p25": 5,
+    "med": 6,
+    "p75": 9
+   },
+   "motionKindShare": {
+    "hover": 0.76,
+    "text-split-reveal": 0.61,
+    "webgl-scene": 0.45,
+    "pin-sequence": 0.43,
+    "preloader": 0.31,
+    "cursor": 0.29,
+    "video-loop": 0.29,
+    "parallax": 0.27,
+    "nav-morph": 0.27,
+    "page-transition": 0.24,
+    "reveal-on-scroll": 0.2,
+    "marquee": 0.18,
+    "scroll-scrub": 0.18,
+    "carousel-drag": 0.16,
+    "media-scale": 0.16,
+    "physics": 0.14,
+    "colour-turn": 0.12,
+    "horizontal-pan": 0.12,
+    "carousel-autoplay": 0.08,
+    "shader-background": 0.06,
+    "lottie": 0.04,
+    "counter": 0.02
+   },
+   "estimated": {
+    "spaceBetweenSections": "5% of the gaps were read from shots, not measured",
+    "motion": "32% of motion moves were inferred from code or frames, not timed"
+   }
+  },
+  "service": {
+   "sites": 25,
+   "heroHeadlineLines": {
+    "1": 2,
+    "2": 14,
+    "3+": 4
+   },
+   "sectionHeadlineLines": {
+    "1": 56,
+    "2": 35,
+    "3+": 34
+   },
+   "h1Px": {
+    "n": 20,
+    "p25": 54,
+    "med": 76,
+    "p75": 139
+   },
+   "h2Px": {
+    "n": 125,
+    "p25": 50,
+    "med": 64,
+    "p75": 151
+   },
+   "heroWords": {
+    "n": 24,
+    "p25": 10,
+    "med": 16,
+    "p75": 41
+   },
+   "sectionWords": {
+    "n": 155,
+    "p25": 14,
+    "med": 40,
+    "p75": 82
+   },
+   "wordsPerScreen": {
+    "n": 25,
+    "p25": 23,
+    "med": 37,
+    "p75": 58
+   },
+   "spaceBetweenSectionsPx": {
+    "n": 109,
+    "p25": 82,
+    "med": 156,
+    "p75": 236
+   },
+   "sectionHeightPx": {
+    "n": 212,
+    "p25": 765,
+    "med": 900,
+    "p75": 1119
+   },
+   "sectionHeightScreens": {
+    "med": 1,
+    "p75": 1.24
+   },
+   "density": {
+    "airy": 14,
+    "balanced": 11
+   },
+   "motionMovesPerSite": {
+    "n": 25,
+    "p25": 6,
+    "med": 8,
+    "p75": 9
+   },
+   "motionKindShare": {
+    "hover": 0.8,
+    "text-split-reveal": 0.64,
+    "pin-sequence": 0.44,
+    "nav-morph": 0.44,
+    "video-loop": 0.4,
+    "scroll-scrub": 0.36,
+    "reveal-on-scroll": 0.36,
+    "webgl-scene": 0.36,
+    "cursor": 0.36,
+    "parallax": 0.28,
+    "marquee": 0.24,
+    "carousel-drag": 0.24,
+    "preloader": 0.2,
+    "media-scale": 0.16,
+    "horizontal-pan": 0.16,
+    "physics": 0.12,
+    "shader-background": 0.12,
+    "colour-turn": 0.12,
+    "lottie": 0.08,
+    "counter": 0.04,
+    "page-transition": 0.04
+   },
+   "estimated": {
+    "spaceBetweenSections": "8% of the gaps were read from shots, not measured",
+    "motion": "29% of motion moves were inferred from code or frames, not timed"
+   }
+  },
+  "place": {
+   "sites": 20,
+   "heroHeadlineLines": {
+    "1": 8,
+    "2": 7,
+    "3+": 3
+   },
+   "sectionHeadlineLines": {
+    "1": 49,
+    "2": 24,
+    "3+": 20
+   },
+   "h1Px": {
+    "n": 16,
+    "p25": 32,
+    "med": 88,
+    "p75": 130
+   },
+   "h2Px": {
+    "n": 91,
+    "p25": 40,
+    "med": 71,
+    "p75": 120
+   },
+   "heroWords": {
+    "n": 19,
+    "p25": 8,
+    "med": 11,
+    "p75": 25
+   },
+   "sectionWords": {
+    "n": 121,
+    "p25": 12,
+    "med": 26,
+    "p75": 52
+   },
+   "wordsPerScreen": {
+    "n": 20,
+    "p25": 16,
+    "med": 32,
+    "p75": 60
+   },
+   "spaceBetweenSectionsPx": {
+    "n": 56,
+    "p25": 32,
+    "med": 115,
+    "p75": 180
+   },
+   "sectionHeightPx": {
+    "n": 179,
+    "p25": 900,
+    "med": 900,
+    "p75": 1176
+   },
+   "sectionHeightScreens": {
+    "med": 1,
+    "p75": 1.31
+   },
+   "density": {
+    "airy": 12,
+    "balanced": 8
+   },
+   "motionMovesPerSite": {
+    "n": 20,
+    "p25": 5,
+    "med": 6,
+    "p75": 8
+   },
+   "motionKindShare": {
+    "hover": 0.8,
+    "text-split-reveal": 0.75,
+    "pin-sequence": 0.55,
+    "scroll-scrub": 0.5,
+    "preloader": 0.4,
+    "webgl-scene": 0.35,
+    "nav-morph": 0.3,
+    "parallax": 0.25,
+    "reveal-on-scroll": 0.25,
+    "marquee": 0.25,
+    "media-scale": 0.2,
+    "cursor": 0.2,
+    "shader-background": 0.2,
+    "carousel-drag": 0.15,
+    "page-transition": 0.15,
+    "colour-turn": 0.1,
+    "video-loop": 0.1,
+    "horizontal-pan": 0.1,
+    "carousel-autoplay": 0.1,
+    "lottie": 0.05,
+    "physics": 0.05,
+    "counter": 0.05
+   },
+   "estimated": {
+    "spaceBetweenSections": "9% of the gaps were read from shots, not measured",
+    "motion": "28% of motion moves were inferred from code or frames, not timed"
+   }
+  },
+  "studio": {
+   "sites": 108,
+   "heroHeadlineLines": {
+    "1": 36,
+    "2": 20,
+    "3+": 15
+   },
+   "sectionHeadlineLines": {
+    "1": 139,
+    "2": 67,
+    "3+": 84
+   },
+   "h1Px": {
+    "n": 69,
+    "p25": 56,
+    "med": 94,
+    "p75": 165
+   },
+   "h2Px": {
+    "n": 290,
+    "p25": 52,
+    "med": 72,
+    "p75": 122
+   },
+   "heroWords": {
+    "n": 103,
+    "p25": 9,
+    "med": 16,
+    "p75": 31
+   },
+   "sectionWords": {
+    "n": 485,
+    "p25": 10,
+    "med": 26,
+    "p75": 60
+   },
+   "wordsPerScreen": {
+    "n": 107,
+    "p25": 18,
+    "med": 29,
+    "p75": 51
+   },
+   "spaceBetweenSectionsPx": {
+    "n": 362,
+    "p25": 85,
+    "med": 171,
+    "p75": 272
+   },
+   "sectionHeightPx": {
+    "n": 732,
+    "p25": 810,
+    "med": 900,
+    "p75": 954
+   },
+   "sectionHeightScreens": {
+    "med": 1,
+    "p75": 1.05
+   },
+   "density": {
+    "airy": 72,
+    "balanced": 32,
+    "dense": 4
+   },
+   "motionMovesPerSite": {
+    "n": 108,
+    "p25": 5,
+    "med": 6,
+    "p75": 8
+   },
+   "motionKindShare": {
+    "hover": 0.74,
+    "text-split-reveal": 0.67,
+    "webgl-scene": 0.46,
+    "preloader": 0.44,
+    "pin-sequence": 0.38,
+    "scroll-scrub": 0.35,
+    "nav-morph": 0.28,
+    "marquee": 0.26,
+    "cursor": 0.26,
+    "parallax": 0.25,
+    "reveal-on-scroll": 0.25,
+    "colour-turn": 0.21,
+    "video-loop": 0.2,
+    "media-scale": 0.19,
+    "page-transition": 0.12,
+    "horizontal-pan": 0.11,
+    "counter": 0.11,
+    "carousel-autoplay": 0.1,
+    "shader-background": 0.09,
+    "carousel-drag": 0.06,
+    "physics": 0.06,
+    "lottie": 0.01
+   },
+   "estimated": {
+    "spaceBetweenSections": "10% of the gaps were read from shots, not measured",
+    "motion": "27% of motion moves were inferred from code or frames, not timed"
+   }
+  },
+  "editorial": {
+   "sites": 25,
+   "heroHeadlineLines": {
+    "1": 11,
+    "2": 4,
+    "3+": 3
+   },
+   "sectionHeadlineLines": {
+    "1": 45,
+    "2": 25,
+    "3+": 16
+   },
+   "h1Px": {
+    "n": 16,
+    "p25": 66,
+    "med": 108,
+    "p75": 124
+   },
+   "h2Px": {
+    "n": 82,
+    "p25": 48,
+    "med": 63,
+    "p75": 110
+   },
+   "heroWords": {
+    "n": 22,
+    "p25": 6,
+    "med": 12,
+    "p75": 20
+   },
+   "sectionWords": {
+    "n": 135,
+    "p25": 12,
+    "med": 30,
+    "p75": 85
+   },
+   "wordsPerScreen": {
+    "n": 25,
+    "p25": 17,
+    "med": 24,
+    "p75": 42
+   },
+   "spaceBetweenSectionsPx": {
+    "n": 60,
+    "p25": 80,
+    "med": 131,
+    "p75": 222
+   },
+   "sectionHeightPx": {
+    "n": 198,
+    "p25": 900,
+    "med": 900,
+    "p75": 1352
+   },
+   "sectionHeightScreens": {
+    "med": 1,
+    "p75": 1.5
+   },
+   "density": {
+    "airy": 17,
+    "balanced": 7,
+    "dense": 1
+   },
+   "motionMovesPerSite": {
+    "n": 25,
+    "p25": 5,
+    "med": 7,
+    "p75": 9
+   },
+   "motionKindShare": {
+    "text-split-reveal": 0.6,
+    "pin-sequence": 0.52,
+    "webgl-scene": 0.48,
+    "hover": 0.44,
+    "scroll-scrub": 0.44,
+    "preloader": 0.4,
+    "reveal-on-scroll": 0.4,
+    "cursor": 0.32,
+    "parallax": 0.28,
+    "video-loop": 0.24,
+    "colour-turn": 0.24,
+    "nav-morph": 0.2,
+    "page-transition": 0.2,
+    "marquee": 0.2,
+    "media-scale": 0.2,
+    "horizontal-pan": 0.16,
+    "carousel-drag": 0.12,
+    "shader-background": 0.12,
+    "carousel-autoplay": 0.08,
+    "physics": 0.04,
+    "counter": 0.04
+   },
+   "estimated": {
+    "spaceBetweenSections": "2% of the gaps were read from shots, not measured",
+    "motion": "29% of motion moves were inferred from code or frames, not timed"
+   }
+  },
+  "companies": {
+   "sites": 179,
+   "heroHeadlineLines": {
+    "1": 43,
+    "2": 65,
+    "3+": 37
+   },
+   "sectionHeadlineLines": {
+    "1": 338,
+    "2": 243,
+    "3+": 185
+   },
+   "h1Px": {
+    "n": 142,
+    "p25": 54,
+    "med": 72,
+    "p75": 114
+   },
+   "h2Px": {
+    "n": 761,
+    "p25": 40,
+    "med": 50,
+    "p75": 84
+   },
+   "heroWords": {
+    "n": 167,
+    "p25": 9,
+    "med": 19,
+    "p75": 34
+   },
+   "sectionWords": {
+    "n": 1052,
+    "p25": 14,
+    "med": 32,
+    "p75": 66
+   },
+   "wordsPerScreen": {
+    "n": 178,
+    "p25": 25,
+    "med": 44,
+    "p75": 69
+   },
+   "spaceBetweenSectionsPx": {
+    "n": 785,
+    "p25": 72,
+    "med": 128,
+    "p75": 192
+   },
+   "sectionHeightPx": {
+    "n": 1499,
+    "p25": 675,
+    "med": 900,
+    "p75": 978
+   },
+   "sectionHeightScreens": {
+    "med": 1,
+    "p75": 1.08
+   },
+   "density": {
+    "airy": 86,
+    "balanced": 86,
+    "dense": 7
+   },
+   "motionMovesPerSite": {
+    "n": 179,
+    "p25": 5,
+    "med": 6,
+    "p75": 8
+   },
+   "motionKindShare": {
+    "hover": 0.76,
+    "text-split-reveal": 0.55,
+    "pin-sequence": 0.37,
+    "webgl-scene": 0.36,
+    "nav-morph": 0.32,
+    "video-loop": 0.29,
+    "marquee": 0.28,
+    "carousel-drag": 0.26,
+    "scroll-scrub": 0.26,
+    "preloader": 0.24,
+    "parallax": 0.21,
+    "reveal-on-scroll": 0.19,
+    "cursor": 0.19,
+    "media-scale": 0.14,
+    "page-transition": 0.13,
+    "colour-turn": 0.1,
+    "carousel-autoplay": 0.1,
+    "horizontal-pan": 0.09,
+    "shader-background": 0.08,
+    "physics": 0.07,
+    "counter": 0.07,
+    "lottie": 0.07
+   },
+   "estimated": {
+    "spaceBetweenSections": "7% of the gaps were read from shots, not measured",
+    "motion": "29% of motion moves were inferred from code or frames, not timed"
+   }
+  },
+  "all": {
+   "sites": 312,
+   "heroHeadlineLines": {
+    "1": 90,
+    "2": 89,
+    "3+": 55
+   },
+   "sectionHeadlineLines": {
+    "1": 522,
+    "2": 335,
+    "3+": 285
+   },
+   "h1Px": {
+    "n": 227,
+    "p25": 55,
+    "med": 76,
+    "p75": 130
+   },
+   "h2Px": {
+    "n": 1133,
+    "p25": 43,
+    "med": 58,
+    "p75": 96
+   },
+   "heroWords": {
+    "n": 292,
+    "p25": 9,
+    "med": 17,
+    "p75": 32
+   },
+   "sectionWords": {
+    "n": 1672,
+    "p25": 13,
+    "med": 30,
+    "p75": 66
+   },
+   "wordsPerScreen": {
+    "n": 310,
+    "p25": 20,
+    "med": 36,
+    "p75": 65
+   },
+   "spaceBetweenSectionsPx": {
+    "n": 1207,
+    "p25": 75,
+    "med": 140,
+    "p75": 215
+   },
+   "sectionHeightPx": {
+    "n": 2429,
+    "p25": 722,
+    "med": 900,
+    "p75": 994
+   },
+   "sectionHeightScreens": {
+    "med": 1,
+    "p75": 1.09
+   },
+   "density": {
+    "airy": 175,
+    "balanced": 125,
+    "dense": 12
+   },
+   "motionMovesPerSite": {
+    "n": 312,
+    "p25": 5,
+    "med": 6,
+    "p75": 8
+   },
+   "motionKindShare": {
+    "hover": 0.73,
+    "text-split-reveal": 0.59,
+    "webgl-scene": 0.4,
+    "pin-sequence": 0.39,
+    "preloader": 0.32,
+    "scroll-scrub": 0.3,
+    "nav-morph": 0.29,
+    "marquee": 0.27,
+    "video-loop": 0.26,
+    "parallax": 0.23,
+    "reveal-on-scroll": 0.23,
+    "cursor": 0.22,
+    "carousel-drag": 0.18,
+    "media-scale": 0.16,
+    "colour-turn": 0.15,
+    "page-transition": 0.13,
+    "horizontal-pan": 0.11,
+    "carousel-autoplay": 0.1,
+    "shader-background": 0.09,
+    "counter": 0.08,
+    "physics": 0.06,
+    "lottie": 0.04
+   },
+   "estimated": {
+    "spaceBetweenSections": "7% of the gaps were read from shots, not measured",
+    "motion": "28% of motion moves were inferred from code or frames, not timed"
+   }
+  }
+ }
+}

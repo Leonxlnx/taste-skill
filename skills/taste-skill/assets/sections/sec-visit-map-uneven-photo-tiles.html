@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-visit-map-uneven-photo-tiles</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-visit-map-uneven-photo-tiles: four places as photographs of two sizes on an uneven grid. The heading stands alone on columns 1 to 6.
+   First row: two small upright photographs on columns 1 to 3 and 4 to 6, one large one on columns 7 to 12, all
+   one height. Second row: a single photograph alone on columns 7 to 9; left of it, on columns 1 to 5, two lines and
+   the one action. Under every photograph the place's name and, in one small line, where it is and until when it
+   is open. Each tile is one link; its photograph grows a little under the pointer. At 390 the large tile comes
+   first at full width, two small ones follow side by side, then the last one with the note and the action beside it. */
+[data-pattern="sec-visit-map-uneven-photo-tiles"] {
+  & h2 { margin: 0 0 56px; max-width: 12em; }
+  & .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 56px var(--gutter); align-items: start; }
+  & .tile { display: grid; gap: var(--s-4); color: inherit; text-decoration: none; }
+  & .tile figure { margin: 0; overflow: hidden; border-radius: var(--r-md); aspect-ratio: 3 / 4; }
+  & .tile img { width: 100%; height: 100%; object-fit: cover; transition: scale 900ms var(--m-ease); }
+  & .tile:is(:hover, :focus-visible) img { scale: 1.04; }
+  & .tile:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: var(--r-md); }
+  & .tile p { margin: 0; display: grid; gap: 2px; color: var(--muted); }
+  & .tile b { font-size: var(--t-lead); font-weight: 500; color: var(--ink); }
+  & .a { grid-column: 1 / span 3; } & .b { grid-column: 4 / span 3; }
+  & .third { grid-column: 7 / -1; align-self: stretch; grid-template-rows: minmax(0, 1fr) auto; }
+  & .third figure { position: relative; aspect-ratio: auto; min-height: 0; }
+  & .third img { position: absolute; inset: 0; }
+  & .d { grid-column: 7 / span 3; grid-row: 2; }
+  & .d figure { aspect-ratio: 4 / 3; }
+  & .note { grid-column: 1 / span 5; grid-row: 2; align-self: end; display: grid; gap: var(--s-6); justify-items: start; }
+  & .note p { margin: 0; font-size: var(--t-lead); color: var(--muted); }
+}
+@media (prefers-reduced-motion: reduce) { [data-pattern="sec-visit-map-uneven-photo-tiles"] .tile img { transition: none; } }
+@media (max-width: 1023px) {
+  [data-pattern="sec-visit-map-uneven-photo-tiles"] {
+    & .grid { row-gap: 40px; }
+    & .d { grid-column: 7 / span 6; }
+  }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-visit-map-uneven-photo-tiles"] {
+    & h2 { margin-bottom: 40px; }
+    & .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--gutter); }
+    & .third { grid-column: 1 / -1; grid-row: 1; }
+    & .third figure { aspect-ratio: 4 / 3; }
+    & .a { grid-column: 1; grid-row: 2; } & .b { grid-column: 2; grid-row: 2; }
+    & .d { grid-column: 1; grid-row: 3; }
+    & .d figure { aspect-ratio: 3 / 4; }
+    & .note { grid-column: 2; grid-row: 3; align-self: center; gap: var(--s-4); }
+    & .note p { font-size: var(--t-body); }
+    & .note .btn { width: 100%; }
+    & .tile b { font-size: var(--t-body); }
+    & .tile p { font-size: var(--t-small); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-visit-map-uneven-photo-tiles" class="brand-product ground-base">
+  <div class="wrap">
+    <h2 data-reveal="lines">Four bars across the city</h2>
+    <div class="grid" data-reveal="stagger">
+      <a class="tile a" href="#sagene"><figure><img src="../photos/img/m61714348-1200.webp" alt="Cappuccino on a dark café table by the window" loading="lazy"></figure><p><b>Sagene</b><span>On the old square</span><span>Open until 18:00</span></p></a>
+      <a class="tile b" href="#frogner"><figure><img src="../photos/img/m61717126-1200.webp" alt="A window seat with a sheepskin, cushions, books and a tray" loading="lazy"></figure><p><b>Frogner</b><span>By the park gate</span><span>Open until 17:00</span></p></a>
+      <a class="tile third" href="#roastery"><figure><img src="../photos/img/m61709164-1200.webp" alt="Bright café corner with a grey banquette, small tables and iced drinks" loading="lazy"></figure><p><b>The roastery, Vulkan</b><span>Where the beans are roasted, with the most seats</span><span>Open until 19:00</span></p></a>
+      <a class="tile d" href="#station"><figure><img src="../photos/img/m61874604-1200.webp" alt="Hands pouring filter coffee at a wooden bar" loading="lazy"></figure><p><b>Central station</b><span>In the north hall</span><span>Open until 21:00</span></p></a>
+      <div class="note"><p>Every bar opens at seven on weekdays and at nine on weekends.</p><a class="btn btn--primary" href="#hours">See all hours</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

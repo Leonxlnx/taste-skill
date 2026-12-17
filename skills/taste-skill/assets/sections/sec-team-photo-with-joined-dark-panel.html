@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-team-photo-with-joined-dark-panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-team-photo-with-joined-dark-panel: the h2 and one line on the page, then one rounded frame holding two halves
+   that share an edge: a dark panel on the left (columns 1-5, run on under the gutter so it meets the picture) with one
+   line in the display face at the top and, at the foot, the six people as a two-column list of name and trade set apart by space, and a photograph of the workshop on the
+   right (columns 6-12) that fills its half to the frame's edges. The panel carries the dark ground itself (the frame
+   only rounds and clips). The photograph settles from 1.08 as it comes in. On a phone the frame stacks: the
+   photograph on top at 4:3, the dark panel with the list under it. For a small crew whose place says more than their
+   faces: a workshop, a studio, a kitchen. */
+[data-pattern="sec-team-photo-with-joined-dark-panel"] {
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-bottom: var(--head-gap); }
+  & .head h2 { grid-column: 1 / span 6; }
+  & .head p { grid-column: 8 / span 5; color: var(--muted); font-size: var(--t-lead); max-width: 30ch; }
+  & .joined { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); border-radius: var(--r-lg); overflow: clip; }
+  & .panel-d { grid-column: 1 / span 5; margin-right: calc(var(--gutter) * -1); display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-8);
+               padding: var(--s-8); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted); background: var(--p-inv-bg); color: var(--ink); }
+  & .panel-d .since { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(26px, 2.3vw, 32px); line-height: 1.15; max-width: 14ch; }
+  & .people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); row-gap: var(--s-5); }
+  & .people li { display: grid; gap: 2px; }
+  & .people b { font-weight: 500; }
+  & .people span { color: var(--muted); font-size: var(--t-small); }
+  & figure { grid-column: 6 / span 7; position: relative; margin: 0; min-height: 520px; background: var(--surface); }
+  & figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-team-photo-with-joined-dark-panel"] {
+    & .head h2 { grid-column: 1 / span 12; }
+    & .head p { grid-column: 1 / span 8; margin-top: var(--s-4); }
+    & .panel-d { grid-column: 1 / span 6; padding: var(--s-7); }
+    & figure { grid-column: 7 / span 6; }
+    & .people { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-team-photo-with-joined-dark-panel"] {
+    & .head { grid-template-columns: minmax(0, 1fr); }
+    & .head :is(h2, p) { grid-column: 1; }
+    & .joined { grid-template-columns: minmax(0, 1fr); }
+    & figure { grid-column: 1; grid-row: 1; min-height: 0; aspect-ratio: 4 / 3; }
+    & .panel-d { grid-column: 1; grid-row: 2; margin: 0; padding: var(--s-6) var(--s-5); }
+    & .people { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-4); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-team-photo-with-joined-dark-panel" class="brand-studio ground-base">
+<div class="wrap">
+  <div class="head">
+    <h2 data-reveal="lines">Six joiners, one long bench</h2>
+    <p data-reveal="up">Every kitchen we build is drawn, cut and fitted by the same six people.</p>
+  </div>
+  <div class="joined">
+    <div class="panel-d">
+      <p class="since" data-reveal="up">In the same barn in Lillehammer since 1998.</p>
+      <ul class="people" role="list" data-reveal="stagger">
+        <li><b>Astrid Nygård</b><span>Founder, drawings</span></li>
+        <li><b>Leif Hauge</b><span>Cabinets</span></li>
+        <li><b>Mona Ek</b><span>Doors and drawers</span></li>
+        <li><b>Daniel Ruud</b><span>Fitting</span></li>
+        <li><b>Sara Lind</b><span>Finishes</span></li>
+        <li><b>Tor Bakke</b><span>Apprentice</span></li>
+      </ul>
+    </div>
+    <figure data-reveal="scale"><img src="../photos/img/m61684081-1800.webp" srcset="../photos/img/m61684081-1200.webp 1200w, ../photos/img/m61684081-1800.webp 1800w" sizes="(max-width: 639px) 100vw, 55vw" alt="An old wooden bench with tools hanging on the wall behind it" loading="lazy"></figure>
+  </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

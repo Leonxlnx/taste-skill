@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-faq-pill-bars-on-dark</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-faq-pill-bars-on-dark: the quick questions of a busy place, as a stack of light bars on the dark ground. A
+   centred heading, then one centred reading column (628px, columns 4 to 9 at 1440) of eight bars in the ground's light ink (never pure
+   white), 8px apart, no lines: each bar holds its question and a plus, and opens downward with its answer on the same
+   light ground, the plus turning to a cross. The bars arrive in a stagger; an answer opens in 180ms by its height
+   (instant under reduced motion and where the browser cannot animate it). Full width on a phone. */
+[data-pattern="sec-faq-pill-bars-on-dark"] {
+  interpolate-size: allow-keywords;
+  & .reading-column { width: min(100%, 628px); margin-inline: auto; }
+  & h2 { text-align: center; max-width: 16ch; margin: 0 auto var(--head-gap); }
+  & .bars { display: grid; gap: var(--s-2); }
+  & details { background: var(--ink); color: var(--bg); border-radius: var(--r-md); }
+  & summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 56px; padding: var(--s-3) var(--s-5); font-weight: 500; cursor: pointer; border-radius: inherit; }
+  & summary::-webkit-details-marker { display: none; }
+  & summary::after { content: ""; flex: none; width: 14px; height: 14px; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat; transition: rotate var(--m-state) var(--m-ease); }
+  & details[open] > summary::after { rotate: 45deg; }
+  & summary:focus-visible { outline: 2px solid var(--bg); outline-offset: -5px; }
+  & details::details-content { block-size: 0; overflow: clip; transition: block-size var(--m-state) var(--m-ease), content-visibility var(--m-state) allow-discrete; }
+  & details[open]::details-content { block-size: auto; }
+  & details p { padding: 0 var(--s-5) var(--s-5); max-width: 52ch; color: color-mix(in oklab, var(--bg) 78%, var(--ink)); }
+  & .more { margin-top: var(--s-6); text-align: center; color: var(--muted); }
+  & .more a { color: var(--ink); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-faq-pill-bars-on-dark"] {
+    & summary { padding: var(--s-3) var(--s-4); }
+    & details p { padding: 0 var(--s-4) var(--s-4); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sec-faq-pill-bars-on-dark"] :is(details::details-content, summary::after) { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-faq-pill-bars-on-dark" data-align="centre" class="brand-studio ground-inverse">
+  <div class="wrap">
+    <div class="reading-column">
+    <h2 data-reveal="lines">What people ask at the desk</h2>
+      <div class="bars" data-list data-reveal="stagger">
+        <details data-faq-item><summary>Do I need my own shoes?</summary><p>No. Rental shoes are €4 a visit and the chalk is free.</p></details>
+        <details data-faq-item open><summary>Can I come if I have never climbed?</summary><p>Yes. Every first visit starts with ten minutes at the desk on falling, the colours and the mats.</p></details>
+        <details data-faq-item><summary>What does a visit cost?</summary><p>€14 for the day, €10 after eight in the evening, €58 for a month.</p></details>
+        <details data-faq-item><summary>Is it busy after work?</summary><p>Half past five to eight is the peak. Mornings and the last two hours are calm.</p></details>
+        <details data-faq-item><summary>Can children climb?</summary><p>From six, with an adult on the mat. The kids’ session is Saturday at ten.</p></details>
+        <details data-faq-item><summary>Are there showers and lockers?</summary><p>Both, beside the changing rooms. Bring a coin or your own lock.</p></details>
+        <details data-faq-item><summary>How long can I stay?</summary><p>All day on one ticket. Most people climb for about two hours.</p></details>
+        <details data-faq-item><summary>Is there anything to eat?</summary><p>Coffee, soup and bars at the counter until nine in the evening.</p></details>
+      </div>
+      <p class="more" data-reveal="up">Anything else? <a class="m-line" href="mailto:desk@secondwall.example">Write to the desk</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>close-single-button</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style>
+/* the demo only: a plain section before the close, standing in for the page's last content section */
+.demo-before .wrap.grid { align-items: center; row-gap: var(--s-7); }
+.demo-before .demo-text { grid-column: 1 / span 5; }
+.demo-before .demo-text p { margin-top: var(--s-4); max-width: 40ch; color: var(--muted); font-size: var(--t-lead); }
+.demo-before figure { grid-column: 7 / -1; margin: 0; aspect-ratio: 3 / 2; border-radius: var(--r-lg); overflow: hidden; }
+.demo-before figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 1023px) { .demo-before :is(.demo-text, figure) { grid-column: 1 / -1; } }
+</style>
+<style data-part>
+/* close-single-button: for a name that needs no pitch (a restaurant, a private club, a house with a waiting list).
+   After the last section, on the page's own ground: one button and nothing else. The button is the close's picture:
+   six columns wide and 96px tall, its words in the display face at heading size with the drawn arrow, then one line
+   of terms under it (when, and how far ahead). The heading is there for screen readers and the outline, not shown.
+   The button rises into place; under the pointer its fill steps toward the ground and the arrow moves 4px on. On a
+   phone the button takes the full width at 72px. */
+[data-part="close-single-button"] {
+  text-align: center;
+  & .col { width: min(100%, 640px); margin-inline: auto; }
+  & .slab {
+    width: 100%; height: 96px; margin-top: 0; padding: 0 var(--s-6); gap: var(--s-4); justify-content: space-between;
+    font: var(--display-weight) clamp(26px, 1vw + 18px, 34px)/1 var(--font-display); letter-spacing: var(--display-tracking);
+  }
+  & .slab .m-arrow { width: 28px; height: 28px; stroke-width: 1.1; transition: translate var(--m-out) var(--m-ease); }
+  & .slab:hover .m-arrow { translate: 4px 0; transition-duration: var(--m-in); }
+  & .terms { margin-top: var(--s-5); color: var(--muted); }
+}
+@media (max-width: 639px) {
+  [data-part="close-single-button"] {
+    & .slab { height: 72px; padding: 0 var(--s-5); }
+    & .slab .m-arrow { width: 24px; height: 24px; }
+    & .terms { max-width: 30ch; margin-inline: auto; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-part="close-single-button"] .slab:hover .m-arrow { translate: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="demo-before brand-place ground-surface">
+  <div class="wrap grid">
+    <div class="demo-text">
+      <h2 data-reveal="lines">Nine courses from the valley</h2>
+      <p data-reveal="up">Trout from the lake, lamb from the farm below, cloudberries in August. The menu changes with the week.</p>
+    </div>
+    <figure data-reveal="clip"><img src="../photos/img/m61661577-1200.webp" alt="A plate of fish and greens set down at a candlelit table" width="1200" height="800" loading="lazy"></figure>
+  </div>
+</section>
+<section data-part="close-single-button" data-align="centre" class="brand-place ground-base">
+  <div class="wrap"><div class="col">
+    <h2 class="sr-only">Reserve a table</h2>
+    <a class="btn btn--primary slab" href="#reserve" data-reveal="up">Reserve a table<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    <p class="terms" data-reveal="up">Wednesday to Saturday from 18:30. Tables open sixty days ahead.</p>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

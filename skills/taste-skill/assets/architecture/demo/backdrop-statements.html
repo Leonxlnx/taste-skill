@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-type="place" data-radius="sharp" data-buttons="solid" data-architecture="backdrop-statements" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haus Seewand: twelve rooms above a mountain lake · architecture demo</title>
+<meta name="description" content="Demo of the backdrop-statements architecture: four photographs held behind the opening, one statement a screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../system.css">
+<link rel="stylesheet" href="../../layout/layout.css">
+<link rel="stylesheet" href="../architecture.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --p-bg: #f6f5f1; --p-surface: #ecebe5; --p-ink: #1d1f1c; --p-muted: #63655e; --p-accent: #2c4a42; --p-accent-ink: #f6f5f1; --p-action: #2c4a42; --p-action-ink: #f6f5f1;
+          --font-display: "Hanken Grotesk", system-ui, sans-serif; --font-text: "Hanken Grotesk", system-ui, sans-serif; --display-weight: 400; --display-tracking: -0.015em; }
+  .dm-rooms { display: grid; gap: var(--s-7); }
+  @media (min-width: 768px) { .dm-rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); } }
+  .dm-rooms h3 { font-size: 20px; }
+  .dm-rooms p { color: var(--muted); }
+  .dm-rooms .price { color: var(--ink); font-variant-numeric: tabular-nums; margin-top: var(--s-2); }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Haus Seewand</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#rooms">Rooms</a></div>
+      <div class="nav__item"><a class="nav__link" href="#sauna">Sauna</a></div>
+      <div class="nav__item"><a class="nav__link" href="#book">Getting here</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#book">Book a room</a></div>
+  </div>
+</header>
+<main id="top">
+  <div class="ar-backdrop" id="intro" data-own="backdrop-statements" data-ar-track data-ar-steps>
+    <div class="ar-stage ar-backdrop__stage">
+      <figure class="ar-plate" data-ar-state="0"><img src="../../photos/img/m61908700-2400.webp" srcset="../../photos/img/m61908700-1200.webp 1200w, ../../photos/img/m61908700-1800.webp 1800w, ../../photos/img/m61908700-2400.webp 2400w" sizes="100vw" alt="A snowy valley with a few wooden huts below the peaks" width="2400" height="1600"></figure>
+      <figure class="ar-plate" data-ar-state="1"><img src="../../photos/img/m62126290-2400.webp" srcset="../../photos/img/m62126290-1200.webp 1200w, ../../photos/img/m62126290-1800.webp 1800w, ../../photos/img/m62126290-2400.webp 2400w" sizes="100vw" alt="A timber-lined room with low sofas facing a wall of windows on the lake" loading="lazy" width="2400" height="1600"></figure>
+      <figure class="ar-plate" data-ar-state="2"><img src="../../photos/img/m61501320-1800.webp" srcset="../../photos/img/m61501320-1200.webp 1200w, ../../photos/img/m61501320-1800.webp 1800w" sizes="100vw" alt="A dark log sauna with slatted benches and light from a small window" loading="lazy" width="1800" height="1350"></figure>
+      <figure class="ar-plate" data-ar-state="3"><img src="../../photos/img/m61717467-1800.webp" srcset="../../photos/img/m61717467-1200.webp 1200w, ../../photos/img/m61717467-1800.webp 1800w" sizes="100vw" alt="Breakfast of cheese, fruit and coffee laid out on paper" loading="lazy" width="1800" height="1350"></figure>
+    </div>
+    <section class="ar-backdrop__screen" id="hero" data-ar-step="0" aria-labelledby="hero-h">
+      <div class="wrap"><h1 id="hero-h">Haus Seewand: twelve rooms above a mountain lake, at the end of the road.</h1></div>
+    </section>
+    <section class="ar-backdrop__screen" id="view" data-ar-step="1" aria-labelledby="view-h">
+      <div class="wrap"><h2 id="view-h">Every room faces the water. The beds look out of the window, not at the wall. <a class="link" href="#rooms">See the rooms.</a></h2></div>
+    </section>
+    <section class="ar-backdrop__screen" id="sauna" data-ar-step="2" aria-labelledby="sauna-h">
+      <div class="wrap"><h2 id="sauna-h">A log sauna on the shore, warm from four. The lake is twenty steps away.</h2></div>
+    </section>
+    <section class="ar-backdrop__screen" id="breakfast" data-ar-step="3" aria-labelledby="breakfast-h">
+      <div class="wrap"><h2 id="breakfast-h">Breakfast from the farms in the valley, served until eleven. <a class="link" href="#book">Book a room.</a></h2></div>
+    </section>
+  </div>
+
+  <section class="dm-section" id="rooms" aria-labelledby="rooms-h">
+    <div class="wrap">
+      <div class="dm-head"><h2 id="rooms-h">Three kinds of room</h2><p>All with a bath, a desk by the window and the lake in front. Prices for two, with breakfast.</p></div>
+      <div class="dm-rooms">
+        <div><h3>Lake room</h3><p>24 m², a double bed facing the water.</p><p class="price">from €180</p></div>
+        <div><h3>Corner room</h3><p>32 m², windows on two sides and a balcony.</p><p class="price">from €230</p></div>
+        <div><h3>Loft</h3><p>48 m² under the roof, two rooms for four.</p><p class="price">from €290</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dm-section" id="book" aria-labelledby="book-h">
+    <div class="wrap">
+      <div class="dm-head"><h2 id="book-h">Two nights or more</h2><p>Open all year except November. The bus from Reutte stops at the door four times a day.</p></div>
+      <div class="btn-row"><a class="btn btn--primary" href="#top">Book a room</a><a class="link" href="#top">+43 5672 210 40</a></div>
+    </div>
+  </section>
+</main>
+<footer class="dm-foot"><div class="wrap"><span>Haus Seewand · demo of the architecture backdrop-statements</span><span>Photographs: Mike Kotsch, Simon Rae, Ypsilon from Finland, Anastasia Zhenina (CC0, Wikimedia Commons)</span></div></footer>
+<script type="module" src="../../system.js"></script>
+<script defer src="../architecture.js"></script>
+</body>
+</html>

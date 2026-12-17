@@ -1,0 +1,23 @@
+[
+ {
+  "id": "sec-photo-band",
+  "file": "assets/sections/sec-photo-band.html",
+  "kinds": [
+   "place",
+   "product",
+   "service",
+   "portfolio"
+  ],
+  "needs": {
+   "photos": 1,
+   "words": "an optional caption of one short sentence",
+   "demoPhotos": [
+    "assets/photos/img/m61911937-1800.webp"
+   ]
+  },
+  "motion": [
+   "scroll:parallax"
+  ],
+  "summary": "The hero's photograph comes back once mid-page, edge to edge and 60 to 100% of the screen tall, with an optional short caption on the wrap's left line under it; a composed scene (data-scene=\"bleed\")."
+ }
+]

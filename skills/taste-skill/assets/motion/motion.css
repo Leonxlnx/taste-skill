@@ -1,113 +1,37 @@
-/*
-  taste-skill motion.css - the micro-interactions a company site has (figma.com, x.ai): one small
-  opt-in layer over system.css and ui/cards.css. Link it after them (data-motion on <html> is optional);
-  load motion.js once (it adds the tab indicator, the number tick and the card loops).
-  The layer is ON as soon as this file is linked: no attribute is needed (a hover shot of a linked card or photo
-  shows the 2px lift and the 1.03 zoom). <html data-motion="off"> switches the whole layer off; data-motion="live"
-  is the number tick in a headless shot (motion.js).
-  references/motion.md says what moves and how fast. Everything here answers the pointer, the
-  keyboard or a number coming into view once, plus the hero's one entrance on load (the end of this
-  file); nothing moves because the page scrolled (that is a dealt moment's job, assets/moments).
-
-  Hover moves sit under (hover: hover) and (pointer: fine): a phone never keeps a stuck hover.
-  Hover out runs 120ms against 150ms in (motion.md, tokens).
-  Under prefers-reduced-motion colours still change and a press still shows; nothing moves or scales.
-*/
-
+/* Shared timing for pointer feedback, state changes and optional entrances. */
 :root {
-  --m-in: 150ms;                              /* hover in: buttons, links, nav, tabs */
-  --m-out: 120ms;                             /* hover out */
-  --m-press: 90ms;                            /* a press */
-  --m-panel: 200ms;                           /* a menu or sheet opening */
-  --m-close: 120ms;                           /* a menu closing */
-  --m-slide: 240ms;                           /* an indicator travelling between two tabs or links */
-  --m-image: 600ms;                           /* a photograph scaling inside its mask */
-  --m-image-out: 400ms;                       /* ...and settling back */
-  --m-ease: var(--ease, cubic-bezier(.2, .8, .2, 1)); /* the one UI ease-out (system.css --ease): fast start, soft landing */
-  --m-ease-io: cubic-bezier(.65, 0, .35, 1);  /* the indicator: leaves and lands softly */
-  --m-ease-enter: cubic-bezier(.22, 1, .36, 1); /* an entrance settling: long soft tail, never past its mark */
-  --m-cycle: 3.2s;                            /* one cycle of a card's loop (2.5-4 s) */
-  --m-lift: -2px;
+  --m-ease: cubic-bezier(.4, 0, .2, 1);
+  --m-in: 130ms;
+  --m-out: 150ms;
+  --m-press: 100ms;
+  --m-state: 180ms;
+  --m-sheet: 280ms;
+  /* exits are quicker than arrivals (the studied menus: open 148ms, close 122ms at the median) */
+  --m-close: 120ms;
+  --m-sheet-out: 200ms;
+  --m-fade: 300ms;
+  --m-rise: 350ms;
+  --m-reveal: 400ms;
 }
 
-/* ---------------------------------------------------------------- buttons */
-html:not([data-motion="off"]) .btn {
-  position: relative;
-  transition: background-color var(--m-out) var(--m-ease), color var(--m-out) var(--m-ease),
-              border-color var(--m-out) var(--m-ease), box-shadow var(--m-out) var(--m-ease),
-              transform var(--m-press) var(--m-ease);
+@media screen and (prefers-reduced-motion: no-preference) {
+  .m-reveal-wait:not(:focus-within, :target) { opacity: 0; }
 }
-/* the tone moves toward the ground: a black button greys a little on white, a white one on black */
+
+.m-arrow { width: 12px; height: 12px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 html:not([data-motion="off"]) .btn--primary:hover { background: color-mix(in oklab, var(--action) 84%, var(--bg)); }
-html:not([data-motion="off"]) .btn--secondary:hover {
-  background: color-mix(in oklab, var(--bg) 92%, var(--ink));
-  border-color: color-mix(in oklab, var(--ink) 32%, transparent);
-}
-html:not([data-motion="off"]) .btn:hover { transition-duration: var(--m-in), var(--m-in), var(--m-in), var(--m-in), var(--m-press); }
-html:not([data-motion="off"]) .btn:active { transform: translateY(1px) scale(.985); }
-/* the step: a button rises 1px on hover (2px on the large size) and presses 1px down with a 1.5% shrink on
-   click; pointer only. The text-link secondary (arrow and block looks) keeps its underline and does not step.
-   Reduced motion keeps the colour change only (see the end of this file). */
-@media (hover: hover) and (pointer: fine) {
-  html:not([data-motion="off"]) .btn:hover { transform: translateY(-1px); }
-  html:not([data-motion="off"]) .btn--xl:hover { transform: translateY(-2px); }
-  html:not([data-motion="off"]):is([data-buttons="arrow"], [data-buttons="block"]) .btn--secondary:hover { transform: none; }
-  html:not([data-motion="off"]) .btn:active { transform: translateY(1px) scale(.985); }
-  html:not([data-motion="off"]):is([data-buttons="arrow"], [data-buttons="block"]) .btn--secondary:active { transform: scale(.985); }
-}
-
-/* the arrow: the text arrow (.btn--arrow, .link) nudges 3px; the drawn arrow (.m-arrow) grows its
-   stem and moves its head 3px, the way a good product site's "Learn more" does. The pointer's move
-   only for a fine pointer; keyboard focus shows it anywhere */
-html:not([data-motion="off"]) :is(.btn--arrow, .link)::after { transition: transform var(--m-out) var(--m-ease); }
-html:not([data-motion="off"]) :is(.btn--arrow, .link):focus-visible::after { transform: translateX(3px); transition-duration: var(--m-in); }
-.m-arrow { width: 12px; height: 12px; flex: none; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.6;
-           stroke-linecap: round; stroke-linejoin: round; }
-.m-arrow__stem { opacity: 0; transform: scaleX(.2); transform-origin: 1px 50%; transform-box: fill-box;
-                 transition: opacity var(--m-out) var(--m-ease), transform var(--m-out) var(--m-ease); }
-.m-arrow__head { transition: transform var(--m-out) var(--m-ease); }
-:is(a, button):focus-visible > .m-arrow .m-arrow__stem { opacity: 1; transform: none; transition-duration: var(--m-in); }
-:is(a, button):focus-visible > .m-arrow .m-arrow__head { transform: translateX(3px); transition-duration: var(--m-in); }
-@media (hover: hover) and (pointer: fine) {
-  html:not([data-motion="off"]) :is(.btn--arrow, .link):hover::after { transform: translateX(3px); transition-duration: var(--m-in); }
-  :is(a, button):hover > .m-arrow .m-arrow__stem { opacity: 1; transform: none; transition-duration: var(--m-in); }
-  :is(a, button):hover > .m-arrow .m-arrow__head { transform: translateX(3px); transition-duration: var(--m-in); }
-}
-
-/* a pill that is a link (the line above a hero headline) */
-html:not([data-motion="off"]) a.pill { transition: background-color var(--m-out) var(--m-ease), border-color var(--m-out) var(--m-ease); }
-html:not([data-motion="off"]) a.pill:hover { background: color-mix(in oklab, var(--card) 90%, var(--ink)); border-color: var(--line-strong); transition-duration: var(--m-in); }
-
-/* ---------------------------------------------------------------- links: an underline that draws */
-/* .link and links in running text: a rest line, and the ink line draws left to right on hover and
-   leaves to the right. A link in a sentence rests on its own colour at 45% (about 3.3:1 on its
-   ground), so it reads as a link even when it is the same colour as the text (WCAG 1.4.1); .link
-   and .m-link carry an arrow or sit alone and rest on the faint hairline */
-html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a, .footer .link) {
-  text-decoration: none;
-  background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--m-rest, var(--line-strong)), var(--m-rest, var(--line-strong)));
-  background-repeat: no-repeat; background-size: 0% 1px, 100% 1px;
-  background-position: right 0 bottom 0, 0 100%;
-  transition: background-size var(--m-out) var(--m-ease), color var(--m-out) var(--m-ease);
-  padding-bottom: 2px;
-}
-/* set on its own rule: the shared rule above is (0,3,1) through :is(.footer .link) and would win */
-html:not([data-motion="off"]) p a:not([class]) { --m-rest: color-mix(in oklab, currentColor 45%, transparent); }
-html:not([data-motion="off"]) :is(.footer ul a, .m-link--bare):not(:hover, :focus-visible) { background-size: 0% 1px, 0% 1px; }
-html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a, .footer .link):is(:hover, :focus-visible) {
-  background-size: 100% 1px, 100% 1px; background-position: left 0 bottom 0, 0 100%; transition-duration: var(--m-in);
-}
-/* the link's arrow is not underlined: the line runs under the words only */
-html:not([data-motion="off"]) .link { background-size: 0% 1px, calc(100% - 1em - var(--s-2)) 1px; }
-html:not([data-motion="off"]) .link:is(:hover, :focus-visible) { background-size: calc(100% - 1em - var(--s-2)) 1px, calc(100% - 1em - var(--s-2)) 1px; }
-html:not([data-motion="off"]) .link, html:not([data-motion="off"]) .link:is(:hover, :focus-visible) { background-position: 0 100%, 0 100%; }
-html:not([data-motion="off"]) .footer ul a:hover { color: var(--ink); }
+html:not([data-motion="off"]) .btn--secondary:hover { background: color-mix(in oklab, var(--bg) 92%, var(--ink)); border-color: var(--line-strong); }
+:is(a.card, a.tile, .card:has(a), a.pill) { transition: border-color var(--m-out) var(--m-ease), background-color var(--m-out) var(--m-ease); }
+:is(a.card, a.tile, .card:has(a), a.pill):hover { border-color: var(--line-strong); transition-duration: var(--m-in); }
+:is(a.card, a.tile, .card:has(a)):hover :is(h2, h3) { text-decoration: underline; text-underline-offset: .15em; }
+:is(.link, .m-link, p a:not([class]), .footer ul a) { text-decoration: underline; text-underline-offset: .16em; text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); transition: text-decoration-color var(--m-out) var(--m-ease); }
+:is(.link, .m-link, p a:not([class]), .footer ul a):is(:hover,:focus-visible) { text-decoration-color: currentColor; transition-duration: var(--m-in); }
 
 /* ---------------------------------------------------------------- navigation */
 /* the nav words take no pill (ST-08, ST-11): system.css draws the underline under a word from the left on hover and focus, and
    takes it away to the right; the page you are on keeps its still bar (system.css draws it, at the same inset) */
 @media (min-width: 1024px) {
-  /* the full-width panel: fades and settles 6px in 200ms with its columns together (one surface, read
+  /* the full-width panel: fades and settles 6px in 180ms with its columns together (one surface, read
      as one); it closes in 120ms. While one menu is open, the next word swaps the panel at once
      (motion.js .m-menu-open) */
   html:not([data-motion="off"]) .nav__menu {
@@ -115,21 +39,35 @@ html:not([data-motion="off"]) .footer ul a:hover { color: var(--ink); }
     transition: opacity var(--m-close) var(--m-ease), transform var(--m-close) var(--m-ease), visibility 0s linear var(--m-close);
   }
   html:not([data-motion="off"]) .nav__item:is(:hover, :focus-within) > .nav__menu {
-    transition: opacity var(--m-panel) var(--m-ease) 150ms, transform var(--m-panel) var(--m-ease) 150ms, visibility 0s linear 150ms;
+    transform: none;
+    transition: opacity var(--m-state) var(--m-ease) 150ms, transform var(--m-state) var(--m-ease) 150ms, visibility 0s linear 150ms;
   }
   /* .m-menu-open comes on when the first panel starts to show (150ms): from then the next word swaps
      the panel at once. Duration and delay go to 0, the properties stay listed, so the panel that is
-     still fading in finishes its own 200ms instead of snapping */
-  html:not([data-motion="off"]) .nav.m-menu-open .nav__menu,
-  html:not([data-motion="off"]) .nav.m-menu-open .nav__item:is(:hover, :focus-within) > .nav__menu { transition-duration: 0s; transition-delay: 0s; }
+     still fading in finishes its own 180ms instead of snapping */
+  html:not([data-motion="off"]) .nav.m-menu-open .nav__item:hover > .nav__menu { transition-delay: 0s; }
+  html:not([data-motion="off"]) .nav__item:has(:focus-visible) > .nav__menu { transition: none; }
   html:not([data-motion="off"]) .menu-col a { transition: color var(--m-out) var(--m-ease); }
   html:not([data-motion="off"]) .menu-col a:hover { transition-duration: var(--m-in); }
   html:not([data-motion="off"]) .menu-card .panel { transition: border-color var(--m-out) var(--m-ease); }
 }
-/* the phone sheet slides in 8px and fades (system.js opens it) */
+/* Keep the phone sheet laid out until its exit fades. The closed sheet is inert. */
 @media (max-width: 1023px) {
-  html:not([data-motion="off"]) .nav.is-open .nav__links { transition: opacity var(--m-panel) var(--m-ease), transform var(--m-panel) var(--m-ease); }
-  @starting-style { html:not([data-motion="off"]) .nav.is-open .nav__links { opacity: 0; transform: translateY(-8px); } }
+  html:not([data-motion="off"]) .nav[data-m-nav] .nav__links {
+    display: flex; flex-direction: column; position: fixed; inset: var(--nav) 0 0;
+    padding: var(--s-4) var(--gut) calc(var(--btn-h) * 2 + 56px); background: var(--bg); overflow-y: auto; gap: 0;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity var(--m-sheet-out) var(--m-ease), visibility 0s linear var(--m-sheet-out);
+  }
+  html:not([data-motion="off"]) .nav[data-m-nav].is-open .nav__links {
+    opacity: 1; visibility: visible; pointer-events: auto; transition: opacity var(--m-sheet) var(--m-ease);
+    animation: m-sheet-in var(--m-sheet) var(--m-ease);
+  }
+  .nav[data-m-nav]:not(.is-open) .nav__links .nav__item { display: grid; grid-template-columns: 1fr auto; height: auto; border-bottom: 1px solid var(--line); }
+  .nav[data-m-nav]:not(.is-open) .nav__links .nav__link { height: 56px; padding: 0; font-size: 20px; }
+  .nav[data-m-nav]:not(.is-open) .nav__links .nav__expand { display: inline-grid; place-items: center; width: 44px; border: 0; background: none; color: inherit; }
+  .nav[data-m-nav]:not(.is-open) .nav__links :is(.chev,.nav__menu) { display: none; }
+  @keyframes m-sheet-in { from { transform: translateY(-8px); } to { transform: none; } }
 }
 
 /* ---------------------------------------------------------------- tabs: the indicator slides */
@@ -143,57 +81,29 @@ html:not([data-motion="off"]) .tabs.m-has-ind .tab[aria-selected="true"] { backg
   position: absolute; left: 0; top: 0; z-index: 0; width: var(--w, 0px); height: var(--h, 0px);
   border-radius: var(--r-btn); background: var(--ink); pointer-events: none;
   transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--sx, 1), var(--sy, 1)); transform-origin: 0 0;
-  transition: transform var(--m-slide) var(--m-ease-io);
+  transition: transform var(--m-state) var(--m-ease);
 }
 .m-tab-ind.is-jump { transition: none; }
-html:not([data-motion="off"]) .tab { transition: color var(--m-slide) var(--m-ease), border-color var(--m-out) var(--m-ease), background-color var(--m-out) var(--m-ease); }
+html:not([data-motion="off"]) .tab { transition: color var(--m-state) var(--m-ease), border-color var(--m-out) var(--m-ease), background-color var(--m-out) var(--m-ease); }
+
+/* Panels sharing a frame overlap during the exit. Hidden panels leave the layout after 180ms. */
+.m-tab-stack { display: grid; }
+.m-tab-stack > [role="tabpanel"] { grid-area: 1 / 1; transition: opacity var(--m-state) var(--m-ease), display 180ms allow-discrete; }
+.m-tab-stack > [role="tabpanel"][hidden] { opacity: 0; pointer-events: none; }
 
 /* ---------------------------------------------------------------- focus */
 /* the ring (system.css) is drawn in full in the frame the focus lands; no transition */
 
-/* ---------------------------------------------------------------- cards: a 2px lift */
-/* the card rises 2px, its border and shadow deepen; a card without its own box (.card--open) lifts
-   its panel. Never tilts, flips or follows the pointer */
-html:not([data-motion="off"]) .card:not(.card--open, .card--plan) {
-  transition: transform var(--m-out) var(--m-ease), border-color var(--m-out) var(--m-ease), box-shadow var(--m-out) var(--m-ease);
-}
-html:not([data-motion="off"]) .card--open > .panel { transition: transform var(--m-out) var(--m-ease), box-shadow var(--m-out) var(--m-ease); }
-@media (hover: hover) and (pointer: fine) {
-  html:not([data-motion="off"]) .card:not(.card--open, .card--plan, .m-nolift):hover {
-    transform: translateY(var(--m-lift));
-    border-color: color-mix(in oklab, var(--ink) 16%, transparent);
-    /* the shadow is deeper on a dark card (its lightness l): about .2 on white, .64 on near-black */
-    box-shadow: inset 0 1px 0 var(--c-hi, transparent), 0 1px 2px rgb(0 0 0 / .06),
-                0 14px 32px -18px oklch(from var(--card, #fff) 0 0 0 / calc(0.75 - l * 0.55));
-    transition-duration: 180ms;
-  }
-  html:not([data-motion="off"]) .card--open:not(.m-nolift):hover > .panel {
-    transform: translateY(var(--m-lift)); box-shadow: 0 14px 32px -18px oklch(from var(--bg, #fff) 0 0 0 / calc(0.75 - l * 0.55)); transition-duration: 180ms;
-  }
-}
-
-/* ---------------------------------------------------------------- photographs: 1.03 inside the mask */
-/* a photograph in a link or a linked card grows 3% inside its own mask (the frame, the tile, a .m-zoom wrapper);
-   the mask clips it, so the box never moves. .m-zoom is the hook for any other photograph: wrap it. */
-.m-zoom { overflow: clip; }
-html:not([data-motion="off"]) :is(.frame__img, .tile__media > img, .m-zoom img, .m-zoom > video) {
-  transition: transform var(--m-image-out) var(--m-ease);
-}
-@media (hover: hover) and (pointer: fine) {
-  html:not([data-motion="off"]) :is(a, .card:has(a), .m-zoom):hover :is(.frame__img, .tile__media > img),
-  html:not([data-motion="off"]) .m-zoom:hover :is(img, video) { transform: scale(1.03); transition-duration: var(--m-image); }
-}
-
 /* ---------------------------------------------------------------- inputs, switches, checks */
 html:not([data-motion="off"]) .field :is(input, select, textarea), .m-input {
-  transition: border-color var(--m-out) var(--m-ease), box-shadow var(--m-out) var(--m-ease), background-color var(--m-out) var(--m-ease);
+  transition: border-color var(--m-state) var(--m-ease), box-shadow var(--m-state) var(--m-ease), background-color var(--m-out) var(--m-ease);
 }
 html:not([data-motion="off"]) .field :is(input, select, textarea):hover, .m-input:hover { border-color: color-mix(in oklab, var(--ink) 48%, transparent); }
 html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-input:focus {
   /* the field's own ring in place of the outline: a 2px line in --action (3:1 on the ground) and a soft halo,
      there at once like every focus ring (the hover's fade does not apply to focus) */
   outline: none; border-color: var(--action);
-  box-shadow: 0 0 0 1px var(--action), 0 0 0 4px color-mix(in oklab, var(--action) 20%, transparent); transition-duration: 0s;
+  box-shadow: 0 0 0 1px var(--action), 0 0 0 4px color-mix(in oklab, var(--action) 20%, transparent); transition-duration: 140ms;
 }
 /* a switch: <button class="m-switch" role="switch" aria-checked="false" aria-label="..."></button>
    (motion.js flips aria-checked on click unless the page handles it). The knob slides in 180ms and
@@ -252,50 +162,65 @@ html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-inpu
   [data-m-loop] * { animation-duration: var(--m-cycle) !important; animation-delay: calc(-1 * var(--m-still) * var(--m-cycle)) !important;
                     animation-play-state: paused !important; }
 }
-[data-m-loop].is-m-off *, [data-m-loop].is-m-paused * { animation-play-state: paused !important; }
+[data-m-loop].is-m-off, [data-m-loop].is-m-paused, [data-m-loop].is-m-off *, [data-m-loop].is-m-paused * { animation-play-state: paused !important; }
 
-/* ---------------------------------------------------------------- the hero's entrance */
-/* Once on load the hero enters (motion.js enter(), motion.md): the h1 line by line out of word masks,
-   then its lead, each button and its facts 60ms apart, the picture settling; about 1.1 s.
-   Markup: data-enter on the hero <section> and the one head line that sets html.m-enter before the
-   first paint (with its 700ms safety mark, m-enter-done). Only the words wait, and only in that window
-   until motion.js takes over (.is-entering): no script, reduced motion, print and data-motion="off"
-   show the hero as written; a script later than the mark finds the words fading in here.
-   The pictures (a photograph, a window, the collage) are never hidden, so nothing blinks or flashes
-   the hero's ground: a photograph waits at 1.05 and a window or collage at .98, by the scale property
-   (it composes with any transform of their own), and they settle by transition as soon as the
-   entrance starts or the mark passes. */
-@media screen and (prefers-reduced-motion: no-preference) {
-  html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-entering, .is-entered)
-    :is(h1, h1 ~ *, :has(> h1) ~ *, :has(~ h1)):not([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage,
-         :has([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage)) { opacity: 0; }
-  /* the mark passed before motion.js arrived: the words fade in instead of appearing at once */
-  html.m-enter.m-enter-done:not([data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-entering, .is-entered)
-    :is(h1, h1 ~ *, :has(> h1) ~ *, :has(~ h1)) { transition: opacity 400ms var(--m-ease); }
-  /* the settle: a photograph from 1.05 inside its frame (the hero clips one of its own), anything else from .98 */
-  html.m-enter:not([data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-still)
-    :is(:is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage):is(img, picture, video),
-        :is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage) > :is(img, picture, video, .frame__img)) {
-    transition: scale 1100ms var(--m-ease-enter), clip-path 1100ms var(--m-ease-enter);
-  }
-  /* the clip's resting value, kept below the waiting rule's weight so that one wins while it applies */
-  .hero[data-enter] :is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage):is(img, picture, video) { clip-path: inset(0); }
-  html.m-enter:not([data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-still)
-    :is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage):not(img, picture, video, :has(> :is(img, picture, video, .frame__img))) {
-    transition: scale 900ms var(--m-ease-enter);
-  }
-  html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-entering, .is-entered)
-    :is(:is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage):is(img, picture, video),
-        :is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage) > :is(img, picture, video, .frame__img)) { scale: 1.05; }
-  html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-entering, .is-entered)
-    :is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage):is(img, picture, video) { clip-path: inset(2.381%); }   /* a picture that is itself the media (a band under the header, a full-bleed layer) has no frame: its own clip keeps it inside its box while larger, (1 - 1/1.05) / 2 */
-  html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-entering, .is-entered)
-    :is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage):not(img, picture, video, :has(> :is(img, picture, video, .frame__img))) { scale: .98; }
-  html.m-enter:not([data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-entered) { overflow: clip; }
+/* The colour blocks of the loud line-blocks entrance. */
+.hero[data-enter="line-blocks"] h1 { position: relative; }
+.m-block { position: absolute; pointer-events: none; background: var(--m-block, var(--accent)); transform-origin: right; }
+
+/* ---------------------------------------------------------------- swatches that change the photograph
+   <div class="m-swatches" data-m-swatches="#jacket-photo" role="group" aria-label="Colour">
+     <button type="button" class="m-swatch" style="--sw:#2f3a2c" data-src="olive.jpg" data-alt="..." aria-pressed="true" aria-label="Olive"></button> ...
+   a click or tap crossfades the photograph (260ms, motion.js); the pressed swatch wears a ring */
+.m-swatches { display: flex; flex-wrap: wrap; gap: var(--s-2, 8px); }
+.m-swatch { width: 28px; height: 28px; border-radius: 999px; border: 0; padding: 0; cursor: pointer; background: var(--sw, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 18%, transparent), 0 0 0 2px var(--bg), 0 0 0 3px transparent;
+  transition: box-shadow var(--m-out) var(--m-ease), transform var(--m-press) var(--m-ease); }
+.m-swatch[aria-pressed="true"] { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 18%, transparent), 0 0 0 2px var(--bg), 0 0 0 3px var(--ink); }
+
+@media (hover: hover) and (pointer: fine) {
+  .m-swatch:hover:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 18%, transparent), 0 0 0 2px var(--bg), 0 0 0 3px var(--line-strong); transition-duration: var(--m-in); }
 }
-/* while it runs: each word of the h1 in its own mask (the masks go when the h1 gets its own nodes back) */
-.hero[data-enter] .m-w { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
-.hero[data-enter] .m-w__in { display: inline-block; }
+
+/* ---------------------------------------------------------------- open now: a dot that breathes twice
+   system.js writes "Open now, until 16:00" into [data-open-now]; motion.js marks it .m-open, and the first time it is
+   seen its green dot sends out a soft ring twice (2 x 2.4 s), then rests. Closed: no dot */
+[data-open-now].m-open::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; margin-right: .5em; vertical-align: .06em; border-radius: 999px;
+  background: var(--ok, #2f8a57); box-shadow: 0 0 0 0 color-mix(in oklab, var(--ok, #2f8a57) 40%, transparent);
+}
+/* ---------------------------------------------------------------- a line that draws inside a card's picture
+   inside a [data-m-loop] panel, any kind: a route on a map, a signature, steam over a cup, a delivery path.
+   <path class="m-draw" pathLength="1" d="..."/>: it draws in the first 55% of the cycle, holds, dims and draws
+   again; the finished line is the still (--m-still .6) */
+[data-m-loop] .m-draw { fill: none; stroke-dasharray: 1; animation: m-draw var(--m-cycle) var(--m-ease) infinite; }
+@keyframes m-draw {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  55%, 86% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: .3; }
+}
+
+/* Press lives on its own transform component, independent of an icon or photo inside. */
+html:root:not([data-motion="off"]) :is(.btn,.tab,.nav__toggle,a.card,.pill,.m-swatch,summary,.press) {
+  transition: scale var(--m-press) var(--m-ease), color var(--m-colour-time, var(--m-out)) var(--m-ease),
+    background-color var(--m-colour-time, var(--m-out)) var(--m-ease),
+    border-color var(--m-colour-time, var(--m-out)) var(--m-ease), box-shadow var(--m-colour-time, var(--m-out)) var(--m-ease);
+}
+html:root:not([data-motion="off"]) :is(.btn,.tab,.nav__toggle,a.card,.pill,.m-swatch,summary,.press):hover { --m-colour-time: var(--m-in); transition-duration: var(--m-press), var(--m-in), var(--m-in), var(--m-in), var(--m-in); }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .btn:active { transform: none; }
+  html:root:not([data-motion="off"]) :is(.btn,.tab,.nav__toggle,a.card,.pill,.m-swatch,summary,.press):active {
+    scale: .97; transition-duration: var(--m-press), var(--m-in), var(--m-in), var(--m-in), var(--m-in);
+  }
+  html:not([data-motion="off"]) :is(.faq--fold,[data-own]) details::details-content {
+    interpolate-size: allow-keywords; block-size: 0; overflow: clip; opacity: 0;
+    transition: block-size var(--m-state) var(--m-ease), opacity var(--m-state) var(--m-ease), content-visibility var(--m-state) allow-discrete;
+  }
+  html:not([data-motion="off"]) :is(.faq--fold,[data-own]) details[open]::details-content { block-size: auto; opacity: 1; }
+}
+html:not([data-motion="off"]) .field__error { opacity: 1; transition: opacity var(--m-state) var(--m-ease), display 150ms allow-discrete; }
+html:not([data-motion="off"]) .field__error[hidden] { opacity: 0; }
+@starting-style { html:not([data-motion="off"]) .field__error:not([hidden]) { opacity: 0; } }
 
 /* ---------------------------------------------------------------- reduced motion */
 @media (prefers-reduced-motion: reduce) {
@@ -308,6 +233,8 @@ html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-inpu
   /* the controls keep their state and their colour change, without travel: the tab pill and the switch
      knob jump, the tick fades in at full size, the underline is drawn at once */
   .m-tab-ind { transition: none; }
+  html:not([data-motion="off"]) .nav[data-m-nav].is-open .nav__links { animation: none; }
+  html:not([data-motion="off"]) :is(.btn,.card):hover > * { translate: none; }
   .m-switch::before { transition-property: background-color; }
   .m-switch:active::before { transform: none; }
   .m-switch[aria-checked="true"]::before, .m-switch[aria-checked="true"]:active::before { transform: translateX(16px); }
@@ -318,4 +245,285 @@ html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-inpu
   html:not([data-motion="off"]) .btn--secondary:active { background: color-mix(in oklab, var(--bg) 86%, var(--ink)); }
   [data-m-loop] * { animation-duration: var(--m-cycle) !important; animation-iteration-count: infinite !important;
                     animation-delay: calc(-1 * var(--m-still) * var(--m-cycle)) !important; animation-play-state: paused !important; }
+  /* the row's line and the rolling label appear at once; the swatch keeps its ring and only crossfades */
+  html:not([data-motion="off"]) .rows > li::after, .m-swap__w > span { transition: none; }
+  .m-swatch:active { transform: none; }
 }
+
+/* ================================================================ page motion (references/motion.md)
+   The contract's moves: a hero stagger, reveals as content arrives, scroll-driven parts and hover. Every hidden or
+   moved state sits under html.m-live, which motion.js sets only when motion runs; reduced motion, a still shot,
+   data-motion="off" and a page without script show every part in its finished place. Transform and opacity only,
+   except the colour turn, which changes the section's colours once. */
+@property --m-p { syntax: '<number>'; inherits: true; initial-value: 1; }
+:root {
+  --m-out-ease: cubic-bezier(.16, 1, .3, 1);
+  --m-soft-ease: cubic-bezier(.22, 1, .36, 1);
+  --m-show: 800ms; --m-stagger: 75ms; --m-travel: 16px;
+}
+/* the page's curve, dealt by the plan: every reveal, the hero entrance and the picture settles run on it */
+html[data-curve="soft"] { --m-out-ease: cubic-bezier(.22, 1, .36, 1); }
+html[data-curve="ease"] { --m-out-ease: cubic-bezier(.25, .1, .25, 1); }
+
+/* the hero entrance (data-enter, one of the dealt deck): held before its first frame by the starter's m-enter mark and
+   released by motion.js (.is-entered). Every entrance moves the picture and the words, so it holds every child of the
+   hero and no booking bar, form or second column stands alone on an empty hero; still and off hold nothing. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero:is([data-enter="fade"], [data-enter="rise"], [data-enter="words"], [data-enter="stagger"], [data-enter="product-at-work"],
+    [data-enter="settle"], [data-enter="aperture"], [data-enter="unveil"],
+    html[data-temper="loud"] [data-enter="set-type"], html[data-temper="loud"] [data-enter="line-blocks"]):not(.is-entered, :focus-within) > * { opacity: 0; }
+  /* the script never came (a slow or failed load): the starter releases the mark and what was held fades in over
+     200ms instead of cutting in */
+  html.m-enter.m-enter-done:not([data-motion="off"]) .hero:is([data-enter="fade"], [data-enter="rise"], [data-enter="words"], [data-enter="stagger"], [data-enter="product-at-work"],
+    [data-enter="settle"], [data-enter="aperture"], [data-enter="unveil"],
+    html[data-temper="loud"] [data-enter="set-type"], html[data-temper="loud"] [data-enter="line-blocks"]):not(.is-entered, :focus-within) > * { animation: m-enter-late 200ms var(--m-soft-ease) both; }
+}
+@keyframes m-enter-late { from { opacity: 0; } }
+/* headline lines rise out of a mask; the descenders keep their room. The words entrance splits without masks */
+.m-split .m-w { display: inline-block; overflow-x: visible; overflow-y: clip; vertical-align: top; padding-block: .06em .14em; margin-block: -.06em -.14em; }
+.m-split .m-w__in { display: inline-block; }
+.m-split.m-split--open .m-w { overflow: visible; }
+.m-split .m-c { display: inline-block; }
+
+/* reveals: data-reveal="heading | lines | words | chars | blur | up | stagger | scale | clip | count". "heading" is a
+   section heading: it arrives the way <html data-heading-reveal="lines | words | blur | fade | none"> says */
+html.m-live .m-rv:not(.is-in) { opacity: 0; }
+html.m-live .m-rv[data-reveal="stagger"]:not(.is-in) { opacity: 1; }
+html.m-live .m-rv[data-reveal="stagger"]:not(.is-in) > * { opacity: 0; }
+/* clip and scale are picture moves: they play only as the dealt move (data-move on the frame or around it, motion.js
+   adds m-rv-clip); any other picture fades in quietly */
+html.m-live .m-rv.m-rv-clip:not(.is-in) { opacity: 1; }
+[data-reveal="scale"], [data-reveal="clip"] { overflow: clip; }
+html.m-live .m-rv-clip { position: relative; }
+html.m-live .m-rv-clip.m-rv::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; background: var(--bg); pointer-events: none;
+  transform-origin: 50% 0; transform: scaleY(0);
+}
+html.m-live .m-rv-clip.m-rv:not(.is-in)::after { transform: scaleY(1); }
+.m-count__n { display: inline-block; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* scroll progress: --m-p runs 0 to 1 on a CSS view timeline (m-sdt) or from motion.js's one rAF loop.
+   data-range: cover (default, entering to leaving), enter (entering to the middle), exit, contain (a pinned part) */
+@keyframes m-p { from { --m-p: 0; } to { --m-p: 1; } }
+html.m-live.m-sdt :is([data-scroll="scrub"], [data-scroll="grow"], [data-scroll="words"], [data-scroll="pan"].m-pan-on,
+  [data-scroll="line"], [data-scroll="gap"], [data-scroll="open"], [data-scroll="wipe"], [data-scroll="sequence"].m-seq-on,
+  [data-scroll="settle"], [data-scroll="draw"]),
+html.m-live.m-sdt :is([data-scroll="parallax"], [data-scroll="drift"]):is([data-move], [data-move] *) {
+  animation: m-p linear both; animation-timeline: view();
+}
+/* gap, open and wipe are done by the middle of the screen; a sequence runs while it is pinned */
+html.m-live.m-sdt :is([data-scroll="gap"], [data-scroll="open"], [data-scroll="wipe"], [data-scroll="settle"], [data-scroll="draw"]):not([data-range]) { animation-range: cover 0% cover 50%; }
+html.m-live.m-sdt [data-scroll="sequence"].m-seq-on { animation-range: contain; }
+html.m-live.m-sdt [data-scroll][data-range="enter"] { animation-range: cover 0% cover 50%; }
+html.m-live.m-sdt [data-scroll][data-range="exit"] { animation-range: cover 50% cover 100%; }
+html.m-live.m-sdt :is([data-scroll][data-range="contain"], [data-scroll="pan"].m-pan-on) { animation-range: contain; }
+/* a move inside a pinned stage reads the pass of the track that holds it, from motion.js (its own view timeline stands
+   still while the stage is held) */
+html.m-live.m-sdt [data-scroll].m-pin-p.m-pin-p { animation: none; }
+
+/* parallax: the picture travels --depth (96px) more slowly than its frame; at rest it sits centred. The frame
+   keeps its own size (a height or an aspect-ratio); the picture is laid over it, --depth taller */
+[data-scroll="parallax"] { --m-p: .5; overflow: clip; position: relative; }
+[data-scroll="parallax"] > :is(img, video, picture) {
+  display: block; position: absolute; left: 0; top: calc(var(--depth, 96px) / -2); width: 100%; height: calc(100% + var(--depth, 96px)); object-fit: cover;
+}
+/* the oversize wins inside a kit frame too (gate-41 item 7, r20 Osteria: .frame__img's inset: 0 and height: 100%, a
+   stronger selector, held the photograph at the frame's size, so the travel showed the frame's edge) */
+:root [data-scroll="parallax"] > :is(img, video, picture, .frame__img) { inset: calc(var(--depth, 96px) / -2) auto auto 0; width: 100%; height: calc(100% + var(--depth, 96px)); max-width: none; }
+[data-scroll="parallax"] > picture > img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* a picture travels in its frame only as the plan's one motion idea: data-move on the frame or around it (clean-1
+   item 1); without it the picture sits centred and still */
+html.m-live [data-scroll="parallax"]:is([data-move], [data-move] *) > :is(img, video, picture) { translate: 0 calc((var(--m-p) - .5) * var(--depth, 96px)); will-change: translate; }
+
+/* grow: a picture rises from an inset frame (--from, .76) to the full bleed as it comes to the middle */
+html.m-live [data-scroll="grow"] { scale: calc(var(--from, .76) + (1 - var(--from, .76)) * var(--m-p)); transform-origin: 50% 50%; will-change: scale; }
+html.m-live [data-scroll="grow"] > :is(img, video) { scale: calc(1.16 - .16 * var(--m-p)); }
+
+html.m-live [data-scroll="grow"][data-from="deep"] { --from: .4; }
+
+/* small scroll details (the studied pages: entrances stay small, the movement is tied to the scroll). Each moves a few
+   percent at most and rests in its finished place without script, under reduced motion and in a still.
+   drift: the picture moves 5% of its own height inside its frame while the frame crosses the screen (scaled 1.06, so
+   no edge shows). On the frame (a height or aspect-ratio of its own) that holds one img, video or picture. */
+[data-scroll="drift"] { overflow: clip; }
+html.m-live [data-scroll="drift"]:is([data-move], [data-move] *) > :is(img, video, picture) { scale: 1.06; translate: 0 calc((.5 - var(--m-p)) * 5%); will-change: translate; }
+/* settle: a display heading comes up its last 32px into place while it enters the lower half (no fade: it is read) */
+html.m-live [data-scroll="settle"] { translate: 0 calc((1 - var(--m-p)) * 32px); will-change: translate; }
+/* draw: the strokes of an inline svg drawn with the scroll, done at the middle of the screen: a route on a map, a
+   signature, a chart line. Each stroke to draw carries pathLength="1"; fills and the rest of the drawing stand */
+html.m-live [data-scroll="draw"] [pathLength="1"] { stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--m-p)); }
+
+/* The moves below are the library's most used ones as code, each at a range a visitor sees (references/motion.md,
+   Moves as code). All rest in their finished state: without script, under reduced motion and in a still nothing is
+   moved or clipped.
+
+   line: two or three display rows ([data-line]) slide past each other, --travel (14vw) over one pass of the screen */
+[data-scroll="line"] { overflow: clip; }
+[data-scroll="line"] [data-line] { display: block; white-space: nowrap; }
+html.m-live [data-scroll="line"] [data-line] { translate: calc((.5 - var(--m-p)) * var(--travel, 14vw)) 0; will-change: translate; }
+html.m-live [data-scroll="line"] [data-line]:nth-child(even) { translate: calc((var(--m-p) - .5) * var(--travel, 14vw)) 0; }
+
+/* gap: a display heading in two halves ([data-gap], first and last child) with one picture frame between them. The
+   halves start together over the small picture and part by --gap (30vw) as it grows from .4; at rest: word, picture, word */
+[data-scroll="gap"] { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: var(--s-6, 32px); }
+[data-scroll="gap"] > [data-gap] { position: relative; z-index: 1; white-space: nowrap; }
+[data-scroll="gap"] > [data-gap]:first-child { justify-self: end; }
+[data-scroll="gap"] > [data-gap]:last-child { justify-self: start; }
+@media (min-width: 768px) {
+  html.m-live [data-scroll="gap"] > [data-gap]:first-child { translate: calc((1 - var(--m-p)) * var(--gap, 30vw) / 2) 0; will-change: translate; }
+  html.m-live [data-scroll="gap"] > [data-gap]:last-child { translate: calc((1 - var(--m-p)) * var(--gap, 30vw) / -2) 0; will-change: translate; }
+  html.m-live [data-scroll="gap"] > :not([data-gap]) { scale: calc(.4 + .6 * var(--m-p)); will-change: scale; }
+}
+@media (max-width: 767px) {
+  [data-scroll="gap"] { grid-template-columns: 1fr; justify-items: center; row-gap: var(--s-5, 24px); }
+  [data-scroll="gap"] > [data-gap] { justify-self: center !important; white-space: normal; text-align: center; }
+}
+
+/* open: a full-width picture frame opens from an inset, rounded window (18% and 22% in) to the full bleed while its
+   picture settles from 1.2 */
+[data-scroll="open"] { overflow: clip; }
+html.m-live [data-scroll="open"] { clip-path: inset(calc((1 - var(--m-p)) * 18%) calc((1 - var(--m-p)) * 22%) round calc((1 - var(--m-p)) * 32px)); will-change: clip-path; }
+html.m-live [data-scroll="open"] > :is(img, video, picture) { scale: calc(1.2 - .2 * var(--m-p)); }
+
+/* wipe: a section on its own ground opens over the page as a circle that grows from its top edge (data-wipe="side":
+   as an edge that crosses from the left; data-wipe="up": as a straight edge that rises from its foot); open by the
+   time it reaches the middle of the screen */
+html.m-live [data-scroll="wipe"] { clip-path: circle(calc(var(--m-p) * 160%) at 50% 0%); will-change: clip-path; }
+html.m-live [data-scroll="wipe"][data-wipe="side"] { clip-path: inset(0 calc((1 - var(--m-p)) * 100%) 0 0); }
+html.m-live [data-scroll="wipe"][data-wipe="up"] { clip-path: inset(calc((1 - var(--m-p)) * 100%) 0 0 0); }
+
+/* sequence: a pinned screen of pictures ([data-seq-stage] holding two to six [data-seq] frames). On a desktop with
+   motion the stage is held and each frame wipes up over the last, one screen of scroll a frame (motion.js sets --n and
+   --i and the class m-seq-on); elsewhere the frames stand one under the other */
+[data-scroll="sequence"] [data-seq-stage] { display: grid; gap: var(--s-6, 32px); }
+[data-scroll="sequence"].m-seq-on { height: calc(var(--vh100, 100svh) * var(--n, 3)); }
+[data-scroll="sequence"].m-seq-on [data-seq-stage] { position: sticky; top: 0; height: var(--vh100, 100svh); overflow: clip; gap: 0; }
+[data-scroll="sequence"].m-seq-on [data-seq] { grid-area: 1 / 1; min-height: 0; height: 100%; margin: 0;
+  clip-path: inset(calc((1 - clamp(0, var(--m-p) * (var(--n, 3) - 1) - var(--i, 0) + 1, 1)) * 100%) 0 0 0); will-change: clip-path; }
+[data-scroll="sequence"].m-seq-on [data-seq] > :is(img, video, picture) { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* words: a statement lights up word by word (never from 0: a stopped scroll still reads) */
+html.m-live [data-scroll="words"] .m-word { opacity: clamp(.2, calc(var(--m-p) * 1.35 * var(--n, 20) - var(--i, 0)), 1); }
+
+/* pan: a track of cards; it scrolls sideways by touch, and on a desktop it is pinned while the page scroll moves it */
+[data-scroll="pan"] [data-pan-track] { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+[data-scroll="pan"] [data-pan-track] > * { flex: none; scroll-snap-align: start; }
+[data-scroll="pan"] [data-pan-track]::-webkit-scrollbar { display: none; }
+[data-scroll="pan"].m-pan-on [data-pan-stage] { position: sticky; top: 0; height: var(--vh100, 100svh); overflow: clip; display: flex; flex-direction: column; justify-content: center; }
+[data-scroll="pan"].m-pan-on [data-pan-track] { overflow: visible; scroll-snap-type: none; translate: calc(var(--m-p) * -1 * var(--m-pan, 0px)) 0; will-change: translate; }
+
+/* stack: with motion the cards stick one over the other and the one underneath steps back; still, they form a list */
+html.m-live [data-scroll="stack"] > [data-stack-card] { position: sticky; top: calc(var(--nav) + var(--s-5) + var(--i, 0) * 16px); transform-origin: 50% 0; }
+[data-scroll="stack"] > [data-stack-card]:nth-child(2) { --i: 1; }
+[data-scroll="stack"] > [data-stack-card]:nth-child(3) { --i: 2; }
+[data-scroll="stack"] > [data-stack-card]:nth-child(4) { --i: 3; }
+[data-scroll="stack"] > [data-stack-card]:nth-child(5) { --i: 4; }
+[data-scroll="stack"] > [data-stack-card]:nth-child(n+6) { --i: 5; }
+html.m-live [data-scroll="stack"] > [data-stack-card] { scale: calc(1 - var(--m-s, 0) * .05); }
+
+/* steps: each [data-step] carries its own picture ([data-step-media]); on a desktop with motion the pictures move
+   into the sticky [data-stage] and change as each step's top crosses the middle of the screen (motion.js reads it on
+   scroll). One beat at a time (clean-7 item 2, as the architecture kit since clean-6b): the step the
+   screen is at is the stage's only words; the others wait at opacity 0 in the flow (find and the keys still reach them:
+   a step that holds the focus shows) and cross in 300ms, so no resting step shows two (the gate's stage-beats walks it).
+   :where() keeps the rule light, so a section that marks a list instead of a stage (every row shown, or the rest pale
+   under 30%) sets its own */
+[data-scroll="steps"] [data-stage] { display: none; }
+[data-scroll="steps"].m-steps-on [data-stage] { display: grid; }
+[data-scroll="steps"].m-steps-on [data-step-media] { display: none; }
+[data-scroll="steps"] .m-view { grid-area: 1 / 1; min-width: 0; opacity: 0; scale: 1.04; transition: opacity 600ms var(--m-soft-ease), scale 900ms var(--m-out-ease); }
+[data-scroll="steps"] .m-view.is-active { opacity: 1; scale: 1; }
+[data-scroll="steps"].m-steps-on [data-step] { transition: opacity 300ms var(--m-soft-ease); }
+[data-scroll="steps"].m-steps-on [data-step]:where(:not(.is-active, :focus-within)) { opacity: 0; }
+
+/* marquee: a row of names or logos that drifts and stops under the pointer; without motion the row wraps, all of it seen */
+[data-scroll="marquee"] { overflow: clip; }
+[data-scroll="marquee"] [data-marquee-track] { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
+[data-scroll="marquee"] [data-marquee-track] > * { flex: none; padding-inline: calc(var(--m-gap, 64px) / 2); }
+[data-scroll="marquee"].m-marquee-on [data-marquee-track] { flex-wrap: nowrap; justify-content: flex-start; width: max-content; animation: m-marquee var(--m-marquee, 40s) linear infinite; }
+[data-scroll="marquee"].m-marquee-on:hover [data-marquee-track] { animation-play-state: paused; }
+@keyframes m-marquee { to { translate: -50% 0; } }
+
+/* colour turn: the section arrives on the page's ground and turns to its own as it reaches the upper half; the
+   colours ease only from its first state on (m-turn-ready, set by motion.js), never while it is armed at load.
+   A scene with its own ground ([data-scene][data-ground]) is the scene layer's: the turn steps aside there (motion.js
+   does not arm it; these selectors leave it alone when it was armed before scene.js came), so one owner changes the
+   section's ground and ink, with the scroll */
+:where(html.m-live [data-scroll="turn"].m-turn-ready:not([data-scene][data-ground]), html.m-live [data-scroll="turn"].m-turn-ready:not([data-scene][data-ground]) *) {
+  transition: background-color 900ms var(--m-soft-ease), color 900ms var(--m-soft-ease), border-color 900ms var(--m-soft-ease);
+}
+html.m-live [data-scroll="turn"].m-turn-on:not(.is-turned, [data-scene][data-ground]) {
+  --bg: var(--turn-bg, var(--p-bg)); --ink: var(--turn-ink, var(--p-ink)); --muted: var(--turn-muted, var(--p-muted));
+  --heading-ink: var(--turn-ink, var(--p-ink)); --surface: var(--turn-surface, var(--p-surface));
+  --line: color-mix(in oklab, var(--turn-ink, var(--p-ink)) 11%, transparent);
+}
+
+/* hover, dealt once a page (<html data-hovers="colour | lift">). Everywhere a button answers in colour and fill, a
+   linked card in its border and heading, a text link draws its line (the rules at the top and system.css). Only a
+   page dealt "lift" raises its linked cards 4px; a button never lifts. A picture grows inside its frame only where it
+   is the link (inside an a, or under a [data-hover] parent). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:root:not([data-motion="off"]) :is(.btn, a.card, [data-hover="lift"]) { transition-property: scale, color, background-color, border-color, box-shadow, translate; }
+  html:root:not([data-motion="off"]) :is(html[data-hovers="lift"] a.card, [data-hover="lift"]) { transition-duration: var(--m-press), var(--m-out), var(--m-out), var(--m-out), var(--m-out), 500ms; transition-timing-function: var(--m-out-ease); }
+  html:root:not([data-motion="off"]) :is(html[data-hovers="lift"] a.card, [data-hover="lift"]):hover { translate: 0 -4px; }
+  html:not([data-motion="off"]) :is(.m-zoom, [data-hover] .m-zoom) :is(img, video) { transition: scale 900ms var(--m-out-ease); }
+  html:not([data-motion="off"]) :is(a.m-zoom:hover, a:hover .m-zoom, [data-hover]:hover .m-zoom) :is(img, video) { scale: 1.045; }
+}
+.m-zoom { overflow: clip; }
+.m-line { background: linear-gradient(color-mix(in oklab, currentColor 35%, transparent), color-mix(in oklab, currentColor 35%, transparent)) 0 100% / 100% 1px no-repeat; padding-bottom: 3px; position: relative; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .m-line::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 100% 50%; transition: transform 500ms var(--m-out-ease); }
+  html:not([data-motion="off"]) :is(.m-line:hover, a:hover .m-line, .m-line:focus-visible)::after { transform: scaleX(1); transform-origin: 0 50%; }
+}
+
+/* hover details (the studied pages: a label that rolls up, a fill that wipes in from one edge, an arrow that moves 4px,
+   rows that dim around the one pointed at; 0.25 to 0.4s, colour and transform only, no glow, no lift shadow). A class
+   on the part; touch, reduced motion and data-motion="off" keep the plain colour change.
+   m-fill: an outlined button or pill fills with ink from its lower edge (300ms) and empties upward; its words turn to
+   the ground colour. --fill and --fill-ink set other colours. */
+.m-fill { position: relative; isolation: isolate; overflow: clip; }
+/* m-roll: the label slides up and its copy comes in from below (motion.js wraps the words; the copy is hidden from
+   screen readers) */
+.m-roll__box { display: inline-block; overflow: clip; vertical-align: top; padding-block: .1em; margin-block: -.1em; }
+.m-roll__in { display: inline-block; position: relative; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .m-fill::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--fill, var(--ink)); transform: scaleY(0); transform-origin: 50% 0; transition: transform 300ms var(--m-out-ease); }
+  html:not([data-motion="off"]) .m-fill:is(:hover, :focus-visible) { color: var(--fill-ink, var(--bg)); border-color: var(--fill, var(--ink)); }
+  html:not([data-motion="off"]) .m-fill:is(:hover, :focus-visible)::before { transform: scaleY(1); transform-origin: 50% 100%; }
+  html:not([data-motion="off"]) .m-roll__in::after { content: attr(data-text) / ""; position: absolute; left: 0; top: calc(100% + .1em); white-space: nowrap; }
+  html:not([data-motion="off"]) .m-roll__in { transition: translate 400ms var(--m-out-ease); }
+  html:not([data-motion="off"]) :is(.m-roll:hover, .m-roll:focus-visible, a:hover > .m-roll, button:hover > .m-roll) .m-roll__in { translate: 0 calc(-100% - .1em); }
+  /* m-nudge: on a text link or a card link (not a button: its arrow stands, system.css), the arrow moves 4px its way */
+  html:not([data-motion="off"]) .m-nudge .m-arrow { transition: translate 300ms var(--m-out-ease); }
+  html:not([data-motion="off"]) .m-nudge:is(:hover, :focus-visible) .m-arrow { translate: 4px 0; }
+  /* m-rows: on a list, table body or index, the row pointed at keeps its ink and the others drop to 45% */
+  html:not([data-motion="off"]) .m-rows > * { transition: opacity 250ms var(--m-ease); }
+  html:not([data-motion="off"]) .m-rows:has(> :hover) > :not(:hover), html:not([data-motion="off"]) .m-rows:has(> :focus-within) > :not(:focus-within) { opacity: .45; }
+}
+/* data-cursor="<word>": on a playful page only, a small label naming the action ("View", "Play", "Drag") follows the
+   pointer over a picture or film frame (the studied pages: 16% have one). The pointer itself stays; touch, reduced
+   motion and the keyboard see no label (motion.js adds it only for a fine pointer with motion on) */
+:where([data-cursor].m-cursor-on) { position: relative; }
+.m-cursor { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; padding: 6px 12px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: var(--t-small); line-height: 1.2; white-space: nowrap; opacity: 0; scale: .9; transform: translate(var(--cx, 0px), var(--cy, 0px)); transition: opacity 200ms var(--m-ease), scale 200ms var(--m-ease); }
+[data-cursor].is-pointing > .m-cursor { opacity: 1; scale: 1; }
+/* focus: the ring settles in from 6px out to its 2px in 160ms; with no motion it simply shows. Zero specificity, so
+   any part with a transition of its own keeps it */
+@media (prefers-reduced-motion: no-preference) {
+  :where(html:not([data-motion="off"])) :where(a, button, input, select, textarea, summary, [tabindex]) { outline-offset: 6px; transition: outline-offset 160ms var(--m-ease); }
+  :where(html:not([data-motion="off"])) :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline-offset: 2px; }
+}
+
+/* index list: data-hover="index" (motion.js). The rows keep their small pictures until a mouse points on a desktop with
+   motion; then one window glides to the row it points at and shows its picture, and the other rows dim */
+[data-hover="index"] [data-index-window] { display: none; }
+[data-hover="index"].m-index-on { position: relative; }
+[data-hover="index"].m-index-on [data-index-window] {
+  display: block; position: absolute; top: 0; right: 0; z-index: 2; overflow: clip; pointer-events: none; opacity: 0;
+  translate: 0 var(--y, 0px); transition: translate 900ms var(--m-out-ease), opacity 400ms var(--m-soft-ease);
+}
+[data-hover="index"].m-index-on.is-pointing [data-index-window] { opacity: 1; }
+[data-hover="index"].m-index-on [data-index-row] img { display: none; }
+[data-hover="index"] [data-index-row] { transition: opacity 400ms var(--m-soft-ease); }
+[data-hover="index"].m-index-on.is-pointing [data-index-row]:not(.is-active) { opacity: .3; }
+.m-idx-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.08; transition: opacity 500ms var(--m-soft-ease), scale 900ms var(--m-out-ease); }
+.m-idx-img.is-active { opacity: 1; scale: 1; }

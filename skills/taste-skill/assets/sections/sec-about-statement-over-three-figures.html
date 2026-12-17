@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-about-statement-over-three-figures</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-about-statement-over-three-figures: the about in one line and three counted facts. The h2 at columns 1-6 and,
+   beside its first line at columns 7-12, one sentence with a link; 80px under them three light figures at the heading's size
+   on columns 1, 5 and 9, each with a short note that says what was counted;
+   then one wide photograph (21:9) of the place on the wrap lines. The figures count up once on entry (the kit's
+   data-reveal="count"). On a phone the figures stand one under the other, each beside its note, and the photograph
+   is 4:3. */
+[data-pattern="sec-about-statement-over-three-figures"] {
+  & .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .top h2 { grid-column: 1 / span 6; margin: 0; }
+  & .side { grid-column: 7 / span 6; margin: 0; padding-top: 6px; display: grid; gap: var(--s-3); justify-items: start; }
+  & .side p { margin: 0; color: var(--muted); max-width: 36ch; }
+  & .side a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 500; }
+  & .figs { list-style: none; margin: var(--s-9) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  & .figs li { display: grid; gap: var(--s-3); align-content: start; }
+  & .figs strong { font-family: var(--font-display); font-weight: 300; letter-spacing: -0.03em; font-size: var(--t-h2); line-height: 1; font-variant-numeric: tabular-nums; }
+  & .figs span { color: var(--muted); max-width: 24ch; }
+  & .place { position: relative; margin: var(--s-9) 0 0; aspect-ratio: 21 / 9; overflow: clip; border-radius: var(--r-sm); background: var(--surface); }
+  & .place img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-about-statement-over-three-figures"] {
+    & .top { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+    & .top h2, & .side { grid-column: 1; }
+    & .figs { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); margin-top: var(--s-8); }
+    & .figs li { grid-template-columns: 56px minmax(0, 1fr); column-gap: var(--s-5); align-items: center; }
+    & .place { margin-top: var(--s-8); aspect-ratio: 4 / 3; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="salon" data-pattern="sec-about-statement-over-three-figures" class="brand-service ground-base">
+<div class="wrap">
+  <div class="top">
+    <h2 data-reveal="lines">The same door since 1998</h2>
+    <div class="side" data-reveal="up">
+      <p>Hanna opened with two chairs. Her first apprentice now runs the floor.</p>
+      <a class="m-line" href="#salon">Meet the stylists</a>
+    </div>
+  </div>
+  <ul class="figs" role="list" data-reveal="stagger">
+    <li><strong data-reveal="count">27</strong><span>years on Marktstraat</span></li>
+    <li><strong data-reveal="count">11</strong><span>stylists and colourists</span></li>
+    <li><strong data-reveal="count">38</strong><span>cuts on a Saturday, by our diary</span></li>
+  </ul>
+  <figure class="place" data-reveal="clip"><img src="../photos/img/m152759009-1800.webp" srcset="../photos/img/m152759009-1200.webp 1200w, ../photos/img/m152759009-1800.webp 1800w, ../photos/img/m152759009-2400.webp 2400w" sizes="(max-width: 639px) 100vw, 90vw" alt="A hair salon in daylight with leather chairs and mirrors along a wooden floor" loading="lazy"></figure>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

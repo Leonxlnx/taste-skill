@@ -1,0 +1,393 @@
+:root {
+  --table: #ffda50;
+  --text: #191914;
+  --paper: #fff6de;
+  --gutter: max(3.9vw, (100vw - 1500px) / 2);
+  font-family: "Public Sans", Arial, sans-serif;
+  color: var(--text);
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box }
+body, h1, h2, p, fieldset, figure { margin: 0 }
+body { font-size: clamp(16px, 1.24vw, 19px); line-height: 1.41 }
+button, input, a { color: inherit; font: inherit; -webkit-tap-highlight-color: transparent }
+button, input { cursor: pointer; margin: 0 }
+button, legend, fieldset { border: 0; padding: 0; background: none }
+fieldset { min-width: 0 }
+button, a { touch-action: manipulation }
+a { text-decoration: none }
+svg { display: block; width: 100%; height: auto }
+h1, h2 { font-weight: 350; line-height: 1.02; letter-spacing: -.05em }
+h2 { font-size: clamp(42px, 5vw, 82px); text-wrap: balance }
+.frame { width: calc(100% - var(--gutter) * 2); margin: 0 auto }
+.yellow { display: flow-root; background: var(--table) }
+:focus-visible { outline: 3px dashed var(--text); outline-offset: 5px }
+section, [id="poster"] { scroll-margin-top: 24px }
+.skip { position: absolute; left: 20px; top: -10em; padding: 10px 24px; background: white; z-index: 4 }
+.skip:focus { top: 14px }
+.mast, nav, .facts, .actions, .register { display: flex; align-items: center }
+.mast, .facts { justify-content: space-between }
+.mast { padding: clamp(18px, 1.8vw, 32px) 0 }
+.brand { font-size: clamp(30px, 2.45vw, 40px); font-weight: 790; line-height: 1.1; letter-spacing: -.065em }
+nav { gap: clamp(22px, 3.2vw, 56px); font-size: 16px; font-weight: 500 }
+nav a { padding: 9px 0 }
+nav a:hover, .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .21em }
+.link { font-weight: 500; padding: 9px 0; font-size: 16px; line-height: 1.3 }
+.link:hover { text-decoration-thickness: 2px }
+.solid {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px 26px;
+  min-height: 52px;
+  background: var(--text);
+  color: white;
+  border-radius: 100px;
+  font-weight: 550;
+  font-size: clamp(16px, 1.23vw, 19px);
+  transition: background-color .15s, transform .15s;
+}
+.solid:hover { background: #39392e }
+.solid:active { transform: scale(.98) }
+.feedback { font-size: 15px; max-width: 34ch; font-weight: 500; margin-top: 10px }
+.feedback:empty { display: none }
+
+/* The paper and the controls share the same work surface. */
+h1 {
+  font-size: min(7.5vw, 122px);
+  white-space: nowrap;
+  text-align: center;
+  word-spacing: .01em;
+  margin: .06em 0 .23em;
+}
+.facts { font-weight: 500; gap: 12px; font-size: clamp(16px, 1.34vw, 22px) }
+.facts span { white-space: nowrap }
+.press {
+  display: grid;
+  grid-template-columns: 19% 55% 19%;
+  grid-template-areas: "palette proof shift" "palette proof save";
+  grid-template-rows: 1.15fr 1fr;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(48px, 4vw, 68px) 0 0;
+  outline: 0;
+}
+.proof { grid-area: proof; text-align: center }
+#print {
+  background: var(--paper);
+  transform: rotate(-2.2deg);
+  box-shadow: 0 2px 3px #58390026, 2px 10px 17px #5839001a, 6px 21px 38px #68460019;
+}
+figcaption { font-size: 15px; margin-top: clamp(26px, 2.3vw, 38px) }
+.press h2 { font-size: clamp(26px, 2.34vw, 39px); font-weight: 500; letter-spacing: -.043em }
+.palette { grid-area: palette; padding-bottom: 4vw }
+.palette fieldset { margin: clamp(20px, 2vw, 32px) 0 0 }
+legend { font-size: 1.04em; font-weight: 600; letter-spacing: -.02em }
+.palette fieldset span { font-size: clamp(15px, 1.14vw, 18px); display: block }
+.choices { display: flex; gap: clamp(10px, 1.2vw, 22px); margin: 12px 0; padding-left: 4px }
+.choices button {
+  width: clamp(44px, 3.75vw, 65px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #19191499;
+  transition: transform .18s;
+}
+.choices button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--table), 0 0 0 5px var(--text) }
+.choices button:focus-visible { outline-offset: 8px }
+@media (hover: hover) {
+  .choices button:hover { transform: scale(1.07) }
+}
+.pink { background: #ff2984 }
+.blue { background: #315aff }
+.yellow-ink { background: #ffc400 }
+#swap { margin-top: 12px }
+
+#shift { grid-area: shift; align-self: end }
+#shift label { display: block; max-width: 19ch; margin-top: 15px }
+#offset {
+  appearance: none;
+  width: 100%;
+  height: 46px;
+  margin: 9px 0;
+  display: block;
+  background: linear-gradient(var(--text) 0 0) 50% 50% / 2px 18px no-repeat;
+  cursor: ew-resize;
+}
+#offset::-webkit-slider-runnable-track { height: 3px; background: var(--text) }
+#offset::-moz-range-track { height: 3px; background: var(--text) }
+#offset::-webkit-slider-thumb {
+  appearance: none;
+  height: 26px;
+  width: 26px;
+  background: var(--text);
+  border-radius: 50%;
+  margin-top: -11.5px;
+}
+#offset::-moz-range-thumb { height: 26px; width: 26px; border: 0; background: var(--text); border-radius: 50% }
+.register { gap: clamp(10px, 1.2vw, 21px) }
+.register svg { flex: 0 0 auto; width: clamp(52px, 5vw, 78px); border-radius: 50%; overflow: hidden }
+.register output { display: block; font-weight: 600; font-variant-numeric: tabular-nums }
+#align { padding: 4px 0; font-size: clamp(15px, 1.14vw, 17px); text-align: left }
+.save { grid-area: save; align-self: start; margin-top: clamp(28px, 3.5vw, 56px); text-align: center }
+.save > * { width: 100% }
+.save a { display: block; margin-top: 4px }
+
+.study p, .gauge p, .plain p:not(.feedback) {
+  font-size: clamp(18px, 1.5vw, 25px);
+  letter-spacing: -.018em;
+  max-width: 34ch;
+  margin-top: 1em;
+  text-wrap: pretty;
+}
+
+/* The lens stays over the same piece of paper as layers are lifted. */
+.study {
+  display: grid;
+  grid-template-columns: 35% 60%;
+  justify-content: space-between;
+  align-content: center;
+  padding: clamp(76px, 8vw, 150px) 0 0 var(--gutter);
+}
+.study > div:first-child { align-self: end }
+.scope {
+  grid-area: 1 / 2 / 3;
+  position: relative;
+  align-self: center;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: crosshair;
+  isolation: isolate;
+}
+.scope svg { pointer-events: none }
+#detailTop, #detailBottom, #joint { transition: transform .24s ease-out, opacity .2s }
+.lifted { opacity: 0 }
+#detailTop.lifted { transform: translateY(-38px) }
+#detailBottom.lifted { transform: translateY(38px) }
+#detail {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 52%;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 3px #fff6de, 0 0 0 8px var(--text), 3px 14px 28px #291b0559;
+  isolation: isolate;
+}
+.layers, .nudges { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 22em; margin: 24px 0 7px }
+.layers button, .nudges button { min-height: 48px; border: 1.5px solid; border-radius: 48px; font-size: 16px; font-weight: 500 }
+.layers button[aria-pressed=true], .nudges button:active { background: var(--text); color: white; border-color: var(--text) }
+.layers button:hover, .nudges button:hover { text-decoration: underline }
+.nudges button:disabled { opacity: .46; cursor: default }
+.gauge, #workshop, #files, .price { display: grid; align-items: center; justify-content: space-between }
+.gauge { grid-template-columns: 31% 29% 27%; padding: 9vw 0 }
+.gauge svg { border-radius: 50%; overflow: hidden }
+#measure { font-size: clamp(30px, 4vw, 65px); letter-spacing: -.05em; font-weight: 400 }
+
+/* Space opens up at the workshop and session choices. */
+.plain { padding: 0 0 clamp(56px, 8vw, 138px) }
+#workshop { grid-template-columns: 51% 40%; padding: 10vw 0 }
+#compare { margin-top: 24px }
+.sheet { position: relative; margin: 0 auto; width: 91%; perspective: 1300px }
+.sheet svg, #edge, .stack button { box-shadow: 1px 2px 3px #2b210829, 1px 6px 18px #3a2a0821 }
+.sheet b { position: absolute; font-size: 16px; font-weight: 500; text-align: center }
+.sheet b:first-of-type { left: 0; right: 0; top: -34px }
+.sheet b:last-of-type { top: 0; bottom: 0; right: -34px; writing-mode: vertical-rl }
+.sheet span {
+  position: absolute;
+  inset: 0 50% 0 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(28px, 4vw, 68px);
+  font-weight: 350;
+  background: linear-gradient(90deg, white 50%, #fafafa 95%, #eceae6);
+  box-shadow: inset 0 0 0 1px #bbb;
+  transform-origin: right;
+  transform: rotateY(90deg);
+  transition: transform .6s cubic-bezier(.22,.74,.28,1);
+}
+.sheet span + span {
+  inset: 0 0 0 50%;
+  background: linear-gradient(90deg, #eceae6, #fafafa 5%, white 50%);
+  transform-origin: left;
+  transform: rotateY(-90deg);
+}
+.sheet.open span { transform: rotateY(0deg) }
+#files { grid-template-columns: 53% 36%; padding: 0 5% }
+#files label { display: flex; gap: 10px; align-items: center; margin: 20px 0; cursor: pointer }
+#files input { width: 22px; height: 22px; accent-color: var(--text); flex: none }
+#recipe { font-size: 16px; font-weight: 600 }
+#edge { transform: rotate(4deg) }
+.copies { text-align: center; margin: 9vw auto }
+.copies p { margin-inline: auto; max-width: 52ch !important }
+.stack { display: flex; justify-content: space-between; margin: 5vw 0 3.5vw }
+.stack button {
+  width: 19%;
+  transform: rotate(-4deg);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1.15);
+  position: relative;
+}
+.stack button:nth-child(even) { transform: rotate(5deg) }
+.stack button[aria-pressed=true] { transform: translateY(-18%) rotate(0) }
+.stack button[aria-pressed=true]::after {
+  content: "To give away";
+  background: var(--text);
+  color: white;
+  position: absolute;
+  inset: auto 0 0;
+  padding: 5px;
+  font-size: 14px;
+}
+#count { font-size: clamp(19px, 1.7vw, 26px); font-weight: 500 }
+.price { grid-template-columns: 53% 41%; margin: 10vw 0 }
+.price > div > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0 }
+.price strong { font-size: 1.6em; font-weight: 500 }
+.price a { display: inline-block; margin-top: 8px }
+.decision { display: grid; grid-template-columns: 46% 48%; justify-content: space-between }
+.decision h2 { font-size: clamp(37px, 4vw, 68px) }
+.decision fieldset { margin-top: 34px; max-width: 29em }
+.decision legend { font-size: 1.25em; padding-bottom: 8px }
+.decision label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  min-height: 52px;
+  border-bottom: 1px solid #c5c6be;
+  padding: 10px 0;
+}
+.decision input { flex-shrink: 0; width: 22px; height: 22px; accent-color: var(--text) }
+.decision strong { font-weight: 600; margin-left: auto }
+.paper-note {
+  background: var(--paper);
+  margin: 28px 0 20px;
+  padding: clamp(22px, 2.4vw, 40px);
+  line-height: 1.5;
+  font-size: clamp(16px, 1.3vw, 21px);
+  white-space: pre-line;
+  user-select: all;
+}
+.actions { gap: 26px; flex-wrap: wrap }
+
+@media (max-width: 1090px) {
+  .press { grid-template-columns: 20% 53% 20% }
+  .facts { font-size: 15px }
+  .choices { gap: 11px }
+  .choices button { width: 43px }
+  .register { gap: 8px }
+  #align { font-size: 14px }
+  .save { margin-top: 22px }
+  .palette { padding-bottom: 30px }
+  .study { grid-template-columns: 39% 57% }
+  .gauge { grid-template-columns: 34% 30% 28% }
+  #files { grid-template-columns: 57% 38%; padding: 0 }
+}
+
+@media (max-width: 900px) {
+  .facts { display: block; text-align: center; font-size: 16px }
+  .facts p:first-child, .facts p:nth-child(2) { display: inline }
+  .facts p:nth-child(2)::before { content: " · " }
+  .press {
+    grid-template-columns: 48% 44%;
+    grid-template-areas: "proof proof" "palette shift" "palette save";
+    grid-template-rows: auto auto auto;
+    align-items: start;
+    row-gap: 0;
+    padding-top: 34px;
+  }
+  .proof { width: 83%; margin: 0 auto 32px }
+  .palette { padding: 0 }
+  .palette { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px }
+  .palette h2, .palette p, #swap { grid-column: 1 / -1 }
+  .choices button { width: clamp(34px, 4.65vw, 43px) }
+  .choices { gap: 10px }
+  #swap { justify-self: start }
+  #shift label { max-width: none; margin-top: 10px }
+  .register svg { width: 64px }
+  .register { gap: 15px }
+  #align { font-size: 16px }
+  .save { text-align: left }
+  .save > * { width: auto }
+  .save a { display: inline-block; margin-left: 9px }
+  .study { grid-template-columns: 43% 54% }
+  .gauge { grid-template-columns: 30% 32% 32% }
+  .nudges button { font-size: 15px }
+  .actions { gap: 14px }
+  .decision { grid-template-columns: 45% 49% }
+}
+
+@media (max-width: 700px) {
+  :root { --gutter: 5vw }
+  .mast { padding: 14px 0 20px }
+  nav { font-size: 15px; gap: 18px }
+  nav a:first-child { display: none }
+  h1 { font-size: 11.6vw; line-height: 1; text-align: left; margin: 0 0 .35em }
+  h1 span { display: block }
+  .facts { text-align: left; font-size: clamp(15px, 3.8vw, 17px) }
+  .facts p:first-child, .facts p:nth-child(2) { display: block }
+  .facts p:nth-child(2)::before { content: none }
+  .facts p:last-child { margin-top: 4px; max-width: 36ch }
+  .press {
+    grid-template-columns: 100%;
+    grid-template-areas: "proof" "shift" "palette" "save";
+    grid-template-rows: auto;
+    row-gap: 12px;
+    padding-top: 16px;
+  }
+  .proof { width: 100%; padding: 12px 4px 0; margin: 0 }
+  figcaption { margin-top: 18px; font-size: 14px }
+  .palette { grid-template-columns: 1fr 1fr; column-gap: 15px }
+  .palette h2 { grid-column: 1; align-self: center }
+  #swap { grid-row: 1; grid-column: 2; justify-self: end; margin: 0 }
+  .press h2 { font-size: clamp(23px, 6vw, 29px) }
+  .palette fieldset { margin-top: 11px }
+  .choices { gap: clamp(10px, 3vw, 16px); margin: 11px 0 }
+  .choices button { width: clamp(35px, 10.7vw, 48px) }
+  .palette fieldset span { font-size: 14px }
+  #shift { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 18px; align-items: center }
+  #shift label { position: absolute; clip-path: inset(100%); width: 1px; height: 1px; overflow: hidden }
+  #shift h2 { grid-column: 1 }
+  .register { grid-row: 1/3; grid-column: 2; gap: 9px }
+  .register svg { width: 56px }
+  #align { font-size: 15px; min-height: 34px }
+  #offset { margin: 0; min-width: 0 }
+  .save { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-top: 8px }
+  .save a { margin: 0 }
+  .save p { width: 100% }
+  .study { display: block; padding: 68px var(--gutter) 0 }
+  .scope { margin: 26px 0 }
+  .study p { margin-top: 14px }
+  h2, .decision h2 { font-size: clamp(36px, 9.3vw, 46px) }
+  .layers, .nudges { max-width: none }
+  .gauge { display: block; text-align: center; padding: 60px 0 }
+  .gauge p { margin-inline: auto }
+  .gauge svg { width: min(60vw, 285px); margin: 25px auto 16px }
+  .nudges { margin-top: 12px }
+  #workshop, #files, .price { display: block }
+  #workshop { padding: 90px 0 60px }
+  .sheet { width: 88%; margin: 0 0 32px }
+  #edge { width: min(66%, 310px); margin: 34px auto }
+  .copies, .price { margin: 76px 0 }
+  .stack { flex-wrap: wrap; gap: 32px 4%; justify-content: center; margin: 46px auto 24px }
+  .stack button { width: 40% }
+  .price p { margin-bottom: 16px }
+  .decision { display: block }
+  .decision fieldset { max-width: none; margin-top: 24px }
+  #note { margin-top: 60px }
+  .actions { gap: 22px }
+}
+
+@media (max-width: 370px) {
+  nav { gap: 12px; font-size: 14px }
+  .brand { font-size: 25px }
+  .solid { padding: 13px 18px }
+  .link { font-size: 15px }
+  .register svg { width: 44px }
+  #shift h2 { font-size: 19px }
+  #align { font-size: 14px }
+  .choices { gap: 9px }
+  .actions { gap: 13px }
+  .decision label { gap: 10px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important }
+}

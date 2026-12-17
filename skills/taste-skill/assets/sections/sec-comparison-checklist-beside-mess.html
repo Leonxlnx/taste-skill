@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-comparison-checklist-beside-mess</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-comparison-checklist-beside-mess: the product set beside the thing it replaces. On columns 1 to 6 the heading,
+   four rows (a bold claim and its plain consequence, a short accent mark before each, space between, no rules) and
+   one link; on columns 8 to 12 the old way as a picture: a rota spreadsheet drawn in HTML (a column of names, days
+   across, shifts as grey strokes rather than words so it reads as a picture, three cells with a word, a few cells marked in tints of the accent where they clash or are queried, one
+   struck through), faint against the page and framed by a thin line, captioned under it. The sheet is aria-hidden
+   inside a role=img with one sentence. As it comes in, its marked cells tint one after another (opacity, 240ms each);
+   with no script or reduced motion they stand tinted. On a phone: heading, rows, link, then the sheet at full width
+   in small type. Fits software that replaces a spreadsheet, a paper form, a whiteboard, a chat thread. */
+[data-pattern="sec-comparison-checklist-beside-mess"] {
+  & .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .text { grid-column: 1 / span 6; display: grid; gap: var(--s-7); justify-items: start; }
+  & h2 { max-width: 14ch; }
+  & .gains { display: grid; gap: var(--s-5); max-width: 34rem; }
+  & .gains li { position: relative; padding-left: var(--s-6); line-height: 1.5; }
+  & .gains li::before { content: ""; position: absolute; left: 0; top: calc(.75em - 1px); width: 14px; height: 2px; background: var(--accent); }
+  & .gains b { font-weight: 500; }
+  & .gains span { color: var(--muted); }
+  & .link { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: var(--line-strong); padding-block: 10px; }
+  & .link:hover { text-decoration-color: currentColor; }
+  & figure { grid-column: 8 / -1; margin: 0; display: grid; gap: var(--s-3); }
+  & .sheet { overflow: hidden; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line-strong); background: var(--bg); }
+  & .sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; color: color-mix(in oklab, var(--ink) 62%, transparent); }
+  & .sheet :is(th, td) { height: 40px; padding: 0 6px; border: 1px solid var(--line); text-align: left; white-space: nowrap; overflow: hidden; }
+  & .sheet tr:first-child :is(th, td) { border-top: 0; }
+  & .sheet :is(th, td):first-child { border-left: 0; }
+  & .sheet :is(th, td):last-child { border-right: 0; }
+  & .sheet tr:last-child :is(th, td) { border-bottom: 0; }
+  & .sheet th { font-weight: 500; background: color-mix(in oklab, var(--ink) 4%, var(--bg)); }
+  & .sheet td.h { background: color-mix(in oklab, var(--accent) 22%, var(--bg)); color: var(--ink); }
+  & .sheet td.q { background: color-mix(in oklab, var(--accent) 10%, var(--bg)); color: var(--ink); }
+  & .sheet i { display: block; height: 6px; border-radius: 3px; background: color-mix(in oklab, var(--ink) 18%, transparent); }
+  & .sheet td.x i { opacity: .45; }
+  & .sheet td:is(.h, .q) i { background: color-mix(in oklab, var(--ink) 34%, transparent); }
+  & .sheet td:is(.h, .q) { transition: background-color 240ms var(--m-ease); }
+  & figcaption { font-size: var(--t-small); color: var(--muted); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.m-live [data-pattern="sec-comparison-checklist-beside-mess"] figure.m-rv:not(.is-in) .sheet td:is(.h, .q) { background: var(--bg); transition-duration: 0s; }
+  html.m-live [data-pattern="sec-comparison-checklist-beside-mess"] figure.m-rv.is-in .sheet tr:nth-child(3) td { transition-delay: 300ms; }
+  html.m-live [data-pattern="sec-comparison-checklist-beside-mess"] figure.m-rv.is-in .sheet tr:nth-child(4) td { transition-delay: 540ms; }
+  html.m-live [data-pattern="sec-comparison-checklist-beside-mess"] figure.m-rv.is-in .sheet tr:nth-child(5) td { transition-delay: 780ms; }
+  html.m-live [data-pattern="sec-comparison-checklist-beside-mess"] figure.m-rv.is-in .sheet tr:nth-child(n+6) td { transition-delay: 1020ms; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-comparison-checklist-beside-mess"] .text, [data-pattern="sec-comparison-checklist-beside-mess"] figure { grid-column: 1 / -1; }
+  [data-pattern="sec-comparison-checklist-beside-mess"] figure { margin-top: var(--s-8); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-comparison-checklist-beside-mess"] .text { gap: var(--s-6); }
+  [data-pattern="sec-comparison-checklist-beside-mess"] figure { margin-top: var(--s-7); }
+  [data-pattern="sec-comparison-checklist-beside-mess"] .sheet table { font-size: 10px; }
+  [data-pattern="sec-comparison-checklist-beside-mess"] .sheet :is(th, td) { height: 30px; padding: 0 4px; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-comparison-checklist-beside-mess" class="brand-product ground-base">
+<div class="wrap">
+    <div class="split">
+      <div class="text">
+        <h2 data-reveal="lines">The rota, out of the spreadsheet</h2>
+        <ul class="gains" data-reveal="stagger">
+          <li><b>Swaps without the group chat.</b> <span>Staff trade shifts in the app and you approve with one tap.</span></li>
+          <li><b>Hours that match the tills.</b> <span>Clock-ins come from the till, so payroll needs no retyping.</span></li>
+          <li><b>Rules checked as you plan.</b> <span>Breaks, rest hours and limits for under-18s flag before you publish.</span></li>
+          <li><b>One rota for three sites.</b> <span>Move people between kitchens and see the wage cost of each.</span></li>
+        </ul>
+        <a class="link" href="#tour" data-reveal="up">See a week planned in Shiftly</a>
+      </div>
+      <figure data-reveal="up">
+        <div class="sheet" role="img" aria-label="The spreadsheet rota it replaces: names down the side, days across, shifts typed by hand, clashes and questions marked in colour.">
+          <table aria-hidden="true"><tr><th></th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr><tr><th><i style="width: 40%"></i></th><td><i style="width: 62%"></i></td><td><i style="width: 62%"></i></td><td></td><td class="q"><i style="width: 78%"></i></td><td><i style="width: 78%"></i></td><td></td><td><i style="width: 62%"></i></td></tr><tr><th><i style="width: 28%"></i></th><td></td><td><i style="width: 70%"></i></td><td><i style="width: 70%"></i></td><td><i style="width: 70%"></i></td><td></td><td class="h">swap?</td><td><i style="width: 66%"></i></td></tr><tr><th><i style="width: 46%"></i></th><td><i style="width: 78%"></i></td><td></td><td><i style="width: 78%"></i></td><td></td><td class="h"><i style="width: 70%"></i></td><td><i style="width: 70%"></i></td><td></td></tr><tr><th><i style="width: 32%"></i></th><td><i style="width: 62%"></i></td><td><i style="width: 62%"></i></td><td><i style="width: 62%"></i></td><td></td><td></td><td><i style="width: 78%"></i></td><td class="h"><i style="width: 78%"></i></td></tr><tr><th><i style="width: 36%"></i></th><td></td><td></td><td><i style="width: 70%"></i></td><td><i style="width: 70%"></i></td><td><i style="width: 70%"></i></td><td class="h"><i style="width: 70%"></i></td><td></td></tr><tr><th><i style="width: 42%"></i></th><td><i style="width: 66%"></i></td><td><i style="width: 66%"></i></td><td></td><td></td><td><i style="width: 62%"></i></td><td><i style="width: 62%"></i></td><td><i style="width: 62%"></i></td></tr><tr><th><i style="width: 30%"></i></th><td class="q">sick</td><td></td><td></td><td><i style="width: 62%"></i></td><td><i style="width: 62%"></i></td><td></td><td><i style="width: 70%"></i></td></tr><tr><th><i style="width: 38%"></i></th><td></td><td><i style="width: 78%"></i></td><td><i style="width: 78%"></i></td><td class="x"><i style="width: 78%"></i></td><td></td><td></td><td><i style="width: 78%"></i></td></tr><tr><th><i style="width: 26%"></i></th><td><i style="width: 62%"></i></td><td></td><td><i style="width: 62%"></i></td><td></td><td><i style="width: 78%"></i></td><td><i style="width: 78%"></i></td><td></td></tr><tr><th><i style="width: 44%"></i></th><td></td><td class="q">who?</td><td></td><td><i style="width: 70%"></i></td><td><i style="width: 70%"></i></td><td></td><td><i style="width: 62%"></i></td></tr></table>
+        </div>
+        <figcaption>The sheet it replaces, from a kitchen of ten.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

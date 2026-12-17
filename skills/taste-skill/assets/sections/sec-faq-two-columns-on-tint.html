@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-faq-two-columns-on-tint</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-faq-two-columns-on-tint: six short questions on the section's tint. A head row on the 12 columns: the
+   heading on the left, one link on the right at its foot; then two columns from line to line, each
+   its own stack of three light rounded rows with a chevron, 8px apart. Opening a row pushes down only its own column,
+   so the other column never jumps; the chevron turns and the answer opens by its height in 180ms. The heading rises
+   by line, the rows follow in a stagger. One column under 768. */
+[data-pattern="sec-faq-two-columns-on-tint"] {
+  interpolate-size: allow-keywords;
+  & .head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); margin-bottom: var(--head-gap); }
+  & .head h2 { max-width: 14ch; }
+  & .head > .link { margin-top: 0; }
+  & .cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); align-items: start; }
+  & .stack { display: grid; gap: var(--s-2); }
+  & details { background: var(--card); border-radius: var(--r-md); }
+  & summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 64px; padding: var(--s-3) var(--s-5); font-weight: 500; cursor: pointer; border-radius: inherit; }
+  & summary::-webkit-details-marker { display: none; }
+  & summary svg { flex: none; width: 16px; height: 16px; color: var(--muted); transition: rotate var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
+  & summary:hover svg { color: var(--ink); }
+  & details[open] summary svg { rotate: 180deg; color: var(--ink); }
+  & summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  & details::details-content { block-size: 0; overflow: clip; transition: block-size var(--m-state) var(--m-ease), content-visibility var(--m-state) allow-discrete; }
+  & details[open]::details-content { block-size: auto; }
+  & details p { padding: 0 var(--s-5) var(--s-5); color: var(--muted); max-width: 46ch; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-faq-two-columns-on-tint"] {
+    & .head { flex-direction: column; align-items: start; gap: var(--s-4); margin-bottom: var(--s-6); }
+    & .cols { grid-template-columns: 1fr; gap: var(--s-2); }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-faq-two-columns-on-tint"] {
+    & summary { padding: var(--s-3) var(--s-4); }
+    & details p { padding: 0 var(--s-4) var(--s-4); }
+    & .head .link { min-height: 44px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sec-faq-two-columns-on-tint"] :is(details::details-content, summary svg) { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-faq-two-columns-on-tint" class="brand-service ground-surface">
+  <div class="wrap">
+      <div class="head">
+        <h2 data-reveal="lines">Before the first drawing</h2>
+        <a class="link" href="#meeting" data-reveal="up">Book a first meeting</a>
+      </div>
+      <div class="cols" data-list>
+        <div class="stack" data-reveal="stagger">
+          <details data-faq-item><summary>What does a first meeting cost?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary><p>Nothing. An hour on the site or in the studio, then a letter on what we would do and in what order.</p></details>
+          <details data-faq-item><summary>Do you take small projects?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary><p>From a single room upwards, as long as there is a real design question in it.</p></details>
+          <details data-faq-item><summary>How long does planning take?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary><p>Usually eight to twelve weeks from the day the drawings go in to the council.</p></details>
+        </div>
+        <div class="stack" data-reveal="stagger">
+          <details data-faq-item><summary>Who do I deal with?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary><p>One architect from the first sketch to the handover, and you get their own number.</p></details>
+          <details data-faq-item><summary>How are the fees set?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary><p>A fixed sum for each stage, agreed before it starts. Never a share of the building cost.</p></details>
+          <details data-faq-item><summary>Do you work outside Oslo?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary><p>Across Eastern Norway for homes, and anywhere in the country for schools.</p></details>
+        </div>
+      </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

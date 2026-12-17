@@ -17,7 +17,7 @@ export default function mount(root, opts = {}) {
   const line = root.querySelector('.dfs__line'), sub = root.querySelector('.dfs__sub');
   if (!line) { root.classList.add('sc', 'is-rest'); return { destroy() {} }; }
   const cut = opts.cut ?? !!sub;
-  let words = [], stop = null, dot = null, pos = [], lineW = 0, D0 = 0, wrapped = false;
+  let words = [], stop = null, dot = null, pos = [], lineW = 0, D0 = 0, fall = 0, wrapped = false;
   const ctrl = scene(root, {
     hold: opts.hold ?? 1,
     phone: { hold: 1 },             // the light version: the same stage, the line on two rows
@@ -56,17 +56,23 @@ export default function mount(root, opts = {}) {
       // the dot alone, before any word: centred on the first row
       const first = pos[0];
       pos.unshift({ x: D0 / 2, y: first.y, d: D0, rowTop: first.rowTop, rowH: first.rowH });
+      // the drop: a sixth of the screen at most (it fell from above the stage, a fifth of the screen in about 40px of
+      // wheel at the pin start, motion-audit-2 P1)
+      fall = Math.min(first.y + D0, ctx.vh * 0.15);
       wrapped = pos[n].rowTop !== pos[1].rowTop;          // two rows (a phone): the block stays put, only one row could be centred
       dot.style.width = dot.style.height = D0.toFixed(1) + 'px';
     },
     update(p) {
       if (!pos.length) return;
       const n = words.length;
-      const at = i => 0.12 + ((i - 1) / Math.max(1, n - 1)) * 0.68;   // word i (1-based) lands here: the first word rises right behind the drop (0-0.05), so the dot is never alone for long
-      const drop = seg(p, 0, 0.05, ease.out);
+      // word i (1-based) lands here: the first word rises right behind the drop (0.03-0.14), so the dot is never alone
+      // for long; nothing moves in the hold's first 3%, and every glide and rise spans 0.06 of it or more
+      const at = i => 0.24 + ((i - 1) / Math.max(1, n - 1)) * 0.58;
+      const win = Math.min(0.1, n > 1 ? 0.58 / (n - 1) : 0.1);
+      const drop = seg(p, 0.03, 0.14, ease.out2);
       // in each word's window the dot glides first, then the word rises into the gap behind it
       let i = 0, f = 0, fw = 0;
-      for (let k = 1; k <= n; k++) { const a = at(k) - 0.07, b = at(k); if (p >= b) { i = k; f = 1; fw = 1; } else if (p > a) { i = k - 1; f = seg(p, a, a + 0.045, ease.out); fw = seg(p, a + 0.025, b, ease.out); break; } else break; }
+      for (let k = 1; k <= n; k++) { const a = at(k) - win, b = at(k); if (p >= b) { i = k; f = 1; fw = 1; } else if (p > a) { i = k - 1; f = seg(p, a, a + win * 0.7, ease.out2); fw = seg(p, a + win * 0.3, b, ease.out2); break; } else break; }
       const from = pos[i], to = pos[Math.min(n, i + 1)];
       const k = i === n ? 0 : f;
       const x = lerp(from.x, to.x, k), y = lerp(from.y, to.y, k), d = Math.exp(lerp(Math.log(from.d), Math.log(to.d), k));
@@ -74,7 +80,7 @@ export default function mount(root, opts = {}) {
       const rightEdge = x + d / 2;
       const shift = (lineW - rightEdge) / 2;
       line.style.transform = `translate3d(${(i === n || wrapped ? 0 : shift).toFixed(1)}px, 0, 0)`;
-      const dropY = (1 - drop) * -(from.y + D0);
+      const dropY = (1 - drop) * -fall;
       dot.style.transform = `translate3d(${(x - D0 / 2).toFixed(1)}px, ${(y - D0 / 2 + dropY).toFixed(1)}px, 0) scale(${(d / D0).toFixed(4)})`;
       const done = p >= at(n) + 0.004;
       dot.style.opacity = done ? '0' : '1';
@@ -85,9 +91,9 @@ export default function mount(root, opts = {}) {
         w.style.transform = `translate3d(0, ${((1 - kw) * 0.3).toFixed(3)}em, 0)`;
       });
       if (cut) {
-        const c = p >= 0.9;
+        const c = p >= 0.86;
         root.classList.toggle('is-cut', c);
-        if (sub) { const ks = seg(p, 0.92, 1, ease.out); sub.style.opacity = ks.toFixed(3); sub.style.transform = `translate3d(0, ${((1 - ks) * 12).toFixed(1)}px, 0)`; }
+        if (sub) { const ks = seg(p, 0.87, 0.97, ease.out2); sub.style.opacity = ks.toFixed(3); sub.style.transform = `translate3d(0, ${((1 - ks) * 12).toFixed(1)}px, 0)`; }
       }
     },
     rest() {

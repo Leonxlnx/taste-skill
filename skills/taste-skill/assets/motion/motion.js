@@ -1,31 +1,4 @@
-/*
-  taste-skill motion.js - the moving half of the micro-interaction layer (motion.css is the rest).
-  Load it once, after system.js (motion.css needs no attribute; <html data-motion="off"> turns the layer off, JS too):
-    <script type="module" src="assets/motion/motion.js"></script>
-  It starts by itself. references/motion.md says what moves and how fast.
-
-  - the hero's entrance: .hero[data-enter] enters once on load (the h1 line by line, then the lead,
-    the buttons and the facts, the picture settling), about 1.1 s, when the head line set html.m-enter
-    before the first paint:
-    <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-
-  - nav: .m-menu-open from the moment a menu starts to show (150ms of intent), so the next word swaps the panel at once
-    instead of waiting 150ms again; it stays while the pointer is on the word or its panel.
-  - tabs: every .tabs[role=tablist] gets one indicator that slides to the selected tab (system.js
-    still selects; this follows aria-selected).
-  - numbers: [data-m-count] on a stat ticks from 0 to its own text once, when 60% of it is on
-    screen (1.2 s, ease-out); prefix, suffix, decimals and thousands separators are kept. The
-    number's width is measured once the web fonts are in and again when it is first seen (a stat
-    in a hidden tab), so nothing beside it moves; a stat the observer never reports shows its own
-    text after 6 s on screen. A headless screenshot (HeadlessChrome) sees the final number unless
-    <html data-motion="live">.
-  - loops: [data-m-loop] marks a panel (or any box) whose CSS keyframe loops the page wrote itself;
-    they pause off screen, restart when the pointer enters the card around them, and get the
-    system's pause button (one per panel, shared with ui.js). ui.js restarts its own fragments.
-  - switches: a click on .m-switch flips aria-checked unless a handler before it called
-    preventDefault().
-  Under prefers-reduced-motion: no entrance, no indicator travel, no tick, no loops, no restart.
-*/
+/* Optional entrances, one section fade and feedback for interactive controls. */
 const html = document.documentElement;
 const reducedQ = matchMedia('(prefers-reduced-motion: reduce)');
 const reduced = () => reducedQ.matches;
@@ -39,6 +12,11 @@ function nav() {
   if (!links || bar.dataset.mNav) return;
   bar.dataset.mNav = '1';   // no pill under the words (ST-08, ST-11): system.css draws their underline
 
+  const phone = matchMedia('(max-width: 1023px)');
+  const syncSheet = () => { links.inert = phone.matches && !bar.classList.contains('is-open'); };
+  syncSheet();
+  new MutationObserver(syncSheet).observe(bar, { attributes: true, attributeFilter: ['class'] });
+  phone.addEventListener('change', syncSheet);
   // one menu open: the next word swaps the panel at once (figma.com); leaving the bar closes softly
   let t = 0;
   bar.querySelectorAll('.nav__item').forEach(item => {
@@ -57,6 +35,22 @@ function nav() {
 function tabs() {
   document.querySelectorAll('.tabs[role="tablist"], [role="tablist"].m-tabs').forEach(list => {
     if (!list.querySelector('[role="tab"]') || list.querySelector(':scope > .m-tab-ind')) return;
+    const panels = [...list.querySelectorAll('[aria-controls]')].flatMap(tab =>
+      tab.getAttribute('aria-controls').split(/\s+/).map(id => document.getElementById(id)).filter(Boolean));
+    const panelParents = new Set(panels.map(panel => panel.parentElement));
+    for (const parent of panelParents) {
+      if ([...parent.children].every(el => panels.includes(el)) && getComputedStyle(parent).display === 'block') parent.classList.add('m-tab-stack');
+    }
+    const fades = new MutationObserver(records => {
+      for (const { target } of records) {
+        if (target.hidden) continue;
+        for (const animation of target.getAnimations()) {
+          if (animation.constructor.name !== 'Animation' || !animation.effect?.getKeyframes().every(k => 'opacity' in k)) continue;
+          animation.effect.updateTiming({ duration: reduced() ? 120 : 180 });
+        }
+      }
+    });
+    panels.forEach(panel => fades.observe(panel, { attributes: true, attributeFilter: ['hidden'] }));
     const ind = document.createElement('span');
     ind.className = 'm-tab-ind';
     ind.setAttribute('aria-hidden', 'true');
@@ -121,8 +115,8 @@ function format(v, p) {
 }
 // the web fonts, or 3 s at most: a number measured in the fallback font comes out narrower
 const fontsIn = () => Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise(r => setTimeout(r, 3000))]);
-function counts() {
-  const els = [...document.querySelectorAll('[data-m-count]')].filter(el => !el.__mCount);
+function counts(root) {
+  const els = [...root.querySelectorAll('[data-m-count]')].filter(el => !el.__mCount);
   if (!els.length || reduced() || shot()) return;
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.__mCount?.hit(); }), { threshold: 0.6 });
   const ro = new ResizeObserver(es => es.forEach(e => e.target.__mCount?.arm()));
@@ -142,7 +136,11 @@ function counts() {
     span.style.textAlign = 'right';
     span.textContent = p.raw;
     after.replaceWith(span);
-    const ms = +el.dataset.mCount || 1200;
+    // data-m-count="<final value>" (optional; the checker reads it as the number the count rests on, which the HTML
+    // writes too) and data-m-count-ms="<ms>" for how long it counts (r10 Pebble: this read data-m-count as the duration)
+    const to = parse(el.dataset.mCount || '');
+    const value = to ? to.value : p.value, end = to && to.value !== p.value ? format(to.value, p) : p.raw;
+    const ms = +el.dataset.mCountMs || 400;
     let state = 'wait', timer = 0;          // wait (own text) -> armed (0, width held) -> run -> done
     const stop = () => { clearTimeout(timer); io.unobserve(el); ro.unobserve(el); };
     const onScreen = () => {
@@ -154,24 +152,24 @@ function counts() {
       clearTimeout(timer);
       timer = setTimeout(() => {
         if (state !== 'armed') return;
-        if (onScreen()) { state = 'done'; stop(); span.textContent = p.raw; } else watch();
+        if (onScreen()) { state = 'done'; stop(); span.textContent = end; } else watch();
       }, 6000);
     };
     const ctl = {
       /** measure the final number in the page's font and hold its width; false while it has none (hidden) */
       arm() {
         if (state === 'run' || state === 'done') return false;
-        span.textContent = p.raw;
+        span.textContent = end;
         span.style.minWidth = '';
         const w = span.getBoundingClientRect().width;
         if (!w) { state = 'wait'; clearTimeout(timer); return false; }
         span.style.minWidth = `${w}px`;
-        span.textContent = format(0, p);
+
         if (state !== 'armed') { state = 'armed'; watch(); }
         return true;
       },
       /** print: stop waiting and show the written number */
-      show() { if (state === 'done') return; state = 'done'; stop(); span.textContent = p.raw; },
+      show() { if (state === 'done') return; state = 'done'; stop(); span.textContent = end; },
       /** first seen: measure again (a font or a tab that changed since), then tick once */
       hit() {
         if (state === 'run' || state === 'done' || !ctl.arm()) return;
@@ -179,8 +177,9 @@ function counts() {
         stop();
         const t0 = performance.now();
         const step = now => {
-          const k = Math.min(1, (now - t0) / ms);
-          span.textContent = k < 1 ? format(p.value * (1 - Math.pow(1 - k, 4)), p) : p.raw;
+          if (state !== 'run') return;
+          const k = reduced() ? 1 : Math.min(1, (now - t0) / ms);
+          span.textContent = k < 1 ? format(value * (1 - Math.pow(1 - k, 4)), p) : end;
           if (k < 1) requestAnimationFrame(step); else state = 'done';
         };
         requestAnimationFrame(step);
@@ -198,7 +197,8 @@ function counts() {
 /* ---------------------------------------------------------------- loops inside cards */
 const ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9"/><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9"/></svg>';
 const ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.25 3.7v8.6c0 .62.68 1 1.2.66l6.5-4.3c.47-.31.47-1 0-1.32l-6.5-4.3c-.52-.34-1.2.04-1.2.66Z"/></svg>';
-const boxOf = el => el.closest('[data-ui-pause-host], .panel__screen, .panel, .frame') || el;
+const boxOf = el => el.closest('.panel__screen, .panel, .frame, .hero__window, [data-media-frame], figure');
+const invalidLoop = el => !boxOf(el) || el.matches('.card, .tile, [data-fx]') || el.closest('h1,h2,h3,h4,h5,h6');
 const hostOf = el => el.closest('.card, .tile, .menu-card, a') || boxOf(el);
 
 function restart(loop) {
@@ -236,10 +236,13 @@ function pauseButton(loop) {
 }
 function loops() {
   const els = [...document.querySelectorAll('[data-m-loop]')].filter(el => !el.__mLoop);
-  if (!els.length) return;
+  for (const el of els.filter(invalidLoop)) {
+    el.__mLoop = true;
+    el.classList.add('is-m-paused');
+  }
   if (reduced() || matchMedia('(max-width: 639px)').matches) return;   // motion.css holds them on their finished picture
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-m-off', !e.isIntersecting)), { rootMargin: '48px' });
-  els.forEach(el => {
+  els.filter(el => !el.__mLoop).forEach(el => {
     el.__mLoop = true;
     io.observe(el);
     pauseButton(el);
@@ -267,23 +270,240 @@ document.addEventListener('click', e => {
   sw.setAttribute('aria-checked', String(sw.getAttribute('aria-checked') !== 'true'));
 });
 
-/* ---------------------------------------------------------------- the hero's entrance */
-// Once, on load (motion.md, The hero's entrance): the h1 rises line by line out of its masks, then what
-// follows it (the lead, each button, the facts) fades up 60ms apart, while the picture settles from a
-// slight scale; about 1.1 s in all, ease-out, transform and opacity only. motion.css hides the words
-// (never the picture) only while the head line's html.m-enter is on and its 700ms safety mark
-// (m-enter-done) is not; the picture waits at its start scale and settles by a CSS transition, so it
-// never blinks however late this file is. Without script, under reduced motion and in print the hero
-// simply stands; when this file is later than the mark, the words fade in by CSS and the hero stands.
-// The h1 gets its word masks for the length of the entrance and its own nodes back afterwards.
-const ENTER_MEDIA = '[data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage';
-const ENTER_TEXT = 'h1 ~ *, :has(> h1) ~ *, :has(~ h1)';
-const ENTER_LEAF = 'p, dl, ul, ol, a, button, img, picture, video, figure, blockquote, h2, h3, .pill, .btn';
-function maskWords(h1) {
-  // an h1 another script reworks (layout.js: a live word, letters, a picture in the line) rises whole
-  if (h1.matches('[data-ly-letters], [data-enter-whole]') || h1.querySelector('.ly-word, .ly-pic, .ly-mark, svg, img')) return null;
+/* The hero's media: the picture, window or stage an entrance treats as one part (the layout heroes' own names after
+   the kit's: news-front's lead picture, editorial's study photograph, index-first's grid, live-demo's board). The
+   heroes that move their own picture on load (centred-scatter, tile-arc, horizontal-reel, map-ground, number-led)
+   name none, so the entrance moves their words and leaves the picture to its own motion. */
+const ENTER_MEDIA = '[data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage, .nf-lead-pic, .study-photo, .ix-grid, .ld-board';
+const ease = () => getComputedStyle(html).getPropertyValue('--m-ease').trim() || 'cubic-bezier(.4, 0, .2, 1)';
+const time = name => parseFloat(getComputedStyle(html).getPropertyValue(name)) || 0;
+
+function reveals() {
+  const block = document.querySelector('main section[data-reveal="fade"], main section [data-reveal="fade"]');
+  if (!block || block.dataset.mRvDone || reduced() || shot() || !window.IntersectionObserver) return;
+  block.dataset.mRvDone = '1';
+  if (block.closest('[data-still], .hero, [data-moment], [data-big-scene]') ||
+      block.matches('h1,h2,h3,img,picture,video,figure,li,article.card,.card,.tile') ||
+      block.getBoundingClientRect().top < innerHeight) return;
+  const bounds = block.getBoundingClientRect();
+  if (!bounds.height || bounds.height / 3 > innerHeight || block.matches(':target, :focus-within')) return;
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting && e.intersectionRatio >= 1/3)) finish(true);
+  }, { threshold: 1/3 });
+  // Only hide a reachable block below the fold after its observer is ready.
+  function finish(animate = false) {
+    observer.disconnect();
+    block.classList.remove('m-reveal-wait');
+    block.removeEventListener('focusin', show);
+    removeEventListener('beforeprint', show);
+    removeEventListener('resize', resize);
+    removeEventListener('scroll', checkScroll);
+    clearTimeout(fallback);
+    reducedQ.removeEventListener('change', show);
+    if (animate === true && !reduced() && !block.matches(':focus-within')) {
+      block.animate([{ opacity: 0 }, { opacity: 1 }], { duration: time('--m-reveal'), easing: ease() });
+    }
+  }
+  let fallback = 0;
+  function checkScroll() {
+    clearTimeout(fallback);
+    fallback = setTimeout(() => {
+      const r = block.getBoundingClientRect();
+      if (Math.min(r.bottom, innerHeight) - Math.max(0, r.top) >= r.height / 3) show();
+    }, 420);
+  }
+  function show() { finish(); }
+  function resize() { if (block.getBoundingClientRect().height / 3 > innerHeight) show(); }
+  addEventListener('scroll', checkScroll, { passive: true });
+  block.addEventListener('focusin', show);
+  addEventListener('beforeprint', show);
+  addEventListener('resize', resize);
+  reducedQ.addEventListener('change', show);
+  observer.observe(block);
+  block.classList.add('m-reveal-wait');
+}
+
+/* ---------------------------------------------------------------- swatches that change the photograph */
+// [data-m-swatches="<selector of the img>"] holding buttons with data-src (and data-alt): a click or tap crossfades the
+// photograph to that source in 180ms; the pressed swatch is aria-pressed="true"
+function swatches() {
+  document.querySelectorAll('[data-m-swatches]').forEach(group => {
+    if (group.__mSw) return;
+    group.__mSw = 1;
+    group.addEventListener('click', e => {
+      const b = e.target.closest('[data-src]');
+      const img = document.querySelector(group.dataset.mSwatches || '') || group.closest('section, article, .card')?.querySelector('img');
+      if (!b || !img || !group.contains(b)) return;
+      group.querySelectorAll('[data-src]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      swapPhoto(img, b.dataset.src, b.dataset.alt);
+    });
+  });
+}
+function swapPhoto(img, src, alt) {
+  if (!src || img.getAttribute('src') === src) return;
+  const set = () => { img.removeAttribute('srcset'); img.src = src; if (alt) img.alt = alt; };
+  const pre = new Image();
+  pre.src = src;
+  (pre.decode ? pre.decode() : Promise.resolve()).catch(() => {}).then(() => {
+    const box = img.parentElement;
+    if (reduced() || !box) return set();
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    const over = img.cloneNode();
+    over.removeAttribute('id'); over.removeAttribute('srcset'); over.src = src; over.alt = ''; over.setAttribute('aria-hidden', 'true');
+    Object.assign(over.style, { position: 'absolute', left: `${img.offsetLeft}px`, top: `${img.offsetTop}px`, width: `${img.offsetWidth}px`, height: `${img.offsetHeight}px`, margin: '0', pointerEvents: 'none' });
+    box.append(over);
+    over.animate([{ opacity: 0 }, { opacity: 1 }], { duration: time('--m-state'), easing: ease() }).finished
+      .then(() => { set(); return img.decode ? img.decode().catch(() => {}) : null; }).then(() => over.remove(), () => over.remove());
+  });
+}
+
+/* ---------------------------------------------------------------- open now */
+// system.js writes the open-now line; while it says "Open now" the line wears a dot that sends out a soft ring twice
+// the first time it is seen (motion.css)
+function openNow() {
+  document.querySelectorAll('[data-open-now]').forEach(el => {
+    if (el.__mOpen) return;
+    el.__mOpen = 1;
+    const set = () => el.classList.toggle('m-open', /^open\b/i.test(el.textContent.trim()));
+    set();
+    new MutationObserver(set).observe(el, { childList: true, characterData: true, subtree: true });
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { el.classList.add('is-seen'); io.disconnect(); } }, { threshold: 1 });
+    io.observe(el);
+  });
+}
+
+/* ---------------------------------------------------------------- small content elements */
+const progressItems = new Set();
+const drawn = new WeakSet();
+const drawing = new Map();
+let progressFrame = 0;
+function updateProgress() {
+  progressFrame = 0;
+  for (const el of progressItems) {
+    if (!el.isConnected) { progressItems.delete(el); continue; }
+    const rect = el.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, (innerHeight - rect.top) / (innerHeight + rect.height)));
+    const value = progress.toFixed(4);
+    if (el.style.getPropertyValue('--p') !== value) el.style.setProperty('--p', value);
+  }
+}
+function queueProgress() {
+  if (!progressFrame && progressItems.size) progressFrame = requestAnimationFrame(updateProgress);
+}
+// data-m-progress="#id": --p follows the visitor's own control instead of the scroll (a signature move driven by a
+// slider or a row of buttons, r8). The id names a range or number input or a select (--p is its value between min and
+// max, or the chosen option's place), or a group of buttons with data-m-value="0".."1" (the pressed one sets --p and
+// carries aria-pressed). It answers at once, never tweened by script: reduced motion and the gate's still shots see the
+// control's own state, and with no script the view stays at the CSS fallback var(--p, 1), its complete state.
+const controlled = new WeakMap();
+const progressWarned = new Set();
+function controlValue(src) {
+  if (src.matches('select')) return src.options.length > 1 ? src.selectedIndex / (src.options.length - 1) : 1;
+  const min = Number.isFinite(parseFloat(src.min)) ? parseFloat(src.min) : 0;
+  const max = Number.isFinite(parseFloat(src.max)) ? parseFloat(src.max) : 100;
+  const v = parseFloat(src.value);
+  return max > min && Number.isFinite(v) ? (v - min) / (max - min) : 1;
+}
+function bindProgress(el) {
+  const ref = el.getAttribute('data-m-progress').trim();
+  let src = null;
+  try { src = ref.startsWith('#') ? document.querySelector(ref) : null; } catch { src = null; }
+  if (!src) {
+    if (!progressWarned.has(ref)) { progressWarned.add(ref); console.warn('motion.js: data-m-progress="' + ref + '" names no control on the page (an #id of a range, a select or a group of buttons with data-m-value); left at its CSS fallback'); }
+    return;
+  }
+  const set = v => {
+    const value = Math.min(1, Math.max(0, Number(v))).toFixed(4);
+    if (el.style.getPropertyValue('--p') !== value) el.style.setProperty('--p', value);
+  };
+  const old = controlled.get(el);
+  if (old && old.src === src) { old.sync(); return; }
+  if (old) old.off();
+  let sync, off;
+  if (src.matches('input, select')) {
+    sync = () => set(controlValue(src));
+    src.addEventListener('input', sync); src.addEventListener('change', sync);
+    off = () => { src.removeEventListener('input', sync); src.removeEventListener('change', sync); };
+  } else {
+    const buttons = () => src.matches('[data-m-value]') ? [src] : [...src.querySelectorAll('[data-m-value]')];
+    sync = () => { const on = buttons().find(b => b.getAttribute('aria-pressed') === 'true'); set(on ? parseFloat(on.dataset.mValue) : 1); };
+    const click = event => {
+      const b = event.target.closest('[data-m-value]');
+      if (!b || !src.contains(b) && b !== src) return;
+      for (const x of buttons()) x.setAttribute('aria-pressed', String(x === b));
+      set(parseFloat(b.dataset.mValue));
+    };
+    src.addEventListener('click', click);
+    off = () => src.removeEventListener('click', click);
+  }
+  controlled.set(el, { src, sync, off });
+  sync();
+}
+const lineObserver = typeof IntersectionObserver === 'function' && new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    const line = entry.target;
+    lineObserver.unobserve(line); drawn.add(line);
+    const length = line.pathLength.baseVal.value || line.getTotalLength();
+    if (!length || reduced()) continue;
+    const animation = line.animate([
+      { strokeDasharray: String(length), strokeDashoffset: String(length) },
+      { strokeDasharray: String(length), strokeDashoffset: '0' },
+    ], { duration: time('--m-reveal'), easing: ease() });
+    drawing.set(line, animation);
+    animation.finished.then(() => drawing.delete(line), () => drawing.delete(line));
+  }
+});
+function contentMotion() {
+  const still = reduced() || shot() || html.dataset.motion === 'off';
+  removeEventListener('scroll', queueProgress); removeEventListener('resize', queueProgress);
+  if (progressFrame) cancelAnimationFrame(progressFrame);
+  progressFrame = 0; progressItems.clear();
+  for (const el of document.querySelectorAll('[data-m-progress]')) {
+    // bound to a control: the visitor's own input moves it, with or without reduced motion
+    if (el.getAttribute('data-m-progress').trim()) { bindProgress(el); continue; }
+    if (el.getElementsByTagName('*').length > 20) { el.style.removeProperty('--p'); continue; }
+    if (still) el.style.setProperty('--p', '1'); else progressItems.add(el);
+  }
+  if (progressItems.size) {
+    addEventListener('scroll', queueProgress, { passive: true });
+    addEventListener('resize', queueProgress); updateProgress();
+  }
+  if (!lineObserver) return;
+  if (still) {
+    lineObserver.disconnect();
+    for (const animation of drawing.values()) animation.cancel();
+  }
+}
+document.addEventListener('click', event => {
+  const control = event.target.closest('button, input, select, summary, [role="tab"], [data-m-run]');
+  const section = control?.closest('[data-own], [data-media-frame]');
+  if (!section || reduced() || html.dataset.motion === 'off') return;
+  counts(section);
+  for (const line of section.querySelectorAll('path[data-m-draw], polyline[data-m-draw]')) {
+    if (!drawn.has(line)) lineObserver?.observe(line);
+  }
+});
+reducedQ.addEventListener('change', contentMotion);
+
+/* ---------------------------------------------------------------- page motion (references/motion.md)
+   One runtime for the contract's moves: the hero stagger, reveals as content arrives, the scroll-driven parts and
+   hover. Every hidden or moved state is armed under html.m-live, which this script sets only when motion runs
+   (no reduced motion, not a still shot, not data-motion="off"); without it every part sits in its finished place. */
+// the page's curve: <html data-curve="out | soft | ease"> sets --m-out-ease (motion.css), read once when the page motion starts
+let OUT = 'cubic-bezier(.16, 1, .3, 1)';
+const SOFT = 'cubic-bezier(.22, 1, .36, 1)';
+// travel 16px (the studied reveals: 17px at the median); what arrives together is at most BATCH ms apart in all, so
+// nothing waits invisible on a screen the visitor already reads
+const SHOW = 800, STAGGER = 75, TRAVEL = 16, BATCH = 240;
+const live = () => html.classList.contains('m-live');
+const desk = matchMedia('(min-width: 1024px)');
+
+// words wrapped in masks, grouped by the line the browser set them on; restore() puts the heading back as it was
+function splitLines(el, open = false) {
+  if (el.querySelector('svg, img, .m-w')) return null;
   const own = document.createDocumentFragment();
-  own.append(...h1.childNodes);
+  own.append(...el.childNodes);
   const copy = own.cloneNode(true);
   const words = [];
   const walk = node => [...node.childNodes].forEach(n => {
@@ -295,108 +515,664 @@ function maskWords(h1) {
       if (/^\s+$/.test(part)) { frag.append(part); return; }
       const w = document.createElement('span'), i = document.createElement('span');
       w.className = 'm-w'; i.className = 'm-w__in'; i.textContent = part;
+      w.setAttribute('aria-hidden', 'true');
       w.append(i); frag.append(w); words.push(w);
     });
     n.replaceWith(frag);
   });
   walk(copy);
-  const label = h1.hasAttribute('aria-label');
-  if (!label) h1.setAttribute('aria-label', own.textContent.replace(/\s+/g, ' ').trim());
-  h1.append(copy);
-  h1.querySelectorAll('.m-w').forEach(w => w.setAttribute('aria-hidden', 'true'));
-  // words grouped into the lines the browser set them on
+  const label = el.hasAttribute('aria-label');
+  if (!label) el.setAttribute('aria-label', own.textContent.replace(/\s+/g, ' ').trim());
+  el.classList.add('m-split');
+  el.classList.toggle('m-split--open', open);
+  el.append(copy);
   const lines = [];
   let top = null;
-  words.forEach(w => { const t = w.getBoundingClientRect().top; if (top === null || Math.abs(t - top) > 3) { lines.push([]); top = t; } lines[lines.length - 1].push(w.firstChild); });
-  return { lines, restore() { h1.replaceChildren(own); if (!label) h1.removeAttribute('aria-label'); } };
+  words.forEach(w => { const t = w.getBoundingClientRect().top; if (top === null || Math.abs(t - top) > 3) { lines.push([]); top = t; } lines.at(-1).push(w.firstChild); });
+  return { lines, restore() { el.replaceChildren(own); el.classList.remove('m-split', 'm-split--open'); if (!label) el.removeAttribute('aria-label'); } };
 }
-function enterSteps(hero, h1, media) {
-  // what follows (and precedes) the h1 in its column, as whole blocks in reading order; a box of
-  // layout (a div with no words of its own) is opened, a button row gives one step a button.
-  // A picture, window or collage (or a box round one) is never opened: it stands as one block and
-  // settles by itself (motion.css), even when it carries words of its own (a menu card, a note)
-  const out = [];
-  const take = el => {
-    if (el === h1 || el.contains(h1) || out.includes(el) || el.matches('img, picture, video, canvas, .frame__img')) return;
-    if (media.includes(el) || media.some(m => el.contains(m))) return;
-    if (el.matches('.btn-row')) { [...el.children].forEach(take); return; }
-    const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
-    if (own || !el.children.length || el.matches(ENTER_LEAF)) out.push(el);
-    else [...el.children].forEach(take);
-  };
-  hero.querySelectorAll(ENTER_TEXT).forEach(take);
-  return out.filter(el => !el.closest('[aria-hidden="true"]') && !out.some(o => o !== el && o.contains(el)))
-    .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
-}
-function enter() {
-  const hero = document.querySelector('.hero[data-enter]:not([data-enter="off"])');
-  if (!hero || hero.classList.contains('is-entered') || hero.classList.contains('is-entering')) return;
-  // still: the picture takes its place at once (no settle); otherwise the CSS settle and fade run out first
-  const done = (still = false) => { if (still) hero.classList.add('is-still'); hero.classList.add('is-entered'); };
-  const late = () => setTimeout(done, 1150);
-  // the head line did not run, reduced motion, a headless shot (it sees the hero at rest, as it sees the
-  // final number, unless data-motion="live") or the visitor is already below the hero (a reload half way
-  // down): the hero stands as written. The safety mark has passed: motion.css is fading the words in and
-  // settling the picture; the hero is marked done once they are through
-  if (!html.classList.contains('m-enter') || reduced() || shot() || hero.getBoundingClientRect().bottom < 0) return done(true);
-  if (html.classList.contains('m-enter-done')) return late();
-  const h1 = hero.querySelector('h1');
-  if (!h1) return done(true);
-  const media = [...hero.querySelectorAll(ENTER_MEDIA)].filter((m, i, all) => !all.some(o => o !== m && o.contains(m)));
-  const steps = enterSteps(hero, h1, media);
-  const EASE = 'cubic-bezier(.22, 1, .36, 1)';
+// headline lines rise from their masks, one line after the other; resolves when the last has landed
+function riseLines(el, delay = 0) {
+  const split = splitLines(el);
+  if (!split) return { end: delay, done: el.animate([{ opacity: 0, translate: `0 ${TRAVEL}px` }, { opacity: 1, translate: '0 0' }], { duration: SHOW, delay, easing: OUT, fill: 'backwards' }).finished };
   const anims = [];
-  let masks = null, over = false;
-  const finish = () => {
-    if (over) return;
-    over = true;
-    anims.forEach(a => { try { a.cancel(); } catch { /* gone */ } });
-    masks?.restore();
-    hero.classList.remove('is-entering');
-    done();
-  };
-  // the fonts first (a line set in the fallback face breaks elsewhere), 250ms at most: the words are
-  // hidden meanwhile, so nothing is seen twice
-  Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise(r => setTimeout(r, 250))]).then(() => {
-    if (html.classList.contains('m-enter-done') && !hero.classList.contains('is-entering')) { over = true; return late(); }   // the safety mark won: CSS shows it
-    masks = maskWords(h1);
-    // .is-entering ends the CSS hold: the words are held by their animations from here, and the
-    // picture starts its CSS settle in the same frame
-    hero.classList.add('is-entering');
-    const lines = masks ? masks.lines : [[h1]];
-    const lineStep = Math.min(80, 240 / Math.max(1, lines.length - 1));
-    // a word starts wholly below its mask, which reaches .12em under the line: no tops show before it rises
-    lines.forEach((ws, k) => ws.forEach(w => anims.push(w.animate(masks
-      ? [{ transform: 'translateY(calc(100% + .2em))' }, { transform: 'none' }]
-      : [{ transform: 'translateY(.35em)', opacity: 0 }, { transform: 'none', opacity: 1 }],
-      { duration: 700, delay: 80 + k * lineStep, easing: EASE, fill: 'both' }))));
-    // a line above the h1 (a notice, a pill) comes with its first line; what follows starts as its
-    // last line is half way up
-    const after = 80 + (lines.length - 1) * lineStep + 220;
-    let k = 0;
-    steps.forEach(el => {
-      const above = !!(el.compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING);
-      // the rise is added to whatever transform the part has of its own; the fade replaces its opacity
-      const t = { duration: 520, delay: above ? 40 : after + Math.min(k++, 6) * 60, easing: EASE, fill: 'both' };
-      anims.push(el.animate([{ opacity: 0 }, { opacity: 1 }], t), el.animate([{ transform: 'translateY(12px)' }, { transform: 'none' }], { ...t, composite: 'add' }));
-    });
-    // a panel the words sit on stands from the first paint (it was never hidden, so it never blinks);
-    // the pictures settle by CSS over 1.1 s: the hero is done when both are through
-    anims.push({ finished: new Promise(r => setTimeout(r, 1150)), cancel() {} });
-    Promise.all(anims.map(a => a.finished)).then(finish, finish);
-  }).catch(finish);
-  setTimeout(finish, 2400);   // whatever stalls (a hidden tab), the hero stands after 2.4 s
+  split.lines.forEach((words, i) => words.forEach(w => anims.push(w.animate([{ translate: '0 105%' }, { translate: '0 0' }], { duration: 900, delay: delay + i * 90, easing: OUT, fill: 'backwards' }))));
+  const done = Promise.allSettled(anims.map(a => a.finished)).then(() => split.restore());
+  return { end: delay + split.lines.length * 90, done };
 }
+const rise = (el, delay) => el.animate([{ opacity: 0, translate: `0 ${TRAVEL}px` }, { opacity: 1, translate: '0 0' }], { duration: SHOW, delay, easing: OUT, fill: 'backwards' });
+
+/* ---------------------------------------------------------------- the hero entrance (references/motion.md)
+   <section class="hero" data-enter="...">, one of a dealt deck. Every dealt one moves the picture or window and the
+   words, starts with the picture (the largest thing on the screen never comes last), takes every visible part of the
+   hero along (a booking bar, a form, a second column, a background layer) and is over in 900 to 1200ms, on the
+   page's curve, without a bounce. The picture's move (mediaIn): a photograph settles from 1.07 as it fades in, a
+   product window slides up 72px into place, aperture opens it from a window in its middle, unveil uncovers it from
+   its lower edge. (2.5.4 fix-25: four of six r13 heroes were a 0.5s fade and one stood still)
+     rise             the picture moves; the headline and each block after it rise, 60ms apart
+     words            the picture moves; the headline arrives word by word; the lead and actions follow
+     stagger          the picture moves; the headline's lines rise from masks, then the blocks after it
+     settle           the picture settles from 1.08 over 1200ms, the largest move; the words rise under it
+     aperture         the picture opens from a rounded window in its middle; the words rise
+     unveil           the picture is uncovered from its lower edge up; the headline rises line by line
+     product-at-work  the window slides up into place and its [data-enter-step] parts land one after another
+     set-type, line-blocks   the two loud ones
+     fade, still      kept for older pages and a template's own entrance, never dealt: fade moves every part
+                      together, 600ms, the picture settling from 1.04; still moves nothing */
+const HERO_ENTRANCES = ['fade', 'rise', 'words', 'stagger', 'settle', 'aperture', 'unveil', 'product-at-work', 'set-type', 'line-blocks'];
+const FADE = [{ opacity: 0 }, { opacity: 1 }];
+const RISE = px => [{ opacity: 0, translate: `0 ${px}px` }, { opacity: 1, translate: '0 0' }];
+// the id tells the motion audit this is the kit's dealt entrance, which may move a picture or window past a reveal's 16px
+const heroAnim = (el, frames, o) => el.animate(frames, { id: 'kit-hero-entrance', easing: OUT, fill: 'backwards', ...o });
+// HERO_RISE: the headline's travel in the entrance (a reveal keeps 16px); the blocks after it rise 20px
+const HERO_RISE = 28, BLOCK_RISE = 20;
+const painted = el => {
+  const c = getComputedStyle(el);
+  return c.backgroundImage !== 'none' || c.boxShadow !== 'none' || c.backdropFilter && c.backdropFilter !== 'none' ||
+    !/rgba\(\d+, \d+, \d+, 0\)|transparent/.test(c.backgroundColor) || parseFloat(c.borderTopWidth) + parseFloat(c.borderBottomWidth) > 0;
+};
+// every visible part of the hero, in reading order: the blocks beside the h1 in its column, then what stands beside
+// that column on the way up to the hero (a booking bar, a form, a second column), the media, and the boxes (a card or
+// panel that holds the headline: it fades as one surface while its words move)
+function heroParts(hero, h1) {
+  const found = hero.querySelector(ENTER_MEDIA);
+  const media = found && !found.contains(h1) ? found : null;
+  const seen = el => !/^(script|style|template|link)$/.test(el.localName) && el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().height > 0;
+  const blocks = [], boxes = [];
+  const take = el => {
+    if (el === media || !seen(el)) return;
+    if (media && el.contains(media)) { [...el.children].forEach(take); return; }
+    blocks.push(el);
+  };
+  const col = h1.closest('[data-enter-copy]') || h1.parentElement;
+  [...col.children].filter(c => c !== h1).forEach(take);
+  for (let node = col; node && node !== hero; node = node.parentElement) {
+    if (painted(node)) boxes.push(node);
+    if (node.parentElement) [...node.parentElement.children].filter(c => c !== node).forEach(take);
+  }
+  blocks.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+  const r = media?.getBoundingClientRect(), t = h1.getBoundingClientRect();
+  // the type stands on the picture: a full-bleed photograph under the headline
+  const under = !!r && r.left < t.right && r.right > t.left && r.top < t.bottom && r.bottom > t.top;
+  const pic = media?.querySelector('img, video') || null;
+  // a product window: the hero's window, a drawn screen, or a frame that is mostly a drawn screen
+  const ui = media?.querySelector('[data-ui], .hero__window');
+  const win = !!media && (media.matches('.hero__window, [data-ui], [data-window]') || !!ui && area(ui) >= area(media) / 2);
+  return { media, blocks, boxes, under, pic, win };
+}
+// a move from where the template already set the part: its own scale or translate is the end of the move, so nothing
+// jumps when the entrance lets go (heroes-a's inset frame crops its phone photograph with scale)
+const own = (el, prop) => { const v = getComputedStyle(el)[prop]; return v && v !== 'none' ? v : ''; };
+const settleFrames = (el, from) => { const b = parseFloat(own(el, 'scale')) || 1; return [{ scale: String(b * from) }, { scale: String(b) }]; };
+const slideFrames = (el, px) => {
+  const [x = '0px', y = '0px'] = own(el, 'translate').split(' ').filter(Boolean);
+  return [{ opacity: 0, translate: `${x} calc(${y} + ${px}px)` }, { opacity: 1, translate: `${x} ${y}` }];
+};
+// a hero part rises from its own place: prompt-centre's bar, centred with translate: -50%, jumped sideways at the end
+// the picture's move, the first thing of every dealt entrance. how: settle | open (aperture) | unveil. A product window
+// slides up into place instead of a settle; a frame that keeps a shape of its own (an arch, a mask) is never clipped,
+// it settles; the clips end past the frame's edges, so a shadow is never cut and nothing appears at the end
+function mediaIn({ media, pic, win, under }, how = 'settle', from = 1.07) {
+  if (!media) return 0;
+  const c = getComputedStyle(media);
+  const shaped = c.clipPath !== 'none' || c.maskImage && c.maskImage !== 'none' || c.webkitMaskImage && c.webkitMaskImage !== 'none';
+  const inner = pic && pic !== media && !(win && !under) ? pic : null;
+  if (how === 'open' && !shaped) {
+    heroAnim(media, [{ clipPath: 'inset(16% 20% round 20px)' }, { clipPath: 'inset(-48px round 0px)' }], { duration: 900 });
+    heroAnim(inner || media, settleFrames(inner || media, 1.05), { duration: 1000 });
+    return 1000;
+  }
+  if (how === 'unveil' && !shaped) {
+    heroAnim(media, [{ clipPath: 'inset(100% -48px -48px -48px)' }, { clipPath: 'inset(-48px -48px -48px -48px)' }], { duration: 1000 });
+    if (!win) heroAnim(inner || media, settleFrames(inner || media, 1.05), { duration: 1000 });
+    return 1000;
+  }
+  // a window slides up into place; one that lies under the headline (a full-bleed board) settles like a photograph
+  // 40px: the studied entrances rise 10 to 50px (26px at the median); a window further off reads as a slide-in
+  if (win && !under) { heroAnim(media, slideFrames(media, 40), { duration: 1000 }); return 1000; }
+  heroAnim(media, FADE, { duration: 600, easing: SOFT });
+  heroAnim(inner || media, settleFrames(inner || media, from), { duration: 1000 });
+  return 1000;
+}
+// the headline's lines rise one after the other, 90ms apart, each fading up half its height (no mask: unveil)
+function lineRise(h1, split, delay) {
+  const anims = [];
+  split.lines.forEach((words, i) => words.forEach(w => anims.push(heroAnim(w, [{ opacity: 0, translate: '0 .5em' }, { opacity: 1, translate: '0 0' }], { duration: 750, delay: delay + Math.min(i, 3) * 90 }))));
+  return { anims, end: delay + Math.min(split.lines.length, 3) * 90 + 60 };
+}
+// an h1 another script reworks (layout.js: a live word, letters, a picture in the line) moves whole
+const wholeH1 = h1 => h1.matches('[data-ly-letters], [data-enter-whole]') || !!h1.querySelector('.ly-word, .ly-pic, .ly-mark, svg, img');
+function enterHero(hero) {
+  const variant = hero.dataset.enter, h1 = hero.querySelector('h1');
+  if (!h1 || !HERO_ENTRANCES.includes(variant)) return;
+  if (['set-type', 'line-blocks'].includes(variant) && html.dataset.temper !== 'loud') return;
+  const P = heroParts(hero, h1);
+  const { blocks } = P;
+  // the blocks after the headline, 60ms apart; the last one starts 300ms in at the latest, so all is in by 0.9s (the load
+  // sequence stays under a second: picture first, then the headline, then the rest in reading order)
+  const follow = (start, px = BLOCK_RISE) => blocks.forEach((b, i) => heroAnim(b, slideFrames(b, px), { duration: 600, delay: Math.min(start + i * 60, 300) }));
+  P.boxes.forEach(b => heroAnim(b, FADE, { duration: 400, easing: SOFT }));
+  if (variant === 'fade') {
+    [h1, ...blocks].forEach(el => heroAnim(el, FADE, { duration: 600, easing: SOFT }));
+    mediaIn(P, 'settle', 1.04);
+    return;
+  }
+  // the picture moves first, at 0ms; a headline on the picture waits until the picture is mostly there
+  const media = mediaIn(P, variant === 'aperture' ? 'open' : variant === 'unveil' ? 'unveil' : 'settle', variant === 'settle' ? 1.06 : 1.05);
+  const after = media && (P.under || variant === 'settle') ? 160 : 0;
+  if (['rise', 'settle', 'aperture'].includes(variant) || wholeH1(h1)) { heroAnim(h1, slideFrames(h1, HERO_RISE), { duration: 800, delay: after }); follow(after + 80); return; }
+  if (variant === 'product-at-work') {
+    // the window slides into place; its marked parts (two to four) land one after another once it stands: the product is live
+    heroAnim(h1, slideFrames(h1, HERO_RISE), { duration: 800 });
+    follow(80);
+    const steps = [...hero.querySelectorAll('[data-enter-step]')].slice(0, 6);
+    steps.forEach((s, i) => heroAnim(s, slideFrames(s, 10), { duration: 400, delay: 440 + i * Math.min(110, 330 / Math.max(1, steps.length - 1)) }));
+    return;
+  }
+  const split = splitLines(h1, variant === 'words' || variant === 'unveil');
+  if (!split) { heroAnim(h1, slideFrames(h1, HERO_RISE), { duration: 800, delay: after }); follow(after + 80); return; }
+  let anims = [];
+  let end = 0;
+  if (variant === 'unveil') ({ anims, end } = lineRise(h1, split, P.under ? 200 : 100));
+  else if (variant === 'words') {
+    // one word after the other, each fading up a third of its height; the whole headline is in within 450ms + 600ms
+    const all = split.lines.flat(), step = Math.min(45, 450 / Math.max(1, all.length - 1));
+    all.forEach((w, i) => anims.push(heroAnim(w, [{ opacity: 0, translate: '0 .35em' }, { opacity: 1, translate: '0 0' }], { duration: 600, delay: after + i * step })));
+    end = after + 160;
+  } else if (variant === 'line-blocks') {
+    for (const [i, words] of split.lines.entries()) {
+      const first = words[0].parentElement.getBoundingClientRect(), last = words.at(-1).parentElement.getBoundingClientRect(), box = h1.getBoundingClientRect();
+      const block = document.createElement('span');
+      block.className = 'm-block';
+      block.setAttribute('aria-hidden', 'true');
+      Object.assign(block.style, { left: first.left - box.left + 'px', top: first.top - box.top + 'px', width: last.right - first.left + 'px', height: first.height + 'px' });
+      h1.append(block);
+      anims.push(block.animate([{ scale: '1 1' }, { scale: '0 1' }], { duration: 300, delay: Math.min(i, 3) * 20, easing: ease(), fill: 'both' }));
+    }
+    end = 300 + Math.min(split.lines.length - 1, 3) * 20;
+  } else {
+    // stagger and set-type: the lines rise from their masks, 80ms apart, 800ms each (three lines are in by 1.04s)
+    const loud = variant === 'set-type';
+    split.lines.forEach((words, i) => words.forEach(w => anims.push(w.animate([{ translate: '0 105%' }, { translate: '0 0' }],
+      { duration: loud ? 300 : 800, delay: after + Math.min(i, 3) * (loud ? 20 : 80), easing: loud ? ease() : OUT, fill: 'backwards' }))));
+    end = after + (loud ? 300 + Math.min(split.lines.length - 1, 3) * 20 : Math.min(split.lines.length, 3) * 80 + 40);
+  }
+  Promise.allSettled(anims.map(a => a.finished)).then(() => split.restore());
+  follow(end);
+}
+
+/* reveals: data-reveal="heading" (a section heading, the way the page's data-heading-reveal says), "lines", "words",
+   "chars" or "blur" (a heading or statement), "up" (one block), "stagger" (its children), "clip" or "scale" (a picture
+   frame), "count" (a number). Armed only below the fold; what arrives together goes in reading order, 75ms apart */
+function armCount(el) {
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let node, p;
+  while ((node = walk.nextNode()) && !(p = parse(node.data))) { /* next */ }
+  if (!node || !p) return null;
+  const after = node.splitText(p.index);
+  after.splitText(p.raw.length);
+  const span = document.createElement('span');
+  span.className = 'm-count__n';
+  span.textContent = p.raw;
+  after.replaceWith(span);
+  span.style.minWidth = span.getBoundingClientRect().width + 'px';
+  span.textContent = format(0, p);
+  return { run(delay) {
+    const t0 = performance.now() + delay, ms = +el.dataset.mCountMs || 1400;
+    const step = now => {
+      const k = Math.max(0, Math.min(1, (now - t0) / ms));
+      span.textContent = k < 1 ? format(p.value * (1 - Math.pow(1 - k, 4)), p) : p.raw;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, show() { span.textContent = p.raw; } };
+}
+// a section heading says data-reveal="heading" and the page decides once how its headings arrive:
+// <html data-heading-reveal="lines | words | blur | fade | none">, dealt by the plan. A copied kit section no longer
+// decides the look; a page without the attribute gets the plain fade-up
+const HEADING_REVEALS = ['lines', 'words', 'blur', 'fade', 'none'];
+// a picture move is the plan's one motion idea or nothing (clean-1 item 1, r20: clip wipes, scale-ins and parallax dealt
+// for variety read as random): data-reveal="clip" or "scale" and data-scroll="parallax" or "drift" play only on an
+// element marked data-move (the dealt move, references/motion.md) or inside one; every other picture takes the quiet fade
+const named = el => !!el.closest('[data-move]');
+const PICTURE_MOVES = ['clip', 'scale'];
+const kindOf = el => {
+  const k = el.dataset.reveal !== 'heading' ? el.dataset.reveal : HEADING_REVEALS.includes(html.dataset.headingReveal) ? html.dataset.headingReveal : 'fade';
+  return PICTURE_MOVES.includes(k) && !named(el) ? 'picture' : k;
+};
+// words (or letters) arrive one after the other, each fading up a third of its height; all are on their way within 400ms
+function riseWords(el, delay, chars) {
+  const split = splitLines(el, true);
+  if (!split) { rise(el, delay); return; }
+  let parts = split.lines.flat();
+  if (chars && el.textContent.length <= 60) parts = parts.flatMap(w => {
+    const cs = [...w.textContent].map(c => { const s = document.createElement('span'); s.className = 'm-c'; s.textContent = c; return s; });
+    w.replaceChildren(...cs);
+    return cs;
+  });
+  const step = Math.min(chars ? 22 : 45, 400 / Math.max(1, parts.length - 1));
+  const anims = parts.map((p, i) => p.animate([{ opacity: 0, translate: '0 .35em' }, { opacity: 1, translate: '0 0' }], { duration: 600, delay: delay + i * step, easing: OUT, fill: 'backwards' }));
+  Promise.allSettled(anims.map(a => a.finished)).then(() => split.restore());
+}
+let revealIO = null;
+const armed = new Set();
+// every picture appears quietly (clean-1 item 1): a picture or product window that reveals fades in with a 14px rise,
+// 600ms, once, on an ease-out; no clip, no scale. <html data-picture-reveal="fade"> (or none) is that default; the older
+// larger reveals stay only by name: "rise", 40px as it settles from .97; "clip", uncovered from its lower edge up, the
+// photograph inside settling from 1.06 where its frame crops it. A picture is an img, video, canvas or drawn screen
+// ([data-ui]), or a block one of them fills (55% of it)
+const PICTURE_REVEALS = ['rise', 'clip'];
+const QUIET = 'cubic-bezier(.25, 1, .5, 1)', QUIET_MS = 600, QUIET_RISE = 14;
+const area = el => { const r = el.getBoundingClientRect(); return r.width * r.height; };
+function isPicture(el) {
+  if (el.matches('img, video, picture, canvas, [data-ui]')) return true;
+  const a = area(el);
+  if (!a || el.getBoundingClientRect().height < 140) return false;
+  return [...el.querySelectorAll('img, video, canvas, [data-ui]')].some(p => area(p) >= a * .55);
+}
+function revealPicture(el, delay) {
+  const how = PICTURE_REVEALS.includes(html.dataset.pictureReveal) ? html.dataset.pictureReveal : 'fade';
+  const [x = '0px', y = '0px'] = own(el, 'translate').split(' ').filter(Boolean), b = parseFloat(own(el, 'scale')) || 1;
+  if (how === 'fade') {
+    el.animate([{ opacity: 0, translate: `${x} calc(${y} + ${QUIET_RISE}px)` }, { opacity: 1, translate: `${x} ${y}` }],
+      { id: 'kit-picture-reveal', duration: QUIET_MS, delay, easing: QUIET, fill: 'backwards' });
+    return;
+  }
+  if (how === 'clip' && getComputedStyle(el).clipPath === 'none') {
+    el.animate([{ clipPath: 'inset(100% -40px -40px -40px)' }, { clipPath: 'inset(-40px -40px -40px -40px)' }], { id: 'kit-picture-reveal', duration: 1000, delay, easing: OUT, fill: 'backwards' });
+    const pic = el.matches('img, video') ? null : el.querySelector('img, video');
+    const crops = pic && pic.parentElement && getComputedStyle(pic.parentElement).overflowX !== 'visible';
+    if (crops) pic.animate(settleFrames(pic, 1.06), { id: 'kit-picture-reveal', duration: 1200, delay, easing: OUT, fill: 'backwards' });
+    return;
+  }
+  el.animate([{ opacity: 0, translate: `${x} calc(${y} + 40px)`, scale: String(b * .97) }, { opacity: 1, translate: `${x} ${y}`, scale: String(b) }],
+    { id: 'kit-picture-reveal', duration: 1000, delay, easing: OUT, fill: 'backwards' });
+}
+const riseOrPicture = (el, delay) => (isPicture(el) ? revealPicture(el, delay) : rise(el, delay));
+function play(el, delay) {
+  const kind = kindOf(el);
+  el.classList.add('is-in');
+  if (kind === 'words' || kind === 'chars') { riseWords(el, delay, kind === 'chars'); return delay + 160; }
+  if (kind === 'blur') { el.animate([{ opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)' }], { duration: 700, delay, easing: SOFT, fill: 'backwards' }); return delay + STAGGER; }
+  if (kind === 'fade') { el.animate(RISE(14), { duration: 700, delay, easing: SOFT, fill: 'backwards' }); return delay + STAGGER; }
+  if (kind === 'lines') return riseLines(el, delay).end + 120;
+  if (kind === 'picture') { revealPicture(el, delay); return delay + STAGGER; }
+  if (kind === 'stagger') { [...el.children].forEach((c, i) => riseOrPicture(c, delay + Math.min(i * STAGGER, BATCH))); return delay + el.children.length * STAGGER; }
+  if (kind === 'scale') {
+    const pic = el.querySelector('img, video, picture') || el;
+    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay, easing: SOFT, fill: 'backwards' });
+    pic.animate([{ scale: 1.12 }, { scale: 1 }], { duration: 1200, delay, easing: OUT, fill: 'backwards' });
+    return delay + STAGGER;
+  }
+  if (kind === 'clip') {
+    // a cover in the ground's colour draws up off the picture (transform only) while the picture settles from 1.1
+    // (no settle on a frame the scroll already moves: one move on one element)
+    const pic = el.hasAttribute('data-scroll') ? null : el.querySelector('img, video, picture');
+    el.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { pseudoElement: '::after', duration: 900, delay, easing: OUT, fill: 'backwards' });
+    pic?.animate([{ scale: 1.1 }, { scale: 1 }], { duration: 1200, delay, easing: OUT, fill: 'backwards' });
+    return delay + STAGGER;
+  }
+  if (kind === 'count') { el.__mCountRun?.run(delay); if (!el.hasAttribute('data-scroll')) rise(el, delay); return delay + STAGGER; }
+  riseOrPicture(el, delay);
+  return delay + STAGGER;
+}
+function revealAll() {
+  for (const el of armed) { el.classList.add('is-in'); el.__mCountRun?.show(); }
+  armed.clear();
+  revealIO?.disconnect();
+}
+function reveals2() {
+  const els = [...document.querySelectorAll('[data-reveal]:not([data-reveal="fade"])')].filter(el => !el.__mRv && !el.closest('.hero[data-enter]:not([data-enter="still"], [data-enter="off"], [data-enter=""])'));
+  if (!els.length) return;
+  if (!live() || !window.IntersectionObserver) { els.forEach(el => { el.__mRv = 1; el.classList.add('is-in'); }); return; }
+  revealIO ||= new IntersectionObserver(entries => {
+    let delay = 0;
+    entries.filter(e => e.isIntersecting).map(e => e.target)
+      .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+      .forEach(el => { revealIO.unobserve(el); armed.delete(el); delay = Math.min(play(el, delay), BATCH); });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  for (const el of els) {
+    el.__mRv = 1;
+    // the page's headings stand (data-heading-reveal="none"): only the content under them moves
+    if (kindOf(el) === 'none') { el.classList.add('is-in'); continue; }
+    // one move on one element: a block the scroll already moves takes no rise or scale on top (a clip cover and a
+    // count stay), and nothing reveals inside a block that itself rises or staggers (the travel would add up)
+    const outer = el.parentElement?.closest('[data-reveal="up"], [data-reveal="stagger"]');
+    const scrolls = el.hasAttribute('data-scroll') && !(QUIET_SCROLL.includes(el.dataset.scroll) && !named(el));
+    if ((scrolls && !['clip', 'count'].includes(kindOf(el))) || (outer && !outer.closest('.hero'))) { el.classList.add('is-in'); continue; }
+    // already on the first screen when the script runs: it stays as the visitor first saw it
+    if (el.getBoundingClientRect().top < innerHeight * .9) { el.classList.add('is-in'); continue; }
+    if (el.dataset.reveal === 'count') el.__mCountRun = armCount(el);
+    el.classList.add('m-rv');
+    if (kindOf(el) === 'clip') el.classList.add('m-rv-clip');
+    armed.add(el);
+    revealIO.observe(el);
+  }
+}
+
+/* scroll-driven parts: data-scroll="scrub | parallax | grow | pan | stack | steps | marquee | turn | line | gap | open |
+   wipe | sequence". All but stack, steps, marquee and turn read --m-p (0 to 1) from a CSS view timeline where the
+   browser has one, else from one rAF loop */
+const nativeScroll = typeof CSS !== 'undefined' && CSS.supports?.('animation-timeline: view()');
+const progressParts = new Set();
+let scrollFrame = 0;
+/* a move inside a pinned stage (gate-41 item 4, r20 Saal 4: a media-scale move on a pinned chapter's stage never
+   moved). While a stage is held its own pass through the screen stands still, so a part inside a [data-ar-track] or
+   under a sticky box (the part itself sticky included) reads the pass of the track that holds it: the sticky box's
+   parent. Ranges on a track of height h: cover the whole pass (h + one screen), contain the hold, enter the arrival
+   and the first held screen (two screens), exit the last held screen and the leaving. These parts run on the rAF loop
+   (m-pin-p: motion.css takes them off the view timeline); where nothing holds them (a phone, reduced motion, the
+   architecture's stack) they read their own pass as before. */
+const PIN_KINDS = new Set(['scrub', 'parallax', 'grow', 'words', 'line', 'gap', 'open', 'wipe', 'drift', 'settle', 'draw']);
+const pinCache = new Map();
+function pinTrack(el) {
+  if (pinCache.has(el)) return pinCache.get(el);
+  let track = null;
+  for (let a = el; a && a !== document.body && a !== html; a = a.parentElement) if (getComputedStyle(a).position === 'sticky') { track = a.parentElement; break; }
+  pinCache.set(el, track);
+  return track;
+}
+const mayPin = el => PIN_KINDS.has(el.dataset.scroll) && (!!el.closest('[data-ar-track]') || !!pinTrack(el));
+function rangeOf(el) {
+  const range = el.dataset.range || ({ pan: 'contain', sequence: 'contain', gap: 'enter', open: 'enter', wipe: 'enter', settle: 'enter', draw: 'enter' })[el.dataset.scroll] || 'cover';
+  const vh = innerHeight, track = el.classList.contains('m-pin-p') ? pinTrack(el) : null;
+  if (track) {
+    const t = track.getBoundingClientRect();
+    if (range === 'contain') return -t.top / Math.max(1, t.height - vh);
+    if (range === 'enter') return (vh - t.top) / (2 * vh);
+    if (range === 'exit') return (2 * vh - t.bottom) / (2 * vh);
+    return (vh - t.top) / Math.max(1, vh + t.height);
+  }
+  const r = el.getBoundingClientRect();
+  if (range === 'contain') return (0 - r.top) / Math.max(1, r.height - vh);
+  if (range === 'enter') return (vh - r.top) / Math.max(1, (vh + r.height) / 2);
+  if (range === 'exit') return ((vh - r.top) - (vh + r.height) / 2) / Math.max(1, (vh + r.height) / 2);
+  return (vh - r.top) / (vh + r.height);
+}
+function stackFrame(stack) {
+  const cards = [...stack.querySelectorAll(':scope > [data-stack-card]')];
+  cards.forEach((card, i) => {
+    const next = cards[i + 1];
+    if (!next) return card.style.setProperty('--m-s', '0');
+    const a = card.getBoundingClientRect(), b = next.getBoundingClientRect();
+    card.style.setProperty('--m-s', Math.min(1, Math.max(0, (a.bottom - b.top) / Math.max(1, a.height))).toFixed(3));
+  });
+}
+function scrollTick() {
+  scrollFrame = 0;
+  for (const el of progressParts) {
+    if (!el.isConnected) { progressParts.delete(el); continue; }
+    if (el.dataset.scroll === 'stack') { stackFrame(el); continue; }
+    el.style.setProperty('--m-p', Math.min(1, Math.max(0, rangeOf(el))).toFixed(4));
+  }
+}
+const queueScroll = () => { if (!scrollFrame && progressParts.size) scrollFrame = requestAnimationFrame(scrollTick); };
+
+function panSize(part) {
+  const stage = part.querySelector('[data-pan-stage]'), track = part.querySelector('[data-pan-track]');
+  if (!stage || !track) return;
+  const on = live() && desk.matches;
+  part.classList.toggle('m-pan-on', on);
+  if (!on) { part.style.removeProperty('height'); part.style.removeProperty('--m-pan'); return; }
+  const dist = Math.max(0, track.scrollWidth - stage.clientWidth);
+  part.style.setProperty('--m-pan', dist + 'px');
+  part.style.height = `calc(var(--vh100, 100svh) + ${dist}px)`;
+}
+
+// [data-pan-prev] and [data-pan-next] buttons inside a pan: one card back or on, by the track's own scroll or, while
+// it is pinned, by the page's
+function panButtons(part) {
+  const track = part.querySelector('[data-pan-track]');
+  const go = dir => {
+    const card = track?.firstElementChild;
+    if (!card) return;
+    const step = card.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
+    const behavior = reduced() ? 'auto' : 'smooth';
+    if (part.classList.contains('m-pan-on')) scrollBy({ top: dir * step, behavior });
+    else track.scrollBy({ left: dir * step, behavior });
+  };
+  part.querySelectorAll('[data-pan-prev]').forEach(b => b.addEventListener('click', () => go(-1)));
+  part.querySelectorAll('[data-pan-next]').forEach(b => b.addEventListener('click', () => go(1)));
+}
+
+function steps(part) {
+  const list = [...part.querySelectorAll('[data-step]')];
+  const stage = part.querySelector('[data-stage]');
+  if (!list.length || !stage) return;
+  if (!stage.querySelector(':scope > .m-view')) list.forEach((step, i) => {
+    const media = step.querySelector('[data-step-media]');
+    const view = document.createElement('div');
+    view.className = 'm-view'; view.setAttribute('aria-hidden', 'true'); view.dataset.i = i;
+    if (media) view.append(...[...media.childNodes].map(n => n.cloneNode(true)));
+    view.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+    stage.append(view);
+  });
+  let at = -1;
+  const set = i => {
+    if (i === at) return;
+    at = i;
+    part.style.setProperty('--m-step', i);
+    list.forEach((s, k) => s.classList.toggle('is-active', k === i));
+    stage.querySelectorAll(':scope > .m-view').forEach(v => v.classList.toggle('is-active', +v.dataset.i === i));
+  };
+  set(0);
+  // the step whose top has passed the middle of the screen is the one shown (the last such; the first until one has),
+  // read on scroll a frame at a time: the waiting steps are hidden (motion.css), so a step never waits on an
+  // IntersectionObserver that does not call back, and the change sits on the middle line, never a band of a screen
+  let raf = 0;
+  const pick = () => {
+    raf = 0;
+    if (!part.classList.contains('m-steps-on')) return;
+    const mid = innerHeight / 2;
+    let i = 0;
+    list.forEach((s, k) => { if (s.getBoundingClientRect().top <= mid) i = k; });
+    set(i);
+  };
+  const queue = () => { raf ||= requestAnimationFrame(pick); };
+  const sync = () => { part.classList.toggle('m-steps-on', live() && desk.matches); queue(); };
+  sync(); desk.addEventListener('change', sync);
+  addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue);
+}
+
+// a pinned picture sequence: --n frames on the part, --i on each; pinned (m-seq-on) on a desktop with motion only
+function sequence(part) {
+  const frames = [...part.querySelectorAll('[data-seq]')];
+  if (frames.length < 2) return;
+  part.style.setProperty('--n', frames.length);
+  frames.forEach((f, i) => f.style.setProperty('--i', i));
+  const sync = () => part.classList.toggle('m-seq-on', live() && desk.matches);
+  sync(); desk.addEventListener('change', sync);
+}
+
+function marquee(part) {
+  const track = part.querySelector('[data-marquee-track]');
+  if (!track || !live() || track.dataset.mDup) return;
+  track.dataset.mDup = '1';
+  const items = [...track.children];
+  // copies until one set is at least as wide as the screen, then the set once more for the seam
+  let sets = 1;
+  while (track.scrollWidth < innerWidth * 1.2 && sets < 6) { items.forEach(n => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a, button').forEach(a => a.tabIndex = -1); track.append(c); }); sets++; }
+  [...track.children].forEach(n => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a, button').forEach(a => a.tabIndex = -1); track.append(c); });
+  // px a second: one loop of a band one screen wide takes about 25s (the studied marquees: 20 to 45s at the median 25s);
+  // display type (over 4vw) moves slower, 40s a screen. data-speed sets it by hand
+  const big = parseFloat(getComputedStyle(items[0] || track).fontSize) > innerWidth * .04;
+  const speed = +part.dataset.speed || Math.round(Math.min(80, Math.max(24, innerWidth / (big ? 40 : 25))));
+  track.style.setProperty('--m-marquee', (track.scrollWidth / 2 / speed).toFixed(1) + 's');
+  part.classList.add('m-marquee-on');
+}
+
+function turn(part) {
+  if (!live()) return;
+  // one owner a section: a scene with its own ground (data-scene + data-ground) changes colour through the scene layer,
+  // whose ground mixes with the scroll and whose ink follows that ground's tone. The turn steps aside there: its ink
+  // eased 900ms on the clock while the ground mixed with the scroll, so a heading still white stood on a lime ground
+  // (r20 Tracewell's close). motion.css holds the same line for a scene.js loaded later.
+  if (part.matches('[data-scene][data-ground]')) { part.dataset.turnOwner = 'scene'; return; }
+  part.classList.add('m-turn-on');
+  // the colours take their 900ms only once the section has its first state (m-turn-ready): arming it to the page's
+  // ground at load started a transition on every element inside it (motion-audit-2: 45 to 113 at load)
+  let first = true;
+  new IntersectionObserver(es => {
+    es.forEach(e => part.classList.toggle('is-turned', e.isIntersecting || e.boundingClientRect.top < 0));
+    if (first) { first = false; requestAnimationFrame(() => requestAnimationFrame(() => part.classList.add('m-turn-ready'))); }
+  }, { rootMargin: '0px 0px -45% 0px' }).observe(part);
+}
+
+// a statement whose words light up in reading order as it rises: each word gets --i, the block --n (motion.css)
+function words(part) {
+  const target = part.querySelector('[data-words]') || part;
+  if (target.querySelector('.m-word')) return;
+  let i = 0;
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 1) return walk(n);
+    if (n.nodeType !== 3) return;
+    const frag = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(t => {
+      if (!t) return;
+      if (/^\s+$/.test(t)) { frag.append(t); return; }
+      const w = document.createElement('span'); w.className = 'm-word'; w.style.setProperty('--i', i++); w.textContent = t; frag.append(w);
+    });
+    n.replaceWith(frag);
+  });
+  walk(target);
+  part.style.setProperty('--n', i);
+}
+
+/* an index list: data-hover="index" on a list of [data-index-row] rows, each holding its own small picture, and one
+   [data-index-window]. With a mouse on a desktop, pointing at a row dims the others and the window glides to the row
+   and shows its picture; elsewhere each row keeps its small picture */
+function indexList(part) {
+  const rows = [...part.querySelectorAll('[data-index-row]')];
+  const win = part.querySelector('[data-index-window]');
+  if (!rows.length || !win || part.__mIdx) return;
+  part.__mIdx = 1;
+  rows.forEach((row, i) => {
+    const img = row.querySelector('img');
+    if (!img) return;
+    const v = img.cloneNode();
+    v.removeAttribute('id'); v.removeAttribute('loading'); v.alt = ''; v.className = 'm-idx-img'; v.dataset.i = i;
+    win.append(v);
+  });
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const sync = () => part.classList.toggle('m-index-on', live() && fine.matches && desk.matches);
+  sync(); desk.addEventListener('change', sync);
+  const show = i => {
+    const row = rows[i];
+    win.style.setProperty('--y', `${row.offsetTop + row.offsetHeight / 2 - win.offsetHeight / 2}px`);
+    part.classList.add('is-pointing');
+    rows.forEach((r, k) => r.classList.toggle('is-active', k === i));
+    [...win.children].forEach(c => c.classList.toggle('is-active', +c.dataset.i === i));
+  };
+  rows.forEach((r, i) => { r.addEventListener('pointerenter', () => show(i)); r.addEventListener('focusin', () => show(i)); });
+  part.addEventListener('pointerleave', () => { part.classList.remove('is-pointing'); rows.forEach(r => r.classList.remove('is-active')); });
+}
+
+// m-roll: the label's words go in a clipping box with a copy under them (motion.css rolls them up on hover); the copy is
+// drawn from data-text with an empty alternative, so a screen reader reads the label once
+function rollLabels() {
+  document.querySelectorAll('.m-roll:not([data-m-roll])').forEach(el => {
+    el.dataset.mRoll = '1';
+    let host = el, text = [...el.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+    if (!text) { host = [...el.children].find(c => !c.children.length && c.textContent.trim() && !/^(svg|img)$/i.test(c.localName)); text = host?.firstChild; }
+    if (!text || text.nodeType !== 3) return;
+    const [, lead, words, tail] = text.textContent.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    const box = document.createElement('span'), inner = document.createElement('span');
+    box.className = 'm-roll__box'; inner.className = 'm-roll__in';
+    inner.textContent = words; inner.dataset.text = words;
+    box.append(inner);
+    text.replaceWith(...[lead, box, tail].filter(Boolean));
+  });
+}
+
+// data-cursor: the label follows the pointer inside its frame, easing a fifth of the way each frame (a fine pointer, motion on)
+function cursorLabels() {
+  if (!live() || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll('[data-cursor]:not(.m-cursor-on)').forEach(frame => {
+    frame.classList.add('m-cursor-on');
+    const tag = document.createElement('span');
+    tag.className = 'm-cursor'; tag.setAttribute('aria-hidden', 'true'); tag.textContent = frame.dataset.cursor || 'View';
+    frame.append(tag);
+    let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+    const step = () => {
+      x += (tx - x) * .2; y += (ty - y) * .2;
+      tag.style.setProperty('--cx', x.toFixed(1) + 'px'); tag.style.setProperty('--cy', y.toFixed(1) + 'px');
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > .5 ? requestAnimationFrame(step) : 0;
+    };
+    frame.addEventListener('pointermove', e => {
+      const r = frame.getBoundingClientRect();
+      tx = e.clientX - r.left + 14; ty = e.clientY - r.top + 14;
+      if (!frame.classList.contains('is-pointing')) { x = tx; y = ty; frame.classList.add('is-pointing'); }
+      if (!raf) raf = requestAnimationFrame(step);
+    });
+    frame.addEventListener('pointerleave', () => frame.classList.remove('is-pointing'));
+  });
+}
+
+const QUIET_SCROLL = ['parallax', 'drift'];
+function scrollParts() {
+  document.querySelectorAll('[data-hover="index"]').forEach(p => { try { indexList(p); } catch (e) { console.warn('motion.js: index list', e); } });
+  const parts = [...document.querySelectorAll('[data-scroll]')].filter(el => !el.__mSc);
+  for (const part of parts) {
+    part.__mSc = 1;
+    const kind = part.dataset.scroll;
+    // a picture that travels in its frame only as the dealt move (motion.css holds the rest still)
+    if (QUIET_SCROLL.includes(kind) && !named(part)) continue;
+    try {
+      // inside a pinned stage: the rAF loop reads the track's pass (pinTrack, above)
+      if (live() && mayPin(part)) { part.classList.add('m-pin-p'); if (kind === 'words') words(part); progressParts.add(part); continue; }
+      if (kind === 'steps') steps(part);
+      else if (kind === 'words') { if (live()) { words(part); if (!nativeScroll) progressParts.add(part); } }
+      else if (kind === 'marquee') marquee(part);
+      else if (kind === 'turn') turn(part);
+      else if (kind === 'pan') { panButtons(part); panSize(part); addEventListener('resize', () => panSize(part)); desk.addEventListener('change', () => panSize(part)); if (!nativeScroll && live()) progressParts.add(part); }
+      else if (kind === 'stack') { if (live()) progressParts.add(part); }
+      else if (kind === 'sequence') { sequence(part); if (!nativeScroll && live()) progressParts.add(part); }
+      else if (!nativeScroll && live()) progressParts.add(part);
+    } catch (e) { console.warn('motion.js: scroll part ' + kind, e); }
+  }
+  if (progressParts.size) { addEventListener('scroll', queueScroll, { passive: true }); addEventListener('resize', () => { pinCache.clear(); queueScroll(); }); queueScroll(); }
+  // a stage pins only once its runtime says so (architecture.js sets html.ar-on after this script ran): read again then
+  if (document.querySelector('.m-pin-p') && !html.__mPinWatch) {
+    html.__mPinWatch = 1;
+    new MutationObserver(() => { pinCache.clear(); queueScroll(); }).observe(html, { attributes: true, attributeFilter: ['class'] });
+    addEventListener('load', () => { pinCache.clear(); queueScroll(); });
+  }
+}
+
+function pageMotion() {
+  const on = !reduced() && !shot() && html.dataset.motion !== 'off';
+  html.classList.toggle('m-live', on);
+  html.classList.toggle('m-sdt', on && nativeScroll);
+  OUT = getComputedStyle(html).getPropertyValue('--m-out-ease').trim() || OUT;
+  const hero = document.querySelector('.hero[data-enter]');
+  if (hero && !hero.classList.contains('is-entered')) {
+    hero.classList.add('is-entered');
+    // only while the starter's early mark still holds the hero: once it was released (a slow load) the hero stays
+    if (on && html.classList.contains('m-enter') && !html.classList.contains('m-enter-done')) {
+      try { enterHero(hero); } catch (e) { console.warn('motion.js: hero entrance', e); }
+    }
+  }
+  reveals2();
+  scrollParts();
+  rollLabels();
+  cursorLabels();
+}
+reducedQ.addEventListener('change', () => { if (reduced()) { html.classList.remove('m-live', 'm-sdt'); revealAll(); document.querySelectorAll('[data-scroll="pan"]').forEach(panSize); document.querySelectorAll('.m-steps-on').forEach(p => p.classList.remove('m-steps-on')); document.querySelectorAll('.m-seq-on').forEach(p => p.classList.remove('m-seq-on')); } });
+addEventListener('beforeprint', revealAll);
 
 /* ---------------------------------------------------------------- start */
 export function init() {
   if (html.dataset.motion === 'off') { html.classList.add('m-enter-done'); return; }
   if (!html.hasAttribute('data-motion')) html.setAttribute('data-motion', '');
-  try { enter(); } catch (e) { console.warn('motion.js: enter', e); document.querySelector('.hero[data-enter]')?.classList.add('is-entered'); }
+  try { pageMotion(); } catch (e) { console.warn('motion.js: page motion', e); html.classList.remove('m-live'); revealAll(); document.querySelector('.hero[data-enter]')?.classList.add('is-entered'); }
   try { nav(); } catch (e) { console.warn('motion.js: nav', e); }
   try { tabs(); } catch (e) { console.warn('motion.js: tabs', e); }
-  try { counts(); } catch (e) { console.warn('motion.js: counts', e); }
+  contentMotion();
+
   try { loops(); } catch (e) { console.warn('motion.js: loops', e); }
+  try { reveals(); } catch (e) { console.warn('motion.js: reveals', e); document.querySelector('.m-reveal-wait')?.classList.remove('m-reveal-wait'); }
+  try { swatches(); } catch (e) { console.warn('motion.js: swatches', e); }
+  try { openNow(); } catch (e) { console.warn('motion.js: open now', e); }
 }
 /** call again after the page adds markup (a tab list, a stat, a loop) */
 export const refresh = init;

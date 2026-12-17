@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- move piece: trail, carries the move trail (references/architecture.md, The move pieces; assets/moves/index.json).
+     For a cause the product finds ("where a slow request spends its time", "which line of the bill went up", "the leg
+     of the route that is late"): one view of the suspects held while each beat lights one with its number and clears
+     it; the last stays lit as the cause and the culprit line stands under it. M01 Family: a payment analysed to "safe";
+     P09: one card, three steps. It sits in assets/moves rather than as a state of the scene window-steps-through-states:
+     that scene runs on the scenes' own stage, this one on the architecture's, with the move's readout and beats.
+     Lay it on its row as one section; every [bracket] is replaced before the page ships. Without script, under 768px
+     and with reduced motion it is the heading, the view on its end (the suspects cleared, the cause lit, the culprit
+     line), the beats in order. Demo with real content: demo/trail.html. -->
+<html lang="[en]" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<!-- the block start.mjs css prints (fonts, system.css, layout.css, the hero's stylesheet), then: -->
+<link rel="stylesheet" href="../architecture/architecture.css">
+<link rel="stylesheet" href="moves.css">
+</head>
+<body>
+<header class="nav">[the dealt nav]</header>
+<main id="top">
+  <section class="hero hero--[dealt id]" [the template's attributes]>[the dealt hero]</section>
+
+  <!-- THE TRAIL: three or four beats of about 0.85 screen each (--mv-step); each names the suspect it lights
+       (data-mv-suspect="<k>"); the last beat names the cause again and its h3 is the culprit line ("The gap was the
+       orders queue"). The view is the product's own rows in HTML (never a screenshot): one row a span, a line, a leg,
+       its bar on the axis (style="--at: <start, 0 to 1>; --len: <length, 0 to 1>") and its number; the rows of one
+       suspect share its data-mv-suspect, the first of them carries data-mv-name and data-mv-number (the readout). The
+       axis labels stand at their place (style="--at"); the band behind the rows marks the lit suspect's time on the
+       axis (its style the cause's, the end). The markup carries the end: the cause's number in the readout
+       (data-final its digits), the culprit line under the rows. -->
+  <section class="mv" id="[trail]" data-own="trail" data-mv="trail" data-ar-track style="--mv-step: calc(var(--ar-vh) * .85)" aria-labelledby="[trail]-h">
+    <div class="mv__stage">
+      <div class="wrap mv__grid">
+        <div class="mv__head"><h2 id="[trail]-h">[The question the product answers]</h2></div>
+        <div class="mv__view mv-trail">
+          <div class="mv-trail__win" data-ui>
+            <div class="mv-trail__top"><strong>[GET /checkout]</strong><span>[2.31 s]</span></div>
+            <div class="mv-trail__axis" aria-hidden="true"><span style="--at: 0">[0]</span><span style="--at: .5">[1.15 s]</span><span style="--at: 1">[2.31 s]</span></div>
+            <div class="mv-trail__body">
+            <span class="mv-trail__band" style="--at: [the cause's .14]; --len: [.83]" aria-hidden="true"></span>
+            <ol class="mv-trail__rows">
+              <li class="mv-trail__row"><span class="mv-trail__name">[the whole]</span><span class="mv-trail__span"><i style="--at: 0; --len: 1"></i></span><span class="mv-trail__ms">[2,310 ms]</span></li>
+              <li class="mv-trail__row" data-mv-suspect="1" data-mv-name="[Services]" data-mv-number="[610 ms]"><span class="mv-trail__name">[a suspect's row]</span><span class="mv-trail__span"><i style="--at: [.01]; --len: [.26]"></i></span><span class="mv-trail__ms">[610 ms]</span></li>
+              <li class="mv-trail__row" data-mv-suspect="2" data-mv-name="[Database]" data-mv-number="[23 queries]"><span class="mv-trail__name">[...]</span><span class="mv-trail__span"><i style="--at: [.03]; --len: [.12]"></i></span><span class="mv-trail__ms">[270 ms]</span></li>
+              <li class="mv-trail__row" data-mv-suspect="3" data-mv-name="[Queue]" data-mv-number="[1.92 s]"><span class="mv-trail__name">[the cause's row]</span><span class="mv-trail__span"><i style="--at: [.14]; --len: [.83]"></i></span><span class="mv-trail__ms">[1,920 ms]</span></li>
+            </ol>
+            </div>
+            <p class="mv-trail__cause">[The cause's share: 1.92 s of 2.31 s]</p>
+          </div>
+          <p class="mv__read" data-readout><span class="mv__label" data-mv-out="name">[Queue]</span><span class="mv__big" data-mv-out="number" data-final="[1.92]">[1.92 s]</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="mv__beats">
+      <article class="mv__beat" data-ar-step="0" data-mv-suspect="1"><div class="mv__card"><h3>[Services: 610 ms]</h3><p>[Why it is not the cause.]</p></div></article>
+      <article class="mv__beat" data-ar-step="1" data-mv-suspect="2"><div class="mv__card"><h3>[Database: 23 queries]</h3><p>[...]</p></div></article>
+      <article class="mv__beat" data-ar-step="2" data-mv-suspect="3"><div class="mv__card"><h3>[Queue: 1.92 s]</h3><p>[...]</p></div></article>
+      <article class="mv__beat" data-ar-step="3" data-mv-suspect="3"><div class="mv__card"><h3>[The gap was the orders queue]</h3><p>[What fixed it, with the number.]</p></div></article>
+    </div>
+  </section>
+
+  <!-- the dealt sections follow, plain: the trail is the page's one held stage -->
+</main>
+<footer>[the dealt footer]</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="../architecture/architecture.js"></script>
+<script defer src="moves.js"></script>
+</body>
+</html>

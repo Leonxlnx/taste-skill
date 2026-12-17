@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-faq-ask-line-only</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-faq-ask-line-only: no invented questions. For a product or studio whose answers live in a help centre or with
+   a person: the heading on columns 1 to 6, on one line where it fits; on 8 to 12, level with the heading's top and one
+   track apart, one sentence on where the answers are and who reads the rest, then one link. Nothing else; the
+   section is as short as its heading. The heading rises by line, the sentence and link after it. Stacked on a phone. */
+[data-pattern="sec-faq-ask-line-only"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & h2 { grid-column: 1 / span 6; }
+  & .ask { grid-column: 8 / -1; display: grid; gap: var(--s-5); justify-items: start; margin-top: 0; }
+  & .ask p { font-size: var(--t-lead); max-width: 34ch; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-faq-ask-line-only"] {
+    & .cols { grid-template-columns: 1fr; gap: var(--s-6); }
+    & :is(h2, .ask) { grid-column: 1 / -1; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-faq-ask-line-only"] .ask .link { min-height: 44px; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-faq-ask-line-only" class="brand-game ground-surface">
+  <div class="wrap"><div class="cols">
+    <h2 data-reveal="lines">Stuck in orbit?</h2>
+    <div class="ask" data-reveal="up">
+      <p>The field guide answers saves, controls and crashes. Anything it misses, a person on the team reads within a day.</p>
+      <a class="link" href="#help">Open the field guide</a>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

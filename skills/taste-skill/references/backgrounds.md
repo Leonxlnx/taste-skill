@@ -1,45 +1,31 @@
 # Backgrounds
 
-Better grounds come from fewer, better colours (house rule 6: "nicer backgrounds"), and on tech
-from a small catalogue of grounds drawn in CSS. Every kind uses the three ground tokens; only tech
-adds CSS grounds.
+The PLAN names the page ground and any band or chapters. Quiet pages use at most two section grounds. On tech pages, the effect line can also name a still treatment for a visual.
 
-## The three tokens (every kind)
+## Palette grounds
 
-Section and panel grounds use `--g-main`, `--g-alt` and `--g-dark` only (system.css: the base,
-`.ground-surface`, `.ground-inverse`): one to three colours down the page, footer included, in the
-same order at 390. Photograph layers and the tech grounds below do not count among them.
-
-- **`--g-main`:** white, or a tint of lightness 0.80 to 0.97 with low saturation (channel spread
-  0.12 or less), taken from the client: a place's walls, paper or shopfront (the palette
-  `start.mjs deal --page place --trade <trade>` deals for its trade, never one fixed off-white for
-  every place; white for a shop that sells mostly online), a product's photo backdrop, warm
-  greys for a service, blue-leaning or cool grey for software. It covers 55% of the page's height or
-  more (60% on software and product). Never pure-white panels on a cream page.
-- **`--g-alt`:** the same hue (within 20 degrees), 0.06 to 0.15 darker, never under 0.70
-  (`#ffffff` to `#f2f2ef`, `#f7f3ec` to `#ede6da`). Panels, tiles, cards and at most one full band.
-- **`--g-dark`:** lightness 0.05 or less: near-black (`#111` to `#1a1a1a`) or the deepest shade of
-  the brand hue, never charcoal, never violet. One dark body section at most (one screen tall), at
-  the page's middle or later, never right under the hero; the footer may be dark. A dark page (main
-  ground 0.02 or darker) and a dark hero are for tech only.
-- **The brand band** (`.ground-brand`, product and place): one section in the brand's own colour
-  (from the product or the shopfront) may replace the dark band, once, in the second half. On a
-  place its lightness is 0.03 to 0.60 and its saturation 0.25 or more, never a neutral near-black;
-  every word on it (heading, text, label, link) takes the colour that passes 7:1, the one number: darken the brand colour until it does (`check.mjs` and `consistency.mjs` ask 7:1 for text people read and 4.5:1 for labels, so 7:1 clears both); the primary button is inverted. Otherwise
-  saturated colour lives in the accent and the pictures; one mid-tone section at most, never as the
-  main ground.
+- **Page.** `--bg` is the base. Use the ground from the dealt palette or the client's own colours.
+- **Tint.** `.ground-surface` uses a tint in the same hue family, four to nine OKLCH lightness points from the page. `start.mjs css` derives it if needed.
+- **Inverse.** `.ground-inverse` uses the palette's contrasting ground and ink. Follow the section map in the PLAN.
+- **Brand.** `.ground-brand` uses the brand colour. Keep the ink legible. On a place, check every word on this ground reaches 7:1. On a calm page it is one muted section at most, as the colour idea line deals it (`grounds.md`, the rule; the gate's `accent-wide`), one whose content fills it, never under a form (`form-slab`, `block-empty`).
+- **Accent.** A calm page's palette deal takes no neon accent (a mint, lime or cyan of OKLCH chroma .17 at lightness .6, or .12 at .8; a magenta of .17) and an accent that sits with the page's light: warm photographs or renders (the plan's grade warm, or a brief that names warm light: a lamp, candles, a fire, a sauna) take a warm or a neutral accent, never a green, teal or blue beside amber light (r24 Nordlicht: a mint button by a lamp lit in amber, "cheap and app-like"; `scripts/lib/calm-colour.mjs`). `swap-palette` keeps to the same rule.
 - Grounds change in big blocks at the section edge: never on `.wrap` or a wrapper, no border-top or
   rule between sections, no band inside a section (a box of 80% of its width or more with its own
   ground holding the heading), no inset coloured box standing in for a ground. A frame holding a
   visual is fine.
 
-## Other kinds stay flat
+Use the `grounds` line from `start.mjs plan`. Repeated grounds and changes take their spacing from `layout-v4.md`.
 
-Product, service and place (site-kind other): every ground and panel is a flat CSS colour and
-photographs are shown as they are. No gradient (a hard-stop two-tone included), grain, paper,
-halo, texture, pattern, glass, contour, canvas, `backdrop-filter`, gradient mask, or shadow or tint
-on the interface. Never run `pick.mjs` for them: its `index.json` still lists grounds for product,
-service and place, and those are not used. A product page with site-kind tech is dealt as tech.
+## Other kinds: one ground idea from the client
+
+Product, service and place (site-kind other) get one ground idea a page, made from the client's own
+material, place or product: a treated photograph, the material close up, light on a real surface,
+the place as a map, the brand mark as one big crop (`assets/grounds`, `references/grounds.md`,
+`scripts/ground.mjs deal`). It fills the hero as its picture and may return in one band or the
+close; the sections between are flat CSS colour, and photographs elsewhere are shown as they are.
+Never a texture for its own sake, a decorative gradient (a hard-stop two-tone included), glass,
+`backdrop-filter`, gradient mask, halo, or shadow or tint on the interface. Never run `pick.mjs`
+for them: its `index.json` still lists grounds for product, service and place, and those are not used. A product page with site-kind tech is dealt as tech. A hardware object may take the quiet mist named on its plan behind the object alone. This rule is about grounds and panels. A picture inside a section (a drawn object, a device, a product window, a stand-in for a photograph) is not a ground: it keeps one light, three tones and its contact shadow (`craft.md`).
 
 ## Tech: the CSS grounds
 
@@ -53,32 +39,15 @@ ground's mood, roles, pairs, avoids and sections.
 
 - **Soft:** `mist` colour wash; `halo` light behind a heading; `ruled` fine grid on the container's
   edges, clear behind the heading; `dots` dots in the margins; `arcs` rings rising, for the close;
-  `liquid` a slow mesh of colour ellipses, the only ground that moves.
+  `liquid` a still mesh of colour ellipses.
 - **Hard:** `grain` tint with film grain; `dusk` one tone melting into the page; `band` the lit
-  ground's second tone; `field` a grainy gradient (Figma's sand tile); `photo` a photograph layer;
-  `horizon` a dark band with a lit rim; `deep` near-black with a cool pool (x.ai's).
-- **Deal:**
-
-  ```bash
-  node <skill>/assets/backgrounds/pick.mjs --type software --sections <the plan's ids> --mode light|dark --history .taste-skill/bg-history.json
-  ```
-
-  Hardware runs it as `--type product --kind tech`; with an effect or scene already dealt, add
-  `--effect`, and leave the section that holds it (an effect hero, the `[data-visual]` section, the
-  scene's section) out of `--sections`: it brings its own ground.
-
-  Mark a section the rhythm already makes a band: `id:dark`, `id:band` (lit ground), `id:surface`.
-  Build what it prints, then hold the rules: at most two dealt grounds a page beyond the tokens, each
-  once, never on a card, never two strong ones as neighbours, one loud one at most, never two that
-  list each other in `avoids`.
-- **The effect rule:** a ground with grain, dither or texture (`grain`, `field`, `stage`, `deep`) or
-  motion (`liquid`) is the page's one effect (`effects-usage.md`); with another effect dealt, deal
-  again without them. `liquid` runs on a clock from load with a pause disc and holds still under
-  reduced motion.
+  ground's second tone; `field` a grainy gradient (a sand-coloured tile); `photo` a photograph layer;
+  `horizon` a dark band with a lit rim; `deep` near-black with a cool pool of light.
+- Use the PLAN’s ground for each section. For a kit swatch comparison, `assets/backgrounds/pick.mjs` samples the CSS library independently. Its sample does not add grounds to a page plan.
+- **The effect rule:** a ground with grain, dither or texture (`grain`, `field`, `stage`, `deep` or `liquid`) uses the page’s effect slot. All section grounds stay still.
 - **The lit ground** (`<html data-ground="sand|sky|sage|painting">`) is tech only: behind UI, in a
   closing band, in `footer-statement`; it is the tone of `band` and `field`.
-- **Words on `photo`** sit on its calm, dark part (`--g-photo-pos`, `--g-photo-pos-m` for the
-  subject); only in the hero and one closing band (`system.md`).
+- Direct the crop beneath words on a photograph as in `photos.md`.
 - **Tune:** `--g-hue` tint, `--g-k` strength, `--tone` second tone, `--halo-x`/`--halo-y`,
   `--stage-w`. Tints lean to the accent, never violet.
 - A ground never changes a section's height (`layout-v4.md`); a soft one fades over 120px, a hard
@@ -87,8 +56,7 @@ ground's mood, roles, pairs, avoids and sections.
 ## Tech: code-drawn grounds, how they look
 
 Calm and specific as a studio photograph: one light, one palette, grain you notice only up close.
-Colours from the tokens (`--ground`, `--ground-2`, `--ink`, `--tone`, `--tone-hi` = L +0.12,
-`--tone-lo` = L -0.18), mixed in OKLCH, ground chroma under 0.12. A gradient is built light first:
+Mix the palette's ground and ink with the second tone (`--tone`) in OKLab (`color-mix(in oklab, ...)`, `oklab(from ...)`), never in OKLCH: Chrome reads a grey, cream or slate (chroma 0.02 or less) with its hue as none, which counts as 0, and the mix turns pink. Keep ground chroma under 0.12. A gradient is built light first:
 a radial with four to six stops in one hue, then grain (4 to 10%); every dark gradient gets a static
 dither; never a two-stop linear gradient as decoration (linear only as an edge fade inside a
 visual); a two-tone seam is a hard stop. Grain only inside the one effect: one tile made at load,
@@ -109,3 +77,7 @@ never animated, never over UI, text or photographs. Recipes, all still:
 - **Grid marks** (dots or plus signs at column crossings, 12-18% ink) only on one dark technical
   band, a data panel or the footer, never over text. A hairline ledger (header cells, a line-up,
   footer frame) is 1px repeated sibling rules at 12-15% ink, never between sections.
+
+A dealt show gradient replaces the ground in its named hero, panel or close. It is dealt to the hero only when nothing fills the hero: a hero with the product window, a full-bleed photograph or a game's world takes it on the closing band instead (behind a product view it is the glow `mockups.md` bans). The closing field is a dark ground: it stands in a close on the page's ground or on the dark opposite ground, never in a close dealt the brand colour or a light ground of its own (one ground a band; the plan drops it there). Keep other section grounds plain. Follow the command and text zone on the plan.
+
+A gradient's colours are the page's own: every stop is a palette token (`--bg`, `--surface`, `--accent`, `--p-inv-bg` and the rest) or a `color-mix()` of two of them, never a stock blue-violet, navy or neon written as a hex. `tools/gradient.mjs --from index.html` reads them from the page; a hand-written hero, panel or band gradient mixes the same tokens. A gradient never takes the place of a close's photographs: a close with pictures keeps them on the page's ground (the plan drops the closing gradient then).

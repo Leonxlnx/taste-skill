@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Pebble: one tap per habit</title>
+    <meta name="description" content="A habit tracker with a stone that keeps you company. Three habits free.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- THE RIG (see references/craft.md, Characters and mascots; assets/craft/pairs/mascot.html).
+         Body, band, feet and three faces are drawn once. Each pose reuses them, so the character cannot drift. -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" aria-hidden="true" focusable="false" class="defs">
+      <defs>
+    <!-- THE RIG. One body, one band, one set of face parts. A pose only moves them. -->
+    <path id="pb-shape" d="M34 120C30 78 56 48 98 46C142 44 170 76 167 118C165 148 142 162 100 162C58 162 37 150 34 120Z"/>
+    <clipPath id="pb-clip"><use href="#pb-shape"/></clipPath>
+    <!-- the shade is whatever the light (an ellipse toward the upper left) does not reach -->
+    <mask id="pb-shade"><rect x="0" y="0" width="200" height="200" fill="#fff"/><ellipse cx="88" cy="94" rx="78" ry="64" fill="#000"/></mask>
+    <g id="pb-body">
+      <use href="#pb-shape" fill="#587a86"/>
+      <g clip-path="url(#pb-clip)">
+        <!-- light tone: where the form turns toward the light -->
+        <ellipse cx="78" cy="80" rx="52" ry="36" fill="#6f95a1"/>
+        <!-- the band, bent around the stone so it reads as round, not as a flat stripe -->
+        <path d="M24 128C62 142 136 142 176 124L176 142C138 160 60 160 24 146Z" fill="#f6ead2"/>
+        <path d="M24 128C62 142 136 142 176 124" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
+        <!-- speckles: the smallest scale of detail -->
+        <g fill="#2e4852" opacity=".28"><circle cx="134" cy="72" r="2.2"/><circle cx="146" cy="88" r="1.5"/><circle cx="124" cy="60" r="1.3"/><circle cx="52" cy="112" r="1.6"/><circle cx="150" cy="106" r="1.2"/></g>
+        <!-- shade tone over body and band alike -->
+        <rect x="0" y="0" width="200" height="200" fill="#1f343d" opacity=".34" mask="url(#pb-shade)"/>
+        <!-- bounce light from the ground along the lower edge -->
+        <path d="M60 160C90 166 126 164 150 152" fill="none" stroke="#f3ecdf" stroke-width="3" opacity=".25"/>
+      </g>
+      <!-- highlight: one soft shape and one dot -->
+      <ellipse cx="66" cy="68" rx="15" ry="8" fill="#fff" opacity=".42" transform="rotate(-32 66 68)"/>
+      <circle cx="86" cy="57" r="3" fill="#fff" opacity=".5"/>
+    </g>
+    <!-- faces: five marks each, sized to survive at 48 px (eye 13 x 16 of 200) -->
+    <g id="pb-cheeks" fill="#ef8f76" opacity=".55"><ellipse cx="62" cy="112" rx="9" ry="5.5"/><ellipse cx="136" cy="110" rx="9" ry="5.5"/></g>
+    <g id="pb-face-open">
+      <use href="#pb-cheeks"/>
+      <g fill="#14242b"><ellipse cx="80" cy="98" rx="6.5" ry="8"/><ellipse cx="120" cy="96" rx="6.5" ry="8"/></g>
+      <g fill="#fff"><circle cx="78" cy="94.5" r="2.4"/><circle cx="118" cy="92.5" r="2.4"/></g>
+      <path d="M91 110Q100 119 110 109" fill="none" stroke="#14242b" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+    <g id="pb-face-joy">
+      <use href="#pb-cheeks"/>
+      <g fill="none" stroke="#14242b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M72 100Q80 89 88 100"/><path d="M112 98Q120 87 128 98"/></g>
+      <path d="M90 107Q100 126 111 106Z" fill="#14242b"/><path d="M95 114Q100 119 106 113Q101 111 95 114Z" fill="#ef8f76"/>
+    </g>
+    <g id="pb-face-sleep">
+      <use href="#pb-cheeks"/>
+      <g fill="none" stroke="#14242b" stroke-width="3.4" stroke-linecap="round"><path d="M72 99Q80 106 88 99"/><path d="M112 97Q120 104 128 97"/></g>
+      <ellipse cx="100" cy="113" rx="3.4" ry="4" fill="#14242b"/>
+    </g>
+    <g id="pb-foot"><ellipse rx="17" ry="9.5" fill="#34505b"/><ellipse cx="-3" cy="-3" rx="9" ry="3.5" fill="#587a86" opacity=".7"/></g>
+    <!-- limbs: one stroke a step darker than the body (the far arm two steps), so they separate by tone, not by outline -->
+
+    <!-- POSE 1: wave. The whole body leans 7 degrees away from the raised arm; weight on the far foot. -->
+    <g id="pose-wave">
+      <ellipse cx="102" cy="171" rx="64" ry="9" fill="#5b4a2c" opacity=".2"/>
+      <use href="#pb-foot" transform="translate(74 163) rotate(-6)"/><use href="#pb-foot" transform="translate(130 164) rotate(8)"/>
+      <g transform="rotate(-7 100 165)">
+        <g fill="none" stroke-linecap="round"><path d="M158 112Q188 100 180 60" stroke="#49697a" stroke-width="16"/><path d="M42 120Q22 132 40 146" stroke="#3f5d6b" stroke-width="16"/></g>
+        <use href="#pb-body"/><use href="#pb-face-open"/>
+        <!-- two arcs for the motion of the hand -->
+        <g fill="none" stroke="#587a86" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M162 46Q172 38 184 40"/><path d="M196 52Q203 62 200 74"/></g>
+      </g>
+    </g>
+
+    <!-- POSE 2: cheer. Off the ground, stretched 7% tall, arms in a V, feet trailing. The shadow shrinks and pales. -->
+    <g id="pose-cheer">
+      <ellipse cx="100" cy="174" rx="44" ry="6" fill="#5b4a2c" opacity=".14"/>
+      <g transform="translate(0 -26) translate(100 162) scale(.95 1.07) translate(-100 -162)">
+        <use href="#pb-foot" transform="translate(72 166) rotate(24)"/><use href="#pb-foot" transform="translate(128 166) rotate(-24)"/>
+        <g fill="none" stroke-linecap="round"><path d="M44 106Q18 88 26 54" stroke="#49697a" stroke-width="16"/><path d="M156 106Q182 88 174 54" stroke="#49697a" stroke-width="16"/></g>
+        <use href="#pb-body"/><use href="#pb-face-joy"/>
+      </g>
+      <!-- what the cheer is about: the day's tick, and three sparks in the page's two accents -->
+      <g transform="translate(100 -8)"><circle r="15" fill="#e2664a"/><path d="M-6.5 0.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g fill="#e2a23a"><circle cx="40" cy="4" r="4"/><rect x="158" y="-4" width="8" height="8" rx="2" transform="rotate(20 162 0)"/></g>
+      <circle cx="192" cy="8" r="3" fill="#587a86"/><circle cx="20" cy="34" r="2.5" fill="#e2664a"/>
+    </g>
+
+    <!-- POSE 3: asleep. Squashed 14% and wider, arms down, feet pushed forward. The shadow spreads. -->
+    <g id="pose-rest">
+      <ellipse cx="100" cy="172" rx="76" ry="10" fill="#5b4a2c" opacity=".24"/>
+      <g transform="translate(100 166) scale(1.1 .86) translate(-100 -166) rotate(4 100 166)">
+        <g fill="none" stroke-linecap="round"><path d="M42 122Q26 140 40 156" stroke="#3f5d6b" stroke-width="16"/><path d="M158 122Q174 140 160 156" stroke="#49697a" stroke-width="16"/></g>
+        <use href="#pb-body"/><use href="#pb-face-sleep"/>
+      </g>
+      <use href="#pb-foot" transform="translate(70 168) scale(1.05)"/><use href="#pb-foot" transform="translate(132 169) scale(1.05)"/>
+      <g font-family="system-ui, sans-serif" font-weight="700" fill="#587a86"><text x="150" y="52" font-size="20" opacity=".85">z</text><text x="166" y="34" font-size="15" opacity=".6">z</text><text x="178" y="20" font-size="11" opacity=".4">z</text></g>
+    </g>
+  </defs>
+    </svg>
+
+    <header class="bar"><a class="name" href="#top"><svg viewBox="0 0 200 180" aria-hidden="true"><use href="#pb-body"/><use href="#pb-face-open"/></svg>Pebble</a><a href="#plans">Three habits free</a></header>
+
+    <main id="top">
+      <!-- 1. hero: the wave, 380 px wide, standing on the floor of its panel and crossing the panel's upper edge -->
+      <section class="hero">
+        <div class="say">
+          <h1>One tap per habit, and someone who notices.</h1>
+          <p>Pebble is a habit tracker for iPhone and Android. Tap once when it is done. The stone keeps count.</p>
+          <p class="act"><a class="btn" href="#plans">Download Pebble</a><span>Free for three habits</span></p>
+        </div>
+        <figure class="stage" data-mascot="wave">
+          <div class="chip chip--a"><b>12</b> days of stretching</div>
+          <div class="chip chip--b">Read ten pages <i></i></div>
+          <svg viewBox="-10 -40 230 230" role="img" aria-label="Pebble, a round grey-blue stone with a cream band, waving"><use href="#pose-wave"/></svg>
+        </figure>
+      </section>
+
+      <!-- 2. the section reacts: when the day's three taps are in, the same stone leaves the ground -->
+      <section class="done">
+        <figure data-mascot="cheer"><svg viewBox="-10 -40 220 230" role="img" aria-label="Pebble jumping with both arms up under a tick"><use href="#pose-cheer"/></svg></figure>
+        <div>
+          <h2>Three of three, and the day is done</h2>
+          <ul class="taps"><li data-done>Stretch <span>07:10</span></li><li data-done>Read ten pages <span>13:40</span></li><li data-done>Water the plants <span>18:05</span></li></ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. the close: the rest pose, small, where nothing is asked of the visitor -->
+    <footer id="plans">
+      <svg viewBox="-10 30 230 160" aria-hidden="true" data-mascot="rest"><use href="#pose-rest"/></svg>
+      <p><b>Rest days count too.</b> Pebble is free for three habits. Plus adds more for €2.99 a month.</p>
+    </footer>
+  </body>
+</html>

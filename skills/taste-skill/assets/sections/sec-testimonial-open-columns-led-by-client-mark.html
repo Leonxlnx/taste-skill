@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-testimonial-open-columns-led-by-client-mark</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-testimonial-open-columns-led-by-client-mark: a heading, then three customers' sentences side by side with no cards and no rules, held
+   by space and by shared rows: each column opens with the customer's plain one-colour mark and name, then the
+   sentence at lead size, then who said it, level across the row. The mark leads, so a reader sees three companies
+   before three quotes. On a phone the columns stack with the mark beside the name. For software and services whose
+   customers' names carry weight. */
+[data-pattern="sec-testimonial-open-columns-led-by-client-mark"] {
+  & h2 { max-width: 14ch; margin-bottom: var(--head-gap); }
+  & .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; column-gap: var(--s-7); row-gap: var(--s-6); margin: 0; padding: 0; list-style: none; }
+  & .cols > li { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+  & .client { display: flex; align-items: center; gap: var(--s-3); font-weight: 500; min-height: 32px; }
+  & .client svg { flex: none; width: 28px; height: 28px; fill: currentColor; }
+  & blockquote { margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; text-wrap: pretty; max-width: 30ch; }
+  & .who { color: var(--muted); font-size: var(--t-small); }
+  & .who b { display: block; color: var(--ink); font-weight: 500; font-size: var(--t-body); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-testimonial-open-columns-led-by-client-mark"] .cols { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--s-8); }
+  [data-pattern="sec-testimonial-open-columns-led-by-client-mark"] .cols > li { grid-template-rows: none; grid-row: auto; row-gap: var(--s-4); }
+  [data-pattern="sec-testimonial-open-columns-led-by-client-mark"] blockquote { max-width: 40ch; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="customers" data-pattern="sec-testimonial-open-columns-led-by-client-mark" class="brand-sw ground-base">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="s10-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="s10-ring" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></symbol>
+    <symbol id="s10-square" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/></symbol>
+    <symbol id="s10-tri" viewBox="0 0 24 24"><path d="M12 3 22 21H2Z"/></symbol>
+    <symbol id="s10-half" viewBox="0 0 24 24"><path d="M2 14a10 10 0 0 1 20 0Z"/><rect x="2" y="17" width="20" height="3" rx="1.5"/></symbol>
+    <symbol id="s10-bars" viewBox="0 0 24 24"><rect x="3" y="12" width="5" height="9" rx="1.5"/><rect x="9.5" y="7" width="5" height="14" rx="1.5"/><rect x="16" y="3" width="5" height="18" rx="1.5"/></symbol>
+    <symbol id="s10-diamond" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z"/></symbol>
+    <symbol id="s10-quarter" viewBox="0 0 24 24"><path d="M3 21V3a18 18 0 0 1 18 18Z"/></symbol>
+    <symbol id="s10-pair" viewBox="0 0 24 24"><circle cx="8" cy="12" r="6"/><circle cx="17" cy="12" r="5"/></symbol>
+    <symbol id="s10-cross" viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7Z"/></symbol>
+    <symbol id="s10-arch" viewBox="0 0 24 24"><path d="M3 21v-9a9 9 0 0 1 18 0v9h-6v-9a3 3 0 0 0-6 0v9Z"/></symbol>
+    <symbol id="s10-steps" viewBox="0 0 24 24"><path d="M2 21v-6h6V9h6V3h8v18Z"/></symbol>
+  </svg>
+  <div class="wrap">
+    <h2 data-reveal="lines">Three teams, one year in</h2>
+    <ul class="cols" data-reveal="stagger">
+      <li><p class="client"><svg aria-hidden="true"><use href="#s10-diamond"/></svg>Halden Freight</p><blockquote>“We close in three days now. The auditors asked what changed.”</blockquote><p class="who"><b>Marta Lindqvist</b>Group controller</p></li>
+      <li><p class="client"><svg aria-hidden="true"><use href="#s10-arch"/></svg>Kestrel Dental</p><blockquote>“Fourteen clinics on one ledger, and I stopped chasing receipts in the second week.”</blockquote><p class="who"><b>Owen Brandt</b>Finance lead</p></li>
+      <li><p class="client"><svg aria-hidden="true"><use href="#s10-steps"/></svg>Tallyhouse</p><blockquote>“Our bookkeeper took a real holiday in December. That had never happened.”</blockquote><p class="who"><b>Sana Mirza</b>Founder</p></li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

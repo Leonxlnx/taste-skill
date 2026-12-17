@@ -1,0 +1,8 @@
+/* @fontsource-variable/familjen-grotesk 5.3.1, familjen-grotesk-latin-wght-normal.woff2. See OFL.txt. */
+@font-face {
+  font-family: "Familjen Grotesk";
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("./latin.woff2") format("woff2");
+}

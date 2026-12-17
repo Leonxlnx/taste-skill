@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-faq-vertical-tabs-photo-answer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-faq-vertical-tabs-photo-answer: what happens next, one step at a time. A centred heading and one line, then one
+   row on the 12 columns: a vertical list of tabs on columns 1 to 3 set in the display face (the open one in full ink and underlined, the rest
+   quiet), and
+   on 4 to 12 the open tab's panel: a tinted answer card (4 to 8) with the question, the answer and two facts, beside
+   its photograph (9 to 12, square). Arrow keys, Home and End move between the tabs; the new panel fades in (180ms).
+   Without script the tab list stays hidden and every panel shows, one under the other, each with its own question
+   and photograph. Under 1024 the tabs become one row of buttons (two by two on a phone) over the panel, the card
+   above the photograph on a phone. */
+[data-pattern="sec-faq-vertical-tabs-photo-answer"] {
+  & .head { display: grid; justify-items: center; text-align: center; gap: var(--s-4); margin-bottom: var(--head-gap); }
+  & .head h2 { max-width: 16ch; }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 52ch; text-wrap: balance; }
+  & .row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .qtabs { display: none; grid-column: 1 / span 3; flex-direction: column; align-items: start; gap: var(--s-2); }
+  &[data-ready] .qtabs { display: flex; }
+  & .qtab { display: inline-flex; align-items: center; min-height: 48px; padding: 0; border: 0; background: none; color: var(--muted); font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(20px, .6vw + 16px, 24px); line-height: 1.2; letter-spacing: -.01em; text-align: left; cursor: pointer; text-decoration: underline 2px; text-decoration-color: transparent; text-underline-offset: 8px; transition: color var(--m-state) var(--m-ease), text-decoration-color var(--m-state) var(--m-ease); }
+  & .qtab:hover { color: var(--ink); }
+  & .qtab[aria-selected="true"] { color: var(--ink); text-decoration-color: currentColor; }
+  & .panels { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-8); min-width: 0; }
+  &[data-ready] .panels { grid-column: 4 / -1; }
+  &[data-ready] .panel:not([hidden]) { animation: vt-in 180ms var(--m-soft-ease); }
+  & .panel { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: var(--gutter); align-items: stretch; min-width: 0; }
+  &:not([data-ready]) .panel { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  &:not([data-ready]) .card { grid-column: 4 / span 5; }
+  & .card { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: var(--s-4); padding: 40px; background: var(--surface); border-radius: var(--r-md); min-width: 0; }
+  & .card h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(24px, .8vw + 18px, 30px); line-height: 1.2; letter-spacing: -.012em; max-width: 18ch; }
+  & .card p { color: var(--muted); font-size: var(--t-lead); max-width: 36ch; }
+  & .facts { margin: auto 0 0; padding-top: var(--s-5); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); align-items: start; }
+  & .facts div { display: grid; gap: var(--s-1); align-content: start; }
+  & .facts dt { color: var(--muted); font-size: var(--t-small); }
+  & .facts dd { margin: 0; font-weight: 500; }
+  & .panel figure { grid-column: span 4; margin: 0; min-height: 320px; border-radius: var(--r-md); overflow: hidden; min-width: 0; }
+  & .panel figure img { width: 100%; height: 100%; object-fit: cover; }
+}
+@keyframes vt-in { from { opacity: 0; } }
+@media (max-width: 1023px) {
+  [data-pattern="sec-faq-vertical-tabs-photo-answer"] {
+    &[data-ready] .qtabs { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; gap: var(--s-2) var(--s-6); margin-bottom: var(--s-5); }
+    &[data-ready] .panels { grid-column: 1 / -1; }
+    & .panel, &:not([data-ready]) .panel { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    & .card, &:not([data-ready]) .card { grid-column: 1 / span 6; padding: 32px; }
+    & .panel figure { grid-column: 7 / -1; aspect-ratio: auto; min-height: 100%; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-faq-vertical-tabs-photo-answer"] {
+    &[data-ready] .qtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s-4); }
+    & .qtab { font-size: 19px; min-height: 48px; }
+    & .card, &:not([data-ready]) .card { grid-column: 1 / -1; padding: 28px 24px; }
+    & .panel figure { grid-column: 1 / -1; aspect-ratio: 3 / 2; min-height: 0; }
+    & .panels { gap: var(--s-7); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sec-faq-vertical-tabs-photo-answer"] .panel { animation: none !important; }
+  [data-pattern="sec-faq-vertical-tabs-photo-answer"] .qtab { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-faq-vertical-tabs-photo-answer" data-align="centre" class="brand-service ground-base">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Your first visit, step by step</h2>
+      <p data-reveal="up">Four questions new patients ask before they book.</p>
+    </div>
+    <div class="row">
+      <div class="qtabs" role="tablist" aria-label="Your first visit" aria-orientation="vertical" data-reveal="stagger">
+        <button class="qtab" role="tab" id="vt-t1" aria-controls="vt-p1" aria-selected="true">Before you come</button>
+        <button class="qtab" role="tab" id="vt-t2" aria-controls="vt-p2" aria-selected="false" tabindex="-1">The check-up</button>
+        <button class="qtab" role="tab" id="vt-t3" aria-controls="vt-p3" aria-selected="false" tabindex="-1">The clean</button>
+        <button class="qtab" role="tab" id="vt-t4" aria-controls="vt-p4" aria-selected="false" tabindex="-1">Your plan</button>
+      </div>
+      <div class="panels" data-reveal="up">
+        <div class="panel" role="tabpanel" id="vt-p1" aria-labelledby="vt-t1" data-faq-item>
+          <div class="card"><h3>What should I bring?</h3><p>Your card and a list of any medicines you take. If another dentist has X-rays from the last two years, we ask for them so you need fewer.</p>
+            <dl class="facts"><div><dt>Arrive</dt><dd>10 minutes early</dd></div><div><dt>Parking</dt><dd>Two bays at the door</dd></div></dl></div>
+          <figure><img src="../photos/img/m62051209-1200.webp" alt="A dental chair and lamp in a bright white treatment room" loading="lazy"></figure>
+        </div>
+        <div class="panel" role="tabpanel" id="vt-p2" aria-labelledby="vt-t2" data-faq-item>
+          <div class="card"><h3>What happens in the chair?</h3><p>We look at every tooth and the gums, take two small X-rays and show you each picture on the screen beside you. Nothing is done without asking first.</p>
+            <dl class="facts"><div><dt>Takes</dt><dd>40 minutes</dd></div><div><dt>Costs</dt><dd>€85, most plans pay</dd></div></dl></div>
+          <figure><img src="../photos/img/m90162760-1200.webp" alt="Dental instruments laid out on a blue cloth" loading="lazy"></figure>
+        </div>
+        <div class="panel" role="tabpanel" id="vt-p3" aria-labelledby="vt-t3" data-faq-item>
+          <div class="card"><h3>Does the clean hurt?</h3><p>Most people feel scraping, not pain. If your gums are tender we numb them first; say stop at any point and we stop.</p>
+            <dl class="facts"><div><dt>Takes</dt><dd>30 minutes</dd></div><div><dt>Costs</dt><dd>€70</dd></div></dl></div>
+          <figure><img src="../photos/img/m62130887-1200.webp" alt="Dental instruments on a white tray beside a window" loading="lazy"></figure>
+        </div>
+        <div class="panel" role="tabpanel" id="vt-p4" aria-labelledby="vt-t4" data-faq-item>
+          <div class="card"><h3>What if I need more work?</h3><p>You go home with a written plan, a price for each step and the order we suggest. Take it away, ask a second dentist, decide later.</p>
+            <dl class="facts"><div><dt>Plan</dt><dd>By email the same day</dd></div><div><dt>Valid</dt><dd>Six months</dd></div></dl></div>
+          <figure><img src="../photos/img/m62359936-1200.webp" alt="Hands pointing a probe at a model of teeth with an implant" loading="lazy"></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">
+for (const root of document.querySelectorAll('[data-pattern="sec-faq-vertical-tabs-photo-answer"]')) {
+  const tabs = [...root.querySelectorAll('[role="tab"]')];
+  const show = (tab, focus) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      root.querySelector('#' + t.getAttribute('aria-controls')).hidden = !on;
+    }
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t));
+    t.addEventListener('keydown', (e) => {
+      const go = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (go === undefined) return;
+      e.preventDefault();
+      show(tabs[(go + tabs.length) % tabs.length], true);
+    });
+  });
+  for (const p of root.querySelectorAll('[role="tabpanel"]')) p.tabIndex = 0;
+  root.setAttribute('data-ready', '');
+  show(tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0]);
+}
+</script>
+</body>
+</html>

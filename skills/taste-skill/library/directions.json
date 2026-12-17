@@ -1,0 +1,590 @@
+{
+  "product": [
+    {
+      "id": "consequence",
+      "cues": ["lamp", "dimmer", "dimmable", "shadows", "torch", "flashlight", "lighting", "projector", "leuchte", "lampe", "licht", "lights", "reading light", "light source", "brightness", "dimming", "lampen", "beleuchtung", "wall light", "ceiling light", "floor light"],
+      "join": "Trace light across a change of surface.",
+      "idea": "Light a detail buyers read or distinguish. Adjust the light up close.",
+      "test": "Hide the value. Check detail and falloff at high power."
+    },
+    {
+      "id": "cut",
+      "cues": ["machined", "cast", "carved", "milled", "engraved", "moulded", "molded", "single block", "bent", "gefräst", "gegossen", "gebogen", "gebogener", "geschnitzt"],
+      "join": "Match the tool mark to its opening.",
+      "idea": "Trace the cut. Use the space it leaves.",
+      "test": "Check against a source. Keep solids intact."
+    },
+    {
+      "id": "finish",
+      "cues": ["finish", "finishes", "colours", "colors", "variants", "swatches", "farben", "fabrics", "textiles", "finishing", "colourways", "colorways", "colour", "color", "oberfläche", "farbauswahl"],
+      "join": "Vary the finish under one light.",
+      "idea": "Switch finishes under fixed light at one angle.",
+      "test": "Keep controls close. Carry the chosen finish through the next action."
+    },
+    {
+      "id": "publication",
+      "cues": ["magazine", "magazines", "photobook", "book", "books", "monograph", "zine", "hardcover", "paperback", "print publication", "magazin", "heft", "buch", "bildband", "zeitschrift"],
+      "join": "Repeat a cover detail inside. Keep page order and gutter.",
+      "idea": "Start on a passage. Keep proportions. Save the page.",
+      "test": "Check phone edges. Without pages use verified contents and credits only."
+    },
+    {
+      "id": "output",
+      "cues": ["camera", "pencil", "audio", "instrument", "speaker", "headphones", "microphone", "lens", "film", "printer", "synthesizer", "recorder", "drucker", "kamera", "kopfhörer"],
+      "join": "Show output at real size by the control.",
+      "idea": "Show a real sample. Vary one setting.",
+      "test": "Compare settings on one input. Never fake evidence."
+    },
+    {
+      "id": "fit",
+      "cues": ["fit", "ergonomic", "size", "pocket", "carry", "wearable", "clothing", "footwear", "sizes", "shoe", "shoes", "sizing", "trainers", "sneaker", "sneakers", "knitwear", "backpack", "portable", "tragbar", "größen", "größe", "jacke", "schuhe", "schuh", "laufschuhe", "kleidung", "rucksack"],
+      "join": "Keep contact visible as scale changes.",
+      "idea": "Show fit against a familiar object.",
+      "test": "Check scale on phones and at a new angle."
+    },
+    {
+      "id": "opening",
+      "cues": ["folds", "folding", "hinge", "articulated", "modular", "reversible", "assembly", "mounting", "stacked", "foldable", "expandable", "aufklappbar", "klappbar", "klappmöbel", "falten", "scharnier", "montage"],
+      "join": "Fix the joint. Clear its path.",
+      "idea": "Hold the pivot. Move words clear of the arc.",
+      "test": "Test both ends by touch and keyboard."
+    },
+    {
+      "id": "collection",
+      "cues": ["collection", "catalog", "catalogue", "assortment", "editions", "kollektion", "sortiment", "product line", "collection of", "styles", "online shop", "product range"],
+      "join": "Show the closest pair at one scale.",
+      "idea": "Sort by a visible difference. Spotlight the exception.",
+      "test": "Restore item, choices and position."
+    },
+    {
+      "id": "wear",
+      "cues": ["repair", "replace", "refill", "restore", "patina", "second hand", "refurbished", "renewable", "repairable", "recycled", "gebraucht", "reparatur", "ersatzteile", "ersetzen", "nachfüllen"],
+      "join": "Show replaceable parts where wear starts.",
+      "idea": "Move from new to first wear. Show care there.",
+      "test": "Verify terms. Never infer lifespan from material."
+    },
+    {
+      "id": "pair",
+      "cues": ["bundle", "set of", "compatible", "accessories", "pairs with", "kit", "accessory", "system of", "zubehör"],
+      "join": "Test compatibility at the joint.",
+      "idea": "Connect the parts. Show any mismatch.",
+      "test": "Can buyers spot extra costs?"
+    },
+    {
+      "id": "environment",
+      "cues": [],
+      "idea": "Show the moment before use. Add a scale cue.",
+      "test": "Ground it on a real working surface."
+    },
+    {
+      "id": "outline",
+      "cues": [],
+      "idea": "Fit buying options to the outline. Shift on use.",
+      "test": "Show it whole on phones too."
+    },
+    {
+      "id": "objection",
+      "cues": [],
+      "idea": "Let the item settle a doubt. Group price and terms.",
+      "test": "Hide the words. Still clear?"
+    }
+  ],
+  "software": [
+    {
+      "id": "time-cost",
+      "cues": ["latency", "slow", "delay", "bottleneck", "trace", "tracing", "debugging", "profiling", "queue", "wartezeit", "langsam", "queues", "spans", "span", "slowest", "traces", "debug", "profiling tool", "opentelemetry", "latenz", "wartezeiten", "request timing", "request tracer", "distributed tracer", "web profiler", "trace viewer", "trace explorer", "langsame anfragen", "bottlenecks", "verzögerungen"],
+      "join": "Draw waits to scale.",
+      "idea": "Name what you diagnose. Show who waits for what. Reach the cause in one step.",
+      "test": "Check units and elapsed time. Which overlaps delay the result?"
+    },
+    {
+      "id": "before-after",
+      "cues": ["converts", "convert", "transform", "compress", "generate", "translate", "import", "migrate", "rewrite", "transcribe", "transcript", "dictation", "export", "übersetzen", "umwandeln", "transcription", "translation", "format conversion", "transforms", "migration", "subtitles", "untertitel", "subtitle timing", "umrechnen", "zusammenführen", "konvertieren", "converting"],
+      "join": "Hold one input still.",
+      "idea": "Keep the original. Align a surviving detail.",
+      "test": "Check losses. Label samples, costs and limits."
+    },
+    {
+      "id": "handoff",
+      "cues": ["collaboration", "assign", "review", "approve", "comment", "roles", "handoff", "feedback", "stakeholders", "freigabe", "gemeinsam", "handover", "collaborate", "reviews", "collaborative", "approval", "shared workspace", "shift swap", "swap shifts", "shift swaps", "schichttausch", "schichten tauschen"],
+      "join": "Show when work changes hands.",
+      "idea": "Carry the request into the next person’s view. Keep it visible to both.",
+      "test": "Hide faces. Who acts next? What does the sender see?"
+    },
+    {
+      "id": "command",
+      "cues": ["keyboard", "command", "terminal", "cli", "command line", "shortcut", "hotkey", "launcher", "tastatur", "befehl", "command palette", "shortcuts", "commands", "tastenkürzel", "konsole"],
+      "join": "Run one verified command.",
+      "idea": "Try one action. Update as they type.",
+      "test": "Test keys and mouse. Copy verified commands only. Never change a visitor’s device."
+    },
+    {
+      "id": "search",
+      "cues": ["search", "query", "lookup", "catalog", "knowledge", "archive", "suche", "durchsuchen", "filters", "searchable", "retrieval", "indexing", "suchfunktion", "suchmaschine"],
+      "join": "Track one word into its source.",
+      "idea": "Try a real query. Show enough text to judge the match.",
+      "test": "Try a missing fact about a known item. Scripted answers must match the whole question. Keep the query editable."
+    },
+    {
+      "id": "canvas",
+      "cues": ["canvas", "prototype", "draw", "editor", "storyboard", "video editing", "design tool", "diagram", "sketch", "schneiden", "zeichnen", "prototyping", "drawing", "editing", "bearbeiten", "bearbeitung", "entwerfen"],
+      "join": "Align text with the moving edge.",
+      "idea": "Edit in place. Crop tools before shrinking work.",
+      "test": "Check handles and result without hover."
+    },
+    {
+      "id": "trigger",
+      "cues": ["workflow", "automation", "trigger", "schedule", "automates", "recurring", "webhook", "webhooks", "webhook inspector", "webhook delivery", "delivery history", "event delivery", "pipeline", "sync", "automatisierung", "zeitplan", "integrations", "automate", "connectors"],
+      "join": "Pause before it runs.",
+      "idea": "Trace one event. Separate attempts from outcomes.",
+      "test": "Keep input. What changed? What’s pending?"
+    },
+    {
+      "id": "decision",
+      "cues": ["analytics", "insights", "monitor", "metrics", "reporting", "forecasts", "anomaly", "usage", "trends", "observability", "reports", "statistik", "auswertung", "auswerten", "metriken"],
+      "join": "Trace a choice to one outlier.",
+      "idea": "Start with a decision. Open an odd value to see its source.",
+      "test": "Check units and range. Do rows explain it?"
+    },
+    {
+      "id": "history",
+      "cues": ["history", "revisions", "undo", "diff", "snapshots", "versions", "versioning", "änderungen", "verlauf", "version control", "revision", "compare edits", "version history", "changelog", "rollback"],
+      "join": "Align unchanged parts.",
+      "idea": "Enlarge one subtle edit in place. Give a way back.",
+      "test": "Visible in a still and in gray?"
+    },
+    {
+      "id": "first-result",
+      "cues": [],
+      "idea": "Show a beginner’s first result beside the last step.",
+      "test": "Are purpose and first step clear at the end?"
+    },
+    {
+      "id": "alternative",
+      "cues": [],
+      "idea": "Replace one old step with its result.",
+      "test": "Never invent competitors, gains or time saved."
+    },
+    {
+      "id": "focus",
+      "cues": [],
+      "idea": "Follow one named item to a specialist detail. Keep it legible.",
+      "test": "Reflow for phones. Keep content, selection and focus."
+    }
+  ],
+  "portfolio": [
+    {
+      "id": "commission",
+      "cues": ["commissions", "commissioned", "commercial", "campaigns", "identity", "branding", "auftrag", "kunden", "brand identity", "client work", "client projects", "studio work", "visual identity"],
+      "makers": ["art director", "graphic designer", "graphic designers", "exhibition design", "art direction", "brand designer", "visual identity designer", "grafikdesigner", "grafikdesignerin", "grafikdesign", "kommunikationsdesign"],
+      "join": "Show the maker's detail in use.",
+      "idea": "Follow one design decision from the brief to its smallest use.",
+      "test": "Can clients see who did what and ask for similar work?"
+    },
+    {
+      "id": "contact-sheet",
+      "cues": ["photograph", "photographs", "portrait", "documentary", "prints", "portraits", "photos", "photo essay", "photo essays", "fotoessay", "fotoreportage", "fotoreportagen", "fotografien", "porträt", "porträts"],
+      "makers": ["photographer", "photographers", "photography", "fotograf", "fotografin", "fotografie", "architekturfotograf", "architekturfotografin", "reportagefotograf", "reportagefotografin"],
+      "join": "Join shots along one edge. Keep whole views close.",
+      "idea": "Build out to a comparison. Keep proportions.",
+      "test": "Check phone crops. Restore position on close."
+    },
+    {
+      "id": "built",
+      "cues": ["architecture", "buildings", "interiors", "public space", "architects office", "architektur", "gebäude"],
+      "makers": ["architect", "architects", "architekt", "architekten", "architekturbüro", "architektin", "architektinnen", "architectural practice", "architectural studio", "architectural models", "architectural drawings", "landscape design", "landschaftsarchitektur", "landschaftsarchitekt", "landschaftsarchitektin"],
+      "join": "Keep the door in sight.",
+      "idea": "Approach from the site to a door to a detail someone touches.",
+      "test": "Trace one room. Credit the team. Separate plans from built work.",
+      "studies": [
+        {
+          "key": "section",
+          "test": "Without plans or images, draw a section through one activity at human scale. Label it a study. Avoid claims about the real building."
+        },
+        {
+          "key": "route",
+          "test": "Without plans or images, trace a visitor through a sunlit, open-top scale model. Label it a study of use. Avoid claims about the site."
+        },
+        {
+          "key": "meeting",
+          "study": "Show one space from opposite sides. Put names along the join. Let visitors slide it.",
+          "idea": "Show how two people with conflicting needs share a room. Check both sides.",
+          "test": "Without images, draw from both eye heights in the same light. Label both as studies. Never imply built work."
+        },
+        {
+          "key": "light",
+          "study": "Reveal two uses of one room at different hours with a moving edge of light.",
+          "idea": "Follow the people behind one daily change of use.",
+          "test": "Without plans or images, draw a study of changing occupancy from one viewpoint. Label it illustrative. Avoid daylight claims."
+        },
+        {
+          "key": "joint",
+          "study": "Let the join between materials divide the page. Pull back to the whole project.",
+          "idea": "Follow one joint to its effect on a person. Show why it matters at both distances.",
+          "test": "Without plans or images, draw a detail study that comes apart. Label it a proposal. Never imply built work."
+        },
+        {
+          "key": "arrival",
+          "study": "Enter at eye level. Frame the name in an opening. Move through to the room.",
+          "idea": "Give a first visitor a reason to be here. Show how the design helps them find their way.",
+          "test": "Without plans or images, layer openings in one material for depth. Label it a wayfinding study. Never imply built work."
+        }
+      ]
+    },
+    {
+      "id": "listening",
+      "cues": ["audio", "music", "sound", "field recordings", "recordings", "podcasts", "klang", "musik", "hörspiel", "songs"],
+      "makers": ["composer", "sound designer", "sound design", "sounddesign", "komponist", "komponistin", "music producer", "musician", "tonmeister", "tonmeisterin", "sound engineer"],
+      "join": "Change scenes on a beat. Hold the playhead.",
+      "idea": "Show the scene the sound was made for. Change it on one beat. Save waveforms for seeking.",
+      "test": "Start silent. Check sync after seeking or switching layers."
+    },
+    {
+      "id": "reel",
+      "cues": ["reel", "film", "animation", "motion", "moving image", "shorts", "video", "films", "directing", "short film", "short films", "documentary film", "documentary films"],
+      "makers": ["film director", "filmmaker", "filmmakers", "animator", "showreel", "cinematography", "regie", "music videos", "film production", "film editor", "motion designer"],
+      "join": "Match the last cut to the next view.",
+      "idea": "Open on the best frame. Cut between works. Allow pause, seek and a jump to credits.",
+      "test": "Check stills. Sound on request. Allow skips."
+    },
+    {
+      "id": "archive",
+      "cues": ["years", "archive", "retrospective", "collection", "index", "catalog", "catalogue", "many projects", "directory", "database", "archiv", "jahre"],
+      "join": "Keep proportions and nearby works.",
+      "idea": "Sort by a detail clients remember. Show range. Open a rare piece in place.",
+      "test": "Find a job, try its neighbor and return. Keep filters and position."
+    },
+    {
+      "id": "process",
+      "cues": ["draft", "drafts", "sketch", "sketches", "process", "research", "concept", "iterations", "prototype", "case study", "collaboration", "prozess", "entwurf"],
+      "join": "Align one detail across stages.",
+      "idea": "Show the finish. Reveal an earlier state of one detail in place.",
+      "test": "Can a client see why the edit mattered?"
+    },
+    {
+      "id": "wayfinding",
+      "cues": ["wayfinding", "signage", "draw signs", "design signs", "designs signs", "signs for public places", "public signs", "sign systems", "directional signs", "environmental graphics", "beschilderung", "leitsystem", "leitsysteme", "wegeleitung"],
+      "makers": ["wayfinding designer", "wayfinding studio", "sign designer", "sign designers", "designer of signs", "sign design", "signaletik"],
+      "join": "Read the sign at the first turn.",
+      "idea": "Start at eye level. Follow one mark on a sign to the next turn.",
+      "test": "Can you get there? Read the smallest sign on a phone."
+    },
+    {
+      "id": "specimen",
+      "cues": ["typeface", "typography", "letterforms", "font", "foundry", "fonts", "schrift", "typografie"],
+      "makers": ["lettering", "type design", "type designer", "type foundry", "schriftgestalter"],
+      "join": "Align one letter at two sizes.",
+      "idea": "Start on a letter. Pull back to its place in a common word.",
+      "test": "Test a long name, punctuation, missing glyphs, touch and keys."
+    },
+    {
+      "id": "sequence",
+      "cues": ["publishing", "book", "books", "spreads", "foldout", "editorial", "magazines", "magazine", "print", "illustration", "zine", "editions", "publishing house", "verlag", "buch", "posters", "album covers", "folded invitations", "gatefold", "leporello", "faltkarten", "bücher", "bildstrecke", "bildstrecken", "plakate"],
+      "makers": ["illustrator", "illustrators", "illustratorin", "book designer", "editorial designer", "print studio", "book design", "paper engineer", "paper engineers", "paper engineering", "papierdesignerin", "buchgestalter", "buchgestalterin", "picture editor", "photo editor", "bildredaktion", "bildredakteurin", "bildredakteur"],
+      "join": "Follow a line into the next work.",
+      "idea": "Turn around one fixed edge. Let the next image change how you read the first.",
+      "test": "Keep credits with each piece as the pair stacks.",
+      "fold": {
+        "idea": "Keep the crease fixed. Reveal the inside in reading order. Make the fold do a job.",
+        "test": "Can the sheet close? Check both sides, sizes and type near the fold."
+      }
+    },
+    {
+      "id": "evidence",
+      "cues": ["ux", "user experience", "interface", "interaction", "software", "produktdesign", "app design", "ui ux", "user research", "ui design", "case studies"],
+      "makers": ["product designer", "ux designer", "app designer", "developer", "product design", "produktdesigner", "produktdesignerin"],
+      "join": "Track one item through the edit. Credit the role.",
+      "idea": "Show a decision and its effect. Let visitors try the change.",
+      "test": "Is the edit visible? Verify claims."
+    },
+    {
+      "id": "distance",
+      "cues": [],
+      "idea": "Show range. Move in close enough to judge one finish.",
+      "test": "Reach the next project without guessing a gesture."
+    },
+    {
+      "id": "argument",
+      "cues": [],
+      "idea": "Lead with work that earns the next job. Then show another skill.",
+      "test": "Is the trade clear from the work?"
+    },
+    {
+      "id": "credit",
+      "cues": [],
+      "idea": "Show the best work with roles and contact in reach.",
+      "test": "Is the role clear? Never guess a credit."
+    }
+  ],
+  "dashboard": [
+    {
+      "id": "triage",
+      "cues": ["inbox", "tickets", "queue", "priority", "triage", "requests", "support", "resolve", "incoming", "complaints", "incidents", "posteingang", "warteschlange", "anfragen", "meldungen", "supportfälle"],
+      "join": "Act on urgent items in place.",
+      "idea": "Act on the urgent item. Show the cost of waiting.",
+      "test": "Try the last filtered item. Update counts and focus. Allow undo."
+    },
+    {
+      "id": "investigate",
+      "cues": ["analytics", "conversion", "retention", "engagement", "audience", "traffic", "usage", "anomalies", "anomaly", "metrics", "sources", "trend", "insights", "completion rate", "completion rates", "readership", "readers", "traffic sources", "audience growth", "funnel", "funnel analysis", "conversion rate", "conversion rates", "besucher", "analyse", "abschlussrate", "verkaufszahlen", "auswerten", "zugriffe", "besucherzahlen", "lesedauer", "statistik"],
+      "join": "Keep the period in view.",
+      "idea": "Show both counts behind a rate. Compare volume or mix over matching periods.",
+      "test": "Filter both periods. Check axes, units, denominator and empty groups. Never infer cause."
+    },
+    {
+      "id": "resource",
+      "cues": ["shifts", "timetable", "capacity", "availability", "scheduling", "schedule", "reservations", "bookings", "slots", "calendar", "assignments", "appointments", "planung", "buchungen", "kalender", "termine", "terminplan", "tagesplan", "schichtplan", "raumbelegung", "umbuchen", "reschedule", "rescheduling", "reservierungen", "raumreservierungen", "dienstplan", "schichten", "belegungsplan"],
+      "join": "Line up conflict and next gap.",
+      "idea": "Preview conflicts on every affected schedule before confirming.",
+      "test": "Try overlap, adjacent slots and day end. Keep day and resource on phones. Support keys."
+    },
+    {
+      "id": "allocation",
+      "cues": ["stock", "inventory", "supplies", "paper supply", "shared supply", "shared capacity", "limited seats", "shared equipment", "limited resources", "bestand", "vorrat", "kontingent", "materialbestand"],
+      "actions": ["allocate", "allocating", "allocation", "reserve", "waitlist", "waiting list", "queue", "queued", "priority", "priorities", "prioritize", "prioritise", "job order", "reorder jobs", "zuteilen", "verteilen", "reservieren", "warteliste", "warteschlange", "reihenfolge", "priorität"],
+      "join": "Show claims beside shares.",
+      "idea": "Show shares and balance. Separate approval and fit from supply. Preview losses.",
+      "test": "Try exact fit and one unit short. Reorder. Recalculate from stock. Undo. Check focus and totals."
+    },
+    {
+      "id": "reconcile",
+      "cues": ["invoice", "invoices", "transactions", "ledger", "expenses", "balance", "statements", "billing", "payouts", "orders", "stock", "inventory", "fulfillment", "rechnungen", "bestand", "rechnung", "zahlungen", "bestellungen", "ausgaben", "transaktionen", "abgleichen"],
+      "join": "Trace gaps. Balance filtered totals.",
+      "idea": "Align records by ID and unit. Preview totals.",
+      "test": "Trace sums to rows. Distinguish zero, missing and pending. Never add unlike units."
+    },
+    {
+      "id": "map",
+      "cues": ["map", "routes", "locations", "dispatch", "delivery", "fleet", "karte", "standorte", "routen", "geographic", "maps", "route", "geography", "regional map"],
+      "join": "Match map and list actions.",
+      "idea": "Link place, record and action. Give location source and time.",
+      "test": "Find each point by list or search. Missing coordinates? List places in order."
+    },
+    {
+      "id": "live",
+      "cues": ["monitoring", "uptime", "telemetry", "latency", "alerts", "sensor", "incident", "logs", "observability", "ausfälle", "überwachung", "realtime", "real time", "sensors", "outages", "alert", "system status", "service health", "systemstatus", "störungen"],
+      "join": "Keep controls still on refresh.",
+      "idea": "Align signals in time. Keep readings during refresh.",
+      "test": "Check age and units. Hold the interval. Distinguish missing from healthy."
+    },
+    {
+      "id": "board",
+      "cues": ["tasks", "sprint", "backlog", "kanban", "project", "projects", "kanban board", "dependencies", "milestone", "roadmap", "issues", "projekte", "aufgaben", "sprints", "projektplan", "aufgabe"],
+      "join": "Keep blocked work visible during repair.",
+      "idea": "Group by action. Show owner, blocker and who can clear it.",
+      "test": "Move by key. Check counts, filters and focus on both sides."
+    },
+    {
+      "id": "review",
+      "cues": ["review", "approve", "proof", "audit", "approval", "feedback", "moderation", "revision", "freigabe", "prüfung", "approvals", "reviewing", "proofs", "moderate", "versions", "revisions", "versionen", "korrektur", "überarbeitung", "freigeben", "genehmigen", "kommentare"],
+      "join": "Restore selection and comments.",
+      "idea": "Show changes on the work. Group version, author, decision and recovery.",
+      "test": "Switch items. Check action and comments on the right version."
+    },
+    {
+      "id": "relationships",
+      "cues": ["contacts", "leads", "crm", "pipeline", "deals", "kontakte", "kunden", "contact list", "customer profiles", "customers list", "account history", "customer relationships", "sales", "lead management"],
+      "join": "Keep the contact in view.",
+      "idea": "Link organization, contact and activity. Show the next action.",
+      "test": "Switch filtered records. Check timeline, action target, notes and return."
+    },
+    {
+      "id": "preferences",
+      "cues": ["settings", "settings page", "settings panel", "settings screen", "settings for", "account settings", "project settings", "alert settings", "notification settings", "notification preferences", "account preferences", "email preferences", "workspace preferences", "user preferences", "personal preferences", "notification rules", "alert preferences", "notification defaults", "alert rules", "alert overrides", "einstellungen", "einstellungen für", "benachrichtigungseinstellungen", "voreinstellungen", "standardwerte"],
+      "join": "Show the rule and who it affects.",
+      "idea": "Show who a value affects and where it came from. Allow reset.",
+      "test": "Revisit saved and blocked choices. For defaults, change one twice. Check all exceptions."
+    },
+    {
+      "id": "scope",
+      "cues": [],
+      "idea": "Group by effect. Keep actions local and filters visible.",
+      "test": "Change scope twice. Clear stale selections only. Allow reset at zero."
+    },
+    {
+      "id": "repeat",
+      "cues": [],
+      "idea": "Open mid-task. Match layout and tab order to the work. Flag exceptions.",
+      "test": "Repeat three times. Cut detours. Keep the next target stable."
+    },
+    {
+      "id": "detail",
+      "cues": [],
+      "idea": "Repeat an identifier in list and detail. Save room for the decision.",
+      "test": "Open by key. Edit or cancel. Restore focus, sort, filter and scroll. Repeat on mobile."
+    }
+  ],
+  "place": [
+    {
+      "id": "threshold",
+      "cues": ["interior", "interiors", "restaurant", "cafe", "bakery", "room", "rooms", "hotel", "gallery", "workshop", "café", "zimmer", "räume"],
+      "join": "Join views at a real entrance.",
+      "idea": "Follow an edge from the entrance to a reason to come inside. Without real views, start with the visit.",
+      "test": "Check place, season and scale. Never invent a view."
+    },
+    {
+      "id": "menu",
+      "cues": ["menu", "ingredients", "seasonal", "dishes", "kitchen", "bakery", "specials", "produce", "makers", "bread", "lunch", "speisekarte", "küche", "bäckerei", "speisekarten", "menü", "brote"],
+      "join": "Price each choice at the counter.",
+      "idea": "Move close to a local product. Show what goes with it. Price both.",
+      "test": "Can a newcomer choose and plan a visit?"
+    },
+    {
+      "id": "calendar",
+      "cues": ["festival", "events", "exhibition", "performances", "program", "programme", "concert", "talks", "schedule", "workshops", "conference", "event dates", "dates", "termine", "veranstaltungen", "programm", "ausstellung", "concerts", "konzerte", "theaterprogramm", "kartenverkauf"],
+      "join": "Keep date and time with the event.",
+      "idea": "Show why the activity is worth the trip. Carry that event into the plan.",
+      "test": "Check day, time, place and tickets on phones. Never assume availability."
+    },
+    {
+      "id": "stay",
+      "cues": ["stay", "accommodation", "lodge", "guesthouse", "hotel", "cabin", "sleep", "overnight", "ferienwohnung", "übernachtung", "pension", "room rate", "double room", "family room", "lodging", "nights", "sleeps", "per night", "guest house", "guest houses", "guesthouses", "cabins", "bed and breakfast", "gästehaus", "gästehäuser", "ferienhaus", "unterkunft", "übernachten", "übernachtungen", "pro nacht"],
+      "join": "Keep the room choice through booking.",
+      "idea": "Compare rooms from one angle. What changes for guests?",
+      "test": "Keep guests, room and rate basis together. Never invent rates, dates or bookings."
+    },
+    {
+      "id": "route",
+      "cues": ["trail", "walk", "route", "hiking", "train", "trip", "station", "island", "park", "river", "tour route", "wandern", "ausflug", "weg"],
+      "join": "Reveal the destination at a real turn.",
+      "idea": "Connect each turn to the next decision in order.",
+      "test": "Can you follow landmarks without a map?"
+    },
+    {
+      "id": "time",
+      "cues": ["sunset", "hours", "open", "morning", "evening", "afternoon", "season", "night", "sunrise", "opening", "geöffnet", "uhr", "abend"],
+      "join": "Vary light or availability by time.",
+      "idea": "Show what changes while open. Help visitors pick a time.",
+      "test": "Check closures and midnight. Live status needs verified local hours and exceptions."
+    },
+    {
+      "id": "membership",
+      "cues": ["membership", "class", "classes", "training", "course", "lesson", "lessons", "school", "schule", "kurs", "learn", "lernen", "fitness", "club", "kurse", "verein", "yoga", "training session", "memberships"],
+      "join": "Show a first visit beside the step to join.",
+      "idea": "Show a first session and what it takes to join.",
+      "test": "Can a newcomer pick a session and see the commitment?"
+    },
+    {
+      "id": "venue",
+      "cues": ["wedding", "hire", "venue", "gathering", "capacity", "events space", "mieten", "gruppen", "private hire", "private room", "group booking", "group size", "hire the space"],
+      "join": "Show how a group fits the room.",
+      "idea": "Fit a group in the real space. Keep headcount and needs in the enquiry.",
+      "test": "Check capacity and availability separately. Label rough plans."
+    },
+    {
+      "id": "repair",
+      "cues": ["repair", "repairs", "repairing", "mechanic", "mechanics", "reparatur", "reparaturen", "fahrradwerkstatt"],
+      "join": "Separate walk-ins from work by appointment.",
+      "idea": "Show what changes. Keep terms beside the price.",
+      "test": "What can start on arrival? What needs confirmation?"
+    },
+    {
+      "id": "local",
+      "cues": [],
+      "idea": "Guide visitors by a verified landmark. Otherwise lead with address, hours or programme.",
+      "test": "Could a visitor find the place?"
+    },
+    {
+      "id": "invitation",
+      "cues": [],
+      "idea": "Show what makes the trip worthwhile. Keep plans close.",
+      "test": "Can a visitor forward the essentials?"
+    },
+    {
+      "id": "human-scale",
+      "cues": [],
+      "idea": "Pull back from a detail guests can touch. Stop at a choice.",
+      "test": "Use one view if the pair could show different places. Try the action on a phone."
+    }
+  ],
+  "site": [
+    {
+      "id": "service",
+      "cues": ["firm", "agency", "service", "consultant", "consultancy", "services", "practice", "agency site", "hired", "studio", "design partner", "beratung", "agentur", "consulting", "services firm", "agencies", "studio services", "translator", "translators", "translation", "translations", "translating", "translate", "copywriting", "übersetzung", "übersetzer"],
+      "join": "Tie one detail to a client choice.",
+      "idea": "Name the job. Show a result close enough to judge a hard choice you made.",
+      "test": "What's included? What must clients bring?"
+    },
+    {
+      "id": "learning",
+      "cues": ["school", "classes", "course", "education", "teaching", "learn", "lesson", "lessons", "unterricht", "tutorial", "workshop", "students", "training", "lernen", "schule", "kurs", "courses", "tutorials", "kurse", "musikschule", "malkurs", "unterrichtsstunden"],
+      "join": "Let visitors try one part, then explain.",
+      "idea": "Give learners a complete task. Explain after they try.",
+      "test": "Test error and retry. Show fees and prerequisites early."
+    },
+    {
+      "id": "reading",
+      "cues": ["editorial", "articles", "journal", "magazine", "newspaper", "essays", "reports", "publication", "publishing", "blog", "stories", "magazin", "zeitschrift", "zeitung", "nachrichten", "zeitschriften", "artikel", "berichte"],
+      "join": "Keep pauses as line length changes.",
+      "idea": "Give the lead story room to speak. Change pace for the next.",
+      "test": "Separate new from important. Try a long title without art."
+    },
+    {
+      "id": "cause",
+      "cues": ["foundation", "nonprofit", "non profit", "community", "volunteer", "membership", "initiative", "donations", "charity", "association", "stiftung", "verein", "nonprofits", "fundraising", "member organization", "spenden", "spendenaktion"],
+      "join": "Pair a verified local result with the request.",
+      "idea": "Show who does what where. Pair the need with a way to help.",
+      "test": "Remove unverified figures. Does the appeal hold?"
+    },
+    {
+      "id": "live-date",
+      "cues": ["event", "conference", "festival", "speakers", "talks", "summit", "schedule", "programme", "programm", "konferenz", "veranstaltung", "calendar", "concert", "ticket", "tickets", "timetable", "kongress", "veranstaltungen", "festivals", "konzerte", "vorträge"],
+      "join": "Carry time and place into the next action.",
+      "idea": "Give name, place and date as much presence as the event itself.",
+      "test": "Check clashes, time zone, access and ticket terms on phones."
+    },
+    {
+      "id": "research",
+      "cues": ["data", "research", "report", "results", "findings", "study", "archive", "climate", "evidence", "statistics", "survey", "daten", "forschung"],
+      "join": "Keep source, scale and uncertainty visible.",
+      "idea": "Lead with a finding that changes a decision. Trace it to a source.",
+      "test": "Check units, baseline, dates and denominator without color. Mark gaps and uncertainty."
+    },
+    {
+      "id": "collection-index",
+      "cues": ["search", "directory", "listings", "jobs", "marketplace", "catalog", "browse", "library", "resources", "index", "verzeichnis", "stellen"],
+      "join": "Show the key difference in both views.",
+      "idea": "Teach through one entry. Make differences easy to scan. Keep search close.",
+      "test": "Test partial matches, no results and return to position."
+    },
+    {
+      "id": "process-led",
+      "cues": ["process", "craft", "restoration", "handmade", "construction", "makers", "manufacturing", "repair", "repairs", "handwerk", "herstellung", "making", "craftsmanship", "hand made", "workmanship", "restaurierung", "reparaturen", "manufaktur"],
+      "join": "Trace a mark to the step behind it.",
+      "idea": "Trace a mark of skill at working size to a decision.",
+      "test": "Why was it needed? Cut generic steps."
+    },
+    {
+      "id": "audio",
+      "cues": ["music", "album", "podcast", "episode", "recording", "broadcast", "audio", "sound", "release", "musik", "hörbuch", "radio", "radio station", "radio show"],
+      "join": "Keep playback position while browsing.",
+      "idea": "Show one playable example or supplied track. Keep the chosen moment in view.",
+      "test": "Test pause, title, position and a text equivalent. No fake player."
+    },
+    {
+      "id": "choice",
+      "cues": ["plans", "options", "tiers", "comparison", "compare", "pricing", "packages", "tarife", "preise"],
+      "join": "Compare results before shared features.",
+      "idea": "Show how each option affects one person. Emphasize the difference. Share terms once.",
+      "test": "Try two needs. Can you pick for each?"
+    },
+    {
+      "id": "friction",
+      "cues": [],
+      "idea": "Answer the hardest question first. Pair proof and action.",
+      "test": "What can you cut before the answer?"
+    },
+    {
+      "id": "point-of-view",
+      "cues": [],
+      "idea": "Let a real measurement decide what fits and what comes next.",
+      "test": "Swap in a close rival. What must you rebuild?"
+    },
+    {
+      "id": "scale",
+      "cues": [],
+      "idea": "Move in until a hidden detail explains the whole.",
+      "test": "What does each scale reveal?"
+    }
+  ]
+}
