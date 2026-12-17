@@ -68,6 +68,7 @@ for (const file of [
   'scripts/aperture.mjs', 'scripts/lib/aperture-mask.mjs', 'scripts/lib/aperture-plate.mjs', 'scripts/lib/aperture-studio.mjs',
   'scripts/gradient.mjs', 'scripts/lib/gradient-engine.mjs', 'scripts/lib/gradient-board.mjs',
   'scripts/layout.mjs', 'scripts/lib/layout-engine.mjs', 'scripts/lib/layout-board.mjs',
+  'scripts/lib/lettering.mjs','scripts/lib/lettering-files.mjs',
   'scripts/lib/words-fit.mjs', 'scripts/lib/words-board.mjs', 'scripts/lib/words-source.mjs',
   'assets/paper/paper.css', 'assets/paper/paper.js', 'assets/fan/fan.js',
   'scripts/lib/frame-engine.mjs', 'scripts/lib/frame-sites.mjs', 'scripts/lib/frame-desk.mjs',
@@ -93,6 +94,14 @@ for (const slug of ['figtree', 'familjen-grotesk', 'instrument-sans', 'public-sa
   entries.set(file, readFileSync(path.join(root, 'skills/taste-skill', file)));
 }
 
+// The existing variable poster face also serves the wide and condensed
+// headings. Ship its bytes only once.
+for (const slug of ['anton', 'bricolage-grotesque', 'newsreader']) {
+  const folder = 'assets/lettering/' + slug + '/';
+  entries.set(folder + 'OFL.txt', skill(folder + 'OFL.txt'));
+  const file = folder + 'latin.woff2';
+  entries.set(file, readFileSync(path.join(root, 'skills/taste-skill', file)));
+}
 const displayFace = 'assets/poster/anybody/latin.woff2';
 entries.set(displayFace, readFileSync(path.join(root, 'skills/taste-skill', displayFace)));
 

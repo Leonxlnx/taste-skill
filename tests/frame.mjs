@@ -115,7 +115,7 @@ async function files() {
   const second=JSON.parse(await call(input)).picks;
   assert.equal(fs.readFileSync(touched,'utf8'),'custom');
   assert(second.every((p,i)=>p.start.folder===first[i].start.folder+'-2'));
-  const typed=JSON.parse(await call([...brief,'--from','portrait,showcase,proofs,edition','--count','4','--start','--type','--json'])).picks;
+  const typed=JSON.parse(await call([...brief,'--from','portrait,showcase,proofs,edition','--count','4','--start','--type','--display','same','--json'])).picks;
   assert.equal(new Set(typed.map(p=>p.type.family)).size,4);
   for(const {start,id,type} of typed) {
     const dir=join(root,start.folder);

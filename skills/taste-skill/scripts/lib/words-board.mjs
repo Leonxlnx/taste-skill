@@ -27,7 +27,8 @@ async function edit(data, make, check, opening, isStill, decode, expose) {
   for(const [field,selector] of [['menu','.menu,.tools'],['action','.action,.actions'],['context','.context,.scope']]){
     if(!root.querySelector(selector))item(field).parentElement.hidden=true;
   }
-  item('font').textContent=data.type?data.type.family+' '+data.type.title:'System font preview';
+  const face=data.type?.display || data.type;
+  item('font').textContent=face?face.family+' '+(face.weight || face.title):'System font preview';
   item('layout').textContent=[data.id,data.position].filter(Boolean).join(' · ').replaceAll('-',' ');
   function look(pane) {
     const {frame}=pane, id=frame.id;

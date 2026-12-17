@@ -1,0 +1,77 @@
+// Choose a headline for the actual space and subject. Body text and controls
+// keep the reading face. The same font never has to play every role.
+import './help.mjs';
+import { weightBand } from './style-type.mjs';
+
+const designs = {
+  // Gaps in thousandths of an em. Check the contours, counters, spaces and
+  // accents in tests/field/lettering.mjs. Use true width masters only.
+  condensed: ['Anybody', [490,610,720], [-10,-5,0], 1.04, [75,78,79]],
+  wide: ['Anybody', [390,515,700], [-40,-40,-30], 1.04, [129,123,116]],
+  rounded: ['Bricolage Grotesque', [420,575,740], [-35,-30,-25], 1.02],
+  poster: ['Anton', [400], [0], 1.1],
+  serif: ['Newsreader', [400], [0], 1.07]
+};
+
+export const displays = Object.keys(designs);
+export function displayFace(role, type) {
+  if (!displays.includes(role)) throw Error('Unknown headline style.');
+  const [family,weights,gaps,leading,widths] = designs[role];
+  const i = weights.length === 1 ? 0 : (weightBand(type) || 2) - 1;
+  return { role, family, weight:weights[i], tracking:gaps[i]/1000, leading,
+    ...(widths && { width:widths[i] }) };
+}
+
+export function withDisplay(type, role) {
+  if (!role) return type;
+  const display = displayFace(role, type);
+  const { family, weight, tracking, width } = display;
+  const note = family+' '+weight+(width?', width '+width+'%':'')+
+    (tracking?', '+tracking+'em':', native spacing')+'. Menu '+type.family+' '+type.menu+'.';
+  return { ...type, display, note };
+}
+
+// Use the intersection of the headline faces' Latin coverage. Keep the
+// unmodified title, including combining marks, out of the choice history.
+function latin(text) {
+  return !/[^\u0020-\u007e\u00a0-\u00a3\u00a5-\u00ac\u00ae-\u00ffŒœı–—‘’‚“”„•…‹›€™−\n]/u.test(text.normalize('NFC'));
+}
+
+export function lettering(kind, facts, { type, media, display, title }) {
+  const skip = !type || media === 'type' || kind === 'dashboard';
+  if (display !== undefined && (skip || !['same',...displays].includes(display)))
+    throw Error('Use --display same, '+displays.join(', ')+' with --type on public pages without supplied type.');
+  if (skip || display === 'same') return;
+  if (title && !latin(title)) {
+    if (display) throw Error('This display font is Latin only. Omit --display and check your own font.');
+    return;
+  }
+  if (display) return () => [display];
+
+  const subject = facts.toLowerCase();
+  const urgent = /\b(?:race|racing|sport\w*|cycle|cycling|bikes?|running|marathon|skate\w*|streetwear|sneakers?|shoes?|footwear|festival\w*|posters?|concerts?|gig|band|album|tour dates|theatre|theater|konzert\w*|lauf|plakat\w*|radrennen|fahrrad\w*|schuhe?)\b/u.test(subject);
+  const friendly = /\b(?:toys?|playful|bakery|bread|coffee|cooking|kitchen|recipes?|children|kids|games?|illustrat\w*|friendly|cartoon\w*|pastry|cafe|lernen|schule|kaffee|brot|spiel\w*|kinder\w*|kochen|rezepte?)\b/u.test(subject);
+  const quiet = /\b(?:quiet|calm|restrained|lawyer\w*|legal|medical|insurance|hospital|clinic|clinical|accounting|ruhig\w*|schlicht\w*|praxis|klinik|kanzlei)\b/u.test(subject);
+  const length = title?.trim().length;
+  const longest = title ? Math.max(...title.split(/\s+/).map(w=>w.length)) : 0;
+  const short = length ? length <= 22 && longest <= 10 : false;
+  const long = length > 52;
+  const dense = media === 'ui' || media === 'data';
+
+  return ({ family, shape, id }) => {
+    // A vertical word, a working screen or a long sentence needs room
+    // for the original reading rhythm. A serif requires an explicit brief.
+    if (id === 'threshold' || long || quiet || dense) return [];
+    const playful = friendly || family === 'character';
+    const print = family === 'print' || family === 'type';
+    const broad = ['cover','cap','caption','center','type','spread'].includes(shape);
+    const narrow = ['bracket','axis','side','column','inset','offset'].includes(shape);
+    const pool = [null,null];
+    if (urgent || print || narrow || longest >= 10) pool.push('condensed');
+    if (short && broad) pool.push('wide');
+    if (urgent || id === 'broadside' || id === 'playbill') pool.push('poster');
+    if (playful || ['objects','index','signal'].includes(family)) pool.push('rounded');
+    if (playful || urgent) pool.shift();
+    return pool.some(Boolean) ? pool : [];
+  };
+}

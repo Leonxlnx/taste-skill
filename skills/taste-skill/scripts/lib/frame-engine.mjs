@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { writeNew } from './files.mjs';
 import { reserve } from './style-folders.mjs';
 import { index, positions, canPlace, menus } from './style-catalogue.mjs';
-import { font } from './style-type.mjs';
+import { typeCSS, fontFiles } from './lettering-files.mjs';
 import { colorCSS } from './paint-css.mjs';
 import { siteFrames, scene } from './frame-sites.mjs';
 import { deskFrames, deskSpace, deskParts, deskBase, tableFocus } from './frame-desk.mjs';
@@ -40,44 +40,6 @@ const siteBase = {
   N: 'display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.3rem; line-height: 1.25; overflow-wrap: anywhere;',
   A: 'justify-self: start; min-inline-size: min-content; overflow-wrap: break-word;'
 };
-
-// The same weights drive the printed suggestion and the working CSS.
-// Keep binary data out of the small source file the agent actually reads.
-function typeCSS(root,parts,{family,title,menu,tracking,folder}) {
-  const face=font(folder);
-  if(!face||family!==face.family||
-    ![menu,title].every(n=>Number.isInteger(n)&&n>=face.min&&n<=face.max)||
-    !Number.isFinite(tracking)||tracking<-.04||tracking>0)throw Error('Use a bundled type trial.');
-  return [
-    block(root,`font-family: "${family}", system-ui, sans-serif;`),
-    block(root+' > .title',`font-weight: ${title}; letter-spacing: ${tracking?tracking+'em':'normal'};`),
-    block(root+' > .'+parts.N[0],`font-weight: ${menu}; letter-spacing: normal;`),
-    block(root+' :where(button, input, select, textarea)','font: inherit;')
-  ];
-}
-
-function fontFiles({folder,family,title,tracking}) {
-  const {min,max}=font(folder);
-  const local=file=>new URL('../../'+folder+'/'+file,import.meta.url);
-  const bytes=readFileSync(local('latin.woff2')).toString('base64');
-  const gap='--taste-gap-'+family.toLowerCase().replace(/[^a-z]/g,'');
-  const css=`/* Keep OFL.txt with this file. */
-:root { ${gap}: ${tracking?tracking+'em':'normal'}; }
-.ts-title {
-  font-family: "${family}", system-ui, sans-serif;
-  font-weight: ${title};
-  letter-spacing: var(${gap});
-}
-@font-face {
-  font-family: "${family}";
-  font-weight: ${min} ${max};
-  font-style: normal;
-  font-display: swap;
-  src: url("data:font/woff2;base64,${bytes}") format("woff2");
-}
-`;
-  return {'font.css':css,'OFL.txt':readFileSync(local('OFL.txt'),'utf8')};
-}
 
 export function frame(id, position, type) {
   const direction=index.get(id);
@@ -157,7 +119,7 @@ export function frame(id, position, type) {
       view('tall','wide')+' { inline-size: 100%; block-size: min('+tall+'svh,155vw); max-block-size: none; object-fit: contain; }\n}',
       '@media (min-width: 761px) and '+portrait+' {\n  '+root+':has(> .work > svg[data-ts-tall]):has(> .work > svg[data-ts-wide]) { min-block-size: min(94svh,118vw); }\n}'
     ]:[]),
-    ...(type?typeCSS(root,parts,type):[]),
+    ...(type?typeCSS(root,parts,type,block):[]),
     block(root+' [hidden]:not([hidden="until-found"])','display: none;'),''
   ].join('\n');
   return { css, fragment, cue };

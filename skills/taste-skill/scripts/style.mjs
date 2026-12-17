@@ -14,7 +14,10 @@
   --all lists every compatible approach
   --from id,id,... draws from one or more suitable IDs
   --start with --from writes .taste-skill/start/<id>/opening.html and opening.css
-  --type includes a Latin font. Omit with --media type to keep your font.
+  --type chooses Latin text and headline fonts. Omit with --media type.
+  --display with --type on public pages is for explicit requests only.
+    same, wide, condensed, poster, rounded or serif. Leave it out to draw.
+    The draw uses the subject, layout and title. It never adds a serif.
 
   With Chrome or Edge available, add these to --start
   --title "Public heading" with --type fits 15 widths. Edit in proof.html.
@@ -35,7 +38,7 @@
     positions or pin one with --at low-left.
   --seed 0–4294967295 skips history. Replay with the same brief, flags, ID and position.
   --fresh or TASTE_SKILL_RECENT=off skips local memory. Otherwise keep up to ten
-    style, position, lead, file size bucket, color role, font and weight records
+    style, position, lead, file size bucket, color role, font, weight and headline IDs
     per list in system temp or TASTE_SKILL_TMP. --json gives structured output.
 */
 import './lib/help.mjs';
@@ -46,6 +49,7 @@ import { fileURLToPath } from 'node:url';
 import { prepare } from './direct.mjs';
 import { hash } from './lib/style-random.mjs';
 import { weightBand, font as bundled } from './lib/style-type.mjs';
+import { lettering, displays, withDisplay } from './lib/lettering.mjs';
 import { styles, index, menus, positions, canPlace, guide, lane } from './lib/style-catalogue.mjs';
 import { colorChoices, roles } from './lib/paint-roles.mjs';
 import { withHistory } from './lib/style-history.mjs';
@@ -55,13 +59,14 @@ import { deskFrames } from './lib/frame-desk.mjs';
 const key = (seed, label) => hash(seed + '/' + label);
 const random = () => randomInt(2 ** 32);
 const fontId = item => item.type?.folder.split('/').at(-1);
-const valid = ({ id, font, weight, position, lead, paint, bin }, group) => {
+const valid = ({ id, font, weight, display, position, lead, paint, bin }, group) => {
   const row = index.get(id);
   return row && lane(row.kinds[0]) === group &&
     (!position || (typeof position === 'string' && canPlace(row) && Object.hasOwn(positions, position))) &&
     (lead === undefined || (group === 'sites' && Number.isInteger(lead) && lead > 0 && lead <= 100)) &&
     (bin === undefined || (lead && Number.isInteger(bin) && bin >= 1 && bin <= 251)) &&
     (paint === undefined || (group === 'sites' && typeof paint === 'string' && Object.hasOwn(roles, paint))) &&
+    (display === undefined || (group === 'sites' && font && displays.includes(display))) &&
     (weight === undefined || [1,2,3].includes(weight)) &&
     (!font || (typeof font === 'string' && !!bundled('assets/fonts/' + font)));
 };
@@ -232,6 +237,8 @@ function subject(kind, plan, options, history, seed, initial, row, batch) {
   const dense = kind === 'dashboard' || ['data','ui'].includes(options.media);
   const fonts = recent(history, dense ? 2 : 3, x => x.font);
   const weights = recent(history, 2, x => x.weight);
+  const headlines = options.letters?.(row);
+  const lastFaces = recent(history, 4, x => x.display);
   // Within a draw the actual list is fixed. Two files of similar size may
   // be different pictures. Reserve their known positions first.
   const used = options.pool && recent(batch, options.pool - 1, x => x.lead);
@@ -245,11 +252,13 @@ function subject(kind, plan, options, history, seed, initial, row, batch) {
   const ordinal = !bins || new Set(bins).size < bins.length;
   const colors = colorChoices(row,options.media);
   const recentPaint = recent(history, Math.min(4, Math.max(0,colors.length-1)), x => x.paint);
-  let best, paint, penalty = Infinity;
+  let best, paint, display, penalty = Infinity;
   for (let i = 0; i < (colors.length > 1 ? 1024 : 256); i++) {
     const trySeed = i ? key(seed, 'font/' + i) : seed;
     const role = colors.length ? colors[key(trySeed,'paint') % colors.length] : undefined;
-    const cost = colors.length > 1 && recentPaint.has(role) ? 1 : 0;
+    const candidate = headlines?.length ? headlines[key(trySeed,'display') % headlines.length] : null;
+    const cost = (colors.length > 1 && recentPaint.has(role) ? 1 : 0) +
+      (headlines?.length > 1 && candidate && lastFaces.has(candidate) ? .5 : 0);
     if (cost >= penalty) continue;
     const task = !i && initial ? initial : plan.trial(trySeed);
     const band = weightBand(task.type);
@@ -258,10 +267,11 @@ function subject(kind, plan, options, history, seed, initial, row, batch) {
       (ordinal && task.lead && leads.has(task.lead) ? 8 : 0) +
       (task.type && fonts.has(fontId(task)) ? 4 : 0) +
       (band && weights.has(band) ? 2 : 0) + cost;
-    if (repeated < penalty) { best = trySeed; paint = role; penalty = repeated; }
+    if (repeated < penalty) { best = trySeed; paint = role; display = candidate; penalty = repeated; }
     if (!penalty) break;
   }
-  return { ...(best === seed && initial ? initial : plan.draw(best)), seed: best, paint };
+  const chosen = best === seed && initial ? initial : plan.draw(best);
+  return { ...chosen, ...(display && { type: withDisplay(chosen.type, display) }), seed: best, paint };
 }
 
 // An unsupported visual guess is fine for a sketch. It must not turn a
@@ -295,6 +305,7 @@ export function style(kind, facts, options = {}) {
   const input = { media, invent, type, pool, bins };
   const plan = prepare(kind, facts, { ...input, seed });
   const brief = plan.draw();
+  input.letters = lettering(kind, facts, options);
   if (![single, all, fresh].every(x => typeof x === 'boolean')) throw Error('Use --single, --all and --fresh as flags.');
   if (single && (!media || pool || invent)) throw Error('Use --single for one supplied subject.');
   if (!Number.isInteger(count) || count < 1 || count > 8) throw Error('Use a count from 1 to 8.');
@@ -335,7 +346,7 @@ export function style(kind, facts, options = {}) {
       const { position } = row;
       const task = subject(kind, plan, input, history, nonce, i ? null : brief, row, picks);
       picks.push(assemble(task, row, position));
-      history.push({ id: row.id, ...(bins && { bin: bins[task.lead-1] }), ...(task.paint && { paint: task.paint }), ...(task.lead && { lead: task.lead }), ...(position && { position }), ...(task.type && { font: fontId(task), weight: weightBand(task.type) }) });
+      history.push({ id: row.id, ...(bins && { bin: bins[task.lead-1] }), ...(task.paint && { paint: task.paint }), ...(task.lead && { lead: task.lead }), ...(position && { position }), ...(task.type && { font: fontId(task), weight: weightBand(task.type), display: task.type.display?.role }) });
       if (history.length > 10) history.shift();
     }
     return { picks };
@@ -357,6 +368,7 @@ export function printStyles(result) {
     p.gradient && 'For light behind the result, run gradient.mjs with your comma-separated hex colors and --at '+p.gradient.at+' --seed '+p.gradient.seed+'. Check both crops.',
     p.paint && (p.palette ? 'Sampled colors in opening.css. ' : 'For an open palette, ') +
       (p.palette ? roles[p.paint] : roles[p.paint][0].toLowerCase()+roles[p.paint].slice(1)),
+    p.type?.display ? (p.start ? 'Link font.css and keep OFL.txt. Use .ts-title. ' : 'Add --start for font files. ') + p.type.note :
     p.type && (p.start ? p.type.family + '. Link font.css and keep OFL.txt. Use .ts-title (' +
       p.type.title + ', ' + (p.type.tracking ? p.type.tracking+'em' : 'native spacing') + '). Menu ' + p.type.menu + ', native spacing.' :
       p.type.family + ' in ' + p.type.folder + '. ' + p.type.note),
@@ -367,7 +379,7 @@ export function printStyles(result) {
 if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   try {
     const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json', 'start', 'story', 'gsap', 'embed'];
-    const strings = ['media', 'from', 'seed', 'count', 'at', 'pool', 'title', 'words'];
+    const strings = ['display', 'media', 'from', 'seed', 'count', 'at', 'pool', 'title', 'words'];
     const { values, positionals } = parseArgs({
       allowPositionals: true, options: {
         image: { type:'string', multiple:true },
@@ -382,12 +394,13 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     if (values.start && values.from === undefined) throw Error('Use --start with --from after choosing suitable IDs.');
     if (values.story && values.from === undefined) throw Error('Use --story with --from after choosing suitable IDs.');
     if (values.gsap && !values.story) throw Error('Use --gsap with --story.');
-    let refine;
+    let refine, title;
     if (values.title !== undefined || values.words !== undefined) {
       if (!values.start || (!values.type && values.media !== 'type') || (values.title !== undefined && values.words !== undefined))
         throw Error('Use either --title or --words with --start --type.');
       const { readWords, proofStarts } = await import('./lib/words-source.mjs');
       const words = readWords(values.words,values.title);
+      title = words.title;
       refine = (picks,files,tab,images,photos) => proofStarts(picks,files,words,tab,images,photos);
     }
     if (values.embed && !(values.image && refine)) throw Error('Use --embed with --image and either --title or --words.');
@@ -404,7 +417,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
         values.bins = files.map(item=>item.bin);
       }
     }
-    const result = style(...positionals, values);
+    const result = style(...positionals, { ...values, title });
     if (values.start) {
       const { startFrames } = await import('./lib/frame-engine.mjs');
       async function start(tab,read) {

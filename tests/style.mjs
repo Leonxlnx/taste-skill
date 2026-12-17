@@ -292,8 +292,14 @@ try {
     const rendered = printStyles({ picks: [r] });
     assert(!rendered.includes(secret) && !rendered.includes('undefined'));
     const ready=printStyles({picks:[{...r,start:{folder:'draft',cue:'open'}}]});
-    assert(ready.includes('.ts-title ('+r.type.title+', '+r.type.tracking+'em)'));
-    assert(ready.includes('Menu '+r.type.menu+', native spacing'));
+    if (r.type.display) {
+      assert(ready.includes('.ts-title. '+r.type.note));
+      assert(ready.includes(r.type.display.family+' '+r.type.display.weight));
+      assert(ready.includes('Menu '+r.type.family+' '+r.type.menu));
+    } else {
+      assert(ready.includes('.ts-title ('+r.type.title+', '+r.type.tracking+'em)'));
+      assert(ready.includes('Menu '+r.type.menu+', native spacing'));
+    }
   }
   run([...base, '--all']);
   assert.equal(read(), before);

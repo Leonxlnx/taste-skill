@@ -624,6 +624,7 @@ try {
       assert.deepEqual(await compare(marker+letters.replace('-.04em','-.025em')),[]);
       assert.deepEqual(await compare(marker+letters.replace('140px','29px')),[]);
       assert.deepEqual(await compare(marker.replace('arial','figtree')+letters),[]);
+      assert((await compare(marker.replace('-.02em','normal')+letters))[0].what.includes('at 0em'));
       assert.deepEqual(await compare(marker.replace('-.02em','-500em')+letters),[]);
       assert.deepEqual(await compare(marker+letters,{kind:'dashboard'}),[]);
       const deskType = (await readOpening(letters,{kind:'dashboard'})).shape;

@@ -31,8 +31,8 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0;
-  assert(bytes.length < 498600, 'check the total installed download, '+bytes.length+' bytes');
+  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0;
+  assert(bytes.length < 594600, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -71,6 +71,8 @@ try {
         posters += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/lib\/carry(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
         carry += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^(?:assets\/lettering\/|scripts\/lib\/lettering(?:-[a-z]+)?\.mjs$)/.test(filename.slice(prefix.length + 1)))
+        letters += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/lib\/words-[a-z]+\.mjs$/.test(filename.slice(prefix.length + 1)))
         words += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^assets\/paper\/paper\.(js|css)$/.test(filename.slice(prefix.length + 1)))
@@ -107,10 +109,13 @@ try {
   assert(fan > 0 && fan < 2200, 'optional sample fan, ' + fan + ' bytes');
   assert(paper > 0 && paper < 5600, 'linked prints and panorama, ' + paper + ' bytes');
   assert(aperture > 0 && aperture < 19000, 'optional photo masks and editor, ' + aperture + ' bytes');
-  assert(bytes.length - aperture < 479600, 'archive without aperture, ' + (bytes.length-aperture) + ' bytes');
-  assert(bytes.length - aperture - paper < 474000, 'archive without the paper component');
-  assert(bytes.length - aperture - paper - words < 461000, 'archive excluding paper and the optional word proof');
-  const core = bytes.length - styles - layouts - gradients - frames - stories - colors - figures - posters - carry - words - paper - aperture - fan;
+  assert(letters > 0 && letters < 96000, 'headline fonts, licenses and styles, ' + letters + ' bytes');
+  const base = bytes.length - letters;
+  assert(base < 498600, 'archive without headline tools, ' + base + ' bytes');
+  assert(base - aperture < 479600, 'archive without aperture, ' + (base-aperture) + ' bytes');
+  assert(base - aperture - paper < 474000, 'archive without the paper component');
+  assert(base - aperture - paper - words < 461000, 'archive excluding paper and the optional word proof');
+  const core = base - styles - layouts - gradients - frames - stories - colors - figures - posters - carry - words - paper - aperture - fan;
   assert(core < 200000, 'core including fonts and entry guide, ' + core + ' bytes');
   const extra = extract(standalone, 'taste-copywriting');
   assert.deepEqual(extra, new Set(['taste-copywriting/SKILL.md', 'taste-copywriting/LICENSE']));
@@ -205,6 +210,23 @@ try {
     assert(license.includes('Copyright') && license.includes('SIL OPEN FONT LICENSE Version 1.1'));
   }
   assert.equal(choices.size, 4);
+  for (const [role,folder] of [['condensed','poster/anybody'],['poster','lettering/anton'],
+      ['serif','lettering/newsreader'],['rounded','lettering/bricolage-grotesque']]) {
+    const [pick] = JSON.parse(run(fn('style'), 'site', 'Summer concert', '--type', '--start', '--json',
+      '--seed', '18', '--from', 'broadside', '--display', role)).picks;
+    assert.equal(pick.type.display.role,role);
+    const dir = path.join(root,pick.start.folder);
+    const css = fs.readFileSync(path.join(dir,'font.css'),'utf8');
+    assert(css.includes('font-family: "' + pick.type.display.family + '"'));
+    const bytes = fs.readFileSync(path.join(skill,'assets',folder,'latin.woff2'));
+    assert.equal(bytes.toString('ascii', 0, 4), 'wOF2');
+    assert.deepEqual(bytes,fs.readFileSync(path.join(repo,'skills/taste-skill/assets',folder,'latin.woff2')));
+    assert(css.includes(bytes.toString('base64')));
+    const license = sourceFor('assets/' + folder + '/OFL.txt');
+    assert.equal(fs.readFileSync(path.join(skill,'assets',folder,'OFL.txt'),'utf8'),license);
+    assert(license.includes('Copyright') && license.includes('SIL OPEN FONT LICENSE Version 1.1'));
+    assert.equal(fs.readFileSync(path.join(dir,'OFL.txt'),'utf8'),sourceFor(pick.type.folder + '/OFL.txt') + '\n\n' + license);
+  }
   assert(entries.has(name + '/scripts/lib/look-assets.mjs'));
   assert(entries.has(name + '/scripts/lib/look-motion.mjs'));
   for (const [, ref] of prompt.matchAll(/\]\(([^)]+)\)/g)) assert(entries.has(name + '/' + ref), ref);

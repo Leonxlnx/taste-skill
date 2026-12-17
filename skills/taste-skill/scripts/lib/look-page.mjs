@@ -802,7 +802,8 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
   const em = font && parseFloat(font.fontSize);
   if (em >= 30 && parseFloat(font.letterSpacing) < -.03 * em) {
     const id = font.fontFamily.split(',')[0].toLowerCase().replace(/[^a-z]/g, '');
-    const gap = parseFloat(font.getPropertyValue('--taste-gap-' + id));
+    const raw = font.getPropertyValue('--taste-gap-' + id).trim();
+    const gap = raw === 'normal' ? 0 : parseFloat(raw);
     if (gap <= 0 && gap >= -.04 && parseFloat(font.letterSpacing) / em < gap - .009)
       review('title-spacing', title, 'Tight tracking. Compare at ' + +gap.toFixed(3) + 'em from font.css. Try another line break.');
   }

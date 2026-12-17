@@ -21,6 +21,7 @@ jobs:
         run: |
           node tests/direct.mjs
           node tests/style.mjs
+          node tests/lettering.mjs --no-browser
           node tests/frame.mjs --no-browser
           node tests/paper.mjs --no-browser
           node tests/fan.mjs --no-browser

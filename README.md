@@ -263,7 +263,9 @@ node "<skill>/scripts/style.mjs" portfolio "Alpine photo essays for magazine edi
 
 The second command draws one of your picks. Order is irrelevant. On a fresh site draw, related arrangements share a chance. For example, four variations on a spread and a single stepped layout give each of those two compositions an even chance. Later draws favor less recent layouts, menu positions, subjects and type. Read the one guide it names. For a single site, draw once. Use `--count 5` only when making five alternatives. For five ways to set type in one wide scene, try `--from horizon --count 5`. Each suggests a different title and menu position. Pin one with `--from horizon --at low-left`. Check where the words land on the actual subject at both sizes.
 
-**Start with real material.** `--start` writes `opening.html` and `opening.css` to a new folder under `.taste-skill/start/` for each draw. Open both as source. The HTML comments identify the slots to fill. With `--type`, link `font.css` alongside `opening.css` and keep `OFL.txt`. The font file includes the encoded face and a `.ts-title` class for custom layouts. The opening stylesheet applies the same weights and spacing directly. Move the fragment and styles into your stack, keep the heading, subject and navigation in the suggested relationship, then try the narrow view. Remove any slot the brief does not need and adjust the grid with it. Supply the actual words, colors, images and behavior. A dashboard gets a task surface, with space for the controls and evidence that belong together.
+**Start with real material.** `--start` writes `opening.html` and `opening.css` to a new folder under `.taste-skill/start/` for each draw. Open both as source. The HTML comments identify the slots to fill. With `--type`, link `font.css` alongside `opening.css` and keep `OFL.txt`. The font file includes the selected fonts and a `.ts-title` class for custom layouts. The opening stylesheet applies the same weights and spacing directly. Move the fragment and styles into your stack, keep the heading, subject and navigation in the suggested relationship, then try the narrow view. Remove any slot the brief does not need and adjust the grid with it. Supply the actual words, colors, images and behavior. A dashboard gets a task surface, with space for the controls and evidence that belong together.
+
+**Give the heading its own voice.** With `--type`, a short title in a wide scene has more room to spread. A narrow column or a long word can use a narrower face. The draw takes the brief and available space into account. Navigation keeps the reading font. Dashboards keep a single family. For an explicit direction, use `--display wide`, `condensed`, `rounded` or `poster`. Use `same` to keep one family. Use `serif` only on request. Omit `--type` for an existing identity. The included subsets cover common Latin characters. Check the actual names in your language.
 
 **Check the real title.** Add `--title "Field recordings"` to a `--start --type` draw or save your public labels as UTF-8 JSON and use `--words labels.json`. Only the title is required.
 
@@ -297,7 +299,7 @@ node "<skill>/scripts/style.mjs" portfolio "Coastal photo essays" --media photo 
 
 If you have equally suitable subjects but no files yet, give `style.mjs` their count in source order with `--pool 3` (2–100, outside dashboards). Separate draws favor leads outside the last four picks when possible. Within one `--count` run, both `--pool` and `--image` favor using every available position before repeating one. Keep these numbers off the page.
 
-The local draw keeps up to ten sets of style, position, lead, size bucket, color role, font and heading weight IDs each for sites and dashboards in the [temporary folder](SECURITY.md). Use `--fresh` or `TASTE_SKILL_RECENT=off` to skip this. A seed such as `--seed 17` also skips recent choices and repeats a run. Keep the same facts, material and flags.
+The local draw keeps up to ten sets of style, position, lead, size bucket, color role, reading font, weight and headline style IDs each for sites and dashboards in the [temporary folder](SECURITY.md). Use `--fresh` or `TASTE_SKILL_RECENT=off` to skip this. A seed such as `--seed 17` also skips recent choices and repeats a run. Keep the same facts, material and flags.
 
 **Plan the rest of the page.** Add `--story` to a draw or run the [story builder](skills/taste-skill/scripts/story.mjs) on its own.
 
@@ -353,9 +355,17 @@ This tool uses the Latin subset of [Anybody](https://github.com/Etcetera-Type-Co
 
 The `title-spacing` hint in `look.mjs` compares a large heading to the spacing in the generated `font.css` for the same family. If it is tighter, try the original spacing and find a better break or size. Keep deliberate lettering that reads well at both widths.
 
-The [type spacing check](tests/field/type-spacing.mjs) measures pairs of letters and digits in the four bundled fonts. Run `node tests/field/type-spacing.mjs` with a local browser to compare the suggested values with the default spacing and tight tracking. It estimates where letters may touch. Some pairs, ligatures and writing systems need a separate look.
+The [type spacing check](tests/field/type-spacing.mjs) measures pairs of letters and digits in the four reading fonts. Run `node tests/field/type-spacing.mjs` with a local browser to compare the suggested values with the default spacing and tight tracking. It estimates where letters may touch. Some pairs, ligatures and writing systems need a separate look.
 
 The optional faces are [Figtree](https://fontsource.org/fonts/figtree), [Instrument Sans](https://fontsource.org/fonts/instrument-sans), [Public Sans](https://fontsource.org/fonts/public-sans) and [Familjen Grotesk](https://fontsource.org/fonts/familjen-grotesk). Each folder contains the unmodified normal Latin weight file from its `@fontsource-variable` package at 5.3.1 plus its copyright and [SIL Open Font License](https://openfontlicense.org/open-font-license-official-text/). A project using one file adds 19–31 kB of font data. There is no font service request.
+
+For headings, `style.mjs` can reuse the variable width of [Anybody](skills/taste-skill/assets/poster/anybody/OFL.txt) or include one additional face from Fontsource. The [headline check](tests/field/lettering.mjs) measures 11 settings at four sizes. Each font below is the original normal Latin subset. Keep both notices in the generated `OFL.txt` when you ship two fonts.
+
+| Headline | File | Source and license |
+| --- | --- | --- |
+| Rounded | Variable weight, 41 kB | [Bricolage Grotesque 5.3.2](https://fontsource.org/fonts/bricolage-grotesque) · [OFL](skills/taste-skill/assets/lettering/bricolage-grotesque/OFL.txt) |
+| Poster | Regular, 19 kB | [Anton 5.3.1](https://fontsource.org/fonts/anton) · [OFL](skills/taste-skill/assets/lettering/anton/OFL.txt) |
+| Requested serif | Regular, 22 kB | [Newsreader 5.3.1](https://fontsource.org/fonts/newsreader) · [OFL](skills/taste-skill/assets/lettering/newsreader/OFL.txt) |
 
 Use `--media` for supplied material. With no assets, `--invent` gives a starting point for an open product shape, an industry-neutral software example or a portfolio graphic study the client explicitly requested. Label proposals as proposals. The options are mutually exclusive. Leave both out when the subject is set but the source material is missing. A folding bicycle still needs to fold.
 

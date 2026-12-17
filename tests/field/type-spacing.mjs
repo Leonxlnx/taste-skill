@@ -2,6 +2,7 @@
 // Measure the bundled fonts in one blank browser tab. No project, server or network.
 // This estimates where pairs touch at display sizes. Inspect real titles at their
 // final size too. Rasterization, shaping, ligatures and language all affect fit.
+import { measure } from './measure-type.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { direct } from '../../skills/taste-skill/scripts/direct.mjs';
@@ -26,56 +27,6 @@ for (let series = 1; series <= 12; series++) {
   families.set(type.folder, family);
 }
 assert.equal(families.size, 4);
-
-// Run on the browser side. Use the actual pair advance to preserve kerning.
-// A row contributes only if both letters have visible ink on that scanline.
-async function measure(name, file, sizes, sample) {
-  const font = new FontFace(name, 'url(data:font/woff2;base64,' + file + ')', { weight: '100 900' });
-  await font.load();
-  document.fonts.add(font);
-  const canvas = document.createElement('canvas'), em = 192;
-  canvas.width = 320;
-  canvas.height = 274;
-  const g = canvas.getContext('2d', { willReadFrequently: true });
-  return sizes.map(([weight, track]) => {
-    g.font = weight + ' ' + em + 'px "' + name + '"';
-    g.fontKerning = 'normal';
-    const cache = new Map();
-    function glyph(ch) {
-      if (cache.has(ch)) return cache.get(ch);
-      const { width, height } = canvas;
-      g.clearRect(0, 0, width, height);
-      g.fillText(ch, 60, 204);
-      const pixels = g.getImageData(0, 0, width, height).data;
-      const bounds = [];
-      for (let y = 0; y < height; y++) {
-        let start = Infinity, end = -Infinity;
-        for (let x = 0; x < width; x++) {
-          if (pixels[4 * (y * width + x) + 3] < 96) continue;
-          start = Math.min(start, x);
-          end = Math.max(end, x + 1);
-        }
-        bounds.push([start, end]);
-      }
-      const result = { bounds, advance: g.measureText(ch).width };
-      cache.set(ch, result);
-      return result;
-    }
-    const gaps = new Map();
-    for (const word of sample.match(/[\p{Letter}0-9]+/gu)) {
-      for (let i = 1; i < word.length; i++) {
-        const pair = word.slice(i - 1, i + 1);
-        if (gaps.has(pair) || /^(ff|fi|fl)$/.test(pair)) continue;
-        const left = glyph(pair[0]), right = glyph(pair[1]);
-        const offset = g.measureText(pair).width - right.advance;
-        const clearance = Math.min(...left.bounds.map(([, end], n) => offset + right.bounds[n][0] - end));
-        if (Number.isFinite(clearance)) gaps.set(pair, clearance / em);
-      }
-    }
-    const hits = value => Array.from(gaps.values()).filter(gap => gap + value < 0).length;
-    return { name, weight, track, pairs: gaps.size, native: hits(0), proposed: hits(track), tight: hits(-.06) };
-  });
-}
 
 const browser = startChrome({ args: [...CPU_GL, '--disable-background-networking'] });
 try {
