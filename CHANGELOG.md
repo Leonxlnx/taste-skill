@@ -6,6 +6,8 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 ## 2.6.0 - unreleased
 
+- Compare fitted openings with `style.mjs --sheet`. Get one contact sheet and a local viewer with paired choices, phone crops, native size and links to each text proof.
+
 - Use `--light` with public words to draw a gradient or colored sheets for an abstract opening. The optional `light.js` moves the sheets on hover and keyboard focus. The WebP images work on their own.
 
 - Keep short navigation visible on phones and fold crowded rows into a native popover. Public starts include optional `menu.css` and `menu.js`. The title still fits against the static links.

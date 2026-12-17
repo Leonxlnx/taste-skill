@@ -221,6 +221,8 @@ Für einen kurzen Veranstaltungsnamen passt `--display stacked --title "SÜD WES
 
 Ergänze `--title "Raumplan"` oder `--words labels.json` für eine Schriftprobe mit deinen Texten. Öffne `proof.html` in Chrome oder Edge. Bei Anybody kann die Vorschau den Schriftschnitt verschmälern, bevor sie die Schrift verkleinert. Sie prüft auch den Abstand zwischen Akzenten und Unterlängen in benachbarten Zeilen. Die Vorschau enthält alle Texte. Für Fotos kannst du außerhalb von Dashboards `--media photo --image bild.webp` verwenden. Lade das Bild zur Kontrolle in der Vorschau erneut. Mit `--embed` enthält `proof.html` bis zu vier neu kodierte Fotos, auch die Bereiche außerhalb des Ausschnitts. Halte die Datei privat. HTML- und CSS-Downloads enthalten keine Fotos. `--fresh` überspringt die lokale Auswahlhistorie.
 
+Passen drei Ideen, ergänze `--count 3 --sheet` zusammen mit `--title` oder `--words`. Im neuen Ordner zeigt `sheet.jpg` die Entwürfe auf Desktop und Handy. In `index.html` kannst du zwei auswählen, die Schrift bei 100 % prüfen und den Texteditor öffnen. Der Vergleich zeigt den Stand bei der Erstellung. Mit Fotos brauchst du `--embed`. Halte den ganzen Ordner privat.
+
 Für eine abstrakte Grafik kannst du `--light` mit zwei bis sechs Farben verwenden. Die erste bestimmt den Hintergrund. Lass die Medienoptionen weg. Dieses Beispiel vergleicht eine räumliche Form mit einem Verlauf.
 
 ```bash

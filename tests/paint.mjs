@@ -84,10 +84,11 @@ function physical(){
   }
   safe(paintBoard({samples:points,title:malicious,mode:'reverse',src:'data:image/webp;base64,'}));
   const facts='Print exhibition',from='feature,salon,foldout,sampler,threshold';
-  for(let seed=0;seed<12;seed++){
+  for(let seed=0;seed<64;seed++){
     const options={seed,media:'work',pool:5,from,count:5,type:true};
     const {picks}=style('portfolio',facts,options);
-    assert.equal(new Set(picks.map(p=>p.paint)).size,5);
+    assert.equal(new Set(picks.map(p=>p.paint)).size,5,'palette seed '+seed);
+    assert.equal(new Set(picks.map(p=>p.lead)).size,5,'picture seed '+seed);
     for(const p of picks){
       const replay=style('portfolio',facts,{...options,seed:p.seed,from:p.id,count:1}).picks[0];
       assert.deepEqual(replay,p);

@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /*
-  Node 22+, offline. Public facts in English or German. No shell syntax.
+  Offline. Node 22+. Public facts in English or German. No shell syntax.
     node <skill>/scripts/style.mjs portfolio "Alpine photo essays" --media photo
     Repeat with suitable IDs
     --from salon,horizon,proofs,library,cameo --start --type
 
   site | product | portfolio | place | software (marketing) | dashboard (tool)
   --media photo|work|film|ui|model|data|type    --single for one work
-  --pool 2–100 possible leads in order, outside dashboards
+  --pool 2–100 leads, outside dashboards
   --invent only for an open product, neutral software demo or requested graphic study
-  --all shows possible styles    --from id,id,... draws from your list
+  --all shows styles    --from id,id,... draws from your list
 
   With --from
   --start saves opening.html and opening.css in .taste-skill/start/<id>/
@@ -21,13 +21,14 @@
     Public pages. Serif by request. Stacked fits two words or two short lines.
 
   With --start and Chrome or Edge
-  --title "Public heading" with --type fits 15 widths. Edit in proof.html.
-  --words labels.json replaces --title. One optional title break. Connect controls.
+  --title "Heading" with --type fits 15 widths. Edit in proof.html.
+  --words labels.json replaces --title. One title break allowed.
     {"title":"Leni Auer","lang":"de","context":"Fotografin in Innsbruck",
      "menu":["Arbeit","Kontakt"],"action":"Bilder ansehen"}
   --image hill.jpg for photo or work outside dashboards. Repeat for 1–24 local
     stills. With words or title, full photos get 20 crop checks.
-  --embed saves up to four photos in proof.html. Keep private.
+  --embed keeps up to four photos in proof.html. Keep private.
+  --sheet compares openings. Add --embed with --image. Keep private.
   --light RRGGBB,RRGGBB for abstract art with --type and --words or --title
     2–6 colors, paper first. Skip media. Choose from
     instrument,track,window,viewport,showcase,afterimage,spectrum.
@@ -291,7 +292,8 @@ function subject(kind, plan, options, history, seed, initial, row, batch) {
     const candidate = headlines?.length ? headlines[key(trySeed,'display') % headlines.length] : null;
     const control = controls.length ? controls[key(trySeed,'button') % controls.length] : undefined;
     const cost = (light && forms.includes(light(row.id,trySeed)) ? 12 : 0) +
-      (colors.length > 1 && recentPaint.has(role) ? 1 : 0) +
+      // Prefer a new color role to a fresh weight on the same font.
+      (colors.length > 1 && recentPaint.has(role) ? 3 : 0) +
       (headlines?.length > 1 && candidate && lastFaces.has(candidate) ? .5 : 0) +
       (control && lastControls.has(control) ? .25 : 0);
     if (cost + minimum >= penalty) continue;
@@ -342,7 +344,7 @@ export function style(kind, facts, options = {}) {
   input.letters = lettering(kind, facts, options);
   input.buttons = buttonFit(kind, facts, options.action);
   if (![single, all, fresh].every(x => typeof x === 'boolean')) throw Error('Use --single, --all and --fresh as flags.');
-  if (single && (!media || pool || invent)) throw Error('Use --single for one supplied subject.');
+  if (single && (!media || pool || invent)) throw Error('Use --single for one subject.');
   if (!Number.isInteger(count) || count < 1 || count > 8) throw Error('Use a count from 1 to 8.');
   const list = compatible(brief, { media, single });
   if (!list.length) throw Error('Check kind and media.');
@@ -352,7 +354,7 @@ export function style(kind, facts, options = {}) {
   const ids = typeof from === 'string' ? from.split(',').map(s => s.trim()) : [];
   const rows = ids.map(id => index.get(id));
   if (pick && (!ids.length || new Set(ids).size < ids.length || rows.some(row => !list.includes(row))))
-    throw Error('Use distinct compatible IDs. See --all.');
+    throw Error('Choose different IDs from --all.');
   const fixed = rows.length === 1 && canPlace(rows[0]);
   if (pick && count > rows.length && !fixed) throw Error('Use one ID per draw or one full scene.');
   if (at !== undefined && (!fixed || count !== 1 || typeof at !== 'string' || !Object.hasOwn(positions, at)))
@@ -403,9 +405,8 @@ export function printStyles(result) {
     (p.lead ? 'Lead with choice ' + p.lead + '. ' : '') + (p.aim || ''),
     p.opening, p.placement, p.navigation, p.turn, 'On a phone, ' + p.phone[0].toLowerCase() + p.phone.slice(1),
     p.link, p.prompt || p.material,
-    p.gradient && 'For light behind the result, run gradient.mjs with your comma-separated hex colors and --at '+p.gradient.at+' --seed '+p.gradient.seed+'. Check both crops.',
-    p.paint && (p.palette ? 'Sampled colors in opening.css. ' : 'For an open palette, ') +
-      (p.palette ? roles[p.paint] : roles[p.paint][0].toLowerCase()+roles[p.paint].slice(1)),
+    p.gradient && 'For light run gradient.mjs with your comma-separated hex colors and --at '+p.gradient.at+' --seed '+p.gradient.seed+'. Check both crops.',
+    p.paint && (p.palette ? 'Colors in opening.css. ' : '') + roles[p.paint],
     p.type?.display ? (p.start ? 'Link font.css and keep OFL.txt. '+(p.type.display.role==='stacked'?'Use .title and .line. ':'Use .ts-title. ') : 'Add --start for font files. ') + p.type.note :
     p.type && (p.start ? p.type.family + '. Link font.css and keep OFL.txt. Use .ts-title (' +
       p.type.title + ', ' + (p.type.tracking ? p.type.tracking+'em' : 'native spacing') + '). Menu ' + p.type.menu + ', native spacing.' :
@@ -416,7 +417,7 @@ export function printStyles(result) {
 
 if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   try {
-    const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json', 'start', 'story', 'gsap', 'embed'];
+    const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json', 'start', 'story', 'gsap', 'embed', 'sheet'];
     const strings = ['display', 'media', 'from', 'seed', 'count', 'at', 'pool', 'title', 'words', 'light'];
     const { values, positionals } = parseArgs({
       allowPositionals: true, options: {
@@ -426,11 +427,12 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     });
     if (positionals.length !== 2) throw Error('Run style.mjs <kind> "<short factual summary>". See --help.');
     for (const k of ['seed', 'count', 'pool']) if (values[k] !== undefined) {
-      if (!/^\d+$/.test(values[k])) throw Error('Use a whole number for --' + k + '.');
+      if (!/^\d+$/.test(values[k])) throw Error('Pass a whole number to --' + k + '.');
       values[k] = Number(values[k]);
     }
     if ((values.start||values.story) && values.from===undefined) throw Error('Use --from with --start or --story.');
     if (values.gsap && !values.story) throw Error('Use --gsap with --story.');
+    const sheet=values.sheet && (await import('./lib/sheet-source.mjs')).sheet(values);
     let refine, title, action, light;
     if (values.light!==undefined) {
       const { lighting } = await import('./lib/light-source.mjs');
@@ -443,9 +445,9 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
       const words = readWords(values.words,values.title);
       title = words.title;
       action = words.action;
-      refine = (picks,files,tab,images,photos) => proofStarts(picks,files,words,tab,images,photos);
+      refine = (p,f,tab,images,photos) => proofStarts(p,f,words,tab,images,photos,sheet?.take);
     }
-    if (values.embed && !(values.image && refine)) throw Error('Use --embed with --image and either --title or --words.');
+    if (values.embed && !(values.image && refine)) throw Error('Use --embed with --image and --title or --words.');
     if (values.image) {
       if (positionals[0]==='dashboard') throw Error('On dashboards keep --media. Skip --image and --pool.');
       if (!values.start || !['work','photo'].includes(values.media) ||
@@ -478,6 +480,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
           await refine(p,f,tab,images,photos);
         }));
         result.picks.forEach((p,i) => { p.start = files[i]; });
+        if (sheet) result.sheet = await sheet.save(tab,result.picks);
       }
       if (refine || values.image) {
         const { pictureLab } = await import('./lib/style-picture.mjs');

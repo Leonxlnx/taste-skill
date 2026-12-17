@@ -20,7 +20,7 @@ export function readWords(file,title) {
   return checkWords(data);
 }
 
-export async function proofStarts(picks,files,labels,tab,images,photos) {
+export async function proofStarts(picks,files,labels,tab,images,photos,take) {
   const {frameTree}=await tab.call('Page.getFrameTree');
   await tab.call('Page.setDocumentContent',{frameId:frameTree.frame.id,html:'<!doctype html><meta charset="utf-8"><body></body>'});
   await tab.call('Runtime.evaluate',{expression:'globalThis.makeProof='+makeProof+';globalThis.expose='+expose});
@@ -46,6 +46,7 @@ export async function proofStarts(picks,files,labels,tab,images,photos) {
     if(!type)file.cue+=' System font preview.';
     if(shade)file.cue+=' Check final crop.';
     file.assets['proof.html']=proofBoard({...data,shade,button},file.assets['OFL.txt']);
+    await take?.(tab,data,patch+shade);
     file.css+=patch+shade;
     file.fragment=openingWords(data.fragment,words);
   }

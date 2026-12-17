@@ -14,15 +14,15 @@ hooks:
 
 # Taste Skill 2.6
 
-Respect the brief, language, identity, stack, accessibility and behavior. Scope edits. Lead critiques with the biggest visible issue. For an existing 2.5 kit build with an armed gate or an explicit kit request, follow [the kit workflow](references/kit.md) instead.
+Respect the brief, language, identity, stack, accessibility and behavior. Scope edits. Critique the biggest issue first. For an existing 2.5 kit build with an armed gate or an explicit kit request, follow [the kit workflow](references/kit.md) instead.
 
 ## Direction
 
-**Public opening.** A visitor should understand the offer and next step in three seconds. Let one subject or typographic idea dominate. Group the words. Use [plain language](references/writing.md). One supporting paragraph at most. Unless requested, move prices with terms, captions, choices and controls below. Keep text alternatives.
+**Public opening.** Make the offer and next step clear in three seconds. Let one subject or typographic idea dominate. Group the words. Use [plain language](references/writing.md) and at most one short paragraph. Unless requested, move prices with terms, captions, choices and controls below. Keep text alternatives.
 
 Study three peers beyond the opening and on phones when possible. Borrow a relationship. Close the references. Credit licensed work. Inspect supplied images and fonts with `node "<skill>/scripts/look.mjs" --assets <folder>`.
 
-For new layouts with Node 22+, run from the project. `<skill>` is this folder. Use public facts in English or German. Omit names, secrets and shell syntax.
+For new layouts run Node 22+ from the project. `<skill>` is this folder. Public English or German facts only. Omit names and shell syntax.
 
 ```sh
 node "<skill>/scripts/style.mjs" <kind> "<trade, distinctive facts, desired action>"
@@ -30,22 +30,24 @@ node "<skill>/scripts/style.mjs" <kind> "<trade, distinctive facts, desired acti
 
 Choose `site`, `product`, `place`, `portfolio`, `software` (marketing) or `dashboard` (tool). For supplied material add `--media photo|work|film|ui|model|data|type` and `--single` for one subject.
 
-Check the five against the material. Remove weak fits. Repeat **once** with `--from id,id,... --start`. Add `--story` for full pages and `--type` for fonts. With a font and Chrome or Edge, fit `--title "Public heading"` or `--words labels.json`. Outside dashboards repeat `--image file.jpg` for color or `--pool N` for lead rotation. `--embed` keeps photos in a private `proof.html`. See `--help`.
+Drop weak fits. Repeat **once** with `--from id,id,... --start`. Add `--story` for full pages and `--type` for fonts. In Chrome or Edge fit `--title "Heading"` or `--words labels.json`. For photos repeat `--image file.jpg` for color or rotate leads with `--pool N`.
 
-Follow the named guide. Keep title, subject and menu positions. Remove empty slots. Without Node sketch wide and narrow. Recompose for tall phones. Fold crowded links with `menu.css` and deferred `menu.js` on static sites.
+When three fit, try `--count 3 --sheet` with fitted text. In `sheet.jpg` pick the first that reads clearly at both sizes. Photos require `--embed`, which saves private copies. See `--help`.
 
-Where offered, put `.ts-button` on the main control. For another action try `node "<skill>/scripts/button.mjs" "Label"`. Add `--href` for links.
+Follow the named guide and positions. Remove empty slots. Without Node sketch both sizes. Recompose for phones. Fold crowded links with `menu.css` and deferred `menu.js`.
+
+Use `.ts-button` where offered. For one control run `node "<skill>/scripts/button.mjs" "Label"`. Add `--href` for links.
 
 ## Build
 
-**Full websites, landing pages and portfolios.** Build at least **eight distinct sections** including the opening unless asked for less. Count a gallery, form, comparison or tool once. Exclude navigation, breaks, notes, credits, dialogs and footer.
+**Full websites, landing pages and portfolios.** At least **eight distinct sections** including the opening unless asked for less. Count each tool or gallery once. Exclude navigation, breaks, notes, credits, dialogs and footer.
 
-Adapt `sequence.txt`, `body.html` and `body.css`. Answer a different question with evidence each time. Explain the offer on first scroll. Change scale midway.
+Adapt `sequence.txt`, `body.html` and `body.css`. Answer one new question with evidence each time. Explain the offer on first scroll. Change scale midway.
 
-- **Software marketing.** Show one outcome. Put the live demo, labels and chart together below. When the rhythm tells the story try `--light RRGGBB,RRGGBB` with fitted text on `instrument` or `spectrum`.
+- **Software marketing.** Show one outcome. Put the live demo, labels and chart together below. For abstract art try `--light RRGGBB,RRGGBB` with fitted text on `instrument` or `spectrum`.
 - **Portfolio.** Show role, work, credits and contact. Browse visually or by name. Change distance on project two.
 - **Dashboard.** Start inside the task. Pair answers with evidence, edits with effects. Group labels, values and units at reading size. Explain blocks. Reconcile filters and totals. No section quota.
-- **Interaction.** Show an example before input. Keep controls by results. Restore choices, focus and position. Start complete. On long pages connect two sections with motion around a fixed subject. On input move the affected object. Check halfway and reverse. Keep native scroll, keys and touch. Reduced motion goes straight to the result.
+- **Interaction.** Show an example before input. Keep controls by results. Restore choices, focus and position. Start complete. Connect sections with motion around a fixed subject. Move the affected object on input. Check halfway and reverse. Keep native scroll, keys and touch. Reduced motion goes straight to the result.
 
 ## Finish
 
@@ -59,6 +61,6 @@ Use original or licensed assets. Take color from material or light. Reserve crea
 node "<skill>/scripts/look.mjs" index.html --kind <kind>
 ```
 
-Trusted local HTML or loopback only. Add `--full` for complete sites. Inspect `.taste-skill/look/`. At quarter size regroup scattered text. At full size check type, crops, sections and wording. Compare the weakest view to a peer and fix it.
+Trusted local HTML or loopback only. Add `--full` for complete sites. Inspect `.taste-skill/look/`. Regroup scattered text at quarter size. Check type, crops and wording at full size. Compare the weakest view to a peer and fix it.
 
 Test the main action and keyboard return. For trusted offline HTML try `--task steps.json --motion task`. Skip submissions, external links and downloads. Report results and gaps.

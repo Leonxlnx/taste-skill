@@ -437,7 +437,7 @@ export const siteFrames = {
       T:strong+' padding-left: var(--space);',C:'padding: 1rem 0 var(--space) var(--space);',A:middle
     },
     small:{
-      page:deep+'gap: .9rem;', T:'padding-inline: var(--space);',C:'padding: 0 var(--space);',
+      page:deep+'gap: .9rem; background: var(--paper,Canvas); color: var(--ink,CanvasText);', T:'padding-inline: var(--space);',C:'padding: 0 var(--space);',
       N:'flex-direction: row; justify-self: stretch; padding-block: 1.2rem 0;'+spread,
       A:'justify-self: start; padding: 0 var(--space) 1.4rem;'
     }
